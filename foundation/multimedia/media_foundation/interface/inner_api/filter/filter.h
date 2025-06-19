@@ -133,8 +133,8 @@ public:
 
     virtual Status ProcessInputBuffer(int sendArg = 0, int64_t delayUs = 0) final;
 
-    virtual Status ProcessOutputBuffer(int sendArg = 0, int64_t delayUs = 0, bool byIdx = false, uint32_t idx = 0,
-        int64_t renderTime = -1) final;
+    virtual Status ProcessOutputBuffer(
+        int sendArg = 0, int64_t delayUs = 0, bool byIdx = false, uint32_t idx = 0, int64_t renderTime = -1) final;
 
     virtual Status WaitAllState(FilterState state) final;
 
@@ -176,11 +176,11 @@ public:
 
     FilterType GetFilterType();
 
-    virtual Status OnLinked(StreamType inType, const std::shared_ptr<Meta>& meta,
-                            const std::shared_ptr<FilterLinkCallback>& callback);
+    virtual Status OnLinked(
+        StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback);
 
-    virtual Status OnUpdated(StreamType inType, const std::shared_ptr<Meta>& meta,
-                             const std::shared_ptr<FilterLinkCallback>& callback);
+    virtual Status OnUpdated(
+        StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback);
 
     virtual Status OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback>& callback);
 
@@ -197,6 +197,7 @@ public:
         (void)isMuted;
         return Status::OK;
     }
+
 protected:
     virtual Status PrepareDone() final;
 
@@ -220,8 +221,8 @@ protected:
     std::vector<StreamType> supportedInStreams_;
     std::vector<StreamType> supportedOutStreams_;
 
-    OHOS::Media::Mutex stateMutex_{};
-    OHOS::Media::ConditionVariable cond_{};
+    OHOS::Media::Mutex stateMutex_ {};
+    OHOS::Media::ConditionVariable cond_ {};
 
     std::map<StreamType, std::vector<std::shared_ptr<Filter>>> nextFiltersMap_;
 

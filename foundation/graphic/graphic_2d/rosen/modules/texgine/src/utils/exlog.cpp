@@ -22,7 +22,7 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-void ExTime(Logger &algnlogger, enum Logger::LOG_PHASE phase)
+void ExTime(Logger& algnlogger, enum Logger::LOG_PHASE phase)
 {
     if (phase == Logger::LOG_PHASE::BEGIN) {
         auto timer = time(nullptr);
@@ -30,8 +30,10 @@ void ExTime(Logger &algnlogger, enum Logger::LOG_PHASE phase)
         if (now == nullptr) {
             return;
         }
-        int64_t nowMs = std::chrono::duration_cast<std::chrono::milliseconds>(
-                std::chrono::system_clock::now().time_since_epoch()).count() + (8 * 1000LL * 60 * 60);
+        int64_t nowMs =
+            std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
+                .count() +
+            (8 * 1000LL * 60 * 60);
         int year = static_cast<int>(now->tm_year) + 1900;
         int month = now->tm_mon + 1;
         int day = now->tm_mday;
@@ -43,13 +45,11 @@ void ExTime(Logger &algnlogger, enum Logger::LOG_PHASE phase)
         int middleWidth = 3;
         int minWidth = 2;
         char fill = '0';
-        algnlogger << std::setw(longWidth) << std::setfill(fill) << year
-            << "/" << std::setw(minWidth) << std::setfill(fill) << month
-            << "/" << std::setw(minWidth) << std::setfill(fill) << day
-            << " " << std::setw(minWidth) << std::setfill(fill) << hour
-            << ":" << std::setw(minWidth) << std::setfill(fill) << minute
-            << ":" << std::setw(minWidth) << std::setfill(fill) << second
-            << "." << std::setw(middleWidth) << std::setfill(fill) << milliseconds;
+        algnlogger << std::setw(longWidth) << std::setfill(fill) << year << "/" << std::setw(minWidth)
+                   << std::setfill(fill) << month << "/" << std::setw(minWidth) << std::setfill(fill) << day << " "
+                   << std::setw(minWidth) << std::setfill(fill) << hour << ":" << std::setw(minWidth)
+                   << std::setfill(fill) << minute << ":" << std::setw(minWidth) << std::setfill(fill) << second << "."
+                   << std::setw(middleWidth) << std::setfill(fill) << milliseconds;
     }
 
     if (algnlogger.GetLevel() != Logger::LOG_LEVEL::DEBUG) {

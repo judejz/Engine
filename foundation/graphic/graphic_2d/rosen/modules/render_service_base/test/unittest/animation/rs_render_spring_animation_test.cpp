@@ -95,8 +95,8 @@ HWTEST_F(RSRenderSpringAnimationTest, Marshalling001, TestSize.Level1)
     auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
 
-    auto renderSpringAnimation = std::make_shared<RSRenderSpringAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+    auto renderSpringAnimation =
+        std::make_shared<RSRenderSpringAnimation>(ANIMATION_ID, PROPERTY_ID, property, property1, property2);
     auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
 
     EXPECT_TRUE(renderSpringAnimation != nullptr);
@@ -116,15 +116,15 @@ HWTEST_F(RSRenderSpringAnimationTest, Marshalling001, TestSize.Level1)
 HWTEST_F(RSRenderSpringAnimationTest, Unmarshalling001, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest Unmarshalling001 start";
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f,
-        PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f,
-        PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
-    auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f,
-        PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
+    auto property =
+        std::make_shared<RSRenderAnimatableProperty<float>>(0.0f, PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
+    auto property1 =
+        std::make_shared<RSRenderAnimatableProperty<float>>(0.0f, PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
+    auto property2 =
+        std::make_shared<RSRenderAnimatableProperty<float>>(1.0f, PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
 
-    auto renderSpringAnimation = std::make_shared<RSRenderSpringAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+    auto renderSpringAnimation =
+        std::make_shared<RSRenderSpringAnimation>(ANIMATION_ID, PROPERTY_ID, property, property1, property2);
     EXPECT_TRUE(renderSpringAnimation != nullptr);
 
     Parcel parcel;
@@ -149,8 +149,8 @@ HWTEST_F(RSRenderSpringAnimationTest, Attach001, TestSize.Level1)
     auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
 
-    auto renderSpringAnimation = std::make_shared<RSRenderSpringAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+    auto renderSpringAnimation =
+        std::make_shared<RSRenderSpringAnimation>(ANIMATION_ID, PROPERTY_ID, property, property1, property2);
 
     EXPECT_TRUE(renderSpringAnimation != nullptr);
     renderSpringAnimation->Attach(nullptr);
@@ -172,10 +172,10 @@ HWTEST_F(RSRenderSpringAnimationTest, Attach002, TestSize.Level1)
     auto startProperty = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto endProperty = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f);
 
-    auto renderSpringAnimation1 = std::make_shared<RSRenderSpringAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property1, startProperty, endProperty);
-    auto renderSpringAnimation2 = std::make_shared<RSRenderSpringAnimation>(
-        ANIMATION_ID, PROPERTY_ID_2, property2, endProperty, startProperty);
+    auto renderSpringAnimation1 =
+        std::make_shared<RSRenderSpringAnimation>(ANIMATION_ID, PROPERTY_ID, property1, startProperty, endProperty);
+    auto renderSpringAnimation2 =
+        std::make_shared<RSRenderSpringAnimation>(ANIMATION_ID, PROPERTY_ID_2, property2, endProperty, startProperty);
     auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
 
     EXPECT_TRUE(renderSpringAnimation1 != nullptr);
@@ -197,24 +197,24 @@ HWTEST_F(RSRenderSpringAnimationTest, Attach002, TestSize.Level1)
 HWTEST_F(RSRenderSpringAnimationTest, Attach003, TestSize.Level1)
 {
     GTEST_LOG_(INFO) << "RSRenderSpringAnimationTest Attach003 start";
-    auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f,
-        PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
-    auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f,
-        PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
-    auto property2 = std::make_shared<RSRenderAnimatableProperty<float>>(1.0f,
-        PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
+    auto property =
+        std::make_shared<RSRenderAnimatableProperty<float>>(0.0f, PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
+    auto property1 =
+        std::make_shared<RSRenderAnimatableProperty<float>>(0.0f, PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
+    auto property2 =
+        std::make_shared<RSRenderAnimatableProperty<float>>(1.0f, PROPERTY_ID, RSRenderPropertyType::PROPERTY_FLOAT);
 
-    auto renderSpringAnimation1 = std::make_shared<RSRenderSpringAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+    auto renderSpringAnimation1 =
+        std::make_shared<RSRenderSpringAnimation>(ANIMATION_ID, PROPERTY_ID, property, property1, property2);
     auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
     EXPECT_TRUE(renderSpringAnimation1 != nullptr);
     renderSpringAnimation1->SetSpringParameters(1.0f, 1.0f, 1000);
     renderSpringAnimation1->Attach(renderNode.get());
     renderSpringAnimation1->Start();
     renderSpringAnimation1->Pause();
-    
-    auto renderSpringAnimation2 = std::make_shared<RSRenderSpringAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property, property1, property2);
+
+    auto renderSpringAnimation2 =
+        std::make_shared<RSRenderSpringAnimation>(ANIMATION_ID, PROPERTY_ID, property, property1, property2);
     EXPECT_TRUE(renderSpringAnimation2 != nullptr);
     renderSpringAnimation2->Attach(renderNode.get());
     renderSpringAnimation2->Start();

@@ -37,27 +37,27 @@ public:
 
     void SetFlag(uint32_t flag);
 
-    const PreparedStmt &GetPreparedStmt() const;
+    const PreparedStmt& GetPreparedStmt() const;
 
     bool IsNeedResponse() const;
 
     void SetNeedResponse();
 
-    void SetExtraConditions(const std::map<std::string, std::string> &extraConditions);
+    void SetExtraConditions(const std::map<std::string, std::string>& extraConditions);
 
     std::map<std::string, std::string> GetExtraConditions() const;
 
     uint32_t CalculateLen() const override;
 
-    int Serialization(Parcel &parcel) const override;
+    int Serialization(Parcel& parcel) const override;
 
-    int DeSerialization(Parcel &parcel) override;
+    int DeSerialization(Parcel& parcel) override;
 
     void SetOpCode(PreparedStmt::ExecutorOperation opCode);
 
-    void SetSql(const std::string &sql);
+    void SetSql(const std::string& sql);
 
-    void SetBindArgs(const std::vector<std::string> &bindArgs);
+    void SetBindArgs(const std::vector<std::string>& bindArgs);
 
     void SetSecLabel(int32_t secLabel);
 
@@ -65,7 +65,7 @@ public:
 
     static RemoteExecutorRequestPacket* Create();
 
-    static void Release(RemoteExecutorRequestPacket *&packet);
+    static void Release(RemoteExecutorRequestPacket*& packet);
 
     static constexpr uint32_t REQUEST_PACKET_VERSION_V1 = SOFTWARE_VERSION_RELEASE_6_0;
     static constexpr uint32_t REQUEST_PACKET_VERSION_V2 = SOFTWARE_VERSION_RELEASE_6_0 + 1; // 1 is version 107
@@ -73,6 +73,7 @@ public:
     // abandon not set security label in v4
     static constexpr uint32_t REQUEST_PACKET_VERSION_V4 = SOFTWARE_VERSION_RELEASE_6_0 + 3; // 3 is version 109
     static constexpr uint32_t REQUEST_PACKET_VERSION_CURRENT = REQUEST_PACKET_VERSION_V4;
+
 private:
     uint32_t version_ = 0u;
     uint32_t flag_ = 0u; // 0x01 mean need reply ack
@@ -99,9 +100,9 @@ public:
 
     void SetAckCode(int32_t ackCode);
 
-    void MoveInRowDataSet(RelationalRowDataSet &&rowDataSet);
+    void MoveInRowDataSet(RelationalRowDataSet&& rowDataSet);
 
-    RelationalRowDataSet &&MoveOutRowDataSet() const;
+    RelationalRowDataSet&& MoveOutRowDataSet() const;
 
     bool IsLastAck() const;
 
@@ -109,16 +110,17 @@ public:
 
     SecurityOption GetSecurityOption() const;
 
-    void SetSecurityOption(const SecurityOption &option);
+    void SetSecurityOption(const SecurityOption& option);
 
     uint32_t CalculateLen() const override;
 
-    int Serialization(Parcel &parcel) const override;
+    int Serialization(Parcel& parcel) const override;
 
-    int DeSerialization(Parcel &parcel) override;
+    int DeSerialization(Parcel& parcel) override;
 
     static const uint32_t RESPONSE_PACKET_VERSION_V1 = SOFTWARE_VERSION_RELEASE_6_0;
     static const uint32_t RESPONSE_PACKET_VERSION_CURRENT = RESPONSE_PACKET_VERSION_V1;
+
 private:
     uint32_t version_ = 0u;
     int32_t ackCode_ = 0;
@@ -127,5 +129,5 @@ private:
     int32_t secLabel_ = 0;
     int32_t secFlag_ = 0;
 };
-}
+} // namespace DistributedDB
 #endif

@@ -57,9 +57,9 @@ protected:
     }
 
 private:
-    bool firstSeenBuffer_ {true};
-    int64_t lastPts_ {HST_TIME_NONE};
-    int64_t lastDuration_ {0};
+    bool firstSeenBuffer_ { true };
+    int64_t lastPts_ { HST_TIME_NONE };
+    int64_t lastDuration_ { 0 };
 };
 } // namespace Pipeline
 } // namespace Media

@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef HISTREAMER_MEDIA_DOWNLOADER_H
 #define HISTREAMER_MEDIA_DOWNLOADER_H
 
@@ -120,8 +120,8 @@ public:
         return Status::OK;
     }
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif

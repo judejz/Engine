@@ -90,9 +90,10 @@ protected:
     sptr<Media::AVBufferQueueProducer> mediaCodecProducer_;
     std::unique_ptr<std::ifstream> inputFile_;
     std::unique_ptr<std::ofstream> outputFile_;
+
 private:
     int32_t GetInputBufferSize();
-    int32_t GetFileSize(const std::string &filePath);
+    int32_t GetFileSize(const std::string& filePath);
     int32_t fileSize_;
     std::atomic<int32_t> bufferConsumerAvailableCount_ = 0;
     std::atomic<bool> isRunning_ = false;
@@ -101,12 +102,12 @@ private:
 
 class AudioCodecConsumerListener : public OHOS::Media::IConsumerListener {
 public:
-    explicit AudioCodecConsumerListener(ADecVividInnerDemoApiEleven *demo);
+    explicit AudioCodecConsumerListener(ADecVividInnerDemoApiEleven* demo);
     ~AudioCodecConsumerListener();
     void OnBufferAvailable() override;
 
 private:
-    ADecVividInnerDemoApiEleven *demo_;
+    ADecVividInnerDemoApiEleven* demo_;
 };
 
 AudioCodecConsumerListener::~AudioCodecConsumerListener()
@@ -114,7 +115,7 @@ AudioCodecConsumerListener::~AudioCodecConsumerListener()
     demo_ = nullptr;
 }
 
-AudioCodecConsumerListener::AudioCodecConsumerListener(ADecVividInnerDemoApiEleven *demo)
+AudioCodecConsumerListener::AudioCodecConsumerListener(ADecVividInnerDemoApiEleven* demo)
 {
     demo_ = demo;
 }
@@ -158,10 +159,10 @@ int32_t ADecVividInnerDemoApiEleven::CreateVividCodec()
         std::cout << "codec == nullptr" << std::endl;
         return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
     }
-    innerBufferQueue_ = Media::AVBufferQueue::Create(DEFAULT_BUFFER_COUNT, Media::MemoryType::SHARED_MEMORY,
-                                                     "Vivid_InnerDemo");
+    innerBufferQueue_ =
+        Media::AVBufferQueue::Create(DEFAULT_BUFFER_COUNT, Media::MemoryType::SHARED_MEMORY, "Vivid_InnerDemo");
     meta = std::make_shared<Media::Meta>();
-    return  AVCodecServiceErrCode::AVCS_ERR_OK;
+    return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
 int32_t ADecVividInnerDemoApiEleven::ProcessVivid()
@@ -189,7 +190,7 @@ int32_t ADecVividInnerDemoApiEleven::ProcessVivid()
     InputFunc();
     inputFile_->close();
     outputFile_->close();
-    return  AVCodecServiceErrCode::AVCS_ERR_OK;
+    return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
 int32_t ADecVividInnerDemoApiEleven::ProcessVivid24Bit()
@@ -220,7 +221,7 @@ int32_t ADecVividInnerDemoApiEleven::ProcessVivid24Bit()
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t ADecVividInnerDemoApiEleven::GetFileSize(const std::string &filePath)
+int32_t ADecVividInnerDemoApiEleven::GetFileSize(const std::string& filePath)
 {
     std::ifstream file(filePath, std::ios::binary | std::ios::ate);
     if (!file) {
@@ -282,7 +283,7 @@ void ADecVividInnerDemoApiEleven::InputFunc()
         if (inputBuffer == nullptr) {
             break;
         }
-        inputFile_->read(reinterpret_cast<char *>(&size), sizeof(size));
+        inputFile_->read(reinterpret_cast<char*>(&size), sizeof(size));
         if (inputFile_->eof() || inputFile_->gcount() == 0 || size == 0) {
             inputBuffer->memory_->SetSize(1);
             inputBuffer->flag_ = AVCODEC_BUFFER_FLAGS_EOS;
@@ -293,11 +294,11 @@ void ADecVividInnerDemoApiEleven::InputFunc()
         if (inputFile_->gcount() != sizeof(size)) {
             return;
         }
-        inputFile_->read(reinterpret_cast<char *>(&pts), sizeof(pts));
+        inputFile_->read(reinterpret_cast<char*>(&pts), sizeof(pts));
         if (inputFile_->gcount() != sizeof(pts)) {
             return;
         }
-        inputFile_->read((char *)inputBuffer->memory_->GetAddr(), size);
+        inputFile_->read((char*)inputBuffer->memory_->GetAddr(), size);
         if (inputFile_->gcount() != size) {
             return;
         }
@@ -324,8 +325,7 @@ void ADecVividInnerDemoApiEleven::OutputFunc()
             std::cout << "OutputFunc OH_AVBuffer is nullptr" << std::endl;
             break;
         }
-        outputFile_->write(reinterpret_cast<char *>(outputBuffer->memory_->GetAddr()),
-            outputBuffer->memory_->GetSize());
+        outputFile_->write(reinterpret_cast<char*>(outputBuffer->memory_->GetAddr()), outputBuffer->memory_->GetSize());
         if (outputBuffer != nullptr &&
             (outputBuffer->flag_ == AVCODEC_BUFFER_FLAGS_EOS || outputBuffer->memory_->GetSize() == 0)) {
             std::cout << "out eos" << std::endl;

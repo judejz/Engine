@@ -24,7 +24,6 @@
 #include "directory_ex.h"
 #include "aw_common.h"
 
-
 using namespace std;
 using namespace OHOS;
 using namespace Media;
@@ -33,9 +32,9 @@ using namespace PlayerTestParam;
 namespace OHOS {
 namespace Media {
 namespace PlayerTestParam {
-int32_t WriteDataToFile(const std::string &path, const std::uint8_t *data, std::size_t size)
+int32_t WriteDataToFile(const std::string& path, const std::uint8_t* data, std::size_t size)
 {
-    FILE *file = nullptr;
+    FILE* file = nullptr;
     file = fopen(path.c_str(), "w+");
     if (file == nullptr) {
         return -1;
@@ -58,6 +57,6 @@ int32_t ProduceRandomNumberCrypt(void)
     close(fd);
     return r;
 }
-}
-}
-}
+} // namespace PlayerTestParam
+} // namespace Media
+} // namespace OHOS

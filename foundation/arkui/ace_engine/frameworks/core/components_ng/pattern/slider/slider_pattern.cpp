@@ -268,13 +268,12 @@ bool SliderPattern::AtTouchPanArea(const Offset& offsetInFrame)
     auto offset = Offset(offsetInFrame.GetX() - contentOffset.GetX(), offsetInFrame.GetY() - contentOffset.GetY());
     float sideHotSizeX = blockHotSize_.Width() * HALF;
     float sideHotSizeY = blockHotSize_.Height() * HALF;
-    return !(circleCenter_.GetX() - sideHotSizeX > offset.GetX() ||
-        circleCenter_.GetY() - sideHotSizeY > offset.GetY() ||
-        circleCenter_.GetX() + sideHotSizeX < offset.GetX() ||
-        circleCenter_.GetY() + sideHotSizeY < offset.GetY());
+    return !(
+        circleCenter_.GetX() - sideHotSizeX > offset.GetX() || circleCenter_.GetY() - sideHotSizeY > offset.GetY() ||
+        circleCenter_.GetX() + sideHotSizeX < offset.GetX() || circleCenter_.GetY() + sideHotSizeY < offset.GetY());
 }
 
-bool SliderPattern::AtPanArea(const Offset &offset, const SourceType &sourceType)
+bool SliderPattern::AtPanArea(const Offset& offset, const SourceType& sourceType)
 {
     auto sliderPaintProperty = GetPaintProperty<SliderPaintProperty>();
     CHECK_NULL_RETURN(sliderPaintProperty, false);
@@ -282,10 +281,10 @@ bool SliderPattern::AtPanArea(const Offset &offset, const SourceType &sourceType
     CHECK_NULL_RETURN(sliderLayoutProperty, false);
     auto sliderMode = sliderLayoutProperty->GetSliderMode().value_or(SliderModel::SliderMode::OUTSET);
     if (sliderPaintProperty->GetSliderInteractionModeValue(SliderModelNG::SliderInteraction::SLIDE_AND_CLICK) ==
-        SliderModelNG::SliderInteraction::SLIDE_AND_CLICK &&
+            SliderModelNG::SliderInteraction::SLIDE_AND_CLICK &&
         (sliderPaintProperty->GetBlockTypeValue(SliderModelNG::BlockStyleType::DEFAULT) !=
-        SliderModelNG::BlockStyleType::DEFAULT ||
-        sliderMode == SliderModel::SliderMode::NONE)) {
+                SliderModelNG::BlockStyleType::DEFAULT ||
+            sliderMode == SliderModel::SliderMode::NONE)) {
         return false;
     }
     bool flag = false;
@@ -646,7 +645,8 @@ void SliderPattern::InitPanEvent(const RefPtr<GestureEventHub>& gestureHub)
         }
         return;
     }
-    if (direction_ == GetDirection() && panEvent_) return;
+    if (direction_ == GetDirection() && panEvent_)
+        return;
     direction_ = GetDirection();
     auto actionStartTask = [weak = WeakClaim(this)](const GestureEvent& info) {
         TAG_LOGD(AceLogTag::ACE_SELECT_COMPONENT, "slider handle action start");
@@ -1089,10 +1089,10 @@ void SliderPattern::GetSelectPosition(
         start = direction_ == Axis::HORIZONTAL
                     ? PointF(offset.GetX() + borderBlank_ + sliderLength_, offset.GetY() + centerWidth)
                     : PointF(offset.GetX() + centerWidth, offset.GetY() + borderBlank_ + sliderLength_);
-        end =
-            direction_ == Axis::HORIZONTAL ?
-                PointF(offset.GetX() + borderBlank_ + sliderLength_ - sliderSelectLength, offset.GetY() + centerWidth) :
-                PointF(offset.GetX() + centerWidth, offset.GetY() + borderBlank_ + sliderLength_ - sliderSelectLength);
+        end = direction_ == Axis::HORIZONTAL ? PointF(offset.GetX() + borderBlank_ + sliderLength_ - sliderSelectLength,
+                                                   offset.GetY() + centerWidth)
+                                             : PointF(offset.GetX() + centerWidth,
+                                                   offset.GetY() + borderBlank_ + sliderLength_ - sliderSelectLength);
     }
     parameters.selectStart = start;
     parameters.selectEnd = end;
@@ -1123,9 +1123,10 @@ void SliderPattern::GetCirclePosition(
                      : PointF(offset.GetX() + centerWidth, offset.GetY() + borderBlank_ + sliderSelectLength);
     } else {
         center =
-            direction_ == Axis::HORIZONTAL ?
-                PointF(offset.GetX() + borderBlank_ + sliderLength_ - sliderSelectLength, offset.GetY() + centerWidth) :
-                PointF(offset.GetX() + centerWidth, offset.GetY() + borderBlank_ + sliderLength_ - sliderSelectLength);
+            direction_ == Axis::HORIZONTAL
+                ? PointF(offset.GetX() + borderBlank_ + sliderLength_ - sliderSelectLength, offset.GetY() + centerWidth)
+                : PointF(
+                      offset.GetX() + centerWidth, offset.GetY() + borderBlank_ + sliderLength_ - sliderSelectLength);
     }
     parameters.circleCenter = center;
 }
@@ -1140,7 +1141,8 @@ void SliderPattern::UpdateBlock()
     CHECK_NULL_VOID(sliderLayoutProperty);
     auto sliderMode = sliderLayoutProperty->GetSliderModeValue(SliderModel::SliderMode::OUTSET);
     if (sliderPaintProperty->GetBlockTypeValue(SliderModelNG::BlockStyleType::DEFAULT) ==
-        SliderModelNG::BlockStyleType::IMAGE && sliderMode != SliderModel::SliderMode::NONE) {
+            SliderModelNG::BlockStyleType::IMAGE &&
+        sliderMode != SliderModel::SliderMode::NONE) {
         if (imageFrameNode_ == nullptr) {
             auto imageId = ElementRegister::GetInstance()->MakeUniqueId();
             imageFrameNode_ =
@@ -1374,7 +1376,7 @@ void SliderPattern::RegisterVisibleAreaChange()
     };
     auto host = GetHost();
     CHECK_NULL_VOID(host);
-    std::vector<double> ratioList = {0.0};
+    std::vector<double> ratioList = { 0.0 };
     pipeline->AddVisibleAreaChangeNode(host, ratioList, callback, false, true);
     pipeline->AddWindowStateChangedCallback(host->GetId());
     pipeline->AddWindowSizeChangeCallback(host->GetId());

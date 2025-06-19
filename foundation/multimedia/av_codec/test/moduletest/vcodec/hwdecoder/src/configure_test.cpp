@@ -21,7 +21,6 @@
 #include "avcodec_codec_name.h"
 #include "native_avcapability.h"
 
-
 using namespace std;
 using namespace OHOS;
 using namespace OHOS::Media;
@@ -41,15 +40,15 @@ public:
     int32_t Stop();
 
 protected:
-    const char *INP_DIR_720_30 = "/data/test/media/1280_720_30_10Mb.h264";
-    const char *INP_DIR_1080_30 = "/data/test/media/1920_1080_10_30Mb.h264";
+    const char* INP_DIR_720_30 = "/data/test/media/1280_720_30_10Mb.h264";
+    const char* INP_DIR_1080_30 = "/data/test/media/1920_1080_10_30Mb.h264";
 };
 } // namespace Media
 } // namespace OHOS
 
 namespace {
-static OH_AVCapability *cap = nullptr;
-static OH_AVCapability *cap_hevc = nullptr;
+static OH_AVCapability* cap = nullptr;
+static OH_AVCapability* cap_hevc = nullptr;
 static string g_codecName = "";
 static string g_codecNameHEVC = "";
 constexpr int32_t DEFAULT_WIDTH = 1920;
@@ -67,8 +66,7 @@ void HwdecConfigureNdkTest::SetUpTestCase()
 }
 void HwdecConfigureNdkTest::TearDownTestCase() {}
 void HwdecConfigureNdkTest::SetUp() {}
-void HwdecConfigureNdkTest::TearDown() {
-}
+void HwdecConfigureNdkTest::TearDown() {}
 
 namespace {
 /**
@@ -78,9 +76,9 @@ namespace {
  */
 HWTEST_F(HwdecConfigureNdkTest, VIDEO_HWDEC_CONFIGURE_0010, TestSize.Level1)
 {
-    OH_AVCodec *vdec = OH_VideoDecoder_CreateByName(g_codecName.c_str());
+    OH_AVCodec* vdec = OH_VideoDecoder_CreateByName(g_codecName.c_str());
     ASSERT_NE(NULL, vdec);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     ASSERT_NE(NULL, format);
     (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, DEFAULT_WIDTH);
     (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, DEFAULT_HEIGHT);
@@ -98,9 +96,9 @@ HWTEST_F(HwdecConfigureNdkTest, VIDEO_HWDEC_CONFIGURE_0010, TestSize.Level1)
  */
 HWTEST_F(HwdecConfigureNdkTest, VIDEO_HWDEC_CONFIGURE_0020, TestSize.Level1)
 {
-    OH_AVCodec *vdec = OH_VideoDecoder_CreateByName(g_codecName.c_str());
+    OH_AVCodec* vdec = OH_VideoDecoder_CreateByName(g_codecName.c_str());
     ASSERT_NE(NULL, vdec);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     ASSERT_NE(NULL, format);
     (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, DEFAULT_WIDTH);
     (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, DEFAULT_HEIGHT);
@@ -118,9 +116,9 @@ HWTEST_F(HwdecConfigureNdkTest, VIDEO_HWDEC_CONFIGURE_0020, TestSize.Level1)
  */
 HWTEST_F(HwdecConfigureNdkTest, VIDEO_HWDEC_CONFIGURE_0030, TestSize.Level1)
 {
-    OH_AVCodec *vdec = OH_VideoDecoder_CreateByName(g_codecNameHEVC.c_str());
+    OH_AVCodec* vdec = OH_VideoDecoder_CreateByName(g_codecNameHEVC.c_str());
     ASSERT_NE(NULL, vdec);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     ASSERT_NE(NULL, format);
     (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, DEFAULT_WIDTH);
     (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, DEFAULT_HEIGHT);
@@ -138,9 +136,9 @@ HWTEST_F(HwdecConfigureNdkTest, VIDEO_HWDEC_CONFIGURE_0030, TestSize.Level1)
  */
 HWTEST_F(HwdecConfigureNdkTest, VIDEO_HWDEC_CONFIGURE_0040, TestSize.Level1)
 {
-    OH_AVCodec *vdec = OH_VideoDecoder_CreateByName(g_codecNameHEVC.c_str());
+    OH_AVCodec* vdec = OH_VideoDecoder_CreateByName(g_codecNameHEVC.c_str());
     ASSERT_NE(NULL, vdec);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     ASSERT_NE(NULL, format);
     (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, DEFAULT_WIDTH);
     (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, DEFAULT_HEIGHT);
@@ -150,4 +148,4 @@ HWTEST_F(HwdecConfigureNdkTest, VIDEO_HWDEC_CONFIGURE_0040, TestSize.Level1)
     OH_VideoDecoder_Destroy(vdec);
     OH_AVFormat_Destroy(format);
 }
-}
+} // namespace

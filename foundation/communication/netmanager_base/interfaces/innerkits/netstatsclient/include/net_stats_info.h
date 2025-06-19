@@ -20,7 +20,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 struct NET_SYMBOL_VISIBLE NetStatsInfo final : public Parcelable {
     uint32_t uid_ = 0;
     std::string iface_;
@@ -33,9 +33,9 @@ struct NET_SYMBOL_VISIBLE NetStatsInfo final : public Parcelable {
 
     inline const std::string UidData() const
     {
-        return std::to_string(uid_) + "," + ident_ + "," + iface_ + "," + std::to_string(date_) +
-               "," + std::to_string(rxBytes_) + "," + std::to_string(rxPackets_) + "," + std::to_string(txBytes_) +
-               "," + std::to_string(txPackets_);
+        return std::to_string(uid_) + "," + ident_ + "," + iface_ + "," + std::to_string(date_) + "," +
+               std::to_string(rxBytes_) + "," + std::to_string(rxPackets_) + "," + std::to_string(txBytes_) + "," +
+               std::to_string(txPackets_);
     }
 
     inline const std::string IfaceData() const
@@ -49,7 +49,7 @@ struct NET_SYMBOL_VISIBLE NetStatsInfo final : public Parcelable {
         return rxBytes_ + txBytes_;
     }
 
-    inline bool Equals(const NetStatsInfo &info) const
+    inline bool Equals(const NetStatsInfo& info) const
     {
         return info.uid_ == uid_ && info.iface_ == iface_;
     }
@@ -59,7 +59,7 @@ struct NET_SYMBOL_VISIBLE NetStatsInfo final : public Parcelable {
         return rxBytes_ == 0 && rxPackets_ == 0 && txBytes_ == 0 && txPackets_ == 0;
     }
 
-    const NetStatsInfo operator-(const NetStatsInfo &other) const
+    const NetStatsInfo operator-(const NetStatsInfo& other) const
     {
         NetStatsInfo info;
         info.uid_ = other.uid_;
@@ -72,7 +72,7 @@ struct NET_SYMBOL_VISIBLE NetStatsInfo final : public Parcelable {
         return info;
     }
 
-    NetStatsInfo &operator+=(const NetStatsInfo &other)
+    NetStatsInfo& operator+=(const NetStatsInfo& other)
     {
         rxPackets_ += other.rxPackets_;
         rxBytes_ += other.rxBytes_;
@@ -81,13 +81,13 @@ struct NET_SYMBOL_VISIBLE NetStatsInfo final : public Parcelable {
         return *this;
     }
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Marshalling(Parcel &parcel, const NetStatsInfo &stats);
-    static bool Marshalling(Parcel &parcel, const std::vector<NetStatsInfo> &statsInfos);
-    static bool Marshalling(Parcel &parcel, const std::unordered_map<uint32_t, NetStatsInfo> &statsInfos);
-    static bool Unmarshalling(Parcel &parcel, NetStatsInfo &stats);
-    static bool Unmarshalling(Parcel &parcel, std::vector<NetStatsInfo> &statsInfos);
-    static bool Unmarshalling(Parcel &parcel, std::unordered_map<uint32_t, NetStatsInfo> &statsInfos);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Marshalling(Parcel& parcel, const NetStatsInfo& stats);
+    static bool Marshalling(Parcel& parcel, const std::vector<NetStatsInfo>& statsInfos);
+    static bool Marshalling(Parcel& parcel, const std::unordered_map<uint32_t, NetStatsInfo>& statsInfos);
+    static bool Unmarshalling(Parcel& parcel, NetStatsInfo& stats);
+    static bool Unmarshalling(Parcel& parcel, std::vector<NetStatsInfo>& statsInfos);
+    static bool Unmarshalling(Parcel& parcel, std::unordered_map<uint32_t, NetStatsInfo>& statsInfos);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

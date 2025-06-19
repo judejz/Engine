@@ -29,9 +29,7 @@ namespace OHOS {
 namespace Media {
 class RingBuffer {
 public:
-    explicit RingBuffer(size_t bufferSize) : bufferSize_(bufferSize)
-    {
-    }
+    explicit RingBuffer(size_t bufferSize) : bufferSize_(bufferSize) {}
 
     ~RingBuffer() = default;
 
@@ -64,12 +62,12 @@ public:
         } else {
             (void)memcpy_s(ptr, bufferSize_ - index, buffer_.get() + index, bufferSize_ - index);
             (void)memcpy_s(((uint8_t*)ptr) + (bufferSize_ - index), available - (bufferSize_ - index), buffer_.get(),
-                           available - (bufferSize_ - index));
+                available - (bufferSize_ - index));
         }
         head_ += available;
         mediaOffset_ += available;
-        MEDIA_LOG_DD("ReadBuffer finish available is " PUBLIC_LOG_ZU ", mediaOffset_ " PUBLIC_LOG_U64, available,
-            mediaOffset_);
+        MEDIA_LOG_DD(
+            "ReadBuffer finish available is " PUBLIC_LOG_ZU ", mediaOffset_ " PUBLIC_LOG_U64, available, mediaOffset_);
         writeCondition_.NotifyOne();
         return available;
     }
@@ -93,7 +91,7 @@ public:
         } else {
             (void)memcpy_s(buffer_.get() + index, bufferSize_ - index, ptr, bufferSize_ - index);
             (void)memcpy_s(buffer_.get(), writeSize - (bufferSize_ - index), ((uint8_t*)ptr) + bufferSize_ - index,
-                           writeSize - (bufferSize_ - index));
+                writeSize - (bufferSize_ - index));
         }
         tail_ += writeSize;
         writeCondition_.NotifyOne();
@@ -139,8 +137,8 @@ public:
     bool Seek(uint64_t offset)
     {
         OSAL::ScopedLock lck(writeMutex_);
-        MEDIA_LOG_I("Seek: buffer size " PUBLIC_LOG_ZU ", offset " PUBLIC_LOG_U64
-                    ", mediaOffset_ " PUBLIC_LOG_U64, GetSize(), offset, mediaOffset_);
+        MEDIA_LOG_I("Seek: buffer size " PUBLIC_LOG_ZU ", offset " PUBLIC_LOG_U64 ", mediaOffset_ " PUBLIC_LOG_U64,
+            GetSize(), offset, mediaOffset_);
         bool result = false;
         if (offset >= mediaOffset_ && offset - mediaOffset_ < GetSize()) {
             head_ += offset - mediaOffset_;
@@ -149,15 +147,16 @@ public:
         writeCondition_.NotifyOne();
         return result;
     }
+
 private:
     const size_t bufferSize_;
     std::unique_ptr<uint8_t[]> buffer_;
-    size_t head_ {0}; // head
-    size_t tail_ {0}; // tail
+    size_t head_ { 0 }; // head
+    size_t tail_ { 0 }; // tail
     OSAL::Mutex writeMutex_ {};
     OSAL::ConditionVariable writeCondition_ {};
-    bool isActive_ {true};
-    uint64_t mediaOffset_ {0};
+    bool isActive_ { true };
+    uint64_t mediaOffset_ { 0 };
 };
 } // namespace Media
 } // namespace OHOS

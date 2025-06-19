@@ -32,9 +32,9 @@ class RecorderSetAudioEncoderFuzzer : public TestRecorder {
 public:
     RecorderSetAudioEncoderFuzzer();
     ~RecorderSetAudioEncoderFuzzer();
-    bool FuzzRecorderSetAudioEncoder(uint8_t *data, size_t size);
+    bool FuzzRecorderSetAudioEncoder(uint8_t* data, size_t size);
 };
-}
-bool FuzzTestRecorderSetAudioEncoder(uint8_t *data, size_t size);
-}
+} // namespace Media
+bool FuzzTestRecorderSetAudioEncoder(uint8_t* data, size_t size);
+} // namespace OHOS
 #endif

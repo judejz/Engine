@@ -35,111 +35,41 @@ void AudioPolicyTest::SetUp(void) {}
 
 void AudioPolicyTest::TearDown(void) {}
 
-void AudioRingerModeCallbackTest::OnRingerModeUpdated(const AudioRingerMode &ringerMode)
+void AudioRingerModeCallbackTest::OnRingerModeUpdated(const AudioRingerMode& ringerMode)
 {
     ringerMode_ = ringerMode;
 }
 
 namespace {
-const PolicyParam VOLUME_PARAMS[] = {
-    {
-        .volume = 8,
-        .streamType = STREAM_MUSIC
-    },
-    {
-        .volume = 8,
-        .streamType = STREAM_RING
-    }
-};
+const PolicyParam VOLUME_PARAMS[] = { { .volume = 8, .streamType = STREAM_MUSIC },
+    { .volume = 8, .streamType = STREAM_RING } };
 
-const PolicyParam MUTE_PARAMS[] = {
-    {
-        .streamType = STREAM_MUSIC,
-        .mute = true
-    },
-    {
-        .streamType = STREAM_MUSIC,
-        .mute = false
-    }
-};
+const PolicyParam MUTE_PARAMS[] = { { .streamType = STREAM_MUSIC, .mute = true },
+    { .streamType = STREAM_MUSIC, .mute = false } };
 
-const PolicyParam STREAM_PARAMS[] = {
-    {
-        .streamType = STREAM_MUSIC,
-        .active = true
-    },
-    {
-        .streamType = STREAM_RING,
-        .active = false
-    }
-};
+const PolicyParam STREAM_PARAMS[] = { { .streamType = STREAM_MUSIC, .active = true },
+    { .streamType = STREAM_RING, .active = false } };
 
 const PolicyParam RINGER_MODE_PARAMS[] = {
-    {
-        .ringerMode = RINGER_MODE_NORMAL
-    },
-    {
-        .ringerMode = RINGER_MODE_SILENT
-    },
-    {
-        .ringerMode = RINGER_MODE_VIBRATE
-    },
+    { .ringerMode = RINGER_MODE_NORMAL },
+    { .ringerMode = RINGER_MODE_SILENT },
+    { .ringerMode = RINGER_MODE_VIBRATE },
 };
 
-const PolicyParam MIC_MUTE_PARAMS[] = {
-    {
-        .mute = true
-    },
-    {
-        .mute = false
-    }
-};
+const PolicyParam MIC_MUTE_PARAMS[] = { { .mute = true }, { .mute = false } };
 
-const PolicyParam VOLUME_RANGE_PARAMS[] = {
-    {
-        .streamType = STREAM_MUSIC
-    },
-    {
-        .streamType = STREAM_RING
-    }
-};
+const PolicyParam VOLUME_RANGE_PARAMS[] = { { .streamType = STREAM_MUSIC }, { .streamType = STREAM_RING } };
 
-const PolicyParam AUDIO_PARAMS[] = {
-    {
-        .key = "sampling_rate",
-        .value = "8000"
-    },
-    {
-        .key = "sampling_rate",
-        .value = "44100"
-    },
-    {
-        .key = "sampling_rate",
-        .value = "96000"
-    }
-};
+const PolicyParam AUDIO_PARAMS[] = { { .key = "sampling_rate", .value = "8000" },
+    { .key = "sampling_rate", .value = "44100" }, { .key = "sampling_rate", .value = "96000" } };
 
 const PolicyParam DEVICES_PARAMS[] = {
-    {
-        .deviceType = DEVICE_TYPE_MIC,
-        .deviceFlag = INPUT_DEVICES_FLAG,
-        .deviceRole = INPUT_DEVICE
-    },
-    {
-        .deviceType = DEVICE_TYPE_SPEAKER,
-        .deviceFlag = OUTPUT_DEVICES_FLAG,
-        .deviceRole = OUTPUT_DEVICE
-    }
+    { .deviceType = DEVICE_TYPE_MIC, .deviceFlag = INPUT_DEVICES_FLAG, .deviceRole = INPUT_DEVICE },
+    { .deviceType = DEVICE_TYPE_SPEAKER, .deviceFlag = OUTPUT_DEVICES_FLAG, .deviceRole = OUTPUT_DEVICE }
 };
 
-const PolicyParam AUDIO_SCENE_PARAMS[] = {
-    {
-        .audioScene = AUDIO_SCENE_DEFAULT
-    },
-    {
-        .audioScene = AUDIO_SCENE_PHONE_CHAT
-    }
-};
+const PolicyParam AUDIO_SCENE_PARAMS[] = { { .audioScene = AUDIO_SCENE_DEFAULT },
+    { .audioScene = AUDIO_SCENE_PHONE_CHAT } };
 } // namespace
 
 /*
@@ -152,16 +82,12 @@ HWTEST_P(AudioPolicySetVolumeTest, SetVolume, TestSize.Level1)
 {
     PolicyParam params = GetParam();
 
-    AudioVolumeType volumeType
-        = static_cast<AudioVolumeType>(params.streamType);
+    AudioVolumeType volumeType = static_cast<AudioVolumeType>(params.streamType);
     float volume = params.volume;
     EXPECT_EQ(AUDIO_OK, AudioSystemManager::GetInstance()->SetVolume(volumeType, volume));
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    SetVolume,
-    AudioPolicySetVolumeTest,
-    ValuesIn(VOLUME_PARAMS));
+INSTANTIATE_TEST_SUITE_P(SetVolume, AudioPolicySetVolumeTest, ValuesIn(VOLUME_PARAMS));
 
 /*
  * Get Volume
@@ -172,18 +98,14 @@ class AudioPolicyGetVolumeTest : public AudioPolicyTest {};
 HWTEST_P(AudioPolicyGetVolumeTest, GetVolume, TestSize.Level1)
 {
     PolicyParam params = GetParam();
-    AudioVolumeType volumeType
-        = static_cast<AudioVolumeType>(params.streamType);
+    AudioVolumeType volumeType = static_cast<AudioVolumeType>(params.streamType);
     float volume = params.volume;
 
     EXPECT_EQ(AUDIO_OK, AudioSystemManager::GetInstance()->SetVolume(volumeType, volume));
     EXPECT_EQ(volume, AudioSystemManager::GetInstance()->GetVolume(volumeType));
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    GetVolume,
-    AudioPolicyGetVolumeTest,
-    ValuesIn(VOLUME_PARAMS));
+INSTANTIATE_TEST_SUITE_P(GetVolume, AudioPolicyGetVolumeTest, ValuesIn(VOLUME_PARAMS));
 
 /*
  * Set Mute
@@ -194,17 +116,13 @@ class AudioPolicySetMuteTest : public AudioPolicyTest {};
 HWTEST_P(AudioPolicySetMuteTest, SetMute, TestSize.Level1)
 {
     PolicyParam params = GetParam();
-    AudioVolumeType volumeType
-        = static_cast<AudioVolumeType>(params.streamType);
+    AudioVolumeType volumeType = static_cast<AudioVolumeType>(params.streamType);
     bool mute = params.mute;
 
     EXPECT_EQ(AUDIO_OK, AudioSystemManager::GetInstance()->SetMute(volumeType, mute));
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    SetMute,
-    AudioPolicySetMuteTest,
-    ValuesIn(MUTE_PARAMS));
+INSTANTIATE_TEST_SUITE_P(SetMute, AudioPolicySetMuteTest, ValuesIn(MUTE_PARAMS));
 
 /*
  * Set Ringer Mode
@@ -220,11 +138,7 @@ HWTEST_P(AudioPolicySetRingerModeTest, SetRingerMode, TestSize.Level1)
     EXPECT_EQ(AUDIO_OK, AudioSystemManager::GetInstance()->SetRingerMode(ringerMode));
 }
 
-
-INSTANTIATE_TEST_SUITE_P(
-    SetRingerMode,
-    AudioPolicySetRingerModeTest,
-    ValuesIn(RINGER_MODE_PARAMS));
+INSTANTIATE_TEST_SUITE_P(SetRingerMode, AudioPolicySetRingerModeTest, ValuesIn(RINGER_MODE_PARAMS));
 
 /*
  * Get Ringer Mode
@@ -241,10 +155,7 @@ HWTEST_P(AudioPolicyGetRingerModeTest, GetRingerMode, TestSize.Level1)
     EXPECT_EQ(ringerMode, AudioSystemManager::GetInstance()->GetRingerMode());
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    GetRingerMode,
-    AudioPolicyGetRingerModeTest,
-    ValuesIn(RINGER_MODE_PARAMS));
+INSTANTIATE_TEST_SUITE_P(GetRingerMode, AudioPolicyGetRingerModeTest, ValuesIn(RINGER_MODE_PARAMS));
 
 /*
  * Check ringer mode callback
@@ -258,7 +169,7 @@ HWTEST_P(AudioPolicySetRingerModeCallbackTest, SetRingerModeCallback, TestSize.L
     PolicyParam params = GetParam();
     AudioRingerMode ringerMode = params.ringerMode;
 
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
 
     shared_ptr<AudioRingerModeCallbackTest> ringerModeCB = std::make_shared<AudioRingerModeCallbackTest>();
     ret = audioSystemMgr->SetRingerModeCallback(1, ringerModeCB);
@@ -272,10 +183,7 @@ HWTEST_P(AudioPolicySetRingerModeCallbackTest, SetRingerModeCallback, TestSize.L
     EXPECT_EQ(SUCCESS, ret);
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    SetRingerModeCallback,
-    AudioPolicySetRingerModeCallbackTest,
-    ValuesIn(RINGER_MODE_PARAMS));
+INSTANTIATE_TEST_SUITE_P(SetRingerModeCallback, AudioPolicySetRingerModeCallbackTest, ValuesIn(RINGER_MODE_PARAMS));
 
 /*
  * Set microphone mute
@@ -291,10 +199,7 @@ HWTEST_P(AudioPolicySetMicrophoneMuteTest, SetMicrophoneMute, TestSize.Level1)
     EXPECT_EQ(AUDIO_OK, AudioSystemManager::GetInstance()->SetMicrophoneMute(mute));
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    SetMicrophoneMute,
-    AudioPolicySetMicrophoneMuteTest,
-    ValuesIn(MIC_MUTE_PARAMS));
+INSTANTIATE_TEST_SUITE_P(SetMicrophoneMute, AudioPolicySetMicrophoneMuteTest, ValuesIn(MIC_MUTE_PARAMS));
 
 /*
  * Is Microphone Mute
@@ -310,10 +215,7 @@ HWTEST_P(AudioPolicyGetMicrophoneMuteTest, IsMicrophoneMute, TestSize.Level1)
     EXPECT_EQ(AUDIO_OK, AudioSystemManager::GetInstance()->SetMicrophoneMute(mute));
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    IsMicrophoneMute,
-    AudioPolicyGetMicrophoneMuteTest,
-    ValuesIn(MIC_MUTE_PARAMS));
+INSTANTIATE_TEST_SUITE_P(IsMicrophoneMute, AudioPolicyGetMicrophoneMuteTest, ValuesIn(MIC_MUTE_PARAMS));
 
 /*
  * Check volume range
@@ -324,28 +226,20 @@ class AudioPolicyVolumeRangeTest : public AudioPolicyTest {};
 HWTEST_P(AudioPolicyVolumeRangeTest, GetMaxVolume, TestSize.Level1)
 {
     PolicyParam params = GetParam();
-    AudioVolumeType volumeType
-        = static_cast<AudioVolumeType>(params.streamType);
+    AudioVolumeType volumeType = static_cast<AudioVolumeType>(params.streamType);
     EXPECT_EQ(15, AudioSystemManager::GetInstance()->GetMaxVolume(volumeType));
 }
 
 HWTEST_P(AudioPolicyVolumeRangeTest, GetMinVolume, TestSize.Level1)
 {
     PolicyParam params = GetParam();
-    AudioVolumeType volumeType
-        = static_cast<AudioVolumeType>(params.streamType);
+    AudioVolumeType volumeType = static_cast<AudioVolumeType>(params.streamType);
     EXPECT_EQ(0, AudioSystemManager::GetInstance()->GetMinVolume(volumeType));
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    GetMaxVolume,
-    AudioPolicyVolumeRangeTest,
-    ValuesIn(VOLUME_RANGE_PARAMS));
+INSTANTIATE_TEST_SUITE_P(GetMaxVolume, AudioPolicyVolumeRangeTest, ValuesIn(VOLUME_RANGE_PARAMS));
 
-INSTANTIATE_TEST_SUITE_P(
-    GetMinVolume,
-    AudioPolicyVolumeRangeTest,
-    ValuesIn(VOLUME_RANGE_PARAMS));
+INSTANTIATE_TEST_SUITE_P(GetMinVolume, AudioPolicyVolumeRangeTest, ValuesIn(VOLUME_RANGE_PARAMS));
 
 /*
  * Check volume range
@@ -360,10 +254,7 @@ HWTEST_P(AudioPolicyAudioParameterTest, SetAudioParameter, TestSize.Level1)
     EXPECT_EQ(params.value, AudioSystemManager::GetInstance()->GetAudioParameter(params.key));
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    SetAudioParameter,
-    AudioPolicyAudioParameterTest,
-    ValuesIn(AUDIO_PARAMS));
+INSTANTIATE_TEST_SUITE_P(SetAudioParameter, AudioPolicyAudioParameterTest, ValuesIn(AUDIO_PARAMS));
 
 HWTEST_P(AudioPolicyAudioParameterTest, GetAudioParameter, TestSize.Level1)
 {
@@ -372,10 +263,7 @@ HWTEST_P(AudioPolicyAudioParameterTest, GetAudioParameter, TestSize.Level1)
     EXPECT_EQ(params.value, AudioSystemManager::GetInstance()->GetAudioParameter(params.key));
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    GetAudioParameter,
-    AudioPolicyAudioParameterTest,
-    ValuesIn(AUDIO_PARAMS));
+INSTANTIATE_TEST_SUITE_P(GetAudioParameter, AudioPolicyAudioParameterTest, ValuesIn(AUDIO_PARAMS));
 
 /*
  * Check set audio scene
@@ -393,10 +281,7 @@ HWTEST_P(AudioPolicySetAudioSceneTest, SetAudioScene, TestSize.Level1)
     EXPECT_EQ(SUCCESS, ret);
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    SetAudioScene,
-    AudioPolicySetAudioSceneTest,
-    ValuesIn(AUDIO_SCENE_PARAMS));
+INSTANTIATE_TEST_SUITE_P(SetAudioScene, AudioPolicySetAudioSceneTest, ValuesIn(AUDIO_SCENE_PARAMS));
 
 /*
  * Check get audio scene
@@ -419,10 +304,7 @@ HWTEST_P(AudioPolicyGetAudioSceneTest, GetAudioScene, TestSize.Level1)
     EXPECT_EQ(SUCCESS, ret);
 }
 
-INSTANTIATE_TEST_SUITE_P(
-    GetAudioScene,
-    AudioPolicyGetAudioSceneTest,
-    ValuesIn(AUDIO_SCENE_PARAMS));
+INSTANTIATE_TEST_SUITE_P(GetAudioScene, AudioPolicyGetAudioSceneTest, ValuesIn(AUDIO_SCENE_PARAMS));
 } // namespace V1_0
 } // namespace AudioStandard
 } // namespace OHOS

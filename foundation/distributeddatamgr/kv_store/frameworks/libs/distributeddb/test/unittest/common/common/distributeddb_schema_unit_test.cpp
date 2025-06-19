@@ -34,27 +34,21 @@ public:
     void TearDown();
 };
 
-void DistributedDBSchemalTest::SetUpTestCase(void)
-{
-}
+void DistributedDBSchemalTest::SetUpTestCase(void) {}
 
-void DistributedDBSchemalTest::TearDownTestCase(void)
-{
-}
+void DistributedDBSchemalTest::TearDownTestCase(void) {}
 
 void DistributedDBSchemalTest::SetUp(void)
 {
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
 }
 
-void DistributedDBSchemalTest::TearDown(void)
-{
-}
+void DistributedDBSchemalTest::TearDown(void) {}
 
 namespace {
 map<string, SchemaAttribute> g_schemaAttrDefTestDataDir;
 
-void CheckSchemaAttribute(const SchemaAttribute &res, const SchemaAttribute &check)
+void CheckSchemaAttribute(const SchemaAttribute& res, const SchemaAttribute& check)
 {
     EXPECT_EQ(res.type, check.type);
     EXPECT_EQ(res.isIndexable, check.isIndexable);
@@ -220,7 +214,7 @@ HWTEST_F(DistributedDBSchemalTest, ParseAndCheckSchemaAttribute001, TestSize.Lev
      * @tc.steps: step2. Call interface
      * @tc.expected: step2. Returns E_OK and parses correctly.
      */
-    for (auto &iter : g_schemaAttrDefTestDataDir) {
+    for (auto& iter : g_schemaAttrDefTestDataDir) {
         SchemaAttribute attributeOut;
         LOGD("Attr : %s", iter.first.c_str());
         EXPECT_EQ(SchemaUtils::ParseAndCheckSchemaAttribute(iter.first, attributeOut), E_OK);
@@ -240,27 +234,11 @@ HWTEST_F(DistributedDBSchemalTest, ParseAndCheckSchemaAttribute002, TestSize.Lev
     /**
      * @tc.steps: step1. Preset shcema attributes based on definition error.
      */
-    std::vector<std::string> preData = {
-        "",
-        "      ",
-        "$INTEGER",
-        "INTEGER NOT_NULL DEFAULT 1",
-        "STRING \n DEFAULT 'a'",
-        "BOOL,NOT   NULL",
-        "LONG,NOT\tNULL",
-        "BOOL,NOT null",
-        "bool,not null",
-        "BOOL,NOT NULL,default false",
-        "INTEGER,",
-        "BOOL, NOT NULL,",
-        "BOOL, NOT NULL,DEFAULT ",
-        "BOOL, DEFAULT false, NOT NULL",
-        "DEFAULT 1, LONG, NOT NULL",
-        "DEFAULT 1",
-        "NOT NULL, DEFAULT x",
-        ", NOT NULL DEFAULT 1",
-        "LONG, NOT NULL, DEFAULT null"
-    };
+    std::vector<std::string> preData = { "", "      ", "$INTEGER", "INTEGER NOT_NULL DEFAULT 1",
+        "STRING \n DEFAULT 'a'", "BOOL,NOT   NULL", "LONG,NOT\tNULL", "BOOL,NOT null", "bool,not null",
+        "BOOL,NOT NULL,default false", "INTEGER,", "BOOL, NOT NULL,", "BOOL, NOT NULL,DEFAULT ",
+        "BOOL, DEFAULT false, NOT NULL", "DEFAULT 1, LONG, NOT NULL", "DEFAULT 1", "NOT NULL, DEFAULT x",
+        ", NOT NULL DEFAULT 1", "LONG, NOT NULL, DEFAULT null" };
     string overflowDol = to_string(DBL_MAX);
     overflowDol = '1' + overflowDol;
     preData.push_back("DOUBLE, NOT NULL, DEFAULT " + overflowDol);
@@ -275,7 +253,7 @@ HWTEST_F(DistributedDBSchemalTest, ParseAndCheckSchemaAttribute002, TestSize.Lev
      * @tc.steps: step2. Call interface ParseAndCheckSchemaAttribute.
      * @tc.expected: step2. Returns -E_SCHEMA_PARSE_FAIL.
      */
-    for (auto &iter : preData) {
+    for (auto& iter : preData) {
         SchemaAttribute attributeOut;
         LOGD("Attr : %s", iter.c_str());
         EXPECT_EQ(SchemaUtils::ParseAndCheckSchemaAttribute(iter, attributeOut), -E_SCHEMA_PARSE_FAIL);
@@ -304,7 +282,7 @@ HWTEST_F(DistributedDBSchemalTest, ParseAndCheckSchemaAttribute003, TestSize.Lev
      * @tc.steps: step2. Call interface ParseAndCheckSchemaAttribute.
      * @tc.expected: step2. Returns E_OK and parses correctly.
      */
-    for (auto &iter : g_schemaAttrDefTestDataDir) {
+    for (auto& iter : g_schemaAttrDefTestDataDir) {
         SchemaAttribute attributeOut;
         EXPECT_EQ(SchemaUtils::ParseAndCheckSchemaAttribute(iter.first, attributeOut), E_OK);
         CheckSchemaAttribute(iter.second, attributeOut);
@@ -354,7 +332,7 @@ HWTEST_F(DistributedDBSchemalTest, ParseAndCheckSchemaAttribute004, TestSize.Lev
     string overSize(4 * 1024 + 1, 'a');
     preData.push_back("STRING, DEFAULT '" + overSize + "'");
     LOGD("%s", preData[0].c_str());
-    for (auto &iter : preData) {
+    for (auto& iter : preData) {
         SchemaAttribute attributeOut;
         EXPECT_EQ(SchemaUtils::ParseAndCheckSchemaAttribute(iter, attributeOut), -E_SCHEMA_PARSE_FAIL);
     }
@@ -380,7 +358,7 @@ HWTEST_F(DistributedDBSchemalTest, CheckFieldName001, TestSize.Level1)
     };
     string overSize(64, 'a');
     preData.push_back(overSize);
-    for (auto &iter : preData) {
+    for (auto& iter : preData) {
         EXPECT_EQ(SchemaUtils::CheckFieldName(iter), E_OK);
     }
 }
@@ -398,16 +376,10 @@ HWTEST_F(DistributedDBSchemalTest, CheckFieldName002, TestSize.Level1)
      * @tc.steps: step1. Enter the preset incorrect string array into CheckFieldName and check.
      * @tc.expected: step1. Returns -E_SCHEMA_PARSE_FAIL.
      */
-    std::vector<std::string> preData = {
-        "123abc",
-        "$.LONG",
-        "",
-        "     abc",
-        "\tabc"
-    };
+    std::vector<std::string> preData = { "123abc", "$.LONG", "", "     abc", "\tabc" };
     string overSize(65, 'a');
     preData.push_back(overSize);
-    for (auto &iter : preData) {
+    for (auto& iter : preData) {
         EXPECT_EQ(SchemaUtils::CheckFieldName(iter), -E_SCHEMA_PARSE_FAIL);
     }
 }
@@ -425,44 +397,33 @@ HWTEST_F(DistributedDBSchemalTest, ParseAndCheckFieldPath001, TestSize.Level1)
      * @tc.steps: step1. Enter the array of preset correct strings into ParseAndCheckFieldPath and check result.
      * @tc.expected: step1. Returns E_OK and Parse correctly.
      */
-    vector<pair<string, vector<string> > > testPreData {
+    vector<pair<string, vector<string>>> testPreData {
         // test
         // ans
-        {"$.abc.def.fg",
-        {"abc", "def", "fg"}},
+        { "$.abc.def.fg", { "abc", "def", "fg" } },
 
-        {"$.abc._def.fg",
-        {"abc", "_def", "fg"}},
+        { "$.abc._def.fg", { "abc", "_def", "fg" } },
 
-        {"$._.__.___",
-        {"_", "__", "___"}},
+        { "$._.__.___", { "_", "__", "___" } },
 
-        {"$._.__1234.abc455545",
-        {"_", "__1234", "abc455545"}},
+        { "$._.__1234.abc455545", { "_", "__1234", "abc455545" } },
 
-        {" $.abc._def.fg",
-        {"abc", "_def", "fg"}},
+        { " $.abc._def.fg", { "abc", "_def", "fg" } },
 
-        {" $.a.a.a.a",
-        {"a", "a", "a", "a"}},
+        { " $.a.a.a.a", { "a", "a", "a", "a" } },
 
-        {"$.abc._def.fg ",
-        {"abc", "_def", "fg"}},
+        { "$.abc._def.fg ", { "abc", "_def", "fg" } },
 
-        {"  $.abc._def.fg   ",
-        {"abc", "_def", "fg"}},
+        { "  $.abc._def.fg   ", { "abc", "_def", "fg" } },
 
-        {"\t$.abc.def.fg ",
-        {"abc", "def", "fg"}},
+        { "\t$.abc.def.fg ", { "abc", "def", "fg" } },
 
-        {" $.abc.def.fg\r\t",
-        {"abc", "def", "fg"}},
+        { " $.abc.def.fg\r\t", { "abc", "def", "fg" } },
 
-        {"\r$.abc.def.fg\t\r",
-        {"abc", "def", "fg"}},
+        { "\r$.abc.def.fg\t\r", { "abc", "def", "fg" } },
     };
 
-    for (auto &iter : testPreData) {
+    for (auto& iter : testPreData) {
         FieldPath ans;
         EXPECT_EQ(SchemaUtils::ParseAndCheckFieldPath(iter.first, ans), E_OK);
         EXPECT_EQ(ans, iter.second);
@@ -506,7 +467,7 @@ HWTEST_F(DistributedDBSchemalTest, ParseAndCheckFieldPath002, TestSize.Level1)
         "$.\"abc\n.def.fg",
     };
 
-    for (auto &iter : testPreData) {
+    for (auto& iter : testPreData) {
         FieldPath ans;
         EXPECT_EQ(SchemaUtils::ParseAndCheckFieldPath(iter, ans), -E_SCHEMA_PARSE_FAIL);
     }

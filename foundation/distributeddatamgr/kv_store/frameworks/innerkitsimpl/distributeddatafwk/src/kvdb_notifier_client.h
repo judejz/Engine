@@ -28,25 +28,25 @@ public:
     KVDBNotifierClient() = default;
     virtual ~KVDBNotifierClient();
 
-    void SyncCompleted(const std::map<std::string, Status> &results, uint64_t sequenceId) override;
-    void SyncCompleted(uint64_t seqNum, ProgressDetail &&detail) override;
+    void SyncCompleted(const std::map<std::string, Status>& results, uint64_t sequenceId) override;
+    void SyncCompleted(uint64_t seqNum, ProgressDetail&& detail) override;
 
-    void OnRemoteChange(const std::map<std::string, bool> &mask, int32_t dataType) override;
+    void OnRemoteChange(const std::map<std::string, bool>& mask, int32_t dataType) override;
 
-    void OnSwitchChange(const SwitchNotification &notification) override;
+    void OnSwitchChange(const SwitchNotification& notification) override;
 
     void AddSyncCallback(const std::shared_ptr<KvStoreSyncCallback> callback, uint64_t sequenceId);
 
     void DeleteSyncCallback(uint64_t sequenceId);
 
-    void AddSwitchCallback(const std::string &appId, std::shared_ptr<KvStoreObserver> observer);
+    void AddSwitchCallback(const std::string& appId, std::shared_ptr<KvStoreObserver> observer);
 
-    void DeleteSwitchCallback(const std::string &appId, std::shared_ptr<KvStoreObserver> observer);
+    void DeleteSwitchCallback(const std::string& appId, std::shared_ptr<KvStoreObserver> observer);
 
-    void AddCloudSyncCallback(uint64_t sequenceId, const AsyncDetail &async);
+    void AddCloudSyncCallback(uint64_t sequenceId, const AsyncDetail& async);
     void DeleteCloudSyncCallback(uint64_t sequenceId);
 
-    bool IsChanged(const std::string &deviceId, DataType dataType);
+    bool IsChanged(const std::string& deviceId, DataType dataType);
 
 private:
     ConcurrentMap<uint64_t, std::shared_ptr<KvStoreSyncCallback>> syncCallbackInfo_;

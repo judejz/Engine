@@ -24,14 +24,11 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION,
 namespace OHOS {
 namespace Media {
 namespace Plugins {
-MediaSource::MediaSource(std::string uri)
-    : uri_(std::move(uri)), type_(SourceType::SOURCE_TYPE_URI)
-{
-}
+MediaSource::MediaSource(std::string uri) : uri_(std::move(uri)), type_(SourceType::SOURCE_TYPE_URI) {}
 
 #ifndef OHOS_LITE
 MediaSource::MediaSource(std::shared_ptr<IMediaDataSource> dataSrc)
-    :type_(SourceType::SOURCE_TYPE_STREAM), dataSrc_(std::move(dataSrc))
+    : type_(SourceType::SOURCE_TYPE_STREAM), dataSrc_(std::move(dataSrc))
 {
     MEDIA_LOG_I("MediaSource ctor called dataSrc");
 }
@@ -48,12 +45,12 @@ SourceType MediaSource::GetSourceType() const
     return type_;
 }
 
-const std::string &MediaSource::GetSourceUri() const
+const std::string& MediaSource::GetSourceUri() const
 {
     return uri_;
 }
 
-const std::map<std::string, std::string> &MediaSource::GetSourceHeader() const
+const std::map<std::string, std::string>& MediaSource::GetSourceHeader() const
 {
     return header_;
 }
@@ -89,4 +86,3 @@ std::shared_ptr<IMediaDataSource> MediaSource::GetDataSrc() const
 } // namespace Plugins
 } // namespace Media
 } // namespace OHOS
-

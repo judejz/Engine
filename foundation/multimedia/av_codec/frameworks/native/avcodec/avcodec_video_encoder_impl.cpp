@@ -20,64 +20,64 @@
 #include "i_avcodec_service.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecVideoEncoderImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecVideoEncoderImpl" };
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
-std::shared_ptr<AVCodecVideoEncoder> VideoEncoderFactory::CreateByMime(const std::string &mime)
+std::shared_ptr<AVCodecVideoEncoder> VideoEncoderFactory::CreateByMime(const std::string& mime)
 {
     std::shared_ptr<AVCodecVideoEncoder> impl = nullptr;
     Format format;
 
     int32_t ret = CreateByMime(mime, format, impl);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK || impl != nullptr, nullptr,
-                             "AVCodec video encoder impl init failed, %{public}s",
-                             AVCSErrorToString(static_cast<AVCodecServiceErrCode>(ret)).c_str());
+        "AVCodec video encoder impl init failed, %{public}s",
+        AVCSErrorToString(static_cast<AVCodecServiceErrCode>(ret)).c_str());
 
     return impl;
 }
 
-std::shared_ptr<AVCodecVideoEncoder> VideoEncoderFactory::CreateByName(const std::string &name)
+std::shared_ptr<AVCodecVideoEncoder> VideoEncoderFactory::CreateByName(const std::string& name)
 {
     std::shared_ptr<AVCodecVideoEncoder> impl = nullptr;
     Format format;
 
     int32_t ret = CreateByName(name, format, impl);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK || impl != nullptr, nullptr,
-                             "AVCodec video encoder impl init failed, %{public}s",
-                             AVCSErrorToString(static_cast<AVCodecServiceErrCode>(ret)).c_str());
+        "AVCodec video encoder impl init failed, %{public}s",
+        AVCSErrorToString(static_cast<AVCodecServiceErrCode>(ret)).c_str());
 
     return impl;
 }
 
-int32_t VideoEncoderFactory::CreateByMime(const std::string &mime, Format &format,
-                                          std::shared_ptr<AVCodecVideoEncoder> &encoder)
+int32_t VideoEncoderFactory::CreateByMime(
+    const std::string& mime, Format& format, std::shared_ptr<AVCodecVideoEncoder>& encoder)
 {
     auto impl = std::make_shared<AVCodecVideoEncoderImpl>();
 
     int32_t ret = impl->Init(AVCODEC_TYPE_VIDEO_ENCODER, true, mime, format);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, ret, "AVCodec video encoder impl init failed, %{public}s",
-                             AVCSErrorToString(static_cast<AVCodecServiceErrCode>(ret)).c_str());
+        AVCSErrorToString(static_cast<AVCodecServiceErrCode>(ret)).c_str());
 
     encoder = impl;
     return AVCS_ERR_OK;
 }
 
-int32_t VideoEncoderFactory::CreateByName(const std::string &name, Format &format,
-                                          std::shared_ptr<AVCodecVideoEncoder> &encoder)
+int32_t VideoEncoderFactory::CreateByName(
+    const std::string& name, Format& format, std::shared_ptr<AVCodecVideoEncoder>& encoder)
 {
     auto impl = std::make_shared<AVCodecVideoEncoderImpl>();
 
     int32_t ret = impl->Init(AVCODEC_TYPE_VIDEO_ENCODER, false, name, format);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, ret, "AVCodec video encoder impl init failed, %{public}s",
-                             AVCSErrorToString(static_cast<AVCodecServiceErrCode>(ret)).c_str());
+        AVCSErrorToString(static_cast<AVCodecServiceErrCode>(ret)).c_str());
 
     encoder = impl;
     return AVCS_ERR_OK;
 }
 
-int32_t AVCodecVideoEncoderImpl::Init(AVCodecType type, bool isMimeType, const std::string &name, Format &format)
+int32_t AVCodecVideoEncoderImpl::Init(AVCodecType type, bool isMimeType, const std::string& name, Format& format)
 {
     AVCODEC_SYNC_TRACE;
 
@@ -101,7 +101,7 @@ AVCodecVideoEncoderImpl::~AVCodecVideoEncoderImpl()
     AVCODEC_LOGD("AVCodecVideoEncoderImpl:0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int32_t AVCodecVideoEncoderImpl::Configure(const Format &format)
+int32_t AVCodecVideoEncoderImpl::Configure(const Format& format)
 {
     CHECK_AND_RETURN_RET_LOG(codecClient_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Codec service is nullptr");
 
@@ -205,7 +205,7 @@ int32_t AVCodecVideoEncoderImpl::QueueInputParameter(uint32_t index)
     return codecClient_->QueueInputParameter(index);
 }
 
-int32_t AVCodecVideoEncoderImpl::GetOutputFormat(Format &format)
+int32_t AVCodecVideoEncoderImpl::GetOutputFormat(Format& format)
 {
     CHECK_AND_RETURN_RET_LOG(codecClient_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Codec service is nullptr");
 
@@ -221,7 +221,7 @@ int32_t AVCodecVideoEncoderImpl::ReleaseOutputBuffer(uint32_t index)
     return codecClient_->ReleaseOutputBuffer(index);
 }
 
-int32_t AVCodecVideoEncoderImpl::SetParameter(const Format &format)
+int32_t AVCodecVideoEncoderImpl::SetParameter(const Format& format)
 {
     CHECK_AND_RETURN_RET_LOG(codecClient_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Codec service is nullptr");
 
@@ -229,7 +229,7 @@ int32_t AVCodecVideoEncoderImpl::SetParameter(const Format &format)
     return codecClient_->SetParameter(format);
 }
 
-int32_t AVCodecVideoEncoderImpl::SetCallback(const std::shared_ptr<AVCodecCallback> &callback)
+int32_t AVCodecVideoEncoderImpl::SetCallback(const std::shared_ptr<AVCodecCallback>& callback)
 {
     CHECK_AND_RETURN_RET_LOG(codecClient_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Codec service is nullptr");
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AVCS_ERR_INVALID_VAL, "Callback is nullptr");
@@ -237,7 +237,7 @@ int32_t AVCodecVideoEncoderImpl::SetCallback(const std::shared_ptr<AVCodecCallba
     return codecClient_->SetCallback(callback);
 }
 
-int32_t AVCodecVideoEncoderImpl::SetCallback(const std::shared_ptr<MediaCodecCallback> &callback)
+int32_t AVCodecVideoEncoderImpl::SetCallback(const std::shared_ptr<MediaCodecCallback>& callback)
 {
     CHECK_AND_RETURN_RET_LOG(codecClient_ != nullptr, AVCS_ERR_INVALID_OPERATION, "service died");
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AVCS_ERR_INVALID_VAL, "callback is nullptr");
@@ -246,7 +246,7 @@ int32_t AVCodecVideoEncoderImpl::SetCallback(const std::shared_ptr<MediaCodecCal
     return codecClient_->SetCallback(callback);
 }
 
-int32_t AVCodecVideoEncoderImpl::SetCallback(const std::shared_ptr<MediaCodecParameterCallback> &callback)
+int32_t AVCodecVideoEncoderImpl::SetCallback(const std::shared_ptr<MediaCodecParameterCallback>& callback)
 {
     CHECK_AND_RETURN_RET_LOG(codecClient_ != nullptr, AVCS_ERR_INVALID_OPERATION, "service died");
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AVCS_ERR_INVALID_VAL, "callback is nullptr");
@@ -255,7 +255,7 @@ int32_t AVCodecVideoEncoderImpl::SetCallback(const std::shared_ptr<MediaCodecPar
     return codecClient_->SetCallback(callback);
 }
 
-int32_t AVCodecVideoEncoderImpl::SetCallback(const std::shared_ptr<MediaCodecParameterWithAttrCallback> &callback)
+int32_t AVCodecVideoEncoderImpl::SetCallback(const std::shared_ptr<MediaCodecParameterWithAttrCallback>& callback)
 {
     CHECK_AND_RETURN_RET_LOG(codecClient_ != nullptr, AVCS_ERR_INVALID_OPERATION, "service died");
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AVCS_ERR_INVALID_VAL, "callback is nullptr");
@@ -264,7 +264,7 @@ int32_t AVCodecVideoEncoderImpl::SetCallback(const std::shared_ptr<MediaCodecPar
     return codecClient_->SetCallback(callback);
 }
 
-int32_t AVCodecVideoEncoderImpl::GetInputFormat(Format &format)
+int32_t AVCodecVideoEncoderImpl::GetInputFormat(Format& format)
 {
     CHECK_AND_RETURN_RET_LOG(codecClient_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Codec service is nullptr");
 

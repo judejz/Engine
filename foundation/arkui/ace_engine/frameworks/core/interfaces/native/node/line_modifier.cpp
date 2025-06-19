@@ -21,8 +21,8 @@
 #include "base/geometry/shape.h"
 
 namespace OHOS::Ace::NG {
-void SetStartPoint(ArkUINodeHandle node, const ArkUI_Float32* pointValues, const ArkUI_Int32* pointUnits,
-    const char* pointStr[])
+void SetStartPoint(
+    ArkUINodeHandle node, const ArkUI_Float32* pointValues, const ArkUI_Int32* pointUnits, const char* pointStr[])
 {
     ShapePoint point;
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -42,8 +42,8 @@ void ResetStartPoint(ArkUINodeHandle node)
     LineModelNG::StartPoint(frameNode, point);
 }
 
-void SetEndPoint(ArkUINodeHandle node, const ArkUI_Float32* pointValues, const ArkUI_Int32* pointUnits,
-    const char* pointStr[])
+void SetEndPoint(
+    ArkUINodeHandle node, const ArkUI_Float32* pointValues, const ArkUI_Int32* pointUnits, const char* pointStr[])
 {
     ShapePoint point;
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -66,14 +66,14 @@ void ResetEndPoint(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUILineModifier* GetLineModifier()
 {
-    static const ArkUILineModifier modifier = {SetStartPoint, ResetStartPoint, SetEndPoint, ResetEndPoint};
+    static const ArkUILineModifier modifier = { SetStartPoint, ResetStartPoint, SetEndPoint, ResetEndPoint };
     return &modifier;
 }
 
 const CJUILineModifier* GetCJUILineModifier()
 {
-    static const CJUILineModifier modifier = {SetStartPoint, ResetStartPoint, SetEndPoint, ResetEndPoint};
+    static const CJUILineModifier modifier = { SetStartPoint, ResetStartPoint, SetEndPoint, ResetEndPoint };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

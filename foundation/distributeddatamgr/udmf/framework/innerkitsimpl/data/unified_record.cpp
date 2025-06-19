@@ -38,7 +38,7 @@ UDType UnifiedRecord::GetType() const
     return this->dataType_;
 }
 
-void UnifiedRecord::SetType(const UDType &type)
+void UnifiedRecord::SetType(const UDType& type)
 {
     this->dataType_ = type;
 }
@@ -53,7 +53,7 @@ std::string UnifiedRecord::GetUid() const
     return this->uid_;
 }
 
-void UnifiedRecord::SetUid(const std::string &id)
+void UnifiedRecord::SetUid(const std::string& id)
 {
     this->uid_ = id;
 }
@@ -63,7 +63,7 @@ ValueType UnifiedRecord::GetValue()
     return value_;
 }
 
-void UnifiedRecord::SetValue(const ValueType &value)
+void UnifiedRecord::SetValue(const ValueType& value)
 {
     value_ = value;
 }

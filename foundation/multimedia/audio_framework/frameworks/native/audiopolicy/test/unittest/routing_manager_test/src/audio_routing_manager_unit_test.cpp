@@ -73,8 +73,8 @@ HWTEST(AudioRoutingManagerUnitTest, Audio_Routing_Manager_getPreferredOutputDevi
     std::vector<sptr<AudioDeviceDescriptor>> desc;
     ret = AudioRoutingManager::GetInstance()->GetPreferredOutputDeviceForRendererInfo(rendererInfo, desc);
     EXPECT_EQ(SUCCESS, ret);
-    for (auto &device : desc) {
-        sptr<AudioDeviceDescriptor> devDesc = new(std::nothrow) AudioDeviceDescriptor(*device);
+    for (auto& device : desc) {
+        sptr<AudioDeviceDescriptor> devDesc = new (std::nothrow) AudioDeviceDescriptor(*device);
         EXPECT_EQ(devDesc->deviceType_, DEVICE_TYPE_SPEAKER);
     }
 }
@@ -162,7 +162,7 @@ HWTEST(AudioRoutingManagerUnitTest, Audio_Routing_Manager_GetAvailableMicrophone
  */
 HWTEST(AudioRoutingManagerUnitTest, Audio_Routing_Manager_GetActiveBluetoothDevice_001, TestSize.Level1)
 {
-    //On bootup sco won't be connected. Hence Get should fail.
+    // On bootup sco won't be connected. Hence Get should fail.
     auto activeDescriptor = AudioRoutingManager::GetInstance()->GetActiveBluetoothDevice();
     EXPECT_NE(nullptr, activeDescriptor);
     EXPECT_EQ(DEVICE_TYPE_NONE, activeDescriptor->deviceType_);

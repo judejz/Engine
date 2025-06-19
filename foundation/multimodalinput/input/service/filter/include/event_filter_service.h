@@ -35,6 +35,7 @@ public:
     ~EventFilterService() override = default;
     bool HandleKeyEvent(const std::shared_ptr<KeyEvent> event) override;
     bool HandlePointerEvent(const std::shared_ptr<PointerEvent> event) override;
+
 private:
     const std::shared_ptr<IInputEventFilter> filter_;
     static inline int32_t filterIdSeed_ = 0;

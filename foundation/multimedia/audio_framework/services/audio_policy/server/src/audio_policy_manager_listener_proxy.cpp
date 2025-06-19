@@ -21,7 +21,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-AudioPolicyManagerListenerProxy::AudioPolicyManagerListenerProxy(const sptr<IRemoteObject> &impl)
+AudioPolicyManagerListenerProxy::AudioPolicyManagerListenerProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardAudioPolicyManagerListener>(impl)
 {
     AUDIO_DEBUG_LOG("Instances create");
@@ -32,8 +32,8 @@ AudioPolicyManagerListenerProxy::~AudioPolicyManagerListenerProxy()
     AUDIO_DEBUG_LOG("~AudioPolicyManagerListenerProxy: Instance destroy");
 }
 
-void AudioPolicyManagerListenerProxy::WriteInterruptEventParams(MessageParcel &data,
-                                                                const InterruptEventInternal &interruptEvent)
+void AudioPolicyManagerListenerProxy::WriteInterruptEventParams(
+    MessageParcel& data, const InterruptEventInternal& interruptEvent)
 {
     data.WriteInt32(static_cast<int32_t>(interruptEvent.eventType));
     data.WriteInt32(static_cast<int32_t>(interruptEvent.forceType));
@@ -41,7 +41,7 @@ void AudioPolicyManagerListenerProxy::WriteInterruptEventParams(MessageParcel &d
     data.WriteFloat(interruptEvent.duckVolume);
 }
 
-void AudioPolicyManagerListenerProxy::OnInterrupt(const InterruptEventInternal &interruptEvent)
+void AudioPolicyManagerListenerProxy::OnInterrupt(const InterruptEventInternal& interruptEvent)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -59,9 +59,10 @@ void AudioPolicyManagerListenerProxy::OnInterrupt(const InterruptEventInternal &
 }
 
 AudioPolicyManagerListenerCallback::AudioPolicyManagerListenerCallback(
-    const sptr<IStandardAudioPolicyManagerListener> &listener) : listener_(listener)
+    const sptr<IStandardAudioPolicyManagerListener>& listener)
+    : listener_(listener)
 {
-        AUDIO_DEBUG_LOG("AudioPolicyManagerListenerCallback: Instance create");
+    AUDIO_DEBUG_LOG("AudioPolicyManagerListenerCallback: Instance create");
 }
 
 AudioPolicyManagerListenerCallback::~AudioPolicyManagerListenerCallback()
@@ -69,15 +70,15 @@ AudioPolicyManagerListenerCallback::~AudioPolicyManagerListenerCallback()
     AUDIO_DEBUG_LOG("AudioPolicyManagerListenerCallback: Instance destroy");
 }
 
-void AudioPolicyManagerListenerCallback::OnInterrupt(const InterruptEventInternal &interruptEvent)
+void AudioPolicyManagerListenerCallback::OnInterrupt(const InterruptEventInternal& interruptEvent)
 {
     if (listener_ != nullptr) {
         listener_->OnInterrupt(interruptEvent);
     }
 }
 
-void AudioPolicyManagerListenerProxy::OnAvailableDeviceChange(const AudioDeviceUsage usage,
-    const DeviceChangeAction &deviceChangeAction)
+void AudioPolicyManagerListenerProxy::OnAvailableDeviceChange(
+    const AudioDeviceUsage usage, const DeviceChangeAction& deviceChangeAction)
 {
     AUDIO_DEBUG_LOG("AudioPolicyManagerListenerProxy: OnAvailableDeviceChange at listener proxy");
 
@@ -85,14 +86,14 @@ void AudioPolicyManagerListenerProxy::OnAvailableDeviceChange(const AudioDeviceU
     MessageParcel reply;
     MessageOption option(MessageOption::TF_ASYNC);
 
-    CHECK_AND_RETURN_LOG(data.WriteInterfaceToken(GetDescriptor()),
-        "AudioPolicyManagerListenerProxy: WriteInterfaceToken failed");
+    CHECK_AND_RETURN_LOG(
+        data.WriteInterfaceToken(GetDescriptor()), "AudioPolicyManagerListenerProxy: WriteInterfaceToken failed");
 
     auto devices = deviceChangeAction.deviceDescriptors;
     size_t size = deviceChangeAction.deviceDescriptors.size();
 
     bool token = data.WriteInt32(usage) && data.WriteInt32(deviceChangeAction.type) &&
-        data.WriteInt32(deviceChangeAction.flag) && data.WriteInt32(static_cast<int32_t>(size));
+                 data.WriteInt32(deviceChangeAction.flag) && data.WriteInt32(static_cast<int32_t>(size));
     CHECK_AND_RETURN_LOG(token, "Write data failed");
 
     for (size_t i = 0; i < size; i++) {

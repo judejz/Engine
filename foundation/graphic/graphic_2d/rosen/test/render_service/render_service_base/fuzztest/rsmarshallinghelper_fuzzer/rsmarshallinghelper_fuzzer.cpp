@@ -167,7 +167,7 @@ bool DoMarshallingHelper001(const uint8_t* data, size_t size)
     RSMarshallingHelper::Marshalling(parcel, val);
     RSMarshallingHelper::Unmarshalling(parcel, val);
     if (path != nullptr) {
-        delete [] path;
+        delete[] path;
         path = nullptr;
     }
     return true;
@@ -195,7 +195,7 @@ bool DoMarshallingHelper002(const uint8_t* data, size_t size)
     RSMarshallingHelper::Unmarshalling(parcel, dataVal);
     RSMarshallingHelper::UnmarshallingWithCopy(parcel, dataVal);
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     return true;
@@ -226,7 +226,7 @@ bool DoMarshallingHelper003(const uint8_t* data, size_t size)
     RSMarshallingHelper::Marshalling(parcel, maskCmdList);
     RSMarshallingHelper::Unmarshalling(parcel, maskCmdList);
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     return true;
@@ -271,9 +271,9 @@ bool DoMarshallingHelper005(const uint8_t* data, size_t size)
     Parcel parcel;
     uint32_t funcType = GetData<uint32_t>();
     uint32_t matrixType = GetData<uint32_t>();
-    std::shared_ptr<ColorSpace> colorSpace = ColorSpace::CreateRGB(
-        static_cast<CMSTransferFuncType>(funcType % FUNCTYPE_SIZE),
-        static_cast<CMSMatrixType>(matrixType % MATRIXTYPE_SIZE));
+    std::shared_ptr<ColorSpace> colorSpace =
+        ColorSpace::CreateRGB(static_cast<CMSTransferFuncType>(funcType % FUNCTYPE_SIZE),
+            static_cast<CMSMatrixType>(matrixType % MATRIXTYPE_SIZE));
     RSMarshallingHelper::ReadColorSpaceFromParcel(parcel, colorSpace);
     return true;
 }
@@ -442,7 +442,7 @@ bool DoMarshallingHelper011(const uint8_t* data, size_t size)
     RSMarshallingHelper::Marshalling(parcel, drawCmdList);
     RSMarshallingHelper::Unmarshalling(parcel, drawCmdList);
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     return true;
@@ -500,7 +500,7 @@ bool DoMarshallingHelper012(const uint8_t* data, size_t size)
     RSMarshallingHelper::Marshalling(parcel, extendImageObject);
     RSMarshallingHelper::Unmarshalling(parcel, extendImageObject);
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     return true;

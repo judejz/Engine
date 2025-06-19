@@ -877,26 +877,22 @@ bool RenderWaterFlow::IsAxisScrollable(AxisDirection direction)
     bool ret = true;
     switch (direction_) {
         case FlexDirection::COLUMN:
-            if ((direction == AxisDirection::UP && reachHead_) ||
-                (direction == AxisDirection::DOWN && reachTail_)) {
+            if ((direction == AxisDirection::UP && reachHead_) || (direction == AxisDirection::DOWN && reachTail_)) {
                 ret = false;
             }
             break;
         case FlexDirection::ROW:
-            if ((direction == AxisDirection::LEFT && reachHead_) ||
-                (direction == AxisDirection::RIGHT && reachTail_)) {
+            if ((direction == AxisDirection::LEFT && reachHead_) || (direction == AxisDirection::RIGHT && reachTail_)) {
                 ret = false;
             }
             break;
         case FlexDirection::COLUMN_REVERSE:
-            if ((direction == AxisDirection::DOWN && reachHead_) ||
-                (direction == AxisDirection::UP && reachTail_)) {
+            if ((direction == AxisDirection::DOWN && reachHead_) || (direction == AxisDirection::UP && reachTail_)) {
                 ret = false;
             }
             break;
         case FlexDirection::ROW_REVERSE:
-            if ((direction == AxisDirection::RIGHT && reachHead_) ||
-                (direction == AxisDirection::LEFT && reachTail_)) {
+            if ((direction == AxisDirection::RIGHT && reachHead_) || (direction == AxisDirection::LEFT && reachTail_)) {
                 ret = false;
             }
             break;
@@ -1358,8 +1354,8 @@ void RenderWaterFlow::RemoveAllChild()
 
 bool RenderWaterFlow::NeedPredictLayout()
 {
-    return !(updateFlag_ || (NearEqual(dVPStartPosBackup_, viewportStartPos_) &&
-       (totalCountBack_ == getTotalCount_())));
+    return !(
+        updateFlag_ || (NearEqual(dVPStartPosBackup_, viewportStartPos_) && (totalCountBack_ == getTotalCount_())));
 }
 
 std::string RenderWaterFlow::PreParseArgs(const std::string& args)

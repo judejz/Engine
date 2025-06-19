@@ -33,7 +33,7 @@
 #include "netlink_socket.h"
 namespace OHOS {
 namespace nmd {
-int32_t SendNetlinkMsgToKernel(struct nlmsghdr *msg, uint32_t table)
+int32_t SendNetlinkMsgToKernel(struct nlmsghdr* msg, uint32_t table)
 {
     if (msg == nullptr) {
         NETNATIVE_LOGE("[NetlinkSocket] msg can not be null ");
@@ -90,7 +90,7 @@ int32_t ClearRouteInfo(uint16_t clearThing, uint32_t table)
     }
     // Request the kernel to send a list of all routes or rules.
     std::unique_ptr<char[]> msghdrBuf = std::make_unique<char[]>(NLMSG_SPACE(NETLINKMESSAGE_MAX_LEN));
-    struct nlmsghdr *msghdr = reinterpret_cast<struct nlmsghdr *>(msghdrBuf.get());
+    struct nlmsghdr* msghdr = reinterpret_cast<struct nlmsghdr*>(msghdrBuf.get());
     errno_t result = memset_s(msghdr, NLMSG_SPACE(NETLINKMESSAGE_MAX_LEN), 0, NLMSG_SPACE(NETLINKMESSAGE_MAX_LEN));
     if (result != 0) {
         NETNATIVE_LOGE("[NetlinkMessage]: memset result %{public}d", result);
@@ -109,7 +109,7 @@ int32_t ClearRouteInfo(uint16_t clearThing, uint32_t table)
 
 int32_t GetInfoFromKernel(int32_t sock, uint16_t clearThing, uint32_t table)
 {
-    char readBuffer[KERNEL_BUFFER_SIZE] = {0};
+    char readBuffer[KERNEL_BUFFER_SIZE] = { 0 };
     // Read the information returned by the kernel through the socket.
     ssize_t readedInfos = read(sock, readBuffer, sizeof(readBuffer));
     if (readedInfos < 0) {
@@ -118,10 +118,10 @@ int32_t GetInfoFromKernel(int32_t sock, uint16_t clearThing, uint32_t table)
     while (readedInfos > 0) {
         uint32_t readLength = static_cast<uint32_t>(readedInfos);
         // Traverse and read the information returned by the kernel for item by item processing.
-        for (nlmsghdr *nlmsgHeader = reinterpret_cast<nlmsghdr *>(readBuffer); NLMSG_OK(nlmsgHeader, readLength);
+        for (nlmsghdr* nlmsgHeader = reinterpret_cast<nlmsghdr*>(readBuffer); NLMSG_OK(nlmsgHeader, readLength);
              nlmsgHeader = NLMSG_NEXT(nlmsgHeader, readLength)) {
             if (nlmsgHeader->nlmsg_type == NLMSG_ERROR) {
-                nlmsgerr *err = reinterpret_cast<nlmsgerr *>(NLMSG_DATA(nlmsgHeader));
+                nlmsgerr* err = reinterpret_cast<nlmsgerr*>(NLMSG_DATA(nlmsgHeader));
                 NETNATIVE_LOG_D("netlink read socket[%{public}d] failed error = %{public}d", sock, err->error);
                 return err->error;
             } else if (nlmsgHeader->nlmsg_type == NLMSG_DONE) {
@@ -138,13 +138,13 @@ int32_t GetInfoFromKernel(int32_t sock, uint16_t clearThing, uint32_t table)
     return 0;
 }
 
-void DealInfoFromKernel(nlmsghdr *nlmsgHeader, uint16_t clearThing, uint32_t table)
+void DealInfoFromKernel(nlmsghdr* nlmsgHeader, uint16_t clearThing, uint32_t table)
 {
     if (nlmsgHeader == nullptr) {
         NETNATIVE_LOGE("nlmsgHeader is nullptr");
         return;
     }
-    struct nlmsghdr *msg = nlmsgHeader;
+    struct nlmsghdr* msg = nlmsgHeader;
     msg->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
     if (clearThing == RTM_GETRULE) {
         msg->nlmsg_type = RTM_DELRULE;
@@ -160,18 +160,18 @@ void DealInfoFromKernel(nlmsghdr *nlmsgHeader, uint16_t clearThing, uint32_t tab
     SendNetlinkMsgToKernel(msg);
 }
 
-int32_t GetRouteProperty(const nlmsghdr *nlmsgHeader, int32_t property)
+int32_t GetRouteProperty(const nlmsghdr* nlmsgHeader, int32_t property)
 {
     if (nlmsgHeader == nullptr) {
         NETNATIVE_LOGE("nlmsgHeader is nullptr");
         return -1;
     }
     uint32_t rtaLength = RTM_PAYLOAD(nlmsgHeader);
-    rtmsg *infoMsg = reinterpret_cast<rtmsg *>(NLMSG_DATA(nlmsgHeader));
-    for (rtattr *infoRta = reinterpret_cast<rtattr *> RTM_RTA(infoMsg); RTA_OK(infoRta, rtaLength);
+    rtmsg* infoMsg = reinterpret_cast<rtmsg*>(NLMSG_DATA(nlmsgHeader));
+    for (rtattr* infoRta = reinterpret_cast<rtattr*> RTM_RTA(infoMsg); RTA_OK(infoRta, rtaLength);
          infoRta = RTA_NEXT(infoRta, rtaLength)) {
         if (infoRta->rta_type == property) {
-            return *(reinterpret_cast<uint32_t *>(RTA_DATA(infoRta)));
+            return *(reinterpret_cast<uint32_t*>(RTA_DATA(infoRta)));
         }
     }
     return 0;

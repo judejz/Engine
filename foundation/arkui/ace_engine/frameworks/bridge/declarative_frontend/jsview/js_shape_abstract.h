@@ -25,6 +25,7 @@ namespace OHOS::Ace::Framework {
 
 class JSShapeAbstract : public AceType, public JSInteractableView, public JSViewAbstract {
     DECLARE_ACE_TYPE(JSShapeAbstract, AceType);
+
 public:
     static void SetStroke(const JSCallbackInfo& info);
     static void SetFill(const JSCallbackInfo& info);
@@ -60,6 +61,7 @@ public:
     void ObjectOffset(const JSCallbackInfo& info);
     void ObjectFill(const JSCallbackInfo& info);
     void ObjectPosition(const JSCallbackInfo& info);
+
 protected:
     static void SetSize(const JSCallbackInfo& info);
     static void SetWidth(const JSRef<JSVal>& jsValue);

@@ -36,15 +36,15 @@ FontWeight ConvertStrToFontWeight(ArkUI_CharPtr weight, FontWeight defaultFontWe
 FontWeight ConvertIntToFontWeight(ArkUI_Int32 weight)
 {
     static const std::unordered_map<ArkUI_Int32, FontWeight> fontWeightMap = {
-        {100, FontWeight::W100},
-        {200, FontWeight::W200},
-        {300, FontWeight::W300},
-        {400, FontWeight::W400},
-        {500, FontWeight::W500},
-        {600, FontWeight::W600},
-        {700, FontWeight::W700},
-        {800, FontWeight::W800},
-        {900, FontWeight::W900},
+        { 100, FontWeight::W100 },
+        { 200, FontWeight::W200 },
+        { 300, FontWeight::W300 },
+        { 400, FontWeight::W400 },
+        { 500, FontWeight::W500 },
+        { 600, FontWeight::W600 },
+        { 700, FontWeight::W700 },
+        { 800, FontWeight::W800 },
+        { 900, FontWeight::W900 },
     };
     auto weightFindIter = fontWeightMap.find(weight);
     if (weightFindIter != fontWeightMap.end()) {
@@ -157,7 +157,7 @@ void SetSymbolId(ArkUINodeHandle node, ArkUI_Uint32 symbolId)
     CHECK_NULL_VOID(frameNode);
     SymbolModelNG::InitialSymbol(frameNode, symbolId);
 }
-}
+} // namespace
 
 namespace NodeModifier {
 const ArkUISymbolGlyphModifier* GetSymbolGlyphModifier()

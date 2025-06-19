@@ -77,5 +77,5 @@ HWTEST_F(PixelMapParcelTest, PixelMapParcelTest001, TestSize.Level3)
 
     GTEST_LOG_(INFO) << "PixelMapParcelTest: PixelMapParcelTest001 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

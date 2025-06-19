@@ -27,7 +27,7 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioPolicyProxy : public IRemoteProxy<IAudioPolicy> {
 public:
-    explicit AudioPolicyProxy(const sptr<IRemoteObject> &impl);
+    explicit AudioPolicyProxy(const sptr<IRemoteObject>& impl);
     virtual ~AudioPolicyProxy() = default;
 
     int32_t GetMaxVolumeLevel(AudioVolumeType volumeType) override;
@@ -58,8 +58,8 @@ public:
 
     std::vector<sptr<AudioDeviceDescriptor>> GetDevicesInner(DeviceFlag deviceFlag) override;
 
-    int32_t NotifyCapturerAdded(AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo,
-        uint32_t sessionId) override;
+    int32_t NotifyCapturerAdded(
+        AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo, uint32_t sessionId) override;
 
     int32_t SetDeviceActive(InternalDeviceType deviceType, bool active) override;
 
@@ -83,7 +83,7 @@ public:
 
     int32_t ConfigDistributedRoutingRole(const sptr<AudioDeviceDescriptor> descriptor, CastType type) override;
 
-    int32_t SetDistributedRoutingRoleCallback(const sptr<IRemoteObject> &object) override;
+    int32_t SetDistributedRoutingRoleCallback(const sptr<IRemoteObject>& object) override;
 
     int32_t UnsetDistributedRoutingRoleCallback() override;
 
@@ -111,83 +111,82 @@ public:
 
     AudioScene GetAudioScene() override;
 
-    int32_t ActivateAudioSession(const AudioSessionStrategy &strategy) override;
+    int32_t ActivateAudioSession(const AudioSessionStrategy& strategy) override;
 
     int32_t DeactivateAudioSession() override;
 
     bool IsAudioSessionActivated() override;
 
-    int32_t SetAudioInterruptCallback(const uint32_t sessionID,
-        const sptr<IRemoteObject> &object, const int32_t zoneID = 0) override;
+    int32_t SetAudioInterruptCallback(
+        const uint32_t sessionID, const sptr<IRemoteObject>& object, const int32_t zoneID = 0) override;
 
     int32_t UnsetAudioInterruptCallback(const uint32_t sessionID, const int32_t zoneID = 0) override;
 
-    int32_t ActivateAudioInterrupt(const AudioInterrupt &audioInterrupt, const int32_t zoneID = 0) override;
+    int32_t ActivateAudioInterrupt(const AudioInterrupt& audioInterrupt, const int32_t zoneID = 0) override;
 
-    int32_t DeactivateAudioInterrupt(const AudioInterrupt &audioInterrupt, const int32_t zoneID = 0) override;
+    int32_t DeactivateAudioInterrupt(const AudioInterrupt& audioInterrupt, const int32_t zoneID = 0) override;
 
-    int32_t SetAudioManagerInterruptCallback(const int32_t clientId, const sptr<IRemoteObject> &object) override;
+    int32_t SetAudioManagerInterruptCallback(const int32_t clientId, const sptr<IRemoteObject>& object) override;
 
     int32_t UnsetAudioManagerInterruptCallback(const int32_t clientId) override;
 
-    int32_t RequestAudioFocus(const int32_t clientId, const AudioInterrupt &audioInterrupt) override;
+    int32_t RequestAudioFocus(const int32_t clientId, const AudioInterrupt& audioInterrupt) override;
 
-    int32_t AbandonAudioFocus(const int32_t clientId, const AudioInterrupt &audioInterrupt) override;
+    int32_t AbandonAudioFocus(const int32_t clientId, const AudioInterrupt& audioInterrupt) override;
 
     AudioStreamType GetStreamInFocus(const int32_t zoneID = 0) override;
 
-    int32_t GetSessionInfoInFocus(AudioInterrupt &audioInterrupt, const int32_t zoneID = 0) override;
+    int32_t GetSessionInfoInFocus(AudioInterrupt& audioInterrupt, const int32_t zoneID = 0) override;
 
-    bool CheckRecordingCreate(uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid,
-        SourceType sourceType = SOURCE_TYPE_MIC) override;
+    bool CheckRecordingCreate(
+        uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, SourceType sourceType = SOURCE_TYPE_MIC) override;
 
-    bool CheckRecordingStateChange(uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid,
-        AudioPermissionState state) override;
+    bool CheckRecordingStateChange(
+        uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, AudioPermissionState state) override;
 
-    int32_t ReconfigureAudioChannel(const uint32_t &count, DeviceType deviceType) override;
+    int32_t ReconfigureAudioChannel(const uint32_t& count, DeviceType deviceType) override;
 
     int32_t GetAudioLatencyFromXml() override;
 
     uint32_t GetSinkLatencyFromXml() override;
 
-    int32_t GetPreferredOutputStreamType(AudioRendererInfo &rendererInfo) override;
+    int32_t GetPreferredOutputStreamType(AudioRendererInfo& rendererInfo) override;
 
-    int32_t GetPreferredInputStreamType(AudioCapturerInfo &capturerInfo) override;
+    int32_t GetPreferredInputStreamType(AudioCapturerInfo& capturerInfo) override;
 
-    int32_t RegisterTracker(AudioMode &mode,
-        AudioStreamChangeInfo &streamChangeInfo, const sptr<IRemoteObject> &object) override;
+    int32_t RegisterTracker(
+        AudioMode& mode, AudioStreamChangeInfo& streamChangeInfo, const sptr<IRemoteObject>& object) override;
 
-    int32_t UpdateTracker(AudioMode &mode, AudioStreamChangeInfo &streamChangeInfo) override;
+    int32_t UpdateTracker(AudioMode& mode, AudioStreamChangeInfo& streamChangeInfo) override;
 
     int32_t GetCurrentRendererChangeInfos(
-        std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos) override;
+        std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos) override;
 
     int32_t GetCurrentCapturerChangeInfos(
-        std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos) override;
+        std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos) override;
 
-    int32_t UpdateStreamState(const int32_t clientUid, StreamSetState streamSetState,
-        StreamUsage streamUsage) override;
+    int32_t UpdateStreamState(const int32_t clientUid, StreamSetState streamSetState, StreamUsage streamUsage) override;
 
-    int32_t GetVolumeGroupInfos(std::string networkId, std::vector<sptr<VolumeGroupInfo>> &infos) override;
+    int32_t GetVolumeGroupInfos(std::string networkId, std::vector<sptr<VolumeGroupInfo>>& infos) override;
 
-    int32_t GetNetworkIdByGroupId(int32_t groupId, std::string &networkId) override;
+    int32_t GetNetworkIdByGroupId(int32_t groupId, std::string& networkId) override;
 
-    bool IsAudioRendererLowLatencySupported(const AudioStreamInfo &audioStreamInfo) override;
+    bool IsAudioRendererLowLatencySupported(const AudioStreamInfo& audioStreamInfo) override;
 
     std::vector<sptr<AudioDeviceDescriptor>> GetPreferredOutputDeviceDescriptors(
-        AudioRendererInfo &rendererInfo) override;
+        AudioRendererInfo& rendererInfo) override;
 
     std::vector<sptr<AudioDeviceDescriptor>> GetPreferredInputDeviceDescriptors(
-        AudioCapturerInfo &captureInfo) override;
+        AudioCapturerInfo& captureInfo) override;
 
-    int32_t SetClientCallbacksEnable(const CallbackChange &callbackchange, const bool &enable) override;
+    int32_t SetClientCallbacksEnable(const CallbackChange& callbackchange, const bool& enable) override;
 
-    int32_t GetAudioFocusInfoList(std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList,
-        const int32_t zoneID = 0) override;
+    int32_t GetAudioFocusInfoList(
+        std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList, const int32_t zoneID = 0) override;
 
-    int32_t SetSystemSoundUri(const std::string &key, const std::string &uri) override;
+    int32_t SetSystemSoundUri(const std::string& key, const std::string& uri) override;
 
-    std::string GetSystemSoundUri(const std::string &key) override;
+    std::string GetSystemSoundUri(const std::string& key) override;
 
     float GetMinStreamVolume(void) override;
 
@@ -203,28 +202,28 @@ public:
 
     float GetSystemVolumeInDb(AudioVolumeType volumeType, int32_t volumeLevel, DeviceType deviceType) override;
 
-    int32_t QueryEffectSceneMode(SupportedEffectConfig &supportedEffectConfig) override;
+    int32_t QueryEffectSceneMode(SupportedEffectConfig& supportedEffectConfig) override;
 
-    int32_t SetPlaybackCapturerFilterInfos(const AudioPlaybackCaptureConfig &config, uint32_t appTokenId) override;
+    int32_t SetPlaybackCapturerFilterInfos(const AudioPlaybackCaptureConfig& config, uint32_t appTokenId) override;
 
-    int32_t  SetCaptureSilentState(bool state) override;
+    int32_t SetCaptureSilentState(bool state) override;
 
-    int32_t GetHardwareOutputSamplingRate(const sptr<AudioDeviceDescriptor> &desc) override;
+    int32_t GetHardwareOutputSamplingRate(const sptr<AudioDeviceDescriptor>& desc) override;
 
     std::vector<sptr<MicrophoneDescriptor>> GetAudioCapturerMicrophoneDescriptors(int32_t sessionId) override;
 
     std::vector<sptr<MicrophoneDescriptor>> GetAvailableMicrophones() override;
 
-    int32_t SetDeviceAbsVolumeSupported(const std::string &macAddress, const bool support) override;
+    int32_t SetDeviceAbsVolumeSupported(const std::string& macAddress, const bool support) override;
 
     bool IsAbsVolumeScene() override;
 
-    int32_t SetA2dpDeviceVolume(const std::string &macAddress, const int32_t volume, const bool updateUi) override;
+    int32_t SetA2dpDeviceVolume(const std::string& macAddress, const int32_t volume, const bool updateUi) override;
 
     std::vector<std::unique_ptr<AudioDeviceDescriptor>> GetAvailableDevices(AudioDeviceUsage usage) override;
 
-    int32_t SetAvailableDeviceChangeCallback(const int32_t clientId, const AudioDeviceUsage usage,
-        const sptr<IRemoteObject> &object) override;
+    int32_t SetAvailableDeviceChangeCallback(
+        const int32_t clientId, const AudioDeviceUsage usage, const sptr<IRemoteObject>& object) override;
 
     int32_t UnsetAvailableDeviceChangeCallback(const int32_t clientId, AudioDeviceUsage usage) override;
 
@@ -234,8 +233,8 @@ public:
 
     int32_t SetSpatializationEnabled(const bool enable) override;
 
-    int32_t SetSpatializationEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice,
-        const bool enable) override;
+    int32_t SetSpatializationEnabled(
+        const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable) override;
 
     bool IsHeadTrackingEnabled() override;
 
@@ -243,7 +242,7 @@ public:
 
     int32_t SetHeadTrackingEnabled(const bool enable) override;
 
-    int32_t SetHeadTrackingEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice, const bool enable) override;
+    int32_t SetHeadTrackingEnabled(const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable) override;
 
     AudioSpatializationState GetSpatializationState(const StreamUsage streamUsage) override;
 
@@ -257,18 +256,18 @@ public:
 
     int32_t UpdateSpatialDeviceState(const AudioSpatialDeviceState audioSpatialDeviceState) override;
 
-    int32_t RegisterSpatializationStateEventListener(const uint32_t sessionID, const StreamUsage streamUsage,
-        const sptr<IRemoteObject> &object) override;
+    int32_t RegisterSpatializationStateEventListener(
+        const uint32_t sessionID, const StreamUsage streamUsage, const sptr<IRemoteObject>& object) override;
 
     int32_t UnregisterSpatializationStateEventListener(const uint32_t sessionID) override;
 
-    int32_t RegisterPolicyCallbackClient(const sptr<IRemoteObject> &object, const int32_t zoneID = 0) override;
+    int32_t RegisterPolicyCallbackClient(const sptr<IRemoteObject>& object, const int32_t zoneID = 0) override;
 
-    int32_t CreateAudioInterruptZone(const std::set<int32_t> &pids, const int32_t zoneID) override;
+    int32_t CreateAudioInterruptZone(const std::set<int32_t>& pids, const int32_t zoneID) override;
 
-    int32_t AddAudioInterruptZonePids(const std::set<int32_t> &pids, const int32_t zoneID) override;
+    int32_t AddAudioInterruptZonePids(const std::set<int32_t>& pids, const int32_t zoneID) override;
 
-    int32_t RemoveAudioInterruptZonePids(const std::set<int32_t> &pids, const int32_t zoneID) override;
+    int32_t RemoveAudioInterruptZonePids(const std::set<int32_t>& pids, const int32_t zoneID) override;
 
     int32_t ReleaseAudioInterruptZone(const int32_t zoneID) override;
 
@@ -278,10 +277,10 @@ public:
 
     ConverterConfig GetConverterConfig() override;
 
-    void FetchOutputDeviceForTrack(AudioStreamChangeInfo &streamChangeInfo,
-        const AudioStreamDeviceChangeReasonExt reason) override;
+    void FetchOutputDeviceForTrack(
+        AudioStreamChangeInfo& streamChangeInfo, const AudioStreamDeviceChangeReasonExt reason) override;
 
-    void FetchInputDeviceForTrack(AudioStreamChangeInfo &streamChangeInfo) override;
+    void FetchInputDeviceForTrack(AudioStreamChangeInfo& streamChangeInfo) override;
 
     bool IsHighResolutionExist() override;
 
@@ -295,8 +294,8 @@ public:
 
     int32_t DisableSafeMediaVolume() override;
 
-    bool IsHeadTrackingDataRequested(const std::string &macAddress) override;
-    int32_t SetAudioDeviceRefinerCallback(const sptr<IRemoteObject> &object) override;
+    bool IsHeadTrackingDataRequested(const std::string& macAddress) override;
+    int32_t SetAudioDeviceRefinerCallback(const sptr<IRemoteObject>& object) override;
 
     int32_t UnsetAudioDeviceRefinerCallback() override;
 
@@ -304,22 +303,22 @@ public:
 
     int32_t MoveToNewPipe(const uint32_t sessionId, const AudioPipeType pipeType) override;
 
-    int32_t SetAudioConcurrencyCallback(const uint32_t sessionID, const sptr<IRemoteObject> &object) override;
+    int32_t SetAudioConcurrencyCallback(const uint32_t sessionID, const sptr<IRemoteObject>& object) override;
 
     int32_t UnsetAudioConcurrencyCallback(const uint32_t sessionID) override;
 
-    int32_t ActivateAudioConcurrency(const AudioPipeType &pipeType) override;
+    int32_t ActivateAudioConcurrency(const AudioPipeType& pipeType) override;
 
-    int32_t InjectInterruption(const std::string networkId, InterruptEvent &event) override;
+    int32_t InjectInterruption(const std::string networkId, InterruptEvent& event) override;
 
-    int32_t SetDefaultOutputDevice(const DeviceType deviceType, const uint32_t sessionID,
-        const StreamUsage streamUsage, bool isRunning) override;
+    int32_t SetDefaultOutputDevice(
+        const DeviceType deviceType, const uint32_t sessionID, const StreamUsage streamUsage, bool isRunning) override;
 
 private:
     static inline BrokerDelegator<AudioPolicyProxy> mDdelegator;
-    void WriteStreamChangeInfo(MessageParcel &data, const AudioMode &mode,
-        const AudioStreamChangeInfo &streamChangeInfo);
-    void ReadAudioFocusInfo(MessageParcel &reply, std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList);
+    void WriteStreamChangeInfo(
+        MessageParcel& data, const AudioMode& mode, const AudioStreamChangeInfo& streamChangeInfo);
+    void ReadAudioFocusInfo(MessageParcel& reply, std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList);
 };
 } // namespace AudioStandard
 } // namespace OHOS

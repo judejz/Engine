@@ -19,19 +19,17 @@
 #include "protocol_proto.h"
 
 namespace DistributedDB {
-static const uint32_t MAX_WORK_PER_SRC_TARGET = 1; // Only allow 1 CombineWork for each target
+static const uint32_t MAX_WORK_PER_SRC_TARGET = 1;               // Only allow 1 CombineWork for each target
 static const int COMBINER_SURVAIL_PERIOD_IN_MILLISECOND = 10000; // Period is 10 s
 
 void FrameCombiner::Initialize()
 {
-    RuntimeContext *context = RuntimeContext::GetInstance();
-    TimerAction action = [this](TimerId inTimerId)->int {
+    RuntimeContext* context = RuntimeContext::GetInstance();
+    TimerAction action = [this](TimerId inTimerId) -> int {
         PeriodicalSurveillance();
         return E_OK;
     };
-    TimerFinalizer finalizer = [this]() {
-        timerRemovedIndicator_.SendSemaphore();
-    };
+    TimerFinalizer finalizer = [this]() { timerRemovedIndicator_.SendSemaphore(); };
     int errCode = context->SetTimer(COMBINER_SURVAIL_PERIOD_IN_MILLISECOND, action, finalizer, timerId_);
     if (errCode != E_OK) {
         LOGE("[Combiner][Init] Set timer fail, errCode=%d.", errCode);
@@ -44,22 +42,22 @@ void FrameCombiner::Finalize()
 {
     // First: Stop the timer
     if (isTimerWork_) {
-        RuntimeContext *context = RuntimeContext::GetInstance();
+        RuntimeContext* context = RuntimeContext::GetInstance();
         context->RemoveTimer(timerId_);
         timerRemovedIndicator_.WaitSemaphore();
     }
 
     // Second: Clear the combineWorkPool_
-    for (auto &eachSource : combineWorkPool_) {
-        for (auto &eachFrame : eachSource.second) {
+    for (auto& eachSource : combineWorkPool_) {
+        for (auto& eachFrame : eachSource.second) {
             delete eachFrame.second.buffer;
             eachFrame.second.buffer = nullptr;
         }
     }
 }
 
-SerialBuffer *FrameCombiner::AssembleFrameFragment(const uint8_t *bytes, uint32_t length,
-    const ParseResult &inPacketInfo, ParseResult &outFrameInfo, int &outErrorNo)
+SerialBuffer* FrameCombiner::AssembleFrameFragment(
+    const uint8_t* bytes, uint32_t length, const ParseResult& inPacketInfo, ParseResult& outFrameInfo, int& outErrorNo)
 {
     uint64_t sourceId = inPacketInfo.GetSourceId();
     uint32_t frameId = inPacketInfo.GetFrameId();
@@ -76,7 +74,7 @@ SerialBuffer *FrameCombiner::AssembleFrameFragment(const uint8_t *bytes, uint32_
         if (combineWorkPool_[sourceId][frameId].status.IsCombineDone()) {
             // We can parse the combined frame here, or outside this class.
             LOGI("[Combiner][Assemble] Combine done, sourceId=%" PRIu64 ", frameId=%" PRIu32, ULL(sourceId), frameId);
-            SerialBuffer *outFrame = combineWorkPool_[sourceId][frameId].buffer;
+            SerialBuffer* outFrame = combineWorkPool_[sourceId][frameId].buffer;
             outFrameInfo = combineWorkPool_[sourceId][frameId].frameInfo;
             outErrorNo = E_OK;
             combineWorkPool_[sourceId].erase(frameId);
@@ -103,12 +101,13 @@ SerialBuffer *FrameCombiner::AssembleFrameFragment(const uint8_t *bytes, uint32_
 void FrameCombiner::PeriodicalSurveillance()
 {
     std::lock_guard<std::mutex> overallLockGuard(overallMutex_);
-    for (auto &eachSource : combineWorkPool_) {
+    for (auto& eachSource : combineWorkPool_) {
         std::set<uint32_t> frameToAbort;
-        for (auto &eachFrame : eachSource.second) {
+        for (auto& eachFrame : eachSource.second) {
             if (!eachFrame.second.status.CheckProgress()) {
                 LOGW("[Combiner][Surveil] Source=%" PRIu64 ", frame=%" PRIu32
-                    " has no progress, this combine work will be aborted.", ULL(eachSource.first), eachFrame.first);
+                     " has no progress, this combine work will be aborted.",
+                    ULL(eachSource.first), eachFrame.first);
                 // Free this combine work first
                 delete eachFrame.second.buffer;
                 eachFrame.second.buffer = nullptr;
@@ -117,17 +116,17 @@ void FrameCombiner::PeriodicalSurveillance()
             }
         }
         // Remove the combine work from map
-        for (auto &entry : frameToAbort) {
+        for (auto& entry : frameToAbort) {
             eachSource.second.erase(entry);
         }
     }
 }
 
-int FrameCombiner::ContinueExistCombineWork(const uint8_t *bytes, uint32_t length, const ParseResult &inPacketInfo)
+int FrameCombiner::ContinueExistCombineWork(const uint8_t* bytes, uint32_t length, const ParseResult& inPacketInfo)
 {
     uint64_t sourceId = inPacketInfo.GetSourceId();
     uint32_t frameId = inPacketInfo.GetFrameId();
-    CombineWork &oriWork = combineWorkPool_[sourceId][frameId]; // Be care here must be reference
+    CombineWork& oriWork = combineWorkPool_[sourceId][frameId]; // Be care here must be reference
     if (!CheckPacketWithOriWork(inPacketInfo, oriWork)) {
         LOGE("[Combiner][ContinueWork] Check packet fail, sourceId=%" PRIu64 ", frameId=%" PRIu32, sourceId, frameId);
         return -E_COMBINE_FAIL;
@@ -147,7 +146,7 @@ int FrameCombiner::ContinueExistCombineWork(const uint8_t *bytes, uint32_t lengt
     return E_OK;
 }
 
-int FrameCombiner::CreateNewCombineWork(const uint8_t *bytes, uint32_t length, const ParseResult &inPacketInfo)
+int FrameCombiner::CreateNewCombineWork(const uint8_t* bytes, uint32_t length, const ParseResult& inPacketInfo)
 {
     uint32_t fragLen = 0;
     uint32_t lastFragLen = 0;
@@ -198,7 +197,7 @@ void FrameCombiner::AbortCombineWorkBySource(uint64_t inSourceId)
     }
     uint32_t toBeAbortFrameId = 0;
     uint64_t toBeAbortProgressId = UINT64_MAX;
-    for (auto &entry : combineWorkPool_[inSourceId]) {
+    for (auto& entry : combineWorkPool_[inSourceId]) {
         if (entry.second.status.GetProgressId() < toBeAbortProgressId) {
             toBeAbortProgressId = entry.second.status.GetProgressId();
             toBeAbortFrameId = entry.first;
@@ -212,7 +211,7 @@ void FrameCombiner::AbortCombineWorkBySource(uint64_t inSourceId)
     combineWorkPool_[inSourceId].erase(toBeAbortFrameId);
 }
 
-bool FrameCombiner::CheckPacketWithOriWork(const ParseResult &inPacketInfo, const CombineWork &inWork)
+bool FrameCombiner::CheckPacketWithOriWork(const ParseResult& inPacketInfo, const CombineWork& inWork)
 {
     if (inPacketInfo.GetFrameLen() != inWork.frameInfo.GetFrameLen()) {
         LOGE("[Combiner][CheckPacket] FrameLen mismatch %" PRIu32 " vs %" PRIu32 ".", inPacketInfo.GetFrameLen(),
@@ -236,14 +235,15 @@ bool FrameCombiner::CheckPacketWithOriWork(const ParseResult &inPacketInfo, cons
     return true;
 }
 
-SerialBuffer *FrameCombiner::CreateNewFrameBuffer(const ParseResult &inInfo)
+SerialBuffer* FrameCombiner::CreateNewFrameBuffer(const ParseResult& inInfo)
 {
-    SerialBuffer *buffer = new (std::nothrow) SerialBuffer();
+    SerialBuffer* buffer = new (std::nothrow) SerialBuffer();
     if (buffer == nullptr) {
         return nullptr;
     }
-    uint32_t frameHeaderLength = (inInfo.GetFrameTypeInfo() != FrameType::APPLICATION_MESSAGE) ?
-        ProtocolProto::GetCommLayerFrameHeaderLength() : ProtocolProto::GetAppLayerFrameHeaderLength();
+    uint32_t frameHeaderLength = (inInfo.GetFrameTypeInfo() != FrameType::APPLICATION_MESSAGE)
+                                     ? ProtocolProto::GetCommLayerFrameHeaderLength()
+                                     : ProtocolProto::GetAppLayerFrameHeaderLength();
     int errCode = buffer->AllocBufferByTotalLength(inInfo.GetFrameLen(), frameHeaderLength);
     if (errCode != E_OK) {
         LOGE("[Combiner][CreateBuffer] Alloc Buffer Fail.");

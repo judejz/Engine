@@ -82,25 +82,23 @@ constexpr float ZERO = 0.0f;
 } // namespace
 
 template<class...>
-struct make_void { using type = void; };
+struct make_void {
+    using type = void;
+};
 template<class... T>
 using void_t = typename make_void<T...>::type;
 
 template<class T, class = void>
 struct supports_arithmetic : std::false_type {};
 template<class T>
-struct supports_arithmetic<T,
-    void_t<decltype(std::declval<T>() == std::declval<T>())>>
-        : std::true_type {};
+struct supports_arithmetic<T, void_t<decltype(std::declval<T>() == std::declval<T>())>> : std::true_type {};
 
 template<class T, class = void>
 struct supports_animatable_arithmetic : std::false_type {};
 template<class T>
 struct supports_animatable_arithmetic<T,
-    void_t<decltype(std::declval<T>() + std::declval<T>()),
-        decltype(std::declval<T>() - std::declval<T>()),
-        decltype(std::declval<T>() * std::declval<float>()),
-        decltype(std::declval<T>() == std::declval<T>())>>
+    void_t<decltype(std::declval<T>() + std::declval<T>()), decltype(std::declval<T>() - std::declval<T>()),
+        decltype(std::declval<T>() * std::declval<float>()), decltype(std::declval<T>() == std::declval<T>())>>
     : std::true_type {};
 
 class RSC_EXPORT RSPropertyBase : public std::enable_shared_from_this<RSPropertyBase> {
@@ -278,8 +276,7 @@ public:
     }
 
 protected:
-    void UpdateToRender(const T& value, PropertyUpdateType type) const
-    {}
+    void UpdateToRender(const T& value, PropertyUpdateType type) const {}
 
     void SetValue(const std::shared_ptr<RSPropertyBase>& value) override
     {
@@ -708,8 +705,7 @@ template<>
 RSC_EXPORT void RSProperty<RSWaterRipplePara>::UpdateToRender(
     const RSWaterRipplePara& value, PropertyUpdateType type) const;
 template<>
-RSC_EXPORT void RSProperty<RSFlyOutPara>::UpdateToRender(
-    const RSFlyOutPara& value, PropertyUpdateType type) const;
+RSC_EXPORT void RSProperty<RSFlyOutPara>::UpdateToRender(const RSFlyOutPara& value, PropertyUpdateType type) const;
 template<>
 RSC_EXPORT void RSProperty<std::shared_ptr<RSLinearGradientBlurPara>>::UpdateToRender(
     const std::shared_ptr<RSLinearGradientBlurPara>& value, PropertyUpdateType type) const;
@@ -734,8 +730,7 @@ template<>
 RSC_EXPORT void RSProperty<Vector4<uint32_t>>::UpdateToRender(
     const Vector4<uint32_t>& value, PropertyUpdateType type) const;
 template<>
-RSC_EXPORT void RSProperty<Vector4<Color>>::UpdateToRender(
-    const Vector4<Color>& value, PropertyUpdateType type) const;
+RSC_EXPORT void RSProperty<Vector4<Color>>::UpdateToRender(const Vector4<Color>& value, PropertyUpdateType type) const;
 template<>
 RSC_EXPORT void RSProperty<Vector4f>::UpdateToRender(const Vector4f& value, PropertyUpdateType type) const;
 template<>

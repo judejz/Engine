@@ -33,18 +33,18 @@ constexpr int32_t SIXTEEN = 16;
 constexpr int32_t TWENTY_FOUR = 24;
 constexpr uint8_t H264_NALU_TYPE = 0x1f;
 
-constexpr uint8_t START_CODE[START_CODE_SIZE] = {0, 0, 0, 1};
-VDecApi11FuzzSample *g_decSample = nullptr;
+constexpr uint8_t START_CODE[START_CODE_SIZE] = { 0, 0, 0, 1 };
+VDecApi11FuzzSample* g_decSample = nullptr;
 
-void clearIntqueue(std::queue<uint32_t> &q)
+void clearIntqueue(std::queue<uint32_t>& q)
 {
     std::queue<uint32_t> empty;
     swap(empty, q);
 }
 
-void clearAvBufferQueue(std::queue<OH_AVBuffer *> &q)
+void clearAvBufferQueue(std::queue<OH_AVBuffer*>& q)
 {
-    std::queue<OH_AVBuffer *> empty;
+    std::queue<OH_AVBuffer*> empty;
     swap(empty, q);
 }
 } // namespace
@@ -65,7 +65,7 @@ public:
 private:
     int64_t timestamp = 0;
     Rect damage = {};
-    sptr<Surface> cs {nullptr};
+    sptr<Surface> cs { nullptr };
 };
 
 VDecApi11FuzzSample::~VDecApi11FuzzSample()
@@ -73,12 +73,12 @@ VDecApi11FuzzSample::~VDecApi11FuzzSample()
     Release();
 }
 
-void VdecError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+void VdecError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     cout << "Error errorCode=" << errorCode << endl;
 }
 
-void VdecFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+void VdecFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     cout << "Format Changed" << endl;
     int32_t currentWidth = 0;
@@ -89,9 +89,9 @@ void VdecFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
     g_decSample->defaultHeight = currentHeight;
 }
 
-void VdecInputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+void VdecInputDataReady(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
-    VDecSignal *signal = static_cast<VDecSignal *>(userData);
+    VDecSignal* signal = static_cast<VDecSignal*>(userData);
     if (signal == nullptr) {
         return;
     }
@@ -101,7 +101,7 @@ void VdecInputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, 
     signal->inCond_.notify_all();
 }
 
-void VdecOutputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+void VdecOutputDataReady(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
     int32_t ret = 0;
     if (g_decSample->isSurfMode) {
@@ -125,7 +125,7 @@ int64_t VDecApi11FuzzSample::GetSystemTimeUs()
 
 int32_t VDecApi11FuzzSample::ConfigureVideoDecoder()
 {
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     if (format == nullptr) {
         cout << "Fatal: Failed to create format" << endl;
         return AV_ERR_UNKNOWN;
@@ -161,20 +161,20 @@ int32_t VDecApi11FuzzSample::SetVideoDecoderCallback()
     cb_.onStreamChanged = VdecFormatChanged;
     cb_.onNeedInputBuffer = VdecInputDataReady;
     cb_.onNewOutputBuffer = VdecOutputDataReady;
-    OH_VideoDecoder_RegisterCallback(vdec_, cb_, static_cast<void *>(signal_));
-    return OH_VideoDecoder_RegisterCallback(vdec_, cb_, static_cast<void *>(signal_));
+    OH_VideoDecoder_RegisterCallback(vdec_, cb_, static_cast<void*>(signal_));
+    return OH_VideoDecoder_RegisterCallback(vdec_, cb_, static_cast<void*>(signal_));
 }
 
 int32_t VDecApi11FuzzSample::CreateVideoDecoder()
 {
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, false, HARDWARE);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, false, HARDWARE);
     string codecName = OH_AVCapability_GetName(cap);
     vdec_ = OH_VideoDecoder_CreateByName("aabbcc");
     if (vdec_) {
         OH_VideoDecoder_Destroy(vdec_);
         vdec_ = nullptr;
     }
-    OH_AVCodec *tmpDec = OH_VideoDecoder_CreateByMime("aabbcc");
+    OH_AVCodec* tmpDec = OH_VideoDecoder_CreateByMime("aabbcc");
     if (tmpDec) {
         OH_VideoDecoder_Destroy(tmpDec);
         tmpDec = nullptr;
@@ -196,7 +196,7 @@ void VDecApi11FuzzSample::WaitForEOS()
     }
 }
 
-OH_AVErrCode VDecApi11FuzzSample::InputFuncFUZZ(const uint8_t *data, size_t size)
+OH_AVErrCode VDecApi11FuzzSample::InputFuncFUZZ(const uint8_t* data, size_t size)
 {
     uint32_t index;
     unique_lock<mutex> lock(signal_->inMutex_);
@@ -216,7 +216,7 @@ OH_AVErrCode VDecApi11FuzzSample::InputFuncFUZZ(const uint8_t *data, size_t size
     auto buffer = signal_->inBufferQueue_.front();
     lock.unlock();
     int32_t bufferSize = OH_AVBuffer_GetCapacity(buffer);
-    uint8_t *bufferAddr = OH_AVBuffer_GetAddr(buffer);
+    uint8_t* bufferAddr = OH_AVBuffer_GetAddr(buffer);
     if (size > bufferSize - START_CODE_SIZE) {
         cout << "Fatal: memcpy fail" << endl;
         return AV_ERR_NO_MEMORY;
@@ -241,7 +241,7 @@ OH_AVErrCode VDecApi11FuzzSample::InputFuncFUZZ(const uint8_t *data, size_t size
     return ret;
 }
 
-void VDecApi11FuzzSample::SetEOS(OH_AVBuffer *buffer, uint32_t index)
+void VDecApi11FuzzSample::SetEOS(OH_AVBuffer* buffer, uint32_t index)
 {
     OH_AVCodecBufferAttr attr;
     attr.pts = 0;
@@ -308,7 +308,7 @@ int32_t VDecApi11FuzzSample::Start()
 
 void VDecApi11FuzzSample::SetParameter(int32_t data)
 {
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, data);
     (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, data);
     OH_VideoDecoder_SetParameter(vdec_, format);
@@ -408,7 +408,7 @@ void VDecApi11FuzzSample::InputFuncTest()
     }
 }
 
-int32_t VDecApi11FuzzSample::PushData(uint32_t index, OH_AVBuffer *buffer)
+int32_t VDecApi11FuzzSample::PushData(uint32_t index, OH_AVBuffer* buffer)
 {
     char ch[4] = {};
     (void)inFile_->read(ch, START_CODE_SIZE);
@@ -416,17 +416,16 @@ int32_t VDecApi11FuzzSample::PushData(uint32_t index, OH_AVBuffer *buffer)
         SetEOS(buffer, index);
         return 1;
     }
-    uint32_t bufferSize = static_cast<uint32_t>(((ch[3] & 0xFF)) | ((ch[2] & 0xFF) << EIGHT) |
-     ((ch[1] & 0xFF) << SIXTEEN) | ((ch[0] & 0xFF) << TWENTY_FOUR));
+    uint32_t bufferSize = static_cast<uint32_t>(
+        ((ch[3] & 0xFF)) | ((ch[2] & 0xFF) << EIGHT) | ((ch[1] & 0xFF) << SIXTEEN) | ((ch[0] & 0xFF) << TWENTY_FOUR));
 
     return SendData(bufferSize, index, buffer);
 }
 
-
-uint32_t VDecApi11FuzzSample::SendData(uint32_t bufferSize, uint32_t index, OH_AVBuffer *buffer)
+uint32_t VDecApi11FuzzSample::SendData(uint32_t bufferSize, uint32_t index, OH_AVBuffer* buffer)
 {
     OH_AVCodecBufferAttr attr;
-    uint8_t *fileBuffer = new uint8_t[bufferSize + START_CODE_SIZE];
+    uint8_t* fileBuffer = new uint8_t[bufferSize + START_CODE_SIZE];
     if (fileBuffer == nullptr) {
         delete[] fileBuffer;
         return 0;
@@ -434,7 +433,7 @@ uint32_t VDecApi11FuzzSample::SendData(uint32_t bufferSize, uint32_t index, OH_A
     if (memcpy_s(fileBuffer, bufferSize + START_CODE_SIZE, START_CODE, START_CODE_SIZE) != EOK) {
         cout << "Fatal: memory copy failed" << endl;
     }
-    (void)inFile_->read((char *)fileBuffer + START_CODE_SIZE, bufferSize);
+    (void)inFile_->read((char*)fileBuffer + START_CODE_SIZE, bufferSize);
     if ((fileBuffer[START_CODE_SIZE] & H264_NALU_TYPE) == SPS ||
         (fileBuffer[START_CODE_SIZE] & H264_NALU_TYPE) == PPS) {
         attr.flags = AVCODEC_BUFFER_FLAGS_CODEC_DATA;
@@ -446,7 +445,7 @@ uint32_t VDecApi11FuzzSample::SendData(uint32_t bufferSize, uint32_t index, OH_A
         delete[] fileBuffer;
         return 0;
     }
-    uint8_t *avBuffer = OH_AVBuffer_GetAddr(buffer);
+    uint8_t* avBuffer = OH_AVBuffer_GetAddr(buffer);
     if (avBuffer == nullptr) {
         cout << "avBuffer == nullptr" << endl;
         inFile_->clear();

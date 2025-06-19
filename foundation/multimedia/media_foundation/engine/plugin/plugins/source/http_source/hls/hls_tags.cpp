@@ -26,32 +26,18 @@ namespace HttpPlugin {
 struct {
     const char* name;
     HlsTag type;
-} const g_exttagmapping[] = {
-    {"EXT-X-BYTERANGE",              HlsTag::EXTXBYTERANGE},
-    {"EXT-X-DISCONTINUITY",          HlsTag::EXTXDISCONTINUITY},
-    {"EXT-X-KEY",                    HlsTag::EXTXKEY},
-    {"EXT-X-MAP",                    HlsTag::EXTXMAP},
-    {"EXT-X-VERSION",                HlsTag::EXTXVERSION},
-    {"EXT-X-PROGRAM-DATE-TIME",      HlsTag::EXTXPROGRAMDATETIME},
-    {"EXT-X-TARGETDURATION",         HlsTag::EXTXTARGETDURATION},
-    {"EXT-X-MEDIA-SEQUENCE",         HlsTag::EXTXMEDIASEQUENCE},
-    {"EXT-X-DISCONTINUITY-SEQUENCE", HlsTag::EXTXDISCONTINUITYSEQUENCE},
-    {"EXT-X-ENDLIST",                HlsTag::EXTXENDLIST},
-    {"EXT-X-PLAYLIST-TYPE",          HlsTag::EXTXPLAYLISTTYPE},
-    {"EXT-X-I-FRAMES-ONLY",          HlsTag::EXTXIFRAMESONLY},
-    {"EXT-X-MEDIA",                  HlsTag::EXTXMEDIA},
-    {"EXT-X-START",                  HlsTag::EXTXSTART},
-    {"EXT-X-STREAM-INF",             HlsTag::EXTXSTREAMINF},
-    {"EXT-X-I-FRAME-STREAM-INF",     HlsTag::EXTXIFRAMESTREAMINF},
-    {"EXT-X-SESSION-KEY",            HlsTag::EXTXSESSIONKEY},
-    {"EXTINF",                       HlsTag::EXTINF},
-    {"",                             HlsTag::URI}
-};
+} const g_exttagmapping[] = { { "EXT-X-BYTERANGE", HlsTag::EXTXBYTERANGE },
+    { "EXT-X-DISCONTINUITY", HlsTag::EXTXDISCONTINUITY }, { "EXT-X-KEY", HlsTag::EXTXKEY },
+    { "EXT-X-MAP", HlsTag::EXTXMAP }, { "EXT-X-VERSION", HlsTag::EXTXVERSION },
+    { "EXT-X-PROGRAM-DATE-TIME", HlsTag::EXTXPROGRAMDATETIME }, { "EXT-X-TARGETDURATION", HlsTag::EXTXTARGETDURATION },
+    { "EXT-X-MEDIA-SEQUENCE", HlsTag::EXTXMEDIASEQUENCE },
+    { "EXT-X-DISCONTINUITY-SEQUENCE", HlsTag::EXTXDISCONTINUITYSEQUENCE }, { "EXT-X-ENDLIST", HlsTag::EXTXENDLIST },
+    { "EXT-X-PLAYLIST-TYPE", HlsTag::EXTXPLAYLISTTYPE }, { "EXT-X-I-FRAMES-ONLY", HlsTag::EXTXIFRAMESONLY },
+    { "EXT-X-MEDIA", HlsTag::EXTXMEDIA }, { "EXT-X-START", HlsTag::EXTXSTART },
+    { "EXT-X-STREAM-INF", HlsTag::EXTXSTREAMINF }, { "EXT-X-I-FRAME-STREAM-INF", HlsTag::EXTXIFRAMESTREAMINF },
+    { "EXT-X-SESSION-KEY", HlsTag::EXTXSESSIONKEY }, { "EXTINF", HlsTag::EXTINF }, { "", HlsTag::URI } };
 
-Attribute::Attribute(std::string name, std::string value)
-    : name_(std::move(name)), value_(std::move(value))
-{
-}
+Attribute::Attribute(std::string name, std::string value) : name_(std::move(name)), value_(std::move(value)) {}
 
 uint64_t Attribute::Decimal() const
 {
@@ -75,9 +61,9 @@ std::vector<uint8_t> Attribute::HexSequence() const
 {
     std::vector<uint8_t> ret;
     if (value_.length() > 2 && (value_.substr(0, 2) == "0X" || value_.substr(0, 2) == "0x")) { // 2
-        for (size_t i = 2; i <= (value_.length() - 2); i += 2) { // 2
+        for (size_t i = 2; i <= (value_.length() - 2); i += 2) {                               // 2
             unsigned val;
-            std::stringstream ss(value_.substr(i, 2));  // 2
+            std::stringstream ss(value_.substr(i, 2)); // 2
             ss.imbue(std::locale("C"));
             ss >> std::hex >> val;
             ret.push_back(val);
@@ -128,7 +114,7 @@ std::string Attribute::GetName() const
 
 Attribute Attribute::UnescapeQuotes() const
 {
-    return {name_, QuotedString()};
+    return { name_, QuotedString() };
 }
 
 std::string Attribute::QuotedString() const
@@ -163,10 +149,7 @@ HlsTag Tag::GetType() const
     return type_;
 }
 
-SingleValueTag::SingleValueTag(HlsTag type, const std::string& v)
-    : Tag(type), attr_("", v)
-{
-}
+SingleValueTag::SingleValueTag(HlsTag type, const std::string& v) : Tag(type), attr_("", v) {}
 
 const Attribute& SingleValueTag::GetValue() const
 {
@@ -180,7 +163,7 @@ AttributesTag::AttributesTag(HlsTag type, const std::string& v) : Tag(type)
 
 std::shared_ptr<Attribute> AttributesTag::GetAttributeByName(const char* name) const
 {
-    for (auto& attribute :attributes) {
+    for (auto& attribute : attributes) {
         if (attribute->GetName() == name) {
             return attribute;
         }
@@ -202,14 +185,14 @@ void AttributesTag::ParseAttributes(const std::string& field)
         oss.str("");
         std::string attrValue = ParseAttributeValue(iss, oss);
         oss.str("");
-        if (!attrName.empty())  {
+        if (!attrName.empty()) {
             auto attribute = std::make_shared<Attribute>(attrName, attrValue);
             attributes.push_back(attribute);
         }
     }
 }
 
-std::string AttributesTag::ParseAttributeValue(std::istringstream &iss, std::ostringstream &oss)
+std::string AttributesTag::ParseAttributeValue(std::istringstream& iss, std::ostringstream& oss)
 {
     bool bQuoted = false;
     while (!iss.eof()) {
@@ -225,7 +208,7 @@ std::string AttributesTag::ParseAttributeValue(std::istringstream &iss, std::ost
                 oss.put(static_cast<char>(iss.get()));
                 break;
             }
-        } else if (!bQuoted && (c < '-' || c > 'z'))  { /* out of range */
+        } else if (!bQuoted && (c < '-' || c > 'z')) { /* out of range */
             iss.get();
             continue;
         }
@@ -355,8 +338,8 @@ static void ParseTag(std::list<std::shared_ptr<Tag>>& entriesList, std::shared_p
     }
 }
 
-static void ParseURI(std::list<std::shared_ptr<Tag>>& entriesList,
-                     std::shared_ptr<Tag>& lastTag, const std::string& line)
+static void ParseURI(
+    std::list<std::shared_ptr<Tag>>& entriesList, std::shared_ptr<Tag>& lastTag, const std::string& line)
 {
     if (lastTag && lastTag->GetType() == HlsTag::EXTXSTREAMINF) {
         auto streaminftag = std::static_pointer_cast<AttributesTag>(lastTag);
@@ -365,7 +348,7 @@ static void ParseURI(std::list<std::shared_ptr<Tag>>& entriesList,
         if (uriAttr) {
             streaminftag->AddAttribute(uriAttr);
         }
-    } else {  /* playlist tag, will take modifiers */
+    } else { /* playlist tag, will take modifiers */
         auto tag = TagFactory::CreateTagByName("", line);
         if (tag) {
             entriesList.push_back(tag);
@@ -379,7 +362,7 @@ std::list<std::shared_ptr<Tag>> ParseEntries(std::string& s)
     std::list<std::shared_ptr<Tag>> list;
     std::shared_ptr<Tag> lastTag = nullptr;
     auto lines = Split(s, "\r\n");
-    if (lines.size() == 1) {  // 1
+    if (lines.size() == 1) { // 1
         lines = Split(s, "\n");
     }
     for (auto line : lines) {
@@ -395,7 +378,7 @@ std::list<std::shared_ptr<Tag>> ParseEntries(std::string& s)
     }
     return list;
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS

@@ -31,11 +31,11 @@ public:
         {
             return password.GetSize();
         }
-        const uint8_t *GetData() const
+        const uint8_t* GetData() const
         {
             return password.GetData();
         }
-        int SetValue(const uint8_t *inputData, size_t inputSize)
+        int SetValue(const uint8_t* inputData, size_t inputSize)
         {
             return password.SetValue(inputData, inputSize);
         }
@@ -49,33 +49,33 @@ public:
         }
     };
 
-    static SecurityManager &GetInstance();
-    DBPassword GetDBPassword(const std::string &name, const std::string &path, bool needCreate = false);
-    bool SaveDBPassword(const std::string &name, const std::string &path, const DistributedDB::CipherPassword &key);
-    void DelDBPassword(const std::string &name, const std::string &path);
+    static SecurityManager& GetInstance();
+    DBPassword GetDBPassword(const std::string& name, const std::string& path, bool needCreate = false);
+    bool SaveDBPassword(const std::string& name, const std::string& path, const DistributedDB::CipherPassword& key);
+    void DelDBPassword(const std::string& name, const std::string& path);
 
 private:
-    static constexpr const char *ROOT_KEY_ALIAS = "distributeddb_client_root_key";
-    static constexpr const char *HKS_BLOB_TYPE_NONCE = "Z5s0Bo571KoqwIi6";
-    static constexpr const char *HKS_BLOB_TYPE_AAD = "distributeddata_client";
+    static constexpr const char* ROOT_KEY_ALIAS = "distributeddb_client_root_key";
+    static constexpr const char* HKS_BLOB_TYPE_NONCE = "Z5s0Bo571KoqwIi6";
+    static constexpr const char* HKS_BLOB_TYPE_AAD = "distributeddata_client";
     static constexpr int KEY_SIZE = 32;
     static constexpr int HOURS_PER_YEAR = (24 * 365);
 
     SecurityManager();
     ~SecurityManager();
-    std::vector<uint8_t> LoadKeyFromFile(const std::string &name, const std::string &path, bool &isOutdated);
-    bool SaveKeyToFile(const std::string &name, const std::string &path, std::vector<uint8_t> &key);
+    std::vector<uint8_t> LoadKeyFromFile(const std::string& name, const std::string& path, bool& isOutdated);
+    bool SaveKeyToFile(const std::string& name, const std::string& path, std::vector<uint8_t>& key);
     std::vector<uint8_t> Random(int32_t len);
-    bool IsKeyOutdated(const std::vector<uint8_t> &date);
+    bool IsKeyOutdated(const std::vector<uint8_t>& date);
     int32_t GenerateRootKey();
     int32_t CheckRootKey();
     bool Retry();
-    std::vector<uint8_t> Encrypt(const std::vector<uint8_t> &key);
-    bool Decrypt(std::vector<uint8_t> &source, std::vector<uint8_t> &key);
+    std::vector<uint8_t> Encrypt(const std::vector<uint8_t>& key);
+    bool Decrypt(std::vector<uint8_t>& source, std::vector<uint8_t>& key);
 
-    std::vector<uint8_t> vecRootKeyAlias_{};
-    std::vector<uint8_t> vecNonce_{};
-    std::vector<uint8_t> vecAad_{};
+    std::vector<uint8_t> vecRootKeyAlias_ {};
+    std::vector<uint8_t> vecNonce_ {};
+    std::vector<uint8_t> vecAad_ {};
     std::atomic_bool hasRootKey_ = false;
 };
 } // namespace OHOS::DistributedKv

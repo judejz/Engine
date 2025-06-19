@@ -35,11 +35,9 @@ MicrophoneDescriptor::MicrophoneDescriptor(int32_t id, DeviceType type) : micId_
     orientation_ = {};
 }
 
-MicrophoneDescriptor::MicrophoneDescriptor()
-    : MicrophoneDescriptor(0, DEVICE_TYPE_NONE)
-{}
+MicrophoneDescriptor::MicrophoneDescriptor() : MicrophoneDescriptor(0, DEVICE_TYPE_NONE) {}
 
-MicrophoneDescriptor::MicrophoneDescriptor(const MicrophoneDescriptor &micDescriptor)
+MicrophoneDescriptor::MicrophoneDescriptor(const MicrophoneDescriptor& micDescriptor)
 {
     micId_ = micDescriptor.micId_;
     deviceType_ = micDescriptor.deviceType_;
@@ -49,7 +47,7 @@ MicrophoneDescriptor::MicrophoneDescriptor(const MicrophoneDescriptor &micDescri
     orientation_ = micDescriptor.orientation_;
 }
 
-MicrophoneDescriptor::MicrophoneDescriptor(const sptr<MicrophoneDescriptor> &micDescriptor)
+MicrophoneDescriptor::MicrophoneDescriptor(const sptr<MicrophoneDescriptor>& micDescriptor)
 {
     micId_ = micDescriptor->micId_;
     deviceType_ = micDescriptor->deviceType_;
@@ -59,10 +57,9 @@ MicrophoneDescriptor::MicrophoneDescriptor(const sptr<MicrophoneDescriptor> &mic
     orientation_ = micDescriptor->orientation_;
 }
 
-MicrophoneDescriptor::~MicrophoneDescriptor()
-{}
+MicrophoneDescriptor::~MicrophoneDescriptor() {}
 
-bool MicrophoneDescriptor::Marshalling(Parcel &parcel) const
+bool MicrophoneDescriptor::Marshalling(Parcel& parcel) const
 {
     parcel.WriteInt32(micId_);
     parcel.WriteInt32(deviceType_);
@@ -77,9 +74,9 @@ bool MicrophoneDescriptor::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<MicrophoneDescriptor> MicrophoneDescriptor::Unmarshalling(Parcel &in)
+sptr<MicrophoneDescriptor> MicrophoneDescriptor::Unmarshalling(Parcel& in)
 {
-    sptr<MicrophoneDescriptor> microphoneDescriptor = new(std::nothrow) MicrophoneDescriptor();
+    sptr<MicrophoneDescriptor> microphoneDescriptor = new (std::nothrow) MicrophoneDescriptor();
     CHECK_AND_RETURN_RET(microphoneDescriptor != nullptr, nullptr);
 
     microphoneDescriptor->micId_ = in.ReadInt32();
@@ -96,12 +93,12 @@ sptr<MicrophoneDescriptor> MicrophoneDescriptor::Unmarshalling(Parcel &in)
     return microphoneDescriptor;
 }
 
-void MicrophoneDescriptor::SetMicPositionInfo(const Vector3D &pos)
+void MicrophoneDescriptor::SetMicPositionInfo(const Vector3D& pos)
 {
-    position_ =  pos;
+    position_ = pos;
 }
 
-void MicrophoneDescriptor::SetMicOrientationInfo(const Vector3D &orientation)
+void MicrophoneDescriptor::SetMicOrientationInfo(const Vector3D& orientation)
 {
     orientation_ = orientation;
 }

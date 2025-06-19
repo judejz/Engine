@@ -22,12 +22,12 @@
 extern "C" {
 #endif
 
-typedef struct  AudioRawFormat {
-    uint32_t format; // should be same with AudioStandard::AudioSampleFormat in audio_stream_info.h
+typedef struct AudioRawFormat {
+    uint32_t format;   // should be same with AudioStandard::AudioSampleFormat in audio_stream_info.h
     uint32_t channels; // should be same with AudioStandard::AudioChannel in audio_stream_info.h
 } AudioRawFormat;
 
-int32_t ProcessVol(uint8_t *buffer, size_t length, AudioRawFormat rawformat, float volStart, float volEnd);
+int32_t ProcessVol(uint8_t* buffer, size_t length, AudioRawFormat rawformat, float volStart, float volEnd);
 
 #ifdef __cplusplus
 }

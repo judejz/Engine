@@ -379,7 +379,7 @@ bool TaskExecutorImpl::OnPostTaskWithoutTraceId(
     }
 }
 
-void TaskExecutorImpl::RemoveTask(TaskType type, const std::string &name)
+void TaskExecutorImpl::RemoveTask(TaskType type, const std::string& name)
 {
     switch (type) {
         case TaskType::PLATFORM:

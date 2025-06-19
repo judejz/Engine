@@ -41,42 +41,42 @@ public:
     // Delete the copy and assign constructors
     DISABLE_COPY_ASSIGN_MOVE(SQLiteMultiVerDataStorage);
 
-    int Open(const Property &property) override;
+    int Open(const Property& property) override;
 
-    int StartWrite(KvDataType dataType, IKvDBMultiVerTransaction *&transaction) override;
+    int StartWrite(KvDataType dataType, IKvDBMultiVerTransaction*& transaction) override;
 
-    int CommitWritePhaseOne(IKvDBMultiVerTransaction *transaction,
-        const UpdateVerTimestamp &multiVerTimestamp) override;
+    int CommitWritePhaseOne(
+        IKvDBMultiVerTransaction* transaction, const UpdateVerTimestamp& multiVerTimestamp) override;
 
-    int RollbackWritePhaseOne(IKvDBMultiVerTransaction *transaction, const Version &versionInfo) override;
+    int RollbackWritePhaseOne(IKvDBMultiVerTransaction* transaction, const Version& versionInfo) override;
 
-    int RollbackWrite(IKvDBMultiVerTransaction *transaction) override;
+    int RollbackWrite(IKvDBMultiVerTransaction* transaction) override;
 
-    void CommitWritePhaseTwo(IKvDBMultiVerTransaction *transaction) override;
+    void CommitWritePhaseTwo(IKvDBMultiVerTransaction* transaction) override;
 
-    IKvDBMultiVerTransaction *StartRead(KvDataType dataType, const Version &versionInfo, int &errCode) override;
+    IKvDBMultiVerTransaction* StartRead(KvDataType dataType, const Version& versionInfo, int& errCode) override;
 
-    void ReleaseTransaction(IKvDBMultiVerTransaction *transaction) override;
+    void ReleaseTransaction(IKvDBMultiVerTransaction* transaction) override;
 
     void Close() override;
 
-    int RunRekeyLogic(CipherType type, const CipherPassword &passwd);
+    int RunRekeyLogic(CipherType type, const CipherPassword& passwd);
 
-    int RunExportLogic(CipherType type, const CipherPassword &passwd, const std::string &dbDir);
+    int RunExportLogic(CipherType type, const CipherPassword& passwd, const std::string& dbDir);
 
-    int CheckVersion(const Property &property, bool &isDbExist) const override;
+    int CheckVersion(const Property& property, bool& isDbExist) const override;
 
-    int GetVersion(const Property &property, int &version, bool &isDbExisted) const override;
+    int GetVersion(const Property& property, int& version, bool& isDbExisted) const override;
 
-    int BackupCurrentDatabase(const Property &property, const std::string &dir) override;
+    int BackupCurrentDatabase(const Property& property, const std::string& dir) override;
 
-    int ImportDatabase(const Property &property, const std::string &dir, const CipherPassword &passwd) override;
+    int ImportDatabase(const Property& property, const std::string& dir, const CipherPassword& passwd) override;
 
 private:
     Property property_;
     std::string uri_;
-    std::map<IKvDBMultiVerTransaction *, bool> readTransactions_;
-    SQLiteMultiVerTransaction *writeTransaction_;
+    std::map<IKvDBMultiVerTransaction*, bool> readTransactions_;
+    SQLiteMultiVerTransaction* writeTransaction_;
     bool writeTransactionUsed_;
     std::mutex transactionMutex_;
     std::condition_variable readCondition_;

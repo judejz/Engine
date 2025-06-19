@@ -340,8 +340,8 @@ std::unique_ptr<FontImpl> ImplFactory::CreateFontImpl()
     return EngineImplFactory::CreateFont();
 }
 
-std::unique_ptr<FontImpl> ImplFactory::CreateFontImpl(std::shared_ptr<Typeface> typeface,
-    scalar size, scalar scaleX, scalar skewX)
+std::unique_ptr<FontImpl> ImplFactory::CreateFontImpl(
+    std::shared_ptr<Typeface> typeface, scalar size, scalar scaleX, scalar skewX)
 {
 #ifdef ENABLE_DDGR_OPTIMIZE
     if (SystemProperties::GetGpuApiType() == GpuApiType::DDGR) {

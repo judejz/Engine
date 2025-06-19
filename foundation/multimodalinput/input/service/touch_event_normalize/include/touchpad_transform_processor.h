@@ -43,13 +43,13 @@ public:
         NOMULTAP = 3,
     };
 
-    int32_t HandleMulFingersTap(struct libinput_event_touch *event, int32_t type);
+    int32_t HandleMulFingersTap(struct libinput_event_touch* event, int32_t type);
     MulFingersTap GetMultiFingersState();
     void SetMULTI_FINGERTAP_HDRDefault(bool isAllDefault = true);
     bool ClearPointerItems(std::shared_ptr<PointerEvent> pointer);
-    bool IsInvalidMulTapGesture(struct libinput_event_touch *event);
-    bool CanAddToPointerMaps(struct libinput_event_touch *event);
-    bool CanUnsetPointerItem(struct libinput_event_touch *event);
+    bool IsInvalidMulTapGesture(struct libinput_event_touch* event);
+    bool CanAddToPointerMaps(struct libinput_event_touch* event);
+    bool CanUnsetPointerItem(struct libinput_event_touch* event);
 
 private:
     int32_t downCnt = 0;
@@ -71,37 +71,38 @@ public:
     explicit TouchPadTransformProcessor(int32_t deviceId);
     DISALLOW_COPY_AND_MOVE(TouchPadTransformProcessor);
     ~TouchPadTransformProcessor() = default;
-    std::shared_ptr<PointerEvent> OnEvent(struct libinput_event *event) override;
+    std::shared_ptr<PointerEvent> OnEvent(struct libinput_event* event) override;
 
     static int32_t SetTouchpadPinchSwitch(bool switchFlag);
-    static int32_t GetTouchpadPinchSwitch(bool &switchFlag);
+    static int32_t GetTouchpadPinchSwitch(bool& switchFlag);
     static int32_t SetTouchpadSwipeSwitch(bool switchFlag);
-    static int32_t GetTouchpadSwipeSwitch(bool &switchFlag);
+    static int32_t GetTouchpadSwipeSwitch(bool& switchFlag);
     static int32_t SetTouchpadRotateSwitch(bool rotateSwitch);
-    static int32_t GetTouchpadRotateSwitch(bool &rotateSwitch);
+    static int32_t GetTouchpadRotateSwitch(bool& rotateSwitch);
 
 private:
-    static int32_t PutConfigDataToDatabase(std::string &key, bool value);
-    static int32_t GetConfigDataFromDatabase(std::string &key, bool &value);
+    static int32_t PutConfigDataToDatabase(std::string& key, bool value);
+    static int32_t GetConfigDataFromDatabase(std::string& key, bool& value);
 
-    int32_t OnEventTouchPadDown(struct libinput_event *event);
-    int32_t OnEventTouchPadMotion(struct libinput_event *event);
-    int32_t OnEventTouchPadUp(struct libinput_event *event);
-    int32_t SetTouchPadSwipeData(struct libinput_event *event, int32_t action);
-    int32_t OnEventTouchPadSwipeBegin(struct libinput_event *event);
-    int32_t OnEventTouchPadSwipeUpdate(struct libinput_event *event);
-    int32_t OnEventTouchPadSwipeEnd(struct libinput_event *event);
-    int32_t OnEventTouchPadPinchBegin(struct libinput_event *event);
-    int32_t OnEventTouchPadPinchUpdate(struct libinput_event *event);
-    int32_t OnEventTouchPadPinchEnd(struct libinput_event *event);
-    int32_t SetTouchPadPinchData(struct libinput_event *event, int32_t action);
+    int32_t OnEventTouchPadDown(struct libinput_event* event);
+    int32_t OnEventTouchPadMotion(struct libinput_event* event);
+    int32_t OnEventTouchPadUp(struct libinput_event* event);
+    int32_t SetTouchPadSwipeData(struct libinput_event* event, int32_t action);
+    int32_t OnEventTouchPadSwipeBegin(struct libinput_event* event);
+    int32_t OnEventTouchPadSwipeUpdate(struct libinput_event* event);
+    int32_t OnEventTouchPadSwipeEnd(struct libinput_event* event);
+    int32_t OnEventTouchPadPinchBegin(struct libinput_event* event);
+    int32_t OnEventTouchPadPinchUpdate(struct libinput_event* event);
+    int32_t OnEventTouchPadPinchEnd(struct libinput_event* event);
+    int32_t SetTouchPadPinchData(struct libinput_event* event, int32_t action);
     int32_t SetTouchPadMultiTapData();
     void SetPinchPointerItem(int64_t time);
     void ProcessTouchPadPinchDataEvent(int32_t fingerCount, int32_t action, double scale);
 
-    int32_t GetTouchPadToolType(struct libinput_event_touch *data, struct libinput_device *device);
-    int32_t GetTouchPadToolType(struct libinput_device *device);
+    int32_t GetTouchPadToolType(struct libinput_event_touch* data, struct libinput_device* device);
+    int32_t GetTouchPadToolType(struct libinput_device* device);
     void InitToolType();
+
 private:
     const int32_t deviceId_ { -1 };
     const int32_t defaultPointerId { 0 };

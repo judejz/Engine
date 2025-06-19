@@ -56,9 +56,10 @@ public:
     static void TearDownTestCase();
     void SetUp() override;
     void TearDown() override;
+
 protected:
-    OH_Drawing_Canvas *canvas_ = nullptr;
-    OH_Drawing_Brush *brush_ = nullptr;
+    OH_Drawing_Canvas* canvas_ = nullptr;
+    OH_Drawing_Brush* brush_ = nullptr;
 };
 
 constexpr uint32_t POINT_PARAMETER = 3;
@@ -216,10 +217,10 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPath005, TestSize.
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPoints006, TestSize.Level1)
 {
-    OH_Drawing_Point2D pointOne={250, 500};
-    OH_Drawing_Point2D pointTwo={200, 500};
-    OH_Drawing_Point2D pointThree={500, 700};
-    OH_Drawing_Point2D points[POINT_PARAMETER] = {pointOne, pointTwo, pointThree};
+    OH_Drawing_Point2D pointOne = { 250, 500 };
+    OH_Drawing_Point2D pointTwo = { 200, 500 };
+    OH_Drawing_Point2D pointThree = { 500, 700 };
+    OH_Drawing_Point2D points[POINT_PARAMETER] = { pointOne, pointTwo, pointThree };
     OH_Drawing_CanvasDrawPoints(canvas_, POINT_MODE_POINTS, POINT_PARAMETER, nullptr);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_CanvasDrawPoints(nullptr, POINT_MODE_POINTS, POINT_PARAMETER, nullptr);
@@ -237,37 +238,37 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPoints006, TestSiz
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawVertices007, TestSize.Level1)
 {
-    OH_Drawing_Point2D point_one = {0, 0};
-    OH_Drawing_Point2D point_two = {100, 100};
-    OH_Drawing_Point2D point_three = {300, 100};
-    OH_Drawing_Point2D points_vertices[POINT_PARAMETER] = {point_one, point_two, point_three};
+    OH_Drawing_Point2D point_one = { 0, 0 };
+    OH_Drawing_Point2D point_two = { 100, 100 };
+    OH_Drawing_Point2D point_three = { 300, 100 };
+    OH_Drawing_Point2D points_vertices[POINT_PARAMETER] = { point_one, point_two, point_three };
 
-    OH_Drawing_Point2D texs_one = {0, 0};
-    OH_Drawing_Point2D texs_two = {1, 1};
-    OH_Drawing_Point2D texs_three = {2, 0};
-    OH_Drawing_Point2D texs_vertices[POINT_PARAMETER] = {texs_one, texs_two, texs_three};
-    uint32_t colors[COLOR_PARAMETER] = {0xFFFF0000, 0xFFFF0000, 0xFFFF0000};
+    OH_Drawing_Point2D texs_one = { 0, 0 };
+    OH_Drawing_Point2D texs_two = { 1, 1 };
+    OH_Drawing_Point2D texs_three = { 2, 0 };
+    OH_Drawing_Point2D texs_vertices[POINT_PARAMETER] = { texs_one, texs_two, texs_three };
+    uint32_t colors[COLOR_PARAMETER] = { 0xFFFF0000, 0xFFFF0000, 0xFFFF0000 };
 
-    uint16_t indices[COLOR_PARAMETER] = {0, 1, 2};
+    uint16_t indices[COLOR_PARAMETER] = { 0, 1, 2 };
 
     // test canvas == nullptr
     OH_Drawing_CanvasDrawVertices(nullptr, VERTEX_MODE_TRIANGLES, POINT_PARAMETER, points_vertices, texs_vertices,
-                                  colors, POINT_PARAMETER, indices, BLEND_MODE_COLOR);
+        colors, POINT_PARAMETER, indices, BLEND_MODE_COLOR);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 
     // test vertexCount < 3
-    OH_Drawing_CanvasDrawVertices(canvas_, VERTEX_MODE_TRIANGLES, 1, points_vertices, texs_vertices,
-                                  colors, POINT_PARAMETER, indices, BLEND_MODE_COLOR);
+    OH_Drawing_CanvasDrawVertices(canvas_, VERTEX_MODE_TRIANGLES, 1, points_vertices, texs_vertices, colors,
+        POINT_PARAMETER, indices, BLEND_MODE_COLOR);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 
     // test position == nullptr
     OH_Drawing_CanvasDrawVertices(canvas_, VERTEX_MODE_TRIANGLES, POINT_PARAMETER, nullptr, texs_vertices, colors,
-                                  POINT_PARAMETER, indices, BLEND_MODE_COLOR);
+        POINT_PARAMETER, indices, BLEND_MODE_COLOR);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 
     // test indexCount != 0 && indexCount < 3
     OH_Drawing_CanvasDrawVertices(canvas_, VERTEX_MODE_TRIANGLES, POINT_PARAMETER, points_vertices, texs_vertices,
-                                  colors, 1, indices, BLEND_MODE_COLOR);
+        colors, 1, indices, BLEND_MODE_COLOR);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 }
 
@@ -279,7 +280,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawVertices007, TestS
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_SaveAndRestore008, TestSize.Level1)
 {
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(100, 200, 500, 300);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(100, 200, 500, 300);
     EXPECT_NE(nullptr, rect);
     OH_Drawing_CanvasSave(nullptr);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
@@ -334,7 +335,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_RestoreToCount010, Tes
     OH_Drawing_CanvasTranslate(canvas_, 100, 100);
     OH_Drawing_CanvasSave(canvas_);
     OH_Drawing_CanvasTranslate(canvas_, 100, 100);
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0, 0, 100, 100);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 100, 100);
     OH_Drawing_CanvasDrawRect(canvas_, rect);
     int count = OH_Drawing_CanvasGetSaveCount(canvas_);
     EXPECT_EQ(count, 4);
@@ -342,7 +343,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_RestoreToCount010, Tes
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_CanvasRestoreToCount(canvas_, count - 2);
     EXPECT_EQ(2, OH_Drawing_CanvasGetSaveCount(canvas_));
-    OH_Drawing_RoundRect *roundRect = OH_Drawing_RoundRectCreate(nullptr, 20, 20);
+    OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(nullptr, 20, 20);
     EXPECT_EQ(roundRect, nullptr);
     roundRect = OH_Drawing_RoundRectCreate(rect, 20, 20);
     EXPECT_NE(roundRect, nullptr);
@@ -367,7 +368,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_RestoreToCount010, Tes
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_Scale011, TestSize.Level1)
 {
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(10, 20, 60, 120);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(10, 20, 60, 120);
     OH_Drawing_CanvasTranslate(canvas_, 20, 20);
     OH_Drawing_CanvasDrawRect(canvas_, rect);
     OH_Drawing_CanvasScale(nullptr, 2, .5f);
@@ -398,7 +399,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_Skew012, TestSize.Leve
      */
     OH_Drawing_CanvasSkew(canvas_, 0, 0.3f);
 
-    OH_Drawing_Matrix* matrixSkew= OH_Drawing_MatrixCreate();
+    OH_Drawing_Matrix* matrixSkew = OH_Drawing_MatrixCreate();
     Matrix* cMatrix = reinterpret_cast<Matrix*>(matrixSkew);
     EXPECT_NE(cMatrix, nullptr);
     cMatrix->SetSkew(0, 0.3f);
@@ -465,14 +466,14 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_Skew012, TestSize.Leve
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ClipRect013, TestSize.Level1)
 {
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0, 0, 90, 90);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 90, 90);
     OH_Drawing_CanvasRotate(nullptr, 10, 0, 0);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_CanvasRotate(canvas_, 10, 0, 0);
-    OH_Drawing_Point *point = OH_Drawing_PointCreate(100, 60);
+    OH_Drawing_Point* point = OH_Drawing_PointCreate(100, 60);
     OH_Drawing_BrushSetAntiAlias(nullptr, true);
     OH_Drawing_BrushSetAntiAlias(brush_, true);
-    for (auto alias : {false, true}) {
+    for (auto alias : { false, true }) {
         OH_Drawing_CanvasSave(canvas_);
         OH_Drawing_CanvasClipRect(nullptr, rect, OH_Drawing_CanvasClipOp::INTERSECT, alias);
         EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
@@ -501,7 +502,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ClipRect013, TestSize.
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ClipPath014, TestSize.Level1)
 {
-    OH_Drawing_Path *path = OH_Drawing_PathCreate();
+    OH_Drawing_Path* path = OH_Drawing_PathCreate();
     OH_Drawing_PathMoveTo(path, 100, 300);
     OH_Drawing_PathLineTo(path, 200, 300);
     OH_Drawing_PathLineTo(path, 200, 400);
@@ -513,7 +514,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ClipPath014, TestSize.
     OH_Drawing_CanvasClipPath(canvas_, nullptr, OH_Drawing_CanvasClipOp::DIFFERENCE, true);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_CanvasClipPath(canvas_, path, OH_Drawing_CanvasClipOp::DIFFERENCE, true);
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(100, 300, 200, 400);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(100, 300, 200, 400);
     OH_Drawing_CanvasDrawRect(nullptr, rect);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_CanvasDrawRect(canvas_, nullptr);
@@ -533,15 +534,15 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_LinearGradient015, Tes
 {
     OH_Drawing_Point* startPt = OH_Drawing_PointCreate(100, 400);
     OH_Drawing_Point* endPt = OH_Drawing_PointCreate(200, 500);
-    uint32_t color[] = {0xffff0000, 0xff00ff00};
-    float pos[] = {0., 1.0};
-    OH_Drawing_ShaderEffect* linearGradient = OH_Drawing_ShaderEffectCreateLinearGradient(startPt, endPt,
-        color, pos, 2, OH_Drawing_TileMode::CLAMP);
+    uint32_t color[] = { 0xffff0000, 0xff00ff00 };
+    float pos[] = { 0., 1.0 };
+    OH_Drawing_ShaderEffect* linearGradient =
+        OH_Drawing_ShaderEffectCreateLinearGradient(startPt, endPt, color, pos, 2, OH_Drawing_TileMode::CLAMP);
     OH_Drawing_BrushSetShaderEffect(nullptr, linearGradient);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_BrushSetShaderEffect(brush_, nullptr);
     OH_Drawing_BrushSetShaderEffect(brush_, linearGradient);
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(200, 500, 300, 600);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(200, 500, 300, 600);
     OH_Drawing_CanvasDrawRect(canvas_, rect);
     OH_Drawing_RectDestroy(rect);
     OH_Drawing_ShaderEffectDestroy(nullptr);
@@ -559,17 +560,16 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_LinearGradient015, Tes
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_SweepGradient016, TestSize.Level1)
 {
     OH_Drawing_Point* centerPt = OH_Drawing_PointCreate(350, 450);
-    uint32_t colors[] = {0xffff00ff, 0xff00ff00};
-    float pos[] = {0., 1.0};
-    OH_Drawing_ShaderEffect* sweepGradient = OH_Drawing_ShaderEffectCreateSweepGradient(nullptr, nullptr,
-        nullptr, -2, OH_Drawing_TileMode::MIRROR);
+    uint32_t colors[] = { 0xffff00ff, 0xff00ff00 };
+    float pos[] = { 0., 1.0 };
+    OH_Drawing_ShaderEffect* sweepGradient =
+        OH_Drawing_ShaderEffectCreateSweepGradient(nullptr, nullptr, nullptr, -2, OH_Drawing_TileMode::MIRROR);
     EXPECT_EQ(sweepGradient, nullptr);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    sweepGradient = OH_Drawing_ShaderEffectCreateSweepGradient(centerPt, colors,
-        pos, 2, OH_Drawing_TileMode::MIRROR);
+    sweepGradient = OH_Drawing_ShaderEffectCreateSweepGradient(centerPt, colors, pos, 2, OH_Drawing_TileMode::MIRROR);
     EXPECT_NE(sweepGradient, nullptr);
     OH_Drawing_BrushSetShaderEffect(brush_, sweepGradient);
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(300, 400, 500, 500);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(300, 400, 500, 500);
     OH_Drawing_CanvasDrawRect(canvas_, rect);
     OH_Drawing_RectDestroy(rect);
     OH_Drawing_ShaderEffectDestroy(sweepGradient);
@@ -584,12 +584,12 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_SweepGradient016, Test
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ImageShader017, TestSize.Level1)
 {
-    OH_Drawing_Image *image = OH_Drawing_ImageCreate();
-    OH_Drawing_Brush *brush = OH_Drawing_BrushCreate();
+    OH_Drawing_Image* image = OH_Drawing_ImageCreate();
+    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
     OH_Drawing_BrushSetColor(brush, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0xFF, 0x00));
-    OH_Drawing_SamplingOptions *options = OH_Drawing_SamplingOptionsCreate(FILTER_MODE_LINEAR, MIPMAP_MODE_LINEAR);
-    OH_Drawing_Matrix *matrix = OH_Drawing_MatrixCreate();
-    OH_Drawing_ShaderEffect *effect = nullptr;
+    OH_Drawing_SamplingOptions* options = OH_Drawing_SamplingOptionsCreate(FILTER_MODE_LINEAR, MIPMAP_MODE_LINEAR);
+    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
+    OH_Drawing_ShaderEffect* effect = nullptr;
     effect = OH_Drawing_ShaderEffectCreateImageShader(nullptr, CLAMP, CLAMP, nullptr, nullptr);
     EXPECT_EQ(effect, nullptr);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
@@ -600,7 +600,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ImageShader017, TestSi
     OH_Drawing_CanvasAttachBrush(canvas_, nullptr);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_CanvasAttachBrush(canvas_, brush);
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(300, 400, 500, 500);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(300, 400, 500, 500);
     OH_Drawing_CanvasDrawRect(canvas_, rect);
     OH_Drawing_RectDestroy(rect);
     OH_Drawing_ShaderEffectDestroy(effect);
@@ -626,7 +626,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_MaskFilter018, TestSiz
     OH_Drawing_FilterSetMaskFilter(filter, nullptr);
     OH_Drawing_FilterSetMaskFilter(filter, maskFilter);
     OH_Drawing_BrushSetFilter(brush_, filter);
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(200, 500, 300, 600);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(200, 500, 300, 600);
     OH_Drawing_CanvasDrawRect(canvas_, rect);
     OH_Drawing_RectDestroy(rect);
     OH_Drawing_MaskFilterDestroy(maskFilter);
@@ -642,8 +642,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_MaskFilter018, TestSiz
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ColorFilterCreateBlendMode019, TestSize.Level1)
 {
     EXPECT_EQ(OH_Drawing_BrushGetColor(brush_), 0xFFFF0000);
-    OH_Drawing_ColorFilter* colorFilter = OH_Drawing_ColorFilterCreateBlendMode(0xff0000ff,
-        OH_Drawing_BlendMode::BLEND_MODE_SRC);
+    OH_Drawing_ColorFilter* colorFilter =
+        OH_Drawing_ColorFilterCreateBlendMode(0xff0000ff, OH_Drawing_BlendMode::BLEND_MODE_SRC);
     EXPECT_NE(colorFilter, nullptr);
     OH_Drawing_ColorFilter* colorFilterTmp = OH_Drawing_ColorFilterCreateLinearToSrgbGamma();
     EXPECT_NE(colorFilterTmp, nullptr);
@@ -662,7 +662,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ColorFilterCreateBlend
 
     OH_Drawing_BrushSetFilter(brush_, nullptr);
     OH_Drawing_BrushSetFilter(brush_, filter);
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0, 0, 100, 100);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 100, 100);
     OH_Drawing_CanvasDrawRect(canvas_, rect);
     OH_Drawing_ColorFilter* linear = OH_Drawing_ColorFilterCreateLinearToSrgbGamma();
     OH_Drawing_FilterSetColorFilter(filter, linear);
@@ -672,12 +672,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ColorFilterCreateBlend
     OH_Drawing_FilterSetColorFilter(filter, luma);
     OH_Drawing_CanvasTranslate(canvas_, 200, 200);
     OH_Drawing_CanvasDrawRect(canvas_, rect);
-    const float matrix[20] = {
-        1, 0, 0, 0, 0,
-        0, 1, 0, 0, 0,
-        0, 0, 1, 0, 0,
-        0, 0, 0, 0.5f, 0
-    };
+    const float matrix[20] = { 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0.5f, 0 };
     OH_Drawing_ColorFilter* matrixFilter = OH_Drawing_ColorFilterCreateMatrix(nullptr);
     EXPECT_EQ(matrixFilter, nullptr);
     matrixFilter = OH_Drawing_ColorFilterCreateMatrix(matrix);
@@ -715,7 +710,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ColorFilterCreateCompo
     OH_Drawing_FilterSetColorFilter(filter, compose);
     OH_Drawing_BrushSetFilter(brush_, filter);
     OH_Drawing_Canvas* canvas_ = OH_Drawing_CanvasCreate();
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(200, 500, 300, 600);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(200, 500, 300, 600);
     OH_Drawing_CanvasDrawRect(canvas_, rect);
     OH_Drawing_RectDestroy(rect);
     OH_Drawing_ColorFilterDestroy(outerFilter);
@@ -733,7 +728,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ColorFilterCreateCompo
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawBitmap021, TestSize.Level1)
 {
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     constexpr uint32_t width = 200;
     constexpr uint32_t height = 200;
     OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
@@ -757,7 +752,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawBitmapRect022, Tes
 {
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
     EXPECT_NE(bitmap, nullptr);
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     constexpr uint32_t width = 200;
     constexpr uint32_t height = 200;
     OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
@@ -791,11 +786,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_SetMatrix023, TestSize
 {
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     EXPECT_NE(matrix, nullptr);
-    OH_Drawing_MatrixSetMatrix(
-        matrix,
-        1, 0, 0,
-        0, -1, 0,
-        0, 0, 1);
+    OH_Drawing_MatrixSetMatrix(matrix, 1, 0, 0, 0, -1, 0, 0, 0, 1);
     OH_Drawing_CanvasSetMatrix(canvas_, matrix);
     OH_Drawing_CanvasSetMatrix(canvas_, nullptr);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
@@ -831,7 +822,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawImageRect025, Test
     EXPECT_NE(image, nullptr);
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
     EXPECT_NE(bitmap, nullptr);
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     constexpr uint32_t width = 200;
     constexpr uint32_t height = 200;
     OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
@@ -890,7 +881,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ReadPixels027, TestSiz
     OH_Drawing_Image_Info imageInfo;
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
     EXPECT_NE(bitmap, nullptr);
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     constexpr uint32_t width = 200;
     constexpr uint32_t height = 200;
     OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
@@ -959,11 +950,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ConcatMatrix031, TestS
 {
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     EXPECT_NE(matrix, nullptr);
-    OH_Drawing_MatrixSetMatrix(
-        matrix,
-        1, 0, 0,
-        0, -1, 0,
-        0, 0, 1);
+    OH_Drawing_MatrixSetMatrix(matrix, 1, 0, 0, 0, -1, 0, 0, 0, 1);
     OH_Drawing_CanvasConcatMatrix(canvas_, matrix);
     OH_Drawing_CanvasConcatMatrix(canvas_, nullptr);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
@@ -979,24 +966,24 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ConcatMatrix031, TestS
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawShadow032, TestSize.Level1)
 {
-    OH_Drawing_Point3D p1{0.0, 0.0, 0.0};
-    OH_Drawing_Point3D p2{10.0, 10.0, 10.0};
-    OH_Drawing_CanvasDrawShadow(nullptr, nullptr, p1, p2, 0, 0xFF000000,
-        0xFF000000, OH_Drawing_CanvasShadowFlags::SHADOW_FLAGS_ALL);
+    OH_Drawing_Point3D p1 { 0.0, 0.0, 0.0 };
+    OH_Drawing_Point3D p2 { 10.0, 10.0, 10.0 };
+    OH_Drawing_CanvasDrawShadow(
+        nullptr, nullptr, p1, p2, 0, 0xFF000000, 0xFF000000, OH_Drawing_CanvasShadowFlags::SHADOW_FLAGS_ALL);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_CanvasDrawShadow(canvas_, nullptr, p1, p2, 0, 0xFF000000,
-        0xFF000000, OH_Drawing_CanvasShadowFlags::SHADOW_FLAGS_ALL);
+    OH_Drawing_CanvasDrawShadow(
+        canvas_, nullptr, p1, p2, 0, 0xFF000000, 0xFF000000, OH_Drawing_CanvasShadowFlags::SHADOW_FLAGS_ALL);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 
     OH_Drawing_Path* path = OH_Drawing_PathCreate();
     EXPECT_NE(path, nullptr);
-    OH_Drawing_CanvasDrawShadow(canvas_, path, p1, p2, 10, 0xFF000000, 0xFF000000,
-        OH_Drawing_CanvasShadowFlags::SHADOW_FLAGS_ALL);
-    OH_Drawing_CanvasDrawShadow(canvas_, path, p1, p2, 10, 0xFF000000, 0xFF000000,
-        static_cast<OH_Drawing_CanvasShadowFlags>(NEGATIVE_ONE));
+    OH_Drawing_CanvasDrawShadow(
+        canvas_, path, p1, p2, 10, 0xFF000000, 0xFF000000, OH_Drawing_CanvasShadowFlags::SHADOW_FLAGS_ALL);
+    OH_Drawing_CanvasDrawShadow(
+        canvas_, path, p1, p2, 10, 0xFF000000, 0xFF000000, static_cast<OH_Drawing_CanvasShadowFlags>(NEGATIVE_ONE));
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
-    OH_Drawing_CanvasDrawShadow(canvas_, path, p1, p2, 10, 0xFF000000, 0xFF000000,
-        static_cast<OH_Drawing_CanvasShadowFlags>(INTNUM_TEN));
+    OH_Drawing_CanvasDrawShadow(
+        canvas_, path, p1, p2, 10, 0xFF000000, 0xFF000000, static_cast<OH_Drawing_CanvasShadowFlags>(INTNUM_TEN));
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
 }
 
@@ -1008,13 +995,13 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawShadow032, TestSiz
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob033, TestSize.Level1)
 {
-    OH_Drawing_Font *font = OH_Drawing_FontCreate();
+    OH_Drawing_Font* font = OH_Drawing_FontCreate();
     OH_Drawing_FontSetFakeBoldText(font, true);
     OH_Drawing_FontSetTextSize(font, 20);
     OH_Drawing_FontSetTextSkewX(font, 0.25);
-    OH_Drawing_Typeface *typeSurface = OH_Drawing_TypefaceCreateDefault();
+    OH_Drawing_Typeface* typeSurface = OH_Drawing_TypefaceCreateDefault();
     OH_Drawing_FontSetTypeface(font, typeSurface);
-    auto *builder = OH_Drawing_TextBlobBuilderCreate();
+    auto* builder = OH_Drawing_TextBlobBuilderCreate();
     EXPECT_EQ(nullptr, OH_Drawing_TextBlobBuilderAllocRunPos(nullptr, nullptr, INT32_MAX, nullptr));
     EXPECT_EQ(nullptr, OH_Drawing_TextBlobBuilderAllocRunPos(builder, font, INT32_MIN, nullptr));
     const OH_Drawing_RunBuffer* runBuffer = OH_Drawing_TextBlobBuilderAllocRunPos(builder, font, 9, nullptr);
@@ -1037,7 +1024,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob033, TestS
     runBuffer->glyphs[5] = 2;
     runBuffer->pos[10] = 47.22;
     runBuffer->pos[11] = 0;
-    runBuffer->glyphs[6]= 94;
+    runBuffer->glyphs[6] = 94;
     runBuffer->pos[12] = 52.62;
     runBuffer->pos[13] = 0;
     runBuffer->glyphs[7] = 37;
@@ -1046,7 +1033,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob033, TestS
     runBuffer->glyphs[8] = 84;
     runBuffer->pos[16] = 81.7;
     runBuffer->pos[17] = 0;
-    OH_Drawing_TextBlob *textBlob = OH_Drawing_TextBlobBuilderMake(builder);
+    OH_Drawing_TextBlob* textBlob = OH_Drawing_TextBlobBuilderMake(builder);
     OH_Drawing_CanvasDrawTextBlob(canvas_, textBlob, 100, 700);
     OH_Drawing_TextBlobDestroy(textBlob);
     OH_Drawing_TextBlobBuilderDestroy(builder);
@@ -1066,17 +1053,15 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob033, TestS
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob034, TestSize.Level1)
 {
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0, 0, 0, 0);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 0, 0);
     EXPECT_NE(rect, nullptr);
-    OH_Drawing_Font *font = OH_Drawing_FontCreate();
+    OH_Drawing_Font* font = OH_Drawing_FontCreate();
     EXPECT_NE(font, nullptr);
     const char* str = "123456";
-    EXPECT_EQ(nullptr, OH_Drawing_TextBlobCreateFromString(nullptr,
-        font, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8));
-    EXPECT_EQ(nullptr, OH_Drawing_TextBlobCreateFromString(str,
-        nullptr, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8));
-    OH_Drawing_TextBlob *textBlob = OH_Drawing_TextBlobCreateFromString(str,
-        font, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
+    EXPECT_EQ(nullptr, OH_Drawing_TextBlobCreateFromString(nullptr, font, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8));
+    EXPECT_EQ(nullptr, OH_Drawing_TextBlobCreateFromString(str, nullptr, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8));
+    OH_Drawing_TextBlob* textBlob =
+        OH_Drawing_TextBlobCreateFromString(str, font, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
     EXPECT_NE(textBlob, nullptr);
     OH_Drawing_CanvasDrawTextBlob(nullptr, textBlob, 0, 0);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
@@ -1100,9 +1085,9 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob034, TestS
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob035, TestSize.Level1)
 {
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0, 0, 0, 0);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 0, 0);
     EXPECT_NE(rect, nullptr);
-    OH_Drawing_Font *font = OH_Drawing_FontCreate();
+    OH_Drawing_Font* font = OH_Drawing_FontCreate();
     EXPECT_NE(font, nullptr);
     OH_Drawing_Typeface* typeface = OH_Drawing_TypefaceCreateFromFile(nullptr, 0);
     EXPECT_EQ(nullptr, typeface);
@@ -1110,34 +1095,31 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob035, TestS
     OH_Drawing_FontGetTypeface(nullptr);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     EXPECT_EQ(nullptr, typeface);
-    OH_Drawing_Typeface *typeSurface = OH_Drawing_TypefaceCreateDefault();
+    OH_Drawing_Typeface* typeSurface = OH_Drawing_TypefaceCreateDefault();
     OH_Drawing_FontSetTypeface(font, typeSurface);
     EXPECT_NE(nullptr, OH_Drawing_FontGetTypeface(font));
     // sub test 2, OH_Drawing_FontCountText
     const char* str = "123456";
     int count = 0;
-    count = OH_Drawing_FontCountText(nullptr, str, strlen(str),
-        OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
+    count = OH_Drawing_FontCountText(nullptr, str, strlen(str), OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
     EXPECT_EQ(0, count);
-    count = OH_Drawing_FontCountText(font, nullptr, strlen(str),
-        OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
+    count = OH_Drawing_FontCountText(font, nullptr, strlen(str), OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
     EXPECT_EQ(0, count);
-    count = OH_Drawing_FontCountText(font, str, strlen(str),
-        OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
+    count = OH_Drawing_FontCountText(font, str, strlen(str), OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
     EXPECT_EQ(strlen(str), count);
     // sub test 3, OH_Drawing_TextBlobCreateFromText
-    EXPECT_EQ(nullptr, OH_Drawing_TextBlobCreateFromText(nullptr, strlen(str),
-        font, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8));
+    EXPECT_EQ(nullptr,
+        OH_Drawing_TextBlobCreateFromText(nullptr, strlen(str), font, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8));
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    EXPECT_EQ(nullptr, OH_Drawing_TextBlobCreateFromText(str, strlen(str),
-        nullptr, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8));
+    EXPECT_EQ(nullptr,
+        OH_Drawing_TextBlobCreateFromText(str, strlen(str), nullptr, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8));
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_TextBlobCreateFromText(str, strlen(str), font, static_cast<OH_Drawing_TextEncoding>(NEGATIVE_ONE));
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
     OH_Drawing_TextBlobCreateFromText(str, strlen(str), font, static_cast<OH_Drawing_TextEncoding>(INTNUM_TEN));
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
-    OH_Drawing_TextBlob *textBlob = OH_Drawing_TextBlobCreateFromText(str, strlen(str),
-        font, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
+    OH_Drawing_TextBlob* textBlob =
+        OH_Drawing_TextBlobCreateFromText(str, strlen(str), font, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
     EXPECT_NE(textBlob, nullptr);
     EXPECT_TRUE(OH_Drawing_TextBlobUniqueID(nullptr) == 0);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
@@ -1159,36 +1141,34 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob035, TestS
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob036, TestSize.Level1)
 {
     size_t length = 1;
-    OH_Drawing_Font *font = OH_Drawing_FontCreate();
+    OH_Drawing_Font* font = OH_Drawing_FontCreate();
     EXPECT_NE(font, nullptr);
-    OH_Drawing_MemoryStream* memoryStream = OH_Drawing_MemoryStreamCreate(nullptr,
-        length, false);
+    OH_Drawing_MemoryStream* memoryStream = OH_Drawing_MemoryStreamCreate(nullptr, length, false);
     OH_Drawing_MemoryStreamDestroy(memoryStream);
     EXPECT_EQ(nullptr, memoryStream);
-    OH_Drawing_Typeface* typeface = OH_Drawing_TypefaceCreateFromStream(
-        memoryStream, 0);
+    OH_Drawing_Typeface* typeface = OH_Drawing_TypefaceCreateFromStream(memoryStream, 0);
     EXPECT_EQ(nullptr, typeface);
-    OH_Drawing_Typeface *typeSurface = OH_Drawing_TypefaceCreateDefault();
+    OH_Drawing_Typeface* typeSurface = OH_Drawing_TypefaceCreateDefault();
     OH_Drawing_FontSetTypeface(font, typeSurface);
     EXPECT_NE(nullptr, OH_Drawing_FontGetTypeface(font));
     const char* str = "123456";
     int count = strlen(str);
     OH_Drawing_Point2D pts[count];
-    EXPECT_EQ(nullptr, OH_Drawing_TextBlobCreateFromPosText(nullptr, count, &pts[0],
-        font, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8));
+    EXPECT_EQ(nullptr, OH_Drawing_TextBlobCreateFromPosText(
+                           nullptr, count, &pts[0], font, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8));
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    EXPECT_EQ(nullptr, OH_Drawing_TextBlobCreateFromPosText(str, count, nullptr,
-        font, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8));
+    EXPECT_EQ(nullptr,
+        OH_Drawing_TextBlobCreateFromPosText(str, count, nullptr, font, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8));
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    EXPECT_EQ(nullptr, OH_Drawing_TextBlobCreateFromPosText(str, count, &pts[0],
-        nullptr, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8));
+    EXPECT_EQ(nullptr, OH_Drawing_TextBlobCreateFromPosText(
+                           str, count, &pts[0], nullptr, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8));
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_TextBlobCreateFromPosText(str, count, &pts[0], font, static_cast<OH_Drawing_TextEncoding>(NEGATIVE_ONE));
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
     OH_Drawing_TextBlobCreateFromPosText(str, count, &pts[0], font, static_cast<OH_Drawing_TextEncoding>(INTNUM_TEN));
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE);
-    OH_Drawing_TextBlob *textBlob = OH_Drawing_TextBlobCreateFromPosText(str, count, &pts[0],
-        font, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
+    OH_Drawing_TextBlob* textBlob =
+        OH_Drawing_TextBlobCreateFromPosText(str, count, &pts[0], font, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
     EXPECT_NE(textBlob, nullptr);
     OH_Drawing_CanvasDrawTextBlob(canvas_, textBlob, 0, 0);
 
@@ -1205,7 +1185,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob036, TestS
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_SaveLayer037, TestSize.Level1)
 {
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(200, 500, 300, 600);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(200, 500, 300, 600);
     EXPECT_NE(rect, nullptr);
     OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
     EXPECT_NE(brush, nullptr);
@@ -1227,7 +1207,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ClipRoundRect, TestSiz
 {
     OH_Drawing_Rect* rect = OH_Drawing_RectCreate(10, 100, 200, 300);
     OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(rect, 10, 10);
-    for (auto alias : {false, true}) {
+    for (auto alias : { false, true }) {
         OH_Drawing_CanvasClipRoundRect(nullptr, roundRect, OH_Drawing_CanvasClipOp::INTERSECT, alias);
         EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
         OH_Drawing_CanvasClipRoundRect(canvas_, nullptr, OH_Drawing_CanvasClipOp::INTERSECT, alias);
@@ -1249,9 +1229,9 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_RoundRectGetCorner, Te
 {
     OH_Drawing_Rect* rect = OH_Drawing_RectCreate(10, 100, 200, 300);
     OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(rect, 0, 0);
-    OH_Drawing_RoundRectSetCorner(nullptr, OH_Drawing_CornerPos::CORNER_POS_BOTTOM_LEFT, {10, 10});
+    OH_Drawing_RoundRectSetCorner(nullptr, OH_Drawing_CornerPos::CORNER_POS_BOTTOM_LEFT, { 10, 10 });
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    OH_Drawing_RoundRectSetCorner(roundRect, OH_Drawing_CornerPos::CORNER_POS_BOTTOM_LEFT, {10, 10});
+    OH_Drawing_RoundRectSetCorner(roundRect, OH_Drawing_CornerPos::CORNER_POS_BOTTOM_LEFT, { 10, 10 });
     OH_Drawing_RoundRectGetCorner(nullptr, OH_Drawing_CornerPos::CORNER_POS_BOTTOM_LEFT);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_Corner_Radii radiusPoint =
@@ -1272,8 +1252,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_RoundRectSetCorner, Te
 {
     OH_Drawing_Rect* rect = OH_Drawing_RectCreate(10, 100, 200, 300);
     OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(rect, 0, 0);
-    OH_Drawing_RoundRectSetCorner(nullptr, OH_Drawing_CornerPos::CORNER_POS_BOTTOM_LEFT, {10, 10});
-    OH_Drawing_RoundRectSetCorner(roundRect, OH_Drawing_CornerPos::CORNER_POS_BOTTOM_LEFT, {10, 10});
+    OH_Drawing_RoundRectSetCorner(nullptr, OH_Drawing_CornerPos::CORNER_POS_BOTTOM_LEFT, { 10, 10 });
+    OH_Drawing_RoundRectSetCorner(roundRect, OH_Drawing_CornerPos::CORNER_POS_BOTTOM_LEFT, { 10, 10 });
     OH_Drawing_CanvasClipRoundRect(canvas_, roundRect, OH_Drawing_CanvasClipOp::INTERSECT, true);
     OH_Drawing_CanvasDrawRect(canvas_, rect);
     OH_Drawing_RectDestroy(rect);
@@ -1288,8 +1268,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_RoundRectSetCorner, Te
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawRegion038, TestSize.Level1)
 {
-    OH_Drawing_Region* region=OH_Drawing_RegionCreate();
-    OH_Drawing_Rect* rect=OH_Drawing_RectCreate(0.0f, 0.0f, 256.0f, 256.0f);
+    OH_Drawing_Region* region = OH_Drawing_RegionCreate();
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0.0f, 0.0f, 256.0f, 256.0f);
     OH_Drawing_RegionSetRect(region, rect);
     OH_Drawing_CanvasDrawRegion(nullptr, region);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
@@ -1326,8 +1306,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawBackground039, Tes
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPixelMapRect040, TestSize.Level1)
 {
-    OH_Pixelmap_InitializationOptions *options = nullptr;
-    OH_PixelmapNative *pixelMap = nullptr;
+    OH_Pixelmap_InitializationOptions* options = nullptr;
+    OH_PixelmapNative* pixelMap = nullptr;
     OH_PixelmapInitializationOptions_Create(&options);
     // 4 means width
     OH_PixelmapInitializationOptions_SetWidth(options, 4);
@@ -1338,17 +1318,12 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPixelMapRect040, T
     // 2 means ALPHA_FORMAT_PREMUL format
     OH_PixelmapInitializationOptions_SetAlphaType(options, 2);
     // 255 means rgba data
-    uint8_t data[] = {
-        255, 255, 0, 255,
-        255, 255, 0, 255,
-        255, 255, 0, 255,
-        255, 255, 0, 255
-    };
+    uint8_t data[] = { 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255 };
     // 16 means data length
     size_t dataLength = 16;
     OH_PixelmapNative_CreatePixelmap(data, dataLength, options, &pixelMap);
     EXPECT_NE(pixelMap, nullptr);
-    OH_Drawing_PixelMap *drPixelMap = OH_Drawing_PixelMapGetFromOhPixelMapNative(pixelMap);
+    OH_Drawing_PixelMap* drPixelMap = OH_Drawing_PixelMapGetFromOhPixelMapNative(pixelMap);
     EXPECT_NE(drPixelMap, nullptr);
     OH_Drawing_Rect* srcRect = OH_Drawing_RectCreate(0, 0, 4, 4);
     OH_Drawing_Rect* dstRect = OH_Drawing_RectCreate(0, 0, 4, 4);
@@ -1381,8 +1356,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPixelMapRect040, T
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPixelMapRect041, TestSize.Level1)
 {
-    OH_Pixelmap_InitializationOptions *options = nullptr;
-    OH_PixelmapNative *pixelMap = nullptr;
+    OH_Pixelmap_InitializationOptions* options = nullptr;
+    OH_PixelmapNative* pixelMap = nullptr;
     OH_PixelmapInitializationOptions_Create(&options);
     // 4 means width
     OH_PixelmapInitializationOptions_SetWidth(options, 4);
@@ -1393,20 +1368,15 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPixelMapRect041, T
     // 2 means ALPHA_FORMAT_PREMUL format
     OH_PixelmapInitializationOptions_SetAlphaType(options, 2);
     // 255 means rgba data
-    uint8_t data[] = {
-        255, 255, 0, 255,
-        255, 255, 0, 255,
-        255, 255, 0, 255,
-        255, 255, 0, 255
-    };
+    uint8_t data[] = { 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255 };
     // 16 means data length
     size_t dataLength = 16;
     OH_PixelmapNative_CreatePixelmap(data, dataLength, options, &pixelMap);
     EXPECT_NE(pixelMap, nullptr);
-    OH_Drawing_PixelMap *drPixelMap = OH_Drawing_PixelMapGetFromOhPixelMapNative(pixelMap);
+    OH_Drawing_PixelMap* drPixelMap = OH_Drawing_PixelMapGetFromOhPixelMapNative(pixelMap);
     EXPECT_NE(drPixelMap, nullptr);
     auto recordingCanvas = new RecordingCanvas(100, 100);
-    OH_Drawing_Canvas *cCanvas = reinterpret_cast<OH_Drawing_Canvas*>(recordingCanvas);
+    OH_Drawing_Canvas* cCanvas = reinterpret_cast<OH_Drawing_Canvas*>(recordingCanvas);
     EXPECT_NE(cCanvas, nullptr);
     OH_Drawing_Rect* srcRect = OH_Drawing_RectCreate(0, 0, 4, 4);
     OH_Drawing_Rect* dstRect = OH_Drawing_RectCreate(0, 0, 4, 4);
@@ -1441,7 +1411,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPixelMapRect041, T
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_IsClipEmpty042, TestSize.Level1)
 {
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     // 720: bitmap's width, 720: bitmap's height
     constexpr uint32_t width = 720;
     constexpr uint32_t height = 720;
@@ -1470,7 +1440,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_IsClipEmpty042, TestSi
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_GetImageInfo043, TestSize.Level1)
 {
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     // 720: bitmap's width, 720: bitmap's height
     constexpr uint32_t width = 720;
     constexpr uint32_t height = 720;
@@ -1494,15 +1464,15 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_GetImageInfo043, TestS
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ClipRegion044, TestSize.Level1)
 {
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat cFormat{COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
-    constexpr uint32_t width = 720; // 720: width of canvas
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
+    constexpr uint32_t width = 720;  // 720: width of canvas
     constexpr uint32_t height = 720; // 720: height of canvas
     OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
     OH_Drawing_CanvasBind(canvas_, bitmap);
 
-    OH_Drawing_Region *region = OH_Drawing_RegionCreate();
+    OH_Drawing_Region* region = OH_Drawing_RegionCreate();
     // 0.0f: rect's left, 0.0f: rect's top, 720.0f: rect's right, 720.0f: rect's bottom
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0.0f, 0.0f, 720.f, 720.f);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0.0f, 0.0f, 720.f, 720.f);
     OH_Drawing_RegionSetRect(region, rect);
     EXPECT_EQ(OH_Drawing_CanvasClipRegion(canvas_, region, OH_Drawing_CanvasClipOp::INTERSECT), OH_DRAWING_SUCCESS);
     EXPECT_EQ(OH_Drawing_CanvasClipRegion(nullptr, region, OH_Drawing_CanvasClipOp::INTERSECT),
@@ -1524,7 +1494,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ClipRegion044, TestSiz
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawPoint_045, TestSize.Level1)
 {
-    OH_Drawing_Point2D point_ = {25.0f, 36.0f}; // 25.0f: x, 36.0f: y
+    OH_Drawing_Point2D point_ = { 25.0f, 36.0f }; // 25.0f: x, 36.0f: y
     EXPECT_EQ(OH_Drawing_CanvasDrawPoint(canvas_, nullptr), OH_DRAWING_ERROR_INVALID_PARAMETER);
     EXPECT_EQ(OH_Drawing_CanvasDrawPoint(nullptr, &point_), OH_DRAWING_ERROR_INVALID_PARAMETER);
     EXPECT_EQ(OH_Drawing_CanvasDrawPoint(canvas_, &point_), OH_DRAWING_SUCCESS);
@@ -1540,8 +1510,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawColor046, TestSize
 {
     EXPECT_EQ(OH_Drawing_CanvasDrawColor(nullptr, 0xFFFF0000, OH_Drawing_BlendMode::BLEND_MODE_SRC),
         OH_DRAWING_ERROR_INVALID_PARAMETER);
-    EXPECT_EQ(OH_Drawing_CanvasDrawColor(canvas_, 0xFFFF0000, OH_Drawing_BlendMode::BLEND_MODE_COLOR),
-        OH_DRAWING_SUCCESS);
+    EXPECT_EQ(
+        OH_Drawing_CanvasDrawColor(canvas_, 0xFFFF0000, OH_Drawing_BlendMode::BLEND_MODE_COLOR), OH_DRAWING_SUCCESS);
 }
 
 /*
@@ -1552,8 +1522,8 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawColor046, TestSize
  */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob047, TestSize.Level1)
 {
-    OH_Drawing_Font *font = OH_Drawing_FontCreate();
-    auto *builder = OH_Drawing_TextBlobBuilderCreate();
+    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    auto* builder = OH_Drawing_TextBlobBuilderCreate();
     EXPECT_EQ(nullptr, OH_Drawing_TextBlobBuilderAllocRunPos(nullptr, nullptr, INT32_MAX, nullptr));
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     EXPECT_EQ(nullptr, OH_Drawing_TextBlobBuilderAllocRunPos(builder, nullptr, INT32_MAX, nullptr));
@@ -1569,12 +1539,12 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_DrawTextBlob047, TestS
  * @tc.desc: test for Creates an OH_Drawing_ImageFilter object that blurs its input by the separate x and y sigmas.
  * @tc.type: FUNC
  * @tc.require: AR000GTO5R
-*/
+ */
 HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ImageFilterCreateBlur041, TestSize.Level1)
 {
     float sifmaX = 0.f;
     float sigmaY = 0.f;
-    OH_Drawing_ImageFilter *imagefilter = nullptr;
+    OH_Drawing_ImageFilter* imagefilter = nullptr;
     imagefilter = OH_Drawing_ImageFilterCreateBlur(sifmaX, sigmaY, CLAMP, nullptr);
     EXPECT_NE(imagefilter, nullptr);
     OH_Drawing_ImageFilterDestroy(imagefilter);
@@ -1590,16 +1560,16 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ImageFilterCreateFromC
 {
     float sifmaX = 0.f;
     float sigmaY = 0.f;
-    OH_Drawing_ImageFilter *imagefilter = nullptr;
+    OH_Drawing_ImageFilter* imagefilter = nullptr;
     imagefilter = OH_Drawing_ImageFilterCreateBlur(sifmaX, sigmaY, CLAMP, nullptr);
     EXPECT_NE(imagefilter, nullptr);
     EXPECT_EQ(OH_Drawing_BrushGetColor(brush_), 0xFFFF0000);
-    OH_Drawing_ColorFilter* colorFilter = OH_Drawing_ColorFilterCreateBlendMode(0xFF0000FF,
-        OH_Drawing_BlendMode::BLEND_MODE_SRC);
+    OH_Drawing_ColorFilter* colorFilter =
+        OH_Drawing_ColorFilterCreateBlendMode(0xFF0000FF, OH_Drawing_BlendMode::BLEND_MODE_SRC);
     EXPECT_NE(colorFilter, nullptr);
     OH_Drawing_ColorFilter* colorFilterTmp = OH_Drawing_ColorFilterCreateLinearToSrgbGamma();
     EXPECT_NE(colorFilterTmp, nullptr);
-    OH_Drawing_ImageFilter *imagefiltercreatefromc = nullptr;
+    OH_Drawing_ImageFilter* imagefiltercreatefromc = nullptr;
     imagefiltercreatefromc = OH_Drawing_ImageFilterCreateFromColorFilter(nullptr, nullptr);
     EXPECT_EQ(imagefiltercreatefromc, nullptr);
     imagefiltercreatefromc = OH_Drawing_ImageFilterCreateFromColorFilter(colorFilterTmp, imagefilter);
@@ -1620,7 +1590,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_ImageFilterDestroy043,
 {
     float sifmaX = 0.f;
     float sigmaY = 0.f;
-    OH_Drawing_ImageFilter *imagefilter = nullptr;
+    OH_Drawing_ImageFilter* imagefilter = nullptr;
     imagefilter = OH_Drawing_ImageFilterCreateBlur(sifmaX, sigmaY, CLAMP, nullptr);
     EXPECT_NE(imagefilter, nullptr);
     OH_Drawing_ImageFilterDestroy(nullptr);
@@ -1637,7 +1607,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_FilterSetImageFilter04
 {
     float sifmaX = 0.f;
     float sigmaY = 0.f;
-    OH_Drawing_ImageFilter *imagefilter = OH_Drawing_ImageFilterCreateBlur(sifmaX, sigmaY, CLAMP, nullptr);
+    OH_Drawing_ImageFilter* imagefilter = OH_Drawing_ImageFilterCreateBlur(sifmaX, sigmaY, CLAMP, nullptr);
     EXPECT_NE(imagefilter, nullptr);
     OH_Drawing_Filter* filter = OH_Drawing_FilterCreate();
     OH_Drawing_FilterSetImageFilter(nullptr, imagefilter);
@@ -1657,7 +1627,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_CanvasDrawSingleCharac
 {
     const char* strOne = "a";
     const char* strTwo = "你好";
-    OH_Drawing_Font *font = OH_Drawing_FontCreate();
+    OH_Drawing_Font* font = OH_Drawing_FontCreate();
     EXPECT_NE(font, nullptr);
     float x = 0.f;
     float y = 0.f;
@@ -1665,8 +1635,7 @@ HWTEST_F(NativeDrawingCanvasTest, NativeDrawingCanvasTest_CanvasDrawSingleCharac
     EXPECT_EQ(OH_Drawing_CanvasDrawSingleCharacter(canvas_, strTwo, font, x, y), OH_DRAWING_SUCCESS);
     EXPECT_EQ(OH_Drawing_CanvasDrawSingleCharacter(nullptr, strOne, font, x, y), OH_DRAWING_ERROR_INVALID_PARAMETER);
     EXPECT_EQ(OH_Drawing_CanvasDrawSingleCharacter(canvas_, nullptr, font, x, y), OH_DRAWING_ERROR_INVALID_PARAMETER);
-    EXPECT_EQ(OH_Drawing_CanvasDrawSingleCharacter(canvas_, strOne, nullptr, x, y),
-        OH_DRAWING_ERROR_INVALID_PARAMETER);
+    EXPECT_EQ(OH_Drawing_CanvasDrawSingleCharacter(canvas_, strOne, nullptr, x, y), OH_DRAWING_ERROR_INVALID_PARAMETER);
     const char* strThree = "";
     EXPECT_EQ(OH_Drawing_CanvasDrawSingleCharacter(canvas_, strThree, font, x, y), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_FontDestroy(font);

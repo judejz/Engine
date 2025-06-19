@@ -38,7 +38,7 @@ public:
     int32_t Release() override;
     std::shared_ptr<FormatMock> GetOutputDescription() override;
     int32_t SetParameter(std::shared_ptr<FormatMock> format) override;
-    int32_t PushInputData(uint32_t index, OH_AVCodecBufferAttr &attr) override;
+    int32_t PushInputData(uint32_t index, OH_AVCodecBufferAttr& attr) override;
     int32_t RenderOutputData(uint32_t index) override;
     int32_t FreeOutputData(uint32_t index) override;
     int32_t PushInputBuffer(uint32_t index) override;
@@ -57,10 +57,10 @@ public:
     explicit VideoDecCallbackMock(std::shared_ptr<AVCodecCallbackMock> cb);
     ~VideoDecCallbackMock() = default;
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
+    void OnOutputFormatChanged(const Format& format) override;
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVSharedMemory> buffer) override;
     void OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                 std::shared_ptr<AVSharedMemory> buffer) override;
+        std::shared_ptr<AVSharedMemory> buffer) override;
 
 private:
     std::shared_ptr<AVCodecCallbackMock> mockCb_ = nullptr;
@@ -71,7 +71,7 @@ public:
     explicit VideoDecCallbackExtMock(std::shared_ptr<MediaCodecCallbackMock> cb);
     ~VideoDecCallbackExtMock() = default;
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
+    void OnOutputFormatChanged(const Format& format) override;
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
 

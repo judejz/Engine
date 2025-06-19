@@ -27,12 +27,12 @@ BlurDrawLooper::BlurDrawLooper(float blurRadius, scalar dx, scalar dy, const Col
     blurDrawLooperPriv_.dx = dx;
     blurDrawLooperPriv_.dy = dy;
     blurDrawLooperPriv_.color = color;
-    blurMaskFilter_ = MaskFilter::CreateBlurMaskFilter(Drawing::BlurType::NORMAL,
-        ConvertRadiusToSigma(blurRadius), true);
+    blurMaskFilter_ =
+        MaskFilter::CreateBlurMaskFilter(Drawing::BlurType::NORMAL, ConvertRadiusToSigma(blurRadius), true);
 }
 
-std::shared_ptr<BlurDrawLooper> BlurDrawLooper::CreateBlurDrawLooper(float blurRadius,
-    scalar dx, scalar dy, const Color& color)
+std::shared_ptr<BlurDrawLooper> BlurDrawLooper::CreateBlurDrawLooper(
+    float blurRadius, scalar dx, scalar dy, const Color& color)
 {
     if (blurRadius <= 0.f) {
         return nullptr;
@@ -43,9 +43,9 @@ std::shared_ptr<BlurDrawLooper> BlurDrawLooper::CreateBlurDrawLooper(float blurR
 bool operator==(const BlurDrawLooper& lhs, const BlurDrawLooper& rhs)
 {
     return lhs.blurDrawLooperPriv_.color == rhs.blurDrawLooperPriv_.color &&
-        IsScalarAlmostEqual(lhs.blurDrawLooperPriv_.dx, rhs.blurDrawLooperPriv_.dx) &&
-        IsScalarAlmostEqual(lhs.blurDrawLooperPriv_.dy, rhs.blurDrawLooperPriv_.dy) &&
-        IsScalarAlmostEqual(lhs.blurDrawLooperPriv_.blurRadius, rhs.blurDrawLooperPriv_.blurRadius);
+           IsScalarAlmostEqual(lhs.blurDrawLooperPriv_.dx, rhs.blurDrawLooperPriv_.dx) &&
+           IsScalarAlmostEqual(lhs.blurDrawLooperPriv_.dy, rhs.blurDrawLooperPriv_.dy) &&
+           IsScalarAlmostEqual(lhs.blurDrawLooperPriv_.blurRadius, rhs.blurDrawLooperPriv_.blurRadius);
 }
 
 bool operator!=(const BlurDrawLooper& lhs, const BlurDrawLooper& rhs)
@@ -84,8 +84,8 @@ std::shared_ptr<BlurDrawLooper> BlurDrawLooper::Deserialize(std::shared_ptr<Data
         return nullptr;
     }
 
-    return CreateBlurDrawLooper(blurDrawLooperPriv.blurRadius,
-        blurDrawLooperPriv.dx, blurDrawLooperPriv.dy, blurDrawLooperPriv.color);
+    return CreateBlurDrawLooper(
+        blurDrawLooperPriv.blurRadius, blurDrawLooperPriv.dx, blurDrawLooperPriv.dy, blurDrawLooperPriv.color);
 }
 } // namespace Drawing
 } // namespace Rosen

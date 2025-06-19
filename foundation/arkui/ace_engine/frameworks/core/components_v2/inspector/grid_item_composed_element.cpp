@@ -37,16 +37,11 @@ const std::unordered_map<std::string, std::function<std::string(const GridItemCo
 void GridItemComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("rowStart: ").append(GetRowStart()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("rowEnd: ").append(GetRowEnd()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("columnStart: ").append(GetColumnStart()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("columnEnd: ").append(GetColumnEnd()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("forceRebuild: ").append(GetForceRebuild()));
+    DumpLog::GetInstance().AddDesc(std::string("rowStart: ").append(GetRowStart()));
+    DumpLog::GetInstance().AddDesc(std::string("rowEnd: ").append(GetRowEnd()));
+    DumpLog::GetInstance().AddDesc(std::string("columnStart: ").append(GetColumnStart()));
+    DumpLog::GetInstance().AddDesc(std::string("columnEnd: ").append(GetColumnEnd()));
+    DumpLog::GetInstance().AddDesc(std::string("forceRebuild: ").append(GetForceRebuild()));
 }
 
 std::unique_ptr<JsonValue> GridItemComposedElement::ToJsonObject() const
@@ -105,7 +100,6 @@ std::string GridItemComposedElement::GetColumnStart() const
     }
     return "0";
 }
-
 
 std::string GridItemComposedElement::GetColumnEnd() const
 {

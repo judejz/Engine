@@ -76,7 +76,7 @@ void NetsysBpfNetFirewall::ConntrackGcTask()
     if (!clock_gettime(CLOCK_MONOTONIC, &now)) {
         return;
     }
-    for (const CtKey &k : keys) {
+    for (const CtKey& k : keys) {
         CtVaule v = {};
         if (ctRdMap_->Read(k, v) < 0) {
             NETNATIVE_LOGE("GcConntrackCb: read failed");
@@ -104,7 +104,7 @@ void NetsysBpfNetFirewall::RingBufferListenThread(void)
         NETNATIVE_LOGE("failed to get ring buffer fd: errno=%{public}d", errno);
         return;
     }
-    ring_buffer *rb = ring_buffer__new(mapFd, NetsysBpfNetFirewall::HandleEvent, NULL, NULL);
+    ring_buffer* rb = ring_buffer__new(mapFd, NetsysBpfNetFirewall::HandleEvent, NULL, NULL);
     if (!rb) {
         NETNATIVE_LOGE("failed to create ring buffer: errno=%{public}d", errno);
         return;
@@ -230,8 +230,8 @@ int32_t NetsysBpfNetFirewall::ClearFirewallRules()
     return NETFIREWALL_SUCCESS;
 }
 
-int32_t NetsysBpfNetFirewall::SetBpfFirewallRules(const std::vector<sptr<NetFirewallIpRule>> &ruleList,
-    NetFirewallRuleDirection direction)
+int32_t NetsysBpfNetFirewall::SetBpfFirewallRules(
+    const std::vector<sptr<NetFirewallIpRule>>& ruleList, NetFirewallRuleDirection direction)
 {
     BitmapManager manager;
     int32_t ret = manager.BuildBitmapMap(ruleList);
@@ -254,7 +254,7 @@ int32_t NetsysBpfNetFirewall::SetBpfFirewallRules(const std::vector<sptr<NetFire
     return NETFIREWALL_SUCCESS;
 }
 
-int32_t NetsysBpfNetFirewall::SetFirewallRules(const std::vector<sptr<NetFirewallBaseRule>> &ruleList, bool isFinish)
+int32_t NetsysBpfNetFirewall::SetFirewallRules(const std::vector<sptr<NetFirewallBaseRule>>& ruleList, bool isFinish)
 {
     NETNATIVE_LOGI("SetFirewallRules: size=%{public}zu isFinish=%{public}" PRId32, ruleList.size(), isFinish);
     if (!isBpfLoaded_) {
@@ -265,7 +265,7 @@ int32_t NetsysBpfNetFirewall::SetFirewallRules(const std::vector<sptr<NetFirewal
         NETNATIVE_LOGE("SetFirewallRules: rules is empty");
         return NETFIREWALL_ERR;
     }
-    for (const auto &rule : ruleList) {
+    for (const auto& rule : ruleList) {
         firewallIpRules_.emplace_back(firewall_rule_cast<NetFirewallIpRule>(rule));
     }
     int32_t ret = NETFIREWALL_SUCCESS;
@@ -276,12 +276,12 @@ int32_t NetsysBpfNetFirewall::SetFirewallRules(const std::vector<sptr<NetFirewal
     return ret;
 }
 
-int32_t NetsysBpfNetFirewall::SetFirewallIpRules(const std::vector<sptr<NetFirewallIpRule>> &ruleList)
+int32_t NetsysBpfNetFirewall::SetFirewallIpRules(const std::vector<sptr<NetFirewallIpRule>>& ruleList)
 {
     std::vector<sptr<NetFirewallIpRule>> inRules;
     std::vector<sptr<NetFirewallIpRule>> outRules;
 
-    for (const auto &rule : ruleList) {
+    for (const auto& rule : ruleList) {
         if (rule->ruleDirection == NetFirewallRuleDirection::RULE_IN) {
             if (rule->protocol == NetworkProtocol::ICMP || rule->protocol == NetworkProtocol::ICMPV6) {
                 outRules.emplace_back(rule);
@@ -333,15 +333,15 @@ int32_t NetsysBpfNetFirewall::SetFirewallCurrentUserId(int32_t userId)
     return NETFIREWALL_SUCCESS;
 }
 
-void NetsysBpfNetFirewall::WriteSrcIpv4BpfMap(BitmapManager &manager, NetFirewallRuleDirection direction)
+void NetsysBpfNetFirewall::WriteSrcIpv4BpfMap(BitmapManager& manager, NetFirewallRuleDirection direction)
 {
-    std::vector<Ip4RuleBitmap> &srcIp4Map = manager.GetSrcIp4Map();
+    std::vector<Ip4RuleBitmap>& srcIp4Map = manager.GetSrcIp4Map();
     if (srcIp4Map.empty()) {
         NETNATIVE_LOGE("WriteSrcIpv4BpfMap: srcIp4Map is empty");
         return;
     }
     bool ingress = (direction == NetFirewallRuleDirection::RULE_IN);
-    for (const auto &node : srcIp4Map) {
+    for (const auto& node : srcIp4Map) {
         Bitmap val = node.bitmap;
         RuleCode rule;
         memcpy_s(rule.val, sizeof(RuleCode), val.Get(), sizeof(RuleCode));
@@ -353,15 +353,15 @@ void NetsysBpfNetFirewall::WriteSrcIpv4BpfMap(BitmapManager &manager, NetFirewal
     }
 }
 
-void NetsysBpfNetFirewall::WriteSrcIpv6BpfMap(BitmapManager &manager, NetFirewallRuleDirection direction)
+void NetsysBpfNetFirewall::WriteSrcIpv6BpfMap(BitmapManager& manager, NetFirewallRuleDirection direction)
 {
-    std::vector<Ip6RuleBitmap> &srcIp6Map = manager.GetSrcIp6Map();
+    std::vector<Ip6RuleBitmap>& srcIp6Map = manager.GetSrcIp6Map();
     if (srcIp6Map.empty()) {
         NETNATIVE_LOGE("WriteSrcIpv6BpfMap: srcIp6Map is empty");
         return;
     }
     bool ingress = (direction == NetFirewallRuleDirection::RULE_IN);
-    for (const auto &node : srcIp6Map) {
+    for (const auto& node : srcIp6Map) {
         Bitmap val = node.bitmap;
         RuleCode rule;
         memcpy_s(rule.val, sizeof(RuleCode), val.Get(), sizeof(RuleCode));
@@ -373,14 +373,14 @@ void NetsysBpfNetFirewall::WriteSrcIpv6BpfMap(BitmapManager &manager, NetFirewal
     }
 }
 
-void NetsysBpfNetFirewall::WriteDstIpv4BpfMap(BitmapManager &manager, NetFirewallRuleDirection direction)
+void NetsysBpfNetFirewall::WriteDstIpv4BpfMap(BitmapManager& manager, NetFirewallRuleDirection direction)
 {
-    std::vector<Ip4RuleBitmap> &dstIp4Map = manager.GetDstIp4Map();
+    std::vector<Ip4RuleBitmap>& dstIp4Map = manager.GetDstIp4Map();
     if (dstIp4Map.empty()) {
         NETNATIVE_LOGE("WriteDstIp4BpfMap: dstIp4Map is empty");
     } else {
         bool ingress = (direction == NetFirewallRuleDirection::RULE_IN);
-        for (const auto &node : dstIp4Map) {
+        for (const auto& node : dstIp4Map) {
             Bitmap val = node.bitmap;
             RuleCode rule;
             memcpy_s(rule.val, sizeof(RuleCode), val.Get(), sizeof(RuleCode));
@@ -393,14 +393,14 @@ void NetsysBpfNetFirewall::WriteDstIpv4BpfMap(BitmapManager &manager, NetFirewal
     }
 }
 
-void NetsysBpfNetFirewall::WriteDstIpv6BpfMap(BitmapManager &manager, NetFirewallRuleDirection direction)
+void NetsysBpfNetFirewall::WriteDstIpv6BpfMap(BitmapManager& manager, NetFirewallRuleDirection direction)
 {
-    std::vector<Ip6RuleBitmap> &dstIp6Map = manager.GetDstIp6Map();
+    std::vector<Ip6RuleBitmap>& dstIp6Map = manager.GetDstIp6Map();
     if (dstIp6Map.empty()) {
         NETNATIVE_LOGE("WriteDstIp6BpfMap: dstIp6Map is empty");
     } else {
         bool ingress = (direction == NetFirewallRuleDirection::RULE_IN);
-        for (const auto &node : dstIp6Map) {
+        for (const auto& node : dstIp6Map) {
             Bitmap val = node.bitmap;
             RuleCode rule;
             memcpy_s(rule.val, sizeof(RuleCode), val.Get(), sizeof(RuleCode));
@@ -413,14 +413,14 @@ void NetsysBpfNetFirewall::WriteDstIpv6BpfMap(BitmapManager &manager, NetFirewal
     }
 }
 
-void NetsysBpfNetFirewall::WriteSrcPortBpfMap(BitmapManager &manager, NetFirewallRuleDirection direction)
+void NetsysBpfNetFirewall::WriteSrcPortBpfMap(BitmapManager& manager, NetFirewallRuleDirection direction)
 {
-    BpfPortMap &srcPortMap = manager.GetSrcPortMap();
+    BpfPortMap& srcPortMap = manager.GetSrcPortMap();
     if (srcPortMap.Empty()) {
         NETNATIVE_LOGE("WriteSrcPortBpfMap: srcPortMap is empty");
     } else {
         bool ingress = (direction == NetFirewallRuleDirection::RULE_IN);
-        for (const auto &pair : srcPortMap.Get()) {
+        for (const auto& pair : srcPortMap.Get()) {
             PortKey key = pair.first;
             Bitmap val = pair.second;
             RuleCode rule;
@@ -431,14 +431,14 @@ void NetsysBpfNetFirewall::WriteSrcPortBpfMap(BitmapManager &manager, NetFirewal
     }
 }
 
-void NetsysBpfNetFirewall::WriteDstPortBpfMap(BitmapManager &manager, NetFirewallRuleDirection direction)
+void NetsysBpfNetFirewall::WriteDstPortBpfMap(BitmapManager& manager, NetFirewallRuleDirection direction)
 {
-    BpfPortMap &dstPortMap = manager.GetDstPortMap();
+    BpfPortMap& dstPortMap = manager.GetDstPortMap();
     if (dstPortMap.Empty()) {
         NETNATIVE_LOGE("WriteDstPortBpfMap: dstPortMap is empty");
     } else {
         bool ingress = (direction == NetFirewallRuleDirection::RULE_IN);
-        for (const auto &pair : dstPortMap.Get()) {
+        for (const auto& pair : dstPortMap.Get()) {
             PortKey key = pair.first;
             Bitmap val = pair.second;
             RuleCode rule;
@@ -449,14 +449,14 @@ void NetsysBpfNetFirewall::WriteDstPortBpfMap(BitmapManager &manager, NetFirewal
     }
 }
 
-void NetsysBpfNetFirewall::WriteProtoBpfMap(BitmapManager &manager, NetFirewallRuleDirection direction)
+void NetsysBpfNetFirewall::WriteProtoBpfMap(BitmapManager& manager, NetFirewallRuleDirection direction)
 {
-    BpfProtoMap &protoMap = manager.GetProtoMap();
+    BpfProtoMap& protoMap = manager.GetProtoMap();
     if (protoMap.Empty()) {
         NETNATIVE_LOGE("WriteProtoBpfMap: protoMap is empty");
     } else {
         bool ingress = (direction == NetFirewallRuleDirection::RULE_IN);
-        for (const auto &pair : protoMap.Get()) {
+        for (const auto& pair : protoMap.Get()) {
             ProtoKey key = pair.first;
             Bitmap val = pair.second;
             RuleCode rule;
@@ -467,14 +467,14 @@ void NetsysBpfNetFirewall::WriteProtoBpfMap(BitmapManager &manager, NetFirewallR
     }
 }
 
-void NetsysBpfNetFirewall::WriteAppUidBpfMap(BitmapManager &manager, NetFirewallRuleDirection direction)
+void NetsysBpfNetFirewall::WriteAppUidBpfMap(BitmapManager& manager, NetFirewallRuleDirection direction)
 {
-    BpfAppUidMap &appIdMap = manager.GetAppIdMap();
+    BpfAppUidMap& appIdMap = manager.GetAppIdMap();
     if (appIdMap.Empty()) {
         NETNATIVE_LOGE("WriteAppUidBpfMap: appIdMap is empty");
     } else {
         bool ingress = (direction == NetFirewallRuleDirection::RULE_IN);
-        for (const auto &pair : appIdMap.Get()) {
+        for (const auto& pair : appIdMap.Get()) {
             AppUidKey key = pair.first;
             Bitmap val = pair.second;
             RuleCode rule;
@@ -485,14 +485,14 @@ void NetsysBpfNetFirewall::WriteAppUidBpfMap(BitmapManager &manager, NetFirewall
     }
 }
 
-void NetsysBpfNetFirewall::WriteUidBpfMap(BitmapManager &manager, NetFirewallRuleDirection direction)
+void NetsysBpfNetFirewall::WriteUidBpfMap(BitmapManager& manager, NetFirewallRuleDirection direction)
 {
-    BpfUidMap &uidMap = manager.GetUidMap();
+    BpfUidMap& uidMap = manager.GetUidMap();
     if (uidMap.Empty()) {
         NETNATIVE_LOGE("WriteUidBpfMap: uidMap is empty");
     } else {
         bool ingress = (direction == NetFirewallRuleDirection::RULE_IN);
-        for (const auto &pair : uidMap.Get()) {
+        for (const auto& pair : uidMap.Get()) {
             UidKey key = pair.first;
             Bitmap val = pair.second;
             RuleCode rule;
@@ -503,14 +503,14 @@ void NetsysBpfNetFirewall::WriteUidBpfMap(BitmapManager &manager, NetFirewallRul
     }
 }
 
-void NetsysBpfNetFirewall::WriteActionBpfMap(BitmapManager &manager, NetFirewallRuleDirection direction)
+void NetsysBpfNetFirewall::WriteActionBpfMap(BitmapManager& manager, NetFirewallRuleDirection direction)
 {
-    BpfActionMap &actionMap = manager.GetActionMap();
+    BpfActionMap& actionMap = manager.GetActionMap();
     if (actionMap.Empty()) {
         NETNATIVE_LOGE("WriteActionBpfMap: actionMap is empty");
     } else {
         bool ingress = (direction == NetFirewallRuleDirection::RULE_IN);
-        for (const auto &pair : actionMap.Get()) {
+        for (const auto& pair : actionMap.Get()) {
             ActionKey key = pair.first;
             Bitmap val = pair.second;
             RuleCode rule;
@@ -521,7 +521,7 @@ void NetsysBpfNetFirewall::WriteActionBpfMap(BitmapManager &manager, NetFirewall
     }
 }
 
-int32_t NetsysBpfNetFirewall::RegisterCallback(const sptr<NetsysNative::INetFirewallCallback> &callback)
+int32_t NetsysBpfNetFirewall::RegisterCallback(const sptr<NetsysNative::INetFirewallCallback>& callback)
 {
     if (!callback) {
         return -1;
@@ -531,7 +531,7 @@ int32_t NetsysBpfNetFirewall::RegisterCallback(const sptr<NetsysNative::INetFire
 
     return 0;
 }
-int32_t NetsysBpfNetFirewall::UnregisterCallback(const sptr<NetsysNative::INetFirewallCallback> &callback)
+int32_t NetsysBpfNetFirewall::UnregisterCallback(const sptr<NetsysNative::INetFirewallCallback>& callback)
 {
     if (!callback) {
         return -1;
@@ -562,7 +562,7 @@ bool NetsysBpfNetFirewall::ShouldSkipNotify(sptr<InterceptRecord> record)
     return false;
 }
 
-void NetsysBpfNetFirewall::NotifyInterceptEvent(InterceptEvent *info)
+void NetsysBpfNetFirewall::NotifyInterceptEvent(InterceptEvent* info)
 {
     if (!info) {
         return;
@@ -605,7 +605,7 @@ void NetsysBpfNetFirewall::NotifyInterceptEvent(InterceptEvent *info)
     }
 }
 
-void NetsysBpfNetFirewall::HandleTupleEvent(TupleEvent *ev)
+void NetsysBpfNetFirewall::HandleTupleEvent(TupleEvent* ev)
 {
     NETNATIVE_LOG_D(
         "%{public}s tuple: sport=%{public}u dport=%{public}u protocol=%{public}u appuid=%{public}u uid=%{public}u",
@@ -630,7 +630,7 @@ void NetsysBpfNetFirewall::HandleTupleEvent(TupleEvent *ev)
     NETNATIVE_LOG_D("\trstpacket=%{public}u", ev->rst);
 }
 
-void NetsysBpfNetFirewall::HandleInterceptEvent(InterceptEvent *ev)
+void NetsysBpfNetFirewall::HandleInterceptEvent(InterceptEvent* ev)
 {
     GetInstance()->NotifyInterceptEvent(ev);
 
@@ -654,9 +654,9 @@ void NetsysBpfNetFirewall::HandleInterceptEvent(InterceptEvent *ev)
     }
 }
 
-void NetsysBpfNetFirewall::HandleDebugEvent(DebugEvent *ev)
+void NetsysBpfNetFirewall::HandleDebugEvent(DebugEvent* ev)
 {
-    const char *direction = ev->dir == INGRESS ? ">" : "<";
+    const char* direction = ev->dir == INGRESS ? ">" : "<";
     switch (ev->type) {
         case DBG_LOOKUP_FAIL:
             NETNATIVE_LOG_D("bpf map lookup: fail");
@@ -702,10 +702,10 @@ void NetsysBpfNetFirewall::HandleDebugEvent(DebugEvent *ev)
     }
 }
 
-int NetsysBpfNetFirewall::HandleEvent(void *ctx, void *data, size_t len)
+int NetsysBpfNetFirewall::HandleEvent(void* ctx, void* data, size_t len)
 {
     if (data && len > 0) {
-        Event *ev = (Event *)data;
+        Event* ev = (Event*)data;
 
         switch (ev->type) {
             case EVENT_DEBUG: {
@@ -727,8 +727,8 @@ int NetsysBpfNetFirewall::HandleEvent(void *ctx, void *data, size_t len)
     return 0;
 }
 
-void OnDemandLoadManagerCallback::OnLoadSystemAbilitySuccess(int32_t systemAbilityId,
-    const sptr<IRemoteObject> &remoteObject)
+void OnDemandLoadManagerCallback::OnLoadSystemAbilitySuccess(
+    int32_t systemAbilityId, const sptr<IRemoteObject>& remoteObject)
 {
     NETNATIVE_LOG_D("OnLoadSystemAbilitySuccess systemAbilityId: [%{public}d]", systemAbilityId);
 }

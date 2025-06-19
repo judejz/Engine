@@ -26,6 +26,7 @@ namespace OHOS {
 namespace MMI {
 class ANRManager final {
     DECLARE_DELAYED_SINGLETON(ANRManager);
+
 public:
     DISALLOW_COPY_AND_MOVE(ANRManager);
     void Init(UDSServer& udsServer);
@@ -36,9 +37,10 @@ public:
     int32_t MarkProcessed(int32_t pid, int32_t eventType, int32_t eventId);
     void RemoveTimers(SessionPtr sess);
     void RemoveTimersByType(SessionPtr sess, int32_t type);
+
 private:
     int32_t anrNoticedPid_ { -1 };
-    UDSServer *udsServer_ { nullptr };
+    UDSServer* udsServer_ { nullptr };
     int32_t anrTimerCount_ { 0 };
 };
 

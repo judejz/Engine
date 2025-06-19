@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_GESTURES_TIMEOUT_RECOGNIZER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_GESTURES_TIMEOUT_RECOGNIZER_H
 
@@ -47,10 +46,11 @@ private:
 
 class TimeoutRecognizer : public SingleChildGestureRecognizer {
     DECLARE_ACE_TYPE(TimeoutRecognizer, SingleChildGestureRecognizer);
+
 public:
     explicit TimeoutRecognizer(WeakPtr<PipelineBase> context, std::chrono::duration<float> timeout);
-    TimeoutRecognizer(WeakPtr<PipelineBase> context, RefPtr<GestureRecognizer> child,
-        std::chrono::duration<float> timeout);
+    TimeoutRecognizer(
+        WeakPtr<PipelineBase> context, RefPtr<GestureRecognizer> child, std::chrono::duration<float> timeout);
 
     void OnAccepted(size_t touchId) override;
 
@@ -58,9 +58,7 @@ public:
 
     bool ReconcileFrom(const RefPtr<GestureRecognizer>& recognizer) override;
 
-    void BatchAdjudicate(
-        const std::set<size_t>& touchIds,
-        const RefPtr<GestureRecognizer>& recognizer,
+    void BatchAdjudicate(const std::set<size_t>& touchIds, const RefPtr<GestureRecognizer>& recognizer,
         GestureDisposal disposal) override;
 
     void HandleTouchDownEvent(const TouchEvent& event) override;
@@ -84,4 +82,3 @@ private:
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_GESTURES_TIMEOUT_RECOGNIZER_H
-

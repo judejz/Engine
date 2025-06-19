@@ -25,10 +25,7 @@ BigInteger::BigInteger(int64_t value)
     value_.push_back(value);
 }
 
-BigInteger::BigInteger(int32_t sign, std::vector<uint64_t>&& trueForm)
-    : sign_(sign), value_(std::move(trueForm))
-{
-}
+BigInteger::BigInteger(int32_t sign, std::vector<uint64_t>&& trueForm) : sign_(sign), value_(std::move(trueForm)) {}
 
 BigInteger::BigInteger(const BigInteger& other)
 {
@@ -88,4 +85,4 @@ std::vector<uint64_t> BigInteger::Value() const
 {
     return value_;
 }
-}
+} // namespace OHOS::NativeRdb

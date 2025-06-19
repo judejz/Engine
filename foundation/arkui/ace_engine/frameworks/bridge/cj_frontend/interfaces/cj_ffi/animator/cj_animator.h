@@ -50,6 +50,7 @@ struct AnimatorOption {
 extern RefPtr<Motion> ParseOptionToMotion(const std::shared_ptr<AnimatorOption>& option);
 class AnimatorResultImpl : public OHOS::FFI::FFIData {
     DECL_TYPE(AnimatorResultImpl, OHOS::FFI::FFIData);
+
 public:
     AnimatorResultImpl() = default;
     AnimatorResultImpl(RefPtr<Animator> animator, std::shared_ptr<AnimatorOption> option)

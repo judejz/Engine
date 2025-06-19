@@ -36,10 +36,10 @@ using namespace testing::mt;
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    const string AUDIORENDER_TEST_FILE_PATH = "/data/test_44100_2.wav";
-    const int32_t RENDERER_FLAG = 0;
-    const int32_t WRITE_BUFFERS_COUNT = 1000;
-    const int32_t MAX_INSTANCE_NUM = 16;
+const string AUDIORENDER_TEST_FILE_PATH = "/data/test_44100_2.wav";
+const int32_t RENDERER_FLAG = 0;
+const int32_t WRITE_BUFFERS_COUNT = 1000;
+const int32_t MAX_INSTANCE_NUM = 16;
 } // namespace
 
 void AudioRendererMultithreadTest::SetUpTestCase(void) {}
@@ -47,7 +47,7 @@ void AudioRendererMultithreadTest::TearDownTestCase(void) {}
 void AudioRendererMultithreadTest::SetUp(void) {}
 void AudioRendererMultithreadTest::TearDown(void) {}
 
-void AudioRendererMultithreadTest::InitializeRendererOptions(AudioRendererOptions &rendererOptions)
+void AudioRendererMultithreadTest::InitializeRendererOptions(AudioRendererOptions& rendererOptions)
 {
     rendererOptions.streamInfo.samplingRate = AudioSamplingRate::SAMPLE_RATE_44100;
     rendererOptions.streamInfo.encoding = AudioEncodingType::ENCODING_PCM;
@@ -60,17 +60,17 @@ void AudioRendererMultithreadTest::InitializeRendererOptions(AudioRendererOption
     return;
 }
 
-void AudioRendererMultithreadTest::Write(unique_ptr<AudioRenderer> &audioRenderer)
+void AudioRendererMultithreadTest::Write(unique_ptr<AudioRenderer>& audioRenderer)
 {
     AUDIO_INFO_LOG("RendererMultiTest Write");
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
     int32_t ret = -1;
     size_t bufferLen;
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = 0;
@@ -83,9 +83,9 @@ void AudioRendererMultithreadTest::Write(unique_ptr<AudioRenderer> &audioRendere
         bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
         bytesWritten = 0;
         while ((static_cast<size_t>(bytesWritten) < bytesToWrite) &&
-            ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
-            bytesWritten += audioRenderer->Write(buffer + static_cast<size_t>(bytesWritten),
-                                                 bytesToWrite - static_cast<size_t>(bytesWritten));
+               ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
+            bytesWritten += audioRenderer->Write(
+                buffer + static_cast<size_t>(bytesWritten), bytesToWrite - static_cast<size_t>(bytesWritten));
             if (bytesWritten < 0) {
                 failCount--;
                 break;

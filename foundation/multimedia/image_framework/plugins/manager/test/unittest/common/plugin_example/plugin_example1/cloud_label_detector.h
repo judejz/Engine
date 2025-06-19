@@ -21,7 +21,7 @@
 
 namespace OHOS {
 namespace PluginExample {
-class CloudLabelDetector final: public AbsImageDetector, public OHOS::MultimediaPlugin::PluginClassBase {
+class CloudLabelDetector final : public AbsImageDetector, public OHOS::MultimediaPlugin::PluginClassBase {
 public:
     CloudLabelDetector();
     ~CloudLabelDetector();

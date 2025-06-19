@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef HISTREAMER_MEDIA_DOWNLOADER_H
 #define HISTREAMER_MEDIA_DOWNLOADER_H
 
@@ -32,7 +32,7 @@ public:
     virtual void Pause() = 0;
     virtual void Resume() = 0;
     virtual bool Read(unsigned char* buff, unsigned int wantReadLength, unsigned int& realReadLength, bool& isEos) = 0;
-    virtual bool SeekToPos(int64_t offset) 
+    virtual bool SeekToPos(int64_t offset)
     {
         return 0;
     }
@@ -42,10 +42,10 @@ public:
     virtual void SetCallback(Callback* cb) = 0;
     virtual void SetStatusCallback(StatusCallbackFunc cb) = 0;
     virtual bool GetStartedStatus() = 0;
-    virtual bool SeekToTime(int64_t offset) 
+    virtual bool SeekToTime(int64_t offset)
     {
         return 0;
-    }	
+    }
     virtual std::vector<uint32_t> GetBitRates()
     {
         return {};
@@ -55,8 +55,8 @@ public:
         return 0;
     }
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif

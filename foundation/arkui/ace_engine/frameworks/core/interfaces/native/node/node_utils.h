@@ -32,11 +32,12 @@ constexpr int32_t INVALID_COLOR_VALUE = -1;
 namespace OHOS::Ace::NG {
 
 namespace NodeModifier {
-    const ArkUIStateModifier* GetUIStateModifier();
-    const CJUIStateModifier* GetCJUIStateModifier();
-}
+const ArkUIStateModifier* GetUIStateModifier();
+const CJUIStateModifier* GetCJUIStateModifier();
+} // namespace NodeModifier
 
-template<typename T> OHOS::Ace::RefPtr<T> GetTheme()
+template<typename T>
+OHOS::Ace::RefPtr<T> GetTheme()
 {
     auto pipelineContext = OHOS::Ace::PipelineBase::GetCurrentContextSafely();
     CHECK_NULL_RETURN(pipelineContext, nullptr);
@@ -44,6 +45,6 @@ template<typename T> OHOS::Ace::RefPtr<T> GetTheme()
     CHECK_NULL_RETURN(themeManager, nullptr);
     return themeManager->GetTheme<T>();
 }
-}
+} // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NODE_UTILS_H

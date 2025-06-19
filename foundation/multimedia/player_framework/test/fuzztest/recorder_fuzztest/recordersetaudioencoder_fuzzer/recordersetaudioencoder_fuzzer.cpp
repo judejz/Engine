@@ -30,15 +30,11 @@ using namespace RecorderTestParam;
 
 namespace OHOS {
 namespace Media {
-RecorderSetAudioEncoderFuzzer::RecorderSetAudioEncoderFuzzer()
-{
-}
+RecorderSetAudioEncoderFuzzer::RecorderSetAudioEncoderFuzzer() {}
 
-RecorderSetAudioEncoderFuzzer::~RecorderSetAudioEncoderFuzzer()
-{
-}
+RecorderSetAudioEncoderFuzzer::~RecorderSetAudioEncoderFuzzer() {}
 
-bool RecorderSetAudioEncoderFuzzer::FuzzRecorderSetAudioEncoder(uint8_t *data, size_t size)
+bool RecorderSetAudioEncoderFuzzer::FuzzRecorderSetAudioEncoder(uint8_t* data, size_t size)
 {
     constexpr int32_t audioCodecFormatList = 3;
     constexpr uint32_t recorderTime = 5;
@@ -48,7 +44,7 @@ bool RecorderSetAudioEncoderFuzzer::FuzzRecorderSetAudioEncoder(uint8_t *data, s
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = MPEG4;
     g_videoRecorderConfig.outputFd = open("/data/test/media/recorder_SetAudioEncoder.mp4", O_RDWR);
-    
+
     if (g_videoRecorderConfig.outputFd >= 0) {
         TestRecorder::SetVideoSource(g_videoRecorderConfig);
         TestRecorder::SetAudioSource(g_videoRecorderConfig);
@@ -63,7 +59,7 @@ bool RecorderSetAudioEncoderFuzzer::FuzzRecorderSetAudioEncoder(uint8_t *data, s
             AAC_LC,
             AUDIO_CODEC_FORMAT_BUTT,
         };
-        int32_t audioFormat = *reinterpret_cast<int32_t *>(data) % (audioCodecFormatList);
+        int32_t audioFormat = *reinterpret_cast<int32_t*>(data) % (audioCodecFormatList);
         g_videoRecorderConfig.audioFormat = audioCodecFormat[audioFormat];
 
         TestRecorder::SetAudioEncoder(g_videoRecorderConfig);
@@ -85,9 +81,9 @@ bool RecorderSetAudioEncoderFuzzer::FuzzRecorderSetAudioEncoder(uint8_t *data, s
     close(g_videoRecorderConfig.outputFd);
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzTestRecorderSetAudioEncoder(uint8_t *data, size_t size)
+bool FuzzTestRecorderSetAudioEncoder(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -99,10 +95,10 @@ bool FuzzTestRecorderSetAudioEncoder(uint8_t *data, size_t size)
     RecorderSetAudioEncoderFuzzer testRecorder;
     return testRecorder.FuzzRecorderSetAudioEncoder(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestRecorderSetAudioEncoder(data, size);

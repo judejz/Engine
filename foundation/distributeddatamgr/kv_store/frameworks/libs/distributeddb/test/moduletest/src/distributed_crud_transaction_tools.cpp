@@ -36,11 +36,10 @@ using namespace std::placeholders;
 using namespace DistributedDB;
 using namespace DistributedDBDataGenerator;
 
-DistributedCrudTransactionTools::DistributedCrudTransactionTools(KvStoreDelegate &delegate,
-    CrudMode first, CrudMode second, bool preset, bool isLocal)
+DistributedCrudTransactionTools::DistributedCrudTransactionTools(
+    KvStoreDelegate& delegate, CrudMode first, CrudMode second, bool preset, bool isLocal)
 {
-    this->storeDelegate_ = &delegate,
-    this->firstMode_ = first;
+    this->storeDelegate_ = &delegate, this->firstMode_ = first;
     this->secondMode_ = second;
     this->needPresetData_ = preset;
     this->isLocal_ = isLocal;
@@ -95,7 +94,7 @@ bool DistributedCrudTransactionTools::CheckFirst()
             return false;
         }
         return (values.size() == NO_RECORD) ||
-            ((values.size() == presetCount_ && GetIntValue(values[0].value) == presetValue_));
+               ((values.size() == presetCount_ && GetIntValue(values[0].value) == presetValue_));
     }
     return false;
 }
@@ -105,7 +104,7 @@ bool DistributedCrudTransactionTools::CheckSecond()
     if (secondMode_ == CrudMode::PUT) {
         vector<Entry> values = DistributedTestTools::GetEntries(*storeDelegate_, KEY_SEARCH_4);
         return values.size() == NO_RECORD || GetIntValue(values[0].value) == SMALL_VALUE_SIZE ||
-            GetIntValue(values[0].value) == presetValue_;
+               GetIntValue(values[0].value) == presetValue_;
     }
     if (secondMode_ == CrudMode::DELETE) {
         Key key0 = { 'k', '0' };
@@ -160,14 +159,13 @@ void DistributedCrudTransactionTools::Check()
     }
 }
 
-bool DistributedCrudTransactionTools::Action1(KvStoreDelegate &delegate)
+bool DistributedCrudTransactionTools::Action1(KvStoreDelegate& delegate)
 {
     MST_LOG("firstmode %d", static_cast<int>(firstMode_));
     if (firstMode_ == CrudMode::PUT_BATCH) {
         return DBStatus::OK == delegate.PutBatch(entriesBatch_);
     } else if (firstMode_ == CrudMode::DELETE_BATCH) {
-        return DBStatus::OK == delegate.DeleteBatch(allKeys_) ||
-            DBStatus::NOT_FOUND == delegate.DeleteBatch(allKeys_);
+        return DBStatus::OK == delegate.DeleteBatch(allKeys_) || DBStatus::NOT_FOUND == delegate.DeleteBatch(allKeys_);
     } else if (firstMode_ == CrudMode::CLEAR) {
         return DBStatus::OK == delegate.Clear();
     } else {
@@ -176,7 +174,7 @@ bool DistributedCrudTransactionTools::Action1(KvStoreDelegate &delegate)
     }
 }
 
-bool DistributedCrudTransactionTools::Action2(KvStoreDelegate &delegate)
+bool DistributedCrudTransactionTools::Action2(KvStoreDelegate& delegate)
 {
     MST_LOG("secondmode %d", static_cast<int>(secondMode_));
     if (secondMode_ == CrudMode::PUT) {
@@ -184,7 +182,7 @@ bool DistributedCrudTransactionTools::Action2(KvStoreDelegate &delegate)
         return DBStatus::OK == delegate.Put(entriesBatch_[0].key, entriesBatch_[0].value);
     } else if (secondMode_ == CrudMode::DELETE) {
         return DBStatus::OK == delegate.Delete(entriesBatch_[0].key) ||
-            DBStatus::NOT_FOUND == delegate.DeleteBatch(allKeys_);
+               DBStatus::NOT_FOUND == delegate.DeleteBatch(allKeys_);
     } else if (secondMode_ == CrudMode::CLEAR) {
         return DBStatus::OK == delegate.Clear();
     } else if (secondMode_ == CrudMode::PUT_BATCH) {
@@ -200,12 +198,11 @@ void SleepOneSecond()
     std::this_thread::sleep_for(std::chrono::duration<int>(1));
 }
 
-bool DeleteDataBase(bool success_, KvStoreDelegate *&delegate1, KvStoreDelegate *&delegate2,
-    KvStoreDelegateManager *&delegateManager1, KvStoreDelegateManager *&delegateManager2)
+bool DeleteDataBase(bool success_, KvStoreDelegate*& delegate1, KvStoreDelegate*& delegate2,
+    KvStoreDelegateManager*& delegateManager1, KvStoreDelegateManager*& delegateManager2)
 {
     SleepOneSecond();
-    if ((delegateManager1->CloseKvStore(delegate1) != OK) ||
-        (delegateManager2->CloseKvStore(delegate2) != OK)) {
+    if ((delegateManager1->CloseKvStore(delegate1) != OK) || (delegateManager2->CloseKvStore(delegate2) != OK)) {
         MST_LOG("closed failed!");
     }
     delegate1 = nullptr;
@@ -235,19 +232,17 @@ bool DistributedCrudTransactionTools::testCrudTransaction()
         entriesBatch_[i].value = GetValueWithInt(this->presetValue_);
     }
 
-    KvStoreDelegate *delegate1 = nullptr;
-    KvStoreDelegateManager *delegateManager1 = nullptr;
-    delegate1 = DistributedTestTools::GetDelegateSuccess(delegateManager1,
-        g_kvdbParameter1, g_kvOption);
+    KvStoreDelegate* delegate1 = nullptr;
+    KvStoreDelegateManager* delegateManager1 = nullptr;
+    delegate1 = DistributedTestTools::GetDelegateSuccess(delegateManager1, g_kvdbParameter1, g_kvOption);
     if (delegateManager1 == nullptr || delegate1 == nullptr) {
         MST_LOG("[testCrudTransaction] delegateManager1 or delegate1 is nullptr");
         return false;
     }
 
-    KvStoreDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *delegateManager2 = nullptr;
-    delegate2 = DistributedTestTools::GetDelegateSuccess(delegateManager2,
-        g_kvdbParameter1, g_kvOption);
+    KvStoreDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* delegateManager2 = nullptr;
+    delegate2 = DistributedTestTools::GetDelegateSuccess(delegateManager2, g_kvdbParameter1, g_kvOption);
     if (delegateManager2 == nullptr || delegate2 == nullptr) {
         MST_LOG("[testCrudTransaction] delegateManager2 or delegate2 is nullptr");
         return false;

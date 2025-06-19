@@ -20,10 +20,8 @@
 namespace OHOS {
 namespace Rosen {
 
-RSHDRManager::RSHDRManager()
-{}
-RSHDRManager::~RSHDRManager()
-{}
+RSHDRManager::RSHDRManager() {}
+RSHDRManager::~RSHDRManager() {}
 
 RSHDRManager& RSHDRManager::Instance()
 {

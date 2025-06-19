@@ -108,12 +108,12 @@ void PluginRegister::RegisterImpl::UpdateRegisterTableAndRegisterNames(const Plu
     regInfo->loader = std::move(pluginLoader);
     registerData->registerTable[def.pluginType][def.name] = regInfo;
     auto extra = regInfo->info->extra[PLUGIN_INFO_EXTRA_CODEC_MODE];
-    if ((def.pluginType == PluginType::AUDIO_DECODER || def.pluginType == PluginType::VIDEO_DECODER
-        || def.pluginType == PluginType::AUDIO_ENCODER || def.pluginType == PluginType::VIDEO_ENCODER)
-        && regInfo->info->extra.count(PLUGIN_INFO_EXTRA_CODEC_MODE) != 0
-        && (Plugin::Any::IsSameTypeWith<CodecMode>(extra) && AnyCast<CodecMode>(extra) == CodecMode::HARDWARE)) {
-        registerData->registerNames[def.pluginType].insert(registerData->registerNames[def.pluginType].begin(),
-            def.name);
+    if ((def.pluginType == PluginType::AUDIO_DECODER || def.pluginType == PluginType::VIDEO_DECODER ||
+            def.pluginType == PluginType::AUDIO_ENCODER || def.pluginType == PluginType::VIDEO_ENCODER) &&
+        regInfo->info->extra.count(PLUGIN_INFO_EXTRA_CODEC_MODE) != 0 &&
+        (Plugin::Any::IsSameTypeWith<CodecMode>(extra) && AnyCast<CodecMode>(extra) == CodecMode::HARDWARE)) {
+        registerData->registerNames[def.pluginType].insert(
+            registerData->registerNames[def.pluginType].begin(), def.name);
     } else {
         registerData->registerNames[def.pluginType].push_back(def.name);
     }
@@ -130,18 +130,18 @@ bool PluginRegister::RegisterImpl::Verification(const PluginDefBase& definition)
 bool PluginRegister::RegisterImpl::VersionMatched(const PluginDefBase& definition)
 {
     static std::map<PluginType, int> g_apiVersionMap = {
-        {PluginType::SOURCE,      SOURCE_API_VERSION},
-        {PluginType::DEMUXER,     DEMUXER_API_VERSION},
-        {PluginType::AUDIO_DECODER, CODEC_API_VERSION},
-        {PluginType::VIDEO_DECODER, CODEC_API_VERSION},
-        {PluginType::AUDIO_ENCODER, CODEC_API_VERSION},
-        {PluginType::VIDEO_ENCODER, CODEC_API_VERSION},
-        {PluginType::AUDIO_SINK,  AUDIO_SINK_API_VERSION},
-        {PluginType::VIDEO_SINK,  VIDEO_SINK_API_VERSION},
-        {PluginType::MUXER,       MUXER_API_VERSION},
-        {PluginType::OUTPUT_SINK, OUTPUT_SINK_API_VERSION},
+        { PluginType::SOURCE, SOURCE_API_VERSION },
+        { PluginType::DEMUXER, DEMUXER_API_VERSION },
+        { PluginType::AUDIO_DECODER, CODEC_API_VERSION },
+        { PluginType::VIDEO_DECODER, CODEC_API_VERSION },
+        { PluginType::AUDIO_ENCODER, CODEC_API_VERSION },
+        { PluginType::VIDEO_ENCODER, CODEC_API_VERSION },
+        { PluginType::AUDIO_SINK, AUDIO_SINK_API_VERSION },
+        { PluginType::VIDEO_SINK, VIDEO_SINK_API_VERSION },
+        { PluginType::MUXER, MUXER_API_VERSION },
+        { PluginType::OUTPUT_SINK, OUTPUT_SINK_API_VERSION },
     };
-    if (definition.pluginType  == PluginType::GENERIC_PLUGIN) {
+    if (definition.pluginType == PluginType::GENERIC_PLUGIN) {
         return true;
     }
     int major = (definition.apiVersion >> 16) & 0xFFFF; // 16
@@ -173,8 +173,8 @@ Status PluginRegister::RegisterImpl::InitSourceInfo(std::shared_ptr<PluginRegInf
     reg->creator = base.creator;
     auto info = std::make_shared<PluginInfo>();
     SetPluginInfo(info, def);
-    info->extra.insert({PLUGIN_INFO_EXTRA_PROTOCOL, base.protocol});
-    info->extra.insert({PLUGIN_INFO_EXTRA_INPUT_TYPE, base.inputType});
+    info->extra.insert({ PLUGIN_INFO_EXTRA_PROTOCOL, base.protocol });
+    info->extra.insert({ PLUGIN_INFO_EXTRA_INPUT_TYPE, base.inputType });
     SourceCapabilityConvert(info, def);
     reg->info = info;
     return Status::OK;
@@ -187,7 +187,7 @@ Status PluginRegister::RegisterImpl::InitDemuxerInfo(std::shared_ptr<PluginRegIn
     reg->sniffer = base.sniffer;
     auto info = std::make_shared<PluginInfo>();
     SetPluginInfo(info, def);
-    info->extra.insert({PLUGIN_INFO_EXTRA_EXTENSIONS, base.extensions});
+    info->extra.insert({ PLUGIN_INFO_EXTRA_EXTENSIONS, base.extensions });
     DemuxerCapabilityConvert(info, def);
     reg->info = info;
     return Status::OK;
@@ -211,7 +211,7 @@ Status PluginRegister::RegisterImpl::InitCodecInfo(std::shared_ptr<PluginRegInfo
     reg->creator = base.creator;
     auto info = std::make_shared<PluginInfo>();
     SetPluginInfo(info, def);
-    info->extra.insert({PLUGIN_INFO_EXTRA_CODEC_MODE, base.codecMode});
+    info->extra.insert({ PLUGIN_INFO_EXTRA_CODEC_MODE, base.codecMode });
     CodecCapabilityConvert(info, def);
     reg->info = info;
     return Status::OK;
@@ -261,16 +261,16 @@ Status PluginRegister::RegisterImpl::InitGenericPlugin(std::shared_ptr<PluginReg
     return Status::OK;
 }
 
-Status PluginRegister::RegisterImpl::SourceCapabilityConvert(std::shared_ptr<PluginInfo>& info,
-                                                             const PluginDefBase& def)
+Status PluginRegister::RegisterImpl::SourceCapabilityConvert(
+    std::shared_ptr<PluginInfo>& info, const PluginDefBase& def)
 {
     auto& base = (SourcePluginDef&)def;
     info->outCaps = base.outCaps;
     return Status::OK;
 }
 
-Status PluginRegister::RegisterImpl::DemuxerCapabilityConvert(std::shared_ptr<PluginInfo>& info,
-                                                              const PluginDefBase& def)
+Status PluginRegister::RegisterImpl::DemuxerCapabilityConvert(
+    std::shared_ptr<PluginInfo>& info, const PluginDefBase& def)
 {
     auto& base = (DemuxerPluginDef&)def;
     info->inCaps = base.inCaps;
@@ -286,16 +286,16 @@ Status PluginRegister::RegisterImpl::CodecCapabilityConvert(std::shared_ptr<Plug
     return Status::OK;
 }
 
-Status PluginRegister::RegisterImpl::AudioSinkCapabilityConvert(std::shared_ptr<PluginInfo>& info,
-                                                                const PluginDefBase& def)
+Status PluginRegister::RegisterImpl::AudioSinkCapabilityConvert(
+    std::shared_ptr<PluginInfo>& info, const PluginDefBase& def)
 {
     auto& base = (AudioSinkPluginDef&)def;
     info->inCaps = base.inCaps;
     return Status::OK;
 }
 
-Status PluginRegister::RegisterImpl::VideoSinkCapabilityConvert(std::shared_ptr<PluginInfo>& info,
-                                                                const PluginDefBase& def)
+Status PluginRegister::RegisterImpl::VideoSinkCapabilityConvert(
+    std::shared_ptr<PluginInfo>& info, const PluginDefBase& def)
 {
     auto& base = (VideoSinkPluginDef&)def;
     info->inCaps = base.inCaps;
@@ -304,10 +304,10 @@ Status PluginRegister::RegisterImpl::VideoSinkCapabilityConvert(std::shared_ptr<
 
 std::vector<std::string> PluginRegister::ListPlugins(PluginType type, CodecMode preferredCodecMode)
 {
-    if ((type == PluginType::AUDIO_DECODER || type == PluginType::VIDEO_DECODER
-        || type == PluginType::AUDIO_ENCODER || type == PluginType::VIDEO_ENCODER)
-        && preferredCodecMode != CodecMode::HARDWARE) {
-        std::vector<std::string> pluginNames {registerData_->registerNames[type]};
+    if ((type == PluginType::AUDIO_DECODER || type == PluginType::VIDEO_DECODER || type == PluginType::AUDIO_ENCODER ||
+            type == PluginType::VIDEO_ENCODER) &&
+        preferredCodecMode != CodecMode::HARDWARE) {
+        std::vector<std::string> pluginNames { registerData_->registerNames[type] };
         std::reverse(pluginNames.begin(), pluginNames.end());
         return pluginNames;
     } else {
@@ -340,17 +340,17 @@ void PluginRegister::RegisterPlugins()
 
 void PluginRegister::RegisterGenericPlugin(const GenericPluginDef& pluginDef)
 {
-    (void)staticPluginRegister_->AddPackage({pluginDef.pkgVersion, pluginDef.pkgName, pluginDef.license});
-    FALSE_LOG_MSG(staticPluginRegister_->AddPlugin(pluginDef) == Status::OK,
-        "Plugin " PUBLIC_LOG_S  " register fail.", pluginDef.name.c_str());
+    (void)staticPluginRegister_->AddPackage({ pluginDef.pkgVersion, pluginDef.pkgName, pluginDef.license });
+    FALSE_LOG_MSG(staticPluginRegister_->AddPlugin(pluginDef) == Status::OK, "Plugin " PUBLIC_LOG_S " register fail.",
+        pluginDef.name.c_str());
 }
 
 void PluginRegister::RegisterGenericPlugins(const std::vector<GenericPluginDef>& vecPluginDef)
 {
     for (auto& pluginDef : vecPluginDef) {
-        (void)staticPluginRegister_->AddPackage({pluginDef.pkgVersion, pluginDef.pkgName, pluginDef.license});
+        (void)staticPluginRegister_->AddPackage({ pluginDef.pkgVersion, pluginDef.pkgName, pluginDef.license });
         FALSE_LOG_MSG(staticPluginRegister_->AddPlugin(pluginDef) == Status::OK,
-            "Plugin " PUBLIC_LOG_S  " register fail.", pluginDef.name.c_str());
+            "Plugin " PUBLIC_LOG_S " register fail.", pluginDef.name.c_str());
     }
 }
 
@@ -368,11 +368,11 @@ void PluginRegister::RegisterPluginsFromPath(const char* libDirPath)
 {
 #ifdef DYNAMIC_PLUGINS
     static std::string libFileHead = "libhistreamer_plugin_";
-    #if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
+#if defined(WIN32) || defined(_WIN32) || defined(__WIN32__)
     static std::string fileSeparator = "\\";
-    #else
+#else
     static std::string fileSeparator = "/";
-    #endif
+#endif
     static std::string libFileTail = HST_PLUGIN_FILE_TAIL;
     DIR* libDir = opendir(libDirPath);
     if (libDir) {
@@ -418,8 +418,7 @@ void PluginRegister::DeletePlugin(std::map<std::string, std::shared_ptr<PluginRe
     std::map<std::string, std::shared_ptr<PluginRegInfo>>::iterator& info)
 {
     auto type = info->second->info->pluginType;
-    for (auto it = registerData_->registerNames[type].begin();
-         it != registerData_->registerNames[type].end();) {
+    for (auto it = registerData_->registerNames[type].begin(); it != registerData_->registerNames[type].end();) {
         if (*it == info->first) {
             it = registerData_->registerNames[type].erase(it);
         } else {
@@ -445,6 +444,6 @@ void PluginRegister::EraseRegisteredPluginsByLoader(const std::shared_ptr<Plugin
 
 bool PluginRegister::RegisterData::IsPluginExist(PluginType type, const std::string& name)
 {
-    return (registerTable.find(type) != registerTable.end() &&
-            registerTable[type].find(name) != registerTable[type].end());
+    return (
+        registerTable.find(type) != registerTable.end() && registerTable[type].find(name) != registerTable[type].end());
 }

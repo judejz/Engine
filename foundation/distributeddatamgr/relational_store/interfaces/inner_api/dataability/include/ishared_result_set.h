@@ -22,14 +22,14 @@
 namespace OHOS::NativeRdb {
 class API_EXPORT ISharedResultSet : public AbsSharedResultSet, public IRemoteBroker {
 public:
-    API_EXPORT DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NativeRdb.ISharedResultSet")
-    API_EXPORT static std::shared_ptr<AbsSharedResultSet> ReadFromParcel(MessageParcel &parcel);
+    API_EXPORT DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NativeRdb.ISharedResultSet") API_EXPORT
+        static std::shared_ptr<AbsSharedResultSet> ReadFromParcel(MessageParcel& parcel);
     API_EXPORT static sptr<ISharedResultSet> WriteToParcel(
-        std::shared_ptr<AbsSharedResultSet> resultSet, MessageParcel &parcel);
- 
+        std::shared_ptr<AbsSharedResultSet> resultSet, MessageParcel& parcel);
+
 private:
-    static std::function<std::shared_ptr<AbsSharedResultSet>(MessageParcel &parcel)> consumerCreator_;
-    static std::function<sptr<ISharedResultSet>(std::shared_ptr<AbsSharedResultSet>, MessageParcel &)> providerCreator_;
+    static std::function<std::shared_ptr<AbsSharedResultSet>(MessageParcel& parcel)> consumerCreator_;
+    static std::function<sptr<ISharedResultSet>(std::shared_ptr<AbsSharedResultSet>, MessageParcel&)> providerCreator_;
 };
 } // namespace OHOS::NativeRdb
 

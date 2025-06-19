@@ -31,8 +31,8 @@ void MultipleAudioCapturerUnitTest::TearDownTestCase(void) {}
 void MultipleAudioCapturerUnitTest::SetUp(void) {}
 void MultipleAudioCapturerUnitTest::TearDown(void) {}
 
-void MultipleAudioCapturerUnitTest::AudioCapUnitTestFunc(unique_ptr<AudioCapturer> &audioCapturer,
-    shared_ptr<MultipleAudioCapturerCallbackTest> &cb, SourceType sourceType, bool isStarted)
+void MultipleAudioCapturerUnitTest::AudioCapUnitTestFunc(unique_ptr<AudioCapturer>& audioCapturer,
+    shared_ptr<MultipleAudioCapturerCallbackTest>& cb, SourceType sourceType, bool isStarted)
 {
     AudioCapturerOptions capturerOptions;
     capturerOptions.streamInfo.samplingRate = AudioSamplingRate::SAMPLE_RATE_44100;
@@ -42,7 +42,7 @@ void MultipleAudioCapturerUnitTest::AudioCapUnitTestFunc(unique_ptr<AudioCapture
     capturerOptions.capturerInfo.sourceType = sourceType;
     audioCapturer = AudioCapturer::Create(capturerOptions);
     if (audioCapturer == nullptr) {
-        return ;
+        return;
     }
 
     cb = make_shared<MultipleAudioCapturerCallbackTest>();
@@ -56,8 +56,8 @@ void MultipleAudioCapturerUnitTest::AudioCapUnitTestFunc(unique_ptr<AudioCapture
     return;
 }
 
-void MultipleAudioCapturerUnitTest::TestUnitFunc(SourceType s1, SourceType s2, FOCUS_RULING exp1,
-    SourceType s3, FOCUS_RULING exp2)
+void MultipleAudioCapturerUnitTest::TestUnitFunc(
+    SourceType s1, SourceType s2, FOCUS_RULING exp1, SourceType s3, FOCUS_RULING exp2)
 {
     constexpr uint32_t SLEEP_TIME = 300000;
     unique_ptr<AudioCapturer> audioCapturer1 = nullptr;
@@ -102,9 +102,12 @@ void MultipleAudioCapturerUnitTest::TestUnitFunc(SourceType s1, SourceType s2, F
         EXPECT_EQ(START_NORMAL, exp1);
     }
 
-    if (audioCapturer1 != nullptr) audioCapturer1->Release();
-    if (audioCapturer2 != nullptr) audioCapturer2->Release();
-    if (audioCapturer2 != nullptr) audioCapturer3->Release();
+    if (audioCapturer1 != nullptr)
+        audioCapturer1->Release();
+    if (audioCapturer2 != nullptr)
+        audioCapturer2->Release();
+    if (audioCapturer2 != nullptr)
+        audioCapturer3->Release();
 }
 
 /**
@@ -116,8 +119,8 @@ void MultipleAudioCapturerUnitTest::TestUnitFunc(SourceType s1, SourceType s2, F
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_001, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_MIC, SOURCE_TYPE_MIC, START_NORMAL,
-        SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_MIC, SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
 }
 
 /**
@@ -129,8 +132,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_001, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_002, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_MIC, SOURCE_TYPE_MIC, START_NORMAL,
-        SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_MIC, SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
 }
 
 /**
@@ -142,8 +145,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_002, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_004, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_MIC, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL,
-        SOURCE_TYPE_MIC, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_MIC, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
 }
 
 /**
@@ -155,8 +158,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_004, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_005, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_MIC, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL,
-        SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_MIC, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
 }
 
 /**
@@ -168,8 +171,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_005, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_007, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_MIC, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL,
-        SOURCE_TYPE_MIC, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_MIC, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
 }
 
 /**
@@ -181,8 +184,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_007, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_008, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_MIC, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL,
-        SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_MIC, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
 }
 
 /**
@@ -194,8 +197,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_008, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_013, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION,
-        SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_VOICE_RECOGNITION, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
 }
 
 /**
@@ -207,8 +210,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_013, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_014, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION,
-        SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION, SOURCE_TYPE_VOICE_RECOGNITION,
+        START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
 }
 
 /**
@@ -220,8 +223,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_014, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_016, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION,
-        SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_VOICE_RECOGNITION, SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
 }
 
 /**
@@ -233,8 +236,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_016, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_017, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION,
-        SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_VOICE_RECOGNITION, SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
 }
 
 /**
@@ -246,8 +249,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_017, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_019, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION,
-        SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_VOICE_RECOGNITION, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
 }
 
 /**
@@ -259,8 +262,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_019, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_020, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION,
-        SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION, SOURCE_TYPE_VOICE_COMMUNICATION,
+        START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
 }
 
 /**
@@ -272,8 +275,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_020, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_025, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION,
-        SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_VOICE_COMMUNICATION, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
 }
 
 /**
@@ -285,8 +288,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_025, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_026, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION,
-        SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION, SOURCE_TYPE_VOICE_COMMUNICATION,
+        START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
 }
 
 /**
@@ -298,8 +301,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_026, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_028, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION,
-        SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_VOICE_COMMUNICATION, SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
 }
 
 /**
@@ -311,8 +314,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_028, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_029, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION,
-        SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_VOICE_COMMUNICATION, SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
 }
 
 /**
@@ -324,21 +327,21 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_029, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_031, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION,
-        SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_VOICE_COMMUNICATION, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
 }
 
 /**
  * @tc.name  : Test Multiple AudioCapturer Interrupt.
  * @tc.number: Multiple_Audio_Capturer_032
- * @tc.desc  : Create three recording sources in sequence: VOICE_COMMUNICATION1、VOICE_RECOGNITION、VOICE_COMMUNICATION2。
- *             Expected VOICE_COMMUNICATION1 source state is running, VOICE_RECOGNITION source state is stoped,
- *             VOICE_COMMUNICATION2 source state is stoped.
+ * @tc.desc  : Create three recording sources in sequence:
+ * VOICE_COMMUNICATION1、VOICE_RECOGNITION、VOICE_COMMUNICATION2。 Expected VOICE_COMMUNICATION1 source state is
+ * running, VOICE_RECOGNITION source state is stoped, VOICE_COMMUNICATION2 source state is stoped.
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_032, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION,
-        SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION, SOURCE_TYPE_VOICE_RECOGNITION,
+        START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
 }
 
 /**
@@ -350,8 +353,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_032, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_049, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_MIC,
-        SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_MIC, SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
 }
 
 /**
@@ -363,8 +366,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_049, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_050, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_MIC,
-        SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_MIC, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
 }
 
 /**
@@ -376,8 +379,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_050, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_051, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_MIC,
-        SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_MIC, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
 }
 
 /**
@@ -389,8 +392,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_051, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_053, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_MIC,
-        SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_MIC, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
 }
 
 /**
@@ -402,8 +405,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_053, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_054, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_MIC,
-        SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_MIC, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
 }
 
 /**
@@ -415,8 +418,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_054, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_055, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_MIC,
-        SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_MIC, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
 }
 
 /**
@@ -428,8 +431,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_055, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_057, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION,
-        SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION, SOURCE_TYPE_VOICE_RECOGNITION,
+        START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
 }
 
 /**
@@ -441,8 +444,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_057, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_058, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION,
-        SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_VOICE_RECOGNITION, SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
 }
 
 /**
@@ -454,8 +457,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_058, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_059, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION,
-        SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION, SOURCE_TYPE_VOICE_COMMUNICATION,
+        START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
 }
 
 /**
@@ -467,8 +470,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_059, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_061, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION,
-        SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_VOICE_RECOGNITION, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
 }
 
 /**
@@ -480,8 +483,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_061, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_062, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION,
-        SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION, SOURCE_TYPE_PLAYBACK_CAPTURE,
+        START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
 }
 
 /**
@@ -493,8 +496,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_062, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_063, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION,
-        SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_RECOGNITION, SOURCE_TYPE_PLAYBACK_CAPTURE,
+        START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
 }
 
 /**
@@ -506,8 +509,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_063, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_065, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION,
-        SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION, SOURCE_TYPE_VOICE_COMMUNICATION,
+        START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
 }
 
 /**
@@ -519,8 +522,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_065, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_066, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION,
-        SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_VOICE_COMMUNICATION, SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
 }
 
 /**
@@ -532,8 +535,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_066, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_067, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION,
-        SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION, SOURCE_TYPE_VOICE_RECOGNITION,
+        START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
 }
 
 /**
@@ -545,8 +548,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_067, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_069, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION,
-        SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_VOICE_COMMUNICATION, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
 }
 
 /**
@@ -558,21 +561,21 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_069, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_070, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION,
-        SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION, SOURCE_TYPE_PLAYBACK_CAPTURE,
+        START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
 }
 
 /**
  * @tc.name  : Test Multiple AudioCapturer Interrupt.
  * @tc.number: Multiple_Audio_Capturer_071
- * @tc.desc  : Create three recording sources in sequence: VOICE_COMMUNICATION1、PLAYBACK_CAPTURE、VOICE_COMMUNICATION2。
- *             Expected VOICE_COMMUNICATION1 source state is running, PLAYBACK_CAPTURE source state is running,
- *             VOICE_COMMUNICATION2 source state is stoped.
+ * @tc.desc  : Create three recording sources in sequence:
+ * VOICE_COMMUNICATION1、PLAYBACK_CAPTURE、VOICE_COMMUNICATION2。 Expected VOICE_COMMUNICATION1 source state is running,
+ * PLAYBACK_CAPTURE source state is running, VOICE_COMMUNICATION2 source state is stoped.
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_071, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION,
-        SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_VOICE_COMMUNICATION, SOURCE_TYPE_PLAYBACK_CAPTURE,
+        START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
 }
 
 /**
@@ -584,8 +587,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_071, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_081, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE,
-        SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_PLAYBACK_CAPTURE, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
 }
 
 /**
@@ -597,8 +600,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_081, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_082, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE,
-        SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE, SOURCE_TYPE_PLAYBACK_CAPTURE,
+        START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
 }
 
 /**
@@ -610,8 +613,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_082, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_083, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE,
-        SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE, SOURCE_TYPE_PLAYBACK_CAPTURE,
+        START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
 }
 
 /**
@@ -623,8 +626,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_083, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_085, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE,
-        SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_PLAYBACK_CAPTURE, SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
 }
 
 /**
@@ -636,8 +639,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_085, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_086, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE,
-        SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_PLAYBACK_CAPTURE, SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
 }
 
 /**
@@ -649,8 +652,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_086, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_088, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE,
-        SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_PLAYBACK_CAPTURE, SOURCE_TYPE_MIC, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
 }
 
 /**
@@ -662,8 +665,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_088, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_089, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE,
-        SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_PLAYBACK_CAPTURE, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
 }
 
 /**
@@ -675,8 +678,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_089, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_090, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE,
-        SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE, SOURCE_TYPE_VOICE_RECOGNITION,
+        START_NORMAL, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL);
 }
 
 /**
@@ -688,8 +691,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_090, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_092, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE,
-        SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE, SOURCE_TYPE_VOICE_RECOGNITION,
+        START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
 }
 
 /**
@@ -701,8 +704,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_092, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_093, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE,
-        SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(
+        SOURCE_TYPE_PLAYBACK_CAPTURE, SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_MIC, START_NORMAL);
 }
 
 /**
@@ -714,8 +717,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_093, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_094, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE,
-        SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE, SOURCE_TYPE_VOICE_COMMUNICATION,
+        START_NORMAL, SOURCE_TYPE_VOICE_RECOGNITION, START_NORMAL);
 }
 
 /**
@@ -727,8 +730,8 @@ HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_094, TestSize.Leve
  */
 HWTEST(MultipleAudioCapturerUnitTest, Multiple_Audio_Capturer_096, TestSize.Level1)
 {
-    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE,
-        SOURCE_TYPE_VOICE_COMMUNICATION, START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
+    MultipleAudioCapturerUnitTest::TestUnitFunc(SOURCE_TYPE_PLAYBACK_CAPTURE, SOURCE_TYPE_VOICE_COMMUNICATION,
+        START_NORMAL, SOURCE_TYPE_PLAYBACK_CAPTURE, START_NORMAL);
 }
 } // namespace AudioStandard
 } // namespace OHOS

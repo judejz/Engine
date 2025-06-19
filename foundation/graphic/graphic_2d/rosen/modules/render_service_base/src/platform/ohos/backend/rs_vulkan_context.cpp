@@ -28,9 +28,9 @@
 #include "vulkan/vulkan_ohos.h"
 #include "sync_fence.h"
 
-#define ACQUIRE_PROC(name, context)                         \
-    if (!(vk##name = AcquireProc("vk" #name, context))) {   \
-        ROSEN_LOGE("Could not acquire proc: vk" #name);     \
+#define ACQUIRE_PROC(name, context)                       \
+    if (!(vk##name = AcquireProc("vk" #name, context))) { \
+        ROSEN_LOGE("Could not acquire proc: vk" #name);   \
     }
 
 namespace OHOS {
@@ -64,7 +64,7 @@ static std::vector<const char*> gDeviceExtensions = {
 
 static const int GR_CACHE_MAX_COUNT = 8192;
 static const size_t GR_CACHE_MAX_BYTE_SIZE = 96 * (1 << 20);
-static const int32_t CACHE_LIMITS_TIMES = 5;  // this will change RS memory!
+static const int32_t CACHE_LIMITS_TIMES = 5; // this will change RS memory!
 
 void RsVulkanInterface::Init(bool isProtected)
 {
@@ -88,7 +88,7 @@ void RsVulkanInterface::Init(bool isProtected)
 
 RsVulkanInterface::~RsVulkanInterface()
 {
-    for (auto && semaphoreFence : usedSemaphoreFenceList_) {
+    for (auto&& semaphoreFence : usedSemaphoreFenceList_) {
         if (semaphoreFence.fence != nullptr) {
             semaphoreFence.fence->Wait(-1);
         }
@@ -114,7 +114,7 @@ bool RsVulkanInterface::SetupLoaderProcAddresses()
     vkGetInstanceProcAddr = reinterpret_cast<PFN_vkGetInstanceProcAddr>(dlsym(handle_, "vkGetInstanceProcAddr"));
     vkGetDeviceProcAddr = reinterpret_cast<PFN_vkGetDeviceProcAddr>(dlsym(handle_, "vkGetDeviceProcAddr"));
     vkEnumerateInstanceExtensionProperties = reinterpret_cast<PFN_vkEnumerateInstanceExtensionProperties>(
-          dlsym(handle_, "vkEnumerateInstanceExtensionProperties"));
+        dlsym(handle_, "vkEnumerateInstanceExtensionProperties"));
     vkCreateInstance = reinterpret_cast<PFN_vkCreateInstance>(dlsym(handle_, "vkCreateInstance"));
 
     if (!vkGetInstanceProcAddr) {
@@ -231,13 +231,16 @@ bool RsVulkanInterface::CreateDevice(bool isProtected)
     }
     // The priority of the queue under the same device is determined
     // when it is greater than 0.5 indicates high priority and less than 0.5 indicates low priority
-    const float priorities[2] = {1.0f, 0.2f};
+    const float priorities[2] = { 1.0f, 0.2f };
     VkDeviceQueueCreateFlags deviceQueueCreateFlags = isProtected ? VK_DEVICE_QUEUE_CREATE_PROTECTED_BIT : 0;
-    std::vector<VkDeviceQueueCreateInfo> queueCreate {{
-        .sType = VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO, .pNext = nullptr,
-        .flags = deviceQueueCreateFlags, .queueFamilyIndex = graphicsQueueFamilyIndex_, .queueCount = 2,
+    std::vector<VkDeviceQueueCreateInfo> queueCreate { {
+        .sType = VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO,
+        .pNext = nullptr,
+        .flags = deviceQueueCreateFlags,
+        .queueFamilyIndex = graphicsQueueFamilyIndex_,
+        .queueCount = 2,
         .pQueuePriorities = priorities,
-    }};
+    } };
     ycbcrFeature_.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES,
     ycbcrFeature_.pNext = nullptr;
     physicalDeviceFeatures2_.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
@@ -254,11 +257,16 @@ bool RsVulkanInterface::CreateDevice(bool isProtected)
     vkGetPhysicalDeviceFeatures2(physicalDevice_, &physicalDeviceFeatures2_);
 
     const VkDeviceCreateInfo createInfo = {
-        .sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO, .pNext = &physicalDeviceFeatures2_,
-        .flags = 0, .queueCreateInfoCount = queueCreate.size(), .pQueueCreateInfos = queueCreate.data(),
-        .enabledLayerCount = 0, .ppEnabledLayerNames = nullptr,
+        .sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO,
+        .pNext = &physicalDeviceFeatures2_,
+        .flags = 0,
+        .queueCreateInfoCount = queueCreate.size(),
+        .pQueueCreateInfos = queueCreate.data(),
+        .enabledLayerCount = 0,
+        .ppEnabledLayerNames = nullptr,
         .enabledExtensionCount = static_cast<uint32_t>(gDeviceExtensions.size()),
-        .ppEnabledExtensionNames = gDeviceExtensions.data(), .pEnabledFeatures = nullptr,
+        .ppEnabledExtensionNames = gDeviceExtensions.data(),
+        .pEnabledFeatures = nullptr,
     };
     if (vkCreateDevice(physicalDevice_, &createInfo, nullptr, &device_) != VK_SUCCESS) {
         ROSEN_LOGE("vkCreateDevice failed");
@@ -266,19 +274,18 @@ bool RsVulkanInterface::CreateDevice(bool isProtected)
     }
 #ifdef RS_ENABLE_VKQUEUE_PRIORITY
     if (createInfo.pQueueCreateInfos != nullptr) {
-        RS_LOGI("%{public}s queue priority[%{public}f], hardware queue priority[%{public}f]",
-            __func__, createInfo.pQueueCreateInfos->pQueuePriorities[0],
-            createInfo.pQueueCreateInfos->pQueuePriorities[1]);
+        RS_LOGI("%{public}s queue priority[%{public}f], hardware queue priority[%{public}f]", __func__,
+            createInfo.pQueueCreateInfos->pQueuePriorities[0], createInfo.pQueueCreateInfos->pQueuePriorities[1]);
     }
 #endif
     if (!SetupDeviceProcAddresses(device_)) {
         return false;
     }
 
-    const VkDeviceQueueInfo2 deviceQueueInfo2 = {VK_STRUCTURE_TYPE_DEVICE_QUEUE_INFO_2, nullptr,
-        deviceQueueCreateFlags, static_cast<uint32_t>(graphicsQueueFamilyIndex_), 0};
-    const VkDeviceQueueInfo2 deviceQueueInfo2HardW = {VK_STRUCTURE_TYPE_DEVICE_QUEUE_INFO_2, nullptr,
-        deviceQueueCreateFlags, static_cast<uint32_t>(graphicsQueueFamilyIndex_), 1};
+    const VkDeviceQueueInfo2 deviceQueueInfo2 = { VK_STRUCTURE_TYPE_DEVICE_QUEUE_INFO_2, nullptr,
+        deviceQueueCreateFlags, static_cast<uint32_t>(graphicsQueueFamilyIndex_), 0 };
+    const VkDeviceQueueInfo2 deviceQueueInfo2HardW = { VK_STRUCTURE_TYPE_DEVICE_QUEUE_INFO_2, nullptr,
+        deviceQueueCreateFlags, static_cast<uint32_t>(graphicsQueueFamilyIndex_), 1 };
     vkGetDeviceQueue2(device_, &deviceQueueInfo2, &queue_);
     vkGetDeviceQueue2(device_, &deviceQueueInfo2HardW, &hardwareQueue_);
     return true;
@@ -322,8 +329,7 @@ bool RsVulkanInterface::CreateSkiaBackendContext(GrVkBackendContext* context, bo
 
     context->fExtensions = extensionFlags;
 
-    skVkExtensions_.init(getProc, instance_, physicalDevice_,
-        gInstanceExtensions.size(), gInstanceExtensions.data(),
+    skVkExtensions_.init(getProc, instance_, physicalDevice_, gInstanceExtensions.size(), gInstanceExtensions.data(),
         gDeviceExtensions.size(), gDeviceExtensions.data());
 
     context->fVkExtensions = &skVkExtensions_;
@@ -397,9 +403,7 @@ bool RsVulkanInterface::CloseLibraryHandle()
     return handle_ == nullptr;
 }
 
-PFN_vkVoidFunction RsVulkanInterface::AcquireProc(
-    const char* procName,
-    const VkInstance& instance) const
+PFN_vkVoidFunction RsVulkanInterface::AcquireProc(const char* procName, const VkInstance& instance) const
 {
     if (procName == nullptr || !vkGetInstanceProcAddr) {
         return nullptr;
@@ -408,9 +412,7 @@ PFN_vkVoidFunction RsVulkanInterface::AcquireProc(
     return vkGetInstanceProcAddr(instance, procName);
 }
 
-PFN_vkVoidFunction RsVulkanInterface::AcquireProc(
-    const char* procName,
-    const VkDevice& device) const
+PFN_vkVoidFunction RsVulkanInterface::AcquireProc(const char* procName, const VkDevice& device) const
 {
     if (procName == nullptr || !device || !vkGetInstanceProcAddr) {
         return nullptr;
@@ -426,7 +428,7 @@ GrVkGetProc RsVulkanInterface::CreateSkiaGetProc() const
 
     return [this](const char* procName, VkInstance instance, VkDevice device) {
         if (device != VK_NULL_HANDLE) {
-            std::string_view s{procName};
+            std::string_view s { procName };
             if (s.find("vkQueueSubmit") == 0) {
                 return (PFN_vkVoidFunction)RsVulkanContext::HookedVkQueueSubmit;
             }
@@ -458,14 +460,13 @@ std::shared_ptr<Drawing::GPUContext> RsVulkanInterface::CreateDrawingContext(boo
     int cacheLimitsTimes = CACHE_LIMITS_TIMES;
     drawingContext->GetResourceCacheLimits(&maxResources, &maxResourcesSize);
     if (maxResourcesSize > 0) {
-        drawingContext->SetResourceCacheLimits(cacheLimitsTimes * maxResources,
-            cacheLimitsTimes * std::fmin(maxResourcesSize, GR_CACHE_MAX_BYTE_SIZE));
+        drawingContext->SetResourceCacheLimits(
+            cacheLimitsTimes * maxResources, cacheLimitsTimes * std::fmin(maxResourcesSize, GR_CACHE_MAX_BYTE_SIZE));
     } else {
         drawingContext->SetResourceCacheLimits(GR_CACHE_MAX_COUNT, GR_CACHE_MAX_BYTE_SIZE);
     }
     return drawingContext;
 }
-
 
 void RsVulkanInterface::DestroyAllSemaphoreFence()
 {
@@ -544,8 +545,8 @@ std::shared_ptr<Drawing::GPUContext> RsVulkanInterface::CreateNewDrawingContext(
     int cacheLimitsTimes = CACHE_LIMITS_TIMES;
     drawingContext->GetResourceCacheLimits(&maxResources, &maxResourcesSize);
     if (maxResourcesSize > 0) {
-        drawingContext->SetResourceCacheLimits(cacheLimitsTimes * maxResources, cacheLimitsTimes *
-            std::fmin(maxResourcesSize, GR_CACHE_MAX_BYTE_SIZE));
+        drawingContext->SetResourceCacheLimits(
+            cacheLimitsTimes * maxResources, cacheLimitsTimes * std::fmin(maxResourcesSize, GR_CACHE_MAX_BYTE_SIZE));
     } else {
         drawingContext->SetResourceCacheLimits(GR_CACHE_MAX_COUNT, GR_CACHE_MAX_BYTE_SIZE);
     }
@@ -561,8 +562,8 @@ RsVulkanContext::RsVulkanContext()
     isProtected_ = true;
     rsProtectedVulkanInterface.Init(isProtected_);
     // Init protectedDrawingContext_ bind to hbackendContext
-    protectedDrawingContext_ = rsProtectedVulkanInterface.CreateDrawingContext(
-        RSSystemProperties::GetVkQueueDividedEnable(), true);
+    protectedDrawingContext_ =
+        rsProtectedVulkanInterface.CreateDrawingContext(RSSystemProperties::GetVkQueueDividedEnable(), true);
     isProtected_ = false;
 }
 
@@ -577,8 +578,8 @@ RsVulkanInterface& RsVulkanContext::GetRsVulkanInterface()
     return GetRsVulkanInterfaceInternal(isProtected_);
 }
 
-VKAPI_ATTR VkResult RsVulkanContext::HookedVkQueueSubmit(VkQueue queue, uint32_t submitCount,
-    VkSubmitInfo* pSubmits, VkFence fence)
+VKAPI_ATTR VkResult RsVulkanContext::HookedVkQueueSubmit(
+    VkQueue queue, uint32_t submitCount, VkSubmitInfo* pSubmits, VkFence fence)
 {
     bool isProtected = RsVulkanContext::GetSingleton().GetIsProtected();
     VkProtectedSubmitInfo protectedSubmitInfo;
@@ -611,8 +612,8 @@ VKAPI_ATTR VkResult RsVulkanContext::HookedVkQueueSignalReleaseImageOHOS(VkQueue
         std::lock_guard<std::mutex> lock(vkInterface.hGraphicsQueueMutex_);
         RS_LOGD("%{public}s hardware queue", __func__);
         RS_OPTIONAL_TRACE_NAME_FMT("%s hardware queue", __func__);
-        return vkInterface.vkQueueSignalReleaseImageOHOS(queue, waitSemaphoreCount,
-            pWaitSemaphores, image, pNativeFenceFd);
+        return vkInterface.vkQueueSignalReleaseImageOHOS(
+            queue, waitSemaphoreCount, pWaitSemaphores, image, pNativeFenceFd);
     }
     std::lock_guard<std::mutex> lock(vkInterface.graphicsQueueMutex_);
     RS_LOGD("%{public}s queue", __func__);
@@ -653,5 +654,5 @@ void RsVulkanContext::ClearGrContext(bool isProtected)
     isProtected_ = isProtected;
     GetDrawingContext()->ResetContext();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

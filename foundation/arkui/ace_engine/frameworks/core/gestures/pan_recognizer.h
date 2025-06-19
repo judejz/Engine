@@ -29,8 +29,7 @@ class PanRecognizer : public MultiFingersRecognizer {
     DECLARE_ACE_TYPE(PanRecognizer, MultiFingersRecognizer);
 
 public:
-    PanRecognizer(
-        const WeakPtr<PipelineBase>& context, int32_t fingers, const PanDirection& direction, double distance)
+    PanRecognizer(const WeakPtr<PipelineBase>& context, int32_t fingers, const PanDirection& direction, double distance)
         : direction_(direction), distance_(distance), context_(context)
     {
         fingers_ = fingers;

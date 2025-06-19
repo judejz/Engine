@@ -32,35 +32,35 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-//Enable memory test
+// Enable memory test
 #ifdef TEXGINE_ENABLE_MEMORY
 class MemoryReporter {
 public:
-    static MemoryReporter &GetInstance();
-    void Enter(const std::string &scopeType);
+    static MemoryReporter& GetInstance();
+    void Enter(const std::string& scopeType);
     void Exit();
-    void Report(const std::string &member, double usage);
+    void Report(const std::string& member, double usage);
 
 private:
     MemoryReporter() = default;
     ~MemoryReporter();
-    MemoryReporter(const MemoryReporter &) = delete;
-    MemoryReporter(MemoryReporter &&) = delete;
-    MemoryReporter& operator=(const MemoryReporter &) = delete;
-    MemoryReporter& operator=(MemoryReporter &&) = delete;
+    MemoryReporter(const MemoryReporter&) = delete;
+    MemoryReporter(MemoryReporter&&) = delete;
+    MemoryReporter& operator=(const MemoryReporter&) = delete;
+    MemoryReporter& operator=(MemoryReporter&&) = delete;
 
     uint64_t now_ = 0;
     std::vector<std::pair<uint64_t, std::string>> contents_;
     std::stack<std::string> scopeStack_ = {};
 };
 
-MemoryReporter &MemoryReporter::GetInstance()
+MemoryReporter& MemoryReporter::GetInstance()
 {
     static MemoryReporter instance;
     return instance;
 }
 
-void MemoryReporter::Enter(const std::string &scopeType)
+void MemoryReporter::Enter(const std::string& scopeType)
 {
     scopeStack_.push(scopeType);
     contents_.push_back(std::make_pair(now_, "B" + scopeStack_.top()));
@@ -72,7 +72,7 @@ void MemoryReporter::Exit()
     contents_.push_back(std::make_pair(now_, "E"));
 }
 
-void MemoryReporter::Report(const std::string &member, double usage)
+void MemoryReporter::Report(const std::string& member, double usage)
 {
     contents_.push_back(std::make_pair(now_, "B" + scopeStack_.top() + "::" + member));
     now_ += usage;
@@ -88,15 +88,15 @@ MemoryReporter::~MemoryReporter()
     }
 
     fprintf(fp, "# tracer: nop\n");
-    for (const auto &[timeUs, content] : contents_) {
-        fprintf(fp, "texgine-1 (1) [000] .... %.6lf: tracing_mark_write: %c|1|%s\n",
-                timeUs / 1e6, content[0], content.substr(1).c_str());
+    for (const auto& [timeUs, content] : contents_) {
+        fprintf(fp, "texgine-1 (1) [000] .... %.6lf: tracing_mark_write: %c|1|%s\n", timeUs / 1e6, content[0],
+            content.substr(1).c_str());
     }
 
     fclose(fp);
 }
 
-MemoryUsageScope::MemoryUsageScope(const std::string &name)
+MemoryUsageScope::MemoryUsageScope(const std::string& name)
 {
     MemoryReporter::GetInstance().Enter(name);
 }
@@ -106,22 +106,16 @@ MemoryUsageScope::~MemoryUsageScope()
     MemoryReporter::GetInstance().Exit();
 }
 
-void DoReportMemoryUsage(const std::string &name, int usage)
+void DoReportMemoryUsage(const std::string& name, int usage)
 {
     MemoryReporter::GetInstance().Report(name, usage);
 }
 #else
-MemoryUsageScope::MemoryUsageScope(const std::string &name)
-{
-}
+MemoryUsageScope::MemoryUsageScope(const std::string& name) {}
 
-MemoryUsageScope::~MemoryUsageScope()
-{
-}
+MemoryUsageScope::~MemoryUsageScope() {}
 
-void DoReportMemoryUsage(const std::string &name, int usage)
-{
-}
+void DoReportMemoryUsage(const std::string& name, int usage) {}
 #endif
 
 DECLARE_RMU(std::string)
@@ -261,12 +255,12 @@ DECLARE_RMU(Typeface)
     MEMORY_USAGE_REPORT(cmapParser_);
 }
 
-DECLARE_RMU(hb_blob_t *)
+DECLARE_RMU(hb_blob_t*)
 {
     if (that == nullptr) {
         return;
     }
-    DoReportMemoryUsage(member, hb_blob_get_length(const_cast<hb_blob_t *>(that)));
+    DoReportMemoryUsage(member, hb_blob_get_length(const_cast<hb_blob_t*>(that)));
 }
 
 DECLARE_RMU(CharGroups)

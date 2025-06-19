@@ -18,7 +18,7 @@
 
 namespace OHOS {
 namespace ImagePlugin {
-static void HWE_Free(HWE_ThreadPool *p)
+static void HWE_Free(HWE_ThreadPool* p)
 {
     if (p != nullptr) {
         RecordFreeMemCount();
@@ -28,24 +28,24 @@ static void HWE_Free(HWE_ThreadPool *p)
 }
 
 // worker thread function for thread pool, always run until exit condition is met
-static int32_t *HWE_ThreadPoolWorkerFunc(int32_t *pool)
+static int32_t* HWE_ThreadPoolWorkerFunc(int32_t* pool)
 {
     if (!pool) {
         return nullptr;
     }
 
-    HWE_ThreadPool *threadPool = (HWE_ThreadPool *)pool;
+    HWE_ThreadPool* threadPool = (HWE_ThreadPool*)pool;
     if (threadPool->initFunc) {
         threadPool->initFunc(threadPool->initArg);
     }
 
-    HWE_ThreadPoolJobQueue *jobQ = &threadPool->jobQueue;
-    HWE_JobNode *jobNode = nullptr;
+    HWE_ThreadPoolJobQueue* jobQ = &threadPool->jobQueue;
+    HWE_JobNode* jobNode = nullptr;
 
     HWE_PthreadMutexLock(&jobQ->lock); // mutex for race condition
     while (1) {
         while ((!jobQ->actualCount) &&
-            (!threadPool->shutdown)) { // goto waiting when job queue is empty and pool is not shutdown
+               (!threadPool->shutdown)) { // goto waiting when job queue is empty and pool is not shutdown
             HWE_PthreadCondWait(&jobQ->notEmpty, &jobQ->lock); // waiting notEmpty condition
         }
 
@@ -55,7 +55,7 @@ static int32_t *HWE_ThreadPoolWorkerFunc(int32_t *pool)
         }
 
         HWE_LIST_POP_HEAD(jobQ->head, jobQ->tail, jobNode); // get job node from job queue list
-        if (jobNode != nullptr) {                              // got valid job
+        if (jobNode != nullptr) {                           // got valid job
             jobQ->actualCount--;
         } else {
             jobQ->actualCount = 0;
@@ -67,13 +67,12 @@ static int32_t *HWE_ThreadPoolWorkerFunc(int32_t *pool)
             HWE_PthreadCondBroadcast(&jobQ->empty); // broadcast empty condition
         }
 
-        threadPool->busyThreadCount++;  // starting busy, busy thread count increment
+        threadPool->busyThreadCount++; // starting busy, busy thread count increment
         HWE_PthreadMutexUnLock(&jobQ->lock);
 
         (void)jobNode->func(jobNode->funcArg); // doing job
         if (jobNode) {
-            free(jobNode)
-            jobNode = nullptr;
+            free(jobNode) jobNode = nullptr;
         }
 
         HWE_PthreadMutexLock(&jobQ->lock);
@@ -87,13 +86,13 @@ static int32_t *HWE_ThreadPoolWorkerFunc(int32_t *pool)
     return nullptr;
 }
 
-static void HWE_DestroyThreads(HWE_ThreadPool *pool)
+static void HWE_DestroyThreads(HWE_ThreadPool* pool)
 {
     if (!pool) {
         return;
     }
 
-    HWE_ThreadPoolJobQueue *jobQ = &pool->jobQueue;
+    HWE_ThreadPoolJobQueue* jobQ = &pool->jobQueue;
 
     HWE_PthreadMutexLock(&jobQ->lock);
     if (pool->shutdown || jobQ->shutdown) {
@@ -118,24 +117,23 @@ static void HWE_DestroyThreads(HWE_ThreadPool *pool)
     return;
 }
 
-
-HWE_ThreadPool *HWE_CreateThreadPool(int32_t threadCount, HWE_ThreadPoolParam *threadParam)
+HWE_ThreadPool* HWE_CreateThreadPool(int32_t threadCount, HWE_ThreadPoolParam* threadParam)
 {
     if (threadCount <= 0) {
         return nullptr;
     }
 
-    HWE_ThreadPool *pool = (HWE_ThreadPool *)HWE_Malloc(sizeof(HWE_ThreadPool));
+    HWE_ThreadPool* pool = (HWE_ThreadPool*)HWE_Malloc(sizeof(HWE_ThreadPool));
     if (!pool) {
         return nullptr;
     }
 
-    HWE_ThreadPoolJobQueue *jobQ = &pool->jobQueue;
+    HWE_ThreadPoolJobQueue* jobQ = &pool->jobQueue;
     jobQ->actualCount = jobQ->shutdown = 0;
     jobQ->head = jobQ->tail = nullptr;
 
     pool->threadCount = pool->busyThreadCount = pool->shutdown = 0;
-    pool->pthreads = (HWE_Pthread *)HWE_Malloc(sizeof(HWE_Pthread) * threadCount);
+    pool->pthreads = (HWE_Pthread*)HWE_Malloc(sizeof(HWE_Pthread) * threadCount);
     if (!pool->pthreads) {
         HWE_Free(pool);
         return nullptr;
@@ -154,7 +152,7 @@ HWE_ThreadPool *HWE_CreateThreadPool(int32_t threadCount, HWE_ThreadPoolParam *t
     HWE_PthreadCondInit(&jobQ->notBusy);
 
     for (int32_t i = 0; i < threadCount; i++) {
-        int32_t ret = HWE_PthreadCreate(&(pool->pthreads[i]), HWE_ThreadPoolWorkerFunc, (void *)pool);
+        int32_t ret = HWE_PthreadCreate(&(pool->pthreads[i]), HWE_ThreadPoolWorkerFunc, (void*)pool);
         if (ret) {
             HWE_DestroyThreadPool(pool);
             return nullptr;
@@ -172,14 +170,13 @@ HWE_ThreadPool *HWE_CreateThreadPool(int32_t threadCount, HWE_ThreadPoolParam *t
     return pool;
 }
 
-
-void HWE_ThreadPoolPushJob(HWE_ThreadPool *pool, HWE_ThreadFunc func, int32_t *funcArg)
+void HWE_ThreadPoolPushJob(HWE_ThreadPool* pool, HWE_ThreadFunc func, int32_t* funcArg)
 {
     if ((!pool) || (!func)) {
         return;
     }
 
-    HWE_ThreadPoolJobQueue *jobQ = &pool->jobQueue;
+    HWE_ThreadPoolJobQueue* jobQ = &pool->jobQueue;
 
     HWE_PthreadMutexLock(&jobQ->lock);
     if (pool->shutdown || jobQ->shutdown) {
@@ -187,7 +184,7 @@ void HWE_ThreadPoolPushJob(HWE_ThreadPool *pool, HWE_ThreadFunc func, int32_t *f
         return;
     }
 
-    HWE_JobNode *jobNode = (HWE_JobNode *)HWE_Malloc(sizeof(HWE_JobNode));
+    HWE_JobNode* jobNode = (HWE_JobNode*)HWE_Malloc(sizeof(HWE_JobNode));
     if (!jobNode) {
         HWE_PthreadMutexUnLock(&jobQ->lock);
         return;
@@ -203,14 +200,13 @@ void HWE_ThreadPoolPushJob(HWE_ThreadPool *pool, HWE_ThreadFunc func, int32_t *f
     return;
 }
 
-
-void HWE_ThreadPoolWaitAllJobDone(HWE_ThreadPool *pool)
+void HWE_ThreadPoolWaitAllJobDone(HWE_ThreadPool* pool)
 {
     if (!pool) {
         return;
     }
 
-    HWE_ThreadPoolJobQueue *jobQ = &pool->jobQueue;
+    HWE_ThreadPoolJobQueue* jobQ = &pool->jobQueue;
 
     HWE_PthreadMutexLock(&jobQ->lock);
     while (jobQ->actualCount) {
@@ -220,19 +216,18 @@ void HWE_ThreadPoolWaitAllJobDone(HWE_ThreadPool *pool)
     while (pool->busyThreadCount) {
         HWE_PthreadCondWait(&jobQ->notBusy, &jobQ->lock);
     }
-    
+
     HWE_PthreadMutexUnLock(&jobQ->lock);
     return;
 }
 
-
-void HWE_DestroyThreadPool(HWE_ThreadPool *pool)
+void HWE_DestroyThreadPool(HWE_ThreadPool* pool)
 {
     if (!pool) {
         return;
     }
 
-    HWE_ThreadPoolJobQueue *jobQ = &pool->jobQueue;
+    HWE_ThreadPoolJobQueue* jobQ = &pool->jobQueue;
 
     HWE_DestroyThreads(pool);
     HWE_PthreadCondDestroy(&jobQ->notEmpty);

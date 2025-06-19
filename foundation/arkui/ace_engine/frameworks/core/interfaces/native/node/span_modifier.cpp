@@ -40,35 +40,35 @@ const std::string DEFAULT_FONT_FAMILY = "HarmonyOS Sans";
 
 void SetSpanTextCase(NodeHandle node, int32_t value)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SpanModelNG::SetTextCase(frameNode, static_cast<TextCase>(value));
 }
 
 void ResetSpanTextCase(NodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SpanModelNG::SetTextCase(frameNode, DEFAULT_TEXT_CASE);
 }
 
 void SetSpanFontWeight(NodeHandle node, const char* value)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SpanModelNG::SetFontWeight(frameNode, Framework::ConvertStrToFontWeight(value));
 }
 
 void ResetSpanFontWeight(NodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SpanModelNG::SetFontWeight(frameNode, DEFAULT_FONT_WEIGHT);
 }
 
 void SetSpanLineHeight(NodeHandle node, const double number, const int8_t unit)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SpanModelNG::SetLineHeight(frameNode, Dimension(number, static_cast<DimensionUnit>(unit)));
 }
@@ -80,43 +80,43 @@ void ReSetSpanLineHeight(NodeHandle node)
 
 void SetSpanFontStyle(NodeHandle node, int32_t value)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SpanModelNG::SetItalicFontStyle(frameNode, static_cast<Ace::FontStyle>(value));
 }
 
 void ReSetSpanFontStyle(NodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SpanModelNG::SetItalicFontStyle(frameNode, DEFAULT_FONT_STYLE_VALUE);
 }
 
 void SetSpanFontSize(NodeHandle node, const double number, const int8_t unit)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SpanModelNG::SetFontSize(frameNode, Dimension(number, static_cast<DimensionUnit>(unit)));
 }
 
 void ResetSpanFontSize(NodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SpanModelNG::SetFontSize(frameNode, DEFAULT_FONT_SIZE);
 }
 
-void SetSpanFontFamily(NodeHandle node, const char **fontFamilies, uint32_t length)
+void SetSpanFontFamily(NodeHandle node, const char** fontFamilies, uint32_t length)
 {
     CHECK_NULL_VOID(fontFamilies);
     if (length <= 0) {
         return;
     }
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     std::vector<std::string> families;
     for (uint32_t i = 0; i < length; i++) {
-        const char *family = *(fontFamilies + i);
+        const char* family = *(fontFamilies + i);
         if (family != nullptr) {
             families.emplace_back(std::string(family));
         }
@@ -126,7 +126,7 @@ void SetSpanFontFamily(NodeHandle node, const char **fontFamilies, uint32_t leng
 
 void ResetSpanFontFamily(NodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     std::vector<std::string> families;
     families.emplace_back(DEFAULT_FONT_FAMILY);
@@ -135,7 +135,7 @@ void ResetSpanFontFamily(NodeHandle node)
 
 void SetSpanDecoration(NodeHandle node, const int32_t decoration, const uint32_t color, const uint32_t style)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SpanModelNG::SetTextDecoration(frameNode, static_cast<TextDecoration>(decoration));
     SpanModelNG::SetTextDecorationStyle(frameNode, static_cast<TextDecorationStyle>(style));
@@ -144,7 +144,7 @@ void SetSpanDecoration(NodeHandle node, const int32_t decoration, const uint32_t
 
 void ResetSpanDecoration(NodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SpanModelNG::SetTextDecoration(frameNode, DEFAULT_TEXT_DECORATION);
     SpanModelNG::SetTextDecorationStyle(frameNode, DEFAULT_DECORATION_STYLE);
@@ -153,14 +153,14 @@ void ResetSpanDecoration(NodeHandle node)
 
 void SetSpanFontColor(NodeHandle node, uint32_t textColor)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SpanModelNG::SetTextColor(frameNode, Color(textColor));
 }
 
 void ResetSpanFontColor(NodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto pipelineContext = PipelineBase::GetCurrentContext();
     CHECK_NULL_VOID(pipelineContext);
@@ -170,9 +170,9 @@ void ResetSpanFontColor(NodeHandle node)
     SpanModelNG::SetTextColor(frameNode, Color(textColor));
 }
 
-void SetSpanLetterSpacing(NodeHandle node, const struct StringAndDouble *letterSpacingValue)
+void SetSpanLetterSpacing(NodeHandle node, const struct StringAndDouble* letterSpacingValue)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     Dimension result;
     if (letterSpacingValue->valueStr != nullptr) {
@@ -185,15 +185,15 @@ void SetSpanLetterSpacing(NodeHandle node, const struct StringAndDouble *letterS
 
 void SetSpanLetterSpacing(NodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SpanModelNG::SetLetterSpacing(frameNode, DEFAULT_LETTER_SPACING_VALUE);
 }
 
-void SetSpanFont(NodeHandle node, const struct ArkUIFontStruct *fontInfo)
+void SetSpanFont(NodeHandle node, const struct ArkUIFontStruct* fontInfo)
 {
     CHECK_NULL_VOID(fontInfo);
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     Font font;
     font.fontSize = Dimension(fontInfo->fontSizeNumber, static_cast<DimensionUnit>(fontInfo->fontSizeUnit));
@@ -212,7 +212,7 @@ void SetSpanFont(NodeHandle node, const struct ArkUIFontStruct *fontInfo)
 
 void ResetSpanFont(NodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     Font font;
     font.fontSize = DEFAULT_FONT_SIZE;
@@ -226,12 +226,11 @@ void ResetSpanFont(NodeHandle node)
 
 ArkUISpanModifierAPI GetSpanModifier()
 {
-    static const ArkUISpanModifierAPI modifier = {
-        SetSpanTextCase,     ResetSpanTextCase,    SetSpanFontWeight,    ResetSpanFontWeight, SetSpanLineHeight,
-        ReSetSpanLineHeight, SetSpanFontStyle,     ReSetSpanFontStyle,   SetSpanFontSize,     ResetSpanFontSize,
-        SetSpanFontFamily,   ResetSpanFontFamily,  SetSpanDecoration,    ResetSpanDecoration, SetSpanFontColor,
-        ResetSpanFontColor,  SetSpanLetterSpacing, SetSpanLetterSpacing, SetSpanFont,         ResetSpanFont
-    };
+    static const ArkUISpanModifierAPI modifier = { SetSpanTextCase, ResetSpanTextCase, SetSpanFontWeight,
+        ResetSpanFontWeight, SetSpanLineHeight, ReSetSpanLineHeight, SetSpanFontStyle, ReSetSpanFontStyle,
+        SetSpanFontSize, ResetSpanFontSize, SetSpanFontFamily, ResetSpanFontFamily, SetSpanDecoration,
+        ResetSpanDecoration, SetSpanFontColor, ResetSpanFontColor, SetSpanLetterSpacing, SetSpanLetterSpacing,
+        SetSpanFont, ResetSpanFont };
 
     return modifier;
 }

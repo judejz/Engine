@@ -46,8 +46,8 @@ using namespace NetManagerStandard;
 using namespace NetManagerStandard::CommonUtils;
 
 namespace {
-constexpr const char *SYS_NET_PATH = "/sys/class/net/";
-constexpr const char *MTU_PATH = "/mtu";
+constexpr const char* SYS_NET_PATH = "/sys/class/net/";
+constexpr const char* MTU_PATH = "/mtu";
 constexpr int32_t FILE_PERMISSION = 0666;
 constexpr uint32_t ARRAY_OFFSET_1_INDEX = 1;
 constexpr uint32_t ARRAY_OFFSET_2_INDEX = 2;
@@ -63,9 +63,9 @@ constexpr int32_t MAC_ADDRESS_INT_LEN = 6;
 constexpr int32_t MAC_SSCANF_SPACE = 3;
 const std::regex REGEX_CMD_MAC_ADDRESS("^[0-9a-fA-F]{2}(:[0-9a-fA-F]{2}){5}$");
 
-bool CheckFilePath(const std::string &fileName, std::string &realPath)
+bool CheckFilePath(const std::string& fileName, std::string& realPath)
 {
-    char tmpPath[PATH_MAX] = {0};
+    char tmpPath[PATH_MAX] = { 0 };
     if (!realpath(fileName.c_str(), tmpPath)) {
         NETNATIVE_LOGE("file name is illegal");
         return false;
@@ -75,7 +75,7 @@ bool CheckFilePath(const std::string &fileName, std::string &realPath)
 }
 } // namespace
 
-int InterfaceManager::GetMtu(const char *interfaceName)
+int InterfaceManager::GetMtu(const char* interfaceName)
 {
     if (interfaceName == nullptr) {
         NETNATIVE_LOGE("interfaceName is null");
@@ -98,7 +98,7 @@ int InterfaceManager::GetMtu(const char *interfaceName)
         return -1;
     }
 
-    char originMtuValue[MAX_MTU_LEN] = {0};
+    char originMtuValue[MAX_MTU_LEN] = { 0 };
     int nread = read(fd, originMtuValue, (sizeof(char) * (MAX_MTU_LEN - 1)));
     if (nread == -1 || nread == 0) {
         NETNATIVE_LOGE("GetMtu read fail %{public}d", errno);
@@ -112,7 +112,7 @@ int InterfaceManager::GetMtu(const char *interfaceName)
     return mtu;
 }
 
-int InterfaceManager::SetMtu(const char *interfaceName, const char *mtuValue)
+int InterfaceManager::SetMtu(const char* interfaceName, const char* mtuValue)
 {
     if (interfaceName == nullptr || mtuValue == nullptr) {
         NETNATIVE_LOGE("interfaceName or mtuValue is null");
@@ -154,8 +154,8 @@ int InterfaceManager::SetMtu(const char *interfaceName, const char *mtuValue)
 std::vector<std::string> InterfaceManager::GetInterfaceNames()
 {
     std::vector<std::string> ifaceNames;
-    DIR *dir(nullptr);
-    struct dirent *de(nullptr);
+    DIR* dir(nullptr);
+    struct dirent* de(nullptr);
 
     dir = opendir(SYS_NET_PATH);
     if (dir == nullptr) {
@@ -175,7 +175,7 @@ std::vector<std::string> InterfaceManager::GetInterfaceNames()
     return ifaceNames;
 }
 
-int InterfaceManager::ModifyAddress(uint32_t action, const char *interfaceName, const char *addr, int prefixLen)
+int InterfaceManager::ModifyAddress(uint32_t action, const char* interfaceName, const char* addr, int prefixLen)
 {
     if (interfaceName == nullptr || addr == nullptr) {
         return -1;
@@ -191,7 +191,7 @@ int InterfaceManager::ModifyAddress(uint32_t action, const char *interfaceName, 
         return NETMANAGER_ERR_PARAMETER_ERROR;
     }
 
-    ifaddrmsg ifm = {static_cast<uint8_t>(family), static_cast<uint8_t>(prefixLen), 0, 0, index};
+    ifaddrmsg ifm = { static_cast<uint8_t>(family), static_cast<uint8_t>(prefixLen), 0, 0, index };
     nmd::NetlinkMsg nlmsg(NLM_F_CREATE | NLM_F_EXCL, nmd::NETLINK_MAX_LEN, getpid());
     nlmsg.AddAddress(action, ifm);
 
@@ -216,25 +216,25 @@ int InterfaceManager::ModifyAddress(uint32_t action, const char *interfaceName, 
     }
 
     NETNATIVE_LOGI("ModifyAddress:%{public}u %{public}s %{public}s %{public}d", action, interfaceName,
-                   ToAnonymousIp(addr).c_str(), prefixLen);
+        ToAnonymousIp(addr).c_str(), prefixLen);
 
     return SendNetlinkMsgToKernel(nlmsg.GetNetLinkMessage());
 }
 
-int InterfaceManager::AddAddress(const char *interfaceName, const char *addr, int prefixLen)
+int InterfaceManager::AddAddress(const char* interfaceName, const char* addr, int prefixLen)
 {
     return ModifyAddress(RTM_NEWADDR, interfaceName, addr, prefixLen);
 }
 
-int InterfaceManager::DelAddress(const char *interfaceName, const char *addr, int prefixLen)
+int InterfaceManager::DelAddress(const char* interfaceName, const char* addr, int prefixLen)
 {
     NetLinkSocketDiag socketDiag;
     socketDiag.DestroyLiveSockets(addr, true);
     return ModifyAddress(RTM_DELADDR, interfaceName, addr, prefixLen);
 }
 
-int InterfaceManager::DelAddress(const char *interfaceName, const char *addr, int prefixLen,
-                                 const std::string &netCapabilities)
+int InterfaceManager::DelAddress(
+    const char* interfaceName, const char* addr, int prefixLen, const std::string& netCapabilities)
 {
     NetLinkSocketDiag socketDiag;
     socketDiag.SetSocketDestroyType(netCapabilities);
@@ -254,14 +254,13 @@ int Ipv4NetmaskToPrefixLength(in_addr_t mask)
     return prefixLength;
 }
 
-std::string HwAddrToStr(char *hwaddr)
+std::string HwAddrToStr(char* hwaddr)
 {
-    char buf[64] = {'\0'};
+    char buf[64] = { '\0' };
     if (hwaddr != nullptr) {
-        errno_t result =
-            sprintf_s(buf, sizeof(buf), "%02x:%02x:%02x:%02x:%02x:%02x", hwaddr[0], hwaddr[ARRAY_OFFSET_1_INDEX],
-                      hwaddr[ARRAY_OFFSET_2_INDEX], hwaddr[ARRAY_OFFSET_3_INDEX], hwaddr[ARRAY_OFFSET_4_INDEX],
-                      hwaddr[ARRAY_OFFSET_5_INDEX]);
+        errno_t result = sprintf_s(buf, sizeof(buf), "%02x:%02x:%02x:%02x:%02x:%02x", hwaddr[0],
+            hwaddr[ARRAY_OFFSET_1_INDEX], hwaddr[ARRAY_OFFSET_2_INDEX], hwaddr[ARRAY_OFFSET_3_INDEX],
+            hwaddr[ARRAY_OFFSET_4_INDEX], hwaddr[ARRAY_OFFSET_5_INDEX]);
         if (result != 0) {
             NETNATIVE_LOGE("[hwAddrToStr]: result %{public}d", result);
         }
@@ -269,7 +268,7 @@ std::string HwAddrToStr(char *hwaddr)
     return std::string(buf);
 }
 
-void UpdateIfaceConfigFlags(unsigned flags, nmd::InterfaceConfigurationParcel &ifaceConfig)
+void UpdateIfaceConfigFlags(unsigned flags, nmd::InterfaceConfigurationParcel& ifaceConfig)
 {
     ifaceConfig.flags.emplace_back(flags & IFF_UP ? "up" : "down");
     if (flags & IFF_BROADCAST) {
@@ -289,7 +288,7 @@ void UpdateIfaceConfigFlags(unsigned flags, nmd::InterfaceConfigurationParcel &i
     }
 }
 
-InterfaceConfigurationParcel InterfaceManager::GetIfaceConfig(const std::string &ifName)
+InterfaceConfigurationParcel InterfaceManager::GetIfaceConfig(const std::string& ifName)
 {
     NETNATIVE_LOGI("GetIfaceConfig in. ifName %{public}s", ifName.c_str());
     struct in_addr addr = {};
@@ -301,11 +300,11 @@ InterfaceConfigurationParcel InterfaceManager::GetIfaceConfig(const std::string 
 
     ifaceConfig.ifName = ifName;
     if (ioctl(fd, SIOCGIFADDR, &ifr) != -1) {
-        addr.s_addr = ((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr.s_addr;
+        addr.s_addr = ((struct sockaddr_in*)&ifr.ifr_addr)->sin_addr.s_addr;
         ifaceConfig.ipv4Addr = std::string(inet_ntoa(addr));
     }
     if (ioctl(fd, SIOCGIFNETMASK, &ifr) != -1) {
-        ifaceConfig.prefixLength = Ipv4NetmaskToPrefixLength(((struct sockaddr_in *)&ifr.ifr_addr)->sin_addr.s_addr);
+        ifaceConfig.prefixLength = Ipv4NetmaskToPrefixLength(((struct sockaddr_in*)&ifr.ifr_addr)->sin_addr.s_addr);
     }
     if (ioctl(fd, SIOCGIFFLAGS, &ifr) != -1) {
         UpdateIfaceConfigFlags(ifr.ifr_flags, ifaceConfig);
@@ -317,7 +316,7 @@ InterfaceConfigurationParcel InterfaceManager::GetIfaceConfig(const std::string 
     return ifaceConfig;
 }
 
-int InterfaceManager::SetIfaceConfig(const nmd::InterfaceConfigurationParcel &ifaceConfig)
+int InterfaceManager::SetIfaceConfig(const nmd::InterfaceConfigurationParcel& ifaceConfig)
 {
     struct ifreq ifr = {};
     if (strncpy_s(ifr.ifr_name, IFNAMSIZ, ifaceConfig.ifName.c_str(), ifaceConfig.ifName.length()) != 0) {
@@ -335,7 +334,7 @@ int InterfaceManager::SetIfaceConfig(const nmd::InterfaceConfigurationParcel &if
         return -1;
     }
     if (ioctl(fd, SIOCGIFFLAGS, &ifr) == -1) {
-        char errmsg[INTERFACE_ERR_MAX_LEN] = {0};
+        char errmsg[INTERFACE_ERR_MAX_LEN] = { 0 };
         strerror_r(errno, errmsg, INTERFACE_ERR_MAX_LEN);
         NETNATIVE_LOGE("fail to set interface config. strerror[%{public}s]", errmsg);
         close(fd);
@@ -363,16 +362,16 @@ int InterfaceManager::SetIfaceConfig(const nmd::InterfaceConfigurationParcel &if
         }
         ++retry;
     } while (errno == ETIMEDOUT && retry < IOCTL_RETRY_TIME);
-    NETNATIVE_LOGI("set ifr flags=[%{public}d] strerror=[%{public}s] retry=[%{public}u]", ifr.ifr_flags,
-                   strerror(errno), retry);
+    NETNATIVE_LOGI(
+        "set ifr flags=[%{public}d] strerror=[%{public}s] retry=[%{public}u]", ifr.ifr_flags, strerror(errno), retry);
     close(fd);
     return 1;
 }
 
-int InterfaceManager::SetIpAddress(const std::string &ifaceName, const std::string &ipAddress)
+int InterfaceManager::SetIpAddress(const std::string& ifaceName, const std::string& ipAddress)
 {
     struct ifreq ifr;
-    struct in_addr ipv4Addr = {INADDR_ANY};
+    struct in_addr ipv4Addr = { INADDR_ANY };
 
     if (memset_s(&ifr, sizeof(ifr), 0, sizeof(ifr)) != EOK) {
         NETNATIVE_LOGE("memset is false");
@@ -386,7 +385,7 @@ int InterfaceManager::SetIpAddress(const std::string &ifaceName, const std::stri
         NETNATIVE_LOGE("set net ip is false");
         return -1;
     }
-    sockaddr_in *sin = reinterpret_cast<struct sockaddr_in *>(&ifr.ifr_addr);
+    sockaddr_in* sin = reinterpret_cast<struct sockaddr_in*>(&ifr.ifr_addr);
     sin->sin_family = AF_INET;
     sin->sin_port = 0;
     sin->sin_addr = ipv4Addr;
@@ -400,7 +399,7 @@ int InterfaceManager::SetIpAddress(const std::string &ifaceName, const std::stri
     return 0;
 }
 
-int InterfaceManager::SetIffUp(const std::string &ifaceName)
+int InterfaceManager::SetIffUp(const std::string& ifaceName)
 {
     struct ifreq ifr;
 
@@ -425,8 +424,7 @@ int InterfaceManager::SetIffUp(const std::string &ifaceName)
     return 0;
 }
 
-int32_t InterfaceManager::AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                       const std::string &ifName)
+int32_t InterfaceManager::AddStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName)
 {
     arpreq req = {};
     int32_t res = AssembleArp(ipAddr, macAddr, ifName, req);
@@ -445,8 +443,7 @@ int32_t InterfaceManager::AddStaticArp(const std::string &ipAddr, const std::str
     return NETMANAGER_SUCCESS;
 }
 
-int32_t InterfaceManager::DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                       const std::string &ifName)
+int32_t InterfaceManager::DelStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName)
 {
     arpreq req = {};
     int32_t res = AssembleArp(ipAddr, macAddr, ifName, req);
@@ -465,8 +462,8 @@ int32_t InterfaceManager::DelStaticArp(const std::string &ipAddr, const std::str
     return NETMANAGER_SUCCESS;
 }
 
-int32_t InterfaceManager::AssembleArp(const std::string &ipAddr, const std::string &macAddr,
-                                      const std::string &ifName, arpreq &req)
+int32_t InterfaceManager::AssembleArp(
+    const std::string& ipAddr, const std::string& macAddr, const std::string& ifName, arpreq& req)
 {
     if (!IsValidIPV4(ipAddr)) {
         NETNATIVE_LOGE("ipAddr error");
@@ -490,12 +487,11 @@ int32_t InterfaceManager::AssembleArp(const std::string &ipAddr, const std::stri
         NETNATIVE_LOGE("addr inet_aton error");
         return NETMANAGER_ERR_OPERATION_FAILED;
     }
-    auto sin = reinterpret_cast<sockaddr_in *>(&req.arp_pa);
+    auto sin = reinterpret_cast<sockaddr_in*>(&req.arp_pa);
     sin->sin_family = AF_INET;
     sin->sin_addr = ipv4Addr;
 
-    if (strncpy_s(req.arp_dev, sizeof(req.arp_dev),
-                  ifName.c_str(), ifName.size()) != 0) {
+    if (strncpy_s(req.arp_dev, sizeof(req.arp_dev), ifName.c_str(), ifName.size()) != 0) {
         NETNATIVE_LOGE("strncpy_s is false");
         return NETMANAGER_ERR_OPERATION_FAILED;
     }
@@ -505,7 +501,7 @@ int32_t InterfaceManager::AssembleArp(const std::string &ipAddr, const std::stri
     return NETMANAGER_SUCCESS;
 }
 
-int32_t InterfaceManager::MacStringToArray(const std::string &macAddr, sockaddr &macSock)
+int32_t InterfaceManager::MacStringToArray(const std::string& macAddr, sockaddr& macSock)
 {
     char strMac[MAC_ADDRESS_INT_LEN] = {};
     char strAddr[MAC_ADDRESS_STR_LEN] = {};
@@ -516,15 +512,14 @@ int32_t InterfaceManager::MacStringToArray(const std::string &macAddr, sockaddr 
     }
 
     for (int i = 0; i < MAC_ADDRESS_INT_LEN; i++) {
-        if (sscanf_s(strAddr+MAC_SSCANF_SPACE*i, "%2x", &v) <= 0) {
+        if (sscanf_s(strAddr + MAC_SSCANF_SPACE * i, "%2x", &v) <= 0) {
             NETNATIVE_LOGE("sscanf_s is false");
             return NETMANAGER_ERR_OPERATION_FAILED;
         }
         strMac[i] = (char)v;
     }
 
-    if (memcpy_s(macSock.sa_data, sizeof(macSock.sa_data),
-                  strMac, MAC_ADDRESS_INT_LEN) != 0) {
+    if (memcpy_s(macSock.sa_data, sizeof(macSock.sa_data), strMac, MAC_ADDRESS_INT_LEN) != 0) {
         NETNATIVE_LOGE("memcpy_s is false");
         return NETMANAGER_ERR_OPERATION_FAILED;
     }

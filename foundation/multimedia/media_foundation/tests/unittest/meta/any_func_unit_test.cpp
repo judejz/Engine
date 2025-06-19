@@ -46,7 +46,7 @@ void AnyInnerUnitTest::TearDownTestCase(void) {}
 void AnyInnerUnitTest::SetUp(void)
 {
     std::cout << "[SetUp]: SetUp!!!, test: ";
-    const ::testing::TestInfo *testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
+    const ::testing::TestInfo* testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
     std::string testName = testInfo_->name();
     std::cout << testName << std::endl;
 }
@@ -151,17 +151,17 @@ HWTEST_F(AnyInnerUnitTest, Any_Cast, TestSize.Level1)
     Any anyString = str;
     std::string valueOutString = AnyCast<std::string>(anyString);
     EXPECT_EQ(valueOutString, str);
-    std::vector<uint8_t> vecUint8{1, 2, 3};
+    std::vector<uint8_t> vecUint8 { 1, 2, 3 };
     Any anyVecUInt8 = vecUint8;
     std::vector<uint8_t> valueOutVecUInt8 = AnyCast<std::vector<uint8_t>>(anyVecUInt8);
     EXPECT_EQ(valueOutVecUInt8, vecUint8);
 }
 
 /**
-* @tc.name: Any_IsSameTypeWith
-* @tc.desc: Any_IsSameTypeWith
-* @tc.type: FUNC
-*/
+ * @tc.name: Any_IsSameTypeWith
+ * @tc.desc: Any_IsSameTypeWith
+ * @tc.type: FUNC
+ */
 HWTEST_F(AnyInnerUnitTest, Any_IsSameTypeWith, TestSize.Level1)
 {
     Any anyInt32 = 125;
@@ -195,7 +195,7 @@ HWTEST_F(AnyInnerUnitTest, Any_IsSameTypeWith, TestSize.Level1)
     Any anyString = str;
     ASSERT_TRUE(Any::IsSameTypeWith<std::string>(anyString));
 
-    std::vector<uint8_t> vecUint8{1, 2, 3};
+    std::vector<uint8_t> vecUint8 { 1, 2, 3 };
     Any anyVecUInt8 = vecUint8;
     std::string_view strVecUint8TypeName = anyVecUInt8.GetTypeName<std::vector<uint8_t>>();
     std::string_view strVecUint8 = std::string_view("std::vector<unsigned char>");

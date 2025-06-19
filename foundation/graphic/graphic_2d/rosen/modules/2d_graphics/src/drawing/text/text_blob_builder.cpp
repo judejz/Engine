@@ -28,8 +28,7 @@ std::shared_ptr<TextBlob> TextBlobBuilder::Make()
     return textBlobBuilderImpl_->Make();
 }
 
-const TextBlobBuilder::RunBuffer& TextBlobBuilder::AllocRunPos(const Font& font, int count,
-                                                               const Rect* bounds)
+const TextBlobBuilder::RunBuffer& TextBlobBuilder::AllocRunPos(const Font& font, int count, const Rect* bounds)
 {
     return textBlobBuilderImpl_->AllocRunPos(font, count, bounds);
 }

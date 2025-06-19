@@ -46,6 +46,7 @@ public:
     std::string groupId_;
     std::string name_;
     TaskType type_;
+
 private:
     std::list<std::shared_ptr<TaskInner>> taskList_;
     std::unique_ptr<Thread> loop_;
@@ -56,9 +57,10 @@ private:
 
 class PipeLineThreadPool {
 public:
-    static PipeLineThreadPool &GetInstance();
-    std::shared_ptr<PipeLineThread> FindThread(const std::string &groupId, TaskType taskType, TaskPriority priority);
-    void DestroyThread(const std::string &groupId);
+    static PipeLineThreadPool& GetInstance();
+    std::shared_ptr<PipeLineThread> FindThread(const std::string& groupId, TaskType taskType, TaskPriority priority);
+    void DestroyThread(const std::string& groupId);
+
 private:
     PipeLineThreadPool() = default;
     ~PipeLineThreadPool() = default;

@@ -57,35 +57,35 @@ using BufferElement = struct BufferElement {
     std::vector<GraphicHDRMetaData> metaData;
     GraphicHDRMetadataKey key;
     std::vector<uint8_t> metaDataSet;
-    GraphicPresentTimestamp presentTimestamp = {GRAPHIC_DISPLAY_PTS_UNSUPPORTED, 0};
+    GraphicPresentTimestamp presentTimestamp = { GRAPHIC_DISPLAY_PTS_UNSUPPORTED, 0 };
 };
 
 class BufferQueue : public RefBase {
 public:
-    BufferQueue(const std::string &name, bool isShared = false);
+    BufferQueue(const std::string& name, bool isShared = false);
     virtual ~BufferQueue();
 
-    GSError GetProducerInitInfo(ProducerInitInfo &info);
+    GSError GetProducerInitInfo(ProducerInitInfo& info);
 
-    GSError RequestBuffer(const BufferRequestConfig &config, sptr<BufferExtraData> &bedata,
-                          struct IBufferProducer::RequestBufferReturnValue &retval);
+    GSError RequestBuffer(const BufferRequestConfig& config, sptr<BufferExtraData>& bedata,
+        struct IBufferProducer::RequestBufferReturnValue& retval);
 
-    GSError ReuseBuffer(const BufferRequestConfig &config, sptr<BufferExtraData> &bedata,
-                        struct IBufferProducer::RequestBufferReturnValue &retval);
+    GSError ReuseBuffer(const BufferRequestConfig& config, sptr<BufferExtraData>& bedata,
+        struct IBufferProducer::RequestBufferReturnValue& retval);
 
     GSError CancelBuffer(uint32_t sequence, sptr<BufferExtraData> bedata);
 
-    GSError FlushBuffer(uint32_t sequence, sptr<BufferExtraData> bedata,
-                        sptr<SyncFence> fence, const BufferFlushConfigWithDamages &config);
+    GSError FlushBuffer(uint32_t sequence, sptr<BufferExtraData> bedata, sptr<SyncFence> fence,
+        const BufferFlushConfigWithDamages& config);
 
-    GSError DoFlushBuffer(uint32_t sequence, sptr<BufferExtraData> bedata,
-                          sptr<SyncFence> fence, const BufferFlushConfigWithDamages &config);
+    GSError DoFlushBuffer(uint32_t sequence, sptr<BufferExtraData> bedata, sptr<SyncFence> fence,
+        const BufferFlushConfigWithDamages& config);
 
-    GSError GetLastFlushedBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence,
-        float matrix[16], uint32_t matrixSize, bool isUseNewMatrix, bool needRecordSequence = false);
+    GSError GetLastFlushedBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, float matrix[16],
+        uint32_t matrixSize, bool isUseNewMatrix, bool needRecordSequence = false);
 
-    GSError AcquireBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence,
-                          int64_t &timestamp, std::vector<Rect> &damages);
+    GSError AcquireBuffer(
+        sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, int64_t& timestamp, std::vector<Rect>& damages);
     GSError ReleaseBuffer(sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence);
 
     GSError AttachBuffer(sptr<SurfaceBuffer>& buffer, int32_t timeOut);
@@ -99,10 +99,10 @@ public:
     uint32_t GetQueueSize();
     GSError SetQueueSize(uint32_t queueSize);
 
-    GSError GetName(std::string &name);
+    GSError GetName(std::string& name);
 
     GSError RegisterConsumerListener(sptr<IBufferConsumerListener>& listener);
-    GSError RegisterConsumerListener(IBufferConsumerListenerClazz *listener);
+    GSError RegisterConsumerListener(IBufferConsumerListenerClazz* listener);
     GSError RegisterReleaseListener(OnReleaseFunc func);
     GSError RegisterProducerReleaseListener(sptr<IProducerListener> listener);
     GSError UnRegisterProducerReleaseListener();
@@ -121,13 +121,12 @@ public:
 
     uint64_t GetUniqueId() const;
 
-    void Dump(std::string &result);
+    void Dump(std::string& result);
 
     GSError SetTransform(GraphicTransformType transform);
     GraphicTransformType GetTransform() const;
 
-    GSError IsSupportedAlloc(const std::vector<BufferVerifyAllocInfo> &infos,
-                             std::vector<bool> &supporteds) const;
+    GSError IsSupportedAlloc(const std::vector<BufferVerifyAllocInfo>& infos, std::vector<bool>& supporteds) const;
 
     GSError SetBufferHold(bool hold);
     inline bool IsBufferHold()
@@ -135,18 +134,16 @@ public:
         return isBufferHold_;
     }
     GSError SetScalingMode(uint32_t sequence, ScalingMode scalingMode);
-    GSError GetScalingMode(uint32_t sequence, ScalingMode &scalingMode);
-    GSError SetMetaData(uint32_t sequence, const std::vector<GraphicHDRMetaData> &metaData);
-    GSError SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey key,
-                           const std::vector<uint8_t> &metaData);
-    GSError QueryMetaDataType(uint32_t sequence, HDRMetaDataType &type);
-    GSError GetMetaData(uint32_t sequence, std::vector<GraphicHDRMetaData> &metaData);
-    GSError GetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey &key,
-                           std::vector<uint8_t> &metaData);
-    GSError SetTunnelHandle(const sptr<SurfaceTunnelHandle> &handle);
+    GSError GetScalingMode(uint32_t sequence, ScalingMode& scalingMode);
+    GSError SetMetaData(uint32_t sequence, const std::vector<GraphicHDRMetaData>& metaData);
+    GSError SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey key, const std::vector<uint8_t>& metaData);
+    GSError QueryMetaDataType(uint32_t sequence, HDRMetaDataType& type);
+    GSError GetMetaData(uint32_t sequence, std::vector<GraphicHDRMetaData>& metaData);
+    GSError GetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey& key, std::vector<uint8_t>& metaData);
+    GSError SetTunnelHandle(const sptr<SurfaceTunnelHandle>& handle);
     sptr<SurfaceTunnelHandle> GetTunnelHandle();
-    GSError SetPresentTimestamp(uint32_t sequence, const GraphicPresentTimestamp &timestamp);
-    GSError GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type, int64_t &time);
+    GSError SetPresentTimestamp(uint32_t sequence, const GraphicPresentTimestamp& timestamp);
+    GSError GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type, int64_t& time);
 
     bool GetStatus() const;
     void SetStatus(bool status);
@@ -177,34 +174,34 @@ public:
     float GetHdrWhitePointBrightness() const;
     float GetSdrWhitePointBrightness() const;
 
-    GSError IsSurfaceBufferInCache(uint32_t seqNum, bool &isInCache);
+    GSError IsSurfaceBufferInCache(uint32_t seqNum, bool& isInCache);
 
-    GSError AcquireLastFlushedBuffer(sptr<SurfaceBuffer> &buffer, sptr<SyncFence> &fence,
-        float matrix[16], uint32_t matrixSize, bool isUseNewMatrix);
+    GSError AcquireLastFlushedBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, float matrix[16],
+        uint32_t matrixSize, bool isUseNewMatrix);
     GSError ReleaseLastFlushedBuffer(uint32_t sequence);
 
 private:
-    GSError AllocBuffer(sptr<SurfaceBuffer>& buffer, const BufferRequestConfig &config);
+    GSError AllocBuffer(sptr<SurfaceBuffer>& buffer, const BufferRequestConfig& config);
     void DeleteBufferInCache(uint32_t sequence);
 
     uint32_t GetUsedSize();
     void DeleteBuffersLocked(int32_t count);
 
-    GSError PopFromFreeList(sptr<SurfaceBuffer>& buffer, const BufferRequestConfig &config);
+    GSError PopFromFreeList(sptr<SurfaceBuffer>& buffer, const BufferRequestConfig& config);
     GSError PopFromDirtyList(sptr<SurfaceBuffer>& buffer);
 
-    GSError CheckRequestConfig(const BufferRequestConfig &config);
-    GSError CheckFlushConfig(const BufferFlushConfigWithDamages &config);
-    void DumpCache(std::string &result);
-    void DumpMetadata(std::string &result, BufferElement element);
+    GSError CheckRequestConfig(const BufferRequestConfig& config);
+    GSError CheckFlushConfig(const BufferFlushConfigWithDamages& config);
+    void DumpCache(std::string& result);
+    void DumpMetadata(std::string& result, BufferElement element);
     void ClearLocked();
     bool CheckProducerCacheList();
     GSError SetProducerCacheCleanFlagLocked(bool flag);
-    GSError AttachBufferUpdateStatus(std::unique_lock<std::mutex> &lock, uint32_t sequence, int32_t timeOut);
+    GSError AttachBufferUpdateStatus(std::unique_lock<std::mutex>& lock, uint32_t sequence, int32_t timeOut);
     void AttachBufferUpdateBufferInfo(sptr<SurfaceBuffer>& buffer);
-    void ListenerBufferReleasedCb(sptr<SurfaceBuffer> &buffer, const sptr<SyncFence> &fence);
+    void ListenerBufferReleasedCb(sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence);
     GSError CheckBufferQueueCache(uint32_t sequence);
-    GSError ReallocBuffer(const BufferRequestConfig &config, struct IBufferProducer::RequestBufferReturnValue &retval);
+    GSError ReallocBuffer(const BufferRequestConfig& config, struct IBufferProducer::RequestBufferReturnValue& retval);
     void SetSurfaceBufferHebcMetaLocked(sptr<SurfaceBuffer> buffer);
     GSError RequestBufferCheckStatus();
     GSError DelegatorQueueBuffer(uint32_t sequence, sptr<SyncFence> fence);
@@ -226,7 +223,7 @@ private:
     std::list<uint32_t> producerCacheList_;
     std::map<uint32_t, BufferElement> bufferQueueCache_;
     sptr<IBufferConsumerListener> listener_ = nullptr;
-    IBufferConsumerListenerClazz *listenerClazz_ = nullptr;
+    IBufferConsumerListenerClazz* listenerClazz_ = nullptr;
     mutable std::mutex mutex_;
     std::mutex listenerMutex_;
     std::mutex producerListenerMutex_;

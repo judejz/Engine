@@ -54,33 +54,20 @@ enum : int {
 };
 
 struct PragmaSync {
-    PragmaSync(const std::vector<std::string> &devices, int mode, const QuerySyncObject &query,
-        const std::function<void(const std::map<std::string, int> &devicesMap)> &onComplete,
-        bool wait = false)
-        : devices_(devices),
-          mode_(mode),
-          onComplete_(onComplete),
-          wait_(wait),
-          isQuerySync_(true),
-          query_(query)
-    {
-    }
+    PragmaSync(const std::vector<std::string>& devices, int mode, const QuerySyncObject& query,
+        const std::function<void(const std::map<std::string, int>& devicesMap)>& onComplete, bool wait = false)
+        : devices_(devices), mode_(mode), onComplete_(onComplete), wait_(wait), isQuerySync_(true), query_(query)
+    {}
 
-    PragmaSync(const std::vector<std::string> &devices, int mode,
-        const std::function<void(const std::map<std::string, int> &devicesMap)> &onComplete,
-        bool wait = false)
-        : devices_(devices),
-          mode_(mode),
-          onComplete_(onComplete),
-          wait_(wait),
-          isQuerySync_(false),
+    PragmaSync(const std::vector<std::string>& devices, int mode,
+        const std::function<void(const std::map<std::string, int>& devicesMap)>& onComplete, bool wait = false)
+        : devices_(devices), mode_(mode), onComplete_(onComplete), wait_(wait), isQuerySync_(false),
           query_(Query::Select())
-    {
-    }
+    {}
 
     std::vector<std::string> devices_;
     int mode_;
-    std::function<void(const std::map<std::string, int> &devicesMap)> onComplete_;
+    std::function<void(const std::map<std::string, int>& devicesMap)> onComplete_;
     bool wait_;
     bool isQuerySync_;
     QuerySyncObject query_;
@@ -93,9 +80,9 @@ struct PragmaRemotePushNotify {
 };
 
 struct PragmaSetEqualIdentifier {
-    PragmaSetEqualIdentifier(const std::string &identifier, const std::vector<std::string> &targets)
-        : identifier_(identifier),
-          targets_(targets) {}
+    PragmaSetEqualIdentifier(const std::string& identifier, const std::vector<std::string>& targets)
+        : identifier_(identifier), targets_(targets)
+    {}
 
     std::string identifier_;
     std::vector<std::string> targets_;

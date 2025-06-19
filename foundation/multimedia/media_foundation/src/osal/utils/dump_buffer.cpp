@@ -25,11 +25,11 @@
 namespace {
 constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "DumpBuffer" };
 constexpr size_t DUMP_DATA_UNIT = 1; // data unit is 1 byte
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
-//std::map<std::string, FILE*> allDumpFileFds;
+// std::map<std::string, FILE*> allDumpFileFds;
 void DumpAVBufferToFile(const std::string& para, const std::string& fileName, const std::shared_ptr<AVBuffer>& buffer)
 {
     MEDIA_LOG_D("dump avbuffer to %{public}s", fileName.c_str());
@@ -57,5 +57,5 @@ void DumpAVBufferToFile(const std::string& para, const std::string& fileName, co
     }
     std::fclose(dumpFile);
 }
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS

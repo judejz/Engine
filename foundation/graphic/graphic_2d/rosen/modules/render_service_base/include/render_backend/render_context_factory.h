@@ -26,6 +26,6 @@ class RenderContextBaseFactory {
 public:
     static std::shared_ptr<RenderContextBase> CreateRenderContext(RenderType renderType = RenderType::GLES);
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

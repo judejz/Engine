@@ -244,10 +244,8 @@ const ArkUIGaugeModifier* GetGaugeModifier()
 {
     static const ArkUIGaugeModifier modifier = { SetGaugeValue, ResetGaugeValue, SetGaugeStartAngle,
         ResetGaugeStartAngle, SetGaugeEndAngle, ResetGaugeEndAngle, SetGaugeStrokeWidth, ResetGaugeStrokeWidth,
-        SetShadowOptions, ResetShadowOptions, SetIsShowIndicator,
-        SetIndicatorIconPath, ResetIndicatorIconPath, SetIndicatorSpace, ResetIndicatorSpace,
-        SetColors, ResetColors, SetGradientColors, ResetGradientColors
-    };
+        SetShadowOptions, ResetShadowOptions, SetIsShowIndicator, SetIndicatorIconPath, ResetIndicatorIconPath,
+        SetIndicatorSpace, ResetIndicatorSpace, SetColors, ResetColors, SetGradientColors, ResetGradientColors };
 
     return &modifier;
 }
@@ -256,12 +254,10 @@ const CJUIGaugeModifier* GetCJUIGaugeModifier()
 {
     static const CJUIGaugeModifier modifier = { SetGaugeValue, ResetGaugeValue, SetGaugeStartAngle,
         ResetGaugeStartAngle, SetGaugeEndAngle, ResetGaugeEndAngle, SetGaugeStrokeWidth, ResetGaugeStrokeWidth,
-        SetShadowOptions, ResetShadowOptions, SetIsShowIndicator,
-        SetIndicatorIconPath, ResetIndicatorIconPath, SetIndicatorSpace, ResetIndicatorSpace,
-        SetColors, ResetColors, SetGradientColors, ResetGradientColors
-    };
+        SetShadowOptions, ResetShadowOptions, SetIsShowIndicator, SetIndicatorIconPath, ResetIndicatorIconPath,
+        SetIndicatorSpace, ResetIndicatorSpace, SetColors, ResetColors, SetGradientColors, ResetGradientColors };
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

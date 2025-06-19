@@ -112,7 +112,7 @@ RSPropertyDrawable::DrawablePtr RSAlphaDrawable::Generate(const RSRenderContent&
         return nullptr;
     }
     return content.GetRenderProperties().GetAlphaOffscreen() ? std::make_unique<RSAlphaOffscreenDrawable>(alpha)
-                                                   : std::make_unique<RSAlphaDrawable>(alpha);
+                                                             : std::make_unique<RSAlphaDrawable>(alpha);
 }
 
 RSAlphaOffscreenDrawable::RSAlphaOffscreenDrawable(float alpha) : RSAlphaDrawable(alpha) {}

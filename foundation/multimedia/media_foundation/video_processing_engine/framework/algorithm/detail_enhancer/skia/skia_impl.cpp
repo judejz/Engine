@@ -94,10 +94,10 @@ AlgoErrorCode RGBScale(const sptr<SurfaceBuffer>& input, sptr<SurfaceBuffer>& ou
         VPE_LOGE("Invalid input or output size!");
         return ALGO_ERROR_INVALID_VALUE;
     }
-    SkImageInfo inputInfo = SkImageInfo::Make(input->GetWidth(), input->GetHeight(), GetRGBImageFormat(input),
-        kPremul_SkAlphaType);
-    SkImageInfo outputInfo = SkImageInfo::Make(output->GetWidth(), output->GetHeight(), GetRGBImageFormat(output),
-        kPremul_SkAlphaType);
+    SkImageInfo inputInfo =
+        SkImageInfo::Make(input->GetWidth(), input->GetHeight(), GetRGBImageFormat(input), kPremul_SkAlphaType);
+    SkImageInfo outputInfo =
+        SkImageInfo::Make(output->GetWidth(), output->GetHeight(), GetRGBImageFormat(output), kPremul_SkAlphaType);
     SkPixmap inputPixmap(inputInfo, input->GetVirAddr(), input->GetStride());
     SkPixmap outputPixmap(outputInfo, output->GetVirAddr(), output->GetStride());
 
@@ -116,35 +116,35 @@ int ConfigYUVFormat(const sptr<SurfaceBuffer>& buffer, SkYUVAInfo::PlaneConfig& 
         case OHOS::GRAPHIC_PIXEL_FMT_YCBCR_420_SP: // NV12
             planeConfig = SkYUVAInfo::PlaneConfig::kY_UV;
             rowbyte[CHANNEL_UV1] = planesInfo->planes[CHANNEL_UV1].columnStride;
-            pixmapAddr[CHANNEL_UV1] = pixmapAddr[CHANNEL_Y] +
-                static_cast<unsigned int>(planesInfo->planes[CHANNEL_UV1].offset);
+            pixmapAddr[CHANNEL_UV1] =
+                pixmapAddr[CHANNEL_Y] + static_cast<unsigned int>(planesInfo->planes[CHANNEL_UV1].offset);
             numPlanes = CHANNEL_NUM_NV12_NV21;
             break;
         case OHOS::GRAPHIC_PIXEL_FMT_YCRCB_420_SP: // NV21
             planeConfig = SkYUVAInfo::PlaneConfig::kY_VU;
             rowbyte[CHANNEL_UV1] = planesInfo->planes[CHANNEL_UV2].columnStride;
-            pixmapAddr[CHANNEL_UV1] = pixmapAddr[CHANNEL_Y] +
-                static_cast<unsigned int>(planesInfo->planes[CHANNEL_UV2].offset);
+            pixmapAddr[CHANNEL_UV1] =
+                pixmapAddr[CHANNEL_Y] + static_cast<unsigned int>(planesInfo->planes[CHANNEL_UV2].offset);
             numPlanes = CHANNEL_NUM_NV12_NV21;
             break;
-        case OHOS::GRAPHIC_PIXEL_FMT_YCBCR_420_P:  // YU12
+        case OHOS::GRAPHIC_PIXEL_FMT_YCBCR_420_P: // YU12
             planeConfig = SkYUVAInfo::PlaneConfig::kY_U_V;
             rowbyte[CHANNEL_UV1] = planesInfo->planes[CHANNEL_UV1].columnStride;
             rowbyte[CHANNEL_UV2] = planesInfo->planes[CHANNEL_UV2].columnStride;
-            pixmapAddr[CHANNEL_UV1] = pixmapAddr[CHANNEL_Y] +
-                static_cast<unsigned int>(planesInfo->planes[CHANNEL_UV1].offset);
-            pixmapAddr[CHANNEL_UV2] = pixmapAddr[CHANNEL_Y] +
-                static_cast<unsigned int>(planesInfo->planes[CHANNEL_UV2].offset);
+            pixmapAddr[CHANNEL_UV1] =
+                pixmapAddr[CHANNEL_Y] + static_cast<unsigned int>(planesInfo->planes[CHANNEL_UV1].offset);
+            pixmapAddr[CHANNEL_UV2] =
+                pixmapAddr[CHANNEL_Y] + static_cast<unsigned int>(planesInfo->planes[CHANNEL_UV2].offset);
             numPlanes = CHANNEL_NUM_YU12_YV12;
             break;
-        case OHOS::GRAPHIC_PIXEL_FMT_YCRCB_420_P:  // YV12
+        case OHOS::GRAPHIC_PIXEL_FMT_YCRCB_420_P: // YV12
             planeConfig = SkYUVAInfo::PlaneConfig::kY_V_U;
             rowbyte[CHANNEL_UV1] = planesInfo->planes[CHANNEL_UV2].columnStride;
             rowbyte[CHANNEL_UV2] = planesInfo->planes[CHANNEL_UV1].columnStride;
-            pixmapAddr[CHANNEL_UV1] = pixmapAddr[CHANNEL_Y] +
-                static_cast<unsigned int>(planesInfo->planes[CHANNEL_UV2].offset);
-            pixmapAddr[CHANNEL_UV2] = pixmapAddr[CHANNEL_Y] +
-                static_cast<unsigned int>(planesInfo->planes[CHANNEL_UV1].offset);
+            pixmapAddr[CHANNEL_UV1] =
+                pixmapAddr[CHANNEL_Y] + static_cast<unsigned int>(planesInfo->planes[CHANNEL_UV2].offset);
+            pixmapAddr[CHANNEL_UV2] =
+                pixmapAddr[CHANNEL_Y] + static_cast<unsigned int>(planesInfo->planes[CHANNEL_UV1].offset);
             numPlanes = CHANNEL_NUM_YU12_YV12;
             break;
         default:
@@ -224,7 +224,7 @@ AlgoErrorCode YUVScale(const sptr<SurfaceBuffer>& input, sptr<SurfaceBuffer>& ou
     SkSamplingOptions scaleOption(SkFilterMode::kNearest);
     return YUVPixmapScale(inputPixmap, outputPixmap, scaleOption, numPlanesInput);
 }
-}
+} // namespace
 
 AlgoErrorCode Skia::Process(const sptr<SurfaceBuffer>& input, sptr<SurfaceBuffer>& output)
 {

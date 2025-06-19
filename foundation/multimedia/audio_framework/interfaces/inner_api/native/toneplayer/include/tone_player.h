@@ -26,7 +26,7 @@ namespace AudioStandard {
 /**
  * @brief Defines information about ToneType Enum
  */
-    // This enum must be kept consistant with constants in TonePlayer
+// This enum must be kept consistant with constants in TonePlayer
 enum ToneType {
     // DTMF tones ITU-T Recommendation Q.23
     TONE_TYPE_DIAL_0 = 0,
@@ -65,10 +65,9 @@ enum ToneType {
 
     NUM_TONES,
     NUM_SUP_TONES = LAST_SUPERVISORY_TONE - FIRST_SUPERVISORY_TONE + 1
-    };
+};
 class TonePlayer {
 public:
-
     /**
      * @brief create tonePlayer instance.
      *
@@ -77,8 +76,8 @@ public:
      * {@link AudioRendererInfo}.
      * @return Returns unique pointer to the TonePlayer object
      * @since 9
-    */
-    static std::shared_ptr<TonePlayer> Create(const std::string cachePath, const AudioRendererInfo &rendererInfo);
+     */
+    static std::shared_ptr<TonePlayer> Create(const std::string cachePath, const AudioRendererInfo& rendererInfo);
 
     /**
      * @brief create tonePlayer instance.
@@ -87,8 +86,8 @@ public:
      * {@link AudioRendererInfo}.
      * @return Returns unique pointer to the TonePlayer object
      * @since 9
-    */
-    static std::shared_ptr<TonePlayer> Create(const AudioRendererInfo &rendererInfo);
+     */
+    static std::shared_ptr<TonePlayer> Create(const AudioRendererInfo& rendererInfo);
 
     /**
      * @brief Load audio tonePlayer.
@@ -123,6 +122,6 @@ public:
     virtual bool Release() = 0;
     virtual ~TonePlayer() = default;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
-#endif  // AUDIO_TONEPLAYER_H
+} // namespace AudioStandard
+} // namespace OHOS
+#endif // AUDIO_TONEPLAYER_H

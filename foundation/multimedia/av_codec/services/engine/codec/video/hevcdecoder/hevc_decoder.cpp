@@ -32,12 +32,12 @@ namespace OHOS {
 namespace MediaAVCodec {
 namespace Codec {
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "HevcDecoderLoader"};
-const char *HEVC_DEC_LIB_PATH = "libhevcdec_ohos.z.so";
-const char *HEVC_DEC_CREATE_FUNC_NAME = "HEVC_CreateDecoder";
-const char *HEVC_DEC_DECODE_FRAME_FUNC_NAME = "HEVC_DecodeFrame";
-const char *HEVC_DEC_FLUSH_FRAME_FUNC_NAME = "HEVC_FlushFrame";
-const char *HEVC_DEC_DELETE_FUNC_NAME = "HEVC_DeleteDecoder";
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "HevcDecoderLoader" };
+const char* HEVC_DEC_LIB_PATH = "libhevcdec_ohos.z.so";
+const char* HEVC_DEC_CREATE_FUNC_NAME = "HEVC_CreateDecoder";
+const char* HEVC_DEC_DECODE_FRAME_FUNC_NAME = "HEVC_DecodeFrame";
+const char* HEVC_DEC_FLUSH_FRAME_FUNC_NAME = "HEVC_FlushFrame";
+const char* HEVC_DEC_DELETE_FUNC_NAME = "HEVC_DeleteDecoder";
 
 constexpr uint32_t INDEX_INPUT = 0;
 constexpr uint32_t INDEX_OUTPUT = 1;
@@ -68,12 +68,12 @@ constexpr struct {
     const std::string_view codecName;
     const std::string_view mimeType;
 } SUPPORT_HEVC_DECODER[] = {
-    {AVCodecCodecName::VIDEO_DECODER_HEVC_NAME, CodecMimeType::VIDEO_HEVC},
+    { AVCodecCodecName::VIDEO_DECODER_HEVC_NAME, CodecMimeType::VIDEO_HEVC },
 };
 constexpr uint32_t SUPPORT_HEVC_DECODER_NUM = sizeof(SUPPORT_HEVC_DECODER) / sizeof(SUPPORT_HEVC_DECODER[0]);
 } // namespace
 using namespace OHOS::Media;
-HevcDecoder::HevcDecoder(const std::string &name) : codecName_(name), state_(State::UNINITIALIZED)
+HevcDecoder::HevcDecoder(const std::string& name) : codecName_(name), state_(State::UNINITIALIZED)
 {
     AVCODEC_SYNC_TRACE;
     std::unique_lock<std::mutex> lock(decoderCountMutex_);
@@ -109,16 +109,15 @@ HevcDecoder::HevcDecoder(const std::string &name) : codecName_(name), state_(Sta
 void HevcDecoder::HevcFuncMatch()
 {
     if (handle_ != nullptr) {
-        hevcDecoderCreateFunc_ = reinterpret_cast<CreateHevcDecoderFuncType>(dlsym(handle_,
-            HEVC_DEC_CREATE_FUNC_NAME));
-        hevcDecoderDecodecFrameFunc_ = reinterpret_cast<DecodeFuncType>(dlsym(handle_,
-            HEVC_DEC_DECODE_FRAME_FUNC_NAME));
+        hevcDecoderCreateFunc_ = reinterpret_cast<CreateHevcDecoderFuncType>(dlsym(handle_, HEVC_DEC_CREATE_FUNC_NAME));
+        hevcDecoderDecodecFrameFunc_ =
+            reinterpret_cast<DecodeFuncType>(dlsym(handle_, HEVC_DEC_DECODE_FRAME_FUNC_NAME));
         hevcDecoderFlushFrameFunc_ = reinterpret_cast<FlushFuncType>(dlsym(handle_, HEVC_DEC_FLUSH_FRAME_FUNC_NAME));
         hevcDecoderDeleteFunc_ = reinterpret_cast<DeleteFuncType>(dlsym(handle_, HEVC_DEC_DELETE_FUNC_NAME));
         if (hevcDecoderCreateFunc_ == nullptr || hevcDecoderDecodecFrameFunc_ == nullptr ||
             hevcDecoderDeleteFunc_ == nullptr || hevcDecoderFlushFrameFunc_ == nullptr) {
-                AVCODEC_LOGE("HevcDecoder hevcFuncMatch_ failed!");
-                ReleaseHandle();
+            AVCODEC_LOGE("HevcDecoder hevcFuncMatch_ failed!");
+            ReleaseHandle();
         }
     }
 }
@@ -194,7 +193,7 @@ void HevcDecoder::OpenDumpFile()
     std::string dumpModeStr = OHOS::system::GetParameter("hevcdecoder.dump", "0");
     AVCODEC_LOGI("dumpModeStr %{public}s", dumpModeStr.c_str());
 
-    char fileName[PATH_MAX_LEN] = {0};
+    char fileName[PATH_MAX_LEN] = { 0 };
     if (dumpModeStr == "10" || dumpModeStr == "11") {
         int ret = sprintf_s(fileName, sizeof(fileName), "%s/input_%p.h265", DUMP_PATH, this);
         if (ret > 0) {
@@ -229,8 +228,8 @@ void HevcDecoder::OpenDumpFile()
 }
 #endif
 
-void HevcDecoder::ConfigureDefaultVal(const Format &format, const std::string_view &formatKey, int32_t minVal,
-                                      int32_t maxVal)
+void HevcDecoder::ConfigureDefaultVal(
+    const Format& format, const std::string_view& formatKey, int32_t minVal, int32_t maxVal)
 {
     int32_t val32 = 0;
     if (format.GetIntValue(formatKey, val32) && val32 >= minVal && val32 <= maxVal) {
@@ -238,11 +237,11 @@ void HevcDecoder::ConfigureDefaultVal(const Format &format, const std::string_vi
     } else {
         AVCODEC_LOGW("Set parameter failed: %{public}s, which minimum threshold=%{public}d, "
                      "maximum threshold=%{public}d",
-                     formatKey.data(), minVal, maxVal);
+            formatKey.data(), minVal, maxVal);
     }
 }
 
-void HevcDecoder::ConfigureSurface(const Format &format, const std::string_view &formatKey, FormatDataType formatType)
+void HevcDecoder::ConfigureSurface(const Format& format, const std::string_view& formatKey, FormatDataType formatType)
 {
     CHECK_AND_RETURN_LOG(formatType == FORMAT_TYPE_INT32, "Set parameter failed: type should be int32");
 
@@ -259,13 +258,13 @@ void HevcDecoder::ConfigureSurface(const Format &format, const std::string_view 
         VideoRotation sr = static_cast<VideoRotation>(val);
         CHECK_AND_RETURN_LOG(sr == VideoRotation::VIDEO_ROTATION_0 || sr == VideoRotation::VIDEO_ROTATION_90 ||
                                  sr == VideoRotation::VIDEO_ROTATION_180 || sr == VideoRotation::VIDEO_ROTATION_270,
-                             "Set parameter failed: rotation angle value %{public}d invalid", val);
+            "Set parameter failed: rotation angle value %{public}d invalid", val);
         format_.PutIntValue(MediaDescriptionKey::MD_KEY_ROTATION_ANGLE, val);
     } else if (formatKey == MediaDescriptionKey::MD_KEY_SCALE_TYPE) {
         ScalingMode scaleMode = static_cast<ScalingMode>(val);
-        CHECK_AND_RETURN_LOG(scaleMode == ScalingMode::SCALING_MODE_SCALE_TO_WINDOW ||
-                                 scaleMode == ScalingMode::SCALING_MODE_SCALE_CROP,
-                             "Set parameter failed: scale type value %{public}d invalid", val);
+        CHECK_AND_RETURN_LOG(
+            scaleMode == ScalingMode::SCALING_MODE_SCALE_TO_WINDOW || scaleMode == ScalingMode::SCALING_MODE_SCALE_CROP,
+            "Set parameter failed: scale type value %{public}d invalid", val);
         format_.PutIntValue(formatKey, val);
     } else {
         AVCODEC_LOGW("Set parameter failed: %{public}s, please check your parameter key", formatKey.data());
@@ -274,20 +273,20 @@ void HevcDecoder::ConfigureSurface(const Format &format, const std::string_view 
     AVCODEC_LOGI("Set parameter  %{public}s success, val %{public}d", formatKey.data(), val);
 }
 
-int32_t HevcDecoder::Configure(const Format &format)
+int32_t HevcDecoder::Configure(const Format& format)
 {
     AVCODEC_SYNC_TRACE;
     if (state_ == State::UNINITIALIZED) {
         int32_t ret = Initialize();
         CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, ret, "Init codec failed");
     }
-    CHECK_AND_RETURN_RET_LOG((state_ == State::INITIALIZED), AVCS_ERR_INVALID_STATE,
-                             "Configure codec failed:  not in Initialized state");
+    CHECK_AND_RETURN_RET_LOG(
+        (state_ == State::INITIALIZED), AVCS_ERR_INVALID_STATE, "Configure codec failed:  not in Initialized state");
     format_.PutIntValue(MediaDescriptionKey::MD_KEY_WIDTH, DEFAULT_VIDEO_WIDTH);
     format_.PutIntValue(MediaDescriptionKey::MD_KEY_HEIGHT, DEFAULT_VIDEO_HEIGHT);
     format_.PutIntValue(MediaDescriptionKey::MD_KEY_MAX_OUTPUT_BUFFER_COUNT, DEFAULT_OUT_BUFFER_CNT);
     format_.PutIntValue(MediaDescriptionKey::MD_KEY_MAX_INPUT_BUFFER_COUNT, DEFAULT_IN_BUFFER_CNT);
-    for (auto &it : format.GetFormatMap()) {
+    for (auto& it : format.GetFormatMap()) {
         if (it.first == MediaDescriptionKey::MD_KEY_MAX_OUTPUT_BUFFER_COUNT) {
             isOutBufSetted_ = true;
             ConfigureDefaultVal(format, it.first, DEFAULT_MIN_BUFFER_CNT, DEFAULT_MAX_BUFFER_CNT);
@@ -312,7 +311,7 @@ int32_t HevcDecoder::Configure(const Format &format)
     initParams_.logFxn = HevcDecLog;
 
     state_ = State::CONFIGURED;
-    
+
     return AVCS_ERR_OK;
 }
 
@@ -326,7 +325,7 @@ int32_t HevcDecoder::Start()
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(callback_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Start codec failed: callback is null");
     CHECK_AND_RETURN_RET_LOG((state_ == State::CONFIGURED || state_ == State::FLUSHED), AVCS_ERR_INVALID_STATE,
-                             "Start codec failed: not in Configured or Flushed state");
+        "Start codec failed: not in Configured or Flushed state");
 
     std::unique_lock<std::mutex> runLock(decRunMutex_);
     int32_t createRet = 0;
@@ -334,8 +333,8 @@ int32_t HevcDecoder::Start()
         createRet = hevcDecoderCreateFunc_(&hevcSDecoder_, &initParams_);
     }
     runLock.unlock();
-    CHECK_AND_RETURN_RET_LOG(createRet == 0 && hevcSDecoder_ != nullptr, AVCS_ERR_INVALID_OPERATION,
-                             "hevc deocder create failed");
+    CHECK_AND_RETURN_RET_LOG(
+        createRet == 0 && hevcSDecoder_ != nullptr, AVCS_ERR_INVALID_OPERATION, "hevc deocder create failed");
 
     if (!isBufferAllocated_) {
         for (int32_t i = 0; i < AV_NUM_DATA_POINTERS; i++) {
@@ -367,7 +366,7 @@ void HevcDecoder::InitBuffers()
             buffers_[INDEX_INPUT][i]->owner_ = HBuffer::Owner::OWNED_BY_USER;
             callback_->OnInputBufferAvailable(i, buffers_[INDEX_INPUT][i]->avBuffer);
             AVCODEC_LOGI("OnInputBufferAvailable frame index = %{public}d, owner = %{public}d", i,
-                         buffers_[INDEX_INPUT][i]->owner_.load());
+                buffers_[INDEX_INPUT][i]->owner_.load());
         }
     }
     if (buffers_[INDEX_OUTPUT].size() <= 0) {
@@ -485,7 +484,7 @@ int32_t HevcDecoder::Flush()
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG((state_ == State::RUNNING || state_ == State::EOS), AVCS_ERR_INVALID_STATE,
-                             "Flush codec failed: not in running or Eos state");
+        "Flush codec failed: not in running or Eos state");
     state_ = State::FLUSHING;
     inputAvailQue_->SetActive(false, false);
     codecAvailQue_->SetActive(false, false);
@@ -551,8 +550,8 @@ int32_t HevcDecoder::Release()
     return AVCS_ERR_OK;
 }
 
-void HevcDecoder::SetSurfaceParameter(const Format &format, const std::string_view &formatKey,
-                                      FormatDataType formatType)
+void HevcDecoder::SetSurfaceParameter(
+    const Format& format, const std::string_view& formatKey, FormatDataType formatType)
 {
     CHECK_AND_RETURN_LOG(formatType == FORMAT_TYPE_INT32, "Set parameter failed: type should be int32");
     int32_t val = 0;
@@ -579,15 +578,15 @@ void HevcDecoder::SetSurfaceParameter(const Format &format, const std::string_vi
         VideoRotation sr = static_cast<VideoRotation>(val);
         CHECK_AND_RETURN_LOG(sr == VideoRotation::VIDEO_ROTATION_0 || sr == VideoRotation::VIDEO_ROTATION_90 ||
                                  sr == VideoRotation::VIDEO_ROTATION_180 || sr == VideoRotation::VIDEO_ROTATION_270,
-                             "Set parameter failed: rotation angle value %{public}d invalid", val);
+            "Set parameter failed: rotation angle value %{public}d invalid", val);
         format_.PutIntValue(MediaDescriptionKey::MD_KEY_ROTATION_ANGLE, val);
         std::lock_guard<std::mutex> sLock(surfaceMutex_);
         sInfo_.surface->SetTransform(TranslateSurfaceRotation(sr));
     } else if (formatKey == MediaDescriptionKey::MD_KEY_SCALE_TYPE) {
         ScalingMode scaleMode = static_cast<ScalingMode>(val);
-        CHECK_AND_RETURN_LOG(scaleMode == ScalingMode::SCALING_MODE_SCALE_TO_WINDOW ||
-                                 scaleMode == ScalingMode::SCALING_MODE_SCALE_CROP,
-                             "Set parameter failed: scale type value %{public}d invalid", val);
+        CHECK_AND_RETURN_LOG(
+            scaleMode == ScalingMode::SCALING_MODE_SCALE_TO_WINDOW || scaleMode == ScalingMode::SCALING_MODE_SCALE_CROP,
+            "Set parameter failed: scale type value %{public}d invalid", val);
         format_.PutIntValue(MediaDescriptionKey::MD_KEY_SCALE_TYPE, val);
         std::lock_guard<std::mutex> sLock(surfaceMutex_);
         sInfo_.scalingMode = scaleMode;
@@ -598,10 +597,10 @@ void HevcDecoder::SetSurfaceParameter(const Format &format, const std::string_vi
     AVCODEC_LOGI("Set parameter %{public}s success, val %{publid}d", formatKey.data(), val);
 }
 
-int32_t HevcDecoder::SetParameter(const Format &format)
+int32_t HevcDecoder::SetParameter(const Format& format)
 {
     AVCODEC_SYNC_TRACE;
-    for (auto &it : format.GetFormatMap()) {
+    for (auto& it : format.GetFormatMap()) {
         if (sInfo_.surface != nullptr && it.second.type == FORMAT_TYPE_INT32) {
             if (it.first == MediaDescriptionKey::MD_KEY_PIXEL_FORMAT ||
                 it.first == MediaDescriptionKey::MD_KEY_ROTATION_ANGLE ||
@@ -616,11 +615,10 @@ int32_t HevcDecoder::SetParameter(const Format &format)
     return AVCS_ERR_OK;
 }
 
-int32_t HevcDecoder::GetOutputFormat(Format &format)
+int32_t HevcDecoder::GetOutputFormat(Format& format)
 {
     AVCODEC_SYNC_TRACE;
-    if ((!format_.ContainKey(MediaDescriptionKey::MD_KEY_MAX_INPUT_SIZE)) &&
-        hevcDecoderOutpusArgs_.uiDecStride != 0) {
+    if ((!format_.ContainKey(MediaDescriptionKey::MD_KEY_MAX_INPUT_SIZE)) && hevcDecoderOutpusArgs_.uiDecStride != 0) {
         int32_t stride = static_cast<int32_t>(hevcDecoderOutpusArgs_.uiDecStride);
         int32_t maxInputSize = static_cast<int32_t>(static_cast<UINT32>(stride * height_ * VIDEO_PIX_DEPTH_YUV) >> 1);
         format_.PutIntValue(MediaDescriptionKey::MD_KEY_MAX_INPUT_SIZE, maxInputSize);
@@ -637,8 +635,8 @@ int32_t HevcDecoder::GetOutputFormat(Format &format)
 
     if (!format_.ContainKey(OHOS::Media::Tag::VIDEO_CROP_RIGHT) ||
         !format_.ContainKey(OHOS::Media::Tag::VIDEO_CROP_BOTTOM)) {
-        format_.PutIntValue(OHOS::Media::Tag::VIDEO_CROP_RIGHT, width_-1);
-        format_.PutIntValue(OHOS::Media::Tag::VIDEO_CROP_BOTTOM, height_-1);
+        format_.PutIntValue(OHOS::Media::Tag::VIDEO_CROP_RIGHT, width_ - 1);
+        format_.PutIntValue(OHOS::Media::Tag::VIDEO_CROP_BOTTOM, height_ - 1);
         format_.PutIntValue(OHOS::Media::Tag::VIDEO_CROP_LEFT, 0);
         format_.PutIntValue(OHOS::Media::Tag::VIDEO_CROP_TOP, 0);
     }
@@ -655,8 +653,8 @@ void HevcDecoder::CalculateBufferSize()
     } else {
         inputBufferSize_ = VIDEO_MAX_BUFFER_SIZE;
     }
-    AVCODEC_LOGI("width = %{public}d, height = %{public}d, Input buffer size = %{public}d",
-                 width_, height_, inputBufferSize_);
+    AVCODEC_LOGI(
+        "width = %{public}d, height = %{public}d, Input buffer size = %{public}d", width_, height_, inputBufferSize_);
 }
 
 int32_t HevcDecoder::AllocateInputBuffer(int32_t bufferCnt, int32_t inBufferSize)
@@ -670,7 +668,7 @@ int32_t HevcDecoder::AllocateInputBuffer(int32_t bufferCnt, int32_t inBufferSize
         buf->avBuffer = AVBuffer::CreateAVBuffer(allocator, inBufferSize);
         CHECK_AND_CONTINUE_LOG(buf->avBuffer != nullptr, "Allocate input buffer failed, index=%{public}d", i);
         AVCODEC_LOGI("Allocate input buffer success: index=%{public}d, size=%{public}d", i,
-                     buf->avBuffer->memory_->GetCapacity());
+            buf->avBuffer->memory_->GetCapacity());
 
         buffers_[INDEX_INPUT].emplace_back(buf);
         valBufferCnt++;
@@ -692,13 +690,13 @@ int32_t HevcDecoder::SetSurfaceCfg(int32_t bufferCnt)
     format_.GetIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, val32);
     GraphicPixelFormat surfacePixelFmt = TranslateSurfaceFormat(static_cast<VideoPixelFormat>(val32));
     CHECK_AND_RETURN_RET_LOG(surfacePixelFmt != GraphicPixelFormat::GRAPHIC_PIXEL_FMT_BUTT, AVCS_ERR_UNSUPPORT,
-                             "Failed to allocate output buffer: unsupported surface format");
+        "Failed to allocate output buffer: unsupported surface format");
     sInfo_.requestConfig.width = width_;
     sInfo_.requestConfig.height = height_;
     sInfo_.requestConfig.format = surfacePixelFmt;
     if (sInfo_.surface != nullptr) {
         CHECK_AND_RETURN_RET_LOG(sInfo_.surface->SetQueueSize(bufferCnt) == OHOS::SurfaceError::SURFACE_ERROR_OK,
-                                 AVCS_ERR_NO_MEMORY, "Surface set QueueSize=%{public}d failed", bufferCnt);
+            AVCS_ERR_NO_MEMORY, "Surface set QueueSize=%{public}d failed", bufferCnt);
 
         format_.GetIntValue(MediaDescriptionKey::MD_KEY_SCALE_TYPE, val32);
         sInfo_.scalingMode = static_cast<ScalingMode>(val32);
@@ -716,24 +714,22 @@ int32_t HevcDecoder::AllocateOutputBuffer(int32_t bufferCnt)
     for (int i = 0; i < bufferCnt; i++) {
         std::shared_ptr<HBuffer> buf = std::make_shared<HBuffer>();
         if (sInfo_.surface == nullptr) {
-            std::shared_ptr<AVAllocator> allocator =
-                AVAllocatorFactory::CreateSurfaceAllocator(sInfo_.requestConfig);
+            std::shared_ptr<AVAllocator> allocator = AVAllocatorFactory::CreateSurfaceAllocator(sInfo_.requestConfig);
             CHECK_AND_CONTINUE_LOG(allocator != nullptr, "output buffer %{public}d allocator is nullptr", i);
             buf->avBuffer = AVBuffer::CreateAVBuffer(allocator, 0);
             if (buf->avBuffer != nullptr) {
                 AVCODEC_LOGI("Allocate output share buffer success: index=%{public}d, size=%{public}d", i,
-                             buf->avBuffer->memory_->GetCapacity());
+                    buf->avBuffer->memory_->GetCapacity());
             }
         } else {
             buf->sMemory = std::make_shared<FSurfaceMemory>(&sInfo_);
-            CHECK_AND_CONTINUE_LOG(buf->sMemory->GetSurfaceBuffer() != nullptr,
-                                   "output surface memory %{public}d create fail", i);
+            CHECK_AND_CONTINUE_LOG(
+                buf->sMemory->GetSurfaceBuffer() != nullptr, "output surface memory %{public}d create fail", i);
             outAVBuffer4Surface_.emplace_back(AVBuffer::CreateAVBuffer());
             buf->avBuffer = AVBuffer::CreateAVBuffer(buf->sMemory->GetBase(), buf->sMemory->GetSize());
             AVCODEC_LOGI("Allocate output surface buffer success: index=%{public}d, addr=%{public}p, size=%{public}d, "
                          "stride=%{public}d",
-                         i, buf->sMemory->GetBase(), buf->sMemory->GetSize(),
-                         buf->sMemory->GetSurfaceBufferStride());
+                i, buf->sMemory->GetBase(), buf->sMemory->GetSize(), buf->sMemory->GetSurfaceBufferStride());
         }
         CHECK_AND_CONTINUE_LOG(buf->avBuffer != nullptr, "Allocate output buffer failed, index=%{public}d", i);
 
@@ -756,7 +752,7 @@ int32_t HevcDecoder::AllocateBuffers()
     AVCODEC_SYNC_TRACE;
     CalculateBufferSize();
     CHECK_AND_RETURN_RET_LOG(inputBufferSize_ > 0, AVCS_ERR_INVALID_VAL,
-                             "Allocate buffer with input size=%{public}d failed", inputBufferSize_);
+        "Allocate buffer with input size=%{public}d failed", inputBufferSize_);
     if (sInfo_.surface != nullptr && isOutBufSetted_ == false) {
         format_.PutIntValue(MediaDescriptionKey::MD_KEY_MAX_OUTPUT_BUFFER_COUNT, DEFAULT_OUT_SURFACE_CNT);
     }
@@ -781,15 +777,14 @@ int32_t HevcDecoder::UpdateOutputBuffer(uint32_t index)
 {
     std::shared_ptr<HBuffer> outputBuffer = buffers_[INDEX_OUTPUT][index];
     if (width_ != outputBuffer->width || height_ != outputBuffer->height || bitDepth_ != outputBuffer->bitDepth) {
-        std::shared_ptr<AVAllocator> allocator =
-            AVAllocatorFactory::CreateSurfaceAllocator(sInfo_.requestConfig);
-        CHECK_AND_RETURN_RET_LOG(allocator != nullptr, AVCS_ERR_NO_MEMORY, "buffer %{public}d allocator is nullptr",
-                                 index);
+        std::shared_ptr<AVAllocator> allocator = AVAllocatorFactory::CreateSurfaceAllocator(sInfo_.requestConfig);
+        CHECK_AND_RETURN_RET_LOG(
+            allocator != nullptr, AVCS_ERR_NO_MEMORY, "buffer %{public}d allocator is nullptr", index);
         outputBuffer->avBuffer = AVBuffer::CreateAVBuffer(allocator, 0);
-        CHECK_AND_RETURN_RET_LOG(outputBuffer->avBuffer != nullptr, AVCS_ERR_NO_MEMORY,
-                                 "Buffer allocate failed, index=%{public}d", index);
+        CHECK_AND_RETURN_RET_LOG(
+            outputBuffer->avBuffer != nullptr, AVCS_ERR_NO_MEMORY, "Buffer allocate failed, index=%{public}d", index);
         AVCODEC_LOGI("update output buffer success: index=%{public}d, size=%{public}d", index,
-                     outputBuffer->avBuffer->memory_->GetCapacity());
+            outputBuffer->avBuffer->memory_->GetCapacity());
 
         outputBuffer->owner_ = HBuffer::Owner::OWNED_BY_CODEC;
         outputBuffer->width = width_;
@@ -833,7 +828,8 @@ int32_t HevcDecoder::CheckFormatChange(uint32_t index, int width, int height, in
     bool formatChanged = false;
     if (width_ != width || height_ != height || bitDepth_ != bitDepth) {
         AVCODEC_LOGI("format change, width: %{public}d->%{public}d, height: %{public}d->%{public}d, "
-                     "bitDepth: %{public}d->%{public}d", width_, width, height_, height, bitDepth_, bitDepth);
+                     "bitDepth: %{public}d->%{public}d",
+            width_, width, height_, height, bitDepth_, bitDepth);
         width_ = width;
         height_ = height;
         bitDepth_ = bitDepth;
@@ -855,10 +851,10 @@ int32_t HevcDecoder::CheckFormatChange(uint32_t index, int width, int height, in
     if (sInfo_.surface == nullptr) {
         std::lock_guard<std::mutex> oLock(outputMutex_);
         CHECK_AND_RETURN_RET_LOG((UpdateOutputBuffer(index) == AVCS_ERR_OK), AVCS_ERR_NO_MEMORY,
-                                 "Update output buffer failed, index=%{public}u", index);
+            "Update output buffer failed, index=%{public}u", index);
     } else {
-        CHECK_AND_RETURN_RET_LOG((UpdateSurfaceMemory(index) == AVCS_ERR_OK), AVCS_ERR_NO_MEMORY,
-                                 "Update buffer failed");
+        CHECK_AND_RETURN_RET_LOG(
+            (UpdateSurfaceMemory(index) == AVCS_ERR_OK), AVCS_ERR_NO_MEMORY, "Update buffer failed");
     }
     if (!format_.ContainKey(OHOS::Media::Tag::VIDEO_STRIDE) || formatChanged) {
         int32_t stride = GetSurfaceBufferStride(buffers_[INDEX_OUTPUT][index]);
@@ -869,8 +865,8 @@ int32_t HevcDecoder::CheckFormatChange(uint32_t index, int width, int height, in
         format_.PutIntValue(OHOS::Media::Tag::VIDEO_SLICE_HEIGHT, height_);
         format_.PutIntValue(OHOS::Media::Tag::VIDEO_PIC_WIDTH, width_);
         format_.PutIntValue(OHOS::Media::Tag::VIDEO_PIC_HEIGHT, height_);
-        format_.PutIntValue(OHOS::Media::Tag::VIDEO_CROP_RIGHT, width_-1);
-        format_.PutIntValue(OHOS::Media::Tag::VIDEO_CROP_BOTTOM, height_-1);
+        format_.PutIntValue(OHOS::Media::Tag::VIDEO_CROP_RIGHT, width_ - 1);
+        format_.PutIntValue(OHOS::Media::Tag::VIDEO_CROP_BOTTOM, height_ - 1);
         format_.PutIntValue(OHOS::Media::Tag::VIDEO_CROP_LEFT, 0);
         format_.PutIntValue(OHOS::Media::Tag::VIDEO_CROP_TOP, 0);
         callback_->OnOutputFormatChanged(format_);
@@ -878,7 +874,7 @@ int32_t HevcDecoder::CheckFormatChange(uint32_t index, int width, int height, in
     return AVCS_ERR_OK;
 }
 
-int32_t HevcDecoder::GetSurfaceBufferStride(const std::shared_ptr<HBuffer> &frameBuffer)
+int32_t HevcDecoder::GetSurfaceBufferStride(const std::shared_ptr<HBuffer>& frameBuffer)
 {
     int32_t surfaceBufferStride = 0;
     if (sInfo_.surface == nullptr) {
@@ -926,14 +922,14 @@ void HevcDecoder::ReleaseBuffers()
 int32_t HevcDecoder::QueueInputBuffer(uint32_t index)
 {
     AVCODEC_SYNC_TRACE;
-    CHECK_AND_RETURN_RET_LOG(state_ == State::RUNNING, AVCS_ERR_INVALID_STATE,
-                             "Queue input buffer failed: not in Running state");
+    CHECK_AND_RETURN_RET_LOG(
+        state_ == State::RUNNING, AVCS_ERR_INVALID_STATE, "Queue input buffer failed: not in Running state");
     CHECK_AND_RETURN_RET_LOG(index < buffers_[INDEX_INPUT].size(), AVCS_ERR_INVALID_VAL,
-                             "Queue input buffer failed with bad index, index=%{public}u, buffer_size=%{public}zu",
-                             index, buffers_[INDEX_INPUT].size());
+        "Queue input buffer failed with bad index, index=%{public}u, buffer_size=%{public}zu", index,
+        buffers_[INDEX_INPUT].size());
     std::shared_ptr<HBuffer> inputBuffer = buffers_[INDEX_INPUT][index];
     CHECK_AND_RETURN_RET_LOG(inputBuffer->owner_ == HBuffer::Owner::OWNED_BY_USER, AVCS_ERR_INVALID_OPERATION,
-                             "Queue input buffer failed: buffer with index=%{public}u is not available", index);
+        "Queue input buffer failed: buffer with index=%{public}u is not available", index);
 
     inputBuffer->owner_ = HBuffer::Owner::OWNED_BY_CODEC;
     inputAvailQue_->Push(index);
@@ -950,8 +946,8 @@ void HevcDecoder::SendFrame()
     }
     uint32_t index = inputAvailQue_->Front();
     CHECK_AND_RETURN_LOG(state_ == State::RUNNING, "Not in running state");
-    std::shared_ptr<HBuffer> &inputBuffer = buffers_[INDEX_INPUT][index];
-    std::shared_ptr<AVBuffer> &inputAVBuffer = inputBuffer->avBuffer;
+    std::shared_ptr<HBuffer>& inputBuffer = buffers_[INDEX_INPUT][index];
+    std::shared_ptr<AVBuffer>& inputAVBuffer = inputBuffer->avBuffer;
     if (inputAVBuffer->flag_ & AVCODEC_BUFFER_FLAG_EOS) {
         hevcDecoderInputArgs_.pStream = nullptr;
         isSendEos_ = true;
@@ -965,7 +961,7 @@ void HevcDecoder::SendFrame()
 #ifdef BUILD_ENG_VERSION
     if (dumpInFile_ && dumpInFile_->is_open() && !isSendEos_) {
         dumpInFile_->write(reinterpret_cast<char*>(inputAVBuffer->memory_->GetAddr()),
-                           static_cast<int32_t>(inputAVBuffer->memory_->GetSize()));
+            static_cast<int32_t>(inputAVBuffer->memory_->GetSize()));
     }
 #endif
 
@@ -994,8 +990,7 @@ void HevcDecoder::SendFrame()
 int32_t HevcDecoder::DecodeFrameOnce()
 {
     int32_t ret = 0;
-    if (hevcSDecoder_ != nullptr && hevcDecoderFlushFrameFunc_ != nullptr &&
-        hevcDecoderDecodecFrameFunc_ != nullptr) {
+    if (hevcSDecoder_ != nullptr && hevcDecoderFlushFrameFunc_ != nullptr && hevcDecoderDecodecFrameFunc_ != nullptr) {
         if (isSendEos_) {
             ret = hevcDecoderFlushFrameFunc_(hevcSDecoder_, &hevcDecoderOutpusArgs_);
         } else {
@@ -1003,13 +998,13 @@ int32_t HevcDecoder::DecodeFrameOnce()
         }
     } else {
         AVCODEC_LOGW("hevcDecoderDecodecFrameFunc_ = nullptr || hevcSDecoder_ = nullptr || "
-                        "hevcDecoderFlushFrameFunc_ = nullptr, cannot call decoder");
+                     "hevcDecoderFlushFrameFunc_ = nullptr, cannot call decoder");
         ret = -1;
     }
     int32_t bitDepth = static_cast<int32_t>(hevcDecoderOutpusArgs_.uiDecBitDepth);
     if (ret == 0) {
-        CHECK_AND_RETURN_RET_LOG(bitDepth == BIT_DEPTH8BIT || bitDepth == BIT_DEPTH10BIT, -1,
-                                 "Unsupported bitDepth %{public}d", bitDepth);
+        CHECK_AND_RETURN_RET_LOG(
+            bitDepth == BIT_DEPTH8BIT || bitDepth == BIT_DEPTH10BIT, -1, "Unsupported bitDepth %{public}d", bitDepth);
         ConvertDecOutToAVFrame(bitDepth);
 #ifdef BUILD_ENG_VERSION
         DumpOutputBuffer(bitDepth);
@@ -1033,7 +1028,7 @@ int32_t HevcDecoder::DecodeFrameOnce()
     return ret;
 }
 
-int32_t HevcDecoder::FillFrameBuffer(const std::shared_ptr<HBuffer> &frameBuffer)
+int32_t HevcDecoder::FillFrameBuffer(const std::shared_ptr<HBuffer>& frameBuffer)
 {
     VideoPixelFormat targetPixelFmt = outputPixelFmt_;
     if (outputPixelFmt_ == VideoPixelFormat::UNKNOWN) {
@@ -1051,7 +1046,7 @@ int32_t HevcDecoder::FillFrameBuffer(const std::shared_ptr<HBuffer> &frameBuffer
     isConverted_ = true;
 
     format_.PutIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, static_cast<int32_t>(targetPixelFmt));
-    std::shared_ptr<AVMemory> &bufferMemory = frameBuffer->avBuffer->memory_;
+    std::shared_ptr<AVMemory>& bufferMemory = frameBuffer->avBuffer->memory_;
     CHECK_AND_RETURN_RET_LOG(bufferMemory != nullptr, AVCS_ERR_INVALID_VAL, "bufferMemory is nullptr");
     bufferMemory->SetSize(0);
     struct SurfaceInfo surfaceInfo;
@@ -1078,7 +1073,7 @@ int32_t HevcDecoder::FillFrameBuffer(const std::shared_ptr<HBuffer> &frameBuffer
     return ret;
 }
 
-void HevcDecoder::FramePostProcess(std::shared_ptr<HBuffer> &frameBuffer, uint32_t index, int32_t status, int ret)
+void HevcDecoder::FramePostProcess(std::shared_ptr<HBuffer>& frameBuffer, uint32_t index, int32_t status, int ret)
 {
     if (status == AVCS_ERR_OK) {
         codecAvailQue_->Pop();
@@ -1087,8 +1082,7 @@ void HevcDecoder::FramePostProcess(std::shared_ptr<HBuffer> &frameBuffer, uint32
             outAVBuffer4Surface_[index]->pts_ = frameBuffer->avBuffer->pts_;
             outAVBuffer4Surface_[index]->flag_ = frameBuffer->avBuffer->flag_;
         }
-        callback_->OnOutputBufferAvailable(index, sInfo_.surface ?
-            outAVBuffer4Surface_[index] : frameBuffer->avBuffer);
+        callback_->OnOutputBufferAvailable(index, sInfo_.surface ? outAVBuffer4Surface_[index] : frameBuffer->avBuffer);
     } else if (status == AVCS_ERR_UNSUPPORT) {
         AVCODEC_LOGE("Recevie frame from codec failed: OnError");
         callback_->OnError(AVCodecErrorType::AVCODEC_ERROR_INTERNAL, AVCodecServiceErrCode::AVCS_ERR_UNSUPPORT);
@@ -1103,7 +1097,7 @@ void HevcDecoder::FramePostProcess(std::shared_ptr<HBuffer> &frameBuffer, uint32
 void HevcDecoder::ConvertDecOutToAVFrame(int32_t bitDepth)
 {
     if (cachedFrame_ == nullptr) {
-        cachedFrame_ = std::shared_ptr<AVFrame>(av_frame_alloc(), [](AVFrame *p) { av_frame_free(&p); });
+        cachedFrame_ = std::shared_ptr<AVFrame>(av_frame_alloc(), [](AVFrame* p) { av_frame_free(&p); });
     }
     cachedFrame_->data[0] = hevcDecoderOutpusArgs_.pucOutYUV[0];
     cachedFrame_->data[1] = hevcDecoderOutpusArgs_.pucOutYUV[1]; // 1 u channel
@@ -1119,9 +1113,9 @@ void HevcDecoder::ConvertDecOutToAVFrame(int32_t bitDepth)
             static_cast<int32_t>(hevcDecoderOutpusArgs_.uiDecStride * 2); // 2 10bit per pixel 2bytes
         cachedFrame_->linesize[1] = static_cast<int32_t>(hevcDecoderOutpusArgs_.uiDecStride); // 1 u channel
         cachedFrame_->linesize[2] = static_cast<int32_t>(hevcDecoderOutpusArgs_.uiDecStride); // 2 v channel
-        if (outputPixelFmt_ == VideoPixelFormat::NV21) { // exchange uv channel
-            cachedFrame_->data[1] = hevcDecoderOutpusArgs_.pucOutYUV[2]; // 2 u -> v
-            cachedFrame_->data[2] = hevcDecoderOutpusArgs_.pucOutYUV[1]; // 2 v -> u
+        if (outputPixelFmt_ == VideoPixelFormat::NV21) {                                      // exchange uv channel
+            cachedFrame_->data[1] = hevcDecoderOutpusArgs_.pucOutYUV[2];                      // 2 u -> v
+            cachedFrame_->data[2] = hevcDecoderOutpusArgs_.pucOutYUV[1];                      // 2 v -> u
         }
     }
     cachedFrame_->width = static_cast<int32_t>(hevcDecoderOutpusArgs_.uiDecWidth);
@@ -1140,20 +1134,20 @@ void HevcDecoder::DumpOutputBuffer(int32_t bitDepth)
         pixelBytes = 2; // 2
     }
     for (int32_t i = 0; i < cachedFrame_->height; i++) {
-        dumpOutFile_->write(reinterpret_cast<char *>(cachedFrame_->data[0] + i * cachedFrame_->linesize[0]),
-                            static_cast<int32_t>(cachedFrame_->width * pixelBytes));
+        dumpOutFile_->write(reinterpret_cast<char*>(cachedFrame_->data[0] + i * cachedFrame_->linesize[0]),
+            static_cast<int32_t>(cachedFrame_->width * pixelBytes));
     }
-    for (int32_t i = 0; i < cachedFrame_->height / 2; i++) {  // 2
-        dumpOutFile_->write(reinterpret_cast<char *>(cachedFrame_->data[1] + i * cachedFrame_->linesize[1]),
-                            static_cast<int32_t>(cachedFrame_->width * pixelBytes / 2));  // 2
+    for (int32_t i = 0; i < cachedFrame_->height / 2; i++) { // 2
+        dumpOutFile_->write(reinterpret_cast<char*>(cachedFrame_->data[1] + i * cachedFrame_->linesize[1]),
+            static_cast<int32_t>(cachedFrame_->width * pixelBytes / 2)); // 2
     }
-    for (int32_t i = 0; i < cachedFrame_->height / 2; i++) {  // 2
-        dumpOutFile_->write(reinterpret_cast<char *>(cachedFrame_->data[2] + i * cachedFrame_->linesize[2]),
-                            static_cast<int32_t>(cachedFrame_->width * pixelBytes / 2)); // 2
+    for (int32_t i = 0; i < cachedFrame_->height / 2; i++) { // 2
+        dumpOutFile_->write(reinterpret_cast<char*>(cachedFrame_->data[2] + i * cachedFrame_->linesize[2]),
+            static_cast<int32_t>(cachedFrame_->width * pixelBytes / 2)); // 2
     }
 }
 
-void HevcDecoder::DumpConvertOut(struct SurfaceInfo &surfaceInfo)
+void HevcDecoder::DumpConvertOut(struct SurfaceInfo& surfaceInfo)
 {
     if (!dumpConvertFile_ || !dumpConvertFile_->is_open()) {
         return;
@@ -1161,18 +1155,20 @@ void HevcDecoder::DumpConvertOut(struct SurfaceInfo &surfaceInfo)
     if (surfaceInfo.scaleData[0] != nullptr) {
         int32_t srcPos = 0;
         int32_t dataSize = surfaceInfo.scaleLineSize[0];
-        int32_t writeSize = dataSize > static_cast<int32_t>(surfaceInfo.surfaceStride) ?
-            static_cast<int32_t>(surfaceInfo.surfaceStride) : dataSize;
+        int32_t writeSize = dataSize > static_cast<int32_t>(surfaceInfo.surfaceStride)
+                                ? static_cast<int32_t>(surfaceInfo.surfaceStride)
+                                : dataSize;
         for (int32_t i = 0; i < height_; i++) {
-            dumpConvertFile_->write(reinterpret_cast<char *>(surfaceInfo.scaleData[0] + srcPos), writeSize);
+            dumpConvertFile_->write(reinterpret_cast<char*>(surfaceInfo.scaleData[0] + srcPos), writeSize);
             srcPos += dataSize;
         }
         srcPos = 0;
         dataSize = surfaceInfo.scaleLineSize[1];
-        writeSize = dataSize > static_cast<int32_t>(surfaceInfo.surfaceStride) ?
-            static_cast<int32_t>(surfaceInfo.surfaceStride) : dataSize;
-        for (int32_t i = 0; i < height_ / 2; i++) {  // 2
-            dumpConvertFile_->write(reinterpret_cast<char *>(surfaceInfo.scaleData[1] + srcPos), writeSize);
+        writeSize = dataSize > static_cast<int32_t>(surfaceInfo.surfaceStride)
+                        ? static_cast<int32_t>(surfaceInfo.surfaceStride)
+                        : dataSize;
+        for (int32_t i = 0; i < height_ / 2; i++) { // 2
+            dumpConvertFile_->write(reinterpret_cast<char*>(surfaceInfo.scaleData[1] + srcPos), writeSize);
             srcPos += dataSize;
         }
     }
@@ -1228,36 +1224,35 @@ void HevcDecoder::RequestBufferFromConsumer()
     if (renderSurfaceBufferMap_.count(curIndex)) {
         renderSurfaceBufferMap_.erase(curIndex);
     }
-    AVCODEC_LOGD("Request output buffer success, index = %{public}u, queSize=%{public}zu, i=%{public}d", curIndex,
-                 queSize, i);
+    AVCODEC_LOGD(
+        "Request output buffer success, index = %{public}u, queSize=%{public}zu, i=%{public}d", curIndex, queSize, i);
 }
 
 GSError HevcDecoder::BufferReleasedByConsumer(uint64_t surfaceId)
 {
-    CHECK_AND_RETURN_RET_LOG(state_ == State::RUNNING || state_ == State::EOS, GSERROR_NO_PERMISSION,
-                             "In valid state");
+    CHECK_AND_RETURN_RET_LOG(state_ == State::RUNNING || state_ == State::EOS, GSERROR_NO_PERMISSION, "In valid state");
     std::lock_guard<std::mutex> sLock(surfaceMutex_);
     CHECK_AND_RETURN_RET_LOG(renderAvailQue_->Size() > 0, GSERROR_NO_BUFFER, "No available buffer");
-    CHECK_AND_RETURN_RET_LOG(surfaceId == sInfo_.surface->GetUniqueId(), GSERROR_INVALID_ARGUMENTS,
-                             "Ignore callback from old surface");
+    CHECK_AND_RETURN_RET_LOG(
+        surfaceId == sInfo_.surface->GetUniqueId(), GSERROR_INVALID_ARGUMENTS, "Ignore callback from old surface");
     RequestBufferFromConsumer();
     return GSERROR_OK;
 }
 
-int32_t HevcDecoder::UnRegisterListenerToSurface(const sptr<Surface> &surface)
+int32_t HevcDecoder::UnRegisterListenerToSurface(const sptr<Surface>& surface)
 {
     GSError err = surface->UnRegisterReleaseListener();
     CHECK_AND_RETURN_RET_LOG(err == GSERROR_OK, AVCS_ERR_UNKNOWN,
-                             "surface %{public}" PRIu64 ", UnRegisterReleaseListener failed, GSError=%{public}d",
-                             surface->GetUniqueId(), err);
+        "surface %{public}" PRIu64 ", UnRegisterReleaseListener failed, GSError=%{public}d", surface->GetUniqueId(),
+        err);
     return AVCS_ERR_OK;
 }
 
-GSError HevcDecoder::RegisterListenerToSurface(const sptr<Surface> &surface)
+GSError HevcDecoder::RegisterListenerToSurface(const sptr<Surface>& surface)
 {
     uint64_t surfaceId = surface->GetUniqueId();
     wptr<HevcDecoder> wp = this;
-    GSError err = surface->RegisterReleaseListener([wp, surfaceId](sptr<SurfaceBuffer> &) {
+    GSError err = surface->RegisterReleaseListener([wp, surfaceId](sptr<SurfaceBuffer>&) {
         sptr<HevcDecoder> codec = wp.promote();
         if (!codec) {
             AVCODEC_LOGD("decoder is gone");
@@ -1272,8 +1267,8 @@ int32_t HevcDecoder::ReleaseOutputBuffer(uint32_t index)
 {
     AVCODEC_SYNC_TRACE;
     std::unique_lock<std::mutex> oLock(outputMutex_);
-    CHECK_AND_RETURN_RET_LOG(index < buffers_[INDEX_OUTPUT].size(), AVCS_ERR_INVALID_VAL,
-                             "Failed to release output buffer: invalid index");
+    CHECK_AND_RETURN_RET_LOG(
+        index < buffers_[INDEX_OUTPUT].size(), AVCS_ERR_INVALID_VAL, "Failed to release output buffer: invalid index");
     std::shared_ptr<HBuffer> frameBuffer = buffers_[INDEX_OUTPUT][index];
     oLock.unlock();
     if (frameBuffer->owner_ == HBuffer::Owner::OWNED_BY_USER) {
@@ -1286,13 +1281,13 @@ int32_t HevcDecoder::ReleaseOutputBuffer(uint32_t index)
     }
 }
 
-int32_t HevcDecoder::FlushSurfaceMemory(std::shared_ptr<FSurfaceMemory> &surfaceMemory, uint32_t index)
+int32_t HevcDecoder::FlushSurfaceMemory(std::shared_ptr<FSurfaceMemory>& surfaceMemory, uint32_t index)
 {
     sptr<SurfaceBuffer> surfaceBuffer = surfaceMemory->GetSurfaceBuffer();
-    CHECK_AND_RETURN_RET_LOG(surfaceBuffer != nullptr, AVCS_ERR_INVALID_VAL,
-                             "Failed to update surface memory: surface buffer is NULL");
-    OHOS::BufferFlushConfig flushConfig = {{0, 0, surfaceBuffer->GetWidth(), surfaceBuffer->GetHeight()},
-        outAVBuffer4Surface_[index]->pts_};
+    CHECK_AND_RETURN_RET_LOG(
+        surfaceBuffer != nullptr, AVCS_ERR_INVALID_VAL, "Failed to update surface memory: surface buffer is NULL");
+    OHOS::BufferFlushConfig flushConfig = { { 0, 0, surfaceBuffer->GetWidth(), surfaceBuffer->GetHeight() },
+        outAVBuffer4Surface_[index]->pts_ };
     surfaceMemory->SetNeedRender(true);
     surfaceMemory->UpdateSurfaceBufferScaleMode();
     auto res = sInfo_.surface->FlushBuffer(surfaceBuffer, -1, flushConfig);
@@ -1310,11 +1305,11 @@ int32_t HevcDecoder::FlushSurfaceMemory(std::shared_ptr<FSurfaceMemory> &surface
 int32_t HevcDecoder::RenderOutputBuffer(uint32_t index)
 {
     AVCODEC_SYNC_TRACE;
-    CHECK_AND_RETURN_RET_LOG(sInfo_.surface != nullptr, AVCS_ERR_UNSUPPORT,
-                             "RenderOutputBuffer fail, surface is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        sInfo_.surface != nullptr, AVCS_ERR_UNSUPPORT, "RenderOutputBuffer fail, surface is nullptr");
     std::unique_lock<std::mutex> oLock(outputMutex_);
-    CHECK_AND_RETURN_RET_LOG(index < buffers_[INDEX_OUTPUT].size(), AVCS_ERR_INVALID_VAL,
-                             "Failed to render output buffer: invalid index");
+    CHECK_AND_RETURN_RET_LOG(
+        index < buffers_[INDEX_OUTPUT].size(), AVCS_ERR_INVALID_VAL, "Failed to render output buffer: invalid index");
     std::shared_ptr<HBuffer> frameBuffer = buffers_[INDEX_OUTPUT][index];
     oLock.unlock();
     std::lock_guard<std::mutex> sLock(surfaceMutex_);
@@ -1338,8 +1333,8 @@ int32_t HevcDecoder::RenderOutputBuffer(uint32_t index)
 
 int32_t HevcDecoder::ReplaceOutputSurfaceWhenRunning(sptr<Surface> newSurface)
 {
-    CHECK_AND_RETURN_RET_LOG(sInfo_.surface != nullptr, AV_ERR_OPERATE_NOT_PERMIT,
-                             "Not support convert from AVBuffer Mode to Surface Mode");
+    CHECK_AND_RETURN_RET_LOG(
+        sInfo_.surface != nullptr, AV_ERR_OPERATE_NOT_PERMIT, "Not support convert from AVBuffer Mode to Surface Mode");
     sptr<Surface> curSurface = sInfo_.surface;
     uint64_t oldId = curSurface->GetUniqueId();
     uint64_t newId = newSurface->GetUniqueId();
@@ -1349,8 +1344,8 @@ int32_t HevcDecoder::ReplaceOutputSurfaceWhenRunning(sptr<Surface> newSurface)
     }
     GSError err = RegisterListenerToSurface(newSurface);
     CHECK_AND_RETURN_RET_LOG(err == GSERROR_OK, AVCS_ERR_UNKNOWN,
-                             "surface %{public}" PRIu64 ", RegisterListenerToSurface failed, GSError=%{public}d",
-                             newSurface->GetUniqueId(), err);
+        "surface %{public}" PRIu64 ", RegisterListenerToSurface failed, GSError=%{public}d", newSurface->GetUniqueId(),
+        err);
     int32_t outputBufferCnt = 0;
     format_.GetIntValue(MediaDescriptionKey::MD_KEY_MAX_OUTPUT_BUFFER_COUNT, outputBufferCnt);
     int32_t ret = SetQueueSize(newSurface, outputBufferCnt);
@@ -1369,7 +1364,7 @@ int32_t HevcDecoder::ReplaceOutputSurfaceWhenRunning(sptr<Surface> newSurface)
     return AVCS_ERR_OK;
 }
 
-int32_t HevcDecoder::SetQueueSize(const sptr<Surface> &surface, uint32_t targetSize)
+int32_t HevcDecoder::SetQueueSize(const sptr<Surface>& surface, uint32_t targetSize)
 {
     int32_t err = surface->SetQueueSize(targetSize);
     if (err != 0) {
@@ -1381,10 +1376,10 @@ int32_t HevcDecoder::SetQueueSize(const sptr<Surface> &surface, uint32_t targetS
     return AVCS_ERR_OK;
 }
 
-int32_t HevcDecoder::SwitchBetweenSurface(const sptr<Surface> &newSurface)
+int32_t HevcDecoder::SwitchBetweenSurface(const sptr<Surface>& newSurface)
 {
     sptr<Surface> curSurface = sInfo_.surface;
-    newSurface->Connect(); // cleancache will work only if the surface is connected by us
+    newSurface->Connect();    // cleancache will work only if the surface is connected by us
     newSurface->CleanCache(); // make sure new surface is empty
     std::vector<uint32_t> ownedBySurfaceBufferIndex;
     uint64_t newId = newSurface->GetUniqueId();
@@ -1417,7 +1412,7 @@ int32_t HevcDecoder::SwitchBetweenSurface(const sptr<Surface> &newSurface)
     newSurface->SetTransform(TranslateSurfaceRotation(static_cast<VideoRotation>(videoRotation)));
     sInfo_.surface = newSurface;
 
-    for (uint32_t index: ownedBySurfaceBufferIndex) {
+    for (uint32_t index : ownedBySurfaceBufferIndex) {
         int32_t ret = RenderNewSurfaceWithOldBuffer(newSurface, index);
         if (ret != AVCS_ERR_OK) {
             return ret;
@@ -1433,12 +1428,12 @@ int32_t HevcDecoder::SwitchBetweenSurface(const sptr<Surface> &newSurface)
     return AVCS_ERR_OK;
 }
 
-int32_t HevcDecoder::RenderNewSurfaceWithOldBuffer(const sptr<Surface> &newSurface, uint32_t index)
+int32_t HevcDecoder::RenderNewSurfaceWithOldBuffer(const sptr<Surface>& newSurface, uint32_t index)
 {
     std::shared_ptr<FSurfaceMemory> surfaceMemory = buffers_[INDEX_OUTPUT][index]->sMemory;
     sptr<SurfaceBuffer> surfaceBuffer = renderSurfaceBufferMap_[index];
-    OHOS::BufferFlushConfig flushConfig = {{0, 0, surfaceBuffer->GetWidth(), surfaceBuffer->GetHeight()},
-        outAVBuffer4Surface_[index]->pts_};
+    OHOS::BufferFlushConfig flushConfig = { { 0, 0, surfaceBuffer->GetWidth(), surfaceBuffer->GetHeight() },
+        outAVBuffer4Surface_[index]->pts_ };
     surfaceMemory->SetNeedRender(true);
     newSurface->SetScalingMode(surfaceBuffer->GetSeqNum(), sInfo_.scalingMode);
     auto res = newSurface->FlushBuffer(surfaceBuffer, -1, flushConfig);
@@ -1453,11 +1448,11 @@ int32_t HevcDecoder::RenderNewSurfaceWithOldBuffer(const sptr<Surface> &newSurfa
 int32_t HevcDecoder::SetOutputSurface(sptr<Surface> surface)
 {
     AVCODEC_SYNC_TRACE;
-    CHECK_AND_RETURN_RET_LOG(state_ != State::UNINITIALIZED, AV_ERR_INVALID_VAL,
-                             "set output surface fail: not initialized or configured");
-    CHECK_AND_RETURN_RET_LOG((state_ == State::CONFIGURED || state_ == State::FLUSHED ||
-        state_ == State::RUNNING || state_ == State::EOS), AVCS_ERR_INVALID_STATE,
-        "set output surface fail: state %{public}d not support set output surface",
+    CHECK_AND_RETURN_RET_LOG(
+        state_ != State::UNINITIALIZED, AV_ERR_INVALID_VAL, "set output surface fail: not initialized or configured");
+    CHECK_AND_RETURN_RET_LOG(
+        (state_ == State::CONFIGURED || state_ == State::FLUSHED || state_ == State::RUNNING || state_ == State::EOS),
+        AVCS_ERR_INVALID_STATE, "set output surface fail: state %{public}d not support set output surface",
         static_cast<int32_t>(state_.load()));
     if (surface == nullptr || surface->IsConsumer()) {
         AVCODEC_LOGE("Set surface fail");
@@ -1469,21 +1464,21 @@ int32_t HevcDecoder::SetOutputSurface(sptr<Surface> surface)
     sInfo_.surface = surface;
     GSError err = RegisterListenerToSurface(sInfo_.surface);
     CHECK_AND_RETURN_RET_LOG(err == GSERROR_OK, AVCS_ERR_UNKNOWN,
-                             "surface %{public}" PRIu64 ", RegisterListenerToSurface failed, GSError=%{public}d",
-                             sInfo_.surface->GetUniqueId(), err);
+        "surface %{public}" PRIu64 ", RegisterListenerToSurface failed, GSError=%{public}d",
+        sInfo_.surface->GetUniqueId(), err);
     if (!format_.ContainKey(MediaDescriptionKey::MD_KEY_SCALE_TYPE)) {
-        format_.PutIntValue(MediaDescriptionKey::MD_KEY_SCALE_TYPE,
-                            static_cast<int32_t>(ScalingMode::SCALING_MODE_SCALE_TO_WINDOW));
+        format_.PutIntValue(
+            MediaDescriptionKey::MD_KEY_SCALE_TYPE, static_cast<int32_t>(ScalingMode::SCALING_MODE_SCALE_TO_WINDOW));
     }
     if (!format_.ContainKey(MediaDescriptionKey::MD_KEY_ROTATION_ANGLE)) {
-        format_.PutIntValue(MediaDescriptionKey::MD_KEY_ROTATION_ANGLE,
-                            static_cast<int32_t>(VideoRotation::VIDEO_ROTATION_0));
+        format_.PutIntValue(
+            MediaDescriptionKey::MD_KEY_ROTATION_ANGLE, static_cast<int32_t>(VideoRotation::VIDEO_ROTATION_0));
     }
     AVCODEC_LOGI("Set surface success");
     return AVCS_ERR_OK;
 }
 
-int32_t HevcDecoder::SetCallback(const std::shared_ptr<MediaCodecCallback> &callback)
+int32_t HevcDecoder::SetCallback(const std::shared_ptr<MediaCodecCallback>& callback)
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AVCS_ERR_INVALID_VAL, "Set callback failed: callback is NULL");
@@ -1495,22 +1490,22 @@ int32_t HevcDecoder::CheckHevcDecLibStatus()
 {
     void* handle = dlopen(HEVC_DEC_LIB_PATH, RTLD_LAZY);
     if (handle != nullptr) {
-        auto hevcDecoderCreateFunc = reinterpret_cast<CreateHevcDecoderFuncType>(
-            dlsym(handle, HEVC_DEC_CREATE_FUNC_NAME));
-        auto hevcDecoderDecodecFrameFunc = reinterpret_cast<DecodeFuncType>(
-            dlsym(handle, HEVC_DEC_DECODE_FRAME_FUNC_NAME));
+        auto hevcDecoderCreateFunc =
+            reinterpret_cast<CreateHevcDecoderFuncType>(dlsym(handle, HEVC_DEC_CREATE_FUNC_NAME));
+        auto hevcDecoderDecodecFrameFunc =
+            reinterpret_cast<DecodeFuncType>(dlsym(handle, HEVC_DEC_DECODE_FRAME_FUNC_NAME));
         auto hevcDecoderFlushFrameFunc = reinterpret_cast<FlushFuncType>(dlsym(handle, HEVC_DEC_FLUSH_FRAME_FUNC_NAME));
         auto hevcDecoderDeleteFunc = reinterpret_cast<DeleteFuncType>(dlsym(handle, HEVC_DEC_DELETE_FUNC_NAME));
         if (hevcDecoderCreateFunc == nullptr || hevcDecoderDecodecFrameFunc == nullptr ||
             hevcDecoderDeleteFunc == nullptr || hevcDecoderFlushFrameFunc == nullptr) {
-                AVCODEC_LOGE("HevcDecoder hevcFuncMatch_ failed!");
-                hevcDecoderCreateFunc = nullptr;
-                hevcDecoderDecodecFrameFunc = nullptr;
-                hevcDecoderFlushFrameFunc = nullptr;
-                hevcDecoderDeleteFunc = nullptr;
-                dlclose(handle);
-                handle = nullptr;
-            }
+            AVCODEC_LOGE("HevcDecoder hevcFuncMatch_ failed!");
+            hevcDecoderCreateFunc = nullptr;
+            hevcDecoderDecodecFrameFunc = nullptr;
+            hevcDecoderFlushFrameFunc = nullptr;
+            hevcDecoderDeleteFunc = nullptr;
+            dlclose(handle);
+            handle = nullptr;
+        }
     }
 
     if (handle == nullptr) {
@@ -1522,10 +1517,10 @@ int32_t HevcDecoder::CheckHevcDecLibStatus()
     return AVCS_ERR_OK;
 }
 
-int32_t HevcDecoder::GetCodecCapability(std::vector<CapabilityData> &capaArray)
+int32_t HevcDecoder::GetCodecCapability(std::vector<CapabilityData>& capaArray)
 {
-    CHECK_AND_RETURN_RET_LOG(CheckHevcDecLibStatus() == AVCS_ERR_OK, AVCS_ERR_UNSUPPORT,
-                             "hevc decoder libs not available");
+    CHECK_AND_RETURN_RET_LOG(
+        CheckHevcDecLibStatus() == AVCS_ERR_OK, AVCS_ERR_UNSUPPORT, "hevc decoder libs not available");
 
     for (uint32_t i = 0; i < SUPPORT_HEVC_DECODER_NUM; ++i) {
         CapabilityData capsData;
@@ -1546,9 +1541,9 @@ int32_t HevcDecoder::GetCodecCapability(std::vector<CapabilityData> &capaArray)
         capsData.blockPerSecond.maxVal = VIDEO_BLOCKPERSEC_SIZE;
         capsData.blockSize.width = VIDEO_ALIGN_SIZE;
         capsData.blockSize.height = VIDEO_ALIGN_SIZE;
-        capsData.pixFormat = {static_cast<int32_t>(VideoPixelFormat::NV12),
-            static_cast<int32_t>(VideoPixelFormat::NV21)};
-        capsData.profiles = {static_cast<int32_t>(HEVC_PROFILE_MAIN), static_cast<int32_t>(HEVC_PROFILE_MAIN_10)};
+        capsData.pixFormat = { static_cast<int32_t>(VideoPixelFormat::NV12),
+            static_cast<int32_t>(VideoPixelFormat::NV21) };
+        capsData.profiles = { static_cast<int32_t>(HEVC_PROFILE_MAIN), static_cast<int32_t>(HEVC_PROFILE_MAIN_10) };
 
         std::vector<int32_t> levels;
         for (int32_t j = 0; j <= static_cast<int32_t>(HEVCLevel::HEVC_LEVEL_62); ++j) {
@@ -1561,20 +1556,20 @@ int32_t HevcDecoder::GetCodecCapability(std::vector<CapabilityData> &capaArray)
     return AVCS_ERR_OK;
 }
 
-void HevcDecLog(UINT32 channelId, IHW265VIDEO_ALG_LOG_LEVEL eLevel, INT8 *pMsg, ...)
+void HevcDecLog(UINT32 channelId, IHW265VIDEO_ALG_LOG_LEVEL eLevel, INT8* pMsg, ...)
 {
     va_list args;
     int32_t maxSize = 1024; // 1024 max size of one log
     std::vector<char> buf(maxSize);
     va_start(args, reinterpret_cast<const char*>(pMsg));
-    int32_t size = vsnprintf_s(buf.data(), buf.size(), buf.size()-1, reinterpret_cast<const char*>(pMsg), args);
+    int32_t size = vsnprintf_s(buf.data(), buf.size(), buf.size() - 1, reinterpret_cast<const char*>(pMsg), args);
     va_end(args);
     if (size >= maxSize) {
         size = maxSize - 1;
     }
 
     auto msg = std::string(buf.data(), size);
-    
+
     if (eLevel <= IHW265VIDEO_ALG_LOG_ERROR) {
         switch (eLevel) {
             case IHW265VIDEO_ALG_LOG_ERROR: {

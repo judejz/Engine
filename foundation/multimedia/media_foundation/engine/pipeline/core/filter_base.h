@@ -57,12 +57,8 @@ public:
     {
         return Start();
     }
-    void FlushStart() override
-    {
-    }
-    void FlushEnd() override
-    {
-    }
+    void FlushStart() override {}
+    void FlushEnd() override {}
     ErrorCode SetParameter(int32_t key, const Plugin::Any& value) override
     {
         UNUSED_VARIABLE(key);
@@ -86,7 +82,7 @@ public:
     ErrorCode PullData(const std::string& outPort, uint64_t offset, size_t size, AVBufferPtr& data) override;
     std::vector<WorkMode> GetWorkModes() override
     {
-        return {WorkMode::PUSH};
+        return { WorkMode::PUSH };
     }
 
     // Port调用此方法向Filter报告事件
@@ -94,8 +90,9 @@ public:
 
     void SetSyncCenter(std::weak_ptr<IMediaSyncCenter> syncCenter) final;
 
-    template <typename T>
+    template<typename T>
     static T FindPort(const std::vector<T>& list, const std::string& name);
+
 protected:
     virtual void InitPorts();
 
@@ -125,7 +122,7 @@ protected:
         const std::function<std::shared_ptr<T>(const std::string&)>& pluginCreator);
 
 protected:
-    void OnEvent(const Plugin::PluginEvent &event) override;
+    void OnEvent(const Plugin::PluginEvent& event) override;
     std::string name_;
     std::atomic<FilterState> state_;
     EventReceiver* eventReceiver_;
@@ -137,9 +134,9 @@ protected:
 
     std::map<std::string, uint32_t> mediaTypeCntMap_ {};
 
-    FilterType filterType_ {FilterType::NONE};
+    FilterType filterType_ { FilterType::NONE };
 
-    std::shared_ptr<Plugin::PluginInfo> pluginInfo_{};
+    std::shared_ptr<Plugin::PluginInfo> pluginInfo_ {};
 
     std::weak_ptr<IMediaSyncCenter> syncCenter_ {};
 };

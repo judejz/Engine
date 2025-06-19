@@ -38,7 +38,10 @@ public:
     ShaderPersistentCache() = default;
     ~ShaderPersistentCache() override = default;
 
-    std::shared_ptr<Data> Load(const Data& key) override { return nullptr; };
+    std::shared_ptr<Data> Load(const Data& key) override
+    {
+        return nullptr;
+    };
     void Store(const Data& key, const Data& data) override {};
 };
 

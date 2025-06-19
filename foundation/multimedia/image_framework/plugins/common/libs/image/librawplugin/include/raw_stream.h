@@ -21,7 +21,7 @@ namespace OHOS {
 namespace ImagePlugin {
 class RawStream : public piex::StreamInterface {
 public:
-    explicit RawStream(InputDataStream &sourceStream);
+    explicit RawStream(InputDataStream& sourceStream);
     ~RawStream();
 
 public:
@@ -29,7 +29,7 @@ public:
     piex::Error GetData(const size_t offset, const size_t length, uint8_t* data) override;
 
 private:
-    InputDataStream *inputStream_ {nullptr};
+    InputDataStream* inputStream_ { nullptr };
 };
 } // namespace ImagePlugin
 } // namespace OHOS

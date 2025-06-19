@@ -43,5 +43,4 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
-#endif  /* MOCK_UTILS_BASE_FILE_EX_H */
-
+#endif /* MOCK_UTILS_BASE_FILE_EX_H */

@@ -34,8 +34,8 @@ MediaKeySessionService::MediaKeySessionService(sptr<OHOS::HDI::Drm::V1_0::IMedia
     hdiMediaKeySession_ = hdiMediaKeySession;
 }
 
-MediaKeySessionService::MediaKeySessionService(sptr<OHOS::HDI::Drm::V1_0::IMediaKeySession> hdiMediaKeySession,
-    StatisticsInfo statisticsInfo)
+MediaKeySessionService::MediaKeySessionService(
+    sptr<OHOS::HDI::Drm::V1_0::IMediaKeySession> hdiMediaKeySession, StatisticsInfo statisticsInfo)
 {
     DRM_INFO_LOG("0x%{public}06" PRIXPTR " Instances create.", FAKE_POINTER(this));
     sessionOperatorsCallback_ = nullptr;
@@ -98,22 +98,22 @@ int32_t MediaKeySessionService::SetMediaKeySessionServiceOperatorsCallback(
 }
 
 int32_t MediaKeySessionService::GenerateMediaKeyRequest(
-    IMediaKeySessionService::MediaKeyRequestInfo &licenseRequestInfo,
-    IMediaKeySessionService::MediaKeyRequest &licenseRequest)
+    IMediaKeySessionService::MediaKeyRequestInfo& licenseRequestInfo,
+    IMediaKeySessionService::MediaKeyRequest& licenseRequest)
 {
     DrmTrace trace("GenerateMediaKeyRequest");
     DRM_INFO_LOG("GenerateMediaKeyRequest enter.");
     int32_t ret = DRM_OK;
     OHOS::HDI::Drm::V1_0::MediaKeyRequestInfo hdiMediaKeyRequestInfo;
     std::lock_guard<std::recursive_mutex> lock(sessionMutex_);
-    DRM_CHECK_AND_RETURN_RET_LOG(hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR,
-        "hdiMediaKeySession_ is nullptr!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR, "hdiMediaKeySession_ is nullptr!");
 
     hdiMediaKeyRequestInfo.mediaKeyType = (OHOS::HDI::Drm::V1_0::MediaKeyType)licenseRequestInfo.mediaKeyType;
     hdiMediaKeyRequestInfo.mimeType = licenseRequestInfo.mimeType;
     hdiMediaKeyRequestInfo.initData.assign(licenseRequestInfo.initData.begin(), licenseRequestInfo.initData.end());
     for (std::map<std::string, std::string>::iterator it = licenseRequestInfo.optionalData.begin();
-        it != licenseRequestInfo.optionalData.end(); ++it) {
+         it != licenseRequestInfo.optionalData.end(); ++it) {
         hdiMediaKeyRequestInfo.optionalData.insert(std::make_pair(it->first, it->second));
     }
     OHOS::HDI::Drm::V1_0::MediaKeyRequest hdiMediaKeyRequest;
@@ -134,39 +134,39 @@ int32_t MediaKeySessionService::GenerateMediaKeyRequest(
     return ret;
 }
 
-int32_t MediaKeySessionService::ProcessMediaKeyResponse(std::vector<uint8_t> &licenseId,
-    std::vector<uint8_t> &licenseResponse)
+int32_t MediaKeySessionService::ProcessMediaKeyResponse(
+    std::vector<uint8_t>& licenseId, std::vector<uint8_t>& licenseResponse)
 {
     DrmTrace trace("ProcessMediaKeyResponse");
     DRM_INFO_LOG("ProcessMediaKeyResponse enter.");
     int32_t ret = DRM_OK;
     std::lock_guard<std::recursive_mutex> lock(sessionMutex_);
-    DRM_CHECK_AND_RETURN_RET_LOG(hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR,
-        "hdiMediaKeySession_ is nullptr!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR, "hdiMediaKeySession_ is nullptr!");
     auto timeBefore = std::chrono::system_clock::now();
     ret = hdiMediaKeySession_->ProcessMediaKeyResponse(licenseResponse, licenseId);
     uint32_t processDuration = CalculateTimeDiff(timeBefore, std::chrono::system_clock::now());
     if (ret != DRM_OK) {
         DRM_ERR_LOG("ProcessMediaKeyResponse failed.");
-        std::string responseString = std::string(reinterpret_cast<const char*>(licenseResponse.data()),
-            licenseResponse.size());
+        std::string responseString =
+            std::string(reinterpret_cast<const char*>(licenseResponse.data()), licenseResponse.size());
         ReportFaultEvent(ret, "ProcessMediaKeyResponse failed", responseString);
         return ret;
     }
-    struct DownLoadInfo downLoadInfo = InitDownLoadInfo(generationDuration_, generationResult_, processDuration,
-        "success");
+    struct DownLoadInfo downLoadInfo =
+        InitDownLoadInfo(generationDuration_, generationResult_, processDuration, "success");
     ReportLicenseBehaviorEvent(statisticsInfo_, mediaKeyType_, downLoadInfo);
     return ret;
 }
 
-int32_t MediaKeySessionService::GenerateOfflineReleaseRequest(std::vector<uint8_t> &licenseId,
-    std::vector<uint8_t> &releaseRequest)
+int32_t MediaKeySessionService::GenerateOfflineReleaseRequest(
+    std::vector<uint8_t>& licenseId, std::vector<uint8_t>& releaseRequest)
 {
     DRM_INFO_LOG("GenerateOfflineReleaseRequest enter.");
     int32_t ret = DRM_OK;
     std::lock_guard<std::recursive_mutex> lock(sessionMutex_);
-    DRM_CHECK_AND_RETURN_RET_LOG(hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR,
-        "hdiMediaKeySession_ is nullptr!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR, "hdiMediaKeySession_ is nullptr!");
     ret = hdiMediaKeySession_->GetOfflineReleaseRequest(licenseId, releaseRequest);
     if (ret != DRM_OK) {
         DRM_ERR_LOG("GenerateOfflineReleaseRequest failed.");
@@ -175,14 +175,14 @@ int32_t MediaKeySessionService::GenerateOfflineReleaseRequest(std::vector<uint8_
     return ret;
 }
 
-int32_t MediaKeySessionService::ProcessOfflineReleaseResponse(std::vector<uint8_t> &licenseId,
-    std::vector<uint8_t> &releaseResponse)
+int32_t MediaKeySessionService::ProcessOfflineReleaseResponse(
+    std::vector<uint8_t>& licenseId, std::vector<uint8_t>& releaseResponse)
 {
     DRM_INFO_LOG("ProcessOfflineReleaseResponse enter.");
     int32_t ret = DRM_OK;
     std::lock_guard<std::recursive_mutex> lock(sessionMutex_);
-    DRM_CHECK_AND_RETURN_RET_LOG(hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR,
-        "hdiMediaKeySession_ is nullptr!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR, "hdiMediaKeySession_ is nullptr!");
 
     ret = hdiMediaKeySession_->ProcessOfflineReleaseResponse(licenseId, releaseResponse);
     if (ret != DRM_OK) {
@@ -192,13 +192,13 @@ int32_t MediaKeySessionService::ProcessOfflineReleaseResponse(std::vector<uint8_
     return ret;
 }
 
-int32_t MediaKeySessionService::CheckMediaKeyStatus(std::map<std::string, std::string> &licenseStatus)
+int32_t MediaKeySessionService::CheckMediaKeyStatus(std::map<std::string, std::string>& licenseStatus)
 {
     DRM_INFO_LOG("CheckMediaKeyStatus enter.");
     int32_t ret = DRM_OK;
     std::lock_guard<std::recursive_mutex> lock(sessionMutex_);
-    DRM_CHECK_AND_RETURN_RET_LOG(hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR,
-        "hdiMediaKeySession_ is nullptr!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR, "hdiMediaKeySession_ is nullptr!");
     std::map<std::string, std::string> mp;
     ret = hdiMediaKeySession_->CheckMediaKeyStatus(mp);
     if (ret != DRM_OK) {
@@ -217,13 +217,13 @@ int32_t MediaKeySessionService::CheckMediaKeyStatus(std::map<std::string, std::s
     return ret;
 }
 
-int32_t MediaKeySessionService::RestoreOfflineMediaKeys(std::vector<uint8_t> &licenseId)
+int32_t MediaKeySessionService::RestoreOfflineMediaKeys(std::vector<uint8_t>& licenseId)
 {
     DRM_INFO_LOG("RestoreOfflineMediaKeys enter.");
     int32_t ret = DRM_OK;
     std::lock_guard<std::recursive_mutex> lock(sessionMutex_);
-    DRM_CHECK_AND_RETURN_RET_LOG(hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR,
-        "hdiMediaKeySession_ is nullptr!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR, "hdiMediaKeySession_ is nullptr!");
     ret = hdiMediaKeySession_->RestoreOfflineMediaKeys(licenseId);
     if (ret != DRM_OK) {
         DRM_ERR_LOG("RestoreOfflineMediaKeys failed.");
@@ -237,8 +237,8 @@ int32_t MediaKeySessionService::ClearMediaKeys()
     DRM_INFO_LOG("ClearMediaKeys enter.");
     int32_t ret = DRM_OK;
     std::lock_guard<std::recursive_mutex> lock(sessionMutex_);
-    DRM_CHECK_AND_RETURN_RET_LOG(hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR,
-        "hdiMediaKeySession_ is nullptr!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR, "hdiMediaKeySession_ is nullptr!");
     ret = hdiMediaKeySession_->ClearMediaKeys();
     if (ret != DRM_OK) {
         DRM_ERR_LOG("ClearMediaKeys failed.");
@@ -248,13 +248,13 @@ int32_t MediaKeySessionService::ClearMediaKeys()
 }
 
 int32_t MediaKeySessionService::GetContentProtectionLevel(
-    IMediaKeySessionService::ContentProtectionLevel *securityLevel)
+    IMediaKeySessionService::ContentProtectionLevel* securityLevel)
 {
     DRM_INFO_LOG("GetContentProtectionLevel enter.");
     int32_t ret = DRM_OK;
     std::lock_guard<std::recursive_mutex> lock(sessionMutex_);
-    DRM_CHECK_AND_RETURN_RET_LOG(hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR,
-        "hdiMediaKeySession_ is nullptr!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR, "hdiMediaKeySession_ is nullptr!");
     OHOS::HDI::Drm::V1_0::ContentProtectionLevel level;
     ret = hdiMediaKeySession_->GetContentProtectionLevel(level);
     if (ret != DRM_OK) {
@@ -265,7 +265,7 @@ int32_t MediaKeySessionService::GetContentProtectionLevel(
     return ret;
 }
 
-int32_t MediaKeySessionService::GetMediaDecryptModule(sptr<IMediaDecryptModuleService> &decryptModule)
+int32_t MediaKeySessionService::GetMediaDecryptModule(sptr<IMediaDecryptModuleService>& decryptModule)
 {
     DrmTrace trace("GetMediaDecryptModule");
     DRM_INFO_LOG("GetMediaDecryptModule enter.");
@@ -296,7 +296,7 @@ int32_t MediaKeySessionService::GetMediaDecryptModule(sptr<IMediaDecryptModuleSe
     }
 }
 
-int32_t MediaKeySessionService::RequireSecureDecoderModule(std::string &mimeType, bool *status)
+int32_t MediaKeySessionService::RequireSecureDecoderModule(std::string& mimeType, bool* status)
 {
     DRM_INFO_LOG("RequireSecureDecoderModule enter.");
 
@@ -304,8 +304,8 @@ int32_t MediaKeySessionService::RequireSecureDecoderModule(std::string &mimeType
     (void)mimeType;
     (void)status;
     std::lock_guard<std::recursive_mutex> lock(sessionMutex_);
-    DRM_CHECK_AND_RETURN_RET_LOG(hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR,
-        "hdiMediaKeySession_ is nullptr!");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        hdiMediaKeySession_ != nullptr, DRM_SERVICE_FATAL_ERROR, "hdiMediaKeySession_ is nullptr!");
     bool decoderModuleStatus = false;
     ret = hdiMediaKeySession_->RequiresSecureDecoderModule(mimeType, decoderModuleStatus);
     if (ret != DRM_OK) {
@@ -316,7 +316,7 @@ int32_t MediaKeySessionService::RequireSecureDecoderModule(std::string &mimeType
     return ret;
 }
 
-int32_t MediaKeySessionService::SetCallback(sptr<IMediaKeySessionServiceCallback> &callback)
+int32_t MediaKeySessionService::SetCallback(sptr<IMediaKeySessionServiceCallback>& callback)
 {
     DRM_INFO_LOG("SetCallback enter.");
     std::lock_guard<std::recursive_mutex> lock(sessionMutex_);
@@ -332,8 +332,8 @@ int32_t MediaKeySessionService::SetCallback(sptr<IMediaKeySessionServiceCallback
     return DRM_OPERATION_NOT_ALLOWED;
 }
 
-int32_t MediaKeySessionService::SendEvent(OHOS::HDI::Drm::V1_0::EventType eventType, int32_t extra,
-    const std::vector<uint8_t> &data)
+int32_t MediaKeySessionService::SendEvent(
+    OHOS::HDI::Drm::V1_0::EventType eventType, int32_t extra, const std::vector<uint8_t>& data)
 {
     DRM_INFO_LOG("SendEvent.");
     std::lock_guard<std::recursive_mutex> lock(sessionMutex_);
@@ -345,7 +345,7 @@ int32_t MediaKeySessionService::SendEvent(OHOS::HDI::Drm::V1_0::EventType eventT
 }
 
 int32_t MediaKeySessionService::SendEventKeyChange(
-    const std::map<std::vector<uint8_t>, OHOS::HDI::Drm::V1_0::MediaKeySessionKeyStatus> &keyStatus,
+    const std::map<std::vector<uint8_t>, OHOS::HDI::Drm::V1_0::MediaKeySessionKeyStatus>& keyStatus,
     bool hasNewGoodLicense)
 {
     DRM_INFO_LOG("SendEventKeyChange.");
@@ -368,5 +368,5 @@ std::string MediaKeySessionService::GetDecryptModuleDumpInfo()
     }
     return "";
 }
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS

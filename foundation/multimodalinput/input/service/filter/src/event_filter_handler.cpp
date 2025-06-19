@@ -64,8 +64,8 @@ void EventFilterHandler::HandleTouchEvent(const std::shared_ptr<PointerEvent> po
 }
 #endif // OHOS_BUILD_ENABLE_TOUCH
 
-int32_t EventFilterHandler::AddInputEventFilter(sptr<IEventFilter> filter,
-    int32_t filterId, int32_t priority, uint32_t deviceTags, int32_t clientPid)
+int32_t EventFilterHandler::AddInputEventFilter(
+    sptr<IEventFilter> filter, int32_t filterId, int32_t priority, uint32_t deviceTags, int32_t clientPid)
 {
     CALL_INFO_TRACE;
     std::lock_guard<std::mutex> guard(lockFilter_);
@@ -73,24 +73,28 @@ int32_t EventFilterHandler::AddInputEventFilter(sptr<IEventFilter> filter,
     MMI_HILOGI("Add filter,filterId:%{public}d,priority:%{public}d,clientPid:%{public}d,filters_ size:%{public}zu",
         filterId, priority, clientPid, filters_.size());
     std::weak_ptr<EventFilterHandler> weakPtr = shared_from_this();
-    auto deathCallback = [weakPtr, filterId, clientPid](const wptr<IRemoteObject> &object) {
+    auto deathCallback = [weakPtr, filterId, clientPid](const wptr<IRemoteObject>& object) {
         auto sharedPtr = weakPtr.lock();
         if (sharedPtr != nullptr) {
             auto ret = sharedPtr->RemoveInputEventFilter(filterId, clientPid);
             if (ret != RET_OK) {
-                MMI_HILOGW("Remove filter on dead return:%{public}d, filterId:%{public}d,clientPid:%{public}d",
-                    ret, filterId, clientPid);
-            } else {
-                MMI_HILOGW("Remove filter on dead success, filterId:%{public}d,clientPid:%{public}d",
+                MMI_HILOGW("Remove filter on dead return:%{public}d, filterId:%{public}d,clientPid:%{public}d", ret,
                     filterId, clientPid);
+            } else {
+                MMI_HILOGW(
+                    "Remove filter on dead success, filterId:%{public}d,clientPid:%{public}d", filterId, clientPid);
             }
         }
     };
     sptr<IRemoteObject::DeathRecipient> deathRecipient = new (std::nothrow) EventFilterDeathRecipient(deathCallback);
     CHKPR(deathRecipient, RET_ERR);
     filter->AsObject()->AddDeathRecipient(deathRecipient);
-    FilterInfo info { .filter = filter, .deathRecipient = deathRecipient, .filterId = filterId,
-        .priority = priority, .deviceTags = deviceTags, .clientPid = clientPid };
+    FilterInfo info { .filter = filter,
+        .deathRecipient = deathRecipient,
+        .filterId = filterId,
+        .priority = priority,
+        .deviceTags = deviceTags,
+        .clientPid = clientPid };
     auto it = filters_.cbegin();
     for (; it != filters_.cend(); ++it) {
         if (info.priority < it->priority) {
@@ -138,13 +142,13 @@ int32_t EventFilterHandler::RemoveInputEventFilter(int32_t filterId, int32_t cli
     return RET_OK;
 }
 
-void EventFilterHandler::Dump(int32_t fd, const std::vector<std::string> &args)
+void EventFilterHandler::Dump(int32_t fd, const std::vector<std::string>& args)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(lockFilter_);
     dprintf(fd, "Filter information:\n");
     dprintf(fd, "Filters: count=%d\n", filters_.size());
-    for (const auto &item : filters_) {
+    for (const auto& item : filters_) {
         dprintf(fd, "priority:%d | filterId:%d | Pid:%d\n", item.priority, item.filterId, item.clientPid);
     }
 }
@@ -164,7 +168,7 @@ bool EventFilterHandler::HandleKeyEventFilter(std::shared_ptr<KeyEvent> event)
     }
     std::shared_ptr<InputDevice> inputDevice = InputDevMgr->GetInputDevice(keyItems.front().GetDeviceId());
     CHKPF(inputDevice);
-    for (auto &i: filters_) {
+    for (auto& i : filters_) {
         if (!inputDevice->HasCapability(i.deviceTags)) {
             continue;
         }
@@ -192,7 +196,7 @@ bool EventFilterHandler::HandlePointerEventFilter(std::shared_ptr<PointerEvent> 
     }
     std::shared_ptr<InputDevice> inputDevice = InputDevMgr->GetInputDevice(pointerItem.GetDeviceId());
     CHKPF(inputDevice);
-    for (auto &i: filters_) {
+    for (auto& i : filters_) {
         if (!inputDevice->HasCapability(i.deviceTags)) {
             continue;
         }

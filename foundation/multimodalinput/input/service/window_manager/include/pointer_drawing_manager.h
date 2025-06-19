@@ -49,11 +49,11 @@ public:
     PointerDrawingManager();
     DISALLOW_COPY_AND_MOVE(PointerDrawingManager);
     ~PointerDrawingManager() override = default;
-    void DrawPointer(int32_t displayId, int32_t physicalX, int32_t physicalY,
-        const PointerStyle pointerStyle, Direction direction) override;
+    void DrawPointer(int32_t displayId, int32_t physicalX, int32_t physicalY, const PointerStyle pointerStyle,
+        Direction direction) override;
     void UpdateDisplayInfo(const DisplayInfo& displayInfo) override;
     void OnDisplayInfo(const DisplayGroupInfo& displayGroupInfo) override;
-    void OnWindowInfo(const WinInfo &info) override;
+    void OnWindowInfo(const WinInfo& info) override;
     void UpdatePointerDevice(bool hasPointerDevice, bool isPointerVisible, bool isHotPlug) override;
     bool Init() override;
     int32_t SetPointerColor(int32_t color) override;
@@ -61,17 +61,17 @@ public:
     void DeletePointerVisible(int32_t pid) override;
     int32_t SetPointerVisible(int32_t pid, bool visible, int32_t priority) override;
     bool GetPointerVisible(int32_t pid) override;
-    int32_t SetPointerStyle(int32_t pid, int32_t windowId, PointerStyle pointerStyle,
-        bool isUiExtension = false) override;
+    int32_t SetPointerStyle(
+        int32_t pid, int32_t windowId, PointerStyle pointerStyle, bool isUiExtension = false) override;
     int32_t ClearWindowPointerStyle(int32_t pid, int32_t windowId) override;
-    int32_t GetPointerStyle(int32_t pid, int32_t windowId, PointerStyle &pointerStyle,
-        bool isUiExtension = false) override;
+    int32_t GetPointerStyle(
+        int32_t pid, int32_t windowId, PointerStyle& pointerStyle, bool isUiExtension = false) override;
     int32_t SetPointerSize(int32_t size) override;
     int32_t GetPointerSize() override;
     void DrawPointerStyle(const PointerStyle& pointerStyle) override;
     bool IsPointerVisible() override;
     void SetPointerLocation(int32_t x, int32_t y) override;
-    void AdjustMouseFocus(Direction direction, ICON_TYPE iconType, int32_t &physicalX, int32_t &physicalY);
+    void AdjustMouseFocus(Direction direction, ICON_TYPE iconType, int32_t& physicalX, int32_t& physicalY);
     void SetMouseDisplayState(bool state) override;
     bool GetMouseDisplayState() const override;
     int32_t SetCustomCursor(void* pixelMap, int32_t pid, int32_t windowId, int32_t focusX, int32_t focusY) override;
@@ -81,6 +81,7 @@ public:
     IconStyle GetIconStyle(const MOUSE_ICON mouseStyle) override;
     bool HasMagicCursor();
     int32_t DrawCursor(const MOUSE_ICON mouseStyle);
+
 private:
     IconStyle GetIconType(MOUSE_ICON mouseIcon);
     void DrawLoadingPointerStyle(const MOUSE_ICON mouseStyle);
@@ -88,11 +89,11 @@ private:
     void CreatePointerWindow(int32_t displayId, int32_t physicalX, int32_t physicalY, Direction direction);
     sptr<OHOS::Surface> GetLayer();
     sptr<OHOS::SurfaceBuffer> GetSurfaceBuffer(sptr<OHOS::Surface> layer) const;
-    void DoDraw(uint8_t *addr, uint32_t width, uint32_t height, const MOUSE_ICON mouseStyle = MOUSE_ICON::DEFAULT);
-    void DrawPixelmap(OHOS::Rosen::Drawing::Canvas &canvas, const MOUSE_ICON mouseStyle);
+    void DoDraw(uint8_t* addr, uint32_t width, uint32_t height, const MOUSE_ICON mouseStyle = MOUSE_ICON::DEFAULT);
+    void DrawPixelmap(OHOS::Rosen::Drawing::Canvas& canvas, const MOUSE_ICON mouseStyle);
     void DrawManager();
-    void FixCursorPosition(int32_t &physicalX, int32_t &physicalY);
-    std::shared_ptr<OHOS::Media::PixelMap> DecodeImageToPixelMap(const std::string &imagePath);
+    void FixCursorPosition(int32_t& physicalX, int32_t& physicalY);
+    std::shared_ptr<OHOS::Media::PixelMap> DecodeImageToPixelMap(const std::string& imagePath);
     void UpdatePointerVisible();
     int32_t UpdateDefaultPointerStyle(int32_t pid, int32_t windowId, PointerStyle style, bool isUiExtension = false);
     void CheckMouseIconPath();
@@ -100,14 +101,14 @@ private:
     int32_t InitLayer(const MOUSE_ICON mouseStyle);
     int32_t SetPointerStylePreference(PointerStyle pointerStyle);
     void UpdateMouseStyle();
-    int32_t UpdateCursorProperty(void* pixelMap, const int32_t &focusX, const int32_t &focusY);
+    int32_t UpdateCursorProperty(void* pixelMap, const int32_t& focusX, const int32_t& focusY);
     void RotateDegree(Direction direction);
-    void DrawMovePointer(int32_t displayId, int32_t physicalX, int32_t physicalY,
-        const PointerStyle pointerStyle, Direction direction);
-    void AdjustMouseFocusByDirection0(ICON_TYPE iconType, int32_t &physicalX, int32_t &physicalY);
-    void AdjustMouseFocusByDirection90(ICON_TYPE iconType, int32_t &physicalX, int32_t &physicalY);
-    void AdjustMouseFocusByDirection180(ICON_TYPE iconType, int32_t &physicalX, int32_t &physicalY);
-    void AdjustMouseFocusByDirection270(ICON_TYPE iconType, int32_t &physicalX, int32_t &physicalY);
+    void DrawMovePointer(
+        int32_t displayId, int32_t physicalX, int32_t physicalY, const PointerStyle pointerStyle, Direction direction);
+    void AdjustMouseFocusByDirection0(ICON_TYPE iconType, int32_t& physicalX, int32_t& physicalY);
+    void AdjustMouseFocusByDirection90(ICON_TYPE iconType, int32_t& physicalX, int32_t& physicalY);
+    void AdjustMouseFocusByDirection180(ICON_TYPE iconType, int32_t& physicalX, int32_t& physicalY);
+    void AdjustMouseFocusByDirection270(ICON_TYPE iconType, int32_t& physicalX, int32_t& physicalY);
     void CreatePointerSwiftObserver(isMagicCursor& item);
     int32_t GetIndependentPixels();
     int32_t SwitchPointerStyle();

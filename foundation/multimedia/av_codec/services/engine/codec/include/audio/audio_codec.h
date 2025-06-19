@@ -27,7 +27,7 @@ namespace MediaAVCodec {
 class AudioCodec;
 class AudioCodecCallback : public Media::AudioBaseCodecCallback {
 public:
-    AudioCodecCallback(const std::shared_ptr<AudioCodec> &codec) : codec_(codec) {}
+    AudioCodecCallback(const std::shared_ptr<AudioCodec>& codec) : codec_(codec) {}
     virtual ~AudioCodecCallback()
     {
         codec_ = nullptr;
@@ -35,7 +35,7 @@ public:
 
     void OnError(Media::CodecErrorType errorType, int32_t errorCode) override;
 
-    void OnOutputBufferDone(const std::shared_ptr<AVBuffer> &outputBuffer) override;
+    void OnOutputBufferDone(const std::shared_ptr<AVBuffer>& outputBuffer) override;
 
 private:
     std::shared_ptr<AudioCodec> codec_;
@@ -46,27 +46,27 @@ public:
     {
         mediaCodec_ = std::make_shared<Media::MediaCodec>();
     }
-    int32_t CreateCodecByName(const std::string &name) override
+    int32_t CreateCodecByName(const std::string& name) override
     {
         return StatusToAVCodecServiceErrCode(static_cast<Media::Status>(mediaCodec_->Init(name)));
     }
 
-    int32_t Configure(const std::shared_ptr<Media::Meta> &meta) override
+    int32_t Configure(const std::shared_ptr<Media::Meta>& meta) override
     {
         return StatusToAVCodecServiceErrCode(static_cast<Media::Status>(mediaCodec_->Configure(meta)));
     }
-    int32_t SetOutputBufferQueue(const sptr<Media::AVBufferQueueProducer> &bufferQueueProducer) override
+    int32_t SetOutputBufferQueue(const sptr<Media::AVBufferQueueProducer>& bufferQueueProducer) override
     {
         return StatusToAVCodecServiceErrCode(
             static_cast<Media::Status>(mediaCodec_->SetOutputBufferQueue(bufferQueueProducer)));
     }
 
-    int32_t SetCodecCallback(const std::shared_ptr<Media::CodecCallback> &codecCallback)
+    int32_t SetCodecCallback(const std::shared_ptr<Media::CodecCallback>& codecCallback)
     {
         return StatusToAVCodecServiceErrCode(static_cast<Media::Status>(mediaCodec_->SetCodecCallback(codecCallback)));
     }
 
-    int32_t SetCallback(const std::shared_ptr<MediaCodecCallback> &codecCallback) override
+    int32_t SetCallback(const std::shared_ptr<MediaCodecCallback>& codecCallback) override
     {
         callback_ = codecCallback;
         std::shared_ptr<Media::AudioBaseCodecCallback> mediaCallback =
@@ -114,28 +114,28 @@ public:
         return StatusToAVCodecServiceErrCode(static_cast<Media::Status>(mediaCodec_->NotifyEos()));
     }
 
-    int32_t SetParameter(const std::shared_ptr<Media::Meta> &parameter) override
+    int32_t SetParameter(const std::shared_ptr<Media::Meta>& parameter) override
     {
         return StatusToAVCodecServiceErrCode(static_cast<Media::Status>(mediaCodec_->SetParameter(parameter)));
     }
 
-    int32_t GetOutputFormat(std::shared_ptr<Media::Meta> &parameter) override
+    int32_t GetOutputFormat(std::shared_ptr<Media::Meta>& parameter) override
     {
         return StatusToAVCodecServiceErrCode(static_cast<Media::Status>(mediaCodec_->GetOutputFormat(parameter)));
     }
 
-    int32_t Configure(const MediaAVCodec::Format &format) override
+    int32_t Configure(const MediaAVCodec::Format& format) override
     {
         (void)format;
         return 0;
     }
-    int32_t SetParameter(const MediaAVCodec::Format &format) override
+    int32_t SetParameter(const MediaAVCodec::Format& format) override
     {
         (void)format;
         return 0;
     }
 
-    int32_t GetOutputFormat(MediaAVCodec::Format &format) override
+    int32_t GetOutputFormat(MediaAVCodec::Format& format) override
     {
         (void)format;
         return 0;
@@ -164,7 +164,7 @@ public:
         }
     }
 
-    void OnOutputBufferDone(const std::shared_ptr<AVBuffer> &outputBuffer)
+    void OnOutputBufferDone(const std::shared_ptr<AVBuffer>& outputBuffer)
     {
         if (callback_) {
             callback_->OnOutputBufferAvailable(0, outputBuffer);
@@ -172,8 +172,8 @@ public:
     }
 
 #ifdef SUPPORT_DRM
-    int32_t SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-                                     const bool svpFlag) override
+    int32_t SetAudioDecryptionConfig(
+        const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag) override
     {
         return StatusToAVCodecServiceErrCode(
             static_cast<Media::Status>(mediaCodec_->SetAudioDecryptionConfig(keySession, svpFlag)));
@@ -192,7 +192,7 @@ void AudioCodecCallback::OnError(Media::CodecErrorType errorType, int32_t errorC
     }
 }
 
-void AudioCodecCallback::OnOutputBufferDone(const std::shared_ptr<AVBuffer> &outputBuffer)
+void AudioCodecCallback::OnOutputBufferDone(const std::shared_ptr<AVBuffer>& outputBuffer)
 {
     if (codec_) {
         codec_->OnOutputBufferDone(outputBuffer);

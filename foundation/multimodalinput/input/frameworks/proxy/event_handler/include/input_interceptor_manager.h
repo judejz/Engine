@@ -27,6 +27,7 @@ namespace OHOS {
 namespace MMI {
 class InputInterceptorManager final : public InputHandlerManager {
     DECLARE_DELAYED_SINGLETON(InputInterceptorManager);
+
 public:
     DISALLOW_COPY_AND_MOVE(InputInterceptorManager);
     int32_t AddInterceptor(std::shared_ptr<IInputEventConsumer> interceptor, HandleEventType eventType);

@@ -29,8 +29,7 @@ class ACE_EXPORT RectPaintMethod : public ShapePaintMethod {
 public:
     RectPaintMethod() = default;
     RectPaintMethod(
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
+        const RefPtr<ShapePaintProperty>& shapePaintProperty, const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
         : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier)
     {}
     ~RectPaintMethod() override = default;
@@ -58,11 +57,11 @@ public:
         rect_.SetOffset(rectPaintProperty->GetContentOffset());
 
         return [rect = rect_, rectPaintProperty, paintWrapper](RSCanvas& canvas) {
-                    RectPainter::DrawRect(canvas, rect, *rectPaintProperty);
-                    if (paintWrapper) {
-                        paintWrapper->FlushOverlayModifier();
-                    }
-                };
+            RectPainter::DrawRect(canvas, rect, *rectPaintProperty);
+            if (paintWrapper) {
+                paintWrapper->FlushOverlayModifier();
+            }
+        };
     }
 
 private:

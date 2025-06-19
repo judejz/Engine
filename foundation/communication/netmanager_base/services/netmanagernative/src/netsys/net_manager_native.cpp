@@ -31,23 +31,19 @@ using namespace OHOS::NetManagerStandard::CommonUtils;
 namespace OHOS {
 namespace nmd {
 namespace {
-constexpr const char *TUN_CARD_NAME = "vpn-tun";
-constexpr const char *TCP_RMEM_PROC_FILE = "/proc/sys/net/ipv4/tcp_rmem";
-constexpr const char *TCP_WMEM_PROC_FILE = "/proc/sys/net/ipv4/tcp_wmem";
+constexpr const char* TUN_CARD_NAME = "vpn-tun";
+constexpr const char* TCP_RMEM_PROC_FILE = "/proc/sys/net/ipv4/tcp_rmem";
+constexpr const char* TCP_WMEM_PROC_FILE = "/proc/sys/net/ipv4/tcp_wmem";
 constexpr uint32_t TCP_BUFFER_SIZES_TYPE = 2;
 constexpr uint32_t MAX_TCP_BUFFER_SIZES_COUNT = 6;
 } // namespace
 
 NetManagerNative::NetManagerNative()
-    : bandwidthManager_(std::make_shared<BandwidthManager>()),
-      connManager_(std::make_shared<ConnManager>()),
-      firewallManager_(std::make_shared<FirewallManager>()),
-      routeManager_(std::make_shared<RouteManager>()),
-      interfaceManager_(std::make_shared<InterfaceManager>()),
-      sharingManager_(std::make_shared<SharingManager>()),
+    : bandwidthManager_(std::make_shared<BandwidthManager>()), connManager_(std::make_shared<ConnManager>()),
+      firewallManager_(std::make_shared<FirewallManager>()), routeManager_(std::make_shared<RouteManager>()),
+      interfaceManager_(std::make_shared<InterfaceManager>()), sharingManager_(std::make_shared<SharingManager>()),
       dnsManager_(std::make_shared<DnsManager>())
-{
-}
+{}
 
 void NetManagerNative::GetOriginInterfaceIndex()
 {
@@ -86,8 +82,8 @@ int32_t NetManagerNative::SetInternetPermission(uint32_t uid, uint8_t allow, uin
 
 int32_t NetManagerNative::NetworkCreatePhysical(int32_t netId, int32_t permission)
 {
-    return connManager_->CreatePhysicalNetwork(static_cast<uint16_t>(netId),
-                                               static_cast<NetworkPermission>(permission));
+    return connManager_->CreatePhysicalNetwork(
+        static_cast<uint16_t>(netId), static_cast<NetworkPermission>(permission));
 }
 
 int32_t NetManagerNative::NetworkCreateVirtual(int32_t netId, bool hasDns)
@@ -102,8 +98,8 @@ int32_t NetManagerNative::NetworkDestroy(int32_t netId)
     return ret;
 }
 
-int32_t NetManagerNative::CreateVnic(uint16_t mtu, const std::string &tunAddr, int32_t prefix,
-                                     const std::set<int32_t> &uids)
+int32_t NetManagerNative::CreateVnic(
+    uint16_t mtu, const std::string& tunAddr, int32_t prefix, const std::set<int32_t>& uids)
 {
     return VnicManager::GetInstance().CreateVnic(mtu, tunAddr, prefix, uids);
 }
@@ -113,13 +109,13 @@ int32_t NetManagerNative::DestroyVnic()
     return VnicManager::GetInstance().DestroyVnic();
 }
 
-int32_t NetManagerNative::NetworkAddUids(int32_t netId, const std::vector<UidRange> &uidRanges)
+int32_t NetManagerNative::NetworkAddUids(int32_t netId, const std::vector<UidRange>& uidRanges)
 {
     dnsManager_->AddUidRange(netId, uidRanges);
     return connManager_->AddUidsToNetwork(netId, uidRanges);
 }
 
-int32_t NetManagerNative::NetworkDelUids(int32_t netId, const std::vector<UidRange> &uidRanges)
+int32_t NetManagerNative::NetworkDelUids(int32_t netId, const std::vector<UidRange>& uidRanges)
 {
     dnsManager_->DelUidRange(netId, uidRanges);
     return connManager_->RemoveUidsFromNetwork(netId, uidRanges);
@@ -148,14 +144,14 @@ int32_t NetManagerNative::DelInterfaceAddress(std::string ifName, std::string ad
     return interfaceManager_->DelAddress(ifName.c_str(), addrString.c_str(), prefixLength);
 }
 
-int32_t NetManagerNative::DelInterfaceAddress(std::string ifName, std::string addrString, int32_t prefixLength,
-                                              const std::string &netCapabilities)
+int32_t NetManagerNative::DelInterfaceAddress(
+    std::string ifName, std::string addrString, int32_t prefixLength, const std::string& netCapabilities)
 {
     return interfaceManager_->DelAddress(ifName.c_str(), addrString.c_str(), prefixLength, netCapabilities);
 }
 
-int32_t NetManagerNative::NetworkAddRoute(int32_t netId, std::string interfaceName, std::string destination,
-                                          std::string nextHop)
+int32_t NetManagerNative::NetworkAddRoute(
+    int32_t netId, std::string interfaceName, std::string destination, std::string nextHop)
 {
     auto ret = connManager_->AddRoute(netId, interfaceName, destination, nextHop);
     if (!ret) {
@@ -164,8 +160,8 @@ int32_t NetManagerNative::NetworkAddRoute(int32_t netId, std::string interfaceNa
     return ret;
 }
 
-int32_t NetManagerNative::NetworkRemoveRoute(int32_t netId, std::string interfaceName, std::string destination,
-                                             std::string nextHop)
+int32_t NetManagerNative::NetworkRemoveRoute(
+    int32_t netId, std::string interfaceName, std::string destination, std::string nextHop)
 {
     return connManager_->RemoveRoute(netId, interfaceName, destination, nextHop);
 }
@@ -221,7 +217,7 @@ int32_t NetManagerNative::SetInterfaceMtu(std::string ifName, int32_t mtuValue)
     return VpnManager::GetInstance().SetVpnMtu(ifName, mtuValue);
 }
 
-int32_t NetManagerNative::SetTcpBufferSizes(const std::string &tcpBufferSizes)
+int32_t NetManagerNative::SetTcpBufferSizes(const std::string& tcpBufferSizes)
 {
     NETNATIVE_LOGI("tcpBufferSizes:%{public}s", tcpBufferSizes.c_str());
     const std::vector<std::string> vTcpBufferSizes = Split(tcpBufferSizes, ",");
@@ -243,7 +239,7 @@ int32_t NetManagerNative::SetTcpBufferSizes(const std::string &tcpBufferSizes)
     return 0;
 }
 
-int32_t NetManagerNative::InterfaceSetIpAddress(const std::string &ifaceName, const std::string &ipAddress)
+int32_t NetManagerNative::InterfaceSetIpAddress(const std::string& ifaceName, const std::string& ipAddress)
 {
     return InterfaceManager::SetIpAddress(ifaceName.c_str(), ipAddress.c_str());
 }
@@ -271,14 +267,14 @@ int32_t NetManagerNative::NetworkRemoveRouteParcel(int32_t netId, RouteInfoParce
     return connManager_->RemoveRoute(netId, parcel.ifName, parcel.destination, parcel.nextHop);
 }
 
-int32_t NetManagerNative::SetProcSysNet(int32_t family, int32_t which, const std::string ifname,
-                                        const std::string parameter, const std::string value)
+int32_t NetManagerNative::SetProcSysNet(
+    int32_t family, int32_t which, const std::string ifname, const std::string parameter, const std::string value)
 {
     return 0;
 }
 
-int32_t NetManagerNative::GetProcSysNet(int32_t family, int32_t which, const std::string ifname,
-                                        const std::string parameter, std::string *value)
+int32_t NetManagerNative::GetProcSysNet(
+    int32_t family, int32_t which, const std::string ifname, const std::string parameter, std::string* value)
 {
     return 0;
 }
@@ -325,56 +321,54 @@ int64_t NetManagerNative::GetIfaceTxBytes(std::string interfaceName)
     return interfaceTraffic.txBytes;
 }
 
-int32_t NetManagerNative::IpEnableForwarding(const std::string &requester)
+int32_t NetManagerNative::IpEnableForwarding(const std::string& requester)
 {
     return sharingManager_->IpEnableForwarding(requester);
 }
 
-int32_t NetManagerNative::SetIpv6PrivacyExtensions(const std::string &interfaceName, const uint32_t on)
+int32_t NetManagerNative::SetIpv6PrivacyExtensions(const std::string& interfaceName, const uint32_t on)
 {
     return sharingManager_->SetIpv6PrivacyExtensions(interfaceName, on);
 }
 
-int32_t NetManagerNative::SetEnableIpv6(const std::string &interfaceName, const uint32_t on)
+int32_t NetManagerNative::SetEnableIpv6(const std::string& interfaceName, const uint32_t on)
 {
     return sharingManager_->SetEnableIpv6(interfaceName, on);
 }
 
-int32_t NetManagerNative::IpDisableForwarding(const std::string &requester)
+int32_t NetManagerNative::IpDisableForwarding(const std::string& requester)
 {
     return sharingManager_->IpDisableForwarding(requester);
 }
 
-int32_t NetManagerNative::EnableNat(const std::string &downstreamIface, const std::string &upstreamIface)
+int32_t NetManagerNative::EnableNat(const std::string& downstreamIface, const std::string& upstreamIface)
 {
     return sharingManager_->EnableNat(downstreamIface, upstreamIface);
 }
 
-int32_t NetManagerNative::DisableNat(const std::string &downstreamIface, const std::string &upstreamIface)
+int32_t NetManagerNative::DisableNat(const std::string& downstreamIface, const std::string& upstreamIface)
 {
     return sharingManager_->DisableNat(downstreamIface, upstreamIface);
 }
 
-int32_t NetManagerNative::IpfwdAddInterfaceForward(const std::string &fromIface, const std::string &toIface)
+int32_t NetManagerNative::IpfwdAddInterfaceForward(const std::string& fromIface, const std::string& toIface)
 {
     return sharingManager_->IpfwdAddInterfaceForward(fromIface, toIface);
 }
 
-int32_t NetManagerNative::IpfwdRemoveInterfaceForward(const std::string &fromIface, const std::string &toIface)
+int32_t NetManagerNative::IpfwdRemoveInterfaceForward(const std::string& fromIface, const std::string& toIface)
 {
     return sharingManager_->IpfwdRemoveInterfaceForward(fromIface, toIface);
 }
 
 int32_t NetManagerNative::DnsSetResolverConfig(uint16_t netId, uint16_t baseTimeoutMsec, uint8_t retryCount,
-                                               const std::vector<std::string> &servers,
-                                               const std::vector<std::string> &domains)
+    const std::vector<std::string>& servers, const std::vector<std::string>& domains)
 {
     return dnsManager_->SetResolverConfig(netId, baseTimeoutMsec, retryCount, servers, domains);
 }
 
-int32_t NetManagerNative::DnsGetResolverConfig(uint16_t netId, std::vector<std::string> &servers,
-                                               std::vector<std::string> &domains, uint16_t &baseTimeoutMsec,
-                                               uint8_t &retryCount)
+int32_t NetManagerNative::DnsGetResolverConfig(uint16_t netId, std::vector<std::string>& servers,
+    std::vector<std::string>& domains, uint16_t& baseTimeoutMsec, uint8_t& retryCount)
 {
     return dnsManager_->GetResolverConfig(netId, servers, domains, baseTimeoutMsec, retryCount);
 }
@@ -394,12 +388,12 @@ int32_t NetManagerNative::BandwidthEnableDataSaver(bool enable)
     return bandwidthManager_->EnableDataSaver(enable);
 }
 
-int32_t NetManagerNative::BandwidthSetIfaceQuota(const std::string &ifName, int64_t bytes)
+int32_t NetManagerNative::BandwidthSetIfaceQuota(const std::string& ifName, int64_t bytes)
 {
     return bandwidthManager_->SetIfaceQuota(ifName, bytes);
 }
 
-int32_t NetManagerNative::BandwidthRemoveIfaceQuota(const std::string &ifName)
+int32_t NetManagerNative::BandwidthRemoveIfaceQuota(const std::string& ifName)
 {
     return bandwidthManager_->RemoveIfaceQuota(ifName);
 }
@@ -424,13 +418,13 @@ int32_t NetManagerNative::BandwidthRemoveAllowedList(uint32_t uid)
     return bandwidthManager_->RemoveAllowedList(uid);
 }
 
-int32_t NetManagerNative::FirewallSetUidsAllowedListChain(uint32_t chain, const std::vector<uint32_t> &uids)
+int32_t NetManagerNative::FirewallSetUidsAllowedListChain(uint32_t chain, const std::vector<uint32_t>& uids)
 {
     auto chainType = static_cast<NetManagerStandard::ChainType>(chain);
     return firewallManager_->SetUidsAllowedListChain(chainType, uids);
 }
 
-int32_t NetManagerNative::FirewallSetUidsDeniedListChain(uint32_t chain, const std::vector<uint32_t> &uids)
+int32_t NetManagerNative::FirewallSetUidsDeniedListChain(uint32_t chain, const std::vector<uint32_t>& uids)
 {
     auto chainType = static_cast<NetManagerStandard::ChainType>(chain);
     return firewallManager_->SetUidsDeniedListChain(chainType, uids);
@@ -442,11 +436,11 @@ int32_t NetManagerNative::FirewallEnableChain(uint32_t chain, bool enable)
     return firewallManager_->EnableChain(chainType, enable);
 }
 
-int32_t NetManagerNative::FirewallSetUidRule(uint32_t chain, const std::vector<uint32_t> &uids, uint32_t firewallRule)
+int32_t NetManagerNative::FirewallSetUidRule(uint32_t chain, const std::vector<uint32_t>& uids, uint32_t firewallRule)
 {
     auto chainType = static_cast<NetManagerStandard::ChainType>(chain);
     auto rule = static_cast<NetManagerStandard::FirewallRule>(firewallRule);
-    for (auto &uid : uids) {
+    for (auto& uid : uids) {
         auto ret = firewallManager_->SetUidRule(chainType, uid, rule);
         if (ret != NetManagerStandard::NETMANAGER_SUCCESS) {
             return ret;
@@ -468,8 +462,8 @@ int32_t NetManagerNative::SetFirewallCurrentUserId(int32_t userId)
     return dnsManager_->SetFirewallCurrentUserId(userId);
 }
 
-int32_t NetManagerNative::SetFirewallRules(NetFirewallRuleType type,
-                                           const std::vector<sptr<NetFirewallBaseRule>> &ruleList, bool isFinish)
+int32_t NetManagerNative::SetFirewallRules(
+    NetFirewallRuleType type, const std::vector<sptr<NetFirewallBaseRule>>& ruleList, bool isFinish)
 {
     return dnsManager_->SetFirewallRules(type, ruleList, isFinish);
 }
@@ -480,13 +474,13 @@ int32_t NetManagerNative::ClearFirewallRules(NetFirewallRuleType type)
     return dnsManager_->ClearFirewallRules(type);
 }
 
-int32_t NetManagerNative::RegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback> &callback)
+int32_t NetManagerNative::RegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback>& callback)
 {
     NETNATIVE_LOG_D("NetManagerNative, RegisterNetFirewallCallback");
     return dnsManager_->RegisterNetFirewallCallback(callback);
 }
 
-int32_t NetManagerNative::UnRegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback> &callback)
+int32_t NetManagerNative::UnRegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback>& callback)
 {
     NETNATIVE_LOG_D("NetManagerNative, UnRegisterNetFirewallCallback");
     return dnsManager_->UnRegisterNetFirewallCallback(callback);
@@ -508,20 +502,19 @@ void NetManagerNative::StopDnsProxyListen()
     dnsManager_->StopDnsProxyListen();
 }
 
-int32_t NetManagerNative::DnsGetAddrInfo(const std::string &hostName, const std::string &serverName,
-                                         const AddrInfo &hints, uint16_t netId, std::vector<AddrInfo> &res)
+int32_t NetManagerNative::DnsGetAddrInfo(const std::string& hostName, const std::string& serverName,
+    const AddrInfo& hints, uint16_t netId, std::vector<AddrInfo>& res)
 {
     return dnsManager_->GetAddrInfo(hostName, serverName, hints, netId, res);
 }
 
-void NetManagerNative::GetDumpInfo(std::string &infos)
+void NetManagerNative::GetDumpInfo(std::string& infos)
 {
     connManager_->GetDumpInfos(infos);
     dnsManager_->GetDumpInfo(infos);
 }
 
-int32_t NetManagerNative::AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                       const std::string &ifName)
+int32_t NetManagerNative::AddStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName)
 {
     if (interfaceManager_ == nullptr) {
         NETNATIVE_LOGE("interfaceManager_ is nullptr");
@@ -531,8 +524,7 @@ int32_t NetManagerNative::AddStaticArp(const std::string &ipAddr, const std::str
     return interfaceManager_->AddStaticArp(ipAddr, macAddr, ifName);
 }
 
-int32_t NetManagerNative::DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                       const std::string &ifName)
+int32_t NetManagerNative::DelStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName)
 {
     if (interfaceManager_ == nullptr) {
         NETNATIVE_LOGE("interfaceManager_ is nullptr");
@@ -542,28 +534,28 @@ int32_t NetManagerNative::DelStaticArp(const std::string &ipAddr, const std::str
     return interfaceManager_->DelStaticArp(ipAddr, macAddr, ifName);
 }
 
-int32_t NetManagerNative::RegisterDnsResultCallback(const sptr<INetDnsResultCallback> &callback, uint32_t timeStep)
+int32_t NetManagerNative::RegisterDnsResultCallback(const sptr<INetDnsResultCallback>& callback, uint32_t timeStep)
 {
     return dnsManager_->RegisterDnsResultCallback(callback, timeStep);
 }
 
-int32_t NetManagerNative::UnregisterDnsResultCallback(const sptr<INetDnsResultCallback> &callback)
+int32_t NetManagerNative::UnregisterDnsResultCallback(const sptr<INetDnsResultCallback>& callback)
 {
     return dnsManager_->UnregisterDnsResultCallback(callback);
 }
 
-int32_t NetManagerNative::RegisterDnsHealthCallback(const sptr<INetDnsHealthCallback> &callback)
+int32_t NetManagerNative::RegisterDnsHealthCallback(const sptr<INetDnsHealthCallback>& callback)
 {
     return dnsManager_->RegisterDnsHealthCallback(callback);
 }
 
-int32_t NetManagerNative::UnregisterDnsHealthCallback(const sptr<INetDnsHealthCallback> &callback)
+int32_t NetManagerNative::UnregisterDnsHealthCallback(const sptr<INetDnsHealthCallback>& callback)
 {
     return dnsManager_->UnregisterDnsHealthCallback(callback);
 }
 
-int32_t NetManagerNative::SetNetworkAccessPolicy(uint32_t uid, NetworkAccessPolicy policy, bool reconfirmFlag,
-                                                 bool isBroker)
+int32_t NetManagerNative::SetNetworkAccessPolicy(
+    uint32_t uid, NetworkAccessPolicy policy, bool reconfirmFlag, bool isBroker)
 {
     return connManager_->SetNetworkAccessPolicy(uid, policy, reconfirmFlag, isBroker);
 }

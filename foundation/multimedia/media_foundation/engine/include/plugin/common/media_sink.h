@@ -30,9 +30,10 @@ public:
     ProtocolType GetProtocolType() const;
     std::string GetPath() const;
     int32_t GetFd() const;
+
 private:
     std::string path_ {};
-    int32_t fd_ {-1};
+    int32_t fd_ { -1 };
     ProtocolType protocolType_;
 };
 } // namespace Plugin

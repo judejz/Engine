@@ -23,7 +23,7 @@ using namespace OHOS::Media;
 namespace {
 const std::string DUMP_PARAM = "w";
 const std::string DUMP_FILE_NAME = "DumpBufferTest.es";
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -44,7 +44,7 @@ HWTEST_F(AVSharedMemoryPoolTest, ReleaseMemory, TestSize.Level1)
 {
     int32_t size = 0;
     std::shared_ptr<AVSharedMemoryPool> pool = std::make_shared<AVSharedMemoryPool>("releaseMemory");
-    AVSharedMemory *memory = nullptr;
+    AVSharedMemory* memory = nullptr;
     pool->ReleaseMemory(memory);
     bool result = pool->DoAcquireMemory(size, &memory);
     EXPECT_EQ(true, result);
@@ -59,7 +59,7 @@ HWTEST_F(AVSharedMemoryPoolTest, DoAcquireMemory, TestSize.Level1)
 {
     int32_t size = 0;
     std::shared_ptr<AVSharedMemoryPool> pool = std::make_shared<AVSharedMemoryPool>("doAcquireMemory");
-    AVSharedMemory *memory = nullptr;
+    AVSharedMemory* memory = nullptr;
     bool result = pool->DoAcquireMemory(size, &memory);
     EXPECT_EQ(true, result);
 }

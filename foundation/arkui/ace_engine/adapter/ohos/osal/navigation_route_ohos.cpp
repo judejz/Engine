@@ -46,9 +46,9 @@ void NavigationRouteOhos::InitRouteMap()
     }
     AppExecFwk::BundleInfo bundleInfo;
     if (bundleManager->GetBundleInfoForSelf(
-        static_cast<int32_t>(AppExecFwk::GetBundleInfoFlag::GET_BUNDLE_INFO_WITH_HAP_MODULE) +
-        static_cast<int32_t>(AppExecFwk::GetBundleInfoFlag::GET_BUNDLE_INFO_WITH_ROUTER_MAP),
-        bundleInfo) != 0) {
+            static_cast<int32_t>(AppExecFwk::GetBundleInfoFlag::GET_BUNDLE_INFO_WITH_HAP_MODULE) +
+                static_cast<int32_t>(AppExecFwk::GetBundleInfoFlag::GET_BUNDLE_INFO_WITH_ROUTER_MAP),
+            bundleInfo) != 0) {
         TAG_LOGE(AceLogTag::ACE_NAVIGATION, "get bundle info failed");
         return;
     }

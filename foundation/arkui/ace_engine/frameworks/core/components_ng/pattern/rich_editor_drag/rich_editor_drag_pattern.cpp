@@ -24,8 +24,8 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 
 namespace OHOS::Ace::NG {
-RefPtr<FrameNode> RichEditorDragPattern::CreateDragNode(const RefPtr<FrameNode>& hostNode,
-    const RichEditorDragInfo& info)
+RefPtr<FrameNode> RichEditorDragPattern::CreateDragNode(
+    const RefPtr<FrameNode>& hostNode, const RichEditorDragInfo& info)
 {
     CHECK_NULL_RETURN(hostNode, nullptr);
     auto hostPattern = hostNode->GetPattern<TextDragBase>();
@@ -92,7 +92,7 @@ RefPtr<FrameNode> RichEditorDragPattern::CreateDragNode(
         auto rect = rectsForPlaceholders.at(imageIndex);
 
         for (const auto& box : boxes) {
-            if (box.IsInRegion({rect.GetX() + rect.Width() / 2, rect.GetY() + rect.Height() / 2})) {
+            if (box.IsInRegion({ rect.GetX() + rect.Width() / 2, rect.GetY() + rect.Height() / 2 })) {
                 auto gestureHub = child->GetOrCreateGestureEventHub();
                 if (gestureHub) {
                     gestureHub->SetPixelMap(nullptr);

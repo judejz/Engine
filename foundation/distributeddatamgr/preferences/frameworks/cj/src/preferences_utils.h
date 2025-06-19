@@ -22,11 +22,9 @@
 
 namespace OHOS {
 namespace Preferences {
-    enum TagType {
-        TYPE_INT, TYPE_DOU, TYPE_STR, TYPE_BOOL, TYPE_BOOLARR, TYPE_DOUARR, TYPE_STRARR
-    };
+enum TagType { TYPE_INT, TYPE_DOU, TYPE_STR, TYPE_BOOL, TYPE_BOOLARR, TYPE_DOUARR, TYPE_STRARR };
 
-    char* MallocCString(const std::string& origin);
-}
-}
+char* MallocCString(const std::string& origin);
+} // namespace Preferences
+} // namespace OHOS
 #endif

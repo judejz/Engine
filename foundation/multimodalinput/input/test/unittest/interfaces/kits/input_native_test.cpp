@@ -498,7 +498,7 @@ HWTEST_F(InputNativeTest, InputNativeTest_IR_001, TestSize.Level1)
     ASSERT_EQ(bSizeBiggerZero, true);
 #else
     ASSERT_EQ("no support", "no support");
-#endif //OHOS_BUILD_ENABLE_INFRARED_EMITTER
+#endif // OHOS_BUILD_ENABLE_INFRARED_EMITTER
 }
 
 /**
@@ -512,12 +512,12 @@ HWTEST_F(InputNativeTest, InputNativeTest_IR_002, TestSize.Level1)
 #ifdef OHOS_BUILD_ENABLE_INFRARED_EMITTER
     InfraredEmitter::GetInstance()->InitInfraredEmitter();
     int64_t carrierFreq = 3800;
-    std::vector<int64_t> pattern = {0x01, 0x02, 0x03};
+    std::vector<int64_t> pattern = { 0x01, 0x02, 0x03 };
     bool bRet = InfraredEmitter::GetInstance()->Transmit(carrierFreq, pattern);
     ASSERT_EQ(bRet, true);
 #else
     ASSERT_EQ("no support", "no support");
-#endif //OHOS_BUILD_ENABLE_INFRARED_EMITTER
+#endif // OHOS_BUILD_ENABLE_INFRARED_EMITTER
 }
 } // namespace MMI
 } // namespace OHOS

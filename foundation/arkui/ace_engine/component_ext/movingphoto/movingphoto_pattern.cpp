@@ -36,7 +36,7 @@ constexpr float NORMAL_SCALE = 1.0f;
 constexpr float ZOOM_IN_SCALE = 1.1f;
 constexpr double NORMAL_PLAY_SPEED = 1.0;
 constexpr int32_t HALF = 2;
-}
+} // namespace
 MovingPhotoPattern::MovingPhotoPattern(const RefPtr<MovingPhotoController>& controller)
     : instanceId_(Container::CurrentId()), controller_(controller)
 {}
@@ -63,7 +63,7 @@ void MovingPhotoPattern::OnAttachToFrameNode()
     auto renderContext = host->GetRenderContext();
     CHECK_NULL_VOID(renderContext);
     static RenderContext::ContextParam param = { RenderContext::ContextType::HARDWARE_SURFACE, "MediaPlayerSurface",
-                                                 RenderContext::PatternType::VIDEO };
+        RenderContext::PatternType::VIDEO };
     renderContextForMediaPlayer_->InitContext(false, param);
     renderContext->UpdateBackgroundColor(Color::TRANSPARENT);
     renderContextForMediaPlayer_->UpdateBackgroundColor(Color::TRANSPARENT);
@@ -331,48 +331,58 @@ void MovingPhotoPattern::RegisterMediaPlayerEvent()
     auto movingPhotoPattern = WeakClaim(this);
 
     auto&& positionUpdatedEvent = [movingPhotoPattern, uiTaskExecutor](uint32_t currentPos) {
-        uiTaskExecutor.PostTask([movingPhotoPattern, currentPos] {
-            auto movingPhoto = movingPhotoPattern.Upgrade();
-            CHECK_NULL_VOID(movingPhoto);
-            ContainerScope scope(movingPhoto->instanceId_);
-            movingPhoto->OnPlayPositionChanged(currentPos);
-        }, "ArkUIMovingPhotoPositionChanged");
+        uiTaskExecutor.PostTask(
+            [movingPhotoPattern, currentPos] {
+                auto movingPhoto = movingPhotoPattern.Upgrade();
+                CHECK_NULL_VOID(movingPhoto);
+                ContainerScope scope(movingPhoto->instanceId_);
+                movingPhoto->OnPlayPositionChanged(currentPos);
+            },
+            "ArkUIMovingPhotoPositionChanged");
     };
 
     auto&& stateChangedEvent = [movingPhotoPattern, uiTaskExecutor](PlaybackStatus status) {
-        uiTaskExecutor.PostTask([movingPhotoPattern, status] {
-            auto movingPhoto = movingPhotoPattern.Upgrade();
-            CHECK_NULL_VOID(movingPhoto);
-            ContainerScope scope(movingPhoto->instanceId_);
-            movingPhoto->OnMediaPlayerStatusChanged(status);
-        }, "ArkUIMovingPhotoStatusChanged");
+        uiTaskExecutor.PostTask(
+            [movingPhotoPattern, status] {
+                auto movingPhoto = movingPhotoPattern.Upgrade();
+                CHECK_NULL_VOID(movingPhoto);
+                ContainerScope scope(movingPhoto->instanceId_);
+                movingPhoto->OnMediaPlayerStatusChanged(status);
+            },
+            "ArkUIMovingPhotoStatusChanged");
     };
 
     auto&& errorEvent = [movingPhotoPattern, uiTaskExecutor]() {
-        uiTaskExecutor.PostSyncTask([movingPhotoPattern] {
-            auto movingPhoto = movingPhotoPattern.Upgrade();
-            CHECK_NULL_VOID(movingPhoto);
-            ContainerScope scope(movingPhoto->instanceId_);
-            movingPhoto->FireMediaPlayerError();
-        }, "ArkUIMovingPhotoOnError");
+        uiTaskExecutor.PostSyncTask(
+            [movingPhotoPattern] {
+                auto movingPhoto = movingPhotoPattern.Upgrade();
+                CHECK_NULL_VOID(movingPhoto);
+                ContainerScope scope(movingPhoto->instanceId_);
+                movingPhoto->FireMediaPlayerError();
+            },
+            "ArkUIMovingPhotoOnError");
     };
 
     auto&& resolutionChangeEvent = [movingPhotoPattern, uiTaskExecutor]() {
-        uiTaskExecutor.PostTask([movingPhotoPattern] {
-            auto movingPhoto = movingPhotoPattern.Upgrade();
-            CHECK_NULL_VOID(movingPhoto);
-            ContainerScope scope(movingPhoto->instanceId_);
-            movingPhoto->OnResolutionChange();
-        }, "ArkUIMovingPhotoResolutionChanged");
+        uiTaskExecutor.PostTask(
+            [movingPhotoPattern] {
+                auto movingPhoto = movingPhotoPattern.Upgrade();
+                CHECK_NULL_VOID(movingPhoto);
+                ContainerScope scope(movingPhoto->instanceId_);
+                movingPhoto->OnResolutionChange();
+            },
+            "ArkUIMovingPhotoResolutionChanged");
     };
 
     auto&& startRenderFrameEvent = [movingPhotoPattern, uiTaskExecutor]() {
-        uiTaskExecutor.PostTask([movingPhotoPattern] {
-            auto movingPhoto = movingPhotoPattern.Upgrade();
-            CHECK_NULL_VOID(movingPhoto);
-            ContainerScope scope(movingPhoto->instanceId_);
-            movingPhoto->OnStartRenderFrame();
-        }, "ArkUIMovingPhotoStartRender");
+        uiTaskExecutor.PostTask(
+            [movingPhotoPattern] {
+                auto movingPhoto = movingPhotoPattern.Upgrade();
+                CHECK_NULL_VOID(movingPhoto);
+                ContainerScope scope(movingPhoto->instanceId_);
+                movingPhoto->OnStartRenderFrame();
+            },
+            "ArkUIMovingPhotoStartRender");
     };
 
     mediaPlayer_->RegisterMediaPlayerEvent(
@@ -528,7 +538,7 @@ SizeF MovingPhotoPattern::CalculateFitCover(const SizeF& rawSize, const SizeF& l
     } else {
         ratio = static_cast<float>(layoutSize.Height() / rawSize.Height());
     }
-    return { rawSize.Width() * ratio, rawSize.Height() * ratio};
+    return { rawSize.Width() * ratio, rawSize.Height() * ratio };
 }
 
 SizeF MovingPhotoPattern::CalculateFitNone(const SizeF& rawSize)
@@ -575,8 +585,8 @@ SizeF MovingPhotoPattern::GetRawImageSize()
     return imagePattern->GetRawImageSize();
 }
 
-SizeF MovingPhotoPattern::MeasureContentLayout(const SizeF& layoutSize,
-    const RefPtr<MovingPhotoLayoutProperty>& layoutProperty)
+SizeF MovingPhotoPattern::MeasureContentLayout(
+    const SizeF& layoutSize, const RefPtr<MovingPhotoLayoutProperty>& layoutProperty)
 {
     if (!layoutProperty || !layoutProperty->HasVideoSize()) {
         return layoutSize;
@@ -722,12 +732,12 @@ void MovingPhotoPattern::StartAnimation()
     auto imageRsContext = image->GetRenderContext();
     CHECK_NULL_VOID(imageRsContext);
     imageRsContext->UpdateOpacity(1.0);
-    imageRsContext->UpdateTransformScale({NORMAL_SCALE, NORMAL_SCALE});
+    imageRsContext->UpdateTransformScale({ NORMAL_SCALE, NORMAL_SCALE });
     auto video = AceType::DynamicCast<FrameNode>(movingPhoto->GetVideo());
     CHECK_NULL_VOID(video);
     auto videoRsContext = video->GetRenderContext();
     CHECK_NULL_VOID(videoRsContext);
-    videoRsContext->UpdateTransformScale({NORMAL_SCALE, NORMAL_SCALE});
+    videoRsContext->UpdateTransformScale({ NORMAL_SCALE, NORMAL_SCALE });
 
     auto movingPhotoPattern = WeakClaim(this);
     AnimationOption animationOption;
@@ -738,19 +748,21 @@ void MovingPhotoPattern::StartAnimation()
         TAG_LOGW(AceLogTag::ACE_MOVING_PHOTO, "movingphoto StartAnimation OnFinishEvent1.");
         CHECK_NULL_VOID(movingPhoto);
         TAG_LOGW(AceLogTag::ACE_MOVING_PHOTO, "movingphoto StartAnimation OnFinishEvent2.");
-        if (movingPhoto->currentPlayStatus_ == PlaybackStatus::PAUSED
-            || movingPhoto->currentPlayStatus_ == PlaybackStatus::STOPPED
-            || !movingPhoto->startAnimationFlag_) {
+        if (movingPhoto->currentPlayStatus_ == PlaybackStatus::PAUSED ||
+            movingPhoto->currentPlayStatus_ == PlaybackStatus::STOPPED || !movingPhoto->startAnimationFlag_) {
             return;
         }
         movingPhoto->HideImageNode();
     });
     startAnimationFlag_ = true;
-    AnimationUtils::Animate(animationOption, [imageCtx = imageRsContext, videoCtx = videoRsContext]() {
+    AnimationUtils::Animate(
+        animationOption,
+        [imageCtx = imageRsContext, videoCtx = videoRsContext]() {
             imageCtx->UpdateOpacity(0.0);
-            imageCtx->UpdateTransformScale({ZOOM_IN_SCALE, ZOOM_IN_SCALE});
-            videoCtx->UpdateTransformScale({ZOOM_IN_SCALE, ZOOM_IN_SCALE});
-         }, animationOption.GetOnFinishEvent());
+            imageCtx->UpdateTransformScale({ ZOOM_IN_SCALE, ZOOM_IN_SCALE });
+            videoCtx->UpdateTransformScale({ ZOOM_IN_SCALE, ZOOM_IN_SCALE });
+        },
+        animationOption.GetOnFinishEvent());
 }
 
 void MovingPhotoPattern::StopPlayback()
@@ -779,13 +791,13 @@ void MovingPhotoPattern::StopAnimation()
     auto imageRsContext = image->GetRenderContext();
     CHECK_NULL_VOID(imageRsContext);
     imageRsContext->UpdateOpacity(0.0);
-    imageRsContext->UpdateTransformScale({ZOOM_IN_SCALE, ZOOM_IN_SCALE});
+    imageRsContext->UpdateTransformScale({ ZOOM_IN_SCALE, ZOOM_IN_SCALE });
     image->MarkModifyDone();
     auto video = AceType::DynamicCast<FrameNode>(movingPhoto->GetVideo());
     CHECK_NULL_VOID(video);
     auto videoRsContext = video->GetRenderContext();
     CHECK_NULL_VOID(videoRsContext);
-    videoRsContext->UpdateTransformScale({ZOOM_IN_SCALE, ZOOM_IN_SCALE});
+    videoRsContext->UpdateTransformScale({ ZOOM_IN_SCALE, ZOOM_IN_SCALE });
     video->MarkModifyDone();
 
     auto movingPhotoPattern = WeakClaim(this);
@@ -799,11 +811,14 @@ void MovingPhotoPattern::StopAnimation()
         TAG_LOGW(AceLogTag::ACE_MOVING_PHOTO, "movingphoto StopAnimation OnFinishEvent2.");
         movingPhoto->Seek(0);
     });
-    AnimationUtils::Animate(option, [imageCtx = imageRsContext, videoCtx = videoRsContext]() {
+    AnimationUtils::Animate(
+        option,
+        [imageCtx = imageRsContext, videoCtx = videoRsContext]() {
             imageCtx->UpdateOpacity(1.0);
-            imageCtx->UpdateTransformScale({NORMAL_SCALE, NORMAL_SCALE});
-            videoCtx->UpdateTransformScale({NORMAL_SCALE, NORMAL_SCALE});
-         }, option.GetOnFinishEvent());
+            imageCtx->UpdateTransformScale({ NORMAL_SCALE, NORMAL_SCALE });
+            videoCtx->UpdateTransformScale({ NORMAL_SCALE, NORMAL_SCALE });
+        },
+        option.GetOnFinishEvent());
 }
 
 void MovingPhotoPattern::Start()
@@ -840,7 +855,7 @@ void MovingPhotoPattern::Pause()
     ContainerScope scope(instanceId_);
     auto context = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
-    
+
     auto platformTask = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::BACKGROUND);
     platformTask.PostTask(
         [weak = WeakClaim(RawPtr(mediaPlayer_))] {
@@ -860,7 +875,7 @@ void MovingPhotoPattern::Stop()
     ContainerScope scope(instanceId_);
     auto context = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
-    
+
     auto platformTask = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::BACKGROUND);
     platformTask.PostTask(
         [weak = WeakClaim(RawPtr(mediaPlayer_))] {
@@ -880,7 +895,7 @@ void MovingPhotoPattern::Seek(int32_t position)
     ContainerScope scope(instanceId_);
     auto context = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
-    
+
     auto platformTask = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::BACKGROUND);
     platformTask.PostTask(
         [weak = WeakClaim(RawPtr(mediaPlayer_)), pos = position] {
@@ -996,7 +1011,7 @@ void MovingPhotoPattern::RegisterVisibleAreaChange()
     };
     auto host = GetHost();
     CHECK_NULL_VOID(host);
-    std::vector<double> ratioList = {0.0};
+    std::vector<double> ratioList = { 0.0 };
     pipeline->AddVisibleAreaChangeNode(host, ratioList, callback, false);
     hasVisibleChangeRegistered_ = true;
 }

@@ -20,7 +20,7 @@
 
 namespace OHOS {
 namespace Media {
-std::shared_ptr<AVBufferMock> AVBufferMockFactory::CreateAVBuffer(const int32_t &capacity)
+std::shared_ptr<AVBufferMock> AVBufferMockFactory::CreateAVBuffer(const int32_t& capacity)
 {
     auto allocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
     std::shared_ptr<AVBuffer> buffer = AVBuffer::CreateAVBuffer(allocator, capacity);

@@ -27,13 +27,9 @@ using namespace OHOS::Media::PlayerTestParam;
 
 namespace OHOS {
 namespace Media {
-void PlayerUnitTest::SetUpTestCase(void)
-{
-}
+void PlayerUnitTest::SetUpTestCase(void) {}
 
-void PlayerUnitTest::TearDownTestCase(void)
-{
-}
+void PlayerUnitTest::TearDownTestCase(void) {}
 
 void PlayerUnitTest::SetUp(void)
 {
@@ -52,7 +48,7 @@ void PlayerUnitTest::TearDown(void)
     }
 }
 
-void PlayerUnitTest::PlayFunTest(const std::string &protocol)
+void PlayerUnitTest::PlayFunTest(const std::string& protocol)
 {
     int32_t duration = 0;
     if (player_ != nullptr) {
@@ -76,7 +72,7 @@ void PlayerUnitTest::PlayFunTest(const std::string &protocol)
         EXPECT_EQ(MSERR_OK, player_->Play());
         sleep(PLAYING_TIME_2_SEC);
         if (protocol == PlayerTestParam::HLS_PLAY) {
-            EXPECT_EQ(MSERR_OK, player_->SelectBitRate(200000));  // 200000:bitrate
+            EXPECT_EQ(MSERR_OK, player_->SelectBitRate(200000)); // 200000:bitrate
             sleep(PLAYING_TIME_2_SEC);
         }
         EXPECT_EQ(MSERR_OK, player_->SetLooping(false));
@@ -88,7 +84,7 @@ void PlayerUnitTest::PlayFunTest(const std::string &protocol)
     }
 }
 
-void PlayerUnitTest::NoRunPlayFunTest(const std::string &protocol)
+void PlayerUnitTest::NoRunPlayFunTest(const std::string& protocol)
 {
     int32_t duration = 0;
     if (player_ != nullptr) {
@@ -112,7 +108,7 @@ void PlayerUnitTest::NoRunPlayFunTest(const std::string &protocol)
         EXPECT_NE(MSERR_OK, player_->Play());
         sleep(PLAYING_TIME_2_SEC);
         if (protocol == PlayerTestParam::HLS_PLAY) {
-            EXPECT_NE(MSERR_OK, player_->SelectBitRate(200000));  // 200000:bitrate
+            EXPECT_NE(MSERR_OK, player_->SelectBitRate(200000)); // 200000:bitrate
             sleep(PLAYING_TIME_2_SEC);
         }
         EXPECT_NE(MSERR_OK, player_->SetLooping(false));
@@ -123,7 +119,6 @@ void PlayerUnitTest::NoRunPlayFunTest(const std::string &protocol)
         EXPECT_NE(MSERR_OK, player_->Reset());
     }
 }
-
 
 void PlayerUnitTest::GetSetParaFunTest()
 {
@@ -153,10 +148,10 @@ void PlayerUnitTest::GetSetParaFunTest()
 HWTEST_F(PlayerUnitTest, Player_SetMediaSource_001, TestSize.Level0)
 {
     std::map<std::string, std::string> header = {
-        {"key1", "value1"},
-        {"key2", "value2"},
+        { "key1", "value1" },
+        { "key2", "value2" },
     };
-    struct AVPlayStrategy strategy = {1080, 920, 10000, false};
+    struct AVPlayStrategy strategy = { 1080, 920, 10000, false };
     std::shared_ptr<AVMediaSource> mediaSource = std::make_shared<AVMediaSource>(VIDEO_FILE1, header);
     int32_t ret = player_->SetMediaSource(mediaSource, strategy);
     EXPECT_EQ(MSERR_OK, ret);
@@ -169,7 +164,7 @@ HWTEST_F(PlayerUnitTest, Player_SetMediaSource_001, TestSize.Level0)
  */
 HWTEST_F(PlayerUnitTest, Player_SetMediaSource_002, TestSize.Level0)
 {
-    struct AVPlayStrategy strategy = {1080, 920, 10000, false};
+    struct AVPlayStrategy strategy = { 1080, 920, 10000, false };
     int32_t ret = player_->SetMediaSource(nullptr, strategy);
     EXPECT_NE(MSERR_OK, ret);
 }
@@ -182,10 +177,10 @@ HWTEST_F(PlayerUnitTest, Player_SetMediaSource_002, TestSize.Level0)
 HWTEST_F(PlayerUnitTest, Player_SetMediaSource_003, TestSize.Level0)
 {
     std::map<std::string, std::string> header = {
-        {"key1", "value1"},
-        {"key2", "value2"},
+        { "key1", "value1" },
+        { "key2", "value2" },
     };
-    struct AVPlayStrategy strategy = {1080, 920, 10000, false};
+    struct AVPlayStrategy strategy = { 1080, 920, 10000, false };
     std::shared_ptr<AVMediaSource> mediaSource = std::make_shared<AVMediaSource>(MEDIA_ROOT + "error.mp4", header);
     int32_t ret = player_->SetMediaSource(mediaSource, strategy);
     EXPECT_EQ(MSERR_OK, ret);
@@ -200,10 +195,10 @@ HWTEST_F(PlayerUnitTest, Player_SetMediaSource_003, TestSize.Level0)
 HWTEST_F(PlayerUnitTest, Player_SetMediaSource_004, TestSize.Level0)
 {
     std::map<std::string, std::string> header = {
-        {"key1", "value1"},
-        {"key2", "value2"},
+        { "key1", "value1" },
+        { "key2", "value2" },
     };
-    struct AVPlayStrategy strategy = {1080, 920, 10000, false};
+    struct AVPlayStrategy strategy = { 1080, 920, 10000, false };
     std::shared_ptr<AVMediaSource> mediaSource = std::make_shared<AVMediaSource>(MEDIA_ROOT + "error.mp4", header);
     int32_t ret = player_->SetMediaSource(mediaSource, strategy);
     EXPECT_EQ(MSERR_OK, ret);
@@ -219,10 +214,10 @@ HWTEST_F(PlayerUnitTest, Player_SetMediaSource_004, TestSize.Level0)
 HWTEST_F(PlayerUnitTest, Player_SetMediaSource_005, TestSize.Level0)
 {
     std::map<std::string, std::string> header = {
-        {"key1", "value1"},
-        {"key2", "value2"},
+        { "key1", "value1" },
+        { "key2", "value2" },
     };
-    struct AVPlayStrategy strategy = {1080, 920, 10000, false};
+    struct AVPlayStrategy strategy = { 1080, 920, 10000, false };
     std::shared_ptr<AVMediaSource> mediaSource = std::make_shared<AVMediaSource>(MEDIA_ROOT + "error.mp4", header);
     int32_t ret = player_->SetMediaSource(mediaSource, strategy);
     EXPECT_EQ(MSERR_OK, ret);
@@ -237,9 +232,8 @@ HWTEST_F(PlayerUnitTest, Player_SetMediaSource_005, TestSize.Level0)
  */
 HWTEST_F(PlayerUnitTest, Player_SetMediaSource_006, TestSize.Level0)
 {
-    std::map<std::string, std::string> header = {
-    };
-    struct AVPlayStrategy strategy = {1080, 920, 10000, false};
+    std::map<std::string, std::string> header = {};
+    struct AVPlayStrategy strategy = { 1080, 920, 10000, false };
     std::shared_ptr<AVMediaSource> mediaSource = std::make_shared<AVMediaSource>(MEDIA_ROOT + "error.mp4", header);
     int32_t ret = player_->SetMediaSource(mediaSource, strategy);
     EXPECT_EQ(MSERR_OK, ret);
@@ -290,8 +284,8 @@ HWTEST_F(PlayerUnitTest, Player_SetSource_003, TestSize.Level2)
     EXPECT_NE(MSERR_OK, player_->PrepareAsync());
     EXPECT_NE(MSERR_OK, player_->Prepare());
     Format format;
-    format.PutIntValue(PlayerKeys::VIDEO_SCALE_TYPE,
-        static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT));
+    format.PutIntValue(
+        PlayerKeys::VIDEO_SCALE_TYPE, static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT));
     EXPECT_NE(MSERR_OK, player_->SetParameter(format));
     EXPECT_NE(MSERR_OK, player_->SetVolume(1, 1));
     EXPECT_NE(MSERR_OK, player_->Play());
@@ -338,8 +332,8 @@ HWTEST_F(PlayerUnitTest, Player_SetSource_005, TestSize.Level3)
     std::vector<Format> videoTrack;
     std::vector<Format> audioTrack;
     Format format;
-    format.PutIntValue(PlayerKeys::VIDEO_SCALE_TYPE,
-        static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT));
+    format.PutIntValue(
+        PlayerKeys::VIDEO_SCALE_TYPE, static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT));
     EXPECT_NE(MSERR_OK, player_->SetParameter(format));
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
@@ -1735,11 +1729,11 @@ HWTEST_F(PlayerUnitTest, Player_SetVideoScaleType_001, TestSize.Level0)
     EXPECT_EQ(MSERR_OK, player_->Prepare());
     EXPECT_EQ(MSERR_OK, player_->Play());
     Format format;
-    format.PutIntValue(PlayerKeys::VIDEO_SCALE_TYPE,
-        static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT));
+    format.PutIntValue(
+        PlayerKeys::VIDEO_SCALE_TYPE, static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT));
     EXPECT_EQ(MSERR_OK, player_->SetParameter(format));
-    format.PutIntValue(PlayerKeys::VIDEO_SCALE_TYPE,
-        static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT_CROP));
+    format.PutIntValue(
+        PlayerKeys::VIDEO_SCALE_TYPE, static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT_CROP));
     EXPECT_EQ(MSERR_OK, player_->SetParameter(format));
 }
 
@@ -1807,7 +1801,7 @@ HWTEST_F(PlayerUnitTest, Player_SetInterrupt_001, TestSize.Level0)
 HWTEST_F(PlayerUnitTest, Player_SetDataSource_003, TestSize.Level0)
 {
     system("param set sys.media.datasrc.set.copymode TRUE");
-    ASSERT_EQ(MSERR_OK, player_->SetDataSrc("/data/test/H264_AAC.mp4", 1894386, true));  // 1894386 file size
+    ASSERT_EQ(MSERR_OK, player_->SetDataSrc("/data/test/H264_AAC.mp4", 1894386, true)); // 1894386 file size
     sptr<Surface> renderSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, renderSurface);
     EXPECT_EQ(MSERR_OK, player_->SetVideoSurface(renderSurface));
@@ -1867,8 +1861,8 @@ HWTEST_F(PlayerUnitTest, Player_Performance_Prepared_001, TestSize.Level0)
         EXPECT_EQ(MSERR_OK, player_->PrepareAsync());
         EXPECT_EQ(MSERR_OK, gettimeofday(&finishTime, nullptr));
         EXPECT_EQ(MSERR_OK, player_->Play());
-        deltaTime += (finishTime.tv_sec - startTime.tv_sec) * timeConv +
-            (finishTime.tv_usec - startTime.tv_usec) / timeConv;
+        deltaTime +=
+            (finishTime.tv_sec - startTime.tv_sec) * timeConv + (finishTime.tv_usec - startTime.tv_usec) / timeConv;
         EXPECT_EQ(MSERR_OK, player_->Reset());
     }
     EXPECT_LE(deltaTime / runTimes, 1000); // less than 1000 ms
@@ -1985,8 +1979,8 @@ HWTEST_F(PlayerUnitTest, Player_Dump_Log_001, TestSize.Level0)
     EXPECT_EQ(MSERR_OK, player_->SetVideoSurface(videoSurface));
     EXPECT_EQ(MSERR_OK, player_->PrepareAsync());
     system("param set sys.media.log.level *:l,multiqueue,decodecbin:,tsdemux:D,multiqueue:D,hlsdemux:D,souphttpsrc:W");
-    system("param set sys.media.log.level *:l,basesrcmmmbasesrcmmmbasesrcmmmbasesrcmmmbasesrcmmmbasesrcmmmbasesrcmmm" \
-        "basesrcmmmbasesrcmmmbasesrcmmmbasesrcmmmbasesrcmmmbasesrcmmm:D");
+    system("param set sys.media.log.level *:l,basesrcmmmbasesrcmmmbasesrcmmmbasesrcmmmbasesrcmmmbasesrcmmmbasesrcmmm"
+           "basesrcmmmbasesrcmmmbasesrcmmmbasesrcmmmbasesrcmmmbasesrcmmm:D");
     system("param set sys.media.dump.frame.enable false");
     system("param set sys.media.set.mute FALSE");
     system("param set sys.media.kpi.avsync.log.enable false");
@@ -2043,7 +2037,7 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_001, TestSize.Level0)
 {
     sptr<Surface> renderSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, renderSurface);
-    std::vector<std::string> srcVector = {MEDIA_ROOT + "H264_MP3.mp4"};
+    std::vector<std::string> srcVector = { MEDIA_ROOT + "H264_MP3.mp4" };
     for (int32_t i = 0; i < static_cast<int32_t>(srcVector.size()); i++) {
         if (srcVector[i] == MEDIA_ROOT + "H264_MP3.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2073,7 +2067,7 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_002, TestSize.Level0)
 {
     sptr<Surface> vSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, vSurface);
-    std::vector<std::string> srcVec = {MEDIA_ROOT + "H264_MP3.mp4"};
+    std::vector<std::string> srcVec = { MEDIA_ROOT + "H264_MP3.mp4" };
     for (uint32_t i = 0; i < srcVec.size(); i++) {
         if (srcVec[i] == MEDIA_ROOT + "H264_MP3.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2100,7 +2094,7 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_003, TestSize.Level0)
 {
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
-    std::vector<std::string> srcVec = {MEDIA_ROOT + "H264_MP3.mp4"};
+    std::vector<std::string> srcVec = { MEDIA_ROOT + "H264_MP3.mp4" };
     for (uint32_t i = 0; i < srcVec.size(); i++) {
         if (srcVec[i] == MEDIA_ROOT + "H264_MP3.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2129,7 +2123,7 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_004, TestSize.Level0)
 {
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
-    std::vector<std::string> vec = {MEDIA_ROOT + "H264_MP3.mp4"};
+    std::vector<std::string> vec = { MEDIA_ROOT + "H264_MP3.mp4" };
     for (uint32_t i = 0; i < vec.size(); i++) {
         if (vec[i] == MEDIA_ROOT + "H264_MP3.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2178,7 +2172,7 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_005, TestSize.Level0)
 {
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
-    std::vector<std::string> srcVec = {MEDIA_ROOT + "H264_MP3.mp4"};
+    std::vector<std::string> srcVec = { MEDIA_ROOT + "H264_MP3.mp4" };
     for (uint32_t i = 0; i < srcVec.size(); i++) {
         if (srcVec[i] == MEDIA_ROOT + "H264_MP3.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2207,7 +2201,7 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_006, TestSize.Level0)
 {
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
-    std::vector<std::string> srcVec = {MEDIA_ROOT + "H264_MP3.mp4"};
+    std::vector<std::string> srcVec = { MEDIA_ROOT + "H264_MP3.mp4" };
     for (uint32_t i = 0; i < srcVec.size(); i++) {
         if (srcVec[i] == MEDIA_ROOT + "H264_MP3.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2235,8 +2229,8 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_007, TestSize.Level0)
 {
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
-    std::vector<std::string> srcVec = {MEDIA_ROOT + "H264_MP3.mp4"};
-    std::vector<PlaybackRateMode> speedMode = {SPEED_FORWARD_2_00_X, SPEED_FORWARD_1_25_X};
+    std::vector<std::string> srcVec = { MEDIA_ROOT + "H264_MP3.mp4" };
+    std::vector<PlaybackRateMode> speedMode = { SPEED_FORWARD_2_00_X, SPEED_FORWARD_1_25_X };
     for (uint32_t i = 0; i < srcVec.size(); i++) {
         if (srcVec[i] == MEDIA_ROOT + "H264_MP3.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2265,7 +2259,7 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_008, TestSize.Level0)
 {
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
-    std::vector<std::string> srcVec = {MEDIA_ROOT + "H264_MP3.mp4"};
+    std::vector<std::string> srcVec = { MEDIA_ROOT + "H264_MP3.mp4" };
     for (uint32_t i = 0; i < srcVec.size(); i++) {
         if (srcVec[i] == MEDIA_ROOT + "H264_MP3.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2297,7 +2291,7 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_009, TestSize.Level0)
 {
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
-    std::vector<std::string> srcVec = {MEDIA_ROOT + "H264_MP3.mp4"};
+    std::vector<std::string> srcVec = { MEDIA_ROOT + "H264_MP3.mp4" };
     for (uint32_t i = 0; i < srcVec.size(); i++) {
         if (srcVec[i] == MEDIA_ROOT + "H264_MP3.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2326,7 +2320,7 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_010, TestSize.Level0)
 {
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
-    std::vector<std::string> srcVec = {MEDIA_ROOT + "H264_MP3.mp4"};
+    std::vector<std::string> srcVec = { MEDIA_ROOT + "H264_MP3.mp4" };
     for (uint32_t i = 0; i < srcVec.size(); i++) {
         if (srcVec[i] == MEDIA_ROOT + "H264_MP3.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2354,7 +2348,7 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_011, TestSize.Level0)
 {
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
-    std::vector<std::string> srcVec = {MEDIA_ROOT + "H264_MP3.mp4"};
+    std::vector<std::string> srcVec = { MEDIA_ROOT + "H264_MP3.mp4" };
     for (uint32_t i = 0; i < srcVec.size(); i++) {
         if (srcVec[i] == MEDIA_ROOT + "H264_MP3.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2382,7 +2376,7 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_012, TestSize.Level0)
 {
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
-    std::vector<std::string> srcVec = {MEDIA_ROOT + "H264_MP3.mp4"};
+    std::vector<std::string> srcVec = { MEDIA_ROOT + "H264_MP3.mp4" };
     for (uint32_t i = 0; i < srcVec.size(); i++) {
         if (srcVec[i] == MEDIA_ROOT + "H264_MP3.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2410,7 +2404,7 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_013, TestSize.Level0)
 {
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
-    std::vector<std::string> srcVec = {MEDIA_ROOT + "H264_MP3.mp4"};
+    std::vector<std::string> srcVec = { MEDIA_ROOT + "H264_MP3.mp4" };
     for (uint32_t i = 0; i < srcVec.size(); i++) {
         if (srcVec[i] == MEDIA_ROOT + "H264_MP3.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2440,7 +2434,7 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_014, TestSize.Level0)
 {
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
-    std::vector<std::string> srcVector = {MEDIA_ROOT + "H264_AAC.mp4"};
+    std::vector<std::string> srcVector = { MEDIA_ROOT + "H264_AAC.mp4" };
     for (uint32_t i = 0; i < srcVector.size(); i++) {
         if (srcVector[i] == MEDIA_ROOT + "H264_AAC.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2469,7 +2463,7 @@ HWTEST_F(PlayerUnitTest, Player_Mem_Recycle_015, TestSize.Level0)
 {
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
-    std::vector<std::string> srcVec = {MEDIA_ROOT + "H264_AAC.mp4"};
+    std::vector<std::string> srcVec = { MEDIA_ROOT + "H264_AAC.mp4" };
     for (uint32_t i = 0; i < srcVec.size(); i++) {
         if (srcVec[i] == MEDIA_ROOT + "H264_AAC.mp4") {
             system("param set sys.media.player.resource.type NetWork");
@@ -2620,8 +2614,8 @@ HWTEST_F(PlayerUnitTest, Player_SetEffect_002, TestSize.Level0)
  */
 HWTEST_F(PlayerUnitTest, Player_Media_Error, TestSize.Level0)
 {
-    std::array<MediaServiceErrCode, 5> errCodes = {MSERR_OK, MSERR_NO_MEMORY, MSERR_INVALID_OPERATION,
-        MSERR_INVALID_VAL, MSERR_UNKNOWN};
+    std::array<MediaServiceErrCode, 5> errCodes = { MSERR_OK, MSERR_NO_MEMORY, MSERR_INVALID_OPERATION,
+        MSERR_INVALID_VAL, MSERR_UNKNOWN };
     for (const auto& errCode : errCodes) {
         MSErrorToString(static_cast<MediaServiceErrCode>(errCode));
         MSErrorToExtErrorString(static_cast<MediaServiceErrCode>(errCode));
@@ -2641,14 +2635,13 @@ HWTEST_F(PlayerUnitTest, Player_Media_Error, TestSize.Level0)
         MSExtErrorToString(static_cast<MediaServiceExtErrCode>(code));
     }
 
-    std::array<MediaServiceExtErrCodeAPI9, 5> errCodesAPI9 = {MSERR_EXT_API9_OK, MSERR_EXT_API9_NO_PERMISSION,
-        MSERR_EXT_API9_PERMISSION_DENIED, MSERR_EXT_API9_INVALID_PARAMETER, MSERR_EXT_API9_UNSUPPORT_CAPABILITY};
+    std::array<MediaServiceExtErrCodeAPI9, 5> errCodesAPI9 = { MSERR_EXT_API9_OK, MSERR_EXT_API9_NO_PERMISSION,
+        MSERR_EXT_API9_PERMISSION_DENIED, MSERR_EXT_API9_INVALID_PARAMETER, MSERR_EXT_API9_UNSUPPORT_CAPABILITY };
     for (const auto& errCodeApi9 : errCodesAPI9) {
         MSExtErrorAPI9ToString(static_cast<MediaServiceExtErrCodeAPI9>(errCodeApi9), "test1", "test2");
         MSExtAVErrorToString(static_cast<MediaServiceExtErrCodeAPI9>(errCodeApi9));
     }
-    for (int32_t code = MSERR_EXT_API9_NO_MEMORY;
-        code <= MSERR_EXT_API9_UNSUPPORT_FORMAT + 1; code++) {
+    for (int32_t code = MSERR_EXT_API9_NO_MEMORY; code <= MSERR_EXT_API9_UNSUPPORT_FORMAT + 1; code++) {
         MSExtErrorAPI9ToString(static_cast<MediaServiceExtErrCodeAPI9>(code), "test1", "test2");
         MSExtAVErrorToString(static_cast<MediaServiceExtErrCodeAPI9>(code));
     }
@@ -2912,7 +2905,7 @@ HWTEST_F(PlayerUnitTest, Player_AddSubSource_001, TestSize.Level0)
     sptr<Surface> videoSurface = player_->GetVideoSurface();
     ASSERT_NE(nullptr, videoSurface);
     EXPECT_EQ(MSERR_OK, player_->SetVideoSurface(videoSurface));
-    EXPECT_NE(MSERR_OK, player_->AddSubSource(SUBTITLE_SRT_FIELE));    // Illegal state machine
+    EXPECT_NE(MSERR_OK, player_->AddSubSource(SUBTITLE_SRT_FIELE)); // Illegal state machine
     EXPECT_EQ(MSERR_OK, player_->Prepare());
     EXPECT_EQ(MSERR_OK, player_->Play());
     EXPECT_NE(SUBTITLE_0_SEC, player_->GetSubtitleText(SUBTITLE_0_SEC));

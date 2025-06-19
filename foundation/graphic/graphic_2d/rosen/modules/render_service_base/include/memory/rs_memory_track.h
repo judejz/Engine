@@ -27,11 +27,7 @@
 namespace OHOS {
 namespace Rosen {
 constexpr int BYTE_CONVERT = 1024;
-enum MEMORY_TYPE {
-    MEM_PIXELMAP,
-    MEM_SKIMAGE,
-    MEM_RENDER_NODE
-};
+enum MEMORY_TYPE { MEM_PIXELMAP, MEM_SKIMAGE, MEM_RENDER_NODE };
 
 struct MemoryInfo {
     size_t size = 0;
@@ -47,6 +43,7 @@ public:
     MemoryNodeOfPid(size_t size, NodeId id);
     size_t GetMemSize();
     bool operator==(const MemoryNodeOfPid& other);
+
 private:
     size_t nodeSize_ = 0;
     NodeId nodeId_ = 0;
@@ -57,12 +54,13 @@ public:
     static MemoryTrack& Instance();
     void AddNodeRecord(const NodeId id, const MemoryInfo& info);
     void RemoveNodeRecord(const NodeId id);
-    void DumpMemoryStatistics(DfxString& log, std::function<std::tuple<uint64_t, std::string, RectI> (uint64_t)> func);
+    void DumpMemoryStatistics(DfxString& log, std::function<std::tuple<uint64_t, std::string, RectI>(uint64_t)> func);
     void AddPictureRecord(const void* addr, MemoryInfo info);
     void RemovePictureRecord(const void* addr);
     void UpdatePictureInfo(const void* addr, NodeId nodeId, pid_t pid);
     // count memory for hidumper
     float GetAppMemorySizeInMB();
+
 private:
     MemoryTrack() = default;
     ~MemoryTrack() = default;
@@ -74,8 +72,8 @@ private:
     std::string GenerateDumpTitle();
     std::string GenerateDetail(MemoryInfo info, uint64_t windowId, std::string& windowName, RectI& nodeFrameRect);
     void DumpMemoryNodeStatistics(DfxString& log);
-    void DumpMemoryPicStatistics(DfxString& log,
-        std::function<std::tuple<uint64_t, std::string, RectI> (uint64_t)> func);
+    void DumpMemoryPicStatistics(
+        DfxString& log, std::function<std::tuple<uint64_t, std::string, RectI>(uint64_t)> func);
     bool RemoveNodeFromMap(const NodeId id, pid_t& pid, size_t& size);
     void RemoveNodeOfPidFromMap(const pid_t pid, const size_t size, const NodeId id);
     std::mutex mutex_;
@@ -85,6 +83,6 @@ private:
     // Data to statistic information of Pid
     std::unordered_map<pid_t, std::vector<MemoryNodeOfPid>> memNodeOfPidMap_;
 };
-} // namespace OHOS
 } // namespace Rosen
+} // namespace OHOS
 #endif

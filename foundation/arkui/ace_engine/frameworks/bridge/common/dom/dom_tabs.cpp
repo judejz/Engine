@@ -40,8 +40,8 @@ RefPtr<FlexComponent> DOMTabs::CreateChild() const
 {
     RefPtr<FlexComponent> child;
     if (vertical_) {
-        child = AceType::MakeRefPtr<RowComponent>(
-            FlexAlign::FLEX_START, FlexAlign::CENTER, std::list<RefPtr<Component>>());
+        child =
+            AceType::MakeRefPtr<RowComponent>(FlexAlign::FLEX_START, FlexAlign::CENTER, std::list<RefPtr<Component>>());
     } else {
         child = AceType::MakeRefPtr<ColumnComponent>(
             FlexAlign::FLEX_START, FlexAlign::CENTER, std::list<RefPtr<Component>>());

@@ -28,8 +28,6 @@ std::ifstream& SceneBoardJudgement::SafeGetLine(std::ifstream& configFile, std::
     return ifs;
 }
 
-void SceneBoardJudgement::InitWithConfigFile(const char* filePath, bool& enabled)
-{
-}
+void SceneBoardJudgement::InitWithConfigFile(const char* filePath, bool& enabled) {}
 } // namespace Rosen
 } // namespace OHOS

@@ -30,8 +30,8 @@ namespace MediaMonitor {
 
 using AudioBuffer = AVBuffer;
 using AudioBufferElement = struct AudioBufferElement {
-    int32_t size {0};
-    std::shared_ptr<AudioBuffer> buffer {nullptr};
+    int32_t size { 0 };
+    std::shared_ptr<AudioBuffer> buffer { nullptr };
 };
 
 class AudioBufferCache {

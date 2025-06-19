@@ -36,7 +36,7 @@ namespace TextEngine {
 #define SUCCESSED 0
 #define FAILED 1
 
-#define FONT_CONFIG_FILE  "/system/fonts/visibility_list.json"
+#define FONT_CONFIG_FILE "/system/fonts/visibility_list.json"
 #define FONT_CONFIG_PROD_FILE "/sys_prod/fonts/visibility_list.json"
 #define SYSTEM_FONT_PATH "/system/fonts/"
 #define SYS_PROD_FONT_PATH "/sys_prod/fonts/"
@@ -44,11 +44,11 @@ namespace TextEngine {
 #define HALF(a) ((a) / 2)
 
 // "weight" and "italic" will assigned value 0 and 1, -1 used to exclude unassigned
-FontParser::FontDescriptor::FontDescriptor(): path(""), postScriptName(""), fullName(""),
-    fontFamily(""), fontSubfamily(""), postScriptNameLid(0), fullNameLid(0), fontFamilyLid(0),
-    fontSubfamilyLid(0), requestedLid(0), weight(-1), width(0), italic(-1), monoSpace(0), symbolic(0)
-{
-}
+FontParser::FontDescriptor::FontDescriptor()
+    : path(""), postScriptName(""), fullName(""), fontFamily(""), fontSubfamily(""), postScriptNameLid(0),
+      fullNameLid(0), fontFamilyLid(0), fontSubfamilyLid(0), requestedLid(0), weight(-1), width(0), italic(-1),
+      monoSpace(0), symbolic(0)
+{}
 
 FontParser::FontParser()
 {
@@ -81,13 +81,13 @@ void FontParser::GetStringFromNameId(FontParser::NameId nameId, unsigned int lan
 {
     switch (nameId) {
         case FontParser::NameId::FONT_FAMILY: {
-            SetNameString(fontDescriptor, fontDescriptor.fontFamily, fontDescriptor.fontFamilyLid,
-                languageId, nameString);
+            SetNameString(
+                fontDescriptor, fontDescriptor.fontFamily, fontDescriptor.fontFamilyLid, languageId, nameString);
             break;
         }
         case FontParser::NameId::FONT_SUBFAMILY: {
-            SetNameString(fontDescriptor, fontDescriptor.fontSubfamily, fontDescriptor.fontSubfamilyLid,
-                languageId, nameString);
+            SetNameString(
+                fontDescriptor, fontDescriptor.fontSubfamily, fontDescriptor.fontSubfamilyLid, languageId, nameString);
             break;
         }
         case FontParser::NameId::FULL_NAME: {
@@ -96,13 +96,12 @@ void FontParser::GetStringFromNameId(FontParser::NameId nameId, unsigned int lan
                 break;
             }
 
-            SetNameString(fontDescriptor, fontDescriptor.fullName, fontDescriptor.fullNameLid,
-                languageId, nameString);
+            SetNameString(fontDescriptor, fontDescriptor.fullName, fontDescriptor.fullNameLid, languageId, nameString);
             break;
         }
         case FontParser::NameId::POSTSCRIPT_NAME: {
-            SetNameString(fontDescriptor, fontDescriptor.postScriptName, fontDescriptor.postScriptNameLid,
-                languageId, nameString);
+            SetNameString(fontDescriptor, fontDescriptor.postScriptName, fontDescriptor.postScriptNameLid, languageId,
+                nameString);
             break;
         }
         default: {
@@ -188,7 +187,7 @@ int FontParser::ParseCmapTable(std::shared_ptr<Drawing::Typeface> typeface, Font
     tableData = std::make_unique<char[]>(size);
     auto retTableData = typeface->GetTableData(tag, 0, size, tableData.get());
     if (size != retTableData) {
-        LOGSO_FUNC_LINE(ERROR) <<"get table data failed size: " << size << ", ret: " << retTableData;
+        LOGSO_FUNC_LINE(ERROR) << "get table data failed size: " << size << ", ret: " << retTableData;
         return FAILED;
     }
     hb_blob_t* hblob = nullptr;
@@ -219,7 +218,7 @@ int FontParser::ParseNameTable(std::shared_ptr<Drawing::Typeface> typeface, Font
     tableData = std::make_unique<char[]>(size);
     auto retTableData = typeface->GetTableData(tag, 0, size, tableData.get());
     if (size != retTableData) {
-        LOGSO_FUNC_LINE(ERROR) <<"get table data failed size: " << size << ", ret: " << retTableData;
+        LOGSO_FUNC_LINE(ERROR) << "get table data failed size: " << size << ", ret: " << retTableData;
         return FAILED;
     }
     hb_blob_t* hblob = nullptr;
@@ -254,7 +253,7 @@ int FontParser::ParsePostTable(std::shared_ptr<Drawing::Typeface> typeface, Font
     tableData = std::make_unique<char[]>(size);
     auto retTableData = typeface->GetTableData(tag, 0, size, tableData.get());
     if (size != retTableData) {
-        LOGSO_FUNC_LINE(ERROR) <<"get table data failed size: " << size << ", ret: " << retTableData;
+        LOGSO_FUNC_LINE(ERROR) << "get table data failed size: " << size << ", ret: " << retTableData;
         return FAILED;
     }
     hb_blob_t* hblob = nullptr;
@@ -308,7 +307,7 @@ int FontParser::SetFontDescriptor(const unsigned int languageId)
         auto fontStyle = typeface->GetFontStyle();
         fontDescriptor.weight = fontStyle.GetWeight();
         fontDescriptor.width = fontStyle.GetWidth();
-        if (ParseTable(typeface, fontDescriptor) !=  SUCCESSED) {
+        if (ParseTable(typeface, fontDescriptor) != SUCCESSED) {
             LOGSO_FUNC_LINE(ERROR) << "parse table failed";
             return FAILED;
         }
@@ -348,7 +347,7 @@ std::string FontParser::ToUtf8(const std::string& str)
 }
 #endif
 
-std::vector<FontParser::FontDescriptor> FontParser::GetVisibilityFonts(const std::string &locale)
+std::vector<FontParser::FontDescriptor> FontParser::GetVisibilityFonts(const std::string& locale)
 {
     if (SetFontDescriptor(GetLanguageId(locale)) != SUCCESSED) {
         LOGSO_FUNC_LINE(ERROR) << "set visibility font descriptor failed";
@@ -378,11 +377,11 @@ private:
             return;
         }
         systemFontSet_ = std::make_shared<std::vector<std::string>>();
-        DIR *dir = opendir(fPath);
+        DIR* dir = opendir(fPath);
         if (dir == nullptr) {
             return;
         }
-        struct dirent *entry;
+        struct dirent* entry;
         while ((entry = readdir(dir)) != nullptr) {
             if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0) {
                 continue;
@@ -396,8 +395,8 @@ private:
     std::shared_ptr<std::vector<std::string>> systemFontSet_;
 };
 
-std::unique_ptr<FontParser::FontDescriptor> FontParser::ParseFontDescriptor(const std::string& fontName,
-    const unsigned int languageId)
+std::unique_ptr<FontParser::FontDescriptor> FontParser::ParseFontDescriptor(
+    const std::string& fontName, const unsigned int languageId)
 {
     FontConfigJson fontConfigJson;
     fontConfigJson.ParseFontFileMap();
@@ -427,7 +426,7 @@ std::unique_ptr<FontParser::FontDescriptor> FontParser::ParseFontDescriptor(cons
     auto fontStyle = typeface->GetFontStyle();
     fontDescriptor.weight = fontStyle.GetWeight();
     fontDescriptor.width = fontStyle.GetWidth();
-    if (ParseTable(typeface, fontDescriptor) !=  SUCCESSED) {
+    if (ParseTable(typeface, fontDescriptor) != SUCCESSED) {
         LOGSO_FUNC_LINE(ERROR) << "parse table failed";
         return nullptr;
     }
@@ -437,8 +436,8 @@ std::unique_ptr<FontParser::FontDescriptor> FontParser::ParseFontDescriptor(cons
     return nullptr;
 }
 
-std::unique_ptr<FontParser::FontDescriptor> FontParser::GetVisibilityFontByName(const std::string& fontName,
-    const std::string locale)
+std::unique_ptr<FontParser::FontDescriptor> FontParser::GetVisibilityFontByName(
+    const std::string& fontName, const std::string locale)
 {
     return ParseFontDescriptor(fontName, GetLanguageId(locale));
 }

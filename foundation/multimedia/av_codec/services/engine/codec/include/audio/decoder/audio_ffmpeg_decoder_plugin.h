@@ -37,9 +37,9 @@ public:
 
     ~AudioFfmpegDecoderPlugin();
 
-    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
+    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer);
 
-    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer);
+    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer);
 
     int32_t Reset();
 
@@ -47,9 +47,9 @@ public:
 
     int32_t Flush();
 
-    int32_t AllocateContext(const std::string &name);
+    int32_t AllocateContext(const std::string& name);
 
-    int32_t InitContext(const Format &format);
+    int32_t InitContext(const Format& format);
 
     int32_t OpenContext();
 
@@ -96,11 +96,11 @@ private:
     std::shared_ptr<AVFrame> convertedFrame_;
 
 private:
-    int32_t SendBuffer(const std::shared_ptr<AudioBufferInfo> &inputBuffer);
-    int32_t ReceiveBuffer(std::shared_ptr<AudioBufferInfo> &outBuffer);
-    int32_t ReceiveFrameSucc(std::shared_ptr<AudioBufferInfo> &outBuffer);
+    int32_t SendBuffer(const std::shared_ptr<AudioBufferInfo>& inputBuffer);
+    int32_t ReceiveBuffer(std::shared_ptr<AudioBufferInfo>& outBuffer);
+    int32_t ReceiveFrameSucc(std::shared_ptr<AudioBufferInfo>& outBuffer);
     int32_t InitResample();
-    int32_t ConvertPlanarFrame(std::shared_ptr<AudioBufferInfo> &outBuffer);
+    int32_t ConvertPlanarFrame(std::shared_ptr<AudioBufferInfo>& outBuffer);
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

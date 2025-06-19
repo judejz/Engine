@@ -29,263 +29,261 @@ constexpr uint32_t SIZE_4 = 4;
 constexpr uint32_t PER_CODED_SAMPL = 16;
 
 namespace {
-    class NativeStablityTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
+class NativeStablityTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-    void NativeStablityTest::SetUpTestCase() {}
-    void NativeStablityTest::TearDownTestCase() {}
-    void NativeStablityTest::SetUp() {}
-    void NativeStablityTest::TearDown() {}
+void NativeStablityTest::SetUpTestCase() {}
+void NativeStablityTest::TearDownTestCase() {}
+void NativeStablityTest::SetUp() {}
+void NativeStablityTest::TearDown() {}
 
-    constexpr int RUN_TIMES = 2000;
-    constexpr int RUN_TIME = 12 * 3600;
-    constexpr uint32_t DEFAULT_AAC_TYPE = 1;
+constexpr int RUN_TIMES = 2000;
+constexpr int RUN_TIME = 12 * 3600;
+constexpr uint32_t DEFAULT_AAC_TYPE = 1;
 
-    constexpr int32_t SPLIT_INDEX_1 = 1;
-    constexpr int32_t SPLIT_INDEX_2 = 2;
-    constexpr int32_t SPLIT_INDEX_3 = 3;
-    constexpr int32_t SPLIT_INDEX_4 = 4;
-    constexpr int32_t SPLIT_INDEX_5 = 5;
+constexpr int32_t SPLIT_INDEX_1 = 1;
+constexpr int32_t SPLIT_INDEX_2 = 2;
+constexpr int32_t SPLIT_INDEX_3 = 3;
+constexpr int32_t SPLIT_INDEX_4 = 4;
+constexpr int32_t SPLIT_INDEX_5 = 5;
 
-    int32_t g_testResult[16] = { -1 };
+int32_t g_testResult[16] = { -1 };
 
-    vector<string> SplitStringFully(const string& str, const string& separator)
-    {
-        vector<string> dest;
-        string substring;
-        string::size_type start = 0;
-        string::size_type index = str.find_first_of(separator, start);
+vector<string> SplitStringFully(const string& str, const string& separator)
+{
+    vector<string> dest;
+    string substring;
+    string::size_type start = 0;
+    string::size_type index = str.find_first_of(separator, start);
 
-        while (index != string::npos) {
-            substring = str.substr(start, index - start);
-            dest.push_back(substring);
-            start = str.find_first_not_of(separator, index);
-            if (start == string::npos) {
-                return dest;
-            }
-
-            index = str.find_first_of(separator, start);
-        }
-        substring = str.substr(start);
+    while (index != string::npos) {
+        substring = str.substr(start, index - start);
         dest.push_back(substring);
-
-        return dest;
-    }
-
-    void StringReplace(std::string& strBig, const std::string& strsrc, const std::string& strdst)
-    {
-        std::string::size_type pos = 0;
-        std::string::size_type srclen = strsrc.size();
-        std::string::size_type dstlen = strdst.size();
-
-        while ((pos = strBig.find(strsrc, pos)) != std::string::npos) {
-            strBig.replace(pos, srclen, strdst);
-            pos += dstlen;
-        }
-    }
-
-    void GetParamsByName(string decoderName, string inputFile, int32_t& channelCount,
-        int32_t& sampleRate, long& bitrate)
-    {
-        vector<string> dest = SplitStringFully(inputFile, "_");
-        if (decoderName == "OH.Media.Codec.Decoder.Audio.AAC") {
-            if (dest.size() < SIZE_7) {
-                cout << "split error !!!" << endl;
-                return;
-            }
-            channelCount = stoi(dest[SPLIT_INDEX_5]);
-            sampleRate = stoi(dest[SPLIT_INDEX_4]);
-
-            string bitStr = dest[SPLIT_INDEX_3];
-            StringReplace(bitStr, "k", "000");
-            bitrate = atol(bitStr.c_str());
-        } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Mpeg") {
-            if (dest.size() < SIZE_5) {
-                cout << "split error !!!" << endl;
-                return;
-            }
-            channelCount = stoi(dest[SPLIT_INDEX_3]);
-            sampleRate = stoi(dest[SPLIT_INDEX_2]);
-
-            string bitStr = dest[SPLIT_INDEX_1];
-            StringReplace(bitStr, "k", "000");
-            bitrate = atol(bitStr.c_str());
-        } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Flac") {
-            if (dest.size() < SIZE_4) {
-                cout << "split error !!!" << endl;
-                return;
-            }
-            channelCount = stoi(dest[SPLIT_INDEX_2]);
-            sampleRate = stoi(dest[SPLIT_INDEX_1]);
-
-            string bitStr = dest[SPLIT_INDEX_1];
-            StringReplace(bitStr, "k", "000");
-            bitrate = atol(bitStr.c_str());
-        } else {
-            if (dest.size() < SIZE_5) {
-                cout << "split error !!!" << endl;
-                return;
-            }
-            channelCount = stoi(dest[SPLIT_INDEX_3]);
-            sampleRate = stoi(dest[SPLIT_INDEX_2]);
-
-            string bitStr = dest[SPLIT_INDEX_1];
-            StringReplace(bitStr, "k", "000");
-            bitrate = atol(bitStr.c_str());
-        }
-    }
-
-    OH_AVFormat* GetAVFormatByDecoder(string decoderName, string inputFile)
-    {
-        OH_AVFormat* format;
-        int32_t channelCount;
-        int32_t sampleRate;
-        long bitrate;
-        GetParamsByName(decoderName, inputFile, channelCount, sampleRate, bitrate);
-        if (decoderName == "OH.Media.Codec.Decoder.Audio.AAC") {
-            format = OH_AVFormat_Create();
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, DEFAULT_AAC_TYPE);
-            OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
-        } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Mpeg") {
-            format = OH_AVFormat_Create();
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
-            OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
-        } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Flac") {
-            format = OH_AVFormat_Create();
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, PER_CODED_SAMPL);
-            OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
-        } else {
-            format = OH_AVFormat_Create();
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
-            OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
-        }
-        return format;
-    }
-
-    void RunDecode(string decoderName, string inputFile, string outputFile, int32_t threadId)
-    {
-        AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
-
-        OH_AVFormat* format = GetAVFormatByDecoder(decoderName, inputFile);
-
-        decoderDemo->NativeRunCase(inputFile, outputFile, decoderName.c_str(), format);
-        OH_AVFormat_Destroy(format);
-
-        g_testResult[threadId] = AV_ERR_OK;
-
-        delete decoderDemo;
-    }
-
-    void TestFFmpeg()
-    {
-        AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
-
-        decoderDemo->TestFFmpeg("fltp_aac_low_128k_16000_1_dayuhaitang.aac");
-
-        delete decoderDemo;
-    }
-
-    void RunLongTimeFlush(string decoderName, string inputFile, string outputFile, int32_t threadId)
-    {
-        AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
-        bool needConfigure = true;
-
-        time_t startTime = time(nullptr);
-        ASSERT_NE(startTime, -1);
-        time_t curTime = startTime;
-
-        OH_AVCodec* handle = decoderDemo->NativeCreateByName(decoderName.c_str());
-        OH_AVFormat* format = GetAVFormatByDecoder(decoderName, inputFile);
-        struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-            &OnInputBufferAvailable, &OnOutputBufferAvailable };
-        decoderDemo->NativeSetCallback(handle, cb);
-
-        while (difftime(curTime, startTime) < RUN_TIME) {
-            decoderDemo->NativeRunCaseWithoutCreate(handle, inputFile, outputFile,
-                format, decoderName.c_str(), needConfigure);
-            needConfigure = false;
-            decoderDemo->NativeFlush(handle);
-            curTime = time(nullptr);
-            ASSERT_NE(curTime, -1);
-        }
-        OH_AVFormat_Destroy(format);
-        decoderDemo->NativeDestroy(handle);
-        delete decoderDemo;
-        g_testResult[threadId] = AV_ERR_OK;
-    }
-
-    void RunLongTimeReset(string decoderName, string inputFile, string outputFile, int32_t threadId)
-    {
-        AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
-        bool needConfigure = true;
-
-        time_t startTime = time(nullptr);
-        ASSERT_NE(startTime, -1);
-        time_t curTime = startTime;
-
-        OH_AVCodec* handle = decoderDemo->NativeCreateByName(decoderName.c_str());
-        OH_AVFormat* format = GetAVFormatByDecoder(decoderName, inputFile);
-        struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-            &OnInputBufferAvailable, &OnOutputBufferAvailable };
-        decoderDemo->NativeSetCallback(handle, cb);
-
-        while (difftime(curTime, startTime) < RUN_TIME) {
-            decoderDemo->NativeRunCaseWithoutCreate(handle, inputFile, outputFile,
-                format, decoderName.c_str(), needConfigure);
-            needConfigure = false;
-            decoderDemo->NativeFlush(handle);
-            curTime = time(nullptr);
-            ASSERT_NE(curTime, -1);
+        start = str.find_first_not_of(separator, index);
+        if (start == string::npos) {
+            return dest;
         }
 
-        OH_AVFormat_Destroy(format);
-        decoderDemo->NativeDestroy(handle);
-        delete decoderDemo;
-        g_testResult[threadId] = AV_ERR_OK;
+        index = str.find_first_of(separator, start);
     }
+    substring = str.substr(start);
+    dest.push_back(substring);
 
-    void RunLongTimeStop(string decoderName, string inputFile, string outputFile, int32_t threadId)
-    {
-        AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
-        bool needConfigure = true;
+    return dest;
+}
 
-        time_t startTime = time(nullptr);
-        ASSERT_NE(startTime, -1);
-        time_t curTime = startTime;
+void StringReplace(std::string& strBig, const std::string& strsrc, const std::string& strdst)
+{
+    std::string::size_type pos = 0;
+    std::string::size_type srclen = strsrc.size();
+    std::string::size_type dstlen = strdst.size();
 
-        OH_AVCodec* handle = decoderDemo->NativeCreateByName(decoderName.c_str());
-        OH_AVFormat* format = GetAVFormatByDecoder(decoderName, inputFile);
-        struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-            &OnInputBufferAvailable, &OnOutputBufferAvailable };
-        decoderDemo->NativeSetCallback(handle, cb);
-
-        while (difftime(curTime, startTime) < RUN_TIME) {
-            decoderDemo->NativeRunCaseWithoutCreate(handle, inputFile, outputFile,
-                format, decoderName.c_str(), needConfigure);
-            needConfigure = false;
-            decoderDemo->NativeStop(handle);
-            curTime = time(nullptr);
-            ASSERT_NE(curTime, -1);
-        }
-
-        OH_AVFormat_Destroy(format);
-        decoderDemo->NativeDestroy(handle);
-        delete decoderDemo;
-        g_testResult[threadId] = AV_ERR_OK;
+    while ((pos = strBig.find(strsrc, pos)) != std::string::npos) {
+        strBig.replace(pos, srclen, strdst);
+        pos += dstlen;
     }
 }
 
+void GetParamsByName(string decoderName, string inputFile, int32_t& channelCount, int32_t& sampleRate, long& bitrate)
+{
+    vector<string> dest = SplitStringFully(inputFile, "_");
+    if (decoderName == "OH.Media.Codec.Decoder.Audio.AAC") {
+        if (dest.size() < SIZE_7) {
+            cout << "split error !!!" << endl;
+            return;
+        }
+        channelCount = stoi(dest[SPLIT_INDEX_5]);
+        sampleRate = stoi(dest[SPLIT_INDEX_4]);
+
+        string bitStr = dest[SPLIT_INDEX_3];
+        StringReplace(bitStr, "k", "000");
+        bitrate = atol(bitStr.c_str());
+    } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Mpeg") {
+        if (dest.size() < SIZE_5) {
+            cout << "split error !!!" << endl;
+            return;
+        }
+        channelCount = stoi(dest[SPLIT_INDEX_3]);
+        sampleRate = stoi(dest[SPLIT_INDEX_2]);
+
+        string bitStr = dest[SPLIT_INDEX_1];
+        StringReplace(bitStr, "k", "000");
+        bitrate = atol(bitStr.c_str());
+    } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Flac") {
+        if (dest.size() < SIZE_4) {
+            cout << "split error !!!" << endl;
+            return;
+        }
+        channelCount = stoi(dest[SPLIT_INDEX_2]);
+        sampleRate = stoi(dest[SPLIT_INDEX_1]);
+
+        string bitStr = dest[SPLIT_INDEX_1];
+        StringReplace(bitStr, "k", "000");
+        bitrate = atol(bitStr.c_str());
+    } else {
+        if (dest.size() < SIZE_5) {
+            cout << "split error !!!" << endl;
+            return;
+        }
+        channelCount = stoi(dest[SPLIT_INDEX_3]);
+        sampleRate = stoi(dest[SPLIT_INDEX_2]);
+
+        string bitStr = dest[SPLIT_INDEX_1];
+        StringReplace(bitStr, "k", "000");
+        bitrate = atol(bitStr.c_str());
+    }
+}
+
+OH_AVFormat* GetAVFormatByDecoder(string decoderName, string inputFile)
+{
+    OH_AVFormat* format;
+    int32_t channelCount;
+    int32_t sampleRate;
+    long bitrate;
+    GetParamsByName(decoderName, inputFile, channelCount, sampleRate, bitrate);
+    if (decoderName == "OH.Media.Codec.Decoder.Audio.AAC") {
+        format = OH_AVFormat_Create();
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, DEFAULT_AAC_TYPE);
+        OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
+    } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Mpeg") {
+        format = OH_AVFormat_Create();
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
+        OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
+    } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Flac") {
+        format = OH_AVFormat_Create();
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, PER_CODED_SAMPL);
+        OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
+    } else {
+        format = OH_AVFormat_Create();
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
+        OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
+    }
+    return format;
+}
+
+void RunDecode(string decoderName, string inputFile, string outputFile, int32_t threadId)
+{
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
+
+    OH_AVFormat* format = GetAVFormatByDecoder(decoderName, inputFile);
+
+    decoderDemo->NativeRunCase(inputFile, outputFile, decoderName.c_str(), format);
+    OH_AVFormat_Destroy(format);
+
+    g_testResult[threadId] = AV_ERR_OK;
+
+    delete decoderDemo;
+}
+
+void TestFFmpeg()
+{
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
+
+    decoderDemo->TestFFmpeg("fltp_aac_low_128k_16000_1_dayuhaitang.aac");
+
+    delete decoderDemo;
+}
+
+void RunLongTimeFlush(string decoderName, string inputFile, string outputFile, int32_t threadId)
+{
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
+    bool needConfigure = true;
+
+    time_t startTime = time(nullptr);
+    ASSERT_NE(startTime, -1);
+    time_t curTime = startTime;
+
+    OH_AVCodec* handle = decoderDemo->NativeCreateByName(decoderName.c_str());
+    OH_AVFormat* format = GetAVFormatByDecoder(decoderName, inputFile);
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
+    decoderDemo->NativeSetCallback(handle, cb);
+
+    while (difftime(curTime, startTime) < RUN_TIME) {
+        decoderDemo->NativeRunCaseWithoutCreate(
+            handle, inputFile, outputFile, format, decoderName.c_str(), needConfigure);
+        needConfigure = false;
+        decoderDemo->NativeFlush(handle);
+        curTime = time(nullptr);
+        ASSERT_NE(curTime, -1);
+    }
+    OH_AVFormat_Destroy(format);
+    decoderDemo->NativeDestroy(handle);
+    delete decoderDemo;
+    g_testResult[threadId] = AV_ERR_OK;
+}
+
+void RunLongTimeReset(string decoderName, string inputFile, string outputFile, int32_t threadId)
+{
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
+    bool needConfigure = true;
+
+    time_t startTime = time(nullptr);
+    ASSERT_NE(startTime, -1);
+    time_t curTime = startTime;
+
+    OH_AVCodec* handle = decoderDemo->NativeCreateByName(decoderName.c_str());
+    OH_AVFormat* format = GetAVFormatByDecoder(decoderName, inputFile);
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
+    decoderDemo->NativeSetCallback(handle, cb);
+
+    while (difftime(curTime, startTime) < RUN_TIME) {
+        decoderDemo->NativeRunCaseWithoutCreate(
+            handle, inputFile, outputFile, format, decoderName.c_str(), needConfigure);
+        needConfigure = false;
+        decoderDemo->NativeFlush(handle);
+        curTime = time(nullptr);
+        ASSERT_NE(curTime, -1);
+    }
+
+    OH_AVFormat_Destroy(format);
+    decoderDemo->NativeDestroy(handle);
+    delete decoderDemo;
+    g_testResult[threadId] = AV_ERR_OK;
+}
+
+void RunLongTimeStop(string decoderName, string inputFile, string outputFile, int32_t threadId)
+{
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
+    bool needConfigure = true;
+
+    time_t startTime = time(nullptr);
+    ASSERT_NE(startTime, -1);
+    time_t curTime = startTime;
+
+    OH_AVCodec* handle = decoderDemo->NativeCreateByName(decoderName.c_str());
+    OH_AVFormat* format = GetAVFormatByDecoder(decoderName, inputFile);
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
+    decoderDemo->NativeSetCallback(handle, cb);
+
+    while (difftime(curTime, startTime) < RUN_TIME) {
+        decoderDemo->NativeRunCaseWithoutCreate(
+            handle, inputFile, outputFile, format, decoderName.c_str(), needConfigure);
+        needConfigure = false;
+        decoderDemo->NativeStop(handle);
+        curTime = time(nullptr);
+        ASSERT_NE(curTime, -1);
+    }
+
+    OH_AVFormat_Destroy(format);
+    decoderDemo->NativeDestroy(handle);
+    delete decoderDemo;
+    g_testResult[threadId] = AV_ERR_OK;
+}
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_001
@@ -297,8 +295,7 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_001, TestSiz
     AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     double totalTime = 0;
     struct timeval start, end;
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         gettimeofday(&start, nullptr);
         OH_AVCodec* handle = decoderDemo->NativeCreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AAC);
         gettimeofday(&end, nullptr);
@@ -310,7 +307,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_001, TestSiz
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_002
  * @tc.name      : OH_AudioDecoder_CreateByName 2000 times
@@ -321,8 +317,7 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_002, TestSiz
     AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     double totalTime = 0;
     struct timeval start, end;
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         gettimeofday(&start, nullptr);
         OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
         gettimeofday(&end, nullptr);
@@ -333,7 +328,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_002, TestSiz
     cout << "2000 times finish, run time is " << totalTime << endl;
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_003
@@ -346,8 +340,7 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_003, TestSiz
     double totalTime = 0;
     struct timeval start, end;
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
         ASSERT_NE(nullptr, handle);
         gettimeofday(&start, nullptr);
@@ -358,7 +351,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_003, TestSiz
     cout << "2000 times finish, run time is " << totalTime << endl;
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_004
@@ -374,10 +366,9 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_004, TestSiz
 
     OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     ASSERT_NE(nullptr, handle);
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
+    for (int i = 0; i < RUN_TIMES; i++) {
         gettimeofday(&start, nullptr);
         ret = decoderDemo->NativeSetCallback(handle, cb);
         gettimeofday(&end, nullptr);
@@ -388,7 +379,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_004, TestSiz
     decoderDemo->NativeDestroy(handle);
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_005
@@ -407,12 +397,11 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_005, TestSiz
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
         ASSERT_NE(nullptr, handle);
-        struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-        &OnInputBufferAvailable, &OnOutputBufferAvailable };
+        struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+            &OnOutputBufferAvailable };
         ret = decoderDemo->NativeSetCallback(handle, cb);
         ASSERT_EQ(AV_ERR_OK, ret);
         gettimeofday(&start, nullptr);
@@ -446,12 +435,11 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_006, TestSiz
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
         ASSERT_NE(nullptr, handle);
-        struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-        &OnInputBufferAvailable, &OnOutputBufferAvailable };
+        struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+            &OnOutputBufferAvailable };
         ret = decoderDemo->NativeSetCallback(handle, cb);
         ASSERT_EQ(AV_ERR_OK, ret);
         ret = decoderDemo->NativeConfigure(handle, format);
@@ -468,7 +456,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_006, TestSiz
     OH_AVFormat_Destroy(format);
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_007
@@ -487,12 +474,11 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_007, TestSiz
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
         ASSERT_NE(nullptr, handle);
-        struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-        &OnInputBufferAvailable, &OnOutputBufferAvailable };
+        struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+            &OnOutputBufferAvailable };
         ret = decoderDemo->NativeSetCallback(handle, cb);
         ASSERT_EQ(AV_ERR_OK, ret);
         ret = decoderDemo->NativeConfigure(handle, format);
@@ -512,7 +498,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_007, TestSiz
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_008
  * @tc.name      : OH_AudioDecoder_Stop 2000 times
@@ -530,12 +515,11 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_008, TestSiz
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
         ASSERT_NE(nullptr, handle);
-        struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-        &OnInputBufferAvailable, &OnOutputBufferAvailable };
+        struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+            &OnOutputBufferAvailable };
         ret = decoderDemo->NativeSetCallback(handle, cb);
         ASSERT_EQ(AV_ERR_OK, ret);
         ret = decoderDemo->NativeConfigure(handle, format);
@@ -557,7 +541,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_008, TestSiz
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_009
  * @tc.name      : OH_AudioDecoder_Flush 2000 times
@@ -575,12 +558,11 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_009, TestSiz
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, 44100);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
         ASSERT_NE(nullptr, handle);
-        struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-        &OnInputBufferAvailable, &OnOutputBufferAvailable };
+        struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+            &OnOutputBufferAvailable };
         ret = decoderDemo->NativeSetCallback(handle, cb);
         ASSERT_EQ(AV_ERR_OK, ret);
         ret = decoderDemo->NativeConfigure(handle, format);
@@ -602,7 +584,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_009, TestSiz
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_010
  * @tc.name      : OH_AudioDecoder_Reset 2000 times
@@ -617,8 +598,7 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_010, TestSiz
     OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     ASSERT_NE(nullptr, handle);
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         gettimeofday(&start, nullptr);
         OH_AudioDecoder_Reset(handle);
         gettimeofday(&end, nullptr);
@@ -627,7 +607,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_010, TestSiz
     cout << "2000 times finish, run time is " << totalTime << endl;
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_011
@@ -644,8 +623,7 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_011, TestSiz
     string outputFile = "STABILITY_010.pcm";
 
     vector<string> dest = SplitStringFully(inputFile, "_");
-    if (dest.size() < SIZE_7)
-    {
+    if (dest.size() < SIZE_7) {
         cout << "split error !!!" << endl;
         return;
     }
@@ -670,7 +648,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_011, TestSiz
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_012
  * @tc.name      : OH_AudioDecoder_SetParameter 2000 times
@@ -691,8 +668,8 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_012, TestSiz
     OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     ASSERT_NE(nullptr, handle);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     ret = decoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
     ret = decoderDemo->NativeConfigure(handle, format);
@@ -702,8 +679,7 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_012, TestSiz
     ret = decoderDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         gettimeofday(&start, nullptr);
         ret = decoderDemo->NativeSetParameter(handle, format);
         gettimeofday(&end, nullptr);
@@ -716,7 +692,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_012, TestSiz
     OH_AVFormat_Destroy(format);
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_013
@@ -733,8 +708,7 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_013, TestSiz
     string outputFile = "STABILITY_010.pcm";
 
     vector<string> dest = SplitStringFully(inputFile, "_");
-    if (dest.size() < 7)
-    {
+    if (dest.size() < 7) {
         cout << "split error !!!" << endl;
         return;
     }
@@ -759,7 +733,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_013, TestSiz
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_014
  * @tc.name      : OH_AudioDecoder_FreeOutputData 2000 times
@@ -775,8 +748,7 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_014, TestSiz
     string outputFile = "STABILITY_010.pcm";
 
     vector<string> dest = SplitStringFully(inputFile, "_");
-    if (dest.size() < 7)
-    {
+    if (dest.size() < 7) {
         cout << "split error !!!" << endl;
         return;
     }
@@ -801,7 +773,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_014, TestSiz
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_015
  * @tc.name      : OH_AudioDecoder_IsValid 2000 times
@@ -823,8 +794,8 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_015, TestSiz
     OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     ASSERT_NE(nullptr, handle);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     ret = decoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
     ret = decoderDemo->NativeConfigure(handle, format);
@@ -834,8 +805,7 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_015, TestSiz
     ret = decoderDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         gettimeofday(&start, nullptr);
         ret = decoderDemo->NativeIsValid(handle, &isValid);
         gettimeofday(&end, nullptr);
@@ -849,7 +819,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_015, TestSiz
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_016
  * @tc.name      : decoder(long time)
@@ -858,7 +827,7 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_015, TestSiz
 HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_016, TestSize.Level2)
 {
     string decoderList[] = { "OH.Media.Codec.Decoder.Audio.AAC", "OH.Media.Codec.Decoder.Audio.Mpeg",
-    "OH.Media.Codec.Decoder.Audio.Flac", "OH.Media.Codec.Decoder.Audio.Vorbis" };
+        "OH.Media.Codec.Decoder.Audio.Flac", "OH.Media.Codec.Decoder.Audio.Vorbis" };
     string decoderName;
     string inputFile;
     string outputFile = "STABILITY_016.pcm";
@@ -867,10 +836,8 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_016, TestSiz
     ASSERT_NE(startTime, -1);
     time_t curTime = startTime;
 
-    while (difftime(curTime, startTime) < RUN_TIME)
-    {
-        for (int i = 0; i < 4; i++)
-        {
+    while (difftime(curTime, startTime) < RUN_TIME) {
+        for (int i = 0; i < 4; i++) {
             decoderName = decoderList[i];
             if (decoderName == "OH.Media.Codec.Decoder.Audio.AAC") {
                 inputFile = "fltp_aac_low_128k_16000_1_dayuhaitang.aac";
@@ -882,8 +849,8 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_016, TestSiz
                 inputFile = "fltp_45k_48000_2_dayuhaitang.ogg";
             }
 
-            cout << "cur decoder name is " << decoderName << ", input file is "
-            << inputFile << ", output file is " << outputFile << endl;
+            cout << "cur decoder name is " << decoderName << ", input file is " << inputFile << ", output file is "
+                 << outputFile << endl;
             RunDecode(decoderName, inputFile, outputFile, i);
             ASSERT_EQ(AV_ERR_OK, g_testResult[i]);
         }
@@ -891,7 +858,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_016, TestSiz
         ASSERT_NE(curTime, -1);
     }
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_017
@@ -912,14 +878,13 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_017, TestSiz
 
     OH_AVCodec* handle = decoderDemo->NativeCreateByName(decoderName.c_str());
     OH_AVFormat* format = GetAVFormatByDecoder(decoderName, inputFile);
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     decoderDemo->NativeSetCallback(handle, cb);
 
-    while (difftime(curTime, startTime) < RUN_TIME)
-    {
-        decoderDemo->NativeRunCaseWithoutCreate(handle, inputFile, outputFile,
-        format, decoderName.c_str(), needConfigure);
+    while (difftime(curTime, startTime) < RUN_TIME) {
+        decoderDemo->NativeRunCaseWithoutCreate(
+            handle, inputFile, outputFile, format, decoderName.c_str(), needConfigure);
         needConfigure = false;
         decoderDemo->NativeFlush(handle);
         curTime = time(nullptr);
@@ -930,7 +895,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_017, TestSiz
     decoderDemo->NativeDestroy(handle);
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_018
@@ -951,14 +915,13 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_018, TestSiz
 
     OH_AVCodec* handle = decoderDemo->NativeCreateByName(decoderName.c_str());
     OH_AVFormat* format = GetAVFormatByDecoder(decoderName, inputFile);
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     decoderDemo->NativeSetCallback(handle, cb);
 
-    while (difftime(curTime, startTime) < RUN_TIME)
-    {
-        decoderDemo->NativeRunCaseWithoutCreate(handle, inputFile, outputFile,
-        format, decoderName.c_str(), needConfigure);
+    while (difftime(curTime, startTime) < RUN_TIME) {
+        decoderDemo->NativeRunCaseWithoutCreate(
+            handle, inputFile, outputFile, format, decoderName.c_str(), needConfigure);
         decoderDemo->NativeReset(handle);
         curTime = time(nullptr);
         ASSERT_NE(curTime, -1);
@@ -969,7 +932,6 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_018, TestSiz
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_019
  * @tc.name      : thread decoder(long time)
@@ -978,7 +940,7 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_018, TestSiz
 HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_019, TestSize.Level2)
 {
     string decoderList[] = { "OH.Media.Codec.Decoder.Audio.AAC", "OH.Media.Codec.Decoder.Audio.Mpeg",
-    "OH.Media.Codec.Decoder.Audio.Flac", "OH.Media.Codec.Decoder.Audio.Vorbis" };
+        "OH.Media.Codec.Decoder.Audio.Flac", "OH.Media.Codec.Decoder.Audio.Vorbis" };
     string decoderName;
     string inputFile;
     vector<thread> threadVec;
@@ -987,11 +949,9 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_019, TestSiz
     ASSERT_NE(startTime, -1);
     time_t curTime = startTime;
 
-    while (difftime(curTime, startTime) < RUN_TIME)
-    {
+    while (difftime(curTime, startTime) < RUN_TIME) {
         threadVec.clear();
-        for (int32_t i = 0; i < 16; i++)
-        {
+        for (int32_t i = 0; i < 16; i++) {
             decoderName = decoderList[i % 4];
             if (decoderName == "OH.Media.Codec.Decoder.Audio.AAC") {
                 inputFile = "fltp_aac_low_128k_16000_1_dayuhaitang.aac";
@@ -1004,23 +964,20 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_019, TestSiz
             }
 
             string outputFile = "STABILITY_019_" + to_string(i) + ".pcm";
-            cout << "cur decoder name is " << decoderName << ", input file is "
-            << inputFile << ", output file is " << outputFile << endl;
+            cout << "cur decoder name is " << decoderName << ", input file is " << inputFile << ", output file is "
+                 << outputFile << endl;
             threadVec.push_back(thread(RunDecode, decoderName, inputFile, outputFile, i));
         }
-        for (uint32_t i = 0; i < threadVec.size(); i++)
-        {
+        for (uint32_t i = 0; i < threadVec.size(); i++) {
             threadVec[i].join();
         }
-        for (int32_t i = 0; i < 16; i++)
-        {
+        for (int32_t i = 0; i < 16; i++) {
             ASSERT_EQ(AV_ERR_OK, g_testResult[i]);
         }
         curTime = time(nullptr);
         ASSERT_NE(curTime, -1);
     }
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_020
@@ -1030,13 +987,12 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_019, TestSiz
 HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_020, TestSize.Level2)
 {
     string decoderList[] = { "OH.Media.Codec.Decoder.Audio.AAC", "OH.Media.Codec.Decoder.Audio.Mpeg",
-    "OH.Media.Codec.Decoder.Audio.Flac", "OH.Media.Codec.Decoder.Audio.Vorbis" };
+        "OH.Media.Codec.Decoder.Audio.Flac", "OH.Media.Codec.Decoder.Audio.Vorbis" };
     string decoderName;
     string inputFile;
     vector<thread> threadVec;
 
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         decoderName = decoderList[i % 4];
         if (decoderName == "OH.Media.Codec.Decoder.Audio.AAC") {
             inputFile = "fltp_aac_low_128k_16000_1_dayuhaitang.aac";
@@ -1049,20 +1005,17 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_020, TestSiz
         }
 
         string outputFile = "STABILITY_020_" + to_string(i) + ".pcm";
-        cout << "cur decoder name is " << decoderName << ", input file is " << inputFile
-        << ", output file is " << outputFile << endl;
+        cout << "cur decoder name is " << decoderName << ", input file is " << inputFile << ", output file is "
+             << outputFile << endl;
         threadVec.push_back(thread(RunLongTimeFlush, decoderName, inputFile, outputFile, i));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         ASSERT_EQ(AV_ERR_OK, g_testResult[i]);
     }
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_021
@@ -1072,13 +1025,12 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_020, TestSiz
 HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_021, TestSize.Level2)
 {
     string decoderList[] = { "OH.Media.Codec.Decoder.Audio.AAC", "OH.Media.Codec.Decoder.Audio.Mpeg",
-    "OH.Media.Codec.Decoder.Audio.Flac", "OH.Media.Codec.Decoder.Audio.Vorbis" };
+        "OH.Media.Codec.Decoder.Audio.Flac", "OH.Media.Codec.Decoder.Audio.Vorbis" };
     string decoderName;
     string inputFile;
     vector<thread> threadVec;
 
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         decoderName = decoderList[i % 4];
         if (decoderName == "OH.Media.Codec.Decoder.Audio.AAC") {
             inputFile = "fltp_aac_low_128k_16000_1_dayuhaitang.aac";
@@ -1091,20 +1043,17 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_021, TestSiz
         }
 
         string outputFile = "STABILITY_021_" + to_string(i) + ".pcm";
-        cout << "cur decoder name is " << decoderName << ", input file is "
-        << inputFile << ", output file is " << outputFile << endl;
+        cout << "cur decoder name is " << decoderName << ", input file is " << inputFile << ", output file is "
+             << outputFile << endl;
         threadVec.push_back(thread(RunLongTimeReset, decoderName, inputFile, outputFile, i));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         ASSERT_EQ(AV_ERR_OK, g_testResult[i]);
     }
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_022
@@ -1114,42 +1063,35 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_021, TestSiz
 HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_022, TestSize.Level2)
 {
     string decoderList[] = { "OH.Media.Codec.Decoder.Audio.AAC", "OH.Media.Codec.Decoder.Audio.Mpeg",
-    "OH.Media.Codec.Decoder.Audio.Flac", "OH.Media.Codec.Decoder.Audio.Vorbis" };
+        "OH.Media.Codec.Decoder.Audio.Flac", "OH.Media.Codec.Decoder.Audio.Vorbis" };
     string decoderName;
     string inputFile;
     vector<thread> threadVec;
 
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         decoderName = decoderList[i % 4];
         if (decoderName == "OH.Media.Codec.Decoder.Audio.AAC") {
             inputFile = "fltp_aac_low_128k_16000_1_dayuhaitang.aac";
-        }
-        else if (decoderName == "OH.Media.Codec.Decoder.Audio.Mpeg") {
+        } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Mpeg") {
             inputFile = "fltp_40k_16000_2_dayuhaitang.mp3";
-        }
-        else if (decoderName == "OH.Media.Codec.Decoder.Audio.Flac") {
+        } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Flac") {
             inputFile = "s16_8000_2_dayuhaitang.flac";
-        }
-        else {
+        } else {
             inputFile = "fltp_45k_48000_2_dayuhaitang.ogg";
         }
 
         string outputFile = "STABILITY_021_" + to_string(i) + ".pcm";
-        cout << "cur decoder name is " << decoderName << ", input file is "
-            << inputFile << ", output file is " << outputFile << endl;
+        cout << "cur decoder name is " << decoderName << ", input file is " << inputFile << ", output file is "
+             << outputFile << endl;
         threadVec.push_back(thread(RunLongTimeStop, decoderName, inputFile, outputFile, i));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         ASSERT_EQ(AV_ERR_OK, g_testResult[i]);
     }
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_100
@@ -1162,8 +1104,7 @@ HWTEST_F(NativeStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_100, TestSiz
     ASSERT_NE(startTime, -1);
     time_t curTime = startTime;
 
-    while (difftime(curTime, startTime) < RUN_TIME)
-    {
+    while (difftime(curTime, startTime) < RUN_TIME) {
         TestFFmpeg();
         curTime = time(nullptr);
         ASSERT_NE(curTime, -1);

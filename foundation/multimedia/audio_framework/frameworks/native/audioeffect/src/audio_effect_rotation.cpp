@@ -50,5 +50,5 @@ uint32_t AudioEffectRotation::GetRotation()
     return rotationState_;
 }
 #endif
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

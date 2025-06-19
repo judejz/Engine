@@ -53,7 +53,7 @@ public:
             return;
         }
         size_t tempBufferSize = spanSizeInframe * byteSizePerFrame;
-        char *buffer = (char *)malloc(tempBufferSize);
+        char* buffer = (char*)malloc(tempBufferSize);
         if (buffer == nullptr) {
             AUDIO_ERR_LOG("AudioHdiDeviceTest: failed to malloc");
             cout << "failed to get buffer" << endl;
@@ -95,7 +95,7 @@ public:
         IAudioSinkAttr attr = {};
         attr.adapterName = "primary";
         attr.sampleRate = 48000; // 48000hz
-        attr.channel = 2; // two channel
+        attr.channel = 2;        // two channel
         attr.format = HdiAdapterFormat::SAMPLE_S16;
 
         hdiRenderSink_->Init(attr);
@@ -112,7 +112,7 @@ public:
 
         int32_t ret = hdiRenderSink_->Start();
         AUDIO_INFO_LOG("AudioHdiDeviceTest Start, ret %{public}d", ret);
-        float vol = 0.12; // for test
+        float vol = 0.12;                          // for test
         ret = hdiRenderSink_->SetVolume(vol, vol); // volume
         AUDIO_INFO_LOG("AudioHdiDeviceTest set volume to 0.5, ret %{public}d", ret);
 
@@ -127,14 +127,14 @@ public:
         hdiRenderSink_->DeInit();
     }
 
-    bool TestPlayback(int argc, char *argv[])
+    bool TestPlayback(int argc, char* argv[])
     {
         AUDIO_INFO_LOG("TestPlayback in");
 
         wav_hdr wavHeader;
         size_t headerSize = sizeof(wav_hdr);
-        char *inputPath = argv[1];
-        char path[PATH_MAX + 1] = {0x00};
+        char* inputPath = argv[1];
+        char path[PATH_MAX + 1] = { 0x00 };
         int32_t time = strtol(argv[2], nullptr, 10);
         if ((strlen(inputPath) > PATH_MAX) || (realpath(inputPath, path) == nullptr)) {
             AUDIO_ERR_LOG("Invalid path");
@@ -154,8 +154,9 @@ public:
 
         return true;
     }
+
 private:
-    IMmapAudioRendererSink *hdiRenderSink_ = nullptr;
+    IMmapAudioRendererSink* hdiRenderSink_ = nullptr;
     unique_ptr<thread> timeThread_ = nullptr;
     int64_t deltaTime = 4000000; // 4ms
     bool stopThread = false;
@@ -163,7 +164,7 @@ private:
 };
 
 // usage: audio_hdi_device_test /data/data/xxx.pcm 5
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     AUDIO_INFO_LOG("AudioHdiDeviceTest: Render test in");
 

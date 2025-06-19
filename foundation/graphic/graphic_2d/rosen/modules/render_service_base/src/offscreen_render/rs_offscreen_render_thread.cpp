@@ -112,4 +112,4 @@ void RSOffscreenRenderThread::CleanGrResource()
     });
 }
 #endif
-}
+} // namespace OHOS::Rosen

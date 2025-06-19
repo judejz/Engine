@@ -99,12 +99,13 @@ protected:
     bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
     void OnModifyDone() override;
     void SetNodeHitTestMode(RefPtr<FrameNode>& node, HitTestMode mode);
-    void InitOnClick(RefPtr<FrameNode>& secCompNode, RefPtr<FrameNode>& icon,
-        RefPtr<FrameNode>& text, RefPtr<FrameNode>& button);
+    void InitOnClick(
+        RefPtr<FrameNode>& secCompNode, RefPtr<FrameNode>& icon, RefPtr<FrameNode>& text, RefPtr<FrameNode>& button);
     void InitAppearCallback(RefPtr<FrameNode>& frameNode);
     void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
     void ToJsonValueRect(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const;
     bool IsParentMenu(RefPtr<FrameNode>& secCompNode);
+
 private:
     void HandleClickEventFromTouch(const TouchEventInfo& info);
     void UpdateIconProperty(RefPtr<FrameNode>& scNode, RefPtr<FrameNode>& iconNode);

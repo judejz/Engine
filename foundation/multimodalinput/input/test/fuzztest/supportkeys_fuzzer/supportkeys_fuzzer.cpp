@@ -31,7 +31,7 @@ constexpr int32_t MAX_SUPPORT_KEY = 5;
 } // namespace
 
 template<class T>
-size_t GetObject(const uint8_t *data, size_t size, T &object)
+size_t GetObject(const uint8_t* data, size_t size, T& object)
 {
     size_t objectSize = sizeof(object);
     if (objectSize > size) {
@@ -54,9 +54,7 @@ void SupportKeysFuzzTest(const uint8_t* data, size_t size)
         startPos += GetObject<int32_t>(data + startPos, size - startPos, preKey);
         keycodes.push_back(preKey);
     }
-    auto fun = [](std::vector<bool> isSupport) {
-        MMI_HILOGD("Support key success");
-    };
+    auto fun = [](std::vector<bool> isSupport) { MMI_HILOGD("Support key success"); };
     InputManager::GetInstance()->SupportKeys(id, keycodes, fun);
 }
 } // namespace MMI

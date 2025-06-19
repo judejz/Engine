@@ -30,26 +30,28 @@ namespace Rosen {
 namespace TextEngine {
 class FontCollection {
 public:
-    explicit FontCollection(std::vector<std::shared_ptr<VariantFontStyleSet>> &&fontStyleSets);
+    explicit FontCollection(std::vector<std::shared_ptr<VariantFontStyleSet>>&& fontStyleSets);
 
-    std::shared_ptr<Typeface> GetTypefaceForChar(const uint32_t &ch, FontStyles &style,
-        const std::string &script, const std::string &locale) const;
+    std::shared_ptr<Typeface> GetTypefaceForChar(
+        const uint32_t& ch, FontStyles& style, const std::string& script, const std::string& locale) const;
 
-    std::shared_ptr<Typeface> GetTypefaceForFontStyles(const FontStyles &style, const std::string &script,
-        const std::string &locale) const;
+    std::shared_ptr<Typeface> GetTypefaceForFontStyles(
+        const FontStyles& style, const std::string& script, const std::string& locale) const;
 
-    std::shared_ptr<Typeface> FindThemeTypeface(const FontStyles &style) const;
+    std::shared_ptr<Typeface> FindThemeTypeface(const FontStyles& style) const;
 
-    std::shared_ptr<Typeface> FindFallBackTypeface(const uint32_t &ch, const FontStyles &style,
-        const std::string &script, const std::string &locale) const;
+    std::shared_ptr<Typeface> FindFallBackTypeface(
+        const uint32_t& ch, const FontStyles& style, const std::string& script, const std::string& locale) const;
 
     void DisableFallback();
-    int DetectionScript(const std::string &script) const;
+    int DetectionScript(const std::string& script) const;
     int DetectChinesePointUnicode(uint32_t ch) const;
+
 private:
-    void SortTypeface(FontStyles &style) const;
+    void SortTypeface(FontStyles& style) const;
     void FillDefaultItalicSupportFile();
     void FillDefaultChinesePointUnicode();
+
 private:
     bool enableFallback_ = true;
     std::vector<std::shared_ptr<VariantFontStyleSet>> fontStyleSets_;
@@ -58,7 +60,7 @@ private:
         std::shared_ptr<VariantFontStyleSet> fss = {};
         FontStyles fs = {};
 
-        bool operator <(const struct TypefaceCacheKey &rhs) const
+        bool operator<(const struct TypefaceCacheKey& rhs) const
         {
             return fss != rhs.fss ? fss < rhs.fss : fs < rhs.fs;
         }
@@ -70,7 +72,7 @@ private:
         std::string locale = "";
         FontStyles fs = {};
 
-        bool operator <(const struct FallbackCacheKey &rhs) const
+        bool operator<(const struct FallbackCacheKey& rhs) const
         {
             return script < rhs.script || locale < rhs.locale || fs < rhs.fs;
         }

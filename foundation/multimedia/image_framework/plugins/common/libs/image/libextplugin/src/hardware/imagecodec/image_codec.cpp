@@ -24,7 +24,7 @@ namespace OHOS::ImagePlugin {
 using namespace std;
 using namespace HdiCodecNamespace;
 
-static bool IsSecureMode(const string &name)
+static bool IsSecureMode(const string& name)
 {
     string prefix = ".secure";
     if (name.length() <= prefix.length()) {
@@ -51,36 +51,28 @@ shared_ptr<ImageCodec> ImageCodec::Create()
     return nullptr;
 }
 
-int32_t ImageCodec::SetCallback(const shared_ptr<ImageCodecCallback> &callback)
+int32_t ImageCodec::SetCallback(const shared_ptr<ImageCodecCallback>& callback)
 {
     HLOGI(">>");
-    function<void(ParamSP)> proc = [&](ParamSP msg) {
-        msg->SetValue("callback", callback);
-    };
+    function<void(ParamSP)> proc = [&](ParamSP msg) { msg->SetValue("callback", callback); };
     return DoSyncCall(MsgWhat::SET_CALLBACK, proc);
 }
 
-int32_t ImageCodec::Configure(const Format &format)
+int32_t ImageCodec::Configure(const Format& format)
 {
-    function<void(ParamSP)> proc = [&](ParamSP msg) {
-        msg->SetValue("format", format);
-    };
+    function<void(ParamSP)> proc = [&](ParamSP msg) { msg->SetValue("format", format); };
     return DoSyncCall(MsgWhat::CONFIGURE, proc);
 }
 
 int32_t ImageCodec::QueueInputBuffer(uint32_t index)
 {
-    function<void(ParamSP)> proc = [&](ParamSP msg) {
-        msg->SetValue(BUFFER_ID, index);
-    };
+    function<void(ParamSP)> proc = [&](ParamSP msg) { msg->SetValue(BUFFER_ID, index); };
     return DoSyncCall(MsgWhat::QUEUE_INPUT_BUFFER, proc);
 }
 
 int32_t ImageCodec::ReleaseOutputBuffer(uint32_t index)
 {
-    function<void(ParamSP)> proc = [&](ParamSP msg) {
-        msg->SetValue(BUFFER_ID, index);
-    };
+    function<void(ParamSP)> proc = [&](ParamSP msg) { msg->SetValue(BUFFER_ID, index); };
     return DoSyncCall(MsgWhat::RELEASE_OUTPUT_BUFFER, proc);
 }
 
@@ -93,8 +85,7 @@ int32_t ImageCodec::GetInputFormat(Format& format)
         HLOGE("failed to get input format");
         return ret;
     }
-    IF_TRUE_RETURN_VAL_WITH_MSG(!reply->GetValue("format", format),
-        IC_ERR_UNKNOWN, "input format not replied");
+    IF_TRUE_RETURN_VAL_WITH_MSG(!reply->GetValue("format", format), IC_ERR_UNKNOWN, "input format not replied");
     return IC_ERR_OK;
 }
 
@@ -106,8 +97,7 @@ int32_t ImageCodec::GetOutputFormat(Format& format)
         HLOGE("failed to get output format");
         return ret;
     }
-    IF_TRUE_RETURN_VAL_WITH_MSG(!reply->GetValue("format", format),
-        IC_ERR_UNKNOWN, "output format not replied");
+    IF_TRUE_RETURN_VAL_WITH_MSG(!reply->GetValue("format", format), IC_ERR_UNKNOWN, "output format not replied");
     return IC_ERR_OK;
 }
 
@@ -131,23 +121,19 @@ int32_t ImageCodec::GetOutputBufferUsage(uint64_t& usage)
         HLOGE("failed to get output buffer usage");
         return ret;
     }
-    IF_TRUE_RETURN_VAL_WITH_MSG(!reply->GetValue("usage", usage),
-        IC_ERR_UNKNOWN, "output buffer usage not replied");
+    IF_TRUE_RETURN_VAL_WITH_MSG(!reply->GetValue("usage", usage), IC_ERR_UNKNOWN, "output buffer usage not replied");
     return IC_ERR_OK;
 }
 
 int32_t ImageCodec::SetOutputBuffer(sptr<SurfaceBuffer> output)
 {
     HLOGI(">>");
-    std::function<void(ParamSP)> proc = [&](ParamSP msg) {
-        msg->SetValue("output", output);
-    };
+    std::function<void(ParamSP)> proc = [&](ParamSP msg) { msg->SetValue("output", output); };
     return DoSyncCall(MsgWhat::SET_OUTPUT_BUFFER, proc);
 }
 /**************************** public functions end ****************************/
 
-ImageCodec::ImageCodec(OMX_VIDEO_CODINGTYPE codingType, bool isEncoder)
-    : isEncoder_(isEncoder), codingType_(codingType)
+ImageCodec::ImageCodec(OMX_VIDEO_CODINGTYPE codingType, bool isEncoder) : isEncoder_(isEncoder), codingType_(codingType)
 {
     debugMode_ = OHOS::system::GetBoolParameter("image.codec.debug", false);
     dumpMode_ = OHOS::system::GetBoolParameter("image.codec.dump", false);
@@ -169,11 +155,9 @@ ImageCodec::~ImageCodec()
     ReleaseComponent();
 }
 
-int32_t ImageCodec::InitWithName(const string &name)
+int32_t ImageCodec::InitWithName(const string& name)
 {
-    function<void(ParamSP)> proc = [&](ParamSP msg) {
-        msg->SetValue("name", name);
-    };
+    function<void(ParamSP)> proc = [&](ParamSP msg) { msg->SetValue("name", name); };
     return DoSyncCall(MsgWhat::INIT, proc);
 }
 
@@ -194,22 +178,22 @@ const char* ImageCodec::ToString(BufferOwner owner)
 const char* ImageCodec::ToString(MsgWhat what)
 {
     static const map<MsgWhat, const char*> m = {
-        { INIT,                    "INIT"                    },
-        { SET_CALLBACK,            "SET_CALLBACK"            },
-        { CONFIGURE,               "CONFIGURE"               },
-        { START,                   "START"                   },
-        { GET_INPUT_FORMAT,        "GET_INPUT_FORMAT"        },
-        { GET_OUTPUT_FORMAT,       "GET_OUTPUT_FORMAT"       },
-        { QUEUE_INPUT_BUFFER,      "QUEUE_INPUT_BUFFER"      },
-        { RELEASE_OUTPUT_BUFFER,   "RELEASE_OUTPUT_BUFFER"   },
-        { RELEASE,                 "RELEASE"                 },
+        { INIT, "INIT" },
+        { SET_CALLBACK, "SET_CALLBACK" },
+        { CONFIGURE, "CONFIGURE" },
+        { START, "START" },
+        { GET_INPUT_FORMAT, "GET_INPUT_FORMAT" },
+        { GET_OUTPUT_FORMAT, "GET_OUTPUT_FORMAT" },
+        { QUEUE_INPUT_BUFFER, "QUEUE_INPUT_BUFFER" },
+        { RELEASE_OUTPUT_BUFFER, "RELEASE_OUTPUT_BUFFER" },
+        { RELEASE, "RELEASE" },
         { GET_OUTPUT_BUFFER_USAGE, "GET_OUTPUT_BUFFER_USAGE" },
-        { SET_OUTPUT_BUFFER,       "SET_OUTPUT_BUFFER"       },
-        { CODEC_EVENT,             "CODEC_EVENT"             },
-        { OMX_EMPTY_BUFFER_DONE,   "OMX_EMPTY_BUFFER_DONE"   },
-        { OMX_FILL_BUFFER_DONE,    "OMX_FILL_BUFFER_DONE"    },
-        { CHECK_IF_STUCK,          "CHECK_IF_STUCK"          },
-        { FORCE_SHUTDOWN,          "FORCE_SHUTDOWN"          },
+        { SET_OUTPUT_BUFFER, "SET_OUTPUT_BUFFER" },
+        { CODEC_EVENT, "CODEC_EVENT" },
+        { OMX_EMPTY_BUFFER_DONE, "OMX_EMPTY_BUFFER_DONE" },
+        { OMX_FILL_BUFFER_DONE, "OMX_FILL_BUFFER_DONE" },
+        { CHECK_IF_STUCK, "CHECK_IF_STUCK" },
+        { FORCE_SHUTDOWN, "FORCE_SHUTDOWN" },
     };
     auto it = m.find(what);
     if (it != m.end()) {
@@ -228,7 +212,7 @@ void ImageCodec::ReplyErrorCode(MsgId id, int32_t err)
     PostReply(id, reply);
 }
 
-bool ImageCodec::GetPixelFmtFromUser(const Format &format)
+bool ImageCodec::GetPixelFmtFromUser(const Format& format)
 {
     is10Bit_ = false;
     optional<PixelFmt> fmt;
@@ -251,7 +235,7 @@ bool ImageCodec::GetPixelFmtFromUser(const Format &format)
     return true;
 }
 
-optional<double> ImageCodec::GetFrameRateFromUser(const Format &format)
+optional<double> ImageCodec::GetFrameRateFromUser(const Format& format)
 {
     double frameRate;
     if (format.GetValue(ImageCodecDescriptionKey::FRAME_RATE, frameRate) && frameRate > 0) {
@@ -261,7 +245,7 @@ optional<double> ImageCodec::GetFrameRateFromUser(const Format &format)
     return nullopt;
 }
 
-int32_t ImageCodec::SetFrameRateAdaptiveMode(const Format &format)
+int32_t ImageCodec::SetFrameRateAdaptiveMode(const Format& format)
 {
     if (!format.ContainKey(ImageCodecDescriptionKey::VIDEO_FRAME_RATE_ADAPTIVE_MODE)) {
         return IC_ERR_UNKNOWN;
@@ -283,7 +267,7 @@ int32_t ImageCodec::SetFrameRateAdaptiveMode(const Format &format)
     return IC_ERR_OK;
 }
 
-int32_t ImageCodec::SetProcessName(const Format &format)
+int32_t ImageCodec::SetProcessName(const Format& format)
 {
     string processName;
     if (!format.GetValue(ImageCodecDescriptionKey::PROCESS_NAME, processName)) {
@@ -348,7 +332,7 @@ int32_t ImageCodec::SetVideoPortInfo(OMX_DIRTYPE portIndex, const PortInfo& info
             outputFormat_->SetValue(ImageCodecDescriptionKey::FRAME_RATE, info.frameRate);
         }
     }
-    
+
     return (portIndex == OMX_DirInput) ? UpdateInPortFormat() : UpdateOutPortFormat();
 }
 
@@ -358,11 +342,11 @@ void ImageCodec::PrintPortDefinition(const OMX_PARAM_PORTDEFINITIONTYPE& def)
     HLOGI("----- %{public}s port definition -----", (def.nPortIndex == OMX_DirInput) ? "INPUT" : "OUTPUT");
     HLOGI("bEnabled %{public}d, bPopulated %{public}d", def.bEnabled, def.bPopulated);
     HLOGI("nBufferCountActual %{public}u, nBufferSize %{public}u", def.nBufferCountActual, def.nBufferSize);
-    HLOGI("nFrameWidth x nFrameHeight (%{public}u x %{public}u), framerate %{public}u(%{public}.2f)",
-        video.nFrameWidth, video.nFrameHeight, video.xFramerate, video.xFramerate / FRAME_RATE_COEFFICIENT);
+    HLOGI("nFrameWidth x nFrameHeight (%{public}u x %{public}u), framerate %{public}u(%{public}.2f)", video.nFrameWidth,
+        video.nFrameHeight, video.xFramerate, video.xFramerate / FRAME_RATE_COEFFICIENT);
     HLOGI("    nStride x nSliceHeight (%{public}u x %{public}u)", video.nStride, video.nSliceHeight);
-    HLOGI("eCompressionFormat %{public}d(%{public}#x), eColorFormat %{public}d(%{public}#x)",
-        video.eCompressionFormat, video.eCompressionFormat, video.eColorFormat, video.eColorFormat);
+    HLOGI("eCompressionFormat %{public}d(%{public}#x), eColorFormat %{public}d(%{public}#x)", video.eCompressionFormat,
+        video.eCompressionFormat, video.eColorFormat, video.eColorFormat);
     HLOGI("----------------------------------");
 }
 
@@ -405,27 +389,27 @@ int32_t ImageCodec::AllocateHardwareBuffers(OMX_DIRTYPE portIndex)
             HLOGE("Failed to AllocateBuffer on %{public}s port", (portIndex == OMX_DirInput ? "input" : "output"));
             return IC_ERR_INVALID_VAL;
         }
-        shared_ptr<ImageCodecBuffer> imgCodecBuffer = ImageCodecBuffer::CreateDmaBuffer(outBuffer->fd,
-            static_cast<int32_t>(def.nBufferSize), static_cast<int32_t>(def.format.video.nStride));
+        shared_ptr<ImageCodecBuffer> imgCodecBuffer = ImageCodecBuffer::CreateDmaBuffer(
+            outBuffer->fd, static_cast<int32_t>(def.nBufferSize), static_cast<int32_t>(def.format.video.nStride));
         if (imgCodecBuffer == nullptr || imgCodecBuffer->GetCapacity() != static_cast<int32_t>(def.nBufferSize)) {
             HLOGE("AllocateHardwareBuffers failed");
             return IC_ERR_NO_MEMORY;
         }
         BufferInfo bufInfo;
-        bufInfo.isInput        = (portIndex == OMX_DirInput) ? true : false;
-        bufInfo.owner          = BufferOwner::OWNED_BY_US;
-        bufInfo.surfaceBuffer  = nullptr;
+        bufInfo.isInput = (portIndex == OMX_DirInput) ? true : false;
+        bufInfo.owner = BufferOwner::OWNED_BY_US;
+        bufInfo.surfaceBuffer = nullptr;
         bufInfo.imgCodecBuffer = imgCodecBuffer;
-        bufInfo.omxBuffer      = outBuffer;
-        bufInfo.bufferId       = outBuffer->bufferId;
+        bufInfo.omxBuffer = outBuffer;
+        bufInfo.bufferId = outBuffer->bufferId;
         bufInfo.CleanUpUnusedInfo();
         pool.push_back(bufInfo);
     }
     return IC_ERR_OK;
 }
 
-int32_t ImageCodec::AllocateSurfaceBuffers(OMX_DIRTYPE portIndex, bool isOutputPortSettingChanged,
-                                           sptr<SurfaceBuffer> output)
+int32_t ImageCodec::AllocateSurfaceBuffers(
+    OMX_DIRTYPE portIndex, bool isOutputPortSettingChanged, sptr<SurfaceBuffer> output)
 {
     HeifPerfTracker tracker(__FUNCTION__);
     OMX_PARAM_PORTDEFINITIONTYPE def;
@@ -437,16 +421,17 @@ int32_t ImageCodec::AllocateSurfaceBuffers(OMX_DIRTYPE portIndex, bool isOutputP
     pool.clear();
     bool canReuseOutputBuffer = (output != nullptr) && (!is10Bit_ || isOutputPortSettingChanged);
     for (uint32_t i = 0; i < def.nBufferCountActual; ++i) {
-        shared_ptr<ImageCodecBuffer> imgCodecBuffer = canReuseOutputBuffer ?
-            ImageCodecBuffer::CreateSurfaceBuffer(output) : ImageCodecBuffer::CreateSurfaceBuffer(requestCfg_);
+        shared_ptr<ImageCodecBuffer> imgCodecBuffer = canReuseOutputBuffer
+                                                          ? ImageCodecBuffer::CreateSurfaceBuffer(output)
+                                                          : ImageCodecBuffer::CreateSurfaceBuffer(requestCfg_);
         if (imgCodecBuffer == nullptr) {
             HLOGE("AllocateSurfaceBuffers failed");
             return IC_ERR_NO_MEMORY;
         }
         sptr<SurfaceBuffer> surfaceBuffer = imgCodecBuffer->GetSurfaceBuffer();
         IF_TRUE_RETURN_VAL_WITH_MSG(surfaceBuffer == nullptr, IC_ERR_INVALID_VAL, "failed to get surfacebuffer");
-        shared_ptr<OmxCodecBuffer> omxBuffer = isEncoder_ ?
-            DynamicSurfaceBufferToOmxBuffer() : SurfaceBufferToOmxBuffer(surfaceBuffer);
+        shared_ptr<OmxCodecBuffer> omxBuffer =
+            isEncoder_ ? DynamicSurfaceBufferToOmxBuffer() : SurfaceBufferToOmxBuffer(surfaceBuffer);
         IF_TRUE_RETURN_VAL(omxBuffer == nullptr, IC_ERR_INVALID_VAL);
         shared_ptr<OmxCodecBuffer> outBuffer = make_shared<OmxCodecBuffer>();
         int32_t hdiRet = compNode_->UseBuffer(portIndex, *omxBuffer, *outBuffer);
@@ -455,12 +440,12 @@ int32_t ImageCodec::AllocateSurfaceBuffers(OMX_DIRTYPE portIndex, bool isOutputP
             return IC_ERR_INVALID_VAL;
         }
         BufferInfo bufInfo;
-        bufInfo.isInput        = (portIndex == OMX_DirInput) ? true : false;
-        bufInfo.owner          = BufferOwner::OWNED_BY_US;
-        bufInfo.surfaceBuffer  = surfaceBuffer;
+        bufInfo.isInput = (portIndex == OMX_DirInput) ? true : false;
+        bufInfo.owner = BufferOwner::OWNED_BY_US;
+        bufInfo.surfaceBuffer = surfaceBuffer;
         bufInfo.imgCodecBuffer = imgCodecBuffer;
-        bufInfo.omxBuffer      = outBuffer;
-        bufInfo.bufferId       = outBuffer->bufferId;
+        bufInfo.omxBuffer = outBuffer;
+        bufInfo.bufferId = outBuffer->bufferId;
         pool.push_back(bufInfo);
     }
 
@@ -497,7 +482,7 @@ shared_ptr<OmxCodecBuffer> ImageCodec::DynamicSurfaceBufferToOmxBuffer()
 ImageCodec::BufferInfo* ImageCodec::FindBufferInfoByID(OMX_DIRTYPE portIndex, uint32_t bufferId)
 {
     vector<BufferInfo>& pool = (portIndex == OMX_DirInput) ? inputBufferPool_ : outputBufferPool_;
-    for (BufferInfo &info : pool) {
+    for (BufferInfo& info : pool) {
         if (info.bufferId == bufferId) {
             return &info;
         }
@@ -518,13 +503,13 @@ optional<size_t> ImageCodec::FindBufferIndexByID(OMX_DIRTYPE portIndex, uint32_t
     return nullopt;
 }
 
-void ImageCodec::NotifyUserToFillThisInBuffer(BufferInfo &info)
+void ImageCodec::NotifyUserToFillThisInBuffer(BufferInfo& info)
 {
     callback_->OnInputBufferAvailable(info.bufferId, info.imgCodecBuffer);
     ChangeOwner(info, BufferOwner::OWNED_BY_USER);
 }
 
-void ImageCodec::OnQueueInputBuffer(const MsgInfo &msg, BufferOperationMode mode)
+void ImageCodec::OnQueueInputBuffer(const MsgInfo& msg, BufferOperationMode mode)
 {
     uint32_t bufferId;
     (void)msg.param->GetValue(BUFFER_ID, bufferId);
@@ -538,10 +523,8 @@ void ImageCodec::OnQueueInputBuffer(const MsgInfo &msg, BufferOperationMode mode
         ReplyErrorCode(msg.id, IC_ERR_INVALID_VAL);
         return;
     }
-    bufferInfo->imgCodecBuffer->GetBufferCirculateInfo(bufferInfo->omxBuffer->pts,
-                                                       bufferInfo->omxBuffer->flag,
-                                                       bufferInfo->omxBuffer->filledLen,
-                                                       bufferInfo->omxBuffer->offset);
+    bufferInfo->imgCodecBuffer->GetBufferCirculateInfo(bufferInfo->omxBuffer->pts, bufferInfo->omxBuffer->flag,
+        bufferInfo->omxBuffer->filledLen, bufferInfo->omxBuffer->offset);
     ChangeOwner(*bufferInfo, BufferOwner::OWNED_BY_US);
     ReplyErrorCode(msg.id, IC_ERR_OK);
     OnQueueInputBuffer(mode, bufferInfo);
@@ -655,18 +638,18 @@ void ImageCodec::OnOMXFillBufferDone(BufferOperationMode mode, BufferInfo& info,
     }
 }
 
-void ImageCodec::NotifyUserOutBufferAvaliable(BufferInfo &info)
+void ImageCodec::NotifyUserOutBufferAvaliable(BufferInfo& info)
 {
     info.BeginCpuAccess();
     info.Dump(compUniqueStr_, dumpMode_);
     shared_ptr<OmxCodecBuffer> omxBuffer = info.omxBuffer;
-    info.imgCodecBuffer->SetBufferCirculateInfo(omxBuffer->pts, omxBuffer->flag,
-                                                omxBuffer->filledLen, omxBuffer->offset);
+    info.imgCodecBuffer->SetBufferCirculateInfo(
+        omxBuffer->pts, omxBuffer->flag, omxBuffer->filledLen, omxBuffer->offset);
     callback_->OnOutputBufferAvailable(info.bufferId, info.imgCodecBuffer);
     ChangeOwner(info, BufferOwner::OWNED_BY_USER);
 }
 
-void ImageCodec::OnReleaseOutputBuffer(const MsgInfo &msg, BufferOperationMode mode)
+void ImageCodec::OnReleaseOutputBuffer(const MsgInfo& msg, BufferOperationMode mode)
 {
     uint32_t bufferId;
     (void)msg.param->GetValue(BUFFER_ID, bufferId);
@@ -779,7 +762,7 @@ int32_t ImageCodec::DoSyncCall(MsgWhat msgType, function<void(ParamSP)> oper)
     return DoSyncCallAndGetReply(msgType, oper, reply);
 }
 
-int32_t ImageCodec::DoSyncCallAndGetReply(MsgWhat msgType, function<void(ParamSP)> oper, ParamSP &reply)
+int32_t ImageCodec::DoSyncCallAndGetReply(MsgWhat msgType, function<void(ParamSP)> oper, ParamSP& reply)
 {
     ParamSP msg = make_shared<ParamBundle>();
     IF_TRUE_RETURN_VAL_WITH_MSG(msg == nullptr, IC_ERR_NO_MEMORY, "out of memory");
@@ -789,12 +772,12 @@ int32_t ImageCodec::DoSyncCallAndGetReply(MsgWhat msgType, function<void(ParamSP
     bool ret = MsgHandleLoop::SendSyncMsg(msgType, msg, reply);
     IF_TRUE_RETURN_VAL_WITH_MSG(!ret, IC_ERR_UNKNOWN, "wait msg %{public}d time out", msgType);
     int32_t err;
-    IF_TRUE_RETURN_VAL_WITH_MSG(reply == nullptr || !reply->GetValue("err", err),
-        IC_ERR_UNKNOWN, "error code of msg %{public}d not replied", msgType);
+    IF_TRUE_RETURN_VAL_WITH_MSG(reply == nullptr || !reply->GetValue("err", err), IC_ERR_UNKNOWN,
+        "error code of msg %{public}d not replied", msgType);
     return err;
 }
 
-void ImageCodec::ChangeOmxToTargetState(CodecStateType &state, CodecStateType targetState)
+void ImageCodec::ChangeOmxToTargetState(CodecStateType& state, CodecStateType targetState)
 {
     int32_t ret = compNode_->SendCommand(CODEC_COMMAND_STATE_SET, targetState, {});
     if (ret != HDF_SUCCESS) {
@@ -878,8 +861,7 @@ void ImageCodec::ReleaseComponent()
 int32_t ImageCodec::ForceShutdown(int32_t generation)
 {
     if (generation != stateGeneration_) {
-        HLOGE("ignoring stale force shutdown message: #%{public}d (now #%{public}d)",
-            generation, stateGeneration_);
+        HLOGE("ignoring stale force shutdown message: #%{public}d (now #%{public}d)", generation, stateGeneration_);
         return IC_ERR_OK;
     }
     HLOGI("force to shutdown");
@@ -899,14 +881,14 @@ void ImageCodec::SignalError(ImageCodecError err)
     callback_->OnError(err);
 }
 
-void ImageCodec::DeferMessage(const MsgInfo &info)
+void ImageCodec::DeferMessage(const MsgInfo& info)
 {
     deferredQueue_.push_back(info);
 }
 
 void ImageCodec::ProcessDeferredMessages()
 {
-    for (const MsgInfo &info : deferredQueue_) {
+    for (const MsgInfo& info : deferredQueue_) {
         StateMachine::OnMsgReceived(info);
     }
     deferredQueue_.clear();
@@ -929,7 +911,7 @@ bool ImageCodec::GetFirstSyncMsgToReply(MsgInfo& msg)
 }
 
 /**************************** HdiCallback functions begin ****************************/
-int32_t ImageCodec::HdiCallback::EventHandler(CodecEventType event, const EventInfo &info)
+int32_t ImageCodec::HdiCallback::EventHandler(CodecEventType event, const EventInfo& info)
 {
     LOGD("event = %{public}d, data1 = %{public}u, data2 = %{public}u", event, info.data1, info.data2);
     ParamSP msg = make_shared<ParamBundle>();

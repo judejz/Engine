@@ -40,7 +40,7 @@ constexpr int32_t TIME_CONVERT_RATIO = 1000;
 ANRManager::ANRManager() {}
 ANRManager::~ANRManager() {}
 
-void ANRManager::Init(UDSServer &udsServer)
+void ANRManager::Init(UDSServer& udsServer)
 {
     CALL_DEBUG_ENTER;
     udsServer_ = &udsServer;
@@ -63,7 +63,8 @@ int32_t ANRManager::MarkProcessed(int32_t pid, int32_t eventType, int32_t eventI
             TimerMgr->RemoveTimer(item);
             anrTimerCount_--;
             MMI_HILOGD("Remove anr timer, anr type:%{public}d, eventId:%{public}d, timer id:%{public}d,"
-                "count:%{public}d", eventType, eventId, item, anrTimerCount_);
+                       "count:%{public}d",
+                eventType, eventId, item, anrTimerCount_);
         }
     }
     return RET_OK;
@@ -140,8 +141,8 @@ void ANRManager::AddTimer(int32_t type, int32_t id, int64_t currentTime, Session
             if (item != -1) {
                 TimerMgr->RemoveTimer(item);
                 anrTimerCount_--;
-                MMI_HILOGD("Clear anr timer, type:%{public}d, timer id:%{public}d, count:%{public}d",
-                    type, item, anrTimerCount_);
+                MMI_HILOGD("Clear anr timer, type:%{public}d, timer id:%{public}d, count:%{public}d", type, item,
+                    anrTimerCount_);
             }
         }
     });

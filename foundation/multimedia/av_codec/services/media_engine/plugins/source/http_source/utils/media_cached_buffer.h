@@ -53,8 +53,8 @@ struct FragmentCacheBuffer {
     CacheChunkList chunks;
     ChunkIterator accessPos;
 
-    explicit FragmentCacheBuffer(int64_t offset = 0) : offsetBegin(offset), dataLength(0),
-        accessLength(0), totalReadSize(0), readTime(Clock::now())
+    explicit FragmentCacheBuffer(int64_t offset = 0)
+        : offsetBegin(offset), dataLength(0), accessLength(0), totalReadSize(0), readTime(Clock::now())
     {
         accessPos = chunks.end();
     }
@@ -98,8 +98,8 @@ protected:
     void CheckFragment(const FragmentCacheBuffer& fragment, bool& checkSuccess);
     bool DumpAndCheckInner();
     static void UpdateAccessPos(FragmentIterator& fragmentPos, ChunkIterator& chunkPos, int64_t offsetChunk);
-    bool WriteInPlace(FragmentIterator& fragmentPos, uint8_t* ptr, int64_t inOffset,
-                      size_t inWriteSize, size_t& outWriteSize);
+    bool WriteInPlace(
+        FragmentIterator& fragmentPos, uint8_t* ptr, int64_t inOffset, size_t inWriteSize, size_t& outWriteSize);
     bool WriteMergerPre(int64_t offset, size_t writeSize, FragmentIterator& nextFragmentPos);
     void WriteMergerPost(FragmentIterator& nextFragmentPos);
     size_t ReadInner(void* ptr, int64_t offset, size_t readSize);
@@ -113,31 +113,30 @@ protected:
             }
         }
 
-        auto fragmentCachePos = std::find_if(fragmentCacheBuffer_.begin(), fragmentCacheBuffer_.end(),
-            [offset, pred](const auto& fragment) {
+        auto fragmentCachePos = std::find_if(
+            fragmentCacheBuffer_.begin(), fragmentCacheBuffer_.end(), [offset, pred](const auto& fragment) {
                 if (pred(offset, fragment.offsetBegin, fragment.offsetBegin + fragment.dataLength)) {
                     return true;
                 }
                 return false;
-        });
+            });
         return fragmentCachePos;
     }
 
     template<typename Pred>
     static ChunkIterator GetOffsetChunkCache(CacheChunkList& chunkCaches, int64_t offset, Pred pred)
     {
-        auto chunkCachePos = std::find_if(chunkCaches.begin(), chunkCaches.end(),
-            [offset, pred](const auto& fragment) {
-                if (pred(offset, fragment->offset, fragment->offset + fragment->dataLength)) {
-                    return true;
-                }
-                return false;
+        auto chunkCachePos = std::find_if(chunkCaches.begin(), chunkCaches.end(), [offset, pred](const auto& fragment) {
+            if (pred(offset, fragment->offset, fragment->offset + fragment->dataLength)) {
+                return true;
+            }
+            return false;
         });
         return chunkCachePos;
     }
 
-    size_t WriteChunk(FragmentCacheBuffer& fragmentCacheBuffer, ChunkIterator& chunkPos,
-                      void* ptr, int64_t offset, size_t writeSize);
+    size_t WriteChunk(
+        FragmentCacheBuffer& fragmentCacheBuffer, ChunkIterator& chunkPos, void* ptr, int64_t offset, size_t writeSize);
     bool CheckThresholdFragmentCacheBuffer(FragmentIterator& currWritePos);
     ChunkIterator AddFragmentCacheBuffer(int64_t offset);
     ChunkIterator SplitFragmentCacheBuffer(FragmentIterator& currFragmentIter, int64_t offset, ChunkIterator chunkPos);
@@ -146,8 +145,8 @@ protected:
     void DeleteUnreadFragmentCacheBuffer(FragmentIterator& fragmentIter, size_t allowChunkNum);
     size_t CalcAllowMaxChunkNum(uint64_t fragmentReadSize, int64_t offset)
     {
-        size_t allowNum = static_cast<size_t>((static_cast<double>(fragmentReadSize) /
-            static_cast<double>(totalReadSize_)) * chunkMaxNum_);
+        size_t allowNum = static_cast<size_t>(
+            (static_cast<double>(fragmentReadSize) / static_cast<double>(totalReadSize_)) * chunkMaxNum_);
         return allowNum;
     }
     void ResetReadSizeAlloc();
@@ -158,12 +157,12 @@ private:
     std::mutex mutex_;
     FragmentIterator readPos_;
     FragmentIterator writePos_;
-    uint64_t totalBuffSize_ {0};
-    uint64_t totalReadSize_ {0};
-    uint32_t chunkMaxNum_ {0};
-    uint32_t chunkSize_ {0};
-    double initReadSizeFactor_ {0.0};
-    uint8_t* bufferAddr_ {nullptr};
+    uint64_t totalBuffSize_ { 0 };
+    uint64_t totalReadSize_ { 0 };
+    uint32_t chunkMaxNum_ { 0 };
+    uint32_t chunkSize_ { 0 };
+    double initReadSizeFactor_ { 0.0 };
+    uint8_t* bufferAddr_ { nullptr };
     FragmentCacheBufferList fragmentCacheBuffer_;
     CacheChunkList freeChunks_;
     size_t fragmentMaxNum_;
@@ -206,10 +205,11 @@ public:
     void SetReadBlocking(bool isReadBlockingAllowed) override;
     void Dump(uint64_t param) override;
     bool Check();
+
 private:
     std::unique_ptr<CacheMediaChunkBufferImpl> impl_;
 };
 
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif

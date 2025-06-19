@@ -27,12 +27,11 @@ class MediaMonitorManager {
 public:
     static MediaMonitorManager& GetInstance();
 
-    void WriteLogMsg(std::shared_ptr<EventBean> &bean);
+    void WriteLogMsg(std::shared_ptr<EventBean>& bean);
 
-    void GetAudioRouteMsg(std::map<PerferredType,
-        std::shared_ptr<MonitorDeviceInfo>> &perferredDevices);
+    void GetAudioRouteMsg(std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>>& perferredDevices);
 
-    void WriteAudioBuffer(const std::string &fileName, void *ptr, size_t size);
+    void WriteAudioBuffer(const std::string& fileName, void* ptr, size_t size);
 
     int32_t SetMediaParameters(const std::vector<std::pair<std::string, std::string>>& kvpairs);
 

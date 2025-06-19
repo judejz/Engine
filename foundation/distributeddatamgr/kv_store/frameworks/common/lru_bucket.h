@@ -24,13 +24,12 @@ namespace OHOS {
 template<typename _Key, typename _Tp>
 class LRUBucket {
 public:
-    LRUBucket(size_t capacity)
-        : size_(0), capacity_(capacity) {}
+    LRUBucket(size_t capacity) : size_(0), capacity_(capacity) {}
 
-    LRUBucket(LRUBucket &&bucket) noexcept = delete;
-    LRUBucket(const LRUBucket &bucket) = delete;
-    LRUBucket &operator=(LRUBucket &&bucket) noexcept = delete;
-    LRUBucket &operator=(const LRUBucket &bucket) = delete;
+    LRUBucket(LRUBucket&& bucket) noexcept = delete;
+    LRUBucket(const LRUBucket& bucket) = delete;
+    LRUBucket& operator=(LRUBucket&& bucket) noexcept = delete;
+    LRUBucket& operator=(const LRUBucket& bucket) = delete;
 
     ~LRUBucket()
     {
@@ -63,7 +62,7 @@ public:
     /**
      * The time complexity is O(log(index size))
      **/
-    bool Get(const _Key &key, _Tp &value, bool isLRU = true)
+    bool Get(const _Key& key, _Tp& value, bool isLRU = true)
     {
         std::lock_guard<decltype(mutex_)> lock(mutex_);
         auto it = indexes_.find(key);
@@ -83,7 +82,7 @@ public:
     /**
      * The time complexity is O(log(index size))
      **/
-    bool Set(const _Key &key, const _Tp &value)
+    bool Set(const _Key& key, const _Tp& value)
     {
         std::lock_guard<decltype(mutex_)> lock(mutex_);
         if (capacity_ == 0) {
@@ -102,7 +101,7 @@ public:
             PopBack();
         }
 
-        auto *node = new(std::nothrow) Node(value);
+        auto* node = new (std::nothrow) Node(value);
         if (node == nullptr) {
             return false;
         }
@@ -116,7 +115,7 @@ public:
     /**
      * Just update the values, not change the lru
      **/
-    bool Update(const _Key &key, const _Tp &value)
+    bool Update(const _Key& key, const _Tp& value)
     {
         std::lock_guard<decltype(mutex_)> lock(mutex_);
         auto it = indexes_.find(key);
@@ -131,7 +130,7 @@ public:
      * The time complexity is O(min(indexes, values))
      * Just update the values, not change the lru chain
      */
-    bool Update(const std::map<_Key, _Tp> &values)
+    bool Update(const std::map<_Key, _Tp>& values)
     {
         std::lock_guard<decltype(mutex_)> lock(mutex_);
         auto idx = indexes_.begin();
@@ -158,7 +157,7 @@ public:
     /**
      * The time complexity is O(log(index size))
      * */
-    bool Delete(const _Key &key)
+    bool Delete(const _Key& key)
     {
         std::lock_guard<decltype(mutex_)> lock(mutex_);
         auto it = indexes_.find(key);
@@ -172,36 +171,36 @@ public:
 
 private:
     struct Node final {
-        using iterator = typename std::map<_Key, Node *>::iterator;
-        Node(const _Tp &value) : value_(value) {}
+        using iterator = typename std::map<_Key, Node*>::iterator;
+        Node(const _Tp& value) : value_(value) {}
         Node() : value_() {}
         ~Node() = default;
         _Tp value_;
         iterator iterator_;
-        Node *prev_ = this;
-        Node *next_ = this;
+        Node* prev_ = this;
+        Node* next_ = this;
     };
 
     void PopBack()
     {
-        auto *node = head_.prev_;
+        auto* node = head_.prev_;
         Remove(node);
         Delete(node);
     }
 
-    void Update(Node *node, const _Tp &value)
+    void Update(Node* node, const _Tp& value)
     {
         node->value_ = value;
     }
 
-    void Remove(Node *node)
+    void Remove(Node* node)
     {
         node->prev_->next_ = node->next_;
         node->next_->prev_ = node->prev_;
         size_--;
     }
 
-    void Insert(Node *prev, Node *node)
+    void Insert(Node* prev, Node* node)
     {
         prev->next_->prev_ = node;
         node->next_ = prev->next_;
@@ -210,14 +209,14 @@ private:
         size_++;
     }
 
-    void Delete(Node *node)
+    void Delete(Node* node)
     {
         indexes_.erase(node->iterator_);
         delete node;
     }
 
     mutable std::recursive_mutex mutex_;
-    std::map<_Key, Node *> indexes_;
+    std::map<_Key, Node*> indexes_;
     Node head_;
     size_t size_;
     size_t capacity_;

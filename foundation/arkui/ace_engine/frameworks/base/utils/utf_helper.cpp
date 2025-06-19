@@ -60,7 +60,7 @@ static constexpr uint8_t BYTE_MARK = 0x80;
 
 enum UtfLength : uint8_t { ONE = 1, TWO = 2, THREE = 3, FOUR = 4 };
 
-static const unsigned char FIRST_BYTE_MARK[7] = {0x00, 0x00, 0xC0, 0xE0, 0xF0, 0xF8, 0xFC};
+static const unsigned char FIRST_BYTE_MARK[7] = { 0x00, 0x00, 0xC0, 0xE0, 0xF0, 0xF8, 0xFC };
 
 bool IsUTF16HighSurrogate(uint16_t ch)
 {
@@ -73,7 +73,7 @@ bool IsUTF16LowSurrogate(uint16_t ch)
 }
 
 // Methods for decode utf16 to unicode
-uint32_t DecodeUTF16(uint16_t const *utf16, size_t len, size_t *index)
+uint32_t DecodeUTF16(uint16_t const* utf16, size_t len, size_t* index)
 {
     uint16_t high = utf16[*index];
     if ((high & SURROGATE_MASK) != DECODE_LEAD_LOW || !IsUTF16HighSurrogate(high) || *index == len - 1) {
@@ -87,7 +87,7 @@ uint32_t DecodeUTF16(uint16_t const *utf16, size_t len, size_t *index)
     return ((high - DECODE_LEAD_LOW) << UTF16_OFFSET) + (low - DECODE_TRAIL_LOW) + DECODE_SECOND_FACTOR;
 }
 
-uint32_t HandleAndDecodeInvalidUTF16(uint16_t const *utf16, size_t len, size_t *index)
+uint32_t HandleAndDecodeInvalidUTF16(uint16_t const* utf16, size_t len, size_t* index)
 {
     uint16_t first = utf16[*index];
     // A valid surrogate pair should always start with a High Surrogate
@@ -112,7 +112,7 @@ uint32_t HandleAndDecodeInvalidUTF16(uint16_t const *utf16, size_t len, size_t *
     return first;
 }
 
-static void RepalceUnpairedSurrogates(uint16_t *utf16, size_t end, size_t *index)
+static void RepalceUnpairedSurrogates(uint16_t* utf16, size_t end, size_t* index)
 {
     uint16_t first = utf16[*index];
     // A valid surrogate pair should always start with a High Surrogate
@@ -181,13 +181,12 @@ size_t EncodeUTF8(uint32_t codepoint, uint8_t* utf8, size_t len, size_t index)
     return size;
 }
 
-size_t Utf16ToUtf8Size(const uint16_t *utf16, uint32_t length)
+size_t Utf16ToUtf8Size(const uint16_t* utf16, uint32_t length)
 {
-    size_t res = 1;  // zero byte
+    size_t res = 1; // zero byte
     // when utf16 data length is only 1 and code in 0xd800-0xdfff,
     // means that is a single code point, it needs to be represented by three UTF8 code.
-    if (length == 1 && utf16[0] >= HI_SURROGATE_MIN &&
-        utf16[0] <= LO_SURROGATE_MAX) {
+    if (length == 1 && utf16[0] >= HI_SURROGATE_MIN && utf16[0] <= LO_SURROGATE_MAX) {
         res += UtfLength::THREE;
         return res;
     }
@@ -203,9 +202,7 @@ size_t Utf16ToUtf8Size(const uint16_t *utf16, uint32_t length)
         } else if (utf16[i] < HI_SURROGATE_MIN || utf16[i] > HI_SURROGATE_MAX) {
             res += UtfLength::THREE;
         } else {
-            if (i < length - 1 &&
-                utf16[i + 1] >= LO_SURROGATE_MIN &&
-                utf16[i + 1] <= LO_SURROGATE_MAX) {
+            if (i < length - 1 && utf16[i + 1] >= LO_SURROGATE_MIN && utf16[i + 1] <= LO_SURROGATE_MAX) {
                 res += UtfLength::FOUR;
                 ++i;
             } else {
@@ -216,8 +213,8 @@ size_t Utf16ToUtf8Size(const uint16_t *utf16, uint32_t length)
     return res;
 }
 
-size_t ConvertRegionUtf16ToUtf8(const uint16_t *utf16In, uint8_t *utf8Out, size_t utf16Len, size_t utf8Len,
-    size_t start)
+size_t ConvertRegionUtf16ToUtf8(
+    const uint16_t* utf16In, uint8_t* utf8Out, size_t utf16Len, size_t utf8Len, size_t start)
 {
     if (utf16In == nullptr || utf8Out == nullptr || utf8Len == 0) {
         return 0;
@@ -234,8 +231,8 @@ size_t ConvertRegionUtf16ToUtf8(const uint16_t *utf16In, uint8_t *utf8Out, size_
     return utf8Pos;
 }
 
-size_t DebuggerConvertRegionUtf16ToUtf8(const uint16_t* utf16In, uint8_t* utf8Out, size_t utf16Len, size_t utf8Len,
-    size_t start)
+size_t DebuggerConvertRegionUtf16ToUtf8(
+    const uint16_t* utf16In, uint8_t* utf8Out, size_t utf16Len, size_t utf8Len, size_t start)
 {
     if (utf16In == nullptr || utf8Out == nullptr || utf8Len == 0) {
         return 0;
@@ -271,7 +268,7 @@ static size_t FixUtf8Len(const uint8_t* utf8, size_t utf8Len)
     return utf8Len - trimSize;
 }
 
-size_t Utf8ToUtf16Size(const uint8_t *utf8, size_t utf8Len)
+size_t Utf8ToUtf16Size(const uint8_t* utf8, size_t utf8Len)
 {
     size_t safeUtf8Len = FixUtf8Len(utf8, utf8Len);
     size_t in_pos = 0;
@@ -284,7 +281,7 @@ size_t Utf8ToUtf16Size(const uint8_t *utf8, size_t utf8Len)
                 const uint8_t c3 = utf8[++in_pos];
                 const uint8_t c4 = utf8[++in_pos];
                 uint32_t codePoint = ((src & LOW_3BITS) << OFFSET_18POS) | ((c2 & LOW_6BITS) << OFFSET_12POS) |
-                    ((c3 & LOW_6BITS) << OFFSET_6POS) | (c4 & LOW_6BITS);
+                                     ((c3 & LOW_6BITS) << OFFSET_6POS) | (c4 & LOW_6BITS);
                 if (codePoint >= SURROGATE_RAIR_START) {
                     res += CONST_2;
                 } else {
@@ -317,14 +314,14 @@ size_t Utf8ToUtf16Size(const uint8_t *utf8, size_t utf8Len)
     return res;
 }
 
-#define CHECK_OUT_POS_RETURN(out_pos, utf16Len)     \
-    do {                                            \
-        if ((out_pos) >= (utf16Len) - 1) {          \
-            return out_pos;                         \
-        }                                           \
+#define CHECK_OUT_POS_RETURN(out_pos, utf16Len) \
+    do {                                        \
+        if ((out_pos) >= (utf16Len)-1) {        \
+            return out_pos;                     \
+        }                                       \
     } while (0)
 
-size_t ConvertRegionUtf8ToUtf16(const uint8_t *utf8In, uint16_t *utf16Out, size_t utf8Len, size_t utf16Len)
+size_t ConvertRegionUtf8ToUtf16(const uint8_t* utf8In, uint16_t* utf16Out, size_t utf8Len, size_t utf16Len)
 {
     size_t safeUtf8Len = FixUtf8Len(utf8In, utf8Len);
     size_t in_pos = 0;
@@ -337,7 +334,7 @@ size_t ConvertRegionUtf8ToUtf16(const uint8_t *utf8In, uint16_t *utf16Out, size_
                 const uint8_t c3 = utf8In[++in_pos];
                 const uint8_t c4 = utf8In[++in_pos];
                 uint32_t codePoint = ((src & LOW_3BITS) << OFFSET_18POS) | ((c2 & LOW_6BITS) << OFFSET_12POS) |
-                    ((c3 & LOW_6BITS) << OFFSET_6POS) | (c4 & LOW_6BITS);
+                                     ((c3 & LOW_6BITS) << OFFSET_6POS) | (c4 & LOW_6BITS);
                 if (codePoint >= SURROGATE_RAIR_START) {
                     CHECK_OUT_POS_RETURN(out_pos, utf16Len);
                     codePoint -= SURROGATE_RAIR_START;
@@ -352,8 +349,8 @@ size_t ConvertRegionUtf8ToUtf16(const uint8_t *utf8In, uint16_t *utf16Out, size_
             case 0xE0: {
                 const uint8_t c2 = utf8In[++in_pos];
                 const uint8_t c3 = utf8In[++in_pos];
-                utf16Out[out_pos++] = static_cast<uint16_t>(((src & LOW_4BITS) << OFFSET_12POS) |
-                    ((c2 & LOW_6BITS) << OFFSET_6POS) | (c3 & LOW_6BITS));
+                utf16Out[out_pos++] = static_cast<uint16_t>(
+                    ((src & LOW_4BITS) << OFFSET_12POS) | ((c2 & LOW_6BITS) << OFFSET_6POS) | (c3 & LOW_6BITS));
                 in_pos++;
                 break;
             }
@@ -392,13 +389,12 @@ bool IsIndexInPairedSurrogates(int32_t index, const std::u16string& utf16)
     return false;
 }
 
-size_t Utf16ToUtf32Size(const uint16_t *utf16, uint32_t length)
+size_t Utf16ToUtf32Size(const uint16_t* utf16, uint32_t length)
 {
-    size_t res = 1;  // zero byte
+    size_t res = 1; // zero byte
     // when utf16 data length is only 1 and code in 0xd800-0xdfff,
     // means that is a single code point, it needs to be represented by 1 UTF32 code.
-    if (length == 1 && utf16[0] >= HI_SURROGATE_MIN &&
-        utf16[0] <= LO_SURROGATE_MAX) {
+    if (length == 1 && utf16[0] >= HI_SURROGATE_MIN && utf16[0] <= LO_SURROGATE_MAX) {
         res += UtfLength::ONE;
         return res;
     }
@@ -409,9 +405,7 @@ size_t Utf16ToUtf32Size(const uint16_t *utf16, uint32_t length)
             continue;
         }
         if (utf16[i] >= HI_SURROGATE_MIN && utf16[i] <= HI_SURROGATE_MAX) {
-            if (i < length - 1 &&
-                utf16[i + 1] >= LO_SURROGATE_MIN &&
-                utf16[i + 1] <= LO_SURROGATE_MAX) {
+            if (i < length - 1 && utf16[i + 1] >= LO_SURROGATE_MIN && utf16[i + 1] <= LO_SURROGATE_MAX) {
                 ++i;
             }
         }
@@ -425,7 +419,7 @@ inline size_t UTF32Length(uint32_t codepoint)
     return UtfLength::ONE;
 }
 
-size_t EncodeUTF32(uint32_t codepoint, uint32_t *utf32, size_t len, size_t index)
+size_t EncodeUTF32(uint32_t codepoint, uint32_t* utf32, size_t len, size_t index)
 {
     size_t size = UTF32Length(codepoint);
     if (index + size > len) {
@@ -435,8 +429,8 @@ size_t EncodeUTF32(uint32_t codepoint, uint32_t *utf32, size_t len, size_t index
     return size;
 }
 
-size_t ConvertRegionUtf16ToUtf32(const uint16_t *utf16In, uint32_t *utf32Out, size_t utf16Len, size_t utf32Len,
-    size_t start)
+size_t ConvertRegionUtf16ToUtf32(
+    const uint16_t* utf16In, uint32_t* utf32Out, size_t utf16Len, size_t utf32Len, size_t start)
 {
     if (utf16In == nullptr || utf32Out == nullptr || utf32Len == 0) {
         return 0;
@@ -453,9 +447,9 @@ size_t ConvertRegionUtf16ToUtf32(const uint16_t *utf16In, uint32_t *utf32Out, si
     return utf32Pos;
 }
 
-size_t Utf32ToUtf16Size(const uint32_t *utf32, uint32_t length)
+size_t Utf32ToUtf16Size(const uint32_t* utf32, uint32_t length)
 {
-    size_t res = 1;  // zero byte
+    size_t res = 1; // zero byte
 
     for (uint32_t i = 0; i < length; ++i) {
         if (utf32[i] == 0) {
@@ -469,7 +463,7 @@ size_t Utf32ToUtf16Size(const uint32_t *utf32, uint32_t length)
     return res;
 }
 
-size_t ConvertRegionUtf32ToUtf16(const uint32_t *utf32In, uint16_t *utf16Out, size_t utf32Len, size_t utf16Len)
+size_t ConvertRegionUtf32ToUtf16(const uint32_t* utf32In, uint16_t* utf16Out, size_t utf32Len, size_t utf16Len)
 {
     size_t in_pos = 0;
     size_t out_pos = 0;
@@ -504,7 +498,7 @@ std::u16string Str8ToStr16(const std::string& str)
     size_t utf8Len = str.size();
     auto utf16Len = Utf8ToUtf16Size(buf8, utf8Len);
     std::unique_ptr<uint16_t[]> pBuf16 = std::make_unique<uint16_t[]>(utf16Len);
-    uint16_t *buf16 = pBuf16.get();
+    uint16_t* buf16 = pBuf16.get();
     auto resultLen = ConvertRegionUtf8ToUtf16(buf8, buf16, utf8Len, utf16Len);
     if (resultLen == utf16Len) {
         return std::u16string(reinterpret_cast<const char16_t*>(buf16), utf16Len);
@@ -537,7 +531,7 @@ std::string Str16ToStr8(const std::u16string& str)
     size_t utf16Len = str.size();
     auto utf8Len = Utf16ToUtf8Size(buf16, utf16Len) - 1;
     std::unique_ptr<uint8_t[]> pBuf8 = std::make_unique<uint8_t[]>(utf8Len);
-    uint8_t *buf8 = pBuf8.get();
+    uint8_t* buf8 = pBuf8.get();
     auto resultLen = ConvertRegionUtf16ToUtf8(buf16, buf8, utf16Len, utf8Len, 0);
     if (resultLen == utf8Len) {
         return std::string(reinterpret_cast<const char*>(buf8), utf8Len);
@@ -558,7 +552,7 @@ std::string Str16DebugToStr8(const std::u16string& str)
     size_t utf16Len = str.size();
     auto utf8Len = Utf16ToUtf8Size(buf16, utf16Len) - 1;
     std::unique_ptr<uint8_t[]> pBuf8 = std::make_unique<uint8_t[]>(utf8Len);
-    uint8_t *buf8 = pBuf8.get();
+    uint8_t* buf8 = pBuf8.get();
     auto resultLen = DebuggerConvertRegionUtf16ToUtf8(buf16, buf8, utf16Len, utf8Len, 0);
     if (resultLen == utf8Len) {
         return std::string(reinterpret_cast<const char*>(buf8), utf8Len);
@@ -578,7 +572,7 @@ std::u32string Str16ToStr32(const std::u16string& str)
     size_t utf16Len = str.size();
     auto utf32Len = Utf16ToUtf32Size(buf16, utf16Len) - 1;
     std::unique_ptr<uint32_t[]> pBuf32 = std::make_unique<uint32_t[]>(utf32Len);
-    uint32_t *buf32 = pBuf32.get();
+    uint32_t* buf32 = pBuf32.get();
     auto resultLen = ConvertRegionUtf16ToUtf32(buf16, buf32, utf16Len, utf32Len, 0);
     if (resultLen == utf32Len) {
         return std::u32string(reinterpret_cast<const char32_t*>(buf32), utf32Len);
@@ -598,7 +592,7 @@ std::u16string Str32ToStr16(const std::u32string& str)
     size_t utf32Len = str.size();
     auto utf16Len = Utf32ToUtf16Size(buf32, utf32Len) - 1;
     std::unique_ptr<uint16_t[]> pBuf16 = std::make_unique<uint16_t[]>(utf16Len);
-    uint16_t *buf16 = pBuf16.get();
+    uint16_t* buf16 = pBuf16.get();
     auto resultLen = ConvertRegionUtf32ToUtf16(buf32, buf16, utf32Len, utf16Len);
     if (resultLen == utf16Len) {
         return std::u16string(reinterpret_cast<const char16_t*>(buf16), utf16Len);
@@ -606,4 +600,4 @@ std::u16string Str32ToStr16(const std::u32string& str)
     return u"";
 }
 
-}  // namespace OHOS::Ace::UtfUtils
+} // namespace OHOS::Ace::UtfUtils

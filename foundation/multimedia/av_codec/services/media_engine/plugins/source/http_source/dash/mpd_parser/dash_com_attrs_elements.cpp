@@ -39,7 +39,7 @@ void DashComAttrsElements::ParseAttrs(std::shared_ptr<XmlParser> xmlParser, std:
     }
 }
 
-void DashComAttrsElements::GetAttr(const std::string &attrName, std::string &sAttrVal) const
+void DashComAttrsElements::GetAttr(const std::string& attrName, std::string& sAttrVal) const
 {
     uint32_t index = DashGetAttrIndex(attrName, commonAttrs_, DASH_COMMON_ATTR_NUM);
     if (index < DASH_COMMON_ATTR_NUM) {
@@ -51,7 +51,7 @@ void DashComAttrsElements::GetAttr(const std::string &attrName, std::string &sAt
     }
 }
 
-void DashComAttrsElements::GetAttr(const std::string &attrName, uint32_t &uiAttrVal) const
+void DashComAttrsElements::GetAttr(const std::string& attrName, uint32_t& uiAttrVal) const
 {
     uint32_t index = DashGetAttrIndex(attrName, commonAttrs_, DASH_COMMON_ATTR_NUM);
     if (index < DASH_COMMON_ATTR_NUM) {
@@ -63,7 +63,7 @@ void DashComAttrsElements::GetAttr(const std::string &attrName, uint32_t &uiAttr
     }
 }
 
-void DashComAttrsElements::GetAttr(const std::string &attrName, int32_t &iAttrVal) const
+void DashComAttrsElements::GetAttr(const std::string& attrName, int32_t& iAttrVal) const
 {
     uint32_t index = DashGetAttrIndex(attrName, commonAttrs_, DASH_COMMON_ATTR_NUM);
     if (index < DASH_COMMON_ATTR_NUM) {
@@ -75,7 +75,7 @@ void DashComAttrsElements::GetAttr(const std::string &attrName, int32_t &iAttrVa
     }
 }
 
-void DashComAttrsElements::GetAttr(const std::string &attrName, uint64_t &ullAttrVal) const
+void DashComAttrsElements::GetAttr(const std::string& attrName, uint64_t& ullAttrVal) const
 {
     uint32_t index = DashGetAttrIndex(attrName, commonAttrs_, DASH_COMMON_ATTR_NUM);
     if (index < DASH_COMMON_ATTR_NUM) {
@@ -87,7 +87,7 @@ void DashComAttrsElements::GetAttr(const std::string &attrName, uint64_t &ullAtt
     }
 }
 
-void DashComAttrsElements::GetAttr(const std::string &attrName, double &dAttrVal) const
+void DashComAttrsElements::GetAttr(const std::string& attrName, double& dAttrVal) const
 {
     uint32_t index = DashGetAttrIndex(attrName, commonAttrs_, DASH_COMMON_ATTR_NUM);
     if (index < DASH_COMMON_ATTR_NUM) {
@@ -98,7 +98,7 @@ void DashComAttrsElements::GetAttr(const std::string &attrName, double &dAttrVal
         }
     }
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

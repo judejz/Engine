@@ -37,59 +37,58 @@ public:
     };
     using ResultSet = NativeRdb::ResultSet;
 
-    virtual std::string ObtainDistributedTableName(const std::string &device, const std::string &table) = 0;
+    virtual std::string ObtainDistributedTableName(const std::string& device, const std::string& table) = 0;
 
-    virtual int32_t SetDistributedTables(
-        const RdbSyncerParam &param, const std::vector<std::string> &tables,
-        const std::vector<Reference> &references, int32_t type = DISTRIBUTED_DEVICE) = 0;
+    virtual int32_t SetDistributedTables(const RdbSyncerParam& param, const std::vector<std::string>& tables,
+        const std::vector<Reference>& references, int32_t type = DISTRIBUTED_DEVICE) = 0;
 
-    virtual int32_t Sync(const RdbSyncerParam &param, const Option &option, const PredicatesMemo &predicates,
-        const AsyncDetail &async) = 0;
+    virtual int32_t Sync(const RdbSyncerParam& param, const Option& option, const PredicatesMemo& predicates,
+        const AsyncDetail& async) = 0;
 
-    virtual int32_t Subscribe(const RdbSyncerParam &param, const SubscribeOption &option,
-        RdbStoreObserver *observer) = 0;
+    virtual int32_t Subscribe(
+        const RdbSyncerParam& param, const SubscribeOption& option, RdbStoreObserver* observer) = 0;
 
-    virtual int32_t UnSubscribe(const RdbSyncerParam &param, const SubscribeOption &option,
-        RdbStoreObserver *observer) = 0;
+    virtual int32_t UnSubscribe(
+        const RdbSyncerParam& param, const SubscribeOption& option, RdbStoreObserver* observer) = 0;
 
     virtual int32_t RegisterAutoSyncCallback(
-        const RdbSyncerParam &param, std::shared_ptr<DetailProgressObserver> observer) = 0;
+        const RdbSyncerParam& param, std::shared_ptr<DetailProgressObserver> observer) = 0;
 
     virtual int32_t UnregisterAutoSyncCallback(
-        const RdbSyncerParam &param, std::shared_ptr<DetailProgressObserver> observer) = 0;
+        const RdbSyncerParam& param, std::shared_ptr<DetailProgressObserver> observer) = 0;
 
-    virtual std::pair<int32_t, std::shared_ptr<ResultSet>> RemoteQuery(const RdbSyncerParam &param,
-        const std::string &device, const std::string &sql, const std::vector<std::string> &selectionArgs) = 0;
+    virtual std::pair<int32_t, std::shared_ptr<ResultSet>> RemoteQuery(const RdbSyncerParam& param,
+        const std::string& device, const std::string& sql, const std::vector<std::string>& selectionArgs) = 0;
 
-    virtual int32_t InitNotifier(const RdbSyncerParam &param, sptr<IRemoteObject> notifier) = 0;
+    virtual int32_t InitNotifier(const RdbSyncerParam& param, sptr<IRemoteObject> notifier) = 0;
 
-    virtual int32_t BeforeOpen(RdbSyncerParam &param) = 0;
+    virtual int32_t BeforeOpen(RdbSyncerParam& param) = 0;
 
-    virtual int32_t AfterOpen(const RdbSyncerParam &param) = 0;
+    virtual int32_t AfterOpen(const RdbSyncerParam& param) = 0;
 
     // only use param.storeName_
-    virtual int32_t Delete(const RdbSyncerParam &param) = 0;
+    virtual int32_t Delete(const RdbSyncerParam& param) = 0;
 
     virtual std::pair<int32_t, std::shared_ptr<ResultSet>> QuerySharingResource(
-        const RdbSyncerParam &param, const PredicatesMemo &predicates, const std::vector<std::string> &columns) = 0;
+        const RdbSyncerParam& param, const PredicatesMemo& predicates, const std::vector<std::string>& columns) = 0;
 
     virtual int32_t NotifyDataChange(
-        const RdbSyncerParam &param, const RdbChangedData &rdbChangedData, const RdbNotifyConfig &rdbNotifyConfig) = 0;
+        const RdbSyncerParam& param, const RdbChangedData& rdbChangedData, const RdbNotifyConfig& rdbNotifyConfig) = 0;
 
     virtual int32_t SetSearchable(const RdbSyncerParam& param, bool isSearchable) = 0;
 
-    virtual int32_t Disable(const RdbSyncerParam &param) = 0;
+    virtual int32_t Disable(const RdbSyncerParam& param) = 0;
 
-    virtual int32_t Enable(const RdbSyncerParam &param) = 0;
+    virtual int32_t Enable(const RdbSyncerParam& param) = 0;
 
-    virtual std::pair<int32_t, uint32_t> LockCloudContainer(const RdbSyncerParam &param) = 0;
- 
-    virtual int32_t UnlockCloudContainer(const RdbSyncerParam &param) = 0;
+    virtual std::pair<int32_t, uint32_t> LockCloudContainer(const RdbSyncerParam& param) = 0;
 
-    virtual int32_t GetPassword(const RdbSyncerParam &param, std::vector<uint8_t> &password) = 0;
+    virtual int32_t UnlockCloudContainer(const RdbSyncerParam& param) = 0;
 
-    inline static constexpr const char *SERVICE_NAME = "relational_store";
+    virtual int32_t GetPassword(const RdbSyncerParam& param, std::vector<uint8_t>& password) = 0;
+
+    inline static constexpr const char* SERVICE_NAME = "relational_store";
 };
-}
-} // namespace OHOS::DistributedRdb
+} // namespace DistributedRdb
+} // namespace OHOS
 #endif

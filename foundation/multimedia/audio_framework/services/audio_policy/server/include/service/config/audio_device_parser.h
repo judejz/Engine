@@ -43,13 +43,13 @@ enum DeviceNodeName {
 };
 
 static std::map<std::string, DeviceType> deviceTypeMap_ = {
-    {"DEVICE_TYPE_WIRED_HEADSET", DEVICE_TYPE_WIRED_HEADSET},
-    {"DEVICE_TYPE_WIRED_HEADPHONES", DEVICE_TYPE_WIRED_HEADPHONES},
-    {"DEVICE_TYPE_BLUETOOTH_SCO", DEVICE_TYPE_BLUETOOTH_SCO},
-    {"DEVICE_TYPE_BLUETOOTH_A2DP", DEVICE_TYPE_BLUETOOTH_A2DP},
-    {"DEVICE_TYPE_USB_HEADSET", DEVICE_TYPE_USB_HEADSET},
-    {"DEVICE_TYPE_DP", DEVICE_TYPE_DP},
-    {"DEVICE_TYPE_USB_ARM_HEADSET", DEVICE_TYPE_USB_ARM_HEADSET},
+    { "DEVICE_TYPE_WIRED_HEADSET", DEVICE_TYPE_WIRED_HEADSET },
+    { "DEVICE_TYPE_WIRED_HEADPHONES", DEVICE_TYPE_WIRED_HEADPHONES },
+    { "DEVICE_TYPE_BLUETOOTH_SCO", DEVICE_TYPE_BLUETOOTH_SCO },
+    { "DEVICE_TYPE_BLUETOOTH_A2DP", DEVICE_TYPE_BLUETOOTH_A2DP },
+    { "DEVICE_TYPE_USB_HEADSET", DEVICE_TYPE_USB_HEADSET },
+    { "DEVICE_TYPE_DP", DEVICE_TYPE_DP },
+    { "DEVICE_TYPE_USB_ARM_HEADSET", DEVICE_TYPE_USB_ARM_HEADSET },
 };
 
 class AudioDeviceParser : public Parser {
@@ -60,7 +60,7 @@ public:
     bool Parse() final;
     void Destroy() final;
 
-    AudioDeviceParser(AudioDeviceManager *audioDeviceManager)
+    AudioDeviceParser(AudioDeviceManager* audioDeviceManager)
     {
         audioDeviceManager_ = audioDeviceManager;
     }
@@ -72,20 +72,20 @@ public:
     }
 
 private:
-    DeviceNodeName GetDeviceNodeNameAsInt(xmlNode *node);
-    bool ParseInternal(xmlNode *node);
-    void ParseDevicePrivacyInfo(xmlNode *node, std::list<DevicePrivacyInfo> &deviceLists);
-    void ParserDevicePrivacyInfoList(xmlNode *node, std::list<DevicePrivacyInfo> &deviceLists);
-    void ParseAudioDevicePrivacyType(xmlNode *node, AudioDevicePrivacyType &deviceType);
-    void ParseDeviceRole(const std::string &deviceRole, uint32_t &deviceRoleFlag);
-    void ParseDeviceCategory(const std::string &deviceCategory, uint32_t &deviceCategoryFlag);
-    void ParseDeviceUsage(const std::string &deviceUsage, uint32_t &deviceUsageFlag);
-    std::string ExtractPropertyValue(const std::string &propName, xmlNode *node);
-    AudioDevicePrivacyType GetDevicePrivacyType(const std::string &devicePrivacyType);
+    DeviceNodeName GetDeviceNodeNameAsInt(xmlNode* node);
+    bool ParseInternal(xmlNode* node);
+    void ParseDevicePrivacyInfo(xmlNode* node, std::list<DevicePrivacyInfo>& deviceLists);
+    void ParserDevicePrivacyInfoList(xmlNode* node, std::list<DevicePrivacyInfo>& deviceLists);
+    void ParseAudioDevicePrivacyType(xmlNode* node, AudioDevicePrivacyType& deviceType);
+    void ParseDeviceRole(const std::string& deviceRole, uint32_t& deviceRoleFlag);
+    void ParseDeviceCategory(const std::string& deviceCategory, uint32_t& deviceCategoryFlag);
+    void ParseDeviceUsage(const std::string& deviceUsage, uint32_t& deviceUsageFlag);
+    std::string ExtractPropertyValue(const std::string& propName, xmlNode* node);
+    AudioDevicePrivacyType GetDevicePrivacyType(const std::string& devicePrivacyType);
 
-    xmlDoc *mDoc_ = nullptr;
+    xmlDoc* mDoc_ = nullptr;
     AudioDevicePrivacyType devicePrivacyType_ = {};
-    AudioDeviceManager *audioDeviceManager_;
+    AudioDeviceManager* audioDeviceManager_;
     std::unordered_map<AudioDevicePrivacyType, std::list<DevicePrivacyInfo>> devicePrivacyMaps_ = {};
 };
 } // namespace AudioStandard

@@ -27,8 +27,8 @@
 
 namespace OHOS {
 namespace AudioStandard {
-static int32_t CheckValidEffectLibEntry(const std::shared_ptr<AudioEffectLibEntry> &libEntry, const std::string &effect,
-    const std::string &libName)
+static int32_t CheckValidEffectLibEntry(
+    const std::shared_ptr<AudioEffectLibEntry>& libEntry, const std::string& effect, const std::string& libName)
 {
     CHECK_AND_RETURN_RET_LOG(libEntry != nullptr, ERROR, "Effect [%{public}s] in lib [%{public}s] is nullptr",
         effect.c_str(), libName.c_str());
@@ -45,11 +45,11 @@ static int32_t CheckValidEffectLibEntry(const std::shared_ptr<AudioEffectLibEntr
     return SUCCESS;
 }
 
-static int32_t FindEffectLib(const std::string &effect,
-    const std::vector<std::shared_ptr<AudioEffectLibEntry>> &effectLibraryList,
-    std::shared_ptr<AudioEffectLibEntry> &libEntry, std::string &libName)
+static int32_t FindEffectLib(const std::string& effect,
+    const std::vector<std::shared_ptr<AudioEffectLibEntry>>& effectLibraryList,
+    std::shared_ptr<AudioEffectLibEntry>& libEntry, std::string& libName)
 {
-    for (const std::shared_ptr<AudioEffectLibEntry> &lib : effectLibraryList) {
+    for (const std::shared_ptr<AudioEffectLibEntry>& lib : effectLibraryList) {
         if (lib->libraryName == effect) {
             libName = lib->libraryName;
             libEntry = lib;
@@ -61,12 +61,12 @@ static int32_t FindEffectLib(const std::string &effect,
 
 static bool IsChannelLayoutSupported(const uint64_t channelLayout)
 {
-    return find(AUDIO_EFFECT_SUPPORTED_CHANNELLAYOUTS.begin(),
-        AUDIO_EFFECT_SUPPORTED_CHANNELLAYOUTS.end(), channelLayout) != AUDIO_EFFECT_SUPPORTED_CHANNELLAYOUTS.end();
+    return find(AUDIO_EFFECT_SUPPORTED_CHANNELLAYOUTS.begin(), AUDIO_EFFECT_SUPPORTED_CHANNELLAYOUTS.end(),
+               channelLayout) != AUDIO_EFFECT_SUPPORTED_CHANNELLAYOUTS.end();
 }
 
-static void FindMaxSessionID(uint32_t &maxSessionID, std::string &sceneType,
-    const std::string &scenePairType, std::set<std::string> &sessions)
+static void FindMaxSessionID(
+    uint32_t& maxSessionID, std::string& sceneType, const std::string& scenePairType, std::set<std::string>& sessions)
 {
     for (auto& sessionID : sessions) {
         uint32_t sessionIDInt = static_cast<uint32_t>(std::stoul(sessionID));
@@ -103,7 +103,7 @@ AudioEffectChainManager::AudioEffectChainManager()
 #endif
 
     audioEffectHdiParam_ = std::make_shared<AudioEffectHdiParam>();
-    memset_s(static_cast<void *>(effectHdiInput_), sizeof(effectHdiInput_), 0, sizeof(effectHdiInput_));
+    memset_s(static_cast<void*>(effectHdiInput_), sizeof(effectHdiInput_), 0, sizeof(effectHdiInput_));
     GetSysPara("const.build.product", deviceClass_);
     int32_t flag = 0;
     GetSysPara("persist.multimedia.audioflag.debugarmflag", flag);
@@ -115,13 +115,13 @@ AudioEffectChainManager::~AudioEffectChainManager()
     AUDIO_INFO_LOG("~AudioEffectChainManager()");
 }
 
-AudioEffectChainManager *AudioEffectChainManager::GetInstance()
+AudioEffectChainManager* AudioEffectChainManager::GetInstance()
 {
     static AudioEffectChainManager audioEffectChainManager;
     return &audioEffectChainManager;
 }
 
-int32_t AudioEffectChainManager::UpdateDeviceInfo(int32_t device, const std::string &sinkName)
+int32_t AudioEffectChainManager::UpdateDeviceInfo(int32_t device, const std::string& sinkName)
 {
     if (!isInitialized_) {
         deviceType_ = (DeviceType)device;
@@ -180,7 +180,7 @@ void AudioEffectChainManager::SetSpkOffloadState()
     }
 }
 
-void AudioEffectChainManager::SetOutputDeviceSink(int32_t device, const std::string &sinkName)
+void AudioEffectChainManager::SetOutputDeviceSink(int32_t device, const std::string& sinkName)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     if (UpdateDeviceInfo(device, sinkName) != SUCCESS) {
@@ -236,13 +236,13 @@ void AudioEffectChainManager::InitHdiState()
 }
 
 // Boot initialize
-void AudioEffectChainManager::InitAudioEffectChainManager(std::vector<EffectChain> &effectChains,
-    std::unordered_map<std::string, std::string> &map,
-    std::vector<std::shared_ptr<AudioEffectLibEntry>> &effectLibraryList)
+void AudioEffectChainManager::InitAudioEffectChainManager(std::vector<EffectChain>& effectChains,
+    std::unordered_map<std::string, std::string>& map,
+    std::vector<std::shared_ptr<AudioEffectLibEntry>>& effectLibraryList)
 {
     std::set<std::string> effectSet;
-    for (EffectChain efc: effectChains) {
-        for (std::string effect: efc.apply) {
+    for (EffectChain efc : effectChains) {
+        for (std::string effect : efc.apply) {
             effectSet.insert(effect);
         }
     }
@@ -250,7 +250,7 @@ void AudioEffectChainManager::InitAudioEffectChainManager(std::vector<EffectChai
     // Construct EffectToLibraryEntryMap that stores libEntry for each effect name
     std::shared_ptr<AudioEffectLibEntry> libEntry = nullptr;
     std::string libName;
-    for (std::string effect: effectSet) {
+    for (std::string effect : effectSet) {
         int32_t ret = FindEffectLib(effect, effectLibraryList, libEntry, libName);
         CHECK_AND_CONTINUE_LOG(ret != ERROR, "Couldn't find libEntry of effect %{public}s", effect.c_str());
         ret = CheckValidEffectLibEntry(libEntry, effect, libName);
@@ -259,10 +259,10 @@ void AudioEffectChainManager::InitAudioEffectChainManager(std::vector<EffectChai
         EffectToLibraryNameMap_[effect] = libName;
     }
     // Construct EffectChainToEffectsMap that stores all effect names of each effect chain
-    for (EffectChain efc: effectChains) {
+    for (EffectChain efc : effectChains) {
         std::string key = efc.name;
-        std::vector <std::string> effects;
-        for (std::string effectName: efc.apply) {
+        std::vector<std::string> effects;
+        for (std::string effectName : efc.apply) {
             effects.emplace_back(effectName);
         }
         EffectChainToEffectsMap_[key] = effects;
@@ -275,8 +275,8 @@ void AudioEffectChainManager::InitAudioEffectChainManager(std::vector<EffectChai
 
     AUDIO_INFO_LOG("EffectToLibraryEntryMap size %{public}zu", EffectToLibraryEntryMap_.size());
     AUDIO_DEBUG_LOG("EffectChainToEffectsMap size %{public}zu", EffectChainToEffectsMap_.size());
-    AUDIO_DEBUG_LOG("SceneTypeAndModeToEffectChainNameMap size %{public}zu",
-        SceneTypeAndModeToEffectChainNameMap_.size());
+    AUDIO_DEBUG_LOG(
+        "SceneTypeAndModeToEffectChainNameMap size %{public}zu", SceneTypeAndModeToEffectChainNameMap_.size());
     InitHdiState();
 #ifdef WINDOW_MANAGER_ENABLE
     AUDIO_DEBUG_LOG("Call RegisterDisplayListener.");
@@ -284,7 +284,7 @@ void AudioEffectChainManager::InitAudioEffectChainManager(std::vector<EffectChai
     isInitialized_ = true;
 }
 
-bool AudioEffectChainManager::CheckAndAddSessionID(const std::string &sessionID)
+bool AudioEffectChainManager::CheckAndAddSessionID(const std::string& sessionID)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     if (SessionIDSet_.count(sessionID)) {
@@ -294,7 +294,7 @@ bool AudioEffectChainManager::CheckAndAddSessionID(const std::string &sessionID)
     return true;
 }
 
-int32_t AudioEffectChainManager::CreateAudioEffectChainDynamic(const std::string &sceneType)
+int32_t AudioEffectChainManager::CreateAudioEffectChainDynamic(const std::string& sceneType)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     CHECK_AND_RETURN_RET_LOG(isInitialized_, ERROR, "has not been initialized");
@@ -339,7 +339,7 @@ int32_t AudioEffectChainManager::CreateAudioEffectChainDynamic(const std::string
     return SUCCESS;
 }
 
-int32_t AudioEffectChainManager::SetAudioEffectChainDynamic(const std::string &sceneType, const std::string &effectMode)
+int32_t AudioEffectChainManager::SetAudioEffectChainDynamic(const std::string& sceneType, const std::string& effectMode)
 {
     std::string sceneTypeAndDeviceKey = sceneType + "_&_" + GetDeviceTypeName();
     CHECK_AND_RETURN_RET_LOG(SceneTypeToEffectChainMap_.count(sceneTypeAndDeviceKey), ERROR,
@@ -351,23 +351,23 @@ int32_t AudioEffectChainManager::SetAudioEffectChainDynamic(const std::string &s
     std::string effectChainKey = sceneType + "_&_" + effectMode + "_&_" + GetDeviceTypeName();
     std::string effectNone = AUDIO_SUPPORTED_SCENE_MODES.find(EFFECT_NONE)->second;
     if (!SceneTypeAndModeToEffectChainNameMap_.count(effectChainKey)) {
-        AUDIO_ERR_LOG("EffectChain key [%{public}s] does not exist, auto set to %{public}s",
-            effectChainKey.c_str(), effectNone.c_str());
+        AUDIO_ERR_LOG("EffectChain key [%{public}s] does not exist, auto set to %{public}s", effectChainKey.c_str(),
+            effectNone.c_str());
         effectChain = effectNone;
     } else {
         effectChain = SceneTypeAndModeToEffectChainNameMap_[effectChainKey];
     }
 
     if (effectChain != effectNone && !EffectChainToEffectsMap_.count(effectChain)) {
-        AUDIO_ERR_LOG("EffectChain name [%{public}s] does not exist, auto set to %{public}s",
-            effectChain.c_str(), effectNone.c_str());
+        AUDIO_ERR_LOG("EffectChain name [%{public}s] does not exist, auto set to %{public}s", effectChain.c_str(),
+            effectNone.c_str());
         effectChain = effectNone;
     }
 
     audioEffectChain->SetEffectMode(effectMode);
     audioEffectChain->SetExtraSceneType(extraSceneType_);
     audioEffectChain->SetSpatialDeviceType(spatialDeviceType_);
-    for (std::string effect: EffectChainToEffectsMap_[effectChain]) {
+    for (std::string effect : EffectChainToEffectsMap_[effectChain]) {
         AudioEffectHandle handle = nullptr;
         AudioEffectDescriptor descriptor;
         descriptor.libraryName = EffectToLibraryNameMap_[effect];
@@ -380,11 +380,11 @@ int32_t AudioEffectChainManager::SetAudioEffectChainDynamic(const std::string &s
         if (!spatializationEnabled_ || (GetDeviceTypeName() != "DEVICE_TYPE_BLUETOOTH_A2DP")) {
             currSceneType = static_cast<AudioEffectScene>(GetKeyFromValue(AUDIO_SUPPORTED_SCENE_TYPES, sceneType));
         } else {
-            currSceneType = GetSceneTypeFromSpatializationSceneType(static_cast<AudioEffectScene>(
-                GetKeyFromValue(AUDIO_SUPPORTED_SCENE_TYPES, sceneType)));
+            currSceneType = GetSceneTypeFromSpatializationSceneType(
+                static_cast<AudioEffectScene>(GetKeyFromValue(AUDIO_SUPPORTED_SCENE_TYPES, sceneType)));
         }
-        audioEffectChain->AddEffectHandle(handle, EffectToLibraryEntryMap_[effect]->audioEffectLibHandle,
-            currSceneType);
+        audioEffectChain->AddEffectHandle(
+            handle, EffectToLibraryEntryMap_[effect]->audioEffectLibHandle, currSceneType);
     }
     audioEffectChain->ResetIoBufferConfig();
 
@@ -392,12 +392,12 @@ int32_t AudioEffectChainManager::SetAudioEffectChainDynamic(const std::string &s
         AUDIO_ERR_LOG("Effectchain is empty, copy bufIn to bufOut like EFFECT_NONE mode");
     }
 
-    AUDIO_INFO_LOG("The delay of SceneType %{public}s is %{public}u", sceneType.c_str(),
-        audioEffectChain->GetLatency());
+    AUDIO_INFO_LOG(
+        "The delay of SceneType %{public}s is %{public}u", sceneType.c_str(), audioEffectChain->GetLatency());
     return SUCCESS;
 }
 
-bool AudioEffectChainManager::CheckAndRemoveSessionID(const std::string &sessionID)
+bool AudioEffectChainManager::CheckAndRemoveSessionID(const std::string& sessionID)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     if (!SessionIDSet_.count(sessionID)) {
@@ -407,7 +407,7 @@ bool AudioEffectChainManager::CheckAndRemoveSessionID(const std::string &session
     return true;
 }
 
-int32_t AudioEffectChainManager::ReleaseAudioEffectChainDynamic(const std::string &sceneType)
+int32_t AudioEffectChainManager::ReleaseAudioEffectChainDynamic(const std::string& sceneType)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     CHECK_AND_RETURN_RET_LOG(isInitialized_, ERROR, "has not been initialized");
@@ -419,7 +419,7 @@ int32_t AudioEffectChainManager::ReleaseAudioEffectChainDynamic(const std::strin
         SceneTypeToEffectChainCountMap_.erase(sceneTypeAndDeviceKey);
         return SUCCESS;
     } else if (SceneTypeToEffectChainCountMap_.count(sceneTypeAndDeviceKey) &&
-        SceneTypeToEffectChainCountMap_[sceneTypeAndDeviceKey] > 1) {
+               SceneTypeToEffectChainCountMap_[sceneTypeAndDeviceKey] > 1) {
         SceneTypeToEffectChainCountMap_[sceneTypeAndDeviceKey]--;
         if (SceneTypeToEffectChainMap_[sceneTypeAndDeviceKey] ==
             SceneTypeToEffectChainMap_[commonSceneTypeAndDeviceKey]) {
@@ -427,7 +427,7 @@ int32_t AudioEffectChainManager::ReleaseAudioEffectChainDynamic(const std::strin
         }
         return SUCCESS;
     }
-    
+
     SceneTypeToSpecialEffectSet_.erase(sceneType);
     CheckAndReleaseCommonEffectChain(sceneType);
     SceneTypeToEffectChainCountMap_.erase(sceneTypeAndDeviceKey);
@@ -451,8 +451,8 @@ int32_t AudioEffectChainManager::ReleaseAudioEffectChainDynamic(const std::strin
     return SUCCESS;
 }
 
-bool AudioEffectChainManager::ExistAudioEffectChain(const std::string &sceneType, const std::string &effectMode,
-    const std::string &spatializationEnabled)
+bool AudioEffectChainManager::ExistAudioEffectChain(
+    const std::string& sceneType, const std::string& effectMode, const std::string& spatializationEnabled)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     if (!isInitialized_) {
@@ -501,8 +501,8 @@ bool AudioEffectChainManager::ExistAudioEffectChain(const std::string &sceneType
     return !audioEffectChain->IsEmptyEffectHandles();
 }
 
-int32_t AudioEffectChainManager::ApplyAudioEffectChain(const std::string &sceneType,
-    const std::unique_ptr<EffectBufferAttr> &bufferAttr)
+int32_t AudioEffectChainManager::ApplyAudioEffectChain(
+    const std::string& sceneType, const std::unique_ptr<EffectBufferAttr>& bufferAttr)
 {
     std::string sceneTypeAndDeviceKey = sceneType + "_&_" + GetDeviceTypeName();
     size_t totLen = static_cast<size_t>(bufferAttr->frameLen * bufferAttr->numChans * sizeof(float));
@@ -515,15 +515,14 @@ int32_t AudioEffectChainManager::ApplyAudioEffectChain(const std::string &sceneT
         return ERROR;
     }
 #else
-    if (deviceType_ != DEVICE_TYPE_SPEAKER || it == SceneTypeToEffectChainMap_.end()
-        || it->second == nullptr) {
+    if (deviceType_ != DEVICE_TYPE_SPEAKER || it == SceneTypeToEffectChainMap_.end() || it->second == nullptr) {
         CHECK_AND_RETURN_RET_LOG(memcpy_s(bufferAttr->bufOut, totLen, bufferAttr->bufIn, totLen) == 0, ERROR,
             "memcpy error when no effect applied");
         return SUCCESS;
     }
 #endif
     auto audioEffectChain = it->second;
-    AudioEffectProcInfo procInfo = {headTrackingEnabled_, btOffloadEnabled_};
+    AudioEffectProcInfo procInfo = { headTrackingEnabled_, btOffloadEnabled_ };
     audioEffectChain->ApplyEffectChain(bufferAttr->bufIn, bufferAttr->bufOut, bufferAttr->frameLen, procInfo);
     return SUCCESS;
 }
@@ -554,7 +553,7 @@ int32_t AudioEffectChainManager::EffectDspVolumeUpdate(std::shared_ptr<AudioEffe
         effectHdiInput_[0] = HDI_VOLUME;
         int32_t ret = memcpy_s(&effectHdiInput_[1], SEND_HDI_COMMAND_LEN, &volumeMax, sizeof(uint32_t));
         CHECK_AND_RETURN_RET_LOG(ret == 0, ERROR, "memcpy volume failed");
-        AUDIO_INFO_LOG("set hdi volume: %{public}u", *(reinterpret_cast<uint32_t *>(&effectHdiInput_[1])));
+        AUDIO_INFO_LOG("set hdi volume: %{public}u", *(reinterpret_cast<uint32_t*>(&effectHdiInput_[1])));
         ret = audioEffectHdiParam_->UpdateHdiState(effectHdiInput_);
         CHECK_AND_RETURN_RET_LOG(ret == 0, ERROR, "set hdi volume failed");
     }
@@ -586,8 +585,8 @@ int32_t AudioEffectChainManager::EffectApVolumeUpdate(std::shared_ptr<AudioEffec
             if (!spatializationEnabled_ || (GetDeviceTypeName() != "DEVICE_TYPE_BLUETOOTH_A2DP")) {
                 currSceneType = static_cast<AudioEffectScene>(GetKeyFromValue(AUDIO_SUPPORTED_SCENE_TYPES, it->first));
             } else {
-                currSceneType = GetSceneTypeFromSpatializationSceneType(static_cast<AudioEffectScene>(
-                    GetKeyFromValue(AUDIO_SUPPORTED_SCENE_TYPES, it->first)));
+                currSceneType = GetSceneTypeFromSpatializationSceneType(
+                    static_cast<AudioEffectScene>(GetKeyFromValue(AUDIO_SUPPORTED_SCENE_TYPES, it->first)));
             }
             audioEffectChain->SetEffectCurrSceneType(currSceneType);
             int32_t ret = audioEffectChain->UpdateEffectParam();
@@ -618,12 +617,12 @@ int32_t AudioEffectChainManager::EffectVolumeUpdate(const std::string sessionIDS
 }
 
 #ifdef WINDOW_MANAGER_ENABLE
-int32_t AudioEffectChainManager::EffectDspRotationUpdate(std::shared_ptr<AudioEffectRotation> audioEffectRotation,
-    const uint32_t rotationState)
+int32_t AudioEffectChainManager::EffectDspRotationUpdate(
+    std::shared_ptr<AudioEffectRotation> audioEffectRotation, const uint32_t rotationState)
 {
     // send rotation to dsp
-    AUDIO_DEBUG_LOG("rotationState change, new state: %{public}d, previous state: %{public}d",
-        rotationState, audioEffectRotation->GetRotation());
+    AUDIO_DEBUG_LOG("rotationState change, new state: %{public}d, previous state: %{public}d", rotationState,
+        audioEffectRotation->GetRotation());
     effectHdiInput_[0] = HDI_ROTATION;
     effectHdiInput_[1] = rotationState;
     AUDIO_INFO_LOG("set hdi rotation: %{public}d", effectHdiInput_[1]);
@@ -632,12 +631,12 @@ int32_t AudioEffectChainManager::EffectDspRotationUpdate(std::shared_ptr<AudioEf
     return SUCCESS;
 }
 
-int32_t AudioEffectChainManager::EffectApRotationUpdate(std::shared_ptr<AudioEffectRotation> audioEffectRotation,
-    const uint32_t rotationState)
+int32_t AudioEffectChainManager::EffectApRotationUpdate(
+    std::shared_ptr<AudioEffectRotation> audioEffectRotation, const uint32_t rotationState)
 {
     // send rotation to ap
-    AUDIO_DEBUG_LOG("rotationState change, new state: %{public}d, previous state: %{public}d",
-        rotationState, audioEffectRotation->GetRotation());
+    AUDIO_DEBUG_LOG("rotationState change, new state: %{public}d, previous state: %{public}d", rotationState,
+        audioEffectRotation->GetRotation());
     for (auto it = SceneTypeToSessionIDMap_.begin(); it != SceneTypeToSessionIDMap_.end(); it++) {
         std::string sceneTypeAndDeviceKey = it->first + "_&_" + GetDeviceTypeName();
         if (!SceneTypeToEffectChainMap_.count(sceneTypeAndDeviceKey)) {
@@ -651,15 +650,15 @@ int32_t AudioEffectChainManager::EffectApRotationUpdate(std::shared_ptr<AudioEff
         if (!spatializationEnabled_ || (GetDeviceTypeName() != "DEVICE_TYPE_BLUETOOTH_A2DP")) {
             currSceneType = static_cast<AudioEffectScene>(GetKeyFromValue(AUDIO_SUPPORTED_SCENE_TYPES, it->first));
         } else {
-            currSceneType = GetSceneTypeFromSpatializationSceneType(static_cast<AudioEffectScene>(
-                GetKeyFromValue(AUDIO_SUPPORTED_SCENE_TYPES, it->first)));
+            currSceneType = GetSceneTypeFromSpatializationSceneType(
+                static_cast<AudioEffectScene>(GetKeyFromValue(AUDIO_SUPPORTED_SCENE_TYPES, it->first)));
         }
         audioEffectChain->SetEffectCurrSceneType(currSceneType);
         int32_t ret = audioEffectChain->UpdateEffectParam();
         CHECK_AND_RETURN_RET_LOG(ret == 0, ERROR, "set ap rotation failed");
         AUDIO_INFO_LOG("The delay of SceneType %{public}s is %{public}u, rotation changed to %{public}u",
             it->first.c_str(), audioEffectChain->GetLatency(), rotationState);
-        }
+    }
 
     return SUCCESS;
 }
@@ -674,12 +673,12 @@ int32_t AudioEffectChainManager::EffectRotationUpdate(const uint32_t rotationSta
         EffectDspRotationUpdate(audioEffectRotation, rotationState);
         EffectApRotationUpdate(audioEffectRotation, rotationState);
     }
-    
+
     return SUCCESS;
 }
 #endif
 
-int32_t AudioEffectChainManager::UpdateMultichannelConfig(const std::string &sceneType)
+int32_t AudioEffectChainManager::UpdateMultichannelConfig(const std::string& sceneType)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     std::string sceneTypeAndDeviceKey = sceneType + "_&_" + GetDeviceTypeName();
@@ -698,7 +697,7 @@ int32_t AudioEffectChainManager::UpdateMultichannelConfig(const std::string &sce
     return SUCCESS;
 }
 
-int32_t AudioEffectChainManager::InitAudioEffectChainDynamic(const std::string &sceneType)
+int32_t AudioEffectChainManager::InitAudioEffectChainDynamic(const std::string& sceneType)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     CHECK_AND_RETURN_RET_LOG(isInitialized_, ERROR, "has not been initialized");
@@ -721,7 +720,8 @@ int32_t AudioEffectChainManager::InitAudioEffectChainDynamic(const std::string &
 int32_t AudioEffectChainManager::UpdateSpatializationState(AudioSpatializationState spatializationState)
 {
     AUDIO_INFO_LOG("UpdateSpatializationState entered, current state: %{public}d and %{public}d, previous state: \
-        %{public}d and %{public}d", spatializationState.spatializationEnabled, spatializationState.headTrackingEnabled,
+        %{public}d and %{public}d",
+        spatializationState.spatializationEnabled, spatializationState.headTrackingEnabled,
         spatializationEnabled_.load(), headTrackingEnabled_);
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     if (spatializationEnabled_ != spatializationState.spatializationEnabled) {
@@ -736,7 +736,7 @@ int32_t AudioEffectChainManager::UpdateSpatializationState(AudioSpatializationSt
 
 int32_t AudioEffectChainManager::UpdateSpatialDeviceType(AudioSpatialDeviceType spatialDeviceType)
 {
-    int32_t ret{ SUCCESS };
+    int32_t ret { SUCCESS };
     spatialDeviceType_ = spatialDeviceType;
 
     effectHdiInput_[0] = HDI_UPDATE_SPATIAL_DEVICE_TYPE;
@@ -760,8 +760,8 @@ int32_t AudioEffectChainManager::UpdateSpatialDeviceType(AudioSpatialDeviceType 
     return SUCCESS;
 }
 
-int32_t AudioEffectChainManager::ReturnEffectChannelInfo(const std::string &sceneType, uint32_t &channels,
-    uint64_t &channelLayout)
+int32_t AudioEffectChainManager::ReturnEffectChannelInfo(
+    const std::string& sceneType, uint32_t& channels, uint64_t& channelLayout)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     std::string sceneTypeAndDeviceKey = sceneType + "_&_" + GetDeviceTypeName();
@@ -779,7 +779,7 @@ int32_t AudioEffectChainManager::ReturnEffectChannelInfo(const std::string &scen
     return SUCCESS;
 }
 
-int32_t AudioEffectChainManager::ReturnMultiChannelInfo(uint32_t *channels, uint64_t *channelLayout)
+int32_t AudioEffectChainManager::ReturnMultiChannelInfo(uint32_t* channels, uint64_t* channelLayout)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     for (auto it = SceneTypeToSessionIDMap_.begin(); it != SceneTypeToSessionIDMap_.end(); it++) {
@@ -788,8 +788,7 @@ int32_t AudioEffectChainManager::ReturnMultiChannelInfo(uint32_t *channels, uint
             SessionEffectInfo info = SessionIDToEffectInfoMap_[*s];
             uint32_t tmpChannelCount = DEFAULT_MCH_NUM_CHANNEL;
             uint64_t tmpChannelLayout = DEFAULT_MCH_NUM_CHANNELLAYOUT;
-            if (info.channels > DEFAULT_NUM_CHANNEL &&
-                info.channels <= DSP_MAX_NUM_CHANNEL &&
+            if (info.channels > DEFAULT_NUM_CHANNEL && info.channels <= DSP_MAX_NUM_CHANNEL &&
                 !ExistAudioEffectChain(it->first, info.sceneMode, info.spatializationEnabled) &&
                 IsChannelLayoutSupported(info.channelLayout)) {
                 tmpChannelLayout = info.channelLayout;
@@ -805,7 +804,7 @@ int32_t AudioEffectChainManager::ReturnMultiChannelInfo(uint32_t *channels, uint
     return SUCCESS;
 }
 
-int32_t AudioEffectChainManager::SessionInfoMapAdd(const std::string &sessionID, const SessionEffectInfo &info)
+int32_t AudioEffectChainManager::SessionInfoMapAdd(const std::string& sessionID, const SessionEffectInfo& info)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     CHECK_AND_RETURN_RET_LOG(sessionID != "", ERROR, "null sessionID");
@@ -813,8 +812,8 @@ int32_t AudioEffectChainManager::SessionInfoMapAdd(const std::string &sessionID,
         SceneTypeToSessionIDMap_[info.sceneType].insert(sessionID);
         SessionIDToEffectInfoMap_[sessionID] = info;
     } else if (SessionIDToEffectInfoMap_[sessionID].sceneMode != info.sceneMode ||
-        SessionIDToEffectInfoMap_[sessionID].spatializationEnabled != info.spatializationEnabled ||
-        SessionIDToEffectInfoMap_[sessionID].volume != info.volume) {
+               SessionIDToEffectInfoMap_[sessionID].spatializationEnabled != info.spatializationEnabled ||
+               SessionIDToEffectInfoMap_[sessionID].volume != info.volume) {
         SessionIDToEffectInfoMap_[sessionID] = info;
     } else {
         return ERROR;
@@ -822,7 +821,7 @@ int32_t AudioEffectChainManager::SessionInfoMapAdd(const std::string &sessionID,
     return SUCCESS;
 }
 
-int32_t AudioEffectChainManager::SessionInfoMapDelete(const std::string &sceneType, const std::string &sessionID)
+int32_t AudioEffectChainManager::SessionInfoMapDelete(const std::string& sceneType, const std::string& sessionID)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     if (!SceneTypeToSessionIDMap_.count(sceneType)) {
@@ -841,7 +840,7 @@ int32_t AudioEffectChainManager::SessionInfoMapDelete(const std::string &sceneTy
     return SUCCESS;
 }
 
-int32_t AudioEffectChainManager::SetHdiParam(const std::string &sceneType, const std::string &effectMode, bool enabled)
+int32_t AudioEffectChainManager::SetHdiParam(const std::string& sceneType, const std::string& effectMode, bool enabled)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     if (!isInitialized_) {
@@ -853,7 +852,7 @@ int32_t AudioEffectChainManager::SetHdiParam(const std::string &sceneType, const
     }
     CHECK_AND_RETURN_RET_LOG(sceneType != "", ERROR, "null sceneType");
     hdiSceneType_ = GetKeyFromValue(AUDIO_SUPPORTED_SCENE_TYPES, sceneType);
-    memset_s(static_cast<void *>(effectHdiInput_), sizeof(effectHdiInput_), 0, sizeof(effectHdiInput_));
+    memset_s(static_cast<void*>(effectHdiInput_), sizeof(effectHdiInput_), 0, sizeof(effectHdiInput_));
     effectHdiInput_[0] = HDI_BYPASS;
     effectHdiInput_[1] = enabled == true ? 0 : 1;
     AUDIO_INFO_LOG("set hdi bypass: %{public}d", effectHdiInput_[1]);
@@ -916,7 +915,7 @@ void AudioEffectChainManager::UpdateSensorState()
         AUDIO_ERR_LOG("SensorDeactive failed");
     }
     headTracker_->SensorUnsubscribe();
-    HeadPostureData headPostureData = {1, 1.0, 0.0, 0.0, 0.0}; // ori head posturedata
+    HeadPostureData headPostureData = { 1, 1.0, 0.0, 0.0, 0.0 }; // ori head posturedata
     headTracker_->SetHeadPostureData(headPostureData);
     for (auto it = SceneTypeToEffectChainMap_.begin(); it != SceneTypeToEffectChainMap_.end(); ++it) {
         auto audioEffectChain = it->second;
@@ -934,9 +933,9 @@ void AudioEffectChainManager::DeleteAllChains()
         AUDIO_DEBUG_LOG("sceneTypeAndDeviceKey %{public}s count:%{public}d", it->first.c_str(), it->second);
         SceneTypeToEffectChainCountBackupMap_.insert(std::make_pair(it->first, it->second));
     }
-    
+
     for (auto it = SceneTypeToEffectChainCountBackupMap_.begin(); it != SceneTypeToEffectChainCountBackupMap_.end();
-        ++it) {
+         ++it) {
         std::string sceneType = it->first.substr(0, static_cast<size_t>(it->first.find("_&_")));
         for (int32_t k = 0; k < it->second; ++k) {
             ReleaseAudioEffectChainDynamic(sceneType);
@@ -948,7 +947,7 @@ void AudioEffectChainManager::DeleteAllChains()
 void AudioEffectChainManager::RecoverAllChains()
 {
     for (auto it = SceneTypeToEffectChainCountBackupMap_.begin(); it != SceneTypeToEffectChainCountBackupMap_.end();
-        ++it) {
+         ++it) {
         AUDIO_DEBUG_LOG("sceneTypeAndDeviceKey %{public}s count:%{public}d", it->first.c_str(), it->second);
         std::string sceneType = it->first.substr(0, static_cast<size_t>(it->first.find("_&_")));
         for (int32_t k = 0; k < it->second; ++k) {
@@ -959,8 +958,8 @@ void AudioEffectChainManager::RecoverAllChains()
     SceneTypeToEffectChainCountBackupMap_.clear();
 }
 
-void AudioEffectChainManager::RegisterEffectChainCountBackupMap(const std::string &sceneType,
-    const std::string &operation)
+void AudioEffectChainManager::RegisterEffectChainCountBackupMap(
+    const std::string& sceneType, const std::string& operation)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     std::string sceneTypeAndDeviceKey = sceneType + "_&_" + GetDeviceTypeName();
@@ -982,7 +981,7 @@ void AudioEffectChainManager::RegisterEffectChainCountBackupMap(const std::strin
     return;
 }
 
-uint32_t AudioEffectChainManager::GetLatency(const std::string &sessionId)
+uint32_t AudioEffectChainManager::GetLatency(const std::string& sessionId)
 {
     if (((deviceType_ == DEVICE_TYPE_SPEAKER) && (spkOffloadEnabled_)) ||
         ((deviceType_ == DEVICE_TYPE_BLUETOOTH_A2DP) && (btOffloadEnabled_))) {
@@ -1002,7 +1001,8 @@ uint32_t AudioEffectChainManager::GetLatency(const std::string &sessionId)
     }
     std::string sceneTypeAndDeviceKey = SessionIDToEffectInfoMap_[sessionId].sceneType + "_&_" + GetDeviceTypeName();
     CHECK_AND_RETURN_RET_LOG(SceneTypeToEffectChainMap_.count(sceneTypeAndDeviceKey) &&
-        SceneTypeToEffectChainMap_[sceneTypeAndDeviceKey] != nullptr, 0, "no such sceneTypeAndDeviceKey in map");
+                                 SceneTypeToEffectChainMap_[sceneTypeAndDeviceKey] != nullptr,
+        0, "no such sceneTypeAndDeviceKey in map");
     return SceneTypeToEffectChainMap_[sceneTypeAndDeviceKey]->GetLatency();
 }
 
@@ -1046,7 +1046,7 @@ AudioEffectScene AudioEffectChainManager::GetSceneTypeFromSpatializationSceneTyp
     return sceneType;
 }
 
-void AudioEffectChainManager::UpdateExtraSceneType(const std::string &extraSceneType)
+void AudioEffectChainManager::UpdateExtraSceneType(const std::string& extraSceneType)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     AUDIO_INFO_LOG("Update scene type: %{public}s to effect chain", extraSceneType.c_str());
@@ -1088,8 +1088,9 @@ bool AudioEffectChainManager::GetCurSpatializationEnabled()
 void AudioEffectChainManager::ResetEffectBuffer()
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
-    for (const auto &[sceneType, effectChain] : SceneTypeToEffectChainMap_) {
-        if (effectChain == nullptr) continue;
+    for (const auto& [sceneType, effectChain] : SceneTypeToEffectChainMap_) {
+        if (effectChain == nullptr)
+            continue;
         effectChain->InitEffectChain();
     }
 }
@@ -1128,7 +1129,7 @@ void AudioEffectChainManager::UpdateRealAudioEffect()
     std::string sceneType = "";
     for (auto& scenePair : SceneTypeToSessionIDMap_) {
         if (!SceneTypeToSpecialEffectSet_.count(scenePair.first)) {
-            std::set<std::string> &sessions = scenePair.second;
+            std::set<std::string>& sessions = scenePair.second;
             FindMaxSessionID(maxSessionID, sceneType, scenePair.first, sessions);
         }
     }
@@ -1142,7 +1143,7 @@ void AudioEffectChainManager::UpdateRealAudioEffect()
     }
 }
 
-bool AudioEffectChainManager::CheckSceneTypeMatch(const std::string &sinkSceneType, const std::string &sceneType)
+bool AudioEffectChainManager::CheckSceneTypeMatch(const std::string& sinkSceneType, const std::string& sceneType)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     std::string sceneTypeAndDeviceKey = sceneType + "_&_" + GetDeviceTypeName();
@@ -1163,28 +1164,27 @@ bool AudioEffectChainManager::CheckSceneTypeMatch(const std::string &sinkSceneTy
     return false;
 }
 
-void AudioEffectChainManager::UpdateCurrSceneType(AudioEffectScene &currSceneType, std::string &sceneType)
+void AudioEffectChainManager::UpdateCurrSceneType(AudioEffectScene& currSceneType, std::string& sceneType)
 {
     if (!spatializationEnabled_ || (GetDeviceTypeName() != "DEVICE_TYPE_BLUETOOTH_A2DP")) {
         currSceneType = static_cast<AudioEffectScene>(GetKeyFromValue(AUDIO_SUPPORTED_SCENE_TYPES, sceneType));
     } else {
-        currSceneType = GetSceneTypeFromSpatializationSceneType(static_cast<AudioEffectScene>(
-            GetKeyFromValue(AUDIO_SUPPORTED_SCENE_TYPES, sceneType)));
+        currSceneType = GetSceneTypeFromSpatializationSceneType(
+            static_cast<AudioEffectScene>(GetKeyFromValue(AUDIO_SUPPORTED_SCENE_TYPES, sceneType)));
     }
 }
 
-void AudioEffectChainManager::ChangeEffectChainCountMapForCreate(const std::string &sceneType)
+void AudioEffectChainManager::ChangeEffectChainCountMapForCreate(const std::string& sceneType)
 {
     std::string sceneTypeAndDeviceKey = sceneType + "_&_" + GetDeviceTypeName();
     std::string commonSceneTypeAndDeviceKey = COMMON_SCENE_TYPE + "_&_" + GetDeviceTypeName();
     SceneTypeToEffectChainCountMap_[sceneTypeAndDeviceKey]++;
-    if (SceneTypeToEffectChainMap_[sceneTypeAndDeviceKey] ==
-        SceneTypeToEffectChainMap_[commonSceneTypeAndDeviceKey]) {
+    if (SceneTypeToEffectChainMap_[sceneTypeAndDeviceKey] == SceneTypeToEffectChainMap_[commonSceneTypeAndDeviceKey]) {
         commonEffectChainCount_++;
     }
 }
 
-void AudioEffectChainManager::EraseEffectChainSetAndMapForCreate(const std::string &sceneType)
+void AudioEffectChainManager::EraseEffectChainSetAndMapForCreate(const std::string& sceneType)
 {
     std::string sceneTypeAndDeviceKey = sceneType + "_&_" + GetDeviceTypeName();
     SceneTypeToEffectChainCountMap_.erase(sceneTypeAndDeviceKey);
@@ -1192,17 +1192,17 @@ void AudioEffectChainManager::EraseEffectChainSetAndMapForCreate(const std::stri
     SceneTypeToSpecialEffectSet_.erase(sceneType);
 }
 
-void AudioEffectChainManager::FindMaxEffectChannels(const std::string &sceneType,
-    const std::set<std::string> &sessions, uint32_t &channels, uint64_t &channelLayout)
+void AudioEffectChainManager::FindMaxEffectChannels(
+    const std::string& sceneType, const std::set<std::string>& sessions, uint32_t& channels, uint64_t& channelLayout)
 {
     for (auto s = sessions.begin(); s != sessions.end(); ++s) {
         SessionEffectInfo info = SessionIDToEffectInfoMap_[*s];
         uint32_t tmpChannelCount;
         uint64_t tmpChannelLayout;
         std::string deviceType = GetDeviceTypeName();
-        if (((deviceType == "DEVICE_TYPE_BLUETOOTH_A2DP") || (deviceType == "DEVICE_TYPE_SPEAKER"))
-            && ExistAudioEffectChain(sceneType, info.sceneMode, info.spatializationEnabled)
-            && IsChannelLayoutSupported(info.channelLayout)) {
+        if (((deviceType == "DEVICE_TYPE_BLUETOOTH_A2DP") || (deviceType == "DEVICE_TYPE_SPEAKER")) &&
+            ExistAudioEffectChain(sceneType, info.sceneMode, info.spatializationEnabled) &&
+            IsChannelLayoutSupported(info.channelLayout)) {
             tmpChannelLayout = info.channelLayout;
             tmpChannelCount = info.channels;
         } else {
@@ -1217,7 +1217,7 @@ void AudioEffectChainManager::FindMaxEffectChannels(const std::string &sceneType
     }
 }
 
-std::shared_ptr<AudioEffectChain> AudioEffectChainManager::CreateAudioEffectChain(const std::string &sceneType)
+std::shared_ptr<AudioEffectChain> AudioEffectChainManager::CreateAudioEffectChain(const std::string& sceneType)
 {
     std::shared_ptr<AudioEffectChain> audioEffectChain = nullptr;
     std::string sceneTypeAndDeviceKey = sceneType + "_&_" + GetDeviceTypeName();
@@ -1250,7 +1250,7 @@ std::shared_ptr<AudioEffectChain> AudioEffectChainManager::CreateAudioEffectChai
     return audioEffectChain;
 }
 
-void AudioEffectChainManager::CheckAndReleaseCommonEffectChain(const std::string &sceneType)
+void AudioEffectChainManager::CheckAndReleaseCommonEffectChain(const std::string& sceneType)
 {
     std::string sceneTypeAndDeviceKey = sceneType + "_&_" + GetDeviceTypeName();
     std::string commonSceneTypeAndDeviceKey = COMMON_SCENE_TYPE + "_&_" + GetDeviceTypeName();
@@ -1261,7 +1261,7 @@ void AudioEffectChainManager::CheckAndReleaseCommonEffectChain(const std::string
         if (commonEffectChainCount_ <= 1) {
             SceneTypeToEffectChainMap_.erase(commonSceneTypeAndDeviceKey);
             SceneTypeToEffectChainCountMap_.erase(commonSceneTypeAndDeviceKey);
-            commonEffectChainCount_= 0;
+            commonEffectChainCount_ = 0;
             isCommonEffectChainExisted_ = false;
         } else {
             commonEffectChainCount_--;
@@ -1283,7 +1283,7 @@ void AudioEffectChainManager::AudioRotationListener::OnDestroy(Rosen::DisplayId 
 void AudioEffectChainManager::AudioRotationListener::OnChange(Rosen::DisplayId displayId)
 {
     int32_t newRotationState = 0;
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     audioEffectChainManager->EffectRotationUpdate(static_cast<uint32_t>(newRotationState));
 }
 #endif
@@ -1293,7 +1293,7 @@ void AudioEffectChainManager::UpdateSpatializationEnabled(AudioSpatializationSta
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     spatializationEnabled_ = spatializationState.spatializationEnabled;
 
-    memset_s(static_cast<void *>(effectHdiInput_), sizeof(effectHdiInput_), 0, sizeof(effectHdiInput_));
+    memset_s(static_cast<void*>(effectHdiInput_), sizeof(effectHdiInput_), 0, sizeof(effectHdiInput_));
     if (spatializationEnabled_) {
         if ((deviceType_ == DEVICE_TYPE_BLUETOOTH_A2DP) && (!btOffloadSupported_)) {
             AUDIO_INFO_LOG("A2dp-hal, enter ARM processing");
@@ -1332,7 +1332,7 @@ bool AudioEffectChainManager::CheckIfSpkDsp()
         return true;
     }
     if (debugArmFlag_) {
-        for (auto &[key, count] : SceneTypeToEffectChainCountMap_) {
+        for (auto& [key, count] : SceneTypeToEffectChainCountMap_) {
             std::string sceneType = key.substr(0, static_cast<size_t>(key.find("_&_")));
             if (sceneType == "SCENE_MOVIE" && count > 0) {
                 return false;
@@ -1342,7 +1342,7 @@ bool AudioEffectChainManager::CheckIfSpkDsp()
     return true;
 }
 
-void AudioEffectChainManager::UpdateEffectBtOffloadSupported(const bool &isSupported)
+void AudioEffectChainManager::UpdateEffectBtOffloadSupported(const bool& isSupported)
 {
     std::lock_guard<std::recursive_mutex> lock(dynamicMutex_);
     if (isSupported == btOffloadSupported_) {
@@ -1361,8 +1361,8 @@ void AudioEffectChainManager::UpdateEffectBtOffloadSupported(const bool &isSuppo
     }
     // Release ARM, try offload to DSP
     AUDIO_INFO_LOG("btOffloadSupported_ on, try offload effect on device %{public}d", deviceType_);
-    AudioSpatializationState oldState = {spatializationEnabled_, headTrackingEnabled_};
-    AudioSpatializationState offState = {false, false};
+    AudioSpatializationState oldState = { spatializationEnabled_, headTrackingEnabled_ };
+    AudioSpatializationState offState = { false, false };
     UpdateSpatializationState(offState);
     btOffloadSupported_ = isSupported;
     UpdateSpatializationState(oldState);

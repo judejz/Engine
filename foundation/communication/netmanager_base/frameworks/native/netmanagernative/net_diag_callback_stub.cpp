@@ -30,8 +30,8 @@ NetDiagCallbackStub::NetDiagCallbackStub()
         &NetDiagCallbackStub::CmdNotifyPingResult;
 }
 
-int32_t NetDiagCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                             MessageOption &option)
+int32_t NetDiagCallbackStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     NETNATIVE_LOGI("Stub call start, code:[%{public}d]", code);
     std::u16string myDescriptor = NetDiagCallbackStub::GetDescriptor();
@@ -53,7 +53,7 @@ int32_t NetDiagCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NetDiagCallbackStub::CmdNotifyPingResult(MessageParcel &data, MessageParcel &reply)
+int32_t NetDiagCallbackStub::CmdNotifyPingResult(MessageParcel& data, MessageParcel& reply)
 {
     NetDiagPingResult pingResult;
     if (!NetDiagPingResult::Unmarshalling(data, pingResult)) {
@@ -67,7 +67,7 @@ int32_t NetDiagCallbackStub::CmdNotifyPingResult(MessageParcel &data, MessagePar
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetDiagCallbackStub::OnNotifyPingResult(const NetDiagPingResult &pingResult)
+int32_t NetDiagCallbackStub::OnNotifyPingResult(const NetDiagPingResult& pingResult)
 {
     NETNATIVE_LOGI("OnNotifyPingResult received.");
     return NETMANAGER_SUCCESS;

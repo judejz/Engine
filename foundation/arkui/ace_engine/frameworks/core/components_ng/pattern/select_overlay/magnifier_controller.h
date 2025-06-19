@@ -87,6 +87,7 @@ public:
     {
         return magnifierNodeExist_;
     }
+
 private:
     MagnifierParams params_;
     bool visible_ = false;

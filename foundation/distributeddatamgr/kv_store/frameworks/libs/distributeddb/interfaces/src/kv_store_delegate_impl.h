@@ -30,26 +30,26 @@
 namespace DistributedDB {
 class KvStoreDelegateImpl final : public KvStoreDelegate {
 public:
-    KvStoreDelegateImpl(IKvDBConnection *conn, const std::string &storeId);
+    KvStoreDelegateImpl(IKvDBConnection* conn, const std::string& storeId);
     ~KvStoreDelegateImpl();
 
     DISABLE_COPY_ASSIGN_MOVE(KvStoreDelegateImpl);
 
     // Used to Put a k-v pair to the kvstore.
     // Return OK if the operation is successful.
-    DBStatus Put(const Key &key, const Value &value) override;
+    DBStatus Put(const Key& key, const Value& value) override;
 
     // Used to Put a vector<Entry> contains k-v pairs to the kvstore.
     // Return OK if the operation is successful.
-    DBStatus PutBatch(const std::vector<Entry> &entries) override;
+    DBStatus PutBatch(const std::vector<Entry>& entries) override;
 
     // Delete a record with the given key.
     // Return OK if the operation is successful.
-    DBStatus Delete(const Key &key) override;
+    DBStatus Delete(const Key& key) override;
 
     // Batch delete records with the given keys.
     // Return OK if the operation is successful.
-    DBStatus DeleteBatch(const std::vector<Key> &keys) override;
+    DBStatus DeleteBatch(const std::vector<Key>& keys) override;
 
     // Delete all record of th kvstore.
     // Return OK if the operation is successful.
@@ -60,17 +60,17 @@ public:
 
     // Get a snapshot of the kvstore. the observer is used to notify data changed, it can be null.
     // return value is DBStatus and KvStoreSnapshotDelegate*, these values will be passed to the callback.
-    void GetKvStoreSnapshot(KvStoreObserver *observer,
-        const std::function<void(DBStatus, KvStoreSnapshotDelegate *)> &callback) override;
+    void GetKvStoreSnapshot(
+        KvStoreObserver* observer, const std::function<void(DBStatus, KvStoreSnapshotDelegate*)>& callback) override;
 
     // Release a snapshot, it will return OK if the operation is successful.
-    DBStatus ReleaseKvStoreSnapshot(KvStoreSnapshotDelegate *&snapshotDelegate) override;
+    DBStatus ReleaseKvStoreSnapshot(KvStoreSnapshotDelegate*& snapshotDelegate) override;
 
     // Register a data change observer
-    DBStatus RegisterObserver(KvStoreObserver *observer) override;
+    DBStatus RegisterObserver(KvStoreObserver* observer) override;
 
     // Unregister a data change observer
-    DBStatus UnRegisterObserver(const KvStoreObserver *observer) override;
+    DBStatus UnRegisterObserver(const KvStoreObserver* observer) override;
 
     // Start a transaction
     DBStatus StartTransaction() override;
@@ -83,17 +83,17 @@ public:
 
     // Used to set the resolution policy for conflicts.
     // Return OK if operation is successful.
-    DBStatus SetConflictResolutionPolicy(ResolutionPolicyType type, const ConflictResolution &resolution) override;
+    DBStatus SetConflictResolutionPolicy(ResolutionPolicyType type, const ConflictResolution& resolution) override;
 
     // Rekey the database.
-    DBStatus Rekey(const CipherPassword &password) override;
+    DBStatus Rekey(const CipherPassword& password) override;
 
     // Empty passwords represent non-encrypted files.
     // Export existing database files to a specified database file in the specified directory.
-    DBStatus Export(const std::string &filePath, const CipherPassword &passwd) override;
+    DBStatus Export(const std::string& filePath, const CipherPassword& passwd) override;
 
     // Import the existing database files to the specified database file in the specified directory.
-    DBStatus Import(const std::string &filePath, const CipherPassword &passwd) override;
+    DBStatus Import(const std::string& filePath, const CipherPassword& passwd) override;
 
     // Set release flag, KvStoreManagerDelegate will set when release the kvstore
     void SetReleaseFlag(bool flag);
@@ -102,10 +102,10 @@ public:
     DBStatus Close();
 
     // Special pragma interface, see PragmaCmd and PragmaData,
-    DBStatus Pragma(PragmaCmd cmd, PragmaData &paramData) override;
+    DBStatus Pragma(PragmaCmd cmd, PragmaData& paramData) override;
 
 private:
-    IKvDBConnection *conn_;
+    IKvDBConnection* conn_;
     std::string storeId_;
     bool releaseFlag_;
     std::mutex observerMapLock_;

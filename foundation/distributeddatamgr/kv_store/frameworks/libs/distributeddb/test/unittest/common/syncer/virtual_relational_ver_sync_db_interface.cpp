@@ -23,45 +23,45 @@
 
 namespace DistributedDB {
 namespace {
-    int GetEntriesFromItems(std::vector<SingleVerKvEntry *> &entries, const std::vector<DataItem> &dataItems)
-    {
-        int errCode = E_OK;
-        for (const auto &item : dataItems) {
-            auto entry = new (std::nothrow) GenericSingleVerKvEntry();
-            if (entry == nullptr) {
-                LOGE("Create entry failed.");
-                errCode = -E_OUT_OF_MEMORY;
-                break;
-            }
-            DataItem storageItem;
-            storageItem.key = item.key;
-            storageItem.value = item.value;
-            storageItem.flag = item.flag;
-            storageItem.timestamp = item.timestamp;
-            storageItem.writeTimestamp = item.writeTimestamp;
-            storageItem.hashKey = item.hashKey;
-            entry->SetEntryData(std::move(storageItem));
-            entries.push_back(entry);
+int GetEntriesFromItems(std::vector<SingleVerKvEntry*>& entries, const std::vector<DataItem>& dataItems)
+{
+    int errCode = E_OK;
+    for (const auto& item : dataItems) {
+        auto entry = new (std::nothrow) GenericSingleVerKvEntry();
+        if (entry == nullptr) {
+            LOGE("Create entry failed.");
+            errCode = -E_OUT_OF_MEMORY;
+            break;
         }
-        if (errCode != E_OK) {
-            LOGD("[GetEntriesFromItems] failed:%d", errCode);
-            for (auto &kvEntry : entries) {
-                delete kvEntry;
-                kvEntry = nullptr;
-            }
-            entries.clear();
+        DataItem storageItem;
+        storageItem.key = item.key;
+        storageItem.value = item.value;
+        storageItem.flag = item.flag;
+        storageItem.timestamp = item.timestamp;
+        storageItem.writeTimestamp = item.writeTimestamp;
+        storageItem.hashKey = item.hashKey;
+        entry->SetEntryData(std::move(storageItem));
+        entries.push_back(entry);
+    }
+    if (errCode != E_OK) {
+        LOGD("[GetEntriesFromItems] failed:%d", errCode);
+        for (auto& kvEntry : entries) {
+            delete kvEntry;
+            kvEntry = nullptr;
         }
-        LOGD("[GetEntriesFromItems] size:%zu", dataItems.size());
-        return errCode;
+        entries.clear();
     }
-
-    std::string GetStr(const std::vector<uint8_t> &vec)
-    {
-        std::string str;
-        DBCommon::VectorToString(vec, str);
-        return str;
-    }
+    LOGD("[GetEntriesFromItems] size:%zu", dataItems.size());
+    return errCode;
 }
+
+std::string GetStr(const std::vector<uint8_t>& vec)
+{
+    std::string str;
+    DBCommon::VectorToString(vec, str);
+    return str;
+}
+} // namespace
 
 VirtualRelationalVerSyncDBInterface::VirtualRelationalVerSyncDBInterface()
 {
@@ -69,13 +69,13 @@ VirtualRelationalVerSyncDBInterface::VirtualRelationalVerSyncDBInterface()
     LOGD("virtual device init db createTime");
 }
 
-int VirtualRelationalVerSyncDBInterface::PutSyncDataWithQuery(const QueryObject &query,
-    const std::vector<SingleVerKvEntry *> &entries, const std::string &deviceName)
+int VirtualRelationalVerSyncDBInterface::PutSyncDataWithQuery(
+    const QueryObject& query, const std::vector<SingleVerKvEntry*>& entries, const std::string& deviceName)
 {
     LOGD("[PutSyncData] size %zu", entries.size());
     std::vector<DataItem> dataItems;
     for (auto itemEntry : entries) {
-        auto *entry = static_cast<GenericSingleVerKvEntry *>(itemEntry);
+        auto* entry = static_cast<GenericSingleVerKvEntry*>(itemEntry);
         if (entry != nullptr) {
             DataItem item;
             item.origDev = entry->GetOrigDevice();
@@ -94,11 +94,11 @@ int VirtualRelationalVerSyncDBInterface::PutSyncDataWithQuery(const QueryObject 
     if (errCode != E_OK) {
         return errCode;
     }
-    for (const auto &optRowDataWithLog : optTableDataWithLog.dataList) {
+    for (const auto& optRowDataWithLog : optTableDataWithLog.dataList) {
         VirtualRowData virtualRowData;
         virtualRowData.logInfo = optRowDataWithLog.logInfo;
         size_t index = 0;
-        for (const auto &optItem : optRowDataWithLog.optionalData) {
+        for (const auto& optItem : optRowDataWithLog.optionalData) {
             if (index >= localFieldInfo_.size()) {
                 break;
             }
@@ -112,33 +112,32 @@ int VirtualRelationalVerSyncDBInterface::PutSyncDataWithQuery(const QueryObject 
     return errCode;
 }
 
-int VirtualRelationalVerSyncDBInterface::PutLocalData(const std::vector<VirtualRowData> &dataList,
-    const std::string &tableName)
+int VirtualRelationalVerSyncDBInterface::PutLocalData(
+    const std::vector<VirtualRowData>& dataList, const std::string& tableName)
 {
-    for (const auto &item : dataList) {
+    for (const auto& item : dataList) {
         localData_[tableName][GetStr(item.logInfo.hashKey)] = item;
     }
     return E_OK;
 }
 
-int VirtualRelationalVerSyncDBInterface::GetSyncData(QueryObject &query,
-    const SyncTimeRange &timeRange, const DataSizeSpecInfo &dataSizeInfo,
-    ContinueToken &continueStmtToken, std::vector<SingleVerKvEntry *> &entries) const
+int VirtualRelationalVerSyncDBInterface::GetSyncData(QueryObject& query, const SyncTimeRange& timeRange,
+    const DataSizeSpecInfo& dataSizeInfo, ContinueToken& continueStmtToken,
+    std::vector<SingleVerKvEntry*>& entries) const
 {
     if (localData_.find(query.GetTableName()) == localData_.end()) {
         LOGD("[GetSyncData] No Data Return");
         return E_OK;
     }
     std::vector<DataItem> dataItemList;
-    TableDataWithLog tableDataWithLog = {query.GetTableName(), {}};
-    for (const auto &[hashKey, virtualData] : localData_[query.GetTableName()]) {
-        if (virtualData.logInfo.timestamp < timeRange.beginTime ||
-            virtualData.logInfo.timestamp >= timeRange.endTime) {
+    TableDataWithLog tableDataWithLog = { query.GetTableName(), {} };
+    for (const auto& [hashKey, virtualData] : localData_[query.GetTableName()]) {
+        if (virtualData.logInfo.timestamp < timeRange.beginTime || virtualData.logInfo.timestamp >= timeRange.endTime) {
             LOGD("ignore hashkey %s", DBCommon::TransferStringToHex(hashKey).c_str());
             continue;
         }
         RowDataWithLog rowData;
-        for (const auto &field : localFieldInfo_) {
+        for (const auto& field : localFieldInfo_) {
             DataValue dataValue;
             (void)virtualData.objectData.GetDataValue(field.GetFieldName(), dataValue);
             rowData.rowData.push_back(std::move(dataValue));
@@ -160,13 +159,12 @@ RelationalSchemaObject VirtualRelationalVerSyncDBInterface::GetSchemaInfo() cons
     return schemaObj_;
 }
 
-
-void VirtualRelationalVerSyncDBInterface::SetSchemaInfo(const RelationalSchemaObject &schema)
+void VirtualRelationalVerSyncDBInterface::SetSchemaInfo(const RelationalSchemaObject& schema)
 {
     schemaObj_ = schema;
 }
 
-int VirtualRelationalVerSyncDBInterface::GetDatabaseCreateTimestamp(Timestamp &outTime) const
+int VirtualRelationalVerSyncDBInterface::GetDatabaseCreateTimestamp(Timestamp& outTime) const
 {
     outTime = dbCreateTime_;
     return E_OK;
@@ -177,7 +175,7 @@ std::vector<QuerySyncObject> VirtualRelationalVerSyncDBInterface::GetTablesQuery
     return {};
 }
 
-int VirtualRelationalVerSyncDBInterface::LocalDataChanged(int notifyEvent, std::vector<QuerySyncObject> &queryObj)
+int VirtualRelationalVerSyncDBInterface::LocalDataChanged(int notifyEvent, std::vector<QuerySyncObject>& queryObj)
 {
     return E_OK;
 }
@@ -187,23 +185,19 @@ int VirtualRelationalVerSyncDBInterface::GetInterfaceType() const
     return SYNC_RELATION;
 }
 
-void VirtualRelationalVerSyncDBInterface::IncRefCount()
-{
-}
+void VirtualRelationalVerSyncDBInterface::IncRefCount() {}
 
-void VirtualRelationalVerSyncDBInterface::DecRefCount()
-{
-}
+void VirtualRelationalVerSyncDBInterface::DecRefCount() {}
 
 std::vector<uint8_t> VirtualRelationalVerSyncDBInterface::GetIdentifier() const
 {
     return {};
 }
 
-void VirtualRelationalVerSyncDBInterface::GetMaxTimestamp(Timestamp &stamp) const
+void VirtualRelationalVerSyncDBInterface::GetMaxTimestamp(Timestamp& stamp) const
 {
-    for (const auto &item : syncData_) {
-        for (const auto &entry : item.second) {
+    for (const auto& item : syncData_) {
+        for (const auto& entry : item.second) {
             if (stamp < entry.second.logInfo.timestamp) {
                 stamp = entry.second.logInfo.timestamp;
             }
@@ -212,7 +206,7 @@ void VirtualRelationalVerSyncDBInterface::GetMaxTimestamp(Timestamp &stamp) cons
     LOGD("VirtualSingleVerSyncDBInterface::GetMaxTimestamp time = %" PRIu64, stamp);
 }
 
-int VirtualRelationalVerSyncDBInterface::GetMetaData(const Key &key, Value &value) const
+int VirtualRelationalVerSyncDBInterface::GetMetaData(const Key& key, Value& value) const
 {
     auto iter = metadata_.find(key);
     if (iter != metadata_.end()) {
@@ -222,25 +216,25 @@ int VirtualRelationalVerSyncDBInterface::GetMetaData(const Key &key, Value &valu
     return -E_NOT_FOUND;
 }
 
-int VirtualRelationalVerSyncDBInterface::PutMetaData(const Key &key, const Value &value, bool isInTransaction)
+int VirtualRelationalVerSyncDBInterface::PutMetaData(const Key& key, const Value& value, bool isInTransaction)
 {
     (void)isInTransaction;
     metadata_[key] = value;
     return E_OK;
 }
 
-int VirtualRelationalVerSyncDBInterface::DeleteMetaData(const std::vector<Key> &keys)
+int VirtualRelationalVerSyncDBInterface::DeleteMetaData(const std::vector<Key>& keys)
 {
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         (void)metadata_.erase(key);
     }
     return E_OK;
 }
 
-int VirtualRelationalVerSyncDBInterface::DeleteMetaDataByPrefixKey(const Key &keyPrefix) const
+int VirtualRelationalVerSyncDBInterface::DeleteMetaDataByPrefixKey(const Key& keyPrefix) const
 {
     size_t prefixKeySize = keyPrefix.size();
-    for (auto iter = metadata_.begin();iter != metadata_.end();) {
+    for (auto iter = metadata_.begin(); iter != metadata_.end();) {
         if (prefixKeySize <= iter->first.size() &&
             keyPrefix == Key(iter->first.begin(), std::next(iter->first.begin(), prefixKeySize))) {
             iter = metadata_.erase(iter);
@@ -251,33 +245,32 @@ int VirtualRelationalVerSyncDBInterface::DeleteMetaDataByPrefixKey(const Key &ke
     return E_OK;
 }
 
-int VirtualRelationalVerSyncDBInterface::GetAllMetaKeys(std::vector<Key> &keys) const
+int VirtualRelationalVerSyncDBInterface::GetAllMetaKeys(std::vector<Key>& keys) const
 {
-    for (const auto &iter : metadata_) {
+    for (const auto& iter : metadata_) {
         keys.push_back(iter.first);
     }
     LOGD("GetAllMetaKeys size %zu", keys.size());
     return E_OK;
 }
 
-const RelationalDBProperties &VirtualRelationalVerSyncDBInterface::GetDbProperties() const
+const RelationalDBProperties& VirtualRelationalVerSyncDBInterface::GetDbProperties() const
 {
     return rdbProperties_;
 }
 
-void VirtualRelationalVerSyncDBInterface::SetLocalFieldInfo(const std::vector<FieldInfo> &localFieldInfo)
+void VirtualRelationalVerSyncDBInterface::SetLocalFieldInfo(const std::vector<FieldInfo>& localFieldInfo)
 {
     localFieldInfo_.clear();
     localFieldInfo_ = localFieldInfo;
 }
 
-int VirtualRelationalVerSyncDBInterface::GetAllSyncData(const std::string &tableName,
-    std::vector<VirtualRowData> &data)
+int VirtualRelationalVerSyncDBInterface::GetAllSyncData(const std::string& tableName, std::vector<VirtualRowData>& data)
 {
     if (syncData_.find(tableName) == syncData_.end()) {
         return -E_NOT_FOUND;
     }
-    for (const auto &entry : syncData_[tableName]) {
+    for (const auto& entry : syncData_[tableName]) {
         if (entry.second.logInfo.flag != DataItem::DELETE_FLAG) {
             data.push_back(entry.second);
         }
@@ -285,8 +278,8 @@ int VirtualRelationalVerSyncDBInterface::GetAllSyncData(const std::string &table
     return E_OK;
 }
 
-int VirtualRelationalVerSyncDBInterface::GetVirtualSyncData(const std::string &tableName,
-    const std::string &hashKey, VirtualRowData &data)
+int VirtualRelationalVerSyncDBInterface::GetVirtualSyncData(
+    const std::string& tableName, const std::string& hashKey, VirtualRowData& data)
 {
     if (syncData_.find(tableName) == syncData_.end()) {
         return -E_NOT_FOUND;
@@ -298,7 +291,7 @@ int VirtualRelationalVerSyncDBInterface::GetVirtualSyncData(const std::string &t
     return E_OK;
 }
 
-void VirtualRelationalVerSyncDBInterface::EraseSyncData(const std::string &tableName)
+void VirtualRelationalVerSyncDBInterface::EraseSyncData(const std::string& tableName)
 {
     if (syncData_.find(tableName) == syncData_.end()) {
         return;
@@ -306,43 +299,43 @@ void VirtualRelationalVerSyncDBInterface::EraseSyncData(const std::string &table
     syncData_.erase(tableName);
 }
 
-int VirtualRelationalVerSyncDBInterface::CreateDistributedDeviceTable(const std::string &device,
-    const RelationalSyncStrategy &syncStrategy)
+int VirtualRelationalVerSyncDBInterface::CreateDistributedDeviceTable(
+    const std::string& device, const RelationalSyncStrategy& syncStrategy)
 {
     return permitCreateDistributedTable_ ? E_OK : -E_NOT_SUPPORT;
 }
 
-int VirtualRelationalVerSyncDBInterface::RegisterSchemaChangedCallback(const std::function<void()> &onSchemaChanged)
+int VirtualRelationalVerSyncDBInterface::RegisterSchemaChangedCallback(const std::function<void()>& onSchemaChanged)
 {
     return E_OK;
 }
 
-void VirtualRelationalVerSyncDBInterface::SetTableInfo(const TableInfo &tableInfo)
+void VirtualRelationalVerSyncDBInterface::SetTableInfo(const TableInfo& tableInfo)
 {
     schemaObj_.AddRelationalTable(tableInfo);
 }
 
-int VirtualRelationalVerSyncDBInterface::GetMaxTimestamp(const std::string &tableName, Timestamp &timestamp) const
+int VirtualRelationalVerSyncDBInterface::GetMaxTimestamp(const std::string& tableName, Timestamp& timestamp) const
 {
     (void)tableName;
     timestamp = 0;
     return E_OK;
 }
 
-int VirtualRelationalVerSyncDBInterface::ExecuteQuery(const PreparedStmt &prepStmt, size_t packetSize,
-    RelationalRowDataSet &data, ContinueToken &token) const
+int VirtualRelationalVerSyncDBInterface::ExecuteQuery(
+    const PreparedStmt& prepStmt, size_t packetSize, RelationalRowDataSet& data, ContinueToken& token) const
 {
     return E_OK;
 }
 
-int VirtualRelationalVerSyncDBInterface::SaveRemoteDeviceSchema(const std::string &deviceId,
-    const std::string &remoteSchema, uint8_t type)
+int VirtualRelationalVerSyncDBInterface::SaveRemoteDeviceSchema(
+    const std::string& deviceId, const std::string& remoteSchema, uint8_t type)
 {
     return E_OK;
 }
 
-int VirtualRelationalVerSyncDBInterface::GetRemoteDeviceSchema(const std::string &deviceId,
-    RelationalSchemaObject &schemaObj)
+int VirtualRelationalVerSyncDBInterface::GetRemoteDeviceSchema(
+    const std::string& deviceId, RelationalSchemaObject& schemaObj)
 {
     return E_OK;
 }
@@ -352,12 +345,12 @@ void VirtualRelationalVerSyncDBInterface::SetPermitCreateDistributedTable(bool p
     permitCreateDistributedTable_ = permitCreateDistributedTable;
 }
 
-void ObjectData::PutDataValue(const std::string &fieldName, const DataValue &value) const
+void ObjectData::PutDataValue(const std::string& fieldName, const DataValue& value) const
 {
     fieldData[fieldName] = value;
 }
 
-int ObjectData::GetDataValue(const std::string &fieldName, DataValue &value) const
+int ObjectData::GetDataValue(const std::string& fieldName, DataValue& value) const
 {
     if (fieldData.find(fieldName) == fieldData.end()) {
         return -E_NOT_FOUND;
@@ -366,19 +359,19 @@ int ObjectData::GetDataValue(const std::string &fieldName, DataValue &value) con
     return E_OK;
 }
 
-int VirtualRelationalVerSyncDBInterface::GetSecurityOption(SecurityOption &option) const
+int VirtualRelationalVerSyncDBInterface::GetSecurityOption(SecurityOption& option) const
 {
     int errCode = RuntimeContext::GetInstance()->GetSecurityOption("", option);
     LOGW("virtual get option errCode is %d", errCode);
     return errCode;
 }
 
-void VirtualRelationalVerSyncDBInterface::ReleaseRemoteQueryContinueToken(ContinueToken &token) const
+void VirtualRelationalVerSyncDBInterface::ReleaseRemoteQueryContinueToken(ContinueToken& token) const
 {
-    auto remoteToken = static_cast<RelationalRemoteQueryContinueToken *>(token);
+    auto remoteToken = static_cast<RelationalRemoteQueryContinueToken*>(token);
     delete remoteToken;
     remoteToken = nullptr;
     token = nullptr;
 }
-}
+} // namespace DistributedDB
 #endif

@@ -72,5 +72,4 @@ void TextFieldController::Insert(const std::string& args)
     textField->Insert(args);
 }
 
-
-}  // namespace OHOS::Ace
+} // namespace OHOS::Ace

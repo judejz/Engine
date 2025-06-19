@@ -58,7 +58,10 @@ public:
         const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::function<void()>& callback) override;
     bool ProcessPointerEventTargetHitTest(
         const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::string& target) override;
-    bool ProcessMouseEvent(const std::vector<uint8_t>& data) override { return true; };
+    bool ProcessMouseEvent(const std::vector<uint8_t>& data) override
+    {
+        return true;
+    };
     bool ProcessKeyEvent(int32_t keyCode, int32_t keyAction, int32_t repeatTime, int64_t timeStamp = 0,
         int64_t timeStampStart = 0, int32_t metaKey = 0, int32_t sourceDevice = 0, int32_t deviceId = 0,
         std::string msg = "") override;
@@ -87,8 +90,7 @@ public:
     bool ProcessBasicEvent(const std::vector<TouchEvent>& touchEvents) override;
 
 private:
-    void InitializeInner(
-        OHOS::Rosen::Window* window, const std::string& url, bool isNamedRouter);
+    void InitializeInner(OHOS::Rosen::Window* window, const std::string& url, bool isNamedRouter);
     void CommonInitialize(OHOS::Rosen::Window* window, const std::string& url);
     void InitializeSafeArea(const RefPtr<Platform::AceContainerSG>& container);
     NG::SafeAreaInsets GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaType type);
@@ -105,7 +107,7 @@ private:
     std::string startUrl_;
     std::string lastConfig_;
     int32_t instanceId_ = -1;
-    OHOS::Rosen::IOccupiedAreaChangeListener *occupiedAreaChangeListener_ = nullptr;
+    OHOS::Rosen::IOccupiedAreaChangeListener* occupiedAreaChangeListener_ = nullptr;
     OHOS::sptr<OHOS::Rosen::IAvoidAreaChangedListener> avoidAreaChangedListener_ = nullptr;
     OHOS::Rosen::ITouchOutsideListener* touchOutsideListener_ = nullptr;
 };

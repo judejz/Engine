@@ -150,8 +150,10 @@ bool PaintFuzzTest003(const uint8_t* data, size_t size)
     paint.Reset();
     paint.Disable();
     Paint paintCopy = Paint(paint);
-    if (paint == paintCopy) {}
-    if (paint != paintCopy) {}
+    if (paint == paintCopy) {
+    }
+    if (paint != paintCopy) {
+    }
     return true;
 }
 

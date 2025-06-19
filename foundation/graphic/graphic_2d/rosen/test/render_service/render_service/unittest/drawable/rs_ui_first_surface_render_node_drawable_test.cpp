@@ -427,4 +427,4 @@ HWTEST_F(RSUIFirstSurfaceRenderNodeDrawableTest, ClearCacheSurfaceInThreadTest, 
     RSUifirstManager::Instance().useDmaBuffer_ = false;
     surfaceDrawable_->name_ = str;
 }
-}
+} // namespace OHOS::Rosen

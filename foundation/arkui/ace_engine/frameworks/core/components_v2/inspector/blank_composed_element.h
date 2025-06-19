@@ -34,6 +34,7 @@ public:
     std::unique_ptr<JsonValue> ToJsonObject() const override;
     std::string GetMin() const;
     std::string GetColor() const;
+
 private:
     RefPtr<RenderFlexItem> GetRenderFlexItem() const;
 };

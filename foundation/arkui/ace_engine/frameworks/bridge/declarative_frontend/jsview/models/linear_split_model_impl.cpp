@@ -56,9 +56,6 @@ void LinearSplitModelImpl::SetResizable(NG::SplitType splitType, bool resizable)
     }
 }
 
-void LinearSplitModelImpl::SetDivider(NG::SplitType splitType, const NG::ItemDivider& divider)
-{
-}
-
+void LinearSplitModelImpl::SetDivider(NG::SplitType splitType, const NG::ItemDivider& divider) {}
 
 } // namespace OHOS::Ace::Framework

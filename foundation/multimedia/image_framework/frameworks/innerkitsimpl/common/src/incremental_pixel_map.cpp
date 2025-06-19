@@ -66,15 +66,15 @@ IncrementalPixelMap::~IncrementalPixelMap()
     DetachSource();
 }
 
-IncrementalPixelMap::IncrementalPixelMap(uint32_t index, const DecodeOptions opts, ImageSource *imageSource)
+IncrementalPixelMap::IncrementalPixelMap(uint32_t index, const DecodeOptions opts, ImageSource* imageSource)
     : index_(index), opts_(opts), imageSource_(imageSource)
 {
     if (imageSource_ != nullptr) {
-        imageSource_->RegisterListener(static_cast<PeerListener *>(this));
+        imageSource_->RegisterListener(static_cast<PeerListener*>(this));
     }
 }
 
-uint32_t IncrementalPixelMap::PromoteDecoding(uint8_t &decodeProgress)
+uint32_t IncrementalPixelMap::PromoteDecoding(uint8_t& decodeProgress)
 {
     if (imageSource_ == nullptr) {
         if (decodingStatus_.state == IncrementalDecodingState::BASE_INFO_ERROR ||
@@ -88,7 +88,7 @@ uint32_t IncrementalPixelMap::PromoteDecoding(uint8_t &decodeProgress)
     }
     ImageDecodingState imageState = ImageDecodingState::UNRESOLVED;
     uint32_t ret =
-        imageSource_->PromoteDecoding(index_, opts_, *(static_cast<PixelMap *>(this)), imageState, decodeProgress);
+        imageSource_->PromoteDecoding(index_, opts_, *(static_cast<PixelMap*>(this)), imageState, decodeProgress);
     decodingStatus_.state = ConvertImageStateToIncrementalState(imageState);
     if (decodeProgress > decodingStatus_.decodingProgress) {
         decodingStatus_.decodingProgress = decodeProgress;
@@ -112,7 +112,7 @@ void IncrementalPixelMap::DetachFromDecoding()
     DetachSource();
 }
 
-const IncrementalDecodingStatus &IncrementalPixelMap::GetDecodingStatus()
+const IncrementalDecodingStatus& IncrementalPixelMap::GetDecodingStatus()
 {
     return decodingStatus_;
 }
@@ -124,7 +124,7 @@ void IncrementalPixelMap::OnPeerDestory()
 
 void IncrementalPixelMap::DetachSource()
 {
-    imageSource_->DetachIncrementalDecoding(*(static_cast<PixelMap *>(this)));
+    imageSource_->DetachIncrementalDecoding(*(static_cast<PixelMap*>(this)));
     imageSource_->UnRegisterListener(this);
     imageSource_ = nullptr;
 }

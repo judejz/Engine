@@ -86,7 +86,7 @@ struct CommandOpt {
     bool isHighPerfMode = false;
     // encoder only
     bool enableInputCb = false;
-    std::optional<uint32_t> mockFrameCnt;  // when read up to maxReadFrameCnt, stop read and send input directly
+    std::optional<uint32_t> mockFrameCnt; // when read up to maxReadFrameCnt, stop read and send input directly
     std::optional<bool> rangeFlag;
     std::optional<ColorPrimary> primary;
     std::optional<TransferCharacteristic> transfer;
@@ -94,7 +94,7 @@ struct CommandOpt {
     std::optional<int32_t> iFrameInterval;
     std::optional<int> profile;
     std::optional<VideoEncodeBitrateMode> rateMode;
-    std::optional<uint32_t> bitRate;  // bps
+    std::optional<uint32_t> bitRate; // bps
     std::optional<uint32_t> quality;
     std::optional<QPRange> qpRange;
     std::optional<uint32_t> ltrListLen;
@@ -113,12 +113,12 @@ struct CommandOpt {
     std::map<uint32_t, PerFrameParams> perFrameParamsMap;
 
     void Print() const;
-    void ParseParamFromCmdLine(bool isPerFrame, const char *cmd);
-    void ParseSetParameter(uint32_t frameNo, const std::string &s);
-    void ParsePerFrameParam(uint32_t frameNo, const std::string &s);
+    void ParseParamFromCmdLine(bool isPerFrame, const char* cmd);
+    void ParseSetParameter(uint32_t frameNo, const std::string& s);
+    void ParsePerFrameParam(uint32_t frameNo, const std::string& s);
 };
 
-CommandOpt Parse(int argc, char *argv[]);
+CommandOpt Parse(int argc, char* argv[]);
 void ShowUsage();
-}
+} // namespace OHOS::MediaAVCodec
 #endif

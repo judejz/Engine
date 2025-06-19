@@ -123,8 +123,7 @@ void JSImageSpan::SetBaselineOffset(const JSCallbackInfo& info)
         return;
     }
     NG::CalcLength value;
-    if (ConvertFromJSValueNG(info[0], value) &&
-        value.GetDimensionContainsNegative().Unit() != DimensionUnit::PERCENT) {
+    if (ConvertFromJSValueNG(info[0], value) && value.GetDimensionContainsNegative().Unit() != DimensionUnit::PERCENT) {
         NG::ImageSpanView::SetBaselineOffset(value.GetDimensionContainsNegative());
         return;
     }

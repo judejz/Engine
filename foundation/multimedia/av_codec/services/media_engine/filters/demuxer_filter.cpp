@@ -36,56 +36,52 @@ namespace Pipeline {
 using namespace MediaAVCodec;
 using MediaType = OHOS::Media::Plugins::MediaType;
 namespace {
-    const std::string MIME_IMAGE = "image";
+const std::string MIME_IMAGE = "image";
 }
 static AutoRegisterFilter<DemuxerFilter> g_registerAudioCaptureFilter(
-    "builtin.player.demuxer", FilterType::FILTERTYPE_DEMUXER,
-    [](const std::string& name, const FilterType type) {
+    "builtin.player.demuxer", FilterType::FILTERTYPE_DEMUXER, [](const std::string& name, const FilterType type) {
         return std::make_shared<DemuxerFilter>(name, FilterType::FILTERTYPE_DEMUXER);
-    }
-);
+    });
 
 class DemuxerFilterLinkCallback : public FilterLinkCallback {
 public:
-    explicit DemuxerFilterLinkCallback(std::shared_ptr<DemuxerFilter> demuxerFilter)
-        : demuxerFilter_(demuxerFilter) {}
+    explicit DemuxerFilterLinkCallback(std::shared_ptr<DemuxerFilter> demuxerFilter) : demuxerFilter_(demuxerFilter) {}
 
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &queue, std::shared_ptr<Meta> &meta) override
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta) override
     {
         auto demuxerFilter = demuxerFilter_.lock();
         FALSE_RETURN(demuxerFilter != nullptr);
         demuxerFilter->OnLinkedResult(queue, meta);
     }
 
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta) override
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta) override
     {
         auto demuxerFilter = demuxerFilter_.lock();
         FALSE_RETURN(demuxerFilter != nullptr);
         demuxerFilter->OnUnlinkedResult(meta);
     }
 
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta) override
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta) override
     {
         auto demuxerFilter = demuxerFilter_.lock();
         FALSE_RETURN(demuxerFilter != nullptr);
         demuxerFilter->OnUpdatedResult(meta);
     }
+
 private:
     std::weak_ptr<DemuxerFilter> demuxerFilter_;
 };
 
 class DemuxerFilterDrmCallback : public OHOS::MediaAVCodec::AVDemuxerCallback {
 public:
-    explicit DemuxerFilterDrmCallback(std::shared_ptr<DemuxerFilter> demuxerFilter) : demuxerFilter_(demuxerFilter)
-    {
-    }
+    explicit DemuxerFilterDrmCallback(std::shared_ptr<DemuxerFilter> demuxerFilter) : demuxerFilter_(demuxerFilter) {}
 
     ~DemuxerFilterDrmCallback()
     {
         MEDIA_LOG_D_SHORT("~DemuxerFilterDrmCallback");
     }
 
-    void OnDrmInfoChanged(const std::multimap<std::string, std::vector<uint8_t>> &drmInfo) override
+    void OnDrmInfoChanged(const std::multimap<std::string, std::vector<uint8_t>>& drmInfo) override
     {
         MEDIA_LOG_I_SHORT("DemuxerFilterDrmCallback OnDrmInfoChanged");
         std::shared_ptr<DemuxerFilter> callback = demuxerFilter_.lock();
@@ -112,8 +108,8 @@ DemuxerFilter::~DemuxerFilter()
     MEDIA_LOG_D_SHORT("~DemuxerFilter enter");
 }
 
-void DemuxerFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
-    const std::shared_ptr<FilterCallback> &callback)
+void DemuxerFilter::Init(
+    const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback)
 {
     MediaAVCodec::AVCodecTrace trace("DemuxerFilter::Init");
     MEDIA_LOG_I_SHORT("DemuxerFilter Init");
@@ -165,7 +161,7 @@ void DemuxerFilter::SetCallerInfo(uint64_t instanceId, const std::string& appNam
     bundleName_ = appName;
 }
 
-void DemuxerFilter::RegisterVideoStreamReadyCallback(const std::shared_ptr<VideoStreamReadyCallback> &callback)
+void DemuxerFilter::RegisterVideoStreamReadyCallback(const std::shared_ptr<VideoStreamReadyCallback>& callback)
 {
     MEDIA_LOG_I_SHORT("RegisterVideoStreamReadyCallback step into");
     if (callback != nullptr) {
@@ -187,7 +183,7 @@ Status DemuxerFilter::DoPrepare()
     MEDIA_LOG_I_SHORT("trackCount: %{public}d", trackInfos.size());
     if (trackInfos.size() == 0) {
         MEDIA_LOG_E_SHORT("Doprepare: trackCount is invalid.");
-        receiver_->OnEvent({"demuxer_filter", EventType::EVENT_ERROR, MSERR_DEMUXER_FAILED});
+        receiver_->OnEvent({ "demuxer_filter", EventType::EVENT_ERROR, MSERR_DEMUXER_FAILED });
         return Status::ERROR_INVALID_PARAMETER;
     }
     int32_t successNodeCount = 0;
@@ -196,13 +192,13 @@ Status DemuxerFilter::DoPrepare()
         return ret;
     }
     if (successNodeCount == 0) {
-        receiver_->OnEvent({"demuxer_filter", EventType::EVENT_ERROR, MSERR_UNSUPPORT_CONTAINER_TYPE});
+        receiver_->OnEvent({ "demuxer_filter", EventType::EVENT_ERROR, MSERR_UNSUPPORT_CONTAINER_TYPE });
         return Status::ERROR_UNSUPPORTED_FORMAT;
     }
     return Status::OK;
 }
 
-Status DemuxerFilter::HandleTrackInfos(const std::vector<std::shared_ptr<Meta>> &trackInfos, int32_t &successNodeCount)
+Status DemuxerFilter::HandleTrackInfos(const std::vector<std::shared_ptr<Meta>>& trackInfos, int32_t& successNodeCount)
 {
     Status ret = Status::OK;
     for (size_t index = 0; index < trackInfos.size(); index++) {
@@ -292,8 +288,8 @@ void DemuxerFilter::UpdateTrackIdMap(StreamType streamType, int32_t index)
     if (it != track_id_map_.end()) {
         it->second.push_back(index);
     } else {
-        std::vector<int32_t> vec = {index};
-        track_id_map_.insert({streamType, vec});
+        std::vector<int32_t> vec = { index };
+        track_id_map_.insert({ streamType, vec });
     }
 }
 
@@ -415,47 +411,47 @@ Status DemuxerFilter::StartReferenceParser(int64_t startTimeMs, bool isForward)
     return demuxer_->StartReferenceParser(startTimeMs, isForward);
 }
 
-Status DemuxerFilter::GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo &frameLayerInfo)
+Status DemuxerFilter::GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo& frameLayerInfo)
 {
     MediaAVCodec::AVCodecTrace trace("DemuxerFilter::GetFrameLayerInfo");
     MEDIA_LOG_D_SHORT("GetFrameLayerInfo entered");
     return demuxer_->GetFrameLayerInfo(videoSample, frameLayerInfo);
 }
 
-Status DemuxerFilter::GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo &frameLayerInfo)
+Status DemuxerFilter::GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo& frameLayerInfo)
 {
     MediaAVCodec::AVCodecTrace trace("DemuxerFilter::GetFrameLayerInfo");
     MEDIA_LOG_D_SHORT("GetFrameLayerInfo entered");
     return demuxer_->GetFrameLayerInfo(frameId, frameLayerInfo);
 }
 
-Status DemuxerFilter::GetGopLayerInfo(uint32_t gopId, GopLayerInfo &gopLayerInfo)
+Status DemuxerFilter::GetGopLayerInfo(uint32_t gopId, GopLayerInfo& gopLayerInfo)
 {
     MediaAVCodec::AVCodecTrace trace("DemuxerFilter::GetGopLayerInfo");
     MEDIA_LOG_D_SHORT("GetGopLayerInfo entered");
     return demuxer_->GetGopLayerInfo(gopId, gopLayerInfo);
 }
 
-Status DemuxerFilter::GetIFramePos(std::vector<uint32_t> &IFramePos)
+Status DemuxerFilter::GetIFramePos(std::vector<uint32_t>& IFramePos)
 {
     MediaAVCodec::AVCodecTrace trace("DemuxerFilter::GetIFramePos");
     MEDIA_LOG_D_SHORT("GetIFramePos entered");
     return demuxer_->GetIFramePos(IFramePos);
 }
 
-Status DemuxerFilter::Dts2FrameId(int64_t dts, uint32_t &frameId, bool offset)
+Status DemuxerFilter::Dts2FrameId(int64_t dts, uint32_t& frameId, bool offset)
 {
     MediaAVCodec::AVCodecTrace trace("DemuxerFilter::Dts2FrameId");
     MEDIA_LOG_D_SHORT("Dts2FrameId entered");
     return demuxer_->Dts2FrameId(dts, frameId, offset);
 }
 
-void DemuxerFilter::SetParameter(const std::shared_ptr<Meta> &parameter)
+void DemuxerFilter::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I_SHORT("SetParameter enter");
 }
 
-void DemuxerFilter::GetParameter(std::shared_ptr<Meta> &parameter)
+void DemuxerFilter::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I_SHORT("GetParameter enter");
 }
@@ -507,7 +503,7 @@ std::shared_ptr<Meta> DemuxerFilter::GetGlobalMetaInfo() const
     return demuxer_->GetGlobalMetaInfo();
 }
 
-Status DemuxerFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status DemuxerFilter::LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     int32_t trackId = -1;
     if (!FindTrackId(outType, trackId)) {
@@ -527,8 +523,8 @@ Status DemuxerFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, Stream
     nextFiltersMap_[outType].push_back(nextFilter_);
     MEDIA_LOG_I_SHORT("LinkNext NextFilter FilterType " PUBLIC_LOG_D32, nextFilter_->GetFilterType());
     meta->SetData(Tag::REGULAR_TRACK_ID, trackId);
-    std::shared_ptr<FilterLinkCallback> filterLinkCallback
-        = std::make_shared<DemuxerFilterLinkCallback>(shared_from_this());
+    std::shared_ptr<FilterLinkCallback> filterLinkCallback =
+        std::make_shared<DemuxerFilterLinkCallback>(shared_from_this());
     return nextFilter->OnLinked(outType, meta, filterLinkCallback);
 }
 
@@ -564,7 +560,7 @@ Status DemuxerFilter::SelectBitRate(uint32_t bitRate)
     return demuxer_->SelectBitRate(bitRate);
 }
 
-bool DemuxerFilter::FindTrackId(StreamType outType, int32_t &trackId)
+bool DemuxerFilter::FindTrackId(StreamType outType, int32_t& trackId)
 {
     AutoLock lock(mapMutex_);
     auto it = track_id_map_.find(outType);
@@ -579,7 +575,7 @@ bool DemuxerFilter::FindTrackId(StreamType outType, int32_t &trackId)
     return false;
 }
 
-bool DemuxerFilter::FindStreamType(StreamType &streamType, MediaType mediaType, std::string mime, size_t index)
+bool DemuxerFilter::FindStreamType(StreamType& streamType, MediaType mediaType, std::string mime, size_t index)
 {
     MEDIA_LOG_I_SHORT("mediaType is %{public}d", static_cast<int32_t>(mediaType));
     if (mediaType == Plugins::MediaType::SUBTITLE) {
@@ -613,12 +609,12 @@ bool DemuxerFilter::ShouldTrackSkipped(Plugins::MediaType mediaType, std::string
     return false;
 }
 
-Status DemuxerFilter::UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status DemuxerFilter::UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     return Status::OK;
 }
 
-Status DemuxerFilter::UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status DemuxerFilter::UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     return Status::OK;
 }
@@ -628,15 +624,15 @@ FilterType DemuxerFilter::GetFilterType()
     return filterType_;
 }
 
-Status DemuxerFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status DemuxerFilter::OnLinked(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     onLinkedResultCallback_ = callback;
     return Status::OK;
 }
 
-Status DemuxerFilter::OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status DemuxerFilter::OnUpdated(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     return Status::OK;
 }
@@ -646,7 +642,7 @@ Status DemuxerFilter::OnUnLinked(StreamType inType, const std::shared_ptr<Filter
     return Status::OK;
 }
 
-void DemuxerFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue, std::shared_ptr<Meta> &meta)
+void DemuxerFilter::OnLinkedResult(const sptr<AVBufferQueueProducer>& outputBufferQueue, std::shared_ptr<Meta>& meta)
 {
     if (meta == nullptr) {
         MEDIA_LOG_E_SHORT("meta is invalid.");
@@ -672,13 +668,9 @@ void DemuxerFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBuff
     }
 }
 
-void DemuxerFilter::OnUpdatedResult(std::shared_ptr<Meta> &meta)
-{
-}
+void DemuxerFilter::OnUpdatedResult(std::shared_ptr<Meta>& meta) {}
 
-void DemuxerFilter::OnUnlinkedResult(std::shared_ptr<Meta> &meta)
-{
-}
+void DemuxerFilter::OnUnlinkedResult(std::shared_ptr<Meta>& meta) {}
 
 bool DemuxerFilter::IsDrmProtected()
 {
@@ -686,11 +678,11 @@ bool DemuxerFilter::IsDrmProtected()
     return demuxer_->IsLocalDrmInfosExisted();
 }
 
-void DemuxerFilter::OnDrmInfoUpdated(const std::multimap<std::string, std::vector<uint8_t>> &drmInfo)
+void DemuxerFilter::OnDrmInfoUpdated(const std::multimap<std::string, std::vector<uint8_t>>& drmInfo)
 {
     MEDIA_LOG_I_SHORT("OnDrmInfoUpdated");
     if (this->receiver_ != nullptr) {
-        this->receiver_->OnEvent({"demuxer_filter", EventType::EVENT_DRM_INFO_UPDATED, drmInfo});
+        this->receiver_->OnEvent({ "demuxer_filter", EventType::EVENT_DRM_INFO_UPDATED, drmInfo });
     } else {
         MEDIA_LOG_E_SHORT("OnDrmInfoUpdated failed receiver is nullptr");
     }

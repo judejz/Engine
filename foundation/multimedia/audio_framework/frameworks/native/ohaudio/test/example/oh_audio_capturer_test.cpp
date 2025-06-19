@@ -27,23 +27,20 @@
 extern "C" {
 #endif
 namespace AudioTestConstants {
-    constexpr int32_t FIRST_ARG_IDX = 1;
-    constexpr int32_t SECOND_ARG_IDX = 2;
-    constexpr int32_t THIRD_ARG_IDX = 3;
-    constexpr int32_t RECODER_TIME = 10000;
-    constexpr int32_t COUNTDOWN_INTERVAL = 1000;
-    constexpr int32_t CONVERT_RATE = 1000;
-}
+constexpr int32_t FIRST_ARG_IDX = 1;
+constexpr int32_t SECOND_ARG_IDX = 2;
+constexpr int32_t THIRD_ARG_IDX = 3;
+constexpr int32_t RECODER_TIME = 10000;
+constexpr int32_t COUNTDOWN_INTERVAL = 1000;
+constexpr int32_t CONVERT_RATE = 1000;
+} // namespace AudioTestConstants
 
 std::string g_filePath = "/data/data/oh_test_audio.pcm";
 FILE* g_file = nullptr;
 int32_t g_samplingRate = 48000;
 int32_t g_channelCount = 2;
 
-static int32_t AudioCapturerOnReadData(OH_AudioCapturer* capturer,
-    void* userData,
-    void* buffer,
-    int32_t bufferLen)
+static int32_t AudioCapturerOnReadData(OH_AudioCapturer* capturer, void* userData, void* buffer, int32_t bufferLen)
 {
     printf("Get callback buffer, bufferLen:%d  \n", bufferLen);
     size_t count = 1;
@@ -54,26 +51,20 @@ static int32_t AudioCapturerOnReadData(OH_AudioCapturer* capturer,
     return 0;
 }
 
-static int32_t AudioErrCallback(OH_AudioCapturer* renderer,
-    void* userData,
-    OH_AudioStream_Result error)
+static int32_t AudioErrCallback(OH_AudioCapturer* renderer, void* userData, OH_AudioStream_Result error)
 {
     printf("recv err : code %d \n", error);
     return 0;
 }
 
-static int32_t AudioInterruptCallback(OH_AudioCapturer* renderer,
-    void* userData,
-    OH_AudioInterrupt_ForceType type,
-    OH_AudioInterrupt_Hint hint)
+static int32_t AudioInterruptCallback(
+    OH_AudioCapturer* renderer, void* userData, OH_AudioInterrupt_ForceType type, OH_AudioInterrupt_Hint hint)
 {
     printf("recv interrupt event : type: %d hint: %d \n", type, hint);
     return 0;
 }
 
-static int32_t AudioEventCallback(OH_AudioCapturer* renderer,
-    void* userData,
-    OH_AudioStream_Event event)
+static int32_t AudioEventCallback(OH_AudioCapturer* renderer, void* userData, OH_AudioStream_Event event)
 {
     printf("recv event : event: %d \n", event);
     return 0;
@@ -85,7 +76,7 @@ void SleepWaitRecoder(bool* stop)
     *stop = true;
 }
 
-void RecorderTest(char *argv[])
+void RecorderTest(char* argv[])
 {
     OH_AudioStream_Result ret;
 
@@ -128,7 +119,7 @@ void RecorderTest(char *argv[])
         printf("Recording audio is in the countdown ... %d s (framePosition: %" PRId64 ")((timestamp: %" PRId64 "))\n",
             timeLeft / AudioTestConstants::CONVERT_RATE, framePosition, timestamp);
         std::this_thread::sleep_for(std::chrono::milliseconds(AudioTestConstants::COUNTDOWN_INTERVAL));
-        timeLeft  = timeLeft - AudioTestConstants::COUNTDOWN_INTERVAL;
+        timeLeft = timeLeft - AudioTestConstants::COUNTDOWN_INTERVAL;
     }
 
     // 5. stop and release client
@@ -142,8 +133,7 @@ void RecorderTest(char *argv[])
     printf("destroy builder ret: %d \n", ret);
 }
 
-
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     if ((argv == nullptr) || (argc <= AudioTestConstants::THIRD_ARG_IDX)) {
         printf("input parms wrong. input format: samplingRate channelCount \n");

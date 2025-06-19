@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2024 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #ifndef FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_PAGE_ROUTER_ABSTRACT_H
 #define FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_PAGE_ROUTER_ABSTRACT_H
@@ -26,7 +26,7 @@ class CJFrontendAbstract;
 extern "C" ACE_EXPORT void* OHOSAceFrameworkGetCJFrontendLoader();
 
 class CJPageRouterAbstract : public AceType {
-DECLARE_ACE_TYPE(CJPageRouterAbstract, AceType)
+    DECLARE_ACE_TYPE(CJPageRouterAbstract, AceType)
 public:
     enum class RouterMode {
         STANDARD = 0,
@@ -61,7 +61,10 @@ public:
     virtual std::string GetCurrentPageUrl() = 0;
     virtual void EnableAlertBeforeBackPage(const std::string& message, std::function<void(int32_t)> callback) = 0;
     virtual bool AllowPopLastPage() = 0;
-    virtual RefPtr<NG::FrameNode> GetCurrentPageNode() { return nullptr; }
+    virtual RefPtr<NG::FrameNode> GetCurrentPageNode()
+    {
+        return nullptr;
+    }
     virtual bool PopWithExitCheck();
     void RunPage(const std::string& url, const std::string& params);
     void Push(const RouterPageInfo& target, const std::string& params, RouterMode = RouterMode::STANDARD);
@@ -86,12 +89,12 @@ public:
     }
 
 protected:
-    explicit CJPageRouterAbstract(WeakPtr<CJFrontendAbstract> frontend): frontend_(std::move(frontend)) {}
-    virtual void StartPush(const RouterPageInfo& target, const std::string& params,
-        RouterMode mode = RouterMode::STANDARD) = 0;
+    explicit CJPageRouterAbstract(WeakPtr<CJFrontendAbstract> frontend) : frontend_(std::move(frontend)) {}
+    virtual void StartPush(
+        const RouterPageInfo& target, const std::string& params, RouterMode mode = RouterMode::STANDARD) = 0;
     virtual bool StartPop() = 0;
-    virtual void StartReplace(const RouterPageInfo& target, const std::string& params,
-        RouterMode mode = RouterMode::STANDARD) = 0;
+    virtual void StartReplace(
+        const RouterPageInfo& target, const std::string& params, RouterMode mode = RouterMode::STANDARD) = 0;
     virtual void BackCheckAlert(const RouterPageInfo& target, const std::string& params) = 0;
     virtual void StartClean() = 0;
 
@@ -133,6 +136,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(CJPageRouterAbstract);
 };
 
-}
+} // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_PAGE_ROUTER_ABSTRACT_H

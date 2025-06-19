@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef HISTREAMER_DASH_COMMON_H
 #define HISTREAMER_DASH_COMMON_H
 
@@ -23,7 +23,7 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
-constexpr const char *const DRM_URN_UUID_PREFIX = "urn:uuid:";
+constexpr const char* const DRM_URN_UUID_PREFIX = "urn:uuid:";
 
 using DashSegmentInitValue = enum DashSegmentInitValue {
     DASH_SEGMENT_INIT_FAILED = -1,
@@ -31,17 +31,9 @@ using DashSegmentInitValue = enum DashSegmentInitValue {
     DASH_SEGMENT_INIT_UNDO
 };
 
-using DashSegsState = enum DashSegsState {
-    DASH_SEGS_STATE_NONE,
-    DASH_SEGS_STATE_PARSING,
-    DASH_SEGS_STATE_FINISH
-};
+using DashSegsState = enum DashSegsState { DASH_SEGS_STATE_NONE, DASH_SEGS_STATE_PARSING, DASH_SEGS_STATE_FINISH };
 
-using DashVideoType = enum DashVideoType {
-    DASH_VIDEO_TYPE_SDR,
-    DASH_VIDEO_TYPE_HDR_VIVID,
-    DASH_VIDEO_TYPE_HDR_10
-};
+using DashVideoType = enum DashVideoType { DASH_VIDEO_TYPE_SDR, DASH_VIDEO_TYPE_HDR_VIVID, DASH_VIDEO_TYPE_HDR_10 };
 
 struct DashSegment {
     DashSegment()
@@ -141,9 +133,7 @@ struct DashInitSegment {
 };
 
 struct DashStreamDescription {
-    DashStreamDescription()
-    {
-    }
+    DashStreamDescription() {}
 
     DashStreamDescription(const DashStreamDescription& desc)
     {
@@ -211,8 +201,8 @@ struct DashDrmInfo {
     std::string uuid_;
     std::string pssh_;
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif

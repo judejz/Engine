@@ -26,9 +26,10 @@ public:
     AudioSpatializationStateChangeListenerStub();
     virtual ~AudioSpatializationStateChangeListenerStub();
 
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    void OnSpatializationStateChange(const AudioSpatializationState &spatializationState) override;
-    void SetCallback(const std::weak_ptr<AudioSpatializationStateChangeCallback> &callback);
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+    void OnSpatializationStateChange(const AudioSpatializationState& spatializationState) override;
+    void SetCallback(const std::weak_ptr<AudioSpatializationStateChangeCallback>& callback);
+
 private:
     std::weak_ptr<AudioSpatializationStateChangeCallback> callback_;
 };

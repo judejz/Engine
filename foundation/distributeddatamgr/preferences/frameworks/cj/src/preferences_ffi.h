@@ -24,36 +24,36 @@
 
 namespace OHOS {
 namespace Preferences {
-    
+
 extern "C" {
-    FFI_EXPORT int64_t FfiOHOSPreferencesGetPreferences(OHOS::AbilityRuntime::Context* context, const char* name,
-        const char* dataGroupId, int32_t* errCode);
+FFI_EXPORT int64_t FfiOHOSPreferencesGetPreferences(
+    OHOS::AbilityRuntime::Context* context, const char* name, const char* dataGroupId, int32_t* errCode);
 
-    FFI_EXPORT int32_t FfiOHOSPreferencesDeletePreferences(OHOS::AbilityRuntime::Context* context, const char* name,
-        const char* dataGroupId);
+FFI_EXPORT int32_t FfiOHOSPreferencesDeletePreferences(
+    OHOS::AbilityRuntime::Context* context, const char* name, const char* dataGroupId);
 
-    FFI_EXPORT int32_t FfiOHOSPreferencesRemovePreferencesFromCache(OHOS::AbilityRuntime::Context* context,
-        const char* name, const char* dataGroupId);
+FFI_EXPORT int32_t FfiOHOSPreferencesRemovePreferencesFromCache(
+    OHOS::AbilityRuntime::Context* context, const char* name, const char* dataGroupId);
 
-    FFI_EXPORT int32_t FfiOHOSPreferencesDelete(int64_t id, const char* key);
+FFI_EXPORT int32_t FfiOHOSPreferencesDelete(int64_t id, const char* key);
 
-    FFI_EXPORT bool FfiOHOSPreferencesHas(int64_t id, const char* key);
+FFI_EXPORT bool FfiOHOSPreferencesHas(int64_t id, const char* key);
 
-    FFI_EXPORT int32_t FfiOHOSPreferencesOn(int64_t id, const char* mode, void (*callbackRef)(const char* valueRef));
+FFI_EXPORT int32_t FfiOHOSPreferencesOn(int64_t id, const char* mode, void (*callbackRef)(const char* valueRef));
 
-    FFI_EXPORT int32_t FfiOHOSPreferencesOff(int64_t id, const char* mode, void (*callbackRef)(const char* valueRef));
+FFI_EXPORT int32_t FfiOHOSPreferencesOff(int64_t id, const char* mode, void (*callbackRef)(const char* valueRef));
 
-    FFI_EXPORT int32_t FfiOHOSPreferencesOffAll(int64_t id, const char* mode);
+FFI_EXPORT int32_t FfiOHOSPreferencesOffAll(int64_t id, const char* mode);
 
-    FFI_EXPORT ValueType FfiOHOSPreferencesGet(int64_t id, const char* key, ValueType defValue);
+FFI_EXPORT ValueType FfiOHOSPreferencesGet(int64_t id, const char* key, ValueType defValue);
 
-    FFI_EXPORT int32_t FfiOHOSPreferencesPut(int64_t id, const char* key, ValueType value);
+FFI_EXPORT int32_t FfiOHOSPreferencesPut(int64_t id, const char* key, ValueType value);
 
-    FFI_EXPORT ValueTypes FfiOHOSPreferencesGetAll(int64_t id);
+FFI_EXPORT ValueTypes FfiOHOSPreferencesGetAll(int64_t id);
 
-    FFI_EXPORT void FfiOHOSPreferencesFlush(int64_t id);
+FFI_EXPORT void FfiOHOSPreferencesFlush(int64_t id);
 
-    FFI_EXPORT void FfiOHOSPreferencesClear(int64_t id);
+FFI_EXPORT void FfiOHOSPreferencesClear(int64_t id);
 }
 
 } // namespace Preferences

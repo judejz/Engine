@@ -42,14 +42,15 @@ public:
     int32_t SensorUnsubscribe();
     HeadPostureData GetHeadPostureData();
     void SetHeadPostureData(HeadPostureData headPostureData);
+
 private:
-    static void HeadPostureDataProcCb(SensorEvent *event);
+    static void HeadPostureDataProcCb(SensorEvent* event);
     static HeadPostureData headPostureData_;
     SensorUser sensorUser_ = {};
     int64_t sensorSamplingInterval_ = 30000000; // 30000000 ns = 30 ms
     static std::mutex headTrackerMutex_;
 };
 #endif
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // AUDIO_HEAD_TRACKER_H

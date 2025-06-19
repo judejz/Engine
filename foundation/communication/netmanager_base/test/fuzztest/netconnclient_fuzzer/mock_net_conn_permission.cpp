@@ -18,13 +18,13 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-bool NetManagerPermission::CheckPermissionWithCache(const std::string &permissionName)
+bool NetManagerPermission::CheckPermissionWithCache(const std::string& permissionName)
 {
     NETMGR_LOG_D("Net conn client fuzzer permissionName: %{public}s", permissionName.c_str());
     return true;
 }
 
-bool NetManagerPermission::CheckPermission(const std::string &permissionName)
+bool NetManagerPermission::CheckPermission(const std::string& permissionName)
 {
     NETMGR_LOG_D("Net conn client fuzzer permissionName: %{public}s", permissionName.c_str());
     return true;

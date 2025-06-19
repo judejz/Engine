@@ -19,4 +19,3 @@
 #define FUZZ_PROJECT_NAME "singlekvstore_fuzzer"
 
 #endif // SINGLEKVSTORE_FUZZER_H
-

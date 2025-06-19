@@ -66,8 +66,8 @@ private:
     {
         return "PHYSICAL";
     };
-    int32_t AddInterface(std::string &interfaceName) override;
-    int32_t RemoveInterface(std::string &interfaceName) override;
+    int32_t AddInterface(std::string& interfaceName) override;
+    int32_t RemoveInterface(std::string& interfaceName) override;
     bool isDefault_ = false;
     NetworkPermission permission_;
     std::mutex physicalNetMutex_;

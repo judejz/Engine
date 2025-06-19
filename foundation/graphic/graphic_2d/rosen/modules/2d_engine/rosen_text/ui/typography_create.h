@@ -29,8 +29,7 @@ namespace rosen {
 class DRAWING_API TypographyCreate {
 public:
     static std::unique_ptr<TypographyCreate> CreateRosenBuilder(
-        const TypographyStyle& style,
-        std::shared_ptr<FontCollection> font_collection);
+        const TypographyStyle& style, std::shared_ptr<FontCollection> font_collection);
     TypographyCreate(const TypographyStyle& style, std::shared_ptr<FontCollection> font_collection);
     virtual ~TypographyCreate() = default;
     void PushStyle(const TextStyle& style);
@@ -38,6 +37,7 @@ public:
     void AddText(const std::u16string& text);
     void AddPlaceholder(PlaceholderRun& span);
     std::unique_ptr<Typography> Build();
+
 private:
     TypographyCreate& operator=(const TypographyCreate&) = delete;
     std::shared_ptr<TypographyCreateBase> TypographyCreateBase_;

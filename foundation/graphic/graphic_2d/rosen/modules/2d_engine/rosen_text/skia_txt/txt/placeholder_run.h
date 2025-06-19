@@ -34,8 +34,8 @@ class PlaceholderRun {
 public:
     PlaceholderRun();
 
-    PlaceholderRun(double width, double height, PlaceholderAlignment alignment, TextBaseline baseline,
-        double baselineOffset);
+    PlaceholderRun(
+        double width, double height, PlaceholderAlignment alignment, TextBaseline baseline, double baselineOffset);
 
     double width = 0;
     double height = 0;

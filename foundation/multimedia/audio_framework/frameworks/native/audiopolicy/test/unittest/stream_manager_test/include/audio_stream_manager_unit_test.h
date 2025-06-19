@@ -25,22 +25,24 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioRendererStateChangeCallbackTest : public AudioRendererStateChangeCallback {
 public:
-    explicit AudioRendererStateChangeCallbackTest(const std::string &testCaseName);
+    explicit AudioRendererStateChangeCallbackTest(const std::string& testCaseName);
     ~AudioRendererStateChangeCallbackTest() = default;
 
     void OnRendererStateChange(
-        const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos) override;
+        const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos) override;
+
 private:
     std::string testCaseName_;
 };
 
 class AudioCapturerStateChangeCallbackTest : public AudioCapturerStateChangeCallback {
 public:
-    explicit AudioCapturerStateChangeCallbackTest(const std::string &testCaseName);
+    explicit AudioCapturerStateChangeCallbackTest(const std::string& testCaseName);
     ~AudioCapturerStateChangeCallbackTest() = default;
 
     void OnCapturerStateChange(
-        const std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos) override;
+        const std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos) override;
+
 private:
     std::string testCaseName_;
 };
@@ -56,9 +58,9 @@ public:
     // TearDown: Called after each test cases
     void TearDown(void);
     // Init Renderer Options
-    static void InitializeRendererOptions(AudioRendererOptions &rendererOptions);
+    static void InitializeRendererOptions(AudioRendererOptions& rendererOptions);
     // Init Capturer Options
-    static void InitializeCapturerOptions(AudioCapturerOptions &capturerOptions);
+    static void InitializeCapturerOptions(AudioCapturerOptions& capturerOptions);
     // Wait for Callback invoke
     static void WaitForCallback();
 };

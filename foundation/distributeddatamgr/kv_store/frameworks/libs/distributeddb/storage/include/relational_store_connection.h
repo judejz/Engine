@@ -28,20 +28,20 @@
 namespace DistributedDB {
 class IRelationalStore;
 using RelationalObserverAction =
-    std::function<void(const std::string &device, ChangedData &&changedData, bool isChangedData)>;
+    std::function<void(const std::string& device, ChangedData&& changedData, bool isChangedData)>;
 class RelationalStoreConnection : public IConnection, public virtual RefObject {
 public:
     struct SyncInfo {
-        const std::vector<std::string> &devices;
+        const std::vector<std::string>& devices;
         SyncMode mode = SYNC_MODE_PUSH_PULL;
         const SyncStatusCallback onComplete = nullptr;
-        const Query &query;
+        const Query& query;
         bool wait = true;
     };
 
     RelationalStoreConnection();
 
-    explicit RelationalStoreConnection(IRelationalStore *store);
+    explicit RelationalStoreConnection(IRelationalStore* store);
 
     virtual ~RelationalStoreConnection() = default;
 
@@ -49,51 +49,52 @@ public:
 
     // Close and release the connection.
     virtual int Close() = 0;
-    virtual int SyncToDevice(SyncInfo &info) = 0;
+    virtual int SyncToDevice(SyncInfo& info) = 0;
     virtual int32_t GetCloudSyncTaskCount() = 0;
     virtual std::string GetIdentifier() = 0;
-    virtual int CreateDistributedTable(const std::string &tableName, TableSyncType syncType) = 0;
-    virtual int RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier &notifier) = 0;
+    virtual int CreateDistributedTable(const std::string& tableName, TableSyncType syncType) = 0;
+    virtual int RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier& notifier) = 0;
 
     virtual int RemoveDeviceData() = 0;
-    virtual int RemoveDeviceData(const std::string &device) = 0;
-    virtual int RemoveDeviceData(const std::string &device, const std::string &tableName) = 0;
+    virtual int RemoveDeviceData(const std::string& device) = 0;
+    virtual int RemoveDeviceData(const std::string& device, const std::string& tableName) = 0;
     virtual int DoClean(ClearMode mode) = 0;
-    virtual int RegisterObserverAction(const StoreObserver *observer, const RelationalObserverAction &action) = 0;
-    virtual int UnRegisterObserverAction(const StoreObserver *observer) = 0;
-    virtual int RemoteQuery(const std::string &device, const RemoteCondition &condition, uint64_t timeout,
-        std::shared_ptr<ResultSet> &result) = 0;
-    virtual int SetCloudDB(const std::shared_ptr<ICloudDb> &cloudDb) = 0;
-    virtual int PrepareAndSetCloudDbSchema(const DataBaseSchema &schema) = 0;
-    virtual int SetIAssetLoader(const std::shared_ptr<IAssetLoader> &loader) = 0;
+    virtual int RegisterObserverAction(const StoreObserver* observer, const RelationalObserverAction& action) = 0;
+    virtual int UnRegisterObserverAction(const StoreObserver* observer) = 0;
+    virtual int RemoteQuery(const std::string& device, const RemoteCondition& condition, uint64_t timeout,
+        std::shared_ptr<ResultSet>& result) = 0;
+    virtual int SetCloudDB(const std::shared_ptr<ICloudDb>& cloudDb) = 0;
+    virtual int PrepareAndSetCloudDbSchema(const DataBaseSchema& schema) = 0;
+    virtual int SetIAssetLoader(const std::shared_ptr<IAssetLoader>& loader) = 0;
 
-    virtual int GetStoreInfo(std::string &userId, std::string &appId, std::string &storeId) = 0;
+    virtual int GetStoreInfo(std::string& userId, std::string& appId, std::string& storeId) = 0;
 
-    virtual int SetTrackerTable(const TrackerSchema &schema) = 0;
-    virtual int ExecuteSql(const SqlCondition &condition, std::vector<VBucket> &records) = 0;
-    virtual int CleanTrackerData(const std::string &tableName, int64_t cursor) = 0;
+    virtual int SetTrackerTable(const TrackerSchema& schema) = 0;
+    virtual int ExecuteSql(const SqlCondition& condition, std::vector<VBucket>& records) = 0;
+    virtual int CleanTrackerData(const std::string& tableName, int64_t cursor) = 0;
 
-    virtual int SetReference(const std::vector<TableReferenceProperty> &tableReferenceProperty) = 0;
+    virtual int SetReference(const std::vector<TableReferenceProperty>& tableReferenceProperty) = 0;
 
-    virtual int Pragma(PragmaCmd cmd, PragmaData &pragmaData) = 0;
+    virtual int Pragma(PragmaCmd cmd, PragmaData& pragmaData) = 0;
 
-    virtual int UpsertData(RecordStatus status, const std::string &tableName, const std::vector<VBucket> &records) = 0;
+    virtual int UpsertData(RecordStatus status, const std::string& tableName, const std::vector<VBucket>& records) = 0;
 
-    virtual int SetCloudSyncConfig(const CloudSyncConfig &config) = 0;
+    virtual int SetCloudSyncConfig(const CloudSyncConfig& config) = 0;
 
-    virtual int Sync(const CloudSyncOption &option, const SyncProcessCallback &onProcess, uint64_t taskId) = 0;
+    virtual int Sync(const CloudSyncOption& option, const SyncProcessCallback& onProcess, uint64_t taskId) = 0;
 
     virtual SyncProcess GetCloudTaskStatus(uint64_t taskId) = 0;
+
 protected:
     // Get the stashed 'RelationalDB_ pointer' without ref.
     template<typename DerivedDBType>
-    DerivedDBType *GetDB() const
+    DerivedDBType* GetDB() const
     {
-        return static_cast<DerivedDBType *>(store_);
+        return static_cast<DerivedDBType*>(store_);
     }
 
-    virtual int Pragma(int cmd, void *parameter);
-    IRelationalStore *store_ = nullptr;
+    virtual int Pragma(int cmd, void* parameter);
+    IRelationalStore* store_ = nullptr;
     std::atomic<bool> isExclusive_;
 };
 } // namespace DistributedDB

@@ -27,19 +27,19 @@
 namespace DistributedDB {
 class DBCommon final {
 public:
-    static int CreateDirectory(const std::string &directory);
+    static int CreateDirectory(const std::string& directory);
 
-    static void StringToVector(const std::string &src, std::vector<uint8_t> &dst);
-    static void VectorToString(const std::vector<uint8_t> &src, std::string &dst);
+    static void StringToVector(const std::string& src, std::vector<uint8_t>& dst);
+    static void VectorToString(const std::vector<uint8_t>& src, std::string& dst);
 
-    static inline std::string GetLogTableName(const std::string &tableName)
+    static inline std::string GetLogTableName(const std::string& tableName)
     {
         return DBConstant::RELATIONAL_PREFIX + tableName + DBConstant::LOG_POSTFIX;
     }
 
     static inline const std::vector<CloudWaterType> GetWaterTypeVec()
     {
-        return {CloudWaterType::DELETE, CloudWaterType::UPDATE, CloudWaterType::INSERT};
+        return { CloudWaterType::DELETE, CloudWaterType::UPDATE, CloudWaterType::INSERT };
     }
 
     static inline std::string GetMetaTableName()
@@ -47,107 +47,107 @@ public:
         return DBConstant::RELATIONAL_PREFIX + DBConstant::META_TABLE_POSTFIX;
     }
 
-    static std::string VectorToHexString(const std::vector<uint8_t> &inVec, const std::string &separator = "");
+    static std::string VectorToHexString(const std::vector<uint8_t>& inVec, const std::string& separator = "");
 
-    static void PrintHexVector(const std::vector<uint8_t> &data, int line = 0, const std::string &tag = "");
+    static void PrintHexVector(const std::vector<uint8_t>& data, int line = 0, const std::string& tag = "");
 
-    static std::string TransferStringToHex(const std::string &origStr);
+    static std::string TransferStringToHex(const std::string& origStr);
 
-    static std::string TransferHashString(const std::string &devName);
+    static std::string TransferHashString(const std::string& devName);
 
-    static int CalcValueHash(const std::vector<uint8_t> &Value, std::vector<uint8_t> &hashValue);
+    static int CalcValueHash(const std::vector<uint8_t>& Value, std::vector<uint8_t>& hashValue);
 
-    static int CreateStoreDirectory(const std::string &directory, const std::string &identifierName,
-        const std::string &subDir, bool isCreate);
+    static int CreateStoreDirectory(
+        const std::string& directory, const std::string& identifierName, const std::string& subDir, bool isCreate);
 
-    static int CopyFile(const std::string &srcFile, const std::string &dstFile);
+    static int CopyFile(const std::string& srcFile, const std::string& dstFile);
 
-    static int RemoveAllFilesOfDirectory(const std::string &dir, bool isNeedRemoveDir = true);
+    static int RemoveAllFilesOfDirectory(const std::string& dir, bool isNeedRemoveDir = true);
 
-    static std::string GenerateIdentifierId(const std::string &storeId,
-        const std::string &appId, const std::string &userId, const std::string &subUser = "", int32_t instanceId = 0);
+    static std::string GenerateIdentifierId(const std::string& storeId, const std::string& appId,
+        const std::string& userId, const std::string& subUser = "", int32_t instanceId = 0);
 
-    static std::string GenerateDualTupleIdentifierId(const std::string &storeId, const std::string &appId);
+    static std::string GenerateDualTupleIdentifierId(const std::string& storeId, const std::string& appId);
 
-    static void SetDatabaseIds(KvDBProperties &properties, const DbIdParam &dbIdParam);
+    static void SetDatabaseIds(KvDBProperties& properties, const DbIdParam& dbIdParam);
 
-    static std::string StringMasking(const std::string &oriStr, size_t remain = 3); // remain 3 unmask
+    static std::string StringMasking(const std::string& oriStr, size_t remain = 3); // remain 3 unmask
 
-    static std::string StringMiddleMasking(const std::string &name);
+    static std::string StringMiddleMasking(const std::string& name);
 
-    static std::string GetDistributedTableName(const std::string &device, const std::string &tableName);
+    static std::string GetDistributedTableName(const std::string& device, const std::string& tableName);
 
-    static std::string GetDistributedTableName(const std::string &device, const std::string &tableName,
-        const StoreInfo &info);
+    static std::string GetDistributedTableName(
+        const std::string& device, const std::string& tableName, const StoreInfo& info);
 
-    static std::string GetDistributedTableNameWithHash(const std::string &device, const std::string &tableName);
+    static std::string GetDistributedTableNameWithHash(const std::string& device, const std::string& tableName);
 
-    static std::string CalDistributedTableName(const std::string &device, const std::string &tableName);
+    static std::string CalDistributedTableName(const std::string& device, const std::string& tableName);
 
-    static void GetDeviceFromName(const std::string &deviceTableName, std::string &deviceHash, std::string &tableName);
+    static void GetDeviceFromName(const std::string& deviceTableName, std::string& deviceHash, std::string& tableName);
 
-    static std::string TrimSpace(const std::string &input);
+    static std::string TrimSpace(const std::string& input);
 
-    static void RTrim(std::string &oriString);
+    static void RTrim(std::string& oriString);
 
-    static bool HasConstraint(const std::string &sql, const std::string &keyWord, const std::string &prePattern,
-        const std::string &nextPattern);
+    static bool HasConstraint(const std::string& sql, const std::string& keyWord, const std::string& prePattern,
+        const std::string& nextPattern);
 
     static bool IsSameCipher(CipherType srcType, CipherType inputType);
 
-    static std::string ToLowerCase(const std::string &str);
+    static std::string ToLowerCase(const std::string& str);
 
-    static std::string ToUpperCase(const std::string &str);
+    static std::string ToUpperCase(const std::string& str);
 
-    static bool CaseInsensitiveCompare(const std::string &first, const std::string &second);
+    static bool CaseInsensitiveCompare(const std::string& first, const std::string& second);
 
-    static bool CheckIsAlnumOrUnderscore(const std::string &text);
+    static bool CheckIsAlnumOrUnderscore(const std::string& text);
 
-    static bool CheckQueryWithoutMultiTable(const Query &query);
+    static bool CheckQueryWithoutMultiTable(const Query& query);
 
-    static bool IsCircularDependency(int size, const std::vector<std::vector<int>> &dependency);
+    static bool IsCircularDependency(int size, const std::vector<std::vector<int>>& dependency);
 
-    static int SerializeWaterMark(Timestamp localMark, const std::string &cloudMark, Value &blobMeta);
+    static int SerializeWaterMark(Timestamp localMark, const std::string& cloudMark, Value& blobMeta);
 
-    static Key GetPrefixTableName(const TableName &tableName);
+    static Key GetPrefixTableName(const TableName& tableName);
 
-    static std::list<std::string> GenerateNodesByNodeWeight(const std::vector<std::string> &nodes,
-        const std::map<std::string, std::map<std::string, bool>> &graph,
-        const std::map<std::string, int> &nodeWeight);
+    static std::list<std::string> GenerateNodesByNodeWeight(const std::vector<std::string>& nodes,
+        const std::map<std::string, std::map<std::string, bool>>& graph, const std::map<std::string, int>& nodeWeight);
 
-    static bool HasPrimaryKey(const std::vector<Field> &fields);
+    static bool HasPrimaryKey(const std::vector<Field>& fields);
 
-    static bool IsRecordError(const VBucket &record);
+    static bool IsRecordError(const VBucket& record);
 
-    static bool IsIntTypeRecordError(const VBucket &record);
+    static bool IsIntTypeRecordError(const VBucket& record);
 
-    static bool IsRecordIgnored(const VBucket &record);
+    static bool IsRecordIgnored(const VBucket& record);
 
-    static bool IsRecordVersionConflict(const VBucket &record);
+    static bool IsRecordVersionConflict(const VBucket& record);
 
-    static bool IsRecordAssetsMissing(const VBucket &record);
+    static bool IsRecordAssetsMissing(const VBucket& record);
 
-    static bool IsRecordDelete(const VBucket &record);
+    static bool IsRecordDelete(const VBucket& record);
 
-    static bool IsCloudRecordNotFound(const VBucket &record);
+    static bool IsCloudRecordNotFound(const VBucket& record);
 
-    static bool IsCloudRecordAlreadyExisted(const VBucket &record);
+    static bool IsCloudRecordAlreadyExisted(const VBucket& record);
 
-    static bool IsNeedCompensatedForUpload(const VBucket &uploadExtend, const CloudWaterType &type);
+    static bool IsNeedCompensatedForUpload(const VBucket& uploadExtend, const CloudWaterType& type);
 
-    static bool IsRecordSuccess(const VBucket &record);
+    static bool IsRecordSuccess(const VBucket& record);
 
-    static std::string GenerateHashLabel(const DBInfo &dbInfo);
+    static std::string GenerateHashLabel(const DBInfo& dbInfo);
 
     static uint64_t EraseBit(uint64_t origin, uint64_t eraseBit);
 
-    static bool CheckCloudSyncConfigValid(const CloudSyncConfig &config);
+    static bool CheckCloudSyncConfigValid(const CloudSyncConfig& config);
 
-    static std::string GetCursorKey(const std::string &tableName);
+    static std::string GetCursorKey(const std::string& tableName);
+
 private:
-    static void InsertNodesByScore(const std::map<std::string, std::map<std::string, bool>> &graph,
-        const std::vector<std::string> &generateNodes, const std::map<std::string, int> &scoreGraph,
-        std::list<std::string> &insertTarget);
+    static void InsertNodesByScore(const std::map<std::string, std::map<std::string, bool>>& graph,
+        const std::vector<std::string>& generateNodes, const std::map<std::string, int>& scoreGraph,
+        std::list<std::string>& insertTarget);
 };
 
 // Define short macro substitute for original long expression for convenience of using

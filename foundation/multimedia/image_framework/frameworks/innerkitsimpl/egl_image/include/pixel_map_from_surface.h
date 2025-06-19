@@ -32,29 +32,29 @@ public:
     PixelMapFromSurface();
     ~PixelMapFromSurface() noexcept;
 
-    std::unique_ptr<PixelMap> Create(uint64_t surfaceId, const Rect &srcRect);
+    std::unique_ptr<PixelMap> Create(uint64_t surfaceId, const Rect& srcRect);
 
     // disallow copy and move
-    PixelMapFromSurface(const PixelMapFromSurface &) = delete;
-    void operator=(const PixelMapFromSurface &) = delete;
-    PixelMapFromSurface(const PixelMapFromSurface &&) = delete;
-    void operator=(const PixelMapFromSurface &&) = delete;
+    PixelMapFromSurface(const PixelMapFromSurface&) = delete;
+    void operator=(const PixelMapFromSurface&) = delete;
+    PixelMapFromSurface(const PixelMapFromSurface&&) = delete;
+    void operator=(const PixelMapFromSurface&&) = delete;
 
 private:
-    bool GetNativeWindowBufferFromSurface(const sptr<Surface> &surface, const Rect &srcRect);
+    bool GetNativeWindowBufferFromSurface(const sptr<Surface>& surface, const Rect& srcRect);
     bool CreateEGLImage();
-    bool DrawImage(const Rect &srcRect);
+    bool DrawImage(const Rect& srcRect);
     void Clear() noexcept;
 
     sptr<SurfaceBuffer> surfaceBuffer_;
-    OHNativeWindowBuffer *nativeWindowBuffer_ = nullptr;
+    OHNativeWindowBuffer* nativeWindowBuffer_ = nullptr;
     std::unique_ptr<RenderContext> renderContext_;
     GLuint texId_ = 0U;
     EGLImageKHR eglImage_ = EGL_NO_IMAGE_KHR;
     sk_sp<SkSurface> targetSurface_; // a tmp surface(renderTarget) to draw surfacebuffer and get the result.
 };
 
-std::unique_ptr<PixelMap> CreatePixelMapFromSurfaceId(uint64_t surfaceId, const Rect &srcRect);
+std::unique_ptr<PixelMap> CreatePixelMapFromSurfaceId(uint64_t surfaceId, const Rect& srcRect);
 } // namespace Media
 } // namespace OHOS
 

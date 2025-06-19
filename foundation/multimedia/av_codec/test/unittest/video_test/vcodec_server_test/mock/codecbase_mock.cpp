@@ -21,14 +21,14 @@
 #define PRINT_HILOG
 #include "unittest_log.h"
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "CodecBaseMock"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "CodecBaseMock" };
 std::mutex g_mutex;
 std::weak_ptr<OHOS::MediaAVCodec::CodecBaseMock> g_mockObject;
 } // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
-std::shared_ptr<CodecBase> HCodecLoader::CreateByName(const std::string &name)
+std::shared_ptr<CodecBase> HCodecLoader::CreateByName(const std::string& name)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("name: %s", name.c_str());
@@ -37,7 +37,7 @@ std::shared_ptr<CodecBase> HCodecLoader::CreateByName(const std::string &name)
     return mock->CreateHCodecByName(name);
 }
 
-std::shared_ptr<CodecBase> FCodecLoader::CreateByName(const std::string &name)
+std::shared_ptr<CodecBase> FCodecLoader::CreateByName(const std::string& name)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("name: %s", name.c_str());
@@ -46,7 +46,7 @@ std::shared_ptr<CodecBase> FCodecLoader::CreateByName(const std::string &name)
     return mock->CreateFCodecByName(name);
 }
 
-std::shared_ptr<CodecBase> HevcDecoderLoader::CreateByName(const std::string &name)
+std::shared_ptr<CodecBase> HevcDecoderLoader::CreateByName(const std::string& name)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("name: %s", name.c_str());
@@ -55,7 +55,7 @@ std::shared_ptr<CodecBase> HevcDecoderLoader::CreateByName(const std::string &na
     return mock->CreateHevcDecoderByName(name);
 }
 
-int32_t HCodecLoader::GetCapabilityList(std::vector<CapabilityData> &caps)
+int32_t HCodecLoader::GetCapabilityList(std::vector<CapabilityData>& caps)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("HCodec");
@@ -66,7 +66,7 @@ int32_t HCodecLoader::GetCapabilityList(std::vector<CapabilityData> &caps)
     return item.first;
 }
 
-int32_t FCodecLoader::GetCapabilityList(std::vector<CapabilityData> &caps)
+int32_t FCodecLoader::GetCapabilityList(std::vector<CapabilityData>& caps)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("FCodec");
@@ -77,7 +77,7 @@ int32_t FCodecLoader::GetCapabilityList(std::vector<CapabilityData> &caps)
     return item.first;
 }
 
-int32_t HevcDecoderLoader::GetCapabilityList(std::vector<CapabilityData> &caps)
+int32_t HevcDecoderLoader::GetCapabilityList(std::vector<CapabilityData>& caps)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("HevcDecoder");
@@ -88,7 +88,7 @@ int32_t HevcDecoderLoader::GetCapabilityList(std::vector<CapabilityData> &caps)
     return item.first;
 }
 
-void CodecBase::RegisterMock(std::shared_ptr<CodecBaseMock> &mock)
+void CodecBase::RegisterMock(std::shared_ptr<CodecBaseMock>& mock)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("CodecBase:0x%" PRIXPTR, FAKE_POINTER(mock.get()));
@@ -109,7 +109,7 @@ CodecBase::~CodecBase()
     UNITTEST_INFO_LOG("");
 }
 
-int32_t CodecBase::SetCallback(const std::shared_ptr<AVCodecCallback> &callback)
+int32_t CodecBase::SetCallback(const std::shared_ptr<AVCodecCallback>& callback)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("callback:0x%" PRIXPTR, FAKE_POINTER(callback.get()));
@@ -119,7 +119,7 @@ int32_t CodecBase::SetCallback(const std::shared_ptr<AVCodecCallback> &callback)
     return mock->SetCallback(std::shared_ptr<AVCodecCallback>(nullptr));
 }
 
-int32_t CodecBase::SetCallback(const std::shared_ptr<MediaCodecCallback> &callback)
+int32_t CodecBase::SetCallback(const std::shared_ptr<MediaCodecCallback>& callback)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("callback:0x%" PRIXPTR, FAKE_POINTER(callback.get()));
@@ -129,7 +129,7 @@ int32_t CodecBase::SetCallback(const std::shared_ptr<MediaCodecCallback> &callba
     return mock->SetCallback(std::shared_ptr<MediaCodecCallback>(nullptr));
 }
 
-int32_t CodecBase::Configure(const Format &format)
+int32_t CodecBase::Configure(const Format& format)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("format:%s", format.Stringify().c_str());
@@ -192,7 +192,7 @@ int32_t CodecBase::Release()
     return mock->Release();
 }
 
-int32_t CodecBase::SetParameter(const Format &format)
+int32_t CodecBase::SetParameter(const Format& format)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("format:%s", format.Stringify().c_str());
@@ -201,7 +201,7 @@ int32_t CodecBase::SetParameter(const Format &format)
     return mock->SetParameter();
 }
 
-int32_t CodecBase::GetOutputFormat(Format &format)
+int32_t CodecBase::GetOutputFormat(Format& format)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("format:%s", format.Stringify().c_str());
@@ -210,7 +210,7 @@ int32_t CodecBase::GetOutputFormat(Format &format)
     return mock->GetOutputFormat();
 }
 
-int32_t CodecBase::QueueInputBuffer(uint32_t index, const AVCodecBufferInfo &info, AVCodecBufferFlag flag)
+int32_t CodecBase::QueueInputBuffer(uint32_t index, const AVCodecBufferInfo& info, AVCodecBufferFlag flag)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("index:%u, size:%d, flag:%d", index, info.size, static_cast<int32_t>(flag));
@@ -300,7 +300,7 @@ int32_t CodecBase::SignalRequestIDRFrame()
     return mock->SignalRequestIDRFrame();
 }
 
-int32_t CodecBase::GetInputFormat(Format &format)
+int32_t CodecBase::GetInputFormat(Format& format)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("format:%s", format.Stringify().c_str());
@@ -318,9 +318,9 @@ std::string CodecBase::GetHidumperInfo()
     return mock->GetHidumperInfo();
 }
 
-int32_t CodecBase::Init(Media::Meta &callerInfo)
+int32_t CodecBase::Init(Media::Meta& callerInfo)
 {
-    (void) callerInfo;
+    (void)callerInfo;
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("Init");
     auto mock = g_mockObject.lock();
@@ -328,7 +328,7 @@ int32_t CodecBase::Init(Media::Meta &callerInfo)
     return mock->Init();
 }
 
-int32_t CodecBase::CreateCodecByName(const std::string &name)
+int32_t CodecBase::CreateCodecByName(const std::string& name)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("name: %s", name.c_str());
@@ -337,7 +337,7 @@ int32_t CodecBase::CreateCodecByName(const std::string &name)
     return mock->CreateCodecByName(name);
 }
 
-int32_t CodecBase::Configure(const std::shared_ptr<Media::Meta> &meta)
+int32_t CodecBase::Configure(const std::shared_ptr<Media::Meta>& meta)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("meta:0x%" PRIXPTR, FAKE_POINTER(meta.get()));
@@ -346,7 +346,7 @@ int32_t CodecBase::Configure(const std::shared_ptr<Media::Meta> &meta)
     return mock->Configure(meta);
 }
 
-int32_t CodecBase::SetParameter(const std::shared_ptr<Media::Meta> &parameter)
+int32_t CodecBase::SetParameter(const std::shared_ptr<Media::Meta>& parameter)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("parameter:0x%" PRIXPTR, FAKE_POINTER(parameter.get()));
@@ -355,7 +355,7 @@ int32_t CodecBase::SetParameter(const std::shared_ptr<Media::Meta> &parameter)
     return mock->SetParameter(parameter);
 }
 
-int32_t CodecBase::GetOutputFormat(std::shared_ptr<Media::Meta> &parameter)
+int32_t CodecBase::GetOutputFormat(std::shared_ptr<Media::Meta>& parameter)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("parameter:0x%" PRIXPTR, FAKE_POINTER(parameter.get()));
@@ -364,7 +364,7 @@ int32_t CodecBase::GetOutputFormat(std::shared_ptr<Media::Meta> &parameter)
     return mock->GetOutputFormat(parameter);
 }
 
-int32_t CodecBase::SetOutputBufferQueue(const sptr<Media::AVBufferQueueProducer> &bufferQueueProducer)
+int32_t CodecBase::SetOutputBufferQueue(const sptr<Media::AVBufferQueueProducer>& bufferQueueProducer)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("bufferQueueProducer:0x%" PRIXPTR, FAKE_POINTER(bufferQueueProducer.GetRefPtr()));
@@ -400,8 +400,8 @@ void CodecBase::ProcessInputBuffer()
     mock->ProcessInputBuffer();
 }
 
-int32_t CodecBase::SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-                                            const bool svpFlag)
+int32_t CodecBase::SetAudioDecryptionConfig(
+    const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("");

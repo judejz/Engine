@@ -24,14 +24,14 @@ public:
     using ResultSet = OHOS::NativeRdb::ResultSet;
     using ModifyTime = OHOS::NativeRdb::RdbStore::ModifyTime;
     using PRIKey = OHOS::NativeRdb::RdbStore::PRIKey;
-    explicit ModifyTimeCursor(ModifyTime &&modifyTime);
+    explicit ModifyTimeCursor(ModifyTime&& modifyTime);
     ~ModifyTimeCursor() override = default;
 
 protected:
-    int GetSize(int32_t columnIndex, size_t *size) override;
-    int GetText(int32_t columnIndex, char *value, int length) override;
-    int GetInt64(int32_t columnIndex, int64_t *value) override;
-    int GetReal(int32_t columnIndex, double *value) override;
+    int GetSize(int32_t columnIndex, size_t* size) override;
+    int GetText(int32_t columnIndex, char* value, int length) override;
+    int GetInt64(int32_t columnIndex, int64_t* value) override;
+    int GetReal(int32_t columnIndex, double* value) override;
 
 private:
     inline PRIKey ConvertPRIKey()

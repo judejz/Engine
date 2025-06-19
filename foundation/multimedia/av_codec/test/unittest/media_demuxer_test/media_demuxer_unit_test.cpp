@@ -36,31 +36,19 @@ void MediaDemuxerUnitTest::SetUpTestCase(void)
     std::cout << "start" << std::endl;
 }
 
-void MediaDemuxerUnitTest::TearDownTestCase(void)
-{
-}
+void MediaDemuxerUnitTest::TearDownTestCase(void) {}
 
-void MediaDemuxerUnitTest::SetUp()
-{
-}
+void MediaDemuxerUnitTest::SetUp() {}
 
-void MediaDemuxerUnitTest::TearDown()
-{
-}
+void MediaDemuxerUnitTest::TearDown() {}
 
 class MediaDemuxerTestCallback : public OHOS::MediaAVCodec::AVDemuxerCallback {
 public:
-    explicit MediaDemuxerTestCallback()
-    {
-    }
+    explicit MediaDemuxerTestCallback() {}
 
-    ~MediaDemuxerTestCallback()
-    {
-    }
+    ~MediaDemuxerTestCallback() {}
 
-    void OnDrmInfoChanged(const std::multimap<std::string, std::vector<uint8_t>> &drmInfo) override
-    {
-    }
+    void OnDrmInfoChanged(const std::multimap<std::string, std::vector<uint8_t>>& drmInfo) override {}
 };
 
 class TestEventReceiver : public Pipeline::EventReceiver {
@@ -70,7 +58,7 @@ public:
         std::cout << "event receiver constructor" << std::endl;
     }
 
-    void OnEvent(const Event &event)
+    void OnEvent(const Event& event)
     {
         std::cout << event.srcFilter << std::endl;
     }
@@ -112,7 +100,7 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_SetDataSource_002, TestSize.Level1)
     demuxer->SetBundleName("test");
 
     std::shared_ptr<AVBufferQueue> inputBufferQueue =
-	AVBufferQueue::Create(8, MemoryType::SHARED_MEMORY, "testInputBufferQueue");
+        AVBufferQueue::Create(8, MemoryType::SHARED_MEMORY, "testInputBufferQueue");
     sptr<AVBufferQueueProducer> inputBufferQueueProducer = inputBufferQueue->GetProducer();
     EXPECT_EQ(demuxer->SetOutputBufferQueue(0, inputBufferQueueProducer), Status::OK);
     std::map<uint32_t, sptr<AVBufferQueueProducer>> curBufferQueueProducerMap = demuxer->GetBufferQueueProducerMap();
@@ -135,7 +123,7 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_SelectTrack_003, TestSize.Level1)
     std::shared_ptr<MediaDemuxer> demuxer = std::make_shared<MediaDemuxer>();
     EXPECT_EQ(demuxer->SetDataSource(std::make_shared<MediaSource>(uri)), Status::OK);
     std::shared_ptr<AVBufferQueue> inputBufferQueue =
-	AVBufferQueue::Create(8, MemoryType::SHARED_MEMORY, "testInputBufferQueue");
+        AVBufferQueue::Create(8, MemoryType::SHARED_MEMORY, "testInputBufferQueue");
     sptr<AVBufferQueueProducer> inputBufferQueueProducer = inputBufferQueue->GetProducer();
     EXPECT_EQ(demuxer->SetOutputBufferQueue(0, inputBufferQueueProducer), Status::OK);
     EXPECT_EQ(demuxer->SelectTrack(2), Status::OK);
@@ -583,7 +571,7 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_Resume_002, TestSize.Level1)
     std::shared_ptr<MediaDemuxer> demuxer = std::make_shared<MediaDemuxer>();
     EXPECT_EQ(demuxer->SetDataSource(std::make_shared<MediaSource>(uri)), Status::OK);
     std::shared_ptr<AVBufferQueue> inputBufferQueue =
-	AVBufferQueue::Create(8, MemoryType::SHARED_MEMORY, "testInputBufferQueue");
+        AVBufferQueue::Create(8, MemoryType::SHARED_MEMORY, "testInputBufferQueue");
     sptr<AVBufferQueueProducer> inputBufferQueueProducer = inputBufferQueue->GetProducer();
     EXPECT_EQ(demuxer->SetOutputBufferQueue(0, inputBufferQueueProducer), Status::OK);
     demuxer->streamDemuxer_ = nullptr;
@@ -689,7 +677,7 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_ReadLoop_001, TestSize.Level1)
         AVBufferQueue::Create(8, MemoryType::SHARED_MEMORY, "testInputBufferQueue");
     sptr<AVBufferQueueProducer> inputBufferQueueProducer = inputBufferQueue->GetProducer();
     EXPECT_EQ(demuxer->SetOutputBufferQueue(trackId, inputBufferQueueProducer), Status::OK);
-    
+
     int32_t time = 6000;
     demuxer->streamDemuxer_->SetIsIgnoreParse(true);
     demuxer->isStopped_ = false;
@@ -736,13 +724,13 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_OnEvent_001, TestSize.Level1)
     EXPECT_EQ(demuxer->SetOutputBufferQueue(trackId, inputBufferQueueProducer), Status::OK);
     std::shared_ptr<Pipeline::EventReceiver> receiver = std::make_shared<TestEventReceiver>();
     demuxer->SetEventReceiver(receiver);
-    demuxer->OnEvent({Plugins::PluginEventType::CLIENT_ERROR, "", "CLIENT_ERROR"});
-    demuxer->OnEvent({Plugins::PluginEventType::BUFFERING_END, "", "BUFFERING_END"});
-    demuxer->OnEvent({Plugins::PluginEventType::BUFFERING_START, "", "BUFFERING_START"});
-    demuxer->OnEvent({Plugins::PluginEventType::CACHED_DURATION, "", "CACHED_DURATION"});
-    demuxer->OnEvent({Plugins::PluginEventType::SOURCE_BITRATE_START, "", "SOURCE_BITRATE_START"});
-    demuxer->OnEvent({Plugins::PluginEventType::EVENT_BUFFER_PROGRESS, "", "EVENT_BUFFER_PROGRESS"});
-    demuxer->OnEvent({Plugins::PluginEventType::EVENT_CHANNEL_CLOSED, "", "EVENT_CHANNEL_CLOSED"});
+    demuxer->OnEvent({ Plugins::PluginEventType::CLIENT_ERROR, "", "CLIENT_ERROR" });
+    demuxer->OnEvent({ Plugins::PluginEventType::BUFFERING_END, "", "BUFFERING_END" });
+    demuxer->OnEvent({ Plugins::PluginEventType::BUFFERING_START, "", "BUFFERING_START" });
+    demuxer->OnEvent({ Plugins::PluginEventType::CACHED_DURATION, "", "CACHED_DURATION" });
+    demuxer->OnEvent({ Plugins::PluginEventType::SOURCE_BITRATE_START, "", "SOURCE_BITRATE_START" });
+    demuxer->OnEvent({ Plugins::PluginEventType::EVENT_BUFFER_PROGRESS, "", "EVENT_BUFFER_PROGRESS" });
+    demuxer->OnEvent({ Plugins::PluginEventType::EVENT_CHANNEL_CLOSED, "", "EVENT_CHANNEL_CLOSED" });
 }
 
 HWTEST_F(MediaDemuxerUnitTest, DemuxerPluginManager_InitDefaultPlay_011, TestSize.Level1)
@@ -774,7 +762,7 @@ HWTEST_F(MediaDemuxerUnitTest, DemuxerPluginManager_InitDefaultPlay_011, TestSiz
     demuxerPluginManager->GetStreamCount();
 
     demuxerPluginManager->LoadDemuxerPlugin(-1, nullptr);
-    demuxerPluginManager->curSubTitleStreamID_  = -1;
+    demuxerPluginManager->curSubTitleStreamID_ = -1;
     Plugins::MediaInfo mediaInfo;
     demuxerPluginManager->LoadCurrentSubtitlePlugin(nullptr, mediaInfo);
     demuxerPluginManager->GetTmpInnerTrackIDByTrackID(-1);
@@ -818,11 +806,11 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_Dts2FrameId_012, TestSize.Level1)
     EXPECT_EQ(demuxer->Dts2FrameId(100, frameId, 0), Status::OK);
     demuxer->GetIFramePos(IFramePos);
 
-    demuxer->source_  = nullptr;
+    demuxer->source_ = nullptr;
     EXPECT_EQ(demuxer->Dts2FrameId(100, frameId, 0), Status::ERROR_NULL_POINTER);
     demuxer->GetIFramePos(IFramePos);
 
-    demuxer->demuxerPluginManager_  = nullptr;
+    demuxer->demuxerPluginManager_ = nullptr;
     EXPECT_EQ(demuxer->Dts2FrameId(100, frameId, 0), Status::ERROR_NULL_POINTER);
     demuxer->GetIFramePos(IFramePos);
 
@@ -844,7 +832,7 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_RegisterVideoStreamReadyCallback_010
     demuxer->AccelerateTrackTask(-1);
     demuxer->SetTrackNotifyFlag(0, false);
     demuxer->AccelerateTrackTask(0);
-    
+
     demuxer->OnDumpInfo(-1);
     demuxer->OnDumpInfo(123);
     demuxer->OptimizeDecodeSlow(false);
@@ -884,7 +872,7 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_CheckDropAudioFrame_013, TestSize.Le
     demuxer->speed_ = 1.0;
     demuxer->decoderFramerateUpperLimit_ = 100;
     EXPECT_EQ(demuxer->IsBufferDroppable(buffer, 1), false);
-    
+
     demuxer->framerate_ = 15000;
     demuxer->speed_ = 1.0;
     demuxer->decoderFramerateUpperLimit_ = 100;
@@ -896,8 +884,7 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_CheckDropAudioFrame_013, TestSize.Le
     delete[] data;
 }
 
-HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_IsBufferDroppable_001,
-    TestSize.Level1)
+HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_IsBufferDroppable_001, TestSize.Level1)
 {
     string srtPath = "/data/test/media/drm/sm4c.ts";
     int64_t fileSize = 0;
@@ -951,7 +938,7 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_HandleSourceDrmInfoEvent_001, TestSi
 {
     std::shared_ptr<MediaDemuxer> demuxer = std::make_shared<MediaDemuxer>();
     demuxer->streamDemuxer_ = std::make_shared<StreamDemuxer>();
-    std::vector<uint8_t> val{0, 0};
+    std::vector<uint8_t> val { 0, 0 };
     std::multimap<std::string, std::vector<uint8_t>> info;
     info.insert(std::pair<std::string, std::vector<uint8_t>>("key", val));
     demuxer->localDrmInfos_ = info;
@@ -1031,7 +1018,7 @@ HWTEST_F(MediaDemuxerUnitTest, DemuxerPluginManager_Start_016, TestSize.Level1)
     EXPECT_EQ(demuxerManager->SeekTo(1, Plugins::SeekMode::SEEK_PREVIOUS_SYNC, realSeekTime), Status::ERROR_UNKNOWN);
     demuxerManager->curVideoStreamID_ = -1;
     demuxerManager->curAudioStreamID_ = -1;
-    demuxerManager->curSubTitleStreamID_ =2;
+    demuxerManager->curSubTitleStreamID_ = 2;
     EXPECT_EQ(demuxerManager->Start(), Status::ERROR_UNKNOWN);
     EXPECT_EQ(demuxerManager->Stop(), Status::ERROR_UNKNOWN);
     EXPECT_EQ(demuxerManager->Reset(), Status::ERROR_UNKNOWN);
@@ -1042,9 +1029,9 @@ HWTEST_F(MediaDemuxerUnitTest, DemuxerPluginManager_Start_016, TestSize.Level1)
 HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_ProcessVideoStartTime_016, TestSize.Level1)
 {
     std::shared_ptr<MediaDemuxer> demuxer = std::make_shared<MediaDemuxer>();
-    
+
     demuxer->source_->seekToTimeFlag_ = true;
-    demuxer->videoTrackId_  = 0;
+    demuxer->videoTrackId_ = 0;
     demuxer->demuxerPluginManager_->isDash_ = false;
 
     std::shared_ptr<AVBuffer> sample = std::make_shared<AVBuffer>();
@@ -1156,14 +1143,14 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_CheckDropAudioFrame_016, TestSize.Le
     sample->pts_ = 100;
     demuxer->audioTrackId_ = 0;
     demuxer->subtitleTrackId_ = 2;
-    demuxer->shouldCheckAudioFramePts_  = true;
-    demuxer->lastAudioPts_  = 200;
+    demuxer->shouldCheckAudioFramePts_ = true;
+    demuxer->lastAudioPts_ = 200;
     demuxer->CheckDropAudioFrame(sample, 0);
 
-    demuxer->shouldCheckAudioFramePts_  = false;
+    demuxer->shouldCheckAudioFramePts_ = false;
     demuxer->CheckDropAudioFrame(sample, 2);
-    demuxer->lastSubtitlePts_  = 200;
-    demuxer->shouldCheckAudioFramePts_  = true;
+    demuxer->lastSubtitlePts_ = 200;
+    demuxer->shouldCheckAudioFramePts_ = true;
     demuxer->CheckDropAudioFrame(sample, 2);
 
     EXPECT_EQ(demuxer->IsVideoEos(), true);
@@ -1347,7 +1334,7 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_StartReferenceParser_002, TestSize.L
 
     demuxer->videoTrackId_ = 0;
     EXPECT_EQ(demuxer->StartReferenceParser(1, false), Status::ERROR_NULL_POINTER);
-    
+
     demuxer->videoTrackId_ = 1;
     EXPECT_EQ(demuxer->StartReferenceParser(1, false), Status::ERROR_UNKNOWN);
 
@@ -1364,7 +1351,7 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_GetFrameLayerInfo_002, TestSize.Leve
     FrameLayerInfo frameLayerInfo;
     EXPECT_EQ(demuxer->GetFrameLayerInfo(nullptr, frameLayerInfo), Status::ERROR_NULL_POINTER);
     std::shared_ptr<AVBuffer> sample = std::make_shared<AVBuffer>();
-    demuxer->demuxerPluginManager_  = nullptr;
+    demuxer->demuxerPluginManager_ = nullptr;
     EXPECT_EQ(demuxer->GetFrameLayerInfo(sample, frameLayerInfo), Status::ERROR_NULL_POINTER);
     demuxer->source_ = nullptr;
     EXPECT_EQ(demuxer->GetFrameLayerInfo(sample, frameLayerInfo), Status::ERROR_NULL_POINTER);
@@ -1599,7 +1586,7 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_LoadCurrentSubtitlePlugin_0100, Test
     demuxerPluginManager->curSubTitleStreamID_ = -1;
     Plugins::MediaInfo mediaInfo;
     std::shared_ptr<BaseStreamDemuxer> streamDemuxer = std::shared_ptr<BaseStreamDemuxer>();
-    Status ret =  demuxerPluginManager->LoadCurrentSubtitlePlugin(streamDemuxer, mediaInfo);
+    Status ret = demuxerPluginManager->LoadCurrentSubtitlePlugin(streamDemuxer, mediaInfo);
     EXPECT_EQ(ret, Status::ERROR_UNKNOWN);
 }
 /**
@@ -1633,4 +1620,4 @@ HWTEST_F(MediaDemuxerUnitTest, MediaDemuxer_GetInnerTrackIDByTrackID_0100, TestS
     int32_t actualInnerTrackIndex = demuxerPluginManager->GetInnerTrackIDByTrackID(trackId);
     ASSERT_EQ(actualInnerTrackIndex, expectedInnerTrackIndex);
 }
-}
+} // namespace OHOS::Media

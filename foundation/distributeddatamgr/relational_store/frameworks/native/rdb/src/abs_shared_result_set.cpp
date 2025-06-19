@@ -33,20 +33,16 @@ namespace OHOS {
 namespace NativeRdb {
 using namespace OHOS::Rdb;
 using SharedBlock = AppDataFwk::SharedBlock;
-AbsSharedResultSet::AbsSharedResultSet(std::string name) : sharedBlock_(nullptr), sharedBlockName_(std::move(name))
-{
-}
+AbsSharedResultSet::AbsSharedResultSet(std::string name) : sharedBlock_(nullptr), sharedBlockName_(std::move(name)) {}
 
-AbsSharedResultSet::AbsSharedResultSet()
-{
-}
+AbsSharedResultSet::AbsSharedResultSet() {}
 
 AbsSharedResultSet::~AbsSharedResultSet()
 {
     ClosedBlock();
 }
 
-int AbsSharedResultSet::GetRowCount(int &count)
+int AbsSharedResultSet::GetRowCount(int& count)
 {
     return AbsResultSet::GetRowCount(count);
 }
@@ -65,7 +61,7 @@ std::shared_ptr<SharedBlock> AbsSharedResultSet::GetBlock()
     if (sharedBlock_ != nullptr || isClosed_ || lowMem_) {
         return sharedBlock_;
     }
-    SharedBlock *block = nullptr;
+    SharedBlock* block = nullptr;
     auto errcode = SharedBlock::Create(sharedBlockName_, DEFAULT_BLOCK_SIZE, block);
     if (errcode != SharedBlock::SHARED_BLOCK_OK) {
         lowMem_ = true;
@@ -75,7 +71,7 @@ std::shared_ptr<SharedBlock> AbsSharedResultSet::GetBlock()
     return sharedBlock_;
 }
 
-int AbsSharedResultSet::GetColumnType(int columnIndex, ColumnType &columnType)
+int AbsSharedResultSet::GetColumnType(int columnIndex, ColumnType& columnType)
 {
     auto block = GetBlock();
     int errorCode = CheckState(columnIndex);
@@ -135,7 +131,7 @@ int AbsSharedResultSet::GoToRow(int position)
     return ret;
 }
 
-int AbsSharedResultSet::GetString(int columnIndex, std::string &value)
+int AbsSharedResultSet::GetString(int columnIndex, std::string& value)
 {
     return AbsResultSet::GetString(columnIndex, value);
 }
@@ -148,7 +144,7 @@ int AbsSharedResultSet::Get(int32_t col, ValueObject& value)
         return errorCode;
     }
 
-    auto *cellUnit = block->GetCellUnit(block->GetBlockPos(), col);
+    auto* cellUnit = block->GetCellUnit(block->GetBlockPos(), col);
     if (cellUnit == nullptr) {
         LOG_ERROR("cellUnit is null, col is %{public}d!", col);
         return E_ERROR;
@@ -174,7 +170,7 @@ int AbsSharedResultSet::Get(int32_t col, ValueObject& value)
     return E_OK;
 }
 
-int AbsSharedResultSet::GetSize(int columnIndex, size_t &size)
+int AbsSharedResultSet::GetSize(int columnIndex, size_t& size)
 {
     size = 0;
     auto block = GetBlock();
@@ -183,16 +179,15 @@ int AbsSharedResultSet::GetSize(int columnIndex, size_t &size)
         return errorCode;
     }
 
-    auto *cellUnit = block->GetCellUnit(GetBlock()->GetBlockPos(), columnIndex);
+    auto* cellUnit = block->GetCellUnit(GetBlock()->GetBlockPos(), columnIndex);
     if (cellUnit == nullptr) {
         LOG_ERROR("cellUnit is null!");
         return E_ERROR;
     }
 
     int type = cellUnit->type;
-    if (type == SharedBlock::CELL_UNIT_TYPE_STRING
-        || type == SharedBlock::CELL_UNIT_TYPE_BLOB
-        || type == SharedBlock::CELL_UNIT_TYPE_NULL) {
+    if (type == SharedBlock::CELL_UNIT_TYPE_STRING || type == SharedBlock::CELL_UNIT_TYPE_BLOB ||
+        type == SharedBlock::CELL_UNIT_TYPE_NULL) {
         size = cellUnit->cell.stringOrBlobValue.size;
         return E_OK;
     }
@@ -213,7 +208,7 @@ int AbsSharedResultSet::Close()
 /**
  * Allocates a new shared block to an {@link AbsSharedResultSet}
  */
-void AbsSharedResultSet::SetBlock(SharedBlock *block)
+void AbsSharedResultSet::SetBlock(SharedBlock* block)
 {
     std::lock_guard<decltype(globalMtx_)> lockGuard(globalMtx_);
     if (sharedBlock_.get() != block) {
@@ -251,9 +246,9 @@ void AbsSharedResultSet::Finalize()
     Close();
 }
 
-int AbsSharedResultSet::GetCustomerValue(int index, ValueObject& value, SharedBlock *block)
+int AbsSharedResultSet::GetCustomerValue(int index, ValueObject& value, SharedBlock* block)
 {
-    auto *cellUnit = block->GetCellUnit(block->GetBlockPos(), index);
+    auto* cellUnit = block->GetCellUnit(block->GetBlockPos(), index);
     if (cellUnit == nullptr) {
         LOG_ERROR("cellUnit is null, col is %{public}d!", index);
         return E_ERROR;
@@ -310,7 +305,7 @@ int AbsSharedResultSet::CheckState(int columnIndex)
     if (rowPos_ < 0 || rowPos_ >= count) {
         return E_ROW_OUT_RANGE;
     }
-    
+
     GetColumnCount(count);
     if (columnIndex >= count || columnIndex < 0) {
         return E_COLUMN_OUT_RANGE;

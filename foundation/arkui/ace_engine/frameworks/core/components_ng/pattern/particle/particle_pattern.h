@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/particle/particle_model.h"
 
 namespace OHOS::Ace::NG {
-  
+
 class ACE_EXPORT ParticlePattern : public Pattern {
     DECLARE_ACE_TYPE(ParticlePattern, Pattern);
 
@@ -75,6 +75,6 @@ private:
     std::vector<EmitterProperty> emitterProperty_;
     uint32_t emitterCount_ = 0;
 };
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG
 
 #endif

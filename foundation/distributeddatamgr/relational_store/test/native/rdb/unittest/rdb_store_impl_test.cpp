@@ -48,27 +48,23 @@ const std::string RdbStoreImplTest::DATABASE_NAME = RDB_TEST_PATH + "stepResultS
 
 class RdbStoreImplTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
 };
 
-int RdbStoreImplTestOpenCallback::OnCreate(RdbStore &store)
+int RdbStoreImplTestOpenCallback::OnCreate(RdbStore& store)
 {
     return E_OK;
 }
 
-int RdbStoreImplTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int RdbStoreImplTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
 
-void RdbStoreImplTest::SetUpTestCase(void)
-{
-}
+void RdbStoreImplTest::SetUpTestCase(void) {}
 
-void RdbStoreImplTest::TearDownTestCase(void)
-{
-}
+void RdbStoreImplTest::TearDownTestCase(void) {}
 
 void RdbStoreImplTest::SetUp(void)
 {
@@ -181,7 +177,7 @@ HWTEST_F(RdbStoreImplTest, GetModifyTimeByRowIdTest_003, TestSize.Level2)
     EXPECT_EQ(1, count);
 
     RdbStore::ModifyTime result = store_->GetModifyTime("rdbstoreimpltest_integer", "ROWID", PKey);
-    RdbStore::PRIKey key = result.GetOriginKey(std::vector<uint8_t>{});
+    RdbStore::PRIKey key = result.GetOriginKey(std::vector<uint8_t> {});
     RdbStore::PRIKey monostate = std::monostate();
     EXPECT_EQ(monostate, key);
     EXPECT_EQ(8, result.GetMaxOriginKeySize());
@@ -267,7 +263,7 @@ HWTEST_F(RdbStoreImplTest, Rdb_BatchInsertTest_001, TestSize.Level2)
 HWTEST_F(RdbStoreImplTest, Rdb_QueryTest_001, TestSize.Level2)
 {
     int errCode = E_OK;
-    store_->Query(errCode, true, "", {}, "", std::vector<ValueObject>{}, "", "", "", 1, 0);
+    store_->Query(errCode, true, "", {}, "", std::vector<ValueObject> {}, "", "", "", 1, 0);
     EXPECT_NE(E_OK, errCode);
 }
 
@@ -281,7 +277,7 @@ HWTEST_F(RdbStoreImplTest, Rdb_QueryTest_002, TestSize.Level2)
     store_->ExecuteSql("CREATE TABLE test (id INTEGER PRIMARY KEY AUTOINCREMENT, data1 TEXT, "
                        "data2 INTEGER, data3 FLOAT, data4 BLOB, data5 BOOLEAN);");
     int errCode = E_OK;
-    store_->Query(errCode, true, "test", {}, "", std::vector<ValueObject>{}, "", "", "", 1, 0);
+    store_->Query(errCode, true, "test", {}, "", std::vector<ValueObject> {}, "", "", "", 1, 0);
     EXPECT_EQ(E_OK, errCode);
 
     store_->ExecuteSql("DROP TABLE IF EXISTS test");
@@ -552,12 +548,12 @@ HWTEST_F(RdbStoreImplTest, NotifyDataChangeTest_002, TestSize.Level2)
     using Delegate = DistributedDB::RelationalStoreDelegate;
     DistributedDB::RelationalStoreManager rStoreManager("test_app", "test_user_id", 0);
     Delegate::Option option;
-    Delegate *g_delegate = nullptr;
+    Delegate* g_delegate = nullptr;
     EXPECT_EQ(RdbStoreImplTest::DATABASE_NAME, "/data/test/stepResultSet_impl_test.db");
     int status = rStoreManager.OpenStore(RdbStoreImplTest::DATABASE_NAME, "test_callback_t2", option, g_delegate);
     EXPECT_EQ(E_OK, status);
     auto delegatePtr = std::shared_ptr<Delegate>(
-        g_delegate, [&rStoreManager](Delegate *delegate) { rStoreManager.CloseStore(delegate); });
+        g_delegate, [&rStoreManager](Delegate* delegate) { rStoreManager.CloseStore(delegate); });
     int setStatus = delegatePtr->SetTrackerTable(tracker);
     EXPECT_EQ(E_OK, setStatus);
 
@@ -597,12 +593,12 @@ HWTEST_F(RdbStoreImplTest, NotifyDataChangeTest_003, TestSize.Level2)
     using Delegate = DistributedDB::RelationalStoreDelegate;
     DistributedDB::RelationalStoreManager rStoreManager("test_app", "test_user_id", 0);
     Delegate::Option option;
-    Delegate *g_delegate = nullptr;
+    Delegate* g_delegate = nullptr;
     EXPECT_EQ(RdbStoreImplTest::DATABASE_NAME, "/data/test/stepResultSet_impl_test.db");
     int status = rStoreManager.OpenStore(RdbStoreImplTest::DATABASE_NAME, "test_callback_t3", option, g_delegate);
     EXPECT_EQ(E_OK, status);
     auto delegatePtr = std::shared_ptr<Delegate>(
-        g_delegate, [&rStoreManager](Delegate *delegate) { rStoreManager.CloseStore(delegate); });
+        g_delegate, [&rStoreManager](Delegate* delegate) { rStoreManager.CloseStore(delegate); });
     int setStatus = delegatePtr->SetTrackerTable(tracker);
     EXPECT_EQ(E_OK, setStatus);
 

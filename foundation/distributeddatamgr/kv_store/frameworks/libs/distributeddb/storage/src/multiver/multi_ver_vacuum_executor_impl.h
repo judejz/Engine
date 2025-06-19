@@ -24,23 +24,23 @@ namespace DistributedDB {
 // All functions will not be concurrently called
 class MultiVerVacuumExecutorImpl final : public MultiVerVacuumExecutor {
 public:
-    explicit MultiVerVacuumExecutorImpl(MultiVerNaturalStore *multiKvDB);
+    explicit MultiVerVacuumExecutorImpl(MultiVerNaturalStore* multiKvDB);
     ~MultiVerVacuumExecutorImpl() override;
 
     // Call this always beyond transaction
-    int GetVacuumAbleCommits(std::list<MultiVerCommitInfo> &leftBranchCommits,
-        std::list<MultiVerCommitInfo> &rightBranchCommits) const override;
+    int GetVacuumAbleCommits(std::list<MultiVerCommitInfo>& leftBranchCommits,
+        std::list<MultiVerCommitInfo>& rightBranchCommits) const override;
 
     // Call this within or beyond transaction
-    int GetVacuumNeedRecordsByVersion(uint64_t version, std::list<MultiVerRecordInfo> &vacuumNeedRecords) override;
+    int GetVacuumNeedRecordsByVersion(uint64_t version, std::list<MultiVerRecordInfo>& vacuumNeedRecords) override;
 
     // Call this within or beyond transaction
-    int GetShadowRecordsOfClearTypeRecord(uint64_t version, const std::vector<uint8_t> &hashKey,
-        std::list<MultiVerRecordInfo> &shadowRecords) override;
+    int GetShadowRecordsOfClearTypeRecord(
+        uint64_t version, const std::vector<uint8_t>& hashKey, std::list<MultiVerRecordInfo>& shadowRecords) override;
 
     // Call this within or beyond transaction
-    int GetShadowRecordsOfNonClearTypeRecord(uint64_t version, const std::vector<uint8_t> &hashKey,
-        std::list<MultiVerRecordInfo> &shadowRecords) override;
+    int GetShadowRecordsOfNonClearTypeRecord(
+        uint64_t version, const std::vector<uint8_t>& hashKey, std::list<MultiVerRecordInfo>& shadowRecords) override;
 
     // Call this before change the database
     int StartTransactionForVacuum() override;
@@ -52,21 +52,22 @@ public:
     int RollBackTransactionForVacuum() override;
 
     // Call this always within transaction
-    int DeleteRecordTotally(uint64_t version, const std::vector<uint8_t> &hashKey) override;
+    int DeleteRecordTotally(uint64_t version, const std::vector<uint8_t>& hashKey) override;
 
     // Call this always within transaction
-    int MarkRecordAsVacuumDone(uint64_t version, const std::vector<uint8_t> &hashKey) override;
+    int MarkRecordAsVacuumDone(uint64_t version, const std::vector<uint8_t>& hashKey) override;
 
     // Call this always within transaction
-    int MarkCommitAsVacuumDone(const std::vector<uint8_t> &commitId) override;
+    int MarkCommitAsVacuumDone(const std::vector<uint8_t>& commitId) override;
+
 private:
-    MultiVerStorageExecutor *GetCorrectHandleForUse() const;
-    void ReleaseHandleIfNeed(MultiVerStorageExecutor *inHandle);
+    MultiVerStorageExecutor* GetCorrectHandleForUse() const;
+    void ReleaseHandleIfNeed(MultiVerStorageExecutor* inHandle);
 
-    RecordType GetRecordType(const MultiVerTrimedVersionData &inRecord) const;
+    RecordType GetRecordType(const MultiVerTrimedVersionData& inRecord) const;
 
-    MultiVerNaturalStore *multiKvDB_;
-    MultiVerStorageExecutor *writeHandle_;
+    MultiVerNaturalStore* multiKvDB_;
+    MultiVerStorageExecutor* writeHandle_;
 };
 } // namespace DistributedDB
 

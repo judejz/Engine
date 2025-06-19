@@ -33,19 +33,18 @@ namespace TextEngine {
 class SymbolNodeBuild {
 public:
     SymbolNodeBuild(const RSAnimationSetting animationSetting, const RSHMSymbolData symbolData,
-    const RSEffectStrategy effectStrategy, const std::pair<double, double> offset);
+        const RSEffectStrategy effectStrategy, const std::pair<double, double> offset);
 
-    void AddWholeAnimation(const RSHMSymbolData &symbolData, const Vector4f &nodeBounds,
+    void AddWholeAnimation(const RSHMSymbolData& symbolData, const Vector4f& nodeBounds,
         std::shared_ptr<SymbolAnimationConfig> symbolAnimationConfig);
 
-    static void AddHierarchicalAnimation(RSHMSymbolData &symbolData, const Vector4f &nodeBounds,
-        std::vector<RSGroupSetting> &groupSettings, std::shared_ptr<SymbolAnimationConfig> symbolAnimationConfig);
+    static void AddHierarchicalAnimation(RSHMSymbolData& symbolData, const Vector4f& nodeBounds,
+        std::vector<RSGroupSetting>& groupSettings, std::shared_ptr<SymbolAnimationConfig> symbolAnimationConfig);
     ~SymbolNodeBuild() {}
     bool DecomposeSymbolAndDraw();
     void ClearAnimation();
-    void SetAnimation(
-        const std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>&
-        animationFunc)
+    void SetAnimation(const std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>&
+            animationFunc)
     {
         animationFunc_ = animationFunc;
     }
@@ -62,12 +61,12 @@ private:
     double offsetX_;
     double offsetY_;
 
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>
-        animationFunc_ = nullptr;
+    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)> animationFunc_ =
+        nullptr;
     uint64_t symblSpanId_ = 0;
 };
-}
-}
-}
+} // namespace TextEngine
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

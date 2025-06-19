@@ -99,7 +99,7 @@ void ReturnPromise(const JSCallbackInfo& info, napi_value result)
     }
     info.SetReturnValue(JSRef<JSObject>::Cast(jsPromise));
 }
-}
+} // namespace
 
 void JSNavPathStack::JSBind(BindingTarget globalObj)
 {

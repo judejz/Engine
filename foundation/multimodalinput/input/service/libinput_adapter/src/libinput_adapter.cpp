@@ -51,14 +51,14 @@ void HiLogFunc(struct libinput* input, libinput_log_priority priority, const cha
 }
 } // namespace
 
-int32_t LibinputAdapter::DeviceLedUpdate(struct libinput_device *device, int32_t funcKey, bool enable)
+int32_t LibinputAdapter::DeviceLedUpdate(struct libinput_device* device, int32_t funcKey, bool enable)
 {
     CHKPR(device, RET_ERR);
     return libinput_set_led_state(device, funcKey, enable);
 }
 
 constexpr static libinput_interface LIBINPUT_INTERFACE = {
-    .open_restricted = [](const char *path, int32_t flags, void *user_data)->int32_t {
+    .open_restricted = [](const char* path, int32_t flags, void* user_data) -> int32_t {
         if (path == nullptr) {
             MMI_HILOGWK("Input device path is nullptr");
             return RET_ERR;
@@ -81,14 +81,14 @@ constexpr static libinput_interface LIBINPUT_INTERFACE = {
         MMI_HILOGWK("Libinput .open_restricted path:%{public}s,fd:%{public}d,errno:%{public}d", path, fd, errNo);
         return fd < 0 ? RET_ERR : fd;
     },
-    .close_restricted = [](int32_t fd, void *user_data)
-    {
-        if (fd < 0) {
-            return;
-        }
-        MMI_HILOGI("Libinput .close_restricted fd:%{public}d", fd);
-        close(fd);
-    },
+    .close_restricted =
+        [](int32_t fd, void* user_data) {
+            if (fd < 0) {
+                return;
+            }
+            MMI_HILOGI("Libinput .close_restricted fd:%{public}d", fd);
+            close(fd);
+        },
 };
 
 bool LibinputAdapter::Init(FunInputEvent funInputEvent)
@@ -151,7 +151,7 @@ void LibinputAdapter::OnEventHandler()
 {
     CALL_DEBUG_ENTER;
     CHKPV(funInputEvent_);
-    libinput_event *event = nullptr;
+    libinput_event* event = nullptr;
     int64_t frameTime = GetSysClockTime();
     while ((event = libinput_get_event(input_))) {
         funInputEvent_(event, frameTime);

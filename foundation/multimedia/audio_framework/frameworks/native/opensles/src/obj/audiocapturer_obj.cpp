@@ -17,12 +17,12 @@
 
 using namespace OHOS::AudioStandard;
 
-SLresult AudioRecorderDestroy(void *self)
+SLresult AudioRecorderDestroy(void* self)
 {
     if (self == nullptr) {
         return SL_RESULT_PARAMETER_INVALID;
     }
-    CAudioRecorder *cAudioRecorder = (CAudioRecorder *)self;
+    CAudioRecorder* cAudioRecorder = (CAudioRecorder*)self;
     AudioCapturerAdapter::GetInstance()->EraseAudioCapturerById(cAudioRecorder->mId);
     return SL_RESULT_SUCCESS;
 }

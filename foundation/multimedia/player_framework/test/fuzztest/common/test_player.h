@@ -30,7 +30,7 @@ public:
     sptr<Surface> GetVideoSurface();
     sptr<Rosen::Window> previewWindow_ = nullptr;
     std::shared_ptr<Player> player_ = nullptr;
-    int32_t SetFdSource(const std::string &path);
+    int32_t SetFdSource(const std::string& path);
 };
 
 class TestPlayerCallback : public PlayerCallback {
@@ -38,10 +38,9 @@ public:
     TestPlayerCallback() = default;
     ~TestPlayerCallback() = default;
     DISALLOW_COPY_AND_MOVE(TestPlayerCallback);
-    void OnError(int32_t errorCode, const std::string &errorMsg);
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody = {});
+    void OnError(int32_t errorCode, const std::string& errorMsg);
+    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody = {});
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif
-

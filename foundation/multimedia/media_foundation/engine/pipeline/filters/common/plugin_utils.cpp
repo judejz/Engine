@@ -25,36 +25,36 @@
 namespace {
 constexpr int32_t MAX_BUF_LEN = 512; // 512 buffer size
 #define RETURN_IF_FAILED(exec, errVal, retVal) \
-do { \
-    auto res = exec; \
-    if (res == (errVal)) { \
-        return errVal; \
-    } else { \
-        (retVal) = res; \
-    } \
-} while (0)
+    do {                                       \
+        auto res = exec;                       \
+        if (res == (errVal)) {                 \
+            return errVal;                     \
+        } else {                               \
+            (retVal) = res;                    \
+        }                                      \
+    } while (0)
 
-#define RETURN_IF_SNPRI_FAILED(exec, snPrintRet, retVal) \
-do { \
-    snPrintRet = exec; \
-    if ((snPrintRet) == -1) { \
-        MEDIA_LOG_W("stringiness failed due to " PUBLIC_LOG_S " or truncated.", strerror(errno)); \
-        return retVal; \
-    } \
-} while (0)
+#define RETURN_IF_SNPRI_FAILED(exec, snPrintRet, retVal)                                              \
+    do {                                                                                              \
+        snPrintRet = exec;                                                                            \
+        if ((snPrintRet) == -1) {                                                                     \
+            MEDIA_LOG_W("stringiness failed due to " PUBLIC_LOG_S " or truncated.", strerror(errno)); \
+            return retVal;                                                                            \
+        }                                                                                             \
+    } while (0)
 
 using namespace OHOS::Media;
 
-template <typename T>
+template<typename T>
 int32_t Stringiness(char* buf, size_t maxLen, const char* name, const T& val)
 {
     MEDIA_LOG_I("no cap trans function for " PUBLIC_LOG_S " may be update?", name);
     return 0;
 }
 
-template <typename T>
-int32_t FixedCapKeyStringiness(char* buf, size_t maxLen, const char* name, const char* typeName,
-                               const Plugin::ValueType& val)
+template<typename T>
+int32_t FixedCapKeyStringiness(
+    char* buf, size_t maxLen, const char* name, const char* typeName, const Plugin::ValueType& val)
 {
     int pos = 0;
     auto ret = snprintf_truncated_s(buf, maxLen, "%s:(%s)", name, typeName);
@@ -71,8 +71,8 @@ int32_t FixedCapKeyStringiness(char* buf, size_t maxLen, const char* name, const
 }
 
 template<typename T>
-int32_t IntervalCapKeyStringiness(char* buf, size_t maxLen, const char* name, const char* typeName,
-                                  const Plugin::ValueType& val)
+int32_t IntervalCapKeyStringiness(
+    char* buf, size_t maxLen, const char* name, const char* typeName, const Plugin::ValueType& val)
 {
     int pos = 0;
     auto ret = snprintf_truncated_s(buf, maxLen, "%s:(%s)[", name, typeName);
@@ -95,8 +95,8 @@ int32_t IntervalCapKeyStringiness(char* buf, size_t maxLen, const char* name, co
 }
 
 template<typename T>
-int32_t DiscreteCapKeyStringiness(char* buf, size_t maxLen, const char* name, const char* typeName,
-                                  const Plugin::ValueType& val)
+int32_t DiscreteCapKeyStringiness(
+    char* buf, size_t maxLen, const char* name, const char* typeName, const Plugin::ValueType& val)
 {
     int pos = 0;
     auto ret = snprintf_truncated_s(buf, maxLen, "%s:(%s){", name, typeName);
@@ -125,8 +125,8 @@ int32_t DiscreteCapKeyStringiness(char* buf, size_t maxLen, const char* name, co
 }
 
 template<typename T>
-int32_t CapKeyStringiness(char* buf, size_t maxLen, const char* name, const char* typeName,
-                          const Plugin::ValueType& val)
+int32_t CapKeyStringiness(
+    char* buf, size_t maxLen, const char* name, const char* typeName, const Plugin::ValueType& val)
 {
     if (Plugin::Any::IsSameTypeWith<Plugin::FixedCapability<T>>(val)) {
         return FixedCapKeyStringiness<T>(buf, maxLen, name, typeName, val);
@@ -135,12 +135,12 @@ int32_t CapKeyStringiness(char* buf, size_t maxLen, const char* name, const char
     } else if (Plugin::Any::IsSameTypeWith<Plugin::DiscreteCapability<T>>(val)) {
         return DiscreteCapKeyStringiness<T>(buf, maxLen, name, typeName, val);
     } else {
-        MEDIA_LOG_W("cap " PUBLIC_LOG_S "type mismatches when cast to string, which should be " PUBLIC_LOG_S,
-                    name, typeName);
+        MEDIA_LOG_W(
+            "cap " PUBLIC_LOG_S "type mismatches when cast to string, which should be " PUBLIC_LOG_S, name, typeName);
     }
     return -1;
 }
-template <>
+template<>
 MEDIA_UNUSED int32_t Stringiness(char* buf, size_t maxLen, const char* name, const int32_t& val)
 {
     return snprintf_truncated_s(buf, maxLen, "%" PRIi32, val);
@@ -237,8 +237,8 @@ int32_t Stringiness(char* buf, size_t maxLen, const char* name, const Plugin::Co
 }
 
 template<typename T>
-int32_t MetaIDStringiness(char* buf, size_t maxLen, const char* name, const char* typeName,
-                          const Plugin::ValueType& val)
+int32_t MetaIDStringiness(
+    char* buf, size_t maxLen, const char* name, const char* typeName, const Plugin::ValueType& val)
 {
     if (Plugin::Any::IsSameTypeWith<T>(val)) {
         return FixedCapKeyStringiness<T>(buf, maxLen, name, typeName, val);
@@ -252,46 +252,46 @@ int32_t MetaIDStringiness(char* buf, size_t maxLen, const char* name, const char
 using CapStrnessFunc = std::function<int32_t(char*, size_t, const char*, const char*, const Plugin::ValueType&)>;
 
 std::map<Plugin::Tag, CapStrnessFunc> g_metaStrnessMap = {
-    {Plugin::Tag::MIME, CapKeyStringiness<std::string>},
-    {Plugin::Tag::TRACK_ID, MetaIDStringiness<uint32_t>},
-    {Plugin::Tag::MEDIA_CODEC_CONFIG, MetaIDStringiness<std::vector<uint8_t>>},
-    {Plugin::Tag::AUDIO_CHANNELS, MetaIDStringiness<uint32_t>},
-    {Plugin::Tag::AUDIO_SAMPLE_RATE, MetaIDStringiness<uint32_t>},
-    {Plugin::Tag::AUDIO_SAMPLE_FORMAT, MetaIDStringiness<Plugin::AudioSampleFormat>},
-    {Plugin::Tag::AUDIO_SAMPLE_PER_FRAME, MetaIDStringiness<uint32_t>},
-    {Plugin::Tag::AUDIO_CHANNEL_LAYOUT, MetaIDStringiness<Plugin::AudioChannelLayout>},
-    {Plugin::Tag::AUDIO_OUTPUT_CHANNELS, MetaIDStringiness<uint32_t>},
-    {Plugin::Tag::AUDIO_OUTPUT_CHANNEL_LAYOUT, MetaIDStringiness<Plugin::AudioChannelLayout>},
-    {Plugin::Tag::MEDIA_TITLE, MetaIDStringiness<std::string>},
-    {Plugin::Tag::MEDIA_ARTIST, MetaIDStringiness<std::string>},
-    {Plugin::Tag::MEDIA_LYRICIST, MetaIDStringiness<std::string>},
-    {Plugin::Tag::MEDIA_ALBUM, MetaIDStringiness<std::string>},
-    {Plugin::Tag::MEDIA_ALBUM_ARTIST, MetaIDStringiness<std::string>},
-    {Plugin::Tag::MEDIA_DATE, MetaIDStringiness<std::string>},
-    {Plugin::Tag::MEDIA_COMMENT, MetaIDStringiness<std::string>},
-    {Plugin::Tag::MEDIA_GENRE, MetaIDStringiness<std::string>},
-    {Plugin::Tag::MEDIA_DESCRIPTION, MetaIDStringiness<std::string>},
-    {Plugin::Tag::MEDIA_COPYRIGHT, MetaIDStringiness<std::string>},
-    {Plugin::Tag::MEDIA_LANGUAGE, MetaIDStringiness<std::string>},
-    {Plugin::Tag::MEDIA_LYRICS, MetaIDStringiness<std::string>},
-    {Plugin::Tag::MEDIA_DURATION, MetaIDStringiness<int64_t>},
-    {Plugin::Tag::MEDIA_BITRATE, MetaIDStringiness<int64_t>},
-    {Plugin::Tag::MEDIA_FILE_URI, MetaIDStringiness<std::string>},
-    {Plugin::Tag::MEDIA_FILE_SIZE, MetaIDStringiness<uint64_t>},
-    {Plugin::Tag::MEDIA_SEEKABLE, MetaIDStringiness<Plugin::Seekable>},
-    {Plugin::Tag::AUDIO_MPEG_VERSION, MetaIDStringiness<uint32_t>},
-    {Plugin::Tag::AUDIO_MPEG_LAYER, MetaIDStringiness<uint32_t>},
-    {Plugin::Tag::AUDIO_AAC_PROFILE, MetaIDStringiness<Plugin::AudioAacProfile>},
-    {Plugin::Tag::AUDIO_AAC_LEVEL, MetaIDStringiness<uint32_t>},
-    {Plugin::Tag::AUDIO_AAC_STREAM_FORMAT, MetaIDStringiness<Plugin::AudioAacStreamFormat>},
-    {Plugin::Tag::VIDEO_WIDTH, MetaIDStringiness<uint32_t>},
-    {Plugin::Tag::VIDEO_HEIGHT, MetaIDStringiness<uint32_t>},
-    {Plugin::Tag::VIDEO_FRAME_RATE, MetaIDStringiness<uint32_t>},
-    {Plugin::Tag::VIDEO_PIXEL_FORMAT, MetaIDStringiness<Plugin::VideoPixelFormat>},
-    {Plugin::Tag::VIDEO_BIT_STREAM_FORMAT, MetaIDStringiness<Plugin::VideoBitStreamFormat>},
-    {Plugin::Tag::BITS_PER_CODED_SAMPLE, MetaIDStringiness<uint32_t>},
+    { Plugin::Tag::MIME, CapKeyStringiness<std::string> },
+    { Plugin::Tag::TRACK_ID, MetaIDStringiness<uint32_t> },
+    { Plugin::Tag::MEDIA_CODEC_CONFIG, MetaIDStringiness<std::vector<uint8_t>> },
+    { Plugin::Tag::AUDIO_CHANNELS, MetaIDStringiness<uint32_t> },
+    { Plugin::Tag::AUDIO_SAMPLE_RATE, MetaIDStringiness<uint32_t> },
+    { Plugin::Tag::AUDIO_SAMPLE_FORMAT, MetaIDStringiness<Plugin::AudioSampleFormat> },
+    { Plugin::Tag::AUDIO_SAMPLE_PER_FRAME, MetaIDStringiness<uint32_t> },
+    { Plugin::Tag::AUDIO_CHANNEL_LAYOUT, MetaIDStringiness<Plugin::AudioChannelLayout> },
+    { Plugin::Tag::AUDIO_OUTPUT_CHANNELS, MetaIDStringiness<uint32_t> },
+    { Plugin::Tag::AUDIO_OUTPUT_CHANNEL_LAYOUT, MetaIDStringiness<Plugin::AudioChannelLayout> },
+    { Plugin::Tag::MEDIA_TITLE, MetaIDStringiness<std::string> },
+    { Plugin::Tag::MEDIA_ARTIST, MetaIDStringiness<std::string> },
+    { Plugin::Tag::MEDIA_LYRICIST, MetaIDStringiness<std::string> },
+    { Plugin::Tag::MEDIA_ALBUM, MetaIDStringiness<std::string> },
+    { Plugin::Tag::MEDIA_ALBUM_ARTIST, MetaIDStringiness<std::string> },
+    { Plugin::Tag::MEDIA_DATE, MetaIDStringiness<std::string> },
+    { Plugin::Tag::MEDIA_COMMENT, MetaIDStringiness<std::string> },
+    { Plugin::Tag::MEDIA_GENRE, MetaIDStringiness<std::string> },
+    { Plugin::Tag::MEDIA_DESCRIPTION, MetaIDStringiness<std::string> },
+    { Plugin::Tag::MEDIA_COPYRIGHT, MetaIDStringiness<std::string> },
+    { Plugin::Tag::MEDIA_LANGUAGE, MetaIDStringiness<std::string> },
+    { Plugin::Tag::MEDIA_LYRICS, MetaIDStringiness<std::string> },
+    { Plugin::Tag::MEDIA_DURATION, MetaIDStringiness<int64_t> },
+    { Plugin::Tag::MEDIA_BITRATE, MetaIDStringiness<int64_t> },
+    { Plugin::Tag::MEDIA_FILE_URI, MetaIDStringiness<std::string> },
+    { Plugin::Tag::MEDIA_FILE_SIZE, MetaIDStringiness<uint64_t> },
+    { Plugin::Tag::MEDIA_SEEKABLE, MetaIDStringiness<Plugin::Seekable> },
+    { Plugin::Tag::AUDIO_MPEG_VERSION, MetaIDStringiness<uint32_t> },
+    { Plugin::Tag::AUDIO_MPEG_LAYER, MetaIDStringiness<uint32_t> },
+    { Plugin::Tag::AUDIO_AAC_PROFILE, MetaIDStringiness<Plugin::AudioAacProfile> },
+    { Plugin::Tag::AUDIO_AAC_LEVEL, MetaIDStringiness<uint32_t> },
+    { Plugin::Tag::AUDIO_AAC_STREAM_FORMAT, MetaIDStringiness<Plugin::AudioAacStreamFormat> },
+    { Plugin::Tag::VIDEO_WIDTH, MetaIDStringiness<uint32_t> },
+    { Plugin::Tag::VIDEO_HEIGHT, MetaIDStringiness<uint32_t> },
+    { Plugin::Tag::VIDEO_FRAME_RATE, MetaIDStringiness<uint32_t> },
+    { Plugin::Tag::VIDEO_PIXEL_FORMAT, MetaIDStringiness<Plugin::VideoPixelFormat> },
+    { Plugin::Tag::VIDEO_BIT_STREAM_FORMAT, MetaIDStringiness<Plugin::VideoBitStreamFormat> },
+    { Plugin::Tag::BITS_PER_CODED_SAMPLE, MetaIDStringiness<uint32_t> },
 };
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -304,8 +304,8 @@ bool AssignParameterIfMatch(Tag tag, T& ret, const Plugin::ValueType& val)
             ret = Plugin::AnyCast<T>(val);
             return true;
         } else {
-            MEDIA_LOG_I("type of " PUBLIC_LOG_S " mismatch, should be " PUBLIC_LOG_S,
-                        Plugin::GetTagStrName(tag), Plugin::GetTagTypeStrName(tag));
+            MEDIA_LOG_I("type of " PUBLIC_LOG_S " mismatch, should be " PUBLIC_LOG_S, Plugin::GetTagStrName(tag),
+                Plugin::GetTagTypeStrName(tag));
         }
     } else {
         MEDIA_LOG_I("tag " PUBLIC_LOG_D32 " is not in map, may be update it?", tag);
@@ -330,25 +330,25 @@ template bool AssignParameterIfMatch(Tag tag, Plugin::AudioChannelLayout& ret, c
 OHOS::Media::ErrorCode TranslatePluginStatus(Plugin::Status pluginError)
 {
     const static std::map<Plugin::Status, ErrorCode> g_transTable = {
-        {Plugin::Status::END_OF_STREAM, ErrorCode::END_OF_STREAM},
-        {Plugin::Status::OK, ErrorCode::SUCCESS},
-        {Plugin::Status::NO_ERROR, ErrorCode::SUCCESS},
-        {Plugin::Status::ERROR_UNKNOWN, ErrorCode::ERROR_UNKNOWN},
-        {Plugin::Status::ERROR_PLUGIN_ALREADY_EXISTS, ErrorCode::ERROR_UNKNOWN},
-        {Plugin::Status::ERROR_INCOMPATIBLE_VERSION, ErrorCode::ERROR_UNKNOWN},
-        {Plugin::Status::ERROR_NO_MEMORY, ErrorCode::ERROR_NO_MEMORY},
-        {Plugin::Status::ERROR_WRONG_STATE, ErrorCode::ERROR_INVALID_OPERATION},
-        {Plugin::Status::ERROR_UNIMPLEMENTED, ErrorCode::ERROR_UNIMPLEMENTED},
-        {Plugin::Status::ERROR_INVALID_PARAMETER, ErrorCode::ERROR_INVALID_PARAMETER_VALUE},
-        {Plugin::Status::ERROR_INVALID_DATA, ErrorCode::ERROR_UNKNOWN},
-        {Plugin::Status::ERROR_MISMATCHED_TYPE, ErrorCode::ERROR_INVALID_PARAMETER_TYPE},
-        {Plugin::Status::ERROR_TIMED_OUT, ErrorCode::ERROR_TIMED_OUT},
-        {Plugin::Status::ERROR_UNSUPPORTED_FORMAT, ErrorCode::ERROR_UNSUPPORTED_FORMAT},
-        {Plugin::Status::ERROR_NOT_ENOUGH_DATA, ErrorCode::ERROR_UNKNOWN},
-        {Plugin::Status::ERROR_NOT_EXISTED, ErrorCode::ERROR_NOT_EXISTED},
-        {Plugin::Status::ERROR_AGAIN, ErrorCode::ERROR_AGAIN},
-        {Plugin::Status::ERROR_PERMISSION_DENIED, ErrorCode::ERROR_PERMISSION_DENIED},
-        {Plugin::Status::ERROR_DELAY_READY, ErrorCode::SUCCESS},
+        { Plugin::Status::END_OF_STREAM, ErrorCode::END_OF_STREAM },
+        { Plugin::Status::OK, ErrorCode::SUCCESS },
+        { Plugin::Status::NO_ERROR, ErrorCode::SUCCESS },
+        { Plugin::Status::ERROR_UNKNOWN, ErrorCode::ERROR_UNKNOWN },
+        { Plugin::Status::ERROR_PLUGIN_ALREADY_EXISTS, ErrorCode::ERROR_UNKNOWN },
+        { Plugin::Status::ERROR_INCOMPATIBLE_VERSION, ErrorCode::ERROR_UNKNOWN },
+        { Plugin::Status::ERROR_NO_MEMORY, ErrorCode::ERROR_NO_MEMORY },
+        { Plugin::Status::ERROR_WRONG_STATE, ErrorCode::ERROR_INVALID_OPERATION },
+        { Plugin::Status::ERROR_UNIMPLEMENTED, ErrorCode::ERROR_UNIMPLEMENTED },
+        { Plugin::Status::ERROR_INVALID_PARAMETER, ErrorCode::ERROR_INVALID_PARAMETER_VALUE },
+        { Plugin::Status::ERROR_INVALID_DATA, ErrorCode::ERROR_UNKNOWN },
+        { Plugin::Status::ERROR_MISMATCHED_TYPE, ErrorCode::ERROR_INVALID_PARAMETER_TYPE },
+        { Plugin::Status::ERROR_TIMED_OUT, ErrorCode::ERROR_TIMED_OUT },
+        { Plugin::Status::ERROR_UNSUPPORTED_FORMAT, ErrorCode::ERROR_UNSUPPORTED_FORMAT },
+        { Plugin::Status::ERROR_NOT_ENOUGH_DATA, ErrorCode::ERROR_UNKNOWN },
+        { Plugin::Status::ERROR_NOT_EXISTED, ErrorCode::ERROR_NOT_EXISTED },
+        { Plugin::Status::ERROR_AGAIN, ErrorCode::ERROR_AGAIN },
+        { Plugin::Status::ERROR_PERMISSION_DENIED, ErrorCode::ERROR_PERMISSION_DENIED },
+        { Plugin::Status::ERROR_DELAY_READY, ErrorCode::SUCCESS },
     };
     auto ite = g_transTable.find(pluginError);
     if (ite == g_transTable.end()) {
@@ -384,8 +384,8 @@ std::vector<std::pair<std::shared_ptr<Plugin::PluginInfo>, Plugin::Capability>> 
     return infos;
 }
 
-std::vector<std::shared_ptr<Plugin::PluginInfo>> FindAvailablePluginsByOutputMime(const std::string& outputMime,
-                                                                                  Plugin::PluginType pluginType)
+std::vector<std::shared_ptr<Plugin::PluginInfo>> FindAvailablePluginsByOutputMime(
+    const std::string& outputMime, Plugin::PluginType pluginType)
 {
     auto pluginNames = Plugin::PluginManager::Instance().ListPlugins(pluginType);
     std::vector<std::shared_ptr<Plugin::PluginInfo>> rets;
@@ -452,20 +452,20 @@ uint8_t GetBytesPerSample(Plugin::AudioSampleFormat fmt)
 std::string Capability2String(const Capability& capability)
 {
     const static std::map<Capability::Key, CapStrnessFunc> capStrnessMap = {
-        {Capability::Key::MEDIA_BITRATE, CapKeyStringiness<int64_t>},
-        {Capability::Key::AUDIO_SAMPLE_RATE, CapKeyStringiness<uint32_t>},
-        {Capability::Key::AUDIO_CHANNELS, CapKeyStringiness<uint32_t>},
-        {Capability::Key::AUDIO_CHANNEL_LAYOUT, CapKeyStringiness<Plugin::AudioChannelLayout>},
-        {Capability::Key::AUDIO_SAMPLE_FORMAT, CapKeyStringiness<Plugin::AudioSampleFormat>},
-        {Capability::Key::AUDIO_MPEG_VERSION, CapKeyStringiness<uint32_t>},
-        {Capability::Key::AUDIO_MPEG_LAYER, CapKeyStringiness<uint32_t>},
-        {Capability::Key::AUDIO_AAC_PROFILE, CapKeyStringiness<Plugin::AudioAacProfile>},
-        {Capability::Key::AUDIO_AAC_LEVEL, CapKeyStringiness<uint32_t>},
-        {Capability::Key::AUDIO_AAC_STREAM_FORMAT, CapKeyStringiness<Plugin::AudioAacStreamFormat>},
-        {Capability::Key::VIDEO_PIXEL_FORMAT, CapKeyStringiness<Plugin::VideoPixelFormat>},
-        {Capability::Key::VIDEO_BIT_STREAM_FORMAT, CapKeyStringiness<Plugin::VideoBitStreamFormat>},
+        { Capability::Key::MEDIA_BITRATE, CapKeyStringiness<int64_t> },
+        { Capability::Key::AUDIO_SAMPLE_RATE, CapKeyStringiness<uint32_t> },
+        { Capability::Key::AUDIO_CHANNELS, CapKeyStringiness<uint32_t> },
+        { Capability::Key::AUDIO_CHANNEL_LAYOUT, CapKeyStringiness<Plugin::AudioChannelLayout> },
+        { Capability::Key::AUDIO_SAMPLE_FORMAT, CapKeyStringiness<Plugin::AudioSampleFormat> },
+        { Capability::Key::AUDIO_MPEG_VERSION, CapKeyStringiness<uint32_t> },
+        { Capability::Key::AUDIO_MPEG_LAYER, CapKeyStringiness<uint32_t> },
+        { Capability::Key::AUDIO_AAC_PROFILE, CapKeyStringiness<Plugin::AudioAacProfile> },
+        { Capability::Key::AUDIO_AAC_LEVEL, CapKeyStringiness<uint32_t> },
+        { Capability::Key::AUDIO_AAC_STREAM_FORMAT, CapKeyStringiness<Plugin::AudioAacStreamFormat> },
+        { Capability::Key::VIDEO_PIXEL_FORMAT, CapKeyStringiness<Plugin::VideoPixelFormat> },
+        { Capability::Key::VIDEO_BIT_STREAM_FORMAT, CapKeyStringiness<Plugin::VideoBitStreamFormat> },
     };
-    char buffer[MAX_BUF_LEN] = {0};
+    char buffer[MAX_BUF_LEN] = { 0 };
     int pos = 0;
     int32_t ret = 0;
     RETURN_IF_SNPRI_FAILED(
@@ -482,8 +482,9 @@ std::string Capability2String(const Capability& capability)
             continue;
         }
         const auto& info = Plugin::g_tagInfoMap.at(static_cast<Tag>(cap.first));
-        RETURN_IF_SNPRI_FAILED(capStrnessMap.at(cap.first)(buffer + pos, MAX_BUF_LEN - pos, std::get<0>(info),
-            std::get<2>(info), cap.second), ret, buffer); // secondary parameter
+        RETURN_IF_SNPRI_FAILED(capStrnessMap.at(cap.first)(
+                                   buffer + pos, MAX_BUF_LEN - pos, std::get<0>(info), std::get<2>(info), cap.second),
+            ret, buffer); // secondary parameter
         pos += ret;
         RETURN_IF_SNPRI_FAILED(snprintf_truncated_s(buffer + pos, MAX_BUF_LEN - pos, ", "), ret, buffer);
         pos += ret;
@@ -500,7 +501,7 @@ std::string Capability2String(const Capability& capability)
 
 std::string Meta2String(const Plugin::Meta& meta)
 {
-    char buffer[MAX_BUF_LEN + 1] = {0}; // one more is for \0
+    char buffer[MAX_BUF_LEN + 1] = { 0 }; // one more is for \0
     int pos = 0;
     int32_t ret = 0;
     RETURN_IF_SNPRI_FAILED(snprintf_truncated_s(buffer + pos, MAX_BUF_LEN - pos, "Meta{"), ret, {});
@@ -508,7 +509,7 @@ std::string Meta2String(const Plugin::Meta& meta)
     bool needEtc = false;
     std::vector<Tag> keys;
     meta.GetKeys(keys);
-    for (const auto& item: keys) {
+    for (const auto& item : keys) {
         if (pos >= MAX_BUF_LEN - 2) { // reserve for "}\0"
             needEtc = true;
             break;
@@ -521,8 +522,9 @@ std::string Meta2String(const Plugin::Meta& meta)
         auto isValueExist = meta.GetData(item, value);
         const auto& tuple = Plugin::g_tagInfoMap.at(static_cast<Tag>(item));
         if (isValueExist) {
-            RETURN_IF_SNPRI_FAILED(g_metaStrnessMap.at(item)(buffer + pos, MAX_BUF_LEN - pos,
-                std::get<0>(tuple), std::get<2>(tuple), value), ret, buffer); // secondary parameter
+            RETURN_IF_SNPRI_FAILED(g_metaStrnessMap.at(item)(
+                                       buffer + pos, MAX_BUF_LEN - pos, std::get<0>(tuple), std::get<2>(tuple), value),
+                ret, buffer); // secondary parameter
             pos += ret;
             RETURN_IF_SNPRI_FAILED(snprintf_truncated_s(buffer + pos, MAX_BUF_LEN - pos, ", "), ret, buffer);
             pos += ret;

@@ -40,8 +40,7 @@ public:
         using Promise = std::promise<int32_t>;
         using Future = std::future<int32_t>;
         using TaskPtr = std::shared_ptr<DelegateTasks::Task>;
-        Task(int32_t id, DTaskCallback fun, Promise *promise = nullptr)
-            : id_(id), fun_(fun), promise_(promise) {}
+        Task(int32_t id, DTaskCallback fun, Promise* promise = nullptr) : id_(id), fun_(fun), promise_(promise) {}
         ~Task() = default;
         void ProcessTask();
 
@@ -91,8 +90,8 @@ public:
     }
 
 private:
-    void PopPendingTaskList(std::vector<TaskPtr> &tasks);
-    TaskPtr PostTask(DTaskCallback callback, Promise *promise = nullptr);
+    void PopPendingTaskList(std::vector<TaskPtr>& tasks);
+    TaskPtr PostTask(DTaskCallback callback, Promise* promise = nullptr);
 
 private:
     uint64_t workerThreadId_ { 0 };

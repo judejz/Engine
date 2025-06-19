@@ -23,9 +23,10 @@
 
 namespace OHOS {
 namespace Rosen {
-RSRenderPropertyAnimation::RSRenderPropertyAnimation(AnimationId id, const PropertyId& propertyId,
-    const std::shared_ptr<RSRenderPropertyBase>& originValue) : RSRenderAnimation(id), propertyId_(propertyId),
-    originValue_(originValue->Clone()), lastValue_(originValue->Clone())
+RSRenderPropertyAnimation::RSRenderPropertyAnimation(
+    AnimationId id, const PropertyId& propertyId, const std::shared_ptr<RSRenderPropertyBase>& originValue)
+    : RSRenderAnimation(id), propertyId_(propertyId), originValue_(originValue->Clone()),
+      lastValue_(originValue->Clone())
 {}
 
 void RSRenderPropertyAnimation::DumpAnimationType(std::string& out) const
@@ -190,8 +191,8 @@ void RSRenderPropertyAnimation::RecordLastAnimateValue()
 
 void RSRenderPropertyAnimation::UpdateAnimateVelocity(float frameInterval)
 {
-    if (!RSRenderAnimation::isCalcAnimateVelocity_ ||
-        !lastAnimateValue_ || !property_ || ROSEN_EQ<float>(frameInterval, 0)) {
+    if (!RSRenderAnimation::isCalcAnimateVelocity_ || !lastAnimateValue_ || !property_ ||
+        ROSEN_EQ<float>(frameInterval, 0)) {
         return;
     }
 
@@ -204,8 +205,8 @@ void RSRenderPropertyAnimation::UpdateAnimateVelocity(float frameInterval)
         auto currAnimateValue = property_->Clone();
         animateVelocity_ = (currAnimateValue - lastAnimateValue_) * (1 / frameInterval);
         ROSEN_LOGD("%{public}s, currAnimateValue: %{public}f, lastAnimateValue: %{public}f, "
-            "animateVelocity: %{public}f", __func__, currAnimateValue->ToFloat(),
-            lastAnimateValue_->ToFloat(), animateVelocity_->ToFloat());
+                   "animateVelocity: %{public}f",
+            __func__, currAnimateValue->ToFloat(), lastAnimateValue_->ToFloat(), animateVelocity_->ToFloat());
     }
 }
 
@@ -226,7 +227,7 @@ void RSRenderPropertyAnimation::ProcessAnimateVelocityUnderAngleRotation(float f
         // 180 means 180 angle, relative to pi radian.
         auto circleValue = currAnimateValue * (180 * factor / currAnimateFloatValue);
         diffValue = diffFloatValue < 0 ? (currAnimateValue + circleValue) - lastAnimateValue_
-                    : currAnimateValue - (lastAnimateValue_ + circleValue);
+                                       : currAnimateValue - (lastAnimateValue_ + circleValue);
     }
     if (ROSEN_EQ<float>(frameInterval, 0)) {
         ROSEN_LOGE("%{public}s, frameInterval is 0", __func__);
@@ -234,9 +235,9 @@ void RSRenderPropertyAnimation::ProcessAnimateVelocityUnderAngleRotation(float f
     }
     animateVelocity_ = diffValue * (1 / frameInterval);
     ROSEN_LOGD("%{public}s, currAnimateValue: %{public}f, lastAnimateValue: %{public}f, "
-        "diffFloatValue: %{public}f, factor: %{public}d, animateVelocity: %{public}f",
-        __func__, currAnimateValue->ToFloat(), lastAnimateValue_->ToFloat(), diffFloatValue,
-        factor, animateVelocity_->ToFloat());
+               "diffFloatValue: %{public}f, factor: %{public}d, animateVelocity: %{public}f",
+        __func__, currAnimateValue->ToFloat(), lastAnimateValue_->ToFloat(), diffFloatValue, factor,
+        animateVelocity_->ToFloat());
 }
 
 void RSRenderPropertyAnimation::DumpFraction(float fraction, int64_t time)

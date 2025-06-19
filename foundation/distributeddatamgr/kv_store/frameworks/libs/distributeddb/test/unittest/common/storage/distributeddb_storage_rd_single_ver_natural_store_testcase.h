@@ -40,35 +40,35 @@ public:
     DistributedDBStorageRdSingleVerNaturalStoreTestCase() {};
     ~DistributedDBStorageRdSingleVerNaturalStoreTestCase() {};
 
-    static void SyncDatabaseOperate001(DistributedDB::RdSingleVerNaturalStore *&store,
-        DistributedDB::RdSingleVerNaturalStoreConnection *&connection);
+    static void SyncDatabaseOperate001(
+        DistributedDB::RdSingleVerNaturalStore*& store, DistributedDB::RdSingleVerNaturalStoreConnection*& connection);
 
-    static void SyncDatabaseOperate003(DistributedDB::RdSingleVerNaturalStore *&store,
-        DistributedDB::RdSingleVerNaturalStoreConnection *&connection);
+    static void SyncDatabaseOperate003(
+        DistributedDB::RdSingleVerNaturalStore*& store, DistributedDB::RdSingleVerNaturalStoreConnection*& connection);
 
-    static void SyncDatabaseOperate005(DistributedDB::RdSingleVerNaturalStore *&store,
-        DistributedDB::RdSingleVerNaturalStoreConnection *&connection);
+    static void SyncDatabaseOperate005(
+        DistributedDB::RdSingleVerNaturalStore*& store, DistributedDB::RdSingleVerNaturalStoreConnection*& connection);
 
-    static void SyncDatabaseOperate006(DistributedDB::RdSingleVerNaturalStore *&store,
-        DistributedDB::RdSingleVerNaturalStoreConnection *&connection);
+    static void SyncDatabaseOperate006(
+        DistributedDB::RdSingleVerNaturalStore*& store, DistributedDB::RdSingleVerNaturalStoreConnection*& connection);
 
 private:
-    static bool IsSqlinteExistKey(const std::vector<SyncData> &vecSyncData, const std::vector<uint8_t> &key);
+    static bool IsSqlinteExistKey(const std::vector<SyncData>& vecSyncData, const std::vector<uint8_t>& key);
 
-    static void TestMetaDataPutAndGet(DistributedDB::RdSingleVerNaturalStore *&store,
-    DistributedDB::RdSingleVerNaturalStoreConnection *&connection);
+    static void TestMetaDataPutAndGet(
+        DistributedDB::RdSingleVerNaturalStore*& store, DistributedDB::RdSingleVerNaturalStoreConnection*& connection);
 
-    static void TestMetaDataDeleteByPrefixKey(DistributedDB::RdSingleVerNaturalStore *&store,
-        DistributedDB::RdSingleVerNaturalStoreConnection *&connection);
+    static void TestMetaDataDeleteByPrefixKey(
+        DistributedDB::RdSingleVerNaturalStore*& store, DistributedDB::RdSingleVerNaturalStoreConnection*& connection);
 
-    static void DataBaseCommonPutOperate(DistributedDB::RdSingleVerNaturalStore *&store,
-     DistributedDB::RdSingleVerNaturalStoreConnection *&connection, DistributedDB::IOption option);
+    static void DataBaseCommonPutOperate(DistributedDB::RdSingleVerNaturalStore*& store,
+        DistributedDB::RdSingleVerNaturalStoreConnection*& connection, DistributedDB::IOption option);
 
-    static void DataBaseCommonDeleteOperate(DistributedDB::RdSingleVerNaturalStore *&store,
-    DistributedDB::RdSingleVerNaturalStoreConnection *&connection, DistributedDB::IOption option);
+    static void DataBaseCommonDeleteOperate(DistributedDB::RdSingleVerNaturalStore*& store,
+        DistributedDB::RdSingleVerNaturalStoreConnection*& connection, DistributedDB::IOption option);
 
-    static void DataBaseCommonGetOperate(DistributedDB::RdSingleVerNaturalStore *&store,
-    DistributedDB::RdSingleVerNaturalStoreConnection *&connection, DistributedDB::IOption option);
+    static void DataBaseCommonGetOperate(DistributedDB::RdSingleVerNaturalStore*& store,
+        DistributedDB::RdSingleVerNaturalStoreConnection*& connection, DistributedDB::IOption option);
 };
 #endif
 #endif // USE_RD_KERNEL

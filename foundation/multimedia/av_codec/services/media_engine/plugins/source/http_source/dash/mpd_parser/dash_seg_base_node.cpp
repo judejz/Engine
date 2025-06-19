@@ -39,7 +39,7 @@ void DashSegBaseNode::ParseNode(std::shared_ptr<XmlParser> xmlParser, std::share
     }
 }
 
-void DashSegBaseNode::GetAttr(const std::string &attrName, std::string &sAttrVal)
+void DashSegBaseNode::GetAttr(const std::string& attrName, std::string& sAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segBaseAttrs_, DASH_SEG_BASE_ATTR_NUM);
     if (index < DASH_SEG_BASE_ATTR_NUM) {
@@ -51,7 +51,7 @@ void DashSegBaseNode::GetAttr(const std::string &attrName, std::string &sAttrVal
     }
 }
 
-void DashSegBaseNode::GetAttr(const std::string &attrName, uint32_t &uiAttrVal)
+void DashSegBaseNode::GetAttr(const std::string& attrName, uint32_t& uiAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segBaseAttrs_, DASH_SEG_BASE_ATTR_NUM);
     if (index < DASH_SEG_BASE_ATTR_NUM) {
@@ -63,7 +63,7 @@ void DashSegBaseNode::GetAttr(const std::string &attrName, uint32_t &uiAttrVal)
     }
 }
 
-void DashSegBaseNode::GetAttr(const std::string &attrName, int32_t &iAttrVal)
+void DashSegBaseNode::GetAttr(const std::string& attrName, int32_t& iAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segBaseAttrs_, DASH_SEG_BASE_ATTR_NUM);
     if (index < DASH_SEG_BASE_ATTR_NUM) {
@@ -75,7 +75,7 @@ void DashSegBaseNode::GetAttr(const std::string &attrName, int32_t &iAttrVal)
     }
 }
 
-void DashSegBaseNode::GetAttr(const std::string &attrName, uint64_t &ullAttrVal)
+void DashSegBaseNode::GetAttr(const std::string& attrName, uint64_t& ullAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segBaseAttrs_, DASH_SEG_BASE_ATTR_NUM);
     if (index < DASH_SEG_BASE_ATTR_NUM) {
@@ -87,7 +87,7 @@ void DashSegBaseNode::GetAttr(const std::string &attrName, uint64_t &ullAttrVal)
     }
 }
 
-void DashSegBaseNode::GetAttr(const std::string &attrName, double &dAttrVal)
+void DashSegBaseNode::GetAttr(const std::string& attrName, double& dAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segBaseAttrs_, DASH_SEG_BASE_ATTR_NUM);
     if (index < DASH_SEG_BASE_ATTR_NUM) {
@@ -98,7 +98,7 @@ void DashSegBaseNode::GetAttr(const std::string &attrName, double &dAttrVal)
         }
     }
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

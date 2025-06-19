@@ -36,25 +36,19 @@ const std::unordered_map<std::string, std::function<std::string(const ListCompos
 };
 
 const std::unordered_map<std::string, std::function<std::unique_ptr<JsonValue>(const ListComposedElement&)>>
-    CREATE_JSON_JSON_VALUE_MAP {
-    { "divider", [](const ListComposedElement& inspector) { return inspector.GetDivider(); } }
-};
+    CREATE_JSON_JSON_VALUE_MAP { { "divider",
+        [](const ListComposedElement& inspector) { return inspector.GetDivider(); } } };
 
-}
+} // namespace
 
 void ListComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("space: ").append(GetSpace()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("initialIndex: ").append(GetInitialIndex()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("listDirection: ").append(GetListDirection()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("editMode: ").append(GetEditMode()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("chainAnimation: ").append(GetChainAnimation()));
+    DumpLog::GetInstance().AddDesc(std::string("space: ").append(GetSpace()));
+    DumpLog::GetInstance().AddDesc(std::string("initialIndex: ").append(GetInitialIndex()));
+    DumpLog::GetInstance().AddDesc(std::string("listDirection: ").append(GetListDirection()));
+    DumpLog::GetInstance().AddDesc(std::string("editMode: ").append(GetEditMode()));
+    DumpLog::GetInstance().AddDesc(std::string("chainAnimation: ").append(GetChainAnimation()));
 }
 
 std::unique_ptr<JsonValue> ListComposedElement::ToJsonObject() const

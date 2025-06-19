@@ -18,12 +18,12 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "TransCoderListenerProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "TransCoderListenerProxy" };
 }
 
 namespace OHOS {
 namespace Media {
-TransCoderListenerProxy::TransCoderListenerProxy(const sptr<IRemoteObject> &impl)
+TransCoderListenerProxy::TransCoderListenerProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardTransCoderListener>(impl)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -34,7 +34,7 @@ TransCoderListenerProxy::~TransCoderListenerProxy()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-void TransCoderListenerProxy::OnError(int32_t errorCode, const std::string &errorMsg)
+void TransCoderListenerProxy::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -64,7 +64,7 @@ void TransCoderListenerProxy::OnInfo(int32_t type, int32_t extra)
     CHECK_AND_RETURN_LOG(error == MSERR_OK, "on info failed, error: %{public}d", error);
 }
 
-TransCoderListenerCallback::TransCoderListenerCallback(const sptr<IStandardTransCoderListener> &listener)
+TransCoderListenerCallback::TransCoderListenerCallback(const sptr<IStandardTransCoderListener>& listener)
     : listener_(listener)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -75,7 +75,7 @@ TransCoderListenerCallback::~TransCoderListenerCallback()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-void TransCoderListenerCallback::OnError(int32_t errorCode, const std::string &errorMsg)
+void TransCoderListenerCallback::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     CHECK_AND_RETURN(listener_ != nullptr);
     listener_->OnError(errorCode, errorMsg);

@@ -18,13 +18,12 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureClient"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureClient" };
 }
 
 namespace OHOS {
 namespace Media {
-std::shared_ptr<ScreenCaptureClient> ScreenCaptureClient::Create(
-    const sptr<IStandardScreenCaptureService> &ipcProxy)
+std::shared_ptr<ScreenCaptureClient> ScreenCaptureClient::Create(const sptr<IStandardScreenCaptureService>& ipcProxy)
 {
     std::shared_ptr<ScreenCaptureClient> screenCapture = std::make_shared<ScreenCaptureClient>(ipcProxy);
 
@@ -36,7 +35,7 @@ std::shared_ptr<ScreenCaptureClient> ScreenCaptureClient::Create(
     return screenCapture;
 }
 
-ScreenCaptureClient::ScreenCaptureClient(const sptr<IStandardScreenCaptureService> &ipcProxy)
+ScreenCaptureClient::ScreenCaptureClient(const sptr<IStandardScreenCaptureService>& ipcProxy)
     : screenCaptureProxy_(ipcProxy)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -45,11 +44,10 @@ ScreenCaptureClient::ScreenCaptureClient(const sptr<IStandardScreenCaptureServic
 int32_t ScreenCaptureClient::CreateListenerObject()
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    listenerStub_ = new(std::nothrow) ScreenCaptureListenerStub();
-    CHECK_AND_RETURN_RET_LOG(listenerStub_ != nullptr, MSERR_NO_MEMORY,
-        "failed to new ScreenCaptureListenerStub object");
-    CHECK_AND_RETURN_RET_LOG(screenCaptureProxy_ != nullptr, MSERR_NO_MEMORY,
-        "Screen Capture service does not exist.");
+    listenerStub_ = new (std::nothrow) ScreenCaptureListenerStub();
+    CHECK_AND_RETURN_RET_LOG(
+        listenerStub_ != nullptr, MSERR_NO_MEMORY, "failed to new ScreenCaptureListenerStub object");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureProxy_ != nullptr, MSERR_NO_MEMORY, "Screen Capture service does not exist.");
 
     sptr<IRemoteObject> object = listenerStub_->AsObject();
     CHECK_AND_RETURN_RET_LOG(object != nullptr, MSERR_NO_MEMORY, "listener object is nullptr");
@@ -67,7 +65,7 @@ ScreenCaptureClient::~ScreenCaptureClient()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int32_t ScreenCaptureClient::SetScreenCaptureCallback(const std::shared_ptr<ScreenCaptureCallBack> &callback)
+int32_t ScreenCaptureClient::SetScreenCaptureCallback(const std::shared_ptr<ScreenCaptureCallBack>& callback)
 {
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, MSERR_NO_MEMORY, "input param callback is nullptr.");
     CHECK_AND_RETURN_RET_LOG(listenerStub_ != nullptr, MSERR_NO_MEMORY, "listenerStub_ is nullptr.");
@@ -151,7 +149,7 @@ int32_t ScreenCaptureClient::InitVideoCap(VideoCaptureInfo videoInfo)
     return screenCaptureProxy_->InitVideoCap(videoInfo);
 }
 
-int32_t ScreenCaptureClient::ExcludeContent(ScreenCaptureContentFilter &contentFilter)
+int32_t ScreenCaptureClient::ExcludeContent(ScreenCaptureContentFilter& contentFilter)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(screenCaptureProxy_ != nullptr, MSERR_NO_MEMORY, "screenCapture service does not exist.");
@@ -179,7 +177,7 @@ int32_t ScreenCaptureClient::ResizeCanvas(int32_t width, int32_t height)
     return screenCaptureProxy_->ResizeCanvas(width, height);
 }
 
-int32_t ScreenCaptureClient::SkipPrivacyMode(std::vector<uint64_t> &windowIDsVec)
+int32_t ScreenCaptureClient::SkipPrivacyMode(std::vector<uint64_t>& windowIDsVec)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(screenCaptureProxy_ != nullptr, MSERR_NO_MEMORY, "screenCapture service does not exist.");
@@ -200,7 +198,6 @@ int32_t ScreenCaptureClient::StartScreenCaptureWithSurface(sptr<Surface> surface
     return screenCaptureProxy_->StartScreenCaptureWithSurface(surface, isPrivacyAuthorityEnabled);
 }
 
-
 int32_t ScreenCaptureClient::StopScreenCapture()
 {
     std::lock_guard<std::mutex> lock(mutex_);
@@ -208,15 +205,15 @@ int32_t ScreenCaptureClient::StopScreenCapture()
     return screenCaptureProxy_->StopScreenCapture();
 }
 
-int32_t ScreenCaptureClient::AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer, AudioCaptureSourceType type)
+int32_t ScreenCaptureClient::AcquireAudioBuffer(std::shared_ptr<AudioBuffer>& audioBuffer, AudioCaptureSourceType type)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(screenCaptureProxy_ != nullptr, MSERR_NO_MEMORY, "screenCapture service does not exist.");
     return screenCaptureProxy_->AcquireAudioBuffer(audioBuffer, type);
 }
 
-int32_t ScreenCaptureClient::AcquireVideoBuffer(sptr<OHOS::SurfaceBuffer> &surfaceBuffer, int32_t &fence,
-                                                int64_t &timestamp, OHOS::Rect &damage)
+int32_t ScreenCaptureClient::AcquireVideoBuffer(
+    sptr<OHOS::SurfaceBuffer>& surfaceBuffer, int32_t& fence, int64_t& timestamp, OHOS::Rect& damage)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(screenCaptureProxy_ != nullptr, MSERR_NO_MEMORY, "screenCapture service does not exist.");

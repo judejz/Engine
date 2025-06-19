@@ -25,14 +25,14 @@ namespace NativeRdb {
 
 class GlobalExpr {
 public:
-    static constexpr bool CALLBACK_LOG_SWITCH = true;       /* Sqlite callback log switch */
-    static constexpr bool DB_AUTO_CHECK = false;       /* Sqlite callback log switch */
-    static constexpr int SOFT_HEAP_LIMIT = 8 * 1024 * 1024; /* 8MB */
-    static constexpr int DB_PAGE_SIZE = 4096;    /* default page size : 4k */
-    static constexpr int DB_JOURNAL_SIZE = 1024 * 1024; /* default file size : 1M */
-    static constexpr int DB_WAL_SIZE_LIMIT_MIN = 20 * 1024 * 1024; /* default wal file maximum size : 20M */
+    static constexpr bool CALLBACK_LOG_SWITCH = true;               /* Sqlite callback log switch */
+    static constexpr bool DB_AUTO_CHECK = false;                    /* Sqlite callback log switch */
+    static constexpr int SOFT_HEAP_LIMIT = 8 * 1024 * 1024;         /* 8MB */
+    static constexpr int DB_PAGE_SIZE = 4096;                       /* default page size : 4k */
+    static constexpr int DB_JOURNAL_SIZE = 1024 * 1024;             /* default file size : 1M */
+    static constexpr int DB_WAL_SIZE_LIMIT_MIN = 20 * 1024 * 1024;  /* default wal file maximum size : 20M */
     static constexpr int DB_WAL_SIZE_LIMIT_MAX = 200 * 1024 * 1024; /* default wal file maximum size : 200M */
-    static constexpr int WAL_AUTO_CHECKPOINT = 100;  /* 100 pages */
+    static constexpr int WAL_AUTO_CHECKPOINT = 100;                 /* 100 pages */
     static constexpr int APP_DEFAULT_UMASK = 0002;
     static constexpr int SQLITE_MAX_COLUMN = 2000;
     static constexpr char ATTACH_BACKUP_SQL[] = "ATTACH ? AS backup KEY ?";
@@ -58,14 +58,14 @@ public:
     SqliteGlobalConfig();
     ~SqliteGlobalConfig();
     static void InitSqliteGlobalConfig();
-    static void Log(const void *data, int err, const char *msg);
+    static void Log(const void* data, int err, const char* msg);
     static std::string GetMemoryDbPath();
     static int GetPageSize();
     static std::string GetSyncMode();
     static int GetJournalFileSize();
     static int GetWalAutoCheckpoint();
     static std::string GetDefaultJournalMode();
-    static int GetDbPath(const RdbStoreConfig &config, std::string &dbPath);
+    static int GetDbPath(const RdbStoreConfig& config, std::string& dbPath);
 };
 
 } // namespace NativeRdb

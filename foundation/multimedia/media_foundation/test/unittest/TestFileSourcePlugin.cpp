@@ -32,9 +32,7 @@ public:
         fileSourcePlugin = std::make_shared<FileSource::FileSourcePlugin>("test");
     }
 
-    void TearDown() override
-    {
-    }
+    void TearDown() override {}
 };
 
 HWTEST_F(TestFileSourcePlugin, test_init, TestSize.Level1)
@@ -57,7 +55,7 @@ HWTEST_F(TestFileSourcePlugin, test_reset, TestSize.Level1)
 
 HWTEST_F(TestFileSourcePlugin, test_set_callback, TestSize.Level1)
 {
-    Callback* cb  = nullptr;
+    Callback* cb = nullptr;
     auto status = fileSourcePlugin->SetCallback(cb);
     EXPECT_EQ(Status::ERROR_UNIMPLEMENTED, status);
     delete cb;

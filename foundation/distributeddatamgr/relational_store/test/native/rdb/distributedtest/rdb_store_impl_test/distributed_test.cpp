@@ -42,7 +42,7 @@ namespace {
 const int MSG_LENGTH = 100;
 constexpr HiLogLabel LABEL = { LOG_CORE, 0, "DistributedTest" };
 static const std::string RDB_TEST_PATH = "/data/test/";
-constexpr const char *PKG_NAME = "rdb_store_distributed_test";
+constexpr const char* PKG_NAME = "rdb_store_distributed_test";
 class DistributedTest : public DistributeTest {
 public:
     static void SetUpTestCase(void);
@@ -62,36 +62,22 @@ std::vector<DmDeviceInfo> DistributedTest::deviceInfos_;
 
 class DMStateCallback : public DeviceStateCallback {
 public:
-    explicit DMStateCallback()
-    {
-    }
-    void OnDeviceOnline(const DmDeviceInfo &deviceInfo) override
-    {
-    }
-    void OnDeviceOffline(const DmDeviceInfo &deviceInfo) override
-    {
-    }
-    void OnDeviceChanged(const DmDeviceInfo &deviceInfo) override
-    {
-    }
-    void OnDeviceReady(const DmDeviceInfo &deviceInfo) override
-    {
-    }
+    explicit DMStateCallback() {}
+    void OnDeviceOnline(const DmDeviceInfo& deviceInfo) override {}
+    void OnDeviceOffline(const DmDeviceInfo& deviceInfo) override {}
+    void OnDeviceChanged(const DmDeviceInfo& deviceInfo) override {}
+    void OnDeviceReady(const DmDeviceInfo& deviceInfo) override {}
 };
 
 class DmDeathCallback : public DmInitCallback {
 public:
-    explicit DmDeathCallback()
-    {
-    }
-    void OnRemoteDied() override
-    {
-    }
+    explicit DmDeathCallback() {}
+    void OnRemoteDied() override {}
 };
 
 void DistributedTest::InitDevManager()
 {
-    auto &deviceManager = DeviceManager::GetInstance();
+    auto& deviceManager = DeviceManager::GetInstance();
     auto deviceInitCallback = std::make_shared<DmDeathCallback>();
     auto deviceCallback = std::make_shared<DMStateCallback>();
     deviceManager.InitDeviceManager(PKG_NAME, deviceInitCallback);
@@ -100,8 +86,8 @@ void DistributedTest::InitDevManager()
 
 class DistributedTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &rdbStore) override;
-    int OnUpgrade(RdbStore &rdbStore, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& rdbStore) override;
+    int OnUpgrade(RdbStore& rdbStore, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -110,12 +96,12 @@ const std::string DistributedTestOpenCallback::CREATE_TABLE_TEST =
                                                                   "name TEXT NOT NULL, age INTEGER, salary "
                                                                   "REAL, blobType BLOB)");
 
-int DistributedTestOpenCallback::OnCreate(RdbStore &store_)
+int DistributedTestOpenCallback::OnCreate(RdbStore& store_)
 {
     return store_.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int DistributedTestOpenCallback::OnUpgrade(RdbStore &store_, int oldVersion, int newVersion)
+int DistributedTestOpenCallback::OnUpgrade(RdbStore& store_, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -143,9 +129,7 @@ void DistributedTest::SetUp(void)
     store_->ExecuteSql("DELETE FROM test");
 }
 
-void DistributedTest::TearDown(void)
-{
-}
+void DistributedTest::TearDown(void) {}
 
 /**
  * @tc.name: RemoteQuery001
@@ -155,11 +139,11 @@ void DistributedTest::TearDown(void)
  */
 HWTEST_F(DistributedTest, RemoteQuery001, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store_ = DistributedTest::store_;
+    std::shared_ptr<RdbStore>& store_ = DistributedTest::store_;
     int ret;
     std::string returvalue;
     std::string msgBuf = "recall function message test.";
-    ret = SendMessage(AGENT_NO::ONE, msgBuf, MSG_LENGTH, [&](const std::string &szreturnbuf, int rlen) -> bool {
+    ret = SendMessage(AGENT_NO::ONE, msgBuf, MSG_LENGTH, [&](const std::string& szreturnbuf, int rlen) -> bool {
         returvalue = szreturnbuf;
         return true;
     });
@@ -220,7 +204,7 @@ HWTEST_F(DistributedTest, ResultSetProxy001, TestSize.Level1)
 }
 } // namespace
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     HiLog::Info(LABEL, "begin");
     g_pDistributetestEnv = new DistributeTestEnvironment("major.desc");

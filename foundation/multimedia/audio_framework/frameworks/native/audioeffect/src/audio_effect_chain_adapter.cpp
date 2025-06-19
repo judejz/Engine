@@ -26,58 +26,58 @@
 using namespace OHOS::AudioStandard;
 
 static std::map<AudioChannelSet, pa_channel_position> chSetToPaPositionMap = {
-    {FRONT_LEFT, PA_CHANNEL_POSITION_FRONT_LEFT},
-    {FRONT_RIGHT, PA_CHANNEL_POSITION_FRONT_RIGHT},
-    {FRONT_CENTER, PA_CHANNEL_POSITION_FRONT_CENTER},
-    {LOW_FREQUENCY, PA_CHANNEL_POSITION_LFE},
-    {SIDE_LEFT, PA_CHANNEL_POSITION_SIDE_LEFT},
-    {SIDE_RIGHT, PA_CHANNEL_POSITION_SIDE_RIGHT},
-    {BACK_LEFT, PA_CHANNEL_POSITION_REAR_LEFT},
-    {BACK_RIGHT, PA_CHANNEL_POSITION_REAR_RIGHT},
-    {FRONT_LEFT_OF_CENTER, PA_CHANNEL_POSITION_FRONT_LEFT_OF_CENTER},
-    {FRONT_RIGHT_OF_CENTER, PA_CHANNEL_POSITION_FRONT_RIGHT_OF_CENTER},
-    {BACK_CENTER, PA_CHANNEL_POSITION_REAR_CENTER},
-    {TOP_CENTER, PA_CHANNEL_POSITION_TOP_CENTER},
-    {TOP_FRONT_LEFT, PA_CHANNEL_POSITION_TOP_FRONT_LEFT},
-    {TOP_FRONT_CENTER, PA_CHANNEL_POSITION_TOP_FRONT_CENTER},
-    {TOP_FRONT_RIGHT, PA_CHANNEL_POSITION_TOP_FRONT_RIGHT},
-    {TOP_BACK_LEFT, PA_CHANNEL_POSITION_TOP_REAR_LEFT},
-    {TOP_BACK_CENTER, PA_CHANNEL_POSITION_TOP_REAR_CENTER},
-    {TOP_BACK_RIGHT, PA_CHANNEL_POSITION_TOP_REAR_RIGHT},
+    { FRONT_LEFT, PA_CHANNEL_POSITION_FRONT_LEFT },
+    { FRONT_RIGHT, PA_CHANNEL_POSITION_FRONT_RIGHT },
+    { FRONT_CENTER, PA_CHANNEL_POSITION_FRONT_CENTER },
+    { LOW_FREQUENCY, PA_CHANNEL_POSITION_LFE },
+    { SIDE_LEFT, PA_CHANNEL_POSITION_SIDE_LEFT },
+    { SIDE_RIGHT, PA_CHANNEL_POSITION_SIDE_RIGHT },
+    { BACK_LEFT, PA_CHANNEL_POSITION_REAR_LEFT },
+    { BACK_RIGHT, PA_CHANNEL_POSITION_REAR_RIGHT },
+    { FRONT_LEFT_OF_CENTER, PA_CHANNEL_POSITION_FRONT_LEFT_OF_CENTER },
+    { FRONT_RIGHT_OF_CENTER, PA_CHANNEL_POSITION_FRONT_RIGHT_OF_CENTER },
+    { BACK_CENTER, PA_CHANNEL_POSITION_REAR_CENTER },
+    { TOP_CENTER, PA_CHANNEL_POSITION_TOP_CENTER },
+    { TOP_FRONT_LEFT, PA_CHANNEL_POSITION_TOP_FRONT_LEFT },
+    { TOP_FRONT_CENTER, PA_CHANNEL_POSITION_TOP_FRONT_CENTER },
+    { TOP_FRONT_RIGHT, PA_CHANNEL_POSITION_TOP_FRONT_RIGHT },
+    { TOP_BACK_LEFT, PA_CHANNEL_POSITION_TOP_REAR_LEFT },
+    { TOP_BACK_CENTER, PA_CHANNEL_POSITION_TOP_REAR_CENTER },
+    { TOP_BACK_RIGHT, PA_CHANNEL_POSITION_TOP_REAR_RIGHT },
     /** Channel layout positions below do not have precise mapped pulseaudio positions */
-    {STEREO_LEFT, PA_CHANNEL_POSITION_FRONT_LEFT},
-    {STEREO_RIGHT, PA_CHANNEL_POSITION_FRONT_RIGHT},
-    {WIDE_LEFT, PA_CHANNEL_POSITION_FRONT_LEFT},
-    {WIDE_RIGHT, PA_CHANNEL_POSITION_FRONT_RIGHT},
-    {SURROUND_DIRECT_LEFT, PA_CHANNEL_POSITION_SIDE_LEFT},
-    {SURROUND_DIRECT_RIGHT, PA_CHANNEL_POSITION_SIDE_LEFT},
-    {BOTTOM_FRONT_CENTER, PA_CHANNEL_POSITION_FRONT_CENTER},
-    {BOTTOM_FRONT_LEFT, PA_CHANNEL_POSITION_FRONT_LEFT},
-    {BOTTOM_FRONT_RIGHT, PA_CHANNEL_POSITION_FRONT_RIGHT},
-    {TOP_SIDE_LEFT, PA_CHANNEL_POSITION_TOP_REAR_LEFT},
-    {TOP_SIDE_RIGHT, PA_CHANNEL_POSITION_TOP_REAR_RIGHT},
-    {LOW_FREQUENCY_2, PA_CHANNEL_POSITION_LFE},
+    { STEREO_LEFT, PA_CHANNEL_POSITION_FRONT_LEFT },
+    { STEREO_RIGHT, PA_CHANNEL_POSITION_FRONT_RIGHT },
+    { WIDE_LEFT, PA_CHANNEL_POSITION_FRONT_LEFT },
+    { WIDE_RIGHT, PA_CHANNEL_POSITION_FRONT_RIGHT },
+    { SURROUND_DIRECT_LEFT, PA_CHANNEL_POSITION_SIDE_LEFT },
+    { SURROUND_DIRECT_RIGHT, PA_CHANNEL_POSITION_SIDE_LEFT },
+    { BOTTOM_FRONT_CENTER, PA_CHANNEL_POSITION_FRONT_CENTER },
+    { BOTTOM_FRONT_LEFT, PA_CHANNEL_POSITION_FRONT_LEFT },
+    { BOTTOM_FRONT_RIGHT, PA_CHANNEL_POSITION_FRONT_RIGHT },
+    { TOP_SIDE_LEFT, PA_CHANNEL_POSITION_TOP_REAR_LEFT },
+    { TOP_SIDE_RIGHT, PA_CHANNEL_POSITION_TOP_REAR_RIGHT },
+    { LOW_FREQUENCY_2, PA_CHANNEL_POSITION_LFE },
 };
 
-int32_t EffectChainManagerProcess(char *sceneType, BufferAttr *bufferAttr)
+int32_t EffectChainManagerProcess(char* sceneType, BufferAttr* bufferAttr)
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, ERR_INVALID_HANDLE, "null audioEffectChainManager");
     std::string sceneTypeString = "";
     if (sceneType) {
         sceneTypeString = sceneType;
     }
-    auto eBufferAttr = std::make_unique<EffectBufferAttr>(bufferAttr->bufIn, bufferAttr->bufOut, bufferAttr->numChanIn,
-        bufferAttr->frameLen);
+    auto eBufferAttr = std::make_unique<EffectBufferAttr>(
+        bufferAttr->bufIn, bufferAttr->bufOut, bufferAttr->numChanIn, bufferAttr->frameLen);
     if (audioEffectChainManager->ApplyAudioEffectChain(sceneTypeString, eBufferAttr) != SUCCESS) {
         return ERROR;
     }
     return SUCCESS;
 }
 
-bool EffectChainManagerExist(const char *sceneType, const char *effectMode, const char *spatializationEnabled)
+bool EffectChainManagerExist(const char* sceneType, const char* effectMode, const char* spatializationEnabled)
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, false, "null audioEffectChainManager");
     std::string sceneTypeString = "";
     if (sceneType) {
@@ -91,13 +91,13 @@ bool EffectChainManagerExist(const char *sceneType, const char *effectMode, cons
     if (spatializationEnabled) {
         spatializationEnabledString = spatializationEnabled;
     }
-    return audioEffectChainManager->ExistAudioEffectChain(sceneTypeString, effectModeString,
-        spatializationEnabledString);
+    return audioEffectChainManager->ExistAudioEffectChain(
+        sceneTypeString, effectModeString, spatializationEnabledString);
 }
 
-int32_t EffectChainManagerCreateCb(const char *sceneType, const char *sessionID)
+int32_t EffectChainManagerCreateCb(const char* sceneType, const char* sessionID)
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, ERR_INVALID_HANDLE, "null audioEffectChainManager");
     std::string sceneTypeString = "";
     std::string sessionIDString = "";
@@ -127,9 +127,9 @@ int32_t EffectChainManagerCreateCb(const char *sceneType, const char *sessionID)
     return SUCCESS;
 }
 
-int32_t EffectChainManagerReleaseCb(const char *sceneType, const char *sessionID)
+int32_t EffectChainManagerReleaseCb(const char* sceneType, const char* sessionID)
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, ERR_INVALID_HANDLE, "null audioEffectChainManager");
     std::string sceneTypeString = "";
     std::string sessionIDString = "";
@@ -159,9 +159,9 @@ int32_t EffectChainManagerReleaseCb(const char *sceneType, const char *sessionID
     return SUCCESS;
 }
 
-int32_t EffectChainManagerMultichannelUpdate(const char *sceneType)
+int32_t EffectChainManagerMultichannelUpdate(const char* sceneType)
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, ERR_INVALID_HANDLE, "null audioEffectChainManager");
     std::string sceneTypeString = "";
     if (sceneType != nullptr && strlen(sceneType)) {
@@ -176,9 +176,9 @@ int32_t EffectChainManagerMultichannelUpdate(const char *sceneType)
     return SUCCESS;
 }
 
-int32_t EffectChainManagerVolumeUpdate(const char *sessionID, const uint32_t volume)
+int32_t EffectChainManagerVolumeUpdate(const char* sessionID, const uint32_t volume)
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, ERR_INVALID_HANDLE, "null audioEffectChainManager");
     std::string sessionIDString = "";
     sessionIDString = sessionID;
@@ -188,7 +188,7 @@ int32_t EffectChainManagerVolumeUpdate(const char *sessionID, const uint32_t vol
     return SUCCESS;
 }
 
-uint32_t ConvertChLayoutToPaChMap(const uint64_t channelLayout, pa_channel_map *paMap)
+uint32_t ConvertChLayoutToPaChMap(const uint64_t channelLayout, pa_channel_map* paMap)
 {
     if (channelLayout == CH_LAYOUT_MONO) {
         pa_channel_map_init_mono(paMap);
@@ -220,9 +220,9 @@ uint32_t ConvertChLayoutToPaChMap(const uint64_t channelLayout, pa_channel_map *
     return channelNum;
 }
 
-int32_t EffectChainManagerSetHdiParam(const char *sceneType, const char *effectMode, bool enabled)
+int32_t EffectChainManagerSetHdiParam(const char* sceneType, const char* effectMode, bool enabled)
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, ERR_INVALID_HANDLE, "null audioEffectChainManager");
     std::string sceneTypeString = "";
     if (sceneType) {
@@ -235,9 +235,9 @@ int32_t EffectChainManagerSetHdiParam(const char *sceneType, const char *effectM
     return audioEffectChainManager->SetHdiParam(sceneTypeString, effectModeString, enabled);
 }
 
-int32_t EffectChainManagerInitCb(const char *sceneType)
+int32_t EffectChainManagerInitCb(const char* sceneType)
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, ERR_INVALID_HANDLE, "null audioEffectChainManager");
     std::string sceneTypeString = "";
     if (sceneType) {
@@ -251,14 +251,14 @@ int32_t EffectChainManagerInitCb(const char *sceneType)
 
 bool EffectChainManagerCheckEffectOffload()
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, false, "null audioEffectChainManager");
     return audioEffectChainManager->GetOffloadEnabled();
 }
 
-int32_t EffectChainManagerAddSessionInfo(const char *sceneType, const char *sessionID, SessionInfoPack pack)
+int32_t EffectChainManagerAddSessionInfo(const char* sceneType, const char* sessionID, SessionInfoPack pack)
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, ERR_INVALID_HANDLE, "null audioEffectChainManager");
 
     uint64_t channelLayoutNum = 0;
@@ -287,9 +287,9 @@ int32_t EffectChainManagerAddSessionInfo(const char *sceneType, const char *sess
     return audioEffectChainManager->SessionInfoMapAdd(sessionIDString, info);
 }
 
-int32_t EffectChainManagerDeleteSessionInfo(const char *sceneType, const char *sessionID)
+int32_t EffectChainManagerDeleteSessionInfo(const char* sceneType, const char* sessionID)
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, ERR_INVALID_HANDLE, "null audioEffectChainManager");
 
     std::string sceneTypeString = "";
@@ -305,54 +305,54 @@ int32_t EffectChainManagerDeleteSessionInfo(const char *sceneType, const char *s
     return audioEffectChainManager->SessionInfoMapDelete(sceneTypeString, sessionIDString);
 }
 
-int32_t EffectChainManagerReturnEffectChannelInfo(const char *sceneType, uint32_t *channels, uint64_t *channelLayout)
+int32_t EffectChainManagerReturnEffectChannelInfo(const char* sceneType, uint32_t* channels, uint64_t* channelLayout)
 {
     if (sceneType == nullptr || channels == nullptr || channelLayout == nullptr) {
         return ERROR;
     }
     std::string sceneTypeString = sceneType;
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
-    uint32_t &chans = *channels;
-    uint64_t &chLayout = *channelLayout;
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    uint32_t& chans = *channels;
+    uint64_t& chLayout = *channelLayout;
     return audioEffectChainManager->ReturnEffectChannelInfo(sceneTypeString, chans, chLayout);
 }
 
-int32_t EffectChainManagerReturnMultiChannelInfo(uint32_t *channels, uint64_t *channelLayout)
+int32_t EffectChainManagerReturnMultiChannelInfo(uint32_t* channels, uint64_t* channelLayout)
 {
     if (channels == nullptr || channelLayout == nullptr) {
         return ERROR;
     }
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     return audioEffectChainManager->ReturnMultiChannelInfo(channels, channelLayout);
 }
 
 bool EffectChainManagerGetSpatializationEnabled()
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, false, "null audioEffectChainManager");
     return audioEffectChainManager->GetCurSpatializationEnabled();
 }
 
 void EffectChainManagerFlush(void)
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_LOG(audioEffectChainManager != nullptr, "null audioEffectChainManager");
     return audioEffectChainManager->ResetEffectBuffer();
 }
 
 void EffectChainManagerEffectUpdate()
 {
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_LOG(audioEffectChainManager != nullptr, "null audioEffectChainManager");
     audioEffectChainManager->UpdateRealAudioEffect();
 }
 
-bool EffectChainManagerSceneCheck(const char *sinkSceneType, const char *sceneType)
+bool EffectChainManagerSceneCheck(const char* sinkSceneType, const char* sceneType)
 {
     if (sceneType == nullptr || sinkSceneType == nullptr) {
         return false;
     }
-    AudioEffectChainManager *audioEffectChainManager = AudioEffectChainManager::GetInstance();
+    AudioEffectChainManager* audioEffectChainManager = AudioEffectChainManager::GetInstance();
     CHECK_AND_RETURN_RET_LOG(audioEffectChainManager != nullptr, false, "null audioEffectChainManager");
     std::string sceneTypeString = sceneType;
     std::string sinkSceneTypeString = sinkSceneType;

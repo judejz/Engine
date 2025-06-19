@@ -26,8 +26,7 @@ namespace {
 constexpr int32_t DEFAULT_POINTER_ID { 0 };
 } // namespace
 
-TabletToolTransformProcessor::TabletToolTransformProcessor(int32_t deviceId)
-    : deviceId_(deviceId) {}
+TabletToolTransformProcessor::TabletToolTransformProcessor(int32_t deviceId) : deviceId_(deviceId) {}
 
 std::shared_ptr<PointerEvent> TabletToolTransformProcessor::OnEvent(struct libinput_event* event)
 {

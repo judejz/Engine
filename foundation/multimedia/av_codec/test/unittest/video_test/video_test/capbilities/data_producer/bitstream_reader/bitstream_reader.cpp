@@ -21,9 +21,9 @@
 #include "av_codec_sample_error.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "BitstreamReader"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "BitstreamReader" };
 constexpr uint8_t AVCC_FRAME_HEAD_LEN = 4;
-constexpr uint8_t ANNEXB_FRAME_HEAD[] = {0, 0, 1};
+constexpr uint8_t ANNEXB_FRAME_HEAD[] = { 0, 0, 1 };
 constexpr uint8_t ANNEXB_FRAME_HEAD_LEN = sizeof(ANNEXB_FRAME_HEAD);
 constexpr uint32_t PREREAD_BUFFER_SIZE = 1 * 1024 * 1024; // 1Mb, must greater than ANNEXB_FRAME_HEAD_LEN
 
@@ -74,20 +74,21 @@ enum HevcNalType {
     HEVC_PREFIX_SEI_NUT = 39,
     HEVC_SUFFIX_SEI_NUT = 40,
 };
-}
+} // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
 namespace Sample {
-int32_t BitstreamReader::FillBuffer(CodecBufferInfo &bufferInfo)
+int32_t BitstreamReader::FillBuffer(CodecBufferInfo& bufferInfo)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    CHECK_AND_RETURN_RET_LOG(inputFile_ != nullptr && inputFile_->is_open(),
-        AVCODEC_SAMPLE_ERR_ERROR, "Input file is not open!");
+    CHECK_AND_RETURN_RET_LOG(
+        inputFile_ != nullptr && inputFile_->is_open(), AVCODEC_SAMPLE_ERR_ERROR, "Input file is not open!");
 
-    auto bufferAddr = static_cast<uint8_t>(sampleInfo_->codecRunMode) & 0b10 ?    // 0b10: AVBuffer mode mask
-        OH_AVBuffer_GetAddr(reinterpret_cast<OH_AVBuffer *>(bufferInfo.buffer)) :
-        OH_AVMemory_GetAddr(reinterpret_cast<OH_AVMemory *>(bufferInfo.buffer));
+    auto bufferAddr = static_cast<uint8_t>(sampleInfo_->codecRunMode) & 0b10
+                          ? // 0b10: AVBuffer mode mask
+                          OH_AVBuffer_GetAddr(reinterpret_cast<OH_AVBuffer*>(bufferInfo.buffer))
+                          : OH_AVMemory_GetAddr(reinterpret_cast<OH_AVMemory*>(bufferInfo.buffer));
     CHECK_AND_RETURN_RET_LOG(bufferAddr != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Got invalid buffer");
 
     do {
@@ -113,14 +114,14 @@ int32_t BitstreamReader::FillBuffer(CodecBufferInfo &bufferInfo)
     return AVCODEC_SAMPLE_ERR_OK;
 }
 
-int32_t BitstreamReader::ReadAvccSample(uint8_t *bufferAddr, int32_t &bufferSize)
+int32_t BitstreamReader::ReadAvccSample(uint8_t* bufferAddr, int32_t& bufferSize)
 {
     uint8_t len[AVCC_FRAME_HEAD_LEN] = {};
-    (void)inputFile_->read(reinterpret_cast<char *>(len), AVCC_FRAME_HEAD_LEN);
+    (void)inputFile_->read(reinterpret_cast<char*>(len), AVCC_FRAME_HEAD_LEN);
     // 0 1 2 3: avcc frame head byte offset; 8 16 24: avcc frame head bit offset
     bufferSize = static_cast<uint32_t>((len[3]) | (len[2] << 8) | (len[1] << 16) | (len[0] << 24));
 
-    (void)inputFile_->read(reinterpret_cast<char *>(bufferAddr + AVCC_FRAME_HEAD_LEN), bufferSize);
+    (void)inputFile_->read(reinterpret_cast<char*>(bufferAddr + AVCC_FRAME_HEAD_LEN), bufferSize);
     if (ANNEXB_INPUT_ONLY) {
         ToAnnexb(bufferAddr);
     }
@@ -129,7 +130,7 @@ int32_t BitstreamReader::ReadAvccSample(uint8_t *bufferAddr, int32_t &bufferSize
     return AVCODEC_SAMPLE_ERR_OK;
 }
 
-int32_t BitstreamReader::ReadAnnexbSample(uint8_t *bufferAddr, int32_t &bufferSize)
+int32_t BitstreamReader::ReadAnnexbSample(uint8_t* bufferAddr, int32_t& bufferSize)
 {
     if (pPrereadBuffer_ >= prereadBufferSize_) {
         PrereadFile();
@@ -150,11 +151,11 @@ int32_t BitstreamReader::ReadAnnexbSample(uint8_t *bufferAddr, int32_t &bufferSi
         CHECK_AND_BREAK((pPrereadBuffer_ == prereadBufferSize_) && !inputFile_->eof());
 
         PrereadFile();
-        ret = memcpy_s(prereadBuffer_.get(), ANNEXB_FRAME_HEAD_LEN,
-            pBuffer - ANNEXB_FRAME_HEAD_LEN, ANNEXB_FRAME_HEAD_LEN);
+        ret = memcpy_s(
+            prereadBuffer_.get(), ANNEXB_FRAME_HEAD_LEN, pBuffer - ANNEXB_FRAME_HEAD_LEN, ANNEXB_FRAME_HEAD_LEN);
         CHECK_AND_RETURN_RET_LOG(ret == EOK, AVCODEC_SAMPLE_ERR_ERROR, "Copy buffer failed");
-        CHECK_AND_CONTINUE(std::search(pBuffer - ANNEXB_FRAME_HEAD_LEN, pBuffer,
-            std::begin(ANNEXB_FRAME_HEAD), std::end(ANNEXB_FRAME_HEAD)) != pBuffer);
+        CHECK_AND_CONTINUE(std::search(pBuffer - ANNEXB_FRAME_HEAD_LEN, pBuffer, std::begin(ANNEXB_FRAME_HEAD),
+                               std::end(ANNEXB_FRAME_HEAD)) != pBuffer);
 
         bufferSize -= ANNEXB_FRAME_HEAD_LEN;
         pBuffer -= ANNEXB_FRAME_HEAD_LEN;
@@ -170,22 +171,21 @@ int32_t BitstreamReader::ReadAnnexbSample(uint8_t *bufferAddr, int32_t &bufferSi
 void BitstreamReader::PrereadFile()
 {
     if (prereadBuffer_ == nullptr) {
-        prereadBuffer_ = std::make_unique<uint8_t []>(PREREAD_BUFFER_SIZE + ANNEXB_FRAME_HEAD_LEN);
+        prereadBuffer_ = std::make_unique<uint8_t[]>(PREREAD_BUFFER_SIZE + ANNEXB_FRAME_HEAD_LEN);
     }
-    inputFile_->read(reinterpret_cast<char *>(
-        prereadBuffer_.get() + ANNEXB_FRAME_HEAD_LEN), PREREAD_BUFFER_SIZE);
+    inputFile_->read(reinterpret_cast<char*>(prereadBuffer_.get() + ANNEXB_FRAME_HEAD_LEN), PREREAD_BUFFER_SIZE);
     prereadBufferSize_ = inputFile_->gcount() + ANNEXB_FRAME_HEAD_LEN;
     pPrereadBuffer_ = ANNEXB_FRAME_HEAD_LEN;
 }
 
-int32_t BitstreamReader::ToAnnexb(uint8_t *bufferAddr)
+int32_t BitstreamReader::ToAnnexb(uint8_t* bufferAddr)
 {
     CHECK_AND_RETURN_RET_LOG(bufferAddr != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Buffer address is null");
 
     bufferAddr[0] = 0;
     bufferAddr[1] = 0;
-    bufferAddr[2] = 0;      // 2: annexB frame head offset 2
-    bufferAddr[3] = 1;      // 3: annexB frame head offset 3
+    bufferAddr[2] = 0; // 2: annexB frame head offset 2
+    bufferAddr[3] = 1; // 3: annexB frame head offset 3
     return AVCODEC_SAMPLE_ERR_OK;
 }
 
@@ -194,10 +194,10 @@ inline uint8_t BitstreamReader::GetNaluType(uint8_t value)
     return sampleInfo_->codecMime == OH_AVCODEC_MIMETYPE_VIDEO_AVC ? (value & 0x1F) : ((value & 0x7E) >> 1);
 }
 
-inline uint8_t BitstreamReader::GetNaluType(const uint8_t *const bufferAddr)
+inline uint8_t BitstreamReader::GetNaluType(const uint8_t* const bufferAddr)
 {
-    auto pos = std::search(bufferAddr, bufferAddr + ANNEXB_FRAME_HEAD_LEN + 1,
-        std::begin(ANNEXB_FRAME_HEAD), std::end(ANNEXB_FRAME_HEAD));
+    auto pos = std::search(
+        bufferAddr, bufferAddr + ANNEXB_FRAME_HEAD_LEN + 1, std::begin(ANNEXB_FRAME_HEAD), std::end(ANNEXB_FRAME_HEAD));
     return GetNaluType(*(pos + ANNEXB_FRAME_HEAD_LEN));
 }
 
@@ -235,6 +235,6 @@ bool BitstreamReader::IsEOS()
 {
     return (pPrereadBuffer_ == prereadBufferSize_) && (inputFile_->peek() == EOF);
 }
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS

@@ -27,7 +27,7 @@ namespace {
 constexpr int32_t MAX_LINES = 2;
 const char MORE[] = "common.more";
 
-}
+} // namespace
 
 DOMToolBarItem::DOMToolBarItem(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -260,13 +260,13 @@ RefPtr<OptionComponent> DOMToolBarItem::BuildOptionComponent()
 {
     RefPtr<OptionComponent> optionComponent;
     if (!value_.empty()) {
-            RefPtr<TextComponent> textComponent = AceType::MakeRefPtr<TextComponent>(value_);
-            if (!optionComponent) {
-                optionComponent = AceType::MakeRefPtr<OptionComponent>();
-            }
-            optionComponent->SetText(textComponent);
-            optionComponent->SetValue(value_);
-            optionComponent->SetClickEventForToolBarItem(clickEventId_);
+        RefPtr<TextComponent> textComponent = AceType::MakeRefPtr<TextComponent>(value_);
+        if (!optionComponent) {
+            optionComponent = AceType::MakeRefPtr<OptionComponent>();
+        }
+        optionComponent->SetText(textComponent);
+        optionComponent->SetValue(value_);
+        optionComponent->SetClickEventForToolBarItem(clickEventId_);
     }
     return optionComponent;
 }

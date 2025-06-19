@@ -20,13 +20,13 @@
 #include "soundpool.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SOUNDPOOL, "SoundPool"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SOUNDPOOL, "SoundPool" };
 }
 
 namespace OHOS {
 namespace Media {
-std::shared_ptr<ISoundPool> SoundPoolFactory::CreateSoundPool(int maxStreams,
-    AudioStandard::AudioRendererInfo audioRenderInfo)
+std::shared_ptr<ISoundPool> SoundPoolFactory::CreateSoundPool(
+    int maxStreams, AudioStandard::AudioRendererInfo audioRenderInfo)
 {
     std::shared_ptr<SoundPool> impl;
     if (!SoundPool::CheckInitParam(maxStreams, audioRenderInfo)) {
@@ -67,11 +67,11 @@ bool SoundPool::CheckInitParam(int maxStreams, AudioStandard::AudioRendererInfo 
     if (maxStreams <= 0) {
         return false;
     }
-    if (audioRenderInfo.contentType < AudioStandard::CONTENT_TYPE_UNKNOWN
-        || audioRenderInfo.contentType > AudioStandard::CONTENT_TYPE_ULTRASONIC
-        || audioRenderInfo.streamUsage < AudioStandard::STREAM_USAGE_UNKNOWN
-        || audioRenderInfo.streamUsage > AudioStandard::STREAM_USAGE_VOICE_MODEM_COMMUNICATION
-        || audioRenderInfo.rendererFlags < 0 || audioRenderInfo.rendererFlags > 1) {
+    if (audioRenderInfo.contentType < AudioStandard::CONTENT_TYPE_UNKNOWN ||
+        audioRenderInfo.contentType > AudioStandard::CONTENT_TYPE_ULTRASONIC ||
+        audioRenderInfo.streamUsage < AudioStandard::STREAM_USAGE_UNKNOWN ||
+        audioRenderInfo.streamUsage > AudioStandard::STREAM_USAGE_VOICE_MODEM_COMMUNICATION ||
+        audioRenderInfo.rendererFlags < 0 || audioRenderInfo.rendererFlags > 1) {
         return false;
     }
     return true;
@@ -169,8 +169,8 @@ int32_t SoundPool::SetVolume(int32_t streamID, float leftVolume, float rightVolu
     if (!CheckVolumeVaild(&leftVolume, &rightVolume)) {
         return MSERR_INVALID_VAL;
     }
-    MEDIA_LOGI("SoundPool::SetVolume streamID:%{public}d, leftVolume:%{public}f, rightVolume:%{public}f",
-        streamID, leftVolume, rightVolume);
+    MEDIA_LOGI("SoundPool::SetVolume streamID:%{public}d, leftVolume:%{public}f, rightVolume:%{public}f", streamID,
+        leftVolume, rightVolume);
     CHECK_AND_RETURN_RET_LOG(streamIdManager_ != nullptr, MSERR_INVALID_VAL, "sound pool have released.");
     std::lock_guard lock(soundPoolLock_);
     if (std::shared_ptr<CacheBuffer> cacheBuffer = streamIdManager_->FindCacheBuffer(streamID)) {
@@ -186,7 +186,7 @@ int32_t SoundPool::Unload(int32_t soundID)
     CHECK_AND_RETURN_RET_LOG(streamIdManager_ != nullptr, -1, "sound pool have released.");
     CHECK_AND_RETURN_RET_LOG(soundIDManager_ != nullptr, -1, "sound id manager have released.");
     if (std::shared_ptr<CacheBuffer> cacheBuffer =
-        streamIdManager_->FindCacheBuffer(streamIdManager_->GetStreamIDBySoundID(soundID))) {
+            streamIdManager_->FindCacheBuffer(streamIdManager_->GetStreamIDBySoundID(soundID))) {
         cacheBuffer->Release();
     }
     return soundIDManager_->Unload(soundID);
@@ -217,34 +217,36 @@ int32_t SoundPool::ReleaseInner()
     return MSERR_OK;
 }
 
-int32_t SoundPool::SetSoundPoolCallback(const std::shared_ptr<ISoundPoolCallback> &soundPoolCallback)
+int32_t SoundPool::SetSoundPoolCallback(const std::shared_ptr<ISoundPoolCallback>& soundPoolCallback)
 {
     MEDIA_LOGI("SoundPool::%{public}s", __func__);
-    if (soundIDManager_ != nullptr) soundIDManager_->SetCallback(soundPoolCallback);
-    if (streamIdManager_ != nullptr) streamIdManager_->SetCallback(soundPoolCallback);
+    if (soundIDManager_ != nullptr)
+        soundIDManager_->SetCallback(soundPoolCallback);
+    if (streamIdManager_ != nullptr)
+        streamIdManager_->SetCallback(soundPoolCallback);
     callback_ = soundPoolCallback;
     return MSERR_OK;
 }
 
 int32_t SoundPool::SetSoundPoolFrameWriteCallback(
-    const std::shared_ptr<ISoundPoolFrameWriteCallback> &frameWriteCallback)
+    const std::shared_ptr<ISoundPoolFrameWriteCallback>& frameWriteCallback)
 {
     MEDIA_LOGI("SoundPool::%{public}s", __func__);
-    if (streamIdManager_ != nullptr) streamIdManager_->SetFrameWriteCallback(frameWriteCallback);
+    if (streamIdManager_ != nullptr)
+        streamIdManager_->SetFrameWriteCallback(frameWriteCallback);
     frameWriteCallback_ = frameWriteCallback;
     return MSERR_OK;
 }
 
-bool SoundPool::CheckVolumeVaild(float *leftVol, float *rightVol)
+bool SoundPool::CheckVolumeVaild(float* leftVol, float* rightVol)
 {
-    if (*leftVol != std::clamp(*leftVol, 0.f, 1.f) ||
-        *rightVol != std::clamp(*rightVol, 0.f, 1.f)) {
+    if (*leftVol != std::clamp(*leftVol, 0.f, 1.f) || *rightVol != std::clamp(*rightVol, 0.f, 1.f)) {
         MEDIA_LOGI("volume l=%{public}f r=%{public}f out of (0.f, 1.f) bounds, using 1.f", *leftVol, *rightVol);
         *leftVol = *rightVol = 1.f;
     }
     if (*leftVol != *rightVol) {
-        MEDIA_LOGI("left volume %{public}f set not eq the right volume %{public}f ,use the left volume",
-            *leftVol, *rightVol);
+        MEDIA_LOGI(
+            "left volume %{public}f set not eq the right volume %{public}f ,use the left volume", *leftVol, *rightVol);
         *rightVol = *leftVol;
     }
     return true;

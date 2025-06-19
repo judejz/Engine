@@ -52,7 +52,6 @@ T GetData()
     return object;
 }
 
-
 bool TestProperty(const uint8_t* data, size_t size)
 {
     if (data == nullptr) {
@@ -79,4 +78,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::Rosen::TestProperty(data, size);
     return 0;
 }
-

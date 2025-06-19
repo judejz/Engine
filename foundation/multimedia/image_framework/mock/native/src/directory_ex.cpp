@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "directory_ex.h"
 #include <dirent.h>
 #include <iostream>
@@ -70,13 +69,13 @@ void GetDirFiles(const string& path, vector<string>& files)
 {
     struct stat info = { 0 };
     string pathStringWithDelimiter;
-    DIR *dir = opendir(path.c_str());
+    DIR* dir = opendir(path.c_str());
     if (dir == nullptr) {
         return;
     }
 
     while (true) {
-        struct dirent *ptr = readdir(dir);
+        struct dirent* ptr = readdir(dir);
         if (ptr == nullptr) {
             break;
         }
@@ -106,7 +105,7 @@ bool PathToRealPath(const string& path, string& realPath)
         return false;
     }
 
-    char tmpPath[PATH_MAX] = {0};
+    char tmpPath[PATH_MAX] = { 0 };
 
 #ifdef _WIN32
     if (_fullpath(tmpPath, path.c_str(), PATH_MAX) == NULL) {

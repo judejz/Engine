@@ -49,6 +49,7 @@ public:
     {
         drawingProxy_ = proxy;
     }
+
 protected:
     DrawingProxy* drawingProxy_;
 };

@@ -20,12 +20,9 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-SyncerProxy::SyncerProxy()
-    : syncer_(nullptr)
-{
-}
+SyncerProxy::SyncerProxy() : syncer_(nullptr) {}
 
-int SyncerProxy::Initialize(ISyncInterface *syncInterface, bool isNeedActive)
+int SyncerProxy::Initialize(ISyncInterface* syncInterface, bool isNeedActive)
 {
     if (syncInterface == nullptr) {
         return -E_INVALID_ARGS;
@@ -54,9 +51,9 @@ int SyncerProxy::Close(bool isClosedOperation)
     return syncer_->Close(isClosedOperation);
 }
 
-int SyncerProxy::Sync(const std::vector<std::string> &devices, int mode,
-    const std::function<void(const std::map<std::string, int> &)> &onComplete,
-    const std::function<void(void)> &onFinalize, bool wait)
+int SyncerProxy::Sync(const std::vector<std::string>& devices, int mode,
+    const std::function<void(const std::map<std::string, int>&)>& onComplete,
+    const std::function<void(void)>& onFinalize, bool wait)
 {
     if (syncer_ == nullptr) {
         return -E_NOT_INIT;
@@ -64,7 +61,7 @@ int SyncerProxy::Sync(const std::vector<std::string> &devices, int mode,
     return syncer_->Sync(devices, mode, onComplete, onFinalize, wait);
 }
 
-int SyncerProxy::Sync(const SyncParma &parma, uint64_t connectionId)
+int SyncerProxy::Sync(const SyncParma& parma, uint64_t connectionId)
 {
     if (syncer_ == nullptr) {
         return -E_NOT_INIT;
@@ -104,13 +101,12 @@ void SyncerProxy::EnableAutoSync(bool enable)
     syncer_->EnableAutoSync(enable);
 }
 
-int SyncerProxy::EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash)
+int SyncerProxy::EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash)
 {
     return EraseDeviceWaterMark(deviceId, isNeedHash, "");
 }
 
-int SyncerProxy::EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash,
-    const std::string &tableName)
+int SyncerProxy::EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash, const std::string& tableName)
 {
     if (syncer_ == nullptr) {
         LOGE("[SyncerProxy] Syncer no init, unknown rule to erase waterMark!");
@@ -127,7 +123,7 @@ void SyncerProxy::LocalDataChanged(int notifyEvent)
     syncer_->LocalDataChanged(notifyEvent);
 }
 
-int SyncerProxy::GetQueuedSyncSize(int *queuedSyncSize) const
+int SyncerProxy::GetQueuedSyncSize(int* queuedSyncSize) const
 {
     if (syncer_ == nullptr) {
         return -E_NOT_INIT;
@@ -135,7 +131,7 @@ int SyncerProxy::GetQueuedSyncSize(int *queuedSyncSize) const
     return syncer_->GetQueuedSyncSize(queuedSyncSize);
 }
 
-int SyncerProxy::SetQueuedSyncLimit(const int *queuedSyncLimit)
+int SyncerProxy::SetQueuedSyncLimit(const int* queuedSyncLimit)
 {
     if (syncer_ == nullptr) {
         return -E_NOT_INIT;
@@ -143,7 +139,7 @@ int SyncerProxy::SetQueuedSyncLimit(const int *queuedSyncLimit)
     return syncer_->SetQueuedSyncLimit(queuedSyncLimit);
 }
 
-int SyncerProxy::GetQueuedSyncLimit(int *queuedSyncLimit) const
+int SyncerProxy::GetQueuedSyncLimit(int* queuedSyncLimit) const
 {
     if (syncer_ == nullptr) {
         return -E_NOT_INIT;
@@ -167,7 +163,7 @@ int SyncerProxy::EnableManualSync(void)
     return syncer_->EnableManualSync();
 }
 
-int SyncerProxy::GetLocalIdentity(std::string &outTarget) const
+int SyncerProxy::GetLocalIdentity(std::string& outTarget) const
 {
     if (syncer_ == nullptr) {
         return -E_NOT_INIT;
@@ -191,7 +187,7 @@ int SyncerProxy::SetSyncRetry(bool isRetry)
     return syncer_->SetSyncRetry(isRetry);
 }
 
-int SyncerProxy::SetEqualIdentifier(const std::string &identifier, const std::vector<std::string> &targets)
+int SyncerProxy::SetEqualIdentifier(const std::string& identifier, const std::vector<std::string>& targets)
 {
     if (syncer_ == nullptr) {
         return -E_NOT_INIT;
@@ -215,8 +211,8 @@ SyncerBasicInfo SyncerProxy::DumpSyncerBasicInfo()
     return syncer_->DumpSyncerBasicInfo();
 }
 
-int SyncerProxy::RemoteQuery(const std::string &device, const RemoteCondition &condition,
-    uint64_t timeout, uint64_t connectionId, std::shared_ptr<ResultSet> &result)
+int SyncerProxy::RemoteQuery(const std::string& device, const RemoteCondition& condition, uint64_t timeout,
+    uint64_t connectionId, std::shared_ptr<ResultSet>& result)
 {
     if (syncer_ == nullptr) {
         return -E_NOT_INIT;
@@ -224,7 +220,7 @@ int SyncerProxy::RemoteQuery(const std::string &device, const RemoteCondition &c
     return syncer_->RemoteQuery(device, condition, timeout, connectionId, result);
 }
 
-int SyncerProxy::GetSyncDataSize(const std::string &device, size_t &size) const
+int SyncerProxy::GetSyncDataSize(const std::string& device, size_t& size) const
 {
     if (syncer_ == nullptr) {
         return -E_NOT_INIT;
@@ -232,7 +228,7 @@ int SyncerProxy::GetSyncDataSize(const std::string &device, size_t &size) const
     return syncer_->GetSyncDataSize(device, size);
 }
 
-int SyncerProxy::GetHashDeviceId(const std::string &clientId, std::string &hashDevId) const
+int SyncerProxy::GetHashDeviceId(const std::string& clientId, std::string& hashDevId) const
 {
     if (syncer_ == nullptr) {
         return -E_NOT_INIT;
@@ -240,7 +236,7 @@ int SyncerProxy::GetHashDeviceId(const std::string &clientId, std::string &hashD
     return syncer_->GetHashDeviceId(clientId, hashDevId);
 }
 
-int SyncerProxy::GetWatermarkInfo(const std::string &device, WatermarkInfo &info)
+int SyncerProxy::GetWatermarkInfo(const std::string& device, WatermarkInfo& info)
 {
     if (syncer_ == nullptr) {
         return -E_NOT_INIT;

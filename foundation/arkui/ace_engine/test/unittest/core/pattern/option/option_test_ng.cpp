@@ -585,10 +585,10 @@ HWTEST_F(OptionTestNg, OptionLayoutTest004, TestSize.Level1)
 }
 
 /**
-* @tc.name: CreatePasteButton001
-* @tc.desc: Test OptionView whether the created node tag is a pastebutton
-* @tc.type: FUNC
-*/
+ * @tc.name: CreatePasteButton001
+ * @tc.desc: Test OptionView whether the created node tag is a pastebutton
+ * @tc.type: FUNC
+ */
 HWTEST_F(OptionTestNg, CreatePasteButton001, TestSize.Level1)
 {
     /**

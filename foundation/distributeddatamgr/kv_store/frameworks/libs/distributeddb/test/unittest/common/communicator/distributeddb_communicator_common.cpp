@@ -23,7 +23,7 @@
 using namespace std;
 using namespace DistributedDB;
 
-bool SetUpEnv(EnvHandle &inEnv, const string &inName, const std::shared_ptr<DBStatusAdapter> &adapter)
+bool SetUpEnv(EnvHandle& inEnv, const string& inName, const std::shared_ptr<DBStatusAdapter>& adapter)
 {
     if (inEnv.adapterHandle != nullptr || inEnv.commAggrHandle != nullptr) {
         LOGI("[UT][Common][SetUp] Already Setup for %s", inName.c_str());
@@ -51,12 +51,12 @@ bool SetUpEnv(EnvHandle &inEnv, const string &inName, const std::shared_ptr<DBSt
     return true;
 }
 
-bool SetUpEnv(EnvHandle &inEnv, const string &inName)
+bool SetUpEnv(EnvHandle& inEnv, const string& inName)
 {
     return SetUpEnv(inEnv, inName, nullptr);
 }
 
-void TearDownEnv(EnvHandle &inEnv)
+void TearDownEnv(EnvHandle& inEnv)
 {
     if (inEnv.commAggrHandle != nullptr) {
         inEnv.commAggrHandle->Finalize();
@@ -73,13 +73,13 @@ void TearDownEnv(EnvHandle &inEnv)
 static void RegFuncForTinyMsg()
 {
     TransformFunc funcForTinyMsg;
-    funcForTinyMsg.computeFunc = [](const Message *inMsg)->uint32_t{return TINY_SIZE;};
-    funcForTinyMsg.serializeFunc = [](uint8_t *buffer, uint32_t length, const Message *inMsg)->int{
-        const RegedTinyObject *outObj = inMsg->GetObject<RegedTinyObject>();
+    funcForTinyMsg.computeFunc = [](const Message* inMsg) -> uint32_t { return TINY_SIZE; };
+    funcForTinyMsg.serializeFunc = [](uint8_t* buffer, uint32_t length, const Message* inMsg) -> int {
+        const RegedTinyObject* outObj = inMsg->GetObject<RegedTinyObject>();
         EXPECT_NE(outObj, nullptr);
         return E_OK;
     };
-    funcForTinyMsg.deserializeFunc = [](const uint8_t *buffer, uint32_t length, Message *inMsg)->int{
+    funcForTinyMsg.deserializeFunc = [](const uint8_t* buffer, uint32_t length, Message* inMsg) -> int {
         int errCode = inMsg->SetCopiedObject(RegedTinyObject());
         EXPECT_EQ(errCode, E_OK);
         return E_OK;
@@ -91,13 +91,13 @@ static void RegFuncForTinyMsg()
 static void RegFuncForHugeMsg()
 {
     TransformFunc funcForHugeMsg;
-    funcForHugeMsg.computeFunc = [](const Message *inMsg)->uint32_t{return HUGE_SIZE;};
-    funcForHugeMsg.serializeFunc = [](uint8_t *buffer, uint32_t length, const Message *inMsg)->int{
-        const RegedHugeObject *outObj = inMsg->GetObject<RegedHugeObject>();
+    funcForHugeMsg.computeFunc = [](const Message* inMsg) -> uint32_t { return HUGE_SIZE; };
+    funcForHugeMsg.serializeFunc = [](uint8_t* buffer, uint32_t length, const Message* inMsg) -> int {
+        const RegedHugeObject* outObj = inMsg->GetObject<RegedHugeObject>();
         EXPECT_NE(outObj, nullptr);
         return E_OK;
     };
-    funcForHugeMsg.deserializeFunc = [](const uint8_t *buffer, uint32_t length, Message *inMsg)->int{
+    funcForHugeMsg.deserializeFunc = [](const uint8_t* buffer, uint32_t length, Message* inMsg) -> int {
         int errCode = inMsg->SetCopiedObject(RegedHugeObject());
         EXPECT_EQ(errCode, E_OK);
         return E_OK;
@@ -109,15 +109,15 @@ static void RegFuncForHugeMsg()
 static void RegFuncForGiantMsg()
 {
     TransformFunc funcForGiantMsg;
-    funcForGiantMsg.computeFunc = [](const Message *inMsg)->uint32_t{
-        const RegedGiantObject *outObj = inMsg->GetObject<RegedGiantObject>();
+    funcForGiantMsg.computeFunc = [](const Message* inMsg) -> uint32_t {
+        const RegedGiantObject* outObj = inMsg->GetObject<RegedGiantObject>();
         if (outObj == nullptr) {
             return 0;
         }
         return outObj->rawData_.size();
     };
-    funcForGiantMsg.serializeFunc = [](uint8_t *buffer, uint32_t length, const Message *inMsg)->int{
-        const RegedGiantObject *outObj = inMsg->GetObject<RegedGiantObject>();
+    funcForGiantMsg.serializeFunc = [](uint8_t* buffer, uint32_t length, const Message* inMsg) -> int {
+        const RegedGiantObject* outObj = inMsg->GetObject<RegedGiantObject>();
         if (outObj == nullptr) {
             return -E_INVALID_ARGS;
         }
@@ -130,8 +130,8 @@ static void RegFuncForGiantMsg()
         }
         return E_OK;
     };
-    funcForGiantMsg.deserializeFunc = [](const uint8_t *buffer, uint32_t length, Message *inMsg)->int{
-        RegedGiantObject *obj = new (nothrow) RegedGiantObject();
+    funcForGiantMsg.deserializeFunc = [](const uint8_t* buffer, uint32_t length, Message* inMsg) -> int {
+        RegedGiantObject* obj = new (nothrow) RegedGiantObject();
         if (obj == nullptr) {
             return -E_OUT_OF_MEMORY;
         }
@@ -155,13 +155,13 @@ static void RegFuncForGiantMsg()
 static void RegFuncForOverSizeMsg()
 {
     TransformFunc funcForOverSizeMsg;
-    funcForOverSizeMsg.computeFunc = [](const Message *inMsg)->uint32_t{return OVER_SIZE;};
-    funcForOverSizeMsg.serializeFunc = [](uint8_t *buffer, uint32_t length, const Message *inMsg)->int{
-        const RegedOverSizeObject *outObj = inMsg->GetObject<RegedOverSizeObject>();
+    funcForOverSizeMsg.computeFunc = [](const Message* inMsg) -> uint32_t { return OVER_SIZE; };
+    funcForOverSizeMsg.serializeFunc = [](uint8_t* buffer, uint32_t length, const Message* inMsg) -> int {
+        const RegedOverSizeObject* outObj = inMsg->GetObject<RegedOverSizeObject>();
         EXPECT_NE(outObj, nullptr);
         return E_OK;
     };
-    funcForOverSizeMsg.deserializeFunc = [](const uint8_t *buffer, uint32_t length, Message *inMsg)->int{
+    funcForOverSizeMsg.deserializeFunc = [](const uint8_t* buffer, uint32_t length, Message* inMsg) -> int {
         int errCode = inMsg->SetCopiedObject(RegedOverSizeObject());
         EXPECT_EQ(errCode, E_OK);
         return E_OK;
@@ -178,14 +178,14 @@ void DoRegTransformFunction()
     RegFuncForOverSizeMsg();
 }
 
-Message *BuildRegedTinyMessage()
+Message* BuildRegedTinyMessage()
 {
-    RegedTinyObject *obj = new (nothrow) RegedTinyObject();
+    RegedTinyObject* obj = new (nothrow) RegedTinyObject();
     if (obj == nullptr) {
         return nullptr;
     }
 
-    Message *outMsg = new (nothrow) Message(REGED_TINY_MSG_ID);
+    Message* outMsg = new (nothrow) Message(REGED_TINY_MSG_ID);
     if (outMsg == nullptr) {
         delete obj;
         obj = nullptr;
@@ -207,14 +207,14 @@ Message *BuildRegedTinyMessage()
     return outMsg;
 }
 
-Message *BuildRegedHugeMessage()
+Message* BuildRegedHugeMessage()
 {
-    RegedHugeObject *obj = new (nothrow) RegedHugeObject();
+    RegedHugeObject* obj = new (nothrow) RegedHugeObject();
     if (obj == nullptr) {
         return nullptr;
     }
 
-    Message *outMsg = new (nothrow) Message(REGED_HUGE_MSG_ID);
+    Message* outMsg = new (nothrow) Message(REGED_HUGE_MSG_ID);
     if (outMsg == nullptr) {
         delete obj;
         return nullptr;
@@ -236,19 +236,19 @@ Message *BuildRegedHugeMessage()
 }
 
 // length should be a multiple of four
-Message *BuildRegedGiantMessage(uint32_t length)
+Message* BuildRegedGiantMessage(uint32_t length)
 {
     uint32_t count = length / sizeof(uint32_t);
     if (count == 0) {
         return nullptr;
     }
 
-    RegedGiantObject *obj = new (nothrow) RegedGiantObject();
+    RegedGiantObject* obj = new (nothrow) RegedGiantObject();
     if (obj == nullptr) {
         return nullptr;
     }
 
-    Message *outMsg = new (nothrow) Message(REGED_GIANT_MSG_ID);
+    Message* outMsg = new (nothrow) Message(REGED_GIANT_MSG_ID);
     if (outMsg == nullptr) {
         delete obj;
         obj = nullptr;
@@ -256,7 +256,7 @@ Message *BuildRegedGiantMessage(uint32_t length)
     }
 
     obj->rawData_.resize(count * sizeof(uint32_t));
-    auto dataPtr = reinterpret_cast<uint32_t *>(&(obj->rawData_[0]));
+    auto dataPtr = reinterpret_cast<uint32_t*>(&(obj->rawData_[0]));
     uint32_t value = 0;
     while (value < count) {
         *dataPtr++ = value++;
@@ -277,14 +277,14 @@ Message *BuildRegedGiantMessage(uint32_t length)
     return outMsg;
 }
 
-Message *BuildRegedOverSizeMessage()
+Message* BuildRegedOverSizeMessage()
 {
-    RegedOverSizeObject *obj = new (nothrow) RegedOverSizeObject();
+    RegedOverSizeObject* obj = new (nothrow) RegedOverSizeObject();
     if (obj == nullptr) {
         return nullptr;
     }
 
-    Message *outMsg = new (nothrow) Message(REGED_OVERSIZE_MSG_ID);
+    Message* outMsg = new (nothrow) Message(REGED_OVERSIZE_MSG_ID);
     if (outMsg == nullptr) {
         delete obj;
         return nullptr;
@@ -305,14 +305,14 @@ Message *BuildRegedOverSizeMessage()
     return outMsg;
 }
 
-Message *BuildUnRegedTinyMessage()
+Message* BuildUnRegedTinyMessage()
 {
-    UnRegedTinyObject *obj = new (nothrow) UnRegedTinyObject();
+    UnRegedTinyObject* obj = new (nothrow) UnRegedTinyObject();
     if (obj == nullptr) {
         return nullptr;
     }
 
-    Message *outMsg = new (nothrow) Message(UNREGED_TINY_MSG_ID);
+    Message* outMsg = new (nothrow) Message(UNREGED_TINY_MSG_ID);
     if (outMsg == nullptr) {
         delete obj;
         return nullptr;
@@ -333,13 +333,13 @@ Message *BuildUnRegedTinyMessage()
     return outMsg;
 }
 
-bool RegedGiantObject::CheckEqual(const RegedGiantObject &inLeft, const RegedGiantObject &inRight)
+bool RegedGiantObject::CheckEqual(const RegedGiantObject& inLeft, const RegedGiantObject& inRight)
 {
     if (inLeft.rawData_.size() != inRight.rawData_.size()) {
         return false;
     }
     uint32_t index = 0;
-    for (const auto &left : inLeft.rawData_) {
+    for (const auto& left : inLeft.rawData_) {
         uint8_t right = inRight.rawData_[index];
         if (left != right) {
             LOGE("[RegedGiantObject][CheckEqual] RawData unequal at index=%u", index);

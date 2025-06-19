@@ -35,10 +35,8 @@ constexpr int32_t WHAT_ERROR = 3;
 
 constexpr int32_t TUPLE_POS_0 = 0;
 constexpr int32_t TUPLE_POS_1 = 1;
-}
-HiTransCoderCallbackLooper::HiTransCoderCallbackLooper()
-{
-}
+} // namespace
+HiTransCoderCallbackLooper::HiTransCoderCallbackLooper() {}
 
 HiTransCoderCallbackLooper::~HiTransCoderCallbackLooper()
 {
@@ -132,17 +130,17 @@ void HiTransCoderCallbackLooper::DoReportMediaProgress()
     }
     isDropMediaProgress_ = false;
     FALSE_RETURN(reportMediaProgress_);
-    Enqueue(std::make_shared<Event>(WHAT_MEDIA_PROGRESS,
-        SteadyClock::GetCurrentTimeMs() + reportProgressIntervalMs_, Any()));
+    Enqueue(std::make_shared<Event>(
+        WHAT_MEDIA_PROGRESS, SteadyClock::GetCurrentTimeMs() + reportProgressIntervalMs_, Any()));
 }
 
 void HiTransCoderCallbackLooper::OnError(TransCoderErrorType errorType, int32_t errorCode)
 {
-    Enqueue(std::make_shared<HiTransCoderCallbackLooper::Event>(WHAT_ERROR, SteadyClock::GetCurrentTimeMs(),
-    std::make_pair(errorType, errorCode)));
+    Enqueue(std::make_shared<HiTransCoderCallbackLooper::Event>(
+        WHAT_ERROR, SteadyClock::GetCurrentTimeMs(), std::make_pair(errorType, errorCode)));
 }
 
-void HiTransCoderCallbackLooper::DoReportError(const Any &error)
+void HiTransCoderCallbackLooper::DoReportError(const Any& error)
 {
     OHOS::Media::AutoLock lock(loopMutex_);
     auto obs = obs_.lock();
@@ -155,8 +153,8 @@ void HiTransCoderCallbackLooper::DoReportError(const Any &error)
 
 void HiTransCoderCallbackLooper::OnInfo(TransCoderOnInfoType type, int32_t extra)
 {
-    Enqueue(std::make_shared<HiTransCoderCallbackLooper::Event>(WHAT_INFO, SteadyClock::GetCurrentTimeMs(),
-        std::make_tuple(type, extra)));
+    Enqueue(std::make_shared<HiTransCoderCallbackLooper::Event>(
+        WHAT_INFO, SteadyClock::GetCurrentTimeMs(), std::make_tuple(type, extra)));
 }
 
 void HiTransCoderCallbackLooper::DoReportInfo(const Any& info)
@@ -192,9 +190,7 @@ void HiTransCoderCallbackLooper::Enqueue(const std::shared_ptr<HiTransCoderCallb
         MEDIA_LOG_I("invalid event");
     }
     int64_t delayUs = (event->whenMs - SteadyClock::GetCurrentTimeMs()) * 1000;
-    task_->SubmitJob([this, event]() {
-            LoopOnce(event);
-        }, delayUs);
+    task_->SubmitJob([this, event]() { LoopOnce(event); }, delayUs);
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

@@ -20,10 +20,10 @@
 #include "player_xcollie.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MediaServiceStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MediaServiceStub" };
 const std::string TASK_NAME = "OHOS::Media::MediaServiceStub::GetSystemAbility";
 const int32_t TIME_OUT_SECOND = 30; // time out is 30 senconds
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -35,14 +35,13 @@ MediaServiceStub::MediaServiceStub()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
 
-MediaServiceStub::~MediaServiceStub()
-{
-}
+MediaServiceStub::~MediaServiceStub() {}
 
 void MediaServiceStub::Init()
 {
-    mediaFuncs_[GET_SUBSYSTEM] =
-        [this](MessageParcel &data, MessageParcel &reply) { return GetSystemAbility(data, reply); };
+    mediaFuncs_[GET_SUBSYSTEM] = [this](MessageParcel& data, MessageParcel& reply) {
+        return GetSystemAbility(data, reply);
+    };
 }
 
 int32_t MediaServiceStub::DestroyStubForPid(pid_t pid)
@@ -79,11 +78,10 @@ int32_t MediaServiceStub::DestroyStubForPid(pid_t pid)
     return MSERR_OK;
 }
 
-int MediaServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int MediaServiceStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
-    MEDIA_LOGD("0x%{public}06" PRIXPTR " Stub: OnRemoteRequest of code: %{public}u is received",
-        FAKE_POINTER(this), code);
+    MEDIA_LOGD(
+        "0x%{public}06" PRIXPTR " Stub: OnRemoteRequest of code: %{public}u is received", FAKE_POINTER(this), code);
 
     auto remoteDescriptor = data.ReadInterfaceToken();
     if (MediaServiceStub::GetDescriptor() != remoteDescriptor) {
@@ -93,8 +91,8 @@ int MediaServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, Messag
     return HandleMediaRequest(code, data, reply, option);
 }
 
-int32_t MediaServiceStub::HandleMediaRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                             MessageOption &option)
+int32_t MediaServiceStub::HandleMediaRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     MediaStubFunc func = GetMediaStubFunc(code);
     if (func) {
@@ -119,17 +117,16 @@ void MediaServiceStub::ClientDied(pid_t pid)
     (void)DestroyStubForPid(pid);
 }
 
-int32_t MediaServiceStub::SetDeathListener(const sptr<IRemoteObject> &object)
+int32_t MediaServiceStub::SetDeathListener(const sptr<IRemoteObject>& object)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(object != nullptr, MSERR_NO_MEMORY, "set listener object is nullptr");
 
     sptr<IStandardMediaListener> mediaListener = iface_cast<IStandardMediaListener>(object);
-    CHECK_AND_RETURN_RET_LOG(mediaListener != nullptr, MSERR_NO_MEMORY,
-        "failed to convert IStandardMediaListener");
+    CHECK_AND_RETURN_RET_LOG(mediaListener != nullptr, MSERR_NO_MEMORY, "failed to convert IStandardMediaListener");
 
     pid_t pid = IPCSkeleton::GetCallingPid();
-    sptr<MediaDeathRecipient> deathRecipient = new(std::nothrow) MediaDeathRecipient(pid);
+    sptr<MediaDeathRecipient> deathRecipient = new (std::nothrow) MediaDeathRecipient(pid);
     CHECK_AND_RETURN_RET_LOG(deathRecipient != nullptr, MSERR_NO_MEMORY, "failed to new MediaDeathRecipient");
 
     deathRecipient->SetNotifyCb(std::bind(&MediaServiceStub::ClientDied, this, std::placeholders::_1));
@@ -155,7 +152,7 @@ int32_t MediaServiceStub::SetDeathListener(const sptr<IRemoteObject> &object)
     return MSERR_OK;
 }
 
-int32_t MediaServiceStub::GetSystemAbility(MessageParcel &data, MessageParcel &reply)
+int32_t MediaServiceStub::GetSystemAbility(MessageParcel& data, MessageParcel& reply)
 {
     int32_t mediaSystemAbility = data.ReadInt32();
     MediaSystemAbility id = static_cast<MediaSystemAbility>(mediaSystemAbility);

@@ -76,18 +76,18 @@ public:
      * @brief Sets SkRect to TexgineRect
      * @param rect SkRect user want
      */
-    void SetRect(const RSRect &rect);
+    void SetRect(const RSRect& rect);
 
     /*
      * @brief Sets SkRRect to TexgineRect
      * @param rect SkRRect user want
      */
-    void SetRRect(const RSRoundRect &rrect);
+    void SetRRect(const RSRoundRect& rrect);
 
-    float *fLeft_ = nullptr;
-    float *fTop_ = nullptr;
-    float *fRight_ = nullptr;
-    float *fBottom_ = nullptr;
+    float* fLeft_ = nullptr;
+    float* fTop_ = nullptr;
+    float* fRight_ = nullptr;
+    float* fBottom_ = nullptr;
 
 private:
     std::shared_ptr<RSRect> rect_ = nullptr;

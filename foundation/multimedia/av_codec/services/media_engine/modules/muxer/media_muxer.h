@@ -32,33 +32,28 @@ public:
     MediaMuxer(int32_t appUid, int32_t appPid);
     virtual ~MediaMuxer();
     Status Init(int32_t fd, Plugins::OutputFormat format);
-    Status Init(FILE *file, Plugins::OutputFormat format);
-    Status SetParameter(const std::shared_ptr<Meta> &param);
-    Status SetUserMeta(const std::shared_ptr<Meta> &userMeta);
-    Status AddTrack(int32_t &trackIndex, const std::shared_ptr<Meta> &trackDesc);
+    Status Init(FILE* file, Plugins::OutputFormat format);
+    Status SetParameter(const std::shared_ptr<Meta>& param);
+    Status SetUserMeta(const std::shared_ptr<Meta>& userMeta);
+    Status AddTrack(int32_t& trackIndex, const std::shared_ptr<Meta>& trackDesc);
     sptr<AVBufferQueueProducer> GetInputBufferQueue(uint32_t trackIndex);
     Status Start();
-    Status WriteSample(uint32_t trackIndex, const std::shared_ptr<AVBuffer> &sample);
+    Status WriteSample(uint32_t trackIndex, const std::shared_ptr<AVBuffer>& sample);
     Status Stop();
     Status Reset();
-    void OnEvent(const Plugins::PluginEvent &event) override;
+    void OnEvent(const Plugins::PluginEvent& event) override;
 
 private:
-    enum class State {
-        UNINITIALIZED,
-        INITIALIZED,
-        STARTED,
-        STOPPED
-    };
+    enum class State { UNINITIALIZED, INITIALIZED, STARTED, STOPPED };
 
     std::shared_ptr<Plugins::MuxerPlugin> CreatePlugin(Plugins::OutputFormat format);
-    void StartThread(const std::string &name);
+    void StartThread(const std::string& name);
     void StopThread();
     void ThreadProcessor();
     void OnBufferAvailable();
     void ReleaseBuffer();
-    bool CanAddTrack(const std::string &mimeType);
-    bool CheckKeys(const std::string &mimeType, const std::shared_ptr<Meta> &trackDesc);
+    bool CanAddTrack(const std::string& mimeType);
+    bool CheckKeys(const std::string& mimeType, const std::shared_ptr<Meta>& trackDesc);
     std::string StateConvert(State state);
 
     class Track : public IConsumerListener {
@@ -67,7 +62,7 @@ private:
         virtual ~Track() {};
         std::shared_ptr<AVBuffer> GetBuffer();
         void ReleaseBuffer();
-        void SetBufferAvailableListener(MediaMuxer *listener);
+        void SetBufferAvailableListener(MediaMuxer* listener);
         void OnBufferAvailable() override;
 
     public:
@@ -81,7 +76,7 @@ private:
 
     private:
         std::atomic<int32_t> bufferAvailableCount_ = 0;
-        MediaMuxer *listener_ = nullptr;
+        MediaMuxer* listener_ = nullptr;
     };
 
     int32_t appUid_ = -1;

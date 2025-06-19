@@ -21,13 +21,11 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-KvStoreSnapshotDelegateImpl::KvStoreSnapshotDelegateImpl(IKvDBSnapshot *snapshot, KvStoreObserver *observer)
-    : snapShot_(snapshot),
-      observer_(observer)
+KvStoreSnapshotDelegateImpl::KvStoreSnapshotDelegateImpl(IKvDBSnapshot* snapshot, KvStoreObserver* observer)
+    : snapShot_(snapshot), observer_(observer)
 {}
 
-void KvStoreSnapshotDelegateImpl::Get(
-    const Key &key, const std::function<void(DBStatus, const Value &)> &callback) const
+void KvStoreSnapshotDelegateImpl::Get(const Key& key, const std::function<void(DBStatus, const Value&)>& callback) const
 {
     if (!callback) {
         LOGE("[KvStoreSnapshot] Invalid callback!");
@@ -52,7 +50,7 @@ void KvStoreSnapshotDelegateImpl::Get(
 }
 
 void KvStoreSnapshotDelegateImpl::GetEntries(
-    const Key &keyPrefix, const std::function<void(DBStatus, const std::vector<Entry> &)> &callback) const
+    const Key& keyPrefix, const std::function<void(DBStatus, const std::vector<Entry>&)>& callback) const
 {
     if (!callback) {
         LOGE("[KvStoreSnapshot] Invalid callback!");
@@ -76,12 +74,12 @@ void KvStoreSnapshotDelegateImpl::GetEntries(
     callback(status, entries);
 }
 
-void KvStoreSnapshotDelegateImpl::GetSnapshot(IKvDBSnapshot *&snapshot) const
+void KvStoreSnapshotDelegateImpl::GetSnapshot(IKvDBSnapshot*& snapshot) const
 {
     snapshot = snapShot_;
 }
 
-void KvStoreSnapshotDelegateImpl::GetObserver(KvStoreObserver *&observer) const
+void KvStoreSnapshotDelegateImpl::GetObserver(KvStoreObserver*& observer) const
 {
     observer = observer_;
 }

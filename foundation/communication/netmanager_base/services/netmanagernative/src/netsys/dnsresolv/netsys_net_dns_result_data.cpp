@@ -19,7 +19,7 @@
 namespace OHOS {
 namespace NetsysNative {
 
-bool NetDnsResultAddrInfo::Marshalling(Parcel &parcel) const
+bool NetDnsResultAddrInfo::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteUint32(type_)) {
         return false;
@@ -30,8 +30,7 @@ bool NetDnsResultAddrInfo::Marshalling(Parcel &parcel) const
     return true;
 }
 
-
-bool NetDnsResultAddrInfo::Unmarshalling(Parcel &parcel, NetDnsResultAddrInfo &addrInfo)
+bool NetDnsResultAddrInfo::Unmarshalling(Parcel& parcel, NetDnsResultAddrInfo& addrInfo)
 {
     if (!parcel.ReadUint32(addrInfo.type_)) {
         return false;
@@ -44,7 +43,7 @@ bool NetDnsResultAddrInfo::Unmarshalling(Parcel &parcel, NetDnsResultAddrInfo &a
     return true;
 }
 
-bool NetDnsResultReport::Marshalling(Parcel &parcel) const
+bool NetDnsResultReport::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteUint32(netid_)) {
         return false;
@@ -64,12 +63,12 @@ bool NetDnsResultReport::Marshalling(Parcel &parcel) const
     if (!parcel.WriteString(host_)) {
         return false;
     }
-    if (!parcel.WriteUint32(static_cast<uint32_t>(
-        std::min(DNS_RESULT_MAX_SIZE, static_cast<uint32_t>(addrlist_.size()))))) {
+    if (!parcel.WriteUint32(
+            static_cast<uint32_t>(std::min(DNS_RESULT_MAX_SIZE, static_cast<uint32_t>(addrlist_.size()))))) {
         return false;
     }
     uint32_t count = 0;
-    for (const auto &addr : addrlist_) {
+    for (const auto& addr : addrlist_) {
         if (!addr.Marshalling(parcel)) {
             return false;
         }
@@ -80,8 +79,7 @@ bool NetDnsResultReport::Marshalling(Parcel &parcel) const
     return true;
 }
 
-
-bool NetDnsResultReport::Unmarshalling(Parcel &parcel, NetDnsResultReport &resultReport)
+bool NetDnsResultReport::Unmarshalling(Parcel& parcel, NetDnsResultReport& resultReport)
 {
     std::list<NetDnsResultAddrInfo>().swap(resultReport.addrlist_);
 

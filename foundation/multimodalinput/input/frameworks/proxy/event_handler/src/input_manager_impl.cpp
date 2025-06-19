@@ -46,11 +46,11 @@ constexpr uint8_t LOOP_COND = 2;
 } // namespace
 
 struct MonitorEventConsumer : public IInputEventConsumer {
-    explicit MonitorEventConsumer(const std::function<void(std::shared_ptr<PointerEvent>)> &monitor)
-        : monitor_ (monitor) {}
+    explicit MonitorEventConsumer(const std::function<void(std::shared_ptr<PointerEvent>)>& monitor) : monitor_(monitor)
+    {}
 
-    explicit MonitorEventConsumer(const std::function<void(std::shared_ptr<KeyEvent>)> &monitor)
-        : keyMonitor_ (monitor) {}
+    explicit MonitorEventConsumer(const std::function<void(std::shared_ptr<KeyEvent>)>& monitor) : keyMonitor_(monitor)
+    {}
 
     void OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const
     {
@@ -82,7 +82,7 @@ private:
 InputManagerImpl::InputManagerImpl() {}
 InputManagerImpl::~InputManagerImpl() {}
 
-int32_t InputManagerImpl::GetDisplayBindInfo(DisplayBindInfos &infos)
+int32_t InputManagerImpl::GetDisplayBindInfo(DisplayBindInfos& infos)
 {
     CALL_INFO_TRACE;
     std::lock_guard<std::mutex> guard(mtx_);
@@ -94,7 +94,7 @@ int32_t InputManagerImpl::GetDisplayBindInfo(DisplayBindInfos &infos)
     return RET_OK;
 }
 
-int32_t InputManagerImpl::GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t, int32_t, std::string>, int32_t> &datas)
+int32_t InputManagerImpl::GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t, int32_t, std::string>, int32_t>& datas)
 {
     CALL_INFO_TRACE;
     std::lock_guard<std::mutex> guard(mtx_);
@@ -106,7 +106,7 @@ int32_t InputManagerImpl::GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t,
     return RET_OK;
 }
 
-int32_t InputManagerImpl::SetDisplayBind(int32_t deviceId, int32_t displayId, std::string &msg)
+int32_t InputManagerImpl::SetDisplayBind(int32_t deviceId, int32_t displayId, std::string& msg)
 {
     CALL_INFO_TRACE;
     std::lock_guard<std::mutex> guard(mtx_);
@@ -125,7 +125,7 @@ int32_t InputManagerImpl::GetWindowPid(int32_t windowId)
     return MULTIMODAL_INPUT_CONNECT_MGR->GetWindowPid(windowId);
 }
 
-int32_t InputManagerImpl::UpdateDisplayInfo(const DisplayGroupInfo &displayGroupInfo)
+int32_t InputManagerImpl::UpdateDisplayInfo(const DisplayGroupInfo& displayGroupInfo)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mtx_);
@@ -151,7 +151,7 @@ int32_t InputManagerImpl::UpdateDisplayInfo(const DisplayGroupInfo &displayGroup
     return RET_OK;
 }
 
-int32_t InputManagerImpl::UpdateWindowInfo(const WindowGroupInfo &windowGroupInfo)
+int32_t InputManagerImpl::UpdateWindowInfo(const WindowGroupInfo& windowGroupInfo)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mtx_);
@@ -173,7 +173,7 @@ int32_t InputManagerImpl::UpdateWindowInfo(const WindowGroupInfo &windowGroupInf
     return RET_OK;
 }
 
-bool InputManagerImpl::IsValiadWindowAreas(const std::vector<WindowInfo> &windows)
+bool InputManagerImpl::IsValiadWindowAreas(const std::vector<WindowInfo>& windows)
 {
     CALL_DEBUG_ENTER;
 #ifdef OHOS_BUILD_ENABLE_ANCO
@@ -181,7 +181,7 @@ bool InputManagerImpl::IsValiadWindowAreas(const std::vector<WindowInfo> &window
         return true;
     }
 #endif // OHOS_BUILD_ENABLE_ANCO
-    for (const auto &window : windows) {
+    for (const auto& window : windows) {
         if (window.action == WINDOW_UPDATE_ACTION::DEL) {
             continue;
         }
@@ -189,12 +189,12 @@ bool InputManagerImpl::IsValiadWindowAreas(const std::vector<WindowInfo> &window
             (window.defaultHotAreas.size() > WindowInfo::MAX_HOTAREA_COUNT) ||
             (window.pointerHotAreas.size() > WindowInfo::MAX_HOTAREA_COUNT) ||
             (!window.pointerChangeAreas.empty() &&
-            window.pointerChangeAreas.size() != WindowInfo::POINTER_CHANGEAREA_COUNT) ||
+                window.pointerChangeAreas.size() != WindowInfo::POINTER_CHANGEAREA_COUNT) ||
             (!window.transform.empty() && window.transform.size() != WindowInfo::WINDOW_TRANSFORM_SIZE)) {
             MMI_HILOGE("Hot areas check failed! defaultHotAreas:size:%{public}zu,"
-                "pointerHotAreas:size:%{public}zu, pointerChangeAreas:size:%{public}zu,"
-                "transform:size:%{public}zu", window.defaultHotAreas.size(),
-                window.pointerHotAreas.size(), window.pointerChangeAreas.size(),
+                       "pointerHotAreas:size:%{public}zu, pointerChangeAreas:size:%{public}zu,"
+                       "transform:size:%{public}zu",
+                window.defaultHotAreas.size(), window.pointerHotAreas.size(), window.pointerChangeAreas.size(),
                 window.transform.size());
             return false;
         }
@@ -203,7 +203,7 @@ bool InputManagerImpl::IsValiadWindowAreas(const std::vector<WindowInfo> &window
 }
 
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-void InputManagerImpl::SetEnhanceConfig(uint8_t *cfg, uint32_t cfgLen)
+void InputManagerImpl::SetEnhanceConfig(uint8_t* cfg, uint32_t cfgLen)
 {
     CALL_INFO_TRACE;
     if (cfg == nullptr || cfgLen == 0) {
@@ -227,8 +227,8 @@ void InputManagerImpl::SetEnhanceConfig(uint8_t *cfg, uint32_t cfgLen)
 }
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
 
-int32_t InputManagerImpl::AddInputEventFilter(std::shared_ptr<IInputEventFilter> filter, int32_t priority,
-    uint32_t deviceTags)
+int32_t InputManagerImpl::AddInputEventFilter(
+    std::shared_ptr<IInputEventFilter> filter, int32_t priority, uint32_t deviceTags)
 {
     CALL_INFO_TRACE;
     std::lock_guard<std::mutex> guard(mtx_);
@@ -328,8 +328,8 @@ EventHandlerPtr InputManagerImpl::GetEventHandler() const
     return eventHandler_;
 }
 
-void InputManagerImpl::SetWindowInputEventConsumer(std::shared_ptr<IInputEventConsumer> inputEventConsumer,
-    std::shared_ptr<AppExecFwk::EventHandler> eventHandler)
+void InputManagerImpl::SetWindowInputEventConsumer(
+    std::shared_ptr<IInputEventConsumer> inputEventConsumer, std::shared_ptr<AppExecFwk::EventHandler> eventHandler)
 {
     CALL_INFO_TRACE;
     CHK_PID_AND_TID();
@@ -344,8 +344,8 @@ void InputManagerImpl::SetWindowInputEventConsumer(std::shared_ptr<IInputEventCo
     eventHandler_ = eventHandler;
 }
 
-int32_t InputManagerImpl::SubscribeKeyEvent(std::shared_ptr<KeyOption> keyOption,
-    std::function<void(std::shared_ptr<KeyEvent>)> callback)
+int32_t InputManagerImpl::SubscribeKeyEvent(
+    std::shared_ptr<KeyOption> keyOption, std::function<void(std::shared_ptr<KeyEvent>)> callback)
 {
     CALL_INFO_TRACE;
     CHK_PID_AND_TID();
@@ -397,8 +397,7 @@ void InputManagerImpl::UnsubscribeSwitchEvent(int32_t subscriberId)
 }
 
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-void InputManagerImpl::OnKeyEventTask(std::shared_ptr<IInputEventConsumer> consumer,
-    std::shared_ptr<KeyEvent> keyEvent)
+void InputManagerImpl::OnKeyEventTask(std::shared_ptr<IInputEventConsumer> consumer, std::shared_ptr<KeyEvent> keyEvent)
 {
     CALL_INFO_TRACE;
     CHK_PID_AND_TID();
@@ -426,9 +425,8 @@ void InputManagerImpl::OnKeyEvent(std::shared_ptr<KeyEvent> keyEvent)
     MMIClientPtr client = MMIEventHdl.GetMMIClient();
     CHKPV(client);
     if (client->IsEventHandlerChanged()) {
-        if (!eventHandler->PostTask(std::bind(&InputManagerImpl::OnKeyEventTask,
-            this, inputConsumer, keyEvent), std::string("MMI::OnKeyEvent"), 0,
-            AppExecFwk::EventHandler::Priority::VIP)) {
+        if (!eventHandler->PostTask(std::bind(&InputManagerImpl::OnKeyEventTask, this, inputConsumer, keyEvent),
+                std::string("MMI::OnKeyEvent"), 0, AppExecFwk::EventHandler::Priority::VIP)) {
             MMI_HILOGE("Post task failed");
             return;
         }
@@ -441,8 +439,8 @@ void InputManagerImpl::OnKeyEvent(std::shared_ptr<KeyEvent> keyEvent)
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
-void InputManagerImpl::OnPointerEventTask(std::shared_ptr<IInputEventConsumer> consumer,
-    std::shared_ptr<PointerEvent> pointerEvent)
+void InputManagerImpl::OnPointerEventTask(
+    std::shared_ptr<IInputEventConsumer> consumer, std::shared_ptr<PointerEvent> pointerEvent)
 {
     CALL_DEBUG_ENTER;
     CHK_PID_AND_TID();
@@ -474,9 +472,8 @@ void InputManagerImpl::OnPointerEvent(std::shared_ptr<PointerEvent> pointerEvent
         MMI_HILOGI("InputTracking id:%{public}d Pointer Event", pointerEvent->GetId());
     }
     if (client->IsEventHandlerChanged()) {
-        if (!eventHandler->PostTask(std::bind(&InputManagerImpl::OnPointerEventTask,
-            this, inputConsumer, pointerEvent), std::string("MMI::OnPointerEvent"), 0,
-            AppExecFwk::EventHandler::Priority::VIP)) {
+        if (!eventHandler->PostTask(std::bind(&InputManagerImpl::OnPointerEventTask, this, inputConsumer, pointerEvent),
+                std::string("MMI::OnPointerEvent"), 0, AppExecFwk::EventHandler::Priority::VIP)) {
             MMI_HILOGE("Post task failed");
             return;
         }
@@ -487,11 +484,11 @@ void InputManagerImpl::OnPointerEvent(std::shared_ptr<PointerEvent> pointerEvent
 }
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
 
-int32_t InputManagerImpl::PackDisplayData(NetPacket &pkt)
+int32_t InputManagerImpl::PackDisplayData(NetPacket& pkt)
 {
     CALL_DEBUG_ENTER;
-    pkt << displayGroupInfo_.width << displayGroupInfo_.height
-        << displayGroupInfo_.focusWindowId << displayGroupInfo_.currentUserId;
+    pkt << displayGroupInfo_.width << displayGroupInfo_.height << displayGroupInfo_.focusWindowId
+        << displayGroupInfo_.currentUserId;
     if (pkt.ChkRWError()) {
         MMI_HILOGE("Packet write logical data failed");
         return RET_ERR;
@@ -503,7 +500,7 @@ int32_t InputManagerImpl::PackDisplayData(NetPacket &pkt)
     return PackDisplayInfo(pkt);
 }
 
-int32_t InputManagerImpl::PackWindowGroupInfo(NetPacket &pkt)
+int32_t InputManagerImpl::PackWindowGroupInfo(NetPacket& pkt)
 {
     CALL_INFO_TRACE;
     pkt << windowGroupInfo_.focusWindowId << windowGroupInfo_.displayId;
@@ -513,12 +510,10 @@ int32_t InputManagerImpl::PackWindowGroupInfo(NetPacket &pkt)
     }
     uint32_t num = static_cast<uint32_t>(windowGroupInfo_.windowsInfo.size());
     pkt << num;
-    for (const auto &item : windowGroupInfo_.windowsInfo) {
-        pkt << item.id << item.pid << item.uid << item.area
-            << item.defaultHotAreas << item.pointerHotAreas
-            << item.agentWindowId << item.flags << item.action
-            << item.displayId << item.zOrder << item.pointerChangeAreas
-            << item.transform << item.windowInputType;
+    for (const auto& item : windowGroupInfo_.windowsInfo) {
+        pkt << item.id << item.pid << item.uid << item.area << item.defaultHotAreas << item.pointerHotAreas
+            << item.agentWindowId << item.flags << item.action << item.displayId << item.zOrder
+            << item.pointerChangeAreas << item.transform << item.windowInputType;
     }
     if (pkt.ChkRWError()) {
         MMI_HILOGE("Packet write windows data failed");
@@ -528,7 +523,7 @@ int32_t InputManagerImpl::PackWindowGroupInfo(NetPacket &pkt)
 }
 
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-int32_t InputManagerImpl::PackEnhanceConfig(NetPacket &pkt)
+int32_t InputManagerImpl::PackEnhanceConfig(NetPacket& pkt)
 {
     CALL_INFO_TRACE;
     if (enhanceCfg_ == nullptr) {
@@ -547,17 +542,16 @@ int32_t InputManagerImpl::PackEnhanceConfig(NetPacket &pkt)
 }
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
 
-int32_t InputManagerImpl::PackWindowInfo(NetPacket &pkt)
+int32_t InputManagerImpl::PackWindowInfo(NetPacket& pkt)
 {
     CALL_DEBUG_ENTER;
     uint32_t num = static_cast<uint32_t>(displayGroupInfo_.windowsInfo.size());
     pkt << num;
-    for (const auto &item : displayGroupInfo_.windowsInfo) {
+    for (const auto& item : displayGroupInfo_.windowsInfo) {
         int32_t byteCount = 0;
-        pkt << item.id << item.pid << item.uid << item.area << item.defaultHotAreas
-            << item.pointerHotAreas << item.agentWindowId << item.flags << item.action
-            << item.displayId << item.zOrder << item.pointerChangeAreas << item.transform
-            << item.windowInputType;
+        pkt << item.id << item.pid << item.uid << item.area << item.defaultHotAreas << item.pointerHotAreas
+            << item.agentWindowId << item.flags << item.action << item.displayId << item.zOrder
+            << item.pointerChangeAreas << item.transform << item.windowInputType;
 
         if (item.pixelMap == nullptr) {
             pkt << byteCount;
@@ -579,15 +573,14 @@ int32_t InputManagerImpl::PackWindowInfo(NetPacket &pkt)
     return RET_OK;
 }
 
-int32_t InputManagerImpl::PackDisplayInfo(NetPacket &pkt)
+int32_t InputManagerImpl::PackDisplayInfo(NetPacket& pkt)
 {
     CALL_DEBUG_ENTER;
     uint32_t num = static_cast<uint32_t>(displayGroupInfo_.displaysInfo.size());
     pkt << num;
-    for (const auto &item : displayGroupInfo_.displaysInfo) {
-        pkt << item.id << item.x << item.y << item.width
-            << item.height << item.dpi << item.name << item.uniq << item.direction
-            << item.displayDirection << item.displayMode;
+    for (const auto& item : displayGroupInfo_.displaysInfo) {
+        pkt << item.id << item.x << item.y << item.width << item.height << item.dpi << item.name << item.uniq
+            << item.direction << item.displayDirection << item.displayMode;
     }
     if (pkt.ChkRWError()) {
         MMI_HILOGE("Packet write display data failed");
@@ -596,27 +589,27 @@ int32_t InputManagerImpl::PackDisplayInfo(NetPacket &pkt)
     return RET_OK;
 }
 
-void InputManagerImpl::PrintWindowInfo(const std::vector<WindowInfo> &windowsInfo)
+void InputManagerImpl::PrintWindowInfo(const std::vector<WindowInfo>& windowsInfo)
 {
     if (!HiLogIsLoggable(MMI_LOG_DOMAIN, MMI_LOG_TAG, LOG_DEBUG)) {
         return;
     }
-    for (const auto &item : windowsInfo) {
+    for (const auto& item : windowsInfo) {
         MMI_HILOGD("windowsInfos,id:%{public}d,pid:%{public}d,uid:%{public}d,"
-            "area.x:%{public}d,area.y:%{public}d,area.width:%{public}d,area.height:%{public}d,"
-            "defaultHotAreas.size:%{public}zu,pointerHotAreas.size:%{public}zu,"
-            "agentWindowId:%{public}d,flags:%{public}d,action:%{public}d,displayId:%{public}d,"
-            "zOrder:%{public}f",
-            item.id, item.pid, item.uid, item.area.x, item.area.y, item.area.width,
-            item.area.height, item.defaultHotAreas.size(), item.pointerHotAreas.size(),
-            item.agentWindowId, item.flags, item.action, item.displayId, item.zOrder);
-        for (const auto &win : item.defaultHotAreas) {
-            MMI_HILOGD("defaultHotAreas:x:%{public}d,y:%{public}d,width:%{public}d,height:%{public}d",
-                win.x, win.y, win.width, win.height);
+                   "area.x:%{public}d,area.y:%{public}d,area.width:%{public}d,area.height:%{public}d,"
+                   "defaultHotAreas.size:%{public}zu,pointerHotAreas.size:%{public}zu,"
+                   "agentWindowId:%{public}d,flags:%{public}d,action:%{public}d,displayId:%{public}d,"
+                   "zOrder:%{public}f",
+            item.id, item.pid, item.uid, item.area.x, item.area.y, item.area.width, item.area.height,
+            item.defaultHotAreas.size(), item.pointerHotAreas.size(), item.agentWindowId, item.flags, item.action,
+            item.displayId, item.zOrder);
+        for (const auto& win : item.defaultHotAreas) {
+            MMI_HILOGD("defaultHotAreas:x:%{public}d,y:%{public}d,width:%{public}d,height:%{public}d", win.x, win.y,
+                win.width, win.height);
         }
-        for (const auto &pointer : item.pointerHotAreas) {
-            MMI_HILOGD("pointerHotAreas:x:%{public}d,y:%{public}d,width:%{public}d,height:%{public}d",
-                pointer.x, pointer.y, pointer.width, pointer.height);
+        for (const auto& pointer : item.pointerHotAreas) {
+            MMI_HILOGD("pointerHotAreas:x:%{public}d,y:%{public}d,width:%{public}d,height:%{public}d", pointer.x,
+                pointer.y, pointer.width, pointer.height);
         }
 
         std::string dump;
@@ -637,18 +630,18 @@ void InputManagerImpl::PrintWindowInfo(const std::vector<WindowInfo> &windowsInf
     }
 }
 
-void InputManagerImpl::PrintForemostThreeWindowInfo(const std::vector<WindowInfo> &windowsInfo)
+void InputManagerImpl::PrintForemostThreeWindowInfo(const std::vector<WindowInfo>& windowsInfo)
 {
     uint8_t times = 0;
-    for (const auto &item : windowsInfo) {
+    for (const auto& item : windowsInfo) {
         if (times > LOOP_COND) {
             return;
         }
-        MMI_HILOGD("WindowInfo[%{public}d,%{public}d,%{public}d,%{public}d,%{public}d,%{public}d,%{public}f]",
-            item.id, item.pid, item.area.x, item.area.y, item.area.width, item.area.height, item.zOrder);
-        for (const auto &pointer : item.pointerHotAreas) {
-            MMI_HILOGD("pointerHotAreas:x:%{public}d,y:%{public}d,width:%{public}d,height:%{public}d",
-                pointer.x, pointer.y, pointer.width, pointer.height);
+        MMI_HILOGD("WindowInfo[%{public}d,%{public}d,%{public}d,%{public}d,%{public}d,%{public}d,%{public}f]", item.id,
+            item.pid, item.area.x, item.area.y, item.area.width, item.area.height, item.zOrder);
+        for (const auto& pointer : item.pointerHotAreas) {
+            MMI_HILOGD("pointerHotAreas:x:%{public}d,y:%{public}d,width:%{public}d,height:%{public}d", pointer.x,
+                pointer.y, pointer.width, pointer.height);
         }
         times++;
     }
@@ -662,17 +655,17 @@ void InputManagerImpl::PrintDisplayInfo()
     if (!HiLogIsLoggable(MMI_LOG_DOMAIN, MMI_LOG_TAG, LOG_DEBUG)) {
         return;
     }
-    MMI_HILOGD("logicalInfo,width:%{public}d,height:%{public}d,focusWindowId:%{public}d",
-        displayGroupInfo_.width, displayGroupInfo_.height, displayGroupInfo_.focusWindowId);
+    MMI_HILOGD("logicalInfo,width:%{public}d,height:%{public}d,focusWindowId:%{public}d", displayGroupInfo_.width,
+        displayGroupInfo_.height, displayGroupInfo_.focusWindowId);
     PrintWindowInfo(displayGroupInfo_.windowsInfo);
 
     MMI_HILOGD("displayInfos,num:%{public}zu", displayGroupInfo_.displaysInfo.size());
-    for (const auto &item : displayGroupInfo_.displaysInfo) {
+    for (const auto& item : displayGroupInfo_.displaysInfo) {
         MMI_HILOGD("displayInfos,id:%{public}d,x:%{public}d,y:%{public}d,"
-            "width:%{public}d,height:%{public}d,dpi:%{public}d,name:%{public}s,"
-            "uniq:%{public}s,direction:%{public}d,displayDirection:%{public}d,displayMode:%{public}d",
-            item.id, item.x, item.y, item.width, item.height, item.dpi, item.name.c_str(),
-            item.uniq.c_str(), item.direction, item.displayDirection, item.displayMode);
+                   "width:%{public}d,height:%{public}d,dpi:%{public}d,name:%{public}s,"
+                   "uniq:%{public}s,direction:%{public}d,displayDirection:%{public}d,displayMode:%{public}d",
+            item.id, item.x, item.y, item.width, item.height, item.dpi, item.name.c_str(), item.uniq.c_str(),
+            item.direction, item.displayDirection, item.displayMode);
     }
 }
 
@@ -681,8 +674,8 @@ void InputManagerImpl::PrintWindowGroupInfo()
     if (!HiLogIsLoggable(MMI_LOG_DOMAIN, MMI_LOG_TAG, LOG_DEBUG)) {
         return;
     }
-    MMI_HILOGD("windowsGroupInfo,focusWindowId:%{public}d,displayId:%{public}d",
-        windowGroupInfo_.focusWindowId, windowGroupInfo_.displayId);
+    MMI_HILOGD("windowsGroupInfo,focusWindowId:%{public}d,displayId:%{public}d", windowGroupInfo_.focusWindowId,
+        windowGroupInfo_.displayId);
     PrintWindowInfo(windowGroupInfo_.windowsInfo);
 }
 
@@ -783,8 +776,8 @@ void InputManagerImpl::MoveMouse(int32_t offsetX, int32_t offsetY)
 #endif // OHOS_BUILD_ENABLE_POINTER && OHOS_BUILD_ENABLE_POINTER_DRAWING
 }
 
-int32_t InputManagerImpl::AddInterceptor(std::shared_ptr<IInputEventConsumer> interceptor,
-    int32_t priority, uint32_t deviceTags)
+int32_t InputManagerImpl::AddInterceptor(
+    std::shared_ptr<IInputEventConsumer> interceptor, int32_t priority, uint32_t deviceTags)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_INTERCEPTOR
@@ -801,8 +794,8 @@ int32_t InputManagerImpl::AddInterceptor(std::shared_ptr<IInputEventConsumer> in
 #endif // OHOS_BUILD_ENABLE_INTERCEPTOR
 }
 
-int32_t InputManagerImpl::AddInterceptor(std::function<void(std::shared_ptr<KeyEvent>)> interceptor,
-    int32_t priority, uint32_t deviceTags)
+int32_t InputManagerImpl::AddInterceptor(
+    std::function<void(std::shared_ptr<KeyEvent>)> interceptor, int32_t priority, uint32_t deviceTags)
 {
     CALL_INFO_TRACE;
 #if defined(OHOS_BUILD_ENABLE_KEYBOARD) && defined(OHOS_BUILD_ENABLE_INTERCEPTOR)
@@ -853,7 +846,7 @@ void InputManagerImpl::HandleSimulateInputEvent(std::shared_ptr<PointerEvent> po
     CALL_INFO_TRACE;
     int maxPointerId = SIMULATE_EVENT_START_ID;
     std::list<PointerEvent::PointerItem> pointerItems = pointerEvent->GetAllPointerItems();
-    for (auto &pointerItem : pointerItems) {
+    for (auto& pointerItem : pointerItems) {
         int32_t pointerId = pointerItem.GetPointerId();
         if (pointerId != -1) {
             maxPointerId = (maxPointerId > pointerId) ? maxPointerId : pointerId;
@@ -863,7 +856,7 @@ void InputManagerImpl::HandleSimulateInputEvent(std::shared_ptr<PointerEvent> po
         pointerItem.SetPointerId(maxPointerId);
     }
     pointerEvent->RemoveAllPointerItems();
-    for (auto &pointerItem : pointerItems) {
+    for (auto& pointerItem : pointerItems) {
         pointerEvent->AddPointerItem(pointerItem);
     }
     if ((pointerEvent->GetPointerId() < 0) && !pointerItems.empty()) {
@@ -981,7 +974,7 @@ int32_t InputManagerImpl::SetMouseHotSpot(int32_t windowId, int32_t hotSpotX, in
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
-int32_t InputManagerImpl::GetMouseScrollRows(int32_t &rows)
+int32_t InputManagerImpl::GetMouseScrollRows(int32_t& rows)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -1013,7 +1006,7 @@ int32_t InputManagerImpl::SetPointerSize(int32_t size)
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
-int32_t InputManagerImpl::GetPointerSize(int32_t &size)
+int32_t InputManagerImpl::GetPointerSize(int32_t& size)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -1049,7 +1042,7 @@ int32_t InputManagerImpl::SetMousePrimaryButton(int32_t primaryButton)
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
-int32_t InputManagerImpl::GetMousePrimaryButton(int32_t &primaryButton)
+int32_t InputManagerImpl::GetMousePrimaryButton(int32_t& primaryButton)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -1081,7 +1074,7 @@ int32_t InputManagerImpl::SetHoverScrollState(bool state)
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
-int32_t InputManagerImpl::GetHoverScrollState(bool &state)
+int32_t InputManagerImpl::GetHoverScrollState(bool& state)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -1146,7 +1139,7 @@ int32_t InputManagerImpl::SetPointerColor(int32_t color)
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
-int32_t InputManagerImpl::GetPointerColor(int32_t &color)
+int32_t InputManagerImpl::GetPointerColor(int32_t& color)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -1188,7 +1181,7 @@ int32_t InputManagerImpl::SetPointerSpeed(int32_t speed)
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
-int32_t InputManagerImpl::GetPointerSpeed(int32_t &speed)
+int32_t InputManagerImpl::GetPointerSpeed(int32_t& speed)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -1220,7 +1213,7 @@ int32_t InputManagerImpl::SetPointerStyle(int32_t windowId, const PointerStyle& 
     return RET_OK;
 }
 
-int32_t InputManagerImpl::GetPointerStyle(int32_t windowId, PointerStyle &pointerStyle, bool isUiExtension)
+int32_t InputManagerImpl::GetPointerStyle(int32_t windowId, PointerStyle& pointerStyle, bool isUiExtension)
 {
     CALL_INFO_TRACE;
     int32_t ret = MULTIMODAL_INPUT_CONNECT_MGR->GetPointerStyle(windowId, pointerStyle, isUiExtension);
@@ -1260,7 +1253,7 @@ bool InputManagerImpl::RecoverPointerEvent(std::initializer_list<T> pointerActio
     CALL_INFO_TRACE;
     CHKPF(lastPointerEvent_);
     int32_t pointerAction = lastPointerEvent_->GetPointerAction();
-    for (const auto &it : pointerActionEvents) {
+    for (const auto& it : pointerActionEvents) {
         if (pointerAction == it) {
             PointerEvent::PointerItem item;
             int32_t pointerId = lastPointerEvent_->GetPointerId();
@@ -1354,12 +1347,13 @@ void InputManagerImpl::ReAddInputEventFilter()
         MMI_HILOGE("Too many filters, size:%{public}zu", eventFilterServices_.size());
         return;
     }
-    for (const auto &[filterId, t] : eventFilterServices_) {
-        const auto &[service, priority, deviceTags] = t;
+    for (const auto& [filterId, t] : eventFilterServices_) {
+        const auto& [service, priority, deviceTags] = t;
         int32_t ret = MULTIMODAL_INPUT_CONNECT_MGR->AddInputEventFilter(service, filterId, priority, deviceTags);
         if (ret != RET_OK) {
             MMI_HILOGE("AddInputEventFilter has send to server failed, filterId:%{public}d, priority:%{public}d,"
-                "deviceTags:%{public}u, ret:%{public}d", filterId, priority, deviceTags, ret);
+                       "deviceTags:%{public}u, ret:%{public}d",
+                filterId, priority, deviceTags, ret);
         }
     }
 }
@@ -1375,8 +1369,7 @@ int32_t InputManagerImpl::RegisterDevListener(std::string type, std::shared_ptr<
     return INPUT_DEVICE_IMPL.RegisterDevListener(type, listener);
 }
 
-int32_t InputManagerImpl::UnregisterDevListener(std::string type,
-    std::shared_ptr<IInputDeviceListener> listener)
+int32_t InputManagerImpl::UnregisterDevListener(std::string type, std::shared_ptr<IInputDeviceListener> listener)
 {
     CALL_INFO_TRACE;
     std::lock_guard<std::mutex> guard(mtx_);
@@ -1398,8 +1391,7 @@ int32_t InputManagerImpl::GetDeviceIds(std::function<void(std::vector<int32_t>&)
     return INPUT_DEVICE_IMPL.GetInputDeviceIds(callback);
 }
 
-int32_t InputManagerImpl::GetDevice(int32_t deviceId,
-    std::function<void(std::shared_ptr<InputDevice>)> callback)
+int32_t InputManagerImpl::GetDevice(int32_t deviceId, std::function<void(std::shared_ptr<InputDevice>)> callback)
 {
     CALL_INFO_TRACE;
     std::lock_guard<std::mutex> guard(mtx_);
@@ -1410,8 +1402,8 @@ int32_t InputManagerImpl::GetDevice(int32_t deviceId,
     return INPUT_DEVICE_IMPL.GetInputDevice(deviceId, callback);
 }
 
-int32_t InputManagerImpl::SupportKeys(int32_t deviceId, std::vector<int32_t> &keyCodes,
-    std::function<void(std::vector<bool>&)> callback)
+int32_t InputManagerImpl::SupportKeys(
+    int32_t deviceId, std::vector<int32_t>& keyCodes, std::function<void(std::vector<bool>&)> callback)
 {
     CALL_INFO_TRACE;
     std::lock_guard<std::mutex> guard(mtx_);
@@ -1504,7 +1496,7 @@ void InputManagerImpl::OnAnr(int32_t pid)
     CHK_PID_AND_TID();
     {
         std::lock_guard<std::mutex> guard(mtx_);
-        for (const auto &observer : anrObservers_) {
+        for (const auto& observer : anrObservers_) {
             CHKPC(observer);
             observer->OnAnr(pid);
         }
@@ -1614,7 +1606,7 @@ int32_t InputManagerImpl::EnableInputDevice(bool enable)
     return ret;
 }
 
-int32_t InputManagerImpl::SetKeyDownDuration(const std::string &businessId, int32_t delay)
+int32_t InputManagerImpl::SetKeyDownDuration(const std::string& businessId, int32_t delay)
 {
     CALL_INFO_TRACE;
     if (delay < MIN_DELAY || delay > MAX_DELAY) {
@@ -1645,7 +1637,7 @@ int32_t InputManagerImpl::SetTouchpadScrollSwitch(bool switchFlag)
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
-int32_t InputManagerImpl::GetTouchpadScrollSwitch(bool &switchFlag)
+int32_t InputManagerImpl::GetTouchpadScrollSwitch(bool& switchFlag)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -1677,7 +1669,7 @@ int32_t InputManagerImpl::SetTouchpadScrollDirection(bool state)
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
-int32_t InputManagerImpl::GetTouchpadScrollDirection(bool &state)
+int32_t InputManagerImpl::GetTouchpadScrollDirection(bool& state)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -1709,7 +1701,7 @@ int32_t InputManagerImpl::SetTouchpadTapSwitch(bool switchFlag)
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
-int32_t InputManagerImpl::GetTouchpadTapSwitch(bool &switchFlag)
+int32_t InputManagerImpl::GetTouchpadTapSwitch(bool& switchFlag)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -1741,7 +1733,7 @@ int32_t InputManagerImpl::SetTouchpadPointerSpeed(int32_t speed)
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
-int32_t InputManagerImpl::GetTouchpadPointerSpeed(int32_t &speed)
+int32_t InputManagerImpl::GetTouchpadPointerSpeed(int32_t& speed)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -1773,7 +1765,7 @@ int32_t InputManagerImpl::SetTouchpadPinchSwitch(bool switchFlag)
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
-int32_t InputManagerImpl::GetTouchpadPinchSwitch(bool &switchFlag)
+int32_t InputManagerImpl::GetTouchpadPinchSwitch(bool& switchFlag)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -1805,7 +1797,7 @@ int32_t InputManagerImpl::SetTouchpadSwipeSwitch(bool switchFlag)
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
-int32_t InputManagerImpl::GetTouchpadSwipeSwitch(bool &switchFlag)
+int32_t InputManagerImpl::GetTouchpadSwipeSwitch(bool& switchFlag)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -1837,7 +1829,7 @@ int32_t InputManagerImpl::SetTouchpadRightClickType(int32_t type)
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
-int32_t InputManagerImpl::GetTouchpadRightClickType(int32_t &type)
+int32_t InputManagerImpl::GetTouchpadRightClickType(int32_t& type)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -1869,7 +1861,7 @@ int32_t InputManagerImpl::SetTouchpadRotateSwitch(bool rotateSwitch)
 #endif // OHOS_BUILD_ENABLE_POINTER
 }
 
-int32_t InputManagerImpl::GetTouchpadRotateSwitch(bool &rotateSwitch)
+int32_t InputManagerImpl::GetTouchpadRotateSwitch(bool& rotateSwitch)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -1888,11 +1880,11 @@ int32_t InputManagerImpl::GetTouchpadRotateSwitch(bool &rotateSwitch)
 void InputManagerImpl::SetWindowCheckerHandler(std::shared_ptr<IWindowChecker> windowChecker)
 {
     CALL_INFO_TRACE;
-    #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_POINTER_DRAWING)
-        CHKPV(windowChecker);
-        MMI_HILOGD("winChecker_ is not null in %{public}d", getpid());
-        winChecker_ = windowChecker;
-    #endif // OHOS_BUILD_ENABLE_POINTER && OHOS_BUILD_ENABLE_POINTER_DRAWING
+#if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_POINTER_DRAWING)
+    CHKPV(windowChecker);
+    MMI_HILOGD("winChecker_ is not null in %{public}d", getpid());
+    winChecker_ = windowChecker;
+#endif // OHOS_BUILD_ENABLE_POINTER && OHOS_BUILD_ENABLE_POINTER_DRAWING
     return;
 }
 
@@ -1976,7 +1968,7 @@ int32_t InputManagerImpl::SetShieldStatus(int32_t shieldMode, bool isShield)
     return ret;
 }
 
-int32_t InputManagerImpl::GetShieldStatus(int32_t shieldMode, bool &isShield)
+int32_t InputManagerImpl::GetShieldStatus(int32_t shieldMode, bool& isShield)
 {
     CALL_INFO_TRACE;
     std::lock_guard<std::mutex> guard(mtx_);
@@ -2006,7 +1998,7 @@ int32_t InputManagerImpl::MarkProcessed(int32_t eventId, int64_t actionTime)
     return RET_OK;
 }
 
-int32_t InputManagerImpl::GetKeyState(std::vector<int32_t> &pressedKeys, std::map<int32_t, int32_t> &specialKeysState)
+int32_t InputManagerImpl::GetKeyState(std::vector<int32_t>& pressedKeys, std::map<int32_t, int32_t>& specialKeysState)
 {
     CALL_INFO_TRACE;
     int32_t ret = MULTIMODAL_INPUT_CONNECT_MGR->GetKeyState(pressedKeys, specialKeysState);
@@ -2033,7 +2025,7 @@ int32_t InputManagerImpl::CancelInjection()
     return RET_OK;
 }
 
-int32_t InputManagerImpl::HasIrEmitter(bool &hasIrEmitter)
+int32_t InputManagerImpl::HasIrEmitter(bool& hasIrEmitter)
 {
     CALL_INFO_TRACE;
     return MULTIMODAL_INPUT_CONNECT_MGR->HasIrEmitter(hasIrEmitter);

@@ -33,13 +33,11 @@ using std::string;
 const string Capability::CAPABILITY_BOOL_TRUE = "true";
 const string Capability::CAPABILITY_BOOL_FALSE = "false";
 
-Capability::Capability(const map<string, AttrData> &caps) : caps_(caps)
-{}
+Capability::Capability(const map<string, AttrData>& caps) : caps_(caps) {}
 
-Capability::Capability(map<string, AttrData> &&caps) : caps_(std::move(caps))
-{}
+Capability::Capability(map<string, AttrData>&& caps) : caps_(std::move(caps)) {}
 
-uint32_t Capability::SetCapability(const json &capsInfo)
+uint32_t Capability::SetCapability(const json& capsInfo)
 {
     if (!capsInfo.is_array()) {
         IMAGE_LOGE("not a array type value.");
@@ -54,7 +52,7 @@ uint32_t Capability::SetCapability(const json &capsInfo)
     IMAGE_LOGD("class cap num: %{public}zu.", capNum);
     string name;
     for (size_t i = 0; i < capNum; i++) {
-        const json &capabilityInfo = capsInfo[i];
+        const json& capabilityInfo = capsInfo[i];
         if (JsonHelper::GetStringValue(capabilityInfo, "name", name) != SUCCESS) {
             IMAGE_LOGE("failed to analysis cap name.");
             continue;
@@ -73,9 +71,9 @@ uint32_t Capability::SetCapability(const json &capsInfo)
     return SUCCESS;
 }
 
-bool Capability::IsCompatible(const map<string, AttrData> &caps) const
+bool Capability::IsCompatible(const map<string, AttrData>& caps) const
 {
-    for (const auto &capability : caps) {
+    for (const auto& capability : caps) {
         auto iter = caps_.find(capability.first);
         if (iter == caps_.end()) {
             return false;
@@ -89,7 +87,7 @@ bool Capability::IsCompatible(const map<string, AttrData> &caps) const
     return true;
 }
 
-const AttrData *Capability::GetCapability(const string &key) const
+const AttrData* Capability::GetCapability(const string& key) const
 {
     auto iter = caps_.find(key);
     if (iter == caps_.end()) {
@@ -99,13 +97,13 @@ const AttrData *Capability::GetCapability(const string &key) const
     return &(iter->second);
 }
 
-const std::map<std::string, AttrData> &Capability::GetCapability() const
+const std::map<std::string, AttrData>& Capability::GetCapability() const
 {
     return caps_;
 }
 
 // ------------------------------- private method -------------------------------
-uint32_t Capability::AnalyzeAttrData(const json &capInfo, AttrData &attrData)
+uint32_t Capability::AnalyzeAttrData(const json& capInfo, AttrData& attrData)
 {
     string type;
     if (JsonHelper::GetStringValue(capInfo, "type", type) != SUCCESS) {
@@ -113,14 +111,10 @@ uint32_t Capability::AnalyzeAttrData(const json &capInfo, AttrData &attrData)
         return ERR_INVALID_PARAMETER;
     }
 
-    std::map<string, AttrDataType> typeMap_ = {
-        { "bool", AttrDataType::ATTR_DATA_BOOL },
-        { "uint32", AttrDataType::ATTR_DATA_UINT32 },
-        { "string", AttrDataType::ATTR_DATA_STRING },
-        { "uint32Set", AttrDataType::ATTR_DATA_UINT32_SET },
-        { "stringSet", AttrDataType::ATTR_DATA_STRING_SET },
-        { "uint32Range", AttrDataType::ATTR_DATA_UINT32_RANGE }
-    };
+    std::map<string, AttrDataType> typeMap_ = { { "bool", AttrDataType::ATTR_DATA_BOOL },
+        { "uint32", AttrDataType::ATTR_DATA_UINT32 }, { "string", AttrDataType::ATTR_DATA_STRING },
+        { "uint32Set", AttrDataType::ATTR_DATA_UINT32_SET }, { "stringSet", AttrDataType::ATTR_DATA_STRING_SET },
+        { "uint32Range", AttrDataType::ATTR_DATA_UINT32_RANGE } };
 
     auto iter = typeMap_.find(type);
     if (iter == typeMap_.end()) {
@@ -156,7 +150,7 @@ uint32_t Capability::AnalyzeAttrData(const json &capInfo, AttrData &attrData)
     return SUCCESS;
 }
 
-uint32_t Capability::AnalyzeBool(const json &capInfo, AttrData &attrData)
+uint32_t Capability::AnalyzeBool(const json& capInfo, AttrData& attrData)
 {
     string value;
     if (JsonHelper::GetStringValue(capInfo, "value", value) != SUCCESS) {
@@ -180,7 +174,7 @@ uint32_t Capability::AnalyzeBool(const json &capInfo, AttrData &attrData)
     return SUCCESS;
 }
 
-uint32_t Capability::AnalyzeUint32(const json &capInfo, AttrData &attrData)
+uint32_t Capability::AnalyzeUint32(const json& capInfo, AttrData& attrData)
 {
     uint32_t value;
     if (JsonHelper::GetUint32Value(capInfo, "value", value) != SUCCESS) {
@@ -194,7 +188,7 @@ uint32_t Capability::AnalyzeUint32(const json &capInfo, AttrData &attrData)
     return SUCCESS;
 }
 
-uint32_t Capability::AnalyzeString(const json &capInfo, AttrData &attrData)
+uint32_t Capability::AnalyzeString(const json& capInfo, AttrData& attrData)
 {
     string value;
     if (JsonHelper::GetStringValue(capInfo, "value", value) != SUCCESS) {
@@ -216,7 +210,7 @@ uint32_t Capability::AnalyzeString(const json &capInfo, AttrData &attrData)
     return SUCCESS;
 }
 
-uint32_t Capability::AnalyzeUint32Set(const json &capInfo, AttrData &attrData)
+uint32_t Capability::AnalyzeUint32Set(const json& capInfo, AttrData& attrData)
 {
     size_t arraySize;
     if (JsonHelper::GetArraySize(capInfo, "value", arraySize) != SUCCESS) {
@@ -231,7 +225,7 @@ uint32_t Capability::AnalyzeUint32Set(const json &capInfo, AttrData &attrData)
     }
 
     uint32_t value;
-    const json &valueArray = capInfo["value"];
+    const json& valueArray = capInfo["value"];
     for (size_t i = 0; i < arraySize; i++) {
         if (JsonHelper::GetUint32Value(valueArray[i], value) != SUCCESS) {
             IMAGE_LOGE("fail to analyze uint32Set[%{public}zu]: %{public}u.", i, value);
@@ -249,7 +243,7 @@ uint32_t Capability::AnalyzeUint32Set(const json &capInfo, AttrData &attrData)
     return SUCCESS;
 }
 
-uint32_t Capability::AnalyzeUint32Range(const json &capInfo, AttrData &attrData)
+uint32_t Capability::AnalyzeUint32Range(const json& capInfo, AttrData& attrData)
 {
     size_t arraySize;
     if (JsonHelper::GetArraySize(capInfo, "value", arraySize) != SUCCESS) {
@@ -263,7 +257,7 @@ uint32_t Capability::AnalyzeUint32Range(const json &capInfo, AttrData &attrData)
         return ERR_INVALID_PARAMETER;
     }
 
-    const json &valueArray = capInfo["value"];
+    const json& valueArray = capInfo["value"];
     uint32_t lowerBound = 0;
     if (JsonHelper::GetUint32Value(valueArray[AttrData::LOWER_BOUND_INDEX], lowerBound) != SUCCESS) {
         IMAGE_LOGE("fail to analyze uint32 value of lowerBound: %{public}u.", lowerBound);
@@ -285,7 +279,7 @@ uint32_t Capability::AnalyzeUint32Range(const json &capInfo, AttrData &attrData)
     return SUCCESS;
 }
 
-uint32_t Capability::AnalyzeStringSet(const json &capInfo, AttrData &attrData)
+uint32_t Capability::AnalyzeStringSet(const json& capInfo, AttrData& attrData)
 {
     size_t arraySize;
     if (JsonHelper::GetArraySize(capInfo, "value", arraySize) != SUCCESS) {
@@ -299,7 +293,7 @@ uint32_t Capability::AnalyzeStringSet(const json &capInfo, AttrData &attrData)
         return ERR_INVALID_PARAMETER;
     }
 
-    const json &valueArray = capInfo["value"];
+    const json& valueArray = capInfo["value"];
     string value;
     for (size_t i = 0; i < arraySize; i++) {
         if (JsonHelper::GetStringValue(valueArray[i], value) != SUCCESS) {

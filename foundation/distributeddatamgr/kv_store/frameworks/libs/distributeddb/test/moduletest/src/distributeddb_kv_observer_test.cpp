@@ -57,17 +57,17 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
-KvStoreDelegate *g_observerDelegate = nullptr; // the delegate used in this suit.
-KvStoreDelegateManager *g_observerManager = nullptr;
+KvStoreDelegate* g_observerDelegate = nullptr; // the delegate used in this suit.
+KvStoreDelegateManager* g_observerManager = nullptr;
 void DistributeddbKvObserverTest::SetUpTestCase(void)
 {
     MST_LOG("SetUpTestCase before all cases local[%d].", IS_LOCAL);
     RemoveDir(DIRECTOR);
-    g_observerDelegate = DistributedTestTools::GetDelegateSuccess(g_observerManager,
-        g_kvdbParameter1, g_kvOption);
+    g_observerDelegate = DistributedTestTools::GetDelegateSuccess(g_observerManager, g_kvdbParameter1, g_kvOption);
     ASSERT_TRUE(g_observerManager != nullptr && g_observerDelegate != nullptr);
     (void)g_passwd1.SetValue(PASSWD_VECTOR_1.data(), PASSWD_VECTOR_1.size());
     (void)g_passwd2.SetValue(PASSWD_VECTOR_2.data(), PASSWD_VECTOR_2.size());
@@ -90,17 +90,15 @@ void DistributeddbKvObserverTest::TearDownTestCase(void)
 void DistributeddbKvObserverTest::SetUp(void)
 {
     EXPECT_TRUE(g_observerDelegate != nullptr);
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
 }
 
-void DistributeddbKvObserverTest::TearDown(void)
-{
-}
+void DistributeddbKvObserverTest::TearDown(void) {}
 
 /*
  * @tc.name: ObserverRegister 001
@@ -344,8 +342,7 @@ HWTEST_F(DistributeddbKvObserverTest, ObserverRegister006, TestSize.Level1)
         DBStatus statusRelease = DistributedTestTools::UnRegisterObserver(g_observerDelegate, &observer);
         if (time == OPER_CNT_START) {
             EXPECT_TRUE(statusRelease == DBStatus::OK);
-        }
-        else {
+        } else {
             EXPECT_TRUE(statusRelease != DBStatus::OK);
         }
     }
@@ -372,10 +369,9 @@ HWTEST_F(DistributeddbKvObserverTest, ObserverRegister007, TestSize.Level1)
 {
     DistributedTestTools::Clear(*g_observerDelegate);
 
-    KvStoreDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
-    delegate = DistributedTestTools::GetDelegateSuccess(manager,
-        g_kvdbParameter2_1_1, g_kvOption);
+    KvStoreDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    delegate = DistributedTestTools::GetDelegateSuccess(manager, g_kvdbParameter2_1_1, g_kvOption);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr) << "fail to create exist kvdb";
 
     /**
@@ -406,10 +402,10 @@ HWTEST_F(DistributeddbKvObserverTest, ObserverRegister008, TestSize.Level1)
 {
     DistributedTestTools::Clear(*g_observerDelegate);
 
-    KvStoreDelegate *delegate1 = nullptr;
-    KvStoreDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager1 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
+    KvStoreDelegate* delegate1 = nullptr;
+    KvStoreDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager1 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
 
     /**
      * @tc.steps: step1. open delegate1 and delegate2 from hv db2.
@@ -464,10 +460,9 @@ HWTEST_F(DistributeddbKvObserverTest, ObserverRegister009, TestSize.Level1)
 {
     DistributedTestTools::Clear(*g_observerDelegate);
 
-    KvStoreDelegate *delegate1 = nullptr;
-    KvStoreDelegateManager *manager1 = nullptr;
-    delegate1 = DistributedTestTools::GetDelegateSuccess(manager1,
-        g_kvdbParameter2_1_1, g_kvOption);
+    KvStoreDelegate* delegate1 = nullptr;
+    KvStoreDelegateManager* manager1 = nullptr;
+    delegate1 = DistributedTestTools::GetDelegateSuccess(manager1, g_kvdbParameter2_1_1, g_kvOption);
     ASSERT_TRUE(manager1 != nullptr && delegate1 != nullptr) << "fail to create exist kvdb";
 
     /**
@@ -849,8 +844,8 @@ HWTEST_F(DistributeddbKvObserverTest, DataChange009, TestSize.Level1)
     EXPECT_TRUE(statusRelease == DBStatus::OK);
 }
 
-vector<Entry> KvObserverVerifyInsert(KvStoreDelegate *&delegate1, KvStoreDelegate *&delegate2,
-    KvStoreObserverImpl &observer1, KvStoreObserverImpl &observer2)
+vector<Entry> KvObserverVerifyInsert(KvStoreDelegate*& delegate1, KvStoreDelegate*& delegate2,
+    KvStoreObserverImpl& observer1, KvStoreObserverImpl& observer2)
 {
     vector<DistributedDB::Entry> insertEntries1;
     vector<DistributedDB::Entry> insertEntries2;
@@ -891,8 +886,8 @@ vector<Entry> KvObserverVerifyInsert(KvStoreDelegate *&delegate1, KvStoreDelegat
     return entriesBatch;
 }
 
-vector<DistributedDB::Entry> KvObserverVerifyUpdateAndDelete(KvStoreDelegate *&delegate1, KvStoreDelegate *&delegate2,
-    KvStoreObserverImpl &observer1, KvStoreObserverImpl &observer2, vector<Entry> &entriesBatch)
+vector<DistributedDB::Entry> KvObserverVerifyUpdateAndDelete(KvStoreDelegate*& delegate1, KvStoreDelegate*& delegate2,
+    KvStoreObserverImpl& observer1, KvStoreObserverImpl& observer2, vector<Entry>& entriesBatch)
 {
     DBStatus statusPut = DistributedTestTools::Put(*delegate1, KEY_1, VALUE_2);
     EXPECT_TRUE(statusPut == DBStatus::OK);
@@ -946,12 +941,11 @@ HWTEST_F(DistributeddbKvObserverTest, DataChange010, TestSize.Level2)
 {
     DistributedTestTools::Clear(*g_observerDelegate);
 
-    KvStoreDelegate *delegate1 = nullptr;
-    KvStoreDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager1 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
-    delegate1 = DistributedTestTools::GetDelegateSuccess(manager1,
-        g_kvdbParameter2, g_kvOption);
+    KvStoreDelegate* delegate1 = nullptr;
+    KvStoreDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager1 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
+    delegate1 = DistributedTestTools::GetDelegateSuccess(manager1, g_kvdbParameter2, g_kvOption);
     ASSERT_TRUE(manager1 != nullptr && delegate1 != nullptr) << "fail to create exist kvdb";
     KvOption option = g_kvOption;
     option.createIfNecessary = IS_NOT_NEED_CREATE;
@@ -983,8 +977,8 @@ HWTEST_F(DistributeddbKvObserverTest, DataChange010, TestSize.Level2)
      * @tc.steps: step4. update (k1,v1) to (k1,v2), release observer2 and putBatch then deleteBatch.
      * @tc.expected: step4. operate successfully and only observer1 return changed data info.
      */
-    vector<DistributedDB::Entry> deleteEntries1 = KvObserverVerifyUpdateAndDelete(delegate1, delegate2,
-        observer1, observer2, entriesBatch);
+    vector<DistributedDB::Entry> deleteEntries1 =
+        KvObserverVerifyUpdateAndDelete(delegate1, delegate2, observer1, observer2, entriesBatch);
     observer1.Clear();
 
     /**
@@ -1015,8 +1009,8 @@ HWTEST_F(DistributeddbKvObserverTest, DataChange010, TestSize.Level2)
     manager2 = nullptr;
 }
 
-void KvObserverVerifyTransactionCommit(KvStoreObserverImpl &observer1,
-    KvStoreDelegate *&delegate1, KvStoreDelegateManager *&transactionManager1)
+void KvObserverVerifyTransactionCommit(
+    KvStoreObserverImpl& observer1, KvStoreDelegate*& delegate1, KvStoreDelegateManager*& transactionManager1)
 {
     vector<Entry> entriesBatch;
     vector<Key> allKeys;
@@ -1061,7 +1055,7 @@ void KvObserverVerifyTransactionCommit(KvStoreObserverImpl &observer1,
     delegate1 = nullptr;
 }
 
-void KvObserverVerifyTransactionRollback(KvStoreObserverImpl &observer2, KvStoreDelegate *&delegate2)
+void KvObserverVerifyTransactionRollback(KvStoreObserverImpl& observer2, KvStoreDelegate*& delegate2)
 {
     vector<Entry> entriesBatch2;
     vector<Key> allKeys2;
@@ -1115,10 +1109,9 @@ HWTEST_F(DistributeddbKvObserverTest, DataChange011, TestSize.Level2)
     KvStoreObserverImpl observer1;
     KvStoreObserverImpl observer2;
 
-    KvStoreDelegate *delegate1 = nullptr;
-    KvStoreDelegateManager *transactionManager1 = nullptr;
-    delegate1 = DistributedTestTools::GetDelegateSuccess(transactionManager1,
-        g_kvdbParameter2, g_kvOption);
+    KvStoreDelegate* delegate1 = nullptr;
+    KvStoreDelegateManager* transactionManager1 = nullptr;
+    delegate1 = DistributedTestTools::GetDelegateSuccess(transactionManager1, g_kvdbParameter2, g_kvOption);
     ASSERT_TRUE(transactionManager1 != nullptr && delegate1 != nullptr);
 
     /**
@@ -1138,8 +1131,8 @@ HWTEST_F(DistributeddbKvObserverTest, DataChange011, TestSize.Level2)
      * @tc.steps: step3. register observer2 bases on kv db.
      * @tc.expected: step3. register successfully.
      */
-    KvStoreDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *transactionManager2 = nullptr;
+    KvStoreDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* transactionManager2 = nullptr;
     delegate2 = DistributedTestTools::GetDelegateSuccess(transactionManager2, g_kvdbParameter1_2_2, g_kvOption);
     ASSERT_TRUE(transactionManager2 != nullptr && delegate2 != nullptr);
     status = DistributedTestTools::RegisterObserver(delegate2, &observer2);
@@ -1181,14 +1174,13 @@ HWTEST_F(DistributeddbKvObserverTest, ObserverPressure001, TestSize.Level2)
      * @tc.expected: step1. register successfully.
      */
     KvStoreObserverImpl observers[OBSERVER_NUM];
-    KvStoreDelegate *delegate = nullptr;
-    KvStoreDelegateManager *transactionManagers = nullptr;
+    KvStoreDelegate* delegate = nullptr;
+    KvStoreDelegateManager* transactionManagers = nullptr;
     int obsCnt;
 
     for (obsCnt = OBSERVER_CNT_START; obsCnt < static_cast<int>(OBSERVER_CNT_END); ++obsCnt) {
         if (obsCnt % countPerDelegate == 0) {
-            delegate = DistributedTestTools::GetDelegateSuccess(transactionManagers,
-                g_kvdbParameter1, g_kvOption);
+            delegate = DistributedTestTools::GetDelegateSuccess(transactionManagers, g_kvdbParameter1, g_kvOption);
             ASSERT_TRUE(transactionManagers != nullptr && delegate != nullptr);
         }
         DBStatus status = DistributedTestTools::RegisterObserver(delegate, &observers[obsCnt]);
@@ -1369,7 +1361,7 @@ HWTEST_F(DistributeddbKvObserverTest, ObserverPerformance001, TestSize.Level3)
     EXPECT_TRUE(statusRelease == DBStatus::OK);
 }
 
-void KvObserverBatchPerformance(KvStoreObserverImpl &observer, vector<Entry> &entriesBatch)
+void KvObserverBatchPerformance(KvStoreObserverImpl& observer, vector<Entry>& entriesBatch)
 {
     for (auto itEntriesBatch = entriesBatch.begin(); itEntriesBatch != entriesBatch.end(); ++itEntriesBatch) {
         itEntriesBatch->value.push_back('A');
@@ -1443,7 +1435,7 @@ HWTEST_F(DistributeddbKvObserverTest, ObserverPerformance002, TestSize.Level3)
     EXPECT_TRUE(statusRelease == DBStatus::OK);
 }
 
-void KvObserverTransactionPerformance(KvStoreObserverImpl &observer, vector<Entry> &entriesBatch)
+void KvObserverTransactionPerformance(KvStoreObserverImpl& observer, vector<Entry>& entriesBatch)
 {
     for (auto itEntriesBatch = entriesBatch.begin(); itEntriesBatch != entriesBatch.end(); ++itEntriesBatch) {
         itEntriesBatch->value.push_back('A');
@@ -1626,8 +1618,8 @@ HWTEST_F(DistributeddbKvObserverTest, ObserverPerformance006, TestSize.Level3)
  */
 HWTEST_F(DistributeddbKvObserverTest, ObserverRekeyDb001, TestSize.Level3)
 {
-    KvStoreDelegate *kvObserverDelegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegate* kvObserverDelegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     KvOption option;
 
     kvObserverDelegate = DistributedTestTools::GetDelegateSuccess(manager, g_kvdbParameter2, option);
@@ -1681,5 +1673,5 @@ HWTEST_F(DistributeddbKvObserverTest, ObserverRekeyDb001, TestSize.Level3)
     manager = nullptr;
 }
 #endif
-}
+} // namespace DistributedDBKvObserver
 #endif // OMIT_MULTI_VER

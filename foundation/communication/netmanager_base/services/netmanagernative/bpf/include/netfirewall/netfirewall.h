@@ -30,7 +30,7 @@
  * @param dir enum stream_dir
  * @return 0 if no error, -1 if an error occurred
  */
-static __always_inline int send_sock_tcp_reset(struct match_tuple *tuple, struct __sk_buff *skb, enum stream_dir dir)
+static __always_inline int send_sock_tcp_reset(struct match_tuple* tuple, struct __sk_buff* skb, enum stream_dir dir)
 {
     if (!skb || !tuple) {
         return -1;
@@ -50,7 +50,7 @@ static __always_inline int send_sock_tcp_reset(struct match_tuple *tuple, struct
  * @param tuple struct match_tuple
  * @return true if success or false if an error occurred
  */
-static __always_inline bool get_packet_rst_flag(struct match_tuple *tuple)
+static __always_inline bool get_packet_rst_flag(struct match_tuple* tuple)
 {
     if (!tuple) {
         return false;
@@ -70,7 +70,7 @@ static __always_inline bool get_packet_rst_flag(struct match_tuple *tuple)
  * @param ct_tpl struct ct_tuple
  * @return true if success or false if an error occurred
  */
-static __always_inline bool get_ct_tuple(struct match_tuple *match_tpl, struct ct_tuple *ct_tpl)
+static __always_inline bool get_ct_tuple(struct match_tuple* match_tpl, struct ct_tuple* ct_tpl)
 {
     if (!match_tpl || !ct_tpl) {
         return false;
@@ -98,7 +98,7 @@ static __always_inline bool get_ct_tuple(struct match_tuple *match_tpl, struct c
  * @param skb struct __sk_buff
  * @return SK_DROP if intercepted or SK_PASS if not
  */
-static __always_inline enum sk_action netfirewall_policy_ingress(struct __sk_buff *skb)
+static __always_inline enum sk_action netfirewall_policy_ingress(struct __sk_buff* skb)
 {
     struct match_tuple tuple = { 0 };
     if (!get_match_tuple(skb, &tuple, INGRESS)) {
@@ -146,7 +146,7 @@ static __always_inline enum sk_action netfirewall_policy_ingress(struct __sk_buf
  * @param skb struct __sk_buff
  * @return SK_DROP if intercepted or SK_PASS if not
  */
-static __always_inline enum sk_action netfirewall_policy_egress(struct __sk_buff *skb)
+static __always_inline enum sk_action netfirewall_policy_egress(struct __sk_buff* skb)
 {
     struct match_tuple tuple = { 0 };
     if (!get_match_tuple(skb, &tuple, EGRESS)) {

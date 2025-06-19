@@ -322,10 +322,10 @@ public:
     void GenerateAllDataTypeTable();
     void CalendarTest(RdbPredicates predicates1);
     void BasicDataTypeTest(RdbPredicates predicates1);
-    int ResultSize(std::shared_ptr<ResultSet> &resultSet);
+    int ResultSize(std::shared_ptr<ResultSet>& resultSet);
     void BasicDataTypeTest002(RdbPredicates predicates1);
     void CalendarTest002(RdbPredicates predicates1);
-    void SetJionList(RdbPredicates &predicates1);
+    void SetJionList(RdbPredicates& predicates1);
 };
 
 std::shared_ptr<RdbStore> RdbStorePredicateTest::store = nullptr;
@@ -355,23 +355,21 @@ const std::string ALL_DATA_TYPE_INSERT_SQL =
 
 class PredicateTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
 };
 
-int PredicateTestOpenCallback::OnCreate(RdbStore &store)
+int PredicateTestOpenCallback::OnCreate(RdbStore& store)
 {
     return E_OK;
 }
 
-int PredicateTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int PredicateTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
 
-void RdbStorePredicateTest::SetUpTestCase()
-{
-}
+void RdbStorePredicateTest::SetUpTestCase() {}
 
 void RdbStorePredicateTest::TearDownTestCase()
 {
@@ -393,9 +391,7 @@ void RdbStorePredicateTest::SetUp()
     RdbStorePredicateTest::GenerateAllDataTypeTable();
 }
 
-void RdbStorePredicateTest::TearDown(void)
-{
-}
+void RdbStorePredicateTest::TearDown(void) {}
 
 void RdbStorePredicateTest::GenerateAllDataTypeTable()
 {
@@ -741,13 +737,13 @@ void RdbStorePredicateTest::BasicDataTypeTest(RdbPredicates predicates1)
     EXPECT_EQ(3, valueInt);
 
     predicates1.Clear();
-    predicates1.EqualTo("blobValue", std::vector<uint8_t>{ 1, 2, 3 });
+    predicates1.EqualTo("blobValue", std::vector<uint8_t> { 1, 2, 3 });
     std::shared_ptr<ResultSet> allDataTypes9 = RdbStorePredicateTest::store->Query(predicates1, columns);
     // 3 rows in the resultSet when blobValue={1, 2, 3}
     EXPECT_EQ(3, ResultSize(allDataTypes9));
 }
 
-int RdbStorePredicateTest::ResultSize(std::shared_ptr<ResultSet> &resultSet)
+int RdbStorePredicateTest::ResultSize(std::shared_ptr<ResultSet>& resultSet)
 {
     if (resultSet->GoToFirstRow() != E_OK) {
         return 0;
@@ -1494,7 +1490,7 @@ HWTEST_F(RdbStorePredicateTest, RdbStore_ComplexPredicate_021, TestSize.Level1)
     EXPECT_EQ(1, ResultSize(allDataTypes1));
 }
 
-void RdbStorePredicateTest::SetJionList(RdbPredicates &predicates1)
+void RdbStorePredicateTest::SetJionList(RdbPredicates& predicates1)
 {
     std::vector<std::string> lists = { "ohos", "bazhahei", "zhaxidelie" };
     predicates1.SetJoinTableNames(lists);
@@ -1765,9 +1761,9 @@ HWTEST_F(RdbStorePredicateTest, RdbStore_InDevices_InAllDevices_026, TestSize.Le
     std::vector<std::string> devices;
     devices.push_back("7001005458323933328a071dab423800");
     devices.push_back("7001005458323933328a268fa2fa3900");
-    AbsRdbPredicates *absRdbPredicates = predicates.InDevices(devices);
+    AbsRdbPredicates* absRdbPredicates = predicates.InDevices(devices);
     EXPECT_NE(absRdbPredicates, nullptr);
-    AbsRdbPredicates *absRdbPredicates1 = predicates.InAllDevices();
+    AbsRdbPredicates* absRdbPredicates1 = predicates.InAllDevices();
     EXPECT_NE(absRdbPredicates1, nullptr);
     EXPECT_EQ(absRdbPredicates, absRdbPredicates1);
 }
@@ -2319,7 +2315,7 @@ HWTEST_F(RdbStorePredicateTest, RdbStore_IndexedBy_002, TestSize.Level1)
 HWTEST_F(RdbStorePredicateTest, RdbStore_In_001, TestSize.Level1)
 {
     RdbPredicates predicates("AllDataType");
-    predicates.In("", std::vector<std::string>{ "1", "3" });
+    predicates.In("", std::vector<std::string> { "1", "3" });
 
     std::vector<std::string> columns;
     std::shared_ptr<ResultSet> allDataTypes = RdbStorePredicateTest::store->Query(predicates, columns);
@@ -2335,7 +2331,7 @@ HWTEST_F(RdbStorePredicateTest, RdbStore_In_001, TestSize.Level1)
 HWTEST_F(RdbStorePredicateTest, RdbStore_In_002, TestSize.Level1)
 {
     RdbPredicates predicates("AllDataType");
-    predicates.In("id", std::vector<std::string>{});
+    predicates.In("id", std::vector<std::string> {});
 
     std::vector<std::string> columns;
     std::shared_ptr<ResultSet> allDataTypes = RdbStorePredicateTest::store->Query(predicates, columns);

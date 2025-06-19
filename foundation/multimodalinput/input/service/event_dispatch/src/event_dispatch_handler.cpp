@@ -92,8 +92,8 @@ void EventDispatchHandler::FilterInvalidPointerItem(const std::shared_ptr<Pointe
     }
 }
 
-void EventDispatchHandler::HandleMultiWindowPointerEvent(std::shared_ptr<PointerEvent> point,
-    PointerEvent::PointerItem pointerItem)
+void EventDispatchHandler::HandleMultiWindowPointerEvent(
+    std::shared_ptr<PointerEvent> point, PointerEvent::PointerItem pointerItem)
 {
     CALL_DEBUG_ENTER;
     CHKPV(point);
@@ -113,8 +113,8 @@ void EventDispatchHandler::HandleMultiWindowPointerEvent(std::shared_ptr<Pointer
         int32_t windowX = pointerItem.GetDisplayX() - windowInfo->area.x;
         int32_t windowY = pointerItem.GetDisplayY() - windowInfo->area.y;
         if (!windowInfo->transform.empty()) {
-            auto windowXY = WinMgr->TransformWindowXY(*windowInfo, pointerItem.GetDisplayX(),
-                pointerItem.GetDisplayY());
+            auto windowXY =
+                WinMgr->TransformWindowXY(*windowInfo, pointerItem.GetDisplayX(), pointerItem.GetDisplayY());
             windowX = windowXY.first;
             windowY = windowXY.second;
         }
@@ -184,7 +184,8 @@ void EventDispatchHandler::DispatchPointerEventInner(std::shared_ptr<PointerEven
     auto currentTime = GetSysClockTime();
     if (ANRMgr->TriggerANR(ANR_DISPATCH, currentTime, session)) {
         MMI_HILOGW("InputTracking id:%{public}d, The pointer event does not report normally,"
-            "application not response", point->GetId());
+                   "application not response",
+            point->GetId());
         return;
     }
     auto pointerEvent = std::make_shared<PointerEvent>(*point);
@@ -197,16 +198,16 @@ void EventDispatchHandler::DispatchPointerEventInner(std::shared_ptr<PointerEven
     InputEventDataTransformation::MarshallingEnhanceData(pointerEvent, pkt);
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
     BytraceAdapter::StartBytrace(point, BytraceAdapter::TRACE_STOP);
-    if (pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_DOWN
-        || pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_UP
-        || pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_PULL_DOWN
-        || pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_PULL_UP) {
-        NotifyPointerEventToRS(pointerEvent->GetPointerAction(), session->GetProgramName(),
-            static_cast<uint32_t>(session->GetPid()));
+    if (pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_DOWN ||
+        pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_UP ||
+        pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_PULL_DOWN ||
+        pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_PULL_UP) {
+        NotifyPointerEventToRS(
+            pointerEvent->GetPointerAction(), session->GetProgramName(), static_cast<uint32_t>(session->GetPid()));
     }
     if (pointerEvent->GetPointerAction() != PointerEvent::POINTER_ACTION_MOVE) {
-        MMI_HILOGI("InputTracking id:%{public}d, SendMsg to %{public}s:pid:%{public}d",
-            pointerEvent->GetId(), session->GetProgramName().c_str(), session->GetPid());
+        MMI_HILOGI("InputTracking id:%{public}d, SendMsg to %{public}s:pid:%{public}d", pointerEvent->GetId(),
+            session->GetProgramName().c_str(), session->GetPid());
     }
     if (!udsServer->SendMsg(fd, pkt)) {
         MMI_HILOGE("Sending structure of EventTouch failed! errCode:%{public}d", MSG_SEND_FAIL);
@@ -233,7 +234,8 @@ int32_t EventDispatchHandler::DispatchKeyEventPid(UDSServer& udsServer, std::sha
         return RET_ERR;
     }
     MMI_HILOGD("Event dispatcher of server:KeyEvent:KeyCode:%{public}d,Action:%{public}d,EventType:%{public}d,"
-        "Fd:%{public}d", key->GetKeyCode(), key->GetAction(), key->GetEventType(), fd);
+               "Fd:%{public}d",
+        key->GetKeyCode(), key->GetAction(), key->GetEventType(), fd);
     auto session = udsServer.GetSession(fd);
     CHKPR(session, RET_ERR);
     auto currentTime = GetSysClockTime();
@@ -254,8 +256,8 @@ int32_t EventDispatchHandler::DispatchKeyEventPid(UDSServer& udsServer, std::sha
         MMI_HILOGE("Packet write structure of EventKeyboard failed");
         return RET_ERR;
     }
-    MMI_HILOGI("InputTracking id:%{public}d, SendMsg to %{public}s:pid:%{public}d",
-        key->GetId(), session->GetProgramName().c_str(), session->GetPid());
+    MMI_HILOGI("InputTracking id:%{public}d, SendMsg to %{public}s:pid:%{public}d", key->GetId(),
+        session->GetProgramName().c_str(), session->GetPid());
     if (!udsServer.SendMsg(fd, pkt)) {
         MMI_HILOGE("Sending structure of EventKeyboard failed! errCode:%{public}d", MSG_SEND_FAIL);
         return MSG_SEND_FAIL;

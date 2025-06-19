@@ -32,22 +32,22 @@ public:
 
     int32_t SelectTrackByID(uint32_t trackIndex) override;
     int32_t UnselectTrackByID(uint32_t trackIndex) override;
-    int32_t ReadSample(uint32_t trackIndex, std::shared_ptr<AVSharedMemory> sample,
-        AVCodecBufferInfo &info, uint32_t &flag) override;
-    int32_t ReadSample(uint32_t trackIndex, std::shared_ptr<AVSharedMemory> sample,
-        AVCodecBufferInfo &info, AVCodecBufferFlag &flag) override;
+    int32_t ReadSample(
+        uint32_t trackIndex, std::shared_ptr<AVSharedMemory> sample, AVCodecBufferInfo& info, uint32_t& flag) override;
+    int32_t ReadSample(uint32_t trackIndex, std::shared_ptr<AVSharedMemory> sample, AVCodecBufferInfo& info,
+        AVCodecBufferFlag& flag) override;
     int32_t ReadSampleBuffer(uint32_t trackIndex, std::shared_ptr<AVBuffer> sample) override;
     int32_t SeekToTime(int64_t millisecond, const SeekMode mode) override;
-    int32_t SetCallback(const std::shared_ptr<AVDemuxerCallback> &callback) override;
-    int32_t GetMediaKeySystemInfo(std::multimap<std::string, std::vector<uint8_t>> &infos) override;
+    int32_t SetCallback(const std::shared_ptr<AVDemuxerCallback>& callback) override;
+    int32_t GetMediaKeySystemInfo(std::multimap<std::string, std::vector<uint8_t>>& infos) override;
     int32_t Init(std::shared_ptr<AVSource> source);
     int32_t StartReferenceParser(int64_t startTimeMs) override;
-    int32_t GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo &frameLayerInfo) override;
-    int32_t GetGopLayerInfo(uint32_t gopId, GopLayerInfo &gopLayerInfo) override;
-    int32_t GetIndexByRelativePresentationTimeUs(const uint32_t trackIndex,
-        const uint64_t relativePresentationTimeUs, uint32_t &index) override;
-    int32_t GetRelativePresentationTimeUsByIndex(const uint32_t trackIndex,
-        const uint32_t index, uint64_t &relativePresentationTimeUs) override;
+    int32_t GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo& frameLayerInfo) override;
+    int32_t GetGopLayerInfo(uint32_t gopId, GopLayerInfo& gopLayerInfo) override;
+    int32_t GetIndexByRelativePresentationTimeUs(
+        const uint32_t trackIndex, const uint64_t relativePresentationTimeUs, uint32_t& index) override;
+    int32_t GetRelativePresentationTimeUsByIndex(
+        const uint32_t trackIndex, const uint32_t index, uint64_t& relativePresentationTimeUs) override;
 
 private:
     std::shared_ptr<MediaDemuxer> demuxerEngine_ = nullptr;

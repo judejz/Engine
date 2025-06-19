@@ -22,7 +22,7 @@
 namespace OHOS::Ace {
 
 class Vibrator : public AceType {
-DECLARE_ACE_TYPE(Vibrator, AceType);
+    DECLARE_ACE_TYPE(Vibrator, AceType);
 
 public:
     ~Vibrator() override = default;

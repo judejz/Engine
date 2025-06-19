@@ -89,7 +89,7 @@ public:
     }
     void SetHighContrast(bool enabled)
     {
-        isHighContrastEnabled_  = enabled;
+        isHighContrastEnabled_ = enabled;
     }
     bool isHighContrastEnabled() const
     {
@@ -108,8 +108,7 @@ public:
         }
     }
 
-    void AddSurfaceChangedCallBack(uint64_t id,
-        const std::function<void(float, float, float, float)>& callback)
+    void AddSurfaceChangedCallBack(uint64_t id, const std::function<void(float, float, float, float)>& callback)
     {
         if (visitor_ == nullptr) {
             visitor_ = std::make_shared<RSRenderThreadVisitor>();

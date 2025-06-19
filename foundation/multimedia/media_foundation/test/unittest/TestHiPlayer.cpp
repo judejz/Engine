@@ -102,10 +102,7 @@ OHOS::Media::Source UtTestHiPlayer::source("./test.mp3");
 HWTEST_F(UtTestHiPlayer, Can_SetSource, TestSize.Level1)
 {
     // 因为player内部根据source参数创建shared_ptr，最终调用 audioSource.SetSource. 这里没法检查该指针参数了。
-    MOCK_METHOD(audioSource, SetSource)
-        .expects(once())
-        .with(mockcpp::any())
-        .will(returnValue(ErrorCode::SUCCESS));
+    MOCK_METHOD(audioSource, SetSource).expects(once()).with(mockcpp::any()).will(returnValue(ErrorCode::SUCCESS));
     ASSERT_EQ(static_cast<int>(ErrorCode::SUCCESS), player->SetSource(source));
     player->fsm_.DoTask();
     ASSERT_EQ("PreparingState", player->fsm_.curState_->GetName());
@@ -114,11 +111,8 @@ HWTEST_F(UtTestHiPlayer, Can_SetSource, TestSize.Level1)
 HWTEST_F(UtTestHiPlayer, Can_SetBufferSize, TestSize.Level1)
 {
     size_t size = 100;
-    MOCK_METHOD(audioSource, SetBufferSize)
-        .expects(once())
-        .with(eq(size))
-        .will(returnValue(ErrorCode::SUCCESS));
+    MOCK_METHOD(audioSource, SetBufferSize).expects(once()).with(eq(size)).will(returnValue(ErrorCode::SUCCESS));
     ASSERT_EQ(ErrorCode::SUCCESS, player->SetBufferSize(size));
 }
-}
+} // namespace OHOS::Media::Test
 #endif

@@ -44,6 +44,7 @@ class HiRecorderImpl : public Pipeline::EventReceiver,
                        public StateChangeCallback,
                        public IRecorderEngine {
     friend class StateMachine;
+
 public:
     HiRecorderImpl(int32_t appUid, int32_t appPid, uint32_t appTokenId, uint64_t appFullTokenId);
     ~HiRecorderImpl() override;
@@ -82,6 +83,7 @@ public:
     ErrorCode DoStop(const Plugin::Any& param) override;
     ErrorCode DoReset() override;
     ErrorCode DoOnComplete() override;
+
 private:
     ErrorCode SetAudioSourceInternal(AudioSourceType source, int32_t sourceId);
     ErrorCode SetVideoSourceInternal(VideoSourceType source, int32_t sourceId);
@@ -90,22 +92,22 @@ private:
     ErrorCode DoConfigureOther(const HstRecParam& param) const;
     bool CheckParamType(int32_t sourceId, const RecorderParam& recParam) const;
 
-    std::atomic<uint32_t> audioCount_ {0};
-    std::atomic<uint32_t> videoCount_ {0};
-    std::atomic<uint32_t> audioSourceId_ {0};
-    std::atomic<uint32_t> videoSourceId_ {0};
-    int32_t appUid_ {0};
-    int32_t appPid_ {0};
-    uint32_t appTokenId_ {0};
-    uint64_t appFullTokenId_ {0};
+    std::atomic<uint32_t> audioCount_ { 0 };
+    std::atomic<uint32_t> videoCount_ { 0 };
+    std::atomic<uint32_t> audioSourceId_ { 0 };
+    std::atomic<uint32_t> videoSourceId_ { 0 };
+    int32_t appUid_ { 0 };
+    int32_t appPid_ { 0 };
+    uint32_t appTokenId_ { 0 };
+    uint64_t appFullTokenId_ { 0 };
 
-    OutputFormatType outputFormatType_ {OutputFormatType::FORMAT_BUTT};
+    OutputFormatType outputFormatType_ { OutputFormatType::FORMAT_BUTT };
     OSAL::Mutex stateMutex_ {};
     OSAL::ConditionVariable cond_ {};
     StateMachine fsm_;
     std::atomic<StateId> curFsmState_;
     std::shared_ptr<Pipeline::PipelineCore> pipeline_;
-    std::atomic<bool> initialized_ {false};
+    std::atomic<bool> initialized_ { false };
 
     MediaStatStub mediaStatStub_ {};
 
@@ -119,8 +121,8 @@ private:
     std::shared_ptr<Pipeline::VideoEncoderFilter> videoEncoder_;
 #endif
 };
-}  // namespace Record
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Record
+} // namespace Media
+} // namespace OHOS
 #endif
 #endif // HISTREAMER_HIRECORDER_IMPL_H

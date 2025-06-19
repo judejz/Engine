@@ -37,9 +37,9 @@ public:
     ~AudioDeviceManagerImpl() = default;
 
     int32_t GetAllAdapters() override;
-    struct AudioAdapterDescriptor *GetTargetAdapterDesc(const std::string &adapterName, bool isMmap) override;
-    std::shared_ptr<IAudioDeviceAdapter> LoadAdapters(const std::string &adapterName, bool isMmap) override;
-    int32_t UnloadAdapter(const std::string &adapterName) override;
+    struct AudioAdapterDescriptor* GetTargetAdapterDesc(const std::string& adapterName, bool isMmap) override;
+    std::shared_ptr<IAudioDeviceAdapter> LoadAdapters(const std::string& adapterName, bool isMmap) override;
+    int32_t UnloadAdapter(const std::string& adapterName) override;
     int32_t Release() override;
 
 private:
@@ -51,6 +51,6 @@ private:
     std::map<std::string, DeviceAdapterInfo> enableAdapters_;
     std::vector<AudioAdapterDescriptor> descriptors_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // AUDIO_DEVICE_MANAGER_IMPL_H

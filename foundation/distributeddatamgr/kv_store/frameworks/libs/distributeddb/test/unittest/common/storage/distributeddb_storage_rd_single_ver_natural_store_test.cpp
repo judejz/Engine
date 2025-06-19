@@ -25,14 +25,14 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    DistributedDB::KvStoreConfig g_config;
+DistributedDB::KvStoreConfig g_config;
 
-    std::string g_testDir;
-    std::string g_databaseName;
-    std::string g_identifier;
+std::string g_testDir;
+std::string g_databaseName;
+std::string g_identifier;
 
-    DistributedDB::RdSingleVerNaturalStore *g_store = nullptr;
-    DistributedDB::RdSingleVerNaturalStoreConnection *g_connection = nullptr;
+DistributedDB::RdSingleVerNaturalStore* g_store = nullptr;
+DistributedDB::RdSingleVerNaturalStoreConnection* g_connection = nullptr;
 
 class DistributedDBStorageRdSingleVerNaturalStoreTest : public testing::Test {
 public:
@@ -42,8 +42,7 @@ public:
     void TearDown();
 };
 
-void DistributedDBStorageRdSingleVerNaturalStoreTest::SetUpTestCase(void)
-{}
+void DistributedDBStorageRdSingleVerNaturalStoreTest::SetUpTestCase(void) {}
 
 void DistributedDBStorageRdSingleVerNaturalStoreTest::TearDownTestCase(void) {}
 
@@ -57,7 +56,7 @@ void DistributedDBStorageRdSingleVerNaturalStoreTest::SetUp(void)
     std::string g_identifier = DBCommon::TransferStringToHex(identifier);
 
     g_databaseName = "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR + "/" + DBConstant::MAINDB_DIR + "/" +
-        DBConstant::SINGLE_VER_DATA_STORE + ".db";
+                     DBConstant::SINGLE_VER_DATA_STORE + ".db";
     DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR);
     KvDBProperties property;
     property.SetStringProp(KvDBProperties::DATA_DIR, g_testDir);
@@ -70,7 +69,7 @@ void DistributedDBStorageRdSingleVerNaturalStoreTest::SetUp(void)
     ASSERT_EQ(g_store->Open(property), E_OK);
 
     int erroCode = E_OK;
-    g_connection = static_cast<RdSingleVerNaturalStoreConnection *>(g_store->GetDBConnection(erroCode));
+    g_connection = static_cast<RdSingleVerNaturalStoreConnection*>(g_store->GetDBConnection(erroCode));
     ASSERT_NE(g_connection, nullptr);
     g_store->DecObjRef(g_store);
     EXPECT_EQ(erroCode, E_OK);
@@ -84,17 +83,16 @@ void DistributedDBStorageRdSingleVerNaturalStoreTest::TearDown(void)
     }
 
     g_store = nullptr;
-    DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir + "/" + g_identifier + "/" +
-        DBConstant::SINGLE_SUB_DIR);
+    DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR);
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate001
-  * @tc.desc: To test the function of inserting data of the local device in the synchronization database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SyncDatabaseOperate001
+ * @tc.desc: To test the function of inserting data of the local device in the synchronization database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalStoreTest, SyncDatabaseOperate001, TestSize.Level1)
 {
     /**
@@ -145,12 +143,12 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalStoreTest, SyncDatabaseOperate001
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate003
-  * @tc.desc: test the delete operation in sync database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SyncDatabaseOperate003
+ * @tc.desc: test the delete operation in sync database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalStoreTest, SyncDatabaseOperate003, TestSize.Level1)
 {
     /**
@@ -178,12 +176,12 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalStoreTest, SyncDatabaseOperate003
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate005
-  * @tc.desc: test the reading for sync database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SyncDatabaseOperate005
+ * @tc.desc: test the reading for sync database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalStoreTest, SyncDatabaseOperate005, TestSize.Level1)
 {
     /**
@@ -213,12 +211,12 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalStoreTest, SyncDatabaseOperate005
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate006
-  * @tc.desc: test the get entries for sync database
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SyncDatabaseOperate006
+ * @tc.desc: test the get entries for sync database
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalStoreTest, SyncDatabaseOperate006, TestSize.Level1)
 {
     /**
@@ -258,5 +256,5 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalStoreTest, ExportBusy001, TestSiz
     EXPECT_EQ(g_store->Export(g_testDir, password), -E_NOT_SUPPORT);
     g_store->ReEnableConnection(OperatePerm::NORMAL_WRITE);
 }
-}
+} // namespace
 #endif // USE_RD_KERNEL

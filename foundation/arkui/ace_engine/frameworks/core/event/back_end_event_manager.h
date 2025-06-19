@@ -37,7 +37,6 @@ public:
     std::string GetAvailableId();
 };
 
-
 // Note that this class is not thread-safe, and is processed on the UI thread of ACE uniformly.
 // Need to use the void return type event, if you need to return the result, use the reference out parameter.
 template<class>

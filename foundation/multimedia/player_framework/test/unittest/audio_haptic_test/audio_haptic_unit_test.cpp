@@ -79,9 +79,7 @@ void AudioHapticUnitTest::SetUpTestCase(void)
     ASSERT_NE(g_effectAudioHapticPlayer, nullptr);
 }
 
-void AudioHapticUnitTest::TearDownTestCase(void)
-{
-}
+void AudioHapticUnitTest::TearDownTestCase(void) {}
 
 void AudioHapticUnitTest::SetUp(void) {}
 

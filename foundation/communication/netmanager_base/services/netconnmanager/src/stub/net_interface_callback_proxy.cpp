@@ -20,12 +20,11 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-NetInterfaceStateCallbackProxy::NetInterfaceStateCallbackProxy(const sptr<IRemoteObject> &impl)
+NetInterfaceStateCallbackProxy::NetInterfaceStateCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<INetInterfaceStateCallback>(impl)
-{
-}
+{}
 
-bool NetInterfaceStateCallbackProxy::WriteInterfaceToken(MessageParcel &data)
+bool NetInterfaceStateCallbackProxy::WriteInterfaceToken(MessageParcel& data)
 {
     if (!data.WriteInterfaceToken(NetInterfaceStateCallbackProxy::GetDescriptor())) {
         NETMGR_LOG_E("WriteInterfaceToken failed");
@@ -34,8 +33,8 @@ bool NetInterfaceStateCallbackProxy::WriteInterfaceToken(MessageParcel &data)
     return true;
 }
 
-int32_t NetInterfaceStateCallbackProxy::OnInterfaceAddressUpdated(const std::string &addr, const std::string &ifName,
-                                                                  int32_t flags, int32_t scope)
+int32_t NetInterfaceStateCallbackProxy::OnInterfaceAddressUpdated(
+    const std::string& addr, const std::string& ifName, int32_t flags, int32_t scope)
 {
     MessageParcel dataParcel;
     if (!WriteInterfaceToken(dataParcel)) {
@@ -66,9 +65,9 @@ int32_t NetInterfaceStateCallbackProxy::OnInterfaceAddressUpdated(const std::str
     }
     MessageParcel replyParcel;
     MessageOption option;
-    int32_t retCode = remote->SendRequest(
-        static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_ADDR_UPDATED),
-        dataParcel, replyParcel, option);
+    int32_t retCode =
+        remote->SendRequest(static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_ADDR_UPDATED),
+            dataParcel, replyParcel, option);
     if (retCode != ERR_NONE) {
         NETMGR_LOG_E("proxy SendRequest failed, retCode: [%{public}d]", retCode);
         return retCode;
@@ -76,8 +75,8 @@ int32_t NetInterfaceStateCallbackProxy::OnInterfaceAddressUpdated(const std::str
     return replyParcel.ReadInt32();
 }
 
-int32_t NetInterfaceStateCallbackProxy::OnInterfaceAddressRemoved(const std::string &addr, const std::string &ifName,
-                                                                  int32_t flags, int32_t scope)
+int32_t NetInterfaceStateCallbackProxy::OnInterfaceAddressRemoved(
+    const std::string& addr, const std::string& ifName, int32_t flags, int32_t scope)
 {
     MessageParcel dataParcel;
     if (!WriteInterfaceToken(dataParcel)) {
@@ -108,9 +107,37 @@ int32_t NetInterfaceStateCallbackProxy::OnInterfaceAddressRemoved(const std::str
     }
     MessageParcel replyParcel;
     MessageOption option;
+    int32_t retCode =
+        remote->SendRequest(static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_ADDR_REMOVED),
+            dataParcel, replyParcel, option);
+    if (retCode != ERR_NONE) {
+        NETMGR_LOG_E("proxy SendRequest failed, retCode: [%{public}d]", retCode);
+        return retCode;
+    }
+    return replyParcel.ReadInt32();
+}
+
+int32_t NetInterfaceStateCallbackProxy::OnInterfaceAdded(const std::string& ifName)
+{
+    MessageParcel dataParcel;
+    if (!WriteInterfaceToken(dataParcel)) {
+        NETMGR_LOG_E("WriteInterfaceToken failed");
+        return NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
+    }
+
+    if (!dataParcel.WriteString(ifName)) {
+        return NETMANAGER_ERR_WRITE_DATA_FAIL;
+    }
+
+    sptr<IRemoteObject> remote = Remote();
+    if (remote == nullptr) {
+        NETMGR_LOG_E("Remote is null");
+        return NETMANAGER_ERR_IPC_CONNECT_STUB_FAIL;
+    }
+    MessageParcel replyParcel;
+    MessageOption option;
     int32_t retCode = remote->SendRequest(
-        static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_ADDR_REMOVED),
-        dataParcel, replyParcel, option);
+        static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_ADDED), dataParcel, replyParcel, option);
     if (retCode != ERR_NONE) {
         NETMGR_LOG_E("proxy SendRequest failed, retCode: [%{public}d]", retCode);
         return retCode;
@@ -118,7 +145,7 @@ int32_t NetInterfaceStateCallbackProxy::OnInterfaceAddressRemoved(const std::str
     return replyParcel.ReadInt32();
 }
 
-int32_t NetInterfaceStateCallbackProxy::OnInterfaceAdded(const std::string &ifName)
+int32_t NetInterfaceStateCallbackProxy::OnInterfaceRemoved(const std::string& ifName)
 {
     MessageParcel dataParcel;
     if (!WriteInterfaceToken(dataParcel)) {
@@ -137,8 +164,8 @@ int32_t NetInterfaceStateCallbackProxy::OnInterfaceAdded(const std::string &ifNa
     }
     MessageParcel replyParcel;
     MessageOption option;
-    int32_t retCode = remote->SendRequest(static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_ADDED),
-                                          dataParcel, replyParcel, option);
+    int32_t retCode = remote->SendRequest(
+        static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_REMOVED), dataParcel, replyParcel, option);
     if (retCode != ERR_NONE) {
         NETMGR_LOG_E("proxy SendRequest failed, retCode: [%{public}d]", retCode);
         return retCode;
@@ -146,67 +173,7 @@ int32_t NetInterfaceStateCallbackProxy::OnInterfaceAdded(const std::string &ifNa
     return replyParcel.ReadInt32();
 }
 
-int32_t NetInterfaceStateCallbackProxy::OnInterfaceRemoved(const std::string &ifName)
-{
-    MessageParcel dataParcel;
-    if (!WriteInterfaceToken(dataParcel)) {
-        NETMGR_LOG_E("WriteInterfaceToken failed");
-        return NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
-    }
-
-    if (!dataParcel.WriteString(ifName)) {
-        return NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-
-    sptr<IRemoteObject> remote = Remote();
-    if (remote == nullptr) {
-        NETMGR_LOG_E("Remote is null");
-        return NETMANAGER_ERR_IPC_CONNECT_STUB_FAIL;
-    }
-    MessageParcel replyParcel;
-    MessageOption option;
-    int32_t retCode = remote->SendRequest(static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_REMOVED),
-                                          dataParcel, replyParcel, option);
-    if (retCode != ERR_NONE) {
-        NETMGR_LOG_E("proxy SendRequest failed, retCode: [%{public}d]", retCode);
-        return retCode;
-    }
-    return replyParcel.ReadInt32();
-}
-
-int32_t NetInterfaceStateCallbackProxy::OnInterfaceChanged(const std::string &ifName, bool up)
-{
-    MessageParcel dataParcel;
-    if (!WriteInterfaceToken(dataParcel)) {
-        NETMGR_LOG_E("WriteInterfaceToken failed");
-        return NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
-    }
-
-    if (!dataParcel.WriteString(ifName)) {
-        return NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-
-    if (!dataParcel.WriteBool(up)) {
-        return NETMANAGER_ERR_WRITE_DATA_FAIL;
-    }
-
-    sptr<IRemoteObject> remote = Remote();
-    if (remote == nullptr) {
-        NETMGR_LOG_E("Remote is null");
-        return NETMANAGER_ERR_IPC_CONNECT_STUB_FAIL;
-    }
-    MessageParcel replyParcel;
-    MessageOption option;
-    int32_t retCode = remote->SendRequest(static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_CHANGED),
-                                          dataParcel, replyParcel, option);
-    if (retCode != ERR_NONE) {
-        NETMGR_LOG_E("proxy SendRequest failed, retCode: [%{public}d]", retCode);
-        return retCode;
-    }
-    return replyParcel.ReadInt32();
-}
-
-int32_t NetInterfaceStateCallbackProxy::OnInterfaceLinkStateChanged(const std::string &ifName, bool up)
+int32_t NetInterfaceStateCallbackProxy::OnInterfaceChanged(const std::string& ifName, bool up)
 {
     MessageParcel dataParcel;
     if (!WriteInterfaceToken(dataParcel)) {
@@ -230,8 +197,40 @@ int32_t NetInterfaceStateCallbackProxy::OnInterfaceLinkStateChanged(const std::s
     MessageParcel replyParcel;
     MessageOption option;
     int32_t retCode = remote->SendRequest(
-        static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_LINK_STATE_CHANGED),
-        dataParcel, replyParcel, option);
+        static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_CHANGED), dataParcel, replyParcel, option);
+    if (retCode != ERR_NONE) {
+        NETMGR_LOG_E("proxy SendRequest failed, retCode: [%{public}d]", retCode);
+        return retCode;
+    }
+    return replyParcel.ReadInt32();
+}
+
+int32_t NetInterfaceStateCallbackProxy::OnInterfaceLinkStateChanged(const std::string& ifName, bool up)
+{
+    MessageParcel dataParcel;
+    if (!WriteInterfaceToken(dataParcel)) {
+        NETMGR_LOG_E("WriteInterfaceToken failed");
+        return NETMANAGER_ERR_WRITE_DESCRIPTOR_TOKEN_FAIL;
+    }
+
+    if (!dataParcel.WriteString(ifName)) {
+        return NETMANAGER_ERR_WRITE_DATA_FAIL;
+    }
+
+    if (!dataParcel.WriteBool(up)) {
+        return NETMANAGER_ERR_WRITE_DATA_FAIL;
+    }
+
+    sptr<IRemoteObject> remote = Remote();
+    if (remote == nullptr) {
+        NETMGR_LOG_E("Remote is null");
+        return NETMANAGER_ERR_IPC_CONNECT_STUB_FAIL;
+    }
+    MessageParcel replyParcel;
+    MessageOption option;
+    int32_t retCode =
+        remote->SendRequest(static_cast<uint32_t>(InterfaceCallbackInterfaceCode::CMD_ON_IFACE_LINK_STATE_CHANGED),
+            dataParcel, replyParcel, option);
     if (retCode != ERR_NONE) {
         NETMGR_LOG_E("proxy SendRequest failed, retCode: [%{public}d]", retCode);
         return retCode;

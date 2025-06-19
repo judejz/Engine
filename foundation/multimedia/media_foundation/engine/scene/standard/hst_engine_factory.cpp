@@ -28,7 +28,7 @@ int32_t HstEngineFactory::Score(Scene scene, const std::string& uri)
 {
     MEDIA_LOG_I("Score in");
     if (scene == Scene::SCENE_PLAYBACK || scene == Scene::SCENE_RECORDER) {
-        char useHistreamer[10] = {0}; // 10 for system parameter usage
+        char useHistreamer[10] = { 0 }; // 10 for system parameter usage
         auto res = GetParameter("debug.media_service.histreamer", "0", useHistreamer, sizeof(useHistreamer));
         if (res == 1 && useHistreamer[0] == '1') {
             MEDIA_LOG_I("enable histreamer");
@@ -57,8 +57,8 @@ std::unique_ptr<IRecorderEngine> HstEngineFactory::CreateRecorderEngine(
     int32_t appUid, int32_t appPid, uint32_t appTokenId, uint64_t appFullTokenId)
 {
     MEDIA_LOG_I("CreateRecorderEngine enter.");
-    auto recorder = std::unique_ptr<Record::HiRecorderImpl>(new (std::nothrow) Record::HiRecorderImpl(
-        appUid, appPid, appTokenId, appFullTokenId));
+    auto recorder = std::unique_ptr<Record::HiRecorderImpl>(
+        new (std::nothrow) Record::HiRecorderImpl(appUid, appPid, appTokenId, appFullTokenId));
     if (recorder && recorder->Init() == ErrorCode::SUCCESS) {
         return recorder;
     }
@@ -96,8 +96,8 @@ std::unique_ptr<IAVMuxerEngine> HstEngineFactory::CreateAVMuxerEngine()
     return nullptr;
 }
 #endif
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS
 
 #ifdef __cplusplus
 extern "C" {

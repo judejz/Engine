@@ -49,11 +49,7 @@ struct FlushInfo {
     void* submittedContext = nullptr;
 };
 
-enum class BackendAccess {
-    FLUSH_READ,
-    FLUSH_WRITE,
-    DISCARD_WRITE
-};
+enum class BackendAccess { FLUSH_READ, FLUSH_WRITE, DISCARD_WRITE };
 
 class DRAWING_API Surface {
 public:
@@ -84,12 +80,12 @@ public:
 
 #ifdef RS_ENABLE_VK
     static std::shared_ptr<Surface> MakeFromBackendRenderTarget(GPUContext* gpuContext, const TextureInfo& info,
-        TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
-        void (*deleteVkImage)(void *), void* cleanHelper);
+        TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace, void (*deleteVkImage)(void*),
+        void* cleanHelper);
 #endif
     static std::shared_ptr<Surface> MakeFromBackendTexture(GPUContext* gpuContext, const TextureInfo& info,
-        TextureOrigin origin, int sampleCnt, ColorType colorType,
-        std::shared_ptr<ColorSpace> colorSpace, void (*deleteVkImage)(void *), void* cleanHelper);
+        TextureOrigin origin, int sampleCnt, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
+        void (*deleteVkImage)(void*), void* cleanHelper);
 
     /**
      * @brief              Create Surface from gpuContext and imageInfo.
@@ -176,7 +172,7 @@ public:
     /**
      * @brief   Call to ensure all reads/writes of surface have been issue to the underlying 3D API.
      */
-    void Flush(FlushInfo *drawingflushInfo = nullptr);
+    void Flush(FlushInfo* drawingflushInfo = nullptr);
 
     int Width() const;
     int Height() const;

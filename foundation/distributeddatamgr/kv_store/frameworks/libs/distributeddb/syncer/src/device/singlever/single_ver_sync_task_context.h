@@ -31,7 +31,6 @@
 #include "sync_task_context.h"
 #include "time_helper.h"
 
-
 namespace DistributedDB {
 class SingleVerSyncTaskContext : public SyncTaskContext {
 public:
@@ -40,11 +39,11 @@ public:
     DISABLE_COPY_ASSIGN_MOVE(SingleVerSyncTaskContext);
 
     // Init SingleVerSyncTaskContext
-    int Initialize(const std::string &deviceId, ISyncInterface *syncInterface,
-        const std::shared_ptr<Metadata> &metadata, ICommunicator *communicator) override;
+    int Initialize(const std::string& deviceId, ISyncInterface* syncInterface,
+        const std::shared_ptr<Metadata>& metadata, ICommunicator* communicator) override;
 
     // Add a sync task target with the operation to the queue
-    int AddSyncOperation(SyncOperation *operation) override;
+    int AddSyncOperation(SyncOperation* operation) override;
 
     bool IsCurrentSyncTaskCanBeSkipped() const override;
 
@@ -54,13 +53,13 @@ public:
     // Get the end watermark of this task
     WaterMark GetEndMark() const;
 
-    void GetContinueToken(ContinueToken &outToken) const;
+    void GetContinueToken(ContinueToken& outToken) const;
 
     void SetContinueToken(ContinueToken token);
 
     void ReleaseContinueToken();
 
-    int PopResponseTarget(SingleVerSyncTarget &target);
+    int PopResponseTarget(SingleVerSyncTarget& target);
 
     int GetRspTargetQueueSize() const;
 
@@ -106,24 +105,24 @@ public:
 
     bool GetSendPermitCheck() const;
     // pair<bool, bool>: first:SyncStrategy.permitSync, second: isSchemaSync_
-    virtual std::pair<bool, bool> GetSchemaSyncStatus(QuerySyncObject &querySyncObject) const = 0;
+    virtual std::pair<bool, bool> GetSchemaSyncStatus(QuerySyncObject& querySyncObject) const = 0;
 
     bool IsSkipTimeoutError(int errCode) const;
 
     bool FindResponseSyncTarget(uint32_t responseSessionId) const;
 
     // For query sync
-    void SetQuery(const QuerySyncObject &query);
+    void SetQuery(const QuerySyncObject& query);
     QuerySyncObject GetQuery() const;
     void SetQuerySync(bool isQuerySync);
     bool IsQuerySync() const;
     std::set<CompressAlgorithm> GetRemoteCompressAlgo() const;
     std::string GetRemoteCompressAlgoStr() const;
-    void SetDbAbility(DbAbility &remoteDbAbility) override;
+    void SetDbAbility(DbAbility& remoteDbAbility) override;
     CompressAlgorithm ChooseCompressAlgo() const;
-    bool IsNotSupportAbility(const AbilityItem &abilityItem) const;
+    bool IsNotSupportAbility(const AbilityItem& abilityItem) const;
 
-    void SetSubscribeManager(std::shared_ptr<SubscribeManager> &subManager);
+    void SetSubscribeManager(std::shared_ptr<SubscribeManager>& subManager);
     std::shared_ptr<SubscribeManager> GetSubscribeManager() const;
 
     void SaveLastPushTaskExecStatus(int finalStatus) override;
@@ -141,19 +140,20 @@ public:
 
 protected:
     ~SingleVerSyncTaskContext() override;
-    void CopyTargetData(const ISyncTarget *target, const TaskParam &taskParam) override;
+    void CopyTargetData(const ISyncTarget* target, const TaskParam& taskParam) override;
 
     // For querySync
     mutable std::mutex queryMutex_;
     QuerySyncObject query_;
     bool isQuerySync_ = false;
-    
+
     // for merge sync task
     volatile int lastFullSyncTaskStatus_ = SyncOperation::Status::OP_WAITING;
-private:
-    int GetCorrectedSendWaterMarkForCurrentTask(const SyncOperation *operation, uint64_t &waterMark) const;
 
-    bool IsCurrentSyncTaskCanBeSkippedInner(const SyncOperation *operation) const;
+private:
+    int GetCorrectedSendWaterMarkForCurrentTask(const SyncOperation* operation, uint64_t& waterMark) const;
+
+    bool IsCurrentSyncTaskCanBeSkippedInner(const SyncOperation* operation) const;
 
     DECLARE_OBJECT_TAG(SingleVerSyncTaskContext);
 
@@ -163,7 +163,7 @@ private:
 
     bool needClearRemoteStaleData_;
     mutable std::mutex securityOptionMutex_;
-    SecurityOption remoteSecOption_ = {0, 0}; // remote targe can handle secOption data or not.
+    SecurityOption remoteSecOption_ = { 0, 0 }; // remote targe can handle secOption data or not.
     volatile bool isReceivcPermitChecked_ = false;
     volatile bool isSendPermitChecked_ = false;
 

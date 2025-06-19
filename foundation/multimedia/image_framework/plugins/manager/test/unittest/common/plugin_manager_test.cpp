@@ -42,23 +42,19 @@ public:
     void SetUp();
     void TearDown();
 
-    static uint32_t DoTestRegister003(OHOS::MultimediaPlugin::PluginServer &pluginServer);
-    static uint32_t DoTestRegister004(OHOS::MultimediaPlugin::PluginServer &pluginServer);
-    static uint32_t DoTestInstanceLimit001(OHOS::MultimediaPlugin::PluginServer &pluginServer);
-    static uint32_t DoTestInstanceLimit003(OHOS::MultimediaPlugin::PluginServer &pluginServer);
+    static uint32_t DoTestRegister003(OHOS::MultimediaPlugin::PluginServer& pluginServer);
+    static uint32_t DoTestRegister004(OHOS::MultimediaPlugin::PluginServer& pluginServer);
+    static uint32_t DoTestInstanceLimit001(OHOS::MultimediaPlugin::PluginServer& pluginServer);
+    static uint32_t DoTestInstanceLimit003(OHOS::MultimediaPlugin::PluginServer& pluginServer);
 };
 
-void PluginManagerTest::SetUpTestCase(void)
-{}
+void PluginManagerTest::SetUpTestCase(void) {}
 
-void PluginManagerTest::TearDownTestCase(void)
-{}
+void PluginManagerTest::TearDownTestCase(void) {}
 
-void PluginManagerTest::SetUp(void)
-{}
+void PluginManagerTest::SetUp(void) {}
 
-void PluginManagerTest::TearDown(void)
-{}
+void PluginManagerTest::TearDown(void) {}
 
 /**
  * @tc.name: TestRegister001
@@ -72,7 +68,7 @@ HWTEST_F(PluginManagerTest, TestRegister001, TestSize.Level3)
      * @tc.steps: step1. Register one directory with one plugin package.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/testplugins" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -83,7 +79,7 @@ HWTEST_F(PluginManagerTest, TestRegister001, TestSize.Level3)
      */
     uint32_t errorCode;
     string implClassName = "OHOS::PluginExample::CloudLabelDetector";
-    AbsImageDetector *cLabelDetector = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
+    AbsImageDetector* cLabelDetector = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     ASSERT_NE(cLabelDetector, nullptr);
 
     /**
@@ -109,7 +105,7 @@ HWTEST_F(PluginManagerTest, TestRegister002, TestSize.Level3)
      * @tc.steps: step1. Register one directory with two plugin packages.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/testplugins2" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -120,7 +116,7 @@ HWTEST_F(PluginManagerTest, TestRegister002, TestSize.Level3)
      */
     string implClassName = "OHOS::PluginExample::CloudLabelDetector2";
     uint32_t errorCode;
-    AbsImageDetector *cLabelDetector2 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
+    AbsImageDetector* cLabelDetector2 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     ASSERT_NE(cLabelDetector2, nullptr);
 
     /**
@@ -138,7 +134,7 @@ HWTEST_F(PluginManagerTest, TestRegister002, TestSize.Level3)
      * @tc.expected: step4. The plugin object was created successfully.
      */
     implClassName = "OHOS::PluginExample::LabelDetector3";
-    AbsImageDetector *labelDetector3 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
+    AbsImageDetector* labelDetector3 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     ASSERT_NE(labelDetector3, nullptr);
 
     /**
@@ -164,9 +160,9 @@ HWTEST_F(PluginManagerTest, TestRegister003, TestSize.Level3)
      * @tc.steps: step1. Register two non-inclusive directories that contain a total of three plugin packages.
      * @tc.expected: step1. The directories were registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/testplugins",
-                                   "/system/etc/multimediaplugin/testplugins2" };
+        "/system/etc/multimediaplugin/testplugins2" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
 
@@ -189,9 +185,9 @@ HWTEST_F(PluginManagerTest, TestRegister004, TestSize.Level3)
      * @tc.steps: step1. Register three directories with duplicate relationships.
      * @tc.expected: step1. The directories were registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/testplugins2", "/system/etc/multimediaplugin",
-                                   "/system/etc/multimediaplugin/testplugins2" };
+        "/system/etc/multimediaplugin/testplugins2" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
 
@@ -214,7 +210,7 @@ HWTEST_F(PluginManagerTest, TestRegister005, TestSize.Level3)
      * @tc.steps: step1. Register one plugin packages with two plugin classes.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/testplugins" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -225,7 +221,7 @@ HWTEST_F(PluginManagerTest, TestRegister005, TestSize.Level3)
      */
     uint32_t errorCode;
     string implClassName = "OHOS::PluginExample::LabelDetector";
-    AbsImageDetector *labelDetector = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
+    AbsImageDetector* labelDetector = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     ASSERT_NE(labelDetector, nullptr);
 
     /**
@@ -243,7 +239,7 @@ HWTEST_F(PluginManagerTest, TestRegister005, TestSize.Level3)
      * @tc.expected: step4. The plugin object was created successfully.
      */
     implClassName = "OHOS::PluginExample::CloudLabelDetector";
-    AbsImageDetector *cLabelDetector = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
+    AbsImageDetector* cLabelDetector = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     ASSERT_NE(cLabelDetector, nullptr);
 
     /**
@@ -269,7 +265,7 @@ HWTEST_F(PluginManagerTest, TestCreateByName001, TestSize.Level3)
      * @tc.steps: step1. Register a directory with some valid plugin packages.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/testplugins" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -280,7 +276,7 @@ HWTEST_F(PluginManagerTest, TestCreateByName001, TestSize.Level3)
      */
     uint32_t errorCode;
     // "UnknownDetector" means non-existing detector object.
-    AbsImageDetector *unknownDetector = pluginServer.CreateObject<AbsImageDetector>("UnknownDetector", errorCode);
+    AbsImageDetector* unknownDetector = pluginServer.CreateObject<AbsImageDetector>("UnknownDetector", errorCode);
     EXPECT_EQ(unknownDetector, nullptr);
 
     delete unknownDetector;
@@ -299,7 +295,7 @@ HWTEST_F(PluginManagerTest, TestCreateByService001, TestSize.Level3)
      * @tc.steps: step1. Register a directory with some valid plugin packages.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/testplugins2" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -309,7 +305,7 @@ HWTEST_F(PluginManagerTest, TestCreateByService001, TestSize.Level3)
      * @tc.expected: step2. The plugin object was created successfully.
      */
     uint32_t errorCode;
-    AbsImageDetector *labelDetector =
+    AbsImageDetector* labelDetector =
         pluginServer.CreateObject<AbsImageDetector>(AbsImageDetector::SERVICE_FACE, errorCode);
     ASSERT_NE(labelDetector, nullptr);
 
@@ -327,7 +323,7 @@ HWTEST_F(PluginManagerTest, TestCreateByService001, TestSize.Level3)
      * @tc.steps: step4. Create a plugin object by servicer type id of text detector.
      * @tc.expected: step4. The plugin object was created successfully.
      */
-    AbsImageDetector *cLabelDetector =
+    AbsImageDetector* cLabelDetector =
         pluginServer.CreateObject<AbsImageDetector>(AbsImageDetector::SERVICE_TEXT, errorCode);
     ASSERT_NE(cLabelDetector, nullptr);
 
@@ -350,9 +346,9 @@ HWTEST_F(PluginManagerTest, TestCreateByService001, TestSize.Level3)
  */
 HWTEST_F(PluginManagerTest, TestCreateByService002, TestSize.Level3)
 {
-    AbsImageDetector *unknownDetector = nullptr;
+    AbsImageDetector* unknownDetector = nullptr;
     IMAGE_LOGD("[PluginManager_TestCreateByService_002] Start.");
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
 
     /**
      * @tc.steps: step1. Register a directory with some valid plugin packages.
@@ -385,7 +381,7 @@ HWTEST_F(PluginManagerTest, TestCreateByCapabilities001, TestSize.Level3)
      * @tc.steps: step1. Register multiple plugin directories with multiple valid plugin packages.
      * @tc.expected: step1. The directories were registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin", "/system/etc/multimediaplugin/testplugins2" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -397,7 +393,7 @@ HWTEST_F(PluginManagerTest, TestCreateByCapabilities001, TestSize.Level3)
     uint32_t errorCode;
     // "labelNum" means capability name, 10000 means capability value, exist in metadata.
     map<string, AttrData> capabilities = { { "labelNum", AttrData(static_cast<uint32_t>(10000)) } };
-    AbsImageDetector *labelDetector =
+    AbsImageDetector* labelDetector =
         pluginServer.CreateObject<AbsImageDetector>(AbsImageDetector::SERVICE_LABEL, capabilities, errorCode);
     ASSERT_NE(labelDetector, nullptr);
 
@@ -424,9 +420,9 @@ HWTEST_F(PluginManagerTest, TestCreateByCapabilities002, TestSize.Level3)
      * @tc.steps: step1. Register multiple plugin directories with multiple valid plugin packages.
      * @tc.expected: step1. The directories were registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/testplugins2", "/system/etc/multimediaplugin",
-                                   "/system/etc/multimediaplugin/testplugins2" };
+        "/system/etc/multimediaplugin/testplugins2" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
 
@@ -437,7 +433,7 @@ HWTEST_F(PluginManagerTest, TestCreateByCapabilities002, TestSize.Level3)
     uint32_t errorCode;
     // "labelNum" means capability name, 128 means capability value, not exist in metadata.
     map<string, AttrData> capabilities = { { "labelNum", AttrData(static_cast<uint32_t>(128)) } };
-    AbsImageDetector *unknownDetector =
+    AbsImageDetector* unknownDetector =
         pluginServer.CreateObject<AbsImageDetector>(AbsImageDetector::SERVICE_LABEL, capabilities, errorCode);
     EXPECT_EQ(unknownDetector, nullptr);
     delete unknownDetector;
@@ -455,7 +451,7 @@ HWTEST_F(PluginManagerTest, TestPluginPriority001, TestSize.Level3)
      * @tc.steps: step1. Register multiple plugin directories with multiple valid plugin packages.
      * @tc.expected: step1. The directories were registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin", "/system/etc/multimediaplugin/testplugins2" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -466,7 +462,7 @@ HWTEST_F(PluginManagerTest, TestPluginPriority001, TestSize.Level3)
      * @tc.expected: step2. The highest priority matching plugin object was created successfully.
      */
     uint32_t errorCode;
-    AbsImageDetector *labelDetector =
+    AbsImageDetector* labelDetector =
         pluginServer.CreateObject<AbsImageDetector>(AbsImageDetector::SERVICE_LABEL, errorCode);
     ASSERT_NE(labelDetector, nullptr);
 
@@ -494,7 +490,7 @@ HWTEST_F(PluginManagerTest, TestPluginPriority002, TestSize.Level3)
      * @tc.steps: step1. Register multiple plugin directories with multiple valid plugin packages.
      * @tc.expected: step1. The directories were registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin", "/system/etc/multimediaplugin/testplugins2" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -507,7 +503,7 @@ HWTEST_F(PluginManagerTest, TestPluginPriority002, TestSize.Level3)
     uint32_t errorCode;
     // "labelNum" means attrdata key, exist in metedata.
     PriorityScheme priorityScheme = { PriorityType::PRIORITY_ORDER_BY_ATTR_DESCENDING, "labelNum" };
-    AbsImageDetector *labelDetector =
+    AbsImageDetector* labelDetector =
         pluginServer.CreateObject<AbsImageDetector>(AbsImageDetector::SERVICE_LABEL, priorityScheme, errorCode);
     ASSERT_NE(labelDetector, nullptr);
 
@@ -535,7 +531,7 @@ HWTEST_F(PluginManagerTest, TestGetClassByService001, TestSize.Level3)
      * @tc.steps: step1. Register a directory with some valid plugin packages.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin", "/system/etc/multimediaplugin/testplugins2" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -547,7 +543,7 @@ HWTEST_F(PluginManagerTest, TestGetClassByService001, TestSize.Level3)
     vector<ClassInfo> classInfo;
     uint32_t errorCode =
         pluginServer.PluginServerGetClassInfo<AbsImageDetector>(AbsImageDetector::SERVICE_FACE, classInfo);
-    EXPECT_NE(classInfo.size(), 0UL);  // existing service type id, get class success, size should not be zero.
+    EXPECT_NE(classInfo.size(), 0UL); // existing service type id, get class success, size should not be zero.
     EXPECT_EQ(errorCode, SUCCESS);
 
     /**
@@ -555,7 +551,7 @@ HWTEST_F(PluginManagerTest, TestGetClassByService001, TestSize.Level3)
      * @tc.expected: step3. The getclass info result successfully.
      */
     errorCode = pluginServer.PluginServerGetClassInfo<AbsImageDetector>(AbsImageDetector::SERVICE_TEXT, classInfo);
-    EXPECT_NE(classInfo.size(), 0UL);  // existing service type id, get class success, size should not be zero.
+    EXPECT_NE(classInfo.size(), 0UL); // existing service type id, get class success, size should not be zero.
     EXPECT_EQ(errorCode, SUCCESS);
 }
 
@@ -570,7 +566,7 @@ HWTEST_F(PluginManagerTest, TestGetClassByService002, TestSize.Level3)
      * @tc.steps: step1. Register a directory with some valid plugin packages.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin", "/system/etc/multimediaplugin/testplugins2" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -582,7 +578,7 @@ HWTEST_F(PluginManagerTest, TestGetClassByService002, TestSize.Level3)
     vector<ClassInfo> classInfo;
     uint32_t errorCode =
         pluginServer.PluginServerGetClassInfo<AbsImageDetector>(AbsImageDetector::SERVICE_FLOWER, classInfo);
-    ASSERT_EQ(classInfo.size(), 0UL);  // non-existing service type id, get class success, size should be zero.
+    ASSERT_EQ(classInfo.size(), 0UL); // non-existing service type id, get class success, size should be zero.
     ASSERT_NE(errorCode, SUCCESS);
 }
 
@@ -598,7 +594,7 @@ HWTEST_F(PluginManagerTest, TestGetClassByCapbility001, TestSize.Level3)
      * @tc.steps: step1. Register a directory with some valid plugin packages.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin", "/system/etc/multimediaplugin/testplugins2" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -610,10 +606,9 @@ HWTEST_F(PluginManagerTest, TestGetClassByCapbility001, TestSize.Level3)
     vector<ClassInfo> classInfo;
     // "labelNum" means capability name, 256 means capability value, exist in metedata.
     map<string, AttrData> capabilities = { { "labelNum", AttrData(static_cast<uint32_t>(256)) } };
-    uint32_t errorCode =
-        pluginServer.PluginServerGetClassInfo<AbsImageDetector>(AbsImageDetector::SERVICE_FACE,
-            capabilities, classInfo);
-    ASSERT_NE(classInfo.size(), 0UL);  // existing service type id, get class success, size should not be zero.
+    uint32_t errorCode = pluginServer.PluginServerGetClassInfo<AbsImageDetector>(
+        AbsImageDetector::SERVICE_FACE, capabilities, classInfo);
+    ASSERT_NE(classInfo.size(), 0UL); // existing service type id, get class success, size should not be zero.
     ASSERT_EQ(errorCode, SUCCESS);
 }
 
@@ -629,7 +624,7 @@ HWTEST_F(PluginManagerTest, TestGetClassByCapbility002, TestSize.Level3)
      * @tc.steps: step1. Register a directory with some valid plugin packages.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin", "/system/etc/multimediaplugin/testplugins2" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -641,10 +636,9 @@ HWTEST_F(PluginManagerTest, TestGetClassByCapbility002, TestSize.Level3)
     vector<ClassInfo> classInfo;
     // "labelNum1" means capability name, 1000 means capability value, not exist in metedata.
     map<string, AttrData> capabilities = { { "labelNum1", AttrData(static_cast<uint32_t>(1000)) } };
-    uint32_t errorCode =
-        pluginServer.PluginServerGetClassInfo<AbsImageDetector>(AbsImageDetector::SERVICE_FACE,
-            capabilities, classInfo);
-    ASSERT_EQ(classInfo.size(), 0UL);  // non-existing service type id, get class success, size should be zero.
+    uint32_t errorCode = pluginServer.PluginServerGetClassInfo<AbsImageDetector>(
+        AbsImageDetector::SERVICE_FACE, capabilities, classInfo);
+    ASSERT_EQ(classInfo.size(), 0UL); // non-existing service type id, get class success, size should be zero.
     ASSERT_NE(errorCode, SUCCESS);
 }
 
@@ -659,7 +653,7 @@ HWTEST_F(PluginManagerTest, TestInstanceLimit001, TestSize.Level3)
      * @tc.steps: step1. Register a directory with some valid plugin packages.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/testplugins" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -683,7 +677,7 @@ HWTEST_F(PluginManagerTest, TestInstanceLimit002, TestSize.Level3)
      * @tc.steps: step1. Register a directory with some valid plugin packages.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/testplugins2" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -694,17 +688,17 @@ HWTEST_F(PluginManagerTest, TestInstanceLimit002, TestSize.Level3)
      * @tc.expected: step2. The plugin objects were created successfully.
      */
     uint32_t errorCode;
-    AbsImageDetector *labelDetectorIns1 =
+    AbsImageDetector* labelDetectorIns1 =
         pluginServer.CreateObject<AbsImageDetector>(AbsImageDetector::SERVICE_FACE, errorCode);
     EXPECT_NE(labelDetectorIns1, nullptr);
     delete labelDetectorIns1;
 
-    AbsImageDetector *labelDetectorIns2 =
+    AbsImageDetector* labelDetectorIns2 =
         pluginServer.CreateObject<AbsImageDetector>(AbsImageDetector::SERVICE_FACE, errorCode);
     EXPECT_NE(labelDetectorIns2, nullptr);
     delete labelDetectorIns2;
 
-    AbsImageDetector *labelDetectorIns3 =
+    AbsImageDetector* labelDetectorIns3 =
         pluginServer.CreateObject<AbsImageDetector>(AbsImageDetector::SERVICE_FACE, errorCode);
     EXPECT_NE(labelDetectorIns3, nullptr);
     delete labelDetectorIns3;
@@ -721,7 +715,7 @@ HWTEST_F(PluginManagerTest, TestInstanceLimit003, TestSize.Level3)
      * @tc.steps: step1. Register a directory with some valid plugin packages.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/testplugins2" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_EQ(ret, SUCCESS);
@@ -739,15 +733,15 @@ HWTEST_F(PluginManagerTest, TestInstanceLimit003, TestSize.Level3)
  * CaseDescription: Verify that the plugin management module supports registration of
  *                  multiple directories not contain each other.
  */
-uint32_t PluginManagerTest::DoTestRegister003(PluginServer &pluginServer)
+uint32_t PluginManagerTest::DoTestRegister003(PluginServer& pluginServer)
 {
     uint32_t testRet = ERR_GENERAL;
     uint32_t errorCode;
-    AbsImageDetector *labelDetector3 = nullptr;
-    AbsImageDetector *cLabelDetector = nullptr;
+    AbsImageDetector* labelDetector3 = nullptr;
+    AbsImageDetector* cLabelDetector = nullptr;
     string result;
     string implClassName = "OHOS::PluginExample::CloudLabelDetector2";
-    AbsImageDetector *cLabelDetector2 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
+    AbsImageDetector* cLabelDetector2 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     if (cLabelDetector2 == nullptr) {
         IMAGE_LOGE("[DoTestRegister003] cLabelDetector2 null. ERRNO: %{public}u.", errorCode);
         goto TEST_END;
@@ -803,15 +797,15 @@ TEST_END:
  * CaseDescription: Verify that the plugin management module supports the registration of
  *                  multiple directories with duplicate relationships.
  */
-uint32_t PluginManagerTest::DoTestRegister004(PluginServer &pluginServer)
+uint32_t PluginManagerTest::DoTestRegister004(PluginServer& pluginServer)
 {
     uint32_t testRet = ERR_GENERAL;
     uint32_t errorCode;
-    AbsImageDetector *cLabelDetector2 = nullptr;
-    AbsImageDetector *labelDetector3 = nullptr;
+    AbsImageDetector* cLabelDetector2 = nullptr;
+    AbsImageDetector* labelDetector3 = nullptr;
     string result;
     string implClassName = "OHOS::PluginExample::CloudLabelDetector";
-    AbsImageDetector *cLabelDetector = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
+    AbsImageDetector* cLabelDetector = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     if (cLabelDetector == nullptr) {
         IMAGE_LOGE("[DoTestRegister004] cLabelDetector null. ERRNO: %{public}u.", errorCode);
         goto TEST_END;
@@ -866,14 +860,14 @@ TEST_END:
  * EnvConditions: NA
  * CaseDescription: Verify cross-create multiple plugin objects within the limit of the number of instances.
  */
-uint32_t PluginManagerTest::DoTestInstanceLimit001(PluginServer &pluginServer)
+uint32_t PluginManagerTest::DoTestInstanceLimit001(PluginServer& pluginServer)
 {
     uint32_t testRet = ERR_GENERAL;
     uint32_t errorCode;
-    AbsImageDetector *labelDetectorIns1 = nullptr;
-    AbsImageDetector *cLabelDetectorIns1 = nullptr;
-    AbsImageDetector *labelDetectorIns2 = nullptr;
-    AbsImageDetector *cLabelDetectorIns2 = nullptr;
+    AbsImageDetector* labelDetectorIns1 = nullptr;
+    AbsImageDetector* cLabelDetectorIns1 = nullptr;
+    AbsImageDetector* labelDetectorIns2 = nullptr;
+    AbsImageDetector* cLabelDetectorIns2 = nullptr;
     string implClassName = "OHOS::PluginExample::LabelDetector";
     labelDetectorIns1 = pluginServer.CreateObject<AbsImageDetector>(implClassName, errorCode);
     if (labelDetectorIns1 == nullptr) {
@@ -920,14 +914,14 @@ TEST_END:
  * EnvConditions: NA
  * CaseDescription: Verify that the number of instances limit mechanism is correct.
  */
-uint32_t PluginManagerTest::DoTestInstanceLimit003(PluginServer &pluginServer)
+uint32_t PluginManagerTest::DoTestInstanceLimit003(PluginServer& pluginServer)
 {
     uint32_t testRet = ERR_GENERAL;
     uint32_t errorCode;
-    AbsImageDetector *labelDetectorIns2 = nullptr;
-    AbsImageDetector *labelDetectorIns3 = nullptr;
-    AbsImageDetector *labelDetectorIns4 = nullptr;
-    AbsImageDetector *labelDetectorIns5 = nullptr;
+    AbsImageDetector* labelDetectorIns2 = nullptr;
+    AbsImageDetector* labelDetectorIns3 = nullptr;
+    AbsImageDetector* labelDetectorIns4 = nullptr;
+    AbsImageDetector* labelDetectorIns5 = nullptr;
 
     /**
      * @tc.steps: step2. Create multiple plugin objects belonging to the same class,
@@ -936,7 +930,7 @@ uint32_t PluginManagerTest::DoTestInstanceLimit003(PluginServer &pluginServer)
      *                      the excess part was created failed and an error code indicating the reason for
      *                      the name was returned.
      */
-    AbsImageDetector *labelDetectorIns1 =
+    AbsImageDetector* labelDetectorIns1 =
         pluginServer.CreateObject<AbsImageDetector>(AbsImageDetector::SERVICE_FACE, errorCode);
     if (labelDetectorIns1 == nullptr) {
         IMAGE_LOGE("[DoTestInstanceLimit003] labelDetectorIns1 null. ERRNO: %{public}u.", errorCode);

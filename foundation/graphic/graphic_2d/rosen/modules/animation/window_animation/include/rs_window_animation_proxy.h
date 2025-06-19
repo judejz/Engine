@@ -55,6 +55,7 @@ public:
         const std::vector<sptr<RSWindowAnimationTarget>>& floatingWindowTargets) override;
 
     void OnWallpaperUpdate(const sptr<RSWindowAnimationTarget>& wallpaperTarget) override;
+
 private:
     bool WriteInterfaceToken(MessageParcel& data);
     bool WriteTargetAndCallback(MessageParcel& data, const sptr<RSWindowAnimationTarget>& windowTarget,

@@ -37,17 +37,18 @@ public:
     int32_t SetMicrophoneEnabled(bool isMicrophone) override;
     int32_t SetCanvasRotation(bool canvasRotation) override;
     int32_t ResizeCanvas(int32_t width, int32_t height) override;
-    int32_t SkipPrivacyMode(int32_t *windowIDs, int32_t windowCount) override;
-    int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer, AudioCaptureSourceType type) override;
-    sptr<OHOS::SurfaceBuffer> AcquireVideoBuffer(int32_t &fence, int64_t &timestamp, OHOS::Rect &damage) override;
+    int32_t SkipPrivacyMode(int32_t* windowIDs, int32_t windowCount) override;
+    int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer>& audioBuffer, AudioCaptureSourceType type) override;
+    sptr<OHOS::SurfaceBuffer> AcquireVideoBuffer(int32_t& fence, int64_t& timestamp, OHOS::Rect& damage) override;
     int32_t ReleaseAudioBuffer(AudioCaptureSourceType type) override;
     int32_t ReleaseVideoBuffer() override;
-    int32_t ExcludeWindowContent(int32_t *windowIDs, int32_t windowCount) override;
+    int32_t ExcludeWindowContent(int32_t* windowIDs, int32_t windowCount) override;
     int32_t ExcludeAudioContent(AVScreenCaptureFilterableAudioContent audioType) override;
     bool IsStateChangeCallBackEnabled() override
     {
         return isStateChangeCallBackEnabled_;
     }
+
 private:
     std::shared_ptr<ScreenCapture> screenCapture_ = nullptr;
     std::shared_ptr<ScreenCaptureCallBack> cb_;
@@ -56,8 +57,9 @@ private:
 
 class ScreenCaptureNativeCallbackMock : public ScreenCaptureCallBack, public NoCopyable {
 public:
-    ScreenCaptureNativeCallbackMock(std::shared_ptr<ScreenCaptureCallBackMock> cb,
-        std::weak_ptr<ScreenCapture> vd) : mockCb_(cb), screenCapture_(vd) {}
+    ScreenCaptureNativeCallbackMock(std::shared_ptr<ScreenCaptureCallBackMock> cb, std::weak_ptr<ScreenCapture> vd)
+        : mockCb_(cb), screenCapture_(vd)
+    {}
     ~ScreenCaptureNativeCallbackMock()
     {
         mockCb_ = nullptr;

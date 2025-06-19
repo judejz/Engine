@@ -29,9 +29,7 @@ class ExpandedMenuPluginLoader {
     const std::string EXPANDED_MENU_PLUGIN_SO_PATH = "/system/lib/expanded_menu/libexpanded_menu.z.so";
 #endif
     typedef void (*CreateDeviceMenuFunc)(
-        const RefPtr<FrameNode>& menuWrapper,
-        const std::shared_ptr<SelectOverlayInfo>& info
-    );
+        const RefPtr<FrameNode>& menuWrapper, const std::shared_ptr<SelectOverlayInfo>& info);
 
 public:
     static ExpandedMenuPluginLoader& GetInstance()
@@ -59,8 +57,8 @@ public:
 #endif
     }
 
-    void CreateServiceCollaborationMenu(const RefPtr<FrameNode>& menuWrapper,
-        const std::shared_ptr<SelectOverlayInfo>& info)
+    void CreateServiceCollaborationMenu(
+        const RefPtr<FrameNode>& menuWrapper, const std::shared_ptr<SelectOverlayInfo>& info)
     {
 #ifndef WINDOWS_PLATFORM
         CHECK_NULL_VOID(menuWrapper);
@@ -87,7 +85,7 @@ public:
 #endif
     }
 
-    void *expandedMenuPluginHandle;
+    void* expandedMenuPluginHandle;
     CreateDeviceMenuFunc createDeviceMenu;
 };
 } // namespace OHOS::Ace::NG

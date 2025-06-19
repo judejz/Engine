@@ -43,19 +43,19 @@ struct MultiVerCommitInfo {
 class MultiVerVacuumExecutor {
 public:
     // Call this always beyond transaction
-    virtual int GetVacuumAbleCommits(std::list<MultiVerCommitInfo> &leftBranchCommits,
-        std::list<MultiVerCommitInfo> &rightBranchCommits) const = 0;
+    virtual int GetVacuumAbleCommits(
+        std::list<MultiVerCommitInfo>& leftBranchCommits, std::list<MultiVerCommitInfo>& rightBranchCommits) const = 0;
 
     // Call this within or beyond transaction
-    virtual int GetVacuumNeedRecordsByVersion(uint64_t version, std::list<MultiVerRecordInfo> &vacuumNeedRecords) = 0;
+    virtual int GetVacuumNeedRecordsByVersion(uint64_t version, std::list<MultiVerRecordInfo>& vacuumNeedRecords) = 0;
 
     // Call this within or beyond transaction
-    virtual int GetShadowRecordsOfClearTypeRecord(uint64_t version, const std::vector<uint8_t> &hashKey,
-        std::list<MultiVerRecordInfo> &shadowRecords) = 0;
+    virtual int GetShadowRecordsOfClearTypeRecord(
+        uint64_t version, const std::vector<uint8_t>& hashKey, std::list<MultiVerRecordInfo>& shadowRecords) = 0;
 
     // Call this within or beyond transaction
-    virtual int GetShadowRecordsOfNonClearTypeRecord(uint64_t version, const std::vector<uint8_t> &hashKey,
-        std::list<MultiVerRecordInfo> &shadowRecords) = 0;
+    virtual int GetShadowRecordsOfNonClearTypeRecord(
+        uint64_t version, const std::vector<uint8_t>& hashKey, std::list<MultiVerRecordInfo>& shadowRecords) = 0;
 
     // Call this before change the database
     virtual int StartTransactionForVacuum() = 0;
@@ -67,13 +67,13 @@ public:
     virtual int RollBackTransactionForVacuum() = 0;
 
     // Call this always within transaction
-    virtual int DeleteRecordTotally(uint64_t version, const std::vector<uint8_t> &hashKey) = 0;
+    virtual int DeleteRecordTotally(uint64_t version, const std::vector<uint8_t>& hashKey) = 0;
 
     // Call this always within transaction
-    virtual int MarkRecordAsVacuumDone(uint64_t version, const std::vector<uint8_t> &hashKey) = 0;
+    virtual int MarkRecordAsVacuumDone(uint64_t version, const std::vector<uint8_t>& hashKey) = 0;
 
     // Call this always within transaction
-    virtual int MarkCommitAsVacuumDone(const std::vector<uint8_t> &commitId) = 0;
+    virtual int MarkCommitAsVacuumDone(const std::vector<uint8_t>& commitId) = 0;
 
     virtual ~MultiVerVacuumExecutor() {};
 };

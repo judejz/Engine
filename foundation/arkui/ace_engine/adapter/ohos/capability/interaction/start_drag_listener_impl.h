@@ -26,17 +26,16 @@ namespace OHOS::Ace {
 class StartDragListenerImpl : public OHOS::Msdp::DeviceStatus::IStartDragListener {
 public:
     StartDragListenerImpl() = default;
-    explicit StartDragListenerImpl(DragEndingCallback callback) : callback_(callback) { }
+    explicit StartDragListenerImpl(DragEndingCallback callback) : callback_(callback) {}
 
-    void OnDragEndMessage(const OHOS::Msdp::DeviceStatus::DragNotifyMsg &msg) override
+    void OnDragEndMessage(const OHOS::Msdp::DeviceStatus::DragNotifyMsg& msg) override
     {
         if (callback_ != nullptr) {
             callback_(msg);
         }
     }
-    void OnHideIconMessage() override
-    {
-    }
+    void OnHideIconMessage() override {}
+
 private:
     DragEndingCallback callback_;
 };

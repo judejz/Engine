@@ -40,8 +40,8 @@ namespace PostProcessing {
 template<typename T, typename = IsDerivedController<T>>
 class PostProcessing {
 public:
-    static std::unique_ptr<PostProcessing<T>> Create(const std::shared_ptr<CodecBase> codec,
-        const Format& format, int32_t& ret)
+    static std::unique_ptr<PostProcessing<T>> Create(
+        const std::shared_ptr<CodecBase> codec, const Format& format, int32_t& ret)
     {
         AVCODEC_SYNC_TRACE;
         auto p = std::make_unique<PostProcessing<T>>(codec);
@@ -77,29 +77,26 @@ public:
         CHECK_AND_RETURN_RET_LOG(controller_, AVCS_ERR_UNKNOWN, "Post processing controller is null");
         AVCODEC_SYNC_TRACE;
         switch (state_.Get()) {
-            case State::CONFIGURED:
-                {
-                    config_.outputSurface = surface;
-                    return AVCS_ERR_OK;
-                }
+            case State::CONFIGURED: {
+                config_.outputSurface = surface;
+                return AVCS_ERR_OK;
+            }
             case State::PREPARED:
                 [[fallthrough]];
             case State::RUNNING:
                 [[fallthrough]];
             case State::FLUSHED:
                 [[fallthrough]];
-            case State::STOPPED:
-                {
-                    int32_t ret = controller_->SetOutputSurface(surface);
-                    CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, ret, "Set output surface failed");
-                    config_.outputSurface = surface;
-                    return ret;
-                }
-            default:
-                {
-                    AVCODEC_LOGE("Invalid post processing state: %{public}s", state_.Name());
-                    return AVCS_ERR_UNKNOWN;
-                }
+            case State::STOPPED: {
+                int32_t ret = controller_->SetOutputSurface(surface);
+                CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, ret, "Set output surface failed");
+                config_.outputSurface = surface;
+                return ret;
+            }
+            default: {
+                AVCODEC_LOGE("Invalid post processing state: %{public}s", state_.Name());
+                return AVCS_ERR_UNKNOWN;
+            }
         }
     }
 
@@ -108,8 +105,8 @@ public:
         CHECK_AND_RETURN_RET_LOG(controller_, AVCS_ERR_UNKNOWN, "Post processing controller is null");
         CHECK_AND_RETURN_RET_LOG(state_.Get() == State::CONFIGURED, AVCS_ERR_INVALID_STATE,
             "Invalid post processing state: %{public}s", state_.Name());
-        CHECK_AND_RETURN_RET_LOG(config_.outputSurface != nullptr, AVCS_ERR_INVALID_OPERATION,
-            "Output surface is not set");
+        CHECK_AND_RETURN_RET_LOG(
+            config_.outputSurface != nullptr, AVCS_ERR_INVALID_OPERATION, "Output surface is not set");
 
         AVCODEC_SYNC_TRACE;
 
@@ -139,9 +136,9 @@ public:
     int32_t Start()
     {
         CHECK_AND_RETURN_RET_LOG(controller_, AVCS_ERR_UNKNOWN, "Post processing controller is null");
-        CHECK_AND_RETURN_RET_LOG(state_.Get() == State::PREPARED || state_.Get() == State::STOPPED ||
-                                 state_.Get() == State::FLUSHED,
-                                 AVCS_ERR_INVALID_OPERATION, "Post processing is not prepared");
+        CHECK_AND_RETURN_RET_LOG(
+            state_.Get() == State::PREPARED || state_.Get() == State::STOPPED || state_.Get() == State::FLUSHED,
+            AVCS_ERR_INVALID_OPERATION, "Post processing is not prepared");
         AVCODEC_SYNC_TRACE;
         int32_t ret = controller_->Start();
         CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, ret, "Start failed");
@@ -153,7 +150,7 @@ public:
     {
         CHECK_AND_RETURN_RET_LOG(controller_, AVCS_ERR_UNKNOWN, "Post processing controller is null");
         CHECK_AND_RETURN_RET_LOG(state_.Get() == State::RUNNING || state_.Get() == State::FLUSHED,
-                                 AVCS_ERR_INVALID_STATE, "Invalid post processing state: %{public}s", state_.Name());
+            AVCS_ERR_INVALID_STATE, "Invalid post processing state: %{public}s", state_.Name());
         AVCODEC_SYNC_TRACE;
         int32_t ret = controller_->Stop();
         CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, ret, "Start failed");
@@ -217,36 +214,34 @@ public:
         CHECK_AND_RETURN_LOG(ret == AVCS_ERR_OK, "GetOutputFormat failed");
         return;
     }
+
 private:
     int32_t Init(const Format& format)
     {
         controller_ = std::make_unique<T>();
         CHECK_AND_RETURN_RET_LOG(controller_, AVCS_ERR_NO_MEMORY, "Create post processing controller failed");
         CHECK_AND_RETURN_RET_LOG(controller_->LoadInterfaces(), AVCS_ERR_VIDEO_UNSUPPORT_COLOR_SPACE_CONVERSION,
-                                 "Initialize interfaces failed.");
+            "Initialize interfaces failed.");
 
         CreateConfiguration(format);
 
-        CapabilityInfo output{
-            .colorSpaceType = config_.outputColorSpaceType,
+        CapabilityInfo output { .colorSpaceType = config_.outputColorSpaceType,
             .metadataType = config_.outputMetadataType,
-            .pixelFormat = config_.outputPixelFormat
-        };
+            .pixelFormat = config_.outputPixelFormat };
 
-        constexpr int32_t hdrVividVideoColorSpaceTypeList[]{
+        constexpr int32_t hdrVividVideoColorSpaceTypeList[] {
             0x440504, // BT2020 HLG Limit
-            0x440404 // BT2020 PQ Limit
+            0x440404  // BT2020 PQ Limit
         };
-        constexpr int32_t hdrVividVideoMetadataType{3}; // HDR Vivid Video
-        constexpr int32_t hdrVividVideoPixelFormatList[]{35, 36};
+        constexpr int32_t hdrVividVideoMetadataType { 3 }; // HDR Vivid Video
+        constexpr int32_t hdrVividVideoPixelFormatList[] { 35, 36 };
 
         CapabilityInfo input;
         input.metadataType = hdrVividVideoMetadataType;
-        bool supported{false};
+        bool supported { false };
         for (auto colorSpaceType : hdrVividVideoColorSpaceTypeList) {
             for (auto pixelFormat : hdrVividVideoPixelFormatList) {
-                input.colorSpaceType = colorSpaceType,
-                input.pixelFormat = pixelFormat,
+                input.colorSpaceType = colorSpaceType, input.pixelFormat = pixelFormat,
                 supported |= controller_->IsColorSpaceConversionSupported(input, output);
             }
         }
@@ -259,9 +254,9 @@ private:
     void CreateConfiguration(const Format& format)
     {
         format_ = format;
-        constexpr int32_t colorSpaceTypeBt709Limited{0x410101}; // OH_COLORSPACE_BT709_LIMIT
-        constexpr int32_t pixelFormatNV12{24}; // NATIVEBUFFER_PIXEL_FMT_YCBCR_420_SP
-        constexpr int32_t pixelFormatNV21{25}; // NATIVEBUFFER_PIXEL_FMT_YCRCB_420_SP
+        constexpr int32_t colorSpaceTypeBt709Limited { 0x410101 }; // OH_COLORSPACE_BT709_LIMIT
+        constexpr int32_t pixelFormatNV12 { 24 };                  // NATIVEBUFFER_PIXEL_FMT_YCBCR_420_SP
+        constexpr int32_t pixelFormatNV21 { 25 };                  // NATIVEBUFFER_PIXEL_FMT_YCRCB_420_SP
 
         // the field is checked before
         int32_t width;
@@ -320,7 +315,7 @@ private:
     {
         CHECK_AND_RETURN_LOG(config_.outputSurface != nullptr, "Output surface is null");
 
-        GSError err{GSERROR_OK};
+        GSError err { GSERROR_OK };
         switch (config_.rotation) {
             case VIDEO_ROTATION_0:
                 err = config_.outputSurface->SetTransform(GRAPHIC_ROTATE_NONE);
@@ -357,19 +352,19 @@ private:
 
     int32_t ConfigureController()
     {
-        constexpr std::string_view keyPrimaries{"colorspace_primaries"};
-        constexpr std::string_view keyTransFunc{"colorspace_trans_func"};
-        constexpr std::string_view keyMatrix{"colorspace_matrix"};
-        constexpr std::string_view keyRange{"colorspace_range"};
-        constexpr std::string_view keyMetadataType{"hdr_metadata_type"};
-        constexpr std::string_view keyRenderIntent{"render_intent"};
-        constexpr std::string_view keyPixelFormat{"pixel_format"};
-        constexpr int32_t primaries{1};
-        constexpr int32_t transFunc{1};
-        constexpr int32_t matrix{1};
-        constexpr int32_t range{2};
-        constexpr int32_t metadataType{0};
-        constexpr int32_t renderIntent{2};
+        constexpr std::string_view keyPrimaries { "colorspace_primaries" };
+        constexpr std::string_view keyTransFunc { "colorspace_trans_func" };
+        constexpr std::string_view keyMatrix { "colorspace_matrix" };
+        constexpr std::string_view keyRange { "colorspace_range" };
+        constexpr std::string_view keyMetadataType { "hdr_metadata_type" };
+        constexpr std::string_view keyRenderIntent { "render_intent" };
+        constexpr std::string_view keyPixelFormat { "pixel_format" };
+        constexpr int32_t primaries { 1 };
+        constexpr int32_t transFunc { 1 };
+        constexpr int32_t matrix { 1 };
+        constexpr int32_t range { 2 };
+        constexpr int32_t metadataType { 0 };
+        constexpr int32_t renderIntent { 2 };
         Format format(format_);
         format.PutIntValue(keyPrimaries, primaries);
         format.PutIntValue(keyTransFunc, transFunc);
@@ -382,34 +377,34 @@ private:
     }
 
     struct Configuration {
-        int32_t width{0};
-        int32_t height{0};
-        int32_t inputColorSpaceType{0};
-        int32_t inputMetadataType{0};
-        int32_t inputPixelFormat{0};
-        sptr<Surface> inputSurface{nullptr};
-        int32_t outputColorSpaceType{0};
-        int32_t outputMetadataType{0};
-        int32_t outputPixelFormat{0};
-        sptr<Surface> outputSurface{nullptr};
-        int32_t rotation{0};
-        int32_t scalingMode{0};
+        int32_t width { 0 };
+        int32_t height { 0 };
+        int32_t inputColorSpaceType { 0 };
+        int32_t inputMetadataType { 0 };
+        int32_t inputPixelFormat { 0 };
+        sptr<Surface> inputSurface { nullptr };
+        int32_t outputColorSpaceType { 0 };
+        int32_t outputMetadataType { 0 };
+        int32_t outputPixelFormat { 0 };
+        sptr<Surface> outputSurface { nullptr };
+        int32_t rotation { 0 };
+        int32_t scalingMode { 0 };
     };
 
     StateMachine state_;
     Configuration config_;
     Format format_;
-    std::unique_ptr<Controller<T>> controller_{nullptr};
-    std::shared_ptr<CodecBase> codec_{nullptr};
-    static constexpr HiviewDFX::HiLogLabel LABEL{LogLabel("PostProcessing")};
+    std::unique_ptr<Controller<T>> controller_ { nullptr };
+    std::shared_ptr<CodecBase> codec_ { nullptr };
+    static constexpr HiviewDFX::HiLogLabel LABEL { LogLabel("PostProcessing") };
     Callback callback_;
-    void* callbackUserData_{nullptr};
+    void* callbackUserData_ { nullptr };
 };
 
 using DynamicPostProcessing = PostProcessing<DynamicController>;
 
 } // namespace PostProcessing
-} // namespace OHOS
 } // namespace MediaAVCodec
+} // namespace OHOS
 
 #endif // POST_PROCESSING_H

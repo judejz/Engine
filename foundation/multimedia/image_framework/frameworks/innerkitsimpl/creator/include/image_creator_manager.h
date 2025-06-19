@@ -41,6 +41,7 @@ public:
     sptr<IConsumerSurface> GetSurfaceByKeyId(string keyId);
     shared_ptr<ImageCreator> GetImageCreatorByKeyId(string keyId);
     static void ReleaseCreatorById(string id);
+
 private:
     ImageCreatorManager() {};
     ImageHolderManager<ImageCreator> creatorManager_;

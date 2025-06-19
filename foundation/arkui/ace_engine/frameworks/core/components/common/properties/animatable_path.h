@@ -28,7 +28,8 @@ class ACE_EXPORT AnimatablePath final {
 public:
     AnimatablePath() = default;
     explicit AnimatablePath(std::string path, const AnimationOption& option = AnimationOption())
-        : path_(path), animationOption_(option) {}
+        : path_(path), animationOption_(option)
+    {}
     ~AnimatablePath() = default;
 
     void SetContextAndCallback(const WeakPtr<PipelineBase>& context, const RenderNodeAnimationCallback& callback)
@@ -58,6 +59,7 @@ public:
     }
 
     AnimatablePath& operator=(const AnimatablePath& newPath);
+
 private:
     void AnimateTo(std::string endValue);
     void ResetController();

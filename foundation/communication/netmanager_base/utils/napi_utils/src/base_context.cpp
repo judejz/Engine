@@ -22,19 +22,10 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-BaseContext::BaseContext(napi_env env, EventManager *manager)
-    : manager_(manager),
-      env_(env),
-      parseOK_(false),
-      requestOK_(false),
-      errorCode_(std::numeric_limits<int32_t>::max()),
-      callback_(nullptr),
-      asyncWork_(nullptr),
-      deferred_(nullptr),
-      needPromise_(true),
-      needThrowException_(false)
-{
-}
+BaseContext::BaseContext(napi_env env, EventManager* manager)
+    : manager_(manager), env_(env), parseOK_(false), requestOK_(false), errorCode_(std::numeric_limits<int32_t>::max()),
+      callback_(nullptr), asyncWork_(nullptr), deferred_(nullptr), needPromise_(true), needThrowException_(false)
+{}
 
 BaseContext::~BaseContext()
 {
@@ -58,7 +49,7 @@ void BaseContext::SetExecOK(bool requestOK)
     requestOK_ = requestOK;
 }
 
-void BaseContext::SetError(int32_t errorCode, const std::string &errorMessage)
+void BaseContext::SetError(int32_t errorCode, const std::string& errorMessage)
 {
     errorCode_ = errorCode;
     errorMessage_ = errorMessage;
@@ -81,10 +72,10 @@ void BaseContext::DeleteCallback()
     callback_ = nullptr;
 }
 
-void BaseContext::CreateAsyncWork(const std::string &name, AsyncWorkExecutor executor, AsyncWorkCallback callback)
+void BaseContext::CreateAsyncWork(const std::string& name, AsyncWorkExecutor executor, AsyncWorkCallback callback)
 {
-    napi_status ret = napi_create_async_work(env_, nullptr, NapiUtils::CreateStringUtf8(env_, name), executor, callback,
-                                             this, &asyncWork_);
+    napi_status ret = napi_create_async_work(
+        env_, nullptr, NapiUtils::CreateStringUtf8(env_, name), executor, callback, this, &asyncWork_);
     if (ret != napi_ok) {
         return;
     }
@@ -127,7 +118,7 @@ int32_t BaseContext::GetErrorCode() const
     return errorCode_;
 }
 
-const std::string &BaseContext::GetErrorMessage() const
+const std::string& BaseContext::GetErrorMessage() const
 {
     return errorMessage_;
 }
@@ -147,19 +138,19 @@ napi_deferred BaseContext::GetDeferred() const
     return deferred_;
 }
 
-const std::string &BaseContext::GetAsyncWorkName() const
+const std::string& BaseContext::GetAsyncWorkName() const
 {
     return asyncWorkName_;
 }
 
-void BaseContext::Emit(const std::string &type, const std::pair<napi_value, napi_value> &argv)
+void BaseContext::Emit(const std::string& type, const std::pair<napi_value, napi_value>& argv)
 {
     if (manager_ != nullptr) {
         manager_->Emit(type, argv);
     }
 }
 
-EventManager *BaseContext::GetManager() const
+EventManager* BaseContext::GetManager() const
 {
     return manager_;
 }

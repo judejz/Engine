@@ -27,20 +27,18 @@ class BufferHandleTest : public testing::Test {
 public:
     static constexpr HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0xD001400, "graphicutils" };
 
-    static void SetUpTestCase()
-    {}
+    static void SetUpTestCase() {}
 
-    static void TearDownTestCase()
-    {}
+    static void TearDownTestCase() {}
 };
 
 /*
-* Function: BufferHandleTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: AllocateBufferHandle
-*/
+ * Function: BufferHandleTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: AllocateBufferHandle
+ */
 HWTEST_F(BufferHandleTest, AllocateBufferHandle, Function | SmallTest | Level2)
 {
     uint32_t fds = 1025, ints = 1025;
@@ -48,18 +46,18 @@ HWTEST_F(BufferHandleTest, AllocateBufferHandle, Function | SmallTest | Level2)
     ASSERT_EQ(nullptr, AllocateBufferHandle(fds, ints));
     ASSERT_EQ(nullptr, AllocateBufferHandle(fds, buffer_handle_reserve_max_size));
     ASSERT_EQ(nullptr, AllocateBufferHandle(buffer_handle_reserve_max_size, ints));
-    BufferHandle *handle = AllocateBufferHandle(buffer_handle_reserve_max_size, buffer_handle_reserve_max_size);
+    BufferHandle* handle = AllocateBufferHandle(buffer_handle_reserve_max_size, buffer_handle_reserve_max_size);
     ASSERT_NE(nullptr, handle);
     ASSERT_EQ(0, FreeBufferHandle(handle));
 }
 
 /*
-* Function: BufferHandleTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: AllocateBufferHandle
-*/
+ * Function: BufferHandleTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: AllocateBufferHandle
+ */
 HWTEST_F(BufferHandleTest, AllocateBufferHandle001, Function | SmallTest | Level2)
 {
     uint32_t fds = 1025, ints = 1025;
@@ -79,35 +77,35 @@ HWTEST_F(BufferHandleTest, AllocateBufferHandle001, Function | SmallTest | Level
 }
 
 /*
-* Function: BufferHandleTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: FreeBufferHandle
-*/
+ * Function: BufferHandleTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: FreeBufferHandle
+ */
 HWTEST_F(BufferHandleTest, FreeBufferHandle, Function | SmallTest | Level2)
 {
     uint32_t buffer_handle_reserve_max_size = 1024;
     ASSERT_EQ(0, FreeBufferHandle(nullptr));
-    BufferHandle *handle = AllocateBufferHandle(buffer_handle_reserve_max_size, buffer_handle_reserve_max_size);
+    BufferHandle* handle = AllocateBufferHandle(buffer_handle_reserve_max_size, buffer_handle_reserve_max_size);
     ASSERT_NE(nullptr, handle);
     ASSERT_EQ(0, FreeBufferHandle(handle));
 }
 
 /*
-* Function: BufferHandleTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: FreeBufferHandle
-*/
+ * Function: BufferHandleTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: FreeBufferHandle
+ */
 HWTEST_F(BufferHandleTest, FreeBufferHandle001, Function | SmallTest | Level2)
 {
     uint32_t testsize = 100;
     auto test1 = FreeBufferHandle(nullptr);
     ASSERT_EQ(0, test1);
 
-    BufferHandle *handle = AllocateBufferHandle(testsize, testsize);
+    BufferHandle* handle = AllocateBufferHandle(testsize, testsize);
     ASSERT_NE(nullptr, handle);
     handle->fd = 0;
     handle->reserve[0] = 0;
@@ -116,17 +114,17 @@ HWTEST_F(BufferHandleTest, FreeBufferHandle001, Function | SmallTest | Level2)
 }
 
 /*
-* Function: BufferHandleTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: OHOS::WriteBufferHandle
-*/
+ * Function: BufferHandleTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: OHOS::WriteBufferHandle
+ */
 HWTEST_F(BufferHandleTest, WriteBufferHandle, Function | SmallTest | Level2)
 {
     MessageParcel parcel;
     uint32_t buffer_handle_reserve_max_size = 1024;
-    BufferHandle *handle = AllocateBufferHandle(buffer_handle_reserve_max_size, buffer_handle_reserve_max_size);
+    BufferHandle* handle = AllocateBufferHandle(buffer_handle_reserve_max_size, buffer_handle_reserve_max_size);
     ASSERT_NE(nullptr, handle);
 
     ASSERT_EQ(false, WriteBufferHandle(parcel, *handle));
@@ -135,16 +133,16 @@ HWTEST_F(BufferHandleTest, WriteBufferHandle, Function | SmallTest | Level2)
 }
 
 /*
-* Function: BufferHandleTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: OHOS::ReadBufferHandle
-*/
+ * Function: BufferHandleTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: OHOS::ReadBufferHandle
+ */
 HWTEST_F(BufferHandleTest, ReadBufferHandle, Function | SmallTest | Level2)
 {
     MessageParcel parcel;
 
     EXPECT_EQ(nullptr, ReadBufferHandle(parcel));
 }
-}
+} // namespace OHOS

@@ -75,8 +75,8 @@ void RosenRenderOption::PaintBackground(RenderContext& context, const Offset& of
     canvas->drawPath(path, paint);
 #else
     RSRecordingPath path;
-    auto tempRect = RSRect(offset.GetX() + diff, offset.GetY() + diff,
-        size.Width() - 2.0 * diff + offset.GetX() + diff, size.Height() - 2.0 * diff + offset.GetY() + diff);
+    auto tempRect = RSRect(offset.GetX() + diff, offset.GetY() + diff, size.Width() - 2.0 * diff + offset.GetX() + diff,
+        size.Height() - 2.0 * diff + offset.GetY() + diff);
     path.AddRoundRect(tempRect, radius, radius);
     if (hovered_) {
         RSBrush brush;

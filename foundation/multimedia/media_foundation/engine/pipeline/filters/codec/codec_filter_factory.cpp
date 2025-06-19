@@ -43,7 +43,6 @@ std::shared_ptr<CodecFilterBase> CreateCodecFilter(const std::string& name, Filt
             return nullptr;
     }
 }
-} // Pipeline
-} // Media
-} // OHOS
-
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS

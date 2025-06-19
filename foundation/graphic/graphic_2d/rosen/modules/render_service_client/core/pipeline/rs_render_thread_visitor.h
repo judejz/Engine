@@ -56,17 +56,15 @@ public:
     void ProcessSurfaceRenderNode(RSSurfaceRenderNode& node) override;
     void ProcessEffectRenderNode(RSEffectRenderNode& node) override;
 
-    void AddSurfaceChangedCallBack(uint64_t id,
-        const std::function<void(float, float, float, float)>& callback) override;
+    void AddSurfaceChangedCallBack(
+        uint64_t id, const std::function<void(float, float, float, float)>& callback) override;
     void RemoveSurfaceChangedCallBack(uint64_t id) override;
 
     // Partial render status and renderForce flag should be updated by rt thread
     void SetPartialRenderStatus(PartialRenderType status, bool isRenderForced);
+
 private:
-    enum class RSPaintStyle {
-        FILL,
-        STROKE
-    };
+    enum class RSPaintStyle { FILL, STROKE };
     void DrawRectOnCanvas(const RectI& dirtyRect, const Drawing::ColorQuad color, RSPaintStyle fillType, float alpha,
         int strokeWidth = 6);
     void DrawDirtyRegion();
@@ -112,6 +110,7 @@ private:
     std::map<NodeId, std::function<void(float, float, float, float)>> surfaceCallbacks_;
 
     static bool IsValidRootRenderNode(RSRootRenderNode& node);
+
 private:
     void ProcessTextureSurfaceRenderNode(RSSurfaceRenderNode& node);
     void ProcessOtherSurfaceRenderNode(RSSurfaceRenderNode& node);

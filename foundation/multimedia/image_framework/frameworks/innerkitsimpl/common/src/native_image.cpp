@@ -25,21 +25,21 @@
 #define LOG_TAG "NativeImage"
 
 namespace {
-    constexpr int32_t NUMI_0 = 0;
-    constexpr uint32_t NUM_0 = 0;
-    constexpr uint32_t NUM_1 = 1;
-    constexpr uint32_t NUM_2 = 2;
-    const std::string DATA_SIZE_TAG = "dataSize";
-}
+constexpr int32_t NUMI_0 = 0;
+constexpr uint32_t NUM_0 = 0;
+constexpr uint32_t NUM_1 = 1;
+constexpr uint32_t NUM_2 = 2;
+const std::string DATA_SIZE_TAG = "dataSize";
+} // namespace
 
 namespace OHOS {
 namespace Media {
-NativeImage::NativeImage(sptr<SurfaceBuffer> buffer,
-    std::shared_ptr<IBufferProcessor> releaser) : buffer_(buffer), releaser_(releaser), timestamp_(0)
+NativeImage::NativeImage(sptr<SurfaceBuffer> buffer, std::shared_ptr<IBufferProcessor> releaser)
+    : buffer_(buffer), releaser_(releaser), timestamp_(0)
 {}
 
-NativeImage::NativeImage(sptr<SurfaceBuffer> buffer, std::shared_ptr<IBufferProcessor> releaser,
-    int64_t timestamp) : buffer_(buffer), releaser_(releaser), timestamp_(timestamp)
+NativeImage::NativeImage(sptr<SurfaceBuffer> buffer, std::shared_ptr<IBufferProcessor> releaser, int64_t timestamp)
+    : buffer_(buffer), releaser_(releaser), timestamp_(timestamp)
 {}
 
 struct YUVData {
@@ -61,14 +61,13 @@ static inline void DataSwap(uint8_t* a, uint8_t* b, bool flip)
 
 static inline bool IsYUV422SPFormat(int32_t format)
 {
-    if (format == int32_t(ImageFormat::YCBCR_422_SP) ||
-        format == int32_t(GRAPHIC_PIXEL_FMT_YCBCR_422_SP)) {
+    if (format == int32_t(ImageFormat::YCBCR_422_SP) || format == int32_t(GRAPHIC_PIXEL_FMT_YCBCR_422_SP)) {
         return true;
     }
     return false;
 }
 
-static void YUV422SPDataCopy(uint8_t* buffer, uint64_t size, YUVData &data, bool flip)
+static void YUV422SPDataCopy(uint8_t* buffer, uint64_t size, YUVData& data, bool flip)
 {
     uint64_t ui = NUM_0;
     uint64_t vi = NUM_0;
@@ -125,8 +124,8 @@ int32_t NativeImage::SplitYUV422SPComponent()
     yuv.ySize = static_cast<uint64_t>(width * height);
     yuv.uvSize = static_cast<uint64_t>(height * uvStride);
     if (surfaceSize < (yuv.ySize + yuv.uvSize * NUM_2)) {
-        IMAGE_LOGE("S size %{public}" PRIu64 " < y plane %{public}" PRIu64
-            " + uv plane %{public}" PRIu64, surfaceSize, yuv.ySize, yuv.uvSize * NUM_2);
+        IMAGE_LOGE("S size %{public}" PRIu64 " < y plane %{public}" PRIu64 " + uv plane %{public}" PRIu64, surfaceSize,
+            yuv.ySize, yuv.uvSize * NUM_2);
         return ERR_MEDIA_DATA_UNSUPPORT;
     }
 
@@ -224,8 +223,7 @@ NativeComponent* NativeImage::GetCachedComponent(int32_t type)
     return nullptr;
 }
 
-NativeComponent* NativeImage::CreateComponent(int32_t type, size_t size, int32_t row,
-    int32_t pixel, uint8_t* vir)
+NativeComponent* NativeImage::CreateComponent(int32_t type, size_t size, int32_t row, int32_t pixel, uint8_t* vir)
 {
     NativeComponent* res = GetCachedComponent(type);
     if (res != nullptr) {
@@ -237,8 +235,7 @@ NativeComponent* NativeImage::CreateComponent(int32_t type, size_t size, int32_t
     if (component == nullptr) {
         return nullptr;
     }
-    components_.insert(std::map<int32_t, std::unique_ptr<NativeComponent>>::value_type(type,
-        std::move(component)));
+    components_.insert(std::map<int32_t, std::unique_ptr<NativeComponent>>::value_type(type, std::move(component)));
 
     return GetCachedComponent(type);
 }
@@ -249,7 +246,7 @@ NativeComponent* NativeImage::CreateCombineComponent(int32_t type)
     GetDataSize(size);
     return CreateComponent(type, static_cast<size_t>(size), buffer_->GetWidth(), NUM_1, GetSurfaceBufferAddr());
 }
-int32_t NativeImage::GetSize(int32_t &width, int32_t &height)
+int32_t NativeImage::GetSize(int32_t& width, int32_t& height)
 {
     if (buffer_ == nullptr) {
         return ERR_MEDIA_DEAD_OBJECT;
@@ -259,7 +256,7 @@ int32_t NativeImage::GetSize(int32_t &width, int32_t &height)
     return SUCCESS;
 }
 
-int32_t NativeImage::GetDataSize(uint64_t &size)
+int32_t NativeImage::GetDataSize(uint64_t& size)
 {
     if (buffer_ == nullptr) {
         return ERR_MEDIA_DEAD_OBJECT;
@@ -288,7 +285,7 @@ int32_t NativeImage::GetDataSize(uint64_t &size)
     return SUCCESS;
 }
 
-int32_t NativeImage::GetFormat(int32_t &format)
+int32_t NativeImage::GetFormat(int32_t& format)
 {
     if (buffer_ == nullptr) {
         return ERR_MEDIA_DEAD_OBJECT;
@@ -297,7 +294,7 @@ int32_t NativeImage::GetFormat(int32_t &format)
     return SUCCESS;
 }
 
-int32_t NativeImage::GetTimestamp(int64_t &timestamp)
+int32_t NativeImage::GetTimestamp(int64_t& timestamp)
 {
     if (buffer_ == nullptr) {
         return ERR_MEDIA_DEAD_OBJECT;

@@ -38,8 +38,7 @@ KeyEventInputSubscribeManager::KeyEventInputSubscribeManager() {}
 KeyEventInputSubscribeManager::~KeyEventInputSubscribeManager() {}
 
 KeyEventInputSubscribeManager::SubscribeKeyEventInfo::SubscribeKeyEventInfo(
-    std::shared_ptr<KeyOption> keyOption,
-    std::function<void(std::shared_ptr<KeyEvent>)> callback)
+    std::shared_ptr<KeyOption> keyOption, std::function<void(std::shared_ptr<KeyEvent>)> callback)
     : keyOption_(keyOption), callback_(callback)
 {
     if (KeyEventInputSubscribeManager::subscribeIdManager_ >= INT_MAX) {
@@ -51,7 +50,7 @@ KeyEventInputSubscribeManager::SubscribeKeyEventInfo::SubscribeKeyEventInfo(
     ++KeyEventInputSubscribeManager::subscribeIdManager_;
 }
 
-static bool operator<(const KeyOption &first, const KeyOption &second)
+static bool operator<(const KeyOption& first, const KeyOption& second)
 {
     if (first.GetFinalKey() != second.GetFinalKey()) {
         return (first.GetFinalKey() < second.GetFinalKey());
@@ -80,7 +79,7 @@ static bool operator<(const KeyOption &first, const KeyOption &second)
     return (first.GetFinalKeyDownDuration() < second.GetFinalKeyDownDuration());
 }
 
-bool KeyEventInputSubscribeManager::SubscribeKeyEventInfo::operator<(const SubscribeKeyEventInfo &other) const
+bool KeyEventInputSubscribeManager::SubscribeKeyEventInfo::operator<(const SubscribeKeyEventInfo& other) const
 {
     if (keyOption_ == nullptr) {
         return (other.keyOption_ != nullptr);
@@ -90,8 +89,8 @@ bool KeyEventInputSubscribeManager::SubscribeKeyEventInfo::operator<(const Subsc
     return (*keyOption_ < *other.keyOption_);
 }
 
-int32_t KeyEventInputSubscribeManager::SubscribeKeyEvent(std::shared_ptr<KeyOption> keyOption,
-    std::function<void(std::shared_ptr<KeyEvent>)> callback)
+int32_t KeyEventInputSubscribeManager::SubscribeKeyEvent(
+    std::shared_ptr<KeyOption> keyOption, std::function<void(std::shared_ptr<KeyEvent>)> callback)
 {
     CALL_DEBUG_ENTER;
     CHKPR(keyOption, INVALID_SUBSCRIBE_ID);
@@ -120,11 +119,10 @@ int32_t KeyEventInputSubscribeManager::SubscribeKeyEvent(std::shared_ptr<KeyOpti
     }
 
     MMI_HILOGD("subscribeId:%{public}d,keyOption->finalKey:%{public}d,"
-        "keyOption->isFinalKeyDown:%{public}s,keyOption->finalKeyDownDuration:%{public}d",
-        tIter->GetSubscribeId(), keyOption->GetFinalKey(),
-        keyOption->IsFinalKeyDown() ? "true" : "false",
+               "keyOption->isFinalKeyDown:%{public}s,keyOption->finalKeyDownDuration:%{public}d",
+        tIter->GetSubscribeId(), keyOption->GetFinalKey(), keyOption->IsFinalKeyDown() ? "true" : "false",
         keyOption->GetFinalKeyDownDuration());
-    for (const auto &preKey : preKeys) {
+    for (const auto& preKey : preKeys) {
         MMI_HILOGD("prekey:%{public}d", preKey);
     }
     return tIter->GetSubscribeId();
@@ -161,8 +159,7 @@ int32_t KeyEventInputSubscribeManager::UnsubscribeKeyEvent(int32_t subscribeId)
     return RET_ERR;
 }
 
-int32_t KeyEventInputSubscribeManager::OnSubscribeKeyEventCallback(std::shared_ptr<KeyEvent> event,
-    int32_t subscribeId)
+int32_t KeyEventInputSubscribeManager::OnSubscribeKeyEventCallback(std::shared_ptr<KeyEvent> event, int32_t subscribeId)
 {
     CHK_PID_AND_TID();
     CHKPR(event, ERROR_NULL_POINTER);
@@ -207,7 +204,7 @@ const KeyEventInputSubscribeManager::SubscribeKeyEventInfo* KeyEventInputSubscri
         return nullptr;
     }
     std::lock_guard<std::mutex> guard(mtx_);
-    for (const auto &subscriber : subscribeInfos_) {
+    for (const auto& subscriber : subscribeInfos_) {
         if (subscriber.GetSubscribeId() == id) {
             return &subscriber;
         }

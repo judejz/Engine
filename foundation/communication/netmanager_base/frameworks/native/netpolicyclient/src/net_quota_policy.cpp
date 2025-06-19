@@ -27,7 +27,7 @@ namespace NetManagerStandard {
 static constexpr uint32_t MAX_POLICY_SIZE = 100;
 static constexpr int32_t INVALID_VALUE = -1;
 
-bool NetQuotaPolicy::Marshalling(Parcel &parcel) const
+bool NetQuotaPolicy::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteInt32(networkmatchrule.netType)) {
         return false;
@@ -66,13 +66,13 @@ bool NetQuotaPolicy::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool NetQuotaPolicy::Marshalling(Parcel &parcel, const NetQuotaPolicy &quotaPolicy)
+bool NetQuotaPolicy::Marshalling(Parcel& parcel, const NetQuotaPolicy& quotaPolicy)
 {
     quotaPolicy.Marshalling(parcel);
     return true;
 }
 
-bool NetQuotaPolicy::Marshalling(Parcel &parcel, const std::vector<NetQuotaPolicy> &quotaPolicies)
+bool NetQuotaPolicy::Marshalling(Parcel& parcel, const std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     uint32_t vsize = static_cast<uint32_t>(quotaPolicies.size());
     if (!parcel.WriteUint32(vsize)) {
@@ -86,7 +86,7 @@ bool NetQuotaPolicy::Marshalling(Parcel &parcel, const std::vector<NetQuotaPolic
     return true;
 }
 
-bool NetQuotaPolicy::Unmarshalling(Parcel &parcel, NetQuotaPolicy &quotaPolicy)
+bool NetQuotaPolicy::Unmarshalling(Parcel& parcel, NetQuotaPolicy& quotaPolicy)
 {
     if (!parcel.ReadInt32(quotaPolicy.networkmatchrule.netType)) {
         return false;
@@ -125,7 +125,7 @@ bool NetQuotaPolicy::Unmarshalling(Parcel &parcel, NetQuotaPolicy &quotaPolicy)
     return true;
 }
 
-bool NetQuotaPolicy::Unmarshalling(Parcel &parcel, std::vector<NetQuotaPolicy> &quotaPolicies)
+bool NetQuotaPolicy::Unmarshalling(Parcel& parcel, std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     uint32_t vSize = 0;
     if (!parcel.ReadUint32(vSize)) {

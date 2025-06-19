@@ -20,19 +20,17 @@
 
 namespace OHOS {
 namespace AudioStandard {
-InterruptGroupInfo::InterruptGroupInfo()
-{
-}
+InterruptGroupInfo::InterruptGroupInfo() {}
 
-InterruptGroupInfo::InterruptGroupInfo(int32_t interruptGroupId, int32_t mappingId, std::string groupName,
-    std::string networkId, ConnectType type) : interruptGroupId_(interruptGroupId), mappingId_(mappingId),
-    groupName_(groupName), networkId_(networkId), connectType_(type)
+InterruptGroupInfo::InterruptGroupInfo(
+    int32_t interruptGroupId, int32_t mappingId, std::string groupName, std::string networkId, ConnectType type)
+    : interruptGroupId_(interruptGroupId), mappingId_(mappingId), groupName_(groupName), networkId_(networkId),
+      connectType_(type)
 {}
 
-InterruptGroupInfo::~InterruptGroupInfo()
-{}
+InterruptGroupInfo::~InterruptGroupInfo() {}
 
-bool InterruptGroupInfo::Marshalling(Parcel &parcel) const
+bool InterruptGroupInfo::Marshalling(Parcel& parcel) const
 {
     parcel.WriteInt32(interruptGroupId_);
     parcel.WriteInt32(mappingId_);
@@ -42,9 +40,9 @@ bool InterruptGroupInfo::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<InterruptGroupInfo> InterruptGroupInfo::Unmarshalling(Parcel &in)
+sptr<InterruptGroupInfo> InterruptGroupInfo::Unmarshalling(Parcel& in)
 {
-    sptr<InterruptGroupInfo> interruptGroupInfo = new(std::nothrow) InterruptGroupInfo();
+    sptr<InterruptGroupInfo> interruptGroupInfo = new (std::nothrow) InterruptGroupInfo();
     if (interruptGroupInfo == nullptr) {
         return nullptr;
     }

@@ -85,24 +85,23 @@ public:
 
     virtual ~IMediaKeySessionService() = default;
     virtual int32_t Release() = 0;
-    virtual int32_t GetMediaDecryptModule(sptr<IMediaDecryptModuleService> &decryptModule) = 0;
-    virtual int32_t GenerateMediaKeyRequest(MediaKeyRequestInfo &licenseRequestInfo, MediaKeyRequest &licenseInfo) = 0;
-    virtual int32_t ProcessMediaKeyResponse(std::vector<uint8_t> &licenseId, std::vector<uint8_t> &licenseResponse) = 0;
-    virtual int32_t GenerateOfflineReleaseRequest(std::vector<uint8_t> &licenseId,
-        std::vector<uint8_t> &releaseRequest) = 0;
-    virtual int32_t ProcessOfflineReleaseResponse(std::vector<uint8_t> &licenseId,
-        std::vector<uint8_t> &releaseReponse) = 0;
-    virtual int32_t CheckMediaKeyStatus(std::map<std::string, std::string> &licenseStatus) = 0;
-    virtual int32_t RestoreOfflineMediaKeys(std::vector<uint8_t> &licenseId) = 0;
+    virtual int32_t GetMediaDecryptModule(sptr<IMediaDecryptModuleService>& decryptModule) = 0;
+    virtual int32_t GenerateMediaKeyRequest(MediaKeyRequestInfo& licenseRequestInfo, MediaKeyRequest& licenseInfo) = 0;
+    virtual int32_t ProcessMediaKeyResponse(std::vector<uint8_t>& licenseId, std::vector<uint8_t>& licenseResponse) = 0;
+    virtual int32_t GenerateOfflineReleaseRequest(
+        std::vector<uint8_t>& licenseId, std::vector<uint8_t>& releaseRequest) = 0;
+    virtual int32_t ProcessOfflineReleaseResponse(
+        std::vector<uint8_t>& licenseId, std::vector<uint8_t>& releaseReponse) = 0;
+    virtual int32_t CheckMediaKeyStatus(std::map<std::string, std::string>& licenseStatus) = 0;
+    virtual int32_t RestoreOfflineMediaKeys(std::vector<uint8_t>& licenseId) = 0;
     virtual int32_t ClearMediaKeys() = 0;
-    virtual int32_t GetContentProtectionLevel(IMediaKeySessionService::ContentProtectionLevel *securityLevel) = 0;
-    virtual int32_t RequireSecureDecoderModule(std::string &mimeType, bool *status) = 0;
-    virtual int32_t SetListenerObject(const sptr<IRemoteObject> &object) = 0;
-    virtual int32_t SetCallback(sptr<IMediaKeySessionServiceCallback> &callback) = 0;
+    virtual int32_t GetContentProtectionLevel(IMediaKeySessionService::ContentProtectionLevel* securityLevel) = 0;
+    virtual int32_t RequireSecureDecoderModule(std::string& mimeType, bool* status) = 0;
+    virtual int32_t SetListenerObject(const sptr<IRemoteObject>& object) = 0;
+    virtual int32_t SetCallback(sptr<IMediaKeySessionServiceCallback>& callback) = 0;
     DECLARE_INTERFACE_DESCRIPTOR(u"IMediaKeySessionService");
 };
-} // DrmStandard
-} // OHOS
-
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif // OHOS_DRM_IKEY_SESSION_H_

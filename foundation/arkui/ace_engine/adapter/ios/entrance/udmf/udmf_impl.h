@@ -62,8 +62,7 @@ private:
     static std::map<std::string, RefPtr<UnifiedData>> unifiedDataMap_;
     static int32_t groupId_;
     int32_t getGroupId();
-    void AddSpanStringRecord(
-        const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data) override;
+    void AddSpanStringRecord(const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data) override;
     std::vector<uint8_t> GetSpanStringRecord(const RefPtr<UnifiedData>& unifiedData) override;
 };
 

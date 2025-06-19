@@ -18,10 +18,10 @@
 #include "version.h"
 
 namespace DistributedDB {
-RuntimeContext *RuntimeContext::GetInstance()
+RuntimeContext* RuntimeContext::GetInstance()
 {
     static std::mutex instLock_;
-    static std::atomic<RuntimeContext *> instPtr = nullptr;
+    static std::atomic<RuntimeContext*> instPtr = nullptr;
     // For Double-Checked Locking, we need check insPtr twice
     if (instPtr == nullptr) {
         std::lock_guard<std::mutex> lock(instLock_);

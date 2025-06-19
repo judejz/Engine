@@ -23,7 +23,7 @@
 
 namespace OHOS {
 namespace MMI {
-napi_status KeyEventNapi::CreateKeyEvent(napi_env env, const std::shared_ptr<KeyEvent> &in, napi_value &out)
+napi_status KeyEventNapi::CreateKeyEvent(napi_env env, const std::shared_ptr<KeyEvent>& in, napi_value& out)
 {
     auto status = SetNameProperty(env, out, "action", in->GetKeyAction() - KeyEvent::KEY_ACTION_CANCEL);
     CHKRR(status, "set action property", status);
@@ -49,7 +49,7 @@ napi_status KeyEventNapi::CreateKeyEvent(napi_env env, const std::shared_ptr<Key
     return napi_ok;
 }
 
-napi_status KeyEventNapi::GetKeyEvent(napi_env env, napi_value in, std::shared_ptr<KeyEvent> &out)
+napi_status KeyEventNapi::GetKeyEvent(napi_env env, napi_value in, std::shared_ptr<KeyEvent>& out)
 {
     napi_valuetype valueType = napi_undefined;
     auto status = napi_typeof(env, in, &valueType);
@@ -65,7 +65,7 @@ napi_status KeyEventNapi::GetKeyEvent(napi_env env, napi_value in, std::shared_p
     out->SetKeyAction(keyAction + KeyEvent::KEY_ACTION_CANCEL);
 
     std::vector<KeyEvent::KeyItem> keyItems = GetNamePropertyKeyItems(env, in, "keys");
-    for (const auto &keyItem : keyItems) {
+    for (const auto& keyItem : keyItems) {
         out->AddKeyItem(keyItem);
     }
 
@@ -79,7 +79,7 @@ napi_status KeyEventNapi::GetKeyEvent(napi_env env, napi_value in, std::shared_p
     return napi_ok;
 }
 
-napi_status KeyEventNapi::CreateKeyItem(napi_env env, const std::optional<KeyEvent::KeyItem> in, napi_value &out)
+napi_status KeyEventNapi::CreateKeyItem(napi_env env, const std::optional<KeyEvent::KeyItem> in, napi_value& out)
 {
     auto status = SetNameProperty(env, out, "code", in->GetKeyCode());
     CHKRR(status, "set code property", status);
@@ -93,7 +93,7 @@ napi_status KeyEventNapi::CreateKeyItem(napi_env env, const std::optional<KeyEve
     return napi_ok;
 }
 
-napi_status KeyEventNapi::GetKeyItem(napi_env env, napi_value in, KeyEvent::KeyItem &out)
+napi_status KeyEventNapi::GetKeyItem(napi_env env, napi_value in, KeyEvent::KeyItem& out)
 {
     int32_t keyCode = GetNamePropertyInt32(env, in, "code");
     out.SetKeyCode(keyCode);
@@ -104,25 +104,25 @@ napi_status KeyEventNapi::GetKeyItem(napi_env env, napi_value in, KeyEvent::KeyI
     return napi_ok;
 }
 
-napi_status KeyEventNapi::WriteKeyStatusToJs(napi_env env, const std::vector<int32_t> &pressedKeys, napi_value &out)
+napi_status KeyEventNapi::WriteKeyStatusToJs(napi_env env, const std::vector<int32_t>& pressedKeys, napi_value& out)
 {
-    bool isExists = HasKeyCode(pressedKeys, KeyEvent::KEYCODE_CTRL_LEFT)
-                    || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_CTRL_RIGHT);
+    bool isExists =
+        HasKeyCode(pressedKeys, KeyEvent::KEYCODE_CTRL_LEFT) || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_CTRL_RIGHT);
     auto status = SetNameProperty(env, out, "ctrlKey", isExists);
     CHKRR(status, "set ctrlKey property", status);
 
-    isExists = HasKeyCode(pressedKeys, KeyEvent::KEYCODE_ALT_LEFT)
-               || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_ALT_RIGHT);
+    isExists =
+        HasKeyCode(pressedKeys, KeyEvent::KEYCODE_ALT_LEFT) || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_ALT_RIGHT);
     status = SetNameProperty(env, out, "altKey", isExists);
     CHKRR(status, "set altKey property", status);
 
-    isExists = HasKeyCode(pressedKeys, KeyEvent::KEYCODE_SHIFT_LEFT)
-               || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_SHIFT_RIGHT);
+    isExists =
+        HasKeyCode(pressedKeys, KeyEvent::KEYCODE_SHIFT_LEFT) || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_SHIFT_RIGHT);
     status = SetNameProperty(env, out, "shiftKey", isExists);
     CHKRR(status, "set shiftKey property", status);
 
-    isExists = HasKeyCode(pressedKeys, KeyEvent::KEYCODE_META_LEFT)
-               || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_META_RIGHT);
+    isExists =
+        HasKeyCode(pressedKeys, KeyEvent::KEYCODE_META_LEFT) || HasKeyCode(pressedKeys, KeyEvent::KEYCODE_META_RIGHT);
     status = SetNameProperty(env, out, "logoKey", isExists);
     CHKRR(status, "set logoKey property", status);
 
@@ -133,7 +133,7 @@ napi_status KeyEventNapi::WriteKeyStatusToJs(napi_env env, const std::vector<int
     return napi_ok;
 }
 
-napi_status KeyEventNapi::WriteFunctionKeyStatusToJs(napi_env env, const std::shared_ptr<KeyEvent> &in, napi_value &out)
+napi_status KeyEventNapi::WriteFunctionKeyStatusToJs(napi_env env, const std::shared_ptr<KeyEvent>& in, napi_value& out)
 {
     auto status = SetNameProperty(env, out, "capsLock", in->GetFunctionKey(KeyEvent::CAPS_LOCK_FUNCTION_KEY));
     CHKRR(status, "set capsLock property", status);
@@ -147,7 +147,7 @@ napi_status KeyEventNapi::WriteFunctionKeyStatusToJs(napi_env env, const std::sh
     return napi_ok;
 }
 
-bool KeyEventNapi::HasKeyCode(const std::vector<int32_t> &pressedKeys, int32_t keyCode)
+bool KeyEventNapi::HasKeyCode(const std::vector<int32_t>& pressedKeys, int32_t keyCode)
 {
     return std::find(pressedKeys.begin(), pressedKeys.end(), keyCode) != pressedKeys.end();
 }

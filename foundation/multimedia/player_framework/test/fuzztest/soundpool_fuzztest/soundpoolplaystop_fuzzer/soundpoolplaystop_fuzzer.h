@@ -33,13 +33,13 @@ class SoundPoolPlayStopFuzzer : public TestSoundPool {
 public:
     SoundPoolPlayStopFuzzer();
     ~SoundPoolPlayStopFuzzer();
-    bool FuzzSoundPoolStop(uint8_t *data, size_t size);
-    bool FuzzSoundPoolPlay(uint8_t *data, size_t size);
+    bool FuzzSoundPoolStop(uint8_t* data, size_t size);
+    bool FuzzSoundPoolPlay(uint8_t* data, size_t size);
     static const int32_t waitTime1 = 1;
     static const int32_t waitTime3 = 3;
 };
 } // namespace Media
-bool FuzzTestSoundPoolPlay(uint8_t *data, size_t size);
-bool FuzzTestSoundPoolStop(uint8_t *data, size_t size);
+bool FuzzTestSoundPoolPlay(uint8_t* data, size_t size);
+bool FuzzTestSoundPoolStop(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

@@ -22,7 +22,7 @@
 namespace OHOS {
 namespace NetStack {
 namespace HttpClient {
-static constexpr const char *WARNING = "Warning";
+static constexpr const char* WARNING = "Warning";
 
 enum ResponseCode {
     NONE = 0,
@@ -68,7 +68,7 @@ public:
     /**
      * Default constructor for HttpClientResponse.
      */
-    HttpClientResponse() : responseCode_(NONE), result_(""){};
+    HttpClientResponse() : responseCode_(NONE), result_("") {};
 
     /**
      * Get the response code of the HTTP response.
@@ -80,37 +80,37 @@ public:
      * Get the header of the HTTP response.
      * @return The header of the response.
      */
-    [[nodiscard]] const std::string &GetHeader() const;
+    [[nodiscard]] const std::string& GetHeader() const;
 
     /**
      * Get the cookies of the HTTP response.
      * @return The cookies of the response.
      */
-    [[nodiscard]] const std::string &GetCookies() const;
+    [[nodiscard]] const std::string& GetCookies() const;
 
     /**
      * Get the request time of the HTTP response.
      * @return The request time of the response.
      */
-    [[nodiscard]] const std::string &GetRequestTime() const;
+    [[nodiscard]] const std::string& GetRequestTime() const;
 
     /**
      * Get the response time of the HTTP response.
      * @return The response time of the response.
      */
-    [[nodiscard]] const std::string &GetResponseTime() const;
+    [[nodiscard]] const std::string& GetResponseTime() const;
 
     /**
      * Set the request time of the HTTP response.
      * @param time The request time to be set.
      */
-    void SetRequestTime(const std::string &time);
+    void SetRequestTime(const std::string& time);
 
     /**
      * @brief Set the response time of the HTTP response.
      * @param time The response time to be set.
      */
-    void SetResponseTime(const std::string &time);
+    void SetResponseTime(const std::string& time);
 
     /**
      * Set the response code of the HTTP response.
@@ -127,37 +127,37 @@ public:
      * Retrieves the headers of the HTTP response.
      * @return A constant reference to a map of header key-value pairs.
      */
-    [[nodiscard]] const std::map<std::string, std::string> &GetHeaders() const;
+    [[nodiscard]] const std::map<std::string, std::string>& GetHeaders() const;
 
     /**
      * Sets a warning message for the HTTP response.
      * @param val The warning message.
      */
-    void SetWarning(const std::string &val);
+    void SetWarning(const std::string& val);
 
     /**
      * Sets a raw header for the HTTP response.
      * @param header The raw header string.
      */
-    void SetRawHeader(const std::string &header);
+    void SetRawHeader(const std::string& header);
 
     /**
      * Sets the cookies for the HTTP response.
      * @param cookies The cookie string.
      */
-    void SetCookies(const std::string &cookies);
+    void SetCookies(const std::string& cookies);
 
     /**
      * Sets the result of the HTTP response.
      * @param res The result string.
      */
-    void SetResult(const std::string &res);
+    void SetResult(const std::string& res);
 
     /**
      * Retrieves the result of the HTTP response.
      * @return A constant reference to the result string.
      */
-    [[nodiscard]] const std::string &GetResult() const;
+    [[nodiscard]] const std::string& GetResult() const;
 
 private:
     friend class HttpClientTask;
@@ -167,15 +167,15 @@ private:
      * @param data Pointer to the data.
      * @param length Length of the data.
      */
-    void AppendHeader(const char *data, size_t length);
+    void AppendHeader(const char* data, size_t length);
 
     /**
      * Append data to the cookies of the HTTP response.
      * @param data Pointer to the data.
      * @param length Length of the data.
      */
-    void AppendCookies(const char *data, size_t length);
-    void AppendResult(const void *data, size_t length);
+    void AppendCookies(const char* data, size_t length);
+    void AppendResult(const void* data, size_t length);
 
     ResponseCode responseCode_;
     std::string rawHeader_;

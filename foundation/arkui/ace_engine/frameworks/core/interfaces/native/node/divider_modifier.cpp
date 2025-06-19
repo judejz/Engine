@@ -110,5 +110,5 @@ const CJUIDividerModifier* GetCJUIDividerModifier()
         ResetDividerLineCap, SetDividerColor, ResetDividerColor, SetDividerVertical, ResetDividerVertical };
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

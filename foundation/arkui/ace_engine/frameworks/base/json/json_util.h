@@ -94,8 +94,8 @@ public:
     bool PutExtAttr(const char* key, int64_t value, const NG::InspectorFilter& filter);
     bool PutExtAttr(const char* key, double value, const NG::InspectorFilter& filter);
     bool PutExtAttr(const char* key, bool value, const NG::InspectorFilter& filter);
-    virtual bool PutExtAttr(const char* key, const std::unique_ptr<JsonValue>& value,
-        const NG::InspectorFilter& filter);
+    virtual bool PutExtAttr(
+        const char* key, const std::unique_ptr<JsonValue>& value, const NG::InspectorFilter& filter);
 
     JsonObject* ReleaseJsonObject();
     bool PutRef(const char* key, std::unique_ptr<JsonValue>&& value);

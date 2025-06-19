@@ -26,8 +26,8 @@ namespace OHOS {
 namespace Media {
 class TransCoderClient : public ITransCoderService, public MonitorClientObject {
 public:
-    static std::shared_ptr<TransCoderClient> Create(const sptr<IStandardTransCoderService> &ipcProxy);
-    explicit TransCoderClient(const sptr<IStandardTransCoderService> &ipcProxy);
+    static std::shared_ptr<TransCoderClient> Create(const sptr<IStandardTransCoderService>& ipcProxy);
+    explicit TransCoderClient(const sptr<IStandardTransCoderService>& ipcProxy);
     ~TransCoderClient();
     // ITransCoderService override
     int32_t SetVideoEncoder(VideoCodecFormat encoder) override;
@@ -38,7 +38,7 @@ public:
     int32_t SetOutputFormat(OutputFormatType format) override;
     int32_t SetInputFile(int32_t fd, int64_t offset, int64_t size) override;
     int32_t SetOutputFile(int32_t fd) override;
-    int32_t SetTransCoderCallback(const std::shared_ptr<TransCoderCallback> &callback) override;
+    int32_t SetTransCoderCallback(const std::shared_ptr<TransCoderCallback>& callback) override;
     int32_t Prepare() override;
     int32_t Start() override;
     int32_t Pause() override;

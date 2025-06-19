@@ -45,14 +45,12 @@ DimensionUnit ParseDimensionUnit(const std::string& unit)
     }
     return DimensionUnit::VP;
 }
-}
+} // namespace
 
 void ResourceThemeStyle::ParseContent()
 {
-    static const std::set<std::string> stringAttrs = {
-        "attribute_text_font_family_regular",
-        "attribute_text_font_family_medium"
-    };
+    static const std::set<std::string> stringAttrs = { "attribute_text_font_family_regular",
+        "attribute_text_font_family_medium" };
     for (auto& [attrName, attrValue] : rawAttrs_) {
         if (attrName.empty() || attrValue.empty()) {
             LOGW("theme attr name:%{public}s or value:%{public}s is empty", attrName.c_str(), attrValue.c_str());
@@ -62,7 +60,7 @@ void ResourceThemeStyle::ParseContent()
             // color
             attributes_[attrName] = { .type = ThemeConstantsType::COLOR, .value = Color::FromString(attrValue) };
         } else if (attrValue.find(MEDIA_VALUE_KEY_WORD) != std::string::npos) {
-            attributes_[attrName] = { .type =  ThemeConstantsType::STRING, .value = std::string(RES_TAG) + attrValue };
+            attributes_[attrName] = { .type = ThemeConstantsType::STRING, .value = std::string(RES_TAG) + attrValue };
         } else if (stringAttrs.find(attrName) != stringAttrs.end()) {
             // string
             attributes_[attrName] = { .type = ThemeConstantsType::STRING, .value = attrValue };
@@ -82,7 +80,7 @@ void ResourceThemeStyle::ParseContent()
     }
     LOGD("theme attribute size:%{public}zu", attributes_.size());
 
-    for (auto& [patternName, patternMap]: patternAttrs_) {
+    for (auto& [patternName, patternMap] : patternAttrs_) {
         auto patternStyle = AceType::MakeRefPtr<ResourceThemeStyle>(resAdapter_);
         patternStyle->SetName(patternName);
         patternStyle->parentStyle_ = AceType::WeakClaim(this);

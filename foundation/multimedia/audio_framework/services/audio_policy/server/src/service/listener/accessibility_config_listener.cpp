@@ -24,12 +24,13 @@ using namespace OHOS::AccessibilityConfig;
 
 namespace OHOS {
 namespace AudioStandard {
-AccessibilityConfigListener::AccessibilityConfigListener(IAudioAccessibilityConfigObserver &observer)
-    : audioAccessibilityConfigObserver_(observer) {}
+AccessibilityConfigListener::AccessibilityConfigListener(IAudioAccessibilityConfigObserver& observer)
+    : audioAccessibilityConfigObserver_(observer)
+{}
 
 AccessibilityConfigListener::~AccessibilityConfigListener() {}
 
-void AccessibilityConfigListener::OnConfigChanged(const CONFIG_ID configId, const ConfigValue &value)
+void AccessibilityConfigListener::OnConfigChanged(const CONFIG_ID configId, const ConfigValue& value)
 {
     AUDIO_DEBUG_LOG("OnConfigChanged: configId %{public}d", configId);
     if (configId == CONFIG_AUDIO_MONO) {
@@ -47,7 +48,7 @@ void AccessibilityConfigListener::OnConfigChanged(const CONFIG_ID configId, cons
 
 void AccessibilityConfigListener::SubscribeObserver()
 {
-    auto &accessibilityConfig = OHOS::AccessibilityConfig::AccessibilityConfig::GetInstance();
+    auto& accessibilityConfig = OHOS::AccessibilityConfig::AccessibilityConfig::GetInstance();
     (void)accessibilityConfig.InitializeContext();
     accessibilityConfig.SubscribeConfigObserver(CONFIG_AUDIO_MONO, shared_from_this());
     accessibilityConfig.SubscribeConfigObserver(CONFIG_AUDIO_BALANCE, shared_from_this());
@@ -55,7 +56,7 @@ void AccessibilityConfigListener::SubscribeObserver()
 
 void AccessibilityConfigListener::UnsubscribeObserver()
 {
-    auto &accessibilityConfig = OHOS::AccessibilityConfig::AccessibilityConfig::GetInstance();
+    auto& accessibilityConfig = OHOS::AccessibilityConfig::AccessibilityConfig::GetInstance();
     (void)accessibilityConfig.InitializeContext();
     accessibilityConfig.UnsubscribeConfigObserver(CONFIG_AUDIO_MONO, shared_from_this());
     accessibilityConfig.UnsubscribeConfigObserver(CONFIG_AUDIO_BALANCE, shared_from_this());

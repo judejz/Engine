@@ -41,16 +41,19 @@ constexpr static float FLOAT_DATA_UPDATE = 1.0f;
 class RSNodeTest : public testing::Test {
 public:
     constexpr static float floatData[] = {
-        FLOAT_DATA_ZERO, FLOAT_DATA_POSITIVE, FLOAT_DATA_NEGATIVE,
-        FLOAT_DATA_MAX, FLOAT_DATA_MIN,
-        };
+        FLOAT_DATA_ZERO,
+        FLOAT_DATA_POSITIVE,
+        FLOAT_DATA_NEGATIVE,
+        FLOAT_DATA_MAX,
+        FLOAT_DATA_MIN,
+    };
     static void SetUpTestCase();
     static void TearDownTestCase();
     void SetUp() override;
     void TearDown() override;
     Vector4f createV4fWithValue(float value) const
     {
-        return {value, value, value, value};
+        return { value, value, value, value };
     }
     void SetBorderDashParamsAndTest(float value) const
     {
@@ -969,7 +972,6 @@ HWTEST_F(RSNodeTest, SetandGetRotationY005, TestSize.Level1)
     rsNode->SetRotationY(floatData[0]);
     EXPECT_TRUE(ROSEN_EQ(rsNode->GetStagingProperties().GetRotationY(), floatData[0]));
 }
-
 
 /**
  * @tc.name: SetandGetScaleX001
@@ -2522,8 +2524,7 @@ HWTEST_F(RSNodeTest, SetandGetShadowAlpha005, TestSize.Level1)
 {
     auto rsNode = RSCanvasNode::Create();
     rsNode->SetShadowAlpha(floatData[0]);
-    EXPECT_TRUE(ROSEN_EQ(rsNode->GetStagingProperties().GetShadowAlpha(),
-        std::clamp(floatData[0], 0.0f, 1.0f), 0.02f));
+    EXPECT_TRUE(ROSEN_EQ(rsNode->GetStagingProperties().GetShadowAlpha(), std::clamp(floatData[0], 0.0f, 1.0f), 0.02f));
 }
 
 /**
@@ -4201,39 +4202,31 @@ void SetPropertyTest(RSModifierType modifierType, T value1, T value2)
  */
 HWTEST_F(RSNodeTest, SetProperty001, TestSize.Level1)
 {
-    SetPropertyTest<RSAlphaModifier, RSAnimatableProperty<float>, float>(
-        RSModifierType::ALPHA, 0.0f, 0.5f);
-    SetPropertyTest<RSAlphaOffscreenModifier, RSProperty<bool>, bool>(
-        RSModifierType::ALPHA_OFFSCREEN, false, true);
+    SetPropertyTest<RSAlphaModifier, RSAnimatableProperty<float>, float>(RSModifierType::ALPHA, 0.0f, 0.5f);
+    SetPropertyTest<RSAlphaOffscreenModifier, RSProperty<bool>, bool>(RSModifierType::ALPHA_OFFSCREEN, false, true);
     SetPropertyTest<RSBoundsModifier, RSAnimatableProperty<Vector4f>, Vector4f>(
         RSModifierType::BOUNDS, Vector4f(), Vector4f(25.f));
     SetPropertyTest<RSFrameModifier, RSAnimatableProperty<Vector4f>, Vector4f>(
         RSModifierType::FRAME, Vector4f(), Vector4f(25.f));
-    SetPropertyTest<RSPositionZModifier, RSAnimatableProperty<float>, float>(
-        RSModifierType::POSITION_Z, 1.f, 2.f);
+    SetPropertyTest<RSPositionZModifier, RSAnimatableProperty<float>, float>(RSModifierType::POSITION_Z, 1.f, 2.f);
     SetPropertyTest<RSPivotModifier, RSAnimatableProperty<Vector2f>, Vector2f>(
         RSModifierType::PIVOT, Vector2f(0.f, 0.f), Vector2f(1.f, 1.f));
     SetPropertyTest<RSCornerRadiusModifier, RSAnimatableProperty<Vector4f>, Vector4f>(
         RSModifierType::CORNER_RADIUS, Vector4f(), Vector4f(1.f));
     SetPropertyTest<RSQuaternionModifier, RSAnimatableProperty<Quaternion>, Quaternion>(
         RSModifierType::QUATERNION, Quaternion(), Quaternion(0.f, 1.f, 0.f, 0.f));
-    SetPropertyTest<RSRotationModifier, RSAnimatableProperty<float>, float>(
-        RSModifierType::ROTATION, 45.f, 90.f);
-    SetPropertyTest<RSRotationXModifier, RSAnimatableProperty<float>, float>(
-        RSModifierType::ROTATION_X, 45.f, 90.f);
-    SetPropertyTest<RSRotationYModifier, RSAnimatableProperty<float>, float>(
-        RSModifierType::ROTATION_Y, 45.f, 90.f);
+    SetPropertyTest<RSRotationModifier, RSAnimatableProperty<float>, float>(RSModifierType::ROTATION, 45.f, 90.f);
+    SetPropertyTest<RSRotationXModifier, RSAnimatableProperty<float>, float>(RSModifierType::ROTATION_X, 45.f, 90.f);
+    SetPropertyTest<RSRotationYModifier, RSAnimatableProperty<float>, float>(RSModifierType::ROTATION_Y, 45.f, 90.f);
     SetPropertyTest<RSTranslateModifier, RSAnimatableProperty<Vector2f>, Vector2f>(
         RSModifierType::TRANSLATE, Vector2f(10.f, 10.f), Vector2f(1.f, 1.f));
-    SetPropertyTest<RSTranslateZModifier, RSAnimatableProperty<float>, float>(
-        RSModifierType::TRANSLATE_Z, 45.f, 90.f);
+    SetPropertyTest<RSTranslateZModifier, RSAnimatableProperty<float>, float>(RSModifierType::TRANSLATE_Z, 45.f, 90.f);
     SetPropertyTest<RSScaleModifier, RSAnimatableProperty<Vector2f>, Vector2f>(
         RSModifierType::SCALE, Vector2f(0.f, 0.f), Vector2f(1.f, 1.f));
     SetPropertyTest<RSSkewModifier, RSAnimatableProperty<Vector2f>, Vector2f>(
         RSModifierType::SKEW, Vector2f(1.f, 1.f), Vector2f(-1.f, -1.f));
-    SetPropertyTest<RSPerspModifier, RSAnimatableProperty<Vector2f>, Vector2f>(
-        RSModifierType::PERSP, Vector2f(FLOAT_DATA_INIT, FLOAT_DATA_INIT),
-        Vector2f(FLOAT_DATA_UPDATE, FLOAT_DATA_UPDATE));
+    SetPropertyTest<RSPerspModifier, RSAnimatableProperty<Vector2f>, Vector2f>(RSModifierType::PERSP,
+        Vector2f(FLOAT_DATA_INIT, FLOAT_DATA_INIT), Vector2f(FLOAT_DATA_UPDATE, FLOAT_DATA_UPDATE));
     SetPropertyTest<RSForegroundColorModifier, RSAnimatableProperty<Color>, Color>(
         RSModifierType::FOREGROUND_COLOR, Color(), Color(0xFF00FF00));
     SetPropertyTest<RSBackgroundColorModifier, RSAnimatableProperty<Color>, Color>(
@@ -4268,12 +4261,9 @@ HWTEST_F(RSNodeTest, SetProperty001, TestSize.Level1)
         RSModifierType::FRAME_GRAVITY, Gravity::TOP_RIGHT, Gravity::RESIZE);
     SetPropertyTest<RSClipBoundsModifier, RSProperty<std::shared_ptr<RSPath>>, std::shared_ptr<RSPath>>(
         RSModifierType::CLIP_BOUNDS, RSPath::CreateRSPath(), nullptr);
-    SetPropertyTest<RSClipToBoundsModifier, RSProperty<bool>, bool>(
-        RSModifierType::CLIP_TO_BOUNDS, false, true);
-    SetPropertyTest<RSClipToFrameModifier, RSProperty<bool>, bool>(
-        RSModifierType::CLIP_TO_FRAME, false, true);
-    SetPropertyTest<RSVisibleModifier, RSProperty<bool>, bool>(
-        RSModifierType::VISIBLE, false, true);
+    SetPropertyTest<RSClipToBoundsModifier, RSProperty<bool>, bool>(RSModifierType::CLIP_TO_BOUNDS, false, true);
+    SetPropertyTest<RSClipToFrameModifier, RSProperty<bool>, bool>(RSModifierType::CLIP_TO_FRAME, false, true);
+    SetPropertyTest<RSVisibleModifier, RSProperty<bool>, bool>(RSModifierType::VISIBLE, false, true);
     SetPropertyTest<RSMaskModifier, RSProperty<std::shared_ptr<RSMask>>, std::shared_ptr<RSMask>>(
         RSModifierType::MASK, std::make_shared<RSMask>(), nullptr);
 }
@@ -4300,12 +4290,12 @@ HWTEST_F(RSNodeTest, SetModifier001, TestSize.Level1)
     node->RemoveModifier(modifier);
 }
 
-
 class RSC_EXPORT MockRSNode : public RSNode {
 public:
     MockRSNode() : RSNode(false) {}
     virtual ~MockRSNode() = default;
-    std::vector<PropertyId> GetModifierIds() const {
+    std::vector<PropertyId> GetModifierIds() const
+    {
         return RSNode::GetModifierIds();
     }
 };
@@ -5359,8 +5349,8 @@ HWTEST_F(RSNodeTest, SetMagnifierParams, TestSize.Level1)
 
     auto iter = rsNode->propertyModifiers_.find(RSModifierType::MAGNIFIER_PARA);
     ASSERT_TRUE(iter != rsNode->propertyModifiers_.end());
-    auto property = std::static_pointer_cast<RSProperty<std::shared_ptr<RSMagnifierParams>>>(
-        iter->second->GetProperty());
+    auto property =
+        std::static_pointer_cast<RSProperty<std::shared_ptr<RSMagnifierParams>>>(iter->second->GetProperty());
     ASSERT_TRUE(property != nullptr);
     EXPECT_EQ(property->Get(), para);
 }
@@ -5416,7 +5406,7 @@ HWTEST_F(RSNodeTest, SetFgBrightnessParams, TestSize.Level1)
 HWTEST_F(RSNodeTest, SetNGetFgBrightnessRates, TestSize.Level1)
 {
     auto rsNode = RSCanvasNode::Create();
-    Vector4f value {0.5f, 0.5f, 0.5f, 0.5f};
+    Vector4f value { 0.5f, 0.5f, 0.5f, 0.5f };
     rsNode->SetFgBrightnessRates(value);
     EXPECT_NE(value.x_, 0.f);
 }
@@ -5444,7 +5434,7 @@ HWTEST_F(RSNodeTest, SetNGetFgBrightnessSaturation, TestSize.Level1)
 HWTEST_F(RSNodeTest, SetNGetFgBrightnessPosCoeff, TestSize.Level1)
 {
     auto rsNode = RSCanvasNode::Create();
-    Vector4f value {0.5f, 0.5f, 0.5f, 0.5f};
+    Vector4f value { 0.5f, 0.5f, 0.5f, 0.5f };
     rsNode->SetFgBrightnessPosCoeff(value);
     EXPECT_NE(value.x_, 0.f);
 }
@@ -5458,7 +5448,7 @@ HWTEST_F(RSNodeTest, SetNGetFgBrightnessPosCoeff, TestSize.Level1)
 HWTEST_F(RSNodeTest, SetNGetFgBrightnessNegCoeff, TestSize.Level1)
 {
     auto rsNode = RSCanvasNode::Create();
-    Vector4f value {0.5f, 0.5f, 0.5f, 0.5f};
+    Vector4f value { 0.5f, 0.5f, 0.5f, 0.5f };
     rsNode->SetFgBrightnessNegCoeff(value);
     EXPECT_NE(value.x_, 0.f);
 }
@@ -5486,7 +5476,7 @@ HWTEST_F(RSNodeTest, SetBgBrightnessParams, TestSize.Level1)
 HWTEST_F(RSNodeTest, SetNGetBgBrightnessRates, TestSize.Level1)
 {
     auto rsNode = RSCanvasNode::Create();
-    Vector4f value {0.5f, 0.5f, 0.5f, 0.5f};
+    Vector4f value { 0.5f, 0.5f, 0.5f, 0.5f };
     rsNode->SetBgBrightnessRates(value);
     EXPECT_NE(value.x_, 0.f);
 }
@@ -5514,7 +5504,7 @@ HWTEST_F(RSNodeTest, SetNGetBgBrightnessSaturation, TestSize.Level1)
 HWTEST_F(RSNodeTest, SetNGetBgBrightnessPosCoeff, TestSize.Level1)
 {
     auto rsNode = RSCanvasNode::Create();
-    Vector4f value {0.5f, 0.5f, 0.5f, 0.5f};
+    Vector4f value { 0.5f, 0.5f, 0.5f, 0.5f };
     rsNode->SetBgBrightnessPosCoeff(value);
     EXPECT_NE(value.x_, 0.f);
 }
@@ -5528,7 +5518,7 @@ HWTEST_F(RSNodeTest, SetNGetBgBrightnessPosCoeff, TestSize.Level1)
 HWTEST_F(RSNodeTest, SetNGetBgBrightnessNegCoeff, TestSize.Level1)
 {
     auto rsNode = RSCanvasNode::Create();
-    Vector4f value {0.5f, 0.5f, 0.5f, 0.5f};
+    Vector4f value { 0.5f, 0.5f, 0.5f, 0.5f };
     rsNode->SetBgBrightnessNegCoeff(value);
     EXPECT_NE(value.x_, 0.f);
 }
@@ -5750,9 +5740,7 @@ HWTEST_F(RSNodeTest, SetFlyOutParams, TestSize.Level1)
     auto rsNode = RSCanvasNode::Create();
     // for test
     uint32_t flyMode = 0;
-    RSFlyOutPara rs_fly_out_param = {
-        flyMode
-    };
+    RSFlyOutPara rs_fly_out_param = { flyMode };
     rsNode->SetFlyOutParams(rs_fly_out_param, 0.2f);
     EXPECT_EQ(rs_fly_out_param.flyMode, 0);
 }
@@ -6969,12 +6957,7 @@ HWTEST_F(RSNodeTest, SetWaterRippleParams, TestSize.Level1)
     float rippleCenterY = 0.5f;
     float progress = 0.5f;
     uint32_t rippleMode = 1;
-    RSWaterRipplePara rs_water_ripple_param = {
-        waveCount,
-        rippleCenterX,
-        rippleCenterY,
-        rippleMode
-    };
+    RSWaterRipplePara rs_water_ripple_param = { waveCount, rippleCenterX, rippleCenterY, rippleMode };
     auto rsNode = RSCanvasNode::Create();
     rsNode->SetWaterRippleParams(rs_water_ripple_param, progress);
     EXPECT_EQ(waveCount, 2);

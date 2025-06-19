@@ -18,9 +18,7 @@
 
 namespace OHOS {
 namespace Rosen {
-WindowOption::WindowOption(): windowTag_(WindowTag::SYSTEM_WINDOW)
-{
-}
+WindowOption::WindowOption() : windowTag_(WindowTag::SYSTEM_WINDOW) {}
 
 void WindowOption::SetWindowRect(const struct Rect& rect)
 {
@@ -83,4 +81,3 @@ WindowTag WindowOption::GetWindowTag() const
 }
 } // namespace Rosen
 } // namespace OHOS
-

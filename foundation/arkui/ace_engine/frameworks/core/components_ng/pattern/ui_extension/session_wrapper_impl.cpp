@@ -136,8 +136,8 @@ void SessionWrapperImpl::InitAllCallback()
                 [weak, errcode] {
                     auto pattern = weak.Upgrade();
                     CHECK_NULL_VOID(pattern);
-                    int32_t code = pattern->IsCompatibleOldVersion()
-                        ? static_cast<int32_t>(errcode) : ERROR_CODE_UIEXTENSION_FOREGROUND_FAILED;
+                    int32_t code = pattern->IsCompatibleOldVersion() ? static_cast<int32_t>(errcode)
+                                                                     : ERROR_CODE_UIEXTENSION_FOREGROUND_FAILED;
                     pattern->FireOnErrorCallback(code, START_FAIL_NAME, START_FAIL_MESSAGE);
                 },
                 TaskExecutor::TaskType::UI, "ArkUIUIExtensionForegroundError");
@@ -149,10 +149,9 @@ void SessionWrapperImpl::InitAllCallback()
                 [weak, errcode] {
                     auto pattern = weak.Upgrade();
                     CHECK_NULL_VOID(pattern);
-                    int32_t code = pattern->IsCompatibleOldVersion()
-                        ? static_cast<int32_t>(errcode) : ERROR_CODE_UIEXTENSION_BACKGROUND_FAILED;
-                    pattern->FireOnErrorCallback(
-                        code, BACKGROUND_FAIL_NAME, BACKGROUND_FAIL_MESSAGE);
+                    int32_t code = pattern->IsCompatibleOldVersion() ? static_cast<int32_t>(errcode)
+                                                                     : ERROR_CODE_UIEXTENSION_BACKGROUND_FAILED;
+                    pattern->FireOnErrorCallback(code, BACKGROUND_FAIL_NAME, BACKGROUND_FAIL_MESSAGE);
                 },
                 TaskExecutor::TaskType::UI, "ArkUIUIExtensionBackgroundError");
         }
@@ -163,10 +162,9 @@ void SessionWrapperImpl::InitAllCallback()
                 [weak, errcode] {
                     auto pattern = weak.Upgrade();
                     CHECK_NULL_VOID(pattern);
-                    int32_t code = pattern->IsCompatibleOldVersion()
-                        ? static_cast<int32_t>(errcode) : ERROR_CODE_UIEXTENSION_DESTRUCTION_FAILED;
-                    pattern->FireOnErrorCallback(
-                        code, TERMINATE_FAIL_NAME, TERMINATE_FAIL_MESSAGE);
+                    int32_t code = pattern->IsCompatibleOldVersion() ? static_cast<int32_t>(errcode)
+                                                                     : ERROR_CODE_UIEXTENSION_DESTRUCTION_FAILED;
+                    pattern->FireOnErrorCallback(code, TERMINATE_FAIL_NAME, TERMINATE_FAIL_MESSAGE);
                 },
                 TaskExecutor::TaskType::UI, "ArkUIUIExtensionDestructionError");
         }
@@ -301,10 +299,10 @@ void SessionWrapperImpl::UpdateSessionConfig()
     auto pipeline = PipelineBase::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
     auto hostConfig = pipeline->GetKeyboardAnimationConfig();
-    extConfig.animationIn_ = {
-        hostConfig.curveIn_.curveType_, hostConfig.curveIn_.curveParams_, hostConfig.curveIn_.duration_};
-    extConfig.animationOut_ = {
-        hostConfig.curveOut_.curveType_, hostConfig.curveOut_.curveParams_, hostConfig.curveOut_.duration_};
+    extConfig.animationIn_ = { hostConfig.curveIn_.curveType_, hostConfig.curveIn_.curveParams_,
+        hostConfig.curveIn_.duration_ };
+    extConfig.animationOut_ = { hostConfig.curveOut_.curveType_, hostConfig.curveOut_.curveParams_,
+        hostConfig.curveOut_.duration_ };
     session_->SetSystemConfig(extConfig);
 }
 
@@ -347,8 +345,8 @@ bool SessionWrapperImpl::NotifyBackPressedSync()
     CHECK_NULL_RETURN(session_, false);
     bool isConsumed = false;
     session_->TransferBackPressedEventForConsumed(isConsumed);
-    UIEXT_LOGI("Back event notified to uiextension, persistentid = %{public}d and %{public}s consumed.",
-        GetSessionId(), isConsumed ? "is" : "is not");
+    UIEXT_LOGI("Back event notified to uiextension, persistentid = %{public}d and %{public}s consumed.", GetSessionId(),
+        isConsumed ? "is" : "is not");
     return isConsumed;
 }
 
@@ -368,8 +366,8 @@ bool SessionWrapperImpl::NotifyKeyEventSync(const std::shared_ptr<OHOS::MMI::Key
         pattern->FireOnErrorCallback(ERROR_CODE_UIEXTENSION_EVENT_TIMEOUT, EVENT_TIMEOUT_NAME, EVENT_TIMEOUT_MESSAGE);
         return false;
     }
-    UIEXT_LOGI("Key event notified to uiextension, persistentid = %{public}d and %{public}s consumed.",
-        GetSessionId(), isConsumed ? "is" : "is not");
+    UIEXT_LOGI("Key event notified to uiextension, persistentid = %{public}d and %{public}s consumed.", GetSessionId(),
+        isConsumed ? "is" : "is not");
     return isConsumed;
 }
 
@@ -390,8 +388,8 @@ bool SessionWrapperImpl::NotifyAxisEventSync(const std::shared_ptr<OHOS::MMI::Ax
 bool SessionWrapperImpl::NotifyFocusEventAsync(bool isFocus)
 {
     CHECK_NULL_RETURN(session_, false);
-    UIEXT_LOGI("Notify uiextension, persistentid = %{public}d to %{public}s the focus state.",
-        GetSessionId(), isFocus ? "paint" : "clear");
+    UIEXT_LOGI("Notify uiextension, persistentid = %{public}d to %{public}s the focus state.", GetSessionId(),
+        isFocus ? "paint" : "clear");
     session_->TransferFocusActiveEvent(isFocus);
     return true;
 }
@@ -457,14 +455,13 @@ void SessionWrapperImpl::NotifyBackground()
 void SessionWrapperImpl::NotifyDestroy(bool isHandleError)
 {
     CHECK_NULL_VOID(session_);
-    UIEXT_LOGI("NotifyDestroy, isHandleError = %{public}d, persistentid = %{public}d.",
-        isHandleError, session_->GetPersistentId());
+    UIEXT_LOGI("NotifyDestroy, isHandleError = %{public}d, persistentid = %{public}d.", isHandleError,
+        session_->GetPersistentId());
     if (isHandleError) {
         Rosen::ExtensionSessionManager::GetInstance().RequestExtensionSessionDestruction(
             session_, std::move(destructionCallback_));
     } else {
-        Rosen::ExtensionSessionManager::GetInstance().RequestExtensionSessionDestruction(
-            session_, nullptr);
+        Rosen::ExtensionSessionManager::GetInstance().RequestExtensionSessionDestruction(session_, nullptr);
     }
 }
 
@@ -480,8 +477,9 @@ void SessionWrapperImpl::OnConnect()
             auto pattern = weak.Upgrade();
             CHECK_NULL_VOID(pattern);
             if (callSessionId != pattern->GetSessionId()) {
-                TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT, "OnConnect: The callSessionId(%{public}d)"
-                        " is inconsistent with the curSession(%{public}d)",
+                TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT,
+                    "OnConnect: The callSessionId(%{public}d)"
+                    " is inconsistent with the curSession(%{public}d)",
                     callSessionId, pattern->GetSessionId());
             }
             pattern->OnConnect();
@@ -507,8 +505,9 @@ void SessionWrapperImpl::OnDisconnect(bool isAbnormal)
             auto pattern = weak.Upgrade();
             CHECK_NULL_VOID(pattern);
             if (callSessionId != pattern->GetSessionId()) {
-                TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT, "OnDisconnect: The callSessionId(%{public}d)"
-                        " is inconsistent with the curSession(%{public}d)",
+                TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT,
+                    "OnDisconnect: The callSessionId(%{public}d)"
+                    " is inconsistent with the curSession(%{public}d)",
                     callSessionId, pattern->GetSessionId());
                 return;
             }
@@ -535,8 +534,9 @@ void SessionWrapperImpl::OnExtensionTimeout(int32_t /* errorCode */)
             auto pattern = weak.Upgrade();
             CHECK_NULL_VOID(pattern);
             if (callSessionId != pattern->GetSessionId()) {
-                TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT, "OnExtensionTimeout: The callSessionId(%{public}d)"
-                        " is inconsistent with the curSession(%{public}d)",
+                TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT,
+                    "OnExtensionTimeout: The callSessionId(%{public}d)"
+                    " is inconsistent with the curSession(%{public}d)",
                     callSessionId, pattern->GetSessionId());
             }
             pattern->FireOnErrorCallback(
@@ -553,8 +553,9 @@ void SessionWrapperImpl::OnAccessibilityEvent(const Accessibility::Accessibility
             auto pattern = weak.Upgrade();
             CHECK_NULL_VOID(pattern);
             if (callSessionId != pattern->GetSessionId()) {
-                TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT, "OnAccessibilityEvent: The callSessionId(%{public}d)"
-                        " is inconsistent with the curSession(%{public}d)",
+                TAG_LOGW(AceLogTag::ACE_UIEXTENSIONCOMPONENT,
+                    "OnAccessibilityEvent: The callSessionId(%{public}d)"
+                    " is inconsistent with the curSession(%{public}d)",
                     callSessionId, pattern->GetSessionId());
             }
             pattern->OnAccessibilityEvent(info, offset);
@@ -564,8 +565,8 @@ void SessionWrapperImpl::OnAccessibilityEvent(const Accessibility::Accessibility
 /************************************************** End: The interface for responsing provider ************************/
 
 /************************************************ Begin: The interface about the accessibility ************************/
-void SessionWrapperImpl::TransferAccessibilityHoverEvent(float pointX, float pointY, int32_t sourceType,
-    int32_t eventType, int64_t timeMs)
+void SessionWrapperImpl::TransferAccessibilityHoverEvent(
+    float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs)
 {
     CHECK_NULL_VOID(session_);
     session_->TransferAccessibilityHoverEvent(pointX, pointY, sourceType, eventType, timeMs);
@@ -612,8 +613,8 @@ void SessionWrapperImpl::NotifyDisplayArea(const RectF& displayArea)
     auto parentSession = session_->GetParentSession();
     auto reason = parentSession ? parentSession->GetSizeChangeReason() : session_->GetSizeChangeReason();
     auto persistentId = parentSession ? parentSession->GetPersistentId() : session_->GetPersistentId();
-    ACE_SCOPED_TRACE("NotifyDisplayArea id: %d, reason [%d], displayArea [%s]",
-        persistentId, reason, displayArea_.ToString().c_str());
+    ACE_SCOPED_TRACE("NotifyDisplayArea id: %d, reason [%d], displayArea [%s]", persistentId, reason,
+        displayArea_.ToString().c_str());
     UIEXT_LOGD("NotifyDisplayArea id: %{public}d, reason = %{public}d", persistentId, reason);
     if (reason == Rosen::SizeChangeReason::ROTATION) {
         if (transaction_.lock()) {
@@ -627,7 +628,8 @@ void SessionWrapperImpl::NotifyDisplayArea(const RectF& displayArea)
         }
     }
     session_->UpdateRect({ std::round(displayArea_.Left()), std::round(displayArea_.Top()),
-        std::round(displayArea_.Width()), std::round(displayArea_.Height()) }, reason, transaction);
+                             std::round(displayArea_.Width()), std::round(displayArea_.Height()) },
+        reason, transaction);
 }
 
 void SessionWrapperImpl::NotifySizeChangeReason(
@@ -659,8 +661,8 @@ bool SessionWrapperImpl::NotifyOccupiedAreaChangeInfo(sptr<Rosen::OccupiedAreaCh
         auto pipeline = PipelineBase::GetCurrentContext();
         CHECK_NULL_RETURN(pipeline, false);
         auto curWindow = pipeline->GetCurrentWindowRect();
-        UIEXT_LOGD("keyboardHeight = %{public}d, CurWindow = %{public}s, displayArea_ = %{public}s.",
-            keyboardHeight, curWindow.ToString().c_str(), displayArea_.ToString().c_str());
+        UIEXT_LOGD("keyboardHeight = %{public}d, CurWindow = %{public}s, displayArea_ = %{public}s.", keyboardHeight,
+            curWindow.ToString().c_str(), displayArea_.ToString().c_str());
         if (curWindow.Bottom() >= displayArea_.Bottom()) {
             int32_t spaceWindow = std::max(curWindow.Bottom() - displayArea_.Bottom(), 0.0);
             keyboardHeight = static_cast<int32_t>(std::max(keyboardHeight - spaceWindow, 0));

@@ -24,13 +24,14 @@ public:
     ~SingleVerDatabaseUpgrader() override {};
     int Upgrade() override;
     virtual bool IsValueNeedUpgrade() const = 0;
+
 protected:
     virtual int BeginUpgrade() = 0;
     virtual int ExecuteUpgrade();
     virtual int EndUpgrade(bool isSuccess) = 0;
 
     // Database structure related upgrade
-    virtual int GetDatabaseVersion(int &version) const = 0;
+    virtual int GetDatabaseVersion(int& version) const = 0;
     virtual int SetDatabaseVersion(int version) = 0;
     virtual int UpgradeFromDatabaseVersion(int version) = 0;
 

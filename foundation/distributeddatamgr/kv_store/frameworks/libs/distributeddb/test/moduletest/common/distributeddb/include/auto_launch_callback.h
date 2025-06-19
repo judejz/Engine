@@ -26,20 +26,20 @@ public:
     ~AutoLaunchCallback() {}
 
     // Delete the copy and assign constructors
-    AutoLaunchCallback(const AutoLaunchCallback &callback) = delete;
-    AutoLaunchCallback &operator=(const AutoLaunchCallback &callback) = delete;
-    AutoLaunchCallback(AutoLaunchCallback &&callback) = delete;
-    AutoLaunchCallback &operator=(AutoLaunchCallback &&callback) = delete;
+    AutoLaunchCallback(const AutoLaunchCallback& callback) = delete;
+    AutoLaunchCallback& operator=(const AutoLaunchCallback& callback) = delete;
+    AutoLaunchCallback(AutoLaunchCallback&& callback) = delete;
+    AutoLaunchCallback& operator=(AutoLaunchCallback&& callback) = delete;
 
-    void AutoLaunchNotifier(const std::string &userId, const std::string &appId, const std::string &storeId,
+    void AutoLaunchNotifier(const std::string& userId, const std::string& appId, const std::string& storeId,
         DistributedDB::AutoLaunchStatus status);
     int GetStatus();
     void Clear();
 #ifdef RELEASE_MODE_V3
-    bool AutoLaunchRequestNotifier(const std::string &identifier, DistributedDB::AutoLaunchParam &param);
-    void AddHashIdentity(const std::string &hashIdentity);
+    bool AutoLaunchRequestNotifier(const std::string& identifier, DistributedDB::AutoLaunchParam& param);
+    void AddHashIdentity(const std::string& hashIdentity);
     void ClearHashIdentities();
-    void SetAutoLaunchParam(DistributedDB::AutoLaunchParam &autoLaunchParam);
+    void SetAutoLaunchParam(DistributedDB::AutoLaunchParam& autoLaunchParam);
 #endif
 
 private:

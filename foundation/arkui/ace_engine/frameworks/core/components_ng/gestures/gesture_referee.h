@@ -38,7 +38,7 @@ enum class GestureDisposal {
 
 inline std::string TransGestureDisposal(GestureDisposal disposal)
 {
-    const char *str[] = { "ACCEPT", "REJECT", "PENDING", "NONE" };
+    const char* str[] = { "ACCEPT", "REJECT", "PENDING", "NONE" };
     if (disposal >= GestureDisposal::ACCEPT && disposal <= GestureDisposal::NONE) {
         return str[static_cast<int32_t>(disposal)];
     }
@@ -97,6 +97,7 @@ public:
     void ForceCleanGestureScope();
     void ForceCleanGestureScopeState();
     void CleanGestureScopeState();
+
 private:
     bool Existed(const RefPtr<NGGestureRecognizer>& recognizer);
     std::list<WeakPtr<NGGestureRecognizer>> recognizers_;
@@ -142,6 +143,7 @@ public:
     void ForceCleanGestureReferee();
     void ForceCleanGestureRefereeState();
     void CleanGestureRefereeState(int32_t touchId);
+
 private:
     void HandleAcceptDisposal(const RefPtr<NGGestureRecognizer>& recognizer);
     void HandlePendingDisposal(const RefPtr<NGGestureRecognizer>& recognizer);

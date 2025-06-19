@@ -70,8 +70,7 @@ std::string SpanComposedElement::GetSpanTextFontSize() const
 std::string SpanComposedElement::GetTextCase() const
 {
     auto renderTextSpan = GetRenderTextSpan();
-    auto textCase =
-        renderTextSpan ? renderTextSpan->GetSpanStyle().GetTextCase() : TextCase::NORMAL;
+    auto textCase = renderTextSpan ? renderTextSpan->GetSpanStyle().GetTextCase() : TextCase::NORMAL;
     return ConvertWrapTextCaseToStirng(textCase);
 }
 
@@ -110,10 +109,13 @@ std::string SpanComposedElement::GetRect()
 {
     std::string strRec;
     Rect rect = GetParentRect();
-    strRec = std::to_string(rect.Left()).append(",").
-        append(std::to_string(rect.Top())).
-        append(",").append(std::to_string(rect.Width())).
-        append(",").append(std::to_string(rect.Height()));
+    strRec = std::to_string(rect.Left())
+                 .append(",")
+                 .append(std::to_string(rect.Top()))
+                 .append(",")
+                 .append(std::to_string(rect.Width()))
+                 .append(",")
+                 .append(std::to_string(rect.Height()));
     return strRec;
 }
 } // namespace OHOS::Ace::V2

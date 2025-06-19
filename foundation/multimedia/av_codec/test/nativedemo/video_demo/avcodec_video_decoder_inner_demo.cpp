@@ -27,7 +27,6 @@
 #include "window_option.h"
 #include "avcodec_video_decoder_inner_demo.h"
 
-
 using namespace OHOS;
 using namespace OHOS::MediaAVCodec;
 using namespace OHOS::MediaAVCodec::InnerVideoDemo;
@@ -63,11 +62,11 @@ void TestConsumerListener::OnBufferAvailable()
 
     cs_->AcquireBuffer(buffer, flushFence, timestamp_, damage_);
 
-    (void)outFile_->write(reinterpret_cast<char *>(buffer->GetVirAddr()), buffer->GetSize());
+    (void)outFile_->write(reinterpret_cast<char*>(buffer->GetVirAddr()), buffer->GetSize());
     cs_->ReleaseBuffer(buffer, -1);
 }
 
-void VDecInnerDemo::RunCase(std::string &mode)
+void VDecInnerDemo::RunCase(std::string& mode)
 {
     mode_ = mode;
 
@@ -140,7 +139,7 @@ VDecInnerDemo::~VDecInnerDemo()
     }
 }
 
-sptr<Surface> VDecInnerDemo::GetSurface(std::string &mode)
+sptr<Surface> VDecInnerDemo::GetSurface(std::string& mode)
 {
     sptr<Surface> ps = nullptr;
     if (mode == "1") {
@@ -152,12 +151,12 @@ sptr<Surface> VDecInnerDemo::GetSurface(std::string &mode)
     } else if (mode == "2") {
         sptr<Rosen::Window> window = nullptr;
         sptr<Rosen::WindowOption> option = new Rosen::WindowOption();
-        option->SetWindowRect({0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT});
+        option->SetWindowRect({ 0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT });
         option->SetWindowType(Rosen::WindowType::WINDOW_TYPE_FLOAT);
         option->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
         window = Rosen::Window::Create("avcodec_unittest", option);
-        DEMO_CHECK_AND_RETURN_RET_LOG(window != nullptr && window->GetSurfaceNode() != nullptr, nullptr,
-                                      "Fatal: Create window fail");
+        DEMO_CHECK_AND_RETURN_RET_LOG(
+            window != nullptr && window->GetSurfaceNode() != nullptr, nullptr, "Fatal: Create window fail");
         window->Show();
         ps = window->GetSurfaceNode()->GetSurface();
     }
@@ -174,13 +173,13 @@ int32_t VDecInnerDemo::CreateDec()
 
     cb_ = make_unique<VDecDemoCallback>(signal_);
     DEMO_CHECK_AND_RETURN_RET_LOG(cb_ != nullptr, AVCS_ERR_UNKNOWN, "Fatal: No memory");
-    DEMO_CHECK_AND_RETURN_RET_LOG(videoDec_->SetCallback(cb_) == AVCS_ERR_OK, AVCS_ERR_UNKNOWN,
-                                  "Fatal: SetCallback fail");
+    DEMO_CHECK_AND_RETURN_RET_LOG(
+        videoDec_->SetCallback(cb_) == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "Fatal: SetCallback fail");
 
     return AVCS_ERR_OK;
 }
 
-int32_t VDecInnerDemo::Configure(const Format &format)
+int32_t VDecInnerDemo::Configure(const Format& format)
 {
     return videoDec_->Configure(format);
 }
@@ -253,7 +252,7 @@ int32_t VDecInnerDemo::Release()
     return videoDec_->Release();
 }
 
-void VDecInnerDemo::HandleInputEOS(const uint32_t &index)
+void VDecInnerDemo::HandleInputEOS(const uint32_t& index)
 {
     AVCodecBufferInfo attr;
     AVCodecBufferFlag flag;
@@ -265,7 +264,7 @@ void VDecInnerDemo::HandleInputEOS(const uint32_t &index)
     std::cout << "end buffer" << std::endl;
 }
 
-int32_t VDecInnerDemo::HandleNormalInput(const uint32_t &index, const int64_t &pts, const size_t &size)
+int32_t VDecInnerDemo::HandleNormalInput(const uint32_t& index, const int64_t& pts, const size_t& size)
 {
     AVCodecBufferInfo attr;
     AVCodecBufferFlag flag;
@@ -284,14 +283,14 @@ int32_t VDecInnerDemo::ExtractPacket()
 
     if (data_ == nullptr) {
         data_ = inbuf_;
-        (void)inputFile_->read(reinterpret_cast<char *>(inbuf_), VIDEO_INBUF_SIZE);
+        (void)inputFile_->read(reinterpret_cast<char*>(inbuf_), VIDEO_INBUF_SIZE);
         data_size_ = inputFile_->gcount();
     }
 
     if ((data_size_ < VIDEO_REFILL_THRESH) && !file_end_) {
         memmove_s(inbuf_, data_size_, data_, data_size_);
         data_ = inbuf_;
-        (void)inputFile_->read(reinterpret_cast<char *>(data_ + data_size_), VIDEO_INBUF_SIZE - data_size_);
+        (void)inputFile_->read(reinterpret_cast<char*>(data_ + data_size_), VIDEO_INBUF_SIZE - data_size_);
         len = inputFile_->gcount();
         if (len > 0) {
             data_size_ += len;
@@ -302,8 +301,8 @@ int32_t VDecInnerDemo::ExtractPacket()
     }
 
     if (data_size_ > 0) {
-        ret = av_parser_parse2(parser_, codec_ctx_, &pkt_->data, &pkt_->size, data_, data_size_, AV_NOPTS_VALUE,
-                               AV_NOPTS_VALUE, 0);
+        ret = av_parser_parse2(
+            parser_, codec_ctx_, &pkt_->data, &pkt_->size, data_, data_size_, AV_NOPTS_VALUE, AV_NOPTS_VALUE, 0);
         if (ret < 0) {
             cout << "av_parser_parser2 Error!" << endl;
         }
@@ -385,7 +384,7 @@ void VDecInnerDemo::OutputFunc()
 
         if (outFile_ != nullptr && attr.size != 0 && buffer != nullptr && buffer->GetBase() != nullptr) {
             cout << "OutputFunc write file,buffer index" << index << ", data size = :" << attr.size << endl;
-            outFile_->write(reinterpret_cast<char *>(buffer->GetBase()), attr.size);
+            outFile_->write(reinterpret_cast<char*>(buffer->GetBase()), attr.size);
         }
 
         if (mode_ == "0" && videoDec_->ReleaseOutputBuffer(index, false) != AVCS_ERR_OK) {
@@ -412,7 +411,7 @@ void VDecDemoCallback::OnError(AVCodecErrorType errorType, int32_t errorCode)
     cout << "Error received, errorType:" << errorType << " errorCode:" << errorCode << endl;
 }
 
-void VDecDemoCallback::OnOutputFormatChanged(const Format &format)
+void VDecDemoCallback::OnOutputFormatChanged(const Format& format)
 {
     (void)format;
     cout << "OnOutputFormatChanged received" << endl;
@@ -427,8 +426,8 @@ void VDecDemoCallback::OnInputBufferAvailable(uint32_t index, std::shared_ptr<AV
     signal_->inCond_.notify_all();
 }
 
-void VDecDemoCallback::OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                               std::shared_ptr<AVSharedMemory> buffer)
+void VDecDemoCallback::OnOutputBufferAvailable(
+    uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
 {
     (void)info;
     (void)flag;

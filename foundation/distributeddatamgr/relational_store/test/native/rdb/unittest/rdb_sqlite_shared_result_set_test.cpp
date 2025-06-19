@@ -50,8 +50,8 @@ std::shared_ptr<RdbStore> RdbSqliteSharedResultSetTest::store = nullptr;
 
 class SqliteSharedOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &rdbStore) override;
-    int OnUpgrade(RdbStore &rdbStore, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& rdbStore) override;
+    int OnUpgrade(RdbStore& rdbStore, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -59,12 +59,12 @@ std::string const SqliteSharedOpenCallback::CREATE_TABLE_TEST = "CREATE TABLE te
                                                                 "AUTOINCREMENT, data1 TEXT,data2 INTEGER, data3 "
                                                                 "FLOAT, data4 BLOB, data5 ASSET, data6 ASSETS);";
 
-int SqliteSharedOpenCallback::OnCreate(RdbStore &rdbStore)
+int SqliteSharedOpenCallback::OnCreate(RdbStore& rdbStore)
 {
     return rdbStore.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int SqliteSharedOpenCallback::OnUpgrade(RdbStore &rdbStore, int oldVersion, int newVersion)
+int SqliteSharedOpenCallback::OnUpgrade(RdbStore& rdbStore, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -89,13 +89,11 @@ void RdbSqliteSharedResultSetTest::SetUp()
     store->ExecuteSql("DELETE FROM test");
 }
 
-void RdbSqliteSharedResultSetTest::TearDown()
-{
-}
+void RdbSqliteSharedResultSetTest::TearDown() {}
 
 void RdbSqliteSharedResultSetTest::GenerateDefaultTable()
 {
-    std::shared_ptr<RdbStore> &store = RdbSqliteSharedResultSetTest::store;
+    std::shared_ptr<RdbStore>& store = RdbSqliteSharedResultSetTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -104,7 +102,7 @@ void RdbSqliteSharedResultSetTest::GenerateDefaultTable()
     values.PutString("data1", std::string("hello"));
     values.PutInt("data2", 10);
     values.PutDouble("data3", 1.0);
-    values.PutBlob("data4", std::vector<uint8_t>{ 66 });
+    values.PutBlob("data4", std::vector<uint8_t> { 66 });
     store->Insert(id, "test", values);
 
     values.Clear();
@@ -112,7 +110,7 @@ void RdbSqliteSharedResultSetTest::GenerateDefaultTable()
     values.PutString("data1", std::string("2"));
     values.PutInt("data2", -5);
     values.PutDouble("data3", 2.5);
-    values.PutBlob("data4", std::vector<uint8_t>{});
+    values.PutBlob("data4", std::vector<uint8_t> {});
     store->Insert(id, "test", values);
 
     values.Clear();
@@ -120,28 +118,28 @@ void RdbSqliteSharedResultSetTest::GenerateDefaultTable()
     values.PutString("data1", std::string("hello world"));
     values.PutInt("data2", 3);
     values.PutDouble("data3", 1.8);
-    values.PutBlob("data4", std::vector<uint8_t>{});
+    values.PutBlob("data4", std::vector<uint8_t> {});
     store->Insert(id, "test", values);
 }
 
 void RdbSqliteSharedResultSetTest::GenerateAssetsTable()
 {
-    std::shared_ptr<RdbStore> &store = RdbSqliteSharedResultSetTest::store;
+    std::shared_ptr<RdbStore>& store = RdbSqliteSharedResultSetTest::store;
     int64_t id;
     ValuesBucket values;
-    Asset assetValue1 = Asset{ 1, Asset::STATUS_DOWNLOADING, 1, "1", "name1", "uri1", "createTime1", "modifyTime1",
+    Asset assetValue1 = Asset { 1, Asset::STATUS_DOWNLOADING, 1, "1", "name1", "uri1", "createTime1", "modifyTime1",
         "size1", "hash1", "path1" };
-    Asset assetValue2 = Asset{ 2, Asset::STATUS_DOWNLOADING, 2, "2", "name2", "uri2", "createTime2", "modifyTime2",
+    Asset assetValue2 = Asset { 2, Asset::STATUS_DOWNLOADING, 2, "2", "name2", "uri2", "createTime2", "modifyTime2",
         "size2", "hash2", "path2" };
 
-    Assets assets = Assets{ assetValue1 };
+    Assets assets = Assets { assetValue1 };
     values.PutInt("id", 1);
     values.Put("data5", ValueObject(assetValue1));
     values.Put("data6", ValueObject(assets));
     store->Insert(id, "test", values);
 
     values.Clear();
-    Assets assets1 = Assets{ assetValue2 };
+    Assets assets1 = Assets { assetValue2 };
     values.PutInt("id", 2);
     values.Put("data5", ValueObject(assetValue2));
     values.Put("data6", ValueObject(assets1));
@@ -150,13 +148,13 @@ void RdbSqliteSharedResultSetTest::GenerateAssetsTable()
 
 void RdbSqliteSharedResultSetTest::GenerateTimeoutTable()
 {
-    std::shared_ptr<RdbStore> &store = RdbSqliteSharedResultSetTest::store;
+    std::shared_ptr<RdbStore>& store = RdbSqliteSharedResultSetTest::store;
     int64_t id;
     ValuesBucket values;
-    auto timeout = static_cast<uint64_t>(
-        (std::chrono::steady_clock::now() - std::chrono::seconds(10)).time_since_epoch().count());
+    auto timeout =
+        static_cast<uint64_t>((std::chrono::steady_clock::now() - std::chrono::seconds(10)).time_since_epoch().count());
 
-    Asset assetValue1 = Asset{
+    Asset assetValue1 = Asset {
         1,
         Asset::STATUS_DOWNLOADING,
         timeout,
@@ -170,7 +168,7 @@ void RdbSqliteSharedResultSetTest::GenerateTimeoutTable()
         "path1",
     };
 
-    Assets assets = Assets{ assetValue1 };
+    Assets assets = Assets { assetValue1 };
     values.PutInt("id", 1);
     values.Put("data5", ValueObject(assetValue1));
     values.Put("data6", ValueObject(assets));
@@ -899,7 +897,7 @@ HWTEST_F(RdbSqliteSharedResultSetTest, Sqlite_Shared_Result_Set_013, TestSize.Le
         RdbSqliteSharedResultSetTest::store->QuerySql("SELECT * FROM test", selectionArgs);
     EXPECT_NE(rstSet, nullptr);
 
-    SqliteSharedResultSet *pSqlSharedRstSet = static_cast<SqliteSharedResultSet *>(rstSet.get());
+    SqliteSharedResultSet* pSqlSharedRstSet = static_cast<SqliteSharedResultSet*>(rstSet.get());
     bool isBk = pSqlSharedRstSet->HasBlock();
     EXPECT_EQ(isBk, true);
 
@@ -921,7 +919,7 @@ HWTEST_F(RdbSqliteSharedResultSetTest, Sqlite_Shared_Result_Set_014, TestSize.Le
         RdbSqliteSharedResultSetTest::store->QuerySql("SELECT * FROM test", selectionArgs);
     EXPECT_NE(rstSet, nullptr);
 
-    SqliteSharedResultSet *pSqlSharedRstSet = static_cast<SqliteSharedResultSet *>(rstSet.get());
+    SqliteSharedResultSet* pSqlSharedRstSet = static_cast<SqliteSharedResultSet*>(rstSet.get());
     bool isBk = pSqlSharedRstSet->HasBlock();
     EXPECT_EQ(isBk, true);
 
@@ -954,7 +952,7 @@ HWTEST_F(RdbSqliteSharedResultSetTest, Sqlite_Shared_Result_Set_015, TestSize.Le
         RdbSqliteSharedResultSetTest::store->QuerySql("SELECT * FROM test", selectionArgs);
     EXPECT_NE(rstSet, nullptr);
 
-    SqliteSharedResultSet *pSqlSharedRstSet = static_cast<SqliteSharedResultSet *>(rstSet.get());
+    SqliteSharedResultSet* pSqlSharedRstSet = static_cast<SqliteSharedResultSet*>(rstSet.get());
     bool isBk = pSqlSharedRstSet->HasBlock();
     EXPECT_EQ(isBk, true);
 
@@ -987,7 +985,7 @@ HWTEST_F(RdbSqliteSharedResultSetTest, Sqlite_Shared_Result_Set_016, TestSize.Le
         RdbSqliteSharedResultSetTest::store->QuerySql("SELECT * FROM test", selectionArgs);
     EXPECT_NE(rstSet, nullptr);
 
-    SqliteSharedResultSet *pSqlSharedRstSet = static_cast<SqliteSharedResultSet *>(rstSet.get());
+    SqliteSharedResultSet* pSqlSharedRstSet = static_cast<SqliteSharedResultSet*>(rstSet.get());
     bool isBk = pSqlSharedRstSet->HasBlock();
     EXPECT_EQ(isBk, true);
 

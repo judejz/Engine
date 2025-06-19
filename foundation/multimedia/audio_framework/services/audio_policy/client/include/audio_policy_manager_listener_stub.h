@@ -30,16 +30,16 @@ public:
     virtual ~AudioPolicyManagerListenerStub();
 
     // IStandardAudioManagerListener override
-    int OnRemoteRequest(uint32_t code, MessageParcel &data,
-        MessageParcel &reply, MessageOption &option) override;
-    void OnInterrupt(const InterruptEventInternal &interruptEvent) override;
-    void OnAvailableDeviceChange(const AudioDeviceUsage usage, const DeviceChangeAction &deviceChangeAction) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+    void OnInterrupt(const InterruptEventInternal& interruptEvent) override;
+    void OnAvailableDeviceChange(const AudioDeviceUsage usage, const DeviceChangeAction& deviceChangeAction) override;
     // AudioManagerListenerStub
-    void SetInterruptCallback(const std::weak_ptr<AudioInterruptCallback> &callback);
-    void SetAvailableDeviceChangeCallback(const std::weak_ptr<AudioManagerAvailableDeviceChangeCallback> &cb);
+    void SetInterruptCallback(const std::weak_ptr<AudioInterruptCallback>& callback);
+    void SetAvailableDeviceChangeCallback(const std::weak_ptr<AudioManagerAvailableDeviceChangeCallback>& cb);
+
 private:
-    void ReadInterruptEventParams(MessageParcel &data, InterruptEventInternal &interruptEvent);
-    void ReadAudioDeviceChangeData(MessageParcel &data, DeviceChangeAction &devChange);
+    void ReadInterruptEventParams(MessageParcel& data, InterruptEventInternal& interruptEvent);
+    void ReadAudioDeviceChangeData(MessageParcel& data, DeviceChangeAction& devChange);
 
     std::weak_ptr<AudioInterruptCallback> callback_;
     std::weak_ptr<AudioManagerAvailableDeviceChangeCallback> audioAvailableDeviceChangeCallback_;

@@ -32,16 +32,14 @@ using namespace std;
 
 namespace OHOS {
 namespace AudioStandard {
-AudioRendererFileSink::AudioRendererFileSink()
-{
-}
+AudioRendererFileSink::AudioRendererFileSink() {}
 
 AudioRendererFileSink::~AudioRendererFileSink()
 {
     AudioRendererFileSink::DeInit();
 }
 
-AudioRendererFileSink *AudioRendererFileSink::GetInstance()
+AudioRendererFileSink* AudioRendererFileSink::GetInstance()
 {
     static AudioRendererFileSink audioRenderer;
 
@@ -53,7 +51,7 @@ bool AudioRendererFileSink::IsInited()
     return !filePath_.empty();
 }
 
-int32_t AudioRendererFileSink::GetVolume(float &left, float &right)
+int32_t AudioRendererFileSink::GetVolume(float& left, float& right)
 {
     return ERR_NOT_SUPPORTED;
 }
@@ -63,25 +61,25 @@ int32_t AudioRendererFileSink::SetVoiceVolume(float volume)
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t AudioRendererFileSink::SetAudioScene(AudioScene audioScene, std::vector<DeviceType> &activeDevices)
+int32_t AudioRendererFileSink::SetAudioScene(AudioScene audioScene, std::vector<DeviceType>& activeDevices)
 {
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t AudioRendererFileSink::SetOutputRoutes(std::vector<DeviceType> &outputDevices)
+int32_t AudioRendererFileSink::SetOutputRoutes(std::vector<DeviceType>& outputDevices)
 {
     AUDIO_DEBUG_LOG("SetOutputRoutes not supported.");
     return ERR_NOT_SUPPORTED;
 }
 
-void AudioRendererFileSink::SetAudioParameter(const AudioParamKey key, const std::string &condition,
-    const std::string &value)
+void AudioRendererFileSink::SetAudioParameter(
+    const AudioParamKey key, const std::string& condition, const std::string& value)
 {
     AUDIO_ERR_LOG("AudioRendererFileSink SetAudioParameter not supported.");
     return;
 }
 
-std::string AudioRendererFileSink::GetAudioParameter(const AudioParamKey key, const std::string &condition)
+std::string AudioRendererFileSink::GetAudioParameter(const AudioParamKey key, const std::string& condition)
 {
     AUDIO_ERR_LOG("AudioRendererFileSink GetAudioParameter not supported.");
     return "";
@@ -117,14 +115,14 @@ void AudioRendererFileSink::DeInit()
     }
 }
 
-int32_t AudioRendererFileSink::Init(const IAudioSinkAttr &attr)
+int32_t AudioRendererFileSink::Init(const IAudioSinkAttr& attr)
 {
     filePath_.assign(attr.filePath);
 
     return SUCCESS;
 }
 
-int32_t AudioRendererFileSink::RenderFrame(char &data, uint64_t len, uint64_t &writeLen)
+int32_t AudioRendererFileSink::RenderFrame(char& data, uint64_t len, uint64_t& writeLen)
 {
     CHECK_AND_RETURN_RET_LOG(filePtr_ != nullptr, ERROR, "Invalid file ptr");
 
@@ -140,12 +138,12 @@ int32_t AudioRendererFileSink::RenderFrame(char &data, uint64_t len, uint64_t &w
 
 int32_t AudioRendererFileSink::Start(void)
 {
-    char realPath[PATH_MAX + 1] = {0x00};
+    char realPath[PATH_MAX + 1] = { 0x00 };
     std::string rootPath;
     std::string fileName;
 
     auto pos = filePath_.rfind("/");
-    if (pos!= std::string::npos) {
+    if (pos != std::string::npos) {
         rootPath = filePath_.substr(0, pos);
         fileName = filePath_.substr(pos);
     }
@@ -207,12 +205,12 @@ int32_t AudioRendererFileSink::SetVolume(float left, float right)
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t AudioRendererFileSink::GetLatency(uint32_t *latency)
+int32_t AudioRendererFileSink::GetLatency(uint32_t* latency)
 {
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t AudioRendererFileSink::GetTransactionId(uint64_t *transactionId)
+int32_t AudioRendererFileSink::GetTransactionId(uint64_t* transactionId)
 {
     AUDIO_ERR_LOG("AudioRendererFileSink %{public}s", __func__);
     return ERR_NOT_SUPPORTED;
@@ -245,7 +243,7 @@ int32_t AudioRendererFileSink::UpdateAppsUid(const int32_t appsUid[MAX_MIX_CHANN
     return SUCCESS;
 }
 
-int32_t AudioRendererFileSink::UpdateAppsUid(const std::vector<int32_t> &appsUid)
+int32_t AudioRendererFileSink::UpdateAppsUid(const std::vector<int32_t>& appsUid)
 {
     return SUCCESS;
 }

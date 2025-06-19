@@ -30,22 +30,22 @@ using namespace OHOS;
 using namespace OHOS::AudioStandard;
 
 namespace AudioTestConstants {
-    constexpr int32_t ARGS_INDEX_RENDERER_TEST_PATH = 1;
-    constexpr int32_t ARGS_INDEX_CAPTURER_TEST_PATH = 2;
-    constexpr int32_t ARGS_COUNT_THREE = 3;
-    constexpr int32_t SUCCESS = 0;
-    
-    constexpr int32_t SAMPLE_FORMAT_U8 = 8;
-    constexpr int32_t SAMPLE_FORMAT_S16LE = 16;
-    constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
-    constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
-}
+constexpr int32_t ARGS_INDEX_RENDERER_TEST_PATH = 1;
+constexpr int32_t ARGS_INDEX_CAPTURER_TEST_PATH = 2;
+constexpr int32_t ARGS_COUNT_THREE = 3;
+constexpr int32_t SUCCESS = 0;
+
+constexpr int32_t SAMPLE_FORMAT_U8 = 8;
+constexpr int32_t SAMPLE_FORMAT_S16LE = 16;
+constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
+constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
+} // namespace AudioTestConstants
 
 class AudioVoIPTest {
 public:
-    bool InitRender(const unique_ptr<AudioRenderer> &audioRenderer, const AudioRendererParams &rendererParams) const
+    bool InitRender(const unique_ptr<AudioRenderer>& audioRenderer, const AudioRendererParams& rendererParams) const
     {
-        if (audioRenderer->SetParams(rendererParams) !=  AudioTestConstants::SUCCESS) {
+        if (audioRenderer->SetParams(rendererParams) != AudioTestConstants::SUCCESS) {
             AUDIO_ERR_LOG("AudioVoIPTest: Set audio renderer parameters failed");
             if (!audioRenderer->Release()) {
                 AUDIO_ERR_LOG("AudioVoIPTest: Release failed");
@@ -67,7 +67,7 @@ public:
         return true;
     }
 
-    bool StartRender(const unique_ptr<AudioRenderer> &audioRenderer, FILE* wavFile) const
+    bool StartRender(const unique_ptr<AudioRenderer>& audioRenderer, FILE* wavFile) const
     {
         size_t bufferLen = 0;
         if (audioRenderer->GetBufferSize(bufferLen)) {
@@ -92,8 +92,7 @@ public:
             AUDIO_INFO_LOG("AudioVoIPTest: Bytes to write: %{public}zu", bytesToWrite);
 
             while ((bytesWritten < bytesToWrite) && ((bytesToWrite - bytesWritten) > minBytes)) {
-                bytesWritten += audioRenderer->Write(buffer.get() + bytesWritten,
-                                                     bytesToWrite - bytesWritten);
+                bytesWritten += audioRenderer->Write(buffer.get() + bytesWritten, bytesToWrite - bytesWritten);
                 AUDIO_INFO_LOG("AudioVoIPTest: Bytes written: %{public}zu", bytesWritten);
                 if (bytesWritten < 0) {
                     break;
@@ -107,7 +106,7 @@ public:
 
         return true;
     }
-	
+
     AudioSampleFormat GetSampleFormat(int32_t wavSampleFormat) const
     {
         switch (wavSampleFormat) {
@@ -124,13 +123,13 @@ public:
         }
     }
 
-    bool TestPlayback(char *inputPath) const
+    bool TestPlayback(char* inputPath) const
     {
         AUDIO_INFO_LOG("AudioVoIPTest: TestPlayback start ");
 
         wav_hdr wavHeader;
         size_t headerSize = sizeof(wav_hdr);
-        char path[PATH_MAX + 1] = {0x00};
+        char path[PATH_MAX + 1] = { 0x00 };
         if ((strlen(inputPath) > PATH_MAX) || (realpath(inputPath, path) == nullptr)) {
             AUDIO_ERR_LOG("Invalid path");
             return false;
@@ -178,7 +177,7 @@ public:
         return true;
     }
 
-    bool InitCapture(const unique_ptr<AudioCapturer> &audioCapturer, const AudioCapturerParams &capturerParams) const
+    bool InitCapture(const unique_ptr<AudioCapturer>& audioCapturer, const AudioCapturerParams& capturerParams) const
     {
         if (audioCapturer->SetParams(capturerParams) != AudioTestConstants::SUCCESS) {
             AUDIO_ERR_LOG("Set audio stream parameters failed");
@@ -198,7 +197,7 @@ public:
         return true;
     }
 
-    bool StartCapture(const unique_ptr<AudioCapturer> &audioCapturer, bool isBlocking, FILE *pFile) const
+    bool StartCapture(const unique_ptr<AudioCapturer>& audioCapturer, bool isBlocking, FILE* pFile) const
     {
         size_t bufferLen;
         if (audioCapturer->GetBufferSize(bufferLen) < 0) {
@@ -241,7 +240,7 @@ public:
         return true;
     }
 
-    bool TestRecording(char *capturePath) const
+    bool TestRecording(char* capturePath) const
     {
         AUDIO_INFO_LOG("TestCapture start ");
 
@@ -258,7 +257,7 @@ public:
         }
 
         bool isBlocking = true;
-        FILE *pFile = fopen(capturePath, "wb");
+        FILE* pFile = fopen(capturePath, "wb");
         if (pFile == nullptr) {
             AUDIO_INFO_LOG("AudioVoIPTest: Unable to open file");
             return false;
@@ -289,7 +288,7 @@ public:
     }
 };
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     AUDIO_INFO_LOG("AudioVoIPTest: Render test in");
 
@@ -299,18 +298,18 @@ int main(int argc, char *argv[])
     }
 
     AUDIO_INFO_LOG("AudioVoIPTest: argc=%d", argc);
-    AUDIO_INFO_LOG("AudioVoIPTest: renderer test path = %{public}s",
-        argv[AudioTestConstants::ARGS_INDEX_RENDERER_TEST_PATH]);
-    AUDIO_INFO_LOG("AudioVoIPTest: capturer test path = %{public}s",
-        argv[AudioTestConstants::ARGS_INDEX_CAPTURER_TEST_PATH]);
+    AUDIO_INFO_LOG(
+        "AudioVoIPTest: renderer test path = %{public}s", argv[AudioTestConstants::ARGS_INDEX_RENDERER_TEST_PATH]);
+    AUDIO_INFO_LOG(
+        "AudioVoIPTest: capturer test path = %{public}s", argv[AudioTestConstants::ARGS_INDEX_CAPTURER_TEST_PATH]);
 
-    AudioVoIPTest *renderTestObj = new(std::nothrow) AudioVoIPTest();
+    AudioVoIPTest* renderTestObj = new (std::nothrow) AudioVoIPTest();
     if (!renderTestObj) {
         AUDIO_ERR_LOG("AudioVoIPTest: create renderer object failed");
         return 0;
     }
 
-    AudioVoIPTest *captureTestObj = new(std::nothrow) AudioVoIPTest();
+    AudioVoIPTest* captureTestObj = new (std::nothrow) AudioVoIPTest();
     if (!captureTestObj) {
         AUDIO_ERR_LOG("AudioVoIPTest: create capturer object failed");
         delete renderTestObj;
@@ -318,11 +317,11 @@ int main(int argc, char *argv[])
         return 0;
     }
 
-    std::thread renderThread(&AudioVoIPTest::TestPlayback, renderTestObj,
-                             argv[AudioTestConstants::ARGS_INDEX_RENDERER_TEST_PATH]);
+    std::thread renderThread(
+        &AudioVoIPTest::TestPlayback, renderTestObj, argv[AudioTestConstants::ARGS_INDEX_RENDERER_TEST_PATH]);
 
-    std::thread captureThread(&AudioVoIPTest::TestRecording, captureTestObj,
-                              argv[AudioTestConstants::ARGS_INDEX_CAPTURER_TEST_PATH]);
+    std::thread captureThread(
+        &AudioVoIPTest::TestRecording, captureTestObj, argv[AudioTestConstants::ARGS_INDEX_CAPTURER_TEST_PATH]);
 
     renderThread.join();
     captureThread.join();

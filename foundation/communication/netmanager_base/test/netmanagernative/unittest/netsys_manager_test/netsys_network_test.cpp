@@ -48,7 +48,7 @@ void NetsysNetworkTest::TearDown() {}
 HWTEST_F(NetsysNetworkTest, InterfaceTest001, TestSize.Level1)
 {
     PhysicalNetwork physicNetwork(NET_ID, NetworkPermission::PERMISSION_NETWORK);
-    NetsysNetwork *netsysNetwork = &physicNetwork;
+    NetsysNetwork* netsysNetwork = &physicNetwork;
     bool isExisted = netsysNetwork->ExistInterface(INTERFACE_NAME);
     EXPECT_FALSE(isExisted);
 
@@ -59,7 +59,7 @@ HWTEST_F(NetsysNetworkTest, InterfaceTest001, TestSize.Level1)
 HWTEST_F(NetsysNetworkTest, InterfaceTest002, TestSize.Level1)
 {
     PhysicalNetwork physicNetwork(NET_ID, NetworkPermission::PERMISSION_SYSTEM);
-    NetsysNetwork *netsysNetwork = &physicNetwork;
+    NetsysNetwork* netsysNetwork = &physicNetwork;
     bool isExisted = netsysNetwork->ExistInterface(INTERFACE_NAME);
     EXPECT_FALSE(isExisted);
 

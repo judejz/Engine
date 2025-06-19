@@ -96,19 +96,19 @@ int ShareMemory::GetShareMemoryFd()
 void ShareMemory::InitShareMemory(ShareMemType type)
 {
     switch (type) {
-        case ShareMemType::READ_ONLY_TYPE :
+        case ShareMemType::READ_ONLY_TYPE:
             if (!sharedMem_->MapReadOnlyAshmem()) {
                 MEDIA_LOG_E("failed to exec MapReadOnlyAshmem");
             }
             break;
-        case ShareMemType::READ_WRITE_TYPE :
+        case ShareMemType::READ_WRITE_TYPE:
             if (!sharedMem_->MapReadAndWriteAshmem()) {
                 MEDIA_LOG_E("failed to exec MapReadAndWriteAshmem");
             }
             break;
         default:
-            MEDIA_LOG_E("set share memory type failed, not find this type: " PUBLIC_LOG_D32,
-                static_cast<int32_t>(type));
+            MEDIA_LOG_E(
+                "set share memory type failed, not find this type: " PUBLIC_LOG_D32, static_cast<int32_t>(type));
             break;
     }
 }
@@ -116,4 +116,3 @@ void ShareMemory::InitShareMemory(ShareMemType type)
 } // namespace Media
 } // namespace OHOS
 #endif
-

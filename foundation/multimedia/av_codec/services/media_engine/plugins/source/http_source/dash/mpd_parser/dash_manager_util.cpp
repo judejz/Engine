@@ -19,13 +19,13 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
-DashUrlType *CloneUrlType(const DashUrlType *srcUrlType)
+DashUrlType* CloneUrlType(const DashUrlType* srcUrlType)
 {
     if (srcUrlType == nullptr) {
         return nullptr;
     }
 
-    DashUrlType *dstUrlType = new (std::nothrow) DashUrlType;
+    DashUrlType* dstUrlType = new (std::nothrow) DashUrlType;
     if (dstUrlType == nullptr) {
         return nullptr;
     }
@@ -35,7 +35,7 @@ DashUrlType *CloneUrlType(const DashUrlType *srcUrlType)
 
     return dstUrlType;
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

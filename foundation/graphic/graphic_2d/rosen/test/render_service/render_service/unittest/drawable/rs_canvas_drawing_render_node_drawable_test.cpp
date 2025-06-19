@@ -554,4 +554,4 @@ HWTEST_F(RSCanvasDrawingRenderNodeDrawableTest, GetCurrentContextAndImageTest, T
     ASSERT_TRUE(res);
 }
 #endif
-}
+} // namespace OHOS::Rosen

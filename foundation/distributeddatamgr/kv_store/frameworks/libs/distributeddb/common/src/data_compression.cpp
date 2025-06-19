@@ -17,15 +17,15 @@
 #include "db_errno.h"
 
 namespace DistributedDB {
-void DataCompression::GetCompressionAlgo(std::set<CompressAlgorithm> &algorithmSet)
+void DataCompression::GetCompressionAlgo(std::set<CompressAlgorithm>& algorithmSet)
 {
     algorithmSet.clear();
-    for (const auto &item : GetCompressionAlgos()) {
+    for (const auto& item : GetCompressionAlgos()) {
         algorithmSet.insert(item.first);
     }
 }
 
-int DataCompression::TransferCompressionAlgo(uint32_t compressAlgoType, CompressAlgorithm &algoType)
+int DataCompression::TransferCompressionAlgo(uint32_t compressAlgoType, CompressAlgorithm& algoType)
 {
     auto iter = GetTransMap().find(compressAlgoType);
     if (iter == GetTransMap().end()) {
@@ -35,7 +35,7 @@ int DataCompression::TransferCompressionAlgo(uint32_t compressAlgoType, Compress
     return E_OK;
 }
 
-DataCompression *DataCompression::GetInstance(CompressAlgorithm algo)
+DataCompression* DataCompression::GetInstance(CompressAlgorithm algo)
 {
     auto iter = GetCompressionAlgos().find(algo);
     if (iter == GetCompressionAlgos().end()) {
@@ -45,7 +45,7 @@ DataCompression *DataCompression::GetInstance(CompressAlgorithm algo)
 }
 
 // All supported compression algorithm should call this function to register their instance.
-void DataCompression::Register(CompressAlgorithm algo, DataCompression *compressionPtr)
+void DataCompression::Register(CompressAlgorithm algo, DataCompression* compressionPtr)
 {
     if (GetInstance(algo) != nullptr) {
         return;
@@ -54,15 +54,15 @@ void DataCompression::Register(CompressAlgorithm algo, DataCompression *compress
     GetTransMap().insert({ static_cast<uint32_t>(algo), algo });
 }
 
-std::map<CompressAlgorithm, DataCompression *> &DataCompression::GetCompressionAlgos()
+std::map<CompressAlgorithm, DataCompression*>& DataCompression::GetCompressionAlgos()
 {
-    static std::map<CompressAlgorithm, DataCompression *> compressionAlgos;
+    static std::map<CompressAlgorithm, DataCompression*> compressionAlgos;
     return compressionAlgos;
 }
 
-std::map<uint32_t, CompressAlgorithm> &DataCompression::GetTransMap()
+std::map<uint32_t, CompressAlgorithm>& DataCompression::GetTransMap()
 {
     static std::map<uint32_t, CompressAlgorithm> transferMap;
     return transferMap;
 }
-}  // namespace DistributedDB
+} // namespace DistributedDB

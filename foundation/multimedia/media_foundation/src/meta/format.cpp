@@ -29,13 +29,13 @@ using namespace OHOS::Media;
 using FormatDataMap = Format::FormatDataMap;
 constexpr size_t BUFFER_SIZE_MAX = 1 * 1024 * 1024;
 
-void CopyFormatVectorMap(const Format::FormatVectorMap &from, Format::FormatVectorMap &to)
+void CopyFormatVectorMap(const Format::FormatVectorMap& from, Format::FormatVectorMap& to)
 {
     to = from;
 }
 
 #ifdef MEDIA_OHOS
-bool PutIntValueToFormatMap(FormatDataMap &formatMap, const std::string_view &key, int32_t value)
+bool PutIntValueToFormatMap(FormatDataMap& formatMap, const std::string_view& key, int32_t value)
 {
     FormatData data;
     data.type = FORMAT_TYPE_INT32;
@@ -44,7 +44,7 @@ bool PutIntValueToFormatMap(FormatDataMap &formatMap, const std::string_view &ke
     return ret.second;
 }
 
-bool PutLongValueToFormatMap(FormatDataMap &formatMap, const std::string_view &key, int64_t value)
+bool PutLongValueToFormatMap(FormatDataMap& formatMap, const std::string_view& key, int64_t value)
 {
     FormatData data;
     data.type = FORMAT_TYPE_INT64;
@@ -53,7 +53,7 @@ bool PutLongValueToFormatMap(FormatDataMap &formatMap, const std::string_view &k
     return ret.second;
 }
 
-bool PutFloatValueToFormatMap(FormatDataMap &formatMap, const std::string_view &key, float value)
+bool PutFloatValueToFormatMap(FormatDataMap& formatMap, const std::string_view& key, float value)
 {
     FormatData data;
     data.type = FORMAT_TYPE_FLOAT;
@@ -62,7 +62,7 @@ bool PutFloatValueToFormatMap(FormatDataMap &formatMap, const std::string_view &
     return ret.second;
 }
 
-bool PutDoubleValueToFormatMap(FormatDataMap &formatMap, const std::string_view &key, double value)
+bool PutDoubleValueToFormatMap(FormatDataMap& formatMap, const std::string_view& key, double value)
 {
     FormatData data;
     data.type = FORMAT_TYPE_DOUBLE;
@@ -71,7 +71,7 @@ bool PutDoubleValueToFormatMap(FormatDataMap &formatMap, const std::string_view 
     return ret.second;
 }
 
-bool PutStringValueToFormatMap(FormatDataMap &formatMap, const std::string_view &key, const std::string_view &value)
+bool PutStringValueToFormatMap(FormatDataMap& formatMap, const std::string_view& key, const std::string_view& value)
 {
     FormatData data;
     data.type = FORMAT_TYPE_STRING;
@@ -80,7 +80,7 @@ bool PutStringValueToFormatMap(FormatDataMap &formatMap, const std::string_view 
     return ret.second;
 }
 
-bool PutBufferToFormatMap(FormatDataMap &formatMap, const std::string_view &key, uint8_t *addr, size_t size)
+bool PutBufferToFormatMap(FormatDataMap& formatMap, const std::string_view& key, uint8_t* addr, size_t size)
 {
     FormatData data;
     FALSE_RETURN_V_MSG_E(addr != nullptr, false, "PutBuffer error, addr is nullptr");
@@ -105,7 +105,7 @@ Format::Format()
     this->meta_ = std::make_shared<Meta>();
 }
 
-Format::Format(const Format &rhs)
+Format::Format(const Format& rhs)
 {
     FALSE_RETURN_W(&rhs != this);
     this->meta_ = std::make_shared<Meta>();
@@ -116,13 +116,13 @@ Format::Format(const Format &rhs)
     CopyFormatVectorMap(rhs.formatVecMap_, formatVecMap_);
 }
 
-Format::Format(Format &&rhs) noexcept
+Format::Format(Format&& rhs) noexcept
 {
     this->meta_ = rhs.meta_;
     std::swap(formatVecMap_, rhs.formatVecMap_);
 }
 
-Format &Format::operator=(const Format &rhs)
+Format& Format::operator=(const Format& rhs)
 {
     FALSE_RETURN_V_W(&rhs != this, *this);
 
@@ -133,7 +133,7 @@ Format &Format::operator=(const Format &rhs)
     return *this;
 }
 
-Format &Format::operator=(Format &&rhs) noexcept
+Format& Format::operator=(Format&& rhs) noexcept
 {
     FALSE_RETURN_V(&rhs != this, *this);
     this->meta_ = rhs.meta_;
@@ -141,31 +141,29 @@ Format &Format::operator=(Format &&rhs) noexcept
     return *this;
 }
 
-bool Format::PutIntValue(const std::string_view &key, int32_t value)
+bool Format::PutIntValue(const std::string_view& key, int32_t value)
 {
     auto defaultValue = GetDefaultAnyValueOpt(key.data());
     if (defaultValue != std::nullopt) {
-        auto isSameType =
-            Any::IsSameTypeWith<int32_t>(defaultValue.value()) ||
-            Any::IsSameTypeWith<bool>(defaultValue.value()) || IsIntEnum(key.data());
+        auto isSameType = Any::IsSameTypeWith<int32_t>(defaultValue.value()) ||
+                          Any::IsSameTypeWith<bool>(defaultValue.value()) || IsIntEnum(key.data());
         FALSE_RETURN_V_MSG_E(isSameType, false, "Key's value type does not match int32, key: %{public}s", key.data());
     }
 
     return SetMetaData(*meta_, std::string(key), value);
 }
 
-bool Format::PutLongValue(const std::string_view &key, int64_t value)
+bool Format::PutLongValue(const std::string_view& key, int64_t value)
 {
     auto defaultValue = GetDefaultAnyValueOpt(key.data());
     if (defaultValue != std::nullopt) {
-        auto isSameType =
-            Any::IsSameTypeWith<int64_t>(defaultValue.value()) || IsLongEnum(key.data());
+        auto isSameType = Any::IsSameTypeWith<int64_t>(defaultValue.value()) || IsLongEnum(key.data());
         FALSE_RETURN_V_MSG_E(isSameType, false, "Key's value type does not match int64, key: %{public}s", key.data());
     }
     return SetMetaData(*meta_, std::string(key), value);
 }
 
-bool Format::PutFloatValue(const std::string_view &key, float value)
+bool Format::PutFloatValue(const std::string_view& key, float value)
 {
     auto defaultValue = GetDefaultAnyValueOpt(key.data());
     if (defaultValue != std::nullopt) {
@@ -177,7 +175,7 @@ bool Format::PutFloatValue(const std::string_view &key, float value)
     return true;
 }
 
-bool Format::PutDoubleValue(const std::string_view &key, double value)
+bool Format::PutDoubleValue(const std::string_view& key, double value)
 {
     auto defaultValue = GetDefaultAnyValueOpt(key.data());
     if (defaultValue != std::nullopt) {
@@ -189,7 +187,7 @@ bool Format::PutDoubleValue(const std::string_view &key, double value)
     return true;
 }
 
-bool Format::PutStringValue(const std::string_view &key, const std::string_view &value)
+bool Format::PutStringValue(const std::string_view& key, const std::string_view& value)
 {
     auto defaultValue = GetDefaultAnyValueOpt(key.data());
     if (defaultValue != std::nullopt) {
@@ -201,7 +199,7 @@ bool Format::PutStringValue(const std::string_view &key, const std::string_view 
     return true;
 }
 
-bool Format::PutBuffer(const std::string_view &key, const uint8_t *addr, size_t size)
+bool Format::PutBuffer(const std::string_view& key, const uint8_t* addr, size_t size)
 {
     auto defaultValue = GetDefaultAnyValueOpt(key.data());
     if (defaultValue != std::nullopt) {
@@ -217,12 +215,12 @@ bool Format::PutBuffer(const std::string_view &key, const uint8_t *addr, size_t 
         meta_->SetData(std::string(key), std::move(value));
         return true;
     }
-    Any *value = const_cast<Any *>(&(iter->second));
+    Any* value = const_cast<Any*>(&(iter->second));
     auto tmpVector = AnyCast<std::vector<uint8_t>>(value);
     FALSE_RETURN_V_MSG_E(tmpVector != nullptr, false, "Any value is invalid. Key: " PUBLIC_LOG_S, key.data());
 
     tmpVector->resize(size);
-    uint8_t *anyAddr = tmpVector->data();
+    uint8_t* anyAddr = tmpVector->data();
     auto error = memcpy_s(anyAddr, size, addr, size);
     FALSE_RETURN_V_MSG_E(error == EOK, false, "PutBuffer memcpy_s failed, error: %{public}s", strerror(error));
 
@@ -234,37 +232,37 @@ bool Format::PutBuffer(const std::string_view &key, const uint8_t *addr, size_t 
     return true;
 }
 
-bool Format::GetIntValue(const std::string_view &key, int32_t &value) const
+bool Format::GetIntValue(const std::string_view& key, int32_t& value) const
 {
     return GetMetaData(*meta_, std::string(key), value);
 }
 
-bool Format::GetLongValue(const std::string_view &key, int64_t &value) const
+bool Format::GetLongValue(const std::string_view& key, int64_t& value) const
 {
     return GetMetaData(*meta_, std::string(key), value);
 }
 
-bool Format::GetFloatValue(const std::string_view &key, float &value) const
+bool Format::GetFloatValue(const std::string_view& key, float& value) const
 {
     return meta_->GetData(std::string(key), value);
 }
 
-bool Format::GetDoubleValue(const std::string_view &key, double &value) const
+bool Format::GetDoubleValue(const std::string_view& key, double& value) const
 {
     return meta_->GetData(std::string(key), value);
 }
 
-bool Format::GetStringValue(const std::string_view &key, std::string &value) const
+bool Format::GetStringValue(const std::string_view& key, std::string& value) const
 {
     return meta_->GetData(std::string(key), value);
 }
 
-bool Format::GetBuffer(const std::string_view &key, uint8_t **addr, size_t &size) const
+bool Format::GetBuffer(const std::string_view& key, uint8_t** addr, size_t& size) const
 {
     using Buf = std::vector<uint8_t>;
     auto iter = meta_->Find(std::string(key));
     if ((iter != meta_->end()) && Any::IsSameTypeWith<Buf>(iter->second)) {
-        Any *value = const_cast<Any *>(&(iter->second));
+        Any* value = const_cast<Any*>(&(iter->second));
         if (AnyCast<Buf>(value) != nullptr) {
             *addr = (AnyCast<Buf>(value))->data();
             size = (AnyCast<Buf>(value))->size();
@@ -274,23 +272,22 @@ bool Format::GetBuffer(const std::string_view &key, uint8_t **addr, size_t &size
     return false;
 }
 
-bool Format::PutFormatVector(const std::string_view &key, std::vector<Format> &value)
+bool Format::PutFormatVector(const std::string_view& key, std::vector<Format>& value)
 {
     RemoveKey(key);
     auto ret = formatVecMap_.insert(std::make_pair(std::string(key), value));
     return ret.second;
 }
 
-bool Format::GetFormatVector(const std::string_view &key, std::vector<Format> &value) const
+bool Format::GetFormatVector(const std::string_view& key, std::vector<Format>& value) const
 {
     auto iter = formatVecMap_.find(key);
-    FALSE_RETURN_V_MSG_E(iter != formatVecMap_.end(),
-        false, "GetFormatVector failed. Key: %{public}s", key.data());
+    FALSE_RETURN_V_MSG_E(iter != formatVecMap_.end(), false, "GetFormatVector failed. Key: %{public}s", key.data());
     value.assign(iter->second.begin(), iter->second.end());
     return true;
 }
 
-bool Format::ContainKey(const std::string_view &key) const
+bool Format::ContainKey(const std::string_view& key) const
 {
     auto iter = meta_->Find(std::string(key));
     if (iter != meta_->end()) {
@@ -300,7 +297,7 @@ bool Format::ContainKey(const std::string_view &key) const
     return vecMapIter != formatVecMap_.end();
 }
 
-FormatDataType Format::GetValueType(const std::string_view &key) const
+FormatDataType Format::GetValueType(const std::string_view& key) const
 {
     auto iter = meta_->Find(std::string(key));
     if (iter != meta_->end()) {
@@ -325,7 +322,7 @@ FormatDataType Format::GetValueType(const std::string_view &key) const
     return FORMAT_TYPE_NONE;
 }
 
-void Format::RemoveKey(const std::string_view &key)
+void Format::RemoveKey(const std::string_view& key)
 {
     meta_->Remove(std::string(key));
 
@@ -335,7 +332,7 @@ void Format::RemoveKey(const std::string_view &key)
     }
 }
 
-const Format::FormatDataMap &Format::GetFormatMap() const
+const Format::FormatDataMap& Format::GetFormatMap() const
 {
 #ifdef MEDIA_OHOS
     FormatDataMap formatTemp;
@@ -358,8 +355,8 @@ const Format::FormatDataMap &Format::GetFormatMap() const
                 ret = PutStringValueToFormatMap(formatTemp, iter->first, AnyCast<std::string>(iter->second));
                 break;
             case FORMAT_TYPE_ADDR: {
-                Any *value = const_cast<Any *>(&(iter->second));
-                uint8_t *addr = (AnyCast<std::vector<uint8_t>>(value))->data();
+                Any* value = const_cast<Any*>(&(iter->second));
+                uint8_t* addr = (AnyCast<std::vector<uint8_t>>(value))->data();
                 size_t size = (AnyCast<std::vector<uint8_t>>(value))->size();
                 ret = PutBufferToFormatMap(formatTemp, iter->first, addr, size);
                 break;
@@ -369,13 +366,13 @@ const Format::FormatDataMap &Format::GetFormatMap() const
         }
         FALSE_LOG_MSG(ret, "Put value to formatMap failed, key = %{public}s", iter->first.c_str());
     }
-    FormatDataMap *formatMapRef = const_cast<FormatDataMap *>(&formatMap_);
+    FormatDataMap* formatMapRef = const_cast<FormatDataMap*>(&formatMap_);
     swap(formatTemp, *formatMapRef);
 #endif
     return formatMap_;
 }
 
-const Format::FormatVectorMap &Format::GetFormatVectorMap() const
+const Format::FormatVectorMap& Format::GetFormatVectorMap() const
 {
     return formatVecMap_;
 }
@@ -401,10 +398,10 @@ std::string Format::Stringify() const
                 dumpStream << iter->first << " = " << AnyCast<std::string>(iter->second) << " | ";
                 break;
             case FORMAT_TYPE_ADDR: {
-                Any *value = const_cast<Any *>(&(iter->second));
+                Any* value = const_cast<Any*>(&(iter->second));
                 if (AnyCast<std::vector<uint8_t>>(value) != nullptr) {
                     dumpStream << iter->first << ", bufferSize = " << (AnyCast<std::vector<uint8_t>>(value))->size()
-                            << " | ";
+                               << " | ";
                 }
                 break;
             }

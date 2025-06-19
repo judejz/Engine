@@ -27,24 +27,25 @@ public:
     public:
         explicit DhcpControllerResultNotify();
         ~DhcpControllerResultNotify();
-        static void OnSuccess(int status, const char *ifname, DhcpResult *result);
-        static void OnFailed(int status, const char *ifname, const char *reason);
-        static void SetDhcpController(DhcpController *dhcpController);
+        static void OnSuccess(int status, const char* ifname, DhcpResult* result);
+        static void OnFailed(int status, const char* ifname, const char* reason);
+        static void SetDhcpController(DhcpController* dhcpController);
+
     private:
-        static DhcpController *dhcpController_;
+        static DhcpController* dhcpController_;
     };
 
 public:
     DhcpController();
     ~DhcpController();
 
-    int32_t RegisterNotifyCallback(sptr<OHOS::NetsysNative::INotifyCallback> &callback);
-    void StartClient(const std::string &iface, bool bIpv6);
-    void StopClient(const std::string &iface, bool bIpv6);
-    bool StartDhcpService(const std::string &iface, const std::string &ipv4addr);
-    bool StopDhcpService(const std::string &iface);
+    int32_t RegisterNotifyCallback(sptr<OHOS::NetsysNative::INotifyCallback>& callback);
+    void StartClient(const std::string& iface, bool bIpv6);
+    void StopClient(const std::string& iface, bool bIpv6);
+    bool StartDhcpService(const std::string& iface, const std::string& ipv4addr);
+    bool StopDhcpService(const std::string& iface);
 
-    void Process(const std::string &iface, DhcpResult *result);
+    void Process(const std::string& iface, DhcpResult* result);
 
 private:
     ClientCallBack clientEvent;

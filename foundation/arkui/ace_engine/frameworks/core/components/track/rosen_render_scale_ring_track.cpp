@@ -54,13 +54,13 @@ void DrawScaleArc(RenderContext& context, const RenderRingInfo& trackInfo)
 #else
     RSPen pen;
     RSRecordingPath path;
-    path.AddRoundRect(RSRect(0, 0, trackInfo.scaleStrokeWidth, trackInfo.thickness),
-        trackInfo.thickness / 2.0, trackInfo.thickness / 2.0);
+    path.AddRoundRect(RSRect(0, 0, trackInfo.scaleStrokeWidth, trackInfo.thickness), trackInfo.thickness / 2.0,
+        trackInfo.thickness / 2.0);
     double pathDistance = 2.0 * M_PI *
                           (trackInfo.radius + (NearEqual(trackInfo.clockwise, 1.0) ? trackInfo.thickness : 0.0)) /
                           trackInfo.totalScaleNumber;
-    pen.SetPathEffect(RSPathEffect::CreatePathDashEffect(
-        path, static_cast<RSScalar>(pathDistance), 0.0f, RSPathDashStyle::ROTATE));
+    pen.SetPathEffect(
+        RSPathEffect::CreatePathDashEffect(path, static_cast<RSScalar>(pathDistance), 0.0f, RSPathDashStyle::ROTATE));
     pen.SetWidth(trackInfo.thickness);
     pen.SetAntiAlias(true);
     pen.SetColor(trackInfo.color.GetValue());
@@ -80,11 +80,10 @@ void DrawScaleArc(RenderContext& context, const RenderRingInfo& trackInfo)
         360 * (trackInfo.clockwise * trackInfo.sweepDegree / totalDegree), false, paint);
 #else
     canvas->AttachPen(pen);
-    canvas->DrawArc(
-        RSRect(trackInfo.center.GetX() - trackInfo.radius - radiusPrecision,
-            trackInfo.center.GetY() - trackInfo.radius - radiusPrecision,
-            trackInfo.center.GetX() + trackInfo.radius + radiusPrecision,
-            trackInfo.center.GetY() + trackInfo.radius + radiusPrecision),
+    canvas->DrawArc(RSRect(trackInfo.center.GetX() - trackInfo.radius - radiusPrecision,
+                        trackInfo.center.GetY() - trackInfo.radius - radiusPrecision,
+                        trackInfo.center.GetX() + trackInfo.radius + radiusPrecision,
+                        trackInfo.center.GetY() + trackInfo.radius + radiusPrecision),
         180 * (trackInfo.clockwise * (trackInfo.startDegree / (totalDegree / 2.0)) - 0.5),
         360 * (trackInfo.clockwise * trackInfo.sweepDegree / totalDegree));
     canvas->DetachPen();

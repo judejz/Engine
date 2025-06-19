@@ -149,7 +149,7 @@ HWTEST_F(CacheDataTest, serialization_test_001, TestSize.Level1)
     /**
      * @tc.steps: step2. test the serialization function
      */
-    uint8_t *tempBuffer = new uint8_t[sizeof(size_t)]();
+    uint8_t* tempBuffer = new uint8_t[sizeof(size_t)]();
     int retSerialized = cacheData->Serialize(tempBuffer, sizeof(size_t));
     EXPECT_NE(retSerialized, -EINVAL);
     delete[] tempBuffer;
@@ -180,7 +180,7 @@ HWTEST_F(CacheDataTest, deserialization_test_001, TestSize.Level1)
     /**
      * @tc.steps: step2. test the deserialization function
      */
-    uint8_t *tempBuffer = new uint8_t[sizeof(size_t)]();
+    uint8_t* tempBuffer = new uint8_t[sizeof(size_t)]();
     int retDeserialized = cacheData->DeSerialize(tempBuffer, sizeof(size_t));
     EXPECT_NE(retDeserialized, -EINVAL);
     delete[] tempBuffer;
@@ -211,7 +211,7 @@ HWTEST_F(CacheDataTest, write_data_test_001, TestSize.Level1)
     /**
      * @tc.steps: step2. test the rewrite and get function
      */
-    uint8_t *tempBuffer = new uint8_t[8]();
+    uint8_t* tempBuffer = new uint8_t[8]();
     cacheData->Rewrite(tempBuffer, 8, tempBuffer, 8);
     auto [errorCode, sizeGet] = cacheData->Get(tempBuffer, 8, tempBuffer, 8);
     EXPECT_EQ(0, sizeGet);
@@ -243,12 +243,12 @@ HWTEST_F(CacheDataTest, clean_data_test_001, TestSize.Level1)
     /**
      * @tc.steps: step2. test the clean function
      */
-    uint8_t *tempBuffer = new uint8_t[4]();
-    const char *testKey1 = "Key1";
-    const char *testKey2 = "Key2";
-    const char *testKey3 = "Key3";
-    const char *testKey4 = "Key4";
-    const char *testValue = "aVal";
+    uint8_t* tempBuffer = new uint8_t[4]();
+    const char* testKey1 = "Key1";
+    const char* testKey2 = "Key2";
+    const char* testKey3 = "Key3";
+    const char* testKey4 = "Key4";
+    const char* testValue = "aVal";
     cacheData->Rewrite(testKey1, 4, testValue, 4);
     cacheData->Rewrite(testKey2, 4, testValue, 4);
     cacheData->Rewrite(testKey3, 4, testValue, 4);
@@ -283,10 +283,10 @@ HWTEST_F(CacheDataTest, clean_data_test_002, TestSize.Level1)
     /**
      * @tc.steps: step2. test the clean function that skips a vain clean
      */
-    uint8_t *tempBuffer = new uint8_t[4]();
-    const char *testKey1 = "Key1";
-    const char *testKey2 = "Key2";
-    const char *testValue = "aVal";
+    uint8_t* tempBuffer = new uint8_t[4]();
+    const char* testKey1 = "Key1";
+    const char* testKey2 = "Key2";
+    const char* testValue = "aVal";
     cacheData->Rewrite(testKey1, 4, testValue, 4);
     cacheData->Rewrite(testKey2, 4, testValue, 4);
     auto [errorCode, sizeGet] = cacheData->Get(testKey2, 4, tempBuffer, 4);

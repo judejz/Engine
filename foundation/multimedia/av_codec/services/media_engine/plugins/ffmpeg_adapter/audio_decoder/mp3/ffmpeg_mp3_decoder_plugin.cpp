@@ -24,7 +24,7 @@ using namespace OHOS::Media;
 using namespace OHOS::Media::Plugins;
 using namespace Ffmpeg;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegMp3DecoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegMp3DecoderPlugin" };
 constexpr int32_t MIN_CHANNELS = 1;
 constexpr int32_t MAX_CHANNELS = 2;
 constexpr int32_t SAMPLE_RATE_RATIO = 31;
@@ -32,8 +32,8 @@ constexpr int32_t SUPPORT_SAMPLE_RATE = 9;
 constexpr int32_t BUFFER_DIFF = 128;
 constexpr int32_t MIN_OUTBUF_SIZE = 2500;
 constexpr int32_t INPUT_BUFFER_SIZE_DEFAULT = 8192;
-constexpr int32_t SAMPLE_RATE_PICK[SUPPORT_SAMPLE_RATE] = {8000, 11025, 12000, 16000, 22050,
-                                                           24000, 32000, 44100, 48000};
+constexpr int32_t SAMPLE_RATE_PICK[SUPPORT_SAMPLE_RATE] = { 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100,
+    48000 };
 } // namespace
 
 namespace OHOS {
@@ -42,8 +42,7 @@ namespace Plugins {
 namespace Ffmpeg {
 FFmpegMp3DecoderPlugin::FFmpegMp3DecoderPlugin(const std::string& name)
     : CodecPlugin(name), channels(0), sampleRate(0), basePlugin(std::make_unique<FfmpegBaseDecoder>())
-{
-}
+{}
 
 FFmpegMp3DecoderPlugin::~FFmpegMp3DecoderPlugin()
 {
@@ -78,7 +77,7 @@ Status FFmpegMp3DecoderPlugin::Stop()
     return Status::OK;
 }
 
-Status FFmpegMp3DecoderPlugin::SetParameter(const std::shared_ptr<Meta> &parameter)
+Status FFmpegMp3DecoderPlugin::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     Status ret = basePlugin->AllocateContext("mp3");
     Status checkresult = CheckInit(parameter);
@@ -100,7 +99,7 @@ Status FFmpegMp3DecoderPlugin::SetParameter(const std::shared_ptr<Meta> &paramet
     return basePlugin->OpenContext();
 }
 
-Status FFmpegMp3DecoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
+Status FFmpegMp3DecoderPlugin::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     auto format = basePlugin->GetFormat();
     format->SetData(Tag::MIME_TYPE, MediaAVCodec::AVCodecMimeType::MEDIA_MIMETYPE_AUDIO_MPEG);
@@ -108,22 +107,22 @@ Status FFmpegMp3DecoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
     return Status::OK;
 }
 
-Status FFmpegMp3DecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer)
+Status FFmpegMp3DecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer>& inputBuffer)
 {
     return basePlugin->ProcessSendData(inputBuffer);
 }
 
-Status FFmpegMp3DecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer)
+Status FFmpegMp3DecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer>& outputBuffer)
 {
     return basePlugin->ProcessReceiveData(outputBuffer);
 }
 
-Status FFmpegMp3DecoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers)
+Status FFmpegMp3DecoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>>& inputBuffers)
 {
     return Status::OK;
 }
 
-Status FFmpegMp3DecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers)
+Status FFmpegMp3DecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>>& outputBuffers)
 {
     return Status::OK;
 }
@@ -138,7 +137,7 @@ Status FFmpegMp3DecoderPlugin::Release()
     return basePlugin->Release();
 }
 
-Status FFmpegMp3DecoderPlugin::CheckInit(const std::shared_ptr<Meta> &format)
+Status FFmpegMp3DecoderPlugin::CheckInit(const std::shared_ptr<Meta>& format)
 {
     format->GetData(Tag::AUDIO_CHANNEL_COUNT, channels);
     format->GetData(Tag::AUDIO_SAMPLE_RATE, sampleRate);

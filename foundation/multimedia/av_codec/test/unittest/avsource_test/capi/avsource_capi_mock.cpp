@@ -32,7 +32,7 @@ int32_t AVSourceCapiMock::Destroy()
 std::shared_ptr<FormatMock> AVSourceCapiMock::GetSourceFormat()
 {
     if (source_ != nullptr) {
-        OH_AVFormat *format = OH_AVSource_GetSourceFormat(source_);
+        OH_AVFormat* format = OH_AVSource_GetSourceFormat(source_);
         if (format != nullptr) {
             return std::make_shared<AVFormatCapiMock>(format);
         }
@@ -44,7 +44,7 @@ std::shared_ptr<FormatMock> AVSourceCapiMock::GetSourceFormat()
 std::shared_ptr<FormatMock> AVSourceCapiMock::GetTrackFormat(uint32_t trackIndex)
 {
     if (source_ != nullptr) {
-        OH_AVFormat *format = OH_AVSource_GetTrackFormat(source_, trackIndex);
+        OH_AVFormat* format = OH_AVSource_GetTrackFormat(source_, trackIndex);
         if (format != nullptr) {
             return std::make_shared<AVFormatCapiMock>(format);
         }

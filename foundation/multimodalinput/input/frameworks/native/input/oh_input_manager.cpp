@@ -146,7 +146,7 @@ int32_t OH_Input_GetKeySwitch(const struct Input_KeyState* keyState)
     return keyState->keySwitch;
 }
 
-static void HandleKeyAction(const struct Input_KeyEvent* keyEvent, OHOS::MMI::KeyEvent::KeyItem &item)
+static void HandleKeyAction(const struct Input_KeyEvent* keyEvent, OHOS::MMI::KeyEvent::KeyItem& item)
 {
     if (keyEvent->action == KEY_ACTION_DOWN) {
         g_keyEvent->AddPressedKeyItems(item);
@@ -305,7 +305,7 @@ static int32_t HandleMouseButton(const struct Input_MouseEvent* mouseEvent)
     return INPUT_SUCCESS;
 }
 
-static int32_t HandleMouseAction(const struct Input_MouseEvent* mouseEvent, OHOS::MMI::PointerEvent::PointerItem &item)
+static int32_t HandleMouseAction(const struct Input_MouseEvent* mouseEvent, OHOS::MMI::PointerEvent::PointerItem& item)
 {
     switch (mouseEvent->action) {
         case MOUSE_ACTION_CANCEL:
@@ -344,8 +344,8 @@ static int32_t HandleMouseAction(const struct Input_MouseEvent* mouseEvent, OHOS
     return HandleMouseButton(mouseEvent);
 }
 
-static int32_t HandleMouseProperty(const struct Input_MouseEvent* mouseEvent,
-    OHOS::MMI::PointerEvent::PointerItem &item)
+static int32_t HandleMouseProperty(
+    const struct Input_MouseEvent* mouseEvent, OHOS::MMI::PointerEvent::PointerItem& item)
 {
     int32_t screenX = mouseEvent->displayX;
     int32_t screenY = mouseEvent->displayY;
@@ -503,7 +503,7 @@ int64_t OH_Input_GetMouseEventActionTime(const struct Input_MouseEvent* mouseEve
     return mouseEvent->actionTime;
 }
 
-static void HandleTouchActionDown(OHOS::MMI::PointerEvent::PointerItem &item, int64_t time)
+static void HandleTouchActionDown(OHOS::MMI::PointerEvent::PointerItem& item, int64_t time)
 {
     auto pointIds = g_touchEvent->GetPointerIds();
     if (pointIds.empty()) {
@@ -516,7 +516,7 @@ static void HandleTouchActionDown(OHOS::MMI::PointerEvent::PointerItem &item, in
     item.SetPressed(true);
 }
 
-static int32_t HandleTouchAction(const struct Input_TouchEvent* touchEvent, OHOS::MMI::PointerEvent::PointerItem &item)
+static int32_t HandleTouchAction(const struct Input_TouchEvent* touchEvent, OHOS::MMI::PointerEvent::PointerItem& item)
 {
     CALL_DEBUG_ENTER;
     int64_t time = touchEvent->actionTime;
@@ -524,7 +524,7 @@ static int32_t HandleTouchAction(const struct Input_TouchEvent* touchEvent, OHOS
         time = OHOS::MMI::GetSysClockTime();
     }
     switch (touchEvent->action) {
-        case TOUCH_ACTION_CANCEL:{
+        case TOUCH_ACTION_CANCEL: {
             g_touchEvent->SetActionTime(time);
             g_touchEvent->SetPointerAction(OHOS::MMI::PointerEvent::POINTER_ACTION_CANCEL);
             if (!(g_touchEvent->GetPointerItem(touchEvent->id, item))) {
@@ -565,8 +565,8 @@ static int32_t HandleTouchAction(const struct Input_TouchEvent* touchEvent, OHOS
     return INPUT_SUCCESS;
 }
 
-static int32_t HandleTouchProperty(const struct Input_TouchEvent* touchEvent,
-    OHOS::MMI::PointerEvent::PointerItem &item)
+static int32_t HandleTouchProperty(
+    const struct Input_TouchEvent* touchEvent, OHOS::MMI::PointerEvent::PointerItem& item)
 {
     CALL_DEBUG_ENTER;
     int32_t id = touchEvent->id;

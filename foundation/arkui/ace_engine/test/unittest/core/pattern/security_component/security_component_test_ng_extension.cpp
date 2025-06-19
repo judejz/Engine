@@ -62,26 +62,26 @@ const InspectorFilter filter;
 }
 
 namespace {
-    constexpr float MAX_ROTATE = 360.0f;
+constexpr float MAX_ROTATE = 360.0f;
 class TestNode : public UINode {
     DECLARE_ACE_TYPE(TestNode, UINode);
 
-    public:
-        static RefPtr<TestNode> CreateTestNode(int32_t nodeId)
-        {
-            auto node = MakeRefPtr<TestNode>(nodeId);
-            return node;
-        }
+public:
+    static RefPtr<TestNode> CreateTestNode(int32_t nodeId)
+    {
+        auto node = MakeRefPtr<TestNode>(nodeId);
+        return node;
+    }
 
-        bool IsAtomicNode() const override
-        {
-            return true;
-        }
+    bool IsAtomicNode() const override
+    {
+        return true;
+    }
 
-        explicit TestNode(int32_t nodeId) : UINode("TestNode", nodeId) {}
-        ~TestNode() override = default;
-    };
-}
+    explicit TestNode(int32_t nodeId) : UINode("TestNode", nodeId) {}
+    ~TestNode() override = default;
+};
+} // namespace
 
 /**
  * @tc.name: SecurityComponentCheckParentNodesEffectTest004
@@ -91,11 +91,11 @@ class TestNode : public UINode {
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest004, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -116,11 +116,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest005, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -139,11 +139,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest006, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -165,11 +165,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest007, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -190,11 +190,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest008, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -218,11 +218,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest009, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -243,11 +243,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest010, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -270,11 +270,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest011, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -295,11 +295,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest012, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -320,11 +320,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest013, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -345,11 +345,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest014, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -367,11 +367,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest015, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -392,11 +392,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest016, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -417,11 +417,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest017, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -450,11 +450,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTe
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentCheckParentNodesEffectTest018, TestSize.Level1)
 {
-    RefPtr<FrameNode> parentFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> parentFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(parentFrameNode, nullptr);
-    RefPtr<FrameNode> childFrameNode = CreateSecurityComponent(0, 0,
-        static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> childFrameNode =
+        CreateSecurityComponent(0, 0, static_cast<int32_t>(ButtonType::CAPSULE), V2::PASTE_BUTTON_ETS_TAG);
     ASSERT_NE(childFrameNode, nullptr);
     parentFrameNode->AddChild(childFrameNode);
 
@@ -490,8 +490,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentIsOutOfParentWithRound00
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentInitChildInfo001, TestSize.Level1)
 {
-    RefPtr<SecurityComponentPattern> pattern =
-        AceType::MakeRefPtr<SecurityComponentPattern>();
+    RefPtr<SecurityComponentPattern> pattern = AceType::MakeRefPtr<SecurityComponentPattern>();
     RefPtr<FrameNode> node = AceType::MakeRefPtr<FrameNode>(V2::LOCATION_BUTTON_ETS_TAG, 1, pattern, false);
     OHOS::Security::SecurityComponent::SecCompBase buttonInfo;
     EXPECT_FALSE(SecurityComponentHandler::InitChildInfo(buttonInfo, node));
@@ -505,8 +504,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentInitChildInfo001, TestSi
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentInitButtonInfo001, TestSize.Level1)
 {
-    RefPtr<SecurityComponentPattern> pattern =
-        AceType::MakeRefPtr<SecurityComponentPattern>();
+    RefPtr<SecurityComponentPattern> pattern = AceType::MakeRefPtr<SecurityComponentPattern>();
     RefPtr<FrameNode> node = AceType::MakeRefPtr<FrameNode>(V2::MENU_WRAPPER_ETS_TAG, 1, pattern, false);
     std::string compInfo;
     Security::SecurityComponent::SecCompType type;
@@ -630,15 +628,12 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLayoutElementIconElement
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLayoutElementTextElement001, TestSize.Level1)
 {
     TextLayoutElement text;
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
-    RefPtr<SecurityComponentLayoutProperty> property =
-        AceType::MakeRefPtr<SecurityComponentLayoutProperty>();
+    RefPtr<SecurityComponentLayoutProperty> property = AceType::MakeRefPtr<SecurityComponentLayoutProperty>();
     RefPtr<TextLayoutProperty> textProp = AceType::MakeRefPtr<TextLayoutProperty>();
     RefPtr<GeometryNode> geoNode = AceType::MakeRefPtr<GeometryNode>();
-    RefPtr<LayoutWrapper> wrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geoNode, textProp);
+    RefPtr<LayoutWrapper> wrapper = AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geoNode, textProp);
     property->UpdateSecurityComponentDescription(-1);
     text.Init(property, wrapper);
     ASSERT_FALSE(text.isExist_);
@@ -648,8 +643,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLayoutElementTextElement
     ASSERT_TRUE(text.isExist_);
     ASSERT_TRUE(text.isSetSize_);
 
-    RefPtr<TextLayoutProperty> textProperty =
-        AceType::MakeRefPtr<TextLayoutProperty>();
+    RefPtr<TextLayoutProperty> textProperty = AceType::MakeRefPtr<TextLayoutProperty>();
     text.minTextSize_ = SizeF(1.0, 1.0);
     text.ChooseExactFontSize(textProperty, true);
     text.isExist_ = false;
@@ -670,13 +664,11 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLayoutElementTextElement
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPatternOnDirtyLayoutWrapperSwap001, TestSize.Level1)
 {
     SecurityComponentPattern pattern;
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     RefPtr<SecurityComponentLayoutProperty> prop = AceType::MakeRefPtr<SecurityComponentLayoutProperty>();
     RefPtr<GeometryNode> geoNode = AceType::MakeRefPtr<GeometryNode>();
-    RefPtr<LayoutWrapperNode> wrapper =
-        AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geoNode, prop);
+    RefPtr<LayoutWrapperNode> wrapper = AceType::MakeRefPtr<LayoutWrapperNode>(frameNode, geoNode, prop);
     DirtySwapConfig config;
     config.skipMeasure = true;
     ASSERT_FALSE(pattern.OnDirtyLayoutWrapperSwap(wrapper, config));
@@ -713,8 +705,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPatternOnKeyEvent001, Te
     event.code = KeyCode::KEY_SPACE;
     ASSERT_FALSE(pattern.OnKeyEvent(event));
 
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     pattern.frameNode_ = frameNode;
     ASSERT_TRUE(pattern.OnKeyEvent(event));
@@ -729,8 +720,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPatternOnKeyEvent001, Te
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPatternInitOnKeyEvent001, TestSize.Level1)
 {
     SecurityComponentPattern pattern;
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
     pattern.InitOnKeyEvent(frameNode);
     auto focusHub = frameNode->GetOrCreateFocusHub();
     KeyEvent event;
@@ -837,8 +827,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPatternOnTouch002, TestS
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPatternInitOnTouchEvent001, TestSize.Level1)
 {
     SecurityComponentPattern pattern;
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
     pattern.InitOnTouch(frameNode);
     auto gestureHub = frameNode->GetOrCreateGestureEventHub();
 
@@ -865,8 +854,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPatternInitOnTouchEvent0
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPatternToJsonValue001, TestSize.Level1)
 {
     SecurityComponentPattern pattern;
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, BUTTON_TYPE_NULL, V2::LOCATION_BUTTON_ETS_TAG);
     pattern.frameNode_ = frameNode;
     auto jsonNode = JsonUtil::Create(true);
     pattern.ToJsonValue(jsonNode, filter);
@@ -882,9 +870,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPatternToJsonValue001, T
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPatternToJsonValue002, TestSize.Level1)
 {
     SecurityComponentPattern pattern;
-    RefPtr<FrameNode> frameNode =
-        CreateSecurityComponent(static_cast<int32_t>(SecurityComponentDescription::TEXT_NULL),
-        0, 0, V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(
+        static_cast<int32_t>(SecurityComponentDescription::TEXT_NULL), 0, 0, V2::LOCATION_BUTTON_ETS_TAG);
     pattern.frameNode_ = frameNode;
     auto jsonNode = JsonUtil::Create(true);
     pattern.ToJsonValue(jsonNode, filter);
@@ -900,9 +887,8 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPatternToJsonValue002, T
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPatternToJsonValue003, TestSize.Level1)
 {
     SecurityComponentPattern pattern;
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0,
-        static_cast<int32_t>(SecurityComponentIconStyle::ICON_NULL),
-        0, V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(
+        0, static_cast<int32_t>(SecurityComponentIconStyle::ICON_NULL), 0, V2::LOCATION_BUTTON_ETS_TAG);
     pattern.frameNode_ = frameNode;
     auto jsonNode = JsonUtil::Create(true);
     pattern.ToJsonValue(jsonNode, filter);
@@ -917,8 +903,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentPatternToJsonValue003, T
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLayoutAlgorithmGetChildWrapper001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        0, V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, 0, V2::LOCATION_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     auto buttonWrapper = CreateLayoutWrapper(frameNode);
     buttonWrapper->currentChildCount_ = 1;
@@ -936,8 +921,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLayoutAlgorithmGetChildW
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLayoutAlgorithmUpdateChildPosition001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        0, V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, 0, V2::LOCATION_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     auto layoutWrapper = CreateLayoutWrapper(frameNode);
     auto textNode = FrameNode::CreateFrameNode(
@@ -1355,8 +1339,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLayoutAlgorithmUpdateVer
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLayoutAlgorithmUpdateHorizontalOffset001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        0, V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, 0, V2::LOCATION_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     auto layoutWrapperNode = CreateLayoutWrapper(frameNode);
     auto layoutWrapper = reinterpret_cast<LayoutWrapper*>(Referenced::RawPtr(layoutWrapperNode));
@@ -1391,8 +1374,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLayoutAlgorithmUpdateHor
  */
 HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLayoutAlgorithmGetTextDirection001, TestSize.Level1)
 {
-    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0,
-        0, V2::LOCATION_BUTTON_ETS_TAG);
+    RefPtr<FrameNode> frameNode = CreateSecurityComponent(0, 0, 0, V2::LOCATION_BUTTON_ETS_TAG);
     ASSERT_NE(frameNode, nullptr);
     auto textNode = GetSecCompChildNode(frameNode, V2::TEXT_ETS_TAG);
     ASSERT_NE(textNode, nullptr);
@@ -1403,7 +1385,7 @@ HWTEST_F(SecurityComponentModelTestNg, SecurityComponentLayoutAlgorithmGetTextDi
 
     auto buttonAlgorithm = AceType::MakeRefPtr<SecurityComponentLayoutAlgorithm>();
     ASSERT_NE(buttonAlgorithm, nullptr);
-    
+
     textLayoutProperty->UpdateContent("test");
     EXPECT_EQ(buttonAlgorithm->GetTextDirection(layoutWrapper), TextDirection::LTR);
 

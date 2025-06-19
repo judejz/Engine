@@ -30,29 +30,28 @@ public:
     void EnableAutoSync(bool enable) override;
 
     // delete specified device's watermark
-    int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash) override;
+    int EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash) override;
 
     // delete specified device's and table's watermark
-    int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash,
-        const std::string &tableName) override;
+    int EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash, const std::string& tableName) override;
 
     // Local data changed callback
     void LocalDataChanged(int notifyEvent) override;
 
     // Remote data changed callback
-    void RemoteDataChanged(const std::string &device) override;
+    void RemoteDataChanged(const std::string& device) override;
 
-    void RemoteDeviceOffline(const std::string &device) override;
+    void RemoteDeviceOffline(const std::string& device) override;
 
     // Set stale data wipe policy
     int SetStaleDataWipePolicy(WipePolicy policy) override;
 
 protected:
     // Create a sync engine, if has memory error, will return nullptr.
-    ISyncEngine *CreateSyncEngine() override;
+    ISyncEngine* CreateSyncEngine() override;
 
     // Add a Sync Operation, after call this function, the operation will be start
-    void AddSyncOperation([[gnu::unused]] ISyncEngine *engine, SyncOperation *operation) override;
+    void AddSyncOperation([[gnu::unused]] ISyncEngine* engine, SyncOperation* operation) override;
 
     // Used to set to the SyncOperation Onkill
     void SyncOperationKillCallbackInner(int syncId) override;

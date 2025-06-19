@@ -29,9 +29,9 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION,
 namespace OHOS {
 namespace Media {
 namespace {
-    constexpr int64_t ADJUST_US = 500;
-    constexpr int64_t US_PER_MS = 1000;
-}
+constexpr int64_t ADJUST_US = 500;
+constexpr int64_t US_PER_MS = 1000;
+} // namespace
 
 static ThreadPriority ConvertPriorityType(TaskPriority priority)
 {
@@ -52,11 +52,11 @@ static ThreadPriority ConvertPriorityType(TaskPriority priority)
 static std::string TaskTypeConvert(TaskType type)
 {
     static const std::map<TaskType, std::string> table = {
-        {TaskType::GLOBAL, "G"},
-        {TaskType::VIDEO, "V"},
-        {TaskType::AUDIO, "A"},
-        {TaskType::SUBTITLE, "T"},
-        {TaskType::SINGLETON, "S"},
+        { TaskType::GLOBAL, "G" },
+        { TaskType::VIDEO, "V" },
+        { TaskType::AUDIO, "A" },
+        { TaskType::SUBTITLE, "T" },
+        { TaskType::SINGLETON, "S" },
     };
     auto it = table.find(type);
     if (it != table.end()) {
@@ -77,8 +77,8 @@ PipeLineThreadPool& PipeLineThreadPool::GetInstance()
     return instance;
 }
 
-std::shared_ptr<PipeLineThread> PipeLineThreadPool::FindThread(const std::string &groupId,
-    TaskType taskType, TaskPriority priority)
+std::shared_ptr<PipeLineThread> PipeLineThreadPool::FindThread(
+    const std::string& groupId, TaskType taskType, TaskPriority priority)
 {
     AutoLock lock(mutex_);
     if (workerGroupMap.find(groupId) == workerGroupMap.end()) {
@@ -95,7 +95,7 @@ std::shared_ptr<PipeLineThread> PipeLineThreadPool::FindThread(const std::string
     return newThread;
 }
 
-void PipeLineThreadPool::DestroyThread(const std::string &groupId)
+void PipeLineThreadPool::DestroyThread(const std::string& groupId)
 {
     MEDIA_LOG_I("DestroyThread groupId:" PUBLIC_LOG_S, groupId.c_str());
     std::shared_ptr<std::list<std::shared_ptr<PipeLineThread>>> threadList;
@@ -166,7 +166,7 @@ void PipeLineThread::Run()
                 break;
             }
             int64_t nextJobUs = INT64_MAX;
-            for (auto task: taskList_) {
+            for (auto task : taskList_) {
                 int64_t taskJobUs = task->NextJobUs();
                 if (taskJobUs == -1) {
                     continue;
@@ -201,8 +201,7 @@ void PipeLineThread::RemoveTask(std::shared_ptr<TaskInner> task)
     {
         AutoLock lock(mutex_);
         taskList_.remove(task);
-        FALSE_LOG_MSG(!taskList_.empty(),
-         "PipeLineThread " PUBLIC_LOG_S " remove all Task", name_.c_str());
+        FALSE_LOG_MSG(!taskList_.empty(), "PipeLineThread " PUBLIC_LOG_S " remove all Task", name_.c_str());
     }
     if (type_ == TaskType::SINGLETON) {
         PipeLineThreadPool::GetInstance().DestroyThread(name_);

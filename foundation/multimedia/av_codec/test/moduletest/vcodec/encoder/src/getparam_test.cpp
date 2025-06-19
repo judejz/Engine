@@ -22,14 +22,14 @@
 #include "avcodec_codec_name.h"
 #include "native_avcapability.h"
 namespace {
-OH_AVCodec *venc_ = NULL;
-OH_AVCapability *cap = nullptr;
-OH_AVCapability *cap_hevc = nullptr;
+OH_AVCodec* venc_ = NULL;
+OH_AVCapability* cap = nullptr;
+OH_AVCapability* cap_hevc = nullptr;
 constexpr uint32_t CODEC_NAME_SIZE = 128;
 constexpr uint32_t DEFAULT_BITRATE = 1000000;
 char g_codecName[CODEC_NAME_SIZE] = {};
 char g_codecNameHEVC[CODEC_NAME_SIZE] = {};
-const char *INP_DIR_720 = "/data/test/media/1280_720_nv.yuv";
+const char* INP_DIR_720 = "/data/test/media/1280_720_nv.yuv";
 constexpr uint32_t DEFAULT_WIDTH = 1280;
 constexpr uint32_t DEFAULT_HEIGHT = 720;
 } // namespace
@@ -57,12 +57,12 @@ using namespace testing::ext;
 void HwEncGetParamNdkTest::SetUpTestCase()
 {
     cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
-    const char *tmpCodecName = OH_AVCapability_GetName(cap);
+    const char* tmpCodecName = OH_AVCapability_GetName(cap);
     if (memcpy_s(g_codecName, sizeof(g_codecName), tmpCodecName, strlen(tmpCodecName)) != 0)
         cout << "memcpy failed" << endl;
     cout << "codecname: " << g_codecName << endl;
     cap_hevc = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true, HARDWARE);
-    const char *tmpCodecNameHevc = OH_AVCapability_GetName(cap_hevc);
+    const char* tmpCodecNameHevc = OH_AVCapability_GetName(cap_hevc);
     if (memcpy_s(g_codecNameHEVC, sizeof(g_codecNameHEVC), tmpCodecNameHevc, strlen(tmpCodecNameHevc)) != 0)
         cout << "memcpy failed" << endl;
     cout << "codecname_hevc: " << g_codecNameHEVC << endl;
@@ -172,4 +172,4 @@ HWTEST_F(HwEncGetParamNdkTest, VIDEO_ENCODE_MSE_QP_0400, TestSize.Level0)
     vEncSample->WaitForEOS();
     ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
 }
-}
+} // namespace

@@ -88,9 +88,8 @@ void ResetLoadingProgressForegroundColor(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUILoadingProgressModifier* GetLoadingProgressModifier()
 {
-    static const ArkUILoadingProgressModifier modifier = {
-        GetLoadingProgressColor, SetLoadingProgressColor, ResetLoadingProgressColor,
-        GetEnableLoading, SetEnableLoading, ResetEnableLoading,
+    static const ArkUILoadingProgressModifier modifier = { GetLoadingProgressColor, SetLoadingProgressColor,
+        ResetLoadingProgressColor, GetEnableLoading, SetEnableLoading, ResetEnableLoading,
         SetLoadingProgressForegroundColor, ResetLoadingProgressForegroundColor };
 
     return &modifier;
@@ -98,9 +97,8 @@ const ArkUILoadingProgressModifier* GetLoadingProgressModifier()
 
 const CJUILoadingProgressModifier* GetCJUILoadingProgressModifier()
 {
-    static const CJUILoadingProgressModifier modifier = {
-        GetLoadingProgressColor, SetLoadingProgressColor, ResetLoadingProgressColor,
-        GetEnableLoading, SetEnableLoading, ResetEnableLoading,
+    static const CJUILoadingProgressModifier modifier = { GetLoadingProgressColor, SetLoadingProgressColor,
+        ResetLoadingProgressColor, GetEnableLoading, SetEnableLoading, ResetEnableLoading,
         SetLoadingProgressForegroundColor, ResetLoadingProgressForegroundColor };
 
     return &modifier;

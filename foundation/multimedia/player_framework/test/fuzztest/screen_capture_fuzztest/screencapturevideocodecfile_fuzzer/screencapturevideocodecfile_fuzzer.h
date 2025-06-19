@@ -33,10 +33,10 @@ class ScreenCaptureVideoCodecFileFuzzer : public TestScreenCapture {
 public:
     ScreenCaptureVideoCodecFileFuzzer();
     ~ScreenCaptureVideoCodecFileFuzzer();
-    bool FuzzScreenCaptureVideoCodecFile(uint8_t *data, size_t size);
+    bool FuzzScreenCaptureVideoCodecFile(uint8_t* data, size_t size);
     std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
 };
 } // namespace Media
-bool FuzzTestScreenCaptureVideoCodecFile(uint8_t *data, size_t size);
+bool FuzzTestScreenCaptureVideoCodecFile(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

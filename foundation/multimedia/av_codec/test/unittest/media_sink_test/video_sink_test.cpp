@@ -27,11 +27,9 @@ using namespace Pipeline;
 
 class TestEventReceiver : public EventReceiver {
 public:
-    explicit TestEventReceiver()
-    {
-    }
+    explicit TestEventReceiver() {}
 
-    void OnEvent(const Event &event)
+    void OnEvent(const Event& event)
     {
         (void)event;
     }
@@ -165,6 +163,6 @@ HWTEST(TestVideoSink, do_sync_write_eos, TestSize.Level1)
     float speed = 0;
     videoSink->GetSpeed(speed);
 }
-}  // namespace Test
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Test
+} // namespace Media
+} // namespace OHOS

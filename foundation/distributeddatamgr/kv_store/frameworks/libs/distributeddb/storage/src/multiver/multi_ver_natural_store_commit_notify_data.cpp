@@ -19,13 +19,9 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-MultiVerNaturalStoreCommitNotifyData::MultiVerNaturalStoreCommitNotifyData(MultiVerNaturalStore *db,
-    const CommitID &startCommitID, const CommitID &endCommitID, Version curVersion)
-    : db_(db),
-      startCommitID_(startCommitID),
-      endCommitID_(endCommitID),
-      isFilled_(false),
-      version_(curVersion)
+MultiVerNaturalStoreCommitNotifyData::MultiVerNaturalStoreCommitNotifyData(
+    MultiVerNaturalStore* db, const CommitID& startCommitID, const CommitID& endCommitID, Version curVersion)
+    : db_(db), startCommitID_(startCommitID), endCommitID_(endCommitID), isFilled_(false), version_(curVersion)
 {}
 
 MultiVerNaturalStoreCommitNotifyData::~MultiVerNaturalStoreCommitNotifyData()
@@ -37,7 +33,7 @@ MultiVerNaturalStoreCommitNotifyData::~MultiVerNaturalStoreCommitNotifyData()
     db_ = nullptr;
 }
 
-const std::list<Entry> MultiVerNaturalStoreCommitNotifyData::GetInsertedEntries(int &errCode) const
+const std::list<Entry> MultiVerNaturalStoreCommitNotifyData::GetInsertedEntries(int& errCode) const
 {
     errCode = FillInnerData();
     if (errCode != E_OK) {
@@ -46,7 +42,7 @@ const std::list<Entry> MultiVerNaturalStoreCommitNotifyData::GetInsertedEntries(
     return diffData_.inserted;
 }
 
-const std::list<Entry> MultiVerNaturalStoreCommitNotifyData::GetUpdatedEntries(int &errCode) const
+const std::list<Entry> MultiVerNaturalStoreCommitNotifyData::GetUpdatedEntries(int& errCode) const
 {
     errCode = FillInnerData();
     if (errCode != E_OK) {
@@ -55,7 +51,7 @@ const std::list<Entry> MultiVerNaturalStoreCommitNotifyData::GetUpdatedEntries(i
     return diffData_.updated;
 }
 
-const std::list<Entry> MultiVerNaturalStoreCommitNotifyData::GetDeletedEntries(int &errCode) const
+const std::list<Entry> MultiVerNaturalStoreCommitNotifyData::GetDeletedEntries(int& errCode) const
 {
     errCode = FillInnerData();
     if (errCode != E_OK) {
@@ -79,10 +75,7 @@ bool MultiVerNaturalStoreCommitNotifyData::IsChangedDataEmpty() const
     if (errCode != E_OK) {
         LOGE("Failed to fill inner data in IsEmpty(), err:%d", errCode);
     }
-    return !diffData_.isCleared &&
-        diffData_.inserted.empty() &&
-        diffData_.updated.empty() &&
-        diffData_.deleted.empty();
+    return !diffData_.isCleared && diffData_.inserted.empty() && diffData_.updated.empty() && diffData_.deleted.empty();
 }
 
 int MultiVerNaturalStoreCommitNotifyData::FillInnerData() const
@@ -106,5 +99,5 @@ int MultiVerNaturalStoreCommitNotifyData::FillInnerData() const
 }
 
 DEFINE_OBJECT_TAG_FACILITIES(MultiVerNaturalStoreCommitNotifyData)
-}
+} // namespace DistributedDB
 #endif

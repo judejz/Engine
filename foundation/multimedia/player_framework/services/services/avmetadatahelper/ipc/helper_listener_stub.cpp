@@ -21,7 +21,7 @@
 #include "media_parcel.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_METADATA, "HelperListenerStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_METADATA, "HelperListenerStub" };
 }
 
 namespace OHOS {
@@ -36,12 +36,11 @@ HelperListenerStub::~HelperListenerStub()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int HelperListenerStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int HelperListenerStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     auto remoteDescriptor = data.ReadInterfaceToken();
-    CHECK_AND_RETURN_RET_LOG(HelperListenerStub::GetDescriptor() == remoteDescriptor,
-        MSERR_INVALID_OPERATION, "Invalid descriptor");
+    CHECK_AND_RETURN_RET_LOG(
+        HelperListenerStub::GetDescriptor() == remoteDescriptor, MSERR_INVALID_OPERATION, "Invalid descriptor");
 
     switch (code) {
         case HelperListenerMsg::ON_INFO: {
@@ -51,7 +50,7 @@ int HelperListenerStub::OnRemoteRequest(uint32_t code, MessageParcel &data, Mess
             (void)MediaParcel::Unmarshalling(data, format);
             std::string info = format.Stringify();
             MEDIA_LOGI("0x%{public}06" PRIXPTR " listen on info type: %{public}d extra %{public}d, format %{public}s",
-                       FAKE_POINTER(this), type, extra, info.c_str());
+                FAKE_POINTER(this), type, extra, info.c_str());
             OnInfo(static_cast<HelperOnInfoType>(type), extra, format);
             return MSERR_OK;
         }
@@ -77,21 +76,21 @@ void HelperListenerStub::OnError(HelperErrorType errorType, int32_t errorCode)
     cb->OnError(errorCode, errorMsg);
 }
 
-void HelperListenerStub::OnInfo(HelperOnInfoType type, int32_t extra, const Format &infoBody)
+void HelperListenerStub::OnInfo(HelperOnInfoType type, int32_t extra, const Format& infoBody)
 {
     std::shared_ptr<HelperCallback> cb = callback_.lock();
     CHECK_AND_RETURN(cb != nullptr);
     cb->OnInfo(type, extra, infoBody);
 }
 
-void HelperListenerStub::OnError(int32_t errorCode, const std::string &errorMsg)
+void HelperListenerStub::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     std::shared_ptr<HelperCallback> cb = callback_.lock();
     CHECK_AND_RETURN(cb != nullptr);
     cb->OnError(errorCode, errorMsg);
 }
 
-void HelperListenerStub::SetHelperCallback(const std::weak_ptr<HelperCallback> &callback)
+void HelperListenerStub::SetHelperCallback(const std::weak_ptr<HelperCallback>& callback)
 {
     callback_ = callback;
 }

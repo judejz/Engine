@@ -19,8 +19,8 @@
 #include "db_common.h"
 
 namespace DistributedDB {
-std::string CloudSyncLogTableManager::CalcPrimaryKeyHash(const std::string &references, const TableInfo &table,
-    const std::string &identity)
+std::string CloudSyncLogTableManager::CalcPrimaryKeyHash(
+    const std::string& references, const TableInfo& table, const std::string& identity)
 {
     (void)identity;
     std::string sql;
@@ -31,22 +31,22 @@ std::string CloudSyncLogTableManager::CalcPrimaryKeyHash(const std::string &refe
             std::string collateStr = std::to_string(static_cast<uint32_t>(CollateType::COLLATE_NONE));
             // we use _rowid_ to reference sqlite inner rowid to avoid rowid is a user defined column,
             // user can't create distributed table with column named "_rowid_"
-            sql = "calc_hash(" + references + "'" + std::string(DBConstant::SQLITE_INNER_ROWID) + "', " +
-                collateStr + ")";
+            sql = "calc_hash(" + references + "'" + std::string(DBConstant::SQLITE_INNER_ROWID) + "', " + collateStr +
+                  ")";
         } else {
             if (fieldInfos.find(pkName) == fieldInfos.end()) {
                 return sql;
             }
             std::string collateStr = std::to_string(static_cast<uint32_t>(fieldInfos.at(pkName).GetCollateType()));
-            sql = "calc_hash(" + references + "'" + pkName  + "', " + collateStr + ")";
+            sql = "calc_hash(" + references + "'" + pkName + "', " + collateStr + ")";
         }
-    }  else {
+    } else {
         std::set<std::string> primaryKeySet; // we need sort primary key by upper name
-        for (const auto &it : table.GetPrimaryKey()) {
+        for (const auto& it : table.GetPrimaryKey()) {
             primaryKeySet.emplace(DBCommon::ToUpperCase(it.second));
         }
         sql = "calc_hash(";
-        for (const auto &it : primaryKeySet) {
+        for (const auto& it : primaryKeySet) {
             if (fieldInfos.find(it) == fieldInfos.end()) {
                 return sql;
             }
@@ -60,25 +60,24 @@ std::string CloudSyncLogTableManager::CalcPrimaryKeyHash(const std::string &refe
     return sql;
 }
 
-void CloudSyncLogTableManager::GetIndexSql(const TableInfo &table, std::vector<std::string> &schema)
+void CloudSyncLogTableManager::GetIndexSql(const TableInfo& table, std::vector<std::string>& schema)
 {
     const std::string tableName = GetLogTableName(table);
 
-    std::string indexTimestampFlagGid = "CREATE INDEX IF NOT EXISTS " + tableName +
-        "_cloud_time_flag_gid_index ON " + tableName + "(timestamp, flag, cloud_gid);";
-    std::string indexGid = "CREATE INDEX IF NOT EXISTS " + tableName +
-        "_cloud_gid_index ON " + tableName + "(cloud_gid);";
-    std::string indexDataKey = "CREATE INDEX IF NOT EXISTS " + tableName +
-        "_data_key_index ON " + tableName + "(data_key);";
-    std::string indexCursor = "CREATE INDEX IF NOT EXISTS " + tableName +
-        "_cursor_index ON " + tableName + "(cursor);";
+    std::string indexTimestampFlagGid = "CREATE INDEX IF NOT EXISTS " + tableName + "_cloud_time_flag_gid_index ON " +
+                                        tableName + "(timestamp, flag, cloud_gid);";
+    std::string indexGid =
+        "CREATE INDEX IF NOT EXISTS " + tableName + "_cloud_gid_index ON " + tableName + "(cloud_gid);";
+    std::string indexDataKey =
+        "CREATE INDEX IF NOT EXISTS " + tableName + "_data_key_index ON " + tableName + "(data_key);";
+    std::string indexCursor = "CREATE INDEX IF NOT EXISTS " + tableName + "_cursor_index ON " + tableName + "(cursor);";
     schema.emplace_back(indexTimestampFlagGid);
     schema.emplace_back(indexGid);
     schema.emplace_back(indexDataKey);
     schema.emplace_back(indexCursor);
 }
 
-std::string CloudSyncLogTableManager::GetPrimaryKeySql(const TableInfo &table)
+std::string CloudSyncLogTableManager::GetPrimaryKeySql(const TableInfo& table)
 {
     auto primaryKey = table.GetPrimaryKey();
     if (primaryKey[0] == CloudDbConstant::ROW_ID_FIELD_NAME) {
@@ -88,7 +87,7 @@ std::string CloudSyncLogTableManager::GetPrimaryKeySql(const TableInfo &table)
 }
 
 // The parameter "identity" is a hash string that identifies a device. The same for the next two functions.
-std::string CloudSyncLogTableManager::GetInsertTrigger(const TableInfo &table, const std::string &identity)
+std::string CloudSyncLogTableManager::GetInsertTrigger(const TableInfo& table, const std::string& identity)
 {
     std::string logTblName = GetLogTableName(table);
     std::string tableName = table.GetTableName();
@@ -120,7 +119,7 @@ std::string CloudSyncLogTableManager::GetInsertTrigger(const TableInfo &table, c
     return insertTrigger;
 }
 
-std::string CloudSyncLogTableManager::GetUpdateTrigger(const TableInfo &table, const std::string &identity)
+std::string CloudSyncLogTableManager::GetUpdateTrigger(const TableInfo& table, const std::string& identity)
 {
     (void)identity;
     std::string logTblName = GetLogTableName(table);
@@ -150,7 +149,7 @@ std::string CloudSyncLogTableManager::GetUpdateTrigger(const TableInfo &table, c
     return updateTrigger;
 }
 
-std::string CloudSyncLogTableManager::GetDeleteTrigger(const TableInfo &table, const std::string &identity)
+std::string CloudSyncLogTableManager::GetDeleteTrigger(const TableInfo& table, const std::string& identity)
 {
     (void)identity;
     std::string logTblName = GetLogTableName(table);
@@ -164,9 +163,10 @@ std::string CloudSyncLogTableManager::GetDeleteTrigger(const TableInfo &table, c
     deleteTrigger += CloudStorageUtils::GetCursorIncSql(tableName) + "\n";
     deleteTrigger += "\t UPDATE " + GetLogTableName(table);
     deleteTrigger += " SET data_key=-1,";
-    uint32_t localDeleteFlag = static_cast<uint32_t>(LogInfoFlag::FLAG_DELETE) |
-        static_cast<uint32_t>(LogInfoFlag::FLAG_LOCAL);
-    deleteTrigger += "flag=(CASE WHEN cloud_gid='' THEN " + std::to_string(localDeleteFlag) + " ELSE " +
+    uint32_t localDeleteFlag =
+        static_cast<uint32_t>(LogInfoFlag::FLAG_DELETE) | static_cast<uint32_t>(LogInfoFlag::FLAG_LOCAL);
+    deleteTrigger +=
+        "flag=(CASE WHEN cloud_gid='' THEN " + std::to_string(localDeleteFlag) + " ELSE " +
         std::to_string(localDeleteFlag | static_cast<uint32_t>(LogInfoFlag::FLAG_DEVICE_CLOUD_CONSISTENCY)) + " END),";
     deleteTrigger += "timestamp=get_raw_sys_time()";
     if (!table.GetTrackerTable().GetTrackerColNames().empty()) {
@@ -184,7 +184,7 @@ std::string CloudSyncLogTableManager::GetDeleteTrigger(const TableInfo &table, c
     return deleteTrigger;
 }
 
-std::vector<std::string> CloudSyncLogTableManager::GetDropTriggers(const TableInfo &table)
+std::vector<std::string> CloudSyncLogTableManager::GetDropTriggers(const TableInfo& table)
 {
     std::vector<std::string> dropTriggers;
     std::string tableName = table.GetTableName();
@@ -200,4 +200,4 @@ std::vector<std::string> CloudSyncLogTableManager::GetDropTriggers(const TableIn
     }
     return dropTriggers;
 }
-} // DistributedDB
+} // namespace DistributedDB

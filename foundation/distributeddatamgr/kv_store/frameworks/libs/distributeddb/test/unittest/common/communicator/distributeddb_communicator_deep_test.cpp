@@ -31,16 +31,16 @@ using namespace testing::ext;
 using namespace DistributedDB;
 
 namespace {
-    EnvHandle g_envDeviceA;
-    EnvHandle g_envDeviceB;
-    EnvHandle g_envDeviceC;
-    ICommunicator *g_commAA = nullptr;
-    ICommunicator *g_commAB = nullptr;
-    ICommunicator *g_commBB = nullptr;
-    ICommunicator *g_commBC = nullptr;
-    ICommunicator *g_commCC = nullptr;
-    ICommunicator *g_commCA = nullptr;
-}
+EnvHandle g_envDeviceA;
+EnvHandle g_envDeviceB;
+EnvHandle g_envDeviceC;
+ICommunicator* g_commAA = nullptr;
+ICommunicator* g_commAB = nullptr;
+ICommunicator* g_commBB = nullptr;
+ICommunicator* g_commBC = nullptr;
+ICommunicator* g_commCC = nullptr;
+ICommunicator* g_commCA = nullptr;
+} // namespace
 
 class DistributedDBCommunicatorDeepTest : public testing::Test {
 public:
@@ -112,7 +112,7 @@ void ReleaseAllCommunicator()
     g_envDeviceC.commAggrHandle->ReleaseCommunicator(g_commCA);
     g_commCA = nullptr;
 }
-}
+} // namespace
 
 void DistributedDBCommunicatorDeepTest::SetUp()
 {
@@ -142,14 +142,12 @@ void DistributedDBCommunicatorDeepTest::TearDown()
 HWTEST_F(DistributedDBCommunicatorDeepTest, WaitAndRetrySend001, TestSize.Level2)
 {
     // Preset
-    Message *msgForBB = nullptr;
-    g_commBB->RegOnMessageCallback([&msgForBB](const std::string &srcTarget, Message *inMsg) {
-        msgForBB = inMsg;
-    }, nullptr);
-    Message *msgForCA = nullptr;
-    g_commCA->RegOnMessageCallback([&msgForCA](const std::string &srcTarget, Message *inMsg) {
-        msgForCA = inMsg;
-    }, nullptr);
+    Message* msgForBB = nullptr;
+    g_commBB->RegOnMessageCallback(
+        [&msgForBB](const std::string& srcTarget, Message* inMsg) { msgForBB = inMsg; }, nullptr);
+    Message* msgForCA = nullptr;
+    g_commCA->RegOnMessageCallback(
+        [&msgForCA](const std::string& srcTarget, Message* inMsg) { msgForCA = inMsg; }, nullptr);
 
     /**
      * @tc.steps: step1. connect device A with device B
@@ -167,13 +165,13 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, WaitAndRetrySend001, TestSize.Level2
      * @tc.steps: step3. device A send message to device B using communicator AB
      * @tc.expected: step3. communicator BB received no message
      */
-    Message *msgForAB = BuildRegedTinyMessage();
+    Message* msgForAB = BuildRegedTinyMessage();
     ASSERT_NE(msgForAB, nullptr);
-    SendConfig conf = {true, false, 0};
+    SendConfig conf = { true, false, 0 };
     int errCode = g_commAB->SendMessage(DEVICE_NAME_B, msgForAB, conf);
     EXPECT_EQ(errCode, E_OK);
 
-    Message *msgForAA = BuildRegedTinyMessage();
+    Message* msgForAA = BuildRegedTinyMessage();
     ASSERT_NE(msgForAA, nullptr);
     errCode = g_commAA->SendMessage(DEVICE_NAME_C, msgForAA, conf);
     EXPECT_EQ(errCode, E_OK);
@@ -197,9 +195,9 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, WaitAndRetrySend001, TestSize.Level2
     AdapterStub::DisconnectAdapterStub(g_envDeviceA.adapterHandle, g_envDeviceB.adapterHandle);
 }
 
-static int CreateBufferThenAddIntoScheduler(SendTaskScheduler &scheduler, const std::string &dstTarget, Priority inPrio)
+static int CreateBufferThenAddIntoScheduler(SendTaskScheduler& scheduler, const std::string& dstTarget, Priority inPrio)
 {
-    SerialBuffer *eachBuff = new (std::nothrow) SerialBuffer();
+    SerialBuffer* eachBuff = new (std::nothrow) SerialBuffer();
     if (eachBuff == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
@@ -209,7 +207,7 @@ static int CreateBufferThenAddIntoScheduler(SendTaskScheduler &scheduler, const 
         eachBuff = nullptr;
         return errCode;
     }
-    SendTask task{eachBuff, dstTarget, nullptr, 0u};
+    SendTask task { eachBuff, dstTarget, nullptr, 0u };
     errCode = scheduler.AddSendTaskIntoSchedule(task, inPrio);
     if (errCode != E_OK) {
         delete eachBuff;
@@ -328,10 +326,9 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, SendSchedule001, TestSize.Level2)
 HWTEST_F(DistributedDBCommunicatorDeepTest, Fragment001, TestSize.Level2)
 {
     // Preset
-    Message *recvMsgForBB = nullptr;
-    g_commBB->RegOnMessageCallback([&recvMsgForBB](const std::string &srcTarget, Message *inMsg) {
-        recvMsgForBB = inMsg;
-    }, nullptr);
+    Message* recvMsgForBB = nullptr;
+    g_commBB->RegOnMessageCallback(
+        [&recvMsgForBB](const std::string& srcTarget, Message* inMsg) { recvMsgForBB = inMsg; }, nullptr);
 
     /**
      * @tc.steps: step1. connect device A with device B
@@ -343,9 +340,9 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, Fragment001, TestSize.Level2)
      * @tc.expected: step2. communicator BB received the message
      */
     const uint32_t dataLength = 13 * 1024 * 1024; // 13 MB, 1024 is scale
-    Message *sendMsgForAB = BuildRegedGiantMessage(dataLength);
+    Message* sendMsgForAB = BuildRegedGiantMessage(dataLength);
     ASSERT_NE(sendMsgForAB, nullptr);
-    SendConfig conf = {false, false, 0};
+    SendConfig conf = { false, false, 0 };
     int errCode = g_commAB->SendMessage(DEVICE_NAME_B, sendMsgForAB, conf);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(2600)); // Wait 2600 ms to make sure send done
@@ -356,11 +353,11 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, Fragment001, TestSize.Level2)
      * @tc.steps: step3. Compare received data with send data
      * @tc.expected: step3. equal
      */
-    Message *oriMsgForAB = BuildRegedGiantMessage(dataLength);
+    Message* oriMsgForAB = BuildRegedGiantMessage(dataLength);
     ASSERT_NE(oriMsgForAB, nullptr);
-    const RegedGiantObject *oriObjForAB = oriMsgForAB->GetObject<RegedGiantObject>();
+    const RegedGiantObject* oriObjForAB = oriMsgForAB->GetObject<RegedGiantObject>();
     ASSERT_NE(oriObjForAB, nullptr);
-    const RegedGiantObject *recvObjForBB = recvMsgForBB->GetObject<RegedGiantObject>();
+    const RegedGiantObject* recvObjForBB = recvMsgForBB->GetObject<RegedGiantObject>();
     ASSERT_NE(recvObjForBB, nullptr);
     bool isEqual = RegedGiantObject::CheckEqual(*oriObjForAB, *recvObjForBB);
     EXPECT_EQ(isEqual, true);
@@ -383,10 +380,9 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, Fragment001, TestSize.Level2)
 HWTEST_F(DistributedDBCommunicatorDeepTest, Fragment002, TestSize.Level2)
 {
     // Preset
-    Message *recvMsgForCC = nullptr;
-    g_commCC->RegOnMessageCallback([&recvMsgForCC](const std::string &srcTarget, Message *inMsg) {
-        recvMsgForCC = inMsg;
-    }, nullptr);
+    Message* recvMsgForCC = nullptr;
+    g_commCC->RegOnMessageCallback(
+        [&recvMsgForCC](const std::string& srcTarget, Message* inMsg) { recvMsgForCC = inMsg; }, nullptr);
 
     /**
      * @tc.steps: step1. connect device B with device C
@@ -404,9 +400,9 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, Fragment002, TestSize.Level2)
      * @tc.expected: step3. communicator CC not receive the message
      */
     uint32_t dataLength = 13 * 1024 * 1024; // 13 MB, 1024 is scale
-    Message *sendMsgForBC = BuildRegedGiantMessage(dataLength);
+    Message* sendMsgForBC = BuildRegedGiantMessage(dataLength);
     ASSERT_NE(sendMsgForBC, nullptr);
-    SendConfig conf = {false, false, 0};
+    SendConfig conf = { false, false, 0 };
     int errCode = g_commBC->SendMessage(DEVICE_NAME_C, sendMsgForBC, conf);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(2600)); // Wait 2600 ms to make sure send done
@@ -422,14 +418,14 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, Fragment002, TestSize.Level2)
      * @tc.expected: step5. communicator CC received the message, the length equal to the one that is second send
      */
     dataLength = 17 * 1024 * 1024; // 17 MB, 1024 is scale
-    Message *resendMsgForBC = BuildRegedGiantMessage(dataLength);
+    Message* resendMsgForBC = BuildRegedGiantMessage(dataLength);
     ASSERT_NE(resendMsgForBC, nullptr);
     errCode = g_commBC->SendMessage(DEVICE_NAME_C, resendMsgForBC, conf);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(3400)); // Wait 3400 ms to make sure send done
     ASSERT_NE(recvMsgForCC, nullptr);
     ASSERT_EQ(recvMsgForCC->GetMessageId(), REGED_GIANT_MSG_ID);
-    const RegedGiantObject *recvObjForCC = recvMsgForCC->GetObject<RegedGiantObject>();
+    const RegedGiantObject* recvObjForCC = recvMsgForCC->GetObject<RegedGiantObject>();
     ASSERT_NE(recvObjForCC, nullptr);
     EXPECT_EQ(dataLength, recvObjForCC->rawData_.size());
 
@@ -449,8 +445,8 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, Fragment002, TestSize.Level2)
 HWTEST_F(DistributedDBCommunicatorDeepTest, Fragment003, TestSize.Level3)
 {
     // Preset
-    std::atomic<int> count {0};
-    OnMessageCallback callback = [&count](const std::string &srcTarget, Message *inMsg) {
+    std::atomic<int> count { 0 };
+    OnMessageCallback callback = [&count](const std::string& srcTarget, Message* inMsg) {
         delete inMsg;
         inMsg = nullptr;
         count.fetch_add(1, std::memory_order_seq_cst);
@@ -475,16 +471,16 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, Fragment003, TestSize.Level3)
      * @tc.steps: step3. device A send message(registered and giant) to device B using communicator AB
      */
     uint32_t dataLength = 23 * 1024 * 1024; // 23 MB, 1024 is scale
-    Message *sendMsgForAB = BuildRegedGiantMessage(dataLength);
+    Message* sendMsgForAB = BuildRegedGiantMessage(dataLength);
     ASSERT_NE(sendMsgForAB, nullptr);
-    SendConfig conf = {false, false, 0};
+    SendConfig conf = { false, false, 0 };
     int errCode = g_commAB->SendMessage(DEVICE_NAME_B, sendMsgForAB, conf);
     EXPECT_EQ(errCode, E_OK);
 
     /**
      * @tc.steps: step4. device C send message(registered and giant) to device B using communicator CC
      */
-    Message *sendMsgForCC = BuildRegedGiantMessage(dataLength);
+    Message* sendMsgForCC = BuildRegedGiantMessage(dataLength);
     ASSERT_NE(sendMsgForCC, nullptr);
     errCode = g_commCC->SendMessage(DEVICE_NAME_B, sendMsgForCC, conf);
     EXPECT_EQ(errCode, E_OK);
@@ -496,7 +492,7 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, Fragment003, TestSize.Level3)
     g_envDeviceA.adapterHandle->SimulateSendBlockClear();
     g_envDeviceC.adapterHandle->SimulateSendBlockClear();
     std::this_thread::sleep_for(std::chrono::milliseconds(9200)); // Wait 9200 ms to make sure send done
-    EXPECT_EQ(count, 2); // 2 combined message received
+    EXPECT_EQ(count, 2);                                          // 2 combined message received
 
     // CleanUp
     AdapterStub::DisconnectAdapterStub(g_envDeviceA.adapterHandle, g_envDeviceB.adapterHandle);
@@ -515,10 +511,9 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, Fragment004, TestSize.Level2)
     /**
      * @tc.steps: step1. connect device A with device B
      */
-    Message *recvMsgForBB = nullptr;
-    g_commBB->RegOnMessageCallback([&recvMsgForBB](const std::string &srcTarget, Message *inMsg) {
-        recvMsgForBB = inMsg;
-    }, nullptr);
+    Message* recvMsgForBB = nullptr;
+    g_commBB->RegOnMessageCallback(
+        [&recvMsgForBB](const std::string& srcTarget, Message* inMsg) { recvMsgForBB = inMsg; }, nullptr);
     AdapterStub::ConnectAdapterStub(g_envDeviceA.adapterHandle, g_envDeviceB.adapterHandle);
     std::atomic<int> count = 0;
     g_envDeviceA.adapterHandle->ForkSendBytes([&count]() {
@@ -533,9 +528,9 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, Fragment004, TestSize.Level2)
      * @tc.expected: step2. communicator BB received the message
      */
     const uint32_t dataLength = 13 * 1024 * 1024; // 13 MB, 1024 is scale
-    Message *sendMsg = BuildRegedGiantMessage(dataLength);
+    Message* sendMsg = BuildRegedGiantMessage(dataLength);
     ASSERT_NE(sendMsg, nullptr);
-    SendConfig conf = {false, false, 0};
+    SendConfig conf = { false, false, 0 };
     int errCode = g_commAB->SendMessage(DEVICE_NAME_B, sendMsg, conf);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::seconds(1)); // Wait 1s to make sure send done
@@ -548,11 +543,11 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, Fragment004, TestSize.Level2)
      * @tc.steps: step3. Compare received data with send data
      * @tc.expected: step3. equal
      */
-    Message *oriMsgForAB = BuildRegedGiantMessage(dataLength);
+    Message* oriMsgForAB = BuildRegedGiantMessage(dataLength);
     ASSERT_NE(oriMsgForAB, nullptr);
-    auto *recvObjForBB = recvMsgForBB->GetObject<RegedGiantObject>();
+    auto* recvObjForBB = recvMsgForBB->GetObject<RegedGiantObject>();
     ASSERT_NE(recvObjForBB, nullptr);
-    auto *oriObjForAB = oriMsgForAB->GetObject<RegedGiantObject>();
+    auto* oriObjForAB = oriMsgForAB->GetObject<RegedGiantObject>();
     ASSERT_NE(oriObjForAB, nullptr);
     bool isEqual = RegedGiantObject::CheckEqual(*oriObjForAB, *recvObjForBB);
     EXPECT_EQ(isEqual, true);
@@ -579,7 +574,7 @@ void ClearPreviousTestCaseInfluence()
     AdapterStub::DisconnectAdapterStub(g_envDeviceC.adapterHandle, g_envDeviceA.adapterHandle);
     AllocAllCommunicator();
 }
-}
+} // namespace
 
 /**
  * @tc.name: ReliableOnline 001
@@ -592,8 +587,8 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, ReliableOnline001, TestSize.Level2)
 {
     // Preset
     ClearPreviousTestCaseInfluence();
-    std::atomic<int> count {0};
-    OnConnectCallback callback = [&count](const std::string &target, bool isConnect) {
+    std::atomic<int> count { 0 };
+    OnConnectCallback callback = [&count](const std::string& target, bool isConnect) {
         if (isConnect) {
             count.fetch_add(1, std::memory_order_seq_cst);
         }
@@ -624,7 +619,7 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, ReliableOnline001, TestSize.Level2)
      * @tc.expected: step3. no communicator received the online callback
      */
     std::this_thread::sleep_for(std::chrono::seconds(7)); // Wait 7 s to make sure quiet
-    EXPECT_EQ(count, 0); // no online callback received
+    EXPECT_EQ(count, 0);                                  // no online callback received
 
     /**
      * @tc.steps: step4. device A and device B and device C not simulate send total loss
@@ -633,7 +628,7 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, ReliableOnline001, TestSize.Level2)
     g_envDeviceB.adapterHandle->SimulateSendTotalLossClear();
     g_envDeviceC.adapterHandle->SimulateSendTotalLossClear();
     std::this_thread::sleep_for(std::chrono::seconds(7)); // Wait 7 s to make sure send done
-    EXPECT_EQ(count, 6); // 6 online callback received in total
+    EXPECT_EQ(count, 6);                                  // 6 online callback received in total
 
     // CleanUp
     AdapterStub::DisconnectAdapterStub(g_envDeviceA.adapterHandle, g_envDeviceB.adapterHandle);
@@ -700,7 +695,7 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, NetworkAdapter001, TestSize.Level1)
         res.push_back(deviceInfos);
         return res;
     });
-    EXPECT_CALL(*processCommunicator, IsSameProcessLabelStartedOnPeerDevice).WillRepeatedly([](const DeviceInfos &) {
+    EXPECT_CALL(*processCommunicator, IsSameProcessLabelStartedOnPeerDevice).WillRepeatedly([](const DeviceInfos&) {
         return false;
     });
     EXPECT_EQ(adapter->StartAdapter(), E_OK);
@@ -722,17 +717,13 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, NetworkAdapter002, TestSize.Level1)
      * @tc.steps: step1. processCommunicator return 0 mtu
      * @tc.expected: step1. adapter will adjust to min mtu
      */
-    EXPECT_CALL(*processCommunicator, GetMtuSize).WillRepeatedly([]() {
-        return 0u;
-    });
+    EXPECT_CALL(*processCommunicator, GetMtuSize).WillRepeatedly([]() { return 0u; });
     EXPECT_EQ(adapter->GetMtuSize(), DBConstant::MIN_MTU_SIZE);
     /**
      * @tc.steps: step2. processCommunicator return 2 max mtu
      * @tc.expected: step2. adapter will return min mtu util re make
      */
-    EXPECT_CALL(*processCommunicator, GetMtuSize).WillRepeatedly([]() {
-        return 2 * DBConstant::MAX_MTU_SIZE;
-    });
+    EXPECT_CALL(*processCommunicator, GetMtuSize).WillRepeatedly([]() { return 2 * DBConstant::MAX_MTU_SIZE; });
     EXPECT_EQ(adapter->GetMtuSize(), DBConstant::MIN_MTU_SIZE);
     adapter = std::make_shared<NetworkAdapter>("label", processCommunicator);
     EXPECT_EQ(adapter->GetMtuSize(), DBConstant::MAX_MTU_SIZE);
@@ -753,17 +744,13 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, NetworkAdapter003, TestSize.Level1)
      * @tc.steps: step1. processCommunicator return 0 timeout
      * @tc.expected: step1. adapter will adjust to min timeout
      */
-    EXPECT_CALL(*processCommunicator, GetTimeout).WillRepeatedly([]() {
-        return 0u;
-    });
+    EXPECT_CALL(*processCommunicator, GetTimeout).WillRepeatedly([]() { return 0u; });
     EXPECT_EQ(adapter->GetTimeout(), DBConstant::MIN_TIMEOUT);
     /**
      * @tc.steps: step2. processCommunicator return 2 max timeout
      * @tc.expected: step2. adapter will adjust to max timeout
      */
-    EXPECT_CALL(*processCommunicator, GetTimeout).WillRepeatedly([]() {
-        return 2 * DBConstant::MAX_TIMEOUT;
-    });
+    EXPECT_CALL(*processCommunicator, GetTimeout).WillRepeatedly([]() { return 2 * DBConstant::MAX_TIMEOUT; });
     EXPECT_EQ(adapter->GetTimeout(), DBConstant::MAX_TIMEOUT);
 }
 
@@ -779,7 +766,7 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, NetworkAdapter004, TestSize.Level1)
     auto processCommunicator = std::make_shared<MockProcessCommunicator>();
     auto adapter = std::make_shared<NetworkAdapter>("label", processCommunicator);
 
-    EXPECT_CALL(*processCommunicator, SendData).WillRepeatedly([](const DeviceInfos &, const uint8_t *, uint32_t) {
+    EXPECT_CALL(*processCommunicator, SendData).WillRepeatedly([](const DeviceInfos&, const uint8_t*, uint32_t) {
         return OK;
     });
     /**
@@ -798,36 +785,31 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, NetworkAdapter004, TestSize.Level1)
 }
 
 namespace {
-void InitAdapter(const std::shared_ptr<NetworkAdapter> &adapter,
-    const std::shared_ptr<MockProcessCommunicator> &processCommunicator,
-    OnDataReceive &onDataReceive, OnDeviceChange &onDataChange)
+void InitAdapter(const std::shared_ptr<NetworkAdapter>& adapter,
+    const std::shared_ptr<MockProcessCommunicator>& processCommunicator, OnDataReceive& onDataReceive,
+    OnDeviceChange& onDataChange)
 {
-    EXPECT_CALL(*processCommunicator, Stop).WillRepeatedly([]() {
+    EXPECT_CALL(*processCommunicator, Stop).WillRepeatedly([]() { return OK; });
+    EXPECT_CALL(*processCommunicator, Start).WillRepeatedly([](const std::string&) { return OK; });
+    EXPECT_CALL(*processCommunicator, RegOnDataReceive).WillRepeatedly([&onDataReceive](const OnDataReceive& callback) {
+        onDataReceive = callback;
         return OK;
     });
-    EXPECT_CALL(*processCommunicator, Start).WillRepeatedly([](const std::string &) {
-        return OK;
-    });
-    EXPECT_CALL(*processCommunicator, RegOnDataReceive).WillRepeatedly(
-        [&onDataReceive](const OnDataReceive &callback) {
-            onDataReceive = callback;
-            return OK;
-    });
-    EXPECT_CALL(*processCommunicator, RegOnDeviceChange).WillRepeatedly(
-        [&onDataChange](const OnDeviceChange &callback) {
+    EXPECT_CALL(*processCommunicator, RegOnDeviceChange)
+        .WillRepeatedly([&onDataChange](const OnDeviceChange& callback) {
             onDataChange = callback;
             return OK;
-    });
+        });
     EXPECT_CALL(*processCommunicator, GetRemoteOnlineDeviceInfosList).WillRepeatedly([]() {
         std::vector<DeviceInfos> res;
         return res;
     });
-    EXPECT_CALL(*processCommunicator, IsSameProcessLabelStartedOnPeerDevice).WillRepeatedly([](const DeviceInfos &) {
+    EXPECT_CALL(*processCommunicator, IsSameProcessLabelStartedOnPeerDevice).WillRepeatedly([](const DeviceInfos&) {
         return false;
     });
     EXPECT_EQ(adapter->StartAdapter(), E_OK);
 }
-}
+} // namespace
 /**
  * @tc.name: NetworkAdapter005
  * @tc.desc: Test networkAdapter receive data func
@@ -853,22 +835,19 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, NetworkAdapter005, TestSize.Level1)
     /**
      * @tc.steps: step2. adapter recv data with no permission
      */
-    EXPECT_CALL(*processCommunicator, CheckAndGetDataHeadInfo).WillRepeatedly(
-        [](const uint8_t *, uint32_t, uint32_t &, std::vector<std::string> &) {
-        return NO_PERMISSION;
-    });
+    EXPECT_CALL(*processCommunicator, CheckAndGetDataHeadInfo)
+        .WillRepeatedly([](const uint8_t*, uint32_t, uint32_t&, std::vector<std::string>&) { return NO_PERMISSION; });
     onDataReceive(deviceInfos, data.get(), 1);
-    EXPECT_CALL(*processCommunicator, CheckAndGetDataHeadInfo).WillRepeatedly(
-        [](const uint8_t *, uint32_t, uint32_t &, std::vector<std::string> &userIds) {
+    EXPECT_CALL(*processCommunicator, CheckAndGetDataHeadInfo)
+        .WillRepeatedly([](const uint8_t*, uint32_t, uint32_t&, std::vector<std::string>& userIds) {
             userIds.emplace_back("1");
             return OK;
-    });
+        });
     /**
      * @tc.steps: step3. adapter recv data with no callback
      */
     onDataReceive(deviceInfos, data.get(), 1);
-    adapter->RegBytesReceiveCallback([](const std::string &, const uint8_t *, uint32_t, const std::string &) {
-    }, nullptr);
+    adapter->RegBytesReceiveCallback([](const std::string&, const uint8_t*, uint32_t, const std::string&) {}, nullptr);
     onDataReceive(deviceInfos, data.get(), 1);
     RuntimeContext::GetInstance()->StopTaskPool();
 }
@@ -896,22 +875,21 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, NetworkAdapter006, TestSize.Level1)
     /**
      * @tc.steps: step2. onDeviceChange with same process
      */
-    EXPECT_CALL(*processCommunicator, IsSameProcessLabelStartedOnPeerDevice).WillRepeatedly([](const DeviceInfos &) {
+    EXPECT_CALL(*processCommunicator, IsSameProcessLabelStartedOnPeerDevice).WillRepeatedly([](const DeviceInfos&) {
         return true;
     });
     onDeviceChange(deviceInfos, true);
-    adapter->RegTargetChangeCallback([](const std::string &, bool) {
-    }, nullptr);
+    adapter->RegTargetChangeCallback([](const std::string&, bool) {}, nullptr);
     onDeviceChange(deviceInfos, false);
     /**
      * @tc.steps: step3. adapter send data with db_error
      * @tc.expected: step3. adapter send failed
      */
     onDeviceChange(deviceInfos, true);
-    EXPECT_CALL(*processCommunicator, SendData).WillRepeatedly([](const DeviceInfos &, const uint8_t *, uint32_t) {
+    EXPECT_CALL(*processCommunicator, SendData).WillRepeatedly([](const DeviceInfos&, const uint8_t*, uint32_t) {
         return DB_ERROR;
     });
-    EXPECT_CALL(*processCommunicator, IsSameProcessLabelStartedOnPeerDevice).WillRepeatedly([](const DeviceInfos &) {
+    EXPECT_CALL(*processCommunicator, IsSameProcessLabelStartedOnPeerDevice).WillRepeatedly([](const DeviceInfos&) {
         return false;
     });
     auto data = std::make_shared<uint8_t>(1);
@@ -941,20 +919,19 @@ HWTEST_F(DistributedDBCommunicatorDeepTest, NetworkAdapter007, TestSize.Level1)
      * @tc.steps: step1. CheckAndGetDataHeadInfo return invalid headLen
      * @tc.expected: step1. adapter check this len
      */
-    EXPECT_CALL(*processCommunicator, CheckAndGetDataHeadInfo).WillOnce([](const uint8_t *, uint32_t, uint32_t &headLen,
-        std::vector<std::string> &) {
-        headLen = UINT32_MAX;
-        return OK;
-    });
+    EXPECT_CALL(*processCommunicator, CheckAndGetDataHeadInfo)
+        .WillOnce([](const uint8_t*, uint32_t, uint32_t& headLen, std::vector<std::string>&) {
+            headLen = UINT32_MAX;
+            return OK;
+        });
     /**
      * @tc.steps: step2. Adapter ignore data because len is too large
      * @tc.expected: step2. BytesReceive never call
      */
     int callByteReceiveCount = 0;
-    int res = adapter->RegBytesReceiveCallback([&callByteReceiveCount](const std::string &, const uint8_t *, uint32_t,
-        const std::string &) {
-        callByteReceiveCount++;
-    }, nullptr);
+    int res = adapter->RegBytesReceiveCallback([&callByteReceiveCount](const std::string&, const uint8_t*, uint32_t,
+                                                   const std::string&) { callByteReceiveCount++; },
+        nullptr);
     EXPECT_EQ(res, E_OK);
     std::vector<uint8_t> data = { 1u };
     DeviceInfos deviceInfos;

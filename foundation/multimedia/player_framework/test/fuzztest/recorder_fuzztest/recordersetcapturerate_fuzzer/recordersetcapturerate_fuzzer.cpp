@@ -29,15 +29,11 @@ using namespace RecorderTestParam;
 
 namespace OHOS {
 namespace Media {
-RecorderSetCaptureRateFuzzer::RecorderSetCaptureRateFuzzer()
-{
-}
+RecorderSetCaptureRateFuzzer::RecorderSetCaptureRateFuzzer() {}
 
-RecorderSetCaptureRateFuzzer::~RecorderSetCaptureRateFuzzer()
-{
-}
+RecorderSetCaptureRateFuzzer::~RecorderSetCaptureRateFuzzer() {}
 
-bool RecorderSetCaptureRateFuzzer::FuzzRecorderSetCaptureRate(uint8_t *data, size_t size)
+bool RecorderSetCaptureRateFuzzer::FuzzRecorderSetCaptureRate(uint8_t* data, size_t size)
 {
     constexpr int32_t audioMaxFileSize = 5000;
     RETURN_IF(TestRecorder::CreateRecorder(), false);
@@ -51,16 +47,16 @@ bool RecorderSetCaptureRateFuzzer::FuzzRecorderSetCaptureRate(uint8_t *data, siz
         TestRecorder::SetVideoSource(g_videoRecorderConfig);
         TestRecorder::SetOutputFormat(g_videoRecorderConfig);
         TestRecorder::CameraServicesForVideo(g_videoRecorderConfig);
-        TestRecorder::SetCaptureRate(g_videoRecorderConfig, *reinterpret_cast<double *>(data));
+        TestRecorder::SetCaptureRate(g_videoRecorderConfig, *reinterpret_cast<double*>(data));
         TestRecorder::SetMaxFileSize(audioMaxFileSize, g_videoRecorderConfig);
         TestRecorder::SetNextOutputFile(g_videoRecorderConfig);
     }
     close(g_videoRecorderConfig.outputFd);
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzTestRecorderSetCaptureRate(uint8_t *data, size_t size)
+bool FuzzTestRecorderSetCaptureRate(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -72,13 +68,12 @@ bool FuzzTestRecorderSetCaptureRate(uint8_t *data, size_t size)
     RecorderSetCaptureRateFuzzer testRecorder;
     return testRecorder.FuzzRecorderSetCaptureRate(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestRecorderSetCaptureRate(data, size);
     return 0;
 }
-

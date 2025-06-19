@@ -34,8 +34,8 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION,
 
 namespace OHOS {
 namespace Media {
-std::shared_ptr<AVAllocator> AVAllocatorFactory::CreateHardwareAllocator(int32_t fd, int32_t capacity,
-                                                                         MemoryFlag memFlag, bool isSecure)
+std::shared_ptr<AVAllocator> AVAllocatorFactory::CreateHardwareAllocator(
+    int32_t fd, int32_t capacity, MemoryFlag memFlag, bool isSecure)
 {
     FALSE_RETURN_V_MSG_E(fd > 0, nullptr, "File descriptor is invalid");
     auto allocator = std::shared_ptr<AVHardwareAllocator>(new AVHardwareAllocator());
@@ -47,11 +47,7 @@ std::shared_ptr<AVAllocator> AVAllocatorFactory::CreateHardwareAllocator(int32_t
 }
 
 AVHardwareAllocator::AVHardwareAllocator()
-    : fd_(-1),
-      capacity_(-1),
-      allocBase_(nullptr),
-      memFlag_(MemoryFlag::MEMORY_READ_ONLY),
-      isAllocated_(false),
+    : fd_(-1), capacity_(-1), allocBase_(nullptr), memFlag_(MemoryFlag::MEMORY_READ_ONLY), isAllocated_(false),
       isSecure_(false)
 {
     MEDIA_LOG_D("AVHardwareAllocator is allocatered");
@@ -65,21 +61,21 @@ AVHardwareAllocator::~AVHardwareAllocator()
     }
 }
 
-void *AVHardwareAllocator::Alloc(int32_t capacity)
+void* AVHardwareAllocator::Alloc(int32_t capacity)
 {
     (void)capacity;
     FALSE_RETURN_V(!isSecure_, nullptr);
     Status ret = MapMemoryAddr();
     FALSE_RETURN_V_MSG_E(ret == Status::OK, nullptr, "Map dma buffer failed");
     isAllocated_ = true;
-    return reinterpret_cast<void *>(allocBase_);
+    return reinterpret_cast<void*>(allocBase_);
 }
 
-bool AVHardwareAllocator::Free(void *ptr)
+bool AVHardwareAllocator::Free(void* ptr)
 {
 #ifdef MEDIA_OHOS
     FALSE_RETURN_V(!isSecure_, true);
-    FALSE_RETURN_V_MSG_E(static_cast<uint8_t *>(ptr) == allocBase_, false, "Mapped buffer not match");
+    FALSE_RETURN_V_MSG_E(static_cast<uint8_t*>(ptr) == allocBase_, false, "Mapped buffer not match");
     FALSE_RETURN_V_MSG_E(isAllocated_, false, "Never allocated memory by Alloc function of this allocator");
     if (allocBase_ != nullptr) {
         (void)::munmap(allocBase_, static_cast<size_t>(capacity_));
@@ -121,15 +117,15 @@ Status AVHardwareAllocator::MapMemoryAddr()
     {
         MEDIA_LOG_E("MapMemoryAddr failed. "
                     "capacity:%{public}d, flags:0x%{public}x, fd:%{public}d",
-                    capacity_, memFlag_, fd_);
+            capacity_, memFlag_, fd_);
         if (allocBase_ != nullptr) {
             (void)::munmap(allocBase_, static_cast<size_t>(capacity_));
             allocBase_ = nullptr;
         }
         return Status::ERROR_NO_MEMORY;
     };
-    FALSE_RETURN_V_MSG_E(capacity_ > 0, Status::ERROR_INVALID_DATA, "capacity is invalid, capacity:%{public}d",
-                         capacity_);
+    FALSE_RETURN_V_MSG_E(
+        capacity_ > 0, Status::ERROR_INVALID_DATA, "capacity is invalid, capacity:%{public}d", capacity_);
     unsigned int prot = PROT_READ | PROT_WRITE;
     FALSE_RETURN_V_MSG_E(fd_ > 0, Status::ERROR_INVALID_OPERATION, "fd is invalid, fd:%{public}d", fd_);
     if (memFlag_ == MemoryFlag::MEMORY_READ_ONLY) {
@@ -137,9 +133,9 @@ Status AVHardwareAllocator::MapMemoryAddr()
     } else if (memFlag_ == MemoryFlag::MEMORY_WRITE_ONLY) {
         prot &= ~PROT_READ;
     }
-    void *addr = ::mmap(nullptr, static_cast<size_t>(capacity_), static_cast<int>(prot), MAP_SHARED, fd_, 0);
+    void* addr = ::mmap(nullptr, static_cast<size_t>(capacity_), static_cast<int>(prot), MAP_SHARED, fd_, 0);
     FALSE_RETURN_V_MSG_E(addr != MAP_FAILED, Status::ERROR_INVALID_OPERATION, "mmap failed, please check params");
-    allocBase_ = reinterpret_cast<uint8_t *>(addr);
+    allocBase_ = reinterpret_cast<uint8_t*>(addr);
     CANCEL_SCOPE_EXIT_GUARD(0);
 #endif
     return Status::OK;
@@ -168,14 +164,14 @@ Status AVHardwareMemory::Init()
 {
     fd_ = HARDWARE_ALLOCATOR->GetFileDescriptor();
     memFlag_ = HARDWARE_ALLOCATOR->GetMemFlag();
-    base_ = static_cast<uint8_t *>(allocator_->Alloc(0));
+    base_ = static_cast<uint8_t*>(allocator_->Alloc(0));
 
-    FALSE_RETURN_V_MSG_E(base_ != nullptr || HARDWARE_ALLOCATOR->GetIsSecure(), Status::ERROR_NO_MEMORY,
-                         "dma memory alloc failed");
+    FALSE_RETURN_V_MSG_E(
+        base_ != nullptr || HARDWARE_ALLOCATOR->GetIsSecure(), Status::ERROR_NO_MEMORY, "dma memory alloc failed");
     return Status::OK;
 }
 
-Status AVHardwareMemory::Init(MessageParcel &parcel)
+Status AVHardwareMemory::Init(MessageParcel& parcel)
 {
 #ifdef MEDIA_OHOS
     int32_t fd = parcel.ReadFileDescriptor();
@@ -192,7 +188,7 @@ Status AVHardwareMemory::Init(MessageParcel &parcel)
     fd_ = HARDWARE_ALLOCATOR->GetFileDescriptor();
     (void)::close(fd);
 
-    base_ = static_cast<uint8_t *>(allocator_->Alloc(0));
+    base_ = static_cast<uint8_t*>(allocator_->Alloc(0));
     allocator_ = nullptr;
 
     FALSE_RETURN_V_MSG_E(base_ != nullptr, Status::ERROR_NO_MEMORY, "dma memory alloc failed");
@@ -200,7 +196,7 @@ Status AVHardwareMemory::Init(MessageParcel &parcel)
     return Status::OK;
 }
 
-bool AVHardwareMemory::WriteToMessageParcel(MessageParcel &parcel)
+bool AVHardwareMemory::WriteToMessageParcel(MessageParcel& parcel)
 {
     FALSE_RETURN_V_MSG_E(!HARDWARE_ALLOCATOR->GetIsSecure(), false, "AVHardwareAllocator is secure");
     bool ret = true;
@@ -214,7 +210,7 @@ bool AVHardwareMemory::WriteToMessageParcel(MessageParcel &parcel)
     return ret;
 }
 
-bool AVHardwareMemory::ReadFromMessageParcel(MessageParcel &parcel)
+bool AVHardwareMemory::ReadFromMessageParcel(MessageParcel& parcel)
 {
 #ifdef MEDIA_OHOS
     int32_t fd = parcel.ReadFileDescriptor();

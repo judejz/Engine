@@ -23,11 +23,11 @@
 namespace OHOS::DistributedKv {
 class StoreFactory {
 public:
-    static StoreFactory &GetInstance();
-    std::shared_ptr<SingleKvStore> GetOrOpenStore(const AppId &appId, const StoreId &storeId, const Options &options,
-        Status &status, bool &isCreate);
-    Status Delete(const AppId &appId, const StoreId &storeId, const std::string &path);
-    Status Close(const AppId &appId, const StoreId &storeId, bool isForce = false);
+    static StoreFactory& GetInstance();
+    std::shared_ptr<SingleKvStore> GetOrOpenStore(
+        const AppId& appId, const StoreId& storeId, const Options& options, Status& status, bool& isCreate);
+    Status Delete(const AppId& appId, const StoreId& storeId, const std::string& path);
+    Status Close(const AppId& appId, const StoreId& storeId, bool isForce = false);
 
 private:
     using DBManager = DistributedDB::KvStoreDelegateManager;
@@ -36,11 +36,11 @@ private:
     using DBPassword = DistributedDB::CipherPassword;
 
     StoreFactory();
-    std::shared_ptr<DBManager> GetDBManager(const std::string &path, const AppId &appId);
-    DBOption GetDBOption(const Options &options, const DBPassword &password) const;
+    std::shared_ptr<DBManager> GetDBManager(const std::string& path, const AppId& appId);
+    DBOption GetDBOption(const Options& options, const DBPassword& password) const;
     ConcurrentMap<std::string, std::shared_ptr<DBManager>> dbManagers_;
     ConcurrentMap<std::string, std::map<std::string, std::shared_ptr<SingleStoreImpl>>> stores_;
-    Convertor *convertors_[INVALID_TYPE];
+    Convertor* convertors_[INVALID_TYPE];
 };
 } // namespace OHOS::DistributedKv
 #endif // OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_STORE_FACTORY_H

@@ -23,7 +23,7 @@
 namespace OHOS::Ace {
 
 class RenderForm : public RenderSubContainer {
-DECLARE_ACE_TYPE(RenderForm, RenderSubContainer);
+    DECLARE_ACE_TYPE(RenderForm, RenderSubContainer);
 
 public:
     static RefPtr<RenderNode> Create();
@@ -39,8 +39,8 @@ public:
     }
     virtual void RemoveChildren() {}
 
-    bool TouchTest(const Point& globalPoint,
-        const Point& parentLocalPoint, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
+    bool TouchTest(const Point& globalPoint, const Point& parentLocalPoint, const TouchRestrict& touchRestrict,
+        TouchTestResult& result) override;
 
     void SetSubContainer(const WeakPtr<SubContainer>& container)
     {

@@ -23,36 +23,36 @@
 namespace DistributedDB {
 class LocalDatabaseOper : public DatabaseOper {
 public:
-    LocalDatabaseOper(SQLiteLocalKvDB *localKvDb, SQLiteStorageEngine *storageEngine);
+    LocalDatabaseOper(SQLiteLocalKvDB* localKvDb, SQLiteStorageEngine* storageEngine);
     ~LocalDatabaseOper() override {};
 
-    int Rekey(const CipherPassword &passwd) override;
+    int Rekey(const CipherPassword& passwd) override;
 
-    int Import(const std::string &filePath, const CipherPassword &passwd) override;
+    int Import(const std::string& filePath, const CipherPassword& passwd) override;
 
-    int Export(const std::string &filePath, const CipherPassword &passwd) const override;
+    int Export(const std::string& filePath, const CipherPassword& passwd) const override;
 
 protected:
-    bool RekeyPreHandle(const CipherPassword &passwd, int &errCode) override;
+    bool RekeyPreHandle(const CipherPassword& passwd, int& errCode) override;
 
-    int BackupDb(const CipherPassword &passwd) const override;
+    int BackupDb(const CipherPassword& passwd) const override;
 
     int CloseStorages() override;
 
-    int RekeyPostHandle(const CipherPassword &passwd) override;
+    int RekeyPostHandle(const CipherPassword& passwd) override;
 
-    int ExportAllDatabases(const std::string &currentDir, const CipherPassword &passwd,
-        const std::string &dbDir) const override;
+    int ExportAllDatabases(
+        const std::string& currentDir, const CipherPassword& passwd, const std::string& dbDir) const override;
 
-    int BackupCurrentDatabase(const ImportFileInfo &info) const override;
+    int BackupCurrentDatabase(const ImportFileInfo& info) const override;
 
-    int ImportUnpackedDatabase(const ImportFileInfo &info, const CipherPassword &srcPasswd) const override;
+    int ImportUnpackedDatabase(const ImportFileInfo& info, const CipherPassword& srcPasswd) const override;
 
     int ImportPostHandle() const override;
 
 private:
-    SQLiteLocalKvDB *localKvDb_;
-    SQLiteStorageEngine *storageEngine_;
+    SQLiteLocalKvDB* localKvDb_;
+    SQLiteStorageEngine* storageEngine_;
 };
 } // namespace DistributedDB
 #endif // OMIT_MULTI_VER

@@ -31,44 +31,34 @@ static std::shared_ptr<SingleKvStore> singleKvStore_ = nullptr;
 class DeviceObserverTestImpl : public KvStoreObserver {
 public:
     DeviceObserverTestImpl();
-    ~DeviceObserverTestImpl()
-    {
-    }
-    DeviceObserverTestImpl(const DeviceObserverTestImpl &) = delete;
-    DeviceObserverTestImpl &operator=(const DeviceObserverTestImpl &) = delete;
-    DeviceObserverTestImpl(DeviceObserverTestImpl &&) = delete;
-    DeviceObserverTestImpl &operator=(DeviceObserverTestImpl &&) = delete;
+    ~DeviceObserverTestImpl() {}
+    DeviceObserverTestImpl(const DeviceObserverTestImpl&) = delete;
+    DeviceObserverTestImpl& operator=(const DeviceObserverTestImpl&) = delete;
+    DeviceObserverTestImpl(DeviceObserverTestImpl&&) = delete;
+    DeviceObserverTestImpl& operator=(DeviceObserverTestImpl&&) = delete;
 
-    void OnChange(const ChangeNotification &changeNotification);
+    void OnChange(const ChangeNotification& changeNotification);
 };
 
-void DeviceObserverTestImpl::OnChange(const ChangeNotification &changeNotification)
-{
-}
+void DeviceObserverTestImpl::OnChange(const ChangeNotification& changeNotification) {}
 
-DeviceObserverTestImpl::DeviceObserverTestImpl()
-{
-}
+DeviceObserverTestImpl::DeviceObserverTestImpl() {}
 
 class DeviceSyncCallbackTestImpl : public KvStoreSyncCallback {
 public:
-    void SyncCompleted(const std::map<std::string, Status> &results);
+    void SyncCompleted(const std::map<std::string, Status>& results);
 };
 
-void DeviceSyncCallbackTestImpl::SyncCompleted(const std::map<std::string, Status> &results)
-{
-}
+void DeviceSyncCallbackTestImpl::SyncCompleted(const std::map<std::string, Status>& results) {}
 
 void SetUpTestCase(void)
 {
     DistributedKvDataManager manager;
-    Options options = {
-        .createIfMissing = true,
+    Options options = { .createIfMissing = true,
         .encrypt = false,
         .autoSync = true,
         .securityLevel = S1,
-        .kvStoreType = KvStoreType::SINGLE_VERSION
-    };
+        .kvStoreType = KvStoreType::SINGLE_VERSION };
     options.area = EL1;
     AppId appId = { "kvstorefuzzertest" };
     options.baseDir = std::string("/data/service/el1/public/database/") + appId.appId;
@@ -86,7 +76,7 @@ void TearDown(void)
     (void)remove("/data/service/el1/public/database/singlekvstorefuzzertest");
 }
 
-void PutFuzz(const uint8_t *data, size_t size)
+void PutFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     std::string svalue(data, data + size);
@@ -96,7 +86,7 @@ void PutFuzz(const uint8_t *data, size_t size)
     singleKvStore_->Delete(key);
 }
 
-void PutBatchFuzz(const uint8_t *data, size_t size)
+void PutBatchFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     std::string svalue(data, data + size);
@@ -121,7 +111,7 @@ void PutBatchFuzz(const uint8_t *data, size_t size)
     singleKvStore_->DeleteBatch(keys);
 }
 
-void GetFuzz(const uint8_t *data, size_t size)
+void GetFuzz(const uint8_t* data, size_t size)
 {
     std::string skey(data, data + size);
     std::string svalue(data, data + size);
@@ -133,7 +123,7 @@ void GetFuzz(const uint8_t *data, size_t size)
     singleKvStore_->Delete(key);
 }
 
-void GetEntriesFuzz1(const uint8_t *data, size_t size)
+void GetEntriesFuzz1(const uint8_t* data, size_t size)
 {
     std::string prefix(data, data + size);
     std::string keys = "test_";
@@ -148,7 +138,7 @@ void GetEntriesFuzz1(const uint8_t *data, size_t size)
     }
 }
 
-void GetEntriesFuzz2(const uint8_t *data, size_t size)
+void GetEntriesFuzz2(const uint8_t* data, size_t size)
 {
     std::string prefix(data, data + size);
     DataQuery dataQuery;
@@ -165,7 +155,7 @@ void GetEntriesFuzz2(const uint8_t *data, size_t size)
     }
 }
 
-void SubscribeKvStoreFuzz(const uint8_t *data, size_t size)
+void SubscribeKvStoreFuzz(const uint8_t* data, size_t size)
 {
     std::string prefix(data, data + size);
     DataQuery dataQuery;
@@ -183,7 +173,7 @@ void SubscribeKvStoreFuzz(const uint8_t *data, size_t size)
     }
 }
 
-void SyncCallbackFuzz(const uint8_t *data, size_t size)
+void SyncCallbackFuzz(const uint8_t* data, size_t size)
 {
     auto syncCallback = std::make_shared<DeviceSyncCallbackTestImpl>();
     singleKvStore_->RegisterSyncCallback(syncCallback);
@@ -206,7 +196,7 @@ void SyncCallbackFuzz(const uint8_t *data, size_t size)
     singleKvStore_->UnRegisterSyncCallback();
 }
 
-void GetResultSetFuzz1(const uint8_t *data, size_t size)
+void GetResultSetFuzz1(const uint8_t* data, size_t size)
 {
     std::string prefix(data, data + size);
     std::string keys = "test_";
@@ -229,7 +219,7 @@ void GetResultSetFuzz1(const uint8_t *data, size_t size)
     }
 }
 
-void GetResultSetFuzz2(const uint8_t *data, size_t size)
+void GetResultSetFuzz2(const uint8_t* data, size_t size)
 {
     std::string prefix(data, data + size);
     DataQuery dataQuery;
@@ -247,7 +237,7 @@ void GetResultSetFuzz2(const uint8_t *data, size_t size)
     }
 }
 
-void GetResultSetFuzz3(const uint8_t *data, size_t size)
+void GetResultSetFuzz3(const uint8_t* data, size_t size)
 {
     std::string prefix(data, data + size);
     DataQuery dataQuery;
@@ -296,7 +286,7 @@ void GetResultSetFuzz3(const uint8_t *data, size_t size)
     }
 }
 
-void GetCountFuzz1(const uint8_t *data, size_t size)
+void GetCountFuzz1(const uint8_t* data, size_t size)
 {
     int count;
     std::string prefix(data, data + size);
@@ -313,7 +303,7 @@ void GetCountFuzz1(const uint8_t *data, size_t size)
     }
 }
 
-void GetCountFuzz2(const uint8_t *data, size_t size)
+void GetCountFuzz2(const uint8_t* data, size_t size)
 {
     int count;
     size_t sum = 10;
@@ -334,12 +324,12 @@ void GetCountFuzz2(const uint8_t *data, size_t size)
     }
 }
 
-void RemoveDeviceDataFuzz(const uint8_t *data, size_t size)
+void RemoveDeviceDataFuzz(const uint8_t* data, size_t size)
 {
     size_t sum = 10;
     std::string deviceId(data, data + size);
     std::vector<Entry> input;
-    auto cmp = [](const Key &entry, const Key &sentry) { return entry.Data() < sentry.Data(); };
+    auto cmp = [](const Key& entry, const Key& sentry) { return entry.Data() < sentry.Data(); };
     std::map<Key, Value, decltype(cmp)> dictionary(cmp);
     for (size_t i = 0; i < sum; ++i) {
         Entry entry;
@@ -357,7 +347,7 @@ void RemoveDeviceDataFuzz(const uint8_t *data, size_t size)
     }
 }
 
-void GetSecurityLevelFuzz(const uint8_t *data, size_t size)
+void GetSecurityLevelFuzz(const uint8_t* data, size_t size)
 {
     size_t sum = 10;
     std::vector<std::string> keys;
@@ -376,7 +366,7 @@ void GetSecurityLevelFuzz(const uint8_t *data, size_t size)
     }
 }
 
-void SyncFuzz1(const uint8_t *data, size_t size)
+void SyncFuzz1(const uint8_t* data, size_t size)
 {
     size_t sum = 10;
     std::string skey = "test_";
@@ -392,7 +382,7 @@ void SyncFuzz1(const uint8_t *data, size_t size)
     }
 }
 
-void SyncFuzz2(const uint8_t *data, size_t size)
+void SyncFuzz2(const uint8_t* data, size_t size)
 {
     size_t sum = 10;
     std::string skey = "test_";
@@ -409,7 +399,7 @@ void SyncFuzz2(const uint8_t *data, size_t size)
     }
 }
 
-void SyncParamFuzz(const uint8_t *data, size_t size)
+void SyncParamFuzz(const uint8_t* data, size_t size)
 {
     size_t sum = 10;
     std::vector<std::string> keys;
@@ -433,7 +423,7 @@ void SyncParamFuzz(const uint8_t *data, size_t size)
     }
 }
 
-void SetCapabilityEnabledFuzz(const uint8_t *data, size_t size)
+void SetCapabilityEnabledFuzz(const uint8_t* data, size_t size)
 {
     size_t sum = 10;
     std::vector<std::string> keys;
@@ -454,7 +444,7 @@ void SetCapabilityEnabledFuzz(const uint8_t *data, size_t size)
     }
 }
 
-void SetCapabilityRangeFuzz(const uint8_t *data, size_t size)
+void SetCapabilityRangeFuzz(const uint8_t* data, size_t size)
 {
     std::string label(data, data + size);
     std::vector<std::string> local = { label + "_local1", label + "_local2" };
@@ -462,7 +452,7 @@ void SetCapabilityRangeFuzz(const uint8_t *data, size_t size)
     singleKvStore_->SetCapabilityRange(local, remote);
 }
 
-void SubscribeWithQueryFuzz(const uint8_t *data, size_t size)
+void SubscribeWithQueryFuzz(const uint8_t* data, size_t size)
 {
     std::string deviceId(data, data + size);
     std::vector<std::string> deviceIds = { deviceId + "_1", deviceId + "_2" };
@@ -472,7 +462,7 @@ void SubscribeWithQueryFuzz(const uint8_t *data, size_t size)
     singleKvStore_->UnsubscribeWithQuery(deviceIds, dataQuery);
 }
 
-void UnSubscribeWithQueryFuzz(const uint8_t *data, size_t size)
+void UnSubscribeWithQueryFuzz(const uint8_t* data, size_t size)
 {
     std::string deviceId(data, data + size);
     std::vector<std::string> deviceIds = { deviceId + "_1", deviceId + "_2" };
@@ -481,7 +471,7 @@ void UnSubscribeWithQueryFuzz(const uint8_t *data, size_t size)
     singleKvStore_->UnsubscribeWithQuery(deviceIds, dataQuery);
 }
 
-void AsyncGetFuzz(const uint8_t *data, size_t size)
+void AsyncGetFuzz(const uint8_t* data, size_t size)
 {
     std::string strKey(data, data + size);
     std::string strValue(data, data + size);
@@ -489,13 +479,13 @@ void AsyncGetFuzz(const uint8_t *data, size_t size)
     Value val = { strValue };
     singleKvStore_->Put(key, val);
     Value out;
-    std::function<void(Status, Value &&)> call = [](Status status, Value &&value) {};
+    std::function<void(Status, Value &&)> call = [](Status status, Value&& value) {};
     std::string networkId(data, data + size);
     singleKvStore_->Get(key, networkId, call);
     singleKvStore_->Delete(key);
 }
 
-void AsyncGetEntriesFuzz(const uint8_t *data, size_t size)
+void AsyncGetEntriesFuzz(const uint8_t* data, size_t size)
 {
     std::string prefix(data, data + size);
     std::string keys = "test_";
@@ -504,7 +494,7 @@ void AsyncGetEntriesFuzz(const uint8_t *data, size_t size)
     for (size_t i = 0; i < sum; i++) {
         singleKvStore_->Put(prefix + keys + std::to_string(i), { keys + std::to_string(i) });
     }
-    std::function<void(Status, std::vector<Entry> &&)> call = [](Status status, std::vector<Entry> &&entry) {};
+    std::function<void(Status, std::vector<Entry> &&)> call = [](Status status, std::vector<Entry>&& entry) {};
     std::string networkId(data, data + size);
     singleKvStore_->GetEntries(prefix, networkId, call);
     for (size_t i = 0; i < sum; i++) {
@@ -514,7 +504,7 @@ void AsyncGetEntriesFuzz(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::SetUpTestCase();

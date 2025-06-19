@@ -71,51 +71,51 @@ private:
     Status ChangeState(OMX_STATETYPE state);
     Status WaitForState(OMX_STATETYPE state);
 
-    CodecComponentType* codecComp_ {nullptr};
-    CodecCallbackType* codecCallback_ {nullptr};
+    CodecComponentType* codecComp_ { nullptr };
+    CodecCallbackType* codecCallback_ { nullptr };
     std::string componentName_ {};
-    uint32_t componentId_{};
-    std::string pluginMime_{};
+    uint32_t componentId_ {};
+    std::string pluginMime_ {};
     std::list<std::shared_ptr<Buffer>> inBufQue_ {};
-    std::shared_ptr<OHOS::Media::BlockingQueue<std::shared_ptr<Buffer>>> outBufQue_{};
+    std::shared_ptr<OHOS::Media::BlockingQueue<std::shared_ptr<Buffer>>> outBufQue_ {};
 
-    uint32_t inBufferSize_{};
-    uint32_t inBufferCnt_{};
-    uint32_t outBufferSize_{};
-    uint32_t outBufferCnt_{};
+    uint32_t inBufferSize_ {};
+    uint32_t inBufferCnt_ {};
+    uint32_t outBufferSize_ {};
+    uint32_t outBufferCnt_ {};
     std::shared_ptr<CodecBufferPool> inBufPool_ {};
     std::shared_ptr<CodecBufferPool> outBufPool_ {};
-    MemoryType inputMemoryType_ {MemoryType::VIRTUAL_ADDR};
-    MemoryType outputMemoryType_ {MemoryType::VIRTUAL_ADDR};
+    MemoryType inputMemoryType_ { MemoryType::VIRTUAL_ADDR };
+    MemoryType outputMemoryType_ { MemoryType::VIRTUAL_ADDR };
 
-    bool portConfigured_ {false};
-    uint32_t width_{};
-    uint32_t height_{};
-    uint32_t frameRate_{};
+    bool portConfigured_ { false };
+    uint32_t width_ {};
+    uint32_t height_ {};
+    uint32_t frameRate_ {};
     VideoPixelFormat pixelFormat_ {};
-    int64_t bitRate_{};
+    int64_t bitRate_ {};
 
-    Callback* callback_ {nullptr};
-    DataCallback* dataCallback_ {nullptr};
+    Callback* callback_ { nullptr };
+    DataCallback* dataCallback_ { nullptr };
 
     OSAL::Mutex lockInputBuffers_;
 
-    std::shared_ptr<ShareAllocator> shaAlloc_ {nullptr};
-    std::atomic<bool> isFlushing_ {false};
-    uint32_t inPortIndex_{};
-    uint32_t outPortIndex_{};
+    std::shared_ptr<ShareAllocator> shaAlloc_ { nullptr };
+    std::atomic<bool> isFlushing_ { false };
+    uint32_t inPortIndex_ {};
+    uint32_t outPortIndex_ {};
     CompVerInfo verInfo_ {};
     OMX_PORT_PARAM_TYPE portParam_ = {};
-    std::shared_ptr<CodecPort> inCodecPort_{};
-    std::shared_ptr<CodecPort> outCodecPort_{};
+    std::shared_ptr<CodecPort> inCodecPort_ {};
+    std::shared_ptr<CodecPort> outCodecPort_ {};
 
     OSAL::Mutex fillAllTheOutBufferMutex_;
     OSAL::Mutex bufferMetaMutex_;
     std::map<int64_t, std::shared_ptr<BufferMeta>> bufferMetaMap_;
 
-    std::shared_ptr<CodecCmdExecutor> codecCmdExecutor_{};
-    OMX_STATETYPE curState_ {OMX_StateInvalid};
-    OMX_STATETYPE targetState_ {OMX_StateInvalid};
+    std::shared_ptr<CodecCmdExecutor> codecCmdExecutor_ {};
+    OMX_STATETYPE curState_ { OMX_StateInvalid };
+    OMX_STATETYPE targetState_ { OMX_StateInvalid };
 };
 } // namespace CodecAdapter
 } // namespace Plugin

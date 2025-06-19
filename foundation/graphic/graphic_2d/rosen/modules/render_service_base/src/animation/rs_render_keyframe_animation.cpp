@@ -25,8 +25,8 @@ namespace Rosen {
 namespace {
 static constexpr int MAX_KEYFRAME_SIZE_NUMBER = 100000;
 }
-RSRenderKeyframeAnimation::RSRenderKeyframeAnimation(AnimationId id, const PropertyId& propertyId,
-    const std::shared_ptr<RSRenderPropertyBase>& originValue)
+RSRenderKeyframeAnimation::RSRenderKeyframeAnimation(
+    AnimationId id, const PropertyId& propertyId, const std::shared_ptr<RSRenderPropertyBase>& originValue)
     : RSRenderPropertyAnimation(id, propertyId, originValue)
 {}
 
@@ -51,8 +51,9 @@ void RSRenderKeyframeAnimation::AddKeyframe(float fraction, const std::shared_pt
     keyframes_.push_back({ fraction, value, interpolator });
 }
 
-void RSRenderKeyframeAnimation::AddKeyframes(const std::vector<std::tuple<float, std::shared_ptr<RSRenderPropertyBase>,
-    std::shared_ptr<RSInterpolator>>>& keyframes)
+void RSRenderKeyframeAnimation::AddKeyframes(
+    const std::vector<std::tuple<float, std::shared_ptr<RSRenderPropertyBase>, std::shared_ptr<RSInterpolator>>>&
+        keyframes)
 {
     if (IsStarted()) {
         ROSEN_LOGE("Failed to add key frame, animation has started!");
@@ -107,8 +108,8 @@ bool RSRenderKeyframeAnimation::Marshalling(Parcel& parcel) const
         }
         for (const auto& [startFraction, endFraction, property, interpolator] : durationKeyframes_) {
             if (!(parcel.WriteFloat(startFraction) && parcel.WriteFloat(endFraction) &&
-                    RSRenderPropertyBase::Marshalling(parcel, property) &&
-                    interpolator != nullptr && interpolator->Marshalling(parcel))) {
+                    RSRenderPropertyBase::Marshalling(parcel, property) && interpolator != nullptr &&
+                    interpolator->Marshalling(parcel))) {
                 ROSEN_LOGE("RSRenderKeyframeAnimation::Marshalling, Write durationkeyframe value failed");
                 return false;
             }

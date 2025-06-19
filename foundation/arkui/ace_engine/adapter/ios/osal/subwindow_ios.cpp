@@ -54,8 +54,7 @@ void SubwindowIos::InitContainer()
     auto subSurface = window_->GetSurfaceNode();
     CHECK_NULL_VOID(subSurface);
     subSurface->SetShadowElevation(0.0f);
-    window_->SetUIContent(
-        url, false, nullptr, false);
+    window_->SetUIContent(url, false, nullptr, false);
     childContainerId_ = window_->GetWindowId();
 
     TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "Window child containerId : %{public}d.", childContainerId_);
@@ -167,8 +166,8 @@ void SubwindowIos::ShowWindow(bool needFocus)
 
     CHECK_NULL_VOID(window_);
     TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "Show the subwindow %{public}s", window_->GetWindowName().c_str());
-    
-        // Set min window hot area so that sub window can transparent event.
+
+    // Set min window hot area so that sub window can transparent event.
     std::vector<Rect> rects;
     rects.emplace_back(MIN_WINDOW_HOT_AREA);
     SetHotAreas(rects, -1);
@@ -533,8 +532,7 @@ void SubwindowIos::UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float menuS
     overlay->UpdateContextMenuDisappearPosition(offset);
 }
 
-RefPtr<NG::FrameNode> SubwindowIos::ShowDialogNG(
-    const DialogProperties& dialogProps, std::function<void()>&& buildFunc)
+RefPtr<NG::FrameNode> SubwindowIos::ShowDialogNG(const DialogProperties& dialogProps, std::function<void()>&& buildFunc)
 {
 #ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "Show dialog ng enter.");

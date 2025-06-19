@@ -33,7 +33,7 @@ public:
     ~CanvasModifier() override = default;
     void onDraw(DrawingContext& drawingContext) override;
     std::string GetDumpInfo();
-    
+
     void SetRenderContext(const WeakPtr<RenderContext>& renderContext)
     {
         renderContext_ = renderContext;

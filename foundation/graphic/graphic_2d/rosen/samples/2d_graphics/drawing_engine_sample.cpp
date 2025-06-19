@@ -37,7 +37,7 @@ using namespace OHOS;
 using namespace OHOS::Rosen;
 
 namespace {
-    sptr<VSyncReceiver> g_receiver = nullptr;
+sptr<VSyncReceiver> g_receiver = nullptr;
 }
 
 DrawingEngineSample::~DrawingEngineSample()
@@ -100,15 +100,15 @@ void DrawingEngineSample::Run()
     runner->Run();
 }
 
-void DrawingEngineSample::OnScreenPlug(std::shared_ptr<HdiOutput> &output, bool connected, void* data)
+void DrawingEngineSample::OnScreenPlug(std::shared_ptr<HdiOutput>& output, bool connected, void* data)
 {
     std::cout << "enter OnScreenPlug, connected is " << connected << std::endl;
-    auto* thisPtr = static_cast<DrawingEngineSample *>(data);
+    auto* thisPtr = static_cast<DrawingEngineSample*>(data);
     thisPtr->OnHotPlugEvent(output, connected);
 }
 
 void DrawingEngineSample::OnPrepareCompleted(
-    sptr<Surface> &surface, const struct PrepareCompleteParam &param, void* data)
+    sptr<Surface>& surface, const struct PrepareCompleteParam& param, void* data)
 {
     if (!param.needFlushFramebuffer) {
         return;
@@ -124,7 +124,7 @@ void DrawingEngineSample::OnPrepareCompleted(
         return;
     }
 
-    auto* thisPtr = static_cast<DrawingEngineSample *>(data);
+    auto* thisPtr = static_cast<DrawingEngineSample*>(data);
     thisPtr->DoPrepareCompleted(surface, param);
 }
 
@@ -146,7 +146,7 @@ void DrawingEngineSample::Init()
     std::cout << "DrawingEngineSample::Init-" << std::endl;
 }
 
-void DrawingEngineSample::Sync(int64_t, void *data)
+void DrawingEngineSample::Sync(int64_t, void* data)
 {
     std::cout << "Sync+" << std::endl;
     VSyncReceiver::FrameCallback fcb = {
@@ -179,16 +179,14 @@ void DrawingEngineSample::CreateDrawingSurface()
     drawingCSurface->SetDefaultUsage(BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA);
 
     sptr<IBufferProducer> producer = drawingCSurface->GetProducer();
-    drawingPSurface= Surface::CreateSurfaceAsProducer(producer);
+    drawingPSurface = Surface::CreateSurfaceAsProducer(producer);
     drawingCSurface->RegisterConsumerListener(this);
 
     prevBufferMap_[drawingCSurface->GetUniqueId()] = nullptr;
     prevFenceMap_[drawingCSurface->GetUniqueId()] = SyncFence::INVALID_FENCE;
 }
 
-void DrawingEngineSample::OnBufferAvailable()
-{
-}
+void DrawingEngineSample::OnBufferAvailable() {}
 
 void DrawingEngineSample::ExcuteBenchMark(Drawing::Canvas* canvas)
 {
@@ -252,11 +250,11 @@ SurfaceError DrawingEngineSample::DoDraw()
     return SURFACE_ERROR_OK;
 }
 
-bool DrawingEngineSample::DrawDrawingLayer(std::shared_ptr<HdiLayerInfo> &layer)
+bool DrawingEngineSample::DrawDrawingLayer(std::shared_ptr<HdiLayerInfo>& layer)
 {
     int32_t zorder = 1;
     GraphicIRect dstRect;
-    dstRect.x = 0;  // Absolute coordinates, with offset
+    dstRect.x = 0; // Absolute coordinates, with offset
     dstRect.y = 0;
     dstRect.w = display_w;
     dstRect.h = display_h;
@@ -375,7 +373,7 @@ void DrawingEngineSample::CreatePhysicalScreen()
     ready_ = true;
 }
 
-void DrawingEngineSample::OnHotPlugEvent(const std::shared_ptr<HdiOutput> &output, bool connected)
+void DrawingEngineSample::OnHotPlugEvent(const std::shared_ptr<HdiOutput>& output, bool connected)
 {
     /*
      * Currently, IPC communication cannot be nested. Therefore, Vblank registration can be
@@ -398,7 +396,7 @@ void DrawingEngineSample::OnHotPlugEvent(const std::shared_ptr<HdiOutput> &outpu
     }
 }
 
-void DrawingEngineSample::DoPrepareCompleted(sptr<Surface> surface, const struct PrepareCompleteParam &param)
+void DrawingEngineSample::DoPrepareCompleted(sptr<Surface> surface, const struct PrepareCompleteParam& param)
 {
     BufferRequestConfig requestConfig = {
         .width = display_w,  // need display width
@@ -421,24 +419,22 @@ void DrawingEngineSample::DoPrepareCompleted(sptr<Surface> surface, const struct
     tempFence->Wait(100); // 100 ms
 
     int32_t ret = 0;
-    auto addr = static_cast<uint8_t *>(fbBuffer->GetVirAddr());
+    auto addr = static_cast<uint8_t*>(fbBuffer->GetVirAddr());
     ret = memset_s(addr, fbBuffer->GetSize(), 0, fbBuffer->GetSize());
     if (ret != 0) {
         std::cout << "memset_s failed" << std::endl;
     }
 
-    BufferFlushConfig flushConfig = {
-        .damage = {
-            .w = display_w,
-            .h = display_h,
-        }
-    };
+    BufferFlushConfig flushConfig = { .damage = {
+                                          .w = display_w,
+                                          .h = display_h,
+                                      } };
 
     /*
      * if use GPU produce data, flush with gpu fence
      */
     ret = surface->FlushBuffer(fbBuffer, -1, flushConfig);
     if (ret != 0) {
-        std::cout << "DoPrepareCompleted FlushBuffer failed"<< std::endl;
+        std::cout << "DoPrepareCompleted FlushBuffer failed" << std::endl;
     }
 }

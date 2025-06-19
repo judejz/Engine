@@ -288,7 +288,7 @@ void OH_Drawing_PenSetShaderEffect(OH_Drawing_Pen* cPen, OH_Drawing_ShaderEffect
         pen->SetShaderEffect(nullptr);
         return;
     }
-    pen->SetShaderEffect(std::shared_ptr<ShaderEffect>{CastToShaderEffect(cShaderEffect), [](auto p) {}});
+    pen->SetShaderEffect(std::shared_ptr<ShaderEffect> { CastToShaderEffect(cShaderEffect), [](auto p) {} });
 }
 
 void OH_Drawing_PenSetPathEffect(OH_Drawing_Pen* cPen, OH_Drawing_PathEffect* cPathEffect)
@@ -371,8 +371,8 @@ bool OH_Drawing_PenGetFillPath(OH_Drawing_Pen* cPen, const OH_Drawing_Path* src,
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
-    return pen->GetFillPath(*srcPath, *dstPath, cRect ? CastToRect(cRect): nullptr,
-        cMatrix ? *CastToMatrix(cMatrix) : Matrix());
+    return pen->GetFillPath(
+        *srcPath, *dstPath, cRect ? CastToRect(cRect) : nullptr, cMatrix ? *CastToMatrix(cMatrix) : Matrix());
 }
 
 void OH_Drawing_PenReset(OH_Drawing_Pen* cPen)

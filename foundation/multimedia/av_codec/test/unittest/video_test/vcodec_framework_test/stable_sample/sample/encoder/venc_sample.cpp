@@ -33,13 +33,13 @@ using namespace std;
 using namespace OHOS;
 using namespace OHOS::Media;
 using namespace OHOS::MediaAVCodec;
-using ReadFrame = std::function<int32_t(std::shared_ptr<VideoEncSignal> &, uint8_t *, int32_t, int32_t, int32_t)>;
+using ReadFrame = std::function<int32_t(std::shared_ptr<VideoEncSignal>&, uint8_t*, int32_t, int32_t, int32_t)>;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "VideoEncSample"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "VideoEncSample" };
 
-int32_t ReadYUV420SP(std::shared_ptr<VideoEncSignal> &signal, uint8_t *addr, int32_t width, int32_t height,
-                     int32_t stride)
+int32_t ReadYUV420SP(
+    std::shared_ptr<VideoEncSignal>& signal, uint8_t* addr, int32_t width, int32_t height, int32_t stride)
 {
     if (width == 0) {
         return 0;
@@ -47,14 +47,14 @@ int32_t ReadYUV420SP(std::shared_ptr<VideoEncSignal> &signal, uint8_t *addr, int
     int32_t pixelSize = int32_t(stride / width);
     width *= pixelSize;
     for (int32_t i = 0; i < (height * 3 / 2); ++i) { // 3: nom, 2: denom
-        signal->inFile_->read(reinterpret_cast<char *>(addr), width);
+        signal->inFile_->read(reinterpret_cast<char*>(addr), width);
         addr += stride;
     }
     return stride * height * 3 / 2; // 3: nom, 2: denom
 }
 
-int32_t ReadYUV420P(std::shared_ptr<VideoEncSignal> &signal, uint8_t *addr, int32_t width, int32_t height,
-                    int32_t stride)
+int32_t ReadYUV420P(
+    std::shared_ptr<VideoEncSignal>& signal, uint8_t* addr, int32_t width, int32_t height, int32_t stride)
 {
     if (width == 0) {
         return 0;
@@ -63,20 +63,20 @@ int32_t ReadYUV420P(std::shared_ptr<VideoEncSignal> &signal, uint8_t *addr, int3
     width *= pixelSize;
     // Y
     for (int32_t i = 0; i < height; ++i) {
-        signal->inFile_->read(reinterpret_cast<char *>(addr), width);
+        signal->inFile_->read(reinterpret_cast<char*>(addr), width);
         addr += stride;
     }
     width >>= 1;
     stride >>= 1;
     // UV
     for (int32_t i = 0; i < height; ++i) {
-        signal->inFile_->read(reinterpret_cast<char *>(addr), width);
+        signal->inFile_->read(reinterpret_cast<char*>(addr), width);
         addr += stride;
     }
     return stride * height * 3 / 2; // 3: nom, 2: denom
 }
 
-int32_t ReadRGBA(std::shared_ptr<VideoEncSignal> &signal, uint8_t *addr, int32_t width, int32_t height, int32_t stride)
+int32_t ReadRGBA(std::shared_ptr<VideoEncSignal>& signal, uint8_t* addr, int32_t width, int32_t height, int32_t stride)
 {
     if (width == 0) {
         return 0;
@@ -84,7 +84,7 @@ int32_t ReadRGBA(std::shared_ptr<VideoEncSignal> &signal, uint8_t *addr, int32_t
     int32_t pixelSize = int32_t(stride / width);
     width *= pixelSize;
     for (int32_t i = 0; i < height; ++i) {
-        signal->inFile_->read(reinterpret_cast<char *>(addr), width);
+        signal->inFile_->read(reinterpret_cast<char*>(addr), width);
         addr += stride;
     }
     return stride * height;
@@ -128,7 +128,7 @@ VideoEncSample::VideoEncSample()
     static atomic<int32_t> sampleId = 0;
     sampleId_ = ++sampleId;
     TITLE_LOG;
-    dyFormat_ = std::shared_ptr<OH_AVFormat>(OH_AVFormat_Create(), [](OH_AVFormat *ptr) { OH_AVFormat_Destroy(ptr); });
+    dyFormat_ = std::shared_ptr<OH_AVFormat>(OH_AVFormat_Create(), [](OH_AVFormat* ptr) { OH_AVFormat_Destroy(ptr); });
 }
 
 VideoEncSample::~VideoEncSample()
@@ -150,10 +150,10 @@ bool VideoEncSample::Create()
     inPath_ = "/data/test/media/" + inPath_;
     outPath_ = "/data/test/media/" + outPath_ + to_string(sampleId_ % threadNum_) + ".h264";
 
-    OH_AVCapability *capability = OH_AVCodec_GetCapabilityByCategory(mime_.c_str(), true, HARDWARE);
+    OH_AVCapability* capability = OH_AVCodec_GetCapabilityByCategory(mime_.c_str(), true, HARDWARE);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(capability != nullptr, false, "OH_AVCodec_GetCapabilityByCategory failed");
 
-    const char *name = OH_AVCapability_GetName(capability);
+    const char* name = OH_AVCapability_GetName(capability);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(name != nullptr, false, "OH_AVCapability_GetName failed");
 
     codec_ = OH_VideoEncoder_CreateByName(name);
@@ -189,7 +189,7 @@ bool VideoEncSample::InitFile()
     return true;
 }
 
-int32_t VideoEncSample::SetCallback(OH_AVCodecAsyncCallback callback, shared_ptr<VideoEncSignal> &signal)
+int32_t VideoEncSample::SetCallback(OH_AVCodecAsyncCallback callback, shared_ptr<VideoEncSignal>& signal)
 {
     TITLE_LOG;
     signal_ = signal;
@@ -197,12 +197,12 @@ int32_t VideoEncSample::SetCallback(OH_AVCodecAsyncCallback callback, shared_ptr
         return AV_ERR_UNKNOWN;
     }
     asyncCallback_ = callback;
-    int32_t ret = OH_VideoEncoder_SetCallback(codec_, callback, reinterpret_cast<void *>(signal_.get()));
+    int32_t ret = OH_VideoEncoder_SetCallback(codec_, callback, reinterpret_cast<void*>(signal_.get()));
     isAVBufferMode_ = ret != AV_ERR_OK;
     return ret;
 }
 
-int32_t VideoEncSample::RegisterCallback(OH_AVCodecCallback callback, shared_ptr<VideoEncSignal> &signal)
+int32_t VideoEncSample::RegisterCallback(OH_AVCodecCallback callback, shared_ptr<VideoEncSignal>& signal)
 {
     TITLE_LOG;
     signal_ = signal;
@@ -210,7 +210,7 @@ int32_t VideoEncSample::RegisterCallback(OH_AVCodecCallback callback, shared_ptr
         return AV_ERR_UNKNOWN;
     }
     callback_ = callback;
-    int32_t ret = OH_VideoEncoder_RegisterCallback(codec_, callback, reinterpret_cast<void *>(signal_.get()));
+    int32_t ret = OH_VideoEncoder_RegisterCallback(codec_, callback, reinterpret_cast<void*>(signal_.get()));
     isAVBufferMode_ = ret == AV_ERR_OK;
     return ret;
 }
@@ -223,15 +223,15 @@ int32_t VideoEncSample::GetInputSurface()
     UNITTEST_CHECK_AND_RETURN_RET_LOG(signal_->inFile_ != nullptr, false, "create signal_->inFile_ failed");
 
     ret = OH_NativeWindow_NativeWindowHandleOpt(nativeWindow_, SET_FORMAT, GRAPHIC_PIXEL_FMT_YCBCR_420_SP);
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == 0, AV_ERR_UNKNOWN,
-                                      "NativeWindowHandleOpt SET_BUFFER_GEOMETRY fail.Error:%d", ret);
+    UNITTEST_CHECK_AND_RETURN_RET_LOG(
+        ret == 0, AV_ERR_UNKNOWN, "NativeWindowHandleOpt SET_BUFFER_GEOMETRY fail.Error:%d", ret);
 
     ret = OH_NativeWindow_NativeWindowHandleOpt(nativeWindow_, SET_BUFFER_GEOMETRY, sampleWidth_, sampleHeight_);
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == 0, AV_ERR_UNKNOWN,
-                                      "NativeWindowHandleOpt SET_BUFFER_GEOMETRY fail.Error:%d", ret);
+    UNITTEST_CHECK_AND_RETURN_RET_LOG(
+        ret == 0, AV_ERR_UNKNOWN, "NativeWindowHandleOpt SET_BUFFER_GEOMETRY fail.Error:%d", ret);
 
-    ret = OH_NativeWindow_NativeWindowHandleOpt(nativeWindow_, SET_USAGE,
-                                                BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA);
+    ret = OH_NativeWindow_NativeWindowHandleOpt(
+        nativeWindow_, SET_USAGE, BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == 0, AV_ERR_UNKNOWN, "NativeWindowHandleOpt SET_USAGE fail.Error:%d", ret);
 
     inputLoop_ = make_unique<thread>(&VideoEncSample::InputFuncSurface, this);
@@ -242,7 +242,7 @@ int32_t VideoEncSample::GetInputSurface()
 int32_t VideoEncSample::Configure()
 {
     TITLE_LOG;
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     UNITTEST_CHECK_AND_RETURN_RET_LOG(format != nullptr, AV_ERR_UNKNOWN, "create format failed");
     bool setFormatRet = OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, sampleWidth_) &&
                         OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, sampleHeight_) &&
@@ -344,8 +344,8 @@ int32_t VideoEncSample::Release()
 std::shared_ptr<OH_AVFormat> VideoEncSample::GetOutputDescription()
 {
     TITLE_LOG;
-    auto avformat = std::shared_ptr<OH_AVFormat>(OH_VideoEncoder_GetOutputDescription(codec_),
-                                                 [](OH_AVFormat *ptr) { OH_AVFormat_Destroy(ptr); });
+    auto avformat = std::shared_ptr<OH_AVFormat>(
+        OH_VideoEncoder_GetOutputDescription(codec_), [](OH_AVFormat* ptr) { OH_AVFormat_Destroy(ptr); });
     UNITTEST_CHECK_AND_RETURN_RET_LOG(avformat != nullptr, nullptr, "OH_VideoEncoder_GetOutputDescription failed");
     return avformat;
 }
@@ -353,8 +353,8 @@ std::shared_ptr<OH_AVFormat> VideoEncSample::GetOutputDescription()
 std::shared_ptr<OH_AVFormat> VideoEncSample::GetInputDescription()
 {
     TITLE_LOG;
-    auto avformat = std::shared_ptr<OH_AVFormat>(OH_VideoEncoder_GetInputDescription(codec_),
-                                                 [](OH_AVFormat *ptr) { OH_AVFormat_Destroy(ptr); });
+    auto avformat = std::shared_ptr<OH_AVFormat>(
+        OH_VideoEncoder_GetInputDescription(codec_), [](OH_AVFormat* ptr) { OH_AVFormat_Destroy(ptr); });
     UNITTEST_CHECK_AND_RETURN_RET_LOG(avformat != nullptr, nullptr, "OH_VideoEncoder_GetInputDescription failed");
     return avformat;
 }
@@ -411,13 +411,13 @@ int32_t VideoEncSample::NotifyEos()
     return ret;
 }
 
-int32_t VideoEncSample::IsValid(bool &isValid)
+int32_t VideoEncSample::IsValid(bool& isValid)
 {
     TITLE_LOG;
     return OH_VideoEncoder_IsValid(codec_, &isValid);
 }
 
-int32_t VideoEncSample::SetAVBufferAttr(OH_AVBuffer *avBuffer, OH_AVCodecBufferAttr &attr)
+int32_t VideoEncSample::SetAVBufferAttr(OH_AVBuffer* avBuffer, OH_AVCodecBufferAttr& attr)
 {
     if (!isAVBufferMode_) {
         return AV_ERR_OK;
@@ -427,11 +427,11 @@ int32_t VideoEncSample::SetAVBufferAttr(OH_AVBuffer *avBuffer, OH_AVCodecBufferA
     return ret;
 }
 
-int32_t VideoEncSample::HandleInputFrame(uint32_t &index, OH_AVCodecBufferAttr &attr)
+int32_t VideoEncSample::HandleInputFrame(uint32_t& index, OH_AVCodecBufferAttr& attr)
 {
-    uint8_t *addr = nullptr;
+    uint8_t* addr = nullptr;
     index = signal_->inQueue_.front();
-    OH_AVBuffer *avBuffer = nullptr;
+    OH_AVBuffer* avBuffer = nullptr;
     if (isAVBufferMode_) {
         avBuffer = signal_->inBufferQueue_.front();
         addr = OH_AVBuffer_GetAddr(avBuffer);
@@ -445,9 +445,9 @@ int32_t VideoEncSample::HandleInputFrame(uint32_t &index, OH_AVCodecBufferAttr &
     return SetAVBufferAttr(avBuffer, attr);
 }
 
-int32_t VideoEncSample::HandleOutputFrame(uint32_t &index, OH_AVCodecBufferAttr &attr)
+int32_t VideoEncSample::HandleOutputFrame(uint32_t& index, OH_AVCodecBufferAttr& attr)
 {
-    uint8_t *addr = nullptr;
+    uint8_t* addr = nullptr;
     index = signal_->outQueue_.front();
     int32_t ret = AV_ERR_OK;
     if (isAVBufferMode_) {
@@ -461,28 +461,28 @@ int32_t VideoEncSample::HandleOutputFrame(uint32_t &index, OH_AVCodecBufferAttr 
     }
     signal_->PopOutQueue();
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, ret, "OH_AVBuffer_GetBufferAttr failed, index: %d", index);
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(addr != nullptr || isSurfaceMode_, AV_ERR_UNKNOWN,
-                                      "out buffer is nullptr, index: %d", index);
+    UNITTEST_CHECK_AND_RETURN_RET_LOG(
+        addr != nullptr || isSurfaceMode_, AV_ERR_UNKNOWN, "out buffer is nullptr, index: %d", index);
     ret = HandleOutputFrameInner(addr, attr);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, ret, "HandleOutputFrameInner failed, index: %d", index);
     return ret;
 }
 
-int32_t VideoEncSample::HandleInputFrame(OH_AVMemory *data, OH_AVCodecBufferAttr &attr)
+int32_t VideoEncSample::HandleInputFrame(OH_AVMemory* data, OH_AVCodecBufferAttr& attr)
 {
-    uint8_t *addr = OH_AVMemory_GetAddr(data);
+    uint8_t* addr = OH_AVMemory_GetAddr(data);
     return HandleInputFrameInner(addr, attr);
 }
 
-int32_t VideoEncSample::HandleOutputFrame(OH_AVMemory *data, OH_AVCodecBufferAttr &attr)
+int32_t VideoEncSample::HandleOutputFrame(OH_AVMemory* data, OH_AVCodecBufferAttr& attr)
 {
-    uint8_t *addr = OH_AVMemory_GetAddr(data);
+    uint8_t* addr = OH_AVMemory_GetAddr(data);
     return HandleOutputFrameInner(addr, attr);
 }
 
-int32_t VideoEncSample::HandleInputFrame(OH_AVBuffer *data)
+int32_t VideoEncSample::HandleInputFrame(OH_AVBuffer* data)
 {
-    uint8_t *addr = OH_AVBuffer_GetAddr(data);
+    uint8_t* addr = OH_AVBuffer_GetAddr(data);
     OH_AVCodecBufferAttr attr;
     int32_t ret = HandleInputFrameInner(addr, attr);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, ret, "HandleInputFrameInner failed");
@@ -491,16 +491,16 @@ int32_t VideoEncSample::HandleInputFrame(OH_AVBuffer *data)
     return AV_ERR_OK;
 }
 
-int32_t VideoEncSample::HandleOutputFrame(OH_AVBuffer *data)
+int32_t VideoEncSample::HandleOutputFrame(OH_AVBuffer* data)
 {
-    uint8_t *addr = OH_AVBuffer_GetAddr(data);
+    uint8_t* addr = OH_AVBuffer_GetAddr(data);
     OH_AVCodecBufferAttr attr;
     int32_t ret = OH_AVBuffer_GetBufferAttr(data, &attr);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, ret, "OH_AVBuffer_GetBufferAttr failed");
     return HandleOutputFrameInner(addr, attr);
 }
 
-int32_t VideoEncSample::HandleInputFrameInner(uint8_t *addr, OH_AVCodecBufferAttr &attr)
+int32_t VideoEncSample::HandleInputFrameInner(uint8_t* addr, OH_AVCodecBufferAttr& attr)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(addr != nullptr, AV_ERR_UNKNOWN, "in buffer is nullptr");
     attr.offset = 0;
@@ -529,12 +529,12 @@ int32_t VideoEncSample::HandleInputFrameInner(uint8_t *addr, OH_AVCodecBufferAtt
         attr.flags = AVCODEC_BUFFER_FLAGS_CODEC_DATA;
         isFirstFrame_ = false;
     }
-    uint64_t *addr64 = reinterpret_cast<uint64_t *>(addr);
+    uint64_t* addr64 = reinterpret_cast<uint64_t*>(addr);
     UNITTEST_INFO_LOG("attr.size: %d, attr.flags: %d, addr[0]:%" PRIX64, attr.size, (int32_t)(attr.flags), addr64[0]);
     return AV_ERR_OK;
 }
 
-int32_t VideoEncSample::HandleOutputFrameInner(uint8_t *addr, OH_AVCodecBufferAttr &attr)
+int32_t VideoEncSample::HandleOutputFrameInner(uint8_t* addr, OH_AVCodecBufferAttr& attr)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(addr != nullptr || isSurfaceMode_, AV_ERR_UNKNOWN, "out buffer is nullptr");
 
@@ -545,9 +545,9 @@ int32_t VideoEncSample::HandleOutputFrameInner(uint8_t *addr, OH_AVCodecBufferAt
         return AV_ERR_OK;
     }
     if (needDump_ && !isSurfaceMode_ && frameOutputCount_ < MAX_OUTPUT_FRMAENUM) {
-        (void)signal_->outFile_->write(reinterpret_cast<char *>(addr), attr.size);
+        (void)signal_->outFile_->write(reinterpret_cast<char*>(addr), attr.size);
     }
-    uint64_t *addr64 = reinterpret_cast<uint64_t *>(addr);
+    uint64_t* addr64 = reinterpret_cast<uint64_t*>(addr);
     UNITTEST_INFO_LOG("attr.size: %d, attr.flags: %d, addr[0]:%" PRIX64, attr.size, (int32_t)(attr.flags), addr64[0]);
     return AV_ERR_OK;
 }
@@ -558,7 +558,7 @@ void VideoEncSample::InputFuncSurface()
         if (signal_->isFlushing_.load()) {
             continue;
         }
-        OHNativeWindowBuffer *ohNativeWindowBuffer;
+        OHNativeWindowBuffer* ohNativeWindowBuffer;
         int fenceFd = -1;
         UNITTEST_CHECK_AND_BREAK_LOG(nativeWindow_ != nullptr, "nativeWindow_ == nullptr");
 
@@ -567,16 +567,16 @@ void VideoEncSample::InputFuncSurface()
         if (fenceFd > 0) {
             close(fenceFd);
         }
-        OH_NativeBuffer *nativeBuffer = OH_NativeBufferFromNativeWindowBuffer(ohNativeWindowBuffer);
-        void *virAddr = nullptr;
+        OH_NativeBuffer* nativeBuffer = OH_NativeBufferFromNativeWindowBuffer(ohNativeWindowBuffer);
+        void* virAddr = nullptr;
         err = OH_NativeBuffer_Map(nativeBuffer, &virAddr);
         if (err != 0) {
             cout << "OH_NativeBuffer_Map failed, GSError=" << err << endl;
             signal_->isRunning_.store(false);
             break;
         }
-        char *dst = static_cast<char *>(virAddr);
-        const SurfaceBuffer *sbuffer = SurfaceBuffer::NativeBufferToSurfaceBuffer(nativeBuffer);
+        char* dst = static_cast<char*>(virAddr);
+        const SurfaceBuffer* sbuffer = SurfaceBuffer::NativeBufferToSurfaceBuffer(nativeBuffer);
         int32_t stride = sbuffer->GetStride();
         if (dst == nullptr || stride < static_cast<int32_t>(sampleWidth_)) {
             cout << "invalid va or stride=" << stride << endl;
@@ -604,12 +604,12 @@ void VideoEncSample::InputFuncSurface()
     UNITTEST_INFO_LOG("exit, frameInputCount_: %d, frameCount_: %d", frameInputCount_.load(), frameCount_);
 }
 
-int32_t VideoEncSample::InputProcess(OH_NativeBuffer *nativeBuffer, OHNativeWindowBuffer *ohNativeWindowBuffer)
+int32_t VideoEncSample::InputProcess(OH_NativeBuffer* nativeBuffer, OHNativeWindowBuffer* ohNativeWindowBuffer)
 {
     using namespace chrono;
     int32_t ret = 0;
     struct Region region;
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0;
     rect->y = 0;
     rect->w = sampleWidth_;

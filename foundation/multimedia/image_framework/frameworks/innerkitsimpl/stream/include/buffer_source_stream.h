@@ -25,22 +25,22 @@ namespace OHOS {
 namespace Media {
 class BufferSourceStream : public SourceStream {
 public:
-    static std::unique_ptr<BufferSourceStream> CreateSourceStream(const uint8_t *data, uint32_t size);
-    BufferSourceStream(uint8_t *data, uint32_t size, uint32_t offset);
+    static std::unique_ptr<BufferSourceStream> CreateSourceStream(const uint8_t* data, uint32_t size);
+    BufferSourceStream(uint8_t* data, uint32_t size, uint32_t offset);
     ~BufferSourceStream() override;
-    bool Read(uint32_t desiredSize, ImagePlugin::DataStreamBuffer &outData) override;
-    bool Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize) override;
-    bool Peek(uint32_t desiredSize, ImagePlugin::DataStreamBuffer &outData) override;
-    bool Peek(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize) override;
+    bool Read(uint32_t desiredSize, ImagePlugin::DataStreamBuffer& outData) override;
+    bool Read(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize) override;
+    bool Peek(uint32_t desiredSize, ImagePlugin::DataStreamBuffer& outData) override;
+    bool Peek(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize) override;
     uint32_t Tell() override;
     bool Seek(uint32_t position) override;
     size_t GetStreamSize() override;
-    uint8_t *GetDataPtr() override;
+    uint8_t* GetDataPtr() override;
     uint32_t GetStreamType() override;
     ImagePlugin::OutputDataStream* ToOutputDataStream() override;
 
 private:
-    uint8_t *inputBuffer_ = nullptr;
+    uint8_t* inputBuffer_ = nullptr;
     size_t dataSize_ = 0;
     size_t dataOffset_ = 0;
 };

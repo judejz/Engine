@@ -34,7 +34,7 @@ enum class AudioSessionState {
 
 class AudioSession {
 public:
-    AudioSession(const int32_t callerPid, const AudioSessionStrategy &strategy,
+    AudioSession(const int32_t callerPid, const AudioSessionStrategy& strategy,
         const std::shared_ptr<AudioSessionTimer> sessionTimer);
     ~AudioSession();
 
@@ -45,7 +45,7 @@ public:
     AudioSessionStrategy GetSessionStrategy();
     int32_t AddAudioInterrpt(const std::pair<AudioInterrupt, AudioFocuState> interruptPair);
     int32_t RemoveAudioInterrpt(const std::pair<AudioInterrupt, AudioFocuState> interruptPair);
-    int32_t RemoveAudioInterrptByStreamId(const uint32_t &streamId);
+    int32_t RemoveAudioInterrptByStreamId(const uint32_t& streamId);
     bool IsAudioSessionEmpty();
 
 private:

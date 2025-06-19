@@ -19,8 +19,8 @@
 #include <string>
 
 namespace OHOS::NetManagerStandard::Base64 {
-std::string Encode(const std::string &source);
-std::string Decode(const std::string &encoded);
+std::string Encode(const std::string& source);
+std::string Decode(const std::string& encoded);
 } // namespace OHOS::NetManagerStandard::Base64
 
 #endif /* NETMANAGER_BASE_BASE64_UTILS_H */

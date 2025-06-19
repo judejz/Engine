@@ -29,8 +29,10 @@ public:
     virtual bool HandleRefreshEffect(double delta, int32_t source, double currentOffset);
     virtual void FindRefreshParent(const WeakPtr<RenderNode>& node);
     virtual void InitializeScrollable(const RefPtr<Scrollable>& scrollable);
+
 protected:
     WeakPtr<RenderRefresh> refreshParent_;
+
 private:
     bool inLinkRefresh_ = false;
 };

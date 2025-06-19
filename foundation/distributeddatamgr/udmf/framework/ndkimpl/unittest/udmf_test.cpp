@@ -66,44 +66,29 @@ void UDMFTest::SetUp()
     SetHapToken1();
 }
 
-void UDMFTest::TearDown()
-{
-}
+void UDMFTest::TearDown() {}
 
 void UDMFTest::AllocHapToken1()
 {
     HapInfoParams info = {
-        .userID = USER_ID,
-        .bundleName = "ohos.test.demo1",
-        .instIndex = INST_INDEX,
-        .appIDDesc = "ohos.test.demo1"
+        .userID = USER_ID, .bundleName = "ohos.test.demo1", .instIndex = INST_INDEX, .appIDDesc = "ohos.test.demo1"
     };
 
-    HapPolicyParams policy = {
-        .apl = APL_NORMAL,
+    HapPolicyParams policy = { .apl = APL_NORMAL,
         .domain = "test.domain",
-        .permList = {
-            {
-                .permissionName = "ohos.permission.test",
-                .bundleName = "ohos.test.demo1",
-                .grantMode = 1,
-                .availableLevel = APL_NORMAL,
-                .label = "label",
-                .labelId = 1,
-                .description = "test1",
-                .descriptionId = 1
-            }
-        },
-        .permStateList = {
-            {
-                .permissionName = "ohos.permission.test",
-                .isGeneral = true,
-                .resDeviceID = { "local" },
-                .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            }
-        }
-    };
+        .permList = { { .permissionName = "ohos.permission.test",
+            .bundleName = "ohos.test.demo1",
+            .grantMode = 1,
+            .availableLevel = APL_NORMAL,
+            .label = "label",
+            .labelId = 1,
+            .description = "test1",
+            .descriptionId = 1 } },
+        .permStateList = { { .permissionName = "ohos.permission.test",
+            .isGeneral = true,
+            .resDeviceID = { "local" },
+            .grantStatus = { PermissionState::PERMISSION_GRANTED },
+            .grantFlags = { 1 } } } };
     auto tokenID = AccessTokenKit::AllocHapToken(info, policy);
     SetSelfTokenID(tokenID.tokenIDEx);
 }
@@ -111,37 +96,24 @@ void UDMFTest::AllocHapToken1()
 void UDMFTest::AllocHapToken2()
 {
     HapInfoParams info = {
-        .userID = USER_ID,
-        .bundleName = "ohos.test.demo2",
-        .instIndex = INST_INDEX,
-        .appIDDesc = "ohos.test.demo2"
+        .userID = USER_ID, .bundleName = "ohos.test.demo2", .instIndex = INST_INDEX, .appIDDesc = "ohos.test.demo2"
     };
 
-    HapPolicyParams policy = {
-        .apl = APL_NORMAL,
+    HapPolicyParams policy = { .apl = APL_NORMAL,
         .domain = "test.domain",
-        .permList = {
-            {
-                .permissionName = "ohos.permission.test",
-                .bundleName = "ohos.test.demo2",
-                .grantMode = 1,
-                .availableLevel = APL_NORMAL,
-                .label = "label",
-                .labelId = 1,
-                .description = "test2",
-                .descriptionId = 1
-            }
-        },
-        .permStateList = {
-            {
-                .permissionName = "ohos.permission.test",
-                .isGeneral = true,
-                .resDeviceID = { "local" },
-                .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            }
-        }
-    };
+        .permList = { { .permissionName = "ohos.permission.test",
+            .bundleName = "ohos.test.demo2",
+            .grantMode = 1,
+            .availableLevel = APL_NORMAL,
+            .label = "label",
+            .labelId = 1,
+            .description = "test2",
+            .descriptionId = 1 } },
+        .permStateList = { { .permissionName = "ohos.permission.test",
+            .isGeneral = true,
+            .resDeviceID = { "local" },
+            .grantStatus = { PermissionState::PERMISSION_GRANTED },
+            .grantFlags = { 1 } } } };
     auto tokenID = AccessTokenKit::AllocHapToken(info, policy);
     SetSelfTokenID(tokenID.tokenIDEx);
 }
@@ -160,7 +132,7 @@ void UDMFTest::SetHapToken1()
  */
 HWTEST_F(UDMFTest, OH_Udmf_CreateUnifiedData001, TestSize.Level0)
 {
-    OH_UdmfData *unifiedData = OH_UdmfData_Create();
+    OH_UdmfData* unifiedData = OH_UdmfData_Create();
     EXPECT_NE(unifiedData, nullptr);
     EXPECT_NE(unifiedData->unifiedData_, nullptr);
     OH_UdmfData_Destroy(unifiedData);
@@ -174,8 +146,8 @@ HWTEST_F(UDMFTest, OH_Udmf_CreateUnifiedData001, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_AddRecordToUnifiedData001, TestSize.Level0)
 {
-    OH_UdmfRecord *record = OH_UdmfRecord_Create();
-    OH_UdmfData *unifiedData = OH_UdmfData_Create();
+    OH_UdmfRecord* record = OH_UdmfRecord_Create();
+    OH_UdmfData* unifiedData = OH_UdmfData_Create();
 
     int invalidRes1 = OH_UdmfData_AddRecord(nullptr, record);
     EXPECT_EQ(invalidRes1, UDMF_E_INVALID_PARAM);
@@ -202,8 +174,8 @@ HWTEST_F(UDMFTest, OH_Udmf_AddRecordToUnifiedData001, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_AddRecordToUnifiedData002, TestSize.Level0)
 {
-    OH_UdmfRecord *record = OH_UdmfRecord_Create();
-    OH_UdmfData *unifiedData = OH_UdmfData_Create();
+    OH_UdmfRecord* record = OH_UdmfRecord_Create();
+    OH_UdmfData* unifiedData = OH_UdmfData_Create();
     int status = OH_UdmfData_AddRecord(unifiedData, record);
     EXPECT_EQ(status, UDMF_E_OK);
 
@@ -219,7 +191,7 @@ HWTEST_F(UDMFTest, OH_Udmf_AddRecordToUnifiedData002, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_HasUnifiedDataType001, TestSize.Level0)
 {
-    OH_UdmfData *unifiedData = OH_UdmfData_Create();
+    OH_UdmfData* unifiedData = OH_UdmfData_Create();
     char type[] = "general.plain-text";
 
     bool status1 = OH_UdmfData_HasType(nullptr, type);
@@ -246,9 +218,9 @@ HWTEST_F(UDMFTest, OH_Udmf_HasUnifiedDataType001, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_HasUnifiedDataType002, TestSize.Level0)
 {
-    OH_UdmfData *unifiedData = OH_UdmfData_Create();
-    OH_UdmfRecord *record = OH_UdmfRecord_Create();
-    OH_UdsPlainText *plainText = OH_UdsPlainText_Create();
+    OH_UdmfData* unifiedData = OH_UdmfData_Create();
+    OH_UdmfRecord* record = OH_UdmfRecord_Create();
+    OH_UdsPlainText* plainText = OH_UdsPlainText_Create();
     OH_UdmfRecord_AddPlainText(record, plainText);
     OH_UdmfData_AddRecord(unifiedData, record);
 
@@ -273,17 +245,17 @@ HWTEST_F(UDMFTest, OH_Udmf_HasUnifiedDataType002, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_GetUnifiedDataTypes001, TestSize.Level0)
 {
-    OH_UdmfData *unifiedData = OH_UdmfData_Create();
+    OH_UdmfData* unifiedData = OH_UdmfData_Create();
 
     unsigned int count1 = 0;
-    char **types1 = OH_UdmfData_GetTypes(nullptr, &count1);
+    char** types1 = OH_UdmfData_GetTypes(nullptr, &count1);
     EXPECT_EQ(types1, nullptr);
 
     OH_UdmfData data;
-    char **types2 = OH_UdmfData_GetTypes(&data, &count1);
+    char** types2 = OH_UdmfData_GetTypes(&data, &count1);
     EXPECT_EQ(types2, nullptr);
 
-    char **types3 = OH_UdmfData_GetTypes(unifiedData, nullptr);
+    char** types3 = OH_UdmfData_GetTypes(unifiedData, nullptr);
     EXPECT_EQ(types3, nullptr);
 
     OH_UdmfData_Destroy(unifiedData);
@@ -297,22 +269,22 @@ HWTEST_F(UDMFTest, OH_Udmf_GetUnifiedDataTypes001, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_GetUnifiedDataTypes002, TestSize.Level0)
 {
-    OH_UdmfData *unifiedData = OH_UdmfData_Create();
-    OH_UdmfRecord *record = OH_UdmfRecord_Create();
-    OH_UdsPlainText *plainText = OH_UdsPlainText_Create();
+    OH_UdmfData* unifiedData = OH_UdmfData_Create();
+    OH_UdmfRecord* record = OH_UdmfRecord_Create();
+    OH_UdsPlainText* plainText = OH_UdsPlainText_Create();
     OH_UdmfRecord_AddPlainText(record, plainText);
     OH_UdmfData_AddRecord(unifiedData, record);
-    OH_UdmfRecord *record1 = OH_UdmfRecord_Create();
-    OH_UdsHyperlink *hyperlink = OH_UdsHyperlink_Create();
+    OH_UdmfRecord* record1 = OH_UdmfRecord_Create();
+    OH_UdsHyperlink* hyperlink = OH_UdsHyperlink_Create();
     OH_UdmfRecord_AddHyperlink(record1, hyperlink);
     OH_UdmfData_AddRecord(unifiedData, record1);
 
     unsigned int count1 = 0;
-    char **types1 = OH_UdmfData_GetTypes(unifiedData, &count1);
+    char** types1 = OH_UdmfData_GetTypes(unifiedData, &count1);
     EXPECT_NE(types1, nullptr);
     EXPECT_EQ(count1, 2);
 
-    char **types2 = OH_UdmfData_GetTypes(unifiedData, &count1);
+    char** types2 = OH_UdmfData_GetTypes(unifiedData, &count1);
     EXPECT_EQ(types1, types2);
 
     OH_UdsPlainText_Destroy(plainText);
@@ -329,16 +301,16 @@ HWTEST_F(UDMFTest, OH_Udmf_GetUnifiedDataTypes002, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_GetUnifiedRecordTypes001, TestSize.Level0)
 {
-    OH_UdmfRecord *record = OH_UdmfRecord_Create();
+    OH_UdmfRecord* record = OH_UdmfRecord_Create();
     unsigned int count = 0;
-    char **types1 = OH_UdmfRecord_GetTypes(nullptr, &count);
+    char** types1 = OH_UdmfRecord_GetTypes(nullptr, &count);
     EXPECT_EQ(types1, nullptr);
 
-    char **types2 = OH_UdmfRecord_GetTypes(record, nullptr);
+    char** types2 = OH_UdmfRecord_GetTypes(record, nullptr);
     EXPECT_EQ(types2, nullptr);
 
     OH_UdmfRecord recordCp;
-    char **types3 = OH_UdmfRecord_GetTypes(&recordCp, nullptr);
+    char** types3 = OH_UdmfRecord_GetTypes(&recordCp, nullptr);
     EXPECT_EQ(types3, nullptr);
 
     OH_UdmfRecord_Destroy(record);
@@ -352,15 +324,15 @@ HWTEST_F(UDMFTest, OH_Udmf_GetUnifiedRecordTypes001, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_GetUnifiedRecordTypes002, TestSize.Level0)
 {
-    OH_UdmfRecord *record = OH_UdmfRecord_Create();
-    OH_UdsPlainText *plaintext = OH_UdsPlainText_Create();
+    OH_UdmfRecord* record = OH_UdmfRecord_Create();
+    OH_UdsPlainText* plaintext = OH_UdsPlainText_Create();
     OH_UdmfRecord_AddPlainText(record, plaintext);
     unsigned int count = 0;
-    char **types1 = OH_UdmfRecord_GetTypes(record, &count);
+    char** types1 = OH_UdmfRecord_GetTypes(record, &count);
     EXPECT_NE(types1, nullptr);
     EXPECT_EQ(count, 1);
 
-    char **types2 = OH_UdmfRecord_GetTypes(record, &count);
+    char** types2 = OH_UdmfRecord_GetTypes(record, &count);
     EXPECT_NE(types2, nullptr);
     EXPECT_EQ(count, 1);
     EXPECT_EQ(types2, types1);
@@ -377,17 +349,17 @@ HWTEST_F(UDMFTest, OH_Udmf_GetUnifiedRecordTypes002, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_GetRecords001, TestSize.Level0)
 {
-    OH_UdmfData *unifiedData = OH_UdmfData_Create();
+    OH_UdmfData* unifiedData = OH_UdmfData_Create();
 
     unsigned int count1 = 0;
-    OH_UdmfRecord **records1 = OH_UdmfData_GetRecords(nullptr, &count1);
+    OH_UdmfRecord** records1 = OH_UdmfData_GetRecords(nullptr, &count1);
     EXPECT_EQ(records1, nullptr);
 
     OH_UdmfData data;
-    OH_UdmfRecord **records2 = OH_UdmfData_GetRecords(&data, &count1);
+    OH_UdmfRecord** records2 = OH_UdmfData_GetRecords(&data, &count1);
     EXPECT_EQ(records2, nullptr);
 
-    OH_UdmfRecord **records3 = OH_UdmfData_GetRecords(unifiedData, nullptr);
+    OH_UdmfRecord** records3 = OH_UdmfData_GetRecords(unifiedData, nullptr);
     EXPECT_EQ(records3, nullptr);
 
     OH_UdmfData_Destroy(unifiedData);
@@ -401,22 +373,22 @@ HWTEST_F(UDMFTest, OH_Udmf_GetRecords001, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_GetRecords002, TestSize.Level0)
 {
-    OH_UdmfData *unifiedData = OH_UdmfData_Create();
-    OH_UdmfRecord *record = OH_UdmfRecord_Create();
-    OH_UdsPlainText *plainText = OH_UdsPlainText_Create();
+    OH_UdmfData* unifiedData = OH_UdmfData_Create();
+    OH_UdmfRecord* record = OH_UdmfRecord_Create();
+    OH_UdsPlainText* plainText = OH_UdsPlainText_Create();
     OH_UdmfRecord_AddPlainText(record, plainText);
     OH_UdmfData_AddRecord(unifiedData, record);
-    OH_UdmfRecord *record1 = OH_UdmfRecord_Create();
-    OH_UdsHyperlink *hyperlink = OH_UdsHyperlink_Create();
+    OH_UdmfRecord* record1 = OH_UdmfRecord_Create();
+    OH_UdsHyperlink* hyperlink = OH_UdsHyperlink_Create();
     OH_UdmfRecord_AddHyperlink(record1, hyperlink);
     OH_UdmfData_AddRecord(unifiedData, record1);
 
     unsigned int count = 0;
-    OH_UdmfRecord **records1 = OH_UdmfData_GetRecords(unifiedData, &count);
+    OH_UdmfRecord** records1 = OH_UdmfData_GetRecords(unifiedData, &count);
     EXPECT_EQ(count, 2);
     EXPECT_NE(records1, nullptr);
 
-    OH_UdmfRecord **records2 = OH_UdmfData_GetRecords(unifiedData, &count);
+    OH_UdmfRecord** records2 = OH_UdmfData_GetRecords(unifiedData, &count);
     EXPECT_EQ(count, 2);
     EXPECT_NE(records2, nullptr);
     EXPECT_EQ(records2, records1);
@@ -444,7 +416,7 @@ HWTEST_F(UDMFTest, UdmfTest006, TestSize.Level0)
     int setRes2 = OH_Udmf_SetUnifiedData(intention, &unifiedData, nullptr, 0);
     EXPECT_EQ(setRes2, UDMF_E_INVALID_PARAM);
 
-    OH_UdmfData *unifiedData1 = OH_UdmfData_Create();
+    OH_UdmfData* unifiedData1 = OH_UdmfData_Create();
     int setRes3 = OH_Udmf_SetUnifiedData(intention, unifiedData1, nullptr, 0);
     EXPECT_EQ(setRes3, UDMF_E_INVALID_PARAM);
 
@@ -475,7 +447,7 @@ HWTEST_F(UDMFTest, OH_Udmf_GetUnifiedData001, TestSize.Level0)
     int getRes2 = OH_Udmf_GetUnifiedData(nullptr, intention, &unifiedData);
     EXPECT_EQ(getRes2, UDMF_E_INVALID_PARAM);
 
-    OH_UdmfData *unifiedData1 = OH_UdmfData_Create();
+    OH_UdmfData* unifiedData1 = OH_UdmfData_Create();
     int getRes3 = OH_Udmf_GetUnifiedData(nullptr, intention, unifiedData1);
     EXPECT_EQ(getRes3, UDMF_E_INVALID_PARAM);
 
@@ -493,9 +465,9 @@ HWTEST_F(UDMFTest, OH_Udmf_GetUnifiedData001, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_SetAndGetUnifiedData001, TestSize.Level0)
 {
-    OH_UdmfData *udmfUnifiedData = OH_UdmfData_Create();
-    OH_UdmfRecord *record = OH_UdmfRecord_Create();
-    OH_UdsPlainText *plainText = OH_UdsPlainText_Create();
+    OH_UdmfData* udmfUnifiedData = OH_UdmfData_Create();
+    OH_UdmfRecord* record = OH_UdmfRecord_Create();
+    OH_UdsPlainText* plainText = OH_UdsPlainText_Create();
     char content[] = "hello world";
     OH_UdsPlainText_SetContent(plainText, content);
     OH_UdmfRecord_AddPlainText(record, plainText);
@@ -506,15 +478,15 @@ HWTEST_F(UDMFTest, OH_Udmf_SetAndGetUnifiedData001, TestSize.Level0)
     int setRes = OH_Udmf_SetUnifiedData(intention, udmfUnifiedData, key, UDMF_KEY_BUFFER_LEN);
     EXPECT_EQ(setRes, UDMF_E_OK);
     EXPECT_NE(key[0], '\0');
-    OH_UdmfData *readUnifiedData = OH_UdmfData_Create();
+    OH_UdmfData* readUnifiedData = OH_UdmfData_Create();
     int getRes = OH_Udmf_GetUnifiedData(key, intention, readUnifiedData);
     EXPECT_EQ(getRes, UDMF_E_OK);
     unsigned int count = 0;
-    OH_UdmfRecord **getRecords = OH_UdmfData_GetRecords(readUnifiedData, &count);
+    OH_UdmfRecord** getRecords = OH_UdmfData_GetRecords(readUnifiedData, &count);
     EXPECT_EQ(count, 1);
-    OH_UdsPlainText *getPlainText = OH_UdsPlainText_Create();
+    OH_UdsPlainText* getPlainText = OH_UdsPlainText_Create();
     OH_UdmfRecord_GetPlainText(getRecords[0], getPlainText);
-    const char *getContent = OH_UdsPlainText_GetContent(getPlainText);
+    const char* getContent = OH_UdsPlainText_GetContent(getPlainText);
     EXPECT_EQ(strcmp(getContent, content), 0);
 
     OH_UdsPlainText_Destroy(plainText);
@@ -533,7 +505,7 @@ HWTEST_F(UDMFTest, OH_Udmf_SetAndGetUnifiedData001, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_CreateUnifiedRecord001, TestSize.Level0)
 {
-    OH_UdmfRecord *record = OH_UdmfRecord_Create();
+    OH_UdmfRecord* record = OH_UdmfRecord_Create();
     EXPECT_NE(record, nullptr);
     EXPECT_NE(record->record_, nullptr);
     OH_UdmfRecord_Destroy(record);
@@ -554,7 +526,7 @@ HWTEST_F(UDMFTest, OH_Udmf_AddGeneralEntry001, TestSize.Level0)
     int addRes2 = OH_UdmfRecord_AddGeneralEntry(&record1, nullptr, nullptr, 0);
     EXPECT_EQ(addRes2, UDMF_E_INVALID_PARAM);
 
-    OH_UdmfRecord *record2 = OH_UdmfRecord_Create();
+    OH_UdmfRecord* record2 = OH_UdmfRecord_Create();
     int addRes3 = OH_UdmfRecord_AddGeneralEntry(record2, nullptr, nullptr, 0);
     EXPECT_EQ(addRes3, UDMF_E_INVALID_PARAM);
 
@@ -580,7 +552,7 @@ HWTEST_F(UDMFTest, OH_Udmf_GetGeneralEntry001, TestSize.Level0)
     int addRes2 = OH_UdmfRecord_GetGeneralEntry(&record1, nullptr, nullptr, 0);
     EXPECT_EQ(addRes2, UDMF_E_INVALID_PARAM);
 
-    OH_UdmfRecord *record2 = OH_UdmfRecord_Create();
+    OH_UdmfRecord* record2 = OH_UdmfRecord_Create();
     int addRes3 = OH_UdmfRecord_GetGeneralEntry(record2, nullptr, nullptr, 0);
     EXPECT_EQ(addRes3, UDMF_E_INVALID_PARAM);
 
@@ -601,21 +573,19 @@ HWTEST_F(UDMFTest, OH_Udmf_AddAndGetGeneralEntry002, TestSize.Level0)
     char typeId[] = "general.plain-text";
     unsigned char entry[] = "CreateGeneralRecord";
     unsigned int count = sizeof(entry);
-    OH_UdmfRecord *record = OH_UdmfRecord_Create();
+    OH_UdmfRecord* record = OH_UdmfRecord_Create();
     int addRes1 = OH_UdmfRecord_AddGeneralEntry(record, typeId, entry, count);
     EXPECT_EQ(addRes1, UDMF_E_OK);
 
     unsigned int getCount = 0;
-    unsigned char *getEntry;
+    unsigned char* getEntry;
     int getRes = OH_UdmfRecord_GetGeneralEntry(record, typeId, &getEntry, &getCount);
     EXPECT_EQ(getRes, UDMF_E_OK);
     EXPECT_EQ(getCount, count);
 
     bool isSame = true;
-    for (int i = 0; i < getCount; ++i)
-    {
-        if (getEntry[i] != entry[i])
-        {
+    for (int i = 0; i < getCount; ++i) {
+        if (getEntry[i] != entry[i]) {
             isSame = false;
             break;
         }
@@ -623,7 +593,7 @@ HWTEST_F(UDMFTest, OH_Udmf_AddAndGetGeneralEntry002, TestSize.Level0)
     EXPECT_TRUE(isSame);
 
     unsigned int getCount1 = 0;
-    unsigned char *getEntry1;
+    unsigned char* getEntry1;
     int getRes1 = OH_UdmfRecord_GetGeneralEntry(record, typeId, &getEntry1, &getCount1);
     EXPECT_EQ(getEntry1, getEntry);
     EXPECT_EQ(getRes1, UDMF_E_OK);
@@ -642,14 +612,14 @@ HWTEST_F(UDMFTest, OH_Udmf_AddAndGetGeneralEntry003, TestSize.Level0)
     char typeId[] = "general.plain-text";
     unsigned char entry[] = "CreateGeneralRecord";
     unsigned int count = sizeof(entry);
-    OH_UdmfRecord *record = OH_UdmfRecord_Create();
+    OH_UdmfRecord* record = OH_UdmfRecord_Create();
     int addRes1 = OH_UdmfRecord_AddGeneralEntry(record, typeId, entry, count);
     EXPECT_EQ(addRes1, UDMF_E_OK);
 
-    OH_UdmfRecord *getRecord = OH_UdmfRecord_Create();
+    OH_UdmfRecord* getRecord = OH_UdmfRecord_Create();
 
     unsigned int getCount = 0;
-    unsigned char *getEntry;
+    unsigned char* getEntry;
     char typeId1[] = "general.text";
     int getRes = OH_UdmfRecord_GetGeneralEntry(getRecord, typeId1, &getEntry, &getCount);
     EXPECT_EQ(getRes, UDMF_E_INVALID_PARAM);
@@ -673,7 +643,7 @@ HWTEST_F(UDMFTest, OH_Udmf_BuildRecordByPlainText001, TestSize.Level0)
     int buildRes2 = OH_UdmfRecord_AddPlainText(&record1, nullptr);
     EXPECT_EQ(buildRes2, UDMF_E_INVALID_PARAM);
 
-    OH_UdmfRecord *record2 = OH_UdmfRecord_Create();
+    OH_UdmfRecord* record2 = OH_UdmfRecord_Create();
     int buildRes3 = OH_UdmfRecord_AddPlainText(record2, nullptr);
     EXPECT_EQ(buildRes3, UDMF_E_INVALID_PARAM);
 
@@ -699,7 +669,7 @@ HWTEST_F(UDMFTest, OH_Udmf_GetPlainTextFromRecord001, TestSize.Level0)
     int buildRes2 = OH_UdmfRecord_GetPlainText(&record1, nullptr);
     EXPECT_EQ(buildRes2, UDMF_E_INVALID_PARAM);
 
-    OH_UdmfRecord *record2 = OH_UdmfRecord_Create();
+    OH_UdmfRecord* record2 = OH_UdmfRecord_Create();
     int buildRes3 = OH_UdmfRecord_GetPlainText(record2, nullptr);
     EXPECT_EQ(buildRes3, UDMF_E_INVALID_PARAM);
 
@@ -718,18 +688,18 @@ HWTEST_F(UDMFTest, OH_Udmf_GetPlainTextFromRecord001, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_BuildAndGetPlainTextFromRecord001, TestSize.Level0)
 {
-    OH_UdmfRecord *record1 = OH_UdmfRecord_Create();
-    OH_UdsPlainText *plainText1 = OH_UdsPlainText_Create();
+    OH_UdmfRecord* record1 = OH_UdmfRecord_Create();
+    OH_UdsPlainText* plainText1 = OH_UdsPlainText_Create();
     char content[] = "hello world";
     OH_UdsPlainText_SetContent(plainText1, content);
     int buildRes = OH_UdmfRecord_AddPlainText(record1, plainText1);
     EXPECT_EQ(buildRes, UDMF_E_OK);
 
-    OH_UdsPlainText *plainText2 = OH_UdsPlainText_Create();
+    OH_UdsPlainText* plainText2 = OH_UdsPlainText_Create();
     int getRes = OH_UdmfRecord_GetPlainText(record1, plainText2);
     EXPECT_EQ(getRes, UDMF_E_OK);
 
-    const char *getContent = OH_UdsPlainText_GetContent(plainText2);
+    const char* getContent = OH_UdsPlainText_GetContent(plainText2);
     EXPECT_EQ(strcmp(content, getContent), 0);
 
     OH_UdmfRecord_Destroy(record1);
@@ -752,7 +722,7 @@ HWTEST_F(UDMFTest, OH_Udmf_BuildRecordByHyperlink001, TestSize.Level0)
     int buildRes2 = OH_UdmfRecord_AddHyperlink(&record1, nullptr);
     EXPECT_EQ(buildRes2, UDMF_E_INVALID_PARAM);
 
-    OH_UdmfRecord *record2 = OH_UdmfRecord_Create();
+    OH_UdmfRecord* record2 = OH_UdmfRecord_Create();
     int buildRes3 = OH_UdmfRecord_AddHyperlink(record2, nullptr);
     EXPECT_EQ(buildRes3, UDMF_E_INVALID_PARAM);
 
@@ -778,7 +748,7 @@ HWTEST_F(UDMFTest, OH_Udmf_GetHyperlinkFromRecord001, TestSize.Level0)
     int buildRes2 = OH_UdmfRecord_GetHyperlink(&record1, nullptr);
     EXPECT_EQ(buildRes2, UDMF_E_INVALID_PARAM);
 
-    OH_UdmfRecord *record2 = OH_UdmfRecord_Create();
+    OH_UdmfRecord* record2 = OH_UdmfRecord_Create();
     int buildRes3 = OH_UdmfRecord_GetHyperlink(record2, nullptr);
     EXPECT_EQ(buildRes3, UDMF_E_INVALID_PARAM);
 
@@ -797,18 +767,18 @@ HWTEST_F(UDMFTest, OH_Udmf_GetHyperlinkFromRecord001, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_BuildAndGetHyperlinkFromRecord001, TestSize.Level0)
 {
-    OH_UdmfRecord *record1 = OH_UdmfRecord_Create();
-    OH_UdsHyperlink *hyperlink1 = OH_UdsHyperlink_Create();
+    OH_UdmfRecord* record1 = OH_UdmfRecord_Create();
+    OH_UdsHyperlink* hyperlink1 = OH_UdsHyperlink_Create();
     char url[] = "https://gitee.com/openharmony/distributeddatamgr_udmf/members";
     OH_UdsHyperlink_SetUrl(hyperlink1, url);
     int buildRes = OH_UdmfRecord_AddHyperlink(record1, hyperlink1);
     EXPECT_EQ(buildRes, UDMF_E_OK);
 
-    OH_UdsHyperlink *hyperlink2 = OH_UdsHyperlink_Create();
+    OH_UdsHyperlink* hyperlink2 = OH_UdsHyperlink_Create();
     int getRes = OH_UdmfRecord_GetHyperlink(record1, hyperlink2);
     EXPECT_EQ(getRes, UDMF_E_OK);
 
-    const char *getUrl = OH_UdsHyperlink_GetUrl(hyperlink2);
+    const char* getUrl = OH_UdsHyperlink_GetUrl(hyperlink2);
     EXPECT_EQ(strcmp(url, getUrl), 0);
 
     OH_UdmfRecord_Destroy(record1);
@@ -831,7 +801,7 @@ HWTEST_F(UDMFTest, OH_Udmf_BuildRecordByHtml001, TestSize.Level0)
     int buildRes2 = OH_UdmfRecord_AddHtml(&record1, nullptr);
     EXPECT_EQ(buildRes2, UDMF_E_INVALID_PARAM);
 
-    OH_UdmfRecord *record2 = OH_UdmfRecord_Create();
+    OH_UdmfRecord* record2 = OH_UdmfRecord_Create();
     int buildRes3 = OH_UdmfRecord_AddHtml(record2, nullptr);
     EXPECT_EQ(buildRes3, UDMF_E_INVALID_PARAM);
 
@@ -857,7 +827,7 @@ HWTEST_F(UDMFTest, OH_Udmf_GetHtmlFromRecord001, TestSize.Level0)
     int buildRes2 = OH_UdmfRecord_GetHtml(&record1, nullptr);
     EXPECT_EQ(buildRes2, UDMF_E_INVALID_PARAM);
 
-    OH_UdmfRecord *record2 = OH_UdmfRecord_Create();
+    OH_UdmfRecord* record2 = OH_UdmfRecord_Create();
     int buildRes3 = OH_UdmfRecord_GetHtml(record2, nullptr);
     EXPECT_EQ(buildRes3, UDMF_E_INVALID_PARAM);
 
@@ -876,18 +846,18 @@ HWTEST_F(UDMFTest, OH_Udmf_GetHtmlFromRecord001, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_BuildAndGetHtmlFromRecord001, TestSize.Level0)
 {
-    OH_UdmfRecord *record1 = OH_UdmfRecord_Create();
-    OH_UdsHtml *html1 = OH_UdsHtml_Create();
+    OH_UdmfRecord* record1 = OH_UdmfRecord_Create();
+    OH_UdsHtml* html1 = OH_UdsHtml_Create();
     char content[] = "hello world";
     OH_UdsHtml_SetContent(html1, content);
     int buildRes = OH_UdmfRecord_AddHtml(record1, html1);
     EXPECT_EQ(buildRes, UDMF_E_OK);
 
-    OH_UdsHtml *html2 = OH_UdsHtml_Create();
+    OH_UdsHtml* html2 = OH_UdsHtml_Create();
     int getRes = OH_UdmfRecord_GetHtml(record1, html2);
     EXPECT_EQ(getRes, UDMF_E_OK);
 
-    const char *getContent = OH_UdsHtml_GetContent(html2);
+    const char* getContent = OH_UdsHtml_GetContent(html2);
     EXPECT_EQ(strcmp(content, getContent), 0);
 
     OH_UdmfRecord_Destroy(record1);
@@ -910,7 +880,7 @@ HWTEST_F(UDMFTest, OH_Udmf_BuildRecordByOpenHarmonyAppItem001, TestSize.Level0)
     int buildRes2 = OH_UdmfRecord_AddAppItem(&record1, nullptr);
     EXPECT_EQ(buildRes2, UDMF_E_INVALID_PARAM);
 
-    OH_UdmfRecord *record2 = OH_UdmfRecord_Create();
+    OH_UdmfRecord* record2 = OH_UdmfRecord_Create();
     int buildRes3 = OH_UdmfRecord_AddAppItem(record2, nullptr);
     EXPECT_EQ(buildRes3, UDMF_E_INVALID_PARAM);
 
@@ -936,7 +906,7 @@ HWTEST_F(UDMFTest, OH_Udmf_GetOpenHarmonyAppItemFromRecord001, TestSize.Level0)
     int buildRes2 = OH_UdmfRecord_GetAppItem(&record1, nullptr);
     EXPECT_EQ(buildRes2, UDMF_E_INVALID_PARAM);
 
-    OH_UdmfRecord *record2 = OH_UdmfRecord_Create();
+    OH_UdmfRecord* record2 = OH_UdmfRecord_Create();
     int buildRes3 = OH_UdmfRecord_GetAppItem(record2, nullptr);
     EXPECT_EQ(buildRes3, UDMF_E_INVALID_PARAM);
 
@@ -955,18 +925,18 @@ HWTEST_F(UDMFTest, OH_Udmf_GetOpenHarmonyAppItemFromRecord001, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_BuildAndGetAppItemFromRecord001, TestSize.Level0)
 {
-    OH_UdmfRecord *record1 = OH_UdmfRecord_Create();
-    OH_UdsAppItem *appItem1 = OH_UdsAppItem_Create();
+    OH_UdmfRecord* record1 = OH_UdmfRecord_Create();
+    OH_UdsAppItem* appItem1 = OH_UdsAppItem_Create();
     char name[] = "appItem";
     OH_UdsAppItem_SetName(appItem1, name);
     int buildRes = OH_UdmfRecord_AddAppItem(record1, appItem1);
     EXPECT_EQ(buildRes, UDMF_E_OK);
 
-    OH_UdsAppItem *appItem2 = OH_UdsAppItem_Create();
+    OH_UdsAppItem* appItem2 = OH_UdsAppItem_Create();
     int getRes = OH_UdmfRecord_GetAppItem(record1, appItem2);
     EXPECT_EQ(getRes, UDMF_E_OK);
 
-    const char *getName = OH_UdsAppItem_GetName(appItem2);
+    const char* getName = OH_UdsAppItem_GetName(appItem2);
     EXPECT_EQ(strcmp(name, getName), 0);
 
     OH_UdmfRecord_Destroy(record1);
@@ -981,11 +951,11 @@ HWTEST_F(UDMFTest, OH_Udmf_BuildAndGetAppItemFromRecord001, TestSize.Level0)
  */
 HWTEST_F(UDMFTest, OH_Udmf_CreatePropertiesFromUnifiedData001, TestSize.Level1)
 {
-    OH_UdmfData *data = OH_UdmfData_Create();
-    OH_UdmfProperty *properties = OH_UdmfProperty_Create(data);
+    OH_UdmfData* data = OH_UdmfData_Create();
+    OH_UdmfProperty* properties = OH_UdmfProperty_Create(data);
     auto duration = std::chrono::system_clock::now().time_since_epoch();
-    EXPECT_LE(properties->properties_->timestamp,
-        std::chrono::duration_cast<std::chrono::milliseconds>(duration).count());
+    EXPECT_LE(
+        properties->properties_->timestamp, std::chrono::duration_cast<std::chrono::milliseconds>(duration).count());
     OH_UdmfData_Destroy(data);
     OH_UdmfProperty_Destroy(properties);
 }
@@ -997,8 +967,8 @@ HWTEST_F(UDMFTest, OH_Udmf_CreatePropertiesFromUnifiedData001, TestSize.Level1)
  */
 HWTEST_F(UDMFTest, OH_Udmf_SetPropertiesTag001, TestSize.Level1)
 {
-    OH_UdmfData *data = OH_UdmfData_Create();
-    OH_UdmfProperty *properties = OH_UdmfProperty_Create(data);
+    OH_UdmfData* data = OH_UdmfData_Create();
+    OH_UdmfProperty* properties = OH_UdmfProperty_Create(data);
     std::string tag("tag");
     int result = OH_UdmfProperty_SetTag(properties, tag.c_str());
     EXPECT_EQ(UDMF_E_OK, result);
@@ -1014,8 +984,8 @@ HWTEST_F(UDMFTest, OH_Udmf_SetPropertiesTag001, TestSize.Level1)
  */
 HWTEST_F(UDMFTest, OH_Udmf_SetPropertiesShareOption001, TestSize.Level1)
 {
-    OH_UdmfData *data = OH_UdmfData_Create();
-    OH_UdmfProperty *properties = OH_UdmfProperty_Create(data);
+    OH_UdmfData* data = OH_UdmfData_Create();
+    OH_UdmfProperty* properties = OH_UdmfProperty_Create(data);
     int result = OH_UdmfProperty_SetShareOption(properties, Udmf_ShareOption::SHARE_OPTIONS_IN_APP);
     EXPECT_EQ(UDMF_E_OK, result);
     EXPECT_EQ(Udmf_ShareOption::SHARE_OPTIONS_IN_APP, OH_UdmfProperty_GetShareOption(properties));
@@ -1030,8 +1000,8 @@ HWTEST_F(UDMFTest, OH_Udmf_SetPropertiesShareOption001, TestSize.Level1)
  */
 HWTEST_F(UDMFTest, OH_Udmf_SetPropertiesShareOption002, TestSize.Level1)
 {
-    OH_UdmfData *data = OH_UdmfData_Create();
-    OH_UdmfProperty *properties = OH_UdmfProperty_Create(data);
+    OH_UdmfData* data = OH_UdmfData_Create();
+    OH_UdmfProperty* properties = OH_UdmfProperty_Create(data);
     int result = OH_UdmfProperty_SetShareOption(properties, Udmf_ShareOption::SHARE_OPTIONS_CROSS_APP);
     EXPECT_EQ(UDMF_E_OK, result);
     EXPECT_EQ(Udmf_ShareOption::SHARE_OPTIONS_CROSS_APP, OH_UdmfProperty_GetShareOption(properties));
@@ -1046,7 +1016,7 @@ HWTEST_F(UDMFTest, OH_Udmf_SetPropertiesShareOption002, TestSize.Level1)
  */
 HWTEST_F(UDMFTest, OH_Udmf_SetPropertiesShareOption003, TestSize.Level1)
 {
-    OH_UdmfProperty *property = nullptr;
+    OH_UdmfProperty* property = nullptr;
     EXPECT_EQ(Udmf_ShareOption::SHARE_OPTIONS_INVALID, OH_UdmfProperty_GetShareOption(property));
 }
 
@@ -1057,8 +1027,8 @@ HWTEST_F(UDMFTest, OH_Udmf_SetPropertiesShareOption003, TestSize.Level1)
  */
 HWTEST_F(UDMFTest, OH_Udmf_SetPropertiesExtrasIntParam001, TestSize.Level1)
 {
-    OH_UdmfData *data = OH_UdmfData_Create();
-    OH_UdmfProperty *properties = OH_UdmfProperty_Create(data);
+    OH_UdmfData* data = OH_UdmfData_Create();
+    OH_UdmfProperty* properties = OH_UdmfProperty_Create(data);
     int result = OH_UdmfProperty_SetExtrasIntParam(properties, "keyInt", 0);
     EXPECT_EQ(UDMF_E_OK, result);
     EXPECT_EQ(0, OH_UdmfProperty_GetExtrasIntParam(properties, "keyInt", -1));
@@ -1073,8 +1043,8 @@ HWTEST_F(UDMFTest, OH_Udmf_SetPropertiesExtrasIntParam001, TestSize.Level1)
  */
 HWTEST_F(UDMFTest, OH_Udmf_SetPropertiesExtrasStringParam001, TestSize.Level1)
 {
-    OH_UdmfData *data = OH_UdmfData_Create();
-    OH_UdmfProperty *properties = OH_UdmfProperty_Create(data);
+    OH_UdmfData* data = OH_UdmfData_Create();
+    OH_UdmfProperty* properties = OH_UdmfProperty_Create(data);
     std::string str("str");
     int result = OH_UdmfProperty_SetExtrasStringParam(properties, "keyStr", str.c_str());
     EXPECT_EQ(UDMF_E_OK, result);
@@ -1083,4 +1053,4 @@ HWTEST_F(UDMFTest, OH_Udmf_SetPropertiesExtrasStringParam001, TestSize.Level1)
     OH_UdmfData_Destroy(data);
     OH_UdmfProperty_Destroy(properties);
 }
-}
+} // namespace OHOS::Test

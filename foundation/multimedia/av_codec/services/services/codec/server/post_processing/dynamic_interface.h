@@ -34,7 +34,7 @@ public:
     void Unload();
 
     template<DynamicInterfaceName E, typename... Args, typename RetT = DynamicInterfaceReturnType<E, Args...>>
-    RetT Invoke(Args&& ... args)
+    RetT Invoke(Args&&... args)
     {
         constexpr DynamicInterfaceIndexType<E> I = DynamicInterfaceIndexValue<E>;
         AVCODEC_LOGD("Invoke %{public}s", DYNAMIC_INTERFACE_SYMBOLS[I]);
@@ -50,20 +50,21 @@ public:
             return interface(std::forward<Args>(args)...);
         }
     }
+
 private:
     bool OpenLibrary();
     void CloseLibrary();
     bool ReadSymbols();
     void ClearSymbols();
 
-    void* lib_{nullptr};
-    std::array<void*, DYNAMIC_INTERFACE_NUM> interfaces_{nullptr};
+    void* lib_ { nullptr };
+    std::array<void*, DYNAMIC_INTERFACE_NUM> interfaces_ { nullptr };
 
-    static constexpr HiviewDFX::HiLogLabel LABEL{LogLabel("DynamicInterface")};
+    static constexpr HiviewDFX::HiLogLabel LABEL { LogLabel("DynamicInterface") };
 };
 
 } // namespace PostProcessing
 } // namespace MediaAVCodec
-} // OHOS
+} // namespace OHOS
 
 #endif // POST_PROCESSING_DYNAMIC_INTERFACE_H

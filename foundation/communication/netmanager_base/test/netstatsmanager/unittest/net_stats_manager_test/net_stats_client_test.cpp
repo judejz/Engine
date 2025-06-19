@@ -35,15 +35,15 @@ namespace NetManagerStandard {
 namespace {
 #define DTEST_LOG std::cout << __func__ << ":" << __LINE__ << ":"
 using namespace testing::ext;
-constexpr const char *ETH_IFACE_NAME = "lo";
+constexpr const char* ETH_IFACE_NAME = "lo";
 constexpr int64_t TEST_UID = 1010;
 constexpr int32_t TEST_SOCKETFD = 1;
 
-void GetIfaceNamesFromManager(std::list<std::string> &ifaceNames)
+void GetIfaceNamesFromManager(std::list<std::string>& ifaceNames)
 {
     NetManagerCenter::GetInstance().GetIfaceNames(BEARER_CELLULAR, ifaceNames);
 }
-constexpr const char *MOCK_IFACE = "wlan0";
+constexpr const char* MOCK_IFACE = "wlan0";
 constexpr uint32_t MOCK_UID = 1234;
 constexpr uint64_t MOCK_DATE = 115200;
 constexpr uint64_t MOCK_RXBYTES = 10000;

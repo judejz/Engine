@@ -90,7 +90,7 @@ public:
     DeviceObserverTest();
     ~DeviceObserverTest() = default;
 
-    void OnChange(const ChangeNotification &changeNotification);
+    void OnChange(const ChangeNotification& changeNotification);
 
     // reset the callCount_ to zero.
     void ResetToZero();
@@ -100,14 +100,12 @@ public:
 private:
     std::mutex mutex_;
     uint32_t callCount_ = 0;
-    BlockData<uint32_t> value_{ 1, 0 };
+    BlockData<uint32_t> value_ { 1, 0 };
 };
 
-DeviceObserverTest::DeviceObserverTest()
-{
-}
+DeviceObserverTest::DeviceObserverTest() {}
 
-void DeviceObserverTest::OnChange(const ChangeNotification &changeNotification)
+void DeviceObserverTest::OnChange(const ChangeNotification& changeNotification)
 {
     ZLOGD("begin.");
     insertEntries_ = changeNotification.GetInsertEntries();
@@ -148,12 +146,12 @@ uint32_t DeviceObserverTest::GetCallCount(uint32_t value)
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore001
-* @tc.desc: Subscribe success
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore001
+ * @tc.desc: Subscribe success
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore001, TestSize.Level1)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore001 begin.");
@@ -169,12 +167,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore001, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore002
-* @tc.desc: Subscribe fail, observer is null
-* @tc.type: FUNC
-* @tc.require: AR000CQDU9 AR000CQS37
-* @tc.author: liuyuhui
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore002
+ * @tc.desc: Subscribe fail, observer is null
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDU9 AR000CQS37
+ * @tc.author: liuyuhui
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore002, TestSize.Level1)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore002 begin.");
@@ -185,12 +183,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore002, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore003
-* @tc.desc: Subscribe success and OnChange callback after put
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore003
+ * @tc.desc: Subscribe success and OnChange callback after put
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore003, TestSize.Level1)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore003 begin.");
@@ -211,12 +209,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore003, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore004
-* @tc.desc: The same observer subscribe three times and OnChange callback after put
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore004
+ * @tc.desc: The same observer subscribe three times and OnChange callback after put
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore004, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore004 begin.");
@@ -240,12 +238,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore004, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore005
-* @tc.desc: The different observer subscribe three times and OnChange callback after put
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore005
+ * @tc.desc: The different observer subscribe three times and OnChange callback after put
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore005, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore005 begin.");
@@ -277,12 +275,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore005, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore006
-* @tc.desc: Unsubscribe an observer and subscribe again - the map should be cleared after unsubscription.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore006
+ * @tc.desc: Unsubscribe an observer and subscribe again - the map should be cleared after unsubscription.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore006, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore006 begin.");
@@ -320,12 +318,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore006, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore007
-* @tc.desc: Subscribe to an observer - OnChange callback is called multiple times after the put operation.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore007
+ * @tc.desc: Subscribe to an observer - OnChange callback is called multiple times after the put operation.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore007, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore007 begin.");
@@ -355,12 +353,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore007, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore008
-* @tc.desc: Subscribe to an observer - OnChange callback is called multiple times after the put&update operations.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore008
+ * @tc.desc: Subscribe to an observer - OnChange callback is called multiple times after the put&update operations.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore008, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore008 begin.");
@@ -390,12 +388,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore008, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore009
-* @tc.desc: Subscribe to an observer - OnChange callback is called multiple times after the putBatch operation.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore009
+ * @tc.desc: Subscribe to an observer - OnChange callback is called multiple times after the putBatch operation.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore009, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore009 begin.");
@@ -437,12 +435,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore009, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore010
-* @tc.desc: Subscribe to an observer - OnChange callback is called multiple times after the putBatch update operation.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore010
+ * @tc.desc: Subscribe to an observer - OnChange callback is called multiple times after the putBatch update operation.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore010, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore010 begin.");
@@ -484,12 +482,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore010, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore011
-* @tc.desc: Subscribe to an observer - OnChange callback is called after successful deletion.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore011
+ * @tc.desc: Subscribe to an observer - OnChange callback is called after successful deletion.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore011, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore011 begin.");
@@ -521,12 +519,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore011, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore012
-* @tc.desc: Subscribe to an observer - OnChange callback is not called after deletion of non-existing keys.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore012
+ * @tc.desc: Subscribe to an observer - OnChange callback is not called after deletion of non-existing keys.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore012, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore012 begin.");
@@ -558,12 +556,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore012, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore013
-* @tc.desc: Subscribe to an observer - OnChange callback is called after KvStore is cleared.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore013
+ * @tc.desc: Subscribe to an observer - OnChange callback is called after KvStore is cleared.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore013, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore013 begin.");
@@ -593,12 +591,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore013, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore014
-* @tc.desc: Subscribe to an observer - OnChange callback is not called after non-existing data in KvStore is cleared.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore014
+ * @tc.desc: Subscribe to an observer - OnChange callback is not called after non-existing data in KvStore is cleared.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore014, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore014 begin.");
@@ -613,12 +611,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore014, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore015
-* @tc.desc: Subscribe to an observer - OnChange callback is called after the deleteBatch operation.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore015
+ * @tc.desc: Subscribe to an observer - OnChange callback is called after the deleteBatch operation.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore015, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore015 begin.");
@@ -655,12 +653,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore015, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore016
-* @tc.desc: Subscribe to an observer - OnChange callback is called after deleteBatch of non-existing keys.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore016
+ * @tc.desc: Subscribe to an observer - OnChange callback is called after deleteBatch of non-existing keys.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore016, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore016 begin.");
@@ -697,12 +695,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore016, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStore020
-* @tc.desc: Unsubscribe an observer two times.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStore020
+ * @tc.desc: Unsubscribe an observer two times.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore020, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStore020 begin.");
@@ -718,12 +716,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStore020, TestSize.
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification001
-* @tc.desc: Subscribe to an observer successfully - callback is called with a notification after the put operation.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification001
+ * @tc.desc: Subscribe to an observer successfully - callback is called with a notification after the put operation.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification001, TestSize.Level1)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification001 begin.");
@@ -748,12 +746,13 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification00
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification002
-* @tc.desc: Subscribe to the same observer three times - callback is called with a notification after the put operation.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification002
+ * @tc.desc: Subscribe to the same observer three times - callback is called with a notification after the put
+ * operation.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification002, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification002 begin.");
@@ -780,12 +779,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification00
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification003
-* @tc.desc: The different observer subscribe three times and callback with notification after put
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification003
+ * @tc.desc: The different observer subscribe three times and callback with notification after put
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification003, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification003 begin.");
@@ -828,12 +827,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification00
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification004
-* @tc.desc: Verify notification after an observer is unsubscribed and then subscribed again.
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification004
+ * @tc.desc: Verify notification after an observer is unsubscribed and then subscribed again.
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification004, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification004 begin.");
@@ -880,12 +879,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification00
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification005
-* @tc.desc: Subscribe to an observer, callback with notification many times after put the different data
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification005
+ * @tc.desc: Subscribe to an observer, callback with notification many times after put the different data
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification005, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification005 begin.");
@@ -926,12 +925,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification00
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification006
-* @tc.desc: Subscribe to an observer, callback with notification many times after put the same data
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification006
+ * @tc.desc: Subscribe to an observer, callback with notification many times after put the same data
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification006, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification006 begin.");
@@ -972,12 +971,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification00
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification007
-* @tc.desc: Subscribe to an observer, callback with notification many times after put&update
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification007
+ * @tc.desc: Subscribe to an observer, callback with notification many times after put&update
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification007, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification007 begin.");
@@ -1010,12 +1009,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification00
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification008
-* @tc.desc: Subscribe to an observer, callback with notification one times after putbatch&update
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification008
+ * @tc.desc: Subscribe to an observer, callback with notification one times after putbatch&update
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification008, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification008 begin.");
@@ -1061,12 +1060,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification00
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification009
-* @tc.desc: Subscribe to an observer, callback with notification one times after putbatch all different data
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification009
+ * @tc.desc: Subscribe to an observer, callback with notification one times after putbatch all different data
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification009, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification009 begin.");
@@ -1104,12 +1103,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification00
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification010
-* @tc.desc: Subscribe to an observer, callback with notification one times after putbatch both different and same data
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification010
+ * @tc.desc: Subscribe to an observer, callback with notification one times after putbatch both different and same data
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification010, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification010 begin.");
@@ -1147,12 +1146,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification01
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification011
-* @tc.desc: Subscribe to an observer, callback with notification one times after putbatch all same data
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification011
+ * @tc.desc: Subscribe to an observer, callback with notification one times after putbatch all same data
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification011, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification011 begin.");
@@ -1188,12 +1187,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification01
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification012
-* @tc.desc: Subscribe to an observer, callback with notification many times after putbatch all different data
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification012
+ * @tc.desc: Subscribe to an observer, callback with notification many times after putbatch all different data
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification012, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification012 begin.");
@@ -1249,12 +1248,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification01
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification013
-* @tc.desc: Subscribe to an observer, callback with notification many times after putbatch both different and same data
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification013
+ * @tc.desc: Subscribe to an observer, callback with notification many times after putbatch both different and same data
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification013, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification013 begin.");
@@ -1311,12 +1310,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification01
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification014
-* @tc.desc: Subscribe to an observer, callback with notification many times after putbatch all same data
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification014
+ * @tc.desc: Subscribe to an observer, callback with notification many times after putbatch all same data
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification014, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification014 begin.");
@@ -1372,12 +1371,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification01
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification015
-* @tc.desc: Subscribe to an observer, callback with notification many times after putbatch complex data
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification015
+ * @tc.desc: Subscribe to an observer, callback with notification many times after putbatch complex data
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification015, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification015 begin.");
@@ -1434,12 +1433,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification01
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification016
-* @tc.desc: Pressure test subscribe, callback with notification many times after putbatch
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification016
+ * @tc.desc: Pressure test subscribe, callback with notification many times after putbatch
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification016, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification016 begin.");
@@ -1467,12 +1466,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification01
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification017
-* @tc.desc: Subscribe to an observer, callback with notification after delete success
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification017
+ * @tc.desc: Subscribe to an observer, callback with notification after delete success
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification017, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification017 begin.");
@@ -1507,12 +1506,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification01
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification018
-* @tc.desc: Subscribe to an observer, not callback after delete which key not exist
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification018
+ * @tc.desc: Subscribe to an observer, not callback after delete which key not exist
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification018, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification018 begin.");
@@ -1545,12 +1544,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification01
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification019
-* @tc.desc: Subscribe to an observer, delete the same data many times and only first delete callback with notification
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification019
+ * @tc.desc: Subscribe to an observer, delete the same data many times and only first delete callback with notification
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification019, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification019 begin.");
@@ -1590,12 +1589,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification01
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification020
-* @tc.desc: Subscribe to an observer, callback with notification after deleteBatch
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification020
+ * @tc.desc: Subscribe to an observer, callback with notification after deleteBatch
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification020, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification020 begin.");
@@ -1637,12 +1636,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification02
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification021
-* @tc.desc: Subscribe to an observer, not callback after deleteBatch which all keys not exist
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification021
+ * @tc.desc: Subscribe to an observer, not callback after deleteBatch which all keys not exist
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification021, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification021 begin.");
@@ -1680,13 +1679,13 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification02
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification022
-* @tc.desc: Subscribe to an observer, deletebatch the same data many times and only first deletebatch callback with
-* notification
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification022
+ * @tc.desc: Subscribe to an observer, deletebatch the same data many times and only first deletebatch callback with
+ * notification
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification022, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification022 begin.");
@@ -1733,12 +1732,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification02
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification023
-* @tc.desc: Subscribe to an observer, include Clear Put PutBatch Delete DeleteBatch
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification023
+ * @tc.desc: Subscribe to an observer, include Clear Put PutBatch Delete DeleteBatch
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification023, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification023 begin.");
@@ -1789,12 +1788,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification02
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification024
-* @tc.desc: Subscribe to an observer[use transaction], include Clear Put PutBatch Delete DeleteBatch
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification024
+ * @tc.desc: Subscribe to an observer[use transaction], include Clear Put PutBatch Delete DeleteBatch
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification024, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification024 begin.");
@@ -1841,12 +1840,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification02
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification025
-* @tc.desc: Subscribe to an observer[use transaction], include Clear Put PutBatch Delete DeleteBatch
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification025
+ * @tc.desc: Subscribe to an observer[use transaction], include Clear Put PutBatch Delete DeleteBatch
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification025, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification025 begin.");
@@ -1897,12 +1896,12 @@ HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification02
 }
 
 /**
-* @tc.name: KvStoreDdmSubscribeKvStoreNotification026
-* @tc.desc: Subscribe to an observer[use transaction], include bigData PutBatch  update  insert delete
-* @tc.type: FUNC
-* @tc.require: I5GG0N
-* @tc.author: blue sky
-*/
+ * @tc.name: KvStoreDdmSubscribeKvStoreNotification026
+ * @tc.desc: Subscribe to an observer[use transaction], include bigData PutBatch  update  insert delete
+ * @tc.type: FUNC
+ * @tc.require: I5GG0N
+ * @tc.author: blue sky
+ */
 HWTEST_F(LocalSubscribeDeviceStoreTest, KvStoreDdmSubscribeKvStoreNotification026, TestSize.Level2)
 {
     ZLOGI("KvStoreDdmSubscribeKvStoreNotification026 begin.");

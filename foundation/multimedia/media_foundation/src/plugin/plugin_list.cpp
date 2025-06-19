@@ -25,7 +25,7 @@ PluginList::~PluginList()
     pluginDescriptionList_.clear();
 }
 
-PluginList &PluginList::GetInstance()
+PluginList& PluginList::GetInstance()
 {
     static PluginList pluginList;
     return pluginList;
@@ -42,8 +42,7 @@ PluginDescription PluginList::GetPluginByCap(PluginType pluginType, std::string 
     std::vector<PluginDescription>::iterator it;
     for (it = pluginDescriptionList_.begin(); it != pluginDescriptionList_.end(); it++) {
         PluginDescription temp = *it;
-        if (temp.pluginType == pluginType &&
-            strcmp(temp.cap.c_str(), needCap.c_str()) == 0) {
+        if (temp.pluginType == pluginType && strcmp(temp.cap.c_str(), needCap.c_str()) == 0) {
             matchedPlugins.push_back(temp);
         }
     }

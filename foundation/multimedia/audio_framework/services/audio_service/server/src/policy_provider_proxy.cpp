@@ -22,15 +22,11 @@
 
 namespace OHOS {
 namespace AudioStandard {
-PolicyProviderProxy::PolicyProviderProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<IPolicyProviderIpc>(impl)
-{
-}
+PolicyProviderProxy::PolicyProviderProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IPolicyProviderIpc>(impl) {}
 
-PolicyProviderProxy::~PolicyProviderProxy()
-{
-}
+PolicyProviderProxy::~PolicyProviderProxy() {}
 
-int32_t PolicyProviderProxy::GetProcessDeviceInfo(const AudioProcessConfig &config, DeviceInfo &deviceInfo)
+int32_t PolicyProviderProxy::GetProcessDeviceInfo(const AudioProcessConfig& config, DeviceInfo& deviceInfo)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -40,13 +36,13 @@ int32_t PolicyProviderProxy::GetProcessDeviceInfo(const AudioProcessConfig &conf
 
     ProcessConfig::WriteConfigToParcel(config, data);
     int ret = Remote()->SendRequest(IPolicyProviderMsg::GET_DEVICE_INFO, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(ret == AUDIO_OK, ERR_OPERATION_FAILED, "GetProcessDeviceInfo failed, error: %{public}d",
-        ret);
+    CHECK_AND_RETURN_RET_LOG(
+        ret == AUDIO_OK, ERR_OPERATION_FAILED, "GetProcessDeviceInfo failed, error: %{public}d", ret);
     deviceInfo.Unmarshalling(reply);
     return SUCCESS;
 }
 
-int32_t PolicyProviderProxy::InitSharedVolume(std::shared_ptr<AudioSharedMemory> &buffer)
+int32_t PolicyProviderProxy::InitSharedVolume(std::shared_ptr<AudioSharedMemory>& buffer)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -61,7 +57,7 @@ int32_t PolicyProviderProxy::InitSharedVolume(std::shared_ptr<AudioSharedMemory>
     return SUCCESS;
 }
 
-int32_t PolicyProviderProxy::SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig &config)
+int32_t PolicyProviderProxy::SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig& config)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -76,8 +72,8 @@ int32_t PolicyProviderProxy::SetWakeUpAudioCapturerFromAudioServer(const AudioPr
     return reply.ReadInt32();
 }
 
-int32_t PolicyProviderProxy::NotifyCapturerAdded(AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo,
-    uint32_t sessionId)
+int32_t PolicyProviderProxy::NotifyCapturerAdded(
+    AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo, uint32_t sessionId)
 {
     MessageParcel data;
     MessageParcel reply;

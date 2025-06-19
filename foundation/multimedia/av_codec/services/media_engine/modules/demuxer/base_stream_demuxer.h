@@ -82,6 +82,7 @@ public:
         data = buffer;
         offset = bufferOffset;
     }
+
 private:
     std::shared_ptr<Buffer> data = nullptr;
     uint64_t offset = 0;
@@ -104,8 +105,8 @@ public:
     void InitTypeFinder();
     void SetSource(const std::shared_ptr<Source>& source);
 
-    virtual Status CallbackReadAt(int32_t streamID, int64_t offset, std::shared_ptr<Buffer>& buffer,
-        size_t expectedLen) = 0;
+    virtual Status CallbackReadAt(
+        int32_t streamID, int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen) = 0;
     void SetInterruptState(bool isInterruptNeeded);
     void SetDemuxerState(int32_t streamId, DemuxerState state);
     void SetBundleName(const std::string& bundleName);
@@ -124,21 +125,24 @@ public:
     int32_t GetNewSubtitleStreamID();
     bool CanDoChangeStream();
     void SetChangeFlag(bool flag);
+
 protected:
     std::shared_ptr<Source> source_;
     std::function<Status(int32_t, uint64_t, size_t)> checkRange_;
     std::function<Status(int32_t, uint64_t, size_t, std::shared_ptr<Buffer>&)> peekRange_;
     std::function<Status(int32_t, uint64_t, size_t, std::shared_ptr<Buffer>&)> getRange_;
     std::map<int32_t, DemuxerState> pluginStateMap_;
-    std::atomic<bool> isIgnoreParse_{false};
-    std::atomic<bool> isInterruptNeeded_{false};
+    std::atomic<bool> isIgnoreParse_ { false };
+    std::atomic<bool> isInterruptNeeded_ { false };
     std::string bundleName_ {};
     std::string uri_ {};
+
 public:
-    uint64_t mediaDataSize_{0};
+    uint64_t mediaDataSize_ { 0 };
     Plugins::Seekable seekable_;
+
 private:
-    bool isDash_ = {false};
+    bool isDash_ = { false };
     std::atomic<int32_t> newVideoStreamID_ = -1;
     std::atomic<int32_t> newAudioStreamID_ = -1;
     std::atomic<int32_t> newSubtitleStreamID_ = -1;

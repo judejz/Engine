@@ -108,8 +108,8 @@ void RSCustomTransitionEffect::Custom(const std::shared_ptr<RSPropertyBase>& pro
     const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue)
 {
     properties_.emplace_back(property, endValue);
-    auto customEffect = std::make_shared<RSTransitionCustom>(property->GetRenderProperty(),
-        startValue->GetRenderProperty(), endValue->GetRenderProperty());
+    auto customEffect = std::make_shared<RSTransitionCustom>(
+        property->GetRenderProperty(), startValue->GetRenderProperty(), endValue->GetRenderProperty());
     customTransitionEffects_.push_back(customEffect);
 }
 

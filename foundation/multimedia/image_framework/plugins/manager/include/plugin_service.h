@@ -41,12 +41,18 @@ constexpr uint16_t IMAGE_ENCODER_IID = MakeInterfaceID(IID_TYPE_GENERAL, 3);
 constexpr uint16_t IMAGE_DECOMPRESS_COMP_IID = MakeInterfaceID(IID_TYPE_GENERAL, 4);
 constexpr uint16_t IMAGE_EXIF_IID = MakeInterfaceID(IID_TYPE_GENERAL, 5);
 
-template<class T> inline uint16_t GetInterfaceId()
+template<class T>
+inline uint16_t GetInterfaceId()
 {
     return INVALID_IID;
 }
 #define GET_INTERFACE_ID OHOS::MultimediaPlugin::GetInterfaceId
-#define DECLARE_INTERFACE(Type, ID) template<> inline uint16_t GET_INTERFACE_ID<Type>() { return ID; }
+#define DECLARE_INTERFACE(Type, ID)          \
+    template<>                               \
+    inline uint16_t GET_INTERFACE_ID<Type>() \
+    {                                        \
+        return ID;                           \
+    }
 } // namespace MultimediaPlugin
 } // namespace OHOS
 

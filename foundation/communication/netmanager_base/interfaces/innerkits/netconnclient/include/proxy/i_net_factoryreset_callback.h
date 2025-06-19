@@ -26,6 +26,7 @@ namespace NetManagerStandard {
 class INetFactoryResetCallback : public IRemoteBroker {
 public:
     virtual ~INetFactoryResetCallback() = default;
+
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetFactoryResetCallback");
 

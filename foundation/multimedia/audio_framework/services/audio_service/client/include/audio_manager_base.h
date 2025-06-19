@@ -46,8 +46,8 @@ public:
     virtual int32_t SetVoiceVolume(float volume) = 0;
 
     virtual int32_t OffloadSetVolume(float volume) = 0;
-    virtual int32_t SuspendRenderSink(const std::string &sinkName) = 0;
-    virtual int32_t RestoreRenderSink(const std::string &sinkName) = 0;
+    virtual int32_t SuspendRenderSink(const std::string& sinkName) = 0;
+    virtual int32_t RestoreRenderSink(const std::string& sinkName) = 0;
 
     /**
      * Sets Audio modes.
@@ -56,7 +56,7 @@ public:
      * @param activeDevice Currently active priority device
      * @return Returns 0 if success. Otherwise returns Errocode defined in audio_errors.h.
      */
-    virtual int32_t SetAudioScene(AudioScene audioScene, std::vector<DeviceType> &activeOutputDevices,
+    virtual int32_t SetAudioScene(AudioScene audioScene, std::vector<DeviceType>& activeOutputDevices,
         DeviceType activeInputDevice, BluetoothOffloadState a2dpOffloadFlag) = 0;
 
     /**
@@ -66,7 +66,7 @@ public:
      * @param  value associated with the key for the audio parameter to be set
      * @return none.
      */
-    virtual void SetAudioParameter(const std::string &key, const std::string &value) = 0;
+    virtual void SetAudioParameter(const std::string& key, const std::string& value) = 0;
 
     /**
      * Set Asr Aec Mode.
@@ -84,7 +84,7 @@ public:
      * @param value associated with the key for the audio parameter to be set
      * @return none.
      */
-    virtual int32_t GetAsrAecMode(AsrAecMode &asrAecMode) = 0;
+    virtual int32_t GetAsrAecMode(AsrAecMode& asrAecMode) = 0;
 
     /**
      * Set Asr Aec Mode.
@@ -102,7 +102,7 @@ public:
      * @param value associated with the key for the audio parameter to be set
      * @return none.
      */
-    virtual int32_t GetAsrNoiseSuppressionMode(AsrNoiseSuppressionMode &asrNoiseSuppressionMode) = 0;
+    virtual int32_t GetAsrNoiseSuppressionMode(AsrNoiseSuppressionMode& asrNoiseSuppressionMode) = 0;
 
     /**
      * Set Asr WhisperDetection Mode.
@@ -120,7 +120,7 @@ public:
      * @param value associated with the key for the audio parameter to be set
      * @return none.
      */
-    virtual int32_t GetAsrWhisperDetectionMode(AsrWhisperDetectionMode &asrWhisperDetectionMode) = 0;
+    virtual int32_t GetAsrWhisperDetectionMode(AsrWhisperDetectionMode& asrWhisperDetectionMode) = 0;
 
     /**
      * Set Voice Control Mode.
@@ -167,7 +167,7 @@ public:
      * @param  key for the audio parameter to be set
      * @return Returns value associated to the key requested.
      */
-    virtual const std::string GetAudioParameter(const std::string &key) = 0;
+    virtual const std::string GetAudioParameter(const std::string& key) = 0;
 
     /**
      * Set Audio Parameter.
@@ -177,8 +177,8 @@ public:
      * @param  condition for the audio parameter to be set
      * @return none.
      */
-    virtual const std::string GetAudioParameter(const std::string& networkId, const AudioParamKey key,
-        const std::string& condition) = 0;
+    virtual const std::string GetAudioParameter(
+        const std::string& networkId, const AudioParamKey key, const std::string& condition) = 0;
 
     /**
      * Set Extra Audio Parameters.
@@ -187,8 +187,8 @@ public:
      * @param kvpairs associated with the sub keys and values for the extra audio parameter to be set
      * @return Returns 0 if success. Otherwise returns Errocode defined in audio_errors.h.
      */
-    virtual int32_t SetExtraParameters(const std::string &key,
-        const std::vector<std::pair<std::string, std::string>> &kvpairs) = 0;
+    virtual int32_t SetExtraParameters(
+        const std::string& key, const std::vector<std::pair<std::string, std::string>>& kvpairs) = 0;
 
     /**
      * Get Extra Audio Parameters.
@@ -198,24 +198,24 @@ public:
      * @param result value of sub key parameters
      * @return Returns 0 if success. Otherwise returns Errocode defined in audio_errors.h.
      */
-    virtual int32_t GetExtraParameters(const std::string &mainKey,
-        const std::vector<std::string> &subKyes, std::vector<std::pair<std::string, std::string>> &result) = 0;
+    virtual int32_t GetExtraParameters(const std::string& mainKey, const std::vector<std::string>& subKyes,
+        std::vector<std::pair<std::string, std::string>>& result) = 0;
 
     /**
      * Update the audio route after device is detected and route is decided
      *
      * @return Returns 0 if success. Otherwise returns Errocode defined in audio_errors.h.
      */
-    virtual int32_t UpdateActiveDeviceRoute(DeviceType type, DeviceFlag flag,
-        BluetoothOffloadState a2dpOffloadFlag) = 0;
+    virtual int32_t UpdateActiveDeviceRoute(
+        DeviceType type, DeviceFlag flag, BluetoothOffloadState a2dpOffloadFlag) = 0;
 
     /**
      * Update the audio route after devices is detected and route is decided
      *
      * @return Returns 0 if success. Otherwise returns Errocode defined in audio_errors.h.
      */
-    virtual int32_t UpdateActiveDevicesRoute(std::vector<std::pair<DeviceType, DeviceFlag>> &activeDevices,
-        BluetoothOffloadState a2dpOffloadFlag) = 0;
+    virtual int32_t UpdateActiveDevicesRoute(
+        std::vector<std::pair<DeviceType, DeviceFlag>>& activeDevices, BluetoothOffloadState a2dpOffloadFlag) = 0;
 
     /**
      * Update the audio dual tone state after devices is detected and route is decided
@@ -287,38 +287,38 @@ public:
      *
      * @return Returns AudioProcess client.
      */
-    virtual sptr<IRemoteObject> CreateAudioProcess(const AudioProcessConfig &config) = 0;
+    virtual sptr<IRemoteObject> CreateAudioProcess(const AudioProcessConfig& config) = 0;
 
     /**
      * Use effect manager information to load effect libraries.
      *
      * @return true/false.
      */
-    virtual bool LoadAudioEffectLibraries(std::vector<Library> libraries, std::vector<Effect> effects,
-        std::vector<Effect> &successEffects) = 0;
+    virtual bool LoadAudioEffectLibraries(
+        std::vector<Library> libraries, std::vector<Effect> effects, std::vector<Effect>& successEffects) = 0;
 
     /**
      * Create effect chain manager for audio effect processing.
      *
      * @return true/false.
      */
-    virtual bool CreateEffectChainManager(std::vector<EffectChain> &effectChains,
-        std::unordered_map<std::string, std::string> &effectMap,
-        std::unordered_map<std::string, std::string> &enhanceMap) = 0;
+    virtual bool CreateEffectChainManager(std::vector<EffectChain>& effectChains,
+        std::unordered_map<std::string, std::string>& effectMap,
+        std::unordered_map<std::string, std::string>& enhanceMap) = 0;
 
     /**
      * Set output device sink for effect chain manager.
      *
      * @return none.
      */
-    virtual void SetOutputDeviceSink(int32_t device, std::string &sinkName) = 0;
+    virtual void SetOutputDeviceSink(int32_t device, std::string& sinkName) = 0;
 
     /**
      * Regiest policy provider.
      *
      * @return result code.
      */
-    virtual int32_t RegiestPolicyProvider(const sptr<IRemoteObject> &object) = 0;
+    virtual int32_t RegiestPolicyProvider(const sptr<IRemoteObject>& object) = 0;
 
     /**
      * Request thread priority for client thread.
@@ -365,7 +365,7 @@ public:
      * @param spatialDeviceType identify the spatial device type.
      *
      * @return result of setting. 0 if success, error number else.
-    */
+     */
     virtual int32_t UpdateSpatialDeviceType(AudioSpatialDeviceType spatialDeviceType) = 0;
 
     /**
@@ -396,7 +396,7 @@ public:
      *
      * @return Returns the effect algorithmic latency in ms.
      */
-    virtual uint32_t GetEffectLatency(const std::string &sessionId) = 0;
+    virtual uint32_t GetEffectLatency(const std::string& sessionId) = 0;
 
     /**
      * Get max amplitude for device.
@@ -413,7 +413,7 @@ public:
      */
     virtual void ResetAudioEndpoint() = 0;
 
-    virtual void UpdateLatencyTimestamp(std::string &timestamp, bool isRenderer) = 0;
+    virtual void UpdateLatencyTimestamp(std::string& timestamp, bool isRenderer) = 0;
 
     // Check if the multi-channel sound effect is working on the DSP
     virtual bool GetEffectOffloadEnabled() = 0;
@@ -426,84 +426,85 @@ public:
     /**
      * Update Effect BtOffload Supported state.
      */
-    virtual void UpdateEffectBtOffloadSupported(const bool &isSupported) = 0;
+    virtual void UpdateEffectBtOffloadSupported(const bool& isSupported) = 0;
 
     /**
      * Set Sink Mute For Switch Device.
      */
-    virtual int32_t SetSinkMuteForSwitchDevice(const std::string &devceClass, int32_t durationUs, bool mute) = 0;
+    virtual int32_t SetSinkMuteForSwitchDevice(const std::string& devceClass, int32_t durationUs, bool mute) = 0;
 
     /**
      * Set Rotation To Effect.
      */
     virtual void SetRotationToEffect(const uint32_t rotate) = 0;
+
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAudioService");
 };
 
 class AudioManagerStub : public IRemoteStub<IStandardAudioService> {
 public:
-    virtual int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-        MessageOption &option) override;
+    virtual int OnRemoteRequest(
+        uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
 private:
-    int HandleGetAudioParameter(MessageParcel &data, MessageParcel &reply);
-    int HandleSetAudioParameter(MessageParcel &data, MessageParcel &reply);
-    int HandleGetExtraAudioParameters(MessageParcel &data, MessageParcel &reply);
-    int HandleSetExtraAudioParameters(MessageParcel &data, MessageParcel &reply);
-    int HandleSetMicrophoneMute(MessageParcel &data, MessageParcel &reply);
-    int HandleSetAudioScene(MessageParcel &data, MessageParcel &reply);
-    int HandleUpdateActiveDeviceRoute(MessageParcel &data, MessageParcel &reply);
-    int HandleUpdateActiveDevicesRoute(MessageParcel &data, MessageParcel &reply);
-    int HandleDualToneState(MessageParcel &data, MessageParcel &reply);
-    int HandleGetTransactionId(MessageParcel &data, MessageParcel &reply);
-    int HandleSetParameterCallback(MessageParcel &data, MessageParcel &reply);
-    int HandleGetRemoteAudioParameter(MessageParcel &data, MessageParcel &reply);
-    int HandleSetRemoteAudioParameter(MessageParcel &data, MessageParcel &reply);
-    int HandleNotifyDeviceInfo(MessageParcel &data, MessageParcel &reply);
-    int HandleCheckRemoteDeviceState(MessageParcel &data, MessageParcel &reply);
-    int HandleSetVoiceVolume(MessageParcel &data, MessageParcel &reply);
-    int HandleSetAudioMonoState(MessageParcel &data, MessageParcel &reply);
-    int HandleSetAudioBalanceValue(MessageParcel &data, MessageParcel &reply);
-    int HandleCreateAudioProcess(MessageParcel &data, MessageParcel &reply);
-    int HandleLoadAudioEffectLibraries(MessageParcel &data, MessageParcel &reply);
-    int HandleRequestThreadPriority(MessageParcel &data, MessageParcel &reply);
-    int HandleCreateAudioEffectChainManager(MessageParcel &data, MessageParcel &reply);
-    int HandleSetOutputDeviceSink(MessageParcel &data, MessageParcel &reply);
-    int HandleCreatePlaybackCapturerManager(MessageParcel &data, MessageParcel &reply);
-    int HandleSetSupportStreamUsage(MessageParcel &data, MessageParcel &reply);
-    int HandleRegiestPolicyProvider(MessageParcel &data, MessageParcel &reply);
-    int HandleSetWakeupSourceCallback(MessageParcel &data, MessageParcel &reply);
-    int HandleSetCaptureSilentState(MessageParcel &data, MessageParcel &reply);
-    int HandleUpdateSpatializationState(MessageParcel &data, MessageParcel &reply);
+    int HandleGetAudioParameter(MessageParcel& data, MessageParcel& reply);
+    int HandleSetAudioParameter(MessageParcel& data, MessageParcel& reply);
+    int HandleGetExtraAudioParameters(MessageParcel& data, MessageParcel& reply);
+    int HandleSetExtraAudioParameters(MessageParcel& data, MessageParcel& reply);
+    int HandleSetMicrophoneMute(MessageParcel& data, MessageParcel& reply);
+    int HandleSetAudioScene(MessageParcel& data, MessageParcel& reply);
+    int HandleUpdateActiveDeviceRoute(MessageParcel& data, MessageParcel& reply);
+    int HandleUpdateActiveDevicesRoute(MessageParcel& data, MessageParcel& reply);
+    int HandleDualToneState(MessageParcel& data, MessageParcel& reply);
+    int HandleGetTransactionId(MessageParcel& data, MessageParcel& reply);
+    int HandleSetParameterCallback(MessageParcel& data, MessageParcel& reply);
+    int HandleGetRemoteAudioParameter(MessageParcel& data, MessageParcel& reply);
+    int HandleSetRemoteAudioParameter(MessageParcel& data, MessageParcel& reply);
+    int HandleNotifyDeviceInfo(MessageParcel& data, MessageParcel& reply);
+    int HandleCheckRemoteDeviceState(MessageParcel& data, MessageParcel& reply);
+    int HandleSetVoiceVolume(MessageParcel& data, MessageParcel& reply);
+    int HandleSetAudioMonoState(MessageParcel& data, MessageParcel& reply);
+    int HandleSetAudioBalanceValue(MessageParcel& data, MessageParcel& reply);
+    int HandleCreateAudioProcess(MessageParcel& data, MessageParcel& reply);
+    int HandleLoadAudioEffectLibraries(MessageParcel& data, MessageParcel& reply);
+    int HandleRequestThreadPriority(MessageParcel& data, MessageParcel& reply);
+    int HandleCreateAudioEffectChainManager(MessageParcel& data, MessageParcel& reply);
+    int HandleSetOutputDeviceSink(MessageParcel& data, MessageParcel& reply);
+    int HandleCreatePlaybackCapturerManager(MessageParcel& data, MessageParcel& reply);
+    int HandleSetSupportStreamUsage(MessageParcel& data, MessageParcel& reply);
+    int HandleRegiestPolicyProvider(MessageParcel& data, MessageParcel& reply);
+    int HandleSetWakeupSourceCallback(MessageParcel& data, MessageParcel& reply);
+    int HandleSetCaptureSilentState(MessageParcel& data, MessageParcel& reply);
+    int HandleUpdateSpatializationState(MessageParcel& data, MessageParcel& reply);
     int HandleUpdateSpatialDeviceType(MessageParcel& data, MessageParcel& reply);
-    int HandleOffloadSetVolume(MessageParcel &data, MessageParcel &reply);
-    int HandleNotifyStreamVolumeChanged(MessageParcel &data, MessageParcel &reply);
-    int HandleSetSpatializationSceneType(MessageParcel &data, MessageParcel &reply);
-    int HandleGetMaxAmplitude(MessageParcel &data, MessageParcel &reply);
-    int HandleResetAudioEndpoint(MessageParcel &data, MessageParcel &reply);
-    int HandleResetRouteForDisconnect(MessageParcel &data, MessageParcel &reply);
-    int HandleGetEffectLatency(MessageParcel &data, MessageParcel &reply);
-    int HandleUpdateLatencyTimestamp(MessageParcel &data, MessageParcel &reply);
-    int HandleSetAsrAecMode(MessageParcel &data, MessageParcel &reply);
-    int HandleGetAsrAecMode(MessageParcel &data, MessageParcel &reply);
-    int HandleSetAsrNoiseSuppressionMode(MessageParcel &data, MessageParcel &reply);
-    int HandleGetAsrNoiseSuppressionMode(MessageParcel &data, MessageParcel &reply);
-    int HandleSetAsrWhisperDetectionMode(MessageParcel &data, MessageParcel &reply);
-    int HandleGetAsrWhisperDetectionMode(MessageParcel &data, MessageParcel &reply);
-    int HandleSetAsrVoiceControlMode(MessageParcel &data, MessageParcel &reply);
-    int HandleSetAsrVoiceMuteMode(MessageParcel &data, MessageParcel &reply);
-    int HandleIsWhispering(MessageParcel &data, MessageParcel &reply);
-    int HandleGetEffectOffloadEnabled(MessageParcel &data, MessageParcel &reply);
-    int HandleSuspendRenderSink(MessageParcel &data, MessageParcel &reply);
-    int HandleRestoreRenderSink(MessageParcel &data, MessageParcel &reply);
-    int HandleLoadHdiEffectModel(MessageParcel &data, MessageParcel &reply);
-    int HandleUpdateEffectBtOffloadSupported(MessageParcel &data, MessageParcel &reply);
-    int HandleSetSinkMuteForSwitchDevice(MessageParcel &data, MessageParcel &reply);
-    int HandleSecondPartCode(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
-    int HandleThirdPartCode(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
-    int HandleFourthPartCode(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
-    int HandleSetRotationToEffect(MessageParcel &data, MessageParcel &reply);
+    int HandleOffloadSetVolume(MessageParcel& data, MessageParcel& reply);
+    int HandleNotifyStreamVolumeChanged(MessageParcel& data, MessageParcel& reply);
+    int HandleSetSpatializationSceneType(MessageParcel& data, MessageParcel& reply);
+    int HandleGetMaxAmplitude(MessageParcel& data, MessageParcel& reply);
+    int HandleResetAudioEndpoint(MessageParcel& data, MessageParcel& reply);
+    int HandleResetRouteForDisconnect(MessageParcel& data, MessageParcel& reply);
+    int HandleGetEffectLatency(MessageParcel& data, MessageParcel& reply);
+    int HandleUpdateLatencyTimestamp(MessageParcel& data, MessageParcel& reply);
+    int HandleSetAsrAecMode(MessageParcel& data, MessageParcel& reply);
+    int HandleGetAsrAecMode(MessageParcel& data, MessageParcel& reply);
+    int HandleSetAsrNoiseSuppressionMode(MessageParcel& data, MessageParcel& reply);
+    int HandleGetAsrNoiseSuppressionMode(MessageParcel& data, MessageParcel& reply);
+    int HandleSetAsrWhisperDetectionMode(MessageParcel& data, MessageParcel& reply);
+    int HandleGetAsrWhisperDetectionMode(MessageParcel& data, MessageParcel& reply);
+    int HandleSetAsrVoiceControlMode(MessageParcel& data, MessageParcel& reply);
+    int HandleSetAsrVoiceMuteMode(MessageParcel& data, MessageParcel& reply);
+    int HandleIsWhispering(MessageParcel& data, MessageParcel& reply);
+    int HandleGetEffectOffloadEnabled(MessageParcel& data, MessageParcel& reply);
+    int HandleSuspendRenderSink(MessageParcel& data, MessageParcel& reply);
+    int HandleRestoreRenderSink(MessageParcel& data, MessageParcel& reply);
+    int HandleLoadHdiEffectModel(MessageParcel& data, MessageParcel& reply);
+    int HandleUpdateEffectBtOffloadSupported(MessageParcel& data, MessageParcel& reply);
+    int HandleSetSinkMuteForSwitchDevice(MessageParcel& data, MessageParcel& reply);
+    int HandleSecondPartCode(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
+    int HandleThirdPartCode(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
+    int HandleFourthPartCode(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
+    int HandleSetRotationToEffect(MessageParcel& data, MessageParcel& reply);
 };
 } // namespace AudioStandard
 } // namespace OHOS

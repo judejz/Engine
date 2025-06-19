@@ -56,7 +56,7 @@ public:
      * descriptor of allocated memory.
      * @since 4.1
      */
-    virtual void *Alloc(int32_t capacity) = 0;
+    virtual void* Alloc(int32_t capacity) = 0;
 
     /**
      * @brief Free a memory.
@@ -65,10 +65,10 @@ public:
      * @return Whether the free was successful.
      * @since 4.1
      */
-    virtual bool Free(void *ptr) = 0;
+    virtual bool Free(void* ptr) = 0;
 
 protected:
-    AVAllocator(){};
+    AVAllocator() {};
 };
 
 class __attribute__((visibility("default"))) AVAllocatorFactory {
@@ -94,7 +94,7 @@ public:
      * @return The allocator that allocate surface buffer.
      * @since 4.1
      */
-    static std::shared_ptr<AVAllocator> CreateSurfaceAllocator(const struct BufferRequestConfig &configs);
+    static std::shared_ptr<AVAllocator> CreateSurfaceAllocator(const struct BufferRequestConfig& configs);
 
     /**
      * @brief Create the allocator of DMA buffer.
@@ -104,8 +104,8 @@ public:
      * @return The allocator that allocate DMA buffer.
      * @since 4.1
      */
-    static std::shared_ptr<AVAllocator> CreateHardwareAllocator(int32_t fd, int32_t capacity, MemoryFlag memFlag,
-                                                                bool isSecure = false);
+    static std::shared_ptr<AVAllocator> CreateHardwareAllocator(
+        int32_t fd, int32_t capacity, MemoryFlag memFlag, bool isSecure = false);
 
 private:
     AVAllocatorFactory() = default;

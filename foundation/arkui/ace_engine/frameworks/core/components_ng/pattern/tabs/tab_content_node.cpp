@@ -117,14 +117,14 @@ void TabContentNode::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspect
     board->Put("borderRadius", boardStyle.borderRadius.ToString().c_str());
     tabBar->Put("board", board);
 
-    tabBar->Put("selectedMode", tabContentPattern->GetSelectedMode() == SelectedMode::INDICATOR ?
-		"SelectedMode.INDICATOR" : "SelectedMode.BOARD");
+    tabBar->Put("selectedMode", tabContentPattern->GetSelectedMode() == SelectedMode::INDICATOR
+                                    ? "SelectedMode.INDICATOR"
+                                    : "SelectedMode.BOARD");
 
     auto font = JsonUtil::Create(true);
     auto labelStyle = tabContentPattern->GetLabelStyle();
     font->Put("size", labelStyle.fontSize.value_or(Dimension(0)).ToString().c_str());
-    font->Put("weight",
-        V2::ConvertWrapFontWeightToStirng(labelStyle.fontWeight.value_or(FontWeight::NORMAL)).c_str());
+    font->Put("weight", V2::ConvertWrapFontWeightToStirng(labelStyle.fontWeight.value_or(FontWeight::NORMAL)).c_str());
     std::vector<std::string> emptyFontFamily = { "" };
     auto fontFamilyVector = labelStyle.fontFamily.value_or(emptyFontFamily);
     std::string fontFamily = fontFamilyVector.at(0);
@@ -133,8 +133,8 @@ void TabContentNode::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspect
     }
     font->Put("family", fontFamily.c_str());
     font->Put("style", labelStyle.fontStyle.value_or(Ace::FontStyle::NORMAL) == Ace::FontStyle::NORMAL
-                                ? "FontStyle.Normal"
-                                : "FontStyle.Italic");
+                           ? "FontStyle.Normal"
+                           : "FontStyle.Italic");
 
     auto label = JsonUtil::Create(true);
     label->Put("overflow",
@@ -142,26 +142,30 @@ void TabContentNode::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspect
     label->Put("maxLines", std::to_string(labelStyle.maxLines.value_or(DEFAULT_MAXLINES)).c_str());
     label->Put("minFontSize", labelStyle.minFontSize.value_or(Dimension(0)).ToString().c_str());
     label->Put("maxFontSize", labelStyle.maxFontSize.value_or(Dimension(0)).ToString().c_str());
-    label->Put("heightAdaptivePolicy", V2::ConvertWrapTextHeightAdaptivePolicyToString(
-        labelStyle.heightAdaptivePolicy.value_or(TextHeightAdaptivePolicy::MAX_LINES_FIRST)).c_str());
+    label->Put(
+        "heightAdaptivePolicy", V2::ConvertWrapTextHeightAdaptivePolicyToString(
+                                    labelStyle.heightAdaptivePolicy.value_or(TextHeightAdaptivePolicy::MAX_LINES_FIRST))
+                                    .c_str());
     label->Put("font", font);
     auto pipelineContext = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipelineContext);
     auto tabTheme = pipelineContext->GetTheme<TabTheme>();
     CHECK_NULL_VOID(tabTheme);
-    label->Put("unselectedColor", labelStyle.unselectedColor.value_or(
-        tabTheme->GetSubTabTextOffColor()).ColorToString().c_str());
-    auto selectColor = tabContentPattern->GetSelectedMode() == SelectedMode::BOARD &&
-        GetTabBarAxis() == Axis::HORIZONTAL ? tabTheme->GetSubTabBoardTextOnColor() : tabTheme->GetSubTabTextOnColor();
+    label->Put("unselectedColor",
+        labelStyle.unselectedColor.value_or(tabTheme->GetSubTabTextOffColor()).ColorToString().c_str());
+    auto selectColor =
+        tabContentPattern->GetSelectedMode() == SelectedMode::BOARD && GetTabBarAxis() == Axis::HORIZONTAL
+            ? tabTheme->GetSubTabBoardTextOnColor()
+            : tabTheme->GetSubTabTextOnColor();
     label->Put("selectedColor", labelStyle.selectedColor.value_or(selectColor).ColorToString().c_str());
     tabBar->Put("labelStyle", label);
 
     auto iconStyle = tabContentPattern->GetIconStyle();
     auto icon = JsonUtil::Create(true);
-    icon->Put("unselectedColor", iconStyle.unselectedColor.value_or(
-        tabTheme->GetBottomTabIconOff()).ColorToString().c_str());
-    icon->Put("selectedColor", iconStyle.selectedColor.value_or(
-        tabTheme->GetBottomTabIconOn()).ColorToString().c_str());
+    icon->Put(
+        "unselectedColor", iconStyle.unselectedColor.value_or(tabTheme->GetBottomTabIconOff()).ColorToString().c_str());
+    icon->Put(
+        "selectedColor", iconStyle.selectedColor.value_or(tabTheme->GetBottomTabIconOn()).ColorToString().c_str());
     tabBar->Put("iconStyle", icon);
 
     tabBar->Put("padding", tabContentPattern->GetPadding().ToJsonString().c_str());

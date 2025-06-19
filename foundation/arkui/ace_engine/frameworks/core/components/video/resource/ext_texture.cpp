@@ -44,11 +44,13 @@ ExtTexture::~ExtTexture()
         resRegister->UnregisterEvent(MakeEventHash(TEXTURE_METHOD_REFRESH));
     } else {
         WeakPtr<PlatformResRegister> weak = resRegister;
-        platformTaskExecutor.PostTask([eventHash = MakeEventHash(TEXTURE_METHOD_REFRESH), weak] {
-            auto resRegister = weak.Upgrade();
-            CHECK_NULL_VOID(resRegister);
-            resRegister->UnregisterEvent(eventHash);
-        }, "ArkUIVideoExtTextureUnregisterEvent");
+        platformTaskExecutor.PostTask(
+            [eventHash = MakeEventHash(TEXTURE_METHOD_REFRESH), weak] {
+                auto resRegister = weak.Upgrade();
+                CHECK_NULL_VOID(resRegister);
+                resRegister->UnregisterEvent(eventHash);
+            },
+            "ArkUIVideoExtTextureUnregisterEvent");
     }
 }
 
@@ -58,12 +60,14 @@ void ExtTexture::Create(const std::function<void(int64_t)>& onCreate)
     CHECK_NULL_VOID(context);
 
     auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    platformTaskExecutor.PostTask([weak = WeakClaim(this), onCreate] {
-        auto texture = weak.Upgrade();
-        if (texture) {
-            texture->CreateTexture(onCreate);
-        }
-    }, "ArkUIVideoCreateExtTexture");
+    platformTaskExecutor.PostTask(
+        [weak = WeakClaim(this), onCreate] {
+            auto texture = weak.Upgrade();
+            if (texture) {
+                texture->CreateTexture(onCreate);
+            }
+        },
+        "ArkUIVideoCreateExtTexture");
 }
 
 void ExtTexture::CreateTexture(const std::function<void(int64_t)>& onCreate)
@@ -97,9 +101,8 @@ void ExtTexture::CreateTexture(const std::function<void(int64_t)>& onCreate)
 void ExtTexture::SetSize(int64_t textureId, int32_t textureWidth, int32_t textureHeight)
 {
     std::stringstream paramStream;
-    paramStream << TEXTURE_ID << PARAM_EQUALS << textureId << PARAM_AND
-                << TEXTURE_WIDTH << PARAM_EQUALS << textureWidth << PARAM_AND
-                << TEXTURE_HEIGHT << PARAM_EQUALS << textureHeight;
+    paramStream << TEXTURE_ID << PARAM_EQUALS << textureId << PARAM_AND << TEXTURE_WIDTH << PARAM_EQUALS << textureWidth
+                << PARAM_AND << TEXTURE_HEIGHT << PARAM_EQUALS << textureHeight;
     std::string param = paramStream.str();
     CallResRegisterMethod(MakeMethodHash(SET_TEXTURE_SIZE), param);
 }
@@ -131,8 +134,8 @@ void ExtTexture::OnSurfaceChanged(int32_t width, int32_t height)
 void ExtTexture::AttachToGLContext(int64_t textureId, bool isAttach)
 {
     std::stringstream paramStream;
-    paramStream << TEXTURE_ID << PARAM_EQUALS << textureId << PARAM_AND
-        << IS_ATTACH << PARAM_EQUALS << (isAttach ? "1" : "0");
+    paramStream << TEXTURE_ID << PARAM_EQUALS << textureId << PARAM_AND << IS_ATTACH << PARAM_EQUALS
+                << (isAttach ? "1" : "0");
     std::string param = paramStream.str();
     CallSyncResRegisterMethod(MakeMethodHash(ATTACH_TO_GLCONTEXT), param);
 }
@@ -140,8 +143,6 @@ void ExtTexture::AttachToGLContext(int64_t textureId, bool isAttach)
 void ExtTexture::UpdateTextureImage(std::vector<float>& matrix)
 {
     CallSyncResRegisterMethod(MakeMethodHash(UPDATE_TEXTURE_IMAGE), PARAM_NONE,
-        [this, &matrix](std::string& result) mutable {
-            GetFloatArrayParam(result, "transform", matrix);
-    });
+        [this, &matrix](std::string& result) mutable { GetFloatArrayParam(result, "transform", matrix); });
 }
 } // namespace OHOS::Ace

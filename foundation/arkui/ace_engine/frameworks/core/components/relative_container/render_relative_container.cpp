@@ -28,7 +28,7 @@ inline bool IsAnchorContainer(const std::string& anchor)
     return anchor == "__container__";
 }
 
-}
+} // namespace
 
 void RenderRelativeContainer::Update(const RefPtr<Component>& component)
 {
@@ -89,7 +89,7 @@ bool RenderRelativeContainer::PreTopologicalLoopDetection()
 {
     std::queue<std::string> visitedNode;
     std::queue<std::string> layoutQueue;
-    
+
     for (const auto& node : idNodeMap_) {
         auto flexItem = node.second;
         if (!flexItem) {
@@ -141,8 +141,8 @@ bool RenderRelativeContainer::PreTopologicalLoopDetection()
     return true;
 }
 
-void RenderRelativeContainer::CalcHorizontalLayoutParam(AlignDirection alignDirection, const AlignRule& alignRule,
-    const std::string& nodeName)
+void RenderRelativeContainer::CalcHorizontalLayoutParam(
+    AlignDirection alignDirection, const AlignRule& alignRule, const std::string& nodeName)
 {
     auto flexItem = idNodeMap_[nodeName];
     if (!flexItem) {
@@ -150,28 +150,28 @@ void RenderRelativeContainer::CalcHorizontalLayoutParam(AlignDirection alignDire
     }
     switch (alignRule.horizontal) {
         case HorizontalAlign::START:
-            flexItem->SetAlignValue(alignDirection, IsAnchorContainer(alignRule.anchor) ?
-                0.0 : idNodeMap_[alignRule.anchor]->GetPosition().GetX());
+            flexItem->SetAlignValue(alignDirection,
+                IsAnchorContainer(alignRule.anchor) ? 0.0 : idNodeMap_[alignRule.anchor]->GetPosition().GetX());
             break;
         case HorizontalAlign::CENTER:
-            flexItem->SetAlignValue(alignDirection, IsAnchorContainer(alignRule.anchor) ?
-                GetLayoutSize().Width() / 2 :
-                idNodeMap_[alignRule.anchor]->GetLayoutSize().Width() / 2 +
-                idNodeMap_[alignRule.anchor]->GetPosition().GetX());
+            flexItem->SetAlignValue(alignDirection, IsAnchorContainer(alignRule.anchor)
+                                                        ? GetLayoutSize().Width() / 2
+                                                        : idNodeMap_[alignRule.anchor]->GetLayoutSize().Width() / 2 +
+                                                              idNodeMap_[alignRule.anchor]->GetPosition().GetX());
             break;
         case HorizontalAlign::END:
-            flexItem->SetAlignValue(alignDirection, IsAnchorContainer(alignRule.anchor) ?
-                GetLayoutSize().Width() :
-                idNodeMap_[alignRule.anchor]->GetLayoutSize().Width() +
-                idNodeMap_[alignRule.anchor]->GetPosition().GetX());
+            flexItem->SetAlignValue(alignDirection, IsAnchorContainer(alignRule.anchor)
+                                                        ? GetLayoutSize().Width()
+                                                        : idNodeMap_[alignRule.anchor]->GetLayoutSize().Width() +
+                                                              idNodeMap_[alignRule.anchor]->GetPosition().GetX());
             break;
         default:
             LOGE("Unsupported align direction");
     }
 }
 
-void RenderRelativeContainer::CalcVerticalLayoutParam(AlignDirection alignDirection, const AlignRule& alignRule,
-    const std::string& nodeName)
+void RenderRelativeContainer::CalcVerticalLayoutParam(
+    AlignDirection alignDirection, const AlignRule& alignRule, const std::string& nodeName)
 {
     auto flexItem = idNodeMap_[nodeName];
     if (!flexItem) {
@@ -179,20 +179,20 @@ void RenderRelativeContainer::CalcVerticalLayoutParam(AlignDirection alignDirect
     }
     switch (alignRule.vertical) {
         case VerticalAlign::TOP:
-            flexItem->SetAlignValue(alignDirection, IsAnchorContainer(alignRule.anchor) ?
-                0.0 : idNodeMap_[alignRule.anchor]->GetPosition().GetY());
+            flexItem->SetAlignValue(alignDirection,
+                IsAnchorContainer(alignRule.anchor) ? 0.0 : idNodeMap_[alignRule.anchor]->GetPosition().GetY());
             break;
         case VerticalAlign::CENTER:
-            flexItem->SetAlignValue(alignDirection, IsAnchorContainer(alignRule.anchor) ?
-            GetLayoutSize().Height() / 2 :
-            idNodeMap_[alignRule.anchor]->GetLayoutSize().Height() / 2 +
-            idNodeMap_[alignRule.anchor]->GetPosition().GetY());
+            flexItem->SetAlignValue(alignDirection, IsAnchorContainer(alignRule.anchor)
+                                                        ? GetLayoutSize().Height() / 2
+                                                        : idNodeMap_[alignRule.anchor]->GetLayoutSize().Height() / 2 +
+                                                              idNodeMap_[alignRule.anchor]->GetPosition().GetY());
             break;
         case VerticalAlign::BOTTOM:
-            flexItem->SetAlignValue(alignDirection, IsAnchorContainer(alignRule.anchor) ?
-            GetLayoutSize().Height() :
-            idNodeMap_[alignRule.anchor]->GetLayoutSize().Height() +
-            idNodeMap_[alignRule.anchor]->GetPosition().GetY());
+            flexItem->SetAlignValue(alignDirection, IsAnchorContainer(alignRule.anchor)
+                                                        ? GetLayoutSize().Height()
+                                                        : idNodeMap_[alignRule.anchor]->GetLayoutSize().Height() +
+                                                              idNodeMap_[alignRule.anchor]->GetPosition().GetY());
             break;
         default:
             LOGE("Unsupported align direction");
@@ -229,8 +229,8 @@ void RenderRelativeContainer::TopologicalSort(std::list<std::string>& renderList
     }
 }
 
-void RenderRelativeContainer::CalcLayoutParam(std::map<AlignDirection, AlignRule> alignRules, LayoutParam& itemLayout,
-    const std::string& nodeName)
+void RenderRelativeContainer::CalcLayoutParam(
+    std::map<AlignDirection, AlignRule> alignRules, LayoutParam& itemLayout, const std::string& nodeName)
 {
     auto flexItem = idNodeMap_[nodeName];
     double itemMaxWidth = 0.0;
@@ -396,14 +396,14 @@ void RenderRelativeContainer::PerformLayout()
     }
 }
 
-double RenderRelativeContainer::CalcHorizontalOffset(AlignDirection alignDirection, const AlignRule& alignRule,
-    double containerWidth, const std::string& nodeName)
+double RenderRelativeContainer::CalcHorizontalOffset(
+    AlignDirection alignDirection, const AlignRule& alignRule, double containerWidth, const std::string& nodeName)
 {
     double offsetX = 0.0;
     auto flexItem = idNodeMap_[nodeName];
     double flexItemWidth = flexItem->GetLayoutSize().Width();
-    double anchorWidth = IsAnchorContainer(alignRule.anchor) ?
-        containerWidth : idNodeMap_[alignRule.anchor]->GetLayoutSize().Width();
+    double anchorWidth =
+        IsAnchorContainer(alignRule.anchor) ? containerWidth : idNodeMap_[alignRule.anchor]->GetLayoutSize().Width();
     switch (alignDirection) {
         case AlignDirection::LEFT:
             switch (alignRule.horizontal) {
@@ -457,14 +457,14 @@ double RenderRelativeContainer::CalcHorizontalOffset(AlignDirection alignDirecti
     return offsetX;
 }
 
-double RenderRelativeContainer::CalcVerticalOffset(AlignDirection alignDirection, const AlignRule& alignRule,
-    double containerHeight, const std::string& nodeName)
+double RenderRelativeContainer::CalcVerticalOffset(
+    AlignDirection alignDirection, const AlignRule& alignRule, double containerHeight, const std::string& nodeName)
 {
     double offsetY = 0.0;
     auto flexItem = idNodeMap_[nodeName];
     double flexItemHeight = flexItem->GetLayoutSize().Height();
-    double anchorHeight = IsAnchorContainer(alignRule.anchor) ?
-        containerHeight : idNodeMap_[alignRule.anchor]->GetLayoutSize().Height();
+    double anchorHeight =
+        IsAnchorContainer(alignRule.anchor) ? containerHeight : idNodeMap_[alignRule.anchor]->GetLayoutSize().Height();
     switch (alignDirection) {
         case AlignDirection::TOP:
             switch (alignRule.vertical) {

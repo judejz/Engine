@@ -48,8 +48,11 @@ Status SingleKvStoreAsyncGetTest::status_ = Status::ERROR;
 void SingleKvStoreAsyncGetTest::SetUpTestCase(void)
 {
     DistributedKvDataManager manager;
-    Options options = { .createIfMissing = true, .encrypt = false, .autoSync = true,
-                        .kvStoreType = KvStoreType::SINGLE_VERSION, .dataType = DataType::TYPE_DYNAMICAL };
+    Options options = { .createIfMissing = true,
+        .encrypt = false,
+        .autoSync = true,
+        .kvStoreType = KvStoreType::SINGLE_VERSION,
+        .dataType = DataType::TYPE_DYNAMICAL };
     options.area = EL1;
     options.securityLevel = S1;
     options.baseDir = std::string("/data/service/el1/public/database/asyncgettest");
@@ -66,23 +69,21 @@ void SingleKvStoreAsyncGetTest::TearDownTestCase(void)
     (void)remove("/data/service/el1/public/database/asyncgettest");
 }
 
-void SingleKvStoreAsyncGetTest::SetUp(void)
-{}
+void SingleKvStoreAsyncGetTest::SetUp(void) {}
 
-void SingleKvStoreAsyncGetTest::TearDown(void)
-{}
+void SingleKvStoreAsyncGetTest::TearDown(void) {}
 
 /**
-* @tc.name: CreateDefaultKvStore
-* @tc.desc: get a single KvStore instance, default is dynamic.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: CreateDefaultKvStore
+ * @tc.desc: get a single KvStore instance, default is dynamic.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreAsyncGetTest, CreateDefaultKvStore, TestSize.Level1)
 {
     DistributedKvDataManager manager;
-    Options options = { .createIfMissing = true, .kvStoreType = KvStoreType::SINGLE_VERSION};
+    Options options = { .createIfMissing = true, .kvStoreType = KvStoreType::SINGLE_VERSION };
     EXPECT_EQ(options.autoSync, false);
     EXPECT_EQ(options.dataType, DataType::TYPE_DYNAMICAL);
     options.area = EL1;
@@ -102,12 +103,12 @@ HWTEST_F(SingleKvStoreAsyncGetTest, CreateDefaultKvStore, TestSize.Level1)
 }
 
 /**
-* @tc.name: CreateStaticKvStore
-* @tc.desc: get a single KvStore instance, data type is STATICS.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: CreateStaticKvStore
+ * @tc.desc: get a single KvStore instance, data type is STATICS.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreAsyncGetTest, CreateStaticKvStore, TestSize.Level1)
 {
     DistributedKvDataManager manager;
@@ -124,12 +125,12 @@ HWTEST_F(SingleKvStoreAsyncGetTest, CreateStaticKvStore, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetKvStoreWithDiffDataType
-* @tc.desc: get a single KvStore instance 2 times, data type is different.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: GetKvStoreWithDiffDataType
+ * @tc.desc: get a single KvStore instance 2 times, data type is different.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreAsyncGetTest, GetKvStoreWithDiffDataType, TestSize.Level1)
 {
     DistributedKvDataManager manager;
@@ -154,12 +155,12 @@ HWTEST_F(SingleKvStoreAsyncGetTest, GetKvStoreWithDiffDataType, TestSize.Level1)
 }
 
 /**
-* @tc.name: AsyncGetValue
-* @tc.desc: async get value, data type is TYPE_STATICS.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: AsyncGetValue
+ * @tc.desc: async get value, data type is TYPE_STATICS.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreAsyncGetTest, AsyncGetValue, TestSize.Level1)
 {
     DistributedKvDataManager manager;
@@ -181,7 +182,7 @@ HWTEST_F(SingleKvStoreAsyncGetTest, AsyncGetValue, TestSize.Level1)
     EXPECT_EQ(status, Status::SUCCESS);
     EXPECT_EQ(value.ToString(), "test_value");
     auto blockData = std::make_shared<BlockData<bool>>(1, false);
-    std::function<void(Status, Value&&)> call = [blockData, value](Status status, Value &&out) {
+    std::function<void(Status, Value &&)> call = [blockData, value](Status status, Value&& out) {
         EXPECT_EQ(status, Status::SUCCESS);
         EXPECT_EQ(out.ToString(), value.ToString());
         blockData->SetValue(true);
@@ -196,12 +197,12 @@ HWTEST_F(SingleKvStoreAsyncGetTest, AsyncGetValue, TestSize.Level1)
 }
 
 /**
-* @tc.name: AsyncGetValueWithInvalidNetworkId
-* @tc.desc: async get value, networkId is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: AsyncGetValueWithInvalidNetworkId
+ * @tc.desc: async get value, networkId is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreAsyncGetTest, AsyncGetValueWithInvalidNetworkId, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr);
@@ -212,7 +213,7 @@ HWTEST_F(SingleKvStoreAsyncGetTest, AsyncGetValueWithInvalidNetworkId, TestSize.
     EXPECT_EQ(status, Status::SUCCESS);
     EXPECT_EQ(value.ToString(), "test_value_0");
     auto blockData = std::make_shared<BlockData<bool>>(1, false);
-    std::function<void(Status, Value&&)> call = [blockData](Status status, Value &&value) {
+    std::function<void(Status, Value &&)> call = [blockData](Status status, Value&& value) {
         EXPECT_EQ(status, Status::SUCCESS);
         blockData->SetValue(true);
     };
@@ -224,12 +225,12 @@ HWTEST_F(SingleKvStoreAsyncGetTest, AsyncGetValueWithInvalidNetworkId, TestSize.
 }
 
 /**
-* @tc.name: AsyncGetEntriesWithInvalidNetworkId
-* @tc.desc: async get entries, networkId is invalid.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: AsyncGetEntriesWithInvalidNetworkId
+ * @tc.desc: async get entries, networkId is invalid.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreAsyncGetTest, AsyncGetEntriesWithInvalidNetworkId, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr);
@@ -246,7 +247,7 @@ HWTEST_F(SingleKvStoreAsyncGetTest, AsyncGetEntriesWithInvalidNetworkId, TestSiz
     singleKvStore->GetEntries({ "prefix_key_" }, results);
     EXPECT_EQ(results.size(), 10);
     auto blockData = std::make_shared<BlockData<bool>>(1, false);
-    std::function<void(Status, std::vector<Entry>&&)> call = [blockData](Status status, std::vector<Entry> &&value) {
+    std::function<void(Status, std::vector<Entry> &&)> call = [blockData](Status status, std::vector<Entry>&& value) {
         EXPECT_EQ(status, Status::SUCCESS);
         blockData->SetValue(true);
     };
@@ -258,12 +259,12 @@ HWTEST_F(SingleKvStoreAsyncGetTest, AsyncGetEntriesWithInvalidNetworkId, TestSiz
 }
 
 /**
-* @tc.name: AsyncGetValueWithLocalNetworkId
-* @tc.desc: async get value, networkId is local.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: AsyncGetValueWithLocalNetworkId
+ * @tc.desc: async get value, networkId is local.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreAsyncGetTest, AsyncGetValueWithLocalNetworkId, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr);
@@ -274,7 +275,7 @@ HWTEST_F(SingleKvStoreAsyncGetTest, AsyncGetValueWithLocalNetworkId, TestSize.Le
     EXPECT_EQ(status, Status::SUCCESS);
     EXPECT_EQ(result.ToString(), "test_value_1");
     auto blockData = std::make_shared<BlockData<bool>>(1, false);
-    std::function<void(Status, Value&&)> call = [blockData, result](Status status, Value &&value) {
+    std::function<void(Status, Value &&)> call = [blockData, result](Status status, Value&& value) {
         EXPECT_EQ(status, Status::SUCCESS);
         EXPECT_EQ(result.ToString(), value.ToString());
         blockData->SetValue(true);
@@ -285,12 +286,12 @@ HWTEST_F(SingleKvStoreAsyncGetTest, AsyncGetValueWithLocalNetworkId, TestSize.Le
 }
 
 /**
-* @tc.name: AsyncGetEntriesWithLocalNetworkId
-* @tc.desc: async get entries, networkId is local.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: AsyncGetEntriesWithLocalNetworkId
+ * @tc.desc: async get entries, networkId is local.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreAsyncGetTest, AsyncGetEntriesWithLocalNetworkId, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr);
@@ -302,12 +303,12 @@ HWTEST_F(SingleKvStoreAsyncGetTest, AsyncGetEntriesWithLocalNetworkId, TestSize.
     singleKvStore->GetEntries({ "prefix_of_" }, results);
     EXPECT_EQ(results.size(), num);
     auto blockData = std::make_shared<BlockData<bool>>(1, false);
-    std::function<void(Status, std::vector<Entry>&&)> call =
-        [blockData, results](Status status, std::vector<Entry>&& values) {
-            EXPECT_EQ(status, Status::SUCCESS);
-            EXPECT_EQ(results.size(), values.size());
-            EXPECT_EQ(values[0].value.ToString(), "test_value_2");
-            blockData->SetValue(true);
+    std::function<void(Status, std::vector<Entry> &&)> call = [blockData, results](
+                                                                  Status status, std::vector<Entry>&& values) {
+        EXPECT_EQ(status, Status::SUCCESS);
+        EXPECT_EQ(results.size(), values.size());
+        EXPECT_EQ(values[0].value.ToString(), "test_value_2");
+        blockData->SetValue(true);
     };
     auto devInfo = DevManager::GetInstance().GetLocalDevice();
     singleKvStore->GetEntries("prefix_of_", devInfo.networkId, call);

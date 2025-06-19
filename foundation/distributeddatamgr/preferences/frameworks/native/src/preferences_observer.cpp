@@ -17,8 +17,6 @@
 
 namespace OHOS {
 namespace NativePreferences {
-PreferencesObserver::~PreferencesObserver()
-{
-}
+PreferencesObserver::~PreferencesObserver() {}
 } // End of namespace NativePreferences
 } // End of namespace OHOS

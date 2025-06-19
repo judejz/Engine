@@ -24,7 +24,7 @@
 #include "image_utils.h"
 #include "media_errors.h"
 
-#if !defined(_WIN32) && !defined(_APPLE) &&!defined(IOS_PLATFORM) &&!defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
 #include <sys/mman.h>
 #define SUPPORT_MMAP
 #endif
@@ -40,7 +40,7 @@ namespace Media {
 using namespace std;
 using namespace ImagePlugin;
 
-FileSourceStream::FileSourceStream(std::FILE *file, size_t size, size_t offset, size_t original)
+FileSourceStream::FileSourceStream(std::FILE* file, size_t size, size_t offset, size_t original)
     : filePtr_(file), fileSize_(size), fileOffset_(offset), fileOriginalOffset_(original)
 {}
 
@@ -53,14 +53,14 @@ FileSourceStream::~FileSourceStream()
     ResetReadBuffer();
 }
 
-unique_ptr<FileSourceStream> FileSourceStream::CreateSourceStream(const string &pathName)
+unique_ptr<FileSourceStream> FileSourceStream::CreateSourceStream(const string& pathName)
 {
     string realPath;
     if (!PathToRealPath(pathName, realPath)) {
         IMAGE_LOGE("[FileSourceStream]input the file path exception, errno:%{public}d.", errno);
         return nullptr;
     }
-    FILE *filePtr = fopen(realPath.c_str(), "rb");
+    FILE* filePtr = fopen(realPath.c_str(), "rb");
     if (filePtr == nullptr) {
         IMAGE_LOGE("[FileSourceStream]open file fail.");
         return nullptr;
@@ -88,7 +88,7 @@ unique_ptr<FileSourceStream> FileSourceStream::CreateSourceStream(const int fd)
         return nullptr;
     }
 
-    FILE *filePtr = fdopen(dupFd, "rb");
+    FILE* filePtr = fdopen(dupFd, "rb");
     if (filePtr == nullptr) {
         IMAGE_LOGE("[FileSourceStream]open file fail.");
         return nullptr;
@@ -114,8 +114,7 @@ unique_ptr<FileSourceStream> FileSourceStream::CreateSourceStream(const int fd)
     return make_unique<FileSourceStream>(filePtr, size, offset, offset);
 }
 
-unique_ptr<FileSourceStream> FileSourceStream::CreateSourceStream(
-    const int fd, int32_t offset, int32_t length)
+unique_ptr<FileSourceStream> FileSourceStream::CreateSourceStream(const int fd, int32_t offset, int32_t length)
 {
     int dupFd = dup(fd);
     if (dupFd < 0) {
@@ -123,7 +122,7 @@ unique_ptr<FileSourceStream> FileSourceStream::CreateSourceStream(
         return nullptr;
     }
 
-    FILE *filePtr = fdopen(dupFd, "rb");
+    FILE* filePtr = fdopen(dupFd, "rb");
     if (filePtr == nullptr) {
         IMAGE_LOGE("[FileSourceStream]open file fail.");
         return nullptr;
@@ -137,7 +136,7 @@ unique_ptr<FileSourceStream> FileSourceStream::CreateSourceStream(
     return make_unique<FileSourceStream>(filePtr, length, offset, offset);
 }
 
-bool FileSourceStream::Read(uint32_t desiredSize, DataStreamBuffer &outData)
+bool FileSourceStream::Read(uint32_t desiredSize, DataStreamBuffer& outData)
 {
     if (desiredSize == 0 || filePtr_ == nullptr) {
         IMAGE_LOGE("[FileSourceStream]read stream input parameter exception.");
@@ -151,7 +150,7 @@ bool FileSourceStream::Read(uint32_t desiredSize, DataStreamBuffer &outData)
     return true;
 }
 
-bool FileSourceStream::Peek(uint32_t desiredSize, DataStreamBuffer &outData)
+bool FileSourceStream::Peek(uint32_t desiredSize, DataStreamBuffer& outData)
 {
     if (desiredSize == 0 || filePtr_ == nullptr) {
         IMAGE_LOGE("[FileSourceStream]peek stream input parameter exception.");
@@ -169,11 +168,12 @@ bool FileSourceStream::Peek(uint32_t desiredSize, DataStreamBuffer &outData)
     return true;
 }
 
-bool FileSourceStream::Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize)
+bool FileSourceStream::Read(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize)
 {
     if (desiredSize == 0 || outBuffer == nullptr || desiredSize > bufferSize || desiredSize > fileSize_) {
         IMAGE_LOGE("[FileSourceStream]input parameter exception, desiredSize:%{public}u,"
-            "bufferSize:%{public}u,fileSize_:%{public}zu.", desiredSize, bufferSize, fileSize_);
+                   "bufferSize:%{public}u,fileSize_:%{public}zu.",
+            desiredSize, bufferSize, fileSize_);
         return false;
     }
     if (!GetData(desiredSize, outBuffer, bufferSize, readSize)) {
@@ -184,11 +184,12 @@ bool FileSourceStream::Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_t b
     return true;
 }
 
-bool FileSourceStream::Peek(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize)
+bool FileSourceStream::Peek(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize)
 {
     if (desiredSize == 0 || outBuffer == nullptr || desiredSize > bufferSize || desiredSize > fileSize_) {
         IMAGE_LOGE("[FileSourceStream]input parameter exception, desiredSize:%{public}u,"
-            "bufferSize:%{public}u, fileSize_:%{public}zu.", desiredSize, bufferSize, fileSize_);
+                   "bufferSize:%{public}u, fileSize_:%{public}zu.",
+            desiredSize, bufferSize, fileSize_);
         return false;
     }
     if (!GetData(desiredSize, outBuffer, bufferSize, readSize)) {
@@ -209,8 +210,7 @@ bool FileSourceStream::Peek(uint32_t desiredSize, uint8_t *outBuffer, uint32_t b
 bool FileSourceStream::Seek(uint32_t position)
 {
     if (position > fileSize_) {
-        IMAGE_LOGE("[FileSourceStream]Seek the position greater than the file size, position:%{public}u.",
-            position);
+        IMAGE_LOGE("[FileSourceStream]Seek the position greater than the file size, position:%{public}u.", position);
         return false;
     }
     if (filePtr_ == nullptr) {
@@ -231,11 +231,11 @@ uint32_t FileSourceStream::Tell()
     return fileOffset_ - fileOriginalOffset_;
 }
 
-bool FileSourceStream::GetData(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize)
+bool FileSourceStream::GetData(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize)
 {
     if (fileSize_ == fileOffset_) {
-        IMAGE_LOGE("[FileSourceStream]read data finish, offset:%{public}zu ,dataSize%{public}zu.",
-            fileOffset_, fileSize_);
+        IMAGE_LOGE(
+            "[FileSourceStream]read data finish, offset:%{public}zu ,dataSize%{public}zu.", fileOffset_, fileSize_);
         return false;
     }
     if (filePtr_ == nullptr) {
@@ -247,7 +247,8 @@ bool FileSourceStream::GetData(uint32_t desiredSize, uint8_t *outBuffer, uint32_
     size_t bytesRead = fread(outBuffer, sizeof(outBuffer[0]), desiredSize, filePtr_);
     if (bytesRead < desiredSize) {
         IMAGE_LOGD("read outBuffer end, bytesRead:%{public}zu, desiredSize:%{public}u, fileSize_:%{public}zu,"
-            "fileOffset_:%{public}zu", bytesRead, desiredSize, fileSize_, fileOffset_);
+                   "fileOffset_:%{public}zu",
+            bytesRead, desiredSize, fileSize_, fileOffset_);
         int fRes = ferror(filePtr_);
         if (fRes) {
             IMAGE_LOGD("fread failed, ferror:%{public}d", fRes);
@@ -258,11 +259,10 @@ bool FileSourceStream::GetData(uint32_t desiredSize, uint8_t *outBuffer, uint32_
     return true;
 }
 
-bool FileSourceStream::GetData(uint32_t desiredSize, DataStreamBuffer &outData)
+bool FileSourceStream::GetData(uint32_t desiredSize, DataStreamBuffer& outData)
 {
     if (fileSize_ == fileOffset_) {
-        IMAGE_LOGE("[FileSourceStream]read finish, offset:%{public}zu ,dataSize%{public}zu.",
-            fileOffset_, fileSize_);
+        IMAGE_LOGE("[FileSourceStream]read finish, offset:%{public}zu ,dataSize%{public}zu.", fileOffset_, fileSize_);
         return false;
     }
 
@@ -275,7 +275,7 @@ bool FileSourceStream::GetData(uint32_t desiredSize, DataStreamBuffer &outData)
     }
 
     ResetReadBuffer();
-    readBuffer_ = static_cast<uint8_t *>(malloc(desiredSize));
+    readBuffer_ = static_cast<uint8_t*>(malloc(desiredSize));
     if (readBuffer_ == nullptr) {
         IMAGE_LOGE("[FileSourceStream]malloc the desiredSize fail.");
         return false;
@@ -287,7 +287,8 @@ bool FileSourceStream::GetData(uint32_t desiredSize, DataStreamBuffer &outData)
     size_t bytesRead = fread(readBuffer_, sizeof(uint8_t), desiredSize, filePtr_);
     if (bytesRead < desiredSize) {
         IMAGE_LOGD("read outData end, bytesRead:%{public}zu, desiredSize:%{public}u, fileSize_:%{public}zu,"
-            "fileOffset_:%{public}zu", bytesRead, desiredSize, fileSize_, fileOffset_);
+                   "fileOffset_:%{public}zu",
+            bytesRead, desiredSize, fileSize_, fileOffset_);
         int fRes = ferror(filePtr_);
         if (fRes) {
             IMAGE_LOGD("fread failed, ferror:%{public}d", fRes);
@@ -296,7 +297,7 @@ bool FileSourceStream::GetData(uint32_t desiredSize, DataStreamBuffer &outData)
             return false;
         }
     }
-    outData.inputStreamBuffer = static_cast<uint8_t *>(readBuffer_);
+    outData.inputStreamBuffer = static_cast<uint8_t*>(readBuffer_);
     outData.dataSize = bytesRead;
     return true;
 }
@@ -306,7 +307,7 @@ size_t FileSourceStream::GetStreamSize()
     return fileSize_ - fileOriginalOffset_;
 }
 
-static bool DupFd(FILE *f, int &res)
+static bool DupFd(FILE* f, int& res)
 {
     res = fileno(f);
     if (res < 0) {
@@ -321,12 +322,12 @@ static bool DupFd(FILE *f, int &res)
     return true;
 }
 
-uint8_t *FileSourceStream::GetDataPtr()
+uint8_t* FileSourceStream::GetDataPtr()
 {
     return GetDataPtr(false);
 }
 
-uint8_t *FileSourceStream::GetDataPtr(bool populate)
+uint8_t* FileSourceStream::GetDataPtr(bool populate)
 {
     if (fileData_ != nullptr) {
         return fileData_;

@@ -41,7 +41,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetVideoSource(VideoSourceType source, int32_t &sourceId) = 0;
+    virtual int32_t SetVideoSource(VideoSourceType source, int32_t& sourceId) = 0;
 
     /**
      * @brief Sets a meta source for recording.
@@ -56,7 +56,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetMetaSource(MetaSourceType source, int32_t &sourceId) = 0;
+    virtual int32_t SetMetaSource(MetaSourceType source, int32_t& sourceId) = 0;
 
     /**
      * @brief Sets a meta configurations for recording.
@@ -72,7 +72,7 @@ public:
      * @version 1.0
      */
     virtual int32_t SetMetaConfigs(int32_t sourceId) = 0;
-    
+
     /**
      * @brief Sets the meta mime type.
      *
@@ -85,8 +85,8 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetMetaMimeType(int32_t sourceId, const std::string_view &type) = 0;
-    
+    virtual int32_t SetMetaMimeType(int32_t sourceId, const std::string_view& type) = 0;
+
     /**
      * @brief Sets the meta timed key.
      *
@@ -99,8 +99,8 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetMetaTimedKey(int32_t sourceId, const std::string_view &timedKey) = 0;
-    
+    virtual int32_t SetMetaTimedKey(int32_t sourceId, const std::string_view& timedKey) = 0;
+
     /**
      * @brief Sets the meta timed key.
      *
@@ -113,7 +113,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetMetaSourceTrackMime(int32_t sourceId, const std::string_view &srcTrackMime) = 0;
+    virtual int32_t SetMetaSourceTrackMime(int32_t sourceId, const std::string_view& srcTrackMime) = 0;
 
     /**
      * @brief Sets a video encoder for recording.
@@ -244,7 +244,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetAudioSource(AudioSourceType source, int32_t &sourceId) = 0;
+    virtual int32_t SetAudioSource(AudioSourceType source, int32_t& sourceId) = 0;
 
     /**
      * @brief Sets the audio data source for recording.
@@ -334,7 +334,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetDataSource(DataSourceType dataType, int32_t &sourceId) = 0;
+    virtual int32_t SetDataSource(DataSourceType dataType, int32_t& sourceId) = 0;
 
     /**
      * @brief Sets the maximum duration of a recorded file, in seconds.
@@ -451,7 +451,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetRecorderCallback(const std::shared_ptr<RecorderCallback> &callback) = 0;
+    virtual int32_t SetRecorderCallback(const std::shared_ptr<RecorderCallback>& callback) = 0;
 
     /**
      * @brief Prepares for recording.
@@ -490,9 +490,9 @@ public:
     virtual int32_t Pause() = 0;
 
     /**
-    * @brief Resumes recording.
-    *
-    * You can call this function to resume recording after {@link Pause} is called.
+     * @brief Resumes recording.
+     *
+     * You can call this function to resume recording after {@link Pause} is called.
      *
      * @return Returns {@link SUCCESS} if the recording is resumed; returns an error code defined
      * in {@link media_errors.h} otherwise.
@@ -565,15 +565,15 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetParameter(int32_t sourceId, const Format &format) = 0;
+    virtual int32_t SetParameter(int32_t sourceId, const Format& format) = 0;
 
-    virtual int32_t GetAVRecorderConfig(ConfigMap &configMap) = 0;
+    virtual int32_t GetAVRecorderConfig(ConfigMap& configMap) = 0;
 
-    virtual int32_t GetLocation(Location &location) = 0;
+    virtual int32_t GetLocation(Location& location) = 0;
 
-    virtual int32_t GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &changeInfo) = 0;
+    virtual int32_t GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo& changeInfo) = 0;
 
-    virtual int32_t GetAvailableEncoder(std::vector<EncoderCapabilityData> &encoderInfo) = 0;
+    virtual int32_t GetAvailableEncoder(std::vector<EncoderCapabilityData>& encoderInfo) = 0;
 
     virtual int32_t GetMaxAmplitude() = 0;
 
@@ -583,8 +583,8 @@ public:
      * @param userMeta The user Custom Parameters
      * @return Returns {@link SUCCESS} if the setting is successful; returns an error code defined
      * in {@link media_errors.h} otherwise.
-    */
-    virtual int32_t SetUserCustomInfo(Meta &userCustomInfo) = 0;
+     */
+    virtual int32_t SetUserCustomInfo(Meta& userCustomInfo) = 0;
 
     /**
      * @brief genre
@@ -592,8 +592,8 @@ public:
      * @param genre genre
      * @return Returns {@link SUCCESS} if the setting is successful; returns an error code defined
      * in {@link media_errors.h} otherwise.
-    */
-    virtual int32_t SetGenre(std::string &genre) = 0;
+     */
+    virtual int32_t SetGenre(std::string& genre) = 0;
 };
 } // namespace Media
 } // namespace OHOS

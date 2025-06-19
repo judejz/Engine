@@ -82,8 +82,8 @@ ARKTS_Value ARKTS_EnumOwnProperties(ARKTS_Env env, ARKTS_Value jobj)
     return BIT_CAST(result, ARKTS_Value);
 }
 
-void ARKTS_DefineOwnProperty(ARKTS_Env env, ARKTS_Value jobj, ARKTS_Value jkey, ARKTS_Value jvalue,
-    ARKTS_PropertyFlag attrs)
+void ARKTS_DefineOwnProperty(
+    ARKTS_Env env, ARKTS_Value jobj, ARKTS_Value jkey, ARKTS_Value jvalue, ARKTS_PropertyFlag attrs)
 {
     ARKTS_ASSERT_V(env, "env is null");
     ARKTS_ASSERT_V(ARKTS_IsHeapObject(jobj), "object is not heap object");
@@ -117,10 +117,8 @@ void ARKTS_DefineAccessors(ARKTS_Env env, ARKTS_Value jobj, ARKTS_Value jkey, AR
     auto handledGetter = accessor.getter != undefined ? BIT_CAST(accessor.getter, Local<JSValueRef>) : handledUndef;
     auto handledSetter = accessor.setter != undefined ? BIT_CAST(accessor.setter, Local<JSValueRef>) : handledUndef;
 
-    PropertyAttribute attribute(handledUndef,
-        accessor.attrs & N_WRITABLE,
-        accessor.attrs & N_ENUMERABLE,
-        accessor.attrs & N_CONFIGURABLE);
+    PropertyAttribute attribute(
+        handledUndef, accessor.attrs & N_WRITABLE, accessor.attrs & N_ENUMERABLE, accessor.attrs & N_CONFIGURABLE);
     object->SetAccessorProperty(vm, key, handledGetter, handledSetter, attribute);
 }
 

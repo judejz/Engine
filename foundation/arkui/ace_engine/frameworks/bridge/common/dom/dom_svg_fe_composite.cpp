@@ -47,5 +47,4 @@ void DOMSvgFeComposite::PrepareSpecializedComponent()
     }
 }
 
-
 } // namespace OHOS::Ace::Framework

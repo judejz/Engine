@@ -58,10 +58,10 @@ public:
 };
 
 typedef struct DownloadInfo {
-    int32_t avgDownloadRate {0};
-    int32_t avgDownloadSpeed {0};
-    uint64_t totalDownLoadBits {0};
-    bool isTimeOut {false};
+    int32_t avgDownloadRate { 0 };
+    int32_t avgDownloadSpeed { 0 };
+    uint64_t totalDownLoadBits { 0 };
+    bool isTimeOut { false };
 } DownloadInfo;
 
 typedef struct PlaybackInfo {
@@ -90,9 +90,9 @@ public:
     SourceType GetSourceType() const;
 
     /// Obtains the media source URI.
-    const std::string &GetSourceUri() const;
+    const std::string& GetSourceUri() const;
 
-    const std::map<std::string, std::string> &GetSourceHeader() const;
+    const std::map<std::string, std::string>& GetSourceHeader() const;
 
     void SetPlayStrategy(const std::shared_ptr<PlayStrategy>& playStrategy);
 
@@ -102,7 +102,7 @@ public:
 
     std::string GetMimeType() const;
 
-    //std::shared_ptr<DataConsumer> GetDataConsumer() const;
+    // std::shared_ptr<DataConsumer> GetDataConsumer() const;
 #ifndef OHOS_LITE
     std::shared_ptr<IMediaDataSource> GetDataSrc() const;
 #endif
@@ -112,7 +112,7 @@ private:
     SourceType type_ {};
     std::map<std::string, std::string> header_ {};
     std::shared_ptr<PlayStrategy> playStrategy_ {};
-    //std::shared_ptr<DataConsumer> dataConsumer_ {};
+    // std::shared_ptr<DataConsumer> dataConsumer_ {};
 #ifndef OHOS_LITE
     std::shared_ptr<IMediaDataSource> dataSrc_ {};
 #endif

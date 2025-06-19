@@ -33,7 +33,7 @@ public:
     TabBarModifier();
 
     ~TabBarModifier() override = default;
-    
+
     void SetIndicatorOffset(const OffsetF& indicatorOffset);
 
     void SetIndicatorColor(const LinearColor& indicatorColor);
@@ -51,7 +51,6 @@ public:
     void onDraw(DrawingContext& context) override;
 
 private:
-
     void PaintIndicator(DrawingContext& context);
 
     RefPtr<AnimatablePropertyColor> indicatorColor_;

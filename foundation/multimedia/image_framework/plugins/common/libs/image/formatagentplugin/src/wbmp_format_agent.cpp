@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "wbmp_format_agent.h"
 
 #include "image_log.h"
@@ -38,7 +37,7 @@ constexpr uint8_t SHIF_BIT_MASK = 7;
 constexpr uint8_t LOW_BIT_MASK = 0x7F;
 constexpr uint8_t HIGH_BIT_MASK = 0x80;
 
-bool WbmpFormatAgent::read_byte(uint8_t *stream, uint8_t &value, uint32_t &offset, uint32_t dataSize)
+bool WbmpFormatAgent::read_byte(uint8_t* stream, uint8_t& value, uint32_t& offset, uint32_t dataSize)
 {
     if (offset >= dataSize) {
         IMAGE_LOGE("read_header data offset %{public}u. dataSize %{public}u", offset, dataSize);
@@ -49,7 +48,7 @@ bool WbmpFormatAgent::read_byte(uint8_t *stream, uint8_t &value, uint32_t &offse
     return true;
 }
 
-bool WbmpFormatAgent::read_mbf(uint8_t *stream, uint64_t &value, uint32_t &offset, uint32_t dataSize)
+bool WbmpFormatAgent::read_mbf(uint8_t* stream, uint64_t& value, uint32_t& offset, uint32_t dataSize)
 {
     uint64_t n = 0;
     uint8_t data;
@@ -67,10 +66,10 @@ bool WbmpFormatAgent::read_mbf(uint8_t *stream, uint64_t &value, uint32_t &offse
     return true;
 }
 
-bool WbmpFormatAgent::read_header(const void *stream, uint32_t dataSize)
+bool WbmpFormatAgent::read_header(const void* stream, uint32_t dataSize)
 {
     uint8_t data;
-    uint8_t *pData = static_cast<uint8_t *>(const_cast<void *>(stream));
+    uint8_t* pData = static_cast<uint8_t*>(const_cast<void*>(stream));
     uint32_t offset = 0;
 
     if (!read_byte(pData, data, offset, dataSize) || data != 0) { // unknown type
@@ -98,7 +97,6 @@ bool WbmpFormatAgent::read_header(const void *stream, uint32_t dataSize)
     return true;
 }
 
-
 std::string WbmpFormatAgent::GetFormatType()
 {
     return FORMAT_TYPE;
@@ -109,7 +107,7 @@ uint32_t WbmpFormatAgent::GetHeaderSize()
     return HEADER_SIZE;
 }
 
-bool WbmpFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
+bool WbmpFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
 {
     if (headerData == nullptr) {
         IMAGE_LOGE("check format failed: header data is null.");

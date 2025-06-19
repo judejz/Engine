@@ -51,16 +51,16 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFastPreapre)
 
     // file name: 44100_2_02.pcm,  44100 - sample rate, 2 - channel count, 02 - file index
     DATA_PROVIDER(pcmSources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 320000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 320000)));
 
     DATA_PROVIDER(pcmWrongChannelSources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, -1, 320000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, -1, 320000)));
 
     DATA_PROVIDER(pcmWrongSampleRateSources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), -1, 2, 320000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), -1, 2, 320000)));
 
     DATA_PROVIDER(pcmWrongBitRateSources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, -1)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, -1)));
 
     // The recorder can create and prepare
     // @test(data="pcmSources", tags=audio_record_fast)
@@ -326,4 +326,4 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFastPreapre)
     }
 };
 
-#endif //HISTREAMER_TEST_SINGLE_AUDIO_RECORDER_FAST_PREPARE_H
+#endif // HISTREAMER_TEST_SINGLE_AUDIO_RECORDER_FAST_PREPARE_H

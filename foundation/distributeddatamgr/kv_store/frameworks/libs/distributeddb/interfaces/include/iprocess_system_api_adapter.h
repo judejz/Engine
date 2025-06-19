@@ -36,20 +36,20 @@ public:
     // If register again, the latter callback replace the former callback.
     // Register nullptr as callback to do unregister semantic.
     // For concurrency security of implementation, there should be lock between register_operation and callback_event.
-    virtual DBStatus RegOnAccessControlledEvent(const OnAccessControlledEvent &callback) = 0;
+    virtual DBStatus RegOnAccessControlledEvent(const OnAccessControlledEvent& callback) = 0;
 
     // Check is the access of this device in locked state
     virtual bool IsAccessControlled() const = 0;
 
     // Set the SecurityOption to the targe filepath.
     // If the filePath is a directory, All the files and directories in the filePath should be effective.
-    virtual DBStatus SetSecurityOption(const std::string &filePath, const SecurityOption &option) = 0;
+    virtual DBStatus SetSecurityOption(const std::string& filePath, const SecurityOption& option) = 0;
 
     // Get the SecurityOption of the targe filepath.
-    virtual DBStatus GetSecurityOption(const std::string &filePath, SecurityOption &option) const = 0;
+    virtual DBStatus GetSecurityOption(const std::string& filePath, SecurityOption& option) const = 0;
 
     // Check if the target device can save the data at the give sensitive class.
-    virtual bool CheckDeviceSecurityAbility(const std::string &devId, const SecurityOption &option) const = 0;
+    virtual bool CheckDeviceSecurityAbility(const std::string& devId, const SecurityOption& option) const = 0;
 
     virtual ~IProcessSystemApiAdapter() {};
 };

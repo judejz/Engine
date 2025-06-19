@@ -69,15 +69,15 @@ inline std::string HstGetFileName(const std::string& file)
 
 #ifdef MEDIA_OHOS
 #ifndef HST_DEBUG
-#define HST_DECORATOR_HILOG(op, fmt, args...)                                               \
-    do {                                                                                    \
-        op(LOG_CORE, PUBLIC_LOG_S ":" fmt, HST_LOG_TAG, ##args);                            \
+#define HST_DECORATOR_HILOG(op, fmt, args...)                    \
+    do {                                                         \
+        op(LOG_CORE, PUBLIC_LOG_S ":" fmt, HST_LOG_TAG, ##args); \
     } while (0)
 #else
-#define HST_DECORATOR_HILOG(op, fmt, args...)                                                                          \
-    do {                                                                                                               \
-        op(LOG_CORE, "(" PUBLIC_LOG_S ", " PUBLIC_LOG_D32 "): " fmt,                                                   \
-		    HstGetFileName(std::string(__FILE__)).c_str(), __LINE__, ##args);                                          \
+#define HST_DECORATOR_HILOG(op, fmt, args...)                                                                       \
+    do {                                                                                                            \
+        op(LOG_CORE, "(" PUBLIC_LOG_S ", " PUBLIC_LOG_D32 "): " fmt, HstGetFileName(std::string(__FILE__)).c_str(), \
+            __LINE__, ##args);                                                                                      \
     } while (0)
 #endif
 
@@ -87,7 +87,6 @@ inline std::string HstGetFileName(const std::string& file)
 #define MEDIA_LOG_E(fmt, ...) HST_DECORATOR_HILOG(HILOG_ERROR, fmt, ##__VA_ARGS__)
 #define MEDIA_LOG_F(fmt, ...) HST_DECORATOR_HILOG(HILOG_FATAL, fmt, ##__VA_ARGS__)
 #endif
-
 
 // Control the MEDIA_LOG_D.
 // If MEDIA_LOG_D is needed, #define MEDIA_LOG_DEBUG 1 at the beginning of the cpp file.
@@ -115,111 +114,111 @@ inline std::string HstGetFileName(const std::string& file)
 #endif
 
 #ifndef NOK_RETURN
-#define NOK_RETURN(exec)                                                                                               \
-    do {                                                                                                               \
-        Status returnValue = (exec);                                                                                   \
-        if (returnValue != Status::OK) {                                                                               \
-            MEDIA_LOG_E("NOK_RETURN on Status(" PUBLIC_LOG_D32 ").", returnValue);                                     \
-            return returnValue;                                                                                        \
-        }                                                                                                              \
+#define NOK_RETURN(exec)                                                           \
+    do {                                                                           \
+        Status returnValue = (exec);                                               \
+        if (returnValue != Status::OK) {                                           \
+            MEDIA_LOG_E("NOK_RETURN on Status(" PUBLIC_LOG_D32 ").", returnValue); \
+            return returnValue;                                                    \
+        }                                                                          \
     } while (0)
 #endif
 
 #ifndef NOK_LOG
-#define NOK_LOG(exec)                                                                                                  \
-    do {                                                                                                               \
-        Status returnValue = (exec);                                                                                   \
-        if (returnValue != Status::OK) {                                                                               \
-            MEDIA_LOG_E("NOK_LOG on Status(" PUBLIC_LOG_D32 ").", returnValue);                                        \
-        }                                                                                                              \
+#define NOK_LOG(exec)                                                           \
+    do {                                                                        \
+        Status returnValue = (exec);                                            \
+        if (returnValue != Status::OK) {                                        \
+            MEDIA_LOG_E("NOK_LOG on Status(" PUBLIC_LOG_D32 ").", returnValue); \
+        }                                                                       \
     } while (0)
 #endif
 
 // If exec not return zero, then record the error code, especially when call system C function.
 #ifndef NZERO_LOG
-#define NZERO_LOG(exec)                                                                                                \
-    do {                                                                                                               \
-        int returnValue = (exec);                                                                                      \
-        if (returnValue != 0) {                                                                                        \
-            MEDIA_LOG_E("NZERO_LOG when call (" #exec "), return " PUBLIC_LOG_D32, returnValue);                       \
-        }                                                                                                              \
+#define NZERO_LOG(exec)                                                                          \
+    do {                                                                                         \
+        int returnValue = (exec);                                                                \
+        if (returnValue != 0) {                                                                  \
+            MEDIA_LOG_E("NZERO_LOG when call (" #exec "), return " PUBLIC_LOG_D32, returnValue); \
+        }                                                                                        \
     } while (0)
 #endif
 
 #ifndef NZERO_RETURN
-#define NZERO_RETURN(exec)                                                                                             \
-    do {                                                                                                               \
-        int returnValue = (exec);                                                                                      \
-        if (returnValue != 0) {                                                                                        \
-            MEDIA_LOG_E("NZERO_LOG when call (" #exec "), return " PUBLIC_LOG_D32, returnValue);                       \
-            return returnValue;                                                                                        \
-        }                                                                                                              \
+#define NZERO_RETURN(exec)                                                                       \
+    do {                                                                                         \
+        int returnValue = (exec);                                                                \
+        if (returnValue != 0) {                                                                  \
+            MEDIA_LOG_E("NZERO_LOG when call (" #exec "), return " PUBLIC_LOG_D32, returnValue); \
+            return returnValue;                                                                  \
+        }                                                                                        \
     } while (0)
 #endif
 
 #ifndef FALSE_RETURN
-#define FALSE_RETURN(exec)                                                                                             \
-    do {                                                                                                               \
-        bool returnValue = (exec);                                                                                     \
-        if (!returnValue) {                                                                                            \
-            MEDIA_LOG_E("FALSE_RETURN " #exec);                                                                        \
-            return;                                                                                                    \
-        }                                                                                                              \
+#define FALSE_RETURN(exec)                      \
+    do {                                        \
+        bool returnValue = (exec);              \
+        if (!returnValue) {                     \
+            MEDIA_LOG_E("FALSE_RETURN " #exec); \
+            return;                             \
+        }                                       \
     } while (0)
 #endif
 
 #ifndef FALSE_RETURN_W
-#define FALSE_RETURN_W(exec)                                                                                           \
-    do {                                                                                                               \
-        bool returnValue = (exec);                                                                                     \
-        if (!returnValue) {                                                                                            \
-            MEDIA_LOG_W("FALSE_RETURN " #exec);                                                                        \
-            return;                                                                                                    \
-        }                                                                                                              \
+#define FALSE_RETURN_W(exec)                    \
+    do {                                        \
+        bool returnValue = (exec);              \
+        if (!returnValue) {                     \
+            MEDIA_LOG_W("FALSE_RETURN " #exec); \
+            return;                             \
+        }                                       \
     } while (0)
 #endif
 
 #ifndef FALSE_RETURN_V
-#define FALSE_RETURN_V(exec, ret)                                                                                      \
-    do {                                                                                                               \
-        bool returnValue = (exec);                                                                                     \
-        if (!returnValue) {                                                                                            \
-            MEDIA_LOG_E("FALSE_RETURN_V " #exec);                                                                      \
-            return ret;                                                                                                \
-        }                                                                                                              \
+#define FALSE_RETURN_V(exec, ret)                 \
+    do {                                          \
+        bool returnValue = (exec);                \
+        if (!returnValue) {                       \
+            MEDIA_LOG_E("FALSE_RETURN_V " #exec); \
+            return ret;                           \
+        }                                         \
     } while (0)
 #endif
 
 #ifndef FALSE_RETURN_V_W
-#define FALSE_RETURN_V_W(exec, ret)                                                                                    \
-    do {                                                                                                               \
-        bool returnValue = (exec);                                                                                     \
-        if (!returnValue) {                                                                                            \
-            MEDIA_LOG_W("FALSE_RETURN_V_W " #exec);                                                                    \
-            return ret;                                                                                                \
-        }                                                                                                              \
+#define FALSE_RETURN_V_W(exec, ret)                 \
+    do {                                            \
+        bool returnValue = (exec);                  \
+        if (!returnValue) {                         \
+            MEDIA_LOG_W("FALSE_RETURN_V_W " #exec); \
+            return ret;                             \
+        }                                           \
     } while (0)
 #endif
 
 #ifndef FALSE_RETURN_MSG
-#define FALSE_RETURN_MSG(exec, fmt, args...)                                                                           \
-    do {                                                                                                               \
-        bool returnValue = (exec);                                                                                     \
-        if (!returnValue) {                                                                                            \
-            MEDIA_LOG_E(fmt, ##args);                                                                                  \
-            return;                                                                                                    \
-        }                                                                                                              \
+#define FALSE_RETURN_MSG(exec, fmt, args...) \
+    do {                                     \
+        bool returnValue = (exec);           \
+        if (!returnValue) {                  \
+            MEDIA_LOG_E(fmt, ##args);        \
+            return;                          \
+        }                                    \
     } while (0)
 #endif
 
 #ifndef FALSE_RETURN_V_MSG_IMPL
-#define FALSE_RETURN_V_MSG_IMPL(loglevel, exec, ret, fmt, args...)                                                     \
-    do {                                                                                                               \
-        bool returnValue = (exec);                                                                                     \
-        if (!returnValue) {                                                                                            \
-            loglevel(fmt, ##args);                                                                                     \
-            return ret;                                                                                                \
-        }                                                                                                              \
+#define FALSE_RETURN_V_MSG_IMPL(loglevel, exec, ret, fmt, args...) \
+    do {                                                           \
+        bool returnValue = (exec);                                 \
+        if (!returnValue) {                                        \
+            loglevel(fmt, ##args);                                 \
+            return ret;                                            \
+        }                                                          \
     } while (0)
 #endif
 
@@ -236,22 +235,22 @@ inline std::string HstGetFileName(const std::string& file)
 #endif
 
 #ifndef FALSE_LOG
-#define FALSE_LOG(exec)                                                                                                \
-    do {                                                                                                               \
-        bool returnValue = (exec);                                                                                     \
-        if (!returnValue) {                                                                                            \
-            MEDIA_LOG_E("FALSE_LOG: " #exec);                                                                          \
-        }                                                                                                              \
+#define FALSE_LOG(exec)                       \
+    do {                                      \
+        bool returnValue = (exec);            \
+        if (!returnValue) {                   \
+            MEDIA_LOG_E("FALSE_LOG: " #exec); \
+        }                                     \
     } while (0)
 #endif
 
 #ifndef FALSE_LOG_MSG_IMPL
-#define FALSE_LOG_MSG_IMPL(loglevel, exec, fmt, args...)                                                               \
-    do {                                                                                                               \
-        bool returnValue = (exec);                                                                                     \
-        if (!returnValue) {                                                                                            \
-            loglevel(fmt, ##args);                                                                                     \
-        }                                                                                                              \
+#define FALSE_LOG_MSG_IMPL(loglevel, exec, fmt, args...) \
+    do {                                                 \
+        bool returnValue = (exec);                       \
+        if (!returnValue) {                              \
+            loglevel(fmt, ##args);                       \
+        }                                                \
     } while (0)
 #endif
 

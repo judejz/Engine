@@ -21,7 +21,7 @@
 namespace OHOS {
 class TransactSurfaceDelegatorProxy : public IRemoteProxy<ITransactSurfaceDelegator> {
 public:
-    explicit TransactSurfaceDelegatorProxy(const sptr<IRemoteObject> &impl);
+    explicit TransactSurfaceDelegatorProxy(const sptr<IRemoteObject>& impl);
     virtual ~TransactSurfaceDelegatorProxy() noexcept = default;
 
 private:

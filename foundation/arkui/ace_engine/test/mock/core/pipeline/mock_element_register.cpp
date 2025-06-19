@@ -157,8 +157,8 @@ RefPtr<NG::GeometryTransition> ElementRegister::GetOrCreateGeometryTransition(
     }
     RefPtr<NG::GeometryTransition> geometryTransition;
     if (geometryTransitionMap_.find(id) == geometryTransitionMap_.end()) {
-        geometryTransition = AceType::MakeRefPtr<NG::GeometryTransition>(
-            id, followWithoutTransition, doRegisterSharedTransition);
+        geometryTransition =
+            AceType::MakeRefPtr<NG::GeometryTransition>(id, followWithoutTransition, doRegisterSharedTransition);
         geometryTransitionMap_.emplace(id, geometryTransition);
     } else {
         geometryTransition = geometryTransitionMap_[id];

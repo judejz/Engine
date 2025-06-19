@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include "mmi_fd_listener.h"
 
 #include <cinttypes>
@@ -47,15 +47,16 @@ void MMIFdListener::OnReadable(int32_t fd)
             mmiClient_->OnRecvMsg(szBuf, size);
         } else if (size < 0) {
             if (errno == EAGAIN || errno == EINTR || errno == EWOULDBLOCK) {
-                MMI_HILOGW("Continue for errno EAGAIN|EINTR|EWOULDBLOCK size:%{public}zu errno:%{public}d",
-                    size, errno);
+                MMI_HILOGW(
+                    "Continue for errno EAGAIN|EINTR|EWOULDBLOCK size:%{public}zu errno:%{public}d", size, errno);
                 continue;
             }
             MMI_HILOGE("Recv return %{public}zu errno:%{public}d", size, errno);
             break;
         } else {
             MMI_HILOGD("[Do nothing here]The service side disconnect with the client. size:0 count:%{public}d "
-                "errno:%{public}d", i, errno);
+                       "errno:%{public}d",
+                i, errno);
             break;
         }
         if (size < MAX_PACKET_BUF_SIZE) {

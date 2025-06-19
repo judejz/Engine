@@ -29,8 +29,8 @@ enum class PriorityType : int32_t {
 class PriorityScheme final {
 public:
     PriorityScheme() : type_(PriorityType::PRIORITY_TYPE_NULL) {}
-    PriorityScheme(PriorityType type, const std::string &attrKey) : type_(type), attrKey_(attrKey) {}
-    PriorityScheme(PriorityType type, std::string &&attrKey) : type_(type), attrKey_(std::move(attrKey)) {}
+    PriorityScheme(PriorityType type, const std::string& attrKey) : type_(type), attrKey_(attrKey) {}
+    PriorityScheme(PriorityType type, std::string&& attrKey) : type_(type), attrKey_(std::move(attrKey)) {}
     ~PriorityScheme() = default;
 
     PriorityType GetPriorityType() const
@@ -38,7 +38,7 @@ public:
         return type_;
     }
 
-    const std::string &GetAttrKey() const
+    const std::string& GetAttrKey() const
     {
         return attrKey_;
     }

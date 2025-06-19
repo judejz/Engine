@@ -124,7 +124,8 @@ struct VidIsHdr : public RecorderParam {
 
 struct VidEnableTemporalScale : public RecorderParam {
     explicit VidEnableTemporalScale(bool r)
-        : RecorderParam(RecorderPublicParamType::VID_ENABLE_TEMPORAL_SCALE), enableTemporalScale(r) {}
+        : RecorderParam(RecorderPublicParamType::VID_ENABLE_TEMPORAL_SCALE), enableTemporalScale(r)
+    {}
     bool enableTemporalScale;
 };
 
@@ -165,20 +166,22 @@ struct MaxFileSize : public RecorderParam {
 
 struct GeoLocation : public RecorderParam {
     explicit GeoLocation(float lat, float lng)
-        : RecorderParam(RecorderPublicParamType::GEO_LOCATION), latitude(lat), longitude(lng) {}
+        : RecorderParam(RecorderPublicParamType::GEO_LOCATION), latitude(lat), longitude(lng)
+    {}
     float latitude;
     float longitude;
 };
 
 struct RotationAngle : public RecorderParam {
     explicit RotationAngle(int32_t angle)
-        : RecorderParam(RecorderPublicParamType::VID_ORIENTATION_HINT), rotation(angle) {}
+        : RecorderParam(RecorderPublicParamType::VID_ORIENTATION_HINT), rotation(angle)
+    {}
     int32_t rotation;
 };
 
 struct OutFilePath : public RecorderParam {
-    explicit OutFilePath(const std::string &filePath)
-        : RecorderParam(RecorderPublicParamType::OUT_PATH), path(filePath) {}
+    explicit OutFilePath(const std::string& filePath) : RecorderParam(RecorderPublicParamType::OUT_PATH), path(filePath)
+    {}
     std::string path;
 };
 
@@ -193,32 +196,35 @@ struct NextOutFd : public RecorderParam {
 };
 
 struct CustomInfo : public RecorderParam {
-    explicit CustomInfo(Meta CustomInfo) : RecorderParam(RecorderPublicParamType::CUSTOM_INFO),
-        userCustomInfo(CustomInfo) {}
+    explicit CustomInfo(Meta CustomInfo)
+        : RecorderParam(RecorderPublicParamType::CUSTOM_INFO), userCustomInfo(CustomInfo)
+    {}
     Meta userCustomInfo;
 };
 
 struct GenreInfo : public RecorderParam {
-    explicit GenreInfo(std::string genreInfo) : RecorderParam(RecorderPublicParamType::GENRE_INFO),
-        genre(genreInfo) {}
+    explicit GenreInfo(std::string genreInfo) : RecorderParam(RecorderPublicParamType::GENRE_INFO), genre(genreInfo) {}
     std::string genre;
 };
 
 struct MetaMimeType : public RecorderParam {
-    explicit MetaMimeType(const std::string_view &type) : RecorderParam(RecorderPublicParamType::META_MIME_TYPE),
-        mimeType(type) {}
+    explicit MetaMimeType(const std::string_view& type)
+        : RecorderParam(RecorderPublicParamType::META_MIME_TYPE), mimeType(type)
+    {}
     std::string mimeType;
 };
 
 struct MetaTimedKey : public RecorderParam {
-    explicit MetaTimedKey(const std::string_view &key) : RecorderParam(RecorderPublicParamType::META_TIMED_KEY),
-        timedKey(key) {}
+    explicit MetaTimedKey(const std::string_view& key)
+        : RecorderParam(RecorderPublicParamType::META_TIMED_KEY), timedKey(key)
+    {}
     std::string timedKey;
 };
 
 struct MetaSourceTrackMime : public RecorderParam {
     explicit MetaSourceTrackMime(std::string_view type)
-        : RecorderParam(RecorderPublicParamType::META_SOURCE_TRACK_MIME), sourceMime(type) {}
+        : RecorderParam(RecorderPublicParamType::META_SOURCE_TRACK_MIME), sourceMime(type)
+    {}
     std::string sourceMime;
 };
 } // namespace Media

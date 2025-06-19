@@ -20,8 +20,7 @@
 
 namespace OHOS::Ace::NG {
 SecurityUIExtensionProxy::SecurityUIExtensionProxy(
-    const RefPtr<SessionWrapper>& sessionWrapper,
-    const RefPtr<SecurityUIExtensionPattern>& pattern)
+    const RefPtr<SessionWrapper>& sessionWrapper, const RefPtr<SecurityUIExtensionPattern>& pattern)
     : sessionWrapper_(sessionWrapper), pattern_(pattern)
 {}
 

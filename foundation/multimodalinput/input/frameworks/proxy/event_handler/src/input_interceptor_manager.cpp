@@ -26,8 +26,8 @@ namespace MMI {
 InputInterceptorManager::InputInterceptorManager() {}
 InputInterceptorManager::~InputInterceptorManager() {}
 
-int32_t InputInterceptorManager::AddInterceptor(std::shared_ptr<IInputEventConsumer> interceptor,
-    HandleEventType eventType)
+int32_t InputInterceptorManager::AddInterceptor(
+    std::shared_ptr<IInputEventConsumer> interceptor, HandleEventType eventType)
 {
     if (interceptor == nullptr) {
         MMI_HILOGE("No interceptor was specified.");
@@ -36,8 +36,8 @@ int32_t InputInterceptorManager::AddInterceptor(std::shared_ptr<IInputEventConsu
     return AddHandler(InputHandlerType::INTERCEPTOR, interceptor, eventType);
 }
 
-int32_t InputInterceptorManager::AddInterceptor(std::shared_ptr<IInputEventConsumer> interceptor,
-    HandleEventType eventType, int32_t priority, uint32_t deviceTags)
+int32_t InputInterceptorManager::AddInterceptor(
+    std::shared_ptr<IInputEventConsumer> interceptor, HandleEventType eventType, int32_t priority, uint32_t deviceTags)
 {
     if (interceptor == nullptr) {
         MMI_HILOGE("No interceptor was specified.");

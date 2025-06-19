@@ -33,14 +33,14 @@
 
 namespace DistributedDB {
 namespace {
-constexpr const char *HWM_HEAD = "naturalbase_cloud_meta_sync_data_";
+constexpr const char* HWM_HEAD = "naturalbase_cloud_meta_sync_data_";
 }
 
-int SQLiteSingleVerStorageExecutor::CloudExcuteRemoveOrUpdate(const std::string &sql, const std::string &deviceName,
-    const std::string &user, bool isUserBlobType)
+int SQLiteSingleVerStorageExecutor::CloudExcuteRemoveOrUpdate(
+    const std::string& sql, const std::string& deviceName, const std::string& user, bool isUserBlobType)
 {
     int errCode = E_OK;
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     errCode = SQLiteUtils::GetStatement(dbHandle_, sql, statement);
     if (errCode != E_OK) {
         return errCode;
@@ -80,11 +80,11 @@ int SQLiteSingleVerStorageExecutor::CloudExcuteRemoveOrUpdate(const std::string 
     return errCode;
 }
 
-int SQLiteSingleVerStorageExecutor::CloudCheckDataExist(const std::string &sql, const std::string &deviceName,
-    const std::string &user, bool &isExist)
+int SQLiteSingleVerStorageExecutor::CloudCheckDataExist(
+    const std::string& sql, const std::string& deviceName, const std::string& user, bool& isExist)
 {
     int errCode = E_OK;
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     errCode = SQLiteUtils::GetStatement(dbHandle_, sql, statement);
     if (errCode != E_OK) {
         return errCode;
@@ -148,7 +148,7 @@ int SQLiteSingleVerStorageExecutor::RemoveDeviceDataInner(ClearMode mode)
     return errCode;
 }
 
-int SQLiteSingleVerStorageExecutor::RemoveDeviceDataInner(const std::string &deviceName, ClearMode mode)
+int SQLiteSingleVerStorageExecutor::RemoveDeviceDataInner(const std::string& deviceName, ClearMode mode)
 {
     int errCode = CloudExcuteRemoveOrUpdate(REMOVE_CLOUD_ALL_HWM_DATA_SQL, "", "", true);
     if (errCode != E_OK) {
@@ -166,10 +166,10 @@ int SQLiteSingleVerStorageExecutor::RemoveDeviceDataInner(const std::string &dev
     return errCode;
 }
 
-int SQLiteSingleVerStorageExecutor::RemoveDeviceDataWithUserInner(const std::string &user, ClearMode mode)
+int SQLiteSingleVerStorageExecutor::RemoveDeviceDataWithUserInner(const std::string& user, ClearMode mode)
 {
-    int errCode = CloudExcuteRemoveOrUpdate(REMOVE_CLOUD_HWM_DATA_BY_USERID_SQL, "",
-        std::string(HWM_HEAD) + user, true);
+    int errCode =
+        CloudExcuteRemoveOrUpdate(REMOVE_CLOUD_HWM_DATA_BY_USERID_SQL, "", std::string(HWM_HEAD) + user, true);
     if (errCode != E_OK) {
         return errCode;
     }
@@ -193,11 +193,11 @@ int SQLiteSingleVerStorageExecutor::RemoveDeviceDataWithUserInner(const std::str
     return CloudExcuteRemoveOrUpdate(REMOVE_CLOUD_LOG_DATA_BY_USERID_SQL, "", user);
 }
 
-int SQLiteSingleVerStorageExecutor::RemoveDeviceDataWithUserInner(const std::string &deviceName,
-    const std::string &user, ClearMode mode)
+int SQLiteSingleVerStorageExecutor::RemoveDeviceDataWithUserInner(
+    const std::string& deviceName, const std::string& user, ClearMode mode)
 {
-    int errCode = CloudExcuteRemoveOrUpdate(REMOVE_CLOUD_HWM_DATA_BY_USERID_SQL, "",
-        std::string(HWM_HEAD) + user, true);
+    int errCode =
+        CloudExcuteRemoveOrUpdate(REMOVE_CLOUD_HWM_DATA_BY_USERID_SQL, "", std::string(HWM_HEAD) + user, true);
     if (errCode != E_OK) {
         return errCode;
     }
@@ -223,7 +223,7 @@ int SQLiteSingleVerStorageExecutor::RemoveDeviceDataWithUserInner(const std::str
     return E_OK;
 }
 
-int SQLiteSingleVerStorageExecutor::RemoveDeviceData(const std::string &deviceName, ClearMode mode)
+int SQLiteSingleVerStorageExecutor::RemoveDeviceData(const std::string& deviceName, ClearMode mode)
 {
     int errCode = E_OK;
     if (deviceName.empty()) {
@@ -237,8 +237,8 @@ int SQLiteSingleVerStorageExecutor::RemoveDeviceData(const std::string &deviceNa
     return CheckCorruptedStatus(RemoveDeviceDataInner(deviceName, mode));
 }
 
-int SQLiteSingleVerStorageExecutor::RemoveDeviceData(const std::string &deviceName, const std::string &user,
-    ClearMode mode)
+int SQLiteSingleVerStorageExecutor::RemoveDeviceData(
+    const std::string& deviceName, const std::string& user, ClearMode mode)
 {
     int errCode = E_OK;
     bool isDataExist = false;
@@ -256,17 +256,17 @@ int SQLiteSingleVerStorageExecutor::RemoveDeviceData(const std::string &deviceNa
     return CheckCorruptedStatus(RemoveDeviceDataWithUserInner(deviceName, user, mode));
 }
 
-int SQLiteSingleVerStorageExecutor::GetEntries(const std::string &device, std::vector<Entry> &entries) const
+int SQLiteSingleVerStorageExecutor::GetEntries(const std::string& device, std::vector<Entry>& entries) const
 {
     const std::string sql = SELECT_SYNC_ENTRIES_BY_DEVICE_SQL;
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(dbHandle_, sql, stmt);
     if (errCode != E_OK) {
         LOGE("[SQLiteSingleVerStorageExecutor] Get entries by device statement failed:%d", errCode);
         return errCode;
     }
     ResFinalizer finalizer([stmt]() {
-        sqlite3_stmt *statement = stmt;
+        sqlite3_stmt* statement = stmt;
         int ret = E_OK;
         SQLiteUtils::ResetStatement(statement, true, ret);
         if (ret != E_OK) {
@@ -289,7 +289,7 @@ int SQLiteSingleVerStorageExecutor::GetEntries(const std::string &device, std::v
     return errCode;
 }
 
-int SQLiteSingleVerStorageExecutor::RemoveCloudUploadFlag(const std::vector<uint8_t> &hashKey)
+int SQLiteSingleVerStorageExecutor::RemoveCloudUploadFlag(const std::vector<uint8_t>& hashKey)
 {
     const std::string tableName = "naturalbase_kv_aux_sync_data_log";
     bool isCreate = false;
@@ -301,8 +301,9 @@ int SQLiteSingleVerStorageExecutor::RemoveCloudUploadFlag(const std::vector<uint
         return E_OK;
     }
     std::string removeSql = "UPDATE " + tableName + " SET cloud_flag=cloud_flag&(~" +
-        std::to_string(static_cast<uint32_t>(LogInfoFlag::FLAG_UPLOAD_FINISHED)) + ") WHERE hash_key=?";
-    sqlite3_stmt *stmt = nullptr;
+                            std::to_string(static_cast<uint32_t>(LogInfoFlag::FLAG_UPLOAD_FINISHED)) +
+                            ") WHERE hash_key=?";
+    sqlite3_stmt* stmt = nullptr;
     errCode = SQLiteUtils::GetStatement(dbHandle_, removeSql, stmt);
     if (errCode != E_OK) {
         LOGE("[SQLiteSingleVerStorageExecutor] Remove cloud flag get stmt failed %d", errCode);
@@ -325,9 +326,9 @@ int SQLiteSingleVerStorageExecutor::RemoveCloudUploadFlag(const std::vector<uint
     return errCode == E_OK ? ret : errCode;
 }
 
-bool SQLiteSingleVerStorageExecutor::IsFromDataOwner(const DataItem &itemGet, const std::string &syncDev)
+bool SQLiteSingleVerStorageExecutor::IsFromDataOwner(const DataItem& itemGet, const std::string& syncDev)
 {
     return itemGet.dev == syncDev ||
-        (conflictResolvePolicy_ == DENY_OTHER_DEV_AMEND_CUR_DEV_DATA && itemGet.origDev == syncDev);
+           (conflictResolvePolicy_ == DENY_OTHER_DEV_AMEND_CUR_DEV_DATA && itemGet.origDev == syncDev);
 }
 } // namespace DistributedDB

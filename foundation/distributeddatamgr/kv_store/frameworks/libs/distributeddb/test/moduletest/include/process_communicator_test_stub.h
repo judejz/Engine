@@ -29,7 +29,7 @@ public:
     ProcessCommunicatorTestStub() {}
     ~ProcessCommunicatorTestStub() override {}
 
-    DBStatus Start(const std::string &processLabel) override
+    DBStatus Start(const std::string& processLabel) override
     {
         MST_LOG("Is the processLabel empty %d", (processLabel == ""));
         return OK;
@@ -41,18 +41,18 @@ public:
         return OK;
     }
 
-    DBStatus RegOnDeviceChange(const OnDeviceChange &callback) override
+    DBStatus RegOnDeviceChange(const OnDeviceChange& callback) override
     {
         MST_LOG("Is the OnDeviceChange callback is nullptr: %d", (callback == nullptr));
         return OK;
     }
-    DBStatus RegOnDataReceive(const OnDataReceive &callback) override
+    DBStatus RegOnDataReceive(const OnDataReceive& callback) override
     {
         MST_LOG("Is the OnDataReceive callback is nullptr: %d", (callback == nullptr));
         return OK;
     }
 
-    DBStatus SendData(const DeviceInfos &dstDevInfo, const uint8_t *data, uint32_t length) override
+    DBStatus SendData(const DeviceInfos& dstDevInfo, const uint8_t* data, uint32_t length) override
     {
         if (isCommErr) {
             return COMM_FAILURE;
@@ -78,7 +78,7 @@ public:
         return info;
     }
 
-    bool IsSameProcessLabelStartedOnPeerDevice(const DeviceInfos &peerDevInfo) override
+    bool IsSameProcessLabelStartedOnPeerDevice(const DeviceInfos& peerDevInfo) override
     {
         MST_LOG("Is the DeviceInfos: %d", (peerDevInfo.identifier == ""));
         return true;
@@ -88,6 +88,7 @@ public:
     {
         isCommErr = commErr;
     }
+
 private:
     bool isCommErr = false;
 };

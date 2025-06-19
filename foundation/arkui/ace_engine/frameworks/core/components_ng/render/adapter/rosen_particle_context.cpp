@@ -30,8 +30,8 @@ void RosenRenderParticle::UpdateDisturbance(
         double sizeHeightPx = Dimension(field.size[1], DimensionUnit::VP).ConvertToPx();
         double positionXPx = Dimension(field.position[0], DimensionUnit::VP).ConvertToPx();
         double positionYPx = Dimension(field.position[1], DimensionUnit::VP).ConvertToPx();
-        Rosen::Vector2f size = {static_cast<float>(sizeWidthPx), static_cast<float>(sizeHeightPx)};
-        Rosen::Vector2f position = {static_cast<float>(positionXPx), static_cast<float>(positionYPx)};
+        Rosen::Vector2f size = { static_cast<float>(sizeWidthPx), static_cast<float>(sizeHeightPx) };
+        Rosen::Vector2f position = { static_cast<float>(positionXPx), static_cast<float>(positionYPx) };
         auto rsField = std::make_shared<Rosen::ParticleNoiseField>(static_cast<int>(field.strength),
             static_cast<Rosen::ShapeType>(field.shape), size, position, field.feather, field.noiseScale,
             field.noiseFrequency, field.noiseAmplitude);
@@ -40,8 +40,7 @@ void RosenRenderParticle::UpdateDisturbance(
     rsNode->SetParticleNoiseFields(fields);
 }
 
-void RosenRenderParticle::updateEmitterPosition(
-    const RefPtr<FrameNode>& frameNode, std::vector<EmitterProperty>& props)
+void RosenRenderParticle::updateEmitterPosition(const RefPtr<FrameNode>& frameNode, std::vector<EmitterProperty>& props)
 {
     if (props.size() == 0) {
         return;

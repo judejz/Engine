@@ -29,15 +29,11 @@ using namespace PlayerTestParam;
 
 namespace OHOS {
 namespace Media {
-AVMetadataSetSourceFuzzer::AVMetadataSetSourceFuzzer()
-{
-}
+AVMetadataSetSourceFuzzer::AVMetadataSetSourceFuzzer() {}
 
-AVMetadataSetSourceFuzzer::~AVMetadataSetSourceFuzzer()
-{
-}
+AVMetadataSetSourceFuzzer::~AVMetadataSetSourceFuzzer() {}
 
-bool AVMetadataSetSourceFuzzer::FuzzAVMetadataSetSource(uint8_t *data, size_t size)
+bool AVMetadataSetSourceFuzzer::FuzzAVMetadataSetSource(uint8_t* data, size_t size)
 {
     constexpr int32_t USAGE_LIST = 2;
     std::shared_ptr<AVMetadataHelper> avmetadata = AVMetadataHelperFactory::CreateAVMetadataHelper();
@@ -60,11 +56,11 @@ bool AVMetadataSetSourceFuzzer::FuzzAVMetadataSetSource(uint8_t *data, size_t si
         return false;
     }
     int64_t setsourcesize = static_cast<int64_t>(buffer.st_size);
-    AVMetadataUsage usage[USAGE_LIST] {AVMetadataUsage::AV_META_USAGE_META_ONLY,
-                                    AVMetadataUsage::AV_META_USAGE_PIXEL_MAP};
+    AVMetadataUsage usage[USAGE_LIST] { AVMetadataUsage::AV_META_USAGE_META_ONLY,
+        AVMetadataUsage::AV_META_USAGE_PIXEL_MAP };
     int32_t setsourceusage = usage[ProduceRandomNumberCrypt() % USAGE_LIST];
-    int32_t retSetsource = avmetadata->SetSource(setsourcefd,
-        *reinterpret_cast<int64_t *>(data), setsourcesize, setsourceusage);
+    int32_t retSetsource =
+        avmetadata->SetSource(setsourcefd, *reinterpret_cast<int64_t*>(data), setsourcesize, setsourceusage);
     if (retSetsource != 0) {
         (void)close(setsourcefd);
         avmetadata->Release();
@@ -77,13 +73,13 @@ bool AVMetadataSetSourceFuzzer::FuzzAVMetadataSetSource(uint8_t *data, size_t si
         avmetadata->Release();
         return true;
     }
-    
+
     avmetadata->Release();
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzTestAVMetadataSetSource(uint8_t *data, size_t size)
+bool FuzzTestAVMetadataSetSource(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return 0;
@@ -95,10 +91,10 @@ bool FuzzTestAVMetadataSetSource(uint8_t *data, size_t size)
     AVMetadataSetSourceFuzzer metadata;
     return metadata.FuzzAVMetadataSetSource(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestAVMetadataSetSource(data, size);

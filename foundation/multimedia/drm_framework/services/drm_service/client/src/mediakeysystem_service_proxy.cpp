@@ -20,12 +20,11 @@
 
 namespace OHOS {
 namespace DrmStandard {
-MediaKeySystemServiceProxy::MediaKeySystemServiceProxy(const sptr<IRemoteObject> &impl)
+MediaKeySystemServiceProxy::MediaKeySystemServiceProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IMediaKeySystemService>(impl)
-{
-}
+{}
 
-int32_t MediaKeySystemServiceProxy::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t MediaKeySystemServiceProxy::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     DRM_INFO_LOG("SetListenerObject.");
     MessageParcel data;
@@ -61,7 +60,7 @@ int32_t MediaKeySystemServiceProxy::Release()
     return ret;
 }
 
-int32_t MediaKeySystemServiceProxy::GenerateKeySystemRequest(std::vector<uint8_t> &request, std::string &defaultUrl)
+int32_t MediaKeySystemServiceProxy::GenerateKeySystemRequest(std::vector<uint8_t>& request, std::string& defaultUrl)
 {
     DRM_INFO_LOG("GenerateKeySystemRequest enter.");
     MessageParcel data;
@@ -82,7 +81,7 @@ int32_t MediaKeySystemServiceProxy::GenerateKeySystemRequest(std::vector<uint8_t
     defaultUrl = reply.ReadString();
     int32_t requestSize = reply.ReadInt32();
     if (requestSize != 0) {
-        const uint8_t *requestBuf = static_cast<const uint8_t *>(reply.ReadUnpadBuffer(requestSize));
+        const uint8_t* requestBuf = static_cast<const uint8_t*>(reply.ReadUnpadBuffer(requestSize));
         if (requestBuf == nullptr) {
             DRM_ERR_LOG("ProcessOfflineReleaseResponse read response failed.");
             return IPC_PROXY_ERR;
@@ -92,7 +91,7 @@ int32_t MediaKeySystemServiceProxy::GenerateKeySystemRequest(std::vector<uint8_t
     return ret;
 }
 
-int32_t MediaKeySystemServiceProxy::ProcessKeySystemResponse(const std::vector<uint8_t> &response)
+int32_t MediaKeySystemServiceProxy::ProcessKeySystemResponse(const std::vector<uint8_t>& response)
 {
     DRM_INFO_LOG("ProcessKeySystemResponse enter.");
     MessageParcel data;
@@ -108,8 +107,8 @@ int32_t MediaKeySystemServiceProxy::ProcessKeySystemResponse(const std::vector<u
         DRM_ERR_LOG("ProcessKeySystemResponse Write response size failed.");
         return IPC_PROXY_ERR;
     }
-    DRM_CHECK_AND_RETURN_RET_LOG(response.size() < RESPONSE_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of response is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        response.size() < RESPONSE_MAX_LEN, DRM_MEMORY_ERROR, "The size of response is too large.");
     if (response.size() != 0) {
         if (!data.WriteBuffer(response.data(), response.size())) {
             DRM_ERR_LOG("RestoreOfflineMediaKeys write response failed.");
@@ -126,7 +125,7 @@ int32_t MediaKeySystemServiceProxy::ProcessKeySystemResponse(const std::vector<u
 }
 
 int32_t MediaKeySystemServiceProxy::GetMaxContentProtectionLevel(
-    IMediaKeySessionService::ContentProtectionLevel *securityLevel)
+    IMediaKeySessionService::ContentProtectionLevel* securityLevel)
 {
     DRM_INFO_LOG("GetMaxContentProtectionLevel enter.");
     MessageParcel data;
@@ -149,7 +148,7 @@ int32_t MediaKeySystemServiceProxy::GetMaxContentProtectionLevel(
     return ret;
 }
 
-int32_t MediaKeySystemServiceProxy::GetCertificateStatus(IMediaKeySystemService::CertificateStatus *certStatus)
+int32_t MediaKeySystemServiceProxy::GetCertificateStatus(IMediaKeySystemService::CertificateStatus* certStatus)
 {
     DRM_INFO_LOG("GetCertificateStatus enter.");
     MessageParcel data;
@@ -172,10 +171,9 @@ int32_t MediaKeySystemServiceProxy::GetCertificateStatus(IMediaKeySystemService:
     return ret;
 }
 
-int32_t MediaKeySystemServiceProxy::SetConfigurationString(std::string &configName, std::string &value)
+int32_t MediaKeySystemServiceProxy::SetConfigurationString(std::string& configName, std::string& value)
 {
-    DRM_INFO_LOG("SetConfiguration enter, configName:%{public}s, value:%{public}s.",
-        configName.c_str(), value.c_str());
+    DRM_INFO_LOG("SetConfiguration enter, configName:%{public}s, value:%{public}s.", configName.c_str(), value.c_str());
     MessageParcel data;
     MessageParcel reply;
     MessageOption option;
@@ -202,7 +200,7 @@ int32_t MediaKeySystemServiceProxy::SetConfigurationString(std::string &configNa
     return ret;
 }
 
-int32_t MediaKeySystemServiceProxy::GetConfigurationString(std::string &configName, std::string &value)
+int32_t MediaKeySystemServiceProxy::GetConfigurationString(std::string& configName, std::string& value)
 {
     DRM_INFO_LOG("GetConfiguration enter, configName:%{public}s.", configName.c_str());
     MessageParcel data;
@@ -230,7 +228,7 @@ int32_t MediaKeySystemServiceProxy::GetConfigurationString(std::string &configNa
     return ret;
 }
 
-int32_t MediaKeySystemServiceProxy::SetConfigurationByteArray(std::string &configName, std::vector<uint8_t> &value)
+int32_t MediaKeySystemServiceProxy::SetConfigurationByteArray(std::string& configName, std::vector<uint8_t>& value)
 {
     DRM_INFO_LOG("SetConfiguration enter, configName:%{public}s.", configName.c_str());
     MessageParcel data;
@@ -251,8 +249,8 @@ int32_t MediaKeySystemServiceProxy::SetConfigurationByteArray(std::string &confi
         DRM_ERR_LOG("SetConfiguration Write value.size size failed.");
         return IPC_PROXY_ERR;
     }
-    DRM_CHECK_AND_RETURN_RET_LOG(value.size() < DATA_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of configuration value is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        value.size() < DATA_MAX_LEN, DRM_MEMORY_ERROR, "The size of configuration value is too large.");
     if (value.size() != 0) {
         if (!data.WriteBuffer(value.data(), value.size())) {
             DRM_ERR_LOG("SetConfiguration write value failed.");
@@ -268,7 +266,7 @@ int32_t MediaKeySystemServiceProxy::SetConfigurationByteArray(std::string &confi
     return ret;
 }
 
-int32_t MediaKeySystemServiceProxy::GetConfigurationByteArray(std::string &configName, std::vector<uint8_t> &value)
+int32_t MediaKeySystemServiceProxy::GetConfigurationByteArray(std::string& configName, std::vector<uint8_t>& value)
 {
     DRM_INFO_LOG("GetConfiguration enter, configName:%{public}s.", configName.c_str());
     MessageParcel data;
@@ -292,10 +290,10 @@ int32_t MediaKeySystemServiceProxy::GetConfigurationByteArray(std::string &confi
     }
 
     int32_t configSize = reply.ReadInt32();
-    DRM_CHECK_AND_RETURN_RET_LOG(configSize < DATA_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of configuration value is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        configSize < DATA_MAX_LEN, DRM_MEMORY_ERROR, "The size of configuration value is too large.");
     if (configSize != 0) {
-        const uint8_t *valueBuf = static_cast<const uint8_t *>(reply.ReadUnpadBuffer(configSize));
+        const uint8_t* valueBuf = static_cast<const uint8_t*>(reply.ReadUnpadBuffer(configSize));
         if (valueBuf == nullptr) {
             DRM_ERR_LOG("GetConfigurationByteArray read response failed.");
             return IPC_STUB_WRITE_PARCEL_ERR;
@@ -305,8 +303,8 @@ int32_t MediaKeySystemServiceProxy::GetConfigurationByteArray(std::string &confi
     return ret;
 }
 
-int32_t MediaKeySystemServiceProxy::CreateMediaKeySession(IMediaKeySessionService::ContentProtectionLevel securityLevel,
-    sptr<IMediaKeySessionService> &keySessionProxy)
+int32_t MediaKeySystemServiceProxy::CreateMediaKeySession(
+    IMediaKeySessionService::ContentProtectionLevel securityLevel, sptr<IMediaKeySessionService>& keySessionProxy)
 {
     DRM_INFO_LOG("CreateMediaKeySession enter, securityLevel:%{public}d.", securityLevel);
     MessageParcel data;
@@ -338,7 +336,7 @@ int32_t MediaKeySystemServiceProxy::CreateMediaKeySession(IMediaKeySessionServic
     return ret;
 }
 
-int32_t MediaKeySystemServiceProxy::GetStatistics(std::vector<IMediaKeySystemService::MetircKeyValue> &metrics)
+int32_t MediaKeySystemServiceProxy::GetStatistics(std::vector<IMediaKeySystemService::MetircKeyValue>& metrics)
 {
     DRM_INFO_LOG("GetStatistics enter.");
     MessageParcel data;
@@ -365,7 +363,7 @@ int32_t MediaKeySystemServiceProxy::GetStatistics(std::vector<IMediaKeySystemSer
     return ret;
 }
 
-int32_t MediaKeySystemServiceProxy::GetOfflineMediaKeyIds(std::vector<std::vector<uint8_t>> &licenseIds)
+int32_t MediaKeySystemServiceProxy::GetOfflineMediaKeyIds(std::vector<std::vector<uint8_t>>& licenseIds)
 {
     DRM_INFO_LOG("GetOfflineMediaKeyIds enter.");
     MessageParcel data;
@@ -389,8 +387,7 @@ int32_t MediaKeySystemServiceProxy::GetOfflineMediaKeyIds(std::vector<std::vecto
             continue;
         }
         licenseIds[i].resize(licenseIdSize);
-        const uint8_t *licenseIdBuf =
-            static_cast<const uint8_t *>(reply.ReadUnpadBuffer(licenseIdSize));
+        const uint8_t* licenseIdBuf = static_cast<const uint8_t*>(reply.ReadUnpadBuffer(licenseIdSize));
         if (licenseIdBuf == nullptr) {
             DRM_ERR_LOG("GetOfflineMediaKeyIds ReadUnpadBuffer failed.");
             return IPC_PROXY_ERR;
@@ -400,8 +397,8 @@ int32_t MediaKeySystemServiceProxy::GetOfflineMediaKeyIds(std::vector<std::vecto
     return ret;
 }
 
-int32_t MediaKeySystemServiceProxy::GetOfflineMediaKeyStatus(std::vector<uint8_t> &licenseId,
-    IMediaKeySessionService::OfflineMediaKeyStatus &status)
+int32_t MediaKeySystemServiceProxy::GetOfflineMediaKeyStatus(
+    std::vector<uint8_t>& licenseId, IMediaKeySessionService::OfflineMediaKeyStatus& status)
 {
     DRM_INFO_LOG("GetOfflineMediaKeyStatus enter.");
     MessageParcel data;
@@ -416,8 +413,8 @@ int32_t MediaKeySystemServiceProxy::GetOfflineMediaKeyStatus(std::vector<uint8_t
         DRM_ERR_LOG("Write licenseId size failed.");
         return IPC_PROXY_ERR;
     }
-    DRM_CHECK_AND_RETURN_RET_LOG(licenseId.size() < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of licenseId is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        licenseId.size() < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR, "The size of licenseId is too large.");
     if (licenseId.size() != 0) {
         if (!data.WriteBuffer(licenseId.data(), licenseId.size())) {
             DRM_ERR_LOG("write licenseId failed.");
@@ -434,7 +431,7 @@ int32_t MediaKeySystemServiceProxy::GetOfflineMediaKeyStatus(std::vector<uint8_t
     return ret;
 }
 
-int32_t MediaKeySystemServiceProxy::ClearOfflineMediaKeys(std::vector<uint8_t> &licenseId)
+int32_t MediaKeySystemServiceProxy::ClearOfflineMediaKeys(std::vector<uint8_t>& licenseId)
 {
     DRM_INFO_LOG("ClearOfflineMediaKeys enter.");
     MessageParcel data;
@@ -450,8 +447,8 @@ int32_t MediaKeySystemServiceProxy::ClearOfflineMediaKeys(std::vector<uint8_t> &
         DRM_ERR_LOG("Write licenseId size failed.");
         return IPC_PROXY_ERR;
     }
-    DRM_CHECK_AND_RETURN_RET_LOG(licenseId.size() < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of licenseId is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        licenseId.size() < LICENSEID_MAX_LEN, DRM_MEMORY_ERROR, "The size of licenseId is too large.");
     if (licenseId.size() != 0) {
         if (!data.WriteBuffer(licenseId.data(), licenseId.size())) {
             DRM_ERR_LOG("write licenseId failed.");
@@ -467,7 +464,7 @@ int32_t MediaKeySystemServiceProxy::ClearOfflineMediaKeys(std::vector<uint8_t> &
     return ret;
 }
 
-int32_t MediaKeySystemServiceProxy::SetCallback(sptr<IMediaKeySystemServiceCallback> &callback)
+int32_t MediaKeySystemServiceProxy::SetCallback(sptr<IMediaKeySystemServiceCallback>& callback)
 {
     DRM_INFO_LOG("SetCallback enter.");
     MessageParcel data;
@@ -487,5 +484,5 @@ int32_t MediaKeySystemServiceProxy::SetCallback(sptr<IMediaKeySystemServiceCallb
     }
     return ret;
 }
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS

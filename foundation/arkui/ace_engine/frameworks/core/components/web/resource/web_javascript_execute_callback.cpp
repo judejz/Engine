@@ -37,4 +37,4 @@ void WebMessageValueCallBackImpl::OnReceiveValue(std::shared_ptr<NWebMessage> re
         callback_(result->GetString());
     }
 }
-} // OHOS::Ace
+} // namespace OHOS::Ace

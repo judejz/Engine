@@ -16,7 +16,6 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_WEBP_EXIF_METADATA_ACCESSOR_H
 #define FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_WEBP_EXIF_METADATA_ACCESSOR_H
 
-
 #include <tuple>
 
 #include "abstract_exif_metadata_accessor.h"
@@ -27,35 +26,30 @@
 
 namespace OHOS {
 namespace Media {
-enum class Vp8xAndExifInfo : int32_t {
-    UNKNOWN = 0,
-    VP8X_NOT_EXIST = 1,
-    EXIF_NOT_EXIST = 2,
-    EXIF_EXIST = 3
-};
+enum class Vp8xAndExifInfo : int32_t { UNKNOWN = 0, VP8X_NOT_EXIST = 1, EXIF_NOT_EXIST = 2, EXIF_EXIST = 3 };
 
 class WebpExifMetadataAccessor : public AbstractExifMetadataAccessor {
 public:
-    WebpExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream);
+    WebpExifMetadataAccessor(std::shared_ptr<MetadataStream>& stream);
     ~WebpExifMetadataAccessor();
 
     virtual uint32_t Read() override;
-    bool ReadBlob(DataBuf &blob) override;
+    bool ReadBlob(DataBuf& blob) override;
     virtual uint32_t Write() override;
-    uint32_t WriteBlob(DataBuf &blob) override;
+    uint32_t WriteBlob(DataBuf& blob) override;
 
 private:
-    bool CheckChunkVp8x(Vp8xAndExifInfo &exifFlag) const;
-    bool GetExifBlob(const DataBuf &blob, uint8_t **dataBlob, uint32_t &size);
-    uint32_t UpdateData(uint8_t *dataBlob, uint32_t size);
-    bool UpdateExifMetadata(BufferMetadataStream &tempStream, uint8_t *dataBlob, uint32_t size);
-    bool GetExifEncodeBlob(uint8_t **dataBlob, uint32_t &size);
-    bool WriteHeader(BufferMetadataStream &bufStream, uint32_t size, Vp8xAndExifInfo &exifFlag);
-    bool WirteChunkVp8x(BufferMetadataStream &bufStream, const Vp8xAndExifInfo &exifFlag);
-    bool CopyRestData(BufferMetadataStream &bufStream);
-    bool InsertExifMetadata(BufferMetadataStream &bufStream, uint8_t *dataBlob, uint32_t size);
+    bool CheckChunkVp8x(Vp8xAndExifInfo& exifFlag) const;
+    bool GetExifBlob(const DataBuf& blob, uint8_t** dataBlob, uint32_t& size);
+    uint32_t UpdateData(uint8_t* dataBlob, uint32_t size);
+    bool UpdateExifMetadata(BufferMetadataStream& tempStream, uint8_t* dataBlob, uint32_t size);
+    bool GetExifEncodeBlob(uint8_t** dataBlob, uint32_t& size);
+    bool WriteHeader(BufferMetadataStream& bufStream, uint32_t size, Vp8xAndExifInfo& exifFlag);
+    bool WirteChunkVp8x(BufferMetadataStream& bufStream, const Vp8xAndExifInfo& exifFlag);
+    bool CopyRestData(BufferMetadataStream& bufStream);
+    bool InsertExifMetadata(BufferMetadataStream& bufStream, uint8_t* dataBlob, uint32_t size);
     std::tuple<uint32_t, uint32_t> GetImageWidthAndHeight();
-    std::tuple<uint32_t, uint32_t> GetWidthAndHeightFormChunk(const std::string &strChunkId, const DataBuf &chunkData);
+    std::tuple<uint32_t, uint32_t> GetWidthAndHeightFormChunk(const std::string& strChunkId, const DataBuf& chunkData);
 };
 } // namespace Media
 } // namespace OHOS

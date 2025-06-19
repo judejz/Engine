@@ -26,7 +26,7 @@ constexpr int NUM_5 = 5;
 constexpr int NUM_6 = 6;
 constexpr int NUM_7 = 7;
 constexpr int NUM_8 = 8;
-}
+} // namespace
 
 const Alignment Alignment::TOP_LEFT = Alignment(-1.0, -1.0);
 const Alignment Alignment::TOP_CENTER = Alignment(0.0, -1.0);

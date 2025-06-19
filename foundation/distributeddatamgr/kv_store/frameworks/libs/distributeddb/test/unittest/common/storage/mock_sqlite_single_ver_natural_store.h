@@ -31,5 +31,5 @@ public:
         SQLiteSingleVerNaturalStore::ReleaseResources();
     }
 };
-}
+} // namespace DistributedDB
 #endif // MOCK_SQLITE_SINGLE_VER_NATURAL_STORE_H

@@ -32,14 +32,14 @@ public:
     static constexpr int32_t COLUMN_TYPE_BIGINT = 1003;
 
     virtual ~Statement() = default;
-    virtual int32_t Prepare(const std::string &sql) = 0;
-    virtual int32_t Bind(const std::vector<ValueObject> &args = {}) = 0;
+    virtual int32_t Prepare(const std::string& sql) = 0;
+    virtual int32_t Bind(const std::vector<ValueObject>& args = {}) = 0;
     virtual int32_t Step() = 0;
     virtual int32_t Reset() = 0;
     virtual int32_t Finalize() = 0;
-    virtual int32_t Execute(const std::vector<ValueObject> &args = {}) = 0;
+    virtual int32_t Execute(const std::vector<ValueObject>& args = {}) = 0;
 
-    virtual std::pair<int, ValueObject> ExecuteForValue(const std::vector<ValueObject> &args = {}) = 0;
+    virtual std::pair<int, ValueObject> ExecuteForValue(const std::vector<ValueObject>& args = {}) = 0;
     virtual int32_t Changes() const = 0;
     virtual int64_t LastInsertRowId() const = 0;
 
@@ -50,9 +50,9 @@ public:
     virtual std::pair<int32_t, ValueObject> GetColumn(int32_t index) const = 0;
     virtual bool ReadOnly() const = 0;
     virtual bool SupportBlockInfo() const = 0;
-    virtual int32_t FillBlockInfo(SharedBlockInfo *info) const = 0;
-    virtual int ModifyLockStatus(const std::string &table, const std::vector<std::vector<uint8_t>> &hashKeys,
-        bool isLock)
+    virtual int32_t FillBlockInfo(SharedBlockInfo* info) const = 0;
+    virtual int ModifyLockStatus(
+        const std::string& table, const std::vector<std::vector<uint8_t>>& hashKeys, bool isLock)
     {
         return 0;
     }

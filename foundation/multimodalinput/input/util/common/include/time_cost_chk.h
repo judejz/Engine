@@ -47,16 +47,13 @@ static std::map<int32_t, std::string> paramType = {
     { 804, "gesturn_pinch_update" },
     { 805, "gesturn_pinch_end" },
 };
-template <class T> class TimeCostChk {
+template<class T>
+class TimeCostChk {
 public:
-    TimeCostChk(const std::string &strReason, const std::string &strOutputStr, int64_t tmChk, T llParam1,
-        int64_t llParam2 = 0)
-        : beginTime_(std::chrono::high_resolution_clock::now()),
-          strOutput_(strOutputStr),
-          strReason_(strReason),
-          uiTime_(tmChk),
-          llParam1_(static_cast<int64_t>(llParam1)),
-          llParam2_(llParam2)
+    TimeCostChk(
+        const std::string& strReason, const std::string& strOutputStr, int64_t tmChk, T llParam1, int64_t llParam2 = 0)
+        : beginTime_(std::chrono::high_resolution_clock::now()), strOutput_(strOutputStr), strReason_(strReason),
+          uiTime_(tmChk), llParam1_(static_cast<int64_t>(llParam1)), llParam2_(llParam2)
     {}
 
     ~TimeCostChk(void)
@@ -65,12 +62,12 @@ public:
         if ((ullCost > uiTime_) && strReason_.size() > 0 && strOutput_.size() > 0) {
             if ((llParam1_ != 0 || llParam2_ != 0) && (paramType.find(llParam1_) != paramType.end())) {
                 MMI_HILOGD("Time cost overtime (%{public}" PRId64 ",(us)>%{public}" PRId64
-                    "(us)) when Reason:%{public}s,chk:%{public}s,"
-                    "paramType:%{public}s, param2:%{public}" PRId64 "",
+                           "(us)) when Reason:%{public}s,chk:%{public}s,"
+                           "paramType:%{public}s, param2:%{public}" PRId64 "",
                     ullCost, uiTime_, strReason_.c_str(), strOutput_.c_str(), paramType[llParam1_].data(), llParam2_);
             } else {
                 MMI_HILOGD("Overtime(%{public}" PRId64 ",(us)>%{public}" PRId64
-                    "(us)) when Reason:%{public}s,chk:%{public}s",
+                           "(us)) when Reason:%{public}s,chk:%{public}s",
                     ullCost, uiTime_, strReason_.c_str(), strOutput_.c_str());
             }
         }
@@ -81,8 +78,8 @@ public:
     int64_t GetElapsed_micro() const
     {
         int64_t tm64Cost = std::chrono::duration_cast<std::chrono::microseconds>(
-                            std::chrono::high_resolution_clock::now() - beginTime_
-                            ).count();
+            std::chrono::high_resolution_clock::now() - beginTime_)
+                               .count();
         return tm64Cost;
     }
 

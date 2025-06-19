@@ -48,6 +48,7 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
@@ -56,23 +57,19 @@ void DistributeddbNbEnableSyncByClosedDbTest::SetUpTestCase(void)
     SetDir(NB_DIRECTOR);
 }
 
-void DistributeddbNbEnableSyncByClosedDbTest::TearDownTestCase(void)
-{
-}
+void DistributeddbNbEnableSyncByClosedDbTest::TearDownTestCase(void) {}
 
 void DistributeddbNbEnableSyncByClosedDbTest::SetUp(void)
 {
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
 }
 
-void DistributeddbNbEnableSyncByClosedDbTest::TearDown(void)
-{
-}
+void DistributeddbNbEnableSyncByClosedDbTest::TearDown(void) {}
 #ifndef OMIT_JSON
 /*
  * @tc.name: ParamCheck 001
@@ -84,8 +81,8 @@ void DistributeddbNbEnableSyncByClosedDbTest::TearDown(void)
 HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck001, TestSize.Level0)
 {
     string schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, VALID_DEFINE_1, VALID_INDEX_1);
-    AutoLaunchOption option = {true, false, CipherType::DEFAULT, NULL_PASSWD, schema, true, NB_DIRECTOR, nullptr};
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
+    AutoLaunchOption option = { true, false, CipherType::DEFAULT, NULL_PASSWD, schema, true, NB_DIRECTOR, nullptr };
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     EXPECT_EQ(manager->SetKvStoreConfig({ .dataDir = NB_DIRECTOR }), OK);
     /**
@@ -96,7 +93,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck001, TestSize.Level0
      *    can enable success, otherwise it will return INVALID_ARGS.
      */
     string storeId1(PARAM_CRITICAL_LENGTH, 'a');
-    vector<string> storeIdValid = {storeId1, "abc\0", "Abc576_"};
+    vector<string> storeIdValid = { storeId1, "abc\0", "Abc576_" };
     for (unsigned long index = 0; index < storeIdValid.size(); index++) {
         EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, storeIdValid[index], option, nullptr), OK);
         EXPECT_EQ(manager->DisableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, storeIdValid[index]), OK);
@@ -104,7 +101,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck001, TestSize.Level0
     }
 
     string storeId2(PARAM_CRITICAL_LENGTH + 1, 'a');
-    vector<string> storeIdInValid = {"", "6\\", "6//", "6&", "6^", "6%", "6#", "6-", "6中文", "6Ã„Ã¤", storeId2};
+    vector<string> storeIdInValid = { "", "6\\", "6//", "6&", "6^", "6%", "6#", "6-", "6中文", "6Ã„Ã¤", storeId2 };
     for (unsigned long index = 0; index < storeIdInValid.size(); index++) {
         EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, storeIdInValid[index], option, nullptr),
             INVALID_ARGS);
@@ -119,12 +116,12 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck001, TestSize.Level0
      */
     string appId1(PARAM_CRITICAL_LENGTH, 'b');
     string appId2(PARAM_CRITICAL_LENGTH + 1, 'b');
-    vector<string> appId = {"", appId1, appId2};
-    DBStatus result[] = {INVALID_ARGS, OK, INVALID_ARGS};
-    DBStatus resultDisable[] = {NOT_FOUND, OK, NOT_FOUND};
+    vector<string> appId = { "", appId1, appId2 };
+    DBStatus result[] = { INVALID_ARGS, OK, INVALID_ARGS };
+    DBStatus resultDisable[] = { NOT_FOUND, OK, NOT_FOUND };
     for (unsigned long index = 0; index < appId.size(); index++) {
-        EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, appId[index], STORE_ID_1, option, nullptr),
-            result[index]);
+        EXPECT_EQ(
+            manager->EnableKvStoreAutoLaunch(USER_ID_1, appId[index], STORE_ID_1, option, nullptr), result[index]);
         EXPECT_EQ(manager->DisableKvStoreAutoLaunch(USER_ID_1, appId[index], STORE_ID_1), resultDisable[index]);
     }
     EXPECT_EQ(manager->DeleteKvStore(STORE_ID_1), OK);
@@ -137,10 +134,10 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck001, TestSize.Level0
      */
     string userId1(PARAM_CRITICAL_LENGTH, 'c');
     string userId2(PARAM_CRITICAL_LENGTH + 1, 'c');
-    vector<string> userId = {"", appId1, appId2};
+    vector<string> userId = { "", appId1, appId2 };
     for (unsigned long index = 0; index < userId.size(); index++) {
-        EXPECT_EQ(manager->EnableKvStoreAutoLaunch(userId[index], APP_ID_1, STORE_ID_1, option, nullptr),
-            result[index]);
+        EXPECT_EQ(
+            manager->EnableKvStoreAutoLaunch(userId[index], APP_ID_1, STORE_ID_1, option, nullptr), result[index]);
         EXPECT_EQ(manager->DisableKvStoreAutoLaunch(userId[index], APP_ID_1, STORE_ID_1), resultDisable[index]);
     }
     EXPECT_EQ(manager->DeleteKvStore(STORE_ID_1), OK);
@@ -158,7 +155,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck001, TestSize.Level0
  */
 HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck002, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     EXPECT_EQ(manager->SetKvStoreConfig({ .dataDir = NB_DIRECTOR }), OK);
     /**
@@ -166,7 +163,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck002, TestSize.Level0
      *    dataDir = NB_DIRECTOR, observer = TheAppoitObserver;
      * @tc.expected: step1. enable failed, and return DB_ERROR.
      */
-    KvStoreObserverImpl *observer = nullptr;
+    KvStoreObserverImpl* observer = nullptr;
     AutoLaunchOption option;
     option.createIfNecessary = false;
     option.dataDir = NB_DIRECTOR;
@@ -187,7 +184,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck002, TestSize.Level0
     Option dbOption;
     dbOption.createIfNecessary = false;
     dbOption.isMemoryDb = false;
-    KvStoreNbDelegate *delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, dbOption);
+    KvStoreNbDelegate* delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, dbOption);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
 
     EXPECT_EQ(delegate->Put(KEY_1, VALUE_1), OK);
@@ -220,7 +217,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck002, TestSize.Level0
  */
 HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck003, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     EXPECT_EQ(manager->SetKvStoreConfig({ .dataDir = NB_DIRECTOR }), OK);
     /**
@@ -228,7 +225,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck003, TestSize.Level0
      *    isEncryptedDb = true, but the passwd is "";
      * @tc.expected: step1. enable failed, and return INVALID_ARGS.
      */
-    AutoLaunchOption option = {true, true, CipherType::DEFAULT, NULL_PASSWD, "", true, NB_DIRECTOR, nullptr};
+    AutoLaunchOption option = { true, true, CipherType::DEFAULT, NULL_PASSWD, "", true, NB_DIRECTOR, nullptr };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, nullptr), INVALID_ARGS);
     /**
      * @tc.steps: step2. call EnableKvStoreAutoLaunch use the option with which createIfNecessary = true,
@@ -293,13 +290,13 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck004, TestSize.Level0
      * @tc.expected: step1. create successfully.
      */
     string schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, VALID_DEFINE_1, VALID_INDEX_1);
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option dbOption;
     dbOption.isEncryptedDb = true;
     dbOption.passwd = PASSWD_VECTOR_1;
     dbOption.schema = schema;
     dbOption.isMemoryDb = false;
-    KvStoreNbDelegate *delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, dbOption);
+    KvStoreNbDelegate* delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, dbOption);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
     /**
      * @tc.steps: step2. call EnableKvStoreAutoLaunch use the option with which createIfNecessary = false,
@@ -308,7 +305,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck004, TestSize.Level0
      */
     CipherPassword passwd1, passwd2;
     passwd1.SetValue(PASSWD_VECTOR_1.data(), PASSWD_VECTOR_1.size());
-    AutoLaunchOption option = {false, false, CipherType::DEFAULT, passwd1, schema, false, NB_DIRECTOR, nullptr};
+    AutoLaunchOption option = { false, false, CipherType::DEFAULT, passwd1, schema, false, NB_DIRECTOR, nullptr };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, nullptr),
         INVALID_PASSWD_OR_CORRUPTED_DB);
 
@@ -318,7 +315,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck004, TestSize.Level0
      * @tc.expected: step3. enable failed, and return INVALID_PASSWD_OR_CORRUPTED_DB.
      */
     passwd2.SetValue(PASSWD_VECTOR_2.data(), PASSWD_VECTOR_2.size());
-    option = {false, true, CipherType::DEFAULT, passwd2, schema, false, NB_DIRECTOR, nullptr};
+    option = { false, true, CipherType::DEFAULT, passwd2, schema, false, NB_DIRECTOR, nullptr };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, nullptr),
         INVALID_PASSWD_OR_CORRUPTED_DB);
 
@@ -327,7 +324,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck004, TestSize.Level0
      *    isEncryptedDb = true, and the passwd is passwd1;
      * @tc.expected: step4. enable success, and return OK.
      */
-    option = {false, true, CipherType::DEFAULT, passwd1, schema, false, NB_DIRECTOR, nullptr};
+    option = { false, true, CipherType::DEFAULT, passwd1, schema, false, NB_DIRECTOR, nullptr };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, nullptr), OK);
     EXPECT_EQ(manager->DisableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1), OK);
 
@@ -347,7 +344,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck004, TestSize.Level0
      * @tc.expected: step6. enable failed, and return INVALID_PASSWD_OR_CORRUPTED_DB.
      */
     passwd1.SetValue(PASSWD_VECTOR_1.data(), PASSWD_VECTOR_1.size());
-    option = {false, true, CipherType::DEFAULT, passwd1, schema, false, NB_DIRECTOR, nullptr};
+    option = { false, true, CipherType::DEFAULT, passwd1, schema, false, NB_DIRECTOR, nullptr };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_2, APP_ID_2, STORE_ID_2, option, nullptr),
         INVALID_PASSWD_OR_CORRUPTED_DB);
 
@@ -357,7 +354,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck004, TestSize.Level0
      * @tc.expected: step7. enable success, and return OK.
      */
     passwd2.SetValue(PASSWD_VECTOR_2.data(), PASSWD_VECTOR_2.size());
-    option = {false, false, CipherType::DEFAULT, passwd2, schema, false, NB_DIRECTOR, nullptr};
+    option = { false, false, CipherType::DEFAULT, passwd2, schema, false, NB_DIRECTOR, nullptr };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_2, APP_ID_2, STORE_ID_2, option, nullptr), OK);
     EXPECT_EQ(manager->DisableKvStoreAutoLaunch(USER_ID_2, APP_ID_2, STORE_ID_2), OK);
 
@@ -373,7 +370,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck004, TestSize.Level0
  */
 HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck005, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     EXPECT_EQ(manager->SetKvStoreConfig({ .dataDir = NB_DIRECTOR }), OK);
     /**
@@ -382,7 +379,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck005, TestSize.Level0
      * @tc.expected: step1. enable success, and return OK.
      */
     string schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, VALID_DEFINE_1, VALID_INDEX_1);
-    AutoLaunchOption option = {true, false, CipherType::DEFAULT, NULL_PASSWD, schema, false, NB_DIRECTOR, nullptr};
+    AutoLaunchOption option = { true, false, CipherType::DEFAULT, NULL_PASSWD, schema, false, NB_DIRECTOR, nullptr };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, nullptr), OK);
     EXPECT_EQ(manager->DisableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1), OK);
     EXPECT_EQ(manager->DeleteKvStore(STORE_ID_1), OK);
@@ -392,9 +389,8 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck005, TestSize.Level0
      * @tc.expected: step2. enable failed, and return INVALID_SCHEMA.
      */
     string inValidSchema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, INVALID_DEFINE_2, VALID_INDEX_1);
-    option = {true, false, CipherType::DEFAULT, NULL_PASSWD, inValidSchema, false, NB_DIRECTOR, nullptr};
-    EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, nullptr),
-        INVALID_SCHEMA);
+    option = { true, false, CipherType::DEFAULT, NULL_PASSWD, inValidSchema, false, NB_DIRECTOR, nullptr };
+    EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, nullptr), INVALID_SCHEMA);
 
     delete manager;
     manager = nullptr;
@@ -409,7 +405,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck005, TestSize.Level0
  */
 HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck006, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     EXPECT_EQ(manager->SetKvStoreConfig({ .dataDir = NB_DIRECTOR }), OK);
     /**
@@ -417,7 +413,8 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck006, TestSize.Level0
      *    isEncryptedDb = false, and different dataDir that include many special characters;
      * @tc.expected: step1. enable success, and return OK.
      */
-    string middlePath = "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/"
+    string middlePath =
+        "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/"
         "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff/"
         "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg/";
     // the length of the valid string is 504-102 = 402
@@ -427,11 +424,9 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck006, TestSize.Level0
     string validLengthDir = NB_DIRECTOR + middlePath + tailPathValid;
     string inValidLengthDir = NB_DIRECTOR + middlePath + tailPathInvalid;
 
-    vector<string> dirs = {"", NB_DIRECTOR + "a\0", validLengthDir, inValidLengthDir,
-        NB_DIRECTOR + "a..b", NB_DIRECTOR + "a/…b",
-        NB_DIRECTOR + "a/中文", NB_DIRECTOR + "a\\//&^a%#",
-        NB_DIRECTOR + "diehgid/"};
-    vector<DBStatus> results = {INVALID_ARGS, OK, OK, INVALID_ARGS, OK, OK, OK, OK, OK, OK, INVALID_ARGS};
+    vector<string> dirs = { "", NB_DIRECTOR + "a\0", validLengthDir, inValidLengthDir, NB_DIRECTOR + "a..b",
+        NB_DIRECTOR + "a/…b", NB_DIRECTOR + "a/中文", NB_DIRECTOR + "a\\//&^a%#", NB_DIRECTOR + "diehgid/" };
+    vector<DBStatus> results = { INVALID_ARGS, OK, OK, INVALID_ARGS, OK, OK, OK, OK, OK, OK, INVALID_ARGS };
     string schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, VALID_DEFINE_1, VALID_INDEX_1);
 
     AutoLaunchOption option;
@@ -441,7 +436,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck006, TestSize.Level0
         if (results[index] == OK) {
             SetDir(dirs[index]);
         }
-        option = {true, false, CipherType::DEFAULT, NULL_PASSWD, schema, false, dirs[index], nullptr};
+        option = { true, false, CipherType::DEFAULT, NULL_PASSWD, schema, false, dirs[index], nullptr };
         status = manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, nullptr);
         if (index == 3) { // the 3th element
             EXPECT_NE(status, OK);
@@ -470,7 +465,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck006, TestSize.Level0
  */
 HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck007, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     EXPECT_EQ(manager->SetKvStoreConfig({ .dataDir = NB_DIRECTOR }), OK);
     AutoLaunchCallback callback;
@@ -482,14 +477,14 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck007, TestSize.Level0
      * @tc.expected: step1. enable success, and return OK.
      */
     KvStoreObserverImpl observer;
-    AutoLaunchOption option = {true, false, CipherType::DEFAULT, NULL_PASSWD, "", false, NB_DIRECTOR, &observer};
+    AutoLaunchOption option = { true, false, CipherType::DEFAULT, NULL_PASSWD, "", false, NB_DIRECTOR, &observer };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, notifier), OK);
 
     /**
      * @tc.steps: step2. call EnableKvStoreAutoLaunch use the option with which createIfNecessary = false.
      * @tc.expected: step2. enable failed, and return ALREADY_SET.
      */
-    option = {false, false, CipherType::DEFAULT, NULL_PASSWD, "", false, NB_DIRECTOR, &observer};
+    option = { false, false, CipherType::DEFAULT, NULL_PASSWD, "", false, NB_DIRECTOR, &observer };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, notifier), ALREADY_SET);
 
     /**
@@ -498,7 +493,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck007, TestSize.Level0
      */
     CipherPassword passwd1;
     passwd1.SetValue(PASSWD_VECTOR_1.data(), PASSWD_VECTOR_1.size());
-    option = {true, true, CipherType::DEFAULT, passwd1, "", false, NB_DIRECTOR, &observer};
+    option = { true, true, CipherType::DEFAULT, passwd1, "", false, NB_DIRECTOR, &observer };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, notifier), ALREADY_SET);
 
     /**
@@ -506,14 +501,14 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck007, TestSize.Level0
      * @tc.expected: step4. enable failed, and return ALREADY_SET.
      */
     string schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, VALID_DEFINE_1, VALID_INDEX_1);
-    option = {true, false, CipherType::DEFAULT, NULL_PASSWD, schema, false, NB_DIRECTOR, &observer};
+    option = { true, false, CipherType::DEFAULT, NULL_PASSWD, schema, false, NB_DIRECTOR, &observer };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, notifier), ALREADY_SET);
 
     /**
      * @tc.steps: step5. call EnableKvStoreAutoLaunch use the option with which createDirByStoreIdOnly = true.
      * @tc.expected: step5. enable failed, and return ALREADY_SET.
      */
-    option = {true, false, CipherType::DEFAULT, NULL_PASSWD, "", true, NB_DIRECTOR, &observer};
+    option = { true, false, CipherType::DEFAULT, NULL_PASSWD, "", true, NB_DIRECTOR, &observer };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, notifier), ALREADY_SET);
 
     /**
@@ -521,7 +516,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck007, TestSize.Level0
      * @tc.expected: step6. enable failed, and return ALREADY_SET.
      */
     SetDir(DIRECTOR);
-    option = {true, false, CipherType::DEFAULT, NULL_PASSWD, "", false, DIRECTOR, &observer};
+    option = { true, false, CipherType::DEFAULT, NULL_PASSWD, "", false, DIRECTOR, &observer };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, notifier), ALREADY_SET);
 
     /**
@@ -529,20 +524,20 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck007, TestSize.Level0
      * @tc.expected: step7. enable failed, and return ALREADY_SET.
      */
     KvStoreObserverImpl observer2;
-    option = {true, false, CipherType::DEFAULT, NULL_PASSWD, "", false, NB_DIRECTOR, &observer2};
+    option = { true, false, CipherType::DEFAULT, NULL_PASSWD, "", false, NB_DIRECTOR, &observer2 };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, notifier), ALREADY_SET);
 
     /**
      * @tc.steps: step8. call EnableKvStoreAutoLaunch use the option with which notifier is not null.
      * @tc.expected: step8. enable failed, and return ALREADY_SET.
      */
-    option = {true, false, CipherType::DEFAULT, NULL_PASSWD, "", false, NB_DIRECTOR, &observer};
+    option = { true, false, CipherType::DEFAULT, NULL_PASSWD, "", false, NB_DIRECTOR, &observer };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, notifier), ALREADY_SET);
     /**
      * @tc.steps: step9. call EnableKvStoreAutoLaunch use the option with the params is the same with the first time .
      * @tc.expected: step9. enable failed, and return ALREADY_SET.
      */
-    option = {true, false, CipherType::DEFAULT, NULL_PASSWD, "", false, NB_DIRECTOR, &observer};
+    option = { true, false, CipherType::DEFAULT, NULL_PASSWD, "", false, NB_DIRECTOR, &observer };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, notifier), ALREADY_SET);
     /**
      * @tc.steps: step10. call DisableKvStoreAutoLaunch interface to disable the function,
@@ -550,7 +545,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck007, TestSize.Level0
      * @tc.expected: step10. enable success, and return OK.
      */
     EXPECT_EQ(manager->DisableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1), OK);
-    option = {true, true, CipherType::DEFAULT, passwd1, schema, true, DIRECTOR, &observer2};
+    option = { true, true, CipherType::DEFAULT, passwd1, schema, true, DIRECTOR, &observer2 };
     EXPECT_EQ(manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, option, notifier), OK);
     EXPECT_EQ(manager->DisableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1), OK);
 
@@ -559,7 +554,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ParamCheck007, TestSize.Level0
     manager = nullptr;
 }
 #endif
-void VerifyDisableRetStatus(KvStoreDelegateManager *&manager)
+void VerifyDisableRetStatus(KvStoreDelegateManager*& manager)
 {
     DBStatus status = manager->DisableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1);
     EXPECT_TRUE(status == OK || status == NOT_FOUND || status == BUSY);
@@ -573,8 +568,8 @@ void VerifyDisableRetStatus(KvStoreDelegateManager *&manager)
  */
 HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ClosedSyncPressure001, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
     AutoLaunchOption autoLaunchOption;
@@ -594,22 +589,20 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ClosedSyncPressure001, TestSiz
     const unsigned int threeThreads = 3;
     for (unsigned int threadId = 0; threadId < threeThreads; ++threadId) {
         threads.push_back(thread([&]() {
-            DBStatus enableStatus = manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1,
-                autoLaunchOption, nullptr);
+            DBStatus enableStatus =
+                manager->EnableKvStoreAutoLaunch(USER_ID_1, APP_ID_1, STORE_ID_1, autoLaunchOption, nullptr);
             EXPECT_TRUE(enableStatus == OK || enableStatus == ALREADY_SET);
         }));
     }
 
     for (unsigned int threadId = 0; threadId < threeThreads; ++threadId) {
-        threads.push_back(thread([&]() {
-            VerifyDisableRetStatus(manager);
-        }));
+        threads.push_back(thread([&]() { VerifyDisableRetStatus(manager); }));
     }
 
     for (unsigned int threadId = 0; threadId <= threeThreads; ++threadId) {
         threads.push_back(thread([&]() {
-            KvStoreNbDelegate *delegateThread = nullptr;
-            KvStoreDelegateManager *managerThread = nullptr;
+            KvStoreNbDelegate* delegateThread = nullptr;
+            KvStoreDelegateManager* managerThread = nullptr;
             option.createIfNecessary = false;
             delegateThread = DistributedDBNbTestTools::GetNbDelegateSuccess(managerThread, g_dbParameter1, option);
             ASSERT_TRUE(managerThread != nullptr && delegateThread != nullptr);
@@ -620,7 +613,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ClosedSyncPressure001, TestSiz
         }));
     }
 
-    for (auto &th : threads) {
+    for (auto& th : threads) {
         th.join();
     }
     VerifyDisableRetStatus(manager);
@@ -639,7 +632,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, ClosedSyncPressure001, TestSiz
  */
 HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, SyncCommErr001, TestSize.Level1)
 {
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     manager->SetProcessLabel("MST", "GetDevicesID");
     std::shared_ptr<ProcessCommunicatorTestStub> communicator = std::make_shared<ProcessCommunicatorTestStub>();
@@ -650,7 +643,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, SyncCommErr001, TestSize.Level
      * @tc.expected: step1. delegate is not null.
      */
     Option dbOption;
-    KvStoreNbDelegate *delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, dbOption);
+    KvStoreNbDelegate* delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, dbOption);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
 
     /**
@@ -663,7 +656,7 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, SyncCommErr001, TestSize.Level
     std::vector<std::string> deviceList;
     deviceList.push_back(testDeviceName);
 
-    auto syncCallBack = [testDeviceName](const std::map<std::string, DBStatus> &statusMap) {
+    auto syncCallBack = [testDeviceName](const std::map<std::string, DBStatus>& statusMap) {
         auto iter = statusMap.find(testDeviceName);
         EXPECT_NE(iter, statusMap.end());
         EXPECT_EQ(iter->second, COMM_FAILURE);
@@ -759,4 +752,4 @@ HWTEST_F(DistributeddbNbEnableSyncByClosedDbTest, AutoLaunch001, TestSize.Level1
     hashIdentity = manager.GetKvStoreIdentifier(USER_ID_1, APP_ID_1, storeId);
     EXPECT_EQ(hashIdentity, "");
 }
-}
+} // namespace DistributeddbNbEnableSyncByClosedDb

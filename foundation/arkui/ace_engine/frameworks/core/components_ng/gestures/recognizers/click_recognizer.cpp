@@ -54,8 +54,10 @@ bool ClickRecognizer::IsPointInRegion(const TouchEvent& event)
     if (distanceThreshold_ < std::numeric_limits<double>::infinity()) {
         Offset offset = event.GetScreenOffset() - touchPoints_[event.id].GetScreenOffset();
         if (offset.GetDistance() > distanceThreshold_) {
-            TAG_LOGI(AceLogTag::ACE_GESTURE, "Click move distance is larger than distanceThreshold_, "
-            "distanceThreshold_ is %{public}f", distanceThreshold_);
+            TAG_LOGI(AceLogTag::ACE_GESTURE,
+                "Click move distance is larger than distanceThreshold_, "
+                "distanceThreshold_ is %{public}f",
+                distanceThreshold_);
             Adjudicate(AceType::Claim(this), GestureDisposal::REJECT);
             return false;
         } else {
@@ -119,8 +121,8 @@ ClickInfo ClickRecognizer::GetClickInfo()
     }
     ClickInfo info(touchPoint.id);
     PointF localPoint(touchPoint.GetOffset().GetX(), touchPoint.GetOffset().GetY());
-    NGGestureRecognizer::Transform(localPoint, GetAttachedNode(), false,
-        isPostEventResult_, touchPoint.postEventNodeId);
+    NGGestureRecognizer::Transform(
+        localPoint, GetAttachedNode(), false, isPostEventResult_, touchPoint.postEventNodeId);
     Offset localOffset(localPoint.GetX(), localPoint.GetY());
     info.SetTimeStamp(touchPoint.time);
     info.SetScreenLocation(touchPoint.GetScreenOffset());
@@ -159,8 +161,7 @@ void ClickRecognizer::OnAccepted()
     firstInputTime_.reset();
 
     auto node = GetAttachedNode().Upgrade();
-    TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW, "Click accepted, tag: %{public}s",
-        node ? node->GetTag().c_str() : "null");
+    TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW, "Click accepted, tag: %{public}s", node ? node->GetTag().c_str() : "null");
     if (onAccessibilityEventFunc_) {
         onAccessibilityEventFunc_(AccessibilityEventType::CLICK);
     }
@@ -171,8 +172,8 @@ void ClickRecognizer::OnAccepted()
         touchPoint = touchPoints_.begin()->second;
     }
     PointF localPoint(touchPoint.GetOffset().GetX(), touchPoint.GetOffset().GetY());
-    NGGestureRecognizer::Transform(localPoint, GetAttachedNode(), false,
-        isPostEventResult_, touchPoint.postEventNodeId);
+    NGGestureRecognizer::Transform(
+        localPoint, GetAttachedNode(), false, isPostEventResult_, touchPoint.postEventNodeId);
     Offset localOffset(localPoint.GetX(), localPoint.GetY());
     if (onClick_) {
         ClickInfo info = GetClickInfo();
@@ -206,8 +207,8 @@ void ClickRecognizer::OnRejected()
 void ClickRecognizer::HandleTouchDownEvent(const TouchEvent& event)
 {
     TAG_LOGI(AceLogTag::ACE_INPUTKEYFLOW,
-        "Id:%{public}d, click %{public}d down, ETF: %{public}d, CTP: %{public}d, state: %{public}d",
-        event.touchEventId, event.id, equalsToFingers_, currentTouchPointsNum_, refereeState_);
+        "Id:%{public}d, click %{public}d down, ETF: %{public}d, CTP: %{public}d, state: %{public}d", event.touchEventId,
+        event.id, equalsToFingers_, currentTouchPointsNum_, refereeState_);
     if (!firstInputTime_.has_value()) {
         firstInputTime_ = event.time;
     }
@@ -275,7 +276,8 @@ void ClickRecognizer::HandleTouchUpEvent(const TouchEvent& event)
     if (pipeline && pipeline->IsFormRender()) {
         Offset offset = event.GetScreenOffset() - touchPoints_[event.id].GetScreenOffset();
         if (event.time.time_since_epoch().count() - touchDownTime_.time_since_epoch().count() >
-            DEFAULT_LONGPRESS_DURATION || offset.GetDistance() > MAX_THRESHOLD) {
+                DEFAULT_LONGPRESS_DURATION ||
+            offset.GetDistance() > MAX_THRESHOLD) {
             TAG_LOGI(AceLogTag::ACE_GESTURE, "reject click when up, offset is %{public}f",
                 static_cast<float>(offset.GetDistance()));
             Adjudicate(AceType::Claim(this), GestureDisposal::REJECT);
@@ -429,8 +431,8 @@ GestureEvent ClickRecognizer::GetGestureEventInfo()
         }
     }
     PointF localPoint(touchPoint.GetOffset().GetX(), touchPoint.GetOffset().GetY());
-    NGGestureRecognizer::Transform(localPoint, GetAttachedNode(), false,
-        isPostEventResult_, touchPoint.postEventNodeId);
+    NGGestureRecognizer::Transform(
+        localPoint, GetAttachedNode(), false, isPostEventResult_, touchPoint.postEventNodeId);
     info.SetTimeStamp(touchPoint.time);
     info.SetScreenLocation(touchPoint.GetScreenOffset());
     info.SetGlobalLocation(touchPoint.GetOffset()).SetLocalLocation(Offset(localPoint.GetX(), localPoint.GetY()));
@@ -444,7 +446,7 @@ GestureEvent ClickRecognizer::GetGestureEventInfo()
         patternName = frameNode->GetTag();
     }
     info.SetPatternName(patternName.c_str());
-    
+
     if (touchPoint.tiltX.has_value()) {
         info.SetTiltX(touchPoint.tiltX.value());
     }
@@ -548,9 +550,8 @@ RefPtr<Gesture> ClickRecognizer::CreateGestureFromRecognizer() const
 
 void ClickRecognizer::CleanRecognizerState()
 {
-    if ((refereeState_ == RefereeState::SUCCEED ||
-        refereeState_ == RefereeState::FAIL ||
-        refereeState_ == RefereeState::DETECTING) &&
+    if ((refereeState_ == RefereeState::SUCCEED || refereeState_ == RefereeState::FAIL ||
+            refereeState_ == RefereeState::DETECTING) &&
         currentFingers_ == 0) {
         tappedCount_ = 0;
         refereeState_ = RefereeState::READY;

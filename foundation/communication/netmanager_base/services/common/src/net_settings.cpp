@@ -24,7 +24,7 @@ NetSettings::NetSettings()
 
 NetSettings::~NetSettings() {}
 
-NetSettings &NetSettings::GetInstance()
+NetSettings& NetSettings::GetInstance()
 {
     static NetSettings gNetSettings;
     return gNetSettings;

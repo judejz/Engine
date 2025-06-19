@@ -35,15 +35,11 @@ public:
 
 bool AddMonitorFuzzTeset(const uint8_t* data, size_t /* size */)
 {
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
+    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Add monitor success"); };
     int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
     InputManager::GetInstance()->RemoveMonitor(monitorId);
 
-    auto pointerEventFun = [](std::shared_ptr<PointerEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
+    auto pointerEventFun = [](std::shared_ptr<PointerEvent> event) { MMI_HILOGD("Add monitor success"); };
     monitorId = InputManager::GetInstance()->AddMonitor(pointerEventFun);
     InputManager::GetInstance()->RemoveMonitor(monitorId);
 
@@ -52,8 +48,8 @@ bool AddMonitorFuzzTeset(const uint8_t* data, size_t /* size */)
     InputManager::GetInstance()->RemoveMonitor(monitorId);
     return true;
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -62,4 +58,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::MMI::AddMonitorFuzzTeset(data, size);
     return 0;
 }
-

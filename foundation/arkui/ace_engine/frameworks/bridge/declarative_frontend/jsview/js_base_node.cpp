@@ -60,8 +60,9 @@ void JSBaseNode::BuildNode(const JSCallbackInfo& info)
 
     auto infoLen = info.Length();
     JSRef<JSVal> param;
-    if (infoLen >= INFO_LENGTH_LIMIT && (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)
-        || (Container::LessThanAPITargetVersion(PlatformVersion::VERSION_TWELVE) && info[1]->IsObject()))) {
+    if (infoLen >= INFO_LENGTH_LIMIT &&
+        (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) ||
+            (Container::LessThanAPITargetVersion(PlatformVersion::VERSION_TWELVE) && info[1]->IsObject()))) {
         param = info[1];
     }
 
@@ -100,9 +101,7 @@ void JSBaseNode::BuildNode(const JSCallbackInfo& info)
         auto updateTsNodeConfig = info[BUILD_PARAM_INDEX_THREE];
         EcmaVM* vm = info.GetVm();
         auto updateTsConfig = AceType::MakeRefPtr<JsFunction>(info.This(), JSRef<JSFunc>::Cast(updateTsNodeConfig));
-        auto updateNodeConfig = [updateTsConfig, vm]() mutable {
-            updateTsConfig->ExecuteJS();
-        };
+        auto updateNodeConfig = [updateTsConfig, vm]() mutable { updateTsConfig->ExecuteJS(); };
         newNode->SetUpdateNodeConfig(std::move(updateNodeConfig));
     }
 
@@ -165,8 +164,8 @@ void JSBaseNode::Create(const JSCallbackInfo& info)
     if (info.Length() >= 1 && !info[0]->IsFunction()) {
         return;
     }
-    if (Container::LessThanAPITargetVersion(PlatformVersion::VERSION_TWELVE) && info.Length() >= INFO_LENGTH_LIMIT
-        && !(info[1]->IsObject() || info[1]->IsUndefined() || info[1]->IsNull())) {
+    if (Container::LessThanAPITargetVersion(PlatformVersion::VERSION_TWELVE) && info.Length() >= INFO_LENGTH_LIMIT &&
+        !(info[1]->IsObject() || info[1]->IsUndefined() || info[1]->IsNull())) {
         return;
     }
     BuildNode(info);

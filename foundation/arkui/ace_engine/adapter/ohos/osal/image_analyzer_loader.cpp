@@ -47,9 +47,9 @@ bool ImageAnalyzerLoader::Init()
         return false;
     }
     createImageAnalyzerInstance_ =
-        (ImageAnalyzerInterface* (*)(napi_env)) dlsym(libraryHandle_, "createImageAnalyzerInstance");
+        (ImageAnalyzerInterface * (*)(napi_env)) dlsym(libraryHandle_, "createImageAnalyzerInstance");
     destroyImageAnalyzerInstance_ =
-        (void (*)(ImageAnalyzerInterface *)) dlsym(libraryHandle_, "destroyImageAnalyzerInstance");
+        (void (*)(ImageAnalyzerInterface*))dlsym(libraryHandle_, "destroyImageAnalyzerInstance");
     if (createImageAnalyzerInstance_ == nullptr || destroyImageAnalyzerInstance_ == nullptr) {
         TAG_LOGE(AceLogTag::ACE_IMAGE, " Could not find engine interface functions in %s", IMAGE_ANALYZER_SO_PATH);
         Close();
@@ -66,8 +66,8 @@ ImageAnalyzerInstance ImageAnalyzerLoader::CreateImageAnalyzer()
     auto engine = OHOS::Ace::EngineHelper::GetCurrentEngine();
     NativeEngine* nativeEngine = engine->GetNativeEngine();
     auto env = reinterpret_cast<napi_env>(nativeEngine);
-    return { createImageAnalyzerInstance_(env), [lib = shared_from_this(),
-        destroy = destroyImageAnalyzerInstance_](ImageAnalyzerInterface *e) { destroy(e); } };
+    return { createImageAnalyzerInstance_(env), [lib = shared_from_this(), destroy = destroyImageAnalyzerInstance_](
+                                                    ImageAnalyzerInterface* e) { destroy(e); } };
 }
 
 void ImageAnalyzerLoader::Close()
@@ -79,4 +79,4 @@ void ImageAnalyzerLoader::Close()
     createImageAnalyzerInstance_ = nullptr;
     destroyImageAnalyzerInstance_ = nullptr;
 }
-}
+} // namespace OHOS::Ace

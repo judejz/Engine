@@ -27,41 +27,41 @@ static constexpr const int32_t RESPONSE_MAX_SIZE = 1024 * 1024 * 1024;
 static constexpr const uint32_t DNS_SERVER_SIZE = 3;
 static constexpr const int32_t PROP_UNSET = -1;
 static constexpr size_t PERMISSION_DENIED_CODE = 201;
-static constexpr const char *PERMISSION_DENIED_MSG = "Permission denied";
+static constexpr const char* PERMISSION_DENIED_MSG = "Permission denied";
 namespace OHOS::NetStack::Http {
-static const std::map<int32_t, const char *> HTTP_ERR_MAP = {
-    {static_cast<int32_t>(HttpErrorCode::HTTP_UNSUPPORTED_PROTOCOL), "Unsupported protocol."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_URL_MALFORMAT), "URL using bad/illegal format or missing URL."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_COULDNT_RESOLVE_PROXY), "Couldn't resolve proxy name."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_COULDNT_RESOLVE_HOST), "Couldn't resolve host name."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_COULDNT_CONNECT), "Couldn't connect to server."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_WEIRD_SERVER_REPLY), "Weird server reply."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_REMOTE_ACCESS_DENIED), "Access denied to remote resource."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_HTTP2_ERROR), "Error in the HTTP2 framing layer."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_PARTIAL_FILE), "Transferred a partial file."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_WRITE_ERROR), "Failed writing received data to disk/application."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_UPLOAD_FAILED), "Upload failed."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_READ_ERROR), "Failed to open/read local data from file/application."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_OUT_OF_MEMORY), "Out of memory."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_OPERATION_TIMEDOUT), "Timeout was reached."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_TOO_MANY_REDIRECTS), "Number of redirects hit maximum amount."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_GOT_NOTHING), "Server returned nothing (no headers, no data)."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_SEND_ERROR), "Failed sending data to the peer."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_RECV_ERROR), "Failure when receiving data from the peer."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_SSL_CERTPROBLEM), "Problem with the local SSL certificate."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_SSL_CIPHER), "Couldn't use specified SSL cipher."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_PEER_FAILED_VERIFICATION),
-        "SSL peer certificate or SSH remote key was not OK."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_BAD_CONTENT_ENCODING),
-        "Unrecognized or bad HTTP Content or Transfer-Encoding."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_FILESIZE_EXCEEDED), "Maximum file size exceeded."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_REMOTE_DISK_FULL), "Disk full or allocation exceeded."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_REMOTE_FILE_EXISTS), "Remote file already exists."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_SSL_CACERT_BADFILE),
-        "Problem with the SSL CA cert (path? access rights?)."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_REMOTE_FILE_NOT_FOUND), "Remote file not found."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_AUTH_ERROR), "An authentication function returned an error."},
-    {static_cast<int32_t>(HttpErrorCode::HTTP_UNKNOWN_OTHER_ERROR), "Unknown Other Error."},
+static const std::map<int32_t, const char*> HTTP_ERR_MAP = {
+    { static_cast<int32_t>(HttpErrorCode::HTTP_UNSUPPORTED_PROTOCOL), "Unsupported protocol." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_URL_MALFORMAT), "URL using bad/illegal format or missing URL." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_COULDNT_RESOLVE_PROXY), "Couldn't resolve proxy name." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_COULDNT_RESOLVE_HOST), "Couldn't resolve host name." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_COULDNT_CONNECT), "Couldn't connect to server." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_WEIRD_SERVER_REPLY), "Weird server reply." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_REMOTE_ACCESS_DENIED), "Access denied to remote resource." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_HTTP2_ERROR), "Error in the HTTP2 framing layer." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_PARTIAL_FILE), "Transferred a partial file." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_WRITE_ERROR), "Failed writing received data to disk/application." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_UPLOAD_FAILED), "Upload failed." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_READ_ERROR), "Failed to open/read local data from file/application." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_OUT_OF_MEMORY), "Out of memory." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_OPERATION_TIMEDOUT), "Timeout was reached." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_TOO_MANY_REDIRECTS), "Number of redirects hit maximum amount." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_GOT_NOTHING), "Server returned nothing (no headers, no data)." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_SEND_ERROR), "Failed sending data to the peer." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_RECV_ERROR), "Failure when receiving data from the peer." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_SSL_CERTPROBLEM), "Problem with the local SSL certificate." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_SSL_CIPHER), "Couldn't use specified SSL cipher." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_PEER_FAILED_VERIFICATION),
+        "SSL peer certificate or SSH remote key was not OK." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_BAD_CONTENT_ENCODING),
+        "Unrecognized or bad HTTP Content or Transfer-Encoding." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_FILESIZE_EXCEEDED), "Maximum file size exceeded." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_REMOTE_DISK_FULL), "Disk full or allocation exceeded." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_REMOTE_FILE_EXISTS), "Remote file already exists." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_SSL_CACERT_BADFILE),
+        "Problem with the SSL CA cert (path? access rights?)." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_REMOTE_FILE_NOT_FOUND), "Remote file not found." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_AUTH_ERROR), "An authentication function returned an error." },
+    { static_cast<int32_t>(HttpErrorCode::HTTP_UNKNOWN_OTHER_ERROR), "Unknown Other Error." },
 };
 RequestContext::RequestContext()
 {
@@ -88,7 +88,7 @@ void RequestContext::HandleMethodForGet(CArrUI8 extraData)
         param = url.substr(index + 1);
         url.resize(index);
     }
-    std::string extraParam{extraData.head, extraData.head + extraData.size};
+    std::string extraParam { extraData.head, extraData.head + extraData.size };
 
     options.SetUrl(NetHttpClientExec::MakeUrl(url, param, extraParam));
     return;
@@ -110,12 +110,12 @@ bool RequestContext::IsUsingCache() const
     return usingCache_;
 }
 
-void RequestContext::SetCurlHeaderList(struct curl_slist *curlHeaderList)
+void RequestContext::SetCurlHeaderList(struct curl_slist* curlHeaderList)
 {
     curlHeaderList_ = curlHeaderList;
 }
 
-struct curl_slist *RequestContext::GetCurlHeaderList()
+struct curl_slist* RequestContext::GetCurlHeaderList()
 {
     return curlHeaderList_;
 }
@@ -131,7 +131,7 @@ RequestContext::~RequestContext()
     NETSTACK_LOGI("RequestContext is destructed by the destructor");
 }
 
-void RequestContext::SetCacheResponse(const HttpResponse &cacheResponse)
+void RequestContext::SetCacheResponse(const HttpResponse& cacheResponse)
 {
     cacheResponse_ = cacheResponse;
 }
@@ -146,8 +146,7 @@ int32_t RequestContext::GetErrorCode() const
         return PERMISSION_DENIED_CODE;
     }
 
-    if (HTTP_ERR_MAP.find(errCode_ + static_cast<int32_t>(HttpErrorCode::HTTP_ERROR_CODE_BASE))
-            != HTTP_ERR_MAP.end()) {
+    if (HTTP_ERR_MAP.find(errCode_ + static_cast<int32_t>(HttpErrorCode::HTTP_ERROR_CODE_BASE)) != HTTP_ERR_MAP.end()) {
         return errCode_ + static_cast<int32_t>(HttpErrorCode::HTTP_ERROR_CODE_BASE);
     }
     return static_cast<int32_t>(HttpErrorCode::HTTP_UNKNOWN_OTHER_ERROR);
@@ -184,7 +183,7 @@ bool RequestContext::IsRequestInStream() const
 void RequestContext::SetDlLen(curl_off_t nowLen, curl_off_t totalLen)
 {
     std::lock_guard<std::mutex> lock(dlLenLock_);
-    LoadBytes dlBytes{nowLen, totalLen};
+    LoadBytes dlBytes { nowLen, totalLen };
     dlBytes_.push(dlBytes);
 }
 
@@ -194,7 +193,7 @@ void RequestContext::SetUlLen(curl_off_t nowLen, curl_off_t totalLen)
     if (!ulBytes_.empty()) {
         ulBytes_.pop();
     }
-    LoadBytes ulBytes{nowLen, totalLen};
+    LoadBytes ulBytes { nowLen, totalLen };
     ulBytes_.push(ulBytes);
 }
 
@@ -227,15 +226,15 @@ bool RequestContext::CompareWithLastElement(curl_off_t nowLen, curl_off_t totalL
     if (ulBytes_.empty()) {
         return false;
     }
-    const LoadBytes &lastElement = ulBytes_.back();
+    const LoadBytes& lastElement = ulBytes_.back();
     return nowLen == lastElement.nLen && totalLen == lastElement.tLen;
 }
 
-void RequestContext::SetTempData(const void *data, size_t size)
+void RequestContext::SetTempData(const void* data, size_t size)
 {
     std::lock_guard<std::mutex> lock(tempDataLock_);
     std::string tempString;
-    tempString.append(reinterpret_cast<const char *>(data), size);
+    tempString.append(reinterpret_cast<const char*>(data), size);
     tempData_.push(tempString);
 }
 
@@ -256,27 +255,26 @@ void RequestContext::PopTempData()
     }
 }
 
-void RequestContext::CachePerformanceTimingItem(const std::string &key, double value)
+void RequestContext::CachePerformanceTimingItem(const std::string& key, double value)
 {
     performanceTimingMap_[key] = value;
 }
 
-void RequestContext::StopAndCachePerformanceTiming(const char *key)
+void RequestContext::StopAndCachePerformanceTiming(const char* key)
 {
-    Timer &timer = timerMap_.RecieveTimer(key);
+    Timer& timer = timerMap_.RecieveTimer(key);
     timer.Stop();
     CachePerformanceTimingItem(key, timer.Elapsed());
 }
 
-void RequestContext::SetPerformanceTimingToResult(CHttpResponse &resp)
+void RequestContext::SetPerformanceTimingToResult(CHttpResponse& resp)
 {
     if (performanceTimingMap_.empty()) {
         NETSTACK_LOGI("Get performanceTiming data is empty.");
         return;
     }
 
-    CPerformanceTiming timing{
-        .dnsTiming = performanceTimingMap_[RESPONSE_DNS_TIMING],
+    CPerformanceTiming timing { .dnsTiming = performanceTimingMap_[RESPONSE_DNS_TIMING],
         .tcpTiming = performanceTimingMap_[RESPONSE_TCP_TIMING],
         .tlsTiming = performanceTimingMap_[RESPONSE_TLS_TIMING],
         .firstSendTiming = performanceTimingMap_[RESPONSE_FIRST_SEND_TIMING],
@@ -285,12 +283,11 @@ void RequestContext::SetPerformanceTimingToResult(CHttpResponse &resp)
         .redirectTiming = performanceTimingMap_[RESPONSE_REDIRECT_TIMING],
         .responseHeaderTiming = performanceTimingMap_[RESPONSE_HEADER_TIMING],
         .responseBodyTiming = performanceTimingMap_[RESPONSE_BODY_TIMING],
-        .totalTiming = performanceTimingMap_[RESPONSE_TOTAL_TIMING]
-    };
+        .totalTiming = performanceTimingMap_[RESPONSE_TOTAL_TIMING] };
     resp.performanceTiming = timing;
 }
 
-void RequestContext::SetMultipart(curl_mime *multipart)
+void RequestContext::SetMultipart(curl_mime* multipart)
 {
     multipart_ = multipart;
 }
@@ -335,18 +332,18 @@ bool RequestContext::IsDestroyed() const
     return isDestroyed_;
 }
 
-void RequestContext::SetCertsPath(std::vector<std::string> &&certPathList, const std::string &certFile)
+void RequestContext::SetCertsPath(std::vector<std::string>&& certPathList, const std::string& certFile)
 {
     certsPath_.certPathList = std::move(certPathList);
     certsPath_.certFile = certFile;
 }
 
-const CertsPath &RequestContext::GetCertsPath()
+const CertsPath& RequestContext::GetCertsPath()
 {
     return certsPath_;
 }
 
-void RequestContext::ParseParams(std::string url, CHttpRequestOptions *ops)
+void RequestContext::ParseParams(std::string url, CHttpRequestOptions* ops)
 {
     options.SetUrl(url);
     if (ops != nullptr) {
@@ -357,17 +354,17 @@ void RequestContext::ParseParams(std::string url, CHttpRequestOptions *ops)
         usingCache_ = ops->usingCache;
         if (ops->usingProtocol == static_cast<int32_t>(HttpProtocol::HTTP1_1) ||
             ops->usingProtocol == static_cast<int32_t>(HttpProtocol::HTTP2)) {
-                options.SetUsingProtocol(static_cast<HttpProtocol>(ops->usingProtocol));
-            }
+            options.SetUsingProtocol(static_cast<HttpProtocol>(ops->usingProtocol));
+        }
         if (ops->expectDataType != PROP_UNSET) {
             options.SetHttpDataType(static_cast<HttpDataType>(ops->expectDataType));
         }
         options.SetPriority(ops->priority);
         ParseUsingHttpProxy(ops->usingProxy, ops->usingDefaultProxy);
         if (ops->clientCert != nullptr) {
-            std::string certPath{ops->clientCert->certPath};
-            std::string certType{ops->clientCert->certType};
-            std::string keyPath{ops->clientCert->keyPath};
+            std::string certPath { ops->clientCert->certPath };
+            std::string certType { ops->clientCert->certType };
+            std::string keyPath { ops->clientCert->keyPath };
             SecureChar keyPasswd;
             if (ops->clientCert->keyPassword != nullptr) {
                 keyPasswd = SecureChar(ops->clientCert->keyPassword);
@@ -381,10 +378,10 @@ void RequestContext::ParseParams(std::string url, CHttpRequestOptions *ops)
         }
         ParseHeader(ops->header);
         if (ops->caPath != nullptr) {
-            options.SetCaPath(std::string{ops->caPath});
+            options.SetCaPath(std::string { ops->caPath });
         }
         if (ops->dnsOverHttps != nullptr) {
-            options.SetDohUrl(std::string{ops->dnsOverHttps});
+            options.SetDohUrl(std::string { ops->dnsOverHttps });
         }
         options.SetRangeNumber(ops->resumeFrom, ops->resumeTo);
         ParseDnsServers(ops->dnsServer);
@@ -397,13 +394,13 @@ void RequestContext::ParseUsingHttpProxy(CHttpProxy* proxy, bool useDefault)
 {
     if (proxy != nullptr) {
         options.SetUsingHttpProxyType(UsingHttpProxyType::USE_SPECIFIED);
-        std::string host{proxy->host};
+        std::string host { proxy->host };
         std::string exclusionList;
         for (int i = 0; i < proxy->exclusionListSize; i++) {
             if (i != 0) {
                 exclusionList = exclusionList + HTTP_PROXY_EXCLUSIONS_SEPARATOR;
             }
-            exclusionList += std::string{proxy->exclusionList[i]};
+            exclusionList += std::string { proxy->exclusionList[i] };
         }
         options.SetSpecifiedHttpProxy(host, proxy->port, exclusionList);
     } else {
@@ -421,8 +418,8 @@ void RequestContext::ParseHeader(CArrString header)
         options.SetHeader(CommonUtils::ToLower(HTTP_CONTENT_TYPE), HTTP_CONTENT_TYPE_JSON); // default
     }
     for (int i = 0; i < header.size; i += MAP_TUPLE_SIZE) {
-        std::string key{header.head[i]};
-        std::string value{header.head[i + 1]};
+        std::string key { header.head[i] };
+        std::string value { header.head[i + 1] };
         options.SetHeader(CommonUtils::ToLower(key), value);
     }
 }
@@ -435,7 +432,7 @@ void RequestContext::ParseDnsServers(CArrString dns)
     std::vector<std::string> dnsServers;
     uint32_t dnsSize = 0;
     for (uint32_t i = 0; i < dns.size && dnsSize < DNS_SERVER_SIZE; i++) {
-        std::string dnsServer{dns.head[i]};
+        std::string dnsServer { dns.head[i] };
         if (dnsServer.empty()) {
             continue;
         }
@@ -473,23 +470,23 @@ void RequestContext::ParseMultiFormData(CArrMultiFormData multi)
     for (int i = 0; i < multi.size; i++) {
         CMultiFormData from = multi.data[i];
         MultiFormData multiFormData;
-        multiFormData.name = std::string{from.name};
-        multiFormData.contentType = std::string{from.contentType};
+        multiFormData.name = std::string { from.name };
+        multiFormData.contentType = std::string { from.contentType };
         if (from.remoteFileName != nullptr) {
-            multiFormData.remoteFileName = std::string{from.remoteFileName};
+            multiFormData.remoteFileName = std::string { from.remoteFileName };
         }
         if (from.filePath != nullptr) {
-            multiFormData.filePath = std::string{from.filePath};
+            multiFormData.filePath = std::string { from.filePath };
         }
         if (from.data.size > 0) {
-            std::string data{from.data.head, from.data.head + from.data.size};
+            std::string data { from.data.head, from.data.head + from.data.size };
             multiFormData.data = data;
         }
         options.AddMultiFormData(multiFormData);
     }
 }
 
-void ParseSetCookie(CArrString &setCookie, HttpResponse &response)
+void ParseSetCookie(CArrString& setCookie, HttpResponse& response)
 {
     auto setCookieSize = response.GetsetCookie().size();
     if (setCookieSize > 0 && setCookieSize < RESPONSE_MAX_SIZE) {
@@ -499,7 +496,7 @@ void ParseSetCookie(CArrString &setCookie, HttpResponse &response)
         }
         setCookie.size = static_cast<int64_t>(setCookieSize);
         int i = 0;
-        for (const auto &cookie : response.GetsetCookie()) {
+        for (const auto& cookie : response.GetsetCookie()) {
             setCookie.head[i] = MallocCString(cookie);
             i++;
         }
@@ -510,13 +507,13 @@ void RequestContext::SendResponse()
 {
     CHttpResponse resp = { .errCode = 0,
         .errMsg = nullptr,
-        .result = { .head = nullptr, .size = 0},
+        .result = { .head = nullptr, .size = 0 },
         .resultType = 2,
         .responseCode = 0,
-        .header = CArrString{ .head = nullptr, .size = 0 },
+        .header = CArrString { .head = nullptr, .size = 0 },
         .cookies = nullptr,
-        .setCookie = CArrString{ .head = nullptr, .size = 0 },
-        .performanceTiming = CPerformanceTiming{}};
+        .setCookie = CArrString { .head = nullptr, .size = 0 },
+        .performanceTiming = CPerformanceTiming {} };
     if (IsExecOK()) {
         resp.responseCode = response.GetResponseCode();
         if (!IsRequestInStream()) {
@@ -539,7 +536,7 @@ void RequestContext::SendResponse()
     respCallback(resp);
 }
 
-RequestContext* HttpRequestProxy::Request(std::string url, CHttpRequestOptions *ops, bool isInStream)
+RequestContext* HttpRequestProxy::Request(std::string url, CHttpRequestOptions* ops, bool isInStream)
 {
     if (!NetHttpClientExec::Initialize()) {
         return nullptr;

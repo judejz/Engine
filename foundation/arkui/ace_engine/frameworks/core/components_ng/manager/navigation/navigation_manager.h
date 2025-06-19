@@ -35,6 +35,7 @@ struct NavigationInfo {
 };
 class NavigationManager : public virtual AceType {
     DECLARE_ACE_TYPE(NavigationManager, AceType);
+
 public:
     using DumpLogDepth = int;
     using DumpCallback = std::function<void(DumpLogDepth)>;
@@ -78,7 +79,7 @@ private:
         int32_t depth;
 
         DumpMapKey(int32_t n, int32_t d) : nodeId(n), depth(d) {}
-        bool operator< (const DumpMapKey& o) const
+        bool operator<(const DumpMapKey& o) const
         {
             if (depth != o.depth) {
                 return depth < o.depth;

@@ -29,8 +29,7 @@ bool CreateOrSetModifierValue(std::shared_ptr<Rosen::RSAnimatableProperty<T>>& p
     return false;
 }
 
-void AddOrChangeScaleModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
-    std::shared_ptr<Rosen::RSScaleModifier>& modifier,
+void AddOrChangeScaleModifier(std::shared_ptr<Rosen::RSNode>& rsNode, std::shared_ptr<Rosen::RSScaleModifier>& modifier,
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value)
 {
     bool isCreate = CreateOrSetModifierValue(property, value);
@@ -41,8 +40,7 @@ void AddOrChangeScaleModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
     }
 }
 
-void AddOrChangeSkewModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
-    std::shared_ptr<Rosen::RSSkewModifier>& modifier,
+void AddOrChangeSkewModifier(std::shared_ptr<Rosen::RSNode>& rsNode, std::shared_ptr<Rosen::RSSkewModifier>& modifier,
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value)
 {
     bool isCreate = CreateOrSetModifierValue(property, value);
@@ -53,8 +51,7 @@ void AddOrChangeSkewModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
     }
 }
 
-void AddOrChangePivotModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
-    std::shared_ptr<Rosen::RSPivotModifier>& modifier,
+void AddOrChangePivotModifier(std::shared_ptr<Rosen::RSNode>& rsNode, std::shared_ptr<Rosen::RSPivotModifier>& modifier,
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value)
 {
     bool isCreate = CreateOrSetModifierValue(property, value);

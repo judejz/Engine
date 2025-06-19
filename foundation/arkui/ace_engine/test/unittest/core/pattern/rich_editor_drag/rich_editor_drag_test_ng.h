@@ -28,7 +28,7 @@
 namespace OHOS::Ace::NG {
 class RichEditorDragTestNG : public TestNG {
 public:
-    using Callback = std::function<void (RichEditorModelNG& model)>;
+    using Callback = std::function<void(RichEditorModelNG& model)>;
     static void SetUpTestSuite();
     static void TearDownTestSuite();
     void SetUp() override;

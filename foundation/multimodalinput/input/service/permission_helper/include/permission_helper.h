@@ -23,6 +23,7 @@ namespace OHOS {
 namespace MMI {
 class PermissionHelper final {
     DECLARE_DELAYED_SINGLETON(PermissionHelper);
+
 public:
     static const uint32_t APL_NORMAL = 1 << OHOS::Security::AccessToken::APL_NORMAL;
     static const uint32_t APL_SYSTEM_BASIC = 1 << OHOS::Security::AccessToken::APL_SYSTEM_BASIC;

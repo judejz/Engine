@@ -66,55 +66,50 @@ class VSyncGeneratorTestCallback : public VSyncGenerator::Callback {
 public:
     void OnVSyncEvent(int64_t now, int64_t period, uint32_t refreshRate, VSyncMode vsyncMode) override;
     void OnPhaseOffsetChanged(int64_t phaseOffset) override;
-    void OnConnsRefreshRateChanged(const std::vector<std::pair<uint64_t, uint32_t>> &refreshRates) override;
+    void OnConnsRefreshRateChanged(const std::vector<std::pair<uint64_t, uint32_t>>& refreshRates) override;
 };
 
-void VSyncGeneratorTestCallback::OnVSyncEvent(int64_t now, int64_t period, uint32_t refreshRate, VSyncMode vsyncMode)
-{
-}
+void VSyncGeneratorTestCallback::OnVSyncEvent(int64_t now, int64_t period, uint32_t refreshRate, VSyncMode vsyncMode) {}
 
-void VSyncGeneratorTestCallback::OnPhaseOffsetChanged(int64_t phaseOffset)
-{
-}
+void VSyncGeneratorTestCallback::OnPhaseOffsetChanged(int64_t phaseOffset) {}
 
 void VSyncGeneratorTestCallback::OnConnsRefreshRateChanged(
-    const std::vector<std::pair<uint64_t, uint32_t>> &refreshRates)
-{
-}
+    const std::vector<std::pair<uint64_t, uint32_t>>& refreshRates)
+{}
 
 namespace {
 /*
-* Function: UpdateMode001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call UpdateMode
+ * Function: UpdateMode001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call UpdateMode
  */
-HWTEST_F(VSyncGeneratorTest, UpdateMode001, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, UpdateMode001, Function | MediumTest | Level0)
 {
     ASSERT_EQ(VSyncGeneratorTest::vsyncGenerator_->UpdateMode(2, 0, 0), VSYNC_ERROR_OK);
 }
 
 /*
-* Function: UpdateMode002
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call UpdateMode
+ * Function: UpdateMode002
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call UpdateMode
  */
-HWTEST_F(VSyncGeneratorTest, UpdateMode002, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, UpdateMode002, Function | MediumTest | Level0)
 {
     ASSERT_EQ(VSyncGeneratorTest::vsyncGenerator_->UpdateMode(2, 0, -1), VSYNC_ERROR_INVALID_ARGUMENTS);
 }
 
 /*
-* Function: UpdateMode003
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call UpdateMode
+ * Function: UpdateMode003
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call UpdateMode
  */
-HWTEST_F(VSyncGeneratorTest, UpdateMode003, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, UpdateMode003, Function | MediumTest | Level0)
 {
     VSyncGeneratorTest::vsyncGenerator_->SetVSyncMode(VSYNC_MODE_LTPO);
     ASSERT_EQ(VSyncGeneratorTest::vsyncGenerator_->UpdateMode(0, 0, 0), VSYNC_ERROR_OK);
@@ -123,38 +118,38 @@ HWTEST_F(VSyncGeneratorTest, UpdateMode003, Function | MediumTest| Level0)
 }
 
 /*
-* Function: AddListener001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AddListener
+ * Function: AddListener001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AddListener
  */
-HWTEST_F(VSyncGeneratorTest, AddListener001, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, AddListener001, Function | MediumTest | Level0)
 {
     sptr<VSyncGeneratorTestCallback> callback1 = new VSyncGeneratorTestCallback;
     ASSERT_EQ(VSyncGeneratorTest::vsyncGenerator_->AddListener(2, callback1), VSYNC_ERROR_OK);
 }
 
 /*
-* Function: AddListener002
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AddListener
+ * Function: AddListener002
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AddListener
  */
-HWTEST_F(VSyncGeneratorTest, AddListener002, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, AddListener002, Function | MediumTest | Level0)
 {
     ASSERT_EQ(VSyncGeneratorTest::vsyncGenerator_->AddListener(2, nullptr), VSYNC_ERROR_INVALID_ARGUMENTS);
 }
 
 /*
-* Function: AddListener003
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AddListener
+ * Function: AddListener003
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AddListener
  */
-HWTEST_F(VSyncGeneratorTest, AddListener003, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, AddListener003, Function | MediumTest | Level0)
 {
     VSyncGeneratorTest::vsyncGenerator_->SetVSyncMode(VSYNC_MODE_LTPO);
     VSyncGeneratorTest::vsyncGenerator_->UpdateMode(2, 0, 0);
@@ -163,13 +158,13 @@ HWTEST_F(VSyncGeneratorTest, AddListener003, Function | MediumTest| Level0)
 }
 
 /*
-* Function: RemoveListener001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RemoveListener
+ * Function: RemoveListener001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RemoveListener
  */
-HWTEST_F(VSyncGeneratorTest, RemoveListener001, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, RemoveListener001, Function | MediumTest | Level0)
 {
     sptr<VSyncGeneratorTestCallback> callback2 = new VSyncGeneratorTestCallback;
     VSyncGeneratorTest::vsyncGenerator_->AddListener(2, callback2);
@@ -177,25 +172,25 @@ HWTEST_F(VSyncGeneratorTest, RemoveListener001, Function | MediumTest| Level0)
 }
 
 /*
-* Function: RemoveListener002
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RemoveListener
+ * Function: RemoveListener002
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RemoveListener
  */
-HWTEST_F(VSyncGeneratorTest, RemoveListener002, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, RemoveListener002, Function | MediumTest | Level0)
 {
     ASSERT_EQ(VSyncGeneratorTest::vsyncGenerator_->RemoveListener(nullptr), VSYNC_ERROR_INVALID_ARGUMENTS);
 }
 
 /*
-* Function: RemoveListener003
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RemoveListener
+ * Function: RemoveListener003
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RemoveListener
  */
-HWTEST_F(VSyncGeneratorTest, RemoveListener003, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, RemoveListener003, Function | MediumTest | Level0)
 {
     sptr<VSyncGeneratorTestCallback> callback3 = new VSyncGeneratorTestCallback;
     VSyncGeneratorTest::vsyncGenerator_->AddListener(2, callback3);
@@ -204,13 +199,13 @@ HWTEST_F(VSyncGeneratorTest, RemoveListener003, Function | MediumTest| Level0)
 }
 
 /*
-* Function: ChangePhaseOffset001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call ChangePhaseOffset
+ * Function: ChangePhaseOffset001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ChangePhaseOffset
  */
-HWTEST_F(VSyncGeneratorTest, ChangePhaseOffset001, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, ChangePhaseOffset001, Function | MediumTest | Level0)
 {
     sptr<VSyncGeneratorTestCallback> callback5 = new VSyncGeneratorTestCallback;
     VSyncGeneratorTest::vsyncGenerator_->AddListener(2, callback5);
@@ -218,25 +213,25 @@ HWTEST_F(VSyncGeneratorTest, ChangePhaseOffset001, Function | MediumTest| Level0
 }
 
 /*
-* Function: ChangePhaseOffset002
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call ChangePhaseOffset
+ * Function: ChangePhaseOffset002
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ChangePhaseOffset
  */
-HWTEST_F(VSyncGeneratorTest, ChangePhaseOffset002, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, ChangePhaseOffset002, Function | MediumTest | Level0)
 {
     ASSERT_EQ(VSyncGeneratorTest::vsyncGenerator_->ChangePhaseOffset(nullptr, 1), VSYNC_ERROR_INVALID_ARGUMENTS);
 }
 
 /*
-* Function: ChangePhaseOffset003
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call ChangePhaseOffset
+ * Function: ChangePhaseOffset003
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ChangePhaseOffset
  */
-HWTEST_F(VSyncGeneratorTest, ChangePhaseOffset003, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, ChangePhaseOffset003, Function | MediumTest | Level0)
 {
     sptr<VSyncGeneratorTestCallback> callback6 = new VSyncGeneratorTestCallback;
     VSyncGeneratorTest::vsyncGenerator_->AddListener(2, callback6);
@@ -245,13 +240,13 @@ HWTEST_F(VSyncGeneratorTest, ChangePhaseOffset003, Function | MediumTest| Level0
 }
 
 /*
-* Function: expectNextVsyncTimeTest001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Test expectNextVsyncTime 0
+ * Function: expectNextVsyncTimeTest001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Test expectNextVsyncTime 0
  */
-HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest001, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest001, Function | MediumTest | Level0)
 {
     int64_t period = 8333333; // 8333333ns
     int64_t referenceTime = SystemTime();
@@ -266,13 +261,13 @@ HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest001, Function | MediumTest| 
 }
 
 /*
-* Function: expectNextVsyncTimeTest002
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Test expectNextVsyncTime -1
+ * Function: expectNextVsyncTimeTest002
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Test expectNextVsyncTime -1
  */
-HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest002, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest002, Function | MediumTest | Level0)
 {
     int64_t period = 8333333; // 8333333ns
     int64_t referenceTime = SystemTime();
@@ -287,13 +282,13 @@ HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest002, Function | MediumTest| 
 }
 
 /*
-* Function: expectNextVsyncTimeTest003
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Test expectNextVsyncTime earlier than referenceTime.
+ * Function: expectNextVsyncTimeTest003
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Test expectNextVsyncTime earlier than referenceTime.
  */
-HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest003, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest003, Function | MediumTest | Level0)
 {
     int64_t period = 8333333; // 8333333ns
     int64_t referenceTime = SystemTime();
@@ -308,13 +303,13 @@ HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest003, Function | MediumTest| 
 }
 
 /*
-* Function: expectNextVsyncTimeTest004
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Test expectNextVsyncTime current system time.
+ * Function: expectNextVsyncTimeTest004
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Test expectNextVsyncTime current system time.
  */
-HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest004, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest004, Function | MediumTest | Level0)
 {
     int64_t period = 8333333; // 8333333ns
     int64_t referenceTime = SystemTime();
@@ -330,13 +325,13 @@ HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest004, Function | MediumTest| 
 }
 
 /*
-* Function: expectNextVsyncTimeTest005
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Test expectNextVsyncTime current system time plus 5ms.
+ * Function: expectNextVsyncTimeTest005
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Test expectNextVsyncTime current system time plus 5ms.
  */
-HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest005, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest005, Function | MediumTest | Level0)
 {
     int64_t period = 8333333; // 8333333ns
     int64_t referenceTime = SystemTime();
@@ -352,13 +347,13 @@ HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest005, Function | MediumTest| 
 }
 
 /*
-* Function: expectNextVsyncTimeTest006
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Test expectNextVsyncTime current system time plus 5.5ms.
+ * Function: expectNextVsyncTimeTest006
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Test expectNextVsyncTime current system time plus 5.5ms.
  */
-HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest006, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest006, Function | MediumTest | Level0)
 {
     int64_t period = 8333333; // 8333333ns
     int64_t referenceTime = SystemTime();
@@ -374,13 +369,13 @@ HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest006, Function | MediumTest| 
 }
 
 /*
-* Function: expectNextVsyncTimeTest007
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Test expectNextVsyncTime current system time plus 90ms.
+ * Function: expectNextVsyncTimeTest007
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Test expectNextVsyncTime current system time plus 90ms.
  */
-HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest007, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest007, Function | MediumTest | Level0)
 {
     int64_t period = 8333333; // 8333333ns
     int64_t referenceTime = SystemTime();
@@ -396,13 +391,13 @@ HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest007, Function | MediumTest| 
 }
 
 /*
-* Function: expectNextVsyncTimeTest008
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Test expectNextVsyncTime current system time plus 110ms.
+ * Function: expectNextVsyncTimeTest008
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Test expectNextVsyncTime current system time plus 110ms.
  */
-HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest008, Function | MediumTest| Level0)
+HWTEST_F(VSyncGeneratorTest, expectNextVsyncTimeTest008, Function | MediumTest | Level0)
 {
     int64_t period = 8333333; // 8333333ns
     int64_t referenceTime = SystemTime();

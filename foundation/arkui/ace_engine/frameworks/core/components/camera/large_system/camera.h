@@ -35,8 +35,9 @@ public:
     using PrepareEventListener = std::function<void()>;
 
     Camera(int64_t textureId, const WeakPtr<PipelineContext>& context, ErrorCallback&& onError,
-        DevicePosition devicePosition) : Resource("camera", context, std::move(onError)),
-        textureId_(textureId), devicePosition_(devicePosition) {}
+        DevicePosition devicePosition)
+        : Resource("camera", context, std::move(onError)), textureId_(textureId), devicePosition_(devicePosition)
+    {}
     ~Camera() override = default;
 
     void Release(const std::function<void(bool)>& onRelease = nullptr) override;

@@ -25,8 +25,8 @@ constexpr int32_t EVENT_REPORT_COUNTS { 50 };
 constexpr int64_t EVENT_REPORT_TIMES { 20 };
 } // namespace
 
-int32_t ProcessingKeyboardDevice::TransformJsonDataToInputData(const DeviceItem& fingerEventArrays,
-    InputEventArray& inputEventArray)
+int32_t ProcessingKeyboardDevice::TransformJsonDataToInputData(
+    const DeviceItem& fingerEventArrays, InputEventArray& inputEventArray)
 {
     CALL_DEBUG_ENTER;
     std::vector<DeviceEvent> inputData = fingerEventArrays.events;
@@ -42,10 +42,10 @@ int32_t ProcessingKeyboardDevice::TransformJsonDataToInputData(const DeviceItem&
     return RET_OK;
 }
 
-void ProcessingKeyboardDevice::TransformKeyBoardEventToInputEvent(const std::vector<KeyBoardEvent>& keyBoardEventArray,
-                                                                  InputEventArray& inputEventArray)
+void ProcessingKeyboardDevice::TransformKeyBoardEventToInputEvent(
+    const std::vector<KeyBoardEvent>& keyBoardEventArray, InputEventArray& inputEventArray)
 {
-    for (const auto &item : keyBoardEventArray) {
+    for (const auto& item : keyBoardEventArray) {
         if (item.eventType == "KEY_EVENT_PRESS") {
             TransformKeyPressEvent(item, inputEventArray);
         } else if (item.eventType == "KEY_EVENT_RELEASE") {
@@ -60,11 +60,11 @@ void ProcessingKeyboardDevice::TransformKeyBoardEventToInputEvent(const std::vec
     }
 }
 
-int32_t ProcessingKeyboardDevice::AnalysisKeyBoardEvent(const std::vector<DeviceEvent>& inputData,
-                                                        std::vector<KeyBoardEvent>& keyBoardEventArray)
+int32_t ProcessingKeyboardDevice::AnalysisKeyBoardEvent(
+    const std::vector<DeviceEvent>& inputData, std::vector<KeyBoardEvent>& keyBoardEventArray)
 {
     KeyBoardEvent keyBoardEvent = {};
-    for (const auto &item : inputData) {
+    for (const auto& item : inputData) {
         keyBoardEvent = {};
         keyBoardEvent.eventType = item.eventType;
         keyBoardEvent.keyValue = item.keyValue;
@@ -75,16 +75,16 @@ int32_t ProcessingKeyboardDevice::AnalysisKeyBoardEvent(const std::vector<Device
     return RET_OK;
 }
 
-void ProcessingKeyboardDevice::TransformKeyPressEvent(const KeyBoardEvent& keyBoardEvent,
-                                                      InputEventArray& inputEventArray)
+void ProcessingKeyboardDevice::TransformKeyPressEvent(
+    const KeyBoardEvent& keyBoardEvent, InputEventArray& inputEventArray)
 {
     uint16_t keyValue = static_cast<uint16_t>(keyBoardEvent.keyValue);
     SetKeyPressEvent(inputEventArray, keyBoardEvent.blockTime, keyValue);
     SetSynReport(inputEventArray);
 }
 
-void ProcessingKeyboardDevice::TransformKeyLongPressEvent(const KeyBoardEvent& keyBoardEvent,
-                                                          InputEventArray& inputEventArray)
+void ProcessingKeyboardDevice::TransformKeyLongPressEvent(
+    const KeyBoardEvent& keyBoardEvent, InputEventArray& inputEventArray)
 {
     uint16_t keyValue = static_cast<uint16_t>(keyBoardEvent.keyValue);
     SetKeyPressEvent(inputEventArray, EVENT_REPORT_TIMES, keyValue);
@@ -99,16 +99,16 @@ void ProcessingKeyboardDevice::TransformKeyLongPressEvent(const KeyBoardEvent& k
     SetSynReport(inputEventArray);
 }
 
-void ProcessingKeyboardDevice::TransformKeyReleaseEvent(const KeyBoardEvent& keyBoardEvent,
-                                                        InputEventArray& inputEventArray)
+void ProcessingKeyboardDevice::TransformKeyReleaseEvent(
+    const KeyBoardEvent& keyBoardEvent, InputEventArray& inputEventArray)
 {
     uint16_t keyValue = static_cast<uint16_t>(keyBoardEvent.keyValue);
     SetKeyReleaseEvent(inputEventArray, keyBoardEvent.blockTime, keyValue);
     SetSynReport(inputEventArray);
 }
 
-void ProcessingKeyboardDevice::TransformKeyClickEvent(const KeyBoardEvent& keyBoardEvent,
-                                                      InputEventArray& inputEventArray)
+void ProcessingKeyboardDevice::TransformKeyClickEvent(
+    const KeyBoardEvent& keyBoardEvent, InputEventArray& inputEventArray)
 {
     uint16_t keyValue = static_cast<uint16_t>(keyBoardEvent.keyValue);
     SetKeyPressEvent(inputEventArray, keyBoardEvent.blockTime, keyValue);

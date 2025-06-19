@@ -28,7 +28,7 @@ bool ConnectReqParcel::Marshalling(Parcel& out) const
     return out.WriteString(data.clientName);
 }
 
-ConnectReqParcel *ConnectReqParcel::Unmarshalling(Parcel& in)
+ConnectReqParcel* ConnectReqParcel::Unmarshalling(Parcel& in)
 {
     auto* request = new (std::nothrow) ConnectReqParcel();
     if (request == nullptr) {

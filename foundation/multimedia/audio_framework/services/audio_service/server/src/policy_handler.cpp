@@ -30,7 +30,7 @@ namespace AudioStandard {
 namespace {
 const uint32_t FIRST_SESSIONID = 100000;
 constexpr uint32_t MAX_VALID_SESSIONID = UINT32_MAX - FIRST_SESSIONID;
-}
+} // namespace
 
 PolicyHandler& PolicyHandler::GetInstance()
 {
@@ -52,7 +52,7 @@ PolicyHandler::~PolicyHandler()
     AUDIO_INFO_LOG("~PolicyHandler()");
 }
 
-void PolicyHandler::Dump(std::string &dumpString)
+void PolicyHandler::Dump(std::string& dumpString)
 {
     AUDIO_INFO_LOG("PolicyHandler dump begin");
     if (iPolicyProvider_ == nullptr || policyVolumeMap_ == nullptr || volumeVector_ == nullptr) {
@@ -86,7 +86,7 @@ bool PolicyHandler::ConfigPolicyProvider(const sptr<IPolicyProviderIpc> policyPr
     return ret;
 }
 
-bool PolicyHandler::GetProcessDeviceInfo(const AudioProcessConfig &config, DeviceInfo &deviceInfo)
+bool PolicyHandler::GetProcessDeviceInfo(const AudioProcessConfig& config, DeviceInfo& deviceInfo)
 {
     // send the config to AudioPolicyServer and get the device info.
     CHECK_AND_RETURN_RET_LOG(iPolicyProvider_ != nullptr, false, "GetProcessDeviceInfo failed with null provider.");
@@ -99,12 +99,12 @@ bool PolicyHandler::InitVolumeMap()
 {
     CHECK_AND_RETURN_RET_LOG(iPolicyProvider_ != nullptr, false, "InitVolumeMap failed with null provider.");
     iPolicyProvider_->InitSharedVolume(policyVolumeMap_);
-    CHECK_AND_RETURN_RET_LOG((policyVolumeMap_ != nullptr && policyVolumeMap_->GetBase() != nullptr), false,
-        "InitSharedVolume failed.");
+    CHECK_AND_RETURN_RET_LOG(
+        (policyVolumeMap_ != nullptr && policyVolumeMap_->GetBase() != nullptr), false, "InitSharedVolume failed.");
     size_t mapSize = IPolicyProvider::GetVolumeVectorSize() * sizeof(Volume);
     CHECK_AND_RETURN_RET_LOG(policyVolumeMap_->GetSize() == mapSize, false,
         "InitSharedVolume get error size:%{public}zu, target:%{public}zu", policyVolumeMap_->GetSize(), mapSize);
-    volumeVector_ = reinterpret_cast<Volume *>(policyVolumeMap_->GetBase());
+    volumeVector_ = reinterpret_cast<Volume*>(policyVolumeMap_->GetBase());
     AUDIO_INFO_LOG("InitSharedVolume success.");
     return true;
 }
@@ -146,10 +146,10 @@ AudioVolumeType PolicyHandler::GetVolumeTypeFromStreamType(AudioStreamType strea
     }
 }
 
-bool PolicyHandler::GetSharedVolume(AudioVolumeType streamType, DeviceType deviceType, Volume &vol)
+bool PolicyHandler::GetSharedVolume(AudioVolumeType streamType, DeviceType deviceType, Volume& vol)
 {
-    CHECK_AND_RETURN_RET_LOG((iPolicyProvider_ != nullptr && volumeVector_ != nullptr), false,
-        "GetSharedVolume failed not configed");
+    CHECK_AND_RETURN_RET_LOG(
+        (iPolicyProvider_ != nullptr && volumeVector_ != nullptr), false, "GetSharedVolume failed not configed");
     size_t index = 0;
     if (!IPolicyProvider::GetVolumeIndex(streamType, GetVolumeGroupForDevice(deviceType), index) ||
         index >= IPolicyProvider::GetVolumeVectorSize()) {
@@ -167,7 +167,7 @@ void PolicyHandler::SetActiveOutputDevice(DeviceType deviceType)
     deviceType_ = deviceType;
 }
 
-std::atomic<uint32_t> g_sessionId = {FIRST_SESSIONID}; // begin at 100000
+std::atomic<uint32_t> g_sessionId = { FIRST_SESSIONID }; // begin at 100000
 
 uint32_t PolicyHandler::GenerateSessionId(int32_t uid)
 {
@@ -185,15 +185,15 @@ DeviceType PolicyHandler::GetActiveOutPutDevice()
     return deviceType_;
 }
 
-int32_t PolicyHandler::SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig &config)
+int32_t PolicyHandler::SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig& config)
 {
     CHECK_AND_RETURN_RET_LOG(iPolicyProvider_ != nullptr, ERROR, "iPolicyProvider_ is nullptr");
     int32_t ret = iPolicyProvider_->SetWakeUpAudioCapturerFromAudioServer(config);
     return ret;
 }
 
-int32_t PolicyHandler::NotifyCapturerAdded(AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo,
-    uint32_t sessionId)
+int32_t PolicyHandler::NotifyCapturerAdded(
+    AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo, uint32_t sessionId)
 {
     CHECK_AND_RETURN_RET_LOG(iPolicyProvider_ != nullptr, ERROR, "iPolicyProvider_ is nullptr");
     return iPolicyProvider_->NotifyCapturerAdded(capturerInfo, streamInfo, sessionId);

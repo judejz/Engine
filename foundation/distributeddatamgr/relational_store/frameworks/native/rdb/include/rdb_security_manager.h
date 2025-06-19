@@ -46,12 +46,12 @@ public:
     ~RdbPassword();
 
     bool isKeyExpired = false;
-    bool operator==(const RdbPassword &input) const;
-    bool operator!=(const RdbPassword &input) const;
+    bool operator==(const RdbPassword& input) const;
+    bool operator!=(const RdbPassword& input) const;
 
     size_t GetSize() const;
-    const uint8_t *GetData() const;
-    int SetValue(const uint8_t *inputData, size_t inputSize);
+    const uint8_t* GetData() const;
+    int SetValue(const uint8_t* inputData, size_t inputSize);
     int Clear();
     bool IsValid() const;
 
@@ -63,16 +63,12 @@ private:
 
 class RdbSecurityManager {
 public:
-    enum KeyFileType : int32_t {
-        PUB_KEY_FILE = 0,
-        PUB_KEY_FILE_NEW_KEY,
-        PUB_KEY_FILE_BUTT
-    };
+    enum KeyFileType : int32_t { PUB_KEY_FILE = 0, PUB_KEY_FILE_NEW_KEY, PUB_KEY_FILE_BUTT };
     class KeyFiles {
     public:
-        KeyFiles(const std::string &dbPath, bool openFile = true);
+        KeyFiles(const std::string& dbPath, bool openFile = true);
         ~KeyFiles();
-        const std::string &GetKeyFile(KeyFileType type);
+        const std::string& GetKeyFile(KeyFileType type);
         int32_t DestroyLock();
         int32_t Lock();
         int32_t Unlock();
@@ -82,47 +78,47 @@ public:
         std::string lock_;
         std::string keys_[PUB_KEY_FILE_BUTT];
     };
-    static RdbSecurityManager &GetInstance();
-    int32_t Init(const std::string &bundleName);
+    static RdbSecurityManager& GetInstance();
+    int32_t Init(const std::string& bundleName);
 
-    RdbPassword GetRdbPassword(const std::string &dbPath, KeyFileType keyFileType);
-    void DelAllKeyFiles(const std::string &dbPath);
-    void DelKeyFile(const std::string &dbPath, KeyFileType keyFileType);
-    void ChangeKeyFile(const std::string &dbPath);
-    int32_t RestoreKeyFile(const std::string &dbPath, const std::vector<uint8_t> &key);
-    bool IsKeyFileExists(const std::string &dbPath, KeyFileType keyFileType);
+    RdbPassword GetRdbPassword(const std::string& dbPath, KeyFileType keyFileType);
+    void DelAllKeyFiles(const std::string& dbPath);
+    void DelKeyFile(const std::string& dbPath, KeyFileType keyFileType);
+    void ChangeKeyFile(const std::string& dbPath);
+    int32_t RestoreKeyFile(const std::string& dbPath, const std::vector<uint8_t>& key);
+    bool IsKeyFileExists(const std::string& dbPath, KeyFileType keyFileType);
 
 private:
     RdbSecurityManager();
     ~RdbSecurityManager();
 
     bool HasRootKey();
-    int GenerateRootKey(const std::vector<uint8_t> &rootKeyAlias);
-    int32_t CheckRootKeyExists(std::vector<uint8_t> &rootKeyAlias);
-    std::vector<uint8_t> EncryptWorkKey(std::vector<uint8_t> &key);
-    bool DecryptWorkKey(std::vector<uint8_t> &source, std::vector<uint8_t> &key);
-    std::vector<uint8_t> GenerateRootKeyAlias(const std::string &bundleName);
-    static bool InitPath(const std::string &fileDir);
+    int GenerateRootKey(const std::vector<uint8_t>& rootKeyAlias);
+    int32_t CheckRootKeyExists(std::vector<uint8_t>& rootKeyAlias);
+    std::vector<uint8_t> EncryptWorkKey(std::vector<uint8_t>& key);
+    bool DecryptWorkKey(std::vector<uint8_t>& source, std::vector<uint8_t>& key);
+    std::vector<uint8_t> GenerateRootKeyAlias(const std::string& bundleName);
+    static bool InitPath(const std::string& fileDir);
     std::vector<uint8_t> GenerateRandomNum(int32_t len);
-    bool SaveSecretKeyToFile(const std::string &keyFile, const std::vector<uint8_t> &workey = {});
-    bool SaveSecretKeyToDisk(const std::string &keyPath, RdbSecretKeyData &keyData);
-    RdbPassword LoadSecretKeyFromFile(const std::string &keyFile);
-    bool LoadSecretKeyFromDisk(const std::string &keyPath, RdbSecretKeyData &keyData);
-    bool IsKeyFileEmpty(const std::string &keyFile);
-    static bool IsKeyExpired(const time_t &createTime) ;
-    int32_t HksLoopUpdate(const struct HksBlob *handle, const struct HksParamSet *paramSet,
-        const struct HksBlob *inData, struct HksBlob *outData);
-    int32_t HksEncryptThreeStage(const struct HksBlob *keyAlias, const struct HksParamSet *paramSet,
-        const struct HksBlob *plainText, struct HksBlob *cipherText);
-    int32_t HksDecryptThreeStage(const struct HksBlob *keyAlias, const struct HksParamSet *paramSet,
-        const struct HksBlob *cipherText, struct HksBlob *plainText);
+    bool SaveSecretKeyToFile(const std::string& keyFile, const std::vector<uint8_t>& workey = {});
+    bool SaveSecretKeyToDisk(const std::string& keyPath, RdbSecretKeyData& keyData);
+    RdbPassword LoadSecretKeyFromFile(const std::string& keyFile);
+    bool LoadSecretKeyFromDisk(const std::string& keyPath, RdbSecretKeyData& keyData);
+    bool IsKeyFileEmpty(const std::string& keyFile);
+    static bool IsKeyExpired(const time_t& createTime);
+    int32_t HksLoopUpdate(const struct HksBlob* handle, const struct HksParamSet* paramSet,
+        const struct HksBlob* inData, struct HksBlob* outData);
+    int32_t HksEncryptThreeStage(const struct HksBlob* keyAlias, const struct HksParamSet* paramSet,
+        const struct HksBlob* plainText, struct HksBlob* cipherText);
+    int32_t HksDecryptThreeStage(const struct HksBlob* keyAlias, const struct HksParamSet* paramSet,
+        const struct HksBlob* cipherText, struct HksBlob* plainText);
 
-    static constexpr char const *SUFFIX_KEY_LOCK = ".key_lock";
-    static constexpr char const *SUFFIX_PUB_KEY = ".pub_key";
-    static constexpr char const *SUFFIX_PUB_KEY_NEW = ".pub_key.new";
-    static constexpr const char *RDB_ROOT_KEY_ALIAS_PREFIX = "DistributedDataRdb";
-    static constexpr const char *RDB_HKS_BLOB_TYPE_NONCE = "Z5s0Bo571Koq";
-    static constexpr const char *RDB_HKS_BLOB_TYPE_AAD = "RdbClientAAD";
+    static constexpr char const* SUFFIX_KEY_LOCK = ".key_lock";
+    static constexpr char const* SUFFIX_PUB_KEY = ".pub_key";
+    static constexpr char const* SUFFIX_PUB_KEY_NEW = ".pub_key.new";
+    static constexpr const char* RDB_ROOT_KEY_ALIAS_PREFIX = "DistributedDataRdb";
+    static constexpr const char* RDB_HKS_BLOB_TYPE_NONCE = "Z5s0Bo571Koq";
+    static constexpr const char* RDB_HKS_BLOB_TYPE_AAD = "RdbClientAAD";
     static constexpr uint32_t TIMES = 4;
     static constexpr uint32_t MAX_UPDATE_SIZE = 64;
     static constexpr uint32_t MAX_OUTDATA_SIZE = MAX_UPDATE_SIZE * TIMES;

@@ -37,8 +37,8 @@ string g_storePath;
 string g_tableName { "data" };
 
 const vector<uint8_t> BLOB_VALUE { 'a', 'b', 'l', 'o', 'b', '\0', 'e', 'n', 'd' };
-const double DOUBLE_VALUE = 1.123456;  // 1.123456 for test
-const int64_t INT64_VALUE = 123456;  // 123456 for test
+const double DOUBLE_VALUE = 1.123456; // 1.123456 for test
+const int64_t INT64_VALUE = 123456;   // 123456 for test
 const std::string STR_VALUE = "I'm a string.";
 
 DataValue g_blobValue;
@@ -49,7 +49,7 @@ DataValue g_strValue;
 
 void InitGlobalValue()
 {
-    Blob *blob = new (std::nothrow) Blob();
+    Blob* blob = new (std::nothrow) Blob();
     blob->WriteBlob(BLOB_VALUE.data(), BLOB_VALUE.size());
     g_blobValue.Set(blob);
 
@@ -60,7 +60,7 @@ void InitGlobalValue()
 
 void CreateDBAndTable()
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     int errCode = sqlite3_open(g_storePath.c_str(), &db);
     if (errCode != SQLITE_OK) {
         LOGE("open db failed:%d", errCode);
@@ -68,10 +68,10 @@ void CreateDBAndTable()
         return;
     }
 
-    const string sql =
-        "PRAGMA journal_mode=WAL;"
-        "CREATE TABLE " + g_tableName + "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
-    char *zErrMsg = nullptr;
+    const string sql = "PRAGMA journal_mode=WAL;"
+                       "CREATE TABLE " +
+                       g_tableName + "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
+    char* zErrMsg = nullptr;
     errCode = sqlite3_exec(db, sql.c_str(), nullptr, nullptr, &zErrMsg);
     if (errCode != SQLITE_OK) {
         LOGE("sql error:%s", zErrMsg);
@@ -79,7 +79,7 @@ void CreateDBAndTable()
     }
     sqlite3_close(db);
 }
-}
+} // namespace
 
 class DistributedDBRelationalResultSetTest : public testing::Test {
 public:
@@ -121,8 +121,8 @@ void DistributedDBRelationalResultSetTest::TearDown(void)
  */
 HWTEST_F(DistributedDBRelationalResultSetTest, SerializeAndDeserialize, TestSize.Level1)
 {
-    RowData data1 {g_strValue, g_int64Value, g_doubleValue, g_blobValue, g_nullValue};
-    RowData data2 {g_nullValue, g_blobValue, g_doubleValue, g_int64Value, g_strValue};  // data1.reverse()
+    RowData data1 { g_strValue, g_int64Value, g_doubleValue, g_blobValue, g_nullValue };
+    RowData data2 { g_nullValue, g_blobValue, g_doubleValue, g_int64Value, g_strValue }; // data1.reverse()
 
     auto rowDataImpl1 = new (std::nothrow) RelationalRowDataImpl(std::move(data1));
     auto rowDataImpl2 = new (std::nothrow) RelationalRowDataImpl(std::move(data2));
@@ -132,7 +132,7 @@ HWTEST_F(DistributedDBRelationalResultSetTest, SerializeAndDeserialize, TestSize
      * @tc.expected: OK.
      */
     RelationalRowDataSet rowDataSet1;
-    rowDataSet1.SetColNames({"column 1", "column 2", "column 3", "column 4", "column 5"});
+    rowDataSet1.SetColNames({ "column 1", "column 2", "column 3", "column 4", "column 5" });
     rowDataSet1.Insert(rowDataImpl1);
     rowDataSet1.Insert(rowDataImpl2);
 
@@ -160,7 +160,7 @@ HWTEST_F(DistributedDBRelationalResultSetTest, SerializeAndDeserialize, TestSize
      * @tc.steps: step4. Compare the deserialized row data set with the original;
      * @tc.expected: Compare OK. They are the same.
      */
-    std::vector<std::string> colNames {"column 1", "column 2", "column 3", "column 4", "column 5"};
+    std::vector<std::string> colNames { "column 1", "column 2", "column 3", "column 4", "column 5" };
     EXPECT_EQ(rowDataSet2.GetColNames(), colNames);
 
     // test the second row. if the second row ok, the first row is likely ok
@@ -194,9 +194,9 @@ HWTEST_F(DistributedDBRelationalResultSetTest, SerializeAndDeserialize, TestSize
  */
 HWTEST_F(DistributedDBRelationalResultSetTest, Put, TestSize.Level1)
 {
-    RowData data1 {g_strValue, g_int64Value, g_doubleValue, g_blobValue, g_nullValue};
-    RowData data2 {g_nullValue, g_blobValue, g_doubleValue, g_int64Value, g_strValue};  // data1.reverse()
-    RowData data3 {g_strValue, g_int64Value, g_doubleValue, g_blobValue, g_nullValue};
+    RowData data1 { g_strValue, g_int64Value, g_doubleValue, g_blobValue, g_nullValue };
+    RowData data2 { g_nullValue, g_blobValue, g_doubleValue, g_int64Value, g_strValue }; // data1.reverse()
+    RowData data3 { g_strValue, g_int64Value, g_doubleValue, g_blobValue, g_nullValue };
 
     auto rowDataImpl1 = new (std::nothrow) RelationalRowDataImpl(std::move(data1));
     auto rowDataImpl2 = new (std::nothrow) RelationalRowDataImpl(std::move(data2));
@@ -230,7 +230,7 @@ HWTEST_F(DistributedDBRelationalResultSetTest, Put, TestSize.Level1)
  */
 HWTEST_F(DistributedDBRelationalResultSetTest, EmptyResultSet, TestSize.Level1)
 {
-    ResultSet *resultSet = new (std::nothrow) RelationalResultSetImpl;
+    ResultSet* resultSet = new (std::nothrow) RelationalResultSetImpl;
     ASSERT_NE(resultSet, nullptr);
 
     EXPECT_EQ(resultSet->GetCount(), 0);        // 0 row data
@@ -247,15 +247,15 @@ HWTEST_F(DistributedDBRelationalResultSetTest, EmptyResultSet, TestSize.Level1)
     EXPECT_TRUE(resultSet->IsAfterLast());      // empty result set, always true
     EXPECT_FALSE(resultSet->IsClosed());        // not closed
     Entry entry;
-    EXPECT_EQ(resultSet->GetEntry(entry), DBStatus::NOT_SUPPORT);   // for relational result set, not support get entry.
+    EXPECT_EQ(resultSet->GetEntry(entry), DBStatus::NOT_SUPPORT); // for relational result set, not support get entry.
     ResultSet::ColumnType columnType;
-    EXPECT_EQ(resultSet->GetColumnType(0, columnType), DBStatus::NOT_FOUND);       // the invalid position
+    EXPECT_EQ(resultSet->GetColumnType(0, columnType), DBStatus::NOT_FOUND); // the invalid position
     int columnIndex = -1;
-    EXPECT_EQ(resultSet->GetColumnIndex("", columnIndex), DBStatus::NOT_FOUND);     // empty result set
+    EXPECT_EQ(resultSet->GetColumnIndex("", columnIndex), DBStatus::NOT_FOUND); // empty result set
     int64_t value = 0;
-    EXPECT_EQ(resultSet->Get(0, value), DBStatus::NOT_FOUND);  // the invalid position
+    EXPECT_EQ(resultSet->Get(0, value), DBStatus::NOT_FOUND); // the invalid position
     std::map<std::string, VariantData> data;
-    EXPECT_EQ(resultSet->GetRow(data), DBStatus::NOT_FOUND);   // the invalid position
+    EXPECT_EQ(resultSet->GetRow(data), DBStatus::NOT_FOUND); // the invalid position
     delete resultSet;
 }
 
@@ -268,7 +268,7 @@ HWTEST_F(DistributedDBRelationalResultSetTest, EmptyResultSet, TestSize.Level1)
  */
 HWTEST_F(DistributedDBRelationalResultSetTest, NormalResultSet, TestSize.Level1)
 {
-    auto *resultSet = new (std::nothrow) RelationalResultSetImpl;
+    auto* resultSet = new (std::nothrow) RelationalResultSetImpl;
     ASSERT_NE(resultSet, nullptr);
 
     /**
@@ -276,34 +276,34 @@ HWTEST_F(DistributedDBRelationalResultSetTest, NormalResultSet, TestSize.Level1)
      * @tc.expected: OK.
      */
     RelationalRowDataSet rowDataSet1;
-    EXPECT_EQ(rowDataSet1.Insert(new (std::nothrow) RelationalRowDataImpl({g_strValue, g_int64Value})), E_OK);
+    EXPECT_EQ(rowDataSet1.Insert(new (std::nothrow) RelationalRowDataImpl({ g_strValue, g_int64Value })), E_OK);
     RelationalRowDataSet rowDataSet2;
-    rowDataSet2.SetColNames({"column 1", "column 2"});
-    EXPECT_EQ(rowDataSet2.Insert(new (std::nothrow) RelationalRowDataImpl({g_nullValue, g_blobValue})), E_OK);
+    rowDataSet2.SetColNames({ "column 1", "column 2" });
+    EXPECT_EQ(rowDataSet2.Insert(new (std::nothrow) RelationalRowDataImpl({ g_nullValue, g_blobValue })), E_OK);
 
-    EXPECT_EQ(resultSet->Put("", 2, std::move(rowDataSet2)), E_OK);  // the second one
-    EXPECT_EQ(resultSet->Put("", 1, std::move(rowDataSet1)), E_OK);  // the first one
+    EXPECT_EQ(resultSet->Put("", 2, std::move(rowDataSet2)), E_OK); // the second one
+    EXPECT_EQ(resultSet->Put("", 1, std::move(rowDataSet1)), E_OK); // the first one
 
     /**
      * @tc.steps: step2. Check the result set;
      * @tc.expected: All the interface is running in expect.
      */
-    EXPECT_EQ(resultSet->GetCount(), 2);        // two row data
-    EXPECT_EQ(resultSet->GetPosition(), -1);    // the init position=-1
-    EXPECT_TRUE(resultSet->MoveToFirst());      // move ok. position=0
-    EXPECT_TRUE(resultSet->MoveToLast());       // move ok. position=1
-    EXPECT_FALSE(resultSet->MoveToNext());      // move fail. position=2
-    EXPECT_TRUE(resultSet->MoveToPrevious());   // move ok. position=1
-    EXPECT_FALSE(resultSet->Move(1));           // move fail. position=2
-    EXPECT_TRUE(resultSet->MoveToPosition(0));  // move ok. position=0
-    EXPECT_TRUE(resultSet->IsFirst());          // position=0, the first one
-    EXPECT_FALSE(resultSet->IsLast());          // position=0, not the last one
-    EXPECT_FALSE(resultSet->IsBeforeFirst());   // position=0, not before the first
-    EXPECT_FALSE(resultSet->IsAfterLast());     // position=0, not after the last
-    EXPECT_FALSE(resultSet->IsClosed());        // not closed
+    EXPECT_EQ(resultSet->GetCount(), 2);       // two row data
+    EXPECT_EQ(resultSet->GetPosition(), -1);   // the init position=-1
+    EXPECT_TRUE(resultSet->MoveToFirst());     // move ok. position=0
+    EXPECT_TRUE(resultSet->MoveToLast());      // move ok. position=1
+    EXPECT_FALSE(resultSet->MoveToNext());     // move fail. position=2
+    EXPECT_TRUE(resultSet->MoveToPrevious());  // move ok. position=1
+    EXPECT_FALSE(resultSet->Move(1));          // move fail. position=2
+    EXPECT_TRUE(resultSet->MoveToPosition(0)); // move ok. position=0
+    EXPECT_TRUE(resultSet->IsFirst());         // position=0, the first one
+    EXPECT_FALSE(resultSet->IsLast());         // position=0, not the last one
+    EXPECT_FALSE(resultSet->IsBeforeFirst());  // position=0, not before the first
+    EXPECT_FALSE(resultSet->IsAfterLast());    // position=0, not after the last
+    EXPECT_FALSE(resultSet->IsClosed());       // not closed
 
     Entry entry;
-    EXPECT_EQ(resultSet->GetEntry(entry), DBStatus::NOT_SUPPORT);   // for relational result set, not support get entry.
+    EXPECT_EQ(resultSet->GetEntry(entry), DBStatus::NOT_SUPPORT); // for relational result set, not support get entry.
 
     ResultSet::ColumnType columnType;
     EXPECT_EQ(resultSet->GetColumnType(0, columnType), DBStatus::OK);
@@ -315,7 +315,7 @@ HWTEST_F(DistributedDBRelationalResultSetTest, NormalResultSet, TestSize.Level1)
     EXPECT_EQ(colNames, expectCols);
 
     int columnIndex = -1;
-    EXPECT_EQ(resultSet->GetColumnIndex("", columnIndex), DBStatus::NONEXISTENT);  // the invalid column name
+    EXPECT_EQ(resultSet->GetColumnIndex("", columnIndex), DBStatus::NONEXISTENT); // the invalid column name
     EXPECT_EQ(resultSet->GetColumnIndex("column 1", columnIndex), DBStatus::OK);
     EXPECT_EQ(columnIndex, 0);
 
@@ -330,10 +330,9 @@ HWTEST_F(DistributedDBRelationalResultSetTest, NormalResultSet, TestSize.Level1)
     delete resultSet;
 }
 
-
 HWTEST_F(DistributedDBRelationalResultSetTest, Test001, TestSize.Level1)
 {
-    auto *resultSet = new (std::nothrow) RelationalResultSetImpl;
+    auto* resultSet = new (std::nothrow) RelationalResultSetImpl;
     ASSERT_NE(resultSet, nullptr);
 
     /**
@@ -341,9 +340,9 @@ HWTEST_F(DistributedDBRelationalResultSetTest, Test001, TestSize.Level1)
      * @tc.expected: OK.
      */
     RelationalRowDataSet rowDataSet1;
-    RowData rowData = {g_blobValue, g_doubleValue, g_int64Value, g_nullValue, g_strValue};
+    RowData rowData = { g_blobValue, g_doubleValue, g_int64Value, g_nullValue, g_strValue };
     EXPECT_EQ(rowDataSet1.Insert(new (std::nothrow) RelationalRowDataImpl(std::move(rowData))), E_OK);
-    EXPECT_EQ(resultSet->Put("", 1, std::move(rowDataSet1)), E_OK);  // the first one
+    EXPECT_EQ(resultSet->Put("", 1, std::move(rowDataSet1)), E_OK); // the first one
 
     EXPECT_EQ(resultSet->MoveToFirst(), true);
     ResultSet::ColumnType columnType;
@@ -370,7 +369,7 @@ HWTEST_F(DistributedDBRelationalResultSetTest, Test001, TestSize.Level1)
  */
 HWTEST_F(DistributedDBRelationalResultSetTest, ResultSetTest001, TestSize.Level0)
 {
-    auto *resultSet = new (std::nothrow) RelationalResultSetImpl;
+    auto* resultSet = new (std::nothrow) RelationalResultSetImpl;
     ASSERT_NE(resultSet, nullptr);
 
     /**
@@ -378,10 +377,10 @@ HWTEST_F(DistributedDBRelationalResultSetTest, ResultSetTest001, TestSize.Level0
      * @tc.expected: OK.
      */
     RelationalRowDataSet rowDataSet1;
-    RowData rowData = {g_blobValue, g_doubleValue, g_int64Value, g_nullValue, g_strValue};
-    rowDataSet1.SetColNames({"column 1", "column 2", "column 3", "column 4", "column 5"});
+    RowData rowData = { g_blobValue, g_doubleValue, g_int64Value, g_nullValue, g_strValue };
+    rowDataSet1.SetColNames({ "column 1", "column 2", "column 3", "column 4", "column 5" });
     EXPECT_EQ(rowDataSet1.Insert(new (std::nothrow) RelationalRowDataImpl(std::move(rowData))), E_OK);
-    EXPECT_EQ(resultSet->Put("", 1, std::move(rowDataSet1)), E_OK);  // the first one
+    EXPECT_EQ(resultSet->Put("", 1, std::move(rowDataSet1)), E_OK); // the first one
     EXPECT_EQ(resultSet->MoveToFirst(), true);
 
     /**
@@ -416,7 +415,7 @@ HWTEST_F(DistributedDBRelationalResultSetTest, ResultSetTest001, TestSize.Level0
  */
 HWTEST_F(DistributedDBRelationalResultSetTest, ResultSetTest002, TestSize.Level0)
 {
-    auto *resultSet = new (std::nothrow) RelationalResultSetImpl;
+    auto* resultSet = new (std::nothrow) RelationalResultSetImpl;
     ASSERT_NE(resultSet, nullptr);
 
     /**

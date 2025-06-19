@@ -55,10 +55,7 @@ typedef struct OH_AVRange {
  * @syscap SystemCapability.Multimedia.Media.CodecBase
  * @since 10
  */
-typedef enum OH_AVCodecCategory {
-    HARDWARE = 0,
-    SOFTWARE
-} OH_AVCodecCategory;
+typedef enum OH_AVCodecCategory { HARDWARE = 0, SOFTWARE } OH_AVCodecCategory;
 
 /**
  * @brief The enum of optional features that can be used in specific codec seenarios.
@@ -84,7 +81,7 @@ typedef enum OH_AVCapabilityFeature {
  * if the specified mime type doesn't match any existing codec, returns NULL.
  * @since 10
  */
-OH_AVCapability *OH_AVCodec_GetCapability(const char *mime, bool isEncoder);
+OH_AVCapability* OH_AVCodec_GetCapability(const char* mime, bool isEncoder);
 
 /**
  * @brief Get a codec's capability within the specified category. By specifying the category,
@@ -97,7 +94,7 @@ OH_AVCapability *OH_AVCodec_GetCapability(const char *mime, bool isEncoder);
  * if the specified mime type doesn't match any existing codec, returns NULL
  * @since 10
  */
-OH_AVCapability *OH_AVCodec_GetCapabilityByCategory(const char *mime, bool isEncoder, OH_AVCodecCategory category);
+OH_AVCapability* OH_AVCodec_GetCapabilityByCategory(const char* mime, bool isEncoder, OH_AVCodecCategory category);
 
 /**
  * @brief Check if the capability instance is describing a hardware codec.
@@ -107,7 +104,7 @@ OH_AVCapability *OH_AVCodec_GetCapabilityByCategory(const char *mime, bool isEnc
  * false if the capability instance is describing a software codec
  * @since 10
  */
-bool OH_AVCapability_IsHardware(OH_AVCapability *capability);
+bool OH_AVCapability_IsHardware(OH_AVCapability* capability);
 
 /**
  * @brief Get the codec name.
@@ -116,7 +113,7 @@ bool OH_AVCapability_IsHardware(OH_AVCapability *capability);
  * @return Returns codec name string
  * @since 10
  */
-const char *OH_AVCapability_GetName(OH_AVCapability *capability);
+const char* OH_AVCapability_GetName(OH_AVCapability* capability);
 
 /**
  * @brief Get the supported max instance number of the codec.
@@ -125,7 +122,7 @@ const char *OH_AVCapability_GetName(OH_AVCapability *capability);
  * @return Returns the max supported codec instance number
  * @since 10
  */
-int32_t OH_AVCapability_GetMaxSupportedInstances(OH_AVCapability *capability);
+int32_t OH_AVCapability_GetMaxSupportedInstances(OH_AVCapability* capability);
 
 /**
  * @brief Get the encoder's supported bitrate range.
@@ -137,7 +134,7 @@ int32_t OH_AVCapability_GetMaxSupportedInstances(OH_AVCapability *capability);
  * {@link AV_ERR_INVALID_VAL}, the capability is invalid, or the bitrateRange is nullptr.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetEncoderBitrateRange(OH_AVCapability *capability, OH_AVRange *bitrateRange);
+OH_AVErrCode OH_AVCapability_GetEncoderBitrateRange(OH_AVCapability* capability, OH_AVRange* bitrateRange);
 
 /**
  * @brief Check if the encoder supports the specific bitrate mode.
@@ -147,7 +144,7 @@ OH_AVErrCode OH_AVCapability_GetEncoderBitrateRange(OH_AVCapability *capability,
  * @return Returns true if the bitrate mode is supported, false if the bitrate mode is not supported
  * @since 10
  */
-bool OH_AVCapability_IsEncoderBitrateModeSupported(OH_AVCapability *capability, OH_BitrateMode bitrateMode);
+bool OH_AVCapability_IsEncoderBitrateModeSupported(OH_AVCapability* capability, OH_BitrateMode bitrateMode);
 
 /**
  * @brief Get the encoder's supported quality range.
@@ -159,7 +156,7 @@ bool OH_AVCapability_IsEncoderBitrateModeSupported(OH_AVCapability *capability, 
  * {@link AV_ERR_INVALID_VAL}, the capability is invalid, or the qualityRange is nullptr.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetEncoderQualityRange(OH_AVCapability *capability, OH_AVRange *qualityRange);
+OH_AVErrCode OH_AVCapability_GetEncoderQualityRange(OH_AVCapability* capability, OH_AVRange* qualityRange);
 
 /**
  * @brief Get the encoder's supported encoder complexity range.
@@ -171,7 +168,7 @@ OH_AVErrCode OH_AVCapability_GetEncoderQualityRange(OH_AVCapability *capability,
  * {@link AV_ERR_INVALID_VAL}, the capability is invalid, or the complexityRange is nullptr.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetEncoderComplexityRange(OH_AVCapability *capability, OH_AVRange *complexityRange);
+OH_AVErrCode OH_AVCapability_GetEncoderComplexityRange(OH_AVCapability* capability, OH_AVRange* complexityRange);
 
 /**
  * @brief Get the audio codec's supported sample rates.
@@ -186,8 +183,8 @@ OH_AVErrCode OH_AVCapability_GetEncoderComplexityRange(OH_AVCapability *capabili
  * {@link AV_ERR_NO_MEMORY}, internal use memory malloc failed.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRates(OH_AVCapability *capability, const int32_t **sampleRates,
-                                                          uint32_t *sampleRateNum);
+OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRates(
+    OH_AVCapability* capability, const int32_t** sampleRates, uint32_t* sampleRateNum);
 
 /**
  * @brief Get the audio codec's supported audio channel count range.
@@ -199,7 +196,7 @@ OH_AVErrCode OH_AVCapability_GetAudioSupportedSampleRates(OH_AVCapability *capab
  * {@link AV_ERR_INVALID_VAL}, the capability is invalid, or the channelCountRange is nullptr.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetAudioChannelCountRange(OH_AVCapability *capability, OH_AVRange *channelCountRange);
+OH_AVErrCode OH_AVCapability_GetAudioChannelCountRange(OH_AVCapability* capability, OH_AVRange* channelCountRange);
 
 /**
  * @brief Get the video codec's supported video width alignment.
@@ -211,7 +208,7 @@ OH_AVErrCode OH_AVCapability_GetAudioChannelCountRange(OH_AVCapability *capabili
  * {@link AV_ERR_INVALID_VAL}, the capability is invalid, or the widthAlignment is nullptr.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetVideoWidthAlignment(OH_AVCapability *capability, int32_t *widthAlignment);
+OH_AVErrCode OH_AVCapability_GetVideoWidthAlignment(OH_AVCapability* capability, int32_t* widthAlignment);
 
 /**
  * @brief Get the video codec's supported video height alignment.
@@ -223,7 +220,7 @@ OH_AVErrCode OH_AVCapability_GetVideoWidthAlignment(OH_AVCapability *capability,
  * {@link AV_ERR_INVALID_VAL}, the capability is invalid, or the heightAlignment is nullptr.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetVideoHeightAlignment(OH_AVCapability *capability, int32_t *heightAlignment);
+OH_AVErrCode OH_AVCapability_GetVideoHeightAlignment(OH_AVCapability* capability, int32_t* heightAlignment);
 
 /**
  * @brief Get the video codec's supported video width range for a specific height.
@@ -237,8 +234,8 @@ OH_AVErrCode OH_AVCapability_GetVideoHeightAlignment(OH_AVCapability *capability
  * obtained through {@link OH_AVCapability_GetVideoHeightRange}, or the widthRange is nullptr.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetVideoWidthRangeForHeight(OH_AVCapability *capability, int32_t height,
-                                                         OH_AVRange *widthRange);
+OH_AVErrCode OH_AVCapability_GetVideoWidthRangeForHeight(
+    OH_AVCapability* capability, int32_t height, OH_AVRange* widthRange);
 
 /**
  * @brief Get the video codec's supported video height range for a specific width.
@@ -252,8 +249,8 @@ OH_AVErrCode OH_AVCapability_GetVideoWidthRangeForHeight(OH_AVCapability *capabi
  * obtained through {@link OH_AVCapability_GetVideoWidthRange}, or the heightRange is nullptr.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetVideoHeightRangeForWidth(OH_AVCapability *capability, int32_t width,
-                                                         OH_AVRange *heightRange);
+OH_AVErrCode OH_AVCapability_GetVideoHeightRangeForWidth(
+    OH_AVCapability* capability, int32_t width, OH_AVRange* heightRange);
 
 /**
  * @brief Get the video codec's supported video width range.
@@ -265,7 +262,7 @@ OH_AVErrCode OH_AVCapability_GetVideoHeightRangeForWidth(OH_AVCapability *capabi
  * {@link AV_ERR_INVALID_VAL}, the capability is invalid, or the widthRange is nullptr.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetVideoWidthRange(OH_AVCapability *capability, OH_AVRange *widthRange);
+OH_AVErrCode OH_AVCapability_GetVideoWidthRange(OH_AVCapability* capability, OH_AVRange* widthRange);
 
 /**
  * @brief Get the video codec's supported video height range.
@@ -277,7 +274,7 @@ OH_AVErrCode OH_AVCapability_GetVideoWidthRange(OH_AVCapability *capability, OH_
  * {@link AV_ERR_INVALID_VAL}, the capability is invalid, or the heightRange is nullptr.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetVideoHeightRange(OH_AVCapability *capability, OH_AVRange *heightRange);
+OH_AVErrCode OH_AVCapability_GetVideoHeightRange(OH_AVCapability* capability, OH_AVRange* heightRange);
 
 /**
  * @brief Check if the video codec supports the specific video size.
@@ -288,7 +285,7 @@ OH_AVErrCode OH_AVCapability_GetVideoHeightRange(OH_AVCapability *capability, OH
  * @return Returns true if the video size is supported, false if the video size is not supported
  * @since 10
  */
-bool OH_AVCapability_IsVideoSizeSupported(OH_AVCapability *capability, int32_t width, int32_t height);
+bool OH_AVCapability_IsVideoSizeSupported(OH_AVCapability* capability, int32_t width, int32_t height);
 
 /**
  * @brief Get the video codec's supported video frame rate range.
@@ -300,7 +297,7 @@ bool OH_AVCapability_IsVideoSizeSupported(OH_AVCapability *capability, int32_t w
  * {@link AV_ERR_INVALID_VAL}, the capability is invalid, or the frameRateRange is nullptr.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetVideoFrameRateRange(OH_AVCapability *capability, OH_AVRange *frameRateRange);
+OH_AVErrCode OH_AVCapability_GetVideoFrameRateRange(OH_AVCapability* capability, OH_AVRange* frameRateRange);
 
 /**
  * @brief Get the Video codec's supported video frame rate range for a specified video size.
@@ -315,8 +312,8 @@ OH_AVErrCode OH_AVCapability_GetVideoFrameRateRange(OH_AVCapability *capability,
  * not supported, or the frameRateRange is nullptr.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetVideoFrameRateRangeForSize(OH_AVCapability *capability, int32_t width, int32_t height,
-                                                           OH_AVRange *frameRateRange);
+OH_AVErrCode OH_AVCapability_GetVideoFrameRateRangeForSize(
+    OH_AVCapability* capability, int32_t width, int32_t height, OH_AVRange* frameRateRange);
 
 /**
  * @brief Check if the video codec supports the specific combination of video size and frame rate.
@@ -329,8 +326,8 @@ OH_AVErrCode OH_AVCapability_GetVideoFrameRateRangeForSize(OH_AVCapability *capa
  * false if it is not supported
  * @since 10
  */
-bool OH_AVCapability_AreVideoSizeAndFrameRateSupported(OH_AVCapability *capability, int32_t width, int32_t height,
-                                                       int32_t frameRate);
+bool OH_AVCapability_AreVideoSizeAndFrameRateSupported(
+    OH_AVCapability* capability, int32_t width, int32_t height, int32_t frameRate);
 
 /**
  * @brief Get the video codec's supported video pixel format.
@@ -346,8 +343,8 @@ bool OH_AVCapability_AreVideoSizeAndFrameRateSupported(OH_AVCapability *capabili
  * {@link AV_ERR_NO_MEMORY}, internal use memory malloc failed.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetVideoSupportedPixelFormats(OH_AVCapability *capability, const int32_t **pixelFormats,
-                                                           uint32_t *pixelFormatNum);
+OH_AVErrCode OH_AVCapability_GetVideoSupportedPixelFormats(
+    OH_AVCapability* capability, const int32_t** pixelFormats, uint32_t* pixelFormatNum);
 
 /**
  * @brief Get the codec's supported profiles.
@@ -362,8 +359,8 @@ OH_AVErrCode OH_AVCapability_GetVideoSupportedPixelFormats(OH_AVCapability *capa
  * {@link AV_ERR_NO_MEMORY}, internal use memory malloc failed.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetSupportedProfiles(OH_AVCapability *capability, const int32_t **profiles,
-                                                  uint32_t *profileNum);
+OH_AVErrCode OH_AVCapability_GetSupportedProfiles(
+    OH_AVCapability* capability, const int32_t** profiles, uint32_t* profileNum);
 
 /**
  * @brief Get codec's supported levels for a specific profile.
@@ -380,8 +377,8 @@ OH_AVErrCode OH_AVCapability_GetSupportedProfiles(OH_AVCapability *capability, c
  * {@link AV_ERR_NO_MEMORY}, internal use memory malloc failed.
  * @since 10
  */
-OH_AVErrCode OH_AVCapability_GetSupportedLevelsForProfile(OH_AVCapability *capability, int32_t profile,
-                                                          const int32_t **levels, uint32_t *levelNum);
+OH_AVErrCode OH_AVCapability_GetSupportedLevelsForProfile(
+    OH_AVCapability* capability, int32_t profile, const int32_t** levels, uint32_t* levelNum);
 
 /**
  * @brief Check if the codec supports the specific combination of the profile and level.
@@ -393,7 +390,7 @@ OH_AVErrCode OH_AVCapability_GetSupportedLevelsForProfile(OH_AVCapability *capab
  * false if it is not supported
  * @since 10
  */
-bool OH_AVCapability_AreProfileAndLevelSupported(OH_AVCapability *capability, int32_t profile, int32_t level);
+bool OH_AVCapability_AreProfileAndLevelSupported(OH_AVCapability* capability, int32_t profile, int32_t level);
 
 /**
  * @brief Check if the codec supports the specified feature.
@@ -404,7 +401,7 @@ bool OH_AVCapability_AreProfileAndLevelSupported(OH_AVCapability *capability, in
  * @return Returns true if the feature is supported, false if it is not supported
  * @since 12
  */
-bool OH_AVCapability_IsFeatureSupported(OH_AVCapability *capability, OH_AVCapabilityFeature feature);
+bool OH_AVCapability_IsFeatureSupported(OH_AVCapability* capability, OH_AVCapabilityFeature feature);
 
 /**
  * @brief Get the properties of the specified feature. It should be noted that the life cycle of the OH_AVFormat
@@ -416,7 +413,7 @@ bool OH_AVCapability_IsFeatureSupported(OH_AVCapability *capability, OH_AVCapabi
  * @return Returns a pointer to an OH_AVFormat instance
  * @since 12
  */
-OH_AVFormat *OH_AVCapability_GetFeatureProperties(OH_AVCapability *capability, OH_AVCapabilityFeature feature);
+OH_AVFormat* OH_AVCapability_GetFeatureProperties(OH_AVCapability* capability, OH_AVCapabilityFeature feature);
 
 #ifdef __cplusplus
 }

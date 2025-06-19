@@ -26,11 +26,7 @@
 
 namespace OHOS::Ace::V2 {
 
-enum class ListItemChildType {
-    ITEM_CHILD,
-    SWIPER_START,
-    SWIPER_END
-};
+enum class ListItemChildType { ITEM_CHILD, SWIPER_START, SWIPER_END };
 
 enum class ListItemSwipeIndex {
     SWIPER_END = -1,

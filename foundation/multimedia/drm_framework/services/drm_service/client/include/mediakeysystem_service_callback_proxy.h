@@ -23,13 +23,13 @@ namespace OHOS {
 namespace DrmStandard {
 class MediaKeySystemServiceCallbackProxy : public IRemoteProxy<IMediaKeySystemServiceCallback> {
 public:
-    explicit MediaKeySystemServiceCallbackProxy(const sptr<IRemoteObject> &impl);
+    explicit MediaKeySystemServiceCallbackProxy(const sptr<IRemoteObject>& impl);
     virtual ~MediaKeySystemServiceCallbackProxy() = default;
-    int32_t SendEvent(DrmEventType event, int32_t extra, const std::vector<uint8_t> &data) override;
+    int32_t SendEvent(DrmEventType event, int32_t extra, const std::vector<uint8_t>& data) override;
 
 private:
     static inline BrokerDelegator<MediaKeySystemServiceCallbackProxy> delegator_;
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 #endif // OHOS_DRM_MEDIA_KEY_SYSTEM_SERVICE_CALLBACK_PROXY_H

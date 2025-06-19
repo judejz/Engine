@@ -29,8 +29,7 @@ namespace OHOS::Ace::Framework {
 class JsSaveButtonClickFunction : public JsFunction {
     DECLARE_ACE_TYPE(JsSaveButtonClickFunction, JsFunction)
 public:
-    explicit JsSaveButtonClickFunction(const JSRef<JSFunc>& jsFunction) :
-        JsFunction(JSRef<JSObject>(), jsFunction) {}
+    explicit JsSaveButtonClickFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(JSRef<JSObject>(), jsFunction) {}
 
     ~JsSaveButtonClickFunction() override {};
     void Execute() override
@@ -44,8 +43,8 @@ public:
 class JSSaveButton : public JSViewAbstract, public JSInteractableView {
 public:
     static void JSBind(BindingTarget globalObj);
-    static bool ParseComponentStyle(const JSCallbackInfo& info, SaveButtonSaveDescription& text,
-        SaveButtonIconStyle& icon, int32_t& bg);
+    static bool ParseComponentStyle(
+        const JSCallbackInfo& info, SaveButtonSaveDescription& text, SaveButtonIconStyle& icon, int32_t& bg);
     static void Create(const JSCallbackInfo& info);
     static void JsOnClick(const JSCallbackInfo& info);
 };

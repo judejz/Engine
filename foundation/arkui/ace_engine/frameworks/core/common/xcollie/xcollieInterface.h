@@ -22,6 +22,7 @@
 namespace OHOS::Ace {
 class XcollieInterface : public AceType {
     DECLARE_ACE_TYPE(XcollieInterface, AceType);
+
 public:
     static XcollieInterface& GetInstance();
     virtual int32_t SetTimerCount(const std::string& name, uint32_t timeLimit, int32_t countLimit)

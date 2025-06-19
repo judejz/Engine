@@ -35,38 +35,38 @@ struct ClassTable;
 /** itf struct **/
 
 struct IObject {
-    const struct SLObjectItf_ *mItf;
-    CEngine *mEngine;
-    const ClassTable *mClass;
+    const struct SLObjectItf_* mItf;
+    CEngine* mEngine;
+    const ClassTable* mClass;
     SLuint8 mState;
 };
 
 struct IEngine {
-    const struct SLEngineItf_ *mItf;
-    IObject *mThis;
+    const struct SLEngineItf_* mItf;
+    IObject* mThis;
 };
 
 struct IPlay {
-    const struct SLPlayItf_ *mItf;
+    const struct SLPlayItf_* mItf;
     SLuint32 mState;
     SLuint8 mId;
 };
 
 struct IRecord {
-    const struct SLRecordItf_ *mItf;
+    const struct SLRecordItf_* mItf;
     SLuint32 mState;
     SLuint8 mId;
 };
 
 struct IOHBufferQueue {
-    const struct SLOHBufferQueueItf_ *mItf;
+    const struct SLOHBufferQueueItf_* mItf;
     SLuint32 mState;
     SLInterfaceID mIid;
     SLuint8 mId;
 };
 
 struct IVolume {
-    const struct SLVolumeItf_ *mItf;
+    const struct SLVolumeItf_* mItf;
     SLuint8 mId;
 };
 
@@ -109,21 +109,21 @@ extern ClassTable AudioRecorderTab;
 
 extern ClassTable OutputMixTab;
 
-ClassTable *ObjectIdToClass(SLuint32 objectId);
+ClassTable* ObjectIdToClass(SLuint32 objectId);
 
-IObject *Construct(const ClassTable *classTable, SLEngineItf itf);
+IObject* Construct(const ClassTable* classTable, SLEngineItf itf);
 
-void IOHBufferQueueInit(void *self, const SLInterfaceID iid, SLuint32 id);
+void IOHBufferQueueInit(void* self, const SLInterfaceID iid, SLuint32 id);
 
-void IEngineInit(void *self);
+void IEngineInit(void* self);
 
-void IObjectInit(void *self);
+void IObjectInit(void* self);
 
-void IPlayInit(void *self, SLuint32 id);
+void IPlayInit(void* self, SLuint32 id);
 
-void IVolumeInit(void *self, SLuint32 id);
+void IVolumeInit(void* self, SLuint32 id);
 
-void IRecordInit(void *self, SLuint32 id);
+void IRecordInit(void* self, SLuint32 id);
 
 SLresult EngineDestory(void* self);
 
@@ -131,5 +131,5 @@ SLresult AudioPlayerDestroy(void* self);
 
 SLresult OutputMixDestroy(void* self);
 
-SLresult AudioRecorderDestroy(void *self);
+SLresult AudioRecorderDestroy(void* self);
 #endif

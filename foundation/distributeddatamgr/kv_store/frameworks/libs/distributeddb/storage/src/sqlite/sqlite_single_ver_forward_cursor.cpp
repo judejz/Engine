@@ -19,23 +19,13 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-SQLiteSingleVerForwardCursor::SQLiteSingleVerForwardCursor(SQLiteSingleVerNaturalStore *kvDB, const Key &keyPrefix)
-    : kvDB_(kvDB),
-      keyPrefix_(keyPrefix),
-      handle_(nullptr),
-      count_(0),
-      isOpen_(false),
-      isQueryMode_(false)
+SQLiteSingleVerForwardCursor::SQLiteSingleVerForwardCursor(SQLiteSingleVerNaturalStore* kvDB, const Key& keyPrefix)
+    : kvDB_(kvDB), keyPrefix_(keyPrefix), handle_(nullptr), count_(0), isOpen_(false), isQueryMode_(false)
 {}
 
-SQLiteSingleVerForwardCursor::SQLiteSingleVerForwardCursor(SQLiteSingleVerNaturalStore *kvDB,
-    const QueryObject &queryObj)
-    : kvDB_(kvDB),
-      queryObj_(queryObj),
-      handle_(nullptr),
-      count_(0),
-      isOpen_(false),
-      isQueryMode_(true)
+SQLiteSingleVerForwardCursor::SQLiteSingleVerForwardCursor(
+    SQLiteSingleVerNaturalStore* kvDB, const QueryObject& queryObj)
+    : kvDB_(kvDB), queryObj_(queryObj), handle_(nullptr), count_(0), isOpen_(false), isQueryMode_(true)
 {}
 
 SQLiteSingleVerForwardCursor::~SQLiteSingleVerForwardCursor()
@@ -125,7 +115,7 @@ int SQLiteSingleVerForwardCursor::GetCount() const
     return count_;
 }
 
-int SQLiteSingleVerForwardCursor::GetNext(Entry &entry, bool isCopy) const
+int SQLiteSingleVerForwardCursor::GetNext(Entry& entry, bool isCopy) const
 {
     std::lock_guard<std::mutex> lock(isOpenMutex_);
     if (!isOpen_) {

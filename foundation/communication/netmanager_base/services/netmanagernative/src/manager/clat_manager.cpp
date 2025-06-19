@@ -35,8 +35,8 @@ namespace nmd {
 using namespace OHOS::NetManagerStandard;
 ClatManager::ClatManager() = default;
 
-int32_t ClatManager::ClatStart(const std::string &v6Iface, int32_t netId, const std::string &nat64PrefixStr,
-                               NetManagerNative *netsysService)
+int32_t ClatManager::ClatStart(
+    const std::string& v6Iface, int32_t netId, const std::string& nat64PrefixStr, NetManagerNative* netsysService)
 {
     NETNATIVE_LOGI("Start Clatd on %{public}s", v6Iface.c_str());
     if (clatdTrackers_.find(v6Iface) != clatdTrackers_.end()) {
@@ -75,8 +75,7 @@ int32_t ClatManager::ClatStart(const std::string &v6Iface, int32_t netId, const 
         return ret;
     }
 
-    clatds_.emplace(
-        std::piecewise_construct, std::forward_as_tuple(v6Iface),
+    clatds_.emplace(std::piecewise_construct, std::forward_as_tuple(v6Iface),
         std::forward_as_tuple(tunFd, readSock6, writeSock6, v6Iface, nat64PrefixStr, v4Addr.address_, v6Addr.address_));
     clatds_[v6Iface].Start();
 
@@ -89,12 +88,12 @@ int32_t ClatManager::ClatStart(const std::string &v6Iface, int32_t netId, const 
         return NETMANAGER_ERR_OPERATION_FAILED;
     }
 
-    clatdTrackers_[v6Iface] = {v6Iface, tunIface, v4Addr, v6Addr, nat64PrefixStr, tunFd, readSock6, writeSock6};
+    clatdTrackers_[v6Iface] = { v6Iface, tunIface, v4Addr, v6Addr, nat64PrefixStr, tunFd, readSock6, writeSock6 };
 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t ClatManager::ClatStop(const std::string &v6Iface)
+int32_t ClatManager::ClatStop(const std::string& v6Iface)
 {
     NETNATIVE_LOGI("Stop Clatd on %{public}s", v6Iface.c_str());
     if (clatdTrackers_.find(v6Iface) == clatdTrackers_.end()) {
@@ -131,8 +130,8 @@ uint32_t ClatManager::GetFwmark(int32_t netId)
     return mark.intValue;
 }
 
-int32_t ClatManager::GenerateClatSrcAddr(const std::string &v6Iface, uint32_t fwmark, const std::string &nat64PrefixStr,
-                                         INetAddr &v4Addr, INetAddr &v6Addr)
+int32_t ClatManager::GenerateClatSrcAddr(
+    const std::string& v6Iface, uint32_t fwmark, const std::string& nat64PrefixStr, INetAddr& v4Addr, INetAddr& v6Addr)
 {
     std::string v4AddrStr;
     int32_t ret = SelectIpv4Address(std::string(INIT_V4ADDR_STRING), INIT_V4ADDR_PREFIX_BIT_LEN, v4AddrStr);
@@ -157,8 +156,8 @@ int32_t ClatManager::GenerateClatSrcAddr(const std::string &v6Iface, uint32_t fw
     return NETMANAGER_SUCCESS;
 }
 
-int32_t ClatManager::CreateAndConfigureTunIface(const std::string &v6Iface, const std::string &tunIface,
-                                                const INetAddr &v4Addr, NetManagerNative *netsysService, int &tunFd)
+int32_t ClatManager::CreateAndConfigureTunIface(const std::string& v6Iface, const std::string& tunIface,
+    const INetAddr& v4Addr, NetManagerNative* netsysService, int& tunFd)
 {
     int32_t ret = CreateTunInterface(tunIface, tunFd);
     if (ret != NETMANAGER_SUCCESS) {
@@ -209,8 +208,8 @@ int32_t ClatManager::CreateAndConfigureTunIface(const std::string &v6Iface, cons
     return NETMANAGER_SUCCESS;
 }
 
-int32_t ClatManager::CreateAndConfigureClatSocket(const std::string &v6Iface, const INetAddr &v6Addr, uint32_t fwmark,
-                                                  int &readSock6, int &writeSock6)
+int32_t ClatManager::CreateAndConfigureClatSocket(
+    const std::string& v6Iface, const INetAddr& v6Addr, uint32_t fwmark, int& readSock6, int& writeSock6)
 {
     int32_t ret = OpenPacketSocket(readSock6);
     if (ret != NETMANAGER_SUCCESS) {

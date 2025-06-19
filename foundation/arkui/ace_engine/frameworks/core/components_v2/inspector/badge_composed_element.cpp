@@ -33,16 +33,11 @@ void BadgeComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
     DumpLog::GetInstance().AddDesc(std::string("badge_composed_element"));
-    DumpLog::GetInstance().AddDesc(
-        std::string("count: ").append(GetCount()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("position: ").append(GetBadgePosition()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("maxCount: ").append(GetMaxCount()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("value: ").append(GetLabel()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("style: ").append(GetStyle()));
+    DumpLog::GetInstance().AddDesc(std::string("count: ").append(GetCount()));
+    DumpLog::GetInstance().AddDesc(std::string("position: ").append(GetBadgePosition()));
+    DumpLog::GetInstance().AddDesc(std::string("maxCount: ").append(GetMaxCount()));
+    DumpLog::GetInstance().AddDesc(std::string("value: ").append(GetLabel()));
+    DumpLog::GetInstance().AddDesc(std::string("style: ").append(GetStyle()));
 }
 
 std::unique_ptr<OHOS::Ace::JsonValue> BadgeComposedElement::ToJsonObject() const

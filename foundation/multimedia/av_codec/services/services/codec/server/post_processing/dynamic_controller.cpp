@@ -71,8 +71,7 @@ void DynamicController::DestroyImpl()
 int32_t DynamicController::SetCallbackImpl(void* callback, void* userData)
 {
     auto ret = interface_.Invoke<DynamicInterfaceName::SET_CALLBACK>(instance_, callback, userData);
-    CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCS_ERR_UNKNOWN,
-        "Set callback for video processing failed.");
+    CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "Set callback for video processing failed.");
     return AVCS_ERR_OK;
 }
 
@@ -80,12 +79,10 @@ int32_t DynamicController::SetOutputSurfaceImpl(sptr<Surface> surface)
 {
     void* sf = static_cast<void*>(&surface);
     auto ret = interface_.Invoke<DynamicInterfaceName::SET_OUTPUT_SURFACE>(instance_, sf);
-    CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCS_ERR_UNKNOWN,
-        "Set output surface for video processing failed.");
+    CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "Set output surface for video processing failed.");
     surface->UnRegisterReleaseListener();
-    surface->RegisterReleaseListener([this](sptr<SurfaceBuffer> &buffer) -> GSError {
-        return OnProducerBufferReleased(buffer);
-    });
+    surface->RegisterReleaseListener(
+        [this](sptr<SurfaceBuffer>& buffer) -> GSError { return OnProducerBufferReleased(buffer); });
     return AVCS_ERR_OK;
 }
 
@@ -150,12 +147,11 @@ int32_t DynamicController::FlushImpl()
     return AVCS_ERR_OK;
 }
 
-int32_t DynamicController::GetOutputFormatImpl(Media::Format &format)
+int32_t DynamicController::GetOutputFormatImpl(Media::Format& format)
 {
-    void *formatPtr = static_cast<void *>(&format);
+    void* formatPtr = static_cast<void*>(&format);
     auto ret = interface_.Invoke<DynamicInterfaceName::GET_OUTPUT_FORMAT>(instance_, formatPtr);
-    CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCS_ERR_UNKNOWN,
-                             "GetOutputFormat video processing failed.");
+    CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "GetOutputFormat video processing failed.");
     return AVCS_ERR_OK;
 }
 
@@ -176,12 +172,11 @@ int32_t DynamicController::ReleaseImpl()
 int32_t DynamicController::ReleaseOutputBufferImpl(uint32_t index, bool render)
 {
     auto ret = interface_.Invoke<DynamicInterfaceName::RELEASE_OUPUT_BUFFER>(instance_, index, render);
-    CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCS_ERR_UNKNOWN,
-        "Release output buffer of video processing failed.");
+    CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "Release output buffer of video processing failed.");
     return AVCS_ERR_OK;
 }
 
-GSError DynamicController::OnProducerBufferReleased([[maybe_unused]] sptr<SurfaceBuffer> &buffer)
+GSError DynamicController::OnProducerBufferReleased([[maybe_unused]] sptr<SurfaceBuffer>& buffer)
 {
     auto ret = interface_.Invoke<DynamicInterfaceName::ON_PRODUCER_BUFFER_RELEASED>(instance_);
     return static_cast<GSError>(ret);

@@ -39,19 +39,19 @@ int64_t GetNowMilliSeconds()
 }
 } // namespace
 
-NetPolicyFileEventHandler::NetPolicyFileEventHandler(const char *queueName) : netPolicyFileEventQueue_(queueName) {}
+NetPolicyFileEventHandler::NetPolicyFileEventHandler(const char* queueName) : netPolicyFileEventQueue_(queueName) {}
 
-void NetPolicyFileEventHandler::SendWriteEvent(AppExecFwk::InnerEvent::Pointer &event)
+void NetPolicyFileEventHandler::SendWriteEvent(AppExecFwk::InnerEvent::Pointer& event)
 {
     SendEvent(event);
 }
 
-void NetPolicyFileEventHandler::SendEvent(const AppExecFwk::InnerEvent::Pointer &event, uint32_t delayTime)
+void NetPolicyFileEventHandler::SendEvent(const AppExecFwk::InnerEvent::Pointer& event, uint32_t delayTime)
 {
     auto eventId = event->GetInnerEventId();
     auto eventData = event->GetSharedObject<PolicyFileEvent>();
     netPolicyFileEventQueue_.submit([this, eventId, eventData] { ProcessEvent(eventId, eventData); },
-                                    ffrt::task_attr().delay(static_cast<uint64_t>(delayTime)).name("FfrtSendEvent"));
+        ffrt::task_attr().delay(static_cast<uint64_t>(delayTime)).name("FfrtSendEvent"));
 }
 
 void NetPolicyFileEventHandler::ProcessEvent(uint32_t eventId, std::shared_ptr<PolicyFileEvent> eventData)
@@ -65,7 +65,7 @@ void NetPolicyFileEventHandler::ProcessEvent(uint32_t eventId, std::shared_ptr<P
         uint32_t delay = timeDelta >= MAX_TIME_MS_DELTA ? 0 : static_cast<uint32_t>(MAX_TIME_MS_DELTA - timeDelta);
         commitWait_ = true;
         NETMGR_LOG_D("SendEvent MSG_POLICY_FILE_COMMIT[delay=%{public}d, now=%{public}s]", delay,
-                     std::to_string(GetNowMilliSeconds()).c_str());
+            std::to_string(GetNowMilliSeconds()).c_str());
         SendEvent(AppExecFwk::InnerEvent::Get(MSG_POLICY_FILE_COMMIT, std::make_shared<PolicyFileEvent>()), delay);
         return;
     }
@@ -75,10 +75,10 @@ void NetPolicyFileEventHandler::ProcessEvent(uint32_t eventId, std::shared_ptr<P
         timeStamp_ = GetNowMilliSeconds();
         if (commitWait_) {
             SendEvent(AppExecFwk::InnerEvent::Get(MSG_POLICY_FILE_COMMIT, std::make_shared<PolicyFileEvent>()),
-                      MAX_TIME_MS_DELTA);
+                MAX_TIME_MS_DELTA);
         }
         SendEvent(AppExecFwk::InnerEvent::Get(MSG_POLICY_FILE_DELETE, std::make_shared<PolicyFileEvent>()),
-                  SEND_TIME_MS_INTERVAL);
+            SEND_TIME_MS_INTERVAL);
         return;
     }
 

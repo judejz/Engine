@@ -17,10 +17,7 @@
 #include "db_errno.h"
 
 namespace DistributedDB {
-KvDBWindowedResultSet::KvDBWindowedResultSet()
-    : window_(nullptr)
-{
-}
+KvDBWindowedResultSet::KvDBWindowedResultSet() : window_(nullptr) {}
 
 KvDBWindowedResultSet::~KvDBWindowedResultSet()
 {
@@ -82,7 +79,7 @@ bool KvDBWindowedResultSet::IsAfterLast() const
     return -E_NOT_SUPPORT;
 }
 
-int KvDBWindowedResultSet::GetEntry(Entry &entry) const
+int KvDBWindowedResultSet::GetEntry(Entry& entry) const
 {
     return -E_NOT_SUPPORT;
 }

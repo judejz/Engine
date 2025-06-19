@@ -768,7 +768,7 @@ HWTEST_F(RawDecoderTest, GetDataTest001, TestSize.Level3)
     auto rawStream = std::make_shared<RawStream>(sourceStream);
     const size_t offset = 1;
     const size_t length = 0;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
     rawStream->inputStream_ = nullptr;
     auto result = rawStream->GetData(offset, length, data);
     ASSERT_EQ(result, piex::kUnsupported);
@@ -782,5 +782,5 @@ HWTEST_F(RawDecoderTest, GetDataTest001, TestSize.Level3)
     ASSERT_EQ(result, piex::kFail);
     GTEST_LOG_(INFO) << "RawStreamTest: GetDataTest001 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

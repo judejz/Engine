@@ -19,7 +19,7 @@
 #include <hilog/log.h>
 #include "parameters.h"
 
-ScopedBytrace::ScopedBytrace(const std::string &proc) : proc_(proc)
+ScopedBytrace::ScopedBytrace(const std::string& proc) : proc_(proc)
 {
     StartTrace(HITRACE_TAG_GRAPHIC_AGP, proc_);
     isEnd = false;
@@ -40,8 +40,8 @@ void ScopedBytrace::End()
 }
 
 bool ScopedDebugTrace::debugTraceEnabled_ =
-        std::atoi((OHOS::system::GetParameter("persist.sys.graphic.openDebugTrace", "0")).c_str()) != 0;
-ScopedDebugTrace::ScopedDebugTrace(const std::string &traceStr)
+    std::atoi((OHOS::system::GetParameter("persist.sys.graphic.openDebugTrace", "0")).c_str()) != 0;
+ScopedDebugTrace::ScopedDebugTrace(const std::string& traceStr)
 {
     if (debugTraceEnabled_) {
         StartTrace(HITRACE_TAG_GRAPHIC_AGP, traceStr);

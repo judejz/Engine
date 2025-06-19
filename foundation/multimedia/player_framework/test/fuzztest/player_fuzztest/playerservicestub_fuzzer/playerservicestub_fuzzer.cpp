@@ -34,11 +34,11 @@ public:
 
 class MediaServiceProxyFuzzer : public IRemoteProxy<IStandardMediaService>, public NoCopyable {
 public:
-    explicit MediaServiceProxyFuzzer(const sptr<IRemoteObject> &impl) : IRemoteProxy<IStandardMediaService>(impl) {}
+    explicit MediaServiceProxyFuzzer(const sptr<IRemoteObject>& impl) : IRemoteProxy<IStandardMediaService>(impl) {}
     virtual ~MediaServiceProxyFuzzer() {}
 
-    sptr<IRemoteObject> GetSubSystemAbility(IStandardMediaService::MediaSystemAbility subSystemId,
-        const sptr<IRemoteObject> &listener)
+    sptr<IRemoteObject> GetSubSystemAbility(
+        IStandardMediaService::MediaSystemAbility subSystemId, const sptr<IRemoteObject>& listener)
     {
         MessageParcel data;
         MessageParcel reply;
@@ -59,15 +59,11 @@ private:
     static inline BrokerDelegator<MediaServiceProxyFuzzer> delegator_;
 };
 
-PlayerServiceStubFuzzer::PlayerServiceStubFuzzer()
-{
-}
+PlayerServiceStubFuzzer::PlayerServiceStubFuzzer() {}
 
-PlayerServiceStubFuzzer::~PlayerServiceStubFuzzer()
-{
-}
+PlayerServiceStubFuzzer::~PlayerServiceStubFuzzer() {}
 
-bool PlayerServiceStubFuzzer::FuzzServiceStub(uint8_t *data, size_t size)
+bool PlayerServiceStubFuzzer::FuzzServiceStub(uint8_t* data, size_t size)
 {
     constexpr int32_t subSystemIdList = 8;
     auto samgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
@@ -83,24 +79,24 @@ bool PlayerServiceStubFuzzer::FuzzServiceStub(uint8_t *data, size_t size)
         return false;
     }
     sptr<IRemoteObject> listenerStub_ = nullptr;
-    listenerStub_ = new(std::nothrow) PlayerServiceListenerStubFuzzer();
+    listenerStub_ = new (std::nothrow) PlayerServiceListenerStubFuzzer();
 
     IStandardMediaService::MediaSystemAbility subSystemId[subSystemIdList] {
-            IStandardMediaService::MediaSystemAbility::MEDIA_PLAYER,
-            IStandardMediaService::MediaSystemAbility::MEDIA_RECORDER,
-            IStandardMediaService::MediaSystemAbility::MEDIA_CODEC,
-            IStandardMediaService::MediaSystemAbility::MEDIA_AVMETADATAHELPER,
-            IStandardMediaService::MediaSystemAbility::MEDIA_CODECLIST,
-            IStandardMediaService::MediaSystemAbility::MEDIA_AVCODEC,
-            IStandardMediaService::MediaSystemAbility::RECORDER_PROFILES,
-        };
-    int32_t systemId = *reinterpret_cast<int32_t *>(data) % (subSystemIdList);
+        IStandardMediaService::MediaSystemAbility::MEDIA_PLAYER,
+        IStandardMediaService::MediaSystemAbility::MEDIA_RECORDER,
+        IStandardMediaService::MediaSystemAbility::MEDIA_CODEC,
+        IStandardMediaService::MediaSystemAbility::MEDIA_AVMETADATAHELPER,
+        IStandardMediaService::MediaSystemAbility::MEDIA_CODECLIST,
+        IStandardMediaService::MediaSystemAbility::MEDIA_AVCODEC,
+        IStandardMediaService::MediaSystemAbility::RECORDER_PROFILES,
+    };
+    int32_t systemId = *reinterpret_cast<int32_t*>(data) % (subSystemIdList);
     mediaProxy_->GetSubSystemAbility(subSystemId[systemId], listenerStub_);
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzPlayerServiceStub(uint8_t *data, size_t size)
+bool FuzzPlayerServiceStub(uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < sizeof(int32_t))) {
         return true;
@@ -108,10 +104,10 @@ bool FuzzPlayerServiceStub(uint8_t *data, size_t size)
     PlayerServiceStubFuzzer player;
     return player.FuzzServiceStub(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzPlayerServiceStub(data, size);

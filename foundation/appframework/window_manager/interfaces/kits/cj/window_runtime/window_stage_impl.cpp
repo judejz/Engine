@@ -100,9 +100,8 @@ namespace Rosen {
 
 // RetStruct CJWindowStageImpl::GetSubWindow()
 // {
-//     RetStruct ret = {.code = static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY), .len = 0, .data = nullptr};
-//     auto weakScene = windowScene_.lock();
-//     if (weakScene == nullptr) {
+//     RetStruct ret = {.code = static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY), .len = 0, .data =
+//     nullptr}; auto weakScene = windowScene_.lock(); if (weakScene == nullptr) {
 //         TLOGE(WmsLogTag::WMS_DIALOG, "[getSubWindow] Window scene is nullptr");
 //         ret.code = static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
 //         return ret;
@@ -112,8 +111,8 @@ namespace Rosen {
 //     return ret;
 // }
 
-int32_t CJWindowStageImpl::OnLoadContent(const std::string &contextUrl,
-    const std::string &storageJson, bool isLoadedByName)
+int32_t CJWindowStageImpl::OnLoadContent(
+    const std::string& contextUrl, const std::string& storageJson, bool isLoadedByName)
 {
     auto weakStage = windowStage_.lock();
     if (weakStage == nullptr) {
@@ -202,5 +201,5 @@ int64_t OHOS_CreateCJWindowStage(const std::shared_ptr<WindowStage>& windowStage
     }
     return ptr->GetID();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

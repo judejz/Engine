@@ -29,9 +29,7 @@ namespace OHOS {
 namespace Media {
 class RingBuffer {
 public:
-    explicit RingBuffer(size_t bufferSize) : bufferSize_(bufferSize)
-    {
-    }
+    explicit RingBuffer(size_t bufferSize) : bufferSize_(bufferSize) {}
 
     ~RingBuffer() = default;
 
@@ -64,12 +62,12 @@ public:
         } else {
             (void)memcpy_s(ptr, bufferSize_ - index, buffer_.get() + index, bufferSize_ - index);
             (void)memcpy_s(((uint8_t*)ptr) + (bufferSize_ - index), available - (bufferSize_ - index), buffer_.get(),
-                           available - (bufferSize_ - index));
+                available - (bufferSize_ - index));
         }
         head_ += available;
         mediaOffset_ += available;
-        MEDIA_LOG_DD("ReadBuffer finish available is " PUBLIC_LOG_ZU ", mediaOffset_ " PUBLIC_LOG_U64, available,
-            mediaOffset_);
+        MEDIA_LOG_DD(
+            "ReadBuffer finish available is " PUBLIC_LOG_ZU ", mediaOffset_ " PUBLIC_LOG_U64, available, mediaOffset_);
         writeCondition_.NotifyAll();
         return available;
     }
@@ -93,7 +91,7 @@ public:
         } else {
             (void)memcpy_s(buffer_.get() + index, bufferSize_ - index, ptr, bufferSize_ - index);
             (void)memcpy_s(buffer_.get(), writeSize - (bufferSize_ - index), ((uint8_t*)ptr) + bufferSize_ - index,
-                           writeSize - (bufferSize_ - index));
+                writeSize - (bufferSize_ - index));
         }
         tail_ += writeSize;
         writeCondition_.NotifyAll();
@@ -154,7 +152,7 @@ public:
         tail_ = 0;
         writeCondition_.NotifyAll();
     }
-	
+
     void SetTail(size_t newTail)
     {
         {
@@ -166,12 +164,12 @@ public:
         }
         writeCondition_.NotifyAll();
     }
-	
+
     bool Seek(uint64_t offset)
     {
         AutoLock lck(writeMutex_);
-        MEDIA_LOG_I("Seek: buffer size " PUBLIC_LOG_ZU ", offset " PUBLIC_LOG_U64
-                    ", mediaOffset_ " PUBLIC_LOG_U64, GetSize(), offset, mediaOffset_);
+        MEDIA_LOG_I("Seek: buffer size " PUBLIC_LOG_ZU ", offset " PUBLIC_LOG_U64 ", mediaOffset_ " PUBLIC_LOG_U64,
+            GetSize(), offset, mediaOffset_);
         bool result = false;
         // case1: seek forward success without dropping data already downloaded
         if (offset >= mediaOffset_ && (offset - mediaOffset_ < GetSize())) {
@@ -179,15 +177,15 @@ public:
             mediaOffset_ = offset;
             result = true;
         } else if (offset < mediaOffset_ &&
-            (mediaOffset_ - offset <= bufferSize_ - GetSize())) { // case2: seek backward
+                   (mediaOffset_ - offset <= bufferSize_ - GetSize())) { // case2: seek backward
             size_t minPosition = tail_ > bufferSize_ ? tail_ - bufferSize_ : 0;
             size_t maxInterval = head_ - minPosition;
             size_t interval = static_cast<size_t>(mediaOffset_ - offset);
             // Seek backward success without dropping data already downloaded
             if (interval <= maxInterval) {
                 MEDIA_LOG_I("Seek backward success, size:" PUBLIC_LOG_ZU ", head:" PUBLIC_LOG_ZU ", tail:" PUBLIC_LOG_ZU
-                    ", minPosition:" PUBLIC_LOG_ZU ", maxInterval:" PUBLIC_LOG_ZU ", interval:" PUBLIC_LOG_ZU
-                    ", target offset:" PUBLIC_LOG_U64 ", current offset:" PUBLIC_LOG_U64,
+                            ", minPosition:" PUBLIC_LOG_ZU ", maxInterval:" PUBLIC_LOG_ZU ", interval:" PUBLIC_LOG_ZU
+                            ", target offset:" PUBLIC_LOG_U64 ", current offset:" PUBLIC_LOG_U64,
                     GetSize(), head_, tail_, minPosition, maxInterval, interval, offset, mediaOffset_);
                 head_ -= interval;
                 mediaOffset_ = offset;
@@ -213,17 +211,18 @@ public:
         writeCondition_.NotifyAll();
         return result;
     }
+
 private:
     static constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "RingBuffer" };
     const size_t bufferSize_;
     std::unique_ptr<uint8_t[]> buffer_;
-    size_t head_ {0}; // head
-    size_t tail_ {0}; // tail
+    size_t head_ { 0 }; // head
+    size_t tail_ { 0 }; // tail
     Mutex writeMutex_ {};
     ConditionVariable writeCondition_ {};
-    bool isActive_ {true};
-    uint64_t mediaOffset_ {0};
-    bool isReadBlockingAllowed_ {true};
+    bool isActive_ { true };
+    uint64_t mediaOffset_ { 0 };
+    bool isReadBlockingAllowed_ { true };
 };
 } // namespace Media
 } // namespace OHOS

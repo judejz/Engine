@@ -47,9 +47,9 @@ namespace NetStack {
 namespace TlsSocketServer {
 constexpr int USER_LIMIT = 10;
 using OnMessageCallback =
-    std::function<void(const int &socketFd, const std::string &data, const Socket::SocketRemoteInfo &remoteInfo)>;
-using OnCloseCallback = std::function<void(const int &socketFd)>;
-using OnConnectCallback = std::function<void(const int &socketFd, std::shared_ptr<EventManager> eventManager)>;
+    std::function<void(const int& socketFd, const std::string& data, const Socket::SocketRemoteInfo& remoteInfo)>;
+using OnCloseCallback = std::function<void(const int& socketFd)>;
+using OnConnectCallback = std::function<void(const int& socketFd, std::shared_ptr<EventManager> eventManager)>;
 using ListenCallback = std::function<void(int32_t errorNumber)>;
 class TLSServerSendOptions {
 public:
@@ -57,25 +57,25 @@ public:
      * Set the socket ID to be transmitted
      * @param socketFd Communication descriptor
      */
-    void SetSocket(const int &socketFd);
+    void SetSocket(const int& socketFd);
 
     /**
      * Set the data to send
      * @param data Send data
      */
-    void SetSendData(const std::string &data);
+    void SetSendData(const std::string& data);
 
     /**
      * Get the socket ID
      * @return Gets the communication descriptor
      */
-    [[nodiscard]] const int &GetSocket() const;
+    [[nodiscard]] const int& GetSocket() const;
 
     /**
      * Gets the data sent
      * @return Send data
      */
-    [[nodiscard]] const std::string &GetSendData() const;
+    [[nodiscard]] const std::string& GetSendData() const;
 
 private:
     int socketFd_;
@@ -84,11 +84,11 @@ private:
 
 class TLSSocketServer {
 public:
-    TLSSocketServer(const TLSSocketServer &) = delete;
-    TLSSocketServer(TLSSocketServer &&) = delete;
+    TLSSocketServer(const TLSSocketServer&) = delete;
+    TLSSocketServer(TLSSocketServer&&) = delete;
 
-    TLSSocketServer &operator=(const TLSSocketServer &) = delete;
-    TLSSocketServer &operator=(TLSSocketServer &&) = delete;
+    TLSSocketServer& operator=(const TLSSocketServer&) = delete;
+    TLSSocketServer& operator=(TLSSocketServer&&) = delete;
 
     TLSSocketServer() = default;
     ~TLSSocketServer();
@@ -98,61 +98,61 @@ public:
      * @param tlsListenOptions Bind the listening connection configuration
      * @param callback callback to the caller if bind ok or not
      */
-    void Listen(const TlsSocket::TLSConnectOptions &tlsListenOptions, const ListenCallback &callback);
+    void Listen(const TlsSocket::TLSConnectOptions& tlsListenOptions, const ListenCallback& callback);
 
     /**
      * Send data through an established encrypted connection
      * @param data data sent over an established encrypted connection
      * @return whether the data is successfully sent to the server
      */
-    bool Send(const TLSServerSendOptions &data, const TlsSocket::SendCallback &callback);
+    bool Send(const TLSServerSendOptions& data, const TlsSocket::SendCallback& callback);
 
     /**
      * Disconnect by releasing the socket when communicating
      * @param socketFd The socket ID of the client
      * @param callback callback to the caller
      */
-    void Close(const int socketFd, const TlsSocket::CloseCallback &callback);
+    void Close(const int socketFd, const TlsSocket::CloseCallback& callback);
 
     /**
      * Disconnect by releasing the socket when communicating
      * @param callback callback to the caller
      */
-    void Stop(const TlsSocket::CloseCallback &callback);
+    void Stop(const TlsSocket::CloseCallback& callback);
 
     /**
      * Get the peer network address
      * @param socketFd The socket ID of the client
      * @param callback callback to the caller
      */
-    void GetRemoteAddress(const int socketFd, const TlsSocket::GetRemoteAddressCallback &callback);
+    void GetRemoteAddress(const int socketFd, const TlsSocket::GetRemoteAddressCallback& callback);
 
     /**
      * Get the peer network address
      * @param socketFd The socket ID of the client
      * @param callback callback to the caller
      */
-    void GetLocalAddress(const int socketFd, const TlsSocket::GetLocalAddressCallback &callback);
+    void GetLocalAddress(const int socketFd, const TlsSocket::GetLocalAddressCallback& callback);
 
     /**
      * Get the status of the current socket
      * @param callback callback to the caller
      */
-    void GetState(const TlsSocket::GetStateCallback &callback);
+    void GetState(const TlsSocket::GetStateCallback& callback);
 
     /**
      * Gets or sets the options associated with the current socket
      * @param tcpExtraOptions options associated with the current socket
      * @param callback callback to the caller
      */
-    bool SetExtraOptions(const Socket::TCPExtraOptions &tcpExtraOptions,
-                         const TlsSocket::SetExtraOptionsCallback &callback);
+    bool SetExtraOptions(
+        const Socket::TCPExtraOptions& tcpExtraOptions, const TlsSocket::SetExtraOptionsCallback& callback);
 
     /**
      *  Get a local digital certificate
      * @param callback callback to the caller
      */
-    void GetCertificate(const TlsSocket::GetCertificateCallback &callback);
+    void GetCertificate(const TlsSocket::GetCertificateCallback& callback);
 
     /**
      * Get the peer digital certificate
@@ -160,27 +160,27 @@ public:
      * @param needChain need chain
      * @param callback callback to the caller
      */
-    void GetRemoteCertificate(const int socketFd, const TlsSocket::GetRemoteCertificateCallback &callback);
+    void GetRemoteCertificate(const int socketFd, const TlsSocket::GetRemoteCertificateCallback& callback);
 
     /**
      * Obtain the protocol used in communication
      * @param callback callback to the caller
      */
-    void GetProtocol(const TlsSocket::GetProtocolCallback &callback);
+    void GetProtocol(const TlsSocket::GetProtocolCallback& callback);
 
     /**
      * Obtain the cipher suite used in communication
      * @param socketFd The socket ID of the client
      * @param callback callback to the caller
      */
-    void GetCipherSuite(const int socketFd, const TlsSocket::GetCipherSuiteCallback &callback);
+    void GetCipherSuite(const int socketFd, const TlsSocket::GetCipherSuiteCallback& callback);
 
     /**
      * Obtain the encryption algorithm used in the communication process
      * @param socketFd The socket ID of the client
      * @param callback callback to the caller
      */
-    void GetSignatureAlgorithms(const int socketFd, const TlsSocket::GetSignatureAlgorithmsCallback &callback);
+    void GetSignatureAlgorithms(const int socketFd, const TlsSocket::GetSignatureAlgorithmsCallback& callback);
 
     /**
      * Register the callback that is called when the connection is disconnected
@@ -191,13 +191,13 @@ public:
      * Register the callback that is called when the connection is established
      * @param onConnectCallback callback invoked when connection is established
      */
-    void OnConnect(const OnConnectCallback &onConnectCallback);
+    void OnConnect(const OnConnectCallback& onConnectCallback);
 
     /**
      * Register the callback that is called when an error occurs
      * @param onErrorCallback callback invoked when an error occurs
      */
-    void OnError(const TlsSocket::OnErrorCallback &onErrorCallback);
+    void OnError(const TlsSocket::OnErrorCallback& onErrorCallback);
 
     /**
      * Off Connect
@@ -217,7 +217,7 @@ public:
     /**
      * Set the current socket file description address of the server
      */
-    void SetLocalAddress(const Socket::NetAddress &address);
+    void SetLocalAddress(const Socket::NetAddress& address);
 
     /**
      * Get the current socket file description address of the server
@@ -234,13 +234,13 @@ public:
          * @param options some options required during tls accept
          * @return whether the encrypted accept is successfully established
          */
-        bool TlsAcceptToHost(int sock, const TlsSocket::TLSConnectOptions &options);
+        bool TlsAcceptToHost(int sock, const TlsSocket::TLSConnectOptions& options);
 
         /**
          * Set the configuration items for establishing encrypted connections
          * @param config configuration item when establishing encrypted connection
          */
-        void SetTlsConfiguration(const TlsSocket::TLSConnectOptions &config);
+        void SetTlsConfiguration(const TlsSocket::TLSConnectOptions& config);
 
         /**
          * Set address information
@@ -257,7 +257,7 @@ public:
          * @param data data sent over an established encrypted connection
          * @return whether the data is successfully sent to the server
          */
-        bool Send(const std::string &data);
+        bool Send(const std::string& data);
 
         /**
          * Receive the data sent by the server through the established encrypted connection
@@ -265,7 +265,7 @@ public:
          * @param maxBufferSize the size of the data received from the server
          * @return whether the data sent by the server is successfully received
          */
-        int Recv(char *buffer, int maxBufferSize);
+        int Recv(char* buffer, int maxBufferSize);
 
         /**
          * Disconnect encrypted connection
@@ -278,13 +278,13 @@ public:
          * @param alpnProtocols application layer negotiation protocol
          * @return set whether the application layer negotiation protocol is successful during encrypted communication
          */
-        bool SetAlpnProtocols(const std::vector<std::string> &alpnProtocols);
+        bool SetAlpnProtocols(const std::vector<std::string>& alpnProtocols);
 
         /**
          * Storage of server communication related network information
          * @param remoteInfo communication related network information
          */
-        void MakeRemoteInfo(Socket::SocketRemoteInfo &remoteInfo);
+        void MakeRemoteInfo(Socket::SocketRemoteInfo& remoteInfo);
 
         /**
          * Get configuration options for encrypted communication process
@@ -308,13 +308,13 @@ public:
          * Obtain the peer certificate used in encrypted communication
          * @return peer certificate serialization data used in encrypted communication
          */
-        [[nodiscard]] const TlsSocket::X509CertRawData &GetRemoteCertRawData() const;
+        [[nodiscard]] const TlsSocket::X509CertRawData& GetRemoteCertRawData() const;
 
         /**
          * Obtain the certificate used in encrypted communication
          * @return certificate serialization data used in encrypted communication
          */
-        [[nodiscard]] const TlsSocket::X509CertRawData &GetCertificate() const;
+        [[nodiscard]] const TlsSocket::X509CertRawData& GetCertificate() const;
 
         /**
          * Get the encryption algorithm used in encrypted communication
@@ -338,7 +338,7 @@ public:
          * Obtain the ssl used in encrypted communication
          * @return SSL used in encrypted communication
          */
-        [[nodiscard]] ssl_st *GetSSL() const;
+        [[nodiscard]] ssl_st* GetSSL() const;
 
         /**
          * Get address information
@@ -364,14 +364,14 @@ public:
          */
         [[nodiscard]] std::shared_ptr<EventManager> GetEventManager() const;
 
-        void OnMessage(const OnMessageCallback &onMessageCallback);
+        void OnMessage(const OnMessageCallback& onMessageCallback);
         /**
          * Unregister the callback which is called when message is received
          */
         void OffMessage();
 
-        void CallOnMessageCallback(int32_t socketFd, const std::string &data,
-                                   const Socket::SocketRemoteInfo &remoteInfo);
+        void CallOnMessageCallback(
+            int32_t socketFd, const std::string& data, const Socket::SocketRemoteInfo& remoteInfo);
 
         void SetEventManager(std::shared_ptr<EventManager> eventManager);
 
@@ -380,7 +380,7 @@ public:
         [[nodiscard]] int GetClientID();
 
         void CallOnCloseCallback(const int32_t socketFd);
-        void OnClose(const OnCloseCallback &onCloseCallback);
+        void OnClose(const OnCloseCallback& onCloseCallback);
         OnCloseCallback onCloseCallback_;
 
         /**
@@ -392,29 +392,29 @@ public:
          * Register the callback that is called when an error occurs
          * @param onErrorCallback callback invoked when an error occurs
          */
-        void OnError(const TlsSocket::OnErrorCallback &onErrorCallback);
+        void OnError(const TlsSocket::OnErrorCallback& onErrorCallback);
         /**
          * Off Error
          */
         void OffError();
 
-        void CallOnErrorCallback(int32_t err, const std::string &errString);
+        void CallOnErrorCallback(int32_t err, const std::string& errString);
 
         TlsSocket::OnErrorCallback onErrorCallback_;
 
     private:
-        bool StartTlsAccept(const TlsSocket::TLSConnectOptions &options);
+        bool StartTlsAccept(const TlsSocket::TLSConnectOptions& options);
         bool CreatTlsContext();
-        bool StartShakingHands(const TlsSocket::TLSConnectOptions &options);
+        bool StartShakingHands(const TlsSocket::TLSConnectOptions& options);
         bool GetRemoteCertificateFromPeer();
         bool SetRemoteCertRawData();
-        std::string CheckServerIdentityLegal(const std::string &hostName, const X509 *x509Certificates);
-        std::string CheckServerIdentityLegal(const std::string &hostName, X509_EXTENSION *ext,
-                                             const X509 *x509Certificates);
+        std::string CheckServerIdentityLegal(const std::string& hostName, const X509* x509Certificates);
+        std::string CheckServerIdentityLegal(
+            const std::string& hostName, X509_EXTENSION* ext, const X509* x509Certificates);
 
     private:
-        ssl_st *ssl_ = nullptr;
-        X509 *peerX509_ = nullptr;
+        ssl_st* ssl_ = nullptr;
+        X509* peerX509_ = nullptr;
         int32_t socketFd_ = 0;
 
         TlsSocket::TLSContextServer tlsContext_;
@@ -436,25 +436,25 @@ public:
     };
 
 private:
-    void SetLocalTlsConfiguration(const TlsSocket::TLSConnectOptions &config);
+    void SetLocalTlsConfiguration(const TlsSocket::TLSConnectOptions& config);
     int RecvRemoteInfo(int socketFd, int index);
     void RemoveConnect(int socketFd);
     void AddConnect(int socketFd, std::shared_ptr<Connection> connection);
     void CallListenCallback(int32_t err, ListenCallback callback);
-    void CallOnErrorCallback(int32_t err, const std::string &errString);
+    void CallOnErrorCallback(int32_t err, const std::string& errString);
 
-    void CallGetStateCallback(int32_t err, const Socket::SocketStateBase &state, TlsSocket::GetStateCallback callback);
+    void CallGetStateCallback(int32_t err, const Socket::SocketStateBase& state, TlsSocket::GetStateCallback callback);
     void CallOnConnectCallback(const int32_t socketFd, std::shared_ptr<EventManager> eventManager);
     void CallSendCallback(int32_t err, TlsSocket::SendCallback callback);
-    bool ExecBind(const Socket::NetAddress &address, const ListenCallback &callback);
-    void ExecAccept(const TlsSocket::TLSConnectOptions &tlsAcceptOptions, const ListenCallback &callback);
+    bool ExecBind(const Socket::NetAddress& address, const ListenCallback& callback);
+    void ExecAccept(const TlsSocket::TLSConnectOptions& tlsAcceptOptions, const ListenCallback& callback);
     void MakeIpSocket(sa_family_t family);
-    void GetAddr(const Socket::NetAddress &address, sockaddr_in *addr4, sockaddr_in6 *addr6, sockaddr **addr,
-                 socklen_t *len);
+    void GetAddr(
+        const Socket::NetAddress& address, sockaddr_in* addr4, sockaddr_in6* addr6, sockaddr** addr, socklen_t* len);
     static constexpr const size_t MAX_ERROR_LEN = 128;
     static constexpr const size_t MAX_BUFFER_SIZE = 8192;
 
-    void PollThread(const TlsSocket::TLSConnectOptions &tlsListenOptions);
+    void PollThread(const TlsSocket::TLSConnectOptions& tlsListenOptions);
 
 private:
     std::mutex mutex_;
@@ -469,10 +469,10 @@ private:
     OnConnectCallback onConnectCallback_;
     TlsSocket::OnErrorCallback onErrorCallback_;
 
-    bool GetTlsConnectionLocalAddress(int acceptSockFD, Socket::NetAddress &localAddress);
-    void ProcessTcpAccept(const TlsSocket::TLSConnectOptions &tlsListenOptions, int clientId);
-    void DropFdFromPollList(int &fd_index);
-    void InitPollList(int &listendFd);
+    bool GetTlsConnectionLocalAddress(int acceptSockFD, Socket::NetAddress& localAddress);
+    void ProcessTcpAccept(const TlsSocket::TLSConnectOptions& tlsListenOptions, int clientId);
+    void DropFdFromPollList(int& fd_index);
+    void InitPollList(int& listendFd);
 
     struct pollfd fds_[USER_LIMIT + 1];
 
@@ -482,11 +482,11 @@ public:
     std::shared_ptr<Connection> GetConnectionByClientID(int clientid);
     int GetConnectionClientCount();
 
-    std::shared_ptr<Connection> GetConnectionByClientEventManager(const EventManager *eventManager);
-    void CloseConnectionByEventManager(EventManager *eventManager);
-    void DeleteConnectionByEventManager(EventManager *eventManager);
-    void SetTlsConnectionSecureOptions(const TlsSocket::TLSConnectOptions &tlsListenOptions, int clientID,
-                                       int connectFD, std::shared_ptr<Connection> &connection);
+    std::shared_ptr<Connection> GetConnectionByClientEventManager(const EventManager* eventManager);
+    void CloseConnectionByEventManager(EventManager* eventManager);
+    void DeleteConnectionByEventManager(EventManager* eventManager);
+    void SetTlsConnectionSecureOptions(const TlsSocket::TLSConnectOptions& tlsListenOptions, int clientID,
+        int connectFD, std::shared_ptr<Connection>& connection);
 };
 } // namespace TlsSocketServer
 } // namespace NetStack

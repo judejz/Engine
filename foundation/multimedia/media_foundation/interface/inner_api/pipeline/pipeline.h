@@ -32,8 +32,8 @@ class Pipeline : public EventReceiver {
 public:
     ~Pipeline();
 
-    void Init(const std::shared_ptr<EventReceiver>& receiver,
-        const std::shared_ptr<FilterCallback>& callback, const std::string &playerId);
+    void Init(const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback,
+        const std::string& playerId);
 
     Status Prepare();
 
@@ -57,24 +57,25 @@ public:
 
     Status RemoveHeadFilter(const std::shared_ptr<Filter>& filter);
 
-    Status LinkFilters(const std::shared_ptr<Filter>& preFilter,
-                       const std::vector<std::shared_ptr<Filter>>& filters, StreamType type);
+    Status LinkFilters(
+        const std::shared_ptr<Filter>& preFilter, const std::vector<std::shared_ptr<Filter>>& filters, StreamType type);
 
-    Status UpdateFilters(const std::shared_ptr<Filter>& preFilter,
-                         const std::vector<std::shared_ptr<Filter>>& filters, StreamType type);
+    Status UpdateFilters(
+        const std::shared_ptr<Filter>& preFilter, const std::vector<std::shared_ptr<Filter>>& filters, StreamType type);
 
-    Status UnLinkFilters(const std::shared_ptr<Filter>& preFilter,
-                         const std::vector<std::shared_ptr<Filter>>& filters, StreamType type);
+    Status UnLinkFilters(
+        const std::shared_ptr<Filter>& preFilter, const std::vector<std::shared_ptr<Filter>>& filters, StreamType type);
 
     void OnEvent(const Event& event) override;
 
     static int32_t GetNextPipelineId();
+
 private:
     std::string groupId_;
     Mutex mutex_ {};
     std::vector<std::shared_ptr<Filter>> filters_ {};
-    std::shared_ptr<EventReceiver> eventReceiver_ {nullptr};
-    std::shared_ptr<FilterCallback> filterCallback_ {nullptr};
+    std::shared_ptr<EventReceiver> eventReceiver_ { nullptr };
+    std::shared_ptr<FilterCallback> filterCallback_ { nullptr };
 };
 } // namespace Pipeline
 } // namespace Media

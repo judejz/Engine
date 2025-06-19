@@ -40,8 +40,8 @@ public:
 private:
     class ProfileBlock {
     public:
-        ProfileBlock(std::string blockName) : name_(blockName), startTime_(0ULL), totalTime_(0ULL),
-            ownLookupTime_(0ULL), numberOfCalls_(0u)
+        ProfileBlock(std::string blockName)
+            : name_(blockName), startTime_(0ULL), totalTime_(0ULL), ownLookupTime_(0ULL), numberOfCalls_(0u)
         {}
         ~ProfileBlock() = default;
 

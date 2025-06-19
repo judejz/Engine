@@ -26,11 +26,11 @@ const uint8_t BUFFER_INDEX_SEVEN = 7;
 
 namespace OHOS {
 namespace ImagePlugin {
-HeifBufferInputStream::HeifBufferInputStream(const uint8_t *data, size_t size, bool needCopy)
+HeifBufferInputStream::HeifBufferInputStream(const uint8_t* data, size_t size, bool needCopy)
     : length_(size), pos_(0), copied_(needCopy)
 {
     if (copied_) {
-        auto *copiedData = new uint8_t[length_];
+        auto* copiedData = new uint8_t[length_];
         memcpy_s(copiedData, length_, data, length_);
         data_ = copiedData;
     } else {
@@ -56,7 +56,7 @@ bool HeifBufferInputStream::CheckSize(size_t target_size, int64_t end)
     return (end < 0 || posAfterRead <= end) && static_cast<size_t>(posAfterRead) <= length_;
 }
 
-bool HeifBufferInputStream::Read(void *data, size_t size)
+bool HeifBufferInputStream::Read(void* data, size_t size)
 {
     auto end_pos = static_cast<size_t>(pos_) + size;
     if (static_cast<size_t>(end_pos) > length_) {
@@ -127,9 +127,8 @@ uint32_t HeifStreamReader::Read32()
         return 0;
     }
     return static_cast<uint32_t>((buf[BUFFER_INDEX_ZERO] << THREE_BYTES_SHIFT) |
-        (buf[BUFFER_INDEX_ONE] << TWO_BYTES_SHIFT) |
-        (buf[BUFFER_INDEX_TWO] << ONE_BYTE_SHIFT) |
-        (buf[BUFFER_INDEX_THREE]));
+                                 (buf[BUFFER_INDEX_ONE] << TWO_BYTES_SHIFT) |
+                                 (buf[BUFFER_INDEX_TWO] << ONE_BYTE_SHIFT) | (buf[BUFFER_INDEX_THREE]));
 }
 
 uint64_t HeifStreamReader::Read64()
@@ -144,17 +143,16 @@ uint64_t HeifStreamReader::Read64()
         SetError(true);
         return 0;
     }
-    return static_cast<uint64_t>(((uint64_t)buf[BUFFER_INDEX_ZERO] << SEVEN_BYTES_SHIFT) |
-        ((uint64_t)buf[BUFFER_INDEX_ONE] << SIX_BYTES_SHIFT) |
+    return static_cast<uint64_t>(
+        ((uint64_t)buf[BUFFER_INDEX_ZERO] << SEVEN_BYTES_SHIFT) | ((uint64_t)buf[BUFFER_INDEX_ONE] << SIX_BYTES_SHIFT) |
         ((uint64_t)buf[BUFFER_INDEX_TWO] << FIVE_BYTES_SHIFT) |
         ((uint64_t)buf[BUFFER_INDEX_THREE] << FOUR_BYTES_SHIFT) |
         ((uint64_t)buf[BUFFER_INDEX_FOUR] << THREE_BYTES_SHIFT) |
-        ((uint64_t)buf[BUFFER_INDEX_FIVE] << TWO_BYTES_SHIFT) |
-        ((uint64_t)buf[BUFFER_INDEX_SIX] << ONE_BYTE_SHIFT) |
+        ((uint64_t)buf[BUFFER_INDEX_FIVE] << TWO_BYTES_SHIFT) | ((uint64_t)buf[BUFFER_INDEX_SIX] << ONE_BYTE_SHIFT) |
         ((uint64_t)buf[BUFFER_INDEX_SEVEN]));
 }
 
-bool HeifStreamReader::ReadData(uint8_t *data, size_t size)
+bool HeifStreamReader::ReadData(uint8_t* data, size_t size)
 {
     if (!CheckSize(size)) {
         return false;
@@ -250,26 +248,26 @@ void HeifStreamWriter::Write(int size, uint64_t value)
 {
     switch (size) {
         case UINT8_BYTES_NUM: {
-            Write8((uint8_t) value);
+            Write8((uint8_t)value);
             break;
         }
         case UINT16_BYTES_NUM: {
-            Write16((uint16_t) value);
+            Write16((uint16_t)value);
             break;
         }
         case UINT32_BYTES_NUM: {
-            Write32((uint32_t) value);
+            Write32((uint32_t)value);
             break;
         }
         case UINT64_BYTES_NUM:
-            Write64((uint64_t) value);
+            Write64((uint64_t)value);
             break;
         default:
             break;
     }
 }
 
-void HeifStreamWriter::Write(const std::string &str)
+void HeifStreamWriter::Write(const std::string& str)
 {
     CheckSize(str.size() + UINT8_BYTES_NUM);
     for (char ch : str) {
@@ -278,7 +276,7 @@ void HeifStreamWriter::Write(const std::string &str)
     data_[position_++] = 0;
 }
 
-void HeifStreamWriter::Write(const std::vector<uint8_t> &data)
+void HeifStreamWriter::Write(const std::vector<uint8_t>& data)
 {
     CheckSize(data.size());
     if (EOK != memcpy_s(data_.data() + position_, data_.size() - position_, data.data(), data.size())) {
@@ -299,8 +297,8 @@ void HeifStreamWriter::Insert(size_t insertSize)
         return;
     }
     size_t sizeToMove = data_.size() - position_;
-    void *pCurrent = data_.data() + position_;
-    void *pAfterMove = reinterpret_cast<uint8_t*>(pCurrent) + insertSize;
+    void* pCurrent = data_.data() + position_;
+    void* pAfterMove = reinterpret_cast<uint8_t*>(pCurrent) + insertSize;
     data_.resize(data_.size() + insertSize);
     if (EOK != memmove_s(pAfterMove, sizeToMove, pCurrent, sizeToMove)) {
         return;

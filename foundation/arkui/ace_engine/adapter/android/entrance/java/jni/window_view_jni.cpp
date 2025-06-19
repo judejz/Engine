@@ -102,8 +102,7 @@ void WindowViewJni::SurfaceCreated(JNIEnv* env, jobject myObject, jlong window, 
     }
 }
 
-void WindowViewJni::SurfaceChanged(
-    JNIEnv* env, jobject myObject, jlong window, jint width, jint height, jfloat density)
+void WindowViewJni::SurfaceChanged(JNIEnv* env, jobject myObject, jlong window, jint width, jint height, jfloat density)
 {
     auto windowPtr = JavaLongToPointer<Rosen::Window>(window);
     if (windowPtr != nullptr) {
@@ -111,8 +110,7 @@ void WindowViewJni::SurfaceChanged(
     }
 }
 
-void WindowViewJni::KeyboardHeightChanged(
-    JNIEnv* env, jobject myObject, jlong window, jint height)
+void WindowViewJni::KeyboardHeightChanged(JNIEnv* env, jobject myObject, jlong window, jint height)
 {
     auto windowPtr = JavaLongToPointer<Rosen::Window>(window);
     if (windowPtr != nullptr) {

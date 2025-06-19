@@ -54,7 +54,6 @@ public:
 #ifdef USE_SURFACE_TEXTURE
 using RSSurfaceTexture = RSSurfaceExt;
 #endif
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif // #define RENDER_SERVICE_BASE_COMMON_RS_SURFACE_EXT_H
-

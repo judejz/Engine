@@ -28,13 +28,13 @@ class HeifFormatAgent : public AbsImageFormatAgent, public OHOS::MultimediaPlugi
 public:
     std::string GetFormatType() override;
     uint32_t GetHeaderSize() override;
-    bool CheckFormat(const void *headerData, uint32_t dataSize) override;
+    bool CheckFormat(const void* headerData, uint32_t dataSize) override;
 
 private:
     uint32_t Fourcc(uint8_t c1, uint8_t c2, uint8_t c3, uint8_t c4);
     uint32_t EndianSwap32(uint32_t value);
     uint64_t EndianSwap64(uint64_t value);
-    bool IsHeif64(const void *buffer, const size_t bytesRead, int64_t &offset, uint64_t &chunkSize);
+    bool IsHeif64(const void* buffer, const size_t bytesRead, int64_t& offset, uint64_t& chunkSize);
 };
 } // namespace ImagePlugin
 } // namespace OHOS

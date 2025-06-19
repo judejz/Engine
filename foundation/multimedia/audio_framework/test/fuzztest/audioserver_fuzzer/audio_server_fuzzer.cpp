@@ -37,7 +37,7 @@ const int32_t SHIFT_LEFT_24 = 24;
 const uint32_t LIMIT_MIN = 0;
 const uint32_t LIMIT_MAX = static_cast<uint32_t>(AudioServerInterfaceCode::AUDIO_SERVER_CODE_MAX);
 
-uint32_t Convert2Uint32(const uint8_t *ptr)
+uint32_t Convert2Uint32(const uint8_t* ptr)
 {
     if (ptr == nullptr) {
         return 0;
@@ -47,15 +47,15 @@ uint32_t Convert2Uint32(const uint8_t *ptr)
     return (ptr[0] << SHIFT_LEFT_24) | (ptr[1] << SHIFT_LEFT_16) | (ptr[2] << SHIFT_LEFT_8) | (ptr[3]);
 }
 
-void AudioServerFuzzTest(const uint8_t *rawData, size_t size)
+void AudioServerFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
     }
-    uint32_t code =  Convert2Uint32(rawData) % (LIMIT_MAX - LIMIT_MIN + 1) + LIMIT_MIN;
+    uint32_t code = Convert2Uint32(rawData) % (LIMIT_MAX - LIMIT_MIN + 1) + LIMIT_MIN;
     rawData = rawData + OFFSET;
     size = size - OFFSET;
-    
+
     MessageParcel data;
     data.WriteInterfaceToken(FORMMGR_INTERFACE_TOKEN);
     data.WriteBuffer(rawData, size);
@@ -63,11 +63,10 @@ void AudioServerFuzzTest(const uint8_t *rawData, size_t size)
     MessageParcel reply;
     MessageOption option;
 
-    std::shared_ptr<AudioServer> AudioServerPtr =
-        std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
+    std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
 
     if (code == static_cast<uint32_t>(AudioServerInterfaceCode::SET_PARAMETER_CALLBACK)) {
-        sptr<AudioPolicyManagerListenerStub> focusListenerStub = new(std::nothrow) AudioPolicyManagerListenerStub();
+        sptr<AudioPolicyManagerListenerStub> focusListenerStub = new (std::nothrow) AudioPolicyManagerListenerStub();
         sptr<IRemoteObject> object = focusListenerStub->AsObject();
         AudioServerPtr->SetParameterCallback(object);
         return;
@@ -78,13 +77,13 @@ void AudioServerFuzzTest(const uint8_t *rawData, size_t size)
         return;
     }
     std::string netWorkId(reinterpret_cast<const char*>(rawData), size - 1);
-    AudioParamKey key = *reinterpret_cast<const AudioParamKey *>(rawData);
+    AudioParamKey key = *reinterpret_cast<const AudioParamKey*>(rawData);
     std::string condition(reinterpret_cast<const char*>(rawData), size - 1);
     std::string value(reinterpret_cast<const char*>(rawData), size - 1);
     AudioServerPtr->OnAudioSinkParamChange(netWorkId, key, condition, value);
 }
 
-void AudioServerCaptureSilentlyFuzzTest(const uint8_t *rawData, size_t size)
+void AudioServerCaptureSilentlyFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -98,17 +97,17 @@ void AudioServerCaptureSilentlyFuzzTest(const uint8_t *rawData, size_t size)
     MessageOption option;
 
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::SET_CAPTURE_SILENT_STATE),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::SET_CAPTURE_SILENT_STATE), data, reply, option);
 }
 
-float Convert2Float(const uint8_t *ptr)
+float Convert2Float(const uint8_t* ptr)
 {
     float floatValue = static_cast<float>(*ptr);
     return floatValue / 128.0f - 1.0f;
 }
 
-void AudioServerOffloadSetVolumeFuzzTest(const uint8_t *rawData, size_t size)
+void AudioServerOffloadSetVolumeFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -122,11 +121,11 @@ void AudioServerOffloadSetVolumeFuzzTest(const uint8_t *rawData, size_t size)
     MessageOption option;
 
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::OFFLOAD_SET_VOLUME),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::OFFLOAD_SET_VOLUME), data, reply, option);
 }
 
-void AudioServerNotifyStreamVolumeChangedFuzzTest(const uint8_t *rawData, size_t size)
+void AudioServerNotifyStreamVolumeChangedFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -140,11 +139,11 @@ void AudioServerNotifyStreamVolumeChangedFuzzTest(const uint8_t *rawData, size_t
     MessageOption option;
 
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::NOTIFY_STREAM_VOLUME_CHANGED),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::NOTIFY_STREAM_VOLUME_CHANGED), data, reply, option);
 }
 
-void AudioServerResetRouteForDisconnectFuzzTest(const uint8_t *rawData, size_t size)
+void AudioServerResetRouteForDisconnectFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -158,11 +157,11 @@ void AudioServerResetRouteForDisconnectFuzzTest(const uint8_t *rawData, size_t s
     MessageOption option;
 
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::RESET_ROUTE_FOR_DISCONNECT),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::RESET_ROUTE_FOR_DISCONNECT), data, reply, option);
 }
 
-void AudioServerGetEffectLatencyTest(const uint8_t *rawData, size_t size)
+void AudioServerGetEffectLatencyTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -176,11 +175,11 @@ void AudioServerGetEffectLatencyTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::GET_EFFECT_LATENCY),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::GET_EFFECT_LATENCY), data, reply, option);
 }
 
-void AudioServerUpdateLatencyTimestampTest(const uint8_t *rawData, size_t size)
+void AudioServerUpdateLatencyTimestampTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -196,11 +195,11 @@ void AudioServerUpdateLatencyTimestampTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::UPDATE_LATENCY_TIMESTAMP),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::UPDATE_LATENCY_TIMESTAMP), data, reply, option);
 }
 
-void AudioServerGetMaxAmplitudeTest(const uint8_t *rawData, size_t size)
+void AudioServerGetMaxAmplitudeTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -216,11 +215,11 @@ void AudioServerGetMaxAmplitudeTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::GET_MAX_AMPLITUDE),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::GET_MAX_AMPLITUDE), data, reply, option);
 }
 
-void AudioServerResetAudioEndpointTest(const uint8_t *rawData, size_t size)
+void AudioServerResetAudioEndpointTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -232,11 +231,11 @@ void AudioServerResetAudioEndpointTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::RESET_AUDIO_ENDPOINT),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::RESET_AUDIO_ENDPOINT), data, reply, option);
 }
 
-void AudioServerCreatePlaybackCapturerManagerTest(const uint8_t *rawData, size_t size)
+void AudioServerCreatePlaybackCapturerManagerTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -244,15 +243,15 @@ void AudioServerCreatePlaybackCapturerManagerTest(const uint8_t *rawData, size_t
 
     MessageParcel data;
     data.WriteInterfaceToken(FORMMGR_INTERFACE_TOKEN);
-   
+
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::CREATE_PLAYBACK_CAPTURER_MANAGER),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::CREATE_PLAYBACK_CAPTURER_MANAGER), data, reply, option);
 }
 
-void AudioServerSetOutputDeviceSinkTest(const uint8_t *rawData, size_t size)
+void AudioServerSetOutputDeviceSinkTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -268,11 +267,11 @@ void AudioServerSetOutputDeviceSinkTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::SET_OUTPUT_DEVICE_SINK),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::SET_OUTPUT_DEVICE_SINK), data, reply, option);
 }
 
-void AudioServerRequestThreadPriorityTest(const uint8_t *rawData, size_t size)
+void AudioServerRequestThreadPriorityTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -288,11 +287,11 @@ void AudioServerRequestThreadPriorityTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::REQUEST_THREAD_PRIORITY),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::REQUEST_THREAD_PRIORITY), data, reply, option);
 }
 
-void AudioServerSetAudioMonoStateTest(const uint8_t *rawData, size_t size)
+void AudioServerSetAudioMonoStateTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -306,11 +305,11 @@ void AudioServerSetAudioMonoStateTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::SET_AUDIO_MONO_STATE),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::SET_AUDIO_MONO_STATE), data, reply, option);
 }
 
-void AudioServerSetVoiceVolumeTest(const uint8_t *rawData, size_t size)
+void AudioServerSetVoiceVolumeTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -324,11 +323,11 @@ void AudioServerSetVoiceVolumeTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::SET_VOICE_VOLUME),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::SET_VOICE_VOLUME), data, reply, option);
 }
 
-void AudioServerCheckRemoteDeviceStateTest(const uint8_t *rawData, size_t size)
+void AudioServerCheckRemoteDeviceStateTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -346,11 +345,11 @@ void AudioServerCheckRemoteDeviceStateTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::CHECK_REMOTE_DEVICE_STATE),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::CHECK_REMOTE_DEVICE_STATE), data, reply, option);
 }
 
-void AudioServerNotifyDeviceInfoTest(const uint8_t *rawData, size_t size)
+void AudioServerNotifyDeviceInfoTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -366,11 +365,11 @@ void AudioServerNotifyDeviceInfoTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::NOTIFY_DEVICE_INFO),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::NOTIFY_DEVICE_INFO), data, reply, option);
 }
 
-void AudioServerGetAudioParameterTest(const uint8_t *rawData, size_t size)
+void AudioServerGetAudioParameterTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -384,11 +383,11 @@ void AudioServerGetAudioParameterTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::GET_AUDIO_PARAMETER),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::GET_AUDIO_PARAMETER), data, reply, option);
 }
 
-void AudioServerSetAudioParameterTest(const uint8_t *rawData, size_t size)
+void AudioServerSetAudioParameterTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -404,11 +403,11 @@ void AudioServerSetAudioParameterTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::SET_AUDIO_PARAMETER),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::SET_AUDIO_PARAMETER), data, reply, option);
 }
 
-void AudioServerSetMicrophoneMuteTest(const uint8_t *rawData, size_t size)
+void AudioServerSetMicrophoneMuteTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -422,11 +421,11 @@ void AudioServerSetMicrophoneMuteTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::SET_MICROPHONE_MUTE),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::SET_MICROPHONE_MUTE), data, reply, option);
 }
 
-void AudioServerSetAudioBalanceValueTest(const uint8_t *rawData, size_t size)
+void AudioServerSetAudioBalanceValueTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -440,11 +439,11 @@ void AudioServerSetAudioBalanceValueTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::SET_AUDIO_BALANCE_VALUE),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::SET_AUDIO_BALANCE_VALUE), data, reply, option);
 }
 
-void AudioServerSetAudioSceneTest(const uint8_t *rawData, size_t size)
+void AudioServerSetAudioSceneTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -462,14 +461,14 @@ void AudioServerSetAudioSceneTest(const uint8_t *rawData, size_t size)
     std::shared_ptr<AudioServer> AudioServerPtr = std::make_shared<AudioServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
     MessageParcel reply;
     MessageOption option;
-    AudioServerPtr->OnRemoteRequest(static_cast<uint32_t>(AudioServerInterfaceCode::SET_AUDIO_SCENE),
-        data, reply, option);
+    AudioServerPtr->OnRemoteRequest(
+        static_cast<uint32_t>(AudioServerInterfaceCode::SET_AUDIO_SCENE), data, reply, option);
 }
 } // namespace AudioStandard
-} // namesapce OHOS
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::AudioStandard::AudioServerFuzzTest(data, size);

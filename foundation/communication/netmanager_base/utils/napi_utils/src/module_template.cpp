@@ -25,12 +25,12 @@ namespace {
 static constexpr const int EVENT_PARAM_NUM = 2;
 } // namespace
 
-napi_value On(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-              bool asyncCallback)
+napi_value On(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if (paramsCount != EVENT_PARAM_NUM || NapiUtils::GetValueType(env, params[0]) != napi_string ||
@@ -44,8 +44,8 @@ napi_value On(napi_env env, napi_callback_info info, const std::initializer_list
         return NapiUtils::GetUndefined(env);
     }
 
-    EventManager *manager = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager));
     if (manager != nullptr) {
         manager->AddListener(env, event, params[1], false, asyncCallback);
     }
@@ -53,12 +53,12 @@ napi_value On(napi_env env, napi_callback_info info, const std::initializer_list
     return NapiUtils::GetUndefined(env);
 }
 
-napi_value Once(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-                bool asyncCallback)
+napi_value Once(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if (paramsCount != EVENT_PARAM_NUM || NapiUtils::GetValueType(env, params[0]) != napi_string ||
@@ -72,8 +72,8 @@ napi_value Once(napi_env env, napi_callback_info info, const std::initializer_li
         return NapiUtils::GetUndefined(env);
     }
 
-    EventManager *manager = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager));
     if (manager != nullptr) {
         manager->AddListener(env, event, params[1], true, asyncCallback);
     }
@@ -81,11 +81,11 @@ napi_value Once(napi_env env, napi_callback_info info, const std::initializer_li
     return NapiUtils::GetUndefined(env);
 }
 
-napi_value Off(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events)
+napi_value Off(napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events)
 {
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
     if ((paramsCount != 1 && paramsCount != EVENT_PARAM_NUM) ||
@@ -104,8 +104,8 @@ napi_value Off(napi_env env, napi_callback_info info, const std::initializer_lis
         return NapiUtils::GetUndefined(env);
     }
 
-    EventManager *manager = nullptr;
-    napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager));
     if (manager != nullptr) {
         if (paramsCount == EVENT_PARAM_NUM) {
             manager->DeleteListener(event, params[1]);
@@ -117,8 +117,8 @@ napi_value Off(napi_env env, napi_callback_info info, const std::initializer_lis
     return NapiUtils::GetUndefined(env);
 }
 
-void DefineClass(napi_env env, napi_value exports, const std::initializer_list<napi_property_descriptor> &properties,
-                 const std::string &className)
+void DefineClass(napi_env env, napi_value exports, const std::initializer_list<napi_property_descriptor>& properties,
+    const std::string& className)
 {
     auto constructor = [](napi_env env, napi_callback_info info) -> napi_value {
         napi_value thisVal = nullptr;
@@ -133,17 +133,17 @@ void DefineClass(napi_env env, napi_value exports, const std::initializer_list<n
     std::copy(properties.begin(), properties.end(), descriptors);
 
     NAPI_CALL_RETURN_VOID(env, napi_define_class(env, className.c_str(), NAPI_AUTO_LENGTH, constructor, nullptr,
-                                                 properties.size(), descriptors, &jsConstructor));
+                                   properties.size(), descriptors, &jsConstructor));
 
     NapiUtils::SetNamedProperty(env, exports, className, jsConstructor);
 }
 
-napi_value NewInstance(napi_env env, napi_callback_info info, const std::string &className,
-                       void *(*MakeData)(napi_env, size_t, napi_value *, EventManager *), Finalizer finalizer)
+napi_value NewInstance(napi_env env, napi_callback_info info, const std::string& className,
+    void* (*MakeData)(napi_env, size_t, napi_value*, EventManager*), Finalizer finalizer)
 {
     napi_value thisVal = nullptr;
     std::size_t argc = MAX_PARAM_NUM;
-    napi_value argv[MAX_PARAM_NUM] = {nullptr};
+    napi_value argv[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVal, nullptr));
 
     napi_value jsConstructor = NapiUtils::GetNamedProperty(env, thisVal, className);
@@ -162,7 +162,7 @@ napi_value NewInstance(napi_env env, napi_callback_info info, const std::string 
         }
         manager->SetData(data);
     }
-    napi_wrap(env, result, reinterpret_cast<void *>(manager), finalizer, nullptr, nullptr);
+    napi_wrap(env, result, reinterpret_cast<void*>(manager), finalizer, nullptr, nullptr);
 
     return result;
 }

@@ -139,7 +139,7 @@ HWTEST_F(ImageNdkTest, OH_Image_Receiver_InitImageReceiverNativeTest, TestSize.L
 HWTEST_F(ImageNdkTest, OH_Image_Receiver_GetReceivingSurfaceIdTest, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageNdkTest: OH_Image_Receiver_GetReceivingSurfaceIdTest start";
-    const ImageReceiverNative *p = nullptr;
+    const ImageReceiverNative* p = nullptr;
     char* id = nullptr;
     size_t len = 100;
     int32_t res = OH_Image_Receiver_GetReceivingSurfaceId(p, id, len);
@@ -156,7 +156,7 @@ HWTEST_F(ImageNdkTest, OH_Image_Receiver_GetReceivingSurfaceIdTest, TestSize.Lev
 HWTEST_F(ImageNdkTest, OH_Image_Receiver_ReadLatestImageTest, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageNdkTest: OH_Image_Receiver_ReadLatestImageTest start";
-    const ImageReceiverNative *p = nullptr;
+    const ImageReceiverNative* p = nullptr;
     napi_value* image = nullptr;
     int32_t res = OH_Image_Receiver_ReadLatestImage(p, image);
     ASSERT_EQ(res, UNSUCCESS);
@@ -172,7 +172,7 @@ HWTEST_F(ImageNdkTest, OH_Image_Receiver_ReadLatestImageTest, TestSize.Level3)
 HWTEST_F(ImageNdkTest, OH_Image_Receiver_ReadNextImageTest, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageNdkTest: OH_Image_Receiver_ReadNextImageTest start";
-    const ImageReceiverNative *p = nullptr;
+    const ImageReceiverNative* p = nullptr;
     napi_value* image = nullptr;
     int32_t res = OH_Image_Receiver_ReadNextImage(p, image);
     ASSERT_EQ(res, UNSUCCESS);
@@ -188,7 +188,7 @@ HWTEST_F(ImageNdkTest, OH_Image_Receiver_ReadNextImageTest, TestSize.Level3)
 HWTEST_F(ImageNdkTest, OH_Image_Receiver_OnTest, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageNdkTest: OH_Image_Receiver_OnTest start";
-    const ImageReceiverNative *p = nullptr;
+    const ImageReceiverNative* p = nullptr;
     OH_Image_Receiver_On_Callback callback = nullptr;
     int32_t res = OH_Image_Receiver_On(p, callback);
     ASSERT_EQ(res, UNSUCCESS);
@@ -204,7 +204,7 @@ HWTEST_F(ImageNdkTest, OH_Image_Receiver_OnTest, TestSize.Level3)
 HWTEST_F(ImageNdkTest, OH_Image_Receiver_GetSizeTest, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageNdkTest: OH_Image_Receiver_GetSizeTest start";
-    const ImageReceiverNative *p = nullptr;
+    const ImageReceiverNative* p = nullptr;
     struct OhosImageSize* size = nullptr;
     int32_t res = OH_Image_Receiver_GetSize(p, size);
     ASSERT_EQ(res, UNSUCCESS);
@@ -220,7 +220,7 @@ HWTEST_F(ImageNdkTest, OH_Image_Receiver_GetSizeTest, TestSize.Level3)
 HWTEST_F(ImageNdkTest, OH_Image_Receiver_GetCapacityTest, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageNdkTest: OH_Image_Receiver_GetCapacityTest start";
-    const ImageReceiverNative *p = nullptr;
+    const ImageReceiverNative* p = nullptr;
     int32_t* capacity = nullptr;
     int32_t res = OH_Image_Receiver_GetCapacity(p, capacity);
     ASSERT_EQ(res, UNSUCCESS);
@@ -236,7 +236,7 @@ HWTEST_F(ImageNdkTest, OH_Image_Receiver_GetCapacityTest, TestSize.Level3)
 HWTEST_F(ImageNdkTest, OH_Image_Receiver_GetFormatTest, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageNdkTest: OH_Image_Receiver_GetFormatTest start";
-    const ImageReceiverNative *p = nullptr;
+    const ImageReceiverNative* p = nullptr;
     int32_t* format = nullptr;
     int32_t res = OH_Image_Receiver_GetFormat(p, format);
     ASSERT_EQ(res, UNSUCCESS);
@@ -252,7 +252,7 @@ HWTEST_F(ImageNdkTest, OH_Image_Receiver_GetFormatTest, TestSize.Level3)
 HWTEST_F(ImageNdkTest, OH_Image_Receiver_ReleaseTest, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageNdkTest: OH_Image_Receiver_ReleaseTest start";
-    ImageReceiverNative *p = nullptr;
+    ImageReceiverNative* p = nullptr;
     int32_t res = OH_Image_Receiver_Release(p);
     ASSERT_EQ(res, IMAGE_RESULT_SUCCESS);
 
@@ -285,7 +285,7 @@ HWTEST_F(ImageNdkTest, OH_ImageSource_CreateTest, TestSize.Level3)
     napi_env env = nullptr;
     napi_value* res = nullptr;
     OhosImageSource* src = nullptr;
-    OhosImageSourceOps* ops= nullptr;
+    OhosImageSourceOps* ops = nullptr;
     int32_t ret = OH_ImageSource_Create(env, src, ops, res);
     ASSERT_NE(ret, OHOS_IMAGE_RESULT_SUCCESS);
 
@@ -304,7 +304,7 @@ HWTEST_F(ImageNdkTest, OH_ImageSource_CreateFromUriTest, TestSize.Level3)
     napi_value* res = nullptr;
     char* uri = nullptr;
     size_t size = 0;
-    OhosImageSourceOps* ops= nullptr;
+    OhosImageSourceOps* ops = nullptr;
     int32_t ret = OH_ImageSource_CreateFromUri(env, uri, size, ops, res);
     ASSERT_NE(ret, OHOS_IMAGE_RESULT_SUCCESS);
 
@@ -322,7 +322,7 @@ HWTEST_F(ImageNdkTest, OH_ImageSource_CreateFromFdTest, TestSize.Level3)
     napi_env env = nullptr;
     napi_value* res = nullptr;
     int32_t fd = -1;
-    OhosImageSourceOps* ops= nullptr;
+    OhosImageSourceOps* ops = nullptr;
     int32_t ret = OH_ImageSource_CreateFromFd(env, fd, ops, res);
     ASSERT_NE(ret, OHOS_IMAGE_RESULT_SUCCESS);
 
@@ -341,7 +341,7 @@ HWTEST_F(ImageNdkTest, OH_ImageSource_CreateFromDataTest, TestSize.Level3)
     napi_value* res = nullptr;
     uint8_t* data = nullptr;
     size_t dataSize = 0;
-    OhosImageSourceOps* ops= nullptr;
+    OhosImageSourceOps* ops = nullptr;
     int32_t ret = OH_ImageSource_CreateFromData(env, data, dataSize, ops, res);
     ASSERT_NE(ret, OHOS_IMAGE_RESULT_SUCCESS);
 
@@ -362,7 +362,7 @@ HWTEST_F(ImageNdkTest, OH_ImageSource_CreateFromRawFileTest, TestSize.Level3)
     rawFile.fd = -1;
     rawFile.start = 0;
     rawFile.length = 0;
-    OhosImageSourceOps* ops= nullptr;
+    OhosImageSourceOps* ops = nullptr;
     int32_t ret = OH_ImageSource_CreateFromRawFile(env, rawFile, ops, res);
     ASSERT_NE(ret, OHOS_IMAGE_RESULT_SUCCESS);
 
@@ -380,7 +380,7 @@ HWTEST_F(ImageNdkTest, OH_ImageSource_CreateIncrementalTest, TestSize.Level3)
     napi_env env = nullptr;
     napi_value* res = nullptr;
     OhosImageSource* src = nullptr;
-    OhosImageSourceOps* ops= nullptr;
+    OhosImageSourceOps* ops = nullptr;
     int32_t ret = OH_ImageSource_CreateIncremental(env, src, ops, res);
     ASSERT_NE(ret, OHOS_IMAGE_RESULT_SUCCESS);
 
@@ -399,7 +399,7 @@ HWTEST_F(ImageNdkTest, OH_ImageSource_CreateIncrementalFromDataTest, TestSize.Le
     napi_value* res = nullptr;
     uint8_t* data = nullptr;
     size_t dataSize = 0;
-    OhosImageSourceOps* ops= nullptr;
+    OhosImageSourceOps* ops = nullptr;
     int32_t ret = OH_ImageSource_CreateIncrementalFromData(env, data, dataSize, ops, res);
     ASSERT_NE(ret, OHOS_IMAGE_RESULT_SUCCESS);
 
@@ -431,7 +431,7 @@ HWTEST_F(ImageNdkTest, OH_ImageSource_CreatePixelMapTest, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageNdkTest: OH_ImageSource_CreatePixelMapTest start";
     ImageSourceNative* native = nullptr;
     OhosImageDecodingOps* ops = nullptr;
-    napi_value *res = nullptr;
+    napi_value* res = nullptr;
     int32_t ret = OH_ImageSource_CreatePixelMap(native, ops, res);
     ASSERT_NE(ret, OHOS_IMAGE_RESULT_SUCCESS);
 
@@ -448,7 +448,7 @@ HWTEST_F(ImageNdkTest, OH_ImageSource_CreatePixelMapListTest, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageNdkTest: OH_ImageSource_CreatePixelMapListTest start";
     ImageSourceNative* native = nullptr;
     OhosImageDecodingOps* ops = nullptr;
-    napi_value *res = nullptr;
+    napi_value* res = nullptr;
     int32_t ret = OH_ImageSource_CreatePixelMapList(native, ops, res);
     ASSERT_NE(ret, OHOS_IMAGE_RESULT_SUCCESS);
 
@@ -480,7 +480,7 @@ HWTEST_F(ImageNdkTest, OH_ImageSource_GetFrameCountTest, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageNdkTest: OH_ImageSource_GetFrameCountTest start";
     ImageSourceNative* native = nullptr;
-    uint32_t *res = nullptr;
+    uint32_t* res = nullptr;
     int32_t ret = OH_ImageSource_GetFrameCount(native, res);
     ASSERT_NE(ret, OHOS_IMAGE_RESULT_SUCCESS);
 
@@ -579,10 +579,10 @@ HWTEST_F(ImageNdkTest, OH_ImageSource_InitNativeTest, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageNdkTest: OH_ImageSource_InitNativeTest start";
     napi_env env = nullptr;
     napi_value source = nullptr;
-    ImageSourceNative*  ret = OH_ImageSource_InitNative(env, source);
+    ImageSourceNative* ret = OH_ImageSource_InitNative(env, source);
     ASSERT_EQ(ret, nullptr);
 
     GTEST_LOG_(INFO) << "ImageNdkTest: OH_ImageSource_InitNativeTest end";
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

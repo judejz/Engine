@@ -30,22 +30,16 @@ public:
     void TearDown();
 };
 
-void DistributedDBCloudStrategyTest::SetUpTestCase(void)
-{
-}
+void DistributedDBCloudStrategyTest::SetUpTestCase(void) {}
 
-void DistributedDBCloudStrategyTest::TearDownTestCase(void)
-{
-}
+void DistributedDBCloudStrategyTest::TearDownTestCase(void) {}
 
 void DistributedDBCloudStrategyTest::SetUp(void)
 {
     DistributedDBUnitTest::DistributedDBToolsUnitTest::PrintTestCaseInfo();
 }
 
-void DistributedDBCloudStrategyTest::TearDown(void)
-{
-}
+void DistributedDBCloudStrategyTest::TearDown(void) {}
 
 /**
  * @tc.name: StrategyFactoryTest001
@@ -134,7 +128,7 @@ HWTEST_F(DistributedDBCloudStrategyTest, TagOpTyeTest001, TestSize.Level0)
      * @tc.steps: step7. cloud is new and local is delete
      * @tc.expected: step7 insert cloud record
      */
-    cloudInfo.flag = 0; // it means no delete
+    cloudInfo.flag = 0;    // it means no delete
     localInfo.flag = 0x01; // it means delete
     EXPECT_EQ(strategy->TagSyncDataStatus(true, false, localInfo, cloudInfo), OpType::INSERT);
     /**
@@ -321,7 +315,7 @@ HWTEST_F(DistributedDBCloudStrategyTest, TagOpTyeTest004, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudStrategyTest, TagOpTyeTest005, TestSize.Level0)
 {
-    auto syncer = new(std::nothrow) VirtualCloudSyncer(nullptr);
+    auto syncer = new (std::nothrow) VirtualCloudSyncer(nullptr);
     ASSERT_NE(syncer, nullptr);
     DataInfoWithLog localInfo;
     LogInfo cloudInfo;
@@ -368,4 +362,4 @@ HWTEST_F(DistributedDBCloudStrategyTest, TagOpTyeTest006, TestSize.Level0)
     cloudInfo.timestamp = cloudInfo.timestamp + CloudDbConstant::ONE_SECOND;
     EXPECT_EQ(strategy->TagSyncDataStatus(true, false, localInfo, cloudInfo), OpType::UPDATE);
 }
-}
+} // namespace

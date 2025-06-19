@@ -31,8 +31,8 @@ public:
     {
         timeoutDuration = WAIT_TIMEOUT_IN_SECS;
         isTimerStarted = false;
-        isTimedOut     = false;
-        exitLoop       =  false;
+        isTimedOut = false;
+        exitLoop = false;
         timerLoop = std::thread(&AudioTimer::TimerLoopFunc, this);
         pthread_setname_np(timerLoop.native_handle(), "OS_ATimer");
     }
@@ -92,8 +92,8 @@ private:
                 break;
             }
             if (isTimerStarted) {
-                if (!timerCtrl.wait_for(lck, std::chrono::seconds(timeoutDuration),
-                    [this] { return CheckTimerStopped(); })) {
+                if (!timerCtrl.wait_for(
+                        lck, std::chrono::seconds(timeoutDuration), [this] { return CheckTimerStopped(); })) {
                     isTimedOut = true;
                     isTimerStarted = false;
                     OnTimeOut();

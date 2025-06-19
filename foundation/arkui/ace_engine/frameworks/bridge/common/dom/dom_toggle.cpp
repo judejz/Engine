@@ -57,8 +57,8 @@ bool DOMToggle::SetSpecializedAttr(const std::pair<std::string, std::string>& at
             [](DOMToggle& toggle, const std::string& value) {
                 toggle.toggleChild_->SetCheckedState(StringToBool(value));
             } },
-        { DOM_DISABLED, [](DOMToggle& toggle, const std::string& value) {
-            toggle.toggleChild_->SetDisabled(StringToBool(value)); } },
+        { DOM_DISABLED, [](DOMToggle& toggle,
+                            const std::string& value) { toggle.toggleChild_->SetDisabled(StringToBool(value)); } },
         { DOM_TEXT_VALUE, [](DOMToggle& toggle, const std::string& value) { toggle.textChild_->SetData(value); } },
     };
     auto operatorIter = BinarySearchFindIndex(toggleAttrOperators, ArraySize(toggleAttrOperators), attr.first.c_str());

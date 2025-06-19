@@ -59,8 +59,7 @@ AlgoErrorCode DetailEnhancer::GetParameter(Level& level)
     return ALGO_SUCCESS;
 }
 
-AlgoErrorCode DetailEnhancer::Process(const sptr<SurfaceBuffer>& sourceImage,
-    sptr<SurfaceBuffer>& destinationImage)
+AlgoErrorCode DetailEnhancer::Process(const sptr<SurfaceBuffer>& sourceImage, sptr<SurfaceBuffer>& destinationImage)
 {
     return Skia::Process(sourceImage, destinationImage);
 }

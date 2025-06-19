@@ -30,7 +30,7 @@ public:
     DISALLOW_MOVE(CircleStreamBuffer);
 
     bool CheckWrite(size_t size);
-    virtual bool Write(const char *buf, size_t size) override;
+    virtual bool Write(const char* buf, size_t size) override;
 
 protected:
     void CopyDataToBegin();

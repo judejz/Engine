@@ -26,8 +26,7 @@ static napi_value Init(napi_env env, napi_value exports)
     return exports;
 }
 
-extern "C"
-__attribute__((visibility("default"))) void NAPI_file_streamrw_GetJSCode(const char **buf, int *bufLen)
+extern "C" __attribute__((visibility("default"))) void NAPI_file_streamrw_GetJSCode(const char** buf, int* bufLen)
 {
     if (buf != nullptr) {
         *buf = _binary_streamrw_js_start;
@@ -37,8 +36,7 @@ __attribute__((visibility("default"))) void NAPI_file_streamrw_GetJSCode(const c
         *bufLen = _binary_streamrw_js_end - _binary_streamrw_js_start;
     }
 }
-extern "C"
-__attribute__((visibility("default"))) void NAPI_file_streamrw_GetABCCode(const char** buf, int* buflen)
+extern "C" __attribute__((visibility("default"))) void NAPI_file_streamrw_GetABCCode(const char** buf, int* buflen)
 {
     if (buf != nullptr) {
         *buf = _binary_streamrw_abc_start;
@@ -59,7 +57,7 @@ static napi_module_with_js streamrwModule = {
     .nm_get_js_code = NAPI_file_streamrw_GetJSCode,
 };
 
-extern "C" __attribute__ ((constructor)) void StreamrwRegisterModule()
+extern "C" __attribute__((constructor)) void StreamrwRegisterModule()
 {
     napi_module_with_js_register(&streamrwModule);
 }

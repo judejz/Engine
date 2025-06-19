@@ -21,7 +21,7 @@ KvStoreChangedDataImpl::~KvStoreChangedDataImpl()
     observerData_ = nullptr;
 }
 
-const std::list<Entry> &KvStoreChangedDataImpl::GetEntriesInserted() const
+const std::list<Entry>& KvStoreChangedDataImpl::GetEntriesInserted() const
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (insertedEntries_.empty() && observerData_ != nullptr) {
@@ -32,7 +32,7 @@ const std::list<Entry> &KvStoreChangedDataImpl::GetEntriesInserted() const
     return insertedEntries_;
 }
 
-const std::list<Entry> &KvStoreChangedDataImpl::GetEntriesUpdated() const
+const std::list<Entry>& KvStoreChangedDataImpl::GetEntriesUpdated() const
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (updatedEntries_.empty() && observerData_ != nullptr) {
@@ -43,7 +43,7 @@ const std::list<Entry> &KvStoreChangedDataImpl::GetEntriesUpdated() const
     return updatedEntries_;
 }
 
-const std::list<Entry> &KvStoreChangedDataImpl::GetEntriesDeleted() const
+const std::list<Entry>& KvStoreChangedDataImpl::GetEntriesDeleted() const
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (deletedEntries_.empty() && observerData_ != nullptr) {
@@ -63,4 +63,3 @@ bool KvStoreChangedDataImpl::IsCleared() const
     return false;
 }
 } // namespace DistributedDB
-

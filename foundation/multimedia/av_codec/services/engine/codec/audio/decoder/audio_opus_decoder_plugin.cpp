@@ -26,17 +26,15 @@
 #include "audio_opus_decoder_plugin.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioOpusDecoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioOpusDecoderPlugin" };
 constexpr std::string_view AUDIO_CODEC_NAME = "opus";
 constexpr int32_t INITVAL = -1;
 constexpr int64_t TIME_US = 20000;
 constexpr int32_t MIN_CHANNELS = 1;
 constexpr int32_t MAX_CHANNELS = 2;
 
-static const int32_t OPUS_DECODER_SAMPLE_RATE_TABLE[] = {
-    8000, 12000, 16000, 24000, 48000
-};
-}
+static const int32_t OPUS_DECODER_SAMPLE_RATE_TABLE[] = { 8000, 12000, 16000, 24000, 48000 };
+} // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
@@ -49,8 +47,8 @@ AudioOpusDecoderPlugin::AudioOpusDecoderPlugin()
         ret = -1;
         AVCODEC_LOGE("AudioOpusDecoderPlugin dlopen error, check .so file exist");
     }
-    OpusPluginClassCreateFun *PluginCodecCreate =
-        (OpusPluginClassCreateFun *)dlsym(handle, "OpusPluginClassDecoderCreate");
+    OpusPluginClassCreateFun* PluginCodecCreate =
+        (OpusPluginClassCreateFun*)dlsym(handle, "OpusPluginClassDecoderCreate");
     if (!PluginCodecCreate) {
         ret = -1;
         AVCODEC_LOGE("AudioOpusDecoderPlugin dlsym error, check .so file has this function");
@@ -89,7 +87,7 @@ int32_t AudioOpusDecoderPlugin::CheckSampleFormat()
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioOpusDecoderPlugin::Init(const Format &format)
+int32_t AudioOpusDecoderPlugin::Init(const Format& format)
 {
     if (!PluginCodecPtr) {
         AVCODEC_LOGE("AudioOpusDecoderPlugin Init dlopen or dlsym error");
@@ -121,7 +119,7 @@ int32_t AudioOpusDecoderPlugin::Init(const Format &format)
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioOpusDecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioOpusDecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     if (!inputBuffer) {
         AVCODEC_LOGE("AudioOpusDecoderPlugin inputBuffer is nullptr");
@@ -137,7 +135,7 @@ int32_t AudioOpusDecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBuffe
         bool isEos = inputBuffer->CheckIsEos();
         len = attr.size;
 
-        if ((len <= 0 || (uint32_t) len > inputBuffer->GetBufferSize()) && !isEos) {
+        if ((len <= 0 || (uint32_t)len > inputBuffer->GetBufferSize()) && !isEos) {
             AVCODEC_LOGE("SendBuffer error buffer size:%{public}d", len);
             return AVCodecServiceErrCode::AVCS_ERR_INVALID_DATA;
         }
@@ -155,7 +153,7 @@ int32_t AudioOpusDecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBuffe
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioOpusDecoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioOpusDecoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     if (!PluginCodecPtr) {
         AVCODEC_LOGE("AudioOpusDecoderPlugin ProcessRecieveData dlopen or dlsym error");

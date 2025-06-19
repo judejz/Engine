@@ -55,14 +55,14 @@ void SurfaceBufferImplTest::TearDownTestCase()
 }
 
 /*
-* Function: GetSeqNum
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. new SurfaceBufferImpl and GetSeqNum
-*                  2. new SurfaceBufferImpl again and check GetSeqNum = oldSeq + 1
-*                  3. set and verify the value of parameter isConsumerAttachBufferFlag_ is false
-*                  4. set and verify the value of parameter isConsumerAttachBufferFlag_ is true
+ * Function: GetSeqNum
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. new SurfaceBufferImpl and GetSeqNum
+ *                  2. new SurfaceBufferImpl again and check GetSeqNum = oldSeq + 1
+ *                  3. set and verify the value of parameter isConsumerAttachBufferFlag_ is false
+ *                  4. set and verify the value of parameter isConsumerAttachBufferFlag_ is true
  */
 HWTEST_F(SurfaceBufferImplTest, NewSeqIncrease001, Function | MediumTest | Level2)
 {
@@ -79,11 +79,11 @@ HWTEST_F(SurfaceBufferImplTest, NewSeqIncrease001, Function | MediumTest | Level
 }
 
 /*
-* Function: check buffer state
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. check buffer state, such as bufferhandle, virAddr, fileDescriptor and size
+ * Function: check buffer state
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. check buffer state, such as bufferhandle, virAddr, fileDescriptor and size
  */
 HWTEST_F(SurfaceBufferImplTest, State001, Function | MediumTest | Level2)
 {
@@ -94,14 +94,14 @@ HWTEST_F(SurfaceBufferImplTest, State001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: check buffer state
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetBufferHandle and Alloc
-*                  2. check buffer state, such as bufferhandle, virAddr and size
-*                  3. call Free
-*                  4. check ret
+ * Function: check buffer state
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetBufferHandle and Alloc
+ *                  2. check buffer state, such as bufferhandle, virAddr and size
+ *                  3. call Free
+ *                  4. check ret
  */
 HWTEST_F(SurfaceBufferImplTest, State002, Function | MediumTest | Level2)
 {
@@ -119,15 +119,15 @@ HWTEST_F(SurfaceBufferImplTest, State002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: parcel
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. new SurfaceBufferImpl and Alloc
-*                  2. call Set data interface
-*                  3. call WriteSurfaceBufferImpl and ReadSurfaceBufferImpl
-*                  4. call Get data interface
-*                  5. check ret
+ * Function: parcel
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. new SurfaceBufferImpl and Alloc
+ *                  2. call Set data interface
+ *                  3. call WriteSurfaceBufferImpl and ReadSurfaceBufferImpl
+ *                  4. call Get data interface
+ *                  5. check ret
  */
 HWTEST_F(SurfaceBufferImplTest, Parcel001, Function | MediumTest | Level2)
 {
@@ -145,12 +145,12 @@ HWTEST_F(SurfaceBufferImplTest, Parcel001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: Create
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. Call SurfaceBuffer::Create()
-*                  2. check ret
+ * Function: Create
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. Call SurfaceBuffer::Create()
+ *                  2. check ret
  */
 HWTEST_F(SurfaceBufferImplTest, Create001, Function | MediumTest | Level2)
 {
@@ -159,20 +159,20 @@ HWTEST_F(SurfaceBufferImplTest, Create001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: Set/Get/List/Erase Metadata
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. new SurfaceBufferImpl and Alloc
-*                  2. call Set Metadata interface
-*                  3. call Get Metadata interface
-*                  4. check ret
-*                  5. call List Metadata keys interface
-*                  6. check ret
-*                  7. call Erase Metadata key interface
-*                  8. call List Metadata keys interface again
-*                  9. check ret
-*/
+ * Function: Set/Get/List/Erase Metadata
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. new SurfaceBufferImpl and Alloc
+ *                  2. call Set Metadata interface
+ *                  3. call Get Metadata interface
+ *                  4. check ret
+ *                  5. call List Metadata keys interface
+ *                  6. check ret
+ *                  7. call Erase Metadata key interface
+ *                  8. call List Metadata keys interface again
+ *                  9. check ret
+ */
 HWTEST_F(SurfaceBufferImplTest, Metadata001, Function | MediumTest | Level2)
 {
     using namespace HDI::Display::Graphic::Common::V1_0;
@@ -220,15 +220,15 @@ HWTEST_F(SurfaceBufferImplTest, Metadata001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: BufferRequestConfig
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. new SurfaceBufferImpl
-*                  2. call SetBufferRequestConfig interface using requestConfig and check ret
-*                  3. call GetBufferRequestConfig interface using requestConfig and check ret
-*                  4. call WriteBufferRequestConfig interface and check ret
-*                  5. call ReadBufferRequestConfig interface and check ret
+ * Function: BufferRequestConfig
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. new SurfaceBufferImpl
+ *                  2. call SetBufferRequestConfig interface using requestConfig and check ret
+ *                  3. call GetBufferRequestConfig interface using requestConfig and check ret
+ *                  4. call WriteBufferRequestConfig interface and check ret
+ *                  5. call ReadBufferRequestConfig interface and check ret
  */
 HWTEST_F(SurfaceBufferImplTest, BufferRequestConfig001, Function | MediumTest | Level2)
 {
@@ -239,4 +239,4 @@ HWTEST_F(SurfaceBufferImplTest, BufferRequestConfig001, Function | MediumTest | 
     ASSERT_EQ(buffer->WriteBufferRequestConfig(parcel), GSERROR_OK);
     ASSERT_EQ(buffer->ReadBufferRequestConfig(parcel), GSERROR_OK);
 }
-}
+} // namespace OHOS::Rosen

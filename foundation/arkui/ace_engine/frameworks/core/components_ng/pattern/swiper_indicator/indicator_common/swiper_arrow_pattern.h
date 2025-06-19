@@ -75,6 +75,7 @@ public:
     void ButtonOnHover(RefPtr<FrameNode> buttonNode, bool isHovered);
     void SetButtonVisible(bool visible);
     void DumpAdvanceInfo() override;
+
 private:
     void OnModifyDone() override;
     void InitNavigationArrow();
@@ -103,10 +104,10 @@ private:
     bool isVisible_ = false;
     bool hoverOnClickFlag_ = false;
     ACE_DISALLOW_COPY_AND_MOVE(SwiperArrowPattern);
-    void UpdateArrowContentByImage(RefPtr<FrameNode>& buttonNode,
-        RefPtr<SwiperArrowLayoutProperty>& swiperArrowLayoutProperty);
-    void UpdateArrowContentBySymbol(RefPtr<FrameNode>& buttonNode,
-        RefPtr<SwiperArrowLayoutProperty>& swiperArrowLayoutProperty);
+    void UpdateArrowContentByImage(
+        RefPtr<FrameNode>& buttonNode, RefPtr<SwiperArrowLayoutProperty>& swiperArrowLayoutProperty);
+    void UpdateArrowContentBySymbol(
+        RefPtr<FrameNode>& buttonNode, RefPtr<SwiperArrowLayoutProperty>& swiperArrowLayoutProperty);
 };
 } // namespace OHOS::Ace::NG
 

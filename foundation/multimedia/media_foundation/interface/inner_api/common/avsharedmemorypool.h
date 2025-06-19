@@ -43,7 +43,7 @@ namespace Media {
  */
 class AVSharedMemoryPool : public std::enable_shared_from_this<AVSharedMemoryPool>, public NoCopyable {
 public:
-    explicit AVSharedMemoryPool(const std::string &name);
+    explicit AVSharedMemoryPool(const std::string& name);
     ~AVSharedMemoryPool();
 
     using MemoryAvailableNotifier = std::function<void(void)>;
@@ -60,7 +60,7 @@ public:
     /**
      * @brief Initialize the pool and preallocate some memory blocks.
      */
-    int32_t Init(const InitializeOption &option);
+    int32_t Init(const InitializeOption& option);
 
     /**
      * @brief Get a memory from the pool and optional to wait for a memory to be release when there
@@ -89,14 +89,14 @@ public:
     }
 
 private:
-    bool DoAcquireMemory(int32_t size, AVSharedMemory **outMemory);
-    AVSharedMemory *AllocMemory(int32_t size);
-    void ReleaseMemory(AVSharedMemory *memory);
+    bool DoAcquireMemory(int32_t size, AVSharedMemory** outMemory);
+    AVSharedMemory* AllocMemory(int32_t size);
+    void ReleaseMemory(AVSharedMemory* memory);
     bool CheckSize(int32_t size);
 
     InitializeOption option_ {};
-    std::list<AVSharedMemory *> idleList_;
-    std::list<AVSharedMemory *> busyList_;
+    std::list<AVSharedMemory*> idleList_;
+    std::list<AVSharedMemory*> busyList_;
     std::mutex mutex_;
     std::condition_variable cond_;
     bool inited_ = false;

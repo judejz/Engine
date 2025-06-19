@@ -98,7 +98,7 @@ HWTEST_F(ImageFormatConvertFailTest, YUVGetConvertFuncByFormat_DMA_ALLOC, TestSi
     PixelFormat destFormat = PixelFormat::RGBA_8888;
     YUVDataInfo yDInfo;
 
-    yDInfo.imageSize = {1, 1};
+    yDInfo.imageSize = { 1, 1 };
     yDInfo.yWidth = 1;
     yDInfo.yHeight = 1;
     yDInfo.uvWidth = 2;

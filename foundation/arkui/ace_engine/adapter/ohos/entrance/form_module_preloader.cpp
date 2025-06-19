@@ -23,17 +23,16 @@
 #include "base/json/json_util.h"
 #include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
 
-
 namespace OHOS::Ace {
 namespace {
-    // KEY: bundleName, VALUE: formModuleList
-    std::unordered_map<std::string, std::unordered_set<std::string>> gFormModuleMap_;
+// KEY: bundleName, VALUE: formModuleList
+std::unordered_map<std::string, std::unordered_set<std::string>> gFormModuleMap_;
 
-    std::mutex gMapLock_;
-}
+std::mutex gMapLock_;
+} // namespace
 #ifdef FORM_SUPPORTED
-extern "C" ACE_FORCE_EXPORT void OHOS_ACE_PreloadAceModuleCard(void* runtime, const char* bundleName,
-    const void* hapPathMap)
+extern "C" ACE_FORCE_EXPORT void OHOS_ACE_PreloadAceModuleCard(
+    void* runtime, const char* bundleName, const void* hapPathMap)
 {
     std::unordered_set<std::string> formModuleList;
     auto hapPathMapPtr = reinterpret_cast<const std::map<std::string, std::string>*>(hapPathMap);
@@ -43,8 +42,8 @@ extern "C" ACE_FORCE_EXPORT void OHOS_ACE_PreloadAceModuleCard(void* runtime, co
     Framework::JsiDeclarativeEngineInstance::PreloadAceModuleCard(runtime, formModuleList);
 }
 
-extern "C" ACE_FORCE_EXPORT void OHOS_ACE_ReloadAceModuleCard(void* runtime, const char* bundleName,
-    const void* hapPathMap)
+extern "C" ACE_FORCE_EXPORT void OHOS_ACE_ReloadAceModuleCard(
+    void* runtime, const char* bundleName, const void* hapPathMap)
 {
     std::unordered_set<std::string> formModuleList;
     auto hapPathMapPtr = reinterpret_cast<const std::map<std::string, std::string>*>(hapPathMap);
@@ -86,17 +85,18 @@ bool FormModulePreloader::GetNewFormModuleList(const std::string& bundleName,
     return ReadFormModuleList(bundleName, formModuleList, hapPathMap, true);
 }
 
-bool FormModulePreloader::ReadFormModuleList(const std::string& bundleName, std::unordered_set<std::string>&
-    formModuleList, const std::map<std::string, std::string>* hapPathMap, bool isReloadCondition)
+bool FormModulePreloader::ReadFormModuleList(const std::string& bundleName,
+    std::unordered_set<std::string>& formModuleList, const std::map<std::string, std::string>* hapPathMap,
+    bool isReloadCondition)
 {
     if (hapPathMap == nullptr) {
         TAG_LOGE(AceLogTag::ACE_FORM, "hapPathMap of bundle %{public}s is null.", bundleName.c_str());
         return false;
     }
-    TAG_LOGI(AceLogTag::ACE_FORM, "hapPaths size of bundle %{public}s is %{public}zu",
-        bundleName.c_str(), hapPathMap->size());
+    TAG_LOGI(AceLogTag::ACE_FORM, "hapPaths size of bundle %{public}s is %{public}zu", bundleName.c_str(),
+        hapPathMap->size());
     bool readSuccess = false;
-    for (auto hapPathPair: *hapPathMap) {
+    for (auto hapPathPair : *hapPathMap) {
         const std::string& hapPath = hapPathPair.second;
         // Create HapAssetProvider
         RefPtr<AssetManager> assetManager = CreateAssetManager(hapPath);
@@ -120,8 +120,7 @@ bool FormModulePreloader::ReadFormModuleList(const std::string& bundleName, std:
     return readSuccess;
 }
 
-bool FormModulePreloader::ParseComponentCollectionJson(
-    const std::string& bundleName, const std::string& content,
+bool FormModulePreloader::ParseComponentCollectionJson(const std::string& bundleName, const std::string& content,
     std::unordered_set<std::string>& formModuleList, bool isReloadCondition)
 {
     auto collectionJson = JsonUtil::ParseJsonString(content);

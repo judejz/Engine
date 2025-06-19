@@ -39,8 +39,7 @@ const std::string SPLIT_LINE =
 
 REGISTER_SYSTEM_ABILITY_BY_ID(MediaKeySystemFactoryService, MEDIA_KEY_SYSTEM_SERVICE_ID, true)
 
-
-void MediaKeySystemFactoryService::OnDrmPluginDied(std::string &name)
+void MediaKeySystemFactoryService::OnDrmPluginDied(std::string& name)
 {
     DRM_INFO_LOG("OnDrmPluginDied enter.");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -95,9 +94,7 @@ void MediaKeySystemFactoryService::OnStart()
     ReportServiceBehaviorEvent("DRM_SERVICE", "start");
 }
 
-void MediaKeySystemFactoryService::OnDump()
-{
-}
+void MediaKeySystemFactoryService::OnDump() {}
 
 void MediaKeySystemFactoryService::OnStop()
 {
@@ -116,7 +113,7 @@ void MediaKeySystemFactoryService::OnStop()
     ReportServiceBehaviorEvent("DRM_SERVICE", "end");
 }
 
-void MediaKeySystemFactoryService::OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId)
+void MediaKeySystemFactoryService::OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId)
 {
     DRM_INFO_LOG("OnAddSystemAbility enter.");
     if (systemAbilityId == MEMORY_MANAGER_SA_ID) {
@@ -132,8 +129,7 @@ int32_t MediaKeySystemFactoryService::Dump(int32_t fd, const std::vector<std::u1
     std::string dumpString;
 
     auto ret = WriteDumpInfo(fd, dumpString);
-    DRM_CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR,
-        OHOS::INVALID_OPERATION, "Failed to write framework information");
+    DRM_CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR, OHOS::INVALID_OPERATION, "Failed to write framework information");
     return OHOS::NO_ERROR;
 }
 
@@ -163,8 +159,8 @@ void MediaKeySystemFactoryService::DistroyForClientDied(pid_t pid)
     mediaKeySystemForPid_.erase(pid);
 }
 
-int32_t MediaKeySystemFactoryService::CreateMediaKeySystem(std::string &name,
-    sptr<IMediaKeySystemService> &mediaKeySystemProxy)
+int32_t MediaKeySystemFactoryService::CreateMediaKeySystem(
+    std::string& name, sptr<IMediaKeySystemService>& mediaKeySystemProxy)
 {
     DRM_INFO_LOG("CreateMediaKeySystem enter.");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -183,7 +179,7 @@ int32_t MediaKeySystemFactoryService::CreateMediaKeySystem(std::string &name,
 
     StatisticsInfo statisticsInfo;
     InitStatisticsInfo(hdiMediaKeySystem, name, statisticsInfo);
-    mediaKeySystemService = new(std::nothrow) MediaKeySystemService(hdiMediaKeySystem, statisticsInfo);
+    mediaKeySystemService = new (std::nothrow) MediaKeySystemService(hdiMediaKeySystem, statisticsInfo);
     if (mediaKeySystemService == nullptr) {
         DRM_ERR_LOG("CreateMediaKeySystem allocation failed.");
         ReportFaultEvent(DRM_ALLOC_ERROR, "CreateMediaKeySystem failed", "");
@@ -195,8 +191,8 @@ int32_t MediaKeySystemFactoryService::CreateMediaKeySystem(std::string &name,
     int32_t pid = IPCSkeleton::GetCallingPid();
     DRM_DEBUG_LOG("CreateMediaKeySystem GetCallingPID: %{public}d.", pid);
     mediaKeySystemForPid_[pid].insert(mediaKeySystemService);
-    DRM_DEBUG_LOG("0x%{public}06" PRIXPTR "  Current mediaKeySystemService",
-        FAKE_POINTER(mediaKeySystemService.GetRefPtr()));
+    DRM_DEBUG_LOG(
+        "0x%{public}06" PRIXPTR "  Current mediaKeySystemService", FAKE_POINTER(mediaKeySystemService.GetRefPtr()));
     mediaKeySystemProxy = mediaKeySystemService;
     if (currentMediaKeySystemNum_.find(name) != currentMediaKeySystemNum_.end()) {
         currentMediaKeySystemNum_[name]++;
@@ -214,7 +210,7 @@ int32_t MediaKeySystemFactoryService::CloseMediaKeySystemService(sptr<MediaKeySy
     DRM_DEBUG_LOG("MediaKeySystemFactoryService GetCallingPID: %{public}d", currentPid);
     sptr<IMediaKeySystem> hdiMediaKeySystem = mediaKeySystemService->getMediaKeySystem();
 
-    for (auto &pidSystemsSet : mediaKeySystemForPid_) {
+    for (auto& pidSystemsSet : mediaKeySystemForPid_) {
         if (pidSystemsSet.second.find(mediaKeySystemService) != pidSystemsSet.second.end()) {
             mediaKeySystemService->CloseMediaKeySystemServiceByCallback();
             pidSystemsSet.second.erase(mediaKeySystemService);
@@ -233,7 +229,7 @@ int32_t MediaKeySystemFactoryService::CloseMediaKeySystemService(sptr<MediaKeySy
     return DRM_OK;
 }
 
-int32_t MediaKeySystemFactoryService::IsMediaKeySystemSupported(std::string &name, bool *isSurpported)
+int32_t MediaKeySystemFactoryService::IsMediaKeySystemSupported(std::string& name, bool* isSurpported)
 {
     DRM_INFO_LOG("IsMediaKeySystemSupported one parameters enter.");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -245,8 +241,8 @@ int32_t MediaKeySystemFactoryService::IsMediaKeySystemSupported(std::string &nam
     return ret;
 }
 
-int32_t MediaKeySystemFactoryService::IsMediaKeySystemSupported(std::string &name, std::string &mimeType,
-    bool *isSurpported)
+int32_t MediaKeySystemFactoryService::IsMediaKeySystemSupported(
+    std::string& name, std::string& mimeType, bool* isSurpported)
 {
     DRM_INFO_LOG("IsMediaKeySystemSupported two parameters enter.");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -258,8 +254,8 @@ int32_t MediaKeySystemFactoryService::IsMediaKeySystemSupported(std::string &nam
     return ret;
 }
 
-int32_t MediaKeySystemFactoryService::IsMediaKeySystemSupported(std::string &name, std::string &mimeType,
-    int32_t securityLevel, bool *isSurpported)
+int32_t MediaKeySystemFactoryService::IsMediaKeySystemSupported(
+    std::string& name, std::string& mimeType, int32_t securityLevel, bool* isSurpported)
 {
     DRM_INFO_LOG("IsMediaKeySystemSupported three parameters enter.");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -271,7 +267,7 @@ int32_t MediaKeySystemFactoryService::IsMediaKeySystemSupported(std::string &nam
     return ret;
 }
 
-int32_t MediaKeySystemFactoryService::GetMediaKeySystems(std::map<std::string, std::string> &mediaKeySystemNames)
+int32_t MediaKeySystemFactoryService::GetMediaKeySystems(std::map<std::string, std::string>& mediaKeySystemNames)
 {
     DRM_INFO_LOG("GetMediaKeySystems enter.");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -283,7 +279,7 @@ int32_t MediaKeySystemFactoryService::GetMediaKeySystems(std::map<std::string, s
     return ret;
 }
 
-int32_t MediaKeySystemFactoryService::GetMediaKeySystemUuid(std::string &name, std::string &uuid)
+int32_t MediaKeySystemFactoryService::GetMediaKeySystemUuid(std::string& name, std::string& uuid)
 {
     DRM_INFO_LOG("GetMediaKeySystemUuid enter.");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -295,8 +291,8 @@ int32_t MediaKeySystemFactoryService::GetMediaKeySystemUuid(std::string &name, s
     return ret;
 }
 
-void MediaKeySystemFactoryService::InitStatisticsInfo(const sptr<IMediaKeySystem> &hdiMediaKeySystem,
-    std::string pluginName, StatisticsInfo &statisticsInfo)
+void MediaKeySystemFactoryService::InitStatisticsInfo(
+    const sptr<IMediaKeySystem>& hdiMediaKeySystem, std::string pluginName, StatisticsInfo& statisticsInfo)
 {
     DRM_INFO_LOG("InitStatisticsInfo enter.");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -313,26 +309,25 @@ void MediaKeySystemFactoryService::InitStatisticsInfo(const sptr<IMediaKeySystem
         (void)hdiMediaKeySystem->GetConfigurationString("vendor", statisticsInfo.vendorName);
         (void)hdiMediaKeySystem->GetConfigurationString("version", statisticsInfo.versionName);
     }
-    DRM_INFO_LOG("uid: %{public}d, appName: %{public}s.",
-        IPCSkeleton::GetCallingUid(), statisticsInfo.bundleName.c_str());
-    DRM_INFO_LOG("pluginName: %{public}s, pluginUUID: %{public}s",
-        statisticsInfo.pluginName.c_str(), statisticsInfo.pluginUuid.c_str());
-    DRM_INFO_LOG("vendorName: %{public}s, versionName: %{public}s",
-        statisticsInfo.vendorName.c_str(), statisticsInfo.versionName.c_str());
+    DRM_INFO_LOG(
+        "uid: %{public}d, appName: %{public}s.", IPCSkeleton::GetCallingUid(), statisticsInfo.bundleName.c_str());
+    DRM_INFO_LOG("pluginName: %{public}s, pluginUUID: %{public}s", statisticsInfo.pluginName.c_str(),
+        statisticsInfo.pluginUuid.c_str());
+    DRM_INFO_LOG("vendorName: %{public}s, versionName: %{public}s", statisticsInfo.vendorName.c_str(),
+        statisticsInfo.versionName.c_str());
 }
 
-int32_t MediaKeySystemFactoryService::WriteDumpInfo(int32_t fd, std::string &dumpString)
+int32_t MediaKeySystemFactoryService::WriteDumpInfo(int32_t fd, std::string& dumpString)
 {
     OHOS::HiviewDFX::DumpUsage dumpUse;
     std::lock_guard<std::recursive_mutex> lock(mutex_);
     dumpString += "MediaKeySystem MemoryUsage: " + std::to_string(dumpUse.GetPss(getpid())) + "\n";
     std::map<std::string, std::string> mediaKeySystemInfo;
     drmHostManager_->GetMediaKeySystems(mediaKeySystemInfo);
-    for (auto &iter : mediaKeySystemInfo) {
+    for (auto& iter : mediaKeySystemInfo) {
         dumpString += SPLIT_LINE;
-        std::string tmpStr = "Plugin Name: " + iter.first + "\n" +
-                             "Plugin UUID: " + iter.second + "\n" +
-                             "Total MediaKeySystem Num: ";
+        std::string tmpStr =
+            "Plugin Name: " + iter.first + "\n" + "Plugin UUID: " + iter.second + "\n" + "Total MediaKeySystem Num: ";
         int32_t systemNum = 0;
         if (currentMediaKeySystemNum_.find(iter.first) != currentMediaKeySystemNum_.end()) {
             systemNum = currentMediaKeySystemNum_[iter.first];
@@ -341,12 +336,12 @@ int32_t MediaKeySystemFactoryService::WriteDumpInfo(int32_t fd, std::string &dum
         dumpString += tmpStr;
     }
     uint32_t systemNum = 0;
-    for (auto &pidIter : mediaKeySystemForPid_) {
+    for (auto& pidIter : mediaKeySystemForPid_) {
         dumpString += SPLIT_LINE;
         systemNum++;
         dumpString += "#### MediaKeySystem " + std::to_string(systemNum) + " ####\n";
         dumpString += "PID: " + std::to_string(pidIter.first) + "\n";
-        for (auto &system : pidIter.second) {
+        for (auto& system : pidIter.second) {
             dumpString += "-------------------------------\n";
             IMediaKeySystemService::CertificateStatus certStatus = IMediaKeySystemService::CERT_STATUS_UNAVAILABLE;
             system->GetCertificateStatus(&certStatus);
@@ -364,5 +359,5 @@ int32_t MediaKeySystemFactoryService::WriteDumpInfo(int32_t fd, std::string &dum
     return OHOS::NO_ERROR;
 }
 
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS

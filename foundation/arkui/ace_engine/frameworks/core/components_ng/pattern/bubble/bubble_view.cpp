@@ -422,8 +422,8 @@ void BubbleView::UpdateBubbleContent(int32_t popupId, const RefPtr<PopupParam>& 
         auto combinedChild = columnNode->GetFirstChild();
         CHECK_NULL_VOID(combinedChild);
         const auto& children = combinedChild->GetChildren();
-        for (const auto& child: children) {
-            if (child->GetTag() == V2::TEXT_ETS_TAG) {  // API10
+        for (const auto& child : children) {
+            if (child->GetTag() == V2::TEXT_ETS_TAG) { // API10
                 auto textNode = AceType::DynamicCast<FrameNode>(child);
                 auto layoutProperty = textNode->GetLayoutProperty<TextLayoutProperty>();
                 layoutProperty->UpdateContent(message);
@@ -697,8 +697,7 @@ RefPtr<FrameNode> BubbleView::CreateCombinedChild(
         scrollProps->UpdateAlignment(Alignment::CENTER_LEFT);
         auto buttonFontSize = popupTheme->GetButtonFontSize();
         scrollProps->UpdateCalcMaxSize(CalcSize(std::nullopt,
-            CalcLength(Dimension(popupMaxHeight) -
-	        GetAgeFontSize(buttonFontSize) * AGE_BUTTONS_LAYOUT_HEIGHT_RATE)));
+            CalcLength(Dimension(popupMaxHeight) - GetAgeFontSize(buttonFontSize) * AGE_BUTTONS_LAYOUT_HEIGHT_RATE)));
         scrollNode->MarkModifyDone();
         message->MountToParent(scrollNode);
         scrollNode->MountToParent(columnNode);

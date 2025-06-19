@@ -27,9 +27,7 @@
 namespace DistributedDB {
 class RelationalResultSetImpl : public ResultSet {
 public:
-    RelationalResultSetImpl()
-        : isClosed_(false), dataSetSize_(0), index_(-1)
-    {}
+    RelationalResultSetImpl() : isClosed_(false), dataSetSize_(0), index_(-1) {}
 
     ~RelationalResultSetImpl() = default;
 
@@ -80,40 +78,40 @@ public:
     void Close() override;
 
     // Get a key-value entry. Just for kv delegate. Returns OK or NOT_SUPPORT.
-    DBStatus GetEntry(Entry &entry) const override;
+    DBStatus GetEntry(Entry& entry) const override;
 
     // Get column names.
-    void GetColumnNames(std::vector<std::string> &columnNames) const override;
+    void GetColumnNames(std::vector<std::string>& columnNames) const override;
 
     // Get the column name by column index. Returns OK, NOT_FOUND or NONEXISTENT.
-    DBStatus GetColumnType(int columnIndex, ColumnType &columnType) const override;
+    DBStatus GetColumnType(int columnIndex, ColumnType& columnType) const override;
 
     // Get the column index by column name. Returns OK, NOT_FOUND or NONEXISTENT.
-    DBStatus GetColumnIndex(const std::string &columnName, int &columnIndex) const override;
+    DBStatus GetColumnIndex(const std::string& columnName, int& columnIndex) const override;
 
     // Get the column name by column index. Returns OK, NOT_FOUND or NONEXISTENT.
-    DBStatus GetColumnName(int columnIndex, std::string &columnName) const override;
+    DBStatus GetColumnName(int columnIndex, std::string& columnName) const override;
 
     // Get blob. Returns OK, NOT_FOUND, NONEXISTENT or TYPE_MISMATCH.
-    DBStatus Get(int columnIndex, std::vector<uint8_t> &value) const override;
+    DBStatus Get(int columnIndex, std::vector<uint8_t>& value) const override;
 
     // Get string. Returns OK, NOT_FOUND, NONEXISTENT or TYPE_MISMATCH.
-    DBStatus Get(int columnIndex, std::string &value) const override;
+    DBStatus Get(int columnIndex, std::string& value) const override;
 
     // Get int64. Returns OK, NOT_FOUND, NONEXISTENT or TYPE_MISMATCH.
-    DBStatus Get(int columnIndex, int64_t &value) const override;
+    DBStatus Get(int columnIndex, int64_t& value) const override;
 
     // Get double. Returns OK, NOT_FOUND, NONEXISTENT or TYPE_MISMATCH.
-    DBStatus Get(int columnIndex, double &value) const override;
+    DBStatus Get(int columnIndex, double& value) const override;
 
     // Get whether the column value is null. Returns OK, NOT_FOUND or NONEXISTENT.
-    DBStatus IsColumnNull(int columnIndex, bool &isNull) const override;
+    DBStatus IsColumnNull(int columnIndex, bool& isNull) const override;
 
     // Get the row record. Returns OK, NOT_FOUND or NOT_SUPPORT.
-    DBStatus GetRow(std::map<std::string, VariantData> &data) const override;
+    DBStatus GetRow(std::map<std::string, VariantData>& data) const override;
 
     // sequenceId start from 1.
-    int Put(const DeviceID &deviceName, uint32_t sequenceId, RelationalRowDataSet &&data);
+    int Put(const DeviceID& deviceName, uint32_t sequenceId, RelationalRowDataSet&& data);
 
 private:
     inline bool IsValid() const;
@@ -129,4 +127,4 @@ private:
     mutable std::shared_mutex mutex_;
 };
 } // namespace DistributedDB
-#endif  // RELATIONAL_RESULT_SET_IMPL_H
+#endif // RELATIONAL_RESULT_SET_IMPL_H

@@ -28,11 +28,11 @@ struct Rect {
 };
 
 class DrawBitmapRect2 : public TestBase {
-  public:
+public:
     DrawBitmapRect2();
     ~DrawBitmapRect2() override;
 
-  protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+protected:
+    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
 };
 #endif // DRAWBITMAPRECT_H

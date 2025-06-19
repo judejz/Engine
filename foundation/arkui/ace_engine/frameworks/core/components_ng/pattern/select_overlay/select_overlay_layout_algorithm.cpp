@@ -33,7 +33,7 @@ namespace OHOS::Ace::NG {
 namespace {
 constexpr Dimension MORE_MENU_INTERVAL = 8.0_vp;
 constexpr float ROUND_EPSILON = 0.5f;
-}
+} // namespace
 
 void SelectOverlayLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 {
@@ -115,8 +115,7 @@ void SelectOverlayLayoutAlgorithm::CalculateCustomMenuLayoutConstraint(
     auto top = info_->isNewAvoid ? info_->selectArea.Top() : firstHandleRect.Top();
     auto bottom = info_->isNewAvoid ? info_->selectArea.Bottom() : secondHandleRect.Bottom();
     auto topSpace = top - menuSpacingBetweenText - menuSpacingBetweenHandle;
-    auto bottomSpace = layoutConstraint.maxSize.Height() -
-                       (bottom + menuSpacingBetweenText + menuSpacingBetweenHandle);
+    auto bottomSpace = layoutConstraint.maxSize.Height() - (bottom + menuSpacingBetweenText + menuSpacingBetweenHandle);
     if (info_->isUsingMouse) {
         layoutConstraint.selfIdealSize = OptionalSizeF(std::nullopt, layoutConstraint.maxSize.Height());
     } else {
@@ -222,8 +221,9 @@ void SelectOverlayLayoutAlgorithm::LayoutChild(LayoutWrapper* layoutWrapper)
     OffsetF buttonOffset;
     if (GreatNotEqual(menuSize.Width(), menuSize.Height())) {
         auto diffY = std::max((menuSize.Height() - buttonSize.Height()) / 2.0f, 0.0f);
-        buttonOffset = isReverse ? OffsetF(menuOffset.GetX(), menuOffset.GetY() + diffY) :
-            OffsetF(menuOffset.GetX() + menuSize.Width() - buttonSize.Width(), menuOffset.GetY() + diffY);
+        buttonOffset =
+            isReverse ? OffsetF(menuOffset.GetX(), menuOffset.GetY() + diffY)
+                      : OffsetF(menuOffset.GetX() + menuSize.Width() - buttonSize.Width(), menuOffset.GetY() + diffY);
     } else {
         buttonOffset = menuOffset;
     }
@@ -349,7 +349,7 @@ OffsetF SelectOverlayLayoutAlgorithm::ComputeSelectMenuPosition(LayoutWrapper* l
         if (LessOrEqual(menuPosition.GetX(), defaultMenuPositionX)) {
             menuPosition.SetX(defaultMenuPositionX);
         } else if (GreatOrEqual(
-            menuPosition.GetX() + menuWidth, viewPort.GetX() + viewPort.Width() - defaultMenuPositionX)) {
+                       menuPosition.GetX() + menuWidth, viewPort.GetX() + viewPort.Width() - defaultMenuPositionX)) {
             menuPosition.SetX(overlayWidth - menuWidth - defaultMenuPositionX);
         }
     };
@@ -359,7 +359,7 @@ OffsetF SelectOverlayLayoutAlgorithm::ComputeSelectMenuPosition(LayoutWrapper* l
         if (IsTextAreaSelectAll()) {
             menuPosition.SetY(singleHandle.Top());
         } else if (info_->isSingleHandle &&
-            IsMenuAreaSmallerHandleArea(singleHandle, menuHeight, menuSpacingBetweenText)) {
+                   IsMenuAreaSmallerHandleArea(singleHandle, menuHeight, menuSpacingBetweenText)) {
             if (safeAreaManager && safeAreaManager->GetSystemSafeArea().top_.Length() > singleHandle.Top()) {
                 menuPosition.SetY(
                     static_cast<float>(singleHandle.Bottom() + menuSpacingBetweenText + menuSpacingBetweenHandle));
@@ -382,8 +382,8 @@ OffsetF SelectOverlayLayoutAlgorithm::ComputeSelectMenuPosition(LayoutWrapper* l
         menuPosition.SetY(viewPort.GetY() + viewPort.Height() + spaceBetweenViewPort);
     }
 
-    if (safeAreaManager && !(info_->isSingleHandle &&
-        IsMenuAreaSmallerHandleArea(singleHandle, menuHeight, menuSpacingBetweenText))) {
+    if (safeAreaManager &&
+        !(info_->isSingleHandle && IsMenuAreaSmallerHandleArea(singleHandle, menuHeight, menuSpacingBetweenText))) {
         // ignore status bar
         auto top = safeAreaManager->GetSystemSafeArea().top_.Length();
         if (menuPosition.GetY() < top) {
@@ -491,8 +491,8 @@ OffsetF SelectOverlayLayoutAlgorithm::AdjustSelectMenuOffset(
     return menuOffset;
 }
 
-void SelectOverlayLayoutAlgorithm::AdjustMenuOffsetAtSingleHandleBottom(const RectF handleRect, const RectF& menuRect,
-    OffsetF& menuOffset, double spaceBetweenText)
+void SelectOverlayLayoutAlgorithm::AdjustMenuOffsetAtSingleHandleBottom(
+    const RectF handleRect, const RectF& menuRect, OffsetF& menuOffset, double spaceBetweenText)
 {
     CHECK_NULL_VOID(info_->isSingleHandle);
     auto pipeline = PipelineContext::GetCurrentContext();
@@ -507,8 +507,8 @@ void SelectOverlayLayoutAlgorithm::AdjustMenuOffsetAtSingleHandleBottom(const Re
     }
 }
 
-OffsetF SelectOverlayLayoutAlgorithm::AdjustSelectMenuOffsetWhenHandlesUnshown(const RectF& menuRect,
-    double spaceBetweenText)
+OffsetF SelectOverlayLayoutAlgorithm::AdjustSelectMenuOffsetWhenHandlesUnshown(
+    const RectF& menuRect, double spaceBetweenText)
 {
     auto menuOffset = menuRect.GetOffset();
     CHECK_NULL_RETURN(info_->isSingleHandle, menuOffset);
@@ -523,10 +523,10 @@ OffsetF SelectOverlayLayoutAlgorithm::AdjustSelectMenuOffsetWhenHandlesUnshown(c
         return menuOffset;
     }
     auto keyboardInsert = safeAreaManager->GetKeyboardInset();
-    auto shouldAvoidKeyboard = GreatNotEqual(keyboardInsert.Length(), 0.0f) &&
-        GreatNotEqual(menuRect.Bottom(), keyboardInsert.start);
-    auto isBottomTouchKeyboard = GreatNotEqual(keyboardInsert.Length(), 0.0f) &&
-        GreatNotEqual(selectArea.Bottom(), keyboardInsert.start);
+    auto shouldAvoidKeyboard =
+        GreatNotEqual(keyboardInsert.Length(), 0.0f) && GreatNotEqual(menuRect.Bottom(), keyboardInsert.start);
+    auto isBottomTouchKeyboard =
+        GreatNotEqual(keyboardInsert.Length(), 0.0f) && GreatNotEqual(selectArea.Bottom(), keyboardInsert.start);
     if (!isBottomTouchKeyboard && shouldAvoidKeyboard) {
         menuOffset.SetY(selectArea.Bottom() - spaceBetweenText - menuRect.Height());
         return menuOffset;
@@ -607,8 +607,8 @@ OffsetF SelectOverlayLayoutAlgorithm::NewMenuAvoidStrategy(
     auto theme = pipeline->GetTheme<TextOverlayTheme>();
     CHECK_NULL_RETURN(theme, OffsetF());
     double menuSpacingBetweenText = theme->GetMenuSpacingWithText().ConvertToPx();
-    double menuSpacingBetweenHandle = theme->GetHandleDiameter().ConvertToPx() +
-                                      theme->GetHandleDiameterStrokeWidth().ConvertToPx();
+    double menuSpacingBetweenHandle =
+        theme->GetHandleDiameter().ConvertToPx() + theme->GetHandleDiameterStrokeWidth().ConvertToPx();
     double safeSpacing = theme->GetMenuSafeSpacing().ConvertToPx();
     auto selectArea = info_->selectArea;
     // 安全区域
@@ -619,8 +619,10 @@ OffsetF SelectOverlayLayoutAlgorithm::NewMenuAvoidStrategy(
     float positionX = (selectArea.Left() + selectArea.Right() - menuWidth) / 2.0f;
     auto hasKeyboard = !safeAreaManager->IsNeedAvoidWindow() && GreatNotEqual(keyboardInsert.Length(), 0.0f);
     auto downHandle = info_->handleReverse ? info_->firstHandle : info_->secondHandle;
-    auto downHandleIsReallyShow = hasKeyboard ? ((LessOrEqual((double)downHandle.paintRect.Bottom(),
-        (double)keyboardInsert.start)) ? true : false) : downHandle.isShow;
+    auto downHandleIsReallyShow =
+        hasKeyboard
+            ? ((LessOrEqual((double)downHandle.paintRect.Bottom(), (double)keyboardInsert.start)) ? true : false)
+            : downHandle.isShow;
     auto upHandle = info_->handleReverse ? info_->secondHandle : info_->firstHandle;
     auto offset = layoutWrapper->GetGeometryNode()->GetFrameOffset();
     auto upPaint = upHandle.GetPaintRect() - offset;
@@ -628,10 +630,10 @@ OffsetF SelectOverlayLayoutAlgorithm::NewMenuAvoidStrategy(
     auto viewPort = pipeline->GetRootRect();
     auto selectAndRootRectArea = selectArea.IntersectRectT(viewPort);
     auto safeAreaBottom = safeAreaManager->GetSafeArea().bottom_.start;
-    auto menuAvoidBottomY = GreatNotEqual(safeAreaBottom, 0.0f) ? (safeAreaBottom - menuHeight)
-        : (viewPort.Bottom() - menuHeight);
-    auto bottomLimitOffsetY = hasKeyboard ? std::max(keyboardInsert.start - safeSpacing - menuHeight, (double)topArea)
-        : menuAvoidBottomY;
+    auto menuAvoidBottomY =
+        GreatNotEqual(safeAreaBottom, 0.0f) ? (safeAreaBottom - menuHeight) : (viewPort.Bottom() - menuHeight);
+    auto bottomLimitOffsetY =
+        hasKeyboard ? std::max(keyboardInsert.start - safeSpacing - menuHeight, (double)topArea) : menuAvoidBottomY;
 
     AvoidStrategyMember avoidStrategyMember;
     avoidStrategyMember.menuHeight = menuHeight;
@@ -650,8 +652,8 @@ OffsetF SelectOverlayLayoutAlgorithm::NewMenuAvoidStrategy(
     return OffsetF(positionX, offsetY);
 }
 
-void SelectOverlayLayoutAlgorithm::NewMenuAvoidStrategyGetY(const AvoidStrategyMember& avoidStrategyMember,
-                                                            float& offsetY)
+void SelectOverlayLayoutAlgorithm::NewMenuAvoidStrategyGetY(
+    const AvoidStrategyMember& avoidStrategyMember, float& offsetY)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -660,19 +662,23 @@ void SelectOverlayLayoutAlgorithm::NewMenuAvoidStrategyGetY(const AvoidStrategyM
     auto topArea = safeAreaManager->GetSystemSafeArea().top_.Length();
     auto upHandle = info_->handleReverse ? info_->secondHandle : info_->firstHandle;
     // 顶部避让
-    offsetY = upHandle.isShow ? (avoidStrategyMember.selectAreaTop - avoidStrategyMember.menuSpacing -
-                  avoidStrategyMember.menuHeight) : (avoidStrategyMember.selectAreaTop -
-                  avoidStrategyMember.menuSpacingBetweenText - avoidStrategyMember.menuHeight);
+    offsetY =
+        upHandle.isShow
+            ? (avoidStrategyMember.selectAreaTop - avoidStrategyMember.menuSpacing - avoidStrategyMember.menuHeight)
+            : (avoidStrategyMember.selectAreaTop - avoidStrategyMember.menuSpacingBetweenText -
+                  avoidStrategyMember.menuHeight);
     if (!upHandle.isShow || LessOrEqual(offsetY, topArea)) {
         auto selectBottom = avoidStrategyMember.hasKeyboard ? std::min(avoidStrategyMember.selectAndRootRectAreaBottom,
-            (double)avoidStrategyMember.keyboardInsertStart) : avoidStrategyMember.selectAndRootRectAreaBottom;
-        auto offsetBetweenSelectArea =
-            std::clamp((double)(avoidStrategyMember.selectAndRootRectAreaTop + selectBottom -
-                avoidStrategyMember.menuHeight) / 2.0f, (double)topArea, avoidStrategyMember.bottomLimitOffsetY);
-        auto offsetYTmp = avoidStrategyMember.downHandleIsReallyShow ?
-                                  (avoidStrategyMember.selectAndRootRectAreaBottom + avoidStrategyMember.menuSpacing) :
-                                  (avoidStrategyMember.selectAndRootRectAreaBottom +
-                                  avoidStrategyMember.menuSpacingBetweenText);
+                                                                  (double)avoidStrategyMember.keyboardInsertStart)
+                                                            : avoidStrategyMember.selectAndRootRectAreaBottom;
+        auto offsetBetweenSelectArea = std::clamp(
+            (double)(avoidStrategyMember.selectAndRootRectAreaTop + selectBottom - avoidStrategyMember.menuHeight) /
+                2.0f,
+            (double)topArea, avoidStrategyMember.bottomLimitOffsetY);
+        auto offsetYTmp =
+            avoidStrategyMember.downHandleIsReallyShow
+                ? (avoidStrategyMember.selectAndRootRectAreaBottom + avoidStrategyMember.menuSpacing)
+                : (avoidStrategyMember.selectAndRootRectAreaBottom + avoidStrategyMember.menuSpacingBetweenText);
         if (avoidStrategyMember.downHandleIsReallyShow) {
             bool isOffsetYInBottom = false;
             // The upper handle is not visible and not in a single row, or offsetY <= topArea
@@ -685,9 +691,11 @@ void SelectOverlayLayoutAlgorithm::NewMenuAvoidStrategyGetY(const AvoidStrategyM
             }
         } else {
             if (info_->isSingleLine) {
-                offsetY = LessOrEqual(offsetY, topArea) ?
-                    ((GreatNotEqual(offsetYTmp, avoidStrategyMember.bottomLimitOffsetY)) ?
-                        offsetBetweenSelectArea : offsetYTmp) : offsetY;
+                offsetY =
+                    LessOrEqual(offsetY, topArea)
+                        ? ((GreatNotEqual(offsetYTmp, avoidStrategyMember.bottomLimitOffsetY)) ? offsetBetweenSelectArea
+                                                                                               : offsetYTmp)
+                        : offsetY;
             } else {
                 offsetY = offsetBetweenSelectArea;
             }
@@ -716,8 +724,7 @@ void SelectOverlayLayoutAlgorithm::CheckHandleIsInClipViewPort()
         RectF viewPort;
         info_->GetCallerNodeAncestorViewPort(viewPort);
         auto isInRegion = [](const RectF& viewPort, float left, float right, float verticalY) {
-            return LessOrEqual(left, viewPort.Right()) &&
-                   GreatOrEqual(right, viewPort.Left()) &&
+            return LessOrEqual(left, viewPort.Right()) && GreatOrEqual(right, viewPort.Left()) &&
                    GreatOrEqual(verticalY, viewPort.Top() - ROUND_EPSILON) &&
                    LessOrEqual(verticalY, viewPort.Bottom() + ROUND_EPSILON);
         };

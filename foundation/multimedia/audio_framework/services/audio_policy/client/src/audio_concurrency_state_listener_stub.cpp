@@ -16,7 +16,6 @@
 #define LOG_TAG "AudioConcurrencyStateListenerStub"
 #endif
 
-
 #include "audio_policy_log.h"
 #include "audio_concurrency_state_listener_stub.h"
 
@@ -34,10 +33,10 @@ AudioConcurrencyStateListenerStub::~AudioConcurrencyStateListenerStub()
 }
 
 int AudioConcurrencyStateListenerStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
-    CHECK_AND_RETURN_RET_LOG(data.ReadInterfaceToken() == GetDescriptor(),
-        AUDIO_INVALID_PARAM, "ReadInterfaceToken failed");
+    CHECK_AND_RETURN_RET_LOG(
+        data.ReadInterfaceToken() == GetDescriptor(), AUDIO_INVALID_PARAM, "ReadInterfaceToken failed");
     switch (code) {
         case ON_CONCEDE_STREAM: {
             OnConcedeStream();
@@ -60,7 +59,7 @@ void AudioConcurrencyStateListenerStub::OnConcedeStream()
     }
 }
 
-void AudioConcurrencyStateListenerStub::SetConcurrencyCallback(const std::weak_ptr<AudioConcurrencyCallback> &callback)
+void AudioConcurrencyStateListenerStub::SetConcurrencyCallback(const std::weak_ptr<AudioConcurrencyCallback>& callback)
 {
     callback_ = callback;
 }

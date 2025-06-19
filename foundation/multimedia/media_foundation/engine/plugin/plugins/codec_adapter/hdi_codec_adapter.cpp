@@ -54,7 +54,7 @@ int32_t HdiCodecAdapter::EventHandler(CodecCallbackType* self, OMX_EVENTTYPE eve
 {
     MEDIA_LOG_I("EventHandler-callback Start, appData: " PUBLIC_LOG_D64 ", eEvent: " PUBLIC_LOG_D32
                 ", nData1: " PUBLIC_LOG_U32 ", nData2: " PUBLIC_LOG_U32,
-                info->appData, static_cast<int>(event), info->data1, info->data2);
+        info->appData, static_cast<int>(event), info->data1, info->data2);
     auto hdiAdapter = reinterpret_cast<HdiCodecAdapter*>(info->appData);
     hdiAdapter->codecCmdExecutor_->OnEvent(event, info);
     MEDIA_LOG_D("EventHandler-callback end");
@@ -70,14 +70,15 @@ int32_t HdiCodecAdapter::EmptyBufferDone(CodecCallbackType* self, int64_t appDat
         hdiAdapter->HandleFrame();
     }
     MEDIA_LOG_DD("EmptyBufferDone-callback end, free in buffer count: " PUBLIC_LOG_U32,
-                 hdiAdapter->inBufPool_->EmptyBufferCount());
+        hdiAdapter->inBufPool_->EmptyBufferCount());
     return HDF_SUCCESS;
 }
 
 int32_t HdiCodecAdapter::FillBufferDone(CodecCallbackType* self, int64_t appData, const OmxCodecBuffer* omxBuffer)
 {
     MEDIA_LOG_DD("FillBufferDone-callback begin, bufferId: " PUBLIC_LOG_U32 ", flag: " PUBLIC_LOG_U32
-                         ", pts: " PUBLIC_LOG_D64, omxBuffer->bufferId, omxBuffer->flag, omxBuffer->pts);
+                 ", pts: " PUBLIC_LOG_D64,
+        omxBuffer->bufferId, omxBuffer->flag, omxBuffer->pts);
     auto hdiAdapter = reinterpret_cast<HdiCodecAdapter*>(appData);
     auto codecBuffer = hdiAdapter->outBufPool_->GetBuffer(omxBuffer->bufferId);
     if (codecBuffer == nullptr) {
@@ -105,7 +106,7 @@ int32_t HdiCodecAdapter::FillBufferDone(CodecCallbackType* self, int64_t appData
     hdiAdapter->NotifyOutputBufferDone(outputBuffer);
     (void)hdiAdapter->FillAllTheOutBuffer(); // call FillThisBuffer() again
     MEDIA_LOG_DD("FillBufferDone-callback end, free out buffer count: " PUBLIC_LOG_U32,
-                 hdiAdapter->outBufPool_->EmptyBufferCount());
+        hdiAdapter->outBufPool_->EmptyBufferCount());
     return HDF_SUCCESS;
 }
 
@@ -131,8 +132,8 @@ Status HdiCodecAdapter::Init()
     auto firstDotPos = pluginName_.find_first_of('.'); // pluginName_: HdiCodecAdapter.OMX.rk.video_decoder.avc
     MEDIA_LOG_D("pluginName_: " PUBLIC_LOG_S, pluginName_.c_str());
     if (firstDotPos == std::string::npos) {
-        MEDIA_LOG_E("create codec handle error with plugin name " PUBLIC_LOG_S ", which is wrong format",
-                    pluginName_.c_str());
+        MEDIA_LOG_E(
+            "create codec handle error with plugin name " PUBLIC_LOG_S ", which is wrong format", pluginName_.c_str());
         return Status::ERROR_UNSUPPORTED_FORMAT;
     }
     componentName_ = pluginName_.substr(firstDotPos + 1); // ComponentCapability.compName
@@ -143,11 +144,10 @@ Status HdiCodecAdapter::Init()
     codecCallback_->EmptyBufferDone = &HdiCodecAdapter::EmptyBufferDone;
     codecCallback_->FillBufferDone = &HdiCodecAdapter::FillBufferDone;
 
-    int32_t ret = HdiCodecManager::GetInstance().CreateComponent(&codecComp_, componentId_,
-                                                                 const_cast<char*>(componentName_.c_str()),
-                                                                 (int64_t)this, codecCallback_);
+    int32_t ret = HdiCodecManager::GetInstance().CreateComponent(
+        &codecComp_, componentId_, const_cast<char*>(componentName_.c_str()), (int64_t)this, codecCallback_);
     FALSE_RETURN_V_MSG(codecComp_ != nullptr, Status::ERROR_NULL_POINTER,
-                       "create component failed, retVal = " PUBLIC_LOG_D32, (int)ret);
+        "create component failed, retVal = " PUBLIC_LOG_D32, (int)ret);
     FALSE_RETURN_V_MSG(InitVersion() == Status::OK, Status::ERROR_INVALID_DATA, "Init compVersion failed!");
     FALSE_RETURN_V_MSG(InitPortIndex() == Status::OK, Status::ERROR_INVALID_DATA, "Init compVersion failed!");
     inCodecPort_ = std::make_shared<CodecPort>(codecComp_, inPortIndex_, verInfo_);
@@ -162,8 +162,8 @@ Status HdiCodecAdapter::InitVersion()
 {
     (void)memset_s(&verInfo_, sizeof(verInfo_), 0, sizeof(verInfo_));
     auto ret = codecComp_->GetComponentVersion(codecComp_, &verInfo_);
-    FALSE_RETURN_V_MSG_E(ret == HDF_SUCCESS, Status::ERROR_INVALID_DATA,
-                         "get component version failed, ret: " PUBLIC_LOG_D32, ret);
+    FALSE_RETURN_V_MSG_E(
+        ret == HDF_SUCCESS, Status::ERROR_INVALID_DATA, "get component version failed, ret: " PUBLIC_LOG_D32, ret);
     return Status::OK;
 }
 
@@ -172,8 +172,8 @@ Status HdiCodecAdapter::InitPortIndex()
     MEDIA_LOG_D("InitPortIndex begin");
     InitOmxParam(portParam_, verInfo_);
     auto ret = HdiGetParameter(codecComp_, OMX_IndexParamVideoInit, portParam_);
-    FALSE_RETURN_V_MSG_E(ret == HDF_SUCCESS, Status::ERROR_INVALID_DATA,
-                         "Get portParam failed, ret: " PUBLIC_LOG_D32, ret);
+    FALSE_RETURN_V_MSG_E(
+        ret == HDF_SUCCESS, Status::ERROR_INVALID_DATA, "Get portParam failed, ret: " PUBLIC_LOG_D32, ret);
     inPortIndex_ = portParam_.nStartPortNumber;
     outPortIndex_ = portParam_.nStartPortNumber + 1;
     MEDIA_LOG_I("inPortIndex: " PUBLIC_LOG_U32 ", outPortIndex: " PUBLIC_LOG_U32, inPortIndex_, outPortIndex_);
@@ -202,8 +202,8 @@ Status HdiCodecAdapter::Deinit()
 Status HdiCodecAdapter::Prepare()
 {
     MEDIA_LOG_D("Prepare Start");
-    FALSE_RETURN_V_MSG_E(ChangeState(OMX_StateIdle) == Status::OK, Status::ERROR_WRONG_STATE,
-                         "Change omx state to idle failed");
+    FALSE_RETURN_V_MSG_E(
+        ChangeState(OMX_StateIdle) == Status::OK, Status::ERROR_WRONG_STATE, "Change omx state to idle failed");
     outBufQue_->SetActive(true);
     inBufPool_ = std::make_shared<CodecBufferPool>(codecComp_, verInfo_, inPortIndex_, inBufferCnt_);
     outBufPool_ = std::make_shared<CodecBufferPool>(codecComp_, verInfo_, outPortIndex_, outBufferCnt_);
@@ -222,8 +222,8 @@ Status HdiCodecAdapter::Prepare()
     bool isInput = true;
     inBufPool_->UseBuffers(inBufQue, inputMemoryType, isInput, inBufferSize_);
     outBufPool_->UseBuffers(*outBufQue_, outputMemoryType_, !isInput, outBufferSize_);
-    FALSE_RETURN_V_MSG_E(WaitForState(OMX_StateIdle) == Status::OK, Status::ERROR_WRONG_STATE,
-                         "Wait omx state to idle failed");
+    FALSE_RETURN_V_MSG_E(
+        WaitForState(OMX_StateIdle) == Status::OK, Status::ERROR_WRONG_STATE, "Wait omx state to idle failed");
     MEDIA_LOG_D("prepare end");
     return Status::OK;
 }
@@ -231,10 +231,10 @@ Status HdiCodecAdapter::Prepare()
 Status HdiCodecAdapter::Reset()
 {
     MEDIA_LOG_D("Reset Start");
-    FALSE_RETURN_V_MSG_E(ChangeState(OMX_StateIdle) == Status::OK,
-        Status::ERROR_WRONG_STATE, "Change omx state to idle failed");
-    FALSE_RETURN_V_MSG_E(WaitForState(OMX_StateIdle) == Status::OK,
-        Status::ERROR_WRONG_STATE, "Wait omx state to idle failed");
+    FALSE_RETURN_V_MSG_E(
+        ChangeState(OMX_StateIdle) == Status::OK, Status::ERROR_WRONG_STATE, "Change omx state to idle failed");
+    FALSE_RETURN_V_MSG_E(
+        WaitForState(OMX_StateIdle) == Status::OK, Status::ERROR_WRONG_STATE, "Wait omx state to idle failed");
     curState_ = OMX_StateIdle;
     FALSE_RETURN_V_MSG_E(FreeBuffers() == Status::OK, Status::ERROR_WRONG_STATE, "FreeBuffers failed");
     outBufQue_->SetActive(false);
@@ -248,7 +248,7 @@ Status HdiCodecAdapter::Reset()
     height_ = 0;
     inBufferSize_ = 0;
     inBufferCnt_ = 0;
-    outBufferSize_= 0;
+    outBufferSize_ = 0;
     outBufferCnt_ = 0;
     inputMemoryType_ = MemoryType::VIRTUAL_ADDR;
     outputMemoryType_ = MemoryType::VIRTUAL_ADDR;
@@ -258,10 +258,10 @@ Status HdiCodecAdapter::Reset()
 Status HdiCodecAdapter::Start()
 {
     MEDIA_LOG_D("start begin");
-    FALSE_RETURN_V_MSG_E(ChangeState(OMX_StateExecuting) == Status::OK,
-        Status::ERROR_WRONG_STATE, "Change omx state to idle failed");
-    FALSE_RETURN_V_MSG_E(WaitForState(OMX_StateExecuting) == Status::OK,
-        Status::ERROR_WRONG_STATE, "Wait omx state to idle failed");
+    FALSE_RETURN_V_MSG_E(
+        ChangeState(OMX_StateExecuting) == Status::OK, Status::ERROR_WRONG_STATE, "Change omx state to idle failed");
+    FALSE_RETURN_V_MSG_E(
+        WaitForState(OMX_StateExecuting) == Status::OK, Status::ERROR_WRONG_STATE, "Wait omx state to idle failed");
     curState_ = OMX_StateExecuting;
     outBufQue_->SetActive(true);
     if (!FillAllTheOutBuffer()) {
@@ -303,7 +303,7 @@ Status HdiCodecAdapter::Flush()
     return Status::OK;
 }
 
-Status HdiCodecAdapter::GetParameter(Plugin::Tag tag, ValueType &value)
+Status HdiCodecAdapter::GetParameter(Plugin::Tag tag, ValueType& value)
 {
     MEDIA_LOG_D("GetParameter begin");
     switch (tag) {
@@ -326,7 +326,7 @@ Status HdiCodecAdapter::GetParameter(Plugin::Tag tag, ValueType &value)
     return Status::OK;
 }
 
-Status HdiCodecAdapter::SetParameter(Plugin::Tag tag, const ValueType &value)
+Status HdiCodecAdapter::SetParameter(Plugin::Tag tag, const ValueType& value)
 {
     // When use hdi as codec plugin, must set width & height into hdi,
     // Hdi use these params to calc out buffer size & count then return to filter
@@ -386,7 +386,7 @@ Status HdiCodecAdapter::ConfigOmx()
     MEDIA_LOG_D("inBufCnt: " PUBLIC_LOG_D32 ", inBufSize: " PUBLIC_LOG_D32, inBufferCnt_, inBufferSize_);
     if (!portInfo.enabled) {
         codecCmdExecutor_->SendCmd(OMX_CommandPortEnable, inPortIndex_);
-        (void) codecCmdExecutor_->WaitCmdResult(OMX_CommandPortEnable, inPortIndex_);
+        (void)codecCmdExecutor_->WaitCmdResult(OMX_CommandPortEnable, inPortIndex_);
     }
     outCodecPort_->QueryParam(portInfo);
     outBufferCnt_ = portInfo.bufferCount;
@@ -395,7 +395,7 @@ Status HdiCodecAdapter::ConfigOmx()
     MEDIA_LOG_D("outBufCnt: " PUBLIC_LOG_D32 ", outBufSize: " PUBLIC_LOG_D32, outBufferCnt_, outBufferSize_);
     if (!portInfo.enabled) {
         codecCmdExecutor_->SendCmd(OMX_CommandPortEnable, outPortIndex_);
-        (void) codecCmdExecutor_->WaitCmdResult(OMX_CommandPortEnable, outPortIndex_);
+        (void)codecCmdExecutor_->WaitCmdResult(OMX_CommandPortEnable, outPortIndex_);
     }
     portConfigured_ = true;
     return Status::OK;
@@ -452,8 +452,8 @@ void HdiCodecAdapter::HandleFrame()
             bufferMetaMap_.emplace(inputBuffer->pts, inputBuffer->GetBufferMeta()->Clone());
         }
         auto ret = HdiEmptyThisBuffer(codecComp_, codecBuffer->GetOmxBuffer().get());
-        FALSE_LOG_MSG(ret == HDF_SUCCESS, "call EmptyThisBuffer() error, ret: " PUBLIC_LOG_S,
-                      HdfStatus2String(ret).c_str());
+        FALSE_LOG_MSG(
+            ret == HDF_SUCCESS, "call EmptyThisBuffer() error, ret: " PUBLIC_LOG_S, HdfStatus2String(ret).c_str());
         NotifyInputBufferDone(inputBuffer);
     }
     MEDIA_LOG_DD("handle frame end");
@@ -512,8 +512,9 @@ bool HdiCodecAdapter::FillAllTheOutBuffer()
             auto codecBuffer = outBufPool_->GetBuffer();
             FALSE_RETURN_V_MSG_E(codecBuffer != nullptr, false, "Get codecBuffer failed");
             auto ret = HdiFillThisBuffer(codecComp_, codecBuffer->GetOmxBuffer().get());
-            FALSE_RETURN_V_MSG_E(ret == HDF_SUCCESS, false, "Call FillThisBuffer() error, ret: " PUBLIC_LOG_S
-                ", isFirstCall: " PUBLIC_LOG_D32, HdfStatus2String(ret).c_str(), isFirstCall_);
+            FALSE_RETURN_V_MSG_E(ret == HDF_SUCCESS, false,
+                "Call FillThisBuffer() error, ret: " PUBLIC_LOG_S ", isFirstCall: " PUBLIC_LOG_D32,
+                HdfStatus2String(ret).c_str(), isFirstCall_);
         }
     } else {
         while (!outBufQue_->Empty()) {
@@ -540,29 +541,29 @@ bool HdiCodecAdapter::FillAllTheOutBuffer()
         }
     }
     MEDIA_LOG_DD("FillAllTheBuffer end, free out bufferId count: " PUBLIC_LOG_U32 ", outBufQue_->Size: " PUBLIC_LOG_ZU,
-                 outBufPool_->EmptyBufferCount(), outBufQue_->Size());
+        outBufPool_->EmptyBufferCount(), outBufQue_->Size());
     return true;
 }
 
 Status HdiCodecAdapter::FreeBuffers()
 {
     MEDIA_LOG_D("FreeBuffers begin");
-    FALSE_RETURN_V_MSG_E(ChangeState(OMX_StateLoaded) == Status::OK,
-                         Status::ERROR_WRONG_STATE, "Change omx state to loaded failed");
+    FALSE_RETURN_V_MSG_E(
+        ChangeState(OMX_StateLoaded) == Status::OK, Status::ERROR_WRONG_STATE, "Change omx state to loaded failed");
     auto val = inBufPool_->FreeBuffers();
     FALSE_RETURN_V_MSG_E(val == Status::OK, val, "free buffers failed");
     val = outBufPool_->FreeBuffers();
     FALSE_RETURN_V_MSG_E(val == Status::OK, val, "free buffers failed");
-    FALSE_RETURN_V_MSG_E(WaitForState(OMX_StateLoaded) == Status::OK,
-                         Status::ERROR_WRONG_STATE, "Wait omx state to loaded failed");
+    FALSE_RETURN_V_MSG_E(
+        WaitForState(OMX_StateLoaded) == Status::OK, Status::ERROR_WRONG_STATE, "Wait omx state to loaded failed");
     curState_ = OMX_StateLoaded;
     return Status::OK;
 }
 
 Status HdiCodecAdapter::ChangeState(OMX_STATETYPE state)
 {
-    MEDIA_LOG_I("change state from " PUBLIC_LOG_S " to " PUBLIC_LOG_S,
-                OmxStateToString(targetState_).c_str(), OmxStateToString(state).c_str());
+    MEDIA_LOG_I("change state from " PUBLIC_LOG_S " to " PUBLIC_LOG_S, OmxStateToString(targetState_).c_str(),
+        OmxStateToString(state).c_str());
     if (targetState_ != state && curState_ != state) {
         auto ret = codecCmdExecutor_->SendCmd(OMX_CommandStateSet, state);
         FALSE_RETURN_V_MSG(ret == Status::OK, Status::ERROR_INVALID_OPERATION, "HdiSendCommand failed");

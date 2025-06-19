@@ -43,7 +43,7 @@ const std::string_view CA_DER = "/data/ClientCert/ca.crt";
 const std::string_view IP_ADDRESS = "/data/Ip/address.txt";
 const std::string_view PORT = "/data/Ip/port.txt";
 
-inline bool CheckCaFileExistence(const char *function)
+inline bool CheckCaFileExistence(const char* function)
 {
     if (access(CA_DER.data(), 0)) {
         std::cout << "CA file does not exist! (" << function << ")";
@@ -62,7 +62,6 @@ std::string ChangeToFile(std::string_view fileName)
     file.close();
     return infos;
 }
-
 
 std::string GetIp(std::string ip)
 {
@@ -88,7 +87,7 @@ HWTEST_F(TlsSocketServerTest, ListenInterface, testing::ext::TestSize.Level2)
     }
     TLSSocketServer server;
     TlsSocket::TLSConnectOptions tlsListenOptions;
-	
+
     server.Listen(tlsListenOptions, [](int32_t errCode) { EXPECT_TRUE(errCode == TlsSocket::TLSSOCKET_SUCCESS); });
 }
 
@@ -118,7 +117,7 @@ HWTEST_F(TlsSocketServerTest, closeInterface, testing::ext::TestSize.Level2)
     const std::string data = "how do you do? this is closeInterface";
     TLSServerSendOptions tlsServerSendOptions;
     tlsServerSendOptions.SetSendData(data);
-    int socketFd =  tlsServerSendOptions.GetSocket();
+    int socketFd = tlsServerSendOptions.GetSocket();
 
     server.Send(tlsServerSendOptions, [](int32_t errCode) { EXPECT_TRUE(errCode == TlsSocket::TLSSOCKET_SUCCESS); });
     sleep(2);
@@ -135,18 +134,15 @@ HWTEST_F(TlsSocketServerTest, stopInterface, testing::ext::TestSize.Level2)
     TLSSocketServer server;
 
     TLSServerSendOptions tlsServerSendOptions;
-    int socketFd =  tlsServerSendOptions.GetSocket();
-
+    int socketFd = tlsServerSendOptions.GetSocket();
 
     const std::string data = "how do you do? this is stopInterface";
     tlsServerSendOptions.SetSendData(data);
     server.Send(tlsServerSendOptions, [](int32_t errCode) { EXPECT_TRUE(errCode == TlsSocket::TLSSOCKET_SUCCESS); });
     sleep(2);
 
-
     (void)server.Close(socketFd, [](int32_t errCode) { EXPECT_TRUE(errCode == TlsSocket::TLSSOCKET_SUCCESS); });
     sleep(2);
-
 
     server.Stop([](int32_t errCode) { EXPECT_TRUE(errCode == TlsSocket::TLSSOCKET_SUCCESS); });
 }
@@ -168,12 +164,11 @@ HWTEST_F(TlsSocketServerTest, getRemoteAddressInterface, testing::ext::TestSize.
     address.SetFamilyBySaFamily(AF_INET);
 
     Socket::NetAddress netAddress;
-    server.GetRemoteAddress(socketFd, [&netAddress](int32_t errCode,
-        const Socket::NetAddress &address) {
-    EXPECT_TRUE(errCode == TlsSocket::TLSSOCKET_SUCCESS);
-    netAddress.SetAddress(address.GetAddress());
-    netAddress.SetPort(address.GetPort());
-    netAddress.SetFamilyBySaFamily(address.GetSaFamily());
+    server.GetRemoteAddress(socketFd, [&netAddress](int32_t errCode, const Socket::NetAddress& address) {
+        EXPECT_TRUE(errCode == TlsSocket::TLSSOCKET_SUCCESS);
+        netAddress.SetAddress(address.GetAddress());
+        netAddress.SetPort(address.GetPort());
+        netAddress.SetFamilyBySaFamily(address.GetSaFamily());
     });
 
     const std::string data = "how do you do? this is getRemoteAddressInterface";
@@ -198,15 +193,14 @@ HWTEST_F(TlsSocketServerTest, getRemoteCertificateInterface, testing::ext::TestS
     TLSServerSendOptions tlsServerSendOptions;
     int socketFd = tlsServerSendOptions.GetSocket();
 
-
     const std::string data = "how do you do? This is UT test getRemoteCertificateInterface";
     tlsServerSendOptions.SetSendData(data);
-    server.Send(tlsServerSendOptions, [](int32_t errCode) {
-        EXPECT_TRUE(errCode == TlsSocket::TLSSOCKET_SUCCESS); });
+    server.Send(tlsServerSendOptions, [](int32_t errCode) { EXPECT_TRUE(errCode == TlsSocket::TLSSOCKET_SUCCESS); });
     sleep(2);
 
-    server.GetRemoteCertificate(socketFd, [](int32_t errCode, const TlsSocket::X509CertRawData &cert) {
-        EXPECT_TRUE(errCode == TlsSocket::TLSSOCKET_SUCCESS); });
+    server.GetRemoteCertificate(socketFd, [](int32_t errCode, const TlsSocket::X509CertRawData& cert) {
+        EXPECT_TRUE(errCode == TlsSocket::TLSSOCKET_SUCCESS);
+    });
 
     (void)server.Close(socketFd, [](int32_t errCode) { EXPECT_TRUE(errCode == TlsSocket::TLSSOCKET_SUCCESS); });
     sleep(2);
@@ -228,7 +222,7 @@ HWTEST_F(TlsSocketServerTest, getCertificateInterface, testing::ext::TestSize.Le
     server.Send(tlsServerSendOptions, [](int32_t errCode) { EXPECT_TRUE(TlsSocket::TLSSOCKET_SUCCESS); });
 
     server.GetCertificate(
-        [](int32_t errCode, const TlsSocket::X509CertRawData &cert) { EXPECT_TRUE(TlsSocket::TLSSOCKET_SUCCESS); });
+        [](int32_t errCode, const TlsSocket::X509CertRawData& cert) { EXPECT_TRUE(TlsSocket::TLSSOCKET_SUCCESS); });
 
     sleep(2);
     (void)server.Close(socketFd, [](int32_t errCode) { EXPECT_TRUE(TlsSocket::TLSSOCKET_SUCCESS); });
@@ -248,7 +242,7 @@ HWTEST_F(TlsSocketServerTest, protocolInterface, testing::ext::TestSize.Level2)
     int socketFd = tlsServerSendOptions.GetSocket();
     server.Send(tlsServerSendOptions, [](int32_t errCode) { EXPECT_TRUE(TlsSocket::TLSSOCKET_SUCCESS); });
     std::string getProtocolVal;
-    server.GetProtocol([&getProtocolVal](int32_t errCode, const std::string &protocol) {
+    server.GetProtocol([&getProtocolVal](int32_t errCode, const std::string& protocol) {
         EXPECT_TRUE(TlsSocket::TLSSOCKET_SUCCESS);
         getProtocolVal = protocol;
     });
@@ -287,16 +281,16 @@ HWTEST_F(TlsSocketServerTest, getSignatureAlgorithmsInterface, testing::ext::Tes
     sleep(2);
 
     bool testFlag = false;
-    std::string signatureAlgorithmVec = {"rsa_pss_rsae_sha256:ECDSA+SHA256"};
+    std::string signatureAlgorithmVec = { "rsa_pss_rsae_sha256:ECDSA+SHA256" };
     secureOption.SetSignatureAlgorithms(signatureAlgorithmVec);
     std::vector<std::string> testSignatureAlgorithms;
-    server.GetSignatureAlgorithms(socketFd, [&testSignatureAlgorithms](int32_t errCode,
-        const std::vector<std::string> &algorithms) {
-        if (errCode == TlsSocket::TLSSOCKET_SUCCESS) {
-            testSignatureAlgorithms = algorithms;
-        }
-    });
-    for (auto const &iter : testSignatureAlgorithms) {
+    server.GetSignatureAlgorithms(
+        socketFd, [&testSignatureAlgorithms](int32_t errCode, const std::vector<std::string>& algorithms) {
+            if (errCode == TlsSocket::TLSSOCKET_SUCCESS) {
+                testSignatureAlgorithms = algorithms;
+            }
+        });
+    for (auto const& iter : testSignatureAlgorithms) {
         if (iter == "ECDSA+SHA256") {
             testFlag = true;
         }
@@ -304,11 +298,9 @@ HWTEST_F(TlsSocketServerTest, getSignatureAlgorithmsInterface, testing::ext::Tes
     EXPECT_TRUE(testFlag);
     sleep(2);
 
-
     (void)server.Close(socketFd, [](int32_t errCode) { EXPECT_TRUE(TlsSocket::TLSSOCKET_SUCCESS); });
 }
 
-
-} //TlsSocketServer
-} //NetStack
-} //OHOS
+} // namespace TlsSocketServer
+} // namespace NetStack
+} // namespace OHOS

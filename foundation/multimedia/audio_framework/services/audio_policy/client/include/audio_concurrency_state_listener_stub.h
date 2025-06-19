@@ -27,10 +27,10 @@ public:
     virtual ~AudioConcurrencyStateListenerStub();
 
     // IStandardAudioManagerListener override
-    int OnRemoteRequest(uint32_t code, MessageParcel &data,
-        MessageParcel &reply, MessageOption &option) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
     void OnConcedeStream() override;
-    void SetConcurrencyCallback(const std::weak_ptr<AudioConcurrencyCallback> &callback);
+    void SetConcurrencyCallback(const std::weak_ptr<AudioConcurrencyCallback>& callback);
+
 private:
     std::weak_ptr<AudioConcurrencyCallback> callback_;
 };

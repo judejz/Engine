@@ -19,7 +19,6 @@
 #include "audio_policy_log.h"
 #include "audio_group_handle.h"
 
-
 namespace OHOS {
 namespace AudioStandard {
 AudioGroupHandle::~AudioGroupHandle()

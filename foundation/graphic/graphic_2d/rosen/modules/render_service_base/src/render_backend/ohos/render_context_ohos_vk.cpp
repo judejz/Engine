@@ -109,5 +109,5 @@ void RenderContextOhosVk::SwapBuffers(const std::shared_ptr<RSRenderSurfaceFrame
         LOGE("Failed to swap buffers, vulkanWindow_ is nullptr");
     }
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

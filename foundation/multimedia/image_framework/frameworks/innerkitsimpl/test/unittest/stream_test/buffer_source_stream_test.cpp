@@ -59,7 +59,7 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest001, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *buffer = pixelMap->GetPixels();
+    const uint8_t* buffer = pixelMap->GetPixels();
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(buffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -86,7 +86,7 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest002, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *buffer = nullptr;
+    const uint8_t* buffer = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(buffer, size);
     ASSERT_EQ(bufferSourceStream, nullptr);
@@ -113,7 +113,7 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest003, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *buffer = pixelMap->GetPixels();
+    const uint8_t* buffer = pixelMap->GetPixels();
     uint32_t size = 0;
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(buffer, size);
     ASSERT_EQ(bufferSourceStream, nullptr);
@@ -140,7 +140,7 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest004, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *buffer = pixelMap->GetPixels();
+    const uint8_t* buffer = pixelMap->GetPixels();
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(buffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -171,7 +171,7 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest005, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *buffer = pixelMap->GetPixels();
+    const uint8_t* buffer = pixelMap->GetPixels();
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(buffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -202,7 +202,7 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest006, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *buffer = pixelMap->GetPixels();
+    const uint8_t* buffer = pixelMap->GetPixels();
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(buffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -233,7 +233,7 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest007, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *buffer = pixelMap->GetPixels();
+    const uint8_t* buffer = pixelMap->GetPixels();
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(buffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -264,8 +264,8 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest008, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *outBuffer = pixelMap->GetPixels();
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
+    const uint8_t* outBuffer = pixelMap->GetPixels();
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(outBuffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -296,8 +296,8 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest009, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *outBuffer = pixelMap->GetPixels();
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
+    const uint8_t* outBuffer = pixelMap->GetPixels();
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(outBuffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -328,8 +328,8 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest0010, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *outBuffer = pixelMap->GetPixels();
-    uint8_t *data = nullptr;
+    const uint8_t* outBuffer = pixelMap->GetPixels();
+    uint8_t* data = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(outBuffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -360,8 +360,8 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest0011, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *outBuffer = pixelMap->GetPixels();
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
+    const uint8_t* outBuffer = pixelMap->GetPixels();
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(outBuffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -392,8 +392,8 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest0012, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *outBuffer = pixelMap->GetPixels();
-    uint8_t *data = nullptr;
+    const uint8_t* outBuffer = pixelMap->GetPixels();
+    uint8_t* data = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(outBuffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -424,7 +424,7 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest0013, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *outBuffer = pixelMap->GetPixels();
+    const uint8_t* outBuffer = pixelMap->GetPixels();
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(outBuffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -453,7 +453,7 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest0014, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *outBuffer = pixelMap->GetPixels();
+    const uint8_t* outBuffer = pixelMap->GetPixels();
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(outBuffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -483,7 +483,7 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest0015, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *outBuffer = pixelMap->GetPixels();
+    const uint8_t* outBuffer = pixelMap->GetPixels();
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(outBuffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -513,7 +513,7 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest0016, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *outBuffer = pixelMap->GetPixels();
+    const uint8_t* outBuffer = pixelMap->GetPixels();
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(outBuffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -542,11 +542,11 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest0017, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *outBuffer = pixelMap->GetPixels();
+    const uint8_t* outBuffer = pixelMap->GetPixels();
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(outBuffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
-    uint8_t *ret = bufferSourceStream->GetDataPtr();
+    uint8_t* ret = bufferSourceStream->GetDataPtr();
     ASSERT_NE(ret, nullptr);
     GTEST_LOG_(INFO) << "BufferSourceStreamTest: BufferSourceStreamTest0017 end";
 }
@@ -571,7 +571,7 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest0018, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    const uint8_t *outBuffer = pixelMap->GetPixels();
+    const uint8_t* outBuffer = pixelMap->GetPixels();
     uint32_t size = pixelMap->GetCapacity();
     std::unique_ptr<BufferSourceStream> bufferSourceStream = BufferSourceStream::CreateSourceStream(outBuffer, size);
     ASSERT_NE(bufferSourceStream, nullptr);
@@ -579,5 +579,5 @@ HWTEST_F(BufferSourceStreamTest, BufferSourceStreamTest0018, TestSize.Level3)
     ASSERT_EQ(ret, BUFFER_SOURCE_TYPE);
     GTEST_LOG_(INFO) << "BufferSourceStreamTest: BufferSourceStreamTest0018 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

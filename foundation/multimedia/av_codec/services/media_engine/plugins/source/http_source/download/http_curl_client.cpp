@@ -39,7 +39,7 @@ constexpr uint32_t DEFAULT_LOW_SPEED_LIMIT = 1L;
 constexpr uint32_t DEFAULT_LOW_SPEED_TIME = 10L;
 constexpr uint32_t MILLS_TO_SECOND = 1000;
 
-std::string ToString(const std::list<std::string> &lists, char tab)
+std::string ToString(const std::list<std::string>& lists, char tab)
 {
     std::string str;
     for (auto it = lists.begin(); it != lists.end(); ++it) {
@@ -51,9 +51,9 @@ std::string ToString(const std::list<std::string> &lists, char tab)
     return str;
 }
 
-std::string GetSystemParam(const std::string &key)
+std::string GetSystemParam(const std::string& key)
 {
-    char value[MAX_LEN] = {0};
+    char value[MAX_LEN] = { 0 };
     int32_t ret = GetParameter(key.c_str(), "", value, MAX_LEN);
     if (ret < 0) {
         return "";
@@ -64,7 +64,7 @@ std::string GetSystemParam(const std::string &key)
 std::string InsertCharBefore(std::string input, char from, char preChar, char nextChar)
 {
     std::string output = input;
-    char arr[] = {preChar, from};
+    char arr[] = { preChar, from };
     unsigned long strSize = sizeof(arr) / sizeof(arr[0]);
     std::string str(arr, strSize);
     std::size_t pos = output.find(from);
@@ -92,12 +92,12 @@ std::string Trim(std::string str)
         return str;
     }
     while (std::isspace(str[str.size() - 1])) {
-            str.erase(str.size() - 1, 1);
+        str.erase(str.size() - 1, 1);
     }
     return str;
 }
 
-std::string GetHostnameFromURL(const std::string &url)
+std::string GetHostnameFromURL(const std::string& url)
 {
     std::string delimiter = "://";
     std::string tempUrl = url;
@@ -107,14 +107,14 @@ std::string GetHostnameFromURL(const std::string &url)
     } else {
         posStart = 0;
     }
-    size_t posEnd = std::min({tempUrl.find(":", posStart), tempUrl.find("/", posStart), tempUrl.find("?", posStart)});
+    size_t posEnd = std::min({ tempUrl.find(":", posStart), tempUrl.find("/", posStart), tempUrl.find("?", posStart) });
     if (posEnd != std::string::npos) {
         return tempUrl.substr(posStart, posEnd - posStart);
     }
     return tempUrl.substr(posStart);
 }
 
-bool IsRegexValid(const std::string &regex)
+bool IsRegexValid(const std::string& regex)
 {
     if (Trim(regex).empty()) {
         return false;
@@ -122,14 +122,14 @@ bool IsRegexValid(const std::string &regex)
     return regex_match(regex, std::regex("^[a-zA-Z0-9\\-_\\.*]+$"));
 }
 
-std::string ReplaceCharacters(const std::string &input)
+std::string ReplaceCharacters(const std::string& input)
 {
     std::string output = InsertCharBefore(input, '*', '.', '\0');
     output = InsertCharBefore(output, '.', '\\', '*');
     return output;
 }
 
-bool IsMatch(const std::string &str, const std::string &patternStr)
+bool IsMatch(const std::string& str, const std::string& patternStr)
 {
     if (patternStr.empty()) {
         return false;
@@ -145,7 +145,7 @@ bool IsMatch(const std::string &str, const std::string &patternStr)
     return isMatch;
 }
 
-bool IsExcluded(const std::string &str, const std::string &exclusions, const std::string &split)
+bool IsExcluded(const std::string& str, const std::string& exclusions, const std::string& split)
 {
     if (Trim(exclusions).empty()) {
         return false;
@@ -162,13 +162,13 @@ bool IsExcluded(const std::string &str, const std::string &exclusions, const std
     return IsMatch(str, Trim(exclusions.substr(start)));
 }
 
-bool IsHostNameExcluded(const std::string &url, const std::string &exclusions, const std::string &split)
+bool IsHostNameExcluded(const std::string& url, const std::string& exclusions, const std::string& split)
 {
     std::string hostName = GetHostnameFromURL(url);
     return IsExcluded(hostName, exclusions, split);
 }
 
-void GetHttpProxyInfo(std::string &host, int32_t &port, std::string &exclusions)
+void GetHttpProxyInfo(std::string& host, int32_t& port, std::string& exclusions)
 {
     using namespace NetManagerStandard;
     NetManagerStandard::HttpProxy httpProxy;
@@ -178,7 +178,7 @@ void GetHttpProxyInfo(std::string &host, int32_t &port, std::string &exclusions)
     exclusions = ToString(httpProxy.GetExclusionList());
 }
 
-HttpCurlClient::HttpCurlClient(RxHeader headCallback, RxBody bodyCallback, void *userParam)
+HttpCurlClient::HttpCurlClient(RxHeader headCallback, RxBody bodyCallback, void* userParam)
     : rxHeader_(headCallback), rxBody_(bodyCallback), userParam_(userParam)
 {
     MEDIA_LOG_I("HttpCurlClient ctor");
@@ -230,8 +230,8 @@ void HttpCurlClient::HttpHeaderParse(std::map<std::string, std::string> httpHead
     }
 }
 
-Status HttpCurlClient::Open(const std::string& url, const std::map<std::string, std::string>& httpHeader,
-                            int32_t timeoutMs)
+Status HttpCurlClient::Open(
+    const std::string& url, const std::map<std::string, std::string>& httpHeader, int32_t timeoutMs)
 {
     MEDIA_LOG_I("Open client in");
     if (easyHandle_ == nullptr) {
@@ -292,7 +292,7 @@ Status HttpCurlClient::Deinit()
     return Status::OK;
 }
 
-Status HttpCurlClient::GetIp(std::string &ip)
+Status HttpCurlClient::GetIp(std::string& ip)
 {
     if (!ip_.empty()) {
         std::string obj(ip_);
@@ -335,7 +335,9 @@ void HttpCurlClient::InitCurlEnvironment(const std::string& url, int32_t timeout
     curl_easy_setopt(easyHandle_, CURLOPT_SSL_VERIFYPEER, 0L);
     curl_easy_setopt(easyHandle_, CURLOPT_SSL_VERIFYHOST, 0L);
 #ifndef CA_DIR
-    curl_easy_setopt(easyHandle_, CURLOPT_CAINFO, "/etc/ssl/certs/" "cacert.pem");
+    curl_easy_setopt(easyHandle_, CURLOPT_CAINFO,
+        "/etc/ssl/certs/"
+        "cacert.pem");
 #else
     curl_easy_setopt(easyHandle_, CURLOPT_CAINFO, CA_DIR "cacert.pem");
 #endif
@@ -364,10 +366,10 @@ std::string HttpCurlClient::UrlParse(const std::string& url) const
 void HttpCurlClient::CheckRequestRange(long startPos, int len)
 {
     if (startPos >= 0) {
-        char requestRange[128] = {0};
+        char requestRange[128] = { 0 };
         if (len > 0) {
-            snprintf_s(requestRange, sizeof(requestRange), sizeof(requestRange) - 1, "%ld-%ld",
-                       startPos, startPos + len - 1);
+            snprintf_s(
+                requestRange, sizeof(requestRange), sizeof(requestRange) - 1, "%ld-%ld", startPos, startPos + len - 1);
         } else {
             snprintf_s(requestRange, sizeof(requestRange), sizeof(requestRange) - 1, "%ld-", startPos);
         }
@@ -382,7 +384,7 @@ void HttpCurlClient::HandleUserAgent()
     if (!isSetUA_) {
         std::string displayVersion = GetSystemParam(DISPLAYVERSION);
         std::string userAgent_ = "User-Agent: AVPlayerLib " + displayVersion;
-        char *userAgent = new char[userAgent_.size() + 1];
+        char* userAgent = new char[userAgent_.size() + 1];
         int ret = memcpy_s(userAgent, userAgent_.size(), userAgent_.c_str(), userAgent_.size());
         userAgent[userAgent_.size()] = '\0';
         if (ret != EOK) {
@@ -399,8 +401,8 @@ void HttpCurlClient::HandleUserAgent()
 // Open, Close, Deinit run in other thread.
 // Should call Open before start HttpDownload thread.
 // Should Pause HttpDownload thread then Close, Deinit.
-Status HttpCurlClient::RequestData(long startPos, int len, NetworkServerErrorCode& serverCode,
-                                   NetworkClientErrorCode& clientCode)
+Status HttpCurlClient::RequestData(
+    long startPos, int len, NetworkServerErrorCode& serverCode, NetworkClientErrorCode& clientCode)
 {
     FALSE_RETURN_V(easyHandle_ != nullptr, Status::ERROR_NULL_POINTER);
     CheckRequestRange(startPos, len);
@@ -416,10 +418,9 @@ Status HttpCurlClient::RequestData(long startPos, int len, NetworkServerErrorCod
     AutoLock lock(mutex_);
     FALSE_RETURN_V(easyHandle_ != nullptr, Status::ERROR_NULL_POINTER);
     CURLcode returnCode = curl_easy_perform(easyHandle_);
-    std::set <CURLcode> notRetrySet = {
-        CURLE_COULDNT_RESOLVE_HOST, CURLE_GOT_NOTHING, CURLE_SSL_CONNECT_ERROR,
+    std::set<CURLcode> notRetrySet = { CURLE_COULDNT_RESOLVE_HOST, CURLE_GOT_NOTHING, CURLE_SSL_CONNECT_ERROR,
         CURLE_SSL_CERTPROBLEM, CURLE_SSL_CACERT, CURLE_SSL_CACERT_BADFILE, CURLE_PEER_FAILED_VERIFICATION,
-        CURLE_HTTP_RETURNED_ERROR, CURLE_READ_ERROR, CURLE_HTTP_POST_ERROR};
+        CURLE_HTTP_RETURNED_ERROR, CURLE_READ_ERROR, CURLE_HTTP_POST_ERROR };
     clientCode = NetworkClientErrorCode::ERROR_OK;
     serverCode = 0;
     if (returnCode != CURLE_OK) {
@@ -462,7 +463,7 @@ Status HttpCurlClient::SetIp()
     }
     return retSetIp;
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

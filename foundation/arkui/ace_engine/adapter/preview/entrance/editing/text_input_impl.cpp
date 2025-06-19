@@ -26,10 +26,8 @@ RefPtr<TextInputConnection> TextInputImpl::Attach(const WeakPtr<TextInputClient>
 {
     auto connection = AceType::MakeRefPtr<TextInputConnectionImpl>(client, taskExecutor);
     TextInputClientMgr::GetInstance().SetCurrentConnection(connection);
-    taskExecutor->PostTask(
-        [clientId = connection->GetClientId(), config, instanceId] {
-            TextInputClientMgr::GetInstance().SetClientId(clientId);
-        },
+    taskExecutor->PostTask([clientId = connection->GetClientId(), config,
+                               instanceId] { TextInputClientMgr::GetInstance().SetClientId(clientId); },
         TaskExecutor::TaskType::PLATFORM, "ArkUITextEditingSetClientId");
     return connection;
 }

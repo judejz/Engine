@@ -68,11 +68,11 @@ void NativeDrawingTypefaceTest001(const uint8_t* data, size_t size)
     OH_Drawing_MemoryStream* memoryStream = OH_Drawing_MemoryStreamCreate(str, str_size, copyData);
     OH_Drawing_TypefaceCreateFromStream(nullptr, streamIndex);
     if (path != nullptr) {
-        delete [] path;
+        delete[] path;
         path = nullptr;
     }
     if (str != nullptr) {
-        delete [] str;
+        delete[] str;
         str = nullptr;
     }
 
@@ -102,12 +102,11 @@ void NativeDrawingTypefaceTest002(const uint8_t* data, size_t size)
     OH_Drawing_Typeface* typeface = OH_Drawing_TypefaceCreateFromStream(memoryStream, streamIndex);
 
     if (str != nullptr) {
-        delete [] str;
+        delete[] str;
         str = nullptr;
     }
     OH_Drawing_TypefaceDestroy(typeface);
 }
-
 
 } // namespace Drawing
 } // namespace Rosen

@@ -29,7 +29,7 @@
 
 namespace DistributedDB {
 namespace {
-constexpr const char *DISTRIBUTED_TABLE_MODE = "distributed_table_mode";
+constexpr const char* DISTRIBUTED_TABLE_MODE = "distributed_table_mode";
 }
 
 SQLiteRelationalStore::~SQLiteRelationalStore()
@@ -46,10 +46,10 @@ void SQLiteRelationalStore::IncreaseConnectionCounter()
     }
 }
 
-RelationalStoreConnection *SQLiteRelationalStore::GetDBConnection(int &errCode)
+RelationalStoreConnection* SQLiteRelationalStore::GetDBConnection(int& errCode)
 {
     std::lock_guard<std::mutex> lock(connectMutex_);
-    RelationalStoreConnection *connection = new (std::nothrow) SQLiteRelationalStoreConnection(this);
+    RelationalStoreConnection* connection = new (std::nothrow) SQLiteRelationalStoreConnection(this);
     if (connection == nullptr) {
         errCode = -E_OUT_OF_MEMORY;
         return nullptr;
@@ -59,7 +59,7 @@ RelationalStoreConnection *SQLiteRelationalStore::GetDBConnection(int &errCode)
     return connection;
 }
 
-static void InitDataBaseOption(const RelationalDBProperties &properties, OpenDbProperties &option)
+static void InitDataBaseOption(const RelationalDBProperties& properties, OpenDbProperties& option)
 {
     option.uri = properties.GetStringProp(DBProperties::DATA_DIR, "");
     option.createIfNecessary = properties.GetBoolProp(DBProperties::CREATE_IF_NECESSARY, false);
@@ -70,7 +70,7 @@ static void InitDataBaseOption(const RelationalDBProperties &properties, OpenDbP
     }
 }
 
-int SQLiteRelationalStore::InitStorageEngine(const RelationalDBProperties &properties)
+int SQLiteRelationalStore::InitStorageEngine(const RelationalDBProperties& properties)
 {
     OpenDbProperties option;
     InitDataBaseOption(properties, option);
@@ -101,7 +101,7 @@ void SQLiteRelationalStore::ReleaseResources()
 int SQLiteRelationalStore::CheckDBMode()
 {
     int errCode = E_OK;
-    auto *handle = GetHandle(true, errCode);
+    auto* handle = GetHandle(true, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -114,7 +114,7 @@ int SQLiteRelationalStore::CheckDBMode()
     return errCode;
 }
 
-int SQLiteRelationalStore::GetSchemaFromMeta(RelationalSchemaObject &schema)
+int SQLiteRelationalStore::GetSchemaFromMeta(RelationalSchemaObject& schema)
 {
     Key schemaKey;
     DBCommon::StringToVector(DBConstant::RELATIONAL_SCHEMA_KEY, schemaKey);
@@ -244,7 +244,7 @@ int SQLiteRelationalStore::CleanDistributedDeviceTable()
     if (errCode != E_OK) {
         LOGE("Clean distributed device table failed. %d", errCode);
     }
-    for (const auto &deviceTableName : missingTables) {
+    for (const auto& deviceTableName : missingTables) {
         std::string deviceHash;
         std::string tableName;
         DBCommon::GetDeviceFromName(deviceTableName, deviceHash, tableName);
@@ -257,7 +257,7 @@ int SQLiteRelationalStore::CleanDistributedDeviceTable()
     return errCode;
 }
 
-int SQLiteRelationalStore::Open(const RelationalDBProperties &properties)
+int SQLiteRelationalStore::Open(const RelationalDBProperties& properties)
 {
     std::lock_guard<std::mutex> lock(initalMutex_);
     if (isInitialized_) {
@@ -317,7 +317,7 @@ int SQLiteRelationalStore::Open(const RelationalDBProperties &properties)
     return errCode;
 }
 
-void SQLiteRelationalStore::OnClose(const std::function<void(void)> &notifier)
+void SQLiteRelationalStore::OnClose(const std::function<void(void)>& notifier)
 {
     AutoLock lockGuard(this);
     if (notifier) {
@@ -327,30 +327,30 @@ void SQLiteRelationalStore::OnClose(const std::function<void(void)> &notifier)
     }
 }
 
-SQLiteSingleVerRelationalStorageExecutor *SQLiteRelationalStore::GetHandle(bool isWrite, int &errCode) const
+SQLiteSingleVerRelationalStorageExecutor* SQLiteRelationalStore::GetHandle(bool isWrite, int& errCode) const
 {
     if (sqliteStorageEngine_ == nullptr) {
         errCode = -E_INVALID_DB;
         return nullptr;
     }
 
-    return static_cast<SQLiteSingleVerRelationalStorageExecutor *>(
+    return static_cast<SQLiteSingleVerRelationalStorageExecutor*>(
         sqliteStorageEngine_->FindExecutor(isWrite, OperatePerm::NORMAL_PERM, errCode));
 }
-void SQLiteRelationalStore::ReleaseHandle(SQLiteSingleVerRelationalStorageExecutor *&handle) const
+void SQLiteRelationalStore::ReleaseHandle(SQLiteSingleVerRelationalStorageExecutor*& handle) const
 {
     if (handle == nullptr) {
         return;
     }
 
     if (sqliteStorageEngine_ != nullptr) {
-        StorageExecutor *databaseHandle = handle;
+        StorageExecutor* databaseHandle = handle;
         sqliteStorageEngine_->Recycle(databaseHandle);
         handle = nullptr;
     }
 }
 
-int SQLiteRelationalStore::Sync(const ISyncer::SyncParma &syncParam, uint64_t connectionId)
+int SQLiteRelationalStore::Sync(const ISyncer::SyncParma& syncParam, uint64_t connectionId)
 {
     return syncAbleEngine_->Sync(syncParam, connectionId);
 }
@@ -373,7 +373,7 @@ void SQLiteRelationalStore::DecreaseConnectionCounter(uint64_t connectionId)
     LockObj();
     auto notifiers = std::move(closeNotifiers_);
     UnlockObj();
-    for (const auto &notifier : notifiers) {
+    for (const auto& notifier : notifiers) {
         if (notifier) {
             notifier();
         }
@@ -403,7 +403,7 @@ void SQLiteRelationalStore::DecreaseConnectionCounter(uint64_t connectionId)
     DecObjRef(storageEngine_);
 }
 
-void SQLiteRelationalStore::ReleaseDBConnection(uint64_t connectionId, RelationalStoreConnection *connection)
+void SQLiteRelationalStore::ReleaseDBConnection(uint64_t connectionId, RelationalStoreConnection* connection)
 {
     if (connectionCount_.load() == 1) {
         sqliteStorageEngine_->SetConnectionFlag(false);
@@ -425,8 +425,8 @@ void SQLiteRelationalStore::WakeUpSyncer()
     syncAbleEngine_->WakeUpSyncer();
 }
 
-int SQLiteRelationalStore::CreateDistributedTable(const std::string &tableName, TableSyncType syncType,
-    bool trackerSchemaChanged)
+int SQLiteRelationalStore::CreateDistributedTable(
+    const std::string& tableName, TableSyncType syncType, bool trackerSchemaChanged)
 {
     RelationalSchemaObject localSchema = sqliteStorageEngine_->GetSchema();
     TableInfo tableInfo = localSchema.GetTable(tableName);
@@ -450,8 +450,8 @@ int SQLiteRelationalStore::CreateDistributedTable(const std::string &tableName, 
     }
 
     bool schemaChanged = false;
-    int errCode = sqliteStorageEngine_->CreateDistributedTable(tableName, DBCommon::TransferStringToHex(localIdentity),
-        schemaChanged, syncType, trackerSchemaChanged);
+    int errCode = sqliteStorageEngine_->CreateDistributedTable(
+        tableName, DBCommon::TransferStringToHex(localIdentity), schemaChanged, syncType, trackerSchemaChanged);
     if (errCode != E_OK) {
         LOGE("Create distributed table failed. %d", errCode);
     }
@@ -482,7 +482,7 @@ int SQLiteRelationalStore::CleanCloudData(ClearMode mode)
     RelationalSchemaObject localSchema = sqliteStorageEngine_->GetSchema();
     TableInfoMap tables = localSchema.GetTables();
     std::vector<std::string> cloudTableNameList;
-    for (const auto &tableInfo : tables) {
+    for (const auto& tableInfo : tables) {
         bool isSharedTable = tableInfo.second.GetSharedTableMark();
         if ((mode == CLEAR_SHARED_TABLE && !isSharedTable) || (mode != CLEAR_SHARED_TABLE && isSharedTable)) {
             continue;
@@ -526,13 +526,13 @@ int SQLiteRelationalStore::RemoveDeviceData()
         LOGE("remove watermark failed %d", errCode);
         return errCode;
     }
-    SQLiteSingleVerRelationalStorageExecutor *handle = nullptr;
+    SQLiteSingleVerRelationalStorageExecutor* handle = nullptr;
     errCode = GetHandleAndStartTransaction(handle);
     if (handle == nullptr) {
         return errCode;
     }
 
-    for (const auto &table : tableNameList) {
+    for (const auto& table : tableNameList) {
         errCode = handle->DeleteDistributedDeviceTable("", table);
         if (errCode != E_OK) {
             LOGE("delete device data failed. %d", errCode);
@@ -558,7 +558,7 @@ int SQLiteRelationalStore::RemoveDeviceData()
     return errCode;
 }
 
-int SQLiteRelationalStore::RemoveDeviceData(const std::string &device, const std::string &tableName)
+int SQLiteRelationalStore::RemoveDeviceData(const std::string& device, const std::string& tableName)
 {
     auto mode = static_cast<DistributedTableMode>(sqliteStorageEngine_->GetProperties().GetIntProp(
         RelationalDBProperties::DISTRIBUTED_TABLE_MODE, DistributedTableMode::SPLIT_BY_DEVICE));
@@ -604,13 +604,13 @@ int SQLiteRelationalStore::RemoveDeviceData(const std::string &device, const std
     return RemoveDeviceDataInner(hashDeviceId, device, tableName, isNeedHash);
 }
 
-int SQLiteRelationalStore::RegisterObserverAction(uint64_t connectionId, const StoreObserver *observer,
-    const RelationalObserverAction &action)
+int SQLiteRelationalStore::RegisterObserverAction(
+    uint64_t connectionId, const StoreObserver* observer, const RelationalObserverAction& action)
 {
     return storageEngine_->RegisterObserverAction(connectionId, observer, action);
 }
 
-int SQLiteRelationalStore::UnRegisterObserverAction(uint64_t connectionId, const StoreObserver *observer)
+int SQLiteRelationalStore::UnRegisterObserverAction(uint64_t connectionId, const StoreObserver* observer)
 {
     return storageEngine_->UnRegisterObserverAction(connectionId, observer);
 }
@@ -629,7 +629,7 @@ int SQLiteRelationalStore::StopLifeCycleTimer()
     return E_OK;
 }
 
-int SQLiteRelationalStore::StartLifeCycleTimer(const DatabaseLifeCycleNotifier &notifier)
+int SQLiteRelationalStore::StartLifeCycleTimer(const DatabaseLifeCycleNotifier& notifier)
 {
     auto runtimeCxt = RuntimeContext::GetInstance();
     if (runtimeCxt == nullptr) {
@@ -674,7 +674,7 @@ int SQLiteRelationalStore::StartLifeCycleTimer(const DatabaseLifeCycleNotifier &
     return E_OK;
 }
 
-int SQLiteRelationalStore::RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier &notifier)
+int SQLiteRelationalStore::RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier& notifier)
 {
     int errCode;
     {
@@ -759,8 +759,8 @@ void SQLiteRelationalStore::Dump(int fd)
     }
 }
 
-int SQLiteRelationalStore::RemoteQuery(const std::string &device, const RemoteCondition &condition, uint64_t timeout,
-    uint64_t connectionId, std::shared_ptr<ResultSet> &result)
+int SQLiteRelationalStore::RemoteQuery(const std::string& device, const RemoteCondition& condition, uint64_t timeout,
+    uint64_t connectionId, std::shared_ptr<ResultSet>& result)
 {
     if (sqliteStorageEngine_ == nullptr) {
         return -E_INVALID_DB;
@@ -774,7 +774,7 @@ int SQLiteRelationalStore::RemoteQuery(const std::string &device, const RemoteCo
         LOGW("not a distributed relational store.");
         return -E_NOT_SUPPORT;
     }
-    const auto &properties = sqliteStorageEngine_->GetProperties();
+    const auto& properties = sqliteStorageEngine_->GetProperties();
     int tableMode =
         properties.GetIntProp(RelationalDBProperties::DISTRIBUTED_TABLE_MODE, DistributedTableMode::SPLIT_BY_DEVICE);
     if (tableMode != DistributedTableMode::SPLIT_BY_DEVICE) {
@@ -784,7 +784,7 @@ int SQLiteRelationalStore::RemoteQuery(const std::string &device, const RemoteCo
 
     // Check whether to be able to operate the db.
     int errCode = E_OK;
-    auto *handle = GetHandle(false, errCode);
+    auto* handle = GetHandle(false, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -797,15 +797,15 @@ int SQLiteRelationalStore::RemoteQuery(const std::string &device, const RemoteCo
     return syncAbleEngine_->RemoteQuery(device, condition, timeout, connectionId, result);
 }
 
-int SQLiteRelationalStore::EraseAllDeviceWatermark(const std::vector<std::string> &tableNameList)
+int SQLiteRelationalStore::EraseAllDeviceWatermark(const std::vector<std::string>& tableNameList)
 {
     std::set<std::string> devices;
     int errCode = GetExistDevices(devices);
     if (errCode != E_OK) {
         return errCode;
     }
-    for (const auto &tableName : tableNameList) {
-        for (const auto &device : devices) {
+    for (const auto& tableName : tableNameList) {
+        for (const auto& device : devices) {
             errCode = syncAbleEngine_->EraseDeviceWaterMark(device, false, tableName);
             if (errCode != E_OK) {
                 return errCode;
@@ -815,7 +815,7 @@ int SQLiteRelationalStore::EraseAllDeviceWatermark(const std::vector<std::string
     return E_OK;
 }
 
-std::string SQLiteRelationalStore::GetDevTableName(const std::string &device, const std::string &hashDev) const
+std::string SQLiteRelationalStore::GetDevTableName(const std::string& device, const std::string& hashDev) const
 {
     std::string devTableName;
     StoreInfo info = { sqliteStorageEngine_->GetProperties().GetStringProp(DBProperties::USER_ID, ""),
@@ -827,7 +827,7 @@ std::string SQLiteRelationalStore::GetDevTableName(const std::string &device, co
     return devTableName;
 }
 
-int SQLiteRelationalStore::GetHandleAndStartTransaction(SQLiteSingleVerRelationalStorageExecutor *&handle) const
+int SQLiteRelationalStore::GetHandleAndStartTransaction(SQLiteSingleVerRelationalStorageExecutor*& handle) const
 {
     int errCode = E_OK;
     handle = GetHandle(true, errCode);
@@ -844,8 +844,8 @@ int SQLiteRelationalStore::GetHandleAndStartTransaction(SQLiteSingleVerRelationa
     return errCode;
 }
 
-int SQLiteRelationalStore::RemoveDeviceDataInner(const std::string &mappingDev, const std::string &device,
-    const std::string &tableName, bool isNeedHash)
+int SQLiteRelationalStore::RemoveDeviceDataInner(
+    const std::string& mappingDev, const std::string& device, const std::string& tableName, bool isNeedHash)
 {
     std::string hashHexDev;
     std::string hashDev;
@@ -867,7 +867,7 @@ int SQLiteRelationalStore::RemoveDeviceDataInner(const std::string &mappingDev, 
         LOGE("erase watermark failed %d", errCode);
         return errCode;
     }
-    SQLiteSingleVerRelationalStorageExecutor *handle = nullptr;
+    SQLiteSingleVerRelationalStorageExecutor* handle = nullptr;
     errCode = GetHandleAndStartTransaction(handle);
     if (handle == nullptr) {
         return errCode;
@@ -880,7 +880,7 @@ int SQLiteRelationalStore::RemoveDeviceDataInner(const std::string &mappingDev, 
         tables.clear();
     }
 
-    for (const auto &it : tables) {
+    for (const auto& it : tables) {
         if (tableName.empty() || it.second.GetTableName() == tableName) {
             errCode = handle->DeleteDistributedDeviceTableLog(hashHexDev, it.second.GetTableName());
             if (errCode != E_OK) {
@@ -901,10 +901,10 @@ int SQLiteRelationalStore::RemoveDeviceDataInner(const std::string &mappingDev, 
     return errCode;
 }
 
-int SQLiteRelationalStore::GetExistDevices(std::set<std::string> &hashDevices) const
+int SQLiteRelationalStore::GetExistDevices(std::set<std::string>& hashDevices) const
 {
     int errCode = E_OK;
-    auto *handle = GetHandle(true, errCode);
+    auto* handle = GetHandle(true, errCode);
     if (handle == nullptr) {
         LOGE("[SingleVerRDBStore] GetExistsDeviceList get handle failed:%d", errCode);
         return errCode;
@@ -921,7 +921,7 @@ std::vector<std::string> SQLiteRelationalStore::GetAllDistributedTableName()
 {
     TableInfoMap tables = sqliteStorageEngine_->GetSchema().GetTables(); // TableInfoMap
     std::vector<std::string> tableNames;
-    for (const auto &table : tables) {
+    for (const auto& table : tables) {
         if (table.second.GetTableSyncType() == TableSyncType::CLOUD_COOPERATION) {
             continue;
         }
@@ -930,7 +930,7 @@ std::vector<std::string> SQLiteRelationalStore::GetAllDistributedTableName()
     return tableNames;
 }
 
-int SQLiteRelationalStore::SetCloudDB(const std::shared_ptr<ICloudDb> &cloudDb)
+int SQLiteRelationalStore::SetCloudDB(const std::shared_ptr<ICloudDb>& cloudDb)
 {
     if (cloudSyncer_ == nullptr) {
         LOGE("[RelationalStore][SetCloudDB] cloudSyncer was not initialized");
@@ -940,27 +940,27 @@ int SQLiteRelationalStore::SetCloudDB(const std::shared_ptr<ICloudDb> &cloudDb)
     return E_OK;
 }
 
-void SQLiteRelationalStore::AddFields(const std::vector<Field> &newFields, const std::set<std::string> &equalFields,
-    std::vector<Field> &addFields)
+void SQLiteRelationalStore::AddFields(
+    const std::vector<Field>& newFields, const std::set<std::string>& equalFields, std::vector<Field>& addFields)
 {
-    for (const auto &newField : newFields) {
+    for (const auto& newField : newFields) {
         if (equalFields.find(newField.colName) == equalFields.end()) {
             addFields.push_back(newField);
         }
     }
 }
 
-bool SQLiteRelationalStore::CheckFields(const std::vector<Field> &newFields, const TableInfo &tableInfo,
-    std::vector<Field> &addFields)
+bool SQLiteRelationalStore::CheckFields(
+    const std::vector<Field>& newFields, const TableInfo& tableInfo, std::vector<Field>& addFields)
 {
     std::vector<FieldInfo> oldFields = tableInfo.GetFieldInfos();
     if (newFields.size() < oldFields.size()) {
         return false;
     }
     std::set<std::string> equalFields;
-    for (const auto &oldField : oldFields) {
+    for (const auto& oldField : oldFields) {
         bool isFieldExist = false;
-        for (const auto &newField : newFields) {
+        for (const auto& newField : newFields) {
             if (newField.colName != oldField.GetFieldName()) {
                 continue;
             }
@@ -978,9 +978,8 @@ bool SQLiteRelationalStore::CheckFields(const std::vector<Field> &newFields, con
             }
             auto primaryKeyMap = tableInfo.GetPrimaryKey();
             auto it = std::find_if(primaryKeyMap.begin(), primaryKeyMap.end(),
-                [&newField](const std::map<int, std::string>::value_type &pair) {
-                    return pair.second == newField.colName;
-                });
+                [&newField](
+                    const std::map<int, std::string>::value_type& pair) { return pair.second == newField.colName; });
             if (type != static_cast<int32_t>(oldField.GetStorageType()) ||
                 newField.primary != (it != primaryKeyMap.end()) || newField.nullable == oldField.IsNotNull()) {
                 return false;
@@ -995,13 +994,13 @@ bool SQLiteRelationalStore::CheckFields(const std::vector<Field> &newFields, con
     return true;
 }
 
-bool SQLiteRelationalStore::PrepareSharedTable(const DataBaseSchema &schema, std::vector<std::string> &deleteTableNames,
-    std::map<std::string, std::vector<Field>> &updateTableNames, std::map<std::string, std::string> &alterTableNames)
+bool SQLiteRelationalStore::PrepareSharedTable(const DataBaseSchema& schema, std::vector<std::string>& deleteTableNames,
+    std::map<std::string, std::vector<Field>>& updateTableNames, std::map<std::string, std::string>& alterTableNames)
 {
     std::set<std::string> tableNames;
     std::map<std::string, std::string> sharedTableNamesMap;
     std::map<std::string, std::vector<Field>> fieldsMap;
-    for (const auto &table : schema.tables) {
+    for (const auto& table : schema.tables) {
         tableNames.insert(table.name);
         sharedTableNamesMap[table.name] = table.sharedTableName;
         std::vector<Field> fields = table.fields;
@@ -1015,7 +1014,7 @@ bool SQLiteRelationalStore::PrepareSharedTable(const DataBaseSchema &schema, std
 
     RelationalSchemaObject localSchema = sqliteStorageEngine_->GetSchema();
     TableInfoMap tableList = localSchema.GetTables();
-    for (const auto &tableInfo : tableList) {
+    for (const auto& tableInfo : tableList) {
         if (!tableInfo.second.GetSharedTableMark()) {
             continue;
         }
@@ -1040,7 +1039,7 @@ bool SQLiteRelationalStore::PrepareSharedTable(const DataBaseSchema &schema, std
     return true;
 }
 
-int SQLiteRelationalStore::PrepareAndSetCloudDbSchema(const DataBaseSchema &schema)
+int SQLiteRelationalStore::PrepareAndSetCloudDbSchema(const DataBaseSchema& schema)
 {
     if (storageEngine_ == nullptr) {
         LOGE("[RelationalStore][PrepareAndSetCloudDbSchema] storageEngine was not initialized");
@@ -1059,7 +1058,7 @@ int SQLiteRelationalStore::PrepareAndSetCloudDbSchema(const DataBaseSchema &sche
     return storageEngine_->SetCloudDbSchema(schema);
 }
 
-int SQLiteRelationalStore::SetIAssetLoader(const std::shared_ptr<IAssetLoader> &loader)
+int SQLiteRelationalStore::SetIAssetLoader(const std::shared_ptr<IAssetLoader>& loader)
 {
     if (cloudSyncer_ == nullptr) {
         LOGE("[RelationalStore][SetIAssetLoader] cloudSyncer was not initialized");
@@ -1069,7 +1068,7 @@ int SQLiteRelationalStore::SetIAssetLoader(const std::shared_ptr<IAssetLoader> &
     return E_OK;
 }
 
-int SQLiteRelationalStore::ChkSchema(const TableName &tableName)
+int SQLiteRelationalStore::ChkSchema(const TableName& tableName)
 {
     if (storageEngine_ == nullptr) {
         LOGE("[RelationalStore][ChkSchema] storageEngine was not initialized");
@@ -1078,7 +1077,7 @@ int SQLiteRelationalStore::ChkSchema(const TableName &tableName)
     return storageEngine_->ChkSchema(tableName);
 }
 
-int SQLiteRelationalStore::Sync(const CloudSyncOption &option, const SyncProcessCallback &onProcess, uint64_t taskId)
+int SQLiteRelationalStore::Sync(const CloudSyncOption& option, const SyncProcessCallback& onProcess, uint64_t taskId)
 {
     if (storageEngine_ == nullptr) {
         LOGE("[RelationalStore][Sync] storageEngine was not initialized");
@@ -1111,7 +1110,7 @@ int SQLiteRelationalStore::Sync(const CloudSyncOption &option, const SyncProcess
     return errCode;
 }
 
-int SQLiteRelationalStore::CheckBeforeSync(const CloudSyncOption &option)
+int SQLiteRelationalStore::CheckBeforeSync(const CloudSyncOption& option)
 {
     if (cloudSyncer_ == nullptr) {
         LOGE("[RelationalStore] cloudSyncer was not initialized when sync");
@@ -1135,7 +1134,7 @@ int SQLiteRelationalStore::CheckBeforeSync(const CloudSyncOption &option)
     return E_OK;
 }
 
-int SQLiteRelationalStore::CheckQueryValid(const CloudSyncOption &option)
+int SQLiteRelationalStore::CheckQueryValid(const CloudSyncOption& option)
 {
     if (option.compensatedSyncOnly) {
         return E_OK;
@@ -1153,13 +1152,13 @@ int SQLiteRelationalStore::CheckQueryValid(const CloudSyncOption &option)
         return -E_NOT_SUPPORT;
     }
     const auto tableNames = syncObject.GetRelationTableNames();
-    for (const auto &tableName : tableNames) {
+    for (const auto& tableName : tableNames) {
         QuerySyncObject querySyncObject;
         querySyncObject.SetTableName(tableName);
         object.push_back(querySyncObject);
     }
     std::vector<std::string> syncTableNames;
-    for (const auto &item : object) {
+    for (const auto& item : object) {
         std::string tableName = item.GetRelationTableName();
         syncTableNames.emplace_back(tableName);
     }
@@ -1170,11 +1169,11 @@ int SQLiteRelationalStore::CheckQueryValid(const CloudSyncOption &option)
     return CheckObjectValid(option.priorityTask, object, isFromTable);
 }
 
-int SQLiteRelationalStore::CheckObjectValid(bool priorityTask, const std::vector<QuerySyncObject> &object,
-    bool isFromTable)
+int SQLiteRelationalStore::CheckObjectValid(
+    bool priorityTask, const std::vector<QuerySyncObject>& object, bool isFromTable)
 {
     RelationalSchemaObject localSchema = sqliteStorageEngine_->GetSchema();
-    for (const auto &item : object) {
+    for (const auto& item : object) {
         if (priorityTask && !item.IsContainQueryNodes() && !isFromTable) {
             LOGE("[RelationalStore] not support priority sync with full table");
             return -E_INVALID_ARGS;
@@ -1193,7 +1192,7 @@ int SQLiteRelationalStore::CheckObjectValid(bool priorityTask, const std::vector
         std::string tableName = item.GetRelationTableName();
         TableInfo tableInfo = localSchema.GetTable(tableName);
         if (!tableInfo.Empty()) {
-            const std::map<int, FieldName> &primaryKeyMap = tableInfo.GetPrimaryKey();
+            const std::map<int, FieldName>& primaryKeyMap = tableInfo.GetPrimaryKey();
             errCode = item.CheckPrimaryKey(primaryKeyMap);
             if (errCode != E_OK) {
                 return errCode;
@@ -1203,13 +1202,13 @@ int SQLiteRelationalStore::CheckObjectValid(bool priorityTask, const std::vector
     return E_OK;
 }
 
-int SQLiteRelationalStore::CheckTableName(const std::vector<std::string> &tableNames)
+int SQLiteRelationalStore::CheckTableName(const std::vector<std::string>& tableNames)
 {
     if (tableNames.empty()) {
         LOGE("[RelationalStore] sync with empty table");
         return -E_INVALID_ARGS;
     }
-    for (const auto &table : tableNames) {
+    for (const auto& table : tableNames) {
         int errCode = ChkSchema(table);
         if (errCode != E_OK) {
             LOGE("[RelationalStore] schema check failed when sync");
@@ -1219,20 +1218,20 @@ int SQLiteRelationalStore::CheckTableName(const std::vector<std::string> &tableN
     return E_OK;
 }
 
-void SQLiteRelationalStore::FillSyncInfo(const CloudSyncOption &option, const SyncProcessCallback &onProcess,
-    CloudSyncer::CloudTaskInfo &info)
+void SQLiteRelationalStore::FillSyncInfo(
+    const CloudSyncOption& option, const SyncProcessCallback& onProcess, CloudSyncer::CloudTaskInfo& info)
 {
     auto syncObject = QuerySyncObject::GetQuerySyncObject(option.query);
     if (syncObject.empty()) {
         QuerySyncObject querySyncObject(option.query);
         info.table = querySyncObject.GetRelationTableNames();
-        for (const auto &item : info.table) {
+        for (const auto& item : info.table) {
             QuerySyncObject object(Query::Select());
             object.SetTableName(item);
             info.queryList.push_back(object);
         }
     } else {
-        for (auto &item : syncObject) {
+        for (auto& item : syncObject) {
             info.table.push_back(item.GetRelationTableName());
             info.queryList.push_back(std::move(item));
         }
@@ -1249,7 +1248,7 @@ void SQLiteRelationalStore::FillSyncInfo(const CloudSyncOption &option, const Sy
     info.storeId = sqliteStorageEngine_->GetProperties().GetStringProp(DBProperties::STORE_ID, "");
 }
 
-int SQLiteRelationalStore::SetTrackerTable(const TrackerSchema &trackerSchema)
+int SQLiteRelationalStore::SetTrackerTable(const TrackerSchema& trackerSchema)
 {
     RelationalSchemaObject localSchema = sqliteStorageEngine_->GetSchema();
     TableInfo tableInfo = localSchema.GetTable(trackerSchema.tableName);
@@ -1268,7 +1267,7 @@ int SQLiteRelationalStore::SetTrackerTable(const TrackerSchema &trackerSchema)
     return sqliteStorageEngine_->SaveTrackerSchema(trackerSchema.tableName, isFirstCreate);
 }
 
-int SQLiteRelationalStore::ExecuteSql(const SqlCondition &condition, std::vector<VBucket> &records)
+int SQLiteRelationalStore::ExecuteSql(const SqlCondition& condition, std::vector<VBucket>& records)
 {
     if (condition.sql.empty()) {
         LOGE("[RelationalStore] execute sql is empty.");
@@ -1277,10 +1276,10 @@ int SQLiteRelationalStore::ExecuteSql(const SqlCondition &condition, std::vector
     return sqliteStorageEngine_->ExecuteSql(condition, records);
 }
 
-int SQLiteRelationalStore::CleanWaterMark(std::set<std::string> &clearWaterMarkTable)
+int SQLiteRelationalStore::CleanWaterMark(std::set<std::string>& clearWaterMarkTable)
 {
     int errCode = E_OK;
-    for (const auto &tableName : clearWaterMarkTable) {
+    for (const auto& tableName : clearWaterMarkTable) {
         std::string cloudWaterMark;
         Value blobMetaVal;
         errCode = DBCommon::SerializeWaterMark(0, cloudWaterMark, blobMetaVal);
@@ -1301,9 +1300,9 @@ int SQLiteRelationalStore::CleanWaterMark(std::set<std::string> &clearWaterMarkT
     return errCode;
 }
 
-int SQLiteRelationalStore::SetReference(const std::vector<TableReferenceProperty> &tableReferenceProperty)
+int SQLiteRelationalStore::SetReference(const std::vector<TableReferenceProperty>& tableReferenceProperty)
 {
-    SQLiteSingleVerRelationalStorageExecutor *handle = nullptr;
+    SQLiteSingleVerRelationalStorageExecutor* handle = nullptr;
     int errCode = GetHandleAndStartTransaction(handle);
     if (errCode != E_OK) {
         LOGE("[SQLiteRelationalStore] SetReference start transaction failed, errCode = %d", errCode);
@@ -1349,7 +1348,7 @@ int SQLiteRelationalStore::InitTrackerSchemaFromMeta()
     return errCode == -E_NOT_FOUND ? E_OK : errCode;
 }
 
-int SQLiteRelationalStore::CleanTrackerData(const std::string &tableName, int64_t cursor)
+int SQLiteRelationalStore::CleanTrackerData(const std::string& tableName, int64_t cursor)
 {
     if (tableName.empty()) {
         return -E_INVALID_ARGS;
@@ -1357,7 +1356,7 @@ int SQLiteRelationalStore::CleanTrackerData(const std::string &tableName, int64_
     return sqliteStorageEngine_->CleanTrackerData(tableName, cursor);
 }
 
-int SQLiteRelationalStore::ExecuteCreateSharedTable(const DataBaseSchema &schema)
+int SQLiteRelationalStore::ExecuteCreateSharedTable(const DataBaseSchema& schema)
 {
     if (sqliteStorageEngine_ == nullptr) {
         LOGE("[RelationalStore][ExecuteCreateSharedTable] sqliteStorageEngine was not initialized");
@@ -1381,8 +1380,8 @@ int SQLiteRelationalStore::ExecuteCreateSharedTable(const DataBaseSchema &schema
     return errCode;
 }
 
-int SQLiteRelationalStore::ReFillSyncInfoTable(const std::vector<std::string> &actualTable,
-    CloudSyncer::CloudTaskInfo &info)
+int SQLiteRelationalStore::ReFillSyncInfoTable(
+    const std::vector<std::string>& actualTable, CloudSyncer::CloudTaskInfo& info)
 {
     if (info.priorityTask && actualTable.size() != info.table.size()) {
         LOGE("[RelationalStore] Not support regenerate table with priority task");
@@ -1394,7 +1393,7 @@ int SQLiteRelationalStore::ReFillSyncInfoTable(const std::vector<std::string> &a
     LOGD("[RelationalStore] Fill tables from %zu to %zu", info.table.size(), actualTable.size());
     info.table = actualTable;
     info.queryList.clear();
-    for (const auto &item : info.table) {
+    for (const auto& item : info.table) {
         QuerySyncObject object(Query::Select());
         object.SetTableName(item);
         info.queryList.push_back(object);
@@ -1402,7 +1401,7 @@ int SQLiteRelationalStore::ReFillSyncInfoTable(const std::vector<std::string> &a
     return E_OK;
 }
 
-int SQLiteRelationalStore::Pragma(PragmaCmd cmd, PragmaData &pragmaData)
+int SQLiteRelationalStore::Pragma(PragmaCmd cmd, PragmaData& pragmaData)
 {
     if (cmd != LOGIC_DELETE_SYNC_DATA) {
         return -E_NOT_SUPPORT;
@@ -1410,7 +1409,7 @@ int SQLiteRelationalStore::Pragma(PragmaCmd cmd, PragmaData &pragmaData)
     if (pragmaData == nullptr) {
         return -E_INVALID_ARGS;
     }
-    auto logicDelete = *(static_cast<bool *>(pragmaData));
+    auto logicDelete = *(static_cast<bool*>(pragmaData));
     if (storageEngine_ == nullptr) {
         LOGE("[RelationalStore][ChkSchema] storageEngine was not initialized");
         return -E_INVALID_DB;
@@ -1419,8 +1418,8 @@ int SQLiteRelationalStore::Pragma(PragmaCmd cmd, PragmaData &pragmaData)
     return E_OK;
 }
 
-int SQLiteRelationalStore::UpsertData(RecordStatus status, const std::string &tableName,
-    const std::vector<VBucket> &records)
+int SQLiteRelationalStore::UpsertData(
+    RecordStatus status, const std::string& tableName, const std::vector<VBucket>& records)
 {
     if (storageEngine_ == nullptr) {
         LOGE("[RelationalStore][UpsertData] sqliteStorageEngine was not initialized");
@@ -1433,8 +1432,8 @@ int SQLiteRelationalStore::UpsertData(RecordStatus status, const std::string &ta
     return storageEngine_->UpsertData(status, tableName, records);
 }
 
-int SQLiteRelationalStore::CheckParamForUpsertData(RecordStatus status, const std::string &tableName,
-    const std::vector<VBucket> &records)
+int SQLiteRelationalStore::CheckParamForUpsertData(
+    RecordStatus status, const std::string& tableName, const std::vector<VBucket>& records)
 {
     if (status != RecordStatus::WAIT_COMPENSATED_SYNC) {
         LOGE("[RelationalStore][CheckParamForUpsertData] invalid status %" PRId64, static_cast<int64_t>(status));
@@ -1452,7 +1451,7 @@ int SQLiteRelationalStore::CheckParamForUpsertData(RecordStatus status, const st
     return CheckSchemaForUpsertData(tableName, records);
 }
 
-static int ChkTable(const TableInfo &table)
+static int ChkTable(const TableInfo& table)
 {
     if (table.IsNoPkTable() || table.GetSharedTableMark()) {
         LOGE("[RelationalStore][ChkTable] not support table without pk or with tablemark");
@@ -1464,7 +1463,7 @@ static int ChkTable(const TableInfo &table)
     return E_OK;
 }
 
-int SQLiteRelationalStore::CheckSchemaForUpsertData(const std::string &tableName, const std::vector<VBucket> &records)
+int SQLiteRelationalStore::CheckSchemaForUpsertData(const std::string& tableName, const std::vector<VBucket>& records)
 {
     if (tableName.empty()) {
         return -E_INVALID_ARGS;
@@ -1486,16 +1485,16 @@ int SQLiteRelationalStore::CheckSchemaForUpsertData(const std::string &tableName
         return errCode;
     }
     std::set<std::string> dbPkFields;
-    for (auto &field : table.GetIdentifyKey()) {
+    for (auto& field : table.GetIdentifyKey()) {
         dbPkFields.insert(field);
     }
     std::set<std::string> schemaFields;
-    for (auto &fieldInfo : table.GetFieldInfos()) {
+    for (auto& fieldInfo : table.GetFieldInfos()) {
         schemaFields.insert(fieldInfo.GetFieldName());
     }
-    for (const auto &record : records) {
+    for (const auto& record : records) {
         std::set<std::string> recordPkFields;
-        for (const auto &item : record) {
+        for (const auto& item : record) {
             if (schemaFields.find(item.first) == schemaFields.end()) {
                 LOGE("[RelationalStore][CheckSchemaForUpsertData] invalid field not exist in schema");
                 return -E_INVALID_ARGS;
@@ -1514,30 +1513,28 @@ int SQLiteRelationalStore::CheckSchemaForUpsertData(const std::string &tableName
     return errCode;
 }
 
-int SQLiteRelationalStore::InitSQLiteStorageEngine(const RelationalDBProperties &properties)
+int SQLiteRelationalStore::InitSQLiteStorageEngine(const RelationalDBProperties& properties)
 {
-    auto engine = new(std::nothrow) SQLiteSingleRelationalStorageEngine(properties);
+    auto engine = new (std::nothrow) SQLiteSingleRelationalStorageEngine(properties);
     if (engine == nullptr) {
         LOGE("[RelationalStore][Open] Create storage engine failed");
         return -E_OUT_OF_MEMORY;
     }
-    sqliteStorageEngine_ = std::shared_ptr<SQLiteSingleRelationalStorageEngine>(engine,
-        [](SQLiteSingleRelationalStorageEngine *releaseEngine) {
-        RefObject::KillAndDecObjRef(releaseEngine);
-    });
+    sqliteStorageEngine_ = std::shared_ptr<SQLiteSingleRelationalStorageEngine>(
+        engine, [](SQLiteSingleRelationalStorageEngine* releaseEngine) { RefObject::KillAndDecObjRef(releaseEngine); });
     return E_OK;
 }
 
-int SQLiteRelationalStore::CheckCloudSchema(const DataBaseSchema &schema)
+int SQLiteRelationalStore::CheckCloudSchema(const DataBaseSchema& schema)
 {
     if (storageEngine_ == nullptr) {
         LOGE("[RelationalStore][CheckCloudSchema] storageEngine was not initialized");
         return -E_INVALID_DB;
     }
     std::shared_ptr<DataBaseSchema> cloudSchema;
-    (void) storageEngine_->GetCloudDbSchema(cloudSchema);
+    (void)storageEngine_->GetCloudDbSchema(cloudSchema);
     RelationalSchemaObject localSchema = sqliteStorageEngine_->GetSchema();
-    for (const auto &tableSchema : schema.tables) {
+    for (const auto& tableSchema : schema.tables) {
         TableInfo tableInfo = localSchema.GetTable(tableSchema.name);
         if (tableInfo.Empty()) {
             continue;
@@ -1547,11 +1544,11 @@ int SQLiteRelationalStore::CheckCloudSchema(const DataBaseSchema &schema)
             return -E_INVALID_ARGS;
         }
     }
-    for (const auto &tableSchema : schema.tables) {
+    for (const auto& tableSchema : schema.tables) {
         if (cloudSchema == nullptr) {
             continue;
         }
-        for (const auto &oldSchema : cloudSchema->tables) {
+        for (const auto& oldSchema : cloudSchema->tables) {
             if (!CloudStorageUtils::CheckCloudSchemaFields(tableSchema, oldSchema)) {
                 LOGE("[RelationalStore][CheckCloudSchema] Schema fields are invalid.");
                 return -E_INVALID_ARGS;
@@ -1561,7 +1558,7 @@ int SQLiteRelationalStore::CheckCloudSchema(const DataBaseSchema &schema)
     return E_OK;
 }
 
-int SQLiteRelationalStore::SetCloudSyncConfig(const CloudSyncConfig &config)
+int SQLiteRelationalStore::SetCloudSyncConfig(const CloudSyncConfig& config)
 {
     if (storageEngine_ == nullptr) {
         LOGE("[RelationalStore][SetCloudSyncConfig] sqliteStorageEngine was not initialized");
@@ -1575,5 +1572,5 @@ SyncProcess SQLiteRelationalStore::GetCloudTaskStatus(uint64_t taskId)
 {
     return cloudSyncer_->GetCloudTaskStatus(taskId);
 }
-} //namespace DistributedDB
+} // namespace DistributedDB
 #endif

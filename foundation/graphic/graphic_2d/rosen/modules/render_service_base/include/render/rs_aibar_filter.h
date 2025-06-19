@@ -30,8 +30,8 @@ public:
     RSAIBarFilter operator=(const RSAIBarFilter&) = delete;
     ~RSAIBarFilter() override;
 
-    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst) const override;
+    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image, const Drawing::Rect& src,
+        const Drawing::Rect& dst) const override;
 
     std::shared_ptr<RSDrawingFilterOriginal> Compose(
         const std::shared_ptr<RSDrawingFilterOriginal>& other) const override
@@ -44,7 +44,10 @@ public:
     std::string GetDescription() override;
     std::string GetDetailedDescription() override;
 
-    bool CanSkipFrame() const override { return false; };
+    bool CanSkipFrame() const override
+    {
+        return false;
+    };
     static bool IsAiInvertCoefValid(const std::vector<float>& aiInvertCoef);
     static std::vector<float> GetAiInvertCoef();
 

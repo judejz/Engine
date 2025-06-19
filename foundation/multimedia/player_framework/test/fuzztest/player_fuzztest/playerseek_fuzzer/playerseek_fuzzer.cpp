@@ -25,13 +25,9 @@ using namespace std;
 using namespace OHOS;
 using namespace OHOS::Media;
 
-PlayerSeekFuzzer::PlayerSeekFuzzer()
-{
-}
+PlayerSeekFuzzer::PlayerSeekFuzzer() {}
 
-PlayerSeekFuzzer::~PlayerSeekFuzzer()
-{
-}
+PlayerSeekFuzzer::~PlayerSeekFuzzer() {}
 
 namespace OHOS {
 namespace Media {
@@ -56,14 +52,14 @@ bool PlayerSeekFuzzer::FuzzSeek(uint8_t* data, size_t size)
     sleep(1);
     player_->Play();
     if (size >= sizeof(int32_t)) {
-        int32_t data_ = *reinterpret_cast<int32_t *>(data);
+        int32_t data_ = *reinterpret_cast<int32_t*>(data);
         player_->Seek(data_, SEEK_NEXT_SYNC);
         sleep(1);
     }
     player_->Release();
     return true;
 }
-}
+} // namespace Media
 
 bool FuzzPlayerSeek(uint8_t* data, size_t size)
 {
@@ -73,7 +69,7 @@ bool FuzzPlayerSeek(uint8_t* data, size_t size)
     }
     return player->FuzzSeek(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)

@@ -25,23 +25,17 @@
 
 class Logger {
 public:
-    enum class Level {
-        LEVEL_DEBUG,
-        LEVEL_INFO,
-        LEVEL_WARN,
-        LEVEL_ERROR,
-        LEVEL_FATAL
-    };
+    enum class Level { LEVEL_DEBUG, LEVEL_INFO, LEVEL_WARN, LEVEL_ERROR, LEVEL_FATAL };
 
     virtual ~Logger() {};
-    static Logger *GetInstance();
-    static void RegisterLogger(Logger *logger);
-    static void Log(Level level, const std::string &tag, const char *func, int line, const char *format, ...);
+    static Logger* GetInstance();
+    static void RegisterLogger(Logger* logger);
+    static void Log(Level level, const std::string& tag, const char* func, int line, const char* format, ...);
 
 private:
-    void Print(Level level,  const char *func, int line, const std::string &tag, const std::string &msg);
-    static void PreparePrivateLog(const char *format, std::string &outStrFormat);
-    static Logger *logHandler;
+    void Print(Level level, const char* func, int line, const std::string& tag, const std::string& msg);
+    static void PreparePrivateLog(const char* format, std::string& outStrFormat);
+    static Logger* logHandler;
     static const std::string PRIVATE_TAG;
     static const std::string PUBLIC_TAG;
 };

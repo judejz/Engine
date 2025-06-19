@@ -136,28 +136,28 @@ enum HAMode : int32_t {
 
 enum RoleType : uint32_t {
     /**
-      * The user has administrative rights.
-    */
+     * The user has administrative rights.
+     */
     OWNER = 0,
     /**
-      * The user has read-only permission.
-    */
+     * The user has read-only permission.
+     */
     VISITOR,
 };
 
 enum DBType : uint32_t {
     /**
      * The SQLITE database.
-    */
+     */
     DB_SQLITE = 0,
 
     /**
      * The vector database.
-    */
+     */
     DB_VECTOR,
     /**
      * The BUTT of database.
-    */
+     */
     DB_BUTT
 };
 
@@ -182,23 +182,23 @@ struct ScalarFunctionInfo {
 class API_EXPORT RdbStoreConfig {
 public:
     /**
-    * @brief The constant indicates the database default page size.
-    */
-    static constexpr int DB_PAGE_SIZE = 4096;    /* default page size : 4k */
+     * @brief The constant indicates the database default page size.
+     */
+    static constexpr int DB_PAGE_SIZE = 4096; /* default page size : 4k */
 
     /**
-    * @brief The constant indicates the database default journal size.
-    */
+     * @brief The constant indicates the database default journal size.
+     */
     static constexpr int DB_JOURNAL_SIZE = 1024 * 1024; /* default file size : 1M */
 
     /**
-    * @brief The constant indicates the database default journal mode.
-    */
+     * @brief The constant indicates the database default journal mode.
+     */
     static constexpr char DB_DEFAULT_JOURNAL_MODE[] = "WAL";
 
     /**
-    * @brief The constant indicates the database default encrypt algorithm.
-    */
+     * @brief The constant indicates the database default encrypt algorithm.
+     */
     static constexpr char DB_DEFAULT_ENCRYPT_ALGO[] = "sha256";
 
     /**
@@ -220,12 +220,12 @@ public:
      * @param pageSize Indicates the page size of the database.
      * @param encryptAlgo Indicates the encrypt algorithm of the database.
      */
-    API_EXPORT RdbStoreConfig(const std::string &path, StorageMode storageMode = StorageMode::MODE_DISK,
-        bool readOnly = false, const std::vector<uint8_t> &encryptKey = std::vector<uint8_t>(),
-        const std::string &journalMode = DB_DEFAULT_JOURNAL_MODE, const std::string &syncMode = "",
-        const std::string &databaseFileType = "", SecurityLevel securityLevel = SecurityLevel::LAST,
+    API_EXPORT RdbStoreConfig(const std::string& path, StorageMode storageMode = StorageMode::MODE_DISK,
+        bool readOnly = false, const std::vector<uint8_t>& encryptKey = std::vector<uint8_t>(),
+        const std::string& journalMode = DB_DEFAULT_JOURNAL_MODE, const std::string& syncMode = "",
+        const std::string& databaseFileType = "", SecurityLevel securityLevel = SecurityLevel::LAST,
         bool isCreateNecessary = true, bool autoCheck = false, int journalSize = DB_JOURNAL_SIZE,
-        int pageSize = DB_PAGE_SIZE, const std::string &encryptAlgo = DB_DEFAULT_ENCRYPT_ALGO);
+        int pageSize = DB_PAGE_SIZE, const std::string& encryptAlgo = DB_DEFAULT_ENCRYPT_ALGO);
     /**
      * @brief Destructor.
      */
@@ -334,7 +334,7 @@ public:
     /**
      * @brief Sets the bundle name for the object.
      */
-    API_EXPORT int SetBundleName(const std::string &bundleName);
+    API_EXPORT int SetBundleName(const std::string& bundleName);
 
     /**
      * @brief Obtains the bundle name in this {@code StoreConfig} object.
@@ -429,7 +429,7 @@ public:
     /**
      * @brief Sets the encrypt algorithm for the object.
      */
-    API_EXPORT void SetEncryptAlgo(const std::string &encryptAlgo);
+    API_EXPORT void SetEncryptAlgo(const std::string& encryptAlgo);
 
     /**
      * @brief Obtains the read connection size in this {@code StoreConfig} object.
@@ -444,9 +444,9 @@ public:
     /**
      * @brief Sets the encrypt key for the object.
      */
-    void SetEncryptKey(const std::vector<uint8_t> &encryptKey);
+    void SetEncryptKey(const std::vector<uint8_t>& encryptKey);
 
-    void RestoreEncryptKey(const std::vector<uint8_t> &encryptKey) const;
+    void RestoreEncryptKey(const std::vector<uint8_t>& encryptKey) const;
 
     /**
      * @brief Obtains the encrypt key in this {@code StoreConfig} object.
@@ -471,7 +471,7 @@ public:
     /**
      * @brief Sets the scalar function for the object.
      */
-    API_EXPORT void SetScalarFunction(const std::string &functionName, int argc, ScalarFunction function);
+    API_EXPORT void SetScalarFunction(const std::string& functionName, int argc, ScalarFunction function);
 
     /**
      * @brief Obtains the registered scalar functions in this {@code StoreConfig} object.
@@ -481,7 +481,7 @@ public:
     /**
      * @brief Sets the module name for the object.
      */
-    void SetDataGroupId(const std::string &DataGroupId);
+    void SetDataGroupId(const std::string& DataGroupId);
 
     /**
      * @brief Obtains the module name in this {@code StoreConfig} object.
@@ -511,7 +511,7 @@ public:
     /**
      * @brief Sets the customDir directory for the object.
      */
-    void SetCustomDir(const std::string &customDir);
+    void SetCustomDir(const std::string& customDir);
 
     /**
      * @brief Obtains the customDir directory in this {@code StoreConfig} object.
@@ -521,7 +521,7 @@ public:
     /**
      * @brief Sets the visitorDir for the object.
      */
-    API_EXPORT void SetVisitorDir(const std::string &visitorDir);
+    API_EXPORT void SetVisitorDir(const std::string& visitorDir);
 
     /**
      * @brief Obtains the visitorDir in this {@code StoreConfig} object.
@@ -531,7 +531,7 @@ public:
     /**
      * @brief Overload the line number operator.
      */
-    bool operator==(const RdbStoreConfig &config) const
+    bool operator==(const RdbStoreConfig& config) const
     {
         if (this->customScalarFunctions.size() != config.customScalarFunctions.size()) {
             return false;
@@ -613,19 +613,19 @@ public:
 
     int32_t GetIter() const;
 
-    void SetPluginLibs(const std::vector<std::string> &pluginLibs);
+    void SetPluginLibs(const std::vector<std::string>& pluginLibs);
 
     std::vector<std::string> GetPluginLibs() const;
 
     int32_t GetHaMode() const;
- 
+
     void SetHaMode(int32_t haMode);
 
     void SetNewEncryptKey(const std::vector<uint8_t> newEncryptKey);
 
     void SetScalarFunctions(const std::map<std::string, ScalarFunctionInfo> functions);
 
-    void SetJournalMode(const std::string &journalMode);
+    void SetJournalMode(const std::string& journalMode);
 
     void EnableRekey(bool enable);
 
@@ -647,7 +647,7 @@ private:
     int32_t readConSize_ = 4;
     int32_t area_ = 0;
     int32_t writeTimeout_ = 2; // seconds
-    int32_t readTimeout_ = 1; // seconds
+    int32_t readTimeout_ = 1;  // seconds
     int32_t dbType_ = DB_SQLITE;
     int32_t haMode_ = HAMode::SINGLE;
     SecurityLevel securityLevel_ = SecurityLevel::LAST;
@@ -667,10 +667,10 @@ private:
     std::string encryptAlgo_;
     std::string dataGroupId_;
     std::string customDir_;
-    mutable std::vector<uint8_t> encryptKey_{};
-    mutable std::vector<uint8_t> newEncryptKey_{};
+    mutable std::vector<uint8_t> encryptKey_ {};
+    mutable std::vector<uint8_t> newEncryptKey_ {};
     std::map<std::string, ScalarFunctionInfo> customScalarFunctions;
-    std::vector<std::string> pluginLibs_{};
+    std::vector<std::string> pluginLibs_ {};
 
     static constexpr int MAX_TIMEOUT = 300; // seconds
     static constexpr int MIN_TIMEOUT = 1;   // seconds

@@ -29,81 +29,81 @@ using namespace OHOS::MediaAVCodec;
 constexpr uint32_t SIZE_NUM = 100;
 
 namespace {
-    class InnerFuzzTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
+class InnerFuzzTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-    void InnerFuzzTest::SetUpTestCase() {}
-    void InnerFuzzTest::TearDownTestCase() {}
-    void InnerFuzzTest::SetUp() {}
-    void InnerFuzzTest::TearDown() {}
+void InnerFuzzTest::SetUpTestCase() {}
+void InnerFuzzTest::TearDownTestCase() {}
+void InnerFuzzTest::SetUp() {}
+void InnerFuzzTest::TearDown() {}
 
-    constexpr uint32_t FUZZ_TEST_NUM = 1000000;
-    constexpr uint32_t CONSTASNTS = 256;
-    std::atomic<bool> runningFlag = true;
-    string getRandStr(const int len)
-    {
-        string str;
-        char c;
-        int idx;
-        for (idx = 0; idx < len; idx++) {
-            c = rand() % CONSTASNTS;
-            str.push_back(c);
-        }
-        return str;
+constexpr uint32_t FUZZ_TEST_NUM = 1000000;
+constexpr uint32_t CONSTASNTS = 256;
+std::atomic<bool> runningFlag = true;
+string getRandStr(const int len)
+{
+    string str;
+    char c;
+    int idx;
+    for (idx = 0; idx < len; idx++) {
+        c = rand() % CONSTASNTS;
+        str.push_back(c);
     }
+    return str;
+}
 
-    int32_t getIntRand()
-    {
-        int32_t data = -10000 + rand() % 20001;
-        return data;
-    }
+int32_t getIntRand()
+{
+    int32_t data = -10000 + rand() % 20001;
+    return data;
+}
 
-    void inputFunc(AudioEncoderDemo* encoderDemo)
-    {
-        AVCodecBufferInfo info;
-        AVCodecBufferFlag flag;
-        info.size = SIZE_NUM;
-        info.offset = 0;
-        info.presentationTimeUs = 0;
-        flag = AVCODEC_BUFFER_FLAG_NONE;
+void inputFunc(AudioEncoderDemo* encoderDemo)
+{
+    AVCodecBufferInfo info;
+    AVCodecBufferFlag flag;
+    info.size = SIZE_NUM;
+    info.offset = 0;
+    info.presentationTimeUs = 0;
+    flag = AVCODEC_BUFFER_FLAG_NONE;
 
-        for (int i = 0; i < FUZZ_TEST_NUM; i++) {
-            cout << "current run time is " << i << endl;
-            std::shared_ptr<AEncSignal> signal_ = encoderDemo->getSignal();
-            int index = signal_->inQueue_.front();
-            std::shared_ptr<AVSharedMemory> buffer = signal_->inInnerBufQueue_.front();
+    for (int i = 0; i < FUZZ_TEST_NUM; i++) {
+        cout << "current run time is " << i << endl;
+        std::shared_ptr<AEncSignal> signal_ = encoderDemo->getSignal();
+        int index = signal_->inQueue_.front();
+        std::shared_ptr<AVSharedMemory> buffer = signal_->inInnerBufQueue_.front();
 
-            uint8_t* inputData = (uint8_t*)malloc(info.size);
-            if (inputData == nullptr) {
-                cout << "malloc failed" << endl;
-                return;
-            }
-            (void)memset_s(inputData, info.size, 0, info.size);
-            memcpy_s(buffer->GetBase(), info.size, inputData, info.size);
-            cout << "index is: " << index << endl;
-
-            int32_t ret = encoderDemo->InnerQueueInputBuffer(index, info, flag);
-            ASSERT_EQ(AVCS_ERR_OK, ret);
-            cout << "InnerQueueInputBuffer return: " << ret << endl;
+        uint8_t* inputData = (uint8_t*)malloc(info.size);
+        if (inputData == nullptr) {
+            cout << "malloc failed" << endl;
+            return;
         }
-        runningFlag.store(false);
-    }
+        (void)memset_s(inputData, info.size, 0, info.size);
+        memcpy_s(buffer->GetBase(), info.size, inputData, info.size);
+        cout << "index is: " << index << endl;
 
-    void outputFunc(AudioEncoderDemo* encoderDemo)
-    {
-        while (runningFlag.load()) {
-            std::shared_ptr<AEncSignal> signal_ = encoderDemo->getSignal();
-            int index = signal_->outQueue_.front();
-            int32_t ret = encoderDemo->InnerReleaseOutputBuffer(index);
-            cout << "InnerReleaseOutputBuffer return: " << ret << endl;
-        }
+        int32_t ret = encoderDemo->InnerQueueInputBuffer(index, info, flag);
+        ASSERT_EQ(AVCS_ERR_OK, ret);
+        cout << "InnerQueueInputBuffer return: " << ret << endl;
+    }
+    runningFlag.store(false);
+}
+
+void outputFunc(AudioEncoderDemo* encoderDemo)
+{
+    while (runningFlag.load()) {
+        std::shared_ptr<AEncSignal> signal_ = encoderDemo->getSignal();
+        int index = signal_->outQueue_.front();
+        int32_t ret = encoderDemo->InnerReleaseOutputBuffer(index);
+        cout << "InnerReleaseOutputBuffer return: " << ret << endl;
     }
 }
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_001
@@ -122,7 +122,7 @@ HWTEST_F(InnerFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_001, TestSize.Level2)
         encoderDemo->InnerCreateByMime(randStr.c_str());
         encoderDemo->InnerDestroy();
     }
-    
+
     delete encoderDemo;
 }
 
@@ -188,7 +188,6 @@ HWTEST_F(InnerFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_003, TestSize.Level2)
     encoderDemo->InnerDestroy();
     delete encoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_004
@@ -306,14 +305,12 @@ HWTEST_F(InnerFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_005, TestSize.Level2)
         cout << "info.offset is:" << info.offset << endl;
         cout << "flag is:" << flag << endl;
 
-
         ret = encoderDemo->InnerQueueInputBuffer(index, info, flag);
         cout << "ret code is: " << ret << endl;
     }
     encoderDemo->InnerDestroy();
     delete encoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_006
@@ -375,10 +372,10 @@ HWTEST_F(InnerFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_006, TestSize.Level2)
 }
 
 /**
-* @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_007
-* @tc.name      : input file fuzz
-* @tc.desc      : Fuzz test
-*/
+ * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_007
+ * @tc.name      : input file fuzz
+ * @tc.desc      : Fuzz test
+ */
 HWTEST_F(InnerFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_007, TestSize.Level2)
 {
     srand(time(nullptr) * 10);

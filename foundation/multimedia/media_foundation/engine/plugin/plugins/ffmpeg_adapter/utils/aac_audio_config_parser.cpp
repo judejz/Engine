@@ -25,8 +25,7 @@ namespace Plugin {
 namespace Ffmpeg {
 AACAudioConfigParser::AACAudioConfigParser(const uint8_t* audioConfig, size_t len)
     : bitReader_(audioConfig, len), isConfigValid_(false)
-{
-}
+{}
 
 bool AACAudioConfigParser::ParseConfigs()
 {
@@ -87,8 +86,8 @@ bool AACAudioConfigParser::ParseSampleRate()
             return false;
         }
     } else {
-        const uint32_t sampleRates[] = {96000, 88200, 64000, 48000, 44100, 32000, 24000,
-                                        22050, 16000, 12000, 11025, 8000,  7350};
+        const uint32_t sampleRates[] = { 96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025,
+            8000, 7350 };
         if (sampleFreqIndex < sizeof(sampleRates) / sizeof(uint32_t)) {
             sampleRate = sampleRates[sampleFreqIndex];
         } else {
@@ -228,7 +227,7 @@ bool AACAudioConfigParser::ExtractReferencePRCU(int& refPcu, int& refRcu)
  */
 bool AACAudioConfigParser::CalculateProfile(int channelCnt, int pcu, int rcu)
 {
-#define AAC_PROFILE_VALUE_RANGE(maxChannelCnt, maxSampleRate, maxPcu, maxRcu)                                          \
+#define AAC_PROFILE_VALUE_RANGE(maxChannelCnt, maxSampleRate, maxPcu, maxRcu) \
     channelCnt <= (maxChannelCnt) && audioConfig_.sampleRate <= (maxSampleRate) && pcu <= (maxPcu) && rcu <= (maxRcu)
 
     int ret = -1;                            // -1
@@ -259,9 +258,9 @@ bool AACAudioConfigParser::CalculateProfile(int channelCnt, int pcu, int rcu)
             ret = 4;                         // 4
         }
     }
-    MEDIA_LOG_W("determined level: profile=" PUBLIC_LOG_U8 ", sampleRate=" PUBLIC_LOG_U32 ", channel_config="
-                PUBLIC_LOG_U8 ", pcu=" PUBLIC_LOG_D32 ",rcu=" PUBLIC_LOG_D32,
-                audioConfig_.audioObjectType, audioConfig_.sampleRate, audioConfig_.channelConfig, pcu, rcu);
+    MEDIA_LOG_W("determined level: profile=" PUBLIC_LOG_U8 ", sampleRate=" PUBLIC_LOG_U32
+                ", channel_config=" PUBLIC_LOG_U8 ", pcu=" PUBLIC_LOG_D32 ",rcu=" PUBLIC_LOG_D32,
+        audioConfig_.audioObjectType, audioConfig_.sampleRate, audioConfig_.channelConfig, pcu, rcu);
     audioConfig_.level = static_cast<uint32_t>(ret);
     return ret != -1;
 }
@@ -328,8 +327,8 @@ bool AACAudioConfigParser::ParseProfile()
             break;
         default:
             audioConfig_.profile = AudioAacProfile::NONE;
-            MEDIA_LOG_W("ParseProfile failed due to invalid profile index: " PUBLIC_LOG_U8,
-                        audioConfig_.audioObjectType);
+            MEDIA_LOG_W(
+                "ParseProfile failed due to invalid profile index: " PUBLIC_LOG_U8, audioConfig_.audioObjectType);
             break;
     }
     return ret;

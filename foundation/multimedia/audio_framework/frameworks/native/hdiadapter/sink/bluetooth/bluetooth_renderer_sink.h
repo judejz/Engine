@@ -23,12 +23,12 @@ namespace OHOS {
 namespace AudioStandard {
 class BluetoothRendererSink : public IMmapAudioRendererSink {
 public:
-    static BluetoothRendererSink *GetInstance(void);
-    static IMmapAudioRendererSink *GetMmapInstance(void);
+    static BluetoothRendererSink* GetInstance(void);
+    static IMmapAudioRendererSink* GetMmapInstance(void);
 
     BluetoothRendererSink() = default;
     ~BluetoothRendererSink() = default;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // BLUETOOTH_RENDERER_SINK_H

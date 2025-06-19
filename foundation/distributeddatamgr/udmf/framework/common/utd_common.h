@@ -34,7 +34,7 @@ struct TypeDescriptorCfg {
     std::string ownerBundle;
     std::set<std::string> installerBundles;
 
-    bool operator==(const TypeDescriptorCfg &typeDescriptor) const
+    bool operator==(const TypeDescriptorCfg& typeDescriptor) const
     {
         return typeDescriptor.typeId == typeId;
     }

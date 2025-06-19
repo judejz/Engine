@@ -35,11 +35,7 @@ enum LaunchReason {
  * @enum LastExitReason
  * LastExitReason defines the reason of last exist.
  */
-enum LastExitReason {
-    LASTEXITREASON_UNKNOWN = 0,
-    LASTEXITREASON_ABILITY_NOT_RESPONDING,
-    LASTEXITREASON_NORMAL
-};
+enum LastExitReason { LASTEXITREASON_UNKNOWN = 0, LASTEXITREASON_ABILITY_NOT_RESPONDING, LASTEXITREASON_NORMAL };
 
 /**
  * @struct LaunchParam

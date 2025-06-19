@@ -40,7 +40,7 @@ RefPtr<GestureReferee> GetCurrentGestureReferee()
     return eventManager->GetGestureReferee();
 }
 
-}
+} // namespace
 
 bool GestureRecognizer::HandleEvent(const TouchEvent& point)
 {

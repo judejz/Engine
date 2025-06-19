@@ -45,16 +45,10 @@ public:
     void TearDown(void);
 };
 
-void HDRFuncNdkTest::SetUpTestCase()
-{
-}
+void HDRFuncNdkTest::SetUpTestCase() {}
 void HDRFuncNdkTest::TearDownTestCase() {}
-void HDRFuncNdkTest::SetUp()
-{
-}
-void HDRFuncNdkTest::TearDown()
-{
-}
+void HDRFuncNdkTest::SetUp() {}
+void HDRFuncNdkTest::TearDown() {}
 } // namespace Media
 } // namespace OHOS
 

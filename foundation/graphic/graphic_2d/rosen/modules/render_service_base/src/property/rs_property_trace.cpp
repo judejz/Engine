@@ -39,8 +39,8 @@ const std::string ALL_NEED_TAG = "all";
 static constexpr int MIN_INFO_SIZE = 2;
 RSPropertyTrace RSPropertyTrace::instance_;
 
-void RSPropertyTrace::PropertiesDisplayByTrace(const NodeId& id,
-    const std::shared_ptr<RSObjAbsGeometry>& boundsGeometry)
+void RSPropertyTrace::PropertiesDisplayByTrace(
+    const NodeId& id, const std::shared_ptr<RSObjAbsGeometry>& boundsGeometry)
 {
     if (IsNeedPropertyTrace(id)) {
         auto rectI = boundsGeometry->GetAbsRect();
@@ -48,18 +48,18 @@ void RSPropertyTrace::PropertiesDisplayByTrace(const NodeId& id,
     }
 }
 
-void RSPropertyTrace::TracePropertiesByNodeName(const NodeId& id, const std::string& nodeName,
-    const RSProperties& properties)
+void RSPropertyTrace::TracePropertiesByNodeName(
+    const NodeId& id, const std::string& nodeName, const RSProperties& properties)
 {
     if (!IsNeedPropertyTrace(nodeName)) {
         return;
     }
     std::string content = "NodeId:[" + std::to_string(id) + "], NodeName:[" + nodeName + "]" +
-        " Geometry Rect: " + (properties.GetBoundsGeometry())->GetAbsRect().ToString() +
-        " Bounds Rect: " + properties.GetBoundsRect().ToString() +
-        " Frame Rect: " + properties.GetFrameRect().ToString() +
-        " Alpha: " + std::to_string(properties.GetAlpha()) +
-        " Visible: " + std::to_string(properties.GetVisible());
+                          " Geometry Rect: " + (properties.GetBoundsGeometry())->GetAbsRect().ToString() +
+                          " Bounds Rect: " + properties.GetBoundsRect().ToString() +
+                          " Frame Rect: " + properties.GetFrameRect().ToString() +
+                          " Alpha: " + std::to_string(properties.GetAlpha()) +
+                          " Visible: " + std::to_string(properties.GetVisible());
     AddTraceFlag(content);
 }
 
@@ -76,8 +76,7 @@ void RSPropertyTrace::AddTraceFlag(const std::string& str)
     ROSEN_TRACE_END(HITRACE_TAG_GRAPHIC_AGP);
 }
 
-std::vector<std::string> SplitStringBySeparator(const std::string& str,
-    const std::string& separator)
+std::vector<std::string> SplitStringBySeparator(const std::string& str, const std::string& separator)
 {
     std::regex re(separator);
     std::sregex_token_iterator pos(str.begin(), str.end(), re, -1);
@@ -127,8 +126,7 @@ void RSPropertyTrace::DealConfigInputInfo(const std::string& info)
 
     std::string tag = splitResult.front();
     if (tag == NODE_ID_TAG) {
-        std::vector<std::string> nodeIds =
-            SplitStringBySeparator(splitResult.back(), COMMA_SEPARATOR);
+        std::vector<std::string> nodeIds = SplitStringBySeparator(splitResult.back(), COMMA_SEPARATOR);
         for (std::string nodeId : nodeIds) {
             if (nodeId == ALL_NEED_TAG) {
                 needWriteAllNode_ = true;

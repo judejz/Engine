@@ -24,7 +24,7 @@
 #include "ffmpeg_converter.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegFlacEncoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegFlacEncoderPlugin" };
 constexpr int32_t MIN_CHANNELS = 1;
 constexpr int32_t MAX_CHANNELS = 8;
 constexpr int32_t MIN_COMPLIANCE_LEVEL = -2;
@@ -32,15 +32,22 @@ constexpr int32_t MAX_COMPLIANCE_LEVEL = 2;
 constexpr int32_t MAX_BITS_PER_SAMPLE = 4;
 constexpr int32_t SAMPLES = 9216;
 static const int32_t FLAC_ENCODER_SAMPLE_RATE_TABLE[] = {
-    8000, 16000, 22050, 24000, 32000, 44100, 48000, 88200, 96000,
+    8000,
+    16000,
+    22050,
+    24000,
+    32000,
+    44100,
+    48000,
+    88200,
+    96000,
 };
-static const uint64_t FLAC_CHANNEL_LAYOUT_TABLE[] = {AV_CH_LAYOUT_MONO,    AV_CH_LAYOUT_STEREO,  AV_CH_LAYOUT_SURROUND,
-                                                     AV_CH_LAYOUT_QUAD,    AV_CH_LAYOUT_5POINT0, AV_CH_LAYOUT_5POINT1,
-                                                     AV_CH_LAYOUT_6POINT1, AV_CH_LAYOUT_7POINT1};
+static const uint64_t FLAC_CHANNEL_LAYOUT_TABLE[] = { AV_CH_LAYOUT_MONO, AV_CH_LAYOUT_STEREO, AV_CH_LAYOUT_SURROUND,
+    AV_CH_LAYOUT_QUAD, AV_CH_LAYOUT_5POINT0, AV_CH_LAYOUT_5POINT1, AV_CH_LAYOUT_6POINT1, AV_CH_LAYOUT_7POINT1 };
 const std::map<int32_t, int32_t> BITS_PER_RAW_SAMPLE_MAP = {
-    {OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S16LE, 16},
-    {OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S24LE, 24},
-    {OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S32LE, 32},
+    { OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S16LE, 16 },
+    { OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S24LE, 24 },
+    { OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S32LE, 32 },
 };
 static std::set<OHOS::MediaAVCodec::AudioSampleFormat> supportedSampleFormats = {
     OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S16LE,
@@ -86,7 +93,7 @@ static bool CheckChannelLayout(uint64_t channelLayout)
 
 static bool CheckBitsPerSample(int32_t bitsPerCodedSample)
 {
-    for (auto &i : BITS_PER_RAW_SAMPLE_MAP) {
+    for (auto& i : BITS_PER_RAW_SAMPLE_MAP) {
         if (i.first == bitsPerCodedSample) {
             return true;
         }
@@ -94,7 +101,7 @@ static bool CheckBitsPerSample(int32_t bitsPerCodedSample)
     return false;
 }
 
-int32_t AudioFFMpegFlacEncoderPlugin::SetContext(const Format &format)
+int32_t AudioFFMpegFlacEncoderPlugin::SetContext(const Format& format)
 {
     int32_t complianceLevel;
     int32_t bitsPerCodedSample;
@@ -109,7 +116,7 @@ int32_t AudioFFMpegFlacEncoderPlugin::SetContext(const Format &format)
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-bool AudioFFMpegFlacEncoderPlugin::CheckBitRate(const Format &format) const
+bool AudioFFMpegFlacEncoderPlugin::CheckBitRate(const Format& format) const
 {
     if (!format.ContainKey(MediaDescriptionKey::MD_KEY_BITRATE)) {
         AVCODEC_LOGW("parameter bit_rate not available");
@@ -127,7 +134,7 @@ bool AudioFFMpegFlacEncoderPlugin::CheckBitRate(const Format &format) const
     return true;
 }
 
-int32_t AudioFFMpegFlacEncoderPlugin::CheckFormat(const Format &format)
+int32_t AudioFFMpegFlacEncoderPlugin::CheckFormat(const Format& format)
 {
     int32_t channelCount;
     int32_t sampleRate;
@@ -175,7 +182,7 @@ int32_t AudioFFMpegFlacEncoderPlugin::CheckFormat(const Format &format)
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-void AudioFFMpegFlacEncoderPlugin::SetFormat(const Format &format) noexcept
+void AudioFFMpegFlacEncoderPlugin::SetFormat(const Format& format) noexcept
 {
     format_ = format;
     auto context = basePlugin->GetCodecContext();
@@ -183,7 +190,7 @@ void AudioFFMpegFlacEncoderPlugin::SetFormat(const Format &format) noexcept
     format_.PutStringValue(MediaDescriptionKey::MD_KEY_CODEC_MIME, AVCodecMimeType::MEDIA_MIMETYPE_AUDIO_FLAC);
 }
 
-int32_t AudioFFMpegFlacEncoderPlugin::Init(const Format &format)
+int32_t AudioFFMpegFlacEncoderPlugin::Init(const Format& format)
 {
     int32_t ret = basePlugin->AllocateContext("flac");
     if (ret != AVCodecServiceErrCode::AVCS_ERR_OK) {
@@ -226,12 +233,12 @@ int32_t AudioFFMpegFlacEncoderPlugin::Init(const Format &format)
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioFFMpegFlacEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioFFMpegFlacEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     return basePlugin->ProcessSendData(inputBuffer);
 }
 
-int32_t AudioFFMpegFlacEncoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioFFMpegFlacEncoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     return basePlugin->ProcessRecieveData(outBuffer);
 }

@@ -80,10 +80,9 @@ static constexpr NdkErrorCode ERROR_CODE_MAP[] = {
 
 int ConvertorErrorCode::NativeToNdk(int nativeErrCode)
 {
-    auto errorCode = NdkErrorCode{ nativeErrCode, -1 };
-    auto iter = std::lower_bound(ERROR_CODE_MAP,
-        ERROR_CODE_MAP + sizeof(ERROR_CODE_MAP) / sizeof(ERROR_CODE_MAP[0]),
-        errorCode, [](const NdkErrorCode &errorCode1, const NdkErrorCode &errorCode2) {
+    auto errorCode = NdkErrorCode { nativeErrCode, -1 };
+    auto iter = std::lower_bound(ERROR_CODE_MAP, ERROR_CODE_MAP + sizeof(ERROR_CODE_MAP) / sizeof(ERROR_CODE_MAP[0]),
+        errorCode, [](const NdkErrorCode& errorCode1, const NdkErrorCode& errorCode2) {
             return errorCode1.nativeCode < errorCode2.nativeCode;
         });
     if (iter < ERROR_CODE_MAP + sizeof(ERROR_CODE_MAP) / sizeof(ERROR_CODE_MAP[0]) &&
@@ -92,4 +91,4 @@ int ConvertorErrorCode::NativeToNdk(int nativeErrCode)
     }
     return RDB_E_ERROR;
 }
-}
+} // namespace OHOS::RdbNdk

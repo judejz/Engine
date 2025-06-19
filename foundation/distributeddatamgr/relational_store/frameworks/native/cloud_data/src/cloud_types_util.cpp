@@ -17,41 +17,38 @@
 
 namespace OHOS::ITypesUtil {
 template<>
-bool Marshalling(const Participant &input, MessageParcel &data)
+bool Marshalling(const Participant& input, MessageParcel& data)
 {
-    return ITypesUtil::Marshal(
-        data, input.identity, input.role, input.state, input.privilege, input.attachInfo);
+    return ITypesUtil::Marshal(data, input.identity, input.role, input.state, input.privilege, input.attachInfo);
 }
 
 template<>
-bool Unmarshalling(Participant &output, MessageParcel &data)
+bool Unmarshalling(Participant& output, MessageParcel& data)
+{
+    return ITypesUtil::Unmarshal(data, output.identity, output.role, output.state, output.privilege, output.attachInfo);
+}
+
+template<>
+bool Marshalling(const Privilege& input, MessageParcel& data)
+{
+    return ITypesUtil::Marshal(data, input.writable, input.readable, input.creatable, input.deletable, input.shareable);
+}
+
+template<>
+bool Unmarshalling(Privilege& output, MessageParcel& data)
 {
     return ITypesUtil::Unmarshal(
-        data, output.identity, output.role, output.state, output.privilege, output.attachInfo);
+        data, output.writable, output.readable, output.creatable, output.deletable, output.shareable);
 }
 
 template<>
-bool Marshalling(const Privilege &input, MessageParcel &data)
-{
-    return ITypesUtil::Marshal(data, input.writable, input.readable,
-        input.creatable, input.deletable, input.shareable);
-}
-
-template<>
-bool Unmarshalling(Privilege &output, MessageParcel &data)
-{
-    return ITypesUtil::Unmarshal(data, output.writable, output.readable,
-        output.creatable, output.deletable, output.shareable);
-}
-
-template<>
-bool Marshalling(const Role &input, MessageParcel &data)
+bool Marshalling(const Role& input, MessageParcel& data)
 {
     return data.WriteInt32(static_cast<int32_t>(input));
 }
 
 template<>
-bool Unmarshalling(Role &output, MessageParcel &data)
+bool Unmarshalling(Role& output, MessageParcel& data)
 {
     int32_t result;
     if (!data.ReadInt32(result) || result < Role::ROLE_NIL || result >= Role::ROLE_BUTT) {
@@ -62,17 +59,16 @@ bool Unmarshalling(Role &output, MessageParcel &data)
 }
 
 template<>
-bool Marshalling(const Confirmation &input, MessageParcel &data)
+bool Marshalling(const Confirmation& input, MessageParcel& data)
 {
     return data.WriteInt32(static_cast<int32_t>(input));
 }
 
 template<>
-bool Unmarshalling(Confirmation &output, MessageParcel &data)
+bool Unmarshalling(Confirmation& output, MessageParcel& data)
 {
     int32_t result;
-    if (!data.ReadInt32(result) || result < Confirmation::CFM_NIL ||
-        result >= Confirmation::CFM_BUTT) {
+    if (!data.ReadInt32(result) || result < Confirmation::CFM_NIL || result >= Confirmation::CFM_BUTT) {
         return false;
     }
     output = static_cast<Confirmation>(result);
@@ -80,13 +76,13 @@ bool Unmarshalling(Confirmation &output, MessageParcel &data)
 }
 
 template<>
-bool Marshalling(const SharingCode &input, MessageParcel &data)
+bool Marshalling(const SharingCode& input, MessageParcel& data)
 {
     return data.WriteInt32(static_cast<int32_t>(input));
 }
 
 template<>
-bool Unmarshalling(SharingCode &output, MessageParcel &data)
+bool Unmarshalling(SharingCode& output, MessageParcel& data)
 {
     int32_t result;
     if (!data.ReadInt32(result) || result < SharingCode::SUCCESS) {
@@ -97,62 +93,62 @@ bool Unmarshalling(SharingCode &output, MessageParcel &data)
 }
 
 template<>
-bool Marshalling(const Asset &input, MessageParcel &data)
+bool Marshalling(const Asset& input, MessageParcel& data)
 {
     return Marshal(data, input.version, input.name, input.size, input.modifyTime, input.uri);
 }
 template<>
-bool Unmarshalling(Asset &output, MessageParcel &data)
+bool Unmarshalling(Asset& output, MessageParcel& data)
 {
     return Unmarshal(data, output.version, output.name, output.size, output.modifyTime, output.uri);
 }
 template<>
-bool Marshalling(const ValueObject &input, MessageParcel &data)
+bool Marshalling(const ValueObject& input, MessageParcel& data)
 {
     return Marshal(data, input.value);
 }
 template<>
-bool Unmarshalling(ValueObject &output, MessageParcel &data)
+bool Unmarshalling(ValueObject& output, MessageParcel& data)
 {
     return Unmarshal(data, output.value);
 }
 template<>
-bool Marshalling(const ValuesBucket &input, MessageParcel &data)
+bool Marshalling(const ValuesBucket& input, MessageParcel& data)
 {
     return Marshal(data, input.values_);
 }
 template<>
-bool Unmarshalling(ValuesBucket &output, MessageParcel &data)
+bool Unmarshalling(ValuesBucket& output, MessageParcel& data)
 {
     return Unmarshal(data, output.values_);
 }
 
 template<>
-bool Unmarshalling(StatisticInfo &output, MessageParcel &data)
+bool Unmarshalling(StatisticInfo& output, MessageParcel& data)
 {
     return ITypesUtil::Unmarshal(data, output.table, output.inserted, output.updated, output.normal);
 }
 
 template<>
-bool Marshalling(const Strategy &input, MessageParcel &data)
+bool Marshalling(const Strategy& input, MessageParcel& data)
 {
     return data.WriteUint32(static_cast<uint32_t>(input));
 }
 
 template<>
-bool Marshalling(const CommonAsset &input, MessageParcel &data)
+bool Marshalling(const CommonAsset& input, MessageParcel& data)
 {
-    return ITypesUtil::Marshal(data, input.name, input.uri, input.path, input.createTime,
-        input.modifyTime, input.size, input.status, input.hash);
+    return ITypesUtil::Marshal(data, input.name, input.uri, input.path, input.createTime, input.modifyTime, input.size,
+        input.status, input.hash);
 }
 
 template<>
-bool Marshalling(const CloudSyncInfo &input, MessageParcel &data)
+bool Marshalling(const CloudSyncInfo& input, MessageParcel& data)
 {
     return Marshal(data, input.startTime, input.finishTime, input.code);
 }
 template<>
-bool Unmarshalling(CloudSyncInfo &output, MessageParcel &data)
+bool Unmarshalling(CloudSyncInfo& output, MessageParcel& data)
 {
     return Unmarshal(data, output.startTime, output.finishTime, output.code);
 }

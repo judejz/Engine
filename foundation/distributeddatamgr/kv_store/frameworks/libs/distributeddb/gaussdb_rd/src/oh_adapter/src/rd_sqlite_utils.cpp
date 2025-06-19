@@ -21,7 +21,7 @@
 
 namespace DocumentDB {
 const int MAX_BLOB_READ_SIZE = 5 * 1024 * 1024; // 5M limit
-const int BUSY_TIMEOUT_MS = 3000; // 3000ms for sqlite busy timeout.
+const int BUSY_TIMEOUT_MS = 3000;               // 3000ms for sqlite busy timeout.
 const std::string BEGIN_SQL = "BEGIN TRANSACTION";
 const std::string BEGIN_IMMEDIATE_SQL = "BEGIN IMMEDIATE TRANSACTION";
 const std::string COMMIT_SQL = "COMMIT TRANSACTION";
@@ -51,12 +51,12 @@ std::mutex g_logConfigMutex;
 bool g_configLog = false;
 } // namespace
 
-void RDSQLiteUtils::SqliteLogCallback(void *data, int err, const char *msg)
+void RDSQLiteUtils::SqliteLogCallback(void* data, int err, const char* msg)
 {
     GLOGD("[SQLite] err=%d sys=%d %s", err, errno, sqlite3_errstr(err));
 }
 
-int RDSQLiteUtils::CreateDataBase(const std::string &path, int flag, sqlite3 *&db)
+int RDSQLiteUtils::CreateDataBase(const std::string& path, int flag, sqlite3*& db)
 {
     {
         std::lock_guard<std::mutex> lock(g_logConfigMutex);
@@ -83,7 +83,7 @@ int RDSQLiteUtils::CreateDataBase(const std::string &path, int flag, sqlite3 *&d
     return MapSqliteError(errCode);
 }
 
-int RDSQLiteUtils::GetStatement(sqlite3 *db, const std::string &sql, sqlite3_stmt *&statement)
+int RDSQLiteUtils::GetStatement(sqlite3* db, const std::string& sql, sqlite3_stmt*& statement)
 {
     if (db == nullptr) {
         GLOGE("Invalid db for get statement");
@@ -108,7 +108,7 @@ int RDSQLiteUtils::GetStatement(sqlite3 *db, const std::string &sql, sqlite3_stm
     return E_OK;
 }
 
-int RDSQLiteUtils::StepWithRetry(sqlite3_stmt *statement)
+int RDSQLiteUtils::StepWithRetry(sqlite3_stmt* statement)
 {
     if (statement == nullptr) {
         return -E_INVALID_ARGS;
@@ -122,7 +122,7 @@ int RDSQLiteUtils::StepWithRetry(sqlite3_stmt *statement)
     return errCode;
 }
 
-int RDSQLiteUtils::ResetStatement(sqlite3_stmt *&statement, bool finalize)
+int RDSQLiteUtils::ResetStatement(sqlite3_stmt*& statement, bool finalize)
 {
     if (statement == nullptr) {
         return -E_INVALID_ARGS;
@@ -149,7 +149,7 @@ FINALIZE:
     return (errCode == SQLITE_OK ? finalizeResult : errCode);
 }
 
-int RDSQLiteUtils::BindBlobToStatement(sqlite3_stmt *statement, int index, const std::vector<uint8_t> &value)
+int RDSQLiteUtils::BindBlobToStatement(sqlite3_stmt* statement, int index, const std::vector<uint8_t>& value)
 {
     if (statement == nullptr) {
         return -E_INVALID_ARGS;
@@ -159,13 +159,13 @@ int RDSQLiteUtils::BindBlobToStatement(sqlite3_stmt *statement, int index, const
     if (value.empty()) {
         errCode = sqlite3_bind_zeroblob(statement, index, -1); // -1 for zero-length blob.
     } else {
-        errCode = sqlite3_bind_blob(statement, index, static_cast<const void *>(value.data()), value.size(),
-            SQLITE_TRANSIENT);
+        errCode =
+            sqlite3_bind_blob(statement, index, static_cast<const void*>(value.data()), value.size(), SQLITE_TRANSIENT);
     }
     return errCode;
 }
 
-int RDSQLiteUtils::GetColumnBlobValue(sqlite3_stmt *statement, int index, std::vector<uint8_t> &value)
+int RDSQLiteUtils::GetColumnBlobValue(sqlite3_stmt* statement, int index, std::vector<uint8_t>& value)
 {
     if (statement == nullptr) {
         return -E_INVALID_ARGS;
@@ -175,10 +175,10 @@ int RDSQLiteUtils::GetColumnBlobValue(sqlite3_stmt *statement, int index, std::v
     if (keySize < 0 || keySize > MAX_BLOB_READ_SIZE) {
         GLOGW("[RDSQLiteUtils][Column blob] size over limit:%d", keySize);
         value.resize(MAX_BLOB_READ_SIZE + 1); // Reset value size to invalid
-        return E_OK; // Return OK for continue get data, but value is invalid
+        return E_OK;                          // Return OK for continue get data, but value is invalid
     }
 
-    auto keyRead = static_cast<const uint8_t *>(sqlite3_column_blob(statement, index));
+    auto keyRead = static_cast<const uint8_t*>(sqlite3_column_blob(statement, index));
     if (keySize == 0 || keyRead == nullptr) {
         value.resize(0);
     } else {
@@ -189,7 +189,7 @@ int RDSQLiteUtils::GetColumnBlobValue(sqlite3_stmt *statement, int index, std::v
     return E_OK;
 }
 
-int RDSQLiteUtils::BindTextToStatement(sqlite3_stmt *statement, int index, const std::string &value)
+int RDSQLiteUtils::BindTextToStatement(sqlite3_stmt* statement, int index, const std::string& value)
 {
     if (statement == nullptr) {
         return -E_INVALID_ARGS;
@@ -204,7 +204,7 @@ int RDSQLiteUtils::BindTextToStatement(sqlite3_stmt *statement, int index, const
     return E_OK;
 }
 
-int RDSQLiteUtils::BeginTransaction(sqlite3 *db, TransactType type)
+int RDSQLiteUtils::BeginTransaction(sqlite3* db, TransactType type)
 {
     if (type == TransactType::IMMEDIATE) {
         return ExecSql(db, BEGIN_IMMEDIATE_SQL);
@@ -213,23 +213,23 @@ int RDSQLiteUtils::BeginTransaction(sqlite3 *db, TransactType type)
     return ExecSql(db, BEGIN_SQL);
 }
 
-int RDSQLiteUtils::CommitTransaction(sqlite3 *db)
+int RDSQLiteUtils::CommitTransaction(sqlite3* db)
 {
     return ExecSql(db, COMMIT_SQL);
 }
 
-int RDSQLiteUtils::RollbackTransaction(sqlite3 *db)
+int RDSQLiteUtils::RollbackTransaction(sqlite3* db)
 {
     return ExecSql(db, ROLLBACK_SQL);
 }
 
-int RDSQLiteUtils::ExecSql(sqlite3 *db, const std::string &sql)
+int RDSQLiteUtils::ExecSql(sqlite3* db, const std::string& sql)
 {
     if (db == nullptr || sql.empty()) {
         return -E_INVALID_ARGS;
     }
 
-    char *errMsg = nullptr;
+    char* errMsg = nullptr;
     int errCode = sqlite3_exec(db, sql.c_str(), nullptr, nullptr, &errMsg);
     if (errCode != SQLITE_OK && errMsg != nullptr) {
         GLOGE("Execute sql failed. %d err: %s", errCode, errMsg);
@@ -239,14 +239,14 @@ int RDSQLiteUtils::ExecSql(sqlite3 *db, const std::string &sql)
     return MapSqliteError(errCode);
 }
 
-int RDSQLiteUtils::ExecSql(sqlite3 *db, const std::string &sql, const std::function<int(sqlite3_stmt *)> &bindCallback,
-    const std::function<int(sqlite3_stmt *, bool &)> &resultCallback)
+int RDSQLiteUtils::ExecSql(sqlite3* db, const std::string& sql, const std::function<int(sqlite3_stmt*)>& bindCallback,
+    const std::function<int(sqlite3_stmt*, bool&)>& resultCallback)
 {
     if (db == nullptr || sql.empty()) {
         return -E_INVALID_ARGS;
     }
     bool bindFinish = true;
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     bool isMatchOneData = false;
     int errCode = RDSQLiteUtils::GetStatement(db, sql, stmt);
     if (errCode != E_OK) {

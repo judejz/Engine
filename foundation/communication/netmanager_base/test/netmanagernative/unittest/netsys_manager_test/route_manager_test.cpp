@@ -253,8 +253,8 @@ HWTEST_F(RouteManagerTest, ModifyPhysicalNetworkPermissionTest002, TestSize.Leve
 {
     uint16_t testNetId = 154;
     const std::string testInterfaceName = "eth1";
-    auto ret = RouteManager::ModifyPhysicalNetworkPermission(testNetId, testInterfaceName, PERMISSION_NONE,
-                                                             PERMISSION_NETWORK);
+    auto ret = RouteManager::ModifyPhysicalNetworkPermission(
+        testNetId, testInterfaceName, PERMISSION_NONE, PERMISSION_NETWORK);
     EXPECT_LE(ret, 0);
 }
 
@@ -287,8 +287,8 @@ HWTEST_F(RouteManagerTest, ModifyPhysicalNetworkPermissionTest006, TestSize.Leve
 {
     uint16_t testNetId = 154;
     const std::string testInterfaceName = "eth1";
-    auto ret = RouteManager::ModifyPhysicalNetworkPermission(testNetId, testInterfaceName, PERMISSION_SYSTEM,
-                                                             PERMISSION_SYSTEM);
+    auto ret = RouteManager::ModifyPhysicalNetworkPermission(
+        testNetId, testInterfaceName, PERMISSION_SYSTEM, PERMISSION_SYSTEM);
     EXPECT_LE(ret, 0);
 }
 

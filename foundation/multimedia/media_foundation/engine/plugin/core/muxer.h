@@ -29,8 +29,8 @@ struct DataSinkHelper {
 };
 class Muxer : public Base {
 public:
-    Muxer(const Muxer &) = delete;
-    Muxer operator=(const Muxer &) = delete;
+    Muxer(const Muxer&) = delete;
+    Muxer operator=(const Muxer&) = delete;
     ~Muxer() override = default;
     Status SetTrackParameter(uint32_t trackId, Plugin::Tag tag, const Plugin::ValueType& value);
     Status GetTrackParameter(uint32_t trackId, Plugin::Tag tag, Plugin::ValueType& value);
@@ -39,6 +39,7 @@ public:
     Status WriteHeader();
     Status WriteFrame(const std::shared_ptr<Buffer>& buffer);
     Status WriteTrailer();
+
 private:
     friend class PluginManager;
 

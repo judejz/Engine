@@ -54,12 +54,10 @@ public:
 
     void OnError(ErrorType errorType, int32_t errorCode) override
     {
-        std::cout<< "error"<< errorCode <<std::endl;
+        std::cout << "error" << errorCode << std::endl;
     }
 
-    void OnInfo(InfoType type, int32_t extra) override
-    {
-    }
+    void OnInfo(InfoType type, int32_t extra) override {}
 };
 
 std::shared_ptr<IRecorderEngine> CreateRecorder()
@@ -94,15 +92,15 @@ HWTEST(TestFastAudioRecorder, Test_single_audio_fd_recorder_1, TestSize.Level1)
     int32_t audioSourceId = 0;
     recorder->SetAudioSource(AudioSourceType::AUDIO_MIC, audioSourceId);
     recorder->SetOutputFormat(OutputFormatType::FORMAT_M4A);
-    auto audSampleRate = AudSampleRate{44100};
-    auto audChannel = AudChannel{2};
-    auto audBitRate = AudBitRate{320000};
-    auto auEncoder = AudEnc{AudioCodecFormat::AAC_LC};
+    auto audSampleRate = AudSampleRate { 44100 };
+    auto audChannel = AudChannel { 2 };
+    auto audBitRate = AudBitRate { 320000 };
+    auto auEncoder = AudEnc { AudioCodecFormat::AAC_LC };
     recorder->Configure(audioSourceId, audSampleRate);
     recorder->Configure(audioSourceId, audChannel);
     recorder->Configure(audioSourceId, audBitRate);
     recorder->Configure(audioSourceId, auEncoder);
-    auto outFileFD = OutFd {fd};
+    auto outFileFD = OutFd { fd };
     recorder->Configure(DUMMY_SOURCE_ID, outFileFD);
     ASSERT_EQ(0, recorder->Prepare());
     ASSERT_EQ(0, recorder->Start());
@@ -123,15 +121,15 @@ HWTEST(TestFastAudioRecorder, Test_single_audio_fd_recorder_2, TestSize.Level1)
     int32_t audioSourceId = 0;
     recorder->SetAudioSource(AudioSourceType::AUDIO_MIC, audioSourceId);
     recorder->SetOutputFormat(OutputFormatType::FORMAT_M4A);
-    auto audSampleRate = AudSampleRate{44100};
-    auto audChannel = AudChannel{2};
-    auto audBitRate = AudBitRate{320000};
-    auto auEncoder = AudEnc{AudioCodecFormat::AAC_LC};
+    auto audSampleRate = AudSampleRate { 44100 };
+    auto audChannel = AudChannel { 2 };
+    auto audBitRate = AudBitRate { 320000 };
+    auto auEncoder = AudEnc { AudioCodecFormat::AAC_LC };
     recorder->Configure(audioSourceId, audSampleRate);
     recorder->Configure(audioSourceId, audChannel);
     recorder->Configure(audioSourceId, audBitRate);
     recorder->Configure(audioSourceId, auEncoder);
-    auto outFileFD = OutFd {fd};
+    auto outFileFD = OutFd { fd };
     recorder->Configure(DUMMY_SOURCE_ID, outFileFD);
     ASSERT_EQ(0, recorder->Prepare());
     ASSERT_EQ(0, recorder->Start());
@@ -154,15 +152,15 @@ HWTEST(TestFastAudioRecorder, Test_single_audio_fd_recorder_3, TestSize.Level1)
     int32_t audioSourceId = 0;
     recorder->SetAudioSource(AudioSourceType::AUDIO_MIC, audioSourceId);
     recorder->SetOutputFormat(OutputFormatType::FORMAT_M4A);
-    auto audSampleRate = AudSampleRate{44100};
-    auto audChannel = AudChannel{2};
-    auto audBitRate = AudBitRate{320000};
-    auto auEncoder = AudEnc{AudioCodecFormat::AAC_LC};
+    auto audSampleRate = AudSampleRate { 44100 };
+    auto audChannel = AudChannel { 2 };
+    auto audBitRate = AudBitRate { 320000 };
+    auto auEncoder = AudEnc { AudioCodecFormat::AAC_LC };
     recorder->Configure(audioSourceId, audSampleRate);
     recorder->Configure(audioSourceId, audChannel);
     recorder->Configure(audioSourceId, audBitRate);
     recorder->Configure(audioSourceId, auEncoder);
-    auto outFileFD = OutFd {fd};
+    auto outFileFD = OutFd { fd };
     recorder->Configure(DUMMY_SOURCE_ID, outFileFD);
     ASSERT_EQ(0, recorder->Prepare());
     ASSERT_EQ(0, recorder->Start());
@@ -185,15 +183,15 @@ HWTEST(TestFastAudioRecorder, Test_single_audio_fd_recorder_4, TestSize.Level1)
     int32_t audioSourceId = 0;
     recorder->SetAudioSource(AudioSourceType::AUDIO_MIC, audioSourceId);
     recorder->SetOutputFormat(OutputFormatType::FORMAT_M4A);
-    auto audSampleRate = AudSampleRate{44100};
-    auto audChannel = AudChannel{2};
-    auto audBitRate = AudBitRate{320000};
-    auto auEncoder = AudEnc{AudioCodecFormat::AAC_LC};
+    auto audSampleRate = AudSampleRate { 44100 };
+    auto audChannel = AudChannel { 2 };
+    auto audBitRate = AudBitRate { 320000 };
+    auto auEncoder = AudEnc { AudioCodecFormat::AAC_LC };
     recorder->Configure(audioSourceId, audSampleRate);
     recorder->Configure(audioSourceId, audChannel);
     recorder->Configure(audioSourceId, audBitRate);
     recorder->Configure(audioSourceId, auEncoder);
-    auto outFileFD = OutFd {fd};
+    auto outFileFD = OutFd { fd };
     recorder->Configure(DUMMY_SOURCE_ID, outFileFD);
     ASSERT_EQ(0, recorder->Prepare());
     ASSERT_EQ(0, recorder->Start());
@@ -218,15 +216,15 @@ HWTEST(TestFastAudioRecorder, Test_single_audio_fd_recorder_5, TestSize.Level1)
     int32_t audioSourceId = 0;
     recorder->SetAudioSource(AudioSourceType::AUDIO_MIC, audioSourceId);
     recorder->SetOutputFormat(OutputFormatType::FORMAT_M4A);
-    auto audSampleRate = AudSampleRate{44100};
-    auto audChannel = AudChannel{2};
-    auto audBitRate = AudBitRate{320000};
-    auto auEncoder = AudEnc{AudioCodecFormat::AAC_LC};
+    auto audSampleRate = AudSampleRate { 44100 };
+    auto audChannel = AudChannel { 2 };
+    auto audBitRate = AudBitRate { 320000 };
+    auto auEncoder = AudEnc { AudioCodecFormat::AAC_LC };
     recorder->Configure(audioSourceId, audSampleRate);
     recorder->Configure(audioSourceId, audChannel);
     recorder->Configure(audioSourceId, audBitRate);
     recorder->Configure(audioSourceId, auEncoder);
-    auto outFileFD = OutFd {fd};
+    auto outFileFD = OutFd { fd };
     recorder->Configure(DUMMY_SOURCE_ID, outFileFD);
     ASSERT_EQ(0, recorder->Prepare());
     ASSERT_EQ(0, recorder->Start());

@@ -372,8 +372,8 @@ void TextPickerColumnPattern::ResetOptionPropertyHeight()
             auto pickerItemHeight = 0.0;
             auto pattern = parentNode->GetPattern<TextPickerPattern>();
             CHECK_NULL_VOID(pattern);
-            pickerItemHeight = pattern->GetResizeFlag() ? pattern->GetResizePickerItemHeight()
-                                                        : pattern->GetDefaultPickerItemHeight();
+            pickerItemHeight =
+                pattern->GetResizeFlag() ? pattern->GetResizePickerItemHeight() : pattern->GetDefaultPickerItemHeight();
             int32_t itemCounts = static_cast<int32_t>(GetShowOptionCount());
             for (int32_t i = 0; i < itemCounts; i++) {
                 TextPickerOptionProperty& prop = optionProperties_[i];
@@ -746,8 +746,8 @@ void TextPickerColumnPattern::UpdateCandidateTextProperties(const RefPtr<PickerT
     }
     textLayoutProperty->UpdateFontWeight(
         textPickerLayoutProperty->GetWeight().value_or(pickerTheme->GetOptionStyle(false, false).GetFontWeight()));
-    auto fontFamilyVector = textPickerLayoutProperty->GetFontFamily().value_or(
-        pickerTheme->GetOptionStyle(false, false).GetFontFamilies());
+    auto fontFamilyVector =
+        textPickerLayoutProperty->GetFontFamily().value_or(pickerTheme->GetOptionStyle(false, false).GetFontFamilies());
     textLayoutProperty->UpdateFontFamily(fontFamilyVector.empty() ? FONT_FAMILY_DEFAULT : fontFamilyVector);
     textLayoutProperty->UpdateItalicFontStyle(
         textPickerLayoutProperty->GetFontStyle().value_or(pickerTheme->GetOptionStyle(false, false).GetFontStyle()));
@@ -778,7 +778,7 @@ void TextPickerColumnPattern::UpdateSelectedTextProperties(const RefPtr<PickerTh
 void TextPickerColumnPattern::AddAnimationTextProperties(
     uint32_t currentIndex, const RefPtr<TextLayoutProperty>& textLayoutProperty)
 {
-    TextProperties properties{};
+    TextProperties properties {};
     if (textLayoutProperty->HasFontSize()) {
         MeasureContext measureContext;
         measureContext.textContent = MEASURE_STRING;
@@ -1104,8 +1104,8 @@ void TextPickerColumnPattern::HandleDragEnd()
         return;
     }
     int32_t middleIndex = static_cast<int32_t>(GetShowOptionCount()) / HALF_NUMBER;
-    auto shiftDistance = isDownScroll_ ? optionProperties_[middleIndex].nextDistance
-                                       : optionProperties_[middleIndex].prevDistance;
+    auto shiftDistance =
+        isDownScroll_ ? optionProperties_[middleIndex].nextDistance : optionProperties_[middleIndex].prevDistance;
     auto shiftThreshold = shiftDistance / HALF_NUMBER;
     if (std::abs(scrollDelta_) >= std::abs(shiftThreshold)) {
         InnerHandleScroll(!isDownScroll_, true, false);
@@ -1162,28 +1162,31 @@ void TextPickerColumnPattern::CreateReboundAnimation(double from, double to)
     option.SetCurve(overscroller_.GetReboundCurve());
     option.SetDuration(CLICK_ANIMATION_DURATION);
     scrollProperty_->Set(from);
-    reboundAnimation_ = AnimationUtils::StartAnimation(option, [weak = AceType::WeakClaim(this), to]() {
-        auto column = weak.Upgrade();
-        CHECK_NULL_VOID(column);
-        column->scrollProperty_->Set(to);
-    }, [weak = AceType::WeakClaim(this)]() { // On Finish
-        auto column = weak.Upgrade();
-        CHECK_NULL_VOID(column);
-        if (column->isReboundInProgress_) {
-            column->isReboundInProgress_ = false;
-            column->overscroller_.Reset();
-            column->yLast_ = 0.0;
-            column->yOffset_ = 0.0;
-        }
-    });
+    reboundAnimation_ = AnimationUtils::StartAnimation(
+        option,
+        [weak = AceType::WeakClaim(this), to]() {
+            auto column = weak.Upgrade();
+            CHECK_NULL_VOID(column);
+            column->scrollProperty_->Set(to);
+        },
+        [weak = AceType::WeakClaim(this)]() { // On Finish
+            auto column = weak.Upgrade();
+            CHECK_NULL_VOID(column);
+            if (column->isReboundInProgress_) {
+                column->isReboundInProgress_ = false;
+                column->overscroller_.Reset();
+                column->yLast_ = 0.0;
+                column->yOffset_ = 0.0;
+            }
+        });
 }
 
 void TextPickerColumnPattern::ScrollOption(double delta)
 {
     scrollDelta_ = delta;
     auto midIndex = GetShowOptionCount() / HALF_NUMBER;
-    auto shiftDistance = isDownScroll_ ? optionProperties_[midIndex].nextDistance
-                                       : optionProperties_[midIndex].prevDistance;
+    auto shiftDistance =
+        isDownScroll_ ? optionProperties_[midIndex].nextDistance : optionProperties_[midIndex].prevDistance;
     distancePercent_ = delta / shiftDistance;
     auto textLinearPercent = 0.0;
     textLinearPercent = (std::abs(delta)) / (optionProperties_[midIndex].height);
@@ -1219,9 +1222,8 @@ void TextPickerColumnPattern::CalcAlgorithmOffset(double distancePercent)
     uint32_t counts = GetShowOptionCount();
 
     for (uint32_t i = 0; i < counts; i++) {
-        double distance = isDownScroll_ ? optionProperties_[i].nextDistance
-                                        : optionProperties_[i].prevDistance;
-        auto val  = std::trunc(distance * distancePercent);
+        double distance = isDownScroll_ ? optionProperties_[i].nextDistance : optionProperties_[i].prevDistance;
+        auto val = std::trunc(distance * distancePercent);
         algorithmOffset_.emplace_back(static_cast<int32_t>(val));
     }
 }
@@ -1280,8 +1282,8 @@ double TextPickerColumnPattern::GetSelectedDistance(int32_t index, int32_t nextI
     double val = 0.0;
     if (columnkind_ == TEXT) {
         if (GreatOrEqual(optionProperties_[nextIndex].fontheight, optionProperties_[nextIndex].height)) {
-            distance = (dir == ScrollDirection::UP) ?
-                - optionProperties_[nextIndex].height : optionProperties_[index].height;
+            distance =
+                (dir == ScrollDirection::UP) ? -optionProperties_[nextIndex].height : optionProperties_[index].height;
         } else {
             val = optionProperties_[index].height / HALF_NUMBER + optionProperties_[nextIndex].height -
                   optionProperties_[nextIndex].fontheight / HALF_NUMBER;
@@ -1333,7 +1335,7 @@ double TextPickerColumnPattern::GetDownCandidateDistance(int32_t index, int32_t 
             if (GreatNotEqual(optionProperties_[nextIndex].fontheight, optionProperties_[index].height)) {
                 val = val + (optionProperties_[nextIndex].fontheight - optionProperties_[index].height);
             }
-            distance = - std::round(val);
+            distance = -std::round(val);
         }
     } else {
         val = std::round((optionProperties_[index].height + optionProperties_[nextIndex].height) / HALF_NUMBER);
@@ -1469,8 +1471,8 @@ void TextPickerColumnPattern::UpdateColumnChildPosition(double offsetY)
 {
     double dragDelta = offsetY - yLast_;
     auto midIndex = GetShowOptionCount() / HALF_NUMBER;
-    auto shiftDistance = isDownScroll_ ? optionProperties_[midIndex].nextDistance
-                                       : optionProperties_[midIndex].prevDistance;
+    auto shiftDistance =
+        isDownScroll_ ? optionProperties_[midIndex].nextDistance : optionProperties_[midIndex].prevDistance;
     auto useRebound = NotLoopOptions();
     auto stopMove = SpringCurveTailMoveProcess(useRebound, dragDelta);
     offsetCurSet_ = 0.0;
@@ -1683,8 +1685,8 @@ void TextPickerColumnPattern::OnAroundButtonClick(RefPtr<EventParam> param)
 void TextPickerColumnPattern::PlayResetAnimation()
 {
     int32_t middleIndex = static_cast<int32_t>(GetShowOptionCount()) / HALF_NUMBER;
-    double shiftDistance = isDownScroll_ ? optionProperties_[middleIndex].nextDistance
-                                         : optionProperties_[middleIndex].prevDistance;
+    double shiftDistance =
+        isDownScroll_ ? optionProperties_[middleIndex].nextDistance : optionProperties_[middleIndex].prevDistance;
 
     double shiftThreshold = shiftDistance / HALF_NUMBER;
     if (std::abs(scrollDelta_) >= std::abs(shiftThreshold)) {

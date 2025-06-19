@@ -17,11 +17,9 @@
 
 namespace OHOS {
 namespace UDMF {
-File::File() : UnifiedRecord(FILE)
-{
-}
+File::File() : UnifiedRecord(FILE) {}
 
-File::File(const std::string &uri) : UnifiedRecord(FILE)
+File::File(const std::string& uri) : UnifiedRecord(FILE)
 {
     this->oriUri_ = uri;
 }
@@ -44,7 +42,7 @@ std::string File::GetUri() const
     return this->oriUri_;
 }
 
-void File::SetUri(const std::string &uri)
+void File::SetUri(const std::string& uri)
 {
     this->oriUri_ = uri;
 }
@@ -54,12 +52,12 @@ std::string File::GetRemoteUri() const
     return this->remoteUri_;
 }
 
-void File::SetRemoteUri(const std::string &uri)
+void File::SetRemoteUri(const std::string& uri)
 {
     this->remoteUri_ = uri;
 }
 
-void File::SetDetails(UDDetails &variantMap)
+void File::SetDetails(UDDetails& variantMap)
 {
     this->details_ = variantMap;
 }

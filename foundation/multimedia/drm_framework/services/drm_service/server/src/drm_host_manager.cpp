@@ -43,7 +43,7 @@ const int32_t NOT_LAZY_LOADDED = -65536;
 const int32_t TIME_IN_MS = 60000;
 
 DrmHostManager::DrmHostDeathRecipient::DrmHostDeathRecipient(
-    const sptr<DrmHostManager> &drmHostManager, std::string &name)
+    const sptr<DrmHostManager>& drmHostManager, std::string& name)
     : drmHostManager_(drmHostManager)
 {
     name_ = name;
@@ -54,22 +54,19 @@ DrmHostManager::DrmHostDeathRecipient::~DrmHostDeathRecipient()
 {
     DRM_DEBUG_LOG("~DrmHostDeathRecipient");
 }
-void DrmHostManager::OnDrmPluginDied(std::string &name)
-{
-}
-void DrmHostManager::DrmHostDeathRecipient::OnRemoteDied(const wptr<IRemoteObject> &remote)
+void DrmHostManager::OnDrmPluginDied(std::string& name) {}
+void DrmHostManager::DrmHostDeathRecipient::OnRemoteDied(const wptr<IRemoteObject>& remote)
 {
     DRM_ERR_LOG("Remote service died, do clean works.");
     drmHostManager_->ClearDeathService(name_);
 }
 
-void DrmHostManager::ClearDeathService(std::string &name)
+void DrmHostManager::ClearDeathService(std::string& name)
 {
     DRM_INFO_LOG("ClearDeathService enter.");
     std::lock_guard<std::recursive_mutex> lock(drmHostMapMutex);
     if (lazyLoadPluginInfoMap.count(name) <= 0) {
-        DRM_DEBUG_LOG("PluginCountInfo is empty, name:%{public}s",
-            name.c_str());
+        DRM_DEBUG_LOG("PluginCountInfo is empty, name:%{public}s", name.c_str());
         return;
     }
     if (lazyLoadPluginCountMap.empty()) {
@@ -82,7 +79,7 @@ void DrmHostManager::ClearDeathService(std::string &name)
     lazyLoadPluginCountMap[name] = NOT_LAZY_LOADDED;
     lazyLoadPluginTimeoutMap[name] = NOT_LAZY_LOADDED;
     for (auto it = hdiMediaKeySystemFactoryAndPluginNameMap.begin();
-        it != hdiMediaKeySystemFactoryAndPluginNameMap.end();) {
+         it != hdiMediaKeySystemFactoryAndPluginNameMap.end();) {
         if (it->second == name) {
             it = hdiMediaKeySystemFactoryAndPluginNameMap.erase(it);
         } else {
@@ -91,8 +88,7 @@ void DrmHostManager::ClearDeathService(std::string &name)
     }
 }
 
-DrmHostManager::DrmHostManager(StatusCallback *statusCallback) : statusCallback_(statusCallback)
-{}
+DrmHostManager::DrmHostManager(StatusCallback* statusCallback) : statusCallback_(statusCallback) {}
 
 DrmHostManager::~DrmHostManager()
 {
@@ -142,9 +138,10 @@ void DrmHostManager::DelayedLazyUnLoad()
         return;
     }
     for (auto pluginInfoIt = lazyLoadPluginInfoMap.begin(); pluginInfoIt != lazyLoadPluginInfoMap.end();
-        pluginInfoIt++) {
+         pluginInfoIt++) {
         DRM_DEBUG_LOG("ProcessMessage check lazy unload, name:%{public}s, Count:%{public}d,"
-            "Timeout:%{public}d", pluginInfoIt->second.c_str(), lazyLoadPluginCountMap[pluginInfoIt->first],
+                      "Timeout:%{public}d",
+            pluginInfoIt->second.c_str(), lazyLoadPluginCountMap[pluginInfoIt->first],
             lazyLoadPluginTimeoutMap[pluginInfoIt->first]);
         if (lazyLoadPluginCountMap[pluginInfoIt->first] <= NOT_LAZY_LOADDED ||
             lazyLoadPluginTimeoutMap[pluginInfoIt->first] <= NOT_LAZY_LOADDED) {
@@ -171,9 +168,8 @@ void DrmHostManager::ProcessMessage()
         int32_t counter = TIME_IN_MS;
         while (serviceThreadRunning) {
             std::unique_lock<std::mutex> queueMutexLock(queueMutex);
-            cv.wait_for(queueMutexLock, std::chrono::milliseconds(LAZY_UNLOAD_WAIT_IN_MILMINUTES), [this] {
-                return (!this->messageQueue.empty() || !this->serviceThreadRunning);
-            });
+            cv.wait_for(queueMutexLock, std::chrono::milliseconds(LAZY_UNLOAD_WAIT_IN_MILMINUTES),
+                [this] { return (!this->messageQueue.empty() || !this->serviceThreadRunning); });
             std::queue<Message> localQueue;
             localQueue.swap(messageQueue);
             queueMutexLock.unlock();
@@ -183,11 +179,11 @@ void DrmHostManager::ProcessMessage()
                 DRM_DEBUG_LOG("ProcessMessage message type:%{public}d.", message.type);
                 if (message.type == Message::UnLoadOEMCertifaicateService) {
                     std::lock_guard<std::recursive_mutex> lock(drmHostMapMutex);
-                    void *libHandle = pluginNameAndHandleMap[message.name];
+                    void* libHandle = pluginNameAndHandleMap[message.name];
                     if (libHandle != nullptr) {
                         ReleaseHandleAndKeySystemMap(libHandle);
-                        loadedLibs.erase(std::remove(loadedLibs.begin(), loadedLibs.end(), libHandle),
-                            loadedLibs.end());
+                        loadedLibs.erase(
+                            std::remove(loadedLibs.begin(), loadedLibs.end(), libHandle), loadedLibs.end());
                         DRM_DEBUG_LOG("ProcessMessage UnLoadOEMCertifaicateService success.");
                     }
                 }
@@ -205,7 +201,7 @@ void DrmHostManager::ProcessMessage()
     });
 }
 
-void DrmHostManager::ReleaseHandleAndKeySystemMap(void *handle)
+void DrmHostManager::ReleaseHandleAndKeySystemMap(void* handle)
 {
     DRM_INFO_LOG("ReleaseHandleAndKeySystemMap enter.");
     std::lock_guard<std::recursive_mutex> drmHostMapLock(drmHostMapMutex);
@@ -232,10 +228,10 @@ void DrmHostManager::ReleaseHandleAndKeySystemMap(void *handle)
     }
 }
 
-void DrmHostManager::GetOemLibraryPath(std::vector<std::string> &libsToLoad)
+void DrmHostManager::GetOemLibraryPath(std::vector<std::string>& libsToLoad)
 {
-    DIR *dir = nullptr;
-    struct dirent *entry = nullptr;
+    DIR* dir = nullptr;
+    struct dirent* entry = nullptr;
     if ((dir = opendir(OEM_CERTIFICATE_PATH)) != nullptr) {
         while ((entry = readdir(dir)) != nullptr) {
             std::string fileName = entry->d_name;
@@ -257,8 +253,8 @@ void DrmHostManager::ServiceThreadMain() __attribute__((no_sanitize("cfi")))
     DRM_INFO_LOG("ServiceThreadMain enter.");
     std::vector<std::string> libsToLoad;
     GetOemLibraryPath(libsToLoad);
-    for (const auto &libpath : libsToLoad) {
-        void *handle = dlopen(libpath.c_str(), RTLD_LAZY);
+    for (const auto& libpath : libsToLoad) {
+        void* handle = dlopen(libpath.c_str(), RTLD_LAZY);
         if (handle == nullptr) {
             continue;
         }
@@ -271,8 +267,7 @@ void DrmHostManager::ServiceThreadMain() __attribute__((no_sanitize("cfi")))
         auto SetMediaKeySystem = (SetMediaKeySystemFuncType)dlsym(handle, "SetMediaKeySystem");
         auto ThreadExitNotify = (ThreadExitNotifyFuncType)dlsym(handle, "ThreadExitNotify");
         auto StartThread = (StartThreadFuncType)dlsym(handle, "StartThread");
-        if (QueryMediaKeySystemName && IsProvisionRequired && SetMediaKeySystem && ThreadExitNotify &&
-            StartThread) {
+        if (QueryMediaKeySystemName && IsProvisionRequired && SetMediaKeySystem && ThreadExitNotify && StartThread) {
             std::string pluginName;
             int32_t ret = QueryMediaKeySystemName(pluginName);
             if (ret != DRM_OK) {
@@ -319,7 +314,7 @@ void DrmHostManager::ServiceThreadMain() __attribute__((no_sanitize("cfi")))
     ReportServiceBehaviorEvent("DRM_OEM_SERVICE", "start");
 }
 
-void DrmHostManager::UnLoadOEMCertifaicateService(std::string &name, ExtraInfo info)
+void DrmHostManager::UnLoadOEMCertifaicateService(std::string& name, ExtraInfo info)
 {
     DRM_INFO_LOG("UnLoadOEMCertifaicateService enter.");
     std::unique_lock<std::mutex> queueMutexLock(queueMutex);
@@ -332,9 +327,7 @@ void DrmHostManager::OemCertificateManager()
 {
     DRM_INFO_LOG("OemCertificateManager enter.");
     serviceThreadRunning = true;
-    serviceThread = std::thread([this] {
-        this->ServiceThreadMain();
-    });
+    serviceThread = std::thread([this] { this->ServiceThreadMain(); });
     ProcessMessage();
 }
 
@@ -352,10 +345,9 @@ void DrmHostManager::DeInit(void)
     DRM_INFO_LOG("DeInit");
 }
 
-void DrmHostManager::OnReceive(const HDI::ServiceManager::V1_0::ServiceStatus &status)
-{}
+void DrmHostManager::OnReceive(const HDI::ServiceManager::V1_0::ServiceStatus& status) {}
 
-std::string DrmHostManager::StringTrim(const std::string &str)
+std::string DrmHostManager::StringTrim(const std::string& str)
 {
     DRM_DEBUG_LOG("StringTrim enter.");
     size_t first = str.find_first_not_of(" \t\n\r");
@@ -366,7 +358,7 @@ std::string DrmHostManager::StringTrim(const std::string &str)
 }
 
 void DrmHostManager::parseLazyLoadService(
-    std::ifstream &file, std::map<std::string, std::string> &lazyLoadPluginInfoMap)
+    std::ifstream& file, std::map<std::string, std::string>& lazyLoadPluginInfoMap)
 {
     DRM_INFO_LOG("parseLazyLoadService enter.");
     std::string line;
@@ -399,7 +391,7 @@ void DrmHostManager::parseLazyLoadService(
     }
 }
 
-int32_t DrmHostManager::LoadPluginInfo(const std::string &filePath)
+int32_t DrmHostManager::LoadPluginInfo(const std::string& filePath)
 {
     DRM_INFO_LOG("LoadPluginInfo enter.");
     std::lock_guard<std::recursive_mutex> drmHostMapLock(drmHostMapMutex);
@@ -457,7 +449,7 @@ void DrmHostManager::ReleaseSevices(sptr<IMediaKeySystemFactory> drmHostServiePr
 {
     DRM_INFO_LOG("ReleaseSevices enter.");
     std::lock_guard<std::recursive_mutex> drmHostMapLock(drmHostMapMutex);
-    const sptr<IRemoteObject> &remote = OHOS::HDI::hdi_objcast<IMediaKeySystemFactory>(drmHostServieProxy);
+    const sptr<IRemoteObject>& remote = OHOS::HDI::hdi_objcast<IMediaKeySystemFactory>(drmHostServieProxy);
     if (remote != nullptr && drmHostDeathRecipientMap[drmHostServieProxy] != nullptr) {
         remote->RemoveDeathRecipient(drmHostDeathRecipientMap[drmHostServieProxy]);
         drmHostDeathRecipientMap[drmHostServieProxy] = nullptr;
@@ -465,8 +457,7 @@ void DrmHostManager::ReleaseSevices(sptr<IMediaKeySystemFactory> drmHostServiePr
     std::string name = hdiMediaKeySystemFactoryAndPluginNameMap[drmHostServieProxy];
     /* No need to release non lazy loading */
     if (lazyLoadPluginInfoMap.count(name) <= 0) {
-        DRM_DEBUG_LOG("ReleaseSevices PluginCountInfo is empty, name:%{public}s",
-            name.c_str());
+        DRM_DEBUG_LOG("ReleaseSevices PluginCountInfo is empty, name:%{public}s", name.c_str());
         return;
     }
     if (lazyLoadPluginCountMap.empty()) {
@@ -477,14 +468,13 @@ void DrmHostManager::ReleaseSevices(sptr<IMediaKeySystemFactory> drmHostServiePr
     DRM_DEBUG_LOG("Lazy unLoad plugin name:%{public}s,count:%{public}d", name.c_str(), lazyLoadPluginCountMap[name]);
     if (lazyLoadPluginCountMap[name] == 0) {
         lazyLoadPluginTimeoutMap[name] = LAZY_UNLOAD_TIME_IN_MINUTES;
-        DRM_DEBUG_LOG(
-            "ReleaseSevices device need to unload: %{public}s.", lazyLoadPluginInfoMap[name].c_str());
+        DRM_DEBUG_LOG("ReleaseSevices device need to unload: %{public}s.", lazyLoadPluginInfoMap[name].c_str());
     }
     hdiMediaKeySystemFactoryAndPluginNameMap.erase(drmHostServieProxy);
 }
 
-int32_t DrmHostManager::LazyLoadPlugin(std::string &name, std::vector<std::string> &serviceName,
-    sptr<IDeviceManager> &deviceMgr, sptr<IServiceManager> &servmgr)
+int32_t DrmHostManager::LazyLoadPlugin(std::string& name, std::vector<std::string>& serviceName,
+    sptr<IDeviceManager>& deviceMgr, sptr<IServiceManager>& servmgr)
 {
     DRM_INFO_LOG("LazyLoadPlugin enter, name:%{public}s.", name.c_str());
     deviceMgr = IDeviceManager::Get();
@@ -508,8 +498,8 @@ int32_t DrmHostManager::LazyLoadPlugin(std::string &name, std::vector<std::strin
     return DRM_OK;
 }
 
-int32_t DrmHostManager::ProcessLazyLoadPlugin(std::string &name, std::vector<std::string> &serviceName,
-    sptr<IDeviceManager> &deviceMgr, sptr<IServiceManager> &servmgr)
+int32_t DrmHostManager::ProcessLazyLoadPlugin(std::string& name, std::vector<std::string>& serviceName,
+    sptr<IDeviceManager>& deviceMgr, sptr<IServiceManager>& servmgr)
 {
     DRM_INFO_LOG("ProcessLazyLoadPlugin enter, name:%{public}s.", name.c_str());
     /*
@@ -522,25 +512,23 @@ int32_t DrmHostManager::ProcessLazyLoadPlugin(std::string &name, std::vector<std
         if (it == serviceName.end()) {
             int32_t ret = LazyLoadPlugin(name, serviceName, deviceMgr, servmgr);
             if (ret != DRM_OK) {
-                DRM_ERR_LOG("ProcessLazyLoadPlugin LazyLoadPlugin faild, return Code:%{public}d",
-                    ret);
+                DRM_ERR_LOG("ProcessLazyLoadPlugin LazyLoadPlugin faild, return Code:%{public}d", ret);
                 return DRM_SERVICE_ERROR;
             }
         }
     }
     if (serviceName.empty()) {
-        DRM_DEBUG_LOG("No DRM driver service named:%{public}s configured.",
-            name.c_str());
+        DRM_DEBUG_LOG("No DRM driver service named:%{public}s configured.", name.c_str());
         return DRM_SERVICE_ERROR;
     }
     return DRM_OK;
 }
 
-int32_t DrmHostManager::ProcessLazyLoadInfomation(std::string &name, sptr<IMediaKeySystemFactory> &drmHostServieProxy)
+int32_t DrmHostManager::ProcessLazyLoadInfomation(std::string& name, sptr<IMediaKeySystemFactory>& drmHostServieProxy)
 {
     DRM_INFO_LOG("ProcessLazyLoadInfomation enter, name:%{public}s.", name.c_str());
     drmHostDeathRecipientMap[drmHostServieProxy] = new DrmHostDeathRecipient(this, name);
-    const sptr<IRemoteObject> &remote = OHOS::HDI::hdi_objcast<IMediaKeySystemFactory>(drmHostServieProxy);
+    const sptr<IRemoteObject>& remote = OHOS::HDI::hdi_objcast<IMediaKeySystemFactory>(drmHostServieProxy);
     if (remote != nullptr && drmHostDeathRecipientMap[drmHostServieProxy] != nullptr) {
         bool result = remote->AddDeathRecipient(drmHostDeathRecipientMap[drmHostServieProxy]);
         if (!result) {
@@ -553,14 +541,13 @@ int32_t DrmHostManager::ProcessLazyLoadInfomation(std::string &name, sptr<IMedia
     if (!lazyLoadPluginCountMap.empty()) {
         lazyLoadPluginCountMap[name]++;
         hdiMediaKeySystemFactoryAndPluginNameMap[drmHostServieProxy] = name;
-        DRM_DEBUG_LOG("Lazy load plugin name:%{public}s,count:%{public}d",
-            name.c_str(), lazyLoadPluginCountMap[name]);
+        DRM_DEBUG_LOG("Lazy load plugin name:%{public}s,count:%{public}d", name.c_str(), lazyLoadPluginCountMap[name]);
     }
     return DRM_OK;
 }
 
-int32_t DrmHostManager::GetServices(std::string &name, bool *isSurpported,
-    sptr<IMediaKeySystemFactory> &drmHostServieProxys)
+int32_t DrmHostManager::GetServices(
+    std::string& name, bool* isSurpported, sptr<IMediaKeySystemFactory>& drmHostServieProxys)
 {
     DRM_INFO_LOG("GetServices enter, name:%{public}s.", name.c_str());
     std::lock_guard<std::recursive_mutex> drmHostMapLock(drmHostMapMutex);
@@ -607,14 +594,13 @@ int32_t DrmHostManager::GetServices(std::string &name, bool *isSurpported,
 
     if (lazyLoadPluginCountMap[name] == 0 && deviceMgr != nullptr) {
         lazyLoadPluginTimeoutMap[name] = LAZY_UNLOAD_TIME_IN_MINUTES;
-        DRM_ERR_LOG("GetServices error, serive unsupported, unload device name:%{public}s",
-            name.c_str());
+        DRM_ERR_LOG("GetServices error, serive unsupported, unload device name:%{public}s", name.c_str());
         return DRM_SERVICE_ERROR;
     }
     return DRM_OK;
 }
 
-int32_t DrmHostManager::IsMediaKeySystemSupported(std::string &name, bool *isSurpported)
+int32_t DrmHostManager::IsMediaKeySystemSupported(std::string& name, bool* isSurpported)
 {
     DRM_INFO_LOG("IsMediaKeySystemSupported one parameter enter, name:%{public}s.", name.c_str());
     sptr<IMediaKeySystemFactory> drmHostServieProxys;
@@ -630,11 +616,9 @@ int32_t DrmHostManager::IsMediaKeySystemSupported(std::string &name, bool *isSur
     return DRM_OK;
 }
 
-int32_t DrmHostManager::IsMediaKeySystemSupported(std::string &name, std::string &mimeType, bool *isSurpported)
+int32_t DrmHostManager::IsMediaKeySystemSupported(std::string& name, std::string& mimeType, bool* isSurpported)
 {
-    DRM_INFO_LOG(
-        "IsMediaKeySystemSupported two parameters enter, name:%{public}s, mimeType:%{public}s.",
-        name.c_str(),
+    DRM_INFO_LOG("IsMediaKeySystemSupported two parameters enter, name:%{public}s, mimeType:%{public}s.", name.c_str(),
         mimeType.c_str());
     sptr<IMediaKeySystemFactory> drmHostServieProxys;
     /* Lock will be released when lock goes out of scope */
@@ -660,13 +644,11 @@ int32_t DrmHostManager::IsMediaKeySystemSupported(std::string &name, std::string
 }
 
 int32_t DrmHostManager::IsMediaKeySystemSupported(
-    std::string &name, std::string &mimeType, int32_t securityLevel, bool *isSurpported)
+    std::string& name, std::string& mimeType, int32_t securityLevel, bool* isSurpported)
 {
     DRM_INFO_LOG("IsMediaKeySystemSupported three parameters enter, name:%{public}s, "
                  "mimeType:%{public}s, securityLevel:%{public}d.",
-        name.c_str(),
-        mimeType.c_str(),
-        securityLevel);
+        name.c_str(), mimeType.c_str(), securityLevel);
     std::lock_guard<std::recursive_mutex> drmHostMapLock(drmHostMapMutex);
     sptr<IMediaKeySystemFactory> drmHostServieProxys;
     /* Lock will be released when lock goes out of scope */
@@ -691,7 +673,7 @@ int32_t DrmHostManager::IsMediaKeySystemSupported(
     return DRM_OK;
 }
 
-void DrmHostManager::ReleaseMediaKeySystem(sptr<IMediaKeySystem> &hdiMediaKeySystem)
+void DrmHostManager::ReleaseMediaKeySystem(sptr<IMediaKeySystem>& hdiMediaKeySystem)
 {
     DRM_INFO_LOG("ReleaseMediaKeySystem enter.");
     std::lock_guard<std::recursive_mutex> drmHostMapLock(drmHostMapMutex);
@@ -704,7 +686,7 @@ void DrmHostManager::ReleaseMediaKeySystem(sptr<IMediaKeySystem> &hdiMediaKeySys
     hdiMediaKeySystemAndFactoryMap.erase(hdiMediaKeySystem);
 }
 
-int32_t DrmHostManager::CreateMediaKeySystem(std::string &name, sptr<IMediaKeySystem> &hdiMediaKeySystem)
+int32_t DrmHostManager::CreateMediaKeySystem(std::string& name, sptr<IMediaKeySystem>& hdiMediaKeySystem)
 {
     DRM_INFO_LOG("CreateMediaKeySystem enter.");
     /* Lock will be released when lock goes out of scope */
@@ -728,7 +710,7 @@ int32_t DrmHostManager::CreateMediaKeySystem(std::string &name, sptr<IMediaKeySy
     return DRM_OK;
 }
 
-int32_t DrmHostManager::GetMediaKeySystemUuid(std::string &name, std::string &uuid)
+int32_t DrmHostManager::GetMediaKeySystemUuid(std::string& name, std::string& uuid)
 {
     DRM_INFO_LOG("GetMediaKeySystemUuid enter.");
     bool isSurpported = false;
@@ -750,7 +732,7 @@ int32_t DrmHostManager::GetMediaKeySystemUuid(std::string &name, std::string &uu
     return DRM_OK;
 }
 
-int32_t DrmHostManager::GetMediaKeySystems(std::map<std::string, std::string> &mediaKeySystemDescription)
+int32_t DrmHostManager::GetMediaKeySystems(std::map<std::string, std::string>& mediaKeySystemDescription)
 {
     DRM_INFO_LOG("GetMediaKeySystems enter.");
     std::lock_guard<std::recursive_mutex> drmHostMapLock(drmHostMapMutex);
@@ -820,5 +802,5 @@ int32_t DrmHostManager::InitGetMediaKeySystems()
     }
     return DRM_OK;
 }
-}  // namespace DrmStandard
-}  // namespace OHOS
+} // namespace DrmStandard
+} // namespace OHOS

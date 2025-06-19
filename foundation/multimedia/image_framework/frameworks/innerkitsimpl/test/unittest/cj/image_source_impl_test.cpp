@@ -53,7 +53,7 @@ HWTEST_F(ImageSourceImplTest, ImageSourceImplTest001, TestSize.Level3)
     imageSource = ImageSourceImpl::CreateImageSource(fd, offset, length, opts, errCode);
     ASSERT_EQ(imageSource, nullptr);
     const uint32_t size = 10;
-    uint8_t data[size] = {0};
+    uint8_t data[size] = { 0 };
     imageSource = ImageSourceImpl::CreateImageSource(&data[0], size, &errCode);
     ASSERT_NE(imageSource, nullptr);
     imageSource = ImageSourceImpl::CreateImageSourceWithOption(&data[0], size, opts, &errCode);
@@ -76,7 +76,7 @@ HWTEST_F(ImageSourceImplTest, ImageSourceImplTest002, TestSize.Level3)
     ImageSourceImpl imageSourceImpl(std::move(imageSource));
     ImageInfo imageInfo;
     imageSourceImpl.GetImageInfo(0, imageInfo);
-    std::set<std::string> formats{};
+    std::set<std::string> formats {};
     imageSourceImpl.GetSupportedFormats(formats);
     std::string key = "key";
     std::string value = "value";
@@ -125,7 +125,7 @@ HWTEST_F(ImageSourceImplTest, ImageSourceImplTest003, TestSize.Level3)
     ImageSourceImpl imageSourceImplNull(nullptr);
     ImageInfo imageInfo;
     imageSourceImplNull.GetImageInfo(0, imageInfo);
-    std::set<std::string> formats{};
+    std::set<std::string> formats {};
     imageSourceImplNull.GetSupportedFormats(formats);
     uint32_t errorCode = 0;
     imageSourceImplNull.GetFrameCount(errorCode);
@@ -140,5 +140,5 @@ HWTEST_F(ImageSourceImplTest, ImageSourceImplTest003, TestSize.Level3)
     imageSourceImplNull.Release();
     GTEST_LOG_(INFO) << "ImageSourceImplTest: ImageSourceImplTest003 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

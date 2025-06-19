@@ -23,9 +23,9 @@ namespace NetsysNative {
 namespace {
 using namespace OHOS::NetManagerStandard;
 } // namespace
-NetDiagCallbackProxy::NetDiagCallbackProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<INetDiagCallback>(impl) {}
+NetDiagCallbackProxy::NetDiagCallbackProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<INetDiagCallback>(impl) {}
 
-int32_t NetDiagCallbackProxy::OnNotifyPingResult(const NetDiagPingResult &pingResult)
+int32_t NetDiagCallbackProxy::OnNotifyPingResult(const NetDiagPingResult& pingResult)
 {
     NETNATIVE_LOGI("Proxy OnNotifyPingResult");
     MessageParcel data;

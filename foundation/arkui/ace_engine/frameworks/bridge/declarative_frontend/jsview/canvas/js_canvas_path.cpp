@@ -146,8 +146,8 @@ void JSCanvasPath::JsPath2DEllipse(const JSCallbackInfo& info)
         bool anticlockwise = false;
         info.GetBooleanArg(7, anticlockwise);
         double density = GetDensity();
-        path2d_->Ellipse(x * density, y * density, radiusX * density, radiusY * density, rotation,
-            startAngle, endAngle, anticlockwise);
+        path2d_->Ellipse(x * density, y * density, radiusX * density, radiusY * density, rotation, startAngle, endAngle,
+            anticlockwise);
         SetPathSize(info);
     }
 }
@@ -184,8 +184,7 @@ void JSCanvasPath::SetPathSize(const JSCallbackInfo& info)
         CHECK_NULL_VOID(vm);
         panda::CopyableGlobal<ObjectRef> pathCmdObj = panda::CopyableGlobal<ObjectRef>(pathCmdObj_);
         if (!pathCmdObj.IsEmpty()) {
-            pathCmdObj->SetNativePointerField(
-                vm, 0, nullptr, &JSCanvasPath::DestructorInterceptor, nullptr,
+            pathCmdObj->SetNativePointerField(vm, 0, nullptr, &JSCanvasPath::DestructorInterceptor, nullptr,
                 (pathSize - lastPathSize_) * sizeof(std::pair<PathCmd, PathArgs>));
             lastPathSize_ = pathSize;
         }

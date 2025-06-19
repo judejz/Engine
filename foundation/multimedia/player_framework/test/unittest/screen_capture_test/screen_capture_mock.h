@@ -36,7 +36,7 @@
 namespace OHOS {
 namespace Media {
 namespace ScreenCaptureTestParam {
-    constexpr uint32_t RECORDER_TIME = 2;
+constexpr uint32_t RECORDER_TIME = 2;
 } // namespace ScreenCaptureTestParam
 
 class ScreenCaptureCallBackMock : public NoCopyable {
@@ -45,18 +45,18 @@ public:
     virtual void OnAudioBufferAvailable(bool isReady, AudioCaptureSourceType type) = 0;
     virtual void OnVideoBufferAvailable(bool isReady) = 0;
     virtual void OnStateChange(AVScreenCaptureStateCode stateCode) = 0;
-    virtual void OnError(int32_t errorCode, void *userData)
+    virtual void OnError(int32_t errorCode, void* userData)
     {
         (void)errorCode;
         (void)userData;
     }
-    virtual void OnBufferAvailable(const std::shared_ptr<AVBuffer> buffer,
-        AVScreenCaptureBufferType bufferType, int64_t timestamp) = 0;
+    virtual void OnBufferAvailable(
+        const std::shared_ptr<AVBuffer> buffer, AVScreenCaptureBufferType bufferType, int64_t timestamp) = 0;
 };
 
 class ScreenCaptureMonitorListenerMock : public ScreenCaptureMonitor::ScreenCaptureMonitorListener {
 public:
-    ScreenCaptureMonitorListenerMock(std::string name):name_(name) {}
+    ScreenCaptureMonitorListenerMock(std::string name) : name_(name) {}
     ~ScreenCaptureMonitorListenerMock() = default;
     void OnScreenCaptureStarted(int32_t pid) override;
     void OnScreenCaptureFinished(int32_t pid) override;
@@ -79,13 +79,13 @@ public:
     virtual int32_t Release() = 0;
     virtual int32_t SetMicrophoneEnabled(bool isMicrophone) = 0;
     virtual int32_t SetCanvasRotation(bool canvasRotation) = 0;
-    virtual int32_t SkipPrivacyMode(int32_t *windowIDs, int32_t windowCount) = 0;
+    virtual int32_t SkipPrivacyMode(int32_t* windowIDs, int32_t windowCount) = 0;
     virtual int32_t ResizeCanvas(int32_t width, int32_t height) = 0;
-    virtual int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer, AudioCaptureSourceType type) = 0;
-    virtual sptr<OHOS::SurfaceBuffer> AcquireVideoBuffer(int32_t &fence, int64_t &timestamp, OHOS::Rect &damage) = 0;
+    virtual int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer>& audioBuffer, AudioCaptureSourceType type) = 0;
+    virtual sptr<OHOS::SurfaceBuffer> AcquireVideoBuffer(int32_t& fence, int64_t& timestamp, OHOS::Rect& damage) = 0;
     virtual int32_t ReleaseAudioBuffer(AudioCaptureSourceType type) = 0;
     virtual int32_t ReleaseVideoBuffer() = 0;
-    virtual int32_t ExcludeWindowContent(int32_t *windowIDs, int32_t windowCount) = 0;
+    virtual int32_t ExcludeWindowContent(int32_t* windowIDs, int32_t windowCount) = 0;
     virtual int32_t ExcludeAudioContent(AVScreenCaptureFilterableAudioContent audioType) = 0;
     virtual bool IsErrorCallBackEnabled()
     {
@@ -104,6 +104,7 @@ public:
 class __attribute__((visibility("default"))) ScreenCaptureMockFactory {
 public:
     static std::shared_ptr<ScreenCaptureMock> CreateScreenCapture();
+
 private:
     ScreenCaptureMockFactory() = delete;
     ~ScreenCaptureMockFactory() = delete;

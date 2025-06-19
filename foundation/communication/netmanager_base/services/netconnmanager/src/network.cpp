@@ -33,36 +33,32 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 // hisysevent error messgae
-constexpr const char *ERROR_MSG_CREATE_PHYSICAL_NETWORK_FAILED = "Create physical network failed, net id:";
-constexpr const char *ERROR_MSG_CREATE_VIRTUAL_NETWORK_FAILED = "Create virtual network failed, net id:";
-constexpr const char *ERROR_MSG_ADD_NET_INTERFACE_FAILED = "Add network interface failed";
-constexpr const char *ERROR_MSG_REMOVE_NET_INTERFACE_FAILED = "Remove network interface failed";
-constexpr const char *ERROR_MSG_DELETE_NET_IP_ADDR_FAILED = "Delete network ip address failed";
-constexpr const char *ERROR_MSG_ADD_NET_IP_ADDR_FAILED = "Add network ip address failed";
-constexpr const char *ERROR_MSG_REMOVE_NET_ROUTES_FAILED = "Remove network routes failed";
-constexpr const char *ERROR_MSG_ADD_NET_ROUTES_FAILED = "Add network routes failed";
-constexpr const char *ERROR_MSG_UPDATE_NET_ROUTES_FAILED = "Update netlink routes failed,routes list is empty";
-constexpr const char *ERROR_MSG_SET_NET_RESOLVER_FAILED = "Set network resolver config failed";
-constexpr const char *ERROR_MSG_UPDATE_NET_DNSES_FAILED = "Update netlink dns failed,dns list is empty";
-constexpr const char *ERROR_MSG_SET_NET_MTU_FAILED = "Set netlink interface mtu failed";
-constexpr const char *ERROR_MSG_SET_NET_TCP_BUFFER_SIZE_FAILED = "Set netlink tcp buffer size failed";
-constexpr const char *ERROR_MSG_UPDATE_STATS_CACHED = "force update kernel map stats cached failed";
-constexpr const char *ERROR_MSG_SET_DEFAULT_NETWORK_FAILED = "Set default network failed";
-constexpr const char *ERROR_MSG_CLEAR_DEFAULT_NETWORK_FAILED = "Clear default network failed";
-constexpr const char *LOCAL_ROUTE_NEXT_HOP = "0.0.0.0";
-constexpr const char *LOCAL_ROUTE_IPV6_DESTINATION = "::";
+constexpr const char* ERROR_MSG_CREATE_PHYSICAL_NETWORK_FAILED = "Create physical network failed, net id:";
+constexpr const char* ERROR_MSG_CREATE_VIRTUAL_NETWORK_FAILED = "Create virtual network failed, net id:";
+constexpr const char* ERROR_MSG_ADD_NET_INTERFACE_FAILED = "Add network interface failed";
+constexpr const char* ERROR_MSG_REMOVE_NET_INTERFACE_FAILED = "Remove network interface failed";
+constexpr const char* ERROR_MSG_DELETE_NET_IP_ADDR_FAILED = "Delete network ip address failed";
+constexpr const char* ERROR_MSG_ADD_NET_IP_ADDR_FAILED = "Add network ip address failed";
+constexpr const char* ERROR_MSG_REMOVE_NET_ROUTES_FAILED = "Remove network routes failed";
+constexpr const char* ERROR_MSG_ADD_NET_ROUTES_FAILED = "Add network routes failed";
+constexpr const char* ERROR_MSG_UPDATE_NET_ROUTES_FAILED = "Update netlink routes failed,routes list is empty";
+constexpr const char* ERROR_MSG_SET_NET_RESOLVER_FAILED = "Set network resolver config failed";
+constexpr const char* ERROR_MSG_UPDATE_NET_DNSES_FAILED = "Update netlink dns failed,dns list is empty";
+constexpr const char* ERROR_MSG_SET_NET_MTU_FAILED = "Set netlink interface mtu failed";
+constexpr const char* ERROR_MSG_SET_NET_TCP_BUFFER_SIZE_FAILED = "Set netlink tcp buffer size failed";
+constexpr const char* ERROR_MSG_UPDATE_STATS_CACHED = "force update kernel map stats cached failed";
+constexpr const char* ERROR_MSG_SET_DEFAULT_NETWORK_FAILED = "Set default network failed";
+constexpr const char* ERROR_MSG_CLEAR_DEFAULT_NETWORK_FAILED = "Clear default network failed";
+constexpr const char* LOCAL_ROUTE_NEXT_HOP = "0.0.0.0";
+constexpr const char* LOCAL_ROUTE_IPV6_DESTINATION = "::";
 constexpr int32_t ERRNO_EADDRNOTAVAIL = -99;
 } // namespace
 
-Network::Network(int32_t netId, uint32_t supplierId, const NetDetectionHandler &handler, NetBearType bearerType,
-                 const std::shared_ptr<NetConnEventHandler> &eventHandler)
-    : netId_(netId),
-      supplierId_(supplierId),
-      netCallback_(handler),
-      netSupplierType_(bearerType),
+Network::Network(int32_t netId, uint32_t supplierId, const NetDetectionHandler& handler, NetBearType bearerType,
+    const std::shared_ptr<NetConnEventHandler>& eventHandler)
+    : netId_(netId), supplierId_(supplierId), netCallback_(handler), netSupplierType_(bearerType),
       eventHandler_(eventHandler)
-{
-}
+{}
 
 int32_t Network::GetNetId() const
 {
@@ -74,7 +70,7 @@ uint32_t Network::GetSupplierId() const
     return supplierId_;
 }
 
-bool Network::operator==(const Network &network) const
+bool Network::operator==(const Network& network) const
 {
     return netId_ == network.netId_;
 }
@@ -130,7 +126,7 @@ bool Network::CreateVirtualNetwork()
     return true;
 }
 
-bool Network::IsAddrInOtherNetwork(const INetAddr &netAddr)
+bool Network::IsAddrInOtherNetwork(const INetAddr& netAddr)
 {
     return NetConnServiceIface().IsAddrInOtherNetwork(netLinkInfo_.ifaceName_, netId_, netAddr);
 }
@@ -154,18 +150,17 @@ bool Network::ReleaseBasicNetwork()
     NETMGR_LOG_D("Destroy physical network");
     StopNetDetection();
     std::string netCapabilities = GetNetCapabilitiesAsString(supplierId_);
-    NETMGR_LOG_D("ReleaseBasicNetwork supplierId %{public}u, netId %{public}d, netCapabilities %{public}s",
-        supplierId_, netId_, netCapabilities.c_str());
+    NETMGR_LOG_D("ReleaseBasicNetwork supplierId %{public}u, netId %{public}d, netCapabilities %{public}s", supplierId_,
+        netId_, netCapabilities.c_str());
     if (!IsIfaceNameInUse()) {
-        for (const auto &inetAddr : netLinkInfo_.netAddrList_) {
+        for (const auto& inetAddr : netLinkInfo_.netAddrList_) {
             int32_t prefixLen = inetAddr.prefixlen_ == 0 ? Ipv4PrefixLen(inetAddr.netMask_) : inetAddr.prefixlen_;
-            NetsysController::GetInstance().DelInterfaceAddress(netLinkInfo_.ifaceName_, inetAddr.address_,
-                                                                prefixLen);
+            NetsysController::GetInstance().DelInterfaceAddress(netLinkInfo_.ifaceName_, inetAddr.address_, prefixLen);
         }
-        for (const auto &route : netLinkInfo_.routeList_) {
+        for (const auto& route : netLinkInfo_.routeList_) {
             auto destAddress = route.destination_.address_ + "/" + std::to_string(route.destination_.prefixlen_);
-            NetsysController::GetInstance().NetworkRemoveRoute(netId_, route.iface_, destAddress,
-                                                               route.gateway_.address_);
+            NetsysController::GetInstance().NetworkRemoveRoute(
+                netId_, route.iface_, destAddress, route.gateway_.address_);
             if (route.destination_.address_ != LOCAL_ROUTE_NEXT_HOP &&
                 route.destination_.address_ != LOCAL_ROUTE_IPV6_DESTINATION) {
                 auto family = GetAddrFamily(route.destination_.address_);
@@ -174,10 +169,10 @@ bool Network::ReleaseBasicNetwork()
             }
         }
     } else {
-        for (const auto &inetAddr : netLinkInfo_.netAddrList_) {
+        for (const auto& inetAddr : netLinkInfo_.netAddrList_) {
             int32_t prefixLen = inetAddr.prefixlen_ == 0 ? Ipv4PrefixLen(inetAddr.netMask_) : inetAddr.prefixlen_;
-            NetsysController::GetInstance().DelInterfaceAddress(netLinkInfo_.ifaceName_, inetAddr.address_,
-                                                                prefixLen, netCapabilities);
+            NetsysController::GetInstance().DelInterfaceAddress(
+                netLinkInfo_.ifaceName_, inetAddr.address_, prefixLen, netCapabilities);
         }
     }
     NetsysController::GetInstance().NetworkRemoveInterface(netId_, netLinkInfo_.ifaceName_);
@@ -192,7 +187,7 @@ bool Network::ReleaseVirtualNetwork()
 {
     NETMGR_LOG_D("Enter release virtual network");
     if (isVirtualCreated_) {
-        for (const auto &inetAddr : netLinkInfo_.netAddrList_) {
+        for (const auto& inetAddr : netLinkInfo_.netAddrList_) {
             int32_t prefixLen = inetAddr.prefixlen_;
             if (prefixLen == 0) {
                 prefixLen = Ipv4PrefixLen(inetAddr.netMask_);
@@ -208,7 +203,7 @@ bool Network::ReleaseVirtualNetwork()
     return true;
 }
 
-bool Network::UpdateNetLinkInfo(const NetLinkInfo &netLinkInfo)
+bool Network::UpdateNetLinkInfo(const NetLinkInfo& netLinkInfo)
 {
     NETMGR_LOG_D("update net link information process");
     UpdateStatsCached(netLinkInfo);
@@ -260,7 +255,7 @@ std::string Network::GetIdent() const
     return netLinkInfo_.ident_;
 }
 
-void Network::UpdateInterfaces(const NetLinkInfo &newNetLinkInfo)
+void Network::UpdateInterfaces(const NetLinkInfo& newNetLinkInfo)
 {
     NETMGR_LOG_D("Network UpdateInterfaces in.");
     if (newNetLinkInfo.ifaceName_ == netLinkInfo_.ifaceName_) {
@@ -286,12 +281,12 @@ void Network::UpdateInterfaces(const NetLinkInfo &newNetLinkInfo)
     NETMGR_LOG_D("Network UpdateInterfaces out.");
 }
 
-void Network::UpdateIpAddrs(const NetLinkInfo &newNetLinkInfo)
+void Network::UpdateIpAddrs(const NetLinkInfo& newNetLinkInfo)
 {
     // netLinkInfo_ represents the old, netLinkInfo represents the new
     // Update: remove old Ips first, then add the new Ips
     NETMGR_LOG_I("UpdateIpAddrs, old ip addrs size: [%{public}zu]", netLinkInfo_.netAddrList_.size());
-    for (const auto &inetAddr : netLinkInfo_.netAddrList_) {
+    for (const auto& inetAddr : netLinkInfo_.netAddrList_) {
         if (IsAddrInOtherNetwork(inetAddr)) {
             continue;
         }
@@ -311,9 +306,9 @@ void Network::UpdateIpAddrs(const NetLinkInfo &newNetLinkInfo)
         }
 
         if ((ret == ERRNO_EADDRNOTAVAIL) || (ret == 0)) {
-            NETMGR_LOG_W("remove route info of ip address:[%{public}s]",
-                CommonUtils::ToAnonymousIp(inetAddr.address_).c_str());
-            netLinkInfo_.routeList_.remove_if([family](const Route &route) {
+            NETMGR_LOG_W(
+                "remove route info of ip address:[%{public}s]", CommonUtils::ToAnonymousIp(inetAddr.address_).c_str());
+            netLinkInfo_.routeList_.remove_if([family](const Route& route) {
                 INetAddr::IpType addrFamily = INetAddr::IpType::UNKNOWN;
                 if (family == AF_INET) {
                     addrFamily = INetAddr::IpType::IPV4;
@@ -328,43 +323,43 @@ void Network::UpdateIpAddrs(const NetLinkInfo &newNetLinkInfo)
     HandleUpdateIpAddrs(newNetLinkInfo);
 }
 
-void Network::HandleUpdateIpAddrs(const NetLinkInfo &newNetLinkInfo)
+void Network::HandleUpdateIpAddrs(const NetLinkInfo& newNetLinkInfo)
 {
     NETMGR_LOG_I("HandleUpdateIpAddrs, new ip addrs size: [%{public}zu]", newNetLinkInfo.netAddrList_.size());
-    for (const auto &inetAddr : newNetLinkInfo.netAddrList_) {
+    for (const auto& inetAddr : newNetLinkInfo.netAddrList_) {
         if (IsAddrInOtherNetwork(inetAddr)) {
             continue;
         }
         if (netLinkInfo_.HasNetAddr(inetAddr)) {
             NETMGR_LOG_W("Same ip address:[%{public}s], there is no need to add it again",
-                         CommonUtils::ToAnonymousIp(inetAddr.address_).c_str());
+                CommonUtils::ToAnonymousIp(inetAddr.address_).c_str());
             continue;
         }
         auto family = GetAddrFamily(inetAddr.address_);
         auto prefixLen = inetAddr.prefixlen_ ? static_cast<int32_t>(inetAddr.prefixlen_)
                                              : ((family == AF_INET6) ? Ipv6PrefixLen(inetAddr.netMask_)
                                                                      : Ipv4PrefixLen(inetAddr.netMask_));
-        if (NETMANAGER_SUCCESS != NetsysController::GetInstance().AddInterfaceAddress(newNetLinkInfo.ifaceName_,
-                                                                                      inetAddr.address_, prefixLen)) {
+        if (NETMANAGER_SUCCESS != NetsysController::GetInstance().AddInterfaceAddress(
+                                      newNetLinkInfo.ifaceName_, inetAddr.address_, prefixLen)) {
             SendSupplierFaultHiSysEvent(FAULT_UPDATE_NETLINK_INFO_FAILED, ERROR_MSG_ADD_NET_IP_ADDR_FAILED);
         }
     }
 }
 
-void Network::UpdateRoutes(const NetLinkInfo &newNetLinkInfo)
+void Network::UpdateRoutes(const NetLinkInfo& newNetLinkInfo)
 {
     // netLinkInfo_ contains the old routes info, netLinkInfo contains the new routes info
     // Update: remove old routes first, then add the new routes
     NETMGR_LOG_D("UpdateRoutes, old routes: [%{public}s]", netLinkInfo_.ToStringRoute("").c_str());
-    for (const auto &route : netLinkInfo_.routeList_) {
+    for (const auto& route : netLinkInfo_.routeList_) {
         if (newNetLinkInfo.HasRoute(route)) {
             NETMGR_LOG_W("Same route:[%{public}s]  ifo, there is not need to be deleted",
-                         CommonUtils::ToAnonymousIp(route.destination_.address_).c_str());
+                CommonUtils::ToAnonymousIp(route.destination_.address_).c_str());
             continue;
         }
         std::string destAddress = route.destination_.address_ + "/" + std::to_string(route.destination_.prefixlen_);
-        auto ret = NetsysController::GetInstance().NetworkRemoveRoute(netId_, route.iface_, destAddress,
-                                                                      route.gateway_.address_);
+        auto ret = NetsysController::GetInstance().NetworkRemoveRoute(
+            netId_, route.iface_, destAddress, route.gateway_.address_);
         int32_t res = NETMANAGER_SUCCESS;
         if (netSupplierType_ != BEARER_VPN && route.destination_.address_ != LOCAL_ROUTE_NEXT_HOP &&
             route.destination_.address_ != LOCAL_ROUTE_IPV6_DESTINATION) {
@@ -378,10 +373,10 @@ void Network::UpdateRoutes(const NetLinkInfo &newNetLinkInfo)
     }
 
     NETMGR_LOG_D("UpdateRoutes, new routes: [%{public}s]", newNetLinkInfo.ToStringRoute("").c_str());
-    for (const auto &route : newNetLinkInfo.routeList_) {
+    for (const auto& route : newNetLinkInfo.routeList_) {
         if (netLinkInfo_.HasRoute(route)) {
             NETMGR_LOG_W("Same route:[%{public}s]  ifo, there is no need to add it again",
-                         CommonUtils::ToAnonymousIp(route.destination_.address_).c_str());
+                CommonUtils::ToAnonymousIp(route.destination_.address_).c_str());
             continue;
         }
 
@@ -405,13 +400,13 @@ void Network::UpdateRoutes(const NetLinkInfo &newNetLinkInfo)
     }
 }
 
-void Network::UpdateDns(const NetLinkInfo &netLinkInfo)
+void Network::UpdateDns(const NetLinkInfo& netLinkInfo)
 {
     NETMGR_LOG_D("Network UpdateDns in.");
     std::vector<std::string> servers;
     std::vector<std::string> domains;
     std::stringstream ss;
-    for (const auto &dns : netLinkInfo.dnsList_) {
+    for (const auto& dns : netLinkInfo.dnsList_) {
         servers.emplace_back(dns.address_);
         domains.emplace_back(dns.hostName_);
         ss << '[' << CommonUtils::ToAnonymousIp(dns.address_).c_str() << ']';
@@ -428,7 +423,7 @@ void Network::UpdateDns(const NetLinkInfo &netLinkInfo)
     }
 }
 
-void Network::UpdateMtu(const NetLinkInfo &netLinkInfo)
+void Network::UpdateMtu(const NetLinkInfo& netLinkInfo)
 {
     NETMGR_LOG_D("Network UpdateMtu in.");
     if (netLinkInfo.mtu_ == netLinkInfo_.mtu_) {
@@ -443,7 +438,7 @@ void Network::UpdateMtu(const NetLinkInfo &netLinkInfo)
     NETMGR_LOG_D("Network UpdateMtu out.");
 }
 
-void Network::UpdateTcpBufferSize(const NetLinkInfo &netLinkInfo)
+void Network::UpdateTcpBufferSize(const NetLinkInfo& netLinkInfo)
 {
     NETMGR_LOG_D("Network UpdateTcpBufferSize in.");
     if (netLinkInfo.tcpBufferSizes_ == netLinkInfo_.tcpBufferSizes_) {
@@ -457,7 +452,7 @@ void Network::UpdateTcpBufferSize(const NetLinkInfo &netLinkInfo)
     NETMGR_LOG_D("Network UpdateTcpBufferSize out.");
 }
 
-void Network::UpdateStatsCached(const NetLinkInfo &netLinkInfo)
+void Network::UpdateStatsCached(const NetLinkInfo& netLinkInfo)
 {
     NETMGR_LOG_D("Network UpdateStatsCached in.");
     if (netLinkInfo.ifaceName_ == netLinkInfo_.ifaceName_ && netLinkInfo.ident_ == netLinkInfo_.ident_) {
@@ -471,7 +466,7 @@ void Network::UpdateStatsCached(const NetLinkInfo &netLinkInfo)
     NETMGR_LOG_D("Network UpdateStatsCached out.");
 }
 
-void Network::RegisterNetDetectionCallback(const sptr<INetDetectionCallback> &callback)
+void Network::RegisterNetDetectionCallback(const sptr<INetDetectionCallback>& callback)
 {
     NETMGR_LOG_I("Enter RNDCB");
     if (callback == nullptr) {
@@ -479,7 +474,7 @@ void Network::RegisterNetDetectionCallback(const sptr<INetDetectionCallback> &ca
         return;
     }
 
-    for (const auto &iter : netDetectionRetCallback_) {
+    for (const auto& iter : netDetectionRetCallback_) {
         if (callback->AsObject().GetRefPtr() == iter->AsObject().GetRefPtr()) {
             NETMGR_LOG_D("netDetectionRetCallback_ had this callback");
             return;
@@ -489,7 +484,7 @@ void Network::RegisterNetDetectionCallback(const sptr<INetDetectionCallback> &ca
     netDetectionRetCallback_.emplace_back(callback);
 }
 
-int32_t Network::UnRegisterNetDetectionCallback(const sptr<INetDetectionCallback> &callback)
+int32_t Network::UnRegisterNetDetectionCallback(const sptr<INetDetectionCallback>& callback)
 {
     NETMGR_LOG_I("Enter URNDCB");
     if (callback == nullptr) {
@@ -522,7 +517,7 @@ void Network::StartNetDetection(bool needReport)
     }
 }
 
-void Network::SetNetCaps(const std::set<NetCap> &netCaps)
+void Network::SetNetCaps(const std::set<NetCap>& netCaps)
 {
     netCaps_ = netCaps;
 }
@@ -576,7 +571,7 @@ void Network::InitNetMonitor()
     netMonitor_->Start();
 }
 
-void Network::HandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string &urlRedirect)
+void Network::HandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string& urlRedirect)
 {
     NETMGR_LOG_I("HNMR, [%{public}d]", netDetectionState);
     isDetectingForDns_ = false;
@@ -587,9 +582,9 @@ void Network::HandleNetMonitorResult(NetDetectionStatus netDetectionState, const
     }
 }
 
-void Network::NotifyNetDetectionResult(NetDetectionResultCode detectionResult, const std::string &urlRedirect)
+void Network::NotifyNetDetectionResult(NetDetectionResultCode detectionResult, const std::string& urlRedirect)
 {
-    for (const auto &callback : netDetectionRetCallback_) {
+    for (const auto& callback : netDetectionRetCallback_) {
         NETMGR_LOG_D("start callback!");
         if (callback) {
             callback->OnNetDetectionResultChanged(detectionResult, urlRedirect);
@@ -674,23 +669,23 @@ void Network::UpdateNetConnState(NetConnState netConnState)
     NETMGR_LOG_I("Network[%{public}d] state changed, from [%{public}d] to [%{public}d]", netId_, oldState, state_);
 }
 
-void Network::SendConnectionChangedBroadcast(const NetConnState &netConnState) const
+void Network::SendConnectionChangedBroadcast(const NetConnState& netConnState) const
 {
     BroadcastInfo info;
     info.action = EventFwk::CommonEventSupport::COMMON_EVENT_CONNECTIVITY_CHANGE;
     info.data = "Net Manager Connection State Changed";
     info.code = static_cast<int32_t>(netConnState);
     info.ordered = false;
-    std::map<std::string, int32_t> param = {{"NetType", static_cast<int32_t>(netSupplierType_)}};
+    std::map<std::string, int32_t> param = { { "NetType", static_cast<int32_t>(netSupplierType_) } };
     BroadcastManager::GetInstance().SendBroadcast(info, param);
 }
 
-void Network::SendSupplierFaultHiSysEvent(NetConnSupplerFault errorType, const std::string &errMsg)
+void Network::SendSupplierFaultHiSysEvent(NetConnSupplerFault errorType, const std::string& errMsg)
 {
-    struct EventInfo eventInfo = {.netlinkInfo = netLinkInfo_.ToString(" "),
-                                  .supplierId = static_cast<int32_t>(supplierId_),
-                                  .errorType = static_cast<int32_t>(errorType),
-                                  .errorMsg = errMsg};
+    struct EventInfo eventInfo = { .netlinkInfo = netLinkInfo_.ToString(" "),
+        .supplierId = static_cast<int32_t>(supplierId_),
+        .errorType = static_cast<int32_t>(errorType),
+        .errorMsg = errMsg };
     EventReport::SendSupplierFaultEvent(eventInfo);
 }
 
@@ -700,7 +695,7 @@ void Network::ResetNetlinkInfo()
     detectResult_ = UNKNOWN_STATE;
 }
 
-void Network::UpdateGlobalHttpProxy(const HttpProxy &httpProxy)
+void Network::UpdateGlobalHttpProxy(const HttpProxy& httpProxy)
 {
     if (netMonitor_ == nullptr) {
         NETMGR_LOG_E("netMonitor_ is nullptr");
@@ -709,13 +704,15 @@ void Network::UpdateGlobalHttpProxy(const HttpProxy &httpProxy)
     netMonitor_->UpdateGlobalHttpProxy(httpProxy);
 }
 
-void Network::OnHandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string &urlRedirect)
+void Network::OnHandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string& urlRedirect)
 {
     if (eventHandler_) {
         auto network = shared_from_this();
-        eventHandler_->PostAsyncTask([netDetectionState, urlRedirect,
-                                      network]() { network->HandleNetMonitorResult(netDetectionState, urlRedirect); },
-                                     0);
+        eventHandler_->PostAsyncTask(
+            [netDetectionState, urlRedirect, network]() {
+                network->HandleNetMonitorResult(netDetectionState, urlRedirect);
+            },
+            0);
     }
 }
 
@@ -755,7 +752,7 @@ bool Network::IsNat464Prefered()
         return false;
     }
     if (std::any_of(netLinkInfo_.netAddrList_.begin(), netLinkInfo_.netAddrList_.end(),
-                    [](const INetAddr &i) { return i.type_ != INetAddr::IPV6; })) {
+            [](const INetAddr& i) { return i.type_ != INetAddr::IPV6; })) {
         return false;
     }
     if (netLinkInfo_.ifaceName_.empty() || !IsConnected()) {

@@ -32,9 +32,9 @@ class RecorderSetOrientationHintFuzzer : public TestRecorder {
 public:
     RecorderSetOrientationHintFuzzer();
     ~RecorderSetOrientationHintFuzzer();
-    bool FuzzRecorderSetOrientationHint(uint8_t *data, size_t size);
+    bool FuzzRecorderSetOrientationHint(uint8_t* data, size_t size);
 };
-}
-bool FuzzTestRecorderSetOrientationHint(uint8_t *data, size_t size);
-}
+} // namespace Media
+bool FuzzTestRecorderSetOrientationHint(uint8_t* data, size_t size);
+} // namespace OHOS
 #endif

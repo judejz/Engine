@@ -42,7 +42,7 @@ HWTEST_F(HgmScreenInfoTest, GetScreenType, Function | SmallTest | Level1)
 {
     auto& hgmScreenInfo = HgmScreenInfo::GetInstance();
     ScreenId id = 0;
-    ASSERT_NO_FATAL_FAILURE({hgmScreenInfo.GetScreenType(id);});
+    ASSERT_NO_FATAL_FAILURE({ hgmScreenInfo.GetScreenType(id); });
 }
 
 /**
@@ -82,7 +82,7 @@ HWTEST_F(HgmScreenInfoTest, IsLtpoType002, Function | SmallTest | Level1)
 HWTEST_F(HgmScreenInfoTest, Init, Function | SmallTest | Level1)
 {
     auto& hgmScreenInfo = HgmScreenInfo::GetInstance();
-    ASSERT_NO_FATAL_FAILURE({hgmScreenInfo.Init();});
+    ASSERT_NO_FATAL_FAILURE({ hgmScreenInfo.Init(); });
 }
 
 /**
@@ -95,7 +95,7 @@ HWTEST_F(HgmScreenInfoTest, GetPanelInfo, Function | SmallTest | Level1)
 {
     auto& hgmScreenInfo = HgmScreenInfo::GetInstance();
     std::string panelInfo;
-    ASSERT_NO_FATAL_FAILURE({hgmScreenInfo.GetPanelInfo(panelInfo);});
+    ASSERT_NO_FATAL_FAILURE({ hgmScreenInfo.GetPanelInfo(panelInfo); });
 }
 
 /**
@@ -108,7 +108,7 @@ HWTEST_F(HgmScreenInfoTest, InitPanelTypeMap, Function | SmallTest | Level1)
 {
     auto& hgmScreenInfo = HgmScreenInfo::GetInstance();
     std::string panelInfo;
-    ASSERT_NO_FATAL_FAILURE({hgmScreenInfo.InitPanelTypeMap(panelInfo);});
+    ASSERT_NO_FATAL_FAILURE({ hgmScreenInfo.InitPanelTypeMap(panelInfo); });
 }
 
 } // namespace Rosen

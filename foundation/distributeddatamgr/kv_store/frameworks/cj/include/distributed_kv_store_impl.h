@@ -79,7 +79,7 @@ struct ValueType {
 };
 
 struct CEntry {
-    char *key;
+    char* key;
     ValueType value;
 };
 
@@ -102,6 +102,7 @@ public:
     int32_t CloseKVStore(const char* appId, const char* storeId);
     int32_t DeleteKVStore(const char* appId, const char* storeId);
     CArrStr GetAllKVStoreId(const char* appId, int32_t& errCode);
+
 private:
     DistributedKv::DistributedKvDataManager kvDataManager_ {};
     std::string bundleName_ {};
@@ -127,13 +128,13 @@ public:
     std::shared_ptr<DistributedKv::SingleKvStore> GetKvStorePtr();
     void SetKvStorePtr(std::shared_ptr<DistributedKv::SingleKvStore> kvStore);
     void SetContextParam(std::shared_ptr<ContextParam> param);
-    int32_t Put(const std::string &key, const ValueType &value);
-    int32_t PutBatch(const CArrEntry &cArrEntry);
-    int32_t Delete(const std::string &key);
-    int32_t DeleteBatch(const CArrStr &cArrStr);
-    ValueType Get(const std::string &key, int32_t& errCode);
-    int32_t Backup(const std::string &file);
-    int32_t Restore(const std::string &file);
+    int32_t Put(const std::string& key, const ValueType& value);
+    int32_t PutBatch(const CArrEntry& cArrEntry);
+    int32_t Delete(const std::string& key);
+    int32_t DeleteBatch(const CArrStr& cArrStr);
+    ValueType Get(const std::string& key, int32_t& errCode);
+    int32_t Backup(const std::string& file);
+    int32_t Restore(const std::string& file);
     int32_t StartTransaction();
     int32_t Commit();
     int32_t Rollback();
@@ -168,7 +169,7 @@ public:
 
     void Reset();
 
-    void EqualTo(const std::string &field, ValueType &value);
+    void EqualTo(const std::string& field, ValueType& value);
 
 private:
     DistributedKv::DataQuery query_;
@@ -190,19 +191,19 @@ public:
 
     explicit CJDeviceKVStore(const std::string& storeId);
 
-    ValueType Get(const std::string &deviceId, const std::string &key, int32_t& errCode);
+    ValueType Get(const std::string& deviceId, const std::string& key, int32_t& errCode);
 
     CArrEntry GetEntriesByDataQuery(DistributedKVStore::DataQuery dataQuery, int32_t& errCode);
 
-    CArrEntry GetEntries(const std::string &deviceId, const std::string &keyPrefix, int32_t& errCode);
+    CArrEntry GetEntries(const std::string& deviceId, const std::string& keyPrefix, int32_t& errCode);
 
-    CArrEntry GetEntries(const std::string &deviceId, OHOS::sptr<CQuery> query, int32_t& errCode);
+    CArrEntry GetEntries(const std::string& deviceId, OHOS::sptr<CQuery> query, int32_t& errCode);
 
-    int64_t GetResultSet(const std::string &deviceId, const std::string &keyPrefix, int32_t& errCode);
+    int64_t GetResultSet(const std::string& deviceId, const std::string& keyPrefix, int32_t& errCode);
 
-    int64_t GetResultSetQuery(const std::string &deviceId, OHOS::sptr<CQuery> query, int32_t& errCode);
+    int64_t GetResultSetQuery(const std::string& deviceId, OHOS::sptr<CQuery> query, int32_t& errCode);
 
-    int32_t GetResultSize(const std::string &deviceId, OHOS::sptr<CQuery> query, int32_t& errCode);
+    int32_t GetResultSize(const std::string& deviceId, OHOS::sptr<CQuery> query, int32_t& errCode);
 
 private:
     friend class OHOS::FFI::RuntimeType;
@@ -239,7 +240,7 @@ private:
         return &runtimeType;
     }
 };
-}
-} // namespace OHOS::DistributedKVStore
+} // namespace DistributedKVStore
+} // namespace OHOS
 
 #endif

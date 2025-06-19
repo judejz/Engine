@@ -43,30 +43,26 @@ public:
     void TearDown();
 };
 
-KvStoreDelegate *g_transactionDelegate = nullptr; // the delegate used in this suit.
-KvStoreDelegateManager *g_transactionManager = nullptr;
-void DistributeddbKvTransactionPerfTest::SetUpTestCase(void)
-{
-}
+KvStoreDelegate* g_transactionDelegate = nullptr; // the delegate used in this suit.
+KvStoreDelegateManager* g_transactionManager = nullptr;
+void DistributeddbKvTransactionPerfTest::SetUpTestCase(void) {}
 
-void DistributeddbKvTransactionPerfTest::TearDownTestCase(void)
-{
-}
+void DistributeddbKvTransactionPerfTest::TearDownTestCase(void) {}
 
 void DistributeddbKvTransactionPerfTest::SetUp(void)
 {
     MST_LOG("SetUpTestCase before all cases local[%d].", IS_LOCAL);
     RemoveDir(DIRECTOR);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
 
-    g_transactionDelegate = DistributedTestTools::GetDelegateSuccess(g_transactionManager,
-        g_kvdbParameter1, g_kvOption);
+    g_transactionDelegate =
+        DistributedTestTools::GetDelegateSuccess(g_transactionManager, g_kvdbParameter1, g_kvOption);
     ASSERT_TRUE(g_transactionManager != nullptr && g_transactionDelegate != nullptr);
 }
 
@@ -337,5 +333,5 @@ HWTEST_F(DistributeddbKvTransactionPerfTest, Performance006, TestSize.Level3)
     EXPECT_TRUE(DistributedTestTools::CalculateGetUpdatePerformance(performance));
     EXPECT_TRUE(DistributedTestTools::CalculateUseClearPerformance(performance));
 }
-}
+} // namespace DistributeddbKvTransactionPerf
 #endif // OMIT_MULTI_VER

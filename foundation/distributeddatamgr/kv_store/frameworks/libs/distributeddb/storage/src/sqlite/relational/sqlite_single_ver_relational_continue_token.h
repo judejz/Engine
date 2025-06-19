@@ -26,41 +26,42 @@
 namespace DistributedDB {
 class SQLiteSingleVerRelationalContinueToken {
 public:
-    SQLiteSingleVerRelationalContinueToken(const SyncTimeRange &timeRange, const QueryObject &queryObject);
+    SQLiteSingleVerRelationalContinueToken(const SyncTimeRange& timeRange, const QueryObject& queryObject);
     ~SQLiteSingleVerRelationalContinueToken() = default;
 
     // Check the magic number at the beginning and end of the SQLiteSingleVerRelationalContinueToken.
     bool CheckValid() const;
     // The statement should be release by the caller.
-    int GetStatement(sqlite3 *db, sqlite3_stmt *&queryStmt, sqlite3_stmt *&fullStmt, bool &isGettingDeletedData);
-    void SetNextBeginTime(const DataItem &theLastItem);
+    int GetStatement(sqlite3* db, sqlite3_stmt*& queryStmt, sqlite3_stmt*& fullStmt, bool& isGettingDeletedData);
+    void SetNextBeginTime(const DataItem& theLastItem);
     void FinishGetData();
     bool IsGetAllDataFinished() const;
-    const QueryObject &GetQuery() const;
-    void SetFieldNames(const std::vector<std::string> &fieldNames);
+    const QueryObject& GetQuery() const;
+    void SetFieldNames(const std::vector<std::string>& fieldNames);
     void UpdateNextSyncOffset(int addOffset);
-    void SetCloudTableSchema(const TableSchema &schema);
-    int GetCloudStatement(sqlite3 *db, CloudSyncData &cloudDataResult, sqlite3_stmt *&queryStmt, bool &isFirstTime);
-    void GetCloudTableSchema(TableSchema &tableSchema) const;
+    void SetCloudTableSchema(const TableSchema& schema);
+    int GetCloudStatement(sqlite3* db, CloudSyncData& cloudDataResult, sqlite3_stmt*& queryStmt, bool& isFirstTime);
+    void GetCloudTableSchema(TableSchema& tableSchema) const;
     int ReleaseCloudStatement();
+
 private:
     std::string GetDeletedDataSQL() const;
-    int GetQuerySyncStatement(sqlite3 *db, sqlite3_stmt *&stmt);
-    int GetDeletedDataStmt(sqlite3 *db, sqlite3_stmt *&stmt) const;
-    int GetMissQueryStatement(sqlite3 *db, sqlite3_stmt *&stmt);
+    int GetQuerySyncStatement(sqlite3* db, sqlite3_stmt*& stmt);
+    int GetDeletedDataStmt(sqlite3* db, sqlite3_stmt*& stmt) const;
+    int GetMissQueryStatement(sqlite3* db, sqlite3_stmt*& stmt);
 
-    static const unsigned int MAGIC_BEGIN = 0x600D0AC7;  // for token guard
-    static const unsigned int MAGIC_END = 0x0AC7600D;    // for token guard
+    static const unsigned int MAGIC_BEGIN = 0x600D0AC7; // for token guard
+    static const unsigned int MAGIC_END = 0x0AC7600D;   // for token guard
     unsigned int magicBegin_ = MAGIC_BEGIN;
     int isGettingDeletedData_ = false;
     QueryObject queryObj_;
-    const std::string &tableName_;
+    const std::string& tableName_;
     SyncTimeRange timeRange_;
     std::vector<std::string> fieldNames_;
     unsigned int magicEnd_ = MAGIC_END;
     TableSchema tableSchema_;
-    sqlite3_stmt *queryStmt_ = nullptr;
+    sqlite3_stmt* queryStmt_ = nullptr;
 };
-}  // namespace DistributedDB
-#endif  // RELATIONAL_STORE
-#endif  // SQLITE_SINGLE_VER_RELATIONAL_CONTINUE_TOKEN_H
+} // namespace DistributedDB
+#endif // RELATIONAL_STORE
+#endif // SQLITE_SINGLE_VER_RELATIONAL_CONTINUE_TOKEN_H

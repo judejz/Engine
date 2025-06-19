@@ -68,7 +68,7 @@ private:
     static const std::vector<int32_t> REFRESH_RATE_LIST;
     static constexpr int32_t ERROR_DELTA = 3;
     static constexpr float SECOND_IN_NANO = 1000000000.0f;
-    
+
     int32_t sourceVsyncRate_ = 0;
     int64_t vsyncPeriod_ = 0;
     int32_t refreshRateMode_ = 0;

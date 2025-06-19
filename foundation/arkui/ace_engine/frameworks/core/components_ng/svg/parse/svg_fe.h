@@ -45,8 +45,7 @@ public:
         std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash);
 
     void GetImageFilter(std::shared_ptr<RSImageFilter>& imageFilter, SvgColorInterpolationType& currentColor,
-        std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash,
-        const Rect& effectFilterArea = {});
+        std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash, const Rect& effectFilterArea = {});
 
     bool ParseAndSetSpecializedAttr(const std::string& name, const std::string& value) override;
 

@@ -19,7 +19,7 @@ namespace OHOS {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Byte, Object, IByte);
 
-ErrCode Byte::GetValue(byte &value) /* [out] */
+ErrCode Byte::GetValue(byte& value) /* [out] */
 {
     VALIDATE_NOT_NULL(&value);
 
@@ -27,9 +27,9 @@ ErrCode Byte::GetValue(byte &value) /* [out] */
     return ERR_OK;
 }
 
-bool Byte::Equals(IObject &other) /* [in] */
+bool Byte::Equals(IObject& other) /* [in] */
 {
-    Byte *otherObj = static_cast<Byte *>(IByte::Query(&other));
+    Byte* otherObj = static_cast<Byte*>(IByte::Query(&other));
     return otherObj != nullptr && otherObj->value_ == value_;
 }
 
@@ -44,14 +44,14 @@ sptr<IByte> Byte::Box(byte value) /* [in] */
     return object;
 }
 
-byte Byte::Unbox(IByte *object) /* [in] */
+byte Byte::Unbox(IByte* object) /* [in] */
 {
     byte value;
     object->GetValue(value);
     return value;
 }
 
-sptr<IByte> Byte::Parse(const std::string &str) /* [in] */
+sptr<IByte> Byte::Parse(const std::string& str) /* [in] */
 {
     sptr<IByte> object;
     std::size_t idx;
@@ -61,5 +61,5 @@ sptr<IByte> Byte::Parse(const std::string &str) /* [in] */
     }
     return object;
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

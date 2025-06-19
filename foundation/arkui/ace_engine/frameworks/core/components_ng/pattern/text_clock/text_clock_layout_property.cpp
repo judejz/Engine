@@ -95,19 +95,16 @@ void TextClockLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, cons
     } else {
         json->PutExtAttr("format", propFormat_.value_or(DEFAULT_FORMAT_API_TEN).c_str(), filter);
     }
-    json->PutExtAttr("timeZoneOffset",
-        std::to_string(propHoursWest_.value_or(GetSystemTimeZone())).c_str(), filter);
+    json->PutExtAttr("timeZoneOffset", std::to_string(propHoursWest_.value_or(GetSystemTimeZone())).c_str(), filter);
     json->PutExtAttr("fontSize", GetFontSize().value_or(Dimension()).ToString().c_str(), filter);
     json->PutExtAttr("fontColor", GetTextColor().value_or(Color::BLACK).ColorToString().c_str(), filter);
-    json->PutExtAttr("fontWeight",
-        V2::ConvertWrapFontWeightToStirng(GetFontWeight().value_or(FontWeight::NORMAL)).c_str(), filter);
+    json->PutExtAttr(
+        "fontWeight", V2::ConvertWrapFontWeightToStirng(GetFontWeight().value_or(FontWeight::NORMAL)).c_str(), filter);
     json->PutExtAttr("fontStyle",
         V2::ConvertWrapFontStyleToStirng(GetItalicFontStyle().value_or(Ace::FontStyle::NORMAL)).c_str(), filter);
-    json->PutExtAttr("fontFamily",
-        ConvertFontFamily(GetFontFamily().value_or(std::vector<std::string>())).c_str(), filter);
-    json->PutExtAttr("textShadow",
-        ConvertTextShadow(GetTextShadow().value_or(std::vector<Shadow>())).c_str(), filter);
-    json->PutExtAttr("fontFeature",
-        ConvertFeature(GetFontFeature().value_or(FONT_FEATURES_LIST())).c_str(), filter);
+    json->PutExtAttr(
+        "fontFamily", ConvertFontFamily(GetFontFamily().value_or(std::vector<std::string>())).c_str(), filter);
+    json->PutExtAttr("textShadow", ConvertTextShadow(GetTextShadow().value_or(std::vector<Shadow>())).c_str(), filter);
+    json->PutExtAttr("fontFeature", ConvertFeature(GetFontFeature().value_or(FONT_FEATURES_LIST())).c_str(), filter);
 }
 } // namespace OHOS::Ace::NG

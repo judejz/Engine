@@ -92,15 +92,11 @@ static bool CheckFileName(const std::string& fileName)
         std::cout << "File name check error" << std::endl;
         return false;
     }
-    std::vector<std::string> validFileNames = {
-        "mouse", "keyboard", "joystick", "trackball", "remotecontrol",
-        "trackpad", "knob", "gamepad", "touchpad", "touchscreen",
-        "pen", "pc", "all"
-    };
+    std::vector<std::string> validFileNames = { "mouse", "keyboard", "joystick", "trackball", "remotecontrol",
+        "trackpad", "knob", "gamepad", "touchpad", "touchscreen", "pen", "pc", "all" };
     std::string deviceName = fileName.substr(pos + 1);
-    bool result = std::any_of(validFileNames.begin(), validFileNames.end(), [deviceName](const std::string& str) {
-        return str == deviceName;
-        });
+    bool result = std::any_of(validFileNames.begin(), validFileNames.end(),
+        [deviceName](const std::string& str) { return str == deviceName; });
     if (!result) {
         std::cout << "Check device file name:" << fileName << std::endl;
     }
@@ -139,7 +135,7 @@ static void RemoveDir(const std::string& filePath)
         std::cout << "Close dir:" << filePath << " failed" << std::endl;
     }
     if (std::remove(filePath.c_str()) != 0) {
-        std::cout << "Remove dir:" << filePath <<" failed" << std::endl;
+        std::cout << "Remove dir:" << filePath << " failed" << std::endl;
     }
 }
 
@@ -254,21 +250,11 @@ static void StartFingerprint()
 }
 
 using VirtualFun = void (*)();
-std::map<std::string, VirtualFun> mapFun = {
-    {"mouse", &StartMouse},
-    {"keyboard", &StartKeyboard},
-    {"joystick", &StartJoystick},
-    {"trackball", &StartTrackball},
-    {"remotecontrol", &StartRemoteControl},
-    {"trackpad", &StartTrackpad},
-    {"knob", &StartKnob},
-    {"gamepad", &StartGamePad},
-    {"touchpad", &StartTouchPad},
-    {"pc", &StartPc},
-    {"touchscreen", &StartTouchScreen},
-    {"pen", &StartPen},
-    {"fingerprint", &StartFingerprint}
-};
+std::map<std::string, VirtualFun> mapFun = { { "mouse", &StartMouse }, { "keyboard", &StartKeyboard },
+    { "joystick", &StartJoystick }, { "trackball", &StartTrackball }, { "remotecontrol", &StartRemoteControl },
+    { "trackpad", &StartTrackpad }, { "knob", &StartKnob }, { "gamepad", &StartGamePad },
+    { "touchpad", &StartTouchPad }, { "pc", &StartPc }, { "touchscreen", &StartTouchScreen }, { "pen", &StartPen },
+    { "fingerprint", &StartFingerprint } };
 
 static void StartAllDevices()
 {
@@ -276,19 +262,15 @@ static void StartAllDevices()
         std::cout << "mapFun is empty" << std::endl;
         return;
     }
-    for (const auto &item : mapFun) {
+    for (const auto& item : mapFun) {
         (*item.second)();
     }
 }
 } // namespace
 
-VirtualDevice::VirtualDevice(const std::string& deviceName, uint16_t busType,
-    uint16_t vendorId, uint16_t productId)
-    : deviceName_(deviceName),
-      busTtype_(busType),
-      vendorId_(vendorId),
-      productId_(productId),
-      version_(1) {}
+VirtualDevice::VirtualDevice(const std::string& deviceName, uint16_t busType, uint16_t vendorId, uint16_t productId)
+    : deviceName_(deviceName), busTtype_(busType), vendorId_(vendorId), productId_(productId), version_(1)
+{}
 
 VirtualDevice::~VirtualDevice()
 {
@@ -324,7 +306,7 @@ bool VirtualDevice::ClearFileResidues(const std::string& fileName)
     const std::string filePath = processPath + "cmdline";
     std::string temp;
     std::string processName;
-    DIR *dir = nullptr;
+    DIR* dir = nullptr;
     if (!CheckFileName(fileName)) {
         std::cout << "File name check error" << std::endl;
         goto RELEASE_RES1;
@@ -334,7 +316,7 @@ bool VirtualDevice::ClearFileResidues(const std::string& fileName)
         goto RELEASE_RES1;
     }
     if (!IsFileExists(processPath)) {
-        std::cout <<  processPath << " folder does not exist" << std::endl;
+        std::cout << processPath << " folder does not exist" << std::endl;
         goto RELEASE_RES1;
     }
     dir = opendir(processPath.c_str());
@@ -353,12 +335,12 @@ bool VirtualDevice::ClearFileResidues(const std::string& fileName)
         goto RELEASE_RES2;
     }
     return true;
-    RELEASE_RES1:
+RELEASE_RES1:
     if (remove((g_folderPath + fileName).c_str()) != 0) {
         std::cout << "Remove file failed" << std::endl;
     }
     return false;
-    RELEASE_RES2:
+RELEASE_RES2:
     if (closedir(dir) != 0) {
         std::cout << "Close dir failed" << std::endl;
     }
@@ -370,11 +352,11 @@ bool VirtualDevice::ClearFileResidues(const std::string& fileName)
 
 bool VirtualDevice::CreateKey()
 {
-    auto fun = [&](int32_t uiSet, const std::vector<uint32_t>& list) ->bool {
-        for (const auto &item : list) {
+    auto fun = [&](int32_t uiSet, const std::vector<uint32_t>& list) -> bool {
+        for (const auto& item : list) {
             if (ioctl(fd_, uiSet, item) < 0) {
-                std::cout << __func__ << " not setting event type:" << item
-                    << ", deviceName:" << deviceName_ << std::endl;
+                std::cout << __func__ << " not setting event type:" << item << ", deviceName:" << deviceName_
+                          << std::endl;
                 return false;
             }
         }
@@ -391,7 +373,7 @@ bool VirtualDevice::CreateKey()
     uinputTypes[UI_SET_SWBIT] = GetSwitches();
     uinputTypes[UI_SET_FFBIT] = GetRepeats();
 
-    for (const auto &item : uinputTypes) {
+    for (const auto& item : uinputTypes) {
         if (!fun(item.first, item.second)) {
             return false;
         }
@@ -401,7 +383,7 @@ bool VirtualDevice::CreateKey()
 
 bool VirtualDevice::SetAbsResolution()
 {
-    for (const auto &item : absInit_) {
+    for (const auto& item : absInit_) {
         ioctl(fd_, UI_ABS_SETUP, &item);
     }
     return true;
@@ -411,33 +393,33 @@ bool VirtualDevice::SetPhys(const std::string& deviceName)
 {
     std::string phys;
     std::map<std::string, std::string> typeDevice = {
-        {"Virtual Mouse",                "mouse"},
-        {"Virtual keyboard",             "keyboard"},
-        {"Virtual KeyboardConsumerCtrl", "keyboard"},
-        {"Virtual keyboardExt",          "keyboard"},
-        {"Virtual KeyboardSysCtrl",      "keyboard"},
-        {"Virtual Knob",                 "knob"},
-        {"Virtual KnobConsumerCtrl",     "knob"},
-        {"Virtual KnobMouse",            "knob"},
-        {"Virtual KnobSysCtrl",          "knob"},
-        {"Virtual Trackpad",             "trackpad"},
-        {"Virtual TrackPadMouse",        "trackpad"},
-        {"Virtual TrackpadSysCtrl",      "trackpad"},
-        {"Virtual Finger",               "touchpad"},
-        {"Virtual SingleFinger",         "touchpad"},
-        {"Virtual Stylus",               "touchpad"},
-        {"Virtual Touchpad",             "touchpad"},
-        {"Virtual PcSwitch",             "pc"},
-        {"Virtual PcTouchPad",           "pc"},
-        {"Virtual RemoteControl",        "remotecontrol"},
-        {"Virtual Joystick",             "joystick"},
-        {"Virtual GamePad",              "gamepad"},
-        {"Virtual Trackball",            "trackball"},
-        {"Virtual TouchScreen",          "touchscreen"},
-        {"Virtual SingleTouchScreen",    "touchscreen"},
-        {"V-Pencil",                     "pen"},
-        {"V-Pencil-mouse",               "pen"},
-        {"V-Pencil-keyboard",            "pen"},
+        { "Virtual Mouse", "mouse" },
+        { "Virtual keyboard", "keyboard" },
+        { "Virtual KeyboardConsumerCtrl", "keyboard" },
+        { "Virtual keyboardExt", "keyboard" },
+        { "Virtual KeyboardSysCtrl", "keyboard" },
+        { "Virtual Knob", "knob" },
+        { "Virtual KnobConsumerCtrl", "knob" },
+        { "Virtual KnobMouse", "knob" },
+        { "Virtual KnobSysCtrl", "knob" },
+        { "Virtual Trackpad", "trackpad" },
+        { "Virtual TrackPadMouse", "trackpad" },
+        { "Virtual TrackpadSysCtrl", "trackpad" },
+        { "Virtual Finger", "touchpad" },
+        { "Virtual SingleFinger", "touchpad" },
+        { "Virtual Stylus", "touchpad" },
+        { "Virtual Touchpad", "touchpad" },
+        { "Virtual PcSwitch", "pc" },
+        { "Virtual PcTouchPad", "pc" },
+        { "Virtual RemoteControl", "remotecontrol" },
+        { "Virtual Joystick", "joystick" },
+        { "Virtual GamePad", "gamepad" },
+        { "Virtual Trackball", "trackball" },
+        { "Virtual TouchScreen", "touchscreen" },
+        { "Virtual SingleTouchScreen", "touchscreen" },
+        { "V-Pencil", "pen" },
+        { "V-Pencil-mouse", "pen" },
+        { "V-Pencil-keyboard", "pen" },
     };
     std::string deviceType = typeDevice.find(deviceName)->second;
     phys.append(deviceType).append(g_pid).append("/").append(g_pid);
@@ -588,7 +570,7 @@ bool VirtualDevice::AddDevice(const std::string& startDeviceName)
         return false;
     }
     if (!CreateHandle(startDeviceName)) {
-        std::cout << "Failed to start device: " << startDeviceName <<std::endl;
+        std::cout << "Failed to start device: " << startDeviceName << std::endl;
         return false;
     }
     std::string symbolFile;
@@ -596,7 +578,7 @@ bool VirtualDevice::AddDevice(const std::string& startDeviceName)
     std::ofstream flagFile;
     flagFile.open(symbolFile.c_str());
     if (!flagFile.is_open()) {
-        std::cout << "Failed to create file" <<std::endl;
+        std::cout << "Failed to create file" << std::endl;
         return false;
     }
     flagFile.close();
@@ -607,31 +589,31 @@ bool VirtualDevice::CloseDevice(const std::string& closeDeviceName, const std::v
 {
     if (deviceList.empty()) {
         RemoveDir(g_folderPath);
-        std::cout << "No start device" <<std::endl;
+        std::cout << "No start device" << std::endl;
         return false;
     }
     if (closeDeviceName == "all") {
-        for (const auto &it : deviceList) {
+        for (const auto& it : deviceList) {
             kill(std::stoi(it), SIGKILL);
         }
         RemoveDir(g_folderPath);
         return true;
     }
-    for (const auto &it : deviceList) {
+    for (const auto& it : deviceList) {
         if (it.find(closeDeviceName) == 0) {
             kill(std::stoi(it), SIGKILL);
             remove((g_folderPath + it).c_str());
             if (BrowseDirectory(g_folderPath).empty()) {
-                    RemoveDir(g_folderPath);
+                RemoveDir(g_folderPath);
             }
             return true;
         }
     }
-    std::cout << "Device shutdown failed! The PID format is incorrect" <<std::endl;
+    std::cout << "Device shutdown failed! The PID format is incorrect" << std::endl;
     return false;
 }
 
-bool VirtualDevice::CheckCommand(int32_t argc, char **argv)
+bool VirtualDevice::CheckCommand(int32_t argc, char** argv)
 {
     int32_t c = -1;
     if (!SelectOptions(argc, argv, c)) {
@@ -678,19 +660,14 @@ bool VirtualDevice::CheckCommand(int32_t argc, char **argv)
     return true;
 }
 
-bool VirtualDevice::SelectOptions(int32_t argc, char **argv, int32_t &opt)
+bool VirtualDevice::SelectOptions(int32_t argc, char** argv, int32_t& opt)
 {
     if (argc < PARAMETERS_QUERY_NUMBER) {
         std::cout << "Please enter options or parameters" << std::endl;
         return false;
     }
-    struct option longOptions[] = {
-        {"list", no_argument, nullptr, 'L'},
-        {"start", no_argument, nullptr, 'S'},
-        {"close", no_argument, nullptr, 'C'},
-        {"help", no_argument, nullptr, '?'},
-        {nullptr, 0, nullptr, 0}
-    };
+    struct option longOptions[] = { { "list", no_argument, nullptr, 'L' }, { "start", no_argument, nullptr, 'S' },
+        { "close", no_argument, nullptr, 'C' }, { "help", no_argument, nullptr, '?' }, { nullptr, 0, nullptr, 0 } };
     std::string inputOptions = argv[optind];
     if (inputOptions.find('-') == inputOptions.npos) {
         for (uint32_t i = 0; i < sizeof(longOptions) / sizeof(struct option) - 1; ++i) {
@@ -715,7 +692,7 @@ bool VirtualDevice::SelectOptions(int32_t argc, char **argv, int32_t &opt)
     return true;
 }
 
-bool VirtualDevice::ListOption(int32_t argc, char **argv)
+bool VirtualDevice::ListOption(int32_t argc, char** argv)
 {
     if (argc != PARAMETERS_QUERY_NUMBER) {
         std::cout << "Invalid Input Param, Please Check the validity of the para" << std::endl;
@@ -728,7 +705,7 @@ bool VirtualDevice::ListOption(int32_t argc, char **argv)
     }
     std::string::size_type pos;
     std::cout << "PID\tDEVICE" << std::endl;
-    for (const auto &item : deviceList) {
+    for (const auto& item : deviceList) {
         pos = item.find("_");
         if (pos != std::string::npos) {
             std::cout << item.substr(0, pos) << "\t" << item.substr(pos + 1, item.size() - pos - 1) << std::endl;
@@ -737,7 +714,7 @@ bool VirtualDevice::ListOption(int32_t argc, char **argv)
     return true;
 }
 
-bool VirtualDevice::StartOption(int32_t argc, char **argv)
+bool VirtualDevice::StartOption(int32_t argc, char** argv)
 {
     if (argc != PARAMETERS_NUMBER) {
         std::cout << "Invalid Input Param, Please Check the validity of the para" << std::endl;
@@ -753,7 +730,7 @@ bool VirtualDevice::StartOption(int32_t argc, char **argv)
     return true;
 }
 
-bool VirtualDevice::CloseOption(int32_t argc, char **argv)
+bool VirtualDevice::CloseOption(int32_t argc, char** argv)
 {
     std::vector<std::string> deviceList = BrowseDirectory(g_folderPath);
     if (argc != PARAMETERS_NUMBER) {
@@ -768,7 +745,7 @@ bool VirtualDevice::CloseOption(int32_t argc, char **argv)
     return true;
 }
 
-bool VirtualDevice::HelpOption(int32_t argc, char **argv)
+bool VirtualDevice::HelpOption(int32_t argc, char** argv)
 {
     if (argc != PARAMETERS_QUERY_NUMBER) {
         std::cout << "Invalid Input Param, Please Check the validity of the para" << std::endl;
@@ -840,24 +817,24 @@ const std::vector<uint32_t>& VirtualDevice::GetSwitches() const
 
 void VirtualDevice::ShowUsage()
 {
-    std::cout << "Usage: vuinput <option> <command> <arg>..."      << std::endl;
+    std::cout << "Usage: vuinput <option> <command> <arg>..." << std::endl;
     std::cout << "The option are:                                " << std::endl;
     std::cout << "commands for list:                             " << std::endl;
     std::cout << "-L      --list        list    -display virtual devices and pid information" << std::endl;
     std::cout << "commands for start:                            " << std::endl;
     std::cout << "-S <device> &   --start <device> &    start <device> &     -start a device" << std::endl;
     std::cout << " -start supported <device>-" << std::endl;
-    std::cout << "  mouse"         << std::endl;
-    std::cout << "  keyboard"      << std::endl;
-    std::cout << "  joystick"      << std::endl;
-    std::cout << "  trackball"     << std::endl;
+    std::cout << "  mouse" << std::endl;
+    std::cout << "  keyboard" << std::endl;
+    std::cout << "  joystick" << std::endl;
+    std::cout << "  trackball" << std::endl;
     std::cout << "  remotecontrol" << std::endl;
-    std::cout << "  trackpad"      << std::endl;
-    std::cout << "  knob"          << std::endl;
-    std::cout << "  gamepad"       << std::endl;
-    std::cout << "  touchpad"      << std::endl;
-    std::cout << "  touchscreen"   << std::endl;
-    std::cout << "  pen"           << std::endl;
+    std::cout << "  trackpad" << std::endl;
+    std::cout << "  knob" << std::endl;
+    std::cout << "  gamepad" << std::endl;
+    std::cout << "  touchpad" << std::endl;
+    std::cout << "  touchscreen" << std::endl;
+    std::cout << "  pen" << std::endl;
     std::cout << "-S all &        --start all &        start all &           -start devices " << std::endl;
     std::cout << "commands for close:                                                       " << std::endl;
     std::cout << "-C <pid>        --close <pid>        close <pid>           -close a pid   " << std::endl;

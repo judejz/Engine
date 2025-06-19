@@ -41,6 +41,6 @@ private:
     std::condition_variable cv_;
     int count_;
 };
-}
+} // namespace DistributedDB
 
 #endif

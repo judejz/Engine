@@ -1002,7 +1002,6 @@ HWTEST_F(JpegDecoderTest, GetImagePropertyStringTest007, TestSize.Level3)
     GTEST_LOG_(INFO) << "JpegDecoderTest: GetImagePropertyStringTest007 end";
 }
 
-
 /**
  * @tc.name: GetImagePropertyStringTest008
  * @tc.desc: Test of GetImagePropertyString
@@ -1356,35 +1355,35 @@ HWTEST_F(JpegDecoderTest, getExifTagFromKeyTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "JpegDecoderTest: getExifTagFromKeyTest001 start";
     auto jpegDecoder = std::make_shared<JpegDecoder>();
-    const std::string key1 ="BitsPerSample";
+    const std::string key1 = "BitsPerSample";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key1);
-    const std::string key2 ="Orientation";
+    const std::string key2 = "Orientation";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key2);
-    const std::string key3 ="ImageLength";
+    const std::string key3 = "ImageLength";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key3);
-    const std::string key4 ="ImageWidth";
+    const std::string key4 = "ImageWidth";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key4);
-    const std::string key5 ="GPSLatitude";
+    const std::string key5 = "GPSLatitude";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key5);
-    const std::string key6 ="GPSLongitude";
+    const std::string key6 = "GPSLongitude";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key6);
-    const std::string key7 ="GPSLatitudeRef";
+    const std::string key7 = "GPSLatitudeRef";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key7);
-    const std::string key8 ="GPSLongitudeRef";
+    const std::string key8 = "GPSLongitudeRef";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key8);
-    const std::string key9 ="DateTimeOriginal";
+    const std::string key9 = "DateTimeOriginal";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key9);
-    const std::string key10 ="ExposureTime";
+    const std::string key10 = "ExposureTime";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key10);
-    const std::string key11 ="FNumber";
+    const std::string key11 = "FNumber";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key11);
-    const std::string key12 ="ISOSpeedRatings";
+    const std::string key12 = "ISOSpeedRatings";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key12);
-    const std::string key13 ="SceneType";
+    const std::string key13 = "SceneType";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key13);
-    const std::string key14 ="CompressedBitsPerPixel";
+    const std::string key14 = "CompressedBitsPerPixel";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key14);
-    const std::string key15 ="GPSTimeStamp";
+    const std::string key15 = "GPSTimeStamp";
     jpegDecoder->JpegDecoder::getExifTagFromKey(key15);
     GTEST_LOG_(INFO) << "JpegDecoderTest: getExifTagFromKeyTest001 end";
 }
@@ -1421,5 +1420,5 @@ HWTEST_F(JpegDecoderTest, GetFilterAreaTest001, TestSize.Level3)
     EXPECT_EQ(ret, Media::ERR_MEDIA_INVALID_OPERATION);
     GTEST_LOG_(INFO) << "JpegDecoderTest: GetFilterAreaTest001 end";
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

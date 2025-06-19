@@ -22,5 +22,5 @@ std::shared_ptr<DataStream> CreateDataStream(size_t size, size_t count, MemoryTy
 {
     return std::reinterpret_pointer_cast<DataStream>(std::make_shared<DataStreamImpl>(size, count, type));
 }
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS

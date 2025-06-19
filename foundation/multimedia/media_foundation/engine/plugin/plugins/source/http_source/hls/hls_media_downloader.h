@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef HISTREAMER_HLS_MEDIA_DOWNLOADER_H
 #define HISTREAMER_HLS_MEDIA_DOWNLOADER_H
 
@@ -56,10 +56,10 @@ private:
     std::shared_ptr<Downloader> downloader_;
     std::shared_ptr<DownloadRequest> downloadRequest_;
 
-    Callback* callback_ {nullptr};
+    Callback* callback_ { nullptr };
     DataSaveFunc dataSave_;
     StatusCallbackFunc statusCallback_;
-    bool startedPlayStatus_ {false};
+    bool startedPlayStatus_ { false };
 
     std::shared_ptr<PlayListDownloader> playListDownloader_;
 
@@ -68,8 +68,8 @@ private:
     std::map<std::string, bool> fragmentDownloadStart;
     std::deque<std::shared_ptr<DownloadRequest>> backPlayList_;
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif

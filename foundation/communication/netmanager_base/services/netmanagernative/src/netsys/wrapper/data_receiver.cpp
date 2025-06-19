@@ -69,9 +69,9 @@ void DataReceiver::StartReceive(int32_t socket)
     }
 }
 
-ssize_t DataReceiver::ReceiveMessage(bool isRepair, uid_t &uid)
+ssize_t DataReceiver::ReceiveMessage(bool isRepair, uid_t& uid)
 {
-    iovec iov = {buffer_, sizeof(buffer_)};
+    iovec iov = { buffer_, sizeof(buffer_) };
     sockaddr_nl addr;
     char control[CMSG_SPACE(sizeof(ucred))];
     msghdr hdr;
@@ -88,7 +88,7 @@ ssize_t DataReceiver::ReceiveMessage(bool isRepair, uid_t &uid)
         return count;
     }
 
-    cmsghdr *cmsgHeader = CMSG_FIRSTHDR(&hdr);
+    cmsghdr* cmsgHeader = CMSG_FIRSTHDR(&hdr);
     if (cmsgHeader == nullptr || cmsgHeader->cmsg_type != SCM_CREDENTIALS) {
         NETNATIVE_LOGE("cmsg_type is not SCM_CREDENTIALS (%{public}d)", cmsgHeader == nullptr);
         bzero(buffer_, sizeof(buffer_));
@@ -96,7 +96,7 @@ ssize_t DataReceiver::ReceiveMessage(bool isRepair, uid_t &uid)
         return NetlinkResult::ERROR;
     }
 
-    ucred *cred = reinterpret_cast<ucred *>(CMSG_DATA(cmsgHeader));
+    ucred* cred = reinterpret_cast<ucred*>(CMSG_DATA(cmsgHeader));
     uid = cred->uid;
     if (addr.nl_pid != 0 || (isRepair && addr.nl_groups == 0)) {
         bzero(buffer_, sizeof(buffer_));

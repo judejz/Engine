@@ -77,8 +77,7 @@ public:
     virtual int32_t GetWidth() const = 0;
     virtual int32_t GetHeight() const = 0;
     virtual ImageInfo GetImageInfo() = 0;
-    virtual bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-        int srcX, int srcY) = 0;
+    virtual bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int srcX, int srcY) = 0;
     virtual bool ReadPixels(const Bitmap& dstBitmap, int srcX, int srcY) = 0;
     // shapes
     virtual void DrawPoint(const Point& point, const Paint& paint) = 0;
@@ -99,14 +98,14 @@ public:
     virtual void DrawShadowStyle(const Path& path, const Point3& planeParams, const Point3& devLightPos,
         scalar lightRadius, Color ambientColor, Color spotColor, ShadowFlags flag, bool isLimitElevation) = 0;
     virtual void DrawRegion(const Region& region, const Paint& paint) = 0;
-    virtual void DrawPatch(const Point cubics[12], const ColorQuad colors[4],
-        const Point texCoords[4], BlendMode mode, const Paint& paint) = 0;
+    virtual void DrawPatch(const Point cubics[12], const ColorQuad colors[4], const Point texCoords[4], BlendMode mode,
+        const Paint& paint) = 0;
     virtual void DrawVertices(const Vertices& vertices, BlendMode mode, const Paint& paint) = 0;
 
-    virtual void DrawImageNine(const Image* image, const RectI& center, const Rect& dst,
-        FilterMode filter, const Brush* brush = nullptr) = 0;
-    virtual void DrawImageLattice(const Image* image, const Lattice& lattice, const Rect& dst,
-        FilterMode filter, const Paint& paint) = 0;
+    virtual void DrawImageNine(
+        const Image* image, const RectI& center, const Rect& dst, FilterMode filter, const Brush* brush = nullptr) = 0;
+    virtual void DrawImageLattice(
+        const Image* image, const Lattice& lattice, const Rect& dst, FilterMode filter, const Paint& paint) = 0;
 
     // color
     virtual void DrawColor(ColorQuad color, BlendMode mode) = 0;
@@ -119,12 +118,12 @@ public:
     virtual void DrawAtlas(const Image* atlas, const RSXform xform[], const Rect tex[], const ColorQuad colors[],
         int count, BlendMode mode, const SamplingOptions& sampling, const Rect* cullRect, const Paint& paint) = 0;
     virtual void DrawBitmap(const Bitmap& bitmap, const scalar px, const scalar py, const Paint& paint) = 0;
-    virtual void DrawImage(const Image& image, const scalar px, const scalar p, const SamplingOptions& sampling,
-        const Paint& paint) = 0;
+    virtual void DrawImage(
+        const Image& image, const scalar px, const scalar p, const SamplingOptions& sampling, const Paint& paint) = 0;
     virtual void DrawImageRect(const Image& image, const Rect& src, const Rect& dst, const SamplingOptions& sampling,
         SrcRectConstraint constraint, const Paint& paint) = 0;
-    virtual void DrawImageRect(const Image& image, const Rect& dst, const SamplingOptions& sampling,
-        const Paint& paint) = 0;
+    virtual void DrawImageRect(
+        const Image& image, const Rect& dst, const SamplingOptions& sampling, const Paint& paint) = 0;
     virtual void DrawPicture(const Picture& picture) = 0;
 
     // temporary interface. Support drawing of SkSVGDOM
@@ -162,7 +161,7 @@ public:
     virtual uint32_t Save() = 0;
     virtual void SaveLayer(const SaveLayerOps& saveLayerOption) = 0;
     virtual void Restore() = 0;
-    virtual uint32_t  GetSaveCount() const = 0;
+    virtual uint32_t GetSaveCount() const = 0;
     virtual void Discard() = 0;
 
     virtual void BuildOverDraw(std::shared_ptr<Canvas> canvas) = 0;

@@ -34,14 +34,14 @@ bool VirtualNetwork::GetHasDns() const
     return hasDns_;
 }
 
-int32_t VirtualNetwork::AddUids(const std::vector<UidRange> &uidVec)
+int32_t VirtualNetwork::AddUids(const std::vector<UidRange>& uidVec)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     NETNATIVE_LOG_D("VirtualNetwork::AddUids update uidRanges_");
     auto middle = uidRanges_.insert(uidRanges_.end(), uidVec.begin(), uidVec.end());
     std::inplace_merge(uidRanges_.begin(), middle, uidRanges_.end()); // restart sort
 
-    for (const auto &interface : interfaces_) {
+    for (const auto& interface : interfaces_) {
         if (RouteManager::AddUsersToVirtualNetwork(netId_, interface, uidVec)) {
             NETNATIVE_LOGE("failed to add uids on interface %s of netId %u", interface.c_str(), netId_);
             return NETMANAGER_ERROR;
@@ -50,14 +50,14 @@ int32_t VirtualNetwork::AddUids(const std::vector<UidRange> &uidVec)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t VirtualNetwork::RemoveUids(const std::vector<UidRange> &uidVec)
+int32_t VirtualNetwork::RemoveUids(const std::vector<UidRange>& uidVec)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     auto end =
         std::set_difference(uidRanges_.begin(), uidRanges_.end(), uidVec.begin(), uidVec.end(), uidRanges_.begin());
     uidRanges_.erase(end, uidRanges_.end());
 
-    for (const auto &interface : interfaces_) {
+    for (const auto& interface : interfaces_) {
         if (RouteManager::RemoveUsersFromVirtualNetwork(netId_, interface, uidVec)) {
             NETNATIVE_LOGE("failed to remove uids on interface %s of netId %u", interface.c_str(), netId_);
             return NETMANAGER_ERROR;
@@ -66,7 +66,7 @@ int32_t VirtualNetwork::RemoveUids(const std::vector<UidRange> &uidVec)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t VirtualNetwork::AddInterface(std::string &interfaceName)
+int32_t VirtualNetwork::AddInterface(std::string& interfaceName)
 {
     NETNATIVE_LOGI("Entry VirtualNetwork::AddInterface %{public}s", interfaceName.c_str());
     if (ExistInterface(interfaceName)) {
@@ -89,7 +89,7 @@ int32_t VirtualNetwork::AddInterface(std::string &interfaceName)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t VirtualNetwork::RemoveInterface(std::string &interfaceName)
+int32_t VirtualNetwork::RemoveInterface(std::string& interfaceName)
 {
     NETNATIVE_LOGI("Entry VirtualNetwork::RemoveInterface %{public}s", interfaceName.c_str());
     if (!ExistInterface(interfaceName)) {

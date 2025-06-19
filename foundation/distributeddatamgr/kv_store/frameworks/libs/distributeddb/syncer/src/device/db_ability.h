@@ -27,27 +27,28 @@ namespace DistributedDB {
 class DbAbility {
 public:
     DbAbility();
-    DbAbility(const DbAbility &other);
-    DbAbility& operator=(const DbAbility &other);
+    DbAbility(const DbAbility& other);
+    DbAbility& operator=(const DbAbility& other);
     ~DbAbility() = default;
 
-    bool operator==(const DbAbility &other) const;
+    bool operator==(const DbAbility& other) const;
     // translate dbAbility_ to std::vector<uint64_t>
-    static int Serialize(Parcel &parcel, const DbAbility &curAbility);
+    static int Serialize(Parcel& parcel, const DbAbility& curAbility);
 
-    static int DeSerialize(Parcel &parcel, DbAbility &curAbility);
+    static int DeSerialize(Parcel& parcel, DbAbility& curAbility);
 
-    static uint32_t CalculateLen(const DbAbility &curAbility);
+    static uint32_t CalculateLen(const DbAbility& curAbility);
 
-    void SetDbAbilityBuff(const std::vector<bool> &buff);
+    void SetDbAbilityBuff(const std::vector<bool>& buff);
 
-    const std::vector<bool> &GetDbAbilityBuff() const;
+    const std::vector<bool>& GetDbAbilityBuff() const;
 
     uint32_t GetAbilityBitsLen() const;
 
-    uint8_t GetAbilityItem(const AbilityItem &abilityType) const;
+    uint8_t GetAbilityItem(const AbilityItem& abilityType) const;
 
-    int SetAbilityItem(const AbilityItem &abilityType, uint8_t data);
+    int SetAbilityItem(const AbilityItem& abilityType, uint8_t data);
+
 private:
     constexpr static int SERIALIZE_BIT_SIZE = 64; // uint64_t bit size
 

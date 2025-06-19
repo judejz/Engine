@@ -81,36 +81,32 @@ private:
 #else
     void SetEdgeStyle(const PointInfo& point, RSPen& pen) const;
 
-    void PaintStylePoints(
-        RSCanvas* canvas, const Rect& paintRegion, const MainChart& chartData);
+    void PaintStylePoints(RSCanvas* canvas, const Rect& paintRegion, const MainChart& chartData);
 
-    void PaintPoint(RSCanvas* canvas, const Offset& offset, RSPen pen,
-        RSBrush brush, const PointInfo& point);
+    void PaintPoint(RSCanvas* canvas, const Offset& offset, RSPen pen, RSBrush brush, const PointInfo& point);
 
     void PaintText(RSCanvas* canvas, const Rect& paintRegion, const MainChart& chartData);
 
     void PaintLinearGraph(RSCanvas* canvas, const Rect& paintRect);
 
-    void PaintLineEdge(RSCanvas* canvas, RSPath& path, const SegmentInfo segmentInfo,
-        double thickness, bool drawGradient = false);
+    void PaintLineEdge(
+        RSCanvas* canvas, RSPath& path, const SegmentInfo segmentInfo, double thickness, bool drawGradient = false);
 
     void UpdateLineGradientPoint(const std::vector<LineInfo>& pointInfo, const MainChart& line, const Rect& paintRect);
 
-    void PaintLineGradient(RSCanvas* canvas, RSPath& path, const Rect& paintRect,
-        Color fillColor, const PointInfo& peekPoint);
+    void PaintLineGradient(
+        RSCanvas* canvas, RSPath& path, const Rect& paintRect, Color fillColor, const PointInfo& peekPoint);
 
-    int32_t PaintLine(uint32_t index, const std::vector<LineInfo>& line, RSPath& path,
-        const MainChart& data, const Rect& paintRect);
+    int32_t PaintLine(
+        uint32_t index, const std::vector<LineInfo>& line, RSPath& path, const MainChart& data, const Rect& paintRect);
 
-    void AddCubicPath(RSPath& path, const Rect& paintRect, const std::vector<LineInfo>& line,
-        uint32_t index, bool isEnd);
+    void AddCubicPath(
+        RSPath& path, const Rect& paintRect, const std::vector<LineInfo>& line, uint32_t index, bool isEnd);
 
-    std::shared_ptr<RSShaderEffect> CreateFillGradientShader(
-        const Rect& paintRect, const Color& fillColor, double top);
+    std::shared_ptr<RSShaderEffect> CreateFillGradientShader(const Rect& paintRect, const Color& fillColor, double top);
 
-    void PaintBar(RSCanvas* canvas, RSPen& pen, RSBrush brush,
-        const std::vector<LineInfo>& barGroupData, const Rect& paintRect, int32_t barGroupNum, int32_t barsAreaNum,
-        int32_t barGroupIndex);
+    void PaintBar(RSCanvas* canvas, RSPen& pen, RSBrush brush, const std::vector<LineInfo>& barGroupData,
+        const Rect& paintRect, int32_t barGroupNum, int32_t barsAreaNum, int32_t barGroupIndex);
 #endif
 
     Rect GetBarsAreaPaintRect(const Rect& paintRect, int32_t barsAreaIndex);

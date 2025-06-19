@@ -30,8 +30,8 @@ constexpr int COL_3 = 3;
 constexpr int COL_4 = 4;
 constexpr int COL_5 = 5;
 
-void InheritGridContainerSize(const RefPtr<OHOS::Ace::V2::GridContainerSize> &gridContainerSize,
-    int32_t *containerSizeArray, int32_t size, int32_t defaultVal)
+void InheritGridContainerSize(const RefPtr<OHOS::Ace::V2::GridContainerSize>& gridContainerSize,
+    int32_t* containerSizeArray, int32_t size, int32_t defaultVal)
 {
     if (containerSizeArray[0] == -1) {
         containerSizeArray[0] = defaultVal;
@@ -49,9 +49,9 @@ void InheritGridContainerSize(const RefPtr<OHOS::Ace::V2::GridContainerSize> &gr
     gridContainerSize->xxl = containerSizeArray[COL_5];
 }
 
-void SetSpan(ArkUINodeHandle node, int32_t *containerSizeArray, int32_t size)
+void SetSpan(ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto span = AceType::MakeRefPtr<OHOS::Ace::V2::GridContainerSize>(1);
     InheritGridContainerSize(span, containerSizeArray, size, 1);
@@ -60,17 +60,17 @@ void SetSpan(ArkUINodeHandle node, int32_t *containerSizeArray, int32_t size)
 
 void ResetSpan(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto span = AceType::MakeRefPtr<OHOS::Ace::V2::GridContainerSize>(1);
-    int32_t containerSizeArray[SIZE_ARRAY] = {1, 1, 1, 1, 1, 1};
+    int32_t containerSizeArray[SIZE_ARRAY] = { 1, 1, 1, 1, 1, 1 };
     InheritGridContainerSize(span, containerSizeArray, SIZE_ARRAY, 1);
     GridColModelNG::SetSpan(frameNode, span);
 }
 
-void SetGridColOffset(ArkUINodeHandle node, int32_t *containerSizeArray, int32_t size)
+void SetGridColOffset(ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto offset = AceType::MakeRefPtr<OHOS::Ace::V2::GridContainerSize>(0);
     InheritGridContainerSize(offset, containerSizeArray, size, 0);
@@ -79,17 +79,17 @@ void SetGridColOffset(ArkUINodeHandle node, int32_t *containerSizeArray, int32_t
 
 void ResetGridColOffset(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto offset = AceType::MakeRefPtr<OHOS::Ace::V2::GridContainerSize>(0);
-    int32_t containerSizeArray[SIZE_ARRAY] = {0};
+    int32_t containerSizeArray[SIZE_ARRAY] = { 0 };
     InheritGridContainerSize(offset, containerSizeArray, SIZE_ARRAY, 0);
     GridColModelNG::SetOffset(frameNode, offset);
 }
 
-void SetOrder(ArkUINodeHandle node, int32_t *containerSizeArray, int32_t size)
+void SetOrder(ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto Order = AceType::MakeRefPtr<OHOS::Ace::V2::GridContainerSize>(0);
     InheritGridContainerSize(Order, containerSizeArray, size, 0);
@@ -98,10 +98,10 @@ void SetOrder(ArkUINodeHandle node, int32_t *containerSizeArray, int32_t size)
 
 void ResetOrder(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto Order = AceType::MakeRefPtr<OHOS::Ace::V2::GridContainerSize>(0);
-    int32_t containerSizeArray[SIZE_ARRAY] = {0};
+    int32_t containerSizeArray[SIZE_ARRAY] = { 0 };
     InheritGridContainerSize(Order, containerSizeArray, SIZE_ARRAY, 0);
     GridColModelNG::SetOrder(frameNode, Order);
 }
@@ -110,7 +110,12 @@ namespace NodeModifier {
 const ArkUIGridColModifier* GetGridColModifier()
 {
     static const ArkUIGridColModifier modifier = {
-        SetSpan, ResetSpan, SetGridColOffset, ResetGridColOffset, SetOrder, ResetOrder,
+        SetSpan,
+        ResetSpan,
+        SetGridColOffset,
+        ResetGridColOffset,
+        SetOrder,
+        ResetOrder,
     };
     return &modifier;
 }
@@ -118,9 +123,14 @@ const ArkUIGridColModifier* GetGridColModifier()
 const CJUIGridColModifier* GetCJUIGridColModifier()
 {
     static const CJUIGridColModifier modifier = {
-        SetSpan, ResetSpan, SetGridColOffset, ResetGridColOffset, SetOrder, ResetOrder,
+        SetSpan,
+        ResetSpan,
+        SetGridColOffset,
+        ResetGridColOffset,
+        SetOrder,
+        ResetOrder,
     };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

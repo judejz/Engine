@@ -17,13 +17,13 @@
 #include "relational_store_client.h"
 
 namespace OHOS {
-__attribute__((visibility("default"))) bool PathToRealPath(const std::string &path, std::string &realPath)
+__attribute__((visibility("default"))) bool PathToRealPath(const std::string& path, std::string& realPath)
 {
     realPath = path;
     return true;
 }
 
-__attribute__((visibility("default"))) std::string ExtractFilePath(const std::string &fileFullName)
+__attribute__((visibility("default"))) std::string ExtractFilePath(const std::string& fileFullName)
 {
     return std::string(fileFullName).substr(0, fileFullName.rfind("/") + 1);
 }
@@ -38,21 +38,21 @@ __attribute__((visibility("default"))) int gettid()
 #ifdef __cplusplus
 extern "C" {
 #endif
-__attribute__((visibility("default"))) int FillSharedBlockOpt(SharedBlockInfo *info, sqlite3_stmt *stmt)
+__attribute__((visibility("default"))) int FillSharedBlockOpt(SharedBlockInfo* info, sqlite3_stmt* stmt)
 {
     (void)info;
     (void)stmt;
     return 0;
 }
 
-__attribute__((visibility("default"))) int FillSharedBlock(SharedBlockInfo *info, sqlite3_stmt *stmt)
+__attribute__((visibility("default"))) int FillSharedBlock(SharedBlockInfo* info, sqlite3_stmt* stmt)
 {
     (void)info;
     (void)stmt;
     return 0;
 }
 
-__attribute__((visibility("default"))) bool ResetStatement(SharedBlockInfo *info, sqlite3_stmt *stmt)
+__attribute__((visibility("default"))) bool ResetStatement(SharedBlockInfo* info, sqlite3_stmt* stmt)
 {
     (void)info;
     (void)stmt;
@@ -62,46 +62,46 @@ __attribute__((visibility("default"))) bool ResetStatement(SharedBlockInfo *info
 #ifdef __cplusplus
 }
 #endif
-}
-}
+} // namespace NativeRdb
+} // namespace OHOS
 
 using namespace DistributedDB;
-__attribute__((visibility("default"))) DBStatus UnRegisterClientObserver(sqlite3 *db)
+__attribute__((visibility("default"))) DBStatus UnRegisterClientObserver(sqlite3* db)
 {
     return DBStatus::OK;
 }
 
-__attribute__((visibility("default"))) DBStatus RegisterStoreObserver(sqlite3 *db,
-    const std::shared_ptr<StoreObserver> &storeObserver)
+__attribute__((visibility("default"))) DBStatus RegisterStoreObserver(
+    sqlite3* db, const std::shared_ptr<StoreObserver>& storeObserver)
 {
     return DBStatus::OK;
 }
 
-__attribute__((visibility("default"))) DBStatus UnregisterStoreObserver(sqlite3 *db,
-    const std::shared_ptr<StoreObserver> &storeObserver)
+__attribute__((visibility("default"))) DBStatus UnregisterStoreObserver(
+    sqlite3* db, const std::shared_ptr<StoreObserver>& storeObserver)
 {
     return DBStatus::OK;
 }
 
-__attribute__((visibility("default"))) DBStatus UnregisterStoreObserver(sqlite3 *db)
+__attribute__((visibility("default"))) DBStatus UnregisterStoreObserver(sqlite3* db)
 {
     return DBStatus::OK;
 }
 
-__attribute__((visibility("default"))) DBStatus Lock(const std::string &tableName,
-    const std::vector<std::vector<uint8_t>> &hashKey, sqlite3 *db)
+__attribute__((visibility("default"))) DBStatus Lock(
+    const std::string& tableName, const std::vector<std::vector<uint8_t>>& hashKey, sqlite3* db)
 {
     return DBStatus::OK;
 }
 
 __attribute__((visibility("default"))) DBStatus UnLock(
-    const std::string &tableName, const std::vector<std::vector<uint8_t>> &hashKey, sqlite3 *db)
+    const std::string& tableName, const std::vector<std::vector<uint8_t>>& hashKey, sqlite3* db)
 {
     return DBStatus::OK;
 }
 
-__attribute__((visibility("default"))) DBStatus DropLogicDeletedData(sqlite3 *db, const std::string &tableName,
-    uint64_t cursor)
+__attribute__((visibility("default"))) DBStatus DropLogicDeletedData(
+    sqlite3* db, const std::string& tableName, uint64_t cursor)
 {
     (void)db;
     (void)tableName;
@@ -110,7 +110,7 @@ __attribute__((visibility("default"))) DBStatus DropLogicDeletedData(sqlite3 *db
 }
 
 __attribute__((visibility("default"))) std::string DistributedDB::RelationalStoreManager::GetDistributedLogTableName(
-    const std::string &tableName)
+    const std::string& tableName)
 {
     return "";
 }

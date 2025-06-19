@@ -31,6 +31,7 @@ public:
     static void TearDownTestCase();
     void SetUp() override;
     void TearDown() override;
+
 protected:
     EGLDisplay eglDisplay_ = EGL_NO_DISPLAY;
     EGLConfig eglConfig_ = EGL_NO_CONFIG_KHR;
@@ -52,8 +53,7 @@ void NativeDrawingGpuContextTest::SetUp()
     EXPECT_EQ(ret, EGL_TRUE);
 
     EGLint count;
-    EGLint configAttribs[] = { EGL_SURFACE_TYPE, EGL_WINDOW_BIT, EGL_RED_SIZE, 8,
-        EGL_GREEN_SIZE, 8, EGL_BLUE_SIZE, 8,
+    EGLint configAttribs[] = { EGL_SURFACE_TYPE, EGL_WINDOW_BIT, EGL_RED_SIZE, 8, EGL_GREEN_SIZE, 8, EGL_BLUE_SIZE, 8,
         EGL_ALPHA_SIZE, 8, EGL_RENDERABLE_TYPE, EGL_OPENGL_ES3_BIT, EGL_NONE };
     ret = eglChooseConfig(eglDisplay_, configAttribs, &eglConfig_, 1, &count);
     EXPECT_EQ(ret, EGL_TRUE);
@@ -63,7 +63,7 @@ void NativeDrawingGpuContextTest::SetUp()
     eglContext_ = eglCreateContext(eglDisplay_, eglConfig_, EGL_NO_CONTEXT, contextAttribs);
     EXPECT_NE(eglContext_, EGL_NO_CONTEXT);
 
-    EGLint attribs[] = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE};
+    EGLint attribs[] = { EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE };
     eglSurface_ = eglCreatePbufferSurface(eglDisplay_, eglConfig_, attribs);
     EXPECT_NE(eglSurface_, EGL_NO_SURFACE);
 
@@ -115,7 +115,7 @@ HWTEST_F(NativeDrawingGpuContextTest, NativeDrawingGpuContextTest_CreateFromGL, 
  */
 HWTEST_F(NativeDrawingGpuContextTest, NativeDrawingGpuContextTest_GpuContextDestroy, TestSize.Level1)
 {
-    OH_Drawing_GpuContext *gpuContext_ = nullptr;
+    OH_Drawing_GpuContext* gpuContext_ = nullptr;
     OH_Drawing_GpuContextDestroy(gpuContext_);
     EXPECT_EQ(gpuContext_, nullptr);
 }

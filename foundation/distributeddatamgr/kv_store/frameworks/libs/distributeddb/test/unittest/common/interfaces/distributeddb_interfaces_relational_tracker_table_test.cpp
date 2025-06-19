@@ -36,243 +36,240 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    constexpr const char *DB_SUFFIX = ".db";
-    constexpr const char *STORE_ID = "Relational_Store_tracker";
-    constexpr const char *STORE_ID2 = "Relational_Store_tracker2";
-    std::string g_testDir;
-    std::string g_dbDir;
-    const string TABLE_NAME1 = "worKer1";
-    const string TABLE_NAME2 = "worKer2";
-    const string TABLE_NAME3 = "worKer3";
-    DistributedDB::RelationalStoreManager g_mgr(APP_ID, USER_ID);
-    RelationalStoreDelegate *g_delegate = nullptr;
-    sqlite3 *g_db = nullptr;
-    const int HALF = 2;
+constexpr const char* DB_SUFFIX = ".db";
+constexpr const char* STORE_ID = "Relational_Store_tracker";
+constexpr const char* STORE_ID2 = "Relational_Store_tracker2";
+std::string g_testDir;
+std::string g_dbDir;
+const string TABLE_NAME1 = "worKer1";
+const string TABLE_NAME2 = "worKer2";
+const string TABLE_NAME3 = "worKer3";
+DistributedDB::RelationalStoreManager g_mgr(APP_ID, USER_ID);
+RelationalStoreDelegate* g_delegate = nullptr;
+sqlite3* g_db = nullptr;
+const int HALF = 2;
 
-    const std::string CREATE_LOCAL_TABLE_SQL =
-    "CREATE TABLE IF NOT EXISTS " + TABLE_NAME1 + "(" \
-    "name TEXT PRIMARY KEY," \
-    "height REAL ," \
-    "married BOOLEAN ," \
-    "photo BLOB NOT NULL," \
-    "assert BLOB," \
-    "age INT);";
+const std::string CREATE_LOCAL_TABLE_SQL = "CREATE TABLE IF NOT EXISTS " + TABLE_NAME1 +
+                                           "("
+                                           "name TEXT PRIMARY KEY,"
+                                           "height REAL ,"
+                                           "married BOOLEAN ,"
+                                           "photo BLOB NOT NULL,"
+                                           "assert BLOB,"
+                                           "age INT);";
 
-    const std::string CREATE_LOCAL_PK_TABLE_SQL =
-    "CREATE TABLE IF NOT EXISTS " + TABLE_NAME2 + "(" \
-    "id INTEGER PRIMARY KEY AUTOINCREMENT," \
-    "name TEXT ," \
-    "height REAL ," \
-    "photo BLOB ," \
-    "asserts BLOB," \
-    "age INT);";
+const std::string CREATE_LOCAL_PK_TABLE_SQL = "CREATE TABLE IF NOT EXISTS " + TABLE_NAME2 +
+                                              "("
+                                              "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                                              "name TEXT ,"
+                                              "height REAL ,"
+                                              "photo BLOB ,"
+                                              "asserts BLOB,"
+                                              "age INT);";
 
-    const std::string CREATE_LOCAL_PK_TABLE_SQL2 =
-    "CREATE TABLE IF NOT EXISTS " + TABLE_NAME3 + "(" \
-    "id INTEGER PRIMARY KEY," \
-    "name asseT ," \
-    "age ASSETs);";
+const std::string CREATE_LOCAL_PK_TABLE_SQL2 = "CREATE TABLE IF NOT EXISTS " + TABLE_NAME3 +
+                                               "("
+                                               "id INTEGER PRIMARY KEY,"
+                                               "name asseT ,"
+                                               "age ASSETs);";
 
-    const std::string EXTEND_COL_NAME1 = "xxx";
-    const std::string EXTEND_COL_NAME2 = "name";
-    const std::string EXTEND_COL_NAME3 = "age";
-    const std::set<std::string> LOCAL_TABLE_TRACKER_NAME_SET1 = { "name1" };
-    const std::set<std::string> LOCAL_TABLE_TRACKER_NAME_SET2 = { "name" };
-    const std::set<std::string> LOCAL_TABLE_TRACKER_NAME_SET3 = { "height" };
-    const std::set<std::string> LOCAL_TABLE_TRACKER_NAME_SET4 = { "height", "name" };
-    const std::set<std::string> LOCAL_TABLE_TRACKER_NAME_SET5 = { "name", "" };
-    TrackerSchema g_normalSchema1 = {
-        .tableName = TABLE_NAME2, .extendColName = EXTEND_COL_NAME2, .trackerColNames = LOCAL_TABLE_TRACKER_NAME_SET2
-    };
-    TrackerSchema g_normalSchema2 = {
-        .tableName = TABLE_NAME2, .extendColName = EXTEND_COL_NAME3, .trackerColNames = LOCAL_TABLE_TRACKER_NAME_SET2
-    };
-    TrackerSchema g_normalSchema3 = {
-        .tableName = TABLE_NAME2, .extendColName = EXTEND_COL_NAME3, .trackerColNames = LOCAL_TABLE_TRACKER_NAME_SET4
-    };
+const std::string EXTEND_COL_NAME1 = "xxx";
+const std::string EXTEND_COL_NAME2 = "name";
+const std::string EXTEND_COL_NAME3 = "age";
+const std::set<std::string> LOCAL_TABLE_TRACKER_NAME_SET1 = { "name1" };
+const std::set<std::string> LOCAL_TABLE_TRACKER_NAME_SET2 = { "name" };
+const std::set<std::string> LOCAL_TABLE_TRACKER_NAME_SET3 = { "height" };
+const std::set<std::string> LOCAL_TABLE_TRACKER_NAME_SET4 = { "height", "name" };
+const std::set<std::string> LOCAL_TABLE_TRACKER_NAME_SET5 = { "name", "" };
+TrackerSchema g_normalSchema1 = { .tableName = TABLE_NAME2,
+    .extendColName = EXTEND_COL_NAME2,
+    .trackerColNames = LOCAL_TABLE_TRACKER_NAME_SET2 };
+TrackerSchema g_normalSchema2 = { .tableName = TABLE_NAME2,
+    .extendColName = EXTEND_COL_NAME3,
+    .trackerColNames = LOCAL_TABLE_TRACKER_NAME_SET2 };
+TrackerSchema g_normalSchema3 = { .tableName = TABLE_NAME2,
+    .extendColName = EXTEND_COL_NAME3,
+    .trackerColNames = LOCAL_TABLE_TRACKER_NAME_SET4 };
 
-    void CreateMultiTable()
-    {
+void CreateMultiTable()
+{
+    g_db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    ASSERT_NE(g_db, nullptr);
+    EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, "PRAGMA journal_mode=WAL;"), SQLITE_OK);
+    EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, CREATE_LOCAL_TABLE_SQL), SQLITE_OK);
+    EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, CREATE_LOCAL_PK_TABLE_SQL), SQLITE_OK);
+    EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, CREATE_LOCAL_PK_TABLE_SQL2), SQLITE_OK);
+}
+
+void BatchInsertTableName2Data(uint64_t num)
+{
+    for (size_t i = 0; i < num; i++) {
+        string sql = "INSERT INTO " + TABLE_NAME2 + " (name, height, photo, asserts, age) VALUES ('Local" +
+                     std::to_string(i) + "', '175.8', 175.88888888888, 'x', '18');";
+        EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, sql), SQLITE_OK);
+    }
+}
+
+void BatchUpdateTableName2Data(uint64_t num, const std::set<std::string>& colNames)
+{
+    std::string sql = "UPDATE " + TABLE_NAME2 + " SET ";
+    for (const auto& col : colNames) {
+        sql += col + " = '1',";
+    }
+    sql.pop_back();
+    sql += " where id = ";
+    for (size_t i = 1; i <= num; i++) {
+        EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, sql + std::to_string(i)), SQLITE_OK);
+    }
+}
+
+void BatchDeleteTableName2Data(uint64_t num)
+{
+    std::string sql = "DELETE FROM " + TABLE_NAME2 + " WHERE id <= " + std::to_string(num);
+    EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, sql), SQLITE_OK);
+}
+
+void BatchOperatorTableName2Data(uint64_t num, const std::set<std::string>& colNames)
+{
+    for (int i = 0; i < HALF; i++) {
+        BatchInsertTableName2Data(num);
+    }
+    BatchUpdateTableName2Data(num, colNames);
+    BatchDeleteTableName2Data(num);
+}
+
+void CheckExtendAndCursor(uint64_t num, int start)
+{
+    int index = 0;
+    string querySql = "select extend_field, cursor from " + DBConstant::RELATIONAL_PREFIX + TABLE_NAME2 + "_log" +
+                      " where data_key <= " + std::to_string(num);
+    sqlite3_stmt* stmt = nullptr;
+    EXPECT_EQ(SQLiteUtils::GetStatement(g_db, querySql, stmt), E_OK);
+    while (SQLiteUtils::StepWithRetry(stmt) == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
+        std::string extendVal;
+        EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 0, extendVal), E_OK);
+        ASSERT_NE(num, 0u);
+        EXPECT_EQ(extendVal, "Local" + std::to_string(index % num));
+        std::string cursorVal;
+        EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 1, cursorVal), E_OK);
+        EXPECT_EQ(cursorVal, std::to_string(num + (++index) + start));
+    }
+    int errCode;
+    SQLiteUtils::ResetStatement(stmt, true, errCode);
+}
+
+void OpenStore()
+{
+    if (g_db == nullptr) {
         g_db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
         ASSERT_NE(g_db, nullptr);
-        EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, "PRAGMA journal_mode=WAL;"), SQLITE_OK);
-        EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, CREATE_LOCAL_TABLE_SQL), SQLITE_OK);
-        EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, CREATE_LOCAL_PK_TABLE_SQL), SQLITE_OK);
-        EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, CREATE_LOCAL_PK_TABLE_SQL2), SQLITE_OK);
     }
+    DBStatus status = g_mgr.OpenStore(g_dbDir + STORE_ID + DB_SUFFIX, STORE_ID, {}, g_delegate);
+    EXPECT_EQ(status, OK);
+    ASSERT_NE(g_delegate, nullptr);
+}
 
-    void BatchInsertTableName2Data(uint64_t num)
-    {
-        for (size_t i = 0; i < num; i++) {
-            string sql = "INSERT INTO " + TABLE_NAME2
-                + " (name, height, photo, asserts, age) VALUES ('Local" + std::to_string(i) +
-                "', '175.8', 175.88888888888, 'x', '18');";
-            EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, sql), SQLITE_OK);
-        }
+void CloseStore()
+{
+    if (g_db != nullptr) {
+        EXPECT_EQ(sqlite3_close_v2(g_db), SQLITE_OK);
+        g_db = nullptr;
     }
-
-    void BatchUpdateTableName2Data(uint64_t num, const std::set<std::string> &colNames)
-    {
-        std::string sql = "UPDATE " + TABLE_NAME2 + " SET ";
-        for (const auto &col: colNames) {
-            sql += col + " = '1',";
-        }
-        sql.pop_back();
-        sql += " where id = ";
-        for (size_t i = 1; i <= num; i++) {
-            EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, sql + std::to_string(i)), SQLITE_OK);
-        }
+    if (g_delegate != nullptr) {
+        EXPECT_EQ(g_mgr.CloseStore(g_delegate), DBStatus::OK);
+        g_delegate = nullptr;
     }
+}
 
-    void BatchDeleteTableName2Data(uint64_t num)
-    {
-        std::string sql = "DELETE FROM " + TABLE_NAME2 + " WHERE id <= " + std::to_string(num);
-        EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, sql), SQLITE_OK);
+void CheckDropTableAndReopenDb(bool isDistributed)
+{
+    /**
+     * @tc.steps:step1. SetTrackerTable, init data and drop table
+     * @tc.expected: step1. Return OK.
+     */
+    CreateMultiTable();
+    OpenStore();
+    if (isDistributed) {
+        EXPECT_EQ(g_delegate->CreateDistributedTable(TABLE_NAME2, CLOUD_COOPERATION), DBStatus::OK);
     }
+    TrackerSchema schema = g_normalSchema1;
+    EXPECT_EQ(g_delegate->SetTrackerTable(schema), OK);
+    uint64_t num = 10;
+    BatchOperatorTableName2Data(num, LOCAL_TABLE_TRACKER_NAME_SET3);
+    std::string sql = "drop table if exists " + TABLE_NAME2;
+    EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, sql), SQLITE_OK);
+    CloseStore();
 
-    void BatchOperatorTableName2Data(uint64_t num, const std::set<std::string> &colNames)
-    {
-        for (int i = 0; i < HALF; i++) {
-            BatchInsertTableName2Data(num);
-        }
-        BatchUpdateTableName2Data(num, colNames);
-        BatchDeleteTableName2Data(num);
+    /**
+     * @tc.steps:step2. reopen db, check log table
+     * @tc.expected: step2. Return OK.
+     */
+    OpenStore();
+    sql = "select count(*) from sqlite_master where name = '" + DBConstant::RELATIONAL_PREFIX + TABLE_NAME2 + "_log'";
+    EXPECT_EQ(
+        sqlite3_exec(g_db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback, reinterpret_cast<void*>(0), nullptr),
+        SQLITE_OK);
+
+    /**
+     * @tc.steps:step3. check tracker schema
+     * @tc.expected: step3. Return OK.
+     */
+    const Key schemaKey(
+        DBConstant::RELATIONAL_TRACKER_SCHEMA_KEY.begin(), DBConstant::RELATIONAL_TRACKER_SCHEMA_KEY.end());
+    sql = "SELECT value FROM " + DBConstant::RELATIONAL_PREFIX + "metadata WHERE key=?;";
+    sqlite3_stmt* stmt = nullptr;
+    EXPECT_EQ(SQLiteUtils::GetStatement(g_db, sql, stmt), E_OK);
+    EXPECT_EQ(SQLiteUtils::BindBlobToStatement(stmt, 1, schemaKey, false), E_OK);
+    Value schemaVal;
+    while (SQLiteUtils::StepWithRetry(stmt) == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
+        SQLiteUtils::GetColumnBlobValue(stmt, 0, schemaVal);
     }
+    EXPECT_TRUE(schemaVal.size() != 0);
+    int errCode;
+    SQLiteUtils::ResetStatement(stmt, true, errCode);
+    std::string schemaStr;
+    DBCommon::VectorToString(schemaVal, schemaStr);
+    RelationalSchemaObject schemaObject;
+    EXPECT_EQ(schemaObject.ParseFromTrackerSchemaString(schemaStr), E_OK);
+    EXPECT_EQ(schemaObject.GetTrackerTable(TABLE_NAME2).IsEmpty(), true);
+    CloseStore();
+}
 
-    void CheckExtendAndCursor(uint64_t num, int start)
-    {
-        int index = 0;
-        string querySql = "select extend_field, cursor from " + DBConstant::RELATIONAL_PREFIX + TABLE_NAME2 + "_log" +
-            " where data_key <= " + std::to_string(num);
-        sqlite3_stmt *stmt = nullptr;
-        EXPECT_EQ(SQLiteUtils::GetStatement(g_db, querySql, stmt), E_OK);
-        while (SQLiteUtils::StepWithRetry(stmt) == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
-            std::string extendVal;
-            EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 0, extendVal), E_OK);
-            ASSERT_NE(num, 0u);
-            EXPECT_EQ(extendVal, "Local" + std::to_string(index % num));
-            std::string cursorVal;
-            EXPECT_EQ(SQLiteUtils::GetColumnTextValue(stmt, 1, cursorVal), E_OK);
-            EXPECT_EQ(cursorVal, std::to_string(num + (++index) + start));
-        }
-        int errCode;
-        SQLiteUtils::ResetStatement(stmt, true, errCode);
+class DistributedDBInterfacesRelationalTrackerTableTest : public testing::Test {
+public:
+    static void SetUpTestCase(void);
+
+    static void TearDownTestCase(void);
+
+    void SetUp();
+
+    void TearDown();
+};
+
+void DistributedDBInterfacesRelationalTrackerTableTest::SetUpTestCase(void)
+{
+    DistributedDBToolsUnitTest::TestDirInit(g_testDir);
+    LOGD("Test dir is %s", g_testDir.c_str());
+    g_dbDir = g_testDir + "/";
+    DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir);
+}
+
+void DistributedDBInterfacesRelationalTrackerTableTest::TearDownTestCase(void) {}
+
+void DistributedDBInterfacesRelationalTrackerTableTest::SetUp(void)
+{
+    if (DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir) != 0) {
+        LOGE("rm test db files error.");
     }
+    DistributedDBToolsUnitTest::PrintTestCaseInfo();
+}
 
-    void OpenStore()
-    {
-        if (g_db == nullptr) {
-            g_db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
-            ASSERT_NE(g_db, nullptr);
-        }
-        DBStatus status = g_mgr.OpenStore(g_dbDir + STORE_ID + DB_SUFFIX, STORE_ID, {}, g_delegate);
-        EXPECT_EQ(status, OK);
-        ASSERT_NE(g_delegate, nullptr);
-    }
+void DistributedDBInterfacesRelationalTrackerTableTest::TearDown(void)
+{
+    DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir);
+}
 
-    void CloseStore()
-    {
-        if (g_db != nullptr) {
-            EXPECT_EQ(sqlite3_close_v2(g_db), SQLITE_OK);
-            g_db = nullptr;
-        }
-        if (g_delegate != nullptr) {
-            EXPECT_EQ(g_mgr.CloseStore(g_delegate), DBStatus::OK);
-            g_delegate = nullptr;
-        }
-    }
-
-    void CheckDropTableAndReopenDb(bool isDistributed)
-    {
-        /**
-         * @tc.steps:step1. SetTrackerTable, init data and drop table
-         * @tc.expected: step1. Return OK.
-         */
-        CreateMultiTable();
-        OpenStore();
-        if (isDistributed) {
-            EXPECT_EQ(g_delegate->CreateDistributedTable(TABLE_NAME2, CLOUD_COOPERATION), DBStatus::OK);
-        }
-        TrackerSchema schema = g_normalSchema1;
-        EXPECT_EQ(g_delegate->SetTrackerTable(schema), OK);
-        uint64_t num = 10;
-        BatchOperatorTableName2Data(num, LOCAL_TABLE_TRACKER_NAME_SET3);
-        std::string sql = "drop table if exists " + TABLE_NAME2;
-        EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, sql), SQLITE_OK);
-        CloseStore();
-
-        /**
-         * @tc.steps:step2. reopen db, check log table
-         * @tc.expected: step2. Return OK.
-         */
-        OpenStore();
-        sql = "select count(*) from sqlite_master where name = '" + DBConstant::RELATIONAL_PREFIX + TABLE_NAME2 +
-            "_log'";
-        EXPECT_EQ(sqlite3_exec(g_db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback,
-            reinterpret_cast<void *>(0), nullptr), SQLITE_OK);
-
-        /**
-         * @tc.steps:step3. check tracker schema
-         * @tc.expected: step3. Return OK.
-         */
-        const Key schemaKey(DBConstant::RELATIONAL_TRACKER_SCHEMA_KEY.begin(),
-            DBConstant::RELATIONAL_TRACKER_SCHEMA_KEY.end());
-        sql = "SELECT value FROM " + DBConstant::RELATIONAL_PREFIX + "metadata WHERE key=?;";
-        sqlite3_stmt *stmt = nullptr;
-        EXPECT_EQ(SQLiteUtils::GetStatement(g_db, sql, stmt), E_OK);
-        EXPECT_EQ(SQLiteUtils::BindBlobToStatement(stmt, 1, schemaKey, false), E_OK);
-        Value schemaVal;
-        while (SQLiteUtils::StepWithRetry(stmt) == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
-            SQLiteUtils::GetColumnBlobValue(stmt, 0, schemaVal);
-        }
-        EXPECT_TRUE(schemaVal.size() != 0);
-        int errCode;
-        SQLiteUtils::ResetStatement(stmt, true, errCode);
-        std::string schemaStr;
-        DBCommon::VectorToString(schemaVal, schemaStr);
-        RelationalSchemaObject schemaObject;
-        EXPECT_EQ(schemaObject.ParseFromTrackerSchemaString(schemaStr), E_OK);
-        EXPECT_EQ(schemaObject.GetTrackerTable(TABLE_NAME2).IsEmpty(), true);
-        CloseStore();
-    }
-
-    class DistributedDBInterfacesRelationalTrackerTableTest : public testing::Test {
-    public:
-        static void SetUpTestCase(void);
-
-        static void TearDownTestCase(void);
-
-        void SetUp();
-
-        void TearDown();
-    };
-
-    void DistributedDBInterfacesRelationalTrackerTableTest::SetUpTestCase(void)
-    {
-        DistributedDBToolsUnitTest::TestDirInit(g_testDir);
-        LOGD("Test dir is %s", g_testDir.c_str());
-        g_dbDir = g_testDir + "/";
-        DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir);
-    }
-
-    void DistributedDBInterfacesRelationalTrackerTableTest::TearDownTestCase(void)
-    {
-    }
-
-    void DistributedDBInterfacesRelationalTrackerTableTest::SetUp(void)
-    {
-        if (DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir) != 0) {
-            LOGE("rm test db files error.");
-        }
-        DistributedDBToolsUnitTest::PrintTestCaseInfo();
-    }
-
-    void DistributedDBInterfacesRelationalTrackerTableTest::TearDown(void)
-    {
-        DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir);
-    }
-
-void SetTrackerTableTest(const TrackerSchema &schema, DBStatus expect)
+void SetTrackerTableTest(const TrackerSchema& schema, DBStatus expect)
 {
     CreateMultiTable();
     OpenStore();
@@ -281,12 +278,12 @@ void SetTrackerTableTest(const TrackerSchema &schema, DBStatus expect)
 }
 
 /**
-  * @tc.name: TrackerTableTest001
-  * @tc.desc: Test set tracker table with invalid table name
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest001
+ * @tc.desc: Test set tracker table with invalid table name
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest001, TestSize.Level0)
 {
     CreateMultiTable();
@@ -315,12 +312,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest001,
 }
 
 /**
-  * @tc.name: TrackerTableTest002
-  * @tc.desc: Test set tracker table with empty colNames
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest002
+ * @tc.desc: Test set tracker table with empty colNames
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest002, TestSize.Level0)
 {
     /**
@@ -348,12 +345,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest002,
 }
 
 /**
-  * @tc.name: TrackerTableTest003
-  * @tc.desc: Test set tracker table with invalid col name
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest003
+ * @tc.desc: Test set tracker table with invalid col name
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest003, TestSize.Level0)
 {
     /**
@@ -382,12 +379,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest003,
 }
 
 /**
-  * @tc.name: TrackerTableTest005
-  * @tc.desc: Test set tracker table in same delegate
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest005
+ * @tc.desc: Test set tracker table in same delegate
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest005, TestSize.Level0)
 {
     /**
@@ -433,12 +430,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest005,
 }
 
 /**
-  * @tc.name: TrackerTableTest006
-  * @tc.desc: Test set tracker table in diff delegate
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest006
+ * @tc.desc: Test set tracker table in diff delegate
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest006, TestSize.Level0)
 {
     /**
@@ -483,12 +480,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest006,
 }
 
 /**
-  * @tc.name: TrackerTableTest007
-  * @tc.desc: Test set tracker table to upgrade inventory data
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest007
+ * @tc.desc: Test set tracker table to upgrade inventory data
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest007, TestSize.Level0)
 {
     /**
@@ -522,20 +519,20 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest007,
     EXPECT_EQ(g_delegate->SetTrackerTable(g_normalSchema3), OK);
     std::string sql = "UPDATE " + TABLE_NAME2 + " SET age='666'";
     EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, sql), SQLITE_OK);
-    sql = "select count(*) from " + DBCommon::GetLogTableName(TABLE_NAME2) +
-        " where extend_field=666;";
-    EXPECT_EQ(sqlite3_exec(g_db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback,
-        reinterpret_cast<void *>(num), nullptr), SQLITE_OK);
+    sql = "select count(*) from " + DBCommon::GetLogTableName(TABLE_NAME2) + " where extend_field=666;";
+    EXPECT_EQ(sqlite3_exec(
+                  g_db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback, reinterpret_cast<void*>(num), nullptr),
+        SQLITE_OK);
     CloseStore();
 }
 
 /**
-  * @tc.name: TrackerTableTest008
-  * @tc.desc: Test set tracker table to check extend_field and cursor
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest008
+ * @tc.desc: Test set tracker table to check extend_field and cursor
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest008, TestSize.Level0)
 {
     /**
@@ -557,8 +554,8 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest008,
     BatchUpdateTableName2Data(updateNum, LOCAL_TABLE_TRACKER_NAME_SET3);
     int index = 0;
     string querySql = "select extend_field, cursor from " + DBConstant::RELATIONAL_PREFIX + TABLE_NAME2 + "_log" +
-        " where data_key <= " + std::to_string(updateNum);
-    sqlite3_stmt *stmt = nullptr;
+                      " where data_key <= " + std::to_string(updateNum);
+    sqlite3_stmt* stmt = nullptr;
     EXPECT_EQ(SQLiteUtils::GetStatement(g_db, querySql, stmt), E_OK);
     while (SQLiteUtils::StepWithRetry(stmt) == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
         std::string extendVal;
@@ -592,12 +589,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest008,
 }
 
 /**
-  * @tc.name: TrackerTableTest009
-  * @tc.desc: Test set tracker table to check extend_field and cursor after delete
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest009
+ * @tc.desc: Test set tracker table to check extend_field and cursor after delete
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest009, TestSize.Level0)
 {
     /**
@@ -621,12 +618,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest009,
 }
 
 /**
-  * @tc.name: TrackerTableTest010
-  * @tc.desc: Test set tracker table after unSetTrackerTable
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest010
+ * @tc.desc: Test set tracker table after unSetTrackerTable
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest010, TestSize.Level0)
 {
     /**
@@ -662,12 +659,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest010,
 }
 
 /**
-  * @tc.name: TrackerTableTest011
-  * @tc.desc: Test CreateDistributedTable after set tracker table
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest011
+ * @tc.desc: Test CreateDistributedTable after set tracker table
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest011, TestSize.Level0)
 {
     /**
@@ -720,12 +717,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest011,
 }
 
 /**
-  * @tc.name: TrackerTableTest012
-  * @tc.desc: Test CreateDistributedTable after set tracker table
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest012
+ * @tc.desc: Test CreateDistributedTable after set tracker table
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest012, TestSize.Level0)
 {
     /**
@@ -772,12 +769,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest012,
 }
 
 /**
-  * @tc.name: TrackerTableTest013
-  * @tc.desc: Test CreateDistributedTable after clean table data
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest013
+ * @tc.desc: Test CreateDistributedTable after clean table data
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest013, TestSize.Level0)
 {
     /**
@@ -808,12 +805,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest013,
 }
 
 /**
-  * @tc.name: TrackerTableTest014
-  * @tc.desc: Test SetTrackerTable after CreateDistributedTable
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest014
+ * @tc.desc: Test SetTrackerTable after CreateDistributedTable
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest014, TestSize.Level0)
 {
     /**
@@ -851,12 +848,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest014,
 }
 
 /**
-  * @tc.name: TrackerTableTest015
-  * @tc.desc: Test operator data on Distributed tracker table
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest015
+ * @tc.desc: Test operator data on Distributed tracker table
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest015, TestSize.Level0)
 {
     /**
@@ -880,9 +877,9 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest015,
      */
     TrackerSchema schema = g_normalSchema1;
     EXPECT_EQ(g_delegate->SetTrackerTable(schema), WITH_INVENTORY_DATA);
-    string querySql = "select extend_field from " + DBConstant::RELATIONAL_PREFIX + TABLE_NAME2 + "_log" +
-        " where data_key = 15;";
-    sqlite3_stmt *stmt = nullptr;
+    string querySql =
+        "select extend_field from " + DBConstant::RELATIONAL_PREFIX + TABLE_NAME2 + "_log" + " where data_key = 15;";
+    sqlite3_stmt* stmt = nullptr;
     EXPECT_EQ(SQLiteUtils::GetStatement(g_db, querySql, stmt), E_OK);
     while (SQLiteUtils::StepWithRetry(stmt) == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
         std::string extendVal;
@@ -901,12 +898,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest015,
 }
 
 /**
-  * @tc.name: TrackerTableTest016
-  * @tc.desc: Test operator data on tracker Distributed table
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest016
+ * @tc.desc: Test operator data on tracker Distributed table
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest016, TestSize.Level0)
 {
     /**
@@ -936,12 +933,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest016,
 }
 
 /**
-  * @tc.name: TrackerTableTest017
-  * @tc.desc: Test set tracker table with DEVICE_COOPERATION mode
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest017
+ * @tc.desc: Test set tracker table with DEVICE_COOPERATION mode
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest017, TestSize.Level0)
 {
     /**
@@ -995,12 +992,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest017,
 }
 
 /**
-  * @tc.name: TrackerTableTest018
-  * @tc.desc: Test set tracker table with DEVICE_COOPERATION mode
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest018
+ * @tc.desc: Test set tracker table with DEVICE_COOPERATION mode
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest018, TestSize.Level0)
 {
     /**
@@ -1041,12 +1038,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest018,
 }
 
 /**
-  * @tc.name: TrackerTableTest019
-  * @tc.desc: Test set tracker table with DEVICE_COOPERATION mode
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest019
+ * @tc.desc: Test set tracker table with DEVICE_COOPERATION mode
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest019, TestSize.Level0)
 {
     /**
@@ -1078,20 +1075,21 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest019,
      * @tc.expected: step4. Return OK.
      */
     EXPECT_EQ(g_delegate->CleanTrackerData(TABLE_NAME2, num + (num / HALF)), OK);
-    std::string sql = "select count(*) from " + DBConstant::RELATIONAL_PREFIX + TABLE_NAME2 + "_log" +
-        " where extend_field is NULL;";
+    std::string sql =
+        "select count(*) from " + DBConstant::RELATIONAL_PREFIX + TABLE_NAME2 + "_log" + " where extend_field is NULL;";
     EXPECT_EQ(sqlite3_exec(g_db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback,
-        reinterpret_cast<void *>(num / HALF), nullptr), SQLITE_OK);
+                  reinterpret_cast<void*>(num / HALF), nullptr),
+        SQLITE_OK);
     CloseStore();
 }
 
 /**
-  * @tc.name: TrackerTableTest020
-  * @tc.desc: Test drop and rebuild table in same delegate
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest020
+ * @tc.desc: Test drop and rebuild table in same delegate
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest020, TestSize.Level0)
 {
     /**
@@ -1119,9 +1117,10 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest020,
      * @tc.expected: step3. Return OK.
      */
     sql = "select count(*) from " + DBConstant::RELATIONAL_PREFIX + TABLE_NAME2 + "_log where extend_field is NULL " +
-        " AND cursor is NULL";
-    EXPECT_EQ(sqlite3_exec(g_db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback,
-        reinterpret_cast<void *>(0), nullptr), SQLITE_OK);
+          " AND cursor is NULL";
+    EXPECT_EQ(
+        sqlite3_exec(g_db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback, reinterpret_cast<void*>(0), nullptr),
+        SQLITE_OK);
 
     /**
      * @tc.steps:step4. set diff schema, check the extend_field and cursor is null
@@ -1130,43 +1129,44 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest020,
     schema.extendColName = EXTEND_COL_NAME3;
     EXPECT_EQ(g_delegate->SetTrackerTable(schema), OK);
     sql = "select count(*) from " + DBConstant::RELATIONAL_PREFIX + TABLE_NAME2 + "_log where extend_field is NULL " +
-        " AND cursor is NULL";
+          " AND cursor is NULL";
     EXPECT_EQ(sqlite3_exec(g_db, sql.c_str(), CloudDBSyncUtilsTest::QueryCountCallback,
-        reinterpret_cast<void *>(num + num), nullptr), SQLITE_OK);
+                  reinterpret_cast<void*>(num + num), nullptr),
+        SQLITE_OK);
     CloseStore();
 }
 
 /**
-  * @tc.name: TrackerTableTest021
-  * @tc.desc: Test non distributed table delete table and reopen db
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest021
+ * @tc.desc: Test non distributed table delete table and reopen db
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest021, TestSize.Level0)
 {
     CheckDropTableAndReopenDb(false);
 }
 
 /**
-  * @tc.name: TrackerTableTest022
-  * @tc.desc: Test distributed table delete table and reopen db
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest022
+ * @tc.desc: Test distributed table delete table and reopen db
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest022, TestSize.Level0)
 {
     CheckDropTableAndReopenDb(true);
 }
 
 /**
-  * @tc.name: TrackerTableTest023
-  * @tc.desc: Test drop and rebuild table,then insert data and set tracker table
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest023
+ * @tc.desc: Test drop and rebuild table,then insert data and set tracker table
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest023, TestSize.Level0)
 {
     /**
@@ -1197,7 +1197,7 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest023,
      * @tc.expected: step3. Return OK.
      */
     string querySql = "select cursor from " + DBConstant::RELATIONAL_PREFIX + TABLE_NAME2 + "_log";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int index = 20;
     EXPECT_EQ(SQLiteUtils::GetStatement(g_db, querySql, stmt), E_OK);
     while (SQLiteUtils::StepWithRetry(stmt) == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
@@ -1211,12 +1211,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest023,
 }
 
 /**
-  * @tc.name: TrackerTableTest024
-  * @tc.desc: Test set tracker table and set extend col as the asset type
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest024
+ * @tc.desc: Test set tracker table and set extend col as the asset type
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest024, TestSize.Level0)
 {
     CreateMultiTable();
@@ -1230,12 +1230,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest024,
 }
 
 /**
-  * @tc.name: ExecuteSql001
-  * @tc.desc: Test ExecuteSql with invalid param
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecuteSql001
+ * @tc.desc: Test ExecuteSql with invalid param
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql001, TestSize.Level0)
 {
     /**
@@ -1261,7 +1261,7 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql001, TestS
      */
     std::string querySql = "select * from " + TABLE_NAME2 + " where id = 1;";
     condition.sql = querySql;
-    condition.bindArgs = {"1"};
+    condition.bindArgs = { "1" };
     EXPECT_EQ(g_delegate->ExecuteSql(condition, records), INVALID_ARGS);
 
     /**
@@ -1277,19 +1277,19 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql001, TestS
      * @tc.steps:step5. More SQL placeholders than SQL binding parameters
      * @tc.expected: step5. Return INVALID_ARGS.
      */
-    condition.bindArgs = {"1", "2"};
+    condition.bindArgs = { "1", "2" };
     condition.sql = querySql;
     EXPECT_EQ(g_delegate->ExecuteSql(condition, records), INVALID_ARGS);
     CloseStore();
 }
 
 /**
-  * @tc.name: ExecuteSql002
-  * @tc.desc: Test ExecuteSql and check query result
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecuteSql002
+ * @tc.desc: Test ExecuteSql and check query result
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql002, TestSize.Level0)
 {
     /**
@@ -1310,10 +1310,10 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql002, TestS
     std::vector<VBucket> records;
     std::string querySql = "select * from " + TABLE_NAME2 + " where id > ?;";
     condition.sql = querySql;
-    condition.bindArgs = {beginId};
+    condition.bindArgs = { beginId };
     EXPECT_EQ(g_delegate->ExecuteSql(condition, records), OK);
     EXPECT_EQ(records.size(), static_cast<size_t>(num - beginId));
-    for (const VBucket &item: records) {
+    for (const VBucket& item : records) {
         auto iter = item.find("id");
         ASSERT_NE(iter, item.end());
         ASSERT_TRUE(iter->second.index() == TYPE_INDEX<int64_t>);
@@ -1344,12 +1344,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql002, TestS
 }
 
 /**
-  * @tc.name: ExecuteSql003
-  * @tc.desc: Test ExecuteSql and check update and delete result
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecuteSql003
+ * @tc.desc: Test ExecuteSql and check update and delete result
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql003, TestSize.Level0)
 {
     /**
@@ -1370,22 +1370,21 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql003, TestS
     std::vector<VBucket> records;
     std::string updateSql = "update " + TABLE_NAME2 + " set age = 3 where id = ?;";
     condition.sql = updateSql;
-    condition.bindArgs = {beginId};
+    condition.bindArgs = { beginId };
     EXPECT_EQ(g_delegate->ExecuteSql(condition, records), OK);
     EXPECT_EQ(records.size(), 0u);
 
     std::string delSql = "delete from " + TABLE_NAME2 + " where id = ?;";
     condition.sql = delSql;
-    condition.bindArgs = {beginId + 1};
+    condition.bindArgs = { beginId + 1 };
     std::vector<VBucket> records2;
     EXPECT_EQ(g_delegate->ExecuteSql(condition, records2), OK);
     EXPECT_EQ(records2.size(), 0u);
 
-    string insSql = "INSERT INTO " + TABLE_NAME2 +
-        " (name, height, photo, asserts, age) VALUES ('Local" + std::to_string(num + 1) +
-        "', '175.8', '0', 'x', ?);";
+    string insSql = "INSERT INTO " + TABLE_NAME2 + " (name, height, photo, asserts, age) VALUES ('Local" +
+                    std::to_string(num + 1) + "', '175.8', '0', 'x', ?);";
     condition.sql = insSql;
-    condition.bindArgs = {beginId};
+    condition.bindArgs = { beginId };
     std::vector<VBucket> records3;
     EXPECT_EQ(g_delegate->ExecuteSql(condition, records3), OK);
     EXPECT_EQ(records3.size(), 0u);
@@ -1393,12 +1392,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql003, TestS
 }
 
 /**
-  * @tc.name: ExecuteSql004
-  * @tc.desc: Test ExecuteSql after SetTrackerTable
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecuteSql004
+ * @tc.desc: Test ExecuteSql after SetTrackerTable
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql004, TestSize.Level0)
 {
     /**
@@ -1428,7 +1427,7 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql004, TestS
     querySql += DBConstant::RELATIONAL_PREFIX + TABLE_NAME2 + "_log" + " as a on " + TABLE_NAME2 + "._rowid_ = ";
     querySql += "a.data_key where a.cursor > ?;";
     condition.sql = querySql;
-    condition.bindArgs = {begin};
+    condition.bindArgs = { begin };
     EXPECT_EQ(g_delegate->ExecuteSql(condition, records), OK);
     EXPECT_EQ(records.size(), num);
 
@@ -1448,19 +1447,19 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql004, TestS
     records.clear();
     begin = 10;
     condition.sql = querySql;
-    condition.bindArgs = {begin};
+    condition.bindArgs = { begin };
     EXPECT_EQ(g_delegate->ExecuteSql(condition, records), OK);
     EXPECT_EQ(records.size(), 5u); // 5 is the num of update
     CloseStore();
 }
 
 /**
-  * @tc.name: ExecuteSql005
-  * @tc.desc: Test ExecuteSql interface only takes effect on the first SQL
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecuteSql005
+ * @tc.desc: Test ExecuteSql interface only takes effect on the first SQL
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql005, TestSize.Level0)
 {
     /**
@@ -1494,7 +1493,7 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql005, TestS
     std::string querySql2 = "select * from " + TABLE_NAME2 + " where id > ?;";
     querySql2 += "select _rowid_ from " + TABLE_NAME2 + " where id = ?;";
     condition.sql = querySql2;
-    condition.bindArgs = {beginId, beginId};
+    condition.bindArgs = { beginId, beginId };
     EXPECT_EQ(g_delegate->ExecuteSql(condition, records), INVALID_ARGS);
     EXPECT_EQ(records.size(), 0u);
 
@@ -1503,19 +1502,19 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql005, TestS
      * @tc.expected: step4. Return OK.
      */
     records = {};
-    condition.bindArgs = {beginId};
+    condition.bindArgs = { beginId };
     EXPECT_EQ(g_delegate->ExecuteSql(condition, records), OK);
     EXPECT_EQ(records.size(), static_cast<size_t>(num - beginId));
     CloseStore();
 }
 
 /**
-  * @tc.name: ExecuteSql006
-  * @tc.desc: Test ExecuteSql interface only takes effect on the first SQL
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecuteSql006
+ * @tc.desc: Test ExecuteSql interface only takes effect on the first SQL
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql006, TestSize.Level0)
 {
     /**
@@ -1583,12 +1582,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql006, TestS
 }
 
 /**
-  * @tc.name: ExecuteSql006
-  * @tc.desc: Test ExecuteSql interface only takes effect on the first SQL
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecuteSql006
+ * @tc.desc: Test ExecuteSql interface only takes effect on the first SQL
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql007, TestSize.Level0)
 {
     /**
@@ -1627,7 +1626,7 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql007, TestS
      * @tc.steps:step3. ExecuteSql with attach and detach
      * @tc.expected: step3. Return OK.
      */
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID2 + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID2 + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     condition.sql = "ATTACH DATABASE '" + g_dbDir + STORE_ID2 + DB_SUFFIX + "' AS TEST";
     EXPECT_EQ(g_delegate->ExecuteSql(condition, records), OK);
@@ -1639,12 +1638,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql007, TestS
 }
 
 /**
-  * @tc.name: ExecuteSql008
-  * @tc.desc: Test the ExecSql interface for bool type results
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecuteSql008
+ * @tc.desc: Test the ExecSql interface for bool type results
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql008, TestSize.Level0)
 {
     /**
@@ -1656,8 +1655,8 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql008, TestS
     uint64_t num = 10;
     for (size_t i = 0; i < num; i++) {
         string sql = "INSERT OR REPLACE INTO " + TABLE_NAME1 +
-            " (name, height, married, photo, assert, age) VALUES ('Tom" + std::to_string(i) +
-            "', '175.8', '0', '', '' , '18');";
+                     " (name, height, married, photo, assert, age) VALUES ('Tom" + std::to_string(i) +
+                     "', '175.8', '0', '', '' , '18');";
         EXPECT_EQ(RelationalTestUtils::ExecSql(g_db, sql), SQLITE_OK);
     }
 
@@ -1679,12 +1678,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql008, TestS
 }
 
 /**
-  * @tc.name: ExecuteSql010
-  * @tc.desc: Test ExecuteSql with temp table
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecuteSql010
+ * @tc.desc: Test ExecuteSql with temp table
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql010, TestSize.Level0)
 {
     /**
@@ -1698,10 +1697,9 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql010, TestS
     Bytes photo = { 1, 2, 3, 4 };
     std::vector<VBucket> records;
     for (size_t i = 0; i < num; i++) {
-        condition.sql = "INSERT INTO " + TABLE_NAME2
-            + " (name, height, photo, asserts, age) VALUES ('Local" + std::to_string(i) +
-            "', '175.8', ?, 'x', '18');";
-        condition.bindArgs = {photo};
+        condition.sql = "INSERT INTO " + TABLE_NAME2 + " (name, height, photo, asserts, age) VALUES ('Local" +
+                        std::to_string(i) + "', '175.8', ?, 'x', '18');";
+        condition.bindArgs = { photo };
         EXPECT_EQ(g_delegate->ExecuteSql(condition, records), OK);
     }
 
@@ -1720,12 +1718,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, ExecuteSql010, TestS
 }
 
 /**
-  * @tc.name: TrackerTableTest026
-  * @tc.desc: Test tracker table with case sensitive table name
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest026
+ * @tc.desc: Test tracker table with case sensitive table name
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest026, TestSize.Level0)
 {
     /**
@@ -1758,12 +1756,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest026,
 }
 
 /**
-  * @tc.name: TrackerTableTest027
-  * @tc.desc: Test tracker table with case sensitive distributed table name
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: TrackerTableTest027
+ * @tc.desc: Test tracker table with case sensitive distributed table name
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest027, TestSize.Level0)
 {
     /**
@@ -1813,12 +1811,12 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, TrackerTableTest027,
 }
 
 /**
-  * @tc.name: SchemaStrTest001
-  * @tc.desc: Test open reOpen stroe when schemaStr is empty
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: SchemaStrTest001
+ * @tc.desc: Test open reOpen stroe when schemaStr is empty
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, SchemaStrTest001, TestSize.Level0)
 {
     /**
@@ -1880,4 +1878,4 @@ HWTEST_F(DistributedDBInterfacesRelationalTrackerTableTest, SchemaStrTest001, Te
     EXPECT_EQ(g_delegate->SetTrackerTable(schema), OK);
     CloseStore();
 }
-}
+} // namespace

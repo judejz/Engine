@@ -24,9 +24,9 @@ using namespace OHOS::AudioStandard;
 
 namespace OHOS {
 namespace AudioStandard {
-AudioPlayerAdapter::AudioPlayerAdapter() { }
+AudioPlayerAdapter::AudioPlayerAdapter() {}
 
-AudioPlayerAdapter::~AudioPlayerAdapter() { }
+AudioPlayerAdapter::~AudioPlayerAdapter() {}
 
 AudioPlayerAdapter* AudioPlayerAdapter::GetInstance()
 {
@@ -57,10 +57,10 @@ void AudioPlayerAdapter::EraseAudioRenderById(SLuint32 id)
     return;
 }
 
-SLresult AudioPlayerAdapter::CreateAudioPlayerAdapter
-    (SLuint32 id, SLDataSource *dataSource, SLDataSink *dataSink, AudioStreamType streamType)
+SLresult AudioPlayerAdapter::CreateAudioPlayerAdapter(
+    SLuint32 id, SLDataSource* dataSource, SLDataSink* dataSink, AudioStreamType streamType)
 {
-    SLDataFormat_PCM *pcmFormat = (SLDataFormat_PCM *)dataSource->pFormat;
+    SLDataFormat_PCM* pcmFormat = (SLDataFormat_PCM*)dataSource->pFormat;
     AudioRendererParams rendererParams;
     ConvertPcmFormat(pcmFormat, &rendererParams);
     streamType = AudioStreamType::STREAM_MUSIC;
@@ -79,7 +79,7 @@ SLresult AudioPlayerAdapter::CreateAudioPlayerAdapter
         return SL_RESULT_RESOURCE_ERROR;
     }
     // use release to get raw pointer, so need to delete explicitly when destory object
-    AudioRenderer *renderer = rendererHolder.release();
+    AudioRenderer* renderer = rendererHolder.release();
     AUDIO_INFO_LOG("AudioPlayerAdapter::CreateAudioPlayer ID: %{public}lu", id);
     renderer->SetRenderMode(RENDER_MODE_CALLBACK);
     renderer->SetOffloadAllowed(false);
@@ -120,7 +120,7 @@ SLresult AudioPlayerAdapter::SetPlayStateAdapter(SLuint32 id, SLuint32 state)
     return slResult;
 }
 
-SLresult AudioPlayerAdapter::GetPlayStateAdapter(SLuint32 id, SLuint32 *state)
+SLresult AudioPlayerAdapter::GetPlayStateAdapter(SLuint32 id, SLuint32* state)
 {
     AudioRenderer* pRender = GetAudioRenderById(id);
     if (pRender == nullptr) {
@@ -148,7 +148,7 @@ SLresult AudioPlayerAdapter::GetPlayStateAdapter(SLuint32 id, SLuint32 *state)
 
 SLresult AudioPlayerAdapter::SetVolumeLevelAdapter(SLuint32 id, SLmillibel level)
 {
-    AudioRenderer *audioRenderer = GetAudioRenderById(id);
+    AudioRenderer* audioRenderer = GetAudioRenderById(id);
     if (audioRenderer == nullptr) {
         AUDIO_ERR_LOG("AudioPlayerAdapter::SetVolumeLevelAdapter invalid id.");
         return SL_RESULT_RESOURCE_ERROR;
@@ -161,36 +161,36 @@ SLresult AudioPlayerAdapter::SetVolumeLevelAdapter(SLuint32 id, SLmillibel level
     return SL_RESULT_SUCCESS;
 }
 
-SLresult AudioPlayerAdapter::GetVolumeLevelAdapter(SLuint32 id, SLmillibel *level)
+SLresult AudioPlayerAdapter::GetVolumeLevelAdapter(SLuint32 id, SLmillibel* level)
 {
-    AudioRenderer *audioRenderer = GetAudioRenderById(id);
+    AudioRenderer* audioRenderer = GetAudioRenderById(id);
     if (audioRenderer == nullptr) {
         AUDIO_ERR_LOG("AudioPlayerAdapter::GetVolumeLevelAdapter invalid id.");
         return SL_RESULT_RESOURCE_ERROR;
     }
 
     float volume = audioRenderer->GetVolume();
-    *level = (SLmillibel) (MAGNIFICATION * log10(volume));
+    *level = (SLmillibel)(MAGNIFICATION * log10(volume));
     return SL_RESULT_SUCCESS;
 }
 
-SLresult AudioPlayerAdapter::GetMaxVolumeLevelAdapter(SLuint32 id, SLmillibel *level)
+SLresult AudioPlayerAdapter::GetMaxVolumeLevelAdapter(SLuint32 id, SLmillibel* level)
 {
     float volume = AudioSystemManager::GetInstance()->GetMaxVolume(STREAM_MUSIC);
-    *level = (SLmillibel) (MAGNIFICATION * log10(volume));
+    *level = (SLmillibel)(MAGNIFICATION * log10(volume));
     return SL_RESULT_SUCCESS;
 }
 
-SLresult AudioPlayerAdapter::EnqueueAdapter(SLuint32 id, const void *buffer, SLuint32 size)
+SLresult AudioPlayerAdapter::EnqueueAdapter(SLuint32 id, const void* buffer, SLuint32 size)
 {
-    AudioRenderer *audioRenderer = GetAudioRenderById(id);
+    AudioRenderer* audioRenderer = GetAudioRenderById(id);
     if (audioRenderer == nullptr) {
         AUDIO_ERR_LOG("AudioPlayerAdapter::EnqueueAdapter invalid id.");
         return SL_RESULT_RESOURCE_ERROR;
     }
 
     BufferDesc bufDesc = {};
-    bufDesc.buffer = (uint8_t*) buffer;
+    bufDesc.buffer = (uint8_t*)buffer;
     bufDesc.bufLength = size;
     bufDesc.dataLength = size;
     audioRenderer->Enqueue(bufDesc);
@@ -199,7 +199,7 @@ SLresult AudioPlayerAdapter::EnqueueAdapter(SLuint32 id, const void *buffer, SLu
 
 SLresult AudioPlayerAdapter::ClearAdapter(SLuint32 id)
 {
-    AudioRenderer *audioRenderer = GetAudioRenderById(id);
+    AudioRenderer* audioRenderer = GetAudioRenderById(id);
     if (audioRenderer == nullptr) {
         AUDIO_ERR_LOG("AudioPlayerAdapter::ClearAdapter invalid id.");
         return SL_RESULT_RESOURCE_ERROR;
@@ -209,24 +209,24 @@ SLresult AudioPlayerAdapter::ClearAdapter(SLuint32 id)
     return SL_RESULT_SUCCESS;
 }
 
-SLresult AudioPlayerAdapter::GetStateAdapter(SLuint32 id, SLOHBufferQueueState *state)
+SLresult AudioPlayerAdapter::GetStateAdapter(SLuint32 id, SLOHBufferQueueState* state)
 {
-    AudioRenderer *audioRenderer = GetAudioRenderById(id);
+    AudioRenderer* audioRenderer = GetAudioRenderById(id);
     if (audioRenderer == nullptr) {
         AUDIO_ERR_LOG("AudioPlayerAdapter::GetStateAdapter invalid id.");
         return SL_RESULT_RESOURCE_ERROR;
     }
 
-    BufferQueueState queueState = {0, 0};
+    BufferQueueState queueState = { 0, 0 };
     audioRenderer->GetBufQueueState(queueState);
     state->count = queueState.numBuffers;
     state->index = queueState.currentIndex;
     return SL_RESULT_SUCCESS;
 }
 
-SLresult AudioPlayerAdapter::GetBufferAdapter(SLuint32 id, SLuint8 **buffer, SLuint32 *size)
+SLresult AudioPlayerAdapter::GetBufferAdapter(SLuint32 id, SLuint8** buffer, SLuint32* size)
 {
-    AudioRenderer *audioRenderer = GetAudioRenderById(id);
+    AudioRenderer* audioRenderer = GetAudioRenderById(id);
     if (audioRenderer == nullptr) {
         AUDIO_ERR_LOG("AudioPlayerAdapter::GetBufferAdapter invalid id.");
         return SL_RESULT_RESOURCE_ERROR;
@@ -239,11 +239,11 @@ SLresult AudioPlayerAdapter::GetBufferAdapter(SLuint32 id, SLuint8 **buffer, SLu
     return SL_RESULT_SUCCESS;
 }
 
-SLresult AudioPlayerAdapter::RegisterCallbackAdapter
-    (SLOHBufferQueueItf itf, SlOHBufferQueueCallback callback, void *pContext)
+SLresult AudioPlayerAdapter::RegisterCallbackAdapter(
+    SLOHBufferQueueItf itf, SlOHBufferQueueCallback callback, void* pContext)
 {
-    IOHBufferQueue *thiz = (IOHBufferQueue *)itf;
-    AudioRenderer *audioRenderer = GetAudioRenderById(thiz->mId);
+    IOHBufferQueue* thiz = (IOHBufferQueue*)itf;
+    AudioRenderer* audioRenderer = GetAudioRenderById(thiz->mId);
     if (audioRenderer == nullptr) {
         AUDIO_ERR_LOG("AudioPlayerAdapter::RegisterCallbackAdapter invalid id.");
         return SL_RESULT_RESOURCE_ERROR;
@@ -255,7 +255,7 @@ SLresult AudioPlayerAdapter::RegisterCallbackAdapter
     return SL_RESULT_SUCCESS;
 }
 
-void AudioPlayerAdapter::ConvertPcmFormat(SLDataFormat_PCM *slFormat, AudioRendererParams *rendererParams)
+void AudioPlayerAdapter::ConvertPcmFormat(SLDataFormat_PCM* slFormat, AudioRendererParams* rendererParams)
 {
     AudioSampleFormat sampleFormat = SlToOhosSampelFormat(slFormat);
     AudioSamplingRate sampleRate = SlToOhosSamplingRate(slFormat);
@@ -266,7 +266,7 @@ void AudioPlayerAdapter::ConvertPcmFormat(SLDataFormat_PCM *slFormat, AudioRende
     rendererParams->encodingType = ENCODING_PCM;
 }
 
-AudioSampleFormat AudioPlayerAdapter::SlToOhosSampelFormat(SLDataFormat_PCM *pcmFormat)
+AudioSampleFormat AudioPlayerAdapter::SlToOhosSampelFormat(SLDataFormat_PCM* pcmFormat)
 {
     AudioSampleFormat sampleFormat;
     switch (pcmFormat->bitsPerSample) {
@@ -294,7 +294,7 @@ AudioSampleFormat AudioPlayerAdapter::SlToOhosSampelFormat(SLDataFormat_PCM *pcm
     return sampleFormat;
 }
 
-AudioSamplingRate AudioPlayerAdapter::SlToOhosSamplingRate(SLDataFormat_PCM *pcmFormat)
+AudioSamplingRate AudioPlayerAdapter::SlToOhosSamplingRate(SLDataFormat_PCM* pcmFormat)
 {
     AudioSamplingRate sampleRate;
     switch (pcmFormat->samplesPerSec) {
@@ -343,7 +343,7 @@ AudioSamplingRate AudioPlayerAdapter::SlToOhosSamplingRate(SLDataFormat_PCM *pcm
     return sampleRate;
 }
 
-AudioChannel AudioPlayerAdapter::SlToOhosChannel(SLDataFormat_PCM *pcmFormat)
+AudioChannel AudioPlayerAdapter::SlToOhosChannel(SLDataFormat_PCM* pcmFormat)
 {
     AudioChannel channelCount;
     switch (pcmFormat->numChannels) {
@@ -359,5 +359,5 @@ AudioChannel AudioPlayerAdapter::SlToOhosChannel(SLDataFormat_PCM *pcmFormat)
     }
     return channelCount;
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

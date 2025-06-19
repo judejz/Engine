@@ -32,11 +32,12 @@ public:
     virtual ~IPointerDrawingManager() = default;
 
     static std::shared_ptr<IPointerDrawingManager> GetInstance();
-    virtual void DrawPointer(int32_t displayId, int32_t physicalX, int32_t physicalY,
-        const PointerStyle pointerStyle, Direction direction) {}
+    virtual void DrawPointer(
+        int32_t displayId, int32_t physicalX, int32_t physicalY, const PointerStyle pointerStyle, Direction direction)
+    {}
     virtual void UpdateDisplayInfo(const DisplayInfo& displayInfo) {}
     virtual void OnDisplayInfo(const DisplayGroupInfo& displayGroupInfo) {}
-    virtual void OnWindowInfo(const WinInfo &info) {}
+    virtual void OnWindowInfo(const WinInfo& info) {}
     virtual bool Init()
     {
         return true;
@@ -58,8 +59,8 @@ public:
     {
         return 0;
     }
-    virtual int32_t SetPointerStyle(int32_t pid, int32_t windowId, PointerStyle pointerStyle,
-        bool isUiExtension = false)
+    virtual int32_t SetPointerStyle(
+        int32_t pid, int32_t windowId, PointerStyle pointerStyle, bool isUiExtension = false)
     {
         return 0;
     }
@@ -67,8 +68,8 @@ public:
     {
         return 0;
     }
-    virtual int32_t GetPointerStyle(int32_t pid, int32_t windowId, PointerStyle &pointerStyle,
-        bool isUiExtension = false)
+    virtual int32_t GetPointerStyle(
+        int32_t pid, int32_t windowId, PointerStyle& pointerStyle, bool isUiExtension = false)
     {
         return 0;
     }
@@ -111,6 +112,7 @@ public:
     {
         return {};
     }
+
 public:
     static inline std::shared_ptr<IPointerDrawingManager> iPointDrawMgr_ { nullptr };
 };

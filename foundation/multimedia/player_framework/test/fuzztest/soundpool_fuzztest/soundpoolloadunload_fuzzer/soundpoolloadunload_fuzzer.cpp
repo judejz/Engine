@@ -29,15 +29,11 @@ using namespace AudioStandard;
 
 namespace OHOS {
 namespace Media {
-SoundPoolLoadUnloadFuzzer::SoundPoolLoadUnloadFuzzer()
-{
-}
+SoundPoolLoadUnloadFuzzer::SoundPoolLoadUnloadFuzzer() {}
 
-SoundPoolLoadUnloadFuzzer::~SoundPoolLoadUnloadFuzzer()
-{
-}
+SoundPoolLoadUnloadFuzzer::~SoundPoolLoadUnloadFuzzer() {}
 
-bool SoundPoolLoadUnloadFuzzer::FuzzSoundPoolLoad(uint8_t *data, size_t size)
+bool SoundPoolLoadUnloadFuzzer::FuzzSoundPoolLoad(uint8_t* data, size_t size)
 {
     int maxStreams = 3;
     AudioStandard::AudioRendererInfo audioRenderInfo;
@@ -72,7 +68,7 @@ bool SoundPoolLoadUnloadFuzzer::FuzzSoundPoolLoad(uint8_t *data, size_t size)
     sleep(waitTime3);
 
     if (size >= sizeof(int32_t)) {
-        fd = *reinterpret_cast<int32_t *>(data);
+        fd = *reinterpret_cast<int32_t*>(data);
         std::string url = "fd://" + std::to_string(fd);
         TestSoundPool::Load(url);
         size_t filesize = TestSoundPool::GetFileSize(path);
@@ -82,7 +78,7 @@ bool SoundPoolLoadUnloadFuzzer::FuzzSoundPoolLoad(uint8_t *data, size_t size)
     return true;
 }
 
-bool SoundPoolLoadUnloadFuzzer::FuzzSoundPoolUnload(uint8_t *data, size_t size)
+bool SoundPoolLoadUnloadFuzzer::FuzzSoundPoolUnload(uint8_t* data, size_t size)
 {
     int maxStreams = 3;
     AudioStandard::AudioRendererInfo audioRenderInfo;
@@ -120,7 +116,7 @@ bool SoundPoolLoadUnloadFuzzer::FuzzSoundPoolUnload(uint8_t *data, size_t size)
     TestSoundPool::Unload(urlSoundid);
     TestSoundPool::Unload(fdSoundid);
     if (size >= sizeof(int32_t)) {
-        int32_t soundID = *reinterpret_cast<int32_t *>(data);
+        int32_t soundID = *reinterpret_cast<int32_t*>(data);
         TestSoundPool::Unload(soundID);
     }
     TestSoundPool::Release();
@@ -128,13 +124,13 @@ bool SoundPoolLoadUnloadFuzzer::FuzzSoundPoolUnload(uint8_t *data, size_t size)
 }
 } // namespace Media
 
-bool FuzzTestSoundPoolLoad(uint8_t *data, size_t size)
+bool FuzzTestSoundPoolLoad(uint8_t* data, size_t size)
 {
     auto soundPool_ = std::make_unique<SoundPoolLoadUnloadFuzzer>();
     return soundPool_->FuzzSoundPoolLoad(data, size);
 }
 
-bool FuzzTestSoundPoolUnload(uint8_t *data, size_t size)
+bool FuzzTestSoundPoolUnload(uint8_t* data, size_t size)
 {
     auto soundPool_ = std::make_unique<SoundPoolLoadUnloadFuzzer>();
     return soundPool_->FuzzSoundPoolUnload(data, size);
@@ -142,7 +138,7 @@ bool FuzzTestSoundPoolUnload(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     FuzzTestSoundPoolLoad(data, size);

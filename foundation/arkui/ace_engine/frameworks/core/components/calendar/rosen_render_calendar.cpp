@@ -79,11 +79,11 @@ void DrawCalendarText(
 #endif
 #else
 #ifndef USE_GRAPHIC_TEXT_GINE
-void DrawCalendarText(RSCanvas* canvas,
-    const std::string& text, const txt::TextStyle& textStyle, const Rect& boxRect, Rect& textRect)
+void DrawCalendarText(
+    RSCanvas* canvas, const std::string& text, const txt::TextStyle& textStyle, const Rect& boxRect, Rect& textRect)
 #else
-void DrawCalendarText(RSCanvas* canvas,
-    const std::string& text, const Rosen::TextStyle& textStyle, const Rect& boxRect, Rect& textRect)
+void DrawCalendarText(
+    RSCanvas* canvas, const std::string& text, const Rosen::TextStyle& textStyle, const Rect& boxRect, Rect& textRect)
 #endif
 #endif
 {
@@ -119,11 +119,9 @@ void DrawCalendarText(SkCanvas* canvas, const std::string& text, const Rosen::Te
 #endif
 #else
 #ifndef USE_GRAPHIC_TEXT_GINE
-void DrawCalendarText(RSCanvas* canvas,
-    const std::string& text, const txt::TextStyle& textStyle, const Rect& boxRect)
+void DrawCalendarText(RSCanvas* canvas, const std::string& text, const txt::TextStyle& textStyle, const Rect& boxRect)
 #else
-void DrawCalendarText(RSCanvas* canvas,
-    const std::string& text, const Rosen::TextStyle& textStyle, const Rect& boxRect)
+void DrawCalendarText(RSCanvas* canvas, const std::string& text, const Rosen::TextStyle& textStyle, const Rect& boxRect)
 #endif
 #endif
 {
@@ -319,7 +317,7 @@ void RosenRenderCalendar::DrawFocusedArea(
         type_ == CalendarType::SIMPLE
             ? Offset(x - (focusedAreaRadius_ * 2 - dayWidth_) / 2 + focusedAreaRadius_, y + focusedAreaRadius_)
             : Offset(x - (focusedAreaRadius_ * 2 - dayWidth_) / 2 + focusedAreaRadius_,
-                y - NormalizeToPx(1.0_vp) + focusedAreaRadius_);
+                  y - NormalizeToPx(1.0_vp) + focusedAreaRadius_);
     Offset bgCircleStart = offset + circleCenter;
     canvas->drawCircle(bgCircleStart.GetX(), bgCircleStart.GetY(), focusedAreaRadius_, paint);
 #else
@@ -341,7 +339,7 @@ void RosenRenderCalendar::DrawFocusedArea(
         type_ == CalendarType::SIMPLE
             ? Offset(x - (focusedAreaRadius_ * 2 - dayWidth_) / 2 + focusedAreaRadius_, y + focusedAreaRadius_)
             : Offset(x - (focusedAreaRadius_ * 2 - dayWidth_) / 2 + focusedAreaRadius_,
-                y - NormalizeToPx(1.0_vp) + focusedAreaRadius_);
+                  y - NormalizeToPx(1.0_vp) + focusedAreaRadius_);
     Offset bgCircleStart = offset + circleCenter;
     canvas->AttachBrush(brush);
     canvas->DrawCircle(RSPoint(bgCircleStart.GetX(), bgCircleStart.GetY()), focusedAreaRadius_);
@@ -540,20 +538,22 @@ void RosenRenderCalendar::PaintDay(
 #else
                     workStateStyle.fontSize = workDayMarkSize_;
 #endif
-                    workStateStyle.color = isV2Component_ ?
-                        RSColor::ColorQuadSetARGB(WEEKEND_TRANSPARENT, RSColor::ColorQuadGetR(workDayMarkColor_),
-                        RSColor::ColorQuadGetG(workDayMarkColor_), RSColor::ColorQuadGetB(workDayMarkColor_))
-                        : nonCurrentMonthWorkDayMarkColor_;
+                    workStateStyle.color =
+                        isV2Component_
+                            ? RSColor::ColorQuadSetARGB(WEEKEND_TRANSPARENT, RSColor::ColorQuadGetR(workDayMarkColor_),
+                                  RSColor::ColorQuadGetG(workDayMarkColor_), RSColor::ColorQuadGetB(workDayMarkColor_))
+                            : nonCurrentMonthWorkDayMarkColor_;
                 } else if (day.dayMark == "off") {
 #ifndef USE_GRAPHIC_TEXT_GINE
                     workStateStyle.font_size = offDayMarkSize_;
 #else
                     workStateStyle.fontSize = offDayMarkSize_;
 #endif
-                    workStateStyle.color = isV2Component_ ?
-                        RSColor::ColorQuadSetARGB(WEEKEND_TRANSPARENT, RSColor::ColorQuadGetR(offDayMarkColor_),
-                        RSColor::ColorQuadGetG(offDayMarkColor_), RSColor::ColorQuadGetB(offDayMarkColor_))
-                        : nonCurrentMonthOffDayMarkColor_;
+                    workStateStyle.color =
+                        isV2Component_
+                            ? RSColor::ColorQuadSetARGB(WEEKEND_TRANSPARENT, RSColor::ColorQuadGetR(offDayMarkColor_),
+                                  RSColor::ColorQuadGetG(offDayMarkColor_), RSColor::ColorQuadGetB(offDayMarkColor_))
+                            : nonCurrentMonthOffDayMarkColor_;
                 }
 #endif
             }
@@ -613,9 +613,10 @@ void RosenRenderCalendar::SetNonFocusStyle(
     RSColorQuad lunarTextColor;
     if (day.month.month != currentMonth_.month) {
         dateTextColor = nonCurrentMonthDayColor_;
-        lunarTextColor = day.markLunarDay ? RSColor::ColorQuadSetARGB(WEEKEND_TRANSPARENT,
-            RSColor::ColorQuadGetR(markLunarColor_), RSColor::ColorQuadGetG(markLunarColor_),
-            RSColor::ColorQuadGetB(markLunarColor_)) : nonCurrentMonthLunarColor_;
+        lunarTextColor = day.markLunarDay
+                             ? RSColor::ColorQuadSetARGB(WEEKEND_TRANSPARENT, RSColor::ColorQuadGetR(markLunarColor_),
+                                   RSColor::ColorQuadGetG(markLunarColor_), RSColor::ColorQuadGetB(markLunarColor_))
+                             : nonCurrentMonthLunarColor_;
 #endif
     } else if (IsToday(day)) {
         dateTextColor = todayDayColor_;
@@ -755,8 +756,8 @@ void RosenRenderCalendar::DrawCardCalendar(
 void RosenRenderCalendar::DrawTvCalendar(
     SkCanvas* canvas, const Offset& offset, const Offset& dayOffset, const CalendarDay& day, int32_t dateNumber)
 #else
-void RosenRenderCalendar::DrawTvCalendar(RSCanvas* canvas,
-    const Offset& offset, const Offset& dayOffset, const CalendarDay& day, int32_t dateNumber)
+void RosenRenderCalendar::DrawTvCalendar(
+    RSCanvas* canvas, const Offset& offset, const Offset& dayOffset, const CalendarDay& day, int32_t dateNumber)
 #endif
 {
     if ((SystemProperties::GetDeviceType() == DeviceType::WATCH || type_ == CalendarType::SIMPLE) &&
@@ -876,10 +877,11 @@ void RosenRenderCalendar::PaintUnderscore(RSCanvas* canvas, const Offset& offset
             RSColor::ColorQuadGetR(focusedAreaBackgroundColor_), RSColor::ColorQuadGetG(focusedAreaBackgroundColor_),
             RSColor::ColorQuadGetB(focusedAreaBackgroundColor_));
     } else if (IsToday(day)) {
-        color = isV2Component_ && !day.touched
-            ? RSColor::ColorQuadSetARGB(CURRENT_MONTH_TRANSPARENT, RSColor::ColorQuadGetR(focusedAreaBackgroundColor_),
-            RSColor::ColorQuadGetG(focusedAreaBackgroundColor_), RSColor::ColorQuadGetB(focusedAreaBackgroundColor_))
-            : focusedDayColor_;
+        color = isV2Component_ && !day.touched ? RSColor::ColorQuadSetARGB(CURRENT_MONTH_TRANSPARENT,
+                                                     RSColor::ColorQuadGetR(focusedAreaBackgroundColor_),
+                                                     RSColor::ColorQuadGetG(focusedAreaBackgroundColor_),
+                                                     RSColor::ColorQuadGetB(focusedAreaBackgroundColor_))
+                                               : focusedDayColor_;
     } else if (day.weekend) {
         color = RSColor::ColorQuadSetARGB(WEEKEND_TRANSPARENT, RSColor::ColorQuadGetR(focusedAreaBackgroundColor_),
             RSColor::ColorQuadGetG(focusedAreaBackgroundColor_), RSColor::ColorQuadGetB(focusedAreaBackgroundColor_));
@@ -893,8 +895,7 @@ void RosenRenderCalendar::PaintUnderscore(RSCanvas* canvas, const Offset& offset
     pen.SetWidth(NormalizeToPx(underscoreWidth));
     canvas->AttachPen(pen);
     canvas->DrawLine(RSPoint(offset.GetX(), offset.GetY() + NormalizeToPx(underscoreWidth) / 2),
-        RSPoint(
-            offset.GetX() + NormalizeToPx(underscoreLength), offset.GetY() + NormalizeToPx(underscoreWidth) / 2));
+        RSPoint(offset.GetX() + NormalizeToPx(underscoreLength), offset.GetY() + NormalizeToPx(underscoreWidth) / 2));
     canvas->DetachPen();
 }
 #endif
@@ -928,10 +929,11 @@ void RosenRenderCalendar::PaintScheduleMarker(RSCanvas* canvas, const Offset& of
             RSColor::ColorQuadGetR(focusedAreaBackgroundColor_), RSColor::ColorQuadGetG(focusedAreaBackgroundColor_),
             RSColor::ColorQuadGetB(focusedAreaBackgroundColor_));
     } else if (IsToday(day)) {
-        color = isV2Component_ && !day.touched
-            ? RSColor::ColorQuadSetARGB(SCHEDULE_MARKER_TRANSPARENT,
-            RSColor::ColorQuadGetR(focusedAreaBackgroundColor_), RSColor::ColorQuadGetG(focusedAreaBackgroundColor_),
-            RSColor::ColorQuadGetB(focusedAreaBackgroundColor_)) : focusedDayColor_;
+        color = isV2Component_ && !day.touched ? RSColor::ColorQuadSetARGB(SCHEDULE_MARKER_TRANSPARENT,
+                                                     RSColor::ColorQuadGetR(focusedAreaBackgroundColor_),
+                                                     RSColor::ColorQuadGetG(focusedAreaBackgroundColor_),
+                                                     RSColor::ColorQuadGetB(focusedAreaBackgroundColor_))
+                                               : focusedDayColor_;
     } else {
         color = RSColor::ColorQuadSetARGB(SCHEDULE_MARKER_TRANSPARENT,
             RSColor::ColorQuadGetR(focusedAreaBackgroundColor_), RSColor::ColorQuadGetG(focusedAreaBackgroundColor_),
@@ -1010,8 +1012,8 @@ void RosenRenderCalendar::SetWorkStateStyle(
 #endif
 #else
 #ifndef USE_GRAPHIC_TEXT_GINE
-void RosenRenderCalendar::SetWorkStateStyle(const CalendarDay& day, RSColorQuad workColor,
-    RSColorQuad offColor, txt::TextStyle& workStateStyle) const
+void RosenRenderCalendar::SetWorkStateStyle(
+    const CalendarDay& day, RSColorQuad workColor, RSColorQuad offColor, txt::TextStyle& workStateStyle) const
 #else
 void RosenRenderCalendar::SetWorkStateStyle(
     const CalendarDay& day, SkColor workColor, RSColorQuad offColor, Rosen::TextStyle& workStateStyle) const

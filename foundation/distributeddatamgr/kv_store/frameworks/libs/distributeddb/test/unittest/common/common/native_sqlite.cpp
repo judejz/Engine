@@ -16,10 +16,10 @@
 #include "native_sqlite.h"
 
 namespace DistributedDB {
-sqlite3 *NativeSqlite::CreateDataBase(const std::string &dbUri)
+sqlite3* NativeSqlite::CreateDataBase(const std::string& dbUri)
 {
     LOGD("Create database: %s", dbUri.c_str());
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     int r = sqlite3_open_v2(dbUri.c_str(), &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr);
     if (r != SQLITE_OK) {
         LOGE("Open database [%s] failed. %d", dbUri.c_str(), r);
@@ -31,12 +31,12 @@ sqlite3 *NativeSqlite::CreateDataBase(const std::string &dbUri)
     return db;
 }
 
-int NativeSqlite::ExecSql(sqlite3 *db, const std::string &sql)
+int NativeSqlite::ExecSql(sqlite3* db, const std::string& sql)
 {
     if (db == nullptr || sql.empty()) {
         return -E_INVALID_ARGS;
     }
-    char *errMsg = nullptr;
+    char* errMsg = nullptr;
     int errCode = sqlite3_exec(db, sql.c_str(), nullptr, nullptr, &errMsg);
     if (errCode != SQLITE_OK && errMsg != nullptr) {
         LOGE("Execute sql failed. %d err: %s", errCode, errMsg);
@@ -45,15 +45,15 @@ int NativeSqlite::ExecSql(sqlite3 *db, const std::string &sql)
     return errCode;
 }
 
-int NativeSqlite::ExecSql(sqlite3 *db, const std::string &sql, const std::function<int (sqlite3_stmt *)> &bindCallback,
-    const std::function<int (sqlite3_stmt *)> &resultCallback)
+int NativeSqlite::ExecSql(sqlite3* db, const std::string& sql, const std::function<int(sqlite3_stmt*)>& bindCallback,
+    const std::function<int(sqlite3_stmt*)>& resultCallback)
 {
     if (db == nullptr || sql.empty()) {
         return -E_INVALID_ARGS;
     }
 
     bool bindFinish = true;
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int ret = sqlite3_prepare_v2(db, sql.c_str(), -1, &stmt, nullptr);
     if (ret != SQLITE_OK) {
         goto END;
@@ -92,4 +92,4 @@ END:
     (void)sqlite3_finalize(stmt);
     return ret;
 }
-}
+} // namespace DistributedDB

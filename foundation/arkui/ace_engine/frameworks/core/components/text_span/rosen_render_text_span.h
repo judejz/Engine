@@ -36,8 +36,8 @@ public:
 
     // Called by parent to add text with style to builder.
 #ifndef USE_GRAPHIC_TEXT_GINE
-    void UpdateText(txt::ParagraphBuilder& builder,
-        std::map<int32_t, std::map<GestureType, EventMarker>>& touchRegions, std::string& textValue);
+    void UpdateText(txt::ParagraphBuilder& builder, std::map<int32_t, std::map<GestureType, EventMarker>>& touchRegions,
+        std::string& textValue);
 #else
     void UpdateText(Rosen::TypographyCreate& builder,
         std::map<int32_t, std::map<GestureType, EventMarker>>& touchRegions, std::string& textValue);

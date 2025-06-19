@@ -48,15 +48,9 @@ HWTEST_F(RSInteractiveImplictAnimatorTest, AddAnimation001, TestSize.Level1)
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::EASE_IN_OUT;
     auto animator = RSInteractiveImplictAnimator::Create(protocol, curve);
     EXPECT_TRUE(animator != nullptr);
-    animator->AddAnimation([&]() {
-        RSNode::Animate(protocol, curve, [&]() {
-            property->Set(ANIMATION_END_BOUNDS);
-        });
-    });
+    animator->AddAnimation([&]() { RSNode::Animate(protocol, curve, [&]() { property->Set(ANIMATION_END_BOUNDS); }); });
     animator->StartAnimation();
-    animator->AddAnimation([&]() {
-        property->Set(ANIMATION_START_BOUNDS);
-    });
+    animator->AddAnimation([&]() { property->Set(ANIMATION_START_BOUNDS); });
     NotifyStartAnimation();
 
     GTEST_LOG_(INFO) << "RSInteractiveImplictAnimatorTest AddAnimation001 end";
@@ -81,11 +75,7 @@ HWTEST_F(RSInteractiveImplictAnimatorTest, AddAnimation002, TestSize.Level1)
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::SPRING;
     auto animator = RSInteractiveImplictAnimator::Create(protocol, curve);
     EXPECT_TRUE(animator != nullptr);
-    animator->AddAnimation([&]() {
-        RSNode::Animate(protocol, curve, [&]() {
-            property->Set(ANIMATION_END_BOUNDS);
-        });
-    });
+    animator->AddAnimation([&]() { RSNode::Animate(protocol, curve, [&]() { property->Set(ANIMATION_END_BOUNDS); }); });
     animator->StartAnimation();
     NotifyStartAnimation();
 
@@ -137,11 +127,7 @@ HWTEST_F(RSInteractiveImplictAnimatorTest, PauseAnimation001, TestSize.Level1)
     auto animator = RSInteractiveImplictAnimator::Create(protocol, curve);
     EXPECT_TRUE(animator != nullptr);
     animator->PauseAnimation();
-    animator->AddAnimation([&]() {
-        RSNode::Animate(protocol, curve, [&]() {
-            property->Set(ANIMATION_END_BOUNDS);
-        });
-    });
+    animator->AddAnimation([&]() { RSNode::Animate(protocol, curve, [&]() { property->Set(ANIMATION_END_BOUNDS); }); });
     animator->StartAnimation();
     animator->PauseAnimation();
     NotifyStartAnimation();
@@ -167,11 +153,7 @@ HWTEST_F(RSInteractiveImplictAnimatorTest, ContinueAnimation001, TestSize.Level1
     auto animator = RSInteractiveImplictAnimator::Create(protocol, curve);
     EXPECT_TRUE(animator != nullptr);
     animator->ContinueAnimation();
-    animator->AddAnimation([&]() {
-        RSNode::Animate(protocol, curve, [&]() {
-            property->Set(ANIMATION_END_BOUNDS);
-        });
-    });
+    animator->AddAnimation([&]() { RSNode::Animate(protocol, curve, [&]() { property->Set(ANIMATION_END_BOUNDS); }); });
     animator->StartAnimation();
     animator->PauseAnimation();
     animator->ContinueAnimation();
@@ -198,11 +180,7 @@ HWTEST_F(RSInteractiveImplictAnimatorTest, FinishAnimation001, TestSize.Level1)
     auto animator = RSInteractiveImplictAnimator::Create(protocol, curve);
     EXPECT_TRUE(animator != nullptr);
     animator->FinishAnimation(RSInteractiveAnimationPosition::END);
-    animator->AddAnimation([&]() {
-        RSNode::Animate(protocol, curve, [&]() {
-            property->Set(ANIMATION_END_BOUNDS);
-        });
-    });
+    animator->AddAnimation([&]() { RSNode::Animate(protocol, curve, [&]() { property->Set(ANIMATION_END_BOUNDS); }); });
     animator->StartAnimation();
     animator->FinishAnimation(RSInteractiveAnimationPosition::END);
     NotifyStartAnimation();
@@ -227,11 +205,7 @@ HWTEST_F(RSInteractiveImplictAnimatorTest, FinishAnimation002, TestSize.Level1)
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::EASE_IN_OUT;
     auto animator = RSInteractiveImplictAnimator::Create(protocol, curve);
     EXPECT_TRUE(animator != nullptr);
-    animator->AddAnimation([&]() {
-        RSNode::Animate(protocol, curve, [&]() {
-            property->Set(ANIMATION_END_BOUNDS);
-        });
-    });
+    animator->AddAnimation([&]() { RSNode::Animate(protocol, curve, [&]() { property->Set(ANIMATION_END_BOUNDS); }); });
     animator->StartAnimation();
     animator->FinishAnimation(RSInteractiveAnimationPosition::START);
     NotifyStartAnimation();
@@ -256,11 +230,7 @@ HWTEST_F(RSInteractiveImplictAnimatorTest, FinishAnimation003, TestSize.Level1)
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::EASE_IN_OUT;
     auto animator = RSInteractiveImplictAnimator::Create(protocol, curve);
     EXPECT_TRUE(animator != nullptr);
-    animator->AddAnimation([&]() {
-        RSNode::Animate(protocol, curve, [&]() {
-            property->Set(ANIMATION_END_BOUNDS);
-        });
-    });
+    animator->AddAnimation([&]() { RSNode::Animate(protocol, curve, [&]() { property->Set(ANIMATION_END_BOUNDS); }); });
     animator->StartAnimation();
     animator->FinishAnimation(RSInteractiveAnimationPosition::CURRENT);
     NotifyStartAnimation();
@@ -286,11 +256,7 @@ HWTEST_F(RSInteractiveImplictAnimatorTest, ReverseAnimation001, TestSize.Level1)
     auto animator = RSInteractiveImplictAnimator::Create(protocol, curve);
     EXPECT_TRUE(animator != nullptr);
     animator->ReverseAnimation();
-    animator->AddAnimation([&]() {
-        RSNode::Animate(protocol, curve, [&]() {
-            property->Set(ANIMATION_END_BOUNDS);
-        });
-    });
+    animator->AddAnimation([&]() { RSNode::Animate(protocol, curve, [&]() { property->Set(ANIMATION_END_BOUNDS); }); });
     animator->StartAnimation();
     animator->PauseAnimation();
     animator->ReverseAnimation();
@@ -317,11 +283,7 @@ HWTEST_F(RSInteractiveImplictAnimatorTest, SetFraction001, TestSize.Level1)
     auto animator = RSInteractiveImplictAnimator::Create(protocol, curve);
     EXPECT_TRUE(animator != nullptr);
     animator->SetFraction(FRACTION_1);
-    animator->AddAnimation([&]() {
-        RSNode::Animate(protocol, curve, [&]() {
-            property->Set(ANIMATION_END_BOUNDS);
-        });
-    });
+    animator->AddAnimation([&]() { RSNode::Animate(protocol, curve, [&]() { property->Set(ANIMATION_END_BOUNDS); }); });
     animator->StartAnimation();
     sleep(DELAY_TIME_ONE);
     animator->PauseAnimation();
@@ -353,11 +315,7 @@ HWTEST_F(RSInteractiveImplictAnimatorTest, GetFraction001, TestSize.Level1)
     EXPECT_TRUE(animator != nullptr);
     auto fraction = animator->GetFraction();
     EXPECT_TRUE(fraction == 0.0f);
-    animator->AddAnimation([&]() {
-        RSNode::Animate(protocol, curve, [&]() {
-            property->Set(ANIMATION_END_BOUNDS);
-        });
-    });
+    animator->AddAnimation([&]() { RSNode::Animate(protocol, curve, [&]() { property->Set(ANIMATION_END_BOUNDS); }); });
     animator->StartAnimation();
     animator->PauseAnimation();
     animator->SetFraction(FRACTION_1);
@@ -386,14 +344,8 @@ HWTEST_F(RSInteractiveImplictAnimatorTest, SetFinishCallBack001, TestSize.Level1
     auto animator = RSInteractiveImplictAnimator::Create(protocol, curve);
     EXPECT_TRUE(animator != nullptr);
     int testNum = 0;
-    animator->SetFinishCallBack([&]() {
-        testNum = 1;
-    });
-    animator->AddAnimation([&]() {
-        RSNode::Animate(protocol, curve, [&]() {
-            property->Set(ANIMATION_END_BOUNDS);
-        });
-    });
+    animator->SetFinishCallBack([&]() { testNum = 1; });
+    animator->AddAnimation([&]() { RSNode::Animate(protocol, curve, [&]() { property->Set(ANIMATION_END_BOUNDS); }); });
     animator->StartAnimation();
     NotifyStartAnimation();
     sleep(DELAY_TIME_ONE);

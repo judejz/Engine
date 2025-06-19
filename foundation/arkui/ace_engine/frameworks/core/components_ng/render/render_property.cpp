@@ -57,7 +57,7 @@ std::string BasicShapeTypeToString(BasicShapeType type)
 
 std::string LinearGradientBlurDirection(GradientDirection direction)
 {
-        static const LinearEnumMapNode<GradientDirection, std::string> toStringMap[] = {
+    static const LinearEnumMapNode<GradientDirection, std::string> toStringMap[] = {
         { GradientDirection::LEFT, "LEFT" },
         { GradientDirection::TOP, "LEFT" },
         { GradientDirection::RIGHT, "RIGHT" },
@@ -136,12 +136,12 @@ void GraphicsProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspe
     json->PutExtAttr("contrast", propFrontContrast.has_value() ? propFrontContrast->Value() : 1.0, filter);
     json->PutExtAttr("sepia", propFrontSepia.has_value() ? propFrontSepia->Value() : 0.0, filter);
     json->PutExtAttr("hueRotate", propFrontHueRotate.has_value() ? propFrontHueRotate.value() : 0.0, filter);
-    json->PutExtAttr("colorBlend",
-        propFrontColorBlend.has_value() ? propFrontColorBlend->ColorToString().c_str() : "", filter);
-    json->PutExtAttr("blendMode",
-        propBackBlendMode.has_value() ? static_cast<uint16_t>(propBackBlendMode.value()) : 0, filter);
-    json->PutExtAttr("dynamicDimming", propDynamicDimDegree.has_value() ?
-        static_cast<float_t>(propDynamicDimDegree.value()) : 1.0f, filter);
+    json->PutExtAttr(
+        "colorBlend", propFrontColorBlend.has_value() ? propFrontColorBlend->ColorToString().c_str() : "", filter);
+    json->PutExtAttr(
+        "blendMode", propBackBlendMode.has_value() ? static_cast<uint16_t>(propBackBlendMode.value()) : 0, filter);
+    json->PutExtAttr("dynamicDimming",
+        propDynamicDimDegree.has_value() ? static_cast<float_t>(propDynamicDimDegree.value()) : 1.0f, filter);
     auto jsonBgBrightness = JsonUtil::Create(true);
     jsonBgBrightness->Put(
         "dynamicLightUpRate", propDynamicLightUpRate.has_value() ? propDynamicLightUpRate.value() : 0.0);
@@ -223,8 +223,8 @@ void BackgroundProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const Ins
     }
     json->PutExtAttr("backgroundImage", backgroundImage.c_str(), filter);
 
-    json->PutExtAttr("backgroundImageSize", !propBackgroundImageSize.has_value() ?
-        "ImageSize.Auto" : propBackgroundImageSize->ToString().c_str(), filter);
+    json->PutExtAttr("backgroundImageSize",
+        !propBackgroundImageSize.has_value() ? "ImageSize.Auto" : propBackgroundImageSize->ToString().c_str(), filter);
 
     if (propBackgroundImagePosition.has_value()) {
         json->PutExtAttr("backgroundImagePosition", propBackgroundImagePosition->ToString().c_str(), filter);

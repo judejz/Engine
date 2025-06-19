@@ -33,12 +33,12 @@ const std::string SQL_TABLE_COLUMS = std::string(
     "INTEGER NOT NULL");
 } // namespace
 
-int NetAccessPolicyRDB::RdbDataOpenCallback::OnCreate(NativeRdb::RdbStore &rdbStore)
+int NetAccessPolicyRDB::RdbDataOpenCallback::OnCreate(NativeRdb::RdbStore& rdbStore)
 {
     return NETMANAGER_SUCCESS;
 }
 
-int NetAccessPolicyRDB::RdbDataOpenCallback::OnUpgrade(NativeRdb::RdbStore &store, int oldVersion, int newVersion)
+int NetAccessPolicyRDB::RdbDataOpenCallback::OnUpgrade(NativeRdb::RdbStore& store, int oldVersion, int newVersion)
 {
     NETMGR_LOG_I("OnUpgrade, oldVersion: %{public}d, newVersion: %{public}d", oldVersion, newVersion);
     while (oldVersion < newVersion) {
@@ -47,7 +47,7 @@ int NetAccessPolicyRDB::RdbDataOpenCallback::OnUpgrade(NativeRdb::RdbStore &stor
     return NETMANAGER_SUCCESS;
 }
 
-void NetAccessPolicyRDB::RdbDataOpenCallback::UpgradeDbVersionTo(NativeRdb::RdbStore &store, int newVersion)
+void NetAccessPolicyRDB::RdbDataOpenCallback::UpgradeDbVersionTo(NativeRdb::RdbStore& store, int newVersion)
 {
     switch (newVersion) {
         case RDB_VERSION_1:
@@ -60,7 +60,7 @@ void NetAccessPolicyRDB::RdbDataOpenCallback::UpgradeDbVersionTo(NativeRdb::RdbS
     }
 }
 
-void NetAccessPolicyRDB::RdbDataOpenCallback::AddIsBroker(NativeRdb::RdbStore &store, int newVersion)
+void NetAccessPolicyRDB::RdbDataOpenCallback::AddIsBroker(NativeRdb::RdbStore& store, int newVersion)
 {
     std::string NewVersionModify = "ALTER TABLE uid_access_policy_infos ADD COLUMN isBroker INTEGER";
     int ret = store.ExecuteSql(NewVersionModify);
@@ -125,7 +125,7 @@ int32_t NetAccessPolicyRDB::DeleteByUid(const int32_t uid)
     }
     int32_t deletedRows = -1;
     std::vector<std::string> whereArgs;
-    OHOS::NativeRdb::RdbPredicates rdbPredicate{NETMANAGER_DB_UID_ACCESS_POLICY_TABLE};
+    OHOS::NativeRdb::RdbPredicates rdbPredicate { NETMANAGER_DB_UID_ACCESS_POLICY_TABLE };
     rdbPredicate.EqualTo(NetAccessPolicyRdbFiledConst::FILED_UID, std::to_string(uid));
     int32_t result = rdbStore_->Delete(deletedRows, rdbPredicate);
     if (result != NativeRdb::E_OK) {
@@ -144,7 +144,7 @@ int32_t NetAccessPolicyRDB::UpdateByUid(int32_t uid, NetAccessPolicyData policy)
         return NETMANAGER_ERROR;
     }
 
-    OHOS::NativeRdb::RdbPredicates rdbPredicate{NETMANAGER_DB_UID_ACCESS_POLICY_TABLE};
+    OHOS::NativeRdb::RdbPredicates rdbPredicate { NETMANAGER_DB_UID_ACCESS_POLICY_TABLE };
     rdbPredicate.EqualTo(NetAccessPolicyRdbFiledConst::FILED_UID, std::to_string(uid));
 
     NativeRdb::ValuesBucket policyValues;
@@ -173,7 +173,7 @@ std::vector<NetAccessPolicyData> NetAccessPolicyRDB::QueryAll()
         return result;
     }
 
-    OHOS::NativeRdb::RdbPredicates rdbPredicate{NETMANAGER_DB_UID_ACCESS_POLICY_TABLE};
+    OHOS::NativeRdb::RdbPredicates rdbPredicate { NETMANAGER_DB_UID_ACCESS_POLICY_TABLE };
     std::vector<std::string> whereArgs;
     auto queryResultSet = rdbStore_->Query(rdbPredicate, whereArgs);
     if (queryResultSet == nullptr) {
@@ -202,7 +202,7 @@ int32_t NetAccessPolicyRDB::QueryByUid(int uid, NetAccessPolicyData& uidPolicy)
         return NETMANAGER_ERROR;
     }
 
-    OHOS::NativeRdb::RdbPredicates rdbPredicate{NETMANAGER_DB_UID_ACCESS_POLICY_TABLE};
+    OHOS::NativeRdb::RdbPredicates rdbPredicate { NETMANAGER_DB_UID_ACCESS_POLICY_TABLE };
     rdbPredicate.EqualTo(NetAccessPolicyRdbFiledConst::FILED_UID, uid);
 
     std::vector<std::string> whereArgs;

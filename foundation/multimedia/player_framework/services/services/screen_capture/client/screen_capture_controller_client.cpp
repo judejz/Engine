@@ -18,25 +18,24 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureControllerClient"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureControllerClient" };
 }
 
 namespace OHOS {
 namespace Media {
 
 std::shared_ptr<ScreenCaptureControllerClient> ScreenCaptureControllerClient::Create(
-    const sptr<IStandardScreenCaptureController> &ipcProxy)
+    const sptr<IStandardScreenCaptureController>& ipcProxy)
 {
     MEDIA_LOGI("ScreenCaptureControllerClient::Create() start");
-    std::shared_ptr<ScreenCaptureControllerClient> client =
-        std::make_shared<ScreenCaptureControllerClient>(ipcProxy);
+    std::shared_ptr<ScreenCaptureControllerClient> client = std::make_shared<ScreenCaptureControllerClient>(ipcProxy);
 
     CHECK_AND_RETURN_RET_LOG(client != nullptr, nullptr, "failed to new Screen Capture Controller");
 
     return client;
 }
 
-ScreenCaptureControllerClient::ScreenCaptureControllerClient(const sptr<IStandardScreenCaptureController> &ipcProxy)
+ScreenCaptureControllerClient::ScreenCaptureControllerClient(const sptr<IStandardScreenCaptureController>& ipcProxy)
     : screenCaptureControllerProxy_(ipcProxy)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));

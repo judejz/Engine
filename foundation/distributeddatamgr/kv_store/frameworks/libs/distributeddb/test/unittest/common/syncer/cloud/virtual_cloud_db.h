@@ -28,22 +28,22 @@ public:
     };
     VirtualCloudDb() = default;
     ~VirtualCloudDb() override = default;
-    DBStatus BatchInsert(const std::string &tableName, std::vector<VBucket> &&record,
-        std::vector<VBucket> &extend) override;
+    DBStatus BatchInsert(
+        const std::string& tableName, std::vector<VBucket>&& record, std::vector<VBucket>& extend) override;
 
-    DBStatus BatchInsertWithGid(const std::string &tableName, std::vector<VBucket> &&record,
-        std::vector<VBucket> &extend);
+    DBStatus BatchInsertWithGid(
+        const std::string& tableName, std::vector<VBucket>&& record, std::vector<VBucket>& extend);
 
-    DBStatus BatchUpdate(const std::string &tableName, std::vector<VBucket> &&record,
-        std::vector<VBucket> &extend) override;
+    DBStatus BatchUpdate(
+        const std::string& tableName, std::vector<VBucket>&& record, std::vector<VBucket>& extend) override;
 
-    DBStatus BatchDelete(const std::string &tableName, std::vector<VBucket> &extend) override;
+    DBStatus BatchDelete(const std::string& tableName, std::vector<VBucket>& extend) override;
 
-    DBStatus Query(const std::string &tableName, VBucket &extend, std::vector<VBucket> &data) override;
+    DBStatus Query(const std::string& tableName, VBucket& extend, std::vector<VBucket>& data) override;
 
-    DBStatus DeleteByGid(const std::string &tableName, VBucket &extend);
+    DBStatus DeleteByGid(const std::string& tableName, VBucket& extend);
 
-    std::pair<DBStatus, std::string> GetEmptyCursor(const std::string &tableName) override;
+    std::pair<DBStatus, std::string> GetEmptyCursor(const std::string& tableName) override;
 
     std::pair<DBStatus, uint32_t> Lock() override;
 
@@ -65,22 +65,22 @@ public:
 
     void SetHeartbeatError(bool heartbeatError);
 
-    void SetIncrementData(const std::string &tableName, const VBucket &record, const VBucket &extend);
+    void SetIncrementData(const std::string& tableName, const VBucket& record, const VBucket& extend);
 
-    uint32_t GetQueryTimes(const std::string &tableName);
+    uint32_t GetQueryTimes(const std::string& tableName);
 
     void SetActionStatus(DBStatus status);
 
-    DBStatus GetDataStatus(const std::string &gid, bool &deleteStatus);
+    DBStatus GetDataStatus(const std::string& gid, bool& deleteStatus);
 
     void ClearAllData();
 
-    void ForkQuery(const std::function<void(const std::string &, VBucket &)> &forkFunc);
+    void ForkQuery(const std::function<void(const std::string&, VBucket&)>& forkFunc);
 
-    void ForkUpload(const std::function<void(const std::string &, VBucket &)> &forkUploadFunc);
+    void ForkUpload(const std::function<void(const std::string&, VBucket&)>& forkUploadFunc);
 
-    void ForkInsertConflict(const std::function<DBStatus(const std::string &, VBucket &, VBucket &,
-        std::vector<CloudData> &)> &forkUploadFunc);
+    void ForkInsertConflict(
+        const std::function<DBStatus(const std::string&, VBucket&, VBucket&, std::vector<CloudData>&)>& forkUploadFunc);
 
     int32_t GetLockCount() const;
 
@@ -96,33 +96,34 @@ public:
 
     void SetHeartbeatBlockTime(int32_t blockTime);
 
-    void SetInsertHook(const std::function<void(VBucket &)> &insertCheckFunc);
+    void SetInsertHook(const std::function<void(VBucket&)>& insertCheckFunc);
+
 private:
-    DBStatus InnerBatchInsert(const std::string &tableName, std::vector<VBucket> &&record,
-        std::vector<VBucket> &extend);
+    DBStatus InnerBatchInsert(
+        const std::string& tableName, std::vector<VBucket>&& record, std::vector<VBucket>& extend);
 
-    DBStatus InnerUpdate(const std::string &tableName, std::vector<VBucket> &&record,
-        std::vector<VBucket> &extend, bool isDelete);
+    DBStatus InnerUpdate(
+        const std::string& tableName, std::vector<VBucket>&& record, std::vector<VBucket>& extend, bool isDelete);
 
-    DBStatus InnerUpdateWithoutLock(const std::string &tableName, std::vector<VBucket> &&record,
-        std::vector<VBucket> &extend, bool isDelete);
+    DBStatus InnerUpdateWithoutLock(
+        const std::string& tableName, std::vector<VBucket>&& record, std::vector<VBucket>& extend, bool isDelete);
 
-    DBStatus UpdateCloudData(const std::string &tableName, CloudData &&cloudData);
+    DBStatus UpdateCloudData(const std::string& tableName, CloudData&& cloudData);
 
-    void GetCloudData(const std::string &cursor, bool isIncreCursor, std::vector<CloudData> allData,
-        std::vector<VBucket> &data, VBucket &extend);
+    void GetCloudData(const std::string& cursor, bool isIncreCursor, std::vector<CloudData> allData,
+        std::vector<VBucket>& data, VBucket& extend);
 
-    bool IsCloudGidMatching(const std::vector<QueryNode> &queryNodes, VBucket &extend);
+    bool IsCloudGidMatching(const std::vector<QueryNode>& queryNodes, VBucket& extend);
 
-    bool IsCloudGidMatchingInner(const QueryNode &queryNode, VBucket &extend);
+    bool IsCloudGidMatchingInner(const QueryNode& queryNode, VBucket& extend);
 
-    bool IsPrimaryKeyMatching(const std::vector<QueryNode> &queryNodes, VBucket &record);
+    bool IsPrimaryKeyMatching(const std::vector<QueryNode>& queryNodes, VBucket& record);
 
-    bool IsPrimaryKeyMatchingInner(const QueryNode &queryNode, VBucket &record);
+    bool IsPrimaryKeyMatchingInner(const QueryNode& queryNode, VBucket& record);
 
-    void AddAssetIdForExtend(VBucket &record, VBucket &extend);
+    void AddAssetIdForExtend(VBucket& record, VBucket& extend);
 
-    void AddAssetsIdInner(Assets &assets);
+    void AddAssetsIdInner(Assets& assets);
 
     std::atomic<bool> cloudError_ = false;
     std::atomic<bool> cloudNetworkError_ = false;
@@ -146,11 +147,10 @@ private:
     std::string increPrefix_ = "increPrefix_";
     std::map<std::string, uint32_t> queryTimes_;
     DBStatus actionStatus_ = OK;
-    std::function<void(const std::string &, VBucket &)> forkFunc_;
-    std::function<void(const std::string &, VBucket &)> forkUploadFunc_;
-    std::function<DBStatus(const std::string &, VBucket &, VBucket &,
-        std::vector<CloudData> &)> forkUploadConflictFunc_;
-    std::function<void(VBucket &)> insertCheckFunc_;
+    std::function<void(const std::string&, VBucket&)> forkFunc_;
+    std::function<void(const std::string&, VBucket&)> forkUploadFunc_;
+    std::function<DBStatus(const std::string&, VBucket&, VBucket&, std::vector<CloudData>&)> forkUploadConflictFunc_;
+    std::function<void(VBucket&)> insertCheckFunc_;
 };
-}
+} // namespace DistributedDB
 #endif // VIRTUAL_CLOUD_DB_H

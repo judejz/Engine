@@ -48,13 +48,13 @@ unique_ptr<AudioDeviceDescriptor> DefaultRouter::GetCallRenderDevice(StreamUsage
 unique_ptr<AudioDeviceDescriptor> DefaultRouter::GetCallCaptureDevice(SourceType sourceType, int32_t clientUID)
 {
     unique_ptr<AudioDeviceDescriptor> desc = AudioDeviceManager::GetAudioDeviceManager().GetCaptureDefaultDevice();
-    AUDIO_DEBUG_LOG("sourceType %{public}d clientUID %{public}d fetch device %{public}d", sourceType, clientUID,
-        desc->deviceType_);
+    AUDIO_DEBUG_LOG(
+        "sourceType %{public}d clientUID %{public}d fetch device %{public}d", sourceType, clientUID, desc->deviceType_);
     return desc;
 }
 
-vector<std::unique_ptr<AudioDeviceDescriptor>> DefaultRouter::GetRingRenderDevices(StreamUsage streamUsage,
-    int32_t clientUID)
+vector<std::unique_ptr<AudioDeviceDescriptor>> DefaultRouter::GetRingRenderDevices(
+    StreamUsage streamUsage, int32_t clientUID)
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
     unique_ptr<AudioDeviceDescriptor> desc = AudioDeviceManager::GetAudioDeviceManager().GetRenderDefaultDevice();
@@ -67,8 +67,8 @@ vector<std::unique_ptr<AudioDeviceDescriptor>> DefaultRouter::GetRingRenderDevic
 unique_ptr<AudioDeviceDescriptor> DefaultRouter::GetRecordCaptureDevice(SourceType sourceType, int32_t clientUID)
 {
     unique_ptr<AudioDeviceDescriptor> desc = AudioDeviceManager::GetAudioDeviceManager().GetCaptureDefaultDevice();
-    AUDIO_DEBUG_LOG("sourceType %{public}d clientUID %{public}d fetch device %{public}d", sourceType, clientUID,
-        desc->deviceType_);
+    AUDIO_DEBUG_LOG(
+        "sourceType %{public}d clientUID %{public}d fetch device %{public}d", sourceType, clientUID, desc->deviceType_);
     return desc;
 }
 

@@ -63,8 +63,8 @@ public:
 
         json->PutExtAttr("type",
             (ProgressTypeUtils::ConvertProgressTypeToString(propType_.value_or(ProgressType::LINEAR))).c_str(), filter);
-        json->PutExtAttr("strokeWidth",
-            propStrokeWidth_.value_or(progressTheme->GetTrackThickness()).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "strokeWidth", propStrokeWidth_.value_or(progressTheme->GetTrackThickness()).ToString().c_str(), filter);
     }
 
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Type, ProgressType, PROPERTY_UPDATE_MEASURE);

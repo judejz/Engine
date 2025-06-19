@@ -173,10 +173,10 @@ void* ExtSurface::AttachNativeWindow()
     std::stringstream paramStream;
 
     void* nativeWindow = nullptr;
-    CallSyncResRegisterMethod(MakeMethodHash(ATTACH_NATIVE_WINDOW), PARAM_NONE,
-        [this, &nativeWindow](std::string& result) mutable {
+    CallSyncResRegisterMethod(
+        MakeMethodHash(ATTACH_NATIVE_WINDOW), PARAM_NONE, [this, &nativeWindow](std::string& result) mutable {
             nativeWindow = reinterpret_cast<void*>(GetInt64Param(result, NATIVE_WINDOW));
-    });
+        });
 
     return nativeWindow;
 }

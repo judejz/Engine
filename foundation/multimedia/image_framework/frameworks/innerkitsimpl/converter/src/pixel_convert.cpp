@@ -55,8 +55,8 @@ constexpr bool IS_LITTLE_ENDIAN = false;
 #endif
 static const uint8_t NUM_2 = 2;
 
-static void AlphaTypeConvertOnRGB(uint32_t &A, uint32_t &R, uint32_t &G, uint32_t &B,
-                                  const ProcFuncExtension &extension)
+static void AlphaTypeConvertOnRGB(
+    uint32_t& A, uint32_t& R, uint32_t& G, uint32_t& B, const ProcFuncExtension& extension)
 {
     switch (extension.alphaConvertType) {
         case AlphaConvertType::PREMUL_CONVERT_UNPREMUL:
@@ -138,8 +138,8 @@ static uint64_t FillRGBAF16(float R, float G, float B, float A)
 constexpr uint8_t BYTE_BITS = 8;
 constexpr uint8_t BYTE_BITS_MAX_INDEX = 7;
 template<typename T>
-static void BitConvert(T *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth, uint32_t white,
-                       uint32_t black)
+static void BitConvert(
+    T* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, uint32_t white, uint32_t black)
 {
     destinationRow[0] = (*sourceRow & GET_8_BIT) ? white : black;
     uint32_t bitIndex = 0;
@@ -158,31 +158,31 @@ static void BitConvert(T *destinationRow, const uint8_t *sourceRow, uint32_t sou
     }
 }
 
-static void BitConvertGray(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                           const ProcFuncExtension &extension)
+static void BitConvertGray(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint8_t *newDestinationRow = static_cast<uint8_t *>(destinationRow);
+    uint8_t* newDestinationRow = static_cast<uint8_t*>(destinationRow);
     BitConvert(newDestinationRow, sourceRow, sourceWidth, GRAYSCALE_WHITE, GRAYSCALE_BLACK);
 }
 
-static void BitConvertARGB8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                               const ProcFuncExtension &extension)
+static void BitConvertARGB8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     BitConvert(newDestinationRow, sourceRow, sourceWidth, ARGB_WHITE, ARGB_BLACK);
 }
 
-static void BitConvertRGB565(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                             const ProcFuncExtension &extension)
+static void BitConvertRGB565(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint16_t *newDestinationRow = static_cast<uint16_t *>(destinationRow);
+    uint16_t* newDestinationRow = static_cast<uint16_t*>(destinationRow);
     BitConvert(newDestinationRow, sourceRow, sourceWidth, RGB_WHITE, RGB_BLACK);
 }
 
 constexpr uint32_t BRANCH_GRAY_TO_ARGB8888 = 0x00000001;
 constexpr uint32_t BRANCH_GRAY_TO_RGB565 = 0x00000002;
 template<typename T>
-static void GrayConvert(T *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth, uint32_t branch)
+static void GrayConvert(T* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, uint32_t branch)
 {
     for (uint32_t i = 0; i < sourceWidth; i++) {
         uint32_t R = sourceRow[i];
@@ -202,25 +202,25 @@ static void GrayConvert(T *destinationRow, const uint8_t *sourceRow, uint32_t so
     }
 }
 
-static void GrayConvertARGB8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                const ProcFuncExtension &extension)
+static void GrayConvertARGB8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     GrayConvert(newDestinationRow, sourceRow, sourceWidth, BRANCH_GRAY_TO_ARGB8888);
 }
 
-static void GrayConvertRGB565(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                              const ProcFuncExtension &extension)
+static void GrayConvertRGB565(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint16_t *newDestinationRow = static_cast<uint16_t *>(destinationRow);
+    uint16_t* newDestinationRow = static_cast<uint16_t*>(destinationRow);
     GrayConvert(newDestinationRow, sourceRow, sourceWidth, BRANCH_GRAY_TO_RGB565);
 }
 
 constexpr uint32_t BRANCH_ARGB8888 = 0x10000001;
 constexpr uint32_t BRANCH_ALPHA = 0x10000002;
 template<typename T>
-static void GrayAlphaConvert(T *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth, uint32_t branch,
-                             const ProcFuncExtension &extension)
+static void GrayAlphaConvert(T* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, uint32_t branch,
+    const ProcFuncExtension& extension)
 {
     for (uint32_t i = 0; i < sourceWidth; i++) {
         uint32_t A = sourceRow[1];
@@ -239,17 +239,17 @@ static void GrayAlphaConvert(T *destinationRow, const uint8_t *sourceRow, uint32
     }
 }
 
-static void GrayAlphaConvertARGB8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                     const ProcFuncExtension &extension)
+static void GrayAlphaConvertARGB8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     GrayAlphaConvert(newDestinationRow, sourceRow, sourceWidth, BRANCH_ARGB8888, extension);
 }
 
-static void GrayAlphaConvertAlpha(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                  const ProcFuncExtension &extension)
+static void GrayAlphaConvertAlpha(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint8_t *newDestinationRow = static_cast<uint8_t *>(destinationRow);
+    uint8_t* newDestinationRow = static_cast<uint8_t*>(destinationRow);
     GrayAlphaConvert(newDestinationRow, sourceRow, sourceWidth, BRANCH_ALPHA, extension);
 }
 
@@ -259,7 +259,7 @@ constexpr uint32_t BRANCH_BGR888_TO_BGRA8888 = 0x20000003;
 constexpr uint32_t BRANCH_BGR888_TO_RGB565 = 0x20000004;
 constexpr uint32_t BRANCH_BGR888_TO_RGBAF16 = 0x20000005;
 template<typename T>
-static void BGR888Convert(T *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth, uint32_t branch)
+static void BGR888Convert(T* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, uint32_t branch)
 {
     for (uint32_t i = 0; i < sourceWidth; i++) {
         uint32_t R = sourceRow[2];
@@ -286,39 +286,39 @@ static void BGR888Convert(T *destinationRow, const uint8_t *sourceRow, uint32_t 
     }
 }
 
-static void BGR888ConvertARGB8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                  const ProcFuncExtension &extension)
+static void BGR888ConvertARGB8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     BGR888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_BGR888_TO_ARGB8888);
 }
 
-static void BGR888ConvertRGBA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                  const ProcFuncExtension &extension)
+static void BGR888ConvertRGBA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     BGR888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_BGR888_TO_RGBA8888);
 }
 
-static void BGR888ConvertBGRA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                  const ProcFuncExtension &extension)
+static void BGR888ConvertBGRA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     BGR888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_BGR888_TO_BGRA8888);
 }
 
-static void BGR888ConvertRGB565(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                const ProcFuncExtension &extension)
+static void BGR888ConvertRGB565(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint16_t *newDestinationRow = static_cast<uint16_t *>(destinationRow);
+    uint16_t* newDestinationRow = static_cast<uint16_t*>(destinationRow);
     BGR888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_BGR888_TO_RGB565);
 }
 
-static void BGR888ConvertRGBAF16(uint8_t *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-    const ProcFuncExtension &extension)
+static void BGR888ConvertRGBAF16(
+    uint8_t* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    void* tmp = static_cast<void *>(destinationRow);
-    uint64_t *newDestinationRow = static_cast<uint64_t *>(tmp);
+    void* tmp = static_cast<void*>(destinationRow);
+    uint64_t* newDestinationRow = static_cast<uint64_t*>(tmp);
     BGR888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_BGR888_TO_RGBAF16);
 }
 
@@ -328,7 +328,7 @@ constexpr uint32_t BRANCH_RGB888_TO_BGRA8888 = 0x30000003;
 constexpr uint32_t BRANCH_RGB888_TO_RGB565 = 0x30000004;
 constexpr uint32_t BRANCH_RGB888_TO_RGBAF16 = 0x30000005;
 template<typename T>
-static void RGB888Convert(T *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth, uint32_t branch)
+static void RGB888Convert(T* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, uint32_t branch)
 {
     for (uint32_t i = 0; i < sourceWidth; i++) {
         uint32_t R = sourceRow[0];
@@ -354,39 +354,39 @@ static void RGB888Convert(T *destinationRow, const uint8_t *sourceRow, uint32_t 
         sourceRow += SIZE_3_BYTE;
     }
 }
-static void RGB888ConvertARGB8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                  const ProcFuncExtension &extension)
+static void RGB888ConvertARGB8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGB888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB888_TO_ARGB8888);
 }
 
-static void RGB888ConvertRGBA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                  const ProcFuncExtension &extension)
+static void RGB888ConvertRGBA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGB888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB888_TO_RGBA8888);
 }
 
-static void RGB888ConvertBGRA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                  const ProcFuncExtension &extension)
+static void RGB888ConvertBGRA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGB888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB888_TO_BGRA8888);
 }
 
-static void RGB888ConvertRGB565(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                const ProcFuncExtension &extension)
+static void RGB888ConvertRGB565(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint16_t *newDestinationRow = static_cast<uint16_t *>(destinationRow);
+    uint16_t* newDestinationRow = static_cast<uint16_t*>(destinationRow);
     RGB888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB888_TO_RGB565);
 }
 
-static void RGB888ConvertRGBAF16(uint8_t *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-    const ProcFuncExtension &extension)
+static void RGB888ConvertRGBAF16(
+    uint8_t* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    void* tmp = static_cast<void *>(destinationRow);
-    uint64_t *newDestinationRow = static_cast<uint64_t *>(tmp);
+    void* tmp = static_cast<void*>(destinationRow);
+    uint64_t* newDestinationRow = static_cast<uint64_t*>(tmp);
     RGB888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB888_TO_RGBAF16);
 }
 constexpr uint32_t BRANCH_RGBA8888_TO_RGBA8888_ALPHA = 0x40000001;
@@ -395,8 +395,8 @@ constexpr uint32_t BRANCH_RGBA8888_TO_BGRA8888 = 0x40000003;
 constexpr uint32_t BRANCH_RGBA8888_TO_RGB565 = 0x40000004;
 constexpr uint32_t BRANCH_RGBA8888_TO_RGBAF16 = 0x40000005;
 template<typename T>
-static void RGBA8888Convert(T *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth, uint32_t branch,
-                            const ProcFuncExtension &extension)
+static void RGBA8888Convert(T* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, uint32_t branch,
+    const ProcFuncExtension& extension)
 {
     for (uint32_t i = 0; i < sourceWidth; i++) {
         uint32_t R = sourceRow[0];
@@ -424,38 +424,38 @@ static void RGBA8888Convert(T *destinationRow, const uint8_t *sourceRow, uint32_
     }
 }
 
-static void RGBA8888ConvertRGBA8888Alpha(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                         const ProcFuncExtension &extension)
+static void RGBA8888ConvertRGBA8888Alpha(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGBA8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBA8888_TO_RGBA8888_ALPHA, extension);
 }
 
-static void RGBA8888ConvertARGB8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                    const ProcFuncExtension &extension)
+static void RGBA8888ConvertARGB8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGBA8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBA8888_TO_ARGB8888, extension);
 }
-static void RGBA8888ConvertBGRA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                    const ProcFuncExtension &extension)
+static void RGBA8888ConvertBGRA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGBA8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBA8888_TO_BGRA8888, extension);
 }
 
-static void RGBA8888ConvertRGB565(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                  const ProcFuncExtension &extension)
+static void RGBA8888ConvertRGB565(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint16_t *newDestinationRow = static_cast<uint16_t *>(destinationRow);
+    uint16_t* newDestinationRow = static_cast<uint16_t*>(destinationRow);
     RGBA8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBA8888_TO_RGB565, extension);
 }
 
-static void RGBA8888ConvertRGBAF16(uint8_t *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-    const ProcFuncExtension &extension)
+static void RGBA8888ConvertRGBAF16(
+    uint8_t* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    void* tmp = static_cast<void *>(destinationRow);
-    uint64_t *newDestinationRow = static_cast<uint64_t *>(tmp);
+    void* tmp = static_cast<void*>(destinationRow);
+    uint64_t* newDestinationRow = static_cast<uint64_t*>(tmp);
     RGBA8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBA8888_TO_RGBAF16, extension);
 }
 constexpr uint32_t BRANCH_BGRA8888_TO_BGRA8888_ALPHA = 0x80000001;
@@ -464,8 +464,8 @@ constexpr uint32_t BRANCH_BGRA8888_TO_RGBA8888 = 0x80000003;
 constexpr uint32_t BRANCH_BGRA8888_TO_RGB565 = 0x80000004;
 constexpr uint32_t BRANCH_BGRA8888_TO_RGBAF16 = 0x80000005;
 template<typename T>
-static void BGRA8888Convert(T *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth, uint32_t branch,
-                            const ProcFuncExtension &extension)
+static void BGRA8888Convert(T* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, uint32_t branch,
+    const ProcFuncExtension& extension)
 {
     for (uint32_t i = 0; i < sourceWidth; i++) {
         uint32_t B = sourceRow[0];
@@ -493,39 +493,39 @@ static void BGRA8888Convert(T *destinationRow, const uint8_t *sourceRow, uint32_
     }
 }
 
-static void BGRA8888ConvertBGRA8888Alpha(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                         const ProcFuncExtension &extension)
+static void BGRA8888ConvertBGRA8888Alpha(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     BGRA8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_BGRA8888_TO_BGRA8888_ALPHA, extension);
 }
 
-static void BGRA8888ConvertARGB8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                    const ProcFuncExtension &extension)
+static void BGRA8888ConvertARGB8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     BGRA8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_BGRA8888_TO_ARGB8888, extension);
 }
 
-static void BGRA8888ConvertRGBA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                    const ProcFuncExtension &extension)
+static void BGRA8888ConvertRGBA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     BGRA8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_BGRA8888_TO_RGBA8888, extension);
 }
 
-static void BGRA8888ConvertRGB565(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                  const ProcFuncExtension &extension)
+static void BGRA8888ConvertRGB565(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint16_t *newDestinationRow = static_cast<uint16_t *>(destinationRow);
+    uint16_t* newDestinationRow = static_cast<uint16_t*>(destinationRow);
     BGRA8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_BGRA8888_TO_RGB565, extension);
 }
 
-static void BGRA8888ConvertRGBAF16(uint8_t *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-    const ProcFuncExtension &extension)
+static void BGRA8888ConvertRGBAF16(
+    uint8_t* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    void* tmp = static_cast<void *>(destinationRow);
-    uint64_t *newDestinationRow = static_cast<uint64_t *>(tmp);
+    void* tmp = static_cast<void*>(destinationRow);
+    uint64_t* newDestinationRow = static_cast<uint64_t*>(tmp);
     BGRA8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_BGRA8888_TO_RGBAF16, extension);
 }
 
@@ -535,8 +535,8 @@ constexpr uint32_t BRANCH_ARGB8888_TO_BGRA8888 = 0x90000003;
 constexpr uint32_t BRANCH_ARGB8888_TO_RGB565 = 0x90000004;
 constexpr uint32_t BRANCH_ARGB8888_TO_RGBAF16 = 0x90000005;
 template<typename T>
-static void ARGB8888Convert(T *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth, uint32_t branch,
-                            const ProcFuncExtension &extension)
+static void ARGB8888Convert(T* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, uint32_t branch,
+    const ProcFuncExtension& extension)
 {
     for (uint32_t i = 0; i < sourceWidth; i++) {
         uint32_t A = sourceRow[0];
@@ -564,39 +564,39 @@ static void ARGB8888Convert(T *destinationRow, const uint8_t *sourceRow, uint32_
     }
 }
 
-static void ARGB8888ConvertARGB8888Alpha(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                         const ProcFuncExtension &extension)
+static void ARGB8888ConvertARGB8888Alpha(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     ARGB8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_ARGB8888_TO_ARGB8888_ALPHA, extension);
 }
 
-static void ARGB8888ConvertRGBA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                    const ProcFuncExtension &extension)
+static void ARGB8888ConvertRGBA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     ARGB8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_ARGB8888_TO_RGBA8888, extension);
 }
 
-static void ARGB8888ConvertBGRA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                    const ProcFuncExtension &extension)
+static void ARGB8888ConvertBGRA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     ARGB8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_ARGB8888_TO_BGRA8888, extension);
 }
 
-static void ARGB8888ConvertRGB565(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                  const ProcFuncExtension &extension)
+static void ARGB8888ConvertRGB565(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint16_t *newDestinationRow = static_cast<uint16_t *>(destinationRow);
+    uint16_t* newDestinationRow = static_cast<uint16_t*>(destinationRow);
     ARGB8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_ARGB8888_TO_RGB565, extension);
 }
 
-static void ARGB8888ConvertRGBAF16(uint8_t *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-    const ProcFuncExtension &extension)
+static void ARGB8888ConvertRGBAF16(
+    uint8_t* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    void* tmp = static_cast<void *>(destinationRow);
-    uint64_t *newDestinationRow = static_cast<uint64_t *>(tmp);
+    void* tmp = static_cast<void*>(destinationRow);
+    uint64_t* newDestinationRow = static_cast<uint64_t*>(tmp);
     ARGB8888Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_ARGB8888_TO_RGBAF16, extension);
 }
 
@@ -607,7 +607,7 @@ constexpr uint32_t BRANCH_RGB161616_TO_BGRA8888 = 0x50000004;
 constexpr uint32_t BRANCH_RGB161616_TO_RGB565 = 0x50000005;
 constexpr uint32_t BRANCH_RGB161616_TO_RGBAF16 = 0x50000006;
 template<typename T>
-static void RGB161616Convert(T *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth, uint32_t branch)
+static void RGB161616Convert(T* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, uint32_t branch)
 {
     for (uint32_t i = 0; i < sourceWidth; i++) {
         uint32_t R = sourceRow[0];
@@ -636,46 +636,46 @@ static void RGB161616Convert(T *destinationRow, const uint8_t *sourceRow, uint32
     }
 }
 
-static void RGB161616ConvertARGB8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                     const ProcFuncExtension &extension)
+static void RGB161616ConvertARGB8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGB161616Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB161616_TO_ARGB8888);
 }
 
-static void RGB161616ConvertABGR8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                     const ProcFuncExtension &extension)
+static void RGB161616ConvertABGR8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGB161616Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB161616_TO_ABGR8888);
 }
 
-static void RGB161616ConvertRGBA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                     const ProcFuncExtension &extension)
+static void RGB161616ConvertRGBA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGB161616Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB161616_TO_RGBA8888);
 }
 
-static void RGB161616ConvertBGRA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                     const ProcFuncExtension &extension)
+static void RGB161616ConvertBGRA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGB161616Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB161616_TO_BGRA8888);
 }
 
-static void RGB161616ConvertRGB565(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                   const ProcFuncExtension &extension)
+static void RGB161616ConvertRGB565(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint16_t *newDestinationRow = static_cast<uint16_t *>(destinationRow);
+    uint16_t* newDestinationRow = static_cast<uint16_t*>(destinationRow);
     RGB161616Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB161616_TO_RGB565);
 }
 
-static void RGB161616ConvertRGBAF16(uint8_t *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-    const ProcFuncExtension &extension)
+static void RGB161616ConvertRGBAF16(
+    uint8_t* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    void* tmp = static_cast<void *>(destinationRow);
-    uint64_t *newDestinationRow = static_cast<uint64_t *>(tmp);
+    void* tmp = static_cast<void*>(destinationRow);
+    uint64_t* newDestinationRow = static_cast<uint64_t*>(tmp);
     RGB161616Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB161616_TO_RGBAF16);
 }
 
@@ -685,8 +685,8 @@ constexpr uint32_t BRANCH_RGBA16161616_TO_RGBA8888 = 0x60000003;
 constexpr uint32_t BRANCH_RGBA16161616_TO_BGRA8888 = 0x60000004;
 constexpr uint32_t BRANCH_RGBA16161616_TO_RGBAF16 = 0x60000005;
 template<typename T>
-static void RGBA16161616Convert(T *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth, uint32_t branch,
-                                const ProcFuncExtension &extension)
+static void RGBA16161616Convert(T* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, uint32_t branch,
+    const ProcFuncExtension& extension)
 {
     for (uint32_t i = 0; i < sourceWidth; i++) {
         uint32_t R = sourceRow[0];
@@ -711,39 +711,39 @@ static void RGBA16161616Convert(T *destinationRow, const uint8_t *sourceRow, uin
     }
 }
 
-static void RGBA16161616ConvertARGB8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                        const ProcFuncExtension &extension)
+static void RGBA16161616ConvertARGB8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGBA16161616Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBA16161616_TO_ARGB8888, extension);
 }
 
-static void RGBA16161616ConvertABGR8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                        const ProcFuncExtension &extension)
+static void RGBA16161616ConvertABGR8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGBA16161616Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBA16161616_TO_ABGR8888, extension);
 }
 
-static void RGBA16161616ConvertRGBA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                        const ProcFuncExtension &extension)
+static void RGBA16161616ConvertRGBA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGBA16161616Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBA16161616_TO_RGBA8888, extension);
 }
 
-static void RGBA16161616ConvertBGRA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                        const ProcFuncExtension &extension)
+static void RGBA16161616ConvertBGRA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGBA16161616Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBA16161616_TO_BGRA8888, extension);
 }
 
-static void RGBA16161616ConvertRGBAF16(uint8_t *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-    const ProcFuncExtension &extension)
+static void RGBA16161616ConvertRGBAF16(
+    uint8_t* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    void* tmp = static_cast<void *>(destinationRow);
-    uint64_t *newDestinationRow = static_cast<uint64_t *>(tmp);
+    void* tmp = static_cast<void*>(destinationRow);
+    uint64_t* newDestinationRow = static_cast<uint64_t*>(tmp);
     RGBA16161616Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBA16161616_TO_RGBAF16, extension);
 }
 
@@ -753,7 +753,7 @@ constexpr uint32_t BRANCH_CMYK_TO_RGBA8888 = 0x70000003;
 constexpr uint32_t BRANCH_CMYK_TO_BGRA8888 = 0x70000004;
 constexpr uint32_t BRANCH_CMYK_TO_RGB565 = 0x70000005;
 template<typename T>
-static void CMYKConvert(T *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth, uint32_t branch)
+static void CMYKConvert(T* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, uint32_t branch)
 {
     for (uint32_t i = 0; i < sourceWidth; i++) {
         uint8_t C = sourceRow[0];
@@ -784,38 +784,38 @@ static void CMYKConvert(T *destinationRow, const uint8_t *sourceRow, uint32_t so
     }
 }
 
-static void CMYKConvertARGB8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                const ProcFuncExtension &extension)
+static void CMYKConvertARGB8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     CMYKConvert(newDestinationRow, sourceRow, sourceWidth, BRANCH_CMYK_TO_ARGB8888);
 }
 
-static void CMYKConvertABGR8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                const ProcFuncExtension &extension)
+static void CMYKConvertABGR8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     CMYKConvert(newDestinationRow, sourceRow, sourceWidth, BRANCH_CMYK_TO_ABGR8888);
 }
 
-static void CMYKConvertRGBA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                const ProcFuncExtension &extension)
+static void CMYKConvertRGBA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     CMYKConvert(newDestinationRow, sourceRow, sourceWidth, BRANCH_CMYK_TO_RGBA8888);
 }
 
-static void CMYKConvertBGRA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                const ProcFuncExtension &extension)
+static void CMYKConvertBGRA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     CMYKConvert(newDestinationRow, sourceRow, sourceWidth, BRANCH_CMYK_TO_BGRA8888);
 }
 
-static void CMYKConvertRGB565(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                              const ProcFuncExtension &extension)
+static void CMYKConvertRGB565(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     CMYKConvert(newDestinationRow, sourceRow, sourceWidth, BRANCH_CMYK_TO_RGB565);
 }
 
@@ -824,7 +824,7 @@ constexpr uint32_t BRANCH_RGB565_TO_RGBA8888 = 0x11000002;
 constexpr uint32_t BRANCH_RGB565_TO_BGRA8888 = 0x11000003;
 constexpr uint32_t BRANCH_RGB565_TO_RGBAF16 = 0x11000004;
 template<typename T>
-static void RGB565Convert(T *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth, uint32_t branch)
+static void RGB565Convert(T* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, uint32_t branch)
 {
     for (uint32_t i = 0; i < sourceWidth; i++) {
         uint32_t R = (sourceRow[0] >> SHIFT_3_BIT) & SHIFT_5_MASK;
@@ -846,32 +846,32 @@ static void RGB565Convert(T *destinationRow, const uint8_t *sourceRow, uint32_t 
     }
 }
 
-static void RGB565ConvertARGB8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                  const ProcFuncExtension &extension)
+static void RGB565ConvertARGB8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGB565Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB565_TO_ARGB8888);
 }
 
-static void RGB565ConvertRGBA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                  const ProcFuncExtension &extension)
+static void RGB565ConvertRGBA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGB565Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB565_TO_RGBA8888);
 }
 
-static void RGB565ConvertBGRA8888(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                                  const ProcFuncExtension &extension)
+static void RGB565ConvertBGRA8888(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(destinationRow);
     RGB565Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB565_TO_BGRA8888);
 }
 
-static void RGB565ConvertRGBAF16(uint8_t *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-    const ProcFuncExtension &extension)
+static void RGB565ConvertRGBAF16(
+    uint8_t* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    void* tmp = static_cast<void *>(destinationRow);
-    uint64_t *newDestinationRow = static_cast<uint64_t *>(tmp);
+    void* tmp = static_cast<void*>(destinationRow);
+    uint64_t* newDestinationRow = static_cast<uint64_t*>(tmp);
     RGB565Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGB565_TO_RGBAF16);
 }
 
@@ -881,8 +881,8 @@ constexpr uint32_t BRANCH_RGBAF16_TO_BGRA8888 = 0x13000003;
 constexpr uint32_t BRANCH_RGBAF16_TO_ABGR8888 = 0x13000004;
 constexpr uint32_t BRANCH_RGBAF16_TO_RGB565 = 0x13000005;
 template<typename T>
-static void RGBAF16Convert(T *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth, uint32_t branch,
-                           const ProcFuncExtension &extension)
+static void RGBAF16Convert(T* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, uint32_t branch,
+    const ProcFuncExtension& extension)
 {
     for (uint32_t i = 0; i < sourceWidth; i++) {
         uint32_t R = HalfToUint32(sourceRow, IS_LITTLE_ENDIAN);
@@ -910,43 +910,43 @@ static void RGBAF16Convert(T *destinationRow, const uint8_t *sourceRow, uint32_t
     }
 }
 
-static void RGBAF16ConvertARGB8888(uint8_t *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-    const ProcFuncExtension &extension)
+static void RGBAF16ConvertARGB8888(
+    uint8_t* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    void* tmp = static_cast<void *>(destinationRow);
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(tmp);
+    void* tmp = static_cast<void*>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(tmp);
     RGBAF16Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBAF16_TO_ARGB8888, extension);
 }
 
-static void RGBAF16ConvertRGBA8888(uint8_t *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-    const ProcFuncExtension &extension)
+static void RGBAF16ConvertRGBA8888(
+    uint8_t* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    void* tmp = static_cast<void *>(destinationRow);
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(tmp);
+    void* tmp = static_cast<void*>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(tmp);
     RGBAF16Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBAF16_TO_RGBA8888, extension);
 }
 
-static void RGBAF16ConvertBGRA8888(uint8_t *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-    const ProcFuncExtension &extension)
+static void RGBAF16ConvertBGRA8888(
+    uint8_t* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    void* tmp = static_cast<void *>(destinationRow);
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(tmp);
+    void* tmp = static_cast<void*>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(tmp);
     RGBAF16Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBAF16_TO_BGRA8888, extension);
 }
 
-static void RGBAF16ConvertABGR8888(uint8_t *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-    const ProcFuncExtension &extension)
+static void RGBAF16ConvertABGR8888(
+    uint8_t* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    void* tmp = static_cast<void *>(destinationRow);
-    uint32_t *newDestinationRow = static_cast<uint32_t *>(tmp);
+    void* tmp = static_cast<void*>(destinationRow);
+    uint32_t* newDestinationRow = static_cast<uint32_t*>(tmp);
     RGBAF16Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBAF16_TO_ABGR8888, extension);
 }
 
-static void RGBAF16ConvertRGB565(uint8_t *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-    const ProcFuncExtension &extension)
+static void RGBAF16ConvertRGB565(
+    uint8_t* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension)
 {
-    void* tmp = static_cast<void *>(destinationRow);
-    uint16_t *newDestinationRow = static_cast<uint16_t *>(tmp);
+    void* tmp = static_cast<void*>(destinationRow);
+    uint16_t* newDestinationRow = static_cast<uint16_t*>(tmp);
     RGBAF16Convert(newDestinationRow, sourceRow, sourceWidth, BRANCH_RGBAF16_TO_RGB565, extension);
 }
 
@@ -1028,33 +1028,21 @@ static void InitCMYKProc()
 
 static void InitF16Proc()
 {
-    g_procMapping.emplace(MakeKey(RGBA_F16, ARGB_8888),
-        reinterpret_cast<ProcFuncType>(&RGBAF16ConvertARGB8888));
-    g_procMapping.emplace(MakeKey(RGBA_F16, RGBA_8888),
-        reinterpret_cast<ProcFuncType>(&RGBAF16ConvertRGBA8888));
-    g_procMapping.emplace(MakeKey(RGBA_F16, BGRA_8888),
-        reinterpret_cast<ProcFuncType>(&RGBAF16ConvertBGRA8888));
-    g_procMapping.emplace(MakeKey(RGBA_F16, ABGR_8888),
-        reinterpret_cast<ProcFuncType>(&RGBAF16ConvertABGR8888));
-    g_procMapping.emplace(MakeKey(RGBA_F16, RGB_565),
-        reinterpret_cast<ProcFuncType>(&RGBAF16ConvertRGB565));
+    g_procMapping.emplace(MakeKey(RGBA_F16, ARGB_8888), reinterpret_cast<ProcFuncType>(&RGBAF16ConvertARGB8888));
+    g_procMapping.emplace(MakeKey(RGBA_F16, RGBA_8888), reinterpret_cast<ProcFuncType>(&RGBAF16ConvertRGBA8888));
+    g_procMapping.emplace(MakeKey(RGBA_F16, BGRA_8888), reinterpret_cast<ProcFuncType>(&RGBAF16ConvertBGRA8888));
+    g_procMapping.emplace(MakeKey(RGBA_F16, ABGR_8888), reinterpret_cast<ProcFuncType>(&RGBAF16ConvertABGR8888));
+    g_procMapping.emplace(MakeKey(RGBA_F16, RGB_565), reinterpret_cast<ProcFuncType>(&RGBAF16ConvertRGB565));
 
-    g_procMapping.emplace(MakeKey(BGR_888, RGBA_F16),
-        reinterpret_cast<ProcFuncType>(&BGR888ConvertRGBAF16));
-    g_procMapping.emplace(MakeKey(RGB_888, RGBA_F16),
-        reinterpret_cast<ProcFuncType>(&RGB888ConvertRGBAF16));
-    g_procMapping.emplace(MakeKey(RGB_161616, RGBA_F16),
-        reinterpret_cast<ProcFuncType>(&RGB161616ConvertRGBAF16));
-    g_procMapping.emplace(MakeKey(ARGB_8888, RGBA_F16),
-        reinterpret_cast<ProcFuncType>(&ARGB8888ConvertRGBAF16));
-    g_procMapping.emplace(MakeKey(RGBA_8888, RGBA_F16),
-        reinterpret_cast<ProcFuncType>(&RGBA8888ConvertRGBAF16));
-    g_procMapping.emplace(MakeKey(BGRA_8888, RGBA_F16),
-        reinterpret_cast<ProcFuncType>(&BGRA8888ConvertRGBAF16));
-    g_procMapping.emplace(MakeKey(RGB_565, RGBA_F16),
-        reinterpret_cast<ProcFuncType>(&RGB565ConvertRGBAF16));
-    g_procMapping.emplace(MakeKey(RGBA_16161616, RGBA_F16),
-        reinterpret_cast<ProcFuncType>(&RGBA16161616ConvertRGBAF16));
+    g_procMapping.emplace(MakeKey(BGR_888, RGBA_F16), reinterpret_cast<ProcFuncType>(&BGR888ConvertRGBAF16));
+    g_procMapping.emplace(MakeKey(RGB_888, RGBA_F16), reinterpret_cast<ProcFuncType>(&RGB888ConvertRGBAF16));
+    g_procMapping.emplace(MakeKey(RGB_161616, RGBA_F16), reinterpret_cast<ProcFuncType>(&RGB161616ConvertRGBAF16));
+    g_procMapping.emplace(MakeKey(ARGB_8888, RGBA_F16), reinterpret_cast<ProcFuncType>(&ARGB8888ConvertRGBAF16));
+    g_procMapping.emplace(MakeKey(RGBA_8888, RGBA_F16), reinterpret_cast<ProcFuncType>(&RGBA8888ConvertRGBAF16));
+    g_procMapping.emplace(MakeKey(BGRA_8888, RGBA_F16), reinterpret_cast<ProcFuncType>(&BGRA8888ConvertRGBAF16));
+    g_procMapping.emplace(MakeKey(RGB_565, RGBA_F16), reinterpret_cast<ProcFuncType>(&RGB565ConvertRGBAF16));
+    g_procMapping.emplace(
+        MakeKey(RGBA_16161616, RGBA_F16), reinterpret_cast<ProcFuncType>(&RGBA16161616ConvertRGBAF16));
 }
 
 static ProcFuncType GetProcFuncType(uint32_t srcPixelFormat, uint32_t dstPixelFormat)
@@ -1076,11 +1064,11 @@ static ProcFuncType GetProcFuncType(uint32_t srcPixelFormat, uint32_t dstPixelFo
     return nullptr;
 }
 
-static AVPixelFormat PixelFormatToAVPixelFormat(const PixelFormat &pixelFormat)
+static AVPixelFormat PixelFormatToAVPixelFormat(const PixelFormat& pixelFormat)
 {
     auto formatSearch = PixelConvertAdapter::FFMPEG_PIXEL_FORMAT_MAP.find(pixelFormat);
-    return (formatSearch != PixelConvertAdapter::FFMPEG_PIXEL_FORMAT_MAP.end()) ?
-        formatSearch->second : AVPixelFormat::AV_PIX_FMT_NONE;
+    return (formatSearch != PixelConvertAdapter::FFMPEG_PIXEL_FORMAT_MAP.end()) ? formatSearch->second
+                                                                                : AVPixelFormat::AV_PIX_FMT_NONE;
 }
 
 typedef struct FFMpegConvertInfo {
@@ -1090,15 +1078,14 @@ typedef struct FFMpegConvertInfo {
     int32_t alignSize = 1;
 } FFMPEG_CONVERT_INFO;
 
-static bool FFMpegConvert(const void *srcPixels, const FFMPEG_CONVERT_INFO& srcInfo,
-    void *dstPixels, const FFMPEG_CONVERT_INFO& dstInfo)
+static bool FFMpegConvert(
+    const void* srcPixels, const FFMPEG_CONVERT_INFO& srcInfo, void* dstPixels, const FFMPEG_CONVERT_INFO& dstInfo)
 {
     bool ret = true;
-    AVFrame *inputFrame = nullptr;
-    AVFrame *outputFrame = nullptr;
+    AVFrame* inputFrame = nullptr;
+    AVFrame* outputFrame = nullptr;
 
-    if (srcInfo.format == AVPixelFormat::AV_PIX_FMT_NONE ||
-        dstInfo.format == AVPixelFormat::AV_PIX_FMT_NONE) {
+    if (srcInfo.format == AVPixelFormat::AV_PIX_FMT_NONE || dstInfo.format == AVPixelFormat::AV_PIX_FMT_NONE) {
         IMAGE_LOGE("unsupport src/dst pixel format!");
         return false;
     }
@@ -1110,16 +1097,16 @@ static bool FFMpegConvert(const void *srcPixels, const FFMPEG_CONVERT_INFO& srcI
     inputFrame = av_frame_alloc();
     outputFrame = av_frame_alloc();
     if (inputFrame != nullptr && outputFrame != nullptr) {
-        struct SwsContext *ctx = sws_getContext(srcInfo.width, srcInfo.height, srcInfo.format,
-            dstInfo.width, dstInfo.height, dstInfo.format, SWS_POINT, nullptr, nullptr, nullptr);
+        struct SwsContext* ctx = sws_getContext(srcInfo.width, srcInfo.height, srcInfo.format, dstInfo.width,
+            dstInfo.height, dstInfo.format, SWS_POINT, nullptr, nullptr, nullptr);
         IMAGE_LOGE("srcInfo.width:%{public}d, srcInfo.height:%{public}d", srcInfo.width, srcInfo.height);
         if (ctx != nullptr) {
-            av_image_fill_arrays(inputFrame->data, inputFrame->linesize, (uint8_t *)srcPixels,
-                srcInfo.format, srcInfo.width, srcInfo.height, srcInfo.alignSize);
-            av_image_fill_arrays(outputFrame->data, outputFrame->linesize, (uint8_t *)dstPixels,
-                dstInfo.format, dstInfo.width, dstInfo.height, dstInfo.alignSize);
+            av_image_fill_arrays(inputFrame->data, inputFrame->linesize, (uint8_t*)srcPixels, srcInfo.format,
+                srcInfo.width, srcInfo.height, srcInfo.alignSize);
+            av_image_fill_arrays(outputFrame->data, outputFrame->linesize, (uint8_t*)dstPixels, dstInfo.format,
+                dstInfo.width, dstInfo.height, dstInfo.alignSize);
 
-            sws_scale(ctx, (uint8_t const **)inputFrame->data, inputFrame->linesize, 0, srcInfo.height,
+            sws_scale(ctx, (uint8_t const**)inputFrame->data, inputFrame->linesize, 0, srcInfo.height,
                 outputFrame->data, outputFrame->linesize);
             sws_freeContext(ctx);
         } else {
@@ -1135,10 +1122,10 @@ static bool FFMpegConvert(const void *srcPixels, const FFMPEG_CONVERT_INFO& srcI
     return ret;
 }
 
-static bool NV12P010ToNV21P010(const uint16_t *srcBuffer, const ImageInfo &info, uint16_t *destBuffer)
+static bool NV12P010ToNV21P010(const uint16_t* srcBuffer, const ImageInfo& info, uint16_t* destBuffer)
 {
-    const uint16_t *srcUV = srcBuffer + info.size.width * info.size.height;
-    uint16_t *dstVU = destBuffer + info.size.width * info.size.height;
+    const uint16_t* srcUV = srcBuffer + info.size.width * info.size.height;
+    uint16_t* dstVU = destBuffer + info.size.width * info.size.height;
     uint32_t sizeUV = info.size.width * info.size.height / NUM_2;
     for (uint32_t i = 0; i < info.size.width * info.size.height; i++) {
         destBuffer[i] = srcBuffer[i];
@@ -1155,13 +1142,13 @@ bool IsYUVP010Format(PixelFormat format)
     return (format == PixelFormat::YCBCR_P010) || (format == PixelFormat::YCRCB_P010);
 }
 
-static bool ConvertForFFMPEG(const void *srcPixels, PixelFormat srcpixelmap, ImageInfo srcInfo,
-    void *dstPixels, PixelFormat dstpixelmap)
+static bool ConvertForFFMPEG(
+    const void* srcPixels, PixelFormat srcpixelmap, ImageInfo srcInfo, void* dstPixels, PixelFormat dstpixelmap)
 {
-    FFMPEG_CONVERT_INFO srcFFmpegInfo = {PixelFormatToAVPixelFormat(srcpixelmap),
-        srcInfo.size.width, srcInfo.size.height, 1};
-    FFMPEG_CONVERT_INFO dstFFmpegInfo = {PixelFormatToAVPixelFormat(dstpixelmap),
-        srcInfo.size.width, srcInfo.size.height, 1};
+    FFMPEG_CONVERT_INFO srcFFmpegInfo = { PixelFormatToAVPixelFormat(srcpixelmap), srcInfo.size.width,
+        srcInfo.size.height, 1 };
+    FFMPEG_CONVERT_INFO dstFFmpegInfo = { PixelFormatToAVPixelFormat(dstpixelmap), srcInfo.size.width,
+        srcInfo.size.height, 1 };
     if (!FFMpegConvert(srcPixels, srcFFmpegInfo, dstPixels, dstFFmpegInfo)) {
         IMAGE_LOGE("[PixelMap]Convert: ffmpeg convert failed!");
         return false;
@@ -1169,20 +1156,19 @@ static bool ConvertForFFMPEG(const void *srcPixels, PixelFormat srcpixelmap, Ima
     return true;
 }
 
-static bool P010ConvertRGBA1010102(const void *srcPixels, ImageInfo srcInfo,
-    void *dstPixels, ImageInfo dstInfo)
+static bool P010ConvertRGBA1010102(const void* srcPixels, ImageInfo srcInfo, void* dstPixels, ImageInfo dstInfo)
 {
-    FFMPEG_CONVERT_INFO srcFFmpegInfo = {PixelFormatToAVPixelFormat(srcInfo.pixelFormat),
-        srcInfo.size.width, srcInfo.size.height, 1};
-    FFMPEG_CONVERT_INFO tmpFFmpegInfo = {PixelFormatToAVPixelFormat(PixelFormat::RGBA_F16),
-        srcInfo.size.width, srcInfo.size.height, 1};
-    int tmpPixelsLen = av_image_get_buffer_size(tmpFFmpegInfo.format, tmpFFmpegInfo.width, tmpFFmpegInfo.height,
-        tmpFFmpegInfo.alignSize);
+    FFMPEG_CONVERT_INFO srcFFmpegInfo = { PixelFormatToAVPixelFormat(srcInfo.pixelFormat), srcInfo.size.width,
+        srcInfo.size.height, 1 };
+    FFMPEG_CONVERT_INFO tmpFFmpegInfo = { PixelFormatToAVPixelFormat(PixelFormat::RGBA_F16), srcInfo.size.width,
+        srcInfo.size.height, 1 };
+    int tmpPixelsLen = av_image_get_buffer_size(
+        tmpFFmpegInfo.format, tmpFFmpegInfo.width, tmpFFmpegInfo.height, tmpFFmpegInfo.alignSize);
     if (tmpPixelsLen <= 0) {
         IMAGE_LOGE("[PixelMap]Convert: Get tmp pixels length failed!");
         return false;
     }
-    uint8_t* tmpPixels = new(std::nothrow) uint8_t[tmpPixelsLen];
+    uint8_t* tmpPixels = new (std::nothrow) uint8_t[tmpPixelsLen];
     if (tmpPixels == nullptr) {
         IMAGE_LOGE("[PixelMap]Convert: alloc memory failed!");
         return false;
@@ -1198,8 +1184,8 @@ static bool P010ConvertRGBA1010102(const void *srcPixels, ImageInfo srcInfo,
     tmpInfo.pixelFormat = PixelFormat::RGBA_U16;
     tmpInfo.alphaType = AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
     Position pos;
-    if (!PixelConvertAdapter::WritePixelsConvert(tmpPixels, PixelMap::GetRGBxRowDataSize(tmpInfo), tmpInfo,
-        dstPixels, pos, PixelMap::GetRGBxRowDataSize(dstInfo), dstInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(tmpPixels, PixelMap::GetRGBxRowDataSize(tmpInfo), tmpInfo, dstPixels,
+            pos, PixelMap::GetRGBxRowDataSize(dstInfo), dstInfo)) {
         IMAGE_LOGE("[PixelMap]Convert: ConvertFromYUV: pixel convert in adapter failed.");
         delete[] tmpPixels;
         tmpPixels = nullptr;
@@ -1210,8 +1196,7 @@ static bool P010ConvertRGBA1010102(const void *srcPixels, ImageInfo srcInfo,
     return true;
 }
 
-static bool ConvertRGBA1010102ToYUV(const void *srcPixels, ImageInfo srcInfo,
-    void *dstPixels, ImageInfo dstInfo)
+static bool ConvertRGBA1010102ToYUV(const void* srcPixels, ImageInfo srcInfo, void* dstPixels, ImageInfo dstInfo)
 {
     ImageInfo tmpInfo = srcInfo;
     tmpInfo.pixelFormat = PixelFormat::RGBA_U16;
@@ -1220,7 +1205,7 @@ static bool ConvertRGBA1010102ToYUV(const void *srcPixels, ImageInfo srcInfo,
         IMAGE_LOGE("[PixelMap]Convert: Get tmp pixels length failed!");
         return false;
     }
-    uint8_t* tmpPixels = new(std::nothrow) uint8_t[tmpPixelsLen];
+    uint8_t* tmpPixels = new (std::nothrow) uint8_t[tmpPixelsLen];
     if (tmpPixels == nullptr) {
         IMAGE_LOGE("[PixelMap]Convert: alloc memory failed!");
         return false;
@@ -1228,18 +1213,18 @@ static bool ConvertRGBA1010102ToYUV(const void *srcPixels, ImageInfo srcInfo,
     memset_s(tmpPixels, tmpPixelsLen, 0, tmpPixelsLen);
 
     Position pos;
-    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, PixelMap::GetRGBxRowDataSize(srcInfo), srcInfo,
-        tmpPixels, pos, PixelMap::GetRGBxRowDataSize(tmpInfo), tmpInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, PixelMap::GetRGBxRowDataSize(srcInfo), srcInfo, tmpPixels,
+            pos, PixelMap::GetRGBxRowDataSize(tmpInfo), tmpInfo)) {
         IMAGE_LOGE("[PixelMap]Convert: ConvertToYUV: pixel convert in adapter failed.");
         delete[] tmpPixels;
         tmpPixels = nullptr;
         return false;
     }
 
-    FFMPEG_CONVERT_INFO srcFFmpegInfo = {PixelFormatToAVPixelFormat(PixelFormat::RGBA_F16),
-        tmpInfo.size.width, tmpInfo.size.height, 1};
-    FFMPEG_CONVERT_INFO dstFFmpegInfo = {PixelFormatToAVPixelFormat(dstInfo.pixelFormat),
-        dstInfo.size.width, dstInfo.size.height, 1};
+    FFMPEG_CONVERT_INFO srcFFmpegInfo = { PixelFormatToAVPixelFormat(PixelFormat::RGBA_F16), tmpInfo.size.width,
+        tmpInfo.size.height, 1 };
+    FFMPEG_CONVERT_INFO dstFFmpegInfo = { PixelFormatToAVPixelFormat(dstInfo.pixelFormat), dstInfo.size.width,
+        dstInfo.size.height, 1 };
     if (!FFMpegConvert(tmpPixels, srcFFmpegInfo, dstPixels, dstFFmpegInfo)) {
         IMAGE_LOGE("[PixelMap]Convert: ffmpeg convert failed!");
         delete[] tmpPixels;
@@ -1251,26 +1236,25 @@ static bool ConvertRGBA1010102ToYUV(const void *srcPixels, ImageInfo srcInfo,
     return true;
 }
 
-static int32_t YUVConvertRGB(const void *srcPixels, const ImageInfo &srcInfo,
-    void *dstPixels, const ImageInfo &dstInfo)
+static int32_t YUVConvertRGB(const void* srcPixels, const ImageInfo& srcInfo, void* dstPixels, const ImageInfo& dstInfo)
 {
-    FFMPEG_CONVERT_INFO srcFFmpegInfo = {PixelFormatToAVPixelFormat(srcInfo.pixelFormat),
-        srcInfo.size.width, srcInfo.size.height, 1};
-    FFMPEG_CONVERT_INFO tmpFFmpegInfo = {PixelFormatToAVPixelFormat(PixelFormat::RGB_888),
-        srcInfo.size.width, srcInfo.size.height, 1};
-    int tmpPixelsLen = av_image_get_buffer_size(tmpFFmpegInfo.format, tmpFFmpegInfo.width, tmpFFmpegInfo.height,
-        tmpFFmpegInfo.alignSize);
+    FFMPEG_CONVERT_INFO srcFFmpegInfo = { PixelFormatToAVPixelFormat(srcInfo.pixelFormat), srcInfo.size.width,
+        srcInfo.size.height, 1 };
+    FFMPEG_CONVERT_INFO tmpFFmpegInfo = { PixelFormatToAVPixelFormat(PixelFormat::RGB_888), srcInfo.size.width,
+        srcInfo.size.height, 1 };
+    int tmpPixelsLen = av_image_get_buffer_size(
+        tmpFFmpegInfo.format, tmpFFmpegInfo.width, tmpFFmpegInfo.height, tmpFFmpegInfo.alignSize);
     if (tmpPixelsLen <= 0) {
         IMAGE_LOGE("[PixelMap]Convert: Get tmp pixels length failed!");
         return -1;
     }
-    uint8_t* tmpPixels = new(std::nothrow) uint8_t[tmpPixelsLen];
+    uint8_t* tmpPixels = new (std::nothrow) uint8_t[tmpPixelsLen];
     if (tmpPixels == nullptr) {
         IMAGE_LOGE("[PixelMap]Convert: alloc memory failed!");
         return -1;
     }
     memset_s(tmpPixels, tmpPixelsLen, 0, tmpPixelsLen);
-    if (!FFMpegConvert(srcPixels, srcFFmpegInfo, (void *)tmpPixels, tmpFFmpegInfo)) {
+    if (!FFMpegConvert(srcPixels, srcFFmpegInfo, (void*)tmpPixels, tmpFFmpegInfo)) {
         IMAGE_LOGE("[PixelMap]Convert: ffmpeg convert failed!");
         delete[] tmpPixels;
         tmpPixels = nullptr;
@@ -1280,8 +1264,8 @@ static int32_t YUVConvertRGB(const void *srcPixels, const ImageInfo &srcInfo,
     ImageInfo tmpInfo = srcInfo;
     tmpInfo.pixelFormat = PixelFormat::RGB_888;
     Position pos;
-    if (!PixelConvertAdapter::WritePixelsConvert(tmpPixels, PixelMap::GetRGBxRowDataSize(tmpInfo), tmpInfo,
-        dstPixels, pos, PixelMap::GetRGBxRowDataSize(dstInfo), dstInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(tmpPixels, PixelMap::GetRGBxRowDataSize(tmpInfo), tmpInfo, dstPixels,
+            pos, PixelMap::GetRGBxRowDataSize(dstInfo), dstInfo)) {
         IMAGE_LOGE("[PixelMap]Convert: ConvertFromYUV: pixel convert in adapter failed.");
         delete[] tmpPixels;
         tmpPixels = nullptr;
@@ -1293,8 +1277,8 @@ static int32_t YUVConvertRGB(const void *srcPixels, const ImageInfo &srcInfo,
     return PixelMap::GetRGBxByteCount(dstInfo);
 }
 
-static int32_t ConvertFromYUV(const void *srcPixels, const int32_t srcLength, const ImageInfo &srcInfo,
-    void *dstPixels, const ImageInfo &dstInfo)
+static int32_t ConvertFromYUV(
+    const void* srcPixels, const int32_t srcLength, const ImageInfo& srcInfo, void* dstPixels, const ImageInfo& dstInfo)
 {
     if (srcPixels == nullptr || dstPixels == nullptr || srcLength <= 0) {
         IMAGE_LOGE("[PixelMap]Convert: src pixels or dst pixels or src pixels length invalid.");
@@ -1307,20 +1291,22 @@ static int32_t ConvertFromYUV(const void *srcPixels, const int32_t srcLength, co
     }
     if ((srcInfo.pixelFormat == PixelFormat::NV12 && dstInfo.pixelFormat == PixelFormat::YCBCR_P010) ||
         (srcInfo.pixelFormat == PixelFormat::NV21 && dstInfo.pixelFormat == PixelFormat::YCRCB_P010)) {
-        return ConvertForFFMPEG(srcPixels, PixelFormat::NV12, srcInfo, dstPixels,
-            PixelFormat::YCBCR_P010) == true ? PixelMap::GetYUVByteCount(dstInfo) : -1;
+        return ConvertForFFMPEG(srcPixels, PixelFormat::NV12, srcInfo, dstPixels, PixelFormat::YCBCR_P010) == true
+                   ? PixelMap::GetYUVByteCount(dstInfo)
+                   : -1;
     }
     if ((srcInfo.pixelFormat == PixelFormat::NV12 && dstInfo.pixelFormat == PixelFormat::YCRCB_P010) ||
         (srcInfo.pixelFormat == PixelFormat::NV21 && dstInfo.pixelFormat == PixelFormat::YCBCR_P010)) {
-        return ConvertForFFMPEG(srcPixels, PixelFormat::NV21, srcInfo, dstPixels,
-            PixelFormat::YCBCR_P010) == true ? PixelMap::GetYUVByteCount(dstInfo) : -1;
+        return ConvertForFFMPEG(srcPixels, PixelFormat::NV21, srcInfo, dstPixels, PixelFormat::YCBCR_P010) == true
+                   ? PixelMap::GetYUVByteCount(dstInfo)
+                   : -1;
     }
 
     return YUVConvertRGB(srcPixels, srcInfo, dstPixels, dstInfo);
 }
 
-static int32_t ConvertFromP010(const void *srcPixels, const int32_t srcLength, const ImageInfo &srcInfo,
-    void *dstPixels, const ImageInfo &dstInfo)
+static int32_t ConvertFromP010(
+    const void* srcPixels, const int32_t srcLength, const ImageInfo& srcInfo, void* dstPixels, const ImageInfo& dstInfo)
 {
     if (srcPixels == nullptr || dstPixels == nullptr || srcLength <= 0) {
         IMAGE_LOGE("[PixelMap]Convert: src pixels or dst pixels or src pixels length invalid.");
@@ -1331,14 +1317,14 @@ static int32_t ConvertFromP010(const void *srcPixels, const int32_t srcLength, c
         IMAGE_LOGE("[PixelMap]Convert: src or dst pixel format invalid.");
         return -1;
     }
-    uint8_t* srcP010 = new(std::nothrow) uint8_t[srcLength];
+    uint8_t* srcP010 = new (std::nothrow) uint8_t[srcLength];
     if (srcP010 == nullptr) {
         IMAGE_LOGE("[PixelMap]Convert: alloc memory failed!");
         return -1;
     }
     memset_s(srcP010, srcLength, 0, srcLength);
     if (srcInfo.pixelFormat == PixelFormat::YCRCB_P010) {
-        NV12P010ToNV21P010((uint16_t *)srcPixels, srcInfo, (uint16_t *)srcP010);
+        NV12P010ToNV21P010((uint16_t*)srcPixels, srcInfo, (uint16_t*)srcP010);
     } else {
         if (memcpy_s(srcP010, srcLength, srcPixels, srcLength) != 0) {
             delete[] srcP010;
@@ -1367,8 +1353,7 @@ static int32_t ConvertFromP010(const void *srcPixels, const int32_t srcLength, c
     }
 }
 
-static int32_t RGBConvertYUV(const void *srcPixels, const ImageInfo &srcInfo,
-    void *dstPixels, const ImageInfo &dstInfo)
+static int32_t RGBConvertYUV(const void* srcPixels, const ImageInfo& srcInfo, void* dstPixels, const ImageInfo& dstInfo)
 {
     ImageInfo tmpInfo = srcInfo;
     tmpInfo.pixelFormat = PixelFormat::RGB_888;
@@ -1377,25 +1362,25 @@ static int32_t RGBConvertYUV(const void *srcPixels, const ImageInfo &srcInfo,
         IMAGE_LOGE("[PixelMap]Convert: Get tmp pixels length failed!");
         return -1;
     }
-    uint8_t* tmpPixels = new(std::nothrow) uint8_t[tmpPixelsLen];
+    uint8_t* tmpPixels = new (std::nothrow) uint8_t[tmpPixelsLen];
     if (tmpPixels == nullptr) {
         IMAGE_LOGE("[PixelMap]Convert: alloc memory failed!");
         return -1;
     }
     memset_s(tmpPixels, tmpPixelsLen, 0, tmpPixelsLen);
     Position pos;
-    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, PixelMap::GetRGBxRowDataSize(srcInfo), srcInfo,
-        tmpPixels, pos, PixelMap::GetRGBxRowDataSize(tmpInfo), tmpInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, PixelMap::GetRGBxRowDataSize(srcInfo), srcInfo, tmpPixels,
+            pos, PixelMap::GetRGBxRowDataSize(tmpInfo), tmpInfo)) {
         IMAGE_LOGE("[PixelMap]Convert: ConvertToYUV: pixel convert in adapter failed.");
         delete[] tmpPixels;
         tmpPixels = nullptr;
         return -1;
     }
-    FFMPEG_CONVERT_INFO srcFFmpegInfo = {PixelFormatToAVPixelFormat(PixelFormat::RGB_888),
-        tmpInfo.size.width, tmpInfo.size.height, 1};
-    FFMPEG_CONVERT_INFO dstFFmpegInfo = {PixelFormatToAVPixelFormat(dstInfo.pixelFormat),
-        dstInfo.size.width, dstInfo.size.height, 1};
-    if (!FFMpegConvert(tmpPixels, srcFFmpegInfo, (void *)dstPixels, dstFFmpegInfo)) {
+    FFMPEG_CONVERT_INFO srcFFmpegInfo = { PixelFormatToAVPixelFormat(PixelFormat::RGB_888), tmpInfo.size.width,
+        tmpInfo.size.height, 1 };
+    FFMPEG_CONVERT_INFO dstFFmpegInfo = { PixelFormatToAVPixelFormat(dstInfo.pixelFormat), dstInfo.size.width,
+        dstInfo.size.height, 1 };
+    if (!FFMpegConvert(tmpPixels, srcFFmpegInfo, (void*)dstPixels, dstFFmpegInfo)) {
         IMAGE_LOGE("[PixelMap]Convert: ffmpeg convert failed!");
         delete[] tmpPixels;
         tmpPixels = nullptr;
@@ -1403,12 +1388,12 @@ static int32_t RGBConvertYUV(const void *srcPixels, const ImageInfo &srcInfo,
     }
     delete[] tmpPixels;
     tmpPixels = nullptr;
-    return av_image_get_buffer_size(dstFFmpegInfo.format, dstFFmpegInfo.width, dstFFmpegInfo.height,
-        dstFFmpegInfo.alignSize);
+    return av_image_get_buffer_size(
+        dstFFmpegInfo.format, dstFFmpegInfo.width, dstFFmpegInfo.height, dstFFmpegInfo.alignSize);
 }
 
-static int32_t ConvertToYUV(const void *srcPixels, const int32_t srcLength, const ImageInfo &srcInfo,
-    void *dstPixels, const ImageInfo &dstInfo)
+static int32_t ConvertToYUV(
+    const void* srcPixels, const int32_t srcLength, const ImageInfo& srcInfo, void* dstPixels, const ImageInfo& dstInfo)
 {
     if (srcPixels == nullptr || dstPixels == nullptr || srcLength <= 0) {
         IMAGE_LOGE("[PixelMap]Convert: src pixels or dst pixels or src pixel length invalid");
@@ -1421,19 +1406,21 @@ static int32_t ConvertToYUV(const void *srcPixels, const int32_t srcLength, cons
     }
     if ((srcInfo.pixelFormat == PixelFormat::YCBCR_P010 && dstInfo.pixelFormat == PixelFormat::NV12) ||
         (srcInfo.pixelFormat == PixelFormat::YCRCB_P010 && dstInfo.pixelFormat == PixelFormat::NV21)) {
-        return ConvertForFFMPEG(srcPixels, PixelFormat::YCBCR_P010, srcInfo, dstPixels,
-            PixelFormat::NV12) == true ? PixelMap::GetYUVByteCount(dstInfo) : -1;
+        return ConvertForFFMPEG(srcPixels, PixelFormat::YCBCR_P010, srcInfo, dstPixels, PixelFormat::NV12) == true
+                   ? PixelMap::GetYUVByteCount(dstInfo)
+                   : -1;
     }
     if ((srcInfo.pixelFormat == PixelFormat::YCBCR_P010 && dstInfo.pixelFormat == PixelFormat::NV21) ||
         (srcInfo.pixelFormat == PixelFormat::YCRCB_P010 && dstInfo.pixelFormat == PixelFormat::NV12)) {
-        return ConvertForFFMPEG(srcPixels, PixelFormat::YCBCR_P010, srcInfo, dstPixels,
-            PixelFormat::NV21) == true ? PixelMap::GetYUVByteCount(dstInfo) : -1;
+        return ConvertForFFMPEG(srcPixels, PixelFormat::YCBCR_P010, srcInfo, dstPixels, PixelFormat::NV21) == true
+                   ? PixelMap::GetYUVByteCount(dstInfo)
+                   : -1;
     }
     return RGBConvertYUV(srcPixels, srcInfo, dstPixels, dstInfo);
 }
 
-static int32_t ConvertToP010(const void *srcPixels, const int32_t srcLength, const ImageInfo &srcInfo,
-    void *dstPixels, const ImageInfo &dstInfo)
+static int32_t ConvertToP010(
+    const void* srcPixels, const int32_t srcLength, const ImageInfo& srcInfo, void* dstPixels, const ImageInfo& dstInfo)
 {
     if (srcPixels == nullptr || dstPixels == nullptr || srcLength <= 0) {
         IMAGE_LOGE("[PixelMap]Convert: src pixels or dst pixels or src pixel length invalid");
@@ -1449,7 +1436,7 @@ static int32_t ConvertToP010(const void *srcPixels, const int32_t srcLength, con
         IMAGE_LOGE("[PixelMap]Convert: Get dstP010 length failed!");
         return -1;
     }
-    uint8_t* dstP010 = new(std::nothrow) uint8_t[dstLength];
+    uint8_t* dstP010 = new (std::nothrow) uint8_t[dstLength];
     if (dstP010 == nullptr) {
         IMAGE_LOGE("[PixelMap]Convert: alloc memory failed!");
         return -1;
@@ -1470,7 +1457,7 @@ static int32_t ConvertToP010(const void *srcPixels, const int32_t srcLength, con
         }
     }
     if (dstInfo.pixelFormat == PixelFormat::YCRCB_P010) {
-        NV12P010ToNV21P010((uint16_t *)dstP010, dstInfo, (uint16_t *)dstPixels);
+        NV12P010ToNV21P010((uint16_t*)dstP010, dstInfo, (uint16_t*)dstPixels);
     } else {
         if (memcpy_s(dstPixels, dstLength, dstP010, dstLength) != 0) {
             delete[] dstP010;
@@ -1483,40 +1470,39 @@ static int32_t ConvertToP010(const void *srcPixels, const int32_t srcLength, con
     return dstLength;
 }
 
-static int32_t YUVConvert(const void *srcPixels, const int32_t srcLength, const ImageInfo &srcInfo,
-    void *dstPixels, const ImageInfo &dstInfo)
+static int32_t YUVConvert(
+    const void* srcPixels, const int32_t srcLength, const ImageInfo& srcInfo, void* dstPixels, const ImageInfo& dstInfo)
 {
-    if (srcInfo.pixelFormat == dstInfo.pixelFormat &&
-        srcInfo.size.width == dstInfo.size.width && srcInfo.size.height == dstInfo.size.height) {
-            IMAGE_LOGE("src pixel format is equal dst pixel format. no need to convert.");
-            auto result = memcpy_s(dstPixels, srcLength, srcPixels, srcLength);
-            return result == 0 ? srcLength : -1;
+    if (srcInfo.pixelFormat == dstInfo.pixelFormat && srcInfo.size.width == dstInfo.size.width &&
+        srcInfo.size.height == dstInfo.size.height) {
+        IMAGE_LOGE("src pixel format is equal dst pixel format. no need to convert.");
+        auto result = memcpy_s(dstPixels, srcLength, srcPixels, srcLength);
+        return result == 0 ? srcLength : -1;
     }
     if (IsYUVP010Format(srcInfo.pixelFormat) && IsYUVP010Format(dstInfo.pixelFormat)) {
         if (srcInfo.size.width == dstInfo.size.width && srcInfo.size.height == dstInfo.size.height) {
-            return NV12P010ToNV21P010((uint16_t *)srcPixels, dstInfo, (uint16_t *)dstPixels) == true ?
-                srcLength : -1;
+            return NV12P010ToNV21P010((uint16_t*)srcPixels, dstInfo, (uint16_t*)dstPixels) == true ? srcLength : -1;
         }
     }
-    FFMPEG_CONVERT_INFO srcFFmpegInfo = {PixelFormatToAVPixelFormat(srcInfo.pixelFormat), srcInfo.size.width,
-        srcInfo.size.height, 1};
-    FFMPEG_CONVERT_INFO dstFFmpegInfo = {PixelFormatToAVPixelFormat(dstInfo.pixelFormat), dstInfo.size.width,
-        dstInfo.size.height, 1};
+    FFMPEG_CONVERT_INFO srcFFmpegInfo = { PixelFormatToAVPixelFormat(srcInfo.pixelFormat), srcInfo.size.width,
+        srcInfo.size.height, 1 };
+    FFMPEG_CONVERT_INFO dstFFmpegInfo = { PixelFormatToAVPixelFormat(dstInfo.pixelFormat), dstInfo.size.width,
+        dstInfo.size.height, 1 };
     if (!FFMpegConvert(srcPixels, srcFFmpegInfo, dstPixels, dstFFmpegInfo)) {
         IMAGE_LOGE("[PixelMap]Convert: ffmpeg convert failed!");
         return -1;
     }
-    return av_image_get_buffer_size(dstFFmpegInfo.format, dstFFmpegInfo.width, dstFFmpegInfo.height,
-        dstFFmpegInfo.alignSize);
+    return av_image_get_buffer_size(
+        dstFFmpegInfo.format, dstFFmpegInfo.width, dstFFmpegInfo.height, dstFFmpegInfo.alignSize);
 }
 
 static bool IsInterYUVConvert(PixelFormat srcPixelFormat, PixelFormat dstPixelFormat)
 {
     return (srcPixelFormat == PixelFormat::NV12 || srcPixelFormat == PixelFormat::NV21) &&
-        (dstPixelFormat == PixelFormat::NV12 || dstPixelFormat == PixelFormat::NV21);
+           (dstPixelFormat == PixelFormat::NV12 || dstPixelFormat == PixelFormat::NV21);
 }
 
-int32_t PixelConvert::PixelsConvert(const BufferInfo &srcInfo, BufferInfo &dstInfo, int32_t srcLength, bool useDMA)
+int32_t PixelConvert::PixelsConvert(const BufferInfo& srcInfo, BufferInfo& dstInfo, int32_t srcLength, bool useDMA)
 {
     if (!IsValidBufferInfo(srcInfo) || !IsValidBufferInfo(dstInfo) || srcLength <= 0) {
         IMAGE_LOGE("[PixelMap]Convert: pixels or image info or row stride or src pixels length invalid.");
@@ -1541,8 +1527,9 @@ int32_t PixelConvert::PixelsConvert(const BufferInfo &srcInfo, BufferInfo &dstIn
 
     Position pos;
     if (!PixelConvertAdapter::WritePixelsConvert(srcInfo.pixels,
-        srcInfo.rowStride == 0 ? PixelMap::GetRGBxRowDataSize(srcImageInfo) : srcInfo.rowStride, srcImageInfo,
-        dstInfo.pixels, pos, useDMA ? dstInfo.rowStride : PixelMap::GetRGBxRowDataSize(dstImageInfo), dstImageInfo)) {
+            srcInfo.rowStride == 0 ? PixelMap::GetRGBxRowDataSize(srcImageInfo) : srcInfo.rowStride, srcImageInfo,
+            dstInfo.pixels, pos, useDMA ? dstInfo.rowStride : PixelMap::GetRGBxRowDataSize(dstImageInfo),
+            dstImageInfo)) {
         IMAGE_LOGE("[PixelMap]Convert: PixelsConvert: pixel convert in adapter failed.");
         return -1;
     }
@@ -1555,7 +1542,7 @@ PixelConvert::PixelConvert(ProcFuncType funcPtr, ProcFuncExtension extension, bo
 {}
 
 // caller need setting the correct pixelFormat and alphaType
-std::unique_ptr<PixelConvert> PixelConvert::Create(const ImageInfo &srcInfo, const ImageInfo &dstInfo)
+std::unique_ptr<PixelConvert> PixelConvert::Create(const ImageInfo& srcInfo, const ImageInfo& dstInfo)
 {
     if (srcInfo.pixelFormat == PixelFormat::UNKNOWN || dstInfo.pixelFormat == PixelFormat::UNKNOWN) {
         IMAGE_LOGE("source or destination pixel format unknown");
@@ -1577,7 +1564,7 @@ std::unique_ptr<PixelConvert> PixelConvert::Create(const ImageInfo &srcInfo, con
     return make_unique<PixelConvert>(funcPtr, extension, isNeedConvert);
 }
 
-AlphaConvertType PixelConvert::GetAlphaConvertType(const AlphaType &srcType, const AlphaType &dstType)
+AlphaConvertType PixelConvert::GetAlphaConvertType(const AlphaType& srcType, const AlphaType& dstType)
 {
     if (srcType == AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN || dstType == AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN) {
         IMAGE_LOGD("source or destination alpha type unknown");
@@ -1598,18 +1585,18 @@ AlphaConvertType PixelConvert::GetAlphaConvertType(const AlphaType &srcType, con
     return AlphaConvertType::NO_CONVERT;
 }
 
-bool PixelConvert::IsValidRowStride(int32_t rowStride, const ImageInfo &imageInfo)
+bool PixelConvert::IsValidRowStride(int32_t rowStride, const ImageInfo& imageInfo)
 {
     return rowStride == 0 || rowStride >= imageInfo.size.width * ImageUtils::GetPixelBytes(imageInfo.pixelFormat);
 }
 
-bool PixelConvert::IsValidBufferInfo(const BufferInfo &bufferInfo)
+bool PixelConvert::IsValidBufferInfo(const BufferInfo& bufferInfo)
 {
     return bufferInfo.pixels != nullptr && bufferInfo.imageInfo != nullptr &&
-        IsValidRowStride(bufferInfo.rowStride, *(bufferInfo.imageInfo));
+           IsValidRowStride(bufferInfo.rowStride, *(bufferInfo.imageInfo));
 }
 
-void PixelConvert::Convert(void *destinationPixels, const uint8_t *sourcePixels, uint32_t sourcePixelsNum)
+void PixelConvert::Convert(void* destinationPixels, const uint8_t* sourcePixels, uint32_t sourcePixelsNum)
 {
     if ((destinationPixels == nullptr) || (sourcePixels == nullptr)) {
         IMAGE_LOGE("destinationPixel or sourcePixel is null");

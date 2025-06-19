@@ -22,7 +22,7 @@
 
 namespace OHOS {
 namespace Media {
-PlayerServiceProxyFuzzer::PlayerServiceProxyFuzzer(const sptr<IRemoteObject> &impl)
+PlayerServiceProxyFuzzer::PlayerServiceProxyFuzzer(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardPlayerService>(impl)
 {
     playerFuncs_[SET_LISTENER_OBJ] = &PlayerServiceProxyFuzzer::SetListenerObject;
@@ -75,9 +75,9 @@ sptr<PlayerServiceProxyFuzzer> PlayerServiceProxyFuzzer::Create()
         std::cout << "mediaProxy is nullptr." << std::endl;
         return nullptr;
     }
-    sptr<IRemoteObject> listenerStub = new(std::nothrow) MediaListenerStubFuzzer();
-    sptr<IRemoteObject> playerObject = mediaProxy->GetSubSystemAbility(
-        IStandardMediaService::MediaSystemAbility::MEDIA_PLAYER, listenerStub);
+    sptr<IRemoteObject> listenerStub = new (std::nothrow) MediaListenerStubFuzzer();
+    sptr<IRemoteObject> playerObject =
+        mediaProxy->GetSubSystemAbility(IStandardMediaService::MediaSystemAbility::MEDIA_PLAYER, listenerStub);
     if (playerObject == nullptr) {
         std::cout << "playerObject is nullptr." << std::endl;
         return nullptr;
@@ -91,7 +91,7 @@ sptr<PlayerServiceProxyFuzzer> PlayerServiceProxyFuzzer::Create()
     return playerProxy;
 }
 
-void PlayerServiceProxyFuzzer::SendRequest(int32_t code, uint8_t *inputData, size_t size, bool isFuzz)
+void PlayerServiceProxyFuzzer::SendRequest(int32_t code, uint8_t* inputData, size_t size, bool isFuzz)
 {
     auto itFunc = playerFuncs_.find(code);
     if (itFunc != playerFuncs_.end()) {
@@ -102,7 +102,7 @@ void PlayerServiceProxyFuzzer::SendRequest(int32_t code, uint8_t *inputData, siz
     }
 }
 
-int32_t PlayerServiceProxyFuzzer::SetListenerObject(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::SetListenerObject(uint8_t* inputData, size_t size, bool isFuzz)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -113,11 +113,11 @@ int32_t PlayerServiceProxyFuzzer::SetListenerObject(uint8_t *inputData, size_t s
         std::cout << "Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(SET_LISTENER_OBJ, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::SetSource(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::SetSource(uint8_t* inputData, size_t size, bool isFuzz)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -128,12 +128,12 @@ int32_t PlayerServiceProxyFuzzer::SetSource(uint8_t *inputData, size_t size, boo
         std::cout << "Failed to write descriptor" << std::endl;
         return false;
     }
-    std::string urlStr(reinterpret_cast<const char *>(inputData), size);
+    std::string urlStr(reinterpret_cast<const char*>(inputData), size);
     (void)data.WriteString(urlStr);
     return SendRequest(SET_SOURCE, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::SetMediaDataSource(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::SetMediaDataSource(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -146,11 +146,11 @@ int32_t PlayerServiceProxyFuzzer::SetMediaDataSource(uint8_t *inputData, size_t 
         std::cout << "SetMediaDataSource:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(SET_MEDIA_DATA_SRC_OBJ, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::SetFdSource(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::SetFdSource(uint8_t* inputData, size_t size, bool isFuzz)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -166,9 +166,9 @@ int32_t PlayerServiceProxyFuzzer::SetFdSource(uint8_t *inputData, size_t size, b
     int64_t offsetValue;
     int64_t lengthValue;
     if (isFuzz) {
-        fdValue = *reinterpret_cast<int32_t *>(inputData);
-        lengthValue = *reinterpret_cast<int64_t *>(inputData);
-        offsetValue = *reinterpret_cast<uint32_t *>(inputData) % *reinterpret_cast<int64_t *>(inputData);
+        fdValue = *reinterpret_cast<int32_t*>(inputData);
+        lengthValue = *reinterpret_cast<int64_t*>(inputData);
+        offsetValue = *reinterpret_cast<uint32_t*>(inputData) % *reinterpret_cast<int64_t*>(inputData);
         (void)data.WriteFileDescriptor(fdValue);
         (void)data.WriteInt64(offsetValue);
         (void)data.WriteInt64(lengthValue);
@@ -199,7 +199,7 @@ int32_t PlayerServiceProxyFuzzer::SetFdSource(uint8_t *inputData, size_t size, b
     }
 }
 
-int32_t PlayerServiceProxyFuzzer::AddSubSource(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::AddSubSource(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -212,12 +212,12 @@ int32_t PlayerServiceProxyFuzzer::AddSubSource(uint8_t *inputData, size_t size, 
         std::cout << "AddSubSource:Failed to write descriptor!" << std::endl;
         return false;
     }
-    std::string url(reinterpret_cast<const char *>(inputData), size);
+    std::string url(reinterpret_cast<const char*>(inputData), size);
     (void)data.WriteString(url);
     return SendRequest(ADD_SUB_SOURCE, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::AddSubFdSource(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::AddSubFdSource(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -231,16 +231,16 @@ int32_t PlayerServiceProxyFuzzer::AddSubFdSource(uint8_t *inputData, size_t size
         return false;
     }
 
-    int32_t fdValue = *reinterpret_cast<int32_t *>(inputData);
-    int64_t lengthValue = *reinterpret_cast<int64_t *>(inputData);
-    int64_t offsetValue = *reinterpret_cast<uint32_t *>(inputData) % *reinterpret_cast<int64_t *>(inputData);
+    int32_t fdValue = *reinterpret_cast<int32_t*>(inputData);
+    int64_t lengthValue = *reinterpret_cast<int64_t*>(inputData);
+    int64_t offsetValue = *reinterpret_cast<uint32_t*>(inputData) % *reinterpret_cast<int64_t*>(inputData);
     (void)data.WriteFileDescriptor(fdValue);
     (void)data.WriteInt64(offsetValue);
     (void)data.WriteInt64(lengthValue);
     return SendRequest(ADD_SUB_FD_SOURCE, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::Play(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::Play(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -253,11 +253,11 @@ int32_t PlayerServiceProxyFuzzer::Play(uint8_t *inputData, size_t size, bool isF
         std::cout << "Play:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(PLAY, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::Prepare(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::Prepare(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -270,11 +270,11 @@ int32_t PlayerServiceProxyFuzzer::Prepare(uint8_t *inputData, size_t size, bool 
         std::cout << "Prepare:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(PREPARE, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::PrepareAsync(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::PrepareAsync(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -287,11 +287,11 @@ int32_t PlayerServiceProxyFuzzer::PrepareAsync(uint8_t *inputData, size_t size, 
         std::cout << "PrepareAsync:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(PREPAREASYNC, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::Pause(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::Pause(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -304,11 +304,11 @@ int32_t PlayerServiceProxyFuzzer::Pause(uint8_t *inputData, size_t size, bool is
         std::cout << "Pause:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(PAUSE, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::Stop(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::Stop(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -321,11 +321,11 @@ int32_t PlayerServiceProxyFuzzer::Stop(uint8_t *inputData, size_t size, bool isF
         std::cout << "Stop:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(STOP, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::Reset(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::Reset(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -338,11 +338,11 @@ int32_t PlayerServiceProxyFuzzer::Reset(uint8_t *inputData, size_t size, bool is
         std::cout << "Reset:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(RESET, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::Release(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::Release(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -355,11 +355,11 @@ int32_t PlayerServiceProxyFuzzer::Release(uint8_t *inputData, size_t size, bool 
         std::cout << "Release:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(RELEASE, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::SetVolume(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::SetVolume(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -373,12 +373,12 @@ int32_t PlayerServiceProxyFuzzer::SetVolume(uint8_t *inputData, size_t size, boo
         return false;
     }
 
-    (void)data.WriteFloat(*reinterpret_cast<int32_t *>(inputData));
-    (void)data.WriteFloat(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteFloat(*reinterpret_cast<int32_t*>(inputData));
+    (void)data.WriteFloat(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(SET_VOLUME, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::Seek(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::Seek(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -392,12 +392,12 @@ int32_t PlayerServiceProxyFuzzer::Seek(uint8_t *inputData, size_t size, bool isF
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(SEEK, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::GetCurrentTime(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::GetCurrentTime(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -411,11 +411,11 @@ int32_t PlayerServiceProxyFuzzer::GetCurrentTime(uint8_t *inputData, size_t size
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(GET_CURRENT_TIME, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::GetDuration(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::GetDuration(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -429,11 +429,11 @@ int32_t PlayerServiceProxyFuzzer::GetDuration(uint8_t *inputData, size_t size, b
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(GET_DURATION, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::SetPlaybackSpeed(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::SetPlaybackSpeed(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -447,11 +447,11 @@ int32_t PlayerServiceProxyFuzzer::SetPlaybackSpeed(uint8_t *inputData, size_t si
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(SET_PLAYERBACK_SPEED, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::GetPlaybackSpeed(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::GetPlaybackSpeed(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -465,11 +465,11 @@ int32_t PlayerServiceProxyFuzzer::GetPlaybackSpeed(uint8_t *inputData, size_t si
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(GET_PLAYERBACK_SPEED, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::SetVideoSurface(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::SetVideoSurface(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -483,11 +483,11 @@ int32_t PlayerServiceProxyFuzzer::SetVideoSurface(uint8_t *inputData, size_t siz
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(SET_VIDEO_SURFACE, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::IsPlaying(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::IsPlaying(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -501,11 +501,11 @@ int32_t PlayerServiceProxyFuzzer::IsPlaying(uint8_t *inputData, size_t size, boo
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(IS_PLAYING, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::IsLooping(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::IsLooping(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -519,11 +519,11 @@ int32_t PlayerServiceProxyFuzzer::IsLooping(uint8_t *inputData, size_t size, boo
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(IS_LOOPING, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::SetLooping(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::SetLooping(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -536,11 +536,11 @@ int32_t PlayerServiceProxyFuzzer::SetLooping(uint8_t *inputData, size_t size, bo
         std::cout << "SetLooping:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteBool(*reinterpret_cast<int32_t *>(inputData) % 2);  // 2 true or false
+    (void)data.WriteBool(*reinterpret_cast<int32_t*>(inputData) % 2); // 2 true or false
     return SendRequest(SET_LOOPING, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::SetParameter(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::SetParameter(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)isFuzz;
     MessageParcel data;
@@ -553,11 +553,11 @@ int32_t PlayerServiceProxyFuzzer::SetParameter(uint8_t *inputData, size_t size, 
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(SET_RENDERER_DESC, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::DestroyStub(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::DestroyStub(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     MessageParcel data;
@@ -571,12 +571,12 @@ int32_t PlayerServiceProxyFuzzer::DestroyStub(uint8_t *inputData, size_t size, b
     }
 
     if (isFuzz) {
-        (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+        (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     }
     return SendRequest(DESTROY, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::SetPlayerCallback(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::SetPlayerCallback(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -590,11 +590,11 @@ int32_t PlayerServiceProxyFuzzer::SetPlayerCallback(uint8_t *inputData, size_t s
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(SET_CALLBACK, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::GetVideoTrackInfo(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::GetVideoTrackInfo(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -608,12 +608,11 @@ int32_t PlayerServiceProxyFuzzer::GetVideoTrackInfo(uint8_t *inputData, size_t s
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(GET_VIDEO_TRACK_INFO, data, reply, option);
 }
 
-
-int32_t PlayerServiceProxyFuzzer::GetPlaybackInfo(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::GetPlaybackInfo(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -627,11 +626,11 @@ int32_t PlayerServiceProxyFuzzer::GetPlaybackInfo(uint8_t *inputData, size_t siz
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(GET_PLAYBACK_INFO, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::GetAudioTrackInfo(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::GetAudioTrackInfo(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -645,11 +644,11 @@ int32_t PlayerServiceProxyFuzzer::GetAudioTrackInfo(uint8_t *inputData, size_t s
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(GET_AUDIO_TRACK_INFO, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::GetSubtitleTrackInfo(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::GetSubtitleTrackInfo(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -663,11 +662,11 @@ int32_t PlayerServiceProxyFuzzer::GetSubtitleTrackInfo(uint8_t *inputData, size_
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(GET_SUBTITLE_TRACK_INFO, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::GetVideoWidth(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::GetVideoWidth(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -681,11 +680,11 @@ int32_t PlayerServiceProxyFuzzer::GetVideoWidth(uint8_t *inputData, size_t size,
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(GET_VIDEO_WIDTH, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::GetVideoHeight(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::GetVideoHeight(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -699,11 +698,11 @@ int32_t PlayerServiceProxyFuzzer::GetVideoHeight(uint8_t *inputData, size_t size
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(GET_VIDEO_HEIGHT, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::SelectBitRate(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::SelectBitRate(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -717,11 +716,11 @@ int32_t PlayerServiceProxyFuzzer::SelectBitRate(uint8_t *inputData, size_t size,
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(SELECT_BIT_RATE, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::SelectTrack(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::SelectTrack(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -735,11 +734,11 @@ int32_t PlayerServiceProxyFuzzer::SelectTrack(uint8_t *inputData, size_t size, b
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(SELECT_TRACK, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::DeselectTrack(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::DeselectTrack(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -753,11 +752,11 @@ int32_t PlayerServiceProxyFuzzer::DeselectTrack(uint8_t *inputData, size_t size,
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(DESELECT_TRACK, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::GetCurrentTrack(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t PlayerServiceProxyFuzzer::GetCurrentTrack(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -771,14 +770,14 @@ int32_t PlayerServiceProxyFuzzer::GetCurrentTrack(uint8_t *inputData, size_t siz
         return false;
     }
 
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(GET_CURRENT_TRACK, data, reply, option);
 }
 
-int32_t PlayerServiceProxyFuzzer::SendRequest(uint32_t code,
-    MessageParcel &data, MessageParcel &reply, MessageOption &option)
+int32_t PlayerServiceProxyFuzzer::SendRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     return Remote()->SendRequest(code, data, reply, option);
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

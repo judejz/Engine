@@ -32,22 +32,22 @@ class ClatManager {
 public:
     ClatManager();
 
-    int32_t ClatStart(const std::string &v6Iface, int32_t netId, const std::string &nat64PrefixStr,
-                      NetManagerNative *netsysService);
+    int32_t ClatStart(
+        const std::string& v6Iface, int32_t netId, const std::string& nat64PrefixStr, NetManagerNative* netsysService);
 
-    int32_t ClatStop(const std::string &v6Iface);
+    int32_t ClatStop(const std::string& v6Iface);
 
 private:
     uint32_t GetFwmark(int32_t netId);
 
-    int32_t GenerateClatSrcAddr(const std::string &v6Iface, uint32_t fwmark, const std::string &nat64PrefixStr,
-                                INetAddr &v4Addr, INetAddr &v6Addr);
+    int32_t GenerateClatSrcAddr(const std::string& v6Iface, uint32_t fwmark, const std::string& nat64PrefixStr,
+        INetAddr& v4Addr, INetAddr& v6Addr);
 
-    int32_t CreateAndConfigureTunIface(const std::string &v6Iface, const std::string &tunIface, const INetAddr &v4Addr,
-                                       NetManagerNative *netsysService, int &tunFd);
+    int32_t CreateAndConfigureTunIface(const std::string& v6Iface, const std::string& tunIface, const INetAddr& v4Addr,
+        NetManagerNative* netsysService, int& tunFd);
 
-    int32_t CreateAndConfigureClatSocket(const std::string &v6Iface, const INetAddr &v6Addr, uint32_t fwmark,
-                                         int &readSock6, int &writeSock6);
+    int32_t CreateAndConfigureClatSocket(
+        const std::string& v6Iface, const INetAddr& v6Addr, uint32_t fwmark, int& readSock6, int& writeSock6);
 
     std::map<std::string, Clatd> clatds_;
 

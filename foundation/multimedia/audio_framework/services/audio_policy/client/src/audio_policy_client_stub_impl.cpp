@@ -23,14 +23,14 @@
 
 namespace OHOS {
 namespace AudioStandard {
-int32_t AudioPolicyClientStubImpl::AddVolumeKeyEventCallback(const std::shared_ptr<VolumeKeyEventCallback> &cb)
+int32_t AudioPolicyClientStubImpl::AddVolumeKeyEventCallback(const std::shared_ptr<VolumeKeyEventCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(volumeKeyEventMutex_);
     volumeKeyEventCallbackList_.push_back(cb);
     return SUCCESS;
 }
 
-int32_t AudioPolicyClientStubImpl::RemoveVolumeKeyEventCallback(const std::shared_ptr<VolumeKeyEventCallback> &cb)
+int32_t AudioPolicyClientStubImpl::RemoveVolumeKeyEventCallback(const std::shared_ptr<VolumeKeyEventCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(volumeKeyEventMutex_);
     if (cb == nullptr) {
@@ -38,9 +38,7 @@ int32_t AudioPolicyClientStubImpl::RemoveVolumeKeyEventCallback(const std::share
         return SUCCESS;
     }
     auto it = find_if(volumeKeyEventCallbackList_.begin(), volumeKeyEventCallbackList_.end(),
-        [&cb](const std::weak_ptr<VolumeKeyEventCallback>& elem) {
-            return elem.lock() == cb;
-        });
+        [&cb](const std::weak_ptr<VolumeKeyEventCallback>& elem) { return elem.lock() == cb; });
     if (it != volumeKeyEventCallbackList_.end()) {
         volumeKeyEventCallbackList_.erase(it);
     }
@@ -58,7 +56,7 @@ void AudioPolicyClientStubImpl::OnVolumeKeyEvent(VolumeEvent volumeEvent)
     }
 }
 
-int32_t AudioPolicyClientStubImpl::AddFocusInfoChangeCallback(const std::shared_ptr<AudioFocusInfoChangeCallback> &cb)
+int32_t AudioPolicyClientStubImpl::AddFocusInfoChangeCallback(const std::shared_ptr<AudioFocusInfoChangeCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(focusInfoChangeMutex_);
     focusInfoChangeCallbackList_.push_back(cb);
@@ -73,7 +71,7 @@ int32_t AudioPolicyClientStubImpl::RemoveFocusInfoChangeCallback()
 }
 
 void AudioPolicyClientStubImpl::OnAudioFocusInfoChange(
-    const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList)
+    const std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList)
 {
     std::lock_guard<std::mutex> lockCbMap(focusInfoChangeMutex_);
     for (auto it = focusInfoChangeCallbackList_.begin(); it != focusInfoChangeCallbackList_.end(); ++it) {
@@ -81,7 +79,7 @@ void AudioPolicyClientStubImpl::OnAudioFocusInfoChange(
     }
 }
 
-void AudioPolicyClientStubImpl::OnAudioFocusRequested(const AudioInterrupt &requestFocus)
+void AudioPolicyClientStubImpl::OnAudioFocusRequested(const AudioInterrupt& requestFocus)
 {
     std::lock_guard<std::mutex> lockCbMap(focusInfoChangeMutex_);
     for (auto it = focusInfoChangeCallbackList_.begin(); it != focusInfoChangeCallbackList_.end(); ++it) {
@@ -89,7 +87,7 @@ void AudioPolicyClientStubImpl::OnAudioFocusRequested(const AudioInterrupt &requ
     }
 }
 
-void AudioPolicyClientStubImpl::OnAudioFocusAbandoned(const AudioInterrupt &abandonFocus)
+void AudioPolicyClientStubImpl::OnAudioFocusAbandoned(const AudioInterrupt& abandonFocus)
 {
     std::lock_guard<std::mutex> lockCbMap(focusInfoChangeMutex_);
     for (auto it = focusInfoChangeCallbackList_.begin(); it != focusInfoChangeCallbackList_.end(); ++it) {
@@ -103,8 +101,8 @@ size_t AudioPolicyClientStubImpl::GetFocusInfoChangeCallbackSize() const
     return focusInfoChangeCallbackList_.size();
 }
 
-std::vector<sptr<AudioDeviceDescriptor>> AudioPolicyClientStubImpl::DeviceFilterByFlag(DeviceFlag flag,
-    const std::vector<sptr<AudioDeviceDescriptor>>& desc)
+std::vector<sptr<AudioDeviceDescriptor>> AudioPolicyClientStubImpl::DeviceFilterByFlag(
+    DeviceFlag flag, const std::vector<sptr<AudioDeviceDescriptor>>& desc)
 {
     std::vector<sptr<AudioDeviceDescriptor>> descRet;
     DeviceRole role = DEVICE_ROLE_NONE;
@@ -150,16 +148,16 @@ std::vector<sptr<AudioDeviceDescriptor>> AudioPolicyClientStubImpl::DeviceFilter
     return descRet;
 }
 
-int32_t AudioPolicyClientStubImpl::AddDeviceChangeCallback(const DeviceFlag &flag,
-    const std::shared_ptr<AudioManagerDeviceChangeCallback> &cb)
+int32_t AudioPolicyClientStubImpl::AddDeviceChangeCallback(
+    const DeviceFlag& flag, const std::shared_ptr<AudioManagerDeviceChangeCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(deviceChangeMutex_);
     deviceChangeCallbackList_.push_back(std::make_pair(flag, cb));
     return SUCCESS;
 }
 
-int32_t AudioPolicyClientStubImpl::RemoveDeviceChangeCallback(DeviceFlag flag,
-    std::shared_ptr<AudioManagerDeviceChangeCallback> &cb)
+int32_t AudioPolicyClientStubImpl::RemoveDeviceChangeCallback(
+    DeviceFlag flag, std::shared_ptr<AudioManagerDeviceChangeCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(deviceChangeMutex_);
     auto iter = deviceChangeCallbackList_.begin();
@@ -174,7 +172,7 @@ int32_t AudioPolicyClientStubImpl::RemoveDeviceChangeCallback(DeviceFlag flag,
     return SUCCESS;
 }
 
-void AudioPolicyClientStubImpl::OnDeviceChange(const DeviceChangeAction &dca)
+void AudioPolicyClientStubImpl::OnDeviceChange(const DeviceChangeAction& dca)
 {
     std::lock_guard<std::mutex> lockCbMap(deviceChangeMutex_);
     DeviceChangeAction deviceChangeAction;
@@ -188,7 +186,7 @@ void AudioPolicyClientStubImpl::OnDeviceChange(const DeviceChangeAction &dca)
     }
 }
 
-int32_t AudioPolicyClientStubImpl::AddRingerModeCallback(const std::shared_ptr<AudioRingerModeCallback> &cb)
+int32_t AudioPolicyClientStubImpl::AddRingerModeCallback(const std::shared_ptr<AudioRingerModeCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(ringerModeMutex_);
     ringerModeCallbackList_.push_back(cb);
@@ -202,7 +200,7 @@ int32_t AudioPolicyClientStubImpl::RemoveRingerModeCallback()
     return SUCCESS;
 }
 
-int32_t AudioPolicyClientStubImpl::RemoveRingerModeCallback(const std::shared_ptr<AudioRingerModeCallback> &cb)
+int32_t AudioPolicyClientStubImpl::RemoveRingerModeCallback(const std::shared_ptr<AudioRingerModeCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(ringerModeMutex_);
     auto iter = ringerModeCallbackList_.begin();
@@ -216,7 +214,7 @@ int32_t AudioPolicyClientStubImpl::RemoveRingerModeCallback(const std::shared_pt
     return SUCCESS;
 }
 
-void AudioPolicyClientStubImpl::OnRingerModeUpdated(const AudioRingerMode &ringerMode)
+void AudioPolicyClientStubImpl::OnRingerModeUpdated(const AudioRingerMode& ringerMode)
 {
     std::lock_guard<std::mutex> lockCbMap(ringerModeMutex_);
     for (auto it = ringerModeCallbackList_.begin(); it != ringerModeCallbackList_.end(); ++it) {
@@ -224,7 +222,7 @@ void AudioPolicyClientStubImpl::OnRingerModeUpdated(const AudioRingerMode &ringe
     }
 }
 
-int32_t AudioPolicyClientStubImpl::AddAudioSessionCallback(const std::shared_ptr<AudioSessionCallback> &cb)
+int32_t AudioPolicyClientStubImpl::AddAudioSessionCallback(const std::shared_ptr<AudioSessionCallback>& cb)
 {
     AUDIO_INFO_LOG("AddAudioSessionCallback in");
     std::lock_guard<std::mutex> lockCbMap(audioSessionMutex_);
@@ -240,7 +238,7 @@ int32_t AudioPolicyClientStubImpl::RemoveAudioSessionCallback()
     return SUCCESS;
 }
 
-int32_t AudioPolicyClientStubImpl::RemoveAudioSessionCallback(const std::shared_ptr<AudioSessionCallback> &cb)
+int32_t AudioPolicyClientStubImpl::RemoveAudioSessionCallback(const std::shared_ptr<AudioSessionCallback>& cb)
 {
     AUDIO_INFO_LOG("RemoveAudioSessionCallback one in");
     std::lock_guard<std::mutex> lockCbMap(audioSessionMutex_);
@@ -261,7 +259,7 @@ size_t AudioPolicyClientStubImpl::GetAudioSessionCallbackSize() const
     return audioSessionCallbackList_.size();
 }
 
-void AudioPolicyClientStubImpl::OnAudioSessionDeactive(const AudioSessionDeactiveEvent &deactiveEvent)
+void AudioPolicyClientStubImpl::OnAudioSessionDeactive(const AudioSessionDeactiveEvent& deactiveEvent)
 {
     AUDIO_INFO_LOG("OnAudioSessionDeactive in");
     std::lock_guard<std::mutex> lockCbMap(audioSessionMutex_);
@@ -271,7 +269,7 @@ void AudioPolicyClientStubImpl::OnAudioSessionDeactive(const AudioSessionDeactiv
 }
 
 int32_t AudioPolicyClientStubImpl::AddMicStateChangeCallback(
-    const std::shared_ptr<AudioManagerMicStateChangeCallback> &cb)
+    const std::shared_ptr<AudioManagerMicStateChangeCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(micStateChangeMutex_);
     micStateChangeCallbackList_.push_back(cb);
@@ -294,7 +292,7 @@ bool AudioPolicyClientStubImpl::HasMicStateChangeCallback()
     return true;
 }
 
-void AudioPolicyClientStubImpl::OnMicStateUpdated(const MicStateChangeEvent &micStateChangeEvent)
+void AudioPolicyClientStubImpl::OnMicStateUpdated(const MicStateChangeEvent& micStateChangeEvent)
 {
     std::lock_guard<std::mutex> lockCbMap(micStateChangeMutex_);
     for (auto it = micStateChangeCallbackList_.begin(); it != micStateChangeCallbackList_.end(); ++it) {
@@ -303,7 +301,7 @@ void AudioPolicyClientStubImpl::OnMicStateUpdated(const MicStateChangeEvent &mic
 }
 
 int32_t AudioPolicyClientStubImpl::AddPreferredOutputDeviceChangeCallback(
-    const std::shared_ptr<AudioPreferredOutputDeviceChangeCallback> &cb)
+    const std::shared_ptr<AudioPreferredOutputDeviceChangeCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(pOutputDeviceChangeMutex_);
     preferredOutputDeviceCallbackList_.push_back(cb);
@@ -317,7 +315,7 @@ int32_t AudioPolicyClientStubImpl::RemovePreferredOutputDeviceChangeCallback()
     return SUCCESS;
 }
 
-void AudioPolicyClientStubImpl::OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc)
+void AudioPolicyClientStubImpl::OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>>& desc)
 {
     std::lock_guard<std::mutex> lockCbMap(pOutputDeviceChangeMutex_);
     for (auto it = preferredOutputDeviceCallbackList_.begin(); it != preferredOutputDeviceCallbackList_.end(); ++it) {
@@ -326,7 +324,7 @@ void AudioPolicyClientStubImpl::OnPreferredOutputDeviceUpdated(const std::vector
 }
 
 int32_t AudioPolicyClientStubImpl::AddPreferredInputDeviceChangeCallback(
-    const std::shared_ptr<AudioPreferredInputDeviceChangeCallback> &cb)
+    const std::shared_ptr<AudioPreferredInputDeviceChangeCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(pInputDeviceChangeMutex_);
     preferredInputDeviceCallbackList_.push_back(cb);
@@ -340,7 +338,7 @@ int32_t AudioPolicyClientStubImpl::RemovePreferredInputDeviceChangeCallback()
     return SUCCESS;
 }
 
-void AudioPolicyClientStubImpl::OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc)
+void AudioPolicyClientStubImpl::OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>>& desc)
 {
     std::lock_guard<std::mutex> lockCbMap(pInputDeviceChangeMutex_);
     for (auto it = preferredInputDeviceCallbackList_.begin(); it != preferredInputDeviceCallbackList_.end(); ++it) {
@@ -349,7 +347,7 @@ void AudioPolicyClientStubImpl::OnPreferredInputDeviceUpdated(const std::vector<
 }
 
 int32_t AudioPolicyClientStubImpl::AddRendererStateChangeCallback(
-    const std::shared_ptr<AudioRendererStateChangeCallback> &cb)
+    const std::shared_ptr<AudioRendererStateChangeCallback>& cb)
 {
     CHECK_AND_RETURN_RET_LOG(cb, ERR_INVALID_PARAM, "cb is null");
 
@@ -359,25 +357,25 @@ int32_t AudioPolicyClientStubImpl::AddRendererStateChangeCallback(
 }
 
 int32_t AudioPolicyClientStubImpl::RemoveRendererStateChangeCallback(
-    const std::vector<std::shared_ptr<AudioRendererStateChangeCallback>> &callbacks)
+    const std::vector<std::shared_ptr<AudioRendererStateChangeCallback>>& callbacks)
 {
     std::lock_guard<std::mutex> lockCbMap(rendererStateChangeMutex_);
-    for (const auto &cb : callbacks) {
+    for (const auto& cb : callbacks) {
         rendererStateChangeCallbackList_.erase(
-            std::remove(rendererStateChangeCallbackList_.begin(),
-            rendererStateChangeCallbackList_.end(), cb), rendererStateChangeCallbackList_.end());
+            std::remove(rendererStateChangeCallbackList_.begin(), rendererStateChangeCallbackList_.end(), cb),
+            rendererStateChangeCallbackList_.end());
     }
 
     return SUCCESS;
 }
 
 int32_t AudioPolicyClientStubImpl::RemoveRendererStateChangeCallback(
-    const std::shared_ptr<AudioRendererStateChangeCallback> &callback)
+    const std::shared_ptr<AudioRendererStateChangeCallback>& callback)
 {
     std::lock_guard<std::mutex> lockCbMap(rendererStateChangeMutex_);
     rendererStateChangeCallbackList_.erase(
-        std::remove(rendererStateChangeCallbackList_.begin(),
-        rendererStateChangeCallbackList_.end(), callback), rendererStateChangeCallbackList_.end());
+        std::remove(rendererStateChangeCallbackList_.begin(), rendererStateChangeCallbackList_.end(), callback),
+        rendererStateChangeCallbackList_.end());
 
     return SUCCESS;
 }
@@ -389,7 +387,7 @@ size_t AudioPolicyClientStubImpl::GetRendererStateChangeCallbackSize() const
 }
 
 int32_t AudioPolicyClientStubImpl::AddDeviceChangeWithInfoCallback(
-    const uint32_t sessionId, const std::weak_ptr<DeviceChangeWithInfoCallback> &cb)
+    const uint32_t sessionId, const std::weak_ptr<DeviceChangeWithInfoCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(deviceChangeWithInfoCallbackMutex_);
     deviceChangeWithInfoCallbackMap_[sessionId] = cb;
@@ -403,8 +401,8 @@ int32_t AudioPolicyClientStubImpl::RemoveDeviceChangeWithInfoCallback(const uint
     return SUCCESS;
 }
 
-void AudioPolicyClientStubImpl::OnRendererDeviceChange(const uint32_t sessionId,
-    const DeviceInfo &deviceInfo, const AudioStreamDeviceChangeReasonExt reason)
+void AudioPolicyClientStubImpl::OnRendererDeviceChange(
+    const uint32_t sessionId, const DeviceInfo& deviceInfo, const AudioStreamDeviceChangeReasonExt reason)
 {
     Trace trace("AudioPolicyClientStubImpl::OnRendererDeviceChange");
     std::shared_ptr<DeviceChangeWithInfoCallback> callback = nullptr;
@@ -420,14 +418,14 @@ void AudioPolicyClientStubImpl::OnRendererDeviceChange(const uint32_t sessionId,
         }
     }
     if (callback != nullptr) {
-        Trace traceCallback("callback->OnDeviceChangeWithInfo sessionid:" + std::to_string(sessionId)
-            + " reason:" + std::to_string(static_cast<int>(reason)));
+        Trace traceCallback("callback->OnDeviceChangeWithInfo sessionid:" + std::to_string(sessionId) +
+                            " reason:" + std::to_string(static_cast<int>(reason)));
         callback->OnDeviceChangeWithInfo(sessionId, deviceInfo, reason);
     }
 }
 
 void AudioPolicyClientStubImpl::OnRendererStateChange(
-    std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos)
+    std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos)
 {
     std::vector<std::shared_ptr<AudioRendererStateChangeCallback>> callbacks;
     {
@@ -439,14 +437,14 @@ void AudioPolicyClientStubImpl::OnRendererStateChange(
     AUDIO_DEBUG_LOG("cbSize: %{public}zu infoSize: %{public}zu", cBSize, infosSize);
 
     Trace trace("AudioPolicyClientStubImpl::OnRendererStateChange");
-    for (auto &cb : callbacks) {
+    for (auto& cb : callbacks) {
         Trace traceCallback("OnRendererStateChange");
         cb->OnRendererStateChange(audioRendererChangeInfos);
     }
 }
 
-void AudioPolicyClientStubImpl::OnRecreateRendererStreamEvent(const uint32_t sessionId, const int32_t streamFlag,
-    const AudioStreamDeviceChangeReasonExt reason)
+void AudioPolicyClientStubImpl::OnRecreateRendererStreamEvent(
+    const uint32_t sessionId, const int32_t streamFlag, const AudioStreamDeviceChangeReasonExt reason)
 {
     AUDIO_INFO_LOG("Enter");
     std::shared_ptr<DeviceChangeWithInfoCallback> callback = nullptr;
@@ -463,8 +461,8 @@ void AudioPolicyClientStubImpl::OnRecreateRendererStreamEvent(const uint32_t ses
     }
 }
 
-void AudioPolicyClientStubImpl::OnRecreateCapturerStreamEvent(const uint32_t sessionId, const int32_t streamFlag,
-    const AudioStreamDeviceChangeReasonExt reason)
+void AudioPolicyClientStubImpl::OnRecreateCapturerStreamEvent(
+    const uint32_t sessionId, const int32_t streamFlag, const AudioStreamDeviceChangeReasonExt reason)
 {
     AUDIO_INFO_LOG("Enter");
     std::shared_ptr<DeviceChangeWithInfoCallback> callback = nullptr;
@@ -482,7 +480,7 @@ void AudioPolicyClientStubImpl::OnRecreateCapturerStreamEvent(const uint32_t ses
 }
 
 int32_t AudioPolicyClientStubImpl::AddCapturerStateChangeCallback(
-    const std::shared_ptr<AudioCapturerStateChangeCallback> &cb)
+    const std::shared_ptr<AudioCapturerStateChangeCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(capturerStateChangeMutex_);
     capturerStateChangeCallbackList_.push_back(cb);
@@ -503,7 +501,7 @@ size_t AudioPolicyClientStubImpl::GetCapturerStateChangeCallbackSize() const
 }
 
 void AudioPolicyClientStubImpl::OnCapturerStateChange(
-    std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos)
+    std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos)
 {
     std::vector<std::shared_ptr<AudioCapturerStateChangeCallback>> tmpCallbackList;
     {
@@ -520,8 +518,8 @@ void AudioPolicyClientStubImpl::OnCapturerStateChange(
     }
 }
 
-int32_t AudioPolicyClientStubImpl::AddHeadTrackingDataRequestedChangeCallback(const std::string &macAddress,
-    const std::shared_ptr<HeadTrackingDataRequestedChangeCallback> &cb)
+int32_t AudioPolicyClientStubImpl::AddHeadTrackingDataRequestedChangeCallback(
+    const std::string& macAddress, const std::shared_ptr<HeadTrackingDataRequestedChangeCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(headTrackingDataRequestedChangeMutex_);
     if (!headTrackingDataRequestedChangeCallbackMap_.count(macAddress)) {
@@ -534,20 +532,20 @@ int32_t AudioPolicyClientStubImpl::AddHeadTrackingDataRequestedChangeCallback(co
     return SUCCESS;
 }
 
-int32_t AudioPolicyClientStubImpl::RemoveHeadTrackingDataRequestedChangeCallback(const std::string &macAddress)
+int32_t AudioPolicyClientStubImpl::RemoveHeadTrackingDataRequestedChangeCallback(const std::string& macAddress)
 {
     std::lock_guard<std::mutex> lockCbMap(headTrackingDataRequestedChangeMutex_);
     headTrackingDataRequestedChangeCallbackMap_.erase(macAddress);
     return SUCCESS;
 }
 
-void AudioPolicyClientStubImpl::OnHeadTrackingDeviceChange(const std::unordered_map<std::string, bool> &changeInfo)
+void AudioPolicyClientStubImpl::OnHeadTrackingDeviceChange(const std::unordered_map<std::string, bool>& changeInfo)
 {
     std::lock_guard<std::mutex> lockCbMap(headTrackingDataRequestedChangeMutex_);
     if (headTrackingDataRequestedChangeCallbackMap_.size() == 0) {
         return;
     }
-    for (const auto &pair : changeInfo) {
+    for (const auto& pair : changeInfo) {
         if (!headTrackingDataRequestedChangeCallbackMap_.count(pair.first)) {
             AUDIO_WARNING_LOG("the specified device has not been registered");
             continue;
@@ -562,7 +560,7 @@ void AudioPolicyClientStubImpl::OnHeadTrackingDeviceChange(const std::unordered_
 }
 
 int32_t AudioPolicyClientStubImpl::AddSpatializationEnabledChangeCallback(
-    const std::shared_ptr<AudioSpatializationEnabledChangeCallback> &cb)
+    const std::shared_ptr<AudioSpatializationEnabledChangeCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(spatializationEnabledChangeMutex_);
     spatializationEnabledChangeCallbackList_.push_back(cb);
@@ -576,25 +574,25 @@ int32_t AudioPolicyClientStubImpl::RemoveSpatializationEnabledChangeCallback()
     return SUCCESS;
 }
 
-void AudioPolicyClientStubImpl::OnSpatializationEnabledChange(const bool &enabled)
+void AudioPolicyClientStubImpl::OnSpatializationEnabledChange(const bool& enabled)
 {
     std::lock_guard<std::mutex> lockCbMap(spatializationEnabledChangeMutex_);
-    for (const auto &callback : spatializationEnabledChangeCallbackList_) {
+    for (const auto& callback : spatializationEnabledChangeCallbackList_) {
         callback->OnSpatializationEnabledChange(enabled);
     }
 }
 
-void AudioPolicyClientStubImpl::OnSpatializationEnabledChangeForAnyDevice(const sptr<AudioDeviceDescriptor>
-    &deviceDescriptor, const bool &enabled)
+void AudioPolicyClientStubImpl::OnSpatializationEnabledChangeForAnyDevice(
+    const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled)
 {
     std::lock_guard<std::mutex> lockCbMap(spatializationEnabledChangeMutex_);
-    for (const auto &callback : spatializationEnabledChangeCallbackList_) {
+    for (const auto& callback : spatializationEnabledChangeCallbackList_) {
         callback->OnSpatializationEnabledChangeForAnyDevice(deviceDescriptor, enabled);
     }
 }
 
 int32_t AudioPolicyClientStubImpl::AddHeadTrackingEnabledChangeCallback(
-    const std::shared_ptr<AudioHeadTrackingEnabledChangeCallback> &cb)
+    const std::shared_ptr<AudioHeadTrackingEnabledChangeCallback>& cb)
 {
     std::lock_guard<std::mutex> lockCbMap(headTrackingEnabledChangeMutex_);
     headTrackingEnabledChangeCallbackList_.push_back(cb);
@@ -608,19 +606,19 @@ int32_t AudioPolicyClientStubImpl::RemoveHeadTrackingEnabledChangeCallback()
     return SUCCESS;
 }
 
-void AudioPolicyClientStubImpl::OnHeadTrackingEnabledChange(const bool &enabled)
+void AudioPolicyClientStubImpl::OnHeadTrackingEnabledChange(const bool& enabled)
 {
     std::lock_guard<std::mutex> lockCbMap(headTrackingEnabledChangeMutex_);
-    for (const auto &callback : headTrackingEnabledChangeCallbackList_) {
+    for (const auto& callback : headTrackingEnabledChangeCallbackList_) {
         callback->OnHeadTrackingEnabledChange(enabled);
     }
 }
 
-void AudioPolicyClientStubImpl::OnHeadTrackingEnabledChangeForAnyDevice(const sptr<AudioDeviceDescriptor>
-    &deviceDescriptor, const bool &enabled)
+void AudioPolicyClientStubImpl::OnHeadTrackingEnabledChangeForAnyDevice(
+    const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled)
 {
     std::lock_guard<std::mutex> lockCbMap(headTrackingEnabledChangeMutex_);
-    for (const auto &callback : headTrackingEnabledChangeCallbackList_) {
+    for (const auto& callback : headTrackingEnabledChangeCallbackList_) {
         callback->OnHeadTrackingEnabledChangeForAnyDevice(deviceDescriptor, enabled);
     }
 }

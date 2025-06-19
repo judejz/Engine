@@ -31,7 +31,7 @@ public:
     // get DistributedKvDataService proxy object.
     static sptr<IKvStoreDataService> GetDistributedKvDataService();
     // temporarily used, should get in service side from binder.
-    static void SetAppId(const AppId &appId);
+    static void SetAppId(const AppId& appId);
     static AppId GetAppId();
     // add watcher for server die msg.
     static void AddServiceDeathWatcher(std::shared_ptr<KvStoreDeathRecipient> watcher);
@@ -47,12 +47,12 @@ private:
 
         virtual ~ServiceDeathRecipient();
 
-        void OnRemoteDied(const wptr<IRemoteObject> &remote) override;
+        void OnRemoteDied(const wptr<IRemoteObject>& remote) override;
     };
     static KvStoreServiceDeathNotifier& GetInstance();
 
     static std::mutex instanceMutex_;
-    static KvStoreServiceDeathNotifier *instance_;
+    static KvStoreServiceDeathNotifier* instance_;
 
     // add watcher for server die msg.
     void RegisterClientDeathObserver();
@@ -66,6 +66,6 @@ private:
     // set of watchers for server die msg.
     std::set<std::shared_ptr<KvStoreDeathRecipient>> serviceDeathWatchers_;
 };
-}  // namespace DistributedKv
-}  // namespace OHOS
-#endif  // KVSTORE_SERVICE_DEATH_NOTIFIER_H
+} // namespace DistributedKv
+} // namespace OHOS
+#endif // KVSTORE_SERVICE_DEATH_NOTIFIER_H

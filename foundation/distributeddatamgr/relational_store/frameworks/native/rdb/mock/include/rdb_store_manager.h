@@ -29,24 +29,24 @@ namespace OHOS {
 namespace NativeRdb {
 class RdbStoreManager {
 public:
-    static RdbStoreManager &GetInstance();
+    static RdbStoreManager& GetInstance();
     RdbStoreManager();
     virtual ~RdbStoreManager();
-    std::shared_ptr<RdbStore> GetRdbStore(const RdbStoreConfig &config,
-        int &errCode, int version, RdbOpenCallback &openCallback);
+    std::shared_ptr<RdbStore> GetRdbStore(
+        const RdbStoreConfig& config, int& errCode, int version, RdbOpenCallback& openCallback);
     void Clear();
-    bool Remove(const std::string &path);
-    bool Delete(const std::string &path);
-    int SetSecurityLabel(const RdbStoreConfig &config);
+    bool Remove(const std::string& path);
+    bool Delete(const std::string& path);
+    int SetSecurityLabel(const RdbStoreConfig& config);
 
 private:
     static constexpr uint32_t BUCKET_MAX_SIZE = 4;
     using Param = DistributedRdb::RdbSyncerParam;
-    int ProcessOpenCallback(RdbStore &rdbStore,
-        const RdbStoreConfig &config, int version, RdbOpenCallback &openCallback);
-    bool IsConfigInvalidChanged(const std::string &path, const RdbStoreConfig &config);
-    int32_t GetParamFromService(DistributedRdb::RdbSyncerParam &param);
-    Param GetSyncParam(const RdbStoreConfig &config);
+    int ProcessOpenCallback(
+        RdbStore& rdbStore, const RdbStoreConfig& config, int version, RdbOpenCallback& openCallback);
+    bool IsConfigInvalidChanged(const std::string& path, const RdbStoreConfig& config);
+    int32_t GetParamFromService(DistributedRdb::RdbSyncerParam& param);
+    Param GetSyncParam(const RdbStoreConfig& config);
     std::string bundleName_;
     std::mutex mutex_;
     std::map<std::string, std::weak_ptr<RdbStoreImpl>> storeCache_;

@@ -51,8 +51,8 @@ public:
      * @return Returns RingtonePlayer.
      * @since 10
      */
-    virtual std::shared_ptr<RingtonePlayer> GetRingtonePlayer(const std::shared_ptr<AbilityRuntime::Context> &context,
-        RingtoneType ringtoneType) = 0;
+    virtual std::shared_ptr<RingtonePlayer> GetRingtonePlayer(
+        const std::shared_ptr<AbilityRuntime::Context>& context, RingtoneType ringtoneType) = 0;
 
     /**
      * @brief API used for setting the ringtone uri.
@@ -64,8 +64,8 @@ public:
      * returns an error code defined in {@link media_errors.h} otherwise.
      * @since 10
      */
-    virtual int32_t SetRingtoneUri(const std::shared_ptr<AbilityRuntime::Context> &context, const std::string &uri,
-        RingtoneType ringtoneType) = 0;
+    virtual int32_t SetRingtoneUri(
+        const std::shared_ptr<AbilityRuntime::Context>& context, const std::string& uri, RingtoneType ringtoneType) = 0;
 
     /**
      * @brief Returns the current ringtone uri.
@@ -75,8 +75,8 @@ public:
      * @return Returns the current ringtone uri.
      * @since 10
      */
-    virtual std::string GetRingtoneUri(const std::shared_ptr<AbilityRuntime::Context> &context,
-        RingtoneType ringtoneType) = 0;
+    virtual std::string GetRingtoneUri(
+        const std::shared_ptr<AbilityRuntime::Context>& context, RingtoneType ringtoneType) = 0;
 
     /**
      * @brief Returns the system tone player instance
@@ -87,7 +87,7 @@ public:
      * @since 11
      */
     virtual std::shared_ptr<SystemTonePlayer> GetSystemTonePlayer(
-        const std::shared_ptr<AbilityRuntime::Context> &context, SystemToneType systemToneType) = 0;
+        const std::shared_ptr<AbilityRuntime::Context>& context, SystemToneType systemToneType) = 0;
 
     /**
      * @brief API used for setting the system tone uri
@@ -99,7 +99,7 @@ public:
      * returns an error code defined in {@link media_errors.h} otherwise.
      * @since 11
      */
-    virtual int32_t SetSystemToneUri(const std::shared_ptr<AbilityRuntime::Context> &context, const std::string &uri,
+    virtual int32_t SetSystemToneUri(const std::shared_ptr<AbilityRuntime::Context>& context, const std::string& uri,
         SystemToneType systemToneType) = 0;
 
     /**
@@ -109,8 +109,8 @@ public:
      * @return Returns the system tone uri
      * @since 11
      */
-    virtual std::string GetSystemToneUri(const std::shared_ptr<AbilityRuntime::Context> &context,
-        SystemToneType systemToneType)= 0;
+    virtual std::string GetSystemToneUri(
+        const std::shared_ptr<AbilityRuntime::Context>& context, SystemToneType systemToneType) = 0;
 
     /**
      * @brief Returns the default ringtone attributes.
@@ -120,8 +120,8 @@ public:
      * @return Returns the default ringtone attrs.
      * @since 12
      */
-    virtual std::shared_ptr<ToneAttrs> GetDefaultRingtoneAttrs(const std::shared_ptr<AbilityRuntime::Context> &context,
-        RingtoneType ringtoneType) = 0;
+    virtual std::shared_ptr<ToneAttrs> GetDefaultRingtoneAttrs(
+        const std::shared_ptr<AbilityRuntime::Context>& context, RingtoneType ringtoneType) = 0;
 
     /**
      * @brief Returns the list of ringtone attributes.
@@ -132,7 +132,7 @@ public:
      * @since 12
      */
     virtual std::vector<std::shared_ptr<ToneAttrs>> GetRingtoneAttrList(
-        const std::shared_ptr<AbilityRuntime::Context> &context, RingtoneType ringtoneType) = 0;
+        const std::shared_ptr<AbilityRuntime::Context>& context, RingtoneType ringtoneType) = 0;
 
     /**
      * @brief Returns the default systemtone attributes.
@@ -142,8 +142,8 @@ public:
      * @return Returns the default systemtone attrs.
      * @since 12
      */
-    virtual std::shared_ptr<ToneAttrs>  GetDefaultSystemToneAttrs(
-        const std::shared_ptr<AbilityRuntime::Context> &context, SystemToneType systemtoneType) = 0;
+    virtual std::shared_ptr<ToneAttrs> GetDefaultSystemToneAttrs(
+        const std::shared_ptr<AbilityRuntime::Context>& context, SystemToneType systemtoneType) = 0;
 
     /**
      * @brief Returns the list of systemtone attributes.
@@ -154,7 +154,7 @@ public:
      * @since 12
      */
     virtual std::vector<std::shared_ptr<ToneAttrs>> GetSystemToneAttrList(
-        const std::shared_ptr<AbilityRuntime::Context> &context, SystemToneType systemToneType) = 0;
+        const std::shared_ptr<AbilityRuntime::Context>& context, SystemToneType systemToneType) = 0;
 
     /**
      * @brief  Sets uri of the current alarm tone.
@@ -165,8 +165,8 @@ public:
      * returns an error code defined in {@link media_errors.h} otherwise.
      * @since 12
      */
-    virtual int32_t SetAlarmToneUri(const std::shared_ptr<AbilityRuntime::Context> &context,
-        const std::string &uri) = 0;
+    virtual int32_t SetAlarmToneUri(
+        const std::shared_ptr<AbilityRuntime::Context>& context, const std::string& uri) = 0;
 
     /**
      * @brief Gets uri of the current alarm tone.
@@ -175,7 +175,7 @@ public:
      * @return Returns the alarm tone uri
      * @since 12
      */
-    virtual std::string GetAlarmToneUri(const std::shared_ptr<AbilityRuntime::Context> &context) = 0;
+    virtual std::string GetAlarmToneUri(const std::shared_ptr<AbilityRuntime::Context>& context) = 0;
 
     /**
      * @brief Returns the default alarmTone attributes.
@@ -185,7 +185,7 @@ public:
      * @since 12
      */
     virtual std::shared_ptr<ToneAttrs> GetDefaultAlarmToneAttrs(
-        const std::shared_ptr<AbilityRuntime::Context> &context) = 0;
+        const std::shared_ptr<AbilityRuntime::Context>& context) = 0;
 
     /**
      * @brief Returns the list of alarmTone attributes.
@@ -195,7 +195,7 @@ public:
      * @since 12
      */
     virtual std::vector<std::shared_ptr<ToneAttrs>> GetAlarmToneAttrList(
-        const std::shared_ptr<AbilityRuntime::Context> &context) = 0;
+        const std::shared_ptr<AbilityRuntime::Context>& context) = 0;
 
     /**
      * @brief Open the alarm tone file.
@@ -205,7 +205,7 @@ public:
      * @return Returns the fd of tone.
      * @since 12
      */
-    virtual int32_t OpenAlarmTone(const std::shared_ptr<AbilityRuntime::Context> &context, const std::string &uri) = 0;
+    virtual int32_t OpenAlarmTone(const std::shared_ptr<AbilityRuntime::Context>& context, const std::string& uri) = 0;
 
     /**
      * @brief Close the tone file.
@@ -215,7 +215,7 @@ public:
      * returns an error code defined in {@link media_errors.h} otherwise.
      * @since 12
      */
-    virtual int32_t Close(const int32_t &fd) = 0;
+    virtual int32_t Close(const int32_t& fd) = 0;
 
     /**
      * @brief Add customized tone into ringtone library.
@@ -226,8 +226,8 @@ public:
      * @return Returns the tone uri after adding into ringtone library.
      * @since 12
      */
-    virtual std::string AddCustomizedToneByExternalUri(const std::shared_ptr<AbilityRuntime::Context> &context,
-        const std::shared_ptr<ToneAttrs> &toneAttrs, const std::string &externalUri) = 0;
+    virtual std::string AddCustomizedToneByExternalUri(const std::shared_ptr<AbilityRuntime::Context>& context,
+        const std::shared_ptr<ToneAttrs>& toneAttrs, const std::string& externalUri) = 0;
 
     /**
      * @brief Add customized tone into ringtone library.
@@ -238,8 +238,8 @@ public:
      * @return Returns the tone uri after adding into ringtone library.
      * @since 12
      */
-    virtual std::string AddCustomizedToneByFd(const std::shared_ptr<AbilityRuntime::Context> &context,
-        const std::shared_ptr<ToneAttrs> &toneAttrs, const int32_t &fd) = 0;
+    virtual std::string AddCustomizedToneByFd(const std::shared_ptr<AbilityRuntime::Context>& context,
+        const std::shared_ptr<ToneAttrs>& toneAttrs, const int32_t& fd) = 0;
 
     /**
      * @brief Add customized tone into ringtone library.
@@ -252,9 +252,9 @@ public:
      * @return Returns the tone uri after adding into ringtone library.
      * @since 12
      */
-    virtual std::string AddCustomizedToneByFdAndOffset(
-        const std::shared_ptr<AbilityRuntime::Context> &context, const std::shared_ptr<ToneAttrs> &toneAttrs,
-            const int32_t &fd, const int32_t &offset, const int32_t &length) = 0;
+    virtual std::string AddCustomizedToneByFdAndOffset(const std::shared_ptr<AbilityRuntime::Context>& context,
+        const std::shared_ptr<ToneAttrs>& toneAttrs, const int32_t& fd, const int32_t& offset,
+        const int32_t& length) = 0;
 
     /**
      * @brief Remove customized tone in ringtone library.
@@ -265,8 +265,8 @@ public:
      * returns an error code defined in {@link media_errors.h} otherwise.
      * @since 12
      */
-    virtual int32_t RemoveCustomizedTone(const std::shared_ptr<AbilityRuntime::Context> &context,
-        const std::string &uri) = 0;
+    virtual int32_t RemoveCustomizedTone(
+        const std::shared_ptr<AbilityRuntime::Context>& context, const std::string& uri) = 0;
 };
 
 class __attribute__((visibility("default"))) SystemSoundManagerFactory {
@@ -279,6 +279,6 @@ private:
     SystemSoundManagerFactory() = default;
     ~SystemSoundManagerFactory() = default;
 };
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS
 #endif // SYSTEM_SOUND_MANAGER_H

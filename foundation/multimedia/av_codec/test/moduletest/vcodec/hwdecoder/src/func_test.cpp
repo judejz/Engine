@@ -43,24 +43,24 @@ public:
     int32_t Stop();
 
 protected:
-    const char *INP_DIR_720_30 = "/data/test/media/1280_720_30_10Mb.h264";
-    const char *INP_DIR_1080_30 = "/data/test/media/1920_1080_10_30Mb.h264";
-    const char *INP_DIR_1080_20 = "/data/test/media/1920_1080_20M_30.h265";
-    const char *inpDirVivid = "/data/test/media/hlg_vivid_4k.h265";
+    const char* INP_DIR_720_30 = "/data/test/media/1280_720_30_10Mb.h264";
+    const char* INP_DIR_1080_30 = "/data/test/media/1920_1080_10_30Mb.h264";
+    const char* INP_DIR_1080_20 = "/data/test/media/1920_1080_20M_30.h265";
+    const char* inpDirVivid = "/data/test/media/hlg_vivid_4k.h265";
 };
 } // namespace Media
 } // namespace OHOS
 
 namespace {
-static OH_AVCapability *cap = nullptr;
-static OH_AVCapability *cap_hevc = nullptr;
+static OH_AVCapability* cap = nullptr;
+static OH_AVCapability* cap_hevc = nullptr;
 static string g_codecName = "";
 static string g_codecNameHEVC = "";
 constexpr int32_t DEFAULT_WIDTH = 1920;
 constexpr int32_t DEFAULT_HEIGHT = 1080;
 constexpr int32_t MAX_NALU_LEN = 12000;
-constexpr int32_t UHD_RESOLUTION[2] = {3840, 2160};
-constexpr int32_t HD_RESOLUTION[2] = {1104, 622};
+constexpr int32_t UHD_RESOLUTION[2] = { 3840, 2160 };
+constexpr int32_t HD_RESOLUTION[2] = { 1104, 622 };
 } // namespace
 
 void HwdecFuncNdkTest::SetUpTestCase()
@@ -84,7 +84,7 @@ namespace {
  */
 HWTEST_F(HwdecFuncNdkTest, VIDEO_HWDEC_FUNCTION_0200, TestSize.Level1)
 {
-    OH_AVCodec *vdec_ = OH_VideoDecoder_CreateByName("OMX.h264.decode.111.222.333");
+    OH_AVCodec* vdec_ = OH_VideoDecoder_CreateByName("OMX.h264.decode.111.222.333");
     ASSERT_EQ(nullptr, vdec_);
 }
 

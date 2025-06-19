@@ -28,18 +28,16 @@
 using namespace testing::ext;
 using namespace OHOS::NativeRdb;
 using namespace OHOS::DistributedRdb;
-using CheckOnChangeFunc = std::function<void(RdbStoreObserver::ChangeInfo &changeInfo)>;
-using SqlStatisticsFunc = std::function<void(SqlObserver::SqlExecutionInfo &info)>;
+using CheckOnChangeFunc = std::function<void(RdbStoreObserver::ChangeInfo& changeInfo)>;
+using SqlStatisticsFunc = std::function<void(SqlObserver::SqlExecutionInfo& info)>;
 class SubObserver : public RdbStoreObserver {
 public:
-    virtual ~SubObserver()
-    {
-    }
-    void OnChange(const std::vector<std::string> &devices) override;
+    virtual ~SubObserver() {}
+    void OnChange(const std::vector<std::string>& devices) override;
     void OnChange(
-        const Origin &origin, const PrimaryFields &fields, RdbStoreObserver::ChangeInfo &&changeInfo) override;
+        const Origin& origin, const PrimaryFields& fields, RdbStoreObserver::ChangeInfo&& changeInfo) override;
     void OnChange() override;
-    void RegisterCallback(const CheckOnChangeFunc &callback);
+    void RegisterCallback(const CheckOnChangeFunc& callback);
     uint32_t count = 0;
 
 private:
@@ -48,11 +46,9 @@ private:
 
 class StatisticsObserver : public SqlObserver {
 public:
-    virtual ~StatisticsObserver()
-    {
-    }
-    void OnStatistic(const SqlExecutionInfo &info);
-    void Callback(const SqlStatisticsFunc &callback);
+    virtual ~StatisticsObserver() {}
+    void OnStatistic(const SqlExecutionInfo& info);
+    void Callback(const SqlStatisticsFunc& callback);
 
 private:
     SqlStatisticsFunc sqlStatisticsFunc_;
@@ -67,8 +63,8 @@ public:
 
     static const std::string MAIN_DATABASE_NAME;
     static std::shared_ptr<RdbStore> CreateRDB(int version);
-    static void RegisterCheckInsertCallback(const std::vector<std::shared_ptr<SubObserver>> &SubObservers);
-    static void RegisterCheckUpdateCallback(const std::vector<std::shared_ptr<SubObserver>> &SubObservers);
+    static void RegisterCheckInsertCallback(const std::vector<std::shared_ptr<SubObserver>>& SubObservers);
+    static void RegisterCheckUpdateCallback(const std::vector<std::shared_ptr<SubObserver>>& SubObservers);
     static std::shared_ptr<RdbStore> store;
     static std::shared_ptr<SubObserver> observer_;
     static std::shared_ptr<StatisticsObserver> sqlObserver_;
@@ -76,10 +72,8 @@ public:
 
 class TestDetailProgressObserver : public DetailProgressObserver {
 public:
-    virtual ~TestDetailProgressObserver()
-    {
-    }
-    void ProgressNotification(const Details &details) override{};
+    virtual ~TestDetailProgressObserver() {}
+    void ProgressNotification(const Details& details) override {};
 };
 
 const std::string RdbStoreSubTest::MAIN_DATABASE_NAME = RDB_TEST_PATH + "subscribe.db";
@@ -105,35 +99,29 @@ void RdbStoreSubTest::TearDownTestCase(void)
     RdbHelper::DeleteRdbStore(MAIN_DATABASE_NAME);
 }
 
-void RdbStoreSubTest::SetUp()
-{
-}
+void RdbStoreSubTest::SetUp() {}
 
-void RdbStoreSubTest::TearDown()
-{
-}
+void RdbStoreSubTest::TearDown() {}
 
 class Callback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
 };
 
-int Callback::OnCreate(RdbStore &store)
+int Callback::OnCreate(RdbStore& store)
 {
     return E_OK;
 }
 
-int Callback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int Callback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
 
-void SubObserver::OnChange(const std::vector<std::string> &devices)
-{
-}
+void SubObserver::OnChange(const std::vector<std::string>& devices) {}
 
-void SubObserver::OnChange(const Origin &origin, const PrimaryFields &fields, RdbStoreObserver::ChangeInfo &&changeInfo)
+void SubObserver::OnChange(const Origin& origin, const PrimaryFields& fields, RdbStoreObserver::ChangeInfo&& changeInfo)
 {
     count++;
     if (checkOnChangeFunc_) {
@@ -154,22 +142,20 @@ void SubObserver::OnChange()
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = RdbStoreSubTest::store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
 }
 
-void SubObserver::RegisterCallback(const CheckOnChangeFunc &callback)
+void SubObserver::RegisterCallback(const CheckOnChangeFunc& callback)
 {
     checkOnChangeFunc_ = callback;
 }
 
-void StatisticsObserver::OnStatistic(const StatisticsObserver::SqlExecutionInfo &info)
-{
-}
+void StatisticsObserver::OnStatistic(const StatisticsObserver::SqlExecutionInfo& info) {}
 
-void StatisticsObserver::Callback(const SqlStatisticsFunc &callback)
+void StatisticsObserver::Callback(const SqlStatisticsFunc& callback)
 {
     sqlStatisticsFunc_ = callback;
 }
@@ -189,10 +175,10 @@ std::shared_ptr<RdbStore> RdbStoreSubTest::CreateRDB(int version)
     return store;
 }
 
-void RdbStoreSubTest::RegisterCheckInsertCallback(const std::vector<std::shared_ptr<SubObserver>> &SubObservers)
+void RdbStoreSubTest::RegisterCheckInsertCallback(const std::vector<std::shared_ptr<SubObserver>>& SubObservers)
 {
-    for (const auto &observer : SubObservers) {
-        observer->RegisterCallback([](RdbStoreObserver::ChangeInfo &changeInfo) {
+    for (const auto& observer : SubObservers) {
+        observer->RegisterCallback([](RdbStoreObserver::ChangeInfo& changeInfo) {
             ASSERT_EQ(changeInfo.size(), 1u);
             EXPECT_TRUE(changeInfo["local_test"][1].empty());
             EXPECT_TRUE(changeInfo["local_test"][2].empty()); // 2 is delete subscript
@@ -201,10 +187,10 @@ void RdbStoreSubTest::RegisterCheckInsertCallback(const std::vector<std::shared_
     }
 }
 
-void RdbStoreSubTest::RegisterCheckUpdateCallback(const std::vector<std::shared_ptr<SubObserver>> &SubObservers)
+void RdbStoreSubTest::RegisterCheckUpdateCallback(const std::vector<std::shared_ptr<SubObserver>>& SubObservers)
 {
-    for (const auto &observer : SubObservers) {
-        observer->RegisterCallback([](RdbStoreObserver::ChangeInfo &changeInfo) {
+    for (const auto& observer : SubObservers) {
+        observer->RegisterCallback([](RdbStoreObserver::ChangeInfo& changeInfo) {
             ASSERT_EQ(changeInfo.size(), 1u);
             EXPECT_TRUE(changeInfo["local_test"][0].empty());
             EXPECT_TRUE(changeInfo["local_test"][2].empty()); // 2 is delete subscript
@@ -292,7 +278,7 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeLocalDetail001, TestSize.Level1)
 {
     EXPECT_NE(store, nullptr) << "store is null";
     EXPECT_NE(observer_, nullptr) << "observer is null";
-    constexpr const char *createTableTest = "CREATE TABLE IF NOT EXISTS local_test "
+    constexpr const char* createTableTest = "CREATE TABLE IF NOT EXISTS local_test "
                                             "(id INTEGER PRIMARY KEY AUTOINCREMENT, "
                                             "name TEXT NOT NULL, age INTEGER)";
     store->ExecuteSql(createTableTest);
@@ -313,8 +299,8 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeLocalDetail001, TestSize.Level1)
     EXPECT_EQ(status, E_OK);
     EXPECT_EQ(id, 1);
 
-    observer_->RegisterCallback([](RdbStoreObserver::ChangeInfo &) { ASSERT_TRUE(false); });
-    observer2->RegisterCallback([](RdbStoreObserver::ChangeInfo &) { ASSERT_TRUE(false); });
+    observer_->RegisterCallback([](RdbStoreObserver::ChangeInfo&) { ASSERT_TRUE(false); });
+    observer2->RegisterCallback([](RdbStoreObserver::ChangeInfo&) { ASSERT_TRUE(false); });
     status = store->UnsubscribeObserver({ SubscribeMode::LOCAL_DETAIL, "dataChange" }, observer_);
     EXPECT_EQ(status, E_OK);
     status = store->UnsubscribeObserver({ SubscribeMode::LOCAL_DETAIL, "dataChange" }, observer2);
@@ -362,7 +348,7 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeLocalDetail002, TestSize.Level1)
     EXPECT_EQ(status, E_OK);
     EXPECT_EQ(id, 1);
 
-    observer_->RegisterCallback([](RdbStoreObserver::ChangeInfo &) { ASSERT_TRUE(false); });
+    observer_->RegisterCallback([](RdbStoreObserver::ChangeInfo&) { ASSERT_TRUE(false); });
     status = store->UnsubscribeObserver({ SubscribeMode::LOCAL_DETAIL, "dataChange" }, observer_);
     EXPECT_EQ(status, E_OK);
 
@@ -395,7 +381,7 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeLocalDetail003, TestSize.Level1)
     auto status = store->SubscribeObserver({ SubscribeMode::LOCAL_DETAIL, "dataChange" }, observer_);
     EXPECT_EQ(status, E_OK);
 
-    observer_->RegisterCallback([](RdbStoreObserver::ChangeInfo &changeInfo) {
+    observer_->RegisterCallback([](RdbStoreObserver::ChangeInfo& changeInfo) {
         ASSERT_EQ(changeInfo.size(), 1u);
         EXPECT_TRUE(changeInfo["local_test"][0].empty());
         EXPECT_TRUE(changeInfo["local_test"][1].empty());
@@ -404,7 +390,7 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeLocalDetail003, TestSize.Level1)
 
     observer_->count = 0;
     int id;
-    status = store->Delete(id, "local_test", "id = ?", std::vector<std::string>{ "1" });
+    status = store->Delete(id, "local_test", "id = ?", std::vector<std::string> { "1" });
     EXPECT_EQ(status, E_OK);
     EXPECT_EQ(id, 1);
     EXPECT_EQ(observer_->count, 1);
@@ -429,7 +415,7 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeLocalDetail004, TestSize.Level1)
     auto status = store->SubscribeObserver({ SubscribeMode::LOCAL_DETAIL, "dataChange" }, observer_);
     EXPECT_EQ(status, E_OK);
 
-    observer_->RegisterCallback([num](RdbStoreObserver::ChangeInfo &changeInfo) {
+    observer_->RegisterCallback([num](RdbStoreObserver::ChangeInfo& changeInfo) {
         ASSERT_EQ(changeInfo.size(), 1u);
         EXPECT_TRUE(changeInfo["local_test"][1].empty());
         EXPECT_TRUE(changeInfo["local_test"][2].empty()); // 2 is delete subscript
@@ -471,12 +457,12 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeLocalDetail005, TestSize.Level1)
     EXPECT_NE(observer_, nullptr) << "observer is null";
     auto status = store->SubscribeObserver({ SubscribeMode::LOCAL_DETAIL, "dataChange" }, observer_);
     EXPECT_EQ(status, E_OK);
-    constexpr const char *createTableTest = "CREATE TABLE IF NOT EXISTS local_test1 "
+    constexpr const char* createTableTest = "CREATE TABLE IF NOT EXISTS local_test1 "
                                             "(id INTEGER PRIMARY KEY AUTOINCREMENT, "
                                             "name TEXT NOT NULL, age INTEGER)";
     store->ExecuteSql(createTableTest);
 
-    observer_->RegisterCallback([num](RdbStoreObserver::ChangeInfo &changeInfo) {
+    observer_->RegisterCallback([num](RdbStoreObserver::ChangeInfo& changeInfo) {
         ASSERT_EQ(changeInfo.size(), 1u);
         EXPECT_TRUE(changeInfo["local_test1"][1].empty());
         EXPECT_TRUE(changeInfo["local_test1"][2].empty()); // 2 is delete subscript
@@ -517,7 +503,7 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeLocalDetail006, TestSize.Level1)
     EXPECT_NE(observer_, nullptr) << "observer is null";
     auto status = store->SubscribeObserver({ SubscribeMode::LOCAL_DETAIL, "dataChange" }, nullptr);
     EXPECT_EQ(status, E_OK);
-    observer_->RegisterCallback([](RdbStoreObserver::ChangeInfo &) { ASSERT_TRUE(false); });
+    observer_->RegisterCallback([](RdbStoreObserver::ChangeInfo&) { ASSERT_TRUE(false); });
     ValuesBucket values;
     int id;
     values.PutString("name", std::string("zhangsan_update1"));
@@ -541,7 +527,7 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeStatistics001, TestSize.Level1)
 {
     EXPECT_NE(store, nullptr) << "store is null";
     EXPECT_NE(sqlObserver_, nullptr) << "observer is null";
-    constexpr const char *createTableTest = "CREATE TABLE IF NOT EXISTS statistics_test "
+    constexpr const char* createTableTest = "CREATE TABLE IF NOT EXISTS statistics_test "
                                             "(id INTEGER PRIMARY KEY AUTOINCREMENT, "
                                             "name TEXT NOT NULL, age INTEGER)";
     store->ExecuteSql(createTableTest);
@@ -557,8 +543,8 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeStatistics001, TestSize.Level1)
     status = store->Insert(id, "statistics_test", values);
     EXPECT_EQ(status, E_OK);
     EXPECT_EQ(id, 1);
-    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo &info) { ASSERT_EQ(info.sql_.size(), 1); });
-    observer2->Callback([](SqlObserver::SqlExecutionInfo &info) { ASSERT_EQ(info.sql_.size(), 1); });
+    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo& info) { ASSERT_EQ(info.sql_.size(), 1); });
+    observer2->Callback([](SqlObserver::SqlExecutionInfo& info) { ASSERT_EQ(info.sql_.size(), 1); });
     status = SqlStatistic::Unsubscribe(sqlObserver_);
     EXPECT_EQ(status, E_OK);
     status = SqlStatistic::Unsubscribe(observer2);
@@ -587,7 +573,7 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeStatistics002, TestSize.Level1)
     status = store->Update(id, values, predicates);
     EXPECT_EQ(status, E_OK);
     EXPECT_EQ(id, 1);
-    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo &info) { ASSERT_EQ(info.sql_.size(), 1); });
+    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo& info) { ASSERT_EQ(info.sql_.size(), 1); });
     status = SqlStatistic::Unsubscribe(sqlObserver_);
     EXPECT_EQ(status, E_OK);
 }
@@ -605,9 +591,9 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeStatistics003, TestSize.Level1)
     EXPECT_NE(sqlObserver_, nullptr) << "observer is null";
     auto status = SqlStatistic::Subscribe(sqlObserver_);
     EXPECT_EQ(status, E_OK);
-    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo &info) { ASSERT_EQ(info.sql_.size(), 1); });
+    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo& info) { ASSERT_EQ(info.sql_.size(), 1); });
     int id;
-    status = store->Delete(id, "statistics_test", "id = ?", std::vector<std::string>{ "1" });
+    status = store->Delete(id, "statistics_test", "id = ?", std::vector<std::string> { "1" });
     EXPECT_EQ(status, E_OK);
     EXPECT_EQ(id, 1);
 
@@ -630,7 +616,7 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeStatistics004, TestSize.Level1)
     EXPECT_NE(sqlObserver_, nullptr) << "observer is null";
     auto status = SqlStatistic::Subscribe(sqlObserver_);
     EXPECT_EQ(status, E_OK);
-    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo &info) { ASSERT_EQ(info.sql_.size(), 1); });
+    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo& info) { ASSERT_EQ(info.sql_.size(), 1); });
     int64_t id;
     std::vector<ValuesBucket> values;
     for (int i = 0; i < num; i++) {
@@ -660,12 +646,12 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeStatistics005, TestSize.Level1)
     EXPECT_NE(sqlObserver_, nullptr) << "observer is null";
     auto status = SqlStatistic::Subscribe(sqlObserver_);
     EXPECT_EQ(status, E_OK);
-    constexpr const char *createTableTest = "CREATE TABLE IF NOT EXISTS statistics_test1 "
+    constexpr const char* createTableTest = "CREATE TABLE IF NOT EXISTS statistics_test1 "
                                             "(id INTEGER PRIMARY KEY AUTOINCREMENT, "
                                             "name TEXT NOT NULL, age INTEGER)";
     store->ExecuteSql(createTableTest);
 
-    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo &info) { ASSERT_EQ(info.sql_.size(), 3); });
+    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo& info) { ASSERT_EQ(info.sql_.size(), 3); });
     ValuesBucket values;
     int64_t id;
     values.PutInt("id", 1);
@@ -691,7 +677,7 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeStatistics006, TestSize.Level1)
     EXPECT_NE(sqlObserver_, nullptr) << "observer is null";
     auto status = SqlStatistic::Subscribe(sqlObserver_);
     EXPECT_EQ(status, E_OK);
-    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo &info) { ASSERT_EQ(info.sql_.size(), 2); });
+    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo& info) { ASSERT_EQ(info.sql_.size(), 2); });
     std::shared_ptr<ResultSet> resultSet = store->QueryByStep("SELECT * FROM statistics_test");
     EXPECT_NE(resultSet, nullptr);
     status = SqlStatistic::Unsubscribe(sqlObserver_);
@@ -711,7 +697,7 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeStatistics007, TestSize.Level1)
     EXPECT_NE(sqlObserver_, nullptr) << "observer is null";
     auto status = SqlStatistic::Subscribe(sqlObserver_);
     EXPECT_EQ(status, E_OK);
-    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo &info) { ASSERT_EQ(info.sql_.size(), 2); });
+    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo& info) { ASSERT_EQ(info.sql_.size(), 2); });
     std::shared_ptr<ResultSet> resultSet = store->QuerySql("SELECT * FROM statistics_test");
     EXPECT_NE(resultSet, nullptr);
     status = SqlStatistic::Unsubscribe(sqlObserver_);
@@ -731,7 +717,7 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeStatistics008, TestSize.Level1)
     EXPECT_NE(sqlObserver_, nullptr) << "observer is null";
     auto status = SqlStatistic::Subscribe(sqlObserver_);
     EXPECT_EQ(status, E_OK);
-    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo &info) { ASSERT_EQ(info.sql_[0], "PRAGMA quick_check"); });
+    sqlObserver_->Callback([](SqlObserver::SqlExecutionInfo& info) { ASSERT_EQ(info.sql_[0], "PRAGMA quick_check"); });
     auto [ret, object] = store->Execute("PRAGMA quick_check");
     status = SqlStatistic::Unsubscribe(sqlObserver_);
     EXPECT_EQ(status, E_OK);
@@ -751,7 +737,7 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeStatistics009, TestSize.Level1)
     std::string value = "with test as (select * from statistics_test) select * from test1";
     auto status = SqlStatistic::Subscribe(sqlObserver_);
     EXPECT_EQ(status, E_OK);
-    sqlObserver_->Callback([value](SqlObserver::SqlExecutionInfo &info) { ASSERT_EQ(info.sql_[0], value); });
+    sqlObserver_->Callback([value](SqlObserver::SqlExecutionInfo& info) { ASSERT_EQ(info.sql_[0], value); });
     store->ExecuteSql(value);
     status = SqlStatistic::Unsubscribe(sqlObserver_);
     EXPECT_EQ(status, E_OK);
@@ -773,10 +759,10 @@ HWTEST_F(RdbStoreSubTest, RdbStoreSubscribeStatistics010, TestSize.Level1)
 }
 
 /**
-* @tc.name: RdbStore_RegisterAutoSyncCallbackAndRdbStore_UnregisterAutoSyncCallback_001
-* @tc.desc: Test RegisterAutoSyncCallback and UnregisterAutoSyncCallback
-* @tc.type: FUNC
-*/
+ * @tc.name: RdbStore_RegisterAutoSyncCallbackAndRdbStore_UnregisterAutoSyncCallback_001
+ * @tc.desc: Test RegisterAutoSyncCallback and UnregisterAutoSyncCallback
+ * @tc.type: FUNC
+ */
 HWTEST_F(RdbStoreSubTest, RdbStore_RegisterAutoSyncCallbackAndRdbStore_UnregisterAutoSyncCallback_001, TestSize.Level1)
 {
     EXPECT_NE(store, nullptr) << "store is null";

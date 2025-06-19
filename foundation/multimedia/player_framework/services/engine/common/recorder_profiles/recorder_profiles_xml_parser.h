@@ -40,39 +40,39 @@ public:
     std::vector<RecorderProfilesData> GetRecorderProfileDataArray();
 
 private:
-    bool ParseInternal(xmlNode *node) override;
-    bool SetCapabilityIntData(std::unordered_map<std::string, int32_t&> dataMap,
-                                const std::string &capabilityKey, const std::string &capabilityValue) const override;
+    bool ParseInternal(xmlNode* node) override;
+    bool SetCapabilityIntData(std::unordered_map<std::string, int32_t&> dataMap, const std::string& capabilityKey,
+        const std::string& capabilityValue) const override;
     bool SetCapabilityVectorData(std::unordered_map<std::string, std::vector<int32_t>&> dataMap,
-                                const std::string &capabilityKey, const std::string &capabilityValue) const override;
-    RecorderProfilesNodeName GetNodeNameAsInt(xmlNode *node);
-    bool SetVideoRecorderProfiles(RecorderProfilesData &data, const std::string &capabilityKey,
-        const std::string &capabilityValue);
-    bool SetAudioRecorderProfiles(RecorderProfilesData &data, const std::string &capabilityKey,
-        const std::string &capabilityValue);
-    bool SetVideoRecorderCaps(RecorderProfilesData &data, const std::string &capabilityKey,
-        const std::string &capabilityValue);
-    bool SetAudioRecorderCaps(RecorderProfilesData &data, const std::string &capabilityKey,
-        const std::string &capabilityValue);
-    bool SetContainerFormat(ContainerFormatInfo &data, const std::string &capabilityKey,
-        const std::string &capabilityValue);
-    bool ParseRecorderCapsData(xmlNode *node);
-    bool ParseRecorderContainerFormatData(xmlNode *node);
-    bool ParseRecorderEncodeCapsData(xmlNode *node, bool isVideo);
-    bool ParseRecorderProfilesData(xmlNode *node);
-    bool ParseRecorderProfilesSourceData(const std::string &sourceType, xmlNode *node);
-    bool ParseRecorderProfileSettingsData(xmlNode *node, RecorderProfilesData &capabilityData);
-    bool ParseRecorderProfileVideoAudioData(xmlNode *node, RecorderProfilesData &capabilityData);
+        const std::string& capabilityKey, const std::string& capabilityValue) const override;
+    RecorderProfilesNodeName GetNodeNameAsInt(xmlNode* node);
+    bool SetVideoRecorderProfiles(
+        RecorderProfilesData& data, const std::string& capabilityKey, const std::string& capabilityValue);
+    bool SetAudioRecorderProfiles(
+        RecorderProfilesData& data, const std::string& capabilityKey, const std::string& capabilityValue);
+    bool SetVideoRecorderCaps(
+        RecorderProfilesData& data, const std::string& capabilityKey, const std::string& capabilityValue);
+    bool SetAudioRecorderCaps(
+        RecorderProfilesData& data, const std::string& capabilityKey, const std::string& capabilityValue);
+    bool SetContainerFormat(
+        ContainerFormatInfo& data, const std::string& capabilityKey, const std::string& capabilityValue);
+    bool ParseRecorderCapsData(xmlNode* node);
+    bool ParseRecorderContainerFormatData(xmlNode* node);
+    bool ParseRecorderEncodeCapsData(xmlNode* node, bool isVideo);
+    bool ParseRecorderProfilesData(xmlNode* node);
+    bool ParseRecorderProfilesSourceData(const std::string& sourceType, xmlNode* node);
+    bool ParseRecorderProfileSettingsData(xmlNode* node, RecorderProfilesData& capabilityData);
+    bool ParseRecorderProfileVideoAudioData(xmlNode* node, RecorderProfilesData& capabilityData);
     void PackageRecorderCaps();
-    void PackageVideoRecorderCaps(const std::string &formatType);
-    void PackageAudioRecorderCaps(const std::string &formatType);
-    void PaddingVideoCapsByAudioCaps(const std::string &formatType, RecorderProfilesData &videoData);
+    void PackageVideoRecorderCaps(const std::string& formatType);
+    void PackageAudioRecorderCaps(const std::string& formatType);
+    void PaddingVideoCapsByAudioCaps(const std::string& formatType, RecorderProfilesData& videoData);
     bool ParseAudioRecorderProfiles(
-        xmlNode *node, RecorderProfilesData &capabilityData, const std::string &capabilityKey);
+        xmlNode* node, RecorderProfilesData& capabilityData, const std::string& capabilityKey);
     bool ParseVideoRecorderProfiles(
-        xmlNode *node, RecorderProfilesData &capabilityData, const std::string &capabilityKey);
+        xmlNode* node, RecorderProfilesData& capabilityData, const std::string& capabilityKey);
     bool ParseVideoRecorderProfilesForVideoAudioData(
-        xmlNode *node, RecorderProfilesData &capabilityData, const std::string &capabilityKey);
+        xmlNode* node, RecorderProfilesData& capabilityData, const std::string& capabilityKey);
 
     std::vector<ContainerFormatInfo> containerFormatArray_;
     std::vector<RecorderProfilesData> videoEncoderCapsArray_;
@@ -80,6 +80,6 @@ private:
     std::vector<RecorderProfilesData> capabilityDataArray_;
     std::vector<std::string> capabilityKeys_;
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // RECORDERPROFILES_XML_PARSER_H
+} // namespace Media
+} // namespace OHOS
+#endif // RECORDERPROFILES_XML_PARSER_H

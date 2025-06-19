@@ -34,15 +34,15 @@ SafeAreaInsets GenerateCutOutAreaWithRoot(const SafeAreaInsets& safeArea, NG::Op
         cutoutArea.top_.start = 0;
     }
     if (safeArea.bottom_.IsValid()) {
-        cutoutArea.bottom_.end = rootSize.Height().has_value() ? rootSize.Height().value()
-                                                               : PipelineContext::GetCurrentRootHeight();
+        cutoutArea.bottom_.end =
+            rootSize.Height().has_value() ? rootSize.Height().value() : PipelineContext::GetCurrentRootHeight();
     }
     if (cutoutArea.left_.IsValid()) {
         cutoutArea.left_.start = 0;
     }
     if (cutoutArea.right_.IsValid()) {
-        cutoutArea.right_.end = rootSize.Width().has_value() ? rootSize.Width().value()
-                                                             : PipelineContext::GetCurrentRootWidth();
+        cutoutArea.right_.end =
+            rootSize.Width().has_value() ? rootSize.Width().value() : PipelineContext::GetCurrentRootWidth();
     }
     return cutoutArea;
 }

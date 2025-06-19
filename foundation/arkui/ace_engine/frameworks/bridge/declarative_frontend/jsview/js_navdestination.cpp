@@ -117,8 +117,7 @@ void JSNavDestination::Create(const JSCallbackInfo& info)
             NavDestinationModel::GetInstance()->SetNavDestinationPathInfo(moduleName, pagePath);
             return;
         }
-        TAG_LOGE(AceLogTag::ACE_NAVIGATION,
-            "current input info is neither buildFunction or navDestination usefulInfo");
+        TAG_LOGE(AceLogTag::ACE_NAVIGATION, "current input info is neither buildFunction or navDestination usefulInfo");
         return;
     } else if (info.Length() == 2) {
         // parameter = builder(maybe empty) + pathInfo
@@ -134,7 +133,7 @@ void JSNavDestination::Create(const JSCallbackInfo& info)
         auto ctx = AceType::MakeRefPtr<NG::NavDestinationContext>();
         auto navPathInfo = AceType::MakeRefPtr<JSNavPathInfo>();
         ctx->SetNavPathInfo(navPathInfo);
-        
+
         auto infoObj = JSRef<JSObject>::Cast(info[1]);
         if (!infoObj->GetProperty(NG::NAVIGATION_MODULE_NAME)->IsString() ||
             !infoObj->GetProperty(NG::NAVIGATION_PAGE_PATH)->IsString()) {
@@ -437,14 +436,13 @@ void JSNavDestination::SetWillDisAppear(const JSCallbackInfo& info)
 
 void JSNavDestination::SetIgnoreLayoutSafeArea(const JSCallbackInfo& info)
 {
-    NG::SafeAreaExpandOpts opts { .type = NG::SAFE_AREA_TYPE_SYSTEM, .edges = NG::SAFE_AREA_EDGE_ALL};
+    NG::SafeAreaExpandOpts opts { .type = NG::SAFE_AREA_TYPE_SYSTEM, .edges = NG::SAFE_AREA_EDGE_ALL };
     if (info.Length() >= PARAMATER_LENGTH_ONE && info[FIRST_INDEX]->IsArray()) {
         auto paramArray = JSRef<JSArray>::Cast(info[0]);
         uint32_t safeAreaType = NG::SAFE_AREA_TYPE_NONE;
         for (size_t i = 0; i < paramArray->Length(); ++i) {
             auto value = paramArray->GetValueAt(i);
-            if (!value->IsNumber() ||
-                value->ToNumber<uint32_t>() >= SAFE_AREA_TYPE_LIMIT ||
+            if (!value->IsNumber() || value->ToNumber<uint32_t>() >= SAFE_AREA_TYPE_LIMIT ||
                 value->ToNumber<uint32_t>() == SAFE_AREA_EDGE_SYSTEM) {
                 safeAreaType = NG::SAFE_AREA_TYPE_SYSTEM;
                 break;
@@ -458,15 +456,14 @@ void JSNavDestination::SetIgnoreLayoutSafeArea(const JSCallbackInfo& info)
         uint32_t safeAreaEdge = NG::SAFE_AREA_EDGE_NONE;
         for (size_t i = 0; i < paramArray->Length(); ++i) {
             auto value = paramArray->GetValueAt(i);
-            if (!value->IsNumber() ||
-                value->ToNumber<uint32_t>() >= SAFE_AREA_EDGE_LIMIT) {
+            if (!value->IsNumber() || value->ToNumber<uint32_t>() >= SAFE_AREA_EDGE_LIMIT) {
                 safeAreaEdge = NG::SAFE_AREA_EDGE_ALL;
                 break;
             }
             if (value->ToNumber<uint32_t>() == SAFE_AREA_EDGE_TOP ||
                 value->ToNumber<uint32_t>() == SAFE_AREA_EDGE_BOTTOM) {
-                    safeAreaEdge |= (1 << value->ToNumber<uint32_t>());
-                }
+                safeAreaEdge |= (1 << value->ToNumber<uint32_t>());
+            }
         }
         opts.edges = safeAreaEdge;
     }

@@ -46,8 +46,14 @@ public:
     void Begin();
     void Commit();
 
-    void SetDuration(int32_t duration) { duration_ = duration; }
-    int32_t GetDuration() const { return duration_; }
+    void SetDuration(int32_t duration)
+    {
+        duration_ = duration;
+    }
+    int32_t GetDuration() const
+    {
+        return duration_;
+    }
 
     void SetParentPid(int32_t parentPid)
     {

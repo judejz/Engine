@@ -50,7 +50,7 @@ constexpr float DEFAULT_INTERPOLATING_SPRING_VELOCITY = 10.0f;
 constexpr float DEFAULT_INTERPOLATING_SPRING_MASS = 1.0f;
 constexpr float DEFAULT_INTERPOLATING_SPRING_STIFFNESS = 410.0f;
 constexpr float DEFAULT_INTERPOLATING_SPRING_DAMPING = 38.0f;
-}
+} // namespace
 
 void DragAnimationHelper::CalcDistanceBeforeLifting(bool isGrid, CalcResult& calcResult, OffsetF gatherNodeCenter,
     const std::vector<GatherNodeChildInfo>& gatherNodeChildrenInfo)
@@ -60,17 +60,18 @@ void DragAnimationHelper::CalcDistanceBeforeLifting(bool isGrid, CalcResult& cal
         CHECK_NULL_VOID(imageNode);
         auto width = child.width;
         auto height = child.height;
-        OffsetF curPos = {child.offset.GetX() + child.halfWidth, child.offset.GetY() + child.halfHeight};
-        float dis = sqrt(pow(gatherNodeCenter.GetX() - curPos.GetX(), 2) +
-            pow(gatherNodeCenter.GetY() - curPos.GetY(), 2));
+        OffsetF curPos = { child.offset.GetX() + child.halfWidth, child.offset.GetY() + child.halfHeight };
+        float dis =
+            sqrt(pow(gatherNodeCenter.GetX() - curPos.GetX(), 2) + pow(gatherNodeCenter.GetY() - curPos.GetY(), 2));
         calcResult.maxDistance = std::max(calcResult.maxDistance, dis);
         calcResult.minDistance = calcResult.minDistance < 0 ? dis : std::min(calcResult.minDistance, dis);
         if (isGrid) {
-            calcResult.maxTranslation = calcResult.maxTranslation < 0 ? std::min(width, height) :
-                std::min(calcResult.maxTranslation, std::min(width, height));
+            calcResult.maxTranslation = calcResult.maxTranslation < 0
+                                            ? std::min(width, height)
+                                            : std::min(calcResult.maxTranslation, std::min(width, height));
         } else {
-            calcResult.maxTranslation = calcResult.maxTranslation < 0 ? height :
-                std::min(calcResult.maxTranslation, height);
+            calcResult.maxTranslation =
+                calcResult.maxTranslation < 0 ? height : std::min(calcResult.maxTranslation, height);
         }
     }
     calcResult.maxTranslation *= isGrid ? GRID_MOVE_SCALE : LIST_MOVE_SCALE;
@@ -88,15 +89,15 @@ OffsetF DragAnimationHelper::CalcOffsetToTarget(OffsetF curPos, OffsetF targetPo
     if (NearZero(dis)) {
         return { 0.0f, 0.0f };
     }
-    auto trans = calcResult.maxTranslation * pow(EULER_NUMBER, -(dis - calcResult.minDistance) /
-        calcResult.maxDistance * GATHER_OFFSET_RADIUS);
+    auto trans = calcResult.maxTranslation *
+                 pow(EULER_NUMBER, -(dis - calcResult.minDistance) / calcResult.maxDistance * GATHER_OFFSET_RADIUS);
     float x = xDis * trans / dis;
     float y = yDis * trans / dis;
     return { x, y };
 }
 
-void DragAnimationHelper::PlayGatherNodeTranslateAnimation(const RefPtr<DragEventActuator>& actuator,
-    const RefPtr<OverlayManager>& overlayManager)
+void DragAnimationHelper::PlayGatherNodeTranslateAnimation(
+    const RefPtr<DragEventActuator>& actuator, const RefPtr<OverlayManager>& overlayManager)
 {
     CHECK_NULL_VOID(actuator);
     AnimationOption option;
@@ -109,21 +110,18 @@ void DragAnimationHelper::PlayGatherNodeTranslateAnimation(const RefPtr<DragEven
     bool isGrid = frameNode->GetTag() == V2::GRID_ITEM_ETS_TAG;
     CalcResult calcResult = { 0.0f, -1.0f, -1.0f };
     CalcDistanceBeforeLifting(isGrid, calcResult, gatherNodeCenter, gatherNodeChildrenInfo);
-    AnimationUtils::Animate(
-        option,
-        [gatherNodeCenter, gatherNodeChildrenInfo, calcResult]() mutable {
-            for (const auto& child : gatherNodeChildrenInfo) {
-                auto imageNode = child.imageNode.Upgrade();
-                CHECK_NULL_VOID(imageNode);
-                auto imageContext = imageNode->GetRenderContext();
-                CHECK_NULL_VOID(imageContext);
-                auto curPos = child.offset + OffsetF(child.halfWidth, child.halfHeight);
-                auto offset = CalcOffsetToTarget(curPos, gatherNodeCenter, calcResult);
-                imageContext->UpdatePosition(OffsetT<Dimension>(
-                    Dimension(child.offset.GetX() + offset.GetX()),
-                    Dimension(child.offset.GetY() + offset.GetY())));
-            }
-        });
+    AnimationUtils::Animate(option, [gatherNodeCenter, gatherNodeChildrenInfo, calcResult]() mutable {
+        for (const auto& child : gatherNodeChildrenInfo) {
+            auto imageNode = child.imageNode.Upgrade();
+            CHECK_NULL_VOID(imageNode);
+            auto imageContext = imageNode->GetRenderContext();
+            CHECK_NULL_VOID(imageContext);
+            auto curPos = child.offset + OffsetF(child.halfWidth, child.halfHeight);
+            auto offset = CalcOffsetToTarget(curPos, gatherNodeCenter, calcResult);
+            imageContext->UpdatePosition(OffsetT<Dimension>(
+                Dimension(child.offset.GetX() + offset.GetX()), Dimension(child.offset.GetY() + offset.GetY())));
+        }
+    });
 }
 
 void DragAnimationHelper::PlayGatherNodeOpacityAnimation(const RefPtr<OverlayManager>& overlayManager)
@@ -134,7 +132,7 @@ void DragAnimationHelper::PlayGatherNodeOpacityAnimation(const RefPtr<OverlayMan
     AnimationOption opacityOption;
     opacityOption.SetDuration(IMAGE_SHOW_TIME);
     opacityOption.SetCurve(AceType::MakeRefPtr<CubicCurve>(0.0f, 0.0f, 1.0f, 1.0f));
-    
+
     for (const auto& child : gatherNodeChildrenInfo) {
         auto imageNode = child.imageNode.Upgrade();
         CHECK_NULL_VOID(imageNode);
@@ -189,12 +187,10 @@ void DragAnimationHelper::PlayNodeAnimationBeforeLifting(const RefPtr<FrameNode>
     CHECK_NULL_VOID(renderContext);
     renderContext->UpdateTransformScale({ 1.0f, 1.0f });
 
-    AnimationUtils::Animate(
-        option,
-        [renderContext]() mutable {
-            CHECK_NULL_VOID(renderContext);
-            renderContext->UpdateTransformScale({ DEFAULT_ANIMATION_SCALE, DEFAULT_ANIMATION_SCALE });
-        });
+    AnimationUtils::Animate(option, [renderContext]() mutable {
+        CHECK_NULL_VOID(renderContext);
+        renderContext->UpdateTransformScale({ DEFAULT_ANIMATION_SCALE, DEFAULT_ANIMATION_SCALE });
+    });
 }
 
 void DragAnimationHelper::PlayNodeResetAnimation(const RefPtr<DragEventActuator>& actuator)
@@ -224,8 +220,8 @@ void DragAnimationHelper::PlayNodeResetAnimation(const RefPtr<DragEventActuator>
         option.GetOnFinishEvent());
 }
 
-void DragAnimationHelper::PlayGatherAnimation(const RefPtr<FrameNode>& frameNode,
-    const RefPtr<OverlayManager>& overlayManager)
+void DragAnimationHelper::PlayGatherAnimation(
+    const RefPtr<FrameNode>& frameNode, const RefPtr<OverlayManager>& overlayManager)
 {
     CHECK_NULL_VOID(frameNode);
     auto gatherNodeCenter = frameNode->GetPaintRectCenter();
@@ -244,8 +240,8 @@ void DragAnimationHelper::PlayGatherAnimation(const RefPtr<FrameNode>& frameNode
 
     AnimationOption option;
     option.SetDuration(PIXELMAP_ANIMATION_DURATION);
-    const RefPtr<Curve> curve = AceType::MakeRefPtr<ResponsiveSpringMotion>(GATHER_SPRING_RESPONSE,
-        GATHER_SPRING_DAMPING_FRACTION, 0.0f);
+    const RefPtr<Curve> curve =
+        AceType::MakeRefPtr<ResponsiveSpringMotion>(GATHER_SPRING_RESPONSE, GATHER_SPRING_DAMPING_FRACTION, 0.0f);
     option.SetCurve(curve);
 
     option.SetOnFinishEvent([]() {
@@ -309,8 +305,8 @@ OffsetF DragAnimationHelper::CalcBadgeTextOffset(const RefPtr<MenuPattern>& menu
     CHECK_NULL_RETURN(menuTheme, OffsetF());
     auto previewAfterAnimationScale =
         LessNotEqual(scaleAfter, 0.0) ? menuTheme->GetPreviewAfterAnimationScale() : scaleAfter;
-    double textOffsetX = offset.GetX() + width * previewAfterAnimationScale -
-        BADGE_RELATIVE_OFFSET.ConvertToPx() - (BADGE_RELATIVE_OFFSET.ConvertToPx() * badgeLength);
+    double textOffsetX = offset.GetX() + width * previewAfterAnimationScale - BADGE_RELATIVE_OFFSET.ConvertToPx() -
+                         (BADGE_RELATIVE_OFFSET.ConvertToPx() * badgeLength);
     double textOffsetY = offset.GetY() - BADGE_RELATIVE_OFFSET.ConvertToPx();
     return OffsetF(textOffsetX, textOffsetY);
 }
@@ -325,8 +321,8 @@ void DragAnimationHelper::CalcBadgeTextPosition(const RefPtr<MenuPattern>& menuP
     auto dragDropManager = pipelineContext->GetDragDropManager();
     CHECK_NULL_VOID(dragDropManager);
     auto badgeNumber = dragDropManager->GetBadgeNumber();
-    auto childSize = badgeNumber > 0 ? static_cast<size_t>(badgeNumber) :
-                                        manager->GetGatherNodeChildrenInfo().size() + 1;
+    auto childSize =
+        badgeNumber > 0 ? static_cast<size_t>(badgeNumber) : manager->GetGatherNodeChildrenInfo().size() + 1;
     auto badgeLength = std::to_string(childSize).size();
     UpdateBadgeLayoutAndRenderContext(textNode, badgeLength, childSize);
     auto textRenderContext = textNode->GetRenderContext();
@@ -373,4 +369,4 @@ void DragAnimationHelper::UpdateBadgeLayoutAndRenderContext(
     borderRadius.SetRadius(BADGE_DEFAULT_SIZE);
     textRenderContext->UpdateBorderRadius(borderRadius);
 }
-}
+} // namespace OHOS::Ace::NG

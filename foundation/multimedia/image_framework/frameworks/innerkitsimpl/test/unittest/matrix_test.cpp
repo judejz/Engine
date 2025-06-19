@@ -539,5 +539,5 @@ HWTEST_F(MatrixTest, SetConcatTest003, TestSize.Level3)
     ASSERT_EQ(matrix_.operType_, Matrix::OperType::ROTATEORSKEW);
     GTEST_LOG_(INFO) << "MatrixTest: SetConcatTest003 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

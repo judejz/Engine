@@ -46,10 +46,10 @@ void NativeDrawingColorFilterTest001(const uint8_t* data, size_t size)
 
     uint32_t color = GetObject<uint32_t>();
     uint32_t mode = GetObject<uint32_t>();
-    OH_Drawing_ColorFilter* colorFilterOne = OH_Drawing_ColorFilterCreateBlendMode(color,
-        static_cast<OH_Drawing_BlendMode>(mode % BLENDMODE_SIZE));
-    OH_Drawing_ColorFilter* colorFilterTwo = OH_Drawing_ColorFilterCreateBlendMode(color,
-        static_cast<OH_Drawing_BlendMode>(mode % BLENDMODE_SIZE));
+    OH_Drawing_ColorFilter* colorFilterOne =
+        OH_Drawing_ColorFilterCreateBlendMode(color, static_cast<OH_Drawing_BlendMode>(mode % BLENDMODE_SIZE));
+    OH_Drawing_ColorFilter* colorFilterTwo =
+        OH_Drawing_ColorFilterCreateBlendMode(color, static_cast<OH_Drawing_BlendMode>(mode % BLENDMODE_SIZE));
     OH_Drawing_ColorFilter* colorFilterThree = OH_Drawing_ColorFilterCreateCompose(nullptr, colorFilterTwo);
     OH_Drawing_ColorFilter* colorFilter = OH_Drawing_ColorFilterCreateCompose(colorFilterOne, colorFilterTwo);
 

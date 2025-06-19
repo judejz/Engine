@@ -21,14 +21,14 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace {
-    constexpr uint32_t FRAME_RATE_30_HZ = 30;
-    constexpr uint32_t FRAME_RATE_60_HZ = 60;
-    constexpr uint32_t FRAME_RATE_90_HZ = 90;
-    constexpr uint32_t FRAME_RATE_120_HZ = 120;
-    constexpr uint32_t SLEEP_TIME_US = 100000;
-    constexpr int32_t EXEC_SUCCESS = 0;
-    constexpr int32_t SOLOIST_ERROR = -1;
-}
+constexpr uint32_t FRAME_RATE_30_HZ = 30;
+constexpr uint32_t FRAME_RATE_60_HZ = 60;
+constexpr uint32_t FRAME_RATE_90_HZ = 90;
+constexpr uint32_t FRAME_RATE_120_HZ = 120;
+constexpr uint32_t SLEEP_TIME_US = 100000;
+constexpr int32_t EXEC_SUCCESS = 0;
+constexpr int32_t SOLOIST_ERROR = -1;
+} // namespace
 class NativeDisplaySoloistTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -39,34 +39,26 @@ public:
     static inline OH_DisplaySoloist* nativeDisplaySoloist = nullptr;
 };
 
-void NativeDisplaySoloistTest::SetUpTestCase()
-{
-}
+void NativeDisplaySoloistTest::SetUpTestCase() {}
 
 void NativeDisplaySoloistTest::TearDownTestCase()
 {
     usleep(SLEEP_TIME_US);
 }
 
-void NativeDisplaySoloistTest::SetUp()
-{
-}
+void NativeDisplaySoloistTest::SetUp() {}
 
-void NativeDisplaySoloistTest::TearDown()
-{
-}
+void NativeDisplaySoloistTest::TearDown() {}
 
-static void OnVSync(long long timestamp, long long targetTimestamp, void* data)
-{
-}
+static void OnVSync(long long timestamp, long long targetTimestamp, void* data) {}
 
 namespace {
 /*
-* Function: OH_DisplaySoloist_Create
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_DisplaySoloist_Create by normal input
+ * Function: OH_DisplaySoloist_Create
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_DisplaySoloist_Create by normal input
  */
 HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_Create001, Function | MediumTest | Level2)
 {
@@ -76,11 +68,11 @@ HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_Create001, Function | Mediu
 }
 
 /*
-* Function: OH_DisplaySoloist_Start
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_DisplaySoloist_Start by abnormal input
+ * Function: OH_DisplaySoloist_Start
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_DisplaySoloist_Start by abnormal input
  */
 HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_Start001, Function | MediumTest | Level2)
 {
@@ -90,11 +82,11 @@ HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_Start001, Function | Medium
 }
 
 /*
-* Function: OH_DisplaySoloist_Start
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_DisplaySoloist_Start by normal input
+ * Function: OH_DisplaySoloist_Start
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_DisplaySoloist_Start by normal input
  */
 HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_Start002, Function | MediumTest | Level2)
 {
@@ -104,11 +96,11 @@ HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_Start002, Function | Medium
 }
 
 /*
-* Function: OH_DisplaySoloist_SetExpectedFrameRateRange
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_DisplaySoloist_SetExpectedFrameRateRange by abnormal input
+ * Function: OH_DisplaySoloist_SetExpectedFrameRateRange
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_DisplaySoloist_SetExpectedFrameRateRange by abnormal input
  */
 HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_SetExpectedFrameRateRange001, Function | MediumTest | Level2)
 {
@@ -120,11 +112,11 @@ HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_SetExpectedFrameRateRange00
 }
 
 /*
-* Function: OH_DisplaySoloist_SetExpectedFrameRateRange
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_DisplaySoloist_SetExpectedFrameRateRange by abnormal input
+ * Function: OH_DisplaySoloist_SetExpectedFrameRateRange
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_DisplaySoloist_SetExpectedFrameRateRange by abnormal input
  */
 HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_SetExpectedFrameRateRange002, Function | MediumTest | Level2)
 {
@@ -134,11 +126,11 @@ HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_SetExpectedFrameRateRange00
 }
 
 /*
-* Function: OH_DisplaySoloist_SetExpectedFrameRateRange
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_DisplaySoloist_SetExpectedFrameRateRange by normal input
+ * Function: OH_DisplaySoloist_SetExpectedFrameRateRange
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_DisplaySoloist_SetExpectedFrameRateRange by normal input
  */
 HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_SetExpectedFrameRateRange003, Function | MediumTest | Level2)
 {
@@ -148,11 +140,11 @@ HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_SetExpectedFrameRateRange00
 }
 
 /*
-* Function: OH_DisplaySoloist_Stop
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_DisplaySoloist_Stop by abnormal input
+ * Function: OH_DisplaySoloist_Stop
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_DisplaySoloist_Stop by abnormal input
  */
 HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_Stop001, Function | MediumTest | Level2)
 {
@@ -161,11 +153,11 @@ HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_Stop001, Function | MediumT
 }
 
 /*
-* Function: OH_DisplaySoloist_Stop
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_DisplaySoloist_Stop by normal input
+ * Function: OH_DisplaySoloist_Stop
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_DisplaySoloist_Stop by normal input
  */
 HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_Stop002, Function | MediumTest | Level2)
 {
@@ -174,11 +166,11 @@ HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_Stop002, Function | MediumT
 }
 
 /*
-* Function: OH_DisplaySoloist_Destroy
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_DisplaySoloist_Destroy by abnormal input
+ * Function: OH_DisplaySoloist_Destroy
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_DisplaySoloist_Destroy by abnormal input
  */
 HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_Destroy001, Function | MediumTest | Level2)
 {
@@ -187,11 +179,11 @@ HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_Destroy001, Function | Medi
 }
 
 /*
-* Function: OH_DisplaySoloist_Destroy
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OH_DisplaySoloist_Destroy by normal input
+ * Function: OH_DisplaySoloist_Destroy
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OH_DisplaySoloist_Destroy by normal input
  */
 HWTEST_F(NativeDisplaySoloistTest, OH_DisplaySoloist_Destroy002, Function | MediumTest | Level2)
 {

@@ -169,8 +169,8 @@ Size SvgSkiaImageObject::MeasureForImage(RefPtr<RenderImage> image)
 }
 
 void StaticImageObject::UploadToGpuForRender(const WeakPtr<PipelineBase>& context,
-    const UploadSuccessCallback& successCallback,
-    const FailedCallback& failedCallback, const Size& imageSize, bool forceResize, bool syncMode)
+    const UploadSuccessCallback& successCallback, const FailedCallback& failedCallback, const Size& imageSize,
+    bool forceResize, bool syncMode)
 {
 #ifndef USE_ROSEN_DRAWING
     auto task = [context, successCallback, failedCallback, imageSize, forceResize, skData = skData_,
@@ -225,7 +225,6 @@ void StaticImageObject::UploadToGpuForRender(const WeakPtr<PipelineBase>& contex
 #else
                             std::shared_ptr<RSImage> image, std::shared_ptr<RSData> compressData) {
 #endif
-
             if (!image && !compressData.get()) {
                 ImageProvider::ProccessUploadResult(taskExecutor, imageSource, imageSize, nullptr,
                     "Image data may be broken or absent in upload callback.");

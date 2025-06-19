@@ -20,20 +20,16 @@
 
 namespace DistributedDB {
 
-RdSingleVerNaturalStore::RdSingleVerNaturalStore()
-    : storageEngine_(nullptr),
-      notificationEventsRegistered_(false)
+RdSingleVerNaturalStore::RdSingleVerNaturalStore() : storageEngine_(nullptr), notificationEventsRegistered_(false)
 {
     LOGD("RdSingleVerNaturalStore Created");
 }
 
-RdSingleVerNaturalStore::~RdSingleVerNaturalStore()
-{
-}
+RdSingleVerNaturalStore::~RdSingleVerNaturalStore() {}
 
-GenericKvDBConnection *RdSingleVerNaturalStore::NewConnection(int &errCode)
+GenericKvDBConnection* RdSingleVerNaturalStore::NewConnection(int& errCode)
 {
-    RdSingleVerNaturalStoreConnection *connection = new (std::nothrow) RdSingleVerNaturalStoreConnection(this);
+    RdSingleVerNaturalStoreConnection* connection = new (std::nothrow) RdSingleVerNaturalStoreConnection(this);
     if (connection == nullptr) {
         errCode = -E_OUT_OF_MEMORY;
         return nullptr;
@@ -42,13 +38,13 @@ GenericKvDBConnection *RdSingleVerNaturalStore::NewConnection(int &errCode)
     return connection;
 }
 
-int RdSingleVerNaturalStore::GetAndInitStorageEngine(const KvDBProperties &kvDBProp)
+int RdSingleVerNaturalStore::GetAndInitStorageEngine(const KvDBProperties& kvDBProp)
 {
     int errCode = E_OK;
     {
         std::unique_lock<std::shared_mutex> lock(engineMutex_);
         storageEngine_ =
-            static_cast<RdSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(kvDBProp, errCode));
+            static_cast<RdSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(kvDBProp, errCode));
         if (storageEngine_ == nullptr) {
             return errCode;
         }
@@ -81,20 +77,20 @@ int RdSingleVerNaturalStore::RegisterNotification()
     return E_OK;
 }
 
-void RdSingleVerNaturalStore::ReleaseHandle(RdSingleVerStorageExecutor *&handle) const
+void RdSingleVerNaturalStore::ReleaseHandle(RdSingleVerStorageExecutor*& handle) const
 {
     if (handle == nullptr) {
         return;
     }
     if (storageEngine_ != nullptr) {
-        StorageExecutor *databaseHandle = handle;
+        StorageExecutor* databaseHandle = handle;
         storageEngine_->Recycle(databaseHandle);
         handle = nullptr;
     }
     engineMutex_.unlock_shared(); // unlock after handle used up
 }
 
-int RdSingleVerNaturalStore::TransObserverTypeToRegisterFunctionType(int observerType, RegisterFuncType &type) const
+int RdSingleVerNaturalStore::TransObserverTypeToRegisterFunctionType(int observerType, RegisterFuncType& type) const
 {
     static constexpr TransPair transMap[] = {
         { static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_PUT_EVENT),
@@ -108,7 +104,7 @@ int RdSingleVerNaturalStore::TransObserverTypeToRegisterFunctionType(int observe
     return E_OK;
 }
 
-int RdSingleVerNaturalStore::Open(const KvDBProperties &kvDBProp)
+int RdSingleVerNaturalStore::Open(const KvDBProperties& kvDBProp)
 {
     // Currently, Design for the consistency of directory and file setting secOption
     int errCode = ClearIncompleteDatabase(kvDBProp);
@@ -188,39 +184,39 @@ std::vector<uint8_t> RdSingleVerNaturalStore::GetIdentifier() const
 }
 
 // Get interface for syncer.
-IKvDBSyncInterface *RdSingleVerNaturalStore::GetSyncInterface()
+IKvDBSyncInterface* RdSingleVerNaturalStore::GetSyncInterface()
 {
     return nullptr;
 }
 
-int RdSingleVerNaturalStore::GetMetaData(const Key &key, Value &value) const
+int RdSingleVerNaturalStore::GetMetaData(const Key& key, Value& value) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerNaturalStore::PutMetaData(const Key &key, const Value &value, bool isInTransaction)
+int RdSingleVerNaturalStore::PutMetaData(const Key& key, const Value& value, bool isInTransaction)
 {
     return -E_NOT_SUPPORT;
 }
 
 // Delete multiple meta data records in a transaction.
-int RdSingleVerNaturalStore::DeleteMetaData(const std::vector<Key> &keys)
+int RdSingleVerNaturalStore::DeleteMetaData(const std::vector<Key>& keys)
 {
     return -E_NOT_SUPPORT;
 }
 
 // Delete multiple meta data records with key prefix in a transaction.
-int RdSingleVerNaturalStore::DeleteMetaDataByPrefixKey(const Key &keyPrefix) const
+int RdSingleVerNaturalStore::DeleteMetaDataByPrefixKey(const Key& keyPrefix) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerNaturalStore::GetAllMetaKeys(std::vector<Key> &keys) const
+int RdSingleVerNaturalStore::GetAllMetaKeys(std::vector<Key>& keys) const
 {
     return -E_NOT_SUPPORT;
 }
 
-void RdSingleVerNaturalStore::GetMaxTimestamp(Timestamp &stamp) const
+void RdSingleVerNaturalStore::GetMaxTimestamp(Timestamp& stamp) const
 {
     return;
 }
@@ -230,23 +226,22 @@ void RdSingleVerNaturalStore::SetMaxTimestamp(Timestamp timestamp)
     return;
 }
 
-int RdSingleVerNaturalStore::Rekey(const CipherPassword &passwd)
+int RdSingleVerNaturalStore::Rekey(const CipherPassword& passwd)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerNaturalStore::Export(const std::string &filePath, const CipherPassword &passwd)
+int RdSingleVerNaturalStore::Export(const std::string& filePath, const CipherPassword& passwd)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerNaturalStore::Import(const std::string &filePath, const CipherPassword &passwd)
+int RdSingleVerNaturalStore::Import(const std::string& filePath, const CipherPassword& passwd)
 {
     return -E_NOT_SUPPORT;
 }
 
-RdSingleVerStorageExecutor *RdSingleVerNaturalStore::GetHandle(bool isWrite, int &errCode,
-    OperatePerm perm) const
+RdSingleVerStorageExecutor* RdSingleVerNaturalStore::GetHandle(bool isWrite, int& errCode, OperatePerm perm) const
 {
     engineMutex_.lock_shared();
     if (storageEngine_ == nullptr) {
@@ -259,7 +254,7 @@ RdSingleVerStorageExecutor *RdSingleVerNaturalStore::GetHandle(bool isWrite, int
         LOGD("Find null storage engine");
         engineMutex_.unlock_shared(); // unlock when get handle failed.
     }
-    return static_cast<RdSingleVerStorageExecutor *>(handle);
+    return static_cast<RdSingleVerStorageExecutor*>(handle);
 }
 
 SchemaObject RdSingleVerNaturalStore::GetSchemaInfo() const
@@ -267,7 +262,7 @@ SchemaObject RdSingleVerNaturalStore::GetSchemaInfo() const
     return MyProp().GetSchema();
 }
 
-bool RdSingleVerNaturalStore::CheckCompatible(const std::string &schema, uint8_t type) const
+bool RdSingleVerNaturalStore::CheckCompatible(const std::string& schema, uint8_t type) const
 {
     return true;
 }
@@ -282,39 +277,37 @@ SchemaObject RdSingleVerNaturalStore::GetSchemaObject() const
     return MyProp().GetSchema();
 }
 
-const SchemaObject &RdSingleVerNaturalStore::GetSchemaObjectConstRef() const
+const SchemaObject& RdSingleVerNaturalStore::GetSchemaObjectConstRef() const
 {
     return MyProp().GetSchemaConstRef();
 }
 
-const KvDBProperties &RdSingleVerNaturalStore::GetDbProperties() const
+const KvDBProperties& RdSingleVerNaturalStore::GetDbProperties() const
 {
     return GetMyProperties();
 }
 
-int RdSingleVerNaturalStore::GetKvDBSize(const KvDBProperties &properties, uint64_t &size) const
+int RdSingleVerNaturalStore::GetKvDBSize(const KvDBProperties& properties, uint64_t& size) const
 {
     return -E_NOT_SUPPORT;
 }
 
-KvDBProperties &RdSingleVerNaturalStore::GetDbPropertyForUpdate()
+KvDBProperties& RdSingleVerNaturalStore::GetDbPropertyForUpdate()
 {
     return MyProp();
 }
 
-int RdSingleVerNaturalStore::InitDatabaseContext(const KvDBProperties &kvDBProp)
+int RdSingleVerNaturalStore::InitDatabaseContext(const KvDBProperties& kvDBProp)
 {
     OpenDbProperties option;
     InitDataBaseOption(kvDBProp, option);
 
-    StorageEngineAttr poolSize = {1, 1, 1, 16}; // at most 1 write 16 read.
+    StorageEngineAttr poolSize = { 1, 1, 1, 16 }; // at most 1 write 16 read.
 
-    storageEngine_->SetNotifiedCallback(
-        [&](int eventType, KvDBCommitNotifyFilterAbleData *committedData) {
-            auto commitData = static_cast<SingleVerNaturalStoreCommitNotifyData *>(committedData);
-            this->CommitAndReleaseNotifyData(commitData, true, eventType);
-        }
-    );
+    storageEngine_->SetNotifiedCallback([&](int eventType, KvDBCommitNotifyFilterAbleData* committedData) {
+        auto commitData = static_cast<SingleVerNaturalStoreCommitNotifyData*>(committedData);
+        this->CommitAndReleaseNotifyData(commitData, true, eventType);
+    });
 
     std::string identifier = kvDBProp.GetStringProp(KvDBProperties::IDENTIFIER_DATA, "");
     int errCode = storageEngine_->InitRdStorageEngine(poolSize, option, identifier);
@@ -324,7 +317,7 @@ int RdSingleVerNaturalStore::InitDatabaseContext(const KvDBProperties &kvDBProp)
     return errCode;
 }
 
-int RdSingleVerNaturalStore::RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier &notifier)
+int RdSingleVerNaturalStore::RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier& notifier)
 {
     return -E_NOT_SUPPORT;
 }
@@ -374,12 +367,12 @@ int RdSingleVerNaturalStore::CheckIntegrity() const
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerNaturalStore::GetCompressionAlgo(std::set<CompressAlgorithm> &algorithmSet) const
+int RdSingleVerNaturalStore::GetCompressionAlgo(std::set<CompressAlgorithm>& algorithmSet) const
 {
     return -E_NOT_SUPPORT;
 }
 
-void RdSingleVerNaturalStore::SetSendDataInterceptor(const PushDataInterceptor &interceptor)
+void RdSingleVerNaturalStore::SetSendDataInterceptor(const PushDataInterceptor& interceptor)
 {
     return;
 }
@@ -405,12 +398,12 @@ void RdSingleVerNaturalStore::WakeUpSyncer()
     return;
 }
 
-void RdSingleVerNaturalStore::CommitNotify(int notifyEvent, KvDBCommitNotifyFilterAbleData *data)
+void RdSingleVerNaturalStore::CommitNotify(int notifyEvent, KvDBCommitNotifyFilterAbleData* data)
 {
     GenericKvDB::CommitNotify(notifyEvent, data);
 }
 
-void RdSingleVerNaturalStore::InitDataBaseOption(const KvDBProperties &kvDBProp, OpenDbProperties &option)
+void RdSingleVerNaturalStore::InitDataBaseOption(const KvDBProperties& kvDBProp, OpenDbProperties& option)
 {
     option.uri = GetDatabasePath(kvDBProp);
     option.subdir = GetSubDirPath(kvDBProp);
@@ -431,8 +424,8 @@ void RdSingleVerNaturalStore::InitDataBaseOption(const KvDBProperties &kvDBProp,
 
     std::string config = "{";
     config += InitRdConfig() + R"(, )";
-    config += option.isHashTable ?
-        R"("bufferPoolPolicy": "BUF_PRIORITY_NORMAL")" : R"("bufferPoolPolicy": "BUF_PRIORITY_INDEX")";
+    config += option.isHashTable ? R"("bufferPoolPolicy": "BUF_PRIORITY_NORMAL")"
+                                 : R"("bufferPoolPolicy": "BUF_PRIORITY_INDEX")";
     config += R"(, "pageSize":)" + std::to_string(pageSize) + R"(, )";
     config += R"("bufferPoolSize":)" + std::to_string(cacheSize) + R"(, )";
     config += R"("redoPubBufSize":)" + std::to_string(cacheSize) + R"(, )";
@@ -441,7 +434,5 @@ void RdSingleVerNaturalStore::InitDataBaseOption(const KvDBProperties &kvDBProp,
     option.rdConfig = config;
 }
 
-void RdSingleVerNaturalStore::SetReceiveDataInterceptor(const DataInterceptor &interceptor)
-{
-}
+void RdSingleVerNaturalStore::SetReceiveDataInterceptor(const DataInterceptor& interceptor) {}
 } // namespace DistributedDB

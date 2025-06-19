@@ -23,12 +23,13 @@ namespace Media {
 class ImageDataStatistics {
 public:
     ImageDataStatistics() = delete;
-    explicit ImageDataStatistics(const std::string &title);
-    explicit ImageDataStatistics(const char *fmt, ...);
+    explicit ImageDataStatistics(const std::string& title);
+    explicit ImageDataStatistics(const char* fmt, ...);
     ~ImageDataStatistics();
     void SetRequestMemory(uint32_t size);
     void AddTitle(const std::string title);
-    void AddTitle(const char *fmt, ...);
+    void AddTitle(const char* fmt, ...);
+
 private:
     std::string title_;
     uint64_t startTime_;

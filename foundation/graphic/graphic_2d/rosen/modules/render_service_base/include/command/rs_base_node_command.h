@@ -52,12 +52,11 @@ ADD_COMMAND(RSBaseNodeMoveChild,
     ARG(BASE_NODE, BASE_NODE_MOVE_CHILD, BaseNodeCommandHelper::MoveChild, NodeId, NodeId, int32_t))
 ADD_COMMAND(
     RSBaseNodeRemoveChild, ARG(BASE_NODE, BASE_NODE_REMOVE_CHILD, BaseNodeCommandHelper::RemoveChild, NodeId, NodeId))
-ADD_COMMAND(
-    RSBaseNodeAddCrossParentChild, ARG(BASE_NODE, BASE_NODE_ADD_CROSS_PARENT_CHILD,
-    BaseNodeCommandHelper::AddCrossParentChild, NodeId, NodeId, int32_t))
+ADD_COMMAND(RSBaseNodeAddCrossParentChild, ARG(BASE_NODE, BASE_NODE_ADD_CROSS_PARENT_CHILD,
+                                               BaseNodeCommandHelper::AddCrossParentChild, NodeId, NodeId, int32_t))
 ADD_COMMAND(
     RSBaseNodeRemoveCrossParentChild, ARG(BASE_NODE, BASE_NODE_REMOVE_CROSS_PARENT_CHILD,
-    BaseNodeCommandHelper::RemoveCrossParentChild, NodeId, NodeId, NodeId))
+                                          BaseNodeCommandHelper::RemoveCrossParentChild, NodeId, NodeId, NodeId))
 ADD_COMMAND(
     RSBaseNodeRemoveFromTree, ARG(BASE_NODE, BASE_NODE_REMOVE_FROM_TREE, BaseNodeCommandHelper::RemoveFromTree, NodeId))
 ADD_COMMAND(

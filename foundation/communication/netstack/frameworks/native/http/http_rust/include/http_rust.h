@@ -16,7 +16,7 @@
 #define NETSTACK_HTTP_RUST_H
 
 namespace OHOS::NetStack::Http {
-using RequestCallback = std::function<void(int32_t errorNumber, const Response &response)>;
+using RequestCallback = std::function<void(int32_t errorNumber, const Response& response)>;
 
 class HttpRust final {
 public:
@@ -24,9 +24,9 @@ public:
 
     ~HttpRust() = default;
 
-    int32_t SyncRunRequest(const RequestOptions &options, Response &response);
+    int32_t SyncRunRequest(const RequestOptions& options, Response& response);
 
-    void AsyncRunRequest(const RequestOptions &options, const RequestCallback &callback);
+    void AsyncRunRequest(const RequestOptions& options, const RequestCallback& callback);
 
 private:
     static std::atomic_bool initialized_;

@@ -35,20 +35,20 @@ class RSB_EXPORT RSPropertiesPainter {
 public:
     static void SetBgAntiAlias(bool forceBgAntiAlias);
     static bool GetBgAntiAlias();
-    static void DrawBackground(const RSProperties& properties, RSPaintFilterCanvas& canvas,
-        bool isAntiAlias = true, bool isSurfaceView = false);
-    static void GetShadowDirtyRect(RectI& dirtyShadow, const RSProperties& properties,
-        const RRect* rrect = nullptr, bool isAbsCoordinate = true, bool radiusInclude = true);
-    static void GetForegroundEffectDirtyRect(RectI& dirtyForegroundEffect,
-        const RSProperties& properties, const bool isAbsCoordinate = true);
+    static void DrawBackground(const RSProperties& properties, RSPaintFilterCanvas& canvas, bool isAntiAlias = true,
+        bool isSurfaceView = false);
+    static void GetShadowDirtyRect(RectI& dirtyShadow, const RSProperties& properties, const RRect* rrect = nullptr,
+        bool isAbsCoordinate = true, bool radiusInclude = true);
+    static void GetForegroundEffectDirtyRect(
+        RectI& dirtyForegroundEffect, const RSProperties& properties, const bool isAbsCoordinate = true);
     static void DrawShadow(const RSProperties& properties, RSPaintFilterCanvas& canvas, const RRect* rrect = nullptr);
     static int GetAndResetBlurCnt();
-    static void GetOutlineDirtyRect(RectI& dirtyOutline,
-        const RSProperties& properties, const bool isAbsCoordinate = true);
+    static void GetOutlineDirtyRect(
+        RectI& dirtyOutline, const RSProperties& properties, const bool isAbsCoordinate = true);
     static void GetDarkColor(RSColor& color);
     // todo: doublecheck if calculate correct
-    static void GetPixelStretchDirtyRect(RectI& dirtyPixelStretch,
-        const RSProperties& properties, const bool isAbsCoordinate = true);
+    static void GetPixelStretchDirtyRect(
+        RectI& dirtyPixelStretch, const RSProperties& properties, const bool isAbsCoordinate = true);
     static void DrawPixelStretch(const RSProperties& properties, RSPaintFilterCanvas& canvas);
     static void DrawForegroundEffect(const RSProperties& properties, RSPaintFilterCanvas& canvas);
     static void ApplyBackgroundEffect(const RSProperties& properties, RSPaintFilterCanvas& canvas);
@@ -98,10 +98,10 @@ public:
 
 private:
     static void ApplyBackgroundEffectFallback(const RSProperties& properties, RSPaintFilterCanvas& canvas);
-    static RRect GetRRectForDrawingBorder(const RSProperties& properties, const std::shared_ptr<RSBorder>& border,
-        const bool isOutline);
-    static RRect GetInnerRRectForDrawingBorder(const RSProperties& properties, const std::shared_ptr<RSBorder>& border,
-        const bool isOutline);
+    static RRect GetRRectForDrawingBorder(
+        const RSProperties& properties, const std::shared_ptr<RSBorder>& border, const bool isOutline);
+    static RRect GetInnerRRectForDrawingBorder(
+        const RSProperties& properties, const std::shared_ptr<RSBorder>& border, const bool isOutline);
     static void ClipVisibleCanvas(const RSProperties& properties, RSPaintFilterCanvas& canvas);
     static void DrawColorfulShadowInner(
         const RSProperties& properties, RSPaintFilterCanvas& canvas, Drawing::Path& path);
@@ -120,8 +120,8 @@ private:
         float lightUpDeg, std::shared_ptr<Drawing::ShaderEffect> imageShader);
     static std::shared_ptr<Drawing::ShaderEffect> MakeDynamicDimShader(
         float dynamicDimDeg, std::shared_ptr<Drawing::ShaderEffect> imageShader);
-    static std::shared_ptr<Drawing::ShaderEffect> MakeBinarizationShader(float low, float high,
-        float thresholdLow, float thresholdHigh, std::shared_ptr<Drawing::ShaderEffect> imageShader);
+    static std::shared_ptr<Drawing::ShaderEffect> MakeBinarizationShader(float low, float high, float thresholdLow,
+        float thresholdHigh, std::shared_ptr<Drawing::ShaderEffect> imageShader);
     static std::shared_ptr<Drawing::RuntimeEffect> MakeGreyAdjustmentEffect();
 
     static void DrawBorderBase(const RSProperties& properties, Drawing::Canvas& canvas,

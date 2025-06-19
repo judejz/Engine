@@ -24,9 +24,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-int32_t LoadSinkAdapter(const char *device, const char *deviceNetworkId, struct RendererSinkAdapter **sinkAdapter);
-int32_t UnLoadSinkAdapter(struct RendererSinkAdapter *sinkAdapter);
-const char *GetDeviceClass(int32_t deviceClass);
+int32_t LoadSinkAdapter(const char* device, const char* deviceNetworkId, struct RendererSinkAdapter** sinkAdapter);
+int32_t UnLoadSinkAdapter(struct RendererSinkAdapter* sinkAdapter);
+const char* GetDeviceClass(int32_t deviceClass);
 #ifdef __cplusplus
 }
 #endif

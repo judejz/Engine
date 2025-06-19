@@ -29,15 +29,11 @@ using namespace RecorderTestParam;
 
 namespace OHOS {
 namespace Media {
-RecorderSetFileSplitDurationFuzzer::RecorderSetFileSplitDurationFuzzer()
-{
-}
+RecorderSetFileSplitDurationFuzzer::RecorderSetFileSplitDurationFuzzer() {}
 
-RecorderSetFileSplitDurationFuzzer::~RecorderSetFileSplitDurationFuzzer()
-{
-}
+RecorderSetFileSplitDurationFuzzer::~RecorderSetFileSplitDurationFuzzer() {}
 
-bool RecorderSetFileSplitDurationFuzzer::FuzzRecorderSetFileSplitDuration(uint8_t *data, size_t size)
+bool RecorderSetFileSplitDurationFuzzer::FuzzRecorderSetFileSplitDuration(uint8_t* data, size_t size)
 {
     constexpr int32_t fileSplitTypeList = 4;
     constexpr int32_t audioFps = 30;
@@ -69,17 +65,17 @@ bool RecorderSetFileSplitDurationFuzzer::FuzzRecorderSetFileSplitDuration(uint8_
             FileSplitType::FILE_SPLIT_NORMAL,
             FileSplitType::FILE_SPLIT_BUTT,
         };
-        int32_t  indexValue = *reinterpret_cast<int32_t *>(data) % (fileSplitTypeList);
+        int32_t indexValue = *reinterpret_cast<int32_t*>(data) % (fileSplitTypeList);
 
-        TestRecorder::SetFileSplitDuration(fileSplitType[indexValue],
-            timestampValue, durationValue, g_videoRecorderConfig);
+        TestRecorder::SetFileSplitDuration(
+            fileSplitType[indexValue], timestampValue, durationValue, g_videoRecorderConfig);
     }
     close(g_videoRecorderConfig.outputFd);
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzTestRecorderSetFileSplitDuration(uint8_t *data, size_t size)
+bool FuzzTestRecorderSetFileSplitDuration(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -91,10 +87,10 @@ bool FuzzTestRecorderSetFileSplitDuration(uint8_t *data, size_t size)
     RecorderSetFileSplitDurationFuzzer testRecorder;
     return testRecorder.FuzzRecorderSetFileSplitDuration(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestRecorderSetFileSplitDuration(data, size);

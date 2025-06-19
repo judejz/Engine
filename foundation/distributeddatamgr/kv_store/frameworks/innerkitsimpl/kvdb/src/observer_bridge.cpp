@@ -16,10 +16,9 @@
 #include "kvdb_service_client.h"
 #include "kvstore_observer_client.h"
 namespace OHOS::DistributedKv {
-ObserverBridge::ObserverBridge(AppId appId, StoreId store, std::shared_ptr<Observer> observer, const Convertor &cvt)
+ObserverBridge::ObserverBridge(AppId appId, StoreId store, std::shared_ptr<Observer> observer, const Convertor& cvt)
     : appId_(std::move(appId)), storeId_(std::move(store)), observer_(std::move(observer)), convert_(cvt)
-{
-}
+{}
 
 ObserverBridge::~ObserverBridge()
 {
@@ -76,7 +75,7 @@ Status ObserverBridge::UnregisterRemoteObserver(uint32_t realType)
     return status;
 }
 
-void ObserverBridge::OnChange(const DBChangedData &data)
+void ObserverBridge::OnChange(const DBChangedData& data)
 {
     std::string deviceId;
     auto inserted = ConvertDB(data.GetEntriesInserted(), deviceId, convert_);
@@ -86,12 +85,11 @@ void ObserverBridge::OnChange(const DBChangedData &data)
     observer_->OnChange(notice);
 }
 
-ObserverBridge::ObserverClient::ObserverClient(std::shared_ptr<Observer> observer, const Convertor &cvt)
+ObserverBridge::ObserverClient::ObserverClient(std::shared_ptr<Observer> observer, const Convertor& cvt)
     : KvStoreObserverClient(observer), convert_(cvt)
-{
-}
+{}
 
-void ObserverBridge::ObserverClient::OnChange(const ChangeNotification &data)
+void ObserverBridge::ObserverClient::OnChange(const ChangeNotification& data)
 {
     if ((realType_ & SUBSCRIBE_TYPE_REMOTE) != SUBSCRIBE_TYPE_REMOTE) {
         return;
@@ -104,7 +102,7 @@ void ObserverBridge::ObserverClient::OnChange(const ChangeNotification &data)
     KvStoreObserverClient::OnChange(notice);
 }
 
-void ObserverBridge::ObserverClient::OnChange(const DataOrigin &origin, Keys &&keys)
+void ObserverBridge::ObserverClient::OnChange(const DataOrigin& origin, Keys&& keys)
 {
     if ((realType_ & SUBSCRIBE_TYPE_CLOUD) != SUBSCRIBE_TYPE_CLOUD) {
         return;
@@ -113,12 +111,12 @@ void ObserverBridge::ObserverClient::OnChange(const DataOrigin &origin, Keys &&k
 }
 
 template<class T>
-std::vector<Entry> ObserverBridge::ConvertDB(const T &dbEntries, std::string &deviceId, const Convertor &convert)
+std::vector<Entry> ObserverBridge::ConvertDB(const T& dbEntries, std::string& deviceId, const Convertor& convert)
 {
     std::vector<Entry> entries(dbEntries.size());
     auto it = entries.begin();
-    for (const auto &dbEntry : dbEntries) {
-        Entry &entry = *it;
+    for (const auto& dbEntry : dbEntries) {
+        Entry& entry = *it;
         entry.key = convert.ToKey(DBKey(dbEntry.key), deviceId);
         entry.value = dbEntry.value;
         ++it;

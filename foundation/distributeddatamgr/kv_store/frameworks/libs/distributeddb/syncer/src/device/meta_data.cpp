@@ -30,16 +30,12 @@
 
 namespace DistributedDB {
 namespace {
-    // store local timeoffset;this is a special key;
-    constexpr const char *CLIENT_ID_PREFIX_KEY = "clientId";
-    constexpr const char *LOCAL_META_DATA_KEY = "localMetaData";
-}
+// store local timeoffset;this is a special key;
+constexpr const char* CLIENT_ID_PREFIX_KEY = "clientId";
+constexpr const char* LOCAL_META_DATA_KEY = "localMetaData";
+} // namespace
 
-Metadata::Metadata()
-    : localTimeOffset_(0),
-      naturalStoragePtr_(nullptr),
-      lastLocalTime_(0)
-{}
+Metadata::Metadata() : localTimeOffset_(0), naturalStoragePtr_(nullptr), lastLocalTime_(0) {}
 
 Metadata::~Metadata()
 {
@@ -75,7 +71,7 @@ int Metadata::Initialize(ISyncInterface* storage)
     return LoadAllMetadata();
 }
 
-int Metadata::SaveTimeOffset(const DeviceID &deviceId, TimeOffset inValue)
+int Metadata::SaveTimeOffset(const DeviceID& deviceId, TimeOffset inValue)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -86,7 +82,7 @@ int Metadata::SaveTimeOffset(const DeviceID &deviceId, TimeOffset inValue)
     return SaveMetaDataValue(deviceId, metadata);
 }
 
-void Metadata::GetTimeOffset(const DeviceID &deviceId, TimeOffset &outValue)
+void Metadata::GetTimeOffset(const DeviceID& deviceId, TimeOffset& outValue)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -94,7 +90,7 @@ void Metadata::GetTimeOffset(const DeviceID &deviceId, TimeOffset &outValue)
     outValue = metadata.timeOffset;
 }
 
-void Metadata::GetLocalWaterMark(const DeviceID &deviceId, uint64_t &outValue)
+void Metadata::GetLocalWaterMark(const DeviceID& deviceId, uint64_t& outValue)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -102,7 +98,7 @@ void Metadata::GetLocalWaterMark(const DeviceID &deviceId, uint64_t &outValue)
     outValue = metadata.localWaterMark;
 }
 
-int Metadata::SaveLocalWaterMark(const DeviceID &deviceId, uint64_t inValue)
+int Metadata::SaveLocalWaterMark(const DeviceID& deviceId, uint64_t inValue)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -112,7 +108,7 @@ int Metadata::SaveLocalWaterMark(const DeviceID &deviceId, uint64_t inValue)
     return SaveMetaDataValue(deviceId, metadata);
 }
 
-void Metadata::GetPeerWaterMark(const DeviceID &deviceId, uint64_t &outValue, bool isNeedHash)
+void Metadata::GetPeerWaterMark(const DeviceID& deviceId, uint64_t& outValue, bool isNeedHash)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -120,7 +116,7 @@ void Metadata::GetPeerWaterMark(const DeviceID &deviceId, uint64_t &outValue, bo
     outValue = metadata.peerWaterMark;
 }
 
-int Metadata::SavePeerWaterMark(const DeviceID &deviceId, uint64_t inValue, bool isNeedHash)
+int Metadata::SavePeerWaterMark(const DeviceID& deviceId, uint64_t inValue, bool isNeedHash)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -153,12 +149,12 @@ TimeOffset Metadata::GetLocalTimeOffset() const
     return localTimeOffset;
 }
 
-int Metadata::EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash)
+int Metadata::EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash)
 {
     return EraseDeviceWaterMark(deviceId, isNeedHash, "");
 }
 
-int Metadata::EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash, const std::string &tableName)
+int Metadata::EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash, const std::string& tableName)
 {
     // reload meta data again
     (void)LoadAllMetadata();
@@ -200,7 +196,7 @@ Timestamp Metadata::GetLastLocalTime() const
     return lastLocalTime_;
 }
 
-int Metadata::SaveMetaDataValue(const DeviceID &deviceId, const MetaDataValue &inValue, bool isNeedHash)
+int Metadata::SaveMetaDataValue(const DeviceID& deviceId, const MetaDataValue& inValue, bool isNeedHash)
 {
     std::vector<uint8_t> value;
     int errCode = SerializeMetaData(inValue, value);
@@ -221,14 +217,14 @@ int Metadata::SaveMetaDataValue(const DeviceID &deviceId, const MetaDataValue &i
     return E_OK;
 }
 
-void Metadata::GetMetaDataValue(const DeviceID &deviceId, MetaDataValue &outValue, bool isNeedHash)
+void Metadata::GetMetaDataValue(const DeviceID& deviceId, MetaDataValue& outValue, bool isNeedHash)
 {
     DeviceID hashDeviceId;
     GetHashDeviceId(deviceId, hashDeviceId, isNeedHash);
     GetMetadataFromMap(hashDeviceId, outValue);
 }
 
-int Metadata::SerializeMetaData(const MetaDataValue &inValue, std::vector<uint8_t> &outValue)
+int Metadata::SerializeMetaData(const MetaDataValue& inValue, std::vector<uint8_t>& outValue)
 {
     outValue.resize(sizeof(MetaDataValue));
     errno_t err = memcpy_s(outValue.data(), outValue.size(), &inValue, sizeof(MetaDataValue));
@@ -238,7 +234,7 @@ int Metadata::SerializeMetaData(const MetaDataValue &inValue, std::vector<uint8_
     return E_OK;
 }
 
-int Metadata::DeSerializeMetaData(const std::vector<uint8_t> &inValue, MetaDataValue &outValue)
+int Metadata::DeSerializeMetaData(const std::vector<uint8_t>& inValue, MetaDataValue& outValue)
 {
     if (inValue.empty()) {
         return -E_INVALID_ARGS;
@@ -250,7 +246,7 @@ int Metadata::DeSerializeMetaData(const std::vector<uint8_t> &inValue, MetaDataV
     return E_OK;
 }
 
-int Metadata::GetMetadataFromDb(const std::vector<uint8_t> &key, std::vector<uint8_t> &outValue) const
+int Metadata::GetMetadataFromDb(const std::vector<uint8_t>& key, std::vector<uint8_t>& outValue) const
 {
     if (naturalStoragePtr_ == nullptr) {
         return -E_INVALID_DB;
@@ -258,7 +254,7 @@ int Metadata::GetMetadataFromDb(const std::vector<uint8_t> &key, std::vector<uin
     return naturalStoragePtr_->GetMetaData(key, outValue);
 }
 
-int Metadata::SetMetadataToDb(const std::vector<uint8_t> &key, const std::vector<uint8_t> &inValue)
+int Metadata::SetMetadataToDb(const std::vector<uint8_t>& key, const std::vector<uint8_t>& inValue)
 {
     if (naturalStoragePtr_ == nullptr) {
         return -E_INVALID_DB;
@@ -266,12 +262,12 @@ int Metadata::SetMetadataToDb(const std::vector<uint8_t> &key, const std::vector
     return naturalStoragePtr_->PutMetaData(key, inValue, false);
 }
 
-void Metadata::PutMetadataToMap(const DeviceID &deviceId, const MetaDataValue &value)
+void Metadata::PutMetadataToMap(const DeviceID& deviceId, const MetaDataValue& value)
 {
     metadataMap_[deviceId] = value;
 }
 
-void Metadata::GetMetadataFromMap(const DeviceID &deviceId, MetaDataValue &outValue)
+void Metadata::GetMetadataFromMap(const DeviceID& deviceId, MetaDataValue& outValue)
 {
     if (metadataMap_.find(deviceId) == metadataMap_.end() && RuntimeContext::GetInstance()->IsTimeChanged()) {
         metadataMap_[deviceId].syncMark = static_cast<uint64_t>(SyncMark::SYNC_MARK_TIME_CHANGE);
@@ -279,7 +275,7 @@ void Metadata::GetMetadataFromMap(const DeviceID &deviceId, MetaDataValue &outVa
     outValue = metadataMap_[deviceId];
 }
 
-int64_t Metadata::StringToLong(const std::vector<uint8_t> &value) const
+int64_t Metadata::StringToLong(const std::vector<uint8_t>& value) const
 {
     std::string valueString(value.begin(), value.end());
     int64_t longData = std::strtoll(valueString.c_str(), nullptr, DBConstant::STR_TO_LL_BY_DEVALUE);
@@ -287,7 +283,7 @@ int64_t Metadata::StringToLong(const std::vector<uint8_t> &value) const
     return longData;
 }
 
-int Metadata::GetAllMetadataKey(std::vector<std::vector<uint8_t>> &keys)
+int Metadata::GetAllMetadataKey(std::vector<std::vector<uint8_t>>& keys)
 {
     if (naturalStoragePtr_ == nullptr) {
         return -E_INVALID_DB;
@@ -296,7 +292,7 @@ int Metadata::GetAllMetadataKey(std::vector<std::vector<uint8_t>> &keys)
 }
 
 namespace {
-bool IsMetaDataKey(const Key &inKey, const std::string &expectPrefix)
+bool IsMetaDataKey(const Key& inKey, const std::string& expectPrefix)
 {
     if (inKey.size() < expectPrefix.size()) {
         return false;
@@ -307,7 +303,7 @@ bool IsMetaDataKey(const Key &inKey, const std::string &expectPrefix)
     }
     return true;
 }
-}
+} // namespace
 
 int Metadata::LoadAllMetadata()
 {
@@ -319,7 +315,7 @@ int Metadata::LoadAllMetadata()
     }
 
     std::vector<std::vector<uint8_t>> querySyncIds;
-    for (const auto &deviceId : metaDataKeys) {
+    for (const auto& deviceId : metaDataKeys) {
         if (IsMetaDataKey(deviceId, DBConstant::DEVICEID_PREFIX_KEY)) {
             errCode = LoadDeviceIdDataToMap(deviceId);
             if (errCode != E_OK) {
@@ -341,7 +337,7 @@ int Metadata::LoadAllMetadata()
     return InitLocalMetaData();
 }
 
-int Metadata::LoadDeviceIdDataToMap(const Key &key)
+int Metadata::LoadDeviceIdDataToMap(const Key& key)
 {
     std::vector<uint8_t> value;
     int errCode = GetMetadataFromDb(key, value);
@@ -359,7 +355,7 @@ int Metadata::LoadDeviceIdDataToMap(const Key &key)
     return errCode;
 }
 
-void Metadata::GetHashDeviceId(const DeviceID &deviceId, DeviceID &hashDeviceId, bool isNeedHash)
+void Metadata::GetHashDeviceId(const DeviceID& deviceId, DeviceID& hashDeviceId, bool isNeedHash)
 {
     if (!isNeedHash) {
         hashDeviceId = DBConstant::DEVICEID_PREFIX_KEY + deviceId;
@@ -373,8 +369,7 @@ void Metadata::GetHashDeviceId(const DeviceID &deviceId, DeviceID &hashDeviceId,
     }
 }
 
-int Metadata::GetRecvQueryWaterMark(const std::string &queryIdentify,
-    const std::string &deviceId, WaterMark &waterMark)
+int Metadata::GetRecvQueryWaterMark(const std::string& queryIdentify, const std::string& deviceId, WaterMark& waterMark)
 {
     QueryWaterMark queryWaterMark;
     int errCode = querySyncWaterMarkHelper_.GetQueryWaterMark(queryIdentify, deviceId, queryWaterMark);
@@ -387,14 +382,14 @@ int Metadata::GetRecvQueryWaterMark(const std::string &queryIdentify,
     return E_OK;
 }
 
-int Metadata::SetRecvQueryWaterMark(const std::string &queryIdentify,
-    const std::string &deviceId, const WaterMark &waterMark)
+int Metadata::SetRecvQueryWaterMark(
+    const std::string& queryIdentify, const std::string& deviceId, const WaterMark& waterMark)
 {
     return querySyncWaterMarkHelper_.SetRecvQueryWaterMark(queryIdentify, deviceId, waterMark);
 }
 
-int Metadata::GetSendQueryWaterMark(const std::string &queryIdentify,
-    const std::string &deviceId, WaterMark &waterMark, bool isAutoLift)
+int Metadata::GetSendQueryWaterMark(
+    const std::string& queryIdentify, const std::string& deviceId, WaterMark& waterMark, bool isAutoLift)
 {
     QueryWaterMark queryWaterMark;
     int errCode = querySyncWaterMarkHelper_.GetQueryWaterMark(queryIdentify, deviceId, queryWaterMark);
@@ -411,13 +406,13 @@ int Metadata::GetSendQueryWaterMark(const std::string &queryIdentify,
     return E_OK;
 }
 
-int Metadata::SetSendQueryWaterMark(const std::string &queryIdentify,
-    const std::string &deviceId, const WaterMark &waterMark)
+int Metadata::SetSendQueryWaterMark(
+    const std::string& queryIdentify, const std::string& deviceId, const WaterMark& waterMark)
 {
     return querySyncWaterMarkHelper_.SetSendQueryWaterMark(queryIdentify, deviceId, waterMark);
 }
 
-int Metadata::GetLastQueryTime(const std::string &queryIdentify, const std::string &deviceId, Timestamp &timestamp)
+int Metadata::GetLastQueryTime(const std::string& queryIdentify, const std::string& deviceId, Timestamp& timestamp)
 {
     QueryWaterMark queryWaterMark;
     int errCode = querySyncWaterMarkHelper_.GetQueryWaterMark(queryIdentify, deviceId, queryWaterMark);
@@ -428,13 +423,13 @@ int Metadata::GetLastQueryTime(const std::string &queryIdentify, const std::stri
     return E_OK;
 }
 
-int Metadata::SetLastQueryTime(const std::string &queryIdentify, const std::string &deviceId,
-    const Timestamp &timestamp)
+int Metadata::SetLastQueryTime(
+    const std::string& queryIdentify, const std::string& deviceId, const Timestamp& timestamp)
 {
     return querySyncWaterMarkHelper_.SetLastQueryTime(queryIdentify, deviceId, timestamp);
 }
 
-int Metadata::GetSendDeleteSyncWaterMark(const DeviceID &deviceId, WaterMark &waterMark, bool isAutoLift)
+int Metadata::GetSendDeleteSyncWaterMark(const DeviceID& deviceId, WaterMark& waterMark, bool isAutoLift)
 {
     DeleteWaterMark deleteWaterMark;
     int errCode = querySyncWaterMarkHelper_.GetDeleteSyncWaterMark(deviceId, deleteWaterMark);
@@ -451,12 +446,12 @@ int Metadata::GetSendDeleteSyncWaterMark(const DeviceID &deviceId, WaterMark &wa
     return E_OK;
 }
 
-int Metadata::SetSendDeleteSyncWaterMark(const DeviceID &deviceId, const WaterMark &waterMark)
+int Metadata::SetSendDeleteSyncWaterMark(const DeviceID& deviceId, const WaterMark& waterMark)
 {
     return querySyncWaterMarkHelper_.SetSendDeleteSyncWaterMark(deviceId, waterMark);
 }
 
-int Metadata::GetRecvDeleteSyncWaterMark(const DeviceID &deviceId, WaterMark &waterMark)
+int Metadata::GetRecvDeleteSyncWaterMark(const DeviceID& deviceId, WaterMark& waterMark)
 {
     DeleteWaterMark deleteWaterMark;
     int errCode = querySyncWaterMarkHelper_.GetDeleteSyncWaterMark(deviceId, deleteWaterMark);
@@ -469,17 +464,17 @@ int Metadata::GetRecvDeleteSyncWaterMark(const DeviceID &deviceId, WaterMark &wa
     return E_OK;
 }
 
-int Metadata::SetRecvDeleteSyncWaterMark(const DeviceID &deviceId, const WaterMark &waterMark, bool isNeedHash)
+int Metadata::SetRecvDeleteSyncWaterMark(const DeviceID& deviceId, const WaterMark& waterMark, bool isNeedHash)
 {
     return querySyncWaterMarkHelper_.SetRecvDeleteSyncWaterMark(deviceId, waterMark, isNeedHash);
 }
 
-int Metadata::ResetRecvQueryWaterMark(const DeviceID &deviceId, const std::string &tableName, bool isNeedHash)
+int Metadata::ResetRecvQueryWaterMark(const DeviceID& deviceId, const std::string& tableName, bool isNeedHash)
 {
     return querySyncWaterMarkHelper_.ResetRecvQueryWaterMark(deviceId, tableName, isNeedHash);
 }
 
-void Metadata::GetDbCreateTime(const DeviceID &deviceId, uint64_t &outValue)
+void Metadata::GetDbCreateTime(const DeviceID& deviceId, uint64_t& outValue)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -494,7 +489,7 @@ void Metadata::GetDbCreateTime(const DeviceID &deviceId, uint64_t &outValue)
     LOGI("Metadata::GetDbCreateTime, not found dev = %s dbCreateTime", STR_MASK(deviceId));
 }
 
-int Metadata::SetDbCreateTime(const DeviceID &deviceId, uint64_t inValue, bool isNeedHash)
+int Metadata::SetDbCreateTime(const DeviceID& deviceId, uint64_t inValue, bool isNeedHash)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -504,8 +499,8 @@ int Metadata::SetDbCreateTime(const DeviceID &deviceId, uint64_t inValue, bool i
         metadata = metadataMap_[hashDeviceId];
         if (metadata.dbCreateTime != 0 && metadata.dbCreateTime != inValue) {
             metadata.clearDeviceDataMark = REMOVE_DEVICE_DATA_MARK;
-            LOGI("Metadata::SetDbCreateTime,set clear data mark,dev=%s,dbCreateTime=%" PRIu64,
-                STR_MASK(deviceId), inValue);
+            LOGI("Metadata::SetDbCreateTime,set clear data mark,dev=%s,dbCreateTime=%" PRIu64, STR_MASK(deviceId),
+                inValue);
         }
         if (metadata.dbCreateTime == 0) {
             LOGI("Metadata::SetDbCreateTime,update dev=%s,dbCreateTime=%" PRIu64, STR_MASK(deviceId), inValue);
@@ -515,7 +510,7 @@ int Metadata::SetDbCreateTime(const DeviceID &deviceId, uint64_t inValue, bool i
     return SaveMetaDataValue(deviceId, metadata);
 }
 
-int Metadata::ResetMetaDataAfterRemoveData(const DeviceID &deviceId)
+int Metadata::ResetMetaDataAfterRemoveData(const DeviceID& deviceId)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -529,7 +524,7 @@ int Metadata::ResetMetaDataAfterRemoveData(const DeviceID &deviceId)
     return -E_NOT_FOUND;
 }
 
-void Metadata::GetRemoveDataMark(const DeviceID &deviceId, uint64_t &outValue)
+void Metadata::GetRemoveDataMark(const DeviceID& deviceId, uint64_t& outValue)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -543,7 +538,7 @@ void Metadata::GetRemoveDataMark(const DeviceID &deviceId, uint64_t &outValue)
     outValue = 0;
 }
 
-uint64_t Metadata::GetQueryLastTimestamp(const DeviceID &deviceId, const std::string &queryId) const
+uint64_t Metadata::GetQueryLastTimestamp(const DeviceID& deviceId, const std::string& queryId) const
 {
     std::vector<uint8_t> key;
     std::vector<uint8_t> value;
@@ -573,7 +568,7 @@ uint64_t Metadata::GetQueryLastTimestamp(const DeviceID &deviceId, const std::st
     return StringToLong(value);
 }
 
-void Metadata::RemoveQueryFromRecordSet(const DeviceID &deviceId, const std::string &queryId)
+void Metadata::RemoveQueryFromRecordSet(const DeviceID& deviceId, const std::string& queryId)
 {
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
     std::string hashqueryId = DBConstant::SUBSCRIBE_QUERY_PREFIX + DBCommon::TransferHashString(queryId);
@@ -583,7 +578,7 @@ void Metadata::RemoveQueryFromRecordSet(const DeviceID &deviceId, const std::str
     }
 }
 
-int Metadata::SaveClientId(const std::string &deviceId, const std::string &clientId)
+int Metadata::SaveClientId(const std::string& deviceId, const std::string& clientId)
 {
     {
         // already save in cache
@@ -608,7 +603,7 @@ int Metadata::SaveClientId(const std::string &deviceId, const std::string &clien
     return E_OK;
 }
 
-int Metadata::GetHashDeviceId(const std::string &clientId, std::string &hashDevId) const
+int Metadata::GetHashDeviceId(const std::string& clientId, std::string& hashDevId) const
 {
     // don't use cache here avoid invalid cache
     std::string keyStr;
@@ -639,7 +634,7 @@ void Metadata::UnlockWaterMark() const
     waterMarkMutex_.unlock();
 }
 
-int Metadata::GetWaterMarkInfoFromDB(const std::string &dev, bool isNeedHash, WatermarkInfo &info)
+int Metadata::GetWaterMarkInfoFromDB(const std::string& dev, bool isNeedHash, WatermarkInfo& info)
 {
     Key devKey;
     DeviceID hashDeviceId;
@@ -671,21 +666,21 @@ int Metadata::GetWaterMarkInfoFromDB(const std::string &dev, bool isNeedHash, Wa
 int Metadata::ClearAllAbilitySyncFinishMark()
 {
     return ClearAllMetaDataValue(static_cast<uint32_t>(MetaValueAction::CLEAR_ABILITY_SYNC_MARK) |
-        static_cast<uint32_t>(MetaValueAction::CLEAR_REMOTE_SCHEMA_VERSION));
+                                 static_cast<uint32_t>(MetaValueAction::CLEAR_REMOTE_SCHEMA_VERSION));
 }
 
 int Metadata::ClearAllTimeSyncFinishMark()
 {
     return ClearAllMetaDataValue(static_cast<uint32_t>(MetaValueAction::CLEAR_TIME_SYNC_MARK) |
-        static_cast<uint32_t>(MetaValueAction::CLEAR_SYSTEM_TIME_OFFSET) |
-        static_cast<uint32_t>(MetaValueAction::SET_TIME_CHANGE_MARK));
+                                 static_cast<uint32_t>(MetaValueAction::CLEAR_SYSTEM_TIME_OFFSET) |
+                                 static_cast<uint32_t>(MetaValueAction::SET_TIME_CHANGE_MARK));
 }
 
 int Metadata::ClearAllMetaDataValue(uint32_t innerClearAction)
 {
     int errCode = E_OK;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
-    for (auto &[hashDev, metaDataValue] : metadataMap_) {
+    for (auto& [hashDev, metaDataValue] : metadataMap_) {
         ClearMetaDataValue(innerClearAction, metaDataValue);
         std::vector<uint8_t> value;
         int innerErrCode = SerializeMetaData(metaDataValue, value);
@@ -713,7 +708,7 @@ int Metadata::ClearAllMetaDataValue(uint32_t innerClearAction)
     return errCode;
 }
 
-void Metadata::ClearMetaDataValue(uint32_t innerClearAction, MetaDataValue &metaDataValue)
+void Metadata::ClearMetaDataValue(uint32_t innerClearAction, MetaDataValue& metaDataValue)
 {
     auto mark = static_cast<uint32_t>(MetaValueAction::CLEAR_ABILITY_SYNC_MARK);
     if ((innerClearAction & mark) == mark) {
@@ -739,37 +734,37 @@ void Metadata::ClearMetaDataValue(uint32_t innerClearAction, MetaDataValue &meta
     }
 }
 
-int Metadata::SetAbilitySyncFinishMark(const std::string &deviceId, bool finish)
+int Metadata::SetAbilitySyncFinishMark(const std::string& deviceId, bool finish)
 {
     return SetSyncMark(deviceId, SyncMark::SYNC_MARK_ABILITY_SYNC, finish);
 }
 
-bool Metadata::IsAbilitySyncFinish(const std::string &deviceId)
+bool Metadata::IsAbilitySyncFinish(const std::string& deviceId)
 {
     return IsContainSyncMark(deviceId, SyncMark::SYNC_MARK_ABILITY_SYNC);
 }
 
-int Metadata::SetTimeSyncFinishMark(const std::string &deviceId, bool finish)
+int Metadata::SetTimeSyncFinishMark(const std::string& deviceId, bool finish)
 {
     return SetSyncMark(deviceId, SyncMark::SYNC_MARK_TIME_SYNC, finish);
 }
 
-int Metadata::SetTimeChangeMark(const std::string &deviceId, bool change)
+int Metadata::SetTimeChangeMark(const std::string& deviceId, bool change)
 {
     return SetSyncMark(deviceId, SyncMark::SYNC_MARK_TIME_CHANGE, change);
 }
 
-bool Metadata::IsTimeSyncFinish(const std::string &deviceId)
+bool Metadata::IsTimeSyncFinish(const std::string& deviceId)
 {
     return IsContainSyncMark(deviceId, SyncMark::SYNC_MARK_TIME_SYNC);
 }
 
-bool Metadata::IsTimeChange(const std::string &deviceId)
+bool Metadata::IsTimeChange(const std::string& deviceId)
 {
     return IsContainSyncMark(deviceId, SyncMark::SYNC_MARK_TIME_CHANGE);
 }
 
-int Metadata::SetSyncMark(const std::string &deviceId, SyncMark syncMark, bool finish)
+int Metadata::SetSyncMark(const std::string& deviceId, SyncMark syncMark, bool finish)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -785,7 +780,7 @@ int Metadata::SetSyncMark(const std::string &deviceId, SyncMark syncMark, bool f
     return SaveMetaDataValue(deviceId, metadata);
 }
 
-bool Metadata::IsContainSyncMark(const std::string &deviceId, SyncMark syncMark)
+bool Metadata::IsContainSyncMark(const std::string& deviceId, SyncMark syncMark)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -794,7 +789,7 @@ bool Metadata::IsContainSyncMark(const std::string &deviceId, SyncMark syncMark)
     return (metadata.syncMark & mark) == mark;
 }
 
-int Metadata::SetRemoteSchemaVersion(const std::string &deviceId, uint64_t schemaVersion)
+int Metadata::SetRemoteSchemaVersion(const std::string& deviceId, uint64_t schemaVersion)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -808,7 +803,7 @@ int Metadata::SetRemoteSchemaVersion(const std::string &deviceId, uint64_t schem
     return errCode;
 }
 
-uint64_t Metadata::GetRemoteSchemaVersion(const std::string &deviceId)
+uint64_t Metadata::GetRemoteSchemaVersion(const std::string& deviceId)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -817,7 +812,7 @@ uint64_t Metadata::GetRemoteSchemaVersion(const std::string &deviceId)
     return metadata.remoteSchemaVersion;
 }
 
-int Metadata::SetSystemTimeOffset(const std::string &deviceId, int64_t systemTimeOffset)
+int Metadata::SetSystemTimeOffset(const std::string& deviceId, int64_t systemTimeOffset)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -827,7 +822,7 @@ int Metadata::SetSystemTimeOffset(const std::string &deviceId, int64_t systemTim
     return SaveMetaDataValue(deviceId, metadata);
 }
 
-int64_t Metadata::GetSystemTimeOffset(const std::string &deviceId)
+int64_t Metadata::GetSystemTimeOffset(const std::string& deviceId)
 {
     MetaDataValue metadata;
     std::lock_guard<std::mutex> lockGuard(metadataLock_);
@@ -841,10 +836,10 @@ std::pair<int, uint64_t> Metadata::GetLocalSchemaVersion()
     std::lock_guard<std::mutex> autoLock(localMetaDataMutex_);
     auto [errCode, localMetaData] = GetLocalMetaData();
     if (errCode != E_OK) {
-        return {errCode, 0};
+        return { errCode, 0 };
     }
     LOGI("[Metadata] Get local schema version %" PRIu64, localMetaData.localSchemaVersion);
-    return {errCode, localMetaData.localSchemaVersion};
+    return { errCode, localMetaData.localSchemaVersion };
 }
 
 int Metadata::SetLocalSchemaVersion(uint64_t schemaVersion)
@@ -859,7 +854,7 @@ int Metadata::SetLocalSchemaVersion(uint64_t schemaVersion)
     return SaveLocalMetaData(localMetaData);
 }
 
-int Metadata::SaveLocalMetaData(const LocalMetaData &localMetaData)
+int Metadata::SaveLocalMetaData(const LocalMetaData& localMetaData)
 {
     auto [errCode, value] = SerializeLocalMetaData(localMetaData);
     if (errCode != E_OK) {
@@ -878,15 +873,15 @@ std::pair<int, LocalMetaData> Metadata::GetLocalMetaData()
     Value value;
     int errCode = GetMetadataFromDb(key, value);
     if (errCode != E_OK && errCode != -E_NOT_FOUND) {
-        return {errCode, {}};
+        return { errCode, {} };
     }
     return DeSerializeLocalMetaData(value);
 }
 
-std::pair<int, Value> Metadata::SerializeLocalMetaData(const LocalMetaData &localMetaData)
+std::pair<int, Value> Metadata::SerializeLocalMetaData(const LocalMetaData& localMetaData)
 {
-    std::pair<int, Value> res = {E_OK, {}};
-    auto &[errCode, value] = res;
+    std::pair<int, Value> res = { E_OK, {} };
+    auto& [errCode, value] = res;
     value.resize(CalculateLocalMetaDataLength());
     Parcel parcel(value.data(), value.size());
     (void)parcel.WriteUInt32(localMetaData.version);
@@ -900,16 +895,16 @@ std::pair<int, Value> Metadata::SerializeLocalMetaData(const LocalMetaData &loca
     return res;
 }
 
-std::pair<int, LocalMetaData> Metadata::DeSerializeLocalMetaData(const Value &value)
+std::pair<int, LocalMetaData> Metadata::DeSerializeLocalMetaData(const Value& value)
 {
     std::pair<int, LocalMetaData> res;
-    auto &[errCode, meta] = res;
+    auto& [errCode, meta] = res;
     if (value.empty()) {
         errCode = E_OK;
         meta.version = SOFTWARE_VERSION_RELEASE_8_0;
         return res;
     }
-    Parcel parcel(const_cast<uint8_t *>(value.data()), value.size());
+    Parcel parcel(const_cast<uint8_t*>(value.data()), value.size());
     parcel.ReadUInt32(meta.version);
     parcel.ReadUInt64(meta.localSchemaVersion);
     if (parcel.IsError()) {
@@ -923,7 +918,7 @@ std::pair<int, LocalMetaData> Metadata::DeSerializeLocalMetaData(const Value &va
 uint64_t Metadata::CalculateLocalMetaDataLength()
 {
     uint64_t length = Parcel::GetUInt32Len(); // version
-    length += Parcel::GetUInt64Len(); // local schema version
+    length += Parcel::GetUInt64Len();         // local schema version
     return length;
 }
 
@@ -966,4 +961,4 @@ int Metadata::InitLocalMetaData()
     }
     return errCode;
 }
-}  // namespace DistributedDB
+} // namespace DistributedDB

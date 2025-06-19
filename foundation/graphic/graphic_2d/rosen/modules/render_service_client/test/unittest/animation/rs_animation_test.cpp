@@ -30,8 +30,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 using namespace ANIMATIONTEST;
-class RSAnimationTest : public RSAnimationBaseTest {
-};
+class RSAnimationTest : public RSAnimationBaseTest {};
 
 /**
  * @tc.name: AnimationGetId001
@@ -52,9 +51,7 @@ HWTEST_F(RSAnimationTest, AnimationGetId001, TestSize.Level1)
     RSAnimationTimingProtocol protocol;
     protocol.SetDuration(ANIMATION_DURATION);
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::SPRING;
-    auto animations = RSNode::Animate(protocol, curve, [&property]() {
-        property->Set(ANIMATION_END_BOUNDS);
-    });
+    auto animations = RSNode::Animate(protocol, curve, [&property]() { property->Set(ANIMATION_END_BOUNDS); });
 
     /**
      * @tc.steps: step2. start AnimationGetId test
@@ -94,9 +91,7 @@ HWTEST_F(RSAnimationTest, AnimationGetId002, TestSize.Level1)
     RSAnimationTimingProtocol protocol;
     protocol.SetDuration(ANIMATION_DURATION);
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::LINEAR;
-    auto animations = RSNode::Animate(protocol, curve, [&property]() {
-        property->Set(ANIMATION_END_BOUNDS);
-    });
+    auto animations = RSNode::Animate(protocol, curve, [&property]() { property->Set(ANIMATION_END_BOUNDS); });
     /**
      * @tc.steps: step2. start AnimationGetId test
      */
@@ -127,16 +122,14 @@ HWTEST_F(RSAnimationTest, AnimationGetId003, TestSize.Level1)
     /**
      * @tc.steps: step1. init AnimationGetId
      */
-    auto effect = RSTransitionEffect::Create()->Scale({0.1f, 0.4f, 0.5f});
+    auto effect = RSTransitionEffect::Create()->Scale({ 0.1f, 0.4f, 0.5f });
     auto newCanvasNode = RSCanvasNode::Create();
     newCanvasNode->SetFrame(ANIMATION_START_BOUNDS);
     newCanvasNode->SetBackgroundColor(SK_ColorRED);
     rootNode->AddChild(newCanvasNode, -1);
     RSAnimationTimingProtocol protocol;
     auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE,
-        [&newCanvasNode, &effect]() {
-        newCanvasNode->NotifyTransition(effect, true);
-    });
+        [&newCanvasNode, &effect]() { newCanvasNode->NotifyTransition(effect, true); });
     /**
      * @tc.steps: step2. start AnimationGetId test
      */
@@ -175,9 +168,8 @@ HWTEST_F(RSAnimationTest, AnimationSetFinishCallback001, TestSize.Level1)
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::SPRING;
     std::string testString;
     auto lambda = [&testString]() { testString = SUCCESS_STRING; };
-    auto animations = RSNode::Animate(protocol, curve, [&property]() {
-        property->Set(ANIMATION_END_BOUNDS);
-    }, lambda);
+    auto animations = RSNode::Animate(
+        protocol, curve, [&property]() { property->Set(ANIMATION_END_BOUNDS); }, lambda);
 
     /**
      * @tc.steps: step2. start AnimationSetFinishCallback test
@@ -221,9 +213,8 @@ HWTEST_F(RSAnimationTest, AnimationSetFinishCallback002, TestSize.Level1)
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::LINEAR;
     std::string testString;
     auto lambda = [&testString]() { testString = SUCCESS_STRING; };
-    auto animations = RSNode::Animate(protocol, curve, [&property]() {
-        property->Set(ANIMATION_END_BOUNDS);
-    }, lambda);
+    auto animations = RSNode::Animate(
+        protocol, curve, [&property]() { property->Set(ANIMATION_END_BOUNDS); }, lambda);
     /**
      * @tc.steps: step2. start AnimationSetFinishCallback test
      */
@@ -256,7 +247,7 @@ HWTEST_F(RSAnimationTest, AnimationSetFinishCallback003, TestSize.Level1)
     /**
      * @tc.steps: step1. init AnimationSetFinishCallback
      */
-    auto effect = RSTransitionEffect::Create()->Scale({0.1f, 0.4f, 0.5f});
+    auto effect = RSTransitionEffect::Create()->Scale({ 0.1f, 0.4f, 0.5f });
     auto newCanvasNode = RSCanvasNode::Create();
     newCanvasNode->SetFrame(ANIMATION_START_BOUNDS);
     newCanvasNode->SetBackgroundColor(SK_ColorRED);
@@ -264,10 +255,9 @@ HWTEST_F(RSAnimationTest, AnimationSetFinishCallback003, TestSize.Level1)
     RSAnimationTimingProtocol protocol;
     std::string testString;
     auto lambda = [&testString]() { testString = SUCCESS_STRING; };
-    auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE,
-        [&newCanvasNode, &effect]() {
-        newCanvasNode->NotifyTransition(effect, true);
-    }, lambda);
+    auto animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE,
+        [&newCanvasNode, &effect]() { newCanvasNode->NotifyTransition(effect, true); }, lambda);
     /**
      * @tc.steps: step2. start AnimationSetFinishCallback test
      */
@@ -307,9 +297,7 @@ HWTEST_F(RSAnimationTest, AnimationGetTarget001, TestSize.Level1)
     RSAnimationTimingProtocol protocol;
     protocol.SetDuration(ANIMATION_DURATION);
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::SPRING;
-    auto animations = RSNode::Animate(protocol, curve, [&property]() {
-        property->Set(ANIMATION_END_BOUNDS);
-    });
+    auto animations = RSNode::Animate(protocol, curve, [&property]() { property->Set(ANIMATION_END_BOUNDS); });
 
     /**
      * @tc.steps: step2. start AnimationGetTarget test
@@ -349,9 +337,7 @@ HWTEST_F(RSAnimationTest, AnimationGetTarget002, TestSize.Level1)
     RSAnimationTimingProtocol protocol;
     protocol.SetDuration(ANIMATION_DURATION);
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::LINEAR;
-    auto animations = RSNode::Animate(protocol, curve, [&property]() {
-        property->Set(ANIMATION_END_BOUNDS);
-    });
+    auto animations = RSNode::Animate(protocol, curve, [&property]() { property->Set(ANIMATION_END_BOUNDS); });
 
     /**
      * @tc.steps: step2. start AnimationGetTarget test
@@ -383,16 +369,14 @@ HWTEST_F(RSAnimationTest, AnimationGetTarget003, TestSize.Level1)
     /**
      * @tc.steps: step1. init AnimationGetTarget
      */
-    auto effect = RSTransitionEffect::Create()->Scale({0.1f, 0.4f, 0.5f});
+    auto effect = RSTransitionEffect::Create()->Scale({ 0.1f, 0.4f, 0.5f });
     auto newCanvasNode = RSCanvasNode::Create();
     newCanvasNode->SetFrame(ANIMATION_START_BOUNDS);
     newCanvasNode->SetBackgroundColor(SK_ColorRED);
     rootNode->AddChild(newCanvasNode, -1);
     RSAnimationTimingProtocol protocol;
     auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE,
-        [&newCanvasNode, &effect]() {
-        newCanvasNode->NotifyTransition(effect, true);
-    });
+        [&newCanvasNode, &effect]() { newCanvasNode->NotifyTransition(effect, true); });
     /**
      * @tc.steps: step2. start AnimationGetTarget test
      */
@@ -430,9 +414,7 @@ HWTEST_F(RSAnimationTest, AnimationStatus001, TestSize.Level1)
     RSAnimationTimingProtocol protocol;
     protocol.SetDuration(ANIMATION_DURATION);
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::SPRING;
-    auto animations = RSNode::Animate(protocol, curve, [&property]() {
-        property->Set(ANIMATION_END_BOUNDS);
-    });
+    auto animations = RSNode::Animate(protocol, curve, [&property]() { property->Set(ANIMATION_END_BOUNDS); });
 
     /**
      * @tc.steps: step2. start AnimationStatus test
@@ -479,9 +461,7 @@ HWTEST_F(RSAnimationTest, AnimationStatus002, TestSize.Level1)
     RSAnimationTimingProtocol protocol;
     protocol.SetDuration(ANIMATION_DURATION);
     RSAnimationTimingCurve curve = RSAnimationTimingCurve::LINEAR;
-    auto animations = RSNode::Animate(protocol, curve, [&property]() {
-        property->Set(ANIMATION_END_BOUNDS);
-    });
+    auto animations = RSNode::Animate(protocol, curve, [&property]() { property->Set(ANIMATION_END_BOUNDS); });
 
     /**
      * @tc.steps: step2. start AnimationStatus test
@@ -520,16 +500,14 @@ HWTEST_F(RSAnimationTest, AnimationStatus003, TestSize.Level1)
     /**
      * @tc.steps: step1. init AnimationStatus
      */
-    auto effect = RSTransitionEffect::Create()->Scale({0.1f, 0.4f, 0.5f});
+    auto effect = RSTransitionEffect::Create()->Scale({ 0.1f, 0.4f, 0.5f });
     auto newCanvasNode = RSCanvasNode::Create();
     newCanvasNode->SetFrame(ANIMATION_START_BOUNDS);
     newCanvasNode->SetBackgroundColor(SK_ColorRED);
     rootNode->AddChild(newCanvasNode, -1);
     RSAnimationTimingProtocol protocol;
     auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE,
-        [&newCanvasNode, &effect]() {
-        newCanvasNode->NotifyTransition(effect, true);
-    });
+        [&newCanvasNode, &effect]() { newCanvasNode->NotifyTransition(effect, true); });
     /**
      * @tc.steps: step2. start AnimationStatus test
      */

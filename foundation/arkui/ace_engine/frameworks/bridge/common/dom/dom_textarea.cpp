@@ -102,7 +102,7 @@ bool DOMTextarea::SetSpecializedAttr(const std::pair<std::string, std::string>& 
         { DOM_TEXTAREA_VALUE,
             [](const std::string& val, DOMTextarea& textarea) { textarea.textAreaChild_->SetValue(val); } },
         { DOM_DISABLED, [](const std::string& val,
-                        DOMTextarea& textarea) { textarea.textAreaChild_->SetEnabled(!StringToBool(val)); } },
+                            DOMTextarea& textarea) { textarea.textAreaChild_->SetEnabled(!StringToBool(val)); } },
         { DOM_INPUT_ENTERKEYTYPE,
             [](const std::string& val, DOMTextarea& textarea) {
                 textarea.textAreaChild_->SetAction(ConvertStrToTextInputAction(val));
@@ -124,7 +124,7 @@ bool DOMTextarea::SetSpecializedAttr(const std::pair<std::string, std::string>& 
                 textarea.textAreaChild_->SetObscure(StringToBool(val));
             } },
         { DOM_TEXTAREA_EXTEND, [](const std::string& val,
-                               DOMTextarea& textarea) { textarea.textAreaChild_->SetExtend(StringToBool(val)); } },
+                                   DOMTextarea& textarea) { textarea.textAreaChild_->SetExtend(StringToBool(val)); } },
         { DOM_TEXTAREA_SHOW_COUNTER,
             [](const std::string& val, DOMTextarea& textarea) {
                 textarea.textAreaChild_->SetShowCounter(StringToBool(val));
@@ -137,7 +137,8 @@ bool DOMTextarea::SetSpecializedAttr(const std::pair<std::string, std::string>& 
             } },
         { DOM_INPUT_SELECTED_END,
             [](const std::string& val, DOMTextarea& textarea) {
-                textarea.textAreaChild_->SetSelectedEnd(StringToInt(val)); } },
+                textarea.textAreaChild_->SetSelectedEnd(StringToInt(val));
+            } },
         { DOM_INPUT_SOFT_KEYBOARD_ENABLED,
             [](const std::string& val, DOMTextarea& textarea) {
                 textarea.textAreaChild_->SetSoftKeyboardEnabled(StringToBool(val));
@@ -185,7 +186,7 @@ bool DOMTextarea::SetSpecializedStyle(const std::pair<std::string, std::string>&
                 textarea.textStyle_.SetFontFamilies(textarea.ParseFontFamilies(val));
             } },
         { DOM_TEXT_ALLOW_SCALE, [](const std::string& val,
-                                DOMTextarea& textarea) { textarea.textStyle_.SetAllowScale(StringToBool(val)); } },
+                                    DOMTextarea& textarea) { textarea.textStyle_.SetAllowScale(StringToBool(val)); } },
         { DOM_TEXTAREA_CURSOR_COLOR,
             [](const std::string& val, DOMTextarea& textarea) {
                 textarea.textAreaChild_->SetCursorColor(textarea.ParseColor(val));
@@ -259,7 +260,7 @@ bool DOMTextarea::AddSpecializedEvent(int32_t pageId, const std::string& event)
                 component->SetOnTap(eventMarker);
             } },
         { DOM_CHANGE, [](const RefPtr<TextFieldComponent>& component,
-                      const EventMarker& event) { component->SetOnTextChange(event); } },
+                          const EventMarker& event) { component->SetOnTextChange(event); } },
         { DOM_CLICK,
             [](const RefPtr<TextFieldComponent>& component, const EventMarker& event) {
                 EventMarker eventMarker(event);
@@ -267,17 +268,17 @@ bool DOMTextarea::AddSpecializedEvent(int32_t pageId, const std::string& event)
                 component->SetOnTap(eventMarker);
             } },
         { DOM_LONG_PRESS, [](const RefPtr<TextFieldComponent>& component,
-                          const EventMarker& event) { component->SetOnLongPress(event); } },
+                              const EventMarker& event) { component->SetOnLongPress(event); } },
         { DOM_INPUT_EVENT_OPTION_SELECT, [](const RefPtr<TextFieldComponent>& component,
-                                         const EventMarker& event) { component->SetOnOptionsClick(event); } },
+                                             const EventMarker& event) { component->SetOnOptionsClick(event); } },
         { DOM_INPUT_EVENT_SEARCH, [](const RefPtr<TextFieldComponent>& component,
-                                  const EventMarker& event) { component->SetOnSearch(event); } },
+                                      const EventMarker& event) { component->SetOnSearch(event); } },
         { DOM_INPUT_EVENT_SELECT_CHANGE, [](const RefPtr<TextFieldComponent>& component,
                                              const EventMarker& event) { component->SetOnSelectChange(event); } },
         { DOM_INPUT_EVENT_SHARE, [](const RefPtr<TextFieldComponent>& component,
-                                 const EventMarker& event) { component->SetOnShare(event); } },
+                                     const EventMarker& event) { component->SetOnShare(event); } },
         { DOM_INPUT_EVENT_TRANSLATE, [](const RefPtr<TextFieldComponent>& component,
-                                     const EventMarker& event) { component->SetOnTranslate(event); } },
+                                         const EventMarker& event) { component->SetOnTranslate(event); } },
     };
     auto operatorIter = BinarySearchFindIndex(eventOperators, ArraySize(eventOperators), event.c_str());
     if (operatorIter != -1) {

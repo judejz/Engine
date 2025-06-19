@@ -34,36 +34,36 @@ class VirtualCommunicatorAggregator;
 
 class VirtualCommunicator : public ICommunicator {
 public:
-    VirtualCommunicator(const std::string &deviceId, VirtualCommunicatorAggregator *communicatorAggregator);
+    VirtualCommunicator(const std::string& deviceId, VirtualCommunicatorAggregator* communicatorAggregator);
     ~VirtualCommunicator() override;
 
     DISABLE_COPY_ASSIGN_MOVE(VirtualCommunicator);
 
-    int RegOnMessageCallback(const OnMessageCallback &onMessage, const Finalizer &inOper) override;
-    int RegOnConnectCallback(const OnConnectCallback &onConnect, const Finalizer &inOper) override;
-    int RegOnSendableCallback(const std::function<void(void)> &onSendable, const Finalizer &inOper) override;
+    int RegOnMessageCallback(const OnMessageCallback& onMessage, const Finalizer& inOper) override;
+    int RegOnConnectCallback(const OnConnectCallback& onConnect, const Finalizer& inOper) override;
+    int RegOnSendableCallback(const std::function<void(void)>& onSendable, const Finalizer& inOper) override;
 
     void Activate() override;
 
     uint32_t GetCommunicatorMtuSize() const override;
-    uint32_t GetCommunicatorMtuSize(const std::string &target) const override;
+    uint32_t GetCommunicatorMtuSize(const std::string& target) const override;
     void SetCommunicatorMtuSize(uint32_t mtuSize);
 
     uint32_t GetTimeout() const override;
-    uint32_t GetTimeout(const std::string &target) const override;
+    uint32_t GetTimeout(const std::string& target) const override;
     void SetTimeout(uint32_t timeout);
 
-    int GetLocalIdentity(std::string &outTarget) const override;
+    int GetLocalIdentity(std::string& outTarget) const override;
 
-    int SendMessage(const std::string &dstTarget, const Message *inMsg, const SendConfig &config) override;
-    int SendMessage(const std::string &dstTarget, const Message *inMsg, const SendConfig &config,
-        const OnSendEnd &onEnd) override;
+    int SendMessage(const std::string& dstTarget, const Message* inMsg, const SendConfig& config) override;
+    int SendMessage(
+        const std::string& dstTarget, const Message* inMsg, const SendConfig& config, const OnSendEnd& onEnd) override;
 
-    int GetRemoteCommunicatorVersion(const std::string &deviceId, uint16_t &version) const override;
+    int GetRemoteCommunicatorVersion(const std::string& deviceId, uint16_t& version) const override;
 
-    void CallbackOnMessage(const std::string &srcTarget, Message *inMsg);
+    void CallbackOnMessage(const std::string& srcTarget, Message* inMsg);
 
-    void CallbackOnConnect(const std::string &target, bool isConnect) const;
+    void CallbackOnConnect(const std::string& target, bool isConnect) const;
 
     int GeneralVirtualSyncId();
 
@@ -71,13 +71,13 @@ public:
 
     void Enable();
 
-    void SetDeviceId(const std::string &deviceId);
+    void SetDeviceId(const std::string& deviceId);
 
     std::string GetDeviceId() const;
 
     bool IsEnabled() const;
 
-    bool IsDeviceOnline(const std::string &device) const override;
+    bool IsDeviceOnline(const std::string& device) const override;
 
     void SetDropMessageTypeByDevice(MessageId msgid, uint32_t dropTimes = 1);
 
@@ -87,7 +87,7 @@ private:
     int TimeSync();
     int DataSync();
     int WaterMarkSync();
-    static int TranslateMsg(const Message *inMsg, Message *&outMsg);
+    static int TranslateMsg(const Message* inMsg, Message*& outMsg);
 
     mutable std::mutex onMessageLock_;
     OnMessageCallback onMessage_;
@@ -104,7 +104,7 @@ private:
     std::string deviceId_;
 
     std::mutex onAggregatorLock_;
-    VirtualCommunicatorAggregator *communicatorAggregator_;
+    VirtualCommunicatorAggregator* communicatorAggregator_;
 
     uint32_t timeout_ = 5 * 1000; // 5 * 1000ms
     MessageId dropMsgId_ = MessageId::UNKNOW_MESSAGE;

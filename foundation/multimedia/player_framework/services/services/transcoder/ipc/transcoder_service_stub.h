@@ -28,14 +28,15 @@
 namespace OHOS {
 namespace Media {
 class TransCoderServiceStub : public IRemoteStub<IStandardTransCoderService>,
-    public MonitorServerObject, public NoCopyable {
+                              public MonitorServerObject,
+                              public NoCopyable {
 public:
     static sptr<TransCoderServiceStub> Create();
     virtual ~TransCoderServiceStub();
 
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    using TransCoderStubFunc = int32_t(TransCoderServiceStub::*)(MessageParcel &data, MessageParcel &reply);
-    int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+    using TransCoderStubFunc = int32_t (TransCoderServiceStub::*)(MessageParcel& data, MessageParcel& reply);
+    int32_t SetListenerObject(const sptr<IRemoteObject>& object) override;
     int32_t SetVideoEncoder(VideoCodecFormat encoder) override;
     int32_t SetVideoSize(int32_t width, int32_t height) override;
     int32_t SetVideoEncodingBitRate(int32_t rate) override;
@@ -60,23 +61,23 @@ public:
 private:
     TransCoderServiceStub();
     int32_t Init();
-    int32_t SetListenerObject(MessageParcel &data, MessageParcel &reply);
-    int32_t SetVideoEncoder(MessageParcel &data, MessageParcel &reply);
-    int32_t SetVideoSize(MessageParcel &data, MessageParcel &reply);
-    int32_t SetVideoEncodingBitRate(MessageParcel &data, MessageParcel &reply);
-    int32_t SetAudioEncoder(MessageParcel &data, MessageParcel &reply);
-    int32_t SetAudioEncodingBitRate(MessageParcel &data, MessageParcel &reply);
-    int32_t SetOutputFormat(MessageParcel &data, MessageParcel &reply);
-    int32_t SetInputFileUrl(MessageParcel &data, MessageParcel &reply);
-    int32_t SetInputFileFd(MessageParcel &data, MessageParcel &reply);
-    int32_t SetOutputFile(MessageParcel &data, MessageParcel &reply);
-    int32_t Prepare(MessageParcel &data, MessageParcel &reply);
-    int32_t Start(MessageParcel &data, MessageParcel &reply);
-    int32_t Pause(MessageParcel &data, MessageParcel &reply);
-    int32_t Resume(MessageParcel &data, MessageParcel &reply);
-    int32_t Cancel(MessageParcel &data, MessageParcel &reply);
-    int32_t Release(MessageParcel &data, MessageParcel &reply);
-    int32_t DestroyStub(MessageParcel &data, MessageParcel &reply);
+    int32_t SetListenerObject(MessageParcel& data, MessageParcel& reply);
+    int32_t SetVideoEncoder(MessageParcel& data, MessageParcel& reply);
+    int32_t SetVideoSize(MessageParcel& data, MessageParcel& reply);
+    int32_t SetVideoEncodingBitRate(MessageParcel& data, MessageParcel& reply);
+    int32_t SetAudioEncoder(MessageParcel& data, MessageParcel& reply);
+    int32_t SetAudioEncodingBitRate(MessageParcel& data, MessageParcel& reply);
+    int32_t SetOutputFormat(MessageParcel& data, MessageParcel& reply);
+    int32_t SetInputFileUrl(MessageParcel& data, MessageParcel& reply);
+    int32_t SetInputFileFd(MessageParcel& data, MessageParcel& reply);
+    int32_t SetOutputFile(MessageParcel& data, MessageParcel& reply);
+    int32_t Prepare(MessageParcel& data, MessageParcel& reply);
+    int32_t Start(MessageParcel& data, MessageParcel& reply);
+    int32_t Pause(MessageParcel& data, MessageParcel& reply);
+    int32_t Resume(MessageParcel& data, MessageParcel& reply);
+    int32_t Cancel(MessageParcel& data, MessageParcel& reply);
+    int32_t Release(MessageParcel& data, MessageParcel& reply);
+    int32_t DestroyStub(MessageParcel& data, MessageParcel& reply);
 
     std::shared_ptr<ITransCoderService> transCoderServer_ = nullptr;
     std::map<uint32_t, TransCoderStubFunc> recFuncs_;

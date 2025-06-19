@@ -36,16 +36,16 @@ public:
     static int32_t GetSecLevel(DBSecurity dbSec);
     static DBMode GetDBMode(SyncMode syncMode);
     static uint32_t GetObserverMode(SubscribeType subType);
-    static std::string Anonymous(const std::string &name);
-    static uint32_t Anonymous(const void *ptr);
+    static std::string Anonymous(const std::string& name);
+    static uint32_t Anonymous(const void* ptr);
     static Status ConvertStatus(DBStatus status);
-    static bool InitPath(const std::string &path);
-    static bool CreateFile(const std::string &name);
-    static std::vector<std::string> GetSubPath(const std::string &path);
-    static std::vector<FileInfo> GetFiles(const std::string &path);
-    static bool Rename(const std::string &oldName, const std::string &newName);
-    static bool IsFileExist(const std::string &name);
-    static bool Remove(const std::string &path);
+    static bool InitPath(const std::string& path);
+    static bool CreateFile(const std::string& name);
+    static std::vector<std::string> GetSubPath(const std::string& path);
+    static std::vector<FileInfo> GetFiles(const std::string& path);
+    static bool Rename(const std::string& oldName, const std::string& newName);
+    static bool IsFileExist(const std::string& name);
+    static bool Remove(const std::string& path);
 };
 } // namespace OHOS::DistributedKv
 #endif // OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_STORE_UTIL_H

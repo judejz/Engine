@@ -55,8 +55,8 @@ public:
     }
 
 private:
-    struct udev* udev_{};
-    struct udev_device* udevDevice_{};
+    struct udev* udev_ {};
+    struct udev_device* udevDevice_ {};
 };
 
 class CustomUdevTest : public ::testing::Test {
@@ -228,8 +228,8 @@ HWTEST_F(CustomUdevTest, TestGetSyspath, TestSize.Level1)
     ASSERT_NO_FATAL_FAILURE(testDevice_.Init());
     auto* device = testDevice_.GetDevice();
 
-    EXPECT_EQ(udev_device_get_syspath(device),
-        testDevice_.GetSysPath() + std::string("/") + udev_device_get_sysname(device));
+    EXPECT_EQ(
+        udev_device_get_syspath(device), testDevice_.GetSysPath() + std::string("/") + udev_device_get_sysname(device));
 
     errno = 0;
     EXPECT_EQ(udev_device_get_syspath(nullptr), nullptr);
@@ -324,11 +324,11 @@ HWTEST_F(CustomUdevTest, TestUdevPropsDefault, TestSize.Level1)
     auto* parent = udev_device_get_parent(device);
     ASSERT_NE(parent, nullptr);
 
-    std::string expectedName = std::string{"\""} + TestDevice::TEST_NAME + "\"";
+    std::string expectedName = std::string { "\"" } + TestDevice::TEST_NAME + "\"";
     EXPECT_STREQ(udev_device_get_property_value(parent, "NAME"), expectedName.c_str());
     std::stringstream expectedProduct;
-    expectedProduct << std::hex << TestDevice::TEST_BUS << '/' << TestDevice::TEST_VENDOR << '/' <<
-        TestDevice::TEST_PRODUCT << '/' << TestDevice::TEST_VERSION;
+    expectedProduct << std::hex << TestDevice::TEST_BUS << '/' << TestDevice::TEST_VENDOR << '/'
+                    << TestDevice::TEST_PRODUCT << '/' << TestDevice::TEST_VERSION;
     EXPECT_STREQ(udev_device_get_property_value(parent, "PRODUCT"), expectedProduct.str().c_str());
     EXPECT_STREQ(udev_device_get_property_value(parent, "ID_INPUT"), "1");
     EXPECT_STREQ(udev_device_get_property_value(parent, "ID_INPUT_MOUSE"), "1");

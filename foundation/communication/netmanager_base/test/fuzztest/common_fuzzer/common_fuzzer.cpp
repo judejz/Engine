@@ -31,7 +31,7 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-const uint8_t *g_baseFuzzData = nullptr;
+const uint8_t* g_baseFuzzData = nullptr;
 static constexpr uint32_t CREATE_NET_TYPE_VALUE = 7;
 static constexpr uint32_t CONVERT_NUMBER_TO_BOOL = 2;
 size_t g_baseFuzzSize = 0;
@@ -39,9 +39,10 @@ size_t g_baseFuzzPos;
 constexpr size_t STR_LEN = 10;
 } // namespace
 
-template <class T> T NetCommonGetData()
+template<class T>
+T NetCommonGetData()
 {
-    T object{};
+    T object {};
     size_t commonSize = sizeof(object);
     if (g_baseFuzzData == nullptr || commonSize > g_baseFuzzSize - g_baseFuzzPos) {
         return object;
@@ -65,7 +66,7 @@ std::string NetCommonGetString(int strlen)
     return str;
 }
 
-bool IsCommonFuzzValidData(const uint8_t *data, size_t size)
+bool IsCommonFuzzValidData(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return false;
@@ -78,7 +79,7 @@ bool IsCommonFuzzValidData(const uint8_t *data, size_t size)
 
 static auto g_netManagerCenter = DelayedSingleton<NetManagerCenter>::GetInstance();
 
-void GetIfaceNamesFuzzTest(const uint8_t *data, size_t size)
+void GetIfaceNamesFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -90,7 +91,7 @@ void GetIfaceNamesFuzzTest(const uint8_t *data, size_t size)
     return;
 }
 
-void GetIfaceNameByTypeFuzzTest(const uint8_t *data, size_t size)
+void GetIfaceNameByTypeFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -102,7 +103,7 @@ void GetIfaceNameByTypeFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->GetIfaceNameByType(static_cast<NetBearType>(bearerType), ident, ifaceName);
 }
 
-void UnregisterNetSupplierFuzzTest(const uint8_t *data, size_t size)
+void UnregisterNetSupplierFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -111,7 +112,7 @@ void UnregisterNetSupplierFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->UnregisterNetSupplier(supplierId);
 }
 
-void UpdateNetLinkInfoFuzzTest(const uint8_t *data, size_t size)
+void UpdateNetLinkInfoFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -121,11 +122,11 @@ void UpdateNetLinkInfoFuzzTest(const uint8_t *data, size_t size)
     if (netLinkInfo == nullptr) {
         return;
     }
-    
+
     g_netManagerCenter->UpdateNetLinkInfo(supplierId, netLinkInfo);
 }
 
-void UpdateNetSupplierInfoFuzzTest(const uint8_t *data, size_t size)
+void UpdateNetSupplierInfoFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -138,7 +139,7 @@ void UpdateNetSupplierInfoFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->UpdateNetSupplierInfo(supplierId, netSupplierInfo);
 }
 
-__attribute__((no_sanitize("cfi"))) void RegisterConnServiceFuzzTest(const uint8_t *data, size_t size)
+__attribute__((no_sanitize("cfi"))) void RegisterConnServiceFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -150,7 +151,7 @@ __attribute__((no_sanitize("cfi"))) void RegisterConnServiceFuzzTest(const uint8
     g_netManagerCenter->RegisterConnService(serviceIface);
 }
 
-void GetIfaceStatsDetailFuzzTest(const uint8_t *data, size_t size)
+void GetIfaceStatsDetailFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -162,7 +163,7 @@ void GetIfaceStatsDetailFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->GetIfaceStatsDetail(iface, start, end, info);
 }
 
-void ResetStatsFactoryFuzzTest(const uint8_t *data, size_t size)
+void ResetStatsFactoryFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -171,7 +172,7 @@ void ResetStatsFactoryFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->ResetStatsFactory();
 }
 
-void RegisterStatsServiceFuzzTest(const uint8_t *data, size_t size)
+void RegisterStatsServiceFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -181,7 +182,7 @@ void RegisterStatsServiceFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->RegisterStatsService(service);
 }
 
-void ResetPolicyFactoryFuzzTest(const uint8_t *data, size_t size)
+void ResetPolicyFactoryFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -190,7 +191,7 @@ void ResetPolicyFactoryFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->ResetPolicyFactory();
 }
 
-void ResetPoliciesFuzzTest(const uint8_t *data, size_t size)
+void ResetPoliciesFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -198,7 +199,7 @@ void ResetPoliciesFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->ResetPolicies();
 }
 
-void RegisterPolicyServiceFuzzTest(const uint8_t *data, size_t size)
+void RegisterPolicyServiceFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -211,7 +212,7 @@ void RegisterPolicyServiceFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->RegisterPolicyService(service);
 }
 
-void ResetEthernetFactoryFuzzTest(const uint8_t *data, size_t size)
+void ResetEthernetFactoryFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -220,7 +221,7 @@ void ResetEthernetFactoryFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->ResetEthernetFactory();
 }
 
-void RegisterEthernetServiceFuzzTest(const uint8_t *data, size_t size)
+void RegisterEthernetServiceFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -229,7 +230,7 @@ void RegisterEthernetServiceFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->RegisterEthernetService(service);
 }
 
-void GetAddressesByNameFuzzTest(const uint8_t *data, size_t size)
+void GetAddressesByNameFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -240,7 +241,7 @@ void GetAddressesByNameFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->GetAddressesByName(hostName, netId, addrInfo);
 }
 
-void RegisterDnsServiceFuzzTest(const uint8_t *data, size_t size)
+void RegisterDnsServiceFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -249,7 +250,7 @@ void RegisterDnsServiceFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->RegisterDnsService(service);
 }
 
-void RestrictBackgroundChangedFuzzTest(const uint8_t *data, size_t size)
+void RestrictBackgroundChangedFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -258,7 +259,7 @@ void RestrictBackgroundChangedFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->RestrictBackgroundChanged(isRestrictBackground);
 }
 
-void IsUidNetAccessFuzzTest(const uint8_t *data, size_t size)
+void IsUidNetAccessFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -268,7 +269,7 @@ void IsUidNetAccessFuzzTest(const uint8_t *data, size_t size)
     g_netManagerCenter->IsUidNetAccess(uid, metered);
 }
 
-void IsUidNetAllowedFuzzTest(const uint8_t *data, size_t size)
+void IsUidNetAllowedFuzzTest(const uint8_t* data, size_t size)
 {
     if (!IsCommonFuzzValidData(data, size)) {
         return;
@@ -281,7 +282,7 @@ void IsUidNetAllowedFuzzTest(const uint8_t *data, size_t size)
 } // namespace NetManagerStandard
 } // namespace OHOS
 
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::NetManagerStandard::RegisterConnServiceFuzzTest(data, size);

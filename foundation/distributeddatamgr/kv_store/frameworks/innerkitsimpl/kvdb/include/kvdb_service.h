@@ -41,36 +41,35 @@ public:
 
     API_EXPORT virtual ~KVDBService() = default;
 
-    virtual Status GetStoreIds(const AppId &appId, std::vector<StoreId> &storeIds) = 0;
-    virtual Status BeforeCreate(const AppId &appId, const StoreId &storeId, const Options &options) = 0;
+    virtual Status GetStoreIds(const AppId& appId, std::vector<StoreId>& storeIds) = 0;
+    virtual Status BeforeCreate(const AppId& appId, const StoreId& storeId, const Options& options) = 0;
     virtual Status AfterCreate(
-        const AppId &appId, const StoreId &storeId, const Options &options, const std::vector<uint8_t> &password) = 0;
-    virtual Status Delete(const AppId &appId, const StoreId &storeId) = 0;
-    virtual Status Close(const AppId &appId, const StoreId &storeId) = 0;
-    virtual Status Sync(const AppId &appId, const StoreId &storeId, SyncInfo &syncInfo) = 0;
-    virtual Status SyncExt(const AppId &appId, const StoreId &storeId, SyncInfo &syncInfo) = 0;
-    virtual Status RegServiceNotifier(const AppId &appId, sptr<IKVDBNotifier> notifier) = 0;
-    virtual Status UnregServiceNotifier(const AppId &appId) = 0;
-    virtual Status SetSyncParam(const AppId &appId, const StoreId &storeId, const KvSyncParam &syncParam) = 0;
-    virtual Status GetSyncParam(const AppId &appId, const StoreId &storeId, KvSyncParam &syncParam) = 0;
-    virtual Status EnableCapability(const AppId &appId, const StoreId &storeId) = 0;
-    virtual Status DisableCapability(const AppId &appId, const StoreId &storeId) = 0;
-    virtual Status SetCapability(const AppId &appId, const StoreId &storeId, const std::vector<std::string> &local,
-        const std::vector<std::string> &remote) = 0;
-    virtual Status AddSubscribeInfo(const AppId &appId, const StoreId &storeId, const SyncInfo &syncInfo) = 0;
-    virtual Status RmvSubscribeInfo(const AppId &appId, const StoreId &storeId, const SyncInfo &syncInfo) = 0;
-    virtual Status Subscribe(const AppId &appId, const StoreId &storeId, sptr<IKvStoreObserver> observer) = 0;
-    virtual Status Unsubscribe(const AppId &appId, const StoreId &storeId, sptr<IKvStoreObserver> observer) = 0;
-    virtual Status GetBackupPassword(
-        const AppId &appId, const StoreId &storeId, std::vector<uint8_t> &password) = 0;
-    virtual Status CloudSync(const AppId &appId, const StoreId &storeId, const SyncInfo &syncInfo) = 0;
-    virtual Status NotifyDataChange(const AppId &appId, const StoreId &storeId, uint64_t delay) = 0;
-    virtual Status PutSwitch(const AppId &appId, const SwitchData &data) = 0;
-    virtual Status GetSwitch(const AppId &appId, const std::string &networkId, SwitchData &data) = 0;
-    virtual Status SubscribeSwitchData(const AppId &appId) = 0;
-    virtual Status UnsubscribeSwitchData(const AppId &appId) = 0;
-    virtual Status SetConfig(const AppId &appId, const StoreId &storeId, const StoreConfig &storeConfig) = 0;
-    virtual Status RemoveDeviceData(const AppId &appId, const StoreId &storeId, const std::string &device) = 0;
+        const AppId& appId, const StoreId& storeId, const Options& options, const std::vector<uint8_t>& password) = 0;
+    virtual Status Delete(const AppId& appId, const StoreId& storeId) = 0;
+    virtual Status Close(const AppId& appId, const StoreId& storeId) = 0;
+    virtual Status Sync(const AppId& appId, const StoreId& storeId, SyncInfo& syncInfo) = 0;
+    virtual Status SyncExt(const AppId& appId, const StoreId& storeId, SyncInfo& syncInfo) = 0;
+    virtual Status RegServiceNotifier(const AppId& appId, sptr<IKVDBNotifier> notifier) = 0;
+    virtual Status UnregServiceNotifier(const AppId& appId) = 0;
+    virtual Status SetSyncParam(const AppId& appId, const StoreId& storeId, const KvSyncParam& syncParam) = 0;
+    virtual Status GetSyncParam(const AppId& appId, const StoreId& storeId, KvSyncParam& syncParam) = 0;
+    virtual Status EnableCapability(const AppId& appId, const StoreId& storeId) = 0;
+    virtual Status DisableCapability(const AppId& appId, const StoreId& storeId) = 0;
+    virtual Status SetCapability(const AppId& appId, const StoreId& storeId, const std::vector<std::string>& local,
+        const std::vector<std::string>& remote) = 0;
+    virtual Status AddSubscribeInfo(const AppId& appId, const StoreId& storeId, const SyncInfo& syncInfo) = 0;
+    virtual Status RmvSubscribeInfo(const AppId& appId, const StoreId& storeId, const SyncInfo& syncInfo) = 0;
+    virtual Status Subscribe(const AppId& appId, const StoreId& storeId, sptr<IKvStoreObserver> observer) = 0;
+    virtual Status Unsubscribe(const AppId& appId, const StoreId& storeId, sptr<IKvStoreObserver> observer) = 0;
+    virtual Status GetBackupPassword(const AppId& appId, const StoreId& storeId, std::vector<uint8_t>& password) = 0;
+    virtual Status CloudSync(const AppId& appId, const StoreId& storeId, const SyncInfo& syncInfo) = 0;
+    virtual Status NotifyDataChange(const AppId& appId, const StoreId& storeId, uint64_t delay) = 0;
+    virtual Status PutSwitch(const AppId& appId, const SwitchData& data) = 0;
+    virtual Status GetSwitch(const AppId& appId, const std::string& networkId, SwitchData& data) = 0;
+    virtual Status SubscribeSwitchData(const AppId& appId) = 0;
+    virtual Status UnsubscribeSwitchData(const AppId& appId) = 0;
+    virtual Status SetConfig(const AppId& appId, const StoreId& storeId, const StoreConfig& storeConfig) = 0;
+    virtual Status RemoveDeviceData(const AppId& appId, const StoreId& storeId, const std::string& device) = 0;
 };
 } // namespace OHOS::DistributedKv
 #endif // OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_SERVICE_H

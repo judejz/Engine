@@ -14,9 +14,9 @@
  */
 #include "mac_glibc.h"
 namespace OHOS {
-__attribute__((visibility("default"))) int pthread_setname_np(std::thread::native_handle_type tid, const char *name)
+__attribute__((visibility("default"))) int pthread_setname_np(std::thread::native_handle_type tid, const char* name)
 {
-    (void) tid;
+    (void)tid;
     return ::pthread_setname_np(name);
 }
-}
+} // namespace OHOS

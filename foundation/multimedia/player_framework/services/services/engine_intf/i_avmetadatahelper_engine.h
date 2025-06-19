@@ -35,8 +35,8 @@ public:
      * @return Returns {@link MSERR_OK} if the setting is successful; returns
      * an error code otherwise.
      */
-    virtual int32_t SetSource(const std::string &uri, int32_t usage) = 0;
-    virtual int32_t SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc) = 0;
+    virtual int32_t SetSource(const std::string& uri, int32_t usage) = 0;
+    virtual int32_t SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc) = 0;
 
     /**
      * Retrieve the meta data associated with the specified key. This method must be
@@ -57,7 +57,7 @@ public:
     /**
      * This method must be called after the SetSource.
      *@return Returns metadata on success; nullptr on failure
-    */
+     */
     virtual std::shared_ptr<Meta> GetAVMetadata() = 0;
 
     /**
@@ -83,7 +83,7 @@ public:
      * can be null, if such a frame cannot be fetched.
      */
     virtual std::shared_ptr<AVSharedMemory> FetchFrameAtTime(
-        int64_t timeUs, int32_t option, const OutputConfiguration &param) = 0;
+        int64_t timeUs, int32_t option, const OutputConfiguration& param) = 0;
 
     /**
      * Fetch a representative video frame near a given timestamp by considering the given
@@ -100,21 +100,21 @@ public:
      * can be null, if such a frame cannot be fetched.
      */
     virtual std::shared_ptr<AVBuffer> FetchFrameYuv(
-        int64_t timeUs, int32_t option, const OutputConfiguration &param) = 0;
+        int64_t timeUs, int32_t option, const OutputConfiguration& param) = 0;
 
     /**
      * Get timestamp according to frame index.
      * @param timeUs : Index of the frame.
      * @returns returns time
      */
-    virtual int32_t GetTimeByFrameIndex(uint32_t index, uint64_t &time) = 0;
+    virtual int32_t GetTimeByFrameIndex(uint32_t index, uint64_t& time) = 0;
 
     /**
      * Get frame index according to the given timestamp.
      * @param timeUs : Timestamp of the frame, in microseconds.
      * @returns Returns frame
      */
-    virtual int32_t GetFrameIndexByTime(uint64_t time, uint32_t &index) = 0;
+    virtual int32_t GetFrameIndexByTime(uint64_t time, uint32_t& index) = 0;
 };
 } // namespace Media
 } // namespace OHOS

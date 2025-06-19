@@ -25,7 +25,7 @@
 
 #define FUZZ_PROJECT_NAME "demuxer_fuzzer"
 namespace OHOS {
-static int64_t GetFileSize(const char *fileName)
+static int64_t GetFileSize(const char* fileName)
 {
     int64_t fileSize = 0;
     if (fileName != nullptr) {
@@ -37,7 +37,7 @@ static int64_t GetFileSize(const char *fileName)
     return fileSize;
 }
 
-static void SetVarValue(OH_AVCodecBufferAttr attr, const int &tarckType, bool &audioIsEnd, bool &videoIsEnd)
+static void SetVarValue(OH_AVCodecBufferAttr attr, const int& tarckType, bool& audioIsEnd, bool& videoIsEnd)
 {
     if (tarckType == MEDIA_TYPE_AUD && (attr.flags & OH_AVCodecBufferFlags::AVCODEC_BUFFER_FLAGS_EOS)) {
         audioIsEnd = true;
@@ -55,29 +55,29 @@ void RunNormalDemuxer()
     OH_AVCodecBufferAttr attr;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, 0, size);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, 0, size);
     if (!source) {
         return;
     }
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(source);
+    OH_AVDemuxer* demuxer = OH_AVDemuxer_CreateWithSource(source);
     if (!demuxer) {
         return;
     }
 
-    OH_AVFormat *sourceFormat = OH_AVSource_GetSourceFormat(source);
+    OH_AVFormat* sourceFormat = OH_AVSource_GetSourceFormat(source);
     OH_AVFormat_GetIntValue(sourceFormat, OH_MD_KEY_TRACK_COUNT, &trackCount);
     for (int32_t index = 0; index < trackCount; index++) {
         OH_AVDemuxer_SelectTrackByID(demuxer, index);
     }
     static int32_t width = 3840;
     static int32_t height = 2160;
-    OH_AVMemory *memory = OH_AVMemory_Create(width * height);
+    OH_AVMemory* memory = OH_AVMemory_Create(width * height);
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < trackCount; index++) {
-            OH_AVFormat *trackFormat = OH_AVSource_GetTrackFormat(source, index);
+            OH_AVFormat* trackFormat = OH_AVSource_GetTrackFormat(source, index);
             OH_AVFormat_GetIntValue(trackFormat, OH_MD_KEY_TRACK_TYPE, &tarckType);
             if ((audioIsEnd && (tarckType == MEDIA_TYPE_AUD)) || (videoIsEnd && (tarckType == MEDIA_TYPE_VID))) {
                 continue;
@@ -98,29 +98,29 @@ void RunNormalDemuxerApi11()
     OH_AVCodecBufferAttr attr;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, 0, size);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, 0, size);
     if (!source) {
         return;
     }
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(source);
+    OH_AVDemuxer* demuxer = OH_AVDemuxer_CreateWithSource(source);
     if (!demuxer) {
         return;
     }
 
-    OH_AVFormat *sourceFormat = OH_AVSource_GetSourceFormat(source);
+    OH_AVFormat* sourceFormat = OH_AVSource_GetSourceFormat(source);
     OH_AVFormat_GetIntValue(sourceFormat, OH_MD_KEY_TRACK_COUNT, &trackCount);
     for (int32_t index = 0; index < trackCount; index++) {
         OH_AVDemuxer_SelectTrackByID(demuxer, index);
     }
     static int32_t width = 3840;
     static int32_t height = 2160;
-    OH_AVBuffer *buffer = OH_AVBuffer_Create(width * height);
+    OH_AVBuffer* buffer = OH_AVBuffer_Create(width * height);
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < trackCount; index++) {
-            OH_AVFormat *trackFormat = OH_AVSource_GetTrackFormat(source, index);
+            OH_AVFormat* trackFormat = OH_AVSource_GetTrackFormat(source, index);
             OH_AVFormat_GetIntValue(trackFormat, OH_MD_KEY_TRACK_TYPE, &tarckType);
             if ((audioIsEnd && (tarckType == MEDIA_TYPE_AUD)) || (videoIsEnd && (tarckType == MEDIA_TYPE_VID))) {
                 continue;
@@ -135,7 +135,7 @@ void RunNormalDemuxerApi11()
     close(fd);
 }
 
-bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size)
+bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -143,10 +143,10 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size)
     RunNormalDemuxer();
     RunNormalDemuxerApi11();
     // FUZZ CreateFD
-    int32_t fd = *reinterpret_cast<const int32_t *>(data);
-    int64_t offset = *reinterpret_cast<const int64_t *>(data);
-    int64_t fileSize = *reinterpret_cast<const int64_t *>(data);
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, offset, fileSize);
+    int32_t fd = *reinterpret_cast<const int32_t*>(data);
+    int64_t offset = *reinterpret_cast<const int64_t*>(data);
+    int64_t fileSize = *reinterpret_cast<const int64_t*>(data);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, offset, fileSize);
     if (source) {
         OH_AVSource_Destroy(source);
     }
@@ -155,7 +155,7 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::DoSomethingInterestingWithMyAPI(data, size);

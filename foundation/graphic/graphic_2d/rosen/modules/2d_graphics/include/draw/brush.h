@@ -79,13 +79,19 @@ public:
      * @brief Retrieves a shared pointer to color space of current Brush.
      * @return a shared pointer to color space of current Brush
      */
-    const std::shared_ptr<ColorSpace> GetColorSpace() const { return colorSpace_; }
+    const std::shared_ptr<ColorSpace> GetColorSpace() const
+    {
+        return colorSpace_;
+    }
 
     /**
      * @brief Retrieves a pointer to color space of current Brush.
      * @return a pointer to color space of current Brush
      */
-    const ColorSpace* GetColorSpacePtr() const { return colorSpace_.get(); }
+    const ColorSpace* GetColorSpacePtr() const
+    {
+        return colorSpace_.get();
+    }
 
     /**
      * @brief Sets alpha and RGB used when stroking and filling. The color is four floating
@@ -133,7 +139,10 @@ public:
      * @brief Queries the blender.
      * @return the blender represented as a BlendMode
      */
-    const BlendMode& GetBlendMode() const { return blendMode_; }
+    const BlendMode& GetBlendMode() const
+    {
+        return blendMode_;
+    }
 
     /**
      * @brief Sets a blender that implements the specified blendmode enum.
@@ -157,7 +166,10 @@ public:
      * @brief Queries the existance of filter.
      * @return true if the Brush has a filter, otherwise false
      */
-    bool HasFilter() const { return hasFilter_; }
+    bool HasFilter() const
+    {
+        return hasFilter_;
+    }
 
     /**
      * @brief Sets optional colors used when filling a path, such as a gradient.
@@ -169,13 +181,19 @@ public:
      * @brief Returns optional colors used when filling a path, such as a gradient.
      * @return ShaderEffect if previously set, nullptr otherwise
      */
-    const std::shared_ptr<ShaderEffect> GetShaderEffect() const { return shaderEffect_; }
+    const std::shared_ptr<ShaderEffect> GetShaderEffect() const
+    {
+        return shaderEffect_;
+    }
 
     /**
      * @brief Returns optional colors used when filling a path, such as a gradient.
      * @return ShaderEffect if previously set, nullptr otherwise
      */
-    const ShaderEffect* GetShaderEffectPtr() const { return shaderEffect_.get(); }
+    const ShaderEffect* GetShaderEffectPtr() const
+    {
+        return shaderEffect_.get();
+    }
 
     /**
      * @brief Sets the current blender, increasing its refcnt, and if a blender is already
@@ -188,7 +206,10 @@ public:
      * @brief Returns the user-supplied blend function, if one has been set.
      * @return the Blender assigned to this Brush, otherwise nullptr
      */
-    const std::shared_ptr<Blender> GetBlender() const { return blender_; }
+    const std::shared_ptr<Blender> GetBlender() const
+    {
+        return blender_;
+    }
 
     /**
      * @brief Sets the blenderEnabled flag, which determines whether the blender is used.
@@ -200,19 +221,28 @@ public:
      * @brief Returns the blenderEnabled flag, which determines whether the blender is used.
      * @return the blenderEnabled flag, whether the blender is used.
      */
-    bool GetBlenderEnabled() const { return blenderEnabled_; };
+    bool GetBlenderEnabled() const
+    {
+        return blenderEnabled_;
+    };
 
     /**
      * @brief Returns the user-supplied blend function, if one has been set.
      * @return the Blender assigned to this Brush, otherwise nullptr
      */
-    const Blender* GetBlenderPtr() const { return blender_.get(); }
+    const Blender* GetBlenderPtr() const
+    {
+        return blender_.get();
+    }
 
     /**
      * @brief Returns true if pixels on the active edges of Path may be drawn with partial transparency.
      * @return antialiasing state
      */
-    bool IsAntiAlias() const { return antiAlias_; }
+    bool IsAntiAlias() const
+    {
+        return antiAlias_;
+    }
 
     /**
      * @brief Requests, but does not require, that edge pixels draw opaque or with
@@ -261,7 +291,10 @@ public:
      * @brief Queries Whether the current draw can discount.
      * @return true if can not be discount, otherwise false.
      */
-    bool IsForceBrightnessDisable() const { return forceBrightnessDisable_; }
+    bool IsForceBrightnessDisable() const
+    {
+        return forceBrightnessDisable_;
+    }
 
     /**
      * @brief Sets all Brush contents to their initial values. This is equivalent to replacing

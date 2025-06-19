@@ -96,8 +96,8 @@ float TextPickerLayoutAlgorithm::GetGradientPercent(const RefPtr<TextPickerLayou
             gradientheightValue = gradientheight.ConvertToPx();
         }
         if ((frameSize.Height() / DOUBLE_VALUE) < gradientheightValue) {
-            gradientPercent = static_cast<float>
-                (pickerTheme->GetGradientHeight().ConvertToPx()) * gradientFontScale_ / frameSize.Height();
+            gradientPercent = static_cast<float>(pickerTheme->GetGradientHeight().ConvertToPx()) * gradientFontScale_ /
+                              frameSize.Height();
         } else {
             gradientPercent = gradientheightValue / frameSize.Height();
         }
@@ -153,7 +153,7 @@ void TextPickerLayoutAlgorithm::GetColumnSize(const RefPtr<TextPickerLayoutPrope
         float dialogButtonHeight =
             static_cast<float>((pickerTheme->GetButtonHeight() + dialogTheme->GetDividerHeight() +
                                 dialogTheme->GetDividerPadding().Bottom() + pickerTheme->GetContentMarginVertical() * 2)
-                                .ConvertToPx());
+                                   .ConvertToPx());
         pickerHeight = std::min(pickerHeight, layoutConstraint->maxSize.Height() - dialogButtonHeight);
         if (!NearZero(showCount_)) {
             defaultPickerItemHeight_ = pickerHeight / showCount_;
@@ -166,8 +166,8 @@ void TextPickerLayoutAlgorithm::GetColumnSize(const RefPtr<TextPickerLayoutPrope
     frameSize.SetHeight(pickerHeight);
 }
 
-void TextPickerLayoutAlgorithm::InitGradient(const float& gradientPercent, const RefPtr<FrameNode> blendNode,
-    const RefPtr<FrameNode> columnNode)
+void TextPickerLayoutAlgorithm::InitGradient(
+    const float& gradientPercent, const RefPtr<FrameNode> blendNode, const RefPtr<FrameNode> columnNode)
 {
     auto blendRenderContext = blendNode->GetRenderContext();
     auto columnRenderContext = columnNode->GetRenderContext();
@@ -248,8 +248,9 @@ void TextPickerLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
                                      defaultPickerItemHeight_)),
                 0, MAX_HALF_DISPLAY_COUNT);
     } else {
-        childStartCoordinate += static_cast<float>(pickerItemHeight_ / ITEM_HEIGHT_HALF -
-            pickerTheme->GetGradientHeight().ConvertToPx() * gradientFontScale_* (ITEM_HEIGHT_HALF + 1) -
+        childStartCoordinate += static_cast<float>(
+            pickerItemHeight_ / ITEM_HEIGHT_HALF -
+            pickerTheme->GetGradientHeight().ConvertToPx() * gradientFontScale_ * (ITEM_HEIGHT_HALF + 1) -
             pickerTheme->GetDividerSpacing().ConvertToPx() * dividerSpacingFontScale_ / ITEM_HEIGHT_HALF);
         halfDisplayCounts_ = std::clamp(
             static_cast<int32_t>(std::ceil((pickerItemHeight_ / ITEM_HEIGHT_HALF -
@@ -293,11 +294,10 @@ const Dimension TextPickerLayoutAlgorithm::AdjustFontSizeScale(const Dimension& 
     auto pickerTheme = pipeline->GetTheme<PickerTheme>();
     CHECK_NULL_RETURN(pickerTheme, fontSizeValue);
 
-    double adjustedScale = std::clamp(fontScale, pickerTheme->GetNormalFontScale(),
-        pickerTheme->GetMaxTwoFontScale());
+    double adjustedScale = std::clamp(fontScale, pickerTheme->GetNormalFontScale(), pickerTheme->GetMaxTwoFontScale());
     auto result = 0.0_vp;
     if (!NearZero(fontScale)) {
-        result =  fontSizeValue / fontScale * adjustedScale;
+        result = fontSizeValue / fontScale * adjustedScale;
     }
     return result;
 }
@@ -314,19 +314,18 @@ float TextPickerLayoutAlgorithm::ReCalcItemHeightScale(const Dimension& userSetH
         auto systemFontScale = static_cast<double>(pipeline->GetFontScale());
         auto themePadding = pickerTheme->GetPickerDialogFontPadding();
         auto userSetHeightValue = AdjustFontSizeScale(userSetHeight, systemFontScale).ConvertToPx();
-        double adjustedScale = std::clamp(systemFontScale, pickerTheme->GetNormalFontScale(),
-            pickerTheme->GetMaxTwoFontScale());
+        double adjustedScale =
+            std::clamp(systemFontScale, pickerTheme->GetNormalFontScale(), pickerTheme->GetMaxTwoFontScale());
         if (!NearZero(adjustedScale)) {
-            userSetHeightValue = userSetHeightValue / adjustedScale * PERCENT_120 +
-                (themePadding.ConvertToPx() * DIVIDER_SIZE);
+            userSetHeightValue =
+                userSetHeightValue / adjustedScale * PERCENT_120 + (themePadding.ConvertToPx() * DIVIDER_SIZE);
         } else {
             return fontScale;
         }
 
-        auto themeHeightLimit = isDividerSpacing ? pickerTheme->GetDividerSpacingLimit() :
-            pickerTheme->GetGradientHeightLimit();
-        auto themeHeight = isDividerSpacing ? pickerTheme->GetDividerSpacing() :
-            pickerTheme->GetGradientHeight();
+        auto themeHeightLimit =
+            isDividerSpacing ? pickerTheme->GetDividerSpacingLimit() : pickerTheme->GetGradientHeightLimit();
+        auto themeHeight = isDividerSpacing ? pickerTheme->GetDividerSpacing() : pickerTheme->GetGradientHeight();
         if (GreatOrEqualCustomPrecision(userSetHeightValue, themeHeightLimit.ConvertToPx())) {
             userSetHeightValue = themeHeightLimit.ConvertToPx();
         } else {

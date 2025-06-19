@@ -23,7 +23,7 @@
 namespace {
 constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_ONLY_PRERELEASE, LOG_DOMAIN_SYSTEM_PLAYER, "AudioSinkTest" };
 constexpr int64_t MAX_BUFFER_DURATION_US = 200000; // Max buffer duration is 200 ms
-}
+} // namespace
 
 using namespace testing::ext;
 
@@ -38,7 +38,7 @@ public:
         MEDIA_LOG_I("TestEventReceiver ctor ");
     }
 
-    void OnEvent(const Event &event)
+    void OnEvent(const Event& event)
     {
         MEDIA_LOG_I("TestEventReceiver OnEvent " PUBLIC_LOG_S, event.srcFilter.c_str());
     }
@@ -48,8 +48,7 @@ private:
 
 class TestAudioSinkMock : public AudioSinkPlugin {
 public:
-
-    explicit TestAudioSinkMock(std::string name): AudioSinkPlugin(std::move(name)) {}
+    explicit TestAudioSinkMock(std::string name) : AudioSinkPlugin(std::move(name)) {}
 
     Status Start() override
     {
@@ -76,7 +75,7 @@ public:
         return Status::ERROR_UNKNOWN;
     };
 
-    Status GetLatency(uint64_t &hstTime) override
+    Status GetLatency(uint64_t& hstTime) override
     {
         (void)hstTime;
         return Status::ERROR_UNKNOWN;
@@ -88,7 +87,7 @@ public:
         return Status::ERROR_UNKNOWN;
     };
 
-    Status GetAudioEffectMode(int32_t &effectMode) override
+    Status GetAudioEffectMode(int32_t& effectMode) override
     {
         (void)effectMode;
         return Status::ERROR_UNKNOWN;
@@ -153,7 +152,7 @@ public:
     {
         return Status::ERROR_UNKNOWN;
     }
-    Status GetFramePosition(int32_t &framePosition) override
+    Status GetFramePosition(int32_t& framePosition) override
     {
         (void)framePosition;
         return Status::ERROR_UNKNOWN;
@@ -213,7 +212,7 @@ HWTEST(TestAudioSink, find_audio_sink_set_volume, TestSize.Level1)
     std::shared_ptr<AudioSink> audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
     float volume = 0.5f;
-    auto setVolumeStatus =  audioSink->SetVolume(volume);
+    auto setVolumeStatus = audioSink->SetVolume(volume);
     ASSERT_TRUE(setVolumeStatus == Status::OK);
 
     // SetVolumeWithRamp
@@ -228,7 +227,7 @@ HWTEST(TestAudioSink, find_audio_sink_set_volume002, TestSize.Level1)
     std::shared_ptr<AudioSink> audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
     float volume = -0.5f;
-    auto setVolumeStatus =  audioSink->SetVolume(volume);
+    auto setVolumeStatus = audioSink->SetVolume(volume);
     ASSERT_TRUE(setVolumeStatus != Status::OK);
 
     // SetVolumeWithRamp
@@ -244,7 +243,7 @@ HWTEST(TestAudioSink, find_audio_sink_set_volume003, TestSize.Level1)
     ASSERT_TRUE(audioSink != nullptr);
     audioSink->plugin_ = audioSink->CreatePlugin();
     float volume = 0.5f;
-    auto setVolumeStatus =  audioSink->SetVolume(volume);
+    auto setVolumeStatus = audioSink->SetVolume(volume);
     ASSERT_TRUE(setVolumeStatus != Status::OK);
 
     // SetVolumeWithRamp
@@ -260,7 +259,7 @@ HWTEST(TestAudioSink, find_audio_sink_set_volume004, TestSize.Level1)
     ASSERT_TRUE(audioSink != nullptr);
     audioSink->plugin_ = audioSink->CreatePlugin();
     float volume = -0.5f;
-    auto setVolumeStatus =  audioSink->SetVolume(volume);
+    auto setVolumeStatus = audioSink->SetVolume(volume);
     ASSERT_TRUE(setVolumeStatus != Status::OK);
 
     // SetVolumeWithRamp
@@ -276,7 +275,7 @@ HWTEST(TestAudioSink, find_audio_sink_set_volume005, TestSize.Level1)
     ASSERT_TRUE(audioSink != nullptr);
     audioSink->plugin_ = nullptr;
     float volume = -0.5f;
-    auto setVolumeStatus =  audioSink->SetVolume(volume);
+    auto setVolumeStatus = audioSink->SetVolume(volume);
     ASSERT_TRUE(setVolumeStatus == Status::ERROR_NULL_POINTER);
 }
 
@@ -285,7 +284,7 @@ HWTEST(TestAudioSink, find_audio_sink_set_sync_center, TestSize.Level1)
     std::shared_ptr<AudioSink> audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
     float volume = 0.5f;
-    auto setVolumeStatus =  audioSink->SetVolume(volume);
+    auto setVolumeStatus = audioSink->SetVolume(volume);
     ASSERT_TRUE(setVolumeStatus == Status::OK);
 
     // SetVolumeWithRamp
@@ -304,7 +303,7 @@ HWTEST(TestAudioSink, find_audio_sink_set_speed, TestSize.Level1)
     std::shared_ptr<AudioSink> audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
     float speed = 1.0f;
-    auto setVolumeStatus =  audioSink->SetSpeed(speed);
+    auto setVolumeStatus = audioSink->SetSpeed(speed);
     ASSERT_TRUE(setVolumeStatus == Status::OK);
 }
 
@@ -313,7 +312,7 @@ HWTEST(TestAudioSink, find_audio_sink_set_speed002, TestSize.Level1)
     std::shared_ptr<AudioSink> audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
     float speed = -1.0f;
-    auto setVolumeStatus =  audioSink->SetSpeed(speed);
+    auto setVolumeStatus = audioSink->SetSpeed(speed);
     ASSERT_TRUE(setVolumeStatus != Status::OK);
 }
 
@@ -323,7 +322,7 @@ HWTEST(TestAudioSink, find_audio_sink_set_speed003, TestSize.Level1)
     ASSERT_TRUE(audioSink != nullptr);
     audioSink->plugin_ = nullptr;
     float speed = 1.0f;
-    auto setVolumeStatus =  audioSink->SetSpeed(speed);
+    auto setVolumeStatus = audioSink->SetSpeed(speed);
     ASSERT_TRUE(setVolumeStatus != Status::OK);
 }
 
@@ -333,7 +332,7 @@ HWTEST(TestAudioSink, find_audio_sink_set_speed004, TestSize.Level1)
     ASSERT_TRUE(audioSink != nullptr);
     audioSink->plugin_ = nullptr;
     float speed = -1.0f;
-    auto setVolumeStatus =  audioSink->SetSpeed(speed);
+    auto setVolumeStatus = audioSink->SetSpeed(speed);
     ASSERT_TRUE(setVolumeStatus != Status::OK);
 }
 
@@ -341,10 +340,10 @@ HWTEST(TestAudioSink, find_audio_sink_audio_effect, TestSize.Level1)
 {
     std::shared_ptr<AudioSink> audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
-    auto setEffectStatus =  audioSink->SetAudioEffectMode(AudioStandard::EFFECT_NONE);
+    auto setEffectStatus = audioSink->SetAudioEffectMode(AudioStandard::EFFECT_NONE);
     ASSERT_TRUE(setEffectStatus == Status::OK);
     int32_t audioEffectMode;
-    auto getEffectStatus =  audioSink->GetAudioEffectMode(audioEffectMode);
+    auto getEffectStatus = audioSink->GetAudioEffectMode(audioEffectMode);
     ASSERT_TRUE(getEffectStatus == Status::OK);
 }
 
@@ -353,10 +352,10 @@ HWTEST(TestAudioSink, find_audio_sink_audio_effect002, TestSize.Level1)
     std::shared_ptr<AudioSink> audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
     audioSink->plugin_ = nullptr;
-    auto setEffectStatus =  audioSink->SetAudioEffectMode(AudioStandard::EFFECT_NONE);
+    auto setEffectStatus = audioSink->SetAudioEffectMode(AudioStandard::EFFECT_NONE);
     ASSERT_TRUE(setEffectStatus != Status::OK);
     int32_t audioEffectMode;
-    auto getEffectStatus =  audioSink->GetAudioEffectMode(audioEffectMode);
+    auto getEffectStatus = audioSink->GetAudioEffectMode(audioEffectMode);
     ASSERT_TRUE(getEffectStatus != Status::OK);
 }
 
@@ -428,7 +427,8 @@ HWTEST(TestAudioSink, audio_sink_write, TestSize.Level1)
     ASSERT_TRUE(doSyncWriteRes == 0);
 }
 
-HWTEST(TestAudioSink, audio_sink_init, TestSize.Level1) {
+HWTEST(TestAudioSink, audio_sink_init, TestSize.Level1)
+{
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
 
@@ -450,7 +450,8 @@ HWTEST(TestAudioSink, audio_sink_init, TestSize.Level1) {
     ASSERT_TRUE(audioSink->HasPlugin()) << "Plugin should be initialized";
 }
 
-HWTEST(TestAudioSink, audio_sink_init002, TestSize.Level1) {
+HWTEST(TestAudioSink, audio_sink_init002, TestSize.Level1)
+{
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
 
@@ -472,7 +473,8 @@ HWTEST(TestAudioSink, audio_sink_init002, TestSize.Level1) {
     ASSERT_TRUE(audioSink->HasPlugin()) << "Plugin should be initialized";
 }
 
-HWTEST(TestAudioSink, audio_sink_init003, TestSize.Level1) {
+HWTEST(TestAudioSink, audio_sink_init003, TestSize.Level1)
+{
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
 
@@ -494,7 +496,8 @@ HWTEST(TestAudioSink, audio_sink_init003, TestSize.Level1) {
     ASSERT_TRUE(audioSink->HasPlugin()) << "Plugin should be initialized";
 }
 
-HWTEST(TestAudioSink, audio_sink_init004, TestSize.Level1) {
+HWTEST(TestAudioSink, audio_sink_init004, TestSize.Level1)
+{
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
 
@@ -516,7 +519,8 @@ HWTEST(TestAudioSink, audio_sink_init004, TestSize.Level1) {
     ASSERT_TRUE(audioSink->HasPlugin()) << "Plugin should be initialized";
 }
 
-HWTEST(TestAudioSink, audio_sink_init005, TestSize.Level1) {
+HWTEST(TestAudioSink, audio_sink_init005, TestSize.Level1)
+{
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
 
@@ -540,7 +544,8 @@ HWTEST(TestAudioSink, audio_sink_init005, TestSize.Level1) {
     ASSERT_TRUE(audioSink->HasPlugin()) << "Plugin should be initialized";
 }
 
-HWTEST(TestAudioSink, audio_sink_init006, TestSize.Level1) {
+HWTEST(TestAudioSink, audio_sink_init006, TestSize.Level1)
+{
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
 
@@ -563,7 +568,8 @@ HWTEST(TestAudioSink, audio_sink_init006, TestSize.Level1) {
     ASSERT_TRUE(audioSink->HasPlugin()) << "Plugin should be initialized";
 }
 
-HWTEST(TestAudioSink, audio_sink_init007, TestSize.Level1) {
+HWTEST(TestAudioSink, audio_sink_init007, TestSize.Level1)
+{
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
     auto meta = std::make_shared<Meta>();
@@ -572,7 +578,7 @@ HWTEST(TestAudioSink, audio_sink_init007, TestSize.Level1) {
     meta->SetData(Tag::MEDIA_START_TIME, 0);
     ASSERT_NE(nullptr, audioSink->plugin_);
     audioSink->samplePerFrame_ = 1;
-    audioSink->sampleRate_  = -1;
+    audioSink->sampleRate_ = -1;
     // Call Init method
     auto initStatus = audioSink->Init(meta, testEventReceiver);
     ASSERT_EQ(initStatus, Status::OK) << "Init should succeed with valid parameters";
@@ -582,7 +588,8 @@ HWTEST(TestAudioSink, audio_sink_init007, TestSize.Level1) {
     ASSERT_TRUE(audioSink->HasPlugin()) << "Plugin should be initialized";
 }
 
-HWTEST(TestAudioSink, audio_sink_GetBufferQueueProducer, TestSize.Level1) {
+HWTEST(TestAudioSink, audio_sink_GetBufferQueueProducer, TestSize.Level1)
+{
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
 
@@ -611,8 +618,8 @@ HWTEST(TestAudioSink, audio_sink_GetBufferQueueProducer, TestSize.Level1) {
     ASSERT_TRUE(producer != nullptr) << "GetBufferQueueProducer should return a valid producer";
 }
 
-HWTEST(TestAudioSink, audio_sink_GetBufferQueueConsumer, TestSize.Level1) {
-    
+HWTEST(TestAudioSink, audio_sink_GetBufferQueueConsumer, TestSize.Level1)
+{
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
 
@@ -625,7 +632,8 @@ HWTEST(TestAudioSink, audio_sink_GetBufferQueueConsumer, TestSize.Level1) {
     ASSERT_TRUE(consumer != nullptr) << "GetBufferQueueConsumer should return a valid consumer";
 }
 
-HWTEST(TestAudioSink, audio_sink_TestSetParameter, TestSize.Level1) {
+HWTEST(TestAudioSink, audio_sink_TestSetParameter, TestSize.Level1)
+{
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
 
@@ -641,7 +649,8 @@ HWTEST(TestAudioSink, audio_sink_TestSetParameter, TestSize.Level1) {
     ASSERT_EQ(audioSink->SetParameter(nullptr), Status::ERROR_NULL_POINTER);
 }
 
-HWTEST(TestAudioSink, audio_sink_TestSetParameter02, TestSize.Level1) {
+HWTEST(TestAudioSink, audio_sink_TestSetParameter02, TestSize.Level1)
+{
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
 
@@ -653,7 +662,8 @@ HWTEST(TestAudioSink, audio_sink_TestSetParameter02, TestSize.Level1) {
     ASSERT_TRUE(setParameterStatus != Status::OK);
 }
 
-HWTEST(TestAudioSink, audio_sink_TestPrepare, TestSize.Level1) {
+HWTEST(TestAudioSink, audio_sink_TestPrepare, TestSize.Level1)
+{
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
 
@@ -662,7 +672,8 @@ HWTEST(TestAudioSink, audio_sink_TestPrepare, TestSize.Level1) {
     ASSERT_EQ(Status::ERROR_INVALID_OPERATION, audioSink->Prepare());
 }
 
-HWTEST(TestAudioSink, audio_sink_TestStart, TestSize.Level1) {
+HWTEST(TestAudioSink, audio_sink_TestStart, TestSize.Level1)
+{
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
 
@@ -717,8 +728,8 @@ HWTEST(TestAudioSink, audio_sink_TestPause, TestSize.Level1)
     audioSink->eosInterruptType_ = AudioSink::EosInterruptState::STOP;
     ASSERT_EQ(audioSink->Pause(), Status::OK);
 
-    audioSink->isTransitent_  = true;
-    audioSink->isEos_  = false;
+    audioSink->isTransitent_ = true;
+    audioSink->isEos_ = false;
 
     std::shared_ptr<TestAudioSinkMock> plugin = std::make_shared<TestAudioSinkMock>("test");
     audioSink->plugin_ = plugin;
@@ -740,9 +751,9 @@ HWTEST(TestAudioSink, audio_sink_TestResume, TestSize.Level1)
     auto resumeStatus = audioSink->Resume();
     ASSERT_EQ(resumeStatus, Status::OK) << "Resume should return OK";
 
-    audioSink->eosInterruptType_  = AudioSink::EosInterruptState::PAUSE;
+    audioSink->eosInterruptType_ = AudioSink::EosInterruptState::PAUSE;
     audioSink->eosDraining_ = false;
-    audioSink->eosTask_  = nullptr;
+    audioSink->eosTask_ = nullptr;
     ASSERT_EQ(Status::ERROR_UNKNOWN, audioSink->Resume());
 
     std::shared_ptr<TestAudioSinkMock> plugin = std::make_shared<TestAudioSinkMock>("test");
@@ -892,10 +903,10 @@ HWTEST(TestAudioSink, audio_sink_DoSyncWrite_001, TestSize.Level1)
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
 
-    audioSink->firstPts_  = 0;
+    audioSink->firstPts_ = 0;
     audioSink->lastAnchorClockTime_ = 0;
     audioSink->forceUpdateTimeAnchorNextTime_ = false;
-    audioSink->playingBufferDurationUs_  = 1;
+    audioSink->playingBufferDurationUs_ = 1;
     AVBufferConfig config;
     config.size = 9;
     config.capacity = 9;
@@ -910,10 +921,10 @@ HWTEST(TestAudioSink, audio_sink_DoSyncWrite_002, TestSize.Level1)
     auto audioSink = AudioSinkCreate();
     ASSERT_TRUE(audioSink != nullptr);
 
-    audioSink->firstPts_  = 0;
+    audioSink->firstPts_ = 0;
     audioSink->lastAnchorClockTime_ = 0;
     audioSink->forceUpdateTimeAnchorNextTime_ = true;
-    audioSink->playingBufferDurationUs_  = 1;
+    audioSink->playingBufferDurationUs_ = 1;
     AVBufferConfig config;
     config.size = 9;
     config.capacity = 9;
@@ -1009,9 +1020,9 @@ HWTEST(TestAudioSink, audio_sink_ChangeTrack, TestSize.Level1)
     ASSERT_TRUE(audioSink != nullptr);
     audioSink->plugin_ = nullptr;
     audioSink->volume_ = 0;
-    audioSink->speed_  = -1;
+    audioSink->speed_ = -1;
     audioSink->effectMode_ = -1;
-    audioSink->state_  = Pipeline::FilterState::RUNNING;
+    audioSink->state_ = Pipeline::FilterState::RUNNING;
     std::shared_ptr<Meta> meta = std::make_shared<Meta>();
     ASSERT_EQ(Status::OK, audioSink->ChangeTrack(meta, nullptr));
 }

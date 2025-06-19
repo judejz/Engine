@@ -21,14 +21,13 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
 
-
 namespace OHOS::Ace {
 class ACE_EXPORT BorderImageEdge final {
 public:
     BorderImageEdge() = default;
     ~BorderImageEdge() = default;
-    BorderImageEdge(const Dimension& slice, const Dimension& outset,
-        const Dimension& border_image_width, BorderImageRepeat repeat);
+    BorderImageEdge(
+        const Dimension& slice, const Dimension& outset, const Dimension& border_image_width, BorderImageRepeat repeat);
 
     bool HasValue() const;
 
@@ -41,7 +40,7 @@ public:
         return borderImageSlice_;
     }
 
-    const Dimension&  GetBorderImageOutset() const
+    const Dimension& GetBorderImageOutset() const
     {
         return borderImageOutset_;
     }
@@ -58,13 +57,13 @@ public:
 
     bool operator==(const BorderImageEdge& borderImageEdge) const
     {
-        return NearEqual(borderImageEdge.GetBorderImageSlice().Value(), borderImageSlice_.Value())
-               && (borderImageEdge.GetBorderImageSlice().Unit() == borderImageSlice_.Unit())
-               && NearEqual(borderImageEdge.GetBorderImageOutset().Value(), borderImageOutset_.Value())
-               && (borderImageEdge.GetBorderImageOutset().Unit() == borderImageOutset_.Unit())
-               && NearEqual(borderImageEdge.GetBorderImageWidth().Value(), borderImageWidth_.Value())
-               && (borderImageEdge.GetBorderImageWidth().Unit() == borderImageWidth_.Unit())
-               && (borderImageEdge.GetBorderImageRepeat() == repeat_);
+        return NearEqual(borderImageEdge.GetBorderImageSlice().Value(), borderImageSlice_.Value()) &&
+               (borderImageEdge.GetBorderImageSlice().Unit() == borderImageSlice_.Unit()) &&
+               NearEqual(borderImageEdge.GetBorderImageOutset().Value(), borderImageOutset_.Value()) &&
+               (borderImageEdge.GetBorderImageOutset().Unit() == borderImageOutset_.Unit()) &&
+               NearEqual(borderImageEdge.GetBorderImageWidth().Value(), borderImageWidth_.Value()) &&
+               (borderImageEdge.GetBorderImageWidth().Unit() == borderImageWidth_.Unit()) &&
+               (borderImageEdge.GetBorderImageRepeat() == repeat_);
     }
 
     void SetBorderImageSlice(const Dimension& slice)
@@ -89,8 +88,8 @@ public:
 
     std::string ToString()
     {
-        return borderImageOutset_.ToString() + ", "+borderImageSlice_.ToString() +
-            ", "+borderImageWidth_.ToString();
+        return borderImageOutset_.ToString() + ", " + borderImageSlice_.ToString() + ", " +
+               borderImageWidth_.ToString();
     }
 
 private:

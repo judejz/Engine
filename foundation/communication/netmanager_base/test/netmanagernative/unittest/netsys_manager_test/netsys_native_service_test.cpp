@@ -397,7 +397,7 @@ HWTEST_F(NetsysNativeServiceTest, NetsysNativeServiceTest001, TestSize.Level1)
     EXPECT_EQ(ret, 0);
 
     uint32_t chain = 0;
-    std::vector<uint32_t> uids = {1001};
+    std::vector<uint32_t> uids = { 1001 };
     ret = instance_->FirewallSetUidsAllowedListChain(chain, uids);
     EXPECT_NE(ret, 0);
 
@@ -408,7 +408,7 @@ HWTEST_F(NetsysNativeServiceTest, NetsysNativeServiceTest001, TestSize.Level1)
     EXPECT_NE(ret, 0);
 
     uint32_t firewallRule = 0;
-    ret = instance_->FirewallSetUidRule(chain, {uid}, firewallRule);
+    ret = instance_->FirewallSetUidRule(chain, { uid }, firewallRule);
     EXPECT_NE(ret, 0);
 
     uint16_t netid = 1000;
@@ -553,7 +553,7 @@ HWTEST_F(NetsysNativeServiceTest, GetIfaceStatsTest002, TestSize.Level1)
 {
     uint64_t stats = 0;
     uint32_t type = 1;
-    const std::string &iface = "eth0";
+    const std::string& iface = "eth0";
     auto ret = instance_->GetIfaceStats(stats, type, iface);
     EXPECT_EQ(stats, 0);
     auto backup = std::move(instance_->bpfStats_);
@@ -845,7 +845,7 @@ HWTEST_F(NetsysNativeServiceTest, DestroyVnic001, TestSize.Level1)
  */
 HWTEST_F(NetsysNativeServiceTest, SetNicTrafficAllowed001, TestSize.Level1)
 {
-    std::vector<std::string> ifaceName = {"wlan0", "aaa"};
+    std::vector<std::string> ifaceName = { "wlan0", "aaa" };
     auto ret = instance_->SetNicTrafficAllowed(ifaceName, false);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
@@ -857,7 +857,7 @@ HWTEST_F(NetsysNativeServiceTest, SetNicTrafficAllowed001, TestSize.Level1)
  */
 HWTEST_F(NetsysNativeServiceTest, SetNicTrafficAllowed002, TestSize.Level1)
 {
-    std::vector<std::string> ifaceName = {"wlan0", "aaa"};
+    std::vector<std::string> ifaceName = { "wlan0", "aaa" };
     auto ret = instance_->SetNicTrafficAllowed(ifaceName, true);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
@@ -869,7 +869,7 @@ HWTEST_F(NetsysNativeServiceTest, SetNicTrafficAllowed002, TestSize.Level1)
  */
 HWTEST_F(NetsysNativeServiceTest, SetNicTrafficAllowed003, TestSize.Level1)
 {
-    std::vector<std::string> ifaceName = {"wlan0"};
+    std::vector<std::string> ifaceName = { "wlan0" };
     auto ret = instance_->SetNicTrafficAllowed(ifaceName, false);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
@@ -881,7 +881,7 @@ HWTEST_F(NetsysNativeServiceTest, SetNicTrafficAllowed003, TestSize.Level1)
  */
 HWTEST_F(NetsysNativeServiceTest, SetNicTrafficAllowed004, TestSize.Level1)
 {
-    std::vector<std::string> ifaceName = {"wlan0"};
+    std::vector<std::string> ifaceName = { "wlan0" };
     auto ret = instance_->SetNicTrafficAllowed(ifaceName, true);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }

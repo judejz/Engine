@@ -115,7 +115,8 @@ std::shared_ptr<AnimationUtils::InteractiveAnimation> AnimationUtils::CreateInte
 }
 
 void AnimationUtils::UpdateInteractiveAnimation(
-    const std::shared_ptr<AnimationUtils::InteractiveAnimation>& interactiveAnimation, float progress) {}
+    const std::shared_ptr<AnimationUtils::InteractiveAnimation>& interactiveAnimation, float progress)
+{}
 
 void AnimationUtils::ContinueInteractiveAnimation(
     const std::shared_ptr<AnimationUtils::InteractiveAnimation>& interactiveAnimation)

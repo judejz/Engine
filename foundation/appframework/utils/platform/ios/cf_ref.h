@@ -19,7 +19,7 @@
 #include <CoreFoundation/CoreFoundation.h>
 
 namespace OHOS {
-template <class T>
+template<class T>
 class CFRef {
 public:
     CFRef() : instance_(nullptr) {}
@@ -42,12 +42,19 @@ public:
         }
         instance_ = instance;
     }
-    operator T() const { return instance_; }
-    operator bool() const { return instance_ != nullptr; }
+    operator T() const
+    {
+        return instance_;
+    }
+    operator bool() const
+    {
+        return instance_ != nullptr;
+    }
+
 private:
     T instance_;
     CFRef(const CFRef&) = delete;
     CFRef& operator=(const CFRef&) = delete;
 };
-} // namespace ohos
+} // namespace OHOS
 #endif // OHOS_PLATFORM_IOS_CF_REF_H_

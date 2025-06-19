@@ -29,17 +29,18 @@ namespace WebSocketClient {
 namespace {
 OpenOptions openOptions;
 std::map<std::string, std::string> headers = {
-    {"Content-Type", "application/json"},
-    {"Authorization", "Bearer your_token_here"},
+    { "Content-Type", "application/json" },
+    { "Authorization", "Bearer your_token_here" },
 };
-const uint8_t *g_baseFuzzData = nullptr;
+const uint8_t* g_baseFuzzData = nullptr;
 size_t g_baseFuzzSize = 0;
 size_t g_baseFuzzPos = 0;
 [[maybe_unused]] constexpr size_t STR_LEN = 255;
 } // namespace
-template <class T> T GetData()
+template<class T>
+T GetData()
 {
-    T object{};
+    T object {};
     size_t objectSize = sizeof(object);
     if (g_baseFuzzData == nullptr || g_baseFuzzSize <= g_baseFuzzPos || objectSize > g_baseFuzzSize - g_baseFuzzPos) {
         return object;
@@ -52,7 +53,7 @@ template <class T> T GetData()
     return object;
 }
 
-void SetGlobalFuzzData(const uint8_t *data, size_t size)
+void SetGlobalFuzzData(const uint8_t* data, size_t size)
 {
     g_baseFuzzData = data;
     g_baseFuzzSize = size;
@@ -74,15 +75,15 @@ std::string GetStringFromData(int strlen)
     return str;
 }
 
-static void OnMessage(WebSocketClient *client, const std::string &data, size_t length) {}
+static void OnMessage(WebSocketClient* client, const std::string& data, size_t length) {}
 
-static void OnOpen(WebSocketClient *client, OpenResult openResult) {}
+static void OnOpen(WebSocketClient* client, OpenResult openResult) {}
 
-static void OnError(WebSocketClient *client, ErrorResult error) {}
+static void OnError(WebSocketClient* client, ErrorResult error) {}
 
-static void OnClose(WebSocketClient *client, CloseResult closeResult) {}
+static void OnClose(WebSocketClient* client, CloseResult closeResult) {}
 
-void SetRequestOptionsTest(const uint8_t *data, size_t size)
+void SetRequestOptionsTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -91,12 +92,12 @@ void SetRequestOptionsTest(const uint8_t *data, size_t size)
     std::string str = GetStringFromData(STR_LEN);
     openOptions.headers["Content-Type"] = str;
     openOptions.headers["Authorization"] = str;
-    WebSocketClient *client = new WebSocketClient();
+    WebSocketClient* client = new WebSocketClient();
     client->Registcallback(OnOpen, OnMessage, OnError, OnClose);
     client->Connect("www.baidu.com", openOptions);
 }
 
-void SetConnectUrlTest(const uint8_t *data, size_t size)
+void SetConnectUrlTest(const uint8_t* data, size_t size)
 {
     if (size < 1 || data == nullptr) {
         return;
@@ -105,12 +106,12 @@ void SetConnectUrlTest(const uint8_t *data, size_t size)
     std::string str = GetStringFromData(STR_LEN);
     openOptions.headers["Authorization"] = "Bearer your_token_here";
     openOptions.headers["Content-Type"] = "application/json";
-    WebSocketClient *client = new WebSocketClient();
+    WebSocketClient* client = new WebSocketClient();
     client->Registcallback(OnOpen, OnMessage, OnError, OnClose);
     client->Connect(str, openOptions);
 }
 
-void SetSendDataTest(const uint8_t *data, size_t size)
+void SetSendDataTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -119,15 +120,15 @@ void SetSendDataTest(const uint8_t *data, size_t size)
     SetGlobalFuzzData(data, size);
     std::string str = GetStringFromData(STR_LEN);
     openOptions.headers["Content-Type"] = "application/json";
-    WebSocketClient *client = new WebSocketClient();
+    WebSocketClient* client = new WebSocketClient();
     client->Registcallback(OnOpen, OnMessage, OnError, OnClose);
     client->Connect("www.baidu.com", openOptions);
-    const char *data1 = str.c_str();
+    const char* data1 = str.c_str();
     int32_t sendLength = std::strlen(data1);
-    client->Send(const_cast<char *>(data1), sendLength);
+    client->Send(const_cast<char*>(data1), sendLength);
 }
 
-void SetSendDataLengthTest(const uint8_t *data, size_t size)
+void SetSendDataLengthTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -135,14 +136,14 @@ void SetSendDataLengthTest(const uint8_t *data, size_t size)
     SetGlobalFuzzData(data, size);
     openOptions.headers["Content-Type"] = "application/json";
     openOptions.headers["Authorization"] = "Bearer your_token_here";
-    WebSocketClient *client = new WebSocketClient();
+    WebSocketClient* client = new WebSocketClient();
     client->Registcallback(OnOpen, OnMessage, OnError, OnClose);
     client->Connect("www.baidu.com", openOptions);
-    const char *data1 = "Hello,world!";
-    client->Send(const_cast<char *>(data1), size);
+    const char* data1 = "Hello,world!";
+    client->Send(const_cast<char*>(data1), size);
 }
 
-void SetCloseOptionTest(const uint8_t *data, size_t size)
+void SetCloseOptionTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -152,7 +153,7 @@ void SetCloseOptionTest(const uint8_t *data, size_t size)
     SetGlobalFuzzData(data, size);
     std::string str = GetStringFromData(STR_LEN);
 
-    WebSocketClient *client = new WebSocketClient();
+    WebSocketClient* client = new WebSocketClient();
     client->Registcallback(OnOpen, OnMessage, OnError, OnClose);
     client->Connect("www.baidu.com", openOptions);
     CloseOption CloseOptions;
@@ -166,7 +167,7 @@ void SetCloseOptionTest(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::NetStack::WebSocketClient::SetRequestOptionsTest(data, size);

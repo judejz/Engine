@@ -13,12 +13,10 @@
  * limitations under the License.
  */
 
-
 #include "cloud_syncer_test.h"
 #include "distributeddb_tools_unit_test.h"
 #include "mock_iclouddb.h"
 #include "mock_icloud_sync_storage_interface.h"
-
 
 using namespace testing::ext;
 using namespace testing;
@@ -34,22 +32,16 @@ public:
     void TearDown();
 };
 
-void DistributedDBCloudSyncerProgressManagerTest::SetUpTestCase(void)
-{
-}
+void DistributedDBCloudSyncerProgressManagerTest::SetUpTestCase(void) {}
 
-void DistributedDBCloudSyncerProgressManagerTest::TearDownTestCase(void)
-{
-}
+void DistributedDBCloudSyncerProgressManagerTest::TearDownTestCase(void) {}
 
 void DistributedDBCloudSyncerProgressManagerTest::SetUp(void)
 {
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
 }
 
-void DistributedDBCloudSyncerProgressManagerTest::TearDown(void)
-{
-}
+void DistributedDBCloudSyncerProgressManagerTest::TearDown(void) {}
 
 /**
  * @tc.name: SyncerMgrCheck001
@@ -61,13 +53,13 @@ void DistributedDBCloudSyncerProgressManagerTest::TearDown(void)
 HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck001, TestSize.Level1)
 {
     // Synchronization parameter checks
-    MockICloudSyncStorageInterface *iCloud = new MockICloudSyncStorageInterface();
+    MockICloudSyncStorageInterface* iCloud = new MockICloudSyncStorageInterface();
     std::shared_ptr<TestStorageProxy> storageProxy = std::make_shared<TestStorageProxy>(iCloud);
     TestCloudSyncer cloudSyncer(storageProxy);
     std::shared_ptr<MockICloudDB> idb = std::make_shared<MockICloudDB>();
     cloudSyncer.SetMockICloudDB(idb);
-    std::vector<DeviceID> devices = {"cloud"};
-    std::vector<std::string> tables = {"TestTableA", "TestTableB" };
+    std::vector<DeviceID> devices = { "cloud" };
+    std::vector<std::string> tables = { "TestTableA", "TestTableB" };
 
     // check different sync mode
     cloudSyncer.InitCloudSyncerForSync();
@@ -87,10 +79,9 @@ HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck001, TestSiz
     EXPECT_CALL(*iCloud, GetCloudData).WillRepeatedly(Return(E_OK));
 
     SyncProcess res;
-    int errCode = cloudSyncer.Sync(devices, SYNC_MODE_CLOUD_FORCE_PUSH, tables, [&res](
-        const std::map<std::string, SyncProcess> &process) {
-        res = process.begin()->second;
-    }, 5000);
+    int errCode = cloudSyncer.Sync(
+        devices, SYNC_MODE_CLOUD_FORCE_PUSH, tables,
+        [&res](const std::map<std::string, SyncProcess>& process) { res = process.begin()->second; }, 5000);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::seconds(1));
     EXPECT_EQ(res.process, FINISHED);
@@ -98,10 +89,9 @@ HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck001, TestSiz
     TestCloudSyncer cloudSyncer2(storageProxy);
     cloudSyncer2.InitCloudSyncerForSync();
     cloudSyncer2.SetMockICloudDB(idb);
-    errCode = cloudSyncer2.Sync(devices, SYNC_MODE_CLOUD_FORCE_PULL, tables, [&res](
-        const std::map<std::string, SyncProcess> &process) {
-        res = process.begin()->second;
-    }, 5000);
+    errCode = cloudSyncer2.Sync(
+        devices, SYNC_MODE_CLOUD_FORCE_PULL, tables,
+        [&res](const std::map<std::string, SyncProcess>& process) { res = process.begin()->second; }, 5000);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::seconds(1));
     EXPECT_EQ(res.process, FINISHED);
@@ -120,15 +110,15 @@ HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck001, TestSiz
  */
 HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck002, TestSize.Level1)
 {
-    MockICloudSyncStorageInterface *iCloud = new MockICloudSyncStorageInterface();
+    MockICloudSyncStorageInterface* iCloud = new MockICloudSyncStorageInterface();
     std::shared_ptr<TestStorageProxy> storageProxy = std::make_shared<TestStorageProxy>(iCloud);
     std::shared_ptr<MockICloudDB> idb = std::make_shared<MockICloudDB>();
     TestCloudSyncer cloudSyncer3(storageProxy);
     cloudSyncer3.SetMockICloudDB(idb);
     cloudSyncer3.InitCloudSyncerForSync();
 
-    std::vector<DeviceID> devices = {"cloud"};
-    std::vector<std::string> tables = {"TestTableA", "TestTableB" };
+    std::vector<DeviceID> devices = { "cloud" };
+    std::vector<std::string> tables = { "TestTableA", "TestTableB" };
     EXPECT_CALL(*idb, Query(_, _, _)).WillRepeatedly(Return(QUERY_END));
     EXPECT_CALL(*idb, BatchInsert(_, _, _)).WillRepeatedly(Return(OK));
     EXPECT_CALL(*idb, HeartBeat()).WillRepeatedly(Return(OK));
@@ -144,10 +134,9 @@ HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck002, TestSiz
     EXPECT_CALL(*iCloud, GetCloudData).WillRepeatedly(Return(E_OK));
 
     SyncProcess res;
-    int errCode = cloudSyncer3.Sync(devices, SYNC_MODE_CLOUD_MERGE, tables, [&res](
-        const std::map<std::string, SyncProcess> &process) {
-        res = process.begin()->second;
-    }, 5000);
+    int errCode = cloudSyncer3.Sync(
+        devices, SYNC_MODE_CLOUD_MERGE, tables,
+        [&res](const std::map<std::string, SyncProcess>& process) { res = process.begin()->second; }, 5000);
     EXPECT_EQ(errCode, E_OK);
     std::this_thread::sleep_for(std::chrono::seconds(1));
     EXPECT_EQ(res.process, FINISHED);
@@ -155,10 +144,9 @@ HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck002, TestSiz
     TestCloudSyncer cloudSyncer4(storageProxy);
     cloudSyncer4.InitCloudSyncerForSync();
     cloudSyncer4.SetMockICloudDB(idb);
-    errCode = cloudSyncer4.Sync(devices, SYNC_MODE_PULL_ONLY, tables, [&res](
-        const std::map<std::string, SyncProcess> &process) {
-        res = process.begin()->second;
-    }, 5000);
+    errCode = cloudSyncer4.Sync(
+        devices, SYNC_MODE_PULL_ONLY, tables,
+        [&res](const std::map<std::string, SyncProcess>& process) { res = process.begin()->second; }, 5000);
     EXPECT_EQ(errCode, -E_NOT_SUPPORT);
     std::this_thread::sleep_for(std::chrono::seconds(1));
     EXPECT_EQ(res.process, FINISHED);
@@ -178,14 +166,14 @@ HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck002, TestSiz
  */
 HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck003, TestSize.Level1)
 {
-    MockICloudSyncStorageInterface *iCloud = new MockICloudSyncStorageInterface();
+    MockICloudSyncStorageInterface* iCloud = new MockICloudSyncStorageInterface();
     std::shared_ptr<TestStorageProxy> storageProxy = std::make_shared<TestStorageProxy>(iCloud);
     TestCloudSyncer cloudSyncer5(storageProxy);
     std::shared_ptr<MockICloudDB> idb = std::make_shared<MockICloudDB>();
     cloudSyncer5.SetMockICloudDB(idb);
     cloudSyncer5.InitCloudSyncerForSync();
 
-    std::vector<std::string> tables = {"TestTableA", "TestTableB" };
+    std::vector<std::string> tables = { "TestTableA", "TestTableB" };
     EXPECT_CALL(*idb, Query(_, _, _)).WillRepeatedly(Return(QUERY_END));
     EXPECT_CALL(*idb, BatchInsert(_, _, _)).WillRepeatedly(Return(OK));
     EXPECT_CALL(*idb, HeartBeat()).WillRepeatedly(Return(OK));
@@ -203,10 +191,9 @@ HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck003, TestSiz
     SyncProcess res;
     // check if device is empty
     std::vector<DeviceID> devices = {};
-    int errCode = cloudSyncer5.Sync(devices, SYNC_MODE_CLOUD_MERGE, tables, [&res](
-        const std::map<std::string, SyncProcess> &process) {
-        res = process.begin()->second;
-    }, 5000);
+    int errCode = cloudSyncer5.Sync(
+        devices, SYNC_MODE_CLOUD_MERGE, tables,
+        [&res](const std::map<std::string, SyncProcess>& process) { res = process.begin()->second; }, 5000);
     EXPECT_EQ(errCode, -E_INVALID_ARGS);
     std::string invalidDevice = std::string(DBConstant::MAX_DEV_LENGTH + 1, '0');
     devices.emplace_back(invalidDevice);
@@ -228,12 +215,12 @@ HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck003, TestSiz
 HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck004, TestSize.Level1)
 {
     // Check the number of queues
-    MockICloudSyncStorageInterface *iCloud = new MockICloudSyncStorageInterface();
+    MockICloudSyncStorageInterface* iCloud = new MockICloudSyncStorageInterface();
     std::shared_ptr<TestStorageProxy> storageProxy = std::make_shared<TestStorageProxy>(iCloud);
     TestCloudSyncer cloudSyncer(storageProxy);
     std::shared_ptr<MockICloudDB> idb = std::make_shared<MockICloudDB>();
     cloudSyncer.SetMockICloudDB(idb);
-    std::vector<std::string> tables = {"TestTableA", "TestTableB" };
+    std::vector<std::string> tables = { "TestTableA", "TestTableB" };
     SyncProcessCallback onProcess;
     // current limit is 32;
     for (int i = 1; i <= 32; i++) {
@@ -269,14 +256,14 @@ HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck004, TestSiz
 HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck005, TestSize.Level1)
 {
     // Single-threaded execution of tasks
-    MockICloudSyncStorageInterface *iCloud = new MockICloudSyncStorageInterface();
+    MockICloudSyncStorageInterface* iCloud = new MockICloudSyncStorageInterface();
     std::shared_ptr<TestStorageProxy> storageProxy = std::make_shared<TestStorageProxy>(iCloud);
     TestCloudSyncer cloudSyncer(storageProxy);
     std::shared_ptr<MockICloudDB> idb = std::make_shared<MockICloudDB>();
     cloudSyncer.SetMockICloudDB(idb);
 
-    std::vector<string> devices = {"cloud"};
-    std::vector<std::string> tables = {"TestTableA", "TestTableB" };
+    std::vector<string> devices = { "cloud" };
+    std::vector<std::string> tables = { "TestTableA", "TestTableB" };
 
     cloudSyncer.InitCloudSyncer(0u, SYNC_MODE_CLOUD_FORCE_PUSH);
     int errCode = cloudSyncer.CreateCloudTaskInfoAndCallTryToAddSync(SYNC_MODE_CLOUD_FORCE_PUSH, tables, {}, 5000);
@@ -302,16 +289,16 @@ HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMgrCheck005, TestSiz
  */
 HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMockCheck001, TestSize.Level0)
 {
-    auto *iCloud = new MockICloudSyncStorageInterface();
+    auto* iCloud = new MockICloudSyncStorageInterface();
     ASSERT_NE(iCloud, nullptr);
     std::shared_ptr<TestStorageProxy> storageProxy = std::make_shared<TestStorageProxy>(iCloud);
-    auto cloudSyncer = new(std::nothrow) TestCloudSyncer(storageProxy);
+    auto cloudSyncer = new (std::nothrow) TestCloudSyncer(storageProxy);
     ASSERT_NE(cloudSyncer, nullptr);
 
     cloudSyncer->SetCurrentContext(2u); // 2 is taskId
-    cloudSyncer->SetLastTaskId(3u); // 3 is taskId
+    cloudSyncer->SetLastTaskId(3u);     // 3 is taskId
     cloudSyncer->SetCurrentTaskPause();
-    cloudSyncer->SetAssetFields("test", {{}});
+    cloudSyncer->SetAssetFields("test", { {} });
     cloudSyncer->SetAssetDownloadList(1);
     EXPECT_EQ(cloudSyncer->CallDownloadAssets(), -E_TASK_PAUSED);
     cloudSyncer->SetCurrentContext(0);
@@ -330,11 +317,11 @@ HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMockCheck001, TestSi
  */
 HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMockCheck002, TestSize.Level0)
 {
-    auto *iCloud = new MockICloudSyncStorageInterface();
+    auto* iCloud = new MockICloudSyncStorageInterface();
     std::shared_ptr<TestStorageProxy> storageProxy = std::make_shared<TestStorageProxy>(iCloud);
     ASSERT_NE(iCloud, nullptr);
     EXPECT_CALL(*iCloud, GetIdentify).WillRepeatedly(Return(""));
-    auto cloudSyncer = new(std::nothrow) TestCloudSyncer(storageProxy);
+    auto cloudSyncer = new (std::nothrow) TestCloudSyncer(storageProxy);
     ASSERT_NE(cloudSyncer, nullptr);
 
     // prepare current query and last query
@@ -362,4 +349,4 @@ HWTEST_F(DistributedDBCloudSyncerProgressManagerTest, SyncerMockCheck002, TestSi
     storageProxy = nullptr;
     delete iCloud;
 }
-}
+} // namespace

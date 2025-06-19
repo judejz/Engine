@@ -23,12 +23,10 @@ namespace OHOS {
 namespace ImagePlugin {
 std::string code_to_fourcc(uint32_t code);
 
-constexpr inline uint32_t fourcc_to_code(const char *string)
+constexpr inline uint32_t fourcc_to_code(const char* string)
 {
-    return (string[BUFFER_INDEX_ZERO] << THREE_BYTES_SHIFT) |
-           (string[BUFFER_INDEX_ONE] << TWO_BYTES_SHIFT) |
-           (string[BUFFER_INDEX_TWO] << ONE_BYTE_SHIFT) |
-           (string[BUFFER_INDEX_THREE]);
+    return (string[BUFFER_INDEX_ZERO] << THREE_BYTES_SHIFT) | (string[BUFFER_INDEX_ONE] << TWO_BYTES_SHIFT) |
+           (string[BUFFER_INDEX_TWO] << ONE_BYTE_SHIFT) | (string[BUFFER_INDEX_THREE]);
 }
 } // namespace ImagePlugin
 } // namespace OHOS

@@ -142,7 +142,7 @@ HWTEST_F(PixelConvertTest, PixelConvertTest005, TestSize.Level3)
     ImageInfo dstImageInfo;
     dstImageInfo.alphaType = AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
     dstImageInfo.pixelFormat = PixelFormat::ARGB_8888;
-    uint8_t *source = nullptr;
+    uint8_t* source = nullptr;
     uint32_t destination[3] = { 0 };
 
     std::unique_ptr<PixelConvert> colorConverterPointer = PixelConvert::Create(srcImageInfo, dstImageInfo);
@@ -167,7 +167,7 @@ HWTEST_F(PixelConvertTest, PixelConvertTest006, TestSize.Level3)
     dstImageInfo.alphaType = AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
     dstImageInfo.pixelFormat = PixelFormat::ARGB_8888;
     uint8_t source[2] = { 0xA0, 0x64 };
-    void *destination = nullptr;
+    void* destination = nullptr;
 
     std::unique_ptr<PixelConvert> colorConverterPointer = PixelConvert::Create(srcImageInfo, dstImageInfo);
     colorConverterPointer->Convert(destination, source, 1);
@@ -1989,5 +1989,5 @@ HWTEST_F(PixelConvertTest, PixelConvertTest0052, TestSize.Level3)
     ASSERT_NE(source[0], 0x80020408);
     GTEST_LOG_(INFO) << "PixelConvertTest: PixelConvertTest0052 start";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

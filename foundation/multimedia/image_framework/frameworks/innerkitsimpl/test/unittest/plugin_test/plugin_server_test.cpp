@@ -42,7 +42,7 @@ HWTEST_F(PluginServerTest, TestRegister001, TestSize.Level3)
      * @tc.steps: step1. Register one directory with one plugin package.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths;
     string str = "";
     pluginPaths.push_back(str);
@@ -63,7 +63,7 @@ HWTEST_F(PluginServerTest, TestRegister002, TestSize.Level3)
      * @tc.steps: step1. Register one directory with one plugin package.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths;
     string str = "/system/etc/multimediaplugin/testplugins";
     pluginPaths.push_back(str);
@@ -84,7 +84,7 @@ HWTEST_F(PluginServerTest, TestRegister003, TestSize.Level3)
      * @tc.steps: step1. Register one directory with one plugin package.
      * @tc.expected: step1. The directory was registered successfully.
      */
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths;
     string str = "/system/etc/multimediaplugin/gstreamer";
     pluginPaths.push_back(str);
@@ -106,11 +106,10 @@ HWTEST_F(PluginServerTest, CreateObject001, TestSize.Level3)
      * @tc.expected: step1. The directory was registered successfully.
      */
     string implClassName = "OHOS::PluginExample::CloudLabelDetector";
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/testplugins" };
     pluginServer.Register(std::move(pluginPaths));
-    AbsImageDetector *labelDetector =
-        pluginServer.CreateObject<AbsImageDetector>(implClassName);
+    AbsImageDetector* labelDetector = pluginServer.CreateObject<AbsImageDetector>(implClassName);
     ASSERT_EQ(labelDetector, nullptr);
 }
 
@@ -123,7 +122,7 @@ HWTEST_F(PluginServerTest, CreateObject001, TestSize.Level3)
 HWTEST_F(PluginServerTest, Register001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginServerTest: Register001 start";
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths = { "/system/etc/multimediaplugin/testplugins" };
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     bool result = (ret != SUCCESS);
@@ -160,7 +159,7 @@ HWTEST_F(PluginServerTest, AnalyzeFWTyper002, TestSize.Level3)
 HWTEST_F(PluginServerTest, PluginServerGetClassInfo001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginServerTest: PluginServerGetClassInfo001 start";
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     uint16_t interfaceID = 1;
     uint16_t serviceType = 1;
     const map<std::string, AttrData> capabilities;
@@ -181,7 +180,7 @@ HWTEST_F(PluginServerTest, PluginServerGetClassInfo001, TestSize.Level3)
 HWTEST_F(PluginServerTest, Register002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginServerTest: Register002 start";
-    PluginServer &pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
+    PluginServer& pluginServer = DelayedRefSingleton<PluginServer>::GetInstance();
     vector<string> pluginPaths;
     uint32_t ret = pluginServer.Register(std::move(pluginPaths));
     ASSERT_NE(ret, SUCCESS);
@@ -223,5 +222,5 @@ HWTEST_F(PluginServerTest, CreateObjectTest002, TestSize.Level3)
     ASSERT_EQ(result, nullptr);
     GTEST_LOG_(INFO) << "PluginServerTest: CreateObjectTest002 end";
 }
-}
-}
+} // namespace MultimediaPlugin
+} // namespace OHOS

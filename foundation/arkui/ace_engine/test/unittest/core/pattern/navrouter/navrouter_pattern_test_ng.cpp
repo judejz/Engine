@@ -299,8 +299,8 @@ HWTEST_F(NavrouterPatternTestNg, Create001, TestSize.Level1)
     bool deepRenderCalled = false;
     auto deepRenderFunc = [&deepRenderCalled]() { deepRenderCalled = true; };
     navDestinationModel.Create(std::move(deepRenderFunc), AceType::MakeRefPtr<NavDestinationContext>());
-    auto navDestinationNode = AceType::DynamicCast<NavDestinationGroupNode>(
-        ViewStackProcessor::GetInstance()->Finish());
+    auto navDestinationNode =
+        AceType::DynamicCast<NavDestinationGroupNode>(ViewStackProcessor::GetInstance()->Finish());
     ASSERT_NE(navDestinationNode, nullptr);
     // Make navDestinationNode false
     int32_t originNodeId = navDestinationNode->nodeId_;
@@ -335,8 +335,8 @@ HWTEST_F(NavrouterPatternTestNg, Create002, TestSize.Level1)
     bool deepRenderCalled = false;
     auto deepRenderFunc = [&deepRenderCalled]() { deepRenderCalled = true; };
     navDestinationModel.Create(std::move(deepRenderFunc), AceType::MakeRefPtr<NavDestinationContext>());
-    auto navDestinationNode = AceType::DynamicCast<NavDestinationGroupNode>(
-        ViewStackProcessor::GetInstance()->Finish());
+    auto navDestinationNode =
+        AceType::DynamicCast<NavDestinationGroupNode>(ViewStackProcessor::GetInstance()->Finish());
     ASSERT_NE(navDestinationNode, nullptr);
     // Make GetContentNode return false
     navDestinationNode->contentNode_ = nullptr;
@@ -366,13 +366,13 @@ HWTEST_F(NavrouterPatternTestNg, Create003, TestSize.Level1)
 {
     MockPipelineContextGetTheme();
     ViewStackProcessor::GetInstance()->StartGetAccessRecordingFor(ElementRegister::GetInstance()->MakeUniqueId());
-    
+
     NavDestinationModelNG navDestinationModel;
     bool deepRenderCalled = false;
     auto deepRenderFunc = [&deepRenderCalled]() { deepRenderCalled = true; };
     navDestinationModel.Create(std::move(deepRenderFunc), AceType::MakeRefPtr<NavDestinationContext>());
-    auto navDestinationNode = AceType::DynamicCast<NavDestinationGroupNode>(
-        ViewStackProcessor::GetInstance()->Finish());
+    auto navDestinationNode =
+        AceType::DynamicCast<NavDestinationGroupNode>(ViewStackProcessor::GetInstance()->Finish());
     ASSERT_NE(navDestinationNode, nullptr);
 
     // Make sure navDestinationNodeTest is true
@@ -629,10 +629,10 @@ HWTEST_F(NavrouterPatternTestNg, SetCustomMenu001, TestSize.Level1)
  */
 HWTEST_F(NavrouterPatternTestNg, ProcessShallowBuilder001, TestSize.Level1)
 {
-    auto navDestinationNode = NavDestinationGroupNode::GetOrCreateGroupNode(V2::NAVDESTINATION_VIEW_ETS_TAG,
-        101, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
+    auto navDestinationNode = NavDestinationGroupNode::GetOrCreateGroupNode(
+        V2::NAVDESTINATION_VIEW_ETS_TAG, 101, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     navDestinationNode->isCacheNode_ = true;
-    
+
     EXPECT_TRUE(navDestinationNode->isCacheNode_);
     navDestinationNode->ProcessShallowBuilder();
 }
@@ -644,8 +644,8 @@ HWTEST_F(NavrouterPatternTestNg, ProcessShallowBuilder001, TestSize.Level1)
  */
 HWTEST_F(NavrouterPatternTestNg, GetNavDestinationCustomNode001, TestSize.Level1)
 {
-    auto navDestinationNode = NavDestinationGroupNode::GetOrCreateGroupNode(V2::NAVDESTINATION_VIEW_ETS_TAG,
-        101, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
+    auto navDestinationNode = NavDestinationGroupNode::GetOrCreateGroupNode(
+        V2::NAVDESTINATION_VIEW_ETS_TAG, 101, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     auto navDestinationPattern = navDestinationNode->GetPattern<NavDestinationPattern>();
     ASSERT_NE(navDestinationPattern, nullptr);
     auto customNode = FrameNode::CreateFrameNode("Title", 99, AceType::MakeRefPtr<CustomNodePattern>());
@@ -663,8 +663,8 @@ HWTEST_F(NavrouterPatternTestNg, GetNavDestinationCustomNode001, TestSize.Level1
  */
 HWTEST_F(NavrouterPatternTestNg, GetNavDestinationCustomNode002, TestSize.Level1)
 {
-    auto navDestinationNode = NavDestinationGroupNode::GetOrCreateGroupNode(V2::NAVDESTINATION_VIEW_ETS_TAG,
-        101, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
+    auto navDestinationNode = NavDestinationGroupNode::GetOrCreateGroupNode(
+        V2::NAVDESTINATION_VIEW_ETS_TAG, 101, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     auto navDestinationPattern = navDestinationNode->GetPattern<NavDestinationPattern>();
     ASSERT_NE(navDestinationPattern, nullptr);
     // Make child true
@@ -689,13 +689,13 @@ HWTEST_F(NavrouterPatternTestNg, GetNavDestinationCustomNode002, TestSize.Level1
  */
 HWTEST_F(NavrouterPatternTestNg, GetNavDestinationCustomNode003, TestSize.Level1)
 {
-    auto navDestinationNode = NavDestinationGroupNode::GetOrCreateGroupNode(V2::NAVDESTINATION_VIEW_ETS_TAG,
-        101, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
+    auto navDestinationNode = NavDestinationGroupNode::GetOrCreateGroupNode(
+        V2::NAVDESTINATION_VIEW_ETS_TAG, 101, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     auto navDestinationPattern = navDestinationNode->GetPattern<NavDestinationPattern>();
     ASSERT_NE(navDestinationPattern, nullptr);
     // Make child true and InstanceOf<NavDestinationGroupNode> true
-    auto navDestinationChildNode = NavDestinationGroupNode::GetOrCreateGroupNode(V2::NAVDESTINATION_VIEW_ETS_TAG,
-        102, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
+    auto navDestinationChildNode = NavDestinationGroupNode::GetOrCreateGroupNode(
+        V2::NAVDESTINATION_VIEW_ETS_TAG, 102, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     navDestinationNode->children_.emplace_front(navDestinationChildNode);
     navDestinationPattern->customNode_ = navDestinationNode;
 
@@ -716,8 +716,8 @@ HWTEST_F(NavrouterPatternTestNg, GetNavDestinationCustomNode003, TestSize.Level1
  */
 HWTEST_F(NavrouterPatternTestNg, GetNavDestinationCustomNode004, TestSize.Level1)
 {
-    auto navDestinationNode = NavDestinationGroupNode::GetOrCreateGroupNode(V2::NAVDESTINATION_VIEW_ETS_TAG,
-        101, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
+    auto navDestinationNode = NavDestinationGroupNode::GetOrCreateGroupNode(
+        V2::NAVDESTINATION_VIEW_ETS_TAG, 101, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     auto navDestinationPattern = navDestinationNode->GetPattern<NavDestinationPattern>();
     ASSERT_NE(navDestinationPattern, nullptr);
     // Make child true and InstanceOf<NavDestinationGroupNode> true
@@ -825,7 +825,7 @@ HWTEST_F(NavrouterPatternTestNg, OnDetachFromMainTree001, TestSize.Level1)
     // Make stack true
     RefPtr<NavigationStack> navigationStack = AceType::MakeRefPtr<NavigationStack>();
     navigationPattern->SetNavigationStack(std::move(navigationStack));
-    
+
     EXPECT_NE(navRouterNode->navDestinationNode_, nullptr);
     EXPECT_NE(navRouterNode->weakNavigation_.Upgrade(), nullptr);
     EXPECT_NE(navigationPattern->GetNavigationStack(), nullptr);
@@ -928,7 +928,7 @@ HWTEST_F(NavrouterPatternTestNg, AddNavDestinationToNavigation003, TestSize.Leve
     auto navDestinationNode = NavDestinationGroupNode::GetOrCreateGroupNode(
         "navDestinationNode", 3, []() { return AceType::MakeRefPtr<NavDestinationPattern>(); });
     navRouterNode->navDestinationNode_ = navDestinationNode;
-    
+
     EXPECT_NE(navRouterNode->weakNavigation_.Upgrade(), nullptr);
     auto navDestinationNodeTest = AceType::DynamicCast<NavDestinationGroupNode>(navRouterNode->GetNavDestinationNode());
     auto currentNavDestination =
@@ -972,9 +972,7 @@ HWTEST_F(NavrouterPatternTestNg, AddNavDestinationToNavigation004, TestSize.Leve
     navRouterNode->navDestinationNode_ = navDestinationNode;
     // Make shallowBuilder true
     auto navDestinationPattern = navDestinationNode->GetPattern<NavDestinationPattern>();
-    auto deepRender = []() -> RefPtr<UINode> {
-        return ViewStackProcessor::GetInstance()->Finish();
-    };
+    auto deepRender = []() -> RefPtr<UINode> { return ViewStackProcessor::GetInstance()->Finish(); };
     navDestinationPattern->shallowBuilder_ = AceType::MakeRefPtr<ShallowBuilder>(std::move(deepRender));
     auto navRouterPattern = navRouterNode->GetPattern<NavRouterPattern>();
     // Make navRouteMode NavRouteMode::PUSH
@@ -982,7 +980,7 @@ HWTEST_F(NavrouterPatternTestNg, AddNavDestinationToNavigation004, TestSize.Leve
     // Make destinationContent true
     auto titleBarNode = AceType::MakeRefPtr<TitleBarNode>("TitleBarNode", 66, AceType::MakeRefPtr<TitleBarPattern>());
     navDestinationNode->contentNode_ = titleBarNode;
-    
+
     EXPECT_NE(navRouterNode->weakNavigation_.Upgrade(), nullptr);
     auto navDestinationNodeTest = AceType::DynamicCast<NavDestinationGroupNode>(navRouterNode->GetNavDestinationNode());
     auto currentNavDestination =
@@ -1026,9 +1024,7 @@ HWTEST_F(NavrouterPatternTestNg, AddNavDestinationToNavigation005, TestSize.Leve
     navRouterNode->navDestinationNode_ = navDestinationNode;
     // Make shallowBuilder true
     auto navDestinationPattern = navDestinationNode->GetPattern<NavDestinationPattern>();
-    auto deepRender = []() -> RefPtr<UINode> {
-        return ViewStackProcessor::GetInstance()->Finish();
-    };
+    auto deepRender = []() -> RefPtr<UINode> { return ViewStackProcessor::GetInstance()->Finish(); };
     navDestinationPattern->shallowBuilder_ = AceType::MakeRefPtr<ShallowBuilder>(std::move(deepRender));
     // Make destinationContent true
     auto titleBarNode = AceType::MakeRefPtr<TitleBarNode>("TitleBarNode", 66, AceType::MakeRefPtr<TitleBarPattern>());

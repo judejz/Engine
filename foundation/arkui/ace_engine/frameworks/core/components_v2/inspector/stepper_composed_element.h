@@ -40,10 +40,11 @@ public:
         return StepperComposedElement::TypeId();
     }
     void UpdateChildWithSlot(int32_t slot, const RefPtr<Component>& newComponent) override;
+
 private:
     RefPtr<StepperComponent> GetStepperComponent() const;
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::V2
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_INSPECTOR_STEPPER_COMPOSED_ELEMENT_H

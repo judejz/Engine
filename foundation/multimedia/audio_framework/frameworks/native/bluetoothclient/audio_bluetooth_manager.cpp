@@ -29,12 +29,12 @@ namespace OHOS {
 namespace Bluetooth {
 using namespace AudioStandard;
 
-A2dpSource *AudioA2dpManager::a2dpInstance_ = nullptr;
+A2dpSource* AudioA2dpManager::a2dpInstance_ = nullptr;
 std::shared_ptr<AudioA2dpListener> AudioA2dpManager::a2dpListener_ = std::make_shared<AudioA2dpListener>();
 int AudioA2dpManager::connectionState_ = static_cast<int>(BTConnectState::DISCONNECTED);
 BluetoothRemoteDevice AudioA2dpManager::activeA2dpDevice_;
 std::mutex g_a2dpInstanceLock;
-HandsFreeAudioGateway *AudioHfpManager::hfpInstance_ = nullptr;
+HandsFreeAudioGateway* AudioHfpManager::hfpInstance_ = nullptr;
 std::shared_ptr<AudioHfpListener> AudioHfpManager::hfpListener_ = std::make_shared<AudioHfpListener>();
 AudioScene AudioHfpManager::scene_ = AUDIO_SCENE_DEFAULT;
 AudioScene AudioHfpManager::sceneFromPolicy_ = AUDIO_SCENE_DEFAULT;
@@ -43,12 +43,12 @@ BluetoothRemoteDevice AudioHfpManager::activeHfpDevice_;
 std::mutex g_activehfpDeviceLock;
 std::mutex g_audioSceneLock;
 std::mutex g_hfpInstanceLock;
-static const int32_t BT_SET_ACTIVE_DEVICE_TIMEOUT = 8; //BtService SetActiveDevice 8s timeout
+static const int32_t BT_SET_ACTIVE_DEVICE_TIMEOUT = 8; // BtService SetActiveDevice 8s timeout
 
-static bool GetAudioStreamInfo(A2dpCodecInfo codecInfo, AudioStreamInfo &audioStreamInfo)
+static bool GetAudioStreamInfo(A2dpCodecInfo codecInfo, AudioStreamInfo& audioStreamInfo)
 {
-    AUDIO_DEBUG_LOG("codec info rate[%{public}d]  format[%{public}d]  channel[%{public}d]",
-        codecInfo.sampleRate, codecInfo.bitsPerSample, codecInfo.channelMode);
+    AUDIO_DEBUG_LOG("codec info rate[%{public}d]  format[%{public}d]  channel[%{public}d]", codecInfo.sampleRate,
+        codecInfo.bitsPerSample, codecInfo.channelMode);
     switch (codecInfo.sampleRate) {
         case A2DP_SBC_SAMPLE_RATE_48000_USER:
         case A2DP_L2HCV2_SAMPLE_RATE_48000_USER:
@@ -119,9 +119,9 @@ void AudioA2dpManager::DisconnectBluetoothA2dpSink()
 {
     int connectionState = static_cast<int>(BTConnectState::DISCONNECTED);
     auto a2dpList = MediaBluetoothDeviceManager::GetAllA2dpBluetoothDevice();
-    for (const auto &device : a2dpList) {
-        a2dpListener_->OnConnectionStateChanged(device, connectionState,
-            static_cast<uint32_t>(ConnChangeCause::CONNECT_CHANGE_COMMON_CAUSE));
+    for (const auto& device : a2dpList) {
+        a2dpListener_->OnConnectionStateChanged(
+            device, connectionState, static_cast<uint32_t>(ConnChangeCause::CONNECT_CHANGE_COMMON_CAUSE));
     }
 
     MediaBluetoothDeviceManager::ClearAllA2dpBluetoothDevice();
@@ -130,8 +130,8 @@ void AudioA2dpManager::DisconnectBluetoothA2dpSink()
 int32_t AudioA2dpManager::SetActiveA2dpDevice(const std::string& macAddress)
 {
     std::lock_guard<std::mutex> a2dpLock(g_a2dpInstanceLock);
-    AUDIO_INFO_LOG("incoming device:%{public}s, current device:%{public}s",
-        GetEncryptAddr(macAddress).c_str(), GetEncryptAddr(activeA2dpDevice_.GetDeviceAddr()).c_str());
+    AUDIO_INFO_LOG("incoming device:%{public}s, current device:%{public}s", GetEncryptAddr(macAddress).c_str(),
+        GetEncryptAddr(activeA2dpDevice_.GetDeviceAddr()).c_str());
     a2dpInstance_ = A2dpSource::GetProfile();
     CHECK_AND_RETURN_RET_LOG(a2dpInstance_ != nullptr, ERROR, "Failed to obtain A2DP profile instance");
     BluetoothRemoteDevice device;
@@ -164,16 +164,15 @@ int32_t AudioA2dpManager::SetDeviceAbsVolume(const std::string& macAddress, int3
     return AvrcpTarget::GetProfile()->SetDeviceAbsoluteVolume(device, volume);
 }
 
-int32_t AudioA2dpManager::GetA2dpDeviceStreamInfo(const std::string& macAddress,
-    AudioStreamInfo &streamInfo)
+int32_t AudioA2dpManager::GetA2dpDeviceStreamInfo(const std::string& macAddress, AudioStreamInfo& streamInfo)
 {
     std::lock_guard<std::mutex> a2dpLock(g_a2dpInstanceLock);
     a2dpInstance_ = A2dpSource::GetProfile();
     CHECK_AND_RETURN_RET_LOG(a2dpInstance_ != nullptr, ERROR, "Failed to obtain A2DP profile instance");
     BluetoothRemoteDevice device;
     int32_t ret = MediaBluetoothDeviceManager::GetConnectedA2dpBluetoothDevice(macAddress, device);
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ERROR,
-        "GetA2dpDeviceStreamInfo: the configuring A2DP device doesn't exist.");
+    CHECK_AND_RETURN_RET_LOG(
+        ret == SUCCESS, ERROR, "GetA2dpDeviceStreamInfo: the configuring A2DP device doesn't exist.");
     A2dpCodecStatus codecStatus = a2dpInstance_->GetCodecStatus(device);
     bool result = GetAudioStreamInfo(codecStatus.codecInfo, streamInfo);
     CHECK_AND_RETURN_RET_LOG(result, ERROR, "GetA2dpDeviceStreamInfo: Unsupported a2dp codec info");
@@ -184,14 +183,14 @@ bool AudioA2dpManager::HasA2dpDeviceConnected()
 {
     a2dpInstance_ = A2dpSource::GetProfile();
     CHECK_AND_RETURN_RET(a2dpInstance_, false);
-    std::vector<int32_t> states {static_cast<int32_t>(BTConnectState::CONNECTED)};
+    std::vector<int32_t> states { static_cast<int32_t>(BTConnectState::CONNECTED) };
     std::vector<BluetoothRemoteDevice> devices;
     a2dpInstance_->GetDevicesByStates(states, devices);
 
     return !devices.empty();
 }
 
-int32_t AudioA2dpManager::A2dpOffloadSessionRequest(const std::vector<A2dpStreamInfo> &info)
+int32_t AudioA2dpManager::A2dpOffloadSessionRequest(const std::vector<A2dpStreamInfo>& info)
 {
     CHECK_AND_RETURN_RET_LOG(activeA2dpDevice_.GetDeviceAddr() != "00:00:00:00:00:00", A2DP_NOT_OFFLOAD,
         "Invalid mac address, not request, return A2DP_NOT_OFFLOAD.");
@@ -200,7 +199,7 @@ int32_t AudioA2dpManager::A2dpOffloadSessionRequest(const std::vector<A2dpStream
     return ret;
 }
 
-int32_t AudioA2dpManager::OffloadStartPlaying(const std::vector<int32_t> &sessionsID)
+int32_t AudioA2dpManager::OffloadStartPlaying(const std::vector<int32_t>& sessionsID)
 {
     CHECK_AND_RETURN_RET_LOG(activeA2dpDevice_.GetDeviceAddr() != "00:00:00:00:00:00", ERROR,
         "Invalid mac address, not start, return error.");
@@ -208,7 +207,7 @@ int32_t AudioA2dpManager::OffloadStartPlaying(const std::vector<int32_t> &sessio
     return a2dpInstance_->OffloadStartPlaying(activeA2dpDevice_, sessionsID);
 }
 
-int32_t AudioA2dpManager::OffloadStopPlaying(const std::vector<int32_t> &sessionsID)
+int32_t AudioA2dpManager::OffloadStopPlaying(const std::vector<int32_t>& sessionsID)
 {
     if (activeA2dpDevice_.GetDeviceAddr() == "00:00:00:00:00:00") {
         AUDIO_DEBUG_LOG("Invalid mac address, not stop, return error.");
@@ -224,25 +223,26 @@ void AudioA2dpManager::CheckA2dpDeviceReconnect()
         a2dpInstance_ = A2dpSource::GetProfile();
     }
     CHECK_AND_RETURN_LOG(a2dpInstance_ != nullptr, "A2DP profile instance unavailable");
-    std::vector<int32_t> states {static_cast<int32_t>(BTConnectState::CONNECTED)};
+    std::vector<int32_t> states { static_cast<int32_t>(BTConnectState::CONNECTED) };
     std::vector<BluetoothRemoteDevice> devices;
     a2dpInstance_->GetDevicesByStates(states, devices);
 
-    for (auto &device : devices) {
+    for (auto& device : devices) {
         a2dpListener_->OnConnectionStateChanged(device, static_cast<int32_t>(BTConnectState::CONNECTED),
             static_cast<uint32_t>(ConnChangeCause::CONNECT_CHANGE_COMMON_CAUSE));
 
         int32_t wearState = 0; // 0 unwear state
         if (IsBTWearDetectionEnable(device)) {
             wearState = BluetoothAudioManager::GetInstance().IsDeviceWearing(device);
-            if (wearState == 1) MediaBluetoothDeviceManager::SetMediaStack(device, WEAR_ACTION); // 1 wear state
+            if (wearState == 1)
+                MediaBluetoothDeviceManager::SetMediaStack(device, WEAR_ACTION); // 1 wear state
         }
         AUDIO_INFO_LOG("reconnect a2dp device:%{public}s, wear state:%{public}d",
             GetEncryptAddr(device.GetDeviceAddr()).c_str(), wearState);
     }
 }
 
-void AudioA2dpListener::OnConnectionStateChanged(const BluetoothRemoteDevice &device, int state, int cause)
+void AudioA2dpListener::OnConnectionStateChanged(const BluetoothRemoteDevice& device, int state, int cause)
 {
     AUDIO_INFO_LOG("AudioA2dpListener OnConnectionStateChanged: state: %{public}d", state);
     // Record connection state and device for hdi start time to check
@@ -255,8 +255,8 @@ void AudioA2dpListener::OnConnectionStateChanged(const BluetoothRemoteDevice &de
     }
 }
 
-void AudioA2dpListener::OnConfigurationChanged(const BluetoothRemoteDevice &device, const A2dpCodecInfo &codecInfo,
-    int error)
+void AudioA2dpListener::OnConfigurationChanged(
+    const BluetoothRemoteDevice& device, const A2dpCodecInfo& codecInfo, int error)
 {
     AUDIO_INFO_LOG("OnConfigurationChanged: sampleRate: %{public}d, channels: %{public}d, format: %{public}d",
         codecInfo.sampleRate, codecInfo.channelMode, codecInfo.bitsPerSample);
@@ -266,12 +266,12 @@ void AudioA2dpListener::OnConfigurationChanged(const BluetoothRemoteDevice &devi
     MediaBluetoothDeviceManager::UpdateA2dpDeviceConfiguration(device, streamInfo);
 }
 
-void AudioA2dpListener::OnPlayingStatusChanged(const BluetoothRemoteDevice &device, int playingState, int error)
+void AudioA2dpListener::OnPlayingStatusChanged(const BluetoothRemoteDevice& device, int playingState, int error)
 {
     AUDIO_INFO_LOG("OnPlayingStatusChanged, state: %{public}d, error: %{public}d", playingState, error);
 }
 
-void AudioA2dpListener::OnMediaStackChanged(const BluetoothRemoteDevice &device, int action)
+void AudioA2dpListener::OnMediaStackChanged(const BluetoothRemoteDevice& device, int action)
 {
     AUDIO_INFO_LOG("OnMediaStackChanged, action: %{public}d", action);
     MediaBluetoothDeviceManager::SetMediaStack(device, action);
@@ -303,30 +303,30 @@ void AudioHfpManager::CheckHfpDeviceReconnect()
         hfpInstance_ = HandsFreeAudioGateway::GetProfile();
     }
     CHECK_AND_RETURN_LOG(hfpInstance_ != nullptr, "HFP profile instance unavailable");
-    std::vector<int32_t> states {static_cast<int32_t>(BTConnectState::CONNECTED)};
+    std::vector<int32_t> states { static_cast<int32_t>(BTConnectState::CONNECTED) };
     std::vector<BluetoothRemoteDevice> devices = hfpInstance_->GetDevicesByStates(states);
-    for (auto &device : devices) {
+    for (auto& device : devices) {
         hfpListener_->OnConnectionStateChanged(device, static_cast<int32_t>(BTConnectState::CONNECTED),
             static_cast<uint32_t>(ConnChangeCause::CONNECT_CHANGE_COMMON_CAUSE));
 
         int32_t wearState = 0; // 0 unwear state
         if (IsBTWearDetectionEnable(device)) {
             wearState = BluetoothAudioManager::GetInstance().IsDeviceWearing(device);
-            if (wearState == 1) HfpBluetoothDeviceManager::SetHfpStack(device, WEAR_ACTION); // 1 wear state
+            if (wearState == 1)
+                HfpBluetoothDeviceManager::SetHfpStack(device, WEAR_ACTION); // 1 wear state
         }
         AUDIO_INFO_LOG("reconnect hfp device:%{public}s, wear state:%{public}d",
             GetEncryptAddr(device.GetDeviceAddr()).c_str(), wearState);
     }
 }
 
-int32_t AudioHfpManager::HandleScoWithRecongnition(bool handleFlag, BluetoothRemoteDevice &device)
+int32_t AudioHfpManager::HandleScoWithRecongnition(bool handleFlag, BluetoothRemoteDevice& device)
 {
     CHECK_AND_RETURN_RET_LOG(hfpInstance_ != nullptr, ERROR, "HFP AG profile instance unavailable");
     bool ret = true;
     if (handleFlag) {
         int8_t scoCategory = GetScoCategoryFromScene(scene_);
-        if (scoCategory == ScoCategory::SCO_DEFAULT &&
-            AudioHfpManager::scoCategory != ScoCategory::SCO_RECOGNITION) {
+        if (scoCategory == ScoCategory::SCO_DEFAULT && AudioHfpManager::scoCategory != ScoCategory::SCO_RECOGNITION) {
             AUDIO_INFO_LOG("Recongnition sco connect");
             ret = hfpInstance_->OpenVoiceRecognition(device);
             if (ret) {
@@ -353,11 +353,11 @@ ScoCategory AudioHfpManager::GetScoCategory()
     return scoCategory;
 }
 
-int32_t AudioHfpManager::SetActiveHfpDevice(const std::string &macAddress)
+int32_t AudioHfpManager::SetActiveHfpDevice(const std::string& macAddress)
 {
     int32_t XcollieFlag = (1 | 2); // flag 1 generate log file, flag 2 die when timeout, restart server
-    AudioXCollie audioXCollie("AudioHfpManager::SetActiveHfpDevice", BT_SET_ACTIVE_DEVICE_TIMEOUT,
-        nullptr, nullptr, XcollieFlag);
+    AudioXCollie audioXCollie(
+        "AudioHfpManager::SetActiveHfpDevice", BT_SET_ACTIVE_DEVICE_TIMEOUT, nullptr, nullptr, XcollieFlag);
     BluetoothRemoteDevice device;
     if (HfpBluetoothDeviceManager::GetConnectedHfpBluetoothDevice(macAddress, device) != SUCCESS) {
         AUDIO_ERR_LOG("SetActiveHfpDevice failed for the HFP device %{public}s does not exist.",
@@ -365,8 +365,8 @@ int32_t AudioHfpManager::SetActiveHfpDevice(const std::string &macAddress)
         return ERROR;
     }
     std::lock_guard<std::mutex> hfpDeviceLock(g_activehfpDeviceLock);
-    AUDIO_INFO_LOG("incoming device:%{public}s, current device:%{public}s",
-        GetEncryptAddr(macAddress).c_str(), GetEncryptAddr(activeHfpDevice_.GetDeviceAddr()).c_str());
+    AUDIO_INFO_LOG("incoming device:%{public}s, current device:%{public}s", GetEncryptAddr(macAddress).c_str(),
+        GetEncryptAddr(activeHfpDevice_.GetDeviceAddr()).c_str());
     if (macAddress != activeHfpDevice_.GetDeviceAddr()) {
         AUDIO_INFO_LOG("Active hfp device is changed, need to DisconnectSco for current activeHfpDevice.");
         int32_t ret = DisconnectSco();
@@ -463,14 +463,14 @@ void AudioHfpManager::DisconnectBluetoothHfpSink()
 {
     int connectionState = static_cast<int>(BTConnectState::DISCONNECTED);
     auto hfpList = HfpBluetoothDeviceManager::GetAllHfpBluetoothDevice();
-    for (const auto &device : hfpList) {
-        hfpListener_->OnConnectionStateChanged(device, connectionState,
-            static_cast<uint32_t>(ConnChangeCause::CONNECT_CHANGE_COMMON_CAUSE));
+    for (const auto& device : hfpList) {
+        hfpListener_->OnConnectionStateChanged(
+            device, connectionState, static_cast<uint32_t>(ConnChangeCause::CONNECT_CHANGE_COMMON_CAUSE));
     }
     HfpBluetoothDeviceManager::ClearAllHfpBluetoothDevice();
 }
 
-void AudioHfpManager::UpdateCurrentActiveHfpDevice(const BluetoothRemoteDevice &device)
+void AudioHfpManager::UpdateCurrentActiveHfpDevice(const BluetoothRemoteDevice& device)
 {
     std::lock_guard<std::mutex> hfpDeviceLock(g_activehfpDeviceLock);
     activeHfpDevice_ = device;
@@ -504,7 +504,7 @@ AudioStandard::AudioScene AudioHfpManager::GetPolicyAudioScene()
     return sceneFromPolicy_;
 }
 
-void AudioHfpListener::OnScoStateChanged(const BluetoothRemoteDevice &device, int state, int reason)
+void AudioHfpListener::OnScoStateChanged(const BluetoothRemoteDevice& device, int state, int reason)
 {
     AUDIO_INFO_LOG("AudioHfpListener::OnScoStateChanged: state:[%{public}d] reason:[%{public}d] device:[%{public}s]",
         state, reason, GetEncryptAddr(device.GetDeviceAddr()).c_str());
@@ -530,7 +530,7 @@ void AudioHfpListener::OnScoStateChanged(const BluetoothRemoteDevice &device, in
     }
 }
 
-void AudioHfpListener::OnConnectionStateChanged(const BluetoothRemoteDevice &device, int state, int cause)
+void AudioHfpListener::OnConnectionStateChanged(const BluetoothRemoteDevice& device, int state, int cause)
 {
     AUDIO_INFO_LOG("AudioHfpListener::OnConnectionStateChanged: state: %{public}d", state);
     if (state == static_cast<int>(BTConnectState::CONNECTED)) {
@@ -547,10 +547,10 @@ void AudioHfpListener::OnConnectionStateChanged(const BluetoothRemoteDevice &dev
     }
 }
 
-void AudioHfpListener::OnHfpStackChanged(const BluetoothRemoteDevice &device, int action)
+void AudioHfpListener::OnHfpStackChanged(const BluetoothRemoteDevice& device, int action)
 {
-    AUDIO_INFO_LOG("OnHfpStackChanged, action: %{public}d device: %{public}s",
-        action, GetEncryptAddr(device.GetDeviceAddr()).c_str());
+    AUDIO_INFO_LOG("OnHfpStackChanged, action: %{public}d device: %{public}s", action,
+        GetEncryptAddr(device.GetDeviceAddr()).c_str());
     HfpBluetoothDeviceManager::SetHfpStack(device, action);
 }
 // LCOV_EXCL_STOP

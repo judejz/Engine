@@ -35,12 +35,11 @@ class RSPropertyBase;
 
 class RSC_EXPORT RSCustomTransitionEffect final {
 public:
-    RSCustomTransitionEffect(const std::shared_ptr<RSTransitionModifier>& modifier) : modifier_(modifier)
-    {}
+    RSCustomTransitionEffect(const std::shared_ptr<RSTransitionModifier>& modifier) : modifier_(modifier) {}
 
 private:
-    void Custom(const std::shared_ptr<RSPropertyBase>& property,
-        const std::shared_ptr<RSPropertyBase>& startValue, const std::shared_ptr<RSPropertyBase>& endValue);
+    void Custom(const std::shared_ptr<RSPropertyBase>& property, const std::shared_ptr<RSPropertyBase>& startValue,
+        const std::shared_ptr<RSPropertyBase>& endValue);
 
     void Active();
     void Identity();

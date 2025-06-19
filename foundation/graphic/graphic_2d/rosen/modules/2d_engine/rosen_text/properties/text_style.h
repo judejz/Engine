@@ -76,6 +76,7 @@ public:
     {
         return featureMap_;
     }
+
 private:
     std::map<std::string, int> featureMap_;
 };
@@ -87,8 +88,8 @@ public:
     double blurRadius_ = 0.0;
     TextShadow() {};
     TextShadow(OHOS::Rosen::Drawing::Color color, OHOS::Rosen::Drawing::Point offset, double blurRadius);
-    bool operator == (const TextShadow& rhs) const;
-    bool operator != (const TextShadow& rhs) const;
+    bool operator==(const TextShadow& rhs) const;
+    bool operator!=(const TextShadow& rhs) const;
     bool hasShadow() const;
 };
 

@@ -23,12 +23,10 @@ namespace OHOS::Ace::NG {
 template<typename T>
 bool CreateOrSetModifierValue(std::shared_ptr<Rosen::RSAnimatableProperty<T>>& property, const T& value);
 
-void AddOrChangeScaleModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
-    std::shared_ptr<Rosen::RSScaleModifier>& modifier,
+void AddOrChangeScaleModifier(std::shared_ptr<Rosen::RSNode>& rsNode, std::shared_ptr<Rosen::RSScaleModifier>& modifier,
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value);
 
-void AddOrChangeSkewModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
-    std::shared_ptr<Rosen::RSSkewModifier>& modifier,
+void AddOrChangeSkewModifier(std::shared_ptr<Rosen::RSNode>& rsNode, std::shared_ptr<Rosen::RSSkewModifier>& modifier,
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value);
 
 void AddOrChangeTranslateZModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
@@ -47,8 +45,7 @@ void AddOrChangeQuaternionModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
     std::shared_ptr<Rosen::RSQuaternionModifier>& modifier,
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Quaternion>>& property, const Rosen::Quaternion& value);
 
-void AddOrChangePivotModifier(std::shared_ptr<Rosen::RSNode>& rsNode,
-    std::shared_ptr<Rosen::RSPivotModifier>& modifier,
+void AddOrChangePivotModifier(std::shared_ptr<Rosen::RSNode>& rsNode, std::shared_ptr<Rosen::RSPivotModifier>& modifier,
     std::shared_ptr<Rosen::RSAnimatableProperty<Rosen::Vector2f>>& property, const Rosen::Vector2f& value);
 
 struct TransformMatrixModifier {

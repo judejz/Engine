@@ -35,19 +35,18 @@ public:
      *
      * @param bean EventBean
      */
-    virtual void WriteLogMsg(std::shared_ptr<EventBean> &bean)  = 0;
+    virtual void WriteLogMsg(std::shared_ptr<EventBean>& bean) = 0;
 
     /**
      * Sets GetAudioRouteMsg.
      *
      * @param perferredDevices MonitorDeviceInfo map
      */
-    virtual int32_t GetAudioRouteMsg(std::map<PerferredType,
-        std::shared_ptr<MonitorDeviceInfo>> &perferredDevices) = 0;
+    virtual int32_t GetAudioRouteMsg(std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>>& perferredDevices) = 0;
 
-    virtual int32_t WriteAudioBuffer(const std::string &fileName, std::shared_ptr<AVBuffer> &buffer) = 0;
+    virtual int32_t WriteAudioBuffer(const std::string& fileName, std::shared_ptr<AVBuffer>& buffer) = 0;
 
-    virtual int32_t GetInputBuffer(std::shared_ptr<AVBuffer> &buffer, int32_t size) = 0;
+    virtual int32_t GetInputBuffer(std::shared_ptr<AVBuffer>& buffer, int32_t size) = 0;
 
     virtual int32_t InputBufferFilled(std::string fileName, uint64_t bufferId) = 0;
 

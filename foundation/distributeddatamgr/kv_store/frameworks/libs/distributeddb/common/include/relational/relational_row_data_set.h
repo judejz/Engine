@@ -25,37 +25,37 @@ public:
     RelationalRowDataSet();
     virtual ~RelationalRowDataSet();
 
-    RelationalRowDataSet(const RelationalRowDataSet &) = delete;
-    RelationalRowDataSet &operator=(const RelationalRowDataSet &) = delete;
+    RelationalRowDataSet(const RelationalRowDataSet&) = delete;
+    RelationalRowDataSet& operator=(const RelationalRowDataSet&) = delete;
 
-    RelationalRowDataSet &operator=(RelationalRowDataSet &&) noexcept;
+    RelationalRowDataSet& operator=(RelationalRowDataSet&&) noexcept;
 
     int GetSize() const;
 
     int CalcLength() const;
 
-    int Serialize(Parcel &parcel) const;
+    int Serialize(Parcel& parcel) const;
 
-    int DeSerialize(Parcel &parcel);
+    int DeSerialize(Parcel& parcel);
 
-    void SetColNames(std::vector<std::string> &&colNames);
+    void SetColNames(std::vector<std::string>&& colNames);
 
-    void SetRowData(std::vector<RelationalRowData *> &&data);
+    void SetRowData(std::vector<RelationalRowData*>&& data);
 
-    int Insert(RelationalRowData *rowData);
+    int Insert(RelationalRowData* rowData);
 
     void Clear();
 
-    const std::vector<std::string> &GetColNames() const;
+    const std::vector<std::string>& GetColNames() const;
 
-    const RelationalRowData *Get(int index) const;
+    const RelationalRowData* Get(int index) const;
 
-    int Merge(RelationalRowDataSet &&rowDataSet);
+    int Merge(RelationalRowDataSet&& rowDataSet);
 
 private:
     std::vector<std::string> colNames_;
-    std::vector<RelationalRowData *> data_;
+    std::vector<RelationalRowData*> data_;
     size_t serialLength_;
 };
-}  // namespace DistributedDB
-#endif  // RELATIONAL_ROW_DATA_SET_H
+} // namespace DistributedDB
+#endif // RELATIONAL_ROW_DATA_SET_H

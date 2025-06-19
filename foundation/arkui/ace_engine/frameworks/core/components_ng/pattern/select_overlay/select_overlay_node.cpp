@@ -96,10 +96,10 @@ const std::string OH_DEFAULT_CAMERA_INPUT = "OH_DEFAULT_CAMERA_INPUT";
 const std::string OH_DEFAULT_COLLABORATION_SERVICE = "OH_DEFAULT_COLLABORATION_SERVICE";
 
 const std::unordered_map<std::string, std::function<bool(const SelectMenuInfo&)>> isMenuItemEnabledFuncMap = {
-    { OH_DEFAULT_CUT, [](const SelectMenuInfo& info){ return info.showCut; } },
-    { OH_DEFAULT_COPY, [](const SelectMenuInfo& info){ return info.showCopy; } },
-    { OH_DEFAULT_SELECT_ALL, [](const SelectMenuInfo& info){ return info.showCopyAll; } },
-    { OH_DEFAULT_PASTE, [](const SelectMenuInfo& info){ return info.showPaste; } }
+    { OH_DEFAULT_CUT, [](const SelectMenuInfo& info) { return info.showCut; } },
+    { OH_DEFAULT_COPY, [](const SelectMenuInfo& info) { return info.showCopy; } },
+    { OH_DEFAULT_SELECT_ALL, [](const SelectMenuInfo& info) { return info.showCopyAll; } },
+    { OH_DEFAULT_PASTE, [](const SelectMenuInfo& info) { return info.showPaste; } }
 };
 
 void SetResponseRegion(RefPtr<FrameNode>& node)

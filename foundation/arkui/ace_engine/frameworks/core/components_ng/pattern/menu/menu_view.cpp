@@ -88,15 +88,15 @@ void MountTextNode(const RefPtr<FrameNode>& wrapperNode, const RefPtr<UINode>& p
     CHECK_NULL_VOID(manager);
     auto gatherNode = manager->GetGatherNode();
     CHECK_NULL_VOID(gatherNode);
-    auto textNode = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextPattern>(); });
+    auto textNode = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+        []() { return AceType::MakeRefPtr<TextPattern>(); });
     CHECK_NULL_VOID(textNode);
     textNode->MountToParent(wrapperNode);
     textNode->MarkModifyDone();
 }
 
-void CustomPreviewNodeProc(const RefPtr<FrameNode>& previewNode, const MenuParam& menuParam,
-    const RefPtr<UINode>& previewCustomNode = nullptr)
+void CustomPreviewNodeProc(
+    const RefPtr<FrameNode>& previewNode, const MenuParam& menuParam, const RefPtr<UINode>& previewCustomNode = nullptr)
 {
     CHECK_NULL_VOID(previewCustomNode);
     CHECK_NULL_VOID(previewNode);
@@ -128,8 +128,8 @@ void CustomPreviewNodeProc(const RefPtr<FrameNode>& previewNode, const MenuParam
 }
 
 // create menuWrapper and menu node, update menu props
-std::pair<RefPtr<FrameNode>, RefPtr<FrameNode>> CreateMenu(int32_t targetId, const std::string& targetTag = "",
-    MenuType type = MenuType::MENU)
+std::pair<RefPtr<FrameNode>, RefPtr<FrameNode>> CreateMenu(
+    int32_t targetId, const std::string& targetTag = "", MenuType type = MenuType::MENU)
 {
     // use wrapper to detect click events outside menu
     auto wrapperNode = FrameNode::CreateFrameNode(V2::MENU_WRAPPER_ETS_TAG,
@@ -217,16 +217,16 @@ RefPtr<FrameNode> CreateMenuScroll(const RefPtr<UINode>& node)
     CHECK_NULL_RETURN(renderContext, nullptr);
     BorderRadiusProperty borderRadius;
     if (theme) {
-        auto defaultRadius = Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) ?
-            theme->GetMenuDefaultRadius() : theme->GetMenuBorderRadius();
+        auto defaultRadius = Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)
+                                 ? theme->GetMenuDefaultRadius()
+                                 : theme->GetMenuBorderRadius();
         borderRadius.SetRadius(defaultRadius);
     }
     renderContext->UpdateBorderRadius(borderRadius);
     return scroll;
 }
 
-void MountScrollToMenu(
-    const RefPtr<UINode>& customNode, RefPtr<FrameNode> scroll, RefPtr<FrameNode> menuNode)
+void MountScrollToMenu(const RefPtr<UINode>& customNode, RefPtr<FrameNode> scroll, RefPtr<FrameNode> menuNode)
 {
     auto customMenuNode = AceType::DynamicCast<FrameNode>(customNode);
     if (customMenuNode) {
@@ -289,7 +289,6 @@ void UpdateContainerMaxSizeConstraint(const RefPtr<FrameNode>& node, const CalcS
     nodeLayoutProperty->UpdateCalcLayoutProperty(layoutConstraint);
 }
 
-
 void UpdateContainerIdealSizeConstraint(const RefPtr<FrameNode>& node, const CalcSize& idealSize)
 {
     CHECK_NULL_VOID(node);
@@ -300,8 +299,8 @@ void UpdateContainerIdealSizeConstraint(const RefPtr<FrameNode>& node, const Cal
     nodeLayoutProperty->UpdateCalcLayoutProperty(layoutConstraint);
 }
 
-void ShowBorderRadiusAndShadowAnimation(const RefPtr<MenuTheme>& menuTheme, const RefPtr<RenderContext>& imageContext,
-    bool isShowHoverImage)
+void ShowBorderRadiusAndShadowAnimation(
+    const RefPtr<MenuTheme>& menuTheme, const RefPtr<RenderContext>& imageContext, bool isShowHoverImage)
 {
     auto shadow = imageContext->GetBackShadow();
     if (!shadow.has_value()) {
@@ -347,14 +346,13 @@ void UpdateOpacityInFinishEvent(const RefPtr<FrameNode>& previewNode, const RefP
     CHECK_NULL_VOID(previewNode);
     auto previewContext = previewNode->GetRenderContext();
     CHECK_NULL_VOID(previewContext);
-    
+
     imageContext->UpdateOpacity(1.0);
     previewContext->UpdateOpacity(0.0);
-    AnimationUtils::Animate(
-        option, [previewContext]() {
-            CHECK_NULL_VOID(previewContext);
-            previewContext->UpdateOpacity(1.0);
-        });
+    AnimationUtils::Animate(option, [previewContext]() {
+        CHECK_NULL_VOID(previewContext);
+        previewContext->UpdateOpacity(1.0);
+    });
 }
 
 void SetHoverImageStackBorderRadius(const RefPtr<FrameNode>& hoverImageStackNode, const RefPtr<MenuTheme>& menuTheme,
@@ -370,23 +368,22 @@ void SetHoverImageStackBorderRadius(const RefPtr<FrameNode>& hoverImageStackNode
     widthProp.SetBorderWidth(Dimension(0.0f));
     stackLayoutProps->UpdateBorderWidth(widthProp);
     stackContext->UpdateBorderWidth(widthProp);
-    
+
     AnimationOption option;
     option.SetCurve(CUSTOM_PREVIEW_ANIMATION_CURVE);
     if (isScaleNearEqual) {
         option.SetDelay(menuTheme->GetHoverImageDelayDuration());
     }
     auto previewBorderRadius = menuTheme->GetPreviewBorderRadius();
-    AnimationUtils::Animate(
-        option, [stackContext, imageContext, previewBorderRadius]() {
-            CHECK_NULL_VOID(stackContext);
-            BorderRadiusProperty borderRadius;
-            borderRadius.SetRadius(previewBorderRadius);
-            stackContext->UpdateBorderRadius(borderRadius);
+    AnimationUtils::Animate(option, [stackContext, imageContext, previewBorderRadius]() {
+        CHECK_NULL_VOID(stackContext);
+        BorderRadiusProperty borderRadius;
+        borderRadius.SetRadius(previewBorderRadius);
+        stackContext->UpdateBorderRadius(borderRadius);
 
-            CHECK_NULL_VOID(imageContext);
-            imageContext->UpdateBorderRadius(borderRadius);
-        });
+        CHECK_NULL_VOID(imageContext);
+        imageContext->UpdateBorderRadius(borderRadius);
+    });
 }
 
 void UpdatePreivewVisibleArea(const RefPtr<FrameNode>& hoverImageStackNode, const RefPtr<FrameNode>& previewNode,
@@ -395,10 +392,10 @@ void UpdatePreivewVisibleArea(const RefPtr<FrameNode>& hoverImageStackNode, cons
     auto previewPattern = previewNode->GetPattern<MenuPreviewPattern>();
     CHECK_NULL_VOID(previewPattern);
 
-    auto clipStartValue = previewPattern->GetIsWidthDistLarger() ? previewPattern->GetHoverImageAfterScaleWidth() :
-        previewPattern->GetHoverImageAfterScaleHeight();
-    auto clipEndValue = previewPattern->GetIsWidthDistLarger() ?
-        previewPattern->GetCustomPreviewAfterScaleWidth() : previewPattern->GetCustomPreviewAfterScaleHeight();
+    auto clipStartValue = previewPattern->GetIsWidthDistLarger() ? previewPattern->GetHoverImageAfterScaleWidth()
+                                                                 : previewPattern->GetHoverImageAfterScaleHeight();
+    auto clipEndValue = previewPattern->GetIsWidthDistLarger() ? previewPattern->GetCustomPreviewAfterScaleWidth()
+                                                               : previewPattern->GetCustomPreviewAfterScaleHeight();
     CHECK_NULL_VOID(hoverImageStackNode);
     hoverImageStackNode->CreateAnimatablePropertyFloat(HOVER_IMAGE_CLIP_PROPERTY_NAME, 0,
         [weak = AceType::WeakClaim(AceType::RawPtr(hoverImageStackNode)),
@@ -437,12 +434,14 @@ void UpdatePreivewVisibleArea(const RefPtr<FrameNode>& hoverImageStackNode, cons
         });
     AnimationOption option;
     option.SetCurve(CUSTOM_PREVIEW_ANIMATION_CURVE);
-    if (isScaleNearEqual) { option.SetDelay(menuTheme->GetHoverImageDelayDuration()); }
+    if (isScaleNearEqual) {
+        option.SetDelay(menuTheme->GetHoverImageDelayDuration());
+    }
     hoverImageStackNode->UpdateAnimatablePropertyFloat(HOVER_IMAGE_CLIP_PROPERTY_NAME, clipStartValue);
     auto clipAnimation_ = AnimationUtils::StartAnimation(option, [hoverImageStackNode, clipEndValue]() {
-            CHECK_NULL_VOID(hoverImageStackNode);
-            hoverImageStackNode->UpdateAnimatablePropertyFloat(HOVER_IMAGE_CLIP_PROPERTY_NAME, clipEndValue);
-        });
+        CHECK_NULL_VOID(hoverImageStackNode);
+        hoverImageStackNode->UpdateAnimatablePropertyFloat(HOVER_IMAGE_CLIP_PROPERTY_NAME, clipEndValue);
+    });
 }
 
 void UpdateHoverImagePreviewScale(const RefPtr<FrameNode>& hoverImageStackNode,
@@ -453,15 +452,13 @@ void UpdateHoverImagePreviewScale(const RefPtr<FrameNode>& hoverImageStackNode,
     CHECK_NULL_VOID(stackContext);
 
     auto scaleBefore = previewPattern->GetHoverImageScaleTo();
-    auto scaleFrom =
-        LessOrEqual(scaleBefore, 0.0) ? menuTheme->GetPreviewBeforeAnimationScale() : scaleBefore;
+    auto scaleFrom = LessOrEqual(scaleBefore, 0.0) ? menuTheme->GetPreviewBeforeAnimationScale() : scaleBefore;
     stackContext->UpdateTransformScale(VectorF(scaleFrom, scaleFrom));
 
     auto scaleAfter = previewPattern->GetCustomPreviewScaleTo();
-    auto scaleTo =
-        LessOrEqual(scaleAfter, 0.0) ? menuTheme->GetPreviewAfterAnimationScale() : scaleAfter;
+    auto scaleTo = LessOrEqual(scaleAfter, 0.0) ? menuTheme->GetPreviewAfterAnimationScale() : scaleAfter;
     scaleTo = LessNotEqual(scaleTo, PREVIEW_ORIGIN_SCALE) ? PREVIEW_ORIGIN_SCALE : scaleTo;
-    
+
     AnimationOption scaleOption = AnimationOption();
     scaleOption.SetCurve(CUSTOM_PREVIEW_ANIMATION_CURVE);
     if (isScaleNearEqual) {
@@ -541,14 +538,12 @@ void ShowHoverImageAnimationProc(const RefPtr<FrameNode>& hoverImageStackNode, c
 
     DragEventActuator::ExecutePreDragAction(PreDragStatus::PREVIEW_LIFT_STARTED);
     auto scaleBefore = previewPattern->GetHoverImageScaleFrom();
-    auto scaleFrom =
-        LessOrEqual(scaleBefore, 0.0) ? menuTheme->GetPreviewBeforeAnimationScale() : scaleBefore;
+    auto scaleFrom = LessOrEqual(scaleBefore, 0.0) ? menuTheme->GetPreviewBeforeAnimationScale() : scaleBefore;
     stackContext->UpdateTransformScale(VectorF(scaleFrom, scaleFrom));
 
     auto scaleAfter = previewPattern->GetHoverImageScaleTo();
-    auto scaleTo =
-        LessOrEqual(scaleAfter, 0.0) ? menuTheme->GetPreviewAfterAnimationScale() : scaleAfter;
-    
+    auto scaleTo = LessOrEqual(scaleAfter, 0.0) ? menuTheme->GetPreviewAfterAnimationScale() : scaleAfter;
+
     previewPattern->SetIsHoverImageAnimationPlaying(true);
     // when the scaling start and end sizes are the same, the end callback method should not be relied on
     AnimationOption scaleOption = AnimationOption();
@@ -557,16 +552,16 @@ void ShowHoverImageAnimationProc(const RefPtr<FrameNode>& hoverImageStackNode, c
         DragEventActuator::ExecutePreDragAction(PreDragStatus::PREVIEW_LIFT_FINISHED);
         return;
     } else {
-        scaleOption.SetOnFinishEvent(
-            [hoverImageStackNode, previewNode, imageContext, menuTheme, wrapperPattern]() {
-                DragEventActuator::ExecutePreDragAction(PreDragStatus::PREVIEW_LIFT_FINISHED);
-                SetHoverImageFinishEvent(hoverImageStackNode, previewNode, imageContext, menuTheme, wrapperPattern);
-            });
+        scaleOption.SetOnFinishEvent([hoverImageStackNode, previewNode, imageContext, menuTheme, wrapperPattern]() {
+            DragEventActuator::ExecutePreDragAction(PreDragStatus::PREVIEW_LIFT_FINISHED);
+            SetHoverImageFinishEvent(hoverImageStackNode, previewNode, imageContext, menuTheme, wrapperPattern);
+        });
     }
     scaleOption.SetDuration(menuTheme->GetHoverImageDelayDuration());
     scaleOption.SetCurve(Curves::SHARP);
     AnimationUtils::Animate(
-        scaleOption, [stackContext, scaleTo]() {
+        scaleOption,
+        [stackContext, scaleTo]() {
             CHECK_NULL_VOID(stackContext);
             stackContext->UpdateTransformScale(VectorF(scaleTo, scaleTo));
         },
@@ -592,7 +587,8 @@ void ShowPixelMapScaleAnimationProc(const RefPtr<MenuTheme>& menuTheme, const Re
     scaleOption.SetOnFinishEvent(
         []() { DragEventActuator::ExecutePreDragAction(PreDragStatus::PREVIEW_LIFT_FINISHED); });
     AnimationUtils::Animate(
-        scaleOption, [imageContext, previewAfterAnimationScale]() {
+        scaleOption,
+        [imageContext, previewAfterAnimationScale]() {
             CHECK_NULL_VOID(imageContext);
             imageContext->UpdateTransformScale(VectorF(previewAfterAnimationScale, previewAfterAnimationScale));
         },
@@ -643,9 +639,9 @@ void ShowGatherAnimation(const RefPtr<FrameNode>& imageNode, const RefPtr<FrameN
     auto menuPattern = GetMenuPattern(menuNode);
     CHECK_NULL_VOID(menuPattern);
     mainPipeline->AddAfterRenderTask([weakImageNode = AceType::WeakClaim(AceType::RawPtr(imageNode)),
-        weakManager = AceType::WeakClaim(AceType::RawPtr(manager)),
-        weakTextNode = AceType::WeakClaim(AceType::RawPtr(textNode)),
-        weakMenuPattern = AceType::WeakClaim(AceType::RawPtr(menuPattern))]() {
+                                         weakManager = AceType::WeakClaim(AceType::RawPtr(manager)),
+                                         weakTextNode = AceType::WeakClaim(AceType::RawPtr(textNode)),
+                                         weakMenuPattern = AceType::WeakClaim(AceType::RawPtr(menuPattern))]() {
         auto imageNode = weakImageNode.Upgrade();
         auto manager = weakManager.Upgrade();
         auto textNode = weakTextNode.Upgrade();
@@ -710,18 +706,20 @@ void InitPanEvent(const RefPtr<GestureEventHub>& targetGestureHub, const RefPtr<
     gestureHub->AddTouchEvent(touchListener);
 }
 
-float GetHoverImageCustomPreviewBaseScaleInfo(const MenuParam& menuParam, int32_t width, int32_t height,
-    const RefPtr<MenuPreviewPattern>& previewPattern)
+float GetHoverImageCustomPreviewBaseScaleInfo(
+    const MenuParam& menuParam, int32_t width, int32_t height, const RefPtr<MenuPreviewPattern>& previewPattern)
 {
     float scaleRet = 1.0f;
     CHECK_NULL_RETURN(menuParam.isShowHoverImage, scaleRet);
     CHECK_NULL_RETURN(previewPattern, scaleRet);
     auto previewScaleTo = previewPattern->GetCustomPreviewScaleTo();
     // if the parent container is smaller than the child component, the child container will be squeezed
-    auto previewWidth = LessOrEqual(previewScaleTo, PREVIEW_ORIGIN_SCALE) ?
-        previewPattern->GetCustomPreviewAfterScaleWidth() : previewPattern->GetCustomPreviewWidth();
-    auto previewHeight = LessOrEqual(previewScaleTo, PREVIEW_ORIGIN_SCALE) ?
-        previewPattern->GetCustomPreviewAfterScaleHeight() : previewPattern->GetCustomPreviewHeight();
+    auto previewWidth = LessOrEqual(previewScaleTo, PREVIEW_ORIGIN_SCALE)
+                            ? previewPattern->GetCustomPreviewAfterScaleWidth()
+                            : previewPattern->GetCustomPreviewWidth();
+    auto previewHeight = LessOrEqual(previewScaleTo, PREVIEW_ORIGIN_SCALE)
+                             ? previewPattern->GetCustomPreviewAfterScaleHeight()
+                             : previewPattern->GetCustomPreviewHeight();
     if (previewWidth - width < previewHeight - height) {
         CHECK_EQUAL_RETURN(previewWidth, 0, scaleRet);
         scaleRet = width / previewWidth;
@@ -734,8 +732,8 @@ float GetHoverImageCustomPreviewBaseScaleInfo(const MenuParam& menuParam, int32_
     return scaleRet;
 }
 
-void SetHoverImageCustomPreviewInfo(const RefPtr<FrameNode>& previewNode, const MenuParam& menuParam,
-    int32_t width, int32_t height)
+void SetHoverImageCustomPreviewInfo(
+    const RefPtr<FrameNode>& previewNode, const MenuParam& menuParam, int32_t width, int32_t height)
 {
     CHECK_NULL_VOID(previewNode);
     auto previewPattern = previewNode->GetPattern<MenuPreviewPattern>();
@@ -761,8 +759,8 @@ void SetHoverImageCustomPreviewInfo(const RefPtr<FrameNode>& previewNode, const 
     auto previewScaleTo = previewPattern->GetCustomPreviewScaleTo();
     auto stackFinalScale = LessOrEqual(previewScaleTo, PREVIEW_ORIGIN_SCALE) ? previewScaleTo : PREVIEW_ORIGIN_SCALE;
     previewPattern->SetHoverImageAfterScaleOffset(previewPattern->GetStackCenterOffset() * stackFinalScale -
-        OffsetF(previewPattern->GetHoverImageAfterScaleWidth() / HALF_DIVIDE,
-        previewPattern->GetHoverImageAfterScaleHeight() / HALF_DIVIDE));
+                                                  OffsetF(previewPattern->GetHoverImageAfterScaleWidth() / HALF_DIVIDE,
+                                                      previewPattern->GetHoverImageAfterScaleHeight() / HALF_DIVIDE));
 }
 
 void SetPixelMap(const RefPtr<FrameNode>& target, const RefPtr<FrameNode>& wrapperNode,
@@ -813,7 +811,7 @@ void SetPixelMap(const RefPtr<FrameNode>& target, const RefPtr<FrameNode>& wrapp
         imageNode->MarkModifyDone();
         imageNode->MountToParent(wrapperNode);
     }
-    
+
     auto geometryNode = imageNode->GetGeometryNode();
     CHECK_NULL_VOID(geometryNode);
     geometryNode->SetFrameOffset(imageOffset);
@@ -1000,7 +998,7 @@ RefPtr<FrameNode> MenuView::Create(std::vector<OptionParam>&& params, int32_t ta
     return wrapperNode;
 }
 
-void SetPreviewTransitionEffect(const RefPtr<FrameNode> &menuWrapperNode, const MenuParam &menuParam)
+void SetPreviewTransitionEffect(const RefPtr<FrameNode>& menuWrapperNode, const MenuParam& menuParam)
 {
     TAG_LOGD(AceLogTag::ACE_DIALOG, "set menu transition effect");
     CHECK_NULL_VOID(menuWrapperNode);
@@ -1075,11 +1073,11 @@ void MenuView::ContextMenuChildMountProc(const RefPtr<FrameNode>& targetNode, co
         CHECK_NULL_VOID(previewRenderContext);
         previewRenderContext->UpdateOpacity(0.0);
     }
-    
+
     if (menuNode) {
         SetPreviewInfoToMenu(targetNode, wrapperNode, hoverImageStackNode, previewNode, menuParam);
     }
-    
+
     if (menuParam.previewMode == MenuPreviewMode::CUSTOM) {
         previewNode->MountToParent(menuParam.isShowHoverImage ? hoverImageStackNode : wrapperNode);
         previewNode->MarkModifyDone();
@@ -1234,8 +1232,9 @@ void MenuView::UpdateMenuBorderEffect(const RefPtr<FrameNode>& menuNode)
         auto theme = pipeLineContext->GetTheme<SelectTheme>();
         CHECK_NULL_VOID(theme);
         BorderRadiusProperty outerRadiusProp;
-        outerRadiusProp.SetRadius(Dimension(Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) ?
-            theme->GetMenuDefaultRadius() : theme->GetMenuBorderRadius()));
+        outerRadiusProp.SetRadius(Dimension(Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)
+                                                ? theme->GetMenuDefaultRadius()
+                                                : theme->GetMenuBorderRadius()));
         BorderWidthProperty outerWidthProp;
         outerWidthProp.SetBorderWidth(Dimension(menuTheme->GetOuterBorderWidth()));
         renderContext->SetOuterBorderStyle(styleProp);
@@ -1245,8 +1244,9 @@ void MenuView::UpdateMenuBorderEffect(const RefPtr<FrameNode>& menuNode)
         BorderColorProperty innerColorProp;
         innerColorProp.SetColor(menuTheme->GetInnerBorderColor());
         BorderRadiusProperty innerRadiusProp;
-        innerRadiusProp.SetRadius(Dimension(Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) ?
-            theme->GetMenuDefaultRadius() : theme->GetMenuBorderRadius()));
+        innerRadiusProp.SetRadius(Dimension(Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)
+                                                ? theme->GetMenuDefaultRadius()
+                                                : theme->GetMenuBorderRadius()));
         BorderWidthProperty innerWidthProp;
         innerWidthProp.SetBorderWidth(Dimension(menuTheme->GetInnerBorderWidth()));
         renderContext->SetBorderStyle(styleProp);

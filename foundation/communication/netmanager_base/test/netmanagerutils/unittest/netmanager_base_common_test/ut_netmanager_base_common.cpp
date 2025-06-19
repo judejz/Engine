@@ -21,19 +21,19 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 using namespace testing::ext;
-constexpr const char *TEST_TEXT = "adfsjfjkfk^#$ajf!@!#$#kjd nck?fgnf<kdjnf>kjask?.fcnvdkjfn kjdkj.,.vd";
-constexpr const char *SPLIT = "?";
-constexpr const char *TEST_IP = "155.153.144.154";
-constexpr const char *TEST_IPV4 = "534/6::45/144.15:4::44";
-constexpr const char *TEST_DOMAIN1 = "123445";
-constexpr const char *TEST_DOMAIN2 = ".com";
-constexpr const char *TEST_DOMAIN3 = "test.com";
-constexpr const char *TEST_DOMAIN4 = "testcom";
-constexpr const char *TEST_DOMAIN5 = "com.test";
-constexpr const char *TEST_DOMAIN6 = "test.co.uk";
-constexpr const char *TEST_DOMAIN7 = "test.com.com";
-constexpr const char *TEST_DOMAIN8 = "test1.test2.test3.test4.test5.com";
-constexpr const char *DEFAULT_IPV6_ANY_INIT_ADDR = "::";
+constexpr const char* TEST_TEXT = "adfsjfjkfk^#$ajf!@!#$#kjd nck?fgnf<kdjnf>kjask?.fcnvdkjfn kjdkj.,.vd";
+constexpr const char* SPLIT = "?";
+constexpr const char* TEST_IP = "155.153.144.154";
+constexpr const char* TEST_IPV4 = "534/6::45/144.15:4::44";
+constexpr const char* TEST_DOMAIN1 = "123445";
+constexpr const char* TEST_DOMAIN2 = ".com";
+constexpr const char* TEST_DOMAIN3 = "test.com";
+constexpr const char* TEST_DOMAIN4 = "testcom";
+constexpr const char* TEST_DOMAIN5 = "com.test";
+constexpr const char* TEST_DOMAIN6 = "test.co.uk";
+constexpr const char* TEST_DOMAIN7 = "test.com.com";
+constexpr const char* TEST_DOMAIN8 = "test1.test2.test3.test4.test5.com";
+constexpr const char* DEFAULT_IPV6_ANY_INIT_ADDR = "::";
 
 const std::string TEST_DOMAIN9 = "www.test.com";
 const std::string TEST_DOMAIN10 = "*";

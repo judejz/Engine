@@ -84,8 +84,8 @@ public:
      * @param name Name of the task.
      * @return Returns 'true' if task has been posted successfully.
      */
-    bool PostTask(const Task& task, TaskType type, const std::string& name,
-        PriorityType priorityType = PriorityType::LOW) const
+    bool PostTask(
+        const Task& task, TaskType type, const std::string& name, PriorityType priorityType = PriorityType::LOW) const
     {
         return PostDelayedTask(task, type, 0, name, priorityType);
     }
@@ -194,8 +194,7 @@ public:
             task();
             return true;
         }
-        return PostTaskAndWait(
-            CancelableTask(std::move(task)), type, name, std::chrono::milliseconds(timeoutMs));
+        return PostTaskAndWait(CancelableTask(std::move(task)), type, name, std::chrono::milliseconds(timeoutMs));
     }
 
     /**
@@ -271,7 +270,7 @@ public:
     virtual void AddTaskObserver(Task&& callback) = 0;
     virtual void RemoveTaskObserver() = 0;
     virtual bool WillRunOnCurrentThread(TaskType type) const = 0;
-    virtual void RemoveTask(TaskType type, const std::string &name) = 0;
+    virtual void RemoveTask(TaskType type, const std::string& name) = 0;
 
     virtual int32_t GetTid(TaskType type)
     {

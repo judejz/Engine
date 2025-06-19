@@ -40,12 +40,12 @@ public:
     virtual ~PowerStateListenerStub() = default;
     DISALLOW_COPY_AND_MOVE(PowerStateListenerStub);
 
-    virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
-        MessageParcel &reply, MessageOption &option) override;
+    virtual int32_t OnRemoteRequest(
+        uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
 private:
-    int32_t OnSyncSleepCallbackStub(MessageParcel &data);
-    int32_t OnSyncWakeupCallbackStub(MessageParcel &data);
+    int32_t OnSyncSleepCallbackStub(MessageParcel& data);
+    int32_t OnSyncWakeupCallbackStub(MessageParcel& data);
 };
 
 class PowerStateListener : public PowerStateListenerStub {
@@ -59,28 +59,28 @@ private:
     void ControlAudioFocus(bool applyFocus);
     sptr<AudioPolicyServer> audioPolicyServer_;
 };
- 
+
 class SyncHibernateListenerStub : public IRemoteStub<ISyncHibernateCallback> {
 public:
     SyncHibernateListenerStub() = default;
     virtual ~SyncHibernateListenerStub() = default;
     DISALLOW_COPY_AND_MOVE(SyncHibernateListenerStub);
- 
-    virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
-        MessageParcel &reply, MessageOption &option) override;
- 
+
+    virtual int32_t OnRemoteRequest(
+        uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+
 private:
     int32_t OnSyncHibernateCallbackStub();
     int32_t OnSyncWakeupCallbackStub();
 };
- 
+
 class SyncHibernateListener : public SyncHibernateListenerStub {
 public:
     explicit SyncHibernateListener(const sptr<AudioPolicyServer> audioPolicyServer);
     virtual ~SyncHibernateListener() {}
     void OnSyncHibernate() override;
     void OnSyncWakeup() override;
- 
+
 private:
     void ControlAudioFocus(bool isHibernate);
     sptr<AudioPolicyServer> audioPolicyServer_;

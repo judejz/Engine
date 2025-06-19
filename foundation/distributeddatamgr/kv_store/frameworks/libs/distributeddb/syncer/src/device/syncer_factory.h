@@ -31,4 +31,4 @@ public:
 };
 } // namespace DistributedDB
 
-#endif  // SYNCER_FACTORY_H
+#endif // SYNCER_FACTORY_H

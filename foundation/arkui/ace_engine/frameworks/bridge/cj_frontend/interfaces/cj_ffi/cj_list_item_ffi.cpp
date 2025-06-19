@@ -98,19 +98,16 @@ void FfiOHOSAceFrameworkListItemSetSwipeAction(void (*startBuilder)(), void (*en
     }
 
     ListItemModel::GetInstance()->SetDeleteArea(
-        CJLambda::Create(endBuilder), nullptr, nullptr, nullptr, nullptr,
-        Dimension(0, DimensionUnit::VP), false);
+        CJLambda::Create(endBuilder), nullptr, nullptr, nullptr, nullptr, Dimension(0, DimensionUnit::VP), false);
 
     ListItemModel::GetInstance()->SetDeleteArea(
-        CJLambda::Create(startBuilder), nullptr, nullptr, nullptr, nullptr,
-        Dimension(0, DimensionUnit::VP), true);
+        CJLambda::Create(startBuilder), nullptr, nullptr, nullptr, nullptr, Dimension(0, DimensionUnit::VP), true);
 
-    ListItemModel::GetInstance()->SetSwiperAction(
-        nullptr, nullptr, nullptr, SWIPE_EDGE_EFFECT[edgeEffect]);
+    ListItemModel::GetInstance()->SetSwiperAction(nullptr, nullptr, nullptr, SWIPE_EDGE_EFFECT[edgeEffect]);
 }
 
-void FfiOHOSAceFrameworkListItemSetSwipeAction2(void (*startBuilder)(), void (*endBuilder)(),
-    int32_t edgeEffect, void (*onOffsetChange)(int32_t offset))
+void FfiOHOSAceFrameworkListItemSetSwipeAction2(
+    void (*startBuilder)(), void (*endBuilder)(), int32_t edgeEffect, void (*onOffsetChange)(int32_t offset))
 {
     if (!Utils::CheckParamsValid(edgeEffect, SWIPE_EDGE_EFFECT.size())) {
         LOGE("invalid value for font swipeEdgeAction");
@@ -118,16 +115,12 @@ void FfiOHOSAceFrameworkListItemSetSwipeAction2(void (*startBuilder)(), void (*e
     }
 
     ListItemModel::GetInstance()->SetDeleteArea(
-        CJLambda::Create(endBuilder), nullptr, nullptr, nullptr, nullptr,
-        Dimension(0, DimensionUnit::VP), false);
+        CJLambda::Create(endBuilder), nullptr, nullptr, nullptr, nullptr, Dimension(0, DimensionUnit::VP), false);
 
     ListItemModel::GetInstance()->SetDeleteArea(
-        CJLambda::Create(startBuilder), nullptr, nullptr, nullptr, nullptr,
-        Dimension(0, DimensionUnit::VP), true);
+        CJLambda::Create(startBuilder), nullptr, nullptr, nullptr, nullptr, Dimension(0, DimensionUnit::VP), true);
 
-    auto onOffsetCallback = [callback = CJLambda::Create(onOffsetChange)](int32_t offset_) {
-        callback(offset_);
-    };
+    auto onOffsetCallback = [callback = CJLambda::Create(onOffsetChange)](int32_t offset_) { callback(offset_); };
 
     ListItemModel::GetInstance()->SetSwiperAction(
         nullptr, nullptr, std::move(onOffsetCallback), SWIPE_EDGE_EFFECT[edgeEffect]);

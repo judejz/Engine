@@ -19,12 +19,11 @@
 #include "animation/rs_render_property_animation.h"
 #include "modifier/rs_render_property.h"
 
-
 namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSAnimationTraceUtils {
 public:
-    static RSAnimationTraceUtils &GetInstance()
+    static RSAnimationTraceUtils& GetInstance()
     {
         static RSAnimationTraceUtils instance_;
         return instance_;

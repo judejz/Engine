@@ -71,62 +71,21 @@ static const std::string CONFIG_TYPE_MAXINSTANCES = "maxinstances";
 
 static const uint32_t DEFAULT_PERIOD_IN_MS = 20; // 20ms
 
-enum class XmlNodeType {
-    ADAPTERS,
-    VOLUME_GROUPS,
-    INTERRUPT_GROUPS,
-    GLOBAL_CONFIGS,
-    XML_UNKNOWN
-};
+enum class XmlNodeType { ADAPTERS, VOLUME_GROUPS, INTERRUPT_GROUPS, GLOBAL_CONFIGS, XML_UNKNOWN };
 
-enum class AdaptersType {
-    TYPE_PRIMARY,
-    TYPE_A2DP,
-    TYPE_USB,
-    TYPE_FILE_IO,
-    TYPE_REMOTE_AUDIO,
-    TYPE_DP,
-    TYPE_INVALID
-};
+enum class AdaptersType { TYPE_PRIMARY, TYPE_A2DP, TYPE_USB, TYPE_FILE_IO, TYPE_REMOTE_AUDIO, TYPE_DP, TYPE_INVALID };
 
-enum class AdapterType {
-    PIPES,
-    DEVICES,
-    UNKNOWN
-};
+enum class AdapterType { PIPES, DEVICES, UNKNOWN };
 
-enum class PipeType {
-    PA_PROP,
-    STREAM_PROP,
-    CONFIGS,
-    UNKNOWN
-};
+enum class PipeType { PA_PROP, STREAM_PROP, CONFIGS, UNKNOWN };
 
-enum class GlobalConfigType {
-    DEFAULT_OUTPUT,
-    COMMON_CONFIGS,
-    PA_CONFIGS,
-    DEFAULT_MAX_CON_CURRENT_INSTANCE,
-    UNKNOWN
-};
+enum class GlobalConfigType { DEFAULT_OUTPUT, COMMON_CONFIGS, PA_CONFIGS, DEFAULT_MAX_CON_CURRENT_INSTANCE, UNKNOWN };
 
-enum class PAConfigType {
-    AUDIO_LATENCY,
-    SINK_LATENCY,
-    UNKNOWN
-};
+enum class PAConfigType { AUDIO_LATENCY, SINK_LATENCY, UNKNOWN };
 
-enum class DefaultMaxInstanceType {
-    OUTPUT,
-    INPUT,
-    UNKNOWN
-};
+enum class DefaultMaxInstanceType { OUTPUT, INPUT, UNKNOWN };
 
-enum class StreamType {
-    NORMAL,
-    FAST,
-    UNKNOWN
-};
+enum class StreamType { NORMAL, FAST, UNKNOWN };
 
 class ConfigInfo {
 public:
@@ -232,8 +191,8 @@ public:
     AudioAdapterInfo() = default;
     virtual ~AudioAdapterInfo() = default;
 
-    PipeInfo *GetPipeByName(const std::string &pipeName);
-    AudioPipeDeviceInfo *GetDeviceInfoByDeviceType(DeviceType deviceType);
+    PipeInfo* GetPipeByName(const std::string& pipeName);
+    AudioPipeDeviceInfo* GetDeviceInfoByDeviceType(DeviceType deviceType);
 
     std::string adapterName_ = STR_INIT;
     std::string adaptersupportScene_ = STR_INIT;

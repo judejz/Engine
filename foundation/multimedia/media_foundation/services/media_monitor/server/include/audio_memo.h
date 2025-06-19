@@ -36,16 +36,17 @@ public:
     AudioMemo() = default;
     ~AudioMemo() = default;
 
-    void UpdataRouteInfo(std::shared_ptr<EventBean> &bean);
-    int32_t GetAudioRouteMsg(std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>> &perferredDevices);
+    void UpdataRouteInfo(std::shared_ptr<EventBean>& bean);
+    int32_t GetAudioRouteMsg(std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>>& perferredDevices);
 
-    void WriteInfo(int32_t fd, std::string &dumpString);
+    void WriteInfo(int32_t fd, std::string& dumpString);
+
 private:
-    PerferredType GetPerferredType(std::shared_ptr<EventBean> &bean);
+    PerferredType GetPerferredType(std::shared_ptr<EventBean>& bean);
     PerferredType GetPerferredRenderType(int32_t streamUsage);
     PerferredType GetPerferredCaptureType(int32_t AudioScene);
 
-    std::string GetPerferredNameFromType(const PerferredType &type);
+    std::string GetPerferredNameFromType(const PerferredType& type);
 
     std::mutex perferredDeviceMutex_;
     std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>> perferredDevices_;

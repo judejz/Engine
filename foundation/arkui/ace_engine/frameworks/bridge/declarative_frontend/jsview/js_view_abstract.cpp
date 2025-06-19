@@ -182,9 +182,9 @@ const std::string BLOOM_RADIUS_SYS_RES_NAME = "sys.float.ohos_id_point_light_blo
 const std::string BLOOM_COLOR_SYS_RES_NAME = "sys.color.ohos_id_point_light_bloom_color";
 const std::string ILLUMINATED_BORDER_WIDTH_SYS_RES_NAME = "sys.float.ohos_id_point_light_illuminated_border_width";
 const std::vector<std::string> SLICE_KEYS = { "left", "right", "top", "bottom" };
-const std::vector<int32_t> LENGTH_METRICS_KEYS {
-    static_cast<int32_t>(ArkUIIndex::START), static_cast<int32_t>(ArkUIIndex::END),
-    static_cast<int32_t>(ArkUIIndex::TOP), static_cast<int32_t>(ArkUIIndex::BOTTOM) };
+const std::vector<int32_t> LENGTH_METRICS_KEYS { static_cast<int32_t>(ArkUIIndex::START),
+    static_cast<int32_t>(ArkUIIndex::END), static_cast<int32_t>(ArkUIIndex::TOP),
+    static_cast<int32_t>(ArkUIIndex::BOTTOM) };
 const char* START_PROPERTY = "start";
 const char* END_PROPERTY = "end";
 const char* TOP_PROPERTY = "top";
@@ -248,8 +248,8 @@ bool CheckJSCallbackInfo(
     return typeVerified || infoTypes.size() == 0;
 }
 
-void ParseJsScale(const JSRef<JSVal>& jsValue, float& scaleX, float& scaleY, float& scaleZ,
-    CalcDimension& centerX, CalcDimension& centerY)
+void ParseJsScale(const JSRef<JSVal>& jsValue, float& scaleX, float& scaleY, float& scaleZ, CalcDimension& centerX,
+    CalcDimension& centerY)
 {
     double xVal = 1.0;
     double yVal = 1.0;
@@ -276,8 +276,8 @@ void ParseJsScale(const JSRef<JSVal>& jsValue, float& scaleX, float& scaleY, flo
     JSViewAbstract::ParseJsDimensionVp(jsObj->GetProperty(static_cast<int32_t>(ArkUIIndex::CENTER_Y)), centerY);
 }
 
-void ParseJsTranslate(const JSRef<JSVal>& jsValue, CalcDimension& translateX, CalcDimension& translateY,
-    CalcDimension& translateZ)
+void ParseJsTranslate(
+    const JSRef<JSVal>& jsValue, CalcDimension& translateX, CalcDimension& translateY, CalcDimension& translateZ)
 {
     if (!jsValue->IsObject()) {
         return;
@@ -311,9 +311,7 @@ void ParseJsRotate(const JSRef<JSVal>& jsValue, NG::RotateOptions& rotate, std::
     auto jsRotateX = jsObj->GetProperty(static_cast<int32_t>(ArkUIIndex::X));
     auto jsRotateY = jsObj->GetProperty(static_cast<int32_t>(ArkUIIndex::Y));
     auto jsRotateZ = jsObj->GetProperty(static_cast<int32_t>(ArkUIIndex::Z));
-    if (jsRotateX->IsUndefined()
-        && jsRotateY->IsUndefined()
-        && jsRotateZ->IsUndefined()) {
+    if (jsRotateX->IsUndefined() && jsRotateY->IsUndefined() && jsRotateZ->IsUndefined()) {
         GetDefaultRotateVector(dxVal, dyVal, dzVal);
     } else {
         JSViewAbstract::ParseJsDouble(jsRotateX, dxVal);
@@ -324,18 +322,18 @@ void ParseJsRotate(const JSRef<JSVal>& jsValue, NG::RotateOptions& rotate, std::
     rotate.yDirection = static_cast<float>(dyVal);
     rotate.zDirection = static_cast<float>(dzVal);
     // if specify centerX
-    if (!JSViewAbstract::ParseJsDimensionVp(jsObj->GetProperty(static_cast<int32_t>(ArkUIIndex::CENTER_X)),
-        rotate.centerX)) {
+    if (!JSViewAbstract::ParseJsDimensionVp(
+            jsObj->GetProperty(static_cast<int32_t>(ArkUIIndex::CENTER_X)), rotate.centerX)) {
         rotate.centerX = Dimension(0.5f, DimensionUnit::PERCENT);
     }
     // if specify centerY
-    if (!JSViewAbstract::ParseJsDimensionVp(jsObj->GetProperty(static_cast<int32_t>(ArkUIIndex::CENTER_Y)),
-        rotate.centerY)) {
+    if (!JSViewAbstract::ParseJsDimensionVp(
+            jsObj->GetProperty(static_cast<int32_t>(ArkUIIndex::CENTER_Y)), rotate.centerY)) {
         rotate.centerY = Dimension(0.5f, DimensionUnit::PERCENT);
     }
     // if specify centerZ
-    if (!JSViewAbstract::ParseJsDimensionVp(jsObj->GetProperty(static_cast<int32_t>(ArkUIIndex::CENTER_Z)),
-        rotate.centerZ)) {
+    if (!JSViewAbstract::ParseJsDimensionVp(
+            jsObj->GetProperty(static_cast<int32_t>(ArkUIIndex::CENTER_Z)), rotate.centerZ)) {
         rotate.centerZ = Dimension(0.5f, DimensionUnit::PERCENT);
     }
     // if specify angle
@@ -1189,8 +1187,7 @@ void ParsePopupParam(const JSCallbackInfo& info, const JSRef<JSObject>& popupObj
         JSRef<JSVal> actionValue = obj->GetProperty("action");
         if (actionValue->IsFunction()) {
             auto jsOnClickFunc = AceType::MakeRefPtr<JsClickFunction>(JSRef<JSFunc>::Cast(actionValue));
-            auto targetNode =
-                AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+            auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
             if (popupParam) {
                 auto clickCallback = [execCtx = info.GetExecutionContext(), func = std::move(jsOnClickFunc),
                                          node = targetNode](GestureEvent& info) {
@@ -1455,8 +1452,8 @@ void ParseEdgeWidthsProps(const JSRef<JSObject>& object, CommonCalcDimension& co
     }
 }
 
-void ParseLocalizedEdgeWidths(const JSRef<JSObject>& object, LocalizedCalcDimension& localizedCalcDimension,
-                              bool notNegative)
+void ParseLocalizedEdgeWidths(
+    const JSRef<JSObject>& object, LocalizedCalcDimension& localizedCalcDimension, bool notNegative)
 {
     auto jsStart = object->GetProperty(static_cast<int32_t>(ArkUIIndex::START));
     if (jsStart->IsObject()) {
@@ -1935,8 +1932,8 @@ NG::TransitionOptions JSViewAbstract::ParseJsTransition(const JSRef<JSObject>& j
     if (jsObj->HasProperty("scale")) {
         // default: x, y, z (1.0, 1.0, 1.0), centerX, centerY 50% 50%;
         NG::ScaleOptions scale(1.0f, 1.0f, 1.0f, 0.5_pct, 0.5_pct);
-        ParseJsScale(jsObj->GetProperty("scale"), scale.xScale, scale.yScale, scale.zScale,
-            scale.centerX, scale.centerY);
+        ParseJsScale(
+            jsObj->GetProperty("scale"), scale.xScale, scale.yScale, scale.zScale, scale.centerX, scale.centerY);
         transitionOption.UpdateScale(scale);
         hasEffect = true;
     }
@@ -1976,8 +1973,8 @@ RefPtr<NG::ChainedTransitionEffect> JSViewAbstract::ParseJsTransitionEffect(cons
     return chainedEffect;
 }
 
-RefPtr<NG::ChainedTransitionEffect> JSViewAbstract::ParseNapiChainedTransition(const JSRef<JSObject>& object,
-    const JSExecutionContext& context)
+RefPtr<NG::ChainedTransitionEffect> JSViewAbstract::ParseNapiChainedTransition(
+    const JSRef<JSObject>& object, const JSExecutionContext& context)
 {
     auto chainedEffect = ParseChainedTransition(object, context);
     return chainedEffect;
@@ -2502,7 +2499,7 @@ void JSViewAbstract::JsOverlay(const JSCallbackInfo& info)
             CHECK_NULL_VOID(builderFunc);
             auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
             auto buildFunc = [execCtx = info.GetExecutionContext(), func = std::move(builderFunc),
-                              node = targetNode]() {
+                                 node = targetNode]() {
                 JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
                 ACE_SCORING_EVENT("Overlay");
                 PipelineContext::SetCallBackNode(node);
@@ -2729,8 +2726,8 @@ void JSViewAbstract::JsSharedTransition(const JSCallbackInfo& info)
         // zIndex
         sharedOption->zIndex = jsObj->GetPropertyValue<int32_t>("zIndex", 0);
         // type
-        int32_t type = jsObj->GetPropertyValue<int32_t>("type",
-            static_cast<int32_t>(SharedTransitionEffectType::SHARED_EFFECT_EXCHANGE));
+        int32_t type = jsObj->GetPropertyValue<int32_t>(
+            "type", static_cast<int32_t>(SharedTransitionEffectType::SHARED_EFFECT_EXCHANGE));
         sharedOption->type = static_cast<SharedTransitionEffectType>(type);
     }
     ViewAbstractModel::GetInstance()->SetSharedTransition(id, sharedOption);
@@ -2752,7 +2749,7 @@ void JSViewAbstract::JsGeometryTransition(const JSCallbackInfo& info)
     if (info.Length() >= PARAMETER_LENGTH_SECOND && info[1]->IsObject()) {
         JSRef<JSObject> jsOption = JSRef<JSObject>::Cast(info[1]);
         ParseJsBool(jsOption->GetProperty("follow"), followWithOutTransition);
-        
+
         auto transitionHierarchyStrategy = static_cast<int32_t>(TransitionHierarchyStrategy::ADAPTIVE);
         ParseJsInt32(jsOption->GetProperty("hierarchyStrategy"), transitionHierarchyStrategy);
         switch (transitionHierarchyStrategy) {
@@ -3247,8 +3244,8 @@ std::vector<NG::OptionParam> ParseBindOptionParam(const JSCallbackInfo& info, si
             return std::vector<NG::OptionParam>();
         }
         auto indexObject = JSRef<JSObject>::Cast(paramArray->GetValueAt(i));
-        JSViewAbstract::ParseJsString(indexObject->GetProperty(static_cast<int32_t>(ArkUIIndex::VALUE)),
-            params[i].value);
+        JSViewAbstract::ParseJsString(
+            indexObject->GetProperty(static_cast<int32_t>(ArkUIIndex::VALUE)), params[i].value);
         auto actionFunc = indexObject->GetProperty(static_cast<int32_t>(ArkUIIndex::ACTION));
         if (!actionFunc->IsFunction()) {
             return params;
@@ -3270,8 +3267,8 @@ std::vector<NG::OptionParam> ParseBindOptionParam(const JSCallbackInfo& info, si
         }
         if (indexObject->GetProperty(static_cast<int32_t>(ArkUIIndex::SYMBOL_ICON))->IsObject()) {
             std::function<void(WeakPtr<NG::FrameNode>)> symbolApply;
-            JSViewAbstract::SetSymbolOptionApply(info, symbolApply,
-                indexObject->GetProperty(static_cast<int32_t>(ArkUIIndex::SYMBOL_ICON)));
+            JSViewAbstract::SetSymbolOptionApply(
+                info, symbolApply, indexObject->GetProperty(static_cast<int32_t>(ArkUIIndex::SYMBOL_ICON)));
             params[i].symbol = symbolApply;
         }
         auto enabled = indexObject->GetProperty(static_cast<int32_t>(ArkUIIndex::ENABLED));
@@ -3493,8 +3490,8 @@ void ParseAnimationScaleArray(const JSRef<JSArray>& scaleArray, MenuPreviewAnima
     }
 }
 
-void ParseContentPreviewAnimationOptionsParam(const JSCallbackInfo& info, const JSRef<JSObject>& menuContentOptions,
-    NG::MenuParam& menuParam)
+void ParseContentPreviewAnimationOptionsParam(
+    const JSCallbackInfo& info, const JSRef<JSObject>& menuContentOptions, NG::MenuParam& menuParam)
 {
     menuParam.previewAnimationOptions.scaleFrom = -1.0f;
     menuParam.previewAnimationOptions.scaleTo = -1.0f;
@@ -3514,8 +3511,8 @@ void ParseContentPreviewAnimationOptionsParam(const JSCallbackInfo& info, const 
             menuParam.hasPreviewTransitionEffect = true;
             menuParam.previewTransition = ParseChainedTransition(obj, info.GetExecutionContext());
         }
-        if (menuParam.previewMode != MenuPreviewMode::CUSTOM ||
-            menuParam.hasPreviewTransitionEffect || menuParam.hasTransitionEffect ||
+        if (menuParam.previewMode != MenuPreviewMode::CUSTOM || menuParam.hasPreviewTransitionEffect ||
+            menuParam.hasTransitionEffect ||
             menuParam.contextMenuRegisterType == NG::ContextMenuRegisterType::CUSTOM_TYPE) {
             return;
         }
@@ -4207,9 +4204,8 @@ void JSViewAbstract::ParseBorderImageLinearGradient(const JSRef<JSVal>& args, ui
         degree.reset();
     }
     // direction
-    auto direction = static_cast<NG::GradientDirection>(
-        jsObj->GetPropertyValue<int32_t>(static_cast<int32_t>(ArkUIIndex::DIRECTION),
-        static_cast<int32_t>(NG::GradientDirection::NONE)));
+    auto direction = static_cast<NG::GradientDirection>(jsObj->GetPropertyValue<int32_t>(
+        static_cast<int32_t>(ArkUIIndex::DIRECTION), static_cast<int32_t>(NG::GradientDirection::NONE)));
     switch (direction) {
         case NG::GradientDirection::LEFT:
             lineGradient.GetLinearGradient()->linearX = NG::GradientDirection::LEFT;
@@ -4379,8 +4375,7 @@ void JSViewAbstract::JsBorderColor(const JSCallbackInfo& info)
 }
 
 NG::BorderColorProperty JSViewAbstract::GetLocalizedBorderColor(const std::optional<Color>& colorStart,
-    const std::optional<Color>& colorEnd, const std::optional<Color>& colorTop,
-    const std::optional<Color>& colorBottom)
+    const std::optional<Color>& colorEnd, const std::optional<Color>& colorTop, const std::optional<Color>& colorBottom)
 {
     NG::BorderColorProperty borderColors;
     borderColors.startColor = colorStart;
@@ -4471,7 +4466,7 @@ void JSViewAbstract::ParseBorderRadius(const JSRef<JSVal>& args)
         if (ParseAllBorderRadiuses(object, topLeft, topRight, bottomLeft, bottomRight)) {
             ViewAbstractModel::GetInstance()->SetBorderRadius(
                 GetLocalizedBorderRadius(topLeft, topRight, bottomLeft, bottomRight));
-                return;
+            return;
         }
         ViewAbstractModel::GetInstance()->SetBorderRadius(topLeft, topRight, bottomLeft, bottomRight);
     }
@@ -4742,8 +4737,7 @@ void JSViewAbstract::JsBackdropBlur(const JSCallbackInfo& info)
     info.SetReturnValue(info.This());
 }
 
-void JSViewAbstract::GetFractionStops(
-    std::vector<std::pair<float, float>>& fractionStops, const JSRef<JSVal>& array)
+void JSViewAbstract::GetFractionStops(std::vector<std::pair<float, float>>& fractionStops, const JSRef<JSVal>& array)
 {
     if (!array->IsArray() || JSRef<JSArray>::Cast(array)->Length() <= 1) {
         return;
@@ -4862,8 +4856,8 @@ void JSViewAbstract::JsWindowBlur(const JSCallbackInfo& info)
     JSRef<JSObject> jsObj = JSRef<JSObject>::Cast(jsVal);
     double progress = 0.0;
     ParseJsDouble(jsObj->GetProperty("percent"), progress);
-    auto style = jsObj->GetPropertyValue<int32_t>("style",
-        static_cast<int32_t>(WindowBlurStyle::STYLE_BACKGROUND_SMALL_LIGHT));
+    auto style =
+        jsObj->GetPropertyValue<int32_t>("style", static_cast<int32_t>(WindowBlurStyle::STYLE_BACKGROUND_SMALL_LIGHT));
 
     progress = std::clamp(progress, 0.0, 1.0);
     style = std::clamp(style, static_cast<int32_t>(WindowBlurStyle::STYLE_BACKGROUND_SMALL_LIGHT),
@@ -5365,7 +5359,7 @@ bool JSViewAbstract::ParseJsColorFromResource(const JSRef<JSVal>& jsValue, Color
     return ok;
 }
 
-bool JSViewAbstract::ParseJsObjColorFromResource(const JSRef<JSObject> &jsObj, Color& result)
+bool JSViewAbstract::ParseJsObjColorFromResource(const JSRef<JSObject>& jsObj, Color& result)
 {
     JSRef<JSVal> resId = jsObj->GetProperty("id");
     if (!resId->IsNumber()) {
@@ -6170,7 +6164,7 @@ void JSViewAbstract::JsSetDraggable(bool draggable)
     ViewAbstractModel::GetInstance()->SetDraggable(draggable);
 }
 
-NG::DragPreviewOption JSViewAbstract::ParseDragPreviewOptions (const JSCallbackInfo& info)
+NG::DragPreviewOption JSViewAbstract::ParseDragPreviewOptions(const JSCallbackInfo& info)
 {
     NG::DragPreviewOption previewOption;
     JSRef<JSObject> obj = JSRef<JSObject>::Cast(info[0]);
@@ -6524,8 +6518,8 @@ PopupOnWillDismiss JSViewAbstract::ParsePopupCallback(const JSCallbackInfo& info
     RefPtr<JsFunction> jsFunc =
         AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(onWillDismissFunc));
     auto frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto onWillDismiss = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc),
-                          node = frameNode](int32_t reason) {
+    auto onWillDismiss = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), node = frameNode](
+                             int32_t reason) {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         ACE_SCORING_EVENT("Bindpopup.dismiss");
         PipelineContext::SetCallBackNode(node);
@@ -6549,8 +6543,8 @@ panda::Local<panda::JSValueRef> JSViewAbstract::JsDismissPopup(panda::JsiRuntime
 }
 #endif
 
-void JSViewAbstract::ParseDialogCallback(const JSRef<JSObject>& paramObj,
-    std::function<void(const int32_t& info)>& onWillDismiss)
+void JSViewAbstract::ParseDialogCallback(
+    const JSRef<JSObject>& paramObj, std::function<void(const int32_t& info)>& onWillDismiss)
 {
     auto onWillDismissFunc = paramObj->GetProperty("onWillDismiss");
     if (onWillDismissFunc->IsFunction()) {
@@ -7679,7 +7673,7 @@ void JSViewAbstract::JsBindSheet(const JSCallbackInfo& info)
     std::function<void()> onAppearCallback;
     std::function<void()> onDisappearCallback;
     std::function<void()> onWillAppearCallback;
-    std::function<void()> onWillDisappearCallback  ;
+    std::function<void()> onWillDisappearCallback;
     std::function<void()> shouldDismissFunc;
     std::function<void(const int32_t)> onWillDismissCallback;
     std::function<void(const float)> onHeightDidChangeCallback;
@@ -7697,14 +7691,12 @@ void JSViewAbstract::JsBindSheet(const JSCallbackInfo& info)
     }
     ViewAbstractModel::GetInstance()->BindSheet(isShow, std::move(callback), std::move(buildFunc),
         std::move(titleBuilderFunction), sheetStyle, std::move(onAppearCallback), std::move(onDisappearCallback),
-        std::move(shouldDismissFunc), std::move(onWillDismissCallback),  std::move(onWillAppearCallback),
-        std::move(onWillDisappearCallback), std::move(onHeightDidChangeCallback),
-        std::move(onDetentsDidChangeCallback), std::move(onWidthDidChangeCallback),
-        std::move(onTypeDidChangeCallback), std::move(sheetSpringBackFunc));
+        std::move(shouldDismissFunc), std::move(onWillDismissCallback), std::move(onWillAppearCallback),
+        std::move(onWillDisappearCallback), std::move(onHeightDidChangeCallback), std::move(onDetentsDidChangeCallback),
+        std::move(onWidthDidChangeCallback), std::move(onTypeDidChangeCallback), std::move(sheetSpringBackFunc));
 }
 
-void JSViewAbstract::ParseSheetStyle(
-    const JSRef<JSObject>& paramObj, NG::SheetStyle& sheetStyle, bool isPartialUpdate)
+void JSViewAbstract::ParseSheetStyle(const JSRef<JSObject>& paramObj, NG::SheetStyle& sheetStyle, bool isPartialUpdate)
 {
     auto height = paramObj->GetProperty("height");
     auto showDragBar = paramObj->GetProperty("dragBar");
@@ -7979,13 +7971,12 @@ bool JSViewAbstract::ParseSheetLevel(const JSRef<JSVal>& args, NG::SheetLevel& s
     return false;
 }
 
-void JSViewAbstract::ParseCallback(const JSRef<JSObject>& paramObj,
-    std::function<void(const float)>& callbackDidChange, const char* prop)
+void JSViewAbstract::ParseCallback(
+    const JSRef<JSObject>& paramObj, std::function<void(const float)>& callbackDidChange, const char* prop)
 {
     auto callBack = paramObj->GetProperty(prop);
     if (callBack->IsFunction()) {
-        RefPtr<JsFunction> jsFunc =
-            AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(callBack));
+        RefPtr<JsFunction> jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(callBack));
         callbackDidChange = [func = std::move(jsFunc)](int32_t value) {
             JSRef<JSVal> param = JSRef<JSVal>::Make(ToJSValue(value));
             func->ExecuteJS(1, &param);
@@ -7993,19 +7984,18 @@ void JSViewAbstract::ParseCallback(const JSRef<JSObject>& paramObj,
     }
 }
 
-void JSViewAbstract::ParseLifeCycleCallback(const JSRef<JSObject>& paramObj,
-    std::function<void()>& lifeCycleCallBack, const char* prop)
+void JSViewAbstract::ParseLifeCycleCallback(
+    const JSRef<JSObject>& paramObj, std::function<void()>& lifeCycleCallBack, const char* prop)
 {
     auto callback = paramObj->GetProperty(prop);
     if (callback->IsFunction()) {
-        RefPtr<JsFunction> jsFunc =
-            AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(callback));
+        RefPtr<JsFunction> jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(callback));
         lifeCycleCallBack = [func = std::move(jsFunc)]() { func->Execute(); };
     }
 }
 
-void JSViewAbstract::ParseSpringBackCallback(const JSRef<JSObject>& paramObj,
-    std::function<void()>& sheetSpringBack, const char* prop)
+void JSViewAbstract::ParseSpringBackCallback(
+    const JSRef<JSObject>& paramObj, std::function<void()>& sheetSpringBack, const char* prop)
 {
     auto sheetSpringBackCallback = paramObj->GetProperty(prop);
     if (sheetSpringBackCallback->IsFunction()) {
@@ -8027,8 +8017,7 @@ void JSViewAbstract::ParseSheetCallback(const JSRef<JSObject>& paramObj, std::fu
     std::function<void()>& onDisappear, std::function<void()>& shouldDismiss,
     std::function<void(const int32_t info)>& onWillDismiss, std::function<void()>& onWillAppear,
     std::function<void()>& onWillDisappear, std::function<void(const float)>& onHeightDidChange,
-    std::function<void(const float)>& onDetentsDidChange,
-    std::function<void(const float)>& onWidthDidChange,
+    std::function<void(const float)>& onDetentsDidChange, std::function<void(const float)>& onWidthDidChange,
     std::function<void(const float)>& onTypeDidChange, std::function<void()>& sheetSpringBack)
 {
     auto shouldDismissFunc = paramObj->GetProperty("shouldDismiss");
@@ -8437,8 +8426,8 @@ void JSViewAbstract::JSBind(BindingTarget globalObj)
     JSClass<JSViewAbstract>::StaticMethod("backdropBlur", &JSViewAbstract::JsBackdropBlur);
     JSClass<JSViewAbstract>::StaticMethod("linearGradientBlur", &JSViewAbstract::JsLinearGradientBlur);
     JSClass<JSViewAbstract>::StaticMethod("backgroundBrightness", &JSViewAbstract::JsBackgroundBrightness);
-    JSClass<JSViewAbstract>::StaticMethod("backgroundBrightnessInternal",
-        &JSViewAbstract::JsBackgroundBrightnessInternal);
+    JSClass<JSViewAbstract>::StaticMethod(
+        "backgroundBrightnessInternal", &JSViewAbstract::JsBackgroundBrightnessInternal);
     JSClass<JSViewAbstract>::StaticMethod("foregroundBrightness", &JSViewAbstract::JsForegroundBrightness);
     JSClass<JSViewAbstract>::StaticMethod("windowBlur", &JSViewAbstract::JsWindowBlur);
     JSClass<JSViewAbstract>::StaticMethod("visibility", &JSViewAbstract::SetVisibility);
@@ -8634,8 +8623,8 @@ void JSViewAbstract::JsDrawModifier(const JSCallbackInfo& info)
             return nullptr;
         }
 
-        auto jsDrawFunc = AceType::MakeRefPtr<JsFunction>(
-            JSRef<JSObject>(jsDrawModifier), JSRef<JSFunc>::Cast(drawMethod));
+        auto jsDrawFunc =
+            AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(jsDrawModifier), JSRef<JSFunc>::Cast(drawMethod));
 
         return GetDrawCallback(jsDrawFunc, execCtx);
     };
@@ -9122,8 +9111,8 @@ bool JSViewAbstract::ParseJsResource(const JSRef<JSVal>& jsValue, CalcDimension&
     auto resourceWrapper = CreateResourceWrapper();
     CHECK_NULL_RETURN(resourceWrapper, false);
     if (type == static_cast<uint32_t>(ResourceType::STRING)) {
-        auto value = resourceWrapper->GetString(
-            jsObj->GetPropertyValue<uint32_t>(static_cast<int32_t>(ArkUIIndex::ID), 0));
+        auto value =
+            resourceWrapper->GetString(jsObj->GetPropertyValue<uint32_t>(static_cast<int32_t>(ArkUIIndex::ID), 0));
         return StringUtils::StringToCalcDimensionNG(value, result, false);
     }
     if (type == static_cast<uint32_t>(ResourceType::INTEGER)) {
@@ -9134,8 +9123,8 @@ bool JSViewAbstract::ParseJsResource(const JSRef<JSVal>& jsValue, CalcDimension&
     }
 
     if (type == static_cast<uint32_t>(ResourceType::FLOAT)) {
-        result = resourceWrapper->GetDimension(
-            jsObj->GetPropertyValue<uint32_t>(static_cast<int32_t>(ArkUIIndex::ID), 0));
+        result =
+            resourceWrapper->GetDimension(jsObj->GetPropertyValue<uint32_t>(static_cast<int32_t>(ArkUIIndex::ID), 0));
         return true;
     }
     return false;
@@ -9169,7 +9158,7 @@ bool JSViewAbstract::ParseDataDetectorConfig(const JSCallbackInfo& info, TextDet
     if (resultCallback->IsFunction()) {
         auto jsFunc = AceType::MakeRefPtr<JsClipboardFunction>(JSRef<JSFunc>::Cast(resultCallback));
         textDetectConfig.onResult = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), node = frameNode](
-                       const std::string& result) {
+                                        const std::string& result) {
             JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
             PipelineContext::SetCallBackNode(node);
             func->Execute(result);
@@ -9203,7 +9192,7 @@ bool JSViewAbstract::ParseAIEntityColor(const JSRef<JSObject>& obj, TextDetectCo
         textDetectConfig.entityDecorationColor = textDetectConfig.entityColor;
     }
     if (styleValue->IsNumber()) {
-         textDetectConfig.entityDecorationStyle = static_cast<TextDecorationStyle>(styleValue->ToNumber<int32_t>());
+        textDetectConfig.entityDecorationStyle = static_cast<TextDecorationStyle>(styleValue->ToNumber<int32_t>());
     } else {
         textDetectConfig.entityDecorationStyle = TextDecorationStyle::SOLID;
     }
@@ -9222,8 +9211,7 @@ void JSViewAbstract::GetAngle(
     }
 }
 
-void JSViewAbstract::GetJsAngle(
-    int32_t key, const JSRef<JSVal>& jsValue, std::optional<float>& angle)
+void JSViewAbstract::GetJsAngle(int32_t key, const JSRef<JSVal>& jsValue, std::optional<float>& angle)
 {
     if (!jsValue->IsObject()) {
         return;
@@ -10324,16 +10312,15 @@ void JSViewAbstract::JsCustomProperty(const JSCallbackInfo& info)
     auto frameNode = static_cast<NG::FrameNode*>(ViewAbstractModel::GetInstance()->GetFrameNode());
     auto nodeId = frameNode->GetId();
     panda::Local<panda::JSValueRef> params[3] = { panda::NumberRef::New(vm, nodeId), info[0]->GetLocalHandle(),
-        info[1]->GetLocalHandle()
-    };
+        info[1]->GetLocalHandle() };
     auto customPropertyExisted = func->Call(vm, thisObj, params, 3)->ToBoolean(vm)->Value();
     if (customPropertyExisted) {
-        frameNode->SetRemoveCustomProperties([vm, thisObj, nodeId]()->void {
+        frameNode->SetRemoveCustomProperties([vm, thisObj, nodeId]() -> void {
             CHECK_NULL_VOID(vm);
             panda::LocalScope scope(vm);
             auto global = JSNApi::GetGlobalObject(vm);
-            auto removeCustomProperty = global->Get(vm,
-                panda::StringRef::NewFromUtf8(vm, "__removeCustomProperties__"));
+            auto removeCustomProperty =
+                global->Get(vm, panda::StringRef::NewFromUtf8(vm, "__removeCustomProperties__"));
             if (removeCustomProperty->IsUndefined() || !removeCustomProperty->IsFunction(vm)) {
                 return;
             }

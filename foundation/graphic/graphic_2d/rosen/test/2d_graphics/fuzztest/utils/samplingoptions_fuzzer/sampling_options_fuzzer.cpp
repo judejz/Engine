@@ -26,8 +26,8 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 namespace {
-    constexpr uint32_t MATH_TWO = 2;
-    constexpr uint32_t MATH_THREE = 3;
+constexpr uint32_t MATH_TWO = 2;
+constexpr uint32_t MATH_THREE = 3;
 } // namespace
 
 void SamplingOptionsFuzzTest000(const uint8_t* data, size_t size)
@@ -42,8 +42,8 @@ void SamplingOptionsFuzzTest000(const uint8_t* data, size_t size)
 
     SamplingOptions sam;
     SamplingOptions sam1 = SamplingOptions(static_cast<FilterMode>(fm % MATH_TWO));
-    SamplingOptions sam2 = SamplingOptions(static_cast<FilterMode>(fm % MATH_TWO),
-        static_cast<MipmapMode>(mm % MATH_THREE));
+    SamplingOptions sam2 =
+        SamplingOptions(static_cast<FilterMode>(fm % MATH_TWO), static_cast<MipmapMode>(mm % MATH_THREE));
     CubicResampler c = CubicResampler::CatmullRom();
     SamplingOptions sam3 = SamplingOptions(c);
     sam.GetUseCubic();
@@ -52,8 +52,10 @@ void SamplingOptionsFuzzTest000(const uint8_t* data, size_t size)
     sam.GetCubicCoffB();
     sam.GetCubicCoffC();
 
-    if (sam1 == sam2) {}
-    if (sam1 != sam2) {}
+    if (sam1 == sam2) {
+    }
+    if (sam1 != sam2) {
+    }
 }
 } // namespace Drawing
 } // namespace Rosen

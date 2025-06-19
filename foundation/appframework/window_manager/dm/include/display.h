@@ -24,7 +24,8 @@
 namespace OHOS::Rosen {
 
 class Display : public RefBase {
-friend class DisplayManager;
+    friend class DisplayManager;
+
 public:
     ~Display();
     Display(const Display&) = delete;
@@ -49,6 +50,7 @@ public:
 protected:
     // No more methods or variables can be defined here.
     Display(const std::string& name, sptr<DisplayInfo> info);
+
 private:
     // No more methods or variables can be defined here.
     void UpdateDisplayInfo(sptr<DisplayInfo>) const;

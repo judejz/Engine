@@ -70,14 +70,14 @@ protected:
 #if defined(ROSEN_OHOS) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
     void ProcessYUVImage(std::shared_ptr<Drawing::GPUContext> gpuContext);
 #if defined(RS_ENABLE_VK)
-    void BindPixelMapToDrawingImage(Drawing::Canvas& canvas)
-    std::shared_ptr<Drawing::Image> MakeFromTextureForVK(Drawing::Canvas& canvas, SurfaceBuffer* surfaceBuffer);
+    void BindPixelMapToDrawingImage(Drawing::Canvas& canvas) std::shared_ptr<Drawing::Image> MakeFromTextureForVK(
+        Drawing::Canvas& canvas, SurfaceBuffer* surfaceBuffer);
 #endif
 #endif
     static bool UnmarshallingDrawingImageAndPixelMap(Parcel& parcel, uint64_t uniqueId, bool& useDrawingImage,
         std::shared_ptr<Drawing::Image>& img, std::shared_ptr<Media::PixelMap>& pixelMap, void*& imagepixelAddr);
-    static void IncreaseCacheRefCount(uint64_t uniqueId,
-            bool useSkImage = true, std::shared_ptr<Media::PixelMap> pixelMap = nullptr);
+    static void IncreaseCacheRefCount(
+        uint64_t uniqueId, bool useSkImage = true, std::shared_ptr<Media::PixelMap> pixelMap = nullptr);
 
     mutable std::mutex mutex_;
     std::shared_ptr<Drawing::Image> image_;

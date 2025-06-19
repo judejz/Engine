@@ -114,19 +114,19 @@ typedef struct {
     /**
      * Indicates the directory of the database.
      */
-    const char *dataBaseDir;
+    const char* dataBaseDir;
     /**
      * Indicates the name of the database.
      */
-    const char *storeName;
+    const char* storeName;
     /**
      * Indicates the bundle name of the application.
      */
-    const char *bundleName;
+    const char* bundleName;
     /**
      * Indicates the module name of the application.
      */
-    const char *moduleName;
+    const char* moduleName;
     /**
      * Indicates whether the database is encrypted.
      */
@@ -164,7 +164,7 @@ typedef struct {
  * @see OH_VObject.
  * @since 10
  */
-OH_VObject *OH_Rdb_CreateValueObject();
+OH_VObject* OH_Rdb_CreateValueObject();
 
 /**
  * @brief Creates an {@link OH_VBucket} object.
@@ -174,7 +174,7 @@ OH_VObject *OH_Rdb_CreateValueObject();
  * @see OH_VBucket.
  * @since 10
  */
-OH_VBucket *OH_Rdb_CreateValuesBucket();
+OH_VBucket* OH_Rdb_CreateValuesBucket();
 
 /**
  * @brief Creates an {@link OH_Predicates} instance.
@@ -185,7 +185,7 @@ OH_VBucket *OH_Rdb_CreateValuesBucket();
  * @see OH_Predicates.
  * @since 10
  */
-OH_Predicates *OH_Rdb_CreatePredicates(const char *table);
+OH_Predicates* OH_Rdb_CreatePredicates(const char* table);
 
 /**
  * @brief Obtains an RDB store.
@@ -203,7 +203,7 @@ OH_Predicates *OH_Rdb_CreatePredicates(const char *table);
  * @see OH_Rdb_Config, OH_Rdb_Store.
  * @since 10
  */
-OH_Rdb_Store *OH_Rdb_GetOrOpen(const OH_Rdb_Config *config, int *errCode);
+OH_Rdb_Store* OH_Rdb_GetOrOpen(const OH_Rdb_Config* config, int* errCode);
 
 /**
  * @brief Close the {@link OH_Rdb_Store} object and reclaim the memory occupied by the object.
@@ -216,7 +216,7 @@ OH_Rdb_Store *OH_Rdb_GetOrOpen(const OH_Rdb_Config *config, int *errCode);
  * @see OH_Rdb_Store, OH_Rdb_ErrCode.
  * @since 10
  */
-int OH_Rdb_CloseStore(OH_Rdb_Store *store);
+int OH_Rdb_CloseStore(OH_Rdb_Store* store);
 
 /**
  * @brief Deletes the database with a specified path.
@@ -230,7 +230,7 @@ int OH_Rdb_CloseStore(OH_Rdb_Store *store);
  * @see OH_Rdb_ErrCode.
  * @since 10
  */
-int OH_Rdb_DeleteStore(const OH_Rdb_Config *config);
+int OH_Rdb_DeleteStore(const OH_Rdb_Config* config);
 
 /**
  * @brief Inserts a row of data into the target table.
@@ -245,7 +245,7 @@ int OH_Rdb_DeleteStore(const OH_Rdb_Config *config);
  * @see OH_Rdb_Store, OH_VBucket, OH_Rdb_ErrCode.
  * @since 10
  */
-int OH_Rdb_Insert(OH_Rdb_Store *store, const char *table, OH_VBucket *valuesBucket);
+int OH_Rdb_Insert(OH_Rdb_Store* store, const char* table, OH_VBucket* valuesBucket);
 
 /**
  * @brief Updates data in the database based on specified conditions.
@@ -261,7 +261,7 @@ int OH_Rdb_Insert(OH_Rdb_Store *store, const char *table, OH_VBucket *valuesBuck
  * @see OH_Rdb_Store, OH_Bucket, OH_Predicates, OH_Rdb_ErrCode.
  * @since 10
  */
-int OH_Rdb_Update(OH_Rdb_Store *store, OH_VBucket *valuesBucket, OH_Predicates *predicates);
+int OH_Rdb_Update(OH_Rdb_Store* store, OH_VBucket* valuesBucket, OH_Predicates* predicates);
 
 /**
  * @brief Deletes data from the database based on specified conditions.
@@ -276,7 +276,7 @@ int OH_Rdb_Update(OH_Rdb_Store *store, OH_VBucket *valuesBucket, OH_Predicates *
  * @see OH_Rdb_Store, OH_Predicates, OH_Rdb_ErrCode.
  * @since 10
  */
-int OH_Rdb_Delete(OH_Rdb_Store *store, OH_Predicates *predicates);
+int OH_Rdb_Delete(OH_Rdb_Store* store, OH_Predicates* predicates);
 
 /**
  * @brief Queries data in the database based on specified conditions.
@@ -291,7 +291,7 @@ int OH_Rdb_Delete(OH_Rdb_Store *store, OH_Predicates *predicates);
  * @see OH_Rdb_Store, OH_Predicates, OH_Cursor.
  * @since 10
  */
-OH_Cursor *OH_Rdb_Query(OH_Rdb_Store *store, OH_Predicates *predicates, const char *const *columnNames, int length);
+OH_Cursor* OH_Rdb_Query(OH_Rdb_Store* store, OH_Predicates* predicates, const char* const* columnNames, int length);
 
 /**
  * @brief Executes an SQL statement.
@@ -304,7 +304,7 @@ OH_Cursor *OH_Rdb_Query(OH_Rdb_Store *store, OH_Predicates *predicates, const ch
  * @see OH_Rdb_Store.
  * @since 10
  */
-int OH_Rdb_Execute(OH_Rdb_Store *store, const char *sql);
+int OH_Rdb_Execute(OH_Rdb_Store* store, const char* sql);
 
 /**
  * @brief Queries data in the database based on an SQL statement.
@@ -316,7 +316,7 @@ int OH_Rdb_Execute(OH_Rdb_Store *store, const char *sql);
  * @see OH_Rdb_Store.
  * @since 10
  */
-OH_Cursor *OH_Rdb_ExecuteQuery(OH_Rdb_Store *store, const char *sql);
+OH_Cursor* OH_Rdb_ExecuteQuery(OH_Rdb_Store* store, const char* sql);
 
 /**
  * @brief Begins a transaction in EXCLUSIVE mode.
@@ -328,7 +328,7 @@ OH_Cursor *OH_Rdb_ExecuteQuery(OH_Rdb_Store *store, const char *sql);
  * @see OH_Rdb_Store.
  * @since 10
  */
-int OH_Rdb_BeginTransaction(OH_Rdb_Store *store);
+int OH_Rdb_BeginTransaction(OH_Rdb_Store* store);
 
 /**
  * @brief Rolls back a transaction in EXCLUSIVE mode.
@@ -340,7 +340,7 @@ int OH_Rdb_BeginTransaction(OH_Rdb_Store *store);
  * @see OH_Rdb_Store.
  * @since 10
  */
-int OH_Rdb_RollBack(OH_Rdb_Store *store);
+int OH_Rdb_RollBack(OH_Rdb_Store* store);
 
 /**
  * @brief Commits a transaction in EXCLUSIVE mode.
@@ -352,7 +352,7 @@ int OH_Rdb_RollBack(OH_Rdb_Store *store);
  * @see OH_Rdb_Store.
  * @since 10
  */
-int OH_Rdb_Commit(OH_Rdb_Store *store);
+int OH_Rdb_Commit(OH_Rdb_Store* store);
 
 /**
  * @brief Backs up a database on specified path.
@@ -365,7 +365,7 @@ int OH_Rdb_Commit(OH_Rdb_Store *store);
  * @see OH_Rdb_Store.
  * @since 10
  */
-int OH_Rdb_Backup(OH_Rdb_Store *store, const char *databasePath);
+int OH_Rdb_Backup(OH_Rdb_Store* store, const char* databasePath);
 
 /**
  * @brief Restores a database from a specified database file.
@@ -378,7 +378,7 @@ int OH_Rdb_Backup(OH_Rdb_Store *store, const char *databasePath);
  * @see OH_Rdb_Store.
  * @since 10
  */
-int OH_Rdb_Restore(OH_Rdb_Store *store, const char *databasePath);
+int OH_Rdb_Restore(OH_Rdb_Store* store, const char* databasePath);
 
 /**
  * @brief Gets the version of a database.
@@ -391,7 +391,7 @@ int OH_Rdb_Restore(OH_Rdb_Store *store, const char *databasePath);
  * @see OH_Rdb_Store.
  * @since 10
  */
-int OH_Rdb_GetVersion(OH_Rdb_Store *store, int *version);
+int OH_Rdb_GetVersion(OH_Rdb_Store* store, int* version);
 
 /**
  * @brief Sets the version of a database.
@@ -404,7 +404,7 @@ int OH_Rdb_GetVersion(OH_Rdb_Store *store, int *version);
  * @see OH_Rdb_Store.
  * @since 10
  */
-int OH_Rdb_SetVersion(OH_Rdb_Store *store, int version);
+int OH_Rdb_SetVersion(OH_Rdb_Store* store, int version);
 
 /**
  * @brief Describes the distribution type of the tables.
@@ -455,8 +455,8 @@ typedef struct Rdb_DistributedConfig {
  * @see Rdb_DistributedConfig.
  * @since 11
  */
-int OH_Rdb_SetDistributedTables(OH_Rdb_Store *store, const char *tables[], uint32_t count, Rdb_DistributedType type,
-    const Rdb_DistributedConfig *config);
+int OH_Rdb_SetDistributedTables(OH_Rdb_Store* store, const char* tables[], uint32_t count, Rdb_DistributedType type,
+    const Rdb_DistributedConfig* config);
 
 /**
  * @brief Set table to be distributed table.
@@ -475,8 +475,8 @@ int OH_Rdb_SetDistributedTables(OH_Rdb_Store *store, const char *tables[], uint3
  * @see OH_Cursor.
  * @since 11
  */
-OH_Cursor *OH_Rdb_FindModifyTime(OH_Rdb_Store *store, const char *tableName, const char *columnName,
-    OH_VObject *values);
+OH_Cursor* OH_Rdb_FindModifyTime(
+    OH_Rdb_Store* store, const char* tableName, const char* columnName, OH_VObject* values);
 
 /**
  * @brief Describes the change type.
@@ -527,8 +527,8 @@ typedef struct Rdb_KeyInfo {
         /**
          * Indicates const char * type of the data.
          */
-        const char *text;
-    } *data;
+        const char* text;
+    } * data;
 } Rdb_KeyInfo;
 
 /**
@@ -552,7 +552,7 @@ typedef struct Rdb_ChangeInfo {
     /**
      * The name of changed table.
      */
-    const char *tableName;
+    const char* tableName;
 
     /**
      * The {@link Rdb_ChangeType} of changed table.
@@ -607,7 +607,7 @@ typedef enum Rdb_SubscribeType {
  * @see OH_VObject.
  * @since 11
  */
-typedef void (*Rdb_BriefObserver)(void *context, const char *values[], uint32_t count);
+typedef void (*Rdb_BriefObserver)(void* context, const char* values[], uint32_t count);
 
 /**
  * @brief The callback function of cloud data change details event.
@@ -618,7 +618,7 @@ typedef void (*Rdb_BriefObserver)(void *context, const char *values[], uint32_t 
  * @see Rdb_ChangeInfo.
  * @since 11
  */
-typedef void (*Rdb_DetailsObserver)(void *context, const Rdb_ChangeInfo **changeInfo, uint32_t count);
+typedef void (*Rdb_DetailsObserver)(void* context, const Rdb_ChangeInfo** changeInfo, uint32_t count);
 
 /**
  * @brief Indicates the callback functions.
@@ -646,7 +646,7 @@ typedef struct Rdb_DataObserver {
     /**
      * The context of data observer.
      */
-    void *context;
+    void* context;
 
     /**
      * The callback of data observer.
@@ -668,7 +668,7 @@ typedef struct Rdb_DataObserver {
  * @see Rdb_DataObserver.
  * @since 11
  */
-int OH_Rdb_Subscribe(OH_Rdb_Store *store, Rdb_SubscribeType type, const Rdb_DataObserver *observer);
+int OH_Rdb_Subscribe(OH_Rdb_Store* store, Rdb_SubscribeType type, const Rdb_DataObserver* observer);
 
 /**
  * @brief Remove specified observer of specified type from the database.
@@ -684,7 +684,7 @@ int OH_Rdb_Subscribe(OH_Rdb_Store *store, Rdb_SubscribeType type, const Rdb_Data
  * @see Rdb_DataObserver.
  * @since 11
  */
-int OH_Rdb_Unsubscribe(OH_Rdb_Store *store, Rdb_SubscribeType type, const Rdb_DataObserver *observer);
+int OH_Rdb_Unsubscribe(OH_Rdb_Store* store, Rdb_SubscribeType type, const Rdb_DataObserver* observer);
 
 /**
  * @brief Indicates the database synchronization mode.
@@ -743,7 +743,7 @@ typedef struct Rdb_TableDetails {
     /**
      * Indicates the name of changed table.
      */
-    const char *table;
+    const char* table;
 
     /**
      * Describes the {@link Rdb_Statistic} details of the upload process.
@@ -779,10 +779,10 @@ typedef enum Rdb_Progress {
 } Rdb_Progress;
 
 /**
-   * Describes the status of cloud sync progress.
-   *
-   * @since 11
-   */
+ * Describes the status of cloud sync progress.
+ *
+ * @since 11
+ */
 typedef enum Rdb_ProgressCode {
     /**
      * @brief Means the status of progress is success.
@@ -865,7 +865,7 @@ typedef struct Rdb_ProgressDetails {
  * @see Rdb_TableDetails
  * @since 11
  */
-Rdb_TableDetails *OH_Rdb_GetTableDetails(Rdb_ProgressDetails *progress, int32_t version);
+Rdb_TableDetails* OH_Rdb_GetTableDetails(Rdb_ProgressDetails* progress, int32_t version);
 
 /**
  * @brief The callback function of progress.
@@ -874,7 +874,7 @@ Rdb_TableDetails *OH_Rdb_GetTableDetails(Rdb_ProgressDetails *progress, int32_t 
  * @see Rdb_ProgressDetails.
  * @since 11
  */
-typedef void (*Rdb_ProgressCallback)(void *context, Rdb_ProgressDetails *progressDetails);
+typedef void (*Rdb_ProgressCallback)(void* context, Rdb_ProgressDetails* progressDetails);
 
 /**
  * @brief The callback function of sync.
@@ -883,7 +883,7 @@ typedef void (*Rdb_ProgressCallback)(void *context, Rdb_ProgressDetails *progres
  * @see Rdb_ProgressDetails.
  * @since 11
  */
-typedef void (*Rdb_SyncCallback)(Rdb_ProgressDetails *progressDetails);
+typedef void (*Rdb_SyncCallback)(Rdb_ProgressDetails* progressDetails);
 
 /**
  * @brief The observer of progress.
@@ -894,7 +894,7 @@ typedef struct Rdb_ProgressObserver {
     /**
      * The context of progress observer.
      */
-    void *context;
+    void* context;
 
     /**
      * The callback function of progress observer.
@@ -917,39 +917,39 @@ typedef struct Rdb_ProgressObserver {
  * @see Rdb_ProgressObserver.
  * @since 11
  */
-int OH_Rdb_CloudSync(OH_Rdb_Store *store, Rdb_SyncMode mode, const char *tables[], uint32_t count,
-    const Rdb_ProgressObserver *observer);
+int OH_Rdb_CloudSync(
+    OH_Rdb_Store* store, Rdb_SyncMode mode, const char* tables[], uint32_t count, const Rdb_ProgressObserver* observer);
 
 /**
-* @brief Subscribes to the automatic synchronization progress of an RDB store.
-* A callback will be invoked when there is a notification of the automatic synchronization progress.
-*
-* @param store Indicates the pointer to the target {@Link OH_Rdb_Store} instance.
-* @param observer The {@link Rdb_SyncObserver} for the automatic synchornizaiton progress
-* Indicates the callback invoked to return the automatic synchronization progress.
-* @return Returns the status code of the execution. See {@link OH_Rdb_ErrCode}.
-*     {@link RDB_OK} - success.
-*     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
-* @see OH_Rdb_Store.
-* @see Rdb_ProgressObserver.
-* @since 11
-*/
-int OH_Rdb_SubscribeAutoSyncProgress(OH_Rdb_Store *store, const Rdb_ProgressObserver *observer);
+ * @brief Subscribes to the automatic synchronization progress of an RDB store.
+ * A callback will be invoked when there is a notification of the automatic synchronization progress.
+ *
+ * @param store Indicates the pointer to the target {@Link OH_Rdb_Store} instance.
+ * @param observer The {@link Rdb_SyncObserver} for the automatic synchornizaiton progress
+ * Indicates the callback invoked to return the automatic synchronization progress.
+ * @return Returns the status code of the execution. See {@link OH_Rdb_ErrCode}.
+ *     {@link RDB_OK} - success.
+ *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
+ * @see OH_Rdb_Store.
+ * @see Rdb_ProgressObserver.
+ * @since 11
+ */
+int OH_Rdb_SubscribeAutoSyncProgress(OH_Rdb_Store* store, const Rdb_ProgressObserver* observer);
 
 /**
-* @brief Unsubscribes from the automatic synchronization progress of an RDB store.
-*
-* @param store Indicates the pointer to the target {@Link OH_Rdb_Store} instance.
-* @param observer Indicates the {@link Rdb_SyncObserver} callback for the automatic synchronization progress.
-* If it is a null pointer, all callbacks for the automatic synchronization progress will be unregistered.
-* @return Returns the status code of the execution. See {@link OH_Rdb_ErrCode}.
-*     {@link RDB_OK} - success.
-*     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
-* @see OH_Rdb_Store.
-* @see Rdb_ProgressObserver.
-* @since 11
-*/
-int OH_Rdb_UnsubscribeAutoSyncProgress(OH_Rdb_Store *store, const Rdb_ProgressObserver *observer);
+ * @brief Unsubscribes from the automatic synchronization progress of an RDB store.
+ *
+ * @param store Indicates the pointer to the target {@Link OH_Rdb_Store} instance.
+ * @param observer Indicates the {@link Rdb_SyncObserver} callback for the automatic synchronization progress.
+ * If it is a null pointer, all callbacks for the automatic synchronization progress will be unregistered.
+ * @return Returns the status code of the execution. See {@link OH_Rdb_ErrCode}.
+ *     {@link RDB_OK} - success.
+ *     {@link RDB_E_INVALID_ARGS} - The error code for common invalid args.
+ * @see OH_Rdb_Store.
+ * @see Rdb_ProgressObserver.
+ * @since 11
+ */
+int OH_Rdb_UnsubscribeAutoSyncProgress(OH_Rdb_Store* store, const Rdb_ProgressObserver* observer);
 
 /**
  * @brief Lock data from the database based on specified conditions.
@@ -963,7 +963,7 @@ int OH_Rdb_UnsubscribeAutoSyncProgress(OH_Rdb_Store *store, const Rdb_ProgressOb
  * @see OH_Rdb_Store, OH_Predicates, OH_Rdb_ErrCode.
  * @since 12
  */
-int OH_Rdb_LockRow(OH_Rdb_Store *store, OH_Predicates *predicates);
+int OH_Rdb_LockRow(OH_Rdb_Store* store, OH_Predicates* predicates);
 
 /**
  * @brief Unlock data from the database based on specified conditions.
@@ -977,7 +977,7 @@ int OH_Rdb_LockRow(OH_Rdb_Store *store, OH_Predicates *predicates);
  * @see OH_Rdb_Store, OH_Predicates, OH_Rdb_ErrCode.
  * @since 12
  */
-int OH_Rdb_UnlockRow(OH_Rdb_Store *store, OH_Predicates *predicates);
+int OH_Rdb_UnlockRow(OH_Rdb_Store* store, OH_Predicates* predicates);
 
 /**
  * @brief Queries locked data in the database based on specified conditions.
@@ -992,8 +992,8 @@ int OH_Rdb_UnlockRow(OH_Rdb_Store *store, OH_Predicates *predicates);
  * @see OH_Rdb_Store, OH_Predicates, OH_Cursor.
  * @since 12
  */
-OH_Cursor *OH_Rdb_QueryLockedRow(
-    OH_Rdb_Store *store, OH_Predicates *predicates, const char *const *columnNames, int length);
+OH_Cursor* OH_Rdb_QueryLockedRow(
+    OH_Rdb_Store* store, OH_Predicates* predicates, const char* const* columnNames, int length);
 #ifdef __cplusplus
 };
 #endif

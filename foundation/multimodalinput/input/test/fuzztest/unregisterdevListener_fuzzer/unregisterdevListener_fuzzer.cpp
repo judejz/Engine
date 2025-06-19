@@ -26,11 +26,11 @@ namespace MMI {
 class InputDeviceListenerTest : public IInputDeviceListener {
 public:
     InputDeviceListenerTest() : IInputDeviceListener() {}
-    void OnDeviceAdded(int32_t deviceId, const std::string &type) override
+    void OnDeviceAdded(int32_t deviceId, const std::string& type) override
     {
         MMI_HILOGD("Add device success");
     };
-    void OnDeviceRemoved(int32_t deviceId, const std::string &type) override
+    void OnDeviceRemoved(int32_t deviceId, const std::string& type) override
     {
         MMI_HILOGD("Remove device success");
     };
@@ -45,8 +45,8 @@ void UnregisterDevListenerFuzzTest(const uint8_t* data, size_t size)
     std::shared_ptr<InputDeviceListenerTest> listener = std::make_shared<InputDeviceListenerTest>();
     InputManager::GetInstance()->UnregisterDevListener(type, listener);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -55,4 +55,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::MMI::UnregisterDevListenerFuzzTest(data, size);
     return 0;
 }
-

@@ -65,7 +65,7 @@ HWTEST_F(MockParcelTest, WriteUnpadBuffer001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "MockParcelTest: WriteUnpadBuffer001 start";
     Parcel parcel;
-    void *data = nullptr;
+    void* data = nullptr;
     size_t size = 7;
     bool wub = parcel.WriteUnpadBuffer(data, size);
     ASSERT_EQ(wub, false);
@@ -97,7 +97,7 @@ HWTEST_F(MockParcelTest, ReadBuffer001, TestSize.Level3)
     GTEST_LOG_(INFO) << "MockParcelTest: ReadBuffer001 start";
     Parcel parcel;
     size_t length = 6;
-    const uint8_t *rbuffer = parcel.ReadBuffer(length);
+    const uint8_t* rbuffer = parcel.ReadBuffer(length);
     ASSERT_EQ(rbuffer, nullptr);
     GTEST_LOG_(INFO) << "MockParcelTest: ReadBuffer001 end";
 }

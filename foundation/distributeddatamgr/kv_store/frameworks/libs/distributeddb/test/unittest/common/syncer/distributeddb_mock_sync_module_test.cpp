@@ -54,7 +54,7 @@ public:
     {
         LOGI("~TestKvDb");
     }
-    void Initialize(ISyncInterface *syncInterface)
+    void Initialize(ISyncInterface* syncInterface)
     {
         syncer_.Initialize(syncInterface, true);
         syncer_.EnableAutoSync(true);
@@ -67,6 +67,7 @@ public:
     {
         return syncer_.Close(true);
     }
+
 private:
     SyncerProxy syncer_;
 };
@@ -85,7 +86,7 @@ public:
     {
         TestKvDb::LocalChange();
     }
-    void TestSetIdentifier(std::vector<uint8_t> &identifierVec)
+    void TestSetIdentifier(std::vector<uint8_t>& identifierVec)
     {
         VirtualSingleVerSyncDBInterface::SetIdentifier(identifierVec);
     }
@@ -105,8 +106,8 @@ namespace {
 using State = SingleVerSyncStateMachine::State;
 const uint32_t MESSAGE_COUNT = 10u;
 const uint32_t EXECUTE_COUNT = 2u;
-void Init(MockSingleVerStateMachine &stateMachine, MockSyncTaskContext &syncTaskContext, MockCommunicator &communicator,
-    VirtualSingleVerSyncDBInterface &dbSyncInterface)
+void Init(MockSingleVerStateMachine& stateMachine, MockSyncTaskContext& syncTaskContext, MockCommunicator& communicator,
+    VirtualSingleVerSyncDBInterface& dbSyncInterface)
 {
     std::shared_ptr<Metadata> metadata = std::make_shared<Metadata>();
     ASSERT_EQ(metadata->Initialize(&dbSyncInterface), E_OK);
@@ -114,8 +115,8 @@ void Init(MockSingleVerStateMachine &stateMachine, MockSyncTaskContext &syncTask
     (void)stateMachine.Initialize(&syncTaskContext, &dbSyncInterface, metadata, &communicator);
 }
 
-void Init(MockSingleVerStateMachine &stateMachine, MockSyncTaskContext *syncTaskContext,
-    MockCommunicator &communicator, VirtualSingleVerSyncDBInterface *dbSyncInterface)
+void Init(MockSingleVerStateMachine& stateMachine, MockSyncTaskContext* syncTaskContext, MockCommunicator& communicator,
+    VirtualSingleVerSyncDBInterface* dbSyncInterface)
 {
     std::shared_ptr<Metadata> metadata = std::make_shared<Metadata>();
     ASSERT_EQ(metadata->Initialize(dbSyncInterface), E_OK);
@@ -133,7 +134,7 @@ void ChangeTime(int sec)
 }
 #endif
 
-int BuildRemoteQueryMsg(DistributedDB::Message *&message)
+int BuildRemoteQueryMsg(DistributedDB::Message*& message)
 {
     auto packet = RemoteExecutorRequestPacket::Create();
     if (packet == nullptr) {
@@ -150,14 +151,14 @@ int BuildRemoteQueryMsg(DistributedDB::Message *&message)
     return E_OK;
 }
 
-void ConstructPacel(Parcel &parcel, uint32_t conditionCount, const std::string &key, const std::string &value)
+void ConstructPacel(Parcel& parcel, uint32_t conditionCount, const std::string& key, const std::string& value)
 {
     parcel.WriteUInt32(RemoteExecutorRequestPacket::REQUEST_PACKET_VERSION_V2); // version
-    parcel.WriteUInt32(1); // flag
-    parcel.WriteInt(1); // current_version
-    parcel.WriteInt(1); // opcode
-    parcel.WriteString("sql"); // sql
-    parcel.WriteInt(1); // bandArgs_
+    parcel.WriteUInt32(1);                                                      // flag
+    parcel.WriteInt(1);                                                         // current_version
+    parcel.WriteInt(1);                                                         // opcode
+    parcel.WriteString("sql");                                                  // sql
+    parcel.WriteInt(1);                                                         // bandArgs_
     parcel.WriteString("condition");
     parcel.EightByteAlign();
 
@@ -172,8 +173,8 @@ void ConstructPacel(Parcel &parcel, uint32_t conditionCount, const std::string &
 void StateMachineCheck013()
 {
     MockSingleVerStateMachine stateMachine;
-    auto *syncTaskContext = new (std::nothrow) MockSyncTaskContext();
-    auto *dbSyncInterface = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+    auto* syncTaskContext = new (std::nothrow) MockSyncTaskContext();
+    auto* dbSyncInterface = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_NE(syncTaskContext, nullptr);
     EXPECT_NE(dbSyncInterface, nullptr);
     if (dbSyncInterface == nullptr) {
@@ -183,14 +184,12 @@ void StateMachineCheck013()
     MockCommunicator communicator;
     Init(stateMachine, syncTaskContext, communicator, dbSyncInterface);
     int count = 0;
-    EXPECT_CALL(*syncTaskContext, Clear()).WillRepeatedly([&count]() {
-        count++;
-    });
+    EXPECT_CALL(*syncTaskContext, Clear()).WillRepeatedly([&count]() { count++; });
     syncTaskContext->RegForkGetDeviceIdFunc([]() {
         std::this_thread::sleep_for(std::chrono::seconds(2)); // sleep 2s
     });
     auto token = new VirtualContinueToken();
-    syncTaskContext->SetContinueToken(static_cast<void *>(token));
+    syncTaskContext->SetContinueToken(static_cast<void*>(token));
     RefObject::KillAndDecObjRef(syncTaskContext);
     delete dbSyncInterface;
     std::this_thread::sleep_for(std::chrono::seconds(5)); // sleep 5s and wait for task exist
@@ -236,7 +235,7 @@ void AbilitySync004()
     /**
      * @tc.steps: step1. set table TEST is permitSync
      */
-    auto *context = new (std::nothrow) SingleVerKvSyncTaskContext();
+    auto* context = new (std::nothrow) SingleVerKvSyncTaskContext();
     ASSERT_NE(context, nullptr);
     /**
      * @tc.steps: step2. test context recv dbAbility in diff thread
@@ -265,10 +264,10 @@ void AbilitySync004()
 void SyncLifeTest001()
 {
     std::shared_ptr<SingleVerKVSyncer> syncer = std::make_shared<SingleVerKVSyncer>();
-    VirtualCommunicatorAggregator *virtualCommunicatorAggregator = new VirtualCommunicatorAggregator();
+    VirtualCommunicatorAggregator* virtualCommunicatorAggregator = new VirtualCommunicatorAggregator();
     ASSERT_NE(virtualCommunicatorAggregator, nullptr);
     RuntimeContext::GetInstance()->SetCommunicatorAggregator(virtualCommunicatorAggregator);
-    VirtualSingleVerSyncDBInterface *syncDBInterface = new VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncDBInterface = new VirtualSingleVerSyncDBInterface();
     ASSERT_NE(syncDBInterface, nullptr);
     EXPECT_EQ(syncer->Initialize(syncDBInterface, true), -E_INVALID_ARGS);
     syncer->EnableAutoSync(true);
@@ -284,11 +283,11 @@ void SyncLifeTest001()
 void SyncLifeTest002()
 {
     std::shared_ptr<SingleVerKVSyncer> syncer = std::make_shared<SingleVerKVSyncer>();
-    VirtualCommunicatorAggregator *virtualCommunicatorAggregator = new VirtualCommunicatorAggregator();
+    VirtualCommunicatorAggregator* virtualCommunicatorAggregator = new VirtualCommunicatorAggregator();
     ASSERT_NE(virtualCommunicatorAggregator, nullptr);
     RuntimeContext::GetInstance()->SetCommunicatorAggregator(virtualCommunicatorAggregator);
     const std::string DEVICE_B = "deviceB";
-    VirtualSingleVerSyncDBInterface *syncDBInterface = new VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncDBInterface = new VirtualSingleVerSyncDBInterface();
     ASSERT_NE(syncDBInterface, nullptr);
     std::string userId = "userid_0";
     std::string storeId = "storeId_0";
@@ -319,10 +318,10 @@ void SyncLifeTest002()
 
 void SyncLifeTest003()
 {
-    VirtualCommunicatorAggregator *virtualCommunicatorAggregator = new VirtualCommunicatorAggregator();
+    VirtualCommunicatorAggregator* virtualCommunicatorAggregator = new VirtualCommunicatorAggregator();
     ASSERT_NE(virtualCommunicatorAggregator, nullptr);
     RuntimeContext::GetInstance()->SetCommunicatorAggregator(virtualCommunicatorAggregator);
-    TestInterface *syncDBInterface = new TestInterface();
+    TestInterface* syncDBInterface = new TestInterface();
     ASSERT_NE(syncDBInterface, nullptr);
     const std::string DEVICE_B = "deviceB";
     std::string userId = "userId_0";
@@ -344,7 +343,7 @@ void SyncLifeTest003()
 
 void MockRemoteQuery002()
 {
-    MockRemoteExecutor *executor = new (std::nothrow) MockRemoteExecutor();
+    MockRemoteExecutor* executor = new (std::nothrow) MockRemoteExecutor();
     ASSERT_NE(executor, nullptr);
     EXPECT_EQ(executor->CallResponseFailed(0, 0, 0, "DEVICE"), -E_BUSY);
     RefObject::KillAndDecObjRef(executor);
@@ -359,9 +358,9 @@ void SyncerCheck001()
 
 void TimeSync001()
 {
-    auto *communicator = new(std::nothrow) MockCommunicator();
+    auto* communicator = new (std::nothrow) MockCommunicator();
     ASSERT_NE(communicator, nullptr);
-    auto *storage = new(std::nothrow) VirtualSingleVerSyncDBInterface();
+    auto* storage = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_NE(storage, nullptr);
     std::shared_ptr<Metadata> metadata = std::make_shared<Metadata>();
 
@@ -390,22 +389,16 @@ public:
     void TearDown();
 };
 
-void DistributedDBMockSyncModuleTest::SetUpTestCase(void)
-{
-}
+void DistributedDBMockSyncModuleTest::SetUpTestCase(void) {}
 
-void DistributedDBMockSyncModuleTest::TearDownTestCase(void)
-{
-}
+void DistributedDBMockSyncModuleTest::TearDownTestCase(void) {}
 
 void DistributedDBMockSyncModuleTest::SetUp(void)
 {
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
 }
 
-void DistributedDBMockSyncModuleTest::TearDown(void)
-{
-}
+void DistributedDBMockSyncModuleTest::TearDown(void) {}
 
 /**
  * @tc.name: StateMachineCheck001
@@ -499,7 +492,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, StateMachineCheck004, TestSize.Level1)
     VirtualSingleVerSyncDBInterface dbSyncInterface;
     Init(stateMachine, syncTaskContext, communicator, dbSyncInterface);
 
-    DistributedDB::Message *message = new (std::nothrow) DistributedDB::Message();
+    DistributedDB::Message* message = new (std::nothrow) DistributedDB::Message();
     ASSERT_NE(message, nullptr);
     message->SetMessageType(TYPE_RESPONSE);
     message->SetSessionId(1u);
@@ -526,7 +519,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, StateMachineCheck005, TestSize.Level1)
     EXPECT_CALL(stateMachine, SwitchStateAndStep(_)).WillRepeatedly(Return());
     EXPECT_CALL(syncTaskContext, GetRequestSessionId()).WillRepeatedly(Return(0u));
 
-    std::initializer_list<int> testCode = {-E_DISTRIBUTED_SCHEMA_CHANGED, -E_DISTRIBUTED_SCHEMA_NOT_FOUND};
+    std::initializer_list<int> testCode = { -E_DISTRIBUTED_SCHEMA_CHANGED, -E_DISTRIBUTED_SCHEMA_NOT_FOUND };
     for (int errCode : testCode) {
         stateMachine.DataRecvErrCodeHandle(0, errCode);
         EXPECT_EQ(syncTaskContext.GetTaskErrCode(), errCode);
@@ -553,9 +546,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, StateMachineCheck006, TestSize.Level1)
     Init(stateMachine, syncTaskContext, communicator, dbSyncInterface);
 
     syncTaskContext.CallSetSyncMode(QUERY_PUSH);
-    EXPECT_CALL(syncTaskContext, IsTargetQueueEmpty())
-        .WillOnce(Return(false))
-        .WillOnce(Return(true));
+    EXPECT_CALL(syncTaskContext, IsTargetQueueEmpty()).WillOnce(Return(false)).WillOnce(Return(true));
     EXPECT_CALL(syncTaskContext, IsCurrentSyncTaskCanBeSkipped())
         .WillRepeatedly(Return(syncTaskContext.CallIsCurrentSyncTaskCanBeSkipped()));
     EXPECT_CALL(syncTaskContext, MoveToNextTarget()).WillOnce(Return());
@@ -580,9 +571,9 @@ HWTEST_F(DistributedDBMockSyncModuleTest, StateMachineCheck007, TestSize.Level3)
     uint8_t callCount = 0;
     EXPECT_CALL(stateMachine, DoSaveDataNotify(_, _, _))
         .WillRepeatedly([&callCount](uint32_t sessionId, uint32_t sequenceId, uint32_t inMsgId) {
-            (void) sessionId;
-            (void) sequenceId;
-            (void) inMsgId;
+            (void)sessionId;
+            (void)sequenceId;
+            (void)inMsgId;
             callCount++;
             std::this_thread::sleep_for(std::chrono::seconds(4)); // sleep 4s
         });
@@ -732,7 +723,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, StateMachineCheck014, TestSize.Level1)
 HWTEST_F(DistributedDBMockSyncModuleTest, DataSyncCheck001, TestSize.Level1)
 {
     SingleVerDataSync dataSync;
-    DistributedDB::Message *message = new (std::nothrow) DistributedDB::Message();
+    DistributedDB::Message* message = new (std::nothrow) DistributedDB::Message();
     ASSERT_TRUE(message != nullptr);
     message->SetErrorNo(E_FEEDBACK_COMMUNICATOR_NOT_FOUND);
     EXPECT_EQ(dataSync.AckPacketIdCheck(message), true);
@@ -749,7 +740,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, DataSyncCheck001, TestSize.Level1)
 HWTEST_F(DistributedDBMockSyncModuleTest, DataSyncCheck002, TestSize.Level1)
 {
     SingleVerDataSync dataSync;
-    DistributedDB::Message *message = new (std::nothrow) DistributedDB::Message();
+    DistributedDB::Message* message = new (std::nothrow) DistributedDB::Message();
     ASSERT_TRUE(message != nullptr);
     message->SetMessageType(TYPE_NOTIFY);
     EXPECT_EQ(dataSync.AckPacketIdCheck(message), true);
@@ -768,7 +759,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, DataSyncCheck003, TestSize.Level1)
     MockSingleVerDataSync mockDataSync;
     MockSyncTaskContext mockSyncTaskContext;
     auto mockMetadata = std::make_shared<MockMetadata>();
-    SyncTimeRange dataTimeRange = {1, 0, 1, 0};
+    SyncTimeRange dataTimeRange = { 1, 0, 1, 0 };
     mockDataSync.CallUpdateSendInfo(dataTimeRange, &mockSyncTaskContext);
 
     VirtualRelationalVerSyncDBInterface storage;
@@ -776,7 +767,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, DataSyncCheck003, TestSize.Level1)
     std::shared_ptr<Metadata> metadata = std::static_pointer_cast<Metadata>(mockMetadata);
     mockDataSync.Initialize(&storage, &communicator, metadata, "deviceId");
 
-    DistributedDB::Message *message = new (std::nothrow) DistributedDB::Message();
+    DistributedDB::Message* message = new (std::nothrow) DistributedDB::Message();
     ASSERT_TRUE(message != nullptr);
     DataAckPacket packet;
     message->SetSequenceId(1);
@@ -786,10 +777,10 @@ HWTEST_F(DistributedDBMockSyncModuleTest, DataSyncCheck003, TestSize.Level1)
     EXPECT_CALL(*mockMetadata, GetLastQueryTime(_, _, _)).WillOnce(Return(E_OK));
     EXPECT_CALL(*mockMetadata, SetLastQueryTime(_, _, _))
         .WillOnce([&dataTimeRange](
-                    const std::string &queryIdentify, const std::string &deviceId, const Timestamp &timestamp) {
+                      const std::string& queryIdentify, const std::string& deviceId, const Timestamp& timestamp) {
             EXPECT_EQ(timestamp, dataTimeRange.endTime);
             return E_OK;
-    });
+        });
     EXPECT_CALL(mockSyncTaskContext, SetOperationStatus(_)).WillOnce(Return());
     EXPECT_EQ(mockDataSync.TryContinueSync(&mockSyncTaskContext, message), -E_FINISHED);
     delete message;
@@ -806,12 +797,12 @@ HWTEST_F(DistributedDBMockSyncModuleTest, DataSyncCheck003, TestSize.Level1)
 HWTEST_F(DistributedDBMockSyncModuleTest, DataSyncCheck004, TestSize.Level1)
 {
     MockSingleVerDataSync dataSync;
-    auto *message = new (std::nothrow) DistributedDB::Message();
+    auto* message = new (std::nothrow) DistributedDB::Message();
     ASSERT_TRUE(message != nullptr);
     message->SetMessageType(TYPE_NOTIFY);
-    auto *context = new (std::nothrow) SingleVerKvSyncTaskContext();
+    auto* context = new (std::nothrow) SingleVerKvSyncTaskContext();
     ASSERT_NE(context, nullptr);
-    auto *communicator = new (std::nothrow) VirtualCommunicator("DEVICE", nullptr);
+    auto* communicator = new (std::nothrow) VirtualCommunicator("DEVICE", nullptr);
     ASSERT_NE(communicator, nullptr);
     dataSync.SetCommunicatorHandle(communicator);
     EXPECT_EQ(dataSync.CallDoAbilitySyncIfNeed(context, message, false), -E_NEED_ABILITY_SYNC);
@@ -918,10 +909,10 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncDataSync003, TestSize.Level1)
     metadata->SetDbCreateTime(deviceId, 1, true); // 1 is old db createTime
     metadata->SetDbCreateTime(deviceId, 2, true); // 1 is new db createTime
 
-    DistributedDB::Key k1 = {'k', '1'};
-    DistributedDB::Value v1 = {'v', '1'};
-    DistributedDB::Key k2 = {'k', '2'};
-    DistributedDB::Value v2 = {'v', '2'};
+    DistributedDB::Key k1 = { 'k', '1' };
+    DistributedDB::Value v1 = { 'v', '1' };
+    DistributedDB::Key k2 = { 'k', '2' };
+    DistributedDB::Value v2 = { 'v', '2' };
 
     /**
      * @tc.steps: step2. call RemoveDeviceDataIfNeed in diff thread and then put data
@@ -958,7 +949,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, AbilitySync001, TestSize.Level1)
     MockSyncTaskContext syncTaskContext;
     AbilitySync abilitySync;
 
-    DistributedDB::Message *message = new (std::nothrow) DistributedDB::Message();
+    DistributedDB::Message* message = new (std::nothrow) DistributedDB::Message();
     ASSERT_TRUE(message != nullptr);
     AbilitySyncAckPacket packet;
     packet.SetAckCode(-E_BUSY);
@@ -988,7 +979,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, AbilitySync002, TestSize.Level1)
     /**
      * @tc.steps: step1. set AbilitySyncAckPacket ackCode is E_OK for pass the ack check
      */
-    DistributedDB::Message *message = new (std::nothrow) DistributedDB::Message();
+    DistributedDB::Message* message = new (std::nothrow) DistributedDB::Message();
     ASSERT_TRUE(message != nullptr);
     AbilitySyncAckPacket packet;
     packet.SetAckCode(E_OK);
@@ -1017,11 +1008,11 @@ HWTEST_F(DistributedDBMockSyncModuleTest, AbilitySync003, TestSize.Level1)
     /**
      * @tc.steps: step1. set table TEST is permitSync
      */
-    SingleVerRelationalSyncTaskContext *context = new (std::nothrow) SingleVerRelationalSyncTaskContext();
+    SingleVerRelationalSyncTaskContext* context = new (std::nothrow) SingleVerRelationalSyncTaskContext();
     ASSERT_NE(context, nullptr);
     RelationalSyncStrategy strategy;
     const std::string tableName = "TEST";
-    strategy[tableName] = {true, true, true};
+    strategy[tableName] = { true, true, true };
     context->SetRelationalSyncStrategy(strategy, true);
     QuerySyncObject query;
     query.SetTableName(tableName);
@@ -1095,13 +1086,11 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncLifeTest003, TestSize.Level3)
 HWTEST_F(DistributedDBMockSyncModuleTest, SyncLifeTest004, TestSize.Level3)
 {
     std::shared_ptr<SingleVerKVSyncer> syncer = std::make_shared<SingleVerKVSyncer>();
-    VirtualCommunicatorAggregator *virtualCommunicatorAggregator = new VirtualCommunicatorAggregator();
+    VirtualCommunicatorAggregator* virtualCommunicatorAggregator = new VirtualCommunicatorAggregator();
     RuntimeContext::GetInstance()->SetCommunicatorAggregator(virtualCommunicatorAggregator);
     auto syncDBInterface = new MockKvSyncInterface();
     int incRefCount = 0;
-    EXPECT_CALL(*syncDBInterface, IncRefCount()).WillRepeatedly([&incRefCount]() {
-        incRefCount++;
-    });
+    EXPECT_CALL(*syncDBInterface, IncRefCount()).WillRepeatedly([&incRefCount]() { incRefCount++; });
     EXPECT_CALL(*syncDBInterface, DecRefCount()).WillRepeatedly(Return());
     std::vector<uint8_t> identifier(COMM_LABEL_LENGTH, 1u);
     syncDBInterface->SetIdentifier(identifier);
@@ -1127,18 +1116,14 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncLifeTest004, TestSize.Level3)
 HWTEST_F(DistributedDBMockSyncModuleTest, SyncLifeTest005, TestSize.Level3)
 {
     std::shared_ptr<SingleVerKVSyncer> syncer = std::make_shared<SingleVerKVSyncer>();
-    VirtualCommunicatorAggregator *virtualCommunicatorAggregator = new VirtualCommunicatorAggregator();
+    VirtualCommunicatorAggregator* virtualCommunicatorAggregator = new VirtualCommunicatorAggregator();
     RuntimeContext::GetInstance()->SetCommunicatorAggregator(virtualCommunicatorAggregator);
     auto syncDBInterface = new MockKvSyncInterface();
     int incRefCount = 0;
     int dbInfoCount = 0;
-    EXPECT_CALL(*syncDBInterface, IncRefCount()).WillRepeatedly([&incRefCount]() {
-        incRefCount++;
-    });
+    EXPECT_CALL(*syncDBInterface, IncRefCount()).WillRepeatedly([&incRefCount]() { incRefCount++; });
     EXPECT_CALL(*syncDBInterface, DecRefCount()).WillRepeatedly(Return());
-    EXPECT_CALL(*syncDBInterface, GetDBInfo(_)).WillRepeatedly([&dbInfoCount](DBInfo &) {
-        dbInfoCount++;
-    });
+    EXPECT_CALL(*syncDBInterface, GetDBInfo(_)).WillRepeatedly([&dbInfoCount](DBInfo&) { dbInfoCount++; });
     std::vector<uint8_t> identifier(COMM_LABEL_LENGTH, 1u);
     syncDBInterface->SetIdentifier(identifier);
     syncer->Initialize(syncDBInterface, true);
@@ -1163,13 +1148,11 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncLifeTest005, TestSize.Level3)
  */
 HWTEST_F(DistributedDBMockSyncModuleTest, MessageScheduleTest001, TestSize.Level1)
 {
-    MockSyncTaskContext *context = new MockSyncTaskContext();
+    MockSyncTaskContext* context = new MockSyncTaskContext();
     ASSERT_NE(context, nullptr);
     context->SetRemoteSoftwareVersion(SOFTWARE_VERSION_CURRENT);
     bool last = false;
-    context->OnLastRef([&last]() {
-        last = true;
-    });
+    context->OnLastRef([&last]() { last = true; });
     SingleVerDataMessageSchedule schedule;
     bool isNeedHandle = false;
     bool isNeedContinue = false;
@@ -1191,7 +1174,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncEngineTest001, TestSize.Level1)
     std::unique_ptr<MockSyncEngine> enginePtr = std::make_unique<MockSyncEngine>();
     EXPECT_CALL(*enginePtr, CreateSyncTaskContext())
         .WillRepeatedly(Return(new (std::nothrow) SingleVerKvSyncTaskContext()));
-    VirtualCommunicatorAggregator *virtualCommunicatorAggregator = new VirtualCommunicatorAggregator();
+    VirtualCommunicatorAggregator* virtualCommunicatorAggregator = new VirtualCommunicatorAggregator();
     MockKvSyncInterface syncDBInterface;
     EXPECT_CALL(syncDBInterface, IncRefCount()).WillRepeatedly(Return());
     EXPECT_CALL(syncDBInterface, DecRefCount()).WillRepeatedly(Return());
@@ -1204,14 +1187,14 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncEngineTest001, TestSize.Level1)
     ISyncEngine::InitCallbackParam param = { nullptr, nullptr, nullptr };
     enginePtr->Initialize(&syncDBInterface, metaData, param);
     auto communicator =
-        static_cast<VirtualCommunicator *>(virtualCommunicatorAggregator->GetCommunicator("real_device"));
+        static_cast<VirtualCommunicator*>(virtualCommunicatorAggregator->GetCommunicator("real_device"));
     RefObject::IncObjRef(communicator);
     std::thread thread1([&]() {
         if (communicator == nullptr) {
             return;
         }
         for (int count = 0; count < 100; count++) { // loop 100 times
-            auto *message = new (std::nothrow) DistributedDB::Message();
+            auto* message = new (std::nothrow) DistributedDB::Message();
             ASSERT_NE(message, nullptr);
             message->SetMessageId(LOCAL_DATA_CHANGED);
             message->SetErrorNo(E_FEEDBACK_UNKNOWN_MESSAGE);
@@ -1246,21 +1229,16 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncEngineTest002, TestSize.Level1)
     /**
      * @tc.steps: step1. prepare env
      */
-    auto *enginePtr = new (std::nothrow) MockSyncEngine();
+    auto* enginePtr = new (std::nothrow) MockSyncEngine();
     ASSERT_NE(enginePtr, nullptr);
-    EXPECT_CALL(*enginePtr, CreateSyncTaskContext())
-        .WillRepeatedly([]() {
-            return new (std::nothrow) SingleVerKvSyncTaskContext();
-        });
-    VirtualCommunicatorAggregator *virtualCommunicatorAggregator = new VirtualCommunicatorAggregator();
+    EXPECT_CALL(*enginePtr, CreateSyncTaskContext()).WillRepeatedly([]() {
+        return new (std::nothrow) SingleVerKvSyncTaskContext();
+    });
+    VirtualCommunicatorAggregator* virtualCommunicatorAggregator = new VirtualCommunicatorAggregator();
     MockKvSyncInterface syncDBInterface;
     int syncInterfaceRefCount = 1;
-    EXPECT_CALL(syncDBInterface, IncRefCount()).WillRepeatedly([&syncInterfaceRefCount]() {
-        syncInterfaceRefCount++;
-    });
-    EXPECT_CALL(syncDBInterface, DecRefCount()).WillRepeatedly([&syncInterfaceRefCount]() {
-        syncInterfaceRefCount--;
-    });
+    EXPECT_CALL(syncDBInterface, IncRefCount()).WillRepeatedly([&syncInterfaceRefCount]() { syncInterfaceRefCount++; });
+    EXPECT_CALL(syncDBInterface, DecRefCount()).WillRepeatedly([&syncInterfaceRefCount]() { syncInterfaceRefCount--; });
     std::vector<uint8_t> identifier(COMM_LABEL_LENGTH, 1u);
     syncDBInterface.SetIdentifier(identifier);
     std::shared_ptr<Metadata> metaData = std::make_shared<Metadata>();
@@ -1271,9 +1249,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncEngineTest002, TestSize.Level1)
     /**
      * @tc.steps: step2. add sync operation for DEVICE_A and DEVICE_B. It will create two context for A and B
      */
-    std::vector<std::string> devices = {
-        "DEVICES_A", "DEVICES_B"
-    };
+    std::vector<std::string> devices = { "DEVICES_A", "DEVICES_B" };
     const int syncId = 1;
     auto operation = new (std::nothrow) SyncOperation(syncId, devices, 0, nullptr, false);
     if (operation != nullptr) {
@@ -1307,17 +1283,15 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncEngineTest002, TestSize.Level1)
  */
 HWTEST_F(DistributedDBMockSyncModuleTest, SyncEngineTest003, TestSize.Level1)
 {
-    auto *enginePtr = new (std::nothrow) MockSyncEngine();
+    auto* enginePtr = new (std::nothrow) MockSyncEngine();
     ASSERT_NE(enginePtr, nullptr);
-    std::vector<std::string> devices = {
-        "DEVICES_A", "DEVICES_B"
-    };
+    std::vector<std::string> devices = { "DEVICES_A", "DEVICES_B" };
     const int syncId = 1;
     auto operation = new (std::nothrow) SyncOperation(syncId, devices, 0, nullptr, true);
     ASSERT_NE(operation, nullptr);
     operation->Initialize();
     enginePtr->AddSyncOperation(operation);
-    for (const auto &device: devices) {
+    for (const auto& device : devices) {
         EXPECT_EQ(operation->GetStatus(device), static_cast<int>(SyncOperation::OP_BUSY_FAILURE));
     }
     RefObject::KillAndDecObjRef(operation);
@@ -1325,12 +1299,12 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncEngineTest003, TestSize.Level1)
 }
 
 /**
-* @tc.name: remote query packet 001
-* @tc.desc: Test RemoteExecutorRequestPacket Serialization And DeSerialization
-* @tc.type: FUNC
-* @tc.require: AR000GK58G
-* @tc.author: zhangqiquan
-*/
+ * @tc.name: remote query packet 001
+ * @tc.desc: Test RemoteExecutorRequestPacket Serialization And DeSerialization
+ * @tc.type: FUNC
+ * @tc.require: AR000GK58G
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBMockSyncModuleTest, RemoteQueryPacket001, TestSize.Level1)
 {
     /**
@@ -1366,12 +1340,12 @@ HWTEST_F(DistributedDBMockSyncModuleTest, RemoteQueryPacket001, TestSize.Level1)
 }
 
 /**
-* @tc.name: remote query packet 002
-* @tc.desc: Test RemoteExecutorAckPacket Serialization And DeSerialization
-* @tc.type: FUNC
-* @tc.require: AR000GK58G
-* @tc.author: zhangqiquan
-*/
+ * @tc.name: remote query packet 002
+ * @tc.desc: Test RemoteExecutorAckPacket Serialization And DeSerialization
+ * @tc.type: FUNC
+ * @tc.require: AR000GK58G
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBMockSyncModuleTest, RemoteQueryPacket002, TestSize.Level1)
 {
     /**
@@ -1407,12 +1381,12 @@ HWTEST_F(DistributedDBMockSyncModuleTest, RemoteQueryPacket002, TestSize.Level1)
 }
 
 /**
-* @tc.name: remote query packet 003
-* @tc.desc: Test RemoteExecutorRequestPacket Serialization with invalid args
-* @tc.type: FUNC
-* @tc.require: AR000GK58G
-* @tc.author: zhangshijie
-*/
+ * @tc.name: remote query packet 003
+ * @tc.desc: Test RemoteExecutorRequestPacket Serialization with invalid args
+ * @tc.type: FUNC
+ * @tc.require: AR000GK58G
+ * @tc.author: zhangshijie
+ */
 HWTEST_F(DistributedDBMockSyncModuleTest, RemoteQueryPacket003, TestSize.Level1)
 {
     /**
@@ -1460,12 +1434,12 @@ HWTEST_F(DistributedDBMockSyncModuleTest, RemoteQueryPacket003, TestSize.Level1)
 }
 
 /**
-* @tc.name: remote query packet 004
-* @tc.desc: Test RemoteExecutorRequestPacket Deserialization with invalid args
-* @tc.type: FUNC
-* @tc.require: AR000GK58G
-* @tc.author: zhangshijie
-*/
+ * @tc.name: remote query packet 004
+ * @tc.desc: Test RemoteExecutorRequestPacket Deserialization with invalid args
+ * @tc.type: FUNC
+ * @tc.require: AR000GK58G
+ * @tc.author: zhangshijie
+ */
 HWTEST_F(DistributedDBMockSyncModuleTest, RemoteQueryPacket004, TestSize.Level1)
 {
     RemoteExecutorRequestPacket packet;
@@ -1515,7 +1489,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, RemoteQueryPacket004, TestSize.Level1)
  */
 HWTEST_F(DistributedDBMockSyncModuleTest, SingleVerKvEntryTest001, TestSize.Level1)
 {
-    std::vector<SingleVerKvEntry *> kvEntries;
+    std::vector<SingleVerKvEntry*> kvEntries;
     size_t len = 0u;
     for (size_t i = 0; i < DBConstant::MAX_NORMAL_PACK_ITEM_SIZE + 1; ++i) {
         auto entryPtr = new GenericSingleVerKvEntry();
@@ -1532,25 +1506,25 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SingleVerKvEntryTest001, TestSize.Leve
 }
 
 /**
-* @tc.name: mock remote query 001
-* @tc.desc: Test RemoteExecutor receive msg when closing
-* @tc.type: FUNC
-* @tc.require: AR000GK58G
-* @tc.author: zhangqiquan
-*/
+ * @tc.name: mock remote query 001
+ * @tc.desc: Test RemoteExecutor receive msg when closing
+ * @tc.type: FUNC
+ * @tc.require: AR000GK58G
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBMockSyncModuleTest, MockRemoteQuery001, TestSize.Level3)
 {
-    MockRemoteExecutor *executor = new (std::nothrow) MockRemoteExecutor();
+    MockRemoteExecutor* executor = new (std::nothrow) MockRemoteExecutor();
     ASSERT_NE(executor, nullptr);
     uint32_t count = 0u;
-    EXPECT_CALL(*executor, ParseOneRequestMessage).WillRepeatedly(
-        [&count](const std::string &device, DistributedDB::Message *inMsg) {
+    EXPECT_CALL(*executor, ParseOneRequestMessage)
+        .WillRepeatedly([&count](const std::string& device, DistributedDB::Message* inMsg) {
             std::this_thread::sleep_for(std::chrono::seconds(5)); // mock one msg execute 5 s
             count++;
-    });
+        });
     EXPECT_CALL(*executor, IsPacketValid).WillRepeatedly(Return(true));
     for (uint32_t i = 0; i < MESSAGE_COUNT; i++) {
-        DistributedDB::Message *message = nullptr;
+        DistributedDB::Message* message = nullptr;
         EXPECT_EQ(BuildRemoteQueryMsg(message), E_OK);
         executor->ReceiveMessage("DEVICE", message);
     }
@@ -1561,12 +1535,12 @@ HWTEST_F(DistributedDBMockSyncModuleTest, MockRemoteQuery001, TestSize.Level3)
 }
 
 /**
-* @tc.name: mock remote query 002
-* @tc.desc: Test RemoteExecutor response failed when closing
-* @tc.type: FUNC
-* @tc.require: AR000GK58G
-* @tc.author: zhangqiquan
-*/
+ * @tc.name: mock remote query 002
+ * @tc.desc: Test RemoteExecutor response failed when closing
+ * @tc.type: FUNC
+ * @tc.require: AR000GK58G
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBMockSyncModuleTest, MockRemoteQuery002, TestSize.Level3)
 {
     ASSERT_NO_FATAL_FAILURE(MockRemoteQuery002());
@@ -1603,7 +1577,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncTaskContextCheck002, TestSize.Leve
     /**
      * @tc.steps: step1. create context and operation
      */
-    auto syncTaskContext = new(std::nothrow) MockSyncTaskContext();
+    auto syncTaskContext = new (std::nothrow) MockSyncTaskContext();
     ASSERT_NE(syncTaskContext, nullptr);
     auto operation = new SyncOperation(1u, {}, static_cast<int>(SyncModeType::QUERY_PUSH), nullptr, false);
     ASSERT_NE(operation, nullptr);
@@ -1656,7 +1630,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncTaskContextCheck002, TestSize.Leve
  */
 HWTEST_F(DistributedDBMockSyncModuleTest, SyncTaskContextCheck003, TestSize.Level1)
 {
-    auto *syncTaskContext = new (std::nothrow) MockSyncTaskContext();
+    auto* syncTaskContext = new (std::nothrow) MockSyncTaskContext();
     syncTaskContext->CallSetTaskExecStatus(DistributedDB::ISyncTaskContext::RUNNING);
     int callCount = 0;
     std::condition_variable cv;
@@ -1697,7 +1671,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncTaskContextCheck004, TestSize.Leve
     /**
      * @tc.steps: step1. create context and target
      */
-    auto *syncTaskContext = new (std::nothrow) MockSyncTaskContext();
+    auto* syncTaskContext = new (std::nothrow) MockSyncTaskContext();
     ASSERT_NE(syncTaskContext, nullptr);
     int beforeRetryTime = syncTaskContext->GetRetryTime();
     auto target = new (std::nothrow) SingleVerSyncTarget();
@@ -1755,14 +1729,14 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncTaskContextCheck005, TestSize.Leve
     });
     std::thread getThread([context]() {
         for (int i = 0; i < 100; ++i) { // get 100 times
-            (void) context->GetDeleteSyncId();
-            (void) context->GetQuerySyncId();
+            (void)context->GetDeleteSyncId();
+            (void)context->GetQuerySyncId();
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
     });
     std::thread copyThread([context]() {
         for (int i = 0; i < 100; ++i) { // move 100 times
-            (void) context->MoveToNextTarget();
+            (void)context->MoveToNextTarget();
             std::this_thread::sleep_for(std::chrono::milliseconds(1));
         }
     });
@@ -1835,7 +1809,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, TimeChangeListenerTest001, TestSize.Le
     DBCommon::StringToVector(LOCAL_TIME_OFFSET_KEY, key);
     std::vector<uint8_t> beforeOffset;
     EXPECT_EQ(syncDBInterface.GetMetaData(key, beforeOffset), E_OK);
-    ChangeTime(2); // increase 2s
+    ChangeTime(2);                                        // increase 2s
     std::this_thread::sleep_for(std::chrono::seconds(1)); // sleep 1s wait for time tick
     std::vector<uint8_t> afterOffset;
     EXPECT_EQ(syncDBInterface.GetMetaData(key, afterOffset), E_OK);
@@ -1904,7 +1878,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncerCheck002, TestSize.Level1)
      * @tc.steps: step1. create context and syncer
      */
     std::shared_ptr<SingleVerKVSyncer> syncer = std::make_shared<SingleVerKVSyncer>();
-    auto virtualCommunicatorAggregator = new(std::nothrow) VirtualCommunicatorAggregator();
+    auto virtualCommunicatorAggregator = new (std::nothrow) VirtualCommunicatorAggregator();
     ASSERT_NE(virtualCommunicatorAggregator, nullptr);
     auto syncDBInterface = new VirtualSingleVerSyncDBInterface();
     ASSERT_NE(syncDBInterface, nullptr);
@@ -1917,7 +1891,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncerCheck002, TestSize.Level1)
     std::atomic<bool> finish = false;
     std::thread t([&finish, &syncer]() {
         while (!finish) {
-            (void) syncer->GetTimestamp();
+            (void)syncer->GetTimestamp();
         }
     });
     /**
@@ -1947,18 +1921,14 @@ HWTEST_F(DistributedDBMockSyncModuleTest, DISABLE_SyncerCheck003, TestSize.Level
 {
     MockSingleVerKVSyncer syncer;
     InternalSyncParma param;
-    auto *engine = new(std::nothrow) MockSyncEngine();
+    auto* engine = new (std::nothrow) MockSyncEngine();
     ASSERT_NE(engine, nullptr);
-    auto *storage = new(std::nothrow) MockKvSyncInterface();
+    auto* storage = new (std::nothrow) MockKvSyncInterface();
     ASSERT_NE(storage, nullptr);
     int incCount = 0;
     int decCount = 0;
-    EXPECT_CALL(*storage, IncRefCount).WillRepeatedly([&incCount]() {
-        incCount++;
-    });
-    EXPECT_CALL(*storage, DecRefCount).WillRepeatedly([&decCount]() {
-        decCount++;
-    });
+    EXPECT_CALL(*storage, IncRefCount).WillRepeatedly([&incCount]() { incCount++; });
+    EXPECT_CALL(*storage, DecRefCount).WillRepeatedly([&decCount]() { decCount++; });
     syncer.Init(engine, storage, true);
     syncer.CallQueryAutoSync(param);
     std::this_thread::sleep_for(std::chrono::seconds(1)); // sleep 1s
@@ -2030,7 +2000,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncerCheck007, TestSize.Level1)
     MockSingleVerKVSyncer syncer;
     auto mockMeta = std::make_shared<MockMetadata>();
     auto metadata = std::static_pointer_cast<Metadata>(mockMeta);
-    EXPECT_CALL(*mockMeta, GetLocalWaterMark).WillRepeatedly([&syncer](const DeviceID &, uint64_t &) {
+    EXPECT_CALL(*mockMeta, GetLocalWaterMark).WillRepeatedly([&syncer](const DeviceID&, uint64_t&) {
         syncer.TestSyncerLock();
     });
     syncer.SetMetadata(metadata);
@@ -2053,7 +2023,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncerCheck007, TestSize.Level1)
 HWTEST_F(DistributedDBMockSyncModuleTest, SyncerCheck008, TestSize.Level1)
 {
     MockSingleVerKVSyncer syncer;
-    auto syncDBInterface = new(std::nothrow) MockKvSyncInterface();
+    auto syncDBInterface = new (std::nothrow) MockKvSyncInterface();
     ASSERT_NE(syncDBInterface, nullptr);
     auto engine = new (std::nothrow) MockSyncEngine();
     ASSERT_NE(engine, nullptr);
@@ -2061,14 +2031,9 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncerCheck008, TestSize.Level1)
     syncer.SetSyncEngine(engine);
     int incRefCount = 0;
     int decRefCount = 0;
-    EXPECT_CALL(*syncDBInterface, GetDBInfo(_)).WillRepeatedly([](DBInfo &) {
-    });
-    EXPECT_CALL(*syncDBInterface, IncRefCount()).WillRepeatedly([&incRefCount]() {
-        incRefCount++;
-    });
-    EXPECT_CALL(*syncDBInterface, DecRefCount()).WillRepeatedly([&decRefCount]() {
-        decRefCount++;
-    });
+    EXPECT_CALL(*syncDBInterface, GetDBInfo(_)).WillRepeatedly([](DBInfo&) {});
+    EXPECT_CALL(*syncDBInterface, IncRefCount()).WillRepeatedly([&incRefCount]() { incRefCount++; });
+    EXPECT_CALL(*syncDBInterface, DecRefCount()).WillRepeatedly([&decRefCount]() { decRefCount++; });
     DBInfo info;
     QuerySyncObject querySyncObject;
     std::shared_ptr<DBInfoHandleTest> handleTest = std::make_shared<DBInfoHandleTest>();
@@ -2097,7 +2062,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncerCheck008, TestSize.Level1)
  */
 HWTEST_F(DistributedDBMockSyncModuleTest, SessionId001, TestSize.Level1)
 {
-    auto context = new(std::nothrow) MockSyncTaskContext();
+    auto context = new (std::nothrow) MockSyncTaskContext();
     ASSERT_NE(context, nullptr);
     const uint32_t sessionIdMaxValue = 0x8fffffffu;
     context->SetLastRequestSessionId(sessionIdMaxValue);
@@ -2126,9 +2091,9 @@ HWTEST_F(DistributedDBMockSyncModuleTest, TimeSync001, TestSize.Level1)
  */
 HWTEST_F(DistributedDBMockSyncModuleTest, TimeSync002, TestSize.Level1)
 {
-    auto *storage = new(std::nothrow) VirtualSingleVerSyncDBInterface();
+    auto* storage = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_NE(storage, nullptr);
-    auto *communicator = new(std::nothrow) MockCommunicator();
+    auto* communicator = new (std::nothrow) MockCommunicator();
     ASSERT_NE(communicator, nullptr);
     std::shared_ptr<Metadata> metadata = std::make_shared<Metadata>();
 
@@ -2164,8 +2129,8 @@ HWTEST_F(DistributedDBMockSyncModuleTest, TimeSync003, TestSize.Level0)
     timeSyncInfo.SetResponseLocalOffset(0);
     timeSyncInfo.SetSourceTimeBegin(requestOffset);
     const TimeOffset rtt = 100;
-    timeSyncInfo.SetTargetTimeBegin(rtt/2); // 2 is half of rtt
-    timeSyncInfo.SetTargetTimeEnd(rtt/2 + 1); // 2 is half of rtt
+    timeSyncInfo.SetTargetTimeBegin(rtt / 2);   // 2 is half of rtt
+    timeSyncInfo.SetTargetTimeEnd(rtt / 2 + 1); // 2 is half of rtt
     timeSyncInfo.SetSourceTimeEnd(requestOffset + rtt + 1);
     auto [offset, actualRtt] = MockTimeSync::CalCalculateTimeOffset(timeSyncInfo);
     EXPECT_EQ(MockTimeSync::CallCalculateRawTimeOffset(timeSyncInfo, offset), 0); // 0 is virtual delta time
@@ -2209,7 +2174,7 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SingleVerDataSyncUtils001, TestSize.Le
 
     std::vector<SendDataItem> data;
     for (int i = 0; i < 2; ++i) { // loop 2 times
-        data.push_back(new(std::nothrow) GenericSingleVerKvEntry());
+        data.push_back(new (std::nothrow) GenericSingleVerKvEntry());
         data[i]->SetTimestamp(UINT64_MAX);
     }
     SingleVerDataSyncUtils::TransSendDataItemToLocal(&context, "", data);
@@ -2224,7 +2189,8 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SingleVerDataSyncUtils001, TestSize.Le
  * @tc.require:
  * @tc.author: zhangshijie
  */
-HWTEST_F(DistributedDBMockSyncModuleTest, SyncTimerResetTest001, TestSize.Level1) {
+HWTEST_F(DistributedDBMockSyncModuleTest, SyncTimerResetTest001, TestSize.Level1)
+{
     MockSingleVerStateMachine stateMachine;
     MockSyncTaskContext syncTaskContext;
     MockCommunicator communicator;
@@ -2235,4 +2201,4 @@ HWTEST_F(DistributedDBMockSyncModuleTest, SyncTimerResetTest001, TestSize.Level1
     EXPECT_EQ(stateMachine.CallPrepareNextSyncTask(), E_OK);
     stateMachine.CallStopWatchDog();
 }
-}
+} // namespace

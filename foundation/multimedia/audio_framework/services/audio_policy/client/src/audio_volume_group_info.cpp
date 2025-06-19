@@ -20,18 +20,17 @@
 
 namespace OHOS {
 namespace AudioStandard {
-VolumeGroupInfo::VolumeGroupInfo(int32_t volumeGroupId, int32_t mappingId, std::string groupName, std::string networkId,
-    ConnectType type) : volumeGroupId_(volumeGroupId), mappingId_(mappingId), groupName_(groupName),
-    networkId_(networkId), connectType_(type)
+VolumeGroupInfo::VolumeGroupInfo(
+    int32_t volumeGroupId, int32_t mappingId, std::string groupName, std::string networkId, ConnectType type)
+    : volumeGroupId_(volumeGroupId), mappingId_(mappingId), groupName_(groupName), networkId_(networkId),
+      connectType_(type)
 {}
 
-VolumeGroupInfo::VolumeGroupInfo()
-{}
+VolumeGroupInfo::VolumeGroupInfo() {}
 
-VolumeGroupInfo::~VolumeGroupInfo()
-{}
+VolumeGroupInfo::~VolumeGroupInfo() {}
 
-bool VolumeGroupInfo::Marshalling(Parcel &parcel) const
+bool VolumeGroupInfo::Marshalling(Parcel& parcel) const
 {
     parcel.WriteInt32(volumeGroupId_);
     parcel.WriteInt32(mappingId_);
@@ -41,9 +40,9 @@ bool VolumeGroupInfo::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<VolumeGroupInfo> VolumeGroupInfo::Unmarshalling(Parcel &in)
+sptr<VolumeGroupInfo> VolumeGroupInfo::Unmarshalling(Parcel& in)
 {
-    sptr<VolumeGroupInfo> volumeGroupInfo = new(std::nothrow) VolumeGroupInfo();
+    sptr<VolumeGroupInfo> volumeGroupInfo = new (std::nothrow) VolumeGroupInfo();
     if (volumeGroupInfo == nullptr) {
         return nullptr;
     }

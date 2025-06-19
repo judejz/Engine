@@ -20,7 +20,7 @@
 using namespace testing::ext;
 namespace OHOS {
 namespace AudioStandard {
-static PlaybackCapturerManager *playbackCapturerMgr_ = PlaybackCapturerManager::GetInstance();
+static PlaybackCapturerManager* playbackCapturerMgr_ = PlaybackCapturerManager::GetInstance();
 
 class PlaybackPlaybackCapturerManagerUnitTest : public testing::Test {
 public:
@@ -144,5 +144,5 @@ HWTEST(PlaybackPlaybackCapturerManagerUnitTest, SetInnerCapturerState_001, TestS
     EXPECT_FALSE(ret);
 }
 
-}
-}
+} // namespace AudioStandard
+} // namespace OHOS

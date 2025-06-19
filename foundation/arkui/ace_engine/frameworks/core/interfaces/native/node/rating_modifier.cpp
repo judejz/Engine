@@ -35,8 +35,7 @@ void SetRatingStepSize(ArkUINodeHandle node, ArkUI_Float32 value)
     CHECK_NULL_VOID(frameNode);
     RatingModelNG::SetStepSize(frameNode, value);
 }
-void SetStarStyle(ArkUINodeHandle node,
-    const char* backgroundUri, const char* foregroundUri, const char* secondaryUri)
+void SetStarStyle(ArkUINodeHandle node, const char* backgroundUri, const char* foregroundUri, const char* secondaryUri)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -90,16 +89,16 @@ void ResetStarStyle(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIRatingModifier* GetRatingModifier()
 {
-    static const ArkUIRatingModifier modifier = {SetStars, SetRatingStepSize, SetStarStyle,
-        ResetStars, ResetRatingStepSize, ResetStarStyle};
+    static const ArkUIRatingModifier modifier = { SetStars, SetRatingStepSize, SetStarStyle, ResetStars,
+        ResetRatingStepSize, ResetStarStyle };
     return &modifier;
 }
 
 const CJUIRatingModifier* GetCJUIRatingModifier()
 {
-    static const CJUIRatingModifier modifier = {SetStars, SetRatingStepSize, SetStarStyle,
-        ResetStars, ResetRatingStepSize, ResetStarStyle};
+    static const CJUIRatingModifier modifier = { SetStars, SetRatingStepSize, SetStarStyle, ResetStars,
+        ResetRatingStepSize, ResetStarStyle };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

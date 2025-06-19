@@ -34,61 +34,61 @@ const unsigned int SLEEP_TIME = 1000;
 const int RETRY_TIME = 50;
 const unsigned int OFFSET = 32;
 
-int SeriAddRow(void *pCtx, int addedRows)
+int SeriAddRow(void* pCtx, int addedRows)
 {
-    auto *serializer = static_cast<SharedBlockSerializerInfo *>(pCtx);
+    auto* serializer = static_cast<SharedBlockSerializerInfo*>(pCtx);
     return serializer->AddRow(addedRows);
 }
 
-int SeriReset(void *pCtx, int startPos)
+int SeriReset(void* pCtx, int startPos)
 {
-    auto *serializer = static_cast<SharedBlockSerializerInfo *>(pCtx);
+    auto* serializer = static_cast<SharedBlockSerializerInfo*>(pCtx);
     return serializer->Reset(startPos);
 }
 
-int SeriFinish(void *pCtx, int addedRows, int totalRows)
+int SeriFinish(void* pCtx, int addedRows, int totalRows)
 {
-    auto *serializer = static_cast<SharedBlockSerializerInfo *>(pCtx);
+    auto* serializer = static_cast<SharedBlockSerializerInfo*>(pCtx);
     return serializer->Finish(addedRows, totalRows);
 }
 
-int SeriPutString(void *pCtx, int addedRows, int column, const char *text, int size)
+int SeriPutString(void* pCtx, int addedRows, int column, const char* text, int size)
 {
-    auto *serializer = static_cast<SharedBlockSerializerInfo *>(pCtx);
+    auto* serializer = static_cast<SharedBlockSerializerInfo*>(pCtx);
     return serializer->PutString(addedRows, column, text, size);
 }
 
-int SeriPutLong(void *pCtx, int addedRows, int column, sqlite3_int64 value)
+int SeriPutLong(void* pCtx, int addedRows, int column, sqlite3_int64 value)
 {
-    auto *serializer = static_cast<SharedBlockSerializerInfo *>(pCtx);
+    auto* serializer = static_cast<SharedBlockSerializerInfo*>(pCtx);
     return serializer->PutLong(addedRows, column, value);
 }
 
-int SeriPutDouble(void *pCtx, int addedRows, int column, double value)
+int SeriPutDouble(void* pCtx, int addedRows, int column, double value)
 {
-    auto *serializer = static_cast<SharedBlockSerializerInfo *>(pCtx);
+    auto* serializer = static_cast<SharedBlockSerializerInfo*>(pCtx);
     return serializer->PutDouble(addedRows, column, value);
 }
 
-int SeriPutBlob(void *pCtx, int addedRows, int column, const void *blob, int len)
+int SeriPutBlob(void* pCtx, int addedRows, int column, const void* blob, int len)
 {
-    auto *serializer = static_cast<SharedBlockSerializerInfo *>(pCtx);
+    auto* serializer = static_cast<SharedBlockSerializerInfo*>(pCtx);
     return serializer->PutBlob(addedRows, column, blob, len);
 }
 
-int SeriPutNull(void *pCtx, int addedRows, int column)
+int SeriPutNull(void* pCtx, int addedRows, int column)
 {
-    auto *serializer = static_cast<SharedBlockSerializerInfo *>(pCtx);
+    auto* serializer = static_cast<SharedBlockSerializerInfo*>(pCtx);
     return serializer->PutNull(addedRows, column);
 }
 
-int SeriPutOther(void *pCtx, int addedRows, int column)
+int SeriPutOther(void* pCtx, int addedRows, int column)
 {
-    auto *serializer = static_cast<SharedBlockSerializerInfo *>(pCtx);
+    auto* serializer = static_cast<SharedBlockSerializerInfo*>(pCtx);
     return serializer->PutOther(addedRows, column);
 }
 
-int ClearSharedBlock(AppDataFwk::SharedBlock *sharedBlock)
+int ClearSharedBlock(AppDataFwk::SharedBlock* sharedBlock)
 {
     int status = sharedBlock->Clear();
     if (status != AppDataFwk::SharedBlock::SHARED_BLOCK_OK) {
@@ -97,7 +97,7 @@ int ClearSharedBlock(AppDataFwk::SharedBlock *sharedBlock)
     return status;
 }
 
-int SharedBlockSetColumnNum(AppDataFwk::SharedBlock *sharedBlock, int columnNum)
+int SharedBlockSetColumnNum(AppDataFwk::SharedBlock* sharedBlock, int columnNum)
 {
     int status = sharedBlock->SetColumnNum(columnNum);
     if (status != AppDataFwk::SharedBlock::SHARED_BLOCK_OK) {
@@ -106,13 +106,12 @@ int SharedBlockSetColumnNum(AppDataFwk::SharedBlock *sharedBlock, int columnNum)
     return status;
 }
 
-int FillSharedBlockOpt(SharedBlockInfo *info, sqlite3_stmt *stmt)
+int FillSharedBlockOpt(SharedBlockInfo* info, sqlite3_stmt* stmt)
 {
     SharedBlockSerializerInfo serializer(info->sharedBlock, stmt, info->columnNum, info->startPos);
-    Sqlite3SharedBlockMethods sqliteBlock = { 1, &serializer, info->isCountAllRows, info->startPos,
-        info->requiredPos, SeriAddRow, SeriReset, SeriFinish, SeriPutString, SeriPutLong, SeriPutDouble, SeriPutBlob,
-        SeriPutNull, SeriPutOther
-    };
+    Sqlite3SharedBlockMethods sqliteBlock = { 1, &serializer, info->isCountAllRows, info->startPos, info->requiredPos,
+        SeriAddRow, SeriReset, SeriFinish, SeriPutString, SeriPutLong, SeriPutDouble, SeriPutBlob, SeriPutNull,
+        SeriPutOther };
     auto db = sqlite3_db_handle(stmt);
     int err = sqlite3_db_config(db, SQLITE_DBCONFIG_SET_SHAREDBLOCK, stmt, &sqliteBlock);
     if (err != SQLITE_OK) {
@@ -143,7 +142,7 @@ int FillSharedBlockOpt(SharedBlockInfo *info, sqlite3_stmt *stmt)
     return SQLiteError::ErrNo(err);
 }
 
-int FillSharedBlock(SharedBlockInfo *info, sqlite3_stmt *stmt)
+int FillSharedBlock(SharedBlockInfo* info, sqlite3_stmt* stmt)
 {
     int retryCount = 0;
     info->totalRows = info->addedRows = 0;
@@ -181,7 +180,7 @@ int FillSharedBlock(SharedBlockInfo *info, sqlite3_stmt *stmt)
     return E_OK;
 }
 
-void FillRow(SharedBlockInfo *info, sqlite3_stmt *stmt)
+void FillRow(SharedBlockInfo* info, sqlite3_stmt* stmt)
 {
     FillOneRowResult fillOneRowResult =
         FillOneRow(info->sharedBlock, stmt, info->columnNum, info->startPos, info->addedRows);
@@ -191,8 +190,7 @@ void FillRow(SharedBlockInfo *info, sqlite3_stmt *stmt)
         info->sharedBlock->SetColumnNum(info->columnNum);
         info->startPos += info->addedRows;
         info->addedRows = 0;
-        fillOneRowResult =
-            FillOneRow(info->sharedBlock, stmt, info->columnNum, info->startPos, info->addedRows);
+        fillOneRowResult = FillOneRow(info->sharedBlock, stmt, info->columnNum, info->startPos, info->addedRows);
     }
 
     if (fillOneRowResult == FILL_ONE_ROW_SUCESS) {
@@ -204,8 +202,8 @@ void FillRow(SharedBlockInfo *info, sqlite3_stmt *stmt)
     }
 }
 
-FillOneRowResult FillOneRow(AppDataFwk::SharedBlock *sharedBlock, sqlite3_stmt *statement, int numColumns,
-    int startPos, int addedRows)
+FillOneRowResult FillOneRow(
+    AppDataFwk::SharedBlock* sharedBlock, sqlite3_stmt* statement, int numColumns, int startPos, int addedRows)
 {
     int status = sharedBlock->AllocRow();
     if (status != AppDataFwk::SharedBlock::SHARED_BLOCK_OK) {
@@ -251,11 +249,10 @@ FillOneRowResult FillOneRow(AppDataFwk::SharedBlock *sharedBlock, sqlite3_stmt *
     return result;
 }
 
-
-FillOneRowResult FillOneRowOfString(AppDataFwk::SharedBlock *sharedBlock, sqlite3_stmt *statement, int startPos,
-    int addedRows, int pos)
+FillOneRowResult FillOneRowOfString(
+    AppDataFwk::SharedBlock* sharedBlock, sqlite3_stmt* statement, int startPos, int addedRows, int pos)
 {
-    const char *text = reinterpret_cast<const char *>(sqlite3_column_text(statement, pos));
+    const char* text = reinterpret_cast<const char*>(sqlite3_column_text(statement, pos));
     if (text == nullptr) {
         LOG_ERROR("Text is null.");
         return SHARED_BLOCK_IS_FULL;
@@ -272,8 +269,8 @@ FillOneRowResult FillOneRowOfString(AppDataFwk::SharedBlock *sharedBlock, sqlite
     return FILL_ONE_ROW_SUCESS;
 }
 
-FillOneRowResult FillOneRowOfLong(AppDataFwk::SharedBlock *sharedBlock, sqlite3_stmt *statement, int startPos,
-    int addedRows, int pos)
+FillOneRowResult FillOneRowOfLong(
+    AppDataFwk::SharedBlock* sharedBlock, sqlite3_stmt* statement, int startPos, int addedRows, int pos)
 {
     int64_t value = sqlite3_column_int64(statement, pos);
     int status = sharedBlock->PutLong(addedRows, pos, value);
@@ -285,8 +282,8 @@ FillOneRowResult FillOneRowOfLong(AppDataFwk::SharedBlock *sharedBlock, sqlite3_
     return FILL_ONE_ROW_SUCESS;
 }
 
-FillOneRowResult FillOneRowOfFloat(AppDataFwk::SharedBlock *sharedBlock, sqlite3_stmt *statement, int startPos,
-    int addedRows, int pos)
+FillOneRowResult FillOneRowOfFloat(
+    AppDataFwk::SharedBlock* sharedBlock, sqlite3_stmt* statement, int startPos, int addedRows, int pos)
 {
     double value = sqlite3_column_double(statement, pos);
     int status = sharedBlock->PutDouble(addedRows, pos, value);
@@ -298,11 +295,11 @@ FillOneRowResult FillOneRowOfFloat(AppDataFwk::SharedBlock *sharedBlock, sqlite3
     return FILL_ONE_ROW_SUCESS;
 }
 
-FillOneRowResult FillOneRowOfBlob(AppDataFwk::SharedBlock *sharedBlock, sqlite3_stmt *statement, int startPos,
-    int addedRows, int pos)
+FillOneRowResult FillOneRowOfBlob(
+    AppDataFwk::SharedBlock* sharedBlock, sqlite3_stmt* statement, int startPos, int addedRows, int pos)
 {
     auto action = &AppDataFwk::SharedBlock::PutBlob;
-    auto *declType = sqlite3_column_decltype(statement, pos);
+    auto* declType = sqlite3_column_decltype(statement, pos);
     if (declType != nullptr) {
         std::string type(declType);
         std::transform(type.begin(), type.end(), type.begin(), [](auto ch) { return std::toupper(ch); });
@@ -313,7 +310,7 @@ FillOneRowResult FillOneRowOfBlob(AppDataFwk::SharedBlock *sharedBlock, sqlite3_
                                                                                : &AppDataFwk::SharedBlock::PutBlob;
     }
 
-    const void *blob = sqlite3_column_blob(statement, pos);
+    const void* blob = sqlite3_column_blob(statement, pos);
     auto size = sqlite3_column_bytes(statement, pos);
     int status = (sharedBlock->*action)(addedRows, pos, blob, size);
     if (status != AppDataFwk::SharedBlock::SHARED_BLOCK_OK) {
@@ -325,8 +322,8 @@ FillOneRowResult FillOneRowOfBlob(AppDataFwk::SharedBlock *sharedBlock, sqlite3_
     return FILL_ONE_ROW_SUCESS;
 }
 
-FillOneRowResult FillOneRowOfNull(AppDataFwk::SharedBlock *sharedBlock, sqlite3_stmt *statement, int startPos,
-    int addedRows, int pos)
+FillOneRowResult FillOneRowOfNull(
+    AppDataFwk::SharedBlock* sharedBlock, sqlite3_stmt* statement, int startPos, int addedRows, int pos)
 {
     int status = sharedBlock->PutNull(addedRows, pos);
     if (status != AppDataFwk::SharedBlock::SHARED_BLOCK_OK) {
@@ -336,7 +333,7 @@ FillOneRowResult FillOneRowOfNull(AppDataFwk::SharedBlock *sharedBlock, sqlite3_
     return FILL_ONE_ROW_SUCESS;
 }
 
-bool ResetStatement(SharedBlockInfo *info, sqlite3_stmt *stmt)
+bool ResetStatement(SharedBlockInfo* info, sqlite3_stmt* stmt)
 {
     sqlite3_reset(stmt);
     if (info->startPos > info->totalRows) {

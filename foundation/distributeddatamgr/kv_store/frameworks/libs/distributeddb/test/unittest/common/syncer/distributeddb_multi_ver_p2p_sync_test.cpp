@@ -40,71 +40,71 @@ using namespace std;
 
 #ifndef LOW_LEVEL_MEM_DEV
 namespace {
-    string g_testDir;
-    const string STORE_ID = "kv_store_sync_test";
-    const string STORE_ID_A = "kv_store_sync_test_a";
-    const string STORE_ID_B = "kv_store_sync_test_b";
-    const int WAIT_TIME_1 = 1000;
-    const int WAIT_TIME_2 = 2000;
-    const int WAIT_LONG_TIME = 10000;
-    const int WAIT_LIMIT_TIME = 30000;
-    const std::string DEVICE_B = "deviceB";
-    const std::string DEVICE_C = "deviceC";
-    const int LIMIT_KEY_SIZE = 1024;
-    constexpr int BIG_VALUE_SIZE = 1024 + 1; // > 1K
-    constexpr int LIMIT_VALUE_SIZE = 4 * 1024 * 1024; // 4M
-    KvStoreDelegateManager g_mgr("sync_test", "sync_test");
-    KvStoreConfig g_config;
-    KvStoreDelegate::Option g_option;
+string g_testDir;
+const string STORE_ID = "kv_store_sync_test";
+const string STORE_ID_A = "kv_store_sync_test_a";
+const string STORE_ID_B = "kv_store_sync_test_b";
+const int WAIT_TIME_1 = 1000;
+const int WAIT_TIME_2 = 2000;
+const int WAIT_LONG_TIME = 10000;
+const int WAIT_LIMIT_TIME = 30000;
+const std::string DEVICE_B = "deviceB";
+const std::string DEVICE_C = "deviceC";
+const int LIMIT_KEY_SIZE = 1024;
+constexpr int BIG_VALUE_SIZE = 1024 + 1;          // > 1K
+constexpr int LIMIT_VALUE_SIZE = 4 * 1024 * 1024; // 4M
+KvStoreDelegateManager g_mgr("sync_test", "sync_test");
+KvStoreConfig g_config;
+KvStoreDelegate::Option g_option;
 
-    // define the g_kvDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreDelegate *g_kvDelegatePtr = nullptr;
-    MultiVerNaturalStoreConnection *g_connectionA;
-    MultiVerNaturalStoreConnection *g_connectionB;
-    VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
-    KvVirtualDevice *g_deviceB = nullptr;
-    KvVirtualDevice *g_deviceC = nullptr;
+// define the g_kvDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreDelegate* g_kvDelegatePtr = nullptr;
+MultiVerNaturalStoreConnection* g_connectionA;
+MultiVerNaturalStoreConnection* g_connectionB;
+VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
+KvVirtualDevice* g_deviceB = nullptr;
+KvVirtualDevice* g_deviceC = nullptr;
 
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
 
-    MultiVerNaturalStoreConnection *GetConnection(const std::string &dir, const std::string &storeId, int errCode)
-    {
-        KvDBProperties prop;
-        prop.SetStringProp(KvDBProperties::USER_ID, "sync_test");
-        prop.SetStringProp(KvDBProperties::APP_ID, "sync_test");
-        prop.SetStringProp(KvDBProperties::STORE_ID, storeId);
-        std::string identifier = DBCommon::TransferHashString("sync_test-sync_test-" + storeId);
+MultiVerNaturalStoreConnection* GetConnection(const std::string& dir, const std::string& storeId, int errCode)
+{
+    KvDBProperties prop;
+    prop.SetStringProp(KvDBProperties::USER_ID, "sync_test");
+    prop.SetStringProp(KvDBProperties::APP_ID, "sync_test");
+    prop.SetStringProp(KvDBProperties::STORE_ID, storeId);
+    std::string identifier = DBCommon::TransferHashString("sync_test-sync_test-" + storeId);
 
-        prop.SetStringProp(KvDBProperties::IDENTIFIER_DATA, identifier);
-        std::string identifierDir = DBCommon::TransferStringToHex(identifier);
-        prop.SetStringProp(KvDBProperties::IDENTIFIER_DIR, identifierDir);
-        prop.SetStringProp(KvDBProperties::DATA_DIR, dir);
-        prop.SetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::MULTI_VER_TYPE_SQLITE);
-        prop.SetBoolProp(KvDBProperties::CREATE_IF_NECESSARY, true);
-        errCode = E_OK;
-        auto conn = KvDBManager::GetDatabaseConnection(prop, errCode);
-        if (errCode != E_OK) {
-            LOGE("[DistributeddbMultiVerP2PSyncTes] db create failed path, err %d", errCode);
-            return nullptr;
-        }
-        return static_cast<MultiVerNaturalStoreConnection *>(conn);
+    prop.SetStringProp(KvDBProperties::IDENTIFIER_DATA, identifier);
+    std::string identifierDir = DBCommon::TransferStringToHex(identifier);
+    prop.SetStringProp(KvDBProperties::IDENTIFIER_DIR, identifierDir);
+    prop.SetStringProp(KvDBProperties::DATA_DIR, dir);
+    prop.SetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::MULTI_VER_TYPE_SQLITE);
+    prop.SetBoolProp(KvDBProperties::CREATE_IF_NECESSARY, true);
+    errCode = E_OK;
+    auto conn = KvDBManager::GetDatabaseConnection(prop, errCode);
+    if (errCode != E_OK) {
+        LOGE("[DistributeddbMultiVerP2PSyncTes] db create failed path, err %d", errCode);
+        return nullptr;
     }
+    return static_cast<MultiVerNaturalStoreConnection*>(conn);
+}
 
-    int GetDataFromConnection(IKvDBConnection *conn, const Key &key, Value &value)
-    {
-        IKvDBSnapshot *snapshot = nullptr;
-        int errCode = conn->GetSnapshot(snapshot);
-        if (errCode != E_OK) {
-            return errCode;
-        }
-        errCode = snapshot->Get(key, value);
-        conn->ReleaseSnapshot(snapshot);
+int GetDataFromConnection(IKvDBConnection* conn, const Key& key, Value& value)
+{
+    IKvDBSnapshot* snapshot = nullptr;
+    int errCode = conn->GetSnapshot(snapshot);
+    if (errCode != E_OK) {
         return errCode;
     }
+    errCode = snapshot->Get(key, value);
+    conn->ReleaseSnapshot(snapshot);
+    return errCode;
 }
+} // namespace
 
 class DistributedDBMultiVerP2PSyncTest : public testing::Test {
 public:
@@ -156,22 +156,21 @@ void DistributedDBMultiVerP2PSyncTest::SetUp(void)
     g_communicatorAggregator->Disable();
     g_deviceB = new (std::nothrow) KvVirtualDevice(DEVICE_B);
     ASSERT_TRUE(g_deviceB != nullptr);
-    VirtualMultiVerSyncDBInterface *syncInterfaceB = new (std::nothrow) VirtualMultiVerSyncDBInterface;
+    VirtualMultiVerSyncDBInterface* syncInterfaceB = new (std::nothrow) VirtualMultiVerSyncDBInterface;
     ASSERT_TRUE(syncInterfaceB != nullptr);
     ASSERT_EQ(syncInterfaceB->Initialize(DEVICE_B), E_OK);
     ASSERT_EQ(g_deviceB->Initialize(g_communicatorAggregator, syncInterfaceB), E_OK);
 
     g_deviceC = new (std::nothrow) KvVirtualDevice(DEVICE_C);
     ASSERT_TRUE(g_deviceC != nullptr);
-    VirtualMultiVerSyncDBInterface *syncInterfaceC = new (std::nothrow) VirtualMultiVerSyncDBInterface;
+    VirtualMultiVerSyncDBInterface* syncInterfaceC = new (std::nothrow) VirtualMultiVerSyncDBInterface;
     ASSERT_TRUE(syncInterfaceC != nullptr);
     ASSERT_EQ(syncInterfaceC->Initialize(DEVICE_C), E_OK);
     ASSERT_EQ(g_deviceC->Initialize(g_communicatorAggregator, syncInterfaceC), E_OK);
     g_communicatorAggregator->Enable();
 
-    auto permissionCheckCallback = [] (const std::string &userId, const std::string &appId, const std::string &storeId,
-                                const std::string &deviceId, uint8_t flag) -> bool {
-                                return true;};
+    auto permissionCheckCallback = [](const std::string& userId, const std::string& appId, const std::string& storeId,
+                                       const std::string& deviceId, uint8_t flag) -> bool { return true; };
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(permissionCheckCallback), OK);
 }
 
@@ -209,19 +208,19 @@ void DistributedDBMultiVerP2PSyncTest::TearDown(void)
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(nullCallback), OK);
 }
 
-static DBStatus GetData(KvStoreDelegate *kvStore, const Key &key, Value &value)
+static DBStatus GetData(KvStoreDelegate* kvStore, const Key& key, Value& value)
 {
-    KvStoreSnapshotDelegate *snapshotTmp = nullptr;
+    KvStoreSnapshotDelegate* snapshotTmp = nullptr;
     DBStatus statusTmp;
-    kvStore->GetKvStoreSnapshot(nullptr,
-        [&statusTmp, &snapshotTmp](DBStatus status, KvStoreSnapshotDelegate *snapshot) {
-        statusTmp = status;
-        snapshotTmp = snapshot;
+    kvStore->GetKvStoreSnapshot(
+        nullptr, [&statusTmp, &snapshotTmp](DBStatus status, KvStoreSnapshotDelegate* snapshot) {
+            statusTmp = status;
+            snapshotTmp = snapshot;
         });
     if (statusTmp != E_OK) {
         return statusTmp;
     }
-    snapshotTmp->Get(key, [&statusTmp, &value](DBStatus status, const Value &outValue) {
+    snapshotTmp->Get(key, [&statusTmp, &value](DBStatus status, const Value& outValue) {
         statusTmp = status;
         value = outValue;
     });
@@ -430,7 +429,7 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, Metadata001, TestSize.Level1)
      * @tc.expected: step1. metadata init ok
      */
     Metadata metadata;
-    VirtualMultiVerSyncDBInterface *syncInterface = new (std::nothrow) VirtualMultiVerSyncDBInterface;
+    VirtualMultiVerSyncDBInterface* syncInterface = new (std::nothrow) VirtualMultiVerSyncDBInterface;
     ASSERT_TRUE(syncInterface != nullptr);
     EXPECT_EQ(syncInterface->Initialize("metadata_test"), E_OK);
     EXPECT_EQ(metadata.Initialize(syncInterface), E_OK);
@@ -604,7 +603,7 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, IsolationSync003, TestSize.Level2)
     EXPECT_EQ(value, DistributedDBUnitTest::VALUE_1);
 }
 
-static void SetTimeSyncPacketField(TimeSyncPacket &inPacket, Timestamp sourceBegin, Timestamp sourceEnd,
+static void SetTimeSyncPacketField(TimeSyncPacket& inPacket, Timestamp sourceBegin, Timestamp sourceEnd,
     Timestamp targetBegin, Timestamp targetEnd, SyncId theId)
 {
     inPacket.SetSourceTimeBegin(sourceBegin);
@@ -613,7 +612,7 @@ static void SetTimeSyncPacketField(TimeSyncPacket &inPacket, Timestamp sourceBeg
     inPacket.SetTargetTimeEnd(targetEnd);
 }
 
-static bool IsTimeSyncPacketEqual(const TimeSyncPacket &inPacketA, const TimeSyncPacket &inPacketB)
+static bool IsTimeSyncPacketEqual(const TimeSyncPacket& inPacketA, const TimeSyncPacket& inPacketB)
 {
     bool equal = true;
     equal = inPacketA.GetSourceTimeBegin() == inPacketB.GetSourceTimeBegin() ? equal : false;
@@ -675,7 +674,7 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, TimesyncPacket001, TestSize.Level1)
     outMsgA.SetMessageType(TYPE_REQUEST);
     ret = TimeSync::DeSerialization(bufferA.data(), lenA, &outMsgA);
     ASSERT_EQ(ret, E_OK);
-    const TimeSyncPacket *outPktA = outMsgA.GetObject<TimeSyncPacket>();
+    const TimeSyncPacket* outPktA = outMsgA.GetObject<TimeSyncPacket>();
     ASSERT_NE(outPktA, nullptr);
     EXPECT_EQ(IsTimeSyncPacketEqual(packetA, *outPktA), true);
 
@@ -688,7 +687,7 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, TimesyncPacket001, TestSize.Level1)
     outMsgB.SetMessageType(TYPE_RESPONSE);
     ret = TimeSync::DeSerialization(bufferB.data(), lenB, &outMsgB);
     ASSERT_EQ(ret, E_OK);
-    const TimeSyncPacket *outPktB = outMsgB.GetObject<TimeSyncPacket>();
+    const TimeSyncPacket* outPktB = outMsgB.GetObject<TimeSyncPacket>();
     ASSERT_NE(outPktB, nullptr);
     EXPECT_EQ(IsTimeSyncPacketEqual(packetB, *outPktB), true);
     EXPECT_EQ(IsTimeSyncPacketEqual(*outPktA, *outPktB), false);
@@ -697,12 +696,12 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, TimesyncPacket001, TestSize.Level1)
 static MultiVerCommitNode MakeMultiVerCommitA()
 {
     MultiVerCommitNode outCommit;
-    outCommit.commitId = vector<uint8_t>(1, 11); // 1 is length, 11 is value
-    outCommit.leftParent = vector<uint8_t>(2, 22); // 2 is length, 22 is value
+    outCommit.commitId = vector<uint8_t>(1, 11);    // 1 is length, 11 is value
+    outCommit.leftParent = vector<uint8_t>(2, 22);  // 2 is length, 22 is value
     outCommit.rightParent = vector<uint8_t>(3, 33); // 3 is length, 33 is value
-    outCommit.timestamp = 444; // 444 is value
-    outCommit.version = 5555; // 5555 is value
-    outCommit.isLocal = 66666; // 66666 is value
+    outCommit.timestamp = 444;                      // 444 is value
+    outCommit.version = 5555;                       // 5555 is value
+    outCommit.isLocal = 66666;                      // 66666 is value
     outCommit.deviceInfo = "AAAAAA";
     return outCommit;
 }
@@ -710,12 +709,12 @@ static MultiVerCommitNode MakeMultiVerCommitA()
 static MultiVerCommitNode MakeMultiVerCommitB()
 {
     MultiVerCommitNode outCommit;
-    outCommit.commitId = vector<uint8_t>(9, 99); // 9 is length, 99 is value
-    outCommit.leftParent = vector<uint8_t>(8, 88); // 8 is length, 88 is value
+    outCommit.commitId = vector<uint8_t>(9, 99);    // 9 is length, 99 is value
+    outCommit.leftParent = vector<uint8_t>(8, 88);  // 8 is length, 88 is value
     outCommit.rightParent = vector<uint8_t>(7, 77); // 7 is length, 77 is value
-    outCommit.timestamp = 666; // 666 is value
-    outCommit.version = 5555; // 5555 is value
-    outCommit.isLocal = 44444; // 44444 is value
+    outCommit.timestamp = 666;                      // 666 is value
+    outCommit.version = 5555;                       // 5555 is value
+    outCommit.isLocal = 44444;                      // 44444 is value
     outCommit.deviceInfo = "BBBBBB";
     return outCommit;
 }
@@ -723,17 +722,17 @@ static MultiVerCommitNode MakeMultiVerCommitB()
 static MultiVerCommitNode MakeMultiVerCommitC()
 {
     MultiVerCommitNode outCommit;
-    outCommit.commitId = vector<uint8_t>(1, 99); // 1 is length, 99 is value
-    outCommit.leftParent = vector<uint8_t>(2, 88); // 2 is length, 88 is value
+    outCommit.commitId = vector<uint8_t>(1, 99);    // 1 is length, 99 is value
+    outCommit.leftParent = vector<uint8_t>(2, 88);  // 2 is length, 88 is value
     outCommit.rightParent = vector<uint8_t>(3, 77); // 3 is length, 77 is value
-    outCommit.timestamp = 466; // 466 is value
-    outCommit.version = 5555; // 5555 is value
-    outCommit.isLocal = 66444; // 66444 is value
+    outCommit.timestamp = 466;                      // 466 is value
+    outCommit.version = 5555;                       // 5555 is value
+    outCommit.isLocal = 66444;                      // 66444 is value
     outCommit.deviceInfo = "CCCCCC";
     return outCommit;
 }
 
-static bool IsMultiVerCommitEqual(const MultiVerCommitNode &inCommitA, const MultiVerCommitNode &inCommitB)
+static bool IsMultiVerCommitEqual(const MultiVerCommitNode& inCommitA, const MultiVerCommitNode& inCommitB)
 {
     bool equal = true;
     equal = inCommitA.commitId == inCommitB.commitId ? equal : false;
@@ -746,7 +745,7 @@ static bool IsMultiVerCommitEqual(const MultiVerCommitNode &inCommitA, const Mul
     return equal;
 }
 
-static void MakeCommitHistorySyncRequestPacketA(CommitHistorySyncRequestPacket &inPacket)
+static void MakeCommitHistorySyncRequestPacketA(CommitHistorySyncRequestPacket& inPacket)
 {
     std::map<std::string, MultiVerCommitNode> commitMap;
     commitMap[string("A")] = MakeMultiVerCommitA();
@@ -754,7 +753,7 @@ static void MakeCommitHistorySyncRequestPacketA(CommitHistorySyncRequestPacket &
     inPacket.SetCommitMap(commitMap);
 }
 
-static void MakeCommitHistorySyncRequestPacketB(CommitHistorySyncRequestPacket &inPacket)
+static void MakeCommitHistorySyncRequestPacketB(CommitHistorySyncRequestPacket& inPacket)
 {
     std::map<std::string, MultiVerCommitNode> commitMap;
     commitMap[string("B")] = MakeMultiVerCommitB();
@@ -763,14 +762,14 @@ static void MakeCommitHistorySyncRequestPacketB(CommitHistorySyncRequestPacket &
     inPacket.SetCommitMap(commitMap);
 }
 
-static bool IsCommitHistorySyncRequestPacketEqual(const CommitHistorySyncRequestPacket &inPacketA,
-    const CommitHistorySyncRequestPacket &inPacketB)
+static bool IsCommitHistorySyncRequestPacketEqual(
+    const CommitHistorySyncRequestPacket& inPacketA, const CommitHistorySyncRequestPacket& inPacketB)
 {
     std::map<std::string, MultiVerCommitNode> commitMapA;
     std::map<std::string, MultiVerCommitNode> commitMapB;
     inPacketA.GetCommitMap(commitMapA);
     inPacketB.GetCommitMap(commitMapB);
-    for (const auto &entry : commitMapA) {
+    for (const auto& entry : commitMapA) {
         if (commitMapB.count(entry.first) == 0) {
             return false;
         }
@@ -778,7 +777,7 @@ static bool IsCommitHistorySyncRequestPacketEqual(const CommitHistorySyncRequest
             return false;
         }
     }
-    for (const auto &entry : commitMapB) {
+    for (const auto& entry : commitMapB) {
         if (commitMapA.count(entry.first) == 0) {
             return false;
         }
@@ -841,7 +840,7 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, CommitHistorySyncRequestPacket001, Te
     outMsgA.SetMessageType(TYPE_REQUEST);
     ret = CommitHistorySync::DeSerialization(bufferA.data(), lenA, &outMsgA);
     ASSERT_EQ(ret, E_OK);
-    const CommitHistorySyncRequestPacket *outPktA = outMsgA.GetObject<CommitHistorySyncRequestPacket>();
+    const CommitHistorySyncRequestPacket* outPktA = outMsgA.GetObject<CommitHistorySyncRequestPacket>();
     ASSERT_NE(outPktA, nullptr);
     EXPECT_EQ(IsCommitHistorySyncRequestPacketEqual(packetA, *outPktA), true);
 
@@ -854,13 +853,13 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, CommitHistorySyncRequestPacket001, Te
     outMsgB.SetMessageType(TYPE_REQUEST);
     ret = CommitHistorySync::DeSerialization(bufferB.data(), lenB, &outMsgB);
     ASSERT_EQ(ret, E_OK);
-    const CommitHistorySyncRequestPacket *outPktB = outMsgB.GetObject<CommitHistorySyncRequestPacket>();
+    const CommitHistorySyncRequestPacket* outPktB = outMsgB.GetObject<CommitHistorySyncRequestPacket>();
     ASSERT_NE(outPktB, nullptr);
     EXPECT_EQ(IsCommitHistorySyncRequestPacketEqual(packetB, *outPktB), true);
     EXPECT_EQ(IsCommitHistorySyncRequestPacketEqual(*outPktA, *outPktB), false);
 }
 
-static void MakeCommitHistorySyncAckPacketA(CommitHistorySyncAckPacket &inPacket)
+static void MakeCommitHistorySyncAckPacketA(CommitHistorySyncAckPacket& inPacket)
 {
     std::vector<MultiVerCommitNode> commitVec;
     commitVec.push_back(MakeMultiVerCommitA());
@@ -869,7 +868,7 @@ static void MakeCommitHistorySyncAckPacketA(CommitHistorySyncAckPacket &inPacket
     inPacket.SetErrorCode(10086); // 10086 is errorcode
 }
 
-static void MakeCommitHistorySyncAckPacketB(CommitHistorySyncAckPacket &inPacket)
+static void MakeCommitHistorySyncAckPacketB(CommitHistorySyncAckPacket& inPacket)
 {
     std::vector<MultiVerCommitNode> commitVec;
     commitVec.push_back(MakeMultiVerCommitB());
@@ -879,8 +878,8 @@ static void MakeCommitHistorySyncAckPacketB(CommitHistorySyncAckPacket &inPacket
     inPacket.SetErrorCode(10010); // 10010 is errorcode
 }
 
-static bool IsCommitHistorySyncAckPacketEqual(const CommitHistorySyncAckPacket &inPacketA,
-    const CommitHistorySyncAckPacket &inPacketB)
+static bool IsCommitHistorySyncAckPacketEqual(
+    const CommitHistorySyncAckPacket& inPacketA, const CommitHistorySyncAckPacket& inPacketB)
 {
     int errCodeA;
     int errCodeB;
@@ -897,7 +896,7 @@ static bool IsCommitHistorySyncAckPacketEqual(const CommitHistorySyncAckPacket &
         return false;
     }
     int count = 0;
-    for (const auto &entry : commitVecA) {
+    for (const auto& entry : commitVecA) {
         if (!IsMultiVerCommitEqual(entry, commitVecB[count++])) {
             return false;
         }
@@ -957,7 +956,7 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, CommitHistorySyncAckPacket001, TestSi
     outMsgA.SetMessageType(TYPE_RESPONSE);
     ret = CommitHistorySync::DeSerialization(bufferA.data(), lenA, &outMsgA);
     ASSERT_EQ(ret, E_OK);
-    const CommitHistorySyncAckPacket *outPktA = outMsgA.GetObject<CommitHistorySyncAckPacket>();
+    const CommitHistorySyncAckPacket* outPktA = outMsgA.GetObject<CommitHistorySyncAckPacket>();
     ASSERT_NE(outPktA, nullptr);
     EXPECT_EQ(IsCommitHistorySyncAckPacketEqual(packetA, *outPktA), true);
 
@@ -970,14 +969,13 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, CommitHistorySyncAckPacket001, TestSi
     outMsgB.SetMessageType(TYPE_RESPONSE);
     ret = CommitHistorySync::DeSerialization(bufferB.data(), lenB, &outMsgB);
     ASSERT_EQ(ret, E_OK);
-    const CommitHistorySyncAckPacket *outPktB = outMsgB.GetObject<CommitHistorySyncAckPacket>();
+    const CommitHistorySyncAckPacket* outPktB = outMsgB.GetObject<CommitHistorySyncAckPacket>();
     ASSERT_NE(outPktB, nullptr);
     EXPECT_EQ(IsCommitHistorySyncAckPacketEqual(packetB, *outPktB), true);
     EXPECT_EQ(IsCommitHistorySyncAckPacketEqual(*outPktA, *outPktB), false);
 }
 
-static bool IsMultiVerRequestPacketEqual(const MultiVerRequestPacket &inPacketA,
-    const MultiVerRequestPacket &inPacketB)
+static bool IsMultiVerRequestPacketEqual(const MultiVerRequestPacket& inPacketA, const MultiVerRequestPacket& inPacketB)
 {
     MultiVerCommitNode commitA;
     MultiVerCommitNode commitB;
@@ -1040,7 +1038,7 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, MultiVerRequestPacket001, TestSize.Le
     outMsgA.SetMessageType(TYPE_REQUEST);
     ret = MultiVerDataSync::DeSerialization(bufferA.data(), lenA, &outMsgA);
     ASSERT_EQ(ret, E_OK);
-    const MultiVerRequestPacket *outPktA = outMsgA.GetObject<MultiVerRequestPacket>();
+    const MultiVerRequestPacket* outPktA = outMsgA.GetObject<MultiVerRequestPacket>();
     ASSERT_NE(outPktA, nullptr);
     EXPECT_EQ(IsMultiVerRequestPacketEqual(packetA, *outPktA), true);
 
@@ -1053,13 +1051,13 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, MultiVerRequestPacket001, TestSize.Le
     outMsgB.SetMessageType(TYPE_REQUEST);
     ret = MultiVerDataSync::DeSerialization(bufferB.data(), lenB, &outMsgB);
     ASSERT_EQ(ret, E_OK);
-    const MultiVerRequestPacket *outPktB = outMsgB.GetObject<MultiVerRequestPacket>();
+    const MultiVerRequestPacket* outPktB = outMsgB.GetObject<MultiVerRequestPacket>();
     ASSERT_NE(outPktB, nullptr);
     EXPECT_EQ(IsMultiVerRequestPacketEqual(packetB, *outPktB), true);
     EXPECT_EQ(IsMultiVerRequestPacketEqual(*outPktA, *outPktB), false);
 }
 
-static void MakeMultiVerAckPacketA(MultiVerAckPacket &inPacket)
+static void MakeMultiVerAckPacketA(MultiVerAckPacket& inPacket)
 {
     std::vector<std::vector<uint8_t>> entryVec;
     entryVec.push_back(vector<uint8_t>(111, 11)); // 111 is length, 11 is value
@@ -1068,7 +1066,7 @@ static void MakeMultiVerAckPacketA(MultiVerAckPacket &inPacket)
     inPacket.SetErrorCode(333); // 333 is errorcode
 }
 
-static void MakeMultiVerAckPacketB(MultiVerAckPacket &inPacket)
+static void MakeMultiVerAckPacketB(MultiVerAckPacket& inPacket)
 {
     std::vector<std::vector<uint8_t>> entryVec;
     entryVec.push_back(vector<uint8_t>(999, 99)); // 999 is length, 99 is value
@@ -1077,7 +1075,7 @@ static void MakeMultiVerAckPacketB(MultiVerAckPacket &inPacket)
     inPacket.SetErrorCode(777); // 777 is errorcode
 }
 
-static bool IsMultiVerAckPacketEqual(const MultiVerAckPacket &inPacketA, const MultiVerAckPacket &inPacketB)
+static bool IsMultiVerAckPacketEqual(const MultiVerAckPacket& inPacketA, const MultiVerAckPacket& inPacketB)
 {
     int errCodeA;
     int errCodeB;
@@ -1148,7 +1146,7 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, MultiVerAckPacket001, TestSize.Level1
     outMsgA.SetMessageType(TYPE_RESPONSE);
     ret = MultiVerDataSync::DeSerialization(bufferA.data(), lenA, &outMsgA);
     ASSERT_EQ(ret, E_OK);
-    const MultiVerAckPacket *outPktA = outMsgA.GetObject<MultiVerAckPacket>();
+    const MultiVerAckPacket* outPktA = outMsgA.GetObject<MultiVerAckPacket>();
     ASSERT_NE(outPktA, nullptr);
     EXPECT_EQ(IsMultiVerAckPacketEqual(packetA, *outPktA), true);
 
@@ -1161,7 +1159,7 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, MultiVerAckPacket001, TestSize.Level1
     outMsgB.SetMessageType(TYPE_RESPONSE);
     ret = MultiVerDataSync::DeSerialization(bufferB.data(), lenB, &outMsgB);
     ASSERT_EQ(ret, E_OK);
-    const MultiVerAckPacket *outPktB = outMsgB.GetObject<MultiVerAckPacket>();
+    const MultiVerAckPacket* outPktB = outMsgB.GetObject<MultiVerAckPacket>();
     ASSERT_NE(outPktB, nullptr);
     EXPECT_EQ(IsMultiVerAckPacketEqual(packetB, *outPktB), true);
     EXPECT_EQ(IsMultiVerAckPacketEqual(*outPktA, *outPktB), false);
@@ -1502,12 +1500,12 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, NetDisconnectSync001, TestSize.Level3
 }
 
 /**
-  * @tc.name: SyncQueue006
-  * @tc.desc: multi version not support sync queue
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: wangchuanqing
-  */
+ * @tc.name: SyncQueue006
+ * @tc.desc: multi version not support sync queue
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: wangchuanqing
+ */
 HWTEST_F(DistributedDBMultiVerP2PSyncTest, SyncQueue006, TestSize.Level3)
 {
     /**
@@ -1540,16 +1538,16 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, PermissionCheck001, TestSize.Level2)
      * @tc.steps: step1. SetPermissionCheckCallback
      * @tc.expected: step1. return OK.
      */
-    auto permissionCheckCallback = [] (const std::string &userId, const std::string &appId, const std::string &storeId,
-                                        const std::string &deviceId, uint8_t flag) -> bool {
-                                        if (flag & CHECK_FLAG_RECEIVE) {
-                                            LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
-                                            return false;
-                                        } else {
-                                            LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
-                                            return true;
-                                        }
-                                        };
+    auto permissionCheckCallback = [](const std::string& userId, const std::string& appId, const std::string& storeId,
+                                       const std::string& deviceId, uint8_t flag) -> bool {
+        if (flag & CHECK_FLAG_RECEIVE) {
+            LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
+            return false;
+        } else {
+            LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
+            return true;
+        }
+    };
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(permissionCheckCallback), OK);
 
     /**
@@ -1600,16 +1598,16 @@ HWTEST_F(DistributedDBMultiVerP2PSyncTest, PermissionCheck002, TestSize.Level2)
      * @tc.steps: step1. SetPermissionCheckCallback
      * @tc.expected: step1. return OK.
      */
-    auto permissionCheckCallback = [] (const std::string &userId, const std::string &appId, const std::string &storeId,
-                                        const std::string &deviceId, uint8_t flag) -> bool {
-                                        if (flag & CHECK_FLAG_SEND) {
-                                            LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
-                                            return false;
-                                        } else {
-                                            LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
-                                            return true;
-                                        }
-                                        };
+    auto permissionCheckCallback = [](const std::string& userId, const std::string& appId, const std::string& storeId,
+                                       const std::string& deviceId, uint8_t flag) -> bool {
+        if (flag & CHECK_FLAG_SEND) {
+            LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
+            return false;
+        } else {
+            LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
+            return true;
+        }
+    };
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(permissionCheckCallback), OK);
 
     /**

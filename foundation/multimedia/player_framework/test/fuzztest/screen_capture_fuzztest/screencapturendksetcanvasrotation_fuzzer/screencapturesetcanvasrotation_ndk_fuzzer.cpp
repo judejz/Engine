@@ -27,35 +27,21 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureSetCanvasRotationNdkFuzzer::ScreenCaptureSetCanvasRotationNdkFuzzer()
-{
-}
+ScreenCaptureSetCanvasRotationNdkFuzzer::ScreenCaptureSetCanvasRotationNdkFuzzer() {}
 
-ScreenCaptureSetCanvasRotationNdkFuzzer::~ScreenCaptureSetCanvasRotationNdkFuzzer()
-{
-}
+ScreenCaptureSetCanvasRotationNdkFuzzer::~ScreenCaptureSetCanvasRotationNdkFuzzer() {}
 
-void SetConfig(OH_AVScreenCaptureConfig &config)
+void SetConfig(OH_AVScreenCaptureConfig& config)
 {
-    OH_AudioCaptureInfo miccapinfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = OH_SOURCE_DEFAULT
-    };
+    OH_AudioCaptureInfo miccapinfo = { .audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_SOURCE_DEFAULT };
 
     OH_VideoCaptureInfo videocapinfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1280,
-        .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1280, .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
     };
 
-    OH_AudioInfo audioinfo = {
-        .micCapInfo = miccapinfo
-    };
+    OH_AudioInfo audioinfo = { .micCapInfo = miccapinfo };
 
-    OH_VideoInfo videoinfo = {
-        .videoCapInfo = videocapinfo
-    };
+    OH_VideoInfo videoinfo = { .videoCapInfo = videocapinfo };
 
     config = {
         .captureMode = OH_CAPTURE_HOME_SCREEN,
@@ -65,8 +51,7 @@ void SetConfig(OH_AVScreenCaptureConfig &config)
     };
 }
 
-bool ScreenCaptureSetCanvasRotationNdkFuzzer::FuzzScreenCaptureSetCanvasRotationNdk(
-    uint8_t *data, size_t size)
+bool ScreenCaptureSetCanvasRotationNdkFuzzer::FuzzScreenCaptureSetCanvasRotationNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr || size < sizeof(bool)) {
         return false;
@@ -77,7 +62,7 @@ bool ScreenCaptureSetCanvasRotationNdkFuzzer::FuzzScreenCaptureSetCanvasRotation
     SetConfig(config);
     constexpr uint32_t recorderTime = 3;
 
-    OH_AVScreenCapture_SetCanvasRotation(screenCapture, *reinterpret_cast<bool *>(data));
+    OH_AVScreenCapture_SetCanvasRotation(screenCapture, *reinterpret_cast<bool*>(data));
     OH_AVScreenCaptureCallback callback;
     callback.onError = TestScreenCaptureNdkCallback::OnError;
     callback.onAudioBufferAvailable = TestScreenCaptureNdkCallback::OnAudioBufferAvailable;
@@ -92,7 +77,7 @@ bool ScreenCaptureSetCanvasRotationNdkFuzzer::FuzzScreenCaptureSetCanvasRotation
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureSetCanvasRotationNdk(uint8_t *data, size_t size)
+bool FuzzTestScreenCaptureSetCanvasRotationNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -107,7 +92,7 @@ bool FuzzTestScreenCaptureSetCanvasRotationNdk(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestScreenCaptureSetCanvasRotationNdk(data, size);

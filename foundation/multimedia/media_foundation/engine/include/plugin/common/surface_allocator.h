@@ -40,10 +40,11 @@ public:
     void Config(int32_t width, int32_t height, uint64_t usage, int32_t format, int32_t strideAlign, int32_t timeout);
     void SetScaleType(VideoScaleType videoScaleType);
     void UpdateSurfaceBufferScaleMode(sptr<SurfaceBuffer>& surfaceBuffer);
+
 private:
-    sptr<Surface> surface_ {nullptr};
+    sptr<Surface> surface_ { nullptr };
     BufferRequestConfig requestConfig_;
-    ScalingMode scalingMode_ {ScalingMode::SCALING_MODE_SCALE_TO_WINDOW};
+    ScalingMode scalingMode_ { ScalingMode::SCALING_MODE_SCALE_TO_WINDOW };
 };
 } // namespace Plugin
 } // namespace Media

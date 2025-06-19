@@ -22,7 +22,7 @@
 #include "codec_ability_singleton.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "TemporalScalability"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "TemporalScalability" };
 } // namespace
 
 constexpr int32_t DEFAULT_VIDEO_LTR_FRAME_NUM = 2;
@@ -66,7 +66,7 @@ int32_t TemporalScalability::LTRFrameNumCalculate(int32_t tGopSize)
     return (tGopSize / DEFAULT_TEMPORAL_GOPSIZE) + 1;
 }
 
-void TemporalScalability::ValidateTemporalGopParam(Format &format)
+void TemporalScalability::ValidateTemporalGopParam(Format& format)
 {
     if (!format.GetIntValue("video_encoder_gop_size", gopSize_)) {
         gopSize_ = DEFAULT_GOPSIZE;

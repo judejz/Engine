@@ -34,23 +34,23 @@ using namespace OHOS;
 using namespace OHOS::AudioStandard;
 
 namespace AudioPolicyTest {
-    const int FIRST_ARG = 1;
-    const int SECOND_ARG = 2;
-    const int THIRD_ARG = 3;
-    const int FOURTH_ARG = 4;
-    const int FIFTH_ARG = 5;
-    const int SIXTH_ARG = 6;
-    const int SEVENTH_ARG = 7;
-    const int EIGHTH_ARG = 8;
-    const int NINTH_ARG = 9;
-    const int TENTH_ARG = 10;
-    const int ELEVENTH_ARG = 11;
-    const int TWELFTH_ARG = 12;
-    const int OPT_ARG_BASE = 10;
-    const int OPT_SHORT_LEN = 3;
-    const int OPT_GET_VOL_FACTOR = 1;
-    const int OPT_GET_SS_VOL = 2;
-}
+const int FIRST_ARG = 1;
+const int SECOND_ARG = 2;
+const int THIRD_ARG = 3;
+const int FOURTH_ARG = 4;
+const int FIFTH_ARG = 5;
+const int SIXTH_ARG = 6;
+const int SEVENTH_ARG = 7;
+const int EIGHTH_ARG = 8;
+const int NINTH_ARG = 9;
+const int TENTH_ARG = 10;
+const int ELEVENTH_ARG = 11;
+const int TWELFTH_ARG = 12;
+const int OPT_ARG_BASE = 10;
+const int OPT_SHORT_LEN = 3;
+const int OPT_GET_VOL_FACTOR = 1;
+const int OPT_GET_SS_VOL = 2;
+} // namespace AudioPolicyTest
 
 static void PrintUsage(void)
 {
@@ -87,41 +87,43 @@ static void PrintUsage(void)
     cout << "\tSet AudioBalanceValue (using [9, 11] instead of [-1, 1])" << endl << endl;
     cout << "-F\n\tAudioFocusInfoListTest (using 1 or 0 instead of true of false)" << endl;
     cout << "-A\n\t AudioSession: 1.ActivateAudioSession, 2.DeactivateAudioSession, "
-        "3.IsAudioSessionActivated." << endl;
+            "3.IsAudioSessionActivated."
+         << endl;
     cout << "-Y\n\t AudioRendererChangeInfo: 1.GetCurrentRendererChangeInfos, "
-        "2.RegisterAudioRendererEventListener" << endl;
+            "2.RegisterAudioRendererEventListener"
+         << endl;
     cout << "AUTHOR" << endl << endl;
     cout << "\tWritten by OpenHarmony AudioFramework Team." << endl << endl;
 }
 
-static void ShowAudioDeviceDescriptorsVector(std::vector<sptr<AudioDeviceDescriptor>> &audioDeviceDescriptorsVector)
+static void ShowAudioDeviceDescriptorsVector(std::vector<sptr<AudioDeviceDescriptor>>& audioDeviceDescriptorsVector)
 {
     int vectorLen = audioDeviceDescriptorsVector.size();
-    for (int i = 0; i < vectorLen; i ++) {
+    for (int i = 0; i < vectorLen; i++) {
         cout << "------------show Audio Device Descriptors Vector------------" << endl;
-        cout << "deviceRole: "       << audioDeviceDescriptorsVector[i]->deviceRole_ << endl;
-        cout << "deviceType: "       << audioDeviceDescriptorsVector[i]->deviceType_ << endl;
+        cout << "deviceRole: " << audioDeviceDescriptorsVector[i]->deviceRole_ << endl;
+        cout << "deviceType: " << audioDeviceDescriptorsVector[i]->deviceType_ << endl;
         cout << "interruptGroupId: " << audioDeviceDescriptorsVector[i]->interruptGroupId_ << endl;
-        cout << "volumeGroupId: "    << audioDeviceDescriptorsVector[i]->volumeGroupId_ << endl;
-        cout << "networkId: "        << audioDeviceDescriptorsVector[i]->networkId_ << endl;
+        cout << "volumeGroupId: " << audioDeviceDescriptorsVector[i]->volumeGroupId_ << endl;
+        cout << "networkId: " << audioDeviceDescriptorsVector[i]->networkId_ << endl;
     }
 }
 
 static void ShowAudioRendererFilter(sptr<AudioRendererFilter> audioRendererFilter)
 {
     cout << "------------show Audio Renderer Filter------------" << endl;
-    cout << "uid: "           << audioRendererFilter->uid << endl;
-    cout << "contentType: "   << audioRendererFilter->rendererInfo.contentType << endl;
-    cout << "streamUsage: "   << audioRendererFilter->rendererInfo.streamUsage << endl;
+    cout << "uid: " << audioRendererFilter->uid << endl;
+    cout << "contentType: " << audioRendererFilter->rendererInfo.contentType << endl;
+    cout << "streamUsage: " << audioRendererFilter->rendererInfo.streamUsage << endl;
     cout << "rendererFlags: " << audioRendererFilter->rendererInfo.rendererFlags << endl;
-    cout << "streamId: "      << audioRendererFilter->streamId << endl;
+    cout << "streamId: " << audioRendererFilter->streamId << endl;
 }
 
-static void HandleGetDevices(int argc, char *argv[], char option)
+static void HandleGetDevices(int argc, char* argv[], char option)
 {
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
     if ((option != 'g' && option != 'G') || argc != AudioPolicyTest::THIRD_ARG) {
-        cout << "GetDevices invalid argv["<< argc <<"] "<< endl;
+        cout << "GetDevices invalid argv[" << argc << "] " << endl;
     }
     cout << "GetDevices() flag: " << argv[AudioPolicyTest::SECOND_ARG] << endl;
     int32_t intValue = atoi(argv[AudioPolicyTest::SECOND_ARG]);
@@ -132,10 +134,10 @@ static void HandleGetDevices(int argc, char *argv[], char option)
     ShowAudioDeviceDescriptorsVector(audioDeviceDescriptorsVector);
 }
 
-static void CallSelectOutputDevice(char option, std::vector<sptr<AudioDeviceDescriptor>> &audioDeviceDescriptorsVector,
+static void CallSelectOutputDevice(char option, std::vector<sptr<AudioDeviceDescriptor>>& audioDeviceDescriptorsVector,
     sptr<AudioRendererFilter> audioRendererFilter)
 {
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
     if (option == 'o') {
         int result = audioSystemMgr->SelectOutputDevice(audioDeviceDescriptorsVector);
         cout << "SelectOutputDevice Result: " << result << endl;
@@ -145,19 +147,19 @@ static void CallSelectOutputDevice(char option, std::vector<sptr<AudioDeviceDesc
     }
 }
 
-static void CreateAudioDeviceDescriptorVector(char *argv[],
-    std::vector<sptr<AudioDeviceDescriptor>> &audioDeviceDescriptorsVector)
+static void CreateAudioDeviceDescriptorVector(
+    char* argv[], std::vector<sptr<AudioDeviceDescriptor>>& audioDeviceDescriptorsVector)
 {
-    sptr<AudioDeviceDescriptor> audioDeviceDescriptor = new(std::nothrow) AudioDeviceDescriptor();
+    sptr<AudioDeviceDescriptor> audioDeviceDescriptor = new (std::nothrow) AudioDeviceDescriptor();
     int32_t intValue = atoi(argv[AudioPolicyTest::SECOND_ARG]);
     audioDeviceDescriptor->deviceRole_ = static_cast<DeviceRole>(intValue);
     intValue = atoi(argv[AudioPolicyTest::THIRD_ARG]);
-    audioDeviceDescriptor->deviceType_  = static_cast<DeviceType>(intValue);
+    audioDeviceDescriptor->deviceType_ = static_cast<DeviceType>(intValue);
     intValue = atoi(argv[AudioPolicyTest::FOURTH_ARG]);
     audioDeviceDescriptor->interruptGroupId_ = intValue;
     intValue = atoi(argv[AudioPolicyTest::FIFTH_ARG]);
-    audioDeviceDescriptor->volumeGroupId_   = intValue;
-    audioDeviceDescriptor->networkId_   = std::string(argv[AudioPolicyTest::SIXTH_ARG]);
+    audioDeviceDescriptor->volumeGroupId_ = intValue;
+    audioDeviceDescriptor->networkId_ = std::string(argv[AudioPolicyTest::SIXTH_ARG]);
     audioDeviceDescriptorsVector.push_back(audioDeviceDescriptor);
     ShowAudioDeviceDescriptorsVector(audioDeviceDescriptorsVector);
 }
@@ -173,7 +175,7 @@ static void HandleSelectOutputDevice(int argc, char* argv[], char opt)
         std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptorsVector;
         CreateAudioDeviceDescriptorVector(argv, audioDeviceDescriptorsVector);
 
-        sptr<AudioRendererFilter> audioRendererFilter = new(std::nothrow) AudioRendererFilter();
+        sptr<AudioRendererFilter> audioRendererFilter = new (std::nothrow) AudioRendererFilter();
         int32_t intValue = atoi(argv[AudioPolicyTest::SEVENTH_ARG]);
         audioRendererFilter->uid = static_cast<DeviceRole>(intValue);
         intValue = atoi(argv[AudioPolicyTest::EIGHTH_ARG]);
@@ -194,10 +196,10 @@ static void HandleSelectOutputDevice(int argc, char* argv[], char opt)
     }
 }
 
-static void CallSelectInputDevice(char option, std::vector<sptr<AudioDeviceDescriptor>> &audioDeviceDescriptorsVector,
+static void CallSelectInputDevice(char option, std::vector<sptr<AudioDeviceDescriptor>>& audioDeviceDescriptorsVector,
     sptr<AudioCapturerFilter> audioCapturerFilter)
 {
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
     if (option == 'i') {
         int result = audioSystemMgr->SelectInputDevice(audioDeviceDescriptorsVector);
         cout << "SelectInputDevice Result: " << result << endl;
@@ -206,7 +208,6 @@ static void CallSelectInputDevice(char option, std::vector<sptr<AudioDeviceDescr
         cout << "SelectInputDevice by filter Result: " << result << endl;
     }
 }
-
 
 static void HandleSelectInputDevice(int argc, char* argv[], char opt)
 {
@@ -219,7 +220,7 @@ static void HandleSelectInputDevice(int argc, char* argv[], char opt)
         std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptorsVector;
         CreateAudioDeviceDescriptorVector(argv, audioDeviceDescriptorsVector);
 
-        sptr<AudioCapturerFilter> audioCapturerFilter = new(std::nothrow) AudioCapturerFilter();
+        sptr<AudioCapturerFilter> audioCapturerFilter = new (std::nothrow) AudioCapturerFilter();
         int32_t intValue = atoi(argv[AudioPolicyTest::SEVENTH_ARG]);
         audioCapturerFilter->uid = intValue;
         cout << "------------show Audio Capturer Filter------------" << endl;
@@ -273,22 +274,21 @@ static void HandleVolume(int argc, char* argv[], int streamType, char option)
 
 static void HandleMute(int streamType, char option)
 {
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
     if (option == 'm') {
         bool muteStatus = audioSystemMgr->IsStreamMute(static_cast<AudioVolumeType>(streamType));
         cout << "Get Mute : " << muteStatus << endl;
     } else {
         int mute = strtol(optarg, nullptr, AudioPolicyTest::OPT_ARG_BASE);
         cout << "Set Mute : " << mute << endl;
-        int32_t result = audioSystemMgr->SetMute(static_cast<AudioVolumeType>(streamType),
-            (mute) ? true : false);
+        int32_t result = audioSystemMgr->SetMute(static_cast<AudioVolumeType>(streamType), (mute) ? true : false);
         cout << "Set Mute Result: " << result << endl;
     }
 }
 
 static void HandleMicMute(char option)
 {
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
     if (option == 'u') {
         bool muteStatus = audioSystemMgr->IsMicrophoneMute();
         cout << "Is Mic Mute : " << muteStatus << endl;
@@ -300,7 +300,7 @@ static void HandleMicMute(char option)
     }
 }
 
-static void SetStreamType(int &streamType)
+static void SetStreamType(int& streamType)
 {
     streamType = strtol(optarg, nullptr, AudioPolicyTest::OPT_ARG_BASE);
     cout << "Set Stream : " << streamType << endl;
@@ -308,15 +308,14 @@ static void SetStreamType(int &streamType)
 
 static void IsStreamActive()
 {
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
     int streamType = strtol(optarg, nullptr, AudioPolicyTest::OPT_ARG_BASE);
-    cout << "Stream Active: " << audioSystemMgr->IsStreamActive(
-        static_cast<AudioVolumeType>(streamType)) << endl;
+    cout << "Stream Active: " << audioSystemMgr->IsStreamActive(static_cast<AudioVolumeType>(streamType)) << endl;
 }
 
-static void SetDeviceActive(int argc, char *argv[])
+static void SetDeviceActive(int argc, char* argv[])
 {
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
     int active = -1;
     int device = strtol(optarg, nullptr, AudioPolicyTest::OPT_ARG_BASE);
     cout << "Set Device : " << device << endl;
@@ -327,14 +326,13 @@ static void SetDeviceActive(int argc, char *argv[])
     }
     cout << "Active : " << active << endl << endl;
 
-    int32_t result = audioSystemMgr->SetDeviceActive(ActiveDeviceType(device),
-        (active) ? true : false);
+    int32_t result = audioSystemMgr->SetDeviceActive(ActiveDeviceType(device), (active) ? true : false);
     cout << "Set DeviceActive Result: " << result << endl;
 }
 
 static void IsDeviceActive()
 {
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
     int device = strtol(optarg, nullptr, AudioPolicyTest::OPT_ARG_BASE);
     bool devActiveStatus = audioSystemMgr->IsDeviceActive(ActiveDeviceType(device));
     cout << "GetDevice Active : " << devActiveStatus << endl;
@@ -366,7 +364,7 @@ static void GetAudioParamter(int argc, char* argv[])
 
 static void HandleRingerMode(char option)
 {
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
     if (option == 'r') {
         int ringMode = static_cast<int32_t>(audioSystemMgr->GetRingerMode());
         cout << "Get Ringer Mode : " << ringMode << endl;
@@ -379,7 +377,7 @@ static void HandleRingerMode(char option)
 
 static void HandleAudioScene(char option)
 {
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
     if (option == 'c') {
         int scene = static_cast<int32_t>(audioSystemMgr->GetAudioScene());
         cout << "Get Audio Scene : " << scene << endl;
@@ -416,11 +414,11 @@ static void UnknownOptionError()
     PrintUsage();
 }
 
-static void HandleUpdateStreamState(int type, char *seg1)
+static void HandleUpdateStreamState(int type, char* seg1)
 {
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
-    cout << "HandleUpdateStreamState : Runing " <<  seg1 << endl;
-    
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
+    cout << "HandleUpdateStreamState : Runing " << seg1 << endl;
+
     const int32_t uid = atoi(seg1);
     cout << "HandleUpdateStreamState : uid : " << uid << endl;
     if (uid == 0) {
@@ -447,7 +445,7 @@ static void HandleSingleStreamVolumeOption(int argc, char* argv[], char opt)
         return;
     }
 
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
     int32_t streamId = atoi(argv[AudioPolicyTest::SECOND_ARG]);
     if (opt == 'N') {
         float volume = atof(argv[AudioPolicyTest::THIRD_ARG]);
@@ -473,10 +471,10 @@ static void HandleSingleStreamVolumeOption(int argc, char* argv[], char opt)
 
 static void HandleGetVolumeGroups(int argc, char* argv[])
 {
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
     if (argc == AudioPolicyTest::THIRD_ARG) {
         std::string networkId = argv[AudioPolicyTest::SECOND_ARG];
-        cout << "networkId: "<< networkId << endl;
+        cout << "networkId: " << networkId << endl;
         std::vector<sptr<VolumeGroupInfo>> volumeGroups;
         audioSystemMgr->GetVolumeGroups(networkId, volumeGroups);
         for (auto iter : volumeGroups) {
@@ -495,7 +493,7 @@ static void HandleAudioBalanceState(int argc, char* argv[])
         cout << "Incorrect number of test commands." << endl;
         return;
     }
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
 
     int monoValue = atoi(argv[AudioPolicyTest::SECOND_ARG]);
     if (monoValue != 1 && monoValue != 0) {
@@ -504,7 +502,7 @@ static void HandleAudioBalanceState(int argc, char* argv[])
     }
     bool monoState = (monoValue != 0);
     audioSystemMgr->SetAudioMonoState(monoState);
-    cout << "Audio mono state: " << (monoState? "true" : "false") << endl;
+    cout << "Audio mono state: " << (monoState ? "true" : "false") << endl;
 
     float balanceValue = atof(argv[AudioPolicyTest::THIRD_ARG]) - 10.0f;
     if (balanceValue < -1.0f || balanceValue > 1.0f) {
@@ -515,24 +513,24 @@ static void HandleAudioBalanceState(int argc, char* argv[])
     cout << "Audio balance value: " << balanceValue << endl;
 }
 
-static void HandleAudioSession(int argc, char *argv[])
+static void HandleAudioSession(int argc, char* argv[])
 {
     if (argc != AudioPolicyTest::FOURTH_ARG) {
         cout << "Incorrect number of test commands." << endl;
         return;
     }
-    AudioSessionManager *sessionManager = AudioSessionManager::GetInstance();
+    AudioSessionManager* sessionManager = AudioSessionManager::GetInstance();
 
     int32_t option = atoi(argv[AudioPolicyTest::SECOND_ARG]);
     AudioConcurrencyMode mode = static_cast<AudioConcurrencyMode>(atoi(argv[AudioPolicyTest::THIRD_ARG]));
     cout << "AudioSession: 1.ActivateAudioSession, 2.DeactivateAudioSession, 3.IsAudioSessionActivated: Input: "
-        << option << endl;
+         << option << endl;
     int32_t result = 0;
     switch (option) {
         case 1: // 1: ActivateAudioSession
-            result = sessionManager->ActivateAudioSession({mode});
-            cout << "ActivateAudioSession: audioConcurrencyMode: " << static_cast<int32_t>(mode) <<
-                ". Result: " << result << endl;
+            result = sessionManager->ActivateAudioSession({ mode });
+            cout << "ActivateAudioSession: audioConcurrencyMode: " << static_cast<int32_t>(mode)
+                 << ". Result: " << result << endl;
             break;
         case 2: // 2: DeactivateAudioSession
             result = sessionManager->DeactivateAudioSession();
@@ -547,52 +545,52 @@ static void HandleAudioSession(int argc, char *argv[])
     }
 }
 
-static void PrintFocusInfoList(const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList)
+static void PrintFocusInfoList(const std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList)
 {
-    cout << "===============FocusInfoList============== size:"<< focusInfoList.size() << endl;
+    cout << "===============FocusInfoList============== size:" << focusInfoList.size() << endl;
     for (auto it = focusInfoList.begin(); it != focusInfoList.end(); ++it) {
-        cout <<"| streamUsage: \t\t\t"          << it->first.streamUsage              << "\t |" << endl;
-        cout <<"| contentType: \t\t\t"          << it->first.contentType              << "\t |" << endl;
-        cout <<"| audioFocusType.streamType: \t"<< it->first.audioFocusType.streamType<< "\t |" << endl;
-        cout <<"| audioFocusType.sourceType: \t"<< it->first.audioFocusType.sourceType<< "\t |" << endl;
-        cout <<"| audioFocusType.isPlay: \t"    << it->first.audioFocusType.isPlay    << "\t |" << endl;
-        cout <<"| sessionID: \t\t\t"            << it->first.sessionId                << "\t |" << endl;
-        cout <<"| pauseWhenDucked: \t\t"        << it->first.pauseWhenDucked          << "\t |" << endl;
-        cout <<"| pid: \t\t\t\t"                << it->first.pid                      << "\t |" << endl;
-        cout <<"| mode: \t\t\t"                 << it->first.mode                     << "\t |" << endl;
+        cout << "| streamUsage: \t\t\t" << it->first.streamUsage << "\t |" << endl;
+        cout << "| contentType: \t\t\t" << it->first.contentType << "\t |" << endl;
+        cout << "| audioFocusType.streamType: \t" << it->first.audioFocusType.streamType << "\t |" << endl;
+        cout << "| audioFocusType.sourceType: \t" << it->first.audioFocusType.sourceType << "\t |" << endl;
+        cout << "| audioFocusType.isPlay: \t" << it->first.audioFocusType.isPlay << "\t |" << endl;
+        cout << "| sessionID: \t\t\t" << it->first.sessionId << "\t |" << endl;
+        cout << "| pauseWhenDucked: \t\t" << it->first.pauseWhenDucked << "\t |" << endl;
+        cout << "| pid: \t\t\t\t" << it->first.pid << "\t |" << endl;
+        cout << "| mode: \t\t\t" << it->first.mode << "\t |" << endl;
 
-        cout <<"| AudioFocuState: \t\t"         << it->second                         << "\t |" << endl;
+        cout << "| AudioFocuState: \t\t" << it->second << "\t |" << endl;
         cout << "------------------------------------------" << endl;
     }
 }
 
 static void PrintAudioRendererChangeInfos(
-    const std::vector<unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos)
+    const std::vector<unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos)
 {
-    cout << "===============AudioRendererChangeInfo============== size:"<< audioRendererChangeInfos.size() << endl;
+    cout << "===============AudioRendererChangeInfo============== size:" << audioRendererChangeInfos.size() << endl;
     for (const auto& uPtraudioRendererChangeInfo : audioRendererChangeInfos) {
-        cout <<"| createrUID: \t\t\t"          << uPtraudioRendererChangeInfo->createrUID << "\t |" << endl;
-        cout <<"| clientUID: \t\t\t"          << uPtraudioRendererChangeInfo->clientUID << "\t |" << endl;
-        cout <<"| sessionId: \t"<< uPtraudioRendererChangeInfo->sessionId<< "\t |" << endl;
-        cout <<"| streamUsage: \t"<< uPtraudioRendererChangeInfo->rendererInfo.streamUsage<< "\t |" << endl;
-        cout <<"| contentType \t"    << uPtraudioRendererChangeInfo->rendererInfo.contentType    << "\t |" << endl;
-        cout <<"| rendererState: \t\t\t"            << uPtraudioRendererChangeInfo->rendererState << "\t |" << endl;
+        cout << "| createrUID: \t\t\t" << uPtraudioRendererChangeInfo->createrUID << "\t |" << endl;
+        cout << "| clientUID: \t\t\t" << uPtraudioRendererChangeInfo->clientUID << "\t |" << endl;
+        cout << "| sessionId: \t" << uPtraudioRendererChangeInfo->sessionId << "\t |" << endl;
+        cout << "| streamUsage: \t" << uPtraudioRendererChangeInfo->rendererInfo.streamUsage << "\t |" << endl;
+        cout << "| contentType \t" << uPtraudioRendererChangeInfo->rendererInfo.contentType << "\t |" << endl;
+        cout << "| rendererState: \t\t\t" << uPtraudioRendererChangeInfo->rendererState << "\t |" << endl;
         cout << "------------------------------------------" << endl;
     }
-    cout << "=========================================================="<< endl;
+    cout << "==========================================================" << endl;
 }
 
 class AudioFocusInfoChangeCallbackTest : public AudioFocusInfoChangeCallback {
 public:
     AudioFocusInfoChangeCallbackTest()
     {
-        cout <<"AudioFocusInfoChangeCallbackTest cosntruct" << endl;
+        cout << "AudioFocusInfoChangeCallbackTest cosntruct" << endl;
     }
     ~AudioFocusInfoChangeCallbackTest()
     {
-        cout <<"AudioFocusInfoChangeCallbackTest destroy" << endl;
+        cout << "AudioFocusInfoChangeCallbackTest destroy" << endl;
     }
-    void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList)
+    void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList)
     {
         cout << "OnAudioFocusInfoChange" << endl;
         PrintFocusInfoList(focusInfoList);
@@ -602,14 +600,14 @@ public:
 class AudioRendererChangeInfoCallbackTest : public AudioRendererStateChangeCallback {
 public:
     void OnRendererStateChange(
-        const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos) final
+        const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos) final
     {
         PrintAudioRendererChangeInfos(audioRendererChangeInfos);
     }
 };
 
-static void RegisterFocusInfoChangeCallback(AudioSystemManager * audioSystemMgr_,
-    std::shared_ptr<AudioFocusInfoChangeCallback> &callback)
+static void RegisterFocusInfoChangeCallback(
+    AudioSystemManager* audioSystemMgr_, std::shared_ptr<AudioFocusInfoChangeCallback>& callback)
 {
     if (callback == nullptr) {
         cout << "RegisterFocusInfoChangeCallback::Failed to allocate memory for callback";
@@ -619,14 +617,14 @@ static void RegisterFocusInfoChangeCallback(AudioSystemManager * audioSystemMgr_
     cout << (ret == SUCCESS ? "Register callback success" : "Register callback fail") << endl;
 }
 
-static void UnregisterFocusInfoChangeCallback(AudioSystemManager * audioSystemMgr_,
-    std::shared_ptr<AudioFocusInfoChangeCallback> &callback)
+static void UnregisterFocusInfoChangeCallback(
+    AudioSystemManager* audioSystemMgr_, std::shared_ptr<AudioFocusInfoChangeCallback>& callback)
 {
     auto ret = audioSystemMgr_->UnregisterFocusInfoChangeCallback(callback);
     cout << (ret == SUCCESS ? "Unregister callback success" : "Unregister callback fail") << endl;
 }
 
-static void GetAudioFocusInfoList(AudioSystemManager * audioSystemMgr_)
+static void GetAudioFocusInfoList(AudioSystemManager* audioSystemMgr_)
 {
     std::list<std::pair<AudioInterrupt, AudioFocuState>> focusInfoList;
     int32_t ret = audioSystemMgr_->GetAudioFocusInfoList(focusInfoList);

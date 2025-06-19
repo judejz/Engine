@@ -28,11 +28,7 @@ namespace OHOS {
 namespace Media {
 using namespace Pipeline;
 
-HiPlayerImpl::HiPlayerImpl()
-    : fsm_(*this),
-      curFsmState_(StateId::IDLE),
-      volume_(-1.0f),
-      mediaStats_()
+HiPlayerImpl::HiPlayerImpl() : fsm_(*this), curFsmState_(StateId::IDLE), volume_(-1.0f), mediaStats_()
 {
     MEDIA_LOG_I("hiPlayerImpl ctor");
     FilterFactory::Instance().Init();
@@ -43,8 +39,8 @@ HiPlayerImpl::HiPlayerImpl()
 
 #ifdef UNIT_TEST
     demuxer_ = FilterFactory::Instance().CreateFilterWithType<DemuxerFilter>("builtin.player.demuxer", "demuxer");
-    audioDecoder_ = FilterFactory::Instance().CreateFilterWithType<AudioDecoderFilter>("builtin.player.audiodecoder",
-                                                                                       "audiodecoder");
+    audioDecoder_ = FilterFactory::Instance().CreateFilterWithType<AudioDecoderFilter>(
+        "builtin.player.audiodecoder", "audiodecoder");
     audioSink_ =
         FilterFactory::Instance().CreateFilterWithType<AudioSinkFilter>("builtin.player.audiosink", "audiosink");
 #else
@@ -112,9 +108,9 @@ int32_t HiPlayerImpl::Init()
         return CppExt::to_underlying(ErrorCode::SUCCESS);
     }
     pipeline_->Init(this, this);
-    ErrorCode ret = pipeline_->AddFilters({audioSource_.get(), demuxer_.get()});
+    ErrorCode ret = pipeline_->AddFilters({ audioSource_.get(), demuxer_.get() });
     if (ret == ErrorCode::SUCCESS) {
-        ret = pipeline_->LinkFilters({audioSource_.get(), demuxer_.get()});
+        ret = pipeline_->LinkFilters({ audioSource_.get(), demuxer_.get() });
     }
     if (ret == ErrorCode::SUCCESS) {
         fsm_.SetStateCallback(this);
@@ -237,7 +233,7 @@ int32_t HiPlayerImpl::Rewind(int64_t mSeconds, int32_t mode)
         return CppExt::to_underlying(ErrorCode::ERROR_INVALID_PARAMETER_VALUE);
     }
     auto smode = Transform2SeekMode(static_cast<PlayerSeekMode>(mode));
-    return CppExt::to_underlying(fsm_.SendEvent(Intent::SEEK, SeekInfo{hstTime, smode}));
+    return CppExt::to_underlying(fsm_.SendEvent(Intent::SEEK, SeekInfo { hstTime, smode }));
 }
 
 int32_t HiPlayerImpl::SetVolume(float leftVolume, float rightVolume)
@@ -551,8 +547,8 @@ int32_t HiPlayerImpl::GetDuration(int64_t& outDurationMs)
 {
     MEDIA_LOG_I("GetDuration entered.");
     outDurationMs = 0;
-    if (pipelineStates_ == PlayerStates::PLAYER_IDLE || pipelineStates_ == PlayerStates::PLAYER_PREPARING
-        || audioSource_ == nullptr) {
+    if (pipelineStates_ == PlayerStates::PLAYER_IDLE || pipelineStates_ == PlayerStates::PLAYER_PREPARING ||
+        audioSource_ == nullptr) {
         return CppExt::to_underlying(ErrorCode::ERROR_INVALID_STATE);
     }
     if (duration_ < 0) {
@@ -580,9 +576,9 @@ void HiPlayerImpl::HandlePluginErrorEvent(const Event& event)
     Plugin::PluginEvent pluginEvent = Plugin::AnyCast<Plugin::PluginEvent>(event.param);
     MEDIA_LOG_I("Receive PLUGIN_ERROR, type:  " PUBLIC_LOG_D32, CppExt::to_underlying(pluginEvent.type));
     if (pluginEvent.type == Plugin::PluginEventType::CLIENT_ERROR &&
-            Plugin::Any::IsSameTypeWith<Plugin::NetworkClientErrorCode>(pluginEvent.param)) {
+        Plugin::Any::IsSameTypeWith<Plugin::NetworkClientErrorCode>(pluginEvent.param)) {
         auto netClientErrorCode = Plugin::AnyCast<Plugin::NetworkClientErrorCode>(pluginEvent.param);
-        auto errorCode {-1};
+        auto errorCode { -1 };
         if (netClientErrorCode == Plugin::NetworkClientErrorCode::ERROR_TIME_OUT) {
             errorCode = CppExt::to_underlying(Plugin::NetworkClientErrorCode::ERROR_TIME_OUT);
         }
@@ -690,16 +686,16 @@ ErrorCode HiPlayerImpl::NewAudioPortFound(Filter* filter, const Plugin::Any& par
             MEDIA_LOG_I("port name " PUBLIC_LOG_S, portDesc.name.c_str());
             auto fromPort = filter->GetOutPort(portDesc.name);
             if (portDesc.isPcm) {
-                pipeline_->AddFilters({audioSink_.get()});
+                pipeline_->AddFilters({ audioSink_.get() });
                 FAIL_LOG(pipeline_->LinkPorts(fromPort, audioSink_->GetInPort(PORT_NAME_DEFAULT)));
-                ActiveFilters({audioSink_.get()});
+                ActiveFilters({ audioSink_.get() });
             } else {
                 auto newAudioDecoder = CreateAudioDecoder(portDesc.name);
-                pipeline_->AddFilters({newAudioDecoder.get(), audioSink_.get()});
+                pipeline_->AddFilters({ newAudioDecoder.get(), audioSink_.get() });
                 FAIL_LOG(pipeline_->LinkPorts(fromPort, newAudioDecoder->GetInPort(PORT_NAME_DEFAULT)));
-                FAIL_LOG(pipeline_->LinkPorts(newAudioDecoder->GetOutPort(PORT_NAME_DEFAULT),
-                                              audioSink_->GetInPort(PORT_NAME_DEFAULT)));
-                ActiveFilters({newAudioDecoder.get(), audioSink_.get()});
+                FAIL_LOG(pipeline_->LinkPorts(
+                    newAudioDecoder->GetOutPort(PORT_NAME_DEFAULT), audioSink_->GetInPort(PORT_NAME_DEFAULT)));
+                ActiveFilters({ newAudioDecoder.get(), audioSink_.get() });
             }
             mediaStats_.Append(audioSink_->GetName());
             rtv = ErrorCode::SUCCESS;
@@ -725,7 +721,7 @@ ErrorCode HiPlayerImpl::NewVideoPortFound(Filter* filter, const Plugin::Any& par
             MEDIA_LOG_I("port name " PUBLIC_LOG_S, portDesc.name.c_str());
             videoDecoder = FilterFactory::Instance().CreateFilterWithType<VideoDecoderFilter>(
                 "builtin.player.videodecoder", "videodecoder-" + portDesc.name);
-            if (pipeline_->AddFilters({videoDecoder.get()}) == ErrorCode::SUCCESS) {
+            if (pipeline_->AddFilters({ videoDecoder.get() }) == ErrorCode::SUCCESS) {
                 // link demuxer and video decoder
                 auto fromPort = filter->GetOutPort(portDesc.name);
                 auto toPort = videoDecoder->GetInPort(PORT_NAME_DEFAULT);
@@ -733,7 +729,7 @@ ErrorCode HiPlayerImpl::NewVideoPortFound(Filter* filter, const Plugin::Any& par
                 newFilters.emplace_back(videoDecoder.get());
 
                 // link video decoder and video sink
-                if (pipeline_->AddFilters({videoSink.get()}) == ErrorCode::SUCCESS) {
+                if (pipeline_->AddFilters({ videoSink.get() }) == ErrorCode::SUCCESS) {
                     fromPort = videoDecoder->GetOutPort(PORT_NAME_DEFAULT);
                     toPort = videoSink->GetInPort(PORT_NAME_DEFAULT);
                     FAIL_LOG(pipeline_->LinkPorts(fromPort, toPort)); // link ports
@@ -831,7 +827,8 @@ Plugin::SeekMode HiPlayerImpl::Transform2SeekMode(PlayerSeekMode mode)
 const std::string& HiPlayerImpl::StringnessPlayerState(PlayerStates state)
 {
     using StateString = std::pair<PlayerStates, std::string>;
-    const static std::array<StateString, 9> maps = { // array size
+    const static std::array<StateString, 9> maps = {
+        // array size
         std::make_pair(PlayerStates::PLAYER_STATE_ERROR, "state error"),
         std::make_pair(PlayerStates::PLAYER_IDLE, "idle"),
         std::make_pair(PlayerStates::PLAYER_INITIALIZED, "init"),
@@ -843,9 +840,8 @@ const std::string& HiPlayerImpl::StringnessPlayerState(PlayerStates state)
         std::make_pair(PlayerStates::PLAYER_PLAYBACK_COMPLETE, "completed"),
     };
     const static std::string UNKNOWN = "unknown";
-    auto ite = std::find_if(maps.begin(), maps.end(), [&] (const StateString& item) -> bool {
-        return item.first == state;
-    });
+    auto ite =
+        std::find_if(maps.begin(), maps.end(), [&](const StateString& item) -> bool { return item.first == state; });
     if (ite == maps.end()) {
         return UNKNOWN;
     }

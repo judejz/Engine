@@ -19,7 +19,7 @@
 #include "hilog/log_cpp.h"
 #include "ostream"
 
-int HiLogPrint(LogType type, LogLevel level, unsigned int domain, const char *tag, const char *fmt, ...)
+int HiLogPrint(LogType type, LogLevel level, unsigned int domain, const char* tag, const char* fmt, ...)
 {
     return 0;
 }
@@ -27,27 +27,27 @@ int HiLogPrint(LogType type, LogLevel level, unsigned int domain, const char *ta
 namespace OHOS {
 namespace HiviewDFX {
 using namespace std;
-int HiLog::Debug(const HiLogLabel &label, const char *fmt, ...)
+int HiLog::Debug(const HiLogLabel& label, const char* fmt, ...)
 {
     return 0;
 }
 
-int HiLog::Info(const HiLogLabel &label, const char *fmt, ...)
+int HiLog::Info(const HiLogLabel& label, const char* fmt, ...)
 {
     return 0;
 }
 
-int HiLog::Warn(const HiLogLabel &label, const char *fmt, ...)
+int HiLog::Warn(const HiLogLabel& label, const char* fmt, ...)
 {
     return 0;
 }
 
-int HiLog::Error(const HiLogLabel &label, const char *fmt, ...)
+int HiLog::Error(const HiLogLabel& label, const char* fmt, ...)
 {
     return 0;
 }
 
-int HiLog::Fatal(const HiLogLabel &label, const char *fmt, ...)
+int HiLog::Fatal(const HiLogLabel& label, const char* fmt, ...)
 {
     return 0;
 }

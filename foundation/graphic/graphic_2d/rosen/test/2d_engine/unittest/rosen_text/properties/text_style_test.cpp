@@ -29,8 +29,7 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
-class OH_Drawing_TextShadowTest : public testing::Test {
-};
+class OH_Drawing_TextShadowTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_TextShadowTest002
@@ -88,9 +87,7 @@ HWTEST_F(OH_Drawing_TextShadowTest, OH_Drawing_TextShadowTest002, TestSize.Level
 #endif
 }
 
-
-class OH_Drawing_TextStyleTest : public testing::Test {
-};
+class OH_Drawing_TextStyleTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_TextStyleTest001
@@ -123,4 +120,4 @@ HWTEST_F(OH_Drawing_TextStyleTest, OH_Drawing_TextStyleTest002, TestSize.Level1)
 #endif
     EXPECT_EQ(features.empty(), true);
 }
-}
+} // namespace OHOS

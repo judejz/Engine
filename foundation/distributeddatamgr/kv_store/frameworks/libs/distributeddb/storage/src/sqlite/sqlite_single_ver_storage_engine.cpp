@@ -32,22 +32,18 @@
 
 namespace DistributedDB {
 SQLiteSingleVerStorageEngine::SQLiteSingleVerStorageEngine()
-    : executorState_(ExecutorState::INVALID),
-      cacheRecordVersion_(CACHE_RECORD_DEFAULT_VERSION),
-      isCorrupted_(false),
+    : executorState_(ExecutorState::INVALID), cacheRecordVersion_(CACHE_RECORD_DEFAULT_VERSION), isCorrupted_(false),
       isNeedUpdateSecOpt_(false)
 {}
 
-SQLiteSingleVerStorageEngine::~SQLiteSingleVerStorageEngine()
-{
-}
+SQLiteSingleVerStorageEngine::~SQLiteSingleVerStorageEngine() {}
 
-int SQLiteSingleVerStorageEngine::MigrateLocalData(SQLiteSingleVerStorageExecutor *handle) const
+int SQLiteSingleVerStorageEngine::MigrateLocalData(SQLiteSingleVerStorageExecutor* handle) const
 {
     return handle->MigrateLocalData();
 }
 
-int SQLiteSingleVerStorageEngine::EraseDeviceWaterMark(const std::set<std::string> &removeDevices, bool isNeedHash)
+int SQLiteSingleVerStorageEngine::EraseDeviceWaterMark(const std::set<std::string>& removeDevices, bool isNeedHash)
 {
     auto kvdbManager = KvDBManager::GetInstance();
     if (kvdbManager == nullptr) {
@@ -60,8 +56,8 @@ int SQLiteSingleVerStorageEngine::EraseDeviceWaterMark(const std::set<std::strin
         return -E_INVALID_DB;
     }
 
-    auto kvStore = static_cast<SQLiteSingleVerNaturalStore *>(kvdb);
-    for (const auto &devId : removeDevices) {
+    auto kvStore = static_cast<SQLiteSingleVerNaturalStore*>(kvdb);
+    for (const auto& devId : removeDevices) {
         int errCode = kvStore->EraseDeviceWaterMark(devId, isNeedHash);
         if (errCode != E_OK) {
             RefObject::DecObjRef(kvdb);
@@ -73,8 +69,8 @@ int SQLiteSingleVerStorageEngine::EraseDeviceWaterMark(const std::set<std::strin
     return E_OK;
 }
 
-int SQLiteSingleVerStorageEngine::GetRemoveDataDevices(SQLiteSingleVerStorageExecutor *handle, const DataItem &item,
-    std::set<std::string> &removeDevices, bool &isNeedHash) const
+int SQLiteSingleVerStorageEngine::GetRemoveDataDevices(SQLiteSingleVerStorageExecutor* handle, const DataItem& item,
+    std::set<std::string>& removeDevices, bool& isNeedHash) const
 {
     if (handle == nullptr) {
         return -E_INVALID_DB;
@@ -95,11 +91,11 @@ int SQLiteSingleVerStorageEngine::GetRemoveDataDevices(SQLiteSingleVerStorageExe
     return E_OK;
 }
 
-int SQLiteSingleVerStorageEngine::EraseDeviceWaterMark(SQLiteSingleVerStorageExecutor *&handle,
-    const std::vector<DataItem> &dataItems)
+int SQLiteSingleVerStorageEngine::EraseDeviceWaterMark(
+    SQLiteSingleVerStorageExecutor*& handle, const std::vector<DataItem>& dataItems)
 {
     int errCode = E_OK;
-    for (const auto &dataItem : dataItems) {
+    for (const auto& dataItem : dataItems) {
         if ((dataItem.flag & DataItem::REMOVE_DEVICE_DATA_FLAG) == DataItem::REMOVE_DEVICE_DATA_FLAG ||
             (dataItem.flag & DataItem::REMOVE_DEVICE_DATA_NOTIFY_FLAG) == DataItem::REMOVE_DEVICE_DATA_NOTIFY_FLAG) {
             bool isNeedHash = true;
@@ -123,8 +119,8 @@ int SQLiteSingleVerStorageEngine::EraseDeviceWaterMark(SQLiteSingleVerStorageExe
                 return errCode;
             }
 
-            handle = static_cast<SQLiteSingleVerStorageExecutor *>(FindExecutor(true, OperatePerm::NORMAL_PERM,
-                errCode));
+            handle =
+                static_cast<SQLiteSingleVerStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
             if (errCode != E_OK) {
                 LOGE("Migrate sync data fail, Can not get available executor, errCode = [%d]", errCode);
                 return errCode;
@@ -134,8 +130,8 @@ int SQLiteSingleVerStorageEngine::EraseDeviceWaterMark(SQLiteSingleVerStorageExe
     return errCode;
 }
 
-int SQLiteSingleVerStorageEngine::MigrateSyncDataByVersion(SQLiteSingleVerStorageExecutor *&handle,
-    NotifyMigrateSyncData &syncData, uint64_t &curMigrateVer)
+int SQLiteSingleVerStorageEngine::MigrateSyncDataByVersion(
+    SQLiteSingleVerStorageExecutor*& handle, NotifyMigrateSyncData& syncData, uint64_t& curMigrateVer)
 {
     if (syncData.committedData == nullptr) {
         syncData.committedData = new (std::nothrow) SingleVerNaturalStoreCommitNotifyData();
@@ -171,8 +167,8 @@ int SQLiteSingleVerStorageEngine::MigrateSyncDataByVersion(SQLiteSingleVerStorag
     }
 
     // next version need process
-    LOGD("MigrateVer[%" PRIu64 "], minVer[%" PRIu64 "] maxVer[%" PRIu64 "]",
-        curMigrateVer, minVerIncurCacheDb, GetCacheRecordVersion());
+    LOGD("MigrateVer[%" PRIu64 "], minVer[%" PRIu64 "] maxVer[%" PRIu64 "]", curMigrateVer, minVerIncurCacheDb,
+        GetCacheRecordVersion());
     errCode = handle->MigrateSyncDataByVersion(curMigrateVer++, syncData, dataItems);
     if (errCode != E_OK) {
         LOGE("Migrate sync data fail and rollback, errCode = [%d]", errCode);
@@ -188,8 +184,8 @@ int SQLiteSingleVerStorageEngine::MigrateSyncDataByVersion(SQLiteSingleVerStorag
 }
 
 // Temporary release handle for idleTime ms, avoid long-term blocking
-int SQLiteSingleVerStorageEngine::ReleaseHandleTransiently(SQLiteSingleVerStorageExecutor *&handle, uint64_t idleTime,
-    NotifyMigrateSyncData &syncData)
+int SQLiteSingleVerStorageEngine::ReleaseHandleTransiently(
+    SQLiteSingleVerStorageExecutor*& handle, uint64_t idleTime, NotifyMigrateSyncData& syncData)
 {
     int errCode = ReleaseExecutor(handle);
     if (errCode != E_OK) {
@@ -200,7 +196,7 @@ int SQLiteSingleVerStorageEngine::ReleaseHandleTransiently(SQLiteSingleVerStorag
     CommitNotifyForMigrateCache(syncData); // Trigger sync after release handle
 
     std::this_thread::sleep_for(std::chrono::milliseconds(idleTime)); // Wait 2 ms to free this handle for put data
-    handle = static_cast<SQLiteSingleVerStorageExecutor *>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
+    handle = static_cast<SQLiteSingleVerStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
     if (errCode != E_OK) {
         LOGE("Migrate sync data fail, Can not get available executor, errCode = [%d]", errCode);
         return errCode;
@@ -216,7 +212,7 @@ int SQLiteSingleVerStorageEngine::AddSubscribeToMainDBInMigrate()
         return E_OK;
     }
     int errCode = E_OK;
-    auto handle = static_cast<SQLiteSingleVerStorageExecutor *>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
+    auto handle = static_cast<SQLiteSingleVerStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
     if (errCode != E_OK || handle == nullptr) {
         LOGE("Get available executor for add subscribe failed. %d", errCode);
         return errCode;
@@ -239,11 +235,11 @@ END:
     return errCode;
 }
 
-int SQLiteSingleVerStorageEngine::MigrateSyncData(SQLiteSingleVerStorageExecutor *&handle, bool &isNeedTriggerSync)
+int SQLiteSingleVerStorageEngine::MigrateSyncData(SQLiteSingleVerStorageExecutor*& handle, bool& isNeedTriggerSync)
 {
     int errCode = E_OK;
     if (handle == nullptr) {
-        handle = static_cast<SQLiteSingleVerStorageExecutor *>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
+        handle = static_cast<SQLiteSingleVerStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
         if (errCode != E_OK) {
             LOGE("Migrate sync data fail, Can not get available executor, errCode = [%d]", errCode);
             return errCode;
@@ -258,7 +254,7 @@ int SQLiteSingleVerStorageEngine::MigrateSyncData(SQLiteSingleVerStorageExecutor
         auto identifier = GetIdentifier();
         auto kvdb = kvdbManager->FindKvDB(identifier);
         if (kvdb != nullptr) {
-            auto kvStore = static_cast<SQLiteSingleVerNaturalStore *>(kvdb);
+            auto kvStore = static_cast<SQLiteSingleVerNaturalStore*>(kvdb);
             syncData.isPermitForceWrite =
                 !(kvStore->GetDbProperties().GetBoolProp(KvDBProperties::SYNC_DUAL_TUPLE_MODE, false));
             RefObject::DecObjRef(kvdb);
@@ -285,8 +281,8 @@ int SQLiteSingleVerStorageEngine::MigrateSyncData(SQLiteSingleVerStorageExecutor
     return errCode;
 }
 
-int SQLiteSingleVerStorageEngine::AttachMainDbAndCacheDb(SQLiteSingleVerStorageExecutor *handle,
-    EngineState stateBeforeMigrate)
+int SQLiteSingleVerStorageEngine::AttachMainDbAndCacheDb(
+    SQLiteSingleVerStorageExecutor* handle, EngineState stateBeforeMigrate)
 {
     LOGD("Begin attach main db and cache db by executor!");
     // Judge the file corresponding to db by the engine status and attach it to another file
@@ -294,11 +290,11 @@ int SQLiteSingleVerStorageEngine::AttachMainDbAndCacheDb(SQLiteSingleVerStorageE
     std::string attachAbsPath;
     if (stateBeforeMigrate == EngineState::MAINDB) {
         attachAbsPath = GetDbDir(option_.subdir, DbType::CACHE) + "/" + DBConstant::SINGLE_VER_CACHE_STORE +
-            DBConstant::DB_EXTENSION;
+                        DBConstant::DB_EXTENSION;
         errCode = handle->AttachMainDbAndCacheDb(option_.cipherType, option_.passwd, attachAbsPath, stateBeforeMigrate);
     } else if (stateBeforeMigrate == EngineState::CACHEDB) {
-        attachAbsPath = GetDbDir(option_.subdir, DbType::MAIN) + "/" + DBConstant::SINGLE_VER_DATA_STORE +
-        DBConstant::DB_EXTENSION;
+        attachAbsPath =
+            GetDbDir(option_.subdir, DbType::MAIN) + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
         errCode = handle->AttachMainDbAndCacheDb(option_.cipherType, option_.passwd, attachAbsPath, stateBeforeMigrate);
     } else {
         return -E_NOT_SUPPORT;
@@ -318,7 +314,7 @@ int SQLiteSingleVerStorageEngine::AttachMainDbAndCacheDb(SQLiteSingleVerStorageE
     return errCode;
 }
 
-int SQLiteSingleVerStorageEngine::AttachMainDbAndCacheDb(sqlite3 *dbHandle, EngineState stateBeforeMigrate) const
+int SQLiteSingleVerStorageEngine::AttachMainDbAndCacheDb(sqlite3* dbHandle, EngineState stateBeforeMigrate) const
 {
     LOGD("Begin attach main db and cache db by sqlite handle!");
     // Judge the file corresponding to db by the engine status and attach it to another file
@@ -326,11 +322,11 @@ int SQLiteSingleVerStorageEngine::AttachMainDbAndCacheDb(sqlite3 *dbHandle, Engi
     std::string attachAbsPath;
     if (stateBeforeMigrate == EngineState::MAINDB) {
         attachAbsPath = GetDbDir(option_.subdir, DbType::CACHE) + "/" + DBConstant::SINGLE_VER_CACHE_STORE +
-            DBConstant::DB_EXTENSION;
+                        DBConstant::DB_EXTENSION;
         errCode = SQLiteUtils::AttachNewDatabase(dbHandle, option_.cipherType, option_.passwd, attachAbsPath, "cache");
     } else if (stateBeforeMigrate == EngineState::CACHEDB) {
-        attachAbsPath = GetDbDir(option_.subdir, DbType::MAIN) + "/" + DBConstant::SINGLE_VER_DATA_STORE +
-            DBConstant::DB_EXTENSION;
+        attachAbsPath =
+            GetDbDir(option_.subdir, DbType::MAIN) + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
         errCode = SQLiteUtils::AttachNewDatabase(dbHandle, option_.cipherType, option_.passwd, attachAbsPath, "maindb");
     } else {
         return -E_NOT_SUPPORT;
@@ -348,12 +344,12 @@ int SQLiteSingleVerStorageEngine::ReInit()
     return Init();
 }
 
-int SQLiteSingleVerStorageEngine::ReleaseExecutor(SQLiteSingleVerStorageExecutor *&handle)
+int SQLiteSingleVerStorageEngine::ReleaseExecutor(SQLiteSingleVerStorageExecutor*& handle)
 {
     if (handle == nullptr) {
         return E_OK;
     }
-    StorageExecutor *databaseHandle = handle;
+    StorageExecutor* databaseHandle = handle;
     isCorrupted_ = isCorrupted_ || handle->GetCorruptedStatus();
     Recycle(databaseHandle);
     handle = nullptr;
@@ -364,8 +360,8 @@ int SQLiteSingleVerStorageEngine::ReleaseExecutor(SQLiteSingleVerStorageExecutor
     return E_OK;
 }
 
-int SQLiteSingleVerStorageEngine::FinishMigrateData(SQLiteSingleVerStorageExecutor *&handle,
-    EngineState stateBeforeMigrate)
+int SQLiteSingleVerStorageEngine::FinishMigrateData(
+    SQLiteSingleVerStorageExecutor*& handle, EngineState stateBeforeMigrate)
 {
     LOGI("Begin to finish migrate and reinit db state!");
     int errCode;
@@ -374,7 +370,7 @@ int SQLiteSingleVerStorageEngine::FinishMigrateData(SQLiteSingleVerStorageExecut
     }
 
     if (stateBeforeMigrate == EngineState::MAINDB) {
-        sqlite3 *dbHandle = nullptr;
+        sqlite3* dbHandle = nullptr;
         errCode = handle->GetDbHandle(dbHandle); // use executor get sqlite3 handle to operating database
         if (errCode != E_OK) {
             LOGE("Get Db handle failed! errCode = [%d]", errCode);
@@ -422,8 +418,8 @@ int SQLiteSingleVerStorageEngine::FinishMigrateData(SQLiteSingleVerStorageExecut
     return E_OK;
 }
 
-int SQLiteSingleVerStorageEngine::InitExecuteMigrate(SQLiteSingleVerStorageExecutor *handle,
-    EngineState preMigrateState)
+int SQLiteSingleVerStorageEngine::InitExecuteMigrate(
+    SQLiteSingleVerStorageExecutor* handle, EngineState preMigrateState)
 {
     // after attach main and cache need change operate data sql, changing state forbid operate database
     SetEngineState(EngineState::MIGRATING);
@@ -438,8 +434,8 @@ int SQLiteSingleVerStorageEngine::InitExecuteMigrate(SQLiteSingleVerStorageExecu
             return errCode;
         }
     } else if (executorState_ == ExecutorState::MAIN_ATTACH_CACHE ||
-        // Has been attach, maybe ever crashed, need update version
-        executorState_ == ExecutorState::CACHE_ATTACH_MAIN) {
+               // Has been attach, maybe ever crashed, need update version
+               executorState_ == ExecutorState::CACHE_ATTACH_MAIN) {
         uint64_t maxVersion = 0;
         errCode = handle->GetMaxVersionInCacheDb(maxVersion);
         if (errCode != E_OK || maxVersion < CACHE_RECORD_DEFAULT_VERSION) {
@@ -459,14 +455,14 @@ int SQLiteSingleVerStorageEngine::ExecuteMigrate()
     std::lock_guard<std::mutex> lock(migrateLock_);
     if (preState == EngineState::MIGRATING || preState == EngineState::INVALID ||
         !OS::CheckPathExistence(GetDbDir(option_.subdir, DbType::CACHE) + "/" + DBConstant::SINGLE_VER_CACHE_STORE +
-        DBConstant::DB_EXTENSION)) {
+                                DBConstant::DB_EXTENSION)) {
         LOGD("[SqlSingleVerEngine] Being single ver migrating or never create db! engine state [%u]", preState);
         return E_OK;
     }
 
     // Get write executor for migrate
     int errCode = E_OK;
-    auto handle = static_cast<SQLiteSingleVerStorageExecutor *>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
+    auto handle = static_cast<SQLiteSingleVerStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
     if (errCode != E_OK) {
         LOGE("Migrate data fail, Can not get available executor, errCode = [%d]", errCode);
         return errCode;
@@ -513,8 +509,8 @@ END: // after FinishMigrateData, it will reset engine state
     return errCode;
 }
 
-void SQLiteSingleVerStorageEngine::EndMigrate(SQLiteSingleVerStorageExecutor *&handle, EngineState stateBeforeMigrate,
-    int errCode, bool isNeedTriggerSync)
+void SQLiteSingleVerStorageEngine::EndMigrate(
+    SQLiteSingleVerStorageExecutor*& handle, EngineState stateBeforeMigrate, int errCode, bool isNeedTriggerSync)
 {
     LOGD("Finish migrating data! errCode = [%d]", errCode);
     if (errCode != E_OK) {
@@ -537,8 +533,8 @@ void SQLiteSingleVerStorageEngine::EndMigrate(SQLiteSingleVerStorageExecutor *&h
     // When time change offset equals 0, SyncEngine can adjust local time offset according to max timestamp.
     RuntimeContext::GetInstance()->NotifyTimestampChanged(0);
     if (isNeedTriggerSync) {
-        commitNotifyFunc_(static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_FINISH_MIGRATE_EVENT),
-            nullptr);
+        commitNotifyFunc_(
+            static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_FINISH_MIGRATE_EVENT), nullptr);
     }
     return;
 }
@@ -548,7 +544,7 @@ bool SQLiteSingleVerStorageEngine::IsEngineCorrupted() const
     return isCorrupted_;
 }
 
-StorageExecutor *SQLiteSingleVerStorageEngine::NewSQLiteStorageExecutor(sqlite3 *dbHandle, bool isWrite, bool isMemDb)
+StorageExecutor* SQLiteSingleVerStorageEngine::NewSQLiteStorageExecutor(sqlite3* dbHandle, bool isWrite, bool isMemDb)
 {
     auto executor = new (std::nothrow) SQLiteSingleVerStorageExecutor(dbHandle, isWrite, isMemDb, executorState_);
     if (executor == nullptr) {
@@ -558,7 +554,7 @@ StorageExecutor *SQLiteSingleVerStorageEngine::NewSQLiteStorageExecutor(sqlite3 
     return executor;
 }
 
-int SQLiteSingleVerStorageEngine::TryToOpenMainDatabase(bool isWrite, sqlite3 *&db)
+int SQLiteSingleVerStorageEngine::TryToOpenMainDatabase(bool isWrite, sqlite3*& db)
 {
     // Only could get the main database handle in the uninitialized and the main status.
     if (GetEngineState() != EngineState::INVALID && GetEngineState() != EngineState::MAINDB) {
@@ -567,8 +563,8 @@ int SQLiteSingleVerStorageEngine::TryToOpenMainDatabase(bool isWrite, sqlite3 *&
     }
 
     if (!option_.isMemDb) {
-        option_.uri = GetDbDir(option_.subdir, DbType::MAIN) + "/" + DBConstant::SINGLE_VER_DATA_STORE +
-            DBConstant::DB_EXTENSION;
+        option_.uri =
+            GetDbDir(option_.subdir, DbType::MAIN) + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     }
 
     OpenDbProperties optionTemp = option_;
@@ -590,7 +586,7 @@ int SQLiteSingleVerStorageEngine::TryToOpenMainDatabase(bool isWrite, sqlite3 *&
     SetEngineState(EngineState::MAINDB);
 
     if (OS::CheckPathExistence(GetDbDir(option_.subdir, DbType::CACHE) + "/" + DBConstant::SINGLE_VER_CACHE_STORE +
-        DBConstant::DB_EXTENSION)) {
+                               DBConstant::DB_EXTENSION)) {
         // In status cacheDb crash
         errCode = AttachMainDbAndCacheDb(db, EngineState::MAINDB);
         if (errCode != E_OK) {
@@ -605,20 +601,19 @@ int SQLiteSingleVerStorageEngine::TryToOpenMainDatabase(bool isWrite, sqlite3 *&
     return errCode;
 }
 
-int SQLiteSingleVerStorageEngine::GetDbHandle(bool isWrite, const SecurityOption &secOpt, sqlite3 *&dbHandle)
+int SQLiteSingleVerStorageEngine::GetDbHandle(bool isWrite, const SecurityOption& secOpt, sqlite3*& dbHandle)
 {
     int errCode = TryToOpenMainDatabase(isWrite, dbHandle);
-    LOGD("Finish to open the main database, write[%d], label[%d], flag[%d], id[%.6s], errCode[%d]",  isWrite,
+    LOGD("Finish to open the main database, write[%d], label[%d], flag[%d], id[%.6s], errCode[%d]", isWrite,
         secOpt.securityLabel, secOpt.securityFlag, DBCommon::TransferStringToHex(identifier_).c_str(), errCode);
     if (!(ParamCheckUtils::IsS3SECEOpt(secOpt) && errCode == -E_EKEYREVOKED)) {
         return errCode;
     }
-    std::string cacheDbPath = GetDbDir(option_.subdir, DbType::CACHE) + "/" + DBConstant::SINGLE_VER_CACHE_STORE +
-        DBConstant::DB_EXTENSION;
-    if (!isWrite || GetEngineState() != EngineState::INVALID ||
-        OS::CheckPathExistence(cacheDbPath)) {
-        LOGI("[SQLiteSingleStorageEng][GetDbHandle] Only use for first create cache db! [%d] [%d]",
-            isWrite, GetEngineState());
+    std::string cacheDbPath =
+        GetDbDir(option_.subdir, DbType::CACHE) + "/" + DBConstant::SINGLE_VER_CACHE_STORE + DBConstant::DB_EXTENSION;
+    if (!isWrite || GetEngineState() != EngineState::INVALID || OS::CheckPathExistence(cacheDbPath)) {
+        LOGI("[SQLiteSingleStorageEng][GetDbHandle] Only use for first create cache db! [%d] [%d]", isWrite,
+            GetEngineState());
         return -E_EKEYREVOKED;
     }
 
@@ -636,43 +631,38 @@ int SQLiteSingleVerStorageEngine::GetDbHandle(bool isWrite, const SecurityOption
 }
 
 namespace CacheDbSqls {
-const std::string CREATE_CACHE_LOCAL_TABLE_SQL =
-    "CREATE TABLE IF NOT EXISTS local_data(" \
-        "key     BLOB   NOT NULL," \
-        "value  BLOB," \
-        "timestamp  INT," \
-        "hash_key   BLOB   PRIMARY KEY   NOT NULL," \
-        "flag  INT  NOT NULL);";
+const std::string CREATE_CACHE_LOCAL_TABLE_SQL = "CREATE TABLE IF NOT EXISTS local_data("
+                                                 "key     BLOB   NOT NULL,"
+                                                 "value  BLOB,"
+                                                 "timestamp  INT,"
+                                                 "hash_key   BLOB   PRIMARY KEY   NOT NULL,"
+                                                 "flag  INT  NOT NULL);";
 
-const std::string CREATE_CACHE_SYNC_TABLE_SQL =
-    "CREATE TABLE IF NOT EXISTS sync_data(" \
-        "key         BLOB NOT NULL," \
-        "value       BLOB," \
-        "timestamp   INT  NOT NULL," \
-        "flag        INT  NOT NULL," \
-        "device      BLOB," \
-        "ori_device  BLOB," \
-        "hash_key    BLOB  NOT NULL," \
-        "w_timestamp INT," \
-        "version     INT  NOT NULL," \
-        "PRIMARY Key(version, hash_key));";
-}
+const std::string CREATE_CACHE_SYNC_TABLE_SQL = "CREATE TABLE IF NOT EXISTS sync_data("
+                                                "key         BLOB NOT NULL,"
+                                                "value       BLOB,"
+                                                "timestamp   INT  NOT NULL,"
+                                                "flag        INT  NOT NULL,"
+                                                "device      BLOB,"
+                                                "ori_device  BLOB,"
+                                                "hash_key    BLOB  NOT NULL,"
+                                                "w_timestamp INT,"
+                                                "version     INT  NOT NULL,"
+                                                "PRIMARY Key(version, hash_key));";
+} // namespace CacheDbSqls
 
 // Warning: Use error passwd create cache database can not check, it will create error passwd cache db,
 // And make migrate data failed! This cache db will not be open correctly.
-int SQLiteSingleVerStorageEngine::GetCacheDbHandle(sqlite3 *&db)
+int SQLiteSingleVerStorageEngine::GetCacheDbHandle(sqlite3*& db)
 {
-    option_.uri = GetDbDir(option_.subdir, DbType::CACHE) + "/" + DBConstant::SINGLE_VER_CACHE_STORE +
-        DBConstant::DB_EXTENSION;
+    option_.uri =
+        GetDbDir(option_.subdir, DbType::CACHE) + "/" + DBConstant::SINGLE_VER_CACHE_STORE + DBConstant::DB_EXTENSION;
     // creatTable
-    option_.sqls = {
-        CacheDbSqls::CREATE_CACHE_LOCAL_TABLE_SQL,
-        CacheDbSqls::CREATE_CACHE_SYNC_TABLE_SQL
-    };
+    option_.sqls = { CacheDbSqls::CREATE_CACHE_LOCAL_TABLE_SQL, CacheDbSqls::CREATE_CACHE_SYNC_TABLE_SQL };
 
     if (!option_.createIfNecessary) {
-        std::string mainDbPtah = GetDbDir(option_.subdir, DbType::MAIN) + "/" + DBConstant::SINGLE_VER_DATA_STORE +
-            DBConstant::DB_EXTENSION;
+        std::string mainDbPtah =
+            GetDbDir(option_.subdir, DbType::MAIN) + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
         if (!OS::CheckPathExistence(mainDbPtah)) { // Whether to create a cacheDb is based on whether the mainDb exists
             return -E_INVALID_DB;
         }
@@ -688,10 +678,9 @@ int SQLiteSingleVerStorageEngine::GetCacheDbHandle(sqlite3 *&db)
     return errCode;
 }
 
-void SQLiteSingleVerStorageEngine::CheckDatabaseSecOpt(const SecurityOption &secOption) const
+void SQLiteSingleVerStorageEngine::CheckDatabaseSecOpt(const SecurityOption& secOption) const
 {
-    if (!(secOption == option_.securityOpt) &&
-        secOption.securityLabel != SecurityLabel::NOT_SET &&
+    if (!(secOption == option_.securityOpt) && secOption.securityLabel != SecurityLabel::NOT_SET &&
         option_.securityOpt.securityLabel != SecurityLabel::NOT_SET) {
         LOGW("[SQLiteSingleVerStorageEngine] SecurityOption mismatch, existed:[%d-%d] vs input:[%d-%d]",
             secOption.securityLabel, secOption.securityFlag, option_.securityOpt.securityLabel,
@@ -705,7 +694,7 @@ int SQLiteSingleVerStorageEngine::CreateNewDirsAndSetSecOpt() const
     return CreateNewDirsAndSetSecOption(option_);
 }
 
-int SQLiteSingleVerStorageEngine::GetExistedSecOption(SecurityOption &secOption) const
+int SQLiteSingleVerStorageEngine::GetExistedSecOption(SecurityOption& secOption) const
 {
     LOGD("[SQLiteSingleVerStorageEngine] Try to get existed sec option");
     return GetExistedSecOpt(option_, secOption);
@@ -767,8 +756,8 @@ int SQLiteSingleVerStorageEngine::EndCreateExecutor(bool isWrite)
         return E_OK;
     }
 
-    int errCode = SQLiteSingleVerDatabaseUpgrader::SetSecOption(option_.subdir, option_.securityOpt,
-        isNeedUpdateSecOpt_);
+    int errCode =
+        SQLiteSingleVerDatabaseUpgrader::SetSecOption(option_.subdir, option_.securityOpt, isNeedUpdateSecOpt_);
     if (errCode != E_OK) {
         if (errCode == -E_NOT_SUPPORT) {
             option_.securityOpt = SecurityOption();
@@ -788,7 +777,7 @@ int SQLiteSingleVerStorageEngine::EndCreateExecutor(bool isWrite)
     return errCode;
 }
 
-int SQLiteSingleVerStorageEngine::TryAttachMetaDb(sqlite3 *&dbHandle, bool &isAttachMeta)
+int SQLiteSingleVerStorageEngine::TryAttachMetaDb(sqlite3*& dbHandle, bool& isAttachMeta)
 {
     // attach or not depend on its true secOpt, but it's not permit while option_.secOpt different from true secOpt
     if ((!option_.isMemDb) && (ParamCheckUtils::IsS3SECEOpt(option_.securityOpt))) {
@@ -803,14 +792,14 @@ int SQLiteSingleVerStorageEngine::TryAttachMetaDb(sqlite3 *&dbHandle, bool &isAt
     return E_OK;
 }
 
-int SQLiteSingleVerStorageEngine::CreateNewExecutor(bool isWrite, StorageExecutor *&handle)
+int SQLiteSingleVerStorageEngine::CreateNewExecutor(bool isWrite, StorageExecutor*& handle)
 {
     int errCode = PreCreateExecutor(isWrite);
     if (errCode != E_OK) {
         return errCode;
     }
 
-    sqlite3 *dbHandle = nullptr;
+    sqlite3* dbHandle = nullptr;
     errCode = GetDbHandle(isWrite, option_.securityOpt, dbHandle);
     if (errCode != E_OK) {
         return errCode;
@@ -846,13 +835,13 @@ int SQLiteSingleVerStorageEngine::CreateNewExecutor(bool isWrite, StorageExecuto
         return -E_OUT_OF_MEMORY;
     }
     if (isAttachMeta) {
-        SQLiteSingleVerStorageExecutor *singleVerHandle = static_cast<SQLiteSingleVerStorageExecutor *>(handle);
+        SQLiteSingleVerStorageExecutor* singleVerHandle = static_cast<SQLiteSingleVerStorageExecutor*>(handle);
         singleVerHandle->SetAttachMetaMode(isAttachMeta);
     }
     return E_OK;
 }
 
-int SQLiteSingleVerStorageEngine::Upgrade(sqlite3 *db)
+int SQLiteSingleVerStorageEngine::Upgrade(sqlite3* db)
 {
     if (isUpdated_ || GetEngineState() == EngineState::CACHEDB) {
         return E_OK;
@@ -869,8 +858,8 @@ int SQLiteSingleVerStorageEngine::Upgrade(sqlite3 *db)
             LOGE("Upgrader failed while parsing the origin schema:%d", errCode);
             return errCode;
         }
-        upgrader = std::make_unique<SQLiteSingleVerSchemaDatabaseUpgrader>(db, schema,
-            option_.securityOpt, option_.isMemDb);
+        upgrader =
+            std::make_unique<SQLiteSingleVerSchemaDatabaseUpgrader>(db, schema, option_.securityOpt, option_.isMemDb);
     }
 
     std::string mainDbDir = GetDbDir(option_.subdir, DbType::MAIN);
@@ -905,7 +894,7 @@ int SQLiteSingleVerStorageEngine::Upgrade(sqlite3 *db)
 
 // Attention: This function should be called before "Upgrade".
 // Attention: This function should be called for each executor on the sqlite3 handle that the executor binds to.
-void SQLiteSingleVerStorageEngine::RegisterFunctionIfNeed(sqlite3 *dbHandle) const
+void SQLiteSingleVerStorageEngine::RegisterFunctionIfNeed(sqlite3* dbHandle) const
 {
     // This function should accept a sqlite3 handle with no perception of database classification. That is, if it is
     // not a newly created database, the meta-Table should exist and can be accessed.
@@ -933,12 +922,12 @@ void SQLiteSingleVerStorageEngine::RegisterFunctionIfNeed(sqlite3 *dbHandle) con
     }
 }
 
-int SQLiteSingleVerStorageEngine::AttachMetaDatabase(sqlite3 *dbHandle, const OpenDbProperties &option) const
+int SQLiteSingleVerStorageEngine::AttachMetaDatabase(sqlite3* dbHandle, const OpenDbProperties& option) const
 {
     int errCode;
     LOGD("SQLiteSingleVerStorageEngine begin attach metaDb!");
-    std::string metaDbPath = option.subdir + "/" + DBConstant::METADB_DIR + "/" +
-        DBConstant::SINGLE_VER_META_STORE + DBConstant::DB_EXTENSION;
+    std::string metaDbPath = option.subdir + "/" + DBConstant::METADB_DIR + "/" + DBConstant::SINGLE_VER_META_STORE +
+                             DBConstant::DB_EXTENSION;
     // attach metaDb may failed while createIfNecessary is false, here need to create metaDb first.
     if (!option.createIfNecessary && !OS::CheckPathExistence(metaDbPath)) {
         errCode = SQLiteUtils::CreateMetaDatabase(metaDbPath);
@@ -974,8 +963,8 @@ uint64_t SQLiteSingleVerStorageEngine::GetCacheRecordVersion() const
     return cacheRecordVersion_.load(std::memory_order_seq_cst);
 }
 
-void SQLiteSingleVerStorageEngine::CommitAndReleaseNotifyData(SingleVerNaturalStoreCommitNotifyData *&committedData,
-    int eventType) const
+void SQLiteSingleVerStorageEngine::CommitAndReleaseNotifyData(
+    SingleVerNaturalStoreCommitNotifyData*& committedData, int eventType) const
 {
     std::shared_lock<std::shared_mutex> lock(notifyMutex_);
     if (commitNotifyFunc_ == nullptr) {
@@ -984,11 +973,11 @@ void SQLiteSingleVerStorageEngine::CommitAndReleaseNotifyData(SingleVerNaturalSt
         committedData = nullptr;
         return;
     }
-    commitNotifyFunc_(eventType, static_cast<KvDBCommitNotifyFilterAbleData *>(committedData));
+    commitNotifyFunc_(eventType, static_cast<KvDBCommitNotifyFilterAbleData*>(committedData));
     committedData = nullptr;
 }
 
-void SQLiteSingleVerStorageEngine::InitConflictNotifiedFlag(SingleVerNaturalStoreCommitNotifyData *&committedData) const
+void SQLiteSingleVerStorageEngine::InitConflictNotifiedFlag(SingleVerNaturalStoreCommitNotifyData*& committedData) const
 {
     if (committedData == nullptr) {
         LOGI("[SQLiteSingleVerStorageEngine::InitConflictNotifiedFlag] committedData is null.");
@@ -1006,16 +995,16 @@ void SQLiteSingleVerStorageEngine::InitConflictNotifiedFlag(SingleVerNaturalStor
         return;
     }
     unsigned int conflictFlag = 0;
-    if (static_cast<GenericKvDB *>(kvdb)->GetRegisterFunctionCount(
-        RegisterFuncType::CONFLICT_SINGLE_VERSION_NS_FOREIGN_KEY_ONLY) != 0) {
+    if (static_cast<GenericKvDB*>(kvdb)->GetRegisterFunctionCount(
+            RegisterFuncType::CONFLICT_SINGLE_VERSION_NS_FOREIGN_KEY_ONLY) != 0) {
         conflictFlag |= static_cast<unsigned>(SQLiteGeneralNSConflictType::SQLITE_GENERAL_NS_FOREIGN_KEY_ONLY);
     }
-    if (static_cast<GenericKvDB *>(kvdb)->GetRegisterFunctionCount(
-        RegisterFuncType::CONFLICT_SINGLE_VERSION_NS_FOREIGN_KEY_ORIG) != 0) {
+    if (static_cast<GenericKvDB*>(kvdb)->GetRegisterFunctionCount(
+            RegisterFuncType::CONFLICT_SINGLE_VERSION_NS_FOREIGN_KEY_ORIG) != 0) {
         conflictFlag |= static_cast<unsigned>(SQLiteGeneralNSConflictType::SQLITE_GENERAL_NS_FOREIGN_KEY_ORIG);
     }
-    if (static_cast<GenericKvDB *>(kvdb)->GetRegisterFunctionCount(
-        RegisterFuncType::CONFLICT_SINGLE_VERSION_NS_NATIVE_ALL) != 0) {
+    if (static_cast<GenericKvDB*>(kvdb)->GetRegisterFunctionCount(
+            RegisterFuncType::CONFLICT_SINGLE_VERSION_NS_NATIVE_ALL) != 0) {
         conflictFlag |= static_cast<unsigned>(SQLiteGeneralNSConflictType::SQLITE_GENERAL_NS_NATIVE_ALL);
     }
     RefObject::DecObjRef(kvdb);
@@ -1023,19 +1012,19 @@ void SQLiteSingleVerStorageEngine::InitConflictNotifiedFlag(SingleVerNaturalStor
     committedData->SetConflictedNotifiedFlag(static_cast<int>(conflictFlag));
 }
 
-void SQLiteSingleVerStorageEngine::CommitNotifyForMigrateCache(NotifyMigrateSyncData &syncData) const
+void SQLiteSingleVerStorageEngine::CommitNotifyForMigrateCache(NotifyMigrateSyncData& syncData) const
 {
-    const auto &isRemote = syncData.isRemote;
-    const auto &isRemoveDeviceData = syncData.isRemoveDeviceData;
-    auto &committedData = syncData.committedData;
-    auto &entries = syncData.entries;
+    const auto& isRemote = syncData.isRemote;
+    const auto& isRemoveDeviceData = syncData.isRemoveDeviceData;
+    auto& committedData = syncData.committedData;
+    auto& entries = syncData.entries;
 
     // Put data. Including insert, update and delete.
     if (!isRemoveDeviceData) {
         if (committedData != nullptr) {
-            int eventType = static_cast<int>(isRemote ?
-                SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_SYNC_EVENT :
-                SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_PUT_EVENT);
+            int eventType =
+                static_cast<int>(isRemote ? SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_SYNC_EVENT
+                                          : SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_PUT_EVENT);
             CommitAndReleaseNotifyData(committedData, eventType);
         }
         return;
@@ -1047,7 +1036,7 @@ void SQLiteSingleVerStorageEngine::CommitNotifyForMigrateCache(NotifyMigrateSync
     }
     size_t totalSize = 0;
     for (auto iter = entries.begin(); iter != entries.end();) {
-        auto &entry = *iter;
+        auto& entry = *iter;
         if (committedData == nullptr) {
             committedData = new (std::nothrow) SingleVerNaturalStoreCommitNotifyData();
             if (committedData == nullptr) {
@@ -1060,8 +1049,8 @@ void SQLiteSingleVerStorageEngine::CommitNotifyForMigrateCache(NotifyMigrateSync
             continue;
         }
         if (entry.key.size() + entry.value.size() + totalSize > MAX_TOTAL_NOTIFY_DATA_SIZE) {
-            CommitAndReleaseNotifyData(committedData,
-                static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_SYNC_EVENT));
+            CommitAndReleaseNotifyData(
+                committedData, static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_SYNC_EVENT));
             totalSize = 0;
             continue;
         }
@@ -1070,20 +1059,20 @@ void SQLiteSingleVerStorageEngine::CommitNotifyForMigrateCache(NotifyMigrateSync
         iter++;
     }
     if (committedData != nullptr) {
-        CommitAndReleaseNotifyData(committedData,
-            static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_SYNC_EVENT));
+        CommitAndReleaseNotifyData(
+            committedData, static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_SYNC_EVENT));
     }
 }
 
 // Cache subscribe when engine state is CACHE mode, and its will be applied at the beginning of migrate.
-void SQLiteSingleVerStorageEngine::CacheSubscribe(const std::string &subscribeId, const QueryObject &query)
+void SQLiteSingleVerStorageEngine::CacheSubscribe(const std::string& subscribeId, const QueryObject& query)
 {
     std::lock_guard<std::mutex> lock(subscribeMutex_);
     subscribeQuery_[subscribeId] = query;
 }
 
-bool SQLiteSingleVerStorageEngine::IsUseExistedSecOption(const SecurityOption &existedSecOpt,
-    const SecurityOption &openSecOpt)
+bool SQLiteSingleVerStorageEngine::IsUseExistedSecOption(
+    const SecurityOption& existedSecOpt, const SecurityOption& openSecOpt)
 {
     if (isNeedUpdateSecOpt_) {
         return false;
@@ -1110,4 +1099,4 @@ int SQLiteSingleVerStorageEngine::UpgradeLocalMetaData()
     }
     return E_OK;
 }
-}
+} // namespace DistributedDB

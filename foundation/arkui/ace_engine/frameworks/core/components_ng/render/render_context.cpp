@@ -130,8 +130,8 @@ void RenderContext::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspecto
     } else {
         json->PutExtAttr("transform", JsonUtil::Create(true), filter);
     }
-    json->PutExtAttr("backgroundColor",
-        propBackgroundColor_.value_or(Color::TRANSPARENT).ColorToString().c_str(), filter);
+    json->PutExtAttr(
+        "backgroundColor", propBackgroundColor_.value_or(Color::TRANSPARENT).ColorToString().c_str(), filter);
     json->PutExtAttr("zIndex", propZIndex_.value_or(0), filter);
     json->PutExtAttr("opacity", propOpacity_.value_or(1), filter);
     if (propProgressMask_.has_value() && propProgressMask_.value()) {
@@ -149,8 +149,8 @@ void RenderContext::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspecto
     pixelJsonValue->Put("top", pixStretchEffectOption.top.ToString().c_str());
     pixelJsonValue->Put("bottom", pixStretchEffectOption.bottom.ToString().c_str());
     json->PutExtAttr("pixelStretchEffect", pixelJsonValue, filter);
-    json->PutExtAttr("foregroundColor",
-        propForegroundColor_.value_or(Color::FOREGROUND).ColorToString().c_str(), filter);
+    json->PutExtAttr(
+        "foregroundColor", propForegroundColor_.value_or(Color::FOREGROUND).ColorToString().c_str(), filter);
     if (propClickEffectLevel_.has_value()) {
         auto clickEffectJsonValue = JsonUtil::Create(true);
         clickEffectJsonValue->Put("level", std::to_string((int)propClickEffectLevel_.value().level).c_str());

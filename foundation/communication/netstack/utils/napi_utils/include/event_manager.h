@@ -51,38 +51,38 @@ public:
 
     ~EventManager();
 
-    EventManager(const EventManager &) = delete;
-    EventManager &operator=(const EventManager &manager) = delete;
+    EventManager(const EventManager&) = delete;
+    EventManager& operator=(const EventManager& manager) = delete;
 
-    void AddListener(napi_env env, const std::string &type, napi_value callback, bool once, bool asyncCallback);
+    void AddListener(napi_env env, const std::string& type, napi_value callback, bool once, bool asyncCallback);
 
-    void DeleteListener(const std::string &type, napi_value callback);
+    void DeleteListener(const std::string& type, napi_value callback);
 
-    void Emit(const std::string &type, const std::pair<napi_value, napi_value> &argv);
+    void Emit(const std::string& type, const std::pair<napi_value, napi_value>& argv);
 
-    void SetData(void *data);
+    void SetData(void* data);
 
-    [[nodiscard]] void *GetData();
+    [[nodiscard]] void* GetData();
 
-    void EmitByUv(const std::string &type, void *data, void(Handler)(uv_work_t *, int status));
+    void EmitByUv(const std::string& type, void* data, void(Handler)(uv_work_t*, int status));
 
-    void EmitByUvWithoutCheck(const std::string &type, void *data, void(Handler)(uv_work_t *, int status));
+    void EmitByUvWithoutCheck(const std::string& type, void* data, void(Handler)(uv_work_t*, int status));
 
-    void EmitByUvWithoutCheckShared(const std::string &type, void *data, void(Handler)(uv_work_t *, int status));
+    void EmitByUvWithoutCheckShared(const std::string& type, void* data, void(Handler)(uv_work_t*, int status));
 
-    bool HasEventListener(const std::string &type);
+    bool HasEventListener(const std::string& type);
 
-    void DeleteListener(const std::string &type);
+    void DeleteListener(const std::string& type);
 
-    static void SetInvalid(EventManager *manager);
+    static void SetInvalid(EventManager* manager);
 
-    static bool IsManagerValid(EventManager *manager);
+    static bool IsManagerValid(EventManager* manager);
 
-    static void SetValid(EventManager *manager);
+    static void SetValid(EventManager* manager);
 
-    void SetQueueData(void *data);
+    void SetQueueData(void* data);
 
-    void *GetQueueData();
+    void* GetQueueData();
 
     void CreateEventReference(napi_env env, napi_value value);
 
@@ -92,13 +92,13 @@ public:
 
     bool IsEventDestroy();
 
-    const std::string &GetWebSocketTextData();
+    const std::string& GetWebSocketTextData();
 
-    void AppendWebSocketTextData(void *data, size_t length);
+    void AppendWebSocketTextData(void* data, size_t length);
 
-    const std::string &GetWebSocketBinaryData();
+    const std::string& GetWebSocketBinaryData();
 
-    void AppendWebSocketBinaryData(void *data, size_t length);
+    void AppendWebSocketBinaryData(void* data, size_t length);
 
     void ClearWebSocketTextData();
 
@@ -110,7 +110,7 @@ public:
 
     void SetReuseAddr(bool reuse);
 
-    void SetWebSocketUserData(const std::shared_ptr<Websocket::UserData> &userData);
+    void SetWebSocketUserData(const std::shared_ptr<Websocket::UserData>& userData);
 
     std::shared_ptr<Websocket::UserData> GetWebSocketUserData();
 
@@ -122,10 +122,10 @@ private:
     std::mutex dataMutex_;
     std::mutex dataQueueMutex_;
     std::list<EventListener> listeners_;
-    void *data_;
-    std::queue<void *> dataQueue_;
+    void* data_;
+    std::queue<void*> dataQueue_;
     static std::mutex mutexForManager_;
-    static std::unordered_set<EventManager *> validManager_;
+    static std::unordered_set<EventManager*> validManager_;
     napi_ref eventRef_;
     std::atomic_bool isDestroy_;
     std::string webSocketTextData_;
@@ -145,12 +145,12 @@ public:
 struct UvWorkWrapper {
     UvWorkWrapper() = delete;
 
-    UvWorkWrapper(void *theData, napi_env theEnv, std::string eventType, EventManager *eventManager);
+    UvWorkWrapper(void* theData, napi_env theEnv, std::string eventType, EventManager* eventManager);
 
-    void *data = nullptr;
+    void* data = nullptr;
     napi_env env = nullptr;
     std::string type;
-    EventManager *manager = nullptr;
+    EventManager* manager = nullptr;
 };
 
 class EventManagerForHttp {
@@ -160,11 +160,11 @@ private:
     [[maybe_unused]] std::mutex dataMutex_;
     [[maybe_unused]] std::mutex dataQueueMutex_;
     [[maybe_unused]] std::list<EventListener> listeners_;
-    [[maybe_unused]] void *data_ = nullptr;
-    [[maybe_unused]] std::queue<void *> dataQueue_;
+    [[maybe_unused]] void* data_ = nullptr;
+    [[maybe_unused]] std::queue<void*> dataQueue_;
     [[maybe_unused]] static EventManagerMagic magic_;
     [[maybe_unused]] static std::mutex mutexForManager_;
-    [[maybe_unused]] static std::unordered_set<EventManager *> validManager_;
+    [[maybe_unused]] static std::unordered_set<EventManager*> validManager_;
     [[maybe_unused]] napi_ref eventRef_ = nullptr;
     [[maybe_unused]] std::atomic_bool isDestroy_;
     [[maybe_unused]] std::string webSocketTextData_;
@@ -189,10 +189,10 @@ struct EventManagerWrapper {
 struct UvWorkWrapperShared {
     UvWorkWrapperShared() = delete;
 
-    UvWorkWrapperShared(void *theData, napi_env theEnv, std::string eventType,
-                        const std::shared_ptr<EventManager> &eventManager);
+    UvWorkWrapperShared(
+        void* theData, napi_env theEnv, std::string eventType, const std::shared_ptr<EventManager>& eventManager);
 
-    void *data = nullptr;
+    void* data = nullptr;
     napi_env env = nullptr;
     std::string type;
     std::shared_ptr<EventManager> manager;

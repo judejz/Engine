@@ -40,7 +40,7 @@ public:
     std::shared_ptr<Allocator> GetAllocator() override;
     Status SetCallback(Callback* cb) override;
     Status SetSource(std::shared_ptr<MediaSource> source) override;
-    Status Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen) override;
+    Status Read(std::shared_ptr<Buffer>& buffer, size_t expectedLen) override;
     Status GetSize(uint64_t& size) override;
     Seekable GetSeekable() override;
     Status SeekToPos(int64_t offset) override;
@@ -57,10 +57,10 @@ private:
     Callback* callback_ {};
     std::shared_ptr<MediaDownloader> downloader_;
     OSAL::Mutex mutex_ {};
-    bool delayReady {true};
+    bool delayReady { true };
 };
-} // namespace HttpPluginLite
-} // namespace Plugin 
-} // namespace Media 
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
 } // namespace OHOS
 #endif

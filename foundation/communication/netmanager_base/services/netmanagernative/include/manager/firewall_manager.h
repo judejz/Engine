@@ -43,7 +43,7 @@ public:
      *
      * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
      */
-    int32_t SetUidsAllowedListChain(NetManagerStandard::ChainType chain, const std::vector<uint32_t> &uids);
+    int32_t SetUidsAllowedListChain(NetManagerStandard::ChainType chain, const std::vector<uint32_t>& uids);
 
     /**
      * Set uids denied list chain
@@ -53,7 +53,7 @@ public:
      *
      * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
      */
-    int32_t SetUidsDeniedListChain(NetManagerStandard::ChainType chain, const std::vector<uint32_t> &uids);
+    int32_t SetUidsDeniedListChain(NetManagerStandard::ChainType chain, const std::vector<uint32_t>& uids);
 
     /**
      * Enable chain
@@ -74,8 +74,8 @@ public:
      *
      * @return NETMANAGER_SUCCESS suceess or NETMANAGER_ERROR failed
      */
-    int32_t SetUidRule(NetManagerStandard::ChainType chain, uint32_t uid,
-                       NetManagerStandard::FirewallRule firewallRule);
+    int32_t SetUidRule(
+        NetManagerStandard::ChainType chain, uint32_t uid, NetManagerStandard::FirewallRule firewallRule);
 
     /**
      * Clear firewall all rules
@@ -90,8 +90,8 @@ private:
     int32_t InitDefaultRules();
     int32_t IptablesNewChain(NetManagerStandard::ChainType chain);
     int32_t IptablesDeleteChain(NetManagerStandard::ChainType chain);
-    int32_t IptablesSetRule(const std::string &chainName, const std::string &option, const std::string &target,
-                            uint32_t uid);
+    int32_t IptablesSetRule(
+        const std::string& chainName, const std::string& option, const std::string& target, uint32_t uid);
     std::string ReadMaxUidConfig();
     int32_t IsFirewallChian(NetManagerStandard::ChainType chain);
     inline void CheckChainInitialization();

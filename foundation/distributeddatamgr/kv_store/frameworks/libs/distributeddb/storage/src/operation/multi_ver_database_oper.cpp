@@ -25,15 +25,13 @@
 #include "multi_ver_natural_store_commit_storage.h"
 
 namespace DistributedDB {
-MultiVerDatabaseOper::MultiVerDatabaseOper(MultiVerNaturalStore *multiVerNaturalStore,
-    IKvDBMultiVerDataStorage *multiVerData, IKvDBCommitStorage *commitHistory, MultiVerKvDataStorage *multiVerKvStorage)
-    : multiVerNaturalStore_(multiVerNaturalStore),
-      multiVerData_(multiVerData),
-      commitHistory_(commitHistory),
+MultiVerDatabaseOper::MultiVerDatabaseOper(MultiVerNaturalStore* multiVerNaturalStore,
+    IKvDBMultiVerDataStorage* multiVerData, IKvDBCommitStorage* commitHistory, MultiVerKvDataStorage* multiVerKvStorage)
+    : multiVerNaturalStore_(multiVerNaturalStore), multiVerData_(multiVerData), commitHistory_(commitHistory),
       multiVerKvStorage_(multiVerKvStorage)
 {}
 
-int MultiVerDatabaseOper::Rekey(const CipherPassword &passwd)
+int MultiVerDatabaseOper::Rekey(const CipherPassword& passwd)
 {
     if (multiVerNaturalStore_ == nullptr || multiVerData_ == nullptr || commitHistory_ == nullptr ||
         multiVerKvStorage_ == nullptr) {
@@ -43,7 +41,7 @@ int MultiVerDatabaseOper::Rekey(const CipherPassword &passwd)
     return ExecuteRekey(passwd, multiVerNaturalStore_->GetDbProperties());
 }
 
-int MultiVerDatabaseOper::Import(const std::string &filePath, const CipherPassword &passwd)
+int MultiVerDatabaseOper::Import(const std::string& filePath, const CipherPassword& passwd)
 {
     if (multiVerNaturalStore_ == nullptr || multiVerData_ == nullptr || commitHistory_ == nullptr ||
         multiVerKvStorage_ == nullptr) {
@@ -53,7 +51,7 @@ int MultiVerDatabaseOper::Import(const std::string &filePath, const CipherPasswo
     return ExecuteImport(filePath, passwd, multiVerNaturalStore_->GetDbProperties());
 }
 
-int MultiVerDatabaseOper::Export(const std::string &filePath, const CipherPassword &passwd) const
+int MultiVerDatabaseOper::Export(const std::string& filePath, const CipherPassword& passwd) const
 {
     if (multiVerNaturalStore_ == nullptr || multiVerData_ == nullptr || commitHistory_ == nullptr ||
         multiVerKvStorage_ == nullptr) {
@@ -62,7 +60,7 @@ int MultiVerDatabaseOper::Export(const std::string &filePath, const CipherPasswo
     return ExecuteExport(filePath, passwd, multiVerNaturalStore_->GetDbProperties());
 }
 
-bool MultiVerDatabaseOper::RekeyPreHandle(const CipherPassword &passwd, int &errCode)
+bool MultiVerDatabaseOper::RekeyPreHandle(const CipherPassword& passwd, int& errCode)
 {
     CipherType cipherType;
     CipherPassword cachePasswd;
@@ -76,7 +74,7 @@ bool MultiVerDatabaseOper::RekeyPreHandle(const CipherPassword &passwd, int &err
     return true;
 }
 
-int MultiVerDatabaseOper::BackupDb(const CipherPassword &passwd) const
+int MultiVerDatabaseOper::BackupDb(const CipherPassword& passwd) const
 {
     std::string filePrefix;
     int errCode = GetCtrlFilePrefix(multiVerNaturalStore_->GetDbProperties(), filePrefix);
@@ -112,7 +110,7 @@ int MultiVerDatabaseOper::CloseStorages()
     return errCode;
 }
 
-int MultiVerDatabaseOper::RekeyPostHandle(const CipherPassword &passwd)
+int MultiVerDatabaseOper::RekeyPostHandle(const CipherPassword& passwd)
 {
     CipherType cipherType;
     CipherPassword oldPasswd;
@@ -126,8 +124,8 @@ int MultiVerDatabaseOper::RekeyPostHandle(const CipherPassword &passwd)
     return RekeyRecover(multiVerNaturalStore_->GetDbProperties());
 }
 
-int MultiVerDatabaseOper::ExportAllDatabases(const std::string &currentDir, const CipherPassword &passwd,
-    const std::string &dbDir) const
+int MultiVerDatabaseOper::ExportAllDatabases(
+    const std::string& currentDir, const CipherPassword& passwd, const std::string& dbDir) const
 {
     int errCode = DBCommon::CreateDirectory(dbDir);
     if (errCode != E_OK) {
@@ -136,12 +134,12 @@ int MultiVerDatabaseOper::ExportAllDatabases(const std::string &currentDir, cons
     CipherType cipherType;
     CipherPassword oldPasswd;
     multiVerNaturalStore_->GetDbPropertyForUpdate().GetPassword(cipherType, oldPasswd);
-    errCode = static_cast<SQLiteMultiVerDataStorage *>(multiVerData_)->RunExportLogic(cipherType, passwd, dbDir);
+    errCode = static_cast<SQLiteMultiVerDataStorage*>(multiVerData_)->RunExportLogic(cipherType, passwd, dbDir);
     if (errCode != E_OK) {
         return errCode;
     }
-    errCode = static_cast<MultiVerNaturalStoreCommitStorage *>(commitHistory_)->RunExportLogic(cipherType,
-        passwd, dbDir);
+    errCode =
+        static_cast<MultiVerNaturalStoreCommitStorage*>(commitHistory_)->RunExportLogic(cipherType, passwd, dbDir);
     if (errCode != E_OK) {
         return errCode;
     }
@@ -159,7 +157,7 @@ int MultiVerDatabaseOper::ExportAllDatabases(const std::string &currentDir, cons
     return E_OK;
 }
 
-int MultiVerDatabaseOper::BackupCurrentDatabase(const ImportFileInfo &info) const
+int MultiVerDatabaseOper::BackupCurrentDatabase(const ImportFileInfo& info) const
 {
     if (multiVerKvStorage_ == nullptr || commitHistory_ == nullptr || multiVerData_ == nullptr) {
         return -E_INVALID_DB;
@@ -183,9 +181,9 @@ int MultiVerDatabaseOper::BackupCurrentDatabase(const ImportFileInfo &info) cons
     CipherPassword passwd;
     multiVerNaturalStore_->GetDbProperties().GetPassword(cipherType, passwd);
 
-    IKvDBMultiVerDataStorage::Property multiVerProp = {dataDir, id, isNeedCreate, cipherType, passwd};
-    IKvDBCommitStorage::Property commitProp = {dataDir, id, isNeedCreate, cipherType, passwd};
-    MultiVerKvDataStorage::Property multiVerKvProp = {dataDir, id, isNeedCreate, cipherType, passwd};
+    IKvDBMultiVerDataStorage::Property multiVerProp = { dataDir, id, isNeedCreate, cipherType, passwd };
+    IKvDBCommitStorage::Property commitProp = { dataDir, id, isNeedCreate, cipherType, passwd };
+    MultiVerKvDataStorage::Property multiVerKvProp = { dataDir, id, isNeedCreate, cipherType, passwd };
 
     errCode = DBCommon::CreateDirectory(info.backupDir);
     if (errCode != E_OK) {
@@ -218,7 +216,7 @@ int MultiVerDatabaseOper::BackupCurrentDatabase(const ImportFileInfo &info) cons
     return E_OK;
 }
 
-int MultiVerDatabaseOper::ImportUnpackedDatabase(const ImportFileInfo &info, const CipherPassword &srcPasswd) const
+int MultiVerDatabaseOper::ImportUnpackedDatabase(const ImportFileInfo& info, const CipherPassword& srcPasswd) const
 {
     // create backup dir
     int errCode = DBCommon::RemoveAllFilesOfDirectory(info.currentDir, false);
@@ -258,7 +256,7 @@ int MultiVerDatabaseOper::ImportPostHandle() const
 }
 
 // private
-int MultiVerDatabaseOper::ImportDatabase(const std::string &dir, const CipherPassword &passwd) const
+int MultiVerDatabaseOper::ImportDatabase(const std::string& dir, const CipherPassword& passwd) const
 {
     if (multiVerKvStorage_ == nullptr || commitHistory_ == nullptr || multiVerData_ == nullptr) {
         return -E_INVALID_DB;
@@ -271,9 +269,9 @@ int MultiVerDatabaseOper::ImportDatabase(const std::string &dir, const CipherPas
     CipherPassword currPasswd;
     multiVerNaturalStore_->GetDbProperties().GetPassword(cipherType, currPasswd);
 
-    IKvDBMultiVerDataStorage::Property multiVerProp = {dataDir, id, true, cipherType, currPasswd};
-    IKvDBCommitStorage::Property commitProp = {dataDir, id, true, cipherType, currPasswd};
-    MultiVerKvDataStorage::Property multiVerKvProp = {dataDir, id, true, cipherType, currPasswd};
+    IKvDBMultiVerDataStorage::Property multiVerProp = { dataDir, id, true, cipherType, currPasswd };
+    IKvDBCommitStorage::Property commitProp = { dataDir, id, true, cipherType, currPasswd };
+    MultiVerKvDataStorage::Property multiVerKvProp = { dataDir, id, true, cipherType, currPasswd };
     int errCode = multiVerData_->ImportDatabase(multiVerProp, dir, passwd);
     if (errCode != E_OK) {
         return errCode;

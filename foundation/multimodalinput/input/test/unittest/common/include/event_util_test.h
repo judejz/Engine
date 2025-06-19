@@ -40,16 +40,14 @@ using namespace Security::AccessToken;
 using Security::AccessToken::AccessTokenID;
 namespace {
 using namespace testing::ext;
-PermissionDef inputDispatchControlPermDef_ = {
-    .permissionName = "ohos.permission.INPUT_CONTROL_DISPATCHING",
+PermissionDef inputDispatchControlPermDef_ = { .permissionName = "ohos.permission.INPUT_CONTROL_DISPATCHING",
     .bundleName = "accesstoken_test",
     .grantMode = 1,
     .label = "label",
     .labelId = 1,
     .description = "test input agent",
     .availableLevel = APL_SYSTEM_CORE,
-    .descriptionId = 1
-};
+    .descriptionId = 1 };
 
 PermissionDef infoManagerTestPermDef_ = {
     .permissionName = "ohos.permission.INPUT_MONITORING",
@@ -62,36 +60,28 @@ PermissionDef infoManagerTestPermDef_ = {
     .descriptionId = 1,
 };
 
-PermissionStateFull infoManagerTestState_ = {
-    .permissionName = "ohos.permission.INPUT_MONITORING",
+PermissionStateFull infoManagerTestState_ = { .permissionName = "ohos.permission.INPUT_MONITORING",
     .isGeneral = true,
     .grantStatus = { PermissionState::PERMISSION_GRANTED },
     .grantFlags = { 1 },
-    .resDeviceID = { "local" }
-};
+    .resDeviceID = { "local" } };
 
-PermissionStateFull inputDispatchControlPermState_ = {
-    .permissionName = "ohos.permission.INPUT_CONTROL_DISPATCHING",
+PermissionStateFull inputDispatchControlPermState_ = { .permissionName = "ohos.permission.INPUT_CONTROL_DISPATCHING",
     .isGeneral = true,
     .grantStatus = { PermissionState::PERMISSION_GRANTED },
     .grantFlags = { 1 },
-    .resDeviceID = { "local" }
-};
+    .resDeviceID = { "local" } };
 
-HapPolicyParams infoManagerTestPolicyPrams_ = {
-    .apl = APL_SYSTEM_CORE,
+HapPolicyParams infoManagerTestPolicyPrams_ = { .apl = APL_SYSTEM_CORE,
     .domain = "test.domain",
-    .permList = { infoManagerTestPermDef_, infoManagerTestPermDef_},
-    .permStateList = { infoManagerTestState_, inputDispatchControlPermState_}
-};
+    .permList = { infoManagerTestPermDef_, infoManagerTestPermDef_ },
+    .permStateList = { infoManagerTestState_, inputDispatchControlPermState_ } };
 
-HapInfoParams infoManagerTestInfoParms_ = {
-    .userID = 1,
+HapInfoParams infoManagerTestInfoParms_ = { .userID = 1,
     .bundleName = "inputManager_test",
     .instIndex = 0,
     .appIDDesc = "InputManagerTest",
-    .isSystemApp = true
-};
+    .isSystemApp = true };
 } // namespace
 enum class TestScene : int32_t {
     NORMAL_TEST = 0,
@@ -107,6 +97,7 @@ enum class RECV_FLAG : uint32_t {
 
 class EventUtilTest final {
     DECLARE_DELAYED_SINGLETON(EventUtilTest);
+
 public:
     DISALLOW_COPY_AND_MOVE(EventUtilTest);
     bool Init();
@@ -116,6 +107,7 @@ public:
     std::string DumpInputEvent(const std::shared_ptr<KeyEvent>& keyEvent);
     bool CompareDump(const std::shared_ptr<PointerEvent>& pointerEvent);
     bool CompareDump(const std::shared_ptr<KeyEvent>& keyEvent);
+
 public:
     inline RECV_FLAG GetRecvFlag()
     {
@@ -125,6 +117,7 @@ public:
     {
         recvFlag_ = flag;
     }
+
 private:
     RECV_FLAG recvFlag_ { RECV_FLAG::RECV_FOCUS };
     std::mutex mutex_;
@@ -177,6 +170,7 @@ public:
     virtual void OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const override;
     virtual void OnInputEvent(std::shared_ptr<AxisEvent> axisEvent) const override {};
     uint64_t GetConsumerThreadId();
+
 private:
     mutable uint64_t threadId_ { 0 };
 };
@@ -214,6 +208,7 @@ public:
         AccessTokenKit::DeleteToken(monitorId_);
         SetSelfTokenID(currentId_);
     }
+
 private:
     uint64_t currentId_ { 0 };
     uint64_t monitorId_ { 0 };

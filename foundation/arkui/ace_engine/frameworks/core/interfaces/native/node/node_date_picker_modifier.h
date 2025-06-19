@@ -22,6 +22,6 @@ namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIDatePickerModifier* GetDatePickerModifier();
 const CJUIDatePickerModifier* GetCJUIDatePickerModifier();
 void SetDatePickerOnDateChange(ArkUINodeHandle node, void* extraParam);
-}
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_NODE_DATE_PICKER_MODIFIER_H

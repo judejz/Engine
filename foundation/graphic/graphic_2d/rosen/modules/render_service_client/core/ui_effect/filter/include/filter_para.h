@@ -44,12 +44,13 @@ public:
         FLY_OUT,
     };
 
-    FilterPara()  = default;
+    FilterPara() = default;
     virtual ~FilterPara() = default;
     ParaType GetParaType()
     {
         return type_;
     }
+
 protected:
     ParaType type_;
 };

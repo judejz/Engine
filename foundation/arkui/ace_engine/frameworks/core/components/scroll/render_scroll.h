@@ -145,7 +145,7 @@ public:
 
     bool IsColReverse() const
     {
-        return  direction_ == FlexDirection::COLUMN_REVERSE;
+        return direction_ == FlexDirection::COLUMN_REVERSE;
     }
 
     virtual bool ReachMaxCount() const

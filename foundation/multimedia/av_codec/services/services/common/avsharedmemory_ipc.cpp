@@ -20,13 +20,13 @@
 #include "buffer/avsharedmemorybase.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVSharedMemoryIPC"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVSharedMemoryIPC" };
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
 using namespace Media;
-int32_t WriteAVSharedMemoryToParcel(const std::shared_ptr<AVSharedMemory> &memory, MessageParcel &parcel)
+int32_t WriteAVSharedMemoryToParcel(const std::shared_ptr<AVSharedMemory>& memory, MessageParcel& parcel)
 {
     std::shared_ptr<Media::AVSharedMemoryBase> baseMem = std::static_pointer_cast<Media::AVSharedMemoryBase>(memory);
     if (baseMem == nullptr) {
@@ -45,7 +45,7 @@ int32_t WriteAVSharedMemoryToParcel(const std::shared_ptr<AVSharedMemory> &memor
     return AVCS_ERR_OK;
 }
 
-std::shared_ptr<AVSharedMemory> ReadAVSharedMemoryFromParcel(MessageParcel &parcel)
+std::shared_ptr<AVSharedMemory> ReadAVSharedMemoryFromParcel(MessageParcel& parcel)
 {
     int32_t fd = parcel.ReadFileDescriptor();
     int32_t size = parcel.ReadInt32();

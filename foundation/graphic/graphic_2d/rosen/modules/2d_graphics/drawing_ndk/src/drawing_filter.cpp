@@ -59,7 +59,7 @@ void OH_Drawing_FilterSetImageFilter(OH_Drawing_Filter* cFliter, OH_Drawing_Imag
         filter->SetImageFilter(nullptr);
         return;
     }
-    filter->SetImageFilter(std::shared_ptr<ImageFilter>{CastToImageFilter(cImageFilter), [](auto p) {}});
+    filter->SetImageFilter(std::shared_ptr<ImageFilter> { CastToImageFilter(cImageFilter), [](auto p) {} });
 }
 
 void OH_Drawing_FilterSetMaskFilter(OH_Drawing_Filter* cFliter, OH_Drawing_MaskFilter* cMaskFilter)
@@ -73,7 +73,7 @@ void OH_Drawing_FilterSetMaskFilter(OH_Drawing_Filter* cFliter, OH_Drawing_MaskF
         filter->SetMaskFilter(nullptr);
         return;
     }
-    filter->SetMaskFilter(std::shared_ptr<MaskFilter>{CastToMaskFilter(cMaskFilter), [](auto p) {}});
+    filter->SetMaskFilter(std::shared_ptr<MaskFilter> { CastToMaskFilter(cMaskFilter), [](auto p) {} });
 }
 
 void OH_Drawing_FilterSetColorFilter(OH_Drawing_Filter* cFliter, OH_Drawing_ColorFilter* cColorFilter)
@@ -87,7 +87,7 @@ void OH_Drawing_FilterSetColorFilter(OH_Drawing_Filter* cFliter, OH_Drawing_Colo
         filter->SetColorFilter(nullptr);
         return;
     }
-    filter->SetColorFilter(std::shared_ptr<ColorFilter>{CastToColorFilter(cColorFilter), [](auto p) {}});
+    filter->SetColorFilter(std::shared_ptr<ColorFilter> { CastToColorFilter(cColorFilter), [](auto p) {} });
 }
 
 void OH_Drawing_FilterGetColorFilter(OH_Drawing_Filter* cFliter, OH_Drawing_ColorFilter* cColorFilter)

@@ -42,7 +42,7 @@ OMX_VIDEO_CODINGTYPE CodingTypeHstToHdi(const std::string& format);
 OMX_COLOR_FORMATTYPE FormatHstToOmx(const VideoPixelFormat format);
 
 uint32_t GetOmxBufferType(const MemoryType& bufMemType, bool isInput);
-template <typename T>
+template<typename T>
 inline void InitHdiParam(T& param, CompVerInfo& verInfo)
 {
     memset_s(&param, sizeof(param), 0x0, sizeof(param));
@@ -50,7 +50,7 @@ inline void InitHdiParam(T& param, CompVerInfo& verInfo)
     param.version = verInfo.compVersion;
 }
 
-template <typename T>
+template<typename T>
 inline void InitOmxParam(T& param, CompVerInfo& verInfo)
 {
     memset_s(&param, sizeof(param), 0x0, sizeof(param));
@@ -58,31 +58,31 @@ inline void InitOmxParam(T& param, CompVerInfo& verInfo)
     param.nVersion = verInfo.compVersion;
 }
 
-template <typename T, typename U>
+template<typename T, typename U>
 inline int32_t HdiSetParameter(T* component, uint32_t paramIndex, U& param)
 {
     return component->SetParameter(component, paramIndex, reinterpret_cast<int8_t*>(&param), sizeof(param));
 }
 
-template <typename T, typename U>
+template<typename T, typename U>
 inline int32_t HdiGetParameter(T* component, uint32_t paramIndex, U& param)
 {
     return component->GetParameter(component, paramIndex, reinterpret_cast<int8_t*>(&param), sizeof(param));
 }
 
-template <typename T, typename U>
+template<typename T, typename U>
 inline int32_t HdiSendCommand(T* component, OMX_COMMANDTYPE cmd, uint32_t param, U&& cmdData)
 {
     return component->SendCommand(component, cmd, param, reinterpret_cast<int8_t*>(&cmdData), sizeof(cmdData));
 }
 
-template <typename T, typename U>
+template<typename T, typename U>
 inline int32_t HdiFillThisBuffer(T* component, U* buffer)
 {
     return component->FillThisBuffer(component, buffer);
 }
 
-template <typename T, typename U>
+template<typename T, typename U>
 inline int32_t HdiEmptyThisBuffer(T* component, U* buffer)
 {
     return component->EmptyThisBuffer(component, buffer);

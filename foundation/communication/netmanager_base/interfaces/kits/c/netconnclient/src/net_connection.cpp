@@ -45,7 +45,7 @@ static int32_t ErrorCodeTrans(int status)
     return ret;
 }
 
-int32_t OH_NetConn_GetAddrInfo(char *host, char *serv, struct addrinfo *hint, struct addrinfo **res, int32_t netId)
+int32_t OH_NetConn_GetAddrInfo(char* host, char* serv, struct addrinfo* hint, struct addrinfo** res, int32_t netId)
 {
     int32_t ret = NETMANAGER_SUCCESS;
     int status = 0;
@@ -81,7 +81,7 @@ int32_t OH_NetConn_GetAddrInfo(char *host, char *serv, struct addrinfo *hint, st
     return ret;
 }
 
-int32_t OH_NetConn_FreeDnsResult(struct addrinfo *res)
+int32_t OH_NetConn_FreeDnsResult(struct addrinfo* res)
 {
     if (res == nullptr) {
         NETMGR_LOG_E("OH_NetConn_FreeDnsResult received invalid parameters");
@@ -93,7 +93,7 @@ int32_t OH_NetConn_FreeDnsResult(struct addrinfo *res)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t OH_NetConn_GetAllNets(NetConn_NetHandleList *netHandleList)
+int32_t OH_NetConn_GetAllNets(NetConn_NetHandleList* netHandleList)
 {
     if (netHandleList == nullptr) {
         NETMGR_LOG_E("OH_NetConn_GetAllNets received invalid parameters");
@@ -109,7 +109,7 @@ int32_t OH_NetConn_GetAllNets(NetConn_NetHandleList *netHandleList)
     return ret;
 }
 
-int32_t OH_NetConn_HasDefaultNet(int32_t *hasDefaultNet)
+int32_t OH_NetConn_HasDefaultNet(int32_t* hasDefaultNet)
 {
     if (hasDefaultNet == nullptr) {
         NETMGR_LOG_E("OH_NetConn_HasDefaultNet received invalid parameters");
@@ -122,7 +122,7 @@ int32_t OH_NetConn_HasDefaultNet(int32_t *hasDefaultNet)
     return ret;
 }
 
-int32_t OH_NetConn_GetDefaultNet(NetConn_NetHandle *netHandle)
+int32_t OH_NetConn_GetDefaultNet(NetConn_NetHandle* netHandle)
 {
     if (netHandle == nullptr) {
         NETMGR_LOG_E("OH_NetConn_GetDefaultNet received invalid parameters");
@@ -138,7 +138,7 @@ int32_t OH_NetConn_GetDefaultNet(NetConn_NetHandle *netHandle)
     return ret;
 }
 
-int32_t OH_NetConn_IsDefaultNetMetered(int32_t *isMetered)
+int32_t OH_NetConn_IsDefaultNetMetered(int32_t* isMetered)
 {
     if (isMetered == nullptr) {
         NETMGR_LOG_E("OH_NetConn_IsDefaultNetMetered received invalid parameters");
@@ -151,7 +151,7 @@ int32_t OH_NetConn_IsDefaultNetMetered(int32_t *isMetered)
     return ret;
 }
 
-int32_t OH_NetConn_GetConnectionProperties(NetConn_NetHandle *netHandle, NetConn_ConnectionProperties *prop)
+int32_t OH_NetConn_GetConnectionProperties(NetConn_NetHandle* netHandle, NetConn_ConnectionProperties* prop)
 {
     if (netHandle == nullptr || prop == nullptr) {
         NETMGR_LOG_E("OH_NetConn_GetConnectionProperties received invalid parameters");
@@ -172,7 +172,7 @@ int32_t OH_NetConn_GetConnectionProperties(NetConn_NetHandle *netHandle, NetConn
     return ret;
 }
 
-int32_t OH_NetConn_GetNetCapabilities(NetConn_NetHandle *netHandle, NetConn_NetCapabilities *netAllCapabilities)
+int32_t OH_NetConn_GetNetCapabilities(NetConn_NetHandle* netHandle, NetConn_NetCapabilities* netAllCapabilities)
 {
     if (netHandle == nullptr || netAllCapabilities == nullptr) {
         NETMGR_LOG_E("OH_NetConn_GetNetCapabilities received invalid parameters");
@@ -193,7 +193,7 @@ int32_t OH_NetConn_GetNetCapabilities(NetConn_NetHandle *netHandle, NetConn_NetC
     return ret;
 }
 
-int32_t OH_NetConn_GetDefaultHttpProxy(NetConn_HttpProxy *httpProxy)
+int32_t OH_NetConn_GetDefaultHttpProxy(NetConn_HttpProxy* httpProxy)
 {
     if (httpProxy == nullptr) {
         NETMGR_LOG_E("OH_NetConn_GetDefaultHttpProxy received invalid parameters");
@@ -229,7 +229,7 @@ int32_t OHOS_NetConn_UnregisterDnsResolver()
     return ret;
 }
 
-int32_t OH_NetConn_BindSocket(int32_t socketFd, NetConn_NetHandle *netHandle)
+int32_t OH_NetConn_BindSocket(int32_t socketFd, NetConn_NetHandle* netHandle)
 {
     if (netHandle == nullptr) {
         NETMGR_LOG_E("OH_NetConn_BindSocket netHandle is NULL");
@@ -251,12 +251,12 @@ int32_t OH_NetConn_BindSocket(int32_t socketFd, NetConn_NetHandle *netHandle)
 static int32_t RegisterErrorCodeTrans(int32_t err)
 {
     switch (err) {
-        case NETMANAGER_SUCCESS:                    // fall through
-        case NETMANAGER_ERR_PERMISSION_DENIED:      // fall through
-        case NETMANAGER_ERR_PARAMETER_ERROR:        // fall through
-        case NETMANAGER_ERR_OPERATION_FAILED:       // fall through
-        case NET_CONN_ERR_CALLBACK_NOT_FOUND:       // fall through
-        case NET_CONN_ERR_SAME_CALLBACK:            // fall through
+        case NETMANAGER_SUCCESS:               // fall through
+        case NETMANAGER_ERR_PERMISSION_DENIED: // fall through
+        case NETMANAGER_ERR_PARAMETER_ERROR:   // fall through
+        case NETMANAGER_ERR_OPERATION_FAILED:  // fall through
+        case NET_CONN_ERR_CALLBACK_NOT_FOUND:  // fall through
+        case NET_CONN_ERR_SAME_CALLBACK:       // fall through
         case NET_CONN_ERR_NET_OVER_MAX_REQUEST_NUM:
             return err;
         default:
@@ -264,8 +264,8 @@ static int32_t RegisterErrorCodeTrans(int32_t err)
     }
 }
 
-int32_t OH_NetConn_RegisterNetConnCallback(NetConn_NetSpecifier *specifier, NetConn_NetConnCallback *netConnCallback,
-                                           uint32_t timeout, uint32_t *callbackId)
+int32_t OH_NetConn_RegisterNetConnCallback(
+    NetConn_NetSpecifier* specifier, NetConn_NetConnCallback* netConnCallback, uint32_t timeout, uint32_t* callbackId)
 {
     if (specifier == nullptr) {
         NETMGR_LOG_E("OH_NetConn_RegisterNetConnCallback specifier is NULL");
@@ -281,12 +281,12 @@ int32_t OH_NetConn_RegisterNetConnCallback(NetConn_NetSpecifier *specifier, NetC
         return NETMANAGER_ERR_PARAMETER_ERROR;
     }
 
-    int32_t ret = NetConnCallbackManager::GetInstance().RegisterNetConnCallback(specifier, netConnCallback, timeout,
-                                                                                callbackId);
+    int32_t ret =
+        NetConnCallbackManager::GetInstance().RegisterNetConnCallback(specifier, netConnCallback, timeout, callbackId);
     return RegisterErrorCodeTrans(ret);
 }
 
-int32_t OH_NetConn_RegisterDefaultNetConnCallback(NetConn_NetConnCallback *netConnCallback, uint32_t *callbackId)
+int32_t OH_NetConn_RegisterDefaultNetConnCallback(NetConn_NetConnCallback* netConnCallback, uint32_t* callbackId)
 {
     if (netConnCallback == nullptr) {
         NETMGR_LOG_E("OH_NetConn_RegisterNetConnCallback netConnCallback is NULL");
@@ -296,8 +296,8 @@ int32_t OH_NetConn_RegisterDefaultNetConnCallback(NetConn_NetConnCallback *netCo
         NETMGR_LOG_E("OH_NetConn_RegisterNetConnCallback callbackId is NULL");
         return NETMANAGER_ERR_PARAMETER_ERROR;
     }
-    int32_t ret = NetConnCallbackManager::GetInstance().RegisterNetConnCallback(nullptr, netConnCallback, 0,
-                                                                                callbackId);
+    int32_t ret =
+        NetConnCallbackManager::GetInstance().RegisterNetConnCallback(nullptr, netConnCallback, 0, callbackId);
     return RegisterErrorCodeTrans(ret);
 }
 
@@ -307,7 +307,7 @@ int32_t OH_NetConn_UnregisterNetConnCallback(uint32_t callBackId)
     return RegisterErrorCodeTrans(ret);
 }
 
-int32_t OH_NetConn_SetAppHttpProxy(NetConn_HttpProxy *httpProxy)
+int32_t OH_NetConn_SetAppHttpProxy(NetConn_HttpProxy* httpProxy)
 {
     if (httpProxy == nullptr) {
         NETMGR_LOG_E("OH_NetConn_SetAppHttpProxy received invalid parameters");
@@ -319,7 +319,7 @@ int32_t OH_NetConn_SetAppHttpProxy(NetConn_HttpProxy *httpProxy)
     return ret;
 }
 
-int32_t OH_NetConn_RegisterAppHttpProxyCallback(OH_NetConn_AppHttpProxyChange appHttpProxyChange, uint32_t *callbackId)
+int32_t OH_NetConn_RegisterAppHttpProxyCallback(OH_NetConn_AppHttpProxyChange appHttpProxyChange, uint32_t* callbackId)
 {
     if (appHttpProxyChange == nullptr) {
         NETMGR_LOG_E("OH_NetConn_RegisterAppHttpProxyCallback received invalid parameters");

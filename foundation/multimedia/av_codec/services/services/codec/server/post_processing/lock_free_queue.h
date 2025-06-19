@@ -23,25 +23,12 @@
 #include <type_traits>
 #include "utils.h"
 
-
 namespace OHOS {
 namespace MediaAVCodec {
 
-enum QueueResult {
-    OK,
-    FULL,
-    EMPTY,
-    INACTIVE,
-    NO_MEMORY
-};
-constexpr size_t QUEUE_RESULT_NUM{5};
-constexpr const char* QUEUE_RESULT_DESCRIPTION[QUEUE_RESULT_NUM]{
-    "OK",
-    "Full",
-    "Empty",
-    "Inactive",
-    "NoMemory"
-};
+enum QueueResult { OK, FULL, EMPTY, INACTIVE, NO_MEMORY };
+constexpr size_t QUEUE_RESULT_NUM { 5 };
+constexpr const char* QUEUE_RESULT_DESCRIPTION[QUEUE_RESULT_NUM] { "OK", "Full", "Empty", "Inactive", "NoMemory" };
 
 /*
     A simple lock free ring buffer queue for 1 producer and 1 consumer
@@ -72,9 +59,9 @@ public:
             AVCODEC_LOGD("Queue %{public}s is inactive", name_.data());
             return QueueResult::INACTIVE;
         }
-        size_t currentTail{0};
-        size_t newTail{0};
-        bool canPush{false};
+        size_t currentTail { 0 };
+        size_t newTail { 0 };
+        bool canPush { false };
         std::unique_lock<std::mutex> lock(canPushMtx_, std::defer_lock);
         do {
             currentTail = tail_.load();
@@ -105,9 +92,9 @@ public:
             AVCODEC_LOGD("Queue %{public}s is inactive", name_.data());
             return QueueResult::INACTIVE;
         }
-        size_t currentHead{0};
-        size_t newHead{0};
-        bool canPop{false};
+        size_t currentHead { 0 };
+        size_t newHead { 0 };
+        bool canPop { false };
         std::unique_lock<std::mutex> lock(canPopMtx_, std::defer_lock);
 
         do {
@@ -160,6 +147,7 @@ public:
     {
         active_.store(true);
     }
+
 private:
     struct Node {
         T data;
@@ -172,22 +160,20 @@ private:
         return data_ != nullptr;
     }
 
-    std::atomic<size_t> head_{0};
-    std::atomic<size_t> tail_{0};
-    std::atomic<bool> active_{true};
-    std::unique_ptr<Node[]> data_{nullptr};
-    static constexpr std::size_t queueSize_{N + 1};
+    std::atomic<size_t> head_ { 0 };
+    std::atomic<size_t> tail_ { 0 };
+    std::atomic<bool> active_ { true };
+    std::unique_ptr<Node[]> data_ { nullptr };
+    static constexpr std::size_t queueSize_ { N + 1 };
     std::mutex canPushMtx_;
     std::mutex canPopMtx_;
     std::condition_variable canPushCv_;
     std::condition_variable canPopCv_;
     std::string name_;
-    static constexpr HiviewDFX::HiLogLabel LABEL{LogLabel("LockFreeQueue")};
+    static constexpr HiviewDFX::HiLogLabel LABEL { LogLabel("LockFreeQueue") };
 };
-
 
 } // namespace MediaAVCodec
 } // namespace OHOS
 
 #endif // AVCODEC_LOCK_FREE_QUEUE_H
-

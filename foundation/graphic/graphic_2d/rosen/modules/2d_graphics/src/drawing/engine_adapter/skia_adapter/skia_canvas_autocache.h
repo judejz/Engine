@@ -48,7 +48,7 @@ public:
     void Init(const SkMatrix& m);
 
     // dfx
-    void ShowDrawResult(const SkRect &bound);
+    void ShowDrawResult(const SkRect& bound);
 
     // skia func
     SkISize getBaseLayerSize() const override
@@ -86,8 +86,8 @@ protected:
     bool onAccessTopLayerPixels(SkPixmap* pixmap) override;
 
     void onDrawVerticesObject(const SkVertices*, SkBlendMode, const SkPaint&) override;
-    void onDrawPatch(const SkPoint cubics[12], const SkColor colors[4], const SkPoint texCoords[4],
-        SkBlendMode, const SkPaint& paint) override;
+    void onDrawPatch(const SkPoint cubics[12], const SkColor colors[4], const SkPoint texCoords[4], SkBlendMode,
+        const SkPaint& paint) override;
     void onDrawPicture(const SkPicture*, const SkMatrix*, const SkPaint*) override;
     void onDrawDrawable(SkDrawable*, const SkMatrix*) override;
     SkImageInfo onImageInfo() const override;
@@ -110,7 +110,10 @@ private:
     void RecordUnsupportOp(const char* name, const SkPaint& paint);
     bool RecordDrawArea(const SkRect& bounds, const SkPaint& paint, const SkMatrix* matrix = nullptr);
     void MergeDrawAreaRects();
-    SkCanvas* proxy() const { return fList[0]; }
+    SkCanvas* proxy() const
+    {
+        return fList[0];
+    }
 
     std::vector<SkRect> drawAreaRects_;
     SkRect unionDrawArea_ = SkRect::MakeEmpty();

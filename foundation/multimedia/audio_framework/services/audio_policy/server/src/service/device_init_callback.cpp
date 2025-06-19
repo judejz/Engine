@@ -23,20 +23,19 @@ namespace AudioStandard {
 using namespace std;
 
 #ifdef FEATURE_DEVICE_MANAGER
-DeviceStatusCallbackImpl::DeviceStatusCallbackImpl()
-    : audioPolicyService_(AudioPolicyService::GetAudioPolicyService())
+DeviceStatusCallbackImpl::DeviceStatusCallbackImpl() : audioPolicyService_(AudioPolicyService::GetAudioPolicyService())
 {
     AUDIO_INFO_LOG("Entered %{public}s", __func__);
 }
 #endif
 
 #ifdef FEATURE_DEVICE_MANAGER
-void DeviceStatusCallbackImpl::OnDeviceChanged(const DistributedHardware::DmDeviceBasicInfo &dmDeviceBasicInfo)
+void DeviceStatusCallbackImpl::OnDeviceChanged(const DistributedHardware::DmDeviceBasicInfo& dmDeviceBasicInfo)
 {
     std::string strDeviceName(dmDeviceBasicInfo.deviceName);
     AUDIO_INFO_LOG("OnDeviceChanged:remote name [%{public}s]", strDeviceName.c_str());
 
-    //OnDeviceChanged listeren did not report networkId information
+    // OnDeviceChanged listeren did not report networkId information
     audioPolicyService_.SetDisplayName(strDeviceName, false);
 }
 #endif

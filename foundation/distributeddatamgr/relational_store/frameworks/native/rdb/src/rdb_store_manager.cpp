@@ -39,7 +39,7 @@
 namespace OHOS {
 namespace NativeRdb {
 using namespace OHOS::Rdb;
-RdbStoreManager &RdbStoreManager::GetInstance()
+RdbStoreManager& RdbStoreManager::GetInstance()
 {
     static RdbStoreManager manager;
     return manager;
@@ -50,12 +50,10 @@ RdbStoreManager::~RdbStoreManager()
     Clear();
 }
 
-RdbStoreManager::RdbStoreManager() : configCache_(BUCKET_MAX_SIZE)
-{
-}
+RdbStoreManager::RdbStoreManager() : configCache_(BUCKET_MAX_SIZE) {}
 
-std::shared_ptr<RdbStore> RdbStoreManager::GetRdbStore(const RdbStoreConfig &config,
-    int &errCode, int version, RdbOpenCallback &openCallback)
+std::shared_ptr<RdbStore> RdbStoreManager::GetRdbStore(
+    const RdbStoreConfig& config, int& errCode, int version, RdbOpenCallback& openCallback)
 {
     if (config.IsVector() && config.GetStorageMode() == StorageMode::MODE_MEMORY) {
         LOG_ERROR("GetRdbStore type not support memory mode.");
@@ -104,7 +102,7 @@ std::shared_ptr<RdbStore> RdbStoreManager::GetRdbStore(const RdbStoreConfig &con
     return rdbStore;
 }
 
-bool RdbStoreManager::IsConfigInvalidChanged(const std::string &path, const RdbStoreConfig &config)
+bool RdbStoreManager::IsConfigInvalidChanged(const std::string& path, const RdbStoreConfig& config)
 {
     Param param = GetSyncParam(config);
     Param tempParam;
@@ -133,7 +131,7 @@ bool RdbStoreManager::IsConfigInvalidChanged(const std::string &path, const RdbS
     return false;
 }
 
-DistributedRdb::RdbSyncerParam RdbStoreManager::GetSyncParam(const RdbStoreConfig &config)
+DistributedRdb::RdbSyncerParam RdbStoreManager::GetSyncParam(const RdbStoreConfig& config)
 {
     DistributedRdb::RdbSyncerParam syncerParam;
     syncerParam.bundleName_ = config.GetBundleName();
@@ -150,7 +148,7 @@ DistributedRdb::RdbSyncerParam RdbStoreManager::GetSyncParam(const RdbStoreConfi
     return syncerParam;
 }
 
-int32_t RdbStoreManager::GetParamFromService(DistributedRdb::RdbSyncerParam &param)
+int32_t RdbStoreManager::GetParamFromService(DistributedRdb::RdbSyncerParam& param)
 {
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
     auto [err, service] = DistributedRdb::RdbManagerImpl::GetInstance().GetRdbService(param);
@@ -181,7 +179,7 @@ void RdbStoreManager::Clear()
     storeCache_.clear();
 }
 
-bool RdbStoreManager::Remove(const std::string &path)
+bool RdbStoreManager::Remove(const std::string& path)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     configCache_.Delete(path);
@@ -197,7 +195,7 @@ bool RdbStoreManager::Remove(const std::string &path)
 }
 
 int RdbStoreManager::ProcessOpenCallback(
-    RdbStore &rdbStore, const RdbStoreConfig &config, int version, RdbOpenCallback &openCallback)
+    RdbStore& rdbStore, const RdbStoreConfig& config, int version, RdbOpenCallback& openCallback)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     int errCode = E_OK;
@@ -235,7 +233,7 @@ int RdbStoreManager::ProcessOpenCallback(
     return openCallback.OnOpen(rdbStore);
 }
 
-bool RdbStoreManager::Delete(const std::string &path)
+bool RdbStoreManager::Delete(const std::string& path)
 {
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
     auto tokens = StringUtils::Split(path, "/");
@@ -259,7 +257,7 @@ bool RdbStoreManager::Delete(const std::string &path)
     return Remove(path);
 }
 
-int RdbStoreManager::SetSecurityLabel(const RdbStoreConfig &config)
+int RdbStoreManager::SetSecurityLabel(const RdbStoreConfig& config)
 {
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM)
     return SecurityPolicy::SetSecurityLabel(config);

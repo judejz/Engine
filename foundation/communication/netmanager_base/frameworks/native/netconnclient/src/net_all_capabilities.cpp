@@ -24,7 +24,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 static constexpr uint32_t MAX_NET_CAP_NUM = 32;
 
-NetAllCapabilities::NetAllCapabilities(const NetAllCapabilities &cap)
+NetAllCapabilities::NetAllCapabilities(const NetAllCapabilities& cap)
 {
     linkUpBandwidthKbps_ = cap.linkUpBandwidthKbps_;
     linkDownBandwidthKbps_ = cap.linkDownBandwidthKbps_;
@@ -32,7 +32,7 @@ NetAllCapabilities::NetAllCapabilities(const NetAllCapabilities &cap)
     bearerTypes_ = cap.bearerTypes_;
 }
 
-NetAllCapabilities &NetAllCapabilities::operator=(const NetAllCapabilities &cap)
+NetAllCapabilities& NetAllCapabilities::operator=(const NetAllCapabilities& cap)
 {
     linkUpBandwidthKbps_ = cap.linkUpBandwidthKbps_;
     linkDownBandwidthKbps_ = cap.linkDownBandwidthKbps_;
@@ -65,7 +65,7 @@ bool NetAllCapabilities::CapsIsNull() const
     return false;
 }
 
-bool NetAllCapabilities::Marshalling(Parcel &parcel) const
+bool NetAllCapabilities::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteUint32(linkUpBandwidthKbps_) || !parcel.WriteUint32(linkDownBandwidthKbps_)) {
         return false;
@@ -101,7 +101,7 @@ bool NetAllCapabilities::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool NetAllCapabilities::Unmarshalling(Parcel &parcel)
+bool NetAllCapabilities::Unmarshalling(Parcel& parcel)
 {
     if (!parcel.ReadUint32(linkUpBandwidthKbps_)) {
         return false;
@@ -141,7 +141,7 @@ bool NetAllCapabilities::Unmarshalling(Parcel &parcel)
     return true;
 }
 
-std::string NetAllCapabilities::ToString(const std::string &tab) const
+std::string NetAllCapabilities::ToString(const std::string& tab) const
 {
     std::string str;
     str.append(tab);
@@ -164,7 +164,7 @@ std::string NetAllCapabilities::ToString(const std::string &tab) const
     return str;
 }
 
-void NetAllCapabilities::ToStrNetCaps(const std::set<NetCap> &netCaps, std::string &str) const
+void NetAllCapabilities::ToStrNetCaps(const std::set<NetCap>& netCaps, std::string& str) const
 {
     str.append("netCaps_ =");
     for (auto netCap : netCaps) {
@@ -213,7 +213,7 @@ void NetAllCapabilities::ToStrNetCaps(const std::set<NetCap> &netCaps, std::stri
     }
 }
 
-void NetAllCapabilities::ToStrNetBearTypes(const std::set<NetBearType> &bearerTypes, std::string &str) const
+void NetAllCapabilities::ToStrNetBearTypes(const std::set<NetBearType>& bearerTypes, std::string& str) const
 {
     str.append("NetBearType =");
     for (auto bearerType : bearerTypes) {

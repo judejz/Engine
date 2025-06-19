@@ -36,7 +36,7 @@ public:
     static void Init();
     static float GetAnimationScale();
     static void SetAnimationScale(float animationScale);
-    static void OnAnimationScaleChangedCallback(const char *key, const char *value, void *context);
+    static void OnAnimationScaleChangedCallback(const char* key, const char* value, void* context);
 
     // return <fraction, isInStartDelay, isFinished, isRepeatFinished> as tuple
     std::tuple<float, bool, bool, bool> GetAnimationFraction(int64_t time);
@@ -80,7 +80,7 @@ private:
     int64_t runningTime_ { 0 };
     bool currentIsReverseCycle_ { false };
     int64_t lastFrameTime_ { -1 };
-    bool isRepeatCallbackEnable_ {false};
+    bool isRepeatCallbackEnable_ { false };
 };
 } // namespace Rosen
 } // namespace OHOS

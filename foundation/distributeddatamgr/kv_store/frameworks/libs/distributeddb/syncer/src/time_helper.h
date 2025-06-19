@@ -39,13 +39,13 @@ public:
 
     // Get current system time
     static Timestamp GetSysCurrentTime();
-    static int GetSysCurrentRawTime(uint64_t &curTime);
+    static int GetSysCurrentRawTime(uint64_t& curTime);
 
     TimeHelper();
     ~TimeHelper();
 
     // Init the TimeHelper
-    int Initialize(const ISyncInterface *inStorage, const std::shared_ptr<Metadata> &inMetadata);
+    int Initialize(const ISyncInterface* inStorage, const std::shared_ptr<Metadata>& inMetadata);
 
     // Get Timestamp when write data into db, export interface;
     Timestamp GetTime();
@@ -59,7 +59,7 @@ public:
     // Get local time
     int SaveLocalTimeOffset(TimeOffset offset);
 
-    void SetSendConfig(const std::string &dstTarget, bool nonBlock, uint32_t timeout, SendConfig &sendConf);
+    void SetSendConfig(const std::string& dstTarget, bool nonBlock, uint32_t timeout, SendConfig& sendConf);
 
     static Timestamp GetMonotonicTime();
 
@@ -69,7 +69,7 @@ private:
     static Timestamp currentIncCount_;
     static const uint64_t MAX_INC_COUNT = 9; // last bit from 0-9
     static std::atomic<Timestamp> lastMonotonicTime_;
-    const ISyncInterface *storage_;
+    const ISyncInterface* storage_;
     std::shared_ptr<Metadata> metadata_;
 };
 } // namespace DistributedDB

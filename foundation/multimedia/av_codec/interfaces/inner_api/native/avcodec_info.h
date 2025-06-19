@@ -76,7 +76,7 @@ struct Range {
     int32_t minVal;
     int32_t maxVal;
     Range() : minVal(0), maxVal(0) {}
-    Range(const int32_t &min, const int32_t &max)
+    Range(const int32_t& min, const int32_t& max)
     {
         if (min <= max) {
             this->minVal = min;
@@ -87,19 +87,19 @@ struct Range {
         }
     }
 
-    Range Create(const int32_t &min, const int32_t &max)
+    Range Create(const int32_t& min, const int32_t& max)
     {
         return Range(min, max);
     }
 
-    Range Intersect(const int32_t &min, const int32_t &max)
+    Range Intersect(const int32_t& min, const int32_t& max)
     {
         int32_t minCmp = this->minVal > min ? this->minVal : min;
         int32_t maxCmp = this->maxVal < max ? this->maxVal : max;
         return this->Create(minCmp, maxCmp);
     }
 
-    Range Intersect(const Range &range)
+    Range Intersect(const Range& range)
     {
         int32_t minCmp = this->minVal > range.minVal ? this->minVal : range.minVal;
         int32_t maxCmp = this->maxVal < range.maxVal ? this->maxVal : range.maxVal;
@@ -124,13 +124,13 @@ struct ImgSize {
 
     ImgSize() : width(0), height(0) {}
 
-    ImgSize(const int32_t &width, const int32_t &height)
+    ImgSize(const int32_t& width, const int32_t& height)
     {
         this->width = width;
         this->height = height;
     }
 
-    bool operator<(const ImgSize &p) const
+    bool operator<(const ImgSize& p) const
     {
         return (width < p.width) || (width == p.width && height < p.height);
     }
@@ -176,8 +176,8 @@ struct LevelParams {
     int32_t maxFrameRate = 0;
     int32_t maxWidth = 0;
     int32_t maxHeight = 0;
-    LevelParams(const int32_t &blockPerSecond, const int32_t &blockPerFrame, const int32_t &frameRate,
-                const int32_t &width, const int32_t height)
+    LevelParams(const int32_t& blockPerSecond, const int32_t& blockPerFrame, const int32_t& frameRate,
+        const int32_t& width, const int32_t height)
     {
         this->maxBlockPerFrame = blockPerFrame;
         this->maxBlockPerSecond = blockPerSecond;
@@ -185,7 +185,7 @@ struct LevelParams {
         this->maxWidth = width;
         this->maxHeight = height;
     }
-    LevelParams(const int32_t &blockPerSecond, const int32_t &blockPerFrame)
+    LevelParams(const int32_t& blockPerSecond, const int32_t& blockPerFrame)
     {
         this->maxBlockPerFrame = blockPerFrame;
         this->maxBlockPerSecond = blockPerSecond;
@@ -194,7 +194,7 @@ struct LevelParams {
 
 class __attribute__((visibility("default"))) AVCodecInfo {
 public:
-    explicit AVCodecInfo(CapabilityData *capabilityData);
+    explicit AVCodecInfo(CapabilityData* capabilityData);
     ~AVCodecInfo();
 
     /**
@@ -269,7 +269,7 @@ public:
      * @version 5.0
      */
     bool IsFeatureSupported(AVCapabilityFeature feature);
-    
+
     /**
      * @brief Get the properties of a specified feature.
      * @param feature Feature enum, refer to {@link AVCapabilityFeature} for details
@@ -278,16 +278,16 @@ public:
      * @since 5.0
      * @version 5.0
      */
-    int32_t GetFeatureProperties(AVCapabilityFeature feature, Format &format);
+    int32_t GetFeatureProperties(AVCapabilityFeature feature, Format& format);
 
 private:
     bool IsFeatureValid(AVCapabilityFeature feature);
-    CapabilityData *data_;
+    CapabilityData* data_;
 };
 
 class __attribute__((visibility("default"))) VideoCaps {
 public:
-    explicit VideoCaps(CapabilityData *capabilityData);
+    explicit VideoCaps(CapabilityData* capabilityData);
     ~VideoCaps();
 
     /**
@@ -464,7 +464,7 @@ public:
     Range GetVideoWidthRangeForHeight(int32_t height);
 
 private:
-    CapabilityData *data_;
+    CapabilityData* data_;
     int32_t blockWidth_;
     int32_t blockHeight_;
     Range horizontalBlockRange_;
@@ -478,19 +478,19 @@ private:
     void UpdateParams();
     void LoadLevelParams();
     void LoadAVCLevelParams();
-    void LoadMPEGLevelParams(const std::string &mime);
-    ImgSize MatchClosestSize(const ImgSize &imgSize);
-    int32_t DivCeil(const int32_t &dividend, const int32_t &divisor);
-    Range DivRange(const Range &range, const int32_t &divisor);
-    void UpdateBlockParams(const int32_t &blockWidth, const int32_t &blockHeight, Range &blockPerFrameRange,
-                           Range &blockPerSecondRange);
+    void LoadMPEGLevelParams(const std::string& mime);
+    ImgSize MatchClosestSize(const ImgSize& imgSize);
+    int32_t DivCeil(const int32_t& dividend, const int32_t& divisor);
+    Range DivRange(const Range& range, const int32_t& divisor);
+    void UpdateBlockParams(
+        const int32_t& blockWidth, const int32_t& blockHeight, Range& blockPerFrameRange, Range& blockPerSecondRange);
 };
 
 constexpr uint32_t MAX_MAP_SIZE = 20;
 
 class __attribute__((visibility("default"))) AudioCaps {
 public:
-    explicit AudioCaps(CapabilityData *capabilityData);
+    explicit AudioCaps(CapabilityData* capabilityData);
     ~AudioCaps();
 
     /**
@@ -560,7 +560,7 @@ public:
     Range GetSupportedComplexity();
 
 private:
-    CapabilityData *data_;
+    CapabilityData* data_;
 };
 
 /**

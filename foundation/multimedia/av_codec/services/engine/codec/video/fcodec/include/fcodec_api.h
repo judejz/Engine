@@ -22,10 +22,10 @@
 #include "codecbase.h"
 
 namespace OHOS::MediaAVCodec {
-extern "C" {  // these functions will be dlsym by avcodec
-int32_t GetCodecCapabilityList(std::vector<CapabilityData> &caps);
+extern "C" { // these functions will be dlsym by avcodec
+int32_t GetCodecCapabilityList(std::vector<CapabilityData>& caps);
 void CreateCodecByName(const std::string& name, std::shared_ptr<CodecBase>& codec);
 }
-}
+} // namespace OHOS::MediaAVCodec
 
 #endif

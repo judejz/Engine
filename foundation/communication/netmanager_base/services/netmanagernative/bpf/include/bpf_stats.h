@@ -45,7 +45,7 @@ public:
      * @param type StatsType traffic data type
      * @return returns total stats
      */
-    int32_t GetTotalStats(uint64_t &stats, StatsType type);
+    int32_t GetTotalStats(uint64_t& stats, StatsType type);
 
     /**
      * Get the Uid Stats
@@ -55,7 +55,7 @@ public:
      * @param uid app uid
      * @return returns uid stats
      */
-    int32_t GetUidStats(uint64_t &stats, StatsType type, uint32_t uid);
+    int32_t GetUidStats(uint64_t& stats, StatsType type, uint32_t uid);
 
     /**
      * Get the Iface Stats
@@ -65,7 +65,7 @@ public:
      * @param interfaceName iface name
      * @return returns iface stats.
      */
-    int32_t GetIfaceStats(uint64_t &stats, StatsType type, const std::string &interfaceName);
+    int32_t GetIfaceStats(uint64_t& stats, StatsType type, const std::string& interfaceName);
 
     /**
      * Get the sim Stats of uid
@@ -73,7 +73,7 @@ public:
      * @param stats Stats data.
      * @return returns 0 for success other as failed.
      */
-    int32_t GetAllSimStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo> &stats);
+    int32_t GetAllSimStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo>& stats);
 
     /**
      * Get the Iface with uid Stats
@@ -81,7 +81,7 @@ public:
      * @param stats Stats data.
      * @return returns 0 for success other as failed.
      */
-    int32_t GetAllStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo> &stats);
+    int32_t GetAllStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo>& stats);
 
     /**
      * Delete the Iface Stats with uid
@@ -89,12 +89,12 @@ public:
      * @param uid the uid of application
      * @return returns 0 for success other as failed.
      */
-    int32_t DeleteStatsInfo(const std::string &path, uint32_t uid);
+    int32_t DeleteStatsInfo(const std::string& path, uint32_t uid);
 
-    int32_t GetCookieStats(uint64_t &stats, StatsType statsType, uint64_t cookie);
+    int32_t GetCookieStats(uint64_t& stats, StatsType statsType, uint64_t cookie);
 
 private:
-    static int32_t GetNumberFromStatsValue(uint64_t &stats, StatsType statsType, const stats_value &value);
+    static int32_t GetNumberFromStatsValue(uint64_t& stats, StatsType statsType, const stats_value& value);
 };
 } // namespace OHOS::NetManagerStandard
 #endif // BPF_STATS_H

@@ -38,7 +38,7 @@ public:
     }
     virtual ~NetDiagCallbackStubTest() = default;
 
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override
+    int32_t OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override
     {
         NETNATIVE_LOGI("Stub call start, code:[%{public}d]", code);
         std::u16string myDescriptor = NetsysNative::NetDiagCallbackStub::GetDescriptor();
@@ -59,7 +59,7 @@ public:
         NETNATIVE_LOGI("Stub default case, need check");
         return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
     }
-    int32_t OnNotifyPingResult(const NetsysNative::NetDiagPingResult &pingResult) override
+    int32_t OnNotifyPingResult(const NetsysNative::NetDiagPingResult& pingResult) override
     {
         g_waitPingSync = false;
         NETNATIVE_LOGI(
@@ -70,10 +70,10 @@ public:
     }
 
 private:
-    using NetDiagCallbackFunc = int32_t (NetDiagCallbackStubTest::*)(MessageParcel &, MessageParcel &);
+    using NetDiagCallbackFunc = int32_t (NetDiagCallbackStubTest::*)(MessageParcel&, MessageParcel&);
 
 private:
-    int32_t CmdNotifyPingResult(MessageParcel &data, MessageParcel &reply)
+    int32_t CmdNotifyPingResult(MessageParcel& data, MessageParcel& reply)
     {
         NETNATIVE_LOGI("CmdNotifyPingResult received CmdNotifyPingResult");
 

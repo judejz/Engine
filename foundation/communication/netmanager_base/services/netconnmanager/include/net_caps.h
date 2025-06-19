@@ -27,9 +27,9 @@ class NetCaps {
 public:
     NetCaps() = default;
     ~NetCaps() = default;
-    explicit NetCaps(const std::set<NetCap> &caps);
+    explicit NetCaps(const std::set<NetCap>& caps);
 
-    bool operator==(const NetCaps &netCaps) const;
+    bool operator==(const NetCaps& netCaps) const;
 
     /**
      * Determine if a NetCap is valid or not
@@ -67,7 +67,7 @@ public:
      * @param cap Netcaps to check
      * @return bool NetCaps exist or not
      */
-    bool HasNetCaps(const std::set<NetCap> &caps) const;
+    bool HasNetCaps(const std::set<NetCap>& caps) const;
 
     /**
      * Restorage all Netcap to a std::set<NetCap>
@@ -77,7 +77,7 @@ public:
     std::set<NetCap> ToSet() const;
 
 private:
-    uint32_t caps_{0};
+    uint32_t caps_ { 0 };
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

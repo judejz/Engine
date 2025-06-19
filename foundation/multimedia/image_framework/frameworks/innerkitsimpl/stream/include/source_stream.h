@@ -24,7 +24,7 @@ namespace OHOS {
 namespace Media {
 class SourceStream : public ImagePlugin::InputDataStream {
 public:
-    virtual uint32_t UpdateData(const uint8_t *data, uint32_t size, bool isCompleted)
+    virtual uint32_t UpdateData(const uint8_t* data, uint32_t size, bool isCompleted)
     {
         return ERR_IMAGE_DATA_UNSUPPORT;
     }

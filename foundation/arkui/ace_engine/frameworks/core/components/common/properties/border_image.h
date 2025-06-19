@@ -150,6 +150,7 @@ public:
 
     std::optional<BorderImageEdge> borderImageStart_;
     std::optional<BorderImageEdge> borderImageEnd_;
+
 private:
     std::string src_;
     BorderImageEdge borderImageLeft_;

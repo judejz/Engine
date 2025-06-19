@@ -321,10 +321,8 @@ const std::unordered_map<std::string, void (*)(const std::string&, const double&
                     for (const auto& offset : offsets) {
                         matrix.push_back(StringUtils::StringToDouble(offset));
                     }
-                    Matrix4 m(matrix[0], matrix[4], matrix[8], matrix[12],
-                              matrix[1], matrix[5], matrix[9], matrix[13],
-                              matrix[2], matrix[6], matrix[10], matrix[14],
-                              matrix[3], matrix[7], matrix[11], matrix[15]);
+                    Matrix4 m(matrix[0], matrix[4], matrix[8], matrix[12], matrix[1], matrix[5], matrix[9], matrix[13],
+                        matrix[2], matrix[6], matrix[10], matrix[14], matrix[3], matrix[7], matrix[11], matrix[15]);
                     convertor.AddKeyframe(AnimationType::MATRIX_3D, time, m);
                 }
             } },

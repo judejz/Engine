@@ -39,7 +39,7 @@ enum SaSdkAudioVolumeType {
  */
 class AudioSaSdk {
 public:
-    static AudioSaSdk *GetInstance();
+    static AudioSaSdk* GetInstance();
 
     AudioSaSdk();
 
@@ -54,6 +54,6 @@ public:
      */
     bool IsStreamActive(SaSdkAudioVolumeType volumeType);
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
-#endif  // AUDIO_SASDK_H
+} // namespace AudioStandard
+} // namespace OHOS
+#endif // AUDIO_SASDK_H

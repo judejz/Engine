@@ -47,17 +47,17 @@
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    static constexpr int32_t VOLUME_SHIFT_NUMBER = 16; // 1 >> 16 = 65536, max volume
-    static constexpr int64_t RECORD_DELAY_TIME = 4000000; // 4ms
-    static constexpr int64_t RECORD_VOIP_DELAY_TIME = 10000000; // 10ms
-    static constexpr int64_t MAX_SPAN_DURATION_IN_NANO = 100000000; // 100ms
-    static constexpr int64_t DELAY_STOP_HDI_TIME = 10000000000; // 10s
-    static constexpr int64_t WAIT_CLIENT_STANDBY_TIME_NS = 1000000000; // 1s
-    static constexpr int64_t DELAY_STOP_HDI_TIME_FOR_ZERO_VOLUME = 4000000000; // 4s
-    static constexpr int32_t SLEEP_TIME_IN_DEFAULT = 400; // 400ms
-    static constexpr int64_t DELTA_TO_REAL_READ_START_TIME = 0; // 0ms
-    const uint16_t GET_MAX_AMPLITUDE_FRAMES_THRESHOLD = 40;
-}
+static constexpr int32_t VOLUME_SHIFT_NUMBER = 16;                         // 1 >> 16 = 65536, max volume
+static constexpr int64_t RECORD_DELAY_TIME = 4000000;                      // 4ms
+static constexpr int64_t RECORD_VOIP_DELAY_TIME = 10000000;                // 10ms
+static constexpr int64_t MAX_SPAN_DURATION_IN_NANO = 100000000;            // 100ms
+static constexpr int64_t DELAY_STOP_HDI_TIME = 10000000000;                // 10s
+static constexpr int64_t WAIT_CLIENT_STANDBY_TIME_NS = 1000000000;         // 1s
+static constexpr int64_t DELAY_STOP_HDI_TIME_FOR_ZERO_VOLUME = 4000000000; // 4s
+static constexpr int32_t SLEEP_TIME_IN_DEFAULT = 400;                      // 400ms
+static constexpr int64_t DELTA_TO_REAL_READ_START_TIME = 0;                // 0ms
+const uint16_t GET_MAX_AMPLITUDE_FRAMES_THRESHOLD = 40;
+} // namespace
 
 static enum HdiAdapterFormat ConvertToHdiAdapterFormat(AudioSampleFormat format)
 {
@@ -89,26 +89,27 @@ public:
     virtual ~MockCallbacks() = default;
     void OnStatusUpdate(IOperation operation) override;
     int32_t OnWriteData(size_t length) override;
+
 private:
     uint32_t streamIndex_ = 0;
 };
 
 class AudioEndpointInner : public AudioEndpoint {
 public:
-    AudioEndpointInner(EndpointType type, uint64_t id, const AudioProcessConfig &clientConfig);
+    AudioEndpointInner(EndpointType type, uint64_t id, const AudioProcessConfig& clientConfig);
     ~AudioEndpointInner();
 
-    bool Config(const DeviceInfo &deviceInfo) override;
+    bool Config(const DeviceInfo& deviceInfo) override;
     bool StartDevice();
     void HandleStartDeviceFailed();
     bool StopDevice();
 
     // when audio process start.
-    int32_t OnStart(IAudioProcessStream *processStream) override;
+    int32_t OnStart(IAudioProcessStream* processStream) override;
     // when audio process pause.
-    int32_t OnPause(IAudioProcessStream *processStream) override;
+    int32_t OnPause(IAudioProcessStream* processStream) override;
     // when audio process request update handle info.
-    int32_t OnUpdateHandleInfo(IAudioProcessStream *processStream) override;
+    int32_t OnUpdateHandleInfo(IAudioProcessStream* processStream) override;
 
     /**
      * Call LinkProcessStream when first create process or link other process with this endpoint.
@@ -118,15 +119,14 @@ public:
      *   case3: endpointStatus_ = IDEL, link not running process; IDEL-->IDEL
      *   case4: endpointStatus_ = IDEL, link running process; IDEL-->STARTING-->RUNNING
      *   case5: endpointStatus_ = RUNNING; RUNNING-->RUNNING
-    */
-    int32_t LinkProcessStream(IAudioProcessStream *processStream) override;
-    void LinkProcessStreamExt(IAudioProcessStream *processStream,
-    const std::shared_ptr<OHAudioBuffer>& processBuffer);
-    int32_t UnlinkProcessStream(IAudioProcessStream *processStream) override;
+     */
+    int32_t LinkProcessStream(IAudioProcessStream* processStream) override;
+    void LinkProcessStreamExt(IAudioProcessStream* processStream, const std::shared_ptr<OHAudioBuffer>& processBuffer);
+    int32_t UnlinkProcessStream(IAudioProcessStream* processStream) override;
 
-    int32_t GetPreferBufferInfo(uint32_t &totalSizeInframe, uint32_t &spanSizeInframe) override;
+    int32_t GetPreferBufferInfo(uint32_t& totalSizeInframe, uint32_t& spanSizeInframe) override;
 
-    void Dump(std::string &dumpString) override;
+    void Dump(std::string& dumpString) override;
 
     std::string GetEndpointName() override;
     EndpointType GetEndpointType() override
@@ -135,7 +135,7 @@ public:
     }
     int32_t SetVolume(AudioStreamType streamType, float volume) override;
 
-    int32_t ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer) override;
+    int32_t ResolveBuffer(std::shared_ptr<OHAudioBuffer>& buffer) override;
 
     std::shared_ptr<OHAudioBuffer> GetBuffer() override
     {
@@ -153,7 +153,7 @@ public:
 
     void Release() override;
 
-    DeviceInfo &GetDeviceInfo() override
+    DeviceInfo& GetDeviceInfo() override
     {
         return deviceInfo_;
     }
@@ -168,46 +168,46 @@ public:
 
 private:
     AudioProcessConfig GetInnerCapConfig();
-    void MixToDupStream(const std::vector<AudioStreamData> &srcDataList);
-    bool ConfigInputPoint(const DeviceInfo &deviceInfo);
-    int32_t PrepareDeviceBuffer(const DeviceInfo &deviceInfo);
-    int32_t GetAdapterBufferInfo(const DeviceInfo &deviceInfo);
+    void MixToDupStream(const std::vector<AudioStreamData>& srcDataList);
+    bool ConfigInputPoint(const DeviceInfo& deviceInfo);
+    int32_t PrepareDeviceBuffer(const DeviceInfo& deviceInfo);
+    int32_t GetAdapterBufferInfo(const DeviceInfo& deviceInfo);
     void ReSyncPosition();
     void RecordReSyncPosition();
     void InitAudiobuffer(bool resetReadWritePos);
-    void ProcessData(const std::vector<AudioStreamData> &srcDataList, const AudioStreamData &dstData);
-    void ProcessSingleData(const AudioStreamData &srcData, const AudioStreamData &dstData);
+    void ProcessData(const std::vector<AudioStreamData>& srcDataList, const AudioStreamData& dstData);
+    void ProcessSingleData(const AudioStreamData& srcData, const AudioStreamData& dstData);
     void HandleZeroVolumeCheckEvent();
-    void HandleRendererDataParams(const AudioStreamData &srcData, const AudioStreamData &dstData);
-    int32_t HandleCapturerDataParams(const BufferDesc &writeBuf, const BufferDesc &readBuf,
-        const BufferDesc &convertedBuffer);
+    void HandleRendererDataParams(const AudioStreamData& srcData, const AudioStreamData& dstData);
+    int32_t HandleCapturerDataParams(
+        const BufferDesc& writeBuf, const BufferDesc& readBuf, const BufferDesc& convertedBuffer);
     void ZeroVolumeCheck(const int32_t vol);
     int64_t GetPredictNextReadTime(uint64_t posInFrame);
     int64_t GetPredictNextWriteTime(uint64_t posInFrame);
-    bool PrepareNextLoop(uint64_t curWritePos, int64_t &wakeUpTime);
-    bool RecordPrepareNextLoop(uint64_t curReadPos, int64_t &wakeUpTime);
+    bool PrepareNextLoop(uint64_t curWritePos, int64_t& wakeUpTime);
+    bool RecordPrepareNextLoop(uint64_t curReadPos, int64_t& wakeUpTime);
 
     /**
      * @brief Get the current read position in frame and the read-time with it.
      *
      * @param frames the read position in frame
      * @param nanoTime the time in nanosecond when device-sink start read the buffer
-    */
-    bool GetDeviceHandleInfo(uint64_t &frames, int64_t &nanoTime);
+     */
+    bool GetDeviceHandleInfo(uint64_t& frames, int64_t& nanoTime);
     int32_t GetProcLastWriteDoneInfo(const std::shared_ptr<OHAudioBuffer> processBuffer, uint64_t curWriteFrame,
-        uint64_t &proHandleFrame, int64_t &proHandleTime);
+        uint64_t& proHandleFrame, int64_t& proHandleTime);
 
     void CheckStandBy();
     bool IsAnyProcessRunning();
     bool CheckAllBufferReady(int64_t checkTime, uint64_t curWritePos);
     bool ProcessToEndpointDataHandle(uint64_t curWritePos);
-    void GetAllReadyProcessData(std::vector<AudioStreamData> &audioDataList);
+    void GetAllReadyProcessData(std::vector<AudioStreamData>& audioDataList);
 
     std::string GetStatusStr(EndpointStatus status);
 
-    int32_t WriteToSpecialProcBuf(const std::shared_ptr<OHAudioBuffer> &procBuf, const BufferDesc &readBuf,
-        const BufferDesc &convertedBuffer);
-    void WriteToProcessBuffers(const BufferDesc &readBuf);
+    int32_t WriteToSpecialProcBuf(
+        const std::shared_ptr<OHAudioBuffer>& procBuf, const BufferDesc& readBuf, const BufferDesc& convertedBuffer);
+    void WriteToProcessBuffers(const BufferDesc& readBuf);
     int32_t ReadFromEndpoint(uint64_t curReadPos);
     bool KeepWorkloopRunning();
 
@@ -218,28 +218,25 @@ private:
     void AsyncGetPosTime();
     bool DelayStopDevice();
 
-    IMmapAudioRendererSink *GetFastSink(const DeviceInfo &deviceInfo, EndpointType type);
-    IMmapAudioCapturerSource *GetFastSource(const std::string &networkId, EndpointType type, IAudioSourceAttr &attr);
+    IMmapAudioRendererSink* GetFastSink(const DeviceInfo& deviceInfo, EndpointType type);
+    IMmapAudioCapturerSource* GetFastSource(const std::string& networkId, EndpointType type, IAudioSourceAttr& attr);
 
     void InitLatencyMeasurement();
     void DeinitLatencyMeasurement();
-    void CheckPlaySignal(uint8_t *buffer, size_t bufferSize);
-    void CheckRecordSignal(uint8_t *buffer, size_t bufferSize);
+    void CheckPlaySignal(uint8_t* buffer, size_t bufferSize);
+    void CheckRecordSignal(uint8_t* buffer, size_t bufferSize);
 
-    void CheckUpdateState(char *frame, uint64_t replyBytes);
+    void CheckUpdateState(char* frame, uint64_t replyBytes);
 
     void ProcessUpdateAppsUidForPlayback();
     void ProcessUpdateAppsUidForRecord();
+
 private:
-    static constexpr int64_t ONE_MILLISECOND_DURATION = 1000000; // 1ms
+    static constexpr int64_t ONE_MILLISECOND_DURATION = 1000000;   // 1ms
     static constexpr int64_t THREE_MILLISECOND_DURATION = 3000000; // 3ms
-    static constexpr int64_t WRITE_TO_HDI_AHEAD_TIME = -1000000; // ahead 1ms
-    static constexpr int32_t UPDATE_THREAD_TIMEOUT = 1000; // 1000ms
-    enum ThreadStatus : uint32_t {
-        WAITTING = 0,
-        SLEEPING,
-        INRUNNING
-    };
+    static constexpr int64_t WRITE_TO_HDI_AHEAD_TIME = -1000000;   // ahead 1ms
+    static constexpr int32_t UPDATE_THREAD_TIMEOUT = 1000;         // 1000ms
+    enum ThreadStatus : uint32_t { WAITTING = 0, SLEEPING, INRUNNING };
     enum FastSinkType {
         NONE_FAST_SINK = 0,
         FAST_SINK_TYPE_NORMAL,
@@ -259,7 +256,7 @@ private:
     EndpointType endpointType_;
     int32_t id_ = 0;
     std::mutex listLock_;
-    std::vector<IAudioProcessStream *> processList_;
+    std::vector<IAudioProcessStream*> processList_;
     std::vector<std::shared_ptr<OHAudioBuffer>> processBufferList_;
     AudioProcessConfig clientConfig_;
 
@@ -272,11 +269,11 @@ private:
     std::shared_ptr<MockCallbacks> dupStreamCallback_ = nullptr;
     std::shared_ptr<IRendererStream> dupStream_ = nullptr;
     size_t dupBufferSize_ = 0;
-    std::unique_ptr<uint8_t []> dupBuffer_ = nullptr;
-    FILE *dumpC2SDup_ = nullptr; // client to server inner-cap dump file
+    std::unique_ptr<uint8_t[]> dupBuffer_ = nullptr;
+    FILE* dumpC2SDup_ = nullptr; // client to server inner-cap dump file
 
-    IMmapAudioRendererSink *fastSink_ = nullptr;
-    IMmapAudioCapturerSource *fastSource_ = nullptr;
+    IMmapAudioRendererSink* fastSink_ = nullptr;
+    IMmapAudioCapturerSource* fastSource_ = nullptr;
     FastSinkType fastSinkType_ = NONE_FAST_SINK;
     FastSourceType fastSourceType_ = NONE_FAST_SOURCE;
 
@@ -312,8 +309,8 @@ private:
 
     bool isDeviceRunningInIdel_ = true; // will call start sink when linked.
     bool needReSyncPosition_ = true;
-    FILE *dumpDcp_ = nullptr;
-    FILE *dumpHdi_ = nullptr;
+    FILE* dumpDcp_ = nullptr;
+    FILE* dumpHdi_ = nullptr;
 
     bool isSupportAbsVolume_ = false;
 
@@ -332,23 +329,23 @@ private:
     bool isVolumeAlreadyZero_ = false;
 };
 
-std::string AudioEndpoint::GenerateEndpointKey(DeviceInfo &deviceInfo, int32_t endpointFlag)
+std::string AudioEndpoint::GenerateEndpointKey(DeviceInfo& deviceInfo, int32_t endpointFlag)
 {
     // All primary sinks share one endpoint
     int32_t endpointId = 0;
     if (deviceInfo.deviceType == DEVICE_TYPE_BLUETOOTH_A2DP) {
         endpointId = deviceInfo.deviceId;
     }
-    return deviceInfo.networkId + "_" + std::to_string(endpointId) + "_" +
-        std::to_string(deviceInfo.deviceRole) + "_" + std::to_string(endpointFlag);
+    return deviceInfo.networkId + "_" + std::to_string(endpointId) + "_" + std::to_string(deviceInfo.deviceRole) + "_" +
+           std::to_string(endpointFlag);
 }
 
-std::shared_ptr<AudioEndpoint> AudioEndpoint::CreateEndpoint(EndpointType type, uint64_t id,
-    const AudioProcessConfig &clientConfig, const DeviceInfo &deviceInfo)
+std::shared_ptr<AudioEndpoint> AudioEndpoint::CreateEndpoint(
+    EndpointType type, uint64_t id, const AudioProcessConfig& clientConfig, const DeviceInfo& deviceInfo)
 {
     std::shared_ptr<AudioEndpoint> audioEndpoint = nullptr;
     if (type == EndpointType::TYPE_INDEPENDENT && deviceInfo.deviceRole != INPUT_DEVICE &&
-         deviceInfo.networkId == LOCAL_NETWORK_ID) {
+        deviceInfo.networkId == LOCAL_NETWORK_ID) {
         audioEndpoint = std::make_shared<AudioEndpointSeparate>(type, id, clientConfig.streamType);
     } else {
         audioEndpoint = std::make_shared<AudioEndpointInner>(type, id, clientConfig);
@@ -362,8 +359,8 @@ std::shared_ptr<AudioEndpoint> AudioEndpoint::CreateEndpoint(EndpointType type, 
     return audioEndpoint;
 }
 
-AudioEndpointInner::AudioEndpointInner(EndpointType type, uint64_t id,
-    const AudioProcessConfig &clientConfig) : endpointType_(type), id_(id), clientConfig_(clientConfig)
+AudioEndpointInner::AudioEndpointInner(EndpointType type, uint64_t id, const AudioProcessConfig& clientConfig)
+    : endpointType_(type), id_(id), clientConfig_(clientConfig)
 {
     AUDIO_INFO_LOG("AudioEndpoint type:%{public}d", endpointType_);
 }
@@ -379,7 +376,7 @@ int32_t AudioEndpointInner::SetVolume(AudioStreamType streamType, float volume)
     return SUCCESS;
 }
 
-int32_t AudioEndpointInner::ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer)
+int32_t AudioEndpointInner::ResolveBuffer(std::shared_ptr<OHAudioBuffer>& buffer)
 {
     return SUCCESS;
 }
@@ -449,7 +446,8 @@ int32_t AudioEndpointInner::InitDupStream()
     // eg: /data/local/tmp/LocalDevice6_0_48000_2_1_c2s_dup.pcm
     AudioStreamInfo tempInfo = processConfig.streamInfo;
     std::string dupDumpName = GetEndpointName() + "_" + std::to_string(tempInfo.samplingRate) + "_" +
-        std::to_string(tempInfo.channels) + "_" + std::to_string(tempInfo.format) + "_c2s_dup.pcm";
+                              std::to_string(tempInfo.channels) + "_" + std::to_string(tempInfo.format) +
+                              "_c2s_dup.pcm";
     DumpFileUtil::OpenDumpFile(DUMP_SERVER_PARA, dupDumpName, &dumpC2SDup_);
 
     AUDIO_INFO_LOG("Dup Renderer %{public}d with Endpoint status: %{public}s", dupStreamIndex_,
@@ -459,8 +457,8 @@ int32_t AudioEndpointInner::InitDupStream()
     // buffer init
     dupBufferSize_ = dstSpanSizeInframe_ * dstByteSizePerFrame_; // each
     CHECK_AND_RETURN_RET_LOG(dupBufferSize_ < dstAudioBuffer_->GetDataSize(), ERR_OPERATION_FAILED, "Init buffer fail");
-    dupBuffer_ = std::make_unique<uint8_t []>(dupBufferSize_);
-    ret = memset_s(reinterpret_cast<void *>(dupBuffer_.get()), dupBufferSize_, 0, dupBufferSize_);
+    dupBuffer_ = std::make_unique<uint8_t[]>(dupBufferSize_);
+    ret = memset_s(reinterpret_cast<void*>(dupBuffer_.get()), dupBufferSize_, 0, dupBufferSize_);
     if (ret != EOK) {
         AUDIO_WARNING_LOG("memset buffer fail, ret %{public}d", ret);
     }
@@ -572,7 +570,7 @@ AudioEndpointInner::~AudioEndpointInner()
     AUDIO_INFO_LOG("~AudioEndpoint()");
 }
 
-void AudioEndpointInner::Dump(std::string &dumpString)
+void AudioEndpointInner::Dump(std::string& dumpString)
 {
     // dump endpoint stream info
     dumpString += "Endpoint stream info:\n";
@@ -599,7 +597,7 @@ void AudioEndpointInner::Dump(std::string &dumpString)
     dumpString += "\n";
 }
 
-bool AudioEndpointInner::ConfigInputPoint(const DeviceInfo &deviceInfo)
+bool AudioEndpointInner::ConfigInputPoint(const DeviceInfo& deviceInfo)
 {
     AUDIO_INFO_LOG("ConfigInputPoint enter.");
     IAudioSourceAttr attr = {};
@@ -650,8 +648,8 @@ bool AudioEndpointInner::ConfigInputPoint(const DeviceInfo &deviceInfo)
     return true;
 }
 
-IMmapAudioCapturerSource *AudioEndpointInner::GetFastSource(const std::string &networkId, EndpointType type,
-    IAudioSourceAttr &attr)
+IMmapAudioCapturerSource* AudioEndpointInner::GetFastSource(
+    const std::string& networkId, EndpointType type, IAudioSourceAttr& attr)
 {
     AUDIO_INFO_LOG("Network id %{public}s, endpoint type %{public}d", networkId.c_str(), type);
     if (networkId != LOCAL_NETWORK_ID) {
@@ -674,19 +672,15 @@ IMmapAudioCapturerSource *AudioEndpointInner::GetFastSource(const std::string &n
     return nullptr;
 }
 
-bool AudioEndpointInner::Config(const DeviceInfo &deviceInfo)
+bool AudioEndpointInner::Config(const DeviceInfo& deviceInfo)
 {
     AUDIO_INFO_LOG("Config enter, deviceRole %{public}d.", deviceInfo.deviceRole);
     deviceInfo_ = deviceInfo;
     bool res = deviceInfo_.audioStreamInfo.CheckParams();
     CHECK_AND_RETURN_RET_LOG(res, false, "samplingRate or channels size is 0");
 
-    dstStreamInfo_ = {
-        *deviceInfo.audioStreamInfo.samplingRate.rbegin(),
-        deviceInfo.audioStreamInfo.encoding,
-        deviceInfo.audioStreamInfo.format,
-        *deviceInfo.audioStreamInfo.channels.rbegin()
-    };
+    dstStreamInfo_ = { *deviceInfo.audioStreamInfo.samplingRate.rbegin(), deviceInfo.audioStreamInfo.encoding,
+        deviceInfo.audioStreamInfo.format, *deviceInfo.audioStreamInfo.channels.rbegin() };
     dstStreamInfo_.channelLayout = deviceInfo.audioStreamInfo.channelLayout;
 
     if (deviceInfo.deviceRole == INPUT_DEVICE) {
@@ -698,8 +692,8 @@ bool AudioEndpointInner::Config(const DeviceInfo &deviceInfo)
 
     IAudioSinkAttr attr = {};
     attr.adapterName = deviceInfo.networkId == LOCAL_NETWORK_ID ? "primary" : "remote";
-    attr.sampleRate = dstStreamInfo_.samplingRate; // 48000hz
-    attr.channel = dstStreamInfo_.channels; // STEREO = 2
+    attr.sampleRate = dstStreamInfo_.samplingRate;                  // 48000hz
+    attr.channel = dstStreamInfo_.channels;                         // STEREO = 2
     attr.format = ConvertToHdiAdapterFormat(dstStreamInfo_.format); // SAMPLE_S16LE = 1
     attr.deviceNetworkId = deviceInfo.networkId.c_str();
     attr.deviceType = static_cast<int32_t>(deviceInfo.deviceType);
@@ -735,7 +729,7 @@ bool AudioEndpointInner::Config(const DeviceInfo &deviceInfo)
     return true;
 }
 
-IMmapAudioRendererSink *AudioEndpointInner::GetFastSink(const DeviceInfo &deviceInfo, EndpointType type)
+IMmapAudioRendererSink* AudioEndpointInner::GetFastSink(const DeviceInfo& deviceInfo, EndpointType type)
 {
     AUDIO_INFO_LOG("Network id %{public}s, endpoint type %{public}d", deviceInfo.networkId.c_str(), type);
     if (deviceInfo.networkId != LOCAL_NETWORK_ID) {
@@ -761,19 +755,18 @@ IMmapAudioRendererSink *AudioEndpointInner::GetFastSink(const DeviceInfo &device
     return nullptr;
 }
 
-int32_t AudioEndpointInner::GetAdapterBufferInfo(const DeviceInfo &deviceInfo)
+int32_t AudioEndpointInner::GetAdapterBufferInfo(const DeviceInfo& deviceInfo)
 {
     int32_t ret = 0;
     AUDIO_INFO_LOG("GetAdapterBufferInfo enter, deviceRole %{public}d.", deviceInfo.deviceRole);
     if (deviceInfo.deviceRole == INPUT_DEVICE) {
-        CHECK_AND_RETURN_RET_LOG(fastSource_ != nullptr, ERR_INVALID_HANDLE,
-            "fast source is null.");
-        ret = fastSource_->GetMmapBufferInfo(dstBufferFd_, dstTotalSizeInframe_, dstSpanSizeInframe_,
-        dstByteSizePerFrame_);
+        CHECK_AND_RETURN_RET_LOG(fastSource_ != nullptr, ERR_INVALID_HANDLE, "fast source is null.");
+        ret = fastSource_->GetMmapBufferInfo(
+            dstBufferFd_, dstTotalSizeInframe_, dstSpanSizeInframe_, dstByteSizePerFrame_);
     } else {
         CHECK_AND_RETURN_RET_LOG(fastSink_ != nullptr, ERR_INVALID_HANDLE, "fast sink is null.");
-        ret = fastSink_->GetMmapBufferInfo(dstBufferFd_, dstTotalSizeInframe_, dstSpanSizeInframe_,
-        dstByteSizePerFrame_);
+        ret =
+            fastSink_->GetMmapBufferInfo(dstBufferFd_, dstTotalSizeInframe_, dstSpanSizeInframe_, dstByteSizePerFrame_);
     }
 
     if (ret != SUCCESS || dstBufferFd_ == -1 || dstTotalSizeInframe_ == 0 || dstSpanSizeInframe_ == 0 ||
@@ -787,7 +780,7 @@ int32_t AudioEndpointInner::GetAdapterBufferInfo(const DeviceInfo &deviceInfo)
     return SUCCESS;
 }
 
-int32_t AudioEndpointInner::PrepareDeviceBuffer(const DeviceInfo &deviceInfo)
+int32_t AudioEndpointInner::PrepareDeviceBuffer(const DeviceInfo& deviceInfo)
 {
     AUDIO_INFO_LOG("enter, deviceRole %{public}d.", deviceInfo.deviceRole);
     if (dstAudioBuffer_ != nullptr) {
@@ -796,23 +789,24 @@ int32_t AudioEndpointInner::PrepareDeviceBuffer(const DeviceInfo &deviceInfo)
     }
 
     int32_t ret = GetAdapterBufferInfo(deviceInfo);
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ERR_OPERATION_FAILED,
-        "get adapter buffer Info fail, ret %{public}d.", ret);
+    CHECK_AND_RETURN_RET_LOG(
+        ret == SUCCESS, ERR_OPERATION_FAILED, "get adapter buffer Info fail, ret %{public}d.", ret);
 
     // spanDuration_ may be less than the correct time of dstSpanSizeInframe_.
     spanDuration_ = static_cast<int64_t>(dstSpanSizeInframe_) * AUDIO_NS_PER_SECOND /
-        static_cast<int64_t>(dstStreamInfo_.samplingRate);
-    int64_t temp = spanDuration_ / 5 * 3; // 3/5 spanDuration
+                    static_cast<int64_t>(dstStreamInfo_.samplingRate);
+    int64_t temp = spanDuration_ / 5 * 3;                                                     // 3/5 spanDuration
     serverAheadReadTime_ = temp < ONE_MILLISECOND_DURATION ? ONE_MILLISECOND_DURATION : temp; // at least 1ms ahead.
-    AUDIO_DEBUG_LOG("panDuration %{public}" PRIu64" ns, serverAheadReadTime %{public}" PRIu64" ns.",
-        spanDuration_, serverAheadReadTime_);
+    AUDIO_DEBUG_LOG("panDuration %{public}" PRIu64 " ns, serverAheadReadTime %{public}" PRIu64 " ns.", spanDuration_,
+        serverAheadReadTime_);
 
-    CHECK_AND_RETURN_RET_LOG(spanDuration_ > 0 && spanDuration_ < MAX_SPAN_DURATION_IN_NANO,
-        ERR_INVALID_PARAM, "mmap span info error, spanDuration %{public}" PRIu64".", spanDuration_);
+    CHECK_AND_RETURN_RET_LOG(spanDuration_ > 0 && spanDuration_ < MAX_SPAN_DURATION_IN_NANO, ERR_INVALID_PARAM,
+        "mmap span info error, spanDuration %{public}" PRIu64 ".", spanDuration_);
     dstAudioBuffer_ = OHAudioBuffer::CreateFromRemote(dstTotalSizeInframe_, dstSpanSizeInframe_, dstByteSizePerFrame_,
         AUDIO_SERVER_ONLY, dstBufferFd_, OHAudioBuffer::INVALID_BUFFER_FD);
-    CHECK_AND_RETURN_RET_LOG(dstAudioBuffer_ != nullptr && dstAudioBuffer_->GetBufferHolder() ==
-        AudioBufferHolder::AUDIO_SERVER_ONLY, ERR_ILLEGAL_STATE, "create buffer from remote fail.");
+    CHECK_AND_RETURN_RET_LOG(
+        dstAudioBuffer_ != nullptr && dstAudioBuffer_->GetBufferHolder() == AudioBufferHolder::AUDIO_SERVER_ONLY,
+        ERR_ILLEGAL_STATE, "create buffer from remote fail.");
 
     if (dstAudioBuffer_ == nullptr || dstAudioBuffer_->GetStreamStatus() == nullptr) {
         AUDIO_ERR_LOG("The stream status is null!");
@@ -840,7 +834,7 @@ void AudioEndpointInner::InitAudiobuffer(bool resetReadWritePos)
 
     uint32_t spanCount = dstAudioBuffer_->GetSpanCount();
     for (uint32_t i = 0; i < spanCount; i++) {
-        SpanInfo *spanInfo = dstAudioBuffer_->GetSpanInfoByIndex(i);
+        SpanInfo* spanInfo = dstAudioBuffer_->GetSpanInfoByIndex(i);
         CHECK_AND_RETURN_LOG(spanInfo != nullptr, "InitAudiobuffer failed.");
         if (deviceInfo_.deviceRole == INPUT_DEVICE) {
             spanInfo->spanStatus = SPAN_WRITE_DONE;
@@ -856,13 +850,13 @@ void AudioEndpointInner::InitAudiobuffer(bool resetReadWritePos)
         spanInfo->writeDoneTime = 0;
 
         spanInfo->volumeStart = 1 << VOLUME_SHIFT_NUMBER; // 65536 for initialize
-        spanInfo->volumeEnd = 1 << VOLUME_SHIFT_NUMBER; // 65536 for initialize
+        spanInfo->volumeEnd = 1 << VOLUME_SHIFT_NUMBER;   // 65536 for initialize
         spanInfo->isMute = false;
     }
     return;
 }
 
-int32_t AudioEndpointInner::GetPreferBufferInfo(uint32_t &totalSizeInframe, uint32_t &spanSizeInframe)
+int32_t AudioEndpointInner::GetPreferBufferInfo(uint32_t& totalSizeInframe, uint32_t& spanSizeInframe)
 {
     totalSizeInframe = dstTotalSizeInframe_;
     spanSizeInframe = dstSpanSizeInframe_;
@@ -888,13 +882,12 @@ void AudioEndpointInner::RecordReSyncPosition()
     AUDIO_INFO_LOG("RecordReSyncPosition enter.");
     uint64_t curHdiWritePos = 0;
     int64_t writeTime = 0;
-    CHECK_AND_RETURN_LOG(GetDeviceHandleInfo(curHdiWritePos, writeTime),
-        "get device handle info fail.");
-    AUDIO_DEBUG_LOG("get capturer info, curHdiWritePos %{public}" PRIu64", writeTime %{public}" PRId64".",
+    CHECK_AND_RETURN_LOG(GetDeviceHandleInfo(curHdiWritePos, writeTime), "get device handle info fail.");
+    AUDIO_DEBUG_LOG("get capturer info, curHdiWritePos %{public}" PRIu64 ", writeTime %{public}" PRId64 ".",
         curHdiWritePos, writeTime);
     int64_t temp = ClockTime::GetCurNano() - writeTime;
     if (temp > spanDuration_) {
-        AUDIO_WARNING_LOG("GetDeviceHandleInfo cost long time %{public}" PRIu64".", temp);
+        AUDIO_WARNING_LOG("GetDeviceHandleInfo cost long time %{public}" PRIu64 ".", temp);
     }
 
     writeTimeModel_.ResetFrameStamp(curHdiWritePos, writeTime);
@@ -904,7 +897,7 @@ void AudioEndpointInner::RecordReSyncPosition()
     int32_t ret = dstAudioBuffer_->ResetCurReadWritePos(nextDstReadPos, nextDstWritePos);
     CHECK_AND_RETURN_LOG(ret == SUCCESS, "ResetCurReadWritePos failed.");
 
-    SpanInfo *nextReadSapn = dstAudioBuffer_->GetSpanInfo(nextDstReadPos);
+    SpanInfo* nextReadSapn = dstAudioBuffer_->GetSpanInfo(nextDstReadPos);
     CHECK_AND_RETURN_LOG(nextReadSapn != nullptr, "GetSpanInfo failed.");
     nextReadSapn->offsetInFrame = nextDstReadPos;
     nextReadSapn->spanStatus = SpanStatus::SPAN_WRITE_DONE;
@@ -929,7 +922,7 @@ void AudioEndpointInner::ReSyncPosition()
     int32_t ret = dstAudioBuffer_->ResetCurReadWritePos(nextDstWritePos, nextDstWritePos);
     CHECK_AND_RETURN_LOG(ret == SUCCESS, "ResetCurReadWritePos failed.");
 
-    SpanInfo *nextWriteSapn = dstAudioBuffer_->GetSpanInfo(nextDstWritePos);
+    SpanInfo* nextWriteSapn = dstAudioBuffer_->GetSpanInfo(nextDstWritePos);
     CHECK_AND_RETURN_LOG(nextWriteSapn != nullptr, "GetSpanInfo failed.");
     nextWriteSapn->offsetInFrame = nextDstWritePos;
     nextWriteSapn->spanStatus = SpanStatus::SPAN_READ_DONE;
@@ -940,8 +933,8 @@ bool AudioEndpointInner::StartDevice()
 {
     AUDIO_INFO_LOG("StartDevice enter.");
     // how to modify the status while unlinked and started?
-    CHECK_AND_RETURN_RET_LOG(endpointStatus_ == IDEL, false, "Endpoint status is %{public}s",
-        GetStatusStr(endpointStatus_).c_str());
+    CHECK_AND_RETURN_RET_LOG(
+        endpointStatus_ == IDEL, false, "Endpoint status is %{public}s", GetStatusStr(endpointStatus_).c_str());
     endpointStatus_ = STARTING;
     if ((deviceInfo_.deviceRole == INPUT_DEVICE && (fastSource_ == nullptr || fastSource_->Start() != SUCCESS)) ||
         (deviceInfo_.deviceRole == OUTPUT_DEVICE && (fastSink_ == nullptr || fastSink_->Start() != SUCCESS))) {
@@ -987,8 +980,8 @@ bool AudioEndpointInner::DelayStopDevice()
 
     // Clear data buffer to avoid noise in some case.
     if (dstAudioBuffer_ != nullptr) {
-        int32_t ret = memset_s(dstAudioBuffer_->GetDataBase(), dstAudioBuffer_->GetDataSize(), 0,
-            dstAudioBuffer_->GetDataSize());
+        int32_t ret =
+            memset_s(dstAudioBuffer_->GetDataBase(), dstAudioBuffer_->GetDataSize(), 0, dstAudioBuffer_->GetDataSize());
         if (ret != EOK) {
             AUDIO_WARNING_LOG("reset buffer fail, ret %{public}d.", ret);
         }
@@ -1003,11 +996,10 @@ bool AudioEndpointInner::DelayStopDevice()
     }
 
     if (deviceInfo_.deviceRole == INPUT_DEVICE) {
-        CHECK_AND_RETURN_RET_LOG(fastSource_ != nullptr && fastSource_->Stop() == SUCCESS,
-            false, "Source stop failed.");
+        CHECK_AND_RETURN_RET_LOG(
+            fastSource_ != nullptr && fastSource_->Stop() == SUCCESS, false, "Source stop failed.");
     } else {
-        CHECK_AND_RETURN_RET_LOG(fastSink_ != nullptr && fastSink_->Stop() == SUCCESS,
-            false, "Sink stop failed.");
+        CHECK_AND_RETURN_RET_LOG(fastSink_ != nullptr && fastSink_->Stop() == SUCCESS, false, "Sink stop failed.");
     }
     isStarted_ = false;
     return true;
@@ -1022,8 +1014,8 @@ bool AudioEndpointInner::StopDevice()
     endpointStatus_ = STOPPING;
     // Clear data buffer to avoid noise in some case.
     if (dstAudioBuffer_ != nullptr) {
-        int32_t ret = memset_s(dstAudioBuffer_->GetDataBase(), dstAudioBuffer_->GetDataSize(), 0,
-            dstAudioBuffer_->GetDataSize());
+        int32_t ret =
+            memset_s(dstAudioBuffer_->GetDataBase(), dstAudioBuffer_->GetDataSize(), 0, dstAudioBuffer_->GetDataSize());
         AUDIO_INFO_LOG("StopDevice clear buffer ret:%{public}d", ret);
     }
 
@@ -1036,18 +1028,17 @@ bool AudioEndpointInner::StopDevice()
     }
 
     if (deviceInfo_.deviceRole == INPUT_DEVICE) {
-        CHECK_AND_RETURN_RET_LOG(fastSource_ != nullptr && fastSource_->Stop() == SUCCESS,
-            false, "Source stop failed.");
+        CHECK_AND_RETURN_RET_LOG(
+            fastSource_ != nullptr && fastSource_->Stop() == SUCCESS, false, "Source stop failed.");
     } else {
-        CHECK_AND_RETURN_RET_LOG(fastSink_ != nullptr && fastSink_->Stop() == SUCCESS,
-            false, "Sink stop failed.");
+        CHECK_AND_RETURN_RET_LOG(fastSink_ != nullptr && fastSink_->Stop() == SUCCESS, false, "Sink stop failed.");
     }
     endpointStatus_ = STOPPED;
     isStarted_ = false;
     return true;
 }
 
-int32_t AudioEndpointInner::OnStart(IAudioProcessStream *processStream)
+int32_t AudioEndpointInner::OnStart(IAudioProcessStream* processStream)
 {
     InitLatencyMeasurement();
     AUDIO_INFO_LOG("OnStart endpoint status:%{public}s", GetStatusStr(endpointStatus_).c_str());
@@ -1067,7 +1058,7 @@ int32_t AudioEndpointInner::OnStart(IAudioProcessStream *processStream)
     return SUCCESS;
 }
 
-int32_t AudioEndpointInner::OnPause(IAudioProcessStream *processStream)
+int32_t AudioEndpointInner::OnPause(IAudioProcessStream* processStream)
 {
     AUDIO_INFO_LOG("OnPause endpoint status:%{public}s", GetStatusStr(endpointStatus_).c_str());
     if (endpointStatus_ == RUNNING) {
@@ -1083,30 +1074,31 @@ int32_t AudioEndpointInner::OnPause(IAudioProcessStream *processStream)
 }
 
 int32_t AudioEndpointInner::GetProcLastWriteDoneInfo(const std::shared_ptr<OHAudioBuffer> processBuffer,
-    uint64_t curWriteFrame, uint64_t &proHandleFrame, int64_t &proHandleTime)
+    uint64_t curWriteFrame, uint64_t& proHandleFrame, int64_t& proHandleTime)
 {
     CHECK_AND_RETURN_RET_LOG(processBuffer != nullptr, ERR_INVALID_HANDLE, "Process found but buffer is null");
     uint64_t curReadFrame = processBuffer->GetCurReadFrame();
-    SpanInfo *curWriteSpan = processBuffer->GetSpanInfo(curWriteFrame);
+    SpanInfo* curWriteSpan = processBuffer->GetSpanInfo(curWriteFrame);
     CHECK_AND_RETURN_RET_LOG(curWriteSpan != nullptr, ERR_INVALID_HANDLE,
-        "curWriteSpan of curWriteFrame %{public}" PRIu64" is null", curWriteFrame);
+        "curWriteSpan of curWriteFrame %{public}" PRIu64 " is null", curWriteFrame);
     if (curWriteSpan->spanStatus == SpanStatus::SPAN_WRITE_DONE || curWriteFrame < dstSpanSizeInframe_ ||
         curWriteFrame < curReadFrame) {
         proHandleFrame = curWriteFrame;
         proHandleTime = curWriteSpan->writeDoneTime;
     } else {
-        int32_t ret = GetProcLastWriteDoneInfo(processBuffer, curWriteFrame - dstSpanSizeInframe_,
-            proHandleFrame, proHandleTime);
-        CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret,
-            "get process last write done info fail, ret %{public}d.", ret);
+        int32_t ret =
+            GetProcLastWriteDoneInfo(processBuffer, curWriteFrame - dstSpanSizeInframe_, proHandleFrame, proHandleTime);
+        CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret, "get process last write done info fail, ret %{public}d.", ret);
     }
 
-    AUDIO_INFO_LOG("GetProcLastWriteDoneInfo end, curWriteFrame %{public}" PRIu64", proHandleFrame %{public}" PRIu64", "
-        "proHandleTime %{public}" PRId64".", curWriteFrame, proHandleFrame, proHandleTime);
+    AUDIO_INFO_LOG("GetProcLastWriteDoneInfo end, curWriteFrame %{public}" PRIu64 ", proHandleFrame %{public}" PRIu64
+                   ", "
+                   "proHandleTime %{public}" PRId64 ".",
+        curWriteFrame, proHandleFrame, proHandleTime);
     return SUCCESS;
 }
 
-int32_t AudioEndpointInner::OnUpdateHandleInfo(IAudioProcessStream *processStream)
+int32_t AudioEndpointInner::OnUpdateHandleInfo(IAudioProcessStream* processStream)
 {
     Trace trace("AudioEndpoint::OnUpdateHandleInfo");
     bool isFind = false;
@@ -1124,8 +1116,8 @@ int32_t AudioEndpointInner::OnUpdateHandleInfo(IAudioProcessStream *processStrea
         if (deviceInfo_.deviceRole == INPUT_DEVICE) {
             uint64_t curWriteFrame = processBuffer->GetCurWriteFrame();
             int32_t ret = GetProcLastWriteDoneInfo(processBuffer, curWriteFrame, proHandleFrame, proHandleTime);
-            CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret,
-                "get process last write done info fail, ret %{public}d.", ret);
+            CHECK_AND_RETURN_RET_LOG(
+                ret == SUCCESS, ret, "get process last write done info fail, ret %{public}d.", ret);
             processBuffer->SetHandleInfo(proHandleFrame, proHandleTime);
         } else {
             // For output device, handle info is updated in CheckAllBufferReady
@@ -1139,13 +1131,13 @@ int32_t AudioEndpointInner::OnUpdateHandleInfo(IAudioProcessStream *processStrea
     return SUCCESS;
 }
 
-int32_t AudioEndpointInner::LinkProcessStream(IAudioProcessStream *processStream)
+int32_t AudioEndpointInner::LinkProcessStream(IAudioProcessStream* processStream)
 {
     CHECK_AND_RETURN_RET_LOG(processStream != nullptr, ERR_INVALID_PARAM, "IAudioProcessStream is null");
     std::shared_ptr<OHAudioBuffer> processBuffer = processStream->GetStreamBuffer();
     CHECK_AND_RETURN_RET_LOG(processBuffer != nullptr, ERR_INVALID_PARAM, "processBuffer is null");
-    CHECK_AND_RETURN_RET_LOG(processBuffer->GetStreamStatus() != nullptr, ERR_INVALID_PARAM,
-        "the stream status is null");
+    CHECK_AND_RETURN_RET_LOG(
+        processBuffer->GetStreamStatus() != nullptr, ERR_INVALID_PARAM, "the stream status is null");
 
     CHECK_AND_RETURN_RET_LOG(processList_.size() < MAX_LINKED_PROCESS, ERR_OPERATION_FAILED, "reach link limit.");
 
@@ -1156,9 +1148,8 @@ int32_t AudioEndpointInner::LinkProcessStream(IAudioProcessStream *processStream
     if (endpointStatus_ == STARTING) {
         AUDIO_INFO_LOG("LinkProcessStream wait start begin.");
         std::unique_lock<std::mutex> lock(loopThreadLock_);
-        workThreadCV_.wait_for(lock, std::chrono::milliseconds(SLEEP_TIME_IN_DEFAULT), [this] {
-            return endpointStatus_ != STARTING;
-        });
+        workThreadCV_.wait_for(
+            lock, std::chrono::milliseconds(SLEEP_TIME_IN_DEFAULT), [this] { return endpointStatus_ != STARTING; });
         AUDIO_DEBUG_LOG("LinkProcessStream wait start end.");
     }
 
@@ -1201,8 +1192,8 @@ int32_t AudioEndpointInner::LinkProcessStream(IAudioProcessStream *processStream
     return SUCCESS;
 }
 
-void AudioEndpointInner::LinkProcessStreamExt(IAudioProcessStream *processStream,
-    const std::shared_ptr<OHAudioBuffer>& processBuffer)
+void AudioEndpointInner::LinkProcessStreamExt(
+    IAudioProcessStream* processStream, const std::shared_ptr<OHAudioBuffer>& processBuffer)
 {
     std::lock_guard<std::mutex> lock(listLock_);
     processList_.push_back(processStream);
@@ -1210,7 +1201,7 @@ void AudioEndpointInner::LinkProcessStreamExt(IAudioProcessStream *processStream
     AUDIO_INFO_LOG("LinkProcessStream success in RUNNING.");
 }
 
-int32_t AudioEndpointInner::UnlinkProcessStream(IAudioProcessStream *processStream)
+int32_t AudioEndpointInner::UnlinkProcessStream(IAudioProcessStream* processStream)
 {
     AUDIO_INFO_LOG("UnlinkProcessStream in status:%{public}s.", GetStatusStr(endpointStatus_).c_str());
     CHECK_AND_RETURN_RET_LOG(processStream != nullptr, ERR_INVALID_PARAM, "IAudioProcessStream is null");
@@ -1289,7 +1280,7 @@ bool AudioEndpointInner::CheckAllBufferReady(int64_t checkTime, uint64_t curWrit
                 continue;
             }
             uint64_t curRead = tempBuffer->GetCurReadFrame();
-            SpanInfo *curReadSpan = tempBuffer->GetSpanInfo(curRead);
+            SpanInfo* curReadSpan = tempBuffer->GetSpanInfo(curRead);
             if (curReadSpan == nullptr || curReadSpan->spanStatus != SpanStatus::SPAN_WRITE_DONE) {
                 AUDIO_DEBUG_LOG("Find one process not ready"); // print uid of the process?
                 isAllReady = false;
@@ -1316,7 +1307,7 @@ bool AudioEndpointInner::CheckAllBufferReady(int64_t checkTime, uint64_t curWrit
     return isAllReady;
 }
 
-void AudioEndpointInner::MixToDupStream(const std::vector<AudioStreamData> &srcDataList)
+void AudioEndpointInner::MixToDupStream(const std::vector<AudioStreamData>& srcDataList)
 {
     Trace trace("AudioEndpointInner::MixToDupStream");
     std::lock_guard<std::mutex> lock(dupMutex_);
@@ -1328,11 +1319,11 @@ void AudioEndpointInner::MixToDupStream(const std::vector<AudioStreamData> &srcD
         }
         size_t dataLength = dupBufferSize_;
         dataLength /= 2; // SAMPLE_S16LE--> 2 byte
-        int16_t *dstPtr = reinterpret_cast<int16_t *>(dupBuffer_.get());
+        int16_t* dstPtr = reinterpret_cast<int16_t*>(dupBuffer_.get());
 
         for (size_t offset = 0; dataLength > 0; dataLength--) {
             int32_t sum = *dstPtr;
-            sum += *(reinterpret_cast<int16_t *>(srcDataList[i].bufferDesc.buffer) + offset);
+            sum += *(reinterpret_cast<int16_t*>(srcDataList[i].bufferDesc.buffer) + offset);
             *dstPtr = sum > INT16_MAX ? INT16_MAX : (sum < INT16_MIN ? INT16_MIN : sum);
             dstPtr++;
             offset++;
@@ -1346,13 +1337,13 @@ void AudioEndpointInner::MixToDupStream(const std::vector<AudioStreamData> &srcD
     int32_t ret = dupStream_->EnqueueBuffer(temp);
     CHECK_AND_RETURN_LOG(ret == SUCCESS, "EnqueueBuffer failed:%{public}d", ret);
 
-    ret = memset_s(reinterpret_cast<void *>(dupBuffer_.get()), dupBufferSize_, 0, dupBufferSize_);
+    ret = memset_s(reinterpret_cast<void*>(dupBuffer_.get()), dupBufferSize_, 0, dupBufferSize_);
     if (ret != EOK) {
         AUDIO_WARNING_LOG("memset buffer fail, ret %{public}d", ret);
     }
 }
 
-void AudioEndpointInner::ProcessData(const std::vector<AudioStreamData> &srcDataList, const AudioStreamData &dstData)
+void AudioEndpointInner::ProcessData(const std::vector<AudioStreamData>& srcDataList, const AudioStreamData& dstData)
 {
     size_t srcListSize = srcDataList.size();
 
@@ -1371,12 +1362,12 @@ void AudioEndpointInner::ProcessData(const std::vector<AudioStreamData> &srcData
 
     size_t dataLength = dstData.bufferDesc.dataLength;
     dataLength /= 2; // SAMPLE_S16LE--> 2 byte
-    int16_t *dstPtr = reinterpret_cast<int16_t *>(dstData.bufferDesc.buffer);
+    int16_t* dstPtr = reinterpret_cast<int16_t*>(dstData.bufferDesc.buffer);
     for (size_t offset = 0; dataLength > 0; dataLength--) {
         int32_t sum = 0;
         for (size_t i = 0; i < srcListSize; i++) {
             int32_t vol = srcDataList[i].volumeStart; // change to modify volume of each channel
-            int16_t *srcPtr = reinterpret_cast<int16_t *>(srcDataList[i].bufferDesc.buffer) + offset;
+            int16_t* srcPtr = reinterpret_cast<int16_t*>(srcDataList[i].bufferDesc.buffer) + offset;
             sum += (*srcPtr * static_cast<int64_t>(vol)) >> VOLUME_SHIFT_NUMBER; // 1/65536
             ZeroVolumeCheck(vol);
         }
@@ -1402,8 +1393,7 @@ void AudioEndpointInner::HandleZeroVolumeCheckEvent()
     }
 }
 
-
-void AudioEndpointInner::HandleRendererDataParams(const AudioStreamData &srcData, const AudioStreamData &dstData)
+void AudioEndpointInner::HandleRendererDataParams(const AudioStreamData& srcData, const AudioStreamData& dstData)
 {
     if (srcData.streamInfo.encoding != dstData.streamInfo.encoding) {
         AUDIO_ERR_LOG("Different encoding formats");
@@ -1414,29 +1404,29 @@ void AudioEndpointInner::HandleRendererDataParams(const AudioStreamData &srcData
     }
     if (srcData.streamInfo.format == SAMPLE_S16LE && srcData.streamInfo.channels == MONO) {
         CHECK_AND_RETURN_LOG(processList_.size() > 0 && processList_[0] != nullptr, "No avaliable process");
-        BufferDesc &convertedBuffer = processList_[0]->GetConvertedBuffer();
+        BufferDesc& convertedBuffer = processList_[0]->GetConvertedBuffer();
         int32_t ret = FormatConverter::S16MonoToS16Stereo(srcData.bufferDesc, convertedBuffer);
         CHECK_AND_RETURN_LOG(ret == SUCCESS, "Convert channel from mono to stereo failed");
         AudioStreamData dataAfterProcess = srcData;
         dataAfterProcess.bufferDesc = convertedBuffer;
         ProcessSingleData(dataAfterProcess, dstData);
-        ret = memset_s(static_cast<void *>(convertedBuffer.buffer), convertedBuffer.bufLength, 0,
-            convertedBuffer.bufLength);
+        ret = memset_s(
+            static_cast<void*>(convertedBuffer.buffer), convertedBuffer.bufLength, 0, convertedBuffer.bufLength);
         CHECK_AND_RETURN_LOG(ret == EOK, "memset converted buffer to 0 failed");
     }
 }
 
-void AudioEndpointInner::ProcessSingleData(const AudioStreamData &srcData, const AudioStreamData &dstData)
+void AudioEndpointInner::ProcessSingleData(const AudioStreamData& srcData, const AudioStreamData& dstData)
 {
     CHECK_AND_RETURN_LOG(dstData.streamInfo.format == SAMPLE_S16LE && dstData.streamInfo.channels == STEREO,
         "ProcessData failed, streamInfo are not support");
 
     size_t dataLength = dstData.bufferDesc.dataLength;
     dataLength /= 2; // SAMPLE_S16LE--> 2 byte
-    int16_t *dstPtr = reinterpret_cast<int16_t *>(dstData.bufferDesc.buffer);
+    int16_t* dstPtr = reinterpret_cast<int16_t*>(dstData.bufferDesc.buffer);
     for (size_t offset = 0; dataLength > 0; dataLength--) {
         int32_t vol = srcData.volumeStart; // change to modify volume of each channel
-        int16_t *srcPtr = reinterpret_cast<int16_t *>(srcData.bufferDesc.buffer) + offset;
+        int16_t* srcPtr = reinterpret_cast<int16_t*>(srcData.bufferDesc.buffer) + offset;
         int32_t sum = (*srcPtr * static_cast<int64_t>(vol)) >> VOLUME_SHIFT_NUMBER; // 1/65536
         ZeroVolumeCheck(vol);
         offset++;
@@ -1470,15 +1460,15 @@ void AudioEndpointInner::ZeroVolumeCheck(const int32_t vol)
 }
 
 // call with listLock_ hold
-void AudioEndpointInner::GetAllReadyProcessData(std::vector<AudioStreamData> &audioDataList)
+void AudioEndpointInner::GetAllReadyProcessData(std::vector<AudioStreamData>& audioDataList)
 {
     for (size_t i = 0; i < processBufferList_.size(); i++) {
         uint64_t curRead = processBufferList_[i]->GetCurReadFrame();
         Trace trace("AudioEndpoint::ReadProcessData->" + std::to_string(curRead));
-        SpanInfo *curReadSpan = processBufferList_[i]->GetSpanInfo(curRead);
+        SpanInfo* curReadSpan = processBufferList_[i]->GetSpanInfo(curRead);
         CHECK_AND_CONTINUE_LOG(curReadSpan != nullptr, "GetSpanInfo failed, can not get client curReadSpan");
         AudioStreamData streamData;
-        Volume vol = {true, 1.0f, 0};
+        Volume vol = { true, 1.0f, 0 };
         AudioStreamType streamType = processList_[i]->GetAudioStreamType();
         AudioVolumeType volumeType = PolicyHandler::GetInstance().GetVolumeTypeFromStreamType(streamType);
         DeviceType deviceType = PolicyHandler::GetInstance().GetActiveOutPutDevice();
@@ -1498,8 +1488,8 @@ void AudioEndpointInner::GetAllReadyProcessData(std::vector<AudioStreamData> &au
             CheckPlaySignal(streamData.bufferDesc.buffer, streamData.bufferDesc.bufLength);
             audioDataList.push_back(streamData);
             curReadSpan->readStartTime = ClockTime::GetCurNano();
-            DumpFileUtil::WriteDumpFile(dumpDcp_, static_cast<void *>(streamData.bufferDesc.buffer),
-                streamData.bufferDesc.bufLength);
+            DumpFileUtil::WriteDumpFile(
+                dumpDcp_, static_cast<void*>(streamData.bufferDesc.buffer), streamData.bufferDesc.bufLength);
         }
     }
 }
@@ -1517,7 +1507,7 @@ bool AudioEndpointInner::ProcessToEndpointDataHandle(uint64_t curWritePos)
     CHECK_AND_RETURN_RET_LOG(((ret == SUCCESS && dstStreamData.bufferDesc.buffer != nullptr)), false,
         "GetWriteBuffer failed, ret:%{public}d", ret);
 
-    SpanInfo *curWriteSpan = dstAudioBuffer_->GetSpanInfo(curWritePos);
+    SpanInfo* curWriteSpan = dstAudioBuffer_->GetSpanInfo(curWritePos);
     CHECK_AND_RETURN_RET_LOG(curWriteSpan != nullptr, false, "GetSpanInfo failed, can not get curWriteSpan");
 
     dstStreamData.volumeStart = curWriteSpan->volumeStart;
@@ -1526,8 +1516,8 @@ bool AudioEndpointInner::ProcessToEndpointDataHandle(uint64_t curWritePos)
     Trace trace("AudioEndpoint::WriteDstBuffer=>" + std::to_string(curWritePos));
     // do write work
     if (audioDataList.size() == 0) {
-        memset_s(dstStreamData.bufferDesc.buffer, dstStreamData.bufferDesc.bufLength, 0,
-            dstStreamData.bufferDesc.bufLength);
+        memset_s(
+            dstStreamData.bufferDesc.buffer, dstStreamData.bufferDesc.bufLength, 0, dstStreamData.bufferDesc.bufLength);
     } else {
         if (endpointType_ == TYPE_VOIP_MMAP && audioDataList.size() == 1) {
             HandleRendererDataParams(audioDataList[0], dstStreamData);
@@ -1540,24 +1530,22 @@ bool AudioEndpointInner::ProcessToEndpointDataHandle(uint64_t curWritePos)
         MixToDupStream(audioDataList);
     }
 
-    DumpFileUtil::WriteDumpFile(dumpHdi_, static_cast<void *>(dstStreamData.bufferDesc.buffer),
-        dstStreamData.bufferDesc.bufLength);
+    DumpFileUtil::WriteDumpFile(
+        dumpHdi_, static_cast<void*>(dstStreamData.bufferDesc.buffer), dstStreamData.bufferDesc.bufLength);
 
-    CheckUpdateState(reinterpret_cast<char *>(dstStreamData.bufferDesc.buffer),
-        dstStreamData.bufferDesc.bufLength);
+    CheckUpdateState(reinterpret_cast<char*>(dstStreamData.bufferDesc.buffer), dstStreamData.bufferDesc.bufLength);
 
     return true;
 }
 
-void AudioEndpointInner::CheckUpdateState(char *frame, uint64_t replyBytes)
+void AudioEndpointInner::CheckUpdateState(char* frame, uint64_t replyBytes)
 {
     if (startUpdate_) {
         if (renderFrameNum_ == 0) {
             last10FrameStartTime_ = ClockTime::GetCurNano();
         }
         renderFrameNum_++;
-        maxAmplitude_ = UpdateMaxAmplitude(static_cast<ConvertHdiFormat>(dstStreamInfo_.format),
-            frame, replyBytes);
+        maxAmplitude_ = UpdateMaxAmplitude(static_cast<ConvertHdiFormat>(dstStreamInfo_.format), frame, replyBytes);
         if (renderFrameNum_ == GET_MAX_AMPLITUDE_FRAMES_THRESHOLD) {
             renderFrameNum_ = 0;
             if (last10FrameStartTime_ > lastGetMaxAmplitudeTime_) {
@@ -1579,7 +1567,7 @@ int64_t AudioEndpointInner::GetPredictNextReadTime(uint64_t posInFrame)
 {
     Trace trace("AudioEndpoint::GetPredictNextRead");
     uint64_t handleSpanCnt = posInFrame / dstSpanSizeInframe_;
-    uint32_t startPeriodCnt = 20; // sync each time when start
+    uint32_t startPeriodCnt = 20;  // sync each time when start
     uint32_t oneBigPeriodCnt = 40; // 200ms
     if (handleSpanCnt < startPeriodCnt || handleSpanCnt % oneBigPeriodCnt == 0) {
         updateThreadCV_.notify_all();
@@ -1615,7 +1603,7 @@ int64_t AudioEndpointInner::GetPredictNextWriteTime(uint64_t posInFrame)
     return nextHdiWriteTime;
 }
 
-bool AudioEndpointInner::RecordPrepareNextLoop(uint64_t curReadPos, int64_t &wakeUpTime)
+bool AudioEndpointInner::RecordPrepareNextLoop(uint64_t curReadPos, int64_t& wakeUpTime)
 {
     uint64_t nextHandlePos = curReadPos + dstSpanSizeInframe_;
     int64_t nextHdiWriteTime = GetPredictNextWriteTime(nextHandlePos);
@@ -1636,7 +1624,7 @@ bool AudioEndpointInner::RecordPrepareNextLoop(uint64_t curReadPos, int64_t &wak
     return true;
 }
 
-bool AudioEndpointInner::PrepareNextLoop(uint64_t curWritePos, int64_t &wakeUpTime)
+bool AudioEndpointInner::PrepareNextLoop(uint64_t curWritePos, int64_t& wakeUpTime)
 {
     uint64_t nextHandlePos = curWritePos + dstSpanSizeInframe_;
     Trace prepareTrace("AudioEndpoint::PrepareNextLoop " + std::to_string(nextHandlePos));
@@ -1649,7 +1637,7 @@ bool AudioEndpointInner::PrepareNextLoop(uint64_t curWritePos, int64_t &wakeUpTi
         wakeUpTime = predictWakeupTime;
     }
 
-    SpanInfo *nextWriteSpan = dstAudioBuffer_->GetSpanInfo(nextHandlePos);
+    SpanInfo* nextWriteSpan = dstAudioBuffer_->GetSpanInfo(nextHandlePos);
     CHECK_AND_RETURN_RET_LOG(nextWriteSpan != nullptr, false, "GetSpanInfo failed, can not get next write span");
 
     int32_t ret1 = dstAudioBuffer_->SetCurWriteFrame(nextHandlePos);
@@ -1660,42 +1648,39 @@ bool AudioEndpointInner::PrepareNextLoop(uint64_t curWritePos, int64_t &wakeUpTi
     int64_t curReadDoneTime = ClockTime::GetCurNano();
     for (size_t i = 0; i < processBufferList_.size(); i++) {
         uint64_t eachCurReadPos = processBufferList_[i]->GetCurReadFrame();
-        SpanInfo *tempSpan = processBufferList_[i]->GetSpanInfo(eachCurReadPos);
-        CHECK_AND_RETURN_RET_LOG(tempSpan != nullptr, false,
-            "GetSpanInfo failed, can not get process read span");
+        SpanInfo* tempSpan = processBufferList_[i]->GetSpanInfo(eachCurReadPos);
+        CHECK_AND_RETURN_RET_LOG(tempSpan != nullptr, false, "GetSpanInfo failed, can not get process read span");
         SpanStatus targetStatus = SpanStatus::SPAN_READING;
-        CHECK_AND_RETURN_RET_LOG(processBufferList_[i]->GetStreamStatus() != nullptr, false,
-            "stream status is null");
+        CHECK_AND_RETURN_RET_LOG(processBufferList_[i]->GetStreamStatus() != nullptr, false, "stream status is null");
         if (tempSpan->spanStatus.compare_exchange_strong(targetStatus, SpanStatus::SPAN_READ_DONE)) {
             tempSpan->readDoneTime = curReadDoneTime;
-            BufferDesc bufferReadDone = { nullptr, 0, 0};
+            BufferDesc bufferReadDone = { nullptr, 0, 0 };
             processBufferList_[i]->GetReadbuffer(eachCurReadPos, bufferReadDone);
             if (bufferReadDone.buffer != nullptr && bufferReadDone.bufLength != 0) {
                 memset_s(bufferReadDone.buffer, bufferReadDone.bufLength, 0, bufferReadDone.bufLength);
             }
             processBufferList_[i]->SetCurReadFrame(eachCurReadPos + dstSpanSizeInframe_); // use client span size
         } else if (processBufferList_[i]->GetStreamStatus() &&
-            processBufferList_[i]->GetStreamStatus()->load() == StreamStatus::STREAM_RUNNING) {
-            AUDIO_DEBUG_LOG("Current %{public}" PRIu64" span not ready:%{public}d", eachCurReadPos, targetStatus);
+                   processBufferList_[i]->GetStreamStatus()->load() == StreamStatus::STREAM_RUNNING) {
+            AUDIO_DEBUG_LOG("Current %{public}" PRIu64 " span not ready:%{public}d", eachCurReadPos, targetStatus);
         }
     }
     return true;
 }
 
-bool AudioEndpointInner::GetDeviceHandleInfo(uint64_t &frames, int64_t &nanoTime)
+bool AudioEndpointInner::GetDeviceHandleInfo(uint64_t& frames, int64_t& nanoTime)
 {
     Trace trace("AudioEndpoint::GetMmapHandlePosition");
     int64_t timeSec = 0;
     int64_t timeNanoSec = 0;
     int32_t ret = 0;
     if (deviceInfo_.deviceRole == INPUT_DEVICE) {
-        CHECK_AND_RETURN_RET_LOG(fastSource_ != nullptr && fastSource_->IsInited(),
-            false, "Source start failed.");
+        CHECK_AND_RETURN_RET_LOG(fastSource_ != nullptr && fastSource_->IsInited(), false, "Source start failed.");
         // GetMmapHandlePosition will call using ipc.
         ret = fastSource_->GetMmapHandlePosition(frames, timeSec, timeNanoSec);
     } else {
-        CHECK_AND_RETURN_RET_LOG(fastSink_ != nullptr && fastSink_->IsInited(),
-            false, "GetDeviceHandleInfo failed: sink is not inited.");
+        CHECK_AND_RETURN_RET_LOG(
+            fastSink_ != nullptr && fastSink_->IsInited(), false, "GetDeviceHandleInfo failed: sink is not inited.");
         // GetMmapHandlePosition will call using ipc.
         ret = fastSink_->GetMmapHandlePosition(frames, timeSec, timeNanoSec);
     }
@@ -1703,7 +1688,7 @@ bool AudioEndpointInner::GetDeviceHandleInfo(uint64_t &frames, int64_t &nanoTime
     trace.End();
     nanoTime = timeNanoSec + timeSec * AUDIO_NS_PER_SECOND;
     Trace infoTrace("AudioEndpoint::GetDeviceHandleInfo frames=>" + std::to_string(frames) + " " +
-        std::to_string(nanoTime) + " at " + std::to_string(ClockTime::GetCurNano()));
+                    std::to_string(nanoTime) + " at " + std::to_string(ClockTime::GetCurNano()));
     nanoTime += DELTA_TO_REAL_READ_START_TIME; // global delay in server
     return true;
 }
@@ -1803,8 +1788,8 @@ bool AudioEndpointInner::KeepWorkloopRunning()
     return false;
 }
 
-int32_t AudioEndpointInner::WriteToSpecialProcBuf(const std::shared_ptr<OHAudioBuffer> &procBuf,
-    const BufferDesc &readBuf, const BufferDesc &convertedBuffer)
+int32_t AudioEndpointInner::WriteToSpecialProcBuf(
+    const std::shared_ptr<OHAudioBuffer>& procBuf, const BufferDesc& readBuf, const BufferDesc& convertedBuffer)
 {
     CHECK_AND_RETURN_RET_LOG(procBuf != nullptr, ERR_INVALID_HANDLE, "process buffer is null.");
     uint64_t curWritePos = procBuf->GetCurWriteFrame();
@@ -1812,16 +1797,15 @@ int32_t AudioEndpointInner::WriteToSpecialProcBuf(const std::shared_ptr<OHAudioB
 
     int32_t writeAbleSize = procBuf->GetAvailableDataFrames();
     if (writeAbleSize <= 0 || static_cast<uint32_t>(writeAbleSize) <= dstSpanSizeInframe_) {
-        AUDIO_WARNING_LOG("client read too slow: curWritePos:%{public}" PRIu64" writeAbleSize:%{public}d",
-            curWritePos, writeAbleSize);
+        AUDIO_WARNING_LOG("client read too slow: curWritePos:%{public}" PRIu64 " writeAbleSize:%{public}d", curWritePos,
+            writeAbleSize);
         return ERR_OPERATION_FAILED;
     }
 
-    SpanInfo *curWriteSpan = procBuf->GetSpanInfo(curWritePos);
-    CHECK_AND_RETURN_RET_LOG(curWriteSpan != nullptr, ERR_INVALID_HANDLE,
-        "get write span info of procBuf fail.");
+    SpanInfo* curWriteSpan = procBuf->GetSpanInfo(curWritePos);
+    CHECK_AND_RETURN_RET_LOG(curWriteSpan != nullptr, ERR_INVALID_HANDLE, "get write span info of procBuf fail.");
 
-    AUDIO_DEBUG_LOG("process buffer write start, curWritePos %{public}" PRIu64".", curWritePos);
+    AUDIO_DEBUG_LOG("process buffer write start, curWritePos %{public}" PRIu64 ".", curWritePos);
     curWriteSpan->spanStatus.store(SpanStatus::SPAN_WRITTING);
     curWriteSpan->writeStartTime = ClockTime::GetCurNano();
 
@@ -1831,12 +1815,14 @@ int32_t AudioEndpointInner::WriteToSpecialProcBuf(const std::shared_ptr<OHAudioB
     if (endpointType_ == TYPE_VOIP_MMAP) {
         ret = HandleCapturerDataParams(writeBuf, readBuf, convertedBuffer);
     } else {
-        ret = memcpy_s(static_cast<void *>(writeBuf.buffer), writeBuf.bufLength,
-            static_cast<void *>(readBuf.buffer), readBuf.bufLength);
+        ret = memcpy_s(static_cast<void*>(writeBuf.buffer), writeBuf.bufLength, static_cast<void*>(readBuf.buffer),
+            readBuf.bufLength);
     }
 
-    CHECK_AND_RETURN_RET_LOG(ret == EOK, ERR_WRITE_FAILED, "memcpy data to process buffer fail, "
-        "curWritePos %{public}" PRIu64", ret %{public}d.", curWritePos, ret);
+    CHECK_AND_RETURN_RET_LOG(ret == EOK, ERR_WRITE_FAILED,
+        "memcpy data to process buffer fail, "
+        "curWritePos %{public}" PRIu64 ", ret %{public}d.",
+        curWritePos, ret);
 
     curWriteSpan->writeDoneTime = ClockTime::GetCurNano();
     procBuf->SetHandleInfo(curWritePos, curWriteSpan->writeDoneTime);
@@ -1850,44 +1836,43 @@ int32_t AudioEndpointInner::WriteToSpecialProcBuf(const std::shared_ptr<OHAudioB
     return SUCCESS;
 }
 
-int32_t AudioEndpointInner::HandleCapturerDataParams(const BufferDesc &writeBuf, const BufferDesc &readBuf,
-    const BufferDesc &convertedBuffer)
+int32_t AudioEndpointInner::HandleCapturerDataParams(
+    const BufferDesc& writeBuf, const BufferDesc& readBuf, const BufferDesc& convertedBuffer)
 {
     if (clientConfig_.streamInfo.format == SAMPLE_S16LE && clientConfig_.streamInfo.channels == STEREO) {
-        return memcpy_s(static_cast<void *>(writeBuf.buffer), writeBuf.bufLength,
-            static_cast<void *>(readBuf.buffer), readBuf.bufLength);
+        return memcpy_s(static_cast<void*>(writeBuf.buffer), writeBuf.bufLength, static_cast<void*>(readBuf.buffer),
+            readBuf.bufLength);
     }
     if (clientConfig_.streamInfo.format == SAMPLE_S16LE && clientConfig_.streamInfo.channels == MONO) {
         int32_t ret = FormatConverter::S16StereoToS16Mono(readBuf, convertedBuffer);
         CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ERR_WRITE_FAILED, "Convert channel from stereo to mono failed");
-        ret = memcpy_s(static_cast<void *>(writeBuf.buffer), writeBuf.bufLength,
-            static_cast<void *>(convertedBuffer.buffer), convertedBuffer.bufLength);
+        ret = memcpy_s(static_cast<void*>(writeBuf.buffer), writeBuf.bufLength,
+            static_cast<void*>(convertedBuffer.buffer), convertedBuffer.bufLength);
         CHECK_AND_RETURN_RET_LOG(ret == EOK, ERR_WRITE_FAILED, "memcpy_s failed");
-        ret = memset_s(static_cast<void *>(convertedBuffer.buffer), convertedBuffer.bufLength, 0,
-            convertedBuffer.bufLength);
+        ret = memset_s(
+            static_cast<void*>(convertedBuffer.buffer), convertedBuffer.bufLength, 0, convertedBuffer.bufLength);
         CHECK_AND_RETURN_RET_LOG(ret == EOK, ERR_WRITE_FAILED, "memset converted buffer to 0 failed");
         return EOK;
     }
     return ERR_NOT_SUPPORTED;
 }
 
-void AudioEndpointInner::WriteToProcessBuffers(const BufferDesc &readBuf)
+void AudioEndpointInner::WriteToProcessBuffers(const BufferDesc& readBuf)
 {
     CheckRecordSignal(readBuf.buffer, readBuf.bufLength);
     std::lock_guard<std::mutex> lock(listLock_);
     for (size_t i = 0; i < processBufferList_.size(); i++) {
-        CHECK_AND_CONTINUE_LOG(processBufferList_[i] != nullptr,
-            "process buffer %{public}zu is null.", i);
+        CHECK_AND_CONTINUE_LOG(processBufferList_[i] != nullptr, "process buffer %{public}zu is null.", i);
         if (processBufferList_[i]->GetStreamStatus() &&
             processBufferList_[i]->GetStreamStatus()->load() != STREAM_RUNNING) {
-            AUDIO_WARNING_LOG("process buffer %{public}zu not running, stream status %{public}d.",
-                i, processBufferList_[i]->GetStreamStatus()->load());
+            AUDIO_WARNING_LOG("process buffer %{public}zu not running, stream status %{public}d.", i,
+                processBufferList_[i]->GetStreamStatus()->load());
             continue;
         }
 
         int32_t ret = WriteToSpecialProcBuf(processBufferList_[i], readBuf, processList_[i]->GetConvertedBuffer());
-        CHECK_AND_CONTINUE_LOG(ret == SUCCESS,
-            "endpoint write to process buffer %{public}zu fail, ret %{public}d.", i, ret);
+        CHECK_AND_CONTINUE_LOG(
+            ret == SUCCESS, "endpoint write to process buffer %{public}zu fail, ret %{public}d.", i, ret);
         AUDIO_DEBUG_LOG("endpoint process buffer %{public}zu write success.", i);
     }
 }
@@ -1895,18 +1880,17 @@ void AudioEndpointInner::WriteToProcessBuffers(const BufferDesc &readBuf)
 int32_t AudioEndpointInner::ReadFromEndpoint(uint64_t curReadPos)
 {
     Trace trace("AudioEndpoint::ReadDstBuffer=<" + std::to_string(curReadPos));
-    AUDIO_DEBUG_LOG("ReadFromEndpoint enter, dstAudioBuffer curReadPos %{public}" PRIu64".", curReadPos);
-    CHECK_AND_RETURN_RET_LOG(dstAudioBuffer_ != nullptr, ERR_INVALID_HANDLE,
-        "dst audio buffer is null.");
-    SpanInfo *curReadSpan = dstAudioBuffer_->GetSpanInfo(curReadPos);
-    CHECK_AND_RETURN_RET_LOG(curReadSpan != nullptr, ERR_INVALID_HANDLE,
-        "get source read span info of source adapter fail.");
+    AUDIO_DEBUG_LOG("ReadFromEndpoint enter, dstAudioBuffer curReadPos %{public}" PRIu64 ".", curReadPos);
+    CHECK_AND_RETURN_RET_LOG(dstAudioBuffer_ != nullptr, ERR_INVALID_HANDLE, "dst audio buffer is null.");
+    SpanInfo* curReadSpan = dstAudioBuffer_->GetSpanInfo(curReadPos);
+    CHECK_AND_RETURN_RET_LOG(
+        curReadSpan != nullptr, ERR_INVALID_HANDLE, "get source read span info of source adapter fail.");
     curReadSpan->readStartTime = ClockTime::GetCurNano();
     curReadSpan->spanStatus.store(SpanStatus::SPAN_READING);
     BufferDesc readBuf;
     int32_t ret = dstAudioBuffer_->GetReadbuffer(curReadPos, readBuf);
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret, "get read buffer fail, ret %{public}d.", ret);
-    DumpFileUtil::WriteDumpFile(dumpHdi_, static_cast<void *>(readBuf.buffer), readBuf.bufLength);
+    DumpFileUtil::WriteDumpFile(dumpHdi_, static_cast<void*>(readBuf.buffer), readBuf.bufLength);
 
     WriteToProcessBuffers(readBuf);
     ret = memset_s(readBuf.buffer, readBuf.bufLength, 0, readBuf.bufLength);
@@ -1939,9 +1923,9 @@ void AudioEndpointInner::RecordEndpointWorkLoopFuc()
         curTime = ClockTime::GetCurNano();
         Trace loopTrace("Record_loop_trace");
         if (curTime - wakeUpTime > THREE_MILLISECOND_DURATION) {
-            AUDIO_WARNING_LOG("Wake up cost %{public}" PRId64" ms!", (curTime - wakeUpTime) / AUDIO_US_PER_SECOND);
+            AUDIO_WARNING_LOG("Wake up cost %{public}" PRId64 " ms!", (curTime - wakeUpTime) / AUDIO_US_PER_SECOND);
         } else if (curTime - wakeUpTime > ONE_MILLISECOND_DURATION) {
-            AUDIO_DEBUG_LOG("Wake up cost %{public}" PRId64" ms!", (curTime - wakeUpTime) / AUDIO_US_PER_SECOND);
+            AUDIO_DEBUG_LOG("Wake up cost %{public}" PRId64 " ms!", (curTime - wakeUpTime) / AUDIO_US_PER_SECOND);
         }
 
         curReadPos = dstAudioBuffer_->GetCurReadFrame();
@@ -1981,9 +1965,9 @@ void AudioEndpointInner::EndpointWorkLoopFuc()
             continue;
         }
         if (curTime - wakeUpTime > THREE_MILLISECOND_DURATION) {
-            AUDIO_WARNING_LOG("Wake up cost %{public}" PRId64" ms!", (curTime - wakeUpTime) / AUDIO_US_PER_SECOND);
+            AUDIO_WARNING_LOG("Wake up cost %{public}" PRId64 " ms!", (curTime - wakeUpTime) / AUDIO_US_PER_SECOND);
         } else if (curTime - wakeUpTime > ONE_MILLISECOND_DURATION) {
-            AUDIO_DEBUG_LOG("Wake up cost %{public}" PRId64" ms!", (curTime - wakeUpTime) / AUDIO_US_PER_SECOND);
+            AUDIO_DEBUG_LOG("Wake up cost %{public}" PRId64 " ms!", (curTime - wakeUpTime) / AUDIO_US_PER_SECOND);
         }
 
         // First, wake up at client may-write-done time, and check if all process write done.
@@ -2034,28 +2018,27 @@ void AudioEndpointInner::DeinitLatencyMeasurement()
     latencyMeasEnabled_ = false;
 }
 
-void AudioEndpointInner::CheckPlaySignal(uint8_t *buffer, size_t bufferSize)
+void AudioEndpointInner::CheckPlaySignal(uint8_t* buffer, size_t bufferSize)
 {
     if (!latencyMeasEnabled_) {
         return;
     }
     CHECK_AND_RETURN_LOG(signalDetectAgent_ != nullptr, "LatencyMeas signalDetectAgent_ is nullptr");
     size_t byteSize = static_cast<size_t>(GetFormatByteSize(dstStreamInfo_.format));
-    size_t newlyCheckedTime = bufferSize / (dstStreamInfo_.samplingRate /
-        MILLISECOND_PER_SECOND) / (byteSize * sizeof(uint8_t) * dstStreamInfo_.channels);
+    size_t newlyCheckedTime = bufferSize / (dstStreamInfo_.samplingRate / MILLISECOND_PER_SECOND) /
+                              (byteSize * sizeof(uint8_t) * dstStreamInfo_.channels);
     detectedTime_ += newlyCheckedTime;
     if (detectedTime_ >= MILLISECOND_PER_SECOND && signalDetectAgent_->signalDetected_ &&
         !signalDetectAgent_->dspTimestampGot_) {
-            AudioParamKey key = NONE;
-            std::string condition = "debug_audio_latency_measurement";
-            std::string dspTime = fastSink_->GetAudioParameter(key, condition);
-            LatencyMonitor::GetInstance().UpdateDspTime(dspTime);
-            LatencyMonitor::GetInstance().UpdateSinkOrSourceTime(true,
-                signalDetectAgent_->lastPeakBufferTime_);
-            AUDIO_INFO_LOG("LatencyMeas fastSink signal detected");
-            LatencyMonitor::GetInstance().ShowTimestamp(true);
-            signalDetectAgent_->dspTimestampGot_ = true;
-            signalDetectAgent_->signalDetected_ = false;
+        AudioParamKey key = NONE;
+        std::string condition = "debug_audio_latency_measurement";
+        std::string dspTime = fastSink_->GetAudioParameter(key, condition);
+        LatencyMonitor::GetInstance().UpdateDspTime(dspTime);
+        LatencyMonitor::GetInstance().UpdateSinkOrSourceTime(true, signalDetectAgent_->lastPeakBufferTime_);
+        AUDIO_INFO_LOG("LatencyMeas fastSink signal detected");
+        LatencyMonitor::GetInstance().ShowTimestamp(true);
+        signalDetectAgent_->dspTimestampGot_ = true;
+        signalDetectAgent_->signalDetected_ = false;
     }
     signalDetected_ = signalDetectAgent_->CheckAudioData(buffer, bufferSize);
     if (signalDetected_) {
@@ -2064,7 +2047,7 @@ void AudioEndpointInner::CheckPlaySignal(uint8_t *buffer, size_t bufferSize)
     }
 }
 
-void AudioEndpointInner::CheckRecordSignal(uint8_t *buffer, size_t bufferSize)
+void AudioEndpointInner::CheckRecordSignal(uint8_t* buffer, size_t bufferSize)
 {
     if (!latencyMeasEnabled_) {
         return;
@@ -2075,8 +2058,7 @@ void AudioEndpointInner::CheckRecordSignal(uint8_t *buffer, size_t bufferSize)
         AudioParamKey key = NONE;
         std::string condition = "debug_audio_latency_measurement";
         std::string dspTime = fastSource_->GetAudioParameter(key, condition);
-        LatencyMonitor::GetInstance().UpdateSinkOrSourceTime(false,
-            signalDetectAgent_->lastPeakBufferTime_);
+        LatencyMonitor::GetInstance().UpdateSinkOrSourceTime(false, signalDetectAgent_->lastPeakBufferTime_);
         LatencyMonitor::GetInstance().UpdateDspTime(dspTime);
         AUDIO_INFO_LOG("LatencyMeas fastSource signal detected");
         signalDetected_ = false;

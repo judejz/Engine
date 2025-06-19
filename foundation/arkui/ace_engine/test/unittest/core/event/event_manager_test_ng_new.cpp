@@ -294,9 +294,9 @@ HWTEST_F(EventManagerTestNg, EventManagerTest039, TestSize.Level1)
     EXPECT_TRUE(ret);
 
     /**
-    * @tc.steps: step3. Call PostEventDispatchTouchEvent event.
-    * @tc.expected: ret is true
-    */
+     * @tc.steps: step3. Call PostEventDispatchTouchEvent event.
+     * @tc.expected: ret is true
+     */
     event.type = TouchType::UP;
     touchTestResults.push_back(eventTarget);
     eventManager->postEventTouchTestResults_.emplace(event.id, touchTestResults);
@@ -304,9 +304,9 @@ HWTEST_F(EventManagerTestNg, EventManagerTest039, TestSize.Level1)
     EXPECT_TRUE(ret);
 
     /**
-    * @tc.steps: step4. Call PostEventDispatchTouchEvent event.
-    * @tc.expected: ret is true
-    */
+     * @tc.steps: step4. Call PostEventDispatchTouchEvent event.
+     * @tc.expected: ret is true
+     */
     event.type = TouchType::CANCEL;
     touchTestResults.push_back(eventTarget);
     eventManager->postEventTouchTestResults_.emplace(event.id, touchTestResults);
@@ -484,7 +484,7 @@ HWTEST_F(EventManagerTestNg, EventManagerTest057, TestSize.Level1)
     auto frameNode = AceType::MakeRefPtr<FrameNode>(V2::ROW_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
     mouseEventTarget->node_ = frameNode;
     eventManager->AddGestureSnapshot(1, 1, mouseEventTarget);
-    
+
     eventManager->AddGestureSnapshot(1, 1, nullptr);
     ASSERT_TRUE(eventManager->eventTree_.eventTreeList.empty());
 }
@@ -574,7 +574,7 @@ HWTEST_F(EventManagerTestNg, EventManagerTest060, TestSize.Level1)
     auto lastLogTimeStamp = currentTime - 1000 * 1000000 - 1000;
     eventManager->lastReceivedEvent_.lastLogTimeStamp = lastLogTimeStamp;
     eventManager->CheckAndLogLastReceivedEventInfo(eventId, logImmediately);
-    
+
     eventManager->lastReceivedEvent_.lastLogTimeStamp = lastLogTimeStamp + 20000;
     eventManager->CheckAndLogLastReceivedEventInfo(eventId, logImmediately);
     ASSERT_TRUE(eventManager->lastReceivedEvent_.lastLogTimeStamp == lastLogTimeStamp + 20000);
@@ -607,7 +607,7 @@ HWTEST_F(EventManagerTestNg, EventManagerTest061, TestSize.Level1)
     auto lastLogTimeStamp = currentTime - 1000 * 1000000 - 1000;
     eventManager->lastConsumedEvent_.lastLogTimeStamp = lastLogTimeStamp;
     eventManager->CheckAndLogLastConsumedEventInfo(eventId, logImmediately);
-    
+
     eventManager->lastReceivedEvent_.lastLogTimeStamp = lastLogTimeStamp + 20000;
     eventManager->lastConsumedEvent_.lastLogTimeStamp = lastLogTimeStamp + 20000;
     eventManager->CheckAndLogLastConsumedEventInfo(eventId, logImmediately);
@@ -781,17 +781,14 @@ HWTEST_F(EventManagerTestNg, EventManagerTest066, TestSize.Level1)
         DEFAULT_PAN_FINGER, PanDirection { PanDirection::HORIZONTAL }, DEFAULT_PAN_DISTANCE.ConvertToPx());
     ASSERT_NE(panHorizontal, nullptr);
     panHorizontal->SetGetEventTargetImpl([]() -> std::optional<EventTarget> {
-        struct EventTarget eventTarget = {
-            .id = "eventTargetCallback",
-            .type = "eventTargetType"
-        };
+        struct EventTarget eventTarget = { .id = "eventTargetCallback", .type = "eventTargetType" };
         std::optional<EventTarget> eventTargetCallback = eventTarget;
         return eventTargetCallback;
     });
 
     TouchTestResult hitTestResult;
     hitTestResult.emplace_back(panHorizontal);
-    eventManager->touchTestResults_.insert({event.id, hitTestResult});
+    eventManager->touchTestResults_.insert({ event.id, hitTestResult });
     bool isMousePressAtSelectedNode = false;
     eventManager->GetTouchTestIds(event, touchTestIds, isMousePressAtSelectedNode, 1);
     ASSERT_FALSE(isMousePressAtSelectedNode);
@@ -823,10 +820,8 @@ HWTEST_F(EventManagerTestNg, EventManagerTest067, TestSize.Level2)
 
     auto touchCallback = []() -> void {};
     auto mouseCallback = []() -> void {};
-    std::vector<RectCallback> rectCallbackList {
-        RectCallback(rectGetCallback, touchCallback, nullptr),
-        RectCallback(rectGetCallback, nullptr, mouseCallback)
-    };
+    std::vector<RectCallback> rectCallbackList { RectCallback(rectGetCallback, touchCallback, nullptr),
+        RectCallback(rectGetCallback, nullptr, mouseCallback) };
 
     /**
      * @tc.steps: step3. Call HandleOutOfRectCallback with SourceType::TOUCH
@@ -897,7 +892,7 @@ HWTEST_F(EventManagerTestNg, EventManagerTest070, TestSize.Level1)
     event.button = MouseButton::RIGHT_BUTTON;
     TouchRestrict touchRestrict;
     eventManager->MouseTest(event, pageNode, touchRestrict);
-    
+
     event.action = MouseAction::WINDOW_ENTER;
     eventManager->MouseTest(event, pageNode, touchRestrict);
     EXPECT_TRUE(touchRestrict.touchEvent.isMouseTouchTest);
@@ -1178,7 +1173,7 @@ HWTEST_F(EventManagerTestNg, GetSetPressedKeyCodesTest001, TestSize.Level1)
      * @tc.expected: pressedKeyCodes size is 2.
      */
     BaseEventInfo event("test");
-    event.SetPressedKeyCodes({KeyCode::KEY_CTRL_LEFT, KeyCode::KEY_CTRL_RIGHT});
+    event.SetPressedKeyCodes({ KeyCode::KEY_CTRL_LEFT, KeyCode::KEY_CTRL_RIGHT });
     auto pressedKeyCodes = event.GetPressedKeyCodes();
     EXPECT_EQ(pressedKeyCodes.size(), 2);
     EXPECT_EQ(pressedKeyCodes[1], KeyCode::KEY_CTRL_RIGHT);

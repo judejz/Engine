@@ -39,7 +39,7 @@ constexpr float WHOLE_CIRCLE = 360.0f;
 constexpr float QUARTER_CIRCLE = 90.0f;
 constexpr float PERCENT_HALF = 0.5f;
 constexpr float SEGMENTS_SPACE_PERCENT = 0.008f;
-}
+} // namespace
 void GaugeModifier::onDraw(DrawingContext& context)
 {
     if (useContentModifier_->Get()) {
@@ -78,8 +78,7 @@ void GaugeModifier::UpdateValue()
     end_ = ratio;
     value_->Set(start_);
     AnimationOption option = AnimationOption();
-    auto curve =
-        AceType::MakeRefPtr<ResponsiveSpringMotion>(RESPONSE, DAMPING_FRACTION);
+    auto curve = AceType::MakeRefPtr<ResponsiveSpringMotion>(RESPONSE, DAMPING_FRACTION);
     option.SetDuration(ANIMATION_DURATION);
     option.SetDelay(ANIMATION_DELAY);
     option.SetCurve(curve);
@@ -126,7 +125,7 @@ void GaugeModifier::InitProperty()
     if (paintProperty->GetColors().has_value()) {
         auto colors = paintProperty->GetColorsValue();
         for (size_t i = 0; i < colors.size(); i++) {
-            auto color =  AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor(colors[i]));
+            auto color = AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor(colors[i]));
             AttachProperty(color);
             colors_.emplace_back(color);
         }
@@ -134,7 +133,7 @@ void GaugeModifier::InitProperty()
     if (paintProperty->HasGradientColors()) {
         auto colors = paintProperty->GetGradientColorsValue().at(0);
         for (size_t i = 0; i < colors.size(); i++) {
-            auto color =  AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor(colors[i].first));
+            auto color = AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor(colors[i].first));
             AttachProperty(color);
             gradientColors_.emplace_back(color);
         }
@@ -165,7 +164,7 @@ void GaugeModifier::UpdateProperty(RefPtr<GaugePaintProperty>& paintProperty)
         shadowOffsetXFloat_->Set(shadowOptions.offsetX);
         shadowOffsetYFloat_->Set(shadowOptions.offsetY);
     }
-    
+
     if (paintProperty->GetColors().has_value()) {
         auto colors = paintProperty->GetColorsValue();
         for (size_t i = 0; i < colors.size() && i < colors_.size(); i++) {
@@ -186,7 +185,6 @@ void GaugeModifier::UpdateProperty(RefPtr<GaugePaintProperty>& paintProperty)
     }
 }
 
-
 void GaugeModifier::PaintCircularAndIndicator(RSCanvas& canvas)
 {
     auto pattern = DynamicCast<GaugePattern>(pattern_.Upgrade());
@@ -201,21 +199,19 @@ void GaugeModifier::PaintCircularAndIndicator(RSCanvas& canvas)
     auto contentSize = geometryNode->GetContentSize();
     RenderRingInfo data;
     data.radius = std::min(contentSize.Width(), contentSize.Height()) * PERCENT_HALF;
-    data.center = Offset(contentSize.Width() * PERCENT_HALF + offset.GetX(),
-        contentSize.Height() * PERCENT_HALF + offset.GetY());
+    data.center =
+        Offset(contentSize.Width() * PERCENT_HALF + offset.GetX(), contentSize.Height() * PERCENT_HALF + offset.GetY());
     float startAngle = DEFAULT_START_DEGREE;
     float endAngle = DEFAULT_END_DEGREE;
-    if (paintProperty->GetStartAngle().has_value()
-        && !std::isnan(paintProperty->GetStartAngle().value())) {
+    if (paintProperty->GetStartAngle().has_value() && !std::isnan(paintProperty->GetStartAngle().value())) {
         startAngle = paintProperty->GetStartAngle().value();
     }
-    if (paintProperty->GetEndAngle().has_value()
-        && !std::isnan(paintProperty->GetEndAngle().value())) {
+    if (paintProperty->GetEndAngle().has_value() && !std::isnan(paintProperty->GetEndAngle().value())) {
         endAngle = paintProperty->GetEndAngle().value();
     }
     float startDegree = startAngle;
     float sweepDegree = endAngle - startAngle;
-    if (GreatNotEqual(sweepDegree, WHOLE_CIRCLE)  || LessNotEqual(sweepDegree, ZERO_CIRCLE)) {
+    if (GreatNotEqual(sweepDegree, WHOLE_CIRCLE) || LessNotEqual(sweepDegree, ZERO_CIRCLE)) {
         sweepDegree = sweepDegree - floor(sweepDegree / WHOLE_CIRCLE) * WHOLE_CIRCLE;
     }
     if (NearZero(sweepDegree)) {
@@ -223,17 +219,15 @@ void GaugeModifier::PaintCircularAndIndicator(RSCanvas& canvas)
     }
     auto theme = pipelineContext->GetTheme<ProgressTheme>();
     data.thickness = theme->GetTrackThickness().ConvertToPx();
-    if (paintProperty->GetStrokeWidth().has_value()
-        && paintProperty->GetStrokeWidth()->Value() > 0) {
-        data.thickness =
-            std::min(static_cast<float>(paintProperty->GetStrokeWidth()->ConvertToPx()),
-            contentSize.Width() * PERCENT_HALF);
+    if (paintProperty->GetStrokeWidth().has_value() && paintProperty->GetStrokeWidth()->Value() > 0) {
+        data.thickness = std::min(
+            static_cast<float>(paintProperty->GetStrokeWidth()->ConvertToPx()), contentSize.Width() * PERCENT_HALF);
     }
     PaintDraw(canvas, paintProperty, startDegree, endAngle, data);
 }
 
-void GaugeModifier::PaintDraw(RSCanvas& canvas, RefPtr<GaugePaintProperty>& paintProperty,
-    float startDegree, float sweepDegree, RenderRingInfo data)
+void GaugeModifier::PaintDraw(RSCanvas& canvas, RefPtr<GaugePaintProperty>& paintProperty, float startDegree,
+    float sweepDegree, RenderRingInfo data)
 {
     std::vector<float> weights;
     if (paintProperty->GetValues().has_value()) {
@@ -416,12 +410,12 @@ void GaugeModifier::PaintMonochromeCircular(
     auto ratio = value_->Get();
     RSBrush brush;
     brush.SetAntiAlias(true);
-    
+
     RSPath path;
     auto startAngle = data.startDegree - QUARTER_CIRCLE + offsetDegree;
     auto sweepAngle = GreatNotEqual(data.sweepDegree, MIN_CIRCLE * offsetDegree)
-                               ? data.sweepDegree - MIN_CIRCLE * offsetDegree
-                               : ZERO_CIRCLE;
+                          ? data.sweepDegree - MIN_CIRCLE * offsetDegree
+                          : ZERO_CIRCLE;
     GetDrawPath(path, data, startAngle, sweepAngle);
     auto tempSweepDegree = GreatNotEqual(data.sweepDegree * ratio, MIN_CIRCLE * offsetDegree)
                                ? data.sweepDegree * ratio - MIN_CIRCLE * offsetDegree
@@ -447,8 +441,8 @@ void GaugeModifier::PaintMonochromeCircular(
     NewDrawIndicator(canvas, paintProperty, data);
 }
 
-void GaugeModifier::PaintMonochromeCircularShadow(RSCanvas& canvas, RenderRingInfo& data, Color& color,
-    RefPtr<GaugePaintProperty>& paintProperty, float sweepDegree)
+void GaugeModifier::PaintMonochromeCircularShadow(
+    RSCanvas& canvas, RenderRingInfo& data, Color& color, RefPtr<GaugePaintProperty>& paintProperty, float sweepDegree)
 {
     CHECK_NULL_VOID(paintProperty);
     GaugeShadowOptions shadowOptions;
@@ -504,9 +498,9 @@ void GaugeModifier::PaintSingleSegmentGradientCircular(
         colors, pos, RSTileMode::CLAMP, offsetDegree, data.sweepDegree - offsetDegree, nullptr));
 
     RSRect rRect(data.center.GetX() - data.radius + data.thickness * PERCENT_HALF,
-                 data.center.GetY() - data.radius + data.thickness * PERCENT_HALF,
-                 data.center.GetX() + data.radius - data.thickness * PERCENT_HALF,
-                 data.center.GetY() + data.radius - data.thickness * PERCENT_HALF);
+        data.center.GetY() - data.radius + data.thickness * PERCENT_HALF,
+        data.center.GetX() + data.radius - data.thickness * PERCENT_HALF,
+        data.center.GetY() + data.radius - data.thickness * PERCENT_HALF);
 
     RSPath path;
     path.AddArc(rRect, offsetDegree, data.sweepDegree - MIN_CIRCLE * offsetDegree);
@@ -522,8 +516,7 @@ void GaugeModifier::PaintSingleSegmentGradientCircular(
 }
 
 void GaugeModifier::PaintSingleSegmentGradientCircularShadow(RSCanvas& canvas, RenderRingInfo& data,
-    RefPtr<GaugePaintProperty>& paintProperty, std::vector<RSColorQuad>& colors,
-    std::vector<float>& pos)
+    RefPtr<GaugePaintProperty>& paintProperty, std::vector<RSColorQuad>& colors, std::vector<float>& pos)
 {
     CHECK_NULL_VOID(paintProperty);
     GaugeShadowOptions shadowOptions;
@@ -549,9 +542,9 @@ void GaugeModifier::PaintSingleSegmentGradientCircularShadow(RSCanvas& canvas, R
             RSTileMode::CLAMP, offsetDegree, data.sweepDegree - offsetDegree, nullptr));
 
     RSRect rRect(data.center.GetX() - data.radius + data.thickness * PERCENT_HALF,
-                 data.center.GetY() - data.radius + data.thickness * PERCENT_HALF,
-                 data.center.GetX() + data.radius - data.thickness * PERCENT_HALF,
-                 data.center.GetY() + data.radius - data.thickness * PERCENT_HALF);
+        data.center.GetY() - data.radius + data.thickness * PERCENT_HALF,
+        data.center.GetX() + data.radius - data.thickness * PERCENT_HALF,
+        data.center.GetY() + data.radius - data.thickness * PERCENT_HALF);
 
     RSPath path;
     path.AddArc(rRect, offsetDegree, data.sweepDegree - MIN_CIRCLE * offsetDegree);
@@ -617,8 +610,7 @@ void GaugeModifier::PaintMultiSegmentGradientCircular(
 }
 
 void GaugeModifier::PaintMultiSegmentGradientCircularShadow(RSCanvas& canvas, RenderRingInfo& data,
-    RefPtr<GaugePaintProperty>& paintProperty, std::vector<ColorStopArray>& colors,
-    std::vector<float>& weights)
+    RefPtr<GaugePaintProperty>& paintProperty, std::vector<ColorStopArray>& colors, std::vector<float>& weights)
 {
     CHECK_NULL_VOID(paintProperty);
     GaugeShadowOptions shadowOptions;
@@ -669,9 +661,9 @@ void GaugeModifier::DrawSingleSegmentGradient(RSCanvas& canvas, RenderRingInfo& 
     pen.SetWidth(data.thickness);
     pen.SetCapStyle(RSPen::CapStyle::ROUND_CAP);
     RSRect rRect(data.center.GetX() - data.radius + data.thickness * PERCENT_HALF,
-                 data.center.GetY() - data.radius + data.thickness * PERCENT_HALF,
-                 data.center.GetX() + data.radius - data.thickness * PERCENT_HALF,
-                 data.center.GetY() + data.radius - data.thickness * PERCENT_HALF);
+        data.center.GetY() - data.radius + data.thickness * PERCENT_HALF,
+        data.center.GetX() + data.radius - data.thickness * PERCENT_HALF,
+        data.center.GetY() + data.radius - data.thickness * PERCENT_HALF);
 
     if (info.isDrawShadow) {
         RSFilter filter;
@@ -703,8 +695,7 @@ void GaugeModifier::DrawSingleSegmentGradient(RSCanvas& canvas, RenderRingInfo& 
     canvas.DetachPen();
 }
 
-void GaugeModifier::CalculateStartAndSweepDegree(
-    RefPtr<GaugePaintProperty>& paintProperty, RenderRingInfo& data)
+void GaugeModifier::CalculateStartAndSweepDegree(RefPtr<GaugePaintProperty>& paintProperty, RenderRingInfo& data)
 {
     CHECK_NULL_VOID(paintProperty);
     float startAngle = DEFAULT_START_DEGREE;
@@ -742,13 +733,13 @@ void GaugeModifier::DrawHighLight(RSCanvas& canvas, RenderRingInfo& data, float 
     auto space = data.radius * MIN_CIRCLE * SEGMENTS_SPACE_PERCENT;
     RSPath path1;
     path1.AddCircle(data.center.GetX() + radius * std::cos((drawStartDegree - offsetDegree) * M_PI / HALF_CIRCLE),
-                    data.center.GetY() + radius * std::sin((drawStartDegree - offsetDegree) * M_PI / HALF_CIRCLE),
-                    data.thickness * PERCENT_HALF);
+        data.center.GetY() + radius * std::sin((drawStartDegree - offsetDegree) * M_PI / HALF_CIRCLE),
+        data.thickness * PERCENT_HALF);
 
     RSPath path2;
     path2.AddCircle(data.center.GetX() + radius * std::cos((drawStartDegree - offsetDegree) * M_PI / HALF_CIRCLE),
-                    data.center.GetY() + radius * std::sin((drawStartDegree - offsetDegree) * M_PI / HALF_CIRCLE),
-                    (data.thickness * PERCENT_HALF + space));
+        data.center.GetY() + radius * std::sin((drawStartDegree - offsetDegree) * M_PI / HALF_CIRCLE),
+        (data.thickness * PERCENT_HALF + space));
 
     canvas.ClipPath(path2, RSClipOp::DIFFERENCE, true);
 
@@ -758,22 +749,19 @@ void GaugeModifier::DrawHighLight(RSCanvas& canvas, RenderRingInfo& data, float 
     float tempDegree = GetOffsetDegree(data, data.thickness * PERCENT_HALF + space);
     RSPath path4;
     path4.MoveTo(data.center.GetX() + (data.radius) * std::cos((drawStartDegree - offsetDegree) * M_PI / HALF_CIRCLE),
-                 data.center.GetY() + (data.radius) * std::sin((drawStartDegree - offsetDegree) * M_PI / HALF_CIRCLE));
-    path4.LineTo(
-        data.center.GetX() + (data.radius - data.thickness) *
-            std::cos((drawStartDegree - offsetDegree) * M_PI / HALF_CIRCLE),
+        data.center.GetY() + (data.radius) * std::sin((drawStartDegree - offsetDegree) * M_PI / HALF_CIRCLE));
+    path4.LineTo(data.center.GetX() +
+                     (data.radius - data.thickness) * std::cos((drawStartDegree - offsetDegree) * M_PI / HALF_CIRCLE),
+        data.center.GetY() +
+            (data.radius - data.thickness) * std::sin((drawStartDegree - offsetDegree) * M_PI / HALF_CIRCLE));
+    path4.LineTo(data.center.GetX() + (data.radius - data.thickness) *
+                                          std::cos((drawStartDegree - offsetDegree - tempDegree) * M_PI / HALF_CIRCLE),
         data.center.GetY() + (data.radius - data.thickness) *
-            std::sin((drawStartDegree - offsetDegree) * M_PI / HALF_CIRCLE));
-    path4.LineTo(
-        data.center.GetX() + (data.radius - data.thickness) *
-            std::cos((drawStartDegree - offsetDegree - tempDegree) * M_PI / HALF_CIRCLE),
-        data.center.GetY() + (data.radius - data.thickness) *
-            std::sin((drawStartDegree - offsetDegree - tempDegree) * M_PI / HALF_CIRCLE));
-    path4.LineTo(
-        data.center.GetX() + (data.radius) *
-            std::cos((drawStartDegree - offsetDegree - tempDegree) * M_PI / HALF_CIRCLE),
-        data.center.GetY() + (data.radius) *
-            std::sin((drawStartDegree - offsetDegree - tempDegree) * M_PI / HALF_CIRCLE));
+                                 std::sin((drawStartDegree - offsetDegree - tempDegree) * M_PI / HALF_CIRCLE));
+    path4.LineTo(data.center.GetX() +
+                     (data.radius) * std::cos((drawStartDegree - offsetDegree - tempDegree) * M_PI / HALF_CIRCLE),
+        data.center.GetY() +
+            (data.radius) * std::sin((drawStartDegree - offsetDegree - tempDegree) * M_PI / HALF_CIRCLE));
 
     RSPath path5;
     path5.Op(path3, path4, RSPathOp::DIFFERENCE);
@@ -788,8 +776,7 @@ float GaugeModifier::GetOffsetDegree(RenderRingInfo& data, float oppositeSide)
                : std::tan((oppositeSide) / (data.radius - data.thickness * PERCENT_HALF)) * HALF_CIRCLE / M_PI;
 }
 
-void GaugeModifier::NewDrawIndicator(
-    RSCanvas& canvas, RefPtr<GaugePaintProperty>& paintProperty, RenderRingInfo& data)
+void GaugeModifier::NewDrawIndicator(RSCanvas& canvas, RefPtr<GaugePaintProperty>& paintProperty, RenderRingInfo& data)
 {
     CHECK_NULL_VOID(paintProperty);
     if (!(paintProperty->GetIsShowIndicatorValue(true))) {
@@ -884,7 +871,7 @@ void GaugeModifier::CreateDefaultTrianglePath(
     auto width = radius * RADIUS_TO_DIAMETER * INDICATOR_WIDTH_RATIO;
     auto height = radius * RADIUS_TO_DIAMETER * INDICATOR_HEIGHT_RATIO;
     auto hypotenuse = std::sqrt(((width * PERCENT_HALF) * (width * PERCENT_HALF)) + (height * height));
-    
+
     auto cornerRadius = radius * RADIUS_TO_DIAMETER * INDICATOR_CORNER_RADIUS_RATIO;
     auto bottomAngle = std::atan(height / (width * PERCENT_HALF));
 
@@ -927,7 +914,7 @@ void GaugeModifier::GetDrawPath(RSPath& path, RenderRingInfo& data, float startA
                             data.thickness * PERCENT_HALF,
         data.center.GetY() + (data.radius - data.thickness * PERCENT_HALF) * std::sin(startRadian) +
             data.thickness * PERCENT_HALF);
-    
+
     path.ArcTo(startPoint1, startPoint2, startAngle + HALF_CIRCLE, HALF_CIRCLE);
 
     if (Positive(sweepAngle)) {
@@ -957,4 +944,4 @@ void GaugeModifier::GetDrawPath(RSPath& path, RenderRingInfo& data, float startA
     }
     path.Close();
 }
-}
+} // namespace OHOS::Ace::NG

@@ -91,8 +91,8 @@ bool RSCanvasDrawingRenderNode::ResetSurfaceWithTexture(int width, int height, R
     auto sharedTexture = std::make_shared<Drawing::Image>();
     SharedTextureContext* sharedContext = new SharedTextureContext(image);
     auto context = canvas.GetGPUContext();
-    if (!context || !sharedTexture->BuildFromTexture(*context, sharedBackendTexture.GetTextureInfo(),
-        origin, bitmapFormat, nullptr, SKResourceManager::DeleteSharedTextureContext, sharedContext)) {
+    if (!context || !sharedTexture->BuildFromTexture(*context, sharedBackendTexture.GetTextureInfo(), origin,
+                        bitmapFormat, nullptr, SKResourceManager::DeleteSharedTextureContext, sharedContext)) {
         RS_LOGE("RSCanvasDrawingRenderNode::ResetSurfaceWithTexture sharedTexture is nullptr");
         return false;
     }
@@ -253,7 +253,8 @@ bool RSCanvasDrawingRenderNode::ResetSurface(int width, int height, RSPaintFilte
             isGpuSurface_ = false;
             surface_ = Drawing::Surface::MakeRaster(info);
             RS_LOGW("RSCanvasDrawingRenderNode::ResetSurface, imagesize: [%{public}d, %{public}d],"
-                "id: %{public}" PRIu64"", width, height, GetId());
+                    "id: %{public}" PRIu64 "",
+                width, height, GetId());
             if (!surface_) {
                 RS_LOGE("RSCanvasDrawingRenderNode::ResetSurface surface is nullptr");
                 return false;
@@ -387,7 +388,7 @@ bool RSCanvasDrawingRenderNode::GetPixelmap(std::shared_ptr<Media::PixelMap> pix
         }
         return false;
     } else {
-        Drawing::ImageInfo newInfo = Drawing::ImageInfo{ image->GetWidth(), image->GetHeight(),
+        Drawing::ImageInfo newInfo = Drawing::ImageInfo { image->GetWidth(), image->GetHeight(),
             Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
         surface = Drawing::Surface::MakeRenderTarget(gpuContext.get(), false, newInfo);
         if (!surface) {
@@ -460,7 +461,7 @@ void RSCanvasDrawingRenderNode::AddDirtyType(RSModifierType modifierType)
 {
     dirtyTypes_.set(static_cast<int>(modifierType), true);
     std::lock_guard<std::mutex> lock(drawCmdListsMutex_);
-    for (auto& [type, list]: GetDrawCmdModifiers()) {
+    for (auto& [type, list] : GetDrawCmdModifiers()) {
         if (modifierType != type || list.empty()) {
             continue;
         }
@@ -476,7 +477,7 @@ void RSCanvasDrawingRenderNode::AddDirtyType(RSModifierType modifierType)
             if (cmd == nullptr) {
                 continue;
             }
-            //only content_style allowed multi-drawcmdlist, others modifier same as canvas_node
+            // only content_style allowed multi-drawcmdlist, others modifier same as canvas_node
             if (type != RSModifierType::CONTENT_STYLE) {
                 drawCmdLists_[type].clear();
             }
@@ -486,18 +487,20 @@ void RSCanvasDrawingRenderNode::AddDirtyType(RSModifierType modifierType)
         bool overflow = drawCmdLists_[type].size() > DRAWCMDLIST_COUNT_LIMIT;
         if (overflow && lastOverflowStatus_ != overflow) {
             RS_LOGE("drawcmdlist overflow, This Node[%{public}" PRIu64 "] with Modifier[%{public}hd]"
-                    " have drawcmdlist:%{public}zu", GetId(), type, drawCmdLists_[type].size());
+                    " have drawcmdlist:%{public}zu",
+                GetId(), type, drawCmdLists_[type].size());
         }
         lastOverflowStatus_ = overflow;
         // If such nodes are not drawn, The drawcmdlists don't clearOp during recording, As a result, there are
         // too many drawOp, so we need to add the limit of drawcmdlists.
         while ((GetOldDirtyInSurface().IsEmpty() || !IsDirty() || renderDrawable_) &&
-            drawCmdLists_[type].size() > DRAWCMDLIST_COUNT_LIMIT) {
+               drawCmdLists_[type].size() > DRAWCMDLIST_COUNT_LIMIT) {
             drawCmdLists_[type].pop_front();
         }
         if (drawCmdLists_[type].size() > DRAWCMDLIST_COUNT_LIMIT) {
             RS_LOGE("drawcmdlist Error, This Node[%{public}" PRIu64 "] with Modifier[%{public}hd]"
-                    " have drawcmdlist:%{public}zu", GetId(), type, drawCmdLists_[type].size());
+                    " have drawcmdlist:%{public}zu",
+                GetId(), type, drawCmdLists_[type].size());
         }
     }
 }

@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef HLS_PLAYLIST_DOWNLOADER_UINT_TEST_H
 #define HLS_PLAYLIST_DOWNLOADER_UINT_TEST_H
 
@@ -36,8 +35,8 @@ public:
     void TearDown(void);
 };
 std::shared_ptr<HlsPlayListDownloader> playListDownloader = std::make_shared<HlsPlayListDownloader>();
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif

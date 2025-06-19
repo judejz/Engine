@@ -80,7 +80,6 @@ public:
 private:
     ColorSpaceName mColorSpaceName = ColorSpaceName::SRGB;
 };
-} // namespace ColorSpace
+} // namespace ColorManager
 } // namespace OHOS
-#endif  // COLORSPACE
-
+#endif // COLORSPACE

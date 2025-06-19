@@ -37,9 +37,9 @@ public:
     AudioOpusEncoderPlugin();
     ~AudioOpusEncoderPlugin() override;
 
-    int32_t Init(const Format &format) override;
-    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
-    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
+    int32_t Init(const Format& format) override;
+    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer) override;
+    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer) override;
     int32_t Reset() override;
     int32_t Release() override;
     int32_t Flush() override;
@@ -57,18 +57,18 @@ private:
     Format format_;
     mutable std::mutex avMutext_;
     int32_t CheckSampleFormat();
-    OHOS::MediaAVCodec::AudioBaseCodecExt *PluginCodecPtr;
+    OHOS::MediaAVCodec::AudioBaseCodecExt* PluginCodecPtr;
     int32_t ret;
-    unsigned char *fbytes;
+    unsigned char* fbytes;
     int32_t len;
-    unsigned char *codeData;
+    unsigned char* codeData;
 
     int32_t sampleFmt;
     int32_t channels;
     int32_t sampleRate;
     int64_t bitRate;
     int32_t complexity;
-    void *handle = nullptr;
+    void* handle = nullptr;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

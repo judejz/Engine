@@ -42,8 +42,7 @@ constexpr int32_t ROTATION_DIVISOR = 64;
 
 bool IsMMIMouseScrollBegin(const AxisEvent& event)
 {
-    if (event.action != AxisAction::BEGIN ||
-        event.sourceType != SourceType::MOUSE ||
+    if (event.action != AxisAction::BEGIN || event.sourceType != SourceType::MOUSE ||
         event.sourceTool != SourceTool::MOUSE) {
         return false;
     }
@@ -140,9 +139,9 @@ void AceViewOhos::DispatchTouchEvent(const RefPtr<AceViewOhos>& view,
     if (pointerEvent->GetSourceType() == MMI::PointerEvent::SOURCE_TYPE_MOUSE) {
         // mouse event
         if ((pointerAction >= MMI::PointerEvent::POINTER_ACTION_AXIS_BEGIN &&
-            pointerAction <= MMI::PointerEvent::POINTER_ACTION_AXIS_END) ||
+                pointerAction <= MMI::PointerEvent::POINTER_ACTION_AXIS_END) ||
             (pointerAction >= MMI::PointerEvent::POINTER_ACTION_ROTATE_BEGIN &&
-            pointerAction <= MMI::PointerEvent::POINTER_ACTION_ROTATE_END)) {
+                pointerAction <= MMI::PointerEvent::POINTER_ACTION_ROTATE_END)) {
             view->ProcessAxisEvent(pointerEvent, node, isInjected);
         } else {
             view->ProcessDragEvent(pointerEvent, node);
@@ -182,21 +181,21 @@ void AceViewOhos::DispatchEventToPerf(const std::shared_ptr<MMI::PointerEvent>& 
         sourceType = PERF_JOY_STICK;
     }
     int32_t pointerAction = pointerEvent->GetPointerAction();
-    if (pointerAction == MMI::PointerEvent::POINTER_ACTION_DOWN
-        || pointerAction == MMI::PointerEvent::POINTER_ACTION_BUTTON_DOWN
-        || pointerAction == MMI::PointerEvent::POINTER_ACTION_AXIS_BEGIN
-        || pointerAction == MMI::PointerEvent::POINTER_ACTION_ROTATE_BEGIN) {
+    if (pointerAction == MMI::PointerEvent::POINTER_ACTION_DOWN ||
+        pointerAction == MMI::PointerEvent::POINTER_ACTION_BUTTON_DOWN ||
+        pointerAction == MMI::PointerEvent::POINTER_ACTION_AXIS_BEGIN ||
+        pointerAction == MMI::PointerEvent::POINTER_ACTION_ROTATE_BEGIN) {
         inputType = LAST_DOWN;
         isFirstMove = true;
-    } else if (pointerAction == MMI::PointerEvent::POINTER_ACTION_UP
-        || pointerAction == MMI::PointerEvent::POINTER_ACTION_BUTTON_UP
-        || pointerAction == MMI::PointerEvent::POINTER_ACTION_AXIS_END
-        || pointerAction == MMI::PointerEvent::POINTER_ACTION_ROTATE_END) {
+    } else if (pointerAction == MMI::PointerEvent::POINTER_ACTION_UP ||
+               pointerAction == MMI::PointerEvent::POINTER_ACTION_BUTTON_UP ||
+               pointerAction == MMI::PointerEvent::POINTER_ACTION_AXIS_END ||
+               pointerAction == MMI::PointerEvent::POINTER_ACTION_ROTATE_END) {
         inputType = LAST_UP;
         isFirstMove = false;
-    } else if (isFirstMove && (pointerAction == MMI::PointerEvent::POINTER_ACTION_MOVE
-        || pointerAction == MMI::PointerEvent::POINTER_ACTION_AXIS_UPDATE
-        || pointerAction == MMI::PointerEvent::POINTER_ACTION_ROTATE_UPDATE)) {
+    } else if (isFirstMove && (pointerAction == MMI::PointerEvent::POINTER_ACTION_MOVE ||
+                                  pointerAction == MMI::PointerEvent::POINTER_ACTION_AXIS_UPDATE ||
+                                  pointerAction == MMI::PointerEvent::POINTER_ACTION_ROTATE_UPDATE)) {
         inputType = FIRST_MOVE;
         isFirstMove = false;
     }
@@ -207,11 +206,9 @@ void AceViewOhos::DispatchEventToPerf(const std::shared_ptr<MMI::KeyEvent>& keyE
 {
     CHECK_NULL_VOID(keyEvent);
     int32_t keyCode = keyEvent->GetKeyCode();
-    if (keyCode != MMI::KeyEvent::KEYCODE_VOLUME_DOWN
-        && keyCode != MMI::KeyEvent::KEYCODE_VOLUME_UP
-        && keyCode != MMI::KeyEvent::KEYCODE_POWER
-        && keyCode != MMI::KeyEvent::KEYCODE_META_LEFT
-        && keyCode != MMI::KeyEvent::KEYCODE_ESCAPE) {
+    if (keyCode != MMI::KeyEvent::KEYCODE_VOLUME_DOWN && keyCode != MMI::KeyEvent::KEYCODE_VOLUME_UP &&
+        keyCode != MMI::KeyEvent::KEYCODE_POWER && keyCode != MMI::KeyEvent::KEYCODE_META_LEFT &&
+        keyCode != MMI::KeyEvent::KEYCODE_ESCAPE) {
         return;
     }
     PerfMonitor* pMonitor = PerfMonitor::GetPerfMonitor();
@@ -230,8 +227,8 @@ void AceViewOhos::DispatchEventToPerf(const std::shared_ptr<MMI::KeyEvent>& keyE
     pMonitor->RecordInputEvent(inputType, sourceType, inputTime);
 }
 
-bool AceViewOhos::DispatchKeyEvent(const RefPtr<AceViewOhos>& view,
-    const std::shared_ptr<MMI::KeyEvent>& keyEvent, bool isPreIme)
+bool AceViewOhos::DispatchKeyEvent(
+    const RefPtr<AceViewOhos>& view, const std::shared_ptr<MMI::KeyEvent>& keyEvent, bool isPreIme)
 {
     CHECK_NULL_RETURN(view, false);
     DispatchEventToPerf(keyEvent);
@@ -280,9 +277,7 @@ void AceViewOhos::RegisterRotationEventCallback(RotationEventCallBack&& callback
     rotationEventCallBack_ = std::move(callback);
 }
 
-void AceViewOhos::Launch()
-{
-}
+void AceViewOhos::Launch() {}
 
 void AceViewOhos::ProcessTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
     const RefPtr<OHOS::Ace::NG::FrameNode>& node, const std::function<void()>& callback, bool isInjected)
@@ -300,8 +295,7 @@ void AceViewOhos::ProcessTouchEvent(const std::shared_ptr<MMI::PointerEvent>& po
     }
     auto markProcess = [touchPoint, finallyCallback = callback, enabled = pointerEvent->IsMarkEnabled()]() {
         MMI::InputManager::GetInstance()->MarkProcessed(touchPoint.touchEventId,
-            std::chrono::duration_cast<std::chrono::microseconds>(touchPoint.time.time_since_epoch()).count(),
-            enabled);
+            std::chrono::duration_cast<std::chrono::microseconds>(touchPoint.time.time_since_epoch()).count(), enabled);
         if (finallyCallback) {
             finallyCallback();
         }
@@ -313,8 +307,8 @@ void AceViewOhos::ProcessTouchEvent(const std::shared_ptr<MMI::PointerEvent>& po
     }
 }
 
-void AceViewOhos::ProcessDragEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-    const RefPtr<OHOS::Ace::NG::FrameNode>& node)
+void AceViewOhos::ProcessDragEvent(
+    const std::shared_ptr<MMI::PointerEvent>& pointerEvent, const RefPtr<OHOS::Ace::NG::FrameNode>& node)
 {
     DragEventAction action;
     PointerEvent event;
@@ -347,8 +341,8 @@ void AceViewOhos::ProcessDragEvent(const std::shared_ptr<MMI::PointerEvent>& poi
     }
 }
 
-void AceViewOhos::ProcessDragEvent(int32_t x, int32_t y, const DragEventAction& action,
-    const RefPtr<OHOS::Ace::NG::FrameNode>& node)
+void AceViewOhos::ProcessDragEvent(
+    int32_t x, int32_t y, const DragEventAction& action, const RefPtr<OHOS::Ace::NG::FrameNode>& node)
 {
     CHECK_NULL_VOID(dragEventCallback_);
     dragEventCallback_(PointerEvent(x, y), action, node);
@@ -372,8 +366,7 @@ void AceViewOhos::ProcessMouseEvent(const std::shared_ptr<MMI::PointerEvent>& po
     }
     auto markProcess = [event, markEnabled]() {
         MMI::InputManager::GetInstance()->MarkProcessed(event.touchEventId,
-            std::chrono::duration_cast<std::chrono::microseconds>(event.time.time_since_epoch()).count(),
-            markEnabled);
+            std::chrono::duration_cast<std::chrono::microseconds>(event.time.time_since_epoch()).count(), markEnabled);
     };
 
     CHECK_NULL_VOID(mouseEventCallback_);
@@ -394,8 +387,7 @@ void AceViewOhos::ProcessAxisEvent(const std::shared_ptr<MMI::PointerEvent>& poi
     ConvertAxisEvent(pointerEvent, event);
     auto markProcess = [event, enabled = pointerEvent->IsMarkEnabled()]() {
         MMI::InputManager::GetInstance()->MarkProcessed(event.touchEventId,
-            std::chrono::duration_cast<std::chrono::microseconds>(event.time.time_since_epoch()).count(),
-            enabled);
+            std::chrono::duration_cast<std::chrono::microseconds>(event.time.time_since_epoch()).count(), enabled);
     };
 
     /* The first step of axis event of mouse is equivalent to touch event START + UPDATE.

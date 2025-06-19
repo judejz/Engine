@@ -19,7 +19,7 @@
 #include "sync_types.h"
 
 namespace DistributedDB {
-void SubscribeManager::ClearRemoteSubscribeQuery(const std::string &device)
+void SubscribeManager::ClearRemoteSubscribeQuery(const std::string& device)
 {
     std::unique_lock<std::shared_mutex> lockGuard(remoteSubscribedMapLock_);
     ClearSubscribeQuery(device, remoteSubscribedMap_, remoteSubscribedTotalMap_);
@@ -32,14 +32,14 @@ void SubscribeManager::ClearAllRemoteQuery()
     remoteSubscribedTotalMap_.clear();
 }
 
-void SubscribeManager::ClearLocalSubscribeQuery(const std::string &device)
+void SubscribeManager::ClearLocalSubscribeQuery(const std::string& device)
 {
     std::unique_lock<std::shared_mutex> lockGuard(localSubscribeMapLock_);
     unFinishedLocalAutoSubMap_.erase(device);
     ClearSubscribeQuery(device, localSubscribeMap_, localSubscribeTotalMap_);
 }
 
-int SubscribeManager::ReserveRemoteSubscribeQuery(const std::string &device, const QuerySyncObject &query)
+int SubscribeManager::ReserveRemoteSubscribeQuery(const std::string& device, const QuerySyncObject& query)
 {
     std::unique_lock<std::shared_mutex> lockGuard(remoteSubscribedMapLock_);
     int errCode = ReserveSubscribeQuery(device, query, remoteSubscribedMap_, remoteSubscribedTotalMap_);
@@ -48,7 +48,7 @@ int SubscribeManager::ReserveRemoteSubscribeQuery(const std::string &device, con
     return errCode;
 }
 
-int SubscribeManager::ActiveRemoteSubscribeQuery(const std::string &device, const QuerySyncObject &query)
+int SubscribeManager::ActiveRemoteSubscribeQuery(const std::string& device, const QuerySyncObject& query)
 {
     std::unique_lock<std::shared_mutex> lockGuard(remoteSubscribedMapLock_);
     std::string queryId = query.GetIdentify();
@@ -57,7 +57,7 @@ int SubscribeManager::ActiveRemoteSubscribeQuery(const std::string &device, cons
     return errCode;
 }
 
-int SubscribeManager::ReserveLocalSubscribeQuery(const std::string &device, const QuerySyncObject &query)
+int SubscribeManager::ReserveLocalSubscribeQuery(const std::string& device, const QuerySyncObject& query)
 {
     std::unique_lock<std::shared_mutex> lockGuard(localSubscribeMapLock_);
     int errCode = ReserveSubscribeQuery(device, query, localSubscribeMap_, localSubscribeTotalMap_);
@@ -66,7 +66,7 @@ int SubscribeManager::ReserveLocalSubscribeQuery(const std::string &device, cons
     return errCode;
 }
 
-int SubscribeManager::ActiveLocalSubscribeQuery(const std::string &device, const QuerySyncObject &query)
+int SubscribeManager::ActiveLocalSubscribeQuery(const std::string& device, const QuerySyncObject& query)
 {
     std::unique_lock<std::shared_mutex> lockGuard(localSubscribeMapLock_);
     std::string queryId = query.GetIdentify();
@@ -82,22 +82,22 @@ int SubscribeManager::ActiveLocalSubscribeQuery(const std::string &device, const
     return errCode;
 }
 
-void SubscribeManager::DeleteLocalSubscribeQuery(const std::string &device, const QuerySyncObject &query)
+void SubscribeManager::DeleteLocalSubscribeQuery(const std::string& device, const QuerySyncObject& query)
 {
     std::unique_lock<std::shared_mutex> lockGuard(localSubscribeMapLock_);
     std::string queryId = query.GetIdentify();
     DeleteSubscribeQuery(device, queryId, localSubscribeMap_, localSubscribeTotalMap_);
 }
 
-void SubscribeManager::DeleteRemoteSubscribeQuery(const std::string &device, const QuerySyncObject &query)
+void SubscribeManager::DeleteRemoteSubscribeQuery(const std::string& device, const QuerySyncObject& query)
 {
     std::unique_lock<std::shared_mutex> lockGuard(remoteSubscribedMapLock_);
     std::string queryId = query.GetIdentify();
     DeleteSubscribeQuery(device, queryId, remoteSubscribedMap_, remoteSubscribedTotalMap_);
 }
 
-void SubscribeManager::PutLocalUnFinishedSubQueries(const std::string &device,
-    const std::vector<QuerySyncObject> &subscribeQueries)
+void SubscribeManager::PutLocalUnFinishedSubQueries(
+    const std::string& device, const std::vector<QuerySyncObject>& subscribeQueries)
 {
     LOGI("[SubscribeManager] put local unfinished subscribe queries, nums=%zu", subscribeQueries.size());
     std::unique_lock<std::shared_mutex> lockGuard(localSubscribeMapLock_);
@@ -107,22 +107,22 @@ void SubscribeManager::PutLocalUnFinishedSubQueries(const std::string &device,
     }
     unFinishedLocalAutoSubMap_[device].clear();
     auto iter = unFinishedLocalAutoSubMap_.find(device);
-    for (const auto &query : subscribeQueries) {
+    for (const auto& query : subscribeQueries) {
         iter->second.insert(query.GetIdentify());
     }
 }
 
 void SubscribeManager::GetAllUnFinishSubQueries(
-    std::map<std::string, std::vector<QuerySyncObject>> &allSyncQueries) const
+    std::map<std::string, std::vector<QuerySyncObject>>& allSyncQueries) const
 {
     std::shared_lock<std::shared_mutex> lock(localSubscribeMapLock_);
-    for (auto &item : unFinishedLocalAutoSubMap_) {
+    for (auto& item : unFinishedLocalAutoSubMap_) {
         if (item.second.empty()) {
             continue;
         }
         allSyncQueries[item.first] = {};
         auto iter = allSyncQueries.find(item.first);
-        for (const auto &queryId : item.second) {
+        for (const auto& queryId : item.second) {
             auto iterTmp = localSubscribeTotalMap_.find(queryId);
             if (iterTmp == localSubscribeTotalMap_.end()) {
                 LOGI("[SubscribeManager] queryId=%s not in localTotalMap", STR_MASK(queryId));
@@ -133,14 +133,14 @@ void SubscribeManager::GetAllUnFinishSubQueries(
     }
 }
 
-void SubscribeManager::RemoveRemoteSubscribeQuery(const std::string &device, const QuerySyncObject &query)
+void SubscribeManager::RemoveRemoteSubscribeQuery(const std::string& device, const QuerySyncObject& query)
 {
     std::unique_lock<std::shared_mutex> lockGuard(remoteSubscribedMapLock_);
     std::string queryId = query.GetIdentify();
     RemoveSubscribeQuery(device, queryId, remoteSubscribedMap_, remoteSubscribedTotalMap_);
 }
 
-void SubscribeManager::RemoveLocalSubscribeQuery(const std::string &device, const QuerySyncObject &query)
+void SubscribeManager::RemoveLocalSubscribeQuery(const std::string& device, const QuerySyncObject& query)
 {
     std::unique_lock<std::shared_mutex> lockGuard(localSubscribeMapLock_);
     std::string queryId = query.GetIdentify();
@@ -156,21 +156,21 @@ void SubscribeManager::RemoveLocalSubscribeQuery(const std::string &device, cons
     }
 }
 
-void SubscribeManager::GetLocalSubscribeQueries(const std::string &device,
-    std::vector<QuerySyncObject> &subscribeQueries) const
+void SubscribeManager::GetLocalSubscribeQueries(
+    const std::string& device, std::vector<QuerySyncObject>& subscribeQueries) const
 {
     std::shared_lock<std::shared_mutex> lock(localSubscribeMapLock_);
     GetSubscribeQueries(device, localSubscribeMap_, localSubscribeTotalMap_, subscribeQueries);
 }
 
-void SubscribeManager::GetRemoteSubscribeQueries(const std::string &device,
-    std::vector<QuerySyncObject> &subscribeQueries) const
+void SubscribeManager::GetRemoteSubscribeQueries(
+    const std::string& device, std::vector<QuerySyncObject>& subscribeQueries) const
 {
     std::shared_lock<std::shared_mutex> lockGuard(remoteSubscribedMapLock_);
     GetSubscribeQueries(device, remoteSubscribedMap_, remoteSubscribedTotalMap_, subscribeQueries);
 }
 
-bool SubscribeManager::IsLastRemoteContainSubscribe(const std::string &device, const std::string &queryId) const
+bool SubscribeManager::IsLastRemoteContainSubscribe(const std::string& device, const std::string& queryId) const
 {
     std::shared_lock<std::shared_mutex> lockGuard(remoteSubscribedMapLock_);
     if (remoteSubscribedMap_.find(device) == remoteSubscribedMap_.end()) {
@@ -183,8 +183,8 @@ bool SubscribeManager::IsLastRemoteContainSubscribe(const std::string &device, c
     return iter->second.second == 1;
 }
 
-void SubscribeManager::GetRemoteSubscribeQueryIds(const std::string &device,
-    std::vector<std::string> &subscribeQueryIds) const
+void SubscribeManager::GetRemoteSubscribeQueryIds(
+    const std::string& device, std::vector<std::string>& subscribeQueryIds) const
 {
     std::shared_lock<std::shared_mutex> lockGuard(remoteSubscribedMapLock_);
     auto iter = remoteSubscribedMap_.find(device);
@@ -192,7 +192,7 @@ void SubscribeManager::GetRemoteSubscribeQueryIds(const std::string &device,
         LOGI("[SubscribeManager] dev=%s not in remoteSubscribedMap", STR_MASK(device));
         return;
     }
-    for (const auto &queryInfo : iter->second) {
+    for (const auto& queryInfo : iter->second) {
         if (remoteSubscribedTotalMap_.find(queryInfo.first) == remoteSubscribedTotalMap_.end()) {
             LOGE("[SubscribeManager] queryId=%s not in RemoteTotalMap", STR_MASK(queryInfo.first));
             continue;
@@ -201,11 +201,11 @@ void SubscribeManager::GetRemoteSubscribeQueryIds(const std::string &device,
     }
 }
 
-int SubscribeManager::LocalSubscribeLimitCheck(const std::vector<std::string> &devices, QuerySyncObject &query) const
+int SubscribeManager::LocalSubscribeLimitCheck(const std::vector<std::string>& devices, QuerySyncObject& query) const
 {
     std::shared_lock<std::shared_mutex> lock(localSubscribeMapLock_);
     size_t devNum = localSubscribeMap_.size();
-    for (const auto &device : devices) {
+    for (const auto& device : devices) {
         if (localSubscribeMap_.find(device) != localSubscribeMap_.end()) {
             continue;
         }
@@ -224,20 +224,20 @@ int SubscribeManager::LocalSubscribeLimitCheck(const std::vector<std::string> &d
     return E_OK;
 }
 
-bool SubscribeManager::IsQueryExistSubscribe(const std::string &queryId) const
+bool SubscribeManager::IsQueryExistSubscribe(const std::string& queryId) const
 {
     std::shared_lock<std::shared_mutex> lockGuard(remoteSubscribedMapLock_);
     return remoteSubscribedTotalMap_.find(queryId) != remoteSubscribedTotalMap_.end();
 }
 
-void SubscribeManager::ClearSubscribeQuery(const std::string &device, SubscribeMap &subscribeMap,
-    SubscribedTotalMap &subscribedTotalMap)
+void SubscribeManager::ClearSubscribeQuery(
+    const std::string& device, SubscribeMap& subscribeMap, SubscribedTotalMap& subscribedTotalMap)
 {
     if (subscribeMap.find(device) == subscribeMap.end()) {
         LOGI("[SubscribeManager] dev=%s not in SubscribedMap", STR_MASK(device));
         return;
     }
-    for (const auto &queryInfo : subscribeMap[device]) {
+    for (const auto& queryInfo : subscribeMap[device]) {
         if (subscribedTotalMap.find(queryInfo.first) != subscribedTotalMap.end()) {
             if (subscribedTotalMap[queryInfo.first].second > 0) {
                 subscribedTotalMap[queryInfo.first].second--;
@@ -252,8 +252,8 @@ void SubscribeManager::ClearSubscribeQuery(const std::string &device, SubscribeM
     LOGI("[SubscribeManager] clear dev=%s remote subscribe queies finished", STR_MASK(device));
 }
 
-int SubscribeManager::ReserveSubscribeQuery(const std::string &device, const QuerySyncObject &query,
-    SubscribeMap &subscribeMap, SubscribedTotalMap &subscribedTotalMap)
+int SubscribeManager::ReserveSubscribeQuery(const std::string& device, const QuerySyncObject& query,
+    SubscribeMap& subscribeMap, SubscribedTotalMap& subscribedTotalMap)
 {
     std::string queryId = query.GetIdentify();
     auto iter = subscribeMap.find(device);
@@ -287,15 +287,15 @@ int SubscribeManager::ReserveSubscribeQuery(const std::string &device, const Que
         isNeedInc = true;
     }
     if (allIter == subscribedTotalMap.end()) {
-        subscribedTotalMap[queryId] = {query, 1};
+        subscribedTotalMap[queryId] = { query, 1 };
     } else if (isNeedInc) {
         subscribedTotalMap[queryId].second++;
     }
     return E_OK;
 }
 
-int SubscribeManager::ActiveSubscribeQuery(const std::string &device, const std::string &queryId,
-    SubscribeMap &subscribeMap, SubscribedTotalMap &subscribedTotalMap)
+int SubscribeManager::ActiveSubscribeQuery(const std::string& device, const std::string& queryId,
+    SubscribeMap& subscribeMap, SubscribedTotalMap& subscribedTotalMap)
 {
     if (subscribedTotalMap.find(queryId) == subscribedTotalMap.end()) {
         LOGE("[SubscribeManager] can not find queryId=%s in SubscribeTotalMap", STR_MASK(queryId));
@@ -313,8 +313,8 @@ int SubscribeManager::ActiveSubscribeQuery(const std::string &device, const std:
     return E_OK;
 }
 
-void SubscribeManager::DeleteSubscribeQuery(const std::string &device, const std::string &queryId,
-    SubscribeMap &subscribeMap, SubscribedTotalMap &subscribedTotalMap)
+void SubscribeManager::DeleteSubscribeQuery(const std::string& device, const std::string& queryId,
+    SubscribeMap& subscribeMap, SubscribedTotalMap& subscribedTotalMap)
 {
     if (subscribeMap.find(device) == subscribeMap.end()) {
         LOGE("[SubscribeManager] can not find dev=%s in map", STR_MASK(device));
@@ -344,8 +344,8 @@ void SubscribeManager::DeleteSubscribeQuery(const std::string &device, const std
     LOGI("[SubscribeManager] dev=%s,queryId=%s remove from SubscribeMap success", STR_MASK(device), STR_MASK(queryId));
 }
 
-void SubscribeManager::RemoveSubscribeQuery(const std::string &device, const std::string &queryId,
-    SubscribeMap &subscribeMap, SubscribedTotalMap &subscribedTotalMap)
+void SubscribeManager::RemoveSubscribeQuery(const std::string& device, const std::string& queryId,
+    SubscribeMap& subscribeMap, SubscribedTotalMap& subscribedTotalMap)
 {
     auto iter = subscribeMap.find(device);
     if (iter == subscribeMap.end()) {
@@ -370,15 +370,15 @@ void SubscribeManager::RemoveSubscribeQuery(const std::string &device, const std
     LOGI("[SubscribeManager] dev=%s,queryId=%s remove from SubscribedMap success", STR_MASK(device), STR_MASK(queryId));
 }
 
-void SubscribeManager::GetSubscribeQueries(const std::string &device, const SubscribeMap &subscribeMap,
-    const SubscribedTotalMap &subscribedTotalMap, std::vector<QuerySyncObject> &subscribeQueries) const
+void SubscribeManager::GetSubscribeQueries(const std::string& device, const SubscribeMap& subscribeMap,
+    const SubscribedTotalMap& subscribedTotalMap, std::vector<QuerySyncObject>& subscribeQueries) const
 {
     auto iter = subscribeMap.find(device);
     if (iter == subscribeMap.end()) {
         LOGD("[SubscribeManager] dev=%s not in localSubscribeMap", STR_MASK(device));
         return;
     }
-    for (const auto &queryInfo : iter->second) {
+    for (const auto& queryInfo : iter->second) {
         auto iterTmp = subscribedTotalMap.find(queryInfo.first);
         if (iterTmp == subscribedTotalMap.end()) {
             LOGE("[SubscribeManager] queryId=%s not in localTotalMap", STR_MASK(queryInfo.first));

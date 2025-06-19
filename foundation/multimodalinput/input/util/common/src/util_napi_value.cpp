@@ -24,9 +24,9 @@
 
 namespace OHOS {
 namespace MMI {
-napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::string &name, bool value)
+napi_status SetNameProperty(const napi_env& env, napi_value& object, const std::string& name, bool value)
 {
-    napi_value napiValue{};
+    napi_value napiValue {};
     auto status = napi_get_boolean(env, value, &napiValue);
     CHKRR(status, "create bool", status);
     status = napi_set_named_property(env, object, name.c_str(), napiValue);
@@ -34,9 +34,9 @@ napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::
     return status;
 }
 
-napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::string &name, uint16_t value)
+napi_status SetNameProperty(const napi_env& env, napi_value& object, const std::string& name, uint16_t value)
 {
-    napi_value napiValue{};
+    napi_value napiValue {};
     auto status = napi_create_uint32(env, value, &napiValue);
     CHKRR(status, "create bool", status);
     status = napi_set_named_property(env, object, name.c_str(), napiValue);
@@ -44,9 +44,9 @@ napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::
     return status;
 }
 
-napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::string &name, uint32_t value)
+napi_status SetNameProperty(const napi_env& env, napi_value& object, const std::string& name, uint32_t value)
 {
-    napi_value napiValue{};
+    napi_value napiValue {};
     auto status = napi_create_uint32(env, value, &napiValue);
     CHKRR(status, "create uint32", status);
     status = napi_set_named_property(env, object, name.c_str(), napiValue);
@@ -54,9 +54,9 @@ napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::
     return status;
 }
 
-napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::string &name, int32_t value)
+napi_status SetNameProperty(const napi_env& env, napi_value& object, const std::string& name, int32_t value)
 {
-    napi_value napiValue{};
+    napi_value napiValue {};
     auto status = napi_create_int32(env, value, &napiValue);
     CHKRR(status, "create int32", status);
     status = napi_set_named_property(env, object, name.c_str(), napiValue);
@@ -64,9 +64,9 @@ napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::
     return status;
 }
 
-napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::string &name, float value)
+napi_status SetNameProperty(const napi_env& env, napi_value& object, const std::string& name, float value)
 {
-    napi_value napiValue{};
+    napi_value napiValue {};
     auto status = napi_create_double(env, value, &napiValue);
     CHKRR(status, "create uint32", status);
     status = napi_set_named_property(env, object, name.c_str(), napiValue);
@@ -74,9 +74,9 @@ napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::
     return status;
 }
 
-napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::string &name, double value)
+napi_status SetNameProperty(const napi_env& env, napi_value& object, const std::string& name, double value)
 {
-    napi_value napiValue{};
+    napi_value napiValue {};
     auto status = napi_create_double(env, value, &napiValue);
     CHKRR(status, "create double", status);
     status = napi_set_named_property(env, object, name.c_str(), napiValue);
@@ -84,9 +84,9 @@ napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::
     return status;
 }
 
-napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::string &name, int64_t value)
+napi_status SetNameProperty(const napi_env& env, napi_value& object, const std::string& name, int64_t value)
 {
-    napi_value napiValue{};
+    napi_value napiValue {};
     auto status = napi_create_int64(env, value, &napiValue);
     CHKRR(status, "create int64", status);
     status = napi_set_named_property(env, object, name.c_str(), napiValue);
@@ -94,9 +94,9 @@ napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::
     return status;
 }
 
-napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::string &name, std::string value)
+napi_status SetNameProperty(const napi_env& env, napi_value& object, const std::string& name, std::string value)
 {
-    napi_value napiValue{};
+    napi_value napiValue {};
     auto status = napi_create_string_utf8(env, value.c_str(), NAPI_AUTO_LENGTH, &napiValue);
     CHKRR(status, "create utf8", status);
     status = napi_set_named_property(env, object, name.c_str(), napiValue);
@@ -105,9 +105,9 @@ napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::
 }
 
 napi_status SetNameProperty(
-    const napi_env &env, napi_value &object, const std::string &name, std::optional<KeyEvent::KeyItem> &value)
+    const napi_env& env, napi_value& object, const std::string& name, std::optional<KeyEvent::KeyItem>& value)
 {
-    napi_value napiObject{};
+    napi_value napiObject {};
     auto status = napi_create_object(env, &napiObject);
     CHECK_RETURN((status == napi_ok) && (napiObject != nullptr), "create object", status);
 
@@ -119,14 +119,14 @@ napi_status SetNameProperty(
 }
 
 napi_status SetNameProperty(
-    const napi_env &env, napi_value &object, const std::string &name, std::vector<KeyEvent::KeyItem> &value)
+    const napi_env& env, napi_value& object, const std::string& name, std::vector<KeyEvent::KeyItem>& value)
 {
-    napi_value napikeyItems{};
+    napi_value napikeyItems {};
     auto status = napi_create_array(env, &napikeyItems);
     CHKRR(status, "create array", status);
     uint32_t idx = 0;
-    for (auto &keyItem : value) {
-        napi_value napiKeyItem{};
+    for (auto& keyItem : value) {
+        napi_value napiKeyItem {};
         status = napi_create_object(env, &napiKeyItem);
         CHECK_RETURN((status == napi_ok) && (napiKeyItem != nullptr), "create object", status);
 
@@ -143,13 +143,13 @@ napi_status SetNameProperty(
     return napi_ok;
 }
 
-napi_status SetNameProperty(const napi_env &env, napi_value &object, const std::string &name, napi_value value)
+napi_status SetNameProperty(const napi_env& env, napi_value& object, const std::string& name, napi_value value)
 {
     auto status = napi_set_named_property(env, object, name.c_str(), value);
     return status;
 }
 
-bool GetNamePropertyBool(const napi_env &env, const napi_value &object, const std::string &name)
+bool GetNamePropertyBool(const napi_env& env, const napi_value& object, const std::string& name)
 {
     napi_value napiValue = {};
     napi_get_named_property(env, object, name.c_str(), &napiValue);
@@ -168,7 +168,7 @@ bool GetNamePropertyBool(const napi_env &env, const napi_value &object, const st
     return value;
 }
 
-std::string GetNamePropertyString(const napi_env &env, const napi_value &object, const std::string &name)
+std::string GetNamePropertyString(const napi_env& env, const napi_value& object, const std::string& name)
 {
     std::string value = "";
     napi_value napiValue = {};
@@ -190,7 +190,7 @@ std::string GetNamePropertyString(const napi_env &env, const napi_value &object,
     return value;
 }
 
-int32_t GetNamePropertyInt32(const napi_env &env, const napi_value &object, const std::string &name)
+int32_t GetNamePropertyInt32(const napi_env& env, const napi_value& object, const std::string& name)
 {
     int32_t value = 0;
     napi_value napiValue = {};
@@ -208,7 +208,7 @@ int32_t GetNamePropertyInt32(const napi_env &env, const napi_value &object, cons
     return value;
 }
 
-int64_t GetNamePropertyInt64(const napi_env &env, const napi_value &object, const std::string &name)
+int64_t GetNamePropertyInt64(const napi_env& env, const napi_value& object, const std::string& name)
 {
     int64_t value = 0;
     napi_value napiValue = {};
@@ -226,7 +226,7 @@ int64_t GetNamePropertyInt64(const napi_env &env, const napi_value &object, cons
     return value;
 }
 
-uint32_t GetNamePropertyUint32(const napi_env &env, const napi_value &object, const std::string &name)
+uint32_t GetNamePropertyUint32(const napi_env& env, const napi_value& object, const std::string& name)
 {
     uint32_t value = 0;
     napi_value napiValue = {};
@@ -244,9 +244,9 @@ uint32_t GetNamePropertyUint32(const napi_env &env, const napi_value &object, co
     return value;
 }
 
-KeyEvent::KeyItem GetNamePropertyKeyItem(const napi_env &env, const napi_value &object, const std::string &name)
+KeyEvent::KeyItem GetNamePropertyKeyItem(const napi_env& env, const napi_value& object, const std::string& name)
 {
-    napi_value napiValue{};
+    napi_value napiValue {};
     auto status = napi_get_named_property(env, object, name.c_str(), &napiValue);
     CHKRR(status, "get KeyItem property failed", {});
     KeyEvent::KeyItem keyItem;
@@ -260,7 +260,7 @@ KeyEvent::KeyItem GetNamePropertyKeyItem(const napi_env &env, const napi_value &
 }
 
 std::vector<KeyEvent::KeyItem> GetNamePropertyKeyItems(
-    const napi_env &env, const napi_value &object, const std::string &name)
+    const napi_env& env, const napi_value& object, const std::string& name)
 {
     napi_value napiValue = {};
     auto status = napi_get_named_property(env, object, name.c_str(), &napiValue);

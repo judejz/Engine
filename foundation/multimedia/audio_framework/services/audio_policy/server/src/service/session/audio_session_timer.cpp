@@ -119,8 +119,8 @@ void AudioSessionTimer::TimerLoopFunc()
 
         // Sleep for one second. Then enter the next cycle.
         std::unique_lock<std::mutex> loopLock(timerLoopMutex_);
-        bool waitResult = timerCond_.wait_for(loopLock, std::chrono::seconds(1),
-            [this]() { return (state_ == TimerState::TIMER_STOPPED); });
+        bool waitResult = timerCond_.wait_for(
+            loopLock, std::chrono::seconds(1), [this]() { return (state_ == TimerState::TIMER_STOPPED); });
         if (!waitResult) {
             AUDIO_DEBUG_LOG("sleep 1s. continue.");
         }

@@ -19,7 +19,7 @@
 #include "base/utils/utils.h"
 
 namespace OHOS::Ace::NG {
-    
+
 struct VectorF {
     VectorF(float xF, float yF) : x(xF), y(yF) {}
 
@@ -84,8 +84,8 @@ struct Vector5F {
 
     bool operator==(const Vector5F& other) const
     {
-        return NearEqual(x, other.x) && NearEqual(y, other.y) && NearEqual(z, other.z) &&
-            NearEqual(w, other.w) && NearEqual(v, other.v);
+        return NearEqual(x, other.x) && NearEqual(y, other.y) && NearEqual(z, other.z) && NearEqual(w, other.w) &&
+               NearEqual(v, other.v);
     }
 
     float x = 0.0f;

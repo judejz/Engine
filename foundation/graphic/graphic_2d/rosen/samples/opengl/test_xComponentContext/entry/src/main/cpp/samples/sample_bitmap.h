@@ -40,40 +40,41 @@ class SampleBitMap {
 public:
     SampleBitMap() = default;
     ~SampleBitMap();
-    explicit SampleBitMap(std::string &id) : id_(id) {}
+    explicit SampleBitMap(std::string& id) : id_(id) {}
     static napi_value NapiDrawPattern(napi_env env, napi_callback_info info);
-    static void Release(std::string &id);
+    static void Release(std::string& id);
     void DrawPath();
     void SetWidth(uint64_t width);
     void SetHeight(uint64_t height);
-    void SetNativeWindow(OHNativeWindow *nativeWindow);
+    void SetNativeWindow(OHNativeWindow* nativeWindow);
     void Prepare();
     void Create();
     void DisPlay();
     void ConstructPath();
     void SetPenAndBrush();
     static void Export(napi_env env, napi_value exports);
-    void RegisterCallback(OH_NativeXComponent *nativeXComponent);
+    void RegisterCallback(OH_NativeXComponent* nativeXComponent);
     void Destroy();
-    static SampleBitMap *GetInstance(std::string &id);
+    static SampleBitMap* GetInstance(std::string& id);
     std::string id_ = "";
+
 private:
     OH_NativeXComponent_Callback renderCallback_;
 
     uint64_t width_ = 0;
     uint64_t height_ = 0;
 
-    OH_Drawing_Bitmap *cBitmap_ = nullptr;
-    OH_Drawing_Canvas *cCanvas_ = nullptr;
+    OH_Drawing_Bitmap* cBitmap_ = nullptr;
+    OH_Drawing_Canvas* cCanvas_ = nullptr;
 
-    OH_Drawing_Path *cPath_ = nullptr;
-    OH_Drawing_Pen *cPen_ = nullptr;
-    OH_Drawing_ColorFilter *cColorFilter_ = nullptr;
+    OH_Drawing_Path* cPath_ = nullptr;
+    OH_Drawing_Pen* cPen_ = nullptr;
+    OH_Drawing_ColorFilter* cColorFilter_ = nullptr;
 
-    OHNativeWindow *nativeWindow_ = nullptr;
-    uint32_t *mappedAddr_ = nullptr;
-    BufferHandle *bufferHandle_ = nullptr;
-    struct NativeWindowBuffer *buffer_ = nullptr;
+    OHNativeWindow* nativeWindow_ = nullptr;
+    uint32_t* mappedAddr_ = nullptr;
+    BufferHandle* bufferHandle_ = nullptr;
+    struct NativeWindowBuffer* buffer_ = nullptr;
     int fenceFd_ = 0;
 };
 

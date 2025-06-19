@@ -37,7 +37,7 @@ public:
     {
         DisplayInfo info;
         info.id = 1;
-        info.x =1;
+        info.x = 1;
         info.y = 1;
         info.width = 1;
         info.height = 1;
@@ -50,6 +50,7 @@ public:
         }
         knuckleDrawMgr->UpdateDisplayInfo(info);
     }
+
 private:
     std::shared_ptr<KnuckleDrawingManager> knuckleDrawMgr { nullptr };
 };

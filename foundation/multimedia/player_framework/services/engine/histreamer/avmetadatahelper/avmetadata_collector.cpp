@@ -26,26 +26,18 @@
 
 namespace {
 constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_METADATA, "AVMetaDataCollector" };
-}  // namespace
+} // namespace
 
 namespace OHOS {
 namespace Media {
 static constexpr int PICTURE_MAX_SIZE = 1024 * 1024;
 static constexpr int SECOND_DEVIDE_MS = 1000;
 
-static const std::unordered_map<Plugins::FileType, std::string> fileTypeMap = {
-    { Plugins::FileType::UNKNOW, "uknown" },
-    { Plugins::FileType::MP4, "mp4" },
-    { Plugins::FileType::MPEGTS, "mpeg" },
-    { Plugins::FileType::MKV, "mkv" },
-    { Plugins::FileType::AMR, "amr" },
-    { Plugins::FileType::AAC, "aac-adts" },
-    { Plugins::FileType::MP3, "mpeg" },
-    { Plugins::FileType::FLAC, "flac" },
-    { Plugins::FileType::OGG, "ogg" },
-    { Plugins::FileType::M4A, "mp4" },
-    { Plugins::FileType::WAV, "wav" }
-};
+static const std::unordered_map<Plugins::FileType, std::string> fileTypeMap = { { Plugins::FileType::UNKNOW, "uknown" },
+    { Plugins::FileType::MP4, "mp4" }, { Plugins::FileType::MPEGTS, "mpeg" }, { Plugins::FileType::MKV, "mkv" },
+    { Plugins::FileType::AMR, "amr" }, { Plugins::FileType::AAC, "aac-adts" }, { Plugins::FileType::MP3, "mpeg" },
+    { Plugins::FileType::FLAC, "flac" }, { Plugins::FileType::OGG, "ogg" }, { Plugins::FileType::M4A, "mp4" },
+    { Plugins::FileType::WAV, "wav" } };
 
 static const std::unordered_map<int32_t, std::string> AVMETA_KEY_TO_X_MAP = {
     { AV_KEY_ALBUM, Tag::MEDIA_ALBUM },
@@ -67,12 +59,12 @@ static const std::unordered_map<int32_t, std::string> AVMETA_KEY_TO_X_MAP = {
     { AV_KEY_VIDEO_WIDTH, Tag::VIDEO_WIDTH },
     { AV_KEY_VIDEO_ORIENTATION, Tag::VIDEO_ROTATION },
     { AV_KEY_VIDEO_IS_HDR_VIVID, Tag::VIDEO_IS_HDR_VIVID },
-    { AV_KEY_LOCATION_LONGITUDE, Tag::MEDIA_LONGITUDE},
-    { AV_KEY_LOCATION_LATITUDE, Tag::MEDIA_LATITUDE},
-    { AV_KEY_CUSTOMINFO, "customInfo"},
+    { AV_KEY_LOCATION_LONGITUDE, Tag::MEDIA_LONGITUDE },
+    { AV_KEY_LOCATION_LATITUDE, Tag::MEDIA_LATITUDE },
+    { AV_KEY_CUSTOMINFO, "customInfo" },
 };
 
-AVMetaDataCollector::AVMetaDataCollector(std::shared_ptr<MediaDemuxer> &mediaDemuxer) : mediaDemuxer_(mediaDemuxer)
+AVMetaDataCollector::AVMetaDataCollector(std::shared_ptr<MediaDemuxer>& mediaDemuxer) : mediaDemuxer_(mediaDemuxer)
 {
     MEDIA_LOGD("enter ctor, instance: 0x%{public}06" PRIXPTR "", FAKE_POINTER(this));
 }
@@ -93,7 +85,7 @@ std::unordered_map<int32_t, std::string> AVMetaDataCollector::ExtractMetadata()
     return collectedMeta_;
 }
 
-Status AVMetaDataCollector::GetVideoTrackId(uint32_t &trackId)
+Status AVMetaDataCollector::GetVideoTrackId(uint32_t& trackId)
 {
     if (hasVideo_) {
         trackId = videoTrackId_;
@@ -125,7 +117,7 @@ std::shared_ptr<Meta> AVMetaDataCollector::GetAVMetadata()
     collectedAVMetaData_ = std::make_shared<Meta>();
     ExtractMetadata();
     CHECK_AND_RETURN_RET_LOG(collectedMeta_.size() != 0, nullptr, "globalInfo or trackInfos are invalid.");
-    for (const auto &[avKey, value] : collectedMeta_) {
+    for (const auto& [avKey, value] : collectedMeta_) {
         if (avKey == AV_KEY_LOCATION_LATITUDE || avKey == AV_KEY_LOCATION_LONGITUDE) {
             continue;
         }
@@ -170,7 +162,7 @@ std::string AVMetaDataCollector::ExtractMetadata(int32_t key)
 }
 
 std::unordered_map<int32_t, std::string> AVMetaDataCollector::GetMetadata(
-    const std::shared_ptr<Meta> &globalInfo, const std::vector<std::shared_ptr<Meta>> &trackInfos)
+    const std::shared_ptr<Meta>& globalInfo, const std::vector<std::shared_ptr<Meta>>& trackInfos)
 {
     CHECK_AND_RETURN_RET_LOG(
         globalInfo != nullptr && trackInfos.size() != 0, {}, "globalInfo or trackInfos are invalid.");
@@ -195,8 +187,8 @@ std::unordered_map<int32_t, std::string> AVMetaDataCollector::GetMetadata(
         }
 
         Plugins::MediaType mediaType;
-        CHECK_AND_RETURN_RET_LOG(meta->GetData(Tag::MEDIA_TYPE, mediaType), metadata.tbl_,
-            "mediaType not found, index: %zu", index);
+        CHECK_AND_RETURN_RET_LOG(
+            meta->GetData(Tag::MEDIA_TYPE, mediaType), metadata.tbl_, "mediaType not found, index: %zu", index);
         ConvertToAVMeta(meta, metadata);
     }
     FormatAVMeta(metadata, imageTrackCount, globalInfo);
@@ -235,7 +227,7 @@ std::shared_ptr<AVSharedMemory> AVMetaDataCollector::GetArtPicture()
         }
         CHECK_AND_RETURN_RET_LOG(!(coverAddr.size() == 0 || static_cast<int>(coverAddr.size()) > PICTURE_MAX_SIZE),
             nullptr, "InvalidArtPictureSize %d", coverAddr.size());
-        uint8_t *addr = coverAddr.data();
+        uint8_t* addr = coverAddr.data();
         size_t size = coverAddr.size();
         auto artPicMem =
             AVSharedMemoryBase::CreateFromLocal(static_cast<int32_t>(size), AVSharedMemory::FLAGS_READ_ONLY, "artpic");
@@ -255,7 +247,7 @@ std::shared_ptr<AVSharedMemory> AVMetaDataCollector::GetArtPicture()
     return nullptr;
 }
 
-int32_t AVMetaDataCollector::GetTimeByFrameIndex(uint32_t index, uint64_t &timeUs)
+int32_t AVMetaDataCollector::GetTimeByFrameIndex(uint32_t index, uint64_t& timeUs)
 {
     uint32_t trackId = 0;
     CHECK_AND_RETURN_RET_LOG(GetVideoTrackId(trackId) == Status::OK, MSERR_UNSUPPORT_FILE, "No video track!");
@@ -264,7 +256,7 @@ int32_t AVMetaDataCollector::GetTimeByFrameIndex(uint32_t index, uint64_t &timeU
     return MSERR_OK;
 }
 
-int32_t AVMetaDataCollector::GetFrameIndexByTime(uint64_t timeUs, uint32_t &index)
+int32_t AVMetaDataCollector::GetFrameIndexByTime(uint64_t timeUs, uint32_t& index)
 {
     uint32_t trackId = 0;
     CHECK_AND_RETURN_RET_LOG(GetVideoTrackId(trackId) == Status::OK, MSERR_UNSUPPORT_FILE, "No video track!");
@@ -273,9 +265,9 @@ int32_t AVMetaDataCollector::GetFrameIndexByTime(uint64_t timeUs, uint32_t &inde
     return MSERR_OK;
 }
 
-void AVMetaDataCollector::ConvertToAVMeta(const std::shared_ptr<Meta> &innerMeta, Metadata &avmeta) const
+void AVMetaDataCollector::ConvertToAVMeta(const std::shared_ptr<Meta>& innerMeta, Metadata& avmeta) const
 {
-    for (const auto &[avKey, innerKey] : AVMETA_KEY_TO_X_MAP) {
+    for (const auto& [avKey, innerKey] : AVMETA_KEY_TO_X_MAP) {
         if (innerKey.compare("") == 0) {
             std::string strVal;
             if (innerMeta->GetData(innerKey, strVal) && !strVal.empty()) {
@@ -293,7 +285,7 @@ void AVMetaDataCollector::ConvertToAVMeta(const std::shared_ptr<Meta> &innerMeta
 }
 
 void AVMetaDataCollector::FormatAVMeta(
-    Metadata &avmeta, int32_t imageTrackCount, const std::shared_ptr<Meta> &globalInfo)
+    Metadata& avmeta, int32_t imageTrackCount, const std::shared_ptr<Meta>& globalInfo)
 {
     std::string str = avmeta.GetMeta(AV_KEY_NUM_TRACKS);
     if (!str.empty()) {
@@ -303,7 +295,7 @@ void AVMetaDataCollector::FormatAVMeta(
     FormatDateTime(avmeta, globalInfo);
 }
 
-void AVMetaDataCollector::FormatMimeType(Metadata &avmeta, const std::shared_ptr<Meta> &globalInfo)
+void AVMetaDataCollector::FormatMimeType(Metadata& avmeta, const std::shared_ptr<Meta>& globalInfo)
 {
     Plugins::FileType fileType;
     globalInfo->GetData(Tag::MEDIA_FILE_TYPE, fileType);
@@ -320,7 +312,7 @@ void AVMetaDataCollector::FormatMimeType(Metadata &avmeta, const std::shared_ptr
     }
 }
 
-void AVMetaDataCollector::FormatDateTime(Metadata &avmeta, const std::shared_ptr<Meta> &globalInfo)
+void AVMetaDataCollector::FormatDateTime(Metadata& avmeta, const std::shared_ptr<Meta>& globalInfo)
 {
     std::string date;
     std::string creationTime;
@@ -337,15 +329,15 @@ void AVMetaDataCollector::FormatDateTime(Metadata &avmeta, const std::shared_ptr
         formattedDateTime.compare(date) != 0 ? formattedDateTime : TimeFormatUtils::FormatDataTimeByString(date));
 }
 
-void AVMetaDataCollector::SetEmptyStringIfNoData(Metadata &avmeta, int32_t avKey) const
+void AVMetaDataCollector::SetEmptyStringIfNoData(Metadata& avmeta, int32_t avKey) const
 {
     if (!avmeta.HasMeta(avKey)) {
         avmeta.SetMeta(avKey, "");
     }
 }
 
-bool AVMetaDataCollector::SetStringByValueType(const std::shared_ptr<Meta> &innerMeta,
-    Metadata &avmeta, int32_t avKey, std::string innerKey) const
+bool AVMetaDataCollector::SetStringByValueType(
+    const std::shared_ptr<Meta>& innerMeta, Metadata& avmeta, int32_t avKey, std::string innerKey) const
 {
     Any type = OHOS::Media::GetDefaultAnyValue(innerKey);
     if (Any::IsSameTypeWith<int32_t>(type)) {
@@ -398,5 +390,5 @@ void AVMetaDataCollector::Destroy()
 {
     mediaDemuxer_ = nullptr;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

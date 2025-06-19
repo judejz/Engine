@@ -35,11 +35,7 @@
 
 namespace OHOS::Ace {
 
-enum CameraState : int32_t {
-    STATE_UNDEFINED,
-    STATE_ENABLE,
-    STATE_DISABLE
-};
+enum CameraState : int32_t { STATE_UNDEFINED, STATE_ENABLE, STATE_DISABLE };
 
 class CameraElement : public RenderElement, public FocusNode {
     DECLARE_ACE_TYPE(CameraElement, RenderElement, FocusNode);
@@ -87,7 +83,7 @@ private:
     bool isPreViewing_ = false;
 #else
     void CreateTexture();
-    void CreateCamera(int64_t id, ErrorCallback &&errorCallback);
+    void CreateCamera(int64_t id, ErrorCallback&& errorCallback);
     void UpdateCamera(const RefPtr<CameraComponent>& cameraComponent);
     void OnPreViewSizeChange(int32_t preViewWidth, int32_t preViewHeight);
     void InitDeclarativePara(const RefPtr<CameraComponent>& cameraComponent);

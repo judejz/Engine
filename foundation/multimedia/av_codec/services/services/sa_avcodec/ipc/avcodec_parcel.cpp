@@ -20,13 +20,13 @@
 namespace OHOS {
 namespace MediaAVCodec {
 using namespace Media;
-bool AVCodecParcel::Marshalling(MessageParcel &parcel, const Format &format)
+bool AVCodecParcel::Marshalling(MessageParcel& parcel, const Format& format)
 {
-    Format *formatRef = const_cast<Format *>(&format);
+    Format* formatRef = const_cast<Format*>(&format);
     return formatRef->GetMeta()->ToParcel(parcel);
 }
 
-bool AVCodecParcel::Unmarshalling(MessageParcel &parcel, Format &format)
+bool AVCodecParcel::Unmarshalling(MessageParcel& parcel, Format& format)
 {
     auto meta = std::make_shared<Meta>();
     bool ret = meta->FromParcel(parcel) && format.SetMeta(std::move(meta));

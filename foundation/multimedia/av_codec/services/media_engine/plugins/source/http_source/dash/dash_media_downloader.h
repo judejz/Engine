@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef HISTREAMER_DASH_MEDIA_DOWNLOADER_H
 #define HISTREAMER_DASH_MEDIA_DOWNLOADER_H
 
@@ -27,7 +27,7 @@ namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
 struct DashPreparedAction {
-    int64_t seekPosition_ {-1};
+    int64_t seekPosition_ { -1 };
     DashMpdBitrateParam preparedBitrateParam_;
     DashMpdTrackParam preparedAudioParam_;
     DashMpdTrackParam preparedSubtitleParam_;
@@ -72,50 +72,49 @@ private:
     void ReceiveMpdParseOkEvent();
     void VideoSegmentDownloadFinished(int streamId);
     void GetSegmentToDownload(int downloadStreamId, bool streamSwitchFlag);
-    void CleanVideoSegmentBuffer(bool &bufferCleanFlag, int64_t &remainLastNumberSeq);
+    void CleanVideoSegmentBuffer(bool& bufferCleanFlag, int64_t& remainLastNumberSeq);
     bool SelectBitrateInternal(bool bufferCleanFlag, int64_t remainLastNumberSeq);
     bool CheckAutoSelectBitrate(int streamId);
     uint32_t GetNextBitrate(std::shared_ptr<DashSegmentDownloader> segmentDownloader);
     bool AutoSelectBitrateInternal(uint32_t bitrate);
     bool IsSeekingInSwitch();
     void SeekInternal(int64_t seekTimeMs);
-    Status SelectAudio(const std::shared_ptr<DashStreamDescription> &streamDesc);
-    Status SelectAudioInternal(const std::shared_ptr<DashStreamDescription> &streamDesc);
-    Status SelectSubtitle(const std::shared_ptr<DashStreamDescription> &streamDesc);
-    Status SelectSubtitleInternal(const std::shared_ptr<DashStreamDescription> &streamDesc);
-    bool DoPreparedSwitchBitrate(bool preActionSwitchBitrate, int &streamId);
-    bool DoPreparedSwitchAudio(bool preActionSwitchAduio, int &streamId);
-    bool DoPreparedSwitchSubtitle(bool preActionSwitchSubtitle, int &streamId);
-    bool DoPreparedAction(int &streamId);
+    Status SelectAudio(const std::shared_ptr<DashStreamDescription>& streamDesc);
+    Status SelectAudioInternal(const std::shared_ptr<DashStreamDescription>& streamDesc);
+    Status SelectSubtitle(const std::shared_ptr<DashStreamDescription>& streamDesc);
+    Status SelectSubtitleInternal(const std::shared_ptr<DashStreamDescription>& streamDesc);
+    bool DoPreparedSwitchBitrate(bool preActionSwitchBitrate, int& streamId);
+    bool DoPreparedSwitchAudio(bool preActionSwitchAduio, int& streamId);
+    bool DoPreparedSwitchSubtitle(bool preActionSwitchSubtitle, int& streamId);
+    bool DoPreparedAction(int& streamId);
     void UpdateSegmentIndexAfterSidxParseOk();
     void ResetBitrateParam();
     void ResetTrackParam();
     std::shared_ptr<DashSegmentDownloader> GetSegmentDownloader(int32_t streamId);
     std::shared_ptr<DashSegmentDownloader> GetSegmentDownloaderByType(MediaAVCodec::MediaType type);
-    void OpenInitSegment(const std::shared_ptr<DashStreamDescription> &streamDesc,
-                         const std::shared_ptr<DashSegment> &seg);
+    void OpenInitSegment(
+        const std::shared_ptr<DashStreamDescription>& streamDesc, const std::shared_ptr<DashSegment>& seg);
 
 private:
-
-    Callback* callback_ {nullptr};
-    StatusCallbackFunc statusCallback_ {nullptr};
+    Callback* callback_ { nullptr };
+    StatusCallbackFunc statusCallback_ { nullptr };
 
     std::shared_ptr<DashMpdDownloader> mpdDownloader_;
     std::vector<std::shared_ptr<DashSegmentDownloader>> segmentDownloaders_;
 
-    std::atomic<bool> isInterruptNeeded_{false};
-    bool isAutoSelectBitrate_ {true};
-    bool downloadErrorState_ {false};
-    int64_t breakpoint_ {0};
+    std::atomic<bool> isInterruptNeeded_ { false };
+    bool isAutoSelectBitrate_ { true };
+    bool downloadErrorState_ { false };
+    int64_t breakpoint_ { 0 };
     DashMpdBitrateParam bitrateParam_;
     DashMpdTrackParam trackParam_;
     DashPreparedAction preparedAction_;
     std::mutex switchMutex_;
     std::mutex parseSidxMutex_;
-    uint64_t expectDuration_{0};
+    uint64_t expectDuration_ { 0 };
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif

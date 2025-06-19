@@ -88,7 +88,7 @@ Rosen::WindowType SubwindowOhos::GetToastRosenType(bool IsSceneBoardEnabled)
             return Rosen::WindowType::WINDOW_TYPE_TOAST;
         }
         return Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
-    } else if (GetToastWindowType() ==  ToastWindowType::TOAST_IN_TYPE_SYSTEM_SUB_WINDOW) {
+    } else if (GetToastWindowType() == ToastWindowType::TOAST_IN_TYPE_SYSTEM_SUB_WINDOW) {
         return Rosen::WindowType::WINDOW_TYPE_TOAST;
     } else if (GetToastWindowType() == ToastWindowType::TOAST_IN_TYPE_SYSTEM_FLOAT) {
         return Rosen::WindowType::WINDOW_TYPE_SYSTEM_FLOAT;
@@ -97,8 +97,8 @@ Rosen::WindowType SubwindowOhos::GetToastRosenType(bool IsSceneBoardEnabled)
 }
 
 void SetToastWindowOption(RefPtr<Platform::AceContainer>& parentContainer,
-    OHOS::sptr<OHOS::Rosen::WindowOption>& windowOption,
-    const Rosen::WindowType& toastWindowType, uint32_t mainWindowId)
+    OHOS::sptr<OHOS::Rosen::WindowOption>& windowOption, const Rosen::WindowType& toastWindowType,
+    uint32_t mainWindowId)
 {
     if (toastWindowType == Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW) {
         windowOption->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
@@ -116,11 +116,10 @@ void SetToastWindowOption(RefPtr<Platform::AceContainer>& parentContainer,
     }
 }
 
-void SetUIExtensionSubwindowFlag(OHOS::sptr<OHOS::Rosen::WindowOption>& windowOption,
-    bool isAppSubwindow, sptr<OHOS::Rosen::Window>& parentWindow)
+void SetUIExtensionSubwindowFlag(
+    OHOS::sptr<OHOS::Rosen::WindowOption>& windowOption, bool isAppSubwindow, sptr<OHOS::Rosen::Window>& parentWindow)
 {
-    if (isAppSubwindow && (parentWindow->GetIsUIExtensionFlag() ||
-        parentWindow->GetIsUIExtensionSubWindowFlag())) {
+    if (isAppSubwindow && (parentWindow->GetIsUIExtensionFlag() || parentWindow->GetIsUIExtensionSubWindowFlag())) {
         windowOption->SetIsUIExtensionSubWindowFlag(true);
     }
 }
@@ -174,8 +173,9 @@ void SubwindowOhos::InitContainer()
         windowOption->SetWindowRect({ 0, 0, defaultDisplay->GetWidth(), defaultDisplay->GetHeight() });
         windowOption->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
         SetUIExtensionSubwindowFlag(windowOption, isAppSubwindow, parentWindow);
-        window_ = OHOS::Rosen::Window::Create("ARK_APP_SUBWINDOW_" + windowTag + parentWindowName +
-            std::to_string(windowId_), windowOption, parentWindow->GetContext());
+        window_ =
+            OHOS::Rosen::Window::Create("ARK_APP_SUBWINDOW_" + windowTag + parentWindowName + std::to_string(windowId_),
+                windowOption, parentWindow->GetContext());
         if (!window_) {
             SetIsRosenWindowCreate(false);
             TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "Window create failed");
@@ -381,8 +381,7 @@ void SubwindowOhos::ShowPopupNG(int32_t targetId, const NG::PopupInfo& popupInfo
 
 void SubwindowOhos::HidePopupNG(int32_t targetId)
 {
-    TAG_LOGI(AceLogTag::ACE_SUB_WINDOW,
-        "hide popup ng enter, subwindowId: %{public}d, subwindowName: %{public}s",
+    TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "hide popup ng enter, subwindowId: %{public}d, subwindowName: %{public}s",
         window_->GetWindowId(), window_->GetWindowName().c_str());
     auto aceContainer = Platform::AceContainer::GetContainer(childContainerId_);
     CHECK_NULL_VOID(aceContainer);
@@ -764,8 +763,8 @@ void SubwindowOhos::UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float menu
     overlay->UpdateContextMenuDisappearPosition(offset, menuScale, isRedragStart);
 }
 
-void SubwindowOhos::ContextMenuSwitchDragPreviewAnimationtNG(const RefPtr<NG::FrameNode>& dragPreviewNode,
-    const NG::OffsetF& offset)
+void SubwindowOhos::ContextMenuSwitchDragPreviewAnimationtNG(
+    const RefPtr<NG::FrameNode>& dragPreviewNode, const NG::OffsetF& offset)
 {
     CHECK_NULL_VOID(dragPreviewNode);
     ContainerScope scope(childContainerId_);

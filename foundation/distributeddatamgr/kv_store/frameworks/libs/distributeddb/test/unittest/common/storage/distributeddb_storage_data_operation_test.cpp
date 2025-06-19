@@ -31,54 +31,54 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    SQLiteLocalKvDBConnection *g_connection = nullptr;
-    CipherPassword g_passwd;
-    CipherPassword g_passwd2;
-    std::vector<uint8_t> g_passwdVect = {'p', 's', 'd', '1'};
-    std::vector<uint8_t> g_passwdVect2 = {'p', 's', 'd', '2'};
-    const std::string SHA256_ALGO_SQL = "PRAGMA codec_hmac_algo=SHA256";
-    const std::string SHA1_ALGO_SQL = "PRAGMA codec_hmac_algo=SHA1";
-    const std::string USER_VERSION_SQL = "PRAGMA user_version;";
-    const std::string SET_USER_VERSION_SQL = "PRAGMA user_version=100;";
-    const std::string SHA1_ALGO_ATTACH_SQL = "PRAGMA cipher_default_attach_hmac_algo=SHA1;";
-    const std::string SHA256_ALGO_ATTACH_SQL = "PRAGMA cipher_default_attach_hmac_algo=SHA256;";
+string g_testDir;
+SQLiteLocalKvDBConnection* g_connection = nullptr;
+CipherPassword g_passwd;
+CipherPassword g_passwd2;
+std::vector<uint8_t> g_passwdVect = { 'p', 's', 'd', '1' };
+std::vector<uint8_t> g_passwdVect2 = { 'p', 's', 'd', '2' };
+const std::string SHA256_ALGO_SQL = "PRAGMA codec_hmac_algo=SHA256";
+const std::string SHA1_ALGO_SQL = "PRAGMA codec_hmac_algo=SHA1";
+const std::string USER_VERSION_SQL = "PRAGMA user_version;";
+const std::string SET_USER_VERSION_SQL = "PRAGMA user_version=100;";
+const std::string SHA1_ALGO_ATTACH_SQL = "PRAGMA cipher_default_attach_hmac_algo=SHA1;";
+const std::string SHA256_ALGO_ATTACH_SQL = "PRAGMA cipher_default_attach_hmac_algo=SHA256;";
 
-    std::string g_createTableSql1 = R""(create table student_1 (
+std::string g_createTableSql1 = R""(create table student_1 (
             id      INTEGER PRIMARY KEY,
             name    STRING,
             level   INTGER,
             score   INTGER
         ))"";
-    std::string g_createTableSql2 = R""(create table student_2 (
+std::string g_createTableSql2 = R""(create table student_2 (
             id      INTEGER,
             age     STRING
         ))"";
-    std::string g_inerstDataSql1 = "insert into student_1 (id, name, level, score) values (1001, 'xue', 2, 95);";
-    std::string g_inerstDataSql2 = "insert into student_1 (id, name, level, score) values (1002, 'xue', 2, 95);";
-    std::string g_inerstDataSql3 = "insert into student_2 (id, age) values (1001, 11);";
-    std::string g_inerstDataSql4 = "insert into student_2 (id, age) values (1002, 12);";
-    std::string g_deleteDataSql = "delete from student_1 where id='1001';";
-    std::string g_createViewSql = "create view studentView as select * from student_1;";
-    std::string g_createIndexSql = "create index in_id on student_2(id);";
-    std::string g_deleteViewSql = "drop view studentView;";
-    std::string g_dropTableSql1 = "drop table student_2;";
-    std::string g_dropTableSql2 = "drop table student_1;";
-    std::string g_dropIndex = "drop index in_id;";
-    std::string g_dbFile;
-    std::string g_tableName;
-    int g_callbackTimes = 0;
-    void DropCallback(sqlite3 *db, const char *tableName, const char *dbName)
-    {
-        auto filepath = sqlite3_db_filename(static_cast<sqlite3 *>(db), dbName);
-        if (filepath == nullptr) {
-            return;
-        }
-        EXPECT_EQ(g_dbFile, std::string(filepath));
-        EXPECT_EQ(g_tableName, std::string(tableName));
-        g_callbackTimes++;
+std::string g_inerstDataSql1 = "insert into student_1 (id, name, level, score) values (1001, 'xue', 2, 95);";
+std::string g_inerstDataSql2 = "insert into student_1 (id, name, level, score) values (1002, 'xue', 2, 95);";
+std::string g_inerstDataSql3 = "insert into student_2 (id, age) values (1001, 11);";
+std::string g_inerstDataSql4 = "insert into student_2 (id, age) values (1002, 12);";
+std::string g_deleteDataSql = "delete from student_1 where id='1001';";
+std::string g_createViewSql = "create view studentView as select * from student_1;";
+std::string g_createIndexSql = "create index in_id on student_2(id);";
+std::string g_deleteViewSql = "drop view studentView;";
+std::string g_dropTableSql1 = "drop table student_2;";
+std::string g_dropTableSql2 = "drop table student_1;";
+std::string g_dropIndex = "drop index in_id;";
+std::string g_dbFile;
+std::string g_tableName;
+int g_callbackTimes = 0;
+void DropCallback(sqlite3* db, const char* tableName, const char* dbName)
+{
+    auto filepath = sqlite3_db_filename(static_cast<sqlite3*>(db), dbName);
+    if (filepath == nullptr) {
+        return;
     }
+    EXPECT_EQ(g_dbFile, std::string(filepath));
+    EXPECT_EQ(g_tableName, std::string(tableName));
+    g_callbackTimes++;
 }
+} // namespace
 
 class DistributedDBStorageDataOperationTest : public testing::Test {
 public:
@@ -113,7 +113,7 @@ void DistributedDBStorageDataOperationTest::SetUp(void)
     properties.SetStringProp(KvDBProperties::IDENTIFIER_DIR, "test");
 
     int errCode = E_OK;
-    g_connection = static_cast<SQLiteLocalKvDBConnection *>(KvDBManager::GetDatabaseConnection(properties, errCode));
+    g_connection = static_cast<SQLiteLocalKvDBConnection*>(KvDBManager::GetDatabaseConnection(properties, errCode));
     EXPECT_EQ(errCode, E_OK);
 }
 
@@ -127,12 +127,12 @@ void DistributedDBStorageDataOperationTest::TearDown(void)
 }
 
 /**
-  * @tc.name: Insert001
-  * @tc.desc: Insert a record into a distributed db
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDV8 AR000CQDVB
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Insert001
+ * @tc.desc: Insert a record into a distributed db
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDV8 AR000CQDVB
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageDataOperationTest, Insert001, TestSize.Level1)
 {
     EXPECT_NE(g_connection, nullptr);
@@ -169,12 +169,12 @@ HWTEST_F(DistributedDBStorageDataOperationTest, Insert001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: InsertBatch001
-  * @tc.desc: Insert some records into a distributed db
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDV9 AR000CQDVE
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: InsertBatch001
+ * @tc.desc: Insert some records into a distributed db
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDV9 AR000CQDVE
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageDataOperationTest, InsertBatch001, TestSize.Level1)
 {
     EXPECT_NE(g_connection, nullptr);
@@ -224,12 +224,12 @@ HWTEST_F(DistributedDBStorageDataOperationTest, InsertBatch001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: Clear001
-  * @tc.desc: Clear some records from a distributed db
-  * @tc.type: FUNC
-  * @tc.require: AR000BVTO6 AR000CQDVA
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Clear001
+ * @tc.desc: Clear some records from a distributed db
+ * @tc.type: FUNC
+ * @tc.require: AR000BVTO6 AR000CQDVA
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageDataOperationTest, Clear001, TestSize.Level1)
 {
     EXPECT_NE(g_connection, nullptr);
@@ -295,12 +295,12 @@ HWTEST_F(DistributedDBStorageDataOperationTest, Clear001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: Delete001
-  * @tc.desc: Delete a record from a distributed db
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDVF AR000CQDVB
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: Delete001
+ * @tc.desc: Delete a record from a distributed db
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDVF AR000CQDVB
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageDataOperationTest, Delete001, TestSize.Level1)
 {
     EXPECT_NE(g_connection, nullptr);
@@ -376,12 +376,12 @@ HWTEST_F(DistributedDBStorageDataOperationTest, Delete001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: DeleteBatch001
-  * @tc.desc: Delete some records from a distributed db
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDVG AR000CQDVB
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: DeleteBatch001
+ * @tc.desc: Delete some records from a distributed db
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDVG AR000CQDVB
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBStorageDataOperationTest, DeleteBatch001, TestSize.Level1)
 {
     EXPECT_NE(g_connection, nullptr);
@@ -454,8 +454,8 @@ HWTEST_F(DistributedDBStorageDataOperationTest, DeleteBatch001, TestSize.Level1)
     EXPECT_EQ(entriesRead.size(), 0UL);
 }
 
-static void CheckSplitData(const Value &oriValue, const uint32_t numBlock,
-    std::map<ValueSliceHash, Value> &valueDic, Value &savedValue)
+static void CheckSplitData(
+    const Value& oriValue, const uint32_t numBlock, std::map<ValueSliceHash, Value>& valueDic, Value& savedValue)
 {
     MultiVerValueObject valueObject;
     MultiVerNaturalStoreTransferData transferData;
@@ -476,7 +476,7 @@ static void CheckSplitData(const Value &oriValue, const uint32_t numBlock,
     valueObject.SetFlag(MultiVerValueObject::HASH_FLAG);
     std::vector<ValueSliceHash> hashValues;
     ValueSliceHash hashValue;
-    for (const auto &value : partValues) {
+    for (const auto& value : partValues) {
         errCode = DBCommon::CalcValueHash(value, hashValue);
         EXPECT_EQ(errCode, E_OK);
 
@@ -491,8 +491,7 @@ static void CheckSplitData(const Value &oriValue, const uint32_t numBlock,
     return;
 }
 
-static void CheckRecoverData(const Value &savedValue, std::map<ValueSliceHash, Value> &valueDic,
-    Value &checkValue)
+static void CheckRecoverData(const Value& savedValue, std::map<ValueSliceHash, Value>& valueDic, Value& checkValue)
 {
     Value value;
     MultiVerValueObject valueObject;
@@ -505,7 +504,7 @@ static void CheckRecoverData(const Value &savedValue, std::map<ValueSliceHash, V
     EXPECT_EQ(valueObject.GetValueHash(sliceHashVect), E_OK);
 
     value.reserve(valueObject.GetDataLength());
-    for (const auto &item : sliceHashVect) {
+    for (const auto& item : sliceHashVect) {
         Value itemValue = valueDic[item];
         value.insert(value.end(), itemValue.begin(), itemValue.end());
     }
@@ -515,12 +514,12 @@ static void CheckRecoverData(const Value &savedValue, std::map<ValueSliceHash, V
 }
 
 /**
-  * @tc.name: BlockDataIndex001
-  * @tc.desc: Determine the block threshold of the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDTT SR000CQDTR
-  * @tc.author: sunpeng
-  */
+ * @tc.name: BlockDataIndex001
+ * @tc.desc: Determine the block threshold of the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDTT SR000CQDTR
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBStorageDataOperationTest, BlockDataIndex001, TestSize.Level1)
 {
     /**
@@ -574,12 +573,12 @@ HWTEST_F(DistributedDBStorageDataOperationTest, BlockDataIndex001, TestSize.Leve
 }
 
 /**
-  * @tc.name: CutValueIntoBlock001
-  * @tc.desc: Database block size test
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDTS AR000CQDTU
-  * @tc.author: sunpeng
-  */
+ * @tc.name: CutValueIntoBlock001
+ * @tc.desc: Database block size test
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDTS AR000CQDTU
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBStorageDataOperationTest, CutValueIntoBlock001, TestSize.Level1)
 {
     /**
@@ -632,12 +631,12 @@ HWTEST_F(DistributedDBStorageDataOperationTest, CutValueIntoBlock001, TestSize.L
 }
 
 /**
-  * @tc.name: CutValueIntoBlock002
-  * @tc.desc: Block data index
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDTT AR000CQDTV
-  * @tc.author: sunpeng
-  */
+ * @tc.name: CutValueIntoBlock002
+ * @tc.desc: Block data index
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDTT AR000CQDTV
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBStorageDataOperationTest, CutValueIntoBlock002, TestSize.Level1)
 {
     /**
@@ -691,19 +690,19 @@ HWTEST_F(DistributedDBStorageDataOperationTest, CutValueIntoBlock002, TestSize.L
 }
 
 /**
-  * @tc.name: ShaAlgoEncryptTest001
-  * @tc.desc: Test sqlite sha algo
-  * @tc.type: FUNC
-  * @tc.require: AR000HI2JS
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: ShaAlgoEncryptTest001
+ * @tc.desc: Test sqlite sha algo
+ * @tc.type: FUNC
+ * @tc.require: AR000HI2JS
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBStorageDataOperationTest, ShaAlgoEncryptTest001, TestSize.Level1)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     /**
      * @tc.steps: step1. use sha256 to open db
      * * @tc.expected: step1. interface return ok
-    */
+     */
     uint64_t flag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE;
     std::string fileUrl = g_testDir + "/ShaAlgoEncryptTest001.db";
     EXPECT_EQ(sqlite3_open_v2(fileUrl.c_str(), &db, flag, nullptr), SQLITE_OK);
@@ -714,13 +713,13 @@ HWTEST_F(DistributedDBStorageDataOperationTest, ShaAlgoEncryptTest001, TestSize.
     /**
      * @tc.steps: step2. close db
      * * @tc.expected: step2. interface return ok
-    */
+     */
     sqlite3_close_v2(db);
     db = nullptr;
     /**
      * @tc.steps: step1. use sha1 to open db
      * * @tc.expected: step1. interface return not ok
-    */
+     */
     EXPECT_EQ(sqlite3_open_v2(fileUrl.c_str(), &db, flag, nullptr), SQLITE_OK);
     EXPECT_EQ(SQLiteUtils::SetKeyInner(db, CipherType::AES_256_GCM, g_passwd, DBConstant::DEFAULT_ITER_TIMES), E_OK);
     EXPECT_EQ(SQLiteUtils::ExecuteRawSQL(db, SHA1_ALGO_SQL), E_OK);
@@ -729,19 +728,19 @@ HWTEST_F(DistributedDBStorageDataOperationTest, ShaAlgoEncryptTest001, TestSize.
 }
 
 /**
-  * @tc.name: ShaAlgoEncryptTest002
-  * @tc.desc: Test sqlite sha algo in attach mode
-  * @tc.type: FUNC
-  * @tc.require: AR000HI2JS
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: ShaAlgoEncryptTest002
+ * @tc.desc: Test sqlite sha algo in attach mode
+ * @tc.type: FUNC
+ * @tc.require: AR000HI2JS
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBStorageDataOperationTest, ShaAlgoEncryptTest002, TestSize.Level1)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     /**
      * @tc.steps: step1. use sha256 to open db
      * * @tc.expected: step1. interface return ok
-    */
+     */
     uint64_t flag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE;
     std::string fileUrl = g_testDir + "/ShaAlgoEncryptTest002_attach.db";
     EXPECT_EQ(sqlite3_open_v2(fileUrl.c_str(), &db, flag, nullptr), SQLITE_OK);
@@ -752,13 +751,13 @@ HWTEST_F(DistributedDBStorageDataOperationTest, ShaAlgoEncryptTest002, TestSize.
     /**
      * @tc.steps: step2. close db
      * * @tc.expected: step2. interface return ok
-    */
+     */
     sqlite3_close_v2(db);
     db = nullptr;
     /**
      * @tc.steps: step3. open new db and attach old db
      * * @tc.expected: step3. interface return ok
-    */
+     */
     std::string fileUrl2 = g_testDir + "/ShaAlgoEncryptTest002.db";
     EXPECT_EQ(sqlite3_open_v2(fileUrl2.c_str(), &db, flag, nullptr), SQLITE_OK);
     EXPECT_EQ(SQLiteUtils::SetKeyInner(db, CipherType::AES_256_GCM, g_passwd2, DBConstant::DEFAULT_ITER_TIMES), E_OK);
@@ -771,24 +770,24 @@ HWTEST_F(DistributedDBStorageDataOperationTest, ShaAlgoEncryptTest002, TestSize.
     /**
      * @tc.steps: step4. close db
      * * @tc.expected: step4. interface return ok
-    */
+     */
     sqlite3_close_v2(db);
 }
 
 /**
-  * @tc.name: ShaAlgoEncryptTest003
-  * @tc.desc: Test sqlite sha algo in attach mode
-  * @tc.type: FUNC
-  * @tc.require: AR000HI2JS
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: ShaAlgoEncryptTest003
+ * @tc.desc: Test sqlite sha algo in attach mode
+ * @tc.type: FUNC
+ * @tc.require: AR000HI2JS
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBStorageDataOperationTest, ShaAlgoEncryptTest003, TestSize.Level1)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     /**
      * @tc.steps: step1. use sha256 to open db
      * * @tc.expected: step1. interface return ok
-    */
+     */
     uint64_t flag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE;
     std::string fileUrl = g_testDir + "/ShaAlgoEncryptTest003_attach.db";
     EXPECT_EQ(sqlite3_open_v2(fileUrl.c_str(), &db, flag, nullptr), SQLITE_OK);
@@ -799,13 +798,13 @@ HWTEST_F(DistributedDBStorageDataOperationTest, ShaAlgoEncryptTest003, TestSize.
     /**
      * @tc.steps: step2. close db
      * * @tc.expected: step2. interface return ok
-    */
+     */
     sqlite3_close_v2(db);
     db = nullptr;
     /**
      * @tc.steps: step3. open new db and attach old db
      * * @tc.expected: step3. interface return ok
-    */
+     */
     std::string fileUrl2 = g_testDir + "/ShaAlgoEncryptTest003.db";
     EXPECT_EQ(sqlite3_open_v2(fileUrl2.c_str(), &db, flag, nullptr), SQLITE_OK);
     EXPECT_EQ(SQLiteUtils::SetKeyInner(db, CipherType::AES_256_GCM, g_passwd2, DBConstant::DEFAULT_ITER_TIMES), E_OK);
@@ -817,20 +816,20 @@ HWTEST_F(DistributedDBStorageDataOperationTest, ShaAlgoEncryptTest003, TestSize.
     /**
      * @tc.steps: step4. close db
      * * @tc.expected: step4. interface return ok
-    */
+     */
     sqlite3_close_v2(db);
 }
 
 /**
-  * @tc.name: ShaAlgoEncryptTest004
-  * @tc.desc: Test unnormal sql
-  * @tc.type: FUNC
-  * @tc.require: AR000HI2JS
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: ShaAlgoEncryptTest004
+ * @tc.desc: Test unnormal sql
+ * @tc.type: FUNC
+ * @tc.require: AR000HI2JS
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBStorageDataOperationTest, ShaAlgoEncryptTest004, TestSize.Level1)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     std::string fileUrl = g_testDir + "/ShaAlgoEncryptTest004.db";
     std::string attachName = "EncryptTest004";
     SQLiteUtils::AttachNewDatabase(db, CipherType::AES_256_GCM, g_passwd, fileUrl, attachName);
@@ -856,19 +855,19 @@ HWTEST_F(DistributedDBStorageDataOperationTest, ShaAlgoEncryptTest004, TestSize.
 }
 
 /**
-  * @tc.name: DeleteTableCallbackTest001
-  * @tc.desc: Test drop table callback
-  * @tc.type: FUNC
-  * @tc.require: AR000HI2JS
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: DeleteTableCallbackTest001
+ * @tc.desc: Test drop table callback
+ * @tc.type: FUNC
+ * @tc.require: AR000HI2JS
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBStorageDataOperationTest, DeleteTableCallbackTest001, TestSize.Level0)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     /**
      * @tc.steps: step1. use sha256 to open db
      * * @tc.expected: step1. interface return ok
-    */
+     */
     uint64_t flag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE;
     std::string fileUrl = g_testDir + "/DeleteTableCallbackTest001.db";
     EXPECT_EQ(sqlite3_open_v2(fileUrl.c_str(), &db, flag, nullptr), SQLITE_OK);
@@ -880,7 +879,7 @@ HWTEST_F(DistributedDBStorageDataOperationTest, DeleteTableCallbackTest001, Test
     /**
      * @tc.steps: step1. exec some sql
      * * @tc.expected: step1. interface return ok
-    */
+     */
     EXPECT_EQ(SQLiteUtils::ExecuteRawSQL(db, g_createTableSql1), E_OK);
     EXPECT_EQ(SQLiteUtils::ExecuteRawSQL(db, g_createTableSql2), E_OK);
     EXPECT_EQ(SQLiteUtils::ExecuteRawSQL(db, g_inerstDataSql1), E_OK);
@@ -904,20 +903,20 @@ HWTEST_F(DistributedDBStorageDataOperationTest, DeleteTableCallbackTest001, Test
 }
 
 /**
-  * @tc.name: DropTableCallbakTest001
-  * @tc.desc: Test drop table in attach mode
-  * @tc.type: FUNC
-  * @tc.require: AR000HI2JS
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: DropTableCallbakTest001
+ * @tc.desc: Test drop table in attach mode
+ * @tc.type: FUNC
+ * @tc.require: AR000HI2JS
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBStorageDataOperationTest, DeleteTableCallbackTest002, TestSize.Level0)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     g_callbackTimes = 0;
     /**
      * @tc.steps: step1. use sha256 to open db
      * * @tc.expected: step1. interface return ok
-    */
+     */
     uint64_t flag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE;
     std::string fileUrl = g_testDir + "/DeleteTableCallbackAttachTest002.db";
     EXPECT_EQ(sqlite3_open_v2(fileUrl.c_str(), &db, flag, nullptr), SQLITE_OK);
@@ -933,13 +932,13 @@ HWTEST_F(DistributedDBStorageDataOperationTest, DeleteTableCallbackTest002, Test
     /**
      * @tc.steps: step2. close db
      * * @tc.expected: step2. interface return ok
-    */
+     */
     sqlite3_close_v2(db);
     db = nullptr;
     /**
      * @tc.steps: step3. open new db and attach old db
      * * @tc.expected: step3. interface return ok
-    */
+     */
     std::string fileUrl2 = g_testDir + "/DeleteTableCallbackTest002.db";
     EXPECT_EQ(sqlite3_open_v2(fileUrl2.c_str(), &db, flag, nullptr), SQLITE_OK);
     EXPECT_EQ(SQLiteUtils::SetKeyInner(db, CipherType::AES_256_GCM, g_passwd2, DBConstant::DEFAULT_ITER_TIMES), E_OK);
@@ -952,7 +951,7 @@ HWTEST_F(DistributedDBStorageDataOperationTest, DeleteTableCallbackTest002, Test
     /**
      * @tc.steps: step4. exec some sql
      * * @tc.expected: step4. interface return ok
-    */
+     */
     EXPECT_EQ(SQLiteUtils::ExecuteRawSQL(db, g_createTableSql1), E_OK);
     EXPECT_EQ(SQLiteUtils::ExecuteRawSQL(db, g_createTableSql2), E_OK);
     EXPECT_EQ(SQLiteUtils::ExecuteRawSQL(db, g_inerstDataSql1), E_OK);

@@ -23,7 +23,7 @@
 #include "meta/meta.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecListenerProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecListenerProxy" };
 }
 
 namespace OHOS {
@@ -33,7 +33,7 @@ public:
     CodecBufferCache() = default;
     ~CodecBufferCache() = default;
 
-    bool WriteToParcel(uint32_t index, const std::shared_ptr<AVBuffer> &buffer, MessageParcel &parcel)
+    bool WriteToParcel(uint32_t index, const std::shared_ptr<AVBuffer>& buffer, MessageParcel& parcel)
     {
         std::lock_guard<std::shared_mutex> lock(mutex_);
         CacheFlag flag = CacheFlag::UPDATE_CACHE;
@@ -102,7 +102,7 @@ private:
     std::unordered_map<uint32_t, std::weak_ptr<AVBuffer>> caches_;
 };
 
-CodecListenerProxy::CodecListenerProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<IStandardCodecListener>(impl)
+CodecListenerProxy::CodecListenerProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IStandardCodecListener>(impl)
 {
     if (inputBufferCache_ == nullptr) {
         inputBufferCache_ = std::make_unique<CodecBufferCache>();
@@ -135,7 +135,7 @@ void CodecListenerProxy::OnError(AVCodecErrorType errorType, int32_t errorCode)
     CHECK_AND_RETURN_LOG(error == AVCS_ERR_OK, "Send request failed");
 }
 
-void CodecListenerProxy::OnOutputFormatChanged(const Format &format)
+void CodecListenerProxy::OnOutputFormatChanged(const Format& format)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -147,8 +147,8 @@ void CodecListenerProxy::OnOutputFormatChanged(const Format &format)
     (void)AVCodecParcel::Marshalling(data, format);
     CHECK_AND_RETURN_LOG(outputBufferCache_ != nullptr, "Output buffer cache is nullptr");
     outputBufferCache_->ClearCaches();
-    int error = Remote()->SendRequest(static_cast<uint32_t>(CodecListenerInterfaceCode::ON_OUTPUT_FORMAT_CHANGED), data,
-                                      reply, option);
+    int error = Remote()->SendRequest(
+        static_cast<uint32_t>(CodecListenerInterfaceCode::ON_OUTPUT_FORMAT_CHANGED), data, reply, option);
     CHECK_AND_RETURN_LOG(error == AVCS_ERR_OK, "Send request failed");
 }
 
@@ -174,8 +174,8 @@ void CodecListenerProxy::OnInputBufferAvailable(uint32_t index, std::shared_ptr<
     }
     bool ret = inputBufferCache_->WriteToParcel(index, buffer, data);
     CHECK_AND_RETURN_LOG(ret, "InputBufferCache write parcel failed");
-    int error = Remote()->SendRequest(static_cast<uint32_t>(CodecListenerInterfaceCode::ON_INPUT_BUFFER_AVAILABLE),
-                                      data, reply, option);
+    int error = Remote()->SendRequest(
+        static_cast<uint32_t>(CodecListenerInterfaceCode::ON_INPUT_BUFFER_AVAILABLE), data, reply, option);
     CHECK_AND_RETURN_LOG(error == AVCS_ERR_OK, "Send request failed");
 }
 
@@ -198,13 +198,13 @@ void CodecListenerProxy::OnOutputBufferAvailable(uint32_t index, std::shared_ptr
     data.WriteUint32(index);
     bool ret = outputBufferCache_->WriteToParcel(index, buffer, data);
     CHECK_AND_RETURN_LOG(ret, "OutputBufferCache write parcel failed");
-    int error = Remote()->SendRequest(static_cast<uint32_t>(CodecListenerInterfaceCode::ON_OUTPUT_BUFFER_AVAILABLE),
-                                      data, reply, option);
+    int error = Remote()->SendRequest(
+        static_cast<uint32_t>(CodecListenerInterfaceCode::ON_OUTPUT_BUFFER_AVAILABLE), data, reply, option);
     CHECK_AND_RETURN_LOG(error == AVCS_ERR_OK, "Send request failed");
 }
 
-bool CodecListenerProxy::InputBufferInfoFromParcel(uint32_t index, AVCodecBufferInfo &info, AVCodecBufferFlag &flag,
-                                                   MessageParcel &data)
+bool CodecListenerProxy::InputBufferInfoFromParcel(
+    uint32_t index, AVCodecBufferInfo& info, AVCodecBufferFlag& flag, MessageParcel& data)
 {
     std::shared_ptr<AVBuffer> buffer = inputBufferCache_->FindBufferFromIndex(index);
     CHECK_AND_RETURN_RET_LOG(buffer != nullptr, false, "Input buffer in cache is nullptr");
@@ -237,7 +237,7 @@ void CodecListenerProxy::ClearListenerCache()
     outputBufferCache_->ClearCaches();
 }
 
-CodecListenerCallback::CodecListenerCallback(const sptr<IStandardCodecListener> &listener) : listener_(listener)
+CodecListenerCallback::CodecListenerCallback(const sptr<IStandardCodecListener>& listener) : listener_(listener)
 {
     AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -254,7 +254,7 @@ void CodecListenerCallback::OnError(AVCodecErrorType errorType, int32_t errorCod
     }
 }
 
-void CodecListenerCallback::OnOutputFormatChanged(const Format &format)
+void CodecListenerCallback::OnOutputFormatChanged(const Format& format)
 {
     if (listener_ != nullptr) {
         listener_->OnOutputFormatChanged(format);

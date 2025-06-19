@@ -33,32 +33,32 @@ using namespace testing;
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    const string AUDIORENDER_TEST_FILE_PATH = "/data/test_44100_2.wav";
-    const string AUDIORENDER_TEST_PCMFILE_PATH = "/data/avs3_16.wav";
-    const string AUDIORENDER_TEST_METAFILE_PATH = "/data/avs3_bitstream.bin";
-    const int32_t VALUE_NEGATIVE = -1;
-    const int32_t VALUE_ZERO = 0;
-    const int32_t VALUE_HUNDRED = 100;
-    const int32_t VALUE_THOUSAND = 1000;
-    const int32_t VALUE_ERROR = -62980098;
-    const int32_t RENDERER_FLAG = 0;
-    // Writing only 500 buffers of data for test
-    const int32_t WRITE_BUFFERS_COUNT = 500;
-    const int32_t MAX_BUFFER_SIZE = 20000;
-    constexpr int32_t PAUSE_BUFFER_POSITION = 400000;
-    constexpr int32_t PAUSE_RENDER_TIME_SECONDS = 1;
+const string AUDIORENDER_TEST_FILE_PATH = "/data/test_44100_2.wav";
+const string AUDIORENDER_TEST_PCMFILE_PATH = "/data/avs3_16.wav";
+const string AUDIORENDER_TEST_METAFILE_PATH = "/data/avs3_bitstream.bin";
+const int32_t VALUE_NEGATIVE = -1;
+const int32_t VALUE_ZERO = 0;
+const int32_t VALUE_HUNDRED = 100;
+const int32_t VALUE_THOUSAND = 1000;
+const int32_t VALUE_ERROR = -62980098;
+const int32_t RENDERER_FLAG = 0;
+// Writing only 500 buffers of data for test
+const int32_t WRITE_BUFFERS_COUNT = 500;
+const int32_t MAX_BUFFER_SIZE = 20000;
+constexpr int32_t PAUSE_BUFFER_POSITION = 400000;
+constexpr int32_t PAUSE_RENDER_TIME_SECONDS = 1;
 
-    constexpr uint64_t BUFFER_DURATION_FIVE = 5;
-    constexpr uint64_t BUFFER_DURATION_TEN = 10;
-    constexpr uint64_t BUFFER_DURATION_FIFTEEN = 15;
-    constexpr uint64_t BUFFER_DURATION_TWENTY = 20;
-    constexpr uint32_t PLAYBACK_DURATION = 2;
-    constexpr size_t MAX_RENDERER_INSTANCES = 16;
+constexpr uint64_t BUFFER_DURATION_FIVE = 5;
+constexpr uint64_t BUFFER_DURATION_TEN = 10;
+constexpr uint64_t BUFFER_DURATION_FIFTEEN = 15;
+constexpr uint64_t BUFFER_DURATION_TWENTY = 20;
+constexpr uint32_t PLAYBACK_DURATION = 2;
+constexpr size_t MAX_RENDERER_INSTANCES = 16;
 
-    constexpr size_t AVS3METADATA_SIZE = 19824;
-    constexpr size_t AUDIOVIVID_FRAME_COUNT = 1024;
+constexpr size_t AVS3METADATA_SIZE = 19824;
+constexpr size_t AUDIOVIVID_FRAME_COUNT = 1024;
 
-    static size_t g_reqBufLen = 0;
+static size_t g_reqBufLen = 0;
 } // namespace
 
 InterruptEvent AudioRendererUnitTest::interruptEventTest_ = {};
@@ -72,12 +72,12 @@ void AudioRenderModeCallbackTest::OnWriteData(size_t length)
     g_reqBufLen = length;
 }
 
-void AudioRendererCallbackTest::OnInterrupt(const InterruptEvent &interruptEvent)
+void AudioRendererCallbackTest::OnInterrupt(const InterruptEvent& interruptEvent)
 {
     AudioRendererUnitTest::interruptEventTest_.hintType = interruptEvent.hintType;
 }
 
-int32_t AudioRendererUnitTest::InitializeRenderer(unique_ptr<AudioRenderer> &audioRenderer)
+int32_t AudioRendererUnitTest::InitializeRenderer(unique_ptr<AudioRenderer>& audioRenderer)
 {
     AudioRendererParams rendererParams;
     rendererParams.sampleFormat = SAMPLE_S16LE;
@@ -88,7 +88,7 @@ int32_t AudioRendererUnitTest::InitializeRenderer(unique_ptr<AudioRenderer> &aud
     return audioRenderer->SetParams(rendererParams);
 }
 
-void AudioRendererUnitTest::InitializeRendererOptions(AudioRendererOptions &rendererOptions)
+void AudioRendererUnitTest::InitializeRendererOptions(AudioRendererOptions& rendererOptions)
 {
     rendererOptions.streamInfo.samplingRate = AudioSamplingRate::SAMPLE_RATE_44100;
     rendererOptions.streamInfo.encoding = AudioEncodingType::ENCODING_PCM;
@@ -101,7 +101,7 @@ void AudioRendererUnitTest::InitializeRendererOptions(AudioRendererOptions &rend
     return;
 }
 
-void AudioRendererUnitTest::InitializeRendererSpatialOptions(AudioRendererOptions &rendererOptions)
+void AudioRendererUnitTest::InitializeRendererSpatialOptions(AudioRendererOptions& rendererOptions)
 {
     rendererOptions.streamInfo.samplingRate = AudioSamplingRate::SAMPLE_RATE_48000;
     rendererOptions.streamInfo.encoding = AudioEncodingType::ENCODING_AUDIOVIVID;
@@ -113,8 +113,8 @@ void AudioRendererUnitTest::InitializeRendererSpatialOptions(AudioRendererOption
     return;
 }
 
-void AudioRendererUnitTest::GetBuffersAndLen(unique_ptr<AudioRenderer> &audioRenderer,
-    uint8_t *&buffer, uint8_t *&metaBuffer, size_t &bufferLen)
+void AudioRendererUnitTest::GetBuffersAndLen(
+    unique_ptr<AudioRenderer>& audioRenderer, uint8_t*& buffer, uint8_t*& metaBuffer, size_t& bufferLen)
 {
     uint32_t ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
@@ -125,19 +125,19 @@ void AudioRendererUnitTest::GetBuffersAndLen(unique_ptr<AudioRenderer> &audioRen
     ASSERT_NE(nullptr, metaBuffer);
 }
 
-void AudioRendererUnitTest::ReleaseBufferAndFiles(uint8_t* &buffer, uint8_t* &metaBuffer,
-    FILE* &wavFile, FILE* &metaFile)
+void AudioRendererUnitTest::ReleaseBufferAndFiles(
+    uint8_t*& buffer, uint8_t*& metaBuffer, FILE*& wavFile, FILE*& metaFile)
 {
-    delete []buffer;
-    delete []metaBuffer;
+    delete[] buffer;
+    delete[] metaBuffer;
     (void)fclose(wavFile);
     fclose(metaFile);
 }
 
-void StartRenderThread(AudioRenderer *audioRenderer, uint32_t limit)
+void StartRenderThread(AudioRenderer* audioRenderer, uint32_t limit)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     size_t bufferLen;
@@ -157,9 +157,9 @@ void StartRenderThread(AudioRenderer *audioRenderer, uint32_t limit)
         bytesToWrite = fread(buffer.get(), 1, bufferLen, wavFile);
         bytesWritten = 0;
         while ((static_cast<size_t>(bytesWritten) < bytesToWrite) &&
-            ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
-            bytesWritten += audioRenderer->Write(buffer.get() + static_cast<size_t>(bytesWritten),
-                                                 bytesToWrite - static_cast<size_t>(bytesWritten));
+               ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
+            bytesWritten += audioRenderer->Write(
+                buffer.get() + static_cast<size_t>(bytesWritten), bytesToWrite - static_cast<size_t>(bytesWritten));
             EXPECT_GE(bytesWritten, VALUE_ZERO);
             if (bytesWritten < 0) {
                 break;
@@ -206,8 +206,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetSupportedChannels_001, TestSize.
  */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_GetSupportedEncodingTypes_001, TestSize.Level0)
 {
-    vector<AudioEncodingType> supportedEncodingTypes
-                                        = AudioRenderer::GetSupportedEncodingTypes();
+    vector<AudioEncodingType> supportedEncodingTypes = AudioRenderer::GetSupportedEncodingTypes();
     EXPECT_EQ(AUDIO_SUPPORTED_ENCODING_TYPES.size(), supportedEncodingTypes.size());
 }
 
@@ -1198,7 +1197,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_SetAudioRendererDesc_001, TestSize.
     unique_ptr<AudioRenderer> audioRenderer = AudioRenderer::Create(rendererOptions);
     ASSERT_NE(nullptr, audioRenderer);
 
-    AudioRendererDesc audioRD = {CONTENT_TYPE_MUSIC, STREAM_USAGE_VOICE_COMMUNICATION};
+    AudioRendererDesc audioRD = { CONTENT_TYPE_MUSIC, STREAM_USAGE_VOICE_COMMUNICATION };
     ret = audioRenderer->SetAudioRendererDesc(audioRD);
     EXPECT_EQ(SUCCESS, ret);
 
@@ -1738,7 +1737,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Start_006, TestSize.Level1)
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_001, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -1753,7 +1752,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_001, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = 0;
@@ -1765,9 +1764,9 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_001, TestSize.Level1)
         bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
         bytesWritten = 0;
         while ((static_cast<size_t>(bytesWritten) < bytesToWrite) &&
-            ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
-            bytesWritten += audioRenderer->Write(buffer + static_cast<size_t>(bytesWritten),
-                                                 bytesToWrite - static_cast<size_t>(bytesWritten));
+               ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
+            bytesWritten += audioRenderer->Write(
+                buffer + static_cast<size_t>(bytesWritten), bytesToWrite - static_cast<size_t>(bytesWritten));
             EXPECT_GE(bytesWritten, VALUE_ZERO);
             if (bytesWritten < 0) {
                 break;
@@ -1793,7 +1792,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_001, TestSize.Level1)
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_002, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     unique_ptr<AudioRenderer> audioRenderer = AudioRenderer::Create(STREAM_MUSIC);
@@ -1806,7 +1805,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_002, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
@@ -1825,7 +1824,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_002, TestSize.Level1)
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_003, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -1838,7 +1837,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_003, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
@@ -1858,7 +1857,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_003, TestSize.Level1)
  */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_004, TestSize.Level1)
 {
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -1872,7 +1871,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_004, TestSize.Level1)
 
     size_t bufferLen = 0;
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
@@ -1894,7 +1893,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_004, TestSize.Level1)
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_005, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -1910,11 +1909,11 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_005, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
-    uint8_t *buffer_null = nullptr;
+    uint8_t* buffer_null = nullptr;
     int32_t bytesWritten = audioRenderer->Write(buffer_null, bytesToWrite);
     EXPECT_EQ(ERR_INVALID_PARAM, bytesWritten);
 
@@ -1933,7 +1932,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_005, TestSize.Level1)
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_006, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -1949,7 +1948,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_006, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     bool isStopped = audioRenderer->Stop();
@@ -1973,7 +1972,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_006, TestSize.Level1)
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_007, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -1989,7 +1988,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_007, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     bool isReleased = audioRenderer->Release();
@@ -2011,7 +2010,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_007, TestSize.Level1)
 
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_008, TestSize.Level1)
 {
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -2027,7 +2026,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_008, TestSize.Level1)
     int32_t ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = 0;
@@ -2053,9 +2052,9 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_008, TestSize.Level1)
         }
 
         while ((static_cast<size_t>(bytesWritten) < bytesToWrite) &&
-            ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
-            bytesWritten += audioRenderer->Write(buffer + static_cast<size_t>(bytesWritten),
-                                                 bytesToWrite - static_cast<size_t>(bytesWritten));
+               ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
+            bytesWritten += audioRenderer->Write(
+                buffer + static_cast<size_t>(bytesWritten), bytesToWrite - static_cast<size_t>(bytesWritten));
             EXPECT_GE(bytesWritten, VALUE_ZERO);
             if (bytesWritten < 0) {
                 break;
@@ -2081,7 +2080,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_008, TestSize.Level1)
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_009, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -2097,7 +2096,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_009, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     bool isStarted = audioRenderer->Start();
@@ -2119,8 +2118,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_009, TestSize.Level1)
 
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_001, TestSize.Level1)
 {
-    FILE *wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
-    FILE *metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
+    FILE* metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
     if (wavFile != nullptr) {
         ASSERT_NE(nullptr, wavFile);
         ASSERT_NE(nullptr, metaFile);
@@ -2134,8 +2133,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_001, TestSize.Level
         EXPECT_EQ(true, isStarted);
 
         size_t bufferLen;
-        uint8_t *buffer;
-        uint8_t *metaBuffer;
+        uint8_t* buffer;
+        uint8_t* metaBuffer;
 
         AudioRendererUnitTest::GetBuffersAndLen(audioRenderer, buffer, metaBuffer, bufferLen);
 
@@ -2168,8 +2167,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_001, TestSize.Level
  */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_002, TestSize.Level1)
 {
-    FILE *wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
-    FILE *metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
+    FILE* metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
     if (wavFile != nullptr) {
         ASSERT_NE(nullptr, wavFile);
         ASSERT_NE(nullptr, metaFile);
@@ -2181,8 +2180,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_002, TestSize.Level
         EXPECT_EQ(false, isStarted);
 
         size_t bufferLen;
-        uint8_t *buffer;
-        uint8_t *metaBuffer;
+        uint8_t* buffer;
+        uint8_t* metaBuffer;
 
         int32_t ret = audioRenderer->GetBufferSize(bufferLen);
         EXPECT_EQ(SUCCESS, ret);
@@ -2208,8 +2207,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_002, TestSize.Level
  */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_003, TestSize.Level1)
 {
-    FILE *wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
-    FILE *metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
+    FILE* metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
     if (wavFile != nullptr) {
         ASSERT_NE(nullptr, wavFile);
         ASSERT_NE(nullptr, metaFile);
@@ -2221,8 +2220,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_003, TestSize.Level
         ASSERT_NE(nullptr, audioRenderer);
 
         size_t bufferLen;
-        uint8_t *buffer;
-        uint8_t *metaBuffer;
+        uint8_t* buffer;
+        uint8_t* metaBuffer;
 
         AudioRendererUnitTest::GetBuffersAndLen(audioRenderer, buffer, metaBuffer, bufferLen);
 
@@ -2244,8 +2243,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_003, TestSize.Level
  */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_004, TestSize.Level1)
 {
-    FILE *wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
-    FILE *metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
+    FILE* metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
     if (wavFile != nullptr) {
         ASSERT_NE(nullptr, wavFile);
         ASSERT_NE(nullptr, metaFile);
@@ -2261,9 +2260,9 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_004, TestSize.Level
 
         size_t bufferLen = 0;
 
-        uint8_t *buffer = new uint8_t[bufferLen];
+        uint8_t* buffer = new uint8_t[bufferLen];
         ASSERT_NE(nullptr, buffer);
-        uint8_t *metaBuffer = new uint8_t[AVS3METADATA_SIZE];
+        uint8_t* metaBuffer = new uint8_t[AVS3METADATA_SIZE];
         ASSERT_NE(nullptr, metaBuffer);
 
         fread(buffer, 1, bufferLen, wavFile);
@@ -2286,8 +2285,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_004, TestSize.Level
  */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_005, TestSize.Level1)
 {
-    FILE *wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
-    FILE *metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
+    FILE* metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
     if (wavFile != nullptr) {
         ASSERT_NE(nullptr, wavFile);
         ASSERT_NE(nullptr, metaFile);
@@ -2305,9 +2304,9 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_005, TestSize.Level
         int32_t ret = audioRenderer->GetBufferSize(bufferLen);
         EXPECT_EQ(SUCCESS, ret);
 
-        uint8_t *buffer = new uint8_t[bufferLen];
+        uint8_t* buffer = new uint8_t[bufferLen];
         ASSERT_NE(nullptr, buffer);
-        uint8_t *metaBuffer = new uint8_t[0];
+        uint8_t* metaBuffer = new uint8_t[0];
         ASSERT_NE(nullptr, metaBuffer);
 
         fread(buffer, 1, bufferLen, wavFile);
@@ -2330,8 +2329,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_005, TestSize.Level
  */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_006, TestSize.Level1)
 {
-    FILE *wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
-    FILE *metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
+    FILE* metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
     if (wavFile != nullptr) {
         ASSERT_NE(nullptr, wavFile);
         ASSERT_NE(nullptr, metaFile);
@@ -2346,14 +2345,14 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_006, TestSize.Level
         EXPECT_EQ(true, isStarted);
 
         size_t bufferLen;
-        uint8_t *buffer;
-        uint8_t *metaBuffer;
+        uint8_t* buffer;
+        uint8_t* metaBuffer;
 
         AudioRendererUnitTest::GetBuffersAndLen(audioRenderer, buffer, metaBuffer, bufferLen);
 
         fread(buffer, 1, bufferLen, wavFile);
         fread(metaBuffer, 1, AVS3METADATA_SIZE, metaFile);
-        uint8_t *buffer_null = nullptr;
+        uint8_t* buffer_null = nullptr;
         int32_t bytesWritten = audioRenderer->Write(buffer_null, bufferLen, metaBuffer, AVS3METADATA_SIZE);
         EXPECT_EQ(ERR_INVALID_PARAM, bytesWritten);
 
@@ -2371,8 +2370,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_006, TestSize.Level
  */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_007, TestSize.Level1)
 {
-    FILE *wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
-    FILE *metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
+    FILE* metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
     if (wavFile != nullptr) {
         ASSERT_NE(nullptr, wavFile);
         ASSERT_NE(nullptr, metaFile);
@@ -2387,14 +2386,14 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_007, TestSize.Level
         EXPECT_EQ(true, isStarted);
 
         size_t bufferLen;
-        uint8_t *buffer;
-        uint8_t *metaBuffer;
+        uint8_t* buffer;
+        uint8_t* metaBuffer;
 
         AudioRendererUnitTest::GetBuffersAndLen(audioRenderer, buffer, metaBuffer, bufferLen);
 
         fread(buffer, 1, bufferLen, wavFile);
         fread(metaBuffer, 1, AVS3METADATA_SIZE, metaFile);
-        uint8_t *buffer_null = nullptr;
+        uint8_t* buffer_null = nullptr;
         int32_t bytesWritten = audioRenderer->Write(buffer, bufferLen, buffer_null, AVS3METADATA_SIZE);
         EXPECT_EQ(ERR_INVALID_PARAM, bytesWritten);
 
@@ -2412,8 +2411,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_007, TestSize.Level
  */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_008, TestSize.Level1)
 {
-    FILE *wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
-    FILE *metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
+    FILE* metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
     if (wavFile != nullptr) {
         ASSERT_NE(nullptr, wavFile);
         ASSERT_NE(nullptr, metaFile);
@@ -2428,8 +2427,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_008, TestSize.Level
         EXPECT_EQ(true, isStarted);
 
         size_t bufferLen;
-        uint8_t *buffer;
-        uint8_t *metaBuffer;
+        uint8_t* buffer;
+        uint8_t* metaBuffer;
 
         AudioRendererUnitTest::GetBuffersAndLen(audioRenderer, buffer, metaBuffer, bufferLen);
 
@@ -2454,8 +2453,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_008, TestSize.Level
  */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_009, TestSize.Level1)
 {
-    FILE *wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
-    FILE *metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
+    FILE* metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
     if (wavFile != nullptr) {
         ASSERT_NE(nullptr, wavFile);
         ASSERT_NE(nullptr, metaFile);
@@ -2470,14 +2469,13 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_009, TestSize.Level
         EXPECT_EQ(true, isStarted);
 
         size_t bufferLen;
-        uint8_t *buffer;
-        uint8_t *metaBuffer;
+        uint8_t* buffer;
+        uint8_t* metaBuffer;
 
         AudioRendererUnitTest::GetBuffersAndLen(audioRenderer, buffer, metaBuffer, bufferLen);
 
         bool isReleased = audioRenderer->Release();
         EXPECT_EQ(true, isReleased);
-
 
         fread(buffer, 1, bufferLen, wavFile);
         fread(metaBuffer, 1, AVS3METADATA_SIZE, metaFile);
@@ -2496,8 +2494,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_009, TestSize.Level
 
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_010, TestSize.Level1)
 {
-    FILE *wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
-    FILE *metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
+    FILE* metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
     if (wavFile != nullptr) {
         ASSERT_NE(nullptr, wavFile);
         ASSERT_NE(nullptr, metaFile);
@@ -2512,8 +2510,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_010, TestSize.Level
         EXPECT_EQ(true, isStarted);
 
         size_t bufferLen;
-        uint8_t *buffer;
-        uint8_t *metaBuffer;
+        uint8_t* buffer;
+        uint8_t* metaBuffer;
 
         AudioRendererUnitTest::GetBuffersAndLen(audioRenderer, buffer, metaBuffer, bufferLen);
 
@@ -2564,8 +2562,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_010, TestSize.Level
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_011, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
-    FILE *metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
+    FILE* metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
     if (wavFile != nullptr) {
         ASSERT_NE(nullptr, wavFile);
         ASSERT_NE(nullptr, metaFile);
@@ -2580,8 +2578,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_011, TestSize.Level
         EXPECT_EQ(SUCCESS, ret);
 
         size_t bufferLen;
-        uint8_t *buffer;
-        uint8_t *metaBuffer;
+        uint8_t* buffer;
+        uint8_t* metaBuffer;
 
         AudioRendererUnitTest::GetBuffersAndLen(audioRenderer, buffer, metaBuffer, bufferLen);
 
@@ -2607,7 +2605,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Write_With_Meta_011, TestSize.Level
 HWTEST(AudioRendererUnitTest, Audio_Renderer_GetAudioTime_001, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -2623,7 +2621,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetAudioTime_001, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
@@ -2802,8 +2800,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetAudioTime_007, TestSize.Level2)
     Timestamp timestamp2;
     audioRenderer->GetAudioTime(timestamp2, Timestamp::Timestampbase::MONOTONIC);
 
-    int64_t duration = (timestamp2.time.tv_sec - timestamp1.time.tv_sec) * 1000000 + (timestamp2.time.tv_nsec -
-        timestamp1.time.tv_nsec) / VALUE_THOUSAND; // ns -> us
+    int64_t duration = (timestamp2.time.tv_sec - timestamp1.time.tv_sec) * 1000000 +
+                       (timestamp2.time.tv_nsec - timestamp1.time.tv_nsec) / VALUE_THOUSAND; // ns -> us
     EXPECT_GE(duration, sleepTime);
 
     audioRenderer->Release();
@@ -2817,7 +2815,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetAudioTime_007, TestSize.Level2)
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Drain_001, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -2833,7 +2831,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Drain_001, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
@@ -3000,7 +2998,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Drain_Stability_001, TestSize.Level
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Flush_001, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -3016,7 +3014,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Flush_001, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
@@ -3040,7 +3038,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Flush_001, TestSize.Level1)
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Flush_002, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -3056,7 +3054,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Flush_002, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
@@ -3195,7 +3193,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Flush_Stability_001, TestSize.Level
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Pause_001, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -3211,7 +3209,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Pause_001, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
@@ -3343,7 +3341,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Pause_006, TestSize.Level1)
 HWTEST(AudioRendererUnitTest, Audio_Renderer_PauseTransitent_001, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -3359,7 +3357,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_PauseTransitent_001, TestSize.Level
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
@@ -3500,14 +3498,14 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Pause_Stability_001, TestSize.Level
     bool isStarted = audioRenderer->Start();
     EXPECT_EQ(true, isStarted);
 
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     size_t bufferLen;
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = 0;
@@ -3519,9 +3517,9 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Pause_Stability_001, TestSize.Level
         bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
         bytesWritten = 0;
         while ((static_cast<size_t>(bytesWritten) < bytesToWrite) &&
-            ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
-            bytesWritten += audioRenderer->Write(buffer + static_cast<size_t>(bytesWritten),
-                                                 bytesToWrite - static_cast<size_t>(bytesWritten));
+               ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
+            bytesWritten += audioRenderer->Write(
+                buffer + static_cast<size_t>(bytesWritten), bytesToWrite - static_cast<size_t>(bytesWritten));
             EXPECT_GE(bytesWritten, VALUE_ZERO);
             if (bytesWritten < 0) {
                 break;
@@ -3552,7 +3550,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Pause_Stability_001, TestSize.Level
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Stop_001, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -3568,7 +3566,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Stop_001, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
@@ -3701,7 +3699,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Stop_006, TestSize.Level1)
 HWTEST(AudioRendererUnitTest, Audio_Renderer_Release_001, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -3717,7 +3715,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_Release_001, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
@@ -3969,7 +3967,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetStatus_005, TestSize.Level1)
 HWTEST(AudioRendererUnitTest, Audio_Renderer_GetLatency_001, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -3985,7 +3983,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetLatency_001, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = 0;
@@ -4000,9 +3998,9 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetLatency_001, TestSize.Level1)
         ret = audioRenderer->GetLatency(latency);
         EXPECT_EQ(SUCCESS, ret);
         while ((static_cast<size_t>(bytesWritten) < bytesToWrite) &&
-            ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
-            bytesWritten += audioRenderer->Write(buffer + static_cast<size_t>(bytesWritten),
-                                                 bytesToWrite - static_cast<size_t>(bytesWritten));
+               ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
+            bytesWritten += audioRenderer->Write(
+                buffer + static_cast<size_t>(bytesWritten), bytesToWrite - static_cast<size_t>(bytesWritten));
             EXPECT_GE(bytesWritten, VALUE_ZERO);
             if (bytesWritten < 0) {
                 break;
@@ -4834,7 +4832,6 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetRendererInfo_Stability_001, Test
     EXPECT_NE(nullptr, audioRenderer);
 
     for (int i = 0; i < VALUE_THOUSAND; i++) {
-
         AudioRendererInfo rendererInfo;
         audioRenderer->GetRendererInfo(rendererInfo);
 
@@ -5043,7 +5040,6 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetStreamInfo_Stability_001, TestSi
 
     bool isStarted = audioRenderer->Start();
     EXPECT_EQ(true, isStarted);
-
 
     for (int i = 0; i < VALUE_THOUSAND; i++) {
         AudioStreamInfo streamInfo;
@@ -5265,8 +5261,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_SetRendererPeriodPositionCallback_0
     unique_ptr<AudioRenderer> audioRenderer = AudioRenderer::Create(STREAM_MUSIC);
     ASSERT_NE(nullptr, audioRenderer);
 
-    shared_ptr<RendererPeriodPositionCallbackTest> positionCB =
-        std::make_shared<RendererPeriodPositionCallbackTest>();
+    shared_ptr<RendererPeriodPositionCallbackTest> positionCB = std::make_shared<RendererPeriodPositionCallbackTest>();
     ret = audioRenderer->SetRendererPeriodPositionCallback(VALUE_ZERO, positionCB);
     EXPECT_NE(SUCCESS, ret);
 
@@ -5626,7 +5621,6 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetUnderflowCount_001, TestSize.Lev
     audioRenderer->Release();
 }
 
-
 /**
  * @tc.name  : Test GetUnderflowCount
  * @tc.number: Audio_Renderer_GetUnderflowCount_002
@@ -5693,18 +5687,18 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetUnderflowCount_004, TestSize.Lev
 
     int32_t count = 0;
     cb->Install([&count, &audioRenderer](size_t length) {
-                // only execute once
-                if (count++ > 0) {
-                    return;
-                }
-                BufferDesc bufDesc {};
-                bufDesc.buffer = nullptr;
-                bufDesc.dataLength = g_reqBufLen;
-                auto ret = audioRenderer->GetBufferDesc(bufDesc);
-                EXPECT_EQ(SUCCESS, ret);
-                EXPECT_NE(nullptr, bufDesc.buffer);
-                audioRenderer->Enqueue(bufDesc);
-                });
+        // only execute once
+        if (count++ > 0) {
+            return;
+        }
+        BufferDesc bufDesc {};
+        bufDesc.buffer = nullptr;
+        bufDesc.dataLength = g_reqBufLen;
+        auto ret = audioRenderer->GetBufferDesc(bufDesc);
+        EXPECT_EQ(SUCCESS, ret);
+        EXPECT_NE(nullptr, bufDesc.buffer);
+        audioRenderer->Enqueue(bufDesc);
+    });
 
     bool isStarted = audioRenderer->Start();
     EXPECT_EQ(true, isStarted);
@@ -5770,7 +5764,6 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_SetRendererSamplingRate_001, TestSi
  * @tc.number: Audio_Renderer_SetRendererSamplingRate_002
  * @tc.desc  : Test SetRendererSamplingRate interface for invalid samplingRate.
  */
-
 
 HWTEST(AudioRendererUnitTest, Audio_Renderer_SetRendererSamplingRate_002, TestSize.Level1)
 {
@@ -5908,10 +5901,10 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetRendererSamplingRate_Stability_0
 }
 
 /**
-* @tc.name  : Test RegisterAudioPolicyServerDiedCb via legal state
-* @tc.number: Audio_Renderer_RegisterAudioPolicyServerDiedCb_001
-* @tc.desc  : Test registerAudioRendererEventListener interface. Returns success.
-*/
+ * @tc.name  : Test RegisterAudioPolicyServerDiedCb via legal state
+ * @tc.number: Audio_Renderer_RegisterAudioPolicyServerDiedCb_001
+ * @tc.desc  : Test registerAudioRendererEventListener interface. Returns success.
+ */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_RegisterAudioPolicyServerDiedCb_001, TestSize.Level1)
 {
     AudioRendererOptions rendererOptions;
@@ -5931,10 +5924,10 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_RegisterAudioPolicyServerDiedCb_001
 }
 
 /**
-* @tc.name  : Test RegisterAudioPolicyServerDiedCb via legal state
-* @tc.number: Audio_Renderer_RegisterAudioPolicyServerDiedCb_002
-* @tc.desc  : Test registerAudioRendererEventListener interface. Returns ERR_INVALID_PARAM.
-*/
+ * @tc.name  : Test RegisterAudioPolicyServerDiedCb via legal state
+ * @tc.number: Audio_Renderer_RegisterAudioPolicyServerDiedCb_002
+ * @tc.desc  : Test registerAudioRendererEventListener interface. Returns ERR_INVALID_PARAM.
+ */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_RegisterAudioPolicyServerDiedCb_002, TestSize.Level1)
 {
     AudioRendererOptions rendererOptions;
@@ -5949,10 +5942,10 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_RegisterAudioPolicyServerDiedCb_002
 }
 
 /**
-* @tc.name  : Test RegisterAudioPolicyServerDiedCb via legal state
-* @tc.number: Audio_Renderer_RegisterAudioPolicyServerDiedCb_Stability_001
-* @tc.desc  : Test registerAudioRendererEventListener interface valid callback 1000 times.
-*/
+ * @tc.name  : Test RegisterAudioPolicyServerDiedCb via legal state
+ * @tc.number: Audio_Renderer_RegisterAudioPolicyServerDiedCb_Stability_001
+ * @tc.desc  : Test registerAudioRendererEventListener interface valid callback 1000 times.
+ */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_RegisterAudioPolicyServerDiedCb_Stability_001, TestSize.Level1)
 {
     AudioRendererOptions rendererOptions;
@@ -5973,10 +5966,10 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_RegisterAudioPolicyServerDiedCb_Sta
 }
 
 /**
-* @tc.name  : Test RegisterAudioPolicyServerDiedCb via legal state
-* @tc.number: Audio_Renderer_RegisterAudioPolicyServerDiedCb_002
-* @tc.desc  : Test registerAudioRendererEventListener interface invalid callback 1000 times.
-*/
+ * @tc.name  : Test RegisterAudioPolicyServerDiedCb via legal state
+ * @tc.number: Audio_Renderer_RegisterAudioPolicyServerDiedCb_002
+ * @tc.desc  : Test registerAudioRendererEventListener interface invalid callback 1000 times.
+ */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_RegisterAudioPolicyServerDiedCb_Stability_002, TestSize.Level1)
 {
     AudioRendererOptions rendererOptions;
@@ -5992,10 +5985,10 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_RegisterAudioPolicyServerDiedCb_Sta
 }
 
 /**
-* @tc.name  : Test UnregisterAudioPolicyServerDiedCb via legal state
-* @tc.number: Audio_Renderer_UnregisterAudioPolicyServerDiedCb_001
-* @tc.desc  : Test UnregisterAudioPolicyServerDiedCb interface. Returns success.
-*/
+ * @tc.name  : Test UnregisterAudioPolicyServerDiedCb via legal state
+ * @tc.number: Audio_Renderer_UnregisterAudioPolicyServerDiedCb_001
+ * @tc.desc  : Test UnregisterAudioPolicyServerDiedCb interface. Returns success.
+ */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_UnregisterAudioPolicyServerDiedCb_001, TestSize.Level1)
 {
     AudioRendererOptions rendererOptions;
@@ -6015,10 +6008,10 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_UnregisterAudioPolicyServerDiedCb_0
 }
 
 /**
-* @tc.name  : Test UnregisterAudioPolicyServerDiedCb via legal state
-* @tc.number: Audio_Renderer_UnregisterAudioPolicyServerDiedCb_Stability_001
-* @tc.desc  : Test UnregisterAudioPolicyServerDiedCb interface valid callback 1000 times.
-*/
+ * @tc.name  : Test UnregisterAudioPolicyServerDiedCb via legal state
+ * @tc.number: Audio_Renderer_UnregisterAudioPolicyServerDiedCb_Stability_001
+ * @tc.desc  : Test UnregisterAudioPolicyServerDiedCb interface valid callback 1000 times.
+ */
 HWTEST(AudioRendererUnitTest, Audio_Renderer_UnregisterAudioPolicyServerDiedCb_Stability_001, TestSize.Level1)
 {
     AudioRendererOptions rendererOptions;
@@ -6216,7 +6209,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetSpeed_001, TestSize.Level1)
 HWTEST(AudioRendererUnitTest, Audio_Renderer_SetSpeed_Write_001, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -6234,7 +6227,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_SetSpeed_Write_001, TestSize.Level1
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = 0;
@@ -6244,15 +6237,15 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_SetSpeed_Write_001, TestSize.Level1
 
     while (numBuffersToRender) {
         if (numBuffersToRender == WRITE_BUFFERS_COUNT / 2) { // 2 half count
-            ret = audioRenderer->SetSpeed(2.0); // 2.0 speed
+            ret = audioRenderer->SetSpeed(2.0);              // 2.0 speed
             EXPECT_EQ(SUCCESS, ret);
         }
         bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
         bytesWritten = 0;
         while ((static_cast<size_t>(bytesWritten) < bytesToWrite) &&
-            ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
-            bytesWritten += audioRenderer->Write(buffer + static_cast<size_t>(bytesWritten),
-                                                 bytesToWrite - static_cast<size_t>(bytesWritten));
+               ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
+            bytesWritten += audioRenderer->Write(
+                buffer + static_cast<size_t>(bytesWritten), bytesToWrite - static_cast<size_t>(bytesWritten));
             EXPECT_GE(bytesWritten, VALUE_ZERO);
             if (bytesWritten < 0) {
                 break;
@@ -6277,8 +6270,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_SetSpeed_Write_001, TestSize.Level1
 HWTEST(AudioRendererUnitTest, Audio_Renderer_SetSpeed_Write_002, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
-    FILE *metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_PCMFILE_PATH.c_str(), "rb");
+    FILE* metaFile = fopen(AUDIORENDER_TEST_METAFILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
     ASSERT_NE(nullptr, metaFile);
 
@@ -6294,8 +6287,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_SetSpeed_Write_002, TestSize.Level1
     EXPECT_EQ(true, isStarted);
 
     size_t bufferLen;
-    uint8_t *buffer = nullptr;
-    uint8_t *metaBuffer = nullptr;
+    uint8_t* buffer = nullptr;
+    uint8_t* metaBuffer = nullptr;
     AudioRendererUnitTest::GetBuffersAndLen(audioRenderer, buffer, metaBuffer, bufferLen);
 
     size_t bytesToWrite = 0;
@@ -6312,7 +6305,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_SetSpeed_Write_002, TestSize.Level1
         fread(metaBuffer, 1, AVS3METADATA_SIZE, metaFile);
         bytesWritten = 0;
         while ((static_cast<size_t>(bytesWritten) < bytesToWrite) &&
-            ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
+               ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
             bytesWritten += audioRenderer->Write(buffer + static_cast<size_t>(bytesWritten),
                 bytesToWrite - static_cast<size_t>(bytesWritten), metaBuffer, AVS3METADATA_SIZE);
             EXPECT_GE(bytesWritten, VALUE_ZERO);
@@ -6334,7 +6327,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_SetSpeed_Write_002, TestSize.Level1
 HWTEST(AudioRendererUnitTest, Audio_Renderer_SetOffloadAllowed_001, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -6352,7 +6345,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_SetOffloadAllowed_001, TestSize.Lev
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = 0;
@@ -6364,9 +6357,9 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_SetOffloadAllowed_001, TestSize.Lev
         bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
         bytesWritten = 0;
         while ((static_cast<size_t>(bytesWritten) < bytesToWrite) &&
-            ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
-            bytesWritten += audioRenderer->Write(buffer + static_cast<size_t>(bytesWritten),
-                                                 bytesToWrite - static_cast<size_t>(bytesWritten));
+               ((static_cast<size_t>(bytesToWrite) - bytesWritten) > minBytes)) {
+            bytesWritten += audioRenderer->Write(
+                buffer + static_cast<size_t>(bytesWritten), bytesToWrite - static_cast<size_t>(bytesWritten));
             EXPECT_GE(bytesWritten, VALUE_ZERO);
             if (bytesWritten < 0) {
                 break;
@@ -6485,7 +6478,7 @@ HWTEST(AudioRendererUnitTest, SetVoiceCallInterruptVoip_001, TestSize.Level1)
 HWTEST(AudioRendererUnitTest, Audio_Renderer_GetAudioPosition_001, TestSize.Level1)
 {
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
 
     AudioRendererOptions rendererOptions;
@@ -6501,7 +6494,7 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetAudioPosition_001, TestSize.Leve
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
@@ -6681,8 +6674,8 @@ HWTEST(AudioRendererUnitTest, Audio_Renderer_GetAudioPosition_007, TestSize.Leve
     Timestamp timestamp2;
     audioRenderer->GetAudioPosition(timestamp2, Timestamp::Timestampbase::MONOTONIC);
 
-    int64_t duration = (timestamp2.time.tv_sec - timestamp1.time.tv_sec) * 1000000 + (timestamp2.time.tv_nsec -
-        timestamp1.time.tv_nsec) / VALUE_THOUSAND; // ns -> us
+    int64_t duration = (timestamp2.time.tv_sec - timestamp1.time.tv_sec) * 1000000 +
+                       (timestamp2.time.tv_nsec - timestamp1.time.tv_nsec) / VALUE_THOUSAND; // ns -> us
     EXPECT_GE(duration, sleepTime);
 
     audioRenderer->Release();

@@ -190,7 +190,7 @@ HWTEST_F(ImagePixelMapSwitchTest, ImagePixelMapSwitchTest005, TestSize.Level3)
     opts.size.height = 300;
     opts.pixelFormat = PixelFormat::ARGB_8888;
     opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
-    
+
     Rect rect;
     std::unique_ptr<PixelMap> newPixelMap = PixelMap::Create(srcPixelMap, rect, opts);
     EXPECT_EQ(newPixelMap, nullptr);
@@ -642,7 +642,7 @@ HWTEST_F(ImagePixelMapSwitchTest, ImagePixelMapSwitchTest022, TestSize.Level3)
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
     uint32_t bufferSize = rowDataSize * PIXEL_MAP_TEST_HEIGHT;
-    void *buffer = malloc(bufferSize);
+    void* buffer = malloc(bufferSize);
     EXPECT_NE(buffer, nullptr);
     pixelMap.SetPixelsAddr(buffer, nullptr, bufferSize, AllocatorType::SHARE_MEM_ALLOC, nullptr);
     GTEST_LOG_(INFO) << "ImagePixelMapSwitchTest: ImagePixelMapSwitchTest022 end";
@@ -661,7 +661,7 @@ HWTEST_F(ImagePixelMapSwitchTest, ImagePixelMapSwitchTest023, TestSize.Level3)
      * @tc.steps: step1. set pixelmap, rect and initialization options
      * @tc.expected: step1. The new pixelmap is not null.
      */
-    const uint32_t *colors = nullptr;
+    const uint32_t* colors = nullptr;
     // 8 means colorlength
     uint32_t colorlength = 8;
     // 1 means offset
@@ -916,7 +916,7 @@ HWTEST_F(ImagePixelMapSwitchTest, ImagePixelMapSwitchTest031, TestSize.Level3)
     rect.top = 0;
     rect.height = 1;
     rect.width = 2;
-    uint8_t *dst = nullptr;
+    uint8_t* dst = nullptr;
     uint32_t res1 = pixelMap.ReadPixels(bufferSize, offset, stride, rect, dst);
     ASSERT_EQ(res1, ERR_IMAGE_INVALID_PARAMETER);
 
@@ -988,7 +988,7 @@ HWTEST_F(ImagePixelMapSwitchTest, ImagePixelMapSwitchTest031_1, TestSize.Level3)
     rect.top = 0;
     rect.height = 1;
     rect.width = 2;
-    uint8_t *dst = nullptr;
+    uint8_t* dst = nullptr;
     uint32_t res1 = pixelMap.ReadPixels(bufferSize, offset, stride, rect, dst);
     ASSERT_EQ(res1, ERR_IMAGE_INVALID_PARAMETER);
 
@@ -1066,7 +1066,7 @@ HWTEST_F(ImagePixelMapSwitchTest, ImagePixelMapSwitchTest032, TestSize.Level3)
     rect.top = 0;
     rect.height = 1;
     rect.width = 2;
-    uint8_t *source = nullptr;
+    uint8_t* source = nullptr;
     uint32_t res = pixelMap.WritePixels(source, bufferSize, offset, stride, rect);
     ASSERT_EQ(res, ERR_IMAGE_INVALID_PARAMETER);
     GTEST_LOG_(INFO) << "ImagePixelMapSwitchTest: ImagePixelMapSwitchTest032 end";
@@ -1186,7 +1186,7 @@ HWTEST_F(ImagePixelMapSwitchTest, ImagePixelMapSwitchTest035, TestSize.Level3)
 
     std::unique_ptr<PixelMap> newPixelMap = PixelMap::Create(opts);
     int num = newPixelMap->GetCapacity();
-    GTEST_LOG_(INFO) << "buffersize :"<< num;
+    GTEST_LOG_(INFO) << "buffersize :" << num;
     // 160000 means pixelmap capacity
     EXPECT_EQ(num, 160000);
     EXPECT_NE(newPixelMap, nullptr);

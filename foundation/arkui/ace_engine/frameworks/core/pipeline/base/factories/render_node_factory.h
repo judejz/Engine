@@ -31,7 +31,7 @@ class RenderNodeFactory : public virtual AceType {
     DECLARE_ACE_TYPE(RenderNodeFactory, AceType);
 
 public:
-    explicit RenderNodeFactory(size_t cacheSize): cacheSize_(cacheSize) {}
+    explicit RenderNodeFactory(size_t cacheSize) : cacheSize_(cacheSize) {}
 
     ~RenderNodeFactory() override;
 
@@ -50,7 +50,7 @@ class RenderFlexFactory final : public virtual RenderNodeFactory {
     DECLARE_ACE_TYPE(RenderFlexFactory, RenderNodeFactory);
 
 public:
-    RenderFlexFactory(): RenderNodeFactory(FLEX_CACHE_SIZE) {}
+    RenderFlexFactory() : RenderNodeFactory(FLEX_CACHE_SIZE) {}
     ~RenderFlexFactory() override = default;
     ACE_DISALLOW_COPY_AND_MOVE(RenderFlexFactory);
 };
@@ -59,7 +59,7 @@ class RenderWrapFactory final : public virtual RenderNodeFactory {
     DECLARE_ACE_TYPE(RenderWrapFactory, RenderNodeFactory);
 
 public:
-    RenderWrapFactory(): RenderNodeFactory(FLEX_CACHE_SIZE) {}
+    RenderWrapFactory() : RenderNodeFactory(FLEX_CACHE_SIZE) {}
     ~RenderWrapFactory() override = default;
     ACE_DISALLOW_COPY_AND_MOVE(RenderWrapFactory);
 };
@@ -68,7 +68,7 @@ class RenderFlexItemFactory final : public virtual RenderNodeFactory {
     DECLARE_ACE_TYPE(RenderFlexItemFactory, RenderNodeFactory);
 
 public:
-    RenderFlexItemFactory(): RenderNodeFactory(FLEX_ITEM_CACHE_SIZE) {}
+    RenderFlexItemFactory() : RenderNodeFactory(FLEX_ITEM_CACHE_SIZE) {}
     ~RenderFlexItemFactory() override = default;
     ACE_DISALLOW_COPY_AND_MOVE(RenderFlexItemFactory);
 };

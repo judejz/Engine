@@ -21,9 +21,9 @@
 #include "single_ver_sync_task_context.h"
 
 namespace DistributedDB {
-ISyncTaskContext *SingleVerSyncEngine::CreateSyncTaskContext()
+ISyncTaskContext* SingleVerSyncEngine::CreateSyncTaskContext()
 {
-    SingleVerSyncTaskContext *context = nullptr;
+    SingleVerSyncTaskContext* context = nullptr;
     switch (syncInterface_->GetInterfaceType()) {
         case ISyncInterface::SYNC_SVD:
             context = new (std::nothrow) SingleVerKvSyncTaskContext();
@@ -52,8 +52,8 @@ void SingleVerSyncEngine::EnableClearRemoteStaleData(bool enable)
     LOGI("[SingleVerSyncEngine][EnableClearRemoteStaleData] enabled %d", enable);
     needClearRemoteStaleData_ = enable;
     std::unique_lock<std::mutex> lock(contextMapLock_);
-    for (auto &iter : syncTaskContextMap_) {
-        auto context = static_cast<SingleVerSyncTaskContext *>(iter.second);
+    for (auto& iter : syncTaskContextMap_) {
+        auto context = static_cast<SingleVerSyncTaskContext*>(iter.second);
         if (context != nullptr) {
             context->EnableClearRemoteStaleData(enable);
         }
@@ -74,8 +74,8 @@ int SingleVerSyncEngine::StartAutoSubscribeTimer()
     }
     TimerId timerId = 0;
     TimerAction timeOutCallback = [this](TimerId id) { return SubscribeTimeOut(id); };
-    int errCode = RuntimeContext::GetInstance()->SetTimer(SUBSCRIBE_TRIGGER_TIME_OUT, timeOutCallback, nullptr,
-        timerId);
+    int errCode =
+        RuntimeContext::GetInstance()->SetTimer(SUBSCRIBE_TRIGGER_TIME_OUT, timeOutCallback, nullptr, timerId);
     if (errCode != E_OK) {
         return errCode;
     }
@@ -110,8 +110,8 @@ int SingleVerSyncEngine::SubscribeTimeOut(TimerId id)
     if (allSyncQueries.empty()) {
         return E_OK;
     }
-    for (const auto &item : allSyncQueries) {
-        for (const auto &query : item.second) {
+    for (const auto& item : allSyncQueries) {
+        for (const auto& query : item.second) {
             InternalSyncParma param;
             GetSubscribeSyncParam(item.first, query, param);
             queryAutoSyncCallback_(param);

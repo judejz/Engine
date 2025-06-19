@@ -24,12 +24,13 @@ public:
         BACKGROUND_COLOR_EFFECT,
     };
 
-    VisualEffectPara()  = default;
+    VisualEffectPara() = default;
     virtual ~VisualEffectPara() = default;
     ParaType GetParaType()
     {
         return type_;
     }
+
 protected:
     ParaType type_;
 };

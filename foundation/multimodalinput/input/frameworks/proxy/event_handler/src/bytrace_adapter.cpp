@@ -49,8 +49,8 @@ void BytraceAdapter::StartBytrace(std::shared_ptr<KeyEvent> keyEvent)
     CHKPV(keyEvent);
     int32_t keyId = keyEvent->GetId();
     StartAsyncTrace(HITRACE_TAG_MULTIMODALINPUT, onKeyEvent, keyId);
-    HITRACE_METER_NAME(HITRACE_TAG_MULTIMODALINPUT, "service report keyId=" + std::to_string(keyId) +
-        " Action: " + GetKeyTraceString(keyEvent));
+    HITRACE_METER_NAME(HITRACE_TAG_MULTIMODALINPUT,
+        "service report keyId=" + std::to_string(keyId) + " Action: " + GetKeyTraceString(keyEvent));
 }
 
 std::string BytraceAdapter::GetKeyTraceString(std::shared_ptr<KeyEvent> keyEvent)
@@ -64,8 +64,8 @@ std::string BytraceAdapter::GetPointerTraceString(std::shared_ptr<PointerEvent> 
 {
     CHKPS(pointerEvent);
     std::vector<PointerEvent::PointerItem> pointerItems;
-    std::vector<int32_t> pointerIds{ pointerEvent->GetPointerIds() };
-    for (const auto &pointerId : pointerIds) {
+    std::vector<int32_t> pointerIds { pointerEvent->GetPointerIds() };
+    for (const auto& pointerId : pointerIds) {
         PointerEvent::PointerItem item;
         if (!pointerEvent->GetPointerItem(pointerId, item)) {
             MMI_HILOGE("Invalid pointer: %{public}d.", pointerId);
@@ -74,7 +74,7 @@ std::string BytraceAdapter::GetPointerTraceString(std::shared_ptr<PointerEvent> 
         pointerItems.emplace_back(item);
     }
     std::string traceStr;
-    for (const auto &item : pointerItems) {
+    for (const auto& item : pointerItems) {
         auto id = item.GetPointerId();
         auto displayX = item.GetDisplayX();
         auto displayY = item.GetDisplayY();
@@ -95,11 +95,13 @@ void BytraceAdapter::StartBytrace(std::shared_ptr<PointerEvent> pointerEvent, Tr
         if (pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_MOUSE) {
             StartAsyncTrace(HITRACE_TAG_MULTIMODALINPUT, onPointerEvent, eventId);
             HITRACE_METER_NAME(HITRACE_TAG_MULTIMODALINPUT, "service report pointerId:" + std::to_string(eventId) +
-                + ", type: " + pointerEvent->DumpPointerAction() + GetPointerTraceString(pointerEvent));
+                                                                +", type: " + pointerEvent->DumpPointerAction() +
+                                                                GetPointerTraceString(pointerEvent));
         } else {
             StartAsyncTrace(HITRACE_TAG_MULTIMODALINPUT, onTouchEvent, eventId);
             HITRACE_METER_NAME(HITRACE_TAG_MULTIMODALINPUT, "service report touchId:" + std::to_string(eventId) +
-                + ", type: " + pointerEvent->DumpPointerAction() + GetPointerTraceString(pointerEvent));
+                                                                +", type: " + pointerEvent->DumpPointerAction() +
+                                                                GetPointerTraceString(pointerEvent));
         }
     } else {
         if (pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_MOUSE) {
@@ -208,8 +210,8 @@ void BytraceAdapter::StartBytrace(
         } else {
             if (pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_MOUSE) {
                 StartAsyncTrace(HITRACE_TAG_MULTIMODALINPUT, pointerEventIntercept, eventId);
-                HITRACE_METER_NAME(HITRACE_TAG_MULTIMODALINPUT,
-                    "client Intercept pointerId:" + std::to_string(eventId));
+                HITRACE_METER_NAME(
+                    HITRACE_TAG_MULTIMODALINPUT, "client Intercept pointerId:" + std::to_string(eventId));
             } else {
                 StartAsyncTrace(HITRACE_TAG_MULTIMODALINPUT, touchEventIntercept, eventId);
                 HITRACE_METER_NAME(HITRACE_TAG_MULTIMODALINPUT, "client Intercept touchId:" + std::to_string(eventId));

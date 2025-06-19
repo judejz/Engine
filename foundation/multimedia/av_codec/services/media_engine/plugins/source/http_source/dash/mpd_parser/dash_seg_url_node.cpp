@@ -41,7 +41,7 @@ void DashSegUrlNode::ParseNode(std::shared_ptr<XmlParser> xmlParser, std::shared
     }
 }
 
-void DashSegUrlNode::GetAttr(const std::string &attrName, std::string &sAttrVal)
+void DashSegUrlNode::GetAttr(const std::string& attrName, std::string& sAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segUrlAttrs_, DASH_SEG_URL_ATTR_NUM);
     if (index < DASH_SEG_URL_ATTR_NUM) {
@@ -53,7 +53,7 @@ void DashSegUrlNode::GetAttr(const std::string &attrName, std::string &sAttrVal)
     }
 }
 
-void DashSegUrlNode::GetAttr(const std::string &attrName, uint32_t &uiAttrVal)
+void DashSegUrlNode::GetAttr(const std::string& attrName, uint32_t& uiAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segUrlAttrs_, DASH_SEG_URL_ATTR_NUM);
     if (index < DASH_SEG_URL_ATTR_NUM) {
@@ -65,7 +65,7 @@ void DashSegUrlNode::GetAttr(const std::string &attrName, uint32_t &uiAttrVal)
     }
 }
 
-void DashSegUrlNode::GetAttr(const std::string &attrName, int32_t &iAttrVal)
+void DashSegUrlNode::GetAttr(const std::string& attrName, int32_t& iAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segUrlAttrs_, DASH_SEG_URL_ATTR_NUM);
     if (index < DASH_SEG_URL_ATTR_NUM) {
@@ -77,7 +77,7 @@ void DashSegUrlNode::GetAttr(const std::string &attrName, int32_t &iAttrVal)
     }
 }
 
-void DashSegUrlNode::GetAttr(const std::string &attrName, uint64_t &ullAttrVal)
+void DashSegUrlNode::GetAttr(const std::string& attrName, uint64_t& ullAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segUrlAttrs_, DASH_SEG_URL_ATTR_NUM);
     if (index < DASH_SEG_URL_ATTR_NUM) {
@@ -89,7 +89,7 @@ void DashSegUrlNode::GetAttr(const std::string &attrName, uint64_t &ullAttrVal)
     }
 }
 
-void DashSegUrlNode::GetAttr(const std::string &attrName, double &dAttrVal)
+void DashSegUrlNode::GetAttr(const std::string& attrName, double& dAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, segUrlAttrs_, DASH_SEG_URL_ATTR_NUM);
     if (index < DASH_SEG_URL_ATTR_NUM) {
@@ -100,7 +100,7 @@ void DashSegUrlNode::GetAttr(const std::string &attrName, double &dAttrVal)
         }
     }
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

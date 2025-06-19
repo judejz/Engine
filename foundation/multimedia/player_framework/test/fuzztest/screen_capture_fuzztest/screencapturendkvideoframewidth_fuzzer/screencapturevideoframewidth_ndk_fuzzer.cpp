@@ -27,35 +27,21 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureVideoFrameWidthNdkFuzzer::ScreenCaptureVideoFrameWidthNdkFuzzer()
-{
-}
+ScreenCaptureVideoFrameWidthNdkFuzzer::ScreenCaptureVideoFrameWidthNdkFuzzer() {}
 
-ScreenCaptureVideoFrameWidthNdkFuzzer::~ScreenCaptureVideoFrameWidthNdkFuzzer()
-{
-}
+ScreenCaptureVideoFrameWidthNdkFuzzer::~ScreenCaptureVideoFrameWidthNdkFuzzer() {}
 
-void SetConfig(OH_AVScreenCaptureConfig &config)
+void SetConfig(OH_AVScreenCaptureConfig& config)
 {
-    OH_AudioCaptureInfo miccapinfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = OH_SOURCE_DEFAULT
-    };
+    OH_AudioCaptureInfo miccapinfo = { .audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_SOURCE_DEFAULT };
 
     OH_VideoCaptureInfo videocapinfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1280,
-        .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1280, .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
     };
 
-    OH_AudioInfo audioinfo = {
-        .micCapInfo = miccapinfo
-    };
+    OH_AudioInfo audioinfo = { .micCapInfo = miccapinfo };
 
-    OH_VideoInfo videoinfo = {
-        .videoCapInfo = videocapinfo
-    };
+    OH_VideoInfo videoinfo = { .videoCapInfo = videocapinfo };
 
     config = {
         .captureMode = OH_CAPTURE_HOME_SCREEN,
@@ -65,7 +51,7 @@ void SetConfig(OH_AVScreenCaptureConfig &config)
     };
 }
 
-bool ScreenCaptureVideoFrameWidthNdkFuzzer::FuzzScreenCaptureVideoFrameWidthNdk(uint8_t *data, size_t size)
+bool ScreenCaptureVideoFrameWidthNdkFuzzer::FuzzScreenCaptureVideoFrameWidthNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr || size < sizeof(int32_t)) {
         return false;
@@ -75,7 +61,7 @@ bool ScreenCaptureVideoFrameWidthNdkFuzzer::FuzzScreenCaptureVideoFrameWidthNdk(
     OH_AVScreenCaptureConfig config;
     SetConfig(config);
     constexpr uint32_t recorderTime = 3;
-    config.videoInfo.videoCapInfo.videoFrameWidth = *reinterpret_cast<int32_t *>(data);
+    config.videoInfo.videoCapInfo.videoFrameWidth = *reinterpret_cast<int32_t*>(data);
 
     OH_AVScreenCapture_SetMicrophoneEnabled(screenCapture, true);
     OH_AVScreenCapture_SetCanvasRotation(screenCapture, true);
@@ -93,7 +79,7 @@ bool ScreenCaptureVideoFrameWidthNdkFuzzer::FuzzScreenCaptureVideoFrameWidthNdk(
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureVideoFrameWidthNdk(uint8_t *data, size_t size)
+bool FuzzTestScreenCaptureVideoFrameWidthNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -108,7 +94,7 @@ bool FuzzTestScreenCaptureVideoFrameWidthNdk(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestScreenCaptureVideoFrameWidthNdk(data, size);

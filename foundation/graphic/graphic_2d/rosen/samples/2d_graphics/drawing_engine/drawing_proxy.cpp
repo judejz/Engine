@@ -74,5 +74,5 @@ void DrawingProxy::Destroy()
         canvasContext_ = nullptr;
     }
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

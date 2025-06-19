@@ -50,14 +50,15 @@ class NetPolicyCore : public std::enable_shared_from_this<NetPolicyCore> {
     DECLARE_DELAYED_SINGLETON(NetPolicyCore);
 
 public:
-    template <typename NetPolicyBase> std::shared_ptr<NetPolicyBase> CreateCore()
+    template<typename NetPolicyBase>
+    std::shared_ptr<NetPolicyBase> CreateCore()
     {
         std::shared_ptr<NetPolicyBase> core = std::make_shared<NetPolicyBase>();
         core->Init();
         cores_.push_back(core);
         return core;
     }
-    void Init(std::shared_ptr<NetPolicyEventHandler> &handler);
+    void Init(std::shared_ptr<NetPolicyEventHandler>& handler);
 
     /**
      * Handle the event from NetPolicyCore
@@ -74,11 +75,11 @@ public:
      * @param eventData The event data
      * @param delayTime The delay time, if need the message send delay
      */
-    void SendEvent(int32_t eventId, std::shared_ptr<PolicyEvent> &eventData, int64_t delayTime = 0);
+    void SendEvent(int32_t eventId, std::shared_ptr<PolicyEvent>& eventData, int64_t delayTime = 0);
 
 private:
     void SubscribeCommonEvent();
-    void SendAppStatusMessage(const AppExecFwk::AppProcessData &appProcessData);
+    void SendAppStatusMessage(const AppExecFwk::AppProcessData& appProcessData);
 
 private:
     class AppStatus : public AppExecFwk::AppStateCallbackHost {
@@ -88,15 +89,15 @@ private:
             appStatus_ = core;
         }
 
-        inline void OnAppStateChanged(const AppExecFwk::AppProcessData &appProcessData) override
+        inline void OnAppStateChanged(const AppExecFwk::AppProcessData& appProcessData) override
         {
             if (appStatus_ != nullptr) {
                 appStatus_->SendAppStatusMessage(appProcessData);
             }
         }
 
-        inline void OnAbilityRequestDone(const sptr<IRemoteObject> &token,
-                                         const AppExecFwk::AbilityState state) override
+        inline void OnAbilityRequestDone(
+            const sptr<IRemoteObject>& token, const AppExecFwk::AbilityState state) override
         {
             return;
         }
@@ -107,9 +108,9 @@ private:
 
     class ReceiveMessage : public EventFwk::CommonEventSubscriber {
     public:
-        ReceiveMessage(const EventFwk::CommonEventSubscribeInfo &subscriberInfo, std::shared_ptr<NetPolicyCore> core);
+        ReceiveMessage(const EventFwk::CommonEventSubscribeInfo& subscriberInfo, std::shared_ptr<NetPolicyCore> core);
 
-        virtual void OnReceiveEvent(const EventFwk::CommonEventData &eventData) override;
+        virtual void OnReceiveEvent(const EventFwk::CommonEventData& eventData) override;
 
     private:
         std::shared_ptr<NetPolicyCore> receiveMessage_ = nullptr;

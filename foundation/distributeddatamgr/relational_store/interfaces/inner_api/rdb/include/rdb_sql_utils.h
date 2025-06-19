@@ -24,23 +24,23 @@ public:
     /**
      * @brief create data base directory.
      */
-    static int CreateDirectory(const std::string &databaseDir);
+    static int CreateDirectory(const std::string& databaseDir);
 
     /**
      * @brief get custom data base path.
      */
-    static std::pair<std::string, int> GetDefaultDatabasePath(const std::string &baseDir,
-        const std::string &name, const std::string &customDir = "");
+    static std::pair<std::string, int> GetDefaultDatabasePath(
+        const std::string& baseDir, const std::string& name, const std::string& customDir = "");
 
     /**
      * @brief get default data base path.
      */
-    static std::string GetDefaultDatabasePath(const std::string &baseDir, const std::string &name, int &errorCode);
+    static std::string GetDefaultDatabasePath(const std::string& baseDir, const std::string& name, int& errorCode);
 
     /**
      * @brief build query sql string.
      */
-    static std::string BuildQueryString(const AbsRdbPredicates &predicates, const std::vector<std::string> &columns);
+    static std::string BuildQueryString(const AbsRdbPredicates& predicates, const std::vector<std::string>& columns);
 };
 } // namespace NativeRdb
 } // namespace OHOS

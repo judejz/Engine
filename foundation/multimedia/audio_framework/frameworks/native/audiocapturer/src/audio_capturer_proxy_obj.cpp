@@ -23,30 +23,23 @@ using namespace std;
 
 namespace OHOS {
 namespace AudioStandard {
-void AudioCapturerProxyObj::SaveCapturerObj(const AudioCapturer *capturerObj)
+void AudioCapturerProxyObj::SaveCapturerObj(const AudioCapturer* capturerObj)
 {
     capturer = capturerObj;
 }
 
+void AudioCapturerProxyObj::PausedStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal) {}
 
-void AudioCapturerProxyObj::PausedStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal)
-{
-}
+void AudioCapturerProxyObj::ResumeStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal) {}
 
-void AudioCapturerProxyObj::ResumeStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal)
-{
-}
+void AudioCapturerProxyObj::SetLowPowerVolumeImpl(float volume) {}
 
-void AudioCapturerProxyObj::SetLowPowerVolumeImpl(float volume)
-{
-}
-
-void AudioCapturerProxyObj::GetLowPowerVolumeImpl(float &volume)
+void AudioCapturerProxyObj::GetLowPowerVolumeImpl(float& volume)
 {
     volume = 1.0;
 }
 
-void AudioCapturerProxyObj::GetSingleStreamVolumeImpl(float &volume)
+void AudioCapturerProxyObj::GetSingleStreamVolumeImpl(float& volume)
 {
     volume = 0;
 }

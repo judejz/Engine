@@ -51,9 +51,9 @@ public:
 
     sptr<NetDetectionCallbackTest> GetINetDetectionCallbackSample() const;
 
-    void LogCapabilities(const std::list<sptr<NetHandle>> &netList) const;
+    void LogCapabilities(const std::list<sptr<NetHandle>>& netList) const;
     static sptr<INetConnService> GetProxy();
-    void GlobalHttpProxyTest(HttpProxy &httpProxy);
+    void GlobalHttpProxyTest(HttpProxy& httpProxy);
 };
 
 void NetConnManagerTest::SetUpTestCase()
@@ -133,7 +133,7 @@ sptr<NetDetectionCallbackTest> NetConnManagerTest::GetINetDetectionCallbackSampl
     return detectionCallback;
 }
 
-void NetConnManagerTest::LogCapabilities(const std::list<sptr<NetHandle>> &netList) const
+void NetConnManagerTest::LogCapabilities(const std::list<sptr<NetHandle>>& netList) const
 {
     for (auto it : netList) {
         std::cout << "netid = " << it->GetNetId() << std::endl;
@@ -162,7 +162,7 @@ sptr<INetConnService> NetConnManagerTest::GetProxy()
     }
 }
 
-void NetConnManagerTest::GlobalHttpProxyTest(HttpProxy &httpProxy)
+void NetConnManagerTest::GlobalHttpProxyTest(HttpProxy& httpProxy)
 {
     NetManagerBaseNotSystemToken token;
     int32_t ret = NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
@@ -186,7 +186,7 @@ HWTEST_F(NetConnManagerTest, NetConnManager002, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS };
     std::string ident = "ident01";
     uint32_t supplierId = 0;
     int32_t result = NetConnClient::GetInstance().RegisterNetSupplier(bearerType, ident, netCaps, supplierId);
@@ -202,7 +202,7 @@ HWTEST_F(NetConnManagerTest, NetConnManager003, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS };
     std::string ident = "ident02";
     uint32_t supplierId = 0;
     int32_t result = NetConnClient::GetInstance().RegisterNetSupplier(bearerType, ident, netCaps, supplierId);
@@ -222,7 +222,7 @@ HWTEST_F(NetConnManagerTest, NetConnManager004, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS };
     std::string ident = "ident03";
     uint32_t supplierId = 0;
     int32_t result = NetConnClient::GetInstance().RegisterNetSupplier(bearerType, ident, netCaps, supplierId);
@@ -246,7 +246,7 @@ HWTEST_F(NetConnManagerTest, NetConnManager005, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS };
 
     std::string ident = "ident04";
     uint32_t supplierId = 0;
@@ -267,7 +267,7 @@ HWTEST_F(NetConnManagerTest, NetConnManager006, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET };
 
     std::string ident = "ident";
     uint32_t supplierId = 0;
@@ -306,17 +306,17 @@ HWTEST_F(NetConnManagerTest, NetConnManager007, TestSize.Level1)
     NetHandle netHandle;
     int32_t result = NetConnClient::GetInstance().GetDefaultNet(netHandle);
     if (result != NETMANAGER_SUCCESS) {
-        return ;
+        return;
     }
     sptr<NetDetectionCallbackStub> callback = new NetDetectionCallbackStub();
     int32_t netId = netHandle.GetNetId();
-    std::cout << "RegisterNetDetectionCallback netId:"<< netId << std::endl;
+    std::cout << "RegisterNetDetectionCallback netId:" << netId << std::endl;
     result = NetConnClient::GetInstance().RegisterNetDetectionCallback(netId, callback);
     if (result == 0) {
         std::cout << "RegisterNetDetectionCallback register success" << std::endl;
         return;
     }
-    std::cout << "RegisterNetDetectionCallback failed ret = %{public}d"<< result << std::endl;
+    std::cout << "RegisterNetDetectionCallback failed ret = %{public}d" << result << std::endl;
 
     result = NetConnClient::GetInstance().UnRegisterNetDetectionCallback(netId, callback);
     ASSERT_EQ(result, NETMANAGER_SUCCESS);
@@ -329,7 +329,7 @@ HWTEST_F(NetConnManagerTest, NetConnManager007, TestSize.Level1)
  */
 HWTEST_F(NetConnManagerTest, NetConnManager008, TestSize.Level1)
 {
-    auto &client = NetConnClient::GetInstance();
+    auto& client = NetConnClient::GetInstance();
     sptr<INetConnService> proxy = NetConnManagerTest::GetProxy();
     if (proxy == nullptr) {
         return;
@@ -425,7 +425,7 @@ HWTEST_F(NetConnManagerTest, NetConnManager009, TestSize.Level1)
 HWTEST_F(NetConnManagerTest, NetConnManager011, TestSize.Level1)
 {
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS };
 
     NetManagerBaseAccessToken token;
     std::string ident = "ident";
@@ -467,7 +467,7 @@ HWTEST_F(NetConnManagerTest, NetConnManager012, TestSize.Level1)
 {
     NetBearType bearerTypeCel = BEARER_CELLULAR;
     NetBearType bearerTypeEth = BEARER_ETHERNET;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET };
 
     NetManagerBaseAccessToken token;
     std::string ident = "ident";
@@ -504,7 +504,7 @@ HWTEST_F(NetConnManagerTest, NetConnManager012, TestSize.Level1)
 HWTEST_F(NetConnManagerTest, NetConnManager013, TestSize.Level1)
 {
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS };
 
     NetManagerBaseAccessToken token;
     std::string ident = "ident";
@@ -527,7 +527,7 @@ HWTEST_F(NetConnManagerTest, NetConnManager013, TestSize.Level1)
 HWTEST_F(NetConnManagerTest, NetConnManager014, TestSize.Level1)
 {
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS };
 
     NetManagerBaseAccessToken token;
     std::string ident = "ident";
@@ -565,7 +565,7 @@ HWTEST_F(NetConnManagerTest, NetConnManager015, TestSize.Level1)
     std::cout << "isMetered : " << isMetered << std::endl;
 }
 
-int32_t CheckNetListRemainWhenConnected(std::list<sptr<NetHandle>> &netList)
+int32_t CheckNetListRemainWhenConnected(std::list<sptr<NetHandle>>& netList)
 {
     netList.clear();
     int32_t result = NetConnClient::GetInstance().GetAllNets(netList);
@@ -573,8 +573,8 @@ int32_t CheckNetListRemainWhenConnected(std::list<sptr<NetHandle>> &netList)
     return result;
 }
 
-int32_t CheckNetListIncreaseWhenConnected(sptr<NetLinkInfo> &netLinkInfo, std::list<sptr<NetHandle>> &netList,
-                                          uint32_t &supplierId, size_t &originNetSize)
+int32_t CheckNetListIncreaseWhenConnected(
+    sptr<NetLinkInfo>& netLinkInfo, std::list<sptr<NetHandle>>& netList, uint32_t& supplierId, size_t& originNetSize)
 {
     NetConnClient::GetInstance().UpdateNetLinkInfo(supplierId, netLinkInfo);
     netList.clear();
@@ -584,8 +584,8 @@ int32_t CheckNetListIncreaseWhenConnected(sptr<NetLinkInfo> &netLinkInfo, std::l
     return result;
 }
 
-int32_t CheckNetListWhenDisconnected(sptr<NetSupplierInfo> &netSupplierInfo, std::list<sptr<NetHandle>> &netList,
-                                     uint32_t &supplierId, size_t &originNetSize)
+int32_t CheckNetListWhenDisconnected(sptr<NetSupplierInfo>& netSupplierInfo, std::list<sptr<NetHandle>>& netList,
+    uint32_t& supplierId, size_t& originNetSize)
 {
     netSupplierInfo->isAvailable_ = false;
     NetConnClient::GetInstance().UpdateNetSupplierInfo(supplierId, netSupplierInfo);
@@ -596,8 +596,8 @@ int32_t CheckNetListWhenDisconnected(sptr<NetSupplierInfo> &netSupplierInfo, std
     return result;
 }
 
-int32_t RollbackForNetConnManager(sptr<NetSupplierInfo> &netSupplierInfo, sptr<NetLinkInfo> &netLinkInfo,
-                                  std::list<sptr<NetHandle>> &netList, uint32_t &supplierId, size_t &originNetSize)
+int32_t RollbackForNetConnManager(sptr<NetSupplierInfo>& netSupplierInfo, sptr<NetLinkInfo>& netLinkInfo,
+    std::list<sptr<NetHandle>>& netList, uint32_t& supplierId, size_t& originNetSize)
 {
     netSupplierInfo->isAvailable_ = true;
     NetConnClient::GetInstance().UpdateNetSupplierInfo(supplierId, netSupplierInfo);
@@ -607,7 +607,7 @@ int32_t RollbackForNetConnManager(sptr<NetSupplierInfo> &netSupplierInfo, sptr<N
     return NetConnClient::GetInstance().GetAllNets(netList);
 }
 
-int32_t CheckNetListWhenUnregistered(std::list<sptr<NetHandle>> &netList, uint32_t &supplierId, size_t &originNetSize)
+int32_t CheckNetListWhenUnregistered(std::list<sptr<NetHandle>>& netList, uint32_t& supplierId, size_t& originNetSize)
 {
     NetConnClient::GetInstance().UnregisterNetSupplier(supplierId);
     originNetSize--;
@@ -624,7 +624,7 @@ int32_t CheckNetListWhenUnregistered(std::list<sptr<NetHandle>> &netList, uint32
  */
 HWTEST_F(NetConnManagerTest, NetConnManager016, TestSize.Level1)
 {
-    auto &client = NetConnClient::GetInstance();
+    auto& client = NetConnClient::GetInstance();
     sptr<INetConnService> proxy = NetConnManagerTest::GetProxy();
     if (proxy == nullptr) {
         return;
@@ -639,7 +639,7 @@ HWTEST_F(NetConnManagerTest, NetConnManager016, TestSize.Level1)
 
     // Add one network connections.
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET };
     std::string ident = "ident16";
     uint32_t supplierId = 0;
     result = client.RegisterNetSupplier(bearerType, ident, netCaps, supplierId);
@@ -684,7 +684,7 @@ HWTEST_F(NetConnManagerTest, NetConnManager017, TestSize.Level1)
 {
     std::list<int32_t> netIdList;
     int32_t result;
-    std::set<std::string> idents = {"eth0", "eth1", "simId1", "wifi"};
+    std::set<std::string> idents = { "eth0", "eth1", "simId1", "wifi" };
     for (auto ident : idents) {
         netIdList.clear();
         result = NetConnClient::GetInstance().GetNetIdByIdentifier(ident, netIdList);
@@ -721,8 +721,8 @@ HWTEST_F(NetConnManagerTest, NetConnManager019, TestSize.Level1)
 {
     std::string host = "178.169.139.180";
     uint16_t port = 8080;
-    std::list<std::string> exclusionList = {"example.com", "::1", "localhost"};
-    HttpProxy httpProxy = {host, port, exclusionList};
+    std::list<std::string> exclusionList = { "example.com", "::1", "localhost" };
+    HttpProxy httpProxy = { host, port, exclusionList };
     GlobalHttpProxyTest(httpProxy);
 }
 
@@ -736,7 +736,7 @@ HWTEST_F(NetConnManagerTest, NetConnManager020, TestSize.Level1)
     std::string host = "";
     uint16_t port = 0;
     std::list<std::string> exclusionList = {};
-    HttpProxy httpProxy = {host, port, exclusionList};
+    HttpProxy httpProxy = { host, port, exclusionList };
     GlobalHttpProxyTest(httpProxy);
 }
 
@@ -785,9 +785,9 @@ HWTEST_F(NetConnManagerTest, NetConnManager022, TestSize.Level1)
     }
     uint32_t supplierId = 0;
     std::string testString = "test";
-    std::set<NetCap> netCaps{NetCap::NET_CAPABILITY_INTERNAL_DEFAULT};
-    auto netSupplierRet = NetConnClient::GetInstance().RegisterNetSupplier(
-        NetBearType::BEARER_CELLULAR, testString, netCaps, supplierId);
+    std::set<NetCap> netCaps { NetCap::NET_CAPABILITY_INTERNAL_DEFAULT };
+    auto netSupplierRet =
+        NetConnClient::GetInstance().RegisterNetSupplier(NetBearType::BEARER_CELLULAR, testString, netCaps, supplierId);
     EXPECT_EQ(netSupplierRet, NETMANAGER_SUCCESS);
     sptr<NetSupplierInfo> netSupplierInfo = std::make_unique<NetSupplierInfo>().release();
     netSupplierInfo->isAvailable_ = true;

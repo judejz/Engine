@@ -94,11 +94,9 @@ public:
     bool isSubMenuBuilded_ = false;
 };
 
-void MenuExpandTestNg::SetUpTestCase() {
-}
+void MenuExpandTestNg::SetUpTestCase() {}
 
-void MenuExpandTestNg::TearDownTestCase() {
-}
+void MenuExpandTestNg::TearDownTestCase() {}
 
 void MenuExpandTestNg::SetUp()
 {
@@ -143,16 +141,13 @@ void MenuExpandTestNg::InitMenuTestNg()
         V2::MENU_ETS_TAG, GetNodeId(), AceType::MakeRefPtr<MenuPattern>(1, TEXT_TAG, MenuType::MENU));
     subMenu_ = FrameNode::CreateFrameNode(
         V2::MENU_ETS_TAG, GetNodeId(), AceType::MakeRefPtr<MenuPattern>(1, TEXT_TAG, MenuType::SUB_MENU));
-    menuItemFrameNode_ = FrameNode::CreateFrameNode(
-        V2::MENU_ITEM_ETS_TAG, GetNodeId(), AceType::MakeRefPtr<MenuItemPattern>());
-    subMenuParent_ = FrameNode::CreateFrameNode(
-        V2::MENU_ITEM_ETS_TAG, GetNodeId(), AceType::MakeRefPtr<MenuItemPattern>());
-    auto itemComponent = FrameNode::CreateFrameNode(
-        V2::TEXT_ETS_TAG, GetNodeId(), AceType::MakeRefPtr<TextPattern>());
-    auto itemComponent2 = FrameNode::CreateFrameNode(
-        V2::TEXT_ETS_TAG, GetNodeId(), AceType::MakeRefPtr<TextPattern>());
-    auto itemComponent3 = FrameNode::CreateFrameNode(
-        V2::TEXT_ETS_TAG, GetNodeId(), AceType::MakeRefPtr<TextPattern>());
+    menuItemFrameNode_ =
+        FrameNode::CreateFrameNode(V2::MENU_ITEM_ETS_TAG, GetNodeId(), AceType::MakeRefPtr<MenuItemPattern>());
+    subMenuParent_ =
+        FrameNode::CreateFrameNode(V2::MENU_ITEM_ETS_TAG, GetNodeId(), AceType::MakeRefPtr<MenuItemPattern>());
+    auto itemComponent = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG, GetNodeId(), AceType::MakeRefPtr<TextPattern>());
+    auto itemComponent2 = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG, GetNodeId(), AceType::MakeRefPtr<TextPattern>());
+    auto itemComponent3 = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG, GetNodeId(), AceType::MakeRefPtr<TextPattern>());
     itemComponent->MountToParent(subMenuParent_);
     itemComponent2->MountToParent(subMenuParent_);
     itemComponent3->MountToParent(subMenuParent_);

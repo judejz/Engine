@@ -24,68 +24,59 @@
 namespace OHOS::NetStack::CommonUtils {
 static const std::string DOMAIN_TYPE_HTTP_REQUEST = "httpRequest";
 static const std::string DOMAIN_TYPE_WEBSOCKET_REQUEST = "webSocket";
-enum SdkVersion {
-    FIVE = 5,
-    SIX,
-    SEVEN,
-    EIGHT,
-    NINE,
-    TEN,
-    ELEVEN,
-    TWELVE
-};
+enum SdkVersion { FIVE = 5, SIX, SEVEN, EIGHT, NINE, TEN, ELEVEN, TWELVE };
 
-std::vector<std::string> Split(const std::string &str, const std::string &sep);
+std::vector<std::string> Split(const std::string& str, const std::string& sep);
 
-std::vector<std::string> Split(const std::string &str, const std::string &sep, size_t size);
+std::vector<std::string> Split(const std::string& str, const std::string& sep, size_t size);
 
-std::string Strip(const std::string &str, char ch = ' ');
+std::string Strip(const std::string& str, char ch = ' ');
 
-std::string ToLower(const std::string &s);
+std::string ToLower(const std::string& s);
 
-std::string ToString(const std::list<std::string> &lists, char tab = ',');
+std::string ToString(const std::list<std::string>& lists, char tab = ',');
 
 bool HasInternetPermission();
 
-bool IsAtomicService(std::string &bundleName);
+bool IsAtomicService(std::string& bundleName);
 
-bool IsAllowedHostname(const std::string &bundleName, const std::string &domainType, const std::string &url);
+bool IsAllowedHostname(const std::string& bundleName, const std::string& domainType, const std::string& url);
 
-bool EndsWith(const std::string &str, const std::string &suffix);
+bool EndsWith(const std::string& str, const std::string& suffix);
 
 std::string Trim(std::string str);
 
-bool IsMatch(const std::string &str, const std::string &patternStr);
+bool IsMatch(const std::string& str, const std::string& patternStr);
 
-std::string InsertCharBefore(const std::string &input, const char from, const char preChar, const char nextChar);
+std::string InsertCharBefore(const std::string& input, const char from, const char preChar, const char nextChar);
 
-std::string ReplaceCharacters(const std::string &input);
+std::string ReplaceCharacters(const std::string& input);
 
-bool IsRegexValid(const std::string &regex);
+bool IsRegexValid(const std::string& regex);
 
-std::string GetProtocolFromURL(const std::string &url);
+std::string GetProtocolFromURL(const std::string& url);
 
-std::string GetPortFromURL(const std::string &url);
+std::string GetPortFromURL(const std::string& url);
 
 std::string GetHostnameFromURL(const std::string& url);
 
 std::string GetHostnameWithProtocolAndPortFromURL(const std::string& url);
 
-bool IsExcluded(const std::string &str, const std::string &exclusions, const std::string &split);
+bool IsExcluded(const std::string& str, const std::string& exclusions, const std::string& split);
 
-bool IsHostNameExcluded(const std::string &url, const std::string &exclusions, const std::string &split);
+bool IsHostNameExcluded(const std::string& url, const std::string& exclusions, const std::string& split);
 
 bool IsValidIP(const std::string& ip, int af);
 
-bool IsValidIPV4(const std::string &ip);
+bool IsValidIPV4(const std::string& ip);
 
-bool IsValidIPV6(const std::string &ip);
+bool IsValidIPV6(const std::string& ip);
 
-std::string MaskIpv4(std::string &maskedResult);
+std::string MaskIpv4(std::string& maskedResult);
 
-std::string MaskIpv6(std::string &maskedResult);
+std::string MaskIpv6(std::string& maskedResult);
 
-std::string AnonymizeIp(std::string &input);
+std::string AnonymizeIp(std::string& input);
 
 bool GetFileDataFromFilePath(const std::string& filePath, std::string& fileData);
 } // namespace OHOS::NetStack::CommonUtils

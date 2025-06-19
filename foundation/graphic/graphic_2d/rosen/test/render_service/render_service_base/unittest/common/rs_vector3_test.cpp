@@ -55,7 +55,7 @@ HWTEST_F(Vector3Test, Normalized001, TestSize.Level1)
  */
 HWTEST_F(Vector3Test, Dot001, TestSize.Level1)
 {
-    Vector3 vector(1.f, 1.f, 1.f); // for test
+    Vector3 vector(1.f, 1.f, 1.f);    // for test
     Vector3 vectorNew(1.f, 2.f, 2.f); // for test
     float sum = vector.Dot(vectorNew);
     EXPECT_TRUE(sum != 1.f);
@@ -69,7 +69,7 @@ HWTEST_F(Vector3Test, Dot001, TestSize.Level1)
  */
 HWTEST_F(Vector3Test, Cross001, TestSize.Level1)
 {
-    Vector3 vector(1.f, 1.f, 1.f); // for test
+    Vector3 vector(1.f, 1.f, 1.f);    // for test
     Vector3 vectorNew(1.f, 2.f, 2.f); // for test
     Vector3 rCross = vector.Cross(vectorNew);
     EXPECT_TRUE(rCross.data_[0] == 0.f);
@@ -148,7 +148,7 @@ HWTEST_F(Vector3Test, Normalize001, TestSize.Level1)
  */
 HWTEST_F(Vector3Test, MultiplyEqual001, TestSize.Level1)
 {
-    Vector3 vector(1.f, 1.f, 1.f); // for test
+    Vector3 vector(1.f, 1.f, 1.f);    // for test
     Vector3 vectorNew(1.f, 2.f, 2.f); // for test
     vector *= vectorNew;
     EXPECT_TRUE(vector.data_[1] == 2.f);
@@ -188,7 +188,7 @@ HWTEST_F(Vector3Test, Multiply001, TestSize.Level1)
  */
 HWTEST_F(Vector3Test, Add001, TestSize.Level1)
 {
-    Vector3 vector(1.f, 1.f, 1.f); // for test
+    Vector3 vector(1.f, 1.f, 1.f);    // for test
     Vector3 vectorNew(1.f, 2.f, 2.f); // for test
     Vector3 VectorRes = vector + vectorNew;
     EXPECT_TRUE(VectorRes.data_[1] == 3.f);
@@ -202,7 +202,7 @@ HWTEST_F(Vector3Test, Add001, TestSize.Level1)
  */
 HWTEST_F(Vector3Test, AddEqual001, TestSize.Level1)
 {
-    Vector3 vector(1.f, 1.f, 1.f); // for test
+    Vector3 vector(1.f, 1.f, 1.f);    // for test
     Vector3 vectorNew(1.f, 2.f, 2.f); // for test
     vector += vectorNew;
     EXPECT_TRUE(vector.data_[0] == 2.f);
@@ -216,7 +216,7 @@ HWTEST_F(Vector3Test, AddEqual001, TestSize.Level1)
  */
 HWTEST_F(Vector3Test, Equal001, TestSize.Level1)
 {
-    Vector3 vector(1.f, 1.f, 1.f); // for test
+    Vector3 vector(1.f, 1.f, 1.f);    // for test
     Vector3 vectorNew(1.f, 2.f, 2.f); // for test
     vector = vectorNew;
     EXPECT_TRUE(vector.data_[1] == 2.f);
@@ -230,7 +230,7 @@ HWTEST_F(Vector3Test, Equal001, TestSize.Level1)
  */
 HWTEST_F(Vector3Test, Minus001, TestSize.Level1)
 {
-    Vector3 vector(1.f, 1.f, 1.f); // for test
+    Vector3 vector(1.f, 1.f, 1.f);    // for test
     Vector3 vectorNew(1.f, 2.f, 2.f); // for test
     Vector3 vectorRes = vector - vectorNew;
     EXPECT_TRUE(vectorRes.data_[0] == 0.f);
@@ -269,7 +269,7 @@ HWTEST_F(Vector3Test, Brackets002, TestSize.Level1)
  */
 HWTEST_F(Vector3Test, Equal002, TestSize.Level1)
 {
-    Vector3 vector(1.f, 1.f, 1.f); // for test
+    Vector3 vector(1.f, 1.f, 1.f);    // for test
     Vector3 vectorNew(1.f, 1.f, 1.f); // for test
     EXPECT_TRUE(vector == vectorNew);
 }

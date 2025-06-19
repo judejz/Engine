@@ -17,13 +17,13 @@
 #include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderProfilesParcel"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderProfilesParcel" };
 }
 
 namespace OHOS {
 namespace Media {
 void RecorderProfilesParcel::MarshallingRecorderProfilesData(
-    MessageParcel &parcel, const RecorderProfilesData &profileCapabilityData)
+    MessageParcel& parcel, const RecorderProfilesData& profileCapabilityData)
 {
     //  string
     (void)parcel.WriteString(profileCapabilityData.videoCaps.containerFormatType);
@@ -72,7 +72,7 @@ void RecorderProfilesParcel::MarshallingRecorderProfilesData(
 }
 
 bool RecorderProfilesParcel::Marshalling(
-    MessageParcel &parcel, const std::vector<RecorderProfilesData> &profileCapabilityDataArray)
+    MessageParcel& parcel, const std::vector<RecorderProfilesData>& profileCapabilityDataArray)
 {
     parcel.WriteUint32(profileCapabilityDataArray.size());
     for (auto it = profileCapabilityDataArray.begin(); it != profileCapabilityDataArray.end(); it++) {
@@ -83,7 +83,7 @@ bool RecorderProfilesParcel::Marshalling(
     return true;
 }
 
-bool RecorderProfilesParcel::Marshalling(MessageParcel &parcel, const RecorderProfilesData &profileCapabilityData)
+bool RecorderProfilesParcel::Marshalling(MessageParcel& parcel, const RecorderProfilesData& profileCapabilityData)
 {
     MarshallingRecorderProfilesData(parcel, profileCapabilityData);
     MEDIA_LOGD("success to Marshalling profileCapabilityData");
@@ -92,7 +92,7 @@ bool RecorderProfilesParcel::Marshalling(MessageParcel &parcel, const RecorderPr
 }
 
 void RecorderProfilesParcel::UnmarshallingRecorderProfilesData(
-    MessageParcel &parcel, RecorderProfilesData &profileCapabilityData)
+    MessageParcel& parcel, RecorderProfilesData& profileCapabilityData)
 {
     //  string
     profileCapabilityData.videoCaps.containerFormatType = parcel.ReadString();
@@ -141,7 +141,7 @@ void RecorderProfilesParcel::UnmarshallingRecorderProfilesData(
 }
 
 bool RecorderProfilesParcel::Unmarshalling(
-    MessageParcel &parcel, std::vector<RecorderProfilesData> &profileCapabilityDataArray)
+    MessageParcel& parcel, std::vector<RecorderProfilesData>& profileCapabilityDataArray)
 {
     uint32_t size = parcel.ReadUint32();
     const int MAX_PARCEL_SIZE = 1000;
@@ -159,12 +159,12 @@ bool RecorderProfilesParcel::Unmarshalling(
     return true;
 }
 
-bool RecorderProfilesParcel::Unmarshalling(MessageParcel &parcel, RecorderProfilesData &profileCapabilityData)
+bool RecorderProfilesParcel::Unmarshalling(MessageParcel& parcel, RecorderProfilesData& profileCapabilityData)
 {
     UnmarshallingRecorderProfilesData(parcel, profileCapabilityData);
 
     MEDIA_LOGD("success to Unmarshalling profileCapabilityData");
     return true;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

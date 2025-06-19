@@ -30,23 +30,23 @@
 #include "rdb_errno.h"
 #include "rdb_helper.h"
 #include "rdb_open_callback.h"
- 
+
 using namespace testing::ext;
 using namespace OHOS::NativeRdb;
 using namespace OHOS::Rdb;
- 
+
 class RdbDoubleWriteTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
-    void CheckResultSet(std::shared_ptr<RdbStore> &store);
-    void CheckAge(std::shared_ptr<ResultSet> &resultSet);
-    void CheckSalary(std::shared_ptr<ResultSet> &resultSet);
-    void CheckBlob(std::shared_ptr<ResultSet> &resultSet);
-    void CheckNumber(std::shared_ptr<RdbStore> &store, int num, int errCode = E_OK,
-        const std::string &tableName = "test");
+    void CheckResultSet(std::shared_ptr<RdbStore>& store);
+    void CheckAge(std::shared_ptr<ResultSet>& resultSet);
+    void CheckSalary(std::shared_ptr<ResultSet>& resultSet);
+    void CheckBlob(std::shared_ptr<ResultSet>& resultSet);
+    void CheckNumber(
+        std::shared_ptr<RdbStore>& store, int num, int errCode = E_OK, const std::string& tableName = "test");
     void Insert(int64_t start, int count, bool isSlave = false, int dataSize = 0);
     void WaitForBackupFinish(int32_t expectStatus, int maxTimes = 400);
     void TryInterruptBackup();
@@ -66,51 +66,45 @@ public:
         BACKUP_FINISHED,
     };
 };
- 
+
 const std::string RdbDoubleWriteTest::DATABASE_NAME = RDB_TEST_PATH + "insert_test.db";
 const std::string RdbDoubleWriteTest::SLAVE_DATABASE_NAME = RDB_TEST_PATH + "insert_test_slave.db";
 std::shared_ptr<RdbStore> RdbDoubleWriteTest::store = nullptr;
 std::shared_ptr<RdbStore> RdbDoubleWriteTest::slaveStore = nullptr;
 std::shared_ptr<RdbStore> RdbDoubleWriteTest::store3 = nullptr;
 const int BLOB_SIZE = 3;
-const uint8_t EXPECTED_BLOB_DATA[] {1, 2, 3};
+const uint8_t EXPECTED_BLOB_DATA[] { 1, 2, 3 };
 const int CHECKAGE = 18;
 const double CHECKCOLUMN = 100.5;
- 
+
 class DoubleWriteTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
- 
+
 const std::string DoubleWriteTestOpenCallback::CREATE_TABLE_TEST =
     std::string("CREATE TABLE IF NOT EXISTS test ") + std::string("(id INTEGER PRIMARY KEY AUTOINCREMENT, "
                                                                   "name TEXT NOT NULL, age INTEGER, salary "
                                                                   "REAL, blobType BLOB)");
- 
-int DoubleWriteTestOpenCallback::OnCreate(RdbStore &store)
+
+int DoubleWriteTestOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
- 
-int DoubleWriteTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+
+int DoubleWriteTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
- 
-void RdbDoubleWriteTest::SetUpTestCase(void)
-{
-}
- 
-void RdbDoubleWriteTest::TearDownTestCase(void)
-{
-}
- 
-void RdbDoubleWriteTest::SetUp(void)
-{
-}
- 
+
+void RdbDoubleWriteTest::SetUpTestCase(void) {}
+
+void RdbDoubleWriteTest::TearDownTestCase(void) {}
+
+void RdbDoubleWriteTest::SetUp(void) {}
+
 void RdbDoubleWriteTest::TearDown(void)
 {
     store = nullptr;
@@ -134,7 +128,7 @@ void RdbDoubleWriteTest::InitDb()
     store->ExecuteSql("DELETE FROM test");
     slaveStore->ExecuteSql("DELETE FROM test");
 }
- 
+
 /**
  * @tc.name: RdbStore_DoubleWrite_001
  * @tc.desc: test RdbStore doubleWrite
@@ -145,32 +139,32 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_001, TestSize.Level1)
     InitDb();
     int64_t id;
     ValuesBucket values;
- 
+
     values.PutInt("id", 1);
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
- 
+
     values.Clear();
     values.PutInt("id", 2);
     values.PutString("name", std::string("lisi"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(2, id);
- 
+
     values.Clear();
     values.PutInt("id", 3);
     values.PutString("name", std::string("lisi"));
     values.PutInt("age", 20L);
     values.PutDouble("salary", 100.5f);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(3, id);
@@ -193,7 +187,7 @@ void RdbDoubleWriteTest::Insert(int64_t start, int count, bool isSlave, int data
         }
         values.PutInt("age", CHECKAGE);
         values.PutDouble("salary", CHECKCOLUMN);
-        values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+        values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
         if (isSlave) {
             ret = slaveStore->Insert(id, "test", values);
         } else {
@@ -221,19 +215,19 @@ void RdbDoubleWriteTest::TryInterruptBackup()
     int err = store->InterruptBackup();
     int tryTimes = 0;
     while (err != E_OK && (++tryTimes <= 1000)) { // 1000 is try time
-        usleep(10000); // 10000 delay
+        usleep(10000);                            // 10000 delay
         err = store->InterruptBackup();
     }
     EXPECT_EQ(err, E_OK);
     LOG_INFO("----------interrupt backup---------");
 }
- 
-void RdbDoubleWriteTest::CheckResultSet(std::shared_ptr<RdbStore> &store)
+
+void RdbDoubleWriteTest::CheckResultSet(std::shared_ptr<RdbStore>& store)
 {
     std::shared_ptr<ResultSet> resultSet =
-        store->QuerySql("SELECT * FROM test WHERE name = ?", std::vector<std::string>{ "zhangsan" });
+        store->QuerySql("SELECT * FROM test WHERE name = ?", std::vector<std::string> { "zhangsan" });
     EXPECT_NE(resultSet, nullptr);
- 
+
     int columnIndex;
     int intVal;
     std::string strVal;
@@ -242,13 +236,13 @@ void RdbDoubleWriteTest::CheckResultSet(std::shared_ptr<RdbStore> &store)
     int ret = resultSet->GetRowIndex(position);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(position, -1);
- 
+
     ret = resultSet->GetColumnType(0, columnType);
     EXPECT_EQ(ret, E_ROW_OUT_RANGE);
- 
+
     ret = resultSet->GoToFirstRow();
     EXPECT_EQ(ret, E_OK);
- 
+
     ret = resultSet->GetColumnIndex("id", columnIndex);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(columnIndex, 0);
@@ -258,7 +252,7 @@ void RdbDoubleWriteTest::CheckResultSet(std::shared_ptr<RdbStore> &store)
     ret = resultSet->GetInt(columnIndex, intVal);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, intVal);
- 
+
     ret = resultSet->GetColumnIndex("name", columnIndex);
     EXPECT_EQ(ret, E_OK);
     ret = resultSet->GetColumnType(columnIndex, columnType);
@@ -267,22 +261,22 @@ void RdbDoubleWriteTest::CheckResultSet(std::shared_ptr<RdbStore> &store)
     ret = resultSet->GetString(columnIndex, strVal);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ("zhangsan", strVal);
- 
+
     RdbDoubleWriteTest::CheckAge(resultSet);
     RdbDoubleWriteTest::CheckSalary(resultSet);
     RdbDoubleWriteTest::CheckBlob(resultSet);
- 
+
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_ROW_OUT_RANGE);
- 
+
     ret = resultSet->GetColumnType(columnIndex, columnType);
     EXPECT_EQ(ret, E_ROW_OUT_RANGE);
- 
+
     ret = resultSet->Close();
     EXPECT_EQ(ret, E_OK);
 }
- 
-void RdbDoubleWriteTest::CheckAge(std::shared_ptr<ResultSet> &resultSet)
+
+void RdbDoubleWriteTest::CheckAge(std::shared_ptr<ResultSet>& resultSet)
 {
     int columnIndex;
     int intVal;
@@ -296,8 +290,8 @@ void RdbDoubleWriteTest::CheckAge(std::shared_ptr<ResultSet> &resultSet)
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(CHECKAGE, intVal);
 }
- 
-void RdbDoubleWriteTest::CheckSalary(std::shared_ptr<ResultSet> &resultSet)
+
+void RdbDoubleWriteTest::CheckSalary(std::shared_ptr<ResultSet>& resultSet)
 {
     int columnIndex;
     double dVal;
@@ -311,8 +305,8 @@ void RdbDoubleWriteTest::CheckSalary(std::shared_ptr<ResultSet> &resultSet)
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(CHECKCOLUMN, dVal);
 }
- 
-void RdbDoubleWriteTest::CheckBlob(std::shared_ptr<ResultSet> &resultSet)
+
+void RdbDoubleWriteTest::CheckBlob(std::shared_ptr<ResultSet>& resultSet)
 {
     int columnIndex;
     std::vector<uint8_t> blob;
@@ -329,12 +323,11 @@ void RdbDoubleWriteTest::CheckBlob(std::shared_ptr<ResultSet> &resultSet)
         EXPECT_EQ(EXPECTED_BLOB_DATA[i], blob[i]);
     }
 }
- 
-void RdbDoubleWriteTest::CheckNumber(std::shared_ptr<RdbStore> &store, int num, int errCode,
-    const std::string &tableName)
+
+void RdbDoubleWriteTest::CheckNumber(
+    std::shared_ptr<RdbStore>& store, int num, int errCode, const std::string& tableName)
 {
-    std::shared_ptr<ResultSet> resultSet =
-        store->QuerySql("SELECT * FROM " + tableName);
+    std::shared_ptr<ResultSet> resultSet = store->QuerySql("SELECT * FROM " + tableName);
     ASSERT_NE(resultSet, nullptr);
     int countNum;
     int ret = resultSet->GetRowCount(countNum);
@@ -350,22 +343,22 @@ void RdbDoubleWriteTest::CheckNumber(std::shared_ptr<RdbStore> &store, int num, 
 HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_003, TestSize.Level1)
 {
     InitDb();
- 
+
     int64_t id;
     ValuesBucket values;
     values.PutInt("id", 1);
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 25);
     values.PutDouble("salary", CHECKCOLUMN);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     auto [ret2, outValue2] = store->Execute("UPDATE test SET age= 18 WHERE id = 1");
     EXPECT_EQ(E_OK, ret2);
-    
+
     RdbDoubleWriteTest::CheckResultSet(slaveStore);
 }
- 
+
 /**
  * @tc.name: RdbStore_DoubleWrite_004
  * @tc.desc: test RdbStore updata
@@ -374,27 +367,27 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_003, TestSize.Level1)
 HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_004, TestSize.Level1)
 {
     InitDb();
- 
+
     int64_t id;
- 
+
     ValuesBucket values;
     values.PutInt("id", 1);
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 25);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
- 
+
     int changedRows;
     values.Clear();
     values.PutInt("age", 18);
     ret = store->Update(changedRows, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, changedRows);
-    
+
     RdbDoubleWriteTest::CheckResultSet(slaveStore);
 }
- 
+
 /**
  * @tc.name: RdbStore_DoubleWrite_005
  * @tc.desc: test RdbStore delete
@@ -403,44 +396,44 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_004, TestSize.Level1)
 HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_005, TestSize.Level1)
 {
     InitDb();
- 
+
     ValuesBucket values;
     int64_t id;
     values.PutInt("id", 1);
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
- 
+
     values.Clear();
     values.PutInt("id", 2);
     values.PutString("name", std::string("lisi"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(2, id);
- 
+
     values.Clear();
     values.PutInt("id", 3);
     values.PutString("name", std::string("lisi"));
     values.PutInt("age", 20L);
     values.PutDouble("salary", 100.5f);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(3, id);
- 
+
     int deletedRows;
     ret = store->Delete(deletedRows, "test", "id = 2");
     ret = store->Delete(deletedRows, "test", "id = 3");
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, deletedRows);
-    
+
     RdbDoubleWriteTest::CheckNumber(slaveStore, 1);
 }
 
@@ -496,7 +489,7 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_008, TestSize.Level1)
     ASSERT_TRUE(file.is_open() == true);
     file.seekp(30, std::ios::beg);
     ASSERT_TRUE(file.good() == true);
-    char bytes[2] = {0x6, 0x6};
+    char bytes[2] = { 0x6, 0x6 };
     file.write(bytes, 2);
     ASSERT_TRUE(file.good() == true);
     file.close();
@@ -556,7 +549,7 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_010, TestSize.Level1)
     ASSERT_TRUE(file.is_open() == true);
     file.seekp(30, std::ios::beg);
     ASSERT_TRUE(file.good() == true);
-    char bytes[2] = {0x6, 0x6};
+    char bytes[2] = { 0x6, 0x6 };
     file.write(bytes, 2);
     ASSERT_TRUE(file.good() == true);
     file.close();
@@ -599,7 +592,7 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_011, TestSize.Level1)
     ASSERT_TRUE(file.is_open() == true);
     file.seekp(30, std::ios::beg);
     ASSERT_TRUE(file.good() == true);
-    char bytes[2] = {0x6, 0x6};
+    char bytes[2] = { 0x6, 0x6 };
     file.write(bytes, 2);
     ASSERT_TRUE(file.good() == true);
     file.close();
@@ -635,7 +628,7 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_012, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 25);
     values.PutDouble("salary", CHECKCOLUMN);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     auto [ret2, outValue2] = store->Execute("UPDATE test SET age= 18 WHERE id = 1");
@@ -744,7 +737,7 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_015, TestSize.Level1)
         values.PutString("name", std::string("zhangsan"));
         values.PutInt("age", 18);
         values.PutDouble("salary", 100.5);
-        values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+        values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
         int ret = store->Insert(id, "test", values);
         EXPECT_EQ(ret, E_OK);
     }
@@ -756,14 +749,14 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_015, TestSize.Level1)
     ASSERT_TRUE(file.is_open() == true);
     file.seekp(30, std::ios::beg);
     ASSERT_TRUE(file.good() == true);
-    char bytes[2] = {0x6, 0x6};
+    char bytes[2] = { 0x6, 0x6 };
     file.write(bytes, 2);
     ASSERT_TRUE(file.good() == true);
     file.close();
     LOG_INFO("RdbStore_DoubleWrite_015 corrupt db finish");
 
     int errCode = slaveStore->ExecuteSql("CREATE TABLE IF NOT EXISTS xx (id INTEGER PRIMARY KEY AUTOINCREMENT,"
-        "name TEXT NOT NULL, age INTEGER, salary REAL, blobType BLOB)");
+                                         "name TEXT NOT NULL, age INTEGER, salary REAL, blobType BLOB)");
     EXPECT_EQ(errCode, E_OK);
     EXPECT_EQ(slaveStore->Insert(id, "xx", values), E_OK);
 
@@ -834,7 +827,7 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_018, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 25);
     values.PutDouble("salary", CHECKCOLUMN);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
 
@@ -847,10 +840,10 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_018, TestSize.Level1)
     values2.PutString("name", std::string("zhangsan"));
     values2.PutInt("age", 25);
     values2.PutDouble("salary", CHECKCOLUMN);
-    values2.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values2.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret3 = store->Insert(id2, "test", values2);
     EXPECT_EQ(E_OK, ret3);
-    std::string failureFlagPath = RdbDoubleWriteTest::DATABASE_NAME + + "-slaveFailure";
+    std::string failureFlagPath = RdbDoubleWriteTest::DATABASE_NAME + +"-slaveFailure";
     bool isFlagFileExists = OHOS::FileExists(failureFlagPath);
     ASSERT_TRUE(isFlagFileExists);
     ASSERT_TRUE(store->IsSlaveDiffFromMaster());
@@ -878,7 +871,7 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_019, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 25);
     values.PutDouble("salary", CHECKCOLUMN);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
 
@@ -891,10 +884,10 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_019, TestSize.Level1)
     values2.PutString("name", std::string("zhangsan"));
     values2.PutInt("age", 25);
     values2.PutDouble("salary", CHECKCOLUMN);
-    values2.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values2.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret3 = store->Insert(id2, "test", values2);
     EXPECT_EQ(E_OK, ret3);
-    std::string failureFlagPath = RdbDoubleWriteTest::DATABASE_NAME + + "-slaveFailure";
+    std::string failureFlagPath = RdbDoubleWriteTest::DATABASE_NAME + +"-slaveFailure";
     bool isFlagFileExists = OHOS::FileExists(failureFlagPath);
     ASSERT_TRUE(isFlagFileExists);
     ASSERT_TRUE(store->IsSlaveDiffFromMaster());
@@ -1154,7 +1147,7 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_027, TestSize.Level1)
     ASSERT_TRUE(file.is_open() == true);
     file.seekp(30, std::ios::beg);
     ASSERT_TRUE(file.good() == true);
-    char bytes[2] = {0x6, 0x6};
+    char bytes[2] = { 0x6, 0x6 };
     file.write(bytes, 2);
     ASSERT_TRUE(file.good() == true);
     file.close();
@@ -1227,7 +1220,7 @@ HWTEST_F(RdbDoubleWriteTest, RdbStore_DoubleWrite_030, TestSize.Level1)
     id = 666;
     Insert(id, 1);
 
-    std::string failureFlagPath = RdbDoubleWriteTest::DATABASE_NAME + + "-slaveFailure";
+    std::string failureFlagPath = RdbDoubleWriteTest::DATABASE_NAME + +"-slaveFailure";
     bool isFlagFileExists = OHOS::FileExists(failureFlagPath);
     ASSERT_TRUE(isFlagFileExists);
 

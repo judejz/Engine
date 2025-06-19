@@ -43,41 +43,41 @@ public:
         return audioSpatializationService;
     }
 
-    void Init(const std::vector<EffectChain> &effectChains);
+    void Init(const std::vector<EffectChain>& effectChains);
     void Deinit(void);
 
     const sptr<IStandardAudioService> GetAudioServerProxy();
     bool IsSpatializationEnabled();
     bool IsSpatializationEnabled(const std::string address);
     int32_t SetSpatializationEnabled(const bool enable);
-    int32_t SetSpatializationEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice, const bool enable);
+    int32_t SetSpatializationEnabled(const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable);
     bool IsHeadTrackingEnabled();
     bool IsHeadTrackingEnabled(const std::string address);
     int32_t SetHeadTrackingEnabled(const bool enable);
-    int32_t SetHeadTrackingEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice, const bool enable);
-    void HandleSpatializationEnabledChange(const bool &enabled);
-    void HandleSpatializationEnabledChange(const sptr<AudioDeviceDescriptor> &selectedAudioDevice, const bool &enabled);
-    void HandleHeadTrackingEnabledChange(const bool &enabled);
-    void HandleHeadTrackingEnabledChange(const sptr<AudioDeviceDescriptor> &selectedAudioDevice, const bool &enabled);
+    int32_t SetHeadTrackingEnabled(const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable);
+    void HandleSpatializationEnabledChange(const bool& enabled);
+    void HandleSpatializationEnabledChange(const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool& enabled);
+    void HandleHeadTrackingEnabledChange(const bool& enabled);
+    void HandleHeadTrackingEnabledChange(const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool& enabled);
     AudioSpatializationState GetSpatializationState(const StreamUsage streamUsage = StreamUsage::STREAM_USAGE_UNKNOWN);
     bool IsSpatializationSupported();
     bool IsSpatializationSupportedForDevice(const std::string address);
     bool IsHeadTrackingSupported();
     bool IsHeadTrackingSupportedForDevice(const std::string address);
     int32_t UpdateSpatialDeviceState(const AudioSpatialDeviceState audioSpatialDeviceState);
-    int32_t RegisterSpatializationStateEventListener(const uint32_t sessionID, const StreamUsage streamUsage,
-        const sptr<IRemoteObject> &object);
+    int32_t RegisterSpatializationStateEventListener(
+        const uint32_t sessionID, const StreamUsage streamUsage, const sptr<IRemoteObject>& object);
     int32_t UnregisterSpatializationStateEventListener(const uint32_t sessionID);
     void UpdateCurrentDevice(const std::string macAddress);
     AudioSpatializationSceneType GetSpatializationSceneType();
     int32_t SetSpatializationSceneType(const AudioSpatializationSceneType spatializationSceneType);
-    bool IsHeadTrackingDataRequested(const std::string &macAddress);
-    void UpdateRendererInfo(const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &rendererChangeInfo);
+    bool IsHeadTrackingDataRequested(const std::string& macAddress);
+    void UpdateRendererInfo(const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& rendererChangeInfo);
     void InitSpatializationState();
     std::string GetCurrentDeviceAddress() const;
+
 private:
-    AudioSpatializationService()
-        :audioPolicyServerHandler_(DelayedSingleton<AudioPolicyServerHandler>::GetInstance())
+    AudioSpatializationService() : audioPolicyServerHandler_(DelayedSingleton<AudioPolicyServerHandler>::GetInstance())
     {}
 
     ~AudioSpatializationService();
@@ -96,7 +96,7 @@ private:
     void WriteSpatializationStateToDb(WriteToDbOperation operation, std::string address = "");
     bool IsHeadTrackingDataRequestedForCurrentDevice();
     void UpdateHeadTrackingDeviceState(bool outputDeviceChange, std::string preDeviceAddress = "");
-    void HandleHeadTrackingDeviceChange(const std::unordered_map<std::string, bool> &changeInfo);
+    void HandleHeadTrackingDeviceChange(const std::unordered_map<std::string, bool>& changeInfo);
     void UpdateDeviceSpatialInfo(const uint32_t deviceID, const std::string deviceSpatialInfo);
     void UpdateDeviceSpatialMapInfo(const std::string address, const std::string deviceSpatialInfo);
     std::string RemoveOldestDevice();
@@ -115,10 +115,10 @@ private:
     bool headTrackingEnabledReal_ = false;
     bool isHeadTrackingDataRequested_ = false;
     bool isLoadedfromDb_ = false;
-    AudioSpatializationState spatializationStateFlag_ = {false};
+    AudioSpatializationState spatializationStateFlag_ = { false };
     std::unordered_map<std::string, AudioSpatializationState> addressToSpatialEnabledMap_;
     AudioSpatializationSceneType spatializationSceneType_ = SPATIALIZATION_SCENE_TYPE_DEFAULT;
-    AudioSpatialDeviceType currSpatialDeviceType_{ EARPHONE_TYPE_OTHERS };
+    AudioSpatialDeviceType currSpatialDeviceType_ { EARPHONE_TYPE_OTHERS };
     std::vector<AudioRendererInfoForSpatialization> spatializationRendererInfoList_;
     std::mutex spatializationServiceMutex_;
     std::mutex spatializationSupportedMutex_;

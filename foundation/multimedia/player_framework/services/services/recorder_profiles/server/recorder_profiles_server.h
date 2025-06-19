@@ -28,17 +28,17 @@ public:
     RecorderProfilesServer();
     virtual ~RecorderProfilesServer();
 
-    bool IsAudioRecorderConfigSupported(const RecorderProfilesData &profile) override;
+    bool IsAudioRecorderConfigSupported(const RecorderProfilesData& profile) override;
     bool HasVideoRecorderProfile(int32_t sourceId, int32_t qualityLevel) override;
     std::vector<RecorderProfilesData> GetAudioRecorderCapsInfo() override;
     std::vector<RecorderProfilesData> GetVideoRecorderCapsInfo() override;
     RecorderProfilesData GetVideoRecorderProfileInfo(int32_t sourceId, int32_t qualityLevel) override;
 
 private:
-    bool CompareProfile(const RecorderProfilesData &compareProfile, const RecorderProfilesData &profile);
+    bool CompareProfile(const RecorderProfilesData& compareProfile, const RecorderProfilesData& profile);
     std::vector<RecorderProfilesData> GetCapabilityInfos();
     std::mutex mutex_;
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // RECORDERPROFILES_SERVER_H
+} // namespace Media
+} // namespace OHOS
+#endif // RECORDERPROFILES_SERVER_H

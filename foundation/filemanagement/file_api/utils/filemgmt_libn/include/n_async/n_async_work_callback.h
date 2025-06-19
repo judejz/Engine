@@ -30,7 +30,7 @@ public:
     explicit operator bool() const;
 
 private:
-    NAsyncContextCallback *ctx_ = nullptr;
+    NAsyncContextCallback* ctx_ = nullptr;
 };
 } // namespace LibN
 } // namespace FileManagement

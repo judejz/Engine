@@ -27,8 +27,7 @@ public:
     ~PlayerSeekFuzzer();
     bool FuzzSeek(uint8_t* data, size_t size);
 };
-}
+} // namespace Media
 bool FuzzPlayerSeek(uint8_t* data, size_t size);
-}
+} // namespace OHOS
 #endif
-

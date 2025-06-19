@@ -40,8 +40,8 @@ static const uint32_t LOCK_WAIT_TIME = 1000; // Lock wait for 1000ms.
 static const int64_t PLAY_RANGE_DEFAULT_VALUE = -1;
 static const int64_t MICROSECONDS_CONVERT_UNIT = 1000; // ms change to us
 
-static AutoRegisterFilter<DecoderSurfaceFilter> g_registerDecoderSurfaceFilter("builtin.player.videodecoder",
-    FilterType::FILTERTYPE_VDEC, [](const std::string& name, const FilterType type) {
+static AutoRegisterFilter<DecoderSurfaceFilter> g_registerDecoderSurfaceFilter(
+    "builtin.player.videodecoder", FilterType::FILTERTYPE_VDEC, [](const std::string& name, const FilterType type) {
         return std::make_shared<DecoderSurfaceFilter>(name, FilterType::FILTERTYPE_VDEC);
     });
 
@@ -52,38 +52,41 @@ static const std::string VIDEO_INPUT_BUFFER_QUEUE_NAME = "VideoDecoderInputBuffe
 class DecoderSurfaceFilterLinkCallback : public FilterLinkCallback {
 public:
     explicit DecoderSurfaceFilterLinkCallback(std::shared_ptr<DecoderSurfaceFilter> decoderSurfaceFilter)
-        : decoderSurfaceFilter_(decoderSurfaceFilter) {}
+        : decoderSurfaceFilter_(decoderSurfaceFilter)
+    {}
 
     ~DecoderSurfaceFilterLinkCallback() = default;
 
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &queue, std::shared_ptr<Meta> &meta) override
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta) override
     {
         MEDIA_LOG_I("OnLinkedResult");
         decoderSurfaceFilter_->OnLinkedResult(queue, meta);
     }
 
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta) override
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta) override
     {
         decoderSurfaceFilter_->OnUnlinkedResult(meta);
     }
 
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta) override
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta) override
     {
         decoderSurfaceFilter_->OnUpdatedResult(meta);
     }
+
 private:
     std::shared_ptr<DecoderSurfaceFilter> decoderSurfaceFilter_;
 };
 
 const std::unordered_map<VideoScaleType, OHOS::ScalingMode> SCALEMODE_MAP = {
     { VideoScaleType::VIDEO_SCALE_TYPE_FIT, OHOS::SCALING_MODE_SCALE_TO_WINDOW },
-    { VideoScaleType::VIDEO_SCALE_TYPE_FIT_CROP, OHOS::SCALING_MODE_SCALE_CROP},
+    { VideoScaleType::VIDEO_SCALE_TYPE_FIT_CROP, OHOS::SCALING_MODE_SCALE_CROP },
 };
 
 class FilterMediaCodecCallback : public OHOS::MediaAVCodec::MediaCodecCallback {
 public:
     explicit FilterMediaCodecCallback(std::shared_ptr<DecoderSurfaceFilter> decoderSurfaceFilter)
-        : decoderSurfaceFilter_(decoderSurfaceFilter) {}
+        : decoderSurfaceFilter_(decoderSurfaceFilter)
+    {}
 
     ~FilterMediaCodecCallback() = default;
 
@@ -96,7 +99,7 @@ public:
         }
     }
 
-    void OnOutputFormatChanged(const MediaAVCodec::Format &format) override
+    void OnOutputFormatChanged(const MediaAVCodec::Format& format) override
     {
         if (auto decoderSurfaceFilter = decoderSurfaceFilter_.lock()) {
             decoderSurfaceFilter->OnOutputFormatChanged(format);
@@ -105,9 +108,7 @@ public:
         }
     }
 
-    void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override
-    {
-    }
+    void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override {}
 
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override
     {
@@ -121,7 +122,6 @@ public:
 private:
     std::weak_ptr<DecoderSurfaceFilter> decoderSurfaceFilter_;
 };
-
 
 class AVBufferAvailableListener : public OHOS::Media::IConsumerListener {
 public:
@@ -169,15 +169,15 @@ DecoderSurfaceFilter::~DecoderSurfaceFilter()
 
 void DecoderSurfaceFilter::OnError(MediaAVCodec::AVCodecErrorType errorType, int32_t errorCode)
 {
-    MEDIA_LOG_E("AVCodec error happened. ErrorType: %{public}d, errorCode: %{public}d",
-        static_cast<int32_t>(errorType), errorCode);
+    MEDIA_LOG_E("AVCodec error happened. ErrorType: %{public}d, errorCode: %{public}d", static_cast<int32_t>(errorType),
+        errorCode);
     if (eventReceiver_ != nullptr) {
-        eventReceiver_->OnEvent({"DecoderSurfaceFilter", EventType::EVENT_ERROR, MSERR_EXT_API9_IO});
+        eventReceiver_->OnEvent({ "DecoderSurfaceFilter", EventType::EVENT_ERROR, MSERR_EXT_API9_IO });
     }
 }
 
-void DecoderSurfaceFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
-    const std::shared_ptr<FilterCallback> &callback)
+void DecoderSurfaceFilter::Init(
+    const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback)
 {
     MEDIA_LOG_I("Init");
     eventReceiver_ = receiver;
@@ -187,14 +187,14 @@ void DecoderSurfaceFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
     videoDecoder_->SetEventReceiver(eventReceiver_);
 }
 
-Status DecoderSurfaceFilter::Configure(const std::shared_ptr<Meta> &parameter)
+Status DecoderSurfaceFilter::Configure(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("Configure");
     configureParameter_ = parameter;
     configFormat_.SetMeta(configureParameter_);
     Status ret = videoDecoder_->Configure(configFormat_);
-    std::shared_ptr<MediaAVCodec::MediaCodecCallback> mediaCodecCallback
-        = std::make_shared<FilterMediaCodecCallback>(shared_from_this());
+    std::shared_ptr<MediaAVCodec::MediaCodecCallback> mediaCodecCallback =
+        std::make_shared<FilterMediaCodecCallback>(shared_from_this());
     videoDecoder_->SetCallback(mediaCodecCallback);
     return ret;
 }
@@ -210,8 +210,7 @@ Status DecoderSurfaceFilter::DoInitAfterLink()
     if (isDrmProtected_ && svpFlag_) {
         MEDIA_LOG_D("DecoderSurfaceFilter will create secure decoder for drm-protected videos");
         std::string baseName = GetCodecName(codecMimeType_);
-        FALSE_RETURN_V_MSG(!baseName.empty(),
-            Status::ERROR_INVALID_PARAMETER, "get name by mime failed.");
+        FALSE_RETURN_V_MSG(!baseName.empty(), Status::ERROR_INVALID_PARAMETER, "get name by mime failed.");
         std::string secureDecoderName = baseName + ".secure";
         MEDIA_LOG_D("DecoderSurfaceFilter will create secure decoder %{public}s", secureDecoderName.c_str());
         ret = videoDecoder_->Init(MediaAVCodec::AVCodecType::AVCODEC_TYPE_VIDEO_DECODER, false, secureDecoderName);
@@ -221,13 +220,13 @@ Status DecoderSurfaceFilter::DoInitAfterLink()
 
     if (ret != Status::OK && eventReceiver_ != nullptr) {
         MEDIA_LOG_E("Init decoder fail ret = %{public}d", ret);
-        eventReceiver_->OnEvent({"decoderSurface", EventType::EVENT_ERROR, MSERR_UNSUPPORT_VID_DEC_TYPE});
+        eventReceiver_->OnEvent({ "decoderSurface", EventType::EVENT_ERROR, MSERR_UNSUPPORT_VID_DEC_TYPE });
         return Status::ERROR_UNSUPPORTED_FORMAT;
     }
 
     ret = Configure(meta_);
     if (ret != Status::OK) {
-        eventReceiver_->OnEvent({"decoderSurface", EventType::EVENT_ERROR, MSERR_UNSUPPORT_VID_SRC_TYPE});
+        eventReceiver_->OnEvent({ "decoderSurface", EventType::EVENT_ERROR, MSERR_UNSUPPORT_VID_SRC_TYPE });
         return Status::ERROR_UNSUPPORTED_FORMAT;
     }
     ParseDecodeRateLimit();
@@ -266,7 +265,7 @@ Status DecoderSurfaceFilter::DoPrepareFrame(bool renderFirstFrame)
     }
     if (ret != Status::OK) {
         MEDIA_LOG_E("PrepareFrame decoder fail ret = %{public}d", ret);
-        eventReceiver_->OnEvent({"decoderSurface", EventType::EVENT_ERROR, MSERR_VID_DEC_FAILED});
+        eventReceiver_->OnEvent({ "decoderSurface", EventType::EVENT_ERROR, MSERR_VID_DEC_FAILED });
     }
     return ret;
 }
@@ -275,9 +274,7 @@ Status DecoderSurfaceFilter::WaitPrepareFrame()
 {
     MEDIA_LOG_D("WaitPrepareFrame");
     AutoLock lock(firstFrameMutex_);
-    bool res = firstFrameCond_.WaitFor(lock, LOCK_WAIT_TIME, [this] {
-         return !doPrepareFrame_;
-    });
+    bool res = firstFrameCond_.WaitFor(lock, LOCK_WAIT_TIME, [this] { return !doPrepareFrame_; });
     MEDIA_LOG_I("PrepareFrame res= %{public}d.", res);
     doPrepareFrame_ = false;
     DoPause();
@@ -414,7 +411,7 @@ static OHOS::ScalingMode ConvertMediaScaleType(VideoScaleType scaleType)
     return SCALEMODE_MAP.at(scaleType);
 }
 
-void DecoderSurfaceFilter::SetParameter(const std::shared_ptr<Meta> &parameter)
+void DecoderSurfaceFilter::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("SetParameter %{public}i", parameter != nullptr);
     Format format;
@@ -463,7 +460,7 @@ Status DecoderSurfaceFilter::GetLagInfo(int32_t& lagTimes, int32_t& maxLagDurati
     return videoDecoder_->GetLagInfo(lagTimes, maxLagDuration, avgLagDuration);
 }
 
-void DecoderSurfaceFilter::GetParameter(std::shared_ptr<Meta> &parameter)
+void DecoderSurfaceFilter::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("GetParameter enter parameter is valid:  %{public}i", parameter != nullptr);
 }
@@ -476,19 +473,19 @@ void DecoderSurfaceFilter::SetCallingInfo(int32_t appUid, int32_t appPid, std::s
     instanceId_ = instanceId;
 }
 
-Status DecoderSurfaceFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status DecoderSurfaceFilter::LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
-    MEDIA_LOG_I("LinkNext enter, nextFilter is valid:  %{public}i, outType: %{public}u",
-        nextFilter != nullptr, static_cast<uint32_t>(outType));
+    MEDIA_LOG_I("LinkNext enter, nextFilter is valid:  %{public}i, outType: %{public}u", nextFilter != nullptr,
+        static_cast<uint32_t>(outType));
     return Status::OK;
 }
 
-Status DecoderSurfaceFilter::UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status DecoderSurfaceFilter::UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     return Status::OK;
 }
 
-Status DecoderSurfaceFilter::UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status DecoderSurfaceFilter::UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     return Status::OK;
 }
@@ -513,20 +510,20 @@ std::string DecoderSurfaceFilter::GetCodecName(std::string mimeType)
     return codecName;
 }
 
-Status DecoderSurfaceFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status DecoderSurfaceFilter::OnLinked(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnLinked");
     meta_ = meta;
-    FALSE_RETURN_V_MSG(meta->GetData(Tag::MIME_TYPE, codecMimeType_),
-        Status::ERROR_INVALID_PARAMETER, "get mime failed.");
+    FALSE_RETURN_V_MSG(
+        meta->GetData(Tag::MIME_TYPE, codecMimeType_), Status::ERROR_INVALID_PARAMETER, "get mime failed.");
 
     onLinkedResultCallback_ = callback;
     return Filter::OnLinked(inType, meta, callback);
 }
 
-Status DecoderSurfaceFilter::OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status DecoderSurfaceFilter::OnUpdated(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     return Status::OK;
 }
@@ -536,22 +533,18 @@ Status DecoderSurfaceFilter::OnUnLinked(StreamType inType, const std::shared_ptr
     return Status::OK;
 }
 
-void DecoderSurfaceFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue,
-    std::shared_ptr<Meta> &meta)
+void DecoderSurfaceFilter::OnLinkedResult(
+    const sptr<AVBufferQueueProducer>& outputBufferQueue, std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnLinkedResult");
 }
 
-void DecoderSurfaceFilter::OnUpdatedResult(std::shared_ptr<Meta> &meta)
-{
-}
+void DecoderSurfaceFilter::OnUpdatedResult(std::shared_ptr<Meta>& meta) {}
 
-void DecoderSurfaceFilter::OnUnlinkedResult(std::shared_ptr<Meta> &meta)
-{
-}
+void DecoderSurfaceFilter::OnUnlinkedResult(std::shared_ptr<Meta>& meta) {}
 
-Status DecoderSurfaceFilter::DoProcessOutputBuffer(int recvArg, bool dropFrame, bool byIdx, uint32_t idx,
-                                                   int64_t renderTime)
+Status DecoderSurfaceFilter::DoProcessOutputBuffer(
+    int recvArg, bool dropFrame, bool byIdx, uint32_t idx, int64_t renderTime)
 {
     MEDIA_LOG_D("DoProcessOutputBuffer idx " PUBLIC_LOG_U32 " renderTime " PUBLIC_LOG_D64, idx, renderTime);
     FALSE_RETURN_V(!dropFrame, Status::OK);
@@ -563,7 +556,7 @@ Status DecoderSurfaceFilter::DoProcessOutputBuffer(int recvArg, bool dropFrame, 
     return Status::OK;
 }
 
-bool DecoderSurfaceFilter::AcquireNextRenderBuffer(bool byIdx, uint32_t &index, std::shared_ptr<AVBuffer> &outBuffer)
+bool DecoderSurfaceFilter::AcquireNextRenderBuffer(bool byIdx, uint32_t& index, std::shared_ptr<AVBuffer>& outBuffer)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     if (!byIdx) {
@@ -584,17 +577,17 @@ bool DecoderSurfaceFilter::AcquireNextRenderBuffer(bool byIdx, uint32_t &index, 
     return true;
 }
 
-Status DecoderSurfaceFilter::ReleaseOutputBuffer(int index, bool render, const std::shared_ptr<AVBuffer> &outBuffer,
-                                                 int64_t renderTime)
+Status DecoderSurfaceFilter::ReleaseOutputBuffer(
+    int index, bool render, const std::shared_ptr<AVBuffer>& outBuffer, int64_t renderTime)
 {
     if (render && !isRenderStarted_.load()) {
         isRenderStarted_ = true;
-        eventReceiver_->OnEvent({"video_sink", EventType::EVENT_VIDEO_RENDERING_START, Status::OK});
+        eventReceiver_->OnEvent({ "video_sink", EventType::EVENT_VIDEO_RENDERING_START, Status::OK });
     }
     if ((playRangeEndTime_ != PLAY_RANGE_DEFAULT_VALUE) &&
         (outBuffer->pts_ > playRangeEndTime_ * MICROSECONDS_CONVERT_UNIT)) {
         MEDIA_LOG_I("ReleaseBuffer for eos, SetPlayRange start: " PUBLIC_LOG_D64 ", end: " PUBLIC_LOG_D32,
-                    playRangeStartTime_, playRangeEndTime_);
+            playRangeStartTime_, playRangeEndTime_);
         if (eventReceiver_ != nullptr) {
             Event event {
                 .srcFilter = "VideoSink",
@@ -617,9 +610,9 @@ Status DecoderSurfaceFilter::ReleaseOutputBuffer(int index, bool render, const s
     }
     if ((outBuffer->flag_ & (uint32_t)(Plugins::AVBufferFlag::EOS)) && !isInSeekContinous_) {
         ResetSeekInfo();
-        MEDIA_LOG_I("ReleaseBuffer for eos, index: %{public}u,  bufferid: %{public}" PRIu64
-                ", pts: %{public}" PRIu64", flag: %{public}u", index, outBuffer->GetUniqueId(),
-                outBuffer->pts_, outBuffer->flag_);
+        MEDIA_LOG_I("ReleaseBuffer for eos, index: %{public}u,  bufferid: %{public}" PRIu64 ", pts: %{public}" PRIu64
+                    ", flag: %{public}u",
+            index, outBuffer->GetUniqueId(), outBuffer->pts_, outBuffer->flag_);
         if (eventReceiver_ != nullptr) {
             Event event {
                 .srcFilter = "VideoSink",
@@ -637,7 +630,7 @@ Status DecoderSurfaceFilter::DoProcessInputBuffer(int recvArg, bool dropFrame)
     return Status::OK;
 }
 
-int64_t DecoderSurfaceFilter::CalculateNextRender(uint32_t index, std::shared_ptr<AVBuffer> &outputBuffer)
+int64_t DecoderSurfaceFilter::CalculateNextRender(uint32_t index, std::shared_ptr<AVBuffer>& outputBuffer)
 {
     int64_t waitTime = -1;
     if (isSeek_) {
@@ -660,14 +653,13 @@ int64_t DecoderSurfaceFilter::CalculateNextRender(uint32_t index, std::shared_pt
 }
 
 // async filter should call this function
-void DecoderSurfaceFilter::RenderNextOutput(uint32_t index, std::shared_ptr<AVBuffer> &outputBuffer)
+void DecoderSurfaceFilter::RenderNextOutput(uint32_t index, std::shared_ptr<AVBuffer>& outputBuffer)
 {
     if (isInSeekContinous_) {
         Filter::ProcessOutputBuffer(false, 0);
     }
     int64_t waitTime = CalculateNextRender(index, outputBuffer);
-    MEDIA_LOG_D("RenderNextOutput pts: " PUBLIC_LOG_D64"  waitTime: " PUBLIC_LOG_D64,
-        outputBuffer->pts_, waitTime);
+    MEDIA_LOG_D("RenderNextOutput pts: " PUBLIC_LOG_D64 "  waitTime: " PUBLIC_LOG_D64, outputBuffer->pts_, waitTime);
     Filter::ProcessOutputBuffer(waitTime >= 0, waitTime);
 }
 
@@ -677,16 +669,16 @@ void DecoderSurfaceFilter::ConsumeVideoFrame(uint32_t index, bool isRender, int6
     Filter::ProcessOutputBuffer(isRender, 0, true, index, renderTimeNs);
 }
 
-void DecoderSurfaceFilter::DrainOutputBuffer(uint32_t index, std::shared_ptr<AVBuffer> &outputBuffer)
+void DecoderSurfaceFilter::DrainOutputBuffer(uint32_t index, std::shared_ptr<AVBuffer>& outputBuffer)
 {
     std::unique_lock<std::mutex> lock(mutex_);
-    MEDIA_LOG_D("DrainOutputBuffer pts: " PUBLIC_LOG_D64"  outputSize:%{public}d",
-        outputBuffer->pts_, outputBuffers_.size());
+    MEDIA_LOG_D(
+        "DrainOutputBuffer pts: " PUBLIC_LOG_D64 "  outputSize:%{public}d", outputBuffer->pts_, outputBuffers_.size());
     if (isInSeekContinous_) {
         if (videoFrameReadyCallback_ != nullptr) {
             MEDIA_LOG_D("[drag_debug]DrainOutputBuffer2 dts: " PUBLIC_LOG_D64 ", pts: " PUBLIC_LOG_D64
                         " bufferIdx: " PUBLIC_LOG_D32,
-                        outputBuffer->dts_, outputBuffer->pts_, index);
+                outputBuffer->dts_, outputBuffer->pts_, index);
             videoFrameReadyCallback_->ConsumeVideoFrame(outputBuffer, index);
         }
         outputBufferMap_.insert(std::make_pair(index, outputBuffer));
@@ -721,9 +713,8 @@ void DecoderSurfaceFilter::RenderLoop()
         std::pair<int, std::shared_ptr<AVBuffer>> nextTask;
         {
             std::unique_lock<std::mutex> lock(mutex_);
-            condBufferAvailable_.wait(lock, [this] {
-                return (!outputBuffers_.empty() && !isPaused_.load()) || isThreadExit_.load();
-            });
+            condBufferAvailable_.wait(
+                lock, [this] { return (!outputBuffers_.empty() && !isPaused_.load()) || isThreadExit_.load(); });
             if (isThreadExit_) {
                 MEDIA_LOG_I("Exit RenderLoop read thread.");
                 break;
@@ -732,8 +723,7 @@ void DecoderSurfaceFilter::RenderLoop()
             outputBuffers_.pop_front();
         }
         int64_t waitTime = CalculateNextRender(nextTask.first, nextTask.second);
-        MEDIA_LOG_D("RenderLoop pts: " PUBLIC_LOG_D64"  waitTime:" PUBLIC_LOG_D64,
-            nextTask.second->pts_, waitTime);
+        MEDIA_LOG_D("RenderLoop pts: " PUBLIC_LOG_D64 "  waitTime:" PUBLIC_LOG_D64, nextTask.second->pts_, waitTime);
         if (waitTime > 0) {
             OSAL::SleepFor(waitTime / 1000); // 1000 convert to ms
         }
@@ -767,8 +757,8 @@ void DecoderSurfaceFilter::SetSyncCenter(std::shared_ptr<MediaSyncManager> syncC
     videoSink_->SetSyncCenter(syncCenter);
 }
 
-Status DecoderSurfaceFilter::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySessionProxy,
-    bool svp)
+Status DecoderSurfaceFilter::SetDecryptConfig(
+    const sptr<DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp)
 {
     MEDIA_LOG_I("SetDecryptConfig");
     if (keySessionProxy == nullptr) {
@@ -810,11 +800,11 @@ void DecoderSurfaceFilter::ParseDecodeRateLimit()
     ret = meta_->GetData(Tag::VIDEO_WIDTH, width);
     FALSE_RETURN_MSG(ret || width <= 0, "failed to get video width");
 
-    MediaAVCodec::CapabilityData *capabilityData = codecList->GetCapability(codecMimeType_, false,
-        MediaAVCodec::AVCodecCategory::AVCODEC_NONE);
+    MediaAVCodec::CapabilityData* capabilityData =
+        codecList->GetCapability(codecMimeType_, false, MediaAVCodec::AVCodecCategory::AVCODEC_NONE);
     std::shared_ptr<MediaAVCodec::VideoCaps> videoCap = std::make_shared<MediaAVCodec::VideoCaps>(capabilityData);
     FALSE_RETURN_MSG(videoCap != nullptr, "failed to get videoCap instance");
-    const MediaAVCodec::Range &frameRange = videoCap->GetSupportedFrameRatesFor(width, height);
+    const MediaAVCodec::Range& frameRange = videoCap->GetSupportedFrameRatesFor(width, height);
     rateUpperLimit_ = frameRange.maxVal;
     if (rateUpperLimit_ > 0) {
         meta_->SetData(Tag::VIDEO_DECODER_RATE_UPPER_LIMIT, rateUpperLimit_);
@@ -838,8 +828,8 @@ void DecoderSurfaceFilter::SetBitrateStart()
 {
     bitrateChange_++;
 }
- 
-void DecoderSurfaceFilter::OnOutputFormatChanged(const MediaAVCodec::Format &format)
+
+void DecoderSurfaceFilter::OnOutputFormatChanged(const MediaAVCodec::Format& format)
 {
     AutoLock lock(formatChangeMutex_);
     int32_t width = 0;
@@ -861,18 +851,19 @@ void DecoderSurfaceFilter::OnOutputFormatChanged(const MediaAVCodec::Format &for
         return;
     } else {
         MEDIA_LOG_I("OnOutputFormatChanged curW=" PUBLIC_LOG_D32 " curH=" PUBLIC_LOG_D32 " nextW=" PUBLIC_LOG_D32
-            " nextH=" PUBLIC_LOG_D32, surfaceWidth_, surfaceHeight_, width, height);
+                    " nextH=" PUBLIC_LOG_D32,
+            surfaceWidth_, surfaceHeight_, width, height);
     }
     surfaceWidth_ = width;
     surfaceHeight_ = height;
- 
-    MEDIA_LOG_I("ReportVideoSizeChange videoWidth: " PUBLIC_LOG_D32 " videoHeight: "
-        PUBLIC_LOG_D32, surfaceWidth_, surfaceHeight_);
-    std::pair<int32_t, int32_t> videoSize {surfaceWidth_, surfaceHeight_};
-    eventReceiver_->OnEvent({"DecoderSurfaceFilter", EventType::EVENT_RESOLUTION_CHANGE, videoSize});
+
+    MEDIA_LOG_I("ReportVideoSizeChange videoWidth: " PUBLIC_LOG_D32 " videoHeight: " PUBLIC_LOG_D32, surfaceWidth_,
+        surfaceHeight_);
+    std::pair<int32_t, int32_t> videoSize { surfaceWidth_, surfaceHeight_ };
+    eventReceiver_->OnEvent({ "DecoderSurfaceFilter", EventType::EVENT_RESOLUTION_CHANGE, videoSize });
 }
 
-void DecoderSurfaceFilter::RegisterVideoFrameReadyCallback(std::shared_ptr<VideoFrameReadyCallback> &callback)
+void DecoderSurfaceFilter::RegisterVideoFrameReadyCallback(std::shared_ptr<VideoFrameReadyCallback>& callback)
 {
     isInSeekContinous_ = true;
     if (callback != nullptr) {
@@ -898,5 +889,5 @@ Status DecoderSurfaceFilter::StopSeekContinous()
     return Status::OK;
 }
 } // namespace Pipeline
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS

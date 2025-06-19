@@ -32,7 +32,8 @@
 #include "preferences_utils.h"
 
 namespace OHOS {
-template <typename T> class sptr;
+template<typename T>
+class sptr;
 class Uri;
 namespace NativePreferences {
 class ExecutorPool;
@@ -42,42 +43,42 @@ class DataPreferencesObserverStub;
  */
 class PreferencesBase : public Preferences {
 public:
-    PreferencesBase(const Options &options);
+    PreferencesBase(const Options& options);
     ~PreferencesBase();
 
-    PreferencesValue Get(const std::string &key, const PreferencesValue &defValue) override;
+    PreferencesValue Get(const std::string& key, const PreferencesValue& defValue) override;
 
-    int Put(const std::string &key, const PreferencesValue &value) override;
+    int Put(const std::string& key, const PreferencesValue& value) override;
 
-    int GetInt(const std::string &key, const int &defValue) override;
+    int GetInt(const std::string& key, const int& defValue) override;
 
-    std::string GetString(const std::string &key, const std::string &defValue) override;
+    std::string GetString(const std::string& key, const std::string& defValue) override;
 
-    bool GetBool(const std::string &key, const bool &defValue) override;
+    bool GetBool(const std::string& key, const bool& defValue) override;
 
-    float GetFloat(const std::string &key, const float &defValue) override;
+    float GetFloat(const std::string& key, const float& defValue) override;
 
-    double GetDouble(const std::string &key, const double &defValue) override;
+    double GetDouble(const std::string& key, const double& defValue) override;
 
-    int64_t GetLong(const std::string &key, const int64_t &defValue) override;
+    int64_t GetLong(const std::string& key, const int64_t& defValue) override;
 
     std::map<std::string, PreferencesValue> GetAll() override;
 
-    bool HasKey(const std::string &key) override;
+    bool HasKey(const std::string& key) override;
 
-    int PutInt(const std::string &key, int value) override;
+    int PutInt(const std::string& key, int value) override;
 
-    int PutString(const std::string &key, const std::string &value) override;
+    int PutString(const std::string& key, const std::string& value) override;
 
-    int PutBool(const std::string &key, bool value) override;
+    int PutBool(const std::string& key, bool value) override;
 
-    int PutLong(const std::string &key, int64_t value) override;
+    int PutLong(const std::string& key, int64_t value) override;
 
-    int PutFloat(const std::string &key, float value) override;
+    int PutFloat(const std::string& key, float value) override;
 
-    int PutDouble(const std::string &key, double value) override;
+    int PutDouble(const std::string& key, double value) override;
 
-    int Delete(const std::string &key) override;
+    int Delete(const std::string& key) override;
 
     int Clear() override;
 
@@ -91,19 +92,20 @@ public:
     int UnRegisterObserver(std::shared_ptr<PreferencesObserver> preferencesObserver,
         RegisterMode mode = RegisterMode::LOCAL_CHANGE) override;
 
-    int RegisterDataObserver(std::shared_ptr<PreferencesObserver> preferencesObserver,
-        const std::vector<std::string> &keys = {}) override;
+    int RegisterDataObserver(
+        std::shared_ptr<PreferencesObserver> preferencesObserver, const std::vector<std::string>& keys = {}) override;
 
-    int UnRegisterDataObserver(std::shared_ptr<PreferencesObserver> preferencesObserver,
-        const std::vector<std::string> &keys = {}) override;
+    int UnRegisterDataObserver(
+        std::shared_ptr<PreferencesObserver> preferencesObserver, const std::vector<std::string>& keys = {}) override;
 
     std::string GetGroupId() const override;
 
     int CloseDb() override;
+
 protected:
-    Uri MakeUri(const std::string &key = "");
+    Uri MakeUri(const std::string& key = "");
     struct WeakPtrCompare {
-        bool operator()(const std::weak_ptr<PreferencesObserver> &a, const std::weak_ptr<PreferencesObserver> &b) const
+        bool operator()(const std::weak_ptr<PreferencesObserver>& a, const std::weak_ptr<PreferencesObserver>& b) const
         {
             return a.owner_before(b);
         }

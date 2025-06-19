@@ -28,31 +28,31 @@ public:
     int64_t GetSize() override;
 
     int32_t GetFormId() const;
-    void SetFormId(const int32_t &formId);
+    void SetFormId(const int32_t& formId);
     std::string GetFormName() const;
-    void SetFormName(const std::string &formName);
+    void SetFormName(const std::string& formName);
     std::string GetBundleName() const;
-    void SetBundleName(const std::string &bundleName);
+    void SetBundleName(const std::string& bundleName);
     std::string GetAbilityName() const;
-    void SetAbilityName(const std::string &abilityName);
+    void SetAbilityName(const std::string& abilityName);
     std::string GetModule() const;
-    void SetModule(const std::string &module);
+    void SetModule(const std::string& module);
 
-    void SetItems(UDDetails &details);
+    void SetItems(UDDetails& details);
     UDDetails GetItems();
 
 private:
-    int32_t formId_{-1};
+    int32_t formId_ { -1 };
     std::string formName_;
     std::string bundleName_;
     std::string abilityName_;
     std::string module_;
 
-    constexpr static const char *FORMID = "formId";
-    constexpr static const char *FORMNAME = "formName";
-    constexpr static const char *MODULE = "module";
-    constexpr static const char *BUNDLENAME = "bundleName";
-    constexpr static const char *ABILITYNAME = "abilityName";
+    constexpr static const char* FORMID = "formId";
+    constexpr static const char* FORMNAME = "formName";
+    constexpr static const char* MODULE = "module";
+    constexpr static const char* BUNDLENAME = "bundleName";
+    constexpr static const char* ABILITYNAME = "abilityName";
 };
 } // namespace UDMF
 } // namespace OHOS

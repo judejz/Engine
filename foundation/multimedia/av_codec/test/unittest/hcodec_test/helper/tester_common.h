@@ -21,9 +21,9 @@
 #include <condition_variable>
 #include <memory>
 #include "surface.h"
-#include "wm/window.h"  // foundation/window/window_manager/interfaces/innerkits/
-#include "native_avbuffer.h" // foundation/multimedia/media_foundation/interface/kits/c
-#include "buffer/avbuffer.h" // foundation/multimedia/media_foundation/interface/inner_api
+#include "wm/window.h"           // foundation/window/window_manager/interfaces/innerkits/
+#include "native_avbuffer.h"     // foundation/multimedia/media_foundation/interface/kits/c
+#include "buffer/avbuffer.h"     // foundation/multimedia/media_foundation/interface/inner_api
 #include "native_avcodec_base.h" // foundation/multimedia/av_codec/interfaces/kits/c/
 #include "command_parser.h"
 #include "start_code_detector.h"
@@ -52,12 +52,12 @@ struct BufInfo : ImgBuf {
 };
 
 struct TesterCommon {
-    static bool Run(const CommandOpt &opt);
+    static bool Run(const CommandOpt& opt);
     bool RunOnce();
 
 protected:
-    static std::shared_ptr<TesterCommon> Create(const CommandOpt &opt);
-    explicit TesterCommon(const CommandOpt &opt) : opt_(opt) {}
+    static std::shared_ptr<TesterCommon> Create(const CommandOpt& opt);
+    explicit TesterCommon(const CommandOpt& opt) : opt_(opt) {}
     virtual ~TesterCommon() = default;
     static int64_t GetNowUs();
     virtual bool Create() = 0;
@@ -100,8 +100,14 @@ protected:
     // encoder only
     bool RunEncoder();
     virtual bool ConfigureEncoder() = 0;
-    virtual bool SetEncoderParameter(const SetParameterParams& param) { return true; }
-    virtual bool SetEncoderPerFrameParam(BufInfo& buf, const PerFrameParams& param) { return true; }
+    virtual bool SetEncoderParameter(const SetParameterParams& param)
+    {
+        return true;
+    }
+    virtual bool SetEncoderPerFrameParam(BufInfo& buf, const PerFrameParams& param)
+    {
+        return true;
+    }
     virtual sptr<Surface> CreateInputSurface() = 0;
     virtual bool NotifyEos() = 0;
     virtual bool RequestIDR() = 0;
@@ -122,29 +128,30 @@ protected:
     // decoder only
     class Listener : public IBufferConsumerListener {
     public:
-        explicit Listener(TesterCommon *test) : tester_(test) {}
+        explicit Listener(TesterCommon* test) : tester_(test) {}
         void OnBufferAvailable() override;
+
     private:
-        TesterCommon *tester_;
+        TesterCommon* tester_;
     };
 
     bool RunDecoder();
     bool InitDemuxer();
     sptr<Surface> CreateSurfaceFromWindow();
     sptr<Surface> CreateSurfaceNormal();
-    virtual bool SetOutputSurface(sptr<Surface> &surface) = 0;
+    virtual bool SetOutputSurface(sptr<Surface>& surface) = 0;
     void PrepareSeek();
     bool SeekIfNecessary(); // false means quit loop
     virtual bool ConfigureDecoder() = 0;
-    int GetNextSample(const Span &dstSpan, size_t &sampleIdx, bool &isCsd); // return filledLen
-    sptr<Surface> surface_; // consumer
+    int GetNextSample(const Span& dstSpan, size_t& sampleIdx, bool& isCsd); // return filledLen
+    sptr<Surface> surface_;                                                 // consumer
     sptr<OHOS::Rosen::Window> window_;
     std::shared_ptr<StartCodeDetector> demuxer_;
     size_t totalSampleCnt_ = 0;
     size_t currSampleIdx_ = 0;
     std::list<std::pair<size_t, size_t>> userSeekPos_; // seek from which index to which index
 
-    static bool RunDecEnc(const CommandOpt &decOpt);
+    static bool RunDecEnc(const CommandOpt& decOpt);
     void SaveVivid(int64_t pts);
     void CheckVivid(const BufInfo& buf);
     static std::mutex vividMtx_;

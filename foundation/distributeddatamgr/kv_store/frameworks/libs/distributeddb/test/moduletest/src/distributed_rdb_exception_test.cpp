@@ -30,13 +30,13 @@ using namespace DistributedDBDataGenerator;
 // set sqlite3 rdb_A and create 33 dataTables
 
 namespace DistributedRelatinalDBExceptionOperation {
-sqlite3 *gdb = nullptr;
+sqlite3* gdb = nullptr;
 
-RelatetionalStoreManager *g_manager = nullptr;
+RelatetionalStoreManager* g_manager = nullptr;
 
-RelatetionalStoreDelegate *g_delegate = nullptr;
+RelatetionalStoreDelegate* g_delegate = nullptr;
 
-RelatetionalStoreDelegate *g_delegate1 = nullptr;
+RelatetionalStoreDelegate* g_delegate1 = nullptr;
 
 class DistributedRDBExceptionTest : public testing::Test {
 public:
@@ -44,6 +44,7 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
@@ -65,9 +66,9 @@ void DistributedRDBExceptionTest::TearDownTestCase(void)
 
 void DistributedRDBExceptionTest::SetUp(void)
 {
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
@@ -100,7 +101,7 @@ HWTEST_F(DistributedRDBExceptionTest, dbPathException001, TestSize.Level4)
  */
 HWTEST_F(DistributedRDBExceptionTest, dbPathException002, TestSize.Level4)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     bool init1 = DistributedRdbTools::InitSqlite3Store(db, g_rdbParameter7);
     ASSERT_EQ(init1, true);
     bool bpermission = DBStributedDB::OS::SetFilePermissions(g_rdbParameter7.path, S_IWUSR | S_IXUSR);
@@ -121,10 +122,10 @@ HWTEST_F(DistributedRDBExceptionTest, dbPathException002, TestSize.Level4)
  */
 HWTEST_F(DistributedRDBExceptionTest, dbPathException003, TestSize.Level4)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     bool init1 = DistributedRdbTools::InitSqlite3Store(db, g_rdbParameter8);
     ASSERT_EQ(init1, true);
-    bool bpermission = DBStributedDB::OS::SetFilePermissions(g_rdbParameter8.path, S_IREAD  | S_IXUSR);
+    bool bpermission = DBStributedDB::OS::SetFilePermissions(g_rdbParameter8.path, S_IREAD | S_IXUSR);
     ASSERT_EQ(bpermission, true);
     DBStatus status = DistributedRdbTools::GetOpenStoreStatus(g_manager, g_delegate1, g_rdbParameter8);
     ASSERT_EQ(status, DBStatus::INVALID_ARGS);
@@ -181,7 +182,7 @@ HWTEST_F(DistributedRDBExceptionTest, storeIdException003, TestSize.Level4)
  */
 HWTEST_F(DistributedRDBExceptionTest, dbModeException001, TestSize.Level4)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     bool init1 = DistributedRdbTools::InitSqlite3Store(db, g_rdbParameter4);
     ASSERT_EQ(init1, true);
     bool res1 = DistributedRdbTools::Sqlite3ExecOpration(db, SQL_JOURNAL_MODE);
@@ -263,7 +264,7 @@ HWTEST_F(DistributedRDBExceptionTest, tableMulCreate001, TestSize.Level4)
  */
 HWTEST_F(DistributedRDBExceptionTest, mulTableCreate001, TestSize.Level4)
 {
-    for (auto tableName: gtableNameList) {
+    for (auto tableName : gtableNameList) {
         DBStatus status = DistributedRdbTools::GetCreateDistributedTableStatus(g_delegate, tableName);
         if (tableName == gtableNameList[32]) {
             ASSERT_EQ(status, DBStatus::NOT_SUPPORT);
@@ -284,8 +285,8 @@ HWTEST_F(DistributedRDBExceptionTest, mulTableCreate001, TestSize.Level4)
  */
 HWTEST_F(DistributedRDBExceptionTest, mulTableCreate002, TestSize.Level4)
 {
-    RelatetionalStoreDelegate *delegateA = nullptr;
-    RelatetionalStoreDelegate *delegateB = nullptr;
+    RelatetionalStoreDelegate* delegateA = nullptr;
+    RelatetionalStoreDelegate* delegateB = nullptr;
     DBStatus status = DistributedRdbTools::GetOpenStoreStatus(g_manager, delegateA, g_rdbParameter1);
     ASSERT_EQ(status, DBStatus::OK);
     status = DistributedRdbTools::GetOpenStoreStatus(g_manager, delegateB, g_rdbParameter1);
@@ -349,4 +350,4 @@ HWTEST_F(DistributedRDBExceptionTest, constraintTable001, TestSize.Level4)
     DBStatus status2 = DistributedRdbTools::GetCreateDistributedTableStatus(g_delegate, gtableNameList[4]);
     ASSERT_EQ(status2, DBStatus::OK);
 }
-}
+} // namespace DistributedRelatinalDBExceptionOperation

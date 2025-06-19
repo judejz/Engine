@@ -125,14 +125,14 @@ HWTEST_F(ImageCacheTest, MemoryCache004, TestSize.Level1)
     imageCache->dataSizeLimit_ = 10;
 
     // create 3 bytes data, cache it, current size is 3
-    const uint8_t data1[] = {'a', 'b', 'c' };
+    const uint8_t data1[] = { 'a', 'b', 'c' };
     sk_sp<SkData> skData1 = SkData::MakeWithCopy(data1, 3);
     auto cachedData1 = AceType::MakeRefPtr<NG::SkiaImageData>(skData1);
     imageCache->CacheImageData(KEY_1, cachedData1);
     ASSERT_EQ(imageCache->curDataSize_, 3u);
 
     // create 2 bytes data, cache it, current size is 5. {abc} {de}
-    const uint8_t data2[] = {'d', 'e' };
+    const uint8_t data2[] = { 'd', 'e' };
     sk_sp<SkData> skData2 = SkData::MakeWithCopy(data2, 2);
     auto cachedData2 = AceType::MakeRefPtr<NG::SkiaImageData>(skData2);
     imageCache->CacheImageData(KEY_2, cachedData2);

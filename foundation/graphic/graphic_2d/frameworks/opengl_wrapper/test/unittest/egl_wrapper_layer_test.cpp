@@ -96,4 +96,4 @@ HWTEST_F(EglWrapperLayerTest, InitBundleInfo001, Level1)
     bool result = EglWrapperLayer::GetInstance().InitBundleInfo();
     ASSERT_FALSE(result);
 }
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

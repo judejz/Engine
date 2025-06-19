@@ -41,5 +41,5 @@ struct AssetValue {
     std::string hash;
     std::string path;
 };
-}
+} // namespace OHOS::NativeRdb
 #endif // OHOS_RELATIONAL_STORE_INNER_API_ASSET_VALUE_H

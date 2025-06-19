@@ -18,8 +18,7 @@
 
 namespace OHOS::Ace {
 
-StageCardParser::StageCardParser() : manifestWindow_(Referenced::MakeRefPtr<Framework::ManifestWindow>())
-{}
+StageCardParser::StageCardParser() : manifestWindow_(Referenced::MakeRefPtr<Framework::ManifestWindow>()) {}
 
 void StageCardParser::Parse(const std::string& contents, const std::string& selectUrl)
 {

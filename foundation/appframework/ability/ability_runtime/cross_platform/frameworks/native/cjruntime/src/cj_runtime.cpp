@@ -78,7 +78,7 @@ CJEnvMethods* CJEnv::LoadInstance()
     // auto func = reinterpret_cast<CJEnvMethods* (*)()>(symbol);
     // return func();
 }
-}
+} // namespace OHOS
 AppLibPathVec CJRuntime::appLibPaths_;
 
 std::unique_ptr<CJRuntime> CJRuntime::Create(const Options& options)
@@ -185,7 +185,8 @@ bool CJRuntime::LoadCJAppLibrary(const AppLibPathVec& appLibPaths)
     //         if (handle == nullptr) {
     //             char* errMsg = dlerror();
     //             TAG_LOGE(AAFwkTag::CJRUNTIME,
-    //                 "Failed to load %{public}s : reason: %{public}s.", itor.path().c_str(), errMsg ? errMsg : "null");
+    //                 "Failed to load %{public}s : reason: %{public}s.", itor.path().c_str(), errMsg ? errMsg :
+    //                 "null");
     //             return false;
     //         }
     //     }

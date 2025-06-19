@@ -42,7 +42,7 @@ public:
      * @return int32_t 0:success -1:failed
      */
     int32_t SetResolverConfig(uint16_t netId, uint16_t baseTimeoutMillis, uint8_t retryCount,
-                              const std::vector<std::string> &servers, const std::vector<std::string> &domains);
+        const std::vector<std::string>& servers, const std::vector<std::string>& domains);
 
     /**
      * Get the Resolver Config object
@@ -54,8 +54,8 @@ public:
      * @param retryCount return value retry Count
      * @return int32_t 0:success -1:failed
      */
-    int32_t GetResolverConfig(uint16_t netId, std::vector<std::string> &servers, std::vector<std::string> &domains,
-                              uint16_t &baseTimeoutMillis, uint8_t &retryCount);
+    int32_t GetResolverConfig(uint16_t netId, std::vector<std::string>& servers, std::vector<std::string>& domains,
+        uint16_t& baseTimeoutMillis, uint8_t& retryCount);
 
     /**
      * Create a Network Cache object
@@ -96,7 +96,7 @@ public:
      *
      * @param info Infos for dump
      */
-    void GetDumpInfo(std::string &info);
+    void GetDumpInfo(std::string& info);
 
     /**
      * dns resolution object
@@ -108,8 +108,8 @@ public:
      * @param netId network id
      * @return int32_t  0 is success -1 is failed
      */
-    int32_t GetAddrInfo(const std::string &hostName, const std::string &serverName, const AddrInfo &hints,
-                        uint16_t netId, std::vector<AddrInfo> &res);
+    int32_t GetAddrInfo(const std::string& hostName, const std::string& serverName, const AddrInfo& hints,
+        uint16_t netId, std::vector<AddrInfo>& res);
 
     /**
      * destroy this netid's cache
@@ -144,8 +144,8 @@ public:
      * @param isFinish transmit finish or not
      * @return 0 if success or -1 if an error occurred
      */
-    int32_t SetFirewallRules(NetFirewallRuleType type, const std::vector<sptr<NetFirewallBaseRule>> &ruleList,
-                             bool isFinish);
+    int32_t SetFirewallRules(
+        NetFirewallRuleType type, const std::vector<sptr<NetFirewallBaseRule>>& ruleList, bool isFinish);
 
     /**
      * Clear the Firewall rules
@@ -160,7 +160,7 @@ public:
      * @param callback implement of INetFirewallCallback
      * @return 0 if success or -1 if an error occurred
      */
-    int32_t RegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback> &callback);
+    int32_t RegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback>& callback);
 
     /**
      * Unregister callback for recevie intercept event
@@ -168,22 +168,22 @@ public:
      * @param callback register callback for recevie intercept event
      * @return 0 if success or -1 if an error occurred
      */
-    int32_t UnRegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback> &callback);
+    int32_t UnRegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback>& callback);
 #endif
 
-    void EnableIpv6(uint16_t netId, std::string &destination, const std::string &nextHop);
+    void EnableIpv6(uint16_t netId, std::string& destination, const std::string& nextHop);
 
-    int32_t RegisterDnsResultCallback(const sptr<NetsysNative::INetDnsResultCallback> &callback, uint32_t timeStep);
-    int32_t UnregisterDnsResultCallback(const sptr<NetsysNative::INetDnsResultCallback> &callback);
-    int32_t RegisterDnsHealthCallback(const sptr<NetsysNative::INetDnsHealthCallback> &callback);
-    int32_t UnregisterDnsHealthCallback(const sptr<NetsysNative::INetDnsHealthCallback> &callback);
+    int32_t RegisterDnsResultCallback(const sptr<NetsysNative::INetDnsResultCallback>& callback, uint32_t timeStep);
+    int32_t UnregisterDnsResultCallback(const sptr<NetsysNative::INetDnsResultCallback>& callback);
+    int32_t RegisterDnsHealthCallback(const sptr<NetsysNative::INetDnsHealthCallback>& callback);
+    int32_t UnregisterDnsHealthCallback(const sptr<NetsysNative::INetDnsHealthCallback>& callback);
 
-    int32_t AddUidRange(int32_t netId, const std::vector<NetManagerStandard::UidRange> &uidRanges);
-    int32_t DelUidRange(int32_t netId, const std::vector<NetManagerStandard::UidRange> &uidRanges);
+    int32_t AddUidRange(int32_t netId, const std::vector<NetManagerStandard::UidRange>& uidRanges);
+    int32_t DelUidRange(int32_t netId, const std::vector<NetManagerStandard::UidRange>& uidRanges);
 
 private:
     std::shared_ptr<DnsProxyListen> dnsProxyListen_;
-    int32_t FillAddrInfo(std::vector<AddrInfo> &addrInfo, addrinfo *res);
+    int32_t FillAddrInfo(std::vector<AddrInfo>& addrInfo, addrinfo* res);
 };
 } // namespace nmd
 } // namespace OHOS

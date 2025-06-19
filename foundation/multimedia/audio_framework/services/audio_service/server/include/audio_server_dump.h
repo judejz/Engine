@@ -44,14 +44,14 @@ typedef struct {
 
 typedef struct {
     uint32_t userId;
-    uint32_t corked;                   // status
+    uint32_t corked; // status
     std::string sessionId;
     std::string sessionStartTime;
     std::string applicationName;
     std::string processId;
     std::string privacyType;
     pa_sample_spec sampleSpec;
-}InputOutputInfo;
+} InputOutputInfo;
 
 typedef struct {
     std::vector<SinkSourceInfo> sinkDevices;
@@ -67,13 +67,13 @@ public:
     AudioServerDump();
     ~AudioServerDump();
     int32_t Initialize();
-    void AudioDataDump(std::string &dumpString, std::queue<std::u16string>& argQue);
+    void AudioDataDump(std::string& dumpString, std::queue<std::u16string>& argQue);
     virtual void OnTimeOut();
 
 private:
-    pa_threaded_mainloop *mainLoop;
-    pa_mainloop_api *api;
-    pa_context *context;
+    pa_threaded_mainloop* mainLoop;
+    pa_mainloop_api* api;
+    pa_context* context;
     std::mutex ctrlMutex_;
 
     bool isMainLoopStarted_;
@@ -83,25 +83,25 @@ private:
     int32_t ConnectStreamToPA();
     void ResetPAAudioDump();
 
-    void PlaybackSinkDump(std::string &dumpString);
-    void RecordSourceDump(std::string &dumpString);
-    void HDFModulesDump(std::string &dumpString);
-    void PolicyHandlerDump(std::string &dumpString);
-    void ArgDataDump(std::string &dumpString, std::queue<std::u16string>& argQue);
-    void ServerDataDump(std::string &dumpString);
+    void PlaybackSinkDump(std::string& dumpString);
+    void RecordSourceDump(std::string& dumpString);
+    void HDFModulesDump(std::string& dumpString);
+    void PolicyHandlerDump(std::string& dumpString);
+    void ArgDataDump(std::string& dumpString, std::queue<std::u16string>& argQue);
+    void ServerDataDump(std::string& dumpString);
     void InitDumpFuncMap();
     void HelpInfoDump(std::string& dumpString);
-    static bool IsEndWith(const std::string &mainStr, const std::string &toMatch);
+    static bool IsEndWith(const std::string& mainStr, const std::string& toMatch);
     static bool IsValidModule(const std::string moduleName);
 
     // Callbacks
-    static void PAContextStateCb(pa_context *context, void *userdata);
-    static void PASinkInfoCallback(pa_context *c, const pa_sink_info *i, int eol, void *userdata);
-    static void PASinkInputInfoCallback(pa_context *c, const pa_sink_input_info *i, int eol, void *userdata);
-    static void PASourceInfoCallback(pa_context *c, const pa_source_info *i, int eol, void *userdata);
-    static void PASourceOutputInfoCallback(pa_context *c, const pa_source_output_info *i, int eol, void *userdata);
+    static void PAContextStateCb(pa_context* context, void* userdata);
+    static void PASinkInfoCallback(pa_context* c, const pa_sink_info* i, int eol, void* userdata);
+    static void PASinkInputInfoCallback(pa_context* c, const pa_sink_input_info* i, int eol, void* userdata);
+    static void PASourceInfoCallback(pa_context* c, const pa_source_info* i, int eol, void* userdata);
+    static void PASourceOutputInfoCallback(pa_context* c, const pa_source_output_info* i, int eol, void* userdata);
 
-    using DumpFunc = void(AudioServerDump::*)(std::string &dumpString);
+    using DumpFunc = void (AudioServerDump::*)(std::string& dumpString);
     std::map<std::u16string, DumpFunc> dumpFuncMap;
 };
 } // namespace AudioStandard

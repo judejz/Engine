@@ -22,20 +22,17 @@
 #include "player.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticSoundNormalImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticSoundNormalImpl" };
 }
 
 namespace OHOS {
 namespace Media {
 const int32_t LOAD_WAIT_SECONDS = 2;
 
-AudioHapticSoundNormalImpl::AudioHapticSoundNormalImpl(const std::string &audioUri, const bool &muteAudio,
-    const AudioStandard::StreamUsage &streamUsage)
-    : audioUri_(audioUri),
-      muteAudio_(muteAudio),
-      streamUsage_(streamUsage)
-{
-}
+AudioHapticSoundNormalImpl::AudioHapticSoundNormalImpl(
+    const std::string& audioUri, const bool& muteAudio, const AudioStandard::StreamUsage& streamUsage)
+    : audioUri_(audioUri), muteAudio_(muteAudio), streamUsage_(streamUsage)
+{}
 
 AudioHapticSoundNormalImpl::~AudioHapticSoundNormalImpl()
 {
@@ -84,9 +81,10 @@ int32_t AudioHapticSoundNormalImpl::ResetAVPlayer()
         fileDes_ = std::stoi(audioUri_.substr(fdHead.size()));
         MEDIA_LOGI("fileDes_ == %{public}d", fileDes_);
     } else {
-        char realPathRes[PATH_MAX + 1] = {'\0'};
-        CHECK_AND_RETURN_RET_LOG((strlen(audioUri_.c_str()) < PATH_MAX) &&
-            (realpath(audioUri_.c_str(), realPathRes) != nullptr), MSERR_UNSUPPORT_FILE, "Invalid file path length");
+        char realPathRes[PATH_MAX + 1] = { '\0' };
+        CHECK_AND_RETURN_RET_LOG(
+            (strlen(audioUri_.c_str()) < PATH_MAX) && (realpath(audioUri_.c_str(), realPathRes) != nullptr),
+            MSERR_UNSUPPORT_FILE, "Invalid file path length");
         std::string realPathStr(realPathRes);
         if (fileDes_ != -1) {
             (void)close(fileDes_);
@@ -124,7 +122,6 @@ int32_t AudioHapticSoundNormalImpl::ResetAVPlayer()
     playerState_ = AudioHapticPlayerState::STATE_PREPARED;
     return MSERR_OK;
 }
-
 
 int32_t AudioHapticSoundNormalImpl::StartSound()
 {
@@ -246,7 +243,7 @@ int32_t AudioHapticSoundNormalImpl::GetAudioCurrentTime()
 }
 
 int32_t AudioHapticSoundNormalImpl::SetAudioHapticSoundCallback(
-    const std::shared_ptr<AudioHapticSoundCallback> &callback)
+    const std::shared_ptr<AudioHapticSoundCallback>& callback)
 {
     if (callback == nullptr) {
         MEDIA_LOGE("The audio haptic player callback is nullptr.");
@@ -300,7 +297,7 @@ void AudioHapticSoundNormalImpl::NotifyFirstFrameEvent(uint64_t latency)
     }
 }
 
-void AudioHapticSoundNormalImpl::NotifyInterruptEvent(AudioStandard::InterruptEvent &interruptEvent)
+void AudioHapticSoundNormalImpl::NotifyInterruptEvent(AudioStandard::InterruptEvent& interruptEvent)
 {
     std::shared_ptr<AudioHapticSoundCallback> cb = audioHapticPlayerCallback_.lock();
     if (cb != nullptr) {
@@ -326,9 +323,10 @@ void AudioHapticSoundNormalImpl::NotifyEndOfStreamEvent()
 
 // Callback class symbols
 AHSoundNormalCallback::AHSoundNormalCallback(std::shared_ptr<AudioHapticSoundNormalImpl> soundNormalImpl)
-    : soundNormalImpl_(soundNormalImpl) {}
+    : soundNormalImpl_(soundNormalImpl)
+{}
 
-void AHSoundNormalCallback::OnError(int32_t errorCode, const std::string &errorMsg)
+void AHSoundNormalCallback::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     MEDIA_LOGE("OnError reported from AVPlayer: %{public}d", errorCode);
     std::shared_ptr<AudioHapticSoundNormalImpl> soundNormalImpl = soundNormalImpl_.lock();
@@ -339,7 +337,7 @@ void AHSoundNormalCallback::OnError(int32_t errorCode, const std::string &errorM
     soundNormalImpl->NotifyErrorEvent(errorCode);
 }
 
-void AHSoundNormalCallback::OnInfo(Media::PlayerOnInfoType type, int32_t extra, const Media::Format &infoBody)
+void AHSoundNormalCallback::OnInfo(Media::PlayerOnInfoType type, int32_t extra, const Media::Format& infoBody)
 {
     if (type == INFO_TYPE_STATE_CHANGE) {
         MEDIA_LOGI("OnInfo: state change reported from AVPlayer.");
@@ -355,7 +353,7 @@ void AHSoundNormalCallback::OnInfo(Media::PlayerOnInfoType type, int32_t extra, 
     }
 }
 
-void AHSoundNormalCallback::HandleStateChangeEvent(int32_t extra, const Format &infoBody)
+void AHSoundNormalCallback::HandleStateChangeEvent(int32_t extra, const Format& infoBody)
 {
     MEDIA_LOGI("HandleStateChangeEvent from AVPlayer");
     PlayerStates avPlayerState = static_cast<PlayerStates>(extra);
@@ -398,7 +396,7 @@ void AHSoundNormalCallback::HandleStateChangeEvent(int32_t extra, const Format &
     }
 }
 
-void AHSoundNormalCallback::HandleAudioInterruptEvent(int32_t extra, const Format &infoBody)
+void AHSoundNormalCallback::HandleAudioInterruptEvent(int32_t extra, const Format& infoBody)
 {
     MEDIA_LOGI("HandleAudioInterruptEvent from AVPlayer");
     AudioStandard::InterruptEvent interruptEvent;
@@ -420,7 +418,7 @@ void AHSoundNormalCallback::HandleAudioInterruptEvent(int32_t extra, const Forma
     soundNormalImpl->NotifyInterruptEvent(interruptEvent);
 }
 
-void AHSoundNormalCallback::HandleAudioFirstFrameEvent(int32_t extra, const Format &infoBody)
+void AHSoundNormalCallback::HandleAudioFirstFrameEvent(int32_t extra, const Format& infoBody)
 {
     int64_t value = 0;
     (void)infoBody.GetLongValue(PlayerKeys::AUDIO_FIRST_FRAME, value);
@@ -433,5 +431,5 @@ void AHSoundNormalCallback::HandleAudioFirstFrameEvent(int32_t extra, const Form
     }
     soundNormalImpl->NotifyFirstFrameEvent(latency);
 }
-} // namesapce AudioStandard
+} // namespace Media
 } // namespace OHOS

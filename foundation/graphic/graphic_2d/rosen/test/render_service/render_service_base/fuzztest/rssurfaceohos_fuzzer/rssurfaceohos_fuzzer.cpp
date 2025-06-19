@@ -30,9 +30,9 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-    const uint8_t* g_data = nullptr;
-    size_t g_size = 0;
-    size_t g_pos = 0;
+const uint8_t* g_data = nullptr;
+size_t g_size = 0;
+size_t g_pos = 0;
 } // namespace
 
 template<class T>
@@ -72,8 +72,8 @@ bool RSSurfaceOhosFuzzTest(const uint8_t* data, size_t size)
     (void)rsSurfaceFrameOhosRaster.GetBufferAge();
     rsSurfaceFrameOhosRaster.SetReleaseFence(GetData<int32_t>());
     (void)rsSurfaceFrameOhosRaster.GetReleaseFence();
-    rsSurfaceFrameOhosRaster.SetDamageRegion(GetData<int32_t>(),
-        GetData<int32_t>(), GetData<int32_t>(), GetData<int32_t>());
+    rsSurfaceFrameOhosRaster.SetDamageRegion(
+        GetData<int32_t>(), GetData<int32_t>(), GetData<int32_t>(), GetData<int32_t>());
     RectI r1 = RectI(GetData<int32_t>(), GetData<int32_t>(), GetData<int32_t>(), GetData<int32_t>());
     RectI r2 = RectI(GetData<int32_t>(), GetData<int32_t>(), GetData<int32_t>(), GetData<int32_t>());
     RectI r3 = RectI(GetData<int32_t>(), GetData<int32_t>(), GetData<int32_t>(), GetData<int32_t>());

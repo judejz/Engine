@@ -22,25 +22,19 @@
 #include "kv_store_changed_data.h"
 #include "kv_store_observer.h"
 
-enum ListType {
-    INSERT_LIST = 0,
-    UPDATE_LIST = 1,
-    DELETE_LIST = 2
-};
+enum ListType { INSERT_LIST = 0, UPDATE_LIST = 1, DELETE_LIST = 2 };
 
 class KvStoreObserverImpl final : public DistributedDB::KvStoreObserver {
 public:
-    void OnChange(const DistributedDB::KvStoreChangedData &data);
+    void OnChange(const DistributedDB::KvStoreChangedData& data);
 
     KvStoreObserverImpl();
 
     ~KvStoreObserverImpl();
 
-    KvStoreObserverImpl(bool isCumulatedFlag) : isSaveCumulatedData_(isCumulatedFlag)
-    {
-    }
-    KvStoreObserverImpl(const KvStoreObserverImpl &);
-    KvStoreObserverImpl& operator=(const KvStoreObserverImpl &);
+    KvStoreObserverImpl(bool isCumulatedFlag) : isSaveCumulatedData_(isCumulatedFlag) {}
+    KvStoreObserverImpl(const KvStoreObserverImpl&);
+    KvStoreObserverImpl& operator=(const KvStoreObserverImpl&);
 
     const std::list<DistributedDB::Entry> GetInsertList() const;
 
@@ -73,8 +67,8 @@ private:
     std::list<DistributedDB::Entry> updatedEntries_ = {};
     std::list<DistributedDB::Entry> deleteEntries_ = {};
     unsigned int changed_ = 0;
-    microClock_type onChangeTime_
-        = std::chrono::time_point_cast<std::chrono::microseconds>(std::chrono::steady_clock::now());
+    microClock_type onChangeTime_ =
+        std::chrono::time_point_cast<std::chrono::microseconds>(std::chrono::steady_clock::now());
     bool isSaveCumulatedData_ = false;
     std::list<DistributedDB::Entry> cumulatedInsertList_ = {};
     std::list<DistributedDB::Entry> cumulatedUpdateList_ = {};

@@ -23,13 +23,14 @@ namespace UDMF {
 class API_EXPORT SystemDefinedPixelMap : public SystemDefinedRecord {
 public:
     SystemDefinedPixelMap();
-    explicit SystemDefinedPixelMap(std::vector<uint8_t> &data);
+    explicit SystemDefinedPixelMap(std::vector<uint8_t>& data);
     SystemDefinedPixelMap(UDType type, ValueType value);
 
     int64_t GetSize() override;
 
     std::vector<uint8_t> GetRawData() const;
-    void SetRawData(const std::vector<uint8_t> &rawData);
+    void SetRawData(const std::vector<uint8_t>& rawData);
+
 private:
     std::vector<uint8_t> rawData_;
 };

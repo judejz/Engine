@@ -29,15 +29,15 @@ constexpr uint32_t MAX_PIXEL_FMT = 5;
 constexpr uint8_t RGBA_SIZE = 4;
 constexpr uint32_t IDR_FRAME_INTERVAL = 10;
 constexpr uint32_t DOUBLE = 2;
-VEncFuzzSample *g_encSample = nullptr;
+VEncFuzzSample* g_encSample = nullptr;
 
-void clearIntqueue(std::queue<uint32_t> &q)
+void clearIntqueue(std::queue<uint32_t>& q)
 {
     std::queue<uint32_t> empty;
     swap(empty, q);
 }
 
-void clearBufferqueue(std::queue<OH_AVCodecBufferAttr> &q)
+void clearBufferqueue(std::queue<OH_AVCodecBufferAttr>& q)
 {
     std::queue<OH_AVCodecBufferAttr> empty;
     swap(empty, q);
@@ -49,29 +49,29 @@ VEncFuzzSample::~VEncFuzzSample()
     Release();
 }
 
-static void VencError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+static void VencError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     cout << "Error errorCode=" << errorCode << endl;
 }
 
-static void VencFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void VencFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     cout << "Format Changed" << endl;
 }
 
-static void VencInputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+static void VencInputDataReady(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
-    VEncSignal *signal = static_cast<VEncSignal *>(userData);
+    VEncSignal* signal = static_cast<VEncSignal*>(userData);
     unique_lock<mutex> lock(signal->inMutex_);
     signal->inIdxQueue_.push(index);
     signal->inBufferQueue_.push(data);
     signal->inCond_.notify_all();
 }
 
-static void VencOutputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr,
-                                void *userData)
+static void VencOutputDataReady(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
-    VEncSignal *signal = static_cast<VEncSignal *>(userData);
+    VEncSignal* signal = static_cast<VEncSignal*>(userData);
     unique_lock<mutex> lock(signal->outMutex_);
     signal->outIdxQueue_.push(index);
     signal->attrQueue_.push(*attr);
@@ -88,7 +88,7 @@ int64_t VEncFuzzSample::GetSystemTimeUs()
 
 int32_t VEncFuzzSample::ConfigureVideoEncoder()
 {
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     if (format == nullptr) {
         cout << "Fatal: Failed to create format" << endl;
         return AV_ERR_UNKNOWN;
@@ -111,7 +111,7 @@ int32_t VEncFuzzSample::ConfigureVideoEncoder()
 int32_t VEncFuzzSample::ConfigureVideoEncoderFuzz(int32_t data)
 {
     OH_VideoEncoder_Reset(venc_);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     if (format == nullptr) {
         cout << "Fatal: Failed to create format" << endl;
         return AV_ERR_UNKNOWN;
@@ -150,7 +150,7 @@ int32_t VEncFuzzSample::SetVideoEncoderCallback()
     cb_.onStreamChanged = VencFormatChanged;
     cb_.onNeedInputData = VencInputDataReady;
     cb_.onNeedOutputData = VencOutputDataReady;
-    return OH_VideoEncoder_SetCallback(venc_, cb_, static_cast<void *>(signal_));
+    return OH_VideoEncoder_SetCallback(venc_, cb_, static_cast<void*>(signal_));
 }
 
 void VEncFuzzSample::ReleaseInFile()
@@ -180,7 +180,7 @@ void VEncFuzzSample::StopInloop()
 
 void VEncFuzzSample::GetStride()
 {
-    OH_AVFormat *format = OH_VideoEncoder_GetInputDescription(venc_);
+    OH_AVFormat* format = OH_VideoEncoder_GetInputDescription(venc_);
     int32_t inputStride = 0;
     OH_AVFormat_GetIntValue(format, "stride", &inputStride);
     stride_ = inputStride;
@@ -251,7 +251,7 @@ int32_t VEncFuzzSample::StartVideoEncoder()
     return AV_ERR_OK;
 }
 
-int32_t VEncFuzzSample::CreateVideoEncoder(const char *codecName)
+int32_t VEncFuzzSample::CreateVideoEncoder(const char* codecName)
 {
     venc_ = OH_VideoEncoder_CreateByMime("aabbcc");
     if (venc_) {
@@ -292,12 +292,12 @@ uint32_t VEncFuzzSample::ReturnZeroIfEOS(uint32_t expectedSize)
     return 1;
 }
 
-uint32_t VEncFuzzSample::ReadOneFrameYUV420SP(uint8_t *dst)
+uint32_t VEncFuzzSample::ReadOneFrameYUV420SP(uint8_t* dst)
 {
-    uint8_t *start = dst;
+    uint8_t* start = dst;
     // copy Y
     for (uint32_t i = 0; i < defaultHeight; i++) {
-        inFile_->read(reinterpret_cast<char *>(dst), defaultWidth);
+        inFile_->read(reinterpret_cast<char*>(dst), defaultWidth);
         if (!ReturnZeroIfEOS(defaultWidth)) {
             return 0;
         }
@@ -305,7 +305,7 @@ uint32_t VEncFuzzSample::ReadOneFrameYUV420SP(uint8_t *dst)
     }
     // copy UV
     for (uint32_t i = 0; i < defaultHeight / sampleRatio; i++) {
-        inFile_->read(reinterpret_cast<char *>(dst), defaultWidth);
+        inFile_->read(reinterpret_cast<char*>(dst), defaultWidth);
         if (!ReturnZeroIfEOS(defaultWidth)) {
             return 0;
         }
@@ -314,10 +314,10 @@ uint32_t VEncFuzzSample::ReadOneFrameYUV420SP(uint8_t *dst)
     return dst - start;
 }
 
-void VEncFuzzSample::ReadOneFrameRGBA8888(uint8_t *dst)
+void VEncFuzzSample::ReadOneFrameRGBA8888(uint8_t* dst)
 {
     for (uint32_t i = 0; i < defaultHeight; i++) {
-        inFile_->read(reinterpret_cast<char *>(dst), defaultWidth * RGBA_SIZE);
+        inFile_->read(reinterpret_cast<char*>(dst), defaultWidth * RGBA_SIZE);
         dst += stride_;
     }
 }
@@ -338,17 +338,17 @@ void VEncFuzzSample::SetEOS(uint32_t index)
 
 void VEncFuzzSample::SetForceIDR()
 {
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_REQUEST_I_FRAME, 1);
     OH_VideoEncoder_SetParameter(venc_, format);
     OH_AVFormat_Destroy(format);
 }
 
-int32_t VEncFuzzSample::PushData(OH_AVMemory *buffer, uint32_t index, int32_t &result)
+int32_t VEncFuzzSample::PushData(OH_AVMemory* buffer, uint32_t index, int32_t& result)
 {
     int32_t res = -2;
     OH_AVCodecBufferAttr attr;
-    uint8_t *fileBuffer = OH_AVMemory_GetAddr(buffer);
+    uint8_t* fileBuffer = OH_AVMemory_GetAddr(buffer);
     if (fileBuffer == nullptr) {
         cout << "Fatal: no memory" << endl;
         return -1;
@@ -399,7 +399,7 @@ int32_t VEncFuzzSample::CheckResult(bool isRandomEosSuccess, int32_t pushResult)
     return 0;
 }
 
-void VEncFuzzSample::InputDataFuzz(bool &runningFlag, uint32_t index)
+void VEncFuzzSample::InputDataFuzz(bool& runningFlag, uint32_t index)
 {
     frameCount++;
     if (frameCount == defaultFuzzTime) {
@@ -476,7 +476,7 @@ void VEncFuzzSample::OutputFuncFail()
 
 void VEncFuzzSample::OutputFunc()
 {
-    FILE *outFile = fopen(outDir, "wb");
+    FILE* outFile = fopen(outDir, "wb");
 
     while (true) {
         if (!isRunning_.load()) {
@@ -496,7 +496,7 @@ void VEncFuzzSample::OutputFunc()
         }
         index = signal_->outIdxQueue_.front();
         attr = signal_->attrQueue_.front();
-        OH_AVMemory *buffer = signal_->outBufferQueue_.front();
+        OH_AVMemory* buffer = signal_->outBufferQueue_.front();
         signal_->outBufferQueue_.pop();
         signal_->outIdxQueue_.pop();
         signal_->attrQueue_.pop();
@@ -585,7 +585,7 @@ void VEncFuzzSample::StopOutloop()
     }
 }
 
-int32_t VEncFuzzSample::SetParameter(OH_AVFormat *format)
+int32_t VEncFuzzSample::SetParameter(OH_AVFormat* format)
 {
     if (venc_) {
         return OH_VideoEncoder_SetParameter(venc_, format);

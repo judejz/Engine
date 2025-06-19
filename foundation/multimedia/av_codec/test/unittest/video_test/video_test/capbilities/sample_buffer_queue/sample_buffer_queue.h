@@ -38,7 +38,7 @@ protected:
     std::condition_variable cond_;
     std::queue<CodecBufferInfo> bufferQueue_;
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_SAMPLE_BUFFER_QUEUE_H

@@ -27,30 +27,30 @@ namespace DistributedDB {
 class QueryObject {
 public:
     QueryObject();
-    explicit QueryObject(const Query &query);
+    explicit QueryObject(const Query& query);
     // for query sync
-    QueryObject(const std::list<QueryObjNode> &queryObjNodes, const std::vector<uint8_t> &prefixKey,
-        const std::set<Key> &keys);
+    QueryObject(
+        const std::list<QueryObjNode>& queryObjNodes, const std::vector<uint8_t>& prefixKey, const std::set<Key>& keys);
     virtual ~QueryObject();
     int Init();
-    SqliteQueryHelper GetQueryHelper(int &errCode);
+    SqliteQueryHelper GetQueryHelper(int& errCode);
 
     // suggest: get those attributes after init or GetQueryHelper to parsed query
     bool IsValid();
     bool HasLimit() const;
-    void GetLimitVal(int &limit, int &offset) const;
+    void GetLimitVal(int& limit, int& offset) const;
     bool IsCountValid() const;
 
-    const std::vector<uint8_t> &GetPrefixKey() const;
-    void SetSchema(const SchemaObject &schema);
+    const std::vector<uint8_t>& GetPrefixKey() const;
+    void SetSchema(const SchemaObject& schema);
 
     bool IsQueryOnlyByKey() const;
     bool IsQueryByRange() const;
     bool IsQueryForRelationalDB() const;
 
-    void SetTableName(const std::string &tableName);
+    void SetTableName(const std::string& tableName);
 
-    const std::string &GetTableName() const;
+    const std::string& GetTableName() const;
 
     bool HasOrderBy() const;
 
@@ -64,17 +64,18 @@ public:
 
     SortType GetSortType() const;
 
-    int CheckPrimaryKey(const std::map<int, FieldName> &primaryKeyMap) const;
+    int CheckPrimaryKey(const std::map<int, FieldName>& primaryKeyMap) const;
 
 #ifdef RELATIONAL_STORE
-    int SetSchema(const RelationalSchemaObject &schemaObj);  // The interface can only be used in relational query.
+    int SetSchema(const RelationalSchemaObject& schemaObj); // The interface can only be used in relational query.
 #endif
 
     // For continue token, once sync may not get all sync data, use AddOffset to continue last query
     void SetLimit(int limit, int offset);
+
 protected:
-    explicit QueryObject(const QueryExpression &queryExpression);
-    static std::vector<QueryExpression> GetQueryExpressions(const Query &query);
+    explicit QueryObject(const QueryExpression& queryExpression);
+    static std::vector<QueryExpression> GetQueryExpressions(const Query& query);
     std::list<QueryObjNode> queryObjNodes_;
     std::vector<uint8_t> prefixKey_;
     std::string tableName_ = "sync_data";
@@ -90,14 +91,14 @@ protected:
 
 private:
     int Parse();
-    int ParseNode(const std::list<QueryObjNode>::iterator &iter);
-    int ParseNodeByOperFlag(const std::list<QueryObjNode>::iterator &iter);
-    int CheckEqualFormat(const std::list<QueryObjNode>::iterator &iter) const;
-    int CheckLinkerFormat(const std::list<QueryObjNode>::iterator &iter) const;
-    int CheckSuggestIndexFormat(const std::list<QueryObjNode>::iterator &iter) const;
-    int CheckOrderByFormat(const std::list<QueryObjNode>::iterator &iter);
-    int CheckLimitFormat(const std::list<QueryObjNode>::iterator &iter) const;
-    int CheckLinkerBefore(const std::list<QueryObjNode>::iterator &iter) const;
+    int ParseNode(const std::list<QueryObjNode>::iterator& iter);
+    int ParseNodeByOperFlag(const std::list<QueryObjNode>::iterator& iter);
+    int CheckEqualFormat(const std::list<QueryObjNode>::iterator& iter) const;
+    int CheckLinkerFormat(const std::list<QueryObjNode>::iterator& iter) const;
+    int CheckSuggestIndexFormat(const std::list<QueryObjNode>::iterator& iter) const;
+    int CheckOrderByFormat(const std::list<QueryObjNode>::iterator& iter);
+    int CheckLimitFormat(const std::list<QueryObjNode>::iterator& iter) const;
+    int CheckLinkerBefore(const std::list<QueryObjNode>::iterator& iter) const;
     void ClearNodesFlag();
     void SetAttrWithQueryObjNodes();
     int CheckInKeys() const;
@@ -112,5 +113,5 @@ private:
     int orderByCounts_;
     SortType sortType_ = SortType::NONE;
 };
-}
+} // namespace DistributedDB
 #endif

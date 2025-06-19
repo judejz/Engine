@@ -38,13 +38,13 @@ public:
 
     void PushData(AVBufferPtr bufferPtr, uint64_t offset);
 
-    bool IsDataAvailable(uint64_t offset, uint32_t size, uint64_t &curOffset);
+    bool IsDataAvailable(uint64_t offset, uint32_t size, uint64_t& curOffset);
 
-    bool PeekRange(uint64_t offset, uint32_t size, AVBufferPtr &bufferPtr);
+    bool PeekRange(uint64_t offset, uint32_t size, AVBufferPtr& bufferPtr);
 
-    bool GetRange(uint64_t offset, uint32_t size, AVBufferPtr &bufferPtr);
+    bool GetRange(uint64_t offset, uint32_t size, AVBufferPtr& bufferPtr);
 
-    bool GetRange(uint32_t size, AVBufferPtr &bufferPtr); // For live play
+    bool GetRange(uint32_t size, AVBufferPtr& bufferPtr); // For live play
 
     void Flush();
 
@@ -58,7 +58,7 @@ public:
 
     // Record the position that GerRange copy start or end.
     struct Position {
-        int32_t index; // Buffer index, -1 means this Position is invalid
+        int32_t index;         // Buffer index, -1 means this Position is invalid
         uint32_t bufferOffset; // Offset in the buffer
         uint64_t mediaOffset;  // Offset in the media file
 
@@ -69,7 +69,7 @@ public:
             this->mediaOffset = mediaOffset;
         }
 
-        bool operator < (const Position& other) const
+        bool operator<(const Position& other) const
         {
             if (index < 0 || other.index < 0) { // Position invalid
                 return false;
@@ -83,24 +83,24 @@ public:
         std::string ToString() const
         {
             return "Position (index " + std::to_string(index) + ", bufferOffset " + std::to_string(bufferOffset) +
-                ", mediaOffset " + std::to_string(mediaOffset);
+                   ", mediaOffset " + std::to_string(mediaOffset);
         }
     };
 
 private:
-    void RemoveBufferContent(std::shared_ptr<AVBuffer> &buffer, size_t removeSize);
+    void RemoveBufferContent(std::shared_ptr<AVBuffer>& buffer, size_t removeSize);
 
-    bool PeekRangeInternal(uint64_t offset, uint32_t size, AVBufferPtr &bufferPtr, bool isGet);
+    bool PeekRangeInternal(uint64_t offset, uint32_t size, AVBufferPtr& bufferPtr, bool isGet);
 
     void FlushInternal();
 
-    bool FindFirstBufferToCopy(uint64_t offset, int32_t &startIndex, uint64_t &prevOffset);
+    bool FindFirstBufferToCopy(uint64_t offset, int32_t& startIndex, uint64_t& prevOffset);
 
-    size_t CopyFirstBuffer(size_t size, int32_t index, uint8_t *dstPtr, AVBufferPtr &dstBufferPtr,
-                           int32_t bufferOffset);
+    size_t CopyFirstBuffer(
+        size_t size, int32_t index, uint8_t* dstPtr, AVBufferPtr& dstBufferPtr, int32_t bufferOffset);
 
-    int32_t CopyFromSuccessiveBuffer(uint64_t prevOffset, uint64_t offsetEnd, int32_t startIndex, uint8_t *dstPtr,
-                                     uint32_t &needCopySize);
+    int32_t CopyFromSuccessiveBuffer(
+        uint64_t prevOffset, uint64_t offsetEnd, int32_t startIndex, uint8_t* dstPtr, uint32_t& needCopySize);
 
     void RemoveOldData(const Position& position);
 
@@ -116,16 +116,16 @@ private:
     uint64_t mediaOffset_; // The media file offset of the first byte in data packer
     uint64_t pts_;
     uint64_t dts_;
-    bool isEos_ {false};
+    bool isEos_ { false };
 
     // The position in prev GetRange / current GetRange
-    Position prevGet_ ;
-    Position currentGet_ ;
+    Position prevGet_;
+    Position currentGet_;
 
     OSAL::ConditionVariable cvFull_;
     OSAL::ConditionVariable cvEmpty_;
     const size_t capacity_;
-    std::atomic<bool> stopped_ {false};
+    std::atomic<bool> stopped_ { false };
 };
 } // namespace Media
 } // namespace OHOS

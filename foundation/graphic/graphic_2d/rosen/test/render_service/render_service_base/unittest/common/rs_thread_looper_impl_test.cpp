@@ -34,7 +34,7 @@ void RSThreadLooperImplTest::SetUpTestCase() {}
 void RSThreadLooperImplTest::TearDownTestCase() {}
 void RSThreadLooperImplTest::SetUp()
 {
-    threadlooperimpl_ = std::make_shared<ThreadLooperImpl> ();
+    threadlooperimpl_ = std::make_shared<ThreadLooperImpl>();
 }
 void RSThreadLooperImplTest::TearDown() {}
 

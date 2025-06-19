@@ -70,8 +70,7 @@ bool DOMSwitch::SetSpecializedAttr(const std::pair<std::string, std::string>& at
                     textOn = val;
                 } },
         };
-    auto operatorIter = BinarySearchFindIndex(
-        switchAttrOperators, ArraySize(switchAttrOperators), attr.first.c_str());
+    auto operatorIter = BinarySearchFindIndex(switchAttrOperators, ArraySize(switchAttrOperators), attr.first.c_str());
     if (operatorIter != -1) {
         switchAttrOperators[operatorIter].value(attr.second, *switchChild_, textOn_, textOff_);
         return true;
@@ -84,30 +83,33 @@ bool DOMSwitch::SetSpecializedStyle(const std::pair<std::string, std::string>& s
     static const LinearMapNode<void (*)(const std::string&, const DOMSwitch&, SwitchComponent&, TextStyle&)>
         switchTextOperators[] = {
             { DOM_TEXT_ALLOW_SCALE, [](const std::string& val, const DOMSwitch& node, SwitchComponent& textSwitch,
-                                    TextStyle& textStyle) { textStyle.SetAllowScale(StringToBool(val)); } },
+                                        TextStyle& textStyle) { textStyle.SetAllowScale(StringToBool(val)); } },
             { DOM_TEXT_FONT_FAMILY,
                 [](const std::string& val, const DOMSwitch& node, SwitchComponent& textSwitch, TextStyle& textStyle) {
                     textStyle.SetFontFamilies(node.ParseFontFamilies(val));
                 } },
             { DOM_TEXT_FONT_SIZE, [](const std::string& val, const DOMSwitch& node, SwitchComponent& textSwitch,
-                                  TextStyle& textStyle) { textStyle.SetFontSize(node.ParseDimension(val)); } },
+                                      TextStyle& textStyle) { textStyle.SetFontSize(node.ParseDimension(val)); } },
             { DOM_TEXT_FONT_STYLE, [](const std::string& val, const DOMSwitch& node, SwitchComponent& textSwitch,
-                                   TextStyle& textStyle) { textStyle.SetFontStyle(ConvertStrToFontStyle(val)); } },
-            { DOM_TEXT_FONT_WEIGHT, [](const std::string& val, const DOMSwitch& node, SwitchComponent& textSwitch,
-                                    TextStyle& textStyle) { textStyle.SetFontWeight(ConvertStrToFontWeight(val)); } },
+                                       TextStyle& textStyle) { textStyle.SetFontStyle(ConvertStrToFontStyle(val)); } },
+            { DOM_TEXT_FONT_WEIGHT,
+                [](const std::string& val, const DOMSwitch& node, SwitchComponent& textSwitch, TextStyle& textStyle) {
+                    textStyle.SetFontWeight(ConvertStrToFontWeight(val));
+                } },
             { DOM_TEXT_LETTER_SPACING,
                 [](const std::string& val, const DOMSwitch& node, SwitchComponent& textSwitch, TextStyle& textStyle) {
-                    textStyle.SetLetterSpacing(node.ParseDimension(val)); } },
+                    textStyle.SetLetterSpacing(node.ParseDimension(val));
+                } },
             { DOM_TEXT_DECORATION,
                 [](const std::string& val, const DOMSwitch& node, SwitchComponent& textSwitch, TextStyle& textStyle) {
                     textStyle.SetTextDecoration(ConvertStrToTextDecoration(val));
                 } },
             { DOM_TEXT_PADDING, [](const std::string& val, const DOMSwitch& node, SwitchComponent& textSwitch,
-                                TextStyle& textStyle) { textSwitch.SetTextPadding(node.ParseDimension(val)); } },
+                                    TextStyle& textStyle) { textSwitch.SetTextPadding(node.ParseDimension(val)); } },
             { DOM_TEXT_OFF_COLOR, [](const std::string& val, const DOMSwitch& node, SwitchComponent& textSwitch,
-                                  TextStyle& textStyle) { textSwitch.SetTextColorOff(node.ParseColor(val)); } },
+                                      TextStyle& textStyle) { textSwitch.SetTextColorOff(node.ParseColor(val)); } },
             { DOM_TEXT_ON_COLOR, [](const std::string& val, const DOMSwitch& node, SwitchComponent& textSwitch,
-                                 TextStyle& textStyle) { textSwitch.SetTextColorOn(node.ParseColor(val)); } },
+                                     TextStyle& textStyle) { textSwitch.SetTextColorOn(node.ParseColor(val)); } },
         };
     auto operatorIter = BinarySearchFindIndex(switchTextOperators, ArraySize(switchTextOperators), style.first.c_str());
     if (operatorIter != -1) {

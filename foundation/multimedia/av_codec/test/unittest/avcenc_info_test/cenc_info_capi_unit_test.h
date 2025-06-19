@@ -35,6 +35,6 @@ public:
     /* TearDown:Execute after each test case */
     void TearDown();
 };
-} // CencInfoUT
-} // OHOS
+} // namespace CencInfoUT
+} // namespace OHOS
 #endif // CENC_INFO_CAPI_UNITTEST_H

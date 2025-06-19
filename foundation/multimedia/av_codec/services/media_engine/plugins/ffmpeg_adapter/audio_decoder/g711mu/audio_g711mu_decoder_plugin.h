@@ -45,17 +45,17 @@ public:
 
     Status Stop() override;
 
-    Status SetParameter(const std::shared_ptr<Meta> &parameter) override;
+    Status SetParameter(const std::shared_ptr<Meta>& parameter) override;
 
-    Status GetParameter(std::shared_ptr<Meta> &parameter) override;
+    Status GetParameter(std::shared_ptr<Meta>& parameter) override;
 
-    Status QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer) override;
+    Status QueueInputBuffer(const std::shared_ptr<AVBuffer>& inputBuffer) override;
 
-    Status QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer) override;
+    Status QueueOutputBuffer(std::shared_ptr<AVBuffer>& outputBuffer) override;
 
-    Status GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers) override;
+    Status GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>>& inputBuffers) override;
 
-    Status GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers) override;
+    Status GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>>& outputBuffers) override;
 
     Status Flush() override;
 
@@ -68,11 +68,10 @@ public:
     }
 
 private:
-
     bool CheckFormat();
-    Meta audioParameter_ ;
+    Meta audioParameter_;
     mutable std::mutex avMutex_ {};
-    DataCallback* dataCallback_ {nullptr};
+    DataCallback* dataCallback_ { nullptr };
 
     int16_t G711MuLawDecode(uint8_t muLawValue);
 

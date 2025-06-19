@@ -35,9 +35,7 @@ public:
         pool->Init();
     }
 
-    void TearDown() override
-    {
-    }
+    void TearDown() override {}
 
     std::shared_ptr<BufferPool<AVBuffer>> pool;
 };
@@ -67,4 +65,4 @@ HWTEST_F(BufferPoolTest, buffer_pool_return_nullptr_after_buffer_exhausted, Test
     EXPECT_EQ(true, pool->Empty());
     EXPECT_EQ(nullptr, pool->AllocateBufferNonBlocking());
 }
-} // namespace
+} // namespace OHOS::Media::Test

@@ -21,8 +21,7 @@ using namespace OHOS::Media::Plugin;
 
 Demuxer::Demuxer(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<DemuxerPlugin> plugin)
     : Base(pkgVer, apiVer, plugin), demuxer_(std::move(plugin))
-{
-}
+{}
 
 Status Demuxer::SeekTo(int32_t trackId, int64_t seekTime, SeekMode mode, int64_t& realSeekTime)
 {

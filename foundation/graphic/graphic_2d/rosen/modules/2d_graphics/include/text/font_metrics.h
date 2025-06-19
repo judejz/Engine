@@ -24,30 +24,20 @@ namespace Drawing {
 struct FontMetrics {
     bool operator==(const FontMetrics& that)
     {
-        return fFlags == that.fFlags &&
-               fTop == that.fTop &&
-               fAscent == that.fAscent &&
-               fDescent == that.fDescent &&
-               fBottom == that.fBottom &&
-               fLeading == that.fLeading &&
-               fAvgCharWidth == that.fAvgCharWidth &&
-               fMaxCharWidth == that.fMaxCharWidth &&
-               fXMin == that.fXMin &&
-               fXMax == that.fXMax &&
-               fXHeight == that.fXHeight &&
-               fCapHeight == that.fCapHeight &&
-               fUnderlineThickness == that.fUnderlineThickness &&
-               fUnderlinePosition == that.fUnderlinePosition &&
-               fStrikeoutThickness == that.fStrikeoutThickness &&
-               fStrikeoutPosition == that.fStrikeoutPosition;
+        return fFlags == that.fFlags && fTop == that.fTop && fAscent == that.fAscent && fDescent == that.fDescent &&
+               fBottom == that.fBottom && fLeading == that.fLeading && fAvgCharWidth == that.fAvgCharWidth &&
+               fMaxCharWidth == that.fMaxCharWidth && fXMin == that.fXMin && fXMax == that.fXMax &&
+               fXHeight == that.fXHeight && fCapHeight == that.fCapHeight &&
+               fUnderlineThickness == that.fUnderlineThickness && fUnderlinePosition == that.fUnderlinePosition &&
+               fStrikeoutThickness == that.fStrikeoutThickness && fStrikeoutPosition == that.fStrikeoutPosition;
     }
 
     enum FontMetricsFlags {
         UNDERLINE_THICKNESS_IS_VALID_FLAG = 1 << 0,
-        UNDERLINE_POSITION_IS_VALID_FLAG  = 1 << 1,
+        UNDERLINE_POSITION_IS_VALID_FLAG = 1 << 1,
         STRIKEOUT_THICKNESS_IS_VALID_FLAG = 1 << 2,
-        STRIKEOUT_POSITION_IS_VALID_FLAG  = 1 << 3,
-        BOUNDS_INVALID_FLAG               = 1 << 4,
+        STRIKEOUT_POSITION_IS_VALID_FLAG = 1 << 3,
+        BOUNDS_INVALID_FLAG = 1 << 4,
     };
 
     uint32_t fFlags;

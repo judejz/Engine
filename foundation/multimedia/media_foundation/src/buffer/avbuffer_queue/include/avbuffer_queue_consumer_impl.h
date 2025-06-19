@@ -44,7 +44,7 @@ private:
     std::shared_ptr<AVBufferQueueImpl> bufferQueue_;
 };
 
-}
-}
+} // namespace Media
+} // namespace OHOS
 
 #endif // HISTREAMER_FOUNDATION_AVBUFFER_QUEUE_CONSUMER_IMPL_H

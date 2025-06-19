@@ -28,59 +28,59 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    // define some variables to init a KvStoreDelegateManager object.
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    string g_testDir;
-    KvStoreConfig g_config;
-    std::string g_exportFileDir;
-    std::vector<std::string> g_junkFilesList;
+// define some variables to init a KvStoreDelegateManager object.
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+string g_testDir;
+KvStoreConfig g_config;
+std::string g_exportFileDir;
+std::vector<std::string> g_junkFilesList;
 
-    // define the g_kvNbDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    KvStoreNbDelegate *g_kvNbDelegatePtrWithoutPasswd = nullptr;
+// define the g_kvNbDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+KvStoreNbDelegate* g_kvNbDelegatePtrWithoutPasswd = nullptr;
 
 #ifndef OMIT_MULTI_VER
-    KvStoreDelegate *g_kvDelegatePtr = nullptr;
-    KvStoreDelegate *g_kvDelegatePtrWithoutPasswd = nullptr;
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
-    KvStoreDelegate::Option g_option;
+KvStoreDelegate* g_kvDelegatePtr = nullptr;
+KvStoreDelegate* g_kvDelegatePtrWithoutPasswd = nullptr;
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+KvStoreDelegate::Option g_option;
 #endif // OMIT_MULTI_VER
 
-    const size_t MAX_PASSWD_SIZE = 128;
-    // define the g_valueCallback, used to query a value object data from the kvdb.
-    DBStatus g_valueStatus = INVALID_ARGS;
-    Value g_value;
+const size_t MAX_PASSWD_SIZE = 128;
+// define the g_valueCallback, used to query a value object data from the kvdb.
+DBStatus g_valueStatus = INVALID_ARGS;
+Value g_value;
 
-    CipherPassword g_passwd1;
-    CipherPassword g_passwd2;
-    CipherPassword g_passwd3;
-    CipherPassword g_passwd4;
-    // the type of g_valueCallback is function<void(DBStatus, Value)>
-    auto g_valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_valueStatus), std::ref(g_value));
+CipherPassword g_passwd1;
+CipherPassword g_passwd2;
+CipherPassword g_passwd3;
+CipherPassword g_passwd4;
+// the type of g_valueCallback is function<void(DBStatus, Value)>
+auto g_valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback, placeholders::_1, placeholders::_2,
+    std::ref(g_valueStatus), std::ref(g_value));
 
-    // the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+// the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
 
-    void RemoveJunkFile(const std::vector<std::string> &fileList)
-    {
-        for (auto &junkFile : fileList) {
-            std::ifstream file(junkFile);
-            if (file) {
-                file.close();
-                int result = remove(junkFile.c_str());
-                if (result < 0) {
-                    LOGE("failed to delete the db file:%d", errno);
-                }
+void RemoveJunkFile(const std::vector<std::string>& fileList)
+{
+    for (auto& junkFile : fileList) {
+        std::ifstream file(junkFile);
+        if (file) {
+            file.close();
+            int result = remove(junkFile.c_str());
+            if (result < 0) {
+                LOGE("failed to delete the db file:%d", errno);
             }
         }
-        return;
     }
+    return;
 }
+} // namespace
 
 class DistributedDBInterfacesImportAndExportTest : public testing::Test {
 public:
@@ -100,16 +100,16 @@ void DistributedDBInterfacesImportAndExportTest::SetUpTestCase(void)
 
     g_exportFileDir = g_testDir + "/ExportDir";
     OS::MakeDBDirectory(g_exportFileDir);
-    vector<uint8_t> passwdBuffer1(5, 1);  // 5 and 1 as random password.
+    vector<uint8_t> passwdBuffer1(5, 1); // 5 and 1 as random password.
     int errCode = g_passwd1.SetValue(passwdBuffer1.data(), passwdBuffer1.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
-    vector<uint8_t> passwdBuffer2(5, 2);  // 5 and 2 as random password.
+    vector<uint8_t> passwdBuffer2(5, 2); // 5 and 2 as random password.
     errCode = g_passwd2.SetValue(passwdBuffer2.data(), passwdBuffer2.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
-    vector<uint8_t> passwdBuffer3(5, 3);  // 5 and 3 as random password.
+    vector<uint8_t> passwdBuffer3(5, 3); // 5 and 3 as random password.
     errCode = g_passwd3.SetValue(passwdBuffer3.data(), passwdBuffer3.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
-    vector<uint8_t> passwdBuffer4(5, 4);  // 5 and 4 as random password.
+    vector<uint8_t> passwdBuffer4(5, 4); // 5 and 4 as random password.
     errCode = g_passwd4.SetValue(passwdBuffer4.data(), passwdBuffer4.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
 }
@@ -140,12 +140,12 @@ void DistributedDBInterfacesImportAndExportTest::TearDown(void)
 }
 
 /**
-  * @tc.name: NormalExport001
-  * @tc.desc: The data of the current version of the board is exported and the package file is single.
-  * @tc.type: FUNC
-  * @tc.require: AR000D4879
-  * @tc.author: sunpeng
-  */
+ * @tc.name: NormalExport001
+ * @tc.desc: The data of the current version of the board is exported and the package file is single.
+ * @tc.type: FUNC
+ * @tc.require: AR000D4879
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, NormalExport001, TestSize.Level1)
 {
     /**
@@ -153,7 +153,7 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, NormalExport001, TestSize.L
      */
     std::string singleExportFileName = g_exportFileDir + "/singleNormalExport001.$$";
     std::string singleStoreId = "distributed_ExportSingle_001";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(singleStoreId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -188,16 +188,16 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, NormalExport001, TestSize.L
 }
 
 /**
-  * @tc.name: UndisturbedlSingleExport001
-  * @tc.desc: Check that the export action is an independent transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000D4879
-  * @tc.author: sunpeng
-  */
+ * @tc.name: UndisturbedlSingleExport001
+ * @tc.desc: Check that the export action is an independent transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000D4879
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, UndisturbedlSingleExport001, TestSize.Level1)
 {
     std::string singleStoreId = "distributed_ExportSingle_002";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(singleStoreId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -249,11 +249,11 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, UndisturbedlSingleExport001
 }
 
 #ifndef OMIT_MULTI_VER
-static void GetSnapshotUnitTest(KvStoreDelegate *&kvDelegatePtr, KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+static void GetSnapshotUnitTest(KvStoreDelegate*& kvDelegatePtr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus snapshotDelegateStatus = INVALID_ARGS;
-    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(snapshotDelegateStatus), std::ref(snapshotDelegatePtr));
+    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(snapshotDelegateStatus), std::ref(snapshotDelegatePtr));
 
     kvDelegatePtr->GetKvStoreSnapshot(nullptr, snapshotDelegateCallback);
     EXPECT_TRUE(snapshotDelegateStatus == OK);
@@ -261,12 +261,12 @@ static void GetSnapshotUnitTest(KvStoreDelegate *&kvDelegatePtr, KvStoreSnapshot
 }
 
 /**
-  * @tc.name: UndisturbedlMultiExport001
-  * @tc.desc: Check that the export action is an independent transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000D4879
-  * @tc.author: sunpeng
-  */
+ * @tc.name: UndisturbedlMultiExport001
+ * @tc.desc: Check that the export action is an independent transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000D4879
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, UndisturbedlMultiExport001, TestSize.Level1)
 {
     std::string multiStoreId = "distributed_Exportmulit_001";
@@ -300,7 +300,7 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, UndisturbedlMultiExport001,
      */
     EXPECT_EQ(g_kvDelegatePtr->Import(mulitExportFileName, passwd), OK);
 
-    KvStoreSnapshotDelegate *snapshotDelegatePtr = nullptr;
+    KvStoreSnapshotDelegate* snapshotDelegatePtr = nullptr;
     GetSnapshotUnitTest(g_kvDelegatePtr, snapshotDelegatePtr);
     ASSERT_TRUE(snapshotDelegatePtr != nullptr);
 
@@ -333,16 +333,16 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, UndisturbedlMultiExport001,
 #endif // OMIT_MULTI_VER
 
 /**
-  * @tc.name: ExportParameterCheck001
-  * @tc.desc: Check the verification of abnormal interface parameters.
-  * @tc.type: FUNC
-  * @tc.require: AR000D4879
-  * @tc.author: sunpeng
-  */
+ * @tc.name: ExportParameterCheck001
+ * @tc.desc: Check the verification of abnormal interface parameters.
+ * @tc.type: FUNC
+ * @tc.require: AR000D4879
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, ExportParameterCheck001, TestSize.Level1)
 {
     std::string singleStoreId = "distributed_ExportSingle_003";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(singleStoreId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -402,12 +402,12 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, ExportParameterCheck001, Te
 
 #ifndef OMIT_MULTI_VER
 /**
-  * @tc.name: ExportParameterCheck002
-  * @tc.desc: Check the verification of abnormal interface parameters.
-  * @tc.type: FUNC
-  * @tc.require: AR000D4879
-  * @tc.author: sunpeng
-  */
+ * @tc.name: ExportParameterCheck002
+ * @tc.desc: Check the verification of abnormal interface parameters.
+ * @tc.type: FUNC
+ * @tc.require: AR000D4879
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, ExportParameterCheck002, TestSize.Level1)
 {
     std::string multiStoreId = "distributed_ExportMulti_003";
@@ -459,7 +459,7 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, ExportParameterCheck002, Te
      */
     EXPECT_EQ(g_kvDelegatePtr->Import(multiExportFileName, passwd), OK);
 
-    KvStoreSnapshotDelegate *snapshotDelegatePtr = nullptr;
+    KvStoreSnapshotDelegate* snapshotDelegatePtr = nullptr;
     GetSnapshotUnitTest(g_kvDelegatePtr, snapshotDelegatePtr);
     ASSERT_TRUE(snapshotDelegatePtr != nullptr);
 
@@ -477,17 +477,17 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, ExportParameterCheck002, Te
 #endif // OMIT_MULTI_VER
 
 /**
-  * @tc.name: NormalImport001
-  * @tc.desc: Normal import capability for single version, parameter verification capability
-  * @tc.type: FUNC
-  * @tc.require: AR000D487A
-  * @tc.author: sunpeng
-  */
+ * @tc.name: NormalImport001
+ * @tc.desc: Normal import capability for single version, parameter verification capability
+ * @tc.type: FUNC
+ * @tc.require: AR000D487A
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, NormalImport001, TestSize.Level1)
 {
     std::string singleExportFileName = g_exportFileDir + "/NormalImport001.$$";
     std::string singleStoreId = "distributed_Importmulti_001";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(singleStoreId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -536,12 +536,12 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, NormalImport001, TestSize.L
 
 #ifndef OMIT_MULTI_VER
 /**
-  * @tc.name: NormalImport002
-  * @tc.desc: Normal import capability for multi version, parameter verification capability
-  * @tc.type: FUNC
-  * @tc.require: AR000D487A
-  * @tc.author: sunpeng
-  */
+ * @tc.name: NormalImport002
+ * @tc.desc: Normal import capability for multi version, parameter verification capability
+ * @tc.type: FUNC
+ * @tc.require: AR000D487A
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, NormalImport002, TestSize.Level1)
 {
     std::string multiExportFileName = g_exportFileDir + "/NormalImport002.$$";
@@ -579,7 +579,7 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, NormalImport002, TestSize.L
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
     EXPECT_EQ(g_kvDelegatePtr->Import(multiExportFileName, passwd), OK);
 
-    KvStoreSnapshotDelegate *snapshotDelegatePtr = nullptr;
+    KvStoreSnapshotDelegate* snapshotDelegatePtr = nullptr;
     GetSnapshotUnitTest(g_kvDelegatePtr, snapshotDelegatePtr);
     ASSERT_TRUE(snapshotDelegatePtr != nullptr);
 
@@ -602,17 +602,17 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, NormalImport002, TestSize.L
 #endif // OMIT_MULTI_VER
 
 /**
-  * @tc.name: ExceptionFileImport001
-  * @tc.desc: Normal import capability for single version, parameter verification capability
-  * @tc.type: FUNC
-  * @tc.require: AR000D487A
-  * @tc.author: sunpeng
-  */
+ * @tc.name: ExceptionFileImport001
+ * @tc.desc: Normal import capability for single version, parameter verification capability
+ * @tc.type: FUNC
+ * @tc.require: AR000D487A
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, ExceptionFileImport001, TestSize.Level1)
 {
     std::string singleExportFileName = g_exportFileDir + "/ExceptionFileImport001.$$";
     std::string singleStoreId = "distributed_ImportExceptionsigle_001";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(singleStoreId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -655,12 +655,12 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, ExceptionFileImport001, Tes
 
 #ifndef OMIT_MULTI_VER
 /**
-  * @tc.name: ExceptionFileImport002
-  * @tc.desc: Normal import capability for multi version, parameter verification capability
-  * @tc.type: FUNC
-  * @tc.require: AR000D487A
-  * @tc.author: sunpeng
-  */
+ * @tc.name: ExceptionFileImport002
+ * @tc.desc: Normal import capability for multi version, parameter verification capability
+ * @tc.type: FUNC
+ * @tc.require: AR000D487A
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, ExceptionFileImport002, TestSize.Level1)
 {
     std::string multiExportFileName = g_exportFileDir + "/ExceptionFileImport002.$$";
@@ -687,17 +687,17 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, ExceptionFileImport002, Tes
 }
 
 /**
-  * @tc.name: ExceptionFileImport003
-  * @tc.desc: The data of the current version of the board is exported and the package file is single.
-  * @tc.type: FUNC
-  * @tc.require: AR000D487A
-  * @tc.author: sunpeng
-  */
+ * @tc.name: ExceptionFileImport003
+ * @tc.desc: The data of the current version of the board is exported and the package file is single.
+ * @tc.type: FUNC
+ * @tc.require: AR000D487A
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, ExceptionFileImport003, TestSize.Level1)
 {
     std::string singleExportFileName = g_exportFileDir + "/singleExceptionFileImport003.$$";
     std::string singleStoreId = "distributed_ExportSingle_001";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(singleStoreId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -747,17 +747,17 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, ExceptionFileImport003, Tes
 #endif // OMIT_MULTI_VER
 
 /**
-  * @tc.name: ExceptionFileImport004
-  * @tc.desc: The data of the current version of the board is exported and the package file is single.
-  * @tc.type: FUNC
-  * @tc.require: AR000D487A
-  * @tc.author: sunpeng
-  */
+ * @tc.name: ExceptionFileImport004
+ * @tc.desc: The data of the current version of the board is exported and the package file is single.
+ * @tc.type: FUNC
+ * @tc.require: AR000D487A
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, ExceptionFileImport004, TestSize.Level1)
 {
     std::string singleExportFileName = g_exportFileDir + "/singleExceptionFileImport004.$$";
     std::string singleStoreId = "distributed_ExportSingle_004";
-    KvStoreNbDelegate::Option option = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreNbDelegate::Option option = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(singleStoreId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     ASSERT_TRUE(g_kvDelegateStatus == OK);
@@ -767,7 +767,7 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, ExceptionFileImport004, Tes
     std::string mulitExportFileName = g_exportFileDir + "/mulitExceptionFileImport004.$$";
     std::string multiStoreId = "distributed_ExportMulit_004";
 #ifndef OMIT_MULTI_VER
-    KvStoreDelegate::Option multiOption = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreDelegate::Option multiOption = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(multiStoreId, multiOption, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_EQ(g_kvDelegateStatus, OK);
@@ -804,7 +804,7 @@ static void TryDbForPasswordIndependence001()
      * @tc.steps: step4. Run the p3 command to open the database db1.
      * @tc.expected: step4. Return ERROR.
      */
-    KvStoreNbDelegate::Option option = {true, false, true, CipherType::DEFAULT, g_passwd3};
+    KvStoreNbDelegate::Option option = { true, false, true, CipherType::DEFAULT, g_passwd3 };
     g_mgr.GetKvStore(singleStoreIdNoPasswd, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
     EXPECT_NE(g_kvDelegateStatus, OK);
@@ -813,7 +813,7 @@ static void TryDbForPasswordIndependence001()
      * @tc.steps: step5. Run the p4 command to open the database db2.
      * @tc.expected: step5. Return ERROR.
      */
-    option = {true, false, true, CipherType::DEFAULT, g_passwd4};
+    option = { true, false, true, CipherType::DEFAULT, g_passwd4 };
     g_mgr.GetKvStore(singleStoreId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
     ASSERT_TRUE(g_kvDelegateStatus != OK);
@@ -822,7 +822,7 @@ static void TryDbForPasswordIndependence001()
      * @tc.steps: step6. Open the db1 directly.
      * @tc.expected: step6. Return OK.
      */
-    option = {true, false, false, CipherType::DEFAULT, g_passwd3};
+    option = { true, false, false, CipherType::DEFAULT, g_passwd3 };
     g_mgr.GetKvStore(singleStoreIdNoPasswd, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     ASSERT_TRUE(g_kvDelegateStatus == OK);
@@ -832,7 +832,7 @@ static void TryDbForPasswordIndependence001()
      * @tc.steps: step7. Open the db1 directly
      * @tc.expected: step7. Return ERROR.
      */
-    option = {true, false, false, CipherType::DEFAULT, g_passwd3};
+    option = { true, false, false, CipherType::DEFAULT, g_passwd3 };
     g_mgr.GetKvStore(singleStoreId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
     ASSERT_TRUE(g_kvDelegateStatus != OK);
@@ -841,19 +841,19 @@ static void TryDbForPasswordIndependence001()
      * @tc.steps: step8. Run the p2 command to open the db2 file.
      * @tc.expected: step8. Return ERROR.
      */
-    option = {true, false, true, CipherType::DEFAULT, g_passwd2};
+    option = { true, false, true, CipherType::DEFAULT, g_passwd2 };
     g_mgr.GetKvStore(singleStoreId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     ASSERT_TRUE(g_kvDelegateStatus == OK);
 }
 
 /**
-  * @tc.name: PasswordIndependence001
-  * @tc.desc: The data of the current version of the board is exported and the package file is single.
-  * @tc.type: FUNC
-  * @tc.require: AR000D487B
-  * @tc.author: sunpeng
-  */
+ * @tc.name: PasswordIndependence001
+ * @tc.desc: The data of the current version of the board is exported and the package file is single.
+ * @tc.type: FUNC
+ * @tc.require: AR000D487B
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, PasswordIndependence001, TestSize.Level1)
 {
     /**
@@ -861,7 +861,7 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, PasswordIndependence001, Te
      */
     std::string singleExportFileNameNoPasswd = g_exportFileDir + "/singleNoPasswdIndependence001.$$";
     std::string singleStoreIdNoPasswd = "distributed_ExportSingle_005";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(singleStoreIdNoPasswd, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -874,7 +874,7 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, PasswordIndependence001, Te
      */
     std::string singleExportFileName = g_exportFileDir + "/singleIndependence001.$$";
     std::string singleStoreId = "distributed_ExportSingle_006";
-    option = {true, false, true, CipherType::DEFAULT, g_passwd2};
+    option = { true, false, true, CipherType::DEFAULT, g_passwd2 };
     g_mgr.GetKvStore(singleStoreId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     ASSERT_TRUE(g_kvDelegateStatus == OK);
@@ -907,40 +907,40 @@ static void TryDbForPasswordIndependence002()
     std::string multiStoreIdNoPasswd = "distributed_ExportMulti_007";
     std::string multiStoreId = "distributed_ExportMulti_008";
 
-    KvStoreDelegate::Option option = {true, false, true, CipherType::DEFAULT, g_passwd3};
+    KvStoreDelegate::Option option = { true, false, true, CipherType::DEFAULT, g_passwd3 };
     g_mgr.GetKvStore(multiStoreIdNoPasswd, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr == nullptr);
     ASSERT_TRUE(g_kvDelegateStatus != OK);
 
-    option = {true, false, true, CipherType::DEFAULT, g_passwd4};
+    option = { true, false, true, CipherType::DEFAULT, g_passwd4 };
     g_mgr.GetKvStore(multiStoreId, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr == nullptr);
     ASSERT_TRUE(g_kvDelegateStatus != OK);
 
-    option = {true, false, false, CipherType::DEFAULT, g_passwd3};
+    option = { true, false, false, CipherType::DEFAULT, g_passwd3 };
     g_mgr.GetKvStore(multiStoreIdNoPasswd, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     ASSERT_TRUE(g_kvDelegateStatus == OK);
     g_kvDelegatePtrWithoutPasswd = g_kvDelegatePtr;
 
-    option = {true, false, false, CipherType::DEFAULT, g_passwd3};
+    option = { true, false, false, CipherType::DEFAULT, g_passwd3 };
     g_mgr.GetKvStore(multiStoreId, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr == nullptr);
     ASSERT_TRUE(g_kvDelegateStatus != OK);
 
-    option = {true, false, true, CipherType::DEFAULT, g_passwd2};
+    option = { true, false, true, CipherType::DEFAULT, g_passwd2 };
     g_mgr.GetKvStore(multiStoreId, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     ASSERT_TRUE(g_kvDelegateStatus == OK);
 }
 
 /**
-  * @tc.name: PasswordIndependence002
-  * @tc.desc: The data of the current version of the board is exported and the package file is single.
-  * @tc.type: FUNC
-  * @tc.require: AR000D487B
-  * @tc.author: sunpeng
-  */
+ * @tc.name: PasswordIndependence002
+ * @tc.desc: The data of the current version of the board is exported and the package file is single.
+ * @tc.type: FUNC
+ * @tc.require: AR000D487B
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, PasswordIndependence002, TestSize.Level1)
 {
     /**
@@ -961,7 +961,7 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, PasswordIndependence002, Te
      */
     std::string multiExportFileName = g_exportFileDir + "/multiIndependence001.$$";
     std::string multiStoreId = "distributed_ExportMulti_008";
-    option = {true, false, true, CipherType::DEFAULT, g_passwd2};
+    option = { true, false, true, CipherType::DEFAULT, g_passwd2 };
     g_mgr.GetKvStore(multiStoreId, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     ASSERT_TRUE(g_kvDelegateStatus == OK);
@@ -993,12 +993,12 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, PasswordIndependence002, Te
 #endif // OMIT_MULTI_VER
 
 /**
-  * @tc.name: PasswordIndependence002
-  * @tc.desc: The data of the current version of the board is exported and the package file is single.
-  * @tc.type: FUNC
-  * @tc.require: AR000D487B
-  * @tc.author: sunpeng
-  */
+ * @tc.name: PasswordIndependence002
+ * @tc.desc: The data of the current version of the board is exported and the package file is single.
+ * @tc.type: FUNC
+ * @tc.require: AR000D487B
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, PasswordIndependence003, TestSize.Level1)
 {
     /**
@@ -1006,7 +1006,7 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, PasswordIndependence003, Te
      */
     std::string singleExportFileName = g_exportFileDir + "/singleIndependence003.$$";
     std::string singleStoreId = "distributed_ExportSingle_009";
-    KvStoreNbDelegate::Option option = {true, false, true, CipherType::DEFAULT, g_passwd2};
+    KvStoreNbDelegate::Option option = { true, false, true, CipherType::DEFAULT, g_passwd2 };
     g_mgr.GetKvStore(singleStoreId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     ASSERT_TRUE(g_kvDelegateStatus == OK);
@@ -1036,7 +1036,7 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, PasswordIndependence003, Te
      */
     std::string multiExportFileName = g_exportFileDir + "/multiIndependence003.$$";
     std::string multiStoreId = "distributed_ExportMulti_010";
-    KvStoreDelegate::Option multiOption = {true, false, true, CipherType::DEFAULT, g_passwd2};
+    KvStoreDelegate::Option multiOption = { true, false, true, CipherType::DEFAULT, g_passwd2 };
     g_mgr.GetKvStore(multiStoreId, multiOption, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     ASSERT_TRUE(g_kvDelegateStatus == OK);
@@ -1058,12 +1058,12 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, PasswordIndependence003, Te
 }
 
 /**
-  * @tc.name: SeparaDbExportAndImport
-  * @tc.desc: Import and export after Separate database.
-  * @tc.type: FUNC
-  * @tc.require: AR000D487B
-  * @tc.author: sunpeng
-  */
+ * @tc.name: SeparaDbExportAndImport
+ * @tc.desc: Import and export after Separate database.
+ * @tc.type: FUNC
+ * @tc.require: AR000D487B
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, SeparaDbExportAndImport, TestSize.Level1)
 {
     std::shared_ptr<ProcessSystemApiAdapterImpl> adapter = std::make_shared<ProcessSystemApiAdapterImpl>();
@@ -1072,8 +1072,8 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, SeparaDbExportAndImport, Te
 
     std::string singleExportFileName = g_exportFileDir + "/SeparaDbExportAndImport.$$";
     std::string singleStoreId = "distributed_ExportSingle_010";
-    KvStoreNbDelegate::Option option = {true, false, false};
-    SecurityOption secOption{SecurityLabel::S3, SecurityFlag::SECE};
+    KvStoreNbDelegate::Option option = { true, false, false };
+    SecurityOption secOption { SecurityLabel::S3, SecurityFlag::SECE };
     option.secOption = secOption;
 
     g_mgr.GetKvStore(singleStoreId, option, g_kvNbDelegateCallback);
@@ -1117,20 +1117,20 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, SeparaDbExportAndImport, Te
 }
 
 /**
-  * @tc.name: SeparaDbExportAndImport
-  * @tc.desc: Import and export after Separate database.
-  * @tc.type: FUNC
-  * @tc.require: AR000D487B
-  * @tc.author: sunpeng
-  */
+ * @tc.name: SeparaDbExportAndImport
+ * @tc.desc: Import and export after Separate database.
+ * @tc.type: FUNC
+ * @tc.require: AR000D487B
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, SeparaDbNoPasswdRekey, TestSize.Level1)
 {
     std::shared_ptr<ProcessSystemApiAdapterImpl> adapter = std::make_shared<ProcessSystemApiAdapterImpl>();
     EXPECT_TRUE(adapter != nullptr);
     RuntimeContext::GetInstance()->SetProcessSystemApiAdapter(adapter);
 
-    KvStoreNbDelegate::Option option = {true, false, true};
-    SecurityOption secOption{SecurityLabel::S3, SecurityFlag::SECE};
+    KvStoreNbDelegate::Option option = { true, false, true };
+    SecurityOption secOption { SecurityLabel::S3, SecurityFlag::SECE };
     option.secOption = secOption;
     option.passwd = g_passwd1;
     g_mgr.GetKvStore("SeparaDbNoPasswdRekey", option, g_kvNbDelegateCallback);
@@ -1149,15 +1149,15 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, SeparaDbNoPasswdRekey, Test
 }
 
 /**
-  * @tc.name: ForceExportTest001
-  * @tc.desc: Force export to an existing file.
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: lianhuix
-  */
+ * @tc.name: ForceExportTest001
+ * @tc.desc: Force export to an existing file.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: lianhuix
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, ForceExportTest001, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("ForceExportTest001", option, g_kvNbDelegateCallback);
     EXPECT_EQ(g_kvDelegateStatus, OK);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -1201,15 +1201,15 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, ForceExportTest001, TestSiz
 }
 
 /**
-  * @tc.name: ImportWithTimeChange001
-  * @tc.desc: Import DB after time changed.
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: lianhuix
-  */
+ * @tc.name: ImportWithTimeChange001
+ * @tc.desc: Import DB after time changed.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: lianhuix
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, ImportWithTimeChange001, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     std::string storeId = "ImportWithTimeChange001";
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     EXPECT_EQ(g_kvDelegateStatus, OK);
@@ -1222,7 +1222,7 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, ImportWithTimeChange001, Te
     std::string identifier = DBCommon::TransferHashString(origId);
     std::string hexDir = DBCommon::TransferStringToHex(identifier);
     std::string dbPath = g_testDir + "/" + hexDir + "/single_ver/main/gen_natural_store.db";
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(dbPath);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(dbPath);
     ASSERT_NE(db, nullptr);
     std::string fakeSql = "UPDATE sync_data SET timestamp = 3270281552768731970, w_timestamp = 3270281552768731970";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, fakeSql), OK);
@@ -1259,16 +1259,16 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, ImportWithTimeChange001, Te
 }
 
 /**
-  * @tc.name: abortHandle001
-  * @tc.desc: Intercept obtaining new write handles during Import.
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: abortHandle001
+ * @tc.desc: Intercept obtaining new write handles during Import.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBInterfacesImportAndExportTest, abortHandle001, TestSize.Level1)
 {
     std::string singleStoreId = "ExportAbortHandle_001";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore(singleStoreId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -1296,15 +1296,13 @@ HWTEST_F(DistributedDBInterfacesImportAndExportTest, abortHandle001, TestSize.Le
      */
     for (int i = 0; i < 10; ++i) { // 10 is run times
         vector<thread> threads;
-        threads.emplace_back(thread([&]() {
-            g_kvNbDelegatePtr->CheckIntegrity();
-        }));
+        threads.emplace_back(thread([&]() { g_kvNbDelegatePtr->CheckIntegrity(); }));
         threads.emplace_back(&KvStoreNbDelegate::Import, g_kvNbDelegatePtr, singleExportFileName, passwd);
         threads.emplace_back(thread([&i]() {
             std::this_thread::sleep_for(std::chrono::milliseconds(i));
             g_kvNbDelegatePtr->CheckIntegrity();
         }));
-        for (auto &th: threads) {
+        for (auto& th : threads) {
             th.join();
         }
     }

@@ -44,7 +44,7 @@ inline double CHK_RATE(double rate)
     return (rate > CPU_USAGE_MAX ? CPU_USAGE_MAX : rate);
 }
 
-int32_t CpuInfo::GetTaskPidFile(const std::string &process_name)
+int32_t CpuInfo::GetTaskPidFile(const std::string& process_name)
 {
     int32_t pid = DEFAULT_PID;
     static const std::string procPath = "/proc";
@@ -94,7 +94,7 @@ int32_t CpuInfo::GetTaskPidFile(const std::string &process_name)
     return pid;
 }
 
-int32_t CpuInfo::GetTaskPidCmd(const std::string &process_name, int32_t flag, std::string user)
+int32_t CpuInfo::GetTaskPidCmd(const std::string& process_name, int32_t flag, std::string user)
 {
     std::string command;
     if (flag) {
@@ -105,7 +105,7 @@ int32_t CpuInfo::GetTaskPidCmd(const std::string &process_name, int32_t flag, st
     } else {
         command = "pidof -s " + process_name;
     }
-    ::FILE *fp = nullptr;
+    ::FILE* fp = nullptr;
     if ((fp = ::popen(command.c_str(), "r")) == nullptr) {
         MMI_HILOGE("Failed to open, cmd:%{public}s", command.c_str());
         fp = nullptr;
@@ -153,12 +153,12 @@ int32_t CpuInfo::GetProcOccupy(int32_t pid)
     return (info.utime + info.stime + info.cutime + info.cstime);
 }
 
-double CpuInfo::GetCpuUsage(const Total_Cpu_Occupy &first, const Total_Cpu_Occupy &second)
+double CpuInfo::GetCpuUsage(const Total_Cpu_Occupy& first, const Total_Cpu_Occupy& second)
 {
-    unsigned long cpuTime2 = static_cast<unsigned long>(second.user + second.nice + second.system +
-                                                        second.idle + second.lowait + second.irq + second.softirq);
-    unsigned long cpuTime1 = static_cast<unsigned long>(first.user + first.nice + first.system +
-                                                        first.idle + first.lowait + first.irq + first.softirq);
+    unsigned long cpuTime2 = static_cast<unsigned long>(
+        second.user + second.nice + second.system + second.idle + second.lowait + second.irq + second.softirq);
+    unsigned long cpuTime1 = static_cast<unsigned long>(
+        first.user + first.nice + first.system + first.idle + first.lowait + first.irq + first.softirq);
 
     double cpu_use = (second.user - first.user) * CPU_USAGE_MAX / (cpuTime2 - cpuTime1);
     double cpu_sys = (second.system - first.system) * CPU_USAGE_MAX / (cpuTime2 - cpuTime1);
@@ -166,7 +166,7 @@ double CpuInfo::GetCpuUsage(const Total_Cpu_Occupy &first, const Total_Cpu_Occup
     return CHK_RATE(cpu_use + cpu_sys);
 }
 
-int32_t CpuInfo::GetSystemCpuStatInfo(Total_Cpu_Occupy &info)
+int32_t CpuInfo::GetSystemCpuStatInfo(Total_Cpu_Occupy& info)
 {
     std::ifstream statFile("/proc/stat");
     if (!statFile.is_open()) {
@@ -186,8 +186,8 @@ int32_t CpuInfo::GetSystemCpuStatInfo(Total_Cpu_Occupy &info)
         return RET_ERR;
     }
     std::istringstream ss(strLine);
-    ss >> info.name >> info.user >> info.nice >> info.system >> info.idle >> info.lowait \
-        >> info.irq >> info.softirq >> info.steal >> info.guest >> info.guest_nice;
+    ss >> info.name >> info.user >> info.nice >> info.system >> info.idle >> info.lowait >> info.irq >> info.softirq >>
+        info.steal >> info.guest >> info.guest_nice;
 
     statFile.close();
     return RET_OK;
@@ -223,7 +223,7 @@ int64_t CpuInfo::GetSystemTotalOccupy()
     return (occupy.user + occupy.nice + occupy.system + occupy.idle);
 }
 
-double CpuInfo::GetProcCpuUsage(const std::string &process_name)
+double CpuInfo::GetProcCpuUsage(const std::string& process_name)
 {
     int64_t totalTime1 = 0;
     int64_t totalTime2 = 0;

@@ -23,17 +23,13 @@ using namespace std;
 
 namespace OHOS {
 namespace AudioStandard {
-AudioManagerListenerStub::AudioManagerListenerStub()
-{
-}
-AudioManagerListenerStub::~AudioManagerListenerStub()
-{
-}
+AudioManagerListenerStub::AudioManagerListenerStub() {}
+AudioManagerListenerStub::~AudioManagerListenerStub() {}
 int AudioManagerListenerStub::OnRemoteRequest(
     uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
-    CHECK_AND_RETURN_RET_LOG(data.ReadInterfaceToken() == GetDescriptor(),
-        -1, "AudioManagerStub: ReadInterfaceToken failed");
+    CHECK_AND_RETURN_RET_LOG(
+        data.ReadInterfaceToken() == GetDescriptor(), -1, "AudioManagerStub: ReadInterfaceToken failed");
 
     switch (code) {
         case ON_PARAMETER_CHANGED: {
@@ -70,8 +66,8 @@ void AudioManagerListenerStub::SetWakeupSourceCallback(const std::weak_ptr<WakeU
     wakeUpCallback_ = callback;
 }
 
-void AudioManagerListenerStub::OnAudioParameterChange(const std::string networkId, const AudioParamKey key,
-    const std::string& condition, const std::string& value)
+void AudioManagerListenerStub::OnAudioParameterChange(
+    const std::string networkId, const AudioParamKey key, const std::string& condition, const std::string& value)
 {
     std::shared_ptr<AudioParameterCallback> cb = callback_.lock();
     if (cb != nullptr) {

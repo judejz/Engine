@@ -37,7 +37,7 @@ class ISyncer {
 public:
     struct SyncParma {
         std::vector<std::string> devices;
-        std::function<void(const std::map<std::string, int> &devicesMap)> onComplete;
+        std::function<void(const std::map<std::string, int>& devicesMap)> onComplete;
         SyncStatusCallback relationOnComplete;
         std::function<void(void)> onFinalize;
         int mode = 0;
@@ -49,7 +49,7 @@ public:
     virtual ~ISyncer() {};
 
     // Init the Syncer modules
-    virtual int Initialize(ISyncInterface *syncInterface, bool isNeedActive) = 0;
+    virtual int Initialize(ISyncInterface* syncInterface, bool isNeedActive) = 0;
 
     // Close
     virtual int Close(bool isClosedOperation) = 0;
@@ -60,12 +60,12 @@ public:
     // param onComplete: The syncer finish callback. set by caller
     // param onFinalize: will be callback when this Sync Operation finalized.
     // return a Sync id. It will return a positive value if failed,
-    virtual int Sync(const std::vector<std::string> &devices, int mode,
-        const std::function<void(const std::map<std::string, int> &)> &onComplete,
-        const std::function<void(void)> &onFinalize, bool wait) = 0;
+    virtual int Sync(const std::vector<std::string>& devices, int mode,
+        const std::function<void(const std::map<std::string, int>&)>& onComplete,
+        const std::function<void(void)>& onFinalize, bool wait) = 0;
 
     // Sync function. use SyncParma to reduce parameter.
-    virtual int Sync(const SyncParma &param, uint64_t connectionId) = 0;
+    virtual int Sync(const SyncParma& param, uint64_t connectionId) = 0;
 
     // Remove the operation, with the given syncId, used to clean resource if sync finished or failed.
     virtual int RemoveSyncOperation(int syncId) = 0;
@@ -79,23 +79,22 @@ public:
     virtual void EnableAutoSync(bool enable) = 0;
 
     // delete specified device's watermark
-    virtual int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash) = 0;
+    virtual int EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash) = 0;
 
     // delete specified device's and table's watermark
-    virtual int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash,
-        const std::string &tableName) = 0;
+    virtual int EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash, const std::string& tableName) = 0;
 
     // Local data changed callback
     virtual void LocalDataChanged(int notifyEvent) = 0;
 
     // Get manual sync queue size
-    virtual int GetQueuedSyncSize(int *queuedSyncSize) const = 0;
+    virtual int GetQueuedSyncSize(int* queuedSyncSize) const = 0;
 
     // Set manual sync queue limit
-    virtual int SetQueuedSyncLimit(const int *queuedSyncLimit) = 0;
+    virtual int SetQueuedSyncLimit(const int* queuedSyncLimit) = 0;
 
     // Get manual sync queue limit
-    virtual int GetQueuedSyncLimit(int *queuedSyncLimit) const = 0;
+    virtual int GetQueuedSyncLimit(int* queuedSyncLimit) const = 0;
 
     // Disable add new manual sync, for rekey
     virtual int DisableManualSync(void) = 0;
@@ -104,7 +103,7 @@ public:
     virtual int EnableManualSync(void) = 0;
 
     // Get local deviceId, is hashed
-    virtual int GetLocalIdentity(std::string &outTarget) const = 0;
+    virtual int GetLocalIdentity(std::string& outTarget) const = 0;
 
     // Set stale data wipe policy
     virtual int SetStaleDataWipePolicy(WipePolicy policy) = 0;
@@ -113,20 +112,20 @@ public:
     virtual int SetSyncRetry(bool isRetry) = 0;
 
     // Set an equal identifier for this database, After this called, send msg to the target will use this identifier
-    virtual int SetEqualIdentifier(const std::string &identifier, const std::vector<std::string> &targets) = 0;
+    virtual int SetEqualIdentifier(const std::string& identifier, const std::vector<std::string>& targets) = 0;
 
     virtual void Dump(int fd) = 0;
 
     virtual SyncerBasicInfo DumpSyncerBasicInfo() = 0;
 
-    virtual int RemoteQuery(const std::string &device, const RemoteCondition &condition,
-        uint64_t timeout, uint64_t connectionId, std::shared_ptr<ResultSet> &result) = 0;
+    virtual int RemoteQuery(const std::string& device, const RemoteCondition& condition, uint64_t timeout,
+        uint64_t connectionId, std::shared_ptr<ResultSet>& result) = 0;
 
-    virtual int GetSyncDataSize(const std::string &device, size_t &size) const = 0;
+    virtual int GetSyncDataSize(const std::string& device, size_t& size) const = 0;
 
-    virtual int GetHashDeviceId(const std::string &clientId, std::string &hashDevId) const = 0;
+    virtual int GetHashDeviceId(const std::string& clientId, std::string& hashDevId) const = 0;
 
-    virtual int GetWatermarkInfo(const std::string &device, WatermarkInfo &info) = 0;
+    virtual int GetWatermarkInfo(const std::string& device, WatermarkInfo& info) = 0;
 
     virtual int UpgradeSchemaVerInMeta() = 0;
 
@@ -138,4 +137,4 @@ public:
 };
 } // namespace DistributedDB
 
-#endif  // I_SYNCER_H
+#endif // I_SYNCER_H

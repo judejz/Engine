@@ -26,35 +26,32 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-constexpr const char *DEVICE_A = "deviceA";
-constexpr const char *DEVICE_B = "deviceB";
+constexpr const char* DEVICE_A = "deviceA";
+constexpr const char* DEVICE_B = "deviceB";
 class DistributedDBMetaDataTest : public testing::Test {
 public:
     static void SetUpTestCase();
     static void TearDownTestCase();
     void SetUp();
     void TearDown();
-    void GetMetaDataValue(const std::string &hashDeviceId, MetaDataValue &metaDataValue);
-    void PutMetaDataValue(const std::string &hashDeviceId, MetaDataValue &metaDataValue);
+    void GetMetaDataValue(const std::string& hashDeviceId, MetaDataValue& metaDataValue);
+    void PutMetaDataValue(const std::string& hashDeviceId, MetaDataValue& metaDataValue);
+
 protected:
     std::shared_ptr<Metadata> metadata_ = nullptr;
-    VirtualSingleVerSyncDBInterface *storage_ = nullptr;
+    VirtualSingleVerSyncDBInterface* storage_ = nullptr;
 };
 
-void DistributedDBMetaDataTest::SetUpTestCase()
-{
-}
+void DistributedDBMetaDataTest::SetUpTestCase() {}
 
-void DistributedDBMetaDataTest::TearDownTestCase()
-{
-}
+void DistributedDBMetaDataTest::TearDownTestCase() {}
 
 void DistributedDBMetaDataTest::SetUp()
 {
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
     metadata_ = std::make_shared<Metadata>();
     ASSERT_NE(metadata_, nullptr);
-    storage_ = new(std::nothrow) VirtualSingleVerSyncDBInterface();
+    storage_ = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_NE(storage_, nullptr);
     metadata_->Initialize(storage_);
 }
@@ -68,7 +65,7 @@ void DistributedDBMetaDataTest::TearDown()
     }
 }
 
-void DistributedDBMetaDataTest::GetMetaDataValue(const std::string &hashDeviceId, MetaDataValue &metaDataValue)
+void DistributedDBMetaDataTest::GetMetaDataValue(const std::string& hashDeviceId, MetaDataValue& metaDataValue)
 {
     Key key;
     DBCommon::StringToVector(hashDeviceId, key);
@@ -81,7 +78,7 @@ void DistributedDBMetaDataTest::GetMetaDataValue(const std::string &hashDeviceId
     EXPECT_EQ(memcpy_s(&metaDataValue, sizeof(MetaDataValue), value.data(), value.size()), EOK);
 }
 
-void DistributedDBMetaDataTest::PutMetaDataValue(const std::string &hashDeviceId, MetaDataValue &metaDataValue)
+void DistributedDBMetaDataTest::PutMetaDataValue(const std::string& hashDeviceId, MetaDataValue& metaDataValue)
 {
     Key key;
     DBCommon::StringToVector(hashDeviceId, key);
@@ -327,4 +324,4 @@ HWTEST_F(DistributedDBMetaDataTest, MetadataTest007, TestSize.Level0)
     RuntimeContext::GetInstance()->SetTimeChanged(false);
     RuntimeContext::GetInstance()->StopTimeTickMonitorIfNeed();
 }
-}
+} // namespace

@@ -32,7 +32,7 @@ constexpr int8_t RGB_565_BYTES = 2;
 constexpr int8_t RGB_888_BYTES = 3;
 constexpr int8_t ARGB_8888_BYTES = 4;
 constexpr int8_t BGRA_F16_BYTES = 8;
-constexpr int8_t YUV420_BYTES = 2;  // in fact NV21 one pixel used 1.5 bytes.
+constexpr int8_t YUV420_BYTES = 2; // in fact NV21 one pixel used 1.5 bytes.
 constexpr int8_t YUV420_P010_BYTES = 3;
 constexpr int8_t ASTC_4x4_BYTES = 1;
 
@@ -153,8 +153,8 @@ static uint8_t GetColorComp(uint32_t color, uint8_t shift)
 
 static uint32_t GetColorARGB(uint8_t a, uint8_t r, uint8_t g, uint8_t b)
 {
-    return ((uint32_t)(a << ARGB_A_SHIFT) | (uint32_t)(r << ARGB_R_SHIFT)
-        | (uint32_t)(g << ARGB_G_SHIFT) | (uint32_t)(b << ARGB_B_SHIFT));
+    return ((uint32_t)(a << ARGB_A_SHIFT) | (uint32_t)(r << ARGB_R_SHIFT) | (uint32_t)(g << ARGB_G_SHIFT) |
+            (uint32_t)(b << ARGB_B_SHIFT));
 }
 
 static ImageInfo MakeImageInfo(int width, int height, PixelFormat pf, AlphaType at, ColorSpace cs = ColorSpace::SRGB)
@@ -168,9 +168,9 @@ static ImageInfo MakeImageInfo(int width, int height, PixelFormat pf, AlphaType 
     return info;
 }
 
-static bool CheckAshmemSize(const int &fd, const int32_t &bufferSize, bool isAstc = false)
+static bool CheckAshmemSize(const int& fd, const int32_t& bufferSize, bool isAstc = false)
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) &&!defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     if (fd < 0) {
         return false;
     }

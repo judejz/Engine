@@ -57,8 +57,8 @@ HWTEST_F(BufferPackerStreamTest, BufferPackerStreamTest002, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
@@ -86,8 +86,8 @@ HWTEST_F(BufferPackerStreamTest, BufferPackerStreamTest003, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = pixelMap->GetPixels();
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = pixelMap->GetPixels();
     uint32_t size = 0;
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
@@ -115,8 +115,8 @@ HWTEST_F(BufferPackerStreamTest, BufferPackerStreamTest001, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = pixelMap->GetPixels();
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = pixelMap->GetPixels();
     uint32_t size = pixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
@@ -144,8 +144,8 @@ HWTEST_F(BufferPackerStreamTest, BufferPackerStreamTest004, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    uint8_t *data = nullptr;
-    const uint8_t *buffer = pixelMap->GetPixels();
+    uint8_t* data = nullptr;
+    const uint8_t* buffer = pixelMap->GetPixels();
     uint32_t size = pixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
@@ -173,12 +173,12 @@ HWTEST_F(BufferPackerStreamTest, BufferPackerStreamTest005, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
     int64_t ret = bufferPackerStream.BytesWritten();
     ASSERT_EQ(ret, 0);
     GTEST_LOG_(INFO) << "BufferPackerStreamTest: BufferPackerStreamTest005 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

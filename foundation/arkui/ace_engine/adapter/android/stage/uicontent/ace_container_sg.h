@@ -253,8 +253,8 @@ public:
 
     void UpdateResourceConfiguration(const std::string& jsonStr) override {};
 
-    void UpdateConfiguration(const std::string& colorMode,
-        const std::string& direction, const std::string& densityDpi, const std::string& languageTag);
+    void UpdateConfiguration(const std::string& colorMode, const std::string& direction, const std::string& densityDpi,
+        const std::string& languageTag);
 
     uintptr_t GetMutilModalPtr() const override
     {
@@ -280,10 +280,9 @@ public:
     static void OnActive(int32_t instanceId);
     static void OnInactive(int32_t instanceId);
     static bool OnBackPressed(int32_t instanceId);
-    static bool RunPage(int32_t instanceId, int32_t pageId, const std::string& content,
-        const std::string& params, bool isNamedRouter = false);
-    static void SetView(AceView* view, double density,
-        int32_t width, int32_t height, OHOS::Rosen::Window* rsWindow);
+    static bool RunPage(int32_t instanceId, int32_t pageId, const std::string& content, const std::string& params,
+        bool isNamedRouter = false);
+    static void SetView(AceView* view, double density, int32_t width, int32_t height, OHOS::Rosen::Window* rsWindow);
 
     static void SetUIWindow(int32_t instanceId, sptr<OHOS::Rosen::Window> uiWindow);
     static sptr<OHOS::Rosen::Window> GetUIWindow(int32_t instanceId);

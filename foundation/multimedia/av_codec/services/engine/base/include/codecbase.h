@@ -32,17 +32,17 @@ class CodecBase {
 public:
     CodecBase() = default;
     virtual ~CodecBase() = default;
-    virtual int32_t SetCallback(const std::shared_ptr<AVCodecCallback> &callback);
-    virtual int32_t SetCallback(const std::shared_ptr<MediaCodecCallback> &callback);
-    virtual int32_t Configure(const Format &format) = 0;
+    virtual int32_t SetCallback(const std::shared_ptr<AVCodecCallback>& callback);
+    virtual int32_t SetCallback(const std::shared_ptr<MediaCodecCallback>& callback);
+    virtual int32_t Configure(const Format& format) = 0;
     virtual int32_t Start() = 0;
     virtual int32_t Stop() = 0;
     virtual int32_t Flush() = 0;
     virtual int32_t Reset() = 0;
     virtual int32_t Release() = 0;
     virtual int32_t SetParameter(const Format& format) = 0;
-    virtual int32_t GetOutputFormat(Format &format) = 0;
-    virtual int32_t QueueInputBuffer(uint32_t index, const AVCodecBufferInfo &info, AVCodecBufferFlag flag);
+    virtual int32_t GetOutputFormat(Format& format) = 0;
+    virtual int32_t QueueInputBuffer(uint32_t index, const AVCodecBufferInfo& info, AVCodecBufferFlag flag);
     virtual int32_t QueueInputBuffer(uint32_t index);
     virtual int32_t ReleaseOutputBuffer(uint32_t index) = 0;
 
@@ -61,37 +61,37 @@ public:
     }
 
     /* API11 audio codec interface */
-    virtual int32_t CreateCodecByName(const std::string &name)
+    virtual int32_t CreateCodecByName(const std::string& name)
     {
         (void)name;
         return AVCODEC_ERROR_EXTEND_START;
     }
 
-    virtual int32_t Init(Media::Meta &callerInfo)
+    virtual int32_t Init(Media::Meta& callerInfo)
     {
         (void)callerInfo;
         return 0;
     }
 
-    virtual int32_t Configure(const std::shared_ptr<Media::Meta> &meta)
+    virtual int32_t Configure(const std::shared_ptr<Media::Meta>& meta)
     {
         (void)meta;
         return AVCODEC_ERROR_EXTEND_START;
     }
 
-    virtual int32_t SetParameter(const std::shared_ptr<Media::Meta> &parameter)
+    virtual int32_t SetParameter(const std::shared_ptr<Media::Meta>& parameter)
     {
         (void)parameter;
         return AVCODEC_ERROR_EXTEND_START;
     }
 
-    virtual int32_t GetOutputFormat(std::shared_ptr<Media::Meta> &parameter)
+    virtual int32_t GetOutputFormat(std::shared_ptr<Media::Meta>& parameter)
     {
         (void)parameter;
         return AVCODEC_ERROR_EXTEND_START;
     }
 
-    virtual int32_t SetOutputBufferQueue(const sptr<Media::AVBufferQueueProducer> &bufferQueueProducer)
+    virtual int32_t SetOutputBufferQueue(const sptr<Media::AVBufferQueueProducer>& bufferQueueProducer)
     {
         (void)bufferQueueProducer;
         return AVCODEC_ERROR_EXTEND_START;
@@ -112,8 +112,8 @@ public:
         return;
     }
 
-    virtual int32_t SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-        const bool svpFlag)
+    virtual int32_t SetAudioDecryptionConfig(
+        const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag)
     {
         (void)keySession;
         (void)svpFlag;

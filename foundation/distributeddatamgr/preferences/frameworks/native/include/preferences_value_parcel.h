@@ -27,10 +27,10 @@ namespace NativePreferences {
 
 class PreferencesValueParcel {
 public:
-    static uint8_t GetTypeIndex(const PreferencesValue &value);
+    static uint8_t GetTypeIndex(const PreferencesValue& value);
     static uint32_t CalSize(PreferencesValue value);
-    static int MarshallingPreferenceValue(const PreferencesValue &value, std::vector<uint8_t> &data);
-    static std::pair<int, PreferencesValue> UnmarshallingPreferenceValue(const std::vector<uint8_t> &data);
+    static int MarshallingPreferenceValue(const PreferencesValue& value, std::vector<uint8_t>& data);
+    static std::pair<int, PreferencesValue> UnmarshallingPreferenceValue(const std::vector<uint8_t>& data);
 
 private:
     enum ParcelTypeIndex {
@@ -48,30 +48,30 @@ private:
         OBJECT_TYPE = 11,
         BIG_INT_TYPE = 12
     };
-    static int MarshallingBasicValue(const PreferencesValue &value, const uint8_t type, std::vector<uint8_t> &data);
-    static int MarshallingStringValue(const PreferencesValue &value, const uint8_t type, std::vector<uint8_t> &data);
-    static int MarshallingStringArrayValue(const PreferencesValue &value, const uint8_t type,
-        std::vector<uint8_t> &data);
-    static int MarshallingVecUInt8AfterType(const PreferencesValue &value, uint8_t *startAddr);
-    static int MarshallingVecBigIntAfterType(const PreferencesValue &value, uint8_t *startAddr);
-    static int MarshallingVecDoubleAfterType(const PreferencesValue &value, uint8_t *startAddr);
-    static int MarshallingVecBoolAfterType(const PreferencesValue &value, uint8_t *startAddr);
-    static int MarshallingBasicArrayValue(const PreferencesValue &value, const uint8_t type,
-        std::vector<uint8_t> &data);
-    static std::pair<int, PreferencesValue> UnmarshallingBasicValue(const uint8_t type,
-        const std::vector<uint8_t> &data);
-    static std::pair<int, PreferencesValue> UnmarshallingStringValue(const uint8_t type,
-        const std::vector<uint8_t> &data);
-    static std::pair<int, PreferencesValue> UnmarshallingStringArrayValue(const uint8_t type,
-        const std::vector<uint8_t> &data);
-    static std::pair<int, PreferencesValue> UnmarshallingVecUInt8(const std::vector<uint8_t> &data);
-    static std::pair<int, PreferencesValue> UnmarshallingVecDouble(const std::vector<uint8_t> &data);
-    static std::pair<int, PreferencesValue> UnmarshallingVecBool(const std::vector<uint8_t> &data);
-    static std::pair<int, PreferencesValue> UnmarshallingVecBigInt(const std::vector<uint8_t> &data);
-    static std::pair<int, PreferencesValue> UnmarshallingBasicArrayValue(const uint8_t type,
-        const std::vector<uint8_t> &data);
-    static int MarshallingBasicValueInner(const PreferencesValue &value, const uint8_t type,
-        std::vector<uint8_t> &data);
+    static int MarshallingBasicValue(const PreferencesValue& value, const uint8_t type, std::vector<uint8_t>& data);
+    static int MarshallingStringValue(const PreferencesValue& value, const uint8_t type, std::vector<uint8_t>& data);
+    static int MarshallingStringArrayValue(
+        const PreferencesValue& value, const uint8_t type, std::vector<uint8_t>& data);
+    static int MarshallingVecUInt8AfterType(const PreferencesValue& value, uint8_t* startAddr);
+    static int MarshallingVecBigIntAfterType(const PreferencesValue& value, uint8_t* startAddr);
+    static int MarshallingVecDoubleAfterType(const PreferencesValue& value, uint8_t* startAddr);
+    static int MarshallingVecBoolAfterType(const PreferencesValue& value, uint8_t* startAddr);
+    static int MarshallingBasicArrayValue(
+        const PreferencesValue& value, const uint8_t type, std::vector<uint8_t>& data);
+    static std::pair<int, PreferencesValue> UnmarshallingBasicValue(
+        const uint8_t type, const std::vector<uint8_t>& data);
+    static std::pair<int, PreferencesValue> UnmarshallingStringValue(
+        const uint8_t type, const std::vector<uint8_t>& data);
+    static std::pair<int, PreferencesValue> UnmarshallingStringArrayValue(
+        const uint8_t type, const std::vector<uint8_t>& data);
+    static std::pair<int, PreferencesValue> UnmarshallingVecUInt8(const std::vector<uint8_t>& data);
+    static std::pair<int, PreferencesValue> UnmarshallingVecDouble(const std::vector<uint8_t>& data);
+    static std::pair<int, PreferencesValue> UnmarshallingVecBool(const std::vector<uint8_t>& data);
+    static std::pair<int, PreferencesValue> UnmarshallingVecBigInt(const std::vector<uint8_t>& data);
+    static std::pair<int, PreferencesValue> UnmarshallingBasicArrayValue(
+        const uint8_t type, const std::vector<uint8_t>& data);
+    static int MarshallingBasicValueInner(
+        const PreferencesValue& value, const uint8_t type, std::vector<uint8_t>& data);
 };
 } // namespace NativePreferences
 } // namespace OHOS

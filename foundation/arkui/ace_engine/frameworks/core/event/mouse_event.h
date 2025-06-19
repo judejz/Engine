@@ -51,13 +51,7 @@ enum class MouseAction : int32_t {
     PULL_UP
 };
 
-enum class AccessibilityHoverAction : int32_t {
-    UNKNOWN = -1,
-    HOVER_ENTER,
-    HOVER_MOVE,
-    HOVER_EXIT,
-    HOVER_CANCEL
-};
+enum class AccessibilityHoverAction : int32_t { UNKNOWN = -1, HOVER_ENTER, HOVER_MOVE, HOVER_EXIT, HOVER_CANCEL };
 
 enum class MouseState : int32_t {
     NONE = 0,
@@ -167,8 +161,7 @@ struct MouseEvent final {
             .originalId = originalId,
             .pressedKeyCodes_ = pressedKeyCodes_,
             .isInjected = isInjected,
-            .isPrivacyMode = isPrivacyMode
-        };
+            .isPrivacyMode = isPrivacyMode };
     }
 
     MouseEvent CreateScaleEvent(float scale) const
@@ -256,8 +249,7 @@ struct MouseEvent final {
             .originalId = originalId,
             .pressedKeyCodes_ = pressedKeyCodes_,
             .isInjected = isInjected,
-            .isPrivacyMode = isPrivacyMode
-        };
+            .isPrivacyMode = isPrivacyMode };
     }
 };
 

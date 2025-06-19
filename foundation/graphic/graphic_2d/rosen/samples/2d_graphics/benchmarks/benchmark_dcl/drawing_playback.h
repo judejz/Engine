@@ -45,8 +45,15 @@ public:
 
     bool Draw(SkCanvas* c) const;
     bool NextFrame();
-    SkString Name() const { return SkOSPath::Basename(fPath_.c_str()); }
-    int GetCurFrameNum() const { return curFrameNum_; }
+    SkString Name() const
+    {
+        return SkOSPath::Basename(fPath_.c_str());
+    }
+    int GetCurFrameNum() const
+    {
+        return curFrameNum_;
+    }
+
 private:
     uint16_t curFrameNum_ = 0;
     std::string fPath_;
@@ -55,18 +62,21 @@ private:
 
 class DrawingDCL : public BenchMark {
 public:
-    DrawingDCL() { std::cout << "DrawingDCL" << std::endl; }
+    DrawingDCL()
+    {
+        std::cout << "DrawingDCL" << std::endl;
+    }
     DrawingDCL(int32_t argc, char* argv[]);
     ~DrawingDCL();
-    bool GetDirectionAndStep(std::string command, bool &isMoreOps);
-    bool IterateFrame(int &curLoop, int &frame);
-    bool ReplayMSKP(SkCanvas *skiaCanvas);
-    void ReplaySKP(SkCanvas *skiaCanvas);
+    bool GetDirectionAndStep(std::string command, bool& isMoreOps);
+    bool IterateFrame(int& curLoop, int& frame);
+    bool ReplayMSKP(SkCanvas* skiaCanvas);
+    void ReplaySKP(SkCanvas* skiaCanvas);
     bool PlayBackByFrame(Drawing::Canvas* canvas, bool isDumpPictures = false);
-    bool PlayBackByOpItem(SkCanvas *skiaCanvas, bool isMoreOps = true);
+    bool PlayBackByOpItem(SkCanvas* skiaCanvas, bool isMoreOps = true);
     void UpdateParameters(bool notNeeded);
     void UpdateParametersFromDCLCommand(const DCLCommand& dclCommand);
-    void PrintDurationTime(const std::string &description, std::chrono::time_point<std::chrono::system_clock> start);
+    void PrintDurationTime(const std::string& description, std::chrono::time_point<std::chrono::system_clock> start);
     void Start() override {};
     void Stop() override {};
     void Test(Drawing::Canvas* canvas, int width, int height) override;
@@ -94,7 +104,7 @@ private:
     std::unique_ptr<MSKPSrc> mskpPtr;
     sk_sp<SkPicture> skpPtr;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

@@ -29,28 +29,28 @@ public:
     CloudDBProxy();
     ~CloudDBProxy() = default;
 
-    void SetCloudDB(const std::shared_ptr<ICloudDb> &cloudDB);
+    void SetCloudDB(const std::shared_ptr<ICloudDb>& cloudDB);
 
-    int SetCloudDB(const std::map<std::string, std::shared_ptr<ICloudDb>> &cloudDBs);
+    int SetCloudDB(const std::map<std::string, std::shared_ptr<ICloudDb>>& cloudDBs);
 
     const std::map<std::string, std::shared_ptr<ICloudDb>> GetCloudDB() const;
 
-    void SwitchCloudDB(const std::string &user);
+    void SwitchCloudDB(const std::string& user);
 
-    void SetIAssetLoader(const std::shared_ptr<IAssetLoader> &loader);
+    void SetIAssetLoader(const std::shared_ptr<IAssetLoader>& loader);
 
-    int BatchInsert(const std::string &tableName, std::vector<VBucket> &record,
-        std::vector<VBucket> &extend, Info &uploadInfo);
+    int BatchInsert(
+        const std::string& tableName, std::vector<VBucket>& record, std::vector<VBucket>& extend, Info& uploadInfo);
 
-    int BatchUpdate(const std::string &tableName, std::vector<VBucket> &record, std::vector<VBucket> &extend,
-        Info &uploadInfo);
+    int BatchUpdate(
+        const std::string& tableName, std::vector<VBucket>& record, std::vector<VBucket>& extend, Info& uploadInfo);
 
-    int BatchDelete(const std::string &tableName, std::vector<VBucket> &record, std::vector<VBucket> &extend,
-        Info &uploadInfo);
+    int BatchDelete(
+        const std::string& tableName, std::vector<VBucket>& record, std::vector<VBucket>& extend, Info& uploadInfo);
 
-    int Query(const std::string &tableName, VBucket &extend, std::vector<VBucket> &data);
+    int Query(const std::string& tableName, VBucket& extend, std::vector<VBucket>& data);
 
-    std::pair<int, std::string> GetEmptyCursor(const std::string &tableName);
+    std::pair<int, std::string> GetEmptyCursor(const std::string& tableName);
 
     std::pair<int, uint64_t> Lock();
 
@@ -62,39 +62,40 @@ public:
 
     bool IsNotExistCloudDB() const;
 
-    int Download(const std::string &tableName, const std::string &gid, const Type &prefix,
-        std::map<std::string, Assets> &assets);
+    int Download(const std::string& tableName, const std::string& gid, const Type& prefix,
+        std::map<std::string, Assets>& assets);
 
-    int RemoveLocalAssets(const std::vector<Asset> &assets);
+    int RemoveLocalAssets(const std::vector<Asset>& assets);
 
-    void SetGenCloudVersionCallback(const GenerateCloudVersionCallback &callback);
+    void SetGenCloudVersionCallback(const GenerateCloudVersionCallback& callback);
 
     bool IsExistCloudVersionCallback() const;
 
-    std::pair<int, std::string> GetCloudVersion(const std::string &originVersion) const;
+    std::pair<int, std::string> GetCloudVersion(const std::string& originVersion) const;
+
 protected:
     class CloudActionContext {
     public:
         CloudActionContext();
         ~CloudActionContext() = default;
 
-        void MoveInRecordAndExtend(std::vector<VBucket> &record, std::vector<VBucket> &extend);
+        void MoveInRecordAndExtend(std::vector<VBucket>& record, std::vector<VBucket>& extend);
 
-        void MoveInExtend(std::vector<VBucket> &extend);
+        void MoveInExtend(std::vector<VBucket>& extend);
 
-        void MoveOutRecordAndExtend(std::vector<VBucket> &record, std::vector<VBucket> &extend);
+        void MoveOutRecordAndExtend(std::vector<VBucket>& record, std::vector<VBucket>& extend);
 
-        void MoveInQueryExtendAndData(VBucket &extend, std::vector<VBucket> &data);
+        void MoveInQueryExtendAndData(VBucket& extend, std::vector<VBucket>& data);
 
-        void MoveOutQueryExtendAndData(VBucket &extend, std::vector<VBucket> &data);
+        void MoveOutQueryExtendAndData(VBucket& extend, std::vector<VBucket>& data);
 
-        void MoveInLockStatus(std::pair<int, uint64_t> &lockStatus);
+        void MoveInLockStatus(std::pair<int, uint64_t>& lockStatus);
 
-        void MoveOutLockStatus(std::pair<int, uint64_t> &lockStatus);
+        void MoveOutLockStatus(std::pair<int, uint64_t>& lockStatus);
 
-        void MoveInCursorStatus(std::pair<int, std::string> &cursorStatus);
+        void MoveInCursorStatus(std::pair<int, std::string>& cursorStatus);
 
-        void MoveOutCursorStatus(std::pair<int, std::string> &cursorStatus);
+        void MoveOutCursorStatus(std::pair<int, std::string>& cursorStatus);
 
         void SetActionRes(int res);
 
@@ -104,15 +105,16 @@ protected:
 
         Info GetInfo();
 
-        void SetInfo(const CloudWaterType &type, DBStatus status);
+        void SetInfo(const CloudWaterType& type, DBStatus status);
 
-        void SetTableName(const std::string &tableName);
+        void SetTableName(const std::string& tableName);
 
         std::string GetTableName();
-    private:
-        static bool IsEmptyAssetId(const Assets &assets);
 
-        static bool IsRecordActionFail(const VBucket &extend, bool isInsert, DBStatus status);
+    private:
+        static bool IsEmptyAssetId(const Assets& assets);
+
+        static bool IsRecordActionFail(const VBucket& extend, bool isInsert, DBStatus status);
 
         std::mutex actionMutex_;
         std::condition_variable actionCv_;
@@ -142,25 +144,25 @@ protected:
         // add action code before INVALID_ACTION
         INVALID_ACTION
     };
-    static int InnerAction(const std::shared_ptr<CloudActionContext> &context,
-        const std::shared_ptr<ICloudDb> &cloudDb, InnerActionCode action);
+    static int InnerAction(const std::shared_ptr<CloudActionContext>& context, const std::shared_ptr<ICloudDb>& cloudDb,
+        InnerActionCode action);
 
-    static DBStatus DMLActionTask(const std::shared_ptr<CloudActionContext> &context,
-        const std::shared_ptr<ICloudDb> &cloudDb, InnerActionCode action);
+    static DBStatus DMLActionTask(const std::shared_ptr<CloudActionContext>& context,
+        const std::shared_ptr<ICloudDb>& cloudDb, InnerActionCode action);
 
-    static void InnerActionTask(const std::shared_ptr<CloudActionContext> &context,
-        const std::shared_ptr<ICloudDb> &cloudDb, InnerActionCode action);
+    static void InnerActionTask(const std::shared_ptr<CloudActionContext>& context,
+        const std::shared_ptr<ICloudDb>& cloudDb, InnerActionCode action);
 
-    static DBStatus InnerActionLock(const std::shared_ptr<CloudActionContext> &context,
-        const std::shared_ptr<ICloudDb> &cloudDb);
+    static DBStatus InnerActionLock(
+        const std::shared_ptr<CloudActionContext>& context, const std::shared_ptr<ICloudDb>& cloudDb);
 
-    static DBStatus InnerActionGetEmptyCursor(const std::shared_ptr<CloudActionContext> &context,
-        const std::shared_ptr<ICloudDb> &cloudDb);
+    static DBStatus InnerActionGetEmptyCursor(
+        const std::shared_ptr<CloudActionContext>& context, const std::shared_ptr<ICloudDb>& cloudDb);
 
     static int GetInnerErrorCode(DBStatus status);
 
-    static DBStatus QueryAction(const std::shared_ptr<CloudActionContext> &context,
-        const std::shared_ptr<ICloudDb> &cloudDb);
+    static DBStatus QueryAction(
+        const std::shared_ptr<CloudActionContext>& context, const std::shared_ptr<ICloudDb>& cloudDb);
 
     mutable std::shared_mutex cloudMutex_;
     mutable std::shared_mutex assetLoaderMutex_;
@@ -172,5 +174,5 @@ protected:
     mutable std::mutex genVersionMutex_;
     GenerateCloudVersionCallback genVersionCallback_;
 };
-}
+} // namespace DistributedDB
 #endif // CLOUD_DB_PROXY_H

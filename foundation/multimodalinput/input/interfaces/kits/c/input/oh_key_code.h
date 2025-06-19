@@ -89,7 +89,7 @@ typedef enum {
     KEYCODE_STAR = 2010,
     /** Key # */
     KEYCODE_POUND = 2011,
-     /** Up key on D-pad */
+    /** Up key on D-pad */
     KEYCODE_DPAD_UP = 2012,
     /** Down key on D-pad */
     KEYCODE_DPAD_DOWN = 2013,

@@ -27,26 +27,26 @@ namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
 namespace {
-    constexpr unsigned int SHIFT_NUM_2 = 2;
-    constexpr unsigned int SHIFT_NUM_4 = 4;
-    constexpr unsigned int SHIFT_NUM_8 = 8;
-    constexpr unsigned int SHIFT_NUM_16 = 16;
-    constexpr unsigned int SHIFT_NUM_24 = 24;
-    constexpr unsigned int SHIFT_NUM_31 = 31;
-    constexpr unsigned int SHIFT_NUM_32 = 32;
-    constexpr unsigned int BUFF_INDEX_0 = 0;
-    constexpr unsigned int BUFF_INDEX_1 = 1;
-    constexpr unsigned int BUFF_INDEX_2 = 2;
-    constexpr unsigned int BUFF_INDEX_3 = 3;
-}
+constexpr unsigned int SHIFT_NUM_2 = 2;
+constexpr unsigned int SHIFT_NUM_4 = 4;
+constexpr unsigned int SHIFT_NUM_8 = 8;
+constexpr unsigned int SHIFT_NUM_16 = 16;
+constexpr unsigned int SHIFT_NUM_24 = 24;
+constexpr unsigned int SHIFT_NUM_31 = 31;
+constexpr unsigned int SHIFT_NUM_32 = 32;
+constexpr unsigned int BUFF_INDEX_0 = 0;
+constexpr unsigned int BUFF_INDEX_1 = 1;
+constexpr unsigned int BUFF_INDEX_2 = 2;
+constexpr unsigned int BUFF_INDEX_3 = 3;
+} // namespace
 
-static inline unsigned short Get2Bytes(char *buffer, uint32_t &currPos);
-static inline uint32_t Get4Bytes(char *buffer, uint32_t &currPos);
-static inline int64_t Get8Bytes(char *buffer, uint32_t &currPos);
+static inline unsigned short Get2Bytes(char* buffer, uint32_t& currPos);
+static inline uint32_t Get4Bytes(char* buffer, uint32_t& currPos);
+static inline int64_t Get8Bytes(char* buffer, uint32_t& currPos);
 static inline uint32_t GetVersion(uint32_t vflag);
 static inline uint32_t GetReferenceType(uint32_t typeAndSize);
 static inline uint32_t GetReferenceSize(uint32_t typeAndSize);
-static inline void ForwardBytes(uint32_t &currPos, uint32_t skipSize);
+static inline void ForwardBytes(uint32_t& currPos, uint32_t skipSize);
 static inline uint32_t BemSource(char s, char i, char d, char x);
 
 SidxBoxParser::~SidxBoxParser()
@@ -54,8 +54,8 @@ SidxBoxParser::~SidxBoxParser()
     MEDIA_LOG_D("SidxBoxParser deleter was called!!!!");
 }
 
-int32_t SidxBoxParser::ParseSidxBox(char *bitStream, uint32_t streamSize, int64_t sidxEndOffset,
-                                    DashList<std::shared_ptr<SubSegmentIndex>> &subSegIndexTable)
+int32_t SidxBoxParser::ParseSidxBox(char* bitStream, uint32_t streamSize, int64_t sidxEndOffset,
+    DashList<std::shared_ptr<SubSegmentIndex>>& subSegIndexTable)
 {
     const uint32_t BEM_SIDX = BemSource('s', 'i', 'd', 'x');
     uint32_t currPos = 0;
@@ -67,8 +67,8 @@ int32_t SidxBoxParser::ParseSidxBox(char *bitStream, uint32_t streamSize, int64_
             MEDIA_LOG_D("it is a sidx box");
             BuildSubSegmentIndexes(bitStream, sidxEndOffset, subSegIndexTable, currPos);
         } else {
-            MEDIA_LOG_W("sdix box error box=(%c %c %c %c), typeSize="
-                PUBLIC_LOG_D32, (boxType >> SHIFT_NUM_24) & 0x000000ff, (boxType >> SHIFT_NUM_16) & 0x000000ff,
+            MEDIA_LOG_W("sdix box error box=(%c %c %c %c), typeSize=" PUBLIC_LOG_D32,
+                (boxType >> SHIFT_NUM_24) & 0x000000ff, (boxType >> SHIFT_NUM_16) & 0x000000ff,
                 (boxType >> SHIFT_NUM_8) & 0x000000ff, boxType & 0x000000ff, currPos);
             return -1;
         }
@@ -77,9 +77,8 @@ int32_t SidxBoxParser::ParseSidxBox(char *bitStream, uint32_t streamSize, int64_
     return 0;
 }
 
-void SidxBoxParser::BuildSubSegmentIndexes(char *bitStream, int64_t sidxEndOffset,
-                                           DashList<std::shared_ptr<SubSegmentIndex>> &subSegIndexTable,
-                                           uint32_t &currPos)
+void SidxBoxParser::BuildSubSegmentIndexes(char* bitStream, int64_t sidxEndOffset,
+    DashList<std::shared_ptr<SubSegmentIndex>>& subSegIndexTable, uint32_t& currPos)
 {
     uint32_t vFlag = Get4Bytes(bitStream, currPos);
     uint32_t version = GetVersion(vFlag);
@@ -123,22 +122,22 @@ void SidxBoxParser::BuildSubSegmentIndexes(char *bitStream, int64_t sidxEndOffse
     MEDIA_LOG_D("sidx box reference count " PUBLIC_LOG_U32, referenceCount);
 }
 
-unsigned short Get2Bytes(char *buffer, uint32_t &currPos)
+unsigned short Get2Bytes(char* buffer, uint32_t& currPos)
 {
-    unsigned char *tmpBuff = reinterpret_cast<unsigned char *>(buffer + currPos);
+    unsigned char* tmpBuff = reinterpret_cast<unsigned char*>(buffer + currPos);
     currPos += SHIFT_NUM_2;
     return (tmpBuff[BUFF_INDEX_0] << SHIFT_NUM_8) | tmpBuff[BUFF_INDEX_1];
 }
 
-uint32_t Get4Bytes(char *buffer, uint32_t &currPos)
+uint32_t Get4Bytes(char* buffer, uint32_t& currPos)
 {
-    unsigned char *tmpBuff = reinterpret_cast<unsigned char *>(buffer + currPos);
+    unsigned char* tmpBuff = reinterpret_cast<unsigned char*>(buffer + currPos);
     currPos += SHIFT_NUM_4;
     return (tmpBuff[BUFF_INDEX_0] << SHIFT_NUM_24) | (tmpBuff[BUFF_INDEX_1] << SHIFT_NUM_16) |
            (tmpBuff[BUFF_INDEX_2] << SHIFT_NUM_8) | tmpBuff[BUFF_INDEX_3];
 }
 
-int64_t Get8Bytes(char *buffer, uint32_t &currPos)
+int64_t Get8Bytes(char* buffer, uint32_t& currPos)
 {
     uint64_t tmp = Get4Bytes(buffer, currPos);
     tmp = (tmp << SHIFT_NUM_32) | Get4Bytes(buffer, currPos);
@@ -160,7 +159,7 @@ uint32_t GetReferenceSize(uint32_t typeAndSize)
     return typeAndSize & 0x7fffffff;
 }
 
-void ForwardBytes(uint32_t &currPos, uint32_t skipSize)
+void ForwardBytes(uint32_t& currPos, uint32_t skipSize)
 {
     currPos += skipSize;
 }
@@ -169,7 +168,7 @@ uint32_t BemSource(char s, char i, char d, char x)
 {
     return (x) | ((d) << SHIFT_NUM_8) | ((i) << SHIFT_NUM_16) | ((s) << SHIFT_NUM_24);
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

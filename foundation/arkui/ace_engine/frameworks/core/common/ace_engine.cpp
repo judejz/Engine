@@ -40,7 +40,7 @@ enum class SignalType {
     SIGNAL_FORCE_FULLGC,
 };
 
-void HandleSignal(int signal, [[maybe_unused]] siginfo_t *siginfo, void *context)
+void HandleSignal(int signal, [[maybe_unused]] siginfo_t* siginfo, void* context)
 {
     LOGW("HandleSignal start, signal is %{public}d", signal);
     if (signal != MUSL_SIGNAL_JSHEAP) {
@@ -186,14 +186,11 @@ void AceEngine::TriggerGarbageCollection()
     }
 
     auto taskExecutor = copied.begin()->second->GetTaskExecutor();
-    taskExecutor->PostTask([] { PurgeMallocCache(); },
-        TaskExecutor::TaskType::PLATFORM, "ArkUIPurgeMallocCache");
+    taskExecutor->PostTask([] { PurgeMallocCache(); }, TaskExecutor::TaskType::PLATFORM, "ArkUIPurgeMallocCache");
 #if defined(OHOS_PLATFORM) && defined(ENABLE_NATIVE_VIEW)
     // GPU and IO thread is shared while enable native view
-    taskExecutor->PostTask([] { PurgeMallocCache(); },
-        TaskExecutor::TaskType::GPU, "ArkUIPurgeMallocCache");
-    taskExecutor->PostTask([] { PurgeMallocCache(); },
-        TaskExecutor::TaskType::IO, "ArkUIPurgeMallocCache");
+    taskExecutor->PostTask([] { PurgeMallocCache(); }, TaskExecutor::TaskType::GPU, "ArkUIPurgeMallocCache");
+    taskExecutor->PostTask([] { PurgeMallocCache(); }, TaskExecutor::TaskType::IO, "ArkUIPurgeMallocCache");
 #endif
 
     for (const auto& container : copied) {

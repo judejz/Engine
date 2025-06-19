@@ -31,7 +31,7 @@ public:
     virtual ~RemoteWindowModel() = default;
 
     virtual void Create(const std::shared_ptr<OHOS::Rosen::RSNode>& rsNode);
-    
+
 private:
     static std::unique_ptr<RemoteWindowModel> instance_;
     static std::mutex mutex_;

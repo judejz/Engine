@@ -45,8 +45,8 @@ std::shared_ptr<RdbStore> RdbReadOnlyTest::readOnlyStore = nullptr;
 
 class ReadOnlyTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -54,12 +54,12 @@ const std::string ReadOnlyTestOpenCallback::CREATE_TABLE_TEST =
     "CREATE TABLE IF NOT EXISTS test "
     "(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, age INTEGER, salary REAL, blobType BLOB)";
 
-int ReadOnlyTestOpenCallback::OnCreate(RdbStore &store)
+int ReadOnlyTestOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int ReadOnlyTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int ReadOnlyTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -104,13 +104,9 @@ void RdbReadOnlyTest::TearDownTestCase(void)
     EXPECT_EQ(E_OK, RdbHelper::DeleteRdbStore(RdbReadOnlyTest::READONLY_DATABASE_BAK_NAME));
 }
 
-void RdbReadOnlyTest::SetUp()
-{
-}
+void RdbReadOnlyTest::SetUp() {}
 
-void RdbReadOnlyTest::TearDown()
-{
-}
+void RdbReadOnlyTest::TearDown() {}
 
 /**
  * @tc.name: RdbStore_ReadOnly_0001, open read-only database if the database is not exist
@@ -137,7 +133,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0001, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0002, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     int64_t id;
     ValuesBucket values;
@@ -153,7 +149,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0002, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0003, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     int changedRows;
     ValuesBucket values;
@@ -170,7 +166,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0003, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0004, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     int deletedRows;
     auto ret = store->Delete(deletedRows, "test", "id = 1");
@@ -184,7 +180,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0004, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0005, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     auto ret = store->BeginTransaction();
     EXPECT_EQ(E_NOT_SUPPORT, ret);
@@ -203,7 +199,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0005, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0006, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     int64_t number = 0;
     std::vector<ValuesBucket> valuesBuckets;
@@ -221,7 +217,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0006, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0007, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     auto resultSet = store->QuerySql("PRAGMA user_version");
 
@@ -243,7 +239,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0007, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0008, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     auto [ret, object] = store->Execute("PRAGMA user_version");
     EXPECT_EQ(E_NOT_SUPPORT, ret);
@@ -259,7 +255,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0008, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0009, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     auto resultSet = store->QuerySql("SELECT * FROM test");
 
@@ -278,7 +274,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0009, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0010, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     auto ret = store->ExecuteSql("PRAGMA user_version");
     EXPECT_EQ(E_NOT_SUPPORT, ret);
@@ -294,7 +290,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0010, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0011, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     int64_t id;
     ValuesBucket values;
@@ -310,7 +306,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0011, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0012, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     int64_t count;
     int ret = store->ExecuteAndGetLong(count, "SELECT COUNT(*) FROM test");
@@ -327,7 +323,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0012, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0013, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     std::string count;
     int ret = store->ExecuteAndGetString(count, "SELECT COUNT(*) FROM test");
@@ -344,7 +340,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0013, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0014, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     int64_t outValue;
     int ret = store->ExecuteForLastInsertedRowId(outValue, "", {});
@@ -358,7 +354,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0014, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0015, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     int64_t outValue;
     int ret = store->ExecuteForChangedRowCount(outValue, "", {});
@@ -372,7 +368,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0015, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0016, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     int version = -1;
     auto ret = store->GetVersion(version);
@@ -388,7 +384,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0016, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0017, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     int version = 2;
     auto ret = store->SetVersion(version);
@@ -465,7 +461,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0019, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0020, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     RdbStoreConfig config(RdbReadOnlyTest::READONLY_DATABASE_NAME);
     auto [ret, size] = store->Attach(config, RdbReadOnlyTest::DATABASE_NAME);
@@ -482,7 +478,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0020, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0021, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     AbsRdbPredicates predicates("test");
     OHOS::DistributedRdb::DistributedConfig config;
@@ -498,7 +494,7 @@ HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0021, TestSize.Level1)
  */
 HWTEST_F(RdbReadOnlyTest, RdbStore_ReadOnly_0022, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbReadOnlyTest::readOnlyStore;
+    std::shared_ptr<RdbStore>& store = RdbReadOnlyTest::readOnlyStore;
 
     uint64_t cursor = 1;
     auto ret = store->CleanDirtyData("test", cursor);

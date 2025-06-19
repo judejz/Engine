@@ -40,23 +40,23 @@ constexpr int32_t GL_API_NUM = 1000;
 constexpr uint64_t ENTRIES_FILES_VERSION = 1;
 
 struct WrapperHookTable {
-    #include "wrapper_hook_entries.in"
+#include "wrapper_hook_entries.in"
 };
 
 struct EglHookTable {
-    #include "egl_hook_entries.in"
+#include "egl_hook_entries.in"
 };
 
 struct GlHookTable1 {
-    #include "gl1_hook_entries.in"
+#include "gl1_hook_entries.in"
 };
 
 struct GlHookTable2 {
-    #include "gl2_hook_entries.in"
+#include "gl2_hook_entries.in"
 };
 
 struct GlHookTable3 {
-    #include "gl3_hook_entries.in"
+#include "gl3_hook_entries.in"
 };
 
 struct GlHookTable {

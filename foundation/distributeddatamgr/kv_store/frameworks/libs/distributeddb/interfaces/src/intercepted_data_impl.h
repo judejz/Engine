@@ -29,13 +29,13 @@
 namespace DistributedDB {
 class InterceptedDataImpl : public InterceptedData {
 public:
-    InterceptedDataImpl(std::vector<SingleVerKvEntry *> dataItems, const std::function<int(const Value&)> &checkSchema);
+    InterceptedDataImpl(std::vector<SingleVerKvEntry*> dataItems, const std::function<int(const Value&)>& checkSchema);
     virtual ~InterceptedDataImpl();
     DISABLE_COPY_ASSIGN_MOVE(InterceptedDataImpl);
 
     std::vector<KVEntry> GetEntries() override;
-    DBStatus ModifyKey(size_t index, const Key &newKey) override;
-    DBStatus ModifyValue(size_t index, const Value &newValue) override;
+    DBStatus ModifyKey(size_t index, const Key& newKey) override;
+    DBStatus ModifyValue(size_t index, const Value& newValue) override;
 
     bool IsError() const;
 
@@ -47,8 +47,8 @@ private:
     bool isError_;
     size_t totalLength_;
     size_t maxPacketSize_;
-    std::function<int(const Value &)> checkSchema_;
-    std::vector<SingleVerKvEntry *> dataItems_;
+    std::function<int(const Value&)> checkSchema_;
+    std::vector<SingleVerKvEntry*> dataItems_;
     std::vector<KVEntry> kvEntries_;
     std::vector<size_t> indexes_;
 };

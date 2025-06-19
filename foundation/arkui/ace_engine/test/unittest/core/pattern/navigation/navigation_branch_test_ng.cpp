@@ -383,8 +383,7 @@ HWTEST_F(NavigationBranchTestNg, NavigationPatternTest006, TestSize.Level1)
     navPathList.emplace_back(std::make_pair("pageOne", tempNode));
     pattern->navigationStack_->SetNavPathList(navPathList);
     // set curDestination->GetLayoutProperty() is nullptr
-    auto curDestination = AceType::DynamicCast<NavDestinationGroupNode>(
-        hostNode->GetNavDestinationNode(tempNode));
+    auto curDestination = AceType::DynamicCast<NavDestinationGroupNode>(hostNode->GetNavDestinationNode(tempNode));
     curDestination->layoutProperty_ = nullptr;
     pattern->FireNavigationInner(frameNode, true);
 }
@@ -447,8 +446,7 @@ HWTEST_F(NavigationBranchTestNg, NavigationPatternTest008, TestSize.Level1)
     navPathList.emplace_back(std::make_pair("pageOne", tempNode));
     pattern->navigationStack_->SetNavPathList(navPathList);
     // set curDestination->GetLayoutProperty() is not nullptr
-    auto curDestination = AceType::DynamicCast<NavDestinationGroupNode>(
-        hostNode->GetNavDestinationNode(tempNode));
+    auto curDestination = AceType::DynamicCast<NavDestinationGroupNode>(hostNode->GetNavDestinationNode(tempNode));
     curDestination->layoutProperty_ = AceType::MakeRefPtr<LayoutProperty>();
     // set curDestination->IsActive() is false
     curDestination->isActive_ = false;
@@ -487,8 +485,7 @@ HWTEST_F(NavigationBranchTestNg, NavigationPatternTest009, TestSize.Level1)
     navPathList.emplace_back(std::make_pair("pageOne", tempNode));
     pattern->navigationStack_->SetNavPathList(navPathList);
     // set curDestination->GetLayoutProperty() is not nullptr
-    auto curDestination = AceType::DynamicCast<NavDestinationGroupNode>(
-        hostNode->GetNavDestinationNode(tempNode));
+    auto curDestination = AceType::DynamicCast<NavDestinationGroupNode>(hostNode->GetNavDestinationNode(tempNode));
     curDestination->layoutProperty_ = AceType::MakeRefPtr<LayoutProperty>();
     // set curDestination->IsActive() is true
     curDestination->isActive_ = true;
@@ -527,8 +524,7 @@ HWTEST_F(NavigationBranchTestNg, NavigationPatternTest010, TestSize.Level1)
     navPathList.emplace_back(std::make_pair("pageOne", tempNode));
     pattern->navigationStack_->SetNavPathList(navPathList);
     // set curDestination->GetLayoutProperty() is nullptr
-    auto curDestination = AceType::DynamicCast<NavDestinationGroupNode>(
-        hostNode->GetNavDestinationNode(tempNode));
+    auto curDestination = AceType::DynamicCast<NavDestinationGroupNode>(hostNode->GetNavDestinationNode(tempNode));
     curDestination->layoutProperty_ = nullptr;
     pattern->FireNavigationInner(frameNode, false);
 }
@@ -591,8 +587,7 @@ HWTEST_F(NavigationBranchTestNg, NavigationPatternTest012, TestSize.Level1)
     navPathList.emplace_back(std::make_pair("pageOne", tempNode));
     pattern->navigationStack_->SetNavPathList(navPathList);
     // set curDestination->GetLayoutProperty() is not nullptr
-    auto curDestination = AceType::DynamicCast<NavDestinationGroupNode>(
-        hostNode->GetNavDestinationNode(tempNode));
+    auto curDestination = AceType::DynamicCast<NavDestinationGroupNode>(hostNode->GetNavDestinationNode(tempNode));
     curDestination->layoutProperty_ = AceType::MakeRefPtr<LayoutProperty>();
     // set curDestination->IsActive() is false
     curDestination->isActive_ = false;
@@ -631,8 +626,7 @@ HWTEST_F(NavigationBranchTestNg, NavigationPatternTest013, TestSize.Level1)
     navPathList.emplace_back(std::make_pair("pageOne", tempNode));
     pattern->navigationStack_->SetNavPathList(navPathList);
     // set curDestination->GetLayoutProperty() is not nullptr
-    auto curDestination = AceType::DynamicCast<NavDestinationGroupNode>(
-        hostNode->GetNavDestinationNode(tempNode));
+    auto curDestination = AceType::DynamicCast<NavDestinationGroupNode>(hostNode->GetNavDestinationNode(tempNode));
     curDestination->layoutProperty_ = AceType::MakeRefPtr<LayoutProperty>();
     // set curDestination->IsActive() is true
     curDestination->isActive_ = true;
@@ -1589,7 +1583,7 @@ HWTEST_F(NavigationBranchTestNg, NavigationPatternTest045, TestSize.Level1)
     auto frameNode_test = AceType::MakeRefPtr<FrameNode>(V2::ROW_COMPONENT_TAG, -1, AceType::MakeRefPtr<Pattern>());
     auto parent = AceType::WeakClaim(AceType::RawPtr(frameNode_test));
     navDestination->SetParent(parent);
-    //set hideNodes_ is not emplace
+    // set hideNodes_ is not emplace
     hostNode->hideNodes_.emplace_back(std::make_pair(navDestination, true));
     hostNode->RemoveDialogDestination();
 }
@@ -1628,7 +1622,7 @@ HWTEST_F(NavigationBranchTestNg, NavigationPatternTest046, TestSize.Level1)
     auto frameNode_test = AceType::MakeRefPtr<FrameNode>(V2::ROW_COMPONENT_TAG, -1, AceType::MakeRefPtr<Pattern>());
     auto parent = AceType::WeakClaim(AceType::RawPtr(frameNode_test));
     navDestination->SetParent(parent);
-    //set hideNodes_ is not emplace
+    // set hideNodes_ is not emplace
     hostNode->hideNodes_.emplace_back(std::make_pair(navDestination, true));
     hostNode->RemoveDialogDestination();
 }
@@ -1726,8 +1720,8 @@ HWTEST_F(NavigationBranchTestNg, NavigationPatternTest049, TestSize.Level1)
     ASSERT_NE(pattern->navigationStack_, nullptr);
 
     // Create four old BarItemNodes with different attributes
-    auto oldBar1 = BarItemNode::GetOrCreateBarItemNode(
-        V2::BAR_ITEM_ETS_TAG, 101, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto oldBar1 =
+        BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, 101, []() { return AceType::MakeRefPtr<Pattern>(); });
     ASSERT_NE(oldBar1, nullptr);
     frameNode->children_.emplace_front(oldBar1);
     oldBar1->SetIsMoreItemNode(false);
@@ -1773,8 +1767,8 @@ HWTEST_F(NavigationBranchTestNg, NavigationPatternTest050, TestSize.Level1)
     ASSERT_NE(pattern->navigationStack_, nullptr);
 
     // Create four old BarItemNodes with different attributes
-    auto oldBar1 = BarItemNode::GetOrCreateBarItemNode(
-        V2::BAR_ITEM_ETS_TAG, 101, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto oldBar1 =
+        BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, 101, []() { return AceType::MakeRefPtr<Pattern>(); });
     ASSERT_NE(oldBar1, nullptr);
     frameNode->children_.emplace_front(oldBar1);
     oldBar1->SetIsMoreItemNode(false);

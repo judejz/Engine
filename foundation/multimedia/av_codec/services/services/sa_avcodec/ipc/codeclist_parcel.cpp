@@ -18,13 +18,13 @@
 #include "meta/meta.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecListParcel"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecListParcel" };
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
 using namespace Media;
-bool CodecListParcel::Marshalling(MessageParcel &parcel, CapabilityData &capabilityData)
+bool CodecListParcel::Marshalling(MessageParcel& parcel, CapabilityData& capabilityData)
 {
     (void)parcel.WriteString(capabilityData.codecName);
     (void)parcel.WriteString(capabilityData.mimeType);
@@ -67,7 +67,7 @@ bool CodecListParcel::Marshalling(MessageParcel &parcel, CapabilityData &capabil
     return true;
 }
 
-bool CodecListParcel::Marshalling(MessageParcel &parcel, const std::map<ImgSize, Range> &mapSizeToRange)
+bool CodecListParcel::Marshalling(MessageParcel& parcel, const std::map<ImgSize, Range>& mapSizeToRange)
 {
     parcel.WriteUint32(mapSizeToRange.size());
     for (auto it = mapSizeToRange.begin(); it != mapSizeToRange.end(); it++) {
@@ -79,7 +79,7 @@ bool CodecListParcel::Marshalling(MessageParcel &parcel, const std::map<ImgSize,
     return true;
 }
 
-bool CodecListParcel::Marshalling(MessageParcel &parcel, const std::map<int32_t, std::vector<int32_t>> &mapIntToVec)
+bool CodecListParcel::Marshalling(MessageParcel& parcel, const std::map<int32_t, std::vector<int32_t>>& mapIntToVec)
 {
     parcel.WriteUint32(mapIntToVec.size());
     for (auto it = mapIntToVec.begin(); it != mapIntToVec.end(); it++) {
@@ -89,7 +89,7 @@ bool CodecListParcel::Marshalling(MessageParcel &parcel, const std::map<int32_t,
     return true;
 }
 
-bool CodecListParcel::Marshalling(MessageParcel &parcel, const std::map<int32_t, Format> &mapIntToFormat)
+bool CodecListParcel::Marshalling(MessageParcel& parcel, const std::map<int32_t, Format>& mapIntToFormat)
 {
     parcel.WriteUint32(mapIntToFormat.size());
     for (auto it = mapIntToFormat.begin(); it != mapIntToFormat.end(); it++) {
@@ -100,7 +100,7 @@ bool CodecListParcel::Marshalling(MessageParcel &parcel, const std::map<int32_t,
     return true;
 }
 
-bool CodecListParcel::Unmarshalling(MessageParcel &parcel, CapabilityData &capabilityData)
+bool CodecListParcel::Unmarshalling(MessageParcel& parcel, CapabilityData& capabilityData)
 {
     capabilityData.codecName = parcel.ReadString();
     capabilityData.mimeType = parcel.ReadString();
@@ -135,17 +135,17 @@ bool CodecListParcel::Unmarshalling(MessageParcel &parcel, CapabilityData &capab
     parcel.ReadInt32Vector(&capabilityData.profiles);
     parcel.ReadInt32Vector(&capabilityData.bitrateMode);
     CHECK_AND_RETURN_RET_LOG(Unmarshalling(parcel, capabilityData.measuredFrameRate), false,
-                             "failed to Unmarshalling measuredFrameRate vector");
-    CHECK_AND_RETURN_RET_LOG(Unmarshalling(parcel, capabilityData.profileLevelsMap), false,
-                             "failed to Unmarshalling profileLevels map");
+        "failed to Unmarshalling measuredFrameRate vector");
+    CHECK_AND_RETURN_RET_LOG(
+        Unmarshalling(parcel, capabilityData.profileLevelsMap), false, "failed to Unmarshalling profileLevels map");
     capabilityData.supportSwapWidthHeight = parcel.ReadBool();
-    CHECK_AND_RETURN_RET_LOG(Unmarshalling(parcel, capabilityData.featuresMap), false,
-                             "failed to Unmarshalling features map");
+    CHECK_AND_RETURN_RET_LOG(
+        Unmarshalling(parcel, capabilityData.featuresMap), false, "failed to Unmarshalling features map");
     AVCODEC_LOGD("success to Unmarshalling capabilityDataArray");
     return true;
 }
 
-bool CodecListParcel::Unmarshalling(MessageParcel &parcel, std::map<ImgSize, Range> &mapSizeToRange)
+bool CodecListParcel::Unmarshalling(MessageParcel& parcel, std::map<ImgSize, Range>& mapSizeToRange)
 {
     uint32_t size = parcel.ReadUint32();
     CHECK_AND_RETURN_RET_LOG(size <= MAX_MAP_SIZE, false, "mapSizeToRange is invalid");
@@ -161,7 +161,7 @@ bool CodecListParcel::Unmarshalling(MessageParcel &parcel, std::map<ImgSize, Ran
     return true;
 }
 
-bool CodecListParcel::Unmarshalling(MessageParcel &parcel, std::map<int32_t, std::vector<int32_t>> &mapIntToVec)
+bool CodecListParcel::Unmarshalling(MessageParcel& parcel, std::map<int32_t, std::vector<int32_t>>& mapIntToVec)
 {
     uint32_t size = parcel.ReadUint32();
     CHECK_AND_RETURN_RET_LOG(size <= MAX_MAP_SIZE, false, "mapIntToVec is invalid");
@@ -175,7 +175,7 @@ bool CodecListParcel::Unmarshalling(MessageParcel &parcel, std::map<int32_t, std
     return true;
 }
 
-bool CodecListParcel::Unmarshalling(MessageParcel &parcel, std::map<int32_t, Format> &mapIntToFormat)
+bool CodecListParcel::Unmarshalling(MessageParcel& parcel, std::map<int32_t, Format>& mapIntToFormat)
 {
     uint32_t size = parcel.ReadUint32();
     CHECK_AND_RETURN_RET_LOG(size <= MAX_MAP_SIZE, false, "mapIntToFormat is invalid");

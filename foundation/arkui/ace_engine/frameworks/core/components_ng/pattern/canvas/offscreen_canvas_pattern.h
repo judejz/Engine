@@ -55,7 +55,7 @@ public:
     void FillText(const std::string& text, double x, double y, std::optional<double> maxWidth);
     void StrokeText(const std::string& text, double x, double y, std::optional<double> maxWidth);
     TextMetrics MeasureTextMetrics(const std::string& text, const PaintState& state);
-    
+
     void DrawImage(const Ace::CanvasImage& image, double width, double height);
     void DrawSvgImage(RefPtr<SvgDomBase> svgDom, const Ace::CanvasImage& image, const ImageFit& imageFit);
     void DrawPixelMap(RefPtr<PixelMap> pixelMap, const Ace::CanvasImage& image);
@@ -119,6 +119,7 @@ public:
     void SetDensity(double density);
 
     size_t GetBitmapSize();
+
 private:
     void UpdateTextDefaultDirection();
     RefPtr<OffscreenCanvasPaintMethod> offscreenPaintMethod_;

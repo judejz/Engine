@@ -26,8 +26,7 @@ static napi_value Init(napi_env env, napi_value exports)
     return exports;
 }
 
-extern "C"
-__attribute__((visibility("default"))) void NAPI_file_streamhash_GetJSCode(const char **buf, int *bufLen)
+extern "C" __attribute__((visibility("default"))) void NAPI_file_streamhash_GetJSCode(const char** buf, int* bufLen)
 {
     if (buf != nullptr) {
         *buf = _binary_streamhash_js_start;
@@ -37,8 +36,7 @@ __attribute__((visibility("default"))) void NAPI_file_streamhash_GetJSCode(const
         *bufLen = _binary_streamhash_js_end - _binary_streamhash_js_start;
     }
 }
-extern "C"
-__attribute__((visibility("default"))) void NAPI_file_streamhash_GetABCCode(const char** buf, int* buflen)
+extern "C" __attribute__((visibility("default"))) void NAPI_file_streamhash_GetABCCode(const char** buf, int* buflen)
 {
     if (buf != nullptr) {
         *buf = _binary_streamhash_abc_start;
@@ -59,7 +57,7 @@ static napi_module_with_js streamhashModule = {
     .nm_get_js_code = NAPI_file_streamhash_GetJSCode,
 };
 
-extern "C" __attribute__ ((constructor)) void StreamhashRegisterModule()
+extern "C" __attribute__((constructor)) void StreamhashRegisterModule()
 {
     napi_module_with_js_register(&streamhashModule);
 }

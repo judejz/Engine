@@ -33,8 +33,8 @@ void RemoveInterceptorFuzzTest(const uint8_t* data, size_t /* size */)
     int32_t interceptorId = *(reinterpret_cast<const int32_t*>(data));
     InputManager::GetInstance()->RemoveInterceptor(interceptorId);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -48,4 +48,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::MMI::RemoveInterceptorFuzzTest(data, size);
     return 0;
 }
-

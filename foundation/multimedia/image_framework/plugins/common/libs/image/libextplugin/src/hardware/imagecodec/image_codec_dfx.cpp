@@ -39,7 +39,7 @@ std::array<uint32_t, ImageCodec::OWNER_CNT> ImageCodec::CountOwner(bool isInput)
     std::array<uint32_t, OWNER_CNT> arr;
     arr.fill(0);
     const vector<BufferInfo>& pool = isInput ? inputBufferPool_ : outputBufferPool_;
-    for (const BufferInfo &info : pool) {
+    for (const BufferInfo& info : pool) {
         arr[info.owner]++;
     }
     return arr;
@@ -58,11 +58,11 @@ void ImageCodec::ChangeOwner(BufferInfo& info, BufferOwner newOwner)
 
     // calculate hold time
     auto now = chrono::steady_clock::now();
-    uint64_t holdUs = static_cast<uint64_t>(
-        chrono::duration_cast<chrono::microseconds>(now - info.lastOwnerChangeTime).count());
+    uint64_t holdUs =
+        static_cast<uint64_t>(chrono::duration_cast<chrono::microseconds>(now - info.lastOwnerChangeTime).count());
     double holdMs = holdUs / US_TO_MS;
-    TotalCntAndCost& holdRecord = info.isInput ? inputHoldTimeRecord_[oldOwner][newOwner] :
-                                                outputHoldTimeRecord_[oldOwner][newOwner];
+    TotalCntAndCost& holdRecord =
+        info.isInput ? inputHoldTimeRecord_[oldOwner][newOwner] : outputHoldTimeRecord_[oldOwner][newOwner];
     holdRecord.totalCnt++;
     holdRecord.totalCostUs += holdUs;
     double aveHoldMs = holdRecord.totalCostUs / US_TO_MS / holdRecord.totalCnt;
@@ -73,8 +73,8 @@ void ImageCodec::ChangeOwner(BufferInfo& info, BufferOwner newOwner)
     std::array<uint32_t, OWNER_CNT> arr = CountOwner(info.isInput);
     HLOGI("%{public}s = %{public}u, after hold %{public}.1f ms (%{public}.1f ms), %{public}s -> %{public}s, "
           "%{public}u/%{public}u/%{public}u",
-          idStr, info.bufferId, holdMs, aveHoldMs, oldOwnerStr, newOwnerStr,
-          arr[OWNED_BY_US], arr[OWNED_BY_USER], arr[OWNED_BY_OMX]);
+        idStr, info.bufferId, holdMs, aveHoldMs, oldOwnerStr, newOwnerStr, arr[OWNED_BY_US], arr[OWNED_BY_USER],
+        arr[OWNED_BY_OMX]);
 
     if (info.isInput && oldOwner == OWNED_BY_US && newOwner == OWNED_BY_OMX) {
         UpdateInputRecord(info, now);
@@ -97,12 +97,12 @@ void ImageCodec::UpdateInputRecord(const BufferInfo& info, std::chrono::time_poi
 
     uint64_t fromFirstInToNow = chrono::duration_cast<chrono::microseconds>(now - firstInTime_).count();
     if (fromFirstInToNow == 0) {
-        HLOGI("pts = %{public}" PRId64 ", len = %{public}u, flags = 0x%{public}x",
-              info.omxBuffer->pts, info.omxBuffer->filledLen, info.omxBuffer->flag);
+        HLOGI("pts = %{public}" PRId64 ", len = %{public}u, flags = 0x%{public}x", info.omxBuffer->pts,
+            info.omxBuffer->filledLen, info.omxBuffer->flag);
     } else {
         double inFps = inTotalCnt_ * US_TO_S / fromFirstInToNow;
         HLOGI("pts = %{public}" PRId64 ", len = %{public}u, flags = 0x%{public}x, in fps %{public}.2f",
-              info.omxBuffer->pts, info.omxBuffer->filledLen, info.omxBuffer->flag, inFps);
+            info.omxBuffer->pts, info.omxBuffer->filledLen, info.omxBuffer->flag, inFps);
     }
 }
 
@@ -130,14 +130,13 @@ void ImageCodec::UpdateOutputRecord(const BufferInfo& info, std::chrono::time_po
     if (fromFirstOutToNow == 0) {
         HLOGI("pts = %{public}" PRId64 ", len = %{public}u, flags = 0x%{public}x, "
               "cost %{public}.2f ms (%{public}.2f ms)",
-              info.omxBuffer->pts, info.omxBuffer->filledLen, info.omxBuffer->flag,
-              oneFrameCostMs, averageCostMs);
+            info.omxBuffer->pts, info.omxBuffer->filledLen, info.omxBuffer->flag, oneFrameCostMs, averageCostMs);
     } else {
         double outFps = outRecord_.totalCnt * US_TO_S / fromFirstOutToNow;
         HLOGI("pts = %{public}" PRId64 ", len = %{public}u, flags = 0x%{public}x, "
               "cost %{public}.2f ms (%{public}.2f ms), out fps %{public}.2f",
-              info.omxBuffer->pts, info.omxBuffer->filledLen, info.omxBuffer->flag,
-              oneFrameCostMs, averageCostMs, outFps);
+            info.omxBuffer->pts, info.omxBuffer->filledLen, info.omxBuffer->flag, oneFrameCostMs, averageCostMs,
+            outFps);
     }
 }
 
@@ -190,16 +189,16 @@ void ImageCodec::BufferInfo::DumpSurfaceBuffer(const std::string& prefix) const
         LOGW("invalid buffer dimension");
         return;
     }
-    std::optional<PixelFmt> fmt = TypeConverter::GraphicFmtToFmt(
-        static_cast<GraphicPixelFormat>(surfaceBuffer->GetFormat()));
+    std::optional<PixelFmt> fmt =
+        TypeConverter::GraphicFmtToFmt(static_cast<GraphicPixelFormat>(surfaceBuffer->GetFormat()));
     if (fmt == nullopt) {
         LOGW("invalid fmt=%{public}d", surfaceBuffer->GetFormat());
         return;
     }
 
     char name[128];
-    int ret = sprintf_s(name, sizeof(name), "%s/%s_%dx%d(%d)_fmt%s_pts%" PRId64 ".yuv",
-                        DUMP_PATH, prefix.c_str(), w, h, alignedW, fmt->strFmt.c_str(), omxBuffer->pts);
+    int ret = sprintf_s(name, sizeof(name), "%s/%s_%dx%d(%d)_fmt%s_pts%" PRId64 ".yuv", DUMP_PATH, prefix.c_str(), w, h,
+        alignedW, fmt->strFmt.c_str(), omxBuffer->pts);
     if (ret > 0) {
         ofstream ofs(name, ios::binary);
         if (ofs.is_open()) {
@@ -232,8 +231,8 @@ void ImageCodec::BufferInfo::DumpLinearBuffer(const string& prefix) const
     if (isInput) {
         ret = sprintf_s(name, sizeof(name), "%s/%s.bin", DUMP_PATH, prefix.c_str());
     } else {
-        ret = sprintf_s(name, sizeof(name), "%s/%s_(%d)_pts%" PRId64 ".yuv",
-                        DUMP_PATH, prefix.c_str(), imgCodecBuffer->GetStride(), omxBuffer->pts);
+        ret = sprintf_s(name, sizeof(name), "%s/%s_(%d)_pts%" PRId64 ".yuv", DUMP_PATH, prefix.c_str(),
+            imgCodecBuffer->GetStride(), omxBuffer->pts);
     }
     if (ret <= 0) {
         LOGW("sprintf_s failed");

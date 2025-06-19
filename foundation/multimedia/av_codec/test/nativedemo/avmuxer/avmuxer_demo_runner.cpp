@@ -27,7 +27,7 @@ using namespace OHOS::MediaAVCodec;
 constexpr int RUN_TIME = 60000;
 constexpr int DEMO_THREAD_COUNT = 10;
 
-static int RunLoopNativeMuxer(const string &out)
+static int RunLoopNativeMuxer(const string& out)
 {
     time_t startTime = 0;
     time_t curTime = 0;

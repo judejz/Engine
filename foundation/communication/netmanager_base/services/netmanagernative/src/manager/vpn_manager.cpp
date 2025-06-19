@@ -38,8 +38,8 @@ namespace OHOS {
 namespace NetManagerStandard {
 
 namespace {
-constexpr const char *TUN_CARD_NAME = "vpn-tun";
-constexpr const char *TUN_DEVICE_PATH = "/dev/tun";
+constexpr const char* TUN_CARD_NAME = "vpn-tun";
+constexpr const char* TUN_DEVICE_PATH = "/dev/tun";
 constexpr int32_t NET_MASK_MAX_LENGTH = 32;
 constexpr int32_t MAX_UNIX_SOCKET_CLIENT = 5;
 } // namespace
@@ -107,7 +107,7 @@ void VpnManager::DestroyVpnInterface()
     }
 }
 
-int32_t VpnManager::SetVpnResult(std::atomic_int &fd, unsigned long cmd, ifreq &ifr)
+int32_t VpnManager::SetVpnResult(std::atomic_int& fd, unsigned long cmd, ifreq& ifr)
 {
     if (fd > 0) {
         if (ioctl(fd, cmd, &ifr) < 0) {
@@ -118,7 +118,7 @@ int32_t VpnManager::SetVpnResult(std::atomic_int &fd, unsigned long cmd, ifreq &
     return NETMANAGER_SUCCESS;
 }
 
-int32_t VpnManager::SetVpnMtu(const std::string &ifName, int32_t mtu)
+int32_t VpnManager::SetVpnMtu(const std::string& ifName, int32_t mtu)
 {
     if (mtu <= 0) {
         NETNATIVE_LOGE("invalid mtu value");
@@ -142,7 +142,7 @@ int32_t VpnManager::SetVpnMtu(const std::string &ifName, int32_t mtu)
     }
 }
 
-int32_t VpnManager::SetVpnAddress(const std::string &ifName, const std::string &tunAddr, int32_t prefix)
+int32_t VpnManager::SetVpnAddress(const std::string& ifName, const std::string& tunAddr, int32_t prefix)
 {
     ifreq ifr = {};
     if (InitIfreq(ifr, ifName) != NETMANAGER_SUCCESS) {
@@ -152,7 +152,7 @@ int32_t VpnManager::SetVpnAddress(const std::string &ifName, const std::string &
     bool isIpv6 = CommonUtils::IsValidIPV6(tunAddr);
     if (isIpv6) {
         struct in6_ifreq ifr6 = {};
-        if (ioctl(net6Sock_, SIOCGIFINDEX, &ifr) <0) {
+        if (ioctl(net6Sock_, SIOCGIFINDEX, &ifr) < 0) {
             NETNATIVE_LOGE(" get network interface ipv6 failed: %{public}d", errno);
             return NETMANAGER_ERROR;
         }
@@ -172,7 +172,7 @@ int32_t VpnManager::SetVpnAddress(const std::string &ifName, const std::string &
             return NETMANAGER_ERROR;
         }
 
-        auto sin = reinterpret_cast<sockaddr_in *>(&ifr.ifr_addr);
+        auto sin = reinterpret_cast<sockaddr_in*>(&ifr.ifr_addr);
         sin->sin_family = AF_INET;
         sin->sin_addr = ipv4Addr;
         if (ioctl(net4Sock_, SIOCSIFADDR, &ifr) < 0) {
@@ -185,7 +185,7 @@ int32_t VpnManager::SetVpnAddress(const std::string &ifName, const std::string &
             return NETMANAGER_ERROR;
         }
         in_addr_t mask = prefix ? (~0 << (NET_MASK_MAX_LENGTH - prefix)) : 0;
-        sin = reinterpret_cast<sockaddr_in *>(&ifr.ifr_netmask);
+        sin = reinterpret_cast<sockaddr_in*>(&ifr.ifr_netmask);
         sin->sin_family = AF_INET;
         sin->sin_addr.s_addr = htonl(mask);
         if (ioctl(net4Sock_, SIOCSIFNETMASK, &ifr) < 0) {
@@ -236,7 +236,7 @@ int32_t VpnManager::SetVpnDown()
     }
 }
 
-int32_t VpnManager::InitIfreq(ifreq &ifr, const std::string &cardName)
+int32_t VpnManager::InitIfreq(ifreq& ifr, const std::string& cardName)
 {
     if (memset_s(&ifr, sizeof(ifr), 0, sizeof(ifr)) != EOK) {
         NETNATIVE_LOGE("memset_s ifr failed!");
@@ -251,7 +251,7 @@ int32_t VpnManager::InitIfreq(ifreq &ifr, const std::string &cardName)
 
 int32_t VpnManager::SendVpnInterfaceFdToClient(int32_t clientFd, int32_t tunFd)
 {
-    char buf[1] = {0};
+    char buf[1] = { 0 };
     iovec iov;
     iov.iov_base = buf;
     iov.iov_len = sizeof(buf);
@@ -273,7 +273,7 @@ int32_t VpnManager::SendVpnInterfaceFdToClient(int32_t clientFd, int32_t tunFd)
     message.msg_iovlen = 1;
     message.msg_control = cmsgu.cmsg;
     message.msg_controllen = sizeof(cmsgu.cmsg);
-    cmsghdr *cmsgh = CMSG_FIRSTHDR(&message);
+    cmsghdr* cmsgh = CMSG_FIRSTHDR(&message);
     cmsgh->cmsg_len = CMSG_LEN(sizeof(tunFd));
     cmsgh->cmsg_level = SOL_SOCKET;
     cmsgh->cmsg_type = SCM_RIGHTS;
@@ -301,7 +301,7 @@ void VpnManager::StartUnixSocketListen()
     sockaddr_in clientAddr;
     socklen_t len = sizeof(clientAddr);
     while (true) {
-        int32_t clientFd = accept(serverfd, reinterpret_cast<sockaddr *>(&clientAddr), &len);
+        int32_t clientFd = accept(serverfd, reinterpret_cast<sockaddr*>(&clientAddr), &len);
         if (clientFd < 0) {
             NETNATIVE_LOGE("accept socket error: %{public}d", errno);
             continue;

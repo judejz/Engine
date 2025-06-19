@@ -42,7 +42,7 @@ void StackMemOverWrite()
 std::string CodecListCapiMock::GetName()
 {
     if (codeclist_ != nullptr) {
-        const char *tmp = OH_AVCapability_GetName(codeclist_);
+        const char* tmp = OH_AVCapability_GetName(codeclist_);
 
         StackMemOverWrite();
         std::string tmpStr = tmp;
@@ -127,7 +127,7 @@ Range CodecListCapiMock::GetEncoderComplexityRange()
 std::vector<int32_t> CodecListCapiMock::GetAudioSupportedSampleRates()
 {
     if (codeclist_ != nullptr) {
-        const int32_t *sampleRates = nullptr;
+        const int32_t* sampleRates = nullptr;
         uint32_t sampleRateNum = 0;
         int32_t ret = OH_AVCapability_GetAudioSupportedSampleRates(codeclist_, &sampleRates, &sampleRateNum);
         if (ret != AV_ERR_OK) {
@@ -320,7 +320,7 @@ bool CodecListCapiMock::AreVideoSizeAndFrameRateSupported(int32_t width, int32_t
 std::vector<int32_t> CodecListCapiMock::GetVideoSupportedPixelFormats()
 {
     if (codeclist_ != nullptr) {
-        const int32_t *pixFormats = nullptr;
+        const int32_t* pixFormats = nullptr;
         uint32_t pixFormatNum = 0;
         int32_t ret = OH_AVCapability_GetVideoSupportedPixelFormats(codeclist_, &pixFormats, &pixFormatNum);
         if (ret != AV_ERR_OK) {
@@ -340,7 +340,7 @@ std::vector<int32_t> CodecListCapiMock::GetVideoSupportedPixelFormats()
 std::vector<int32_t> CodecListCapiMock::GetSupportedProfiles()
 {
     if (codeclist_ != nullptr) {
-        const int32_t *profiles = nullptr;
+        const int32_t* profiles = nullptr;
         uint32_t profileNum = 0;
         int32_t ret = OH_AVCapability_GetSupportedProfiles(codeclist_, &profiles, &profileNum);
         if (ret != AV_ERR_OK) {
@@ -360,7 +360,7 @@ std::vector<int32_t> CodecListCapiMock::GetSupportedProfiles()
 std::vector<int32_t> CodecListCapiMock::GetSupportedLevelsForProfile(int32_t profile)
 {
     if (codeclist_ != nullptr) {
-        const int32_t *levels = nullptr;
+        const int32_t* levels = nullptr;
         uint32_t levelNum = 0;
         int32_t ret = OH_AVCapability_GetSupportedLevelsForProfile(codeclist_, profile, &levels, &levelNum);
         if (ret != AV_ERR_OK) {

@@ -24,13 +24,25 @@ using namespace OHOS::Media;
 using namespace OHOS::Media::Plugins;
 using namespace Ffmpeg;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-FFmpegFlacDecoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-FFmpegFlacDecoderPlugin" };
 constexpr int32_t MAX_BITS_PER_SAMPLE = 4;
 constexpr int32_t SAMPLES = 9216;
 constexpr int32_t MIN_CHANNELS = 1;
 constexpr int32_t MAX_CHANNELS = 8;
 static const int32_t FLAC_DECODER_SAMPLE_RATE_TABLE[] = {
-    8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000, 88200, 96000, 192000,
+    8000,
+    11025,
+    12000,
+    16000,
+    22050,
+    24000,
+    32000,
+    44100,
+    48000,
+    64000,
+    88200,
+    96000,
+    192000,
 };
 } // namespace
 
@@ -40,8 +52,7 @@ namespace Plugins {
 namespace Ffmpeg {
 FFmpegFlacDecoderPlugin::FFmpegFlacDecoderPlugin(const std::string& name)
     : CodecPlugin(name), channels(0), basePlugin(std::make_unique<FfmpegBaseDecoder>())
-{
-}
+{}
 
 FFmpegFlacDecoderPlugin::~FFmpegFlacDecoderPlugin()
 {
@@ -52,14 +63,12 @@ FFmpegFlacDecoderPlugin::~FFmpegFlacDecoderPlugin()
 
 bool FFmpegFlacDecoderPlugin::CheckSampleRate(int32_t sampleRate) const noexcept
 {
-    bool isExist = std::any_of(std::begin(FLAC_DECODER_SAMPLE_RATE_TABLE),
-        std::end(FLAC_DECODER_SAMPLE_RATE_TABLE), [sampleRate](int32_t value) {
-        return value == sampleRate;
-    });
+    bool isExist = std::any_of(std::begin(FLAC_DECODER_SAMPLE_RATE_TABLE), std::end(FLAC_DECODER_SAMPLE_RATE_TABLE),
+        [sampleRate](int32_t value) { return value == sampleRate; });
     return isExist;
 }
 
-Status FFmpegFlacDecoderPlugin::CheckFormat(const std::shared_ptr<Meta> &format)
+Status FFmpegFlacDecoderPlugin::CheckFormat(const std::shared_ptr<Meta>& format)
 {
     int32_t channelCount;
     int32_t sampleRate;
@@ -105,7 +114,7 @@ Status FFmpegFlacDecoderPlugin::Stop()
     return Status::OK;
 }
 
-Status FFmpegFlacDecoderPlugin::SetParameter(const std::shared_ptr<Meta> &parameter)
+Status FFmpegFlacDecoderPlugin::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     Status ret = basePlugin->AllocateContext("flac");
     if (ret != Status::OK) {
@@ -134,7 +143,7 @@ Status FFmpegFlacDecoderPlugin::SetParameter(const std::shared_ptr<Meta> &parame
     return Status::OK;
 }
 
-Status FFmpegFlacDecoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
+Status FFmpegFlacDecoderPlugin::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     auto format = basePlugin->GetFormat();
     format->SetData(Tag::MIME_TYPE, MediaAVCodec::AVCodecMimeType::MEDIA_MIMETYPE_AUDIO_FLAC);
@@ -142,22 +151,22 @@ Status FFmpegFlacDecoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
     return Status::OK;
 }
 
-Status FFmpegFlacDecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer)
+Status FFmpegFlacDecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer>& inputBuffer)
 {
     return basePlugin->ProcessSendData(inputBuffer);
 }
 
-Status FFmpegFlacDecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer)
+Status FFmpegFlacDecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer>& outputBuffer)
 {
     return basePlugin->ProcessReceiveData(outputBuffer);
 }
 
-Status FFmpegFlacDecoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers)
+Status FFmpegFlacDecoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>>& inputBuffers)
 {
     return Status::OK;
 }
 
-Status FFmpegFlacDecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers)
+Status FFmpegFlacDecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>>& outputBuffers)
 {
     return Status::OK;
 }

@@ -32,9 +32,9 @@ namespace AudioStandard {
 
 static uint64_t g_id = 1;
 static const uint32_t NORMAL_ENDPOINT_RELEASE_DELAY_TIME = 10000; // 10ms
-static const uint32_t A2DP_ENDPOINT_RELEASE_DELAY_TIME = 3000; // 3ms
+static const uint32_t A2DP_ENDPOINT_RELEASE_DELAY_TIME = 3000;    // 3ms
 
-AudioService *AudioService::GetInstance()
+AudioService* AudioService::GetInstance()
 {
     static AudioService AudioService;
 
@@ -51,7 +51,7 @@ AudioService::~AudioService()
     AUDIO_INFO_LOG("~AudioService()");
 }
 
-int32_t AudioService::OnProcessRelease(IAudioProcessStream *process)
+int32_t AudioService::OnProcessRelease(IAudioProcessStream* process)
 {
     std::lock_guard<std::mutex> processListLock(processListMutex_);
     bool isFind = false;
@@ -66,8 +66,9 @@ int32_t AudioService::OnProcessRelease(IAudioProcessStream *process)
             if ((*paired).second->GetStatus() == AudioEndpoint::EndpointStatus::UNLINKED) {
                 needRelease = true;
                 endpointName = (*paired).second->GetEndpointName();
-                delayTime = (*paired).second->GetDeviceInfo().deviceType == DEVICE_TYPE_BLUETOOTH_A2DP ?
-                    A2DP_ENDPOINT_RELEASE_DELAY_TIME : NORMAL_ENDPOINT_RELEASE_DELAY_TIME;
+                delayTime = (*paired).second->GetDeviceInfo().deviceType == DEVICE_TYPE_BLUETOOTH_A2DP
+                                ? A2DP_ENDPOINT_RELEASE_DELAY_TIME
+                                : NORMAL_ENDPOINT_RELEASE_DELAY_TIME;
             }
             linkedPairedList_.erase(paired);
             isFind = true;
@@ -93,7 +94,7 @@ int32_t AudioService::OnProcessRelease(IAudioProcessStream *process)
     return SUCCESS;
 }
 
-sptr<IpcStreamInServer> AudioService::GetIpcStream(const AudioProcessConfig &config, int32_t &ret)
+sptr<IpcStreamInServer> AudioService::GetIpcStream(const AudioProcessConfig& config, int32_t& ret)
 {
     Trace trace("AudioService::GetIpcStream");
     if (innerCapturerMgr_ == nullptr) {
@@ -169,13 +170,13 @@ InnerCapFilterPolicy AudioService::GetInnerCapFilterPolicy()
 }
 
 template<typename T>
-bool isFilterMatched(const std::vector<T> &params, T param, FilterMode mode)
+bool isFilterMatched(const std::vector<T>& params, T param, FilterMode mode)
 {
     bool isFound = std::count(params.begin(), params.end(), param) != 0;
     return (mode == FilterMode::INCLUDE && isFound) || (mode == FilterMode::EXCLUDE && !isFound);
 }
 
-bool AudioService::ShouldBeInnerCap(const AudioProcessConfig &rendererConfig)
+bool AudioService::ShouldBeInnerCap(const AudioProcessConfig& rendererConfig)
 {
     bool canBeCaptured = rendererConfig.privacyType == AudioPrivacyType::PRIVACY_TYPE_PUBLIC;
     if (!canBeCaptured) {
@@ -188,14 +189,14 @@ bool AudioService::ShouldBeInnerCap(const AudioProcessConfig &rendererConfig)
         case POLICY_INVALID:
             return false;
         case POLICY_USAGES_ONLY:
-            res = isFilterMatched(workingConfig_.filterOptions.usages,
-                rendererConfig.rendererInfo.streamUsage, workingConfig_.filterOptions.usageFilterMode);
+            res = isFilterMatched(workingConfig_.filterOptions.usages, rendererConfig.rendererInfo.streamUsage,
+                workingConfig_.filterOptions.usageFilterMode);
             break;
         case POLICY_USAGES_AND_PIDS:
             res = isFilterMatched(workingConfig_.filterOptions.usages, rendererConfig.rendererInfo.streamUsage,
-                workingConfig_.filterOptions.usageFilterMode) &&
-                isFilterMatched(workingConfig_.filterOptions.pids, rendererConfig.appInfo.appPid,
-                workingConfig_.filterOptions.pidFilterMode);
+                      workingConfig_.filterOptions.usageFilterMode) &&
+                  isFilterMatched(workingConfig_.filterOptions.pids, rendererConfig.appInfo.appPid,
+                      workingConfig_.filterOptions.pidFilterMode);
             break;
         default:
             break;
@@ -206,7 +207,7 @@ bool AudioService::ShouldBeInnerCap(const AudioProcessConfig &rendererConfig)
     return res;
 }
 
-bool AudioService::ShouldBeDualTone(const AudioProcessConfig &config)
+bool AudioService::ShouldBeDualTone(const AudioProcessConfig& config)
 {
     CHECK_AND_RETURN_RET_LOG(Util::IsRingerOrAlarmerStreamUsage(config.rendererInfo.streamUsage), false,
         "Wrong usage ,should not be dualtone");
@@ -221,7 +222,8 @@ bool AudioService::ShouldBeDualTone(const AudioProcessConfig &config)
         return false;
     }
     AUDIO_INFO_LOG("Get DeviceInfo from policy server success, deviceType: %{public}d, "
-        "supportLowLatency: %{public}d", deviceInfo.deviceType, deviceInfo.isLowLatencyDevice);
+                   "supportLowLatency: %{public}d",
+        deviceInfo.deviceType, deviceInfo.isLowLatencyDevice);
     if (deviceInfo.deviceType == DEVICE_TYPE_WIRED_HEADSET || deviceInfo.deviceType == DEVICE_TYPE_WIRED_HEADPHONES ||
         deviceInfo.deviceType == DEVICE_TYPE_BLUETOOTH_A2DP || deviceInfo.deviceType == DEVICE_TYPE_USB_HEADSET ||
         deviceInfo.deviceType == DEVICE_TYPE_USB_ARM_HEADSET) {
@@ -345,7 +347,7 @@ int32_t AudioService::DisableDualToneList(uint32_t sessionId)
 }
 
 // Only one session is working at the same time.
-int32_t AudioService::OnCapturerFilterChange(uint32_t sessionId, const AudioPlaybackCaptureConfig &newConfig)
+int32_t AudioService::OnCapturerFilterChange(uint32_t sessionId, const AudioPlaybackCaptureConfig& newConfig)
 {
     Trace trace("AudioService::OnCapturerFilterChange");
     // in plan:
@@ -406,7 +408,7 @@ int32_t AudioService::OnCapturerFilterRemove(uint32_t sessionId)
     return SUCCESS;
 }
 
-bool AudioService::IsEndpointTypeVoip(const AudioProcessConfig &config, DeviceInfo &deviceInfo)
+bool AudioService::IsEndpointTypeVoip(const AudioProcessConfig& config, DeviceInfo& deviceInfo)
 {
     if (config.rendererInfo.streamUsage == STREAM_USAGE_VOICE_COMMUNICATION ||
         config.rendererInfo.streamUsage == STREAM_USAGE_VIDEO_COMMUNICATION) {
@@ -419,27 +421,27 @@ bool AudioService::IsEndpointTypeVoip(const AudioProcessConfig &config, DeviceIn
     return false;
 }
 
-sptr<AudioProcessInServer> AudioService::GetAudioProcess(const AudioProcessConfig &config)
+sptr<AudioProcessInServer> AudioService::GetAudioProcess(const AudioProcessConfig& config)
 {
     Trace trace("AudioService::GetAudioProcess for " + std::to_string(config.appInfo.appPid));
     AUDIO_INFO_LOG("GetAudioProcess dump %{public}s", ProcessConfig::DumpProcessConfig(config).c_str());
     DeviceInfo deviceInfo = GetDeviceInfoForProcess(config);
     std::lock_guard<std::mutex> lock(processListMutex_);
-    std::shared_ptr<AudioEndpoint> audioEndpoint = GetAudioEndpointForDevice(deviceInfo, config,
-        IsEndpointTypeVoip(config, deviceInfo));
+    std::shared_ptr<AudioEndpoint> audioEndpoint =
+        GetAudioEndpointForDevice(deviceInfo, config, IsEndpointTypeVoip(config, deviceInfo));
     CHECK_AND_RETURN_RET_LOG(audioEndpoint != nullptr, nullptr, "no endpoint found for the process");
 
     uint32_t totalSizeInframe = 0;
     uint32_t spanSizeInframe = 0;
     audioEndpoint->GetPreferBufferInfo(totalSizeInframe, spanSizeInframe);
-    CHECK_AND_RETURN_RET_LOG(*deviceInfo.audioStreamInfo.samplingRate.rbegin() > 0, nullptr,
-        "Sample rate in server is invalid.");
+    CHECK_AND_RETURN_RET_LOG(
+        *deviceInfo.audioStreamInfo.samplingRate.rbegin() > 0, nullptr, "Sample rate in server is invalid.");
 
     sptr<AudioProcessInServer> process = AudioProcessInServer::Create(config, this);
     CHECK_AND_RETURN_RET_LOG(process != nullptr, nullptr, "AudioProcessInServer create failed.");
 
-    std::shared_ptr<OHAudioBuffer> buffer = audioEndpoint->GetEndpointType()
-         == AudioEndpoint::TYPE_INDEPENDENT ? audioEndpoint->GetBuffer() : nullptr;
+    std::shared_ptr<OHAudioBuffer> buffer =
+        audioEndpoint->GetEndpointType() == AudioEndpoint::TYPE_INDEPENDENT ? audioEndpoint->GetBuffer() : nullptr;
     int32_t ret = process->ConfigProcessBuffer(totalSizeInframe, spanSizeInframe, deviceInfo.audioStreamInfo, buffer);
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, nullptr, "ConfigProcessBuffer failed");
 
@@ -471,8 +473,8 @@ void AudioService::ResetAudioEndpoint()
             }
 
             DeviceInfo deviceInfo = GetDeviceInfoForProcess(config);
-            std::shared_ptr<AudioEndpoint> audioEndpoint = GetAudioEndpointForDevice(deviceInfo, config,
-                IsEndpointTypeVoip(config, deviceInfo));
+            std::shared_ptr<AudioEndpoint> audioEndpoint =
+                GetAudioEndpointForDevice(deviceInfo, config, IsEndpointTypeVoip(config, deviceInfo));
             CHECK_AND_RETURN_LOG(audioEndpoint != nullptr, "Get new endpoint failed");
 
             ret = LinkProcessToEndpoint((*paired).first, audioEndpoint);
@@ -512,12 +514,10 @@ int32_t AudioService::NotifyStreamVolumeChanged(AudioStreamType streamType, floa
     return ret;
 }
 
-int32_t AudioService::LinkProcessToEndpoint(sptr<AudioProcessInServer> process,
-    std::shared_ptr<AudioEndpoint> endpoint)
+int32_t AudioService::LinkProcessToEndpoint(sptr<AudioProcessInServer> process, std::shared_ptr<AudioEndpoint> endpoint)
 {
     int32_t ret = endpoint->LinkProcessStream(process);
-    if (ret != SUCCESS && endpoint->GetLinkedProcessCount() == 0 &&
-        endpointList_.count(endpoint->GetEndpointName())) {
+    if (ret != SUCCESS && endpoint->GetLinkedProcessCount() == 0 && endpointList_.count(endpoint->GetEndpointName())) {
         std::string endpointToErase = endpoint->GetEndpointName();
         endpointList_.erase(endpoint->GetEndpointName());
         AUDIO_ERR_LOG("LinkProcessStream failed, erase endpoint %{public}s", endpointToErase.c_str());
@@ -538,8 +538,8 @@ int32_t AudioService::LinkProcessToEndpoint(sptr<AudioProcessInServer> process,
     return SUCCESS;
 }
 
-int32_t AudioService::UnlinkProcessToEndpoint(sptr<AudioProcessInServer> process,
-    std::shared_ptr<AudioEndpoint> endpoint)
+int32_t AudioService::UnlinkProcessToEndpoint(
+    sptr<AudioProcessInServer> process, std::shared_ptr<AudioEndpoint> endpoint)
 {
     int32_t ret = endpoint->UnlinkProcessStream(process);
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ERR_OPERATION_FAILED, "UnlinkProcessStream failed");
@@ -553,8 +553,7 @@ int32_t AudioService::UnlinkProcessToEndpoint(sptr<AudioProcessInServer> process
 void AudioService::DelayCallReleaseEndpoint(std::string endpointName, int32_t delayInMs)
 {
     AUDIO_INFO_LOG("Delay release endpoint [%{public}s] start.", endpointName.c_str());
-    CHECK_AND_RETURN_LOG(endpointList_.count(endpointName),
-        "Find no such endpoint: %{public}s", endpointName.c_str());
+    CHECK_AND_RETURN_LOG(endpointList_.count(endpointName), "Find no such endpoint: %{public}s", endpointName.c_str());
     std::unique_lock<std::mutex> lock(releaseEndpointMutex_);
     releaseEndpointCV_.wait_for(lock, std::chrono::milliseconds(delayInMs), [this, endpointName] {
         if (releasingEndpointSet_.count(endpointName)) {
@@ -572,9 +571,9 @@ void AudioService::DelayCallReleaseEndpoint(std::string endpointName, int32_t de
     releasingEndpointSet_.erase(endpointName);
 
     std::shared_ptr<AudioEndpoint> temp = nullptr;
-    CHECK_AND_RETURN_LOG(endpointList_.find(endpointName) != endpointList_.end() &&
-        endpointList_[endpointName] != nullptr, "Endpoint %{public}s not available, stop call release",
-        endpointName.c_str());
+    CHECK_AND_RETURN_LOG(
+        endpointList_.find(endpointName) != endpointList_.end() && endpointList_[endpointName] != nullptr,
+        "Endpoint %{public}s not available, stop call release", endpointName.c_str());
     temp = endpointList_[endpointName];
     if (temp->GetStatus() == AudioEndpoint::EndpointStatus::UNLINKED) {
         AUDIO_INFO_LOG("%{public}s not in use anymore, call release!", endpointName.c_str());
@@ -587,14 +586,15 @@ void AudioService::DelayCallReleaseEndpoint(std::string endpointName, int32_t de
     return;
 }
 
-DeviceInfo AudioService::GetDeviceInfoForProcess(const AudioProcessConfig &config)
+DeviceInfo AudioService::GetDeviceInfoForProcess(const AudioProcessConfig& config)
 {
     // send the config to AudioPolicyServera and get the device info.
     DeviceInfo deviceInfo;
     bool ret = PolicyHandler::GetInstance().GetProcessDeviceInfo(config, deviceInfo);
     if (ret) {
         AUDIO_INFO_LOG("Get DeviceInfo from policy server success, deviceType: %{public}d, "
-            "supportLowLatency: %{public}d", deviceInfo.deviceType, deviceInfo.isLowLatencyDevice);
+                       "supportLowLatency: %{public}d",
+            deviceInfo.deviceType, deviceInfo.isLowLatencyDevice);
         return deviceInfo;
     } else {
         AUDIO_WARNING_LOG("GetProcessDeviceInfo from audio policy server failed!");
@@ -611,14 +611,14 @@ DeviceInfo AudioService::GetDeviceInfoForProcess(const AudioProcessConfig &confi
         deviceInfo.deviceRole = OUTPUT_DEVICE;
         deviceInfo.deviceType = DEVICE_TYPE_SPEAKER;
     }
-    AudioStreamInfo targetStreamInfo = {SAMPLE_RATE_48000, ENCODING_PCM, SAMPLE_S16LE, STEREO}; // note: read from xml
+    AudioStreamInfo targetStreamInfo = { SAMPLE_RATE_48000, ENCODING_PCM, SAMPLE_S16LE, STEREO }; // note: read from xml
     deviceInfo.audioStreamInfo = targetStreamInfo;
     deviceInfo.deviceName = "mmap_device";
     return deviceInfo;
 }
 
-std::shared_ptr<AudioEndpoint> AudioService::GetAudioEndpointForDevice(DeviceInfo &deviceInfo,
-    const AudioProcessConfig &clientConfig, bool isVoipStream)
+std::shared_ptr<AudioEndpoint> AudioService::GetAudioEndpointForDevice(
+    DeviceInfo& deviceInfo, const AudioProcessConfig& clientConfig, bool isVoipStream)
 {
     int32_t endpointSeparateFlag = -1;
     GetSysPara("persist.multimedia.audioflag.fast.disableseparate", endpointSeparateFlag);
@@ -634,8 +634,9 @@ std::shared_ptr<AudioEndpoint> AudioService::GetAudioEndpointForDevice(DeviceInf
             AUDIO_INFO_LOG("AudioService find endpoint already exist for deviceKey:%{public}s", deviceKey.c_str());
             return endpointList_[deviceKey];
         } else {
-            std::shared_ptr<AudioEndpoint> endpoint = AudioEndpoint::CreateEndpoint(isVoipStream ?
-                AudioEndpoint::TYPE_VOIP_MMAP : AudioEndpoint::TYPE_MMAP, endpointFlag, clientConfig, deviceInfo);
+            std::shared_ptr<AudioEndpoint> endpoint =
+                AudioEndpoint::CreateEndpoint(isVoipStream ? AudioEndpoint::TYPE_VOIP_MMAP : AudioEndpoint::TYPE_MMAP,
+                    endpointFlag, clientConfig, deviceInfo);
             CHECK_AND_RETURN_RET_LOG(endpoint != nullptr, nullptr, "Create mmap AudioEndpoint failed.");
             AUDIO_INFO_LOG("Add endpoint %{public}s to endpointList_", deviceKey.c_str());
             endpointList_[deviceKey] = endpoint;
@@ -644,8 +645,8 @@ std::shared_ptr<AudioEndpoint> AudioService::GetAudioEndpointForDevice(DeviceInf
     } else {
         // Create Independent stream.
         std::string deviceKey = deviceInfo.networkId + std::to_string(deviceInfo.deviceId) + "_" + std::to_string(g_id);
-        std::shared_ptr<AudioEndpoint> endpoint = AudioEndpoint::CreateEndpoint(AudioEndpoint::TYPE_INDEPENDENT,
-            g_id, clientConfig, deviceInfo);
+        std::shared_ptr<AudioEndpoint> endpoint =
+            AudioEndpoint::CreateEndpoint(AudioEndpoint::TYPE_INDEPENDENT, g_id, clientConfig, deviceInfo);
         CHECK_AND_RETURN_RET_LOG(endpoint != nullptr, nullptr, "Create independent AudioEndpoint failed.");
         g_id++;
         AUDIO_INFO_LOG("Add endpointSeperate %{public}s to endpointList_", deviceKey.c_str());
@@ -654,12 +655,12 @@ std::shared_ptr<AudioEndpoint> AudioService::GetAudioEndpointForDevice(DeviceInf
     }
 }
 
-void AudioService::Dump(std::string &dumpString)
+void AudioService::Dump(std::string& dumpString)
 {
     AUDIO_INFO_LOG("AudioService dump begin");
     if (workingInnerCapId_ != 0) {
-        AppendFormat(dumpString, "  - InnerCap filter: %s\n",
-            ProcessConfig::DumpInnerCapConfig(workingConfig_).c_str());
+        AppendFormat(
+            dumpString, "  - InnerCap filter: %s\n", ProcessConfig::DumpInnerCapConfig(workingConfig_).c_str());
     }
     // dump process
     for (auto paired : linkedPairedList_) {
@@ -701,7 +702,7 @@ float AudioService::GetMaxAmplitude(bool isOutputDevice)
 
 int32_t AudioService::UpdateSourceType(SourceType sourceType)
 {
-    AudioCapturerSource *audioCapturerSourceInstance = AudioCapturerSource::GetInstance("primary");
+    AudioCapturerSource* audioCapturerSourceInstance = AudioCapturerSource::GetInstance("primary");
     CHECK_AND_RETURN_RET_LOG(audioCapturerSourceInstance != nullptr, ERROR, "source is null");
 
     return audioCapturerSourceInstance->UpdateSourceType(sourceType);

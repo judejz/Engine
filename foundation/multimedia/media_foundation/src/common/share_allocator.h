@@ -24,8 +24,8 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 /**
-* @brief Enumerate the shared memory types.
-*/
+ * @brief Enumerate the shared memory types.
+ */
 enum struct ShareMemType : uint8_t {
     /** Readable and writable shared memory */
     READ_WRITE_TYPE = 0x1,

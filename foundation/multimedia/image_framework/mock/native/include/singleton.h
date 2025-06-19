@@ -22,31 +22,30 @@
 
 namespace OHOS {
 #define DECLARE_DELAYED_SINGLETON(MyClass) \
-do \
-{ \
-public: \
-    ~MyClass(); \
-private: \
-    friend DelayedSingleton<MyClass>; \
-    MyClass(); \
-} while (0)
+    do {                                   \
+    public:                                \
+        ~MyClass();                        \
+                                           \
+    private:                               \
+        friend DelayedSingleton<MyClass>;  \
+        MyClass();                         \
+    } while (0)
 
 #define DECLARE_DELAYED_REF_SINGLETON(MyClass) \
-private: \
-    friend DelayedRefSingleton<MyClass>; \
-    ~MyClass(); \
+private:                                       \
+    friend DelayedRefSingleton<MyClass>;       \
+    ~MyClass();                                \
     MyClass()
 
-#define DECLARE_SINGLETON(MyClass) \
-do \
-{ \
-private: \
-    friend Singleton<MyClass>; \
-    MyClass& operator=(const MyClass&) = delete; \
-    MyClass(const MyClass&) = delete; \
-    MyClass(); \
-    ~MyClass(); \
-} while (0)
+#define DECLARE_SINGLETON(MyClass)                   \
+    do {                                             \
+    private:                                         \
+        friend Singleton<MyClass>;                   \
+        MyClass& operator=(const MyClass&) = delete; \
+        MyClass(const MyClass&) = delete;            \
+        MyClass();                                   \
+        ~MyClass();                                  \
+    } while (0)
 
 template<typename T>
 class DelayedSingleton : public NoCopyable {

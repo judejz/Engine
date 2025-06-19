@@ -76,16 +76,10 @@ const std::string SINGLE_KNUCKLE_ABILITY = "SingleKnuckleDoubleClickGesture";
 const std::string DOUBLE_KNUCKLE_ABILITY = "DoubleKnuckleDoubleClickGesture";
 const std::string TOUCHPAD_TRIP_TAP_ABILITY = "ThreeFingersTap";
 
-enum SpecialType {
-    SPECIAL_ALL = 0,
-    SUBSCRIBER_BEFORE_DELAY = 1,
-    KEY_DOWN_ACTION = 2
-};
-const std::map<int32_t, SpecialType> SPECIAL_KEYS = {
-    { KeyEvent::KEYCODE_POWER, SpecialType::KEY_DOWN_ACTION },
+enum SpecialType { SPECIAL_ALL = 0, SUBSCRIBER_BEFORE_DELAY = 1, KEY_DOWN_ACTION = 2 };
+const std::map<int32_t, SpecialType> SPECIAL_KEYS = { { KeyEvent::KEYCODE_POWER, SpecialType::KEY_DOWN_ACTION },
     { KeyEvent::KEYCODE_VOLUME_DOWN, SpecialType::SPECIAL_ALL },
-    { KeyEvent::KEYCODE_VOLUME_UP, SpecialType::SPECIAL_ALL }
-};
+    { KeyEvent::KEYCODE_VOLUME_UP, SpecialType::SPECIAL_ALL } };
 struct JsonParser {
     JsonParser() = default;
     ~JsonParser()
@@ -94,35 +88,35 @@ struct JsonParser {
             cJSON_Delete(json_);
         }
     }
-    operator cJSON *()
+    operator cJSON*()
     {
         return json_;
     }
-    cJSON *json_ { nullptr };
+    cJSON* json_ { nullptr };
 };
 
 bool IsSpecialType(int32_t keyCode, SpecialType type);
-bool GetBusinessId(const cJSON* jsonData, std::string &businessIdValue, std::vector<std::string> &businessIds);
-bool GetPreKeys(const cJSON* jsonData, ShortcutKey &shortcutKey);
-bool GetTrigger(const cJSON* jsonData, int32_t &triggerType);
-bool GetKeyDownDuration(const cJSON* jsonData, int32_t &keyDownDurationInt);
-bool GetKeyFinalKey(const cJSON* jsonData, int32_t &finalKeyInt);
-void GetKeyVal(const cJSON* json, const std::string &key, std::string &value);
-bool GetEntities(const cJSON* jsonAbility, Ability &ability);
-bool GetParams(const cJSON* jsonAbility, Ability &ability);
-bool PackageAbility(const cJSON* jsonAbility, Ability &ability);
-bool ConvertToShortcutKey(const cJSON* jsonData, ShortcutKey &shortcutKey, std::vector<std::string> &businessIds);
-bool GetKeyCode(const cJSON* jsonData, int32_t &keyCodeInt);
-bool GetKeyAction(const cJSON* jsonData, int32_t &keyActionInt);
-bool GetDelay(const cJSON* jsonData, int64_t &delayInt);
-bool GetRepeatTimes(const cJSON* jsonData, int32_t &repeatTimesInt);
-bool GetAbilityStartDelay(const cJSON* jsonData, int64_t &abilityStartDelayInt);
-bool PackageSequenceKey(const cJSON* sequenceKeysJson, SequenceKey &sequenceKey);
-bool GetSequenceKeys(const cJSON* jsonData, Sequence &sequence);
-bool IsSequenceKeysValid(const Sequence &sequence);
-bool ConvertToKeySequence(const cJSON* jsonData, Sequence &sequence);
-bool ConvertToExcludeKey(const cJSON* jsonData, ExcludeKey &exKey);
-bool ConvertToKeyRepeat(const cJSON* jsonData, RepeatKey &repeatKey);
+bool GetBusinessId(const cJSON* jsonData, std::string& businessIdValue, std::vector<std::string>& businessIds);
+bool GetPreKeys(const cJSON* jsonData, ShortcutKey& shortcutKey);
+bool GetTrigger(const cJSON* jsonData, int32_t& triggerType);
+bool GetKeyDownDuration(const cJSON* jsonData, int32_t& keyDownDurationInt);
+bool GetKeyFinalKey(const cJSON* jsonData, int32_t& finalKeyInt);
+void GetKeyVal(const cJSON* json, const std::string& key, std::string& value);
+bool GetEntities(const cJSON* jsonAbility, Ability& ability);
+bool GetParams(const cJSON* jsonAbility, Ability& ability);
+bool PackageAbility(const cJSON* jsonAbility, Ability& ability);
+bool ConvertToShortcutKey(const cJSON* jsonData, ShortcutKey& shortcutKey, std::vector<std::string>& businessIds);
+bool GetKeyCode(const cJSON* jsonData, int32_t& keyCodeInt);
+bool GetKeyAction(const cJSON* jsonData, int32_t& keyActionInt);
+bool GetDelay(const cJSON* jsonData, int64_t& delayInt);
+bool GetRepeatTimes(const cJSON* jsonData, int32_t& repeatTimesInt);
+bool GetAbilityStartDelay(const cJSON* jsonData, int64_t& abilityStartDelayInt);
+bool PackageSequenceKey(const cJSON* sequenceKeysJson, SequenceKey& sequenceKey);
+bool GetSequenceKeys(const cJSON* jsonData, Sequence& sequence);
+bool IsSequenceKeysValid(const Sequence& sequence);
+bool ConvertToKeySequence(const cJSON* jsonData, Sequence& sequence);
+bool ConvertToExcludeKey(const cJSON* jsonData, ExcludeKey& exKey);
+bool ConvertToKeyRepeat(const cJSON* jsonData, RepeatKey& repeatKey);
 std::string GenerateKey(const ShortcutKey& key);
 bool ParseShortcutKeys(const JsonParser& parser, std::map<std::string, ShortcutKey>& shortcutKeyMap,
     std::vector<std::string>& businessIds);
@@ -130,11 +124,11 @@ bool ParseSequences(const JsonParser& parser, std::vector<Sequence>& sequenceVec
 bool ParseExcludeKeys(const JsonParser& parser, std::vector<ExcludeKey>& excludeKeyVec);
 bool ParseRepeatKeys(const JsonParser& parser, std::vector<RepeatKey>& repeatKeyVec);
 bool ParseTwoFingerGesture(const JsonParser& parser, TwoFingerGesture& gesture);
-bool IsPackageKnuckleGesture(const cJSON* jsonData, const std::string knuckleGesture, Ability &launchAbility);
-bool IsParseKnuckleGesture(const JsonParser &parser, const std::string ability, KnuckleGesture &knuckleGesture);
+bool IsPackageKnuckleGesture(const cJSON* jsonData, const std::string knuckleGesture, Ability& launchAbility);
+bool IsParseKnuckleGesture(const JsonParser& parser, const std::string ability, KnuckleGesture& knuckleGesture);
 float AbsDiff(KnuckleGesture knuckleGesture, const std::shared_ptr<PointerEvent> pointerEvent);
 bool IsEqual(float f1, float f2);
-bool ParseMultiFingersTap(const JsonParser &parser, const std::string ability, MultiFingersTap &mulFingersTap);
+bool ParseMultiFingersTap(const JsonParser& parser, const std::string ability, MultiFingersTap& mulFingersTap);
 } // namespace MMI
 } // namespace OHOS
 #endif // KEY_COMMAND_HANDLER_UTIL_H

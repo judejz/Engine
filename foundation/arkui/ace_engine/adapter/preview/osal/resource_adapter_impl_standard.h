@@ -56,15 +56,16 @@ public:
     std::string GetMediaPath(uint32_t resId) override;
     std::string GetMediaPathByName(const std::string& resName) override;
     std::string GetRawfile(const std::string& fileName) override;
-    bool GetRawFileData(const std::string& rawFile, size_t& len, std::unique_ptr<uint8_t[]> &dest) override;
-    bool GetMediaData(uint32_t resId, size_t& len, std::unique_ptr<uint8_t[]> &dest) override;
-    bool GetMediaData(const std::string& resName, size_t& len, std::unique_ptr<uint8_t[]> &dest) override;
+    bool GetRawFileData(const std::string& rawFile, size_t& len, std::unique_ptr<uint8_t[]>& dest) override;
+    bool GetMediaData(uint32_t resId, size_t& len, std::unique_ptr<uint8_t[]>& dest) override;
+    bool GetMediaData(const std::string& resName, size_t& len, std::unique_ptr<uint8_t[]>& dest) override;
     void UpdateResourceManager(const std::string& bundleName, const std::string& moduleName) override;
     uint32_t GetSymbolById(uint32_t resId) const override;
     uint32_t GetSymbolByName(const char* resName) const override;
     ColorMode GetResourceColorMode() const override;
     RefPtr<ResourceAdapter> GetOverrideResourceAdapter(
         const ResourceConfiguration& config, const ConfigurationChange& configurationChange) override;
+
 private:
     static std::string GetActualResourceName(const std::string& resName);
 

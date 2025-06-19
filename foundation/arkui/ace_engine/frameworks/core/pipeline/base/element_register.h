@@ -108,17 +108,19 @@ public:
         const std::string& id, bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
     void DumpGeometryTransition();
 
-    void ReSyncGeometryTransition(const WeakPtr<NG::FrameNode>& trigger = nullptr,
-                                  const AnimationOption& option = AnimationOption());
+    void ReSyncGeometryTransition(
+        const WeakPtr<NG::FrameNode>& trigger = nullptr, const AnimationOption& option = AnimationOption());
 
     void AddPendingRemoveNode(const RefPtr<NG::UINode>& node);
     void ClearPendingRemoveNodes();
 
-    void RegisterJSCleanUpIdleTaskFunc(const std::function<void(void)>& jsCallback) {
+    void RegisterJSCleanUpIdleTaskFunc(const std::function<void(void)>& jsCallback)
+    {
         jsCleanUpIdleTaskCallback_ = std::move(jsCallback);
     }
 
-    void CallJSCleanUpIdleTaskFunc() {
+    void CallJSCleanUpIdleTaskFunc()
+    {
         if (jsCleanUpIdleTaskCallback_) {
             jsCleanUpIdleTaskCallback_();
         }

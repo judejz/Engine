@@ -49,7 +49,7 @@ extern "C" {
 #endif
 #endif /* __cplusplus */
 
-typedef struct DBM *KVStoreHandle;
+typedef struct DBM* KVStoreHandle;
 int DBM_GetKVStore(const char* storeFullPath, KVStoreHandle* kvStore);
 
 int DBM_Get(KVStoreHandle db, const char* key, void* value, unsigned int count, unsigned int* realValueLen);
@@ -67,5 +67,5 @@ void DBM_KVStoreControl(KVStoreHandle db, int cmd, void* arg);
 #endif
 #endif /* __cplusplus */
 
-#endif  // DBM_KV_STORE_H
+#endif // DBM_KV_STORE_H
 /** @} */

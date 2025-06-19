@@ -58,13 +58,13 @@ public:
     std::string GetMediaPath(uint32_t resId) override;
     std::string GetMediaPathByName(const std::string& resName) override;
     std::string GetRawfile(const std::string& fileName) override;
-    bool GetRawFileData(const std::string& rawFile, size_t& len, std::unique_ptr<uint8_t[]> &dest) override;
+    bool GetRawFileData(const std::string& rawFile, size_t& len, std::unique_ptr<uint8_t[]>& dest) override;
     bool GetRawFileData(const std::string& rawFile, size_t& len, std::unique_ptr<uint8_t[]>& dest,
         const std::string& bundleName, const std::string& moduleName) override;
-    bool GetMediaData(uint32_t resId, size_t& len, std::unique_ptr<uint8_t[]> &dest) override;
+    bool GetMediaData(uint32_t resId, size_t& len, std::unique_ptr<uint8_t[]>& dest) override;
     bool GetMediaData(uint32_t resId, size_t& len, std::unique_ptr<uint8_t[]>& dest, const std::string& bundleName,
         const std::string& moduleName) override;
-    bool GetMediaData(const std::string& resName, size_t& len, std::unique_ptr<uint8_t[]> &dest) override;
+    bool GetMediaData(const std::string& resName, size_t& len, std::unique_ptr<uint8_t[]>& dest) override;
     bool GetMediaData(const std::string& resName, size_t& len, std::unique_ptr<uint8_t[]>& dest,
         const std::string& bundleName, const std::string& moduleName) override;
     void UpdateResourceManager(const std::string& bundleName, const std::string& moduleName) override;
@@ -81,7 +81,7 @@ private:
         std::shared_lock<std::shared_mutex> lock(resourceMutex_);
         return resourceManager_;
     }
-    
+
     void AddResourceManagerByModuleName(const std::string moduleName);
 
     std::shared_ptr<Global::Resource::ResourceManager> resourceManager_;
@@ -95,4 +95,4 @@ private:
 };
 } // namespace OHOS::Ace
 
-#endif //FOUNDATION_ACE_ADAPTER_IOS_OSAL_RESOURCE_ADAPTER_IMPL_H
+#endif // FOUNDATION_ACE_ADAPTER_IOS_OSAL_RESOURCE_ADAPTER_IMPL_H

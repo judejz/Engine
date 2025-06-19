@@ -251,8 +251,8 @@ HWTEST_F(SkiaMatrixTest, SetSkew002, TestSize.Level1)
     skiaMatrix.SetSkew(10.0, 10.0, 20.0, 20);
     ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 10);
     ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 10);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == -10*20);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_Y) == -10*20);
+    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == -10 * 20);
+    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_Y) == -10 * 20);
 }
 
 /**
@@ -281,8 +281,8 @@ HWTEST_F(SkiaMatrixTest, PreSkew002, TestSize.Level1)
     skiaMatrix.PreSkew(10.0, 10.0, 20.0, 20);
     ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 10);
     ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 10);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == -10*20);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_Y) == -10*20);
+    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == -10 * 20);
+    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_Y) == -10 * 20);
 }
 
 /**
@@ -311,8 +311,8 @@ HWTEST_F(SkiaMatrixTest, PostSkew002, TestSize.Level1)
     skiaMatrix.PostSkew(10.0, 10.0, 20.0, 20);
     ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_X) == 10);
     ASSERT_TRUE(skiaMatrix.Get(Matrix::SKEW_Y) == 10);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == -10*20);
-    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_Y) == -10*20);
+    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_X) == -10 * 20);
+    ASSERT_TRUE(skiaMatrix.Get(Matrix::TRANS_Y) == -10 * 20);
 }
 
 /**

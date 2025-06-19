@@ -59,10 +59,10 @@ void RosenRenderSlider::Update(const RefPtr<Component>& component)
     block->SetBlockSize(blockSize * temp);
     block_->Update(slider->GetBlock());
     hotWidth_ = slider->GetBlock()->GetHotRegionWidth();
-    blockHotWidth_ = GreatNotEqual(scaleValue_, 0) ? slider->GetBlock()->GetHotRegionWidth() * scaleValue_ :
-        slider->GetBlock()->GetHotRegionWidth();
-    blockHotHeight_ = GreatNotEqual(scaleValue_, 0) ? slider->GetBlock()->GetHotRegionHeight() * scaleValue_ :
-        slider->GetBlock()->GetHotRegionHeight();
+    blockHotWidth_ = GreatNotEqual(scaleValue_, 0) ? slider->GetBlock()->GetHotRegionWidth() * scaleValue_
+                                                   : slider->GetBlock()->GetHotRegionWidth();
+    blockHotHeight_ = GreatNotEqual(scaleValue_, 0) ? slider->GetBlock()->GetHotRegionHeight() * scaleValue_
+                                                    : slider->GetBlock()->GetHotRegionHeight();
     auto track = slider->GetTrack();
     auto thickness = track->GetTrackThickness();
     track->SetTrackThickness(thickness * scaleValue_);
@@ -77,18 +77,19 @@ void RosenRenderSlider::PerformLayout()
 
     if (direction_ == Axis::VERTICAL) {
         double dxOffset = GetLayoutSize().Width() * HALF;
-        double dyOffset = isReverse_ ? GetLayoutSize().Height() - NormalizeToPx(SLIDER_PADDING_DP) -
-            trackLength_ * totalRatio_ : NormalizeToPx(SLIDER_PADDING_DP) + trackLength_ * totalRatio_;
+        double dyOffset = isReverse_
+                              ? GetLayoutSize().Height() - NormalizeToPx(SLIDER_PADDING_DP) - trackLength_ * totalRatio_
+                              : NormalizeToPx(SLIDER_PADDING_DP) + trackLength_ * totalRatio_;
         ProcessBlock(Offset(dxOffset, dyOffset));
         ProcessTrack(Offset(dxOffset, dyOffset));
         SetTipPosition(dyOffset);
     } else {
         double dxOffset = 0.0;
-        if ((GetTextDirection() == TextDirection::LTR &&
-            !isReverse_) || (GetTextDirection() == TextDirection::RTL && isReverse_)) {
+        if ((GetTextDirection() == TextDirection::LTR && !isReverse_) ||
+            (GetTextDirection() == TextDirection::RTL && isReverse_)) {
             dxOffset = NormalizeToPx(SLIDER_PADDING_DP) + trackLength_ * totalRatio_;
-        } else if ((GetTextDirection() == TextDirection::RTL &&
-            !isReverse_) || (GetTextDirection() == TextDirection::LTR && isReverse_)) {
+        } else if ((GetTextDirection() == TextDirection::RTL && !isReverse_) ||
+                   (GetTextDirection() == TextDirection::LTR && isReverse_)) {
             dxOffset = GetLayoutSize().Width() - NormalizeToPx(SLIDER_PADDING_DP) - trackLength_ * totalRatio_;
         }
         double dyOffset = GetLayoutSize().Height() * HALF;
@@ -173,7 +174,7 @@ void RosenRenderSlider::ProcessTrack(const Offset& currentPosition)
     if (!track) {
         return;
     }
-    if (direction_  == Axis::VERTICAL) {
+    if (direction_ == Axis::VERTICAL) {
         double dxOffset = currentPosition.GetX();
         double trackPositionHorizontal = NormalizeToPx(SLIDER_PADDING_DP);
         double hotRegionWidth = NormalizeToPx(blockHotWidth_);
@@ -223,8 +224,8 @@ void RosenRenderSlider::SetTipPosition(double blockOffset)
         } else {
             double childHalfWidth = renderTip->GetChildSize().Width() * HALF;
             double tipLayoutHeight = renderTip->GetLayoutSize().Height();
-            renderTip->SetPosition(Offset(blockOffset - childHalfWidth, -tipLayoutHeight - HALF *
-                (NormalizeToPx(blockHotWidth_) - NormalizeToPx(hotWidth_))));
+            renderTip->SetPosition(Offset(blockOffset - childHalfWidth,
+                -tipLayoutHeight - HALF * (NormalizeToPx(blockHotWidth_) - NormalizeToPx(hotWidth_))));
         }
     }
 }
@@ -343,13 +344,13 @@ void RosenRenderSlider::PaintTrackFocus(RenderContext& context, const Offset& of
     double trackFocusHeight = 0.0;
     double trackFocusRadius = 0.0;
     if (direction_ == Axis::VERTICAL) {
-        trackFocusHeight = trackLength_ + track->GetTrackThickness() +
-            NormalizeToPx(FOCUS_PADDING * 2 + FOCUS_BORDER_WIDTH);
+        trackFocusHeight =
+            trackLength_ + track->GetTrackThickness() + NormalizeToPx(FOCUS_PADDING * 2 + FOCUS_BORDER_WIDTH);
         trackFocusWidth = track->GetTrackThickness() + NormalizeToPx(FOCUS_PADDING * 2 + FOCUS_BORDER_WIDTH);
         trackFocusRadius = trackFocusWidth * HALF;
     } else {
-        trackFocusWidth = trackLength_  + track->GetTrackThickness() +
-            NormalizeToPx(FOCUS_PADDING * 2 + FOCUS_BORDER_WIDTH);
+        trackFocusWidth =
+            trackLength_ + track->GetTrackThickness() + NormalizeToPx(FOCUS_PADDING * 2 + FOCUS_BORDER_WIDTH);
         trackFocusHeight = track->GetTrackThickness() + NormalizeToPx(FOCUS_PADDING * 2 + FOCUS_BORDER_WIDTH);
         trackFocusRadius = trackFocusHeight * HALF;
     }
@@ -374,8 +375,7 @@ void RosenRenderSlider::PaintTrackFocus(RenderContext& context, const Offset& of
     pen.SetColor(FOCUS_BORDER_COLOR);
     pen.SetWidth(NormalizeToPx(FOCUS_BORDER_WIDTH));
     pen.SetAntiAlias(true);
-    RSRoundRect rRect(
-        RSRect(0, 0, trackFocusWidth, trackFocusHeight), trackFocusRadius, trackFocusRadius);
+    RSRoundRect rRect(RSRect(0, 0, trackFocusWidth, trackFocusHeight), trackFocusRadius, trackFocusRadius);
     if (direction_ == Axis::VERTICAL) {
         rRect.Offset(offset.GetX() + track->GetTrackThickness() * HALF -
                          NormalizeToPx(FOCUS_PADDING + FOCUS_BORDER_WIDTH * HALF),

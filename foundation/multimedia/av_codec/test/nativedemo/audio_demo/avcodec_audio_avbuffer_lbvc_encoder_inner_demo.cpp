@@ -50,7 +50,7 @@ typedef enum OH_AVCodecBufferFlags {
 } OH_AVCodecBufferFlags;
 } // namespace
 
-static int32_t GetFileSize(const std::string &filePath)
+static int32_t GetFileSize(const std::string& filePath)
 {
     std::ifstream file(filePath, std::ios::binary | std::ios::ate);
     if (!file) {
@@ -64,7 +64,7 @@ static int32_t GetFileSize(const std::string &filePath)
     return (int32_t)fileSize;
 }
 
-AudioCodecConsumerListener::AudioCodecConsumerListener(AudioEncInnerAvBufferLbvcDemo *demo)
+AudioCodecConsumerListener::AudioCodecConsumerListener(AudioEncInnerAvBufferLbvcDemo* demo)
 {
     demo_ = demo;
 }
@@ -76,7 +76,7 @@ void AudioCodecConsumerListener::OnBufferAvailable()
 
 void AudioEncInnerAvBufferLbvcDemo::RunCase()
 {
-    innerBufferQueue_ = Media::AVBufferQueue::Create(4, Media::MemoryType::SHARED_MEMORY, "InnerDemo");  // 4
+    innerBufferQueue_ = Media::AVBufferQueue::Create(4, Media::MemoryType::SHARED_MEMORY, "InnerDemo"); // 4
 
     audiocodec_ = AudioCodecFactory::CreateByName("OH.Media.Codec.Encoder.Audio.LBVC");
     if (audiocodec_ == nullptr) {
@@ -84,10 +84,10 @@ void AudioEncInnerAvBufferLbvcDemo::RunCase()
         return;
     }
     auto meta = std::make_shared<Media::Meta>();
-    meta->Set<Tag::AUDIO_CHANNEL_COUNT>(1);    // CHANNEL_COUNT is 1
+    meta->Set<Tag::AUDIO_CHANNEL_COUNT>(1); // CHANNEL_COUNT is 1
     meta->Set<Tag::AUDIO_SAMPLE_FORMAT>(Media::Plugins::AudioSampleFormat::SAMPLE_S16LE);
-    meta->Set<Tag::AUDIO_SAMPLE_RATE>(16000);    // SAMPLE_RATE is 16000
-    meta->Set<Tag::MEDIA_BITRATE>(6000);    // BITRATE is 6000
+    meta->Set<Tag::AUDIO_SAMPLE_RATE>(16000); // SAMPLE_RATE is 16000
+    meta->Set<Tag::MEDIA_BITRATE>(6000);      // BITRATE is 6000
     audiocodec_->Configure(meta);
 
     audiocodec_->SetOutputBufferQueue(innerBufferQueue_->GetProducer());
@@ -120,8 +120,8 @@ int32_t AudioEncInnerAvBufferLbvcDemo::GetInputBufferSize()
     DEMO_CHECK_AND_RETURN_RET_LOG(bufferConfig != nullptr, capacity, "bufferConfig is nullptr");
     int32_t ret = audiocodec_->GetOutputFormat(bufferConfig);
     DEMO_CHECK_AND_RETURN_RET_LOG(ret == AVCodecServiceErrCode::AVCS_ERR_OK, capacity, "GetOutputFormat fail");
-    DEMO_CHECK_AND_RETURN_RET_LOG(bufferConfig->Get<Media::Tag::AUDIO_MAX_INPUT_SIZE>(capacity),
-        capacity, "get max input buffer size fail");
+    DEMO_CHECK_AND_RETURN_RET_LOG(
+        bufferConfig->Get<Media::Tag::AUDIO_MAX_INPUT_SIZE>(capacity), capacity, "get max input buffer size fail");
     return capacity;
 }
 
@@ -142,7 +142,7 @@ void AudioEncInnerAvBufferLbvcDemo::InputFunc()
         }
         DEMO_CHECK_AND_BREAK_LOG(inputBuffer != nullptr, "buffer is nullptr");
         if (!inputFile_->eof()) {
-            inputFile_->read(reinterpret_cast<char *>(inputBuffer->memory_->GetAddr()), INPUT_FRAME_BYTES);
+            inputFile_->read(reinterpret_cast<char*>(inputBuffer->memory_->GetAddr()), INPUT_FRAME_BYTES);
             inputBuffer->memory_->SetSize(INPUT_FRAME_BYTES);
             sumReadSize += INPUT_FRAME_BYTES;
         } else {
@@ -164,7 +164,7 @@ void AudioEncInnerAvBufferLbvcDemo::InputFunc()
 
         std::cout << "InputFunc, INPUT_FRAME_BYTES:" << INPUT_FRAME_BYTES << " flag:" << inputBuffer->flag_
                   << " sumReadSize:" << sumReadSize << " fileSize_:" << fileSize_
-                  << " process:" << 100 * sumReadSize / fileSize_ << "%" << std::endl;   // 100
+                  << " process:" << 100 * sumReadSize / fileSize_ << "%" << std::endl; // 100
     }
 }
 
@@ -188,10 +188,9 @@ void AudioEncInnerAvBufferLbvcDemo::OutputFunc()
         }
 
         size = outputBuffer->memory_->GetSize();
-        outputFile_->write(reinterpret_cast<char *>(&size), sizeof(int64_t));
-        outputFile_->write(reinterpret_cast<char *>(&pts), sizeof(int64_t));
-        outputFile_->write(reinterpret_cast<char *>(outputBuffer->memory_->GetAddr()),
-                           outputBuffer->memory_->GetSize());
+        outputFile_->write(reinterpret_cast<char*>(&size), sizeof(int64_t));
+        outputFile_->write(reinterpret_cast<char*>(&pts), sizeof(int64_t));
+        outputFile_->write(reinterpret_cast<char*>(outputBuffer->memory_->GetAddr()), outputBuffer->memory_->GetSize());
         if (outputBuffer->flag_ == AVCODEC_BUFFER_FLAGS_EOS || outputBuffer->memory_->GetSize() == 0) {
             std::cout << "out eos" << std::endl;
             isRunning_.store(false);

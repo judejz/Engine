@@ -26,7 +26,7 @@
 #include "avcodec_errors.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_DEMUXER, "AVDemuxerImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_DEMUXER, "AVDemuxerImpl" };
 }
 
 namespace OHOS {
@@ -39,7 +39,7 @@ std::shared_ptr<AVDemuxer> AVDemuxerFactory::CreateWithSource(std::shared_ptr<AV
 
     std::shared_ptr<AVDemuxerImpl> demuxerImpl = std::make_shared<AVDemuxerImpl>();
     CHECK_AND_RETURN_RET_LOG(demuxerImpl != nullptr, nullptr, "New AVDemuxerImpl failed");
-    
+
     int32_t ret = demuxerImpl->Init(source);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, nullptr, "Init AVDemuxerImpl failed");
 
@@ -50,8 +50,8 @@ int32_t AVDemuxerImpl::Init(std::shared_ptr<AVSource> source)
 {
     AVCODEC_SYNC_TRACE;
 
-    CHECK_AND_RETURN_RET_LOG(source != nullptr, AVCS_ERR_INVALID_VAL,
-        "Init AVDemuxerImpl failed because source is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        source != nullptr, AVCS_ERR_INVALID_VAL, "Init AVDemuxerImpl failed because source is nullptr");
     AVCODEC_LOGD("Init AVDemuxerImpl for source %{private}s", source->sourceUri.c_str());
 
     demuxerEngine_ = source->demuxerEngine;
@@ -107,8 +107,8 @@ int32_t AVDemuxerImpl::ReadSampleBuffer(uint32_t trackIndex, std::shared_ptr<AVB
     return StatusToAVCodecServiceErrCode(demuxerEngine_->ReadSample(trackIndex, sample));
 }
 
-int32_t AVDemuxerImpl::ReadSample(uint32_t trackIndex, std::shared_ptr<AVSharedMemory> sample,
-    AVCodecBufferInfo &info, uint32_t &flag)
+int32_t AVDemuxerImpl::ReadSample(
+    uint32_t trackIndex, std::shared_ptr<AVSharedMemory> sample, AVCodecBufferInfo& info, uint32_t& flag)
 {
     AVCODEC_SYNC_TRACE;
 
@@ -116,14 +116,14 @@ int32_t AVDemuxerImpl::ReadSample(uint32_t trackIndex, std::shared_ptr<AVSharedM
 
     CHECK_AND_RETURN_RET_LOG(demuxerEngine_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Demuxer engine does not exist");
 
-    CHECK_AND_RETURN_RET_LOG(sample != nullptr, AVCS_ERR_INVALID_VAL,
-        "Read sample failed because sample buffer is nullptr!");
+    CHECK_AND_RETURN_RET_LOG(
+        sample != nullptr, AVCS_ERR_INVALID_VAL, "Read sample failed because sample buffer is nullptr!");
 
-    CHECK_AND_RETURN_RET_LOG(sample->GetSize() > 0, AVCS_ERR_INVALID_VAL,
-        "Read sample failed, Memory must be greater than 0");
-    
-    std::shared_ptr<AVBuffer> buffer = AVBuffer::CreateAVBuffer(
-        sample->GetBase(), sample->GetSize(), sample->GetSize());
+    CHECK_AND_RETURN_RET_LOG(
+        sample->GetSize() > 0, AVCS_ERR_INVALID_VAL, "Read sample failed, Memory must be greater than 0");
+
+    std::shared_ptr<AVBuffer> buffer =
+        AVBuffer::CreateAVBuffer(sample->GetBase(), sample->GetSize(), sample->GetSize());
     CHECK_AND_RETURN_RET_LOG(buffer != nullptr && buffer->memory_ != nullptr, AVCS_ERR_INVALID_VAL,
         "Read sample failed because buffer is nullptr!");
     Status ret = demuxerEngine_->ReadSample(trackIndex, buffer);
@@ -135,15 +135,15 @@ int32_t AVDemuxerImpl::ReadSample(uint32_t trackIndex, std::shared_ptr<AVSharedM
     return StatusToAVCodecServiceErrCode(ret);
 }
 
-int32_t AVDemuxerImpl::ReadSample(uint32_t trackIndex, std::shared_ptr<AVSharedMemory> sample,
-    AVCodecBufferInfo &info, AVCodecBufferFlag &flag)
+int32_t AVDemuxerImpl::ReadSample(
+    uint32_t trackIndex, std::shared_ptr<AVSharedMemory> sample, AVCodecBufferInfo& info, AVCodecBufferFlag& flag)
 {
     AVCODEC_SYNC_TRACE;
 
-    CHECK_AND_RETURN_RET_LOG(sample != nullptr, AVCS_ERR_INVALID_VAL,
-        "Read sample failed because sample buffer is nullptr!");
-    std::shared_ptr<AVBuffer> buffer = AVBuffer::CreateAVBuffer(
-        sample->GetBase(), sample->GetSize(), sample->GetSize());
+    CHECK_AND_RETURN_RET_LOG(
+        sample != nullptr, AVCS_ERR_INVALID_VAL, "Read sample failed because sample buffer is nullptr!");
+    std::shared_ptr<AVBuffer> buffer =
+        AVBuffer::CreateAVBuffer(sample->GetBase(), sample->GetSize(), sample->GetSize());
     CHECK_AND_RETURN_RET_LOG(buffer != nullptr && buffer->memory_ != nullptr, AVCS_ERR_INVALID_VAL,
         "Read sample failed because buffer is nullptr!");
 
@@ -151,7 +151,7 @@ int32_t AVDemuxerImpl::ReadSample(uint32_t trackIndex, std::shared_ptr<AVSharedM
     info.presentationTimeUs = buffer->pts_;
     info.size = buffer->memory_->GetSize();
     info.offset = 0;
-    
+
     AVBufferFlag innerFlag = AVBufferFlag::NONE;
     if (buffer->flag_ & (uint32_t)(AVBufferFlag::SYNC_FRAME)) {
         innerFlag = AVBufferFlag::SYNC_FRAME;
@@ -170,31 +170,29 @@ int32_t AVDemuxerImpl::SeekToTime(int64_t millisecond, SeekMode mode)
 
     CHECK_AND_RETURN_RET_LOG(demuxerEngine_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Demuxer engine does not exist");
 
-    CHECK_AND_RETURN_RET_LOG(millisecond >= 0, AVCS_ERR_INVALID_VAL,
-        "Seek failed because input millisecond is negative!");
-    
+    CHECK_AND_RETURN_RET_LOG(
+        millisecond >= 0, AVCS_ERR_INVALID_VAL, "Seek failed because input millisecond is negative!");
+
     int64_t realTime = 0;
     return StatusToAVCodecServiceErrCode(demuxerEngine_->SeekTo(millisecond, mode, realTime));
 }
 
-int32_t AVDemuxerImpl::SetCallback(const std::shared_ptr<AVDemuxerCallback> &callback)
+int32_t AVDemuxerImpl::SetCallback(const std::shared_ptr<AVDemuxerCallback>& callback)
 {
     AVCODEC_SYNC_TRACE;
     AVCODEC_LOGI("AVDemuxer::SetCallback");
-    CHECK_AND_RETURN_RET_LOG(demuxerEngine_ != nullptr, AVCS_ERR_INVALID_OPERATION,
-        "Demuxer engine does not exist");
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr, AVCS_ERR_INVALID_VAL,
-        "SetCallback failed because callback is nullptr!");
+    CHECK_AND_RETURN_RET_LOG(demuxerEngine_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Demuxer engine does not exist");
+    CHECK_AND_RETURN_RET_LOG(
+        callback != nullptr, AVCS_ERR_INVALID_VAL, "SetCallback failed because callback is nullptr!");
     demuxerEngine_->SetDrmCallback(callback);
     return AVCS_ERR_OK;
 }
 
-int32_t AVDemuxerImpl::GetMediaKeySystemInfo(std::multimap<std::string, std::vector<uint8_t>> &infos)
+int32_t AVDemuxerImpl::GetMediaKeySystemInfo(std::multimap<std::string, std::vector<uint8_t>>& infos)
 {
     AVCODEC_SYNC_TRACE;
     AVCODEC_LOGI("AVDemuxer::GetMediaKeySystemInfo");
-    CHECK_AND_RETURN_RET_LOG(demuxerEngine_ != nullptr, AVCS_ERR_INVALID_OPERATION,
-        "Demuxer engine does not exist");
+    CHECK_AND_RETURN_RET_LOG(demuxerEngine_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Demuxer engine does not exist");
     demuxerEngine_->GetMediaKeySystemInfo(infos);
     return AVCS_ERR_OK;
 }
@@ -207,7 +205,7 @@ int32_t AVDemuxerImpl::StartReferenceParser(int64_t startTimeMs)
     return StatusToAVCodecServiceErrCode(demuxerEngine_->StartReferenceParser(startTimeMs));
 }
 
-int32_t AVDemuxerImpl::GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo &frameLayerInfo)
+int32_t AVDemuxerImpl::GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo& frameLayerInfo)
 {
     AVCODEC_SYNC_TRACE;
     AVCODEC_LOGI("AVDemuxer::GetFrameLayerInfo");
@@ -215,7 +213,7 @@ int32_t AVDemuxerImpl::GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, 
     return StatusToAVCodecServiceErrCode(demuxerEngine_->GetFrameLayerInfo(videoSample, frameLayerInfo));
 }
 
-int32_t AVDemuxerImpl::GetGopLayerInfo(uint32_t gopId, GopLayerInfo &gopLayerInfo)
+int32_t AVDemuxerImpl::GetGopLayerInfo(uint32_t gopId, GopLayerInfo& gopLayerInfo)
 {
     AVCODEC_SYNC_TRACE;
     AVCODEC_LOGI("AVDemuxer::GetGopLayerInfo");
@@ -223,27 +221,25 @@ int32_t AVDemuxerImpl::GetGopLayerInfo(uint32_t gopId, GopLayerInfo &gopLayerInf
     return StatusToAVCodecServiceErrCode(demuxerEngine_->GetGopLayerInfo(gopId, gopLayerInfo));
 }
 
-int32_t AVDemuxerImpl::GetIndexByRelativePresentationTimeUs(const uint32_t trackIndex,
-    const uint64_t relativePresentationTimeUs, uint32_t &index)
+int32_t AVDemuxerImpl::GetIndexByRelativePresentationTimeUs(
+    const uint32_t trackIndex, const uint64_t relativePresentationTimeUs, uint32_t& index)
 {
     AVCODEC_SYNC_TRACE;
     AVCODEC_LOGD("GetIndexByRelativePresentationTimeUs");
-    CHECK_AND_RETURN_RET_LOG(demuxerEngine_ != nullptr, AVCS_ERR_INVALID_OPERATION,
-        "Demuxer engine does not exist");
-    int32_t ret = StatusToAVCodecServiceErrCode(demuxerEngine_->GetIndexByRelativePresentationTimeUs(trackIndex,
-        relativePresentationTimeUs, index));
+    CHECK_AND_RETURN_RET_LOG(demuxerEngine_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Demuxer engine does not exist");
+    int32_t ret = StatusToAVCodecServiceErrCode(
+        demuxerEngine_->GetIndexByRelativePresentationTimeUs(trackIndex, relativePresentationTimeUs, index));
     return ret;
 }
 
-int32_t AVDemuxerImpl::GetRelativePresentationTimeUsByIndex(const uint32_t trackIndex,
-    const uint32_t index, uint64_t &relativePresentationTimeUs)
+int32_t AVDemuxerImpl::GetRelativePresentationTimeUsByIndex(
+    const uint32_t trackIndex, const uint32_t index, uint64_t& relativePresentationTimeUs)
 {
     AVCODEC_SYNC_TRACE;
     AVCODEC_LOGD("GetRelativePresentationTimeUsByIndex");
-    CHECK_AND_RETURN_RET_LOG(demuxerEngine_ != nullptr, AVCS_ERR_INVALID_OPERATION,
-        "Demuxer engine does not exist");
-    int32_t ret = StatusToAVCodecServiceErrCode(demuxerEngine_->GetRelativePresentationTimeUsByIndex(trackIndex,
-        index, relativePresentationTimeUs));
+    CHECK_AND_RETURN_RET_LOG(demuxerEngine_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Demuxer engine does not exist");
+    int32_t ret = StatusToAVCodecServiceErrCode(
+        demuxerEngine_->GetRelativePresentationTimeUsByIndex(trackIndex, index, relativePresentationTimeUs));
     return ret;
 }
 } // namespace MediaAVCodec

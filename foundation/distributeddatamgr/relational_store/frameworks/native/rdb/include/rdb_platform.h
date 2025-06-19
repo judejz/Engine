@@ -36,7 +36,7 @@ static UNUSED_FUNCTION uint32_t GetUid()
 #endif
 }
 
-static UNUSED_FUNCTION int MkDir(const std::string &filePath, mode_t dirRight = DIR_RIGHT)
+static UNUSED_FUNCTION int MkDir(const std::string& filePath, mode_t dirRight = DIR_RIGHT)
 {
 #ifdef WINDOWS_PLATFORM
     return mkdir(filePath.c_str());

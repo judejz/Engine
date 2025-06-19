@@ -23,13 +23,9 @@
 #include "storage_engine_manager.h"
 
 namespace DistributedDB {
-SingleVerNaturalStore::SingleVerNaturalStore()
-{
-}
+SingleVerNaturalStore::SingleVerNaturalStore() {}
 
-SingleVerNaturalStore::~SingleVerNaturalStore()
-{
-}
+SingleVerNaturalStore::~SingleVerNaturalStore() {}
 
 void SingleVerNaturalStore::EnableHandle()
 {
@@ -41,7 +37,7 @@ void SingleVerNaturalStore::AbortHandle()
     return;
 }
 
-int SingleVerNaturalStore::RemoveKvDB(const KvDBProperties &properties)
+int SingleVerNaturalStore::RemoveKvDB(const KvDBProperties& properties)
 {
     // To avoid leakage, the engine resources are forced to be released
     const std::string identifier = properties.GetStringProp(KvDBProperties::IDENTIFIER_DATA, "");
@@ -52,14 +48,14 @@ int SingleVerNaturalStore::RemoveKvDB(const KvDBProperties &properties)
     std::string storeDir;
     GenericKvDB::GetStoreDirectory(properties, KvDBProperties::SINGLE_VER_TYPE_SQLITE, storeDir, storeOnlyDir);
 
-    const std::vector<std::pair<const std::string &, const std::string &>> dbDir {
+    const std::vector<std::pair<const std::string&, const std::string&>> dbDir {
         { DBConstant::MAINDB_DIR, DBConstant::SINGLE_VER_DATA_STORE },
         { DBConstant::METADB_DIR, DBConstant::SINGLE_VER_META_STORE },
         { DBConstant::CACHEDB_DIR, DBConstant::SINGLE_VER_CACHE_STORE }
     };
 
     bool isAllNotFound = true;
-    for (const auto &item : dbDir) {
+    for (const auto& item : dbDir) {
         std::string currentDir = storeDir + item.first + "/";
         std::string currentOnlyDir = storeOnlyDir + item.first + "/";
         int errCode = KvDBUtils::RemoveKvDB(currentDir, currentOnlyDir, item.second);
@@ -81,7 +77,7 @@ int SingleVerNaturalStore::RemoveKvDB(const KvDBProperties &properties)
     return DBCommon::RemoveAllFilesOfDirectory(storeOnlyDir, true);
 }
 
-RegisterFuncType SingleVerNaturalStore::GetFuncType(int index, const TransPair *transMap, int32_t len)
+RegisterFuncType SingleVerNaturalStore::GetFuncType(int index, const TransPair* transMap, int32_t len)
 {
     int32_t head = 0;
     int32_t end = len - 1;
@@ -100,8 +96,8 @@ RegisterFuncType SingleVerNaturalStore::GetFuncType(int index, const TransPair *
     return RegisterFuncType::REGISTER_FUNC_TYPE_MAX;
 }
 
-void SingleVerNaturalStore::CommitAndReleaseNotifyData(SingleVerNaturalStoreCommitNotifyData *&committedData,
-    bool isNeedCommit, int eventType)
+void SingleVerNaturalStore::CommitAndReleaseNotifyData(
+    SingleVerNaturalStoreCommitNotifyData*& committedData, bool isNeedCommit, int eventType)
 {
     if (isNeedCommit) {
         if (committedData != nullptr) {

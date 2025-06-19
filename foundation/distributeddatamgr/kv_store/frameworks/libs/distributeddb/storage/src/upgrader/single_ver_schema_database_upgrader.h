@@ -23,8 +23,9 @@ namespace DistributedDB {
 class SingleVerSchemaDatabaseUpgrader : virtual public SingleVerDatabaseUpgrader {
 public:
     // An invalid SchemaObject indicate no schema
-    explicit SingleVerSchemaDatabaseUpgrader(const SchemaObject &newSchema);
+    explicit SingleVerSchemaDatabaseUpgrader(const SchemaObject& newSchema);
     ~SingleVerSchemaDatabaseUpgrader() override {};
+
 protected:
     int ExecuteUpgrade() override;
 
@@ -32,17 +33,18 @@ protected:
     int ExecuteUpgradeSchema();
 
     // Get an empty string with return_code E_OK indicate no schema but everything normally
-    virtual int GetDatabaseSchema(std::string &dbSchema) const = 0;
+    virtual int GetDatabaseSchema(std::string& dbSchema) const = 0;
 
     // Set or update schema into database file
-    virtual int SetDatabaseSchema(const std::string &dbSchema) = 0;
+    virtual int SetDatabaseSchema(const std::string& dbSchema) = 0;
 
     virtual int UpgradeValues() = 0;
-    virtual int UpgradeIndexes(const IndexDifference &indexDiffer) = 0;
+    virtual int UpgradeIndexes(const IndexDifference& indexDiffer) = 0;
 
     SchemaObject newSchema_;
+
 private:
-    int RestoreSchemaObjectFromDatabase(SchemaObject &outOriSchema) const;
+    int RestoreSchemaObjectFromDatabase(SchemaObject& outOriSchema) const;
 };
 } // namespace DistributedDB
 #endif // SINGLE_VER_SCHEMA_DATABASE_UPGRADER_H

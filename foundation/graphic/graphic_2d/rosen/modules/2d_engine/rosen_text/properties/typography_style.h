@@ -36,17 +36,9 @@ enum class TextDirection {
     LTR,
 };
 
-enum class BreakStrategy {
-    BreakStrategyGreedy = 0,
-    BreakStrategyHighQuality = 1,
-    BreakStrategyBalanced = 2
-};
+enum class BreakStrategy { BreakStrategyGreedy = 0, BreakStrategyHighQuality = 1, BreakStrategyBalanced = 2 };
 
-enum class WordBreakType {
-    WordBreakTypeNormal = 0,
-    WordBreakTypeBreakAll = 1,
-    WordBreakTypeBreakWord = 2
-};
+enum class WordBreakType { WordBreakTypeNormal = 0, WordBreakTypeBreakAll = 1, WordBreakTypeBreakWord = 2 };
 
 class DRAWING_API TypographyStyle {
 public:

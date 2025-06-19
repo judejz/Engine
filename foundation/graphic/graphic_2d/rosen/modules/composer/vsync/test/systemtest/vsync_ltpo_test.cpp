@@ -37,28 +37,28 @@ namespace OHOS::Rosen {
 namespace {
 constexpr int32_t MAX_SIZE = 32;
 typedef struct VSyncTimeStamps {
-    int64_t appTimestamps[MAX_SIZE] = {0};
+    int64_t appTimestamps[MAX_SIZE] = { 0 };
     int32_t appIndex = 0;
-    int64_t rsTimestamps[MAX_SIZE] = {0};
+    int64_t rsTimestamps[MAX_SIZE] = { 0 };
     int32_t rsIndex = 0;
 } VSyncTimeStamps;
 VSyncTimeStamps g_timeStamps = {};
 int32_t g_appVSyncFlag = 0;
 int32_t g_rsVSyncFlag = 0;
 constexpr int32_t SAMPLER_NUMBER = 6;
-static void OnVSyncApp(int64_t time, void *data)
+static void OnVSyncApp(int64_t time, void* data)
 {
     g_appVSyncFlag = 1;
     g_timeStamps.appTimestamps[g_timeStamps.appIndex++] = time;
     g_timeStamps.appIndex %= MAX_SIZE;
 }
-static void OnVSyncRs(int64_t time, void *data)
+static void OnVSyncRs(int64_t time, void* data)
 {
     g_rsVSyncFlag = 1;
     g_timeStamps.rsTimestamps[g_timeStamps.rsIndex++] = time;
     g_timeStamps.rsIndex %= MAX_SIZE;
 }
-}
+} // namespace
 class VSyncLTPOTest : public testing::Test {
 public:
     int32_t JudgeRefreshRate(int64_t period);
@@ -84,7 +84,7 @@ public:
 static void InitNativeTokenInfo()
 {
     uint64_t tokenId;
-    const char *perms[2];
+    const char* perms[2];
     perms[0] = "ohos.permission.DISTRIBUTED_DATASYNC";
     perms[1] = "ohos.permission.CAMERA";
     NativeTokenInfoParams infoInstance = {
@@ -101,7 +101,7 @@ static void InitNativeTokenInfo()
     SetSelfTokenID(tokenId);
     int32_t ret = Security::AccessToken::AccessTokenKit::ReloadNativeTokenInfo();
     ASSERT_EQ(ret, Security::AccessToken::RET_SUCCESS);
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));  // wait 50ms
+    std::this_thread::sleep_for(std::chrono::milliseconds(50)); // wait 50ms
 }
 
 int32_t VSyncLTPOTest::JudgeRefreshRate(int64_t period)
@@ -133,7 +133,7 @@ void VSyncLTPOTest::Process1()
     int64_t timestamp = 16666667; // 16666667ns
     while (count <= SAMPLER_NUMBER) {
         vsyncSampler->AddSample(timestamp);
-        usleep(1000); // 1000us
+        usleep(1000);          // 1000us
         timestamp += 16666667; // 16666667ns
         count++;
     }
@@ -144,7 +144,7 @@ void VSyncLTPOTest::Process1()
     appDistributor = new VSyncDistributor(appController, "app");
     rsDistributor = new VSyncDistributor(rsController, "rs");
     sptr<VSyncConnection> connServerApp = new VSyncConnection(appDistributor, "app", nullptr, 1); // id:1
-    sptr<VSyncConnection> connServerRs = new VSyncConnection(rsDistributor, "rs", nullptr, 2); // id:2
+    sptr<VSyncConnection> connServerRs = new VSyncConnection(rsDistributor, "rs", nullptr, 2);    // id:2
     appDistributor->AddConnection(connServerApp);
     rsDistributor->AddConnection(connServerRs);
     auto sam = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
@@ -162,30 +162,25 @@ void VSyncLTPOTest::Process1()
     // change refresh rate to 120hz
     int changeRefreshRate = 0;
     read(pipeFd[0], &changeRefreshRate, sizeof(changeRefreshRate));
-    std::vector<std::pair<uint64_t, uint32_t>> refreshRates = {{1, 120}}; // 120hz
-    VSyncGenerator::ListenerRefreshRateData listenerRefreshRates = {
-        .cb = appController,
-        .refreshRates = refreshRates
-    };
-    VSyncGenerator::ListenerPhaseOffsetData listenerPhaseOffset = {
-        .cb = appController,
-        .phaseByPulseNum = 0
-    };
+    std::vector<std::pair<uint64_t, uint32_t>> refreshRates = { { 1, 120 } }; // 120hz
+    VSyncGenerator::ListenerRefreshRateData listenerRefreshRates = { .cb = appController,
+        .refreshRates = refreshRates };
+    VSyncGenerator::ListenerPhaseOffsetData listenerPhaseOffset = { .cb = appController, .phaseByPulseNum = 0 };
     uint32_t generatorRefreshRate = 120; // 120hz
     vsyncGenerator->ChangeGeneratorRefreshRateModel(listenerRefreshRates, listenerPhaseOffset, generatorRefreshRate);
     // checkout 120hz
     read(pipeFd[0], &timeStamps, sizeof(timeStamps));
     int64_t appTimestampPrev = timeStamps.appTimestamps[(timeStamps.appIndex - 2) % MAX_SIZE]; // prev should minus 2
-    int64_t appTimestampCur = timeStamps.appTimestamps[(timeStamps.appIndex - 1) % MAX_SIZE]; // cur should minus 1
-    int64_t rsTimestampPrev = timeStamps.rsTimestamps[(timeStamps.rsIndex - 2) % MAX_SIZE]; // prev should minus 2
-    int64_t rsTimestampCur = timeStamps.rsTimestamps[(timeStamps.rsIndex - 1) % MAX_SIZE]; // cur should minus 1
+    int64_t appTimestampCur = timeStamps.appTimestamps[(timeStamps.appIndex - 1) % MAX_SIZE];  // cur should minus 1
+    int64_t rsTimestampPrev = timeStamps.rsTimestamps[(timeStamps.rsIndex - 2) % MAX_SIZE];    // prev should minus 2
+    int64_t rsTimestampCur = timeStamps.rsTimestamps[(timeStamps.rsIndex - 1) % MAX_SIZE];     // cur should minus 1
     int64_t appPeriod = appTimestampCur - appTimestampPrev;
     int64_t rsPeriod = rsTimestampCur - rsTimestampPrev;
     int32_t appRefreshRate = JudgeRefreshRate(appPeriod);
     int32_t rsRefreshRate = JudgeRefreshRate(rsPeriod);
     EXPECT_EQ(appRefreshRate, 120); // 120hz
-    EXPECT_EQ(rsRefreshRate, 120); // 120hz
-    if (appRefreshRate != 120) { // 120hz
+    EXPECT_EQ(rsRefreshRate, 120);  // 120hz
+    if (appRefreshRate != 120) {    // 120hz
         std::string appTimestamps = "appTimestamps:[";
         for (int i = 0; i < 15; i++) { // check last 15 samples
             appTimestamps += std::to_string(g_timeStamps.appTimestamps[i]) + ",";
@@ -201,19 +196,14 @@ void VSyncLTPOTest::Process1()
         rsTimestamps += "]";
         std::cout << rsTimestamps << std::endl;
     }
-    std::cout << "appPeriod:" << appPeriod <<
-            ", appRefreshRate:" << appRefreshRate <<
-            ", rsPeriod:" << rsPeriod <<
-            ", rsRefreshRate:" << rsRefreshRate << std::endl;
+    std::cout << "appPeriod:" << appPeriod << ", appRefreshRate:" << appRefreshRate << ", rsPeriod:" << rsPeriod
+              << ", rsRefreshRate:" << rsRefreshRate << std::endl;
 
     // change refresh rate to 90hz
     changeRefreshRate = 0;
     read(pipeFd[0], &changeRefreshRate, sizeof(changeRefreshRate));
-    refreshRates = {{1, 90}}; // 90hz
-    listenerRefreshRates = {
-        .cb = appController,
-        .refreshRates = refreshRates
-    };
+    refreshRates = { { 1, 90 } }; // 90hz
+    listenerRefreshRates = { .cb = appController, .refreshRates = refreshRates };
     listenerPhaseOffset = {
         .cb = appController,
         .phaseByPulseNum = 1 // phase is 1 pulse
@@ -223,16 +213,16 @@ void VSyncLTPOTest::Process1()
     // checkout 90hz
     read(pipeFd[0], &timeStamps, sizeof(timeStamps));
     appTimestampPrev = timeStamps.appTimestamps[(timeStamps.appIndex - 2) % MAX_SIZE]; // prev should minus 2
-    appTimestampCur = timeStamps.appTimestamps[(timeStamps.appIndex - 1) % MAX_SIZE]; // cur should minus 1
-    rsTimestampPrev = timeStamps.rsTimestamps[(timeStamps.rsIndex - 2) % MAX_SIZE]; // prev should minus 2
-    rsTimestampCur = timeStamps.rsTimestamps[(timeStamps.rsIndex - 1) % MAX_SIZE]; // cur should minus 1
+    appTimestampCur = timeStamps.appTimestamps[(timeStamps.appIndex - 1) % MAX_SIZE];  // cur should minus 1
+    rsTimestampPrev = timeStamps.rsTimestamps[(timeStamps.rsIndex - 2) % MAX_SIZE];    // prev should minus 2
+    rsTimestampCur = timeStamps.rsTimestamps[(timeStamps.rsIndex - 1) % MAX_SIZE];     // cur should minus 1
     appPeriod = appTimestampCur - appTimestampPrev;
     rsPeriod = rsTimestampCur - rsTimestampPrev;
     appRefreshRate = JudgeRefreshRate(appPeriod);
     rsRefreshRate = JudgeRefreshRate(rsPeriod);
     EXPECT_EQ(appRefreshRate, 90); // 90hz
-    EXPECT_EQ(rsRefreshRate, 90); // 90hz
-    if (appRefreshRate != 90) { // 90hz
+    EXPECT_EQ(rsRefreshRate, 90);  // 90hz
+    if (appRefreshRate != 90) {    // 90hz
         std::string appTimestamps = "appTimestamps:[";
         for (int i = 0; i < 15; i++) { // check last 15 samples
             appTimestamps += std::to_string(g_timeStamps.appTimestamps[i]) + ",";
@@ -248,19 +238,14 @@ void VSyncLTPOTest::Process1()
         rsTimestamps += "]";
         std::cout << rsTimestamps << std::endl;
     }
-    std::cout << "appPeriod:" << appPeriod <<
-            ", appRefreshRate:" << appRefreshRate <<
-            ", rsPeriod:" << rsPeriod <<
-            ", rsRefreshRate:" << rsRefreshRate << std::endl;
+    std::cout << "appPeriod:" << appPeriod << ", appRefreshRate:" << appRefreshRate << ", rsPeriod:" << rsPeriod
+              << ", rsRefreshRate:" << rsRefreshRate << std::endl;
 
     // change refresh rate to 60hz
     changeRefreshRate = 0;
     read(pipeFd[0], &changeRefreshRate, sizeof(changeRefreshRate));
-    refreshRates = {{1, 60}}; // 60hz
-    listenerRefreshRates = {
-        .cb = appController,
-        .refreshRates = refreshRates
-    };
+    refreshRates = { { 1, 60 } }; // 60hz
+    listenerRefreshRates = { .cb = appController, .refreshRates = refreshRates };
     listenerPhaseOffset = {
         .cb = appController,
         .phaseByPulseNum = 3 // phase is 3 pulse
@@ -270,16 +255,16 @@ void VSyncLTPOTest::Process1()
     // checkout 60hz
     read(pipeFd[0], &timeStamps, sizeof(timeStamps));
     appTimestampPrev = timeStamps.appTimestamps[(timeStamps.appIndex - 2) % MAX_SIZE]; // prev should minus 2
-    appTimestampCur = timeStamps.appTimestamps[(timeStamps.appIndex - 1) % MAX_SIZE]; // cur should minus 1
-    rsTimestampPrev = timeStamps.rsTimestamps[(timeStamps.rsIndex - 2) % MAX_SIZE]; // prev should minus 2
-    rsTimestampCur = timeStamps.rsTimestamps[(timeStamps.rsIndex - 1) % MAX_SIZE]; // cur should minus 1
+    appTimestampCur = timeStamps.appTimestamps[(timeStamps.appIndex - 1) % MAX_SIZE];  // cur should minus 1
+    rsTimestampPrev = timeStamps.rsTimestamps[(timeStamps.rsIndex - 2) % MAX_SIZE];    // prev should minus 2
+    rsTimestampCur = timeStamps.rsTimestamps[(timeStamps.rsIndex - 1) % MAX_SIZE];     // cur should minus 1
     appPeriod = appTimestampCur - appTimestampPrev;
     rsPeriod = rsTimestampCur - rsTimestampPrev;
     appRefreshRate = JudgeRefreshRate(appPeriod);
     rsRefreshRate = JudgeRefreshRate(rsPeriod);
     EXPECT_EQ(appRefreshRate, 60); // 60hz
-    EXPECT_EQ(rsRefreshRate, 60); // 60hz
-    if (appRefreshRate != 60) { // 60hz
+    EXPECT_EQ(rsRefreshRate, 60);  // 60hz
+    if (appRefreshRate != 60) {    // 60hz
         std::string appTimestamps = "appTimestamps:[";
         for (int i = 0; i < 15; i++) { // check last 15 samples
             appTimestamps += std::to_string(g_timeStamps.appTimestamps[i]) + ",";
@@ -295,19 +280,14 @@ void VSyncLTPOTest::Process1()
         rsTimestamps += "]";
         std::cout << rsTimestamps << std::endl;
     }
-    std::cout << "appPeriod:" << appPeriod <<
-            ", appRefreshRate:" << appRefreshRate <<
-            ", rsPeriod:" << rsPeriod <<
-            ", rsRefreshRate:" << rsRefreshRate << std::endl;
+    std::cout << "appPeriod:" << appPeriod << ", appRefreshRate:" << appRefreshRate << ", rsPeriod:" << rsPeriod
+              << ", rsRefreshRate:" << rsRefreshRate << std::endl;
 
     // change refresh rate to 30hz
     changeRefreshRate = 0;
     read(pipeFd[0], &changeRefreshRate, sizeof(changeRefreshRate));
-    refreshRates = {{1, 30}}; // 30hz
-    listenerRefreshRates = {
-        .cb = appController,
-        .refreshRates = refreshRates
-    };
+    refreshRates = { { 1, 30 } }; // 30hz
+    listenerRefreshRates = { .cb = appController, .refreshRates = refreshRates };
     listenerPhaseOffset = {
         .cb = appController,
         .phaseByPulseNum = 9 // phase is 9 pulse
@@ -317,16 +297,16 @@ void VSyncLTPOTest::Process1()
     // checkout 30hz
     read(pipeFd[0], &timeStamps, sizeof(timeStamps));
     appTimestampPrev = timeStamps.appTimestamps[(timeStamps.appIndex - 2) % MAX_SIZE]; // prev should minus 2
-    appTimestampCur = timeStamps.appTimestamps[(timeStamps.appIndex - 1) % MAX_SIZE]; // cur should minus 1
-    rsTimestampPrev = timeStamps.rsTimestamps[(timeStamps.rsIndex - 2) % MAX_SIZE]; // prev should minus 2
-    rsTimestampCur = timeStamps.rsTimestamps[(timeStamps.rsIndex - 1) % MAX_SIZE]; // cur should minus 1
+    appTimestampCur = timeStamps.appTimestamps[(timeStamps.appIndex - 1) % MAX_SIZE];  // cur should minus 1
+    rsTimestampPrev = timeStamps.rsTimestamps[(timeStamps.rsIndex - 2) % MAX_SIZE];    // prev should minus 2
+    rsTimestampCur = timeStamps.rsTimestamps[(timeStamps.rsIndex - 1) % MAX_SIZE];     // cur should minus 1
     appPeriod = appTimestampCur - appTimestampPrev;
     rsPeriod = rsTimestampCur - rsTimestampPrev;
     appRefreshRate = JudgeRefreshRate(appPeriod);
     rsRefreshRate = JudgeRefreshRate(rsPeriod);
     EXPECT_EQ(appRefreshRate, 30); // 30hz
-    EXPECT_EQ(rsRefreshRate, 30); // 30hz
-    if (appRefreshRate != 30) { // 30hz
+    EXPECT_EQ(rsRefreshRate, 30);  // 30hz
+    if (appRefreshRate != 30) {    // 30hz
         std::string appTimestamps = "appTimestamps:[";
         for (int i = 0; i < 15; i++) { // check last 15 samples
             appTimestamps += std::to_string(g_timeStamps.appTimestamps[i]) + ",";
@@ -342,10 +322,8 @@ void VSyncLTPOTest::Process1()
         rsTimestamps += "]";
         std::cout << rsTimestamps << std::endl;
     }
-    std::cout << "appPeriod:" << appPeriod <<
-            ", appRefreshRate:" << appRefreshRate <<
-            ", rsPeriod:" << rsPeriod <<
-            ", rsRefreshRate:" << rsRefreshRate << std::endl;
+    std::cout << "appPeriod:" << appPeriod << ", appRefreshRate:" << appRefreshRate << ", rsPeriod:" << rsPeriod
+              << ", rsRefreshRate:" << rsRefreshRate << std::endl;
 
     read(pipeFd[0], buf, sizeof(buf));
     sam->RemoveSystemAbility(ipcSystemAbilityIDApp);
@@ -460,4 +438,4 @@ HWTEST_F(VSyncLTPOTest, ChangeRefreshRateTest, Function | MediumTest | Level2)
         Process2();
     }
 }
-}
+} // namespace OHOS::Rosen

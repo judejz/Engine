@@ -22,9 +22,7 @@ namespace OHOS {
 namespace Media {
 class ImageCreatorBufferProcessor : public IBufferProcessor {
 public:
-    explicit ImageCreatorBufferProcessor(ImageCreator* creator) : creator_(creator)
-    {
-    }
+    explicit ImageCreatorBufferProcessor(ImageCreator* creator) : creator_(creator) {}
     ~ImageCreatorBufferProcessor()
     {
         creator_ = nullptr;
@@ -34,6 +32,7 @@ public:
         // Do not release heare.
         (void)buffer;
     }
+
 private:
     ImageCreator* creator_ = nullptr;
 };

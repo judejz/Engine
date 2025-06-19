@@ -28,7 +28,7 @@ enum struct PlayerErrorTypeExt : int32_t {
 #if defined(WIN32)
 __declspec(dllexport)
 #endif
-std::shared_ptr<Media::PlayerInterface> CreateHiPlayer();
+    std::shared_ptr<Media::PlayerInterface> CreateHiPlayer();
 } // namespace Media
 } // namespace OHOS
 #endif // MULTIMEDIA_HIPLAYER_H

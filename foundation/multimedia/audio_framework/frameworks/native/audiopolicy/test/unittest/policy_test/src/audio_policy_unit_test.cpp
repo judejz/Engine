@@ -43,7 +43,7 @@ void AudioPolicyUnitTest::TearDownTestCase(void) {}
 void AudioPolicyUnitTest::SetUp(void) {}
 void AudioPolicyUnitTest::TearDown(void) {}
 
-void AudioPolicyUnitTest::GetIRemoteObject(sptr<IRemoteObject> &object)
+void AudioPolicyUnitTest::GetIRemoteObject(sptr<IRemoteObject>& object)
 {
     auto samgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
     if (samgr == nullptr) {
@@ -114,12 +114,12 @@ HWTEST(AudioPolicyUnitTest, Audio_Policy_IsStreamActive_001, TestSize.Level1)
 HWTEST(AudioPolicyUnitTest, Audio_Policy_SelectInputDevice_001, TestSize.Level1)
 {
     int32_t ret;
-    AudioSystemManager *audioSystemMgr = AudioSystemManager::GetInstance();
+    AudioSystemManager* audioSystemMgr = AudioSystemManager::GetInstance();
     DeviceFlag deviceFlag = DeviceFlag::INPUT_DEVICES_FLAG;
     std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptorsVector;
     audioDeviceDescriptorsVector = audioSystemMgr->GetDevices(deviceFlag);
 
-    sptr<AudioCapturerFilter> audioCapturerFilter = new(std::nothrow) AudioCapturerFilter();
+    sptr<AudioCapturerFilter> audioCapturerFilter = new (std::nothrow) AudioCapturerFilter();
     audioCapturerFilter->uid = DeviceFlag::INPUT_DEVICES_FLAG;
 
     ret = AudioPolicyManager::GetInstance().SelectInputDevice(audioCapturerFilter, audioDeviceDescriptorsVector);
@@ -477,10 +477,10 @@ HWTEST(AudioPolicyUnitTest, Audio_Policy_Manager_SetVolumeKeyEventCallback_001, 
 }
 
 /**
-* @tc.name  : Test Audio_Policy_Manager_RegisterAudioRendererEventListener_002 via illegal state
-* @tc.number: Audio_Policy_Manager_RegisterAudioRendererEventListener_002
-* @tc.desc  : Test RegisterAudioRendererEventListener interface. Returns invalid.
-*/
+ * @tc.name  : Test Audio_Policy_Manager_RegisterAudioRendererEventListener_002 via illegal state
+ * @tc.number: Audio_Policy_Manager_RegisterAudioRendererEventListener_002
+ * @tc.desc  : Test RegisterAudioRendererEventListener interface. Returns invalid.
+ */
 HWTEST(AudioPolicyUnitTest, Audio_Policy_Manager_RegisterAudioRendererEventListener_002, TestSize.Level1)
 {
     std::shared_ptr<AudioRendererStateChangeCallback> callback = nullptr;
@@ -508,8 +508,7 @@ HWTEST(AudioPolicyUnitTest, Audio_Policy_Manager_GetCurrentCapturerChangeInfos_0
  */
 HWTEST(AudioPolicyUnitTest, Audio_Capturer_State_Change_001, TestSize.Level1)
 {
-    std::shared_ptr<AudioPolicyClientStubImpl> capturerStub =
-        std::make_shared<AudioPolicyClientStubImpl>();
+    std::shared_ptr<AudioPolicyClientStubImpl> capturerStub = std::make_shared<AudioPolicyClientStubImpl>();
 
     vector<unique_ptr<AudioCapturerChangeInfo>> audioCapturerChangeInfos;
     capturerStub->OnCapturerStateChange(audioCapturerChangeInfos);
@@ -533,8 +532,7 @@ HWTEST(AudioPolicyUnitTest, Audio_Capturer_State_Change_001, TestSize.Level1)
  */
 HWTEST(AudioPolicyUnitTest, Audio_Renderer_State_Change_001, TestSize.Level1)
 {
-    std::shared_ptr<AudioPolicyClientStubImpl> rendererStub =
-        std::make_shared<AudioPolicyClientStubImpl>();
+    std::shared_ptr<AudioPolicyClientStubImpl> rendererStub = std::make_shared<AudioPolicyClientStubImpl>();
 
     vector<unique_ptr<AudioRendererChangeInfo>> audioRendererChangeInfos;
     rendererStub->OnRendererStateChange(audioRendererChangeInfos);
@@ -558,11 +556,10 @@ HWTEST(AudioPolicyUnitTest, Audio_Renderer_State_Change_001, TestSize.Level1)
  */
 HWTEST(AudioPolicyUnitTest, Audio_Ringermode_Update_Listener_001, TestSize.Level1)
 {
-    std::shared_ptr<AudioPolicyClientStubImpl> ringermodeStub =
-        std::make_shared<AudioPolicyClientStubImpl>();
+    std::shared_ptr<AudioPolicyClientStubImpl> ringermodeStub = std::make_shared<AudioPolicyClientStubImpl>();
     std::shared_ptr<AudioRingerModeCallbackTest> callback = std::make_shared<AudioRingerModeCallbackTest>();
     AudioRingerMode ringerMode = AudioRingerMode::RINGER_MODE_SILENT;
-    
+
     ringermodeStub->OnRingerModeUpdated(ringerMode);
 
     ringermodeStub->AddRingerModeCallback(callback);
@@ -590,7 +587,7 @@ HWTEST(AudioPolicyUnitTest, Audio_Rounting_Manager_Listener_001, TestSize.Level1
         std::make_shared<AudioManagerMicStateChangeCallbackTest>();
     MicStateChangeEvent micStateChangeEvent;
     micStateChangeEvent.mute = true;
-    
+
     audioPolicyClientStubImpl->OnMicStateUpdated(micStateChangeEvent);
 
     audioPolicyClientStubImpl->AddMicStateChangeCallback(callback);
@@ -645,18 +642,18 @@ HWTEST(AudioPolicyUnitTest, Audio_Client_Tracker_Callback_Stub_001, TestSize.Lev
     audioClientTrackerCallbackStub->GetLowPowerVolumeImpl(volume);
     audioClientTrackerCallbackStub->GetSingleStreamVolumeImpl(volume);
 
-    streamSetStateEventInternal.streamSetState= StreamSetState::STREAM_RESUME;
+    streamSetStateEventInternal.streamSetState = StreamSetState::STREAM_RESUME;
     audioClientTrackerCallbackStub->ResumeStreamImpl(streamSetStateEventInternal);
 
-    streamSetStateEventInternal.streamSetState= StreamSetState::STREAM_PAUSE;
+    streamSetStateEventInternal.streamSetState = StreamSetState::STREAM_PAUSE;
     audioClientTrackerCallbackStub->PausedStreamImpl(streamSetStateEventInternal);
 
     audioClientTrackerCallbackStub->SetClientTrackerCallback(callback);
 
-    streamSetStateEventInternal.streamSetState= StreamSetState::STREAM_RESUME;
+    streamSetStateEventInternal.streamSetState = StreamSetState::STREAM_RESUME;
     audioClientTrackerCallbackStub->ResumeStreamImpl(streamSetStateEventInternal);
 
-    streamSetStateEventInternal.streamSetState= StreamSetState::STREAM_PAUSE;
+    streamSetStateEventInternal.streamSetState = StreamSetState::STREAM_PAUSE;
     audioClientTrackerCallbackStub->PausedStreamImpl(streamSetStateEventInternal);
 }
 
@@ -1399,7 +1396,8 @@ HWTEST(AudioPolicyUnitTest, GetSelectedDeviceInfo_001, TestSize.Level1)
 HWTEST(AudioPolicyUnitTest, GetSelectedDeviceInfo_002, TestSize.Level1)
 {
     std::string deviceInfo;
-    int32_t uid = static_cast<int32_t>(getuid());;
+    int32_t uid = static_cast<int32_t>(getuid());
+    ;
     int32_t pid = getpid();
     AudioStreamType streamType = AudioVolumeType::STREAM_RING;
     deviceInfo = AudioPolicyManager::GetInstance().GetSelectedDeviceInfo(uid, pid, streamType);
@@ -1488,7 +1486,6 @@ HWTEST(AudioPolicyUnitTest, SetAudioScene_002, TestSize.Level1)
     int32_t ret = AudioPolicyManager::GetInstance().SetAudioScene(AudioScene::AUDIO_SCENE_MAX);
     EXPECT_EQ(ERR_INVALID_PARAM, ret);
 }
-
 
 /**
  * @tc.name  : Test SetAudioScene

@@ -32,81 +32,80 @@ public:
     static constexpr const int PRIMARY_KEY_INDEX = 5;
     static constexpr const int TIMESTAMP_INDEX = 6;
 
-    static int GetCloudPkVals(const VBucket &datum, const std::vector<std::string> &pkColNames, int64_t dataKey,
-        std::vector<Type> &cloudPkVals);
+    static int GetCloudPkVals(const VBucket& datum, const std::vector<std::string>& pkColNames, int64_t dataKey,
+        std::vector<Type>& cloudPkVals);
 
     static ChangeType OpTypeToChangeType(OpType strategy);
 
-    static bool IsSinglePrimaryKey(const std::vector<std::string> &pKColNames);
+    static bool IsSinglePrimaryKey(const std::vector<std::string>& pKColNames);
 
-    static void RemoveDataExceptExtendInfo(VBucket &datum, const std::vector<std::string> &pkColNames);
+    static void RemoveDataExceptExtendInfo(VBucket& datum, const std::vector<std::string>& pkColNames);
 
     static AssetOpType StatusToFlag(AssetStatus status);
 
-    static void StatusToFlagForAsset(Asset &asset);
+    static void StatusToFlagForAsset(Asset& asset);
 
-    static void StatusToFlagForAssets(Assets &assets);
+    static void StatusToFlagForAssets(Assets& assets);
 
-    static void StatusToFlagForAssetsInRecord(const std::vector<Field> &fields, VBucket &record);
+    static void StatusToFlagForAssetsInRecord(const std::vector<Field>& fields, VBucket& record);
 
-    static bool IsChangeDataEmpty(const ChangedData &changedData);
+    static bool IsChangeDataEmpty(const ChangedData& changedData);
 
     static bool EqualInMsLevel(const Timestamp cmp, const Timestamp beCmp);
 
-    static bool NeedSaveData(const LogInfo &localLogInfo, const LogInfo &cloudLogInfo);
+    static bool NeedSaveData(const LogInfo& localLogInfo, const LogInfo& cloudLogInfo);
 
-    static int CheckParamValid(const std::vector<DeviceID> &devices, SyncMode mode);
+    static int CheckParamValid(const std::vector<DeviceID>& devices, SyncMode mode);
 
-    static LogInfo GetCloudLogInfo(VBucket &datum);
+    static LogInfo GetCloudLogInfo(VBucket& datum);
 
-    static int SaveChangedDataByType(const VBucket &datum, ChangedData &changedData, const DataInfoWithLog &localInfo,
-        ChangeType type);
+    static int SaveChangedDataByType(
+        const VBucket& datum, ChangedData& changedData, const DataInfoWithLog& localInfo, ChangeType type);
 
-    static int CheckCloudSyncDataValid(const CloudSyncData &uploadData, const std::string &tableName,
-        const int64_t &count, uint64_t &taskId);
+    static int CheckCloudSyncDataValid(
+        const CloudSyncData& uploadData, const std::string& tableName, const int64_t& count, uint64_t& taskId);
 
-    static void ClearCloudSyncData(CloudSyncData &uploadData);
+    static void ClearCloudSyncData(CloudSyncData& uploadData);
 
-    static int GetWaterMarkAndUpdateTime(std::vector<VBucket>& extend, Timestamp &waterMark);
+    static int GetWaterMarkAndUpdateTime(std::vector<VBucket>& extend, Timestamp& waterMark);
 
-    static bool CheckCloudSyncDataEmpty(const CloudSyncData &uploadData);
+    static bool CheckCloudSyncDataEmpty(const CloudSyncData& uploadData);
 
-    static void ModifyCloudDataTime(VBucket &data);
+    static void ModifyCloudDataTime(VBucket& data);
 
-    static int UpdateExtendTime(CloudSyncData &uploadData, const int64_t &count, uint64_t taskId,
-        Timestamp &waterMark);
+    static int UpdateExtendTime(CloudSyncData& uploadData, const int64_t& count, uint64_t taskId, Timestamp& waterMark);
 
-    static void UpdateLocalCache(OpType opType, const LogInfo &cloudInfo,
-        const LogInfo &localInfo, std::map<std::string, LogInfo> &localLogInfoCache);
+    static void UpdateLocalCache(OpType opType, const LogInfo& cloudInfo, const LogInfo& localInfo,
+        std::map<std::string, LogInfo>& localLogInfoCache);
 
-    static int SaveChangedData(ICloudSyncer::SyncParam &param, size_t dataIndex, const ICloudSyncer::DataInfo &dataInfo,
-        std::vector<std::pair<Key, size_t>> &deletedList);
+    static int SaveChangedData(ICloudSyncer::SyncParam& param, size_t dataIndex, const ICloudSyncer::DataInfo& dataInfo,
+        std::vector<std::pair<Key, size_t>>& deletedList);
 
-    static void ClearWithoutData(ICloudSyncer::SyncParam &param);
+    static void ClearWithoutData(ICloudSyncer::SyncParam& param);
 
-    static bool IsSkipAssetsMissingRecord(const std::vector<VBucket> &extend);
+    static bool IsSkipAssetsMissingRecord(const std::vector<VBucket>& extend);
 
-    static int FillAssetIdToAssets(CloudSyncBatch &data, int errorCode, const CloudWaterType &type);
+    static int FillAssetIdToAssets(CloudSyncBatch& data, int errorCode, const CloudWaterType& type);
 
-    static int FillAssetIdToAssetData(const Type &extend, Type &assetData);
+    static int FillAssetIdToAssetData(const Type& extend, Type& assetData);
 
-    static void FillAssetIdToAssetsData(const Assets &extend, Assets &assets);
+    static void FillAssetIdToAssetsData(const Assets& extend, Assets& assets);
 
-    static bool CheckIfContainsInsertAssets(const Type &assetData);
+    static bool CheckIfContainsInsertAssets(const Type& assetData);
 
-    static void UpdateAssetsFlag(CloudSyncData &uploadData);
+    static void UpdateAssetsFlag(CloudSyncData& uploadData);
 
-    static OpType CalOpType(ICloudSyncer::SyncParam &param, size_t dataIndex);
+    static OpType CalOpType(ICloudSyncer::SyncParam& param, size_t dataIndex);
 
     static CloudSyncer::CloudTaskInfo InitCompensatedSyncTaskInfo();
 
-    static CloudSyncer::CloudTaskInfo InitCompensatedSyncTaskInfo(const CloudSyncOption &option,
-        const SyncProcessCallback &onProcess);
+    static CloudSyncer::CloudTaskInfo InitCompensatedSyncTaskInfo(
+        const CloudSyncOption& option, const SyncProcessCallback& onProcess);
 
-    static CloudSyncer::CloudTaskInfo InitCompensatedSyncTaskInfo(const CloudSyncer::CloudTaskInfo &oriTaskInfo);
+    static CloudSyncer::CloudTaskInfo InitCompensatedSyncTaskInfo(const CloudSyncer::CloudTaskInfo& oriTaskInfo);
+
 private:
-    static void InsertOrReplaceChangedDataByType(ChangeType type, std::vector<Type> &pkVal,
-        ChangedData &changedData);
+    static void InsertOrReplaceChangedDataByType(ChangeType type, std::vector<Type>& pkVal, ChangedData& changedData);
 };
-}
+} // namespace DistributedDB
 #endif // CLOUD_SYNC_UTILS_H

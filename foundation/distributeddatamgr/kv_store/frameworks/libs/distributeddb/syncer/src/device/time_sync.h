@@ -56,13 +56,14 @@ public:
     TimeOffset GetResponseLocalOffset() const;
 
     static uint32_t CalculateLen();
+
 private:
-    Timestamp sourceTimeBegin_;  // start point time on peer
-    Timestamp sourceTimeEnd_;    // end point time on local
-    Timestamp targetTimeBegin_;  // start point time on peer
-    Timestamp targetTimeEnd_;    // end point time on peer
+    Timestamp sourceTimeBegin_; // start point time on peer
+    Timestamp sourceTimeEnd_;   // end point time on local
+    Timestamp targetTimeBegin_; // start point time on peer
+    Timestamp targetTimeEnd_;   // end point time on peer
     uint32_t version_;
-    TimeOffset requestLocalOffset_; // local system time offset in request device
+    TimeOffset requestLocalOffset_;  // local system time offset in request device
     TimeOffset responseLocalOffset_; // local system time offset in response device
 };
 
@@ -75,23 +76,23 @@ public:
 
     static int RegisterTransformFunc();
 
-    static uint32_t CalculateLen(const Message *inMsg);
+    static uint32_t CalculateLen(const Message* inMsg);
 
-    static int Serialization(uint8_t *buffer, uint32_t length, const Message *inMsg); // register to communicator
+    static int Serialization(uint8_t* buffer, uint32_t length, const Message* inMsg); // register to communicator
 
-    static int DeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg); // register to communicator
+    static int DeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg); // register to communicator
 
-    int Initialize(ICommunicator *communicator, const std::shared_ptr<Metadata> &metadata,
-        const ISyncInterface *storage, const DeviceID &deviceId);
+    int Initialize(ICommunicator* communicator, const std::shared_ptr<Metadata>& metadata,
+        const ISyncInterface* storage, const DeviceID& deviceId);
 
-    virtual int SyncStart(const CommErrHandler &handler = nullptr, uint32_t sessionId = 0); // send timesync request
+    virtual int SyncStart(const CommErrHandler& handler = nullptr, uint32_t sessionId = 0); // send timesync request
 
-    int AckRecv(const Message *message, uint32_t targetSessionId = 0);
+    int AckRecv(const Message* message, uint32_t targetSessionId = 0);
 
-    int RequestRecv(const Message *message);
+    int RequestRecv(const Message* message);
 
     // Get timeoffset from metadata
-    int GetTimeOffset(TimeOffset &outOffset, uint32_t timeout, uint32_t sessionId = 0);
+    int GetTimeOffset(TimeOffset& outOffset, uint32_t timeout, uint32_t sessionId = 0);
 
     bool IsNeedSync() const;
 
@@ -99,7 +100,7 @@ public:
 
     void Close();
 
-    TimeSyncPacket BuildAckPacket(const TimeSyncPacket &request);
+    TimeSyncPacket BuildAckPacket(const TimeSyncPacket& request);
 
     void SetTimeSyncFinishIfNeed();
 
@@ -110,20 +111,20 @@ public:
     bool IsRemoteLowVersion(uint32_t checkVersion);
 
     // Used in send msg, as execution is asynchronous, should use this function to handle result.
-    static void CommErrHandlerFunc(int errCode, TimeSync *timeSync);
+    static void CommErrHandlerFunc(int errCode, TimeSync* timeSync);
 
 protected:
     static const int MAX_RETRY_TIME = 1;
 
-    static std::pair<TimeOffset, TimeOffset> CalculateTimeOffset(const TimeSyncPacket &timeSyncInfo);
+    static std::pair<TimeOffset, TimeOffset> CalculateTimeOffset(const TimeSyncPacket& timeSyncInfo);
 
-    static bool IsPacketValid(const Message *inMsg, uint16_t messageType);
+    static bool IsPacketValid(const Message* inMsg, uint16_t messageType);
 
     void Finalize();
 
-    int SaveTimeOffset(const DeviceID &deviceID, TimeOffset timeOffset);
+    int SaveTimeOffset(const DeviceID& deviceID, TimeOffset timeOffset);
 
-    int SendPacket(const DeviceID &deviceId, const Message *message, const CommErrHandler &handler = nullptr);
+    int SendPacket(const DeviceID& deviceId, const Message* message, const CommErrHandler& handler = nullptr);
 
     int TimeSyncDriver(TimerId timerId);
 
@@ -131,25 +132,25 @@ protected:
 
     bool IsClosed() const;
 
-    int SendMessageWithSendEnd(const Message *message, const CommErrHandler &handler);
+    int SendMessageWithSendEnd(const Message* message, const CommErrHandler& handler);
 
     Timestamp GetSourceBeginTime(Timestamp packetBeginTime, uint32_t sessionId);
 
-    void ReTimeSyncIfNeed(const TimeSyncPacket &ackPacket);
+    void ReTimeSyncIfNeed(const TimeSyncPacket& ackPacket);
 
     bool CheckReTimeSyncIfNeedWithLowVersion(TimeOffset timeOffsetIgnoreRtt);
 
-    bool CheckReTimeSyncIfNeedWithHighVersion(TimeOffset timeOffsetIgnoreRtt, const TimeSyncPacket &ackPacket);
+    bool CheckReTimeSyncIfNeedWithHighVersion(TimeOffset timeOffsetIgnoreRtt, const TimeSyncPacket& ackPacket);
 
-    int SaveOffsetWithAck(const TimeSyncPacket &ackPacket);
+    int SaveOffsetWithAck(const TimeSyncPacket& ackPacket);
 
-    bool CheckSkipTimeSync(const DeviceTimeInfo &info);
+    bool CheckSkipTimeSync(const DeviceTimeInfo& info);
 
     void SetTimeSyncFinishInner(bool finish);
 
-    static TimeOffset CalculateRawTimeOffset(const TimeSyncPacket &timeSyncInfo, TimeOffset deltaTime);
+    static TimeOffset CalculateRawTimeOffset(const TimeSyncPacket& timeSyncInfo, TimeOffset deltaTime);
 
-    ICommunicator *communicateHandle_;
+    ICommunicator* communicateHandle_;
     std::shared_ptr<Metadata> metadata_;
     std::unique_ptr<TimeHelper> timeHelper_;
     DeviceID deviceId_;
@@ -160,7 +161,7 @@ protected:
     bool isAckReceived_;
     std::condition_variable conditionVar_;
     mutable std::mutex cvLock_;
-    NotificationChain::Listener *timeChangedListener_;
+    NotificationChain::Listener* timeChangedListener_;
     std::condition_variable timeDriverCond_;
     std::mutex timeDriverLock_;
     int timeDriverLockCount_;
@@ -170,7 +171,7 @@ protected:
     std::map<uint32_t, Timestamp> sessionBeginTime_;
     std::vector<uint8_t> dbId_;
     static std::mutex timeSyncSetLock_;
-    static std::set<TimeSync *> timeSyncSet_;
+    static std::set<TimeSync*> timeSyncSet_;
 };
 } // namespace DistributedDB
 

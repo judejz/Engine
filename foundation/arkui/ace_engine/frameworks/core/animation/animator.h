@@ -200,7 +200,8 @@ public:
     // Get Iteration
     int32_t GetIteration() const;
 
-    void PreventFrameJank() {
+    void PreventFrameJank()
+    {
         needFrameJankReport_ = false;
     }
 

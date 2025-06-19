@@ -19,7 +19,7 @@
 #include "string_ex.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "XmlParser"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "XmlParser" };
 }
 
 namespace OHOS {
@@ -30,7 +30,7 @@ XmlParser::~XmlParser()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-bool XmlParser::LoadConfiguration(const char *xmlPath)
+bool XmlParser::LoadConfiguration(const char* xmlPath)
 {
     mDoc_ = xmlReadFile(xmlPath, nullptr, 0);
     CHECK_AND_RETURN_RET_LOG(mDoc_ != nullptr, false, "XmlParser xmlReadFile failed");
@@ -39,7 +39,7 @@ bool XmlParser::LoadConfiguration(const char *xmlPath)
 
 bool XmlParser::Parse()
 {
-    xmlNode *root = xmlDocGetRootElement(mDoc_);
+    xmlNode* root = xmlDocGetRootElement(mDoc_);
     CHECK_AND_RETURN_RET_LOG(root != nullptr, false, "XmlParser xmlDocGetRootElement failed");
     return ParseInternal(root);
 }
@@ -52,10 +52,10 @@ void XmlParser::Destroy()
     return;
 }
 
-bool XmlParser::IsNumberArray(const std::vector<std::string> &strArray) const
+bool XmlParser::IsNumberArray(const std::vector<std::string>& strArray) const
 {
     for (auto iter = strArray.begin(); iter != strArray.end(); iter++) {
-        for (char const &c : *iter) {
+        for (char const& c : *iter) {
             if (std::isdigit(c) == 0) {
                 return false;
             }
@@ -64,7 +64,7 @@ bool XmlParser::IsNumberArray(const std::vector<std::string> &strArray) const
     return true;
 }
 
-bool XmlParser::TransStrAsRange(const std::string &str, Range &range) const
+bool XmlParser::TransStrAsRange(const std::string& str, Range& range) const
 {
     CHECK_AND_RETURN_RET_LOG(str != "null", false, "str is null");
     CHECK_AND_RETURN_RET_LOG(str != "", false, "str is empty");
@@ -73,12 +73,12 @@ bool XmlParser::TransStrAsRange(const std::string &str, Range &range) const
         std::string head = str.substr(0, pos);
         std::string tail = str.substr(pos + 1);
         bool ret = StrToInt(head, range.minVal);
-        CHECK_AND_RETURN_RET_LOG(ret == true, false,
-            "call StrToInt func false, input head is: %{public}s", head.c_str());
+        CHECK_AND_RETURN_RET_LOG(
+            ret == true, false, "call StrToInt func false, input head is: %{public}s", head.c_str());
 
         ret = StrToInt(tail, range.maxVal);
-        CHECK_AND_RETURN_RET_LOG(ret == true, false,
-            "call StrToInt func false, input tail is: %{public}s", tail.c_str());
+        CHECK_AND_RETURN_RET_LOG(
+            ret == true, false, "call StrToInt func false, input tail is: %{public}s", tail.c_str());
     } else {
         MEDIA_LOGD("Can not find the delimiter of \"-\" in : %{public}s", str.c_str());
         return false;
@@ -86,21 +86,20 @@ bool XmlParser::TransStrAsRange(const std::string &str, Range &range) const
     return true;
 }
 
-std::vector<int32_t> XmlParser::TransStrAsIntegerArray(const std::vector<std::string> &spilt) const
+std::vector<int32_t> XmlParser::TransStrAsIntegerArray(const std::vector<std::string>& spilt) const
 {
     std::vector<int32_t> array;
     for (auto iter = spilt.begin(); iter != spilt.end(); iter++) {
         int32_t num = -1;
         bool ret = StrToInt(*iter, num);
-        CHECK_AND_RETURN_RET_LOG(ret == true, array,
-            "call StrToInt func false, input str is: %{public}s", iter->c_str());
+        CHECK_AND_RETURN_RET_LOG(
+            ret == true, array, "call StrToInt func false, input str is: %{public}s", iter->c_str());
         array.push_back(num);
     }
     return array;
 }
 
-bool XmlParser::SpiltKeyList(const std::string &str, const std::string &delim,
-    std::vector<std::string> &spilt) const
+bool XmlParser::SpiltKeyList(const std::string& str, const std::string& delim, std::vector<std::string>& spilt) const
 {
     CHECK_AND_RETURN_RET_LOG(str != "", false, "str is null");
     std::string strAddDelim = str;
@@ -120,14 +119,14 @@ bool XmlParser::SpiltKeyList(const std::string &str, const std::string &delim,
 }
 
 bool XmlParser::SetCapabilityStringData(std::unordered_map<std::string, std::string&> dataMap,
-    const std::string &capabilityKey, const std::string &capabilityValue) const
+    const std::string& capabilityKey, const std::string& capabilityValue) const
 {
     dataMap.at(capabilityKey) = capabilityValue;
     return true;
 }
 
 bool XmlParser::SetCapabilityRangeData(std::unordered_map<std::string, Range&> dataMap,
-    const std::string &capabilityKey, const std::string &capabilityValue) const
+    const std::string& capabilityKey, const std::string& capabilityValue) const
 {
     Range range;
     bool ret = TransStrAsRange(capabilityValue, range);
@@ -135,5 +134,5 @@ bool XmlParser::SetCapabilityRangeData(std::unordered_map<std::string, Range&> d
     dataMap.at(capabilityKey) = range;
     return true;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

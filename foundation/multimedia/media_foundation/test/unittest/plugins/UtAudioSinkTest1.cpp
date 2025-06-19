@@ -17,12 +17,12 @@
 
 using namespace OHOS::Media::Plugin;
 
-static std::shared_ptr<AudioSinkPlugin> PluginCreator(const std::string &name)
+static std::shared_ptr<AudioSinkPlugin> PluginCreator(const std::string& name)
 {
     return std::make_shared<UtAudioSinkTest1>(name);
 }
 
-static Status AudioSinkRegister(const std::shared_ptr<Register> &reg)
+static Status AudioSinkRegister(const std::shared_ptr<Register>& reg)
 {
     AudioSinkPluginDef definition;
     definition.name = "UtAudioSinkTest1";
@@ -34,7 +34,7 @@ static Status AudioSinkRegister(const std::shared_ptr<Register> &reg)
 
 PLUGIN_DEFINITION(UtAudioSinkTest1, LicenseType::APACHE_V2, AudioSinkRegister, [] {});
 
-Status UtAudioSinkTest1::GetMute(bool &mute)
+Status UtAudioSinkTest1::GetMute(bool& mute)
 {
     return Status::OK;
 }
@@ -44,7 +44,7 @@ Status UtAudioSinkTest1::SetMute(bool mute)
     return Status::OK;
 }
 
-Status UtAudioSinkTest1::GetVolume(float &volume)
+Status UtAudioSinkTest1::GetVolume(float& volume)
 {
     return Status::OK;
 }
@@ -54,7 +54,7 @@ Status UtAudioSinkTest1::SetVolume(float volume)
     return Status::OK;
 }
 
-Status UtAudioSinkTest1::GetSpeed(float &speed)
+Status UtAudioSinkTest1::GetSpeed(float& speed)
 {
     return Status::OK;
 }
@@ -74,22 +74,22 @@ Status UtAudioSinkTest1::Resume()
     return Status::OK;
 }
 
-Status UtAudioSinkTest1::GetLatency(uint64_t &ms)
+Status UtAudioSinkTest1::GetLatency(uint64_t& ms)
 {
     return Status::OK;
 }
 
-Status UtAudioSinkTest1::GetFrameSize(size_t &size)
+Status UtAudioSinkTest1::GetFrameSize(size_t& size)
 {
     return Status::OK;
 }
 
-Status UtAudioSinkTest1::GetFrameCount(uint32_t &count)
+Status UtAudioSinkTest1::GetFrameCount(uint32_t& count)
 {
     return Status::OK;
 }
 
-Status UtAudioSinkTest1::Write(const std::shared_ptr<Buffer> &input)
+Status UtAudioSinkTest1::Write(const std::shared_ptr<Buffer>& input)
 {
     return Status::OK;
 }
@@ -113,4 +113,3 @@ Status UtAudioSinkTest1::SetCallback(Callback* cb)
 {
     return Status::OK;
 }
-

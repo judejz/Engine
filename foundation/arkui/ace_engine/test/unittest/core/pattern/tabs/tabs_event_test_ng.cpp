@@ -255,9 +255,7 @@ HWTEST_F(TabsEventTestNg, onAnimationStartEnd001, TestSize.Level1)
         isStartTrigger = true;
     };
     bool isEndTrigger = false;
-    auto endEvent = [&isEndTrigger](int32_t index, const AnimationCallbackInfo& info) {
-        isEndTrigger = true;
-    };
+    auto endEvent = [&isEndTrigger](int32_t index, const AnimationCallbackInfo& info) { isEndTrigger = true; };
     TabsModelNG model = CreateTabs();
     model.SetAnimationDuration(1000.f); // open animation
     model.SetOnAnimationStart(startEvent);
@@ -287,17 +285,13 @@ HWTEST_F(TabsEventTestNg, onAnimationStartEnd002, TestSize.Level1)
         isStartTrigger = true;
     };
     bool isEndTrigger = false;
-    auto endEvent = [&isEndTrigger](int32_t index, const AnimationCallbackInfo& info) {
-        isEndTrigger = true;
-    };
+    auto endEvent = [&isEndTrigger](int32_t index, const AnimationCallbackInfo& info) { isEndTrigger = true; };
     bool isStartTrigger2 = false;
     auto startEvent2 = [&isStartTrigger2](int32_t index, int32_t targetIndex, const AnimationCallbackInfo& info) {
         isStartTrigger2 = true;
     };
     bool isEndTrigger2 = false;
-    auto endEvent2 = [&isEndTrigger2](int32_t index, const AnimationCallbackInfo& info) {
-        isEndTrigger2 = true;
-    };
+    auto endEvent2 = [&isEndTrigger2](int32_t index, const AnimationCallbackInfo& info) { isEndTrigger2 = true; };
     TabsModelNG model = CreateTabs();
     model.SetAnimationDuration(1000.f); // open animation
     model.SetOnAnimationStart(startEvent);
@@ -410,7 +404,7 @@ HWTEST_F(TabsEventTestNg, HandleClick005, TestSize.Level1)
     CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
     CreateTabContentTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
     CreateTabsDone(model);
-    
+
     ClickTo(Offset(400.f, 30.f), 1); // click second tabBarItem
     EXPECT_EQ(swiperPattern_->GetCurrentShownIndex(), 1);
     EXPECT_EQ(tabBarLayoutProperty_->GetIndicatorValue(), 1);
@@ -1607,9 +1601,7 @@ HWTEST_F(TabsEventTestNg, TabsControllerPreloadItems001, TestSize.Level1)
     CreateTabContents(TABCONTENT_NUMBER);
     CreateTabsDone(model);
     int32_t code = ERROR_CODE_NO_ERROR;
-    auto onPreloadFinish = [&code](int32_t errorCode, std::string message) {
-        code = errorCode;
-    };
+    auto onPreloadFinish = [&code](int32_t errorCode, std::string message) { code = errorCode; };
 
     /**
      * @tc.steps: steps2. Set preload items to different value

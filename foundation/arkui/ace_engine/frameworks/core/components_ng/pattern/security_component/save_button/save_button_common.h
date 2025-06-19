@@ -21,12 +21,7 @@
 #include "core/components_ng/pattern/security_component/security_component_common.h"
 
 namespace OHOS::Ace {
-enum class SaveButtonIconStyle : int32_t {
-    ICON_NULL = -1,
-    ICON_FULL_FILLED = 0,
-    ICON_LINE = 1,
-    ICON_PICTURE = 2
-};
+enum class SaveButtonIconStyle : int32_t { ICON_NULL = -1, ICON_FULL_FILLED = 0, ICON_LINE = 1, ICON_PICTURE = 2 };
 
 enum class SaveButtonSaveDescription : int32_t {
     TEXT_NULL = -1,

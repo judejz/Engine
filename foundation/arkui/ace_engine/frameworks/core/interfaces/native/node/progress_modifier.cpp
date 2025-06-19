@@ -92,7 +92,6 @@ void ResetProgressValue(ArkUINodeHandle node)
     ProgressModelNG::SetValue(frameNode, DEFAULT_PROGRESS_VALUE);
 }
 
-
 void SetProgressTotal(ArkUINodeHandle node, ArkUI_Float32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -132,7 +131,7 @@ void SetProgressGradientColor(ArkUINodeHandle node, const struct ArkUIGradientTy
 
 void SetProgressColor(ArkUINodeHandle node, uint32_t color)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NG::Gradient gradient;
     NG::GradientColor endSideColor;
@@ -361,14 +360,14 @@ void ResetProgressStyle(ArkUINodeHandle node)
 
 void SetProgressBackgroundColor(ArkUINodeHandle node, uint32_t color)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ProgressModelNG::SetBackgroundColor(frameNode, Color(color));
 }
 
 void ResetProgressBackgroundColor(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto progressLayoutProperty = frameNode->GetLayoutProperty<ProgressLayoutProperty>();
     CHECK_NULL_VOID(progressLayoutProperty);
@@ -392,34 +391,33 @@ void ResetProgressBackgroundColor(ArkUINodeHandle node)
 
 ArkUI_Float32 GetProgressValue(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ProgressModelNG::GetValue(frameNode);
 }
 
 ArkUI_Float32 GetProgressTotal(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ProgressModelNG::GetTotal(frameNode);
 }
 
 ArkUI_Int32 GetProgressType(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Int32>(ProgressModelNG::GetType(frameNode));
 }
 
 ArkUI_Uint32 GetProgressColor(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return ProgressModelNG::GetColor(frameNode).GetValue();
 }
 
-void SetProgressInitialize(
-    ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Float32 total, ArkUI_Int32 progressStyle)
+void SetProgressInitialize(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Float32 total, ArkUI_Int32 progressStyle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -433,8 +431,7 @@ void ResetProgressInitialize(ArkUINodeHandle node)
     CHECK_NULL_VOID(frameNode);
     auto value = 0;
     auto total = 100;
-    ProgressModelNG::ProgressInitialize(
-        frameNode, 0.0, value, 0.0, total, ProgressType::LINEAR);
+    ProgressModelNG::ProgressInitialize(frameNode, 0.0, value, 0.0, total, ProgressType::LINEAR);
 }
 
 namespace NodeModifier {
@@ -455,5 +452,5 @@ const CJUIProgressModifier* GetCJUIProgressModifier()
         GetProgressTotal, GetProgressType, GetProgressColor, SetProgressInitialize, ResetProgressInitialize };
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

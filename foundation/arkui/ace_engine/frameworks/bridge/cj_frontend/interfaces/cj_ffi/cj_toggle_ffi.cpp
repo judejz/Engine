@@ -63,16 +63,14 @@ void FfiOHOSAceFrameworkToggleSize(double width, int32_t widthUnit, double heigh
 void FfiOHOSAceFrameworkTogglePadding(double left, int32_t leftUnit, double top, int32_t topUnit, double right,
     int32_t rightUnit, double bottom, int32_t bottomUnit)
 {
-    FfiOHOSAceFrameworkViewAbstractSetPaddings(CJEdge{
-        .top = top,
+    FfiOHOSAceFrameworkViewAbstractSetPaddings(CJEdge { .top = top,
         .topUnit = topUnit,
         .right = right,
         .rightUnit = rightUnit,
         .bottom = bottom,
         .bottomUnit = bottomUnit,
         .left = left,
-        .leftUnit = leftUnit
-    });
+        .leftUnit = leftUnit });
 }
 
 void FfiOHOSAceFrameworkToggleSelectedColor(uint32_t color)
@@ -88,9 +86,7 @@ void FfiOHOSAceFrameworkToggleSwitchPointColor(uint32_t color)
 void FfiOHOSAceFrameworkToggleOnChange(void (*callback)(bool isOn))
 {
     auto lambda = CJLambda::Create(callback);
-    auto onChange = [lambda](bool isOn) {
-        lambda(isOn);
-    };
+    auto onChange = [lambda](bool isOn) { lambda(isOn); };
     ToggleModel::GetInstance()->OnChange(std::move(onChange));
 }
 

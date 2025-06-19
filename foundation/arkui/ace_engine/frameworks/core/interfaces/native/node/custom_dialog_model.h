@@ -44,8 +44,8 @@ ArkUIDialogHandle CreateDialog();
 void DisposeDialog(ArkUIDialogHandle handle);
 ArkUI_Int32 SetDialogContent(ArkUIDialogHandle handle, ArkUINodeHandle contentNode);
 ArkUI_Int32 RemoveDialogContent(ArkUIDialogHandle handle);
-ArkUI_Int32 SetDialogContentAlignment(ArkUIDialogHandle handle,
-    ArkUI_Int32 alignment, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY);
+ArkUI_Int32 SetDialogContentAlignment(
+    ArkUIDialogHandle handle, ArkUI_Int32 alignment, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY);
 ArkUI_Int32 ResetDialogContentAlignment(ArkUIDialogHandle handle);
 ArkUI_Int32 SetDialogModalMode(ArkUIDialogHandle handle, bool isModal);
 ArkUI_Int32 SetDialogAutoCancel(ArkUIDialogHandle handle, bool autoCancel);

@@ -31,14 +31,14 @@ enum class ShortOption {
 };
 
 static struct option g_longOptions[] = {
-    {"help",       no_argument,       nullptr, static_cast<int>(ShortOption::OPT_HELP)},
-    {"in",         required_argument, nullptr, static_cast<int>(ShortOption::OPT_INPUT)},
-    {"out",        required_argument, nullptr, static_cast<int>(ShortOption::OPT_OUTPUT)},
-    {"width",      required_argument, nullptr, static_cast<int>(ShortOption::OPT_WIDTH)},
-    {"height",     required_argument, nullptr, static_cast<int>(ShortOption::OPT_HEIGHT)},
-    {"colorFmt",   required_argument, nullptr, static_cast<int>(ShortOption::OPT_COLOR_FMT)},
-    {"sampleSize", required_argument, nullptr, static_cast<int>(ShortOption::OPT_SAMPLE_SIZE)},
-    {nullptr,      no_argument,       nullptr, static_cast<int>(ShortOption::OPT_UNKONWN)},
+    { "help", no_argument, nullptr, static_cast<int>(ShortOption::OPT_HELP) },
+    { "in", required_argument, nullptr, static_cast<int>(ShortOption::OPT_INPUT) },
+    { "out", required_argument, nullptr, static_cast<int>(ShortOption::OPT_OUTPUT) },
+    { "width", required_argument, nullptr, static_cast<int>(ShortOption::OPT_WIDTH) },
+    { "height", required_argument, nullptr, static_cast<int>(ShortOption::OPT_HEIGHT) },
+    { "colorFmt", required_argument, nullptr, static_cast<int>(ShortOption::OPT_COLOR_FMT) },
+    { "sampleSize", required_argument, nullptr, static_cast<int>(ShortOption::OPT_SAMPLE_SIZE) },
+    { nullptr, no_argument, nullptr, static_cast<int>(ShortOption::OPT_UNKONWN) },
 };
 
 void ShowUsage()
@@ -53,7 +53,7 @@ void ShowUsage()
     std::cout << " --sampleSize         sample size for decode output. supported value: 1/2/4/8" << std::endl;
 }
 
-CommandOpt Parse(int argc, char *argv[])
+CommandOpt Parse(int argc, char* argv[])
 {
     CommandOpt opt;
     int c;
@@ -98,4 +98,4 @@ void CommandOpt::Print() const
     std::cout << " sampleSize : " << sampleSize << endl;
     std::cout << "=================================================================" << endl;
 }
-} // OHOS::ImagePlugin
+} // namespace OHOS::ImagePlugin

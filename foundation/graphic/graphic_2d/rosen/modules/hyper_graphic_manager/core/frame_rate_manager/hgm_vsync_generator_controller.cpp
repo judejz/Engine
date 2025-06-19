@@ -23,15 +23,12 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-    constexpr uint32_t TARGET_TIME_TRIGGER_PULSE_NUM = 6;
+constexpr uint32_t TARGET_TIME_TRIGGER_PULSE_NUM = 6;
 }
-HgmVSyncGeneratorController::HgmVSyncGeneratorController(sptr<VSyncController> rsController,
-    sptr<VSyncController> appController, sptr<VSyncGenerator> vsyncGenerator)
-    : rsController_(rsController),
-    appController_(appController),
-    vsyncGenerator_(vsyncGenerator)
-{
-}
+HgmVSyncGeneratorController::HgmVSyncGeneratorController(
+    sptr<VSyncController> rsController, sptr<VSyncController> appController, sptr<VSyncGenerator> vsyncGenerator)
+    : rsController_(rsController), appController_(appController), vsyncGenerator_(vsyncGenerator)
+{}
 
 HgmVSyncGeneratorController::~HgmVSyncGeneratorController() {}
 
@@ -61,12 +58,13 @@ uint64_t HgmVSyncGeneratorController::CalcVSyncQuickTriggerTime(uint64_t lastVSy
     }
     uint32_t maxPluseNum = HgmCore::Instance().GetSupportedMaxTE() / lastRate;
 
-    uint64_t pulse = vsyncGenerator_->GetVSyncPulse() >= 0 ?
-                     static_cast<uint64_t>(vsyncGenerator_->GetVSyncPulse()) : 0;
+    uint64_t pulse =
+        vsyncGenerator_->GetVSyncPulse() >= 0 ? static_cast<uint64_t>(vsyncGenerator_->GetVSyncPulse()) : 0;
     uint64_t targetTime = lastVSyncTime + pulse * TARGET_TIME_TRIGGER_PULSE_NUM;
-    uint64_t currTime = static_cast<uint64_t>(
-        std::chrono::duration_cast<std::chrono::nanoseconds>(
-            std::chrono::steady_clock::now().time_since_epoch()).count()) + pulse;
+    uint64_t currTime = static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(
+                            std::chrono::steady_clock::now().time_since_epoch())
+                                                  .count()) +
+                        pulse;
     targetTime = targetTime > currTime ? targetTime : currTime;
     uint64_t threshodTime = lastVSyncTime + pulse * (maxPluseNum - 1); // threshod value
     if (targetTime > threshodTime) {
@@ -89,15 +87,15 @@ void HgmVSyncGeneratorController::ChangeGeneratorRate(const uint32_t controllerR
         pulseNum = GetAppOffset(controllerRate);
     }
 
-    VSyncGenerator::ListenerRefreshRateData listenerRate = {.cb = appController_, .refreshRates = appData};
+    VSyncGenerator::ListenerRefreshRateData listenerRate = { .cb = appController_, .refreshRates = appData };
     VSyncGenerator::ListenerPhaseOffsetData listenerPhase;
 
     if (currentRate_ != controllerRate) {
         HGM_LOGI("HgmVSyncGeneratorController::ChangeGeneratorRate controllerRate = %{public}d, appOffset = %{public}d",
             controllerRate, pulseNum);
-        RS_TRACE_NAME("HgmVSyncGeneratorController::ChangeGeneratorRate controllerRate: " +
-            std::to_string(controllerRate) + ", appOffset: " + std::to_string(pulseNum) +
-            ", nextVSyncTargetTime =" + std::to_string(targetTime));
+        RS_TRACE_NAME(
+            "HgmVSyncGeneratorController::ChangeGeneratorRate controllerRate: " + std::to_string(controllerRate) +
+            ", appOffset: " + std::to_string(pulseNum) + ", nextVSyncTargetTime =" + std::to_string(targetTime));
         listenerPhase.cb = appController_;
         listenerPhase.phaseByPulseNum = pulseNum;
         vsyncGenerator_->ChangeGeneratorRefreshRateModel(listenerRate, listenerPhase, controllerRate, targetTime);

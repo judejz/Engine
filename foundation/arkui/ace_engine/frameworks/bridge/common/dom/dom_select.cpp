@@ -137,20 +137,22 @@ bool DOMSelect::SetSpecializedStyle(const std::pair<std::string, std::string>& s
     static const LinearMapNode<void (*)(const std::string&, const DOMSelect&, SelectComponent&)>
         selectStyleOperators[] = {
             { DOM_TEXT_ALLOW_SCALE, [](const std::string& val, const DOMSelect& node,
-                                    SelectComponent& select) { select.SetAllowScale(StringToBool(val)); } },
+                                        SelectComponent& select) { select.SetAllowScale(StringToBool(val)); } },
             { DOM_BACKGROUND_COLOR, [](const std::string& val, const DOMSelect& node,
-                                    SelectComponent& select) { select.SetBackgroundColor(node.ParseColor(val)); } },
+                                        SelectComponent& select) { select.SetBackgroundColor(node.ParseColor(val)); } },
             { DOM_TEXT_COLOR, [](const std::string& val, const DOMSelect& node,
-                              SelectComponent& select) { select.SetTextColor(node.ParseColor(val)); } },
+                                  SelectComponent& select) { select.SetTextColor(node.ParseColor(val)); } },
             { DOM_TEXT_FONT_FAMILY, [](const std::string& val, const DOMSelect& node,
-                                    SelectComponent& select) { select.SetFontFamily(val); } },
+                                        SelectComponent& select) { select.SetFontFamily(val); } },
             { DOM_TEXT_FONT_SIZE,
                 [](const std::string& val, const DOMSelect& node, SelectComponent& select) {
                     select.SetFontSize(node.ParseDimension(val));
                     select.SetIsFontSetFlag(true);
                 } },
-            { DOM_TEXT_FONT_WEIGHT, [](const std::string& val, const DOMSelect& node,
-                                    SelectComponent& select) { select.SetFontWeight(ConvertStrToFontWeight(val)); } },
+            { DOM_TEXT_FONT_WEIGHT,
+                [](const std::string& val, const DOMSelect& node, SelectComponent& select) {
+                    select.SetFontWeight(ConvertStrToFontWeight(val));
+                } },
             { DOM_TEXT_DECORATION,
                 [](const std::string& val, const DOMSelect& node, SelectComponent& select) {
                     select.SetTextDecoration(ConvertStrToTextDecoration(val));

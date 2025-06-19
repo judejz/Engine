@@ -132,8 +132,7 @@ void ProgressPattern::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspec
     json->PutExtAttr("style", jsonValue->ToString().c_str(), filter);
     ToJsonValueForRingStyleOptions(json, filter);
     ToJsonValueForLinearStyleOptions(json, filter);
-    json->PutExtAttr("enableSmoothEffect",
-        paintProperty->GetEnableSmoothEffectValue(true) ? "true" : "false", filter);
+    json->PutExtAttr("enableSmoothEffect", paintProperty->GetEnableSmoothEffectValue(true) ? "true" : "false", filter);
 }
 
 void ProgressPattern::InitTouchEvent()
@@ -281,8 +280,7 @@ void ProgressPattern::DumpInfo()
     auto paintProperty = GetPaintProperty<ProgressPaintProperty>();
     CHECK_NULL_VOID(paintProperty);
     DumpLog::GetInstance().AddDesc(
-        std::string("EnableSmoothEffect: ")
-            .append(paintProperty->GetEnableSmoothEffectValue(true) ? "true" : "false"));
+        std::string("EnableSmoothEffect: ").append(paintProperty->GetEnableSmoothEffectValue(true) ? "true" : "false"));
 }
 
 void ProgressPattern::OnLanguageConfigurationUpdate()
@@ -309,8 +307,8 @@ void ProgressPattern::OnVisibleChange(bool isVisible)
     host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
 }
 
-void ProgressPattern::ToJsonValueForRingStyleOptions(std::unique_ptr<JsonValue>& json,
-    const InspectorFilter& filter) const
+void ProgressPattern::ToJsonValueForRingStyleOptions(
+    std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
 {
     /* no fixed attr below, just return */
     if (filter.IsFastFilter()) {
@@ -431,6 +429,6 @@ RefPtr<FrameNode> ProgressPattern::BuildContentModifierNode()
     auto eventHub = host->GetEventHub<EventHub>();
     CHECK_NULL_RETURN(eventHub, nullptr);
     auto enabled = eventHub->IsEnabled();
-    return (makeFunc_.value())(ProgressConfiguration{value, total, enabled});
+    return (makeFunc_.value())(ProgressConfiguration { value, total, enabled });
 }
 } // namespace OHOS::Ace::NG

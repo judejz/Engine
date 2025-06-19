@@ -26,13 +26,13 @@ public:
     AVBufferQueueProducerStub();
     ~AVBufferQueueProducerStub() override = default;
 
-    int OnRemoteRequest(uint32_t code, MessageParcel &arguments, MessageParcel &reply, MessageOption &option) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& arguments, MessageParcel& reply, MessageOption& option) override;
 
     uint32_t GetQueueSize() override = 0;
     Status SetQueueSize(uint32_t size) override = 0;
 
-    Status RequestBuffer(std::shared_ptr<AVBuffer>& outBuffer,
-                         const AVBufferConfig& config, int32_t timeoutMs) override = 0;
+    Status RequestBuffer(
+        std::shared_ptr<AVBuffer>& outBuffer, const AVBufferConfig& config, int32_t timeoutMs) override = 0;
     Status PushBuffer(const std::shared_ptr<AVBuffer>& inBuffer, bool available) override = 0;
     Status ReturnBuffer(const std::shared_ptr<AVBuffer>& inBuffer, bool available) override = 0;
 
@@ -50,7 +50,7 @@ public:
 private:
     using StubFunc = int32_t (AVBufferQueueProducerStub::*)(MessageParcel&, MessageParcel&, MessageOption&);
 
-    std::map<uint32_t, StubFunc>  stubFuncMap_;
+    std::map<uint32_t, StubFunc> stubFuncMap_;
 
     int32_t OnGetQueueSize(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
     int32_t OnSetQueueSize(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
@@ -72,13 +72,12 @@ public:
     explicit AVBufferQueueProducerImpl(std::shared_ptr<AVBufferQueueImpl>& bufferQueue);
     ~AVBufferQueueProducerImpl() override = default;
     AVBufferQueueProducerImpl(const AVBufferQueueProducerImpl&) = delete;
-    AVBufferQueueProducerImpl operator= (const AVBufferQueueProducerImpl&) = delete;
+    AVBufferQueueProducerImpl operator=(const AVBufferQueueProducerImpl&) = delete;
 
     uint32_t GetQueueSize() override;
     Status SetQueueSize(uint32_t size) override;
 
-    Status RequestBuffer(std::shared_ptr<AVBuffer>& buffer,
-                          const AVBufferConfig& config, int32_t timeoutMs) override;
+    Status RequestBuffer(std::shared_ptr<AVBuffer>& buffer, const AVBufferConfig& config, int32_t timeoutMs) override;
     Status PushBuffer(const std::shared_ptr<AVBuffer>& buffer, bool available) override;
     Status ReturnBuffer(const std::shared_ptr<AVBuffer>& buffer, bool available) override;
 
@@ -89,6 +88,7 @@ public:
     Status RemoveBufferFilledListener(sptr<IBrokerListener>& listener) override;
     Status SetBufferAvailableListener(sptr<IProducerListener>& listener) override;
     Status Clear() override;
+
 protected:
     std::shared_ptr<AVBufferQueueImpl> bufferQueue_;
 

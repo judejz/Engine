@@ -1,4 +1,4 @@
-  /*
+/*
  * Copyright (c) 2022 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,8 +17,7 @@
 
 namespace OHOS {
 namespace ColorManager {
-ColorSpaceConvertor::ColorSpaceConvertor(const ColorSpace &src,
-    const ColorSpace &dst, GamutMappingMode mappingMode)
+ColorSpaceConvertor::ColorSpaceConvertor(const ColorSpace& src, const ColorSpace& dst, GamutMappingMode mappingMode)
     : srcColorSpace(src), dstColorSpace(dst), mappingMode(mappingMode)
 {
     transferMatrix = dstColorSpace.GetXYZToRGB() * srcColorSpace.GetRGBToXYZ();
@@ -32,8 +31,7 @@ Vector3 ColorSpaceConvertor::Convert(const Vector3& v) const
     }
     srcLinear = srcColorSpace.ToLinear(srcLinear);
 
-    Vector3 dstNonLinear =
-        dstColorSpace.ToNonLinear(transferMatrix * srcLinear);
+    Vector3 dstNonLinear = dstColorSpace.ToNonLinear(transferMatrix * srcLinear);
     for (auto& n : dstNonLinear) {
         n = std::clamp(n, dstColorSpace.clampMin, dstColorSpace.clampMax);
     }
@@ -53,5 +51,5 @@ Vector3 ColorSpaceConvertor::ConvertLinear(const Vector3& v) const
     }
     return dstLinear;
 }
-}  // namespace ColorManager
-}  // namespace OHOS
+} // namespace ColorManager
+} // namespace OHOS

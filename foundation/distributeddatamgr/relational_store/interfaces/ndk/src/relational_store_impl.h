@@ -27,12 +27,12 @@ namespace OHOS {
 namespace RdbNdk {
 class NDKDetailProgressObserver : public DistributedRdb::DetailProgressObserver {
 public:
-    explicit NDKDetailProgressObserver(const Rdb_ProgressObserver *callback);
-    void ProgressNotification(const DistributedRdb::Details &details);
-    bool operator==(const Rdb_ProgressObserver *callback);
+    explicit NDKDetailProgressObserver(const Rdb_ProgressObserver* callback);
+    void ProgressNotification(const DistributedRdb::Details& details);
+    bool operator==(const Rdb_ProgressObserver* callback);
 
 private:
-    const Rdb_ProgressObserver *callback_;
+    const Rdb_ProgressObserver* callback_;
 };
 
 class NDKStoreObserver : public OHOS::DistributedRdb::RdbStoreObserver {
@@ -40,24 +40,24 @@ public:
     using Origin = DistributedRdb::Origin;
     using RdbStoreObserver = OHOS::DistributedRdb::RdbStoreObserver;
 
-    NDKStoreObserver(const Rdb_DataObserver *observer, int mode);
+    NDKStoreObserver(const Rdb_DataObserver* observer, int mode);
     ~NDKStoreObserver() noexcept override = default;
 
-    void OnChange(const std::vector<std::string> &devices) override;
+    void OnChange(const std::vector<std::string>& devices) override;
 
-    void OnChange(const OHOS::DistributedRdb::Origin &origin, const PrimaryFields &fields,
-        ChangeInfo &&changeInfo) override;
+    void OnChange(
+        const OHOS::DistributedRdb::Origin& origin, const PrimaryFields& fields, ChangeInfo&& changeInfo) override;
 
     void OnChange() override;
-    bool operator==(const Rdb_DataObserver *other);
+    bool operator==(const Rdb_DataObserver* other);
 
 private:
-    void ConvertKeyInfoData(Rdb_KeyInfo::Rdb_KeyData *keyInfoData,
-        std::vector<RdbStoreObserver::PrimaryKey> &primaryKey);
-    size_t GetKeyInfoSize(RdbStoreObserver::ChangeInfo &&changeInfo);
-    int32_t GetKeyDataType(std::vector<RdbStoreObserver::PrimaryKey> &primaryKey);
+    void ConvertKeyInfoData(
+        Rdb_KeyInfo::Rdb_KeyData* keyInfoData, std::vector<RdbStoreObserver::PrimaryKey>& primaryKey);
+    size_t GetKeyInfoSize(RdbStoreObserver::ChangeInfo&& changeInfo);
+    int32_t GetKeyDataType(std::vector<RdbStoreObserver::PrimaryKey>& primaryKey);
     int mode_ = Rdb_SubscribeType::RDB_SUBSCRIBE_TYPE_CLOUD;
-    const Rdb_DataObserver *observer_;
+    const Rdb_DataObserver* observer_;
 };
 
 class RelationalStore : public OH_Rdb_Store {
@@ -68,10 +68,10 @@ public:
     {
         return store_;
     }
-    int SubscribeAutoSyncProgress(const Rdb_ProgressObserver *callback);
-    int UnsubscribeAutoSyncProgress(const Rdb_ProgressObserver *callback);
-    int DoSubScribe(Rdb_SubscribeType type, const Rdb_DataObserver *observer);
-    int DoUnsubScribe(Rdb_SubscribeType type, const Rdb_DataObserver *observer);
+    int SubscribeAutoSyncProgress(const Rdb_ProgressObserver* callback);
+    int UnsubscribeAutoSyncProgress(const Rdb_ProgressObserver* callback);
+    int DoSubScribe(Rdb_SubscribeType type, const Rdb_DataObserver* observer);
+    int DoUnsubScribe(Rdb_SubscribeType type, const Rdb_DataObserver* observer);
 
 private:
     std::shared_ptr<OHOS::NativeRdb::RdbStore> store_;
@@ -82,8 +82,8 @@ private:
 
 class NDKUtils {
 public:
-    static OHOS::DistributedRdb::SyncMode TransformMode(Rdb_SyncMode &mode);
-    static OHOS::DistributedRdb::SubscribeMode GetSubscribeType(Rdb_SubscribeType &type);
+    static OHOS::DistributedRdb::SyncMode TransformMode(Rdb_SyncMode& mode);
+    static OHOS::DistributedRdb::SubscribeMode GetSubscribeType(Rdb_SubscribeType& type);
 };
 } // namespace RdbNdk
 } // namespace OHOS

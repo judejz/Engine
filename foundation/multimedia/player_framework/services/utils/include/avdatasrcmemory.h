@@ -22,8 +22,7 @@
 
 namespace OHOS {
 namespace Media {
-class __attribute__((visibility("default"))) AVDataSrcMemory
-    : public AVSharedMemoryBase {
+class __attribute__((visibility("default"))) AVDataSrcMemory : public AVSharedMemoryBase {
 public:
     /**
      * @brief Construct a new AVDataSrcMemory object. This function should only be used in the
@@ -33,8 +32,7 @@ public:
      * @param flags the memory's accessible flags, refer to {@AVSharedMemory::Flags}.
      * @param name the debug string
      */
-    static std::shared_ptr<AVSharedMemory> CreateFromLocal(
-        int32_t size, uint32_t flags, const std::string &name);
+    static std::shared_ptr<AVSharedMemory> CreateFromLocal(int32_t size, uint32_t flags, const std::string& name);
 
     /**
      * @brief Construct a new AVDataSrcMemory object. This function should only be used in the
@@ -46,7 +44,7 @@ public:
      * @param name the debug string
      */
     static std::shared_ptr<AVSharedMemory> CreateFromRemote(
-        int32_t fd, int32_t size, uint32_t flags, const std::string &name);
+        int32_t fd, int32_t size, uint32_t flags, const std::string& name);
 
     virtual ~AVDataSrcMemory();
 
@@ -58,18 +56,18 @@ public:
      * @param flags the memory's accessible flags, refer to {@AVSharedMemory::Flags}.
      * @param name the debug string
      */
-    AVDataSrcMemory(int32_t size, uint32_t flags, const std::string &name);
+    AVDataSrcMemory(int32_t size, uint32_t flags, const std::string& name);
 
     /**
      * @brief Get the memory's virtual address
      * @return the memory's virtual address if the memory is valid, otherwise nullptr.
      */
-    virtual uint8_t *GetBase() const override
+    virtual uint8_t* GetBase() const override
     {
         return AVSharedMemoryBase::GetBase() + offset_;
     }
 
-    uint8_t *GetInnerBase() const
+    uint8_t* GetInnerBase() const
     {
         return AVSharedMemoryBase::GetBase();
     }
@@ -83,8 +81,10 @@ public:
     {
         return offset_;
     }
+
 protected:
-    AVDataSrcMemory(int32_t fd, int32_t size, uint32_t flags, const std::string &name);
+    AVDataSrcMemory(int32_t fd, int32_t size, uint32_t flags, const std::string& name);
+
 private:
     uint32_t offset_;
 };

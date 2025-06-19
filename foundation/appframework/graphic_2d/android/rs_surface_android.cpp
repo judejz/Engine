@@ -27,8 +27,7 @@
 
 namespace OHOS {
 namespace Rosen {
-RSSurfaceAndroid::RSSurfaceAndroid(ANativeWindow* data)
-    : nativeWindow_(data)
+RSSurfaceAndroid::RSSurfaceAndroid(ANativeWindow* data) : nativeWindow_(data)
 {
     ROSEN_LOGD("RSSurfaceAndroid entry with %p", nativeWindow_);
 }
@@ -47,9 +46,7 @@ bool RSSurfaceAndroid::IsValid() const
     return nativeWindow_ != nullptr;
 }
 
-void RSSurfaceAndroid::SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp)
-{
-}
+void RSSurfaceAndroid::SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp) {}
 
 std::unique_ptr<RSSurfaceFrame> RSSurfaceAndroid::RequestFrame(
     int32_t width, int32_t height, uint64_t uiTimestamp, bool useAFBC, bool isProtected)
@@ -108,9 +105,7 @@ void RSSurfaceAndroid::SetRenderContext(RenderContext* context)
     renderContext_ = context;
 }
 
-void RSSurfaceAndroid::YInvert(void *addr, int32_t width, int32_t height)
-{
-}
+void RSSurfaceAndroid::YInvert(void* addr, int32_t width, int32_t height) {}
 
 bool RSSurfaceAndroid::SetupGrContext()
 {
@@ -127,13 +122,9 @@ uint32_t RSSurfaceAndroid::GetQueueSize() const
     return 0x3;
 }
 
-void RSSurfaceAndroid::ClearBuffer()
-{
-}
+void RSSurfaceAndroid::ClearBuffer() {}
 
-void RSSurfaceAndroid::ClearAllBuffer()
-{
-}
+void RSSurfaceAndroid::ClearAllBuffer() {}
 
 void RSSurfaceAndroid::ResetBufferAge()
 {
@@ -188,8 +179,7 @@ RSSurfaceExtPtr RSSurfaceAndroid::GetSurfaceExt(const RSSurfaceExtConfig& config
 
 AndroidSurfaceTexture::AndroidSurfaceTexture(RSSurfaceAndroid* surface, const RSSurfaceExtConfig& config)
     : RSSurfaceExt(), config_(std::move(config)), transform_(SkMatrix::I())
-{
-}
+{}
 
 AndroidSurfaceTexture::~AndroidSurfaceTexture()
 {
@@ -218,11 +208,10 @@ void AndroidSurfaceTexture::updateTransform()
 {
     std::vector<float> matrix {};
     updateCallback_(matrix);
-    if (matrix.size() == 16) { // 16 max len
-        const SkSize scaled = ScaleToFill(matrix[0], matrix[5]); // 5 index
-        SkScalar matrix3[] = {
-            scaled.fWidth, matrix[1], matrix[2], matrix[4], // 2 4 index
-            scaled.fHeight, matrix[6], matrix[8], matrix[9], matrix[10]}; // 6,8,9,10 index
+    if (matrix.size() == 16) {                                                 // 16 max len
+        const SkSize scaled = ScaleToFill(matrix[0], matrix[5]);               // 5 index
+        SkScalar matrix3[] = { scaled.fWidth, matrix[1], matrix[2], matrix[4], // 2 4 index
+            scaled.fHeight, matrix[6], matrix[8], matrix[9], matrix[10] };     // 6,8,9,10 index
         transform_.set9(matrix3);
     }
 }
@@ -268,13 +257,12 @@ void AndroidSurfaceTexture::DrawTextureImage(RSPaintFilterCanvas& canvas, bool f
         bufferAvailable_.store(false);
     }
 
-    ROSEN_LOGD("AndroidSurfaceTexture::textureId_ %{public}d %{public}d %{public}d",
-        textureId_, bufferAvailable, transform_.isIdentity());
+    ROSEN_LOGD("AndroidSurfaceTexture::textureId_ %{public}d %{public}d %{public}d", textureId_, bufferAvailable,
+        transform_.isIdentity());
 #ifndef USE_ROSEN_DRAWING
-    GrGLTextureInfo textureInfo = {GL_TEXTURE_EXTERNAL_OES, textureId_, GL_RGBA8_OES};
+    GrGLTextureInfo textureInfo = { GL_TEXTURE_EXTERNAL_OES, textureId_, GL_RGBA8_OES };
     GrBackendTexture backendTexture((int)width_, (int)height_, GrMipMapped::kNo, textureInfo);
-    auto image = SkImage::MakeFromTexture(
-        canvas.recordingContext(), backendTexture, kTopLeft_GrSurfaceOrigin,
+    auto image = SkImage::MakeFromTexture(canvas.recordingContext(), backendTexture, kTopLeft_GrSurfaceOrigin,
         kRGBA_8888_SkColorType, kPremul_SkAlphaType, nullptr);
     if (!image) {
         return;
@@ -293,10 +281,9 @@ void AndroidSurfaceTexture::DrawTextureImage(RSPaintFilterCanvas& canvas, bool f
     textureInfo.SetTarget(GL_TEXTURE_EXTERNAL_OES);
     textureInfo.SetID(textureId_);
     textureInfo.SetFormat(GL_RGBA8_OES);
-    Drawing::BitmapFormat fmt =
-        Drawing::BitmapFormat{ Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
-    bool ret = image->BuildFromTexture(*canvas.GetGPUContext(), textureInfo,
-        Drawing::TextureOrigin::TOP_LEFT, fmt, nullptr);
+    Drawing::BitmapFormat fmt = Drawing::BitmapFormat { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
+    bool ret =
+        image->BuildFromTexture(*canvas.GetGPUContext(), textureInfo, Drawing::TextureOrigin::TOP_LEFT, fmt, nullptr);
     if (!ret) {
         return;
     }

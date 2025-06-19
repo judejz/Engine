@@ -45,14 +45,14 @@ constexpr uint32_t AMRNB_SAMPLE_RATE = 8000;
 constexpr string_view INPUT_VORBIS_FILE_PATH = "/data/test/media/vorbis_2c_44100hz_320k.dat";
 } // namespace
 
-static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+static void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     (void)codec;
     (void)errorCode;
     (void)userData;
 }
 
-static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     (void)codec;
     (void)format;
@@ -60,20 +60,20 @@ static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *
     cout << "OnOutputFormatChanged received" << endl;
 }
 
-static void OnInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *data, void *userData)
+static void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* data, void* userData)
 {
     (void)codec;
-    ADecBufferSignal *signal = static_cast<ADecBufferSignal *>(userData);
+    ADecBufferSignal* signal = static_cast<ADecBufferSignal*>(userData);
     unique_lock<mutex> lock(signal->inMutex_);
     signal->inQueue_.push(index);
     signal->inBufferQueue_.push(data);
     signal->inCond_.notify_all();
 }
 
-static void OnOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *data, void *userData)
+static void OnOutputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* data, void* userData)
 {
     (void)codec;
-    ADecBufferSignal *signal = static_cast<ADecBufferSignal *>(userData);
+    ADecBufferSignal* signal = static_cast<ADecBufferSignal*>(userData);
     unique_lock<mutex> lock(signal->outMutex_);
     signal->outQueue_.push(index);
     signal->outBufferQueue_.push(data);
@@ -114,14 +114,14 @@ void StringReplace(std::string& strBig, const std::string& strsrc, const std::st
     }
 }
 
-bool ADecBufferDemo::RunCase(const uint8_t *data, size_t size)
+bool ADecBufferDemo::RunCase(const uint8_t* data, size_t size)
 {
-    std::string codecdata(reinterpret_cast<const char *>(data), size);
+    std::string codecdata(reinterpret_cast<const char*>(data), size);
     inputdata = codecdata;
     inputdatasize = size;
     DEMO_CHECK_AND_RETURN_RET_LOG(CreateDec() == AVCS_ERR_OK, false, "Fatal: CreateDec fail");
-    
-    OH_AVFormat *format = OH_AVFormat_Create();
+
+    OH_AVFormat* format = OH_AVFormat_Create();
     auto res = InitFormat(format);
     if (res == false) {
         return false;
@@ -140,33 +140,33 @@ bool ADecBufferDemo::RunCase(const uint8_t *data, size_t size)
     return true;
 }
 
-bool ADecBufferDemo::ConfigVorbisExtraData(OH_AVFormat *format)
+bool ADecBufferDemo::ConfigVorbisExtraData(OH_AVFormat* format)
 {
     std::ifstream inputFile_(INPUT_VORBIS_FILE_PATH, std::ios::binary);
     int64_t extradataSize;
     DEMO_CHECK_AND_RETURN_RET_LOG(inputFile_.is_open(), false, "Fatal: file is not open");
-    inputFile_.read(reinterpret_cast<char *>(&extradataSize), sizeof(int64_t));
-    DEMO_CHECK_AND_RETURN_RET_LOG(inputFile_.gcount() == sizeof(int64_t), false,
-                                  "Fatal: read extradataSize bytes error");
+    inputFile_.read(reinterpret_cast<char*>(&extradataSize), sizeof(int64_t));
+    DEMO_CHECK_AND_RETURN_RET_LOG(
+        inputFile_.gcount() == sizeof(int64_t), false, "Fatal: read extradataSize bytes error");
     if (extradataSize < 0) {
         return false;
     }
     char buffer[extradataSize];
     inputFile_.read(buffer, extradataSize);
     DEMO_CHECK_AND_RETURN_RET_LOG(inputFile_.gcount() == extradataSize, false, "Fatal: read extradata bytes error");
-    OH_AVFormat_SetBuffer(format, MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), reinterpret_cast<uint8_t *>(buffer),
-                          extradataSize);
+    OH_AVFormat_SetBuffer(
+        format, MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), reinterpret_cast<uint8_t*>(buffer), extradataSize);
     inputFile_.close();
     return true;
 }
 
-bool ADecBufferDemo::InitFormat(OH_AVFormat *format)
+bool ADecBufferDemo::InitFormat(OH_AVFormat* format)
 {
     int32_t channelCount = CHANNEL_COUNT;
     int32_t sampleRate = SAMPLE_RATE;
     if (audioType_ != AudioBufferFormatType::TYPE_OPUS) {
-        OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-                                OH_BitsPerSample::SAMPLE_S16LE);
+        OH_AVFormat_SetIntValue(
+            format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), OH_BitsPerSample::SAMPLE_S16LE);
     }
     if (audioType_ == AudioBufferFormatType::TYPE_AAC) {
         OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AAC_IS_ADTS.data(), DEFAULT_AAC_TYPE);
@@ -182,8 +182,8 @@ bool ADecBufferDemo::InitFormat(OH_AVFormat *format)
         channelCount = channelCounttmp;
         sampleRate = sampleRatetmp;
     } else if (audioType_ == AudioBufferFormatType::TYPE_MP3) {
-        OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-                                OH_BitsPerSample::SAMPLE_S16LE);
+        OH_AVFormat_SetIntValue(
+            format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), OH_BitsPerSample::SAMPLE_S16LE);
     }
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), channelCount);
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), sampleRate);
@@ -192,14 +192,11 @@ bool ADecBufferDemo::InitFormat(OH_AVFormat *format)
             DEMO_CHECK_AND_RETURN_RET_LOG(Configure(format) == AVCS_ERR_OK, false, "Fatal: Configure fail");
         }
     } else if (audioType_ == AudioBufferFormatType::TYPE_VIVID) {
-        DEMO_CHECK_AND_RETURN_RET_LOG(Configure(format) == AVCS_ERR_OK, false,
-            "Fatal: TYPE_VIVID Configure fail");
+        DEMO_CHECK_AND_RETURN_RET_LOG(Configure(format) == AVCS_ERR_OK, false, "Fatal: TYPE_VIVID Configure fail");
     } else if (audioType_ == AudioBufferFormatType::TYPE_APE) {
-        DEMO_CHECK_AND_RETURN_RET_LOG(Configure(format) == AVCS_ERR_OK, false,
-            "Fatal: TYPE_APE Configure fail");
+        DEMO_CHECK_AND_RETURN_RET_LOG(Configure(format) == AVCS_ERR_OK, false, "Fatal: TYPE_APE Configure fail");
     } else {
-        DEMO_CHECK_AND_RETURN_RET_LOG(Configure(format) == AVCS_ERR_OK, false,
-            "Fatal: Configure fail");
+        DEMO_CHECK_AND_RETURN_RET_LOG(Configure(format) == AVCS_ERR_OK, false, "Fatal: Configure fail");
     }
     return true;
 }
@@ -295,13 +292,13 @@ int32_t ADecBufferDemo::CreateDec()
         signal_ = new ADecBufferSignal();
         DEMO_CHECK_AND_RETURN_RET_LOG(signal_ != nullptr, AVCS_ERR_UNKNOWN, "Fatal: No memory");
     }
-    cb_ = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable};
+    cb_ = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable };
     int32_t ret = OH_AudioCodec_RegisterCallback(audioDec_, cb_, signal_);
     DEMO_CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "Fatal: SetCallback fail");
     return AVCS_ERR_OK;
 }
 
-int32_t ADecBufferDemo::Configure(OH_AVFormat *format)
+int32_t ADecBufferDemo::Configure(OH_AVFormat* format)
 {
     return OH_AudioCodec_Configure(audioDec_, format);
 }
@@ -468,9 +465,9 @@ void ADecBufferDemo::OutputFunc()
             cout << "wait to stop, exit" << endl;
             break;
         }
-        
+
         uint32_t index = signal_->outQueue_.front();
-        OH_AVBuffer *data = signal_->outBufferQueue_.front();
+        OH_AVBuffer* data = signal_->outBufferQueue_.front();
         cout << "OutputFunc index:" << index << endl;
         if (data == nullptr) {
             cout << "OutputFunc OH_AVBuffer is nullptr" << endl;
@@ -499,7 +496,7 @@ void ADecBufferDemo::OutputFunc()
 
 OH_AVErrCode ADecBufferDemo::SetCallback(OH_AVCodec* codec)
 {
-    cb_ = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable};
+    cb_ = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable };
     return OH_AudioCodec_RegisterCallback(codec, cb_, signal_);
 }
 
@@ -586,7 +583,8 @@ OH_AVErrCode ADecBufferDemo::PushInputData(OH_AVCodec* codec, uint32_t index)
             info.pts = 0;
             info.flags = AVCODEC_BUFFER_FLAGS_NONE;
             OH_AVErrCode ret = OH_AVBuffer_SetBufferAttr(buffer, &info);
-            std::cout <<"info.size:" << info.size <<"   ADecBufferDemo::PushInputData : = "<< (int32_t)ret<<std::endl;
+            std::cout << "info.size:" << info.size << "   ADecBufferDemo::PushInputData : = " << (int32_t)ret
+                      << std::endl;
             if (ret != AV_ERR_OK) {
                 return ret;
             }
@@ -649,7 +647,7 @@ OH_AVErrCode ADecBufferDemo::PushInputDataEOS(OH_AVCodec* codec, uint32_t index)
 OH_AVErrCode ADecBufferDemo::Configure(OH_AVCodec* codec, OH_AVFormat* format, int32_t channel, int32_t sampleRate)
 {
     if (format == nullptr) {
-        std::cout<<" Configure format nullptr"<< std::endl;
+        std::cout << " Configure format nullptr" << std::endl;
         return OH_AudioCodec_Configure(codec, format);
     }
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channel);
@@ -658,9 +656,9 @@ OH_AVErrCode ADecBufferDemo::Configure(OH_AVCodec* codec, OH_AVFormat* format, i
         OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, 1);
     } else if (audioType_ == AudioBufferFormatType::TYPE_FLAC) {
     }
-    std::cout<<" Configure format :"<< format << std::endl;
+    std::cout << " Configure format :" << format << std::endl;
     if (format == nullptr) {
-        std::cout<<" Configure format end is nullptr"<< std::endl;
+        std::cout << " Configure format end is nullptr" << std::endl;
     }
     OH_AVErrCode ret = OH_AudioCodec_Configure(codec, format);
     return ret;
@@ -669,7 +667,7 @@ OH_AVErrCode ADecBufferDemo::Configure(OH_AVCodec* codec, OH_AVFormat* format, i
 OH_AVErrCode ADecBufferDemo::SetParameter(OH_AVCodec* codec, OH_AVFormat* format, int32_t channel, int32_t sampleRate)
 {
     if (format == nullptr) {
-        std::cout<<" SetParameter format nullptr"<< std::endl;
+        std::cout << " SetParameter format nullptr" << std::endl;
         return OH_AudioCodec_SetParameter(codec, format);
     }
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channel);
@@ -678,9 +676,9 @@ OH_AVErrCode ADecBufferDemo::SetParameter(OH_AVCodec* codec, OH_AVFormat* format
         OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, 1);
     } else if (audioType_ == AudioBufferFormatType::TYPE_FLAC) {
     }
-    std::cout<<" SetParameter format :"<< format << std::endl;
+    std::cout << " SetParameter format :" << format << std::endl;
     if (format == nullptr) {
-        std::cout<<" SetParameter format end is nullptr"<< std::endl;
+        std::cout << " SetParameter format end is nullptr" << std::endl;
     }
     OH_AVErrCode ret = OH_AudioCodec_SetParameter(codec, format);
     return ret;

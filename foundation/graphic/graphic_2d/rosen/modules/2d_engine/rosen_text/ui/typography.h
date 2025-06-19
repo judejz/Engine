@@ -41,17 +41,12 @@ public:
     void Layout(double width);
     void Paint(Canvas* canvas, double x, double y);
 
-    std::vector<TypographyProperties::TextBox> GetRectsForRange(
-        size_t start,
-        size_t end,
-        TypographyProperties::RectHeightStyle heightStyle,
-        TypographyProperties::RectWidthStyle widthStyle);
+    std::vector<TypographyProperties::TextBox> GetRectsForRange(size_t start, size_t end,
+        TypographyProperties::RectHeightStyle heightStyle, TypographyProperties::RectWidthStyle widthStyle);
     std::vector<TypographyProperties::TextBox> GetRectsForPlaceholders();
-    TypographyProperties::PositionAndAffinity GetGlyphPositionAtCoordinate(double dx,
-        double dy);
+    TypographyProperties::PositionAndAffinity GetGlyphPositionAtCoordinate(double dx, double dy);
 
-    TypographyProperties::PositionAndAffinity GetGlyphPositionAtCoordinateWithCluster(double dx,
-        double dy);
+    TypographyProperties::PositionAndAffinity GetGlyphPositionAtCoordinateWithCluster(double dx, double dy);
     TypographyProperties::Range<size_t> GetWordBoundary(size_t offset);
     TypographyProperties::Range<size_t> GetActualTextRange(int lineNumber, bool includeSpaces);
     size_t GetLineCount();

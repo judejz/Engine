@@ -219,9 +219,8 @@ HWTEST_F(ScrollableEventTestNg, ScrollableEventOnCollectTouchTargetTest003, Test
         result, LOCAL_POINT, frameNode, nullptr, responseLinkResult);
     EXPECT_EQ(result.size(), SCROLL_TEST_RESULT_SIZE_1);
     auto coordinateOffset = scrollableEvent->GetScrollable()->panRecognizerNG_->GetCoordinateOffset();
-    EXPECT_EQ(coordinateOffset, Offset(WIDTH, HEIGHT)) <<
-        "coordinateOffset: " << coordinateOffset.ToString() <<
-        "Offset(WIDTH, HEIGHT)" << Offset(WIDTH, HEIGHT).ToString();
+    EXPECT_EQ(coordinateOffset, Offset(WIDTH, HEIGHT)) << "coordinateOffset: " << coordinateOffset.ToString()
+                                                       << "Offset(WIDTH, HEIGHT)" << Offset(WIDTH, HEIGHT).ToString();
 
     /**
      * @tc.steps: step5. Add frameNode to gestureEventHub, and Add ScrollEdgeEffect whose axis is same with the

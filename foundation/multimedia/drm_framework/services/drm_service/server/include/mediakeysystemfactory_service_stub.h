@@ -32,9 +32,9 @@ class MediaKeySystemFactoryServiceStub : public IRemoteStub<IMediaKeySystemFacto
 public:
     MediaKeySystemFactoryServiceStub();
     ~MediaKeySystemFactoryServiceStub();
-    virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-        MessageOption &option) override;
-    int32_t SetListenerObject(const sptr<IRemoteObject> &object) override;
+    virtual int32_t OnRemoteRequest(
+        uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+    int32_t SetListenerObject(const sptr<IRemoteObject>& object) override;
     virtual void DistroyForClientDied(pid_t pid) = 0;
 
 private:

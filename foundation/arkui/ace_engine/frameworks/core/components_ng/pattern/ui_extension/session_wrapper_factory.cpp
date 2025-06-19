@@ -34,9 +34,8 @@ RefPtr<SessionWrapper> SessionWrapperFactory::CreateSessionWrapper(
     SessionType sessionType, const SessionCreateParam& sessionCreateParam)
 {
     if (sessionType == SessionType::SECURITY_UI_EXTENSION_ABILITY) {
-        return AceType::MakeRefPtr<SecuritySessionWrapperImpl>(
-            sessionCreateParam.hostPattern, sessionCreateParam.instanceId,
-            sessionCreateParam.isTransferringCaller, sessionType);
+        return AceType::MakeRefPtr<SecuritySessionWrapperImpl>(sessionCreateParam.hostPattern,
+            sessionCreateParam.instanceId, sessionCreateParam.isTransferringCaller, sessionType);
     }
     return nullptr;
 }

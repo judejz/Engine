@@ -36,21 +36,22 @@ public:
     static constexpr int RETRY_INTERVAL = 1;
     static constexpr int WAIT_TIME = 2;
 
-    static RdbManagerImpl &GetInstance();
+    static RdbManagerImpl& GetInstance();
 
-    std::pair<int32_t, std::shared_ptr<RdbService>> GetRdbService(const RdbSyncerParam &param);
+    std::pair<int32_t, std::shared_ptr<RdbService>> GetRdbService(const RdbSyncerParam& param);
 
     void OnRemoteDied();
 
     class ServiceDeathRecipient : public IRemoteObject::DeathRecipient {
     public:
         explicit ServiceDeathRecipient(RdbManagerImpl* owner) : owner_(owner) {}
-        void OnRemoteDied(const wptr<IRemoteObject> &object) override
+        void OnRemoteDied(const wptr<IRemoteObject>& object) override
         {
             if (owner_ != nullptr) {
                 owner_->OnRemoteDied();
             }
         }
+
     private:
         RdbManagerImpl* owner_;
     };
@@ -62,7 +63,7 @@ private:
 
     void ResetServiceHandle();
 
-    static std::shared_ptr<RdbStoreDataServiceProxy> GetDistributedDataManager(const std::string &bundleName);
+    static std::shared_ptr<RdbStoreDataServiceProxy> GetDistributedDataManager(const std::string& bundleName);
 
     std::mutex mutex_;
     std::shared_ptr<RdbStoreDataServiceProxy> distributedDataMgr_;
@@ -72,10 +73,10 @@ private:
 
 class RdbStoreDataServiceProxy : public IRemoteProxy<DistributedRdb::IKvStoreDataService> {
 public:
-    explicit RdbStoreDataServiceProxy(const sptr<IRemoteObject> &impl);
+    explicit RdbStoreDataServiceProxy(const sptr<IRemoteObject>& impl);
     ~RdbStoreDataServiceProxy() = default;
-    sptr<IRemoteObject> GetFeatureInterface(const std::string &name) override;
-    int32_t RegisterDeathObserver(const std::string &bundleName, sptr<IRemoteObject> observer) override;
+    sptr<IRemoteObject> GetFeatureInterface(const std::string& name) override;
+    int32_t RegisterDeathObserver(const std::string& bundleName, sptr<IRemoteObject> observer) override;
 };
 } // namespace OHOS::DistributedRdb
 #endif

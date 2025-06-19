@@ -24,7 +24,7 @@ namespace OHOS {
 namespace Media {
 class MediaListenerProxy : public IRemoteProxy<IStandardMediaListener>, public NoCopyable {
 public:
-    explicit MediaListenerProxy(const sptr<IRemoteObject> &impl);
+    explicit MediaListenerProxy(const sptr<IRemoteObject>& impl);
     virtual ~MediaListenerProxy();
 
 private:

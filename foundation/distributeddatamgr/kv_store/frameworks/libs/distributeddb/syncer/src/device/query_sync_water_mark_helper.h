@@ -30,8 +30,8 @@ struct QueryWaterMark {
     uint32_t version = 0; // start with 103
     WaterMark sendWaterMark = 0;
     WaterMark recvWaterMark = 0;
-    Timestamp lastUsedTime = 0; // use for delete data
-    std::string sql; // for analyze sql from logs
+    Timestamp lastUsedTime = 0;  // use for delete data
+    std::string sql;             // for analyze sql from logs
     Timestamp lastQueryTime = 0; // use for miss query scene add in 106
 };
 
@@ -48,94 +48,91 @@ public:
 
     DISABLE_COPY_ASSIGN_MOVE(QuerySyncWaterMarkHelper);
 
-    int Initialize(ISyncInterface *storage);
+    int Initialize(ISyncInterface* storage);
 
-    int GetQueryWaterMark(const std::string &queryIdentify, const std::string &deviceId,
-        QueryWaterMark &queryWaterMark);
+    int GetQueryWaterMark(
+        const std::string& queryIdentify, const std::string& deviceId, QueryWaterMark& queryWaterMark);
 
-    int SetSendQueryWaterMark(const std::string &queryIdentify,
-        const std::string &deviceId, const WaterMark &waterMark);
+    int SetSendQueryWaterMark(
+        const std::string& queryIdentify, const std::string& deviceId, const WaterMark& waterMark);
 
-    int SetRecvQueryWaterMark(const std::string &queryIdentify,
-        const std::string &deviceId, const WaterMark &waterMark);
+    int SetRecvQueryWaterMark(
+        const std::string& queryIdentify, const std::string& deviceId, const WaterMark& waterMark);
 
-    int SetLastQueryTime(const std::string &queryIdentify,
-        const std::string &deviceId, const Timestamp &timestamp);
+    int SetLastQueryTime(const std::string& queryIdentify, const std::string& deviceId, const Timestamp& timestamp);
 
-    int GetDeleteSyncWaterMark(const std::string &deviceId, DeleteWaterMark &deleteWaterMark);
+    int GetDeleteSyncWaterMark(const std::string& deviceId, DeleteWaterMark& deleteWaterMark);
 
-    int SetSendDeleteSyncWaterMark(const std::string &deviceId, const WaterMark &waterMark);
+    int SetSendDeleteSyncWaterMark(const std::string& deviceId, const WaterMark& waterMark);
 
-    int SetRecvDeleteSyncWaterMark(const std::string &deviceId, const WaterMark &waterMark, bool isNeedHash);
+    int SetRecvDeleteSyncWaterMark(const std::string& deviceId, const WaterMark& waterMark, bool isNeedHash);
 
     // this function will read deleteWaterMark from db by it's deleteWaterMarkKey
     // and then serialize it and put to cache
-    int LoadDeleteSyncDataToCache(const Key &deleteWaterMarkKey);
+    int LoadDeleteSyncDataToCache(const Key& deleteWaterMarkKey);
 
     // this function will remove data in db
-    int RemoveLeastUsedQuerySyncItems(const std::vector<Key> &querySyncIds);
+    int RemoveLeastUsedQuerySyncItems(const std::vector<Key>& querySyncIds);
 
     // reset the waterMark to zero
-    int ResetRecvQueryWaterMark(const DeviceID &deviceId, const std::string &tableName, bool isNeedHash);
+    int ResetRecvQueryWaterMark(const DeviceID& deviceId, const std::string& tableName, bool isNeedHash);
 
     static std::string GetQuerySyncPrefixKey();
 
     static std::string GetDeleteSyncPrefixKey();
 
 private:
+    int GetMetadataFromDb(const std::vector<uint8_t>& key, std::vector<uint8_t>& outValue);
 
-    int GetMetadataFromDb(const std::vector<uint8_t> &key, std::vector<uint8_t> &outValue);
+    int SetMetadataToDb(const std::vector<uint8_t>& key, const std::vector<uint8_t>& inValue);
 
-    int SetMetadataToDb(const std::vector<uint8_t> &key, const std::vector<uint8_t> &inValue);
+    int DeleteMetaDataFromDB(const std::vector<Key>& keys) const;
 
-    int DeleteMetaDataFromDB(const std::vector<Key> &keys) const;
+    int SaveQueryWaterMarkToDB(const DeviceID& dbKeyString, const QueryWaterMark& queryWaterMark);
 
-    int SaveQueryWaterMarkToDB(const DeviceID &dbKeyString, const QueryWaterMark &queryWaterMark);
+    int GetQueryWaterMarkFromDB(const DeviceID& dbKeyString, QueryWaterMark& queryWaterMark);
 
-    int GetQueryWaterMarkFromDB(const DeviceID &dbKeyString, QueryWaterMark &queryWaterMark);
-
-    int SetRecvQueryWaterMarkWithoutLock(const std::string &cacheKey,
-        const WaterMark &waterMark);
+    int SetRecvQueryWaterMarkWithoutLock(const std::string& cacheKey, const WaterMark& waterMark);
 
     // search the queryWaterMark from db or cache_
     // and ensure it exit in cache_
-    int GetQueryWaterMarkInCacheAndDb(const std::string &cacheKey, QueryWaterMark &queryWaterMark);
+    int GetQueryWaterMarkInCacheAndDb(const std::string& cacheKey, QueryWaterMark& queryWaterMark);
 
     // only first create queryWaterMark will call this function
     // it will create a queryWaterMark and save to db
-    int PutQueryWaterMarkToDB(const DeviceID &dbKeyString, QueryWaterMark &queryWaterMark);
+    int PutQueryWaterMarkToDB(const DeviceID& dbKeyString, QueryWaterMark& queryWaterMark);
 
     // get the querySync hashId in cache_ or generate one and then put it in to cache_
     // the hashId is made up of "QUERY_SYNC_PREFIX_KEY" + hash(deviceId) + queryId
-    DeviceID GetHashQuerySyncDeviceId(const DeviceID &deviceId, const DeviceID &queryId);
+    DeviceID GetHashQuerySyncDeviceId(const DeviceID& deviceId, const DeviceID& queryId);
 
     // put queryWaterMark to lru cache_ and then save to db
-    int UpdateCacheAndSave(const std::string &cacheKey, QueryWaterMark &queryWaterMark);
+    int UpdateCacheAndSave(const std::string& cacheKey, QueryWaterMark& queryWaterMark);
 
     // search the deleteWaterMark from db or cache_
     // and ensure it exit in cache_
-    int GetDeleteWaterMarkFromCache(const DeviceID &hashDeviceId, DeleteWaterMark &deleteWaterMark);
+    int GetDeleteWaterMarkFromCache(const DeviceID& hashDeviceId, DeleteWaterMark& deleteWaterMark);
 
     // get the deleteSync hashId in cache_ or generate one and then put it in to cache_
     // the hashId is made up of "DELETE_SYNC_PREFIX_KEY" + hash(deviceId)
-    DeviceID GetHashDeleteSyncDeviceId(const DeviceID &deviceId, bool isNeedHash = true);
+    DeviceID GetHashDeleteSyncDeviceId(const DeviceID& deviceId, bool isNeedHash = true);
 
-    int SaveDeleteWaterMarkToDB(const DeviceID &hashDeviceId, const DeleteWaterMark &deleteWaterMark);
+    int SaveDeleteWaterMarkToDB(const DeviceID& hashDeviceId, const DeleteWaterMark& deleteWaterMark);
 
-    int GetDeleteWaterMarkFromDB(const DeviceID &hashDeviceId, DeleteWaterMark &deleteWaterMark);
+    int GetDeleteWaterMarkFromDB(const DeviceID& hashDeviceId, DeleteWaterMark& deleteWaterMark);
 
     // put queryWaterMark to lru cache_ and then save to db
-    int UpdateDeleteSyncCacheAndSave(const std::string &dbKey, const DeleteWaterMark &deleteWaterMark);
+    int UpdateDeleteSyncCacheAndSave(const std::string& dbKey, const DeleteWaterMark& deleteWaterMark);
 
-    static int SerializeQueryWaterMark(const QueryWaterMark &queryWaterMark, std::vector<uint8_t> &outValue);
+    static int SerializeQueryWaterMark(const QueryWaterMark& queryWaterMark, std::vector<uint8_t>& outValue);
 
-    static int DeSerializeQueryWaterMark(const std::vector<uint8_t> &dbQueryWaterMark, QueryWaterMark &queryWaterMark);
+    static int DeSerializeQueryWaterMark(const std::vector<uint8_t>& dbQueryWaterMark, QueryWaterMark& queryWaterMark);
 
-    static uint64_t CalculateQueryWaterMarkSize(const QueryWaterMark &queryWaterMark);
+    static uint64_t CalculateQueryWaterMarkSize(const QueryWaterMark& queryWaterMark);
 
-    static int SerializeDeleteWaterMark(const DeleteWaterMark &deleteWaterMark, std::vector<uint8_t> &outValue);
+    static int SerializeDeleteWaterMark(const DeleteWaterMark& deleteWaterMark, std::vector<uint8_t>& outValue);
 
-    static int DeSerializeDeleteWaterMark(const std::vector<uint8_t> &inValue, DeleteWaterMark &deleteWaterMark);
+    static int DeSerializeDeleteWaterMark(const std::vector<uint8_t>& inValue, DeleteWaterMark& deleteWaterMark);
 
     static uint64_t CalculateDeleteWaterMarkSize();
 
@@ -151,7 +148,7 @@ private:
     std::map<std::string, DeleteWaterMark> deleteSyncCache_;
     std::map<DeviceID, std::string> deviceIdToHashDeleteSyncIdMap_;
 
-    ISyncInterface *storage_;
+    ISyncInterface* storage_;
 };
 } // namespace DistributedDB
 #endif

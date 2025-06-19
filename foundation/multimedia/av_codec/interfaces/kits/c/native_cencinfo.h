@@ -120,7 +120,7 @@ typedef struct DrmSubsample {
  * @since 12
  * @version 1.0
  */
-OH_AVCencInfo *OH_AVCencInfo_Create();
+OH_AVCencInfo* OH_AVCencInfo_Create();
 
 /**
  * @brief Destroy the OH_AVCencInfo instance and free the internal resources.
@@ -133,8 +133,8 @@ OH_AVCencInfo *OH_AVCencInfo_Create();
  *         {@link AV_ERR_INVALID_VAL} 3 - cencInfo is nullptr.
  * @since 12
  * @version 1.0
-*/
-OH_AVErrCode OH_AVCencInfo_Destroy(OH_AVCencInfo *cencInfo);
+ */
+OH_AVErrCode OH_AVCencInfo_Destroy(OH_AVCencInfo* cencInfo);
 
 /**
  * @brief Method to set algo of cencinfo.
@@ -146,7 +146,7 @@ OH_AVErrCode OH_AVCencInfo_Destroy(OH_AVCencInfo *cencInfo);
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVCencInfo_SetAlgorithm(OH_AVCencInfo *cencInfo, enum DrmCencAlgorithm algo);
+OH_AVErrCode OH_AVCencInfo_SetAlgorithm(OH_AVCencInfo* cencInfo, enum DrmCencAlgorithm algo);
 
 /**
  * @brief Method to set key id and iv of cencinfo.
@@ -162,8 +162,8 @@ OH_AVErrCode OH_AVCencInfo_SetAlgorithm(OH_AVCencInfo *cencInfo, enum DrmCencAlg
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVCencInfo_SetKeyIdAndIv(OH_AVCencInfo *cencInfo, uint8_t *keyId,
-    uint32_t keyIdLen, uint8_t *iv, uint32_t ivLen);
+OH_AVErrCode OH_AVCencInfo_SetKeyIdAndIv(
+    OH_AVCencInfo* cencInfo, uint8_t* keyId, uint32_t keyIdLen, uint8_t* iv, uint32_t ivLen);
 
 /**
  * @brief Method to set subsample info of cencinfo.
@@ -180,8 +180,8 @@ OH_AVErrCode OH_AVCencInfo_SetKeyIdAndIv(OH_AVCencInfo *cencInfo, uint8_t *keyId
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVCencInfo_SetSubsampleInfo(OH_AVCencInfo *cencInfo, uint32_t encryptedBlockCount,
-    uint32_t skippedBlockCount, uint32_t firstEncryptedOffset, uint32_t subsampleCount, DrmSubsample *subsamples);
+OH_AVErrCode OH_AVCencInfo_SetSubsampleInfo(OH_AVCencInfo* cencInfo, uint32_t encryptedBlockCount,
+    uint32_t skippedBlockCount, uint32_t firstEncryptedOffset, uint32_t subsampleCount, DrmSubsample* subsamples);
 
 /**
  * @brief Method to set mode of cencinfo.
@@ -193,7 +193,7 @@ OH_AVErrCode OH_AVCencInfo_SetSubsampleInfo(OH_AVCencInfo *cencInfo, uint32_t en
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVCencInfo_SetMode(OH_AVCencInfo *cencInfo, enum DrmCencInfoMode mode);
+OH_AVErrCode OH_AVCencInfo_SetMode(OH_AVCencInfo* cencInfo, enum DrmCencInfoMode mode);
 
 /**
  * @brief Method to attach cencinfo to AVBuffer.
@@ -206,7 +206,7 @@ OH_AVErrCode OH_AVCencInfo_SetMode(OH_AVCencInfo *cencInfo, enum DrmCencInfoMode
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVCencInfo_SetAVBuffer(OH_AVCencInfo *cencInfo, OH_AVBuffer *buffer);
+OH_AVErrCode OH_AVCencInfo_SetAVBuffer(OH_AVCencInfo* cencInfo, OH_AVBuffer* buffer);
 
 #ifdef __cplusplus
 }

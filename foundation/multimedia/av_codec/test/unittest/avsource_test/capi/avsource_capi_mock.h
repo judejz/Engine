@@ -24,13 +24,14 @@ namespace OHOS {
 namespace MediaAVCodec {
 class AVSourceCapiMock : public AVSourceMock {
 public:
-    explicit AVSourceCapiMock(OH_AVSource *source) : source_(source) {}
+    explicit AVSourceCapiMock(OH_AVSource* source) : source_(source) {}
     ~AVSourceCapiMock() = default;
     int32_t Destroy() override;
     std::shared_ptr<FormatMock> GetSourceFormat() override;
     std::shared_ptr<FormatMock> GetTrackFormat(uint32_t trackIndex) override;
     std::shared_ptr<FormatMock> GetUserData() override;
     OH_AVSource* GetAVSource();
+
 private:
     OH_AVSource* source_ = nullptr;
 };

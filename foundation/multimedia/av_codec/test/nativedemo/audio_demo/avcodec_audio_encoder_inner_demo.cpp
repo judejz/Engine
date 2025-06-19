@@ -74,13 +74,13 @@ int32_t AEnInnerDemo::CreateDec()
 
     cb_ = make_unique<AEnDemoCallback>(signal_);
     DEMO_CHECK_AND_RETURN_RET_LOG(cb_ != nullptr, AVCS_ERR_UNKNOWN, "Fatal: No memory");
-    DEMO_CHECK_AND_RETURN_RET_LOG(audioEn_->SetCallback(cb_) == AVCS_ERR_OK, AVCS_ERR_UNKNOWN,
-                                  "Fatal: SetCallback fail");
+    DEMO_CHECK_AND_RETURN_RET_LOG(
+        audioEn_->SetCallback(cb_) == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "Fatal: SetCallback fail");
 
     return AVCS_ERR_OK;
 }
 
-int32_t AEnInnerDemo::Configure(const Format &format)
+int32_t AEnInnerDemo::Configure(const Format& format)
 {
     return audioEn_->Configure(format);
 }
@@ -142,7 +142,7 @@ int32_t AEnInnerDemo::Release()
 
 void AEnInnerDemo::InputFunc()
 {
-    const char *filePath = "/data/test/media/aac_2c_44100hz_199k.pcm";
+    const char* filePath = "/data/test/media/aac_2c_44100hz_199k.pcm";
     int frameBytes = 2 * 1024 * 4;
     std::ifstream inputFile(filePath, std::ios::binary);
     if (!inputFile.is_open()) {
@@ -164,7 +164,7 @@ void AEnInnerDemo::InputFunc()
             std::cout << "buffer is null:" << index << "\n";
             break;
         }
-        inputFile.read(reinterpret_cast<char *>(buffer->GetBase()), frameBytes);
+        inputFile.read(reinterpret_cast<char*>(buffer->GetBase()), frameBytes);
         int readBytes = inputFile.gcount();
         AVCodecBufferInfo attr;
         AVCodecBufferFlag flag = AVCodecBufferFlag::AVCODEC_BUFFER_FLAG_NONE;
@@ -206,7 +206,7 @@ void AEnInnerDemo::OutputFunc()
             break;
         }
         auto attr = signal_->sizeQueue_.front();
-        outputFile.write(reinterpret_cast<char *>(buffer->GetBase()), attr.size);
+        outputFile.write(reinterpret_cast<char*>(buffer->GetBase()), attr.size);
         cout << "output write size = " << attr.size << endl;
         if (audioEn_->ReleaseOutputBuffer(index) != AVCS_ERR_OK) {
             cout << "Fatal: ReleaseOutputBuffer fail" << endl;
@@ -226,7 +226,7 @@ void AEnDemoCallback::OnError(AVCodecErrorType errorType, int32_t errorCode)
     cout << "Error received, errorType:" << errorType << " errorCode:" << errorCode << endl;
 }
 
-void AEnDemoCallback::OnOutputFormatChanged(const Format &format)
+void AEnDemoCallback::OnOutputFormatChanged(const Format& format)
 {
     (void)format;
     cout << "OnOutputFormatChanged received" << endl;
@@ -241,8 +241,8 @@ void AEnDemoCallback::OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVS
     signal_->inCond_.notify_all();
 }
 
-void AEnDemoCallback::OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                              std::shared_ptr<AVSharedMemory> buffer)
+void AEnDemoCallback::OnOutputBufferAvailable(
+    uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
 {
     (void)info;
     (void)flag;

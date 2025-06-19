@@ -76,8 +76,8 @@ void RSFrameRateLinker::UpdateFrameRateRange(const FrameRateRange& range, int32_
     if (currentRange_ != range || currAnimatorExpectedFrameRate_ != animatorExpectedFrameRate) {
         currentRange_ = range;
         currAnimatorExpectedFrameRate_ = animatorExpectedFrameRate;
-        std::unique_ptr<RSCommand> command = std::make_unique<RSFrameRateLinkerUpdateRange>(GetId(),
-            range, animatorExpectedFrameRate);
+        std::unique_ptr<RSCommand> command =
+            std::make_unique<RSFrameRateLinkerUpdateRange>(GetId(), range, animatorExpectedFrameRate);
         auto transactionProxy = RSTransactionProxy::GetInstance();
         if (transactionProxy != nullptr) {
             transactionProxy->AddCommand(command, IsUniRenderEnabled());

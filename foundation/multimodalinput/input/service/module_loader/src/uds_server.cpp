@@ -45,7 +45,7 @@ void UDSServer::UdsStop()
         epollFd_ = -1;
     }
 
-    for (const auto &item : sessionsMap_) {
+    for (const auto& item : sessionsMap_) {
         item.second->Close();
     }
     sessionsMap_.clear();
@@ -79,8 +79,7 @@ bool UDSServer::SendMsg(int32_t fd, NetPacket& pkt)
     }
     auto ses = GetSession(fd);
     if (ses == nullptr) {
-        MMI_HILOGE("The fd:%{public}d not found, The message was discarded. errCode:%{public}d",
-                   fd, SESSION_NOT_FOUND);
+        MMI_HILOGE("The fd:%{public}d not found, The message was discarded. errCode:%{public}d", fd, SESSION_NOT_FOUND);
         return false;
     }
     return ses->SendMsg(pkt);
@@ -88,14 +87,13 @@ bool UDSServer::SendMsg(int32_t fd, NetPacket& pkt)
 
 void UDSServer::Multicast(const std::vector<int32_t>& fdList, NetPacket& pkt)
 {
-    for (const auto &item : fdList) {
+    for (const auto& item : fdList) {
         SendMsg(item, pkt);
     }
 }
 
-int32_t UDSServer::AddSocketPairInfo(const std::string& programName,
-    const int32_t moduleType, const int32_t uid, const int32_t pid,
-    int32_t& serverFd, int32_t& toReturnClientFd, int32_t& tokenType)
+int32_t UDSServer::AddSocketPairInfo(const std::string& programName, const int32_t moduleType, const int32_t uid,
+    const int32_t pid, int32_t& serverFd, int32_t& toReturnClientFd, int32_t& tokenType)
 {
     CALL_DEBUG_ENTER;
     int32_t sockFds[2] = { -1 };
@@ -123,8 +121,8 @@ int32_t UDSServer::AddSocketPairInfo(const std::string& programName,
     }
     sess = std::make_shared<UDSSession>(programName, moduleType, serverFd, uid, pid);
     if (sess == nullptr) {
-        MMI_HILOGE("make_shared fail. progName:%{public}s,pid:%{public}d,errCode:%{public}d",
-            programName.c_str(), pid, MAKE_SHARED_FAIL);
+        MMI_HILOGE("make_shared fail. progName:%{public}s,pid:%{public}d,errCode:%{public}d", programName.c_str(), pid,
+            MAKE_SHARED_FAIL);
         goto CLOSE_SOCK;
     }
     sess->SetTokenType(tokenType);
@@ -135,7 +133,7 @@ int32_t UDSServer::AddSocketPairInfo(const std::string& programName,
     OnConnected(sess);
     return RET_OK;
 
-    CLOSE_SOCK:
+CLOSE_SOCK:
     close(serverFd);
     serverFd = IMultimodalInputConnect::INVALID_SOCKET_FD;
     close(toReturnClientFd);
@@ -182,18 +180,16 @@ int32_t UDSServer::SetFdProperty(int32_t& tokenType, int32_t& serverFd, int32_t&
     return RET_OK;
 }
 
-void UDSServer::Dump(int32_t fd, const std::vector<std::string> &args)
+void UDSServer::Dump(int32_t fd, const std::vector<std::string>& args)
 {
     CALL_DEBUG_ENTER;
     mprintf(fd, "Uds_server information:\t");
     mprintf(fd, "uds_server: count=%d", sessionsMap_.size());
-    for (const auto &item : sessionsMap_) {
+    for (const auto& item : sessionsMap_) {
         std::shared_ptr<UDSSession> udsSession = item.second;
         CHKPV(udsSession);
-        mprintf(fd,
-                "Uid:%d | Pid:%d | Fd:%d | TokenType:%d | Descript:%s\t",
-                udsSession->GetUid(), udsSession->GetPid(), udsSession->GetFd(),
-                udsSession->GetTokenType(), udsSession->GetDescript().c_str());
+        mprintf(fd, "Uid:%d | Pid:%d | Fd:%d | TokenType:%d | Descript:%s\t", udsSession->GetUid(),
+            udsSession->GetPid(), udsSession->GetFd(), udsSession->GetTokenType(), udsSession->GetDescript().c_str());
     }
 }
 
@@ -271,8 +267,8 @@ void UDSServer::OnEpollRecv(int32_t fd, epoll_event& ev)
             OnReadPackets(buf, std::bind(&UDSServer::OnPacket, this, fd, std::placeholders::_1));
         } else if (size < 0) {
             if (errno == EAGAIN || errno == EINTR || errno == EWOULDBLOCK) {
-                MMI_HILOGD("Continue for errno EAGAIN|EINTR|EWOULDBLOCK size:%{public}zu errno:%{public}d",
-                    size, errno);
+                MMI_HILOGD(
+                    "Continue for errno EAGAIN|EINTR|EWOULDBLOCK size:%{public}zu errno:%{public}d", size, errno);
                 continue;
             }
             MMI_HILOGE("Recv return %{public}zu errno:%{public}d", size, errno);
@@ -316,11 +312,11 @@ void UDSServer::RemoveEpollEvent(int32_t fd)
     epollEventMap_.erase(fd);
 }
 
-void UDSServer::DumpSession(const std::string &title)
+void UDSServer::DumpSession(const std::string& title)
 {
     MMI_HILOGD("in %s: %s", __func__, title.c_str());
     int32_t i = 0;
-    for (auto &[key, value] : sessionsMap_) {
+    for (auto& [key, value] : sessionsMap_) {
         CHKPV(value);
         MMI_HILOGD("%d, %s", i, value->GetDescript().c_str());
         i++;
@@ -366,8 +362,8 @@ bool UDSServer::AddSession(SessionPtr ses)
     sessionsMap_[fd] = ses;
     DumpSession("AddSession");
     if (sessionsMap_.size() > MAX_SESSON_ALARM) {
-        MMI_HILOGW("Too many clients. Warning Value:%{public}d,Current Value:%{public}zd",
-                   MAX_SESSON_ALARM, sessionsMap_.size());
+        MMI_HILOGW("Too many clients. Warning Value:%{public}d,Current Value:%{public}zd", MAX_SESSON_ALARM,
+            sessionsMap_.size());
     }
     MMI_HILOGI("AddSession end");
     return true;
@@ -403,7 +399,7 @@ void UDSServer::AddSessionDeletedCallback(std::function<void(SessionPtr)> callba
 void UDSServer::NotifySessionDeleted(SessionPtr ses)
 {
     CALL_DEBUG_ENTER;
-    for (const auto &callback : callbacks_) {
+    for (const auto& callback : callbacks_) {
         callback(ses);
     }
 }

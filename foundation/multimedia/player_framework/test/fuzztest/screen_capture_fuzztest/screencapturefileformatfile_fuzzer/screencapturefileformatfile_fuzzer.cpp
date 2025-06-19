@@ -28,53 +28,33 @@ using namespace OHOS;
 using namespace Media;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureFileFormatFileFuzzer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE,
+    "ScreenCaptureFileFormatFileFuzzer" };
 }
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureFileFormatFileFuzzer::ScreenCaptureFileFormatFileFuzzer()
-{
-}
+ScreenCaptureFileFormatFileFuzzer::ScreenCaptureFileFormatFileFuzzer() {}
 
-ScreenCaptureFileFormatFileFuzzer::~ScreenCaptureFileFormatFileFuzzer()
-{
-}
+ScreenCaptureFileFormatFileFuzzer::~ScreenCaptureFileFormatFileFuzzer() {}
 
-void SetConfig(AVScreenCaptureConfig &config)
+void SetConfig(AVScreenCaptureConfig& config)
 {
-    AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = ALL_PLAYBACK
-    };
+    AudioCaptureInfo innerCapInfo = { .audioSampleRate = 48000, .audioChannels = 2, .audioSource = ALL_PLAYBACK };
 
-    AudioEncInfo audioEncInfo = {
-        .audioBitrate = 48000,
-        .audioCodecformat = AudioCodecFormat::AAC_LC
-    };
+    AudioEncInfo audioEncInfo = { .audioBitrate = 48000, .audioCodecformat = AudioCodecFormat::AAC_LC };
 
     VideoCaptureInfo videoCapInfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1080,
-        .videoSource = VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1080, .videoSource = VIDEO_SOURCE_SURFACE_RGBA
     };
 
     VideoEncInfo videoEncInfo = {
-        .videoCodec = VideoCodecFormat::MPEG4,
-        .videoBitrate = 2000000,
-        .videoFrameRate = 30
+        .videoCodec = VideoCodecFormat::MPEG4, .videoBitrate = 2000000, .videoFrameRate = 30
     };
 
-    AudioInfo audioInfo = {
-        .innerCapInfo = innerCapInfo,
-        .audioEncInfo = audioEncInfo
-    };
+    AudioInfo audioInfo = { .innerCapInfo = innerCapInfo, .audioEncInfo = audioEncInfo };
 
-    VideoInfo videoInfo = {
-        .videoCapInfo = videoCapInfo,
-        .videoEncInfo = videoEncInfo
-    };
+    VideoInfo videoInfo = { .videoCapInfo = videoCapInfo, .videoEncInfo = videoEncInfo };
 
     config = {
         .captureMode = CAPTURE_HOME_SCREEN,
@@ -84,7 +64,7 @@ void SetConfig(AVScreenCaptureConfig &config)
     };
 }
 
-bool ScreenCaptureFileFormatFileFuzzer::FuzzScreenCaptureFileFormatFile(uint8_t *data, size_t size)
+bool ScreenCaptureFileFormatFileFuzzer::FuzzScreenCaptureFileFormatFile(uint8_t* data, size_t size)
 {
     if (data == nullptr || size < sizeof(int32_t)) {
         return false;
@@ -96,13 +76,13 @@ bool ScreenCaptureFileFormatFileFuzzer::FuzzScreenCaptureFileFormatFile(uint8_t 
     SetConfig(config);
     constexpr int32_t fileformatList = 2;
     constexpr uint32_t recorderTime = 3;
-    int32_t randomNum = (*reinterpret_cast<int32_t *>(data)) % (fileformatList);
+    int32_t randomNum = (*reinterpret_cast<int32_t*>(data)) % (fileformatList);
     MEDIA_LOGI("FuzzTest ScreenCaptureFileFormatFileFuzzer randomNum: %{public}d ", randomNum);
 
     RecorderInfo recorderInfo;
     const std::string screenCaptureRoot = "/data/test/media/";
-    int32_t outputFd = open((screenCaptureRoot + "screen_capture_fuzz_fileformat_file_01.mp4").c_str(),
-        O_RDWR | O_CREAT, 0777);
+    int32_t outputFd =
+        open((screenCaptureRoot + "screen_capture_fuzz_fileformat_file_01.mp4").c_str(), O_RDWR | O_CREAT, 0777);
     recorderInfo.url = "fd://" + to_string(outputFd);
     if (randomNum == 0) {
         recorderInfo.fileFormat = "m4a";
@@ -122,7 +102,7 @@ bool ScreenCaptureFileFormatFileFuzzer::FuzzScreenCaptureFileFormatFile(uint8_t 
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureFileFormatFile(uint8_t *data, size_t size)
+bool FuzzTestScreenCaptureFileFormatFile(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -137,7 +117,7 @@ bool FuzzTestScreenCaptureFileFormatFile(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     MEDIA_LOGI("FuzzTest ScreenCaptureFileFormatFileFuzzer start");
     MEDIA_LOGI("FuzzTest ScreenCaptureFileFormatFileFuzzer data: %{public}d ", *data);

@@ -18,7 +18,7 @@
 #include "monitor_error.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION, "HiStreamer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "HiStreamer" };
 }
 
 namespace OHOS {
@@ -131,10 +131,7 @@ int32_t AudioBufferCache::AllocAudioBuffer(std::shared_ptr<AudioBuffer>& buffer,
         MEDIA_LOG_E("alloc buffer error");
         return ERROR;
     }
-    AudioBufferElement ele = {
-        .size = size,
-        .buffer = buffer
-    };
+    AudioBufferElement ele = { .size = size, .buffer = buffer };
     bufferMap_[buffer->GetUniqueId()] = ele;
     return SUCCESS;
 }

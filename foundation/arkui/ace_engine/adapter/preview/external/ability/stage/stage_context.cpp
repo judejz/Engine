@@ -18,7 +18,7 @@
 namespace OHOS::Ace {
 StageContext::StageContext()
     : appInfo_(Referenced::MakeRefPtr<StageAppInfo>()), hapModuleInfo_(Referenced::MakeRefPtr<StageHapModuleInfo>()),
-    pkgContextInfo_(Referenced::MakeRefPtr<StagePkgContextInfo>())
+      pkgContextInfo_(Referenced::MakeRefPtr<StagePkgContextInfo>())
 {}
 
 void StageContext::Parse(const std::string& contents)

@@ -20,12 +20,11 @@
 
 namespace OHOS {
 namespace DrmStandard {
-MediaKeySystemFactoryServiceProxy::MediaKeySystemFactoryServiceProxy(const sptr<IRemoteObject> &impl)
+MediaKeySystemFactoryServiceProxy::MediaKeySystemFactoryServiceProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IMediaKeySystemFactoryService>(impl)
-{
-}
+{}
 
-int32_t MediaKeySystemFactoryServiceProxy::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t MediaKeySystemFactoryServiceProxy::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     DRM_INFO_LOG("SetListenerObject enter.");
     MessageParcel data;
@@ -43,7 +42,7 @@ int32_t MediaKeySystemFactoryServiceProxy::SetListenerObject(const sptr<IRemoteO
     return reply.ReadInt32();
 }
 
-int32_t MediaKeySystemFactoryServiceProxy::IsMediaKeySystemSupported(std::string &uuid, bool *isSurpported)
+int32_t MediaKeySystemFactoryServiceProxy::IsMediaKeySystemSupported(std::string& uuid, bool* isSurpported)
 {
     DRM_INFO_LOG("one param enter.");
     MessageParcel data;
@@ -51,8 +50,7 @@ int32_t MediaKeySystemFactoryServiceProxy::IsMediaKeySystemSupported(std::string
     MessageOption option;
 
     if (!data.WriteInterfaceToken(GetDescriptor())) {
-        DRM_ERR_LOG(
-            "One param Write interface token failed.");
+        DRM_ERR_LOG("One param Write interface token failed.");
         return IPC_PROXY_ERR;
     }
 
@@ -76,8 +74,8 @@ int32_t MediaKeySystemFactoryServiceProxy::IsMediaKeySystemSupported(std::string
     return ret;
 }
 
-int32_t MediaKeySystemFactoryServiceProxy::IsMediaKeySystemSupported(std::string &uuid, std::string &mimeType,
-    bool *isSurpported)
+int32_t MediaKeySystemFactoryServiceProxy::IsMediaKeySystemSupported(
+    std::string& uuid, std::string& mimeType, bool* isSurpported)
 {
     DRM_INFO_LOG("Two param enter.");
     MessageParcel data;
@@ -114,8 +112,8 @@ int32_t MediaKeySystemFactoryServiceProxy::IsMediaKeySystemSupported(std::string
     return ret;
 }
 
-int32_t MediaKeySystemFactoryServiceProxy::IsMediaKeySystemSupported(std::string &uuid, std::string &mimeType,
-    int32_t securityLevel, bool *isSurpported)
+int32_t MediaKeySystemFactoryServiceProxy::IsMediaKeySystemSupported(
+    std::string& uuid, std::string& mimeType, int32_t securityLevel, bool* isSurpported)
 {
     DRM_INFO_LOG("Three param called, enter.");
     MessageParcel data;
@@ -157,7 +155,7 @@ int32_t MediaKeySystemFactoryServiceProxy::IsMediaKeySystemSupported(std::string
     return ret;
 }
 
-int32_t MediaKeySystemFactoryServiceProxy::GetMediaKeySystems(std::map<std::string, std::string> &keySystemNames)
+int32_t MediaKeySystemFactoryServiceProxy::GetMediaKeySystems(std::map<std::string, std::string>& keySystemNames)
 {
     DRM_INFO_LOG("GetMediaKeySystems enter.");
     MessageParcel data;
@@ -168,9 +166,8 @@ int32_t MediaKeySystemFactoryServiceProxy::GetMediaKeySystems(std::map<std::stri
         DRM_ERR_LOG("Write interface token failed.");
         return IPC_PROXY_ERR;
     }
-    int32_t ret =
-        MediaKeySystemFactoryServiceProxy::Remote()->SendRequest(MEDIA_KEY_SYSTEM_FACTORY_GET_MEDIA_KEYSYSTEM_NAME,
-        data, reply, option);
+    int32_t ret = MediaKeySystemFactoryServiceProxy::Remote()->SendRequest(
+        MEDIA_KEY_SYSTEM_FACTORY_GET_MEDIA_KEYSYSTEM_NAME, data, reply, option);
     if (ret != DRM_OK) {
         DRM_ERR_LOG("SendRequest failed, errcode: %{public}d", ret);
         return ret;
@@ -184,7 +181,7 @@ int32_t MediaKeySystemFactoryServiceProxy::GetMediaKeySystems(std::map<std::stri
     return ret;
 }
 
-int32_t MediaKeySystemFactoryServiceProxy::GetMediaKeySystemUuid(std::string &name, std::string &uuid)
+int32_t MediaKeySystemFactoryServiceProxy::GetMediaKeySystemUuid(std::string& name, std::string& uuid)
 {
     DRM_INFO_LOG("GetMediaKeySystemUuid enter.");
     MessageParcel data;
@@ -199,9 +196,8 @@ int32_t MediaKeySystemFactoryServiceProxy::GetMediaKeySystemUuid(std::string &na
         DRM_ERR_LOG("Write configName failed.");
         return IPC_PROXY_ERR;
     }
-    int32_t ret =
-        MediaKeySystemFactoryServiceProxy::Remote()->SendRequest(MEDIA_KEY_SYSTEM_FACTORY_GET_MEDIA_KEYSYSTEM_UUID,
-        data, reply, option);
+    int32_t ret = MediaKeySystemFactoryServiceProxy::Remote()->SendRequest(
+        MEDIA_KEY_SYSTEM_FACTORY_GET_MEDIA_KEYSYSTEM_UUID, data, reply, option);
     if (ret != DRM_OK) {
         DRM_ERR_LOG("SendRequest failed, errcode: %{public}d", ret);
         return ret;
@@ -210,8 +206,8 @@ int32_t MediaKeySystemFactoryServiceProxy::GetMediaKeySystemUuid(std::string &na
     return ret;
 }
 
-int32_t MediaKeySystemFactoryServiceProxy::CreateMediaKeySystem(std::string &name,
-    sptr<IMediaKeySystemService> &mediaKeySystemProxy)
+int32_t MediaKeySystemFactoryServiceProxy::CreateMediaKeySystem(
+    std::string& name, sptr<IMediaKeySystemService>& mediaKeySystemProxy)
 {
     DRM_INFO_LOG("CreateMediaKeySystem enter.");
     MessageParcel data;
@@ -242,5 +238,5 @@ int32_t MediaKeySystemFactoryServiceProxy::CreateMediaKeySystem(std::string &nam
     }
     return ret;
 }
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS

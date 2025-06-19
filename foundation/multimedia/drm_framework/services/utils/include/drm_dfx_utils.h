@@ -20,19 +20,19 @@
 
 namespace OHOS {
 namespace DrmStandard {
-    struct StatisticsInfo {
-        std::string pluginUuid;
-        std::string pluginName;
-        std::string vendorName;
-        std::string versionName;
-        std::string bundleName;
-    };
-    std::string __attribute__((visibility("default"))) GetClientBundleName(int32_t uid);
-    std::string __attribute__((visibility("default"))) CastToHexString(std::vector<uint8_t> binaryData);
-    uint32_t __attribute__((visibility("default"))) CalculateTimeDiff(std::chrono::system_clock::time_point timeBefore,
-        std::chrono::system_clock::time_point timeAfter);
-    const int minimumDigit = 2;
-}  // namespace DrmStandard
-}  // namespace OHOS
+struct StatisticsInfo {
+    std::string pluginUuid;
+    std::string pluginName;
+    std::string vendorName;
+    std::string versionName;
+    std::string bundleName;
+};
+std::string __attribute__((visibility("default"))) GetClientBundleName(int32_t uid);
+std::string __attribute__((visibility("default"))) CastToHexString(std::vector<uint8_t> binaryData);
+uint32_t __attribute__((visibility("default")))
+CalculateTimeDiff(std::chrono::system_clock::time_point timeBefore, std::chrono::system_clock::time_point timeAfter);
+const int minimumDigit = 2;
+} // namespace DrmStandard
+} // namespace OHOS
 
-#endif  // DRM_DFX_UTILS_H
+#endif // DRM_DFX_UTILS_H

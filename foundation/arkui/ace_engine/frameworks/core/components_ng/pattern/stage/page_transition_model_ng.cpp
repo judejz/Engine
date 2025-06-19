@@ -119,6 +119,5 @@ void PageTransitionModelNG::Create()
     pattern->ClearPageTransitionEffect();
 }
 
-void PageTransitionModelNG::Pop()
-{}
+void PageTransitionModelNG::Pop() {}
 } // namespace OHOS::Ace::NG

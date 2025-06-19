@@ -46,17 +46,19 @@ constexpr int32_t INET_OPTION_SUC = 1;
 constexpr size_t MAX_DISPLAY_NUM = 2;
 
 namespace OHOS::NetStack::CommonUtils {
-const std::regex IP_PATTERN{
-    "((2([0-4]\\d|5[0-5])|1\\d\\d|[1-9]\\d|\\d)\\.){3}(2([0-4]\\d|5[0-5])|1\\d\\d|[1-9]\\d|\\d)"};
-const std::regex IP_MASK_PATTERN{
+const std::regex IP_PATTERN {
+    "((2([0-4]\\d|5[0-5])|1\\d\\d|[1-9]\\d|\\d)\\.){3}(2([0-4]\\d|5[0-5])|1\\d\\d|[1-9]\\d|\\d)"
+};
+const std::regex IP_MASK_PATTERN {
     "((2([0-4]\\d|5[0-5])|1\\d\\d|[1-9]\\d|\\d)\\.){3}(2([0-4]\\d|5[0-5])|1\\d\\d|[1-9]\\d|\\d)/"
-    "(3[0-2]|[1-2]\\d|\\d)"};
-const std::regex IPV6_PATTERN{"([\\da-fA-F]{0,4}:){2,7}([\\da-fA-F]{0,4})"};
-const std::regex IPV6_MASK_PATTERN{"([\\da-fA-F]{0,4}:){2,7}([\\da-fA-F]{0,4})/(1[0-2][0-8]|[1-9]\\d|[1-9])"};
+    "(3[0-2]|[1-2]\\d|\\d)"
+};
+const std::regex IPV6_PATTERN { "([\\da-fA-F]{0,4}:){2,7}([\\da-fA-F]{0,4})" };
+const std::regex IPV6_MASK_PATTERN { "([\\da-fA-F]{0,4}:){2,7}([\\da-fA-F]{0,4})/(1[0-2][0-8]|[1-9]\\d|[1-9])" };
 static const std::string PROTOCOL_WSS = "wss";
 std::mutex g_commonUtilsMutex;
 
-std::vector<std::string> Split(const std::string &str, const std::string &sep)
+std::vector<std::string> Split(const std::string& str, const std::string& sep)
 {
     std::string s = str;
     std::vector<std::string> res;
@@ -72,7 +74,7 @@ std::vector<std::string> Split(const std::string &str, const std::string &sep)
     return res;
 }
 
-std::vector<std::string> Split(const std::string &str, const std::string &sep, size_t size)
+std::vector<std::string> Split(const std::string& str, const std::string& sep, size_t size)
 {
     std::string s = str;
     std::vector<std::string> res;
@@ -93,7 +95,7 @@ std::vector<std::string> Split(const std::string &str, const std::string &sep, s
     return res;
 }
 
-std::string Strip(const std::string &str, char ch)
+std::string Strip(const std::string& str, char ch)
 {
     int64_t i = 0;
     while (static_cast<size_t>(i) < str.size() && str[i] == ch) {
@@ -110,14 +112,14 @@ std::string Strip(const std::string &str, char ch)
     return "";
 }
 
-std::string ToLower(const std::string &s)
+std::string ToLower(const std::string& s)
 {
     std::string res = s;
     std::transform(res.begin(), res.end(), res.begin(), tolower);
     return res;
 }
 
-std::string ToString(const std::list<std::string> &lists, char tab)
+std::string ToString(const std::list<std::string>& lists, char tab)
 {
     std::string str;
     for (auto it = lists.begin(); it != lists.end(); ++it) {
@@ -151,7 +153,7 @@ bool HasInternetPermission()
         NETSTACK_LOGE("no group of INTERNET permission");
         return false;
     }
-    auto groups = (gid_t *)malloc(groupNum * sizeof(gid_t));
+    auto groups = (gid_t*)malloc(groupNum * sizeof(gid_t));
     if (groups == nullptr) {
         NETSTACK_LOGE("INTERNET permission denied by malloc");
         return false;
@@ -169,7 +171,7 @@ bool HasInternetPermission()
 #endif
 }
 
-bool IsAtomicService(std::string &bundleName)
+bool IsAtomicService(std::string& bundleName)
 {
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     return BundleUtils::IsAtomicService(bundleName);
@@ -178,7 +180,7 @@ bool IsAtomicService(std::string &bundleName)
 #endif
 }
 
-bool IsAllowedHostname(const std::string &bundleName, const std::string &domainType, const std::string &url)
+bool IsAllowedHostname(const std::string& bundleName, const std::string& domainType, const std::string& url)
 {
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     if (bundleName.empty()) {
@@ -196,7 +198,7 @@ bool IsAllowedHostname(const std::string &bundleName, const std::string &domainT
 #endif
 }
 
-bool EndsWith(const std::string &str, const std::string &suffix)
+bool EndsWith(const std::string& str, const std::string& suffix)
 {
     if (str.length() < suffix.length()) {
         return false;
@@ -215,7 +217,7 @@ std::string Trim(std::string str)
     }
 }
 
-bool IsMatch(const std::string &str, const std::string &patternStr)
+bool IsMatch(const std::string& str, const std::string& patternStr)
 {
     if (patternStr.empty()) {
         return false;
@@ -235,10 +237,10 @@ bool IsMatch(const std::string &str, const std::string &patternStr)
     return isMacth;
 }
 
-std::string InsertCharBefore(const std::string &input, const char from, const char preChar, const char nextChar)
+std::string InsertCharBefore(const std::string& input, const char from, const char preChar, const char nextChar)
 {
     std::string output = input;
-    char arr[] = {preChar, from};
+    char arr[] = { preChar, from };
     unsigned long strSize = sizeof(arr) / sizeof(arr[0]);
     std::string str(arr, strSize);
     std::size_t pos = output.find(from);
@@ -254,14 +256,14 @@ std::string InsertCharBefore(const std::string &input, const char from, const ch
     return output;
 }
 
-std::string ReplaceCharacters(const std::string &input)
+std::string ReplaceCharacters(const std::string& input)
 {
     std::string output = InsertCharBefore(input, '*', '.', '\0');
     output = InsertCharBefore(output, '.', '\\', '*');
     return output;
 }
 
-bool IsRegexValid(const std::string &regex)
+bool IsRegexValid(const std::string& regex)
 {
     if (Trim(regex).empty()) {
         return false;
@@ -269,7 +271,7 @@ bool IsRegexValid(const std::string &regex)
     return regex_match(regex, std::regex("^[a-zA-Z0-9\\-_\\.*]+$"));
 }
 
-std::string GetProtocolFromURL(const std::string &url)
+std::string GetProtocolFromURL(const std::string& url)
 {
     std::string delimiter = "://";
     size_t pos = url.find(delimiter);
@@ -279,7 +281,7 @@ std::string GetProtocolFromURL(const std::string &url)
     return "";
 }
 
-std::string GetPortFromURL(const std::string &url)
+std::string GetPortFromURL(const std::string& url)
 {
     std::string delimiter = "://";
     std::string protocol = GetProtocolFromURL(url);
@@ -289,7 +291,7 @@ std::string GetPortFromURL(const std::string &url)
     if (posStart == std::string::npos) {
         return "";
     }
-    size_t posEnd = std::min({url.find('/', start), url.find('?', start)});
+    size_t posEnd = std::min({ url.find('/', start), url.find('?', start) });
     if (posEnd == std::string::npos) {
         return url.substr(posStart + 1);
     }
@@ -299,7 +301,7 @@ std::string GetPortFromURL(const std::string &url)
     return url.substr(posStart + 1, posEnd - posStart - 1);
 }
 
-std::string GetHostnameFromURL(const std::string &url)
+std::string GetHostnameFromURL(const std::string& url)
 {
     if (url.empty()) {
         return "";
@@ -317,8 +319,7 @@ std::string GetHostnameFromURL(const std::string &url)
     if (notSlash != std::string::npos) {
         posStart = notSlash;
     }
-    size_t posEnd = std::min({ tempUrl.find(':', posStart),
-                              tempUrl.find('/', posStart), tempUrl.find('?', posStart) });
+    size_t posEnd = std::min({ tempUrl.find(':', posStart), tempUrl.find('/', posStart), tempUrl.find('?', posStart) });
     if (posEnd != std::string::npos) {
         return tempUrl.substr(posStart, posEnd - posStart);
     }
@@ -345,7 +346,7 @@ std::string GetHostnameWithProtocolAndPortFromURL(const std::string& url)
     return hostname;
 }
 
-bool IsExcluded(const std::string &str, const std::string &exclusions, const std::string &split)
+bool IsExcluded(const std::string& str, const std::string& exclusions, const std::string& split)
 {
     if (Trim(exclusions).empty()) {
         return false;
@@ -362,18 +363,18 @@ bool IsExcluded(const std::string &str, const std::string &exclusions, const std
     return IsMatch(str, Trim(exclusions.substr(start)));
 }
 
-bool IsHostNameExcluded(const std::string &url, const std::string &exclusions, const std::string &split)
+bool IsHostNameExcluded(const std::string& url, const std::string& exclusions, const std::string& split)
 {
     std::string hostName = GetHostnameFromURL(url);
     return IsExcluded(hostName, exclusions, split);
 }
 
-bool IsValidIPV4(const std::string &ip)
+bool IsValidIPV4(const std::string& ip)
 {
     return IsValidIP(ip, AF_INET);
 }
 
-bool IsValidIPV6(const std::string &ip)
+bool IsValidIPV6(const std::string& ip)
 {
     return IsValidIP(ip, AF_INET6);
 }
@@ -394,18 +395,18 @@ bool IsValidIP(const std::string& ip, int af)
 #else
     if (af == AF_INET6) {
         struct in6_addr addr;
-        return inet_pton(af, ip.c_str(), reinterpret_cast<void *>(&addr)) == INET_OPTION_SUC;
+        return inet_pton(af, ip.c_str(), reinterpret_cast<void*>(&addr)) == INET_OPTION_SUC;
     } else {
         struct in_addr addr;
-        return inet_pton(af, ip.c_str(), reinterpret_cast<void *>(&addr)) == INET_OPTION_SUC;
+        return inet_pton(af, ip.c_str(), reinterpret_cast<void*>(&addr)) == INET_OPTION_SUC;
     }
 #endif
 }
 
-std::string MaskIpv4(std::string &maskedResult)
+std::string MaskIpv4(std::string& maskedResult)
 {
     int maxDisplayNum = MAX_DISPLAY_NUM;
-    for (char &i : maskedResult) {
+    for (char& i : maskedResult) {
         if (i == '/') {
             break;
         }
@@ -422,10 +423,10 @@ std::string MaskIpv4(std::string &maskedResult)
     return maskedResult;
 }
 
-std::string MaskIpv6(std::string &maskedResult)
+std::string MaskIpv6(std::string& maskedResult)
 {
     size_t colonCount = 0;
-    for (char &i : maskedResult) {
+    for (char& i : maskedResult) {
         if (i == '/') {
             break;
         }
@@ -442,13 +443,13 @@ std::string MaskIpv6(std::string &maskedResult)
     return maskedResult;
 }
 
-std::string AnonymizeIp(std::string &input)
+std::string AnonymizeIp(std::string& input)
 {
     if (input.empty()) {
         return input;
     }
     std::lock_guard<std::mutex> lock(g_commonUtilsMutex);
-    std::string maskedResult{input};
+    std::string maskedResult { input };
     if (std::regex_match(maskedResult, IP_PATTERN) || std::regex_match(maskedResult, IP_MASK_PATTERN)) {
         return MaskIpv4(maskedResult);
     }

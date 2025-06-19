@@ -26,21 +26,20 @@ using namespace OHOS;
 using namespace OHOS::Rosen;
 
 namespace {
-    constexpr uint32_t SLEEP_TIME = 1;
-    constexpr uint32_t RETURN_WAIT_TIME = 1000;
-    constexpr float NODE_BOUND_LEFT = 500;
-    constexpr float NODE_BOUND_TOP = 500;
-    constexpr float NODE_BOUND_WIDTH = 1000;
-    constexpr float NODE_BOUND_HEIGHT = 1500;
-    constexpr int32_t BUFFER_WIDTH = 1440;
-    constexpr int32_t BUFFER_HEIGHT = 1080;
-    constexpr float START_POINT_POSITION = 10;
-    constexpr float END_POINT_POSITION = 100;
-    constexpr Drawing::scalar PEN_WIDTH = 10;
-}
+constexpr uint32_t SLEEP_TIME = 1;
+constexpr uint32_t RETURN_WAIT_TIME = 1000;
+constexpr float NODE_BOUND_LEFT = 500;
+constexpr float NODE_BOUND_TOP = 500;
+constexpr float NODE_BOUND_WIDTH = 1000;
+constexpr float NODE_BOUND_HEIGHT = 1500;
+constexpr int32_t BUFFER_WIDTH = 1440;
+constexpr int32_t BUFFER_HEIGHT = 1080;
+constexpr float START_POINT_POSITION = 10;
+constexpr float END_POINT_POSITION = 100;
+constexpr Drawing::scalar PEN_WIDTH = 10;
+} // namespace
 std::shared_ptr<RSSurfaceNode> surfaceNode;
 uint64_t screenId = 0;
-
 
 sptr<SurfaceBuffer> GetSurfaceBuffer(sptr<Surface> ohosSurface, int32_t width, int32_t height)
 {
@@ -97,12 +96,10 @@ void InitSurfaceStyle(std::shared_ptr<RSSurfaceNode> surfaceNode)
     }
     auto addr = static_cast<uint8_t*>(buffer->GetVirAddr());
     DoDraw(addr, buffer->GetWidth(), buffer->GetHeight());
-    BufferFlushConfig flushConfig = {
-        .damage = {
-            .w = buffer->GetWidth(),
-            .h = buffer->GetHeight(),
-        }
-    };
+    BufferFlushConfig flushConfig = { .damage = {
+                                          .w = buffer->GetWidth(),
+                                          .h = buffer->GetHeight(),
+                                      } };
     ohosSurface->FlushBuffer(buffer, -1, flushConfig);
 }
 
@@ -139,8 +136,7 @@ int main()
     std::cout << "rs fix rotation demo start!" << std::endl;
     InitSurface();
 
-    Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = "test",
-        .isTextureExportNode = false };
+    Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = "test", .isTextureExportNode = false };
     auto hardwareNode = RSSurfaceNode::Create(surfaceNodeConfig, false);
     hardwareNode->SetHardwareEnabled(true);
     hardwareNode->SetBounds(0, 0, NODE_BOUND_WIDTH, NODE_BOUND_HEIGHT);

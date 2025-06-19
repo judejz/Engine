@@ -771,8 +771,8 @@ HWTEST_F(SwipeRecognizerTestNg, SwipeRecognizerTest010, TestSize.Level1)
      * @tc.steps: step1. create SwipeRecognizer.
      */
     SwipeDirection swipeDirection;
-    RefPtr<SwipeRecognizer> swipeRecognizer = AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER,
-        swipeDirection, SWIPE_SPEED);
+    RefPtr<SwipeRecognizer> swipeRecognizer =
+        AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER, swipeDirection, SWIPE_SPEED);
     ASSERT_NE(swipeRecognizer, nullptr);
     /**
      * @tc.steps: step3. test with HandleTouchDownEvent(AxisEvent).
@@ -806,8 +806,8 @@ HWTEST_F(SwipeRecognizerTestNg, SwipeRecognizerTest011, TestSize.Level1)
      * @tc.steps: step1. create SwipeRecognizer.
      */
     SwipeDirection swipeDirection;
-    RefPtr<SwipeRecognizer> swipeRecognizer = AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER,
-        swipeDirection, SWIPE_SPEED);
+    RefPtr<SwipeRecognizer> swipeRecognizer =
+        AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER, swipeDirection, SWIPE_SPEED);
     ASSERT_NE(swipeRecognizer, nullptr);
 
     /**
@@ -920,8 +920,8 @@ HWTEST_F(SwipeRecognizerTestNg, SwipeRecognizerHandleTouchDownEventTest001, Test
      * @tc.steps: step1. create LongPressRecognizer.
      */
     SwipeDirection swipeDirection;
-    RefPtr<SwipeRecognizer> swipeRecognizer = AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER,
-        swipeDirection, SWIPE_SPEED);
+    RefPtr<SwipeRecognizer> swipeRecognizer =
+        AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER, swipeDirection, SWIPE_SPEED);
     TouchEvent touchEvent;
     touchEvent.x = 100.0;
     touchEvent.y = 100.0;
@@ -951,8 +951,8 @@ HWTEST_F(SwipeRecognizerTestNg, SwipeRecognizerHandleTouchDownEventTest002, Test
      * @tc.steps: step1. create SwipeRecognizer.
      */
     SwipeDirection swipeDirection;
-    RefPtr<SwipeRecognizer> swipeRecognizer = AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER,
-        swipeDirection, SWIPE_SPEED);
+    RefPtr<SwipeRecognizer> swipeRecognizer =
+        AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER, swipeDirection, SWIPE_SPEED);
     TouchEvent touchEvent;
     touchEvent.x = 100.0;
     touchEvent.y = 100.0;
@@ -983,8 +983,8 @@ HWTEST_F(SwipeRecognizerTestNg, SwipeRecognizerHandleTouchUpEventTest003, TestSi
      * @tc.steps: step1. create SwipeRecognizer.
      */
     SwipeDirection swipeDirection;
-    RefPtr<SwipeRecognizer> swipeRecognizer = AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER,
-        swipeDirection, SWIPE_SPEED);
+    RefPtr<SwipeRecognizer> swipeRecognizer =
+        AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER, swipeDirection, SWIPE_SPEED);
     TouchEvent touchEvent;
     touchEvent.x = 100.0;
     touchEvent.y = 100.0;
@@ -997,7 +997,6 @@ HWTEST_F(SwipeRecognizerTestNg, SwipeRecognizerHandleTouchUpEventTest003, TestSi
     EXPECT_EQ(swipeRecognizer->globalPoint_.GetX(), 0);
 }
 
-
 /**
  * @tc.name: SwipeRecognizerHandleTouchUpEventTest006
  * @tc.desc: Test SwipeRecognizer function: HandleTouchUpEvent
@@ -1009,8 +1008,8 @@ HWTEST_F(SwipeRecognizerTestNg, SwipeRecognizerHandleTouchUpEventTest006, TestSi
      * @tc.steps: step1. create SwipeRecognizer.
      */
     SwipeDirection swipeDirection;
-    RefPtr<SwipeRecognizer> swipeRecognizer = AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER,
-        swipeDirection, SWIPE_SPEED);
+    RefPtr<SwipeRecognizer> swipeRecognizer =
+        AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER, swipeDirection, SWIPE_SPEED);
     TouchEvent touchEvent;
     touchEvent.x = 100.0;
     touchEvent.y = 100.0;
@@ -1058,8 +1057,8 @@ HWTEST_F(SwipeRecognizerTestNg, SwipeRecognizerHandleTouchUpEventTest005, TestSi
      * @tc.steps: step1. create SwipeRecognizer.
      */
     SwipeDirection swipeDirection;
-    RefPtr<SwipeRecognizer> swipeRecognizer = AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER,
-        swipeDirection, SWIPE_SPEED);
+    RefPtr<SwipeRecognizer> swipeRecognizer =
+        AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER, swipeDirection, SWIPE_SPEED);
     TouchEvent touchEvent;
     touchEvent.x = 100.0;
     touchEvent.y = 100.0;
@@ -1106,8 +1105,8 @@ HWTEST_F(SwipeRecognizerTestNg, SwipeRecognizerHandleTouchCancelEventTest005, Te
      * @tc.steps: step1. create SwipeRecognizer.
      */
     SwipeDirection swipeDirection;
-    RefPtr<SwipeRecognizer> swipeRecognizer = AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER,
-        swipeDirection, SWIPE_SPEED);
+    RefPtr<SwipeRecognizer> swipeRecognizer =
+        AceType::MakeRefPtr<SwipeRecognizer>(SINGLE_FINGER_NUMBER, swipeDirection, SWIPE_SPEED);
     TouchEvent touchEvent;
     touchEvent.x = 100.0;
     touchEvent.y = 100.0;
@@ -1158,9 +1157,10 @@ HWTEST_F(SwipeRecognizerTestNg, SwipeRecognizerPtrHandleTouchUpEventTest001, Tes
     RefPtr<NG::TargetComponent> targetComponent = AceType::MakeRefPtr<TargetComponent>();
     DimensionRect area;
     DimensionOffset origin;
-    EventTarget target = {"", "", area, origin};
+    EventTarget target = { "", "", area, origin };
     auto gestureJudgeFunc = [](const RefPtr<GestureInfo>& gestureInfo, const std::shared_ptr<BaseGestureEvent>& info) {
-        return GestureJudgeResult::REJECT;};
+        return GestureJudgeResult::REJECT;
+    };
     targetComponent->SetOnGestureJudgeBegin(gestureJudgeFunc);
     TouchEvent touchEvent;
     AxisEvent axisEvent;

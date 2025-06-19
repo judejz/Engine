@@ -25,54 +25,54 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    // define some variables to init a KvStoreDelegateManager object.
-    KvStoreDelegateManager g_mgr("app0", "user0");
-    string g_testDir;
-    KvStoreConfig g_config;
-    KvStoreObserverUnitTest *g_syncObserver = nullptr;
-    KvStoreObserverUnitTest *g_localObserver = nullptr;
-    Entry g_entry1;
-    Entry g_entry2;
+// define some variables to init a KvStoreDelegateManager object.
+KvStoreDelegateManager g_mgr("app0", "user0");
+string g_testDir;
+KvStoreConfig g_config;
+KvStoreObserverUnitTest* g_syncObserver = nullptr;
+KvStoreObserverUnitTest* g_localObserver = nullptr;
+Entry g_entry1;
+Entry g_entry2;
 
-    // define the g_kvNbDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
+// define the g_kvNbDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
 
-    const int OBSERVER_SLEEP_TIME = 100;
+const int OBSERVER_SLEEP_TIME = 100;
 
-    void KvStoreNbDelegateCallback(
-        DBStatus statusSrc, KvStoreNbDelegate *kvStoreSrc, DBStatus &statusDst, KvStoreNbDelegate *&kvStoreDst)
-    {
-        statusDst = statusSrc;
-        kvStoreDst = kvStoreSrc;
-    }
-
-    // the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvNbDelegateCallback = bind(&KvStoreNbDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
-
-    static void CheckUnpublishNotFound()
-    {
-        Value valueRead;
-        EXPECT_EQ(g_kvNbDelegatePtr->Get(g_entry1.key, valueRead), NOT_FOUND);
-        EXPECT_EQ(g_kvNbDelegatePtr->Get(g_entry2.key, valueRead), OK);
-        EXPECT_EQ(g_entry2.value, valueRead);
-        EXPECT_EQ(g_kvNbDelegatePtr->GetLocal(g_entry1.key, valueRead), OK);
-        EXPECT_EQ(g_entry1.value, valueRead);
-        EXPECT_EQ(g_kvNbDelegatePtr->GetLocal(g_entry2.key, valueRead), NOT_FOUND);
-    }
-
-    static void RegisterObservers()
-    {
-        g_localObserver = new (std::nothrow) KvStoreObserverUnitTest;
-        ASSERT_TRUE(g_localObserver != nullptr);
-        g_syncObserver = new (std::nothrow) KvStoreObserverUnitTest;
-        ASSERT_TRUE(g_syncObserver != nullptr);
-        Key key;
-        EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(key, 3, g_syncObserver), OK); // sync data observer.
-        EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(key, 4, g_localObserver), OK); // local data observer.
-    }
+void KvStoreNbDelegateCallback(
+    DBStatus statusSrc, KvStoreNbDelegate* kvStoreSrc, DBStatus& statusDst, KvStoreNbDelegate*& kvStoreDst)
+{
+    statusDst = statusSrc;
+    kvStoreDst = kvStoreSrc;
 }
+
+// the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvNbDelegateCallback = bind(&KvStoreNbDelegateCallback, placeholders::_1, placeholders::_2,
+    std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+
+static void CheckUnpublishNotFound()
+{
+    Value valueRead;
+    EXPECT_EQ(g_kvNbDelegatePtr->Get(g_entry1.key, valueRead), NOT_FOUND);
+    EXPECT_EQ(g_kvNbDelegatePtr->Get(g_entry2.key, valueRead), OK);
+    EXPECT_EQ(g_entry2.value, valueRead);
+    EXPECT_EQ(g_kvNbDelegatePtr->GetLocal(g_entry1.key, valueRead), OK);
+    EXPECT_EQ(g_entry1.value, valueRead);
+    EXPECT_EQ(g_kvNbDelegatePtr->GetLocal(g_entry2.key, valueRead), NOT_FOUND);
+}
+
+static void RegisterObservers()
+{
+    g_localObserver = new (std::nothrow) KvStoreObserverUnitTest;
+    ASSERT_TRUE(g_localObserver != nullptr);
+    g_syncObserver = new (std::nothrow) KvStoreObserverUnitTest;
+    ASSERT_TRUE(g_syncObserver != nullptr);
+    Key key;
+    EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(key, 3, g_syncObserver), OK);  // sync data observer.
+    EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(key, 4, g_localObserver), OK); // local data observer.
+}
+} // namespace
 
 class DistributedDBInterfacesNBUnpublishTest : public testing::Test {
 public:
@@ -99,7 +99,7 @@ void DistributedDBInterfacesNBUnpublishTest::TearDownTestCase(void)
 void DistributedDBInterfacesNBUnpublishTest::SetUp(void)
 {
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("unpublish_test", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -134,12 +134,12 @@ void DistributedDBInterfacesNBUnpublishTest::TearDown(void)
 }
 
 /**
-  * @tc.name: CombineTest001
-  * @tc.desc: Test unpublish one nonexistent data.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: CombineTest001
+ * @tc.desc: Test unpublish one nonexistent data.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesNBUnpublishTest, SingleVerUnPublishKey001, TestSize.Level1)
 {
     /**
@@ -199,12 +199,12 @@ HWTEST_F(DistributedDBInterfacesNBUnpublishTest, SingleVerUnPublishKey001, TestS
 }
 
 /**
-  * @tc.name: SingleVerUnPublishKey002
-  * @tc.desc: Test unpublish existent data(no conflict with the local data).
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SingleVerUnPublishKey002
+ * @tc.desc: Test unpublish existent data(no conflict with the local data).
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesNBUnpublishTest, SingleVerUnPublishKey002, TestSize.Level1)
 {
     /**
@@ -276,12 +276,12 @@ HWTEST_F(DistributedDBInterfacesNBUnpublishTest, SingleVerUnPublishKey002, TestS
 }
 
 /**
-  * @tc.name: SingleVerUnPublishKey003
-  * @tc.desc: Test unpublish one existent data(conflict with the local data).
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SingleVerUnPublishKey003
+ * @tc.desc: Test unpublish one existent data(conflict with the local data).
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesNBUnpublishTest, SingleVerUnPublishKey003, TestSize.Level1)
 {
     Value value3;
@@ -357,12 +357,12 @@ HWTEST_F(DistributedDBInterfacesNBUnpublishTest, SingleVerUnPublishKey003, TestS
 }
 
 /**
-  * @tc.name: SingleVerUnPublishKey004
-  * @tc.desc: Test unpublish one deleted data(no conflict with the local data).
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SingleVerUnPublishKey004
+ * @tc.desc: Test unpublish one deleted data(no conflict with the local data).
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesNBUnpublishTest, SingleVerUnPublishKey004, TestSize.Level1)
 {
     /**
@@ -396,12 +396,12 @@ HWTEST_F(DistributedDBInterfacesNBUnpublishTest, SingleVerUnPublishKey004, TestS
 }
 
 /**
-  * @tc.name: SingleVerUnPublishKey005
-  * @tc.desc: Test unpublish one existent data(conflict with the local data).
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ5
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SingleVerUnPublishKey005
+ * @tc.desc: Test unpublish one existent data(conflict with the local data).
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ5
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesNBUnpublishTest, SingleVerUnPublishKey005, TestSize.Level1)
 {
     Value value3;

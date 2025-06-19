@@ -188,8 +188,8 @@ HWTEST_F(EglWrapperLoaderTest, LoadGl001, Level1)
 {
     EglWrapperDispatchTable dispatchTable;
     std::string eglPath = std::string("hilog.so");
-    auto result = EglWrapperLoader::GetInstance().LoadGl(eglPath.c_str(),
-        gGlApiNames1, (FunctionPointerType *)&dispatchTable.gl.table1);
+    auto result = EglWrapperLoader::GetInstance().LoadGl(
+        eglPath.c_str(), gGlApiNames1, (FunctionPointerType*)&dispatchTable.gl.table1);
 
     ASSERT_EQ(nullptr, result);
 }
@@ -220,9 +220,9 @@ HWTEST_F(EglWrapperLoaderTest, LoadGl003, Level2)
     ASSERT_TRUE(result);
 
     std::string glPath = std::string("libGLESv1_impl.so");
-    auto ret = EglWrapperLoader::GetInstance().LoadGl(glPath.c_str(),
-        gGlApiNames1, (FunctionPointerType *)&dispatchTable.gl.table1);
+    auto ret = EglWrapperLoader::GetInstance().LoadGl(
+        glPath.c_str(), gGlApiNames1, (FunctionPointerType*)&dispatchTable.gl.table1);
 
     ASSERT_NE(nullptr, ret);
 }
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

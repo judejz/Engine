@@ -88,7 +88,7 @@ void TestNetworkAddRouteParcel()
         std::cout << "TestNetworkAddRouteParcel netsysServiceR_ is nullptr" << std::endl;
         return;
     }
-    nmd::RouteInfoParcel routeInfoParcel = {"", "", "", 1500};
+    nmd::RouteInfoParcel routeInfoParcel = { "", "", "", 1500 };
     netsysServiceR_->NetworkCreatePhysical(NETID, nmd::NetworkPermission::PERMISSION_NONE);
     netsysServiceR_->NetworkAddInterface(NETID, "eth0");
     netsysServiceR_->NetworkAddRouteParcel(NETID, routeInfoParcel);
@@ -109,7 +109,7 @@ void TestNetWorkRemoveRouteParcel()
         std::cout << "TestNetworkRemoveRouteParcel netsysServiceR_ is nullptr" << std::endl;
         return;
     }
-    nmd::RouteInfoParcel routeInfoParcel = {"", "", "", 1500};
+    nmd::RouteInfoParcel routeInfoParcel = { "", "", "", 1500 };
     netsysServiceR_->NetworkCreatePhysical(NETID, nmd::NetworkPermission::PERMISSION_NONE);
     netsysServiceR_->NetworkAddInterface(NETID, "eth0");
     netsysServiceR_->NetworkRemoveRouteParcel(NETID, routeInfoParcel);
@@ -264,7 +264,7 @@ void TestGetFwmarkForNetwork()
         std::cout << " TestGetFwmakrForNetwork  netsysServiceR_ is nullptr" << std::endl;
         return;
     }
-    OHOS::nmd::MarkMaskParcel testFwmark = {0, 0};
+    OHOS::nmd::MarkMaskParcel testFwmark = { 0, 0 };
     int ret = netsysServiceR_->GetFwmarkForNetwork(NETID, testFwmark);
     NETNATIVE_LOGE("mark %{public}d,mask %{public}d,  ret=%{public}d", testFwmark.mark, testFwmark.mask, ret);
 }

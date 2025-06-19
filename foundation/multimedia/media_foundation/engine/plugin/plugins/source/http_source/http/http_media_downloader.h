@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef HISTREAMER_HTTP_MEDIA_DOWNLOADER_H
 #define HISTREAMER_HTTP_MEDIA_DOWNLOADER_H
 
@@ -52,13 +52,13 @@ private:
     std::shared_ptr<DownloadRequest> downloadRequest_;
     OSAL::Mutex mutex_;
     OSAL::ConditionVariable cvReadWrite_;
-    Callback* callback_ {nullptr};
-    StatusCallbackFunc statusCallback_ {nullptr};
-    bool aboveWaterline_ {false};
-    bool startedPlayStatus_ {false};
+    Callback* callback_ { nullptr };
+    StatusCallbackFunc statusCallback_ { nullptr };
+    bool aboveWaterline_ { false };
+    bool startedPlayStatus_ { false };
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif

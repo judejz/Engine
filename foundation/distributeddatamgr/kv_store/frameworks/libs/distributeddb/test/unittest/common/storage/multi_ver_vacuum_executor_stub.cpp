@@ -19,22 +19,19 @@
 
 using namespace DistributedDB;
 
-MultiVerVacuumExecutorStub::MultiVerVacuumExecutorStub(const DbScale &inScale, int timeCostEachCall)
+MultiVerVacuumExecutorStub::MultiVerVacuumExecutorStub(const DbScale& inScale, int timeCostEachCall)
     : dbScale_(inScale), timeCostEachCall_(timeCostEachCall), transactionOccupied_(false)
-{
-}
+{}
 
-MultiVerVacuumExecutorStub::~MultiVerVacuumExecutorStub()
-{
-}
+MultiVerVacuumExecutorStub::~MultiVerVacuumExecutorStub() {}
 
 bool MultiVerVacuumExecutorStub::IsTransactionOccupied()
 {
     return transactionOccupied_;
 }
 
-int MultiVerVacuumExecutorStub::GetVacuumAbleCommits(std::list<MultiVerCommitInfo> &leftBranchCommits,
-    std::list<MultiVerCommitInfo> &rightBranchCommits) const
+int MultiVerVacuumExecutorStub::GetVacuumAbleCommits(
+    std::list<MultiVerCommitInfo>& leftBranchCommits, std::list<MultiVerCommitInfo>& rightBranchCommits) const
 {
     std::this_thread::sleep_for(std::chrono::milliseconds(timeCostEachCall_));
     for (uint8_t i = dbScale_.left + dbScale_.right; i > dbScale_.right; i--) {
@@ -52,8 +49,8 @@ int MultiVerVacuumExecutorStub::GetVacuumAbleCommits(std::list<MultiVerCommitInf
     return E_OK;
 }
 
-int MultiVerVacuumExecutorStub::GetVacuumNeedRecordsByVersion(uint64_t version,
-    std::list<MultiVerRecordInfo> &vacuumNeedRecords)
+int MultiVerVacuumExecutorStub::GetVacuumNeedRecordsByVersion(
+    uint64_t version, std::list<MultiVerRecordInfo>& vacuumNeedRecords)
 {
     std::this_thread::sleep_for(std::chrono::milliseconds(timeCostEachCall_));
     for (uint8_t i = dbScale_.vacuumNeed; i > 0; i--) {
@@ -66,15 +63,15 @@ int MultiVerVacuumExecutorStub::GetVacuumNeedRecordsByVersion(uint64_t version,
     return E_OK;
 }
 
-int MultiVerVacuumExecutorStub::GetShadowRecordsOfClearTypeRecord(uint64_t version,
-    const std::vector<uint8_t> &hashKey, std::list<MultiVerRecordInfo> &shadowRecords)
+int MultiVerVacuumExecutorStub::GetShadowRecordsOfClearTypeRecord(
+    uint64_t version, const std::vector<uint8_t>& hashKey, std::list<MultiVerRecordInfo>& shadowRecords)
 {
     std::this_thread::sleep_for(std::chrono::milliseconds(timeCostEachCall_));
     return E_OK;
 }
 
-int MultiVerVacuumExecutorStub::GetShadowRecordsOfNonClearTypeRecord(uint64_t version,
-    const std::vector<uint8_t> &hashKey, std::list<MultiVerRecordInfo> &shadowRecords)
+int MultiVerVacuumExecutorStub::GetShadowRecordsOfNonClearTypeRecord(
+    uint64_t version, const std::vector<uint8_t>& hashKey, std::list<MultiVerRecordInfo>& shadowRecords)
 {
     std::this_thread::sleep_for(std::chrono::milliseconds(timeCostEachCall_));
     for (uint8_t i = dbScale_.shadow; i > 0; i--) {
@@ -108,19 +105,19 @@ int MultiVerVacuumExecutorStub::RollBackTransactionForVacuum()
     return E_OK;
 }
 
-int MultiVerVacuumExecutorStub::DeleteRecordTotally(uint64_t version, const std::vector<uint8_t> &hashKey)
+int MultiVerVacuumExecutorStub::DeleteRecordTotally(uint64_t version, const std::vector<uint8_t>& hashKey)
 {
     std::this_thread::sleep_for(std::chrono::milliseconds(timeCostEachCall_));
     return E_OK;
 }
 
-int MultiVerVacuumExecutorStub::MarkRecordAsVacuumDone(uint64_t version, const std::vector<uint8_t> &hashKey)
+int MultiVerVacuumExecutorStub::MarkRecordAsVacuumDone(uint64_t version, const std::vector<uint8_t>& hashKey)
 {
     std::this_thread::sleep_for(std::chrono::milliseconds(timeCostEachCall_));
     return E_OK;
 }
 
-int MultiVerVacuumExecutorStub::MarkCommitAsVacuumDone(const std::vector<uint8_t> &commitId)
+int MultiVerVacuumExecutorStub::MarkCommitAsVacuumDone(const std::vector<uint8_t>& commitId)
 {
     std::this_thread::sleep_for(std::chrono::milliseconds(timeCostEachCall_));
     return E_OK;

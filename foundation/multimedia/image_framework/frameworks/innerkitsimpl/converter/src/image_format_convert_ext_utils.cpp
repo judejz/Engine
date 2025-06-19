@@ -39,60 +39,64 @@ constexpr uint32_t BYTES_PER_PIXEL_RGB = 3;
 constexpr uint32_t BYTES_PER_PIXEL_RGBA = 4;
 constexpr uint32_t BYTES_PER_PIXEL_BGRA = 4;
 constexpr int32_t PIXEL_MAP_MAX_RAM_SIZE = 600 * 1024 * 1024;
-}
+} // namespace
 
 #undef LOG_TAG
 #define LOG_TAG "ImageFormatConvertExt"
 namespace OHOS {
 namespace Media {
-static bool RGB565ToNV12P010NoManual(const uint8_t *srcBuffer, const RGBDataInfo &imageSize,
-    uint8_t **destBuffer, size_t &destBufferSize)
+static bool RGB565ToNV12P010NoManual(
+    const uint8_t* srcBuffer, const RGBDataInfo& imageSize, uint8_t** destBuffer, size_t& destBufferSize)
 {
-    uint8_t *yu12Buffer = new (std::nothrow) uint8_t[destBufferSize / NUM_2];
+    uint8_t* yu12Buffer = new (std::nothrow) uint8_t[destBufferSize / NUM_2];
     if (yu12Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         return false;
     }
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
     converter.RGB565ToI420(srcBuffer, imageSize.width * NUM_2, yu12Buffer, imageSize.width,
         yu12Buffer + imageSize.width * imageSize.height, (imageSize.width + NUM_1) / NUM_2,
         yu12Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
         (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
+    uint16_t* I010Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         delete[] yu12Buffer;
         return false;
     }
     converter.I420ToI010(yu12Buffer, imageSize.width, yu12Buffer + imageSize.width * imageSize.height,
-        (imageSize.width + NUM_1) / NUM_2, yu12Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
-        (imageSize.width + NUM_1) / NUM_2, I010Buffer, imageSize.width, I010Buffer +
-        imageSize.width * imageSize.height, ((imageSize.width + NUM_1) / NUM_2),
+        (imageSize.width + NUM_1) / NUM_2,
+        yu12Buffer + imageSize.width * imageSize.height +
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+        (imageSize.width + NUM_1) / NUM_2, I010Buffer, imageSize.width, I010Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2),
         I010Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
         ((imageSize.width + NUM_1) / NUM_2), imageSize.width, imageSize.height);
-    uint16_t *P010Buffer = reinterpret_cast<uint16_t *>(*destBuffer);
+    uint16_t* P010Buffer = reinterpret_cast<uint16_t*>(*destBuffer);
     converter.I010ToP010(I010Buffer, imageSize.width, I010Buffer + imageSize.width * imageSize.height,
-        (imageSize.width + NUM_1) / NUM_2, I010Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
-        (imageSize.width + NUM_1) / NUM_2, P010Buffer, imageSize.width, P010Buffer + imageSize.width *
-        imageSize.height, ((imageSize.width + NUM_1) / NUM_2) * NUM_2, imageSize.width, imageSize.height);
+        (imageSize.width + NUM_1) / NUM_2,
+        I010Buffer + imageSize.width * imageSize.height +
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+        (imageSize.width + NUM_1) / NUM_2, P010Buffer, imageSize.width, P010Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2) * NUM_2, imageSize.width, imageSize.height);
     delete[] I010Buffer;
     delete[] yu12Buffer;
     return true;
 }
 
-bool ImageFormatConvertExtUtils::RGB565ToNV12P010(const uint8_t *srcBuffer, const RGBDataInfo &imageSize,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::RGB565ToNV12P010(const uint8_t* srcBuffer, const RGBDataInfo& imageSize,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (srcBuffer == nullptr || destBuffer == nullptr || imageSize.width < 0 || imageSize.height < 0) {
         IMAGE_LOGE("Input parameters not compliant!");
         return false;
     }
-    destBufferSize = static_cast<size_t>((imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2) * NUM_2) * NUM_2);
+    destBufferSize =
+        static_cast<size_t>((imageSize.width * imageSize.height +
+                                ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2) * NUM_2) *
+                            NUM_2);
     if (destBufferSize <= NUM_0 || destBufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("Invalid destination buffer size calculation!");
         return false;
@@ -112,54 +116,58 @@ bool ImageFormatConvertExtUtils::RGB565ToNV12P010(const uint8_t *srcBuffer, cons
     return true;
 }
 
-static bool RGB565ToNV21P010NoManual(const uint8_t *srcBuffer, const RGBDataInfo &imageSize,
-    uint8_t **destBuffer, size_t &destBufferSize)
+static bool RGB565ToNV21P010NoManual(
+    const uint8_t* srcBuffer, const RGBDataInfo& imageSize, uint8_t** destBuffer, size_t& destBufferSize)
 {
-    uint8_t *yu12Buffer = new (std::nothrow) uint8_t[destBufferSize / NUM_2];
+    uint8_t* yu12Buffer = new (std::nothrow) uint8_t[destBufferSize / NUM_2];
     if (yu12Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         return false;
     }
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
     converter.RGB565ToI420(srcBuffer, imageSize.width * NUM_2, yu12Buffer, imageSize.width,
         yu12Buffer + imageSize.width * imageSize.height, (imageSize.width + NUM_1) / NUM_2,
         yu12Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
         (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
+    uint16_t* I010Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         delete[] yu12Buffer;
         return false;
     }
     converter.I420ToI010(yu12Buffer, imageSize.width, yu12Buffer + imageSize.width * imageSize.height,
-        (imageSize.width + NUM_1) / NUM_2, yu12Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
-        (imageSize.width + NUM_1) / NUM_2, I010Buffer, imageSize.width,
-        I010Buffer + imageSize.width * imageSize.height, ((imageSize.width + NUM_1) / NUM_2),
+        (imageSize.width + NUM_1) / NUM_2,
+        yu12Buffer + imageSize.width * imageSize.height +
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+        (imageSize.width + NUM_1) / NUM_2, I010Buffer, imageSize.width, I010Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2),
         I010Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
         ((imageSize.width + NUM_1) / NUM_2), imageSize.width, imageSize.height);
-    uint16_t *P010Buffer = reinterpret_cast<uint16_t *>(*destBuffer);
-    converter.I010ToP010(I010Buffer, imageSize.width, I010Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2), (imageSize.width + NUM_1) / NUM_2,
-        I010Buffer + imageSize.width * imageSize.height, (imageSize.width + NUM_1) / NUM_2, P010Buffer,
-        imageSize.width, P010Buffer + imageSize.width * imageSize.height, ((imageSize.width + NUM_1) / NUM_2) * NUM_2,
-        imageSize.width, imageSize.height);
+    uint16_t* P010Buffer = reinterpret_cast<uint16_t*>(*destBuffer);
+    converter.I010ToP010(I010Buffer, imageSize.width,
+        I010Buffer + imageSize.width * imageSize.height +
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+        (imageSize.width + NUM_1) / NUM_2, I010Buffer + imageSize.width * imageSize.height,
+        (imageSize.width + NUM_1) / NUM_2, P010Buffer, imageSize.width, P010Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2) * NUM_2, imageSize.width, imageSize.height);
     delete[] I010Buffer;
     delete[] yu12Buffer;
     return true;
 }
 
-bool ImageFormatConvertExtUtils::RGB565ToNV21P010(const uint8_t *srcBuffer, const RGBDataInfo &imageSize,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::RGB565ToNV21P010(const uint8_t* srcBuffer, const RGBDataInfo& imageSize,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (srcBuffer == nullptr || destBuffer == nullptr || imageSize.width < 0 || imageSize.height < 0) {
         IMAGE_LOGE("Input parameters not compliant!");
         return false;
     }
-    destBufferSize = static_cast<size_t>((imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2) * NUM_2) * NUM_2);
+    destBufferSize =
+        static_cast<size_t>((imageSize.width * imageSize.height +
+                                ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2) * NUM_2) *
+                            NUM_2);
     if (destBufferSize <= NUM_0 || destBufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("Invalid destination buffer size calculation!");
         return false;
@@ -179,8 +187,8 @@ bool ImageFormatConvertExtUtils::RGB565ToNV21P010(const uint8_t *srcBuffer, cons
     return true;
 }
 
-bool ImageFormatConvertExtUtils::RGBAToNV12P010(const uint8_t *srcBuffer, const RGBDataInfo &imageSize,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::RGBAToNV12P010(const uint8_t* srcBuffer, const RGBDataInfo& imageSize,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (srcBuffer == nullptr || destBuffer == nullptr || imageSize.width < NUM_0 || imageSize.height < NUM_0) {
         return false;
@@ -197,43 +205,44 @@ bool ImageFormatConvertExtUtils::RGBAToNV12P010(const uint8_t *srcBuffer, const 
         IMAGE_LOGE("apply space for dest buffer failed!");
         return false;
     }
-    uint8_t *i420Buffer = new (std::nothrow) uint8_t[destBufferSize / NUM_2];
+    uint8_t* i420Buffer = new (std::nothrow) uint8_t[destBufferSize / NUM_2];
     if (i420Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         return false;
     }
-    uint8_t *i420Y = i420Buffer;
-    uint8_t *i420U = i420Buffer + imageSize.width * imageSize.height;
-    uint8_t *i420V = i420Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    converter.ABGRToI420(srcBuffer, NUM_4 * imageSize.width, i420Y, imageSize.width, i420U, (imageSize.width +
-        NUM_1) / NUM_2, i420V, (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
+    uint8_t* i420Y = i420Buffer;
+    uint8_t* i420U = i420Buffer + imageSize.width * imageSize.height;
+    uint8_t* i420V = i420Buffer + imageSize.width * imageSize.height +
+                     ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    converter.ABGRToI420(srcBuffer, NUM_4 * imageSize.width, i420Y, imageSize.width, i420U,
+        (imageSize.width + NUM_1) / NUM_2, i420V, (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
+    uint16_t* I010Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         delete[] i420Buffer;
         return false;
     }
-    converter.I420ToI010(i420Y, imageSize.width, i420U, (imageSize.width + NUM_1) / NUM_2,
-        i420V, (imageSize.width + NUM_1) / NUM_2, I010Buffer, imageSize.width,
-        I010Buffer + imageSize.width * imageSize.height, ((imageSize.width + NUM_1) / NUM_2),
+    converter.I420ToI010(i420Y, imageSize.width, i420U, (imageSize.width + NUM_1) / NUM_2, i420V,
+        (imageSize.width + NUM_1) / NUM_2, I010Buffer, imageSize.width, I010Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2),
         I010Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
         ((imageSize.width + NUM_1) / NUM_2), imageSize.width, imageSize.height);
-    uint16_t *P010Buffer = reinterpret_cast<uint16_t *>(*destBuffer);
+    uint16_t* P010Buffer = reinterpret_cast<uint16_t*>(*destBuffer);
     converter.I010ToP010(I010Buffer, imageSize.width, I010Buffer + imageSize.width * imageSize.height,
-        (imageSize.width + NUM_1) / NUM_2, I010Buffer + imageSize.width * imageSize.height + ((imageSize.width +
-        NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2), (imageSize.width + NUM_1) / NUM_2, P010Buffer,
-        imageSize.width, P010Buffer + imageSize.width * imageSize.height, ((imageSize.width + NUM_1) / NUM_2) * NUM_2,
-        imageSize.width, imageSize.height);
+        (imageSize.width + NUM_1) / NUM_2,
+        I010Buffer + imageSize.width * imageSize.height +
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+        (imageSize.width + NUM_1) / NUM_2, P010Buffer, imageSize.width, P010Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2) * NUM_2, imageSize.width, imageSize.height);
     delete[] I010Buffer;
     delete[] i420Buffer;
     return true;
 }
 
-bool ImageFormatConvertExtUtils::RGBAToNV21P010(const uint8_t *srcBuffer, const RGBDataInfo &imageSize,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::RGBAToNV21P010(const uint8_t* srcBuffer, const RGBDataInfo& imageSize,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (srcBuffer == nullptr || destBuffer == nullptr || imageSize.width < NUM_0 || imageSize.height < NUM_0) {
         return false;
@@ -245,160 +254,56 @@ bool ImageFormatConvertExtUtils::RGBAToNV21P010(const uint8_t *srcBuffer, const 
         IMAGE_LOGE("Invalid destination buffer size calculation!");
         return false;
     }
-    uint8_t *i420Buffer = new (std::nothrow) uint8_t[destBufferSize / NUM_2];
+    uint8_t* i420Buffer = new (std::nothrow) uint8_t[destBufferSize / NUM_2];
     if (i420Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         return false;
     }
-    uint8_t *i420Y = i420Buffer;
-    uint8_t *i420U = i420Buffer + imageSize.width * imageSize.height;
-    uint8_t *i420V = i420Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    converter.ABGRToI420(srcBuffer, NUM_4 * imageSize.width, i420Y, imageSize.width, i420U, (imageSize.width +
-        NUM_1) / NUM_2, i420V, (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
+    uint8_t* i420Y = i420Buffer;
+    uint8_t* i420U = i420Buffer + imageSize.width * imageSize.height;
+    uint8_t* i420V = i420Buffer + imageSize.width * imageSize.height +
+                     ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    converter.ABGRToI420(srcBuffer, NUM_4 * imageSize.width, i420Y, imageSize.width, i420U,
+        (imageSize.width + NUM_1) / NUM_2, i420V, (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
+    uint16_t* I010Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         delete[] i420Buffer;
         return false;
     }
-    converter.I420ToI010(i420Y, imageSize.width, i420U, (imageSize.width + NUM_1) / NUM_2,
-        i420V, (imageSize.width + NUM_1) / NUM_2, I010Buffer, imageSize.width,
-        I010Buffer + imageSize.width * imageSize.height, ((imageSize.width + NUM_1) / NUM_2),
+    converter.I420ToI010(i420Y, imageSize.width, i420U, (imageSize.width + NUM_1) / NUM_2, i420V,
+        (imageSize.width + NUM_1) / NUM_2, I010Buffer, imageSize.width, I010Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2),
         I010Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
         ((imageSize.width + NUM_1) / NUM_2), imageSize.width, imageSize.height);
     *destBuffer = new (std::nothrow) uint8_t[destBufferSize]();
     if (*destBuffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         return false;
     }
-    uint16_t *P010Buffer = reinterpret_cast<uint16_t *>(*destBuffer);
-    converter.I010ToP010(I010Buffer, imageSize.width, I010Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2), (imageSize.width + NUM_1) / NUM_2,
-        I010Buffer + imageSize.width * imageSize.height, (imageSize.width + NUM_1) / NUM_2, P010Buffer,
-        imageSize.width, P010Buffer + imageSize.width * imageSize.height, ((imageSize.width + NUM_1) / NUM_2) * NUM_2,
-        imageSize.width, imageSize.height);
-    delete[] I010Buffer;
-    delete[] i420Buffer;
-    return true;
-}
-
-bool ImageFormatConvertExtUtils::BGRAToNV12P010(const uint8_t *srcBuffer, const RGBDataInfo &imageSize,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
-{
-    if (srcBuffer == nullptr || destBuffer == nullptr || imageSize.width < 0 || imageSize.height < 0) {
-        return false;
-    }
-    size_t destPlaneSizeY = imageSize.width * imageSize.height;
-    size_t srcPlaneSizeUV = ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
-    destBufferSize = static_cast<size_t>((destPlaneSizeY + srcPlaneSizeUV * NUM_2) * NUM_2);
-    if (destBufferSize <= NUM_0 || destBufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
-        IMAGE_LOGE("Invalid destination buffer size calculation!");
-        return false;
-    }
-    *destBuffer = new (std::nothrow) uint8_t[destBufferSize]();
-    if (*destBuffer == nullptr) {
-        IMAGE_LOGE("apply space for dest buffer failed!");
-        return false;
-    }
-    uint8_t *i420Buffer = new (std::nothrow) uint8_t[destBufferSize / NUM_2];
-    if (i420Buffer == nullptr) {
-        IMAGE_LOGE("apply space for dest buffer failed!");
-        return false;
-    }
-    uint8_t *i420Y = i420Buffer;
-    uint8_t *i420U = i420Buffer + imageSize.width * imageSize.height;
-    uint8_t *i420V = i420Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    converter.ARGBToI420(srcBuffer, imageSize.width * NUM_4, i420Y, imageSize.width, i420U, (imageSize.width +
-        NUM_1) / NUM_2, i420V, (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
-    if (I010Buffer == nullptr) {
-        IMAGE_LOGE("apply space for dest buffer failed!");
-        delete[] i420Buffer;
-        return false;
-    }
-    converter.I420ToI010(i420Y, imageSize.width, i420U, (imageSize.width + NUM_1) / NUM_2,
-        i420V, (imageSize.width + NUM_1) / NUM_2, I010Buffer, imageSize.width,
-        I010Buffer + imageSize.width * imageSize.height, ((imageSize.width + NUM_1) / NUM_2),
+    uint16_t* P010Buffer = reinterpret_cast<uint16_t*>(*destBuffer);
+    converter.I010ToP010(I010Buffer, imageSize.width,
         I010Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
-        ((imageSize.width + NUM_1) / NUM_2), imageSize.width, imageSize.height);
-    uint16_t *P010Buffer = reinterpret_cast<uint16_t *>(*destBuffer);
-    converter.I010ToP010(I010Buffer, imageSize.width, I010Buffer + imageSize.width * imageSize.height,
-        (imageSize.width + NUM_1) / NUM_2, I010Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
-        (imageSize.width + NUM_1) / NUM_2, P010Buffer, imageSize.width, P010Buffer + imageSize.width *
-        imageSize.height, ((imageSize.width + NUM_1) / NUM_2) * NUM_2, imageSize.width, imageSize.height);
-    delete[] I010Buffer;
-    delete[] i420Buffer;
-    return true;
-}
-
-bool ImageFormatConvertExtUtils::BGRAToNV21P010(const uint8_t *srcBuffer, const RGBDataInfo &imageSize,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
-{
-    if (srcBuffer == nullptr || destBuffer == nullptr || imageSize.width < 0 || imageSize.height < 0) {
-        return false;
-    }
-    size_t destPlaneSizeY = imageSize.width * imageSize.height;
-    size_t srcPlaneSizeUV = ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
-    destBufferSize = static_cast<size_t>((destPlaneSizeY + srcPlaneSizeUV * NUM_2) * NUM_2);
-    if (destBufferSize <= NUM_0 || destBufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
-        IMAGE_LOGE("Invalid destination buffer size calculation!");
-        return false;
-    }
-    *destBuffer = new (std::nothrow) uint8_t[destBufferSize]();
-    if (*destBuffer == nullptr) {
-        IMAGE_LOGE("apply space for dest buffer failed!");
-        return false;
-    }
-    uint8_t *i420Buffer = new (std::nothrow) uint8_t[destBufferSize / NUM_2];
-    if (i420Buffer == nullptr) {
-        IMAGE_LOGE("apply space for dest buffer failed!");
-        return false;
-    }
-    uint8_t *i420Y = i420Buffer;
-    uint8_t *i420U = i420Buffer + imageSize.width * imageSize.height;
-    uint8_t *i420V = i420Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    converter.ARGBToI420(srcBuffer, imageSize.width * NUM_4, i420Y, imageSize.width, i420U, (imageSize.width +
-        NUM_1) / NUM_2, i420V, (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
-    if (I010Buffer == nullptr) {
-        IMAGE_LOGE("apply space for dest buffer failed!");
-        delete[] i420Buffer;
-        return false;
-    }
-    converter.I420ToI010(i420Y, imageSize.width, i420U, (imageSize.width + NUM_1) / NUM_2,
-        i420V, (imageSize.width + NUM_1) / NUM_2, I010Buffer, imageSize.width,
-        I010Buffer + imageSize.width * imageSize.height, ((imageSize.width + NUM_1) / NUM_2),
-        I010Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
-        ((imageSize.width + NUM_1) / NUM_2), imageSize.width, imageSize.height);
-    uint16_t *P010Buffer = reinterpret_cast<uint16_t *>(*destBuffer);
-    converter.I010ToP010(I010Buffer, imageSize.width, I010Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
         (imageSize.width + NUM_1) / NUM_2, I010Buffer + imageSize.width * imageSize.height,
-        (imageSize.width + NUM_1) / NUM_2, P010Buffer, imageSize.width, P010Buffer + imageSize.width *
-        imageSize.height, ((imageSize.width + NUM_1) / NUM_2) * NUM_2, imageSize.width, imageSize.height);
+        (imageSize.width + NUM_1) / NUM_2, P010Buffer, imageSize.width, P010Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2) * NUM_2, imageSize.width, imageSize.height);
     delete[] I010Buffer;
     delete[] i420Buffer;
     return true;
 }
 
-bool ImageFormatConvertExtUtils::RGBToNV12P010(const uint8_t *srcBuffer, const RGBDataInfo &imageSize,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::BGRAToNV12P010(const uint8_t* srcBuffer, const RGBDataInfo& imageSize,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
-    if (srcBuffer == nullptr || destBuffer == nullptr || imageSize.width < NUM_0 || imageSize.height < NUM_0) {
+    if (srcBuffer == nullptr || destBuffer == nullptr || imageSize.width < 0 || imageSize.height < 0) {
         return false;
     }
-    destBufferSize = static_cast<size_t>((imageSize.width * imageSize.height +
-        (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2 * NUM_2) * NUM_2);
+    size_t destPlaneSizeY = imageSize.width * imageSize.height;
+    size_t srcPlaneSizeUV = ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
+    destBufferSize = static_cast<size_t>((destPlaneSizeY + srcPlaneSizeUV * NUM_2) * NUM_2);
     if (destBufferSize <= NUM_0 || destBufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("Invalid destination buffer size calculation!");
         return false;
@@ -408,90 +313,208 @@ bool ImageFormatConvertExtUtils::RGBToNV12P010(const uint8_t *srcBuffer, const R
         IMAGE_LOGE("apply space for dest buffer failed!");
         return false;
     }
-    uint8_t *yu12Buffer(new (std::nothrow) uint8_t[imageSize.width * imageSize.height +
-        (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2 * NUM_2]());
-    if (yu12Buffer == nullptr) {
-        IMAGE_LOGE("apply space for I420 buffer failed!");
-        return false;
-    }
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    converter.RGB24ToI420(srcBuffer, imageSize.width * NUM_3, yu12Buffer, imageSize.width, yu12Buffer +
-        imageSize.width * imageSize.height, (imageSize.width + NUM_1) / NUM_2, yu12Buffer + imageSize.width *
-        imageSize.height + (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2,
-        (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
-    uint16_t *I420Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
-    if (I420Buffer == nullptr) {
+    uint8_t* i420Buffer = new (std::nothrow) uint8_t[destBufferSize / NUM_2];
+    if (i420Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
-        delete[] yu12Buffer;
         return false;
     }
-    converter.I420ToI010(yu12Buffer, imageSize.width, yu12Buffer + imageSize.width * imageSize.height,
-        (imageSize.width + NUM_1) / NUM_2, yu12Buffer + imageSize.width * imageSize.height +
-        (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2,
-        (imageSize.width + NUM_1) / NUM_2, I420Buffer, imageSize.width,
-        I420Buffer + imageSize.width * imageSize.height, ((imageSize.width + NUM_1) / NUM_2),
-        I420Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+    uint8_t* i420Y = i420Buffer;
+    uint8_t* i420U = i420Buffer + imageSize.width * imageSize.height;
+    uint8_t* i420V = i420Buffer + imageSize.width * imageSize.height +
+                     ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    converter.ARGBToI420(srcBuffer, imageSize.width * NUM_4, i420Y, imageSize.width, i420U,
+        (imageSize.width + NUM_1) / NUM_2, i420V, (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
+    uint16_t* I010Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
+    if (I010Buffer == nullptr) {
+        IMAGE_LOGE("apply space for dest buffer failed!");
+        delete[] i420Buffer;
+        return false;
+    }
+    converter.I420ToI010(i420Y, imageSize.width, i420U, (imageSize.width + NUM_1) / NUM_2, i420V,
+        (imageSize.width + NUM_1) / NUM_2, I010Buffer, imageSize.width, I010Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2),
+        I010Buffer + imageSize.width * imageSize.height +
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
         ((imageSize.width + NUM_1) / NUM_2), imageSize.width, imageSize.height);
-    uint16_t *P010Buffer = reinterpret_cast<uint16_t *>(*destBuffer);
-    converter.I010ToP010(I420Buffer, imageSize.width, I420Buffer + imageSize.width * imageSize.height,
-        (imageSize.width + NUM_1) / NUM_2, I420Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
-        (imageSize.width + NUM_1) / NUM_2, P010Buffer, imageSize.width, P010Buffer + imageSize.width *
-        imageSize.height, ((imageSize.width + NUM_1) / NUM_2) * NUM_2, imageSize.width, imageSize.height);
-    delete[] yu12Buffer;
-    delete[] I420Buffer;
+    uint16_t* P010Buffer = reinterpret_cast<uint16_t*>(*destBuffer);
+    converter.I010ToP010(I010Buffer, imageSize.width, I010Buffer + imageSize.width * imageSize.height,
+        (imageSize.width + NUM_1) / NUM_2,
+        I010Buffer + imageSize.width * imageSize.height +
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+        (imageSize.width + NUM_1) / NUM_2, P010Buffer, imageSize.width, P010Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2) * NUM_2, imageSize.width, imageSize.height);
+    delete[] I010Buffer;
+    delete[] i420Buffer;
     return true;
 }
 
-static bool RGBToNV21P010NoManual(const uint8_t *srcBuffer, const RGBDataInfo &imageSize,
-    uint8_t **destBuffer, size_t &destBufferSize)
+bool ImageFormatConvertExtUtils::BGRAToNV21P010(const uint8_t* srcBuffer, const RGBDataInfo& imageSize,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
-    uint8_t *yu12Buffer(new (std::nothrow) uint8_t[imageSize.width * imageSize.height +
-        (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2 * NUM_2]());
+    if (srcBuffer == nullptr || destBuffer == nullptr || imageSize.width < 0 || imageSize.height < 0) {
+        return false;
+    }
+    size_t destPlaneSizeY = imageSize.width * imageSize.height;
+    size_t srcPlaneSizeUV = ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
+    destBufferSize = static_cast<size_t>((destPlaneSizeY + srcPlaneSizeUV * NUM_2) * NUM_2);
+    if (destBufferSize <= NUM_0 || destBufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
+        IMAGE_LOGE("Invalid destination buffer size calculation!");
+        return false;
+    }
+    *destBuffer = new (std::nothrow) uint8_t[destBufferSize]();
+    if (*destBuffer == nullptr) {
+        IMAGE_LOGE("apply space for dest buffer failed!");
+        return false;
+    }
+    uint8_t* i420Buffer = new (std::nothrow) uint8_t[destBufferSize / NUM_2];
+    if (i420Buffer == nullptr) {
+        IMAGE_LOGE("apply space for dest buffer failed!");
+        return false;
+    }
+    uint8_t* i420Y = i420Buffer;
+    uint8_t* i420U = i420Buffer + imageSize.width * imageSize.height;
+    uint8_t* i420V = i420Buffer + imageSize.width * imageSize.height +
+                     ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    converter.ARGBToI420(srcBuffer, imageSize.width * NUM_4, i420Y, imageSize.width, i420U,
+        (imageSize.width + NUM_1) / NUM_2, i420V, (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
+    uint16_t* I010Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
+    if (I010Buffer == nullptr) {
+        IMAGE_LOGE("apply space for dest buffer failed!");
+        delete[] i420Buffer;
+        return false;
+    }
+    converter.I420ToI010(i420Y, imageSize.width, i420U, (imageSize.width + NUM_1) / NUM_2, i420V,
+        (imageSize.width + NUM_1) / NUM_2, I010Buffer, imageSize.width, I010Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2),
+        I010Buffer + imageSize.width * imageSize.height +
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+        ((imageSize.width + NUM_1) / NUM_2), imageSize.width, imageSize.height);
+    uint16_t* P010Buffer = reinterpret_cast<uint16_t*>(*destBuffer);
+    converter.I010ToP010(I010Buffer, imageSize.width,
+        I010Buffer + imageSize.width * imageSize.height +
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+        (imageSize.width + NUM_1) / NUM_2, I010Buffer + imageSize.width * imageSize.height,
+        (imageSize.width + NUM_1) / NUM_2, P010Buffer, imageSize.width, P010Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2) * NUM_2, imageSize.width, imageSize.height);
+    delete[] I010Buffer;
+    delete[] i420Buffer;
+    return true;
+}
+
+bool ImageFormatConvertExtUtils::RGBToNV12P010(const uint8_t* srcBuffer, const RGBDataInfo& imageSize,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+{
+    if (srcBuffer == nullptr || destBuffer == nullptr || imageSize.width < NUM_0 || imageSize.height < NUM_0) {
+        return false;
+    }
+    destBufferSize =
+        static_cast<size_t>((imageSize.width * imageSize.height +
+                                (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2 * NUM_2) *
+                            NUM_2);
+    if (destBufferSize <= NUM_0 || destBufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
+        IMAGE_LOGE("Invalid destination buffer size calculation!");
+        return false;
+    }
+    *destBuffer = new (std::nothrow) uint8_t[destBufferSize]();
+    if (*destBuffer == nullptr) {
+        IMAGE_LOGE("apply space for dest buffer failed!");
+        return false;
+    }
+    uint8_t* yu12Buffer(
+        new (std::nothrow) uint8_t[imageSize.width * imageSize.height +
+                                   (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2 * NUM_2]());
     if (yu12Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
         return false;
     }
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
     converter.RGB24ToI420(srcBuffer, imageSize.width * NUM_3, yu12Buffer, imageSize.width,
         yu12Buffer + imageSize.width * imageSize.height, (imageSize.width + NUM_1) / NUM_2,
         yu12Buffer + imageSize.width * imageSize.height +
-        (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2,
+            (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2,
         (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
-    uint16_t *I420Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
+    uint16_t* I420Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         delete[] yu12Buffer;
         return false;
     }
     converter.I420ToI010(yu12Buffer, imageSize.width, yu12Buffer + imageSize.width * imageSize.height,
-        (imageSize.width + NUM_1) / NUM_2, yu12Buffer + imageSize.width * imageSize.height +
-        (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2,
-        (imageSize.width + NUM_1) / NUM_2, I420Buffer, imageSize.width,
-        I420Buffer + imageSize.width * imageSize.height, ((imageSize.width + NUM_1) / NUM_2),
+        (imageSize.width + NUM_1) / NUM_2,
+        yu12Buffer + imageSize.width * imageSize.height +
+            (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2,
+        (imageSize.width + NUM_1) / NUM_2, I420Buffer, imageSize.width, I420Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2),
         I420Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
         ((imageSize.width + NUM_1) / NUM_2), imageSize.width, imageSize.height);
-    uint16_t *P010Buffer = reinterpret_cast<uint16_t *>(*destBuffer);
-    converter.I010ToP010(I420Buffer, imageSize.width, I420Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
-        (imageSize.width + NUM_1) / NUM_2, I420Buffer + imageSize.width * imageSize.height,
-        (imageSize.width + NUM_1) / NUM_2, P010Buffer, imageSize.width, P010Buffer + imageSize.width *
-        imageSize.height, ((imageSize.width + NUM_1) / NUM_2) * NUM_2, imageSize.width, imageSize.height);
+    uint16_t* P010Buffer = reinterpret_cast<uint16_t*>(*destBuffer);
+    converter.I010ToP010(I420Buffer, imageSize.width, I420Buffer + imageSize.width * imageSize.height,
+        (imageSize.width + NUM_1) / NUM_2,
+        I420Buffer + imageSize.width * imageSize.height +
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+        (imageSize.width + NUM_1) / NUM_2, P010Buffer, imageSize.width, P010Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2) * NUM_2, imageSize.width, imageSize.height);
     delete[] yu12Buffer;
     delete[] I420Buffer;
     return true;
 }
 
-bool ImageFormatConvertExtUtils::RGBToNV21P010(const uint8_t *srcBuffer, const RGBDataInfo &imageSize,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+static bool RGBToNV21P010NoManual(
+    const uint8_t* srcBuffer, const RGBDataInfo& imageSize, uint8_t** destBuffer, size_t& destBufferSize)
+{
+    uint8_t* yu12Buffer(
+        new (std::nothrow) uint8_t[imageSize.width * imageSize.height +
+                                   (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2 * NUM_2]());
+    if (yu12Buffer == nullptr) {
+        IMAGE_LOGE("apply space for I420 buffer failed!");
+        return false;
+    }
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    converter.RGB24ToI420(srcBuffer, imageSize.width * NUM_3, yu12Buffer, imageSize.width,
+        yu12Buffer + imageSize.width * imageSize.height, (imageSize.width + NUM_1) / NUM_2,
+        yu12Buffer + imageSize.width * imageSize.height +
+            (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2,
+        (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
+    uint16_t* I420Buffer = new (std::nothrow) uint16_t[destBufferSize / NUM_2];
+    if (I420Buffer == nullptr) {
+        IMAGE_LOGE("apply space for dest buffer failed!");
+        delete[] yu12Buffer;
+        return false;
+    }
+    converter.I420ToI010(yu12Buffer, imageSize.width, yu12Buffer + imageSize.width * imageSize.height,
+        (imageSize.width + NUM_1) / NUM_2,
+        yu12Buffer + imageSize.width * imageSize.height +
+            (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2,
+        (imageSize.width + NUM_1) / NUM_2, I420Buffer, imageSize.width, I420Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2),
+        I420Buffer + imageSize.width * imageSize.height +
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+        ((imageSize.width + NUM_1) / NUM_2), imageSize.width, imageSize.height);
+    uint16_t* P010Buffer = reinterpret_cast<uint16_t*>(*destBuffer);
+    converter.I010ToP010(I420Buffer, imageSize.width,
+        I420Buffer + imageSize.width * imageSize.height +
+            ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2),
+        (imageSize.width + NUM_1) / NUM_2, I420Buffer + imageSize.width * imageSize.height,
+        (imageSize.width + NUM_1) / NUM_2, P010Buffer, imageSize.width, P010Buffer + imageSize.width * imageSize.height,
+        ((imageSize.width + NUM_1) / NUM_2) * NUM_2, imageSize.width, imageSize.height);
+    delete[] yu12Buffer;
+    delete[] I420Buffer;
+    return true;
+}
+
+bool ImageFormatConvertExtUtils::RGBToNV21P010(const uint8_t* srcBuffer, const RGBDataInfo& imageSize,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (srcBuffer == nullptr || destBuffer == nullptr || imageSize.width < NUM_0 || imageSize.height < NUM_0) {
         return false;
     }
-    destBufferSize = static_cast<size_t>((imageSize.width * imageSize.height +
-        (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2 * NUM_2) * NUM_2);
+    destBufferSize =
+        static_cast<size_t>((imageSize.width * imageSize.height +
+                                (imageSize.width + NUM_1) / NUM_2 * (imageSize.height + NUM_1) / NUM_2 * NUM_2) *
+                            NUM_2);
     if (destBufferSize <= NUM_0 || destBufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("Invalid destination buffer size calculation!");
         return false;
@@ -511,38 +534,40 @@ bool ImageFormatConvertExtUtils::RGBToNV21P010(const uint8_t *srcBuffer, const R
     return true;
 }
 
-static bool RGBA1010102ToNV12NoManual(const uint8_t *srcBuffer, const RGBDataInfo &imageSize, uint8_t **destBuffer)
+static bool RGBA1010102ToNV12NoManual(const uint8_t* srcBuffer, const RGBDataInfo& imageSize, uint8_t** destBuffer)
 {
-    uint8_t *i420Buffer = new (std::nothrow) uint8_t[imageSize.width * imageSize.height +
-        (((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2)) * NUM_2];
+    uint8_t* i420Buffer = new (std::nothrow)
+        uint8_t[imageSize.width * imageSize.height +
+                (((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2)) * NUM_2];
     if (i420Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         return false;
     }
-    uint8_t *i420Y = i420Buffer;
-    uint8_t *i420U = i420Buffer + imageSize.width * imageSize.height;
-    uint8_t *i420V = i420Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);;
-    uint8_t *nv12Y = *destBuffer;
-    uint8_t *nv12UV = *destBuffer + imageSize.width * imageSize.height;
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
+    uint8_t* i420Y = i420Buffer;
+    uint8_t* i420U = i420Buffer + imageSize.width * imageSize.height;
+    uint8_t* i420V = i420Buffer + imageSize.width * imageSize.height +
+                     ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
+    ;
+    uint8_t* nv12Y = *destBuffer;
+    uint8_t* nv12UV = *destBuffer + imageSize.width * imageSize.height;
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
     size_t RGBABufferSize = static_cast<size_t>(imageSize.width * imageSize.height * BYTES_PER_PIXEL_RGBA);
     if (RGBABufferSize == 0 || RGBABufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("Invalid destination buffer size is 0!");
         delete[] i420Buffer;
         return false;
     }
-    uint8_t *RGBABuffer = nullptr;
+    uint8_t* RGBABuffer = nullptr;
     RGBABuffer = new (std::nothrow) uint8_t[RGBABufferSize]();
     if (RGBABuffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for destination buffer failed!");
         delete[] i420Buffer;
         return false;
     }
-    converter.AR30ToARGB(srcBuffer, NUM_4 * imageSize.width, RGBABuffer, NUM_4 * imageSize.width,
-        imageSize.width, imageSize.height);
-    converter.ABGRToI420(RGBABuffer, NUM_4 * imageSize.width, i420Y, imageSize.width, i420U, (imageSize.width +
-        NUM_1) / NUM_2, i420V, (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
+    converter.AR30ToARGB(
+        srcBuffer, NUM_4 * imageSize.width, RGBABuffer, NUM_4 * imageSize.width, imageSize.width, imageSize.height);
+    converter.ABGRToI420(RGBABuffer, NUM_4 * imageSize.width, i420Y, imageSize.width, i420U,
+        (imageSize.width + NUM_1) / NUM_2, i420V, (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
     converter.I420ToNV12(i420Y, imageSize.width, i420U, (imageSize.width + NUM_1) / NUM_2, i420V,
         (imageSize.width + NUM_1) / NUM_2, nv12Y, imageSize.width, nv12UV, (imageSize.width + NUM_1) / NUM_2 * NUM_2,
         imageSize.width, imageSize.height);
@@ -551,8 +576,8 @@ static bool RGBA1010102ToNV12NoManual(const uint8_t *srcBuffer, const RGBDataInf
     return true;
 }
 
-bool ImageFormatConvertExtUtils::RGBA1010102ToNV12(const uint8_t *srcBuffer, const RGBDataInfo &imageSize,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::RGBA1010102ToNV12(const uint8_t* srcBuffer, const RGBDataInfo& imageSize,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (srcBuffer == nullptr || destBuffer == nullptr || imageSize.width < NUM_0 || imageSize.height < NUM_0) {
         return false;
@@ -579,39 +604,39 @@ bool ImageFormatConvertExtUtils::RGBA1010102ToNV12(const uint8_t *srcBuffer, con
     return true;
 }
 
-static bool RGBA1010102ToNV21NoManual(const uint8_t *srcBuffer, const RGBDataInfo &imageSize, uint8_t **destBuffer)
+static bool RGBA1010102ToNV21NoManual(const uint8_t* srcBuffer, const RGBDataInfo& imageSize, uint8_t** destBuffer)
 {
-    uint8_t *i420Buffer = new (std::nothrow) uint8_t[imageSize.width * imageSize.height +
-        (((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2)) * NUM_2];
+    uint8_t* i420Buffer = new (std::nothrow)
+        uint8_t[imageSize.width * imageSize.height +
+                (((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2)) * NUM_2];
     if (i420Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         return false;
     }
-    uint8_t *i420Y = i420Buffer;
-    uint8_t *i420U = i420Buffer + imageSize.width * imageSize.height;
-    uint8_t *i420V = i420Buffer + imageSize.width * imageSize.height +
-        ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
-    uint8_t *nv21Y = *destBuffer;
-    uint8_t *nv21VU = *destBuffer + imageSize.width * imageSize.height;
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
+    uint8_t* i420Y = i420Buffer;
+    uint8_t* i420U = i420Buffer + imageSize.width * imageSize.height;
+    uint8_t* i420V = i420Buffer + imageSize.width * imageSize.height +
+                     ((imageSize.width + NUM_1) / NUM_2) * ((imageSize.height + NUM_1) / NUM_2);
+    uint8_t* nv21Y = *destBuffer;
+    uint8_t* nv21VU = *destBuffer + imageSize.width * imageSize.height;
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
     size_t RGBABufferSize = static_cast<size_t>(imageSize.width * imageSize.height * BYTES_PER_PIXEL_RGBA);
     if (RGBABufferSize == 0 || RGBABufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("Invalid destination buffer size is 0!");
         delete[] i420Buffer;
         return false;
     }
-    uint8_t *RGBABuffer = nullptr;
+    uint8_t* RGBABuffer = nullptr;
     RGBABuffer = new (std::nothrow) uint8_t[RGBABufferSize]();
     if (RGBABuffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for destination buffer failed!");
         delete[] i420Buffer;
         return false;
     }
-    converter.AR30ToARGB(srcBuffer, NUM_4 * imageSize.width, RGBABuffer, NUM_4 * imageSize.width,
-        imageSize.width, imageSize.height);
+    converter.AR30ToARGB(
+        srcBuffer, NUM_4 * imageSize.width, RGBABuffer, NUM_4 * imageSize.width, imageSize.width, imageSize.height);
     converter.ABGRToI420(RGBABuffer, NUM_4 * imageSize.width, i420Y, imageSize.width, i420U,
-        (imageSize.width + NUM_1) / NUM_2, i420V, (imageSize.width + NUM_1) / NUM_2, imageSize.width,
-        imageSize.height);
+        (imageSize.width + NUM_1) / NUM_2, i420V, (imageSize.width + NUM_1) / NUM_2, imageSize.width, imageSize.height);
     converter.I420ToNV21(i420Y, imageSize.width, i420U, (imageSize.width + NUM_1) / NUM_2, i420V,
         (imageSize.width + NUM_1) / NUM_2, nv21Y, imageSize.width, nv21VU, (imageSize.width + NUM_1) / NUM_2 * NUM_2,
         imageSize.width, imageSize.height);
@@ -620,8 +645,8 @@ static bool RGBA1010102ToNV21NoManual(const uint8_t *srcBuffer, const RGBDataInf
     return true;
 }
 
-bool ImageFormatConvertExtUtils::RGBA1010102ToNV21(const uint8_t *srcBuffer, const RGBDataInfo &imageSize,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::RGBA1010102ToNV21(const uint8_t* srcBuffer, const RGBDataInfo& imageSize,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (srcBuffer == nullptr || destBuffer == nullptr || imageSize.width < NUM_0 || imageSize.height < NUM_0) {
         return false;
@@ -648,39 +673,39 @@ bool ImageFormatConvertExtUtils::RGBA1010102ToNV21(const uint8_t *srcBuffer, con
     return true;
 }
 
-static bool NV12ToRGBA1010102NoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV12ToRGBA1010102NoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
     uint32_t i420BufferSize = yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight;
     if (i420BufferSize <= NUM_0 || i420BufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("Invalid destination buffer size calculation!");
         return false;
     }
-    uint8_t *i420Buffer = new (std::nothrow) uint8_t[i420BufferSize];
+    uint8_t* i420Buffer = new (std::nothrow) uint8_t[i420BufferSize];
     if (i420Buffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for p010 buffer failed!");
         return false;
     }
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
     int32_t ret = converter.NV12ToI420(srcBuffer + yDInfo.yOffset, yDInfo.yStride, srcBuffer + yDInfo.uvOffset,
-        yDInfo.uvStride, i420Buffer, yDInfo.yStride, i420Buffer + yDInfo.uvOffset, yDInfo.uvWidth, i420Buffer +
-        yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+        yDInfo.uvStride, i420Buffer, yDInfo.yStride, i420Buffer + yDInfo.uvOffset, yDInfo.uvWidth,
+        i420Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("NV12ToI420 failed, ret = %{public}d!", ret);
         delete[] i420Buffer;
         return false;
     }
-    uint16_t *i010Buffer = new (std::nothrow) uint16_t[i420BufferSize];
+    uint16_t* i010Buffer = new (std::nothrow) uint16_t[i420BufferSize];
     if (i010Buffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for i010 buffer failed!");
         delete[] i420Buffer;
         return false;
     }
-    ret = converter.I420ToI010(i420Buffer, yDInfo.yStride, i420Buffer + yDInfo.uvOffset, yDInfo.uvWidth, i420Buffer +
-        yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth,
-        i010Buffer, yDInfo.yWidth, i010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
-        i010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth,
-        yDInfo.yWidth, yDInfo.yHeight);
+    ret = converter.I420ToI010(i420Buffer, yDInfo.yStride, i420Buffer + yDInfo.uvOffset, yDInfo.uvWidth,
+        i420Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, i010Buffer, yDInfo.yWidth,
+        i010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        i010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth,
+        yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("I420ToI010 failed, ret = %{public}d!", ret);
         delete[] i420Buffer;
@@ -688,8 +713,8 @@ static bool NV12ToRGBA1010102NoManual(const uint8_t *srcBuffer, const YUVDataInf
         return false;
     }
     ret = converter.I010ToAB30(i010Buffer, yDInfo.yWidth, i010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
-               i010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth,
-               *destBuffer, yDInfo.yWidth * BYTES_PER_PIXEL_RGBA, yDInfo.yWidth, yDInfo.yHeight);
+        i010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, *destBuffer,
+        yDInfo.yWidth * BYTES_PER_PIXEL_RGBA, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("I010ToAB30 failed, ret = %{public}d!", ret);
         delete[] i420Buffer;
@@ -701,8 +726,8 @@ static bool NV12ToRGBA1010102NoManual(const uint8_t *srcBuffer, const YUVDataInf
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV12ToRGBA1010102(const uint8_t *data, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV12ToRGBA1010102(const uint8_t* data, const YUVDataInfo& yDInfo, uint8_t** destBuffer,
+    size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr) {
         IMAGE_LOGE("Input buffer pointer data or destBuffer is null!");
@@ -731,39 +756,39 @@ bool ImageFormatConvertExtUtils::NV12ToRGBA1010102(const uint8_t *data, const YU
     return true;
 }
 
-static bool NV21ToRGBA1010102NoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV21ToRGBA1010102NoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
     uint32_t i420BufferSize = yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight;
     if (i420BufferSize <= NUM_0 || i420BufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("Invalid destination buffer size calculation!");
         return false;
     }
-    uint8_t *i420Buffer = new (std::nothrow) uint8_t[i420BufferSize];
+    uint8_t* i420Buffer = new (std::nothrow) uint8_t[i420BufferSize];
     if (i420Buffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for i420 buffer failed!");
         return false;
     }
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
     int32_t ret = converter.NV21ToI420(srcBuffer + yDInfo.yOffset, yDInfo.yStride, srcBuffer + yDInfo.uvOffset,
-        yDInfo.uvStride, i420Buffer, yDInfo.yStride, i420Buffer + yDInfo.uvOffset, yDInfo.uvWidth, i420Buffer +
-        yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+        yDInfo.uvStride, i420Buffer, yDInfo.yStride, i420Buffer + yDInfo.uvOffset, yDInfo.uvWidth,
+        i420Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("NV21ToI420 failed, ret = %{public}d!", ret);
         delete[] i420Buffer;
         return false;
     }
-    uint16_t *i010Buffer = new (std::nothrow) uint16_t[i420BufferSize];
+    uint16_t* i010Buffer = new (std::nothrow) uint16_t[i420BufferSize];
     if (i010Buffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for i010 buffer failed!");
         delete[] i420Buffer;
         return false;
     }
-    ret = converter.I420ToI010(i420Buffer, yDInfo.yStride, i420Buffer + yDInfo.uvOffset, yDInfo.uvWidth, i420Buffer +
-        yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth,
-        i010Buffer, yDInfo.yWidth, i010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
-        i010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth,
-        yDInfo.yWidth, yDInfo.yHeight);
+    ret = converter.I420ToI010(i420Buffer, yDInfo.yStride, i420Buffer + yDInfo.uvOffset, yDInfo.uvWidth,
+        i420Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, i010Buffer, yDInfo.yWidth,
+        i010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        i010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth,
+        yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("I420ToI010 failed, ret = %{public}d!", ret);
         delete[] i420Buffer;
@@ -771,8 +796,8 @@ static bool NV21ToRGBA1010102NoManual(const uint8_t *srcBuffer, const YUVDataInf
         return false;
     }
     ret = converter.I010ToAB30(i010Buffer, yDInfo.yWidth, i010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
-        i010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth,
-        *destBuffer, yDInfo.yWidth * BYTES_PER_PIXEL_RGBA, yDInfo.yWidth, yDInfo.yHeight);
+        i010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, *destBuffer,
+        yDInfo.yWidth * BYTES_PER_PIXEL_RGBA, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("I010ToAB30 failed, ret = %{public}d!", ret);
         delete[] i420Buffer;
@@ -784,8 +809,8 @@ static bool NV21ToRGBA1010102NoManual(const uint8_t *srcBuffer, const YUVDataInf
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV21ToRGBA1010102(const uint8_t *data, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV21ToRGBA1010102(const uint8_t* data, const YUVDataInfo& yDInfo, uint8_t** destBuffer,
+    size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr) {
         IMAGE_LOGE("Input buffer pointer data or destBuffer is null!");
@@ -814,48 +839,49 @@ bool ImageFormatConvertExtUtils::NV21ToRGBA1010102(const uint8_t *data, const YU
     return true;
 }
 
-static bool NV12ToNV12P010NoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV12ToNV12P010NoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    const uint8_t *nv12Y = srcBuffer;
-    const uint8_t *nv12UV = srcBuffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t *I420Buffer = nullptr;
-    I420Buffer = new (std::nothrow) uint8_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR *
-        yDInfo.uvHeight]();
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    const uint8_t* nv12Y = srcBuffer;
+    const uint8_t* nv12UV = srcBuffer + yDInfo.yWidth * yDInfo.yHeight;
+    uint8_t* I420Buffer = nullptr;
+    I420Buffer = new (std::nothrow)
+        uint8_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight]();
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
         return false;
     }
-    uint8_t *i420Y = I420Buffer;
-    uint8_t *i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t *i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
-    converter.NV12ToI420(nv12Y, yDInfo.yWidth, nv12UV, yDInfo.uvStride, i420Y, yDInfo.yWidth, i420U,
-        yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    uint8_t* i420Y = I420Buffer;
+    uint8_t* i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
+    uint8_t* i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
+    converter.NV12ToI420(nv12Y, yDInfo.yWidth, nv12UV, yDInfo.uvStride, i420Y, yDInfo.yWidth, i420U, yDInfo.uvWidth,
+        i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
 
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[yDInfo.yWidth * yDInfo.yHeight +
-        yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight];
+    uint16_t* I010Buffer = new (std::nothrow)
+        uint16_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         delete[] I420Buffer;
         return false;
     }
     converter.I420ToI010(i420Y, yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, I010Buffer, yDInfo.yWidth,
-        I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight +
-        yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+        I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth,
+        yDInfo.yHeight);
 
-    uint16_t *P010Buffer = reinterpret_cast<uint16_t *>(*destBuffer);
-    converter.I010ToP010(I010Buffer, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight,
-        yDInfo.uvWidth, I010Buffer +  yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight,
-        yDInfo.uvWidth, P010Buffer, yDInfo.yWidth, P010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth * NUM_2,
-        yDInfo.yWidth, yDInfo.yHeight);
+    uint16_t* P010Buffer = reinterpret_cast<uint16_t*>(*destBuffer);
+    converter.I010ToP010(I010Buffer, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, P010Buffer,
+        yDInfo.yWidth, P010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth * NUM_2, yDInfo.yWidth,
+        yDInfo.yHeight);
     delete[] I010Buffer;
     delete[] I420Buffer;
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV12ToNV12P010(const uint8_t *data, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV12ToNV12P010(const uint8_t* data, const YUVDataInfo& yDInfo, uint8_t** destBuffer,
+    size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr || yDInfo.yWidth == 0 || yDInfo.yHeight == 0 || yDInfo.uvWidth == 0 ||
         yDInfo.uvHeight == 0) {
@@ -885,48 +911,49 @@ bool ImageFormatConvertExtUtils::NV12ToNV12P010(const uint8_t *data, const YUVDa
     return true;
 }
 
-static bool NV12ToNV21P010NoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV12ToNV21P010NoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    const uint8_t *nv12Y = srcBuffer;
-    const uint8_t *nv12UV = srcBuffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t *I420Buffer = nullptr;
-    I420Buffer =new (std::nothrow) uint8_t[yDInfo.yWidth * yDInfo.yHeight +
-        yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight]();
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    const uint8_t* nv12Y = srcBuffer;
+    const uint8_t* nv12UV = srcBuffer + yDInfo.yWidth * yDInfo.yHeight;
+    uint8_t* I420Buffer = nullptr;
+    I420Buffer = new (std::nothrow)
+        uint8_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight]();
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
         return false;
     }
-    uint8_t *i420Y = I420Buffer;
-    uint8_t *i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t *i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
-    converter.NV12ToI420(nv12Y, yDInfo.yWidth, nv12UV, yDInfo.uvStride, i420Y, yDInfo.yWidth, i420U,
-        yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    uint8_t* i420Y = I420Buffer;
+    uint8_t* i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
+    uint8_t* i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
+    converter.NV12ToI420(nv12Y, yDInfo.yWidth, nv12UV, yDInfo.uvStride, i420Y, yDInfo.yWidth, i420U, yDInfo.uvWidth,
+        i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
 
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[yDInfo.yWidth * yDInfo.yHeight +
-        yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight];
+    uint16_t* I010Buffer = new (std::nothrow)
+        uint16_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         delete[] I420Buffer;
         return false;
     }
     converter.I420ToI010(i420Y, yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, I010Buffer, yDInfo.yWidth,
-        I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight +
-        yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+        I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth,
+        yDInfo.yHeight);
 
-    uint16_t *P010Buffer = reinterpret_cast<uint16_t *>(*destBuffer);
-    converter.I010ToP010(I010Buffer, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight +
-        yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight,
-        yDInfo.uvWidth, P010Buffer, yDInfo.yWidth, P010Buffer + yDInfo.yWidth * yDInfo.yHeight,
-        yDInfo.uvWidth * NUM_2, yDInfo.yWidth, yDInfo.yHeight);
+    uint16_t* P010Buffer = reinterpret_cast<uint16_t*>(*destBuffer);
+    converter.I010ToP010(I010Buffer, yDInfo.yWidth,
+        I010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, P010Buffer, yDInfo.yWidth,
+        P010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth * NUM_2, yDInfo.yWidth, yDInfo.yHeight);
     delete[] I010Buffer;
     delete[] I420Buffer;
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV12ToNV21P010(const uint8_t *data, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV12ToNV21P010(const uint8_t* data, const YUVDataInfo& yDInfo, uint8_t** destBuffer,
+    size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr || yDInfo.yWidth == 0 || yDInfo.yHeight == 0 || yDInfo.uvWidth == 0 ||
         yDInfo.uvHeight == 0) {
@@ -956,8 +983,8 @@ bool ImageFormatConvertExtUtils::NV12ToNV21P010(const uint8_t *data, const YUVDa
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV21ToNV12P010(const uint8_t *data, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV21ToNV12P010(const uint8_t* data, const YUVDataInfo& yDInfo, uint8_t** destBuffer,
+    size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr || yDInfo.yWidth == 0 || yDInfo.yHeight == 0 || yDInfo.uvWidth == 0 ||
         yDInfo.uvHeight == 0) {
@@ -987,8 +1014,8 @@ bool ImageFormatConvertExtUtils::NV21ToNV12P010(const uint8_t *data, const YUVDa
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV21ToNV21P010(const uint8_t *data, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV21ToNV21P010(const uint8_t* data, const YUVDataInfo& yDInfo, uint8_t** destBuffer,
+    size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr || yDInfo.yWidth == 0 || yDInfo.yHeight == 0 || yDInfo.uvWidth == 0 ||
         yDInfo.uvHeight == 0) {
@@ -1018,46 +1045,45 @@ bool ImageFormatConvertExtUtils::NV21ToNV21P010(const uint8_t *data, const YUVDa
     return true;
 }
 
-static bool NV12P010ToNV12NoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV12P010ToNV12NoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[yDInfo.yWidth * yDInfo.yHeight +
-        yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight];
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    uint16_t* I010Buffer = new (std::nothrow)
+        uint16_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         return false;
     }
-    const uint16_t *src = reinterpret_cast<const uint16_t *>(srcBuffer);
-    converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth * NUM_2,
-        I010Buffer, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, I010Buffer +
-        yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth,
-        yDInfo.yWidth, yDInfo.yHeight);
+    const uint16_t* src = reinterpret_cast<const uint16_t*>(srcBuffer);
+    converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth * NUM_2, I010Buffer,
+        yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth,
+        yDInfo.yHeight);
 
-    uint8_t *I420Buffer = new (std::nothrow) uint8_t[yDInfo.yWidth * yDInfo.yHeight +
-        yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight]();
+    uint8_t* I420Buffer = new (std::nothrow)
+        uint8_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight]();
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
         delete[] I010Buffer;
         return false;
     }
-    uint8_t *i420Y = I420Buffer;
-    uint8_t *i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t *i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
+    uint8_t* i420Y = I420Buffer;
+    uint8_t* i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
+    uint8_t* i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
     converter.I010ToI420(I010Buffer, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
         I010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, i420Y,
         yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
 
-    converter.I420ToNV12(i420Y, yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth,
-        *destBuffer, yDInfo.yWidth, *destBuffer + yDInfo.yWidth * yDInfo.yHeight + NUM_1, yDInfo.uvWidth * NUM_2,
-        yDInfo.yWidth, yDInfo.yHeight);
+    converter.I420ToNV12(i420Y, yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, *destBuffer, yDInfo.yWidth,
+        *destBuffer + yDInfo.yWidth * yDInfo.yHeight + NUM_1, yDInfo.uvWidth * NUM_2, yDInfo.yWidth, yDInfo.yHeight);
     delete[] I010Buffer;
     delete[] I420Buffer;
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV12P010ToNV12(const uint8_t *data, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV12P010ToNV12(const uint8_t* data, const YUVDataInfo& yDInfo, uint8_t** destBuffer,
+    size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr || yDInfo.yWidth == 0 || yDInfo.yHeight == 0 || yDInfo.uvWidth == 0 ||
         yDInfo.uvHeight == 0) {
@@ -1087,46 +1113,45 @@ bool ImageFormatConvertExtUtils::NV12P010ToNV12(const uint8_t *data, const YUVDa
     return true;
 }
 
-static bool NV12P010ToNV21NoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV12P010ToNV21NoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[yDInfo.yWidth * yDInfo.yHeight +
-        yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight];
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    uint16_t* I010Buffer = new (std::nothrow)
+        uint16_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         return false;
     }
-    const uint16_t *src = reinterpret_cast<const uint16_t *>(srcBuffer);
-    converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth * NUM_2,
-        I010Buffer, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, I010Buffer +
-        yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth,
-        yDInfo.yWidth, yDInfo.yHeight);
+    const uint16_t* src = reinterpret_cast<const uint16_t*>(srcBuffer);
+    converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth * NUM_2, I010Buffer,
+        yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth,
+        yDInfo.yHeight);
 
-    uint8_t *I420Buffer = new (std::nothrow) uint8_t[yDInfo.yWidth * yDInfo.yHeight +
-        yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight]();
+    uint8_t* I420Buffer = new (std::nothrow)
+        uint8_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight]();
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
         delete[] I010Buffer;
         return false;
     }
-    uint8_t *i420Y = I420Buffer;
-    uint8_t *i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t *i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
+    uint8_t* i420Y = I420Buffer;
+    uint8_t* i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
+    uint8_t* i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
     converter.I010ToI420(I010Buffer, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
         I010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, i420Y,
         yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
 
-    converter.I420ToNV21(i420Y, yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth,
-        *destBuffer, yDInfo.yWidth, *destBuffer + yDInfo.yWidth * yDInfo.yHeight + NUM_1, yDInfo.uvWidth * NUM_2,
-        yDInfo.yWidth, yDInfo.yHeight);
+    converter.I420ToNV21(i420Y, yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, *destBuffer, yDInfo.yWidth,
+        *destBuffer + yDInfo.yWidth * yDInfo.yHeight + NUM_1, yDInfo.uvWidth * NUM_2, yDInfo.yWidth, yDInfo.yHeight);
     delete[] I010Buffer;
     delete[] I420Buffer;
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV12P010ToNV21(const uint8_t *data, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV12P010ToNV21(const uint8_t* data, const YUVDataInfo& yDInfo, uint8_t** destBuffer,
+    size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr || yDInfo.yWidth == 0 || yDInfo.yHeight == 0 || yDInfo.uvWidth == 0 ||
         yDInfo.uvHeight == 0) {
@@ -1156,29 +1181,29 @@ bool ImageFormatConvertExtUtils::NV12P010ToNV21(const uint8_t *data, const YUVDa
     return true;
 }
 
-static bool NV12P010ToRGB565NoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer)
+static bool NV12P010ToRGB565NoManual(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer)
 {
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[yDInfo.yWidth * yDInfo.yHeight +
-        yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight];
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    uint16_t* I010Buffer = new (std::nothrow)
+        uint16_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         return false;
     }
-    const uint16_t *src = reinterpret_cast<const uint16_t *>(srcBuffer);
-    converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth * NUM_2,
-        I010Buffer, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, I010Buffer +
-        yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
-    uint8_t *I420Buffer = new (std::nothrow) uint8_t[yDInfo.yWidth * yDInfo.yHeight +
-        yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight]();
+    const uint16_t* src = reinterpret_cast<const uint16_t*>(srcBuffer);
+    converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth * NUM_2, I010Buffer,
+        yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    uint8_t* I420Buffer = new (std::nothrow)
+        uint8_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight]();
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
         delete[] I010Buffer;
         return false;
     }
-    uint8_t *i420Y = I420Buffer;
-    uint8_t *i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t *i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
+    uint8_t* i420Y = I420Buffer;
+    uint8_t* i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
+    uint8_t* i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
     converter.I010ToI420(I010Buffer, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
         I010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, i420Y,
         yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
@@ -1195,8 +1220,8 @@ static bool NV12P010ToRGB565NoManual(const uint8_t *srcBuffer, const YUVDataInfo
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV12P010ToRGB565(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV12P010ToRGB565(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (srcBuffer == nullptr || destBuffer == nullptr || yDInfo.yWidth == 0 || yDInfo.yHeight == 0 ||
         yDInfo.uvWidth == 0 || yDInfo.uvHeight == 0) {
@@ -1222,39 +1247,39 @@ bool ImageFormatConvertExtUtils::NV12P010ToRGB565(const uint8_t *srcBuffer, cons
     return true;
 }
 
-static bool NV12P010ToRGBANoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV12P010ToRGBANoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
     uint32_t I010BufferSize = yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight;
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
+    uint16_t* I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for i420 buffer failed!");
         return false;
     }
-    const uint16_t *src = reinterpret_cast<const uint16_t *>(srcBuffer);
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    uint16_t *ySrc = I010Buffer;
-    uint16_t *uSrc = I010Buffer + yDInfo.uvOffset;
-    uint16_t *vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
-    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2,
-        ySrc, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, I010Buffer +
-        yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    const uint16_t* src = reinterpret_cast<const uint16_t*>(srcBuffer);
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    uint16_t* ySrc = I010Buffer;
+    uint16_t* uSrc = I010Buffer + yDInfo.uvOffset;
+    uint16_t* vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
+    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2, ySrc,
+        yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("NV12P010ToI010 failed, ret = %{public}d!", ret);
         delete[] I010Buffer;
         return false;
     }
-    uint8_t *I420Buffer = new (std::nothrow) uint8_t[I010BufferSize]();
+    uint8_t* I420Buffer = new (std::nothrow) uint8_t[I010BufferSize]();
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
         delete[] I010Buffer;
         return false;
     }
-    uint8_t *i420Y = I420Buffer;
-    uint8_t *i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t *i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
-    ret = converter.I010ToI420(ySrc, yDInfo.yWidth, uSrc, yDInfo.uvWidth, vSrc, yDInfo.uvWidth, i420Y,
-        yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    uint8_t* i420Y = I420Buffer;
+    uint8_t* i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
+    uint8_t* i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
+    ret = converter.I010ToI420(ySrc, yDInfo.yWidth, uSrc, yDInfo.uvWidth, vSrc, yDInfo.uvWidth, i420Y, yDInfo.yWidth,
+        i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("I010ToI420 failed, ret = %{public}d!", ret);
         delete[] I010Buffer;
@@ -1275,8 +1300,8 @@ static bool NV12P010ToRGBANoManual(const uint8_t *srcBuffer, const YUVDataInfo &
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV12P010ToRGBA8888(const uint8_t *data, const YUVDataInfo &yDInfo,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV12P010ToRGBA8888(const uint8_t* data, const YUVDataInfo& yDInfo,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr) {
         IMAGE_LOGE("Input buffer pointer data or destBuffer is null!");
@@ -1305,39 +1330,39 @@ bool ImageFormatConvertExtUtils::NV12P010ToRGBA8888(const uint8_t *data, const Y
     return true;
 }
 
-static bool NV12P010ToBGRANoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV12P010ToBGRANoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
     uint32_t I010BufferSize = yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight;
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
+    uint16_t* I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for i420 buffer failed!");
         return false;
     }
-    const uint16_t *src = reinterpret_cast<const uint16_t *>(srcBuffer);
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    uint16_t *ySrc = I010Buffer;
-    uint16_t *uSrc = I010Buffer + yDInfo.uvOffset;
-    uint16_t *vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
-    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2,
-        ySrc, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, I010Buffer +
-        yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    const uint16_t* src = reinterpret_cast<const uint16_t*>(srcBuffer);
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    uint16_t* ySrc = I010Buffer;
+    uint16_t* uSrc = I010Buffer + yDInfo.uvOffset;
+    uint16_t* vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
+    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2, ySrc,
+        yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("NV12P010ToI010 failed, ret = %{public}d!", ret);
         delete[] I010Buffer;
         return false;
     }
-    uint8_t *I420Buffer = new (std::nothrow) uint8_t[I010BufferSize]();
+    uint8_t* I420Buffer = new (std::nothrow) uint8_t[I010BufferSize]();
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
         delete[] I010Buffer;
         return false;
     }
-    uint8_t *i420Y = I420Buffer;
-    uint8_t *i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t *i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
-    ret = converter.I010ToI420(ySrc, yDInfo.yWidth, uSrc, yDInfo.uvWidth, vSrc, yDInfo.uvWidth, i420Y,
-        yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    uint8_t* i420Y = I420Buffer;
+    uint8_t* i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
+    uint8_t* i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
+    ret = converter.I010ToI420(ySrc, yDInfo.yWidth, uSrc, yDInfo.uvWidth, vSrc, yDInfo.uvWidth, i420Y, yDInfo.yWidth,
+        i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("I010ToI420 failed, ret = %{public}d!", ret);
         delete[] I010Buffer;
@@ -1358,8 +1383,8 @@ static bool NV12P010ToBGRANoManual(const uint8_t *srcBuffer, const YUVDataInfo &
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV12P010ToBGRA8888(const uint8_t *data, const YUVDataInfo &yDInfo,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV12P010ToBGRA8888(const uint8_t* data, const YUVDataInfo& yDInfo,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr) {
         IMAGE_LOGE("Input buffer pointer data or destBuffer is null!");
@@ -1386,39 +1411,39 @@ bool ImageFormatConvertExtUtils::NV12P010ToBGRA8888(const uint8_t *data, const Y
     return true;
 }
 
-static bool NV12P010ToRGBNoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV12P010ToRGBNoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
     uint32_t I010BufferSize = yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight;
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
+    uint16_t* I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for i420 buffer failed!");
         return false;
     }
-    const uint16_t *src = reinterpret_cast<const uint16_t *>(srcBuffer);
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    uint16_t *ySrc = I010Buffer;
-    uint16_t *uSrc = I010Buffer + yDInfo.uvOffset;
-    uint16_t *vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
-    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2,
-        ySrc, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, I010Buffer +
-        yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    const uint16_t* src = reinterpret_cast<const uint16_t*>(srcBuffer);
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    uint16_t* ySrc = I010Buffer;
+    uint16_t* uSrc = I010Buffer + yDInfo.uvOffset;
+    uint16_t* vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
+    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2, ySrc,
+        yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("NV12P010ToI010 failed, ret = %{public}d!", ret);
         delete[] I010Buffer;
         return false;
     }
-    uint8_t *I420Buffer = new (std::nothrow) uint8_t[I010BufferSize]();
+    uint8_t* I420Buffer = new (std::nothrow) uint8_t[I010BufferSize]();
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
         delete[] I010Buffer;
         return false;
     }
-    uint8_t *i420Y = I420Buffer;
-    uint8_t *i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t *i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
-    ret = converter.I010ToI420(ySrc, yDInfo.yWidth, uSrc, yDInfo.uvWidth, vSrc, yDInfo.uvWidth, i420Y,
-        yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    uint8_t* i420Y = I420Buffer;
+    uint8_t* i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
+    uint8_t* i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
+    ret = converter.I010ToI420(ySrc, yDInfo.yWidth, uSrc, yDInfo.uvWidth, vSrc, yDInfo.uvWidth, i420Y, yDInfo.yWidth,
+        i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("I010ToI420 failed, ret = %{public}d!", ret);
         delete[] I010Buffer;
@@ -1426,8 +1451,8 @@ static bool NV12P010ToRGBNoManual(const uint8_t *srcBuffer, const YUVDataInfo &y
         return false;
     }
 
-    ret = converter.I420ToRAW(i420Y, yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth,
-        *destBuffer, yDInfo.yStride * BYTES_PER_PIXEL_RGB, yDInfo.yWidth, yDInfo.yHeight);
+    ret = converter.I420ToRAW(i420Y, yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, *destBuffer,
+        yDInfo.yStride * BYTES_PER_PIXEL_RGB, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("I420ToRGB24Matrix failed, ret = %{public}d!", ret);
         delete[] I010Buffer;
@@ -1439,8 +1464,8 @@ static bool NV12P010ToRGBNoManual(const uint8_t *srcBuffer, const YUVDataInfo &y
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV12P010ToRGB888(const uint8_t *data, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV12P010ToRGB888(const uint8_t* data, const YUVDataInfo& yDInfo, uint8_t** destBuffer,
+    size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr) {
         IMAGE_LOGE("Input buffer pointer data or destBuffer is null!");
@@ -1469,8 +1494,8 @@ bool ImageFormatConvertExtUtils::NV12P010ToRGB888(const uint8_t *data, const YUV
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV21P010ToNV12(const uint8_t *data, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV21P010ToNV12(const uint8_t* data, const YUVDataInfo& yDInfo, uint8_t** destBuffer,
+    size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr || yDInfo.yWidth == 0 || yDInfo.yHeight == 0 || yDInfo.uvWidth == 0 ||
         yDInfo.uvHeight == 0) {
@@ -1500,8 +1525,8 @@ bool ImageFormatConvertExtUtils::NV21P010ToNV12(const uint8_t *data, const YUVDa
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV21P010ToNV21(const uint8_t *data, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV21P010ToNV21(const uint8_t* data, const YUVDataInfo& yDInfo, uint8_t** destBuffer,
+    size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr || yDInfo.yWidth == 0 || yDInfo.yHeight == 0 || yDInfo.uvWidth == 0 ||
         yDInfo.uvHeight == 0) {
@@ -1531,31 +1556,31 @@ bool ImageFormatConvertExtUtils::NV21P010ToNV21(const uint8_t *data, const YUVDa
     return true;
 }
 
-static bool NV12P010ToRGBA1010102NoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV12P010ToRGBA1010102NoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
     uint32_t I010BufferSize = yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight;
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
+    uint16_t* I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for i420 buffer failed!");
         return false;
     }
-    const uint16_t *src = reinterpret_cast<const uint16_t *>(srcBuffer);
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    uint16_t *ySrc = I010Buffer;
-    uint16_t *uSrc = I010Buffer + yDInfo.uvOffset;
-    uint16_t *vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
-    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2,
-        ySrc, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, I010Buffer +
-        yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    const uint16_t* src = reinterpret_cast<const uint16_t*>(srcBuffer);
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    uint16_t* ySrc = I010Buffer;
+    uint16_t* uSrc = I010Buffer + yDInfo.uvOffset;
+    uint16_t* vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
+    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2, ySrc,
+        yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("NV12P010ToI010 failed, ret = %{public}d!", ret);
         delete[] I010Buffer;
         return false;
     }
     uint32_t rgbaStride = yDInfo.yWidth * BYTES_PER_PIXEL_RGBA;
-    ret = converter.I010ToAB30(ySrc, yDInfo.yWidth, uSrc, yDInfo.uvWidth, vSrc, yDInfo.uvWidth, *destBuffer,
-        rgbaStride, yDInfo.yWidth, yDInfo.yHeight);
+    ret = converter.I010ToAB30(ySrc, yDInfo.yWidth, uSrc, yDInfo.uvWidth, vSrc, yDInfo.uvWidth, *destBuffer, rgbaStride,
+        yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("I010ToAB30 failed, ret = %{public}d!", ret);
         delete[] I010Buffer;
@@ -1565,8 +1590,8 @@ static bool NV12P010ToRGBA1010102NoManual(const uint8_t *srcBuffer, const YUVDat
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV12P010ToRGBA1010102(const uint8_t *data, const YUVDataInfo &yDInfo,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV12P010ToRGBA1010102(const uint8_t* data, const YUVDataInfo& yDInfo,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr) {
         IMAGE_LOGE("Input buffer pointer data or destBuffer is null!");
@@ -1594,29 +1619,29 @@ bool ImageFormatConvertExtUtils::NV12P010ToRGBA1010102(const uint8_t *data, cons
     return true;
 }
 
-static bool NV21P010ToRGB565NoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer)
+static bool NV21P010ToRGB565NoManual(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer)
 {
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[yDInfo.yWidth * yDInfo.yHeight +
-        yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight];
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    uint16_t* I010Buffer = new (std::nothrow)
+        uint16_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("apply space for dest buffer failed!");
         return false;
     }
-    const uint16_t *src = reinterpret_cast<const uint16_t *>(srcBuffer);
-    converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth * NUM_2,
-        I010Buffer, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, I010Buffer +
-        yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
-    uint8_t *I420Buffer = new (std::nothrow) uint8_t[yDInfo.yWidth * yDInfo.yHeight +
-        yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight]();
+    const uint16_t* src = reinterpret_cast<const uint16_t*>(srcBuffer);
+    converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth * NUM_2, I010Buffer,
+        yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    uint8_t* I420Buffer = new (std::nothrow)
+        uint8_t[yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight]();
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
         delete[] I010Buffer;
         return false;
     }
-    uint8_t *i420Y = I420Buffer;
-    uint8_t *i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t *i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
+    uint8_t* i420Y = I420Buffer;
+    uint8_t* i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
+    uint8_t* i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
     converter.I010ToI420(I010Buffer, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
         I010Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, i420Y,
         yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
@@ -1633,8 +1658,8 @@ static bool NV21P010ToRGB565NoManual(const uint8_t *srcBuffer, const YUVDataInfo
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV21P010ToRGB565(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV21P010ToRGB565(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (srcBuffer == nullptr || destBuffer == nullptr || yDInfo.yWidth == 0 || yDInfo.yHeight == 0 ||
         yDInfo.uvWidth == 0 || yDInfo.uvHeight == 0) {
@@ -1660,39 +1685,39 @@ bool ImageFormatConvertExtUtils::NV21P010ToRGB565(const uint8_t *srcBuffer, cons
     return true;
 }
 
-static bool NV21P010ToRGBANoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV21P010ToRGBANoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
     uint32_t I010BufferSize = yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight;
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
+    uint16_t* I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for i420 buffer failed!");
         return false;
     }
-    const uint16_t *src = reinterpret_cast<const uint16_t *>(srcBuffer);
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    uint16_t *ySrc = I010Buffer;
-    uint16_t *uSrc = I010Buffer + yDInfo.uvOffset;
-    uint16_t *vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
-    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2,
-        ySrc, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, I010Buffer +
-        yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    const uint16_t* src = reinterpret_cast<const uint16_t*>(srcBuffer);
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    uint16_t* ySrc = I010Buffer;
+    uint16_t* uSrc = I010Buffer + yDInfo.uvOffset;
+    uint16_t* vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
+    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2, ySrc,
+        yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("NV21P010ToI010 failed, ret = %{public}d!", ret);
         delete[] I010Buffer;
         return false;
     }
-    uint8_t *I420Buffer = new (std::nothrow) uint8_t[I010BufferSize]();
+    uint8_t* I420Buffer = new (std::nothrow) uint8_t[I010BufferSize]();
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
         delete[] I010Buffer;
         return false;
     }
-    uint8_t *i420Y = I420Buffer;
-    uint8_t *i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t *i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
-    ret = converter.I010ToI420(ySrc, yDInfo.yWidth, uSrc, yDInfo.uvWidth, vSrc, yDInfo.uvWidth, i420Y,
-        yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    uint8_t* i420Y = I420Buffer;
+    uint8_t* i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
+    uint8_t* i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
+    ret = converter.I010ToI420(ySrc, yDInfo.yWidth, uSrc, yDInfo.uvWidth, vSrc, yDInfo.uvWidth, i420Y, yDInfo.yWidth,
+        i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("I010ToI420 failed, ret = %{public}d!", ret);
         delete[] I010Buffer;
@@ -1713,8 +1738,8 @@ static bool NV21P010ToRGBANoManual(const uint8_t *srcBuffer, const YUVDataInfo &
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV21P010ToRGBA8888(const uint8_t *data, const YUVDataInfo &yDInfo,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV21P010ToRGBA8888(const uint8_t* data, const YUVDataInfo& yDInfo,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr) {
         IMAGE_LOGE("Input buffer pointer data or destBuffer is null!");
@@ -1743,25 +1768,25 @@ bool ImageFormatConvertExtUtils::NV21P010ToRGBA8888(const uint8_t *data, const Y
     return true;
 }
 
-static bool ConvertP010ToBGRA(const uint16_t *src, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    uint16_t *I010Buffer, uint8_t *I420Buffer)
+static bool ConvertP010ToBGRA(
+    const uint16_t* src, const YUVDataInfo& yDInfo, uint8_t** destBuffer, uint16_t* I010Buffer, uint8_t* I420Buffer)
 {
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    uint16_t *ySrc = I010Buffer;
-    uint16_t *uSrc = I010Buffer + yDInfo.uvOffset;
-    uint16_t *vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
-    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2,
-        ySrc, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, I010Buffer +
-        yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    uint16_t* ySrc = I010Buffer;
+    uint16_t* uSrc = I010Buffer + yDInfo.uvOffset;
+    uint16_t* vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
+    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2, ySrc,
+        yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("NV21P010ToI010 failed, ret = %{public}d!", ret);
         return false;
     }
-    uint8_t *i420Y = I420Buffer;
-    uint8_t *i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t *i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
-    ret = converter.I010ToI420(ySrc, yDInfo.yWidth, uSrc, yDInfo.uvWidth, vSrc, yDInfo.uvWidth, i420Y,
-        yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    uint8_t* i420Y = I420Buffer;
+    uint8_t* i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
+    uint8_t* i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
+    ret = converter.I010ToI420(ySrc, yDInfo.yWidth, uSrc, yDInfo.uvWidth, vSrc, yDInfo.uvWidth, i420Y, yDInfo.yWidth,
+        i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("I010ToI420 failed, ret = %{public}d!", ret);
         return false;
@@ -1776,26 +1801,26 @@ static bool ConvertP010ToBGRA(const uint16_t *src, const YUVDataInfo &yDInfo, ui
     return true;
 }
 
-static bool NV21P010ToBGRANoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV21P010ToBGRANoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
     uint32_t I010BufferSize = yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight;
     if (I010BufferSize <= NUM_0 || I010BufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("Invalid destination buffer size calculation!");
         return false;
     }
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
+    uint16_t* I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for i420 buffer failed!");
         return false;
     }
-    uint8_t *I420Buffer = new (std::nothrow) uint8_t[I010BufferSize]();
+    uint8_t* I420Buffer = new (std::nothrow) uint8_t[I010BufferSize]();
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
         delete[] I010Buffer;
         return false;
     }
-    const uint16_t *src = reinterpret_cast<const uint16_t *>(srcBuffer);
+    const uint16_t* src = reinterpret_cast<const uint16_t*>(srcBuffer);
     bool result = ConvertP010ToBGRA(src, yDInfo, destBuffer, I010Buffer, I420Buffer);
     if (!result) {
         IMAGE_LOGE("NV21P010ToBGRA failed!");
@@ -1808,8 +1833,8 @@ static bool NV21P010ToBGRANoManual(const uint8_t *srcBuffer, const YUVDataInfo &
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV21P010ToBGRA8888(const uint8_t *data, const YUVDataInfo &yDInfo,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV21P010ToBGRA8888(const uint8_t* data, const YUVDataInfo& yDInfo,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr) {
         IMAGE_LOGE("Input buffer pointer data or destBuffer is null!");
@@ -1836,31 +1861,31 @@ bool ImageFormatConvertExtUtils::NV21P010ToBGRA8888(const uint8_t *data, const Y
     return true;
 }
 
-static bool ConvertP010ToRGB(const uint16_t *src, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    uint16_t *I010Buffer, uint8_t *I420Buffer)
+static bool ConvertP010ToRGB(
+    const uint16_t* src, const YUVDataInfo& yDInfo, uint8_t** destBuffer, uint16_t* I010Buffer, uint8_t* I420Buffer)
 {
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    uint16_t *ySrc = I010Buffer;
-    uint16_t *uSrc = I010Buffer + yDInfo.uvOffset;
-    uint16_t *vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
-    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2,
-        ySrc, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, I010Buffer +
-        yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    uint16_t* ySrc = I010Buffer;
+    uint16_t* uSrc = I010Buffer + yDInfo.uvOffset;
+    uint16_t* vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
+    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2, ySrc,
+        yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("NV21P010ToI010 failed, ret = %{public}d!", ret);
         return false;
     }
-    uint8_t *i420Y = I420Buffer;
-    uint8_t *i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
-    uint8_t *i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
-    ret = converter.I010ToI420(ySrc, yDInfo.yWidth, uSrc, yDInfo.uvWidth, vSrc, yDInfo.uvWidth, i420Y,
-        yDInfo.yWidth, i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    uint8_t* i420Y = I420Buffer;
+    uint8_t* i420U = I420Buffer + yDInfo.yWidth * yDInfo.yHeight;
+    uint8_t* i420V = I420Buffer + yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * yDInfo.uvHeight;
+    ret = converter.I010ToI420(ySrc, yDInfo.yWidth, uSrc, yDInfo.uvWidth, vSrc, yDInfo.uvWidth, i420Y, yDInfo.yWidth,
+        i420U, yDInfo.uvWidth, i420V, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("I010ToI420 failed, ret = %{public}d!", ret);
         return false;
     }
-    ret = converter.I420ToRAW(i420Y, yDInfo.yWidth, i420V, yDInfo.uvWidth, i420U, yDInfo.uvWidth,
-        *destBuffer, yDInfo.yStride * BYTES_PER_PIXEL_RGB, yDInfo.yWidth, yDInfo.yHeight);
+    ret = converter.I420ToRAW(i420Y, yDInfo.yWidth, i420V, yDInfo.uvWidth, i420U, yDInfo.uvWidth, *destBuffer,
+        yDInfo.yStride * BYTES_PER_PIXEL_RGB, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("I420ToRGB24Matrix failed, ret = %{public}d!", ret);
         return false;
@@ -1868,26 +1893,26 @@ static bool ConvertP010ToRGB(const uint16_t *src, const YUVDataInfo &yDInfo, uin
     return true;
 }
 
-static bool NV21P010ToRGBNoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV21P010ToRGBNoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
     uint32_t I010BufferSize = yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight;
     if (I010BufferSize <= NUM_0 || I010BufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("Invalid destination buffer size calculation!");
         return false;
     }
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
+    uint16_t* I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for i420 buffer failed!");
         return false;
     }
-    uint8_t *I420Buffer = new (std::nothrow) uint8_t[I010BufferSize]();
+    uint8_t* I420Buffer = new (std::nothrow) uint8_t[I010BufferSize]();
     if (I420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
         delete[] I010Buffer;
         return false;
     }
-    const uint16_t *src = reinterpret_cast<const uint16_t *>(srcBuffer);
+    const uint16_t* src = reinterpret_cast<const uint16_t*>(srcBuffer);
     bool result = ConvertP010ToRGB(src, yDInfo, destBuffer, I010Buffer, I420Buffer);
     if (!result) {
         IMAGE_LOGE("NV21P010ToRGB failed!");
@@ -1900,8 +1925,8 @@ static bool NV21P010ToRGBNoManual(const uint8_t *srcBuffer, const YUVDataInfo &y
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV21P010ToRGB888(const uint8_t *data, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV21P010ToRGB888(const uint8_t* data, const YUVDataInfo& yDInfo, uint8_t** destBuffer,
+    size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr) {
         IMAGE_LOGE("Input buffer pointer data or destBuffer is null!");
@@ -1930,35 +1955,35 @@ bool ImageFormatConvertExtUtils::NV21P010ToRGB888(const uint8_t *data, const YUV
     return true;
 }
 
-static bool NV21P010ToRGBA1010102NoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV21P010ToRGBA1010102NoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
     uint32_t I010BufferSize = yDInfo.yWidth * yDInfo.yHeight + yDInfo.uvWidth * EVEN_ODD_DIVISOR * yDInfo.uvHeight;
     if (I010BufferSize <= NUM_0 || I010BufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("Invalid destination buffer size calculation!");
         return false;
     }
-    uint16_t *I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
+    uint16_t* I010Buffer = new (std::nothrow) uint16_t[I010BufferSize];
     if (I010Buffer == nullptr) {
         IMAGE_LOGE("Dynamically allocating memory for i420 buffer failed!");
         return false;
     }
-    const uint16_t *src = reinterpret_cast<const uint16_t *>(srcBuffer);
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
-    uint16_t *ySrc = I010Buffer;
-    uint16_t *uSrc = I010Buffer + yDInfo.uvOffset;
-    uint16_t *vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
-    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2,
-        ySrc, yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth, I010Buffer +
-        yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
+    const uint16_t* src = reinterpret_cast<const uint16_t*>(srcBuffer);
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
+    uint16_t* ySrc = I010Buffer;
+    uint16_t* uSrc = I010Buffer + yDInfo.uvOffset;
+    uint16_t* vSrc = I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight;
+    int32_t ret = converter.P010ToI010(src, yDInfo.yWidth, src + yDInfo.uvOffset, yDInfo.uvWidth * NUM_2, ySrc,
+        yDInfo.yWidth, I010Buffer + yDInfo.yWidth * yDInfo.yHeight, yDInfo.uvWidth,
+        I010Buffer + yDInfo.uvOffset + yDInfo.uvWidth * yDInfo.uvHeight, yDInfo.uvWidth, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("NV21P010ToI010 failed, ret = %{public}d!", ret);
         delete[] I010Buffer;
         return false;
     }
     uint32_t rgbaStride = yDInfo.yWidth * BYTES_PER_PIXEL_RGBA;
-    ret = converter.I010ToAB30(ySrc, yDInfo.yWidth, vSrc, yDInfo.uvWidth, uSrc, yDInfo.uvWidth, *destBuffer,
-        rgbaStride, yDInfo.yWidth, yDInfo.yHeight);
+    ret = converter.I010ToAB30(ySrc, yDInfo.yWidth, vSrc, yDInfo.uvWidth, uSrc, yDInfo.uvWidth, *destBuffer, rgbaStride,
+        yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("I010ToAB30 failed, ret = %{public}d!", ret);
         delete[] I010Buffer;
@@ -1968,8 +1993,8 @@ static bool NV21P010ToRGBA1010102NoManual(const uint8_t *srcBuffer, const YUVDat
     return true;
 }
 
-bool ImageFormatConvertExtUtils::NV21P010ToRGBA1010102(const uint8_t *data, const YUVDataInfo &yDInfo,
-    uint8_t **destBuffer, size_t &destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV21P010ToRGBA1010102(const uint8_t* data, const YUVDataInfo& yDInfo,
+    uint8_t** destBuffer, size_t& destBufferSize, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (data == nullptr || destBuffer == nullptr) {
         IMAGE_LOGE("Input buffer pointer data or destBuffer is null!");
@@ -1997,13 +2022,12 @@ bool ImageFormatConvertExtUtils::NV21P010ToRGBA1010102(const uint8_t *data, cons
     return true;
 }
 
-static bool NV12ToRGBNoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo, uint8_t **destBuffer,
-    ColorSpace colorSpace)
+static bool NV12ToRGBNoManual(
+    const uint8_t* srcBuffer, const YUVDataInfo& yDInfo, uint8_t** destBuffer, ColorSpace colorSpace)
 {
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
     int32_t ret = converter.NV12ToRAW(srcBuffer + yDInfo.yOffset, yDInfo.yStride, srcBuffer + yDInfo.uvOffset,
-        yDInfo.uvStride, *destBuffer, yDInfo.yStride * BYTES_PER_PIXEL_RGB,
-        yDInfo.yWidth, yDInfo.yHeight);
+        yDInfo.uvStride, *destBuffer, yDInfo.yStride * BYTES_PER_PIXEL_RGB, yDInfo.yWidth, yDInfo.yHeight);
     if (ret != 0) {
         IMAGE_LOGE("NV12ToRGB24Matrix failed, ret = %{public}d!", ret);
         return false;
@@ -2011,9 +2035,9 @@ static bool NV12ToRGBNoManual(const uint8_t *srcBuffer, const YUVDataInfo &yDInf
     return true;
 }
 
-static bool RGBToI420(SrcConvertParam &srcParam, I420Info &i420)
+static bool RGBToI420(SrcConvertParam& srcParam, I420Info& i420)
 {
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
     switch (srcParam.format) {
         case PixelFormat::RGB_888:
             converter.RGB24ToI420(srcParam.slice[0], srcParam.stride[0], i420.I420Y, i420.yStride, i420.I420U,
@@ -2033,19 +2057,19 @@ static bool RGBToI420(SrcConvertParam &srcParam, I420Info &i420)
     return true;
 }
 
-static bool I420ToYuv(I420Info &i420, DestConvertParam &destParam)
+static bool I420ToYuv(I420Info& i420, DestConvertParam& destParam)
 {
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
     switch (destParam.format) {
         case PixelFormat::NV12:
             converter.I420ToNV12(i420.I420Y, i420.yStride, i420.I420U, i420.uStride, i420.I420V, i420.vStride,
-                destParam.slice[0], destParam.stride[0], destParam.slice[1], destParam.stride[1],
-                destParam.width, destParam.height);
+                destParam.slice[0], destParam.stride[0], destParam.slice[1], destParam.stride[1], destParam.width,
+                destParam.height);
             break;
         case PixelFormat::NV21:
             converter.I420ToNV21(i420.I420Y, i420.yStride, i420.I420U, i420.uStride, i420.I420V, i420.vStride,
-                destParam.slice[0], destParam.stride[0], destParam.slice[1], destParam.stride[1],
-                destParam.width, destParam.height);
+                destParam.slice[0], destParam.stride[0], destParam.slice[1], destParam.stride[1], destParam.width,
+                destParam.height);
             break;
         default:
             return false;
@@ -2053,8 +2077,8 @@ static bool I420ToYuv(I420Info &i420, DestConvertParam &destParam)
     return true;
 }
 
-static void RGBToYuvParam(const RGBDataInfo &rgbInfo, SrcConvertParam &srcParam, DestConvertParam &destParam,
-                          DestConvertInfo &destInfo)
+static void RGBToYuvParam(
+    const RGBDataInfo& rgbInfo, SrcConvertParam& srcParam, DestConvertParam& destParam, DestConvertInfo& destInfo)
 {
     srcParam.slice[0] = srcParam.buffer;
     srcParam.stride[0] = static_cast<int>(rgbInfo.stride);
@@ -2072,20 +2096,20 @@ static void RGBToYuvParam(const RGBDataInfo &rgbInfo, SrcConvertParam &srcParam,
     }
 }
 
-static bool I420Param(uint32_t width, uint32_t height, I420Info &i420Info)
+static bool I420Param(uint32_t width, uint32_t height, I420Info& i420Info)
 {
     i420Info.yStride = width;
     i420Info.uStride = (width + NUM_1) / NUM_2;
     i420Info.vStride = (width + NUM_1) / NUM_2;
     i420Info.uHeight = (height + NUM_1) / NUM_2;
 
-    const uint32_t i420BufferSize = static_cast<size_t>(i420Info.yStride * i420Info.height +
-        i420Info.uStride * i420Info.uHeight * NUM_2);
+    const uint32_t i420BufferSize =
+        static_cast<size_t>(i420Info.yStride * i420Info.height + i420Info.uStride * i420Info.uHeight * NUM_2);
     if (i420BufferSize <= NUM_0 || i420BufferSize > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("Invalid destination buffer size calculation!");
         return false;
     }
-    uint8_t *i420Buffer = new (std::nothrow) uint8_t[i420BufferSize];
+    uint8_t* i420Buffer = new (std::nothrow) uint8_t[i420BufferSize];
     if (i420Buffer == nullptr) {
         IMAGE_LOGE("apply space for I420 buffer failed!");
         return false;
@@ -2098,28 +2122,28 @@ static bool I420Param(uint32_t width, uint32_t height, I420Info &i420Info)
     return true;
 }
 
-static bool RGBToI420ToYuvParam(const RGBDataInfo &rgbInfo, SrcConvertParam &srcParam, I420Info &i420Info,
-                                DestConvertParam &destParam, DestConvertInfo &destInfo)
+static bool RGBToI420ToYuvParam(const RGBDataInfo& rgbInfo, SrcConvertParam& srcParam, I420Info& i420Info,
+    DestConvertParam& destParam, DestConvertInfo& destInfo)
 {
     RGBToYuvParam(rgbInfo, srcParam, destParam, destInfo);
     return I420Param(rgbInfo.width, rgbInfo.height, i420Info);
 }
 
-static bool RGBToI420ToYuv(const uint8_t *srcBuffer, const RGBDataInfo &rgbInfo, PixelFormat srcFormat,
-                           DestConvertInfo &destInfo, PixelFormat destFormat)
+static bool RGBToI420ToYuv(const uint8_t* srcBuffer, const RGBDataInfo& rgbInfo, PixelFormat srcFormat,
+    DestConvertInfo& destInfo, PixelFormat destFormat)
 {
     if (srcBuffer == nullptr || destInfo.buffer == nullptr || rgbInfo.width == 0 || rgbInfo.height == 0 ||
         destInfo.bufferSize == 0) {
         return false;
     }
-    SrcConvertParam srcParam = {rgbInfo.width, rgbInfo.height};
+    SrcConvertParam srcParam = { rgbInfo.width, rgbInfo.height };
     srcParam.buffer = srcBuffer;
     srcParam.format = srcFormat;
 
-    DestConvertParam destParam = {destInfo.width, destInfo.height};
+    DestConvertParam destParam = { destInfo.width, destInfo.height };
     destParam.format = destFormat;
 
-    I420Info i420Info = {rgbInfo.width, rgbInfo.height};
+    I420Info i420Info = { rgbInfo.width, rgbInfo.height };
     if (!RGBToI420ToYuvParam(rgbInfo, srcParam, i420Info, destParam, destInfo)) {
         IMAGE_LOGE("RGB conversion to YUV failed!");
         return false;
@@ -2134,22 +2158,20 @@ static bool RGBToI420ToYuv(const uint8_t *srcBuffer, const RGBDataInfo &rgbInfo,
     return bRet;
 }
 
-static bool RGBToYuvConverter(SrcConvertParam &srcParam, DestConvertParam &destParam)
+static bool RGBToYuvConverter(SrcConvertParam& srcParam, DestConvertParam& destParam)
 {
     if (srcParam.format != PixelFormat::BGRA_8888) {
         return false;
     }
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
     switch (destParam.format) {
         case PixelFormat::NV12:
-            converter.ARGBToNV12(srcParam.slice[0], srcParam.stride[0],
-                destParam.slice[0], destParam.stride[0], destParam.slice[1], destParam.stride[1],
-                destParam.width, destParam.height);
+            converter.ARGBToNV12(srcParam.slice[0], srcParam.stride[0], destParam.slice[0], destParam.stride[0],
+                destParam.slice[1], destParam.stride[1], destParam.width, destParam.height);
             break;
         case PixelFormat::NV21:
-            converter.ARGBToNV21(srcParam.slice[0], srcParam.stride[0],
-                destParam.slice[0], destParam.stride[0], destParam.slice[1], destParam.stride[1],
-                destParam.width, destParam.height);
+            converter.ARGBToNV21(srcParam.slice[0], srcParam.stride[0], destParam.slice[0], destParam.stride[0],
+                destParam.slice[1], destParam.stride[1], destParam.width, destParam.height);
             break;
         default:
             return false;
@@ -2157,93 +2179,83 @@ static bool RGBToYuvConverter(SrcConvertParam &srcParam, DestConvertParam &destP
     return true;
 }
 
-static bool RGBToYuv(const uint8_t *srcBuffer, const RGBDataInfo &rgbInfo, PixelFormat srcFormat,
-                     DestConvertInfo &destInfo, PixelFormat destFormat)
+static bool RGBToYuv(const uint8_t* srcBuffer, const RGBDataInfo& rgbInfo, PixelFormat srcFormat,
+    DestConvertInfo& destInfo, PixelFormat destFormat)
 {
     if (srcBuffer == nullptr || destInfo.buffer == nullptr || rgbInfo.width == 0 || rgbInfo.height == 0 ||
         destInfo.bufferSize == 0) {
         return false;
     }
-    SrcConvertParam srcParam = {rgbInfo.width, rgbInfo.height};
+    SrcConvertParam srcParam = { rgbInfo.width, rgbInfo.height };
     srcParam.buffer = srcBuffer;
     srcParam.format = srcFormat;
 
-    DestConvertParam destParam = {destInfo.width, destInfo.height};
+    DestConvertParam destParam = { destInfo.width, destInfo.height };
     destParam.format = destFormat;
 
     RGBToYuvParam(rgbInfo, srcParam, destParam, destInfo);
     return RGBToYuvConverter(srcParam, destParam);
 }
 
-bool ImageFormatConvertExtUtils::BGRAToNV21(const uint8_t *srcBuffer, const RGBDataInfo &rgbInfo,
-                                            DestConvertInfo &destInfo,
-                                            [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::BGRAToNV21(const uint8_t* srcBuffer, const RGBDataInfo& rgbInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     return RGBToYuv(srcBuffer, rgbInfo, PixelFormat::BGRA_8888, destInfo, PixelFormat::NV21);
 }
 
-bool ImageFormatConvertExtUtils::BGRAToNV12(const uint8_t *srcBuffer, const RGBDataInfo &rgbInfo,
-                                            DestConvertInfo &destInfo,
-                                            [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::BGRAToNV12(const uint8_t* srcBuffer, const RGBDataInfo& rgbInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     return RGBToYuv(srcBuffer, rgbInfo, PixelFormat::BGRA_8888, destInfo, PixelFormat::NV12);
 }
 
-bool ImageFormatConvertExtUtils::RGB565ToNV21(const uint8_t *srcBuffer, const RGBDataInfo &rgbInfo,
-                                              DestConvertInfo &destInfo,
-                                              [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::RGB565ToNV21(const uint8_t* srcBuffer, const RGBDataInfo& rgbInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     return RGBToI420ToYuv(srcBuffer, rgbInfo, PixelFormat::RGB_565, destInfo, PixelFormat::NV21);
 }
 
-bool ImageFormatConvertExtUtils::RGB565ToNV12(const uint8_t *srcBuffer, const RGBDataInfo &rgbInfo,
-                                              DestConvertInfo &destInfo,
-                                              [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::RGB565ToNV12(const uint8_t* srcBuffer, const RGBDataInfo& rgbInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     return RGBToI420ToYuv(srcBuffer, rgbInfo, PixelFormat::RGB_565, destInfo, PixelFormat::NV12);
 }
 
-bool ImageFormatConvertExtUtils::RGBToNV21(const uint8_t *srcBuffer, const RGBDataInfo &rgbInfo,
-                                           DestConvertInfo &destInfo,
-                                           [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::RGBToNV21(const uint8_t* srcBuffer, const RGBDataInfo& rgbInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     return RGBToI420ToYuv(srcBuffer, rgbInfo, PixelFormat::RGB_888, destInfo, PixelFormat::NV21);
 }
 
-bool ImageFormatConvertExtUtils::RGBToNV12(const uint8_t *srcBuffer, const RGBDataInfo &rgbInfo,
-                                           DestConvertInfo &destInfo,
-                                           [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::RGBToNV12(const uint8_t* srcBuffer, const RGBDataInfo& rgbInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     return RGBToI420ToYuv(srcBuffer, rgbInfo, PixelFormat::RGB_888, destInfo, PixelFormat::NV12);
 }
 
-bool ImageFormatConvertExtUtils::RGBAToNV21(const uint8_t *srcBuffer, const RGBDataInfo &rgbInfo,
-                                            DestConvertInfo &destInfo,
-                                            [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::RGBAToNV21(const uint8_t* srcBuffer, const RGBDataInfo& rgbInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     return RGBToI420ToYuv(srcBuffer, rgbInfo, PixelFormat::RGBA_8888, destInfo, PixelFormat::NV21);
 }
 
-bool ImageFormatConvertExtUtils::RGBAToNV12(const uint8_t *srcBuffer, const RGBDataInfo &rgbInfo,
-                                            DestConvertInfo &destInfo,
-                                            [[maybe_unused]] ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::RGBAToNV12(const uint8_t* srcBuffer, const RGBDataInfo& rgbInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     return RGBToI420ToYuv(srcBuffer, rgbInfo, PixelFormat::RGBA_8888, destInfo, PixelFormat::NV12);
 }
 
-static bool YuvToI420(SrcConvertParam &srcParam, I420Info &i420)
+static bool YuvToI420(SrcConvertParam& srcParam, I420Info& i420)
 {
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
     switch (srcParam.format) {
         case PixelFormat::NV12:
             converter.NV12ToI420(srcParam.slice[0], srcParam.stride[0], srcParam.slice[1], srcParam.stride[1],
-                i420.I420Y, i420.yStride, i420.I420U, i420.uStride, i420.I420V, i420.vStride,
-                i420.width, i420.height);
+                i420.I420Y, i420.yStride, i420.I420U, i420.uStride, i420.I420V, i420.vStride, i420.width, i420.height);
             break;
         case PixelFormat::NV21:
             converter.NV21ToI420(srcParam.slice[0], srcParam.stride[0], srcParam.slice[1], srcParam.stride[1],
-                i420.I420Y, i420.yStride, i420.I420U, i420.uStride, i420.I420V, i420.vStride,
-                i420.width, i420.height);
+                i420.I420Y, i420.yStride, i420.I420U, i420.uStride, i420.I420V, i420.vStride, i420.width, i420.height);
             break;
         default:
             return false;
@@ -2251,9 +2263,9 @@ static bool YuvToI420(SrcConvertParam &srcParam, I420Info &i420)
     return true;
 }
 
-static bool I420ToRGB(I420Info &i420, DestConvertParam &destParam, [[maybe_unused]]ColorSpace colorSpace)
+static bool I420ToRGB(I420Info& i420, DestConvertParam& destParam, [[maybe_unused]] ColorSpace colorSpace)
 {
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
     switch (destParam.format) {
         case PixelFormat::RGBA_8888:
             converter.I420ToABGR(i420.I420Y, i420.yStride, i420.I420U, i420.uStride, i420.I420V, i420.vStride,
@@ -2270,7 +2282,7 @@ static bool I420ToRGB(I420Info &i420, DestConvertParam &destParam, [[maybe_unuse
     return true;
 }
 
-static bool CalcRGBStride(PixelFormat format, uint32_t width, int &stride)
+static bool CalcRGBStride(PixelFormat format, uint32_t width, int& stride)
 {
     switch (format) {
         case PixelFormat::RGB_565:
@@ -2291,8 +2303,8 @@ static bool CalcRGBStride(PixelFormat format, uint32_t width, int &stride)
     return true;
 }
 
-static void YuvToRGBParam(const YUVDataInfo &yuvInfo, SrcConvertParam &srcParam,
-                          DestConvertParam &destParam, DestConvertInfo &destInfo)
+static void YuvToRGBParam(
+    const YUVDataInfo& yuvInfo, SrcConvertParam& srcParam, DestConvertParam& destParam, DestConvertInfo& destInfo)
 {
     srcParam.slice[0] = srcParam.buffer + yuvInfo.yOffset;
     srcParam.slice[1] = srcParam.buffer + yuvInfo.uvOffset;
@@ -2305,35 +2317,35 @@ static void YuvToRGBParam(const YUVDataInfo &yuvInfo, SrcConvertParam &srcParam,
     } else {
         bool bRet = CalcRGBStride(destParam.format, destParam.width, destParam.stride[0]);
         if (!bRet) {
-            return ;
+            return;
         }
         destParam.slice[0] = destInfo.buffer;
     }
 }
 
-static bool YuvToI420ToRGBParam(const YUVDataInfo &yuvInfo, SrcConvertParam &srcParam, I420Info &i420Info,
-                                DestConvertParam &destParam, DestConvertInfo &destInfo)
+static bool YuvToI420ToRGBParam(const YUVDataInfo& yuvInfo, SrcConvertParam& srcParam, I420Info& i420Info,
+    DestConvertParam& destParam, DestConvertInfo& destInfo)
 {
     YuvToRGBParam(yuvInfo, srcParam, destParam, destInfo);
 
     return I420Param(yuvInfo.yWidth, yuvInfo.yHeight, i420Info);
 }
 
-static bool YuvTo420ToRGB(const uint8_t *srcBuffer, const YUVDataInfo &yuvInfo, PixelFormat srcFormat,
-                          DestConvertInfo &destInfo, [[maybe_unused]]ColorSpace colorSpace)
+static bool YuvTo420ToRGB(const uint8_t* srcBuffer, const YUVDataInfo& yuvInfo, PixelFormat srcFormat,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     if (srcBuffer == nullptr || destInfo.buffer == nullptr || yuvInfo.yWidth == 0 || yuvInfo.yHeight == 0 ||
         destInfo.bufferSize == 0) {
         return false;
     }
-    SrcConvertParam srcParam = {yuvInfo.yWidth, yuvInfo.yHeight};
+    SrcConvertParam srcParam = { yuvInfo.yWidth, yuvInfo.yHeight };
     srcParam.buffer = srcBuffer;
     srcParam.format = srcFormat;
 
-    DestConvertParam destParam = {destInfo.width, destInfo.height};
+    DestConvertParam destParam = { destInfo.width, destInfo.height };
     destParam.format = destInfo.format;
 
-    I420Info i420Info = {yuvInfo.yWidth, yuvInfo.yHeight};
+    I420Info i420Info = { yuvInfo.yWidth, yuvInfo.yHeight };
 
     YuvToI420ToRGBParam(yuvInfo, srcParam, i420Info, destParam, destInfo);
     auto bRet = YuvToI420(srcParam, i420Info);
@@ -2346,9 +2358,9 @@ static bool YuvTo420ToRGB(const uint8_t *srcBuffer, const YUVDataInfo &yuvInfo, 
     return bRet;
 }
 
-static bool YuvToRGBConverter(SrcConvertParam &srcParam, DestConvertParam &destParam)
+static bool YuvToRGBConverter(SrcConvertParam& srcParam, DestConvertParam& destParam)
 {
-    auto &converter = ConverterHandle::GetInstance().GetHandle();
+    auto& converter = ConverterHandle::GetInstance().GetHandle();
     if (srcParam.format == PixelFormat::NV21) {
         switch (destParam.format) {
             case PixelFormat::RGB_888:
@@ -2379,79 +2391,71 @@ static bool YuvToRGBConverter(SrcConvertParam &srcParam, DestConvertParam &destP
     return true;
 }
 
-static bool YuvToRGB(const uint8_t *srcBuffer, const YUVDataInfo &yuvInfo, PixelFormat srcFormat,
-                     DestConvertInfo &destInfo, PixelFormat destFormat)
+static bool YuvToRGB(const uint8_t* srcBuffer, const YUVDataInfo& yuvInfo, PixelFormat srcFormat,
+    DestConvertInfo& destInfo, PixelFormat destFormat)
 {
     if (srcBuffer == nullptr || destInfo.buffer == nullptr || yuvInfo.yWidth == 0 || yuvInfo.yHeight == 0 ||
         destInfo.bufferSize == 0) {
         return false;
     }
-    SrcConvertParam srcParam = {yuvInfo.yWidth, yuvInfo.yHeight};
+    SrcConvertParam srcParam = { yuvInfo.yWidth, yuvInfo.yHeight };
     srcParam.buffer = srcBuffer;
     srcParam.format = srcFormat;
 
-    DestConvertParam destParam = {destInfo.width, destInfo.height};
+    DestConvertParam destParam = { destInfo.width, destInfo.height };
     destParam.format = destFormat;
 
     YuvToRGBParam(yuvInfo, srcParam, destParam, destInfo);
     return YuvToRGBConverter(srcParam, destParam);
 }
 
-bool ImageFormatConvertExtUtils::NV21ToRGB(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo,
-                                           DestConvertInfo &destInfo,
-                                           [[maybe_unused]]ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV21ToRGB(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     return YuvToRGB(srcBuffer, yDInfo, PixelFormat::NV21, destInfo, PixelFormat::RGB_888);
 }
 
-bool ImageFormatConvertExtUtils::NV12ToRGB(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo,
-                                           DestConvertInfo &destInfo,
-                                           [[maybe_unused]]ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV12ToRGB(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     return YuvToRGB(srcBuffer, yDInfo, PixelFormat::NV12, destInfo, PixelFormat::RGB_888);
 }
 
-bool ImageFormatConvertExtUtils::NV21ToRGBA(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo,
-                                            DestConvertInfo &destInfo,
-                                            [[maybe_unused]]ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV21ToRGBA(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     destInfo.format = PixelFormat::RGBA_8888;
     return YuvTo420ToRGB(srcBuffer, yDInfo, PixelFormat::NV21, destInfo, colorSpace);
 }
 
-bool ImageFormatConvertExtUtils::NV12ToRGBA(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo,
-                                            DestConvertInfo &destInfo,
-                                            [[maybe_unused]]ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV12ToRGBA(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     destInfo.format = PixelFormat::RGBA_8888;
     return YuvTo420ToRGB(srcBuffer, yDInfo, PixelFormat::NV12, destInfo, colorSpace);
 }
 
-bool ImageFormatConvertExtUtils::NV21ToBGRA(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo,
-                                            DestConvertInfo &destInfo,
-                                            [[maybe_unused]]ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV21ToBGRA(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     return YuvToRGB(srcBuffer, yDInfo, PixelFormat::NV21, destInfo, PixelFormat::BGRA_8888);
 }
 
-bool ImageFormatConvertExtUtils::NV12ToBGRA(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo,
-                                            DestConvertInfo &destInfo,
-                                            [[maybe_unused]]ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV12ToBGRA(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     return YuvToRGB(srcBuffer, yDInfo, PixelFormat::NV12, destInfo, PixelFormat::BGRA_8888);
 }
 
-bool ImageFormatConvertExtUtils::NV21ToRGB565(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo,
-                                              DestConvertInfo &destInfo,
-                                              [[maybe_unused]]ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV21ToRGB565(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     destInfo.format = PixelFormat::RGB_565;
     return YuvTo420ToRGB(srcBuffer, yDInfo, PixelFormat::NV21, destInfo, colorSpace);
 }
 
-bool ImageFormatConvertExtUtils::NV12ToRGB565(const uint8_t *srcBuffer, const YUVDataInfo &yDInfo,
-                                              DestConvertInfo &destInfo,
-                                              [[maybe_unused]]ColorSpace colorSpace)
+bool ImageFormatConvertExtUtils::NV12ToRGB565(const uint8_t* srcBuffer, const YUVDataInfo& yDInfo,
+    DestConvertInfo& destInfo, [[maybe_unused]] ColorSpace colorSpace)
 {
     destInfo.format = PixelFormat::RGB_565;
     return YuvTo420ToRGB(srcBuffer, yDInfo, PixelFormat::NV12, destInfo, colorSpace);

@@ -27,13 +27,13 @@ NetStatsSqliteStatement::~NetStatsSqliteStatement()
     Finalize();
 }
 
-int32_t NetStatsSqliteStatement::Prepare(sqlite3 *dbHandle, const std::string &newSql)
+int32_t NetStatsSqliteStatement::Prepare(sqlite3* dbHandle, const std::string& newSql)
 {
     if (sqlCmd_.compare(newSql) == 0) {
         NETMGR_LOG_D("%{public}s is already prepared", newSql.c_str());
         return SQLITE_OK;
     }
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int32_t errCode = sqlite3_prepare_v2(dbHandle, newSql.c_str(), newSql.length(), &stmt, nullptr);
     if (errCode != SQLITE_OK) {
         if (stmt != nullptr) {
@@ -98,7 +98,7 @@ int32_t NetStatsSqliteStatement::Step()
     return sqlite3_step(stmtHandle_);
 }
 
-int32_t NetStatsSqliteStatement::GetColumnString(int32_t index, std::string &value) const
+int32_t NetStatsSqliteStatement::GetColumnString(int32_t index, std::string& value) const
 {
     if (stmtHandle_ == nullptr || index >= columnCount_) {
         NETMGR_LOG_E("Get column string failed");
@@ -110,12 +110,12 @@ int32_t NetStatsSqliteStatement::GetColumnString(int32_t index, std::string &val
         NETMGR_LOG_E("Get column string failed type is not text");
         return SQLITE_ERROR;
     }
-    auto val = reinterpret_cast<const char *>(sqlite3_column_text(stmtHandle_, index));
+    auto val = reinterpret_cast<const char*>(sqlite3_column_text(stmtHandle_, index));
     value = (val == nullptr) ? "" : std::string(val, sqlite3_column_bytes(stmtHandle_, index));
     return val == nullptr ? SQLITE_ERROR : SQLITE_OK;
 }
 
-int32_t NetStatsSqliteStatement::GetColumnLong(int32_t index, uint64_t &value) const
+int32_t NetStatsSqliteStatement::GetColumnLong(int32_t index, uint64_t& value) const
 {
     if (stmtHandle_ == nullptr || index >= columnCount_) {
         NETMGR_LOG_E("Get column long failed");
@@ -130,7 +130,7 @@ int32_t NetStatsSqliteStatement::GetColumnLong(int32_t index, uint64_t &value) c
     return SQLITE_OK;
 }
 
-int32_t NetStatsSqliteStatement::GetColumnInt(int32_t index, uint32_t &value) const
+int32_t NetStatsSqliteStatement::GetColumnInt(int32_t index, uint32_t& value) const
 {
     if (stmtHandle_ == nullptr || index >= columnCount_) {
         NETMGR_LOG_E("Get column int failed");

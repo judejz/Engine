@@ -17,7 +17,7 @@
 #define UDMF_VISIBILITY_H
 
 #ifndef API_EXPORT
-#define API_EXPORT __attribute__((visibility ("default")))
+#define API_EXPORT __attribute__((visibility("default")))
 #endif
 
 #endif // UDMF_VISIBILITY_H

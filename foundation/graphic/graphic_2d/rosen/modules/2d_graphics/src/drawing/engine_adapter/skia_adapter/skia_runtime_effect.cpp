@@ -100,8 +100,7 @@ void SkiaRuntimeEffect::InitForBlender(const std::string& sl)
 }
 
 std::shared_ptr<ShaderEffect> SkiaRuntimeEffect::MakeShader(std::shared_ptr<Data> uniforms,
-    std::shared_ptr<ShaderEffect> children[], size_t childCount, const Matrix* localMatrix,
-    bool isOpaque)
+    std::shared_ptr<ShaderEffect> children[], size_t childCount, const Matrix* localMatrix, bool isOpaque)
 {
     std::shared_ptr<ShaderEffect> shader = std::make_shared<ShaderEffect>();
     if (skRuntimeEffect_ != nullptr) {
@@ -113,9 +112,8 @@ std::shared_ptr<ShaderEffect> SkiaRuntimeEffect::MakeShader(std::shared_ptr<Data
                 skChildren[i] = sk_sp<SkShader>(skShaderImpl->GetShader());
             }
         }
-        sk_sp<SkShader> skShader = skRuntimeEffect_->makeShader(data, skChildren,
-            childCount, localMatrix ? &localMatrix->GetImpl<SkiaMatrix>()->ExportSkiaMatrix() : nullptr,
-            isOpaque);
+        sk_sp<SkShader> skShader = skRuntimeEffect_->makeShader(data, skChildren, childCount,
+            localMatrix ? &localMatrix->GetImpl<SkiaMatrix>()->ExportSkiaMatrix() : nullptr, isOpaque);
         shader->GetImpl<SkiaShaderEffect>()->SetSkShader(skShader);
     }
     return shader;

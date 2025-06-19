@@ -16,7 +16,7 @@
 #ifndef MEDIA_FOUNDATION_VIDEO_TYPES_H
 #define MEDIA_FOUNDATION_VIDEO_TYPES_H
 
-#include <cstdint>  // NOLINT: used it
+#include <cstdint> // NOLINT: used it
 
 namespace OHOS {
 namespace Media {
@@ -67,13 +67,13 @@ enum struct VideoPixelFormat : int32_t {
  */
 enum struct VideoH264Profile : int32_t {
     UNKNOWN,
-    BASELINE,  ///< Baseline profile
-    MAIN,      ///< Main profile
-    EXTENDED,  ///< Extended profile
-    HIGH,      ///< High profile
-    HIGH10,    ///< High 10 profile
-    HIGH422,   ///< High 4:2:2 profile
-    HIGH444,   ///< High 4:4:4 profile
+    BASELINE, ///< Baseline profile
+    MAIN,     ///< Main profile
+    EXTENDED, ///< Extended profile
+    HIGH,     ///< High profile
+    HIGH10,   ///< High 10 profile
+    HIGH422,  ///< High 4:2:2 profile
+    HIGH444,  ///< High 4:4:4 profile
 };
 
 /**
@@ -84,15 +84,15 @@ enum struct VideoH264Profile : int32_t {
  */
 enum struct VideoBitStreamFormat : uint32_t {
     UNKNOWN,
-    AVC1,  // H264 bit stream format
-    HEVC,  // H265 bit stream format
+    AVC1,   // H264 bit stream format
+    HEVC,   // H265 bit stream format
     ANNEXB, // H264, H265 bit stream format
 };
 
 enum VideoEncodeBitrateMode : int32_t {
-    CBR = 0, // constant bit rate mode.
-    VBR = 1, // variable bit rate mode.
-    CQ = 2, // constant quality mode.
+    CBR = 0,           // constant bit rate mode.
+    VBR = 1,           // variable bit rate mode.
+    CQ = 2,            // constant quality mode.
     CBR_VIDEOCALL = 3, // constant bit rate mode for video call or meeting scene.
 };
 
@@ -149,8 +149,8 @@ enum class MatrixCoefficient : int32_t {
 
 enum class ChromaLocation {
     UNSPECIFIED = 0,
-    LEFT = 1, ///< MPEG-2/4 4:2:0, H.264 default for 4:2:0
-    CENTER = 2, ///< MPEG-1 4:2:0, JPEG 4:2:0, H.263 4:2:0
+    LEFT = 1,    ///< MPEG-2/4 4:2:0, H.264 default for 4:2:0
+    CENTER = 2,  ///< MPEG-1 4:2:0, JPEG 4:2:0, H.263 4:2:0
     TOPLEFT = 3, ///< ITU-R 601, SMPTE 274M 296M S314M(DV 4:1:1), mpeg2 4:2:2
     TOP = 4,
     BOTTOMLEFT = 5,
@@ -165,18 +165,18 @@ enum VideoRotation : int32_t {
 };
 
 enum VideoOrientationType : int32_t {
-    ROTATE_NONE = 0,        /**< No rotation */
-    ROTATE_90,              /**< Rotation by 90 degrees */
-    ROTATE_180,             /**< Rotation by 180 degrees */
-    ROTATE_270,             /**< Rotation by 270 degrees */
-    FLIP_H,                 /**< Flip horizontally */
-    FLIP_V,                 /**< Flip vertically */
-    FLIP_H_ROT90,           /**< Flip horizontally and rotate 90 degrees */
-    FLIP_V_ROT90,           /**< Flip vertically and rotate 90 degrees */
-    FLIP_H_ROT180,          /**< Flip horizontally and rotate 180 degrees */
-    FLIP_V_ROT180,          /**< Flip vertically and rotate 180 degrees */
-    FLIP_H_ROT270,          /**< Flip horizontally and rotate 270 degrees */
-    FLIP_V_ROT270           /**< Flip vertically and rotate 270 degrees */
+    ROTATE_NONE = 0, /**< No rotation */
+    ROTATE_90,       /**< Rotation by 90 degrees */
+    ROTATE_180,      /**< Rotation by 180 degrees */
+    ROTATE_270,      /**< Rotation by 270 degrees */
+    FLIP_H,          /**< Flip horizontally */
+    FLIP_V,          /**< Flip vertically */
+    FLIP_H_ROT90,    /**< Flip horizontally and rotate 90 degrees */
+    FLIP_V_ROT90,    /**< Flip vertically and rotate 90 degrees */
+    FLIP_H_ROT180,   /**< Flip horizontally and rotate 180 degrees */
+    FLIP_V_ROT180,   /**< Flip vertically and rotate 180 degrees */
+    FLIP_H_ROT270,   /**< Flip horizontally and rotate 270 degrees */
+    FLIP_V_ROT270    /**< Flip vertically and rotate 270 degrees */
 };
 
 enum AVCProfile : int32_t {

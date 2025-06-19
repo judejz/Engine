@@ -66,79 +66,75 @@ typedef struct OH_NativeBuffer OH_NativeBuffer;
  */
 typedef enum {
     /*
-    * Unknown format
-    */
+     * Unknown format
+     */
     PIXELMAP_ALPHA_TYPE_UNKNOWN = 0,
-     /*
-    * Opaque format
-    */
+    /*
+     * Opaque format
+     */
     PIXELMAP_ALPHA_TYPE_OPAQUE = 1,
-     /*
-    * Premultiplied format
-    */
+    /*
+     * Premultiplied format
+     */
     PIXELMAP_ALPHA_TYPE_PREMULTIPLIED = 2,
     /*
      * UnPremultiplied format
      */
     PIXELMAP_ALPHA_TYPE_UNPREMULTIPLIED = 3,
-}PIXELMAP_ALPHA_TYPE;
+} PIXELMAP_ALPHA_TYPE;
 
 typedef enum {
     /*
-    * Unknown format
-    */
+     * Unknown format
+     */
     PIXEL_FORMAT_UNKNOWN = 0,
     /*
-    * RGB_565 format
-    */
+     * RGB_565 format
+     */
     PIXEL_FORMAT_RGB_565 = 2,
     /*
-    * RGBA_8888 format
-    */
+     * RGBA_8888 format
+     */
     PIXEL_FORMAT_RGBA_8888 = 3,
     /*
-    * BGRA_8888 format
-    */
+     * BGRA_8888 format
+     */
     PIXEL_FORMAT_BGRA_8888 = 4,
     /*
-    * RGB_888 format
-    */
+     * RGB_888 format
+     */
     PIXEL_FORMAT_RGB_888 = 5,
     /*
-    * ALPHA_8 format
-    */
+     * ALPHA_8 format
+     */
     PIXEL_FORMAT_ALPHA_8 = 6,
     /*
-    * RGBA_F16 format
-    */
+     * RGBA_F16 format
+     */
     PIXEL_FORMAT_RGBA_F16 = 7,
     /*
-    * NV21 format
-    */
+     * NV21 format
+     */
     PIXEL_FORMAT_NV21 = 8,
     /*
-    * NV12 format
-    */
+     * NV12 format
+     */
     PIXEL_FORMAT_NV12 = 9,
     /*
-    * RGBA_1010102 format
-    */
+     * RGBA_1010102 format
+     */
     PIXEL_FORMAT_RGBA_1010102 = 10,
     /*
-    * YCBCR_P010 format
-    */
+     * YCBCR_P010 format
+     */
     PIXEL_FORMAT_YCBCR_P010 = 11,
     /*
-    * YCRCB_P010 format
-    */
+     * YCRCB_P010 format
+     */
     PIXEL_FORMAT_YCRCB_P010 = 12,
 } PIXEL_FORMAT;
 
-typedef enum {
-    IMAGE_FORMAT_UNKNOWN,
-    IMAGE_FORMAT_YUV_TYPE,
-    IMAGE_FORMAT_RGB_TYPE
-} IMAGE_FORMAT;
+typedef enum { IMAGE_FORMAT_UNKNOWN, IMAGE_FORMAT_YUV_TYPE, IMAGE_FORMAT_RGB_TYPE } IMAGE_FORMAT;
 
 /**
  * @brief Defines the anti-aliasing level.
@@ -359,7 +355,7 @@ typedef struct OH_Pixelmap_InitializationOptions OH_Pixelmap_InitializationOptio
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapInitializationOptions_Create(OH_Pixelmap_InitializationOptions **options);
+Image_ErrorCode OH_PixelmapInitializationOptions_Create(OH_Pixelmap_InitializationOptions** options);
 
 /**
  * @brief Get width number for InitializationOtions struct.
@@ -369,8 +365,7 @@ Image_ErrorCode OH_PixelmapInitializationOptions_Create(OH_Pixelmap_Initializati
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapInitializationOptions_GetWidth(OH_Pixelmap_InitializationOptions *options,
-    uint32_t *width);
+Image_ErrorCode OH_PixelmapInitializationOptions_GetWidth(OH_Pixelmap_InitializationOptions* options, uint32_t* width);
 
 /**
  * @brief Set width number for InitializationOtions struct.
@@ -380,8 +375,7 @@ Image_ErrorCode OH_PixelmapInitializationOptions_GetWidth(OH_Pixelmap_Initializa
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapInitializationOptions_SetWidth(OH_Pixelmap_InitializationOptions *options,
-    uint32_t width);
+Image_ErrorCode OH_PixelmapInitializationOptions_SetWidth(OH_Pixelmap_InitializationOptions* options, uint32_t width);
 
 /**
  * @brief Get height number for InitializationOtions struct.
@@ -391,8 +385,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_SetWidth(OH_Pixelmap_Initializa
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapInitializationOptions_GetHeight(OH_Pixelmap_InitializationOptions *options,
-    uint32_t *height);
+Image_ErrorCode OH_PixelmapInitializationOptions_GetHeight(
+    OH_Pixelmap_InitializationOptions* options, uint32_t* height);
 
 /**
  * @brief Set height number for InitializationOtions struct.
@@ -402,8 +396,7 @@ Image_ErrorCode OH_PixelmapInitializationOptions_GetHeight(OH_Pixelmap_Initializ
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapInitializationOptions_SetHeight(OH_Pixelmap_InitializationOptions *options,
-    uint32_t height);
+Image_ErrorCode OH_PixelmapInitializationOptions_SetHeight(OH_Pixelmap_InitializationOptions* options, uint32_t height);
 
 /**
  * @brief Get pixelFormat number for InitializationOtions struct.
@@ -413,8 +406,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_SetHeight(OH_Pixelmap_Initializ
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapInitializationOptions_GetPixelFormat(OH_Pixelmap_InitializationOptions *options,
-    int32_t *pixelFormat);
+Image_ErrorCode OH_PixelmapInitializationOptions_GetPixelFormat(
+    OH_Pixelmap_InitializationOptions* options, int32_t* pixelFormat);
 
 /**
  * @brief Set pixelFormat number for InitializationOtions struct.
@@ -424,8 +417,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_GetPixelFormat(OH_Pixelmap_Init
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapInitializationOptions_SetPixelFormat(OH_Pixelmap_InitializationOptions *options,
-    int32_t pixelFormat);
+Image_ErrorCode OH_PixelmapInitializationOptions_SetPixelFormat(
+    OH_Pixelmap_InitializationOptions* options, int32_t pixelFormat);
 
 /**
  * @brief Get pixelFormat number for InitializationOtions struct.
@@ -435,8 +428,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_SetPixelFormat(OH_Pixelmap_Init
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapInitializationOptions_GetSrcPixelFormat(OH_Pixelmap_InitializationOptions *options,
-    int32_t *srcpixelFormat);
+Image_ErrorCode OH_PixelmapInitializationOptions_GetSrcPixelFormat(
+    OH_Pixelmap_InitializationOptions* options, int32_t* srcpixelFormat);
 
 /**
  * @brief Set pixelFormat number for InitializationOtions struct.
@@ -446,8 +439,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_GetSrcPixelFormat(OH_Pixelmap_I
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapInitializationOptions_SetSrcPixelFormat(OH_Pixelmap_InitializationOptions *options,
-    int32_t srcpixelFormat);
+Image_ErrorCode OH_PixelmapInitializationOptions_SetSrcPixelFormat(
+    OH_Pixelmap_InitializationOptions* options, int32_t srcpixelFormat);
 
 /**
  * @brief Get rowStride for InitializationOptions struct.
@@ -459,8 +452,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_SetSrcPixelFormat(OH_Pixelmap_I
  * returns {@link Image_ErrorCode} IMAGE_UNKNOWN_ERROR - inner unknown error, maybe options is released.
  * @since 12
  */
-Image_ErrorCode OH_PixelmapInitializationOptions_GetRowStride(OH_Pixelmap_InitializationOptions *options,
-    int32_t *rowStride);
+Image_ErrorCode OH_PixelmapInitializationOptions_GetRowStride(
+    OH_Pixelmap_InitializationOptions* options, int32_t* rowStride);
 
 /**
  * @brief Set rowStride number for InitializationOptions struct.
@@ -472,8 +465,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_GetRowStride(OH_Pixelmap_Initia
  * returns {@link Image_ErrorCode} IMAGE_UNKNOWN_ERROR - inner unknown error, maybe options is released.
  * @since 12
  */
-Image_ErrorCode OH_PixelmapInitializationOptions_SetRowStride(OH_Pixelmap_InitializationOptions *options,
-    int32_t rowStride);
+Image_ErrorCode OH_PixelmapInitializationOptions_SetRowStride(
+    OH_Pixelmap_InitializationOptions* options, int32_t rowStride);
 
 /**
  * @brief Get alphaType number for InitializationOtions struct.
@@ -483,8 +476,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_SetRowStride(OH_Pixelmap_Initia
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapInitializationOptions_GetAlphaType(OH_Pixelmap_InitializationOptions *options,
-    int32_t *alphaType);
+Image_ErrorCode OH_PixelmapInitializationOptions_GetAlphaType(
+    OH_Pixelmap_InitializationOptions* options, int32_t* alphaType);
 
 /**
  * @brief Set alphaType number for InitializationOtions struct.
@@ -494,8 +487,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_GetAlphaType(OH_Pixelmap_Initia
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapInitializationOptions_SetAlphaType(OH_Pixelmap_InitializationOptions *options,
-    int32_t alphaType);
+Image_ErrorCode OH_PixelmapInitializationOptions_SetAlphaType(
+    OH_Pixelmap_InitializationOptions* options, int32_t alphaType);
 
 /**
  * @brief delete InitializationOtions pointer.
@@ -504,7 +497,7 @@ Image_ErrorCode OH_PixelmapInitializationOptions_SetAlphaType(OH_Pixelmap_Initia
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapInitializationOptions_Release(OH_Pixelmap_InitializationOptions *options);
+Image_ErrorCode OH_PixelmapInitializationOptions_Release(OH_Pixelmap_InitializationOptions* options);
 
 /**
  * @brief Defines the pixel map information.
@@ -521,7 +514,7 @@ typedef struct OH_Pixelmap_ImageInfo OH_Pixelmap_ImageInfo;
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapImageInfo_Create(OH_Pixelmap_ImageInfo **info);
+Image_ErrorCode OH_PixelmapImageInfo_Create(OH_Pixelmap_ImageInfo** info);
 
 /**
  * @brief Get width number for imageinfo struct.
@@ -531,7 +524,7 @@ Image_ErrorCode OH_PixelmapImageInfo_Create(OH_Pixelmap_ImageInfo **info);
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapImageInfo_GetWidth(OH_Pixelmap_ImageInfo *info, uint32_t *width);
+Image_ErrorCode OH_PixelmapImageInfo_GetWidth(OH_Pixelmap_ImageInfo* info, uint32_t* width);
 
 /**
  * @brief Get height number for imageinfo struct.
@@ -541,7 +534,7 @@ Image_ErrorCode OH_PixelmapImageInfo_GetWidth(OH_Pixelmap_ImageInfo *info, uint3
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapImageInfo_GetHeight(OH_Pixelmap_ImageInfo *info, uint32_t *height);
+Image_ErrorCode OH_PixelmapImageInfo_GetHeight(OH_Pixelmap_ImageInfo* info, uint32_t* height);
 
 /**
  * @brief Get rowStride number for imageinfo struct.
@@ -551,7 +544,7 @@ Image_ErrorCode OH_PixelmapImageInfo_GetHeight(OH_Pixelmap_ImageInfo *info, uint
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapImageInfo_GetRowStride(OH_Pixelmap_ImageInfo *info, uint32_t *rowStride);
+Image_ErrorCode OH_PixelmapImageInfo_GetRowStride(OH_Pixelmap_ImageInfo* info, uint32_t* rowStride);
 
 /**
  * @brief Get pixelFormat number for imageinfo struct.
@@ -561,7 +554,7 @@ Image_ErrorCode OH_PixelmapImageInfo_GetRowStride(OH_Pixelmap_ImageInfo *info, u
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapImageInfo_GetPixelFormat(OH_Pixelmap_ImageInfo *info, int32_t *pixelFormat);
+Image_ErrorCode OH_PixelmapImageInfo_GetPixelFormat(OH_Pixelmap_ImageInfo* info, int32_t* pixelFormat);
 
 /**
  * @brief Get density number for imageinfo struct.
@@ -571,7 +564,7 @@ Image_ErrorCode OH_PixelmapImageInfo_GetPixelFormat(OH_Pixelmap_ImageInfo *info,
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapImageInfo_GetAlphaType(OH_Pixelmap_ImageInfo *info, int32_t *alphaType);
+Image_ErrorCode OH_PixelmapImageInfo_GetAlphaType(OH_Pixelmap_ImageInfo* info, int32_t* alphaType);
 
 /**
  * @brief Get isHdr boolean for imageinfo struct.
@@ -581,7 +574,7 @@ Image_ErrorCode OH_PixelmapImageInfo_GetAlphaType(OH_Pixelmap_ImageInfo *info, i
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapImageInfo_GetDynamicRange(OH_Pixelmap_ImageInfo *info, bool *isHdr);
+Image_ErrorCode OH_PixelmapImageInfo_GetDynamicRange(OH_Pixelmap_ImageInfo* info, bool* isHdr);
 
 /**
  * @brief Delete imageinfo struct pointer.
@@ -590,7 +583,7 @@ Image_ErrorCode OH_PixelmapImageInfo_GetDynamicRange(OH_Pixelmap_ImageInfo *info
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapImageInfo_Release(OH_Pixelmap_ImageInfo *info);
+Image_ErrorCode OH_PixelmapImageInfo_Release(OH_Pixelmap_ImageInfo* info);
 
 /**
  * @brief Creates a <b>PixelMap</b> object.
@@ -602,8 +595,8 @@ Image_ErrorCode OH_PixelmapImageInfo_Release(OH_Pixelmap_ImageInfo *info);
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_CreatePixelmap(uint8_t *data, size_t dataLength,
-    OH_Pixelmap_InitializationOptions *options, OH_PixelmapNative **pixelmap);
+Image_ErrorCode OH_PixelmapNative_CreatePixelmap(
+    uint8_t* data, size_t dataLength, OH_Pixelmap_InitializationOptions* options, OH_PixelmapNative** pixelmap);
 
 /**
  * @brief Convert a native <b>PixelMap</b> object to <b>PixelMap</b> napi object.
@@ -616,8 +609,8 @@ Image_ErrorCode OH_PixelmapNative_CreatePixelmap(uint8_t *data, size_t dataLengt
  *     {@link IMAGE_BAD_PARAMETER} pixelmapNative is nullptr
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeToNapi(napi_env env, OH_PixelmapNative *pixelmapNative,
-    napi_value *pixelmapNapi);
+Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeToNapi(
+    napi_env env, OH_PixelmapNative* pixelmapNative, napi_value* pixelmapNapi);
 
 /**
  * @brief Convert a <b>PixelMap</b> napi object to native <b>PixelMap</b> object.
@@ -630,8 +623,8 @@ Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeToNapi(napi_env env, OH_P
  *     {@link IMAGE_BAD_PARAMETER} pixelmapNative is nullptr, or pixelmapNapi is not a PixelMap
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeFromNapi(napi_env env, napi_value pixelmapNapi,
-    OH_PixelmapNative **pixelmapNative);
+Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeFromNapi(
+    napi_env env, napi_value pixelmapNapi, OH_PixelmapNative** pixelmapNative);
 
 /**
  * @brief Reads data of this pixel map to an Buffer. If this pixel map is created in the BGRA_8888 format,
@@ -644,7 +637,7 @@ Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeFromNapi(napi_env env, na
  * @see OH_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_ReadPixels(OH_PixelmapNative *pixelmap, uint8_t *destination, size_t *bufferSize);
+Image_ErrorCode OH_PixelmapNative_ReadPixels(OH_PixelmapNative* pixelmap, uint8_t* destination, size_t* bufferSize);
 
 /**
  * @brief Reads image data in an Buffer and writes the data to a Pixelmap object.
@@ -656,7 +649,7 @@ Image_ErrorCode OH_PixelmapNative_ReadPixels(OH_PixelmapNative *pixelmap, uint8_
  * @see OH_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative *pixelmap, uint8_t *source, size_t bufferSize);
+Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative* pixelmap, uint8_t* source, size_t bufferSize);
 
 /**
  * @brief Convert {@link OH_PixelmapNative} to standard dynamic range.
@@ -667,7 +660,7 @@ Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative *pixelmap, uint8
  * returns {@link Image_ErrorCode} IMAGE_UNSUPPORTED_OPERATION - Unsupported operation.Pixelmap can't be converted.
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_ToSdr(OH_PixelmapNative *pixelmap);
+Image_ErrorCode OH_PixelmapNative_ToSdr(OH_PixelmapNative* pixelmap);
 
 /**
  * @brief Obtains pixel map information of this image.
@@ -678,7 +671,7 @@ Image_ErrorCode OH_PixelmapNative_ToSdr(OH_PixelmapNative *pixelmap);
  * @see OH_PixelmapNative OH_Pixelmap_ImageInfo
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_GetImageInfo(OH_PixelmapNative *pixelmap, OH_Pixelmap_ImageInfo *imageInfo);
+Image_ErrorCode OH_PixelmapNative_GetImageInfo(OH_PixelmapNative* pixelmap, OH_Pixelmap_ImageInfo* imageInfo);
 
 /**
  * @brief Sets an opacity rate for this image pixel map.
@@ -689,7 +682,7 @@ Image_ErrorCode OH_PixelmapNative_GetImageInfo(OH_PixelmapNative *pixelmap, OH_P
  * @see OH_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_Opacity(OH_PixelmapNative *pixelmap, float rate);
+Image_ErrorCode OH_PixelmapNative_Opacity(OH_PixelmapNative* pixelmap, float rate);
 
 /**
  * @brief Scales this image based on the input width and height.
@@ -701,7 +694,7 @@ Image_ErrorCode OH_PixelmapNative_Opacity(OH_PixelmapNative *pixelmap, float rat
  * @see OH_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_Scale(OH_PixelmapNative *pixelmap, float scaleX, float scaleY);
+Image_ErrorCode OH_PixelmapNative_Scale(OH_PixelmapNative* pixelmap, float scaleX, float scaleY);
 
 /**
  * @brief Scales this image based on the input width and height with anti-aliasing.
@@ -718,8 +711,8 @@ Image_ErrorCode OH_PixelmapNative_Scale(OH_PixelmapNative *pixelmap, float scale
  * @see OH_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(OH_PixelmapNative *pixelmap, float scaleX, float scaleY,
-    OH_PixelmapNative_AntiAliasingLevel level);
+Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(
+    OH_PixelmapNative* pixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level);
 
 /**
  * @brief Translates this image based on the input coordinates.
@@ -731,7 +724,7 @@ Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(OH_PixelmapNative *pixel
  * @see OH_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative *pixelmap, float x, float y);
+Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative* pixelmap, float x, float y);
 
 /**
  * @brief Rotates this image based on the input angle.
@@ -742,7 +735,7 @@ Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative *pixelmap, float x
  * @see OH_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angle);
+Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative* pixelmap, float angle);
 
 /**
  * @brief Flips this image horizontally or vertically, or both.
@@ -754,8 +747,8 @@ Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angl
  * @see OH_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_Flip(OH_PixelmapNative *pixelmap, bool shouldFilpHorizontally,
-    bool shouldFilpVertically);
+Image_ErrorCode OH_PixelmapNative_Flip(
+    OH_PixelmapNative* pixelmap, bool shouldFilpHorizontally, bool shouldFilpVertically);
 
 /**
  * @brief Crops this image based on the input size.
@@ -766,7 +759,7 @@ Image_ErrorCode OH_PixelmapNative_Flip(OH_PixelmapNative *pixelmap, bool shouldF
  * @see OH_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_Crop(OH_PixelmapNative *pixelmap, Image_Region *region);
+Image_ErrorCode OH_PixelmapNative_Crop(OH_PixelmapNative* pixelmap, Image_Region* region);
 
 /**
  * @brief Releases an <b>OH_PixelmapNative</b> object.
@@ -776,7 +769,7 @@ Image_ErrorCode OH_PixelmapNative_Crop(OH_PixelmapNative *pixelmap, Image_Region
  * @see OH_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_Release(OH_PixelmapNative *pixelmap);
+Image_ErrorCode OH_PixelmapNative_Release(OH_PixelmapNative* pixelmap);
 
 /**
  * @brief Converting images to alpha format
@@ -787,8 +780,8 @@ Image_ErrorCode OH_PixelmapNative_Release(OH_PixelmapNative *pixelmap);
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_ConvertAlphaFormat(OH_PixelmapNative* srcpixelmap,
-    OH_PixelmapNative* dstpixelmap, const bool isPremul);
+Image_ErrorCode OH_PixelmapNative_ConvertAlphaFormat(
+    OH_PixelmapNative* srcpixelmap, OH_PixelmapNative* dstpixelmap, const bool isPremul);
 
 /**
  * @brief Create a empty <b>PixelMap</b> object.
@@ -798,8 +791,8 @@ Image_ErrorCode OH_PixelmapNative_ConvertAlphaFormat(OH_PixelmapNative* srcpixel
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_CreateEmptyPixelmap(OH_Pixelmap_InitializationOptions *options,
-    OH_PixelmapNative **pixelmap);
+Image_ErrorCode OH_PixelmapNative_CreateEmptyPixelmap(
+    OH_Pixelmap_InitializationOptions* options, OH_PixelmapNative** pixelmap);
 
 /**
  * @brief Convert the image format based on the input target pixel format.
@@ -810,8 +803,8 @@ Image_ErrorCode OH_PixelmapNative_CreateEmptyPixelmap(OH_Pixelmap_Initialization
  * @return Returns {@link Image_ErrorCode} IMAGE_RESULT_SUCCESS - if the operation is successful.
  * @since 12
  */
-Image_ErrorCode OH_PixelMapNative_ConvertPixelFormat(OH_PixelmapNative *srcPixelMap, OH_PixelmapNative **destPixelMap,
-                                                     int32_t destPixelFormat);
+Image_ErrorCode OH_PixelMapNative_ConvertPixelFormat(
+    OH_PixelmapNative* srcPixelMap, OH_PixelmapNative** destPixelMap, int32_t destPixelFormat);
 
 /**
  * @brief Get metadata.
@@ -826,8 +819,8 @@ Image_ErrorCode OH_PixelMapNative_ConvertPixelFormat(OH_PixelmapNative *srcPixel
  * @see OH_PixelMapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_GetMetadata(OH_PixelmapNative *pixelmap, OH_Pixelmap_HdrMetadataKey key,
-    OH_Pixelmap_HdrMetadataValue **value);
+Image_ErrorCode OH_PixelmapNative_GetMetadata(
+    OH_PixelmapNative* pixelmap, OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue** value);
 
 /**
  * @brief Set metadata.
@@ -842,8 +835,8 @@ Image_ErrorCode OH_PixelmapNative_GetMetadata(OH_PixelmapNative *pixelmap, OH_Pi
  * @see OH_PixelMapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_SetMetadata(OH_PixelmapNative *pixelmap, OH_Pixelmap_HdrMetadataKey key,
-    OH_Pixelmap_HdrMetadataValue *value);
+Image_ErrorCode OH_PixelmapNative_SetMetadata(
+    OH_PixelmapNative* pixelmap, OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue* value);
 
 /**
  * @brief Get the native buffer from the PixelMap.
@@ -857,7 +850,7 @@ Image_ErrorCode OH_PixelmapNative_SetMetadata(OH_PixelmapNative *pixelmap, OH_Pi
  * @see OH_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_GetNativeBuffer(OH_PixelmapNative *pixelmap, OH_NativeBuffer **nativeBuffer);
+Image_ErrorCode OH_PixelmapNative_GetNativeBuffer(OH_PixelmapNative* pixelmap, OH_NativeBuffer** nativeBuffer);
 
 #ifdef __cplusplus
 };

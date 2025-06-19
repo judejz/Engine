@@ -36,29 +36,29 @@ void NativeInterfaceDependCheckTest::TearDownTestCase() {}
 void NativeInterfaceDependCheckTest::SetUp() {}
 void NativeInterfaceDependCheckTest::TearDown() {}
 
-OH_AVCodec *Create(AudioEncoderDemo *encoderDemo)
+OH_AVCodec* Create(AudioEncoderDemo* encoderDemo)
 {
     return encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
 }
 
-OH_AVErrCode Destroy(AudioEncoderDemo *encoderDemo, OH_AVCodec *handle)
+OH_AVErrCode Destroy(AudioEncoderDemo* encoderDemo, OH_AVCodec* handle)
 {
     return encoderDemo->NativeDestroy(handle);
 }
 
-OH_AVErrCode SetCallback(AudioEncoderDemo *encoderDemo, OH_AVCodec *handle)
+OH_AVErrCode SetCallback(AudioEncoderDemo* encoderDemo, OH_AVCodec* handle)
 {
-    struct OH_AVCodecAsyncCallback cb = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
-                                         &OnOutputBufferAvailable};
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     return encoderDemo->NativeSetCallback(handle, cb);
 }
 
-OH_AVErrCode Configure(AudioEncoderDemo *encoderDemo, OH_AVCodec *handle)
+OH_AVErrCode Configure(AudioEncoderDemo* encoderDemo, OH_AVCodec* handle)
 {
     constexpr uint32_t CHANNEL_COUNT = 2;
     constexpr uint32_t SAMPLE_RATE = 44100;
     constexpr uint32_t BITS_RATE = 169000;
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, SAMPLE_RATE);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
@@ -73,12 +73,12 @@ OH_AVErrCode Configure(AudioEncoderDemo *encoderDemo, OH_AVCodec *handle)
     return ret;
 }
 
-OH_AVErrCode Prepare(AudioEncoderDemo *encoderDemo, OH_AVCodec *handle)
+OH_AVErrCode Prepare(AudioEncoderDemo* encoderDemo, OH_AVCodec* handle)
 {
     return encoderDemo->NativePrepare(handle);
 }
 
-OH_AVErrCode Start(AudioEncoderDemo *encoderDemo, OH_AVCodec *handle, uint32_t &index, uint8_t *data)
+OH_AVErrCode Start(AudioEncoderDemo* encoderDemo, OH_AVCodec* handle, uint32_t& index, uint8_t* data)
 {
     OH_AVErrCode ret = encoderDemo->NativeStart(handle);
     if (ret != AV_ERR_OK) {
@@ -92,22 +92,22 @@ OH_AVErrCode Start(AudioEncoderDemo *encoderDemo, OH_AVCodec *handle, uint32_t &
     return ret;
 }
 
-OH_AVErrCode Stop(AudioEncoderDemo *encoderDemo, OH_AVCodec *handle)
+OH_AVErrCode Stop(AudioEncoderDemo* encoderDemo, OH_AVCodec* handle)
 {
     return encoderDemo->NativeStop(handle);
 }
 
-OH_AVErrCode Flush(AudioEncoderDemo *encoderDemo, OH_AVCodec *handle)
+OH_AVErrCode Flush(AudioEncoderDemo* encoderDemo, OH_AVCodec* handle)
 {
     return encoderDemo->NativeFlush(handle);
 }
 
-OH_AVErrCode Reset(AudioEncoderDemo *encoderDemo, OH_AVCodec *handle)
+OH_AVErrCode Reset(AudioEncoderDemo* encoderDemo, OH_AVCodec* handle)
 {
     return encoderDemo->NativeReset(handle);
 }
 
-OH_AVErrCode PushInputData(AudioEncoderDemo *encoderDemo, OH_AVCodec *handle, uint32_t index)
+OH_AVErrCode PushInputData(AudioEncoderDemo* encoderDemo, OH_AVCodec* handle, uint32_t index)
 {
     OH_AVCodecBufferAttr info;
     constexpr uint32_t INFO_SIZE = 100;
@@ -119,7 +119,7 @@ OH_AVErrCode PushInputData(AudioEncoderDemo *encoderDemo, OH_AVCodec *handle, ui
     return encoderDemo->NativePushInputData(handle, index, info);
 }
 
-OH_AVErrCode PushInputDataEOS(AudioEncoderDemo *encoderDemo, OH_AVCodec *handle, uint32_t index)
+OH_AVErrCode PushInputDataEOS(AudioEncoderDemo* encoderDemo, OH_AVCodec* handle, uint32_t index)
 {
     OH_AVCodecBufferAttr info;
     info.size = 0;
@@ -139,8 +139,8 @@ OH_AVErrCode PushInputDataEOS(AudioEncoderDemo *encoderDemo, OH_AVCodec *handle,
 HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_001, TestSize.Level2)
 {
     OH_AVErrCode ret;
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -158,8 +158,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_002, TestSize.Level2)
 {
     OH_AVErrCode ret;
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -180,8 +180,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_003, TestSize.Level2)
 {
     OH_AVErrCode ret;
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = Configure(encoderDemo, handle);
@@ -202,8 +202,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_DEPEND_CHECK_004, TestSize.Level2)
 {
     OH_AVErrCode ret;
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -231,10 +231,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     cout << "handle is " << handle << endl;
     ASSERT_NE(nullptr, handle);
 
@@ -271,10 +271,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -308,10 +308,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -345,10 +345,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -382,10 +382,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -419,10 +419,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
     cout << "handle is " << handle << endl;
 
@@ -467,8 +467,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -490,8 +490,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -516,8 +516,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -545,10 +545,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -579,10 +579,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -616,10 +616,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -653,10 +653,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -690,10 +690,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -727,10 +727,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -767,10 +767,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = Start(encoderDemo, handle, trackId, data);
@@ -789,10 +789,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -820,10 +820,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -854,10 +854,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -891,10 +891,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -928,10 +928,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -965,10 +965,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1002,10 +1002,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1043,8 +1043,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
     OH_AVErrCode ret;
     uint32_t trackId = -1;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = PushInputData(encoderDemo, handle, trackId);
@@ -1064,8 +1064,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
     OH_AVErrCode ret;
     uint32_t trackId = -1;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1093,10 +1093,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1129,10 +1129,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1166,10 +1166,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1203,10 +1203,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1240,10 +1240,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1280,10 +1280,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1317,10 +1317,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1357,8 +1357,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = Flush(encoderDemo, handle);
@@ -1377,8 +1377,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1406,10 +1406,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1440,10 +1440,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1477,10 +1477,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1514,10 +1514,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1551,10 +1551,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1588,10 +1588,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1628,8 +1628,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = Stop(encoderDemo, handle);
@@ -1648,8 +1648,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1677,10 +1677,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1711,10 +1711,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1748,10 +1748,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1785,10 +1785,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1822,10 +1822,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1859,10 +1859,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1899,8 +1899,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = Reset(encoderDemo, handle);
@@ -1919,8 +1919,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1948,10 +1948,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -1982,10 +1982,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -2019,10 +2019,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -2056,10 +2056,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -2093,10 +2093,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -2130,10 +2130,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -2170,8 +2170,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = Destroy(encoderDemo, handle);
@@ -2188,8 +2188,8 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -2215,10 +2215,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -2247,10 +2247,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -2282,10 +2282,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -2317,10 +2317,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -2352,10 +2352,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);
@@ -2387,10 +2387,10 @@ HWTEST_F(NativeInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_ENCODER_INTERFACE_
 {
     OH_AVErrCode ret;
     uint32_t trackId = -1;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
 
-    AudioEncoderDemo *encoderDemo = new AudioEncoderDemo();
-    OH_AVCodec *handle = Create(encoderDemo);
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+    OH_AVCodec* handle = Create(encoderDemo);
     ASSERT_NE(nullptr, handle);
 
     ret = SetCallback(encoderDemo, handle);

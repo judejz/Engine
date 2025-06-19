@@ -22,7 +22,6 @@
 
 namespace OHOS::Ace {
 class AnrThread {
-
 public:
     static void Start();
     static void Stop();

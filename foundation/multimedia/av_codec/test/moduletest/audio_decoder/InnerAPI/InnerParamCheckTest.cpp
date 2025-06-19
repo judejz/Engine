@@ -49,7 +49,7 @@ void InnerParamCheckTest::TearDown() {}
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_001, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
 
     int32_t ret = decoderDemo->InnerCreateByMime("audio/mpeg");
     ASSERT_EQ(AVCS_ERR_OK, ret);
@@ -93,7 +93,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_001, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_002, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
 
     int32_t ret = decoderDemo->InnerCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     ASSERT_EQ(AVCS_ERR_OK, ret);
@@ -137,7 +137,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_002, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_003, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
 
     int32_t ret = decoderDemo->InnerCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     ASSERT_EQ(AVCS_ERR_OK, ret);
@@ -192,7 +192,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_003, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_004, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = decoderDemo->InnerCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     ASSERT_EQ(AVCS_ERR_OK, ret);
     Format audioParams;
@@ -246,7 +246,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_004, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_005, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = decoderDemo->InnerCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     ASSERT_EQ(AVCS_ERR_OK, ret);
     Format audioParams;
@@ -300,7 +300,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_005, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_006, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = decoderDemo->InnerCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     ASSERT_EQ(AVCS_ERR_OK, ret);
     Format audioParams;
@@ -346,7 +346,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_006, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_007, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = decoderDemo->InnerCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     ASSERT_EQ(AVCS_ERR_OK, ret);
     Format audioParams;
@@ -395,7 +395,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_007, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_008, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = decoderDemo->InnerCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     ASSERT_EQ(AVCS_ERR_OK, ret);
     Format audioParams;
@@ -443,7 +443,7 @@ HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_008, Test
  */
 HWTEST_F(InnerParamCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_PARAM_CHECK_009, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = decoderDemo->InnerCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     ASSERT_EQ(AVCS_ERR_OK, ret);
     Format audioParams;

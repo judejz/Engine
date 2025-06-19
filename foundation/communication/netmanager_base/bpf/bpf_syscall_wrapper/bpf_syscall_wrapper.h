@@ -27,7 +27,8 @@
 
 namespace OHOS {
 namespace Bpf {
-template <class Key, class Value> class BpfSyscallWrapper {
+template<class Key, class Value>
+class BpfSyscallWrapper {
 public:
     BpfSyscallWrapper<Key, Value>() = default;
 
@@ -38,7 +39,7 @@ public:
      * @param attr union consists of various anonymous structures
      * @return int return the result of executing the command
      */
-    static inline int BpfSyscall(int cmd, const bpf_attr &attr);
+    static inline int BpfSyscall(int cmd, const bpf_attr& attr);
 
     /**
      * Create A Bpf Map but for test only
@@ -50,8 +51,8 @@ public:
      * @param mapFlags map flag
      * @return int return a map file descriptor
      */
-    static int CreateMap(bpf_map_type mapType, uint32_t keySize, uint32_t valueSize, uint32_t maxEntries,
-                         uint32_t mapFlags);
+    static int CreateMap(
+        bpf_map_type mapType, uint32_t keySize, uint32_t valueSize, uint32_t maxEntries, uint32_t mapFlags);
 
     /**
      * Write Value To Bpf Map
@@ -62,7 +63,7 @@ public:
      * @param flags map flag
      * @return int true:write success false:failure
      */
-    static int WriteValueToMap(const int mapFd, const Key &key, const Value &value, uint64_t flags);
+    static int WriteValueToMap(const int mapFd, const Key& key, const Value& value, uint64_t flags);
 
     /**
      * LookUp Elem From Map
@@ -72,7 +73,7 @@ public:
      * @param value the value of Bpf Map
      * @return int true:find success false:failure
      */
-    static int LookUpElem(const int mapFd, const Key &key, const Value &value);
+    static int LookUpElem(const int mapFd, const Key& key, const Value& value);
 
     /**
      * Delete Elem From Map
@@ -81,7 +82,7 @@ public:
      * @param key the key of Bpf Map
      * @return int true:delete success false:failure
      */
-    static int DeleteElem(const int mapFd, const Key &key);
+    static int DeleteElem(const int mapFd, const Key& key);
 
     /**
      * Get the Next Key From Map
@@ -91,7 +92,7 @@ public:
      * @param next_key the key of Bpf Map
      * @return int return next key
      */
-    static int GetNextKey(const int mapFd, const Key &key, Key &next_key);
+    static int GetNextKey(const int mapFd, const Key& key, Key& next_key);
 
     /**
      * Get the First Key From Map
@@ -100,7 +101,7 @@ public:
      * @param firstKey the first key of Bpf Map
      * @return int return first key
      */
-    static int GetFirstKey(const int mapFd, Key &key);
+    static int GetFirstKey(const int mapFd, Key& key);
 
     /**
      * Attach Program To Map
@@ -128,7 +129,7 @@ public:
      * @param bfdFd bfd fd
      * @return int true:pin success false:failure
      */
-    static int BpfObjPin(const std::string &pathName, int bfdFd);
+    static int BpfObjPin(const std::string& pathName, int bfdFd);
 
     /**
      * Get Bpf Object By PathName
@@ -137,7 +138,7 @@ public:
      * @param fileFlags file flags
      * @return int return map file descriptor
      */
-    static int BpfObjGet(const std::string &pathName, uint32_t fileFlags);
+    static int BpfObjGet(const std::string& pathName, uint32_t fileFlags);
 
     /**
      * Get the Map Fd
@@ -146,7 +147,7 @@ public:
      * @param objFlags obj flags
      * @return int return map file descriptor
      */
-    static int GetMap(const std::string &pathName, uint32_t objFlags);
+    static int GetMap(const std::string& pathName, uint32_t objFlags);
 
     /**
      * Get the Map Fd
@@ -154,7 +155,7 @@ public:
      * @param pathName bpf map path
      * @return int return map file descriptor
      */
-    static int GetRWMap(const std::string &pathName);
+    static int GetRWMap(const std::string& pathName);
 
     /**
      * Get the Read—Only Map Fd
@@ -162,7 +163,7 @@ public:
      * @param pathName bpf map path
      * @return int return map file descriptor
      */
-    static int GetROMap(const std::string &pathName);
+    static int GetROMap(const std::string& pathName);
 
     /**
      * Get the Write—Only Map Fd
@@ -170,16 +171,16 @@ public:
      * @param pathName bpf map path
      * @return int return map file descriptor
      */
-    static int GetWOMap(const std::string &pathName);
+    static int GetWOMap(const std::string& pathName);
 
 private:
     static inline uint32_t BpfFdToU32(const int mapFd);
 
-    static inline uint64_t BpfMapPathNameToU64(const std::string &pathName);
+    static inline uint64_t BpfMapPathNameToU64(const std::string& pathName);
 
-    static inline uint64_t BpfMapKeyToU64(const Key &key);
+    static inline uint64_t BpfMapKeyToU64(const Key& key);
 
-    static inline uint64_t BpfMapValueToU64(const Value &value);
+    static inline uint64_t BpfMapValueToU64(const Value& value);
 };
 } // namespace Bpf
 } // namespace OHOS

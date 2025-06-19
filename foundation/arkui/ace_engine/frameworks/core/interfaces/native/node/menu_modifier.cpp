@@ -57,13 +57,15 @@ void SetMenuDivider(ArkUINodeHandle node, ArkUIMenuDividerOptions* dividerInfo, 
     CHECK_NULL_VOID(frameNode);
 
     V2::ItemDivider divider;
-    divider.strokeWidth = Dimension(dividerInfo->strokeWidth.value,
-        static_cast<OHOS::Ace::DimensionUnit>(dividerInfo->strokeWidth.units));
+    divider.strokeWidth = Dimension(
+        dividerInfo->strokeWidth.value, static_cast<OHOS::Ace::DimensionUnit>(dividerInfo->strokeWidth.units));
     divider.color = Color(dividerInfo->color);
-    divider.startMargin = Dimension(dividerInfo->startMargin.value,
-        static_cast<OHOS::Ace::DimensionUnit>(dividerInfo->startMargin.units));;
-    divider.endMargin = Dimension(dividerInfo->endMargin.value,
-        static_cast<OHOS::Ace::DimensionUnit>(dividerInfo->endMargin.units));;
+    divider.startMargin = Dimension(
+        dividerInfo->startMargin.value, static_cast<OHOS::Ace::DimensionUnit>(dividerInfo->startMargin.units));
+    ;
+    divider.endMargin =
+        Dimension(dividerInfo->endMargin.value, static_cast<OHOS::Ace::DimensionUnit>(dividerInfo->endMargin.units));
+    ;
     if (isGroupDivider) {
         MenuModelNG::SetItemGroupDivider(frameNode, divider);
     } else {
@@ -155,8 +157,7 @@ void SetRadius(ArkUINodeHandle node, const ArkUI_Float32* values, const int32_t*
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto topLeft =
-        Dimension(values[0], static_cast<OHOS::Ace::DimensionUnit>(units[0])); // 0: index of top left value
+    auto topLeft = Dimension(values[0], static_cast<OHOS::Ace::DimensionUnit>(units[0])); // 0: index of top left value
     auto topRight =
         Dimension(values[1], static_cast<OHOS::Ace::DimensionUnit>(units[1])); // 1: index of top right value
     auto bottomLeft =
@@ -242,5 +243,5 @@ const CJUIMenuModifier* GetCJUIMenuModifier()
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

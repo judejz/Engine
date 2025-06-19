@@ -64,12 +64,7 @@ struct AstcEncTestPara {
     bool sutEncEnable;
 };
 
-enum class TestEncRet {
-    ERR_OK = 0,
-    ERR_FILE_NOT_FIND,
-    ERR_ENC_FAILED,
-    ERR_LOW_LEVEL_FAILED
-};
+enum class TestEncRet { ERR_OK = 0, ERR_FILE_NOT_FIND, ERR_ENC_FAILED, ERR_LOW_LEVEL_FAILED };
 
 class PluginTextureEncodeTest : public testing::Test {
 public:
@@ -105,11 +100,11 @@ static std::unique_ptr<PixelMap> ConstructPixmap(int32_t width, int32_t height)
     if (bufferSize <= 0) {
         return nullptr;
     }
-    void *buffer = malloc(bufferSize);
+    void* buffer = malloc(bufferSize);
     if (buffer == nullptr) {
         return nullptr;
     }
-    uint8_t *ch = static_cast<uint8_t *>(buffer);
+    uint8_t* ch = static_cast<uint8_t*>(buffer);
     for (unsigned int i = 0; i < bufferSize; ++i) {
         *(ch++) = static_cast<uint8_t>(i % PIXEL_VALUE_MAX);
     }
@@ -137,12 +132,12 @@ HWTEST_F(PluginTextureEncodeTest, ASTCEncode001, TestSize.Level3)
 
     std::unique_ptr<PixelMap> pixelMap = ConstructPixmap(RGBA_TEST0001_WIDTH, RGBA_TEST0001_HEIGHT);
     ASSERT_NE(pixelMap, nullptr);
-    PixelMap *pixelMapPtr = pixelMap.get();
+    PixelMap* pixelMapPtr = pixelMap.get();
     ASSERT_NE(pixelMapPtr, nullptr);
 
-    uint8_t *output = static_cast<uint8_t *>(malloc(OUTPUT_SIZE_MAX));
+    uint8_t* output = static_cast<uint8_t*>(malloc(OUTPUT_SIZE_MAX));
     ASSERT_NE(output, nullptr);
-    BufferPackerStream *stream = new (std::nothrow) BufferPackerStream(output, OUTPUT_SIZE_MAX);
+    BufferPackerStream* stream = new (std::nothrow) BufferPackerStream(output, OUTPUT_SIZE_MAX);
     ASSERT_NE(stream, nullptr);
 
     struct PlEncodeOptions option = { "image/astc/4*4", 100, 1 }; // quality set to 100
@@ -181,10 +176,10 @@ HWTEST_F(PluginTextureEncodeTest, ASTCEncode002, TestSize.Level3)
 
     std::unique_ptr<PixelMap> pixelMap = ConstructPixmap(RGBA_TEST0001_WIDTH, RGBA_TEST0001_HEIGHT);
     ASSERT_NE(pixelMap, nullptr);
-    Media::PixelMap *pixelMapPtr = pixelMap.get();
+    Media::PixelMap* pixelMapPtr = pixelMap.get();
     ASSERT_NE(pixelMapPtr, nullptr);
 
-    BufferPackerStream *stream = nullptr;
+    BufferPackerStream* stream = nullptr;
 
     struct PlEncodeOptions option = { "image/astc/4*4", 100, 1 }; // quality set to 100
     AstcCodec astcEncoder;
@@ -203,11 +198,11 @@ HWTEST_F(PluginTextureEncodeTest, ASTCEncode003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginTextureEncodeTest: ASTCEncode003 start";
 
-    Media::PixelMap *pixelMapPtr = nullptr;
+    Media::PixelMap* pixelMapPtr = nullptr;
 
-    uint8_t *output = static_cast<uint8_t *>(malloc(OUTPUT_SIZE_MAX));
+    uint8_t* output = static_cast<uint8_t*>(malloc(OUTPUT_SIZE_MAX));
     ASSERT_NE(output, nullptr);
-    BufferPackerStream *stream = new (std::nothrow) BufferPackerStream(output, OUTPUT_SIZE_MAX);
+    BufferPackerStream* stream = new (std::nothrow) BufferPackerStream(output, OUTPUT_SIZE_MAX);
     ASSERT_NE(stream, nullptr);
 
     struct PlEncodeOptions option = { "image/astc/4*4", 100, 1 }; // quality set to 100
@@ -237,12 +232,12 @@ HWTEST_F(PluginTextureEncodeTest, ASTCEncode004, TestSize.Level3)
 
     std::unique_ptr<PixelMap> pixelMap = ConstructPixmap(RGBA_TEST0001_WIDTH, RGBA_TEST0001_HEIGHT);
     ASSERT_NE(pixelMap, nullptr);
-    Media::PixelMap *pixelMapPtr = pixelMap.get();
+    Media::PixelMap* pixelMapPtr = pixelMap.get();
     ASSERT_NE(pixelMapPtr, nullptr);
 
-    uint8_t *output = static_cast<uint8_t *>(malloc(OUTPUT_SIZE_MAX));
+    uint8_t* output = static_cast<uint8_t*>(malloc(OUTPUT_SIZE_MAX));
     ASSERT_NE(output, nullptr);
-    BufferPackerStream *stream = new (std::nothrow) BufferPackerStream(output, OUTPUT_SIZE_MAX);
+    BufferPackerStream* stream = new (std::nothrow) BufferPackerStream(output, OUTPUT_SIZE_MAX);
     ASSERT_NE(stream, nullptr);
 
     struct PlEncodeOptions option = { "image/astc/7*7", 100, 1 }; // quality set to 100
@@ -275,20 +270,20 @@ HWTEST_F(PluginTextureEncodeTest, AstcSoftwareEncode001, TestSize.Level3)
 
     std::unique_ptr<PixelMap> pixelMap = ConstructPixmap(RGBA_TEST0001_WIDTH, RGBA_TEST0001_HEIGHT);
     ASSERT_NE(pixelMap, nullptr);
-    Media::PixelMap *pixelMapPtr = pixelMap.get();
+    Media::PixelMap* pixelMapPtr = pixelMap.get();
     ASSERT_NE(pixelMapPtr, nullptr);
 
-    uint8_t *output = static_cast<uint8_t *>(malloc(OUTPUT_SIZE_MAX));
+    uint8_t* output = static_cast<uint8_t*>(malloc(OUTPUT_SIZE_MAX));
     ASSERT_NE(output, nullptr);
-    BufferPackerStream *stream = new (std::nothrow) BufferPackerStream(output, OUTPUT_SIZE_MAX);
+    BufferPackerStream* stream = new (std::nothrow) BufferPackerStream(output, OUTPUT_SIZE_MAX);
     ASSERT_NE(stream, nullptr);
 
     TextureEncodeOptions param = CreateDefaultEncParam();
     param.privateProfile_ = QualityProfile::HIGH_QUALITY_PROFILE;
-    int32_t blocksNum = ((param.width_ + param.blockX_ - 1) / param.blockX_) *
-        ((param.height_ + param.blockY_ - 1) / param.blockY_);
+    int32_t blocksNum =
+        ((param.width_ + param.blockX_ - 1) / param.blockX_) * ((param.height_ + param.blockY_ - 1) / param.blockY_);
     int32_t outSize = blocksNum * TEXTURE_BLOCK_BYTES + TEXTURE_BLOCK_BYTES;
-    auto outBuffer = static_cast<uint8_t *>(malloc(outSize));
+    auto outBuffer = static_cast<uint8_t*>(malloc(outSize));
     ASSERT_NE(outBuffer, nullptr);
 
     bool enableQualityCheck = true;
@@ -331,15 +326,15 @@ HWTEST_F(PluginTextureEncodeTest, AstcSoftwareEncode002, TestSize.Level3)
 
     std::unique_ptr<PixelMap> pixelMap = ConstructPixmap(RGBA_TEST0001_WIDTH, RGBA_TEST0001_HEIGHT);
     ASSERT_NE(pixelMap, nullptr);
-    Media::PixelMap *pixelMapPtr = pixelMap.get();
+    Media::PixelMap* pixelMapPtr = pixelMap.get();
     ASSERT_NE(pixelMapPtr, nullptr);
 
-    BufferPackerStream *stream = new (std::nothrow) BufferPackerStream(nullptr, OUTPUT_SIZE_MAX);
+    BufferPackerStream* stream = new (std::nothrow) BufferPackerStream(nullptr, OUTPUT_SIZE_MAX);
     ASSERT_NE(stream, nullptr);
 
     TextureEncodeOptions param = CreateDefaultEncParam();
-    int32_t blocksNum = ((param.width_ + param.blockX_ - 1) / param.blockX_) *
-        ((param.height_ + param.blockY_ - 1) / param.blockY_);
+    int32_t blocksNum =
+        ((param.width_ + param.blockX_ - 1) / param.blockX_) * ((param.height_ + param.blockY_ - 1) / param.blockY_);
     int32_t outSize = blocksNum * TEXTURE_BLOCK_BYTES + TEXTURE_BLOCK_BYTES;
     bool enableQualityCheck = false;
     struct PlEncodeOptions option = { "image/astc/4*4", 100, 1 }; // quality set to 100
@@ -369,7 +364,7 @@ HWTEST_F(PluginTextureEncodeTest, AstcEncBasedOnCl001, TestSize.Level3)
     TextureEncodeOptions param = CreateDefaultEncParam();
     param.stride_ = param.stride_ << RGBA_BYTES_PIXEL_LOG2;
     int32_t inputSize = (param.width_ * param.height_) << RGBA_BYTES_PIXEL_LOG2;
-    uint8_t *input = static_cast<uint8_t *>(malloc(inputSize));
+    uint8_t* input = static_cast<uint8_t*>(malloc(inputSize));
     ASSERT_NE(input, nullptr);
     for (int32_t i = 0; i < inputSize; ++i) {
         input[i] = static_cast<uint8_t>(i % PIXEL_VALUE_MAX);
@@ -394,7 +389,7 @@ HWTEST_F(PluginTextureEncodeTest, AstcEncBasedOnCl001, TestSize.Level3)
     ret = AstcClFillImage(&imageIn, input, param.stride_, param.width_, RGBA_MAX_HEIGHT + 1);
     ASSERT_EQ(ret, CL_ASTC_ENC_FAILED);
 
-    ClAstcImageOption *imageInPtr = nullptr;
+    ClAstcImageOption* imageInPtr = nullptr;
     ret = AstcClFillImage(imageInPtr, input, param.stride_, param.width_, param.height_);
     ASSERT_EQ(ret, CL_ASTC_ENC_FAILED);
 
@@ -415,8 +410,8 @@ HWTEST_F(PluginTextureEncodeTest, AstcEncBasedOnCl002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginTextureEncodeTest: AstcEncBasedOnCl002 start";
 
-    ClAstcHandle *astcClEncoder = static_cast<ClAstcHandle *>(malloc(sizeof(ClAstcHandle)));
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(OUTPUT_SIZE_MAX));
+    ClAstcHandle* astcClEncoder = static_cast<ClAstcHandle*>(malloc(sizeof(ClAstcHandle)));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(OUTPUT_SIZE_MAX));
     ClAstcImageOption imageIn;
 
     uint32_t ret = AstcClEncImage(nullptr, &imageIn, buffer);
@@ -453,7 +448,7 @@ HWTEST_F(PluginTextureEncodeTest, AstcEncBasedOnCl003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginTextureEncodeTest: AstcEncBasedOnCl003 start";
 
-    ClAstcHandle *astcClEncoder = static_cast<ClAstcHandle *>(calloc(1, sizeof(ClAstcHandle)));
+    ClAstcHandle* astcClEncoder = static_cast<ClAstcHandle*>(calloc(1, sizeof(ClAstcHandle)));
     uint32_t ret = AstcClClose(astcClEncoder);
     ASSERT_EQ(ret, CL_ASTC_ENC_SUCCESS);
 
@@ -464,8 +459,8 @@ HWTEST_F(PluginTextureEncodeTest, AstcEncBasedOnCl003, TestSize.Level3)
 }
 #endif
 
-static bool FillEncodeOptions(TextureEncodeOptions &param,
-    int32_t width, int32_t height, uint8_t block, QualityProfile privateProfile)
+static bool FillEncodeOptions(
+    TextureEncodeOptions& param, int32_t width, int32_t height, uint8_t block, QualityProfile privateProfile)
 {
     param.enableQualityCheck = false;
     param.hardwareFlag = false;
@@ -478,7 +473,7 @@ static bool FillEncodeOptions(TextureEncodeOptions &param,
     param.blockY_ = block;
     if ((param.blockX_ != 0) && (param.blockY_ != 0)) {
         param.blocksNum = ((param.width_ + param.blockX_ - 1) / param.blockX_) *
-            ((param.height_ + param.blockY_ - 1) / param.blockY_);
+                          ((param.height_ + param.blockY_ - 1) / param.blockY_);
     } else {
         return false;
     }
@@ -487,10 +482,10 @@ static bool FillEncodeOptions(TextureEncodeOptions &param,
 }
 
 #ifdef ENABLE_ASTC_ENCODE_BASED_GPU
-static bool TryAstcEncBasedOnCl(TextureEncodeOptions &param, uint8_t *inData,
-    uint8_t *buffer, const std::string &clBinPath)
+static bool TryAstcEncBasedOnCl(
+    TextureEncodeOptions& param, uint8_t* inData, uint8_t* buffer, const std::string& clBinPath)
 {
-    ClAstcHandle *astcClEncoder = nullptr;
+    ClAstcHandle* astcClEncoder = nullptr;
     if ((inData == nullptr) || (buffer == nullptr)) {
         GTEST_LOG_(ERROR) << "astc Please check TryAstcEncBasedOnCl input!";
         return false;
@@ -518,47 +513,47 @@ static bool TryAstcEncBasedOnCl(TextureEncodeOptions &param, uint8_t *inData,
 }
 #endif
 
-static void SelfCreatePixMap(uint8_t *pixelMap, size_t bytesPerFile, size_t idx)
+static void SelfCreatePixMap(uint8_t* pixelMap, size_t bytesPerFile, size_t idx)
 {
-    uint8_t *buf = pixelMap;
+    uint8_t* buf = pixelMap;
     for (size_t pixel = 0; pixel < bytesPerFile; pixel++) {
         *buf++ = (pixel + idx) % PIXEL_VALUE_MAX;
     }
 }
 
-static bool CheckFileIsExist(const std::string &name)
+static bool CheckFileIsExist(const std::string& name)
 {
     return (access(name.c_str(), F_OK) != -1); // -1 means that the file is  not exist
 }
 
-static TestEncRet ReadFileExtern(uint8_t *pixelMap, size_t bytesPerFile, size_t idx, AstcEncTestPara &testPara)
+static TestEncRet ReadFileExtern(uint8_t* pixelMap, size_t bytesPerFile, size_t idx, AstcEncTestPara& testPara)
 {
     const std::string testPath = "/data/local/tmp";
     char inFile[FILE_NAME_LENGTH];
-    if (sprintf_s(inFile, sizeof(inFile), "%s/%dx%d/a%04ld_%dx%d.rgb", testPath.c_str(),
-        testPara.width, testPara.height, idx + 1, testPara.width, testPara.height) < 0) {
-            return TestEncRet::ERR_LOW_LEVEL_FAILED;
+    if (sprintf_s(inFile, sizeof(inFile), "%s/%dx%d/a%04ld_%dx%d.rgb", testPath.c_str(), testPara.width,
+            testPara.height, idx + 1, testPara.width, testPara.height) < 0) {
+        return TestEncRet::ERR_LOW_LEVEL_FAILED;
     }
     std::string fileStr(inFile);
     if (!CheckFileIsExist(fileStr)) {
         GTEST_LOG_(ERROR) << "File is not exist: " << inFile;
         return TestEncRet::ERR_FILE_NOT_FIND;
     }
-    std::ifstream contents{fileStr};
-    std::string fileContent{std::istreambuf_iterator<char>{contents}, {}};
+    std::ifstream contents { fileStr };
+    std::string fileContent { std::istreambuf_iterator<char> { contents }, {} };
     if (fileContent.length() < bytesPerFile) {
-        GTEST_LOG_(ERROR) << "File size is too small: need " << bytesPerFile <<
-            " bytes, but the file only " << fileContent.length() << " bytes in " << inFile;
+        GTEST_LOG_(ERROR) << "File size is too small: need " << bytesPerFile << " bytes, but the file only "
+                          << fileContent.length() << " bytes in " << inFile;
         return TestEncRet::ERR_LOW_LEVEL_FAILED;
     }
-    if (memcpy_s(pixelMap, bytesPerFile, static_cast<const char *>(fileContent.c_str()), bytesPerFile) != 0) {
+    if (memcpy_s(pixelMap, bytesPerFile, static_cast<const char*>(fileContent.c_str()), bytesPerFile) != 0) {
         GTEST_LOG_(ERROR) << "file memcpy_s failed";
         return TestEncRet::ERR_LOW_LEVEL_FAILED;
     }
     return TestEncRet::ERR_OK;
 }
 
-static void FreeMem(uint8_t *pixelMap, uint8_t *astcBuf)
+static void FreeMem(uint8_t* pixelMap, uint8_t* astcBuf)
 {
     if (pixelMap != nullptr) {
         free(pixelMap);
@@ -568,17 +563,17 @@ static void FreeMem(uint8_t *pixelMap, uint8_t *astcBuf)
     }
 }
 
-TestEncRet EncodeMutiFrames(AstcEncTestPara &testPara)
+TestEncRet EncodeMutiFrames(AstcEncTestPara& testPara)
 {
     testPara.totalTime = 0;
     size_t bytesPerFile = testPara.width * testPara.height * BYTES_PER_PIXEL;
     std::string clBinPath = "/sys_prod/etc/graphic/AstcEncShader_ALN-AL00.bin";
     for (size_t idx = 0; idx < testPara.frames; idx++) {
-        uint8_t *pixelMap = static_cast<uint8_t *>(malloc(bytesPerFile * sizeof(uint8_t)));
+        uint8_t* pixelMap = static_cast<uint8_t*>(malloc(bytesPerFile * sizeof(uint8_t)));
         if (pixelMap == nullptr) {
             return TestEncRet::ERR_LOW_LEVEL_FAILED;
         }
-        uint8_t *astcBuf = static_cast<uint8_t *>(malloc(testPara.param.astcBytes * sizeof(uint8_t)));
+        uint8_t* astcBuf = static_cast<uint8_t*>(malloc(testPara.param.astcBytes * sizeof(uint8_t)));
         if (astcBuf == nullptr) {
             free(pixelMap);
             return TestEncRet::ERR_LOW_LEVEL_FAILED;
@@ -615,26 +610,25 @@ TestEncRet EncodeMutiFrames(AstcEncTestPara &testPara)
     return TestEncRet::ERR_OK;
 }
 
-TestEncRet TestCaseMultiFrameEnc(AstcEncTestPara &testPara)
+TestEncRet TestCaseMultiFrameEnc(AstcEncTestPara& testPara)
 {
-    if (!FillEncodeOptions(testPara.param, testPara.width, testPara.height,
-        testPara.block, testPara.privateProfile)) {
+    if (!FillEncodeOptions(testPara.param, testPara.width, testPara.height, testPara.block, testPara.privateProfile)) {
         GTEST_LOG_(ERROR) << "FillEncodeOptions failed";
         return TestEncRet::ERR_LOW_LEVEL_FAILED;
     }
     TestEncRet ret = EncodeMutiFrames(testPara);
     if (ret == TestEncRet::ERR_OK) {
-        GTEST_LOG_(INFO) << "isGPU:" << testPara.isBasedOnGpu << " SelfPixel:" << testPara.isSelfCreatePixMap <<
-            " profile:" << testPara.privateProfile << " " << testPara.param.width_ << "x" <<
-            testPara.param.height_ << " frames " <<
-            testPara.frames << " gpu astc encoding average time: " <<
-            static_cast<float>(testPara.totalTime) / static_cast<float>(testPara.frames) << "us";
+        GTEST_LOG_(INFO) << "isGPU:" << testPara.isBasedOnGpu << " SelfPixel:" << testPara.isSelfCreatePixMap
+                         << " profile:" << testPara.privateProfile << " " << testPara.param.width_ << "x"
+                         << testPara.param.height_ << " frames " << testPara.frames
+                         << " gpu astc encoding average time: "
+                         << static_cast<float>(testPara.totalTime) / static_cast<float>(testPara.frames) << "us";
     }
     return ret;
 }
 
-static AstcEncTestPara CreateAstcEncTestPara(int32_t width, int32_t height,
-    uint8_t block, size_t frames, bool isBasedOnGpu)
+static AstcEncTestPara CreateAstcEncTestPara(
+    int32_t width, int32_t height, uint8_t block, size_t frames, bool isBasedOnGpu)
 {
     AstcEncTestPara testPara;
     testPara.width = width;
@@ -867,16 +861,16 @@ HWTEST_F(PluginTextureEncodeTest, AstcEncoderTime_010, TestSize.Level3)
  * @tc.desc: BoundCheck for TryAstcEncBasedOnCl function
  * @tc.type: branch coverage
  */
-TestEncRet EncodeMutiFramesCL(AstcEncTestPara &testPara, const string shaderPath)
+TestEncRet EncodeMutiFramesCL(AstcEncTestPara& testPara, const string shaderPath)
 {
     testPara.totalTime = 0;
     size_t bytesPerFile = testPara.width * testPara.height * BYTES_PER_PIXEL;
     for (size_t idx = 0; idx < testPara.frames; idx++) {
-        uint8_t *pixelMap = static_cast<uint8_t *>(malloc(bytesPerFile * sizeof(uint8_t)));
+        uint8_t* pixelMap = static_cast<uint8_t*>(malloc(bytesPerFile * sizeof(uint8_t)));
         if (pixelMap == nullptr) {
             return TestEncRet::ERR_LOW_LEVEL_FAILED;
         }
-        uint8_t *astcBuf = static_cast<uint8_t *>(malloc(testPara.param.astcBytes * sizeof(uint8_t)));
+        uint8_t* astcBuf = static_cast<uint8_t*>(malloc(testPara.param.astcBytes * sizeof(uint8_t)));
         if (astcBuf == nullptr) {
             free(pixelMap);
             return TestEncRet::ERR_LOW_LEVEL_FAILED;
@@ -903,20 +897,19 @@ TestEncRet EncodeMutiFramesCL(AstcEncTestPara &testPara, const string shaderPath
     return TestEncRet::ERR_OK;
 }
 
-TestEncRet TestCaseMultiFrameEncCL(AstcEncTestPara &testPara, const string shaderPath)
+TestEncRet TestCaseMultiFrameEncCL(AstcEncTestPara& testPara, const string shaderPath)
 {
-    if (!FillEncodeOptions(testPara.param, testPara.width, testPara.height,
-        testPara.block, testPara.privateProfile)) {
+    if (!FillEncodeOptions(testPara.param, testPara.width, testPara.height, testPara.block, testPara.privateProfile)) {
         GTEST_LOG_(ERROR) << "FillEncodeOptions failed";
         return TestEncRet::ERR_LOW_LEVEL_FAILED;
     }
     TestEncRet ret = EncodeMutiFramesCL(testPara, shaderPath);
     if (ret == TestEncRet::ERR_OK) {
-        GTEST_LOG_(INFO) << "isGPU:" << testPara.isBasedOnGpu << " SelfPixel:" << testPara.isSelfCreatePixMap <<
-            " profile:" << testPara.privateProfile << " " << testPara.param.width_ << "x" <<
-            testPara.param.height_ << " frames " <<
-            testPara.frames << " gpu astc encoding average time: " <<
-            static_cast<float>(testPara.totalTime) / static_cast<float>(testPara.frames) << "us";
+        GTEST_LOG_(INFO) << "isGPU:" << testPara.isBasedOnGpu << " SelfPixel:" << testPara.isSelfCreatePixMap
+                         << " profile:" << testPara.privateProfile << " " << testPara.param.width_ << "x"
+                         << testPara.param.height_ << " frames " << testPara.frames
+                         << " gpu astc encoding average time: "
+                         << static_cast<float>(testPara.totalTime) / static_cast<float>(testPara.frames) << "us";
     }
     return ret;
 }
@@ -955,5 +948,5 @@ HWTEST_F(PluginTextureEncodeTest, SutEncoderBoundCheck_012, TestSize.Level3)
     ASSERT_EQ(AstcCodec::TryTextureSuperCompress(testPara.param, &astcBuf), false);
 }
 #endif
-} // namespace Multimedia
+} // namespace Media
 } // namespace OHOS

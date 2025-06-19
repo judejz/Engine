@@ -20,25 +20,16 @@ namespace DistributedDB {
 constexpr int TaskPoolImpl::IDLE_WAIT_PERIOD;
 
 TaskPoolImpl::TaskPoolImpl(int maxThreads, int minThreads)
-    : genericTasks_(false),
-      genericTaskCount_(0),
-      queuedTaskCount_(0),
-      isStarted_(false),
-      isStopping_(false),
-      maxThreads_(maxThreads),
-      minThreads_(minThreads),
-      curThreads_(0),
-      idleThreads_(0)
+    : genericTasks_(false), genericTaskCount_(0), queuedTaskCount_(0), isStarted_(false), isStopping_(false),
+      maxThreads_(maxThreads), minThreads_(minThreads), curThreads_(0), idleThreads_(0)
 {}
 
-TaskPoolImpl::~TaskPoolImpl()
-{}
+TaskPoolImpl::~TaskPoolImpl() {}
 
 int TaskPoolImpl::Start()
 {
     if (maxThreads_ < minThreads_) {
-        LOGE("Start task pool failed, maxThreads(%d) < minThreads(%d).",
-            maxThreads_, minThreads_);
+        LOGE("Start task pool failed, maxThreads(%d) < minThreads(%d).", maxThreads_, minThreads_);
         return -E_INVALID_ARGS;
     }
     if (maxThreads_ <= 0) {
@@ -69,13 +60,11 @@ void TaskPoolImpl::Stop()
     }
     isStopping_ = true;
     hasTasks_.notify_all();
-    allThreadsExited_.wait(lock, [this]() {
-        return this->curThreads_ <= 0;
-    });
+    allThreadsExited_.wait(lock, [this]() { return this->curThreads_ <= 0; });
     isStarted_ = false;
 }
 
-int TaskPoolImpl::Schedule(const Task &task)
+int TaskPoolImpl::Schedule(const Task& task)
 {
     if (!task) {
         return -E_INVALID_ARGS;
@@ -96,7 +85,7 @@ int TaskPoolImpl::Schedule(const Task &task)
     return E_OK;
 }
 
-int TaskPoolImpl::Schedule(const std::string &queueTag, const Task &task)
+int TaskPoolImpl::Schedule(const std::string& queueTag, const Task& task)
 {
     if (!task) {
         return -E_INVALID_ARGS;
@@ -117,7 +106,7 @@ int TaskPoolImpl::Schedule(const std::string &queueTag, const Task &task)
     return E_OK;
 }
 
-void TaskPoolImpl::ShrinkMemory(const std::string &tag)
+void TaskPoolImpl::ShrinkMemory(const std::string& tag)
 {
     std::lock_guard<std::mutex> guard(tasksMutex_);
     auto iter = queuedTasks_.find(tag);
@@ -128,7 +117,7 @@ void TaskPoolImpl::ShrinkMemory(const std::string &tag)
     }
 }
 
-bool TaskPoolImpl::IdleExit(std::unique_lock<std::mutex> &lock)
+bool TaskPoolImpl::IdleExit(std::unique_lock<std::mutex>& lock)
 {
     if (isStopping_) {
         return true;
@@ -136,8 +125,7 @@ bool TaskPoolImpl::IdleExit(std::unique_lock<std::mutex> &lock)
     ++idleThreads_;
     bool isGenericWorker = IsGenericWorker();
     if (!isGenericWorker && (curThreads_ > minThreads_)) {
-        std::cv_status status = hasTasks_.wait_for(lock,
-            std::chrono::seconds(IDLE_WAIT_PERIOD));
+        std::cv_status status = hasTasks_.wait_for(lock, std::chrono::seconds(IDLE_WAIT_PERIOD));
         if (status == std::cv_status::timeout && IsExecutingTasksEmpty()) {
             --idleThreads_;
             return true;
@@ -154,13 +142,13 @@ bool TaskPoolImpl::IdleExit(std::unique_lock<std::mutex> &lock)
 
 void TaskPoolImpl::SetThreadFree()
 {
-    for (auto &pair : queuedTasks_) {
-        TaskQueue *tq = &pair.second;
+    for (auto& pair : queuedTasks_) {
+        TaskQueue* tq = &pair.second;
         tq->ReleaseLock();
     }
 }
 
-Task TaskPoolImpl::ReapTask(TaskQueue *&queue)
+Task TaskPoolImpl::ReapTask(TaskQueue*& queue)
 {
     Task task = genericTasks_.GetTaskAutoLock();
     if (task != nullptr) {
@@ -173,8 +161,8 @@ Task TaskPoolImpl::ReapTask(TaskQueue *&queue)
         SetThreadFree();
         return nullptr;
     }
-    for (auto &pair : queuedTasks_) {
-        TaskQueue *tq = &pair.second;
+    for (auto& pair : queuedTasks_) {
+        TaskQueue* tq = &pair.second;
         task = tq->GetTaskAutoLock();
         if (task != nullptr) {
             queue = tq;
@@ -184,7 +172,7 @@ Task TaskPoolImpl::ReapTask(TaskQueue *&queue)
     return nullptr;
 }
 
-void TaskPoolImpl::GetTask(Task &task, TaskQueue *&queue)
+void TaskPoolImpl::GetTask(Task& task, TaskQueue*& queue)
 {
     std::unique_lock<std::mutex> lock(tasksMutex_);
 
@@ -221,9 +209,7 @@ int TaskPoolImpl::SpawnThreads(bool isStart)
     int limits = isStart ? minThreads_ : (curThreads_ + 1);
     while (curThreads_ < limits) {
         ++curThreads_;
-        std::thread thread([this]() {
-            TaskWorker();
-        });
+        std::thread thread([this]() { TaskWorker(); });
         LOGI("Task pool spawn cur:%d idle:%d.", curThreads_, idleThreads_);
         thread.detach();
     }
@@ -247,8 +233,8 @@ void TaskPoolImpl::ExitWorker()
 {
     std::lock_guard<std::mutex> guard(tasksMutex_);
     allThreadsExited_.notify_all();
-    LOGI("Task pool thread exit, cur:%d idle:%d, genericTaskCount:%d, queuedTaskCount:%d.",
-        curThreads_, idleThreads_, genericTaskCount_, queuedTaskCount_);
+    LOGI("Task pool thread exit, cur:%d idle:%d, genericTaskCount:%d, queuedTaskCount:%d.", curThreads_, idleThreads_,
+        genericTaskCount_, queuedTaskCount_);
 }
 
 void TaskPoolImpl::TaskWorker()
@@ -256,7 +242,7 @@ void TaskPoolImpl::TaskWorker()
     BecomeGenericWorker();
 
     while (true) {
-        TaskQueue *taskQueue = nullptr;
+        TaskQueue* taskQueue = nullptr;
         Task task = nullptr;
 
         GetTask(task, taskQueue);
@@ -272,7 +258,7 @@ void TaskPoolImpl::TaskWorker()
     ExitWorker();
 }
 
-void TaskPoolImpl::FinishExecuteTask(TaskQueue *taskQueue)
+void TaskPoolImpl::FinishExecuteTask(TaskQueue* taskQueue)
 {
     std::lock_guard<std::mutex> guard(tasksMutex_);
     if (taskQueue != nullptr) {
@@ -285,8 +271,7 @@ void TaskPoolImpl::FinishExecuteTask(TaskQueue *taskQueue)
 
 void TaskPoolImpl::TryToSpawnThreads()
 {
-    if ((curThreads_ >= maxThreads_) ||
-        (curThreads_ >= (queuedTaskCount_ + genericTaskCount_))) {
+    if ((curThreads_ >= maxThreads_) || (curThreads_ >= (queuedTaskCount_ + genericTaskCount_))) {
         return;
     }
     (void)(SpawnThreads(false));
@@ -297,7 +282,7 @@ bool TaskPoolImpl::IsExecutingTasksEmpty() const
     if (genericTaskCount_ > 0) {
         return false;
     }
-    for (const auto &item: queuedTasks_) {
+    for (const auto& item : queuedTasks_) {
         if (item.second.CanGetTask()) {
             return false;
         }

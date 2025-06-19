@@ -57,7 +57,7 @@ constexpr char PROHIBIT_NESTING_FAIL_MESSAGE[] =
 constexpr char PROHIBIT_NESTING_FAIL_IN_UEC_NAME[] = "Prohibit_Nesting_UIExtensionComponent";
 constexpr char PROHIBIT_NESTING_FAIL_IN_UEC_MESSAGE[] =
     "Prohibit nesting securityUIExtensionComponent in uIExtensionAbility";
-}
+} // namespace
 
 SecurityUIExtensionPattern::SecurityUIExtensionPattern()
     : PlatformPattern::PlatformPattern(AceLogTag::ACE_SECURITYUIEXTENSION, 0)
@@ -100,10 +100,8 @@ void SecurityUIExtensionPattern::Initialize(const NG::UIExtensionConfig& config)
     sessionCreateParam.hostPattern = WeakClaim(this);
     sessionCreateParam.instanceId = instanceId_;
     sessionCreateParam.isTransferringCaller = config.transferringCaller;
-    sessionWrapper_ = SessionWrapperFactory::CreateSessionWrapper(
-        config.sessionType, sessionCreateParam);
-    accessibilitySessionAdapter_ =
-        AceType::MakeRefPtr<AccessibilitySessionAdapterUIExtension>(sessionWrapper_);
+    sessionWrapper_ = SessionWrapperFactory::CreateSessionWrapper(config.sessionType, sessionCreateParam);
+    accessibilitySessionAdapter_ = AceType::MakeRefPtr<AccessibilitySessionAdapterUIExtension>(sessionWrapper_);
 }
 
 RefPtr<LayoutAlgorithm> SecurityUIExtensionPattern::CreateLayoutAlgorithm()
@@ -146,15 +144,15 @@ bool SecurityUIExtensionPattern::CheckConstraint()
     CHECK_NULL_RETURN(container, false);
     if (container->GetUIContentType() == UIContentType::SECURITY_UI_EXTENSION) {
         PLATFORM_LOGE("Not allowed nesting in SECURITY_UI_EXTENSION.");
-        FireOnErrorCallback(ERROR_CODE_UIEXTENSION_FORBID_CASCADE,
-            PROHIBIT_NESTING_FAIL_NAME, PROHIBIT_NESTING_FAIL_MESSAGE);
+        FireOnErrorCallback(
+            ERROR_CODE_UIEXTENSION_FORBID_CASCADE, PROHIBIT_NESTING_FAIL_NAME, PROHIBIT_NESTING_FAIL_MESSAGE);
         return false;
     }
 
     if (container->IsUIExtensionWindow()) {
         PLATFORM_LOGE("Not allowed nesting in UI_EXTENSION.");
-        FireOnErrorCallback(ERROR_CODE_UIEXTENSION_FORBID_CASCADE,
-            PROHIBIT_NESTING_FAIL_IN_UEC_NAME, PROHIBIT_NESTING_FAIL_IN_UEC_MESSAGE);
+        FireOnErrorCallback(ERROR_CODE_UIEXTENSION_FORBID_CASCADE, PROHIBIT_NESTING_FAIL_IN_UEC_NAME,
+            PROHIBIT_NESTING_FAIL_IN_UEC_MESSAGE);
         return false;
     }
 
@@ -224,8 +222,8 @@ void SecurityUIExtensionPattern::OnConnect()
     CHECK_NULL_VOID(sessionWrapper_);
     PLATFORM_LOGI("The session is connected and the current state is '%{public}s'.", ToString(state_));
     ContainerScope scope(instanceId_);
-    contentNode_ = FrameNode::CreateFrameNode(V2::UI_EXTENSION_SURFACE_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<Pattern>());
+    contentNode_ = FrameNode::CreateFrameNode(
+        V2::UI_EXTENSION_SURFACE_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<Pattern>());
     contentNode_->GetLayoutProperty()->UpdateMeasureType(MeasureType::MATCH_PARENT);
     contentNode_->SetHitTestMode(HitTestMode::HTMNONE);
     auto host = GetHost();
@@ -258,8 +256,7 @@ void SecurityUIExtensionPattern::OnConnect()
     auto uiExtensionManager = pipeline->GetUIExtensionManager();
     uiExtensionManager->AddAliveUIExtension(host->GetId(), WeakClaim(this));
     if (isFocused) {
-        uiExtensionManager->RegisterSecurityUIExtensionInFocus(
-            WeakClaim(this), sessionWrapper_);
+        uiExtensionManager->RegisterSecurityUIExtensionInFocus(WeakClaim(this), sessionWrapper_);
     }
 }
 
@@ -273,8 +270,7 @@ void SecurityUIExtensionPattern::OnDisconnect(bool isAbnormal)
     host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
 }
 
-void SecurityUIExtensionPattern::FireBindModalCallback()
-{}
+void SecurityUIExtensionPattern::FireBindModalCallback() {}
 
 void SecurityUIExtensionPattern::OnSyncGeometryNode(const DirtySwapConfig& config)
 {
@@ -283,8 +279,7 @@ void SecurityUIExtensionPattern::OnSyncGeometryNode(const DirtySwapConfig& confi
 
 void SecurityUIExtensionPattern::OnWindowShow()
 {
-    PLATFORM_LOGI("The window is being shown and the component is %{public}s.",
-        isVisible_ ? "visible" : "invisible");
+    PLATFORM_LOGI("The window is being shown and the component is %{public}s.", isVisible_ ? "visible" : "invisible");
     if (isVisible_) {
         NotifyForeground();
     }
@@ -292,8 +287,7 @@ void SecurityUIExtensionPattern::OnWindowShow()
 
 void SecurityUIExtensionPattern::OnWindowHide()
 {
-    PLATFORM_LOGI("The window is being hidden and the component is %{public}s.",
-        isVisible_ ? "visible" : "invisible");
+    PLATFORM_LOGI("The window is being hidden and the component is %{public}s.", isVisible_ ? "visible" : "invisible");
     if (isVisible_) {
         NotifyBackground();
     }
@@ -344,24 +338,20 @@ void SecurityUIExtensionPattern::OnAttachToFrameNode()
     CHECK_NULL_VOID(host);
     auto eventHub = host->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
-    OnAreaChangedFunc onAreaChangedFunc = [weak = WeakClaim(this)](
-        const RectF& oldRect,
-        const OffsetF& oldOrigin,
-        const RectF& rect,
-        const OffsetF& origin) {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            pattern->DispatchDisplayArea();
+    OnAreaChangedFunc onAreaChangedFunc = [weak = WeakClaim(this)](const RectF& oldRect, const OffsetF& oldOrigin,
+                                              const RectF& rect, const OffsetF& origin) {
+        auto pattern = weak.Upgrade();
+        CHECK_NULL_VOID(pattern);
+        pattern->DispatchDisplayArea();
     };
     eventHub->AddInnerOnAreaChangedCallback(host->GetId(), std::move(onAreaChangedFunc));
     pipeline->AddOnAreaChangeNode(host->GetId());
-    callbackId_ = pipeline->RegisterSurfacePositionChangedCallback(
-        [weak = WeakClaim(this)](int32_t, int32_t) {
-            auto pattern = weak.Upgrade();
-            if (pattern) {
-                pattern->DispatchDisplayArea(true);
-            }
-        });
+    callbackId_ = pipeline->RegisterSurfacePositionChangedCallback([weak = WeakClaim(this)](int32_t, int32_t) {
+        auto pattern = weak.Upgrade();
+        if (pattern) {
+            pattern->DispatchDisplayArea(true);
+        }
+    });
     PLATFORM_LOGI("OnAttachToFrameNode");
 }
 
@@ -398,7 +388,7 @@ bool SecurityUIExtensionPattern::HandleKeyEvent(const KeyEvent& event)
 {
     CHECK_NULL_RETURN(sessionWrapper_, false);
     if (!(event.IsDirectionalKey() || event.IsKey({ KeyCode::KEY_TAB }) || event.IsShiftWith(KeyCode::KEY_TAB) ||
-        event.IsKey({ KeyCode::KEY_MOVE_HOME }) || event.IsKey({ KeyCode::KEY_MOVE_END }) || event.IsEscapeKey())) {
+            event.IsKey({ KeyCode::KEY_MOVE_HOME }) || event.IsKey({ KeyCode::KEY_MOVE_END }) || event.IsEscapeKey())) {
         return false;
     }
     return sessionWrapper_->NotifyKeyEventSync(event.rawKeyEvent, event.isPreIme);
@@ -414,8 +404,7 @@ void SecurityUIExtensionPattern::HandleFocusEvent()
     DispatchFocusState(true);
     auto uiExtensionManager = pipeline->GetUIExtensionManager();
     CHECK_NULL_VOID(uiExtensionManager);
-    uiExtensionManager->RegisterSecurityUIExtensionInFocus(
-        WeakClaim(this), sessionWrapper_);
+    uiExtensionManager->RegisterSecurityUIExtensionInFocus(WeakClaim(this), sessionWrapper_);
 }
 
 void SecurityUIExtensionPattern::HandleBlurEvent()
@@ -467,12 +456,10 @@ void SecurityUIExtensionPattern::FireOnRemoteReadyCallback()
     CHECK_NULL_VOID(host);
     auto eventHub = host->GetEventHub<UIExtensionHub>();
     CHECK_NULL_VOID(eventHub);
-    eventHub->FireOnRemoteReadyCallback(
-        MakeRefPtr<NG::SecurityUIExtensionProxy>(sessionWrapper_, Claim(this)));
+    eventHub->FireOnRemoteReadyCallback(MakeRefPtr<NG::SecurityUIExtensionProxy>(sessionWrapper_, Claim(this)));
 }
 
-void SecurityUIExtensionPattern::FireOnTerminatedCallback(
-    int32_t code, const RefPtr<WantWrap>& wantWrap)
+void SecurityUIExtensionPattern::FireOnTerminatedCallback(int32_t code, const RefPtr<WantWrap>& wantWrap)
 {
     PLATFORM_LOGI("The state is changing from '%{public}s' to 'DESTRUCTION'.", ToString(state_));
     if (state_ == AbilityState::DESTRUCTION) {
@@ -494,8 +481,7 @@ void SecurityUIExtensionPattern::FireOnTerminatedCallback(
     eventHub->FireOnTerminatedCallback(code, wantWrap);
 }
 
-void SecurityUIExtensionPattern::FireOnErrorCallback(
-    int32_t code, const std::string& name, const std::string& message)
+void SecurityUIExtensionPattern::FireOnErrorCallback(int32_t code, const std::string& name, const std::string& message)
 {
     state_ = AbilityState::NONE;
     PlatformPattern::FireOnErrorCallback(code, name, message);
@@ -575,8 +561,8 @@ bool SecurityUIExtensionPattern::GetDensityDpi()
 
 void SecurityUIExtensionPattern::OnVisibleChange(bool visible)
 {
-    PLATFORM_LOGI("The component is changing from '%{public}s' to '%{public}s'.",
-        isVisible_ ? "visible" : "invisible", visible ? "visible" : "invisible");
+    PLATFORM_LOGI("The component is changing from '%{public}s' to '%{public}s'.", isVisible_ ? "visible" : "invisible",
+        visible ? "visible" : "invisible");
     isVisible_ = visible;
     if (visible) {
         NotifyForeground();
@@ -658,15 +644,13 @@ int32_t SecurityUIExtensionPattern::GetInstanceId()
     return instanceId_;
 }
 
-void SecurityUIExtensionPattern::DispatchOriginAvoidArea(
-    const Rosen::AvoidArea& avoidArea, uint32_t type)
+void SecurityUIExtensionPattern::DispatchOriginAvoidArea(const Rosen::AvoidArea& avoidArea, uint32_t type)
 {
     CHECK_NULL_VOID(sessionWrapper_);
     sessionWrapper_->NotifyOriginAvoidArea(avoidArea, type);
 }
 
-void SecurityUIExtensionPattern::SetWantWrap(
-    const RefPtr<OHOS::Ace::WantWrap>& wantWrap)
+void SecurityUIExtensionPattern::SetWantWrap(const RefPtr<OHOS::Ace::WantWrap>& wantWrap)
 {
     curWant_ = wantWrap;
 }
@@ -676,8 +660,7 @@ RefPtr<OHOS::Ace::WantWrap> SecurityUIExtensionPattern::GetWantWrap()
     return curWant_;
 }
 
-int64_t SecurityUIExtensionPattern::WrapExtensionAbilityId(
-    int64_t extensionOffset, int64_t abilityId)
+int64_t SecurityUIExtensionPattern::WrapExtensionAbilityId(int64_t extensionOffset, int64_t abilityId)
 {
     return uiExtensionId_ * extensionOffset + abilityId;
 }

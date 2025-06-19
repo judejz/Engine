@@ -26,9 +26,7 @@ namespace OHOS {
 namespace Media {
 class PreparingState : public State {
 public:
-    explicit PreparingState(StateId stateId, PlayExecutor& executor) : State(stateId, "PreparingState", executor)
-    {
-    }
+    explicit PreparingState(StateId stateId, PlayExecutor& executor) : State(stateId, "PreparingState", executor) {}
 
     ~PreparingState() override = default;
 
@@ -39,23 +37,23 @@ public:
         if (rtv != ErrorCode::SUCCESS) {
             nextAction = Action::TRANS_TO_INIT;
         }
-        return {rtv, nextAction};
+        return { rtv, nextAction };
     }
 
     std::tuple<ErrorCode, Action> Play() override
     {
         MEDIA_LOG_W("Play received in preparing state.");
-        return {ErrorCode::SUCCESS, Action::ACTION_PENDING};
+        return { ErrorCode::SUCCESS, Action::ACTION_PENDING };
     }
 
     std::tuple<ErrorCode, Action> Stop() override
     {
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_STOPPED};
+        return { ErrorCode::SUCCESS, Action::TRANS_TO_STOPPED };
     }
 
     std::tuple<ErrorCode, Action> OnReady() override
     {
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_READY};
+        return { ErrorCode::SUCCESS, Action::TRANS_TO_READY };
     }
 };
 } // namespace Media

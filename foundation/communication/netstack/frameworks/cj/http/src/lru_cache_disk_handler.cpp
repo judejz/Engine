@@ -22,10 +22,10 @@
 
 namespace OHOS::NetStack::Http {
 
-static size_t GetMapValueSize(const std::unordered_map<std::string, std::string> &m)
+static size_t GetMapValueSize(const std::unordered_map<std::string, std::string>& m)
 {
     size_t size = 0;
-    for (const auto &p : m) {
+    for (const auto& p : m) {
         if (p.second.size() > MAX_SIZE) {
             return INVALID_SIZE;
         }
@@ -42,21 +42,20 @@ static size_t GetMapValueSize(const std::unordered_map<std::string, std::string>
 
 LRUCache::Node::Node(std::string key, std::unordered_map<std::string, std::string> value)
     : key(std::move(key)), value(std::move(value))
-{
-}
+{}
 
 LRUCache::LRUCache() : capacity_(MAX_SIZE), size_(0) {}
 
 LRUCache::LRUCache(size_t capacity) : capacity_(std::min<size_t>(MAX_SIZE, capacity)), size_(0) {}
 
-void LRUCache::AddNode(const Node &node)
+void LRUCache::AddNode(const Node& node)
 {
     nodeList_.emplace_front(node);
     cache_[node.key] = nodeList_.begin();
     size_ += GetMapValueSize(node.value);
 }
 
-void LRUCache::MoveNodeToHead(const std::list<Node>::iterator &it)
+void LRUCache::MoveNodeToHead(const std::list<Node>::iterator& it)
 {
     std::string key = it->key;
     std::unordered_map<std::string, std::string> value = it->value;
@@ -76,7 +75,7 @@ void LRUCache::EraseTailNode()
     size_ -= GetMapValueSize(node.value);
 }
 
-std::unordered_map<std::string, std::string> LRUCache::Get(const std::string &key)
+std::unordered_map<std::string, std::string> LRUCache::Get(const std::string& key)
 {
     std::lock_guard<std::mutex> guard(mutex_);
 
@@ -89,7 +88,7 @@ std::unordered_map<std::string, std::string> LRUCache::Get(const std::string &ke
     return value;
 }
 
-void LRUCache::Put(const std::string &key, const std::unordered_map<std::string, std::string> &value)
+void LRUCache::Put(const std::string& key, const std::unordered_map<std::string, std::string>& value)
 {
     std::lock_guard<std::mutex> guard(mutex_);
 
@@ -118,7 +117,7 @@ void LRUCache::Put(const std::string &key, const std::unordered_map<std::string,
     }
 }
 
-void LRUCache::MergeOtherCache(const LRUCache &other)
+void LRUCache::MergeOtherCache(const LRUCache& other)
 {
     std::list<Node> reverseList;
     {
@@ -130,7 +129,7 @@ void LRUCache::MergeOtherCache(const LRUCache &other)
         reverseList = other.nodeList_;
     }
     reverseList.reverse();
-    for (const auto &node : reverseList) {
+    for (const auto& node : reverseList) {
         Put(node.key, node.value);
     }
 }
@@ -143,9 +142,9 @@ cJSON* LRUCache::WriteCacheToJsonValue()
     {
         // set mutex in min scope
         std::lock_guard<std::mutex> guard(mutex_);
-        for (const auto &node : nodeList_) {
-            cJSON *nodeKey = cJSON_CreateObject();
-            for (const auto &p : node.value) {
+        for (const auto& node : nodeList_) {
+            cJSON* nodeKey = cJSON_CreateObject();
+            for (const auto& p : node.value) {
                 cJSON_AddItemToObject(nodeKey, p.first.c_str(), cJSON_CreateString(p.second.c_str()));
             }
             cJSON_AddItemToObject(nodeKey, LRU_INDEX, cJSON_CreateString(std::to_string(index).c_str()));
@@ -160,14 +159,14 @@ void LRUCache::ReadCacheFromJsonValue(const cJSON* root)
 {
     std::vector<Node> nodeVec;
     for (int32_t i = 0; i < cJSON_GetArraySize(root); i++) {
-        cJSON *keyItem = cJSON_GetArrayItem(root, i);
+        cJSON* keyItem = cJSON_GetArrayItem(root, i);
         if (keyItem == nullptr || !cJSON_IsObject(keyItem)) {
             continue;
         }
         std::string key = keyItem->string;
         std::unordered_map<std::string, std::string> m;
         for (int32_t j = 0; j < cJSON_GetArraySize(keyItem); j++) {
-            cJSON *valueItem = cJSON_GetArrayItem(keyItem, j);
+            cJSON* valueItem = cJSON_GetArrayItem(keyItem, j);
             if (valueItem == nullptr) {
                 NETSTACK_LOGD("valueItem is null");
                 continue;
@@ -180,11 +179,11 @@ void LRUCache::ReadCacheFromJsonValue(const cJSON* root)
             nodeVec.emplace_back(key, m);
         }
     }
-    std::sort(nodeVec.begin(), nodeVec.end(), [](Node &a, Node &b) {
+    std::sort(nodeVec.begin(), nodeVec.end(), [](Node& a, Node& b) {
         return std::strtol(a.value[LRU_INDEX].c_str(), nullptr, DECIMAL_BASE) >
                std::strtol(b.value[LRU_INDEX].c_str(), nullptr, DECIMAL_BASE);
     });
-    for (auto &node : nodeVec) {
+    for (auto& node : nodeVec) {
         node.value.erase(LRU_INDEX);
         if (!node.value.empty()) {
             Put(node.key, node.value);
@@ -200,7 +199,7 @@ void LRUCache::Clear()
 
 DiskHandler::DiskHandler(std::string fileName) : fileName_(std::move(fileName)) {}
 
-void DiskHandler::Write(const std::string &str)
+void DiskHandler::Write(const std::string& str)
 {
     std::lock_guard<std::mutex> guard(mutex_);
     std::ofstream w(fileName_);
@@ -235,8 +234,7 @@ void DiskHandler::Delete()
 LRUCacheDiskHandler::LRUCacheDiskHandler(std::string fileName, size_t capacity)
     : diskHandler_(std::move(fileName)),
       capacity_(std::max<size_t>(std::min<size_t>(MAX_DISK_CACHE_SIZE, capacity), MIN_DISK_CACHE_SIZE))
-{
-}
+{}
 
 void LRUCacheDiskHandler::SetCapacity(size_t capacity)
 {
@@ -253,7 +251,7 @@ void LRUCacheDiskHandler::Delete()
 cJSON* LRUCacheDiskHandler::ReadJsonValueFromFile()
 {
     std::string jsonStr = diskHandler_.Read();
-    cJSON *root = cJSON_Parse(jsonStr.c_str());
+    cJSON* root = cJSON_Parse(jsonStr.c_str());
     if (root == nullptr) {
         NETSTACK_LOGE("parse json not success, maybe file is broken");
         return nullptr;
@@ -261,9 +259,9 @@ cJSON* LRUCacheDiskHandler::ReadJsonValueFromFile()
     return root;
 }
 
-void LRUCacheDiskHandler::WriteJsonValueToFile(const cJSON *root)
+void LRUCacheDiskHandler::WriteJsonValueToFile(const cJSON* root)
 {
-    char *jsonStr = cJSON_Print(root);
+    char* jsonStr = cJSON_Print(root);
     if (jsonStr == nullptr) {
         NETSTACK_LOGE("write json failed");
         return;
@@ -276,11 +274,11 @@ void LRUCacheDiskHandler::WriteJsonValueToFile(const cJSON *root)
 void LRUCacheDiskHandler::WriteCacheToJsonFile()
 {
     LRUCache oldCache(capacity_);
-    cJSON *readRoot = ReadJsonValueFromFile();
+    cJSON* readRoot = ReadJsonValueFromFile();
     oldCache.ReadCacheFromJsonValue(readRoot);
     cJSON_Delete(readRoot);
     oldCache.MergeOtherCache(cache_);
-    cJSON *writeRoot = oldCache.WriteCacheToJsonValue();
+    cJSON* writeRoot = oldCache.WriteCacheToJsonValue();
     WriteJsonValueToFile(writeRoot);
     cJSON_Delete(writeRoot);
     cache_.Clear();
@@ -288,12 +286,12 @@ void LRUCacheDiskHandler::WriteCacheToJsonFile()
 
 void LRUCacheDiskHandler::ReadCacheFromJsonFile()
 {
-    cJSON *root = ReadJsonValueFromFile();
+    cJSON* root = ReadJsonValueFromFile();
     cache_.ReadCacheFromJsonValue(root);
     cJSON_Delete(root);
 }
 
-std::unordered_map<std::string, std::string> LRUCacheDiskHandler::Get(const std::string &key)
+std::unordered_map<std::string, std::string> LRUCacheDiskHandler::Get(const std::string& key)
 {
     auto valueFromMemory = cache_.Get(key);
     if (!valueFromMemory.empty()) {
@@ -301,7 +299,7 @@ std::unordered_map<std::string, std::string> LRUCacheDiskHandler::Get(const std:
     }
 
     LRUCache diskCache(capacity_);
-    cJSON *root = ReadJsonValueFromFile();
+    cJSON* root = ReadJsonValueFromFile();
     diskCache.ReadCacheFromJsonValue(root);
     cJSON_Delete(root);
     auto valueFromDisk = diskCache.Get(key);
@@ -309,7 +307,7 @@ std::unordered_map<std::string, std::string> LRUCacheDiskHandler::Get(const std:
     return valueFromDisk;
 }
 
-void LRUCacheDiskHandler::Put(const std::string &key, const std::unordered_map<std::string, std::string> &value)
+void LRUCacheDiskHandler::Put(const std::string& key, const std::unordered_map<std::string, std::string>& value)
 {
     cache_.Put(key, value);
 }

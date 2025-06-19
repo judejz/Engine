@@ -398,4 +398,4 @@ auto FrameLayerInfoStdpAvc = R"([
 	{"frameId": 371, "dts": 12300000, "layer": 1, "discardable": false}
 ])"_json;
 
-#endif //LAYER_INFO_SDTP_AVC_H
+#endif // LAYER_INFO_SDTP_AVC_H

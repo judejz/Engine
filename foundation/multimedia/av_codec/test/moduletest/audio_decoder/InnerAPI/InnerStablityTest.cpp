@@ -32,24 +32,23 @@ using namespace testing::ext;
 using namespace OHOS;
 using namespace OHOS::MediaAVCodec;
 
-
 namespace {
-    class InnerStablityTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
+class InnerStablityTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-    void InnerStablityTest::SetUpTestCase() {}
-    void InnerStablityTest::TearDownTestCase() {}
-    void InnerStablityTest::SetUp() {}
-    void InnerStablityTest::TearDown() {}
+void InnerStablityTest::SetUpTestCase() {}
+void InnerStablityTest::TearDownTestCase() {}
+void InnerStablityTest::SetUp() {}
+void InnerStablityTest::TearDown() {}
 
-    constexpr int RUN_TIMES = 100000;
-    constexpr int RUN_TIME = 12 * 3600;
-}
+constexpr int RUN_TIMES = 100000;
+constexpr int RUN_TIME = 12 * 3600;
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_001
@@ -61,11 +60,10 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_001, TestSize
     srand(time(nullptr) * 10);
     AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
 
-    string mimeType[] = { "audio/mp4a-latm", "audio/mpeg", "audio/vorbis", "audio/flac", "audio/amr-wb",
-                          "audio/3gpp", "audio/g711mu" };
+    string mimeType[] = { "audio/mp4a-latm", "audio/mpeg", "audio/vorbis", "audio/flac", "audio/amr-wb", "audio/3gpp",
+        "audio/g711mu" };
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         int typeIndex = rand() % 4;
         decoderDemo->InnerCreateByMime(mimeType[typeIndex].c_str());
         cout << "run time is: " << i << endl;
@@ -75,7 +73,6 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_001, TestSize
 
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_002
@@ -87,8 +84,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_002, TestSize
     srand(time(nullptr) * 10);
     AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         decoderDemo->InnerCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
         cout << "run time is: " << i << endl;
         int32_t ret = decoderDemo->InnerDestroy();
@@ -96,7 +92,6 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_002, TestSize
     }
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_003
@@ -120,8 +115,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_003, TestSize
 
     decoderDemo->InnerConfigure(format);
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         ret = decoderDemo->InnerPrepare();
         cout << "run time is: " << i << ", ret is:" << ret << endl;
     }
@@ -130,7 +124,6 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_003, TestSize
 
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_004
@@ -154,8 +147,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_004, TestSize
     decoderDemo->InnerConfigure(format);
     decoderDemo->InnerPrepare();
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         ret = decoderDemo->InnerStart();
         cout << "run time is: " << i << ", ret is:" << ret << endl;
     }
@@ -164,7 +156,6 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_004, TestSize
 
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_005
@@ -189,8 +180,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_005, TestSize
     decoderDemo->InnerPrepare();
     decoderDemo->InnerStart();
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         ret = decoderDemo->InnerStop();
         cout << "run time is: " << i << ", ret is:" << ret << endl;
     }
@@ -224,14 +214,12 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_006, TestSize
     decoderDemo->InnerStart();
     decoderDemo->InnerStop();
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         ret = decoderDemo->InnerDestroy();
         cout << "run time is: " << i << ", ret is:" << ret << endl;
     }
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_007
@@ -256,15 +244,13 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_007, TestSize
     decoderDemo->InnerPrepare();
     decoderDemo->InnerStart();
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         ret = decoderDemo->InnerReset();
         cout << "run time is: " << i << ", ret is:" << ret << endl;
     }
     decoderDemo->InnerDestroy();
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_008
@@ -289,15 +275,13 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_008, TestSize
     decoderDemo->InnerPrepare();
     decoderDemo->InnerStart();
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         ret = decoderDemo->InnerFlush();
         cout << "run time is: " << i << ", ret is:" << ret << endl;
     }
     decoderDemo->InnerDestroy();
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_009
@@ -322,15 +306,13 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_009, TestSize
     decoderDemo->InnerPrepare();
     decoderDemo->InnerStart();
 
-    for (int i = 0; i < RUN_TIMES; i++)
-    {
+    for (int i = 0; i < RUN_TIMES; i++) {
         ret = decoderDemo->InnerRelease();
         cout << "run time is: " << i << ", ret is:" << ret << endl;
     }
     decoderDemo->InnerDestroy();
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_010
@@ -344,8 +326,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_010, TestSize
     ASSERT_NE(startTime, -1);
     time_t curTime = startTime;
 
-    while (difftime(curTime, startTime) < RUN_TIME)
-    {
+    while (difftime(curTime, startTime) < RUN_TIME) {
         cout << "run time: " << difftime(curTime, startTime) << " seconds" << endl;
         std::string inputFilePath = "s16p_128k_16000_1_dayuhaitang.mp3";
         std::string outputFilePath = "SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_010.pcm";
@@ -362,7 +343,6 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_010, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_011
  * @tc.name      : aac(long time)
@@ -375,8 +355,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_011, TestSize
     ASSERT_NE(startTime, -1);
     time_t curTime = startTime;
 
-    while (difftime(curTime, startTime) < RUN_TIME)
-    {
+    while (difftime(curTime, startTime) < RUN_TIME) {
         cout << "run time: " << difftime(curTime, startTime) << " seconds" << endl;
         std::string inputFilePath = "fltp_aac_low_128k_16000_2_dayuhaitang.aac";
         std::string outputFilePath = "SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_011.pcm";
@@ -394,7 +373,6 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_011, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_012
  * @tc.name      : avdec_vorbis(long time)
@@ -407,8 +385,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_012, TestSize
     ASSERT_NE(startTime, -1);
     time_t curTime = startTime;
 
-    while (difftime(curTime, startTime) < RUN_TIME)
-    {
+    while (difftime(curTime, startTime) < RUN_TIME) {
         cout << "run time: " << difftime(curTime, startTime) << " seconds" << endl;
         std::string inputFilePath = "fltp_128k_16000_2_dayuhaitang.ogg";
         std::string outputFilePath = "SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_012.pcm";
@@ -425,7 +402,6 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_012, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_013
  * @tc.name      : avdec_flac(long time)
@@ -438,8 +414,7 @@ HWTEST_F(InnerStablityTest, SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_013, TestSize
     ASSERT_NE(startTime, -1);
     time_t curTime = startTime;
 
-    while (difftime(curTime, startTime) < RUN_TIME)
-    {
+    while (difftime(curTime, startTime) < RUN_TIME) {
         cout << "run time: " << difftime(curTime, startTime) << " seconds" << endl;
         std::string inputFilePath = "s32_16000_2_dayuhaitang.flac";
         std::string outputFilePath = "SUB_MULTIMEDIA_AUDIO_DECODER_STABILITY_013.pcm";

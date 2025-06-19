@@ -40,7 +40,6 @@
 #include "timer_manager.h"
 #include "util_ex.h"
 
-
 #undef MMI_LOG_TAG
 #define MMI_LOG_TAG "KeyCommandHandler"
 
@@ -65,8 +64,8 @@ void KeyCommandHandler::HandlePointerEvent(const std::shared_ptr<PointerEvent> p
 {
     CHKPV(pointerEvent);
     if (OnHandleEvent(pointerEvent)) {
-        MMI_HILOGD("The pointerEvent start launch an ability, pointAction:%{public}s",
-            pointerEvent->DumpPointerAction());
+        MMI_HILOGD(
+            "The pointerEvent start launch an ability, pointAction:%{public}s", pointerEvent->DumpPointerAction());
     }
     CHKPV(nextHandler_);
     nextHandler_->HandlePointerEvent(pointerEvent);
@@ -304,8 +303,8 @@ void KeyCommandHandler::DoubleKnuckleGestureProcesser(const std::shared_ptr<Poin
     KnuckleGestureProcessor(touchEvent, doubleKnuckleGesture_);
 }
 
-void KeyCommandHandler::KnuckleGestureProcessor(const std::shared_ptr<PointerEvent> touchEvent,
-    KnuckleGesture &knuckleGesture)
+void KeyCommandHandler::KnuckleGestureProcessor(
+    const std::shared_ptr<PointerEvent> touchEvent, KnuckleGesture& knuckleGesture)
 {
     CALL_DEBUG_ENTER;
     CHKPV(touchEvent);
@@ -346,8 +345,8 @@ void KeyCommandHandler::KnuckleGestureProcessor(const std::shared_ptr<PointerEve
     AdjustDistanceConfigIfNeed(downToPrevDownDistance);
 }
 
-void KeyCommandHandler::UpdateKnuckleGestureInfo(const std::shared_ptr<PointerEvent> touchEvent,
-    KnuckleGesture &knuckleGesture)
+void KeyCommandHandler::UpdateKnuckleGestureInfo(
+    const std::shared_ptr<PointerEvent> touchEvent, KnuckleGesture& knuckleGesture)
 {
     auto id = touchEvent->GetPointerId();
     PointerEvent::PointerItem item;
@@ -361,8 +360,8 @@ void KeyCommandHandler::AdjustTimeIntervalConfigIfNeed(int64_t intervalTime)
 {
     CALL_DEBUG_ENTER;
     int64_t newTimeConfig;
-    MMI_HILOGI("down to prev up interval time:%{public}" PRId64 ",config time:%{public}" PRId64"",
-        intervalTime, downToPrevUpTimeConfig_);
+    MMI_HILOGI("down to prev up interval time:%{public}" PRId64 ",config time:%{public}" PRId64 "", intervalTime,
+        downToPrevUpTimeConfig_);
     if (downToPrevUpTimeConfig_ == DOUBLE_CLICK_INTERVAL_TIME_DEFAULT) {
         if (intervalTime < DOUBLE_CLICK_INTERVAL_TIME_DEFAULT || intervalTime > DOUBLE_CLICK_INTERVAL_TIME_SLOW) {
             return;
@@ -389,8 +388,8 @@ void KeyCommandHandler::AdjustDistanceConfigIfNeed(float distance)
 {
     CALL_DEBUG_ENTER;
     float newDistanceConfig;
-    MMI_HILOGI("down to prev down distance:%{public}f, config distance:%{public}f",
-        distance, downToPrevDownDistanceConfig_);
+    MMI_HILOGI(
+        "down to prev down distance:%{public}f, config distance:%{public}f", distance, downToPrevDownDistanceConfig_);
     if (IsEqual(downToPrevDownDistanceConfig_, distanceDefaultConfig_)) {
         if (distance < distanceDefaultConfig_ || distance > distanceLongConfig_) {
             return;
@@ -413,8 +412,8 @@ void KeyCommandHandler::AdjustDistanceConfigIfNeed(float distance)
     checkAdjustDistanceCount_ = 0;
 }
 
-void KeyCommandHandler::ReportKnuckleDoubleClickEvent(const std::shared_ptr<PointerEvent> touchEvent,
-    KnuckleGesture &knuckleGesture)
+void KeyCommandHandler::ReportKnuckleDoubleClickEvent(
+    const std::shared_ptr<PointerEvent> touchEvent, KnuckleGesture& knuckleGesture)
 {
     CHKPV(touchEvent);
     size_t size = touchEvent->GetPointerIds().size();
@@ -490,9 +489,8 @@ bool KeyCommandHandler::CheckTwoFingerGestureAction() const
     auto rightLimit = displayInfo->width - ConvertVPToPX(TOUCH_RIGHT_LIMIT);
     auto topLimit = ConvertVPToPX(TOUCH_TOP_LIMIT);
     auto bottomLimit = displayInfo->height - ConvertVPToPX(TOUCH_BOTTOM_LIMIT);
-    if (firstFinger.x <= leftLimit || firstFinger.x >= rightLimit ||
-        firstFinger.y <= topLimit || firstFinger.y >= bottomLimit ||
-        secondFinger.x <= leftLimit || secondFinger.x >= rightLimit ||
+    if (firstFinger.x <= leftLimit || firstFinger.x >= rightLimit || firstFinger.y <= topLimit ||
+        firstFinger.y >= bottomLimit || secondFinger.x <= leftLimit || secondFinger.x >= rightLimit ||
         secondFinger.y <= topLimit || secondFinger.y >= bottomLimit) {
         MMI_HILOGI("any finger out of region");
         return false;
@@ -521,12 +519,12 @@ int32_t KeyCommandHandler::ConvertVPToPX(int32_t vp) const
 bool KeyCommandHandler::ParseConfig()
 {
 #ifndef UNIT_TEST
-    const char *testPathSuffix = "/etc/multimodalinput/ability_launch_config.json";
+    const char* testPathSuffix = "/etc/multimodalinput/ability_launch_config.json";
 #else
-    const char *testPathSuffix = "/data/test/test.json";
+    const char* testPathSuffix = "/data/test/test.json";
 #endif // UNIT_TEST
     char buf[MAX_PATH_LEN] = { 0 };
-    char *filePath = GetOneCfgFile(testPathSuffix, buf, MAX_PATH_LEN);
+    char* filePath = GetOneCfgFile(testPathSuffix, buf, MAX_PATH_LEN);
 #ifndef UNIT_TEST
     std::string defaultConfig = "/system/etc/multimodalinput/ability_launch_config.json";
 #else
@@ -544,12 +542,12 @@ bool KeyCommandHandler::ParseConfig()
 bool KeyCommandHandler::ParseExcludeConfig()
 {
 #ifndef UNIT_TEST
-    const char *testPathSuffix = "/etc/multimodalinput/exclude_keys_config.json";
+    const char* testPathSuffix = "/etc/multimodalinput/exclude_keys_config.json";
 #else
-    const char *testPathSuffix = "/data/test/exclude_keys_config.json";
+    const char* testPathSuffix = "/data/test/exclude_keys_config.json";
 #endif // UNIT_TEST
     char buf[MAX_PATH_LEN] = { 0 };
-    char *filePath = GetOneCfgFile(testPathSuffix, buf, MAX_PATH_LEN);
+    char* filePath = GetOneCfgFile(testPathSuffix, buf, MAX_PATH_LEN);
 #ifndef UNIT_TEST
     std::string defaultConfig = "/system/etc/multimodalinput/exclude_keys_config.json";
 #else
@@ -578,7 +576,7 @@ void KeyCommandHandler::ParseRepeatKeyMaxCount()
     maxCount_ = tempCount;
 }
 
-bool KeyCommandHandler::ParseJson(const std::string &configFile)
+bool KeyCommandHandler::ParseJson(const std::string& configFile)
 {
     CALL_DEBUG_ENTER;
     std::string jsonStr = ReadJsonFile(configFile);
@@ -611,7 +609,7 @@ bool KeyCommandHandler::ParseJson(const std::string &configFile)
     return true;
 }
 
-bool KeyCommandHandler::ParseExcludeJson(const std::string &configFile)
+bool KeyCommandHandler::ParseExcludeJson(const std::string& configFile)
 {
     CALL_DEBUG_ENTER;
     std::string jsonStr = ReadJsonFile(configFile);
@@ -638,16 +636,16 @@ void KeyCommandHandler::Print()
 {
     MMI_HILOGI("shortcutKey count:%{public}zu", shortcutKeys_.size());
     int32_t row = 0;
-    for (const auto &item : shortcutKeys_) {
+    for (const auto& item : shortcutKeys_) {
         MMI_HILOGI("row:%{public}d", row++);
-        auto &shortcutKey = item.second;
-        for (const auto &prekey : shortcutKey.preKeys) {
+        auto& shortcutKey = item.second;
+        for (const auto& prekey : shortcutKey.preKeys) {
             MMI_HILOGI("preKey:%{public}d", prekey);
         }
         MMI_HILOGI("finalKey:%{public}d, keyDownDuration:%{public}d, triggerType:%{public}d,"
-                   " bundleName:%{public}s, abilityName:%{public}s", shortcutKey.finalKey,
-                   shortcutKey.keyDownDuration, shortcutKey.triggerType,
-                   shortcutKey.ability.bundleName.c_str(), shortcutKey.ability.abilityName.c_str());
+                   " bundleName:%{public}s, abilityName:%{public}s",
+            shortcutKey.finalKey, shortcutKey.keyDownDuration, shortcutKey.triggerType,
+            shortcutKey.ability.bundleName.c_str(), shortcutKey.ability.abilityName.c_str());
     }
 }
 
@@ -655,8 +653,8 @@ void KeyCommandHandler::PrintExcludeKeys()
 {
     size_t keysSize = excludeKeys_.size();
     for (size_t i = 0; i < keysSize; i++) {
-        MMI_HILOGD("keyCode:%{public}d, keyAction:%{public}d, delay:%{public}" PRId64,
-                   excludeKeys_[i].keyCode, excludeKeys_[i].keyAction, excludeKeys_[i].delay);
+        MMI_HILOGD("keyCode:%{public}d, keyAction:%{public}d, delay:%{public}" PRId64, excludeKeys_[i].keyCode,
+            excludeKeys_[i].keyAction, excludeKeys_[i].delay);
     }
 }
 
@@ -664,14 +662,14 @@ void KeyCommandHandler::PrintSeq()
 {
     MMI_HILOGI("sequences count:%{public}zu", sequences_.size());
     int32_t row = 0;
-    for (const auto &item : sequences_) {
+    for (const auto& item : sequences_) {
         MMI_HILOGI("row:%{public}d", row++);
         for (const auto& sequenceKey : item.sequenceKeys) {
-            MMI_HILOGI("keyCode:%{public}d, keyAction:%{public}d, delay:%{public}" PRId64,
-                       sequenceKey.keyCode, sequenceKey.keyAction, sequenceKey.delay);
+            MMI_HILOGI("keyCode:%{public}d, keyAction:%{public}d, delay:%{public}" PRId64, sequenceKey.keyCode,
+                sequenceKey.keyAction, sequenceKey.delay);
         }
-        MMI_HILOGI("bundleName:%{public}s, abilityName:%{public}s",
-                   item.ability.bundleName.c_str(), item.ability.abilityName.c_str());
+        MMI_HILOGI("bundleName:%{public}s, abilityName:%{public}s", item.ability.bundleName.c_str(),
+            item.ability.abilityName.c_str());
     }
 }
 
@@ -711,7 +709,7 @@ bool KeyCommandHandler::IsEnableCombineKey(const std::shared_ptr<KeyEvent> key)
         return true;
     }
     if (key->GetKeyCode() == KeyEvent::KEYCODE_L) {
-        for (const auto &item : key->GetKeyItems()) {
+        for (const auto& item : key->GetKeyItems()) {
             int32_t keyCode = item.GetKeyCode();
             if (keyCode != KeyEvent::KEYCODE_L && keyCode != KeyEvent::KEYCODE_META_LEFT &&
                 keyCode != KeyEvent::KEYCODE_META_RIGHT) {
@@ -741,7 +739,7 @@ void KeyCommandHandler::ParseStatusConfigObserver()
     }
 
     for (auto& item : shortcutKeys_) {
-        ShortcutKey &shortcutKey = item.second;
+        ShortcutKey& shortcutKey = item.second;
         if (shortcutKey.statusConfig.empty()) {
             continue;
         }
@@ -749,14 +747,13 @@ void KeyCommandHandler::ParseStatusConfigObserver()
     }
 }
 
-template <class T>
+template<class T>
 void KeyCommandHandler::CreateStatusConfigObserver(T& item)
 {
     CALL_DEBUG_ENTER;
     SettingObserver::UpdateFunc updateFunc = [&item](const std::string& key) {
         bool statusValue = true;
-        auto ret = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID)
-            .GetBoolValue(key, statusValue);
+        auto ret = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).GetBoolValue(key, statusValue);
         if (ret != RET_OK) {
             MMI_HILOGE("Get value from setting date fail");
             return;
@@ -764,16 +761,15 @@ void KeyCommandHandler::CreateStatusConfigObserver(T& item)
         MMI_HILOGI("Config changed key:%{public}s value:%{public}d", key.c_str(), statusValue);
         item.statusConfigValue = statusValue;
     };
-    sptr<SettingObserver> statusObserver = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID)
-        .CreateObserver(item.statusConfig, updateFunc);
+    sptr<SettingObserver> statusObserver =
+        SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).CreateObserver(item.statusConfig, updateFunc);
     ErrCode ret = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).RegisterObserver(statusObserver);
     if (ret != ERR_OK) {
         MMI_HILOGE("register setting observer failed, ret=%{public}d", ret);
         statusObserver = nullptr;
     }
     bool configVlaue = true;
-    ret = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID)
-        .GetBoolValue(item.statusConfig, configVlaue);
+    ret = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).GetBoolValue(item.statusConfig, configVlaue);
     if (ret != RET_OK) {
         MMI_HILOGE("Get value from setting date fail");
         return;
@@ -799,8 +795,7 @@ std::shared_ptr<KeyEvent> KeyCommandHandler::CreateKeyEvent(int32_t keyCode, int
 bool KeyCommandHandler::PreHandleEvent(const std::shared_ptr<KeyEvent> key)
 {
     CHKPF(key);
-    MMI_HILOGD("KeyEvent occured. keyCode:%{public}d, keyAction:%{public}d",
-               key->GetKeyCode(), key->GetKeyAction());
+    MMI_HILOGD("KeyEvent occured. keyCode:%{public}d, keyAction:%{public}d", key->GetKeyCode(), key->GetKeyAction());
     if (!IsEnableCombineKey(key)) {
         MMI_HILOGI("Combine key is taken over in key command");
         return false;
@@ -871,7 +866,7 @@ bool KeyCommandHandler::OnHandleEvent(const std::shared_ptr<KeyEvent> key)
 
     if (IsSpecialType(key->GetKeyCode(), SpecialType::SUBSCRIBER_BEFORE_DELAY)) {
         auto tmpKey = KeyEvent::Clone(key);
-        int32_t timerId = TimerMgr->AddTimer(SPECIAL_KEY_DOWN_DELAY, 1, [this, tmpKey] () {
+        int32_t timerId = TimerMgr->AddTimer(SPECIAL_KEY_DOWN_DELAY, 1, [this, tmpKey]() {
             MMI_HILOGD("Timer callback");
             auto it = specialTimers_.find(tmpKey->GetKeyCode());
             if (it != specialTimers_.end() && !it->second.empty()) {
@@ -958,8 +953,8 @@ bool KeyCommandHandler::HandleRepeatKeys(const std::shared_ptr<KeyEvent> keyEven
     return isLaunched || waitRepeatKey;
 }
 
-bool KeyCommandHandler::HandleRepeatKey(const RepeatKey &item, bool &isLaunched,
-    const std::shared_ptr<KeyEvent> keyEvent)
+bool KeyCommandHandler::HandleRepeatKey(
+    const RepeatKey& item, bool& isLaunched, const std::shared_ptr<KeyEvent> keyEvent)
 {
     CALL_DEBUG_ENTER;
     CHKPF(keyEvent);
@@ -969,8 +964,8 @@ bool KeyCommandHandler::HandleRepeatKey(const RepeatKey &item, bool &isLaunched,
     }
     if (count_ == item.times) {
         bool statusValue = true;
-        auto ret = SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID)
-            .GetBoolValue(item.statusConfig, statusValue);
+        auto ret =
+            SettingDataShare::GetInstance(MULTIMODAL_INPUT_SERVICE_ID).GetBoolValue(item.statusConfig, statusValue);
         if (ret != RET_OK) {
             MMI_HILOGE("Get value from setting date fail");
             return false;
@@ -989,7 +984,7 @@ bool KeyCommandHandler::HandleRepeatKey(const RepeatKey &item, bool &isLaunched,
     return true;
 }
 
-bool KeyCommandHandler::HandleKeyUpCancel(const RepeatKey &item, const std::shared_ptr<KeyEvent> keyEvent)
+bool KeyCommandHandler::HandleKeyUpCancel(const RepeatKey& item, const std::shared_ptr<KeyEvent> keyEvent)
 {
     CALL_DEBUG_ENTER;
     CHKPF(keyEvent);
@@ -1001,7 +996,7 @@ bool KeyCommandHandler::HandleKeyUpCancel(const RepeatKey &item, const std::shar
     return false;
 }
 
-bool KeyCommandHandler::HandleRepeatKeyCount(const RepeatKey &item, const std::shared_ptr<KeyEvent> keyEvent)
+bool KeyCommandHandler::HandleRepeatKeyCount(const RepeatKey& item, const std::shared_ptr<KeyEvent> keyEvent)
 {
     CALL_DEBUG_ENTER;
     CHKPF(keyEvent);
@@ -1021,9 +1016,7 @@ bool KeyCommandHandler::HandleRepeatKeyCount(const RepeatKey &item, const std::s
         }
 
         upActionTime_ = keyEvent->GetActionTime();
-        repeatTimerId_ = TimerMgr->AddTimer(intervalTime_ / SECONDS_SYSTEM, 1, [this] () {
-            SendKeyEvent();
-        });
+        repeatTimerId_ = TimerMgr->AddTimer(intervalTime_ / SECONDS_SYSTEM, 1, [this]() { SendKeyEvent(); });
         if (repeatTimerId_ < 0) {
             return false;
         }
@@ -1095,8 +1088,8 @@ bool KeyCommandHandler::HandleShortKeys(const std::shared_ptr<KeyEvent> keyEvent
     }
     ResetLastMatchedKey();
     bool result = false;
-    for (auto &item : shortcutKeys_) {
-        ShortcutKey &shortcutKey = item.second;
+    for (auto& item : shortcutKeys_) {
+        ShortcutKey& shortcutKey = item.second;
         if (!shortcutKey.statusConfigValue) {
             continue;
         }
@@ -1128,8 +1121,8 @@ bool KeyCommandHandler::HandleConsumedKeyEvent(const std::shared_ptr<KeyEvent> k
 {
     CALL_DEBUG_ENTER;
     CHKPF(keyEvent);
-    if (currentLaunchAbilityKey_.finalKey == keyEvent->GetKeyCode()
-        && keyEvent->GetKeyAction() == KeyEvent::KEY_ACTION_UP) {
+    if (currentLaunchAbilityKey_.finalKey == keyEvent->GetKeyCode() &&
+        keyEvent->GetKeyAction() == KeyEvent::KEY_ACTION_UP) {
         MMI_HILOGI("Handle consumed key event, cancel opration");
         ResetCurrentLaunchAbilityKey();
         auto keyEventCancel = std::make_shared<KeyEvent>(*keyEvent);
@@ -1142,11 +1135,11 @@ bool KeyCommandHandler::HandleConsumedKeyEvent(const std::shared_ptr<KeyEvent> k
     return false;
 }
 
-bool KeyCommandHandler::IsRepeatKeyEvent(const SequenceKey &sequenceKey)
+bool KeyCommandHandler::IsRepeatKeyEvent(const SequenceKey& sequenceKey)
 {
     for (size_t i = keys_.size(); i > 0; --i) {
-        if (keys_[i-1].keyCode == sequenceKey.keyCode) {
-            if (keys_[i-1].keyAction == sequenceKey.keyAction) {
+        if (keys_[i - 1].keyCode == sequenceKey.keyCode) {
+            if (keys_[i - 1].keyAction == sequenceKey.keyAction) {
                 MMI_HILOGI("Is repeat key, keyCode:%{public}d", sequenceKey.keyCode);
                 return true;
             }
@@ -1242,9 +1235,9 @@ bool KeyCommandHandler::AddSequenceKey(const std::shared_ptr<KeyEvent> keyEvent)
     return true;
 }
 
-bool KeyCommandHandler::HandleScreenLocked(Sequence& sequence, bool &isLaunchAbility)
+bool KeyCommandHandler::HandleScreenLocked(Sequence& sequence, bool& isLaunchAbility)
 {
-    sequence.timerId = TimerMgr->AddTimer(LONG_ABILITY_START_DELAY, 1, [this, sequence] () {
+    sequence.timerId = TimerMgr->AddTimer(LONG_ABILITY_START_DELAY, 1, [this, sequence]() {
         MMI_HILOGI("Timer callback");
         LaunchAbility(sequence);
     });
@@ -1258,7 +1251,7 @@ bool KeyCommandHandler::HandleScreenLocked(Sequence& sequence, bool &isLaunchAbi
     return true;
 }
 
-bool KeyCommandHandler::HandleNormalSequence(Sequence& sequence, bool &isLaunchAbility)
+bool KeyCommandHandler::HandleNormalSequence(Sequence& sequence, bool& isLaunchAbility)
 {
     if (sequence.abilityStartDelay == 0) {
         MMI_HILOGI("Start launch ability immediately");
@@ -1266,7 +1259,7 @@ bool KeyCommandHandler::HandleNormalSequence(Sequence& sequence, bool &isLaunchA
         isLaunchAbility = true;
         return true;
     }
-    sequence.timerId = TimerMgr->AddTimer(sequence.abilityStartDelay, 1, [this, sequence] () {
+    sequence.timerId = TimerMgr->AddTimer(sequence.abilityStartDelay, 1, [this, sequence]() {
         MMI_HILOGI("Timer callback");
         LaunchAbility(sequence);
     });
@@ -1279,7 +1272,7 @@ bool KeyCommandHandler::HandleNormalSequence(Sequence& sequence, bool &isLaunchA
     return true;
 }
 
-bool KeyCommandHandler::HandleSequence(Sequence &sequence, bool &isLaunchAbility)
+bool KeyCommandHandler::HandleSequence(Sequence& sequence, bool& isLaunchAbility)
 {
     CALL_DEBUG_ENTER;
     size_t keysSize = keys_.size();
@@ -1335,7 +1328,7 @@ bool KeyCommandHandler::HandleMulFingersTap(const std::shared_ptr<PointerEvent> 
     return false;
 }
 
-bool KeyCommandHandler::IsKeyMatch(const ShortcutKey &shortcutKey, const std::shared_ptr<KeyEvent> &key)
+bool KeyCommandHandler::IsKeyMatch(const ShortcutKey& shortcutKey, const std::shared_ptr<KeyEvent>& key)
 {
     CALL_DEBUG_ENTER;
     CHKPF(key);
@@ -1345,7 +1338,7 @@ bool KeyCommandHandler::IsKeyMatch(const ShortcutKey &shortcutKey, const std::sh
     if ((shortcutKey.preKeys.size() + 1) != key->GetKeyItems().size()) {
         return false;
     }
-    for (const auto &item : key->GetKeyItems()) {
+    for (const auto& item : key->GetKeyItems()) {
         int32_t keyCode = item.GetKeyCode();
         if (SkipFinalKey(keyCode, key)) {
             continue;
@@ -1358,13 +1351,13 @@ bool KeyCommandHandler::IsKeyMatch(const ShortcutKey &shortcutKey, const std::sh
     return true;
 }
 
-bool KeyCommandHandler::SkipFinalKey(const int32_t keyCode, const std::shared_ptr<KeyEvent> &key)
+bool KeyCommandHandler::SkipFinalKey(const int32_t keyCode, const std::shared_ptr<KeyEvent>& key)
 {
     CHKPF(key);
     return keyCode == key->GetKeyCode();
 }
 
-bool KeyCommandHandler::HandleKeyDown(ShortcutKey &shortcutKey)
+bool KeyCommandHandler::HandleKeyDown(ShortcutKey& shortcutKey)
 {
     CALL_DEBUG_ENTER;
     if (shortcutKey.keyDownDuration == 0) {
@@ -1372,7 +1365,7 @@ bool KeyCommandHandler::HandleKeyDown(ShortcutKey &shortcutKey)
         LaunchAbility(shortcutKey);
         return true;
     }
-    shortcutKey.timerId = TimerMgr->AddTimer(shortcutKey.keyDownDuration, 1, [this, shortcutKey] () {
+    shortcutKey.timerId = TimerMgr->AddTimer(shortcutKey.keyDownDuration, 1, [this, shortcutKey]() {
         MMI_HILOGI("Timer callback");
         currentLaunchAbilityKey_ = shortcutKey;
         LaunchAbility(shortcutKey);
@@ -1390,13 +1383,13 @@ bool KeyCommandHandler::HandleKeyDown(ShortcutKey &shortcutKey)
     return true;
 }
 
-int32_t KeyCommandHandler::GetKeyDownDurationFromXml(const std::string &businessId)
+int32_t KeyCommandHandler::GetKeyDownDurationFromXml(const std::string& businessId)
 {
     CALL_DEBUG_ENTER;
     return PREFERENCES_MGR->GetShortKeyDuration(businessId);
 }
 
-bool KeyCommandHandler::HandleKeyUp(const std::shared_ptr<KeyEvent> &keyEvent, const ShortcutKey &shortcutKey)
+bool KeyCommandHandler::HandleKeyUp(const std::shared_ptr<KeyEvent>& keyEvent, const ShortcutKey& shortcutKey)
 {
     CALL_DEBUG_ENTER;
     CHKPF(keyEvent);
@@ -1412,8 +1405,8 @@ bool KeyCommandHandler::HandleKeyUp(const std::shared_ptr<KeyEvent> &keyEvent, c
     }
     auto upTime = keyEvent->GetActionTime();
     auto downTime = keyItem->GetDownTime();
-    MMI_HILOGI("upTime:%{public}" PRId64 ",downTime:%{public}" PRId64 ",keyDownDuration:%{public}d",
-        upTime, downTime, shortcutKey.keyDownDuration);
+    MMI_HILOGI("upTime:%{public}" PRId64 ",downTime:%{public}" PRId64 ",keyDownDuration:%{public}d", upTime, downTime,
+        shortcutKey.keyDownDuration);
     if (upTime - downTime >= static_cast<int64_t>(shortcutKey.keyDownDuration) * 1000) {
         MMI_HILOGI("Skip, upTime - downTime >= duration");
         return false;
@@ -1423,7 +1416,7 @@ bool KeyCommandHandler::HandleKeyUp(const std::shared_ptr<KeyEvent> &keyEvent, c
     return true;
 }
 
-bool KeyCommandHandler::HandleKeyCancel(ShortcutKey &shortcutKey)
+bool KeyCommandHandler::HandleKeyCancel(ShortcutKey& shortcutKey)
 {
     CALL_DEBUG_ENTER;
     if (shortcutKey.timerId < 0) {
@@ -1436,7 +1429,7 @@ bool KeyCommandHandler::HandleKeyCancel(ShortcutKey &shortcutKey)
     return false;
 }
 
-void KeyCommandHandler::LaunchAbility(const Ability &ability, int64_t delay)
+void KeyCommandHandler::LaunchAbility(const Ability& ability, int64_t delay)
 {
     CALL_DEBUG_ENTER;
     if (ability.bundleName.empty()) {
@@ -1448,10 +1441,10 @@ void KeyCommandHandler::LaunchAbility(const Ability &ability, int64_t delay)
     want.SetAction(ability.action);
     want.SetUri(ability.uri);
     want.SetType(ability.type);
-    for (const auto &entity : ability.entities) {
+    for (const auto& entity : ability.entities) {
         want.AddEntity(entity);
     }
-    for (const auto &item : ability.params) {
+    for (const auto& item : ability.params) {
         want.SetParam(item.first, item.second);
     }
     DfxHisysevent::CalcComboStartTimes(delay);
@@ -1476,7 +1469,7 @@ void KeyCommandHandler::LaunchAbility(const Ability &ability, int64_t delay)
     MMI_HILOGI("End launch ability, bundleName:%{public}s", ability.bundleName.c_str());
 }
 
-void KeyCommandHandler::LaunchAbility(const Ability &ability)
+void KeyCommandHandler::LaunchAbility(const Ability& ability)
 {
     CALL_DEBUG_ENTER;
     AAFwk::Want want;
@@ -1484,10 +1477,10 @@ void KeyCommandHandler::LaunchAbility(const Ability &ability)
     want.SetAction(ability.action);
     want.SetUri(ability.uri);
     want.SetType(ability.uri);
-    for (const auto &entity : ability.entities) {
+    for (const auto& entity : ability.entities) {
         want.AddEntity(entity);
     }
-    for (const auto &item : ability.params) {
+    for (const auto& item : ability.params) {
         want.SetParam(item.first, item.second);
     }
 
@@ -1507,14 +1500,14 @@ void KeyCommandHandler::LaunchAbility(const Ability &ability)
     MMI_HILOGI("End launch ability, bundleName:%{public}s", ability.bundleName.c_str());
 }
 
-void KeyCommandHandler::LaunchAbility(const ShortcutKey &key)
+void KeyCommandHandler::LaunchAbility(const ShortcutKey& key)
 {
     CALL_INFO_TRACE;
     LaunchAbility(key.ability, lastMatchedKey_.keyDownDuration);
     ResetLastMatchedKey();
 }
 
-void KeyCommandHandler::LaunchAbility(const Sequence &sequence)
+void KeyCommandHandler::LaunchAbility(const Sequence& sequence)
 {
     CALL_INFO_TRACE;
     LaunchAbility(sequence.ability, sequence.abilityStartDelay);
@@ -1522,11 +1515,10 @@ void KeyCommandHandler::LaunchAbility(const Sequence &sequence)
 
 void ShortcutKey::Print() const
 {
-    for (const auto &prekey: preKeys) {
+    for (const auto& prekey : preKeys) {
         MMI_HILOGI("Eventkey matched, preKey:%{public}d", prekey);
     }
-    MMI_HILOGI("Eventkey matched, finalKey:%{public}d, bundleName:%{public}s",
-        finalKey, ability.bundleName.c_str());
+    MMI_HILOGI("Eventkey matched, finalKey:%{public}d, bundleName:%{public}s", finalKey, ability.bundleName.c_str());
 }
 
 void KeyCommandHandler::RemoveSubscribedTimer(int32_t keyCode)
@@ -1575,7 +1567,7 @@ void KeyCommandHandler::InterruptTimers()
     }
 }
 
-int32_t KeyCommandHandler::UpdateSettingsXml(const std::string &businessId, int32_t delay)
+int32_t KeyCommandHandler::UpdateSettingsXml(const std::string& businessId, int32_t delay)
 {
     CALL_DEBUG_ENTER;
     if (businessId.empty() || businessIds_.empty()) {

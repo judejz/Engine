@@ -174,11 +174,11 @@ HWTEST_F(JpegUtilsTest, SkipInputDataTest002, TestSize.Level3)
     GTEST_LOG_(INFO) << "JpegUtilsTest: SkipInputDataTest002 start";
     long numBytes = 0;
     j_decompress_ptr dinfo = (j_decompress_ptr)malloc(sizeof(jpeg_decompress_struct));
-    dinfo->src = (JpegSrcMgr *)malloc(sizeof(JpegSrcMgr));
-    JpegSrcMgr *src = static_cast<JpegSrcMgr *>(dinfo->src);
-    src->inputStream = (InputDataStream *)malloc(sizeof(InputDataStream));
+    dinfo->src = (JpegSrcMgr*)malloc(sizeof(JpegSrcMgr));
+    JpegSrcMgr* src = static_cast<JpegSrcMgr*>(dinfo->src);
+    src->inputStream = (InputDataStream*)malloc(sizeof(InputDataStream));
     ImagePlugin::SkipInputData(dinfo, numBytes);
     GTEST_LOG_(INFO) << "JpegUtilsTest: SkipInputDataTest002 end";
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

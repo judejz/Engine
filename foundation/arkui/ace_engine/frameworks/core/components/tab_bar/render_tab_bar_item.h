@@ -26,7 +26,7 @@
 namespace OHOS::Ace {
 
 class RenderTabBarItem : public RenderBox {
-DECLARE_ACE_TYPE(RenderTabBarItem, RenderBox)
+    DECLARE_ACE_TYPE(RenderTabBarItem, RenderBox)
 
 public:
     ~RenderTabBarItem() override = default;
@@ -49,8 +49,8 @@ public:
 
 protected:
     RenderTabBarItem();
-    void OnTouchTestHit(const Offset& coordinateOffset, const TouchRestrict& touchRestrict,
-        TouchTestResult& result) override;
+    void OnTouchTestHit(
+        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override;
     void OnMouseHoverEnterTest() override;
     void OnMouseHoverExitTest() override;
     void PerformLayout() override;
@@ -62,11 +62,10 @@ protected:
 private:
     void HandleTouchDown();
     void HandleTouchUp();
-    void StartHoverAnimation(RefPtr<Animator> controller,
-        RefPtr<KeyframeAnimation<double>>& doubleAnimation);
+    void StartHoverAnimation(RefPtr<Animator> controller, RefPtr<KeyframeAnimation<double>>& doubleAnimation);
     void ResetController(RefPtr<Animator>& controller);
-    void CreateDoubleAnimation(RefPtr<KeyframeAnimation<double>>& doubleAnimation, double beginValue,
-        double endValue, bool hover);
+    void CreateDoubleAnimation(
+        RefPtr<KeyframeAnimation<double>>& doubleAnimation, double beginValue, double endValue, bool hover);
     void PlayPressAnimation(double endOpacityRatio);
 
     bool touching_ = false; // whether the item is in touching

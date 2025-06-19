@@ -20,7 +20,7 @@
 
 #include "i_notify_callback.h"
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 namespace OHOS {
 namespace NetsysNative {
 class NET_SYMBOL_VISIBLE NotifyCallbackStub : public IRemoteStub<INotifyCallback> {
@@ -28,21 +28,21 @@ public:
     NotifyCallbackStub();
     virtual ~NotifyCallbackStub();
 
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int32_t OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
 private:
-    using NotifyCallbackFunc = int32_t (NotifyCallbackStub::*)(MessageParcel &, MessageParcel &);
+    using NotifyCallbackFunc = int32_t (NotifyCallbackStub::*)(MessageParcel&, MessageParcel&);
 
 private:
-    int32_t CmdOnInterfaceAddressUpdated(MessageParcel &data, MessageParcel &reply);
-    int32_t CmdOnInterfaceAddressRemoved(MessageParcel &data, MessageParcel &reply);
-    int32_t CmdOnInterfaceAdded(MessageParcel &data, MessageParcel &reply);
-    int32_t CmdOnInterfaceRemoved(MessageParcel &data, MessageParcel &reply);
-    int32_t CmdOnInterfaceChanged(MessageParcel &data, MessageParcel &reply);
-    int32_t CmdOnInterfaceLinkStateChanged(MessageParcel &data, MessageParcel &reply);
-    int32_t CmdOnRouteChanged(MessageParcel &data, MessageParcel &reply);
-    int32_t CmdDhcpSuccess(MessageParcel &data, MessageParcel &reply);
-    int32_t CmdOnBandwidthReachedLimit(MessageParcel &data, MessageParcel &reply);
+    int32_t CmdOnInterfaceAddressUpdated(MessageParcel& data, MessageParcel& reply);
+    int32_t CmdOnInterfaceAddressRemoved(MessageParcel& data, MessageParcel& reply);
+    int32_t CmdOnInterfaceAdded(MessageParcel& data, MessageParcel& reply);
+    int32_t CmdOnInterfaceRemoved(MessageParcel& data, MessageParcel& reply);
+    int32_t CmdOnInterfaceChanged(MessageParcel& data, MessageParcel& reply);
+    int32_t CmdOnInterfaceLinkStateChanged(MessageParcel& data, MessageParcel& reply);
+    int32_t CmdOnRouteChanged(MessageParcel& data, MessageParcel& reply);
+    int32_t CmdDhcpSuccess(MessageParcel& data, MessageParcel& reply);
+    int32_t CmdOnBandwidthReachedLimit(MessageParcel& data, MessageParcel& reply);
 
 private:
     std::map<uint32_t, NotifyCallbackFunc> memberFuncMap_;

@@ -19,13 +19,13 @@ using namespace testing::ext;
 
 namespace OHOS {
 namespace AudioStandard {
-void OHAudioCaptureUnitTest::SetUpTestCase(void) { }
+void OHAudioCaptureUnitTest::SetUpTestCase(void) {}
 
-void OHAudioCaptureUnitTest::TearDownTestCase(void) { }
+void OHAudioCaptureUnitTest::TearDownTestCase(void) {}
 
-void OHAudioCaptureUnitTest::SetUp(void) { }
+void OHAudioCaptureUnitTest::SetUp(void) {}
 
-void OHAudioCaptureUnitTest::TearDown(void) { }
+void OHAudioCaptureUnitTest::TearDown(void) {}
 
 OH_AudioStreamBuilder* OHAudioCaptureUnitTest::CreateCapturerBuilder()
 {
@@ -36,10 +36,10 @@ OH_AudioStreamBuilder* OHAudioCaptureUnitTest::CreateCapturerBuilder()
 }
 
 /**
-* @tc.name  : Test OH_AudioStreamBuilder_GenerateCapturer API via legal state.
-* @tc.number: OH_Audio_Capture_Generate_001
-* @tc.desc  : Test OH_AudioStreamBuilder_GenerateCapturer interface. Returns true, if the result is successful.
-*/
+ * @tc.name  : Test OH_AudioStreamBuilder_GenerateCapturer API via legal state.
+ * @tc.number: OH_Audio_Capture_Generate_001
+ * @tc.desc  : Test OH_AudioStreamBuilder_GenerateCapturer interface. Returns true, if the result is successful.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Generate_001, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -52,11 +52,11 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Generate_001, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test OH_AudioStreamBuilder_GenerateCapturer API via illegal OH_AudioStream_Type.
-* @tc.number: OH_Audio_Capture_Generate_002
-* @tc.desc  : Test OH_AudioStreamBuilder_GenerateCapturer interface. Returns error code, if the stream type is
-*             AUDIOSTREAM_TYPE_RENDERER.
-*/
+ * @tc.name  : Test OH_AudioStreamBuilder_GenerateCapturer API via illegal OH_AudioStream_Type.
+ * @tc.number: OH_Audio_Capture_Generate_002
+ * @tc.desc  : Test OH_AudioStreamBuilder_GenerateCapturer interface. Returns error code, if the stream type is
+ *             AUDIOSTREAM_TYPE_RENDERER.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Generate_002, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder;
@@ -72,10 +72,10 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Generate_002, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_Start API via legal state.
-* @tc.number: Audio_Capturer_Start_001
-* @tc.desc  : Test OH_AudioCapturer_Start interface. Returns true if start is successful.
-*/
+ * @tc.name  : Test OH_AudioCapturer_Start API via legal state.
+ * @tc.number: Audio_Capturer_Start_001
+ * @tc.desc  : Test OH_AudioCapturer_Start interface. Returns true if start is successful.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Start_001, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -91,10 +91,10 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Start_001, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_Start API via illegal state.
-* @tc.number: Audio_Capturer_Start_002
-* @tc.desc  : Test OH_AudioCapturer_Start interface. Returns error code, if Start interface is called twice.
-*/
+ * @tc.name  : Test OH_AudioCapturer_Start API via illegal state.
+ * @tc.number: Audio_Capturer_Start_002
+ * @tc.desc  : Test OH_AudioCapturer_Start interface. Returns error code, if Start interface is called twice.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Start_002, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -112,10 +112,10 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Start_002, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_Pause API via legal state.
-* @tc.number: OH_Audio_Capture_Pause_001
-* @tc.desc  : Test OH_AudioCapturer_Pause interface. Returns true if Pause is successful.
-*/
+ * @tc.name  : Test OH_AudioCapturer_Pause API via legal state.
+ * @tc.number: OH_Audio_Capture_Pause_001
+ * @tc.desc  : Test OH_AudioCapturer_Pause interface. Returns true if Pause is successful.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Pause_001, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -132,10 +132,10 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Pause_001, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_Pause API via illegal state, Pause without Start first.
-* @tc.number: OH_Audio_Capture_Pause_002
-* @tc.desc  : Test OH_AudioCapturer_Pause interface. Returns error code, if Pause without Start first.
-*/
+ * @tc.name  : Test OH_AudioCapturer_Pause API via illegal state, Pause without Start first.
+ * @tc.number: OH_Audio_Capture_Pause_002
+ * @tc.desc  : Test OH_AudioCapturer_Pause interface. Returns error code, if Pause without Start first.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Pause_002, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -151,10 +151,10 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Pause_002, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_Stop API via legal state.
-* @tc.number: OH_Audio_Capture_Stop_001
-* @tc.desc  : Test OH_AudioCapturer_Stop interface. Returns true if Stop is successful.
-*/
+ * @tc.name  : Test OH_AudioCapturer_Stop API via legal state.
+ * @tc.number: OH_Audio_Capture_Stop_001
+ * @tc.desc  : Test OH_AudioCapturer_Stop interface. Returns true if Stop is successful.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Stop_001, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -171,10 +171,10 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Stop_001, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_Stop API via illegal state, Stop without Start first.
-* @tc.number: OH_Audio_Capture_Stop_002
-* @tc.desc  : Test OH_AudioCapturer_Stop interface. Returns error code, if Stop without Start first.
-*/
+ * @tc.name  : Test OH_AudioCapturer_Stop API via illegal state, Stop without Start first.
+ * @tc.number: OH_Audio_Capture_Stop_002
+ * @tc.desc  : Test OH_AudioCapturer_Stop interface. Returns error code, if Stop without Start first.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Stop_002, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -190,10 +190,10 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Stop_002, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_Flush API via legal state.
-* @tc.number: OH_Audio_Capture_Flush_001
-* @tc.desc  : Test OH_AudioCapturer_Flush interface. Returns true if Flush is successful.
-*/
+ * @tc.name  : Test OH_AudioCapturer_Flush API via legal state.
+ * @tc.number: OH_Audio_Capture_Flush_001
+ * @tc.desc  : Test OH_AudioCapturer_Flush interface. Returns true if Flush is successful.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Flush_001, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -210,10 +210,10 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Flush_001, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_Flush API via illegal state.
-* @tc.number: OH_Audio_Capture_Flush_002
-* @tc.desc  : Test OH_AudioCapturer_Flush interface. Returns error code, if Flush without Start first.
-*/
+ * @tc.name  : Test OH_AudioCapturer_Flush API via illegal state.
+ * @tc.number: OH_Audio_Capture_Flush_002
+ * @tc.desc  : Test OH_AudioCapturer_Flush interface. Returns error code, if Flush without Start first.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Flush_002, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -229,10 +229,10 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Flush_002, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_Release API via legal state.
-* @tc.number: OH_Audio_Capture_Release_001
-* @tc.desc  : Test OH_AudioCapturer_Release interface. Returns true if Release is successful.
-*/
+ * @tc.name  : Test OH_AudioCapturer_Release API via legal state.
+ * @tc.number: OH_Audio_Capture_Release_001
+ * @tc.desc  : Test OH_AudioCapturer_Release interface. Returns true if Release is successful.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Release_001, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -248,11 +248,11 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_Release_001, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_GetLatencyMode API via legal state.
-* @tc.number: OH_Audio_Capture_GetParameter_001
-* @tc.desc  : Test OH_AudioCapturer_GetLatencyMode interface. Returns true if latencyMode is
-*             AUDIOSTREAM_LATENCY_MODE_NORMAL,because default latency mode is AUDIOSTREAM_LATENCY_MODE_NORMAL.
-*/
+ * @tc.name  : Test OH_AudioCapturer_GetLatencyMode API via legal state.
+ * @tc.number: OH_Audio_Capture_GetParameter_001
+ * @tc.desc  : Test OH_AudioCapturer_GetLatencyMode interface. Returns true if latencyMode is
+ *             AUDIOSTREAM_LATENCY_MODE_NORMAL,because default latency mode is AUDIOSTREAM_LATENCY_MODE_NORMAL.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_GetParameter_001, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -267,11 +267,11 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_GetParameter_001, TestSize.Level
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_GetCurrentState API via legal state.
-* @tc.number: OH_AudioCapturer_GetCurrentState_001
-* @tc.desc  : Test OH_AudioCapturer_GetCurrentState interface. Return true if the result state is
-*             AUDIOSTREAM_STATE_PREPARED.
-*/
+ * @tc.name  : Test OH_AudioCapturer_GetCurrentState API via legal state.
+ * @tc.number: OH_AudioCapturer_GetCurrentState_001
+ * @tc.desc  : Test OH_AudioCapturer_GetCurrentState interface. Return true if the result state is
+ *             AUDIOSTREAM_STATE_PREPARED.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_AudioCapturer_GetCurrentState_001, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -286,11 +286,11 @@ HWTEST(OHAudioCaptureUnitTest, OH_AudioCapturer_GetCurrentState_001, TestSize.Le
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_GetCurrentState API via legal state.
-* @tc.number: OH_AudioCapturer_GetCurrentState_002
-* @tc.desc  : Test OH_AudioCapturer_GetCurrentState interface. Return true if the result state is
-*             AUDIOSTREAM_STATE_RUNNING.
-*/
+ * @tc.name  : Test OH_AudioCapturer_GetCurrentState API via legal state.
+ * @tc.number: OH_AudioCapturer_GetCurrentState_002
+ * @tc.desc  : Test OH_AudioCapturer_GetCurrentState interface. Return true if the result state is
+ *             AUDIOSTREAM_STATE_RUNNING.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_AudioCapturer_GetCurrentState_002, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -307,11 +307,11 @@ HWTEST(OHAudioCaptureUnitTest, OH_AudioCapturer_GetCurrentState_002, TestSize.Le
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_GetCurrentState API via legal state.
-* @tc.number: OH_AudioCapturer_GetCurrentState_003
-* @tc.desc  : Test OH_AudioCapturer_GetCurrentState interface. Return true if the result state is
-*             AUDIOSTREAM_STATE_PAUSED.
-*/
+ * @tc.name  : Test OH_AudioCapturer_GetCurrentState API via legal state.
+ * @tc.number: OH_AudioCapturer_GetCurrentState_003
+ * @tc.desc  : Test OH_AudioCapturer_GetCurrentState interface. Return true if the result state is
+ *             AUDIOSTREAM_STATE_PAUSED.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_AudioCapturer_GetCurrentState_003, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -329,11 +329,11 @@ HWTEST(OHAudioCaptureUnitTest, OH_AudioCapturer_GetCurrentState_003, TestSize.Le
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_GetCurrentState API via legal state.
-* @tc.number: OH_AudioCapturer_GetCurrentState_004
-* @tc.desc  : Test OH_AudioCapturer_GetCurrentState interface. Return true if the result state is
-*             AUDIOSTREAM_STATE_STOPPED.
-*/
+ * @tc.name  : Test OH_AudioCapturer_GetCurrentState API via legal state.
+ * @tc.number: OH_AudioCapturer_GetCurrentState_004
+ * @tc.desc  : Test OH_AudioCapturer_GetCurrentState interface. Return true if the result state is
+ *             AUDIOSTREAM_STATE_STOPPED.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_AudioCapturer_GetCurrentState_004, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -351,10 +351,10 @@ HWTEST(OHAudioCaptureUnitTest, OH_AudioCapturer_GetCurrentState_004, TestSize.Le
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_GetStreamId API via legal state.
-* @tc.number: OH_Audio_Capture_GetParameter_002
-* @tc.desc  : Test OH_AudioCapturer_GetStreamId interface. Returns true if the result is AUDIOSTREAM_SUCCESS.
-*/
+ * @tc.name  : Test OH_AudioCapturer_GetStreamId API via legal state.
+ * @tc.number: OH_Audio_Capture_GetParameter_002
+ * @tc.desc  : Test OH_AudioCapturer_GetStreamId interface. Returns true if the result is AUDIOSTREAM_SUCCESS.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_GetParameter_002, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -368,11 +368,11 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_GetParameter_002, TestSize.Level
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_GetSamplingRate API via legal state.
-* @tc.number: OH_Audio_Capture_GetSamplingRate_001
-* @tc.desc  : Test OH_AudioCapturer_GetSamplingRate interface. Returns true if samplingRate is
-*             SAMPLE_RATE_48000,because default samplingRate is SAMPLE_RATE_48000.
-*/
+ * @tc.name  : Test OH_AudioCapturer_GetSamplingRate API via legal state.
+ * @tc.number: OH_Audio_Capture_GetSamplingRate_001
+ * @tc.desc  : Test OH_AudioCapturer_GetSamplingRate interface. Returns true if samplingRate is
+ *             SAMPLE_RATE_48000,because default samplingRate is SAMPLE_RATE_48000.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_GetSamplingRate_001, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -387,11 +387,11 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_GetSamplingRate_001, TestSize.Le
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_GetSampleFormat API via legal state.
-* @tc.number: OH_Audio_Capture_GetSampleFormat_001
-* @tc.desc  : Test OH_AudioCapturer_GetSampleFormat interface. Returns true if sampleFormat is
-*             AUDIOSTREAM_SAMPLE_S16LE,because default sampleFormat is AUDIOSTREAM_SAMPLE_S16LE.
-*/
+ * @tc.name  : Test OH_AudioCapturer_GetSampleFormat API via legal state.
+ * @tc.number: OH_Audio_Capture_GetSampleFormat_001
+ * @tc.desc  : Test OH_AudioCapturer_GetSampleFormat interface. Returns true if sampleFormat is
+ *             AUDIOSTREAM_SAMPLE_S16LE,because default sampleFormat is AUDIOSTREAM_SAMPLE_S16LE.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_AudioCapture_GetSampleFormat_001, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -406,11 +406,11 @@ HWTEST(OHAudioCaptureUnitTest, OH_AudioCapture_GetSampleFormat_001, TestSize.Lev
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_GetEncodingType API via legal state.
-* @tc.number: OH_Audio_Capture_GetEncodingType_001
-* @tc.desc  : Test OH_AudioCapturer_GetEncodingType interface. Returns true if encodingType is
-*             ENCODING_PCM,because default encodingType is ENCODING_PCM.
-*/
+ * @tc.name  : Test OH_AudioCapturer_GetEncodingType API via legal state.
+ * @tc.number: OH_Audio_Capture_GetEncodingType_001
+ * @tc.desc  : Test OH_AudioCapturer_GetEncodingType interface. Returns true if encodingType is
+ *             ENCODING_PCM,because default encodingType is ENCODING_PCM.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_GetEncodingType_001, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -425,11 +425,11 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_GetEncodingType_001, TestSize.Le
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_GetCapturerInfo API via legal state.
-* @tc.number: OH_Audio_Capture_GetCapturerInfo_001
-* @tc.desc  : Test OH_AudioCapturer_GetCapturerInfo interface. Returns true if sourceType is
-*             SOURCE_TYPE_MIC,because default sourceType is SOURCE_TYPE_MIC.
-*/
+ * @tc.name  : Test OH_AudioCapturer_GetCapturerInfo API via legal state.
+ * @tc.number: OH_Audio_Capture_GetCapturerInfo_001
+ * @tc.desc  : Test OH_AudioCapturer_GetCapturerInfo interface. Returns true if sourceType is
+ *             SOURCE_TYPE_MIC,because default sourceType is SOURCE_TYPE_MIC.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_GetCapturerInfo_001, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -444,10 +444,10 @@ HWTEST(OHAudioCaptureUnitTest, OH_Audio_Capture_GetCapturerInfo_001, TestSize.Le
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_GetTimestamp API via illegal state.
-* @tc.number: OH_AudioCapturer_GetTimestamp_001
-* @tc.desc  : Test OH_AudioCapturer_GetTimestamp interface. Return false if clockId is not CLOCK_MONOTONIC
-*/
+ * @tc.name  : Test OH_AudioCapturer_GetTimestamp API via illegal state.
+ * @tc.number: OH_AudioCapturer_GetTimestamp_001
+ * @tc.desc  : Test OH_AudioCapturer_GetTimestamp interface. Return false if clockId is not CLOCK_MONOTONIC
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_AudioCapturer_GetTimestamp_001, TestSize.Level0)
 {
     OH_AudioStreamBuilder* builder = OHAudioCaptureUnitTest::CreateCapturerBuilder();
@@ -461,17 +461,17 @@ HWTEST(OHAudioCaptureUnitTest, OH_AudioCapturer_GetTimestamp_001, TestSize.Level
 }
 
 /**
-* @tc.name  : Test OH_AudioCapturer_GetTimestamp API via illegal state.
-* @tc.number: OH_AudioCapturer_GetTimestamp_002
-* @tc.desc  : Test OH_AudioCapturer_GetTimestamp interface.Returns false if capturer is nullptr.
-*/
+ * @tc.name  : Test OH_AudioCapturer_GetTimestamp API via illegal state.
+ * @tc.number: OH_AudioCapturer_GetTimestamp_002
+ * @tc.desc  : Test OH_AudioCapturer_GetTimestamp interface.Returns false if capturer is nullptr.
+ */
 HWTEST(OHAudioCaptureUnitTest, OH_AudioCapturer_GetTimestamp_002, TestSize.Level0)
 {
     OH_AudioCapturer* audioCapturer = nullptr;
     int64_t framePosition;
     int64_t timestamp;
-    OH_AudioStream_Result result = OH_AudioCapturer_GetTimestamp(audioCapturer, CLOCK_MONOTONIC,
-        &framePosition, &timestamp);
+    OH_AudioStream_Result result =
+        OH_AudioCapturer_GetTimestamp(audioCapturer, CLOCK_MONOTONIC, &framePosition, &timestamp);
     EXPECT_TRUE(result != AUDIOSTREAM_SUCCESS);
 }
 } // namespace AudioStandard

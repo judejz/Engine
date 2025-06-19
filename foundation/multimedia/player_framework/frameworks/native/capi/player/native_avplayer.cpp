@@ -25,14 +25,14 @@
 #include "native_window.h"
 #include "avplayer.h"
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "NativeAVPlayer"};
-    constexpr uint32_t ERROR_CODE_MAP_LENGTH = 11;
-    constexpr uint32_t ERROR_CODE_API9_MAP_LENGTH = 11;
-    constexpr uint32_t STATE_MAP_LENGTH = 9;
-    constexpr uint32_t INFO_TYPE_LENGTH = 19;
-    constexpr int32_t UNSUPPORT_FORMAT_ERROR_CODE = 331350544;
-    constexpr int32_t AVPLAYER_ERR_UNSUPPORT = 9;
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "NativeAVPlayer" };
+constexpr uint32_t ERROR_CODE_MAP_LENGTH = 11;
+constexpr uint32_t ERROR_CODE_API9_MAP_LENGTH = 11;
+constexpr uint32_t STATE_MAP_LENGTH = 9;
+constexpr uint32_t INFO_TYPE_LENGTH = 19;
+constexpr int32_t UNSUPPORT_FORMAT_ERROR_CODE = 331350544;
+constexpr int32_t AVPLAYER_ERR_UNSUPPORT = 9;
+} // namespace
 
 using namespace OHOS::Media;
 using namespace OHOS::DrmStandard;
@@ -84,35 +84,35 @@ typedef struct PlayerOnInfoTypeConvert {
 } PlayerOnInfoTypeConvert;
 
 static const PlayerErrorCodeConvert g_errorCodeMap[ERROR_CODE_MAP_LENGTH] = {
-    {MSERR_EXT_OK, AV_ERR_OK},
-    {MSERR_EXT_NO_MEMORY, AV_ERR_NO_MEMORY},
-    {MSERR_EXT_OPERATE_NOT_PERMIT, AV_ERR_OPERATE_NOT_PERMIT},
-    {MSERR_EXT_INVALID_VAL, AV_ERR_INVALID_VAL},
-    {MSERR_EXT_IO, AV_ERR_IO},
-    {MSERR_EXT_TIMEOUT, AV_ERR_TIMEOUT},
-    {MSERR_EXT_UNKNOWN, AV_ERR_UNKNOWN},
-    {MSERR_EXT_SERVICE_DIED, AV_ERR_SERVICE_DIED},
-    {MSERR_EXT_INVALID_STATE, AV_ERR_INVALID_STATE},
-    {MSERR_EXT_UNSUPPORT, AV_ERR_UNSUPPORT},
-    {MSERR_EXT_EXTEND_START, AV_ERR_EXTEND_START},
+    { MSERR_EXT_OK, AV_ERR_OK },
+    { MSERR_EXT_NO_MEMORY, AV_ERR_NO_MEMORY },
+    { MSERR_EXT_OPERATE_NOT_PERMIT, AV_ERR_OPERATE_NOT_PERMIT },
+    { MSERR_EXT_INVALID_VAL, AV_ERR_INVALID_VAL },
+    { MSERR_EXT_IO, AV_ERR_IO },
+    { MSERR_EXT_TIMEOUT, AV_ERR_TIMEOUT },
+    { MSERR_EXT_UNKNOWN, AV_ERR_UNKNOWN },
+    { MSERR_EXT_SERVICE_DIED, AV_ERR_SERVICE_DIED },
+    { MSERR_EXT_INVALID_STATE, AV_ERR_INVALID_STATE },
+    { MSERR_EXT_UNSUPPORT, AV_ERR_UNSUPPORT },
+    { MSERR_EXT_EXTEND_START, AV_ERR_EXTEND_START },
 };
 
 static const PlayerErrorCodeApi9Convert g_errorCodeApi9Map[ERROR_CODE_API9_MAP_LENGTH] = {
-    {MSERR_EXT_API9_NO_PERMISSION, AV_ERR_OPERATE_NOT_PERMIT},
-    {MSERR_EXT_API9_PERMISSION_DENIED, AV_ERR_OPERATE_NOT_PERMIT},
-    {MSERR_EXT_API9_INVALID_PARAMETER, AV_ERR_INVALID_VAL},
-    {MSERR_EXT_API9_UNSUPPORT_CAPABILITY, AV_ERR_OPERATE_NOT_PERMIT},
-    {MSERR_EXT_API9_NO_MEMORY, AV_ERR_NO_MEMORY},
-    {MSERR_EXT_API9_OPERATE_NOT_PERMIT, AV_ERR_OPERATE_NOT_PERMIT},
-    {MSERR_EXT_API9_IO, AV_ERR_IO},
-    {MSERR_EXT_API9_TIMEOUT, AV_ERR_TIMEOUT},
-    {MSERR_EXT_API9_SERVICE_DIED, AV_ERR_SERVICE_DIED},
-    {MSERR_EXT_API9_UNSUPPORT_FORMAT, AV_ERR_UNSUPPORT},
-    {MSERR_EXT_API9_AUDIO_INTERRUPTED, AV_ERR_OPERATE_NOT_PERMIT},
+    { MSERR_EXT_API9_NO_PERMISSION, AV_ERR_OPERATE_NOT_PERMIT },
+    { MSERR_EXT_API9_PERMISSION_DENIED, AV_ERR_OPERATE_NOT_PERMIT },
+    { MSERR_EXT_API9_INVALID_PARAMETER, AV_ERR_INVALID_VAL },
+    { MSERR_EXT_API9_UNSUPPORT_CAPABILITY, AV_ERR_OPERATE_NOT_PERMIT },
+    { MSERR_EXT_API9_NO_MEMORY, AV_ERR_NO_MEMORY },
+    { MSERR_EXT_API9_OPERATE_NOT_PERMIT, AV_ERR_OPERATE_NOT_PERMIT },
+    { MSERR_EXT_API9_IO, AV_ERR_IO },
+    { MSERR_EXT_API9_TIMEOUT, AV_ERR_TIMEOUT },
+    { MSERR_EXT_API9_SERVICE_DIED, AV_ERR_SERVICE_DIED },
+    { MSERR_EXT_API9_UNSUPPORT_FORMAT, AV_ERR_UNSUPPORT },
+    { MSERR_EXT_API9_AUDIO_INTERRUPTED, AV_ERR_OPERATE_NOT_PERMIT },
 };
 
 static const StateConvert g_stateMap[STATE_MAP_LENGTH] = {
-    { PLAYER_STATE_ERROR, AV_ERROR},
+    { PLAYER_STATE_ERROR, AV_ERROR },
     { PLAYER_IDLE, AV_IDLE },
     { PLAYER_INITIALIZED, AV_INITIALIZED },
     { PLAYER_PREPARED, AV_PREPARED },
@@ -141,7 +141,7 @@ static const PlayerOnInfoTypeConvert g_onInfoType[INFO_TYPE_LENGTH] = {
     { INFO_TYPE_TRACKCHANGE, AV_INFO_TYPE_TRACKCHANGE },
     { INFO_TYPE_TRACK_INFO_UPDATE, AV_INFO_TYPE_TRACK_INFO_UPDATE },
     { INFO_TYPE_SUBTITLE_UPDATE_INFO, AV_INFO_TYPE_SUBTITLE_UPDATE },
-    { INFO_TYPE_AUDIO_DEVICE_CHANGE, AV_INFO_TYPE_AUDIO_OUTPUT_DEVICE_CHANGE},
+    { INFO_TYPE_AUDIO_DEVICE_CHANGE, AV_INFO_TYPE_AUDIO_OUTPUT_DEVICE_CHANGE },
 };
 
 static OH_AVErrCode MSErrCodeToAVErrCode(MediaServiceErrCode errorCode)
@@ -166,8 +166,7 @@ static OH_AVErrCode MSErrCodeToAVErrCodeApi9(MediaServiceExtErrCodeAPI9 errorCod
 }
 
 struct PlayerObject : public OH_AVPlayer {
-    explicit PlayerObject(const std::shared_ptr<Player> &player)
-        : player_(player) {}
+    explicit PlayerObject(const std::shared_ptr<Player>& player) : player_(player) {}
     ~PlayerObject() = default;
 
     void StartListenCurrentResource();
@@ -184,18 +183,19 @@ class DrmSystemInfoCallback {
 public:
     virtual ~DrmSystemInfoCallback() = default;
     virtual int32_t SetDrmSystemInfoCallback(Player_MediaKeySystemInfoCallback drmSystemInfoCallback) = 0;
-    virtual int32_t GetDrmSystemInfos(const Format &infoBody,
-        DRM_MediaKeySystemInfo *mediaKeySystemInfo, struct PlayerObject *playerObj) = 0;
+    virtual int32_t GetDrmSystemInfos(
+        const Format& infoBody, DRM_MediaKeySystemInfo* mediaKeySystemInfo, struct PlayerObject* playerObj) = 0;
 };
 #endif
 
 class NativeAVPlayerOnErrorCallback {
 public:
-    NativeAVPlayerOnErrorCallback(OH_AVPlayerOnErrorCallback callback, void *userData)
-        : callback_(callback), userData_(userData) {}
+    NativeAVPlayerOnErrorCallback(OH_AVPlayerOnErrorCallback callback, void* userData)
+        : callback_(callback), userData_(userData)
+    {}
     virtual ~NativeAVPlayerOnErrorCallback() = default;
 
-    void OnError(OH_AVPlayer *player, int32_t errorCode, const std::string &errorMsg)
+    void OnError(OH_AVPlayer* player, int32_t errorCode, const std::string& errorMsg)
     {
         CHECK_AND_RETURN(player != nullptr && callback_ != nullptr);
         callback_(player, errorCode, errorMsg.c_str(), userData_);
@@ -203,16 +203,17 @@ public:
 
 private:
     OH_AVPlayerOnErrorCallback callback_ = nullptr;
-    void *userData_ = nullptr;
+    void* userData_ = nullptr;
 };
 
 class NativeAVPlayerOnInfoCallback {
 public:
-    NativeAVPlayerOnInfoCallback(OH_AVPlayerOnInfoCallback callback, void *userData)
-        : callback_(callback), userData_(userData) {}
+    NativeAVPlayerOnInfoCallback(OH_AVPlayerOnInfoCallback callback, void* userData)
+        : callback_(callback), userData_(userData)
+    {}
     virtual ~NativeAVPlayerOnInfoCallback() = default;
 
-    void OnInfo(OH_AVPlayer *player, AVPlayerOnInfoType infoType, OH_AVFormat* infoBody)
+    void OnInfo(OH_AVPlayer* player, AVPlayerOnInfoType infoType, OH_AVFormat* infoBody)
     {
         CHECK_AND_RETURN(player != nullptr && callback_ != nullptr);
         callback_(player, infoType, infoBody, userData_);
@@ -220,64 +221,64 @@ public:
 
 private:
     OH_AVPlayerOnInfoCallback callback_ = nullptr;
-    void *userData_ = nullptr;
+    void* userData_ = nullptr;
 };
 
 #ifdef SUPPORT_DRM
 class NativeAVPlayerCallback : public PlayerCallback, public DrmSystemInfoCallback {
 public:
-    using OnInfoFunc = std::function<void(const int32_t, const Format &)>;
-    NativeAVPlayerCallback(OH_AVPlayer *player, AVPlayerCallback callback);
+    using OnInfoFunc = std::function<void(const int32_t, const Format&)>;
+    NativeAVPlayerCallback(OH_AVPlayer* player, AVPlayerCallback callback);
 
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody) override;
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
+    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody) override;
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
     int32_t SetDrmSystemInfoCallback(Player_MediaKeySystemInfoCallback drmSystemInfoCallback) override;
-    int32_t GetDrmSystemInfos(const Format &infoBody,
-        DRM_MediaKeySystemInfo *mediaKeySystemInfo, struct PlayerObject *playerObj) override;
+    int32_t GetDrmSystemInfos(
+        const Format& infoBody, DRM_MediaKeySystemInfo* mediaKeySystemInfo, struct PlayerObject* playerObj) override;
 #else
 class NativeAVPlayerCallback : public PlayerCallback {
 public:
-    using OnInfoFunc = std::function<void(const int32_t, const Format &)>;
-    NativeAVPlayerCallback(OH_AVPlayer *player, AVPlayerCallback callback);
+    using OnInfoFunc = std::function<void(const int32_t, const Format&)>;
+    NativeAVPlayerCallback(OH_AVPlayer* player, AVPlayerCallback callback);
 
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody) override;
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
+    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody) override;
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
 #endif
 
 public:
     int32_t SetPlayCallback(AVPlayerCallback callback);
-    int32_t SetOnErrorCallback(OH_AVPlayerOnErrorCallback callback, void *userData);
-    int32_t SetOnInfoCallback(OH_AVPlayerOnInfoCallback callback, void *userData);
+    int32_t SetOnErrorCallback(OH_AVPlayerOnErrorCallback callback, void* userData);
+    int32_t SetOnInfoCallback(OH_AVPlayerOnInfoCallback callback, void* userData);
     void Start();
     void Pause();
 
 private:
-    void OnSeekDoneCb(const int32_t extra, const Format &infoBody);
-    void OnSpeedDoneCb(const int32_t extra, const Format &infoBody);
-    void OnBitRateDoneCb(const int32_t extra, const Format &infoBody);
-    void OnEosCb(const int32_t extra, const Format &infoBody);
-    void OnStateChangeCb(const int32_t extra, const Format &infoBody);
-    void OnPositionUpdateCb(const int32_t extra, const Format &infoBody);
-    void OnVolumeChangeCb(const int32_t extra, const Format &infoBody);
-    void OnMessageCb(const int32_t extra, const Format &infoBody);
+    void OnSeekDoneCb(const int32_t extra, const Format& infoBody);
+    void OnSpeedDoneCb(const int32_t extra, const Format& infoBody);
+    void OnBitRateDoneCb(const int32_t extra, const Format& infoBody);
+    void OnEosCb(const int32_t extra, const Format& infoBody);
+    void OnStateChangeCb(const int32_t extra, const Format& infoBody);
+    void OnPositionUpdateCb(const int32_t extra, const Format& infoBody);
+    void OnVolumeChangeCb(const int32_t extra, const Format& infoBody);
+    void OnMessageCb(const int32_t extra, const Format& infoBody);
     void OnStartRenderFrameCb() const;
-    void OnVideoSizeChangedCb(const int32_t extra, const Format &infoBody);
-    void OnBufferingUpdateCb(const int32_t extra, const Format &infoBody);
-    void OnBitRateCollectedCb(const int32_t extra, const Format &infoBody);
-    void OnAudioInterruptCb(const int32_t extra, const Format &infoBody);
-    void OnDurationUpdateCb(const int32_t extra, const Format &infoBody);
-    void OnNotifyIsLiveStream(const int32_t extra, const Format &infoBody);
-    void OnTrackChangedCb(const int32_t extra, const Format &infoBody);
-    void OnTrackInfoUpdate(const int32_t extra, const Format &infoBody);
-    void OnSubtitleInfoCb(const int32_t extra, const Format &infoBody);
-    void OnAudioDeviceChangeCb(const int32_t extra, const Format &infoBody);
-    void OnDrmInfoUpdatedCb(const int32_t extra, const Format &infoBody);
+    void OnVideoSizeChangedCb(const int32_t extra, const Format& infoBody);
+    void OnBufferingUpdateCb(const int32_t extra, const Format& infoBody);
+    void OnBitRateCollectedCb(const int32_t extra, const Format& infoBody);
+    void OnAudioInterruptCb(const int32_t extra, const Format& infoBody);
+    void OnDurationUpdateCb(const int32_t extra, const Format& infoBody);
+    void OnNotifyIsLiveStream(const int32_t extra, const Format& infoBody);
+    void OnTrackChangedCb(const int32_t extra, const Format& infoBody);
+    void OnTrackInfoUpdate(const int32_t extra, const Format& infoBody);
+    void OnSubtitleInfoCb(const int32_t extra, const Format& infoBody);
+    void OnAudioDeviceChangeCb(const int32_t extra, const Format& infoBody);
+    void OnDrmInfoUpdatedCb(const int32_t extra, const Format& infoBody);
 
 private:
     std::mutex mutex_;
     std::atomic<bool> isReleased_ = false;
     std::atomic<bool> isSourceLoaded_ = false;
-    struct OH_AVPlayer *player_ = nullptr;
+    struct OH_AVPlayer* player_ = nullptr;
     std::shared_ptr<NativeAVPlayerOnErrorCallback> errorCallback_ = nullptr;
     std::shared_ptr<NativeAVPlayerOnInfoCallback> infoCallback_ = nullptr;
     std::map<uint32_t, OnInfoFunc> onInfoFuncs_;
@@ -299,52 +300,50 @@ void PlayerObject::PauseListenCurrentResource()
     }
 }
 
-NativeAVPlayerCallback::NativeAVPlayerCallback(OH_AVPlayer *player, AVPlayerCallback callback) : player_(player),
-    callback_(callback) {
+NativeAVPlayerCallback::NativeAVPlayerCallback(OH_AVPlayer* player, AVPlayerCallback callback)
+    : player_(player), callback_(callback)
+{
     MEDIA_LOGD("0x%{public}06" PRIXPTR " callback create", FAKE_POINTER(this));
     onInfoFuncs_ = {
-        { INFO_TYPE_SEEKDONE,
-            [this](const int32_t extra, const Format &infoBody) { OnSeekDoneCb(extra, infoBody); } },
+        { INFO_TYPE_SEEKDONE, [this](const int32_t extra, const Format& infoBody) { OnSeekDoneCb(extra, infoBody); } },
         { INFO_TYPE_SPEEDDONE,
-            [this](const int32_t extra, const Format &infoBody) { OnSpeedDoneCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnSpeedDoneCb(extra, infoBody); } },
         { INFO_TYPE_BITRATEDONE,
-            [this](const int32_t extra, const Format &infoBody) { OnBitRateDoneCb(extra, infoBody); } },
-        { INFO_TYPE_EOS,
-            [this](const int32_t extra, const Format &infoBody) { OnEosCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnBitRateDoneCb(extra, infoBody); } },
+        { INFO_TYPE_EOS, [this](const int32_t extra, const Format& infoBody) { OnEosCb(extra, infoBody); } },
         { INFO_TYPE_STATE_CHANGE,
-            [this](const int32_t extra, const Format &infoBody) { OnStateChangeCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnStateChangeCb(extra, infoBody); } },
         { INFO_TYPE_POSITION_UPDATE,
-            [this](const int32_t extra, const Format &infoBody) { OnPositionUpdateCb(extra, infoBody); } },
-        { INFO_TYPE_MESSAGE,
-            [this](const int32_t extra, const Format &infoBody) { OnMessageCb(extra, infoBody);} },
+            [this](const int32_t extra, const Format& infoBody) { OnPositionUpdateCb(extra, infoBody); } },
+        { INFO_TYPE_MESSAGE, [this](const int32_t extra, const Format& infoBody) { OnMessageCb(extra, infoBody); } },
         { INFO_TYPE_VOLUME_CHANGE,
-            [this](const int32_t extra, const Format &infoBody) { OnVolumeChangeCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnVolumeChangeCb(extra, infoBody); } },
         { INFO_TYPE_RESOLUTION_CHANGE,
-            [this](const int32_t extra, const Format &infoBody) { OnVideoSizeChangedCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnVideoSizeChangedCb(extra, infoBody); } },
         { INFO_TYPE_BUFFERING_UPDATE,
-            [this](const int32_t extra, const Format &infoBody) { OnBufferingUpdateCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnBufferingUpdateCb(extra, infoBody); } },
         { INFO_TYPE_BITRATE_COLLECT,
-            [this](const int32_t extra, const Format &infoBody) { OnBitRateCollectedCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnBitRateCollectedCb(extra, infoBody); } },
         { INFO_TYPE_INTERRUPT_EVENT,
-            [this](const int32_t extra, const Format &infoBody) { OnAudioInterruptCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnAudioInterruptCb(extra, infoBody); } },
         { INFO_TYPE_DURATION_UPDATE,
-            [this](const int32_t extra, const Format &infoBody) { OnDurationUpdateCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnDurationUpdateCb(extra, infoBody); } },
         { INFO_TYPE_IS_LIVE_STREAM,
-            [this](const int32_t extra, const Format &infoBody) { OnNotifyIsLiveStream(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnNotifyIsLiveStream(extra, infoBody); } },
         { INFO_TYPE_TRACKCHANGE,
-            [this](const int32_t extra, const Format &infoBody) { OnTrackChangedCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnTrackChangedCb(extra, infoBody); } },
         { INFO_TYPE_TRACK_INFO_UPDATE,
-            [this](const int32_t extra, const Format &infoBody) { OnTrackInfoUpdate(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnTrackInfoUpdate(extra, infoBody); } },
         { INFO_TYPE_SUBTITLE_UPDATE_INFO,
-            [this](const int32_t extra, const Format &infoBody) { OnSubtitleInfoCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnSubtitleInfoCb(extra, infoBody); } },
         { INFO_TYPE_AUDIO_DEVICE_CHANGE,
-            [this](const int32_t extra, const Format &infoBody) { OnAudioDeviceChangeCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnAudioDeviceChangeCb(extra, infoBody); } },
         { INFO_TYPE_DRM_INFO_UPDATED,
-            [this](const int32_t extra, const Format &infoBody) { OnDrmInfoUpdatedCb(extra, infoBody); } },
+            [this](const int32_t extra, const Format& infoBody) { OnDrmInfoUpdatedCb(extra, infoBody); } },
     };
 }
 
-void NativeAVPlayerCallback::OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     if (isReleased_.load() || player_ == nullptr) {
@@ -393,10 +392,10 @@ void NativeAVPlayerCallback::OnInfo(PlayerOnInfoType type, int32_t extra, const 
     }
 }
 
-void NativeAVPlayerCallback::OnError(int32_t errorCode, const std::string &errorMsg)
+void NativeAVPlayerCallback::OnError(int32_t errorCode, const std::string& errorMsg)
 {
-    MEDIA_LOGI("OnError() is called, errorCode: %{public}d, isReleased: %{public}d, errorMsg: %{public}s",
-        errorCode, isReleased_.load(), errorMsg.c_str());
+    MEDIA_LOGI("OnError() is called, errorCode: %{public}d, isReleased: %{public}d, errorMsg: %{public}s", errorCode,
+        isReleased_.load(), errorMsg.c_str());
     std::unique_lock<std::mutex> lock(mutex_);
     if (isReleased_.load() || player_ == nullptr) {
         return;
@@ -434,8 +433,8 @@ int32_t NativeAVPlayerCallback::SetDrmSystemInfoCallback(Player_MediaKeySystemIn
     return AV_ERR_OK;
 }
 
-int32_t NativeAVPlayerCallback::GetDrmSystemInfos(const Format &infoBody,
-    DRM_MediaKeySystemInfo *mediaKeySystemInfo, struct PlayerObject *playerObj)
+int32_t NativeAVPlayerCallback::GetDrmSystemInfos(
+    const Format& infoBody, DRM_MediaKeySystemInfo* mediaKeySystemInfo, struct PlayerObject* playerObj)
 {
     if (!infoBody.ContainKey(std::string(PlayerKeys::PLAYER_DRM_INFO_ADDR))) {
         MEDIA_LOGW("there's no drminfo-update drm_info_addr key");
@@ -445,14 +444,14 @@ int32_t NativeAVPlayerCallback::GetDrmSystemInfos(const Format &infoBody,
         MEDIA_LOGW("there's no drminfo-update drm_info_count key");
         return AV_ERR_INVALID_VAL;
     }
-    uint8_t *drmInfoAddr = nullptr;
-    size_t size  = 0;
+    uint8_t* drmInfoAddr = nullptr;
+    size_t size = 0;
     int32_t infoCount = 0;
     infoBody.GetBuffer(std::string(PlayerKeys::PLAYER_DRM_INFO_ADDR), &drmInfoAddr, size);
     CHECK_AND_RETURN_RET_LOG(drmInfoAddr != nullptr && size > 0, AV_ERR_INVALID_VAL, "get drminfo buffer failed");
     infoBody.GetIntValue(std::string(PlayerKeys::PLAYER_DRM_INFO_COUNT), infoCount);
     CHECK_AND_RETURN_RET_LOG(infoCount > 0, AV_ERR_INVALID_VAL, "get drminfo count is illegal");
-    DrmInfoItem *drmInfos = reinterpret_cast<DrmInfoItem*>(drmInfoAddr);
+    DrmInfoItem* drmInfos = reinterpret_cast<DrmInfoItem*>(drmInfoAddr);
     CHECK_AND_RETURN_RET_LOG(drmInfos != nullptr, AV_ERR_INVALID_VAL, "cast drmInfos nullptr");
     for (int32_t i = 0; i < infoCount; i++) {
         DrmInfoItem temp = drmInfos[i];
@@ -462,10 +461,10 @@ int32_t NativeAVPlayerCallback::GetDrmSystemInfos(const Format &infoBody,
     }
     int index = 0;
     for (auto item : playerObj->localDrmInfos_) {
-        int ret = memcpy_s(mediaKeySystemInfo->psshInfo[index].uuid,
-            item.first.size(), item.first.data(), item.first.size());
-        int err = memcpy_s(mediaKeySystemInfo->psshInfo[index].data, item.second.size(),
-            item.second.data(), item.second.size());
+        int ret =
+            memcpy_s(mediaKeySystemInfo->psshInfo[index].uuid, item.first.size(), item.first.data(), item.first.size());
+        int err = memcpy_s(
+            mediaKeySystemInfo->psshInfo[index].data, item.second.size(), item.second.data(), item.second.size());
         CHECK_AND_RETURN_RET_LOG((err == 0 && ret == 0), AV_ERR_INVALID_VAL, "cast drmInfos nullptr");
         mediaKeySystemInfo->psshInfo[index++].dataLen = static_cast<int32_t>(item.second.size());
     }
@@ -481,11 +480,11 @@ int32_t NativeAVPlayerCallback::SetPlayCallback(AVPlayerCallback callback)
     return AV_ERR_OK;
 }
 
-int32_t NativeAVPlayerCallback::SetOnErrorCallback(OH_AVPlayerOnErrorCallback callback, void *userData)
+int32_t NativeAVPlayerCallback::SetOnErrorCallback(OH_AVPlayerOnErrorCallback callback, void* userData)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (callback != nullptr) {
-        NativeAVPlayerOnErrorCallback *errorCallback =
+        NativeAVPlayerOnErrorCallback* errorCallback =
             new (std::nothrow) NativeAVPlayerOnErrorCallback(callback, userData);
         CHECK_AND_RETURN_RET_LOG(errorCallback != nullptr, AV_ERR_NO_MEMORY, "errorCallback is nullptr!");
         errorCallback_ = std::shared_ptr<NativeAVPlayerOnErrorCallback>(errorCallback);
@@ -495,11 +494,11 @@ int32_t NativeAVPlayerCallback::SetOnErrorCallback(OH_AVPlayerOnErrorCallback ca
     return AV_ERR_OK;
 }
 
-int32_t NativeAVPlayerCallback::SetOnInfoCallback(OH_AVPlayerOnInfoCallback callback, void *userData)
+int32_t NativeAVPlayerCallback::SetOnInfoCallback(OH_AVPlayerOnInfoCallback callback, void* userData)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (callback != nullptr) {
-        NativeAVPlayerOnInfoCallback *onInfoCallback =
+        NativeAVPlayerOnInfoCallback* onInfoCallback =
             new (std::nothrow) NativeAVPlayerOnInfoCallback(callback, userData);
         CHECK_AND_RETURN_RET_LOG(onInfoCallback != nullptr, AV_ERR_NO_MEMORY, "infoCallback_ is nullptr!");
         infoCallback_ = std::shared_ptr<NativeAVPlayerOnInfoCallback>(onInfoCallback);
@@ -519,7 +518,7 @@ void NativeAVPlayerCallback::Pause()
     isSourceLoaded_.store(false);
 }
 
-void NativeAVPlayerCallback::OnSeekDoneCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnSeekDoneCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     CHECK_AND_RETURN_LOG(isSourceLoaded_.load(), "OnSeekDoneCb current source is unready");
@@ -529,10 +528,10 @@ void NativeAVPlayerCallback::OnSeekDoneCb(const int32_t extra, const Format &inf
     OHOS::sptr<OH_AVFormat> avFormat = new (std::nothrow) OH_AVFormat();
     CHECK_AND_RETURN_LOG(avFormat != nullptr, "OnSeekDoneCb OH_AVFormat create failed");
     avFormat->format_.PutIntValue(OH_PLAYER_SEEK_POSITION, currentPositon);
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_SEEKDONE, reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(player_, AV_INFO_TYPE_SEEKDONE, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnSpeedDoneCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnSpeedDoneCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     CHECK_AND_RETURN_LOG(isSourceLoaded_.load(), "OnSpeedDoneCb current source is unready");
@@ -542,10 +541,10 @@ void NativeAVPlayerCallback::OnSpeedDoneCb(const int32_t extra, const Format &in
     OHOS::sptr<OH_AVFormat> avFormat = new (std::nothrow) OH_AVFormat();
     CHECK_AND_RETURN_LOG(avFormat != nullptr, "OnSpeedDoneCb OH_AVFormat create failed");
     avFormat->format_.PutIntValue(OH_PLAYER_PLAYBACK_SPEED, speedMode);
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_SPEEDDONE, reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(player_, AV_INFO_TYPE_SPEEDDONE, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnBitRateDoneCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnBitRateDoneCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     CHECK_AND_RETURN_LOG(isSourceLoaded_.load(), "OnBitRateDoneCb current source is unready");
@@ -555,10 +554,10 @@ void NativeAVPlayerCallback::OnBitRateDoneCb(const int32_t extra, const Format &
     OHOS::sptr<OH_AVFormat> avFormat = new (std::nothrow) OH_AVFormat();
     CHECK_AND_RETURN_LOG(avFormat != nullptr, "OnBitRateDoneCb OH_AVFormat create failed");
     avFormat->format_.PutIntValue(OH_PLAYER_BITRATE, bitRate);
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_BITRATEDONE, reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(player_, AV_INFO_TYPE_BITRATEDONE, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnEosCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnEosCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     CHECK_AND_RETURN_LOG(isSourceLoaded_.load(), "OnEosCb current source is unready");
@@ -568,7 +567,7 @@ void NativeAVPlayerCallback::OnEosCb(const int32_t extra, const Format &infoBody
     infoCallback_->OnInfo(player_, AV_INFO_TYPE_EOS, nullptr);
 }
 
-void NativeAVPlayerCallback::OnStateChangeCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnStateChangeCb(const int32_t extra, const Format& infoBody)
 {
     MEDIA_LOGI("OnStateChangeCb() is called, state %{public}d", extra);
     if (extra == static_cast<int32_t>(PLAYER_RELEASED)) {
@@ -593,13 +592,12 @@ void NativeAVPlayerCallback::OnStateChangeCb(const int32_t extra, const Format &
         }
         avFormat->format_.PutIntValue(OH_PLAYER_STATE_CHANGE_REASON, static_cast<int32_t>(reason));
         avFormat->format_.PutIntValue(OH_PLAYER_STATE, static_cast<int32_t>(convertState));
-        infoCallback_->OnInfo(player_, AV_INFO_TYPE_STATE_CHANGE,
-            reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+        infoCallback_->OnInfo(player_, AV_INFO_TYPE_STATE_CHANGE, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
         return;
     }
 }
 
-void NativeAVPlayerCallback::OnPositionUpdateCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnPositionUpdateCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     CHECK_AND_RETURN_LOG(isSourceLoaded_.load(), "OnPositionUpdateCb current source is unready");
@@ -609,11 +607,10 @@ void NativeAVPlayerCallback::OnPositionUpdateCb(const int32_t extra, const Forma
     OHOS::sptr<OH_AVFormat> avFormat = new (std::nothrow) OH_AVFormat();
     CHECK_AND_RETURN_LOG(avFormat != nullptr, "OnPositionUpdateCb OH_AVFormat create failed");
     avFormat->format_.PutIntValue(OH_PLAYER_CURRENT_POSITION, position);
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_POSITION_UPDATE,
-        reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(player_, AV_INFO_TYPE_POSITION_UPDATE, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnVolumeChangeCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnVolumeChangeCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     CHECK_AND_RETURN_LOG(isSourceLoaded_.load(), "OnVolumeChangeCb current source is unready");
@@ -624,11 +621,10 @@ void NativeAVPlayerCallback::OnVolumeChangeCb(const int32_t extra, const Format 
     OHOS::sptr<OH_AVFormat> avFormat = new (std::nothrow) OH_AVFormat();
     CHECK_AND_RETURN_LOG(avFormat != nullptr, "OnVolumeChangeCb OH_AVFormat create failed");
     avFormat->format_.PutFloatValue(OH_PLAYER_VOLUME, volumeLevel);
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_VOLUME_CHANGE,
-        reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(player_, AV_INFO_TYPE_VOLUME_CHANGE, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnMessageCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnMessageCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     CHECK_AND_RETURN_LOG(isSourceLoaded_.load(), "OnMessageCb current source is unready");
@@ -647,10 +643,10 @@ void NativeAVPlayerCallback::OnStartRenderFrameCb() const
     OHOS::sptr<OH_AVFormat> avFormat = new (std::nothrow) OH_AVFormat();
     CHECK_AND_RETURN_LOG(avFormat != nullptr, "OnStartRenderFrameCb OH_AVFormat create failed");
     avFormat->format_.PutIntValue(OH_PLAYER_MESSAGE_TYPE, 1); // 1 means PLAYER_INFO_VIDEO_RENDERING_START
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_MESSAGE, reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(player_, AV_INFO_TYPE_MESSAGE, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnVideoSizeChangedCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnVideoSizeChangedCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     CHECK_AND_RETURN_LOG(isSourceLoaded_.load(), "OnVideoSizeChangedCb current source is unready");
@@ -664,11 +660,11 @@ void NativeAVPlayerCallback::OnVideoSizeChangedCb(const int32_t extra, const For
     CHECK_AND_RETURN_LOG(avFormat != nullptr, "OnVideoSizeChangedCb OH_AVFormat create failed");
     avFormat->format_.PutIntValue(OH_PLAYER_VIDEO_WIDTH, width);
     avFormat->format_.PutIntValue(OH_PLAYER_VIDEO_HEIGHT, height);
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_RESOLUTION_CHANGE,
-        reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(
+        player_, AV_INFO_TYPE_RESOLUTION_CHANGE, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnBufferingUpdateCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnBufferingUpdateCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     CHECK_AND_RETURN_LOG(isSourceLoaded_.load(), "OnBufferingUpdateCb current source is unready");
@@ -696,17 +692,16 @@ void NativeAVPlayerCallback::OnBufferingUpdateCb(const int32_t extra, const Form
     CHECK_AND_RETURN_LOG(avFormat != nullptr, "OnBufferingUpdateCb OH_AVFormat create failed");
     avFormat->format_.PutIntValue(OH_PLAYER_BUFFERING_TYPE, static_cast<int32_t>(bufferingType));
     avFormat->format_.PutIntValue(OH_PLAYER_BUFFERING_VALUE, val);
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_BUFFERING_UPDATE,
-        reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(player_, AV_INFO_TYPE_BUFFERING_UPDATE, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnBitRateCollectedCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnBitRateCollectedCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     CHECK_AND_RETURN_LOG(isSourceLoaded_.load(), "OnBitRateCollectedCb current source is unready");
 
-    uint8_t *addr = nullptr;
-    size_t size  = 0;
+    uint8_t* addr = nullptr;
+    size_t size = 0;
     if (infoBody.ContainKey(std::string(PlayerKeys::PLAYER_AVAILABLE_BITRATES))) {
         infoBody.GetBuffer(std::string(PlayerKeys::PLAYER_AVAILABLE_BITRATES), &addr, size);
     }
@@ -721,11 +716,10 @@ void NativeAVPlayerCallback::OnBitRateCollectedCb(const int32_t extra, const For
     OHOS::sptr<OH_AVFormat> avFormat = new (std::nothrow) OH_AVFormat();
     CHECK_AND_RETURN_LOG(avFormat != nullptr, "OnBitRateCollectedCb OH_AVFormat create failed");
     avFormat->format_.PutBuffer(OH_PLAYER_BITRATE_ARRAY, addr, static_cast<size_t>(bitRatesCount * sizeof(uint32_t)));
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_BITRATE_COLLECT,
-        reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(player_, AV_INFO_TYPE_BITRATE_COLLECT, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnAudioInterruptCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnAudioInterruptCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     CHECK_AND_RETURN_LOG(isSourceLoaded_.load(), "OnAudioInterruptCb current source is unready");
@@ -743,11 +737,10 @@ void NativeAVPlayerCallback::OnAudioInterruptCb(const int32_t extra, const Forma
     avFormat->format_.PutIntValue(OH_PLAYER_AUDIO_INTERRUPT_TYPE, eventType);
     avFormat->format_.PutIntValue(OH_PLAYER_AUDIO_INTERRUPT_FORCE, forceType);
     avFormat->format_.PutIntValue(OH_PLAYER_AUDIO_INTERRUPT_HINT, hintType);
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_INTERRUPT_EVENT,
-        reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(player_, AV_INFO_TYPE_INTERRUPT_EVENT, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnDurationUpdateCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnDurationUpdateCb(const int32_t extra, const Format& infoBody)
 {
     (void)infoBody;
     CHECK_AND_RETURN_LOG(isSourceLoaded_.load(), "OnDurationUpdateCb current source is unready");
@@ -757,11 +750,10 @@ void NativeAVPlayerCallback::OnDurationUpdateCb(const int32_t extra, const Forma
     OHOS::sptr<OH_AVFormat> avFormat = new (std::nothrow) OH_AVFormat();
     CHECK_AND_RETURN_LOG(avFormat != nullptr, "OnDurationUpdateCb OH_AVFormat create failed");
     avFormat->format_.PutLongValue(OH_PLAYER_DURATION, duration);
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_DURATION_UPDATE,
-        reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(player_, AV_INFO_TYPE_DURATION_UPDATE, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnNotifyIsLiveStream(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnNotifyIsLiveStream(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     (void)infoBody;
@@ -770,11 +762,10 @@ void NativeAVPlayerCallback::OnNotifyIsLiveStream(const int32_t extra, const For
     OHOS::sptr<OH_AVFormat> avFormat = new (std::nothrow) OH_AVFormat();
     CHECK_AND_RETURN_LOG(avFormat != nullptr, "OnNotifyIsLiveStream OH_AVFormat create failed");
     avFormat->format_.PutIntValue(OH_PLAYER_IS_LIVE_STREAM, 1); // 1 means is live stream
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_IS_LIVE_STREAM,
-        reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(player_, AV_INFO_TYPE_IS_LIVE_STREAM, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnTrackChangedCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnTrackChangedCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     int32_t trackIndex = -1;
@@ -788,17 +779,17 @@ void NativeAVPlayerCallback::OnTrackChangedCb(const int32_t extra, const Format 
     CHECK_AND_RETURN_LOG(avFormat != nullptr, "OnTrackChangedCb OH_AVFormat create failed");
     avFormat->format_.PutIntValue(OH_PLAYER_TRACK_INDEX, trackIndex);
     avFormat->format_.PutIntValue(OH_PLAYER_TRACK_IS_SELECT, isSelect);
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_TRACKCHANGE, reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(player_, AV_INFO_TYPE_TRACKCHANGE, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnTrackInfoUpdate(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnTrackInfoUpdate(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     (void)extra;
     MEDIA_LOGI("OnTrackInfoUpdate not support");
 }
 
-void NativeAVPlayerCallback::OnSubtitleInfoCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnSubtitleInfoCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     int32_t pts = -1;
@@ -814,11 +805,10 @@ void NativeAVPlayerCallback::OnSubtitleInfoCb(const int32_t extra, const Format 
     avFormat->format_.PutStringValue(OH_PLAYER_SUBTITLE_TEXT, text);
     avFormat->format_.PutIntValue(OH_PLAYER_SUBTITLE_PTS, pts);
     avFormat->format_.PutIntValue(OH_PLAYER_SUBTITLE_DURATION, duration);
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_SUBTITLE_UPDATE,
-        reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(player_, AV_INFO_TYPE_SUBTITLE_UPDATE, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnAudioDeviceChangeCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnAudioDeviceChangeCb(const int32_t extra, const Format& infoBody)
 {
     (void)extra;
     CHECK_AND_RETURN_LOG(isSourceLoaded_.load(), "OnAudioDeviceChangeCb current source is unready");
@@ -831,17 +821,17 @@ void NativeAVPlayerCallback::OnAudioDeviceChangeCb(const int32_t extra, const Fo
     CHECK_AND_RETURN_LOG(avFormat != nullptr, "OnAudioDeviceChangeCb OH_AVFormat create failed");
     // We only report AUDIO_DEVICE_CHANGE_REASON at this stage.
     avFormat->format_.PutIntValue(OH_PLAYER_AUDIO_DEVICE_CHANGE_REASON, reason);
-    infoCallback_->OnInfo(player_, AV_INFO_TYPE_AUDIO_OUTPUT_DEVICE_CHANGE,
-        reinterpret_cast<OH_AVFormat *>(avFormat.GetRefPtr()));
+    infoCallback_->OnInfo(
+        player_, AV_INFO_TYPE_AUDIO_OUTPUT_DEVICE_CHANGE, reinterpret_cast<OH_AVFormat*>(avFormat.GetRefPtr()));
 }
 
-void NativeAVPlayerCallback::OnDrmInfoUpdatedCb(const int32_t extra, const Format &infoBody)
+void NativeAVPlayerCallback::OnDrmInfoUpdatedCb(const int32_t extra, const Format& infoBody)
 {
 #ifdef SUPPORT_DRM
     if (drmsysteminfocallback_ == nullptr) {
         return;
     }
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player_);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player_);
     DRM_MediaKeySystemInfo mediaKeySystemInfo;
     GetDrmSystemInfos(infoBody, &mediaKeySystemInfo, playerObj);
     drmsysteminfocallback_(player_, &mediaKeySystemInfo);
@@ -852,22 +842,22 @@ void NativeAVPlayerCallback::OnDrmInfoUpdatedCb(const int32_t extra, const Forma
 #endif
 }
 
-OH_AVPlayer *OH_AVPlayer_Create(void)
+OH_AVPlayer* OH_AVPlayer_Create(void)
 {
     std::shared_ptr<Player> player = PlayerFactory::CreatePlayer();
     CHECK_AND_RETURN_RET_LOG(player != nullptr, nullptr, "failed to PlayerFactory::CreatePlayer");
 
-    PlayerObject *object = new(std::nothrow) PlayerObject(player);
+    PlayerObject* object = new (std::nothrow) PlayerObject(player);
     CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "failed to new PlayerObject");
     MEDIA_LOGI("0x%{public}06" PRIXPTR " OH_AVPlayer_Create", FAKE_POINTER(object));
 
     return object;
 }
 
-OH_AVErrCode OH_AVPlayer_SetURLSource(OH_AVPlayer *player, const char *url)
+OH_AVErrCode OH_AVPlayer_SetURLSource(OH_AVPlayer* player, const char* url)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     CHECK_AND_RETURN_RET_LOG(url != nullptr, AV_ERR_INVALID_VAL, "url is null");
     playerObj->StartListenCurrentResource();
@@ -876,10 +866,10 @@ OH_AVErrCode OH_AVPlayer_SetURLSource(OH_AVPlayer *player, const char *url)
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_SetFDSource(OH_AVPlayer *player, int32_t fd, int64_t offset, int64_t size)
+OH_AVErrCode OH_AVPlayer_SetFDSource(OH_AVPlayer* player, int32_t fd, int64_t offset, int64_t size)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     CHECK_AND_RETURN_RET_LOG(fd >= 0, AV_ERR_INVALID_VAL, "fd is invalid");
     playerObj->StartListenCurrentResource();
@@ -888,50 +878,50 @@ OH_AVErrCode OH_AVPlayer_SetFDSource(OH_AVPlayer *player, int32_t fd, int64_t of
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_Prepare(OH_AVPlayer *player)
+OH_AVErrCode OH_AVPlayer_Prepare(OH_AVPlayer* player)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     int32_t ret = playerObj->player_->PrepareAsync();
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "player Prepare failed");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_Play(OH_AVPlayer *player)
+OH_AVErrCode OH_AVPlayer_Play(OH_AVPlayer* player)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     int32_t ret = playerObj->player_->Play();
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "player play failed");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_Pause(OH_AVPlayer *player)
+OH_AVErrCode OH_AVPlayer_Pause(OH_AVPlayer* player)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     int32_t ret = playerObj->player_->Pause();
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "player Pause failed");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_Stop(OH_AVPlayer *player)
+OH_AVErrCode OH_AVPlayer_Stop(OH_AVPlayer* player)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     int32_t ret = playerObj->player_->Stop();
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "player Stop failed");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_Reset(OH_AVPlayer *player)
+OH_AVErrCode OH_AVPlayer_Reset(OH_AVPlayer* player)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     playerObj->PauseListenCurrentResource(); // Pause event listening for the current resource
     int32_t ret = playerObj->player_->Reset();
@@ -939,10 +929,10 @@ OH_AVErrCode OH_AVPlayer_Reset(OH_AVPlayer *player)
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_Release(OH_AVPlayer *player)
+OH_AVErrCode OH_AVPlayer_Release(OH_AVPlayer* player)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     CHECK_AND_RETURN_RET_LOG(!playerObj->isReleased_.load(), AV_ERR_OK, "player alreay isReleased");
     playerObj->PauseListenCurrentResource(); // Pause event listening for the current resource
@@ -957,10 +947,10 @@ OH_AVErrCode OH_AVPlayer_Release(OH_AVPlayer *player)
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_ReleaseSync(OH_AVPlayer *player)
+OH_AVErrCode OH_AVPlayer_ReleaseSync(OH_AVPlayer* player)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     CHECK_AND_RETURN_RET_LOG(!playerObj->isReleased_.load(), AV_ERR_OK, "player alreay isReleased");
     playerObj->PauseListenCurrentResource(); // Pause event listening for the current resource
@@ -975,20 +965,20 @@ OH_AVErrCode OH_AVPlayer_ReleaseSync(OH_AVPlayer *player)
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_SetVolume(OH_AVPlayer *player, float leftVolume, float rightVolume)
+OH_AVErrCode OH_AVPlayer_SetVolume(OH_AVPlayer* player, float leftVolume, float rightVolume)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     int32_t ret = playerObj->player_->SetVolume(leftVolume, rightVolume);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "player SetVolume failed");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_Seek(OH_AVPlayer *player, int32_t mSeconds, AVPlayerSeekMode mode)
+OH_AVErrCode OH_AVPlayer_Seek(OH_AVPlayer* player, int32_t mSeconds, AVPlayerSeekMode mode)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     PlayerSeekMode seekMode = PlayerSeekMode::SEEK_PREVIOUS_SYNC;
     switch (mode) {
@@ -1010,52 +1000,52 @@ OH_AVErrCode OH_AVPlayer_Seek(OH_AVPlayer *player, int32_t mSeconds, AVPlayerSee
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_GetCurrentTime(OH_AVPlayer *player, int32_t *currentTime)
+OH_AVErrCode OH_AVPlayer_GetCurrentTime(OH_AVPlayer* player, int32_t* currentTime)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
     CHECK_AND_RETURN_RET_LOG(currentTime != nullptr, AV_ERR_INVALID_VAL, "currentTime is nullptr");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     int32_t ret = playerObj->player_->GetCurrentTime(*currentTime);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "player GetCurrentTime failed");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_GetVideoWidth(OH_AVPlayer *player, int32_t *videoWidth)
+OH_AVErrCode OH_AVPlayer_GetVideoWidth(OH_AVPlayer* player, int32_t* videoWidth)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
     CHECK_AND_RETURN_RET_LOG(videoWidth != nullptr, AV_ERR_INVALID_VAL, "videoWidth is nullptr");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     *videoWidth = playerObj->player_->GetVideoWidth();
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_GetVideoHeight(OH_AVPlayer *player, int32_t *videoHeight)
+OH_AVErrCode OH_AVPlayer_GetVideoHeight(OH_AVPlayer* player, int32_t* videoHeight)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
     CHECK_AND_RETURN_RET_LOG(videoHeight != nullptr, AV_ERR_INVALID_VAL, "videoHeight is nullptr");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     *videoHeight = playerObj->player_->GetVideoHeight();
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_SetPlaybackSpeed(OH_AVPlayer *player, AVPlaybackSpeed speed)
+OH_AVErrCode OH_AVPlayer_SetPlaybackSpeed(OH_AVPlayer* player, AVPlaybackSpeed speed)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     int32_t ret = playerObj->player_->SetPlaybackSpeed(static_cast<PlaybackRateMode>(speed));
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "player SetPlaybackSpeed failed");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_GetPlaybackSpeed(OH_AVPlayer *player, AVPlaybackSpeed *speed)
+OH_AVErrCode OH_AVPlayer_GetPlaybackSpeed(OH_AVPlayer* player, AVPlaybackSpeed* speed)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
     CHECK_AND_RETURN_RET_LOG(speed != nullptr, AV_ERR_INVALID_VAL, "speed is nullptr");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     PlaybackRateMode md;
     int32_t ret = playerObj->player_->GetPlaybackSpeed(md);
@@ -1064,10 +1054,10 @@ OH_AVErrCode OH_AVPlayer_GetPlaybackSpeed(OH_AVPlayer *player, AVPlaybackSpeed *
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_SetAudioRendererInfo(OH_AVPlayer *player, OH_AudioStream_Usage streamUsage)
+OH_AVErrCode OH_AVPlayer_SetAudioRendererInfo(OH_AVPlayer* player, OH_AudioStream_Usage streamUsage)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     if (streamUsage < OH_AudioStream_Usage::AUDIOSTREAM_USAGE_UNKNOWN ||
         streamUsage > OH_AudioStream_Usage::AUDIOSTREAM_USAGE_NAVIGATION) {
@@ -1082,10 +1072,10 @@ OH_AVErrCode OH_AVPlayer_SetAudioRendererInfo(OH_AVPlayer *player, OH_AudioStrea
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_SetAudioInterruptMode(OH_AVPlayer *player, OH_AudioInterrupt_Mode interruptMode)
+OH_AVErrCode OH_AVPlayer_SetAudioInterruptMode(OH_AVPlayer* player, OH_AudioInterrupt_Mode interruptMode)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     if (interruptMode < OH_AudioInterrupt_Mode::AUDIOSTREAM_INTERRUPT_MODE_SHARE ||
         interruptMode > OH_AudioInterrupt_Mode::AUDIOSTREAM_INTERRUPT_MODE_INDEPENDENT) {
@@ -1098,10 +1088,10 @@ OH_AVErrCode OH_AVPlayer_SetAudioInterruptMode(OH_AVPlayer *player, OH_AudioInte
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_SetAudioEffectMode(OH_AVPlayer *player, OH_AudioStream_AudioEffectMode effectMode)
+OH_AVErrCode OH_AVPlayer_SetAudioEffectMode(OH_AVPlayer* player, OH_AudioStream_AudioEffectMode effectMode)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     if (effectMode < OH_AudioStream_AudioEffectMode::EFFECT_NONE ||
         effectMode > OH_AudioStream_AudioEffectMode::EFFECT_DEFAULT) {
@@ -1114,32 +1104,32 @@ OH_AVErrCode OH_AVPlayer_SetAudioEffectMode(OH_AVPlayer *player, OH_AudioStream_
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_SelectBitRate(OH_AVPlayer *player, uint32_t bitRate)
+OH_AVErrCode OH_AVPlayer_SelectBitRate(OH_AVPlayer* player, uint32_t bitRate)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     int32_t ret = playerObj->player_->SelectBitRate(bitRate);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "player SelectBitRate failed");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_GetDuration(OH_AVPlayer *player, int32_t *duration)
+OH_AVErrCode OH_AVPlayer_GetDuration(OH_AVPlayer* player, int32_t* duration)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
     CHECK_AND_RETURN_RET_LOG(duration != nullptr, AV_ERR_INVALID_VAL, "duration is nullptr");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     int32_t ret = playerObj->player_->GetDuration(*duration);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "player GetDuration failed");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_GetState(OH_AVPlayer *player, AVPlayerState *state)
+OH_AVErrCode OH_AVPlayer_GetState(OH_AVPlayer* player, AVPlayerState* state)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
     CHECK_AND_RETURN_RET_LOG(state != nullptr, AV_ERR_INVALID_VAL, "state is nullptr");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     if (playerObj->isReleased_.load()) {
         *state = AVPlayerState::AV_RELEASED;
@@ -1157,12 +1147,12 @@ OH_AVErrCode OH_AVPlayer_GetState(OH_AVPlayer *player, AVPlayerState *state)
 }
 
 #ifdef SUPPORT_VIDEO
-OH_AVErrCode  OH_AVPlayer_SetVideoSurface(OH_AVPlayer *player, OHNativeWindow *window)
+OH_AVErrCode OH_AVPlayer_SetVideoSurface(OH_AVPlayer* player, OHNativeWindow* window)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
     CHECK_AND_RETURN_RET_LOG(window != nullptr, AV_ERR_INVALID_VAL, "Window is nullptr!");
     CHECK_AND_RETURN_RET_LOG(window->surface != nullptr, AV_ERR_INVALID_VAL, "Input window surface is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     int32_t ret = playerObj->player_->SetVideoSurface(window->surface);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "SetVideoSurface failed!");
@@ -1170,42 +1160,41 @@ OH_AVErrCode  OH_AVPlayer_SetVideoSurface(OH_AVPlayer *player, OHNativeWindow *w
 }
 #endif
 
-bool OH_AVPlayer_IsPlaying(OH_AVPlayer *player)
+bool OH_AVPlayer_IsPlaying(OH_AVPlayer* player)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, false, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, false, "player_ is null");
     return playerObj->player_->IsPlaying();
 }
 
-bool OH_AVPlayer_IsLooping(OH_AVPlayer *player)
+bool OH_AVPlayer_IsLooping(OH_AVPlayer* player)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, false, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, false, "player_ is null");
     return playerObj->player_->IsLooping();
 }
 
-OH_AVErrCode OH_AVPlayer_SetLooping(OH_AVPlayer *player, bool loop)
+OH_AVErrCode OH_AVPlayer_SetLooping(OH_AVPlayer* player, bool loop)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     int32_t ret = playerObj->player_->SetLooping(loop);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "player SetLooping failed");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_SetPlayerCallback(OH_AVPlayer *player, AVPlayerCallback callback)
+OH_AVErrCode OH_AVPlayer_SetPlayerCallback(OH_AVPlayer* player, AVPlayerCallback callback)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     CHECK_AND_RETURN_RET_LOG(callback.onInfo != nullptr, AV_ERR_INVALID_VAL, "onInfo is null");
     CHECK_AND_RETURN_RET_LOG(callback.onError != nullptr, AV_ERR_INVALID_VAL, "onError is null");
     if (playerObj->callback_ == nullptr) {
-        NativeAVPlayerCallback *avplayerCallback =
-            new (std::nothrow) NativeAVPlayerCallback(player, callback);
+        NativeAVPlayerCallback* avplayerCallback = new (std::nothrow) NativeAVPlayerCallback(player, callback);
         CHECK_AND_RETURN_RET_LOG(avplayerCallback != nullptr, AV_ERR_NO_MEMORY, "avplayerCallback is nullptr!");
         playerObj->callback_ = std::shared_ptr<NativeAVPlayerCallback>(avplayerCallback);
     } else {
@@ -1216,46 +1205,45 @@ OH_AVErrCode OH_AVPlayer_SetPlayerCallback(OH_AVPlayer *player, AVPlayerCallback
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_SelectTrack(OH_AVPlayer *player, int32_t index)
+OH_AVErrCode OH_AVPlayer_SelectTrack(OH_AVPlayer* player, int32_t index)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     int32_t ret = playerObj->player_->SelectTrack(index);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "player SelectTrack failed");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_DeselectTrack(OH_AVPlayer *player, int32_t index)
+OH_AVErrCode OH_AVPlayer_DeselectTrack(OH_AVPlayer* player, int32_t index)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     int32_t ret = playerObj->player_->DeselectTrack(index);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "player DeselectTrack failed");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_GetCurrentTrack(OH_AVPlayer *player, int32_t trackType, int32_t *index)
+OH_AVErrCode OH_AVPlayer_GetCurrentTrack(OH_AVPlayer* player, int32_t trackType, int32_t* index)
 {
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
     CHECK_AND_RETURN_RET_LOG(index != nullptr, AV_ERR_INVALID_VAL, "index is nullptr");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     int32_t ret = playerObj->player_->GetCurrentTrack(trackType, *index);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "player GetCurrentTrack failed");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_SetMediaKeySystemInfoCallback(OH_AVPlayer *player,
-    Player_MediaKeySystemInfoCallback callback)
+OH_AVErrCode OH_AVPlayer_SetMediaKeySystemInfoCallback(OH_AVPlayer* player, Player_MediaKeySystemInfoCallback callback)
 {
 #ifdef SUPPORT_DRM
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AV_ERR_INVALID_VAL, "MediaKeySystemInfoCallback is null");
-    
+
     if (playerObj->callback_ == nullptr) {
         static AVPlayerCallback playCallback = { nullptr, nullptr };
         playerObj->callback_ = std::make_shared<NativeAVPlayerCallback>(player, playCallback);
@@ -1274,23 +1262,23 @@ OH_AVErrCode OH_AVPlayer_SetMediaKeySystemInfoCallback(OH_AVPlayer *player,
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_GetMediaKeySystemInfo(OH_AVPlayer *player, DRM_MediaKeySystemInfo *mediaKeySystemInfo)
+OH_AVErrCode OH_AVPlayer_GetMediaKeySystemInfo(OH_AVPlayer* player, DRM_MediaKeySystemInfo* mediaKeySystemInfo)
 {
 #ifdef SUPPORT_DRM
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
     CHECK_AND_RETURN_RET_LOG(mediaKeySystemInfo != nullptr, AV_ERR_INVALID_VAL, "mediaKeySystemInfo is nullptr");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
     CHECK_AND_RETURN_RET_LOG(!playerObj->localDrmInfos_.empty(), AV_ERR_INVALID_VAL, "localDrmInfos_ is null");
     mediaKeySystemInfo->psshCount = playerObj->localDrmInfos_.size();
     int index = 0;
     for (auto item : playerObj->localDrmInfos_) {
-        int ret = memcpy_s(mediaKeySystemInfo->psshInfo[index].uuid, item.first.size(),
-            item.first.data(), item.first.size());
-        CHECK_AND_RETURN_RET_LOG(ret ==0, AV_ERR_INVALID_VAL, "no memory");
-        ret = memcpy_s(mediaKeySystemInfo->psshInfo[index].data, item.second.size(),
-            item.second.data(), item.second.size());
-        CHECK_AND_RETURN_RET_LOG(ret ==0, AV_ERR_INVALID_VAL, "no memory");
+        int ret =
+            memcpy_s(mediaKeySystemInfo->psshInfo[index].uuid, item.first.size(), item.first.data(), item.first.size());
+        CHECK_AND_RETURN_RET_LOG(ret == 0, AV_ERR_INVALID_VAL, "no memory");
+        ret = memcpy_s(
+            mediaKeySystemInfo->psshInfo[index].data, item.second.size(), item.second.data(), item.second.size());
+        CHECK_AND_RETURN_RET_LOG(ret == 0, AV_ERR_INVALID_VAL, "no memory");
         mediaKeySystemInfo->psshInfo[index++].dataLen = static_cast<int32_t>(item.second.size());
     }
 #else
@@ -1300,20 +1288,19 @@ OH_AVErrCode OH_AVPlayer_GetMediaKeySystemInfo(OH_AVPlayer *player, DRM_MediaKey
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_SetDecryptionConfig(OH_AVPlayer *player, MediaKeySession *mediaKeySession,
-    bool secureVideoPath)
+OH_AVErrCode OH_AVPlayer_SetDecryptionConfig(
+    OH_AVPlayer* player, MediaKeySession* mediaKeySession, bool secureVideoPath)
 {
 #ifdef SUPPORT_DRM
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
     CHECK_AND_RETURN_RET_LOG(mediaKeySession != nullptr, AV_ERR_INVALID_VAL, "mediaKeySession is nullptr");
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is null");
-    struct MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySession);
+    struct MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySession);
     CHECK_AND_RETURN_RET_LOG(sessionObject != nullptr, AV_ERR_INVALID_VAL, "sessionObject is null");
     CHECK_AND_RETURN_RET_LOG(sessionObject->sessionImpl_ != nullptr, AV_ERR_INVALID_VAL, "sessionObject is null");
-    int32_t ret =
-        playerObj->player_->SetDecryptConfig(sessionObject->sessionImpl_->GetMediaKeySessionServiceProxy(),
-            secureVideoPath);
+    int32_t ret = playerObj->player_->SetDecryptConfig(
+        sessionObject->sessionImpl_->GetMediaKeySessionServiceProxy(), secureVideoPath);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, AV_ERR_INVALID_VAL, "player SetDecryptConfig failed");
 #else
     (void)player;
@@ -1323,20 +1310,16 @@ OH_AVErrCode OH_AVPlayer_SetDecryptionConfig(OH_AVPlayer *player, MediaKeySessio
     return AV_ERR_OK;
 }
 
-static OH_AVErrCode AVPlayerSetPlayerCallback(OH_AVPlayer *player, struct PlayerObject *playerObj, bool isUnregister)
+static OH_AVErrCode AVPlayerSetPlayerCallback(OH_AVPlayer* player, struct PlayerObject* playerObj, bool isUnregister)
 {
     MEDIA_LOGD("AVPlayerSetPlayerCallback S");
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "input player is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(playerObj != nullptr && playerObj->player_ != nullptr, AV_ERR_INVALID_VAL,
-        "player_ is nullptr!");
+    CHECK_AND_RETURN_RET_LOG(
+        playerObj != nullptr && playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "player_ is nullptr!");
     if (!isUnregister && playerObj->callback_ == nullptr) {
         MEDIA_LOGI("AVPlayerSetPlayerCallback create dummy NativeAVPlayerCallback");
-        AVPlayerCallback dummyCallback = {
-            .onInfo = nullptr,
-            .onError = nullptr
-        };
-        NativeAVPlayerCallback *avplayerCallback =
-            new (std::nothrow) NativeAVPlayerCallback(player, dummyCallback);
+        AVPlayerCallback dummyCallback = { .onInfo = nullptr, .onError = nullptr };
+        NativeAVPlayerCallback* avplayerCallback = new (std::nothrow) NativeAVPlayerCallback(player, dummyCallback);
         CHECK_AND_RETURN_RET_LOG(avplayerCallback != nullptr, AV_ERR_NO_MEMORY, "avplayerCallback is nullptr!");
         playerObj->callback_ = std::shared_ptr<NativeAVPlayerCallback>(avplayerCallback);
 
@@ -1347,14 +1330,14 @@ static OH_AVErrCode AVPlayerSetPlayerCallback(OH_AVPlayer *player, struct Player
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_SetOnErrorCallback(OH_AVPlayer *player, OH_AVPlayerOnErrorCallback callback, void *userData)
+OH_AVErrCode OH_AVPlayer_SetOnErrorCallback(OH_AVPlayer* player, OH_AVPlayerOnErrorCallback callback, void* userData)
 {
     MEDIA_LOGD("OH_AVPlayer_SetOnErrorCallback S");
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "SetOnError input player is nullptr!");
     if (callback == nullptr) {
         MEDIA_LOGI("SetOnError callback is nullptr, unregister callback.");
     }
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "SetOnError player_ is nullptr");
 
     OH_AVErrCode errCode = AVPlayerSetPlayerCallback(player, playerObj, callback == nullptr);
@@ -1368,14 +1351,14 @@ OH_AVErrCode OH_AVPlayer_SetOnErrorCallback(OH_AVPlayer *player, OH_AVPlayerOnEr
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVPlayer_SetOnInfoCallback(OH_AVPlayer *player, OH_AVPlayerOnInfoCallback callback, void *userData)
+OH_AVErrCode OH_AVPlayer_SetOnInfoCallback(OH_AVPlayer* player, OH_AVPlayerOnInfoCallback callback, void* userData)
 {
     MEDIA_LOGD("OH_AVPlayer_SetOnInfoCallback S");
     CHECK_AND_RETURN_RET_LOG(player != nullptr, AV_ERR_INVALID_VAL, "SetOnInfo input player is nullptr!");
     if (callback == nullptr) {
         MEDIA_LOGI("SetOnInfo callback is nullptr, unregister callback.");
     }
-    struct PlayerObject *playerObj = reinterpret_cast<PlayerObject *>(player);
+    struct PlayerObject* playerObj = reinterpret_cast<PlayerObject*>(player);
     CHECK_AND_RETURN_RET_LOG(playerObj->player_ != nullptr, AV_ERR_INVALID_VAL, "SetOnInfo player_ is nullptr");
 
     OH_AVErrCode errCode = AVPlayerSetPlayerCallback(player, playerObj, callback == nullptr);

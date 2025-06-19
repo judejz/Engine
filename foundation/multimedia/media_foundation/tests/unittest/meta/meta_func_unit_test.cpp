@@ -51,7 +51,7 @@ void MetaInnerUnitTest::TearDownTestCase(void) {}
 void MetaInnerUnitTest::SetUp(void)
 {
     std::cout << "[SetUp]: SetUp!!!, test: ";
-    const ::testing::TestInfo *testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
+    const ::testing::TestInfo* testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
     std::string testName = testInfo_->name();
     std::cout << testName << std::endl;
     parcel = std::make_shared<MessageParcel>();
@@ -349,151 +349,78 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Enum_As_Int64_Using_Parcel, TestSize
 
 map<TagType, int32_t> testInt32Data = {
     // Int32 or Int32 Enum
-    {Tag::APP_UID, 11},
-    {Tag::APP_PID, 22},
-    {Tag::APP_TOKEN_ID, 33},
-    {Tag::REQUIRED_IN_BUFFER_CNT, 44},
-    {Tag::REQUIRED_IN_BUFFER_SIZE, 11},
-    {Tag::REQUIRED_OUT_BUFFER_CNT, 11},
-    {Tag::REQUIRED_OUT_BUFFER_SIZE, 11},
-    {Tag::BUFFERING_SIZE, 11},
-    {Tag::WATERLINE_HIGH, 11},
-    {Tag::WATERLINE_LOW, 11},
-    {Tag::AUDIO_CHANNEL_COUNT, 11},
-    {Tag::AUDIO_SAMPLE_RATE, 11},
-    {Tag::AUDIO_SAMPLE_PER_FRAME, 22},
-    {Tag::AUDIO_OUTPUT_CHANNELS, 33},
-    {Tag::AUDIO_MPEG_VERSION, 11},
-    {Tag::AUDIO_MPEG_LAYER, 123},
-    {Tag::AUDIO_AAC_LEVEL, 12},
-    {Tag::AUDIO_MAX_INPUT_SIZE, 21},
-    {Tag::AUDIO_MAX_OUTPUT_SIZE, 32},
-    {Tag::VIDEO_WIDTH, 12},
-    {Tag::VIDEO_HEIGHT, 31},
-    {Tag::VIDEO_DELAY, 54},
-    {Tag::VIDEO_MAX_SURFACE_NUM, 45},
-    {Tag::VIDEO_H264_LEVEL, 12},
-    {Tag::AUDIO_AAC_IS_ADTS, 33},
-    {Tag::AUDIO_COMPRESSION_LEVEL, 44},
-    {Tag::AUDIO_BITS_PER_CODED_SAMPLE, 44},
-    {Tag::AUDIO_BITS_PER_RAW_SAMPLE, 44},
-    {Tag::MEDIA_TRACK_COUNT, 11},
-    {Tag::REGULAR_TRACK_ID, 13},
-    {Tag::VIDEO_SCALE_TYPE, 14},
-    {Tag::VIDEO_I_FRAME_INTERVAL, 11},
-    {Tag::MEDIA_PROFILE, 13},
-    {Tag::VIDEO_ENCODE_QUALITY, 112},
-    {Tag::AUDIO_AAC_SBR, 111},
-    {Tag::AUDIO_OBJECT_NUMBER, 113},
-    {Tag::AUDIO_FLAC_COMPLIANCE_LEVEL, 13},
-    {Tag::MEDIA_LEVEL, 14},
-    {Tag::VIDEO_STRIDE, 17},
-    {Tag::VIDEO_DISPLAY_WIDTH, 19},
-    {Tag::VIDEO_DISPLAY_HEIGHT, 23},
-    {Tag::VIDEO_DISPLAY_WIDTH, 24},
-    {Tag::VIDEO_DISPLAY_HEIGHT, 25},
-    {Tag::VIDEO_ENCODER_TEMPORAL_GOP_SIZE, 11},
-    {Tag::VIDEO_ENCODER_LTR_FRAME_COUNT, 12},
-    {Tag::VIDEO_PER_FRAME_POC, 13},
-    {Tag::VIDEO_ENCODER_PER_FRAME_USE_LTR, 14},
-    {Tag::VIDEO_CROP_TOP, 15},
-    {Tag::VIDEO_CROP_BOTTOM, 16},
-    {Tag::VIDEO_CROP_LEFT, 17},
-    {Tag::VIDEO_CROP_RIGHT, 18},
-    {Tag::VIDEO_SLICE_HEIGHT, 19},
-    {Tag::VIDEO_ENCODER_QP_MAX, 20},
-    {Tag::VIDEO_ENCODER_QP_MIN, 21},
-    {Tag::VIDEO_ENCODER_QP_START, 20},
-    {Tag::FEATURE_PROPERTY_VIDEO_ENCODER_MAX_LTR_FRAME_COUNT, 22},
-    {Tag::VIDEO_DECODER_RATE_UPPER_LIMIT, 120},
-    {Tag::VIDEO_ENCODER_FRAME_I_RATIO, 10},
-    {Tag::VIDEO_ENCODER_FRAME_MADI, 10},
-    {Tag::VIDEO_ENCODER_FRAME_MADP, 10},
-    {Tag::VIDEO_ENCODER_SUM_MADI, 30},
-    {Tag::VIDEO_ENCODER_REAL_BITRATE, 10000000},
-    {Tag::VIDEO_ENCODER_FRAME_QP, 30},
-    {Tag::VIDEO_ENCODER_QP_AVERAGE, 4},
-    {Tag::VIDEO_ENCODER_FRAME_TEMPORAL_ID, 2},
-    {Tag::SCREEN_CAPTURE_ERR_CODE, 3},
-    {Tag::SCREEN_CAPTURE_DURATION, 5},
-    {Tag::SCREEN_CAPTURE_START_LATENCY, 7},
-    {Tag::DRM_ERROR_CODE, 28},
-    {Tag::RECORDER_ERR_CODE, 6},
-    {Tag::RECORDER_DURATION, 8},
-    {Tag::RECORDER_VIDEO_BITRATE, 9},
-    {Tag::RECORDER_AUDIO_SAMPLE_RATE, 4},
-    {Tag::RECORDER_AUDIO_CHANNEL_COUNT, 3},
-    {Tag::RECORDER_AUDIO_BITRATE, 6},
-    {Tag::RECORDER_START_LATENCY, 7},
-    {Tag::AV_PLAYER_ERR_CODE, 1},
-    {Tag::AV_PLAYER_PLAY_DURATION, 2},
-    {Tag::AV_PLAYER_SOURCE_TYPE, 3},
-    {Tag::AV_PLAYER_AVG_DOWNLOAD_RATE, 4},
-    {Tag::AV_PLAYER_VIDEO_BITRATE, 5},
-    {Tag::AV_PLAYER_AUDIO_BITRATE, 6},
-    {Tag::AV_PLAYER_START_LATENCY, 7},
-    {Tag::AV_PLAYER_AVG_DOWNLOAD_SPEED, 8},
-    {Tag::AV_PLAYER_MAX_SEEK_LATENCY, 9},
-    {Tag::AV_PLAYER_MAX_ACCURATE_SEEK_LATENCY, 10},
-    {Tag::AV_PLAYER_LAG_TIMES, 11},
-    {Tag::AV_PLAYER_MAX_LAG_DURATION, 12},
-    {Tag::AV_PLAYER_MAX_SURFACESWAP_LATENCY, 13},
-    {Tag::AV_PLAYER_LAG_TIMES, 14},
-    {Tag::TIMED_METADATA_SRC_TRACK, 1},
-    {Tag::SRC_INPUT_TYPE, static_cast<int32_t>(Plugins::SrcInputType::AUD_ES)},
-    {Tag::AUDIO_SAMPLE_FORMAT, static_cast<int32_t>(Plugins::AudioSampleFormat::SAMPLE_S16LE)},
-    {Tag::VIDEO_PIXEL_FORMAT, static_cast<int32_t>(Plugins::VideoPixelFormat::YUV411P)},
-    {Tag::MEDIA_TYPE, static_cast<int32_t>(Plugins::MediaType::AUDIO)},
-    {Tag::VIDEO_H264_PROFILE, static_cast<int32_t>(Plugins::VideoH264Profile::BASELINE)},
-    {Tag::VIDEO_ROTATION, static_cast<int32_t>(Plugins::VideoRotation::VIDEO_ROTATION_90)},
-    {Tag::VIDEO_ORIENTATION_TYPE, static_cast<int32_t>(Plugins::VideoOrientationType::FLIP_H_ROT90)},
-    {Tag::VIDEO_COLOR_PRIMARIES, static_cast<int32_t>(Plugins::ColorPrimary::BT2020)},
-    {Tag::VIDEO_COLOR_TRC, static_cast<int32_t>(Plugins::TransferCharacteristic::BT1361)},
-    {Tag::VIDEO_COLOR_MATRIX_COEFF, static_cast<int32_t>(Plugins::MatrixCoefficient::BT2020_CL)},
-    {Tag::VIDEO_H265_PROFILE, static_cast<int32_t>(Plugins::HEVCProfile::HEVC_PROFILE_MAIN_10_HDR10)},
-    {Tag::VIDEO_H265_LEVEL, static_cast<int32_t>(Plugins::HEVCLevel::HEVC_LEVEL_41)},
-    {Tag::VIDEO_CHROMA_LOCATION, static_cast<int32_t>(Plugins::ChromaLocation::BOTTOM)},
-    {Tag::MEDIA_FILE_TYPE, static_cast<int32_t>(Plugins::FileType::AMR)},
-    {Tag::VIDEO_ENCODE_BITRATE_MODE, static_cast<int32_t>(Plugins::VideoEncodeBitrateMode::CBR)},
-    {Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
-     static_cast<int32_t>(Plugins::TemporalGopReferenceMode::JUMP_REFERENCE)},
-    {Tag::VIDEO_COORDINATE_X, 10},
-    {Tag::VIDEO_COORDINATE_Y, 10},
-    {Tag::VIDEO_COORDINATE_W, 10},
-    {Tag::VIDEO_COORDINATE_H, 10},
-    {Tag::VIDEO_ENCODER_REPEAT_PREVIOUS_FRAME_AFTER, 10},
-    {Tag::VIDEO_ENCODER_REPEAT_PREVIOUS_MAX_COUNT, 10},
-    {Tag::VIDEO_DECODER_OUTPUT_COLOR_SPACE, 8},
+    { Tag::APP_UID, 11 }, { Tag::APP_PID, 22 }, { Tag::APP_TOKEN_ID, 33 }, { Tag::REQUIRED_IN_BUFFER_CNT, 44 },
+    { Tag::REQUIRED_IN_BUFFER_SIZE, 11 }, { Tag::REQUIRED_OUT_BUFFER_CNT, 11 }, { Tag::REQUIRED_OUT_BUFFER_SIZE, 11 },
+    { Tag::BUFFERING_SIZE, 11 }, { Tag::WATERLINE_HIGH, 11 }, { Tag::WATERLINE_LOW, 11 },
+    { Tag::AUDIO_CHANNEL_COUNT, 11 }, { Tag::AUDIO_SAMPLE_RATE, 11 }, { Tag::AUDIO_SAMPLE_PER_FRAME, 22 },
+    { Tag::AUDIO_OUTPUT_CHANNELS, 33 }, { Tag::AUDIO_MPEG_VERSION, 11 }, { Tag::AUDIO_MPEG_LAYER, 123 },
+    { Tag::AUDIO_AAC_LEVEL, 12 }, { Tag::AUDIO_MAX_INPUT_SIZE, 21 }, { Tag::AUDIO_MAX_OUTPUT_SIZE, 32 },
+    { Tag::VIDEO_WIDTH, 12 }, { Tag::VIDEO_HEIGHT, 31 }, { Tag::VIDEO_DELAY, 54 }, { Tag::VIDEO_MAX_SURFACE_NUM, 45 },
+    { Tag::VIDEO_H264_LEVEL, 12 }, { Tag::AUDIO_AAC_IS_ADTS, 33 }, { Tag::AUDIO_COMPRESSION_LEVEL, 44 },
+    { Tag::AUDIO_BITS_PER_CODED_SAMPLE, 44 }, { Tag::AUDIO_BITS_PER_RAW_SAMPLE, 44 }, { Tag::MEDIA_TRACK_COUNT, 11 },
+    { Tag::REGULAR_TRACK_ID, 13 }, { Tag::VIDEO_SCALE_TYPE, 14 }, { Tag::VIDEO_I_FRAME_INTERVAL, 11 },
+    { Tag::MEDIA_PROFILE, 13 }, { Tag::VIDEO_ENCODE_QUALITY, 112 }, { Tag::AUDIO_AAC_SBR, 111 },
+    { Tag::AUDIO_OBJECT_NUMBER, 113 }, { Tag::AUDIO_FLAC_COMPLIANCE_LEVEL, 13 }, { Tag::MEDIA_LEVEL, 14 },
+    { Tag::VIDEO_STRIDE, 17 }, { Tag::VIDEO_DISPLAY_WIDTH, 19 }, { Tag::VIDEO_DISPLAY_HEIGHT, 23 },
+    { Tag::VIDEO_DISPLAY_WIDTH, 24 }, { Tag::VIDEO_DISPLAY_HEIGHT, 25 }, { Tag::VIDEO_ENCODER_TEMPORAL_GOP_SIZE, 11 },
+    { Tag::VIDEO_ENCODER_LTR_FRAME_COUNT, 12 }, { Tag::VIDEO_PER_FRAME_POC, 13 },
+    { Tag::VIDEO_ENCODER_PER_FRAME_USE_LTR, 14 }, { Tag::VIDEO_CROP_TOP, 15 }, { Tag::VIDEO_CROP_BOTTOM, 16 },
+    { Tag::VIDEO_CROP_LEFT, 17 }, { Tag::VIDEO_CROP_RIGHT, 18 }, { Tag::VIDEO_SLICE_HEIGHT, 19 },
+    { Tag::VIDEO_ENCODER_QP_MAX, 20 }, { Tag::VIDEO_ENCODER_QP_MIN, 21 }, { Tag::VIDEO_ENCODER_QP_START, 20 },
+    { Tag::FEATURE_PROPERTY_VIDEO_ENCODER_MAX_LTR_FRAME_COUNT, 22 }, { Tag::VIDEO_DECODER_RATE_UPPER_LIMIT, 120 },
+    { Tag::VIDEO_ENCODER_FRAME_I_RATIO, 10 }, { Tag::VIDEO_ENCODER_FRAME_MADI, 10 },
+    { Tag::VIDEO_ENCODER_FRAME_MADP, 10 }, { Tag::VIDEO_ENCODER_SUM_MADI, 30 },
+    { Tag::VIDEO_ENCODER_REAL_BITRATE, 10000000 }, { Tag::VIDEO_ENCODER_FRAME_QP, 30 },
+    { Tag::VIDEO_ENCODER_QP_AVERAGE, 4 }, { Tag::VIDEO_ENCODER_FRAME_TEMPORAL_ID, 2 },
+    { Tag::SCREEN_CAPTURE_ERR_CODE, 3 }, { Tag::SCREEN_CAPTURE_DURATION, 5 }, { Tag::SCREEN_CAPTURE_START_LATENCY, 7 },
+    { Tag::DRM_ERROR_CODE, 28 }, { Tag::RECORDER_ERR_CODE, 6 }, { Tag::RECORDER_DURATION, 8 },
+    { Tag::RECORDER_VIDEO_BITRATE, 9 }, { Tag::RECORDER_AUDIO_SAMPLE_RATE, 4 },
+    { Tag::RECORDER_AUDIO_CHANNEL_COUNT, 3 }, { Tag::RECORDER_AUDIO_BITRATE, 6 }, { Tag::RECORDER_START_LATENCY, 7 },
+    { Tag::AV_PLAYER_ERR_CODE, 1 }, { Tag::AV_PLAYER_PLAY_DURATION, 2 }, { Tag::AV_PLAYER_SOURCE_TYPE, 3 },
+    { Tag::AV_PLAYER_AVG_DOWNLOAD_RATE, 4 }, { Tag::AV_PLAYER_VIDEO_BITRATE, 5 }, { Tag::AV_PLAYER_AUDIO_BITRATE, 6 },
+    { Tag::AV_PLAYER_START_LATENCY, 7 }, { Tag::AV_PLAYER_AVG_DOWNLOAD_SPEED, 8 },
+    { Tag::AV_PLAYER_MAX_SEEK_LATENCY, 9 }, { Tag::AV_PLAYER_MAX_ACCURATE_SEEK_LATENCY, 10 },
+    { Tag::AV_PLAYER_LAG_TIMES, 11 }, { Tag::AV_PLAYER_MAX_LAG_DURATION, 12 },
+    { Tag::AV_PLAYER_MAX_SURFACESWAP_LATENCY, 13 }, { Tag::AV_PLAYER_LAG_TIMES, 14 },
+    { Tag::TIMED_METADATA_SRC_TRACK, 1 }, { Tag::SRC_INPUT_TYPE, static_cast<int32_t>(Plugins::SrcInputType::AUD_ES) },
+    { Tag::AUDIO_SAMPLE_FORMAT, static_cast<int32_t>(Plugins::AudioSampleFormat::SAMPLE_S16LE) },
+    { Tag::VIDEO_PIXEL_FORMAT, static_cast<int32_t>(Plugins::VideoPixelFormat::YUV411P) },
+    { Tag::MEDIA_TYPE, static_cast<int32_t>(Plugins::MediaType::AUDIO) },
+    { Tag::VIDEO_H264_PROFILE, static_cast<int32_t>(Plugins::VideoH264Profile::BASELINE) },
+    { Tag::VIDEO_ROTATION, static_cast<int32_t>(Plugins::VideoRotation::VIDEO_ROTATION_90) },
+    { Tag::VIDEO_ORIENTATION_TYPE, static_cast<int32_t>(Plugins::VideoOrientationType::FLIP_H_ROT90) },
+    { Tag::VIDEO_COLOR_PRIMARIES, static_cast<int32_t>(Plugins::ColorPrimary::BT2020) },
+    { Tag::VIDEO_COLOR_TRC, static_cast<int32_t>(Plugins::TransferCharacteristic::BT1361) },
+    { Tag::VIDEO_COLOR_MATRIX_COEFF, static_cast<int32_t>(Plugins::MatrixCoefficient::BT2020_CL) },
+    { Tag::VIDEO_H265_PROFILE, static_cast<int32_t>(Plugins::HEVCProfile::HEVC_PROFILE_MAIN_10_HDR10) },
+    { Tag::VIDEO_H265_LEVEL, static_cast<int32_t>(Plugins::HEVCLevel::HEVC_LEVEL_41) },
+    { Tag::VIDEO_CHROMA_LOCATION, static_cast<int32_t>(Plugins::ChromaLocation::BOTTOM) },
+    { Tag::MEDIA_FILE_TYPE, static_cast<int32_t>(Plugins::FileType::AMR) },
+    { Tag::VIDEO_ENCODE_BITRATE_MODE, static_cast<int32_t>(Plugins::VideoEncodeBitrateMode::CBR) },
+    { Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
+        static_cast<int32_t>(Plugins::TemporalGopReferenceMode::JUMP_REFERENCE) },
+    { Tag::VIDEO_COORDINATE_X, 10 }, { Tag::VIDEO_COORDINATE_Y, 10 }, { Tag::VIDEO_COORDINATE_W, 10 },
+    { Tag::VIDEO_COORDINATE_H, 10 }, { Tag::VIDEO_ENCODER_REPEAT_PREVIOUS_FRAME_AFTER, 10 },
+    { Tag::VIDEO_ENCODER_REPEAT_PREVIOUS_MAX_COUNT, 10 }, { Tag::VIDEO_DECODER_OUTPUT_COLOR_SPACE, 8 },
     // UINT8_T
-    {Tag::AUDIO_AAC_PROFILE, static_cast<int32_t>(Plugins::AudioAacProfile::ELD)},
-    {Tag::AUDIO_AAC_STREAM_FORMAT, static_cast<int32_t>(Plugins::AudioAacStreamFormat::ADIF)}};
+    { Tag::AUDIO_AAC_PROFILE, static_cast<int32_t>(Plugins::AudioAacProfile::ELD) },
+    { Tag::AUDIO_AAC_STREAM_FORMAT, static_cast<int32_t>(Plugins::AudioAacStreamFormat::ADIF) }
+};
 
 map<TagType, bool> testBoolData = {
     // Bool
-    {Tag::SCREEN_CAPTURE_USER_AGREE, true},
-    {Tag::SCREEN_CAPTURE_REQURE_MIC, false},
-    {Tag::SCREEN_CAPTURE_ENABLE_MIC, true},
-    {Tag::AV_PLAYER_IS_DRM_PROTECTED, true},
-    {Tag::AV_PLAYER_DOWNLOAD_TIME_OUT, true},
-    {Tag::VIDEO_COLOR_RANGE, true},
-    {Tag::VIDEO_REQUEST_I_FRAME, false},
-    {Tag::MEDIA_HAS_VIDEO, true},
-    {Tag::MEDIA_HAS_AUDIO, false},
-    {Tag::MEDIA_HAS_TIMEDMETA, true},
-    {Tag::MEDIA_END_OF_STREAM, true},
-    {Tag::VIDEO_IS_HDR_VIVID, true},
-    {Tag::VIDEO_FRAME_RATE_ADAPTIVE_MODE, true},
-    {Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, true},
-    {Tag::VIDEO_ENCODER_PER_FRAME_MARK_LTR, true},
-    {Tag::VIDEO_PER_FRAME_IS_LTR, true},
-    {Tag::VIDEO_PER_FRAME_IS_SKIP, true},
-    {Tag::VIDEO_ENABLE_LOW_LATENCY, true},
-    {Tag::VIDEO_ENCODER_ENABLE_SURFACE_INPUT_CALLBACK, true},
-    {Tag::AUDIO_RENDER_SET_FLAG, true},
-    {Tag::VIDEO_BUFFER_CAN_DROP, true},
-    {Tag::VIDEO_ENCODER_PER_FRAME_DISCARD, true},
-    {Tag::VIDEO_ENCODER_ENABLE_WATERMARK, true}};
-
+    { Tag::SCREEN_CAPTURE_USER_AGREE, true }, { Tag::SCREEN_CAPTURE_REQURE_MIC, false },
+    { Tag::SCREEN_CAPTURE_ENABLE_MIC, true }, { Tag::AV_PLAYER_IS_DRM_PROTECTED, true },
+    { Tag::AV_PLAYER_DOWNLOAD_TIME_OUT, true }, { Tag::VIDEO_COLOR_RANGE, true }, { Tag::VIDEO_REQUEST_I_FRAME, false },
+    { Tag::MEDIA_HAS_VIDEO, true }, { Tag::MEDIA_HAS_AUDIO, false }, { Tag::MEDIA_HAS_TIMEDMETA, true },
+    { Tag::MEDIA_END_OF_STREAM, true }, { Tag::VIDEO_IS_HDR_VIVID, true },
+    { Tag::VIDEO_FRAME_RATE_ADAPTIVE_MODE, true }, { Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, true },
+    { Tag::VIDEO_ENCODER_PER_FRAME_MARK_LTR, true }, { Tag::VIDEO_PER_FRAME_IS_LTR, true },
+    { Tag::VIDEO_PER_FRAME_IS_SKIP, true }, { Tag::VIDEO_ENABLE_LOW_LATENCY, true },
+    { Tag::VIDEO_ENCODER_ENABLE_SURFACE_INPUT_CALLBACK, true }, { Tag::AUDIO_RENDER_SET_FLAG, true },
+    { Tag::VIDEO_BUFFER_CAN_DROP, true }, { Tag::VIDEO_ENCODER_PER_FRAME_DISCARD, true },
+    { Tag::VIDEO_ENCODER_ENABLE_WATERMARK, true }
+};
 
 /**
  * @tc.name: SetGet_MetaData_All_As_Bool_Using_ParcelPackage
@@ -512,7 +439,7 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Bool_Using_ParcelPackage, Tes
         int32_t valueIn = item.second;
         int32_t valueOut = 0;
         ASSERT_TRUE(GetMetaData(*metaOut, item.first, valueOut));
-        std::cout <<  item.first << " , " << valueOut << " , " << valueIn << std::endl;
+        std::cout << item.first << " , " << valueOut << " , " << valueIn << std::endl;
         EXPECT_EQ(valueOut, valueIn);
     }
 }
@@ -534,27 +461,21 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Int32_Using_ParcelPackage, Te
         int32_t valueIn = item.second;
         int32_t valueOut = 0;
         ASSERT_TRUE(GetMetaData(*metaOut, item.first, valueOut));
-        std::cout <<  item.first << " , " << valueOut << " , " << valueIn << std::endl;
+        std::cout << item.first << " , " << valueOut << " , " << valueIn << std::endl;
         EXPECT_EQ(valueOut, valueIn);
     }
 }
 
 map<TagType, int64_t> testInt64Data = {
     // Int64 or Int64 Enum
-    {Tag::APP_FULL_TOKEN_ID, 1234567890001},
-    {Tag::MEDIA_DURATION, 1234567890002},
-    {Tag::MEDIA_BITRATE, 1234567890003},
-    {Tag::MEDIA_START_TIME, 1234567890004},
-    {Tag::USER_FRAME_PTS, 1234567890005},
-    {Tag::USER_PUSH_DATA_TIME, 1234567890006},
-    {Tag::MEDIA_FILE_SIZE, 1234567890007},
-    {Tag::MEDIA_POSITION, 1234567890008},
-    {Tag::MEDIA_TIME_STAMP, 1234567890009},
-    {Tag::MEDIA_CONTAINER_START_TIME, 1234567890010},
-    {Tag::BUFFER_DECODING_TIMESTAMP, 1234567890011},
-    {Tag::BUFFER_DURATION, 1234567890012},
-    {Tag::AUDIO_CHANNEL_LAYOUT, static_cast<int64_t>(Plugins::AudioChannelLayout::CH_10POINT2)},
-    {Tag::AUDIO_OUTPUT_CHANNEL_LAYOUT, static_cast<int64_t>(Plugins::AudioChannelLayout::HOA_ORDER3_FUMA)}
+    { Tag::APP_FULL_TOKEN_ID, 1234567890001 }, { Tag::MEDIA_DURATION, 1234567890002 },
+    { Tag::MEDIA_BITRATE, 1234567890003 }, { Tag::MEDIA_START_TIME, 1234567890004 },
+    { Tag::USER_FRAME_PTS, 1234567890005 }, { Tag::USER_PUSH_DATA_TIME, 1234567890006 },
+    { Tag::MEDIA_FILE_SIZE, 1234567890007 }, { Tag::MEDIA_POSITION, 1234567890008 },
+    { Tag::MEDIA_TIME_STAMP, 1234567890009 }, { Tag::MEDIA_CONTAINER_START_TIME, 1234567890010 },
+    { Tag::BUFFER_DECODING_TIMESTAMP, 1234567890011 }, { Tag::BUFFER_DURATION, 1234567890012 },
+    { Tag::AUDIO_CHANNEL_LAYOUT, static_cast<int64_t>(Plugins::AudioChannelLayout::CH_10POINT2) },
+    { Tag::AUDIO_OUTPUT_CHANNEL_LAYOUT, static_cast<int64_t>(Plugins::AudioChannelLayout::HOA_ORDER3_FUMA) }
 };
 
 /**
@@ -574,16 +495,14 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Int64_Using_ParcelPackage, Te
         int64_t valueIn = item.second;
         int64_t valueOut = 0;
         GetMetaData(*metaOut, item.first, valueOut);
-        std::cout <<  item.first << " , " << valueOut << " , " << valueIn << std::endl;
+        std::cout << item.first << " , " << valueOut << " , " << valueIn << std::endl;
         EXPECT_EQ(valueOut, valueIn);
     }
 }
 
 map<TagType, float> testFloatData = {
     // Float
-    {Tag::MEDIA_LATITUDE, 1.01f},
-    {Tag::MEDIA_LONGITUDE, 1.02f},
-    {Tag::AV_PLAYER_VIDEO_FRAMERATE, 1.03f}
+    { Tag::MEDIA_LATITUDE, 1.01f }, { Tag::MEDIA_LONGITUDE, 1.02f }, { Tag::AV_PLAYER_VIDEO_FRAMERATE, 1.03f }
 };
 
 /**
@@ -609,10 +528,8 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Float_Using_ParcelPackage, Te
 
 map<TagType, double> testDoubleData = {
     // Double
-    {Tag::VIDEO_FRAME_RATE, 1.01},
-    {Tag::VIDEO_CAPTURE_RATE, 1.02},
-    {Tag::VIDEO_SAR, 1.03},
-    {Tag::VIDEO_ENCODER_MSE, 29.01}
+    { Tag::VIDEO_FRAME_RATE, 1.01 }, { Tag::VIDEO_CAPTURE_RATE, 1.02 }, { Tag::VIDEO_SAR, 1.03 },
+    { Tag::VIDEO_ENCODER_MSE, 29.01 }
 };
 
 /**
@@ -638,47 +555,47 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Double_Using_ParcelPackage, T
 
 map<TagType, std::string> testStringData = {
     // String
-    {Tag::MIME_TYPE, "String MIME_TYPE"},
-    {Tag::MEDIA_FILE_URI, "String MEDIA_FILE_URI"},
-    {Tag::MEDIA_TITLE, "String MEDIA_TITLE"},
-    {Tag::MEDIA_ARTIST, "String MEDIA_ARTIST"},
-    {Tag::MEDIA_LYRICIST, "String MEDIA_LYRICIST"},
-    {Tag::MEDIA_ALBUM, "String MEDIA_ALBUM"},
-    {Tag::MEDIA_ALBUM_ARTIST, "String MEDIA_ALBUM_ARTIST"},
-    {Tag::MEDIA_DATE, "String MEDIA_DATE"},
-    {Tag::MEDIA_COMMENT, "String MEDIA_COMMENT"},
-    {Tag::MEDIA_GENRE, "String MEDIA_GENRE"},
-    {Tag::MEDIA_COPYRIGHT, "String MEDIA_COPYRIGHT"},
-    {Tag::MEDIA_LANGUAGE, "String MEDIA_LANGUAGE"},
-    {Tag::MEDIA_DESCRIPTION, "String MEDIA_DESCRIPTION"},
-    {Tag::USER_TIME_SYNC_RESULT, "String USER_TIME_SYNC_RESULT"},
-    {Tag::USER_AV_SYNC_GROUP_INFO, "String USER_AV_SYNC_GROUP_INFO"},
-    {Tag::USER_SHARED_MEMORY_FD, "String USER_SHARED_MEMORY_FD"},
-    {Tag::MEDIA_AUTHOR, "String MEDIA_AUTHOR"},
-    {Tag::MEDIA_COMPOSER, "String MEDIA_COMPOSER"},
-    {Tag::MEDIA_LYRICS, "String MEDIA_LYRICS"},
-    {Tag::MEDIA_CODEC_NAME, "String MEDIA_CODEC_NAME"},
-    {Tag::PROCESS_NAME, "String PROCESS_NAME"},
-    {Tag::MEDIA_CREATION_TIME, "String MEDIA_CREATION_TIME"},
-    {Tag::SCREEN_CAPTURE_ERR_MSG, "String SCREEN_CAPTURE_ERR_MSG"},
-    {Tag::SCREEN_CAPTURE_VIDEO_RESOLUTION, "String SCREEN_CAPTURE_VIDEO_RESOLUTION"},
-    {Tag::DRM_APP_NAME, "String DRM_APP_NAME"},
-    {Tag::DRM_INSTANCE_ID, "String DRM_INSTANCE_ID"},
-    {Tag::DRM_ERROR_MESG, "String DRM_ERROR_MESG"},
-    {Tag::RECORDER_ERR_MSG, "String RECORDER_ERR_MSG"},
-    {Tag::RECORDER_CONTAINER_MIME, "String RECORDER_CONTAINER_MIME"},
-    {Tag::RECORDER_VIDEO_MIME, "String RECORDER_VIDEO_MIME"},
-    {Tag::RECORDER_VIDEO_RESOLUTION, "String RECORDER_VIDEO_RESOLUTION"},
-    {Tag::RECORDER_AUDIO_MIME, "String RECORDER_AUDIO_MIME"},
-    {Tag::AV_PLAYER_ERR_MSG, "String AV_PLAYER_ERR_MSG"},
-    {Tag::AV_PLAYER_CONTAINER_MIME, "String AV_PLAYER_CONTAINER_MIME"},
-    {Tag::AV_PLAYER_VIDEO_MIME, "String AV_PLAYER_VIDEO_MIME"},
-    {Tag::AV_PLAYER_VIDEO_RESOLUTION, "String AV_PLAYER_VIDEO_RESOLUTION"},
-    {Tag::AV_PLAYER_AUDIO_MIME, "String AV_PLAYER_AUDIO_MIME"},
-    {Tag::TIMED_METADATA_SRC_TRACK_MIME, "String TIMED_METADATA_SRC_TRACK_MIME"},
-    {Tag::TIMED_METADATA_KEY, "String TIMED_METADATA_KEY"},
-    {Tag::TIMED_METADATA_LOCALE, "String TIMED_METADATA_LOCALE"},
-    {Tag::TIMED_METADATA_SETUP, "String TIMED_METADATA_SETUP"},
+    { Tag::MIME_TYPE, "String MIME_TYPE" },
+    { Tag::MEDIA_FILE_URI, "String MEDIA_FILE_URI" },
+    { Tag::MEDIA_TITLE, "String MEDIA_TITLE" },
+    { Tag::MEDIA_ARTIST, "String MEDIA_ARTIST" },
+    { Tag::MEDIA_LYRICIST, "String MEDIA_LYRICIST" },
+    { Tag::MEDIA_ALBUM, "String MEDIA_ALBUM" },
+    { Tag::MEDIA_ALBUM_ARTIST, "String MEDIA_ALBUM_ARTIST" },
+    { Tag::MEDIA_DATE, "String MEDIA_DATE" },
+    { Tag::MEDIA_COMMENT, "String MEDIA_COMMENT" },
+    { Tag::MEDIA_GENRE, "String MEDIA_GENRE" },
+    { Tag::MEDIA_COPYRIGHT, "String MEDIA_COPYRIGHT" },
+    { Tag::MEDIA_LANGUAGE, "String MEDIA_LANGUAGE" },
+    { Tag::MEDIA_DESCRIPTION, "String MEDIA_DESCRIPTION" },
+    { Tag::USER_TIME_SYNC_RESULT, "String USER_TIME_SYNC_RESULT" },
+    { Tag::USER_AV_SYNC_GROUP_INFO, "String USER_AV_SYNC_GROUP_INFO" },
+    { Tag::USER_SHARED_MEMORY_FD, "String USER_SHARED_MEMORY_FD" },
+    { Tag::MEDIA_AUTHOR, "String MEDIA_AUTHOR" },
+    { Tag::MEDIA_COMPOSER, "String MEDIA_COMPOSER" },
+    { Tag::MEDIA_LYRICS, "String MEDIA_LYRICS" },
+    { Tag::MEDIA_CODEC_NAME, "String MEDIA_CODEC_NAME" },
+    { Tag::PROCESS_NAME, "String PROCESS_NAME" },
+    { Tag::MEDIA_CREATION_TIME, "String MEDIA_CREATION_TIME" },
+    { Tag::SCREEN_CAPTURE_ERR_MSG, "String SCREEN_CAPTURE_ERR_MSG" },
+    { Tag::SCREEN_CAPTURE_VIDEO_RESOLUTION, "String SCREEN_CAPTURE_VIDEO_RESOLUTION" },
+    { Tag::DRM_APP_NAME, "String DRM_APP_NAME" },
+    { Tag::DRM_INSTANCE_ID, "String DRM_INSTANCE_ID" },
+    { Tag::DRM_ERROR_MESG, "String DRM_ERROR_MESG" },
+    { Tag::RECORDER_ERR_MSG, "String RECORDER_ERR_MSG" },
+    { Tag::RECORDER_CONTAINER_MIME, "String RECORDER_CONTAINER_MIME" },
+    { Tag::RECORDER_VIDEO_MIME, "String RECORDER_VIDEO_MIME" },
+    { Tag::RECORDER_VIDEO_RESOLUTION, "String RECORDER_VIDEO_RESOLUTION" },
+    { Tag::RECORDER_AUDIO_MIME, "String RECORDER_AUDIO_MIME" },
+    { Tag::AV_PLAYER_ERR_MSG, "String AV_PLAYER_ERR_MSG" },
+    { Tag::AV_PLAYER_CONTAINER_MIME, "String AV_PLAYER_CONTAINER_MIME" },
+    { Tag::AV_PLAYER_VIDEO_MIME, "String AV_PLAYER_VIDEO_MIME" },
+    { Tag::AV_PLAYER_VIDEO_RESOLUTION, "String AV_PLAYER_VIDEO_RESOLUTION" },
+    { Tag::AV_PLAYER_AUDIO_MIME, "String AV_PLAYER_AUDIO_MIME" },
+    { Tag::TIMED_METADATA_SRC_TRACK_MIME, "String TIMED_METADATA_SRC_TRACK_MIME" },
+    { Tag::TIMED_METADATA_KEY, "String TIMED_METADATA_KEY" },
+    { Tag::TIMED_METADATA_LOCALE, "String TIMED_METADATA_LOCALE" },
+    { Tag::TIMED_METADATA_SETUP, "String TIMED_METADATA_SETUP" },
 };
 
 /**
@@ -698,20 +615,20 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_String_Using_ParcelPackage, T
         std::string valueIn = item.second;
         std::string valueOut = "String Value";
         metaOut->GetData(item.first, valueOut);
-        std::cout <<  item.first << " , " << valueOut << " , " << valueIn << std::endl;
+        std::cout << item.first << " , " << valueOut << " , " << valueIn << std::endl;
         EXPECT_EQ(valueOut, valueIn);
     }
 }
 
-std::vector<uint8_t> vectorUint8MediaCodec{1, 2, 3};
-std::vector<uint8_t> vectorUint8MediaCover{1, 2, 3, 4};
+std::vector<uint8_t> vectorUint8MediaCodec { 1, 2, 3 };
+std::vector<uint8_t> vectorUint8MediaCover { 1, 2, 3, 4 };
 map<TagType, std::vector<uint8_t>> testVetcorInt8Data = {
     // vector<uint8_t>
-    {Tag::MEDIA_CODEC_CONFIG, vectorUint8MediaCodec},
-    {Tag::MEDIA_COVER, vectorUint8MediaCover},
-    {Tag::AUDIO_VORBIS_IDENTIFICATION_HEADER, vectorUint8MediaCover},
-    {Tag::AUDIO_VORBIS_SETUP_HEADER, vectorUint8MediaCover},
-    {Tag::AUDIO_VIVID_METADATA, vectorUint8MediaCover},
+    { Tag::MEDIA_CODEC_CONFIG, vectorUint8MediaCodec },
+    { Tag::MEDIA_COVER, vectorUint8MediaCover },
+    { Tag::AUDIO_VORBIS_IDENTIFICATION_HEADER, vectorUint8MediaCover },
+    { Tag::AUDIO_VORBIS_SETUP_HEADER, vectorUint8MediaCover },
+    { Tag::AUDIO_VIVID_METADATA, vectorUint8MediaCover },
 };
 
 /**
@@ -845,13 +762,11 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Mix_Using_SwapCopy, TestSize.
  */
 HWTEST_F(MetaInnerUnitTest, SetGet_Data_DrmStruct_Using_Parcel, TestSize.Level1)
 {
-    uint8_t iv[META_DRM_IV_SIZE] = {
-        0x3d, 0x5e, 0x6d, 0x35, 0x9b, 0x9a, 0x41, 0xe8, 0xb8, 0x43, 0xdd, 0x3c, 0x6e, 0x72, 0xc4, 0x2c
-    };
-    uint8_t keyId[META_DRM_KEY_ID_SIZE] = {
-        0x3a, 0x5e, 0x6d, 0x35, 0x9b, 0x9a, 0x41, 0xe8, 0xb8, 0x43, 0xdd, 0x3c, 0x6e, 0x72, 0xc4, 0x2a
-    };
-    Plugins::MetaDrmCencInfo *drmCencInfoIn = (Plugins::MetaDrmCencInfo *)malloc(sizeof(Plugins::MetaDrmCencInfo));
+    uint8_t iv[META_DRM_IV_SIZE] = { 0x3d, 0x5e, 0x6d, 0x35, 0x9b, 0x9a, 0x41, 0xe8, 0xb8, 0x43, 0xdd, 0x3c, 0x6e, 0x72,
+        0xc4, 0x2c };
+    uint8_t keyId[META_DRM_KEY_ID_SIZE] = { 0x3a, 0x5e, 0x6d, 0x35, 0x9b, 0x9a, 0x41, 0xe8, 0xb8, 0x43, 0xdd, 0x3c,
+        0x6e, 0x72, 0xc4, 0x2a };
+    Plugins::MetaDrmCencInfo* drmCencInfoIn = (Plugins::MetaDrmCencInfo*)malloc(sizeof(Plugins::MetaDrmCencInfo));
     drmCencInfoIn->algo = Plugins::MetaDrmCencAlgorithm::META_DRM_ALG_CENC_SM4_CBC;
     drmCencInfoIn->keyIdLen = META_DRM_KEY_ID_SIZE;
     auto error = memcpy_s(drmCencInfoIn->keyId, sizeof(drmCencInfoIn->keyId), keyId, META_DRM_KEY_ID_SIZE);
@@ -867,8 +782,8 @@ HWTEST_F(MetaInnerUnitTest, SetGet_Data_DrmStruct_Using_Parcel, TestSize.Level1)
         drmCencInfoIn->subSamples[i].clearHeaderLen = 0x10;
         drmCencInfoIn->subSamples[i].payLoadLen = 0;
     }
-    std::vector<uint8_t> drmCencVecIn((uint8_t *)drmCencInfoIn,
-        ((uint8_t *)drmCencInfoIn) + sizeof(Plugins::MetaDrmCencInfo));
+    std::vector<uint8_t> drmCencVecIn(
+        (uint8_t*)drmCencInfoIn, ((uint8_t*)drmCencInfoIn) + sizeof(Plugins::MetaDrmCencInfo));
     std::shared_ptr<Meta> metaIn = nullptr;
     std::shared_ptr<Meta> metaOut = nullptr;
     std::shared_ptr<MessageParcel> parcel = nullptr;
@@ -881,7 +796,7 @@ HWTEST_F(MetaInnerUnitTest, SetGet_Data_DrmStruct_Using_Parcel, TestSize.Level1)
 
     std::vector<uint8_t> drmCencVecOut;
     metaOut->GetData(Tag::DRM_CENC_INFO, drmCencVecOut);
-    Plugins::MetaDrmCencInfo *drmCencInfoOut = reinterpret_cast<Plugins::MetaDrmCencInfo *>(&drmCencVecOut[0]);
+    Plugins::MetaDrmCencInfo* drmCencInfoOut = reinterpret_cast<Plugins::MetaDrmCencInfo*>(&drmCencVecOut[0]);
 
     EXPECT_EQ(drmCencInfoIn->keyIdLen, drmCencInfoOut->keyIdLen);
     free(drmCencInfoIn);
@@ -1013,8 +928,8 @@ HWTEST_F(MetaInnerUnitTest, GetValueType_Data_DOUBLE, TestSize.Level1)
  */
 HWTEST_F(MetaInnerUnitTest, GetValueType_Data_VECTOR_UINT8, TestSize.Level1)
 {
-    vector<uint8_t> valueOut{1, 2, 3};
-    vector<uint8_t> valueIn{1, 2, 3, 4};
+    vector<uint8_t> valueOut { 1, 2, 3 };
+    vector<uint8_t> valueIn { 1, 2, 3, 4 };
     std::string key = "test";
     metaIn->SetData(key, valueIn);
     AnyValueType type = metaIn->GetValueType(key);
@@ -1062,7 +977,7 @@ HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Bool_Using_ParcelPackage, TestSi
  */
 HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Int32_Using_ParcelPackage, TestSize.Level1)
 {
-    std::vector<TagType> skipList = {Tag::AUDIO_AAC_PROFILE, Tag::AUDIO_AAC_STREAM_FORMAT};
+    std::vector<TagType> skipList = { Tag::AUDIO_AAC_PROFILE, Tag::AUDIO_AAC_STREAM_FORMAT };
     for (auto item : testInt32Data) {
         auto iter = std::find(skipList.begin(), skipList.end(), item.first);
         if (iter != skipList.end()) {
@@ -1095,7 +1010,7 @@ HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Int32_Using_ParcelPackage, TestS
  */
 HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Int64_Using_ParcelPackage, TestSize.Level1)
 {
-    std::vector<TagType> skipList = {Tag::MEDIA_FILE_SIZE, Tag::MEDIA_POSITION};
+    std::vector<TagType> skipList = { Tag::MEDIA_FILE_SIZE, Tag::MEDIA_POSITION };
     for (auto item : testInt64Data) {
         auto iter = std::find(skipList.begin(), skipList.end(), item.first);
         if (iter != skipList.end()) {

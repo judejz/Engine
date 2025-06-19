@@ -24,7 +24,7 @@ using namespace NetManagerStandard;
 
 LocalNetwork::LocalNetwork(uint16_t netId) : NetsysNetwork(netId) {}
 
-int32_t LocalNetwork::AddInterface(std::string &interfaceName)
+int32_t LocalNetwork::AddInterface(std::string& interfaceName)
 {
     NETNATIVE_LOGI("Entry LocalNetwork::AddInterface %{public}s", interfaceName.c_str());
     if (ExistInterface(interfaceName)) {
@@ -40,7 +40,7 @@ int32_t LocalNetwork::AddInterface(std::string &interfaceName)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t LocalNetwork::RemoveInterface(std::string &interfaceName)
+int32_t LocalNetwork::RemoveInterface(std::string& interfaceName)
 {
     NETNATIVE_LOGI("Entry LocalNetwork::RemoveInterface %{public}s", interfaceName.c_str());
     if (!ExistInterface(interfaceName)) {

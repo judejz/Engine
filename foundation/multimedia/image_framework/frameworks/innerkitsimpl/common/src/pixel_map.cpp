@@ -109,8 +109,8 @@ std::atomic<uint32_t> PixelMap::currentId = 0;
 
 PixelMap::~PixelMap()
 {
-    IMAGE_LOGD("PixelMap::~PixelMap_id:%{public}d width:%{public}d height:%{public}d",
-        GetUniqueId(), imageInfo_.size.width, imageInfo_.size.height);
+    IMAGE_LOGD("PixelMap::~PixelMap_id:%{public}d width:%{public}d height:%{public}d", GetUniqueId(),
+        imageInfo_.size.width, imageInfo_.size.height);
     FreePixelMap();
 }
 
@@ -132,7 +132,7 @@ void PixelMap::FreePixelMap() __attribute__((no_sanitize("cfi")))
     if (freePixelMapProc_ != nullptr) {
         freePixelMapProc_(data_, context_, pixelsSize_);
     }
-    
+
     switch (allocatorType_) {
         case AllocatorType::HEAP_ALLOC: {
             free(data_);
@@ -154,7 +154,7 @@ void PixelMap::FreePixelMap() __attribute__((no_sanitize("cfi")))
             break;
         }
         case AllocatorType::DMA_ALLOC: {
-#if !defined(IOS_PLATFORM) &&!defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
             ImageUtils::SurfaceBuffer_Unreference(static_cast<SurfaceBuffer*>(context_));
             data_ = nullptr;
             context_ = nullptr;
@@ -168,10 +168,10 @@ void PixelMap::FreePixelMap() __attribute__((no_sanitize("cfi")))
     }
 }
 
-void PixelMap::ReleaseSharedMemory(void *addr, void *context, uint32_t size)
+void PixelMap::ReleaseSharedMemory(void* addr, void* context, uint32_t size)
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) &&!defined(ANDROID_PLATFORM)
-    int *fd = static_cast<int *>(context);
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+    int* fd = static_cast<int*>(context);
     if (addr != nullptr) {
         ::munmap(addr, size);
     }
@@ -193,7 +193,7 @@ void PixelMap::SetTransformered(bool isTransformered)
     isTransformered_ = isTransformered;
 }
 
-void PixelMap::SetPixelsAddr(void *addr, void *context, uint32_t size, AllocatorType type, CustomFreePixelMap func)
+void PixelMap::SetPixelsAddr(void* addr, void* context, uint32_t size, AllocatorType type, CustomFreePixelMap func)
 {
     if (data_ != nullptr) {
         IMAGE_LOGD("SetPixelsAddr release the existed data first");
@@ -202,7 +202,7 @@ void PixelMap::SetPixelsAddr(void *addr, void *context, uint32_t size, Allocator
     if (type == AllocatorType::SHARE_MEM_ALLOC && context == nullptr) {
         IMAGE_LOGE("SetPixelsAddr error type %{public}d ", type);
     }
-    data_ = static_cast<uint8_t *>(addr);
+    data_ = static_cast<uint8_t*>(addr);
     context_ = context;
     pixelsSize_ = size;
     allocatorType_ = type;
@@ -212,36 +212,36 @@ void PixelMap::SetPixelsAddr(void *addr, void *context, uint32_t size, Allocator
     }
 }
 
-bool CheckPixelmap(std::unique_ptr<PixelMap> &pixelMap, ImageInfo &imageInfo)
+bool CheckPixelmap(std::unique_ptr<PixelMap>& pixelMap, ImageInfo& imageInfo)
 {
     if (pixelMap->SetImageInfo(imageInfo) != SUCCESS) {
         IMAGE_LOGE("set image info fail");
         return false;
     }
     uint32_t bufferSize = static_cast<uint32_t>(pixelMap->GetByteCount());
-    if (bufferSize == 0 || (pixelMap->GetAllocatorType() == AllocatorType::HEAP_ALLOC &&
-        bufferSize > PIXEL_MAP_MAX_RAM_SIZE)) {
+    if (bufferSize == 0 ||
+        (pixelMap->GetAllocatorType() == AllocatorType::HEAP_ALLOC && bufferSize > PIXEL_MAP_MAX_RAM_SIZE)) {
         IMAGE_LOGE("AllocSharedMemory parameter is zero");
         return false;
     }
     return true;
 }
 
-unique_ptr<PixelMap> PixelMap::Create(const uint32_t *colors, uint32_t colorLength, const InitializationOptions &opts)
+unique_ptr<PixelMap> PixelMap::Create(const uint32_t* colors, uint32_t colorLength, const InitializationOptions& opts)
 {
     IMAGE_LOGD("PixelMap::Create1 enter");
     return Create(colors, colorLength, 0, opts.size.width, opts);
 }
 
-unique_ptr<PixelMap> PixelMap::Create(const uint32_t *colors, uint32_t colorLength, int32_t offset, int32_t width,
-                                      const InitializationOptions &opts)
+unique_ptr<PixelMap> PixelMap::Create(
+    const uint32_t* colors, uint32_t colorLength, int32_t offset, int32_t width, const InitializationOptions& opts)
 {
     IMAGE_LOGD("PixelMap::Create2 enter");
     return Create(colors, colorLength, 0, opts.size.width, opts, true);
 }
 
-unique_ptr<PixelMap> PixelMap::Create(const uint32_t *colors, uint32_t colorLength, int32_t offset, int32_t width,
-                                      const InitializationOptions &opts, bool useCustomFormat)
+unique_ptr<PixelMap> PixelMap::Create(const uint32_t* colors, uint32_t colorLength, int32_t offset, int32_t width,
+    const InitializationOptions& opts, bool useCustomFormat)
 {
     int errorCode;
     BUILD_PARAM info;
@@ -251,17 +251,17 @@ unique_ptr<PixelMap> PixelMap::Create(const uint32_t *colors, uint32_t colorLeng
     return Create(colors, colorLength, info, opts, errorCode);
 }
 
-static AVPixelFormat PixelFormatToAVPixelFormat(const PixelFormat &pixelFormat)
+static AVPixelFormat PixelFormatToAVPixelFormat(const PixelFormat& pixelFormat)
 {
     auto formatSearch = PixelConvertAdapter::FFMPEG_PIXEL_FORMAT_MAP.find(pixelFormat);
-    return (formatSearch != PixelConvertAdapter::FFMPEG_PIXEL_FORMAT_MAP.end()) ?
-        formatSearch->second : AVPixelFormat::AV_PIX_FMT_NONE;
+    return (formatSearch != PixelConvertAdapter::FFMPEG_PIXEL_FORMAT_MAP.end()) ? formatSearch->second
+                                                                                : AVPixelFormat::AV_PIX_FMT_NONE;
 }
 
-bool IsYUV(const PixelFormat &format)
+bool IsYUV(const PixelFormat& format)
 {
-    return format == PixelFormat::NV12 || format == PixelFormat::NV21 ||
-        format == PixelFormat::YCBCR_P010 || format == PixelFormat::YCRCB_P010;
+    return format == PixelFormat::NV12 || format == PixelFormat::NV21 || format == PixelFormat::YCBCR_P010 ||
+           format == PixelFormat::YCRCB_P010;
 }
 
 int32_t PixelMap::GetRGBxRowDataSize(const ImageInfo& info)
@@ -320,7 +320,7 @@ int32_t PixelMap::GetAllocatedByteCount(const ImageInfo& info)
     }
 }
 
-void UpdateYUVDataInfo(int32_t width, int32_t height, YUVDataInfo &yuvInfo)
+void UpdateYUVDataInfo(int32_t width, int32_t height, YUVDataInfo& yuvInfo)
 {
     yuvInfo.yWidth = static_cast<uint32_t>(width);
     yuvInfo.yHeight = static_cast<uint32_t>(height);
@@ -331,7 +331,7 @@ void UpdateYUVDataInfo(int32_t width, int32_t height, YUVDataInfo &yuvInfo)
     yuvInfo.uvOffset = static_cast<uint32_t>(width * height);
 }
 
-static bool ChoosePixelmap(unique_ptr<PixelMap> &dstPixelMap, PixelFormat pixelFormat, int &errorCode)
+static bool ChoosePixelmap(unique_ptr<PixelMap>& dstPixelMap, PixelFormat pixelFormat, int& errorCode)
 {
     if (IsYUV(pixelFormat)) {
 #ifdef EXT_PIXEL
@@ -350,7 +350,7 @@ static bool ChoosePixelmap(unique_ptr<PixelMap> &dstPixelMap, PixelFormat pixelF
     return true;
 }
 
-static void SetYUVDataInfoToPixelMap(unique_ptr<PixelMap> &dstPixelMap)
+static void SetYUVDataInfoToPixelMap(unique_ptr<PixelMap>& dstPixelMap)
 {
     if (IsYUV(dstPixelMap->GetPixelFormat())) {
         YUVDataInfo yDatainfo;
@@ -359,18 +359,18 @@ static void SetYUVDataInfoToPixelMap(unique_ptr<PixelMap> &dstPixelMap)
     }
 }
 
-static int AllocPixelMapMemory(std::unique_ptr<AbsMemory> &dstMemory, int32_t &dstRowStride,
-    const ImageInfo &dstImageInfo, bool useDMA)
+static int AllocPixelMapMemory(
+    std::unique_ptr<AbsMemory>& dstMemory, int32_t& dstRowStride, const ImageInfo& dstImageInfo, bool useDMA)
 {
     size_t bufferSize = static_cast<size_t>(dstImageInfo.size.width) * static_cast<size_t>(dstImageInfo.size.height) *
-        static_cast<size_t>(ImageUtils::GetPixelBytes(dstImageInfo.pixelFormat));
+                        static_cast<size_t>(ImageUtils::GetPixelBytes(dstImageInfo.pixelFormat));
     if (bufferSize > UINT_MAX) {
         IMAGE_LOGE("[PixelMap]Create: pixelmap size too large: width = %{public}d, height = %{public}d",
             dstImageInfo.size.width, dstImageInfo.size.height);
         return IMAGE_RESULT_BAD_PARAMETER;
     }
 
-    MemoryData memoryData = {nullptr, bufferSize, "Create PixelMap", dstImageInfo.size, dstImageInfo.pixelFormat};
+    MemoryData memoryData = { nullptr, bufferSize, "Create PixelMap", dstImageInfo.size, dstImageInfo.pixelFormat };
     dstMemory = MemoryManager::CreateMemory(
         ImageUtils::GetPixelMapAllocatorType(dstImageInfo.size, dstImageInfo.pixelFormat, useDMA), memoryData);
     if (dstMemory == nullptr) {
@@ -390,8 +390,8 @@ static int AllocPixelMapMemory(std::unique_ptr<AbsMemory> &dstMemory, int32_t &d
 }
 
 // LCOV_EXCL_START
-unique_ptr<PixelMap> PixelMap::Create(const uint32_t *colors, uint32_t colorLength, BUILD_PARAM &info,
-    const InitializationOptions &opts, int &errorCode)
+unique_ptr<PixelMap> PixelMap::Create(
+    const uint32_t* colors, uint32_t colorLength, BUILD_PARAM& info, const InitializationOptions& opts, int& errorCode)
 {
     int offset = info.offset_;
     if (!CheckParams(colors, colorLength, offset, info.width_, opts)) {
@@ -426,9 +426,9 @@ unique_ptr<PixelMap> PixelMap::Create(const uint32_t *colors, uint32_t colorLeng
         return nullptr;
     }
 
-    BufferInfo srcInfo = {const_cast<void*>(reinterpret_cast<const void*>(colors + offset)), opts.srcRowStride,
-        &srcImageInfo};
-    BufferInfo dstInfo = {dstMemory->data.data, dstRowStride, &dstImageInfo};
+    BufferInfo srcInfo = { const_cast<void*>(reinterpret_cast<const void*>(colors + offset)), opts.srcRowStride,
+        &srcImageInfo };
+    BufferInfo dstInfo = { dstMemory->data.data, dstRowStride, &dstImageInfo };
     int32_t dstLength =
         PixelConvert::PixelsConvert(srcInfo, dstInfo, colorLength, dstMemory->GetType() == AllocatorType::DMA_ALLOC);
     if (dstLength < 0) {
@@ -439,15 +439,15 @@ unique_ptr<PixelMap> PixelMap::Create(const uint32_t *colors, uint32_t colorLeng
     }
 
     dstPixelMap->SetEditable(opts.editable);
-    dstPixelMap->SetPixelsAddr(dstMemory->data.data, dstMemory->extend.data, dstMemory->data.size, dstMemory->GetType(),
-        nullptr);
+    dstPixelMap->SetPixelsAddr(
+        dstMemory->data.data, dstMemory->extend.data, dstMemory->data.size, dstMemory->GetType(), nullptr);
     ImageUtils::DumpPixelMapIfDumpEnabled(dstPixelMap);
     SetYUVDataInfoToPixelMap(dstPixelMap);
     return dstPixelMap;
 }
 // LCOV_EXCL_STOP
 
-void PixelMap::ReleaseBuffer(AllocatorType allocatorType, int fd, uint64_t dataSize, void **buffer)
+void PixelMap::ReleaseBuffer(AllocatorType allocatorType, int fd, uint64_t dataSize, void** buffer)
 {
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     if (allocatorType == AllocatorType::SHARE_MEM_ALLOC) {
@@ -468,7 +468,7 @@ void PixelMap::ReleaseBuffer(AllocatorType allocatorType, int fd, uint64_t dataS
     }
 }
 
-void *PixelMap::AllocSharedMemory(const uint64_t bufferSize, int &fd, uint32_t uniqueId)
+void* PixelMap::AllocSharedMemory(const uint64_t bufferSize, int& fd, uint32_t uniqueId)
 {
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     std::string name = "PixelMap RawData, uniqueId: " + std::to_string(getpid()) + '_' + std::to_string(uniqueId);
@@ -485,8 +485,8 @@ void *PixelMap::AllocSharedMemory(const uint64_t bufferSize, int &fd, uint32_t u
     }
     void* ptr = ::mmap(nullptr, bufferSize, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
     if (ptr == MAP_FAILED) {
-        IMAGE_LOGE("mmap error, errno: %{public}s, fd %{public}d, bufferSize %{public}lld",
-            strerror(errno), fd, (long long)bufferSize);
+        IMAGE_LOGE("mmap error, errno: %{public}s, fd %{public}d, bufferSize %{public}lld", strerror(errno), fd,
+            (long long)bufferSize);
         ::close(fd);
         return nullptr;
     }
@@ -496,8 +496,8 @@ void *PixelMap::AllocSharedMemory(const uint64_t bufferSize, int &fd, uint32_t u
 #endif
 }
 
-bool PixelMap::CheckParams(const uint32_t *colors, uint32_t colorLength, int32_t offset, int32_t width,
-    const InitializationOptions &opts)
+bool PixelMap::CheckParams(
+    const uint32_t* colors, uint32_t colorLength, int32_t offset, int32_t width, const InitializationOptions& opts)
 {
     if (colors == nullptr || colorLength <= 0) {
         IMAGE_LOGE("colors invalid");
@@ -518,21 +518,21 @@ bool PixelMap::CheckParams(const uint32_t *colors, uint32_t colorLength, int32_t
         return false;
     }
     if (opts.srcRowStride != 0 && opts.srcRowStride < width * ImageUtils::GetPixelBytes(opts.srcPixelFormat)) {
-        IMAGE_LOGE("row stride %{public}d must be >= width (%{public}d) * row bytes (%{public}d)",
-            opts.srcRowStride, width, ImageUtils::GetPixelBytes(opts.srcPixelFormat));
+        IMAGE_LOGE("row stride %{public}d must be >= width (%{public}d) * row bytes (%{public}d)", opts.srcRowStride,
+            width, ImageUtils::GetPixelBytes(opts.srcPixelFormat));
         return false;
     }
     int64_t lastLine = static_cast<int64_t>(dstHeight - 1) * width + offset;
     if (offset < 0 || static_cast<int64_t>(offset) + dstWidth > colorLength || lastLine + dstWidth > colorLength) {
-        IMAGE_LOGE("colors length: %{public}u, offset: %{public}d, width: %{public}d  is invalid",
-            colorLength, offset, width);
+        IMAGE_LOGE(
+            "colors length: %{public}u, offset: %{public}d, width: %{public}d  is invalid", colorLength, offset, width);
         return false;
     }
     return true;
 }
 
 // LCOV_EXCL_START
-unique_ptr<PixelMap> PixelMap::Create(const InitializationOptions &opts)
+unique_ptr<PixelMap> PixelMap::Create(const InitializationOptions& opts)
 {
     IMAGE_LOGD("PixelMap::Create3 enter");
     unique_ptr<PixelMap> dstPixelMap = make_unique<PixelMap>();
@@ -555,17 +555,17 @@ unique_ptr<PixelMap> PixelMap::Create(const InitializationOptions &opts)
         return nullptr;
     }
     int fd = 0;
-    void *dstPixels = AllocSharedMemory(bufferSize, fd, dstPixelMap->GetUniqueId());
+    void* dstPixels = AllocSharedMemory(bufferSize, fd, dstPixelMap->GetUniqueId());
     if (dstPixels == nullptr) {
         IMAGE_LOGE("allocate memory size %{public}u fail", bufferSize);
         return nullptr;
     }
     // update alpha opaque
-    UpdatePixelsAlpha(dstImageInfo.alphaType, dstImageInfo.pixelFormat,
-                      static_cast<uint8_t *>(dstPixels), *dstPixelMap.get());
+    UpdatePixelsAlpha(
+        dstImageInfo.alphaType, dstImageInfo.pixelFormat, static_cast<uint8_t*>(dstPixels), *dstPixelMap.get());
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-    void *fdBuffer = new int32_t();
-    *static_cast<int32_t *>(fdBuffer) = fd;
+    void* fdBuffer = new int32_t();
+    *static_cast<int32_t*>(fdBuffer) = fd;
     dstPixelMap->SetPixelsAddr(dstPixels, fdBuffer, bufferSize, AllocatorType::SHARE_MEM_ALLOC, nullptr);
 #else
     dstPixelMap->SetPixelsAddr(dstPixels, nullptr, bufferSize, AllocatorType::HEAP_ALLOC, nullptr);
@@ -575,8 +575,8 @@ unique_ptr<PixelMap> PixelMap::Create(const InitializationOptions &opts)
 }
 // LCOV_EXCL_STOP
 
-void PixelMap::UpdatePixelsAlpha(const AlphaType &alphaType, const PixelFormat &pixelFormat, uint8_t *dstPixels,
-                                 PixelMap &dstPixelMap)
+void PixelMap::UpdatePixelsAlpha(
+    const AlphaType& alphaType, const PixelFormat& pixelFormat, uint8_t* dstPixels, PixelMap& dstPixelMap)
 {
     if (dstPixels == nullptr) {
         IMAGE_LOGE("UpdatePixelsAlpha invalid input parameter: dstPixels is null");
@@ -602,8 +602,8 @@ void PixelMap::UpdatePixelsAlpha(const AlphaType &alphaType, const PixelFormat &
     }
 }
 
-static int32_t BuildPixelMap(unique_ptr<PixelMap> &dstPixelMap, const CropValue &cropType,
-    ImageInfo &dstImageInfo, const Rect &sRect, const ImageInfo &srcImageInfo)
+static int32_t BuildPixelMap(unique_ptr<PixelMap>& dstPixelMap, const CropValue& cropType, ImageInfo& dstImageInfo,
+    const Rect& sRect, const ImageInfo& srcImageInfo)
 {
     dstPixelMap = make_unique<PixelMap>();
     if (dstPixelMap == nullptr) {
@@ -623,22 +623,22 @@ static int32_t BuildPixelMap(unique_ptr<PixelMap> &dstPixelMap, const CropValue 
     return SUCCESS;
 }
 
-unique_ptr<PixelMap> PixelMap::Create(PixelMap &source, const InitializationOptions &opts)
+unique_ptr<PixelMap> PixelMap::Create(PixelMap& source, const InitializationOptions& opts)
 {
     IMAGE_LOGD("PixelMap::Create4 enter");
     Rect rect;
     return Create(source, rect, opts);
 }
 
-unique_ptr<PixelMap> PixelMap::Create(PixelMap &source, const Rect &srcRect, const InitializationOptions &opts)
+unique_ptr<PixelMap> PixelMap::Create(PixelMap& source, const Rect& srcRect, const InitializationOptions& opts)
 {
     int error;
     return Create(source, srcRect, opts, error);
 }
 
 // LCOV_EXCL_START
-unique_ptr<PixelMap> PixelMap::Create(PixelMap &source, const Rect &srcRect, const InitializationOptions &opts,
-    int32_t &errorCode)
+unique_ptr<PixelMap> PixelMap::Create(
+    PixelMap& source, const Rect& srcRect, const InitializationOptions& opts, int32_t& errorCode)
 {
     IMAGE_LOGD("PixelMap::Create5 enter");
     ImageInfo srcImageInfo;
@@ -685,17 +685,17 @@ unique_ptr<PixelMap> PixelMap::Create(PixelMap &source, const Rect &srcRect, con
 }
 // LCOV_EXCL_STOP
 
-bool PixelMap::SourceCropAndConvert(PixelMap &source, const ImageInfo &srcImageInfo, const ImageInfo &dstImageInfo,
-    const Rect &srcRect, PixelMap &dstPixelMap)
+bool PixelMap::SourceCropAndConvert(PixelMap& source, const ImageInfo& srcImageInfo, const ImageInfo& dstImageInfo,
+    const Rect& srcRect, PixelMap& dstPixelMap)
 {
     uint32_t bufferSize = dstPixelMap.GetByteCount();
-    if (bufferSize == 0 || (source.GetAllocatorType() == AllocatorType::HEAP_ALLOC &&
-        bufferSize > PIXEL_MAP_MAX_RAM_SIZE)) {
+    if (bufferSize == 0 ||
+        (source.GetAllocatorType() == AllocatorType::HEAP_ALLOC && bufferSize > PIXEL_MAP_MAX_RAM_SIZE)) {
         IMAGE_LOGE("SourceCropAndConvert  parameter bufferSize:[%{public}d] error.", bufferSize);
         return false;
     }
     int fd = 0;
-    void *dstPixels = nullptr;
+    void* dstPixels = nullptr;
     if (source.GetAllocatorType() == AllocatorType::SHARE_MEM_ALLOC) {
         dstPixels = AllocSharedMemory(bufferSize, fd, dstPixelMap.GetUniqueId());
     } else {
@@ -710,7 +710,7 @@ bool PixelMap::SourceCropAndConvert(PixelMap &source, const ImageInfo &srcImageI
     }
     Position srcPosition { srcRect.left, srcRect.top };
     if (!PixelConvertAdapter::ReadPixelsConvert(source.GetPixels(), srcPosition, source.GetRowStride(), srcImageInfo,
-        dstPixels, dstPixelMap.GetRowStride(), dstImageInfo)) {
+            dstPixels, dstPixelMap.GetRowStride(), dstImageInfo)) {
         IMAGE_LOGE("pixel convert in adapter failed.");
         ReleaseBuffer(fd > 0 ? AllocatorType::SHARE_MEM_ALLOC : AllocatorType::HEAP_ALLOC, fd, bufferSize, &dstPixels);
         return false;
@@ -721,8 +721,8 @@ bool PixelMap::SourceCropAndConvert(PixelMap &source, const ImageInfo &srcImageI
         return true;
     }
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-    void *fdBuffer = new int32_t();
-    *static_cast<int32_t *>(fdBuffer) = fd;
+    void* fdBuffer = new int32_t();
+    *static_cast<int32_t*>(fdBuffer) = fd;
     dstPixelMap.SetPixelsAddr(dstPixels, fdBuffer, bufferSize, AllocatorType::SHARE_MEM_ALLOC, nullptr);
 #else
     dstPixelMap.SetPixelsAddr(dstPixels, nullptr, bufferSize, AllocatorType::HEAP_ALLOC, nullptr);
@@ -730,8 +730,8 @@ bool PixelMap::SourceCropAndConvert(PixelMap &source, const ImageInfo &srcImageI
     return true;
 }
 
-bool PixelMap::ScalePixelMap(const Size &targetSize, const Size &dstSize, const ScaleMode &scaleMode,
-                             PixelMap &dstPixelMap)
+bool PixelMap::ScalePixelMap(
+    const Size& targetSize, const Size& dstSize, const ScaleMode& scaleMode, PixelMap& dstPixelMap)
 {
     if (dstSize.width == targetSize.width && dstSize.height == targetSize.height) {
         return true;
@@ -752,8 +752,8 @@ bool PixelMap::ScalePixelMap(const Size &targetSize, const Size &dstSize, const 
     return true;
 }
 
-void PixelMap::InitDstImageInfo(const InitializationOptions &opts, const ImageInfo &srcImageInfo,
-                                ImageInfo &dstImageInfo)
+void PixelMap::InitDstImageInfo(
+    const InitializationOptions& opts, const ImageInfo& srcImageInfo, ImageInfo& dstImageInfo)
 {
     dstImageInfo.size = opts.size;
     if (dstImageInfo.size.width == 0 && dstImageInfo.size.height == 0) {
@@ -769,20 +769,20 @@ void PixelMap::InitDstImageInfo(const InitializationOptions &opts, const ImageIn
     }
 }
 
-bool PixelMap::CopyPixMapToDst(PixelMap &source, void* &dstPixels, int &fd, uint32_t bufferSize)
+bool PixelMap::CopyPixMapToDst(PixelMap& source, void*& dstPixels, int& fd, uint32_t bufferSize)
 {
     if (source.GetAllocatorType() == AllocatorType::DMA_ALLOC) {
         ImageInfo imageInfo;
         source.GetImageInfo(imageInfo);
         for (int i = 0; i < imageInfo.size.height; ++i) {
-            errno_t ret = memcpy_s(dstPixels, source.GetRowBytes(),
-                                   source.GetPixels() + i * source.GetRowStride(), source.GetRowBytes());
+            errno_t ret = memcpy_s(
+                dstPixels, source.GetRowBytes(), source.GetPixels() + i * source.GetRowStride(), source.GetRowBytes());
             if (ret != 0) {
                 IMAGE_LOGE("copy source memory size %{public}u fail", bufferSize);
                 return false;
             }
             // Move the destination buffer pointer to the next row
-            dstPixels = reinterpret_cast<uint8_t *>(dstPixels) + source.GetRowStride();
+            dstPixels = reinterpret_cast<uint8_t*>(dstPixels) + source.GetRowStride();
         }
     } else {
         if (memcpy_s(dstPixels, bufferSize, source.GetPixels(), bufferSize) != 0) {
@@ -793,14 +793,14 @@ bool PixelMap::CopyPixMapToDst(PixelMap &source, void* &dstPixels, int &fd, uint
     return true;
 }
 
-bool PixelMap::CopyPixelMap(PixelMap &source, PixelMap &dstPixelMap)
+bool PixelMap::CopyPixelMap(PixelMap& source, PixelMap& dstPixelMap)
 {
     int32_t error;
     return CopyPixelMap(source, dstPixelMap, error);
 }
 
-static void SetDstPixelMapInfo(PixelMap &source, PixelMap &dstPixelMap, void* dstPixels, uint32_t dstPixelsSize,
-    unique_ptr<AbsMemory>& memory)
+static void SetDstPixelMapInfo(
+    PixelMap& source, PixelMap& dstPixelMap, void* dstPixels, uint32_t dstPixelsSize, unique_ptr<AbsMemory>& memory)
 {
     // "memory" is used for SHARE_MEM_ALLOC and DMA_ALLOC type, dstPixels is used for others.
     AllocatorType sourceType = source.GetAllocatorType();
@@ -808,8 +808,8 @@ static void SetDstPixelMapInfo(PixelMap &source, PixelMap &dstPixelMap, void* ds
         dstPixelMap.SetPixelsAddr(dstPixels, memory->extend.data, memory->data.size, sourceType, nullptr);
         if (source.GetAllocatorType() == AllocatorType::DMA_ALLOC && source.IsHdr()) {
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-            sptr<SurfaceBuffer> sourceSurfaceBuffer(reinterpret_cast<SurfaceBuffer*> (source.GetFd()));
-            sptr<SurfaceBuffer> dstSurfaceBuffer(reinterpret_cast<SurfaceBuffer*> (dstPixelMap.GetFd()));
+            sptr<SurfaceBuffer> sourceSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(source.GetFd()));
+            sptr<SurfaceBuffer> dstSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(dstPixelMap.GetFd()));
             VpeUtils::CopySurfaceBufferInfo(sourceSurfaceBuffer, dstSurfaceBuffer);
 #endif
         }
@@ -822,7 +822,7 @@ static void SetDstPixelMapInfo(PixelMap &source, PixelMap &dstPixelMap, void* ds
 #endif
 }
 
-bool PixelMap::CopyPixelMap(PixelMap &source, PixelMap &dstPixelMap, int32_t &error)
+bool PixelMap::CopyPixelMap(PixelMap& source, PixelMap& dstPixelMap, int32_t& error)
 {
     uint32_t bufferSize = source.GetByteCount();
     if (source.GetPixels() == nullptr) {
@@ -830,20 +830,20 @@ bool PixelMap::CopyPixelMap(PixelMap &source, PixelMap &dstPixelMap, int32_t &er
         error = IMAGE_RESULT_GET_DATA_ABNORMAL;
         return false;
     }
-    if (bufferSize == 0 || (source.GetAllocatorType() == AllocatorType::HEAP_ALLOC &&
-        bufferSize > PIXEL_MAP_MAX_RAM_SIZE)) {
+    if (bufferSize == 0 ||
+        (source.GetAllocatorType() == AllocatorType::HEAP_ALLOC && bufferSize > PIXEL_MAP_MAX_RAM_SIZE)) {
         IMAGE_LOGE("AllocSharedMemory parameter bufferSize:[%{public}d] error.", bufferSize);
         error = IMAGE_RESULT_DATA_ABNORMAL;
         return false;
     }
     int fd = -1;
-    void *dstPixels = nullptr;
+    void* dstPixels = nullptr;
     unique_ptr<AbsMemory> memory;
     AllocatorType sourceType = source.GetAllocatorType();
     if (sourceType == AllocatorType::SHARE_MEM_ALLOC || sourceType == AllocatorType::DMA_ALLOC) {
         ImageInfo dstImageInfo;
         dstPixelMap.GetImageInfo(dstImageInfo);
-        MemoryData memoryData = {nullptr, bufferSize, "Copy ImageData", dstImageInfo.size, dstImageInfo.pixelFormat};
+        MemoryData memoryData = { nullptr, bufferSize, "Copy ImageData", dstImageInfo.size, dstImageInfo.pixelFormat };
         memory = MemoryManager::CreateMemory(source.GetAllocatorType(), memoryData);
         if (memory == nullptr) {
             return false;
@@ -857,7 +857,7 @@ bool PixelMap::CopyPixelMap(PixelMap &source, PixelMap &dstPixelMap, int32_t &er
         error = IMAGE_RESULT_MALLOC_ABNORMAL;
         return false;
     }
-    void *tmpDstPixels = dstPixels;
+    void* tmpDstPixels = dstPixels;
     if (!CopyPixMapToDst(source, tmpDstPixels, fd, bufferSize)) {
         if (sourceType == AllocatorType::SHARE_MEM_ALLOC || sourceType == AllocatorType::DMA_ALLOC) {
             memory->Release();
@@ -871,7 +871,7 @@ bool PixelMap::CopyPixelMap(PixelMap &source, PixelMap &dstPixelMap, int32_t &er
     return true;
 }
 
-bool PixelMap::IsSameSize(const Size &src, const Size &dst)
+bool PixelMap::IsSameSize(const Size& src, const Size& dst)
 {
     return (src.width == dst.width) && (src.height == dst.height);
 }
@@ -952,7 +952,7 @@ void PixelMap::UpdateImageInfo()
     SetImageInfo(imageInfo_, true);
 }
 
-uint32_t PixelMap::SetImageInfo(ImageInfo &info)
+uint32_t PixelMap::SetImageInfo(ImageInfo& info)
 {
     return SetImageInfo(info, false);
 }
@@ -990,7 +990,7 @@ uint32_t PixelMap::SetRowDataSizeForImageInfo(ImageInfo info)
     return SUCCESS;
 }
 
-uint32_t PixelMap::SetImageInfo(ImageInfo &info, bool isReused)
+uint32_t PixelMap::SetImageInfo(ImageInfo& info, bool isReused)
 {
     if (info.size.width <= 0 || info.size.height <= 0) {
         IMAGE_LOGE("pixel map image info invalid.");
@@ -1031,51 +1031,51 @@ uint32_t PixelMap::SetImageInfo(ImageInfo &info, bool isReused)
     return SUCCESS;
 }
 
-const uint8_t *PixelMap::GetPixel8(int32_t x, int32_t y)
+const uint8_t* PixelMap::GetPixel8(int32_t x, int32_t y)
 {
     if (!CheckValidParam(x, y) || (pixelBytes_ != ALPHA_8_BYTES)) {
-        IMAGE_LOGE("get addr8 pixel position:(%{public}d, %{public}d) pixel bytes:%{public}d invalid.", x, y,
-            pixelBytes_);
+        IMAGE_LOGE(
+            "get addr8 pixel position:(%{public}d, %{public}d) pixel bytes:%{public}d invalid.", x, y, pixelBytes_);
         return nullptr;
     }
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     return (data_ + y * rowStride_ + x);
 #else
-    return (data_ + y * rowDataSize_  + x);
+    return (data_ + y * rowDataSize_ + x);
 #endif
 }
 
-const uint16_t *PixelMap::GetPixel16(int32_t x, int32_t y)
+const uint16_t* PixelMap::GetPixel16(int32_t x, int32_t y)
 {
     if (!CheckValidParam(x, y) || (pixelBytes_ != RGB_565_BYTES)) {
-        IMAGE_LOGE("get addr16 pixel position:(%{public}d, %{public}d) pixel bytes:%{public}d invalid.", x, y,
-            pixelBytes_);
+        IMAGE_LOGE(
+            "get addr16 pixel position:(%{public}d, %{public}d) pixel bytes:%{public}d invalid.", x, y, pixelBytes_);
         return nullptr;
     }
     // convert uint8_t* to uint16_t*
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-    return reinterpret_cast<uint16_t *>(data_ + y * rowStride_ + (static_cast<uint32_t>(x) << RGB_565_SHIFT));
+    return reinterpret_cast<uint16_t*>(data_ + y * rowStride_ + (static_cast<uint32_t>(x) << RGB_565_SHIFT));
 #else
-    return reinterpret_cast<uint16_t *>(data_ + y * rowDataSize_ + (static_cast<uint32_t>(x) << RGB_565_SHIFT));
+    return reinterpret_cast<uint16_t*>(data_ + y * rowDataSize_ + (static_cast<uint32_t>(x) << RGB_565_SHIFT));
 #endif
 }
 
-const uint32_t *PixelMap::GetPixel32(int32_t x, int32_t y)
+const uint32_t* PixelMap::GetPixel32(int32_t x, int32_t y)
 {
     if (!CheckValidParam(x, y) || (pixelBytes_ != ARGB_8888_BYTES)) {
-        IMAGE_LOGE("get addr32 pixel position:(%{public}d, %{public}d) pixel bytes:%{public}d invalid.", x, y,
-            pixelBytes_);
+        IMAGE_LOGE(
+            "get addr32 pixel position:(%{public}d, %{public}d) pixel bytes:%{public}d invalid.", x, y, pixelBytes_);
         return nullptr;
     }
     // convert uint8_t* to uint32_t*
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-    return reinterpret_cast<uint32_t *>(data_ + y * rowStride_ + (static_cast<uint32_t>(x) << ARGB_8888_SHIFT));
+    return reinterpret_cast<uint32_t*>(data_ + y * rowStride_ + (static_cast<uint32_t>(x) << ARGB_8888_SHIFT));
 #else
-    return reinterpret_cast<uint32_t *>(data_ + y * rowDataSize_ + (static_cast<uint32_t>(x) << ARGB_8888_SHIFT));
+    return reinterpret_cast<uint32_t*>(data_ + y * rowDataSize_ + (static_cast<uint32_t>(x) << ARGB_8888_SHIFT));
 #endif
 }
 
-const uint8_t *PixelMap::GetPixel(int32_t x, int32_t y)
+const uint8_t* PixelMap::GetPixel(int32_t x, int32_t y)
 {
     if (!CheckValidParam(x, y)) {
         IMAGE_LOGE("input pixel position:(%{public}d, %{public}d) invalid.", x, y);
@@ -1088,13 +1088,13 @@ const uint8_t *PixelMap::GetPixel(int32_t x, int32_t y)
 #endif
 }
 
-bool PixelMap::GetARGB32Color(int32_t x, int32_t y, uint32_t &color)
+bool PixelMap::GetARGB32Color(int32_t x, int32_t y, uint32_t& color)
 {
     if (colorProc_ == nullptr) {
         IMAGE_LOGE("pixel format not supported.");
         return false;
     }
-    const uint8_t *src = GetPixel(x, y);
+    const uint8_t* src = GetPixel(x, y);
     if (src == nullptr) {
         IMAGE_LOGE("get pixel color error.");
         return false;
@@ -1103,7 +1103,7 @@ bool PixelMap::GetARGB32Color(int32_t x, int32_t y, uint32_t &color)
     return colorProc_(src, ONE_PIXEL_SIZE * pixelBytes_, &color, ONE_PIXEL_SIZE);
 }
 
-uint32_t PixelMap::ModifyImageProperty(const std::string &key, const std::string &value)
+uint32_t PixelMap::ModifyImageProperty(const std::string& key, const std::string& value)
 {
     if (exifMetadata_ == nullptr) {
         return ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
@@ -1116,14 +1116,14 @@ uint32_t PixelMap::ModifyImageProperty(const std::string &key, const std::string
     return SUCCESS;
 }
 
-uint32_t PixelMap::GetImagePropertyInt(const std::string &key, int32_t &value)
+uint32_t PixelMap::GetImagePropertyInt(const std::string& key, int32_t& value)
 {
     if (exifMetadata_ == nullptr) {
         return ERR_MEDIA_NO_EXIF_DATA;
     }
 
     std::string strValue;
-    int  ret = exifMetadata_->GetValue(key, strValue);
+    int ret = exifMetadata_->GetValue(key, strValue);
     if (ret != SUCCESS) {
         return ret;
     }
@@ -1136,7 +1136,7 @@ uint32_t PixelMap::GetImagePropertyInt(const std::string &key, int32_t &value)
     return SUCCESS;
 }
 
-uint32_t PixelMap::GetImagePropertyString(const std::string &key, std::string &value)
+uint32_t PixelMap::GetImagePropertyString(const std::string& key, std::string& value)
 {
     if (exifMetadata_ == nullptr) {
         return ERR_MEDIA_NO_EXIF_DATA;
@@ -1145,7 +1145,7 @@ uint32_t PixelMap::GetImagePropertyString(const std::string &key, std::string &v
     return exifMetadata_->GetValue(key, value);
 }
 
-bool PixelMap::ALPHA8ToARGB(const uint8_t *in, uint32_t inCount, uint32_t *out, uint32_t outCount)
+bool PixelMap::ALPHA8ToARGB(const uint8_t* in, uint32_t inCount, uint32_t* out, uint32_t outCount)
 {
     if (in == nullptr || out == nullptr) {
         IMAGE_LOGE("ALPHA8ToARGB invalid input parameter: in or out is null");
@@ -1155,14 +1155,14 @@ bool PixelMap::ALPHA8ToARGB(const uint8_t *in, uint32_t inCount, uint32_t *out, 
         IMAGE_LOGE("input count:%{public}u is not match to output count:%{public}u.", inCount, outCount);
         return false;
     }
-    const uint8_t *src = in;
+    const uint8_t* src = in;
     for (uint32_t i = 0; i < outCount; i++) {
         *out++ = GetColorARGB(*src++, BYTE_ZERO, BYTE_ZERO, BYTE_ZERO);
     }
     return true;
 }
 
-bool PixelMap::RGB565ToARGB(const uint8_t *in, uint32_t inCount, uint32_t *out, uint32_t outCount)
+bool PixelMap::RGB565ToARGB(const uint8_t* in, uint32_t inCount, uint32_t* out, uint32_t outCount)
 {
     if (in == nullptr || out == nullptr) {
         IMAGE_LOGE("RGB565ToARGB invalid input parameter: in or out is null");
@@ -1172,7 +1172,7 @@ bool PixelMap::RGB565ToARGB(const uint8_t *in, uint32_t inCount, uint32_t *out, 
         IMAGE_LOGE("input count:%{public}u is not match to output count:%{public}u.", inCount, outCount);
         return false;
     }
-    const uint16_t *src = reinterpret_cast<const uint16_t *>(in);
+    const uint16_t* src = reinterpret_cast<const uint16_t*>(in);
     for (uint32_t i = 0; i < outCount; i++) {
         uint16_t color = *src++;
         *out++ = GetColorARGB(BYTE_FULL, RGB565ToR32(color), RGB565ToG32(color), RGB565ToB32(color));
@@ -1180,7 +1180,7 @@ bool PixelMap::RGB565ToARGB(const uint8_t *in, uint32_t inCount, uint32_t *out, 
     return true;
 }
 
-bool PixelMap::ARGB8888ToARGB(const uint8_t *in, uint32_t inCount, uint32_t *out, uint32_t outCount)
+bool PixelMap::ARGB8888ToARGB(const uint8_t* in, uint32_t inCount, uint32_t* out, uint32_t outCount)
 {
     if (in == nullptr || out == nullptr) {
         IMAGE_LOGE("ARGB8888ToARGB invalid input parameter: in or out is null");
@@ -1190,16 +1190,16 @@ bool PixelMap::ARGB8888ToARGB(const uint8_t *in, uint32_t inCount, uint32_t *out
         IMAGE_LOGE("input count:%{public}u is not match to output count:%{public}u.", inCount, outCount);
         return false;
     }
-    const uint32_t *src = reinterpret_cast<const uint32_t *>(in);
+    const uint32_t* src = reinterpret_cast<const uint32_t*>(in);
     for (uint32_t i = 0; i < outCount; i++) {
         uint32_t color = *src++;
         *out++ = GetColorARGB(GetColorComp(color, ARGB32_A_SHIFT), GetColorComp(color, ARGB32_R_SHIFT),
-                              GetColorComp(color, ARGB32_G_SHIFT), GetColorComp(color, ARGB32_B_SHIFT));
+            GetColorComp(color, ARGB32_G_SHIFT), GetColorComp(color, ARGB32_B_SHIFT));
     }
     return true;
 }
 
-bool PixelMap::RGBA8888ToARGB(const uint8_t *in, uint32_t inCount, uint32_t *out, uint32_t outCount)
+bool PixelMap::RGBA8888ToARGB(const uint8_t* in, uint32_t inCount, uint32_t* out, uint32_t outCount)
 {
     if (in == nullptr || out == nullptr) {
         IMAGE_LOGE("RGBA8888ToARGB invalid input parameter: in or out is null");
@@ -1209,16 +1209,16 @@ bool PixelMap::RGBA8888ToARGB(const uint8_t *in, uint32_t inCount, uint32_t *out
         IMAGE_LOGE("input count:%{public}u is not match to output count:%{public}u.", inCount, outCount);
         return false;
     }
-    const uint32_t *src = reinterpret_cast<const uint32_t *>(in);
+    const uint32_t* src = reinterpret_cast<const uint32_t*>(in);
     for (uint32_t i = 0; i < outCount; i++) {
         uint32_t color = *src++;
         *out++ = GetColorARGB(GetColorComp(color, RGBA32_A_SHIFT), GetColorComp(color, RGBA32_R_SHIFT),
-                              GetColorComp(color, RGBA32_G_SHIFT), GetColorComp(color, RGBA32_B_SHIFT));
+            GetColorComp(color, RGBA32_G_SHIFT), GetColorComp(color, RGBA32_B_SHIFT));
     }
     return true;
 }
 
-bool PixelMap::BGRA8888ToARGB(const uint8_t *in, uint32_t inCount, uint32_t *out, uint32_t outCount)
+bool PixelMap::BGRA8888ToARGB(const uint8_t* in, uint32_t inCount, uint32_t* out, uint32_t outCount)
 {
     if (in == nullptr || out == nullptr) {
         IMAGE_LOGE("BGRA8888ToARGB invalid input parameter: in or out is null");
@@ -1228,16 +1228,16 @@ bool PixelMap::BGRA8888ToARGB(const uint8_t *in, uint32_t inCount, uint32_t *out
         IMAGE_LOGE("input count:%{public}u is not match to output count:%{public}u.", inCount, outCount);
         return false;
     }
-    const uint32_t *src = reinterpret_cast<const uint32_t *>(in);
+    const uint32_t* src = reinterpret_cast<const uint32_t*>(in);
     for (uint32_t i = 0; i < outCount; i++) {
         uint32_t color = *src++;
         *out++ = GetColorARGB(GetColorComp(color, BGRA32_A_SHIFT), GetColorComp(color, BGRA32_R_SHIFT),
-                              GetColorComp(color, BGRA32_G_SHIFT), GetColorComp(color, BGRA32_B_SHIFT));
+            GetColorComp(color, BGRA32_G_SHIFT), GetColorComp(color, BGRA32_B_SHIFT));
     }
     return true;
 }
 
-bool PixelMap::RGB888ToARGB(const uint8_t *in, uint32_t inCount, uint32_t *out, uint32_t outCount)
+bool PixelMap::RGB888ToARGB(const uint8_t* in, uint32_t inCount, uint32_t* out, uint32_t outCount)
 {
     if (in == nullptr || out == nullptr) {
         IMAGE_LOGE("RGB888ToARGB invalid input parameter: in or out is null");
@@ -1247,7 +1247,7 @@ bool PixelMap::RGB888ToARGB(const uint8_t *in, uint32_t inCount, uint32_t *out, 
         IMAGE_LOGE("input count:%{public}u is not match to output count:%{public}u.", inCount, outCount);
         return false;
     }
-    const uint8_t *src = in;
+    const uint8_t* src = in;
     for (uint32_t i = 0; i < outCount; i++) {
         uint8_t colorR = *src++;
         uint8_t colorG = *src++;
@@ -1287,7 +1287,7 @@ int32_t PixelMap::GetHeight()
     return imageInfo_.size.height;
 }
 
-void PixelMap::GetTransformData(TransformData &transformData)
+void PixelMap::GetTransformData(TransformData& transformData)
 {
     transformData = transformData_;
 }
@@ -1302,7 +1302,7 @@ int32_t PixelMap::GetBaseDensity()
     return imageInfo_.baseDensity;
 }
 
-void PixelMap::GetImageInfo(ImageInfo &imageInfo)
+void PixelMap::GetImageInfo(ImageInfo& imageInfo)
 {
     imageInfo = imageInfo_;
 }
@@ -1322,7 +1322,7 @@ AlphaType PixelMap::GetAlphaType()
     return imageInfo_.alphaType;
 }
 
-const uint8_t *PixelMap::GetPixels()
+const uint8_t* PixelMap::GetPixels()
 {
     return data_;
 }
@@ -1367,7 +1367,7 @@ uint8_t PixelMap::GetARGB32ColorB(uint32_t color)
     return (color >> ARGB_B_SHIFT) & ARGB_MASK;
 }
 
-bool PixelMap::IsSameImage(const PixelMap &other)
+bool PixelMap::IsSameImage(const PixelMap& other)
 {
     if (data_ == nullptr || other.data_ == nullptr) {
         IMAGE_LOGE("IsSameImage data_ is nullptr.");
@@ -1388,7 +1388,7 @@ bool PixelMap::IsSameImage(const PixelMap &other)
 }
 
 // LCOV_EXCL_START
-uint32_t PixelMap::ReadPixels(const uint64_t &bufferSize, uint8_t *dst)
+uint32_t PixelMap::ReadPixels(const uint64_t& bufferSize, uint8_t* dst)
 {
     ImageTrace imageTrace("ReadPixels by bufferSize");
     if (dst == nullptr) {
@@ -1433,8 +1433,8 @@ uint32_t PixelMap::ReadPixels(const uint64_t &bufferSize, uint8_t *dst)
 }
 // LCOV_EXCL_STOP
 
-bool PixelMap::CheckPixelsInput(const uint8_t *dst, const uint64_t &bufferSize, const uint32_t &offset,
-                                const uint32_t &stride, const Rect &region)
+bool PixelMap::CheckPixelsInput(
+    const uint8_t* dst, const uint64_t& bufferSize, const uint32_t& offset, const uint32_t& stride, const Rect& region)
 {
     if (dst == nullptr) {
         IMAGE_LOGE("CheckPixelsInput input dst address is null.");
@@ -1467,7 +1467,7 @@ bool PixelMap::CheckPixelsInput(const uint8_t *dst, const uint64_t &bufferSize, 
             region.top, region.height, GetHeight());
         return false;
     }
-    uint32_t regionStride = static_cast<uint32_t>(region.width) * 4;  // bytes count, need multiply by 4
+    uint32_t regionStride = static_cast<uint32_t>(region.width) * 4; // bytes count, need multiply by 4
     if (stride < regionStride) {
         IMAGE_LOGE("CheckPixelsInput stride(%{public}d) < width*4 (%{public}d).", stride, regionStride);
         return false;
@@ -1477,20 +1477,20 @@ bool PixelMap::CheckPixelsInput(const uint8_t *dst, const uint64_t &bufferSize, 
         IMAGE_LOGE("CheckPixelsInput input buffer size is < width * 4.");
         return false;
     }
-    uint64_t lastLinePos = offset + static_cast<uint64_t>(region.height - 1) * stride;  // "1" is except the last line.
+    uint64_t lastLinePos = offset + static_cast<uint64_t>(region.height - 1) * stride; // "1" is except the last line.
     if (static_cast<uint64_t>(offset) > (bufferSize - regionStride) || lastLinePos > (bufferSize - regionStride)) {
-        IMAGE_LOGE(
-            "CheckPixelsInput fail, height(%{public}d), width(%{public}d), lastLine(%{public}llu), "
-            "offset(%{public}u), bufferSize:%{public}llu.", region.height, region.width,
-            static_cast<unsigned long long>(lastLinePos), offset, static_cast<unsigned long long>(bufferSize));
+        IMAGE_LOGE("CheckPixelsInput fail, height(%{public}d), width(%{public}d), lastLine(%{public}llu), "
+                   "offset(%{public}u), bufferSize:%{public}llu.",
+            region.height, region.width, static_cast<unsigned long long>(lastLinePos), offset,
+            static_cast<unsigned long long>(bufferSize));
         return false;
     }
     return true;
 }
 
 // LCOV_EXCL_START
-uint32_t PixelMap::ReadPixels(const uint64_t &bufferSize, const uint32_t &offset, const uint32_t &stride,
-                              const Rect &region, uint8_t *dst)
+uint32_t PixelMap::ReadPixels(
+    const uint64_t& bufferSize, const uint32_t& offset, const uint32_t& stride, const Rect& region, uint8_t* dst)
 {
     if (!CheckPixelsInput(dst, bufferSize, offset, stride, region)) {
         IMAGE_LOGE("read pixels by rect input parameter fail.");
@@ -1503,15 +1503,15 @@ uint32_t PixelMap::ReadPixels(const uint64_t &bufferSize, const uint32_t &offset
     ImageInfo dstImageInfo =
         MakeImageInfo(region.width, region.height, PixelFormat::BGRA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
     Position srcPosition { region.left, region.top };
-    if (!PixelConvertAdapter::ReadPixelsConvert(data_, srcPosition, rowStride_, imageInfo_, dst + offset, stride,
-        dstImageInfo)) {
+    if (!PixelConvertAdapter::ReadPixelsConvert(
+            data_, srcPosition, rowStride_, imageInfo_, dst + offset, stride, dstImageInfo)) {
         IMAGE_LOGE("read pixels by rect call ReadPixelsConvert fail.");
         return ERR_IMAGE_READ_PIXELMAP_FAILED;
     }
     return SUCCESS;
 }
 
-uint32_t PixelMap::ReadPixel(const Position &pos, uint32_t &dst)
+uint32_t PixelMap::ReadPixel(const Position& pos, uint32_t& dst)
 {
     if (pos.x < 0 || pos.y < 0 || pos.x >= GetWidth() || pos.y >= GetHeight()) {
         IMAGE_LOGE("read pixel by pos input invalid exception. [x(%{public}d), y(%{public}d)]", pos.x, pos.y);
@@ -1525,8 +1525,8 @@ uint32_t PixelMap::ReadPixel(const Position &pos, uint32_t &dst)
         MakeImageInfo(PER_PIXEL_LEN, PER_PIXEL_LEN, PixelFormat::BGRA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
     uint32_t dstRowBytes = BGRA_BYTES;
     Position srcPosition { pos.x, pos.y };
-    if (!PixelConvertAdapter::ReadPixelsConvert(data_, srcPosition, rowStride_, imageInfo_, &dst, dstRowBytes,
-        dstImageInfo)) {
+    if (!PixelConvertAdapter::ReadPixelsConvert(
+            data_, srcPosition, rowStride_, imageInfo_, &dst, dstRowBytes, dstImageInfo)) {
         IMAGE_LOGE("read pixel by pos call ReadPixelsConvert fail.");
         return ERR_IMAGE_READ_PIXELMAP_FAILED;
     }
@@ -1534,11 +1534,10 @@ uint32_t PixelMap::ReadPixel(const Position &pos, uint32_t &dst)
 }
 // LCOV_EXCL_STOP
 
-uint32_t PixelMap::ResetConfig(const Size &size, const PixelFormat &format)
+uint32_t PixelMap::ResetConfig(const Size& size, const PixelFormat& format)
 {
     if (size.width <= 0 || size.height <= 0) {
-        IMAGE_LOGE("ResetConfig reset input width(%{public}d) or height(%{public}d) is < 0.", size.width,
-            size.height);
+        IMAGE_LOGE("ResetConfig reset input width(%{public}d) or height(%{public}d) is < 0.", size.width, size.height);
         return ERR_IMAGE_INVALID_PARAMETER;
     }
     uint32_t bytesPerPixel = ImageUtils::GetPixelBytes(format);
@@ -1566,7 +1565,7 @@ uint32_t PixelMap::ResetConfig(const Size &size, const PixelFormat &format)
     return SUCCESS;
 }
 
-bool PixelMap::SetAlphaType(const AlphaType &alphaType)
+bool PixelMap::SetAlphaType(const AlphaType& alphaType)
 {
     AlphaType type = ImageUtils::GetValidAlphaTypeByFormat(alphaType, imageInfo_.pixelFormat);
     if (type == AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN) {
@@ -1584,12 +1583,12 @@ bool PixelMap::SetAlphaType(const AlphaType &alphaType)
 }
 
 // LCOV_EXCL_START
-uint32_t PixelMap::WritePixel(const Position &pos, const uint32_t &color)
+uint32_t PixelMap::WritePixel(const Position& pos, const uint32_t& color)
 {
     if (pos.x < 0 || pos.y < 0 || pos.x >= GetWidth() || pos.y >= GetHeight()) {
-        IMAGE_LOGE(
-            "write pixel by pos but input position is invalid. [x(%{public}d), y(%{public}d)]"\
-            "Width() %{public}d,  Height() %{public}d, ", pos.x, pos.y, GetWidth(), GetHeight());
+        IMAGE_LOGE("write pixel by pos but input position is invalid. [x(%{public}d), y(%{public}d)]"
+                   "Width() %{public}d,  Height() %{public}d, ",
+            pos.x, pos.y, GetWidth(), GetHeight());
         return ERR_IMAGE_INVALID_PARAMETER;
     }
     if (!IsEditable()) {
@@ -1607,17 +1606,17 @@ uint32_t PixelMap::WritePixel(const Position &pos, const uint32_t &color)
     ImageInfo srcImageInfo =
         MakeImageInfo(PER_PIXEL_LEN, PER_PIXEL_LEN, PixelFormat::BGRA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
     uint32_t srcRowBytes = BGRA_BYTES;
-    Position dstPosition { pos.x, pos.y };  // source is per pixel.
-    if (!PixelConvertAdapter::WritePixelsConvert(&color, srcRowBytes, srcImageInfo, data_, dstPosition, rowStride_,
-        imageInfo_)) {
+    Position dstPosition { pos.x, pos.y }; // source is per pixel.
+    if (!PixelConvertAdapter::WritePixelsConvert(
+            &color, srcRowBytes, srcImageInfo, data_, dstPosition, rowStride_, imageInfo_)) {
         IMAGE_LOGE("write pixel by pos call WritePixelsConvert fail.");
         return ERR_IMAGE_WRITE_PIXELMAP_FAILED;
     }
     return SUCCESS;
 }
 
-uint32_t PixelMap::WritePixels(const uint8_t *source, const uint64_t &bufferSize, const uint32_t &offset,
-                               const uint32_t &stride, const Rect &region)
+uint32_t PixelMap::WritePixels(const uint8_t* source, const uint64_t& bufferSize, const uint32_t& offset,
+    const uint32_t& stride, const Rect& region)
 {
     if (!CheckPixelsInput(source, bufferSize, offset, stride, region)) {
         IMAGE_LOGE("write pixel by rect input parameter fail.");
@@ -1643,15 +1642,15 @@ uint32_t PixelMap::WritePixels(const uint8_t *source, const uint64_t &bufferSize
     Position dstPosition { region.left, region.top };
     ImageInfo srcInfo =
         MakeImageInfo(region.width, region.height, PixelFormat::BGRA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
-    if (!PixelConvertAdapter::WritePixelsConvert(source + offset, stride, srcInfo, data_, dstPosition, rowStride_,
-        imageInfo_)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(
+            source + offset, stride, srcInfo, data_, dstPosition, rowStride_, imageInfo_)) {
         IMAGE_LOGE("write pixel by rect call WritePixelsConvert fail.");
         return ERR_IMAGE_WRITE_PIXELMAP_FAILED;
     }
     return SUCCESS;
 }
 
-uint32_t PixelMap::WritePixels(const uint8_t *source, const uint64_t &bufferSize)
+uint32_t PixelMap::WritePixels(const uint8_t* source, const uint64_t& bufferSize)
 {
     ImageTrace imageTrace("WritePixels");
     if (source == nullptr || bufferSize < static_cast<uint64_t>(pixelsSize_)) {
@@ -1699,7 +1698,7 @@ uint32_t PixelMap::WritePixels(const uint8_t *source, const uint64_t &bufferSize
     return SUCCESS;
 }
 
-bool PixelMap::WritePixels(const uint32_t &color)
+bool PixelMap::WritePixels(const uint32_t& color)
 {
     if (!IsEditable()) {
         IMAGE_LOGE("erase pixels by color pixelmap data is not editable.");
@@ -1739,17 +1738,17 @@ AllocatorType PixelMap::GetAllocatorType()
     return allocatorType_;
 }
 
-void *PixelMap::GetFd() const
+void* PixelMap::GetFd() const
 {
     return context_;
 }
 
-void PixelMap::ReleaseMemory(AllocatorType allocType, void *addr, void *context, uint32_t size)
+void PixelMap::ReleaseMemory(AllocatorType allocType, void* addr, void* context, uint32_t size)
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) &&!defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     if (allocType == AllocatorType::SHARE_MEM_ALLOC) {
         if (context != nullptr) {
-            int *fd = static_cast<int *>(context);
+            int* fd = static_cast<int*>(context);
             if (addr != nullptr) {
                 ::munmap(addr, size);
             }
@@ -1780,10 +1779,10 @@ void PixelMap::ReleaseMemory(AllocatorType allocType, void *addr, void *context,
 }
 
 // LCOV_EXCL_START
-bool PixelMap::WriteAshmemDataToParcel(Parcel &parcel, size_t size) const
+bool PixelMap::WriteAshmemDataToParcel(Parcel& parcel, size_t size) const
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) &&!defined(ANDROID_PLATFORM)
-    const uint8_t *data = data_;
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+    const uint8_t* data = data_;
     uint32_t id = GetUniqueId();
     std::string name = "Parcel ImageData, uniqueId: " + std::to_string(getpid()) + '_' + std::to_string(id);
     int fd = AshmemCreate(name.c_str(), size);
@@ -1798,7 +1797,7 @@ bool PixelMap::WriteAshmemDataToParcel(Parcel &parcel, size_t size) const
         ::close(fd);
         return false;
     }
-    void *ptr = ::mmap(nullptr, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+    void* ptr = ::mmap(nullptr, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
     if (ptr == MAP_FAILED) {
         ::close(fd);
         IMAGE_LOGE("WriteAshmemData map failed, errno:%{public}d", errno);
@@ -1829,9 +1828,9 @@ bool PixelMap::WriteAshmemDataToParcel(Parcel &parcel, size_t size) const
 }
 // LCOV_EXCL_STOP
 
-bool PixelMap::WriteImageData(Parcel &parcel, size_t size) const
+bool PixelMap::WriteImageData(Parcel& parcel, size_t size) const
 {
-    const uint8_t *data = data_;
+    const uint8_t* data = data_;
     if (data == nullptr || size > MAX_IMAGEDATA_SIZE) {
         IMAGE_LOGE("WriteImageData failed, data is null or size bigger than 128M.");
         return false;
@@ -1848,21 +1847,21 @@ bool PixelMap::WriteImageData(Parcel &parcel, size_t size) const
 }
 
 // LCOV_EXCL_START
-uint8_t *PixelMap::ReadHeapDataFromParcel(Parcel &parcel, int32_t bufferSize)
+uint8_t* PixelMap::ReadHeapDataFromParcel(Parcel& parcel, int32_t bufferSize)
 {
-    uint8_t *base = nullptr;
+    uint8_t* base = nullptr;
     if (bufferSize <= 0) {
         IMAGE_LOGE("malloc parameter bufferSize:[%{public}d] error.", bufferSize);
         return nullptr;
     }
 
-    const uint8_t *ptr = parcel.ReadUnpadBuffer(bufferSize);
+    const uint8_t* ptr = parcel.ReadUnpadBuffer(bufferSize);
     if (ptr == nullptr) {
         IMAGE_LOGE("read buffer from parcel failed, read buffer addr is null");
         return nullptr;
     }
 
-    base = static_cast<uint8_t *>(malloc(bufferSize));
+    base = static_cast<uint8_t*>(malloc(bufferSize));
     if (base == nullptr) {
         IMAGE_LOGE("alloc output pixel memory size:[%{public}d] error.", bufferSize);
         return nullptr;
@@ -1876,9 +1875,9 @@ uint8_t *PixelMap::ReadHeapDataFromParcel(Parcel &parcel, int32_t bufferSize)
     return base;
 }
 
-uint8_t *PixelMap::ReadAshmemDataFromParcel(Parcel &parcel, int32_t bufferSize)
+uint8_t* PixelMap::ReadAshmemDataFromParcel(Parcel& parcel, int32_t bufferSize)
 {
-    uint8_t *base = nullptr;
+    uint8_t* base = nullptr;
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     int fd = ReadFileDescriptor(parcel);
     if (!CheckAshmemSize(fd, bufferSize)) {
@@ -1890,14 +1889,14 @@ uint8_t *PixelMap::ReadAshmemDataFromParcel(Parcel &parcel, int32_t bufferSize)
         return nullptr;
     }
 
-    void *ptr = ::mmap(nullptr, bufferSize, PROT_READ, MAP_SHARED, fd, 0);
+    void* ptr = ::mmap(nullptr, bufferSize, PROT_READ, MAP_SHARED, fd, 0);
     if (ptr == MAP_FAILED) {
         // do not close fd here. fd will be closed in FileDescriptor, ::close(fd)
         IMAGE_LOGE("ReadImageData map failed, errno:%{public}d", errno);
         return nullptr;
     }
 
-    base = static_cast<uint8_t *>(malloc(bufferSize));
+    base = static_cast<uint8_t*>(malloc(bufferSize));
     if (base == nullptr) {
         ::munmap(ptr, bufferSize);
         IMAGE_LOGE("alloc output pixel memory size:[%{public}d] error.", bufferSize);
@@ -1917,9 +1916,9 @@ uint8_t *PixelMap::ReadAshmemDataFromParcel(Parcel &parcel, int32_t bufferSize)
 }
 // LCOV_EXCL_STOP
 
-uint8_t *PixelMap::ReadImageData(Parcel &parcel, int32_t bufferSize)
+uint8_t* PixelMap::ReadImageData(Parcel& parcel, int32_t bufferSize)
 {
-#if !defined(_WIN32) && !defined(_APPLE) &&!defined(IOS_PLATFORM) &&!defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     if (static_cast<unsigned int>(bufferSize) <= MIN_IMAGEDATA_SIZE) {
         return ReadHeapDataFromParcel(parcel, bufferSize);
     } else {
@@ -1930,9 +1929,9 @@ uint8_t *PixelMap::ReadImageData(Parcel &parcel, int32_t bufferSize)
 #endif
 }
 
-bool PixelMap::WriteFileDescriptor(Parcel &parcel, int fd)
+bool PixelMap::WriteFileDescriptor(Parcel& parcel, int fd)
 {
-#if !defined(IOS_PLATFORM) &&!defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     if (fd < 0) {
         return false;
     }
@@ -1947,9 +1946,9 @@ bool PixelMap::WriteFileDescriptor(Parcel &parcel, int fd)
 #endif
 }
 
-int PixelMap::ReadFileDescriptor(Parcel &parcel)
+int PixelMap::ReadFileDescriptor(Parcel& parcel)
 {
-#if !defined(IOS_PLATFORM) &&!defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     sptr<IPCFileDescriptor> descriptor = parcel.ReadObject<IPCFileDescriptor>();
     if (descriptor == nullptr) {
         return -1;
@@ -1964,7 +1963,7 @@ int PixelMap::ReadFileDescriptor(Parcel &parcel)
 #endif
 }
 
-bool PixelMap::WriteImageInfo(Parcel &parcel) const
+bool PixelMap::WriteImageInfo(Parcel& parcel) const
 {
     if (!parcel.WriteInt32(imageInfo_.size.width)) {
         IMAGE_LOGE("write image info width:[%{public}d] to parcel failed.", imageInfo_.size.width);
@@ -1993,7 +1992,7 @@ bool PixelMap::WriteImageInfo(Parcel &parcel) const
     return true;
 }
 
-bool PixelMap::WritePropertiesToParcel(Parcel &parcel) const
+bool PixelMap::WritePropertiesToParcel(Parcel& parcel) const
 {
     if (!WriteImageInfo(parcel)) {
         IMAGE_LOGE("write image info to parcel failed.");
@@ -2015,8 +2014,8 @@ bool PixelMap::WritePropertiesToParcel(Parcel &parcel) const
         return false;
     }
 
-    if (!parcel.WriteInt32(static_cast<int32_t>(grColorSpace_ ?
-            grColorSpace_->GetColorSpaceName() : ERR_MEDIA_INVALID_VALUE))) {
+    if (!parcel.WriteInt32(
+            static_cast<int32_t>(grColorSpace_ ? grColorSpace_->GetColorSpaceName() : ERR_MEDIA_INVALID_VALUE))) {
         IMAGE_LOGE("write pixel map grColorSpace to parcel failed.");
         return false;
     }
@@ -2028,15 +2027,15 @@ bool PixelMap::WritePropertiesToParcel(Parcel &parcel) const
     return true;
 }
 
-bool PixelMap::WriteMemInfoToParcel(Parcel &parcel, const int32_t &bufferSize) const
+bool PixelMap::WriteMemInfoToParcel(Parcel& parcel, const int32_t& bufferSize) const
 {
-#if !defined(_WIN32) && !defined(_APPLE) &&!defined(IOS_PLATFORM) &&!defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     if (allocatorType_ == AllocatorType::SHARE_MEM_ALLOC) {
         if (!parcel.WriteInt32(bufferSize)) {
             return false;
         }
 
-        int *fd = static_cast<int *>(context_);
+        int* fd = static_cast<int*>(context_);
         if (fd == nullptr || *fd <= 0) {
             IMAGE_LOGD("write pixel map failed, fd is [%{public}d] or fd <= 0.", fd == nullptr ? 1 : 0);
             return false;
@@ -2079,7 +2078,7 @@ bool PixelMap::WriteMemInfoToParcel(Parcel &parcel, const int32_t &bufferSize) c
     return true;
 }
 
-bool PixelMap::WriteTransformDataToParcel(Parcel &parcel) const
+bool PixelMap::WriteTransformDataToParcel(Parcel& parcel) const
 {
     if (isAstc_) {
         if (!parcel.WriteFloat(static_cast<float>(transformData_.scaleX))) {
@@ -2130,7 +2129,7 @@ bool PixelMap::WriteTransformDataToParcel(Parcel &parcel) const
     return true;
 }
 
-bool PixelMap::WriteYuvDataInfoToParcel(Parcel &parcel) const
+bool PixelMap::WriteYuvDataInfoToParcel(Parcel& parcel) const
 {
     if (IsYuvFormat()) {
         if (!parcel.WriteInt32(static_cast<int32_t>(yuvDataInfo_.imageSize.width))) {
@@ -2179,7 +2178,7 @@ bool PixelMap::WriteYuvDataInfoToParcel(Parcel &parcel) const
     return true;
 }
 
-bool PixelMap::WriteAstcRealSizeToParcel(Parcel &parcel) const
+bool PixelMap::WriteAstcRealSizeToParcel(Parcel& parcel) const
 {
     if (isAstc_) {
         if (!parcel.WriteInt32(static_cast<int32_t>(astcrealSize_.width))) {
@@ -2194,7 +2193,7 @@ bool PixelMap::WriteAstcRealSizeToParcel(Parcel &parcel) const
     return true;
 }
 
-bool PixelMap::Marshalling(Parcel &parcel) const
+bool PixelMap::Marshalling(Parcel& parcel) const
 {
     int32_t PIXEL_MAP_INFO_MAX_LENGTH = 128;
     int32_t bufferSize = rowDataSize_ * imageInfo_.size.height;
@@ -2232,7 +2231,7 @@ bool PixelMap::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool PixelMap::ReadImageInfo(Parcel &parcel, ImageInfo &imgInfo)
+bool PixelMap::ReadImageInfo(Parcel& parcel, ImageInfo& imgInfo)
 {
     imgInfo.size.width = parcel.ReadInt32();
     IMAGE_LOGD("read pixel map width:[%{public}d] to parcel.", imgInfo.size.width);
@@ -2248,7 +2247,7 @@ bool PixelMap::ReadImageInfo(Parcel &parcel, ImageInfo &imgInfo)
     return true;
 }
 
-bool PixelMap::ReadTransformData(Parcel &parcel, PixelMap *pixelMap)
+bool PixelMap::ReadTransformData(Parcel& parcel, PixelMap* pixelMap)
 {
     if (pixelMap == nullptr) {
         IMAGE_LOGE("ReadTransformData invalid input parameter: pixelMap is null");
@@ -2273,7 +2272,7 @@ bool PixelMap::ReadTransformData(Parcel &parcel, PixelMap *pixelMap)
     return true;
 }
 
-bool PixelMap::ReadYuvDataInfoFromParcel(Parcel &parcel, PixelMap *pixelMap)
+bool PixelMap::ReadYuvDataInfoFromParcel(Parcel& parcel, PixelMap* pixelMap)
 {
     if (IsYuvFormat()) {
         YUVDataInfo yDataInfo;
@@ -2314,7 +2313,7 @@ bool PixelMap::ReadYuvDataInfoFromParcel(Parcel &parcel, PixelMap *pixelMap)
     return true;
 }
 
-bool PixelMap::ReadAstcRealSize(Parcel &parcel, PixelMap *pixelMap)
+bool PixelMap::ReadAstcRealSize(Parcel& parcel, PixelMap* pixelMap)
 {
     if (pixelMap == nullptr) {
         IMAGE_LOGE("ReadAstcRealSize invalid input parameter: pixelMap is null");
@@ -2330,8 +2329,8 @@ bool PixelMap::ReadAstcRealSize(Parcel &parcel, PixelMap *pixelMap)
     return true;
 }
 
-bool PixelMap::ReadPropertiesFromParcel(Parcel &parcel, ImageInfo &imgInfo,
-    AllocatorType &allocatorType, int32_t &bufferSize, PIXEL_MAP_ERR &error)
+bool PixelMap::ReadPropertiesFromParcel(
+    Parcel& parcel, ImageInfo& imgInfo, AllocatorType& allocatorType, int32_t& bufferSize, PIXEL_MAP_ERR& error)
 {
     bool isEditable = parcel.ReadBool();
     SetEditable(isEditable);
@@ -2354,8 +2353,8 @@ bool PixelMap::ReadPropertiesFromParcel(Parcel &parcel, ImageInfo &imgInfo,
         IMAGE_LOGE("ReadPropertiesFromParcel bytesPerPixel fail");
         return false;
     }
-    if ((!isAstc) && (!IsYUV(imgInfo.pixelFormat)) && bufferSize != rowDataSize * imgInfo.size.height
-        && imgInfo.pixelFormat != PixelFormat::RGBA_F16) {
+    if ((!isAstc) && (!IsYUV(imgInfo.pixelFormat)) && bufferSize != rowDataSize * imgInfo.size.height &&
+        imgInfo.pixelFormat != PixelFormat::RGBA_F16) {
         IMAGE_LOGE("ReadPropertiesFromParcel bufferSize invalid");
         PixelMap::ConstructPixelMapError(error, ERR_IMAGE_PIXELMAP_CREATE_FAILED, "bufferSize invalid");
         return false;
@@ -2364,7 +2363,7 @@ bool PixelMap::ReadPropertiesFromParcel(Parcel &parcel, ImageInfo &imgInfo,
 }
 
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-bool ReadDmaMemInfoFromParcel(Parcel &parcel, PixelMemInfo &pixelMemInfo)
+bool ReadDmaMemInfoFromParcel(Parcel& parcel, PixelMemInfo& pixelMemInfo)
 {
     sptr<SurfaceBuffer> surfaceBuffer = SurfaceBuffer::Create();
     if (surfaceBuffer == nullptr) {
@@ -2385,7 +2384,7 @@ bool ReadDmaMemInfoFromParcel(Parcel &parcel, PixelMemInfo &pixelMemInfo)
 }
 #endif
 
-bool PixelMap::ReadMemInfoFromParcel(Parcel &parcel, PixelMemInfo &pixelMemInfo, PIXEL_MAP_ERR &error)
+bool PixelMap::ReadMemInfoFromParcel(Parcel& parcel, PixelMemInfo& pixelMemInfo, PIXEL_MAP_ERR& error)
 {
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     if (pixelMemInfo.allocatorType == AllocatorType::SHARE_MEM_ALLOC) {
@@ -2405,14 +2404,14 @@ bool PixelMap::ReadMemInfoFromParcel(Parcel &parcel, PixelMemInfo &pixelMemInfo,
                 return false;
             }
         }
-        pixelMemInfo.context = new(std::nothrow) int32_t();
+        pixelMemInfo.context = new (std::nothrow) int32_t();
         if (pixelMemInfo.context == nullptr) {
             ::munmap(ptr, pixelMemInfo.bufferSize);
             ::close(fd);
             return false;
         }
-        *static_cast<int32_t *>(pixelMemInfo.context) = fd;
-        pixelMemInfo.base = static_cast<uint8_t *>(ptr);
+        *static_cast<int32_t*>(pixelMemInfo.context) = fd;
+        pixelMemInfo.base = static_cast<uint8_t*>(ptr);
     } else if (pixelMemInfo.allocatorType == AllocatorType::DMA_ALLOC) {
         if (!ReadDmaMemInfoFromParcel(parcel, pixelMemInfo)) {
             PixelMap::ConstructPixelMapError(error, ERR_IMAGE_GET_DATA_ABNORMAL, "ReadFromMessageParcel failed");
@@ -2435,7 +2434,7 @@ bool PixelMap::ReadMemInfoFromParcel(Parcel &parcel, PixelMemInfo &pixelMemInfo,
     return true;
 }
 
-bool PixelMap::UpdatePixelMapMemInfo(PixelMap *pixelMap, ImageInfo &imgInfo, PixelMemInfo &pixelMemInfo)
+bool PixelMap::UpdatePixelMapMemInfo(PixelMap* pixelMap, ImageInfo& imgInfo, PixelMemInfo& pixelMemInfo)
 {
     if (pixelMap == nullptr) {
         IMAGE_LOGE("UpdatePixelMapMemInfo invalid input parameter: pixelMap is null");
@@ -2449,32 +2448,32 @@ bool PixelMap::UpdatePixelMapMemInfo(PixelMap *pixelMap, ImageInfo &imgInfo, Pix
         }
         ReleaseMemory(pixelMemInfo.allocatorType, pixelMemInfo.base, pixelMemInfo.context, pixelMemInfo.bufferSize);
         if (pixelMemInfo.allocatorType == AllocatorType::SHARE_MEM_ALLOC && pixelMemInfo.context != nullptr) {
-            delete static_cast<int32_t *>(pixelMemInfo.context);
+            delete static_cast<int32_t*>(pixelMemInfo.context);
             pixelMemInfo.context = nullptr;
         }
         IMAGE_LOGE("create pixel map from parcel failed, set image info error.");
         return false;
     }
-    pixelMap->SetPixelsAddr(pixelMemInfo.base, pixelMemInfo.context,
-        pixelMemInfo.bufferSize, pixelMemInfo.allocatorType, nullptr);
+    pixelMap->SetPixelsAddr(
+        pixelMemInfo.base, pixelMemInfo.context, pixelMemInfo.bufferSize, pixelMemInfo.allocatorType, nullptr);
     return true;
 }
 
-PixelMap *PixelMap::Unmarshalling(Parcel &parcel)
+PixelMap* PixelMap::Unmarshalling(Parcel& parcel)
 {
     PIXEL_MAP_ERR error;
     PixelMap* dstPixelMap = PixelMap::Unmarshalling(parcel, error);
     if (dstPixelMap == nullptr || error.errorCode != SUCCESS) {
-        IMAGE_LOGE("unmarshalling failed errorCode:%{public}d, errorInfo:%{public}s",
-            error.errorCode, error.errorInfo.c_str());
+        IMAGE_LOGE("unmarshalling failed errorCode:%{public}d, errorInfo:%{public}s", error.errorCode,
+            error.errorInfo.c_str());
     }
     return dstPixelMap;
 }
 
-PixelMap *PixelMap::Unmarshalling(Parcel &parcel, PIXEL_MAP_ERR &error)
+PixelMap* PixelMap::Unmarshalling(Parcel& parcel, PIXEL_MAP_ERR& error)
 {
     ImageInfo imgInfo;
-    PixelMap *pixelMap = nullptr;
+    PixelMap* pixelMap = nullptr;
     if (!ReadImageInfo(parcel, imgInfo)) {
         IMAGE_LOGE("read imageInfo fail");
         PixelMap::ConstructPixelMapError(error, ERR_IMAGE_PIXELMAP_CREATE_FAILED, "read imageInfo fail");
@@ -2483,14 +2482,14 @@ PixelMap *PixelMap::Unmarshalling(Parcel &parcel, PIXEL_MAP_ERR &error)
     if (IsYUV(imgInfo.pixelFormat)) {
 #ifdef EXT_PIXEL
         IMAGE_LOGE("creat PixelYuvExt.");
-        pixelMap = new(std::nothrow) PixelYuvExt();
+        pixelMap = new (std::nothrow) PixelYuvExt();
 #else
         IMAGE_LOGE("creat PixelYuv.");
-        pixelMap = new(std::nothrow) PixelYuv();
+        pixelMap = new (std::nothrow) PixelYuv();
 #endif
     } else {
         IMAGE_LOGE("creat PixelMap.");
-        pixelMap = new(std::nothrow) PixelMap();
+        pixelMap = new (std::nothrow) PixelMap();
     }
 
     if (pixelMap == nullptr) {
@@ -2499,8 +2498,8 @@ PixelMap *PixelMap::Unmarshalling(Parcel &parcel, PIXEL_MAP_ERR &error)
     }
 
     PixelMemInfo pixelMemInfo;
-    if (!pixelMap->ReadPropertiesFromParcel(parcel, imgInfo, pixelMemInfo.allocatorType,
-        pixelMemInfo.bufferSize, error)) {
+    if (!pixelMap->ReadPropertiesFromParcel(
+            parcel, imgInfo, pixelMemInfo.allocatorType, pixelMemInfo.bufferSize, error)) {
         IMAGE_LOGE("read properties fail");
         delete pixelMap;
         return nullptr;
@@ -2535,12 +2534,12 @@ PixelMap *PixelMap::Unmarshalling(Parcel &parcel, PIXEL_MAP_ERR &error)
 }
 
 // LCOV_EXCL_START
-void PixelMap::WriteUint8(std::vector<uint8_t> &buff, uint8_t value) const
+void PixelMap::WriteUint8(std::vector<uint8_t>& buff, uint8_t value) const
 {
     buff.push_back(value);
 }
 
-uint8_t PixelMap::ReadUint8(std::vector<uint8_t> &buff, int32_t &cursor)
+uint8_t PixelMap::ReadUint8(std::vector<uint8_t>& buff, int32_t& cursor)
 {
     if (static_cast<size_t>(cursor + 1) > buff.size()) {
         IMAGE_LOGE("ReadUint8 out of range");
@@ -2560,7 +2559,7 @@ uint8_t PixelMap::GetVarintLen(int32_t value) const
     return len;
 }
 
-void PixelMap::WriteVarint(std::vector<uint8_t> &buff, int32_t value) const
+void PixelMap::WriteVarint(std::vector<uint8_t>& buff, int32_t value) const
 {
     uint32_t uValue = uint32_t(value);
     while (uValue > TLV_VARINT_MASK) {
@@ -2570,7 +2569,7 @@ void PixelMap::WriteVarint(std::vector<uint8_t> &buff, int32_t value) const
     buff.push_back(uint8_t(uValue));
 }
 
-int32_t PixelMap::ReadVarint(std::vector<uint8_t> &buff, int32_t &cursor)
+int32_t PixelMap::ReadVarint(std::vector<uint8_t>& buff, int32_t& cursor)
 {
     uint32_t value = 0;
     uint8_t shift = 0;
@@ -2587,8 +2586,8 @@ int32_t PixelMap::ReadVarint(std::vector<uint8_t> &buff, int32_t &cursor)
     return int32_t(value);
 }
 
-void PixelMap::WriteData(std::vector<uint8_t> &buff, const uint8_t *data,
-    const int32_t &height, const int32_t &rowDataSize, const int32_t &rowStride) const
+void PixelMap::WriteData(std::vector<uint8_t>& buff, const uint8_t* data, const int32_t& height,
+    const int32_t& rowDataSize, const int32_t& rowStride) const
 {
     if (data == nullptr) {
         IMAGE_LOGE("WriteData invalid input parameter: data is null");
@@ -2609,7 +2608,7 @@ void PixelMap::WriteData(std::vector<uint8_t> &buff, const uint8_t *data,
     }
 }
 
-uint8_t *PixelMap::ReadData(std::vector<uint8_t> &buff, int32_t size, int32_t &cursor)
+uint8_t* PixelMap::ReadData(std::vector<uint8_t>& buff, int32_t size, int32_t& cursor)
 {
     if (size <= 0) {
         IMAGE_LOGE("pixel map tlv read data fail: invalid size[%{public}d]", size);
@@ -2619,7 +2618,7 @@ uint8_t *PixelMap::ReadData(std::vector<uint8_t> &buff, int32_t size, int32_t &c
         IMAGE_LOGE("ReadData out of range");
         return nullptr;
     }
-    uint8_t *data = static_cast<uint8_t *>(malloc(size));
+    uint8_t* data = static_cast<uint8_t*>(malloc(size));
     if (data == nullptr) {
         IMAGE_LOGE("pixel map tlv read data fail: malloc memory size[%{public}d]", size);
         return nullptr;
@@ -2630,7 +2629,7 @@ uint8_t *PixelMap::ReadData(std::vector<uint8_t> &buff, int32_t size, int32_t &c
     return data;
 }
 
-bool PixelMap::EncodeTlv(std::vector<uint8_t> &buff) const
+bool PixelMap::EncodeTlv(std::vector<uint8_t>& buff) const
 {
     WriteUint8(buff, TLV_IMAGE_WIDTH);
     WriteVarint(buff, GetVarintLen(imageInfo_.size.width));
@@ -2655,10 +2654,10 @@ bool PixelMap::EncodeTlv(std::vector<uint8_t> &buff) const
     WriteVarint(buff, GetVarintLen(static_cast<int32_t>(tmpAllocatorType)));
     WriteVarint(buff, static_cast<int32_t>(tmpAllocatorType));
     WriteUint8(buff, TLV_IMAGE_DATA);
-    const uint8_t *data = data_;
+    const uint8_t* data = data_;
     int32_t dataSize = rowDataSize_ * imageInfo_.size.height;
     if (data == nullptr || size_t(dataSize) > MAX_IMAGEDATA_SIZE || dataSize <= 0) {
-        WriteVarint(buff, 0); // L is zero and no value
+        WriteVarint(buff, 0);      // L is zero and no value
         WriteUint8(buff, TLV_END); // end tag
         IMAGE_LOGE("pixel map tlv encode fail: no data");
         return false;
@@ -2669,7 +2668,7 @@ bool PixelMap::EncodeTlv(std::vector<uint8_t> &buff) const
     return true;
 }
 
-void PixelMap::ReadTlvAttr(std::vector<uint8_t> &buff, ImageInfo &info, int32_t &type, int32_t &size, uint8_t **data)
+void PixelMap::ReadTlvAttr(std::vector<uint8_t>& buff, ImageInfo& info, int32_t& type, int32_t& size, uint8_t** data)
 {
     int cursor = 0;
     for (uint8_t tag = ReadUint8(buff, cursor); tag != TLV_END; tag = ReadUint8(buff, cursor)) {
@@ -2715,16 +2714,16 @@ void PixelMap::ReadTlvAttr(std::vector<uint8_t> &buff, ImageInfo &info, int32_t 
     }
 }
 
-PixelMap *PixelMap::DecodeTlv(std::vector<uint8_t> &buff)
+PixelMap* PixelMap::DecodeTlv(std::vector<uint8_t>& buff)
 {
-    PixelMap *pixelMap = new(std::nothrow) PixelMap();
+    PixelMap* pixelMap = new (std::nothrow) PixelMap();
     if (pixelMap == nullptr) {
         IMAGE_LOGE("pixel map tlv decode fail: new PixelMap error");
         return nullptr;
     }
     ImageInfo imageInfo;
     int32_t dataSize = 0;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
     int32_t allocType = static_cast<int32_t>(AllocatorType::DEFAULT);
     ReadTlvAttr(buff, imageInfo, allocType, dataSize, &data);
     if (data == nullptr) {
@@ -2751,8 +2750,8 @@ PixelMap *PixelMap::DecodeTlv(std::vector<uint8_t> &buff)
 
 bool PixelMap::IsYuvFormat(PixelFormat format)
 {
-    return format == PixelFormat::NV21 || format == PixelFormat::NV12 ||
-        format == PixelFormat::YCBCR_P010 || format == PixelFormat::YCRCB_P010;
+    return format == PixelFormat::NV21 || format == PixelFormat::NV12 || format == PixelFormat::YCBCR_P010 ||
+           format == PixelFormat::YCRCB_P010;
 }
 
 bool PixelMap::IsYuvFormat() const
@@ -2769,7 +2768,7 @@ void PixelMap::AssignYuvDataOnType(PixelFormat format, int32_t width, int32_t he
         yuvDataInfo_.uvWidth = static_cast<uint32_t>((width + 1) / NUM_2);
         yuvDataInfo_.uvHeight = static_cast<uint32_t>((height + 1) / NUM_2);
         yuvDataInfo_.yOffset = 0;
-        yuvDataInfo_.uvOffset =  yuvDataInfo_.yHeight * yuvDataInfo_.yStride;
+        yuvDataInfo_.uvOffset = yuvDataInfo_.yHeight * yuvDataInfo_.yStride;
         if (GetAllocatorType() == AllocatorType::DMA_ALLOC) {
             yuvDataInfo_.uvStride = yuvDataInfo_.yStride;
         } else {
@@ -2778,7 +2777,7 @@ void PixelMap::AssignYuvDataOnType(PixelFormat format, int32_t width, int32_t he
     }
 }
 
-void PixelMap::UpdateYUVDataInfo(PixelFormat format, int32_t width, int32_t height, YUVStrideInfo &strides)
+void PixelMap::UpdateYUVDataInfo(PixelFormat format, int32_t width, int32_t height, YUVStrideInfo& strides)
 {
     if (PixelMap::IsYuvFormat(format)) {
         yuvDataInfo_.yWidth = static_cast<uint32_t>(width);
@@ -2882,7 +2881,7 @@ static float ProcessPremulF16Pixel(float mulPixel, float alpha, const float perc
     return res > MAX_HALF ? MAX_HALF : res;
 }
 
-static void SetF16PixelAlpha(uint8_t *pixel, const float percent, bool isPixelPremul)
+static void SetF16PixelAlpha(uint8_t* pixel, const float percent, bool isPixelPremul)
 {
     if (pixel == nullptr) {
         IMAGE_LOGE("SetF16PixelAlpha invalid input parameter: pixel is null");
@@ -2922,8 +2921,8 @@ static uint8_t ProcessPremulPixel(uint8_t mulPixel, uint8_t alpha, const float p
     return static_cast<uint8_t>(nPixel + HALF_ONE);
 }
 
-static void SetUintPixelAlpha(uint8_t *pixel, const float percent,
-    uint8_t pixelByte, int8_t alphaIndex, bool isPixelPremul)
+static void SetUintPixelAlpha(
+    uint8_t* pixel, const float percent, uint8_t pixelByte, int8_t alphaIndex, bool isPixelPremul)
 {
     if (pixel == nullptr) {
         IMAGE_LOGE("SetUintPixelAlpha invalid input parameter: pixel is null");
@@ -2933,8 +2932,7 @@ static void SetUintPixelAlpha(uint8_t *pixel, const float percent,
     if (isPixelPremul) {
         for (int32_t pixelIndex = 0; pixelIndex < pixelByte; pixelIndex++) {
             if (pixelIndex != alphaIndex) {
-                pixel[pixelIndex] = ProcessPremulPixel(pixel[pixelIndex],
-                    pixel[alphaIndex], percent);
+                pixel[pixelIndex] = ProcessPremulPixel(pixel[pixelIndex], pixel[alphaIndex], percent);
             }
         }
     }
@@ -2943,7 +2941,7 @@ static void SetUintPixelAlpha(uint8_t *pixel, const float percent,
 
 static constexpr uint8_t UINT2_MAX = 3;
 static constexpr uint16_t UINT10_MAX = 1023;
-static void CheckPixel(uint16_t &pixel, uint16_t alpha, const float percent)
+static void CheckPixel(uint16_t& pixel, uint16_t alpha, const float percent)
 {
     if (alpha != 0) {
         float rPixel = pixel * percent * UINT2_MAX / alpha;
@@ -2956,7 +2954,7 @@ static void CheckPixel(uint16_t &pixel, uint16_t alpha, const float percent)
     }
 }
 
-static void SetRGBA1010102PixelAlpha(uint8_t *src, const float percent, int8_t alphaIndex, bool isPixelPremul)
+static void SetRGBA1010102PixelAlpha(uint8_t* src, const float percent, int8_t alphaIndex, bool isPixelPremul)
 {
     if (isPixelPremul) {
         uint16_t r = 0;
@@ -3000,8 +2998,7 @@ static int8_t GetAlphaIndex(const PixelFormat& pixelFormat)
     }
 }
 
-static void ConvertUintPixelAlpha(uint8_t *rpixel,
-    uint8_t pixelByte, int8_t alphaIndex, bool isPremul, uint8_t *wpixel)
+static void ConvertUintPixelAlpha(uint8_t* rpixel, uint8_t pixelByte, int8_t alphaIndex, bool isPremul, uint8_t* wpixel)
 {
     if (rpixel == nullptr || wpixel == nullptr) {
         IMAGE_LOGE("ConvertUintPixelAlpha invalid input parameter: rpixel or wpixel is null");
@@ -3025,7 +3022,7 @@ static void ConvertUintPixelAlpha(uint8_t *rpixel,
     }
 }
 
-uint32_t PixelMap::CheckAlphaFormatInput(PixelMap &wPixelMap, const bool isPremul)
+uint32_t PixelMap::CheckAlphaFormatInput(PixelMap& wPixelMap, const bool isPremul)
 {
     ImageInfo dstImageInfo;
     wPixelMap.GetImageInfo(dstImageInfo);
@@ -3039,7 +3036,7 @@ uint32_t PixelMap::CheckAlphaFormatInput(PixelMap &wPixelMap, const bool isPremu
         return ERR_IMAGE_READ_PIXELMAP_FAILED;
     }
     if (!((GetAlphaType() == AlphaType::IMAGE_ALPHA_TYPE_PREMUL && !isPremul) ||
-        (GetAlphaType() == AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL && isPremul))) {
+            (GetAlphaType() == AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL && isPremul))) {
         IMAGE_LOGE("alpha type error");
         return COMMON_ERR_INVALID_PARAMETER;
     }
@@ -3074,7 +3071,7 @@ uint32_t PixelMap::CheckAlphaFormatInput(PixelMap &wPixelMap, const bool isPremu
     return SUCCESS;
 }
 
-uint32_t PixelMap::ConvertAlphaFormat(PixelMap &wPixelMap, const bool isPremul)
+uint32_t PixelMap::ConvertAlphaFormat(PixelMap& wPixelMap, const bool isPremul)
 {
     uint32_t res = CheckAlphaFormatInput(wPixelMap, isPremul);
     if (res != SUCCESS) {
@@ -3090,10 +3087,10 @@ uint32_t PixelMap::ConvertAlphaFormat(PixelMap &wPixelMap, const bool isPremul)
     int8_t srcAlphaIndex = GetAlphaIndex(srcPixelFormat);
     int32_t index = 0;
     for (int32_t i = 0; i < imageInfo_.size.height; ++i) {
-        for (int32_t j = 0; j < stride; j+=pixelBytes_) {
+        for (int32_t j = 0; j < stride; j += pixelBytes_) {
             index = i * stride + j;
-            ConvertUintPixelAlpha(data_ + index, pixelBytes_, srcAlphaIndex, isPremul,
-                static_cast<uint8_t*>(dstData) + index);
+            ConvertUintPixelAlpha(
+                data_ + index, pixelBytes_, srcAlphaIndex, isPremul, static_cast<uint8_t*>(dstData) + index);
         }
     }
     if (isPremul == true) {
@@ -3107,18 +3104,13 @@ uint32_t PixelMap::ConvertAlphaFormat(PixelMap &wPixelMap, const bool isPremul)
 uint32_t PixelMap::SetAlpha(const float percent)
 {
     auto alphaType = GetAlphaType();
-    if (alphaType == AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN ||
-        alphaType == AlphaType::IMAGE_ALPHA_TYPE_OPAQUE) {
-        IMAGE_LOGE(
-            "Could not set alpha on %{public}s",
-            GetNamedAlphaType(alphaType).c_str());
+    if (alphaType == AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN || alphaType == AlphaType::IMAGE_ALPHA_TYPE_OPAQUE) {
+        IMAGE_LOGE("Could not set alpha on %{public}s", GetNamedAlphaType(alphaType).c_str());
         return ERR_IMAGE_DATA_UNSUPPORT;
     }
 
     if (percent <= 0 || percent > 1) {
-        IMAGE_LOGE(
-            "Set alpha input should (0 < input <= 1). Current input %{public}f",
-            percent);
+        IMAGE_LOGE("Set alpha input should (0 < input <= 1). Current input %{public}f", percent);
         return ERR_IMAGE_INVALID_PARAMETER;
     }
 
@@ -3127,15 +3119,14 @@ uint32_t PixelMap::SetAlpha(const float percent)
     uint32_t pixelsSize = static_cast<uint32_t>(GetByteCount());
     int8_t alphaIndex = GetAlphaIndex(pixelFormat);
     if (alphaIndex == INVALID_ALPHA_INDEX) {
-        IMAGE_LOGE("Could not set alpha on %{public}s",
-            GetNamedPixelFormat(pixelFormat).c_str());
+        IMAGE_LOGE("Could not set alpha on %{public}s", GetNamedPixelFormat(pixelFormat).c_str());
         return ERR_IMAGE_DATA_UNSUPPORT;
     }
 
     if ((pixelFormat == PixelFormat::ALPHA_8 && pixelBytes_ != ALPHA_BYTES) ||
         (pixelFormat == PixelFormat::RGBA_F16 && pixelBytes_ != RGBA_F16_BYTES)) {
-        IMAGE_LOGE("Pixel format %{public}s mismatch pixelByte %{public}d",
-            GetNamedPixelFormat(pixelFormat).c_str(), pixelBytes_);
+        IMAGE_LOGE("Pixel format %{public}s mismatch pixelByte %{public}d", GetNamedPixelFormat(pixelFormat).c_str(),
+            pixelBytes_);
         return ERR_IMAGE_INVALID_PARAMETER;
     }
     for (uint32_t i = 0; i < pixelsSize;) {
@@ -3152,7 +3143,7 @@ uint32_t PixelMap::SetAlpha(const float percent)
     return SUCCESS;
 }
 
-static sk_sp<SkColorSpace> ToSkColorSpace(PixelMap *pixelmap)
+static sk_sp<SkColorSpace> ToSkColorSpace(PixelMap* pixelmap)
 {
 #ifdef IMAGE_COLORSPACE_FLAG
     if (pixelmap == nullptr) {
@@ -3168,22 +3159,18 @@ static sk_sp<SkColorSpace> ToSkColorSpace(PixelMap *pixelmap)
 #endif
 }
 
-static SkImageInfo ToSkImageInfo(ImageInfo &info, sk_sp<SkColorSpace> colorSpace)
+static SkImageInfo ToSkImageInfo(ImageInfo& info, sk_sp<SkColorSpace> colorSpace)
 {
     SkColorType colorType = ImageTypeConverter::ToSkColorType(info.pixelFormat);
     SkAlphaType alphaType = ImageTypeConverter::ToSkAlphaType(info.alphaType);
     IMAGE_LOGD("ToSkImageInfo w %{public}d, h %{public}d", info.size.width, info.size.height);
-    IMAGE_LOGD(
-        "ToSkImageInfo pf %{public}s, at %{public}s, skpf %{public}s, skat %{public}s",
-        ImageTypeConverter::ToName(info.pixelFormat).c_str(),
-        ImageTypeConverter::ToName(info.alphaType).c_str(),
-        ImageTypeConverter::ToName(colorType).c_str(),
-        ImageTypeConverter::ToName(alphaType).c_str()
-    );
+    IMAGE_LOGD("ToSkImageInfo pf %{public}s, at %{public}s, skpf %{public}s, skat %{public}s",
+        ImageTypeConverter::ToName(info.pixelFormat).c_str(), ImageTypeConverter::ToName(info.alphaType).c_str(),
+        ImageTypeConverter::ToName(colorType).c_str(), ImageTypeConverter::ToName(alphaType).c_str());
     return SkImageInfo::Make(info.size.width, info.size.height, colorType, alphaType, colorSpace);
 }
 
-static void ToImageInfo(ImageInfo &info, SkImageInfo &skInfo, bool sizeOnly = true)
+static void ToImageInfo(ImageInfo& info, SkImageInfo& skInfo, bool sizeOnly = true)
 {
     info.size.width = skInfo.width();
     info.size.height = skInfo.height();
@@ -3212,8 +3199,8 @@ static inline int FloatToInt(float a)
 }
 
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-static void GenSrcTransInfo(SkTransInfo &srcInfo, ImageInfo &imageInfo, PixelMap* pixelmap,
-    sk_sp<SkColorSpace> colorSpace)
+static void GenSrcTransInfo(
+    SkTransInfo& srcInfo, ImageInfo& imageInfo, PixelMap* pixelmap, sk_sp<SkColorSpace> colorSpace)
 {
     srcInfo.r = SkRect::MakeIWH(imageInfo.size.width, imageInfo.size.height);
     srcInfo.info = ToSkImageInfo(imageInfo, colorSpace);
@@ -3225,11 +3212,10 @@ static void GenSrcTransInfo(SkTransInfo &srcInfo, ImageInfo &imageInfo, PixelMap
         SurfaceBuffer* sbBuffer = reinterpret_cast<SurfaceBuffer*>(pixelmap->GetFd());
         rowStride = static_cast<uint64_t>(sbBuffer->GetStride());
     }
-    srcInfo.bitmap.installPixels(srcInfo.info, static_cast<uint8_t *>(pixelmap->GetWritablePixels()), rowStride);
+    srcInfo.bitmap.installPixels(srcInfo.info, static_cast<uint8_t*>(pixelmap->GetWritablePixels()), rowStride);
 }
 #else
-static void GenSrcTransInfo(SkTransInfo &srcInfo, ImageInfo &imageInfo, uint8_t* pixels,
-    sk_sp<SkColorSpace> colorSpace)
+static void GenSrcTransInfo(SkTransInfo& srcInfo, ImageInfo& imageInfo, uint8_t* pixels, sk_sp<SkColorSpace> colorSpace)
 {
     srcInfo.r = SkRect::MakeIWH(imageInfo.size.width, imageInfo.size.height);
     srcInfo.info = ToSkImageInfo(imageInfo, colorSpace);
@@ -3237,8 +3223,7 @@ static void GenSrcTransInfo(SkTransInfo &srcInfo, ImageInfo &imageInfo, uint8_t*
 }
 #endif
 
-static bool GendstTransInfo(SkTransInfo &srcInfo, SkTransInfo &dstInfo, SkMatrix &matrix,
-    TransMemoryInfo &memoryInfo)
+static bool GendstTransInfo(SkTransInfo& srcInfo, SkTransInfo& dstInfo, SkMatrix& matrix, TransMemoryInfo& memoryInfo)
 {
     dstInfo.r = matrix.mapRect(srcInfo.r);
     int width = FloatToInt(dstInfo.r.width());
@@ -3250,10 +3235,10 @@ static bool GendstTransInfo(SkTransInfo &srcInfo, SkTransInfo &dstInfo, SkMatrix
     dstInfo.info = srcInfo.info.makeWH(width, height);
     PixelFormat format = ImageTypeConverter::ToPixelFormat(srcInfo.info.colorType());
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
-    Size desiredSize = {dstInfo.info.width(), dstInfo.info.height()};
-    MemoryData memoryData = {nullptr, dstInfo.info.computeMinByteSize(), "Trans ImageData", desiredSize, format};
+    Size desiredSize = { dstInfo.info.width(), dstInfo.info.height() };
+    MemoryData memoryData = { nullptr, dstInfo.info.computeMinByteSize(), "Trans ImageData", desiredSize, format };
 #else
-    MemoryData memoryData = {nullptr, dstInfo.info.computeMinByteSize(), "Trans ImageData"};
+    MemoryData memoryData = { nullptr, dstInfo.info.computeMinByteSize(), "Trans ImageData" };
     memoryData.format = format;
 #endif
     std::unique_ptr<AbsMemory> dstMemory = MemoryManager::CreateMemory(memoryInfo.allocType, memoryData);
@@ -3262,8 +3247,7 @@ static bool GendstTransInfo(SkTransInfo &srcInfo, SkTransInfo &dstInfo, SkMatrix
         return false;
     }
     memoryInfo.memory = std::move(dstMemory);
-    if (memset_s(memoryInfo.memory->data.data, memoryInfo.memory->data.size,
-        0, memoryInfo.memory->data.size) != 0) {
+    if (memset_s(memoryInfo.memory->data.data, memoryInfo.memory->data.size, 0, memoryInfo.memory->data.size) != 0) {
         memoryInfo.memory->Release();
         return false;
     }
@@ -3287,24 +3271,29 @@ struct TransInfos {
     SkMatrix matrix;
 };
 
-bool IsSupportAntiAliasing(const ImageInfo& imageInfo, const AntiAliasingOption &option)
+bool IsSupportAntiAliasing(const ImageInfo& imageInfo, const AntiAliasingOption& option)
 {
     return option != AntiAliasingOption::NONE && imageInfo.size.width <= ANTIALIASING_SIZE &&
-            imageInfo.size.height <= ANTIALIASING_SIZE;
+           imageInfo.size.height <= ANTIALIASING_SIZE;
 }
 
-SkSamplingOptions ToSkSamplingOption(const AntiAliasingOption &option)
+SkSamplingOptions ToSkSamplingOption(const AntiAliasingOption& option)
 {
     switch (option) {
-        case AntiAliasingOption::NONE: return SkSamplingOptions(SkFilterMode::kNearest, SkMipmapMode::kNone);
-        case AntiAliasingOption::LOW: return SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kNone);
-        case AntiAliasingOption::MEDIUM: return SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear);
-        case AntiAliasingOption::HIGH: return SkSamplingOptions(SkCubicResampler { 1 / 3.0f, 1 / 3.0f });
-        default: return SkSamplingOptions(SkFilterMode::kNearest, SkMipmapMode::kNone);
+        case AntiAliasingOption::NONE:
+            return SkSamplingOptions(SkFilterMode::kNearest, SkMipmapMode::kNone);
+        case AntiAliasingOption::LOW:
+            return SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kNone);
+        case AntiAliasingOption::MEDIUM:
+            return SkSamplingOptions(SkFilterMode::kLinear, SkMipmapMode::kLinear);
+        case AntiAliasingOption::HIGH:
+            return SkSamplingOptions(SkCubicResampler { 1 / 3.0f, 1 / 3.0f });
+        default:
+            return SkSamplingOptions(SkFilterMode::kNearest, SkMipmapMode::kNone);
     }
 }
 
-void DrawImage(bool rectStaysRect, const AntiAliasingOption &option, SkCanvas &canvas, sk_sp<SkImage> &skImage)
+void DrawImage(bool rectStaysRect, const AntiAliasingOption& option, SkCanvas& canvas, sk_sp<SkImage>& skImage)
 {
     if (rectStaysRect) {
         SkRect skrect = SkRect::MakeXYWH(0, 0, skImage->width(), skImage->height());
@@ -3316,7 +3305,7 @@ void DrawImage(bool rectStaysRect, const AntiAliasingOption &option, SkCanvas &c
     }
 }
 
-bool PixelMap::DoTranslation(TransInfos &infos, const AntiAliasingOption &option)
+bool PixelMap::DoTranslation(TransInfos& infos, const AntiAliasingOption& option)
 {
     std::lock_guard<std::mutex> lock(*translationMutex_);
     ImageInfo imageInfo;
@@ -3356,7 +3345,7 @@ bool PixelMap::DoTranslation(TransInfos &infos, const AntiAliasingOption &option
     auto m = dstMemory.memory.get();
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     if (allocatorType_ == AllocatorType::DMA_ALLOC && IsHdr()) {
-        sptr<SurfaceBuffer> sourceSurfaceBuffer(reinterpret_cast<SurfaceBuffer*> (GetFd()));
+        sptr<SurfaceBuffer> sourceSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(GetFd()));
         sptr<SurfaceBuffer> dstSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(m->extend.data));
         VpeUtils::CopySurfaceBufferInfo(sourceSurfaceBuffer, dstSurfaceBuffer);
     }
@@ -3377,7 +3366,7 @@ void PixelMap::scale(float xAxis, float yAxis)
     }
 }
 
-void PixelMap::scale(float xAxis, float yAxis, const AntiAliasingOption &option)
+void PixelMap::scale(float xAxis, float yAxis, const AntiAliasingOption& option)
 {
     ImageTrace imageTrace("PixelMap scale with option");
     TransInfos infos;
@@ -3440,7 +3429,7 @@ void PixelMap::flip(bool xAxis, bool yAxis)
     scale(xAxis ? -1 : 1, yAxis ? -1 : 1);
 }
 
-uint32_t PixelMap::crop(const Rect &rect)
+uint32_t PixelMap::crop(const Rect& rect)
 {
     ImageTrace imageTrace("PixelMap crop");
     ImageInfo imageInfo;
@@ -3464,9 +3453,9 @@ uint32_t PixelMap::crop(const Rect &rect)
         return ERR_IMAGE_CROP;
     }
     dst.info = src.info.makeWH(dstIRect.width(), dstIRect.height());
-    Size desiredSize = {dst.info.width(), dst.info.height()};
-    MemoryData memoryData = {nullptr, dst.info.computeMinByteSize(), "Trans ImageData", desiredSize,
-                             imageInfo.pixelFormat};
+    Size desiredSize = { dst.info.width(), dst.info.height() };
+    MemoryData memoryData = { nullptr, dst.info.computeMinByteSize(), "Trans ImageData", desiredSize,
+        imageInfo.pixelFormat };
     auto m = MemoryManager::CreateMemory(allocatorType_, memoryData);
     if (m == nullptr) {
         return ERR_IMAGE_CROP;
@@ -3548,7 +3537,7 @@ uint32_t PixelMap::ToSdr(PixelFormat format, bool toSRGB)
     ImageInfo imageInfo;
     GetImageInfo(imageInfo);
     SkImageInfo skInfo = ToSkImageInfo(imageInfo, ToSkColorSpace(this));
-    MemoryData sdrData = {nullptr, skInfo.computeMinByteSize(), "Trans ImageData", imageInfo.size};
+    MemoryData sdrData = { nullptr, skInfo.computeMinByteSize(), "Trans ImageData", imageInfo.size };
     PixelFormat outFormat = format;
     if (format != PixelFormat::NV12 && format != PixelFormat::NV21 && format != PixelFormat::RGBA_8888) {
         outFormat = PixelFormat::RGBA_8888;
@@ -3559,7 +3548,7 @@ uint32_t PixelMap::ToSdr(PixelFormat format, bool toSRGB)
         IMAGE_LOGI("sdr memory alloc failed.");
         return IMAGE_RESULT_GET_SURFAC_FAILED;
     }
-    sptr<SurfaceBuffer> hdrSurfaceBuffer(reinterpret_cast<SurfaceBuffer*> (GetFd()));
+    sptr<SurfaceBuffer> hdrSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(GetFd()));
     sptr<SurfaceBuffer> sdrSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(sdrMemory->extend.data));
     if (!DecomposeImage(hdrSurfaceBuffer, sdrSurfaceBuffer, toSRGB)) {
         sdrMemory->Release();
@@ -3577,34 +3566,32 @@ uint32_t PixelMap::ToSdr(PixelFormat format, bool toSRGB)
 }
 
 #ifdef IMAGE_COLORSPACE_FLAG
-void PixelMap::InnerSetColorSpace(const OHOS::ColorManager::ColorSpace &grColorSpace, bool direct)
+void PixelMap::InnerSetColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace, bool direct)
 {
     if (direct) {
         grColorSpace_ = std::make_shared<OHOS::ColorManager::ColorSpace>(grColorSpace);
     } else {
-        grColorSpace_ = std::make_shared<OHOS::ColorManager::ColorSpace>(grColorSpace.ToSkColorSpace(),
-            grColorSpace.GetColorSpaceName());
+        grColorSpace_ = std::make_shared<OHOS::ColorManager::ColorSpace>(
+            grColorSpace.ToSkColorSpace(), grColorSpace.GetColorSpaceName());
     }
 }
 
 OHOS::ColorManager::ColorSpace PixelMap::InnerGetGrColorSpace()
 {
     if (grColorSpace_ == nullptr) {
-        grColorSpace_ =
-            std::make_shared<OHOS::ColorManager::ColorSpace>(OHOS::ColorManager::ColorSpaceName::SRGB);
+        grColorSpace_ = std::make_shared<OHOS::ColorManager::ColorSpace>(OHOS::ColorManager::ColorSpaceName::SRGB);
     }
     return *grColorSpace_;
 }
 
-static bool isSameColorSpace(const OHOS::ColorManager::ColorSpace &src,
-    const OHOS::ColorManager::ColorSpace &dst)
+static bool isSameColorSpace(const OHOS::ColorManager::ColorSpace& src, const OHOS::ColorManager::ColorSpace& dst)
 {
     auto skSrc = src.ToSkColorSpace();
     auto skDst = dst.ToSkColorSpace();
     return SkColorSpace::Equals(skSrc.get(), skDst.get());
 }
 
-uint32_t PixelMap::ApplyColorSpace(const OHOS::ColorManager::ColorSpace &grColorSpace)
+uint32_t PixelMap::ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace)
 {
     auto grName = grColorSpace.GetColorSpaceName();
     if (grColorSpace_ != nullptr && isSameColorSpace(*grColorSpace_, grColorSpace)) {
@@ -3625,14 +3612,14 @@ uint32_t PixelMap::ApplyColorSpace(const OHOS::ColorManager::ColorSpace &grColor
         SurfaceBuffer* sbBuffer = reinterpret_cast<SurfaceBuffer*>(GetFd());
         rowStride = static_cast<uint64_t>(sbBuffer->GetStride());
     }
-    srcData = static_cast<uint8_t *>(GetWritablePixels());
+    srcData = static_cast<uint8_t*>(GetWritablePixels());
 #endif
     src.bitmap.installPixels(src.info, srcData, rowStride);
     // Build sk target infomation
     SkTransInfo dst;
     dst.info = ToSkImageInfo(imageInfo, grColorSpace.ToSkColorSpace());
-    MemoryData memoryData = {nullptr, dst.info.computeMinByteSize(),
-        "Trans ImageData", {dst.info.width(), dst.info.height()}, imageInfo.pixelFormat};
+    MemoryData memoryData = { nullptr, dst.info.computeMinByteSize(), "Trans ImageData",
+        { dst.info.width(), dst.info.height() }, imageInfo.pixelFormat };
     auto m = MemoryManager::CreateMemory(allocatorType_, memoryData);
     if (m == nullptr) {
         IMAGE_LOGE("applyColorSpace CreateMemory failed");

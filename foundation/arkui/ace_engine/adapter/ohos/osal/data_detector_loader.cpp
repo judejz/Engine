@@ -44,10 +44,10 @@ bool DataDetectorLoader::Init()
     if (mLibraryHandle_ == nullptr) {
         return false;
     }
-    mCreateDataDetectorInstance_ = (DataDetectorInterface* (*)())dlsym(mLibraryHandle_,
-        "OHOS_ACE_createDataDetectorInstance");
-    mDestoryDataDetectorInstance_ = (void (*)(DataDetectorInterface*))dlsym(
-        mLibraryHandle_, "OHOS_ACE_destroyDataDetectorInstance");
+    mCreateDataDetectorInstance_ =
+        (DataDetectorInterface * (*)()) dlsym(mLibraryHandle_, "OHOS_ACE_createDataDetectorInstance");
+    mDestoryDataDetectorInstance_ =
+        (void (*)(DataDetectorInterface*))dlsym(mLibraryHandle_, "OHOS_ACE_destroyDataDetectorInstance");
     if (mCreateDataDetectorInstance_ == nullptr || mDestoryDataDetectorInstance_ == nullptr) {
         LOGE("Could not find engine interface function in %s", AI_ADAPTER_SO_PATH);
         Close();
@@ -61,10 +61,8 @@ DataDetectorInstance DataDetectorLoader::CreateDataDetector()
     if (mCreateDataDetectorInstance_ == nullptr || mDestoryDataDetectorInstance_ == nullptr) {
         return DataDetectorInstance();
     }
-    return DataDetectorInstance(mCreateDataDetectorInstance_(), [lib = shared_from_this(),
-        destroy = mDestoryDataDetectorInstance_](DataDetectorInterface* e) {
-            destroy(e);
-        });
+    return DataDetectorInstance(mCreateDataDetectorInstance_(),
+        [lib = shared_from_this(), destroy = mDestoryDataDetectorInstance_](DataDetectorInterface* e) { destroy(e); });
 }
 
 void DataDetectorLoader::Close()

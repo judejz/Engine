@@ -54,10 +54,8 @@ CanvasContext* CanvasContext::Create()
     return nullptr;
 }
 
-CanvasContext::CanvasContext(std::unique_ptr<IRenderBackend> renderBackend)
-    : renderBackend_(std::move(renderBackend))
-{
-}
+CanvasContext::CanvasContext(std::unique_ptr<IRenderBackend> renderBackend) : renderBackend_(std::move(renderBackend))
+{}
 
 CanvasContext::~CanvasContext()
 {
@@ -98,5 +96,5 @@ void CanvasContext::SwapBuffers()
 {
     renderBackend_->SwapBuffers();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

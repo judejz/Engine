@@ -46,7 +46,8 @@ public:
     void ShowFocusAnimation();
     int32_t GetNextFocusIndex(int32_t lastFocusIndex, bool vertical, bool reverse);
     void OnTouchTestHit(
-        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override {}
+        const Offset& coordinateOffset, const TouchRestrict& touchRestrict, TouchTestResult& result) override
+    {}
     void ItemPrimaryChange(int32_t index);
 
     void RegisterRebuildCallback(const RebuildFunc& rebuild)

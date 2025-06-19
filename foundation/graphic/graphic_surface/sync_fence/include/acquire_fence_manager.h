@@ -29,8 +29,9 @@ public:
     static void TrackFence(const sptr<SyncFence>& fence, bool traceTag);
     static void SetBlurSize(int32_t blurSize);
     static void SetContainerNodeNum(int containerNodeNum);
+
 private:
     static SyncFenceTracker* tracker_;
 };
-}
+} // namespace OHOS
 #endif // UTILS_INCLUDE_SYNC_FENCE_TRACKER_H

@@ -88,5 +88,5 @@ HWTEST_F(MediaDfxTest, FAULT_RECORD_AUDIO_EVENT, TestSize.Level1)
     audioSourceFaultInfo.errMsg = "errorMessage";
     FaultRecordAudioEventWrite(audioSourceFaultInfo);
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

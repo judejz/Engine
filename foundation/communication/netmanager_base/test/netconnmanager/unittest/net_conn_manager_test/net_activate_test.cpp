@@ -29,7 +29,7 @@ namespace {
 using namespace testing::ext;
 constexpr uint32_t TEST_TIMEOUT_MS = 1000;
 constexpr uint32_t TEST_REQUEST_ID = 54656;
-constexpr const char *TEST_IDENT = "testIdent";
+constexpr const char* TEST_IDENT = "testIdent";
 
 class NetActivateCallbackTest : public INetActivateCallback {
     void OnNetActivateTimeOut(uint32_t reqId) override

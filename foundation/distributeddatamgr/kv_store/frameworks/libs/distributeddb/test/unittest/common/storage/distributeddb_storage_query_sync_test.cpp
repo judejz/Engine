@@ -34,68 +34,66 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    DistributedDB::KvStoreConfig g_config;
-    std::string g_testDir;
-    DistributedDB::SQLiteSingleVerNaturalStore *g_store = nullptr;
-    DistributedDB::SQLiteSingleVerNaturalStore *g_schemaStore = nullptr;
-    DistributedDB::SQLiteSingleVerNaturalStoreConnection *g_connection = nullptr;
-    DistributedDB::SQLiteSingleVerNaturalStoreConnection *g_schemaConnect = nullptr;
+DistributedDB::KvStoreConfig g_config;
+std::string g_testDir;
+DistributedDB::SQLiteSingleVerNaturalStore* g_store = nullptr;
+DistributedDB::SQLiteSingleVerNaturalStore* g_schemaStore = nullptr;
+DistributedDB::SQLiteSingleVerNaturalStoreConnection* g_connection = nullptr;
+DistributedDB::SQLiteSingleVerNaturalStoreConnection* g_schemaConnect = nullptr;
 
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    // define the g_kvDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+// define the g_kvDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
 
-    const std::string REMOTE_DEVICE_ID = "remote_device_id";
-    const Key PREFIX_KEY = { 'k' };
-    const Key KEY1 = { 'k', '1' };
-    const Key KEY2 = { 'k', '2' };
-    const Key KEY3 = { 'k', '3' };
-    const Value VALUE1 = { 'v', '1' };
-    const Value VALUE2 = { 'v', '2' };
-    const Value VALUE3 = { 'v', '3' };
-    const int VERSION_BIT = 19;
+const std::string REMOTE_DEVICE_ID = "remote_device_id";
+const Key PREFIX_KEY = { 'k' };
+const Key KEY1 = { 'k', '1' };
+const Key KEY2 = { 'k', '2' };
+const Key KEY3 = { 'k', '3' };
+const Value VALUE1 = { 'v', '1' };
+const Value VALUE2 = { 'v', '2' };
+const Value VALUE3 = { 'v', '3' };
+const int VERSION_BIT = 19;
 
-    void ReleaseKvEntries(std::vector<SingleVerKvEntry *> &entries)
-    {
-        for (auto &itemEntry : entries) {
-            delete itemEntry;
-            itemEntry = nullptr;
-        }
-        entries.clear();
+void ReleaseKvEntries(std::vector<SingleVerKvEntry*>& entries)
+{
+    for (auto& itemEntry : entries) {
+        delete itemEntry;
+        itemEntry = nullptr;
     }
-
-    const string SCHEMA_STRING =
-    "{\"SCHEMA_VERSION\":\"1.0\","
-    "\"SCHEMA_MODE\":\"STRICT\","
-    "\"SCHEMA_DEFINE\":{"
-    "\"field_name1\":\"BOOL\","
-    "\"field_name2\":\"BOOL\","
-    "\"field_name3\":\"INTEGER, NOT NULL\","
-    "\"field_name4\":\"LONG, DEFAULT 100\","
-    "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
-    "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
-    "\"field_name7\":\"LONG, DEFAULT 100\","
-    "\"field_name8\":\"LONG, DEFAULT 100\","
-    "\"field_name9\":\"LONG, DEFAULT 100\","
-    "\"field_name10\":\"LONG, DEFAULT 100\""
-    "},"
-    "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2\"]}";
-
-    const std::string SCHEMA_VALUE1 =
-    "{\"field_name1\":true,"
-    "\"field_name2\":false,"
-    "\"field_name3\":10,"
-    "\"field_name4\":20,"
-    "\"field_name5\":3.14,"
-    "\"field_name6\":\"3.1415\","
-    "\"field_name7\":100,"
-    "\"field_name8\":100,"
-    "\"field_name9\":100,"
-    "\"field_name10\":100}";
+    entries.clear();
 }
+
+const string SCHEMA_STRING = "{\"SCHEMA_VERSION\":\"1.0\","
+                             "\"SCHEMA_MODE\":\"STRICT\","
+                             "\"SCHEMA_DEFINE\":{"
+                             "\"field_name1\":\"BOOL\","
+                             "\"field_name2\":\"BOOL\","
+                             "\"field_name3\":\"INTEGER, NOT NULL\","
+                             "\"field_name4\":\"LONG, DEFAULT 100\","
+                             "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
+                             "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
+                             "\"field_name7\":\"LONG, DEFAULT 100\","
+                             "\"field_name8\":\"LONG, DEFAULT 100\","
+                             "\"field_name9\":\"LONG, DEFAULT 100\","
+                             "\"field_name10\":\"LONG, DEFAULT 100\""
+                             "},"
+                             "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2\"]}";
+
+const std::string SCHEMA_VALUE1 = "{\"field_name1\":true,"
+                                  "\"field_name2\":false,"
+                                  "\"field_name3\":10,"
+                                  "\"field_name4\":20,"
+                                  "\"field_name5\":3.14,"
+                                  "\"field_name6\":\"3.1415\","
+                                  "\"field_name7\":100,"
+                                  "\"field_name8\":100,"
+                                  "\"field_name9\":100,"
+                                  "\"field_name10\":100}";
+} // namespace
 
 class DistributedDBStorageQuerySyncTest : public testing::Test {
 public:
@@ -114,7 +112,7 @@ void DistributedDBStorageQuerySyncTest::SetUpTestCase(void)
     g_config.dataDir = g_testDir;
     g_mgr.SetKvStoreConfig(g_config);
     // Create schema database
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.schema = SCHEMA_STRING;
     g_mgr.GetKvStore("QuerySyncSchema", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -145,7 +143,7 @@ void DistributedDBStorageQuerySyncTest::SetUp(void)
     ASSERT_EQ(g_store->Open(property), E_OK);
 
     int erroCode = E_OK;
-    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection *>(g_store->GetDBConnection(erroCode));
+    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection*>(g_store->GetDBConnection(erroCode));
     ASSERT_NE(g_connection, nullptr);
     g_store->DecObjRef(g_store);
     EXPECT_EQ(erroCode, E_OK);
@@ -161,7 +159,7 @@ void DistributedDBStorageQuerySyncTest::SetUp(void)
     g_schemaStore = new (std::nothrow) SQLiteSingleVerNaturalStore;
     ASSERT_NE(g_schemaStore, nullptr);
     ASSERT_EQ(g_schemaStore->Open(property), E_OK);
-    g_schemaConnect = static_cast<SQLiteSingleVerNaturalStoreConnection *>(g_schemaStore->GetDBConnection(erroCode));
+    g_schemaConnect = static_cast<SQLiteSingleVerNaturalStoreConnection*>(g_schemaStore->GetDBConnection(erroCode));
     ASSERT_NE(g_schemaConnect, nullptr);
 
     std::vector<Entry> entries;
@@ -188,12 +186,12 @@ void DistributedDBStorageQuerySyncTest::TearDown(void)
 }
 
 /**
-  * @tc.name: GetSyncData001
-  * @tc.desc: To test the function of querying the data in the time stamp range in the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CRAKO
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetSyncData001
+ * @tc.desc: To test the function of querying the data in the time stamp range in the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CRAKO
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData001, TestSize.Level1)
 {
     /**
@@ -212,10 +210,10 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData001, TestSize.Level1
 
     Query query = Query::Select().PrefixKey(key);
     QueryObject queryObj(query);
-    DataSizeSpecInfo  specInfo = {4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE};
-    std::vector<SingleVerKvEntry *> entries;
+    DataSizeSpecInfo specInfo = { 4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE };
+    std::vector<SingleVerKvEntry*> entries;
     ContinueToken token = nullptr;
-    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange {}, specInfo, token, entries), E_OK);
     EXPECT_EQ(entries.size(), 1UL);
     ReleaseKvEntries(entries);
 
@@ -223,7 +221,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData001, TestSize.Level1
     keyOther.push_back('1');
     g_store->ReleaseContinueToken(token);
     EXPECT_EQ(g_connection->Put(option, keyOther, value), E_OK);
-    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange {}, specInfo, token, entries), E_OK);
     EXPECT_EQ(entries.size(), 2UL);
     ReleaseKvEntries(entries);
     g_store->ReleaseContinueToken(token);
@@ -242,9 +240,9 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData002, TestSize.Level1
      * @tc.steps: step1. Put k1 k2. k1's timestamp is 0 and k2's timestamp is INT64_MAX-1.
      * @tc.expected: step1. Put k1 k2 successfully.
      */
-    DataItem data1{KEY1, VALUE1, 0, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID};
-    DataItem data2{KEY2, VALUE2, INT64_MAX - 1, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID};
-    EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vector{data1, data2}, REMOTE_DEVICE_ID), E_OK);
+    DataItem data1 { KEY1, VALUE1, 0, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID };
+    DataItem data2 { KEY2, VALUE2, INT64_MAX - 1, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID };
+    EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vector { data1, data2 }, REMOTE_DEVICE_ID), E_OK);
 
     /**
      * @tc.steps: step2. Get k1 k2. SyncTimeRange is default(all time range).
@@ -252,10 +250,10 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData002, TestSize.Level1
      */
     Query query = Query::Select().PrefixKey(PREFIX_KEY);
     QueryObject queryObj(query);
-    DataSizeSpecInfo  specInfo = {4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE};
-    std::vector<SingleVerKvEntry *> entries;
+    DataSizeSpecInfo specInfo = { 4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE };
+    std::vector<SingleVerKvEntry*> entries;
     ContinueToken token = nullptr;
-    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange {}, specInfo, token, entries), E_OK);
     EXPECT_EQ(entries.size(), 2UL);
     ReleaseKvEntries(entries);
     g_store->ReleaseContinueToken(token);
@@ -265,15 +263,14 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData002, TestSize.Level1
      * @tc.expected: step3. Put k3.
      */
     auto time3 = static_cast<Timestamp>(DistributedDBToolsUnitTest::GetRandInt64(0, g_store->GetCurrentTimestamp()));
-    DataItem data3{KEY3, VALUE3, time3, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID};
-    EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vector{data3}, REMOTE_DEVICE_ID), E_OK);
+    DataItem data3 { KEY3, VALUE3, time3, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID };
+    EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vector { data3 }, REMOTE_DEVICE_ID), E_OK);
 
     /**
      * @tc.steps: step4. Get k3. SyncTimeRange is between t3 and t3 + 1.
      * @tc.expected: step4. Get k3 successfully.
      */
-    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange{time3, 0, time3 + 1, 0},
-        specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange { time3, 0, time3 + 1, 0 }, specInfo, token, entries), E_OK);
     EXPECT_EQ(entries.size(), 1UL);
     ReleaseKvEntries(entries);
     g_store->ReleaseContinueToken(token);
@@ -282,17 +279,18 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData002, TestSize.Level1
      * @tc.steps: step5. Delete k1 k3.
      * @tc.expected: step5. Delete k1 k3 successfully.
      */
-    IOption option{ IOption::SYNC_DATA };
+    IOption option { IOption::SYNC_DATA };
     Timestamp deleteBeginTime = g_store->GetCurrentTimestamp();
-    g_connection->DeleteBatch(option, vector{KEY1, KEY3});
+    g_connection->DeleteBatch(option, vector { KEY1, KEY3 });
 
     /**
      * @tc.steps: step6. Get deleted data.
      * @tc.expected: step6. Get k1 k3.
      */
     Timestamp deleteEndTime = g_store->GetCurrentTimestamp();
-    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange{0, deleteBeginTime, 0, deleteEndTime}, specInfo, token,
-        entries), E_OK);
+    EXPECT_EQ(g_store->GetSyncData(
+                  queryObj, SyncTimeRange { 0, deleteBeginTime, 0, deleteEndTime }, specInfo, token, entries),
+        E_OK);
     EXPECT_EQ(entries.size(), 2UL);
     ReleaseKvEntries(entries);
     g_store->ReleaseContinueToken(token);
@@ -311,9 +309,9 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData004, TestSize.Level1
      * @tc.steps: step1. Put k1 k2. k1's timestamp is 0 and k2's timestamp is INT64_MAX-1.
      * @tc.expected: step1. Put k1 k2 successfully.
      */
-    DataItem data1{KEY1, VALUE1, 0, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID};
-    DataItem data2{KEY2, VALUE2, INT64_MAX - 1, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID};
-    EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vector{data1, data2}, REMOTE_DEVICE_ID), E_OK);
+    DataItem data1 { KEY1, VALUE1, 0, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID };
+    DataItem data2 { KEY2, VALUE2, INT64_MAX - 1, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID };
+    EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vector { data1, data2 }, REMOTE_DEVICE_ID), E_OK);
 
     /**
      * @tc.steps: step2. Get k1 k2. SyncTimeRange is default(all time range).
@@ -321,9 +319,9 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData004, TestSize.Level1
      */
     Query query = Query::Select().PrefixKey(PREFIX_KEY);
     QueryObject queryObj(query);
-    DataSizeSpecInfo  specInfo = {4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE};
-    std::vector<SingleVerKvEntry *> entries;
-    ContinueToken token = new (std::nothrow) SQLiteSingleVerContinueToken{SyncTimeRange{}, queryObj};
+    DataSizeSpecInfo specInfo = { 4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE };
+    std::vector<SingleVerKvEntry*> entries;
+    ContinueToken token = new (std::nothrow) SQLiteSingleVerContinueToken { SyncTimeRange {}, queryObj };
     EXPECT_EQ(g_store->GetSyncDataNext(entries, token, specInfo), E_OK);
     EXPECT_EQ(entries.size(), 2UL);
     ReleaseKvEntries(entries);
@@ -334,14 +332,14 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData004, TestSize.Level1
      * @tc.expected: step3. Put k3.
      */
     auto time3 = static_cast<Timestamp>(DistributedDBToolsUnitTest::GetRandInt64(0, g_store->GetCurrentTimestamp()));
-    DataItem data3{KEY3, VALUE3, time3, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID};
-    EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vector{data3}, REMOTE_DEVICE_ID), E_OK);
+    DataItem data3 { KEY3, VALUE3, time3, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID };
+    EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vector { data3 }, REMOTE_DEVICE_ID), E_OK);
 
     /**
      * @tc.steps: step4. Get k3. SyncTimeRange is between t3 and t3 + 1.
      * @tc.expected: step4. Get k3 successfully.
      */
-    token = new (std::nothrow) SQLiteSingleVerContinueToken{SyncTimeRange{time3, 0, time3 + 1}, queryObj};
+    token = new (std::nothrow) SQLiteSingleVerContinueToken { SyncTimeRange { time3, 0, time3 + 1 }, queryObj };
     EXPECT_EQ(g_store->GetSyncDataNext(entries, token, specInfo), E_OK);
     EXPECT_EQ(entries.size(), 1UL);
     ReleaseKvEntries(entries);
@@ -351,17 +349,17 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData004, TestSize.Level1
      * @tc.steps: step5. Delete k1 k3.
      * @tc.expected: step5. Delete k1 k3 successfully.
      */
-    IOption option{ IOption::SYNC_DATA };
+    IOption option { IOption::SYNC_DATA };
     Timestamp deleteBeginTime = g_store->GetCurrentTimestamp();
-    g_connection->DeleteBatch(option, vector{KEY1, KEY3});
+    g_connection->DeleteBatch(option, vector { KEY1, KEY3 });
 
     /**
      * @tc.steps: step6. Get deleted data.
      * @tc.expected: step6. Get k1 k3.
      */
     Timestamp deleteEndTime = g_store->GetCurrentTimestamp();
-    token = new (std::nothrow) SQLiteSingleVerContinueToken{SyncTimeRange{0, deleteBeginTime, 0, deleteEndTime},
-        queryObj};
+    token = new (std::nothrow)
+        SQLiteSingleVerContinueToken { SyncTimeRange { 0, deleteBeginTime, 0, deleteEndTime }, queryObj };
     EXPECT_EQ(g_store->GetSyncDataNext(entries, token, specInfo), E_OK);
     EXPECT_EQ(entries.size(), 2UL);
     ReleaseKvEntries(entries);
@@ -384,10 +382,10 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData006, TestSize.Level1
      */
     Query query = Query::Select().PrefixKey(PREFIX_KEY);
     QueryObject queryObj(query);
-    DataSizeSpecInfo  specInfo = {4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE};
-    std::vector<SingleVerKvEntry *> entries;
+    DataSizeSpecInfo specInfo = { 4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE };
+    std::vector<SingleVerKvEntry*> entries;
     ContinueToken token = nullptr;
-    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange {}, specInfo, token, entries), E_OK);
     EXPECT_TRUE(entries.empty());
     ReleaseKvEntries(entries);
     g_store->ReleaseContinueToken(token);
@@ -397,8 +395,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData006, TestSize.Level1
      * @tc.expected: step2. GetSyncData return E_INVALID_ARGS.
      */
     auto time = static_cast<Timestamp>(DistributedDBToolsUnitTest::GetRandInt64(0, INT64_MAX));
-    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange{time, 0, 0}, specInfo, token, entries),
-        -E_INVALID_ARGS);
+    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange { time, 0, 0 }, specInfo, token, entries), -E_INVALID_ARGS);
 }
 
 /**
@@ -418,7 +415,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData008, TestSize.Level1
     Key key;
     Value value;
     string str;
-    IOption option{ IOption::SYNC_DATA };
+    IOption option { IOption::SYNC_DATA };
 
     /**
      * @tc.steps: step1. Put MAX_ITEM_SIZE / 2 + 1 entries from k0 to k100.
@@ -432,7 +429,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData008, TestSize.Level1
         EXPECT_EQ(g_connection->Put(option, key, value), E_OK);
     }
 
-    DataItem item{key, value};
+    DataItem item { key, value };
     auto oneBlockSize = SQLiteSingleVerStorageExecutor::GetDataItemSerialSize(item, Parcel::GetAppendedLen());
 
     /**
@@ -449,10 +446,10 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData008, TestSize.Level1
     Query query = Query::Select().PrefixKey(PREFIX_KEY);
     QueryObject queryObj(query);
 
-    DataSizeSpecInfo  specInfo = {static_cast<uint32_t>((maxItemSize) * oneBlockSize), maxItemSize};
-    std::vector<SingleVerKvEntry *> entries;
+    DataSizeSpecInfo specInfo = { static_cast<uint32_t>((maxItemSize)*oneBlockSize), maxItemSize };
+    std::vector<SingleVerKvEntry*> entries;
     ContinueToken token = nullptr;
-    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange{}, specInfo, token, entries), -E_UNFINISHED);
+    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange {}, specInfo, token, entries), -E_UNFINISHED);
     EXPECT_EQ(entries.size(), 100UL);
     ReleaseKvEntries(entries);
     g_store->ReleaseContinueToken(token);
@@ -468,7 +465,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData008, TestSize.Level1
      * @tc.steps: step5. Get sync data when 99 query data and 2 deleted data exists in DB.
      * @tc.expected: step5. Get 99 query data and 2 deleted data.
      */
-    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange {}, specInfo, token, entries), E_OK);
     EXPECT_EQ(entries.size(), 101UL);
     ReleaseKvEntries(entries);
     g_store->ReleaseContinueToken(token);
@@ -490,7 +487,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData009, TestSize.Level2
     Key key;
     Value value;
     string str;
-    IOption option{ IOption::SYNC_DATA };
+    IOption option { IOption::SYNC_DATA };
     const uint64_t totalSize = 500; // 500 data in DB.
     for (unsigned i = 0; i < totalSize; i++) {
         str = "k" + to_string(i);
@@ -517,11 +514,11 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData009, TestSize.Level2
     QueryObject queryObj(query);
 
     uint64_t getSize = 0;
-    std::vector<SingleVerKvEntry *> entries;
+    std::vector<SingleVerKvEntry*> entries;
     const size_t maxItemSize = 100; // Get 100 data at most in one GetSyncData operation.
-    DataSizeSpecInfo  specInfo = {MTU_SIZE, maxItemSize};
+    DataSizeSpecInfo specInfo = { MTU_SIZE, maxItemSize };
     ContinueToken token = nullptr;
-    g_store->GetSyncData(queryObj, SyncTimeRange{}, specInfo, token, entries);
+    g_store->GetSyncData(queryObj, SyncTimeRange {}, specInfo, token, entries);
     getSize += entries.size();
     ReleaseKvEntries(entries);
 
@@ -547,7 +544,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData010, TestSize.Level1
      * @tc.steps: step1. Put 100 entries from k100 to k1.
      * @tc.expected: step1. Put data successfully.
      */
-    IOption option{ IOption::SYNC_DATA };
+    IOption option { IOption::SYNC_DATA };
     const uint64_t totalSize = 100; // 100 data in DB.
     for (unsigned i = totalSize; i > 0; i--) {
         string str = "k" + to_string(i);
@@ -565,11 +562,11 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData010, TestSize.Level1
     QueryObject queryObj(query);
 
     uint64_t getSize = 0;
-    std::vector<SingleVerKvEntry *> entries;
+    std::vector<SingleVerKvEntry*> entries;
     const size_t maxItemSize = 10; // Get 10 data at most in one GetSyncData operation.
-    DataSizeSpecInfo  specInfo = {MTU_SIZE, maxItemSize};
+    DataSizeSpecInfo specInfo = { MTU_SIZE, maxItemSize };
     ContinueToken token = nullptr;
-    g_store->GetSyncData(queryObj, SyncTimeRange{}, specInfo, token, entries);
+    g_store->GetSyncData(queryObj, SyncTimeRange {}, specInfo, token, entries);
     getSize += entries.size();
     ReleaseKvEntries(entries);
 
@@ -583,12 +580,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQuerySyncData010, TestSize.Level1
 }
 
 /**
-  * @tc.name: GetQueryID001
-  * @tc.desc: To test the function of generating query identity.
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: sunpeng
-  */
+ * @tc.name: GetQueryID001
+ * @tc.desc: To test the function of generating query identity.
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, GetQueryID001, TestSize.Level1)
 {
     /**
@@ -610,12 +607,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQueryID001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: GetQueryID002
-  * @tc.desc: To test the function of generating query identity.
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: sunpeng
-  */
+ * @tc.name: GetQueryID002
+ * @tc.desc: To test the function of generating query identity.
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, GetQueryID002, TestSize.Level1)
 {
     /**
@@ -662,21 +659,21 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQueryID002, TestSize.Level1)
     EXPECT_EQ(QuerySyncObject::DeSerializeData(readParcel, queryObj2), E_OK);
     LOGD("Query obj after serialize!");
 
-    DataSizeSpecInfo  specInfo = {4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE};
-    std::vector<SingleVerKvEntry *> entries;
+    DataSizeSpecInfo specInfo = { 4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE };
+    std::vector<SingleVerKvEntry*> entries;
     ContinueToken token = nullptr;
-    EXPECT_EQ(g_store->GetSyncData(queryObj2, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_store->GetSyncData(queryObj2, SyncTimeRange {}, specInfo, token, entries), E_OK);
     EXPECT_EQ(entries.size(), 3UL);
     SingleVerKvEntry::Release(entries);
 }
 
 /**
-  * @tc.name: GetQueryID003
-  * @tc.desc: To test the function of generating query identity ignore limit, orderby, suggestion.
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: sunpeng
-  */
+ * @tc.name: GetQueryID003
+ * @tc.desc: To test the function of generating query identity ignore limit, orderby, suggestion.
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, GetQueryID003, TestSize.Level1)
 {
     /**
@@ -707,12 +704,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, GetQueryID003, TestSize.Level1)
 }
 
 /**
-  * @tc.name: Serialize001
-  * @tc.desc: To test the function of querying the data after serialized and deserialized.
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: sunpeng
-  */
+ * @tc.name: Serialize001
+ * @tc.desc: To test the function of querying the data after serialized and deserialized.
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, Serialize001, TestSize.Level1)
 {
     /**
@@ -734,11 +731,11 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, Serialize001, TestSize.Level1)
      */
     Query query = Query::Select().PrefixKey(key);
     QueryObject queryObj(query);
-    DataSizeSpecInfo  specInfo = {4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE};
-    std::vector<SingleVerKvEntry *> entries;
+    DataSizeSpecInfo specInfo = { 4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE };
+    std::vector<SingleVerKvEntry*> entries;
     ContinueToken token = nullptr;
     LOGD("Ori query obj!");
-    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_store->GetSyncData(queryObj, SyncTimeRange {}, specInfo, token, entries), E_OK);
     EXPECT_EQ(entries.size(), 1UL);
     SingleVerKvEntry::Release(entries);
 
@@ -756,7 +753,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, Serialize001, TestSize.Level1)
     EXPECT_EQ(QuerySyncObject::DeSerializeData(readParcel, queryObj1), E_OK);
 
     LOGD("Query obj after serialize!");
-    EXPECT_EQ(g_store->GetSyncData(queryObj1, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_store->GetSyncData(queryObj1, SyncTimeRange {}, specInfo, token, entries), E_OK);
     EXPECT_EQ(entries.size(), 1UL);
     SingleVerKvEntry::Release(entries);
 
@@ -766,12 +763,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, Serialize001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: Serialize002
-  * @tc.desc: To test the function of serialized illegal query object.
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: sunpeng
-  */
+ * @tc.name: Serialize002
+ * @tc.desc: To test the function of serialized illegal query object.
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, Serialize002, TestSize.Level1)
 {
     /**
@@ -786,12 +783,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, Serialize002, TestSize.Level1)
 }
 
 /**
-  * @tc.name: DeSerialize001
-  * @tc.desc: To test the function of deserialized  illegal query object.
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: sunpeng
-  */
+ * @tc.name: DeSerialize001
+ * @tc.desc: To test the function of deserialized  illegal query object.
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, DeSerialize001, TestSize.Level1)
 {
     /**
@@ -825,12 +822,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, DeSerialize001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: DeSerialize002
-  * @tc.desc: Test deserialize with query node over limit
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: lianhuixxx
-  */
+ * @tc.name: DeSerialize002
+ * @tc.desc: Test deserialize with query node over limit
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: lianhuixxx
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, DeSerialize002, TestSize.Level1)
 {
     Query query = Query::Select().EqualTo("field_0", 0);
@@ -845,8 +842,8 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, DeSerialize002, TestSize.Level1)
     // fake query sync object with query node over limit
     std::list<QueryObjNode> queryObjNodes;
     for (int i = 0; i <= 258; i++) { // 258: over query node limit
-        queryObjNodes.push_back(QueryObjNode {QueryObjType::EQUALTO, "field_" + std::to_string(i),
-            QueryValueType::VALUE_TYPE_INTEGER, {}});
+        queryObjNodes.push_back(QueryObjNode {
+            QueryObjType::EQUALTO, "field_" + std::to_string(i), QueryValueType::VALUE_TYPE_INTEGER, {} });
     }
 
     QuerySyncObject querySync(queryObjNodes, {}, {});
@@ -860,12 +857,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, DeSerialize002, TestSize.Level1)
 }
 
 /**
-  * @tc.name: SameQueryObjectIdInDiffVer001
-  * @tc.desc: Same query object have same id in different version.
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: sunpeng
-  */
+ * @tc.name: SameQueryObjectIdInDiffVer001
+ * @tc.desc: Same query object have same id in different version.
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, SameQueryObjectIdInDiffVer001, TestSize.Level1)
 {
     /**
@@ -885,7 +882,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, SameQueryObjectIdInDiffVer001, TestS
     QuerySyncObject querySync3(query3);
     EXPECT_EQ(querySync3.GetIdentify(), "F2BAC2B53FE81F9928E5F8DCDF502F2419E8CEB5DFC157EEBDDB955A66C0148B");
 
-    vector<int> fieldValues{1, 1, 1};
+    vector<int> fieldValues { 1, 1, 1 };
     Query query4 = Query::Select().In("$.test", fieldValues);
     QuerySyncObject querySync4(query4);
     EXPECT_EQ(querySync4.GetIdentify(), "EEAECCD0E1A7217574ED3092C8DAA39469388FA1B8B7B210185B4257B785FE4D");
@@ -916,12 +913,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, SameQueryObjectIdInDiffVer001, TestS
 }
 
 /**
-  * @tc.name: querySyncByField
-  * @tc.desc: Test for illegal query conditions, use GetSyncData
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: sunpeng
-  */
+ * @tc.name: querySyncByField
+ * @tc.desc: Test for illegal query conditions, use GetSyncData
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, querySyncByField, TestSize.Level1)
 {
     Query queryInvalidField = Query::Select().EqualTo("$.field_name11", 1);
@@ -929,33 +926,35 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, querySyncByField, TestSize.Level1)
     Query queryAll = Query::Select();
     Query queryPrefixKeyLimit = Query::Select().PrefixKey({}).Limit(1, 0);
 
-    DataSizeSpecInfo  specInfo = {4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE};
-    std::vector<SingleVerKvEntry *> entries;
+    DataSizeSpecInfo specInfo = { 4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE };
+    std::vector<SingleVerKvEntry*> entries;
     ContinueToken token = nullptr;
 
     QueryObject queryObj(queryInvalidCombine);
-    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj, SyncTimeRange{}, specInfo, token, entries), -E_INVALID_QUERY_FORMAT);
+    EXPECT_EQ(
+        g_schemaStore->GetSyncData(queryObj, SyncTimeRange {}, specInfo, token, entries), -E_INVALID_QUERY_FORMAT);
 
     QueryObject queryObj2(queryAll);
-    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj2, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj2, SyncTimeRange {}, specInfo, token, entries), E_OK);
     EXPECT_EQ(entries.size(), 1UL);
     ReleaseKvEntries(entries);
 
     QueryObject queryObj1(queryInvalidField);
-    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj1, SyncTimeRange{}, specInfo, token, entries), -E_INVALID_QUERY_FIELD);
+    EXPECT_EQ(
+        g_schemaStore->GetSyncData(queryObj1, SyncTimeRange {}, specInfo, token, entries), -E_INVALID_QUERY_FIELD);
 
     QueryObject queryObj3(queryPrefixKeyLimit);
-    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj3, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj3, SyncTimeRange {}, specInfo, token, entries), E_OK);
     ReleaseKvEntries(entries);
 }
 
 /**
-  * @tc.name: IsQueryOnlyByKey
-  * @tc.desc: The test can correctly determine whether the value is used for query
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: sunpeng
-  */
+ * @tc.name: IsQueryOnlyByKey
+ * @tc.desc: The test can correctly determine whether the value is used for query
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, IsQueryOnlyByKey, TestSize.Level1)
 {
     Query queryAll = Query::Select();
@@ -989,20 +988,20 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, IsQueryOnlyByKey, TestSize.Level1)
 }
 
 /**
-  * @tc.name: MultiQueryParcel
-  * @tc.desc: Mix multiple conditions for simultaneous query can be serialize
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: sunpeng
-  */
+ * @tc.name: MultiQueryParcel
+ * @tc.desc: Mix multiple conditions for simultaneous query can be serialize
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, MultiQueryParcel, TestSize.Level1)
 {
     Query queryInvalidField = Query::Select().LessThan("$.field_name1", 1);
     Query queryInvalidCombine = Query::Select().EqualTo("$.field_name3", 1).BeginGroup();
     Query queryPrefixKeyLimit = Query::Select().PrefixKey({}).Limit(1, 0);
 
-    DataSizeSpecInfo  specInfo = {4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE};
-    std::vector<SingleVerKvEntry *> entries;
+    DataSizeSpecInfo specInfo = { 4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE };
+    std::vector<SingleVerKvEntry*> entries;
     ContinueToken token = nullptr;
 
     QuerySyncObject querySyncObj(queryInvalidField);
@@ -1012,7 +1011,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, MultiQueryParcel, TestSize.Level1)
     EXPECT_EQ(querySyncObj.SerializeData(writeParcel, SOFTWARE_VERSION_CURRENT), E_OK);
     QuerySyncObject queryObjAfterSer;
     EXPECT_EQ(QuerySyncObject::DeSerializeData(readParcel, queryObjAfterSer), E_OK);
-    EXPECT_EQ(g_schemaStore->GetSyncData(queryObjAfterSer, SyncTimeRange{}, specInfo, token, entries),
+    EXPECT_EQ(g_schemaStore->GetSyncData(queryObjAfterSer, SyncTimeRange {}, specInfo, token, entries),
         -E_INVALID_QUERY_FORMAT);
 
     QuerySyncObject querySyncObj1(queryInvalidCombine);
@@ -1022,7 +1021,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, MultiQueryParcel, TestSize.Level1)
     EXPECT_EQ(querySyncObj1.SerializeData(writeParcel1, SOFTWARE_VERSION_CURRENT), E_OK);
     QuerySyncObject queryObjAfterSer1;
     EXPECT_EQ(QuerySyncObject::DeSerializeData(readParcel1, queryObjAfterSer1), E_OK);
-    EXPECT_EQ(g_schemaStore->GetSyncData(queryObjAfterSer1, SyncTimeRange{}, specInfo, token, entries),
+    EXPECT_EQ(g_schemaStore->GetSyncData(queryObjAfterSer1, SyncTimeRange {}, specInfo, token, entries),
         -E_INVALID_QUERY_FORMAT);
 
     QuerySyncObject querySyncObj2(queryPrefixKeyLimit);
@@ -1032,20 +1031,18 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, MultiQueryParcel, TestSize.Level1)
     EXPECT_EQ(querySyncObj2.SerializeData(writeParcel2, SOFTWARE_VERSION_CURRENT), E_OK);
     QuerySyncObject queryObjAfterSer2;
     EXPECT_EQ(QuerySyncObject::DeSerializeData(readParcel2, queryObjAfterSer2), E_OK);
-    EXPECT_EQ(g_schemaStore->GetSyncData(queryObjAfterSer2, SyncTimeRange{}, specInfo, token, entries),
-        E_OK);
+    EXPECT_EQ(g_schemaStore->GetSyncData(queryObjAfterSer2, SyncTimeRange {}, specInfo, token, entries), E_OK);
     EXPECT_FALSE(entries.empty());
     ReleaseKvEntries(entries);
 }
 
-
 /**
-  * @tc.name: QueryParcel001
-  * @tc.desc: Query object should has same attribute(Limit, OrderBy) after deserialized
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: xulianhui
-  */
+ * @tc.name: QueryParcel001
+ * @tc.desc: Query object should has same attribute(Limit, OrderBy) after deserialized
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, QueryParcel001, TestSize.Level1)
 {
     Query query = Query::Select().OrderBy("$.field_name1").Limit(10, 5);
@@ -1067,12 +1064,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, QueryParcel001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: MultiQueryGetSyncData001
-  * @tc.desc: Mix multiple conditions for simultaneous query
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: sunpeng
-  */
+ * @tc.name: MultiQueryGetSyncData001
+ * @tc.desc: Mix multiple conditions for simultaneous query
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, MultiQueryGetSyncData001, TestSize.Level1)
 {
     Query query = Query::Select();
@@ -1082,43 +1079,43 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, MultiQueryGetSyncData001, TestSize.L
     Query query4 = Query::Select().PrefixKey({}).OrderBy("$.field_name6");
     Query query5 = Query::Select().PrefixKey({}).IsNull("field_name10");
 
-    DataSizeSpecInfo  specInfo = {4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE};
-    std::vector<SingleVerKvEntry *> entries;
+    DataSizeSpecInfo specInfo = { 4 * 1024 * 1024, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE };
+    std::vector<SingleVerKvEntry*> entries;
     ContinueToken token = nullptr;
 
     QueryObject queryObj(query);
-    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj, SyncTimeRange {}, specInfo, token, entries), E_OK);
     ReleaseKvEntries(entries);
 
     QueryObject queryObj1(query1);
-    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj1, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj1, SyncTimeRange {}, specInfo, token, entries), E_OK);
     EXPECT_EQ(entries.size(), 1UL);
     ReleaseKvEntries(entries);
 
     QueryObject queryObj2(query2);
-    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj2, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj2, SyncTimeRange {}, specInfo, token, entries), E_OK);
     ReleaseKvEntries(entries);
 
     QueryObject queryObj3(query3);
-    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj3, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj3, SyncTimeRange {}, specInfo, token, entries), E_OK);
     ReleaseKvEntries(entries);
 
     QueryObject queryObj4(query4);
-    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj4, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj4, SyncTimeRange {}, specInfo, token, entries), E_OK);
     ReleaseKvEntries(entries);
 
     QueryObject queryObj5(query5);
-    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj5, SyncTimeRange{}, specInfo, token, entries), E_OK);
+    EXPECT_EQ(g_schemaStore->GetSyncData(queryObj5, SyncTimeRange {}, specInfo, token, entries), E_OK);
     ReleaseKvEntries(entries);
 }
 
 /**
-  * @tc.name: QueryPredicateValidation001
-  * @tc.desc: check query object is query only by key and has orderBy or not
-  * @tc.type: FUNC
-  * @tc.require: AR000FN6G9
-  * @tc.author: xulianhui
-  */
+ * @tc.name: QueryPredicateValidation001
+ * @tc.desc: check query object is query only by key and has orderBy or not
+ * @tc.type: FUNC
+ * @tc.require: AR000FN6G9
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, QueryPredicateValidation001, TestSize.Level1)
 {
     /**
@@ -1150,12 +1147,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, QueryPredicateValidation001, TestSiz
 }
 
 /**
-  * @tc.name: RelationalQuerySyncTest001
-  * @tc.desc: Test querySyncObject serialize with table name is specified
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: xulianhui
-  */
+ * @tc.name: RelationalQuerySyncTest001
+ * @tc.desc: Test querySyncObject serialize with table name is specified
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, RelationalQuerySyncTest001, TestSize.Level1)
 {
     /**
@@ -1185,12 +1182,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, RelationalQuerySyncTest001, TestSize
 }
 
 /**
-  * @tc.name: RelationalQuerySyncTest002
-  * @tc.desc: Test querySyncObject with different table name has different identity
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: xulianhui
-  */
+ * @tc.name: RelationalQuerySyncTest002
+ * @tc.desc: Test querySyncObject with different table name has different identity
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: xulianhui
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, RelationalQuerySyncTest002, TestSize.Level1)
 {
     Query query1 = Query::Select("Relational_table1").EqualTo("field1", "abc");
@@ -1215,7 +1212,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, RelationalQuerySyncTest002, TestSize
  */
 HWTEST_F(DistributedDBStorageQuerySyncTest, SerializeAndDeserializeForVer1, TestSize.Level1)
 {
-    Query qeury1 = Query::Select("table1").EqualTo("field1", "abc").InKeys({KEY_1, KEY_2, KEY_3});
+    Query qeury1 = Query::Select("table1").EqualTo("field1", "abc").InKeys({ KEY_1, KEY_2, KEY_3 });
     QuerySyncObject obj1(qeury1);
 
     /**
@@ -1255,7 +1252,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, MultiInkeys1, TestSize.Level1)
     /**
      * @tc.steps:step1. Create an invalid query, with multiple inkeys.
      */
-    Query query = Query::Select().InKeys({KEY_1, KEY_2}).InKeys({KEY_3});
+    Query query = Query::Select().InKeys({ KEY_1, KEY_2 }).InKeys({ KEY_3 });
 
     /**
      * @tc.steps:step2. Get data.
@@ -1268,12 +1265,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, MultiInkeys1, TestSize.Level1)
 }
 
 /**
-  * @tc.name: QueryObject001
-  * @tc.desc: Parse query object when node is empty
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: QueryObject001
+ * @tc.desc: Parse query object when node is empty
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, QueryObject001, TestSize.Level1)
 {
     std::list<QueryObjNode> nodes;
@@ -1286,12 +1283,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, QueryObject001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: QueryObject002
-  * @tc.desc: Serialize query sync object when node is empty
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: QueryObject002
+ * @tc.desc: Serialize query sync object when node is empty
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, QueryObject002, TestSize.Level1)
 {
     /**
@@ -1312,7 +1309,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, QueryObject002, TestSize.Level1)
      * @tc.steps:step2. Serialize data when node is empty
      * @tc.expected: -E_INVALID_QUERY_FORMAT
      */
-    EXPECT_EQ(querySyncObj1.CalculateParcelLen(SOFTWARE_VERSION_CURRENT - 1), (uint32_t) 0);
+    EXPECT_EQ(querySyncObj1.CalculateParcelLen(SOFTWARE_VERSION_CURRENT - 1), (uint32_t)0);
     EXPECT_EQ(querySyncObj1.SerializeData(parcel, 0), -E_INVALID_QUERY_FORMAT);
 
     /**
@@ -1326,12 +1323,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, QueryObject002, TestSize.Level1)
 }
 
 /**
-  * @tc.name: QueryObject003
-  * @tc.desc: Test DeSerializeData under error Parcel buffer
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: QueryObject003
+ * @tc.desc: Test DeSerializeData under error Parcel buffer
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, QueryObject003, TestSize.Level1)
 {
     /**
@@ -1374,12 +1371,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, QueryObject003, TestSize.Level1)
 }
 
 /**
-  * @tc.name: QueryObject004
-  * @tc.desc: Put sync data under error condition
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: QueryObject004
+ * @tc.desc: Put sync data under error condition
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, QueryObject004, TestSize.Level1)
 {
     /**
@@ -1388,7 +1385,7 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, QueryObject004, TestSize.Level1)
      */
     Query query1 = Query::Select("Relational_table").EqualTo("field1", "abc");
     QuerySyncObject obj1(query1);
-    std::vector<SingleVerKvEntry *> entry;
+    std::vector<SingleVerKvEntry*> entry;
     std::string deviceName = "";
     std::unique_ptr<SQLiteSingleVerNaturalStore> errStore = std::make_unique<SQLiteSingleVerNaturalStore>();
     EXPECT_EQ(errStore->PutSyncDataWithQuery(obj1, entry, deviceName), -E_INVALID_DB);
@@ -1409,12 +1406,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, QueryObject004, TestSize.Level1)
 }
 
 /**
-  * @tc.name: QueryObject005
-  * @tc.desc: Set engine state to cache and then put sync data
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: QueryObject005
+ * @tc.desc: Set engine state to cache and then put sync data
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageQuerySyncTest, QueryObject005, TestSize.Level1)
 {
     KvDBProperties property;
@@ -1425,12 +1422,12 @@ HWTEST_F(DistributedDBStorageQuerySyncTest, QueryObject005, TestSize.Level1)
     property.SetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::SINGLE_VER_TYPE_SQLITE);
     property.SetIntProp(KvDBProperties::CONFLICT_RESOLVE_POLICY, ConflictResolvePolicy::DEVICE_COLLABORATION);
     int errCode = E_OK;
-    SQLiteSingleVerStorageEngine *storageEngine =
-        static_cast<SQLiteSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(property, errCode));
+    SQLiteSingleVerStorageEngine* storageEngine =
+        static_cast<SQLiteSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(property, errCode));
     ASSERT_EQ(errCode, E_OK);
     ASSERT_NE(storageEngine, nullptr);
     storageEngine->SetEngineState(EngineState::CACHEDB);
-    DataItem data1{KEY1, VALUE1, 0, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID};
-    EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vector{data1}, REMOTE_DEVICE_ID), -1);
+    DataItem data1 { KEY1, VALUE1, 0, DataItem::LOCAL_FLAG, REMOTE_DEVICE_ID };
+    EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vector { data1 }, REMOTE_DEVICE_ID), -1);
     storageEngine->Release();
 }

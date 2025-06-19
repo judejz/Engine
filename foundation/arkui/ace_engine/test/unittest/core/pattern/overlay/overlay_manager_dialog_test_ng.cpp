@@ -275,7 +275,7 @@ HWTEST_F(OverlayManagerDialogTestNg, DialogTest001, TestSize.Level1)
     /**
      * @tc.steps: step5. call ShowDateDialog.
      * @tc.expected: dateDialogNode is created successfully
-    */
+     */
     overlayManager->ShowDateDialog(
         dialogProperties, datePickerSettingData, dialogEvent, dialogCancelEvent, dialogLifeCycleEvent);
     EXPECT_EQ(overlayManager->dialogMap_.size(), 1);
@@ -474,18 +474,16 @@ HWTEST_F(OverlayManagerDialogTestNg, DialogTest004, TestSize.Level1)
      */
     TextPickerSettingData textPickerSettingData;
     textPickerSettingData.properties = datePickerSettingData.properties;
-    textPickerSettingData.options = {
-        {{"jiangsu"}, {
-            {{"suzhou"}, {
-                {{"wujiang"}, {}},
-                {{"kunshan"}, {}},
-            }},
-            {{"nanjing"}, {
-                {{"xixia"}, {}},
-            }}
-        }}};
-    overlayManager->ShowTextDialog(dialogProperties, textPickerSettingData, dialogEvent, dialogCancelEvent,
-        dialogLifeCycleEvent);
+    textPickerSettingData.options = { { { "jiangsu" }, { { { "suzhou" },
+                                                             {
+                                                                 { { "wujiang" }, {} },
+                                                                 { { "kunshan" }, {} },
+                                                             } },
+                                                           { { "nanjing" }, {
+                                                                                { { "xixia" }, {} },
+                                                                            } } } } };
+    overlayManager->ShowTextDialog(
+        dialogProperties, textPickerSettingData, dialogEvent, dialogCancelEvent, dialogLifeCycleEvent);
     EXPECT_EQ(overlayManager->dialogMap_.size(), 2);
 }
 /**
@@ -555,10 +553,9 @@ HWTEST_F(OverlayManagerDialogTestNg, DialogTest005, TestSize.Level1)
      */
     TextPickerSettingData textPickerSettingData;
     textPickerSettingData.properties = datePickerSettingData.properties;
-    textPickerSettingData.options = {
-        {{"jiangsu"}, {}}};
-    overlayManager->ShowTextDialog(dialogProperties, textPickerSettingData, dialogEvent, dialogCancelEvent,
-        dialogLifeCycleEvent);
+    textPickerSettingData.options = { { { "jiangsu" }, {} } };
+    overlayManager->ShowTextDialog(
+        dialogProperties, textPickerSettingData, dialogEvent, dialogCancelEvent, dialogLifeCycleEvent);
     EXPECT_EQ(overlayManager->dialogMap_.size(), 2);
 }
 /**
@@ -597,7 +594,7 @@ HWTEST_F(OverlayManagerDialogTestNg, DialogTest006, TestSize.Level1)
     /**
      * @tc.steps: step2. create overlayManager and call ShowDateDialog.
      * @tc.expected: dateDialogNode is created successfully
-    */
+     */
     auto overlayManager = AceType::MakeRefPtr<OverlayManager>(rootNode);
     overlayManager->ShowDateDialog(
         dialogProperties, datePickerSettingData, dialogEvent, dialogCancelEvent, dialogLifeCycleEvent);
@@ -634,8 +631,7 @@ HWTEST_F(OverlayManagerDialogTestNg, DialogTest006, TestSize.Level1)
      */
     TextPickerSettingData textPickerSettingData;
     textPickerSettingData.properties = datePickerSettingData.properties;
-    textPickerSettingData.options = {
-        {{"jiangsu"}, {}}};
+    textPickerSettingData.options = { { { "jiangsu" }, {} } };
     overlayManager->ShowTextDialog(
         dialogProperties, textPickerSettingData, dialogEvent, dialogCancelEvent, dialogLifeCycleEvent);
     EXPECT_EQ(overlayManager->dialogMap_.size(), 1);
@@ -834,8 +830,7 @@ HWTEST_F(OverlayManagerDialogTestNg, DialogTest009, TestSize.Level1)
      */
     TextPickerSettingData textPickerSettingData;
     textPickerSettingData.properties = datePickerSettingData.properties;
-    textPickerSettingData.options = {
-        {{"jiangsu"}, {}}};
+    textPickerSettingData.options = { { { "jiangsu" }, {} } };
     overlayManager->ShowTextDialog(
         dialogProperties, textPickerSettingData, dialogEvent, dialogCancelEvent, dialogLifeCycleEvent);
     EXPECT_EQ(overlayManager->dialogMap_.size(), 3);
@@ -1486,12 +1481,12 @@ HWTEST_F(OverlayManagerDialogTestNg, DismissDialogTest012, TestSize.Level1)
     /**
      * @tc.steps: step2. create dialog content node.
      */
-    auto contentNode = FrameNode::CreateFrameNode(
-        V2::COLUMN_ETS_TAG, 2, AceType::MakeRefPtr<LinearLayoutPattern>(true));
+    auto contentNode =
+        FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG, 2, AceType::MakeRefPtr<LinearLayoutPattern>(true));
     DialogProperties dialogParam;
     dialogParam.contentNode = contentNode;
-    auto contentNodeNew = FrameNode::CreateFrameNode(
-        V2::COLUMN_ETS_TAG, 3, AceType::MakeRefPtr<LinearLayoutPattern>(true));
+    auto contentNodeNew =
+        FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG, 3, AceType::MakeRefPtr<LinearLayoutPattern>(true));
     DialogProperties dialogParamNew;
     dialogParamNew.contentNode = contentNodeNew;
 
@@ -1499,16 +1494,12 @@ HWTEST_F(OverlayManagerDialogTestNg, DismissDialogTest012, TestSize.Level1)
      * @tc.steps: step3. call OpenCustomDialog for contentNode.
      * @tc.expected: OpenCustomDialog succeed and dialog of contentNode is in the dialogMap_.
      */
-    auto openCallbackFst = [](int32_t errorCode) {
-        EXPECT_EQ(errorCode, ERROR_CODE_NO_ERROR);
-    };
+    auto openCallbackFst = [](int32_t errorCode) { EXPECT_EQ(errorCode, ERROR_CODE_NO_ERROR); };
     overlayManager->OpenCustomDialog(dialogParam, openCallbackFst);
     EXPECT_EQ(overlayManager->dialogMap_.size(), 5);
     auto dialogNode = overlayManager->GetDialogNodeWithExistContent(contentNode);
     EXPECT_NE(dialogNode, nullptr);
-    auto openCallbackSnd = [](int32_t errorCode) {
-        EXPECT_EQ(errorCode, ERROR_CODE_DIALOG_CONTENT_ALREADY_EXIST);
-    };
+    auto openCallbackSnd = [](int32_t errorCode) { EXPECT_EQ(errorCode, ERROR_CODE_DIALOG_CONTENT_ALREADY_EXIST); };
     overlayManager->OpenCustomDialog(dialogParam, openCallbackSnd);
     EXPECT_EQ(overlayManager->dialogMap_.size(), 5);
 

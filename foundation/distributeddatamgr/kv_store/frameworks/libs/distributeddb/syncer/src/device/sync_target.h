@@ -40,10 +40,10 @@ public:
     int GetMode() const override;
 
     // Set a SyncOperation
-    void SetSyncOperation(SyncOperation *operation) override;
+    void SetSyncOperation(SyncOperation* operation) override;
 
     // Get a SyncOperation
-    void GetSyncOperation(SyncOperation *&operation) const override;
+    void GetSyncOperation(SyncOperation*& operation) const override;
 
     // Is this target is an auto sync
     bool IsAutoSync() const override;
@@ -51,7 +51,7 @@ public:
     uint32_t GetResponseSessionId() const override;
 
 protected:
-    SyncOperation *operation_;
+    SyncOperation* operation_;
     int taskType_; // sync task or response task;
     int mode_;
 };

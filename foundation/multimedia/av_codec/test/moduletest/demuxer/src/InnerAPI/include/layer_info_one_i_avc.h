@@ -399,4 +399,4 @@ auto FrameLayerInfoOneIAvc = R"([
     {"frameId": 371, "dts": 12300000, "layer": 0, "discardable": true}
 ])"_json;
 
-#endif //LAYER_INFO_ONE_I_AVC_H
+#endif // LAYER_INFO_ONE_I_AVC_H

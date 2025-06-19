@@ -33,9 +33,10 @@ const std::string TEST_TEXT[] = {
 };
 
 const std::map<std::string, std::string> CODE_MAP = {
-    {"abcde", "YWJjZGU="},
-    {"测试加密解密", "5rWL6K+V5Yqg5a+G6Kej5a+G"},
-    {"\\C6y\\83u\\F9C\\8As\\C8\\D1j.\\CFi\\83\\E2#Z:", "XEM2eVw4M3VcRjlDXDhBcxtcQzhcRDFqLlxDRmkeXDgzElxFMiNaETo="},
+    { "abcde", "YWJjZGU=" },
+    { "测试加密解密", "5rWL6K+V5Yqg5a+G6Kej5a+G" },
+    { "\\C6y\\83u\\F9C\\8As\\C8\\D1j.\\CFi\\83\\E2#Z:",
+        "XEM2eVw4M3VcRjlDXDhBcxtcQzhcRDFqLlxDRmkeXDgzElxFMiNaETo=" },
 };
 } // namespace
 
@@ -52,11 +53,11 @@ public:
 
 HWTEST_F(Base64Test, EncodeAndDecodeTest, TestSize.Level1)
 {
-    for (const auto &str : TEST_TEXT) {
+    for (const auto& str : TEST_TEXT) {
         EXPECT_EQ(Decode(Encode(str)), str);
     }
 
-    for (const auto &test : CODE_MAP) {
+    for (const auto& test : CODE_MAP) {
         EXPECT_EQ(Encode(test.first), test.second);
         EXPECT_EQ(Decode(test.second), test.first);
     }

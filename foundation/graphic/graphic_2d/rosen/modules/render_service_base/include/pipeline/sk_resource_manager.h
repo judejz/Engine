@@ -28,8 +28,7 @@ namespace OHOS::Rosen {
 
 #if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
 struct SharedTextureContext {
-    SharedTextureContext(std::shared_ptr<Drawing::Image> sharedImage)
-        : sharedImage_(sharedImage) {}
+    SharedTextureContext(std::shared_ptr<Drawing::Image> sharedImage) : sharedImage_(sharedImage) {}
 
 private:
     std::shared_ptr<Drawing::Image> sharedImage_;
@@ -39,7 +38,7 @@ private:
 class RSB_EXPORT SKResourceManager final {
 public:
     static SKResourceManager& Instance();
-    void HoldResource(const std::shared_ptr<Drawing::Image> &img);
+    void HoldResource(const std::shared_ptr<Drawing::Image>& img);
     void HoldResource(std::shared_ptr<Drawing::Surface> surface);
     void ReleaseResource();
 #if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
@@ -53,5 +52,5 @@ private:
     std::map<pid_t, std::shared_ptr<Drawing::ResourceHolder>> images_;
     std::map<pid_t, std::list<std::shared_ptr<Drawing::Surface>>> skSurfaces_;
 };
-} // OHOS::Rosen
+} // namespace OHOS::Rosen
 #endif // SK_RESOURCE_MANAGER_H

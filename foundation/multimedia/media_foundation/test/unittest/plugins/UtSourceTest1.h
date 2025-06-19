@@ -23,17 +23,15 @@ namespace Media {
 namespace Plugin {
 class UtSourceTest1 : public SourcePlugin {
 public:
-    explicit UtSourceTest1(std::string name) : SourcePlugin(std::move(name))
-    {
-    }
+    explicit UtSourceTest1(std::string name) : SourcePlugin(std::move(name)) {}
 
     ~UtSourceTest1() override = default;
 
     Status SetSource(std::shared_ptr<MediaSource> source) override;
 
-    Status Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen) override;
+    Status Read(std::shared_ptr<Buffer>& buffer, size_t expectedLen) override;
 
-    Status GetSize(uint64_t &size) override;
+    Status GetSize(uint64_t& size) override;
 
     Status IsSeekable(bool& seekable);
 

@@ -73,8 +73,10 @@ void RectFuzzTest001(const uint8_t* data, size_t size)
     rect1.Contains(rect2);
     rect1.Join(rect2);
     rect1.ToString();
-    if (rect1 == rect2) {}
-    if (rect1 != rect2) {}
+    if (rect1 == rect2) {
+    }
+    if (rect1 != rect2) {
+    }
 }
 
 void RectFuzzTest002(const uint8_t* data, size_t size)
@@ -111,8 +113,10 @@ void RectFuzzTest002(const uint8_t* data, size_t size)
     rectf.Intersect(rectf1);
     rectf.Join(rectf1);
 
-    if (rectf == rectf1) {}
-    if (rectf != rectf1) {}
+    if (rectf == rectf1) {
+    }
+    if (rectf != rectf1) {
+    }
 }
 
 void RectFuzzTest003(const uint8_t* data, size_t size)
@@ -147,6 +151,6 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::Rosen::Drawing::RectFuzzTest001(data, size);
     OHOS::Rosen::Drawing::RectFuzzTest002(data, size);
     OHOS::Rosen::Drawing::RectFuzzTest003(data, size);
-    
+
     return 0;
 }

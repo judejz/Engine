@@ -36,14 +36,14 @@ constexpr int32_t DEFAULT_INVAL_VALUE = -1;
 
 class Want {
 public:
-    Want &SetElementName(const std::string &deviceId, const std::string &bundleName,
-        const std::string &abilityName, const std::string &moduleName = "");
-    Want &SetAction(const std::string &action);
-    Want &SetUri(const std::string &uri);
-    Want &SetType(const std::string &type);
-    Want &AddEntity(const std::string &entity);
+    Want& SetElementName(const std::string& deviceId, const std::string& bundleName, const std::string& abilityName,
+        const std::string& moduleName = "");
+    Want& SetAction(const std::string& action);
+    Want& SetUri(const std::string& uri);
+    Want& SetType(const std::string& type);
+    Want& AddEntity(const std::string& entity);
     // Note: We use different SetParam() signature for test
-    Want &SetParam(const std::string &key, const std::string &value);
+    Want& SetParam(const std::string& key, const std::string& value);
 
     std::string bundleName_;
     std::string abilityName_;
@@ -65,15 +65,15 @@ public:
     }
     virtual ~AbilityManagerClient() {}
     static std::shared_ptr<AbilityManagerClient> GetInstance();
-    ErrCode StartAbility(const Want &want, int32_t requestCode = DEFAULT_INVAL_VALUE,
-                         int32_t userId = DEFAULT_INVAL_VALUE);
-    ErrCode StartExtensionAbility(const Want &want, sptr<IRemoteObject> callerToken);
-    void SetCallback(void (*cb)(const Want &want, ErrCode err));
+    ErrCode StartAbility(
+        const Want& want, int32_t requestCode = DEFAULT_INVAL_VALUE, int32_t userId = DEFAULT_INVAL_VALUE);
+    ErrCode StartExtensionAbility(const Want& want, sptr<IRemoteObject> callerToken);
+    void SetCallback(void (*cb)(const Want& want, ErrCode err));
     void SetErrCode(ErrCode err);
 
 private:
     static std::shared_ptr<AbilityManagerClient> instance_;
-    void (*callback_)(const Want &want, ErrCode err);
+    void (*callback_)(const Want& want, ErrCode err);
     ErrCode err_;
 };
 
@@ -93,7 +93,7 @@ public:
      */
     static const std::string COMMON_EVENT_SCREEN_ON;
 
-	/**
+    /**
      * Indicates the action of a common event that the screen lock.
      * This is a protected common event that can only be sent by system.
      */
@@ -104,10 +104,11 @@ public:
      * This is a protected common event that can only be sent by system.
      */
     static const std::string COMMON_EVENT_SCREEN_UNLOCKED;
+
 public:
     CommonEventSupport();
     virtual ~CommonEventSupport();
 };
-}  // namespace EventFwk
+} // namespace EventFwk
 } // namespace OHOS
 #endif // ABILITY_MANAGER_CLIENT_STUB_H

@@ -162,8 +162,9 @@ void NavigationGroupNode::UpdateNavDestinationNodeWithoutMarkDirty(const RefPtr<
         const auto& childNode = navDestinationNodes[index];
         const auto& uiNode = childNode.second;
         auto navDestination = AceType::DynamicCast<NavDestinationGroupNode>(GetNavDestinationNode(uiNode));
-        hasChanged = (UpdateNavDestinationVisibility(navDestination, remainChild, index,
-            navDestinationNodes.size(), preLastStandardNode) || hasChanged);
+        hasChanged = (UpdateNavDestinationVisibility(
+                          navDestination, remainChild, index, navDestinationNodes.size(), preLastStandardNode) ||
+                      hasChanged);
     }
 
     RemoveRedundantNavDestination(
@@ -233,8 +234,8 @@ void NavigationGroupNode::RemoveRedundantNavDestination(RefPtr<FrameNode>& navig
     while (slot + removeSize + animatingSize < static_cast<int32_t>(navigationContentNode->GetChildren().size())) {
         // delete useless nodes that are not at the top
         int32_t candidateIndex = static_cast<int32_t>(navigationContentNode->GetChildren().size()) - 1 - animatingSize;
-        auto navDestination = AceType::DynamicCast<NavDestinationGroupNode>(
-            navigationContentNode->GetChildAtIndex(candidateIndex));
+        auto navDestination =
+            AceType::DynamicCast<NavDestinationGroupNode>(navigationContentNode->GetChildAtIndex(candidateIndex));
         if (!navDestination) {
             navigationContentNode->RemoveChildAtIndex(candidateIndex);
             hasChanged = true;
@@ -334,8 +335,8 @@ RefPtr<UINode> NavigationGroupNode::GetNavDestinationNode(RefPtr<UINode> uiNode)
         }
     }
     CHECK_NULL_RETURN(uiNode, nullptr);
-    TAG_LOGI(AceLogTag::ACE_NAVIGATION, "get navDestination node failed: id: %{public}d, %{public}s",
-        uiNode->GetId(), uiNode->GetTag().c_str());
+    TAG_LOGI(AceLogTag::ACE_NAVIGATION, "get navDestination node failed: id: %{public}d, %{public}s", uiNode->GetId(),
+        uiNode->GetTag().c_str());
     return nullptr;
 }
 
@@ -474,8 +475,8 @@ bool NavigationGroupNode::HandleBack(const RefPtr<FrameNode>& node, bool isLastC
     return true;
 }
 
-void NavigationGroupNode::TransitionWithPop(const RefPtr<FrameNode>& preNode, const RefPtr<FrameNode>& curNode,
-    bool isNavBar)
+void NavigationGroupNode::TransitionWithPop(
+    const RefPtr<FrameNode>& preNode, const RefPtr<FrameNode>& curNode, bool isNavBar)
 {
     CHECK_NULL_VOID(preNode);
 
@@ -498,62 +499,62 @@ void NavigationGroupNode::TransitionWithPop(const RefPtr<FrameNode>& preNode, co
     /* create animation finish callback */
     CleanPopAnimations();
     AnimationFinishCallback callback = [weakPreNode = WeakPtr<NavDestinationGroupNode>(preNavDestination),
-        weakPreTitle = WeakPtr<TitleBarNode>(preTitleNode),
-        weakPreBackIcon = WeakPtr<FrameNode>(preBackIcon),
-        weakNavigation = WeakClaim(this)] {
-            TAG_LOGI(AceLogTag::ACE_NAVIGATION, "navigation pop animation end");
-            PerfMonitor::GetPerfMonitor()->End(PerfConstants::ABILITY_OR_PAGE_SWITCH, true);
-            auto navigation = weakNavigation.Upgrade();
-            auto backIcon = weakPreBackIcon.Upgrade();
-            if (navigation) {
-                navigation->isOnAnimation_ = false;
-                navigation->OnAccessibilityEvent(AccessibilityEventType::PAGE_CHANGE);
-                navigation->CleanPopAnimations();
-            }
+                                           weakPreTitle = WeakPtr<TitleBarNode>(preTitleNode),
+                                           weakPreBackIcon = WeakPtr<FrameNode>(preBackIcon),
+                                           weakNavigation = WeakClaim(this)] {
+        TAG_LOGI(AceLogTag::ACE_NAVIGATION, "navigation pop animation end");
+        PerfMonitor::GetPerfMonitor()->End(PerfConstants::ABILITY_OR_PAGE_SWITCH, true);
+        auto navigation = weakNavigation.Upgrade();
+        auto backIcon = weakPreBackIcon.Upgrade();
+        if (navigation) {
+            navigation->isOnAnimation_ = false;
+            navigation->OnAccessibilityEvent(AccessibilityEventType::PAGE_CHANGE);
+            navigation->CleanPopAnimations();
+        }
 
-            auto preNavDesNode = weakPreNode.Upgrade();
-            CHECK_NULL_VOID(preNavDesNode);
-            if (preNavDesNode->GetTransitionType() != PageTransitionType::EXIT_POP) {
-                // has another transition, just return
-                TAG_LOGW(AceLogTag::ACE_NAVIGATION, "preNavDesNode has another transition");
-                return;
-            }
-            auto preNavDesPattern = preNavDesNode->GetPattern<NavDestinationPattern>();
-            CHECK_NULL_VOID(preNavDesPattern);
-            // NavRouter will restore the preNavDesNode and needs to set the initial state after the animation ends.
-            auto shallowBuilder = preNavDesPattern->GetShallowBuilder();
-            if (shallowBuilder && !preNavDesNode->IsCacheNode()) {
-                shallowBuilder->MarkIsExecuteDeepRenderDone(false);
-            }
-            preNavDesNode->SetIsOnAnimation(false);
-            preNavDesNode->GetEventHub<EventHub>()->SetEnabledInternal(true);
-            preNavDesNode->GetRenderContext()->ClipWithRRect(RectF(0.0f, 0.0f, REMOVE_CLIP_SIZE, REMOVE_CLIP_SIZE),
-                RadiusF(EdgeF(0.0f, 0.0f)));
-            preNavDesNode->GetRenderContext()->UpdateTranslateInXY({ 0.0f, 0.0f });
-            auto preTitleNode = weakPreTitle.Upgrade();
-            if (preTitleNode) {
-                preTitleNode->GetRenderContext()->UpdateTranslateInXY({ 0.0f, 0.0f });
-                preTitleNode->GetRenderContext()->SetOpacity(1.0);
-            }
-            if (!preNavDesNode->IsCacheNode() && preNavDesNode->GetContentNode()) {
-                preNavDesNode->GetContentNode()->Clean();
-            }
-            if (backIcon)  {
-                backIcon->GetRenderContext()->SetOpacity(1.0);
-            }
-            auto parent = preNavDesNode->GetParent();
-            CHECK_NULL_VOID(parent);
-            parent->RemoveChild(preNavDesNode);
-            auto context = PipelineContext::GetCurrentContext();
-            CHECK_NULL_VOID(context);
-            context->MarkNeedFlushMouseEvent();
-            parent->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-        };
+        auto preNavDesNode = weakPreNode.Upgrade();
+        CHECK_NULL_VOID(preNavDesNode);
+        if (preNavDesNode->GetTransitionType() != PageTransitionType::EXIT_POP) {
+            // has another transition, just return
+            TAG_LOGW(AceLogTag::ACE_NAVIGATION, "preNavDesNode has another transition");
+            return;
+        }
+        auto preNavDesPattern = preNavDesNode->GetPattern<NavDestinationPattern>();
+        CHECK_NULL_VOID(preNavDesPattern);
+        // NavRouter will restore the preNavDesNode and needs to set the initial state after the animation ends.
+        auto shallowBuilder = preNavDesPattern->GetShallowBuilder();
+        if (shallowBuilder && !preNavDesNode->IsCacheNode()) {
+            shallowBuilder->MarkIsExecuteDeepRenderDone(false);
+        }
+        preNavDesNode->SetIsOnAnimation(false);
+        preNavDesNode->GetEventHub<EventHub>()->SetEnabledInternal(true);
+        preNavDesNode->GetRenderContext()->ClipWithRRect(
+            RectF(0.0f, 0.0f, REMOVE_CLIP_SIZE, REMOVE_CLIP_SIZE), RadiusF(EdgeF(0.0f, 0.0f)));
+        preNavDesNode->GetRenderContext()->UpdateTranslateInXY({ 0.0f, 0.0f });
+        auto preTitleNode = weakPreTitle.Upgrade();
+        if (preTitleNode) {
+            preTitleNode->GetRenderContext()->UpdateTranslateInXY({ 0.0f, 0.0f });
+            preTitleNode->GetRenderContext()->SetOpacity(1.0);
+        }
+        if (!preNavDesNode->IsCacheNode() && preNavDesNode->GetContentNode()) {
+            preNavDesNode->GetContentNode()->Clean();
+        }
+        if (backIcon) {
+            backIcon->GetRenderContext()->SetOpacity(1.0);
+        }
+        auto parent = preNavDesNode->GetParent();
+        CHECK_NULL_VOID(parent);
+        parent->RemoveChild(preNavDesNode);
+        auto context = PipelineContext::GetCurrentContext();
+        CHECK_NULL_VOID(context);
+        context->MarkNeedFlushMouseEvent();
+        parent->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+    };
 
     /* set initial status of animation */
     preNode->GetEventHub<EventHub>()->SetEnabledInternal(false);
-    preNode->GetRenderContext()->ClipWithRRect(RectF(0.0f, 0.0f, preFrameSize.Width(), REMOVE_CLIP_SIZE),
-        RadiusF(EdgeF(0.0f, 0.0f)));
+    preNode->GetRenderContext()->ClipWithRRect(
+        RectF(0.0f, 0.0f, preFrameSize.Width(), REMOVE_CLIP_SIZE), RadiusF(EdgeF(0.0f, 0.0f)));
     preNode->GetRenderContext()->UpdateTranslateInXY({ 0.0f, 0.0f });
     preTitleNode->GetRenderContext()->UpdateTranslateInXY({ 0.0f, 0.0f });
     preNavDestination->SetIsOnAnimation(true);
@@ -569,10 +570,11 @@ void NavigationGroupNode::TransitionWithPop(const RefPtr<FrameNode>& preNode, co
     }
 
     /* start transition animation */
-    AnimationOption option = CreateAnimationOption(springCurve, FillMode::FORWARDS, DEFAULT_ANIMATION_DURATION,
-        callback);
-    auto newPopAnimation = AnimationUtils::StartAnimation(option, [
-        this, preNode, preTitleNode, preFrameSize, curNode, curTitleBarNode]() {
+    AnimationOption option =
+        CreateAnimationOption(springCurve, FillMode::FORWARDS, DEFAULT_ANIMATION_DURATION, callback);
+    auto newPopAnimation = AnimationUtils::StartAnimation(
+        option,
+        [this, preNode, preTitleNode, preFrameSize, curNode, curTitleBarNode]() {
             PerfMonitor::GetPerfMonitor()->Start(PerfConstants::ABILITY_OR_PAGE_SWITCH, PerfActionType::LAST_UP, "");
             TAG_LOGI(AceLogTag::ACE_NAVIGATION, "navigation pop animation start");
             /* preNode */
@@ -593,7 +595,8 @@ void NavigationGroupNode::TransitionWithPop(const RefPtr<FrameNode>& preNode, co
                 curNode->GetRenderContext()->UpdateTranslateInXY({ 0.0f, 0.0f });
                 curTitleBarNode->GetRenderContext()->UpdateTranslateInXY({ 0.0f, 0.0f });
             }
-    }, option.GetOnFinishEvent());
+        },
+        option.GetOnFinishEvent());
     if (newPopAnimation) {
         popAnimations_.emplace_back(newPopAnimation);
     }
@@ -611,8 +614,8 @@ void NavigationGroupNode::TransitionWithPop(const RefPtr<FrameNode>& preNode, co
     /* mask animation */
     std::shared_ptr<AnimationUtils::Animation> maskAnimation;
     if (curNode) {
-        AnimationOption maskOption = CreateAnimationOption(Curves::FRICTION, FillMode::FORWARDS, MASK_DURATION,
-            nullptr);
+        AnimationOption maskOption =
+            CreateAnimationOption(Curves::FRICTION, FillMode::FORWARDS, MASK_DURATION, nullptr);
         curNode->GetRenderContext()->SetActualForegroundColor(MASK_COLOR);
         maskAnimation = AnimationUtils::StartAnimation(
             maskOption, [curNode]() { curNode->GetRenderContext()->SetActualForegroundColor(Color::TRANSPARENT); });
@@ -631,8 +634,8 @@ void NavigationGroupNode::TransitionWithPop(const RefPtr<FrameNode>& preNode, co
 #endif
 }
 
-void NavigationGroupNode::TransitionWithPush(const RefPtr<FrameNode>& preNode, const RefPtr<FrameNode>& curNode,
-    bool isNavBar)
+void NavigationGroupNode::TransitionWithPush(
+    const RefPtr<FrameNode>& preNode, const RefPtr<FrameNode>& curNode, bool isNavBar)
 {
     CHECK_NULL_VOID(preNode);
     CHECK_NULL_VOID(curNode);
@@ -661,11 +664,9 @@ void NavigationGroupNode::TransitionWithPush(const RefPtr<FrameNode>& preNode, c
 
     /* Create animation callback */
     CleanPushAnimations();
-    AnimationFinishCallback callback = [weakPreNode = WeakPtr<FrameNode>(preNode),
-        weakPreTitle = WeakPtr<FrameNode>(preTitleNode),
-        weakNavigation = WeakClaim(this),
-        weakCurNode = WeakPtr<FrameNode>(curNode),
-        isNavBar] {
+    AnimationFinishCallback callback =
+        [weakPreNode = WeakPtr<FrameNode>(preNode), weakPreTitle = WeakPtr<FrameNode>(preTitleNode),
+            weakNavigation = WeakClaim(this), weakCurNode = WeakPtr<FrameNode>(curNode), isNavBar] {
             PerfMonitor::GetPerfMonitor()->End(PerfConstants::ABILITY_OR_PAGE_SWITCH, true);
             TAG_LOGI(AceLogTag::ACE_NAVIGATION, "navigation push animation end");
             auto navigation = weakNavigation.Upgrade();
@@ -685,8 +686,8 @@ void NavigationGroupNode::TransitionWithPush(const RefPtr<FrameNode>& preNode, c
                 preNode->GetRenderContext()->SetActualForegroundColor(Color::TRANSPARENT);
                 bool needSetInvisible = false;
                 if (isNavBar) {
-                    needSetInvisible = AceType::DynamicCast<NavBarNode>(preNode)->GetTransitionType() ==
-                        PageTransitionType::EXIT_PUSH;
+                    needSetInvisible =
+                        AceType::DynamicCast<NavBarNode>(preNode)->GetTransitionType() == PageTransitionType::EXIT_PUSH;
                     // store this flag for navBar layout only
                     navigation->SetNeedSetInvisible(needSetInvisible);
                 } else {
@@ -755,10 +756,11 @@ void NavigationGroupNode::TransitionWithPush(const RefPtr<FrameNode>& preNode, c
     curNavDestination->SetIsOnAnimation(true);
 
     /* start transition animation */
-    AnimationOption option = CreateAnimationOption(springCurve, FillMode::FORWARDS, DEFAULT_ANIMATION_DURATION,
-        callback);
-    auto newPushAnimation = AnimationUtils::StartAnimation(option, [
-        this, preNode, preTitleNode, curNode, curTitleNode, preFrameSize, curFrameSize, mode]() {
+    AnimationOption option =
+        CreateAnimationOption(springCurve, FillMode::FORWARDS, DEFAULT_ANIMATION_DURATION, callback);
+    auto newPushAnimation = AnimationUtils::StartAnimation(
+        option,
+        [this, preNode, preTitleNode, curNode, curTitleNode, preFrameSize, curFrameSize, mode]() {
             PerfMonitor::GetPerfMonitor()->Start(PerfConstants::ABILITY_OR_PAGE_SWITCH, PerfActionType::LAST_UP, "");
             TAG_LOGI(AceLogTag::ACE_NAVIGATION, "navigation push animation start");
             float flag = CheckLanguageDirection();
@@ -772,7 +774,8 @@ void NavigationGroupNode::TransitionWithPush(const RefPtr<FrameNode>& preNode, c
                 RectF(0.0f, 0.0f, curFrameSize.Width(), REMOVE_CLIP_SIZE), RadiusF(EdgeF(0.0f, 0.0f)));
             curNode->GetRenderContext()->UpdateTranslateInXY({ 0.0f, 0.0f });
             curTitleNode->GetRenderContext()->UpdateTranslateInXY({ 0.0f, 0.0f });
-    }, option.GetOnFinishEvent());
+        },
+        option.GetOnFinishEvent());
     if (newPushAnimation) {
         pushAnimations_.emplace_back(newPushAnimation);
     }
@@ -892,8 +895,7 @@ void NavigationGroupNode::TransitionWithReplace(
     option.SetCurve(replaceCurve);
     option.SetFillMode(FillMode::FORWARDS);
     option.SetDuration(DEFAULT_REPLACE_DURATION);
-    option.SetOnFinishEvent([weakPreNode = WeakPtr<FrameNode>(preNode), weakNavigation = WeakClaim(this),
-                                isNavBar]() {
+    option.SetOnFinishEvent([weakPreNode = WeakPtr<FrameNode>(preNode), weakNavigation = WeakClaim(this), isNavBar]() {
         TAG_LOGI(AceLogTag::ACE_NAVIGATION, "navigation replace animation end");
         PerfMonitor::GetPerfMonitor()->End(PerfConstants::ABILITY_OR_PAGE_SWITCH, true);
         auto preNode = weakPreNode.Upgrade();
@@ -951,8 +953,8 @@ void NavigationGroupNode::DealNavigationExit(const RefPtr<FrameNode>& preNode, b
     auto navigationPattern = GetPattern<NavigationPattern>();
     CHECK_NULL_VOID(navigationPattern);
     auto stack = navigationPattern->GetNavigationStack();
-    bool isInStack = stack->FindIndex(navDestinationPattern->GetName(),
-        navDestinationPattern->GetCustomNode(), true) != -1;
+    bool isInStack =
+        stack->FindIndex(navDestinationPattern->GetName(), navDestinationPattern->GetCustomNode(), true) != -1;
     if (isInStack) {
         RemoveDialogDestination(true);
         auto preContext = navDestinationNode->GetRenderContext();
@@ -1070,8 +1072,8 @@ bool NavigationGroupNode::UpdateNavDestinationVisibility(const RefPtr<NavDestina
     return false;
 }
 
-AnimationOption NavigationGroupNode::CreateAnimationOption(const RefPtr<Curve>& curve, FillMode mode,
-    int32_t duration, const AnimationFinishCallback& callback)
+AnimationOption NavigationGroupNode::CreateAnimationOption(
+    const RefPtr<Curve>& curve, FillMode mode, int32_t duration, const AnimationFinishCallback& callback)
 {
     AnimationOption option;
     option.SetCurve(curve);

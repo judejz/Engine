@@ -22,23 +22,21 @@
 #include "request_info.h"
 
 namespace OHOS::NetStack::HttpOverCurl {
-static constexpr const char *HTTP_WORK_THREAD = "OS_NET_HttpWork";
+static constexpr const char* HTTP_WORK_THREAD = "OS_NET_HttpWork";
 
 EpollRequestHandler::EpollRequestHandler(int sleepTimeoutMs)
-    : sleepTimeoutMs_(sleepTimeoutMs),
-      incomingQueue_(std::make_shared<HttpOverCurl::ThreadSafeStorage<RequestInfo *>>())
-{
-}
+    : sleepTimeoutMs_(sleepTimeoutMs), incomingQueue_(std::make_shared<HttpOverCurl::ThreadSafeStorage<RequestInfo*>>())
+{}
 
 EpollRequestHandler::~EpollRequestHandler()
 {
     stop_ = true;
 }
 
-void EpollRequestHandler::Process(CURL *easyHandle, const TransferStartedCallback &startedCallback,
-                                  const TransferDoneCallback &responseCallback, void *opaqueData)
+void EpollRequestHandler::Process(CURL* easyHandle, const TransferStartedCallback& startedCallback,
+    const TransferDoneCallback& responseCallback, void* opaqueData)
 {
-    auto requestInfo = new RequestInfo{easyHandle, startedCallback, responseCallback, opaqueData};
+    auto requestInfo = new RequestInfo { easyHandle, startedCallback, responseCallback, opaqueData };
     incomingQueue_->Push(requestInfo);
 
     auto start = [this]() {

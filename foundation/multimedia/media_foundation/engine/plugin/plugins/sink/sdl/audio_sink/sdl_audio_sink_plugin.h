@@ -45,9 +45,9 @@ public:
 
     Status Stop() override;
 
-    Status GetParameter(Tag tag, ValueType &value) override;
+    Status GetParameter(Tag tag, ValueType& value) override;
 
-    Status SetParameter(Tag tag, const ValueType &value) override;
+    Status SetParameter(Tag tag, const ValueType& value) override;
 
     std::shared_ptr<Allocator> GetAllocator() override;
 
@@ -55,15 +55,15 @@ public:
 
     // audio sink
 
-    Status GetMute(bool &mute) override;
+    Status GetMute(bool& mute) override;
 
     Status SetMute(bool mute) override;
 
-    Status GetVolume(float &volume) override;
+    Status GetVolume(float& volume) override;
 
     Status SetVolume(float volume) override;
 
-    Status GetSpeed(float &speed) override;
+    Status GetSpeed(float& speed) override;
 
     Status SetSpeed(float speed) override;
 
@@ -71,35 +71,36 @@ public:
 
     Status Resume() override;
 
-    Status GetLatency(uint64_t &nanoSec) override;
+    Status GetLatency(uint64_t& nanoSec) override;
 
-    Status GetFrameSize(size_t &size) override;
+    Status GetFrameSize(size_t& size) override;
 
-    Status GetFrameCount(uint32_t &count) override;
+    Status GetFrameCount(uint32_t& count) override;
 
     Status Write(const std::shared_ptr<Buffer>& buffer) override;
 
     Status Flush() override;
 
     Status Drain() override;
+
 private:
     void AudioCallback(void* userdata, uint8_t* stream, int len); // NOLINT: void*
 
-    bool needResample_ {false};
+    bool needResample_ { false };
     std::vector<uint8_t> mixCache_ {};
     std::unique_ptr<RingBuffer> rb {};
     size_t srcFrameSize_ {};
     SDL_AudioSpec wantedSpec_ {};
-    uint32_t channels_ {2}; // 2: STEREO
-    uint32_t sampleRate_ {0};
-    uint32_t samplesPerFrame_ {0};
-    uint32_t bitsPerSample_ {0};
-    uint64_t channelLayout_ {0};
-    AudioSampleFormat audioFormat_ {AudioSampleFormat::NONE};
+    uint32_t channels_ { 2 }; // 2: STEREO
+    uint32_t sampleRate_ { 0 };
+    uint32_t samplesPerFrame_ { 0 };
+    uint32_t bitsPerSample_ { 0 };
+    uint64_t channelLayout_ { 0 };
+    AudioSampleFormat audioFormat_ { AudioSampleFormat::NONE };
     int volume_;
-    const AVSampleFormat reFfDestFmt_ {AV_SAMPLE_FMT_S16};
-    AVSampleFormat reSrcFfFmt_ {AV_SAMPLE_FMT_NONE};
-    std::shared_ptr<Ffmpeg::Resample> resample_ {nullptr};
+    const AVSampleFormat reFfDestFmt_ { AV_SAMPLE_FMT_S16 };
+    AVSampleFormat reSrcFfFmt_ { AV_SAMPLE_FMT_NONE };
+    std::shared_ptr<Ffmpeg::Resample> resample_ { nullptr };
 };
 } // namespace Sdl
 } // namespace Plugin

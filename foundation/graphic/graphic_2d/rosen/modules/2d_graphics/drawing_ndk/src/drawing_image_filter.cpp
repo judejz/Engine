@@ -30,11 +30,11 @@ static ColorFilter* CastToColorFilter(OH_Drawing_ColorFilter* cColorFilter)
 
 static std::shared_ptr<ImageFilter> CastToImageFilter(OH_Drawing_ImageFilter* cImageFilter)
 {
-    return std::shared_ptr<ImageFilter>{reinterpret_cast<ImageFilter*>(cImageFilter), [](auto p) {}};
+    return std::shared_ptr<ImageFilter> { reinterpret_cast<ImageFilter*>(cImageFilter), [](auto p) {} };
 }
 
-OH_Drawing_ImageFilter* OH_Drawing_ImageFilterCreateBlur(float sigmaX, float sigmaY, OH_Drawing_TileMode cTileMode,
-    OH_Drawing_ImageFilter* input)
+OH_Drawing_ImageFilter* OH_Drawing_ImageFilterCreateBlur(
+    float sigmaX, float sigmaY, OH_Drawing_TileMode cTileMode, OH_Drawing_ImageFilter* input)
 {
     return (OH_Drawing_ImageFilter*)new ImageFilter(ImageFilter::FilterType::BLUR, sigmaX, sigmaY,
         static_cast<TileMode>(cTileMode), CastToImageFilter(input), ImageBlurType::GAUSS);

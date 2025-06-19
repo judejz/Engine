@@ -125,25 +125,22 @@ public:
     {
         return This()->ReleaseOutputBufferImpl(index, render);
     }
+
 private:
     T* This()
     {
         return static_cast<T*>(this);
     }
 
-    static constexpr HiviewDFX::HiLogLabel LABEL{LogLabel("Controller")};
+    static constexpr HiviewDFX::HiLogLabel LABEL { LogLabel("Controller") };
 };
 
 template<typename T>
-using IsDerivedController = std::enable_if_t<
-    std::conjunction_v<
-        std::is_base_of<Controller<T>, T>,
-        std::is_convertible<const volatile T*, const volatile Controller<T>*>
-    >
->;
+using IsDerivedController = std::enable_if_t<std::conjunction_v<std::is_base_of<Controller<T>, T>,
+    std::is_convertible<const volatile T*, const volatile Controller<T>*>>>;
 
-} // namespace OHOS
-} // namespace MediaAVCodec
 } // namespace PostProcessing
+} // namespace MediaAVCodec
+} // namespace OHOS
 
 #endif // POST_PROCESSING_CONTROLLER_H

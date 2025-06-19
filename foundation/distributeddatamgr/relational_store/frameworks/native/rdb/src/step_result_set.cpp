@@ -29,8 +29,8 @@
 namespace OHOS {
 namespace NativeRdb {
 using namespace OHOS::Rdb;
-StepResultSet::StepResultSet(std::shared_ptr<ConnectionPool> pool, const std::string &sql,
-    const std::vector<ValueObject> &args)
+StepResultSet::StepResultSet(
+    std::shared_ptr<ConnectionPool> pool, const std::string& sql, const std::vector<ValueObject>& args)
     : AbsResultSet(), sql_(sql), args_(std::move(args))
 {
     conn_ = pool->AcquireRef(true);
@@ -153,7 +153,7 @@ std::pair<int, std::vector<std::string>> StepResultSet::GetColumnNames()
     return { E_OK, std::move(names) };
 }
 
-int StepResultSet::GetColumnType(int columnIndex, ColumnType &columnType)
+int StepResultSet::GetColumnType(int columnIndex, ColumnType& columnType)
 {
     if (isClosed_) {
         return E_ALREADY_CLOSED;
@@ -282,7 +282,7 @@ int StepResultSet::Reset()
     return E_OK;
 }
 
-int StepResultSet::Get(int32_t col, ValueObject &value)
+int StepResultSet::Get(int32_t col, ValueObject& value)
 {
     if (isClosed_) {
         return E_ALREADY_CLOSED;
@@ -290,7 +290,7 @@ int StepResultSet::Get(int32_t col, ValueObject &value)
     return GetValue(col, value);
 }
 
-int StepResultSet::GetSize(int columnIndex, size_t &size)
+int StepResultSet::GetSize(int columnIndex, size_t& size)
 {
     if (isClosed_) {
         return E_ALREADY_CLOSED;
@@ -311,7 +311,7 @@ int StepResultSet::GetSize(int columnIndex, size_t &size)
 }
 
 template<typename T>
-int StepResultSet::GetValue(int32_t col, T &value)
+int StepResultSet::GetValue(int32_t col, T& value)
 {
     auto [errCode, object] = GetValueObject(col, ValueObject::TYPE_INDEX<decltype(value)>);
     if (errCode != E_OK) {

@@ -45,7 +45,7 @@ void RSOverdrawControllerTest::TearDown() {}
 
 class MockRSPaintFilterCanvas : public RSPaintFilterCanvas {
 public:
-    explicit MockRSPaintFilterCanvas(Drawing::Canvas *canvas) : RSPaintFilterCanvas(canvas) {}
+    explicit MockRSPaintFilterCanvas(Drawing::Canvas* canvas) : RSPaintFilterCanvas(canvas) {}
     MOCK_METHOD1(DrawRect, void(const Drawing::Rect& rect));
 };
 
@@ -66,11 +66,14 @@ public:
  */
 HWTEST_F(RSOverdrawControllerTest, Singleton, Function | SmallTest | Level0)
 {
-    PART("CaseDescription") {
-        STEP("1. call GetInstance twice") {
-            auto &instance1 = RSOverdrawController::GetInstance();
-            auto &instance2 = RSOverdrawController::GetInstance();
-            STEP("2. check instance should be same") {
+    PART("CaseDescription")
+    {
+        STEP("1. call GetInstance twice")
+        {
+            auto& instance1 = RSOverdrawController::GetInstance();
+            auto& instance2 = RSOverdrawController::GetInstance();
+            STEP("2. check instance should be same")
+            {
                 STEP_ASSERT_EQ(&instance1, &instance2);
             }
         }
@@ -87,33 +90,39 @@ HWTEST_F(RSOverdrawControllerTest, Singleton, Function | SmallTest | Level0)
  */
 HWTEST_F(RSOverdrawControllerTest, Enable, Function | SmallTest | Level0)
 {
-    PART("CaseDescription") {
+    PART("CaseDescription")
+    {
         bool e = false;
-        STEP("1. set enable as fasle") {
+        STEP("1. set enable as fasle")
+        {
             RSOverdrawController::GetInstance().SetEnable(false);
             e = RSOverdrawController::GetInstance().IsEnabled();
             STEP_ASSERT_EQ(e, false);
         }
 
-        STEP("2. set enable as false when enable is false") {
+        STEP("2. set enable as false when enable is false")
+        {
             RSOverdrawController::GetInstance().SetEnable(false);
             e = RSOverdrawController::GetInstance().IsEnabled();
             STEP_ASSERT_EQ(e, false);
         }
 
-        STEP("3. set enable as true when enable is false") {
+        STEP("3. set enable as true when enable is false")
+        {
             RSOverdrawController::GetInstance().SetEnable(true);
             e = RSOverdrawController::GetInstance().IsEnabled();
             STEP_ASSERT_EQ(e, true);
         }
 
-        STEP("4. set enable as true when enable is true") {
+        STEP("4. set enable as true when enable is true")
+        {
             RSOverdrawController::GetInstance().SetEnable(true);
             e = RSOverdrawController::GetInstance().IsEnabled();
             STEP_ASSERT_EQ(e, true);
         }
 
-        STEP("5. set enable as false when enable is true") {
+        STEP("5. set enable as false when enable is true")
+        {
             RSOverdrawController::GetInstance().SetEnable(false);
             e = RSOverdrawController::GetInstance().IsEnabled();
             STEP_ASSERT_EQ(e, false);
@@ -123,13 +132,13 @@ HWTEST_F(RSOverdrawControllerTest, Enable, Function | SmallTest | Level0)
 
 class RSValidCanvasListener : public RSCanvasListener {
 public:
-    explicit RSValidCanvasListener(Drawing::Canvas &canvas) : RSCanvasListener(canvas) {}
+    explicit RSValidCanvasListener(Drawing::Canvas& canvas) : RSCanvasListener(canvas) {}
     bool IsValid() const override
     {
         return true;
     }
 
-    const char *Name() const override
+    const char* Name() const override
     {
         return "RSValidCanvasListener";
     }
@@ -145,28 +154,33 @@ public:
  */
 HWTEST_F(RSOverdrawControllerTest, CreateListenerDisable, Function | SmallTest | Level2)
 {
-    auto &controller = RSOverdrawController::GetInstance();
-    PART("EnvConditions") {
+    auto& controller = RSOverdrawController::GetInstance();
+    PART("EnvConditions")
+    {
         controller.SetEnable(false);
     }
 
-    PART("CaseDescription") {
+    PART("CaseDescription")
+    {
         auto tmpCanvas = std::make_unique<Drawing::Canvas>();
         std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
-        STEP("1. CreateListener<RSCanvasListener>(MockRSPaintFilterCanvas) == nullptr") {
+        STEP("1. CreateListener<RSCanvasListener>(MockRSPaintFilterCanvas) == nullptr")
+        {
             auto mockRSPaintFilterCanvas = std::make_shared<MockRSPaintFilterCanvas>(tmpCanvas.get());
             canvas = mockRSPaintFilterCanvas;
             auto listener = controller.CreateListener<RSCanvasListener>(canvas.get());
             STEP_ASSERT_EQ(listener, nullptr);
         }
 
-        STEP("2. CreateListener<RSCanvasListener>(nullptr) == nullptr") {
+        STEP("2. CreateListener<RSCanvasListener>(nullptr) == nullptr")
+        {
             canvas = nullptr;
             auto listener = controller.CreateListener<RSCanvasListener>(canvas.get());
             STEP_ASSERT_EQ(listener, nullptr);
         }
 
-        STEP("3. CreateListener<RSValidCanvasListener>(MockRSPaintFilterCanvas) == nullptr") {
+        STEP("3. CreateListener<RSValidCanvasListener>(MockRSPaintFilterCanvas) == nullptr")
+        {
             auto mockRSPaintFilterCanvas = std::make_shared<MockRSPaintFilterCanvas>(tmpCanvas.get());
             canvas = mockRSPaintFilterCanvas;
             auto listener = controller.CreateListener<RSValidCanvasListener>(canvas.get());
@@ -185,28 +199,33 @@ HWTEST_F(RSOverdrawControllerTest, CreateListenerDisable, Function | SmallTest |
  */
 HWTEST_F(RSOverdrawControllerTest, CreateListenerEnable, Function | SmallTest | Level2)
 {
-    auto &controller = RSOverdrawController::GetInstance();
-    PART("EnvConditions") {
+    auto& controller = RSOverdrawController::GetInstance();
+    PART("EnvConditions")
+    {
         controller.SetEnable(true);
     }
 
-    PART("CaseDescription") {
+    PART("CaseDescription")
+    {
         auto tmpCanvas = std::make_unique<Drawing::Canvas>();
         std::shared_ptr<RSPaintFilterCanvas> canvas = nullptr;
-        STEP("1. CreateListener<RSCanvasListener>(nullptr) == nullptr") {
+        STEP("1. CreateListener<RSCanvasListener>(nullptr) == nullptr")
+        {
             canvas = nullptr;
             auto listener = controller.CreateListener<RSCanvasListener>(canvas.get());
             STEP_ASSERT_EQ(listener, nullptr);
         }
 
-        STEP("2. CreateListener<RSCanvasListener>(MockRSPaintFilterCanvas) == nullptr") {
+        STEP("2. CreateListener<RSCanvasListener>(MockRSPaintFilterCanvas) == nullptr")
+        {
             auto mockRSPaintFilterCanvas = std::make_shared<MockRSPaintFilterCanvas>(tmpCanvas.get());
             canvas = mockRSPaintFilterCanvas;
             auto listener = controller.CreateListener<RSCanvasListener>(canvas.get());
             STEP_ASSERT_EQ(listener, nullptr);
         }
 
-        STEP("3. CreateListener<RSValidCanvasListener>(MockRSPaintFilterCanvas) != nullptr") {
+        STEP("3. CreateListener<RSValidCanvasListener>(MockRSPaintFilterCanvas) != nullptr")
+        {
             auto mockRSPaintFilterCanvas = std::make_shared<MockRSPaintFilterCanvas>(tmpCanvas.get());
             canvas = mockRSPaintFilterCanvas;
             auto listener = controller.CreateListener<RSValidCanvasListener>(canvas.get());

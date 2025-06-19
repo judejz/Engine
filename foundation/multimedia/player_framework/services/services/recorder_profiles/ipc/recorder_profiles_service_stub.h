@@ -31,8 +31,8 @@ public:
     static sptr<RecorderProfilesServiceStub> Create();
     virtual ~RecorderProfilesServiceStub();
 
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    bool IsAudioRecorderConfigSupported(const RecorderProfilesData &profile) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+    bool IsAudioRecorderConfigSupported(const RecorderProfilesData& profile) override;
     bool HasVideoRecorderProfile(int32_t sourceId, int32_t qualityLevel) override;
     std::vector<RecorderProfilesData> GetAudioRecorderCapsInfo() override;
     std::vector<RecorderProfilesData> GetVideoRecorderCapsInfo() override;
@@ -42,17 +42,17 @@ public:
 private:
     RecorderProfilesServiceStub();
     int32_t Init();
-    int32_t IsAudioRecorderConfigSupported(MessageParcel &data, MessageParcel &reply);
-    int32_t HasVideoRecorderProfile(MessageParcel &data, MessageParcel &reply);
-    int32_t GetAudioRecorderCapsInfo(MessageParcel &data, MessageParcel &reply);
-    int32_t GetVideoRecorderCapsInfo(MessageParcel &data, MessageParcel &reply);
-    int32_t GetVideoRecorderProfileInfo(MessageParcel &data, MessageParcel &reply);
-    int32_t DestroyStub(MessageParcel &data, MessageParcel &reply);
+    int32_t IsAudioRecorderConfigSupported(MessageParcel& data, MessageParcel& reply);
+    int32_t HasVideoRecorderProfile(MessageParcel& data, MessageParcel& reply);
+    int32_t GetAudioRecorderCapsInfo(MessageParcel& data, MessageParcel& reply);
+    int32_t GetVideoRecorderCapsInfo(MessageParcel& data, MessageParcel& reply);
+    int32_t GetVideoRecorderProfileInfo(MessageParcel& data, MessageParcel& reply);
+    int32_t DestroyStub(MessageParcel& data, MessageParcel& reply);
     std::shared_ptr<IRecorderProfilesService> mediaProfileServer_ = nullptr;
-    using MediaProfileStubFunc = int32_t(RecorderProfilesServiceStub::*)(MessageParcel &data, MessageParcel &reply);
+    using MediaProfileStubFunc = int32_t (RecorderProfilesServiceStub::*)(MessageParcel& data, MessageParcel& reply);
     std::map<uint32_t, MediaProfileStubFunc> mediaProfileFuncs_;
     std::mutex mutex_;
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // RECORDERPROFILES_SERVICE_STUB_H
+} // namespace Media
+} // namespace OHOS
+#endif // RECORDERPROFILES_SERVICE_STUB_H

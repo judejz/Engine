@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include <string>
 #include <refbase.h>
 #include <securec.h>
@@ -55,19 +54,19 @@ const int32_t OFFRESPONSELEN = 50;
 const int32_t DATAMAXSIZE = 12288;
 namespace OHOS {
 namespace DrmStandard {
-Drm_ErrCode TestsessionEventCallBack(DRM_EventType eventType, unsigned char *info, int32_t infoLen, char *extra)
+Drm_ErrCode TestsessionEventCallBack(DRM_EventType eventType, unsigned char* info, int32_t infoLen, char* extra)
 {
     DRM_INFO_LOG("TestsessionEventCallBack ok");
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode TestSessoinEventCallBack(DRM_EventType eventType, unsigned char *info, int32_t infoLen, char *extra)
+Drm_ErrCode TestSessoinEventCallBack(DRM_EventType eventType, unsigned char* info, int32_t infoLen, char* extra)
 {
     DRM_INFO_LOG("TestSessoinEventCallBack ok");
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode TestSessoinKeyChangeCallBack(DRM_KeysInfo *keysInfo, bool hasNewGoodKeys)
+Drm_ErrCode TestSessoinKeyChangeCallBack(DRM_KeysInfo* keysInfo, bool hasNewGoodKeys)
 {
     DRM_INFO_LOG("TestSessoinKeyChangeCallBack ok");
     return DRM_ERR_OK;
@@ -98,8 +97,8 @@ void MediadecryptNdkFuzzer::GenerateDeviceCertificate()
     DRM_INFO_LOG("MediadecryptNdkFuzzer::GenerateDeviceCertificate start");
     unsigned char request[12288] = { 0 }; // 12288:request len
     int32_t requestLen = 12288;           // 12288:request len
-    char defaultUrl[2048] = { 0 };       // 2048:url len
-    int32_t defaultUrlLen = 2048;        // 2048:url len
+    char defaultUrl[2048] = { 0 };        // 2048:url len
+    int32_t defaultUrlLen = 2048;         // 2048:url len
     OH_MediaKeySystem_GenerateKeySystemRequest(mediaKeySystem, request, &requestLen, defaultUrl, defaultUrlLen);
     uint8_t Response[12288] = OFFRESPONSE;
     int32_t ResponseLen = sizeof(Response);
@@ -142,10 +141,9 @@ void MediadecryptNdkFuzzer::GenerateLicense()
     }
     uint8_t mediaKeyId[64] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
     int32_t mediaKeyIdLen = 64;     // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, keySessionResponse, keySessionResponseLen,
-        mediaKeyId, &mediaKeyIdLen);
+    OH_MediaKeySession_ProcessMediaKeyResponse(
+        mediaKeySession, keySessionResponse, keySessionResponseLen, mediaKeyId, &mediaKeyIdLen);
 }
-
 
 void MediadecryptNdkFuzzer::Init()
 {
@@ -154,7 +152,7 @@ void MediadecryptNdkFuzzer::Init()
     IsWisePlay();
     DRM_INFO_LOG("uuid = %{public}s", uuid.c_str());
     DRM_INFO_LOG("wisePlay = %{public}d", wisePlay);
-    OH_MediaKeySystem_Create((const char *)uuid.c_str(), &mediaKeySystem);
+    OH_MediaKeySystem_Create((const char*)uuid.c_str(), &mediaKeySystem);
     DRM_INFO_LOG("MediadecryptNdkFuzzer::Init end");
 }
 
@@ -168,7 +166,7 @@ void MediadecryptNdkFuzzer::Deinitialize()
     DRM_INFO_LOG("MediadecryptNdkFuzzer::Deinitialize end");
 }
 
-bool MediadecryptNdkFuzzer::FuzzTestMediaKeyDecryptNdk(uint8_t *rawData, size_t size)
+bool MediadecryptNdkFuzzer::FuzzTestMediaKeyDecryptNdk(uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < sizeof(int32_t)) {
         return false;
@@ -178,7 +176,7 @@ bool MediadecryptNdkFuzzer::FuzzTestMediaKeyDecryptNdk(uint8_t *rawData, size_t 
     OH_MediaKeySystem_CreateMediaKeySession(mediaKeySystem, &ContentProtectionLevel, &mediaKeySession);
     GenerateLicense();
     if (mediaKeySession) {
-        MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySession);
+        MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySession);
         sptr<IMediaKeySessionService> SessionServiceProxy =
             sessionObject->sessionImpl_->GetMediaKeySessionServiceProxy();
         sptr<IMediaDecryptModuleService> decryptModule;
@@ -201,7 +199,7 @@ bool MediadecryptNdkFuzzer::FuzzTestMediaKeyDecryptNdk(uint8_t *rawData, size_t 
 }
 } // namespace DrmStandard
 
-bool FuzzMediaKeysessionNdk(uint8_t *data, size_t size)
+bool FuzzMediaKeysessionNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -210,10 +208,10 @@ bool FuzzMediaKeysessionNdk(uint8_t *data, size_t size)
     testMediasession.FuzzTestMediaKeyDecryptNdk(data, size);
     return true;
 }
-} // namesapce OHOS
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     uint8_t rawData[DATAMAXSIZE] = { 0 };

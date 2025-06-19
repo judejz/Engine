@@ -39,23 +39,12 @@ constexpr int32_t DIGITAMPLITUDE = 800;
 constexpr int32_t AMPLITUDE = 8000;
 constexpr int32_t BIT8 = 8;
 
-static const std::vector<ToneType> TONE_TYPE_LIST = {
-    TONE_TYPE_DIAL_0,
-    TONE_TYPE_DIAL_1,
-    TONE_TYPE_DIAL_2,
-    TONE_TYPE_DIAL_3,
-    TONE_TYPE_DIAL_4,
-    TONE_TYPE_DIAL_5,
-    TONE_TYPE_DIAL_6,
-    TONE_TYPE_DIAL_7,
-    TONE_TYPE_DIAL_8,
-    TONE_TYPE_DIAL_9,
-    TONE_TYPE_DIAL_S,
-    TONE_TYPE_DIAL_P
-};
-}
+static const std::vector<ToneType> TONE_TYPE_LIST = { TONE_TYPE_DIAL_0, TONE_TYPE_DIAL_1, TONE_TYPE_DIAL_2,
+    TONE_TYPE_DIAL_3, TONE_TYPE_DIAL_4, TONE_TYPE_DIAL_5, TONE_TYPE_DIAL_6, TONE_TYPE_DIAL_7, TONE_TYPE_DIAL_8,
+    TONE_TYPE_DIAL_9, TONE_TYPE_DIAL_S, TONE_TYPE_DIAL_P };
+} // namespace
 
-TonePlayerImpl::TonePlayerImpl(const std::string cachePath, const AudioRendererInfo &rendereInfo)
+TonePlayerImpl::TonePlayerImpl(const std::string cachePath, const AudioRendererInfo& rendereInfo)
 {
     toneState_ = TONE_IDLE;
     rendererOptions_.streamInfo.encoding = AudioEncodingType::ENCODING_PCM;
@@ -89,7 +78,7 @@ TonePlayerImpl::~TonePlayerImpl()
     audioRenderer_ = nullptr;
 }
 
-std::shared_ptr<TonePlayer> TonePlayer::Create(const AudioRendererInfo &rendererInfo)
+std::shared_ptr<TonePlayer> TonePlayer::Create(const AudioRendererInfo& rendererInfo)
 {
     if (!PermissionUtil::VerifySelfPermission()) {
         AUDIO_ERR_LOG("Create: No system permission");
@@ -98,14 +87,14 @@ std::shared_ptr<TonePlayer> TonePlayer::Create(const AudioRendererInfo &renderer
     return std::make_shared<TonePlayerImpl>("", rendererInfo);
 }
 
-std::shared_ptr<TonePlayer> TonePlayer::Create(const std::string cachePath, const AudioRendererInfo &rendererInfo)
+std::shared_ptr<TonePlayer> TonePlayer::Create(const std::string cachePath, const AudioRendererInfo& rendererInfo)
 {
     bool checkPermission = PermissionUtil::VerifySelfPermission();
     CHECK_AND_RETURN_RET_LOG(checkPermission, nullptr, "Create: No system permission");
     return std::make_shared<TonePlayerImpl>(cachePath, rendererInfo);
 }
 
-void TonePlayerImpl::OnInterrupt(const InterruptEvent &interruptEvent)
+void TonePlayerImpl::OnInterrupt(const InterruptEvent& interruptEvent)
 {
     AUDIO_INFO_LOG("ToneType %{public}d eventType: %{public}d", toneType_, interruptEvent.eventType);
     return;
@@ -141,7 +130,7 @@ void TonePlayerImpl::OnWriteData(size_t length)
         AUDIO_WARNING_LOG("SequenceGen error");
         bufDesc.dataLength = bufDesc.bufLength;
     }
-    DumpFileUtil::WriteDumpFile(dumpFile_, static_cast<void *>(bufDesc.buffer), bufDesc.dataLength);
+    DumpFileUtil::WriteDumpFile(dumpFile_, static_cast<void*>(bufDesc.buffer), bufDesc.dataLength);
     if (audioRenderer_ != nullptr) {
         audioRenderer_->Enqueue(bufDesc);
     } else {
@@ -163,8 +152,8 @@ bool TonePlayerImpl::LoadTone(ToneType toneType)
         return result;
     }
     toneType_ = toneType;
-    amplitudeType_ = std::count(TONE_TYPE_LIST.begin(), TONE_TYPE_LIST.end(), toneType_) > 0 ?
-        DIGITAMPLITUDE : AMPLITUDE;
+    amplitudeType_ =
+        std::count(TONE_TYPE_LIST.begin(), TONE_TYPE_LIST.end(), toneType_) > 0 ? DIGITAMPLITUDE : AMPLITUDE;
     initialToneInfo_ = AudioPolicyManager::GetInstance().GetToneConfig(toneType);
     if (initialToneInfo_->segmentCnt == 0) {
         AUDIO_ERR_LOG("LoadTone failed, calling GetToneConfig returned invalid");
@@ -185,8 +174,8 @@ bool TonePlayerImpl::StartTone()
 {
     std::lock_guard<std::mutex> lock(optMutex_);
     AUDIO_INFO_LOG("STARTTONE ToneType %{public}d", toneType_);
-    CHECK_AND_RETURN_RET_LOG(toneState_ == TONE_INIT || toneState_ == TONE_STOPPED, false,
-        "Start audioRenderer_ is null");
+    CHECK_AND_RETURN_RET_LOG(
+        toneState_ == TONE_INIT || toneState_ == TONE_STOPPED, false, "Start audioRenderer_ is null");
 
     if (!isRendererInited_ || audioRenderer_ == nullptr) {
         AUDIO_ERR_LOG("Start audioRenderer_ is null");
@@ -243,14 +232,14 @@ void TonePlayerImpl::GetCurrentSegmentUpdated()
         // no looping required , go to next segment
         currSegment_++;
     }
-    AUDIO_INFO_LOG("GetCurrentSegmentUpdated loopCounter_: %{public}d, currSegment_: %{public}d",
-        loopCounter_, currSegment_);
+    AUDIO_INFO_LOG(
+        "GetCurrentSegmentUpdated loopCounter_: %{public}d, currSegment_: %{public}d", loopCounter_, currSegment_);
 }
 
 bool TonePlayerImpl::CheckToneContinuity()
 {
-    AUDIO_INFO_LOG("CheckToneContinuity Entry loopCounter_: %{public}d, currSegment_: %{public}d",
-        loopCounter_, currSegment_);
+    AUDIO_INFO_LOG(
+        "CheckToneContinuity Entry loopCounter_: %{public}d, currSegment_: %{public}d", loopCounter_, currSegment_);
     bool retVal = false;
     GetCurrentSegmentUpdated();
 
@@ -272,7 +261,7 @@ bool TonePlayerImpl::CheckToneContinuity()
     return retVal;
 }
 
-bool TonePlayerImpl::ContinueToneplay(uint32_t reqSample, int8_t *audioBuffer)
+bool TonePlayerImpl::ContinueToneplay(uint32_t reqSample, int8_t* audioBuffer)
 {
     if (toneState_ != TONE_RUNNING) {
         return false;
@@ -295,10 +284,10 @@ bool TonePlayerImpl::ContinueToneplay(uint32_t reqSample, int8_t *audioBuffer)
     return true;
 }
 
-int32_t TonePlayerImpl::GetSamples(uint16_t *freqs, int8_t *buffer, uint32_t reqSamples)
+int32_t TonePlayerImpl::GetSamples(uint16_t* freqs, int8_t* buffer, uint32_t reqSamples)
 {
     uint32_t index;
-    uint8_t *data;
+    uint8_t* data;
     uint16_t freqVal;
     float pi = 3.1428f;
     for (uint32_t i = 0; i <= TONEINFO_MAX_WAVES; i++) {
@@ -333,7 +322,7 @@ int32_t TonePlayerImpl::GetSamples(uint16_t *freqs, int8_t *buffer, uint32_t req
     return 0;
 }
 
-bool TonePlayerImpl::CheckToneStarted(uint32_t reqSample, int8_t *audioBuffer)
+bool TonePlayerImpl::CheckToneStarted(uint32_t reqSample, int8_t* audioBuffer)
 {
     if (toneState_ != TONE_STARTING) {
         return false;
@@ -361,15 +350,15 @@ bool TonePlayerImpl::CheckToneStopped()
     return false;
 }
 
-bool TonePlayerImpl::AudioToneSequenceGen(BufferDesc &bufDesc)
+bool TonePlayerImpl::AudioToneSequenceGen(BufferDesc& bufDesc)
 {
-    int8_t *audioBuffer = reinterpret_cast<int8_t *>(bufDesc.buffer);
+    int8_t* audioBuffer = reinterpret_cast<int8_t*>(bufDesc.buffer);
     uint32_t totalBufAvailable = bufDesc.bufLength / sizeof(int16_t);
     bool retVal = true;
     while (totalBufAvailable) {
         uint32_t reqSamples = totalBufAvailable < processSize_ * CDOUBLE ? totalBufAvailable : processSize_;
-        AUDIO_DEBUG_LOG("AudioToneDataThreadFunc, lReqSmp: %{public}d totalBufAvailable: %{public}d",
-            reqSamples, totalBufAvailable);
+        AUDIO_DEBUG_LOG("AudioToneDataThreadFunc, lReqSmp: %{public}d totalBufAvailable: %{public}d", reqSamples,
+            totalBufAvailable);
         // Update pcm frame count and end time (current time at the end of this process)
         totalSample_ += reqSamples;
         if (CheckToneStopped()) {
@@ -416,7 +405,6 @@ bool TonePlayerImpl::InitToneWaveInfo()
     return true;
 }
 
-
 bool TonePlayerImpl::InitAudioRenderer()
 {
     processSize_ = (rendererOptions_.streamInfo.samplingRate * C20MS) / C1000MS;
@@ -425,8 +413,7 @@ bool TonePlayerImpl::InitAudioRenderer()
     } else {
         audioRenderer_ = AudioRenderer::Create(rendererOptions_);
     }
-    CHECK_AND_RETURN_RET_LOG(audioRenderer_ != nullptr, false,
-        "Renderer create failed");
+    CHECK_AND_RETURN_RET_LOG(audioRenderer_ != nullptr, false, "Renderer create failed");
 
     if (rendererOptions_.rendererInfo.streamUsage == STREAM_USAGE_VOICE_MODEM_COMMUNICATION) {
         audioRenderer_->EnableVoiceModemCommunicationStartStream(true);
@@ -458,4 +445,4 @@ bool TonePlayerImpl::InitAudioRenderer()
     return true;
 }
 } // end namespace AudioStandard
-} // end OHOS
+} // namespace OHOS

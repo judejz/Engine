@@ -27,14 +27,14 @@
 #include "runtime_context.h"
 
 namespace DistributedDB {
-std::atomic<bool> MultiVerVacuum::enabled_{true};
+std::atomic<bool> MultiVerVacuum::enabled_ { true };
 
 void MultiVerVacuum::Enable(bool isEnable)
 {
     enabled_ = isEnable;
 }
 
-int MultiVerVacuum::Launch(const std::string &dbIdentifier, MultiVerVacuumExecutor *dbHandle)
+int MultiVerVacuum::Launch(const std::string& dbIdentifier, MultiVerVacuumExecutor* dbHandle)
 {
     if (!enabled_) {
         LOGW("[Vacuum][Launch] Functionality Not Enabled!");
@@ -49,7 +49,7 @@ int MultiVerVacuum::Launch(const std::string &dbIdentifier, MultiVerVacuumExecut
         dbMapVacuumTask_[dbIdentifier].runWaitOrder = incRunWaitOrder_++;
         dbMapVacuumTask_[dbIdentifier].databaseHandle = dbHandle;
     } else if (dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::ABORT_DONE ||
-        dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::FINISH) {
+               dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::FINISH) {
         // Reset vacuum task
         dbMapVacuumTask_[dbIdentifier].status = VacuumTaskStatus::RUN_WAIT;
         dbMapVacuumTask_[dbIdentifier].launchErrorHappen = false;
@@ -67,7 +67,7 @@ int MultiVerVacuum::Launch(const std::string &dbIdentifier, MultiVerVacuumExecut
     return E_OK;
 }
 
-int MultiVerVacuum::Pause(const std::string &dbIdentifier)
+int MultiVerVacuum::Pause(const std::string& dbIdentifier)
 {
     if (!enabled_) {
         return E_OK;
@@ -80,12 +80,12 @@ int MultiVerVacuum::Pause(const std::string &dbIdentifier)
     if (dbMapVacuumTask_.count(dbIdentifier) == 0) {
         return -E_NOT_FOUND;
     } else if (dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::RUN_WAIT ||
-        dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::PAUSE_DONE) {
+               dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::PAUSE_DONE) {
         dbMapVacuumTask_[dbIdentifier].status = VacuumTaskStatus::PAUSE_DONE;
         dbMapVacuumTask_[dbIdentifier].immediatelyRelaunchable = false;
         IncPauseNeedCount(dbMapVacuumTask_[dbIdentifier]);
     } else if (dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::RUN_NING ||
-        dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::PAUSE_WAIT) {
+               dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::PAUSE_WAIT) {
         dbMapVacuumTask_[dbIdentifier].status = VacuumTaskStatus::PAUSE_WAIT;
         dbMapVacuumTask_[dbIdentifier].immediatelyRelaunchable = false;
         IncPauseNeedCount(dbMapVacuumTask_[dbIdentifier]);
@@ -93,8 +93,8 @@ int MultiVerVacuum::Pause(const std::string &dbIdentifier)
             // In concurrency scenario that executor is about to finish this task, the final status may be FINISH.
             // Even more, in case Abort be called immediately after task finished, the final status may be ABORT_DONE.
             return dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::PAUSE_DONE ||
-                dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::ABORT_DONE ||
-                dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::FINISH;
+                   dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::ABORT_DONE ||
+                   dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::FINISH;
         });
     } else if (dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::FINISH) {
         dbMapVacuumTask_[dbIdentifier].immediatelyRelaunchable = false;
@@ -106,7 +106,7 @@ int MultiVerVacuum::Pause(const std::string &dbIdentifier)
     return E_OK;
 }
 
-int MultiVerVacuum::Continue(const std::string &dbIdentifier, bool autoRelaunchOnce)
+int MultiVerVacuum::Continue(const std::string& dbIdentifier, bool autoRelaunchOnce)
 {
     if (!enabled_) {
         return E_OK;
@@ -156,7 +156,7 @@ int MultiVerVacuum::Continue(const std::string &dbIdentifier, bool autoRelaunchO
     return E_OK;
 }
 
-int MultiVerVacuum::Abort(const std::string &dbIdentifier)
+int MultiVerVacuum::Abort(const std::string& dbIdentifier)
 {
     if (!enabled_) {
         return E_OK;
@@ -172,8 +172,8 @@ int MultiVerVacuum::Abort(const std::string &dbIdentifier)
     if (dbMapVacuumTask_.count(dbIdentifier) == 0) {
         return -E_NOT_FOUND;
     } else if (dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::RUN_WAIT ||
-        dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::PAUSE_DONE ||
-        dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::FINISH) {
+               dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::PAUSE_DONE ||
+               dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::FINISH) {
         dbMapVacuumTask_[dbIdentifier].status = VacuumTaskStatus::ABORT_DONE;
         dbMapVacuumTask_[dbIdentifier].launchErrorHappen = false;
         dbMapVacuumTask_[dbIdentifier].immediatelyRelaunchable = false;
@@ -181,13 +181,13 @@ int MultiVerVacuum::Abort(const std::string &dbIdentifier)
         dbMapVacuumTask_[dbIdentifier].databaseHandle = nullptr;
         ResetNodeAndRecordContextInfo(dbMapVacuumTask_[dbIdentifier]);
     } else if (dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::RUN_NING ||
-        dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::PAUSE_WAIT) {
+               dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::PAUSE_WAIT) {
         dbMapVacuumTask_[dbIdentifier].status = VacuumTaskStatus::ABORT_WAIT;
         dbMapVacuumTask_[dbIdentifier].immediatelyRelaunchable = false;
         vacuumTaskCv_.wait(vacuumTaskLockGuard, [this, &dbIdentifier] {
             // In concurrency scenario that executor is about to finish this task, the final status may be FINISH
             return dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::ABORT_DONE ||
-                dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::FINISH;
+                   dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::FINISH;
         });
         // Resource is cleaned by background task, still set ABORT_DONE and reset launchErrorHappen and databaseHandle.
         dbMapVacuumTask_[dbIdentifier].status = VacuumTaskStatus::ABORT_DONE;
@@ -200,7 +200,7 @@ int MultiVerVacuum::Abort(const std::string &dbIdentifier)
     return E_OK;
 }
 
-int MultiVerVacuum::AutoRelaunchOnce(const std::string &dbIdentifier)
+int MultiVerVacuum::AutoRelaunchOnce(const std::string& dbIdentifier)
 {
     if (!enabled_) {
         return E_OK;
@@ -217,7 +217,7 @@ int MultiVerVacuum::AutoRelaunchOnce(const std::string &dbIdentifier)
             static_cast<int>(dbMapVacuumTask_[dbIdentifier].status));
         return -E_NOT_PERMIT;
     } else if (dbMapVacuumTask_[dbIdentifier].status == VacuumTaskStatus::FINISH &&
-        dbMapVacuumTask_[dbIdentifier].immediatelyRelaunchable) {
+               dbMapVacuumTask_[dbIdentifier].immediatelyRelaunchable) {
         // Relaunch this task immediately
         dbMapVacuumTask_[dbIdentifier].status = VacuumTaskStatus::RUN_WAIT;
         dbMapVacuumTask_[dbIdentifier].autoRelaunchOnce = false;
@@ -230,7 +230,7 @@ int MultiVerVacuum::AutoRelaunchOnce(const std::string &dbIdentifier)
     return E_OK;
 }
 
-int MultiVerVacuum::QueryStatus(const std::string &dbIdentifier, VacuumTaskStatus &outStatus) const
+int MultiVerVacuum::QueryStatus(const std::string& dbIdentifier, VacuumTaskStatus& outStatus) const
 {
     if (dbIdentifier.empty()) {
         return -E_INVALID_ARGS;
@@ -249,21 +249,19 @@ MultiVerVacuum::~MultiVerVacuum()
 {
     // Mainly for stop the background task, resources automatically clean by this deconstruction
     std::unique_lock<std::mutex> vacuumTaskLockGuard(vacuumTaskMutex_);
-    for (auto &each : dbMapVacuumTask_) {
+    for (auto& each : dbMapVacuumTask_) {
         if (each.second.status == VacuumTaskStatus::RUN_WAIT || each.second.status == VacuumTaskStatus::PAUSE_DONE) {
             // For RUN_WAIT and PAUSE_DONE, change to ABORT_DONE
             each.second.status = VacuumTaskStatus::ABORT_DONE;
         } else if (each.second.status == VacuumTaskStatus::RUN_NING ||
-            each.second.status == VacuumTaskStatus::PAUSE_WAIT) {
+                   each.second.status == VacuumTaskStatus::PAUSE_WAIT) {
             // For RUN_NING and PAUSE_WAIT, change to ABORT_WAIT
             each.second.status = VacuumTaskStatus::ABORT_WAIT;
         }
         // For ABORT_WAIT, ABORT_DONE and FINISH, remain as it is.
     }
     // Wait for background task to quit
-    vacuumTaskCv_.wait(vacuumTaskLockGuard, [this] {
-        return !isBackgroundVacuumTaskInExecution_;
-    });
+    vacuumTaskCv_.wait(vacuumTaskLockGuard, [this] { return !isBackgroundVacuumTaskInExecution_; });
 }
 
 void MultiVerVacuum::VacuumTaskExecutor()
@@ -290,7 +288,7 @@ void MultiVerVacuum::VacuumTaskExecutor()
     }
 }
 
-void MultiVerVacuum::ExecuteSpecificVacuumTask(VacuumTaskContext &inTask)
+void MultiVerVacuum::ExecuteSpecificVacuumTask(VacuumTaskContext& inTask)
 {
     // No other thread will access handle, node and record field of a RUN_NING, PAUSE_WAIT, ABORT_WAIT status task
     // So it is concurrency safe to access or change these field without protection of lockguard
@@ -342,12 +340,12 @@ void MultiVerVacuum::ExecuteSpecificVacuumTask(VacuumTaskContext &inTask)
     }
 }
 
-int MultiVerVacuum::DealWithLeftBranchCommit(VacuumTaskContext &inTask)
+int MultiVerVacuum::DealWithLeftBranchCommit(VacuumTaskContext& inTask)
 {
     return DoDealCommitOfLeftOrRight(inTask, inTask.leftBranchCommits, true);
 }
 
-int MultiVerVacuum::DealWithLeftBranchVacuumNeedRecord(VacuumTaskContext &inTask)
+int MultiVerVacuum::DealWithLeftBranchVacuumNeedRecord(VacuumTaskContext& inTask)
 {
     int errCode = DoCommitAndQuitIfWaitStatusObserved(inTask);
     if (errCode != E_OK) {
@@ -355,16 +353,16 @@ int MultiVerVacuum::DealWithLeftBranchVacuumNeedRecord(VacuumTaskContext &inTask
     }
     // No other thread will access handle, node and record field of a RUN_NING, PAUSE_WAIT, ABORT_WAIT status task
     // So it is concurrency safe to access or change these field without protection of lockguard
-    const MultiVerRecordInfo &record = inTask.vacuumNeedRecords.front();
+    const MultiVerRecordInfo& record = inTask.vacuumNeedRecords.front();
     LOGD("[Vacuum][DealLeftRecord] Type=%" PRIu32 ", Version=%" PRIu64 ", HashKey=%s.",
         static_cast<uint32_t>(record.type), record.version, VEC_TO_STR(record.hashKey));
     if (inTask.shadowRecords.empty()) {
         if (record.type == RecordType::CLEAR) {
-            errCode = inTask.databaseHandle->GetShadowRecordsOfClearTypeRecord(record.version, record.hashKey,
-                inTask.shadowRecords);
+            errCode = inTask.databaseHandle->GetShadowRecordsOfClearTypeRecord(
+                record.version, record.hashKey, inTask.shadowRecords);
         } else {
-            errCode = inTask.databaseHandle->GetShadowRecordsOfNonClearTypeRecord(record.version, record.hashKey,
-                inTask.shadowRecords);
+            errCode = inTask.databaseHandle->GetShadowRecordsOfNonClearTypeRecord(
+                record.version, record.hashKey, inTask.shadowRecords);
         }
         if (errCode != E_OK) {
             LOGE("[Vacuum][DealLeftRecord] GetShadowRecords fail, Type=%d, Version=%llu, HashKey=%s, errCode=%d.",
@@ -400,23 +398,23 @@ int MultiVerVacuum::DealWithLeftBranchVacuumNeedRecord(VacuumTaskContext &inTask
     return E_OK;
 }
 
-int MultiVerVacuum::DealWithLeftBranchShadowRecord(VacuumTaskContext &inTask)
+int MultiVerVacuum::DealWithLeftBranchShadowRecord(VacuumTaskContext& inTask)
 {
     return DoDeleteRecordOfLeftShadowOrRightVacuumNeed(inTask, inTask.shadowRecords);
 }
 
-int MultiVerVacuum::DealWithRightBranchCommit(VacuumTaskContext &inTask)
+int MultiVerVacuum::DealWithRightBranchCommit(VacuumTaskContext& inTask)
 {
     return DoDealCommitOfLeftOrRight(inTask, inTask.rightBranchCommits, false);
 }
 
-int MultiVerVacuum::DealWithRightBranchVacuumNeedRecord(VacuumTaskContext &inTask)
+int MultiVerVacuum::DealWithRightBranchVacuumNeedRecord(VacuumTaskContext& inTask)
 {
     return DoDeleteRecordOfLeftShadowOrRightVacuumNeed(inTask, inTask.vacuumNeedRecords);
 }
 
-int MultiVerVacuum::DoDealCommitOfLeftOrRight(VacuumTaskContext &inTask, std::list<MultiVerCommitInfo> &commitList,
-    bool isLeft)
+int MultiVerVacuum::DoDealCommitOfLeftOrRight(
+    VacuumTaskContext& inTask, std::list<MultiVerCommitInfo>& commitList, bool isLeft)
 {
     int errCode = DoCommitAndQuitIfWaitStatusObserved(inTask);
     if (errCode != E_OK) {
@@ -424,14 +422,15 @@ int MultiVerVacuum::DoDealCommitOfLeftOrRight(VacuumTaskContext &inTask, std::li
     }
     // No other thread will access handle, node and record field of a RUN_NING, PAUSE_WAIT, ABORT_WAIT status task
     // So it is concurrency safe to access or change these field without protection of lockguard
-    const MultiVerCommitInfo &commit = commitList.front();
+    const MultiVerCommitInfo& commit = commitList.front();
     LOGD("[Vacuum][DoDealCommit] Version=%llu, CommitId=%s, isLeft=%d.", ULL(commit.version),
         VEC_TO_STR(commit.commitId), isLeft);
     if (inTask.vacuumNeedRecords.empty()) {
         errCode = inTask.databaseHandle->GetVacuumNeedRecordsByVersion(commit.version, inTask.vacuumNeedRecords);
         if (errCode != E_OK) {
             LOGE("[Vacuum][DoDealCommit] GetVacuumNeedRecordsByVersion fail, Version=%llu, CommitId=%s, isLeft=%d, "
-                "errCode=%d.", ULL(commit.version), VEC_TO_STR(commit.commitId), isLeft, errCode);
+                 "errCode=%d.",
+                ULL(commit.version), VEC_TO_STR(commit.commitId), isLeft, errCode);
             DoRollBackAndFinish(inTask);
             return errCode;
         }
@@ -467,8 +466,8 @@ int MultiVerVacuum::DoDealCommitOfLeftOrRight(VacuumTaskContext &inTask, std::li
     return E_OK;
 }
 
-int MultiVerVacuum::DoDeleteRecordOfLeftShadowOrRightVacuumNeed(VacuumTaskContext &inTask,
-    std::list<MultiVerRecordInfo> &recordList)
+int MultiVerVacuum::DoDeleteRecordOfLeftShadowOrRightVacuumNeed(
+    VacuumTaskContext& inTask, std::list<MultiVerRecordInfo>& recordList)
 {
     int errCode = DoCommitAndQuitIfWaitStatusObserved(inTask);
     if (errCode != E_OK) {
@@ -476,7 +475,7 @@ int MultiVerVacuum::DoDeleteRecordOfLeftShadowOrRightVacuumNeed(VacuumTaskContex
     }
     // No other thread will access handle, node and record field of a RUN_NING, PAUSE_WAIT, ABORT_WAIT status task
     // So it is concurrency safe to access or change these field without protection of lockguard
-    const MultiVerRecordInfo &record = recordList.front();
+    const MultiVerRecordInfo& record = recordList.front();
     LOGD("[Vacuum][DoDeleteRecord] Type=%u, Version=%llu, HashKey=%s.", static_cast<unsigned>(record.type),
         ULL(record.version), VEC_TO_STR(record.hashKey));
     errCode = StartTransactionIfNotYet(inTask);
@@ -497,14 +496,14 @@ int MultiVerVacuum::DoDeleteRecordOfLeftShadowOrRightVacuumNeed(VacuumTaskContex
     return E_OK;
 }
 
-void MultiVerVacuum::DoRollBackAndFinish(VacuumTaskContext &inTask)
+void MultiVerVacuum::DoRollBackAndFinish(VacuumTaskContext& inTask)
 {
     RollBackTransactionIfNeed(inTask);
     std::lock_guard<std::mutex> vacuumTaskLockGuard(vacuumTaskMutex_);
     FinishVaccumTask(inTask);
 }
 
-int MultiVerVacuum::DoCommitAndQuitIfWaitStatusObserved(VacuumTaskContext &inTask)
+int MultiVerVacuum::DoCommitAndQuitIfWaitStatusObserved(VacuumTaskContext& inTask)
 {
     bool waitStatusObserved = false;
     {
@@ -536,7 +535,7 @@ int MultiVerVacuum::DoCommitAndQuitIfWaitStatusObserved(VacuumTaskContext &inTas
     return E_OK;
 }
 
-int MultiVerVacuum::StartTransactionIfNotYet(VacuumTaskContext &inTask)
+int MultiVerVacuum::StartTransactionIfNotYet(VacuumTaskContext& inTask)
 {
     if (!inTask.isTransactionStarted) {
         int errCode = inTask.databaseHandle->StartTransactionForVacuum();
@@ -549,7 +548,7 @@ int MultiVerVacuum::StartTransactionIfNotYet(VacuumTaskContext &inTask)
     return E_OK;
 }
 
-int MultiVerVacuum::CommitTransactionIfNeed(VacuumTaskContext &inTask)
+int MultiVerVacuum::CommitTransactionIfNeed(VacuumTaskContext& inTask)
 {
     if (inTask.isTransactionStarted) {
         // Whether CommitTransactionForVacuum fail or not, the transaction is ended.
@@ -563,7 +562,7 @@ int MultiVerVacuum::CommitTransactionIfNeed(VacuumTaskContext &inTask)
     return E_OK;
 }
 
-void MultiVerVacuum::RollBackTransactionIfNeed(VacuumTaskContext &inTask)
+void MultiVerVacuum::RollBackTransactionIfNeed(VacuumTaskContext& inTask)
 {
     if (inTask.isTransactionStarted) {
         // Whether RollBackTransactionForVacuum fail or not, the transaction is ended.
@@ -575,7 +574,7 @@ void MultiVerVacuum::RollBackTransactionIfNeed(VacuumTaskContext &inTask)
     }
 }
 
-void MultiVerVacuum::FinishVaccumTask(VacuumTaskContext &inTask)
+void MultiVerVacuum::FinishVaccumTask(VacuumTaskContext& inTask)
 {
     inTask.status = VacuumTaskStatus::FINISH;
     // It is OK to reset the autoRelaunchOnce. Since this is called when this task is RUN_NING status, all pause to
@@ -585,7 +584,7 @@ void MultiVerVacuum::FinishVaccumTask(VacuumTaskContext &inTask)
     ResetNodeAndRecordContextInfo(inTask);
 }
 
-void MultiVerVacuum::RelaunchVacuumTask(VacuumTaskContext &inTask)
+void MultiVerVacuum::RelaunchVacuumTask(VacuumTaskContext& inTask)
 {
     inTask.status = VacuumTaskStatus::RUN_WAIT;
     inTask.runWaitOrder = incRunWaitOrder_++; // Queue at the back
@@ -594,7 +593,7 @@ void MultiVerVacuum::RelaunchVacuumTask(VacuumTaskContext &inTask)
     ResetNodeAndRecordContextInfo(inTask);
 }
 
-void MultiVerVacuum::AbortVacuumTask(VacuumTaskContext &inTask)
+void MultiVerVacuum::AbortVacuumTask(VacuumTaskContext& inTask)
 {
     inTask.status = VacuumTaskStatus::ABORT_DONE;
     inTask.autoRelaunchOnce = false;
@@ -602,7 +601,7 @@ void MultiVerVacuum::AbortVacuumTask(VacuumTaskContext &inTask)
     ResetNodeAndRecordContextInfo(inTask);
 }
 
-void MultiVerVacuum::ResetNodeAndRecordContextInfo(VacuumTaskContext &inTask)
+void MultiVerVacuum::ResetNodeAndRecordContextInfo(VacuumTaskContext& inTask)
 {
     inTask.leftBranchCommits.clear();
     inTask.rightBranchCommits.clear();
@@ -611,11 +610,11 @@ void MultiVerVacuum::ResetNodeAndRecordContextInfo(VacuumTaskContext &inTask)
     inTask.isTransactionStarted = false;
 }
 
-int MultiVerVacuum::SearchVacuumTaskToExecute(std::string &outDbIdentifier)
+int MultiVerVacuum::SearchVacuumTaskToExecute(std::string& outDbIdentifier)
 {
     // Find a vacuum task with the smallest runWaitOrder among tasks that is in RUN_WAIT Status(Except In Error).
     uint64_t minRunWaitOrder = UINT64_MAX;
-    for (auto &eachTask : dbMapVacuumTask_) {
+    for (auto& eachTask : dbMapVacuumTask_) {
         LOGD("[Vacuum][Search] db=%s, status=%d, error=%d, relaunch=%d, immediate=%d, runWait=%llu, pauseCount=%llu.",
             eachTask.first.c_str(), static_cast<int>(eachTask.second.status), eachTask.second.launchErrorHappen,
             eachTask.second.autoRelaunchOnce, eachTask.second.immediatelyRelaunchable,
@@ -652,12 +651,12 @@ void MultiVerVacuum::ActivateBackgroundVacuumTaskExecution()
     }
 }
 
-void MultiVerVacuum::IncPauseNeedCount(VacuumTaskContext &inTask)
+void MultiVerVacuum::IncPauseNeedCount(VacuumTaskContext& inTask)
 {
     inTask.pauseNeedCount++;
 }
 
-void MultiVerVacuum::DecPauseNeedCount(VacuumTaskContext &inTask)
+void MultiVerVacuum::DecPauseNeedCount(VacuumTaskContext& inTask)
 {
     if (inTask.pauseNeedCount == 0) {
         LOGE("[Vacuum][DecPause] PauseNeedCount Zero Before Decrease.");
@@ -666,7 +665,7 @@ void MultiVerVacuum::DecPauseNeedCount(VacuumTaskContext &inTask)
     inTask.pauseNeedCount--;
 }
 
-bool MultiVerVacuum::IsPauseNotNeed(VacuumTaskContext &inTask)
+bool MultiVerVacuum::IsPauseNotNeed(VacuumTaskContext& inTask)
 {
     return inTask.pauseNeedCount == 0;
 }

@@ -31,11 +31,11 @@ public:
 
     virtual ~AudioBaseCodec() = default;
 
-    virtual int32_t Init(const Media::Format &format) = 0;
+    virtual int32_t Init(const Media::Format& format) = 0;
 
-    virtual int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) = 0;
+    virtual int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer) = 0;
 
-    virtual int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) = 0;
+    virtual int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer) = 0;
 
     virtual int32_t Reset() = 0;
 

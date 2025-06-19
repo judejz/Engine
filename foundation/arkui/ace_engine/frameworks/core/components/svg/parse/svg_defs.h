@@ -50,8 +50,7 @@ public:
             return nullptr;
         }
         for (auto& child : children_) {
-            if (AceType::InstanceOf<SvgMask>(child) ||
-                AceType::InstanceOf<SvgPattern>(child) ||
+            if (AceType::InstanceOf<SvgMask>(child) || AceType::InstanceOf<SvgPattern>(child) ||
                 AceType::InstanceOf<SvgFilter>(child)) {
                 auto childRender = child->CreateRender(layoutParam, nullptr, useBox);
                 if (childRender) {

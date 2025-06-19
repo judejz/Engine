@@ -72,10 +72,10 @@ public:
         handleOnErrorFunc_ = nullptr;
     }
 
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override
+    int32_t OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override
     {
-        LOGI("AtomicServiceStatusCallbackStub::OnReceived, code = %{public}u, flags= %{public}d.",
-            code, option.GetFlags());
+        LOGI("AtomicServiceStatusCallbackStub::OnReceived, code = %{public}u, flags= %{public}d.", code,
+            option.GetFlags());
         std::u16string descriptor = AtomicServiceStatusCallbackStub::GetDescriptor();
         std::u16string remoteDescriptor = data.ReadInterfaceToken();
         if (descriptor != remoteDescriptor) {
@@ -104,7 +104,7 @@ private:
     {
         return OnActionEvent();
     }
-    int32_t HandleOnError(MessageParcel &data)
+    int32_t HandleOnError(MessageParcel& data)
     {
         int32_t code = data.ReadInt32();
         std::string msg = data.ReadString();
@@ -114,7 +114,7 @@ private:
     using HandleOnActionEventFunc = int32_t (AtomicServiceStatusCallbackStub::*)();
     HandleOnActionEventFunc handleOnActionEventFunc_;
 
-    using HandleOnErrorFunc = int32_t (AtomicServiceStatusCallbackStub::*)(MessageParcel &data);
+    using HandleOnErrorFunc = int32_t (AtomicServiceStatusCallbackStub::*)(MessageParcel& data);
     HandleOnErrorFunc handleOnErrorFunc_;
 
     DISALLOW_COPY_AND_MOVE(AtomicServiceStatusCallbackStub);
@@ -205,9 +205,8 @@ void PageUrlCheckerOhos::LoadPageUrl(const std::string& url, const std::function
     auto appInfo = context_->GetApplicationInfo();
     if (appInfo) {
         std::vector<OHOS::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
-        auto res = std::any_of(moduleList.begin(), moduleList.end(), [moduleName](const auto &module) {
-            return module.moduleName == moduleName;
-        });
+        auto res = std::any_of(moduleList.begin(), moduleList.end(),
+            [moduleName](const auto& module) { return module.moduleName == moduleName; });
         if (res) {
             callback();
             return;
@@ -216,15 +215,14 @@ void PageUrlCheckerOhos::LoadPageUrl(const std::string& url, const std::function
         auto bms = GetBundleManager();
         CHECK_NULL_VOID(bms);
         std::vector<AppExecFwk::BaseSharedBundleInfo> baseSharedBundleInfo;
-        if (bms->GetBaseSharedBundleInfos(bundleName, baseSharedBundleInfo) != 0 &&
-            baseSharedBundleInfo.size() != 0) {
+        if (bms->GetBaseSharedBundleInfos(bundleName, baseSharedBundleInfo) != 0 && baseSharedBundleInfo.size() != 0) {
             callback();
             return;
         }
 
         AppExecFwk::BundleInfo bundleInfo;
-        int32_t ret = bms->GetDependentBundleInfo(bundleName, bundleInfo,
-            AppExecFwk::GetDependentBundleInfoFlag::GET_APP_SERVICE_HSP_BUNDLE_INFO);
+        int32_t ret = bms->GetDependentBundleInfo(
+            bundleName, bundleInfo, AppExecFwk::GetDependentBundleInfoFlag::GET_APP_SERVICE_HSP_BUNDLE_INFO);
         if (ret == ERR_OK && bundleInfo.hapModuleInfos.size() != 0) {
             callback();
             return;
@@ -279,8 +277,7 @@ void PageUrlCheckerOhos::NotifyPageShow(const std::string& pageName)
     pageStateData.pageName = pageName;
     pageStateData.targetBundleName = targetBundleName;
     pageStateData.targetModuleName = targetModuleName;
-    DelayedSingleton<AppExecFwk::AppMgrClient>::GetInstance()->
-        NotifyPageShow(context_->GetToken(), pageStateData);
+    DelayedSingleton<AppExecFwk::AppMgrClient>::GetInstance()->NotifyPageShow(context_->GetToken(), pageStateData);
 }
 
 void PageUrlCheckerOhos::NotifyPageHide(const std::string& pageName)
@@ -295,12 +292,11 @@ void PageUrlCheckerOhos::NotifyPageHide(const std::string& pageName)
     pageStateData.pageName = pageName;
     pageStateData.targetBundleName = targetBundleName;
     pageStateData.targetModuleName = targetModuleName;
-    DelayedSingleton<AppExecFwk::AppMgrClient>::GetInstance()->
-        NotifyPageHide(context_->GetToken(), pageStateData);
+    DelayedSingleton<AppExecFwk::AppMgrClient>::GetInstance()->NotifyPageHide(context_->GetToken(), pageStateData);
 }
 
-void PageUrlCheckerOhos::GetTargetPageInfo(const std::string& pageName, std::string& targetBundleName,
-    std::string& targetModuleName) const
+void PageUrlCheckerOhos::GetTargetPageInfo(
+    const std::string& pageName, std::string& targetBundleName, std::string& targetModuleName) const
 {
     if (pageName.substr(0, strlen(BUNDLE_TAG)) == BUNDLE_TAG) {
         size_t bundleEndPos = pageName.find('/');

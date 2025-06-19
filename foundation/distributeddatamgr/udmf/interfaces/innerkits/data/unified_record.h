@@ -32,20 +32,21 @@ public:
     virtual ~UnifiedRecord() = default;
 
     UDType GetType() const;
-    void SetType(const UDType &type);
+    void SetType(const UDType& type);
     virtual int64_t GetSize();
 
     std::string GetUid() const;
-    void SetUid(const std::string &id);
+    void SetUid(const std::string& id);
     virtual ValueType GetValue();
-    void SetValue(const ValueType &value);
+    void SetValue(const ValueType& value);
     ValueType GetOriginValue();
 
 protected:
-    static constexpr const char *UNIFORM_DATA_TYPE = "uniformDataType";
-    static constexpr const char *DETAILS = "details";
+    static constexpr const char* UNIFORM_DATA_TYPE = "uniformDataType";
+    static constexpr const char* DETAILS = "details";
     UDType dataType_;
     ValueType value_;
+
 private:
     std::string uid_; // unique identifier
 };

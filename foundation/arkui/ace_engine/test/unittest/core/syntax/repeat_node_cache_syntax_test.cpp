@@ -65,9 +65,7 @@ RefPtr<FrameNode> RepeatNodeCacheSyntaxTest::CreateNode(const std::string& tag)
 /**
  * Function needed by RepeatVirtualScrollCaches constructor
  */
-auto g_onCreateNode = [](uint32_t forIndex) {
-    std::cout << "onCreateNode for index: " << forIndex << std::endl;
-};
+auto g_onCreateNode = [](uint32_t forIndex) { std::cout << "onCreateNode for index: " << forIndex << std::endl; };
 
 /**
  * Function needed by RepeatVirtualScrollCaches constructor
@@ -107,19 +105,15 @@ auto g_onGetTypes4Range = [](uint32_t from, uint32_t to) -> std::list<std::strin
 /**
  * Function needed by RepeatVirtualScrollNode constructor
  */
-auto g_onSetActiveRange = [](int32_t from, int32_t to) {
-};
+auto g_onSetActiveRange = [](int32_t from, int32_t to) {};
 
 /**
  * Map needed by RepeatVirtualScrollCaches constructor
  */
 const std::map<std::string, std::pair<bool, uint32_t>> cacheCountL24ttype = {
     // { template, { cachedCountSpecified, cacheCount } }
-    {"element1", { true, 1 }},
-    {"element2", { true, 2 } },
-    {"element3", { true, 3 }},
-    {"element4", { true, 4 }},
-    {"element5", { true, 5 }}
+    { "element1", { true, 1 } }, { "element2", { true, 2 } }, { "element3", { true, 3 } }, { "element4", { true, 4 } },
+    { "element5", { true, 5 } }
 };
 
 /**
@@ -127,8 +121,7 @@ const std::map<std::string, std::pair<bool, uint32_t>> cacheCountL24ttype = {
  */
 const std::map<std::string, std::pair<bool, uint32_t>> templateCachedCountMap = {
     // { template, { cachedCountSpecified, cacheCount } }
-    {"elmt1", { true, 1} },
-    {"elmt2", { true, 2} }
+    { "elmt1", { true, 1 } }, { "elmt2", { true, 2 } }
 };
 /**
  * @tc.name: RepeatNodeCacheTest001
@@ -137,13 +130,10 @@ const std::map<std::string, std::pair<bool, uint32_t>> templateCachedCountMap = 
  */
 HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest001, TestSize.Level1)
 {
-    std::cout<<"RepeatNodeCacheTest001"<<std::endl;
+    std::cout << "RepeatNodeCacheTest001" << std::endl;
 
-    RepeatVirtualScrollCaches caches(cacheCountL24ttype,
-                                     g_onCreateNode,
-                                     g_onUpdateNode,
-                                     g_onGetKeys4Range,
-                                     g_onGetTypes4Range);
+    RepeatVirtualScrollCaches caches(
+        cacheCountL24ttype, g_onCreateNode, g_onUpdateNode, g_onGetKeys4Range, g_onGetTypes4Range);
 
     /**
      * @tc.steps: step1. Try to get key for index 2.
@@ -168,15 +158,12 @@ HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest001, TestSize.Level1)
  */
 HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest002, TestSize.Level1)
 {
-    std::cout<<"RepeatNodeCacheTest002"<<std::endl;
+    std::cout << "RepeatNodeCacheTest002" << std::endl;
 
-    RepeatVirtualScrollCaches caches(cacheCountL24ttype,
-                                     g_onCreateNode,
-                                     g_onUpdateNode,
-                                     g_onGetKeys4Range,
-                                     g_onGetTypes4Range);
+    RepeatVirtualScrollCaches caches(
+        cacheCountL24ttype, g_onCreateNode, g_onUpdateNode, g_onGetKeys4Range, g_onGetTypes4Range);
 
-     /**
+    /**
      * @tc.steps: step1. Try to get key for index 2.
      * @tc.expected: Because second parameter is true FetchMoreKeysTTypes will be called and Key2 string is returned
      */
@@ -205,13 +192,10 @@ HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest002, TestSize.Level1)
  */
 HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest003, TestSize.Level1)
 {
-    std::cout<<"RepeatNodeCacheTest003"<<std::endl;
+    std::cout << "RepeatNodeCacheTest003" << std::endl;
 
-    RepeatVirtualScrollCaches caches(cacheCountL24ttype,
-                                     g_onCreateNode,
-                                     g_onUpdateNode,
-                                     g_onGetKeys4Range,
-                                     g_onGetTypes4Range);
+    RepeatVirtualScrollCaches caches(
+        cacheCountL24ttype, g_onCreateNode, g_onUpdateNode, g_onGetKeys4Range, g_onGetTypes4Range);
 
     /**
      * @tc.steps: step1. Try to get UINode from index 2
@@ -229,20 +213,16 @@ HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest003, TestSize.Level1)
  */
 HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest004, TestSize.Level1)
 {
-    std::cout<<"RepeatNodeCacheTest004"<<std::endl;
+    std::cout << "RepeatNodeCacheTest004" << std::endl;
 
-    RepeatVirtualScrollCaches caches(cacheCountL24ttype,
-                                     g_onCreateNode,
-                                     g_onUpdateNode,
-                                     g_onGetKeys4Range,
-                                     g_onGetTypes4Range);
+    RepeatVirtualScrollCaches caches(
+        cacheCountL24ttype, g_onCreateNode, g_onUpdateNode, g_onGetKeys4Range, g_onGetTypes4Range);
 
-     /**
+    /**
      * @tc.steps: step1. Get distance from active range of index 2
      * @tc.expected: Because active range index is 0 it expected that number 2 is returned.
      */
     int32_t dist = caches.GetDistanceFromRange(2);
-
 
     EXPECT_EQ(dist, 2);
 }
@@ -254,22 +234,14 @@ HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest004, TestSize.Level1)
  */
 HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest005, TestSize.Level1)
 {
-    std::cout<<"RepeatNodeCacheTest005"<<std::endl;
+    std::cout << "RepeatNodeCacheTest005" << std::endl;
 
     /**
      * @tc.steps: step1. Create node object
      * @tc.expected: Object is not nullptr.
      */
-    auto repeatNode = RepeatVirtualScrollNode::GetOrCreateRepeatNode(
-                          1,
-                          1,
-                          templateCachedCountMap,
-                          g_onCreateNode,
-                          g_onUpdateNode,
-                          g_onGetKeys4Range,
-                          g_onGetTypes4Range,
-                          g_onSetActiveRange
-                    );
+    auto repeatNode = RepeatVirtualScrollNode::GetOrCreateRepeatNode(1, 1, templateCachedCountMap, g_onCreateNode,
+        g_onUpdateNode, g_onGetKeys4Range, g_onGetTypes4Range, g_onSetActiveRange);
 
     EXPECT_NE(repeatNode, nullptr);
 }
@@ -281,22 +253,14 @@ HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest005, TestSize.Level1)
  */
 HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest006, TestSize.Level1)
 {
-    std::cout<<"RepeatNodeCacheTest006"<<std::endl;
+    std::cout << "RepeatNodeCacheTest006" << std::endl;
 
     /**
      * @tc.steps: step1. Create node object
      * @tc.expected: Object is not nullptr.
      */
-    auto repeatNode = RepeatVirtualScrollNode::GetOrCreateRepeatNode(
-                          1,
-                          1,
-                          templateCachedCountMap,
-                          g_onCreateNode,
-                          g_onUpdateNode,
-                          g_onGetKeys4Range,
-                          g_onGetTypes4Range,
-                          g_onSetActiveRange
-                    );
+    auto repeatNode = RepeatVirtualScrollNode::GetOrCreateRepeatNode(1, 1, templateCachedCountMap, g_onCreateNode,
+        g_onUpdateNode, g_onGetKeys4Range, g_onGetTypes4Range, g_onSetActiveRange);
 
     /**
      * @tc.steps: step2. Update total count to 2
@@ -319,22 +283,14 @@ HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest006, TestSize.Level1)
  */
 HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest007, TestSize.Level1)
 {
-    std::cout<<"RepeatNodeCacheTest007"<<std::endl;
+    std::cout << "RepeatNodeCacheTest007" << std::endl;
 
     /**
      * @tc.steps: step1. Create node object
      * @tc.expected: Object is not nullptr.
      */
-    auto repeatNode = RepeatVirtualScrollNode::GetOrCreateRepeatNode(
-                          1,
-                          1,
-                          templateCachedCountMap,
-                          g_onCreateNode,
-                          g_onUpdateNode,
-                          g_onGetKeys4Range,
-                          g_onGetTypes4Range,
-                          g_onSetActiveRange
-                    );
+    auto repeatNode = RepeatVirtualScrollNode::GetOrCreateRepeatNode(1, 1, templateCachedCountMap, g_onCreateNode,
+        g_onUpdateNode, g_onGetKeys4Range, g_onGetTypes4Range, g_onSetActiveRange);
 
     /**
      * @tc.steps: step2. Get children count
@@ -352,22 +308,14 @@ HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest007, TestSize.Level1)
  */
 HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest008, TestSize.Level1)
 {
-    std::cout<<"RepeatNodeCacheTest008"<<std::endl;
+    std::cout << "RepeatNodeCacheTest008" << std::endl;
 
     /**
      * @tc.steps: step1. Create node object
      * @tc.expected: Object is not nullptr.
      */
-    auto repeatNode = RepeatVirtualScrollNode::GetOrCreateRepeatNode(
-                          1,
-                          1,
-                          templateCachedCountMap,
-                          g_onCreateNode,
-                          g_onUpdateNode,
-                          g_onGetKeys4Range,
-                          g_onGetTypes4Range,
-                          g_onSetActiveRange
-                    );
+    auto repeatNode = RepeatVirtualScrollNode::GetOrCreateRepeatNode(1, 1, templateCachedCountMap, g_onCreateNode,
+        g_onUpdateNode, g_onGetKeys4Range, g_onGetTypes4Range, g_onSetActiveRange);
 
     /**
      * @tc.steps: step2. Call some common functions to make sure no crash happenes
@@ -378,7 +326,7 @@ HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest008, TestSize.Level1)
     repeatNode->UpdateRenderState(true);
     repeatNode->RecycleItems(0, 100);
 
-     /**
+    /**
      * @tc.steps: step3. Try to create node for index 2.
      * @tc.expected: Because viewStack->Finish() will eventually return nullptr node will also be nullptr
      */
@@ -394,22 +342,14 @@ HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest008, TestSize.Level1)
  */
 HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest009, TestSize.Level1)
 {
-    std::cout<<"RepeatNodeCacheTest009"<<std::endl;
+    std::cout << "RepeatNodeCacheTest009" << std::endl;
     const uint32_t totalCount = 10;
     /**
      * @tc.steps: step1. Create node object
      * @tc.expected: Object is not nullptr.
      */
-    auto repeatNode = RepeatVirtualScrollNode::GetOrCreateRepeatNode(
-                          1,
-                          totalCount,
-                          templateCachedCountMap,
-                          g_onCreateNode,
-                          g_onUpdateNode,
-                          g_onGetKeys4Range,
-                          g_onGetTypes4Range,
-                          g_onSetActiveRange
-                    );
+    auto repeatNode = RepeatVirtualScrollNode::GetOrCreateRepeatNode(1, totalCount, templateCachedCountMap,
+        g_onCreateNode, g_onUpdateNode, g_onGetKeys4Range, g_onGetTypes4Range, g_onSetActiveRange);
 
     /**
      * @tc.steps: step2. Ask frame count
@@ -421,4 +361,3 @@ HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest009, TestSize.Level1)
 }
 
 } // namespace OHOS::Ace::NG
-

@@ -26,7 +26,7 @@ public:
     AVCodecVideoDecoderImpl();
     ~AVCodecVideoDecoderImpl();
 
-    int32_t Configure(const Format &format) override;
+    int32_t Configure(const Format& format) override;
     int32_t Prepare() override;
     int32_t Start() override;
     int32_t Stop() override;
@@ -36,17 +36,17 @@ public:
     int32_t SetOutputSurface(sptr<Surface> surface) override;
     int32_t QueueInputBuffer(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag) override;
     int32_t QueueInputBuffer(uint32_t index) override;
-    int32_t GetOutputFormat(Format &format) override;
+    int32_t GetOutputFormat(Format& format) override;
     int32_t ReleaseOutputBuffer(uint32_t index, bool render) override;
     int32_t RenderOutputBufferAtTime(uint32_t index, int64_t renderTimestampNs) override;
-    int32_t SetParameter(const Format &format) override;
-    int32_t SetCallback(const std::shared_ptr<AVCodecCallback> &callback) override;
-    int32_t SetCallback(const std::shared_ptr<MediaCodecCallback> &callback) override;
+    int32_t SetParameter(const Format& format) override;
+    int32_t SetCallback(const std::shared_ptr<AVCodecCallback>& callback) override;
+    int32_t SetCallback(const std::shared_ptr<MediaCodecCallback>& callback) override;
 #ifdef SUPPORT_DRM
-    int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySessionProxy,
-        const bool svpFlag) override;
+    int32_t SetDecryptConfig(
+        const sptr<DrmStandard::IMediaKeySessionService>& keySessionProxy, const bool svpFlag) override;
 #endif
-    int32_t Init(AVCodecType type, bool isMimeType, const std::string &name, Format &format);
+    int32_t Init(AVCodecType type, bool isMimeType, const std::string& name, Format& format);
 
 private:
     std::shared_ptr<ICodecService> codecClient_ = nullptr;

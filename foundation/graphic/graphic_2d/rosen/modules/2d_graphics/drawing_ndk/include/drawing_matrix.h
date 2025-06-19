@@ -114,8 +114,8 @@ OH_Drawing_Matrix* OH_Drawing_MatrixCreateTranslation(float dx, float dy);
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_MatrixSetMatrix(OH_Drawing_Matrix*, float scaleX, float skewX, float transX,
-    float skewY, float scaleY, float transY, float persp0, float persp1, float persp2);
+void OH_Drawing_MatrixSetMatrix(OH_Drawing_Matrix*, float scaleX, float skewX, float transX, float skewY, float scaleY,
+    float transY, float persp0, float persp1, float persp2);
 
 /**
  * @brief Enumerates of scale to fit flags, how matrix is constructed to map one rect to another.
@@ -158,8 +158,8 @@ typedef enum {
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_MatrixSetRectToRect(OH_Drawing_Matrix*, const OH_Drawing_Rect* src,
-    const OH_Drawing_Rect* dst, OH_Drawing_ScaleToFit stf);
+bool OH_Drawing_MatrixSetRectToRect(
+    OH_Drawing_Matrix*, const OH_Drawing_Rect* src, const OH_Drawing_Rect* dst, OH_Drawing_ScaleToFit stf);
 
 /**
  * @brief Sets matrix to matrix multiplied by matrix constructed from rotating by degrees
@@ -353,8 +353,7 @@ void OH_Drawing_MatrixReset(OH_Drawing_Matrix*);
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MatrixConcat(OH_Drawing_Matrix* total, const OH_Drawing_Matrix* a,
-    const OH_Drawing_Matrix* b);
+void OH_Drawing_MatrixConcat(OH_Drawing_Matrix* total, const OH_Drawing_Matrix* a, const OH_Drawing_Matrix* b);
 
 /**
  * @brief Gets nine matrix values contained by matrix into array.
@@ -446,8 +445,8 @@ bool OH_Drawing_MatrixInvert(OH_Drawing_Matrix*, OH_Drawing_Matrix* inverse);
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_MatrixSetPolyToPoly(OH_Drawing_Matrix*, const OH_Drawing_Point2D* src,
-    const OH_Drawing_Point2D* dst, uint32_t count);
+bool OH_Drawing_MatrixSetPolyToPoly(
+    OH_Drawing_Matrix*, const OH_Drawing_Point2D* src, const OH_Drawing_Point2D* dst, uint32_t count);
 
 /**
  * @brief Maps the src point array to the dst point array by matrix transformation.
@@ -460,8 +459,8 @@ bool OH_Drawing_MatrixSetPolyToPoly(OH_Drawing_Matrix*, const OH_Drawing_Point2D
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MatrixMapPoints(const OH_Drawing_Matrix*, const OH_Drawing_Point2D* src,
-    OH_Drawing_Point2D* dst, int count);
+void OH_Drawing_MatrixMapPoints(
+    const OH_Drawing_Matrix*, const OH_Drawing_Point2D* src, OH_Drawing_Point2D* dst, int count);
 
 /**
  * @brief Sets dst to bounds of src corners mapped by matrix transformation.

@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "grd_api_manager.h"
 
@@ -32,13 +32,13 @@
 #include "rd_log_print.h"
 
 #ifndef _WIN32
-static void *g_library = nullptr;
+static void* g_library = nullptr;
 #endif
 
 static bool g_isGmdbLib = false;
 
 namespace DocumentDB {
-void GRD_DBApiInitCommon(GRD_APIInfo &GRD_DBApiInfo)
+void GRD_DBApiInitCommon(GRD_APIInfo& GRD_DBApiInfo)
 {
     GRD_DBApiInfo.DBOpenApi = GRD_DBOpenInner;
     GRD_DBApiInfo.DBCloseApi = GRD_DBCloseInner;
@@ -72,7 +72,7 @@ void GRD_DBApiInitCommon(GRD_APIInfo &GRD_DBApiInfo)
     GRD_DBApiInfo.KVBatchDestoryApi = GRD_KVBatchDestroyInner;
 }
 
-void GRD_DBApiInitEnhance(GRD_APIInfo &GRD_DBApiInfo)
+void GRD_DBApiInitEnhance(GRD_APIInfo& GRD_DBApiInfo)
 {
 #ifndef _WIN32
     GRD_DBApiInfo.DBOpenApi = (DBOpen)dlsym(g_library, "GRD_DBOpen");
@@ -108,7 +108,7 @@ void GRD_DBApiInitEnhance(GRD_APIInfo &GRD_DBApiInfo)
 #endif
 }
 
-void InitApiInfo(const char *configStr)
+void InitApiInfo(const char* configStr)
 {
     g_isGmdbLib = (configStr != nullptr);
 }

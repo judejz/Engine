@@ -48,8 +48,7 @@ double SvgNode::ConvertDimensionToPx(const Dimension& value, const Size& viewPor
     }
 }
 
-std::string SvgNode::AsClipPathCommands(const Size& viewPort,
-    const std::string& href) const
+std::string SvgNode::AsClipPathCommands(const Size& viewPort, const std::string& href) const
 {
     auto svgContext = svgContext_.Upgrade();
     if (!svgContext) {

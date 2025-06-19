@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "core/components_v2/inspector/stepper_composed_element.h"
 
 #include "base/log/dump_log.h"
@@ -33,8 +32,7 @@ const std::unordered_map<std::string, std::function<std::string(const StepperCom
 void StepperComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("index: ").append(GetIndex()));
+    DumpLog::GetInstance().AddDesc(std::string("index: ").append(GetIndex()));
 }
 
 std::unique_ptr<JsonValue> StepperComposedElement::ToJsonObject() const

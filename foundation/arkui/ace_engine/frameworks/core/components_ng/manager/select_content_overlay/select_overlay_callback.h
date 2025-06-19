@@ -53,18 +53,18 @@ struct TouchPointInfo {
 
 struct OverlayInfo : public virtual AceType {
     DECLARE_ACE_TYPE(OverlayInfo, AceType);
- 
+
 public:
     bool isSingleHandle = false;
     bool isShowMenu = false;
     bool isHiddenHandle = false;
- 
+
     bool CanBackPressed()
     {
         return isSingleHandle && !isShowMenu && isHiddenHandle;
     }
 };
- 
+
 class ACE_EXPORT SelectOverlayCallback : public virtual AceType {
     DECLARE_ACE_TYPE(SelectOverlayCallback, AceType);
 
@@ -113,8 +113,7 @@ public:
                 downPointInfo_ = { touchPoint, event.id, event.GetOffset() };
                 return;
             }
-            if (event.type == TouchType::MOVE && downPointInfo_ &&
-                downPointInfo_.IsAwayFromPoint(event)) {
+            if (event.type == TouchType::MOVE && downPointInfo_ && downPointInfo_.IsAwayFromPoint(event)) {
                 downPointInfo_.Reset();
                 return;
             }
@@ -132,7 +131,8 @@ public:
     }
 
     virtual void OnHandleLevelModeChanged(HandleLevelMode mode) {}
-    virtual bool CheckSwitchToMode(HandleLevelMode mode) {
+    virtual bool CheckSwitchToMode(HandleLevelMode mode)
+    {
         return true;
     }
     virtual void OnHandleIsHidden() {}

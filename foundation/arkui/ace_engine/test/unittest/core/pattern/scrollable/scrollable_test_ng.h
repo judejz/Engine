@@ -29,7 +29,7 @@ class ScrollableTestNg : public TestNG {
 public:
     void SetUp() override;
     void TearDown() override;
-    
+
 protected:
     virtual void InitNestedScrolls();
 

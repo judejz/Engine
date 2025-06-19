@@ -743,5 +743,5 @@ HWTEST_F(WebpDecoderTest, AllocOutputBufferTest002, TestSize.Level3)
     ASSERT_EQ(result, false);
     GTEST_LOG_(INFO) << "WebpDecoderTest: AllocOutputBufferTest002 end";
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

@@ -24,10 +24,10 @@ namespace OHOS {
 namespace MMI {
 class ConnectReqParcel final : public Parcelable {
 public:
-    static ConnectReqParcel *Unmarshalling(Parcel &in);
+    static ConnectReqParcel* Unmarshalling(Parcel& in);
     ConnectReqParcel() = default;
     ~ConnectReqParcel() override = default;
-    bool Marshalling(Parcel &out) const override;
+    bool Marshalling(Parcel& out) const override;
     ConnectDefReq data;
 };
 } // namespace MMI

@@ -25,12 +25,12 @@ static constexpr int32_t FORMAT_BUF_SIZE = 254;
 static constexpr uint64_t MEMORY_THRESHOLD_BYTE = 314572800;
 static constexpr uint64_t TIME_THRESHOLD_MS = 500;
 
-ImageDataStatistics::ImageDataStatistics(const std::string &title) : title_(title), memorySize_(0)
+ImageDataStatistics::ImageDataStatistics(const std::string& title) : title_(title), memorySize_(0)
 {
     startTime_ = ImageUtils::GetNowTimeMilliSeconds();
 }
 
-ImageDataStatistics::ImageDataStatistics(const char *fmt, ...) : memorySize_(0)
+ImageDataStatistics::ImageDataStatistics(const char* fmt, ...) : memorySize_(0)
 {
 #if !defined(_WIN32) && !defined(_APPLE)
     if (fmt == nullptr) {
@@ -63,10 +63,11 @@ ImageDataStatistics::~ImageDataStatistics()
     }
 
     if (timeInterval > TIME_THRESHOLD_MS) {
-        IMAGE_LOGD("%{public}s Costtime: [%{public}llu]ms timethreshold: [%{public}llu]ms," \
-            "startTime: [%{public}llu]ms, endTime: [%{public}llu]ms\n", title_.c_str(),
-            static_cast<unsigned long long>(timeInterval), static_cast<unsigned long long>(TIME_THRESHOLD_MS),
-            static_cast<unsigned long long>(startTime_), static_cast<unsigned long long>(endTime));
+        IMAGE_LOGD("%{public}s Costtime: [%{public}llu]ms timethreshold: [%{public}llu]ms,"
+                   "startTime: [%{public}llu]ms, endTime: [%{public}llu]ms\n",
+            title_.c_str(), static_cast<unsigned long long>(timeInterval),
+            static_cast<unsigned long long>(TIME_THRESHOLD_MS), static_cast<unsigned long long>(startTime_),
+            static_cast<unsigned long long>(endTime));
     }
 #endif
 }
@@ -81,7 +82,7 @@ void ImageDataStatistics::AddTitle(const std::string title)
     title_ += title;
 }
 
-void ImageDataStatistics::AddTitle(const char *fmt, ...)
+void ImageDataStatistics::AddTitle(const char* fmt, ...)
 {
 #if !defined(_WIN32) && !defined(_APPLE)
     if (fmt == nullptr) {

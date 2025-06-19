@@ -66,7 +66,7 @@ std::map<std::pair<ContentType, StreamUsage>, AudioStreamType> IAudioStream::Cre
     return streamMap;
 }
 
-void IAudioStream::CreateStreamMap(std::map<std::pair<ContentType, StreamUsage>, AudioStreamType> &streamMap)
+void IAudioStream::CreateStreamMap(std::map<std::pair<ContentType, StreamUsage>, AudioStreamType>& streamMap)
 {
     // Only use stream usage to choose stream type
     streamMap[std::make_pair(CONTENT_TYPE_UNKNOWN, STREAM_USAGE_MEDIA)] = STREAM_MUSIC;
@@ -108,7 +108,7 @@ AudioStreamType IAudioStream::GetStreamType(ContentType contentType, StreamUsage
     return streamType;
 }
 
-const std::string IAudioStream::GetEffectSceneName(const StreamUsage &streamUsage)
+const std::string IAudioStream::GetEffectSceneName(const StreamUsage& streamUsage)
 {
     // return AudioPolicyManager::GetInstance().GetEffectSceneName(streamUsage);
     SupportedEffectConfig supportedEffectConfig;
@@ -128,7 +128,7 @@ const std::string IAudioStream::GetEffectSceneName(const StreamUsage &streamUsag
         AUDIO_WARNING_LOG("Find streamUsage string failed, not in the parser's string-enum map.");
         return supportedEffectConfig.postProcessNew.stream.back().scene;
     }
-    for (const SceneMappingItem &item: supportedEffectConfig.postProcessSceneMap) {
+    for (const SceneMappingItem& item : supportedEffectConfig.postProcessSceneMap) {
         if (item.name == streamUsageString) {
             return item.sceneType;
         }
@@ -136,7 +136,7 @@ const std::string IAudioStream::GetEffectSceneName(const StreamUsage &streamUsag
     return supportedEffectConfig.postProcessNew.stream.back().scene;
 }
 
-int32_t IAudioStream::GetByteSizePerFrame(const AudioStreamParams &params, size_t &result)
+int32_t IAudioStream::GetByteSizePerFrame(const AudioStreamParams& params, size_t& result)
 {
     result = 0;
     size_t bitWidthSize = 0;
@@ -168,7 +168,7 @@ int32_t IAudioStream::GetByteSizePerFrame(const AudioStreamParams &params, size_
     return SUCCESS;
 }
 
-bool IAudioStream::IsStreamSupported(int32_t streamFlags, const AudioStreamParams &params)
+bool IAudioStream::IsStreamSupported(int32_t streamFlags, const AudioStreamParams& params)
 {
     // 0 for normal stream
     if (streamFlags == 0) {
@@ -187,8 +187,8 @@ bool IAudioStream::IsStreamSupported(int32_t streamFlags, const AudioStreamParam
 
         // check audio channel
         AudioChannel channels = static_cast<AudioChannel>(params.channels);
-        auto channelItem = std::find(AUDIO_FAST_STREAM_SUPPORTED_CHANNELS.begin(),
-            AUDIO_FAST_STREAM_SUPPORTED_CHANNELS.end(), channels);
+        auto channelItem = std::find(
+            AUDIO_FAST_STREAM_SUPPORTED_CHANNELS.begin(), AUDIO_FAST_STREAM_SUPPORTED_CHANNELS.end(), channels);
         if (channelItem == AUDIO_FAST_STREAM_SUPPORTED_CHANNELS.end()) {
             AUDIO_WARNING_LOG("Audio channel %{public}d does not meet the requirements", channels);
             return false;
@@ -196,8 +196,8 @@ bool IAudioStream::IsStreamSupported(int32_t streamFlags, const AudioStreamParam
 
         // check audio sample format
         AudioSampleFormat format = static_cast<AudioSampleFormat>(params.format);
-        auto formatItem = std::find(AUDIO_FAST_STREAM_SUPPORTED_FORMATS.begin(),
-            AUDIO_FAST_STREAM_SUPPORTED_FORMATS.end(), format);
+        auto formatItem =
+            std::find(AUDIO_FAST_STREAM_SUPPORTED_FORMATS.begin(), AUDIO_FAST_STREAM_SUPPORTED_FORMATS.end(), format);
         if (formatItem == AUDIO_FAST_STREAM_SUPPORTED_FORMATS.end()) {
             AUDIO_WARNING_LOG("Audio sample format %{public}d does not meet the requirements", format);
             return false;
@@ -206,8 +206,8 @@ bool IAudioStream::IsStreamSupported(int32_t streamFlags, const AudioStreamParam
     return true;
 }
 
-std::shared_ptr<IAudioStream> IAudioStream::GetPlaybackStream(StreamClass streamClass, AudioStreamParams params,
-    AudioStreamType eStreamType, int32_t appUid)
+std::shared_ptr<IAudioStream> IAudioStream::GetPlaybackStream(
+    StreamClass streamClass, AudioStreamParams params, AudioStreamType eStreamType, int32_t appUid)
 {
     Trace trace("IAudioStream::GetPlaybackStream");
     if (streamClass == FAST_STREAM || streamClass == VOIP_STREAM) {
@@ -223,8 +223,8 @@ std::shared_ptr<IAudioStream> IAudioStream::GetPlaybackStream(StreamClass stream
     return nullptr;
 }
 
-std::shared_ptr<IAudioStream> IAudioStream::GetRecordStream(StreamClass streamClass, AudioStreamParams params,
-    AudioStreamType eStreamType, int32_t appUid)
+std::shared_ptr<IAudioStream> IAudioStream::GetRecordStream(
+    StreamClass streamClass, AudioStreamParams params, AudioStreamType eStreamType, int32_t appUid)
 {
     Trace trace("IAudioStream::GetRecordStream");
     if (streamClass == FAST_STREAM || streamClass == VOIP_STREAM) {
@@ -241,60 +241,59 @@ std::shared_ptr<IAudioStream> IAudioStream::GetRecordStream(StreamClass streamCl
 
 bool IAudioStream::IsFormatValid(uint8_t format)
 {
-    bool isValidFormat = (find(AUDIO_SUPPORTED_FORMATS.begin(), AUDIO_SUPPORTED_FORMATS.end(), format)
-                          != AUDIO_SUPPORTED_FORMATS.end());
+    bool isValidFormat =
+        (find(AUDIO_SUPPORTED_FORMATS.begin(), AUDIO_SUPPORTED_FORMATS.end(), format) != AUDIO_SUPPORTED_FORMATS.end());
     AUDIO_DEBUG_LOG("AudioStream: IsFormatValid: %{public}s", isValidFormat ? "true" : "false");
     return isValidFormat;
 }
 
 bool IAudioStream::IsRendererChannelValid(uint8_t channel)
 {
-    bool isValidChannel = (find(RENDERER_SUPPORTED_CHANNELS.begin(), RENDERER_SUPPORTED_CHANNELS.end(), channel)
-                           != RENDERER_SUPPORTED_CHANNELS.end());
+    bool isValidChannel = (find(RENDERER_SUPPORTED_CHANNELS.begin(), RENDERER_SUPPORTED_CHANNELS.end(), channel) !=
+                           RENDERER_SUPPORTED_CHANNELS.end());
     AUDIO_DEBUG_LOG("AudioStream: IsChannelValid: %{public}s", isValidChannel ? "true" : "false");
     return isValidChannel;
 }
 
 bool IAudioStream::IsCapturerChannelValid(uint8_t channel)
 {
-    bool isValidChannel = (find(CAPTURER_SUPPORTED_CHANNELS.begin(), CAPTURER_SUPPORTED_CHANNELS.end(), channel)
-                           != CAPTURER_SUPPORTED_CHANNELS.end());
+    bool isValidChannel = (find(CAPTURER_SUPPORTED_CHANNELS.begin(), CAPTURER_SUPPORTED_CHANNELS.end(), channel) !=
+                           CAPTURER_SUPPORTED_CHANNELS.end());
     AUDIO_DEBUG_LOG("AudioStream: IsChannelValid: %{public}s", isValidChannel ? "true" : "false");
     return isValidChannel;
 }
 
 bool IAudioStream::IsEncodingTypeValid(uint8_t encodingType)
 {
-    bool isValidEncodingType
-            = (find(AUDIO_SUPPORTED_ENCODING_TYPES.begin(), AUDIO_SUPPORTED_ENCODING_TYPES.end(), encodingType)
-               != AUDIO_SUPPORTED_ENCODING_TYPES.end());
+    bool isValidEncodingType = (find(AUDIO_SUPPORTED_ENCODING_TYPES.begin(), AUDIO_SUPPORTED_ENCODING_TYPES.end(),
+                                    encodingType) != AUDIO_SUPPORTED_ENCODING_TYPES.end());
     AUDIO_DEBUG_LOG("AudioStream: IsEncodingTypeValid: %{public}s", isValidEncodingType ? "true" : "false");
     return isValidEncodingType;
 }
 
 bool IAudioStream::IsSamplingRateValid(uint32_t samplingRate)
 {
-    bool isValidSamplingRate
-            = (find(AUDIO_SUPPORTED_SAMPLING_RATES.begin(), AUDIO_SUPPORTED_SAMPLING_RATES.end(), samplingRate)
-               != AUDIO_SUPPORTED_SAMPLING_RATES.end());
+    bool isValidSamplingRate = (find(AUDIO_SUPPORTED_SAMPLING_RATES.begin(), AUDIO_SUPPORTED_SAMPLING_RATES.end(),
+                                    samplingRate) != AUDIO_SUPPORTED_SAMPLING_RATES.end());
     AUDIO_DEBUG_LOG("AudioStream: IsSamplingRateValid: %{public}s", isValidSamplingRate ? "true" : "false");
     return isValidSamplingRate;
 }
 
 bool IAudioStream::IsRendererChannelLayoutValid(uint64_t channelLayout)
 {
-    bool isValidRendererChannelLayout = (find(RENDERER_SUPPORTED_CHANNELLAYOUTS.begin(),
-        RENDERER_SUPPORTED_CHANNELLAYOUTS.end(), channelLayout) != RENDERER_SUPPORTED_CHANNELLAYOUTS.end());
-    AUDIO_DEBUG_LOG("AudioStream: isValidRendererChannelLayout: %{public}s",
-        isValidRendererChannelLayout ? "true" : "false");
+    bool isValidRendererChannelLayout =
+        (find(RENDERER_SUPPORTED_CHANNELLAYOUTS.begin(), RENDERER_SUPPORTED_CHANNELLAYOUTS.end(), channelLayout) !=
+            RENDERER_SUPPORTED_CHANNELLAYOUTS.end());
+    AUDIO_DEBUG_LOG(
+        "AudioStream: isValidRendererChannelLayout: %{public}s", isValidRendererChannelLayout ? "true" : "false");
     return isValidRendererChannelLayout;
 }
 
 bool IAudioStream::IsCapturerChannelLayoutValid(uint64_t channelLayout)
 {
     bool isValidCapturerChannelLayout = IsRendererChannelLayoutValid(channelLayout);
-    AUDIO_DEBUG_LOG("AudioStream: isValidCapturerChannelLayout: %{public}s",
-        isValidCapturerChannelLayout ? "true" : "false");
+    AUDIO_DEBUG_LOG(
+        "AudioStream: isValidCapturerChannelLayout: %{public}s", isValidCapturerChannelLayout ? "true" : "false");
     return isValidCapturerChannelLayout;
 }
 

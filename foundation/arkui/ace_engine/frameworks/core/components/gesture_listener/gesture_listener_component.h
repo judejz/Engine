@@ -59,7 +59,7 @@ public:
     {
         return remoteMessage_;
     }
-    
+
     void SetRemoteMessageId(const EventMarker& remoteMessage)
     {
         remoteMessage_ = remoteMessage;

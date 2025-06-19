@@ -44,7 +44,7 @@ const std::string LIB_LOAD_PATH = "/system/lib64/libnet_access_policy_dialog.z.s
 const std::string LIB_LOAD_PATH = "/system/lib/libnet_access_policy_dialog.z.so";
 #endif
 
-using GetNetBundleClass = OHOS::NetManagerStandard::INetAccessPolicyDialog *(*)();
+using GetNetBundleClass = OHOS::NetManagerStandard::INetAccessPolicyDialog* (*)();
 namespace OHOS {
 namespace NetManagerStandard {
 static std::atomic<bool> g_RegisterToService(
@@ -52,8 +52,7 @@ static std::atomic<bool> g_RegisterToService(
 
 NetPolicyService::NetPolicyService()
     : SystemAbility(COMM_NET_POLICY_MANAGER_SYS_ABILITY_ID, true), state_(STATE_STOPPED)
-{
-}
+{}
 
 NetPolicyService::~NetPolicyService() = default;
 
@@ -90,7 +89,7 @@ void NetPolicyService::OnStop()
     g_RegisterToService = false;
 }
 
-int32_t NetPolicyService::Dump(int32_t fd, const std::vector<std::u16string> &args)
+int32_t NetPolicyService::Dump(int32_t fd, const std::vector<std::u16string>& args)
 {
     NETMGR_LOG_D("Start policy Dump, fd: %{public}d", fd);
     std::string result;
@@ -118,7 +117,8 @@ void NetPolicyService::Init()
             if (!Publish(DelayedSingleton<NetPolicyService>::GetInstance().get())) {
                 NETMGR_LOG_E("Register to sa manager failed");
             }
-        }, ffrt::task_attr().name("FfrtNetPolicyServiceInit"));
+        },
+        ffrt::task_attr().name("FfrtNetPolicyServiceInit"));
 }
 
 int32_t NetPolicyService::SetPolicyByUid(uint32_t uid, uint32_t policy)
@@ -131,7 +131,7 @@ int32_t NetPolicyService::SetPolicyByUid(uint32_t uid, uint32_t policy)
     return netPolicyRule_->TransPolicyToRule(uid, policy);
 }
 
-int32_t NetPolicyService::GetPolicyByUid(uint32_t uid, uint32_t &policy)
+int32_t NetPolicyService::GetPolicyByUid(uint32_t uid, uint32_t& policy)
 {
     NETMGR_LOG_D("GetPolicyByUid uid[%{public}d]", uid);
     if (netPolicyRule_ == nullptr) {
@@ -141,7 +141,7 @@ int32_t NetPolicyService::GetPolicyByUid(uint32_t uid, uint32_t &policy)
     return netPolicyRule_->GetPolicyByUid(uid, policy);
 }
 
-int32_t NetPolicyService::GetUidsByPolicy(uint32_t policy, std::vector<uint32_t> &uids)
+int32_t NetPolicyService::GetUidsByPolicy(uint32_t policy, std::vector<uint32_t>& uids)
 {
     NETMGR_LOG_D("GetUidsByPolicy policy[%{public}d]", policy);
     if (netPolicyRule_ == nullptr) {
@@ -151,7 +151,7 @@ int32_t NetPolicyService::GetUidsByPolicy(uint32_t policy, std::vector<uint32_t>
     return netPolicyRule_->GetUidsByPolicy(policy, uids);
 }
 
-int32_t NetPolicyService::IsUidNetAllowed(uint32_t uid, bool metered, bool &isAllowed)
+int32_t NetPolicyService::IsUidNetAllowed(uint32_t uid, bool metered, bool& isAllowed)
 {
     NETMGR_LOG_I("IsUidNetAllowed uid[%{public}d metered[%{public}d]", uid, metered);
     if (NetSettings::GetInstance().IsSystem(uid)) {
@@ -164,17 +164,17 @@ int32_t NetPolicyService::IsUidNetAllowed(uint32_t uid, bool metered, bool &isAl
     return NETMANAGER_ERR_LOCAL_PTR_NULL;
 }
 
-int32_t NetPolicyService::IsUidNetAllowed(uint32_t uid, const std::string &ifaceName, bool &isAllowed)
+int32_t NetPolicyService::IsUidNetAllowed(uint32_t uid, const std::string& ifaceName, bool& isAllowed)
 {
     NETMGR_LOG_D("IsUidNetAllowed uid[%{public}d ifaceName[%{public}s]", uid, ifaceName.c_str());
-    const auto &vec = netPolicyTraffic_->GetMeteredIfaces();
+    const auto& vec = netPolicyTraffic_->GetMeteredIfaces();
     if (std::find(vec.begin(), vec.end(), ifaceName) != vec.end()) {
         return IsUidNetAllowed(uid, true, isAllowed);
     }
     return IsUidNetAllowed(uid, false, isAllowed);
 }
 
-int32_t NetPolicyService::RegisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback)
+int32_t NetPolicyService::RegisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback)
 {
     NETMGR_LOG_I("RegisterNetPolicyCallback");
     if (callback == nullptr) {
@@ -190,7 +190,7 @@ int32_t NetPolicyService::RegisterNetPolicyCallback(const sptr<INetPolicyCallbac
     return netPolicyCallback_->RegisterNetPolicyCallbackAsync(callback);
 }
 
-int32_t NetPolicyService::UnregisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback)
+int32_t NetPolicyService::UnregisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback)
 {
     NETMGR_LOG_I("UnregisterNetPolicyCallback");
     if (callback == nullptr) {
@@ -205,7 +205,7 @@ int32_t NetPolicyService::UnregisterNetPolicyCallback(const sptr<INetPolicyCallb
     return netPolicyCallback_->UnregisterNetPolicyCallbackAsync(callback);
 }
 
-int32_t NetPolicyService::SetNetQuotaPolicies(const std::vector<NetQuotaPolicy> &quotaPolicies)
+int32_t NetPolicyService::SetNetQuotaPolicies(const std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     NETMGR_LOG_I("SetNetQuotaPolicies quotaPolicySize[%{public}zd]", quotaPolicies.size());
     if (netPolicyTraffic_ == nullptr) {
@@ -215,7 +215,7 @@ int32_t NetPolicyService::SetNetQuotaPolicies(const std::vector<NetQuotaPolicy> 
     return netPolicyTraffic_->UpdateQuotaPolicies(quotaPolicies);
 }
 
-int32_t NetPolicyService::GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &quotaPolicies)
+int32_t NetPolicyService::GetNetQuotaPolicies(std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     NETMGR_LOG_D("GetNetQuotaPolicies begin");
     if (netPolicyTraffic_ == nullptr) {
@@ -225,7 +225,7 @@ int32_t NetPolicyService::GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &quota
     return netPolicyTraffic_->GetNetQuotaPolicies(quotaPolicies);
 }
 
-int32_t NetPolicyService::ResetPolicies(const std::string &simId)
+int32_t NetPolicyService::ResetPolicies(const std::string& simId)
 {
     NETMGR_LOG_I("ResetPolicies begin");
     if (netPolicyRule_ != nullptr && netPolicyFirewall_ != nullptr && netPolicyTraffic_ != nullptr) {
@@ -248,7 +248,7 @@ int32_t NetPolicyService::SetBackgroundPolicy(bool allow)
     return netPolicyRule_->SetBackgroundPolicy(allow);
 }
 
-int32_t NetPolicyService::GetBackgroundPolicy(bool &backgroundPolicy)
+int32_t NetPolicyService::GetBackgroundPolicy(bool& backgroundPolicy)
 {
     NETMGR_LOG_D("GetBackgroundPolicy begin");
     if (netPolicyRule_ == nullptr) {
@@ -258,7 +258,7 @@ int32_t NetPolicyService::GetBackgroundPolicy(bool &backgroundPolicy)
     return netPolicyRule_->GetBackgroundPolicy(backgroundPolicy);
 }
 
-int32_t NetPolicyService::GetBackgroundPolicyByUid(uint32_t uid, uint32_t &backgroundPolicyOfUid)
+int32_t NetPolicyService::GetBackgroundPolicyByUid(uint32_t uid, uint32_t& backgroundPolicyOfUid)
 {
     NETMGR_LOG_D("GetBackgroundPolicyByUid uid[%{public}d]", uid);
     if (netPolicyRule_ == nullptr) {
@@ -268,7 +268,7 @@ int32_t NetPolicyService::GetBackgroundPolicyByUid(uint32_t uid, uint32_t &backg
     return netPolicyRule_->GetBackgroundPolicyByUid(uid, backgroundPolicyOfUid);
 }
 
-int32_t NetPolicyService::UpdateRemindPolicy(int32_t netType, const std::string &simId, uint32_t remindType)
+int32_t NetPolicyService::UpdateRemindPolicy(int32_t netType, const std::string& simId, uint32_t remindType)
 {
     NETMGR_LOG_I("UpdateRemindPolicy start");
     if (netPolicyTraffic_ == nullptr) {
@@ -278,7 +278,7 @@ int32_t NetPolicyService::UpdateRemindPolicy(int32_t netType, const std::string 
     return netPolicyTraffic_->UpdateRemindPolicy(netType, simId, remindType);
 }
 
-int32_t NetPolicyService::SetDeviceIdleTrustlist(const std::vector<uint32_t> &uids, bool isAllowed)
+int32_t NetPolicyService::SetDeviceIdleTrustlist(const std::vector<uint32_t>& uids, bool isAllowed)
 {
     NETMGR_LOG_D("SetDeviceIdleTrustlist start");
     if (netPolicyFirewall_ == nullptr) {
@@ -288,7 +288,7 @@ int32_t NetPolicyService::SetDeviceIdleTrustlist(const std::vector<uint32_t> &ui
     return netPolicyFirewall_->SetDeviceIdleTrustlist(uids, isAllowed);
 }
 
-int32_t NetPolicyService::GetDeviceIdleTrustlist(std::vector<uint32_t> &uids)
+int32_t NetPolicyService::GetDeviceIdleTrustlist(std::vector<uint32_t>& uids)
 {
     NETMGR_LOG_D("GetDeviceIdleTrustlist start");
     if (netPolicyFirewall_ == nullptr) {
@@ -308,7 +308,7 @@ int32_t NetPolicyService::SetDeviceIdlePolicy(bool enable)
     return netPolicyFirewall_->UpdateDeviceIdlePolicy(enable);
 }
 
-int32_t NetPolicyService::GetPowerSaveTrustlist(std::vector<uint32_t> &uids)
+int32_t NetPolicyService::GetPowerSaveTrustlist(std::vector<uint32_t>& uids)
 {
     NETMGR_LOG_D("GetPowerSaveTrustlist start");
     if (netPolicyFirewall_ == nullptr) {
@@ -318,7 +318,7 @@ int32_t NetPolicyService::GetPowerSaveTrustlist(std::vector<uint32_t> &uids)
     return netPolicyFirewall_->GetPowerSaveTrustlist(uids);
 }
 
-int32_t NetPolicyService::SetPowerSaveTrustlist(const std::vector<uint32_t> &uids, bool isAllowed)
+int32_t NetPolicyService::SetPowerSaveTrustlist(const std::vector<uint32_t>& uids, bool isAllowed)
 {
     NETMGR_LOG_I("SetPowerSaveTrustlist start");
     if (netPolicyFirewall_ == nullptr) {
@@ -338,7 +338,7 @@ int32_t NetPolicyService::SetPowerSavePolicy(bool enable)
     return netPolicyFirewall_->UpdatePowerSavePolicy(enable);
 }
 
-int32_t NetPolicyService::GetDumpMessage(std::string &message)
+int32_t NetPolicyService::GetDumpMessage(std::string& message)
 {
     if (netPolicyRule_ == nullptr || netPolicyTraffic_ == nullptr) {
         NETMGR_LOG_E("netPolicyFirewall_ or netPolicyTraffic_ is nullptr");
@@ -354,7 +354,7 @@ int32_t NetPolicyService::CheckPermission()
     return NETMANAGER_SUCCESS;
 }
 
-void NetPolicyService::OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId)
+void NetPolicyService::OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId)
 {
     NETMGR_LOG_I("OnAddSystemAbility systemAbilityId[%{public}d]", systemAbilityId);
     if (systemAbilityId == COMM_NETSYS_NATIVE_SYS_ABILITY_ID) {
@@ -373,7 +373,7 @@ void NetPolicyService::OnAddSystemAbility(int32_t systemAbilityId, const std::st
     }
 }
 
-void NetPolicyService::OnRemoveSystemAbility(int32_t systemAbilityId, const std::string &deviceId)
+void NetPolicyService::OnRemoveSystemAbility(int32_t systemAbilityId, const std::string& deviceId)
 {
     NETMGR_LOG_I("OnRemoveSystemAbility systemAbilityId[%{public}d]", systemAbilityId);
     if (systemAbilityId == COMM_NETSYS_NATIVE_SYS_ABILITY_ID) {
@@ -384,7 +384,7 @@ void NetPolicyService::OnRemoveSystemAbility(int32_t systemAbilityId, const std:
 void NetPolicyService::OnNetSysRestart()
 {
     NETMGR_LOG_I("OnNetSysRestart");
-    
+
     if (netPolicyRule_ != nullptr) {
         netPolicyRule_->TransPolicyToRule();
     }
@@ -431,8 +431,8 @@ void NetPolicyService::UpdateNetAccessPolicyToMapFromDB()
         NetworkAccessPolicy policy;
         policy.wifiAllow = result[i].wifiPolicy;
         policy.cellularAllow = result[i].cellularPolicy;
-        (void)netPolicyRule_->SetNetworkAccessPolicy(result[i].uid, policy, result[i].setFromConfigFlag,
-                                                     result[i].isBroker);
+        (void)netPolicyRule_->SetNetworkAccessPolicy(
+            result[i].uid, policy, result[i].setFromConfigFlag, result[i].isBroker);
     }
 }
 
@@ -456,7 +456,7 @@ int32_t NetPolicyService::SetNetworkAccessPolicy(uint32_t uid, NetworkAccessPoli
     return netPolicyRule_->SetNetworkAccessPolicy(uid, policy, !reconfirmFlag, isBroker);
 }
 
-int32_t NetPolicyService::GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave &policy)
+int32_t NetPolicyService::GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave& policy)
 {
     NETMGR_LOG_I("GetNetworkAccessPolicy enter.");
     if (parameter.flag) {
@@ -491,12 +491,12 @@ int32_t NetPolicyService::GetNetworkAccessPolicy(AccessPolicyParameter parameter
 
     std::vector<AppExecFwk::ApplicationInfo> appInfos;
     bool retC = bundleMgrProxy->GetApplicationInfos(AppExecFwk::ApplicationFlag::GET_APPLICATION_INFO_WITH_PERMISSION,
-                                                    static_cast<uint32_t>(parameter.userId), appInfos);
+        static_cast<uint32_t>(parameter.userId), appInfos);
     if (!retC) {
         NETMGR_LOG_E("GetApplicationInfos Error");
         return NETMANAGER_ERR_INTERNAL;
     }
-    for (const auto &appInfo : appInfos) {
+    for (const auto& appInfo : appInfos) {
         NetworkAccessPolicy policyTmp;
         NetAccessPolicyData policyData;
         if (netAccessPolicy_.QueryByUid(appInfo.uid, policyData) == NETMANAGER_SUCCESS) {
@@ -527,7 +527,7 @@ int32_t NetPolicyService::NotifyNetAccessPolicyDiag(uint32_t uid)
     NETMGR_LOG_I("NotifyNetAccessPolicyDiag");
 
     std::lock_guard<std::mutex> lock(mutex_);
-    void *handler = dlopen(LIB_LOAD_PATH.c_str(), RTLD_LAZY | RTLD_NODELETE);
+    void* handler = dlopen(LIB_LOAD_PATH.c_str(), RTLD_LAZY | RTLD_NODELETE);
     if (handler == nullptr) {
         NETMGR_LOG_E("load failed, failed reason : %{public}s", dlerror());
         return NETMANAGER_ERR_INTERNAL;
@@ -590,7 +590,7 @@ bool NetPolicyService::CheckNetworkAccessIsBroker(uint32_t uid)
     return false;
 }
 
-int32_t NetPolicyService::SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status)
+int32_t NetPolicyService::SetNicTrafficAllowed(const std::vector<std::string>& ifaceNames, bool status)
 {
     if (netPolicyRule_ == nullptr) {
         NETMGR_LOG_E("netPolicyRule_ is nullptr");

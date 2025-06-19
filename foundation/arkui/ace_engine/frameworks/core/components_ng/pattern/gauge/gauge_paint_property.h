@@ -153,8 +153,8 @@ public:
 
         if (propGaugeType_.value() == GaugeType::TYPE_CIRCULAR_MONOCHROME) {
             if (propGradientColors_.has_value()) {
-                json->PutExtAttr("colors",
-                    propGradientColors_.value().at(0).at(0).first.ColorToString().c_str(), filter);
+                json->PutExtAttr(
+                    "colors", propGradientColors_.value().at(0).at(0).first.ColorToString().c_str(), filter);
             }
             return;
         }
