@@ -21,6 +21,30 @@
 #include "core/components_ng/event/click_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
+namespace OHOS::Ace {
+std::unique_ptr<ActionSheetModel> ActionSheetModel::instance_ = nullptr;
+std::mutex ActionSheetModel::mutex_;
+
+ActionSheetModel* ActionSheetModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::ActionSheetModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::ActionSheetModelNG());
+            } else {
+                instance_.reset(new Framework::ActionSheetModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+} // namespace OHOS::Ace
+
 namespace OHOS::Ace::NG {
 void ActionSheetModelNG::ShowActionSheet(const DialogProperties& arg)
 {

@@ -72,6 +72,22 @@ struct CJBindPopupParams {
     void (*onStateChange)(bool);
 };
 
+struct NativeBorderRadiuses {
+    double topLeftRadiuses;
+    int32_t topLeftUnit;
+    double topRightRadiuses;
+    int32_t topRightUnit;
+    double bottomLeftRadiuses;
+    int32_t bottomLeftUnit;
+    double bottomRightRadiuses;
+    int32_t bottomRightUnit;
+};
+
+struct NativeOptionRadius {
+    bool hasValue;
+    NativeBorderRadiuses value;
+};
+
 struct NativeShadowOptions {
     double radius;
     int32_t shadowType;
@@ -79,6 +95,18 @@ struct NativeShadowOptions {
     double offsetX;
     double offsetY;
     bool fill;
+};
+
+struct NativeEdgeStyle {
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+    int32_t left;
+};
+
+struct NativeOptionEdgeStyle {
+    bool hasValue;
+    NativeEdgeStyle value;
 };
 
 struct CJSheetOptions {
