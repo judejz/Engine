@@ -31,9 +31,9 @@ class RecorderServiceStubFuzzer {
 public:
     RecorderServiceStubFuzzer();
     ~RecorderServiceStubFuzzer();
-    bool FuzzRecorderOnRemoteRequest(uint8_t *data, size_t size);
+    bool FuzzRecorderOnRemoteRequest(uint8_t* data, size_t size);
 };
-}
-bool FuzzTestRecorderOnRemoteRequest(uint8_t *data, size_t size);
-}
+} // namespace Media
+bool FuzzTestRecorderOnRemoteRequest(uint8_t* data, size_t size);
+} // namespace OHOS
 #endif // RECORDERERVICESTUB_FUZZER

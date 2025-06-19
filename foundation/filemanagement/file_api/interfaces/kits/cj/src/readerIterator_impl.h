@@ -31,7 +31,11 @@ public:
     explicit ReadIteratorImpl(std::shared_ptr<OHOS::FileManagement::ModuleFileIO::ReaderIteratorEntity> entity);
     std::tuple<int32_t, bool, char*> Next();
 
-    OHOS::FFI::RuntimeType* GetRuntimeType() override { return GetClassType(); }
+    OHOS::FFI::RuntimeType* GetRuntimeType() override
+    {
+        return GetClassType();
+    }
+
 private:
     std::shared_ptr<OHOS::FileManagement::ModuleFileIO::ReaderIteratorEntity> entity_;
 
@@ -44,7 +48,7 @@ private:
         return &runtimeType;
     }
 };
-}
-}
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_READERITERATOR_ENTITY_H

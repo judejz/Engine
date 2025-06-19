@@ -20,8 +20,8 @@
 
 namespace OHOS {
 namespace MMI {
-int32_t ProcessingPadDevice::TransformJsonDataToInputData(const DeviceItem& fingerEventArrays,
-    InputEventArray& inputEventArray)
+int32_t ProcessingPadDevice::TransformJsonDataToInputData(
+    const DeviceItem& fingerEventArrays, InputEventArray& inputEventArray)
 {
     CALL_DEBUG_ENTER;
     std::vector<DeviceEvent> inputData = fingerEventArrays.events;
@@ -37,10 +37,10 @@ int32_t ProcessingPadDevice::TransformJsonDataToInputData(const DeviceItem& fing
     return RET_OK;
 }
 
-void ProcessingPadDevice::TransformPadEventToInputEvent(const std::vector<PadEvent>& padEventArray,
-                                                        InputEventArray& inputEventArray)
+void ProcessingPadDevice::TransformPadEventToInputEvent(
+    const std::vector<PadEvent>& padEventArray, InputEventArray& inputEventArray)
 {
-    for (const auto &item : padEventArray) {
+    for (const auto& item : padEventArray) {
         if (item.eventType == "KEY_EVENT_PRESS") {
             TransformKeyPressEvent(item, inputEventArray);
         } else if (item.eventType == "KEY_EVENT_RELEASE") {
@@ -55,11 +55,11 @@ void ProcessingPadDevice::TransformPadEventToInputEvent(const std::vector<PadEve
     }
 }
 
-int32_t ProcessingPadDevice::AnalysisPadEvent(const std::vector<DeviceEvent>& inputData,
-    std::vector<PadEvent>& padEventArray)
+int32_t ProcessingPadDevice::AnalysisPadEvent(
+    const std::vector<DeviceEvent>& inputData, std::vector<PadEvent>& padEventArray)
 {
     PadEvent padEvent = {};
-    for (const auto &item : inputData) {
+    for (const auto& item : inputData) {
         padEvent.eventType = item.eventType;
         padEvent.keyValue = item.keyValue;
         if (item.ringEvents.empty()) {

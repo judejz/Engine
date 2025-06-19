@@ -32,13 +32,13 @@ using namespace OHOS::Media::Plugin;
 namespace OHOS::Media::Test {
 HWTEST(TestApplyCapability, mime_Test, TestSize.Level1)
 {
-    Capability wildcard {"*"};
-    Capability audioWildcard {"audio/*"};
-    Capability testWildcard {"test/*"};
-    Capability wrongWildcard {"/audio*"};
-    Capability wrongCapability {"wrong"};
-    Capability rawMimeCapability {"audio/raw"};
-    Capability mpegMimeCapability {"audio/mpeg"};
+    Capability wildcard { "*" };
+    Capability audioWildcard { "audio/*" };
+    Capability testWildcard { "test/*" };
+    Capability wrongWildcard { "/audio*" };
+    Capability wrongCapability { "wrong" };
+    Capability rawMimeCapability { "audio/raw" };
+    Capability mpegMimeCapability { "audio/mpeg" };
 
     Capability out;
     ASSERT_TRUE(Pipeline::MergeCapability(audioWildcard, wildcard, out));
@@ -56,7 +56,6 @@ HWTEST(TestApplyCapability, mime_Test, TestSize.Level1)
     ASSERT_FALSE(Pipeline::MergeCapability(wrongCapability, audioWildcard, out));
     ASSERT_TRUE(out.mime.empty());
     ASSERT_TRUE(out.keys.empty());
-
 
     ASSERT_TRUE(Pipeline::MergeCapability(rawMimeCapability, wildcard, out));
     ASSERT_TRUE(out.mime == rawMimeCapability.mime);
@@ -84,14 +83,14 @@ HWTEST(TestMergeCapabilityKeys, SingleType1_Test, TestSize.Level1)
     Capability wildMimeCapability("*");
     Capability out;
 
-    Capability rawFixedMimeCapability (MEDIA_MIME_AUDIO_RAW);
+    Capability rawFixedMimeCapability(MEDIA_MIME_AUDIO_RAW);
     rawFixedMimeCapability.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 8000);
 
     ASSERT_TRUE(Pipeline::MergeCapabilityKeys(rawFixedMimeCapability, wildMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
     ASSERT_TRUE(Plugin::AnyCast<uint32_t>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]) == 8000);
 
-    Capability rawFixedMimeCapability2 (MEDIA_MIME_AUDIO_MPEG);
+    Capability rawFixedMimeCapability2(MEDIA_MIME_AUDIO_MPEG);
     rawFixedMimeCapability2.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 8000);
 
     // fix apply with fix
@@ -100,14 +99,14 @@ HWTEST(TestMergeCapabilityKeys, SingleType1_Test, TestSize.Level1)
     ASSERT_TRUE(Plugin::AnyCast<uint32_t>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]) == 8000);
 
     // apply failed
-    Capability rawFixedMimeCapability3 (MEDIA_MIME_AUDIO_RAW);
+    Capability rawFixedMimeCapability3(MEDIA_MIME_AUDIO_RAW);
     rawFixedMimeCapability3.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 4000);
     ASSERT_FALSE(Pipeline::MergeCapabilityKeys(rawFixedMimeCapability, rawFixedMimeCapability3, out));
     ASSERT_TRUE(out.mime.empty());
     ASSERT_TRUE(out.keys.empty());
 
-    Capability rawListMimeCapability {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {8000, 32000, 48000, 44100});
+    Capability rawListMimeCapability { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 8000, 32000, 48000, 44100 });
 
     ASSERT_TRUE(Pipeline::MergeCapabilityKeys(rawListMimeCapability, wildMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
@@ -123,7 +122,7 @@ HWTEST(TestMergeCapabilityKeys, SingleType1_Test, TestSize.Level1)
     ASSERT_TRUE(Plugin::AnyCast<uint32_t>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]) == 8000);
 
     // apply failed
-    Capability rawFixedMimeCapability4 (MEDIA_MIME_AUDIO_RAW);
+    Capability rawFixedMimeCapability4(MEDIA_MIME_AUDIO_RAW);
     rawFixedMimeCapability4.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 4000);
     ASSERT_FALSE(Pipeline::MergeCapabilityKeys(rawFixedMimeCapability4, rawListMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
@@ -134,13 +133,13 @@ HWTEST(TestMergeCapabilityKeys, SingleType2_Test, TestSize.Level1)
 {
     Capability wildMimeCapability("*");
     Capability out;
-    Capability rawFixedMimeCapability (MEDIA_MIME_AUDIO_RAW);
+    Capability rawFixedMimeCapability(MEDIA_MIME_AUDIO_RAW);
     rawFixedMimeCapability.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 8000);
-    Capability rawListMimeCapability {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {8000, 32000, 48000, 44100});
+    Capability rawListMimeCapability { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 8000, 32000, 48000, 44100 });
     // discrete apply with discrete
-    Capability rawListMimeCapability2 {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability2.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {1000, 2000, 48000, 44100});
+    Capability rawListMimeCapability2 { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability2.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 1000, 2000, 48000, 44100 });
     ASSERT_TRUE(Pipeline::MergeCapabilityKeys(rawListMimeCapability2, rawListMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
     auto tmp1 = Plugin::AnyCast<Plugin::DiscreteCapability<uint32_t>>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]);
@@ -148,19 +147,19 @@ HWTEST(TestMergeCapabilityKeys, SingleType2_Test, TestSize.Level1)
     ASSERT_TRUE(tmp1[0] == 48000);
     ASSERT_TRUE(tmp1[1] == 44100);
     // discrete apply with discrete
-    Capability rawListMimeCapability3 {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability3.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {1000, 2000, 4000, 44100});
+    Capability rawListMimeCapability3 { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability3.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 1000, 2000, 4000, 44100 });
     ASSERT_TRUE(Pipeline::MergeCapabilityKeys(rawListMimeCapability3, rawListMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
     auto tmp2 = Plugin::AnyCast<Plugin::FixedCapability<uint32_t>>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]);
     ASSERT_TRUE(tmp2 == 44100);
     // discrete apply with discrete failed
-    Capability rawListMimeCapability4 {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability4.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {1000, 2000, 4000, 4100});
+    Capability rawListMimeCapability4 { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability4.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 1000, 2000, 4000, 4100 });
     ASSERT_FALSE(Pipeline::MergeCapabilityKeys(rawListMimeCapability4, rawListMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
     ASSERT_TRUE(out.keys.empty());
-    Capability rawIntervalMimeCapability {MEDIA_MIME_AUDIO_RAW};
+    Capability rawIntervalMimeCapability { MEDIA_MIME_AUDIO_RAW };
     rawIntervalMimeCapability.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 8000, 48000);
     ASSERT_TRUE(Pipeline::MergeCapabilityKeys(rawIntervalMimeCapability, wildMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
@@ -174,7 +173,7 @@ HWTEST(TestMergeCapabilityKeys, SingleType2_Test, TestSize.Level1)
     ASSERT_TRUE(Pipeline::MergeCapabilityKeys(rawIntervalMimeCapability, rawFixedMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
     ASSERT_TRUE(Plugin::AnyCast<uint32_t>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]) == 8000);
-    Capability rawFixedMimeCapability5 (MEDIA_MIME_AUDIO_RAW);
+    Capability rawFixedMimeCapability5(MEDIA_MIME_AUDIO_RAW);
     rawFixedMimeCapability5.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 4000);
     ASSERT_FALSE(Pipeline::MergeCapabilityKeys(rawFixedMimeCapability5, rawIntervalMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
@@ -185,10 +184,10 @@ HWTEST(TestMergeCapabilityKeys, SingleType3_Test, TestSize.Level1)
 {
     Capability wildMimeCapability("*");
     Capability out;
-    Capability rawIntervalMimeCapability {MEDIA_MIME_AUDIO_RAW};
+    Capability rawIntervalMimeCapability { MEDIA_MIME_AUDIO_RAW };
     rawIntervalMimeCapability.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 8000, 48000);
     // inter apply with inter
-    Capability rawIntervalMimeCapability2 {MEDIA_MIME_AUDIO_RAW};
+    Capability rawIntervalMimeCapability2 { MEDIA_MIME_AUDIO_RAW };
     rawIntervalMimeCapability2.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 3000, 9000);
     ASSERT_TRUE(Pipeline::MergeCapabilityKeys(rawIntervalMimeCapability2, rawIntervalMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
@@ -202,28 +201,28 @@ HWTEST(TestMergeCapabilityKeys, SingleType3_Test, TestSize.Level1)
     ASSERT_TRUE(intCaps3.first == 8000);
     ASSERT_TRUE(intCaps3.second == 9000);
 
-    Capability rawIntervalMimeCapability3 {MEDIA_MIME_AUDIO_RAW};
+    Capability rawIntervalMimeCapability3 { MEDIA_MIME_AUDIO_RAW };
     rawIntervalMimeCapability3.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 3000, 4000);
     ASSERT_FALSE(Pipeline::MergeCapabilityKeys(rawIntervalMimeCapability3, rawIntervalMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
     ASSERT_TRUE(out.keys.empty());
 
     // inter apply with discrete
-    Capability rawListMimeCapability5 {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability5.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {1000, 2000, 4000, 4100});
+    Capability rawListMimeCapability5 { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability5.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 1000, 2000, 4000, 4100 });
     ASSERT_FALSE(Pipeline::MergeCapabilityKeys(rawIntervalMimeCapability, rawListMimeCapability5, out));
     ASSERT_TRUE(out.mime.empty());
     ASSERT_TRUE(out.keys.empty());
 
-    Capability rawListMimeCapability6 {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability6.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {1000, 2000, 4000, 44100});
+    Capability rawListMimeCapability6 { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability6.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 1000, 2000, 4000, 44100 });
     ASSERT_TRUE(Pipeline::MergeCapabilityKeys(rawIntervalMimeCapability, rawListMimeCapability6, out));
     ASSERT_TRUE(out.mime.empty());
     auto intCaps4 = Plugin::AnyCast<Plugin::FixedCapability<uint32_t>>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]);
     ASSERT_TRUE(intCaps4 == 44100);
 
-    Capability rawListMimeCapability7 {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability7.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {1000, 2000, 40000, 44100});
+    Capability rawListMimeCapability7 { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability7.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 1000, 2000, 40000, 44100 });
     ASSERT_TRUE(Pipeline::MergeCapabilityKeys(rawIntervalMimeCapability, rawListMimeCapability7, out));
     ASSERT_TRUE(out.mime.empty());
     auto intCaps5 = Plugin::AnyCast<Plugin::DiscreteCapability<uint32_t>>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]);
@@ -237,14 +236,14 @@ HWTEST(TestMergeCapability, SingleType1_Test, TestSize.Level1)
     Capability wildMimeCapability("*");
     Capability out;
 
-    Capability rawFixedMimeCapability (MEDIA_MIME_AUDIO_RAW);
+    Capability rawFixedMimeCapability(MEDIA_MIME_AUDIO_RAW);
     rawFixedMimeCapability.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 8000);
 
     ASSERT_TRUE(Pipeline::MergeCapability(rawFixedMimeCapability, wildMimeCapability, out));
     ASSERT_TRUE(out.mime == rawFixedMimeCapability.mime);
     ASSERT_TRUE(Plugin::AnyCast<uint32_t>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]) == 8000);
 
-    Capability rawFixedMimeCapability2 (MEDIA_MIME_AUDIO_RAW);
+    Capability rawFixedMimeCapability2(MEDIA_MIME_AUDIO_RAW);
     rawFixedMimeCapability2.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 8000);
 
     // fix apply with fix
@@ -253,14 +252,14 @@ HWTEST(TestMergeCapability, SingleType1_Test, TestSize.Level1)
     ASSERT_TRUE(Plugin::AnyCast<uint32_t>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]) == 8000);
 
     // apply failed
-    Capability rawFixedMimeCapability3 (MEDIA_MIME_AUDIO_RAW);
+    Capability rawFixedMimeCapability3(MEDIA_MIME_AUDIO_RAW);
     rawFixedMimeCapability3.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 4000);
     ASSERT_FALSE(Pipeline::MergeCapability(rawFixedMimeCapability, rawFixedMimeCapability3, out));
     ASSERT_TRUE(out.mime.empty());
     ASSERT_TRUE(out.keys.empty());
 
-    Capability rawListMimeCapability {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {8000, 32000, 48000, 44100});
+    Capability rawListMimeCapability { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 8000, 32000, 48000, 44100 });
 
     ASSERT_TRUE(Pipeline::MergeCapability(rawListMimeCapability, wildMimeCapability, out));
     ASSERT_TRUE(out.mime == rawListMimeCapability.mime);
@@ -276,7 +275,7 @@ HWTEST(TestMergeCapability, SingleType1_Test, TestSize.Level1)
     ASSERT_TRUE(Plugin::AnyCast<uint32_t>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]) == 8000);
 
     // apply failed
-    Capability rawFixedMimeCapability4 (MEDIA_MIME_AUDIO_RAW);
+    Capability rawFixedMimeCapability4(MEDIA_MIME_AUDIO_RAW);
     rawFixedMimeCapability4.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 4000);
     ASSERT_FALSE(Pipeline::MergeCapability(rawFixedMimeCapability4, rawListMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
@@ -287,13 +286,13 @@ HWTEST(TestMergeCapability, SingleType2_Test, TestSize.Level1)
 {
     Capability wildMimeCapability("*");
     Capability out;
-    Capability rawFixedMimeCapability (MEDIA_MIME_AUDIO_RAW);
+    Capability rawFixedMimeCapability(MEDIA_MIME_AUDIO_RAW);
     rawFixedMimeCapability.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 8000);
-    Capability rawListMimeCapability {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {8000, 32000, 48000, 44100});
+    Capability rawListMimeCapability { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 8000, 32000, 48000, 44100 });
     // discrete apply with discrete
-    Capability rawListMimeCapability2 {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability2.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {1000, 2000, 48000, 44100});
+    Capability rawListMimeCapability2 { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability2.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 1000, 2000, 48000, 44100 });
     ASSERT_TRUE(Pipeline::MergeCapability(rawListMimeCapability2, rawListMimeCapability, out));
     ASSERT_TRUE(out.mime == rawListMimeCapability2.mime);
     auto tmp1 = Plugin::AnyCast<Plugin::DiscreteCapability<uint32_t>>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]);
@@ -301,19 +300,19 @@ HWTEST(TestMergeCapability, SingleType2_Test, TestSize.Level1)
     ASSERT_TRUE(tmp1[0] == 48000);
     ASSERT_TRUE(tmp1[1] == 44100);
     // discrete apply with discrete
-    Capability rawListMimeCapability3 {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability3.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {1000, 2000, 4000, 44100});
+    Capability rawListMimeCapability3 { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability3.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 1000, 2000, 4000, 44100 });
     ASSERT_TRUE(Pipeline::MergeCapability(rawListMimeCapability3, rawListMimeCapability, out));
     ASSERT_TRUE(out.mime == rawListMimeCapability3.mime);
     auto tmp2 = Plugin::AnyCast<Plugin::FixedCapability<uint32_t>>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]);
     ASSERT_TRUE(tmp2 == 44100);
     // discrete apply with discrete failed
-    Capability rawListMimeCapability4 {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability4.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {1000, 2000, 4000, 4100});
+    Capability rawListMimeCapability4 { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability4.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 1000, 2000, 4000, 4100 });
     ASSERT_FALSE(Pipeline::MergeCapability(rawListMimeCapability4, rawListMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
     ASSERT_TRUE(out.keys.empty());
-    Capability rawIntervalMimeCapability {MEDIA_MIME_AUDIO_RAW};
+    Capability rawIntervalMimeCapability { MEDIA_MIME_AUDIO_RAW };
     rawIntervalMimeCapability.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 8000, 48000);
     ASSERT_TRUE(Pipeline::MergeCapability(rawIntervalMimeCapability, wildMimeCapability, out));
     ASSERT_TRUE(out.mime == rawIntervalMimeCapability.mime);
@@ -327,7 +326,7 @@ HWTEST(TestMergeCapability, SingleType2_Test, TestSize.Level1)
     ASSERT_TRUE(Pipeline::MergeCapability(rawIntervalMimeCapability, rawFixedMimeCapability, out));
     ASSERT_TRUE(out.mime == rawIntervalMimeCapability.mime);
     ASSERT_TRUE(Plugin::AnyCast<uint32_t>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]) == 8000);
-    Capability rawFixedMimeCapability5 (MEDIA_MIME_AUDIO_RAW);
+    Capability rawFixedMimeCapability5(MEDIA_MIME_AUDIO_RAW);
     rawFixedMimeCapability5.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 4000);
     ASSERT_FALSE(Pipeline::MergeCapability(rawFixedMimeCapability5, rawIntervalMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
@@ -338,10 +337,10 @@ HWTEST(TestMergeCapability, SingleType3_Test, TestSize.Level1)
 {
     Capability wildMimeCapability("*");
     Capability out;
-    Capability rawIntervalMimeCapability {MEDIA_MIME_AUDIO_RAW};
+    Capability rawIntervalMimeCapability { MEDIA_MIME_AUDIO_RAW };
     rawIntervalMimeCapability.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 8000, 48000);
     // inter apply with inter
-    Capability rawIntervalMimeCapability2 {MEDIA_MIME_AUDIO_RAW};
+    Capability rawIntervalMimeCapability2 { MEDIA_MIME_AUDIO_RAW };
     rawIntervalMimeCapability2.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 3000, 9000);
     ASSERT_TRUE(Pipeline::MergeCapability(rawIntervalMimeCapability2, rawIntervalMimeCapability, out));
     ASSERT_TRUE(out.mime == rawIntervalMimeCapability2.mime);
@@ -355,28 +354,28 @@ HWTEST(TestMergeCapability, SingleType3_Test, TestSize.Level1)
     ASSERT_TRUE(intCaps3.first == 8000);
     ASSERT_TRUE(intCaps3.second == 9000);
 
-    Capability rawIntervalMimeCapability3 {MEDIA_MIME_AUDIO_RAW};
+    Capability rawIntervalMimeCapability3 { MEDIA_MIME_AUDIO_RAW };
     rawIntervalMimeCapability3.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 3000, 4000);
     ASSERT_FALSE(Pipeline::MergeCapability(rawIntervalMimeCapability3, rawIntervalMimeCapability, out));
     ASSERT_TRUE(out.mime.empty());
     ASSERT_TRUE(out.keys.empty());
 
     // inter apply with discrete
-    Capability rawListMimeCapability5 {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability5.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {1000, 2000, 4000, 4100});
+    Capability rawListMimeCapability5 { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability5.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 1000, 2000, 4000, 4100 });
     ASSERT_FALSE(Pipeline::MergeCapability(rawIntervalMimeCapability, rawListMimeCapability5, out));
     ASSERT_TRUE(out.mime.empty());
     ASSERT_TRUE(out.keys.empty());
 
-    Capability rawListMimeCapability6 {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability6.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {1000, 2000, 4000, 44100});
+    Capability rawListMimeCapability6 { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability6.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 1000, 2000, 4000, 44100 });
     ASSERT_TRUE(Pipeline::MergeCapability(rawIntervalMimeCapability, rawListMimeCapability6, out));
     ASSERT_TRUE(out.mime == rawIntervalMimeCapability.mime);
     auto intCaps4 = Plugin::AnyCast<Plugin::FixedCapability<uint32_t>>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]);
     ASSERT_TRUE(intCaps4 == 44100);
 
-    Capability rawListMimeCapability7 {MEDIA_MIME_AUDIO_RAW};
-    rawListMimeCapability7.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, {1000, 2000, 40000, 44100});
+    Capability rawListMimeCapability7 { MEDIA_MIME_AUDIO_RAW };
+    rawListMimeCapability7.AppendDiscreteKeys<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, { 1000, 2000, 40000, 44100 });
     ASSERT_TRUE(Pipeline::MergeCapability(rawIntervalMimeCapability, rawListMimeCapability7, out));
     ASSERT_TRUE(out.mime == rawIntervalMimeCapability.mime);
     auto intCaps5 = Plugin::AnyCast<Plugin::DiscreteCapability<uint32_t>>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]);
@@ -390,13 +389,17 @@ HWTEST(TestMergeCapability, ComplexType_Test1, TestSize.Level1)
     Capability wildMimeCapability("*");
     Capability out;
 
-    Capability cap1 (MEDIA_MIME_AUDIO_RAW);
+    Capability cap1(MEDIA_MIME_AUDIO_RAW);
     cap1.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 8000);
     cap1.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_CHANNELS, 2, 8);
-    cap1.AppendDiscreteKeys<Plugin::AudioSampleFormat>(CapabilityID::AUDIO_SAMPLE_FORMAT, {
-        Plugin::AudioSampleFormat::S64, Plugin::AudioSampleFormat::S64P, Plugin::AudioSampleFormat::U64,
-        Plugin::AudioSampleFormat::U64P, Plugin::AudioSampleFormat::F64,
-    });
+    cap1.AppendDiscreteKeys<Plugin::AudioSampleFormat>(
+        CapabilityID::AUDIO_SAMPLE_FORMAT, {
+                                               Plugin::AudioSampleFormat::S64,
+                                               Plugin::AudioSampleFormat::S64P,
+                                               Plugin::AudioSampleFormat::U64,
+                                               Plugin::AudioSampleFormat::U64P,
+                                               Plugin::AudioSampleFormat::F64,
+                                           });
 
     Capability cap2(MEDIA_MIME_AUDIO_APE);
 
@@ -411,7 +414,7 @@ HWTEST(TestMergeCapability, ComplexType_Test1, TestSize.Level1)
     ASSERT_TRUE(intCaps.first == 2);
     ASSERT_TRUE(intCaps.second == 8);
     auto disCaps = Plugin::AnyCast<Plugin::DiscreteCapability<Plugin::AudioSampleFormat>>(
-            out.keys[CapabilityID::AUDIO_SAMPLE_FORMAT]);
+        out.keys[CapabilityID::AUDIO_SAMPLE_FORMAT]);
     ASSERT_TRUE(disCaps.size() == 5);
     ASSERT_TRUE(disCaps[0] == Plugin::AudioSampleFormat::S64);
     ASSERT_TRUE(disCaps[1] == Plugin::AudioSampleFormat::S64P);
@@ -424,13 +427,17 @@ HWTEST(TestApplyCapabilitySet, ComplexType_Test3, TestSize.Level1)
 {
     Capability out;
 
-    Capability cap1 (MEDIA_MIME_AUDIO_RAW);
+    Capability cap1(MEDIA_MIME_AUDIO_RAW);
     cap1.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 8000);
     cap1.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_CHANNELS, 2, 8);
-    cap1.AppendDiscreteKeys<Plugin::AudioSampleFormat>(CapabilityID::AUDIO_SAMPLE_FORMAT, {
-            Plugin::AudioSampleFormat::S64, Plugin::AudioSampleFormat::S64P, Plugin::AudioSampleFormat::U64,
-            Plugin::AudioSampleFormat::U64P, Plugin::AudioSampleFormat::F64,
-    });
+    cap1.AppendDiscreteKeys<Plugin::AudioSampleFormat>(
+        CapabilityID::AUDIO_SAMPLE_FORMAT, {
+                                               Plugin::AudioSampleFormat::S64,
+                                               Plugin::AudioSampleFormat::S64P,
+                                               Plugin::AudioSampleFormat::U64,
+                                               Plugin::AudioSampleFormat::U64P,
+                                               Plugin::AudioSampleFormat::F64,
+                                           });
 
     Capability cap2(MEDIA_MIME_AUDIO_APE);
     Capability cap3(MEDIA_MIME_AUDIO_RAW);
@@ -438,27 +445,33 @@ HWTEST(TestApplyCapabilitySet, ComplexType_Test3, TestSize.Level1)
     Capability cap4(MEDIA_MIME_AUDIO_RAW);
     cap4.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 8000, 96000);
     cap4.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_CHANNELS, 4);
-    cap4.AppendDiscreteKeys<Plugin::AudioChannelLayout>(CapabilityID::AUDIO_CHANNEL_LAYOUT, {
-            Plugin::AudioChannelLayout::STEREO, Plugin::AudioChannelLayout::SURROUND,
-            Plugin::AudioChannelLayout::CH_5POINT1, Plugin::AudioChannelLayout::CH_7POINT1,
-    });
+    cap4.AppendDiscreteKeys<Plugin::AudioChannelLayout>(
+        CapabilityID::AUDIO_CHANNEL_LAYOUT, {
+                                                Plugin::AudioChannelLayout::STEREO,
+                                                Plugin::AudioChannelLayout::SURROUND,
+                                                Plugin::AudioChannelLayout::CH_5POINT1,
+                                                Plugin::AudioChannelLayout::CH_7POINT1,
+                                            });
 
     Capability cap5(MEDIA_MIME_AUDIO_RAW);
     cap5.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 8000, 96000);
     cap5.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_CHANNELS, 10);
-    cap5.AppendDiscreteKeys<Plugin::AudioChannelLayout>(CapabilityID::AUDIO_CHANNEL_LAYOUT, {
-            Plugin::AudioChannelLayout::STEREO, Plugin::AudioChannelLayout::SURROUND,
-            Plugin::AudioChannelLayout::CH_5POINT1, Plugin::AudioChannelLayout::CH_7POINT1,
-    });
+    cap5.AppendDiscreteKeys<Plugin::AudioChannelLayout>(
+        CapabilityID::AUDIO_CHANNEL_LAYOUT, {
+                                                Plugin::AudioChannelLayout::STEREO,
+                                                Plugin::AudioChannelLayout::SURROUND,
+                                                Plugin::AudioChannelLayout::CH_5POINT1,
+                                                Plugin::AudioChannelLayout::CH_7POINT1,
+                                            });
 
-    CapabilitySet capSet1 = {cap2, cap3};
+    CapabilitySet capSet1 = { cap2, cap3 };
     ASSERT_TRUE(Pipeline::ApplyCapabilitySet(cap1, capSet1, out));
     ASSERT_TRUE(Plugin::AnyCast<uint32_t>(out.keys[CapabilityID::AUDIO_SAMPLE_RATE]) == 8000);
     auto intCaps = Plugin::AnyCast<Plugin::IntervalCapability<uint32_t>>(out.keys[CapabilityID::AUDIO_CHANNELS]);
     ASSERT_TRUE(intCaps.first == 2);
     ASSERT_TRUE(intCaps.second == 8);
     auto disCaps = Plugin::AnyCast<Plugin::DiscreteCapability<Plugin::AudioSampleFormat>>(
-            out.keys[CapabilityID::AUDIO_SAMPLE_FORMAT]);
+        out.keys[CapabilityID::AUDIO_SAMPLE_FORMAT]);
     ASSERT_TRUE(disCaps.size() == 5);
     ASSERT_TRUE(disCaps[0] == Plugin::AudioSampleFormat::S64);
     ASSERT_TRUE(disCaps[1] == Plugin::AudioSampleFormat::S64P);
@@ -466,7 +479,7 @@ HWTEST(TestApplyCapabilitySet, ComplexType_Test3, TestSize.Level1)
     ASSERT_TRUE(disCaps[3] == Plugin::AudioSampleFormat::U64P);
     ASSERT_TRUE(disCaps[4] == Plugin::AudioSampleFormat::F64);
 
-    CapabilitySet capSet2 = {cap2, cap5};
+    CapabilitySet capSet2 = { cap2, cap5 };
     ASSERT_FALSE(Pipeline::ApplyCapabilitySet(cap1, capSet2, out));
     ASSERT_TRUE(out.mime.empty());
     ASSERT_TRUE(out.keys.empty());
@@ -541,11 +554,11 @@ HWTEST(TestMergeMetaWithCapability, Merge_meta_contains_meta_ony_key_capability_
     Capability cap0(MEDIA_MIME_AUDIO_RAW);
     cap0.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_MPEG_VERSION, 1);
     cap0.AppendFixedKey<uint32_t>(CapabilityID::AUDIO_SAMPLE_RATE, 48000);
-    cap0.AppendDiscreteKeys<AudioChannelLayout>(CapabilityID::AUDIO_CHANNEL_LAYOUT,
-                                                {AudioChannelLayout::STEREO, AudioChannelLayout::SURROUND});
+    cap0.AppendDiscreteKeys<AudioChannelLayout>(
+        CapabilityID::AUDIO_CHANNEL_LAYOUT, { AudioChannelLayout::STEREO, AudioChannelLayout::SURROUND });
     cap0.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_CHANNELS, 1, 8);
-    cap0.AppendDiscreteKeys<AudioSampleFormat>(CapabilityID::AUDIO_SAMPLE_FORMAT,
-                                               {AudioSampleFormat::U16P, AudioSampleFormat::U8});
+    cap0.AppendDiscreteKeys<AudioSampleFormat>(
+        CapabilityID::AUDIO_SAMPLE_FORMAT, { AudioSampleFormat::U16P, AudioSampleFormat::U8 });
     cap0.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_MPEG_LAYER, 3, 7);
 
     Meta out1;
@@ -556,7 +569,7 @@ HWTEST(TestMergeMetaWithCapability, Merge_meta_contains_meta_ony_key_capability_
     uint32_t outSampleRate1 = 0;
     AudioSampleFormat outSampleFormat1 = AudioSampleFormat::U8;
     uint32_t outMpegLayer = 0;
-    int64_t  outBitRate = 0;
+    int64_t outBitRate = 0;
 
     ASSERT_TRUE(Pipeline::MergeMetaWithCapability(meta, cap0, out1));
     ASSERT_TRUE(out1.Get<Tag::MIME>(outMime1));
@@ -593,15 +606,14 @@ HWTEST(TestMergeMetaWithCapability, Merge_meta_with_capability_failed_Test, Test
     ASSERT_FALSE(Pipeline::MergeMetaWithCapability(meta, cap0, out1));
 
     Capability cap1(MEDIA_MIME_AUDIO_RAW);
-    cap1.AppendDiscreteKeys<AudioChannelLayout>(CapabilityID::AUDIO_CHANNEL_LAYOUT,
-                                                {AudioChannelLayout::CH_5POINT1, AudioChannelLayout::SURROUND});
+    cap1.AppendDiscreteKeys<AudioChannelLayout>(
+        CapabilityID::AUDIO_CHANNEL_LAYOUT, { AudioChannelLayout::CH_5POINT1, AudioChannelLayout::SURROUND });
     Meta out2;
     ASSERT_FALSE(Pipeline::MergeMetaWithCapability(meta, cap1, out2));
-
 
     Capability cap2(MEDIA_MIME_AUDIO_RAW);
     cap2.AppendIntervalKey<uint32_t>(CapabilityID::AUDIO_CHANNELS, 3, 8);
     Meta out3;
     ASSERT_FALSE(Pipeline::MergeMetaWithCapability(meta, cap2, out3));
 }
-}
+} // namespace OHOS::Media::Test

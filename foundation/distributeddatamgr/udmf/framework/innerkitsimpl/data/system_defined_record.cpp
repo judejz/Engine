@@ -17,9 +17,7 @@
 
 namespace OHOS {
 namespace UDMF {
-SystemDefinedRecord::SystemDefinedRecord() : UnifiedRecord(SYSTEM_DEFINED_RECORD)
-{
-}
+SystemDefinedRecord::SystemDefinedRecord() : UnifiedRecord(SYSTEM_DEFINED_RECORD) {}
 
 int64_t SystemDefinedRecord::GetSize()
 {
@@ -31,7 +29,7 @@ SystemDefinedRecord::SystemDefinedRecord(UDType type, ValueType value) : Unified
     this->dataType_ = SYSTEM_DEFINED_RECORD;
 }
 
-void SystemDefinedRecord::AddProperty(const std::string &property, UDVariant &value)
+void SystemDefinedRecord::AddProperty(const std::string& property, UDVariant& value)
 {
     auto it = details_.find(property);
     if (it == details_.end()) {
@@ -42,7 +40,7 @@ void SystemDefinedRecord::AddProperty(const std::string &property, UDVariant &va
     InitObject();
 }
 
-UDVariant SystemDefinedRecord::GetPropertyByName(const std::string &property) const
+UDVariant SystemDefinedRecord::GetPropertyByName(const std::string& property) const
 {
     auto it = details_.find(property);
     if (it == details_.end()) {
@@ -51,7 +49,7 @@ UDVariant SystemDefinedRecord::GetPropertyByName(const std::string &property) co
     return it->second;
 }
 
-void SystemDefinedRecord::SetDetails(UDDetails &details)
+void SystemDefinedRecord::SetDetails(UDDetails& details)
 {
     this->details_ = details;
     InitObject();

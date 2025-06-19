@@ -47,23 +47,16 @@ bool SvgTextDeclaration::SetSpecializedStyle(const std::pair<std::string, std::s
 bool SvgTextDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgTextDeclaration&)> attrs[] = {
-        { DOM_SVG_DX,
-            [](const std::string& val, SvgTextDeclaration& declaration) {
-                declaration.SetDx(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_DY,
-            [](const std::string& val, SvgTextDeclaration& declaration) {
-                declaration.SetDy(declaration.ParseDimension(val));
-            } },
+        { DOM_SVG_DX, [](const std::string& val,
+                          SvgTextDeclaration& declaration) { declaration.SetDx(declaration.ParseDimension(val)); } },
+        { DOM_SVG_DY, [](const std::string& val,
+                          SvgTextDeclaration& declaration) { declaration.SetDy(declaration.ParseDimension(val)); } },
         { DOM_SVG_ROTATE,
             [](const std::string& val, SvgTextDeclaration& declaration) {
                 declaration.SetRotate(declaration.ParseDouble(val));
                 declaration.hasRotate_ = true;
             } },
-        { DOM_VALUE,
-            [](const std::string& val, SvgTextDeclaration& declaration) {
-                declaration.SetTextData(val);
-            } },
+        { DOM_VALUE, [](const std::string& val, SvgTextDeclaration& declaration) { declaration.SetTextData(val); } },
         { DOM_SVG_X,
             [](const std::string& val, SvgTextDeclaration& declaration) {
                 declaration.SetX(declaration.ParseDimension(val));

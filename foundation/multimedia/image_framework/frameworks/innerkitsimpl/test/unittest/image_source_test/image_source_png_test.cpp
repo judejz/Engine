@@ -37,7 +37,7 @@ using namespace OHOS::Media;
 using namespace OHOS::ImageSourceUtil;
 namespace OHOS {
 namespace Multimedia {
-static constexpr uint32_t DEFAULT_DELAY_UTIME = 10000;  // 10 ms.
+static constexpr uint32_t DEFAULT_DELAY_UTIME = 10000; // 10 ms.
 
 class ImageSourcePngTest : public testing::Test {
 public:
@@ -152,7 +152,7 @@ HWTEST_F(ImageSourcePngTest, PngImageDecode005, TestSize.Level3)
     size_t bufferSize = 0;
     bool ret = ImageUtils::GetFileSize("/data/local/tmp/image/test.png", bufferSize);
     ASSERT_EQ(ret, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     ret = ReadFileToBuffer("/data/local/tmp/image/test.png", buffer, bufferSize);
     ASSERT_EQ(ret, true);
@@ -230,7 +230,7 @@ HWTEST_F(ImageSourcePngTest, PngImageDecode007, TestSize.Level3)
     size_t bufferSize = 0;
     bool fileRet = ImageUtils::GetFileSize("/data/local/tmp/image/test.png", bufferSize);
     ASSERT_EQ(fileRet, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     fileRet = ReadFileToBuffer("/data/local/tmp/image/test.png", buffer, bufferSize);
     ASSERT_EQ(fileRet, true);
@@ -259,8 +259,8 @@ HWTEST_F(ImageSourcePngTest, PngImageDecode007, TestSize.Level3)
         uint32_t ret = imageSource->UpdateData(buffer + updateSize, updateOnceSize, isCompleted);
         ASSERT_EQ(ret, SUCCESS);
         uint8_t decodeProgress = 0;
-        IMAGE_LOGD("updateOnceSize:%{public}u,updateSize:%{public}u,bufferSize:%{public}zu",
-                     updateOnceSize, updateSize, bufferSize);
+        IMAGE_LOGD("updateOnceSize:%{public}u,updateSize:%{public}u,bufferSize:%{public}zu", updateOnceSize, updateSize,
+            bufferSize);
         incPixelMap->PromoteDecoding(decodeProgress);
         updateSize += updateOnceSize;
         usleep(DEFAULT_DELAY_UTIME);
@@ -334,7 +334,7 @@ HWTEST_F(ImageSourcePngTest, PngImageDecode009, TestSize.Level3)
     size_t bufferSize = 0;
     bool fileRet = ImageUtils::GetFileSize("/data/local/tmp/image/test.png", bufferSize);
     ASSERT_EQ(fileRet, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     fileRet = ReadFileToBuffer("/data/local/tmp/image/test.png", buffer, bufferSize);
     ASSERT_EQ(fileRet, true);
@@ -402,7 +402,7 @@ HWTEST_F(ImageSourcePngTest, PngImageDecode010, TestSize.Level3)
     size_t bufferSize = 0;
     bool fileRet = ImageUtils::GetFileSize("/data/local/tmp/image/test.png", bufferSize);
     ASSERT_EQ(fileRet, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     fileRet = ReadFileToBuffer("/data/local/tmp/image/test.png", buffer, bufferSize);
     ASSERT_EQ(fileRet, true);
@@ -528,7 +528,7 @@ HWTEST_F(ImageSourcePngTest, PngNinePatch001, TestSize.Level3)
      * @tc.steps: step3. get png nine patch info
      * @tc.expected: step3. get png nine patch info success.
      */
-    const NinePatchInfo &ninePatch = imageSource->GetNinePatchInfo();
+    const NinePatchInfo& ninePatch = imageSource->GetNinePatchInfo();
     ASSERT_EQ(ninePatch.ninePatch, nullptr);
 }
 
@@ -563,7 +563,7 @@ HWTEST_F(ImageSourcePngTest, PngNinePatch002, TestSize.Level3)
      * @tc.steps: step3. get png nine patch info
      * @tc.expected: step3. get png nine patch info failed.
      */
-    const NinePatchInfo &ninePatch = imageSource->GetNinePatchInfo();
+    const NinePatchInfo& ninePatch = imageSource->GetNinePatchInfo();
     ASSERT_EQ(ninePatch.ninePatch, nullptr);
 }
 
@@ -600,7 +600,7 @@ HWTEST_F(ImageSourcePngTest, PngNinePatch003, TestSize.Level3)
      * @tc.steps: step3. get png nine patch info
      * @tc.expected: step3. get png nine patch info success.
      */
-    const NinePatchInfo &ninePatch = imageSource->GetNinePatchInfo();
+    const NinePatchInfo& ninePatch = imageSource->GetNinePatchInfo();
     ASSERT_EQ(ninePatch.ninePatch, nullptr);
 }
 

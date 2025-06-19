@@ -88,13 +88,14 @@ int main()
     sptr<WindowOption> option = new WindowOption();
     option->SetWindowType(WindowType::WINDOW_TYPE_FLOAT);
     option->SetWindowMode(WindowMode::WINDOW_MODE_FLOATING);
-    option->SetWindowRect({0, 0, 1260, 2720});
+    option->SetWindowRect({ 0, 0, 1260, 2720 });
     auto window = Window::Create("alpha_demo", option);
     window->Show();
     sleep(2);
     auto rect = window->GetRect();
     while (rect.width_ == 0 && rect.height_ == 0) {
-        std::cout << "rs client alpha offscreen demo create window failed: " << rect.width_ << " " << rect.height_ << std::endl;
+        std::cout << "rs client alpha offscreen demo create window failed: " << rect.width_ << " " << rect.height_
+                  << std::endl;
         window->Hide();
         window->Destroy();
         window = Window::Create("app_demo", option);
@@ -129,7 +130,7 @@ int main()
     rosenImage->SetImageRepeat(3);
     cout << "SetBgImage" << endl;
     canvasNode->SetBgImage(rosenImage);
-    canvasNode->SetBgImageInnerRect({ 100, 100, 25, 25});
+    canvasNode->SetBgImageInnerRect({ 100, 100, 25, 25 });
 
     rsUiDirector->SendMessages();
     sleep(20);

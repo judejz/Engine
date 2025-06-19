@@ -27,8 +27,7 @@ namespace {
 constexpr double MAX_COLOR_STOP = 100.0;
 }
 
-class GradientStyleModifierTest : public testing::Test {
-};
+class GradientStyleModifierTest : public testing::Test {};
 
 /**
  * @tc.name: gradientPropertyTest007

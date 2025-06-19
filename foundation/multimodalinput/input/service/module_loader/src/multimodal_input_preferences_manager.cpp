@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include "multimodal_input_preferences_manager.h"
 
 #include "mmi_log.h"
@@ -98,26 +98,26 @@ int32_t MultiModalInputPreferencesManager::GetPreferencesSettings()
 
 int32_t MultiModalInputPreferencesManager::InitPreferencesMap()
 {
-    preferencesMap[pointerSize] = {mouseFileName, g_pointerSize};
-    preferencesMap[pointerSpeed] = {mouseFileName, g_pointerSpeed};
-    preferencesMap[pointerColor] = {mouseFileName, g_pointerColor};
-    preferencesMap[pointerStyle] = {mouseFileName, g_pointerStyle};
-    preferencesMap[mouseScrollRows] = {mouseFileName, g_mouseScrollRows};
-    preferencesMap[hoverScrollState] = {mouseFileName, static_cast<int32_t>(g_hoverScrollState)};
-    preferencesMap[mousePrimaryButton] = {mouseFileName, g_mousePrimaryButton};
-    preferencesMap[touchpadTapSwitch] = {touchpadFileName, static_cast<int32_t>(g_touchpadTapSwitch)};
-    preferencesMap[keyboardRepeatRate] = {keyboarFileName, g_keyboardRepeatRate};
-    preferencesMap[keyboardRepeatDelay] = {keyboarFileName, g_keyboardRepeatDelay};
-    preferencesMap[touchpadPinchSwitch] = {touchpadFileName, static_cast<int32_t>(g_touchpadPinchSwitch)};
-    preferencesMap[touchpadSwipeSwitch] = {touchpadFileName, static_cast<int32_t>(g_touchpadSwipeSwitch)};
-    preferencesMap[touchpadPointerSpeed] = {touchpadFileName, g_touchpadPointerSpeed};
-    preferencesMap[touchpadScrollSwitch] = {touchpadFileName, static_cast<int32_t>(g_touchpadScrollSwitch)};
-    preferencesMap[touchpadRightClickType] = {touchpadFileName, g_touchpadRightClickType};
-    preferencesMap[touchpadScrollDirection] = {touchpadFileName, static_cast<int32_t>(g_touchpadScrollDirection)};
+    preferencesMap[pointerSize] = { mouseFileName, g_pointerSize };
+    preferencesMap[pointerSpeed] = { mouseFileName, g_pointerSpeed };
+    preferencesMap[pointerColor] = { mouseFileName, g_pointerColor };
+    preferencesMap[pointerStyle] = { mouseFileName, g_pointerStyle };
+    preferencesMap[mouseScrollRows] = { mouseFileName, g_mouseScrollRows };
+    preferencesMap[hoverScrollState] = { mouseFileName, static_cast<int32_t>(g_hoverScrollState) };
+    preferencesMap[mousePrimaryButton] = { mouseFileName, g_mousePrimaryButton };
+    preferencesMap[touchpadTapSwitch] = { touchpadFileName, static_cast<int32_t>(g_touchpadTapSwitch) };
+    preferencesMap[keyboardRepeatRate] = { keyboarFileName, g_keyboardRepeatRate };
+    preferencesMap[keyboardRepeatDelay] = { keyboarFileName, g_keyboardRepeatDelay };
+    preferencesMap[touchpadPinchSwitch] = { touchpadFileName, static_cast<int32_t>(g_touchpadPinchSwitch) };
+    preferencesMap[touchpadSwipeSwitch] = { touchpadFileName, static_cast<int32_t>(g_touchpadSwipeSwitch) };
+    preferencesMap[touchpadPointerSpeed] = { touchpadFileName, g_touchpadPointerSpeed };
+    preferencesMap[touchpadScrollSwitch] = { touchpadFileName, static_cast<int32_t>(g_touchpadScrollSwitch) };
+    preferencesMap[touchpadRightClickType] = { touchpadFileName, g_touchpadRightClickType };
+    preferencesMap[touchpadScrollDirection] = { touchpadFileName, static_cast<int32_t>(g_touchpadScrollDirection) };
     return RET_OK;
 }
 
-int32_t MultiModalInputPreferencesManager::GetIntValue(const std::string &key, int32_t defaultValue)
+int32_t MultiModalInputPreferencesManager::GetIntValue(const std::string& key, int32_t defaultValue)
 {
     auto iter = preferencesMap.find(key);
     if (iter == preferencesMap.end()) {
@@ -127,7 +127,7 @@ int32_t MultiModalInputPreferencesManager::GetIntValue(const std::string &key, i
     return value;
 }
 
-bool MultiModalInputPreferencesManager::GetBoolValue(const std::string &key, bool defaultValue)
+bool MultiModalInputPreferencesManager::GetBoolValue(const std::string& key, bool defaultValue)
 {
     auto iter = preferencesMap.find(key);
     if (iter == preferencesMap.end()) {
@@ -137,13 +137,13 @@ bool MultiModalInputPreferencesManager::GetBoolValue(const std::string &key, boo
     return static_cast<bool>(value);
 }
 
-int32_t MultiModalInputPreferencesManager::SetIntValue(const std::string &key, const std::string &setFile,
-    int32_t setValue)
+int32_t MultiModalInputPreferencesManager::SetIntValue(
+    const std::string& key, const std::string& setFile, int32_t setValue)
 {
     auto iter = preferencesMap.find(key);
     std::string filePath = "";
     if (iter == preferencesMap.end()) {
-        preferencesMap[key] = {setFile, setValue};
+        preferencesMap[key] = { setFile, setValue };
         filePath = path + setFile;
     } else {
         auto [fileName, value] = iter->second;
@@ -173,13 +173,13 @@ int32_t MultiModalInputPreferencesManager::SetIntValue(const std::string &key, c
     return RET_OK;
 }
 
-int32_t MultiModalInputPreferencesManager::SetBoolValue(const std::string &key, const std::string &setFile,
-    bool setValue)
+int32_t MultiModalInputPreferencesManager::SetBoolValue(
+    const std::string& key, const std::string& setFile, bool setValue)
 {
     auto iter = preferencesMap.find(key);
     std::string filePath = "";
     if (iter == preferencesMap.end()) {
-        preferencesMap[key] = {setFile, static_cast<int32_t>(setValue)};
+        preferencesMap[key] = { setFile, static_cast<int32_t>(setValue) };
         filePath = path + setFile;
     } else {
         auto [fileName, value] = iter->second;
@@ -209,7 +209,7 @@ int32_t MultiModalInputPreferencesManager::SetBoolValue(const std::string &key, 
     return RET_OK;
 }
 
-int32_t MultiModalInputPreferencesManager::GetShortKeyDuration(const std::string &key)
+int32_t MultiModalInputPreferencesManager::GetShortKeyDuration(const std::string& key)
 {
     int32_t errCode = RET_OK;
     if (g_shortcutKeyMap.empty() || g_shortcutKeyMap.find(key) == g_shortcutKeyMap.end()) {
@@ -224,7 +224,7 @@ int32_t MultiModalInputPreferencesManager::GetShortKeyDuration(const std::string
     return g_shortcutKeyMap[key];
 }
 
-int32_t MultiModalInputPreferencesManager::SetShortKeyDuration(const std::string &key, int32_t setValue)
+int32_t MultiModalInputPreferencesManager::SetShortKeyDuration(const std::string& key, int32_t setValue)
 {
     auto iter = g_shortcutKeyMap.find(key);
     if (iter != g_shortcutKeyMap.end() && iter->second == setValue) {

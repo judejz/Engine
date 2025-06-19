@@ -45,7 +45,6 @@ RefPtr<Element> SvgFeCompositeComponent::CreateElement()
     return AceType::MakeRefPtr<SvgFeCompositeElement>();
 }
 
-
 RefPtr<RenderNode> SvgFeCompositeComponent::CreateRenderNode()
 {
     return RenderSvgFeComposite::Create();

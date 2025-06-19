@@ -27,10 +27,9 @@ namespace {
 #define LOG_DOMAIN 0xD001400
 #undef LOG_TAG
 #define LOG_TAG "Composer"
-}
+} // namespace
 
-#define C_HLOG(func, fmt, ...) \
-    func(LOG_CORE, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+#define C_HLOG(func, fmt, ...) func(LOG_CORE, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 
 #define HLOGD(fmt, ...) C_HLOG(HILOG_DEBUG, fmt, ##__VA_ARGS__)
 #define HLOGI(fmt, ...) C_HLOG(HILOG_INFO, fmt, ##__VA_ARGS__)

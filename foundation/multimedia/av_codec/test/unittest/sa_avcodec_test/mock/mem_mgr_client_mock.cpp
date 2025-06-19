@@ -18,14 +18,14 @@
 #define PRINT_HILOG
 #include "unittest_log.h"
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "MemMgrClientMock"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "MemMgrClientMock" };
 std::mutex g_mutex;
 std::weak_ptr<OHOS::Memory::MemMgrClientMock> g_mockObject;
 } // namespace
 namespace OHOS {
 namespace Memory {
 using namespace OHOS::MediaAVCodec;
-void MemMgrClient::RegisterMock(std::shared_ptr<MemMgrClientMock> &mock)
+void MemMgrClient::RegisterMock(std::shared_ptr<MemMgrClientMock>& mock)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     UNITTEST_INFO_LOG("MemMgrClient:0x%" PRIXPTR, FAKE_POINTER(mock.get()));

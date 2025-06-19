@@ -28,26 +28,25 @@ enum class CrudMode {
 };
 class DistributedCrudTransactionTools final {
 public:
-
-    DistributedCrudTransactionTools(DistributedDB::KvStoreDelegate &delegate,
-        CrudMode first, CrudMode second, bool preset, bool isLocal);
+    DistributedCrudTransactionTools(
+        DistributedDB::KvStoreDelegate& delegate, CrudMode first, CrudMode second, bool preset, bool isLocal);
     ~DistributedCrudTransactionTools() {}
     bool testCrudTransaction();
 
     // Delete the copy and assign constructors
-    DistributedCrudTransactionTools(const DistributedCrudTransactionTools &distributeDBTools) = delete;
-    DistributedCrudTransactionTools& operator=(const DistributedCrudTransactionTools &distributeDBTools) = delete;
-    DistributedCrudTransactionTools(DistributedCrudTransactionTools &&distributeDBTools) = delete;
-    DistributedCrudTransactionTools& operator=(DistributedCrudTransactionTools &&distributeDBTools) = delete;
+    DistributedCrudTransactionTools(const DistributedCrudTransactionTools& distributeDBTools) = delete;
+    DistributedCrudTransactionTools& operator=(const DistributedCrudTransactionTools& distributeDBTools) = delete;
+    DistributedCrudTransactionTools(DistributedCrudTransactionTools&& distributeDBTools) = delete;
+    DistributedCrudTransactionTools& operator=(DistributedCrudTransactionTools&& distributeDBTools) = delete;
 
 private:
     bool PresetValue();
     bool CheckFirst();
     bool CheckSecond();
     void Check();
-    bool Action1(DistributedDB::KvStoreDelegate &delegate);
-    bool Action2(DistributedDB::KvStoreDelegate &delegate);
-    DistributedDB::KvStoreDelegate *storeDelegate_;
+    bool Action1(DistributedDB::KvStoreDelegate& delegate);
+    bool Action2(DistributedDB::KvStoreDelegate& delegate);
+    DistributedDB::KvStoreDelegate* storeDelegate_;
     CrudMode firstMode_;
     CrudMode secondMode_;
     bool isLocal_;

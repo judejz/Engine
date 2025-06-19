@@ -1224,8 +1224,7 @@ HWTEST_F(RSRenderThreadVisitorTest, ClipHoleForSurfaceNode001, TestSize.Level1)
     properties.boundsGeo_->SetHeight(3.f);
     Drawing::Canvas canvas;
     visitor.canvas_ = std::make_shared<RSPaintFilterCanvas>(&canvas);
-    std::function<void(float, float, float, float)> fun = [](
-        float a, float b, float c, float d) {};
+    std::function<void(float, float, float, float)> fun = [](float a, float b, float c, float d) {};
     visitor.surfaceCallbacks_[0] = fun;
     visitor.ClipHoleForSurfaceNode(node);
     EXPECT_TRUE(!visitor.surfaceCallbacks_.empty());

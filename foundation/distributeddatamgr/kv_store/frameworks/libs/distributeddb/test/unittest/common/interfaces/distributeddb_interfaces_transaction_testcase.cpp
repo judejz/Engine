@@ -20,7 +20,7 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 using namespace std;
 
-void DistributedDBInterfacesTransactionTestCase::StartTransaction001(KvStoreDelegate *&kvDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::StartTransaction001(KvStoreDelegate*& kvDelegatePtr)
 {
     /**
      * @tc.steps:step1. call StartTransaction interface the 1st time.
@@ -35,7 +35,7 @@ void DistributedDBInterfacesTransactionTestCase::StartTransaction001(KvStoreDele
     EXPECT_EQ(kvDelegatePtr->Commit(), OK);
 }
 
-void DistributedDBInterfacesTransactionTestCase::StartTransaction002(KvStoreDelegate *&kvDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::StartTransaction002(KvStoreDelegate*& kvDelegatePtr)
 {
     /**
      * @tc.steps:step1. call StartTransaction interface.
@@ -49,7 +49,7 @@ void DistributedDBInterfacesTransactionTestCase::StartTransaction002(KvStoreDele
     EXPECT_TRUE(kvDelegatePtr->Commit() == OK);
 }
 
-void DistributedDBInterfacesTransactionTestCase::StartTransaction003(KvStoreDelegate *&kvDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::StartTransaction003(KvStoreDelegate*& kvDelegatePtr)
 {
     /**
      * @tc.steps:step1. call StartTransaction interface.
@@ -63,28 +63,28 @@ void DistributedDBInterfacesTransactionTestCase::StartTransaction003(KvStoreDele
     EXPECT_TRUE(kvDelegatePtr->Rollback() == OK);
 }
 
-static void GetSnapshotUnitTest(KvStoreDelegate *&kvDelegatePtr, KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+static void GetSnapshotUnitTest(KvStoreDelegate*& kvDelegatePtr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus snapshotDelegateStatus = INVALID_ARGS;
-    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(snapshotDelegateStatus), std::ref(snapshotDelegatePtr));
+    auto snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(snapshotDelegateStatus), std::ref(snapshotDelegatePtr));
 
     kvDelegatePtr->GetKvStoreSnapshot(nullptr, snapshotDelegateCallback);
     EXPECT_TRUE(snapshotDelegateStatus == OK);
     ASSERT_TRUE(snapshotDelegatePtr != nullptr);
 }
 
-void DistributedDBInterfacesTransactionTestCase::StartTransaction004(KvStoreDelegate *&kvDelegatePtr,
-    const string &storeId, bool localOnly, KvStoreDelegateManager &mgr, KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::StartTransaction004(KvStoreDelegate*& kvDelegatePtr,
+    const string& storeId, bool localOnly, KvStoreDelegateManager& mgr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus kvDelegateStatus = INVALID_ARGS;
-    auto kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(kvDelegateStatus), std::ref(kvDelegatePtr));
+    auto kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(kvDelegateStatus), std::ref(kvDelegatePtr));
 
     DBStatus valueStatus = INVALID_ARGS;
     Value value;
-    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback,
-        placeholders::_1, placeholders::_2, std::ref(valueStatus), std::ref(value));
+    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback, placeholders::_1, placeholders::_2,
+        std::ref(valueStatus), std::ref(value));
 
     /**
      * @tc.steps:step1. call StartTransaction interface.
@@ -107,7 +107,7 @@ void DistributedDBInterfacesTransactionTestCase::StartTransaction004(KvStoreDele
      * @tc.steps:step4. use GetKvStore interface to open db.
      * @tc.expected: step4. open succeed.
      */
-    KvStoreDelegate::Option option = {true, localOnly};
+    KvStoreDelegate::Option option = { true, localOnly };
     mgr.GetKvStore(storeId, option, kvDelegateCallback);
     EXPECT_EQ(kvDelegateStatus, OK);
     ASSERT_TRUE(kvDelegatePtr != nullptr);
@@ -122,22 +122,22 @@ void DistributedDBInterfacesTransactionTestCase::StartTransaction004(KvStoreDele
     EXPECT_TRUE(value.size() == 0);
 }
 
-void DistributedDBInterfacesTransactionTestCase::StartTransaction005(KvStoreDelegate *&kvDelegatePtr,
-    const string &storeId, bool localOnly, KvStoreDelegateManager &mgr)
+void DistributedDBInterfacesTransactionTestCase::StartTransaction005(
+    KvStoreDelegate*& kvDelegatePtr, const string& storeId, bool localOnly, KvStoreDelegateManager& mgr)
 {
     DBStatus kvDelegateStatus = INVALID_ARGS;
-    auto kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(kvDelegateStatus), std::ref(kvDelegatePtr));
+    auto kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(kvDelegateStatus), std::ref(kvDelegatePtr));
 
     /**
      * @tc.steps:step1. call StartTransaction interface the 1st time.
      * @tc.expected: step1. call succeed.
      */
     EXPECT_TRUE(kvDelegatePtr->StartTransaction() == OK);
-    KvStoreDelegate *temp = kvDelegatePtr;
+    KvStoreDelegate* temp = kvDelegatePtr;
     temp->Put(KEY_1, VALUE_1);
 
-    KvStoreDelegate::Option option = {true, localOnly};
+    KvStoreDelegate::Option option = { true, localOnly };
     mgr.GetKvStore(storeId, option, kvDelegateCallback);
     EXPECT_TRUE(kvDelegateStatus == OK);
     ASSERT_TRUE(kvDelegatePtr != nullptr);
@@ -162,7 +162,7 @@ void DistributedDBInterfacesTransactionTestCase::StartTransaction005(KvStoreDele
     EXPECT_NE(kvDelegatePtr->Commit(), OK);
 }
 
-void DistributedDBInterfacesTransactionTestCase::Commit001(KvStoreDelegate *&kvDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::Commit001(KvStoreDelegate*& kvDelegatePtr)
 {
     /**
      * @tc.steps:step1. commit Transaction without start it.
@@ -171,7 +171,7 @@ void DistributedDBInterfacesTransactionTestCase::Commit001(KvStoreDelegate *&kvD
     EXPECT_TRUE(kvDelegatePtr->Commit() == DB_ERROR);
 }
 
-void DistributedDBInterfacesTransactionTestCase::Commit002(KvStoreDelegate *&kvDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::Commit002(KvStoreDelegate*& kvDelegatePtr)
 {
     /**
      * @tc.steps:step1. call StartTransaction interface.
@@ -190,13 +190,13 @@ void DistributedDBInterfacesTransactionTestCase::Commit002(KvStoreDelegate *&kvD
     EXPECT_TRUE(kvDelegatePtr->Commit() == DB_ERROR);
 }
 
-void DistributedDBInterfacesTransactionTestCase::Commit003(KvStoreDelegate *&kvDelegatePtr,
-    KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::Commit003(
+    KvStoreDelegate*& kvDelegatePtr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus valueStatus = INVALID_ARGS;
     Value value;
-    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback,
-        placeholders::_1, placeholders::_2, std::ref(valueStatus), std::ref(value));
+    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback, placeholders::_1, placeholders::_2,
+        std::ref(valueStatus), std::ref(value));
 
     /**
      * @tc.steps:step1. call StartTransaction interface.
@@ -225,13 +225,13 @@ void DistributedDBInterfacesTransactionTestCase::Commit003(KvStoreDelegate *&kvD
     EXPECT_TRUE(value.front() == VALUE_1.front());
 }
 
-void DistributedDBInterfacesTransactionTestCase::Commit004(KvStoreDelegate *&kvDelegatePtr,
-    KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::Commit004(
+    KvStoreDelegate*& kvDelegatePtr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus valueStatus = INVALID_ARGS;
     Value value;
-    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback,
-        placeholders::_1, placeholders::_2, std::ref(valueStatus), std::ref(value));
+    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback, placeholders::_1, placeholders::_2,
+        std::ref(valueStatus), std::ref(value));
     /**
      * @tc.steps:step1. put one data.
      * @tc.expected: step1. call succeed.
@@ -264,13 +264,13 @@ void DistributedDBInterfacesTransactionTestCase::Commit004(KvStoreDelegate *&kvD
     EXPECT_TRUE(value.front() == VALUE_2.front());
 }
 
-void DistributedDBInterfacesTransactionTestCase::Commit005(KvStoreDelegate *&kvDelegatePtr,
-    KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::Commit005(
+    KvStoreDelegate*& kvDelegatePtr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus valueStatus = INVALID_ARGS;
     Value value;
-    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback,
-        placeholders::_1, placeholders::_2, std::ref(valueStatus), std::ref(value));
+    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback, placeholders::_1, placeholders::_2,
+        std::ref(valueStatus), std::ref(value));
 
     EXPECT_TRUE(kvDelegatePtr->Put(KEY_1, VALUE_1) == OK);
     /**
@@ -298,8 +298,8 @@ void DistributedDBInterfacesTransactionTestCase::Commit005(KvStoreDelegate *&kvD
     EXPECT_TRUE(valueStatus == NOT_FOUND);
 }
 
-void DistributedDBInterfacesTransactionTestCase::Commit006(KvStoreDelegate *&kvDelegatePtr,
-    KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::Commit006(
+    KvStoreDelegate*& kvDelegatePtr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus entryVectorStatus = INVALID_ARGS;
     unsigned long matchSize = 0;
@@ -333,13 +333,13 @@ void DistributedDBInterfacesTransactionTestCase::Commit006(KvStoreDelegate *&kvD
     EXPECT_TRUE(entryVectorStatus == NOT_FOUND);
 }
 
-void DistributedDBInterfacesTransactionTestCase::Commit007(KvStoreDelegate *&kvDelegatePtr,
-    KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::Commit007(
+    KvStoreDelegate*& kvDelegatePtr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus valueStatus = INVALID_ARGS;
     Value value;
-    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback,
-        placeholders::_1, placeholders::_2, std::ref(valueStatus), std::ref(value));
+    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback, placeholders::_1, placeholders::_2,
+        std::ref(valueStatus), std::ref(value));
 
     EXPECT_TRUE(kvDelegatePtr->PutBatch(ENTRY_VECTOR) == OK);
     /**
@@ -376,8 +376,8 @@ void DistributedDBInterfacesTransactionTestCase::Commit007(KvStoreDelegate *&kvD
     EXPECT_TRUE(value.front() == VALUE_1.front());
 }
 
-void DistributedDBInterfacesTransactionTestCase::Commit008(KvStoreDelegate *&kvDelegatePtr,
-    KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::Commit008(
+    KvStoreDelegate*& kvDelegatePtr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus entryVectorStatus = INVALID_ARGS;
     unsigned long matchSizeCallback = 0;
@@ -420,7 +420,7 @@ void DistributedDBInterfacesTransactionTestCase::Commit008(KvStoreDelegate *&kvD
     ASSERT_TRUE(matchSizeCallback == matchSize);
 }
 
-void DistributedDBInterfacesTransactionTestCase::RollBack001(KvStoreDelegate *&kvDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::RollBack001(KvStoreDelegate*& kvDelegatePtr)
 {
     /**
      * @tc.steps:step1. Test g_kvDelegatePtr->Rollback
@@ -429,7 +429,7 @@ void DistributedDBInterfacesTransactionTestCase::RollBack001(KvStoreDelegate *&k
     EXPECT_TRUE(kvDelegatePtr->Rollback() == DB_ERROR);
 }
 
-void DistributedDBInterfacesTransactionTestCase::RollBack002(KvStoreDelegate *&kvDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::RollBack002(KvStoreDelegate*& kvDelegatePtr)
 {
     /**
      * @tc.steps:step1. start a transaction
@@ -448,13 +448,13 @@ void DistributedDBInterfacesTransactionTestCase::RollBack002(KvStoreDelegate *&k
     EXPECT_TRUE(kvDelegatePtr->Rollback() == DB_ERROR);
 }
 
-void DistributedDBInterfacesTransactionTestCase::RollBack003(KvStoreDelegate *&kvDelegatePtr,
-    KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::RollBack003(
+    KvStoreDelegate*& kvDelegatePtr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus valueStatus = INVALID_ARGS;
     Value value;
-    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback,
-        placeholders::_1, placeholders::_2, std::ref(valueStatus), std::ref(value));
+    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback, placeholders::_1, placeholders::_2,
+        std::ref(valueStatus), std::ref(value));
     /**
      * @tc.steps:step1. start a transaction
      * @tc.expected: step1. Return OK.
@@ -480,13 +480,13 @@ void DistributedDBInterfacesTransactionTestCase::RollBack003(KvStoreDelegate *&k
     EXPECT_TRUE(valueStatus == NOT_FOUND);
 }
 
-void DistributedDBInterfacesTransactionTestCase::RollBack004(KvStoreDelegate *&kvDelegatePtr,
-    KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::RollBack004(
+    KvStoreDelegate*& kvDelegatePtr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus valueStatus = INVALID_ARGS;
     Value value;
-    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback,
-        placeholders::_1, placeholders::_2, std::ref(valueStatus), std::ref(value));
+    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback, placeholders::_1, placeholders::_2,
+        std::ref(valueStatus), std::ref(value));
     /**
      * @tc.steps:step1. Put (k1,v1)
      * @tc.expected: step1. Return OK.
@@ -519,13 +519,13 @@ void DistributedDBInterfacesTransactionTestCase::RollBack004(KvStoreDelegate *&k
     EXPECT_TRUE(value.front() == VALUE_1.front());
 }
 
-void DistributedDBInterfacesTransactionTestCase::RollBack005(KvStoreDelegate *&kvDelegatePtr,
-    KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::RollBack005(
+    KvStoreDelegate*& kvDelegatePtr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus valueStatus = INVALID_ARGS;
     Value value;
-    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback,
-        placeholders::_1, placeholders::_2, std::ref(valueStatus), std::ref(value));
+    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback, placeholders::_1, placeholders::_2,
+        std::ref(valueStatus), std::ref(value));
     /**
      * @tc.steps:step1. Put (k1,v1)
      * @tc.expected: step1. Return OK.
@@ -558,8 +558,8 @@ void DistributedDBInterfacesTransactionTestCase::RollBack005(KvStoreDelegate *&k
     EXPECT_TRUE(value.front() == VALUE_1.front());
 }
 
-void DistributedDBInterfacesTransactionTestCase::RollBack006(KvStoreDelegate *&kvDelegatePtr,
-    KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::RollBack006(
+    KvStoreDelegate*& kvDelegatePtr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus entryVectorStatus = INVALID_ARGS;
     unsigned long matchSizeCallback = 0;
@@ -598,13 +598,13 @@ void DistributedDBInterfacesTransactionTestCase::RollBack006(KvStoreDelegate *&k
     ASSERT_TRUE(matchSizeCallback == matchSize);
 }
 
-void DistributedDBInterfacesTransactionTestCase::RollBack007(KvStoreDelegate *&kvDelegatePtr,
-    KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::RollBack007(
+    KvStoreDelegate*& kvDelegatePtr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus valueStatus = INVALID_ARGS;
     Value value;
-    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback,
-        placeholders::_1, placeholders::_2, std::ref(valueStatus), std::ref(value));
+    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback, placeholders::_1, placeholders::_2,
+        std::ref(valueStatus), std::ref(value));
 
     DBStatus entryVectorStatus = INVALID_ARGS;
     unsigned long matchSizeCallback = 0;
@@ -658,13 +658,13 @@ void DistributedDBInterfacesTransactionTestCase::RollBack007(KvStoreDelegate *&k
     ASSERT_TRUE(matchSizeCallback == matchSize);
 }
 
-void DistributedDBInterfacesTransactionTestCase::RollBack008(KvStoreDelegate *&kvDelegatePtr,
-    KvStoreSnapshotDelegate *&snapshotDelegatePtr)
+void DistributedDBInterfacesTransactionTestCase::RollBack008(
+    KvStoreDelegate*& kvDelegatePtr, KvStoreSnapshotDelegate*& snapshotDelegatePtr)
 {
     DBStatus valueStatus = INVALID_ARGS;
     Value value;
-    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback,
-        placeholders::_1, placeholders::_2, std::ref(valueStatus), std::ref(value));
+    auto valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback, placeholders::_1, placeholders::_2,
+        std::ref(valueStatus), std::ref(value));
     DBStatus entryVectorStatus = INVALID_ARGS;
     unsigned long matchSizeCallback = 0;
     std::vector<Entry> entriesVector;

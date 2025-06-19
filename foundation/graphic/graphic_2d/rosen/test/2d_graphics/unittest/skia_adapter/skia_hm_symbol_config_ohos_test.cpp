@@ -45,8 +45,7 @@ void SkiaHmSymbolConfigOhosTest::TearDown() {}
  */
 HWTEST_F(SkiaHmSymbolConfigOhosTest, GetSymbolLayersGroups001, TestSize.Level1)
 {
-    HmSymbolConfig_OHOS::GetInstance()->ParseConfigOfHmSymbol("hm_symbol_config_next.json",
-        SkString("/system/fonts/"));
+    HmSymbolConfig_OHOS::GetInstance()->ParseConfigOfHmSymbol("hm_symbol_config_next.json", SkString("/system/fonts/"));
     auto groups = SkiaHmSymbolConfigOhos::GetSymbolLayersGroups(3); // 3 is an existing GlyphID
     ASSERT_TRUE(groups.symbolGlyphId != 0);
 }
@@ -88,14 +87,14 @@ HWTEST_F(SkiaHmSymbolConfigOhosTest, GetGroupParameters001, TestSize.Level1)
 HWTEST_F(SkiaHmSymbolConfigOhosTest, GetGroupParameters002, TestSize.Level1)
 {
     uint16_t groups = 1; // the 1 is layers of effect
-    auto parameters1 = SkiaHmSymbolConfigOhos::GetGroupParameters(DrawingAnimationType::SCALE_TYPE, groups, 1,
-        DrawingCommonSubType::UP);
+    auto parameters1 = SkiaHmSymbolConfigOhos::GetGroupParameters(
+        DrawingAnimationType::SCALE_TYPE, groups, 1, DrawingCommonSubType::UP);
     if (!parameters1.empty()) {
         EXPECT_EQ(parameters1.size(), groups);
     }
 
-    auto parameters2 = SkiaHmSymbolConfigOhos::GetGroupParameters(DrawingAnimationType::SCALE_TYPE, groups, 1,
-    DrawingCommonSubType::DOWN);
+    auto parameters2 = SkiaHmSymbolConfigOhos::GetGroupParameters(
+        DrawingAnimationType::SCALE_TYPE, groups, 1, DrawingCommonSubType::DOWN);
     if (!parameters2.empty()) {
         EXPECT_EQ(parameters2.size(), groups);
     }
@@ -123,14 +122,14 @@ HWTEST_F(SkiaHmSymbolConfigOhosTest, GetGroupParameters003, TestSize.Level1)
 HWTEST_F(SkiaHmSymbolConfigOhosTest, GetGroupParameters004, TestSize.Level1)
 {
     uint16_t groups = 3; // the 1 is layers of effect
-    auto parameters1 = SkiaHmSymbolConfigOhos::GetGroupParameters(DrawingAnimationType::VARIABLE_COLOR_TYPE, groups, 1,
-        DrawingCommonSubType::UP);
+    auto parameters1 = SkiaHmSymbolConfigOhos::GetGroupParameters(
+        DrawingAnimationType::VARIABLE_COLOR_TYPE, groups, 1, DrawingCommonSubType::UP);
     if (!parameters1.empty()) {
         EXPECT_EQ(parameters1.size(), groups);
     }
 
-    auto parameters2 = SkiaHmSymbolConfigOhos::GetGroupParameters(DrawingAnimationType::VARIABLE_COLOR_TYPE, groups, 0,
-    DrawingCommonSubType::DOWN);
+    auto parameters2 = SkiaHmSymbolConfigOhos::GetGroupParameters(
+        DrawingAnimationType::VARIABLE_COLOR_TYPE, groups, 0, DrawingCommonSubType::DOWN);
     if (!parameters2.empty()) {
         EXPECT_EQ(parameters2.size(), groups);
     }

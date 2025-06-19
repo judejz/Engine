@@ -66,8 +66,8 @@ const std::string pageProfile = "form_config";
 const std::string jsCardUrl = "widget/pages/index/index";
 const std::string eTSCardUrl = "./ets/widget/pages/card.ets";
 
-auto&& renderCallback = [](
-    const void*, const size_t bufferSize, const int32_t width, const int32_t height, const uint64_t) -> bool {
+auto&& renderCallback = [](const void*, const size_t bufferSize, const int32_t width, const int32_t height,
+                            const uint64_t) -> bool {
     LOGI("OnRender: bufferSize = %{public}zu, [width, height] = [%{public}d, %{public}d]", bufferSize, width, height);
     return true;
 };
@@ -112,10 +112,10 @@ int main(int argc, const char* argv[])
     }
     ctx->CreateGlfwWindow(args.deviceWidth, args.deviceHeight, true);
     OHOS::Ace::Sample::EventAdapter::GetInstance().Initialize(ctx);
-    OHOS::Ace::Platform::AcePreviewHelper::GetInstance()->
-        SetCallbackOfPostTask(OHOS::AppExecFwk::EventHandler::PostTask);
-    OHOS::Ace::Platform::AcePreviewHelper::GetInstance()->
-        SetCallbackOfIsCurrentRunnerThread(OHOS::AppExecFwk::EventHandler::IsCurrentRunnerThread);
+    OHOS::Ace::Platform::AcePreviewHelper::GetInstance()->SetCallbackOfPostTask(
+        OHOS::AppExecFwk::EventHandler::PostTask);
+    OHOS::Ace::Platform::AcePreviewHelper::GetInstance()->SetCallbackOfIsCurrentRunnerThread(
+        OHOS::AppExecFwk::EventHandler::IsCurrentRunnerThread);
 
     // Create the ace ability
     auto ability = OHOS::Ace::Platform::AceAbility::CreateInstance(args);

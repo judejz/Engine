@@ -35,7 +35,7 @@ public:
     static AceApplicationInfoImpl& GetInstance();
 
     void SetLocale(const std::string& language, const std::string& countryOrRegion, const std::string& script,
-                   const std::string& keywordsAndValues) override;
+        const std::string& keywordsAndValues) override;
     void ChangeLocale(const std::string& language, const std::string& countryOrRegion) override;
 
     bool GetBundleInfo(const std::string& packageName, AceBundleInfo& bundleInfo) override;

@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 #include "result_set.h"
 
 #include "document_key.h"
@@ -20,7 +20,7 @@
 #include "securec.h"
 
 namespace DocumentDB {
-constexpr const char *KEY_ID = "_id";
+constexpr const char* KEY_ID = "_id";
 
 ResultSet::ResultSet() {}
 ResultSet::~ResultSet()
@@ -34,7 +34,7 @@ int ResultSet::EraseCollection()
     }
     return E_OK;
 }
-int ResultSet::Init(std::shared_ptr<QueryContext> &context, DocumentStore *store, bool isCutBranch)
+int ResultSet::Init(std::shared_ptr<QueryContext>& context, DocumentStore* store, bool isCutBranch)
 {
     isCutBranch_ = isCutBranch;
     context_ = context;
@@ -42,7 +42,7 @@ int ResultSet::Init(std::shared_ptr<QueryContext> &context, DocumentStore *store
     return E_OK;
 }
 
-int ResultSet::GetValueFromDB(Key &key, JsonObject &filterObj, std::string &jsonKey, std::string &jsonData)
+int ResultSet::GetValueFromDB(Key& key, JsonObject& filterObj, std::string& jsonKey, std::string& jsonData)
 {
     std::pair<std::string, std::string> value;
     Collection coll = store_->GetCollection(context_->collectionName);
@@ -78,7 +78,7 @@ int ResultSet::GetNextWithField()
             ValueObject idValue = JsonCommon::GetValueInSameLevel(filterObjChild, KEY_ID);
             std::string idKey = idValue.GetStringValue();
             key.assign(idKey.begin(), idKey.end());
-        } else { // Use id to find data that can only get one data.
+        } else {                      // Use id to find data that can only get one data.
             matchData_.first.clear(); // Delete previous data.
             matchData_.second.clear();
             return -E_NO_DATA;
@@ -100,9 +100,8 @@ int ResultSet::GetNextInner(bool isNeedCheckTable)
     int errCode = E_OK;
     if (isNeedCheckTable) {
         std::string lowerCaseName = context_->collectionName;
-        std::transform(lowerCaseName.begin(), lowerCaseName.end(), lowerCaseName.begin(), [](unsigned char c) {
-            return std::tolower(c);
-        });
+        std::transform(lowerCaseName.begin(), lowerCaseName.end(), lowerCaseName.begin(),
+            [](unsigned char c) { return std::tolower(c); });
         bool isCollectionExist = store_->IsCollectionExists(RdDBConstant::COLL_PREFIX + lowerCaseName, errCode);
         if (errCode != E_OK) {
             return errCode;
@@ -142,7 +141,7 @@ int ResultSet::GetNext(bool isNeedTransaction, bool isNeedCheckTable)
     return errCode;
 }
 
-int ResultSet::GetValue(char **value)
+int ResultSet::GetValue(char** value)
 {
     std::lock_guard<std::mutex> lock(store_->dbMutex_);
     if (matchData_.first.empty()) {
@@ -150,7 +149,7 @@ int ResultSet::GetValue(char **value)
         return -E_NO_DATA;
     }
     std::string jsonData = matchData_.second;
-    char *jsonstr = new char[jsonData.size() + 1];
+    char* jsonstr = new char[jsonData.size() + 1];
     if (jsonstr == nullptr) {
         GLOGE("Memory allocation failed!");
         return -E_FAILED_MEMORY_ALLOCATE;
@@ -165,7 +164,7 @@ int ResultSet::GetValue(char **value)
     return E_OK;
 }
 
-int ResultSet::GetValue(std::string &value)
+int ResultSet::GetValue(std::string& value)
 {
     if (matchData_.first.empty()) {
         GLOGE("The value vector in resultSet is empty");
@@ -175,7 +174,7 @@ int ResultSet::GetValue(std::string &value)
     return E_OK;
 }
 
-int ResultSet::GetKey(std::string &key)
+int ResultSet::GetKey(std::string& key)
 {
     key = matchData_.first;
     if (key.empty()) {
@@ -185,8 +184,8 @@ int ResultSet::GetKey(std::string &key)
     return E_OK;
 }
 
-int ResultSet::CheckCutNode(JsonObject *node, std::vector<std::string> singlePath,
-    std::vector<std::vector<std::string>> &allCutPath)
+int ResultSet::CheckCutNode(
+    JsonObject* node, std::vector<std::string> singlePath, std::vector<std::vector<std::string>>& allCutPath)
 {
     if (node == nullptr) {
         GLOGE("No node to cut");
@@ -211,7 +210,7 @@ int ResultSet::CheckCutNode(JsonObject *node, std::vector<std::string> singlePat
     return E_OK;
 }
 
-JsonObject CreatIdObj(const std::string &idStr, int errCode)
+JsonObject CreatIdObj(const std::string& idStr, int errCode)
 {
     std::stringstream sstream;
     sstream << "{\"_id\":"
@@ -220,7 +219,7 @@ JsonObject CreatIdObj(const std::string &idStr, int errCode)
     return idObj;
 }
 
-int InsertId(JsonObject &cjsonObj, const std::string &jsonKey)
+int InsertId(JsonObject& cjsonObj, const std::string& jsonKey)
 {
     if (jsonKey.empty()) {
         GLOGE("Genalral Id faild");
@@ -236,7 +235,7 @@ int InsertId(JsonObject &cjsonObj, const std::string &jsonKey)
     return E_OK;
 }
 
-int ResultSet::CutJsonBranch(std::string &jsonKey, std::string &jsonData)
+int ResultSet::CutJsonBranch(std::string& jsonKey, std::string& jsonData)
 {
     int errCode;
     JsonObject cjsonObj = JsonObject::Parse(jsonData, errCode, true);
@@ -259,7 +258,7 @@ int ResultSet::CutJsonBranch(std::string &jsonKey, std::string &jsonData)
             GLOGE("The node in CheckCutNode is nullptr");
             return errCode;
         }
-        for (const auto &singleCutPath : allCutPath) {
+        for (const auto& singleCutPath : allCutPath) {
             if (!context_->ifShowId || singleCutPath[0] != KEY_ID) {
                 cjsonObj.DeleteItemDeeplyOnTarget(singleCutPath);
             }
@@ -275,7 +274,7 @@ int ResultSet::CutJsonBranch(std::string &jsonKey, std::string &jsonData)
         }
     }
     if (!context_->viewType) {
-        for (const auto &singleCutPaht : context_->projectionPath) {
+        for (const auto& singleCutPaht : context_->projectionPath) {
             cjsonObj.DeleteItemDeeplyOnTarget(singleCutPaht);
         }
         if (!context_->ifShowId) {

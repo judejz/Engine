@@ -18,8 +18,7 @@
 #include "kv_store_errno.h"
 #include "runtime_context.h"
 namespace DistributedDB {
-ProcessNotifier::ProcessNotifier(ICloudSyncer *syncer)
-    : syncer_(syncer)
+ProcessNotifier::ProcessNotifier(ICloudSyncer* syncer) : syncer_(syncer)
 {
     RefObject::IncObjRef(syncer_);
 }
@@ -29,12 +28,12 @@ ProcessNotifier::~ProcessNotifier()
     RefObject::DecObjRef(syncer_);
 }
 
-void ProcessNotifier::Init(const std::vector<std::string> &tableName,
-    const std::vector<std::string> &devices, const std::vector<std::string> &users)
+void ProcessNotifier::Init(const std::vector<std::string>& tableName, const std::vector<std::string>& devices,
+    const std::vector<std::string>& users)
 {
     std::lock_guard<std::mutex> autoLock(processMutex_);
     InitSyncProcess(tableName, syncProcess_);
-    for (const auto &user : users) {
+    for (const auto& user : users) {
         SyncProcess syncProcess;
         InitSyncProcess(tableName, syncProcess);
         multiSyncProcess_[user] = syncProcess;
@@ -42,24 +41,24 @@ void ProcessNotifier::Init(const std::vector<std::string> &tableName,
     devices_ = devices;
 }
 
-void ProcessNotifier::InitSyncProcess(const std::vector<std::string> &tableName, SyncProcess &syncProcess)
+void ProcessNotifier::InitSyncProcess(const std::vector<std::string>& tableName, SyncProcess& syncProcess)
 {
     syncProcess.errCode = OK;
     syncProcess.process = ProcessStatus::PROCESSING;
-    for (const auto &table: tableName) {
+    for (const auto& table : tableName) {
         TableProcessInfo tableInfo;
         tableInfo.process = ProcessStatus::PREPARED;
         syncProcess.tableProcess[table] = tableInfo;
     }
 }
 
-void ProcessNotifier::UpdateProcess(const ICloudSyncer::InnerProcessInfo &process)
+void ProcessNotifier::UpdateProcess(const ICloudSyncer::InnerProcessInfo& process)
 {
     if (process.tableName.empty()) {
         return;
     }
     std::lock_guard<std::mutex> autoLock(processMutex_);
-    auto &syncProcess = user_.empty() ? syncProcess_ : multiSyncProcess_[user_];
+    auto& syncProcess = user_.empty() ? syncProcess_ : multiSyncProcess_[user_];
     syncProcess.tableProcess[process.tableName].process = process.tableStatus;
     if (process.downLoadInfo.batchIndex != 0u) {
         LOGD("[ProcessNotifier] update download process index: %" PRIu32, process.downLoadInfo.batchIndex);
@@ -71,8 +70,8 @@ void ProcessNotifier::UpdateProcess(const ICloudSyncer::InnerProcessInfo &proces
     }
 }
 
-void ProcessNotifier::NotifyProcess(const ICloudSyncer::CloudTaskInfo &taskInfo,
-    const ICloudSyncer::InnerProcessInfo &process, bool notifyWhenError)
+void ProcessNotifier::NotifyProcess(
+    const ICloudSyncer::CloudTaskInfo& taskInfo, const ICloudSyncer::InnerProcessInfo& process, bool notifyWhenError)
 {
     UpdateProcess(process);
     std::map<std::string, SyncProcess> currentProcess;
@@ -87,7 +86,7 @@ void ProcessNotifier::NotifyProcess(const ICloudSyncer::CloudTaskInfo &taskInfo,
         multiSyncProcess_[user_].errCode = TransferDBErrno(taskInfo.errCode);
         multiSyncProcess_[user_].process = taskInfo.status;
         if (user_.empty()) {
-            for (const auto &device : devices_) {
+            for (const auto& device : devices_) {
                 // make sure only one device
                 currentProcess[device] = syncProcess_;
             }
@@ -100,7 +99,7 @@ void ProcessNotifier::NotifyProcess(const ICloudSyncer::CloudTaskInfo &taskInfo,
         LOGD("[ProcessNotifier] task hasn't callback");
         return;
     }
-    ICloudSyncer *syncer = syncer_;
+    ICloudSyncer* syncer = syncer_;
     if (syncer == nullptr) {
         LOGW("[ProcessNotifier] cancel notify because syncer is nullptr");
         return; // should not happen
@@ -128,20 +127,20 @@ std::vector<std::string> ProcessNotifier::GetDevices() const
     return devices_;
 }
 
-uint32_t ProcessNotifier::GetUploadBatchIndex(const std::string &tableName) const
+uint32_t ProcessNotifier::GetUploadBatchIndex(const std::string& tableName) const
 {
     std::lock_guard<std::mutex> autoLock(processMutex_);
-    auto &syncProcess = IsMultiUser() ? multiSyncProcess_.at(user_) : syncProcess_;
+    auto& syncProcess = IsMultiUser() ? multiSyncProcess_.at(user_) : syncProcess_;
     if (syncProcess.tableProcess.find(tableName) == syncProcess.tableProcess.end()) {
         return 0u;
     }
     return syncProcess.tableProcess.at(tableName).upLoadInfo.batchIndex;
 }
 
-void ProcessNotifier::ResetUploadBatchIndex(const std::string &tableName)
+void ProcessNotifier::ResetUploadBatchIndex(const std::string& tableName)
 {
     std::lock_guard<std::mutex> autoLock(processMutex_);
-    auto &syncProcess = IsMultiUser() ? multiSyncProcess_.at(user_) : syncProcess_;
+    auto& syncProcess = IsMultiUser() ? multiSyncProcess_.at(user_) : syncProcess_;
     if (syncProcess.tableProcess.find(tableName) == syncProcess.tableProcess.end()) {
         LOGW("[ProcessNotifier] The specified table was not found when reset UploadBatchIndex");
         return;
@@ -149,17 +148,17 @@ void ProcessNotifier::ResetUploadBatchIndex(const std::string &tableName)
     syncProcess.tableProcess[tableName].upLoadInfo.batchIndex = 0;
 }
 
-uint32_t ProcessNotifier::GetLastUploadSuccessCount(const std::string &tableName) const
+uint32_t ProcessNotifier::GetLastUploadSuccessCount(const std::string& tableName) const
 {
     std::lock_guard<std::mutex> autoLock(processMutex_);
-    auto &syncProcess = IsMultiUser() ? multiSyncProcess_.at(user_) : syncProcess_;
+    auto& syncProcess = IsMultiUser() ? multiSyncProcess_.at(user_) : syncProcess_;
     if (syncProcess.tableProcess.find(tableName) == syncProcess_.tableProcess.end()) {
         return 0u;
     }
     return syncProcess.tableProcess.at(tableName).upLoadInfo.successCount;
 }
 
-void ProcessNotifier::GetDownloadInfoByTableName(ICloudSyncer::InnerProcessInfo &process)
+void ProcessNotifier::GetDownloadInfoByTableName(ICloudSyncer::InnerProcessInfo& process)
 {
     if (process.tableName.empty()) {
         return;
@@ -171,13 +170,13 @@ void ProcessNotifier::GetDownloadInfoByTableName(ICloudSyncer::InnerProcessInfo 
     } else {
         syncProcess = multiSyncProcess_[user_];
     }
-    
+
     if (syncProcess.tableProcess.find(process.tableName) == syncProcess.tableProcess.end()) {
         process.downLoadInfo = syncProcess.tableProcess[process.tableName].downLoadInfo;
     }
 }
 
-void ProcessNotifier::SetUser(const std::string &user)
+void ProcessNotifier::SetUser(const std::string& user)
 {
     user_ = user;
 }
@@ -185,11 +184,11 @@ void ProcessNotifier::SetUser(const std::string &user)
 void ProcessNotifier::SetAllTableFinish()
 {
     std::lock_guard<std::mutex> autoLock(processMutex_);
-    for (auto &item : syncProcess_.tableProcess) {
+    for (auto& item : syncProcess_.tableProcess) {
         item.second.process = ProcessStatus::FINISHED;
     }
-    for (auto &syncProcess : multiSyncProcess_) {
-        for (auto &item : syncProcess.second.tableProcess) {
+    for (auto& syncProcess : multiSyncProcess_) {
+        for (auto& item : syncProcess.second.tableProcess) {
             item.second.process = ProcessStatus::FINISHED;
         }
     }
@@ -205,4 +204,4 @@ std::map<std::string, TableProcessInfo> ProcessNotifier::GetCurrentTableProcess(
     std::lock_guard<std::mutex> autoLock(processMutex_);
     return syncProcess_.tableProcess;
 }
-}
+} // namespace DistributedDB

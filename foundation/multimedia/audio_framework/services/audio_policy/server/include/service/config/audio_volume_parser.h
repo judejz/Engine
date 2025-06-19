@@ -38,16 +38,17 @@ class AudioVolumeParser {
 public:
     AudioVolumeParser();
     virtual ~AudioVolumeParser();
-    int32_t LoadConfig(StreamVolumeInfoMap &streamVolumeInfoMap);
+    int32_t LoadConfig(StreamVolumeInfoMap& streamVolumeInfoMap);
+
 private:
     std::map<std::string, AudioVolumeType> audioStreamMap_;
     std::map<std::string, DeviceVolumeType> audioDeviceMap_;
 
-    void ParseStreamInfos(xmlNode *node, StreamVolumeInfoMap &streamVolumeInfoMap);
-    void ParseStreamVolumeInfoAttr(xmlNode *node, std::shared_ptr<StreamVolumeInfo> &streamVolInfo);
-    void ParseDeviceVolumeInfos(xmlNode *node, std::shared_ptr<StreamVolumeInfo> &streamVolInfo);
-    void ParseVolumePoints(xmlNode *node, std::shared_ptr<DeviceVolumeInfo> &deviceVolInfo);
-    int32_t ParseVolumeConfig(const char *path, StreamVolumeInfoMap &streamVolumeInfoMap);
+    void ParseStreamInfos(xmlNode* node, StreamVolumeInfoMap& streamVolumeInfoMap);
+    void ParseStreamVolumeInfoAttr(xmlNode* node, std::shared_ptr<StreamVolumeInfo>& streamVolInfo);
+    void ParseDeviceVolumeInfos(xmlNode* node, std::shared_ptr<StreamVolumeInfo>& streamVolInfo);
+    void ParseVolumePoints(xmlNode* node, std::shared_ptr<DeviceVolumeInfo>& deviceVolInfo);
+    int32_t ParseVolumeConfig(const char* path, StreamVolumeInfoMap& streamVolumeInfoMap);
     void WriteVolumeConfigErrorEvent();
 };
 } // namespace AudioStandard

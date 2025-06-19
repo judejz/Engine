@@ -27,7 +27,7 @@ class SoundPool;
 class SoundPoolManager {
 public:
     SoundPoolManager(const SoundPoolManager&) = delete;
-    SoundPoolManager& operator = (const SoundPoolManager&) = delete;
+    SoundPoolManager& operator=(const SoundPoolManager&) = delete;
     ~SoundPoolManager();
 
     int32_t GetSoundPool(const pid_t pid, std::shared_ptr<SoundPool>& soundPool);

@@ -71,4 +71,4 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateInterpolatingSpringTest, Level1)
     rsAnimationTimingCurve.CreateInterpolatingSpring(velocity, mass, stiffness, damping);
     ASSERT_EQ(velocity, -1.0f);
 }
-}
+} // namespace OHOS::Rosen

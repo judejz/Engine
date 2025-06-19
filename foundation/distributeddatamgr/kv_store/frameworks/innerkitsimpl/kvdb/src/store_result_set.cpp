@@ -18,10 +18,9 @@
 #include "log_print.h"
 #include "store_util.h"
 namespace OHOS::DistributedKv {
-StoreResultSet::StoreResultSet(DBResultSet *impl, std::shared_ptr<DBStore> dbStore, const Convertor &convert)
+StoreResultSet::StoreResultSet(DBResultSet* impl, std::shared_ptr<DBStore> dbStore, const Convertor& convert)
     : impl_(impl), dbStore_(std::move(dbStore)), convert_(convert)
-{
-}
+{}
 
 StoreResultSet::~StoreResultSet()
 {
@@ -161,7 +160,7 @@ bool StoreResultSet::IsAfterLast() const
     return impl_->IsAfterLast();
 }
 
-Status StoreResultSet::GetEntry(Entry &entry) const
+Status StoreResultSet::GetEntry(Entry& entry) const
 {
     std::shared_lock<decltype(mutex_)> lock(mutex_);
     if (impl_ == nullptr) {

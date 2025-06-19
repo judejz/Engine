@@ -46,7 +46,7 @@ using DisplayId = ScreenId;
 namespace {
 constexpr HiLogLabel LOG_LABEL = { LOG_CORE, 0xD001400, "RSUiCaptureTaskParallelTest" };
 constexpr uint32_t MAX_TIME_WAITING_FOR_CALLBACK = 200;
-constexpr uint32_t SLEEP_TIME_IN_US = 10000; // 10ms
+constexpr uint32_t SLEEP_TIME_IN_US = 10000;      // 10ms
 constexpr uint32_t SLEEP_TIME_FOR_PROXY = 100000; // 100ms
 constexpr float DEFAULT_BOUNDS_WIDTH = 100.f;
 constexpr float DEFAULT_BOUNDS_HEIGHT = 200.f;
@@ -82,7 +82,7 @@ class RSC_EXPORT MockSurfaceCaptureCallback : public RSISurfaceCaptureCallback {
         // DO NOTHING
     }
 };
-}
+} // namespace
 
 class RSUiCaptureTaskParallelTest : public testing::Test {
 public:
@@ -93,8 +93,8 @@ public:
 
         ScreenId screenId = rsInterfaces_->GetDefaultScreenId();
         RSScreenModeInfo modeInfo = rsInterfaces_->GetScreenActiveMode(screenId);
-        DisplayId virtualDisplayId = rsInterfaces_->CreateVirtualScreen("virtualDisplayTest",
-            modeInfo.GetScreenWidth(), modeInfo.GetScreenHeight(), nullptr);
+        DisplayId virtualDisplayId = rsInterfaces_->CreateVirtualScreen(
+            "virtualDisplayTest", modeInfo.GetScreenWidth(), modeInfo.GetScreenHeight(), nullptr);
         mirrorConfig_.screenId = virtualDisplayId;
         mirrorConfig_.mirrorNodeId = screenId;
         displayNode_ = RSDisplayNode::Create(mirrorConfig_);
@@ -124,9 +124,7 @@ public:
 #endif // ACE_ENABLE_GL
     }
 
-    void SetUp() override
-    {
-    }
+    void SetUp() override {}
 
     void TearDown() override
     {
@@ -189,7 +187,7 @@ public:
 };
 RSInterfaces* RSUiCaptureTaskParallelTest::rsInterfaces_ = nullptr;
 RenderContext* RSUiCaptureTaskParallelTest::renderContext_ = nullptr;
-RSDisplayNodeConfig RSUiCaptureTaskParallelTest::mirrorConfig_ = {INVALID_SCREEN_ID, true, INVALID_SCREEN_ID};
+RSDisplayNodeConfig RSUiCaptureTaskParallelTest::mirrorConfig_ = { INVALID_SCREEN_ID, true, INVALID_SCREEN_ID };
 std::shared_ptr<RSDisplayNode> RSUiCaptureTaskParallelTest::displayNode_ = nullptr;
 
 /*
@@ -197,7 +195,7 @@ std::shared_ptr<RSDisplayNode> RSUiCaptureTaskParallelTest::displayNode_ = nullp
  * @tc.desc: Test TakeSurfaceCaptureForUI with invalid surface
  * @tc.type: FUNC
  * @tc.require: issueIA6QID
-*/
+ */
 HWTEST_F(RSUiCaptureTaskParallelTest, TakeSurfaceCaptureForUiInvalidSurface, Function | SmallTest | Level2)
 {
     RSSurfaceNodeConfig config;
@@ -215,7 +213,7 @@ HWTEST_F(RSUiCaptureTaskParallelTest, TakeSurfaceCaptureForUiInvalidSurface, Fun
  * @tc.desc: Test TakeSurfaceCaptureForUI with surface node
  * @tc.type: FUNC
  * @tc.require: issueIA6QID
-*/
+ */
 HWTEST_F(RSUiCaptureTaskParallelTest, TakeSurfaceCaptureForUiSurfaceNode, Function | SmallTest | Level2)
 {
     SetUpSurface();
@@ -232,7 +230,7 @@ HWTEST_F(RSUiCaptureTaskParallelTest, TakeSurfaceCaptureForUiSurfaceNode, Functi
  * @tc.desc: Test TakeSurfaceCaptureForUI with canvas node
  * @tc.type: FUNC
  * @tc.require: issueIA6QID
-*/
+ */
 HWTEST_F(RSUiCaptureTaskParallelTest, TakeSurfaceCaptureForUiCanvasNode, Function | SmallTest | Level2)
 {
     SetUpSurface();
@@ -249,7 +247,7 @@ HWTEST_F(RSUiCaptureTaskParallelTest, TakeSurfaceCaptureForUiCanvasNode, Functio
  * @tc.desc: Test TakeSurfaceCaptureForUI with proxy node
  * @tc.type: FUNC
  * @tc.require: issueIA6QID
-*/
+ */
 HWTEST_F(RSUiCaptureTaskParallelTest, TakeSurfaceCaptureForUiProxyNode, Function | SmallTest | Level2)
 {
     SetUpSurface();
@@ -269,7 +267,7 @@ HWTEST_F(RSUiCaptureTaskParallelTest, TakeSurfaceCaptureForUiProxyNode, Function
  * @tc.desc: Test TakeSurfaceCaptureForUI sync
  * @tc.type: FUNC
  * @tc.require: issueIA6QID
-*/
+ */
 HWTEST_F(RSUiCaptureTaskParallelTest, TakeSurfaceCaptureForUiSync, Function | SmallTest | Level2)
 {
     SetUpSurface();
@@ -286,7 +284,7 @@ HWTEST_F(RSUiCaptureTaskParallelTest, TakeSurfaceCaptureForUiSync, Function | Sm
  * @tc.desc: Test TakeSurfaceCaptureForUI with node not on tree
  * @tc.type: FUNC
  * @tc.require: issueIA6QID
-*/
+ */
 HWTEST_F(RSUiCaptureTaskParallelTest, TakeSurfaceCaptureForUiNotOnTree, Function | SmallTest | Level2)
 {
     SetUpSurface();
@@ -306,7 +304,7 @@ HWTEST_F(RSUiCaptureTaskParallelTest, TakeSurfaceCaptureForUiNotOnTree, Function
  * @tc.desc: Test RSUiCaptureTaskParallel::CreateResources
  * @tc.type: FUNC
  * @tc.require: issueIA6QID
-*/
+ */
 HWTEST_F(RSUiCaptureTaskParallelTest, RSUiCaptureTaskParallel_CreateResources, Function | SmallTest | Level2)
 {
     NodeId id = -1; // invalid id
@@ -324,7 +322,7 @@ HWTEST_F(RSUiCaptureTaskParallelTest, RSUiCaptureTaskParallel_CreateResources, F
  * @tc.desc: Test RSUiCaptureTaskParallel::CreatePixelMapByNode
  * @tc.type: FUNC
  * @tc.require: issueIA6QID
-*/
+ */
 HWTEST_F(RSUiCaptureTaskParallelTest, RSUiCaptureTaskParallel_CreatePixelMapByNode, Function | SmallTest | Level2)
 {
     NodeId id = -1; // invalid id
@@ -339,7 +337,7 @@ HWTEST_F(RSUiCaptureTaskParallelTest, RSUiCaptureTaskParallel_CreatePixelMapByNo
  * @tc.desc: Test RSUiCaptureTaskParallel::CreateSurfaceSyncCopyTask
  * @tc.type: FUNC
  * @tc.require:
-*/
+ */
 HWTEST_F(RSUiCaptureTaskParallelTest, RSUiCaptureTaskParallel_CreateSurfaceSyncCopyTask, Function | SmallTest | Level2)
 {
     auto node = RSTestUtil::CreateSurfaceNode();

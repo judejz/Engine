@@ -24,7 +24,7 @@ class NetworkProfilerUtils {
 public:
     NetworkProfilerUtils();
     ~NetworkProfilerUtils();
-    void NetworkProfiling(INetworkMessage &networkMessage);
+    void NetworkProfiling(INetworkMessage& networkMessage);
 
 private:
     static bool IsProfilerEnable();
@@ -35,8 +35,8 @@ private:
     bool enable_ = false;
     uint64_t requestBeginTime_ = 0;
     DfxMessage msg_;
-    void *data_ = nullptr;
+    void* data_ = nullptr;
     uint32_t dataSize_ = 0;
 };
-}
-#endif //NETSTACK_NETSTACK_NETWORK_PROFILER_H
+} // namespace OHOS::NetStack
+#endif // NETSTACK_NETSTACK_NETWORK_PROFILER_H

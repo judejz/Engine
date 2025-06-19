@@ -175,8 +175,8 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsEqualKeyOption_001
     KeySubscriberHandler handler;
     auto newOption = std::make_shared<KeyOption>();
     auto oldOption = std::make_shared<KeyOption>();
-    newOption->SetPreKeys({1, 2, 3});
-    oldOption->SetPreKeys({4, 5, 6});
+    newOption->SetPreKeys({ 1, 2, 3 });
+    oldOption->SetPreKeys({ 4, 5, 6 });
     ASSERT_FALSE(handler.IsEqualKeyOption(newOption, oldOption));
     newOption->SetFinalKey(1);
     oldOption->SetFinalKey(2);
@@ -190,8 +190,8 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsEqualKeyOption_001
     newOption->SetFinalKeyUpDelay(100);
     oldOption->SetFinalKeyUpDelay(200);
     ASSERT_FALSE(handler.IsEqualKeyOption(newOption, oldOption));
-    newOption->SetPreKeys({1, 2, 3});
-    oldOption->SetPreKeys({1, 2, 3});
+    newOption->SetPreKeys({ 1, 2, 3 });
+    oldOption->SetPreKeys({ 1, 2, 3 });
     newOption->SetFinalKey(1);
     oldOption->SetFinalKey(1);
     newOption->SetFinalKeyDown(true);
@@ -214,14 +214,14 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsPreKeysMatch_001, 
     CALL_DEBUG_ENTER;
     KeySubscriberHandler handler;
     std::set<int32_t> preKeys;
-    std::vector<int32_t> pressedKeys = {1, 2, 3};
+    std::vector<int32_t> pressedKeys = { 1, 2, 3 };
     ASSERT_TRUE(handler.IsPreKeysMatch(preKeys, pressedKeys));
-    preKeys = {1, 2, 3};
+    preKeys = { 1, 2, 3 };
     ASSERT_TRUE(handler.IsPreKeysMatch(preKeys, pressedKeys));
-    pressedKeys = {1, 2, 3, 4};
+    pressedKeys = { 1, 2, 3, 4 };
     ASSERT_FALSE(handler.IsPreKeysMatch(preKeys, pressedKeys));
-    pressedKeys = {1, 2, 3};
-    preKeys = {1, 2, 3, 4};
+    pressedKeys = { 1, 2, 3 };
+    preKeys = { 1, 2, 3, 4 };
     ASSERT_FALSE(handler.IsPreKeysMatch(preKeys, pressedKeys));
 }
 
@@ -234,12 +234,12 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsPreKeysMatch_001, 
 HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsEqualPreKeys_001, TestSize.Level1)
 {
     KeySubscriberHandler handler;
-    std::set<int32_t> preKeys = {1, 2, 3};
-    std::set<int32_t> pressedKeys = {4, 5, 6};
+    std::set<int32_t> preKeys = { 1, 2, 3 };
+    std::set<int32_t> pressedKeys = { 4, 5, 6 };
     ASSERT_FALSE(handler.IsEqualPreKeys(preKeys, pressedKeys));
-    pressedKeys = {1, 2, 3};
+    pressedKeys = { 1, 2, 3 };
     ASSERT_TRUE(handler.IsEqualPreKeys(preKeys, pressedKeys));
-    pressedKeys = {1, 2};
+    pressedKeys = { 1, 2 };
     ASSERT_FALSE(handler.IsEqualPreKeys(preKeys, pressedKeys));
 }
 
@@ -253,7 +253,7 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsMatchForegroundPid
 {
     KeySubscriberHandler handler;
     std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>> subs;
-    std::set<int32_t> foregroundPids = {1, 2, 3};
+    std::set<int32_t> foregroundPids = { 1, 2, 3 };
     ASSERT_FALSE(handler.IsMatchForegroundPid(subs, foregroundPids));
 }
 
@@ -380,11 +380,11 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_RemoveKeyCode_001, T
     std::vector<int32_t> keyCodes;
     handler.RemoveKeyCode(1, keyCodes);
     ASSERT_TRUE(keyCodes.empty());
-    keyCodes = {2, 3, 4};
+    keyCodes = { 2, 3, 4 };
     handler.RemoveKeyCode(1, keyCodes);
-    ASSERT_EQ(keyCodes, (std::vector<int32_t>{2, 3, 4}));
-    keyCodes = {1, 2, 3};
-    ASSERT_EQ(keyCodes, (std::vector<int32_t>{1, 2, 3}));
+    ASSERT_EQ(keyCodes, (std::vector<int32_t> { 2, 3, 4 }));
+    keyCodes = { 1, 2, 3 };
+    ASSERT_EQ(keyCodes, (std::vector<int32_t> { 1, 2, 3 }));
 }
 
 /**
@@ -544,7 +544,7 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_OnSessionDelete_001,
     UDSServer udsServer;
     auto keyOption = std::make_shared<KeyOption>();
     SessionPtr sess = udsServer.GetSessionByPid(1);
-    std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>>subscriberMap_;
+    std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>> subscriberMap_;
     auto newSubscriber1 = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess, keyOption);
     auto newSubscriber2 = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(2, sess, keyOption);
     auto newSubscriber3 = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(3, sess, keyOption);
@@ -662,7 +662,7 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleKeyCancel_001,
     auto keyOption = std::make_shared<KeyOption>();
     std::shared_ptr<KeyEvent> keyEvent = KeyEvent::Create();
     ASSERT_NE(keyEvent, nullptr);
-    std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>>subscriberMap_;
+    std::list<std::shared_ptr<OHOS::MMI::KeySubscriberHandler::Subscriber>> subscriberMap_;
     auto newSubscriber1 = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(1, sess, keyOption);
     auto newSubscriber2 = std::make_shared<OHOS::MMI::KeySubscriberHandler::Subscriber>(2, sess, keyOption);
     subscriberMap_.push_back(newSubscriber1);
@@ -679,11 +679,11 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_HandleKeyCancel_001,
 HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_IsNotifyPowerKeySubsciber_001, TestSize.Level1)
 {
     KeySubscriberHandler handler;
-    std::vector<int32_t> keyCodes = {KeyEvent::KEYCODE_VOLUME_DOWN};
+    std::vector<int32_t> keyCodes = { KeyEvent::KEYCODE_VOLUME_DOWN };
     EXPECT_TRUE(handler.IsNotifyPowerKeySubsciber(KeyEvent::KEYCODE_VOLUME_DOWN, keyCodes));
-    keyCodes = {KeyEvent::KEYCODE_POWER, KeyEvent::KEYCODE_VOLUME_DOWN};
+    keyCodes = { KeyEvent::KEYCODE_POWER, KeyEvent::KEYCODE_VOLUME_DOWN };
     EXPECT_FALSE(handler.IsNotifyPowerKeySubsciber(KeyEvent::KEYCODE_POWER, keyCodes));
-    keyCodes = {KeyEvent::KEYCODE_POWER};
+    keyCodes = { KeyEvent::KEYCODE_POWER };
     EXPECT_TRUE(handler.IsNotifyPowerKeySubsciber(KeyEvent::KEYCODE_POWER, keyCodes));
 }
 
@@ -700,7 +700,7 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_PrintKeyOption_001, 
     keyOption->SetFinalKey(1);
     keyOption->SetFinalKeyDown(true);
     keyOption->SetFinalKeyDownDuration(1000);
-    keyOption->SetPreKeys({1, 2, 3});
+    keyOption->SetPreKeys({ 1, 2, 3 });
     ASSERT_NO_FATAL_FAILURE(handler.PrintKeyOption(keyOption));
 }
 
@@ -719,7 +719,7 @@ HWTEST_F(KeySubscriberHandlerTest, KeySubscriberHandlerTest_PrintKeyUpLog_001, T
     subscriber->keyOption_->SetFinalKeyDown(true);
     subscriber->keyOption_->SetFinalKeyDownDuration(1000);
     subscriber->keyOption_->SetFinalKeyUpDelay(2000);
-    subscriber->keyOption_->SetPreKeys({1, 2, 3});
+    subscriber->keyOption_->SetPreKeys({ 1, 2, 3 });
     ASSERT_NO_FATAL_FAILURE(handler.PrintKeyUpLog(subscriber));
 }
 

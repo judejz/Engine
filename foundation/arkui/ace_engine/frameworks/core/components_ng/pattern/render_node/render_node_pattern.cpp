@@ -21,4 +21,4 @@ void RenderNodePattern::OnModifyDone()
 {
     Pattern::OnModifyDone();
 }
-}
+} // namespace OHOS::Ace::NG

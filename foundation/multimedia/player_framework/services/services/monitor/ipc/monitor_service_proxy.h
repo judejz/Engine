@@ -22,7 +22,7 @@ namespace OHOS {
 namespace Media {
 class MonitorServiceProxy : public IRemoteProxy<IStandardMonitorService>, public NoCopyable {
 public:
-    explicit MonitorServiceProxy(const sptr<IRemoteObject> &impl);
+    explicit MonitorServiceProxy(const sptr<IRemoteObject>& impl);
     virtual ~MonitorServiceProxy();
 
     int32_t Click() override;

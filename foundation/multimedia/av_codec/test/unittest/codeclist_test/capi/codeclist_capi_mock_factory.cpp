@@ -17,7 +17,7 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-std::shared_ptr<CodecListMock> CodecListMockFactory::GetCapability(const std::string &mime, bool isEncoder)
+std::shared_ptr<CodecListMock> CodecListMockFactory::GetCapability(const std::string& mime, bool isEncoder)
 {
     auto codeclist = OH_AVCodec_GetCapability(mime.c_str(), isEncoder);
     if (codeclist != nullptr) {
@@ -26,8 +26,8 @@ std::shared_ptr<CodecListMock> CodecListMockFactory::GetCapability(const std::st
     return nullptr;
 }
 
-std::shared_ptr<CodecListMock> CodecListMockFactory::GetCapabilityByCategory(const std::string &mime, bool isEncoder,
-                                                                             AVCodecCategory category)
+std::shared_ptr<CodecListMock> CodecListMockFactory::GetCapabilityByCategory(
+    const std::string& mime, bool isEncoder, AVCodecCategory category)
 {
     if (category == AVCodecCategory::AVCODEC_NONE) {
         return GetCapability(mime, isEncoder);

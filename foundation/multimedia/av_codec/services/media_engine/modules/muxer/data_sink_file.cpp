@@ -1,17 +1,17 @@
 /*
-* Copyright (C) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (C) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #define HST_LOG_TAG "DataSinkFile"
 
@@ -25,7 +25,7 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_MUXER, "HiS
 
 namespace OHOS {
 namespace Media {
-DataSinkFile::DataSinkFile(FILE *file) : file_(file), pos_(0), end_(-1), isCanRead_(true)
+DataSinkFile::DataSinkFile(FILE* file) : file_(file), pos_(0), end_(-1), isCanRead_(true)
 {
     end_ = fseek(file_, 0L, SEEK_END);
     if (fseek(file_, 0L, SEEK_SET) < 0) {
@@ -39,7 +39,7 @@ DataSinkFile::~DataSinkFile()
     }
 }
 
-int32_t DataSinkFile::Read(uint8_t *buf, int32_t bufSize)
+int32_t DataSinkFile::Read(uint8_t* buf, int32_t bufSize)
 {
     FALSE_RETURN_V_MSG_E(file_ != nullptr, -1, "failed to read, file is nullptr");
     if (pos_ >= end_) {
@@ -54,7 +54,7 @@ int32_t DataSinkFile::Read(uint8_t *buf, int32_t bufSize)
     return size;
 }
 
-int32_t DataSinkFile::Write(const uint8_t *buf, int32_t bufSize)
+int32_t DataSinkFile::Write(const uint8_t* buf, int32_t bufSize)
 {
     FALSE_RETURN_V_MSG_E(file_ != nullptr, -1, "failed to read, file is nullptr");
 

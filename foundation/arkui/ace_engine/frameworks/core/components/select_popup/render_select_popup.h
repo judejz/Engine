@@ -82,6 +82,7 @@ protected:
     Dimension rrectSize_;
 
     bool isContextMenu_ = false;
+
 private:
     void AdjustTvChildVerticalLayout(const Size& size, double& y, double& height);
     void AdjustTvChildHorizontalLayout(const Size& size, double& x, double& width);

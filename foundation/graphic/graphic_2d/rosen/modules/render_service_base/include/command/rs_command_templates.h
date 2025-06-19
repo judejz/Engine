@@ -84,7 +84,7 @@ public:
     {
         std::tuple<Params...> params;
         if (!std::apply(
-            [&parcel](auto&... args) { return RSMarshallingHelper::Unmarshalling(parcel, args...); }, params)) {
+                [&parcel](auto&... args) { return RSMarshallingHelper::Unmarshalling(parcel, args...); }, params)) {
             return nullptr;
         }
         return new RSCommandTemplate(std::move(params));

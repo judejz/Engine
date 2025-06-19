@@ -52,33 +52,31 @@ namespace {
 constexpr uint32_t MAX_ALLOW_UID_NUM = 2000;
 constexpr uint32_t INVALID_SUPPLIER_ID = 0;
 // hisysevent error messgae
-constexpr const char *ERROR_MSG_NULL_SUPPLIER_INFO = "Net supplier info is nullptr";
-constexpr const char *ERROR_MSG_NULL_NET_LINK_INFO = "Net link info is nullptr";
-constexpr const char *ERROR_MSG_NULL_NET_SPECIFIER = "The parameter of netSpecifier or callback is null";
-constexpr const char *ERROR_MSG_CAN_NOT_FIND_SUPPLIER = "Can not find supplier by id:";
-constexpr const char *ERROR_MSG_UPDATE_NETLINK_INFO_FAILED = "Update net link info failed";
-constexpr const char *NET_CONN_MANAGER_WORK_THREAD = "NET_CONN_MANAGER_WORK_THREAD";
-constexpr const char *URL_CFG_FILE = "/system/etc/netdetectionurl.conf";
-constexpr const char *HTTP_URL_HEADER = "HttpProbeUrl:";
+constexpr const char* ERROR_MSG_NULL_SUPPLIER_INFO = "Net supplier info is nullptr";
+constexpr const char* ERROR_MSG_NULL_NET_LINK_INFO = "Net link info is nullptr";
+constexpr const char* ERROR_MSG_NULL_NET_SPECIFIER = "The parameter of netSpecifier or callback is null";
+constexpr const char* ERROR_MSG_CAN_NOT_FIND_SUPPLIER = "Can not find supplier by id:";
+constexpr const char* ERROR_MSG_UPDATE_NETLINK_INFO_FAILED = "Update net link info failed";
+constexpr const char* NET_CONN_MANAGER_WORK_THREAD = "NET_CONN_MANAGER_WORK_THREAD";
+constexpr const char* URL_CFG_FILE = "/system/etc/netdetectionurl.conf";
+constexpr const char* HTTP_URL_HEADER = "HttpProbeUrl:";
 constexpr const char NEW_LINE_STR = '\n';
 const uint32_t SYS_PARAMETER_SIZE = 256;
-constexpr const char *CFG_NETWORK_PRE_AIRPLANE_MODE_WAIT_TIMES = "persist.network.pre_airplane_mode_wait_times";
-constexpr const char *NO_DELAY_TIME_CONFIG = "100";
-constexpr const char *SETTINGS_DATASHARE_URI =
-        "datashare:///com.ohos.settingsdata/entry/settingsdata/SETTINGSDATA?Proxy=true";
-constexpr const char *SETTINGS_DATA_EXT_URI = "datashare:///com.ohos.settingsdata.DataAbility";
+constexpr const char* CFG_NETWORK_PRE_AIRPLANE_MODE_WAIT_TIMES = "persist.network.pre_airplane_mode_wait_times";
+constexpr const char* NO_DELAY_TIME_CONFIG = "100";
+constexpr const char* SETTINGS_DATASHARE_URI =
+    "datashare:///com.ohos.settingsdata/entry/settingsdata/SETTINGSDATA?Proxy=true";
+constexpr const char* SETTINGS_DATA_EXT_URI = "datashare:///com.ohos.settingsdata.DataAbility";
 constexpr uint32_t INPUT_VALUE_LENGTH = 10;
 constexpr uint32_t MAX_DELAY_TIME = 200;
 constexpr uint16_t DEFAULT_MTU = 1500;
 } // namespace
 
-const bool REGISTER_LOCAL_RESULT =
-    SystemAbility::MakeAndRegisterAbility(NetConnService::GetInstance().get());
+const bool REGISTER_LOCAL_RESULT = SystemAbility::MakeAndRegisterAbility(NetConnService::GetInstance().get());
 
 NetConnService::NetConnService()
     : SystemAbility(COMM_NET_CONN_MANAGER_SYS_ABILITY_ID, true), registerToService_(false), state_(STATE_STOPPED)
-{
-}
+{}
 
 NetConnService::~NetConnService()
 {
@@ -107,7 +105,7 @@ void NetConnService::CreateDefaultRequest()
 {
     if (!defaultNetActivate_) {
         defaultNetSpecifier_ = (std::make_unique<NetSpecifier>()).release();
-        defaultNetSpecifier_->SetCapabilities({NET_CAPABILITY_INTERNET, NET_CAPABILITY_NOT_VPN});
+        defaultNetSpecifier_->SetCapabilities({ NET_CAPABILITY_INTERNET, NET_CAPABILITY_NOT_VPN });
         std::weak_ptr<INetActivateCallback> timeoutCb;
         defaultNetActivate_ =
             std::make_shared<NetActivate>(defaultNetSpecifier_, nullptr, timeoutCb, 0, netConnEventHandler_, REQUEST);
@@ -143,8 +141,8 @@ bool NetConnService::Init()
 
     AddSystemAbilityListener(COMM_NETSYS_NATIVE_SYS_ABILITY_ID);
 
-    SubscribeCommonEvent("usual.event.DATA_SHARE_READY",
-                         [this](auto && PH1) { OnReceiveEvent(std::forward<decltype(PH1)>(PH1)); });
+    SubscribeCommonEvent(
+        "usual.event.DATA_SHARE_READY", [this](auto&& PH1) { OnReceiveEvent(std::forward<decltype(PH1)>(PH1)); });
 
     netConnEventRunner_ = AppExecFwk::EventRunner::Create(NET_CONN_MANAGER_WORK_THREAD);
     if (netConnEventRunner_ == nullptr) {
@@ -194,7 +192,7 @@ bool NetConnService::CheckIfSettingsDataReady()
         return false;
     }
     std::pair<int, std::shared_ptr<DataShare::DataShareHelper>> ret =
-            DataShare::DataShareHelper::Create(remoteObj, SETTINGS_DATASHARE_URI, SETTINGS_DATA_EXT_URI);
+        DataShare::DataShareHelper::Create(remoteObj, SETTINGS_DATASHARE_URI, SETTINGS_DATA_EXT_URI);
     NETMGR_LOG_I("create data_share helper, ret=%{public}d", ret.first);
     if (ret.first == DataShare::E_OK) {
         NETMGR_LOG_I("create data_share helper success");
@@ -230,8 +228,8 @@ int32_t NetConnService::SetInternetPermission(uint32_t uid, uint8_t allow)
     return NetsysController::GetInstance().SetInternetPermission(uid, allow);
 }
 
-int32_t NetConnService::RegisterNetSupplier(NetBearType bearerType, const std::string &ident,
-                                            const std::set<NetCap> &netCaps, uint32_t &supplierId)
+int32_t NetConnService::RegisterNetSupplier(
+    NetBearType bearerType, const std::string& ident, const std::set<NetCap>& netCaps, uint32_t& supplierId)
 {
     std::set<NetCap> tmp = netCaps;
     NETMGR_LOG_D("RegisterNetSupplier in netcaps size = %{public}zu.", tmp.size());
@@ -248,7 +246,7 @@ int32_t NetConnService::RegisterNetSupplier(NetBearType bearerType, const std::s
     return result;
 }
 
-int32_t NetConnService::RegisterNetSupplierCallback(uint32_t supplierId, const sptr<INetSupplierCallback> &callback)
+int32_t NetConnService::RegisterNetSupplierCallback(uint32_t supplierId, const sptr<INetSupplierCallback>& callback)
 {
     int32_t result = NETMANAGER_ERROR;
     if (netConnEventHandler_) {
@@ -265,8 +263,8 @@ int32_t NetConnService::RegisterNetConnCallback(const sptr<INetConnCallback> cal
     return RegisterNetConnCallback(defaultNetSpecifier_, callback, 0);
 }
 
-int32_t NetConnService::RegisterNetConnCallback(const sptr<NetSpecifier> &netSpecifier,
-                                                const sptr<INetConnCallback> callback, const uint32_t &timeoutMS)
+int32_t NetConnService::RegisterNetConnCallback(
+    const sptr<NetSpecifier>& netSpecifier, const sptr<INetConnCallback> callback, const uint32_t& timeoutMS)
 {
     uint32_t callingUid = static_cast<uint32_t>(IPCSkeleton::GetCallingUid());
 
@@ -279,8 +277,8 @@ int32_t NetConnService::RegisterNetConnCallback(const sptr<NetSpecifier> &netSpe
     return result;
 }
 
-int32_t NetConnService::RequestNetConnection(const sptr<NetSpecifier> netSpecifier,
-                                             const sptr<INetConnCallback> callback, const uint32_t timeoutMS)
+int32_t NetConnService::RequestNetConnection(
+    const sptr<NetSpecifier> netSpecifier, const sptr<INetConnCallback> callback, const uint32_t timeoutMS)
 {
     uint32_t callingUid = static_cast<uint32_t>(IPCSkeleton::GetCallingUid());
 
@@ -288,16 +286,16 @@ int32_t NetConnService::RequestNetConnection(const sptr<NetSpecifier> netSpecifi
     if (netSpecifier == nullptr) {
         return NETMANAGER_ERR_LOCAL_PTR_NULL;
     }
-    std::set<NetCap> &netCaps = netSpecifier->netCapabilities_.netCaps_;
+    std::set<NetCap>& netCaps = netSpecifier->netCapabilities_.netCaps_;
     if (netCaps.find(NetCap::NET_CAPABILITY_INTERNAL_DEFAULT) != netCaps.end()) {
         if (!NetManagerPermission::CheckPermission(Permission::CONNECTIVITY_INTERNAL)) {
-                NETMGR_LOG_I("Permission deny: Request with INTERNAL_DEFAULT But not has CONNECTIVITY_INTERNAL");
-                return NETMANAGER_ERR_PERMISSION_DENIED;
+            NETMGR_LOG_I("Permission deny: Request with INTERNAL_DEFAULT But not has CONNECTIVITY_INTERNAL");
+            return NETMANAGER_ERR_PERMISSION_DENIED;
         }
     } else {
         if (!NetManagerPermission::CheckPermission(Permission::GET_NETWORK_INFO)) {
-                NETMGR_LOG_I("Permission deny: request need GET_NETWORK_INFO permission");
-                return NETMANAGER_ERR_PERMISSION_DENIED;
+            NETMGR_LOG_I("Permission deny: request need GET_NETWORK_INFO permission");
+            return NETMANAGER_ERR_PERMISSION_DENIED;
         }
     }
     if (netConnEventHandler_) {
@@ -308,7 +306,7 @@ int32_t NetConnService::RequestNetConnection(const sptr<NetSpecifier> netSpecifi
     return result;
 }
 
-int32_t NetConnService::RegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback> &callback)
+int32_t NetConnService::RegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback>& callback)
 {
     NETMGR_LOG_D("Enter RegisterNetDetectionCallback");
     return RegUnRegNetDetectionCallback(netId, callback, true);
@@ -324,27 +322,26 @@ int32_t NetConnService::UnregisterNetSupplier(uint32_t supplierId)
     return result;
 }
 
-int32_t NetConnService::UnregisterNetConnCallback(const sptr<INetConnCallback> &callback)
+int32_t NetConnService::UnregisterNetConnCallback(const sptr<INetConnCallback>& callback)
 {
     uint32_t callingUid = static_cast<uint32_t>(IPCSkeleton::GetCallingUid());
     int32_t result = NETMANAGER_ERROR;
     if (netConnEventHandler_) {
-        netConnEventHandler_->PostSyncTask(
-            [this, &callback, callingUid, &result]() {
-                result = this->UnregisterNetConnCallbackAsync(callback, callingUid);
-            });
+        netConnEventHandler_->PostSyncTask([this, &callback, callingUid, &result]() {
+            result = this->UnregisterNetConnCallbackAsync(callback, callingUid);
+        });
     }
     return result;
 }
 
-int32_t NetConnService::UnRegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback> &callback)
+int32_t NetConnService::UnRegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback>& callback)
 {
     NETMGR_LOG_D("Enter UnRegisterNetDetectionCallback");
     return RegUnRegNetDetectionCallback(netId, callback, false);
 }
 
-int32_t NetConnService::RegUnRegNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback> &callback,
-                                                     bool isReg)
+int32_t NetConnService::RegUnRegNetDetectionCallback(
+    int32_t netId, const sptr<INetDetectionCallback>& callback, bool isReg)
 {
     int32_t result = NETMANAGER_ERROR;
     if (netConnEventHandler_) {
@@ -355,7 +352,7 @@ int32_t NetConnService::RegUnRegNetDetectionCallback(int32_t netId, const sptr<I
     return result;
 }
 
-int32_t NetConnService::UpdateNetStateForTest(const sptr<NetSpecifier> &netSpecifier, int32_t netState)
+int32_t NetConnService::UpdateNetStateForTest(const sptr<NetSpecifier>& netSpecifier, int32_t netState)
 {
     int32_t result = NETMANAGER_ERROR;
     if (netConnEventHandler_) {
@@ -366,7 +363,7 @@ int32_t NetConnService::UpdateNetStateForTest(const sptr<NetSpecifier> &netSpeci
     return result;
 }
 
-int32_t NetConnService::UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo> &netSupplierInfo)
+int32_t NetConnService::UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo>& netSupplierInfo)
 {
     int32_t result = NETMANAGER_ERROR;
     if (netConnEventHandler_) {
@@ -377,7 +374,7 @@ int32_t NetConnService::UpdateNetSupplierInfo(uint32_t supplierId, const sptr<Ne
     return result;
 }
 
-int32_t NetConnService::UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo> &netLinkInfo)
+int32_t NetConnService::UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo>& netLinkInfo)
 {
     int32_t result = NETMANAGER_ERROR;
     if (netConnEventHandler_) {
@@ -410,11 +407,11 @@ int32_t NetConnService::RestrictBackgroundChanged(bool restrictBackground)
     return result;
 }
 
-int32_t NetConnService::RegisterNetSupplierAsync(NetBearType bearerType, const std::string &ident,
-                                                 const std::set<NetCap> &netCaps, uint32_t &supplierId)
+int32_t NetConnService::RegisterNetSupplierAsync(
+    NetBearType bearerType, const std::string& ident, const std::set<NetCap>& netCaps, uint32_t& supplierId)
 {
     NETMGR_LOG_I("RegisterNetSupplier service in, bearerType[%{public}u], ident[%{public}s]",
-                 static_cast<uint32_t>(bearerType), ident.c_str());
+        static_cast<uint32_t>(bearerType), ident.c_str());
     // If there is no supplier in the list, create a supplier
     if (bearerType < BEARER_CELLULAR || bearerType >= BEARER_DEFAULT) {
         NETMGR_LOG_E("netType parameter invalid");
@@ -436,16 +433,15 @@ int32_t NetConnService::RegisterNetSupplierAsync(NetBearType bearerType, const s
     // create network
     bool isContainInternal = netCaps.find(NetCap::NET_CAPABILITY_INTERNAL_DEFAULT) != netCaps.end();
     int32_t netId = isContainInternal ? GenerateInternalNetId() : GenerateNetId();
-    NETMGR_LOG_D("GenerateNetId is: [%{public}d], bearerType: %{public}d, supplierId: %{public}d",
-        netId, bearerType, supplierId);
+    NETMGR_LOG_D("GenerateNetId is: [%{public}d], bearerType: %{public}d, supplierId: %{public}d", netId, bearerType,
+        supplierId);
     if (netId == INVALID_NET_ID) {
         NETMGR_LOG_E("GenerateNetId fail");
         return NET_CONN_ERR_INVALID_NETWORK;
     }
-    std::shared_ptr<Network> network = std::make_shared<Network>(
-        netId, supplierId,
-        std::bind(&NetConnService::HandleDetectionResult, shared_from_this(),
-            std::placeholders::_1, std::placeholders::_2),
+    std::shared_ptr<Network> network = std::make_shared<Network>(netId, supplierId,
+        std::bind(
+            &NetConnService::HandleDetectionResult, shared_from_this(), std::placeholders::_1, std::placeholders::_2),
         bearerType, netConnEventHandler_);
     network->SetNetCaps(netCaps);
     supplier->SetNetwork(network);
@@ -455,14 +451,14 @@ int32_t NetConnService::RegisterNetSupplierAsync(NetBearType bearerType, const s
     netSuppliers_[supplierId] = supplier;
     networks_[netId] = network;
     locker.unlock();
-    struct EventInfo eventInfo = {.netId = netId, .bearerType = bearerType, .ident = ident, .supplierId = supplierId};
+    struct EventInfo eventInfo = { .netId = netId, .bearerType = bearerType, .ident = ident, .supplierId = supplierId };
     EventReport::SendSupplierBehaviorEvent(eventInfo);
     NETMGR_LOG_I("RegisterNetSupplier service out, supplier[%{public}d %{public}s] netId[%{public}d]", supplierId,
-                 ident.c_str(), netId);
+        ident.c_str(), netId);
     return NETMANAGER_SUCCESS;
 }
 
-void NetConnService::OnNetSupplierRemoteDied(const wptr<IRemoteObject> &remoteObject)
+void NetConnService::OnNetSupplierRemoteDied(const wptr<IRemoteObject>& remoteObject)
 {
     sptr<IRemoteObject> diedRemoted = remoteObject.promote();
     if (diedRemoted == nullptr || netConnEventHandler_ == nullptr) {
@@ -473,9 +469,9 @@ void NetConnService::OnNetSupplierRemoteDied(const wptr<IRemoteObject> &remoteOb
     uint32_t tmpSupplierId = INVALID_SUPPLIER_ID;
     NETMGR_LOG_I("OnNetSupplierRemoteDied, callingUid=%{public}u", callingUid);
     sptr<INetSupplierCallback> callback = iface_cast<INetSupplierCallback>(diedRemoted);
- 
+
     netConnEventHandler_->PostSyncTask([this, &tmpSupplierId, &callback]() {
-        for (const auto &supplier : netSuppliers_) {
+        for (const auto& supplier : netSuppliers_) {
             if (supplier.second == nullptr || supplier.second->GetSupplierCallback() == nullptr) {
                 continue;
             }
@@ -490,8 +486,8 @@ void NetConnService::OnNetSupplierRemoteDied(const wptr<IRemoteObject> &remoteOb
         }
     });
 }
- 
-void NetConnService::RemoveNetSupplierDeathRecipient(const sptr<INetSupplierCallback> &callback)
+
+void NetConnService::RemoveNetSupplierDeathRecipient(const sptr<INetSupplierCallback>& callback)
 {
     if (callback == nullptr) {
         NETMGR_LOG_E("RemoveNetSupplierDeathRecipient is null");
@@ -499,8 +495,8 @@ void NetConnService::RemoveNetSupplierDeathRecipient(const sptr<INetSupplierCall
     }
     callback->AsObject()->RemoveDeathRecipient(netSuplierDeathRecipient_);
 }
- 
-void NetConnService::AddNetSupplierDeathRecipient(const sptr<INetSupplierCallback> &callback)
+
+void NetConnService::AddNetSupplierDeathRecipient(const sptr<INetSupplierCallback>& callback)
 {
     if (netSuplierDeathRecipient_ == nullptr) {
         netSuplierDeathRecipient_ = new (std::nothrow) NetSupplierCallbackDeathRecipient(*this);
@@ -515,8 +511,8 @@ void NetConnService::AddNetSupplierDeathRecipient(const sptr<INetSupplierCallbac
     }
 }
 
-int32_t NetConnService::RegisterNetSupplierCallbackAsync(uint32_t supplierId,
-                                                         const sptr<INetSupplierCallback> &callback)
+int32_t NetConnService::RegisterNetSupplierCallbackAsync(
+    uint32_t supplierId, const sptr<INetSupplierCallback>& callback)
 {
     NETMGR_LOG_I("RegisterNetSupplierCallback service in, supplierId[%{public}d]", supplierId);
     if (callback == nullptr) {
@@ -535,21 +531,19 @@ int32_t NetConnService::RegisterNetSupplierCallbackAsync(uint32_t supplierId,
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::RegisterNetConnCallbackAsync(const sptr<NetSpecifier> &netSpecifier,
-                                                     const sptr<INetConnCallback> &callback, const uint32_t &timeoutMS,
-                                                     const uint32_t callingUid)
+int32_t NetConnService::RegisterNetConnCallbackAsync(const sptr<NetSpecifier>& netSpecifier,
+    const sptr<INetConnCallback>& callback, const uint32_t& timeoutMS, const uint32_t callingUid)
 {
     if (netSpecifier == nullptr || callback == nullptr) {
         NETMGR_LOG_E("The parameter of netSpecifier or callback is null");
-        struct EventInfo eventInfo = {.errorType = static_cast<int32_t>(FAULT_INVALID_PARAMETER),
-                                      .errorMsg = ERROR_MSG_NULL_NET_SPECIFIER};
+        struct EventInfo eventInfo = { .errorType = static_cast<int32_t>(FAULT_INVALID_PARAMETER),
+            .errorMsg = ERROR_MSG_NULL_NET_SPECIFIER };
         EventReport::SendRequestFaultEvent(eventInfo);
         return NETMANAGER_ERR_LOCAL_PTR_NULL;
     }
     uint32_t reqId = 0;
     if (FindSameCallback(callback, reqId)) {
-        NETMGR_LOG_E("FindSameCallback callUid:%{public}u reqId:%{public}u", callingUid,
-                     reqId);
+        NETMGR_LOG_E("FindSameCallback callUid:%{public}u reqId:%{public}u", callingUid, reqId);
         return NET_CONN_ERR_SAME_CALLBACK;
     }
     NETMGR_LOG_I("Register net connect callback async, callUid[%{public}u], reqId[%{public}u]", callingUid, reqId);
@@ -561,15 +555,14 @@ int32_t NetConnService::RegisterNetConnCallbackAsync(const sptr<NetSpecifier> &n
     return ActivateNetwork(netSpecifier, callback, timeoutMS, REGISTER, callingUid);
 }
 
-int32_t NetConnService::RequestNetConnectionAsync(const sptr<NetSpecifier> &netSpecifier,
-                                                  const sptr<INetConnCallback> &callback, const uint32_t &timeoutMS,
-                                                  const uint32_t callingUid)
+int32_t NetConnService::RequestNetConnectionAsync(const sptr<NetSpecifier>& netSpecifier,
+    const sptr<INetConnCallback>& callback, const uint32_t& timeoutMS, const uint32_t callingUid)
 {
     NETMGR_LOG_I("Request net connect callback async, call uid [%{public}u]", callingUid);
     if (netSpecifier == nullptr || callback == nullptr) {
         NETMGR_LOG_E("The parameter of netSpecifier or callback is null");
-        struct EventInfo eventInfo = {.errorType = static_cast<int32_t>(FAULT_INVALID_PARAMETER),
-                                      .errorMsg = ERROR_MSG_NULL_NET_SPECIFIER};
+        struct EventInfo eventInfo = { .errorType = static_cast<int32_t>(FAULT_INVALID_PARAMETER),
+            .errorMsg = ERROR_MSG_NULL_NET_SPECIFIER };
         EventReport::SendRequestFaultEvent(eventInfo);
         return NETMANAGER_ERR_LOCAL_PTR_NULL;
     }
@@ -596,13 +589,13 @@ int32_t NetConnService::UnregisterNetSupplierAsync(uint32_t supplierId)
         return NET_CONN_ERR_NO_SUPPLIER;
     }
     NETMGR_LOG_I("Unregister supplier[%{public}d, %{public}s], defaultNetSupplier[%{public}d], %{public}s]",
-                 supplier->GetSupplierId(), supplier->GetNetSupplierIdent().c_str(),
-                 defaultNetSupplier_ ? defaultNetSupplier_->GetSupplierId() : 0,
-                 defaultNetSupplier_ ? defaultNetSupplier_->GetNetSupplierIdent().c_str() : "null");
+        supplier->GetSupplierId(), supplier->GetNetSupplierIdent().c_str(),
+        defaultNetSupplier_ ? defaultNetSupplier_->GetSupplierId() : 0,
+        defaultNetSupplier_ ? defaultNetSupplier_->GetNetSupplierIdent().c_str() : "null");
 
-    struct EventInfo eventInfo = {.bearerType = supplier->GetNetSupplierType(),
-                                  .ident = supplier->GetNetSupplierIdent(),
-                                  .supplierId = supplier->GetSupplierId()};
+    struct EventInfo eventInfo = { .bearerType = supplier->GetNetSupplierType(),
+        .ident = supplier->GetNetSupplierIdent(),
+        .supplierId = supplier->GetSupplierId() };
     EventReport::SendSupplierBehaviorEvent(eventInfo);
 
     int32_t netId = supplier->GetNetId();
@@ -629,8 +622,8 @@ int32_t NetConnService::UnregisterNetSupplierAsync(uint32_t supplierId)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::UnregisterNetConnCallbackAsync(const sptr<INetConnCallback> &callback,
-                                                       const uint32_t callingUid)
+int32_t NetConnService::UnregisterNetConnCallbackAsync(
+    const sptr<INetConnCallback>& callback, const uint32_t callingUid)
 {
     if (callback == nullptr) {
         NETMGR_LOG_E("callback is null, callUid[%{public}u]", callingUid);
@@ -639,13 +632,12 @@ int32_t NetConnService::UnregisterNetConnCallbackAsync(const sptr<INetConnCallba
     RegisterType registerType = INVALIDTYPE;
     uint32_t reqId = 0;
     if (!FindSameCallback(callback, reqId, registerType) || registerType == INVALIDTYPE) {
-        NETMGR_LOG_E("NotFindSameCallback callUid:%{public}u reqId:%{public}u",
-                     callingUid, reqId);
+        NETMGR_LOG_E("NotFindSameCallback callUid:%{public}u reqId:%{public}u", callingUid, reqId);
         return NET_CONN_ERR_CALLBACK_NOT_FOUND;
     }
     NETMGR_LOG_I("start, callUid:%{public}u, reqId:%{public}u", callingUid, reqId);
     DecreaseNetConnCallbackCntForUid(callingUid, registerType);
-    
+
     NET_ACTIVATE_MAP::iterator iterActive;
     for (iterActive = netActivates_.begin(); iterActive != netActivates_.end();) {
         if (!iterActive->second) {
@@ -684,15 +676,14 @@ int32_t NetConnService::UnregisterNetConnCallbackAsync(const sptr<INetConnCallba
 
 int32_t NetConnService::IncreaseNetConnCallbackCntForUid(const uint32_t callingUid, const RegisterType registerType)
 {
-    auto &netUidRequest = registerType == REGISTER ?
-        netUidRequest_ : internalDefaultUidRequest_;
+    auto& netUidRequest = registerType == REGISTER ? netUidRequest_ : internalDefaultUidRequest_;
     auto requestNetwork = netUidRequest.find(callingUid);
     if (requestNetwork == netUidRequest.end()) {
         netUidRequest.insert(std::make_pair(callingUid, 1));
     } else {
         if (requestNetwork->second >= MAX_ALLOW_UID_NUM) {
-            NETMGR_LOG_E("return falied for UID [%{public}d] has registered over [%{public}d] callback",
-                         callingUid, MAX_ALLOW_UID_NUM);
+            NETMGR_LOG_E("return falied for UID [%{public}d] has registered over [%{public}d] callback", callingUid,
+                MAX_ALLOW_UID_NUM);
             return NET_CONN_ERR_NET_OVER_MAX_REQUEST_NUM;
         } else {
             requestNetwork->second++;
@@ -703,8 +694,7 @@ int32_t NetConnService::IncreaseNetConnCallbackCntForUid(const uint32_t callingU
 
 void NetConnService::DecreaseNetConnCallbackCntForUid(const uint32_t callingUid, const RegisterType registerType)
 {
-    auto &netUidRequest = registerType == REGISTER ?
-        netUidRequest_ : internalDefaultUidRequest_;
+    auto& netUidRequest = registerType == REGISTER ? netUidRequest_ : internalDefaultUidRequest_;
     auto requestNetwork = netUidRequest.find(callingUid);
     if (requestNetwork == netUidRequest.end()) {
         NETMGR_LOG_E("Could not find the request calling uid");
@@ -718,8 +708,8 @@ void NetConnService::DecreaseNetConnCallbackCntForUid(const uint32_t callingUid,
     }
 }
 
-int32_t NetConnService::RegUnRegNetDetectionCallbackAsync(int32_t netId, const sptr<INetDetectionCallback> &callback,
-                                                          bool isReg)
+int32_t NetConnService::RegUnRegNetDetectionCallbackAsync(
+    int32_t netId, const sptr<INetDetectionCallback>& callback, bool isReg)
 {
     NETMGR_LOG_I("Enter Async");
     if (callback == nullptr) {
@@ -739,7 +729,7 @@ int32_t NetConnService::RegUnRegNetDetectionCallbackAsync(int32_t netId, const s
     return iterNetwork->second->UnRegisterNetDetectionCallback(callback);
 }
 
-int32_t NetConnService::UpdateNetStateForTestAsync(const sptr<NetSpecifier> &netSpecifier, int32_t netState)
+int32_t NetConnService::UpdateNetStateForTestAsync(const sptr<NetSpecifier>& netSpecifier, int32_t netState)
 {
     NETMGR_LOG_D("Test NetConnService::UpdateNetStateForTest(), begin");
     if (netSpecifier == nullptr) {
@@ -749,10 +739,10 @@ int32_t NetConnService::UpdateNetStateForTestAsync(const sptr<NetSpecifier> &net
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::UpdateNetSupplierInfoAsync(uint32_t supplierId, const sptr<NetSupplierInfo> &netSupplierInfo)
+int32_t NetConnService::UpdateNetSupplierInfoAsync(uint32_t supplierId, const sptr<NetSupplierInfo>& netSupplierInfo)
 {
     NETMGR_LOG_I("UpdateNetSupplierInfo service in. supplierId[%{public}d]", supplierId);
-    struct EventInfo eventInfo = {.updateSupplierId = supplierId};
+    struct EventInfo eventInfo = { .updateSupplierId = supplierId };
     if (netSupplierInfo == nullptr) {
         NETMGR_LOG_E("netSupplierInfo is nullptr");
         eventInfo.errorType = static_cast<int32_t>(FAULT_UPDATE_SUPPLIERINFO_INV_PARAM);
@@ -772,7 +762,7 @@ int32_t NetConnService::UpdateNetSupplierInfoAsync(uint32_t supplierId, const sp
         return NET_CONN_ERR_NO_SUPPLIER;
     }
     NETMGR_LOG_I("Update supplier[%{public}d, %{public}s], supplierInfo:[ %{public}s ]", supplierId,
-                 supplier->GetNetSupplierIdent().c_str(), netSupplierInfo->ToString(" ").c_str());
+        supplier->GetNetSupplierIdent().c_str(), netSupplierInfo->ToString(" ").c_str());
 
     supplier->UpdateNetSupplierInfo(*netSupplierInfo);
     if (!netSupplierInfo->isAvailable_) {
@@ -788,10 +778,10 @@ int32_t NetConnService::UpdateNetSupplierInfoAsync(uint32_t supplierId, const sp
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::UpdateNetLinkInfoAsync(uint32_t supplierId, const sptr<NetLinkInfo> &netLinkInfo)
+int32_t NetConnService::UpdateNetLinkInfoAsync(uint32_t supplierId, const sptr<NetLinkInfo>& netLinkInfo)
 {
     NETMGR_LOG_I("UpdateNetLinkInfo service in. supplierId[%{public}d]", supplierId);
-    struct EventInfo eventInfo = {.updateNetlinkId = supplierId};
+    struct EventInfo eventInfo = { .updateNetlinkId = supplierId };
 
     if (netLinkInfo == nullptr) {
         NETMGR_LOG_E("netLinkInfo is nullptr");
@@ -881,13 +871,13 @@ int32_t NetConnService::RestrictBackgroundChangedAsync(bool restrictBackground)
     return NETMANAGER_SUCCESS;
 }
 
-void NetConnService::SendHttpProxyChangeBroadcast(const HttpProxy &httpProxy)
+void NetConnService::SendHttpProxyChangeBroadcast(const HttpProxy& httpProxy)
 {
     BroadcastInfo info;
     info.action = EventFwk::CommonEventSupport::COMMON_EVENT_HTTP_PROXY_CHANGE;
     info.data = "Global HttpProxy Changed";
     info.ordered = false;
-    std::map<std::string, std::string> param = {{"HttpProxy", httpProxy.ToString()}};
+    std::map<std::string, std::string> param = { { "HttpProxy", httpProxy.ToString() } };
     int32_t userId;
     int32_t ret = GetCallingUserId(userId);
     if (ret == NETMANAGER_SUCCESS) {
@@ -898,9 +888,8 @@ void NetConnService::SendHttpProxyChangeBroadcast(const HttpProxy &httpProxy)
     BroadcastManager::GetInstance().SendBroadcast(info, param);
 }
 
-int32_t NetConnService::ActivateNetwork(const sptr<NetSpecifier> &netSpecifier, const sptr<INetConnCallback> &callback,
-                                        const uint32_t &timeoutMS, const int32_t registerType,
-                                        const uint32_t callingUid)
+int32_t NetConnService::ActivateNetwork(const sptr<NetSpecifier>& netSpecifier, const sptr<INetConnCallback>& callback,
+    const uint32_t& timeoutMS, const int32_t registerType, const uint32_t callingUid)
 {
     NETMGR_LOG_D("ActivateNetwork Enter");
     if (netSpecifier == nullptr || callback == nullptr) {
@@ -917,16 +906,15 @@ int32_t NetConnService::ActivateNetwork(const sptr<NetSpecifier> &netSpecifier, 
     sptr<NetSupplier> bestNet = nullptr;
     int bestScore = static_cast<int>(FindBestNetworkForRequest(bestNet, request));
     if (bestScore != 0 && bestNet != nullptr) {
-        NETMGR_LOG_I(
-            "Match to optimal supplier:[%{public}d %{public}s] netId[%{public}d] score[%{public}d] "
-            "reqId[%{public}u]",
+        NETMGR_LOG_I("Match to optimal supplier:[%{public}d %{public}s] netId[%{public}d] score[%{public}d] "
+                     "reqId[%{public}u]",
             bestNet->GetSupplierId(), bestNet->GetNetSupplierIdent().c_str(), bestNet->GetNetId(), bestScore, reqId);
         bestNet->SelectAsBestNetwork(reqId);
         request->SetServiceSupply(bestNet);
         CallbackForAvailable(bestNet, callback);
         if ((bestNet->GetNetSupplierType() == BEARER_CELLULAR) || (bestNet->GetNetSupplierType() == BEARER_WIFI)) {
-            struct EventInfo eventInfo = {.capabilities = bestNet->GetNetCapabilities().ToString(" "),
-                                          .supplierIdent = bestNet->GetNetSupplierIdent()};
+            struct EventInfo eventInfo = { .capabilities = bestNet->GetNetCapabilities().ToString(" "),
+                .supplierIdent = bestNet->GetNetSupplierIdent() };
             EventReport::SendRequestBehaviorEvent(eventInfo);
         }
         return NETMANAGER_SUCCESS;
@@ -977,8 +965,8 @@ sptr<NetSupplier> NetConnService::FindNetSupplier(uint32_t supplierId)
     return nullptr;
 }
 
-bool NetConnService::FindSameCallback(const sptr<INetConnCallback> &callback,
-                                      uint32_t &reqId, RegisterType &registerType)
+bool NetConnService::FindSameCallback(
+    const sptr<INetConnCallback>& callback, uint32_t& reqId, RegisterType& registerType)
 {
     if (callback == nullptr) {
         NETMGR_LOG_E("callback is null");
@@ -997,10 +985,10 @@ bool NetConnService::FindSameCallback(const sptr<INetConnCallback> &callback,
             reqId = iterActive->first;
             if (iterActive->second) {
                 auto specifier = iterActive->second->GetNetSpecifier();
-                registerType = (specifier != nullptr &&
-                    specifier->netCapabilities_.netCaps_.count(
-                        NetManagerStandard::NET_CAPABILITY_INTERNAL_DEFAULT) > 0) ?
-                        REQUEST : REGISTER;
+                registerType = (specifier != nullptr && specifier->netCapabilities_.netCaps_.count(
+                                                            NetManagerStandard::NET_CAPABILITY_INTERNAL_DEFAULT) > 0)
+                                   ? REQUEST
+                                   : REGISTER;
             }
             return true;
         }
@@ -1008,7 +996,7 @@ bool NetConnService::FindSameCallback(const sptr<INetConnCallback> &callback,
     return false;
 }
 
-bool NetConnService::FindSameCallback(const sptr<INetConnCallback> &callback, uint32_t &reqId)
+bool NetConnService::FindSameCallback(const sptr<INetConnCallback>& callback, uint32_t& reqId)
 {
     RegisterType registerType = INVALIDTYPE;
     return FindSameCallback(callback, reqId, registerType);
@@ -1025,9 +1013,8 @@ void NetConnService::FindBestNetworkForAllRequest()
         }
         int score = static_cast<int>(FindBestNetworkForRequest(bestSupplier, iterActive->second));
         NETMGR_LOG_D("Find best supplier[%{public}d, %{public}s]for request[%{public}d]",
-                     bestSupplier ? bestSupplier->GetSupplierId() : 0,
-                     bestSupplier ? bestSupplier->GetNetSupplierIdent().c_str() : "null",
-                     iterActive->second->GetRequestId());
+            bestSupplier ? bestSupplier->GetSupplierId() : 0,
+            bestSupplier ? bestSupplier->GetNetSupplierIdent().c_str() : "null", iterActive->second->GetRequestId());
         if (iterActive->second == defaultNetActivate_) {
             MakeDefaultNetWork(defaultNetSupplier_, bestSupplier);
         }
@@ -1053,8 +1040,8 @@ void NetConnService::FindBestNetworkForAllRequest()
     NETMGR_LOG_I("FindBestNetworkForAllRequest end");
 }
 
-uint32_t NetConnService::FindBestNetworkForRequest(sptr<NetSupplier> &supplier,
-                                                   std::shared_ptr<NetActivate> &netActivateNetwork)
+uint32_t NetConnService::FindBestNetworkForRequest(
+    sptr<NetSupplier>& supplier, std::shared_ptr<NetActivate>& netActivateNetwork)
 {
     int bestScore = 0;
     supplier = nullptr;
@@ -1069,8 +1056,8 @@ uint32_t NetConnService::FindBestNetworkForRequest(sptr<NetSupplier> &supplier,
             continue;
         }
         NETMGR_LOG_D("supplier info, supplier[%{public}d, %{public}s], realScore[%{public}d], isConnected[%{public}d]",
-                     iter->second->GetSupplierId(), iter->second->GetNetSupplierIdent().c_str(),
-                     iter->second->GetRealScore(), iter->second->IsConnected());
+            iter->second->GetSupplierId(), iter->second->GetNetSupplierIdent().c_str(), iter->second->GetRealScore(),
+            iter->second->IsConnected());
         if ((!iter->second->IsConnected()) || (!netActivateNetwork->MatchRequestAndNetwork(iter->second))) {
             NETMGR_LOG_D("Supplier[%{public}d] is not connected or not match request.", iter->second->GetSupplierId());
             continue;
@@ -1081,9 +1068,8 @@ uint32_t NetConnService::FindBestNetworkForRequest(sptr<NetSupplier> &supplier,
             supplier = iter->second;
         }
     }
-    NETMGR_LOG_D(
-        "bestScore[%{public}d], bestSupplier[%{public}d, %{public}s], "
-        "request[%{public}d] is [%{public}s],",
+    NETMGR_LOG_D("bestScore[%{public}d], bestSupplier[%{public}d, %{public}s], "
+                 "request[%{public}d] is [%{public}s],",
         bestScore, supplier ? supplier->GetSupplierId() : 0,
         supplier ? supplier->GetNetSupplierIdent().c_str() : "null", netActivateNetwork->GetRequestId(),
         netActivateNetwork->GetNetSpecifier() ? netActivateNetwork->GetNetSpecifier()->ToString(" ").c_str() : "null");
@@ -1097,14 +1083,14 @@ void NetConnService::RequestAllNetworkExceptDefault()
         return;
     }
     NETMGR_LOG_I("Default supplier[%{public}d, %{public}s] is not valid,request to activate another network",
-                 defaultNetSupplier_->GetSupplierId(), defaultNetSupplier_->GetNetSupplierIdent().c_str());
+        defaultNetSupplier_->GetSupplierId(), defaultNetSupplier_->GetNetSupplierIdent().c_str());
     if (defaultNetActivate_ == nullptr) {
         NETMGR_LOG_E("Default net request is null");
         return;
     }
     // Request activation of all networks except the default network
     uint32_t reqId = defaultNetActivate_->GetRequestId();
-    for (const auto &netSupplier : netSuppliers_) {
+    for (const auto& netSupplier : netSuppliers_) {
         if (netSupplier.second == nullptr || netSupplier.second == defaultNetSupplier_) {
             NETMGR_LOG_E("netSupplier is null or is defaultNetSupplier_");
             continue;
@@ -1121,7 +1107,7 @@ void NetConnService::RequestAllNetworkExceptDefault()
         }
         if (!netSupplier.second->RequestToConnect(reqId)) {
             NETMGR_LOG_E("Request network for supplier[%{public}d, %{public}s] failed",
-                         netSupplier.second->GetSupplierId(), netSupplier.second->GetNetSupplierIdent().c_str());
+                netSupplier.second->GetSupplierId(), netSupplier.second->GetNetSupplierIdent().c_str());
         }
     }
 }
@@ -1155,8 +1141,8 @@ int32_t NetConnService::GenerateInternalNetId()
     return INVALID_NET_ID;
 }
 
-void NetConnService::NotFindBestSupplier(uint32_t reqId, const std::shared_ptr<NetActivate> &active,
-                                         const sptr<NetSupplier> &supplier, const sptr<INetConnCallback> &callback)
+void NetConnService::NotFindBestSupplier(uint32_t reqId, const std::shared_ptr<NetActivate>& active,
+    const sptr<NetSupplier>& supplier, const sptr<INetConnCallback>& callback)
 {
     NETMGR_LOG_I("Could not find best supplier for request:[%{public}d]", reqId);
     if (supplier != nullptr) {
@@ -1179,7 +1165,7 @@ void NetConnService::SendAllRequestToNetwork(sptr<NetSupplier> supplier)
         return;
     }
     NETMGR_LOG_I("Send all request to supplier[%{public}d, %{public}s]", supplier->GetSupplierId(),
-                 supplier->GetNetSupplierIdent().c_str());
+        supplier->GetNetSupplierIdent().c_str());
     NET_ACTIVATE_MAP::iterator iter;
     for (iter = netActivates_.begin(); iter != netActivates_.end(); ++iter) {
         if (iter->second == nullptr) {
@@ -1192,7 +1178,7 @@ void NetConnService::SendAllRequestToNetwork(sptr<NetSupplier> supplier)
         bool result = supplier->RequestToConnect(iter->first, netrequest);
         if (!result) {
             NETMGR_LOG_E("Request network for supplier[%{public}d, %{public}s] failed", supplier->GetSupplierId(),
-                         supplier->GetNetSupplierIdent().c_str());
+                supplier->GetNetSupplierIdent().c_str());
         }
     }
 }
@@ -1219,7 +1205,7 @@ void NetConnService::SendRequestToAllNetwork(std::shared_ptr<NetActivate> reques
         bool result = iter->second->RequestToConnect(reqId, netrequest);
         if (!result) {
             NETMGR_LOG_E("Request network for supplier[%{public}d, %{public}s] failed", iter->second->GetSupplierId(),
-                         iter->second->GetNetSupplierIdent().c_str());
+                iter->second->GetNetSupplierIdent().c_str());
         }
     }
 }
@@ -1239,16 +1225,16 @@ void NetConnService::SendBestScoreAllNetwork(uint32_t reqId, int32_t bestScore, 
     }
 }
 
-void NetConnService::CallbackForSupplier(sptr<NetSupplier> &supplier, CallbackType type)
+void NetConnService::CallbackForSupplier(sptr<NetSupplier>& supplier, CallbackType type)
 {
     if (supplier == nullptr) {
         NETMGR_LOG_E("supplier is nullptr");
         return;
     }
-    std::set<uint32_t> &bestReqList = supplier->GetBestRequestList();
+    std::set<uint32_t>& bestReqList = supplier->GetBestRequestList();
     NETMGR_LOG_I("Callback type: %{public}d for supplier[%{public}d, %{public}s], best request size: %{public}zd",
-                 static_cast<int32_t>(type), supplier->GetSupplierId(), supplier->GetNetSupplierIdent().c_str(),
-                 bestReqList.size());
+        static_cast<int32_t>(type), supplier->GetSupplierId(), supplier->GetNetSupplierIdent().c_str(),
+        bestReqList.size());
     for (auto it : bestReqList) {
         auto reqIt = netActivates_.find(it);
         if ((reqIt == netActivates_.end()) || (reqIt->second == nullptr)) {
@@ -1291,14 +1277,14 @@ void NetConnService::CallbackForSupplier(sptr<NetSupplier> &supplier, CallbackTy
     }
 }
 
-void NetConnService::CallbackForAvailable(sptr<NetSupplier> &supplier, const sptr<INetConnCallback> &callback)
+void NetConnService::CallbackForAvailable(sptr<NetSupplier>& supplier, const sptr<INetConnCallback>& callback)
 {
     if (supplier == nullptr || callback == nullptr) {
         NETMGR_LOG_E("Input parameter is null.");
         return;
     }
     NETMGR_LOG_I("CallbackForAvailable supplier[%{public}d, %{public}s]", supplier->GetSupplierId(),
-                 supplier->GetNetSupplierIdent().c_str());
+        supplier->GetNetSupplierIdent().c_str());
     sptr<NetHandle> netHandle = supplier->GetNetHandle();
     callback->NetAvailable(netHandle);
     sptr<NetAllCapabilities> pNetAllCap = std::make_unique<NetAllCapabilities>().release();
@@ -1313,11 +1299,11 @@ void NetConnService::CallbackForAvailable(sptr<NetSupplier> &supplier, const spt
     NetsysController::GetInstance().NotifyNetBearerTypeChange(pNetAllCap->bearerTypes_);
 }
 
-void NetConnService::MakeDefaultNetWork(sptr<NetSupplier> &oldSupplier, sptr<NetSupplier> &newSupplier)
+void NetConnService::MakeDefaultNetWork(sptr<NetSupplier>& oldSupplier, sptr<NetSupplier>& newSupplier)
 {
-    NETMGR_LOG_I(
-        "oldSupplier[%{public}d, %{public}s], newSupplier[%{public}d, %{public}s], old equals "
-        "new is [%{public}d]", oldSupplier ? oldSupplier->GetSupplierId() : 0,
+    NETMGR_LOG_I("oldSupplier[%{public}d, %{public}s], newSupplier[%{public}d, %{public}s], old equals "
+                 "new is [%{public}d]",
+        oldSupplier ? oldSupplier->GetSupplierId() : 0,
         oldSupplier ? oldSupplier->GetNetSupplierIdent().c_str() : "null",
         newSupplier ? newSupplier->GetSupplierId() : 0,
         newSupplier ? newSupplier->GetNetSupplierIdent().c_str() : "null", oldSupplier == newSupplier);
@@ -1354,11 +1340,11 @@ void NetConnService::HandleDetectionResult(uint32_t supplierId, NetDetectionStat
     NETMGR_LOG_I("Enter HandleDetectionResult end");
 }
 
-std::list<sptr<NetSupplier>> NetConnService::GetNetSupplierFromList(NetBearType bearerType, const std::string &ident)
+std::list<sptr<NetSupplier>> NetConnService::GetNetSupplierFromList(NetBearType bearerType, const std::string& ident)
 {
     std::lock_guard<std::recursive_mutex> locker(netManagerMutex_);
     std::list<sptr<NetSupplier>> ret;
-    for (const auto &netSupplier : netSuppliers_) {
+    for (const auto& netSupplier : netSuppliers_) {
         if (netSupplier.second == nullptr) {
             continue;
         }
@@ -1373,11 +1359,11 @@ std::list<sptr<NetSupplier>> NetConnService::GetNetSupplierFromList(NetBearType 
     return ret;
 }
 
-sptr<NetSupplier> NetConnService::GetNetSupplierFromList(NetBearType bearerType, const std::string &ident,
-                                                         const std::set<NetCap> &netCaps)
+sptr<NetSupplier> NetConnService::GetNetSupplierFromList(
+    NetBearType bearerType, const std::string& ident, const std::set<NetCap>& netCaps)
 {
     std::lock_guard<std::recursive_mutex> locker(netManagerMutex_);
-    for (const auto &netSupplier : netSuppliers_) {
+    for (const auto& netSupplier : netSuppliers_) {
         if (netSupplier.second == nullptr) {
             continue;
         }
@@ -1389,7 +1375,7 @@ sptr<NetSupplier> NetConnService::GetNetSupplierFromList(NetBearType bearerType,
     return nullptr;
 }
 
-int32_t NetConnService::GetDefaultNet(int32_t &netId)
+int32_t NetConnService::GetDefaultNet(int32_t& netId)
 {
     std::lock_guard<std::recursive_mutex> locker(netManagerMutex_);
     if (!defaultNetSupplier_) {
@@ -1402,12 +1388,12 @@ int32_t NetConnService::GetDefaultNet(int32_t &netId)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::GetAddressesByName(const std::string &host, int32_t netId, std::vector<INetAddr> &addrList)
+int32_t NetConnService::GetAddressesByName(const std::string& host, int32_t netId, std::vector<INetAddr>& addrList)
 {
     return NetManagerCenter::GetInstance().GetAddressesByName(host, static_cast<uint16_t>(netId), addrList);
 }
 
-int32_t NetConnService::GetAddressByName(const std::string &host, int32_t netId, INetAddr &addr)
+int32_t NetConnService::GetAddressByName(const std::string& host, int32_t netId, INetAddr& addr)
 {
     std::vector<INetAddr> addrList;
     int ret = GetAddressesByName(host, netId, addrList);
@@ -1421,7 +1407,7 @@ int32_t NetConnService::GetAddressByName(const std::string &host, int32_t netId,
     return ret;
 }
 
-int32_t NetConnService::GetSpecificNet(NetBearType bearerType, std::list<int32_t> &netIdList)
+int32_t NetConnService::GetSpecificNet(NetBearType bearerType, std::list<int32_t>& netIdList)
 {
     if (bearerType < BEARER_CELLULAR || bearerType >= BEARER_DEFAULT) {
         NETMGR_LOG_E("netType parameter invalid");
@@ -1443,17 +1429,16 @@ int32_t NetConnService::GetSpecificNet(NetBearType bearerType, std::list<int32_t
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::GetAllNets(std::list<int32_t> &netIdList)
+int32_t NetConnService::GetAllNets(std::list<int32_t>& netIdList)
 {
     std::lock_guard<std::recursive_mutex> locker(netManagerMutex_);
     auto currentUid = IPCSkeleton::GetCallingUid();
-    for (const auto &network : networks_) {
+    for (const auto& network : networks_) {
         if (network.second != nullptr && network.second->IsConnected()) {
             auto netId = network.second->GetNetId();
             sptr<NetSupplier> curSupplier = FindNetSupplier(network.second->GetSupplierId());
             // inner virtual interface and uid is not trusted, skip
-            if (curSupplier != nullptr &&
-                curSupplier->HasNetCap(NetCap::NET_CAPABILITY_INTERNAL_DEFAULT) &&
+            if (curSupplier != nullptr && curSupplier->HasNetCap(NetCap::NET_CAPABILITY_INTERNAL_DEFAULT) &&
                 !IsInRequestNetUids(currentUid)) {
                 NETMGR_LOG_D("Network [%{public}d] is internal, uid [%{public}d] skips.", netId, currentUid);
                 continue;
@@ -1470,7 +1455,7 @@ bool NetConnService::IsInRequestNetUids(int32_t uid)
     return internalDefaultUidRequest_.count(uid) > 0;
 }
 
-int32_t NetConnService::GetSpecificUidNet(int32_t uid, int32_t &netId)
+int32_t NetConnService::GetSpecificUidNet(int32_t uid, int32_t& netId)
 {
     NETMGR_LOG_D("Enter GetSpecificUidNet, uid is [%{public}d].", uid);
     std::lock_guard<std::recursive_mutex> locker(netManagerMutex_);
@@ -1490,7 +1475,7 @@ int32_t NetConnService::GetSpecificUidNet(int32_t uid, int32_t &netId)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::GetConnectionProperties(int32_t netId, NetLinkInfo &info)
+int32_t NetConnService::GetConnectionProperties(int32_t netId, NetLinkInfo& info)
 {
     std::lock_guard<std::recursive_mutex> locker(netManagerMutex_);
     auto iterNetwork = networks_.find(netId);
@@ -1505,7 +1490,7 @@ int32_t NetConnService::GetConnectionProperties(int32_t netId, NetLinkInfo &info
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::GetNetCapabilities(int32_t netId, NetAllCapabilities &netAllCap)
+int32_t NetConnService::GetNetCapabilities(int32_t netId, NetAllCapabilities& netAllCap)
 {
     std::lock_guard<std::recursive_mutex> locker(netManagerMutex_);
     NET_SUPPLIER_MAP::iterator iterSupplier;
@@ -1518,7 +1503,7 @@ int32_t NetConnService::GetNetCapabilities(int32_t netId, NetAllCapabilities &ne
     return NET_CONN_ERR_INVALID_NETWORK;
 }
 
-int32_t NetConnService::GetIfaceNames(NetBearType bearerType, std::list<std::string> &ifaceNames)
+int32_t NetConnService::GetIfaceNames(NetBearType bearerType, std::list<std::string>& ifaceNames)
 {
     if (bearerType < BEARER_CELLULAR || bearerType >= BEARER_DEFAULT) {
         return NET_CONN_ERR_NET_TYPE_NOT_FOUND;
@@ -1547,7 +1532,7 @@ int32_t NetConnService::GetIfaceNames(NetBearType bearerType, std::list<std::str
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::GetIfaceNameByType(NetBearType bearerType, const std::string &ident, std::string &ifaceName)
+int32_t NetConnService::GetIfaceNameByType(NetBearType bearerType, const std::string& ident, std::string& ifaceName)
 {
     if (bearerType < BEARER_CELLULAR || bearerType >= BEARER_DEFAULT) {
         NETMGR_LOG_E("netType parameter invalid");
@@ -1577,8 +1562,8 @@ int32_t NetConnService::GetIfaceNameByType(NetBearType bearerType, const std::st
     return result;
 }
 
-int32_t NetConnService::GetIfaceNameIdentMaps(NetBearType bearerType,
-                                              SafeMap<std::string, std::string> &ifaceNameIdentMaps)
+int32_t NetConnService::GetIfaceNameIdentMaps(
+    NetBearType bearerType, SafeMap<std::string, std::string>& ifaceNameIdentMaps)
 {
     if (bearerType < BEARER_CELLULAR || bearerType >= BEARER_DEFAULT) {
         return NET_CONN_ERR_NET_TYPE_NOT_FOUND;
@@ -1592,11 +1577,11 @@ int32_t NetConnService::GetIfaceNameIdentMaps(NetBearType bearerType,
         NETMGR_LOG_I("Enter GetIfaceNameIdentMaps, netBearType=%{public}d", bearerType);
         ifaceNameIdentMaps.Clear();
         auto suppliers = GetNetSupplierFromList(bearerType);
-        for (auto supplier: suppliers) {
+        for (auto supplier : suppliers) {
             if (supplier == nullptr || !supplier->HasNetCap(NET_CAPABILITY_INTERNET)) {
                 continue;
             }
-            std::shared_ptr <Network> network = supplier->GetNetwork();
+            std::shared_ptr<Network> network = supplier->GetNetwork();
             if (network == nullptr || !network->IsConnected()) {
                 continue;
             }
@@ -1611,7 +1596,7 @@ int32_t NetConnService::GetIfaceNameIdentMaps(NetBearType bearerType,
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::GetGlobalHttpProxy(HttpProxy &httpProxy)
+int32_t NetConnService::GetGlobalHttpProxy(HttpProxy& httpProxy)
 {
     LoadGlobalHttpProxy(httpProxy);
     if (httpProxy.GetHost().empty()) {
@@ -1622,7 +1607,7 @@ int32_t NetConnService::GetGlobalHttpProxy(HttpProxy &httpProxy)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::GetDefaultHttpProxy(int32_t bindNetId, HttpProxy &httpProxy)
+int32_t NetConnService::GetDefaultHttpProxy(int32_t bindNetId, HttpProxy& httpProxy)
 {
     auto startTime = std::chrono::steady_clock::now();
     LoadGlobalHttpProxy(httpProxy);
@@ -1643,14 +1628,14 @@ int32_t NetConnService::GetDefaultHttpProxy(int32_t bindNetId, HttpProxy &httpPr
         defaultNetSupplier_->GetHttpProxy(httpProxy);
         auto endTime = std::chrono::steady_clock::now();
         auto durationNs = std::chrono::duration_cast<std::chrono::nanoseconds>(endTime - startTime);
-        NETMGR_LOG_D("Use default http proxy, cost=%{public}lld",  durationNs.count());
+        NETMGR_LOG_D("Use default http proxy, cost=%{public}lld", durationNs.count());
         return NETMANAGER_SUCCESS;
     }
     NETMGR_LOG_I("No default http proxy.");
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::GetNetIdByIdentifier(const std::string &ident, std::list<int32_t> &netIdList)
+int32_t NetConnService::GetNetIdByIdentifier(const std::string& ident, std::list<int32_t>& netIdList)
 {
     if (ident.empty()) {
         NETMGR_LOG_E("The identifier in service is null");
@@ -1669,7 +1654,7 @@ int32_t NetConnService::GetNetIdByIdentifier(const std::string &ident, std::list
     return NETMANAGER_SUCCESS;
 }
 
-void NetConnService::GetDumpMessage(std::string &message)
+void NetConnService::GetDumpMessage(std::string& message)
 {
     message.append("Net connect Info:\n");
     std::lock_guard<std::recursive_mutex> locker(netManagerMutex_);
@@ -1709,7 +1694,7 @@ void NetConnService::GetDumpMessage(std::string &message)
     }
 }
 
-int32_t NetConnService::HasDefaultNet(bool &flag)
+int32_t NetConnService::HasDefaultNet(bool& flag)
 {
     std::lock_guard<std::recursive_mutex> locker(netManagerMutex_);
     if (!defaultNetSupplier_) {
@@ -1720,7 +1705,7 @@ int32_t NetConnService::HasDefaultNet(bool &flag)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::IsDefaultNetMetered(bool &isMetered)
+int32_t NetConnService::IsDefaultNetMetered(bool& isMetered)
 {
     std::lock_guard<std::recursive_mutex> locker(netManagerMutex_);
     if (defaultNetSupplier_) {
@@ -1737,7 +1722,7 @@ int32_t NetConnService::BindSocket(int32_t socketFd, int32_t netId)
     return NetsysController::GetInstance().BindSocket(socketFd, netId);
 }
 
-int32_t NetConnService::Dump(int32_t fd, const std::vector<std::u16string> &args)
+int32_t NetConnService::Dump(int32_t fd, const std::vector<std::u16string>& args)
 {
     NETMGR_LOG_D("Start Dump, fd: %{public}d", fd);
     std::string result;
@@ -1746,7 +1731,7 @@ int32_t NetConnService::Dump(int32_t fd, const std::vector<std::u16string> &args
     return (ret < 0) ? static_cast<int32_t>(NET_CONN_ERR_CREATE_DUMP_FAILED) : static_cast<int32_t>(NETMANAGER_SUCCESS);
 }
 
-bool NetConnService::IsValidDecValue(const std::string &inputValue)
+bool NetConnService::IsValidDecValue(const std::string& inputValue)
 {
     if (inputValue.length() > INPUT_VALUE_LENGTH) {
         NETMGR_LOG_E("The value entered is out of range, value:%{public}s", inputValue.c_str());
@@ -1767,8 +1752,8 @@ int32_t NetConnService::GetDelayNotifyTime()
 {
     char param[SYS_PARAMETER_SIZE] = { 0 };
     int32_t delayTime = 0;
-    int32_t code = GetParameter(CFG_NETWORK_PRE_AIRPLANE_MODE_WAIT_TIMES, NO_DELAY_TIME_CONFIG,
-                                param, SYS_PARAMETER_SIZE);
+    int32_t code =
+        GetParameter(CFG_NETWORK_PRE_AIRPLANE_MODE_WAIT_TIMES, NO_DELAY_TIME_CONFIG, param, SYS_PARAMETER_SIZE);
     std::string time = param;
     if (code <= 0 || !IsValidDecValue(time)) {
         delayTime = std::stoi(NO_DELAY_TIME_CONFIG);
@@ -1847,7 +1832,7 @@ void NetConnService::ActiveHttpProxy()
     NETMGR_LOG_D("ActiveHttpProxy thread start");
     while (httpProxyThreadNeedRun_.load()) {
         NETMGR_LOG_D("Keep global http-proxy active every 2 minutes");
-        CURL *curl = nullptr;
+        CURL* curl = nullptr;
         HttpProxy tempProxy;
         {
             auto userInfoHelp = NetProxyUserinfo::GetInstance();
@@ -1887,7 +1872,7 @@ void NetConnService::ActiveHttpProxy()
     }
 }
 
-void NetConnService::GetHttpUrlFromConfig(std::string &httpUrl)
+void NetConnService::GetHttpUrlFromConfig(std::string& httpUrl)
 {
     if (!std::filesystem::exists(URL_CFG_FILE)) {
         NETMGR_LOG_E("File not exist (%{public}s)", URL_CFG_FILE);
@@ -1911,7 +1896,7 @@ void NetConnService::GetHttpUrlFromConfig(std::string &httpUrl)
     NETMGR_LOG_D("Get net detection http url:[%{public}s]", httpUrl.c_str());
 }
 
-int32_t NetConnService::SetGlobalHttpProxy(const HttpProxy &httpProxy)
+int32_t NetConnService::SetGlobalHttpProxy(const HttpProxy& httpProxy)
 {
     NETMGR_LOG_I("Enter SetGlobalHttpProxy. httpproxy = %{public}zu", httpProxy.GetHost().length());
     HttpProxy oldHttpProxy;
@@ -1943,7 +1928,7 @@ int32_t NetConnService::SetGlobalHttpProxy(const HttpProxy &httpProxy)
     }
     if (!httpProxyThreadNeedRun_ && !httpProxy.GetUsername().empty()) {
         NETMGR_LOG_I("ActiveHttpProxy  user.len[%{public}zu], pwd.len[%{public}zu]", httpProxy.username_.length(),
-                     httpProxy.password_.length());
+            httpProxy.password_.length());
         httpProxyThreadNeedRun_ = true;
         std::thread t([this]() { ActiveHttpProxy(); });
         std::string threadName = "ActiveHttpProxy";
@@ -1956,7 +1941,7 @@ int32_t NetConnService::SetGlobalHttpProxy(const HttpProxy &httpProxy)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::GetCallingUserId(int32_t &userId)
+int32_t NetConnService::GetCallingUserId(int32_t& userId)
 {
     std::vector<int> activeIds;
     int ret = AccountSA::OsAccountManager::QueryActiveOsAccountIds(activeIds);
@@ -1977,7 +1962,7 @@ int32_t NetConnService::SetAppNet(int32_t netId)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::RegisterNetInterfaceCallback(const sptr<INetInterfaceStateCallback> &callback)
+int32_t NetConnService::RegisterNetInterfaceCallback(const sptr<INetInterfaceStateCallback>& callback)
 {
     if (callback == nullptr) {
         NETMGR_LOG_E("callback is nullptr");
@@ -1991,7 +1976,7 @@ int32_t NetConnService::RegisterNetInterfaceCallback(const sptr<INetInterfaceSta
     return interfaceStateCallback_->RegisterInterfaceCallback(callback);
 }
 
-int32_t NetConnService::GetNetInterfaceConfiguration(const std::string &iface, NetInterfaceConfiguration &config)
+int32_t NetConnService::GetNetInterfaceConfiguration(const std::string& iface, NetInterfaceConfiguration& config)
 {
     using namespace OHOS::nmd;
     InterfaceConfigurationParcel configParcel;
@@ -2018,7 +2003,7 @@ int32_t NetConnService::NetDetectionForDnsHealth(int32_t netId, bool dnsHealthSu
     return result;
 }
 
-void NetConnService::LoadGlobalHttpProxy(HttpProxy &httpProxy)
+void NetConnService::LoadGlobalHttpProxy(HttpProxy& httpProxy)
 {
     int32_t userId;
     int32_t ret = GetCallingUserId(userId);
@@ -2048,7 +2033,7 @@ void NetConnService::LoadGlobalHttpProxy(HttpProxy &httpProxy)
     globalHttpProxyCache_.EnsureInsert(userId, tmpHttpProxy);
 }
 
-void NetConnService::UpdateGlobalHttpProxy(const HttpProxy &httpProxy)
+void NetConnService::UpdateGlobalHttpProxy(const HttpProxy& httpProxy)
 {
     if (netConnEventHandler_ == nullptr) {
         NETMGR_LOG_E("netConnEventHandler_ is nullptr.");
@@ -2056,7 +2041,7 @@ void NetConnService::UpdateGlobalHttpProxy(const HttpProxy &httpProxy)
     }
     NETMGR_LOG_I("UpdateGlobalHttpProxy start");
     netConnEventHandler_->PostAsyncTask([this, httpProxy]() {
-        for (const auto &supplier : netSuppliers_) {
+        for (const auto& supplier : netSuppliers_) {
             if (supplier.second == nullptr) {
                 continue;
             }
@@ -2066,12 +2051,11 @@ void NetConnService::UpdateGlobalHttpProxy(const HttpProxy &httpProxy)
     });
 }
 
-int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceAddressUpdated(const std::string &addr,
-                                                                             const std::string &ifName, int flags,
-                                                                             int scope)
+int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceAddressUpdated(
+    const std::string& addr, const std::string& ifName, int flags, int scope)
 {
     std::lock_guard<std::mutex> locker(mutex_);
-    for (const auto &callback : ifaceStateCallbacks_) {
+    for (const auto& callback : ifaceStateCallbacks_) {
         if (callback == nullptr) {
             NETMGR_LOG_E("callback is null");
             continue;
@@ -2081,12 +2065,11 @@ int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceAddressUpdated(con
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceAddressRemoved(const std::string &addr,
-                                                                             const std::string &ifName, int flags,
-                                                                             int scope)
+int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceAddressRemoved(
+    const std::string& addr, const std::string& ifName, int flags, int scope)
 {
     std::lock_guard<std::mutex> locker(mutex_);
-    for (const auto &callback : ifaceStateCallbacks_) {
+    for (const auto& callback : ifaceStateCallbacks_) {
         if (callback == nullptr) {
             NETMGR_LOG_E("callback is null");
             continue;
@@ -2096,10 +2079,10 @@ int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceAddressRemoved(con
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceAdded(const std::string &iface)
+int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceAdded(const std::string& iface)
 {
     std::lock_guard<std::mutex> locker(mutex_);
-    for (const auto &callback : ifaceStateCallbacks_) {
+    for (const auto& callback : ifaceStateCallbacks_) {
         if (callback == nullptr) {
             NETMGR_LOG_E("callback is null");
             continue;
@@ -2109,10 +2092,10 @@ int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceAdded(const std::s
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceRemoved(const std::string &iface)
+int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceRemoved(const std::string& iface)
 {
     std::lock_guard<std::mutex> locker(mutex_);
-    for (const auto &callback : ifaceStateCallbacks_) {
+    for (const auto& callback : ifaceStateCallbacks_) {
         if (callback == nullptr) {
             NETMGR_LOG_E("callback is null");
             continue;
@@ -2122,10 +2105,10 @@ int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceRemoved(const std:
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceChanged(const std::string &iface, bool up)
+int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceChanged(const std::string& iface, bool up)
 {
     std::lock_guard<std::mutex> locker(mutex_);
-    for (const auto &callback : ifaceStateCallbacks_) {
+    for (const auto& callback : ifaceStateCallbacks_) {
         if (callback == nullptr) {
             NETMGR_LOG_E("callback is null");
             continue;
@@ -2135,10 +2118,10 @@ int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceChanged(const std:
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceLinkStateChanged(const std::string &iface, bool up)
+int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceLinkStateChanged(const std::string& iface, bool up)
 {
     std::lock_guard<std::mutex> locker(mutex_);
-    for (const auto &callback : ifaceStateCallbacks_) {
+    for (const auto& callback : ifaceStateCallbacks_) {
         if (callback == nullptr) {
             NETMGR_LOG_E("callback is null");
             continue;
@@ -2148,25 +2131,25 @@ int32_t NetConnService::NetInterfaceStateCallback::OnInterfaceLinkStateChanged(c
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::NetInterfaceStateCallback::OnRouteChanged(bool updated, const std::string &route,
-                                                                  const std::string &gateway, const std::string &ifName)
+int32_t NetConnService::NetInterfaceStateCallback::OnRouteChanged(
+    bool updated, const std::string& route, const std::string& gateway, const std::string& ifName)
 {
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::NetInterfaceStateCallback::OnDhcpSuccess(NetsysControllerCallback::DhcpResult &dhcpResult)
+int32_t NetConnService::NetInterfaceStateCallback::OnDhcpSuccess(NetsysControllerCallback::DhcpResult& dhcpResult)
 {
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::NetInterfaceStateCallback::OnBandwidthReachedLimit(const std::string &limitName,
-                                                                           const std::string &iface)
+int32_t NetConnService::NetInterfaceStateCallback::OnBandwidthReachedLimit(
+    const std::string& limitName, const std::string& iface)
 {
     return NETMANAGER_SUCCESS;
 }
 
 int32_t NetConnService::NetInterfaceStateCallback::RegisterInterfaceCallback(
-    const sptr<INetInterfaceStateCallback> &callback)
+    const sptr<INetInterfaceStateCallback>& callback)
 {
     if (callback == nullptr) {
         NETMGR_LOG_E("callback is null");
@@ -2174,7 +2157,7 @@ int32_t NetConnService::NetInterfaceStateCallback::RegisterInterfaceCallback(
     }
 
     std::lock_guard<std::mutex> locker(mutex_);
-    for (const auto &iter : ifaceStateCallbacks_) {
+    for (const auto& iter : ifaceStateCallbacks_) {
         if (!iter) {
             continue;
         }
@@ -2187,38 +2170,34 @@ int32_t NetConnService::NetInterfaceStateCallback::RegisterInterfaceCallback(
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::AddNetworkRoute(int32_t netId, const std::string &ifName,
-                                        const std::string &destination, const std::string &nextHop)
+int32_t NetConnService::AddNetworkRoute(
+    int32_t netId, const std::string& ifName, const std::string& destination, const std::string& nextHop)
 {
     return NetsysController::GetInstance().NetworkAddRoute(netId, ifName, destination, nextHop);
 }
 
-int32_t NetConnService::RemoveNetworkRoute(int32_t netId, const std::string &ifName,
-                                           const std::string &destination, const std::string &nextHop)
+int32_t NetConnService::RemoveNetworkRoute(
+    int32_t netId, const std::string& ifName, const std::string& destination, const std::string& nextHop)
 {
     return NetsysController::GetInstance().NetworkRemoveRoute(netId, ifName, destination, nextHop);
 }
 
-int32_t NetConnService::AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                            int32_t prefixLength)
+int32_t NetConnService::AddInterfaceAddress(const std::string& ifName, const std::string& ipAddr, int32_t prefixLength)
 {
     return NetsysController::GetInstance().AddInterfaceAddress(ifName, ipAddr, prefixLength);
 }
 
-int32_t NetConnService::DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                            int32_t prefixLength)
+int32_t NetConnService::DelInterfaceAddress(const std::string& ifName, const std::string& ipAddr, int32_t prefixLength)
 {
     return NetsysController::GetInstance().DelInterfaceAddress(ifName, ipAddr, prefixLength);
 }
 
-int32_t NetConnService::AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                     const std::string &ifName)
+int32_t NetConnService::AddStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName)
 {
     return NetsysController::GetInstance().AddStaticArp(ipAddr, macAddr, ifName);
 }
 
-int32_t NetConnService::DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                     const std::string &ifName)
+int32_t NetConnService::DelStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName)
 {
     return NetsysController::GetInstance().DelStaticArp(ipAddr, macAddr, ifName);
 }
@@ -2230,29 +2209,29 @@ int32_t NetConnService::RegisterSlotType(uint32_t supplierId, int32_t type)
         netConnEventHandler_->PostSyncTask([this, supplierId, type, &result]() {
             if (netSuppliers_.find(supplierId) == netSuppliers_.end()) {
                 NETMGR_LOG_E("supplierId[%{public}d] is not exits", supplierId);
-                result =  NETMANAGER_ERR_INVALID_PARAMETER;
+                result = NETMANAGER_ERR_INVALID_PARAMETER;
             } else {
                 NETMGR_LOG_I("supplierId[%{public}d] update type[%{public}d].", supplierId, type);
                 sptr<NetSupplier> supplier = netSuppliers_[supplierId];
                 supplier->SetSupplierType(type);
-                result =  NETMANAGER_SUCCESS;
+                result = NETMANAGER_SUCCESS;
             }
         });
     }
     return result;
 }
 
-int32_t NetConnService::GetSlotType(std::string &type)
+int32_t NetConnService::GetSlotType(std::string& type)
 {
     int32_t result = NETMANAGER_SUCCESS;
     if (netConnEventHandler_) {
         netConnEventHandler_->PostSyncTask([this, &type, &result]() {
             if (defaultNetSupplier_ == nullptr) {
                 NETMGR_LOG_E("supplier is nullptr");
-                result =  NETMANAGER_ERR_LOCAL_PTR_NULL;
+                result = NETMANAGER_ERR_LOCAL_PTR_NULL;
             } else {
                 type = defaultNetSupplier_->GetSupplierType();
-                result =  NETMANAGER_SUCCESS;
+                result = NETMANAGER_SUCCESS;
             }
         });
     }
@@ -2275,7 +2254,7 @@ int32_t NetConnService::FactoryResetNetwork()
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnService::RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback)
+int32_t NetConnService::RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback>& callback)
 {
     if (callback == nullptr) {
         NETMGR_LOG_E("callback is nullptr");
@@ -2289,7 +2268,7 @@ int32_t NetConnService::RegisterNetFactoryResetCallback(const sptr<INetFactoryRe
     return netFactoryResetCallback_->RegisterNetFactoryResetCallbackAsync(callback);
 }
 
-void NetConnService::OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId)
+void NetConnService::OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId)
 {
     NETMGR_LOG_I("OnAddSystemAbility systemAbilityId[%{public}d]", systemAbilityId);
     if (systemAbilityId == COMM_NETSYS_NATIVE_SYS_ABILITY_ID) {
@@ -2307,7 +2286,7 @@ void NetConnService::OnAddSystemAbility(int32_t systemAbilityId, const std::stri
     }
 }
 
-void NetConnService::OnRemoveSystemAbility(int32_t systemAbilityId, const std::string &deviceId)
+void NetConnService::OnRemoveSystemAbility(int32_t systemAbilityId, const std::string& deviceId)
 {
     NETMGR_LOG_I("OnRemoveSystemAbility systemAbilityId[%{public}d]", systemAbilityId);
     if (systemAbilityId == COMM_NETSYS_NATIVE_SYS_ABILITY_ID) {
@@ -2315,7 +2294,7 @@ void NetConnService::OnRemoveSystemAbility(int32_t systemAbilityId, const std::s
     }
 }
 
-void NetConnService::SubscribeCommonEvent(const std::string &eventName, EventReceiver receiver)
+void NetConnService::SubscribeCommonEvent(const std::string& eventName, EventReceiver receiver)
 {
     NETMGR_LOG_I("eventName=%{public}s", eventName.c_str());
     EventFwk::MatchingSkills matchingSkills;
@@ -2330,9 +2309,9 @@ void NetConnService::SubscribeCommonEvent(const std::string &eventName, EventRec
     EventFwk::CommonEventManager::SubscribeCommonEvent(subscriberPtr);
 }
 
-void NetConnService::OnReceiveEvent(const EventFwk::CommonEventData &data)
+void NetConnService::OnReceiveEvent(const EventFwk::CommonEventData& data)
 {
-    auto const &want = data.GetWant();
+    auto const& want = data.GetWant();
     std::string action = want.GetAction();
     if (action == "usual.event.DATA_SHARE_READY") {
         NETMGR_LOG_I("on receive data_share ready.");
@@ -2373,8 +2352,8 @@ void NetConnService::OnNetSysRestart()
         }
 
         NETMGR_LOG_D("supplier info, supplier[%{public}d, %{public}s], realScore[%{public}d], isConnected[%{public}d]",
-            iter->second->GetSupplierId(), iter->second->GetNetSupplierIdent().c_str(),
-            iter->second->GetRealScore(), iter->second->IsConnected());
+            iter->second->GetSupplierId(), iter->second->GetNetSupplierIdent().c_str(), iter->second->GetRealScore(),
+            iter->second->IsConnected());
 
         if ((!iter->second->IsConnected()) || (!IsSupplierMatchRequestAndNetwork(iter->second))) {
             NETMGR_LOG_D("Supplier[%{public}d] is not connected or not match request.", iter->second->GetSupplierId());
@@ -2396,14 +2375,14 @@ int32_t NetConnService::IsPreferCellularUrl(const std::string& url, bool& prefer
 {
     static std::vector<std::string> preferredUrlList = GetPreferredUrl();
     preferCellular = std::any_of(preferredUrlList.begin(), preferredUrlList.end(),
-                                 [&url](const std::string &str) { return url.find(str) != std::string::npos; });
+        [&url](const std::string& str) { return url.find(str) != std::string::npos; });
     return 0;
 }
 
-bool NetConnService::IsAddrInOtherNetwork(const std::string &ifaceName, int32_t netId, const INetAddr &netAddr)
+bool NetConnService::IsAddrInOtherNetwork(const std::string& ifaceName, int32_t netId, const INetAddr& netAddr)
 {
     std::lock_guard<std::recursive_mutex> locker(netManagerMutex_);
-    for (const auto &network : networks_) {
+    for (const auto& network : networks_) {
         if (network.second->GetNetId() == netId) {
             continue;
         }
@@ -2417,10 +2396,10 @@ bool NetConnService::IsAddrInOtherNetwork(const std::string &ifaceName, int32_t 
     return false;
 }
 
-bool NetConnService::IsIfaceNameInUse(const std::string &ifaceName, int32_t netId)
+bool NetConnService::IsIfaceNameInUse(const std::string& ifaceName, int32_t netId)
 {
     std::lock_guard<std::recursive_mutex> locker(netManagerMutex_);
-    for (const auto &netSupplier : netSuppliers_) {
+    for (const auto& netSupplier : netSuppliers_) {
         if (netSupplier.second->GetNetwork()->GetNetId() == netId) {
             continue;
         }
@@ -2461,7 +2440,7 @@ std::vector<std::string> NetConnService::GetPreferredUrl()
     return preferCellularUrlList;
 }
 
-void NetConnService::OnRemoteDied(const wptr<IRemoteObject> &remoteObject)
+void NetConnService::OnRemoteDied(const wptr<IRemoteObject>& remoteObject)
 {
     sptr<IRemoteObject> diedRemoted = remoteObject.promote();
     if (diedRemoted == nullptr) {
@@ -2474,11 +2453,11 @@ void NetConnService::OnRemoteDied(const wptr<IRemoteObject> &remoteObject)
     UnregisterNetConnCallback(callback);
 }
 
-void NetConnService::RemoveClientDeathRecipient(const sptr<INetConnCallback> &callback)
+void NetConnService::RemoveClientDeathRecipient(const sptr<INetConnCallback>& callback)
 {
     std::lock_guard<std::mutex> autoLock(remoteMutex_);
     auto iter =
-        std::find_if(remoteCallback_.cbegin(), remoteCallback_.cend(), [&callback](const sptr<INetConnCallback> &item) {
+        std::find_if(remoteCallback_.cbegin(), remoteCallback_.cend(), [&callback](const sptr<INetConnCallback>& item) {
             return item->AsObject().GetRefPtr() == callback->AsObject().GetRefPtr();
         });
     if (iter == remoteCallback_.cend()) {
@@ -2488,7 +2467,7 @@ void NetConnService::RemoveClientDeathRecipient(const sptr<INetConnCallback> &ca
     remoteCallback_.erase(iter);
 }
 
-void NetConnService::AddClientDeathRecipient(const sptr<INetConnCallback> &callback)
+void NetConnService::AddClientDeathRecipient(const sptr<INetConnCallback>& callback)
 {
     std::lock_guard<std::mutex> autoLock(remoteMutex_);
     if (deathRecipient_ == nullptr) {
@@ -2503,7 +2482,7 @@ void NetConnService::AddClientDeathRecipient(const sptr<INetConnCallback> &callb
         return;
     }
     auto iter =
-        std::find_if(remoteCallback_.cbegin(), remoteCallback_.cend(), [&callback](const sptr<INetConnCallback> &item) {
+        std::find_if(remoteCallback_.cbegin(), remoteCallback_.cend(), [&callback](const sptr<INetConnCallback>& item) {
             return item->AsObject().GetRefPtr() == callback->AsObject().GetRefPtr();
         });
     if (iter == remoteCallback_.cend()) {
@@ -2514,7 +2493,7 @@ void NetConnService::AddClientDeathRecipient(const sptr<INetConnCallback> &callb
 void NetConnService::RemoveALLClientDeathRecipient()
 {
     std::lock_guard<std::mutex> autoLock(remoteMutex_);
-    for (auto &item : remoteCallback_) {
+    for (auto& item : remoteCallback_) {
         item->AsObject()->RemoveDeathRecipient(deathRecipient_);
     }
     remoteCallback_.clear();
@@ -2555,8 +2534,8 @@ int32_t NetConnService::UpdateSupplierScore(NetBearType bearerType, bool isBette
 
 int32_t NetConnService::UpdateSupplierScoreAsync(NetBearType bearerType, bool isBetter, uint32_t& supplierId)
 {
-    NETMGR_LOG_I("update supplier score by type[%{public}d], isBetter[%{public}d], supplierId:%{public}d",
-        bearerType, isBetter, supplierId);
+    NETMGR_LOG_I("update supplier score by type[%{public}d], isBetter[%{public}d], supplierId:%{public}d", bearerType,
+        isBetter, supplierId);
     NetDetectionStatus state = isBetter ? QUALITY_GOOD_STATE : QUALITY_POOR_STATE;
     if (!isBetter) {
         // In poor network, supplierId should be an output parameter.
@@ -2568,7 +2547,7 @@ int32_t NetConnService::UpdateSupplierScoreAsync(NetBearType bearerType, bool is
         uint32_t tmpSupplierId = FindSupplierToReduceScore(suppliers, supplierId);
         if (tmpSupplierId == INVALID_SUPPLIER_ID) {
             NETMGR_LOG_E("not found supplierId, default supplier id[%{public}d], netId:[%{public}d]",
-                         defaultNetSupplier_->GetSupplierId(), defaultNetSupplier_->GetNetId());
+                defaultNetSupplier_->GetSupplierId(), defaultNetSupplier_->GetNetId());
             return NETMANAGER_ERR_INVALID_PARAMETER;
         }
     }
@@ -2606,21 +2585,23 @@ uint32_t NetConnService::FindSupplierToReduceScore(std::vector<sptr<NetSupplier>
     return ret;
 }
 
-NetConnService::NetConnListener::NetConnListener(const EventFwk::CommonEventSubscribeInfo &subscribeInfo,
-    EventReceiver receiver) : EventFwk::CommonEventSubscriber(subscribeInfo), eventReceiver_(receiver) {}
+NetConnService::NetConnListener::NetConnListener(
+    const EventFwk::CommonEventSubscribeInfo& subscribeInfo, EventReceiver receiver)
+    : EventFwk::CommonEventSubscriber(subscribeInfo), eventReceiver_(receiver)
+{}
 
-void NetConnService::NetConnListener::OnReceiveEvent(const EventFwk::CommonEventData &eventData)
+void NetConnService::NetConnListener::OnReceiveEvent(const EventFwk::CommonEventData& eventData)
 {
     if (eventReceiver_ == nullptr) {
         NETMGR_LOG_E("eventReceiver is nullptr");
         return;
     }
     NETMGR_LOG_I("NetConnListener::OnReceiveEvent(), event:[%{public}s], data:[%{public}s], code:[%{public}d]",
-                 eventData.GetWant().GetAction().c_str(), eventData.GetData().c_str(), eventData.GetCode());
+        eventData.GetWant().GetAction().c_str(), eventData.GetData().c_str(), eventData.GetCode());
     eventReceiver_(eventData);
 }
 
-int32_t NetConnService::EnableVnicNetwork(const sptr<NetLinkInfo> &netLinkInfo, const std::set<int32_t> &uids)
+int32_t NetConnService::EnableVnicNetwork(const sptr<NetLinkInfo>& netLinkInfo, const std::set<int32_t>& uids)
 {
     int32_t result = NETMANAGER_ERROR;
     if (netConnEventHandler_) {
@@ -2630,7 +2611,7 @@ int32_t NetConnService::EnableVnicNetwork(const sptr<NetLinkInfo> &netLinkInfo, 
     return result;
 }
 
-int32_t NetConnService::EnableVnicNetworkAsync(const sptr<NetLinkInfo> &netLinkInfo, const std::set<int32_t> &uids)
+int32_t NetConnService::EnableVnicNetworkAsync(const sptr<NetLinkInfo>& netLinkInfo, const std::set<int32_t>& uids)
 {
     NETMGR_LOG_I("enable vnic network");
 
@@ -2645,7 +2626,7 @@ int32_t NetConnService::EnableVnicNetworkAsync(const sptr<NetLinkInfo> &netLinkI
         return NET_CONN_ERR_INVALID_NETWORK;
     }
 
-    const std::string &tunAddr = netLinkInfo->netAddrList_.front().address_;
+    const std::string& tunAddr = netLinkInfo->netAddrList_.front().address_;
     int32_t prefix = netLinkInfo->netAddrList_.front().prefixlen_;
     if (!CommonUtils::IsValidIPV4(tunAddr)) {
         NETMGR_LOG_E("the netLinkInfo tunAddr is not valid");
@@ -2666,8 +2647,7 @@ int32_t NetConnService::DisableVnicNetwork()
 {
     int32_t result = NETMANAGER_ERROR;
     if (netConnEventHandler_) {
-        netConnEventHandler_->PostSyncTask(
-            [this, &result]() { result = this->DisableVnicNetworkAsync(); });
+        netConnEventHandler_->PostSyncTask([this, &result]() { result = this->DisableVnicNetworkAsync(); });
     }
     return result;
 }

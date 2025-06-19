@@ -97,7 +97,8 @@ public:
     int64_t CreateLinearGradient(double x0, double y0, double x1, double y1);
     int64_t CreateRadialGradient(double x0, double y0, double r0, double x1, double y1, double r1);
     void DrawImage(const CanvasImage& image);
-    // void DrawImage(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const CanvasImage& image);   // [TODO] support pixelMap
+    // void DrawImage(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const CanvasImage& image);   // [TODO] support
+    // pixelMap
     std::unique_ptr<ImageData> GetImageData(double fLeft, double fTop, double fWidth, double fHeight);
     // int64_t GetPixelMap(double left, double top, double width, double height);   // [TODO] support pixelMap
 

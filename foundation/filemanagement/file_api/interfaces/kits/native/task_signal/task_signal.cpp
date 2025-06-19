@@ -31,8 +31,7 @@ int32_t TaskSignal::Cancel()
             HILOGE("TaskSignal::Cancel sessionName is empty");
             return CANCEL_ERR;
         }
-        auto ret = Storage::DistributedFile::DistributedFileDaemonManager::GetInstance().
-                CancelCopyTask(sessionName_);
+        auto ret = Storage::DistributedFile::DistributedFileDaemonManager::GetInstance().CancelCopyTask(sessionName_);
         HILOGD("taskSignal.cancel sessionName = %{public}s", sessionName_.c_str());
         if (ret != 0) {
             HILOGI("CancelCopyTask failed, ret = %{public}d", ret);
@@ -50,7 +49,7 @@ bool TaskSignal::IsCanceled()
     return needCancel_.load() || remoteTask_.load();
 }
 
-void TaskSignal::SetTaskSignalListener(TaskSignalListener *signalListener)
+void TaskSignal::SetTaskSignalListener(TaskSignalListener* signalListener)
 {
     if (signalListener_ == nullptr) {
         signalListener_ = std::move(signalListener);
@@ -64,7 +63,7 @@ void TaskSignal::OnCancel()
     }
 }
 
-bool TaskSignal::CheckCancelIfNeed(const std::string &path)
+bool TaskSignal::CheckCancelIfNeed(const std::string& path)
 {
     if (!needCancel_.load()) {
         return false;
@@ -78,7 +77,7 @@ void TaskSignal::MarkRemoteTask()
     remoteTask_.store(true);
 }
 
-void TaskSignal::SetFileInfoOfRemoteTask(const std::string &sessionName, const std::string &filePath)
+void TaskSignal::SetFileInfoOfRemoteTask(const std::string& sessionName, const std::string& filePath)
 {
     HILOGD("SetFileInfoOfRemoteTask sessionName = %{public}s", sessionName.c_str());
     sessionName_ = sessionName;

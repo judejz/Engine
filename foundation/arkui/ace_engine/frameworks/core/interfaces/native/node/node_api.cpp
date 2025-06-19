@@ -145,10 +145,7 @@ const ArkUIStateModifier* GetUIStateModifier()
 
 const CJUIStateModifier* GetCJUIStateModifier()
 {
-    static const CJUIStateModifier modifier = {
-        GetUIState,
-        SetSupportedUIState
-    };
+    static const CJUIStateModifier modifier = { GetUIState, SetSupportedUIState };
     return &modifier;
 }
 } // namespace NodeModifier
@@ -1061,8 +1058,8 @@ void NotifyResetComponentAsyncEvent(ArkUINodeHandle node, ArkUIEventSubKind kind
         }
         case ARKUI_CALENDAR_PICKER: {
             // calendar picker event type.
-            if (subKind >= sizeof(CALENDAR_PICKER_NODE_RESET_ASYNC_EVENT_HANDLERS) / sizeof(
-                ResetComponentAsyncEventHandler)) {
+            if (subKind >=
+                sizeof(CALENDAR_PICKER_NODE_RESET_ASYNC_EVENT_HANDLERS) / sizeof(ResetComponentAsyncEventHandler)) {
                 TAG_LOGE(
                     AceLogTag::ACE_NATIVE_NODE, "NotifyResetComponentAsyncEvent kind:%{public}d NOT IMPLEMENT", kind);
                 return;
@@ -1153,8 +1150,8 @@ void NotifyResetComponentAsyncEvent(ArkUINodeHandle node, ArkUIEventSubKind kind
         }
         case ARKUI_ALPHABET_INDEXER: {
             // alphabet indexer event type.
-            if (subKind >= sizeof(ALPHABET_INDEXER_NODE_RESET_ASYNC_EVENT_HANDLERS) / sizeof(
-                ResetComponentAsyncEventHandler)) {
+            if (subKind >=
+                sizeof(ALPHABET_INDEXER_NODE_RESET_ASYNC_EVENT_HANDLERS) / sizeof(ResetComponentAsyncEventHandler)) {
                 TAG_LOGE(
                     AceLogTag::ACE_NATIVE_NODE, "NotifyResetComponentAsyncEvent kind:%{public}d NOT IMPLEMENT", kind);
                 return;
@@ -1261,7 +1258,7 @@ void SetVsyncCallback(ArkUIVMContext vmContext, ArkUIPipelineContext pipelineCon
 {
     static int vsyncCount = 1;
     auto vsync = [vmContext, callbackId]() {
-        ArkUIEventCallbackArg args[] = { {.i32 =vsyncCount++ } };
+        ArkUIEventCallbackArg args[] = { { .i32 = vsyncCount++ } };
         ArkUIAPICallbackMethod* cbs = GetArkUIAPICallbackMethod();
         CHECK_NULL_VOID(vmContext);
         CHECK_NULL_VOID(cbs);
@@ -1353,7 +1350,7 @@ ArkUI_Int32 UnregisterCustomNodeEvent(ArkUINodeHandle node, ArkUI_Int32 eventTyp
     auto companion = ViewModel::GetCompanion(node);
     CHECK_NULL_RETURN(companion, -1);
     auto originEventType = static_cast<uint32_t>(companion->GetFlags());
-    //check is Contains
+    // check is Contains
     if ((originEventType & static_cast<uint32_t>(eventType)) != static_cast<uint32_t>(eventType)) {
         return -1;
     }
@@ -1477,25 +1474,22 @@ void GetLayoutConstraint(ArkUINodeHandle node, ArkUI_Int32* value)
     CHECK_NULL_VOID(frameNode);
     auto layoutConstraint = frameNode->GetLayoutProperty()->GetContentLayoutConstraint();
     if (layoutConstraint.has_value()) {
-        //min
+        // min
         value[0] = static_cast<ArkUI_Int32>(layoutConstraint.value().minSize.Width());
-        //min
+        // min
         value[1] = static_cast<ArkUI_Int32>(layoutConstraint.value().minSize.Height());
         //.max
         value[2] = static_cast<ArkUI_Int32>(layoutConstraint.value().maxSize.Width());
         //.max
         value[3] = static_cast<ArkUI_Int32>(layoutConstraint.value().maxSize.Height());
-        //percentReference
+        // percentReference
         value[4] = static_cast<ArkUI_Int32>(layoutConstraint.value().percentReference.Width());
-        //percentReference
+        // percentReference
         value[5] = static_cast<ArkUI_Int32>(layoutConstraint.value().percentReference.Height());
     }
 }
 
-
-
-ArkUI_Int32 GetNavigationId(
-    ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
+ArkUI_Int32 GetNavigationId(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
 {
     auto navDesInfo = GetNavDestinationInfoByNode(node);
     CHECK_NULL_RETURN(navDesInfo, ERROR_CODE_NATIVE_IMPL_GET_INFO_FAILED);
@@ -1503,8 +1497,7 @@ ArkUI_Int32 GetNavigationId(
     return WriteStringToBuffer(navigationId, buffer, bufferSize, writeLen);
 }
 
-ArkUI_Int32 GetNavDestinationName(
-    ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
+ArkUI_Int32 GetNavDestinationName(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
 {
     auto navDesInfo = GetNavDestinationInfoByNode(node);
     CHECK_NULL_RETURN(navDesInfo, ERROR_CODE_NATIVE_IMPL_GET_INFO_FAILED);
@@ -1532,8 +1525,7 @@ ArkUI_Int32 GetNavDesNameByIndex(
     return WriteStringToBuffer(name, buffer, bufferSize, writeLen);
 }
 
-ArkUI_Int32 GetNavDestinationId(
-    ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
+ArkUI_Int32 GetNavDestinationId(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
 {
     auto navDesInfo = GetNavDestinationInfoByNode(node);
     CHECK_NULL_RETURN(navDesInfo, ERROR_CODE_NATIVE_IMPL_GET_INFO_FAILED);
@@ -1569,8 +1561,7 @@ ArkUI_Int32 GetRouterPageIndex(ArkUINodeHandle node)
     return routerInfo->index;
 }
 
-ArkUI_Int32 GetRouterPageName(
-    ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
+ArkUI_Int32 GetRouterPageName(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
 {
     auto routerInfo = GetRouterPageInfoByNode(node);
     CHECK_NULL_RETURN(routerInfo, ERROR_CODE_NATIVE_IMPL_GET_INFO_FAILED);
@@ -1578,8 +1569,7 @@ ArkUI_Int32 GetRouterPageName(
     return WriteStringToBuffer(name, buffer, bufferSize, writeLen);
 }
 
-ArkUI_Int32 GetRouterPagePath(
-    ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
+ArkUI_Int32 GetRouterPagePath(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
 {
     auto routerInfo = GetRouterPageInfoByNode(node);
     CHECK_NULL_RETURN(routerInfo, ERROR_CODE_NATIVE_IMPL_GET_INFO_FAILED);
@@ -1594,8 +1584,7 @@ ArkUI_Int32 GetRouterPageState(ArkUINodeHandle node)
     return static_cast<int32_t>(routerInfo->state);
 }
 
-ArkUI_Int32 GetRouterPageId(
-    ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
+ArkUI_Int32 GetRouterPageId(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
 {
     auto routerInfo = GetRouterPageInfoByNode(node);
     CHECK_NULL_RETURN(routerInfo, ERROR_CODE_NATIVE_IMPL_GET_INFO_FAILED);
@@ -1786,26 +1775,11 @@ ArkUI_Int32 RegisterOnWillDismissWithUserData(
 
 const ArkUIDialogAPI* GetDialogAPI()
 {
-    static const ArkUIDialogAPI dialogImpl = {
-        CreateDialog,
-        DisposeDialog,
-        SetDialogContent,
-        RemoveDialogContent,
-        SetDialogContentAlignment,
-        ResetDialogContentAlignment,
-        SetDialogModalMode,
-        SetDialogAutoCancel,
-        SetDialogMask,
-        SetDialogBackgroundColor,
-        SetDialogCornerRadius,
-        SetDialogGridColumnCount,
-        EnableDialogCustomStyle,
-        EnableDialogCustomAnimation,
-        ShowDialog,
-        CloseDialog,
-        RegisterOnWillDialogDismiss,
-        RegisterOnWillDismissWithUserData
-    };
+    static const ArkUIDialogAPI dialogImpl = { CreateDialog, DisposeDialog, SetDialogContent, RemoveDialogContent,
+        SetDialogContentAlignment, ResetDialogContentAlignment, SetDialogModalMode, SetDialogAutoCancel, SetDialogMask,
+        SetDialogBackgroundColor, SetDialogCornerRadius, SetDialogGridColumnCount, EnableDialogCustomStyle,
+        EnableDialogCustomAnimation, ShowDialog, CloseDialog, RegisterOnWillDialogDismiss,
+        RegisterOnWillDismissWithUserData };
     return &dialogImpl;
 }
 
@@ -2135,9 +2109,8 @@ const CJUINavigation* GetCJUINavigationAPI()
 
 const CJUIGraphicsAPI* GetCJUIGraphicsAPI()
 {
-    static const CJUIGraphicsAPI api = {
-        ARKUI_NODE_GRAPHICS_API_VERSION, SetCallbackMethod, GetCanvasAPI, GetPaintAPI, GetFontAPI
-    };
+    static const CJUIGraphicsAPI api = { ARKUI_NODE_GRAPHICS_API_VERSION, SetCallbackMethod, GetCanvasAPI, GetPaintAPI,
+        GetFontAPI };
     return &api;
 }
 
@@ -2186,14 +2159,14 @@ const CJUIExtendedNodeAPI* GetCJUIExtendedAPI()
         DrawNode,
         SetAttachNodePtr,
         GetAttachNodePtr,
-        SetMeasureWidth, // setMeasureWidth
-        GetMeasureWidth, // getMeasureWidth
+        SetMeasureWidth,  // setMeasureWidth
+        GetMeasureWidth,  // getMeasureWidth
         SetMeasureHeight, // setMeasureHeight
         GetMeasureHeight, // getMeasureHeight
-        SetX, // setX
-        SetY, // setY
-        GetX, // getX
-        GetY, // getY
+        SetX,             // setX
+        SetY,             // setY
+        GetX,             // getX
+        GetY,             // getY
         GetLayoutConstraint,
         SetAlignment,
         GetAlignment,
@@ -2214,14 +2187,14 @@ const CJUIExtendedNodeAPI* GetCJUIExtendedAPI()
 
 CJUIFullNodeAPI fullCJUIApi {
     SetCallbackMethod,
-    GetCJUIBasicAPI,            // BasicAPI
-    GetCJUINodeModifiers,       // NodeModifiers
-    GetCJUIAnimationAPI,        // Animation
-    GetCJUINavigationAPI,       // Navigation
-    GetCJUIGraphicsAPI,         // Graphics
+    GetCJUIBasicAPI,      // BasicAPI
+    GetCJUINodeModifiers, // NodeModifiers
+    GetCJUIAnimationAPI,  // Animation
+    GetCJUINavigationAPI, // Navigation
+    GetCJUIGraphicsAPI,   // Graphics
     GetCJUIDialogAPI,
-    GetCJUIExtendedAPI,         // Extended
-    NodeAdapter::GetCJUINodeAdapterAPI,         // adapter.
+    GetCJUIExtendedAPI,                 // Extended
+    NodeAdapter::GetCJUINodeAdapterAPI, // adapter.
 };
 } // namespace
 
@@ -2332,15 +2305,15 @@ __attribute__((constructor)) static void provideEntryPoint(void)
 #ifdef WINDOWS_PLATFORM
     // mingw has no setenv :(.
     static char entryPointString[64];
-    if (snprintf_s(entryPointString, sizeof entryPointString, sizeof entryPointString - 1,
-        "__LIBACE_ENTRY_POINT=%llx", static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(&GetArkUIAPI))) < 0) {
+    if (snprintf_s(entryPointString, sizeof entryPointString, sizeof entryPointString - 1, "__LIBACE_ENTRY_POINT=%llx",
+            static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(&GetArkUIAPI))) < 0) {
         return;
     }
     putenv(entryPointString);
 #else
     char entryPointString[64];
-    if (snprintf_s(entryPointString, sizeof entryPointString, sizeof entryPointString - 1,
-        "%llx", static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(&GetArkUIAPI))) < 0) {
+    if (snprintf_s(entryPointString, sizeof entryPointString, sizeof entryPointString - 1, "%llx",
+            static_cast<unsigned long long>(reinterpret_cast<uintptr_t>(&GetArkUIAPI))) < 0) {
         return;
     }
     setenv("__LIBACE_ENTRY_POINT", entryPointString, 1);

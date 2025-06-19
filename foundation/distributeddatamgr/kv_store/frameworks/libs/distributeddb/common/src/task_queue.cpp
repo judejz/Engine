@@ -16,14 +16,11 @@
 #include "task_queue.h"
 
 namespace DistributedDB {
-TaskQueue::TaskQueue(bool lockable)
-    :lockable_(lockable)
-{}
+TaskQueue::TaskQueue(bool lockable) : lockable_(lockable) {}
 
-TaskQueue::~TaskQueue()
-{}
+TaskQueue::~TaskQueue() {}
 
-void TaskQueue::PutTask(const Task &task)
+void TaskQueue::PutTask(const Task& task)
 {
     if (!task) {
         return;

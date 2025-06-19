@@ -24,7 +24,7 @@ using namespace std;
 namespace OHOS {
 namespace AudioStandard {
 AudioSpatializationStateChangeListenerProxy::AudioSpatializationStateChangeListenerProxy(
-    const sptr<IRemoteObject> &impl)
+    const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardSpatializationStateChangeListener>(impl)
 {
     AUDIO_DEBUG_LOG("AudioSpatializationStateChangeListenerProxy:Instances create");
@@ -36,7 +36,7 @@ AudioSpatializationStateChangeListenerProxy::~AudioSpatializationStateChangeList
 }
 
 void AudioSpatializationStateChangeListenerProxy::OnSpatializationStateChange(
-    const AudioSpatializationState &spatializationState)
+    const AudioSpatializationState& spatializationState)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -61,7 +61,7 @@ void AudioSpatializationStateChangeListenerProxy::OnSpatializationStateChange(
 }
 
 AudioSpatializationStateChangeListenerCallback::AudioSpatializationStateChangeListenerCallback(
-    const sptr<IStandardSpatializationStateChangeListener> &listener)
+    const sptr<IStandardSpatializationStateChangeListener>& listener)
     : listener_(listener)
 {
     AUDIO_DEBUG_LOG("AudioSpatializationStateChangeListenerCallback: Instance create");
@@ -73,7 +73,7 @@ AudioSpatializationStateChangeListenerCallback::~AudioSpatializationStateChangeL
 }
 
 void AudioSpatializationStateChangeListenerCallback::OnSpatializationStateChange(
-    const AudioSpatializationState &spatializationState)
+    const AudioSpatializationState& spatializationState)
 {
     AUDIO_DEBUG_LOG("AudioSpatializationStateChangeListenerCallback OnSpatializationStateChange entered");
     if (listener_ != nullptr) {

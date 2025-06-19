@@ -28,6 +28,6 @@ public:
     ~ScrollProxy() override = default;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLL_BAR_PROXY_SCROLL_PROXY_H

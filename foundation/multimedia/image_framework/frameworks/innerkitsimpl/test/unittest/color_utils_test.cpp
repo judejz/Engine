@@ -72,23 +72,23 @@ public:
 HWTEST_F(ColorUtilsTest, CicpToColorSpaceTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ColorUtilsTest: CicpToColorSpaceTest001 start";
-    ASSERT_EQ(ColorUtils::CicpToColorSpace(CICP_COLORPRIMARIES_SRGB, 0, 0, CICP_FULL_RANGE_LIMIT),
-        ColorManager::SRGB_LIMIT);
+    ASSERT_EQ(
+        ColorUtils::CicpToColorSpace(CICP_COLORPRIMARIES_SRGB, 0, 0, CICP_FULL_RANGE_LIMIT), ColorManager::SRGB_LIMIT);
     ASSERT_EQ(ColorUtils::CicpToColorSpace(CICP_COLORPRIMARIES_P3_D65, CICP_TRANSFER_PQ, 0, CICP_FULL_RANGE_LIMIT),
         ColorManager::P3_PQ_LIMIT);
     ASSERT_EQ(ColorUtils::CicpToColorSpace(CICP_COLORPRIMARIES_P3_D65, CICP_TRANSFER_HLG, 0, CICP_FULL_RANGE_LIMIT),
         ColorManager::P3_HLG_LIMIT);
     ASSERT_EQ(ColorUtils::CicpToColorSpace(CICP_COLORPRIMARIES_P3_D65, CICP_TRANSFER_SRGB, 0, CICP_FULL_RANGE_LIMIT),
         ColorManager::DISPLAY_P3_LIMIT);
-    ASSERT_EQ(ColorUtils::CicpToColorSpace(CICP_COLORPRIMARIES_P3_D65, CICP_TRANSFER_UNKNOWN, 0, 0),
-        ColorManager::NONE);
+    ASSERT_EQ(
+        ColorUtils::CicpToColorSpace(CICP_COLORPRIMARIES_P3_D65, CICP_TRANSFER_UNKNOWN, 0, 0), ColorManager::NONE);
 
     ASSERT_EQ(ColorUtils::CicpToColorSpace(CICP_COLORPRIMARIES_BT2020, CICP_TRANSFER_PQ, 0, CICP_FULL_RANGE_LIMIT),
         ColorManager::BT2020_PQ_LIMIT);
     ASSERT_EQ(ColorUtils::CicpToColorSpace(CICP_COLORPRIMARIES_BT2020, CICP_TRANSFER_HLG, 0, CICP_FULL_RANGE_LIMIT),
         ColorManager::BT2020_HLG_LIMIT);
-    ASSERT_EQ(ColorUtils::CicpToColorSpace(CICP_COLORPRIMARIES_BT2020, CICP_TRANSFER_UNKNOWN, 0, 0),
-        ColorManager::NONE);
+    ASSERT_EQ(
+        ColorUtils::CicpToColorSpace(CICP_COLORPRIMARIES_BT2020, CICP_TRANSFER_UNKNOWN, 0, 0), ColorManager::NONE);
 
     ASSERT_EQ(ColorUtils::CicpToColorSpace(CICP_COLORPRIMARIES_BT601_N, 0, 0, CICP_FULL_RANGE_LIMIT),
         ColorManager::BT601_SMPTE_C_LIMIT);
@@ -123,5 +123,5 @@ HWTEST_F(ColorUtilsTest, ColorSpaceGetCicpTest001, TestSize.Level3)
     ColorUtils::ColorSpaceGetCicp(ColorManager::ColorSpaceName::BT2020_PQ_LIMIT, primaries, transfer, matrix, range);
     GTEST_LOG_(INFO) << "ColorUtilsTest: ColorSpaceGetCicpTest001 end";
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

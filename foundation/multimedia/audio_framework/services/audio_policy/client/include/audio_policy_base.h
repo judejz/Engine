@@ -33,7 +33,6 @@ using InternalAudioCapturerOptions = AudioCapturerOptions;
 
 class IAudioPolicy : public IRemoteBroker {
 public:
-
     virtual int32_t GetMaxVolumeLevel(AudioVolumeType volumeType) = 0;
 
     virtual int32_t GetMinVolumeLevel(AudioVolumeType volumeType) = 0;
@@ -64,8 +63,8 @@ public:
 
     virtual int32_t SetDeviceActive(InternalDeviceType deviceType, bool active) = 0;
 
-    virtual int32_t NotifyCapturerAdded(AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo,
-        uint32_t sessionId) = 0;
+    virtual int32_t NotifyCapturerAdded(
+        AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo, uint32_t sessionId) = 0;
 
     virtual bool IsDeviceActive(InternalDeviceType deviceType) = 0;
 
@@ -101,66 +100,66 @@ public:
 
     virtual AudioScene GetAudioScene() = 0;
 
-    virtual int32_t ActivateAudioSession(const AudioSessionStrategy &strategy) = 0;
+    virtual int32_t ActivateAudioSession(const AudioSessionStrategy& strategy) = 0;
 
     virtual int32_t DeactivateAudioSession() = 0;
 
     virtual bool IsAudioSessionActivated() = 0;
 
-    virtual int32_t SetAudioInterruptCallback(const uint32_t sessionID, const sptr<IRemoteObject> &object,
+    virtual int32_t SetAudioInterruptCallback(const uint32_t sessionID, const sptr<IRemoteObject>& object,
         const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
 
-    virtual int32_t UnsetAudioInterruptCallback(const uint32_t sessionID,
-        const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
+    virtual int32_t UnsetAudioInterruptCallback(
+        const uint32_t sessionID, const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
 
-    virtual int32_t ActivateAudioInterrupt(const AudioInterrupt &audioInterrupt,
-        const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
+    virtual int32_t ActivateAudioInterrupt(
+        const AudioInterrupt& audioInterrupt, const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
 
-    virtual int32_t DeactivateAudioInterrupt(const AudioInterrupt &audioInterrupt,
-        const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
+    virtual int32_t DeactivateAudioInterrupt(
+        const AudioInterrupt& audioInterrupt, const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
 
-    virtual int32_t SetAudioManagerInterruptCallback(const int32_t clientId, const sptr<IRemoteObject> &object) = 0;
+    virtual int32_t SetAudioManagerInterruptCallback(const int32_t clientId, const sptr<IRemoteObject>& object) = 0;
 
     virtual int32_t UnsetAudioManagerInterruptCallback(const int32_t clientId) = 0;
 
-    virtual int32_t RequestAudioFocus(const int32_t clientId, const AudioInterrupt &audioInterrupt) = 0;
+    virtual int32_t RequestAudioFocus(const int32_t clientId, const AudioInterrupt& audioInterrupt) = 0;
 
-    virtual int32_t AbandonAudioFocus(const int32_t clientId, const AudioInterrupt &audioInterrupt) = 0;
+    virtual int32_t AbandonAudioFocus(const int32_t clientId, const AudioInterrupt& audioInterrupt) = 0;
 
     virtual AudioStreamType GetStreamInFocus(const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
 
-    virtual int32_t GetSessionInfoInFocus(AudioInterrupt &audioInterrupt,
-        const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
+    virtual int32_t GetSessionInfoInFocus(
+        AudioInterrupt& audioInterrupt, const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
 
-    virtual bool CheckRecordingCreate(uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid,
-        SourceType sourceType = SOURCE_TYPE_MIC) = 0;
+    virtual bool CheckRecordingCreate(
+        uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, SourceType sourceType = SOURCE_TYPE_MIC) = 0;
 
-    virtual bool CheckRecordingStateChange(uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid,
-        AudioPermissionState state) = 0;
+    virtual bool CheckRecordingStateChange(
+        uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, AudioPermissionState state) = 0;
 
-    virtual int32_t ReconfigureAudioChannel(const uint32_t &count, DeviceType deviceType) = 0;
+    virtual int32_t ReconfigureAudioChannel(const uint32_t& count, DeviceType deviceType) = 0;
 
     virtual int32_t GetAudioLatencyFromXml() = 0;
 
     virtual uint32_t GetSinkLatencyFromXml() = 0;
 
-    virtual int32_t GetPreferredOutputStreamType(AudioRendererInfo &rendererInfo) = 0;
+    virtual int32_t GetPreferredOutputStreamType(AudioRendererInfo& rendererInfo) = 0;
 
-    virtual int32_t GetPreferredInputStreamType(AudioCapturerInfo &capturerInfo) = 0;
+    virtual int32_t GetPreferredInputStreamType(AudioCapturerInfo& capturerInfo) = 0;
 
-    virtual int32_t RegisterTracker(AudioMode &mode,
-        AudioStreamChangeInfo &streamChangeInfo, const sptr<IRemoteObject> &object) = 0;
+    virtual int32_t RegisterTracker(
+        AudioMode& mode, AudioStreamChangeInfo& streamChangeInfo, const sptr<IRemoteObject>& object) = 0;
 
-    virtual int32_t UpdateTracker(AudioMode &mode, AudioStreamChangeInfo &streamChangeInfo) = 0;
+    virtual int32_t UpdateTracker(AudioMode& mode, AudioStreamChangeInfo& streamChangeInfo) = 0;
 
     virtual int32_t GetCurrentRendererChangeInfos(
-        std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos) = 0;
+        std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos) = 0;
 
     virtual int32_t GetCurrentCapturerChangeInfos(
-        std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos) = 0;
+        std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos) = 0;
 
-    virtual int32_t UpdateStreamState(const int32_t clientUid, StreamSetState streamSetState,
-                                            StreamUsage streamUsage) = 0;
+    virtual int32_t UpdateStreamState(
+        const int32_t clientUid, StreamSetState streamSetState, StreamUsage streamUsage) = 0;
 
     virtual int32_t SelectOutputDevice(sptr<AudioRendererFilter> audioRendererFilter,
         std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptors) = 0;
@@ -170,26 +169,26 @@ public:
     virtual int32_t SelectInputDevice(sptr<AudioCapturerFilter> audioCapturerFilter,
         std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptors) = 0;
 
-    virtual int32_t GetVolumeGroupInfos(std::string networkId, std::vector<sptr<VolumeGroupInfo>> &infos) = 0;
+    virtual int32_t GetVolumeGroupInfos(std::string networkId, std::vector<sptr<VolumeGroupInfo>>& infos) = 0;
 
-    virtual int32_t GetNetworkIdByGroupId(int32_t groupId, std::string &networkId) = 0;
+    virtual int32_t GetNetworkIdByGroupId(int32_t groupId, std::string& networkId) = 0;
 
-    virtual bool IsAudioRendererLowLatencySupported(const AudioStreamInfo &audioStreamInfo) = 0;
+    virtual bool IsAudioRendererLowLatencySupported(const AudioStreamInfo& audioStreamInfo) = 0;
 
     virtual std::vector<sptr<AudioDeviceDescriptor>> GetPreferredOutputDeviceDescriptors(
-        AudioRendererInfo &rendererInfo) = 0;
+        AudioRendererInfo& rendererInfo) = 0;
 
     virtual std::vector<sptr<AudioDeviceDescriptor>> GetPreferredInputDeviceDescriptors(
-        AudioCapturerInfo &captureInfo) = 0;
+        AudioCapturerInfo& captureInfo) = 0;
 
-    virtual int32_t SetClientCallbacksEnable(const CallbackChange &callbackchange, const bool &enable) = 0;
+    virtual int32_t SetClientCallbacksEnable(const CallbackChange& callbackchange, const bool& enable) = 0;
 
-    virtual int32_t GetAudioFocusInfoList(std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList,
+    virtual int32_t GetAudioFocusInfoList(std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList,
         const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
 
-    virtual int32_t SetSystemSoundUri(const std::string &key, const std::string &uri) = 0;
+    virtual int32_t SetSystemSoundUri(const std::string& key, const std::string& uri) = 0;
 
-    virtual std::string GetSystemSoundUri(const std::string &key) = 0;
+    virtual std::string GetSystemSoundUri(const std::string& key) = 0;
 
     virtual float GetMinStreamVolume(void) = 0;
 
@@ -205,34 +204,34 @@ public:
 
     virtual float GetSystemVolumeInDb(AudioVolumeType volumeType, int32_t volumeLevel, DeviceType deviceType) = 0;
 
-    virtual int32_t QueryEffectSceneMode(SupportedEffectConfig &supportedEffectConfig) = 0;
+    virtual int32_t QueryEffectSceneMode(SupportedEffectConfig& supportedEffectConfig) = 0;
 
-    virtual int32_t SetPlaybackCapturerFilterInfos(const AudioPlaybackCaptureConfig &config, uint32_t appTokenId) = 0;
+    virtual int32_t SetPlaybackCapturerFilterInfos(const AudioPlaybackCaptureConfig& config, uint32_t appTokenId) = 0;
 
     virtual int32_t SetCaptureSilentState(bool state) = 0;
 
-    virtual int32_t GetHardwareOutputSamplingRate(const sptr<AudioDeviceDescriptor> &desc) = 0;
+    virtual int32_t GetHardwareOutputSamplingRate(const sptr<AudioDeviceDescriptor>& desc) = 0;
 
     virtual std::vector<sptr<MicrophoneDescriptor>> GetAudioCapturerMicrophoneDescriptors(int32_t sessionId) = 0;
 
     virtual std::vector<sptr<MicrophoneDescriptor>> GetAvailableMicrophones() = 0;
 
-    virtual int32_t SetDeviceAbsVolumeSupported(const std::string &macAddress, const bool support) = 0;
+    virtual int32_t SetDeviceAbsVolumeSupported(const std::string& macAddress, const bool support) = 0;
 
     virtual bool IsAbsVolumeScene() = 0;
 
-    virtual int32_t SetA2dpDeviceVolume(const std::string &macAddress, const int32_t volume, bool updateUi) = 0;
+    virtual int32_t SetA2dpDeviceVolume(const std::string& macAddress, const int32_t volume, bool updateUi) = 0;
 
     virtual std::vector<std::unique_ptr<AudioDeviceDescriptor>> GetAvailableDevices(AudioDeviceUsage usage) = 0;
 
-    virtual int32_t SetAvailableDeviceChangeCallback(const int32_t clientId, const AudioDeviceUsage usage,
-        const sptr<IRemoteObject> &object) = 0;
+    virtual int32_t SetAvailableDeviceChangeCallback(
+        const int32_t clientId, const AudioDeviceUsage usage, const sptr<IRemoteObject>& object) = 0;
 
     virtual int32_t UnsetAvailableDeviceChangeCallback(const int32_t clientId, AudioDeviceUsage usage) = 0;
 
     virtual int32_t ConfigDistributedRoutingRole(const sptr<AudioDeviceDescriptor> descriptor, CastType type) = 0;
 
-    virtual int32_t SetDistributedRoutingRoleCallback(const sptr<IRemoteObject> &object) = 0;
+    virtual int32_t SetDistributedRoutingRoleCallback(const sptr<IRemoteObject>& object) = 0;
 
     virtual int32_t UnsetDistributedRoutingRoleCallback() = 0;
 
@@ -242,8 +241,8 @@ public:
 
     virtual int32_t SetSpatializationEnabled(const bool enable) = 0;
 
-    virtual int32_t SetSpatializationEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice,
-        const bool enable) = 0;
+    virtual int32_t SetSpatializationEnabled(
+        const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable) = 0;
 
     virtual bool IsHeadTrackingEnabled() = 0;
 
@@ -251,8 +250,8 @@ public:
 
     virtual int32_t SetHeadTrackingEnabled(const bool enable) = 0;
 
-    virtual int32_t SetHeadTrackingEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice,
-        const bool enable) = 0;
+    virtual int32_t SetHeadTrackingEnabled(
+        const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable) = 0;
 
     virtual AudioSpatializationState GetSpatializationState(const StreamUsage streamUsage) = 0;
 
@@ -266,22 +265,22 @@ public:
 
     virtual int32_t UpdateSpatialDeviceState(const AudioSpatialDeviceState audioSpatialDeviceState) = 0;
 
-    virtual int32_t RegisterSpatializationStateEventListener(const uint32_t sessionID, const StreamUsage streamUsage,
-        const sptr<IRemoteObject> &object) = 0;
+    virtual int32_t RegisterSpatializationStateEventListener(
+        const uint32_t sessionID, const StreamUsage streamUsage, const sptr<IRemoteObject>& object) = 0;
 
     virtual int32_t UnregisterSpatializationStateEventListener(const uint32_t sessionID) = 0;
 
-    virtual int32_t RegisterPolicyCallbackClient(const sptr<IRemoteObject> &object,
-        const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
+    virtual int32_t RegisterPolicyCallbackClient(
+        const sptr<IRemoteObject>& object, const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
 
-    virtual int32_t CreateAudioInterruptZone(const std::set<int32_t> &pids,
-        const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
+    virtual int32_t CreateAudioInterruptZone(
+        const std::set<int32_t>& pids, const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
 
-    virtual int32_t AddAudioInterruptZonePids(const std::set<int32_t> &pids,
-        const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
+    virtual int32_t AddAudioInterruptZonePids(
+        const std::set<int32_t>& pids, const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
 
-    virtual int32_t RemoveAudioInterruptZonePids(const std::set<int32_t> &pids,
-        const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
+    virtual int32_t RemoveAudioInterruptZonePids(
+        const std::set<int32_t>& pids, const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
 
     virtual int32_t ReleaseAudioInterruptZone(const int32_t zoneID = 0 /* default value: 0 -- local device */) = 0;
 
@@ -291,10 +290,10 @@ public:
 
     virtual ConverterConfig GetConverterConfig() = 0;
 
-    virtual void FetchOutputDeviceForTrack(AudioStreamChangeInfo &streamChangeInfo,
-        const AudioStreamDeviceChangeReasonExt reason) = 0;
+    virtual void FetchOutputDeviceForTrack(
+        AudioStreamChangeInfo& streamChangeInfo, const AudioStreamDeviceChangeReasonExt reason) = 0;
 
-    virtual void FetchInputDeviceForTrack(AudioStreamChangeInfo &streamChangeInfo) = 0;
+    virtual void FetchInputDeviceForTrack(AudioStreamChangeInfo& streamChangeInfo) = 0;
 
     virtual bool IsHighResolutionExist(void) = 0;
 
@@ -308,26 +307,26 @@ public:
 
     virtual int32_t DisableSafeMediaVolume() = 0;
 
-    virtual bool IsHeadTrackingDataRequested(const std::string &macAddress) = 0;
+    virtual bool IsHeadTrackingDataRequested(const std::string& macAddress) = 0;
 
-    virtual int32_t SetAudioDeviceRefinerCallback(const sptr<IRemoteObject> &object) = 0;
+    virtual int32_t SetAudioDeviceRefinerCallback(const sptr<IRemoteObject>& object) = 0;
 
     virtual int32_t UnsetAudioDeviceRefinerCallback() = 0;
 
     virtual int32_t TriggerFetchDevice(AudioStreamDeviceChangeReasonExt reason) = 0;
 
-    virtual int32_t SetAudioConcurrencyCallback(const uint32_t sessionID, const sptr<IRemoteObject> &object) = 0;
+    virtual int32_t SetAudioConcurrencyCallback(const uint32_t sessionID, const sptr<IRemoteObject>& object) = 0;
 
     virtual int32_t UnsetAudioConcurrencyCallback(const uint32_t sessionID) = 0;
 
-    virtual int32_t ActivateAudioConcurrency(const AudioPipeType &pipeType) = 0;
+    virtual int32_t ActivateAudioConcurrency(const AudioPipeType& pipeType) = 0;
 
     virtual int32_t MoveToNewPipe(const uint32_t sessionId, const AudioPipeType pipeType) = 0;
 
-    virtual int32_t InjectInterruption(const std::string networkId, InterruptEvent &event) = 0;
+    virtual int32_t InjectInterruption(const std::string networkId, InterruptEvent& event) = 0;
 
-    virtual int32_t SetDefaultOutputDevice(const DeviceType deviceType, const uint32_t sessionID,
-        const StreamUsage streamUsage, bool isRunning) = 0;
+    virtual int32_t SetDefaultOutputDevice(
+        const DeviceType deviceType, const uint32_t sessionID, const StreamUsage streamUsage, bool isRunning) = 0;
 
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"IAudioPolicy");

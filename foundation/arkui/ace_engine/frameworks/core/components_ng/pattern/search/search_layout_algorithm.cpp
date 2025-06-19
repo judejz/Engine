@@ -73,9 +73,10 @@ void SearchLayoutAlgorithm::CancelImageMeasure(LayoutWrapper* layoutWrapper)
     auto constraint = layoutProperty->GetLayoutConstraint();
     auto searchHeight = CalcSearchHeight(constraint.value(), layoutWrapper);
     auto defaultImageHeight = static_cast<float>(searchTheme->GetIconSize().ConvertToPx());
-    auto imageHeight = static_cast<float>(std::min(layoutProperty->HasCancelButtonUDSize() ?
-        layoutProperty->GetCancelButtonUDSizeValue().ConvertToPx() : defaultImageHeight,
-        searchHeight));
+    auto imageHeight = static_cast<float>(
+        std::min(layoutProperty->HasCancelButtonUDSize() ? layoutProperty->GetCancelButtonUDSizeValue().ConvertToPx()
+                                                         : defaultImageHeight,
+            searchHeight));
     if (cancelImageWrapper->GetHostTag() == V2::SYMBOL_ETS_TAG) {
         imageHeight = CalcSymbolIconHeight(layoutWrapper, CANCEL_IMAGE_INDEX, defaultImageHeight);
     }
@@ -186,8 +187,8 @@ void SearchLayoutAlgorithm::UpdateFontFeature(LayoutWrapper* layoutWrapper)
         textFieldLayoutProperty->UpdateFontFeature(layoutProperty->GetFontFeature().value());
     }
 }
-void SearchLayoutAlgorithm::SetTextFieldLayoutConstraintHeight(LayoutConstraintF& contentConstraint,
-    double textFieldHeight, LayoutWrapper* layoutWrapper)
+void SearchLayoutAlgorithm::SetTextFieldLayoutConstraintHeight(
+    LayoutConstraintF& contentConstraint, double textFieldHeight, LayoutWrapper* layoutWrapper)
 {
     if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)) {
         auto textFieldWrapper = layoutWrapper->GetOrCreateChildByIndex(TEXTFIELD_INDEX);
@@ -218,9 +219,10 @@ void SearchLayoutAlgorithm::ImageMeasure(LayoutWrapper* layoutWrapper)
     auto constraint = layoutProperty->GetLayoutConstraint();
     auto searchHeight = CalcSearchHeight(constraint.value(), layoutWrapper);
     auto defaultImageHeight = searchTheme->GetIconSize().ConvertToPx();
-    auto imageHeight = static_cast<float>(std::min(layoutProperty->HasSearchIconUDSize() ?
-        layoutProperty->GetSearchIconUDSizeValue().ConvertToPx() : defaultImageHeight,
-        searchHeight));
+    auto imageHeight = static_cast<float>(
+        std::min(layoutProperty->HasSearchIconUDSize() ? layoutProperty->GetSearchIconUDSizeValue().ConvertToPx()
+                                                       : defaultImageHeight,
+            searchHeight));
     if (imageWrapper->GetHostTag() == V2::SYMBOL_ETS_TAG) {
         imageHeight = CalcSymbolIconHeight(layoutWrapper, IMAGE_INDEX, defaultImageHeight);
     }
@@ -275,7 +277,7 @@ void SearchLayoutAlgorithm::SearchButtonMeasure(LayoutWrapper* layoutWrapper)
 
     // deal with pixel round
     auto pixelRound = static_cast<uint8_t>(PixelRoundPolicy::FORCE_FLOOR_TOP) |
-                        static_cast<uint8_t>(PixelRoundPolicy::FORCE_CEIL_BOTTOM);
+                      static_cast<uint8_t>(PixelRoundPolicy::FORCE_CEIL_BOTTOM);
     buttonLayoutProperty->UpdatePixelRound(pixelRound);
 
     // compute searchButton width
@@ -392,8 +394,7 @@ void SearchLayoutAlgorithm::SelfMeasure(LayoutWrapper* layoutWrapper)
     geometryNode->SetContentSize(idealSize);
 }
 
-double SearchLayoutAlgorithm::CalcSearchWidth(
-    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
+double SearchLayoutAlgorithm::CalcSearchWidth(const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
 {
     auto searchConstraint = contentConstraint;
     auto idealWidth = contentConstraint.selfIdealSize.Width().value_or(contentConstraint.maxSize.Width());
@@ -410,16 +411,16 @@ double SearchLayoutAlgorithm::CalcSearchWidth(
     }
     searchConstraint.maxSize = maxIdealSize;
     auto searchWidth = (searchConstraint.selfIdealSize.Width().has_value())
-                ? std::min(searchConstraint.selfIdealSize.Width().value(), searchConstraint.maxSize.Width())
-                : std::min(searchConstraint.percentReference.Width(), searchConstraint.maxSize.Width());
+                           ? std::min(searchConstraint.selfIdealSize.Width().value(), searchConstraint.maxSize.Width())
+                           : std::min(searchConstraint.percentReference.Width(), searchConstraint.maxSize.Width());
 
     const auto& calcLayoutConstraint = layoutWrapper->GetLayoutProperty()->GetCalcLayoutConstraint();
     CHECK_NULL_RETURN(calcLayoutConstraint, searchWidth);
     auto hasMinSize = calcLayoutConstraint->minSize->Width().has_value();
     auto hasMaxSize = calcLayoutConstraint->maxSize->Width().has_value();
     auto hasWidth = calcLayoutConstraint->selfIdealSize->Width().has_value();
-    if (hasMinSize && ((hasMaxSize && searchConstraint.minSize.Width() >= searchConstraint.maxSize.Width())
-        || (!hasMaxSize && !hasWidth))) {
+    if (hasMinSize && ((hasMaxSize && searchConstraint.minSize.Width() >= searchConstraint.maxSize.Width()) ||
+                          (!hasMaxSize && !hasWidth))) {
         return searchConstraint.minSize.Width();
     }
     if (hasMinSize) {
@@ -431,8 +432,7 @@ double SearchLayoutAlgorithm::CalcSearchWidth(
     return searchWidth;
 }
 
-double SearchLayoutAlgorithm::CalcSearchHeight(
-    const LayoutConstraintF& constraint, LayoutWrapper* layoutWrapper)
+double SearchLayoutAlgorithm::CalcSearchHeight(const LayoutConstraintF& constraint, LayoutWrapper* layoutWrapper)
 {
     auto layoutProperty = AceType::DynamicCast<SearchLayoutProperty>(layoutWrapper->GetLayoutProperty());
     CHECK_NULL_RETURN(layoutProperty, 0.0);
@@ -460,23 +460,19 @@ double SearchLayoutAlgorithm::CalcSearchHeight(
 
     const auto& calcLayoutConstraint = layoutWrapper->GetLayoutProperty()->GetCalcLayoutConstraint();
     CHECK_NULL_RETURN(calcLayoutConstraint, searchHeightAdapt);
-    auto hasMinSize = calcLayoutConstraint->minSize.has_value() &&
-        calcLayoutConstraint->minSize->Height().has_value();
-    auto hasMaxSize = calcLayoutConstraint->maxSize.has_value() &&
-        calcLayoutConstraint->maxSize->Height().has_value();
-    auto hasHeight = calcLayoutConstraint->selfIdealSize.has_value() &&
-        calcLayoutConstraint->selfIdealSize->Height().has_value();
-    if (hasMinSize && ((hasMaxSize && constraint.minSize.Height() >= constraint.maxSize.Height())
-        || (!hasMaxSize && !hasHeight))) {
+    auto hasMinSize = calcLayoutConstraint->minSize.has_value() && calcLayoutConstraint->minSize->Height().has_value();
+    auto hasMaxSize = calcLayoutConstraint->maxSize.has_value() && calcLayoutConstraint->maxSize->Height().has_value();
+    auto hasHeight =
+        calcLayoutConstraint->selfIdealSize.has_value() && calcLayoutConstraint->selfIdealSize->Height().has_value();
+    if (hasMinSize &&
+        ((hasMaxSize && constraint.minSize.Height() >= constraint.maxSize.Height()) || (!hasMaxSize && !hasHeight))) {
         return constraint.minSize.Height();
     }
     if (hasMinSize) {
-        searchHeightAdapt = std::max(constraint.minSize.Height(),
-            static_cast<float>(searchHeightAdapt));
+        searchHeightAdapt = std::max(constraint.minSize.Height(), static_cast<float>(searchHeightAdapt));
     }
     if (hasMaxSize) {
-        searchHeightAdapt = std::min(constraint.maxSize.Height(),
-            static_cast<float>(searchHeightAdapt));
+        searchHeightAdapt = std::min(constraint.maxSize.Height(), static_cast<float>(searchHeightAdapt));
     }
     return searchHeightAdapt;
 }
@@ -575,7 +571,6 @@ void SearchLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     auto layoutProperty = DynamicCast<SearchLayoutProperty>(layoutWrapper->GetLayoutProperty());
     CHECK_NULL_VOID(layoutProperty);
     auto isRTL = layoutProperty->GetNonAutoLayoutDirection() == TextDirection::RTL;
-    
 
     auto pipeline = host->GetContext();
     CHECK_NULL_VOID(pipeline);
@@ -587,14 +582,12 @@ void SearchLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     auto searchFrameWidth = searchSize.Width();
     auto searchFrameHeight = searchSize.Height();
 
-    LayoutSearchParams params = {
-        .layoutWrapper = layoutWrapper,
+    LayoutSearchParams params = { .layoutWrapper = layoutWrapper,
         .layoutProperty = layoutProperty,
         .searchTheme = searchTheme,
         .searchFrameWidth = searchFrameWidth,
         .searchFrameHeight = searchFrameHeight,
-        .isRTL = isRTL
-    };
+        .isRTL = isRTL };
     LayoutSearchIcon(params);
     LayoutSearchButton(params);
     LayoutDivider(params);
@@ -625,9 +618,9 @@ void SearchLayoutAlgorithm::LayoutSearchIcon(const LayoutSearchParams& params)
     if (Container::LessThanAPIVersion(PlatformVersion::VERSION_TEN)) {
         leftOffset = 0.0f;
     }
-    float iconHorizontalOffset = params.isRTL ?
-        params.searchFrameWidth - searchIconLeftSpace - iconRenderWidth - rightOffset :
-        leftOffset + searchIconLeftSpace + (iconRenderWidth - iconFrameWidth) / 2.0f;
+    float iconHorizontalOffset = params.isRTL
+                                     ? params.searchFrameWidth - searchIconLeftSpace - iconRenderWidth - rightOffset
+                                     : leftOffset + searchIconLeftSpace + (iconRenderWidth - iconFrameWidth) / 2.0f;
 
     auto searchIconConstraint = imageWrapper->GetLayoutProperty()->GetLayoutConstraint();
     auto iconUserHeight =
@@ -709,7 +702,6 @@ void SearchLayoutAlgorithm::LayoutDivider(const LayoutSearchParams& params)
     dividerGeometryNode->SetMarginFrameOffset(dividerOffset);
     dividerWrapper->Layout();
 }
-
 
 void SearchLayoutAlgorithm::LayoutCancelButton(const LayoutSearchParams& params)
 {
@@ -800,13 +792,12 @@ void SearchLayoutAlgorithm::LayoutTextField(const LayoutSearchParams& params)
 
     auto textFieldHorizontalOffset = 0;
     if (params.isRTL) {
-        auto rightOffset = searchIconWidth + searchIconLeftSpace
-            + searchIconRightSpace + padding.right.value_or(0.0f);
-        textFieldHorizontalOffset = hostGeometryNode->GetFrameSize().Width()
-            - rightOffset - textFieldGeometryNode->GetFrameSize().Width();
+        auto rightOffset = searchIconWidth + searchIconLeftSpace + searchIconRightSpace + padding.right.value_or(0.0f);
+        textFieldHorizontalOffset =
+            hostGeometryNode->GetFrameSize().Width() - rightOffset - textFieldGeometryNode->GetFrameSize().Width();
     } else {
-        textFieldHorizontalOffset = searchIconWidth + searchIconLeftSpace
-            + searchIconRightSpace + padding.left.value_or(0.0f);
+        textFieldHorizontalOffset =
+            searchIconWidth + searchIconLeftSpace + searchIconRightSpace + padding.left.value_or(0.0f);
     }
 
     auto textFieldVerticalOffset = (params.searchFrameHeight - textFieldGeometryNode->GetFrameSize().Height()) / 2;

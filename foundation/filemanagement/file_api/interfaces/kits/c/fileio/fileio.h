@@ -21,7 +21,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif /* End of #ifdef __cplusplus */
-int OH_FileIO_GetFileLocation(char *uri, int uriLength, int *location);
+int OH_FileIO_GetFileLocation(char* uri, int uriLength, int* location);
 #ifdef __cplusplus
 }
 #endif /* End of #ifdef __cplusplus */

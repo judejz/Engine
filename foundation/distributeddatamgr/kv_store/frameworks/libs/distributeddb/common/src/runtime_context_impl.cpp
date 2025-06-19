@@ -27,20 +27,10 @@ static std::atomic_uint taskID = 0;
 #endif
 
 RuntimeContextImpl::RuntimeContextImpl()
-    : adapter_(nullptr),
-      communicatorAggregator_(nullptr),
-      mainLoop_(nullptr),
-      currentTimerId_(0),
-      taskPool_(nullptr),
-      taskPoolReportsTimerId_(0),
-      timeTickMonitor_(nullptr),
-      systemApiAdapter_(nullptr),
-      lockStatusObserver_(nullptr),
-      currentSessionId_(1),
-      dbStatusAdapter_(nullptr),
-      subscribeRecorder_(nullptr)
-{
-}
+    : adapter_(nullptr), communicatorAggregator_(nullptr), mainLoop_(nullptr), currentTimerId_(0), taskPool_(nullptr),
+      taskPoolReportsTimerId_(0), timeTickMonitor_(nullptr), systemApiAdapter_(nullptr), lockStatusObserver_(nullptr),
+      currentSessionId_(1), dbStatusAdapter_(nullptr), subscribeRecorder_(nullptr)
+{}
 
 // Destruct the object.
 RuntimeContextImpl::~RuntimeContextImpl()
@@ -71,7 +61,7 @@ RuntimeContextImpl::~RuntimeContextImpl()
 }
 
 // Set the label of this process.
-void RuntimeContextImpl::SetProcessLabel(const std::string &label)
+void RuntimeContextImpl::SetProcessLabel(const std::string& label)
 {
     std::lock_guard<std::mutex> labelLock(labelMutex_);
     processLabel_ = label;
@@ -83,7 +73,7 @@ std::string RuntimeContextImpl::GetProcessLabel() const
     return processLabel_;
 }
 
-int RuntimeContextImpl::SetCommunicatorAdapter(IAdapter *adapter)
+int RuntimeContextImpl::SetCommunicatorAdapter(IAdapter* adapter)
 {
     {
         std::lock_guard<std::mutex> autoLock(communicatorLock_);
@@ -95,13 +85,13 @@ int RuntimeContextImpl::SetCommunicatorAdapter(IAdapter *adapter)
         }
         adapter_ = adapter;
     }
-    ICommunicatorAggregator *communicatorAggregator = nullptr;
+    ICommunicatorAggregator* communicatorAggregator = nullptr;
     GetCommunicatorAggregator(communicatorAggregator);
     autoLaunch_.SetCommunicatorAggregator(communicatorAggregator);
     return E_OK;
 }
 
-int RuntimeContextImpl::GetCommunicatorAggregator(ICommunicatorAggregator *&outAggregator)
+int RuntimeContextImpl::GetCommunicatorAggregator(ICommunicatorAggregator*& outAggregator)
 {
     outAggregator = nullptr;
     const std::shared_ptr<DBStatusAdapter> statusAdapter = GetDBStatusAdapter();
@@ -135,7 +125,7 @@ int RuntimeContextImpl::GetCommunicatorAggregator(ICommunicatorAggregator *&outA
     return errCode;
 }
 
-void RuntimeContextImpl::SetCommunicatorAggregator(ICommunicatorAggregator *inAggregator)
+void RuntimeContextImpl::SetCommunicatorAggregator(ICommunicatorAggregator* inAggregator)
 {
     std::lock_guard<std::mutex> autoLock(communicatorLock_);
     if (communicatorAggregator_ != nullptr) {
@@ -147,7 +137,7 @@ void RuntimeContextImpl::SetCommunicatorAggregator(ICommunicatorAggregator *inAg
     autoLaunch_.SetCommunicatorAggregator(communicatorAggregator_);
 }
 
-int RuntimeContextImpl::GetLocalIdentity(std::string &outTarget)
+int RuntimeContextImpl::GetLocalIdentity(std::string& outTarget)
 {
     std::lock_guard<std::mutex> autoLock(communicatorLock_);
     if (communicatorAggregator_ != nullptr) {
@@ -157,8 +147,8 @@ int RuntimeContextImpl::GetLocalIdentity(std::string &outTarget)
 }
 
 // Add and start a timer.
-int RuntimeContextImpl::SetTimer(int milliSeconds, const TimerAction &action,
-    const TimerFinalizer &finalizer, TimerId &timerId)
+int RuntimeContextImpl::SetTimer(
+    int milliSeconds, const TimerAction& action, const TimerFinalizer& finalizer, TimerId& timerId)
 {
     timerId = 0;
     if ((milliSeconds < 0) || !action) {
@@ -168,14 +158,14 @@ int RuntimeContextImpl::SetTimer(int milliSeconds, const TimerAction &action,
     if (errCode != -E_NOT_SUPPORT) {
         return errCode;
     }
-    IEventLoop *loop = nullptr;
+    IEventLoop* loop = nullptr;
     errCode = PrepareLoop(loop);
     if (errCode != E_OK) {
         LOGE("SetTimer(), prepare loop failed.");
         return errCode;
     }
 
-    IEvent *evTimer = IEvent::CreateEvent(milliSeconds, errCode);
+    IEvent* evTimer = IEvent::CreateEvent(milliSeconds, errCode);
     if (evTimer == nullptr) {
         loop->DecObjRef(loop);
         loop = nullptr;
@@ -191,7 +181,8 @@ int RuntimeContextImpl::SetTimer(int milliSeconds, const TimerAction &action,
         return errCode;
     }
 
-    evTimer->SetAction([this, timerId, action](EventsMask revents) -> int {
+    evTimer->SetAction(
+        [this, timerId, action](EventsMask revents) -> int {
             int errCodeInner = action(timerId);
             if (errCodeInner != E_OK) {
                 RemoveTimer(timerId, false);
@@ -228,7 +219,7 @@ int RuntimeContextImpl::ModifyTimer(TimerId timerId, int milliSeconds)
         return -E_NO_SUCH_ENTRY;
     }
 
-    IEvent *evTimer = iter->second;
+    IEvent* evTimer = iter->second;
     if (evTimer == nullptr) {
         return -E_INTERNAL_ERROR;
     }
@@ -239,7 +230,7 @@ int RuntimeContextImpl::ModifyTimer(TimerId timerId, int milliSeconds)
 void RuntimeContextImpl::RemoveTimer(TimerId timerId, bool wait)
 {
     RemoveTimerByThreadPool(timerId, wait);
-    IEvent *evTimer = nullptr;
+    IEvent* evTimer = nullptr;
     {
         std::lock_guard<std::mutex> autoLock(timersLock_);
         auto iter = timers_.find(timerId);
@@ -258,7 +249,7 @@ void RuntimeContextImpl::RemoveTimer(TimerId timerId, bool wait)
 }
 
 // Task interfaces.
-int RuntimeContextImpl::ScheduleTask(const TaskAction &task)
+int RuntimeContextImpl::ScheduleTask(const TaskAction& task)
 {
     if (ScheduleTaskByThreadPool(task) == E_OK) {
         return E_OK;
@@ -281,8 +272,7 @@ int RuntimeContextImpl::ScheduleTask(const TaskAction &task)
 #endif
 }
 
-int RuntimeContextImpl::ScheduleQueuedTask(const std::string &queueTag,
-    const TaskAction &task)
+int RuntimeContextImpl::ScheduleQueuedTask(const std::string& queueTag, const TaskAction& task)
 {
     if (ScheduleTaskByThreadPool(task) == E_OK) {
         return E_OK;
@@ -305,7 +295,7 @@ int RuntimeContextImpl::ScheduleQueuedTask(const std::string &queueTag,
 #endif
 }
 
-void RuntimeContextImpl::ShrinkMemory(const std::string &description)
+void RuntimeContextImpl::ShrinkMemory(const std::string& description)
 {
     std::lock_guard<std::mutex> autoLock(taskLock_);
     if (taskPool_ != nullptr) {
@@ -313,8 +303,8 @@ void RuntimeContextImpl::ShrinkMemory(const std::string &description)
     }
 }
 
-NotificationChain::Listener *RuntimeContextImpl::RegisterTimeChangedLister(const TimeChangedAction &action,
-    const TimeFinalizeAction &finalize, int &errCode)
+NotificationChain::Listener* RuntimeContextImpl::RegisterTimeChangedLister(
+    const TimeChangedAction& action, const TimeFinalizeAction& finalize, int& errCode)
 {
     std::lock_guard<std::mutex> autoLock(timeTickMonitorLock_);
     if (timeTickMonitor_ == nullptr) {
@@ -330,7 +320,7 @@ NotificationChain::Listener *RuntimeContextImpl::RegisterTimeChangedLister(const
     return timeTickMonitor_->RegisterTimeChangedLister(action, finalize, errCode);
 }
 
-int RuntimeContextImpl::PrepareLoop(IEventLoop *&loop)
+int RuntimeContextImpl::PrepareLoop(IEventLoop*& loop)
 {
     std::lock_guard<std::mutex> autoLock(loopLock_);
     if (mainLoop_ != nullptr) {
@@ -347,9 +337,9 @@ int RuntimeContextImpl::PrepareLoop(IEventLoop *&loop)
 
     loop->IncObjRef(loop); // ref 1 owned by thread.
     std::thread loopThread([loop]() {
-            loop->Run();
-            loop->DecObjRef(loop); // ref 1 dropped by thread.
-        });
+        loop->Run();
+        loop->DecObjRef(loop); // ref 1 dropped by thread.
+    });
     loopThread.detach();
 
     mainLoop_ = loop;
@@ -364,7 +354,7 @@ int RuntimeContextImpl::PrepareTaskPool()
     }
 
     int errCode = E_OK;
-    TaskPool *taskPool = TaskPool::Create(MAX_TP_THREADS, MIN_TP_THREADS, errCode);
+    TaskPool* taskPool = TaskPool::Create(MAX_TP_THREADS, MIN_TP_THREADS, errCode);
     if (taskPool == nullptr) {
         return errCode;
     }
@@ -379,7 +369,7 @@ int RuntimeContextImpl::PrepareTaskPool()
     return E_OK;
 }
 
-int RuntimeContextImpl::AllocTimerId(IEvent *evTimer, TimerId &timerId)
+int RuntimeContextImpl::AllocTimerId(IEvent* evTimer, TimerId& timerId)
 {
     std::lock_guard<std::mutex> autoLock(timersLock_);
     TimerId startId = currentTimerId_;
@@ -396,7 +386,7 @@ int RuntimeContextImpl::AllocTimerId(IEvent *evTimer, TimerId &timerId)
     return -E_OUT_OF_IDS;
 }
 
-int RuntimeContextImpl::SetPermissionCheckCallback(const PermissionCheckCallback &callback)
+int RuntimeContextImpl::SetPermissionCheckCallback(const PermissionCheckCallback& callback)
 {
     std::unique_lock<std::shared_mutex> writeLock(permissionCheckCallbackMutex_);
     permissionCheckCallback_ = callback;
@@ -404,7 +394,7 @@ int RuntimeContextImpl::SetPermissionCheckCallback(const PermissionCheckCallback
     return E_OK;
 }
 
-int RuntimeContextImpl::SetPermissionCheckCallback(const PermissionCheckCallbackV2 &callback)
+int RuntimeContextImpl::SetPermissionCheckCallback(const PermissionCheckCallbackV2& callback)
 {
     std::unique_lock<std::shared_mutex> writeLock(permissionCheckCallbackMutex_);
     permissionCheckCallbackV2_ = callback;
@@ -412,7 +402,7 @@ int RuntimeContextImpl::SetPermissionCheckCallback(const PermissionCheckCallback
     return E_OK;
 }
 
-int RuntimeContextImpl::SetPermissionCheckCallback(const PermissionCheckCallbackV3 &callback)
+int RuntimeContextImpl::SetPermissionCheckCallback(const PermissionCheckCallbackV3& callback)
 {
     std::unique_lock<std::shared_mutex> writeLock(permissionCheckCallbackMutex_);
     permissionCheckCallbackV3_ = callback;
@@ -420,7 +410,7 @@ int RuntimeContextImpl::SetPermissionCheckCallback(const PermissionCheckCallback
     return E_OK;
 }
 
-int RuntimeContextImpl::RunPermissionCheck(const PermissionCheckParam &param, uint8_t flag) const
+int RuntimeContextImpl::RunPermissionCheck(const PermissionCheckParam& param, uint8_t flag) const
 {
     bool checkResult = false;
     std::shared_lock<std::shared_mutex> autoLock(permissionCheckCallbackMutex_);
@@ -439,31 +429,31 @@ int RuntimeContextImpl::RunPermissionCheck(const PermissionCheckParam &param, ui
     return -E_NOT_PERMIT;
 }
 
-int RuntimeContextImpl::EnableKvStoreAutoLaunch(const KvDBProperties &properties, AutoLaunchNotifier notifier,
-    const AutoLaunchOption &option)
+int RuntimeContextImpl::EnableKvStoreAutoLaunch(
+    const KvDBProperties& properties, AutoLaunchNotifier notifier, const AutoLaunchOption& option)
 {
     return autoLaunch_.EnableKvStoreAutoLaunch(properties, notifier, option);
 }
 
-int RuntimeContextImpl::DisableKvStoreAutoLaunch(const std::string &normalIdentifier,
-    const std::string &dualTupleIdentifier, const std::string &userId)
+int RuntimeContextImpl::DisableKvStoreAutoLaunch(
+    const std::string& normalIdentifier, const std::string& dualTupleIdentifier, const std::string& userId)
 {
     return autoLaunch_.DisableKvStoreAutoLaunch(normalIdentifier, dualTupleIdentifier, userId);
 }
 
-void RuntimeContextImpl::GetAutoLaunchSyncDevices(const std::string &identifier,
-    std::vector<std::string> &devices) const
+void RuntimeContextImpl::GetAutoLaunchSyncDevices(
+    const std::string& identifier, std::vector<std::string>& devices) const
 {
     return autoLaunch_.GetAutoLaunchSyncDevices(identifier, devices);
 }
 
-void RuntimeContextImpl::SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback &callback, DBTypeInner type)
+void RuntimeContextImpl::SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback& callback, DBTypeInner type)
 {
     autoLaunch_.SetAutoLaunchRequestCallback(callback, type);
 }
 
-NotificationChain::Listener *RuntimeContextImpl::RegisterLockStatusLister(const LockStatusNotifier &action,
-    int &errCode)
+NotificationChain::Listener* RuntimeContextImpl::RegisterLockStatusLister(
+    const LockStatusNotifier& action, int& errCode)
 {
     std::lock(lockStatusLock_, systemApiAdapterLock_);
     std::lock_guard<std::mutex> lockStatusLock(lockStatusLock_, std::adopt_lock);
@@ -487,9 +477,8 @@ NotificationChain::Listener *RuntimeContextImpl::RegisterLockStatusLister(const 
         }
 
         if (systemApiAdapter_ != nullptr) {
-            auto callback = [lockStatusObserver = lockStatusObserver_](bool isLocked) {
-                lockStatusObserver->OnStatusChange(isLocked);
-            };
+            auto callback = [lockStatusObserver = lockStatusObserver_](
+                                bool isLocked) { lockStatusObserver->OnStatusChange(isLocked); };
             errCode = systemApiAdapter_->RegOnAccessControlledEvent(callback);
             if (errCode != OK) {
                 delete lockStatusObserver_;
@@ -499,7 +488,7 @@ NotificationChain::Listener *RuntimeContextImpl::RegisterLockStatusLister(const 
         }
     }
 
-    NotificationChain::Listener *listener = lockStatusObserver_->RegisterLockStatusChangedLister(action, errCode);
+    NotificationChain::Listener* listener = lockStatusObserver_->RegisterLockStatusChangedLister(action, errCode);
     if ((listener == nullptr) || (errCode != E_OK)) {
         LOGE("Register lock status changed listener failed, err = %d", errCode);
         delete lockStatusObserver_;
@@ -518,7 +507,7 @@ bool RuntimeContextImpl::IsAccessControlled() const
     return systemApiAdapter_->IsAccessControlled();
 }
 
-int RuntimeContextImpl::SetSecurityOption(const std::string &filePath, const SecurityOption &option) const
+int RuntimeContextImpl::SetSecurityOption(const std::string& filePath, const SecurityOption& option) const
 {
     std::lock_guard<std::recursive_mutex> autoLock(systemApiAdapterLock_);
     if (systemApiAdapter_ == nullptr || !OS::CheckPathExistence(filePath)) {
@@ -549,7 +538,7 @@ int RuntimeContextImpl::SetSecurityOption(const std::string &filePath, const Sec
     return E_OK;
 }
 
-int RuntimeContextImpl::GetSecurityOption(const std::string &filePath, SecurityOption &option) const
+int RuntimeContextImpl::GetSecurityOption(const std::string& filePath, SecurityOption& option) const
 {
     std::lock_guard<std::recursive_mutex> autoLock(systemApiAdapterLock_);
     if (systemApiAdapter_ == nullptr) {
@@ -578,7 +567,7 @@ int RuntimeContextImpl::GetSecurityOption(const std::string &filePath, SecurityO
     return E_OK;
 }
 
-bool RuntimeContextImpl::CheckDeviceSecurityAbility(const std::string &devId, const SecurityOption &option) const
+bool RuntimeContextImpl::CheckDeviceSecurityAbility(const std::string& devId, const SecurityOption& option) const
 {
     std::shared_ptr<IProcessSystemApiAdapter> tempSystemApiAdapter = nullptr;
     {
@@ -593,16 +582,15 @@ bool RuntimeContextImpl::CheckDeviceSecurityAbility(const std::string &devId, co
     return tempSystemApiAdapter->CheckDeviceSecurityAbility(devId, option);
 }
 
-int RuntimeContextImpl::SetProcessSystemApiAdapter(const std::shared_ptr<IProcessSystemApiAdapter> &adapter)
+int RuntimeContextImpl::SetProcessSystemApiAdapter(const std::shared_ptr<IProcessSystemApiAdapter>& adapter)
 {
     std::lock(lockStatusLock_, systemApiAdapterLock_);
     std::lock_guard<std::mutex> lockStatusLock(lockStatusLock_, std::adopt_lock);
     std::lock_guard<std::recursive_mutex> systemApiAdapterLock(systemApiAdapterLock_, std::adopt_lock);
     systemApiAdapter_ = adapter;
     if (systemApiAdapter_ != nullptr && lockStatusObserver_ != nullptr && lockStatusObserver_->IsStarted()) {
-        auto callback = [lockStatusObserver = lockStatusObserver_](bool isLocked) {
-            lockStatusObserver->OnStatusChange(isLocked);
-        };
+        auto callback = [lockStatusObserver = lockStatusObserver_](
+                            bool isLocked) { lockStatusObserver->OnStatusChange(isLocked); };
         int errCode = systemApiAdapter_->RegOnAccessControlledEvent(callback);
         if (errCode != OK) {
             LOGE("Register access controlled event failed while setting adapter, err = %d", errCode);
@@ -639,15 +627,15 @@ bool RuntimeContextImpl::IsCommunicatorAggregatorValid() const
     return true;
 }
 
-void RuntimeContextImpl::SetStoreStatusNotifier(const StoreStatusNotifier &notifier)
+void RuntimeContextImpl::SetStoreStatusNotifier(const StoreStatusNotifier& notifier)
 {
     std::unique_lock<std::shared_mutex> writeLock(databaseStatusCallbackMutex_);
     databaseStatusNotifyCallback_ = notifier;
     LOGI("SetStoreStatusNotifier ok");
 }
 
-void RuntimeContextImpl::NotifyDatabaseStatusChange(const std::string &userId, const std::string &appId,
-    const std::string &storeId, const std::string &deviceId, bool onlineStatus)
+void RuntimeContextImpl::NotifyDatabaseStatusChange(const std::string& userId, const std::string& appId,
+    const std::string& storeId, const std::string& deviceId, bool onlineStatus)
 {
     ScheduleTask([this, userId, appId, storeId, deviceId, onlineStatus] {
         std::shared_lock<std::shared_mutex> autoLock(databaseStatusCallbackMutex_);
@@ -658,7 +646,7 @@ void RuntimeContextImpl::NotifyDatabaseStatusChange(const std::string &userId, c
     });
 }
 
-int RuntimeContextImpl::SetSyncActivationCheckCallback(const SyncActivationCheckCallback &callback)
+int RuntimeContextImpl::SetSyncActivationCheckCallback(const SyncActivationCheckCallback& callback)
 {
     std::unique_lock<std::shared_mutex> writeLock(syncActivationCheckCallbackMutex_);
     syncActivationCheckCallback_ = callback;
@@ -666,7 +654,7 @@ int RuntimeContextImpl::SetSyncActivationCheckCallback(const SyncActivationCheck
     return E_OK;
 }
 
-int RuntimeContextImpl::SetSyncActivationCheckCallback(const SyncActivationCheckCallbackV2 &callback)
+int RuntimeContextImpl::SetSyncActivationCheckCallback(const SyncActivationCheckCallbackV2& callback)
 {
     std::unique_lock<std::shared_mutex> writeLock(syncActivationCheckCallbackMutex_);
     syncActivationCheckCallbackV2_ = callback;
@@ -674,14 +662,11 @@ int RuntimeContextImpl::SetSyncActivationCheckCallback(const SyncActivationCheck
     return E_OK;
 }
 
-bool RuntimeContextImpl::IsSyncerNeedActive(const DBProperties &properties) const
+bool RuntimeContextImpl::IsSyncerNeedActive(const DBProperties& properties) const
 {
-    ActivationCheckParam param = {
-        properties.GetStringProp(DBProperties::USER_ID, ""),
-        properties.GetStringProp(DBProperties::APP_ID, ""),
-        properties.GetStringProp(DBProperties::STORE_ID, ""),
-        properties.GetIntProp(DBProperties::INSTANCE_ID, 0)
-    };
+    ActivationCheckParam param = { properties.GetStringProp(DBProperties::USER_ID, ""),
+        properties.GetStringProp(DBProperties::APP_ID, ""), properties.GetStringProp(DBProperties::STORE_ID, ""),
+        properties.GetIntProp(DBProperties::INSTANCE_ID, 0) };
     std::shared_lock<std::shared_mutex> autoLock(syncActivationCheckCallbackMutex_);
     if (syncActivationCheckCallbackV2_) {
         return syncActivationCheckCallbackV2_(param);
@@ -691,8 +676,8 @@ bool RuntimeContextImpl::IsSyncerNeedActive(const DBProperties &properties) cons
     return true;
 }
 
-NotificationChain::Listener *RuntimeContextImpl::RegisterUserChangedListener(const UserChangedAction &action,
-    EventType event)
+NotificationChain::Listener* RuntimeContextImpl::RegisterUserChangedListener(
+    const UserChangedAction& action, EventType event)
 {
     int errCode;
     std::lock_guard<std::mutex> autoLock(userChangeMonitorLock_);
@@ -705,7 +690,7 @@ NotificationChain::Listener *RuntimeContextImpl::RegisterUserChangedListener(con
             return nullptr;
         }
     }
-    NotificationChain::Listener *listener = userChangeMonitor_->RegisterUserChangedListener(action, event, errCode);
+    NotificationChain::Listener* listener = userChangeMonitor_->RegisterUserChangedListener(action, event, errCode);
     if ((listener == nullptr) || (errCode != E_OK)) {
         LOGE("Register user status changed listener failed, err = %d", errCode);
         return nullptr;
@@ -740,26 +725,23 @@ void RuntimeContextImpl::DumpCommonInfo(int fd)
     autoLaunch_.Dump(fd);
 }
 
-void RuntimeContextImpl::CloseAutoLaunchConnection(DBTypeInner type, const DBProperties &properties)
+void RuntimeContextImpl::CloseAutoLaunchConnection(DBTypeInner type, const DBProperties& properties)
 {
     autoLaunch_.CloseConnection(type, properties);
 }
 
-int RuntimeContextImpl::SetPermissionConditionCallback(const PermissionConditionCallback &callback)
+int RuntimeContextImpl::SetPermissionConditionCallback(const PermissionConditionCallback& callback)
 {
     std::unique_lock<std::shared_mutex> autoLock(permissionConditionLock_);
     permissionConditionCallback_ = callback;
     return E_OK;
 }
 
-std::map<std::string, std::string> RuntimeContextImpl::GetPermissionCheckParam(const DBProperties &properties)
+std::map<std::string, std::string> RuntimeContextImpl::GetPermissionCheckParam(const DBProperties& properties)
 {
-    PermissionConditionParam param = {
-        properties.GetStringProp(DBProperties::USER_ID, ""),
-        properties.GetStringProp(DBProperties::APP_ID, ""),
-        properties.GetStringProp(DBProperties::STORE_ID, ""),
-        properties.GetIntProp(DBProperties::INSTANCE_ID, 0)
-    };
+    PermissionConditionParam param = { properties.GetStringProp(DBProperties::USER_ID, ""),
+        properties.GetStringProp(DBProperties::APP_ID, ""), properties.GetStringProp(DBProperties::STORE_ID, ""),
+        properties.GetIntProp(DBProperties::INSTANCE_ID, 0) };
     std::shared_lock<std::shared_mutex> autoLock(permissionConditionLock_);
     if (permissionConditionCallback_ == nullptr) {
         return {};
@@ -793,7 +775,7 @@ void RuntimeContextImpl::StopTimeTickMonitorIfNeed()
     }
 }
 
-void RuntimeContextImpl::SetDBInfoHandle(const std::shared_ptr<DBInfoHandle> &handle)
+void RuntimeContextImpl::SetDBInfoHandle(const std::shared_ptr<DBInfoHandle>& handle)
 {
     std::shared_ptr<DBStatusAdapter> dbStatusAdapter = GetDBStatusAdapter();
     if (dbStatusAdapter != nullptr) {
@@ -805,7 +787,7 @@ void RuntimeContextImpl::SetDBInfoHandle(const std::shared_ptr<DBInfoHandle> &ha
     }
 }
 
-void RuntimeContextImpl::NotifyDBInfos(const DeviceInfos &devInfos, const std::vector<DBInfo> &dbInfos)
+void RuntimeContextImpl::NotifyDBInfos(const DeviceInfos& devInfos, const std::vector<DBInfo>& dbInfos)
 {
     std::shared_ptr<DBStatusAdapter> dbStatusAdapter = GetDBStatusAdapter();
     if (dbStatusAdapter != nullptr) {
@@ -825,8 +807,8 @@ std::shared_ptr<DBStatusAdapter> RuntimeContextImpl::GetDBStatusAdapter()
     return dbStatusAdapter_;
 }
 
-void RuntimeContextImpl::RecordRemoteSubscribe(const DBInfo &dbInfo, const DeviceID &deviceId,
-    const QuerySyncObject &query)
+void RuntimeContextImpl::RecordRemoteSubscribe(
+    const DBInfo& dbInfo, const DeviceID& deviceId, const QuerySyncObject& query)
 {
     std::shared_ptr<DBStatusAdapter> dbStatusAdapter = GetDBStatusAdapter();
     if (dbStatusAdapter != nullptr && dbStatusAdapter->IsSendLabelExchange()) {
@@ -838,7 +820,7 @@ void RuntimeContextImpl::RecordRemoteSubscribe(const DBInfo &dbInfo, const Devic
     }
 }
 
-void RuntimeContextImpl::RemoveRemoteSubscribe(const DeviceID &deviceId)
+void RuntimeContextImpl::RemoveRemoteSubscribe(const DeviceID& deviceId)
 {
     std::shared_ptr<DBStatusAdapter> dbStatusAdapter = GetDBStatusAdapter();
     if (dbStatusAdapter != nullptr && dbStatusAdapter->IsSendLabelExchange()) {
@@ -850,7 +832,7 @@ void RuntimeContextImpl::RemoveRemoteSubscribe(const DeviceID &deviceId)
     }
 }
 
-void RuntimeContextImpl::RemoveRemoteSubscribe(const DBInfo &dbInfo)
+void RuntimeContextImpl::RemoveRemoteSubscribe(const DBInfo& dbInfo)
 {
     std::shared_ptr<DBStatusAdapter> dbStatusAdapter = GetDBStatusAdapter();
     if (dbStatusAdapter != nullptr && dbStatusAdapter->IsSendLabelExchange()) {
@@ -862,7 +844,7 @@ void RuntimeContextImpl::RemoveRemoteSubscribe(const DBInfo &dbInfo)
     }
 }
 
-void RuntimeContextImpl::RemoveRemoteSubscribe(const DBInfo &dbInfo, const DeviceID &deviceId)
+void RuntimeContextImpl::RemoveRemoteSubscribe(const DBInfo& dbInfo, const DeviceID& deviceId)
 {
     std::shared_ptr<DBStatusAdapter> dbStatusAdapter = GetDBStatusAdapter();
     if (dbStatusAdapter != nullptr && dbStatusAdapter->IsSendLabelExchange()) {
@@ -874,8 +856,8 @@ void RuntimeContextImpl::RemoveRemoteSubscribe(const DBInfo &dbInfo, const Devic
     }
 }
 
-void RuntimeContextImpl::RemoveRemoteSubscribe(const DBInfo &dbInfo, const DeviceID &deviceId,
-    const QuerySyncObject &query)
+void RuntimeContextImpl::RemoveRemoteSubscribe(
+    const DBInfo& dbInfo, const DeviceID& deviceId, const QuerySyncObject& query)
 {
     std::shared_ptr<DBStatusAdapter> dbStatusAdapter = GetDBStatusAdapter();
     if (dbStatusAdapter != nullptr && dbStatusAdapter->IsSendLabelExchange()) {
@@ -887,8 +869,8 @@ void RuntimeContextImpl::RemoveRemoteSubscribe(const DBInfo &dbInfo, const Devic
     }
 }
 
-void RuntimeContextImpl::GetSubscribeQuery(const DBInfo &dbInfo,
-    std::map<std::string, std::vector<QuerySyncObject>> &subscribeQuery)
+void RuntimeContextImpl::GetSubscribeQuery(
+    const DBInfo& dbInfo, std::map<std::string, std::vector<QuerySyncObject>>& subscribeQuery)
 {
     std::shared_ptr<DBStatusAdapter> dbStatusAdapter = GetDBStatusAdapter();
     if (dbStatusAdapter != nullptr && dbStatusAdapter->IsSendLabelExchange()) {
@@ -912,8 +894,8 @@ std::shared_ptr<SubscribeRecorder> RuntimeContextImpl::GetSubscribeRecorder()
     return subscribeRecorder_;
 }
 
-bool RuntimeContextImpl::IsNeedAutoSync(const std::string &userId, const std::string &appId, const std::string &storeId,
-    const std::string &devInfo)
+bool RuntimeContextImpl::IsNeedAutoSync(
+    const std::string& userId, const std::string& appId, const std::string& storeId, const std::string& devInfo)
 {
     std::shared_ptr<DBStatusAdapter> dbStatusAdapter = GetDBStatusAdapter();
     if (dbStatusAdapter == nullptr) {
@@ -922,7 +904,7 @@ bool RuntimeContextImpl::IsNeedAutoSync(const std::string &userId, const std::st
     return dbStatusAdapter->IsNeedAutoSync(userId, appId, storeId, devInfo);
 }
 
-void RuntimeContextImpl::SetRemoteOptimizeCommunication(const std::string &dev, bool optimize)
+void RuntimeContextImpl::SetRemoteOptimizeCommunication(const std::string& dev, bool optimize)
 {
     std::shared_ptr<DBStatusAdapter> dbStatusAdapter = GetDBStatusAdapter();
     if (dbStatusAdapter == nullptr) {
@@ -931,15 +913,14 @@ void RuntimeContextImpl::SetRemoteOptimizeCommunication(const std::string &dev, 
     dbStatusAdapter->SetRemoteOptimizeCommunication(dev, optimize);
 }
 
-void RuntimeContextImpl::SetTranslateToDeviceIdCallback(const TranslateToDeviceIdCallback &callback)
+void RuntimeContextImpl::SetTranslateToDeviceIdCallback(const TranslateToDeviceIdCallback& callback)
 {
     std::lock_guard<std::mutex> autoLock(translateToDeviceIdLock_);
     translateToDeviceIdCallback_ = callback;
     deviceIdCache_.clear();
 }
 
-int RuntimeContextImpl::TranslateDeviceId(const std::string &deviceId,
-    const StoreInfo &info, std::string &newDeviceId)
+int RuntimeContextImpl::TranslateDeviceId(const std::string& deviceId, const StoreInfo& info, std::string& newDeviceId)
 {
     const std::string id = DBCommon::GenerateIdentifierId(info.storeId, info.appId, info.userId);
     std::lock_guard<std::mutex> autoLock(translateToDeviceIdLock_);
@@ -960,7 +941,7 @@ bool RuntimeContextImpl::ExistTranslateDevIdCallback() const
     return translateToDeviceIdCallback_ != nullptr;
 }
 
-void RuntimeContextImpl::SetThreadPool(const std::shared_ptr<IThreadPool> &threadPool)
+void RuntimeContextImpl::SetThreadPool(const std::shared_ptr<IThreadPool>& threadPool)
 {
     std::unique_lock<std::shared_mutex> writeLock(threadPoolLock_);
     threadPool_ = threadPool;
@@ -973,7 +954,7 @@ std::shared_ptr<IThreadPool> RuntimeContextImpl::GetThreadPool() const
     return threadPool_;
 }
 
-int RuntimeContextImpl::ScheduleTaskByThreadPool(const DistributedDB::TaskAction &task) const
+int RuntimeContextImpl::ScheduleTaskByThreadPool(const DistributedDB::TaskAction& task) const
 {
     std::shared_ptr<IThreadPool> threadPool = GetThreadPool();
     if (threadPool == nullptr) {
@@ -983,8 +964,8 @@ int RuntimeContextImpl::ScheduleTaskByThreadPool(const DistributedDB::TaskAction
     return E_OK;
 }
 
-int RuntimeContextImpl::SetTimerByThreadPool(int milliSeconds, const TimerAction &action,
-    const TimerFinalizer &finalizer, bool allocTimerId, TimerId &timerId)
+int RuntimeContextImpl::SetTimerByThreadPool(
+    int milliSeconds, const TimerAction& action, const TimerFinalizer& finalizer, bool allocTimerId, TimerId& timerId)
 {
     std::shared_ptr<IThreadPool> threadPool = GetThreadPool();
     if (threadPool == nullptr) {
@@ -1009,11 +990,10 @@ int RuntimeContextImpl::SetTimerByThreadPool(int milliSeconds, const TimerAction
         return -E_NO_SUCH_ENTRY;
     }
     timerFinalizers_[timerId] = finalizer;
-    Duration duration = std::chrono::duration_cast<std::chrono::steady_clock::duration>(
-        std::chrono::milliseconds(milliSeconds));
-    TaskId taskId = threadPool->Execute([milliSeconds, action, timerId, this]() {
-        ThreadPoolTimerAction(milliSeconds, action, timerId);
-    }, duration);
+    Duration duration =
+        std::chrono::duration_cast<std::chrono::steady_clock::duration>(std::chrono::milliseconds(milliSeconds));
+    TaskId taskId = threadPool->Execute(
+        [milliSeconds, action, timerId, this]() { ThreadPoolTimerAction(milliSeconds, action, timerId); }, duration);
     taskIds_[timerId] = taskId;
     return E_OK;
 }
@@ -1032,8 +1012,8 @@ int RuntimeContextImpl::ModifyTimerByThreadPool(TimerId timerId, int milliSecond
         }
         taskId = taskIds_[timerId];
     }
-    Duration duration = std::chrono::duration_cast<std::chrono::steady_clock::duration>(
-        std::chrono::milliseconds(milliSeconds));
+    Duration duration =
+        std::chrono::duration_cast<std::chrono::steady_clock::duration>(std::chrono::milliseconds(milliSeconds));
     TaskId ret = threadPool->Reset(taskId, duration);
     if (ret != taskId) {
         return -E_NO_SUCH_ENTRY;
@@ -1068,7 +1048,7 @@ void RuntimeContextImpl::RemoveTimerByThreadPool(TimerId timerId, bool wait)
     }
 }
 
-void RuntimeContextImpl::ThreadPoolTimerAction(int milliSeconds, const TimerAction &action, TimerId timerId)
+void RuntimeContextImpl::ThreadPoolTimerAction(int milliSeconds, const TimerAction& action, TimerId timerId)
 {
     TimerFinalizer timerFinalizer = nullptr;
     bool timerExist = true;
@@ -1104,13 +1084,13 @@ void RuntimeContextImpl::ThreadPoolTimerAction(int milliSeconds, const TimerActi
     timers_.erase(timerId);
 }
 
-void RuntimeContextImpl::SetCloudTranslate(const std::shared_ptr<ICloudDataTranslate> &dataTranslate)
+void RuntimeContextImpl::SetCloudTranslate(const std::shared_ptr<ICloudDataTranslate>& dataTranslate)
 {
     std::unique_lock<std::shared_mutex> autoLock(dataTranslateLock_);
     dataTranslate_ = dataTranslate;
 }
 
-int RuntimeContextImpl::AssetToBlob(const Asset &asset, std::vector<uint8_t> &blob)
+int RuntimeContextImpl::AssetToBlob(const Asset& asset, std::vector<uint8_t>& blob)
 {
     std::shared_lock<std::shared_mutex> autoLock(dataTranslateLock_);
     if (dataTranslate_ == nullptr) {
@@ -1120,7 +1100,7 @@ int RuntimeContextImpl::AssetToBlob(const Asset &asset, std::vector<uint8_t> &bl
     return E_OK;
 }
 
-int RuntimeContextImpl::AssetsToBlob(const Assets &assets, std::vector<uint8_t> &blob)
+int RuntimeContextImpl::AssetsToBlob(const Assets& assets, std::vector<uint8_t>& blob)
 {
     std::shared_lock<std::shared_mutex> autoLock(dataTranslateLock_);
     if (dataTranslate_ == nullptr) {
@@ -1130,7 +1110,7 @@ int RuntimeContextImpl::AssetsToBlob(const Assets &assets, std::vector<uint8_t> 
     return E_OK;
 }
 
-int RuntimeContextImpl::BlobToAsset(const std::vector<uint8_t> &blob, Asset &asset)
+int RuntimeContextImpl::BlobToAsset(const std::vector<uint8_t>& blob, Asset& asset)
 {
     std::shared_lock<std::shared_mutex> autoLock(dataTranslateLock_);
     if (dataTranslate_ == nullptr) {
@@ -1140,7 +1120,7 @@ int RuntimeContextImpl::BlobToAsset(const std::vector<uint8_t> &blob, Asset &ass
     return E_OK;
 }
 
-int RuntimeContextImpl::BlobToAssets(const std::vector<uint8_t> &blob, Assets &assets)
+int RuntimeContextImpl::BlobToAssets(const std::vector<uint8_t>& blob, Assets& assets)
 {
     std::shared_lock<std::shared_mutex> autoLock(dataTranslateLock_);
     if (dataTranslate_ == nullptr) {
@@ -1150,10 +1130,10 @@ int RuntimeContextImpl::BlobToAssets(const std::vector<uint8_t> &blob, Assets &a
     return E_OK;
 }
 
-std::pair<int, DeviceTimeInfo> RuntimeContextImpl::GetDeviceTimeInfo(const std::string &device) const
+std::pair<int, DeviceTimeInfo> RuntimeContextImpl::GetDeviceTimeInfo(const std::string& device) const
 {
     std::pair<int, DeviceTimeInfo> res;
-    auto &[errCode, info] = res;
+    auto& [errCode, info] = res;
     std::lock_guard<std::mutex> autoLock(deviceTimeInfoLock_);
     if (deviceTimeInfos_.find(device) == deviceTimeInfos_.end()) {
         errCode = -E_NOT_FOUND;
@@ -1164,13 +1144,13 @@ std::pair<int, DeviceTimeInfo> RuntimeContextImpl::GetDeviceTimeInfo(const std::
     return res;
 }
 
-void RuntimeContextImpl::SetDeviceTimeInfo(const std::string &device, const DeviceTimeInfo &deviceTimeInfo)
+void RuntimeContextImpl::SetDeviceTimeInfo(const std::string& device, const DeviceTimeInfo& deviceTimeInfo)
 {
     std::lock_guard<std::mutex> autoLock(deviceTimeInfoLock_);
     deviceTimeInfos_[device] = deviceTimeInfo;
 }
 
-void RuntimeContextImpl::ClearDeviceTimeInfo(const std::string &device)
+void RuntimeContextImpl::ClearDeviceTimeInfo(const std::string& device)
 {
     std::lock_guard<std::mutex> autoLock(deviceTimeInfoLock_);
     deviceTimeInfos_.erase(device);
@@ -1185,18 +1165,18 @@ void RuntimeContextImpl::ClearAllDeviceTimeInfo()
 void RuntimeContextImpl::RecordAllTimeChange()
 {
     std::lock_guard<std::mutex> autoLock(deviceTimeInfoLock_);
-    for (auto &item : dbTimeChange_) {
+    for (auto& item : dbTimeChange_) {
         item.second = true;
     }
 }
 
-void RuntimeContextImpl::ResetDBTimeChangeStatus(const std::vector<uint8_t> &dbId)
+void RuntimeContextImpl::ResetDBTimeChangeStatus(const std::vector<uint8_t>& dbId)
 {
     std::lock_guard<std::mutex> autoLock(deviceTimeInfoLock_);
     dbTimeChange_[dbId] = false;
 }
 
-bool RuntimeContextImpl::CheckDBTimeChange(const std::vector<uint8_t> &dbId)
+bool RuntimeContextImpl::CheckDBTimeChange(const std::vector<uint8_t>& dbId)
 {
     std::lock_guard<std::mutex> autoLock(deviceTimeInfoLock_);
     return dbTimeChange_[dbId];

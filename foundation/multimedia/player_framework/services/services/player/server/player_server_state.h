@@ -22,7 +22,7 @@ namespace OHOS {
 namespace Media {
 class PlayerServer::BaseState : public PlayerServerState {
 public:
-    BaseState(PlayerServer &server, const std::string &name) : PlayerServerState(name), server_(server) {}
+    BaseState(PlayerServer& server, const std::string& name) : PlayerServerState(name), server_(server) {}
     virtual ~BaseState() = default;
 
     virtual int32_t Prepare();
@@ -35,8 +35,9 @@ public:
     virtual int32_t PauseDemuxer();
     virtual int32_t ResumeDemuxer();
     virtual int32_t SetPlayRangeWithMode(int64_t start, int64_t end, PlayerSeekMode mode);
+
 protected:
-    int32_t OnMessageReceived(PlayerOnInfoType type, int32_t extra, const Format &infoBody) override;
+    int32_t OnMessageReceived(PlayerOnInfoType type, int32_t extra, const Format& infoBody) override;
     virtual void HandleStateChange(int32_t newState)
     {
         (void)newState;
@@ -47,7 +48,7 @@ protected:
     }
     void ReportInvalidOperation() const;
     virtual void HandleEos() {}
-    virtual void HandleInterruptEvent(const Format &infoBody)
+    virtual void HandleInterruptEvent(const Format& infoBody)
     {
         (void)infoBody;
     }
@@ -57,12 +58,12 @@ protected:
     int32_t MessageSpeedDone();
     int32_t MessageStateChange(int32_t extra);
 
-    PlayerServer &server_;
+    PlayerServer& server_;
 };
 
 class PlayerServer::IdleState : public PlayerServer::BaseState {
 public:
-    explicit IdleState(PlayerServer &server) : BaseState(server, "idle_state") {}
+    explicit IdleState(PlayerServer& server) : BaseState(server, "idle_state") {}
     ~IdleState() = default;
 
 protected:
@@ -71,7 +72,7 @@ protected:
 
 class PlayerServer::InitializedState : public PlayerServer::BaseState {
 public:
-    explicit InitializedState(PlayerServer &server) : BaseState(server, "inited_state") {}
+    explicit InitializedState(PlayerServer& server) : BaseState(server, "inited_state") {}
     ~InitializedState() = default;
 
     int32_t Prepare() override;
@@ -80,7 +81,7 @@ public:
 
 class PlayerServer::PreparingState : public PlayerServer::BaseState {
 public:
-    explicit PreparingState(PlayerServer &server) : BaseState(server, "preparing_state") {}
+    explicit PreparingState(PlayerServer& server) : BaseState(server, "preparing_state") {}
     ~PreparingState() = default;
 
     int32_t Stop() override;
@@ -92,7 +93,7 @@ protected:
 
 class PlayerServer::PreparedState : public PlayerServer::BaseState {
 public:
-    explicit PreparedState(PlayerServer &server) : BaseState(server, "prepared_state") {}
+    explicit PreparedState(PlayerServer& server) : BaseState(server, "prepared_state") {}
     ~PreparedState() = default;
 
     int32_t Prepare() override;
@@ -110,7 +111,7 @@ protected:
 
 class PlayerServer::PlayingState : public PlayerServer::BaseState {
 public:
-    explicit PlayingState(PlayerServer &server) : BaseState(server, "playing_state") {}
+    explicit PlayingState(PlayerServer& server) : BaseState(server, "playing_state") {}
     ~PlayingState() = default;
 
     int32_t Play() override;
@@ -125,7 +126,7 @@ public:
 protected:
     void HandleStateChange(int32_t newState) override;
     void HandlePlaybackComplete(int32_t extra) override;
-    void HandleInterruptEvent(const Format &infoBody) override;
+    void HandleInterruptEvent(const Format& infoBody) override;
     void HandleEos() override;
     void StateEnter() override;
     void StateExit() override;
@@ -133,7 +134,7 @@ protected:
 
 class PlayerServer::PausedState : public PlayerServer::BaseState {
 public:
-    explicit PausedState(PlayerServer &server) : BaseState(server, "paused_state") {}
+    explicit PausedState(PlayerServer& server) : BaseState(server, "paused_state") {}
     ~PausedState() = default;
 
     int32_t Play() override;
@@ -151,7 +152,7 @@ protected:
 
 class PlayerServer::StoppedState : public PlayerServer::BaseState {
 public:
-    explicit StoppedState(PlayerServer &server) : BaseState(server, "stopped_state") {}
+    explicit StoppedState(PlayerServer& server) : BaseState(server, "stopped_state") {}
     ~StoppedState() = default;
 
     int32_t Prepare() override;
@@ -162,7 +163,7 @@ public:
 
 class PlayerServer::PlaybackCompletedState : public PlayerServer::BaseState {
 public:
-    explicit PlaybackCompletedState(PlayerServer &server) : BaseState(server, "playbackCompleted_state") {}
+    explicit PlaybackCompletedState(PlayerServer& server) : BaseState(server, "playbackCompleted_state") {}
     ~PlaybackCompletedState() = default;
 
     int32_t Play() override;
@@ -175,6 +176,6 @@ public:
 protected:
     void HandleStateChange(int32_t newState) override;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif // PLAYER_SERVER_STATE_H

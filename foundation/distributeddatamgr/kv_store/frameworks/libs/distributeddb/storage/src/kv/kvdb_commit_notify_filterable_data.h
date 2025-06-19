@@ -28,16 +28,16 @@ public:
     DISABLE_COPY_ASSIGN_MOVE(KvDBCommitNotifyFilterAbleData);
 
     // get the new inserted entries.
-    const std::list<Entry> GetInsertedEntries(int &errCode) const override;
+    const std::list<Entry> GetInsertedEntries(int& errCode) const override;
 
     // get the new updated entries.
-    const std::list<Entry> GetUpdatedEntries(int &errCode) const override;
+    const std::list<Entry> GetUpdatedEntries(int& errCode) const override;
 
     // get the new deleted entries.
-    const std::list<Entry> GetDeletedEntries(int &errCode) const override;
+    const std::list<Entry> GetDeletedEntries(int& errCode) const override;
 
     // get all conflict entries when commit.
-    const std::list<KvDBConflictEntry> GetCommitConflicts(int &errCode) const override;
+    const std::list<KvDBConflictEntry> GetCommitConflicts(int& errCode) const override;
 
     // database is cleared by user in the commit.
     bool IsCleared() const override;
@@ -49,10 +49,10 @@ public:
     bool IsConflictedDataEmpty() const override;
 
     // set the filter key.
-    virtual void SetFilterKey(const Key &key);
+    virtual void SetFilterKey(const Key& key);
 
     // set and ref the db that we belong to.
-    void SetMyDb(GenericKvDB *db, uint64_t notifyID);
+    void SetMyDb(GenericKvDB* db, uint64_t notifyID);
 
     // get ID of this notify.
     uint64_t GetNotifyID() const;
@@ -60,7 +60,7 @@ public:
 private:
     DECLARE_OBJECT_TAG(KvDBCommitNotifyFilterAbleData);
 
-    GenericKvDB *genericKvDB_;
+    GenericKvDB* genericKvDB_;
     uint64_t notifyID_;
 };
 } // namespace DistributedDB

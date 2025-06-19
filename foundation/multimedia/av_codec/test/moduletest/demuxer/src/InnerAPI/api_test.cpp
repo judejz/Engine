@@ -40,8 +40,8 @@ static int32_t g_width = 3840;
 static int32_t g_height = 2160;
 static std::shared_ptr<AVSource> source = nullptr;
 static std::shared_ptr<AVDemuxer> demuxer = nullptr;
-const char *g_file1 = "/data/test/media/01_video_audio.mp4";
-const char *g_file2 = "/data/test/media/avcc_10sec.mp4";
+const char* g_file1 = "/data/test/media/01_video_audio.mp4";
+const char* g_file2 = "/data/test/media/avcc_10sec.mp4";
 } // namespace
 
 namespace {
@@ -213,8 +213,8 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1000, TestSize.Level2)
     int32_t size = g_width * g_height;
     uint32_t trackIndex = -1;
     uint8_t data[size];
-    std::shared_ptr<AVSharedMemoryBase> avMemBuffer = std::make_shared<AVSharedMemoryBase>
-    (size, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
+    std::shared_ptr<AVSharedMemoryBase> avMemBuffer =
+        std::make_shared<AVSharedMemoryBase>(size, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
     avMemBuffer->Init();
     (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, size);
 
@@ -235,8 +235,8 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1000, TestSize.Level2)
 HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1100, TestSize.Level2)
 {
     uint8_t data[100];
-    std::shared_ptr<AVSharedMemoryBase> avMemBuffer = std::make_shared<AVSharedMemoryBase>(2,
-		AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
+    std::shared_ptr<AVSharedMemoryBase> avMemBuffer =
+        std::make_shared<AVSharedMemoryBase>(2, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
     avMemBuffer->Init();
     (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, 2);
 
@@ -259,8 +259,8 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1100, TestSize.Level2)
 HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1200, TestSize.Level2)
 {
     uint8_t data[100];
-    std::shared_ptr<AVSharedMemoryBase> avMemBuffer = std::make_shared<AVSharedMemoryBase>(2,
-		AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
+    std::shared_ptr<AVSharedMemoryBase> avMemBuffer =
+        std::make_shared<AVSharedMemoryBase>(2, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
     avMemBuffer->Init();
     (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, 2);
 
@@ -300,8 +300,8 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_ILLEGAL_PARA_1400, TestSize.Level2)
 {
     int32_t size = g_width * g_height;
     uint8_t data[size];
-    std::shared_ptr<AVSharedMemoryBase> avMemBuffer = std::make_shared<AVSharedMemoryBase>
-    (size, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
+    std::shared_ptr<AVSharedMemoryBase> avMemBuffer =
+        std::make_shared<AVSharedMemoryBase>(size, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
     avMemBuffer->Init();
     (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, size);
 
@@ -411,8 +411,8 @@ HWTEST_F(DemuxerInnerApiNdkTest, DEMUXER_API_0600, TestSize.Level2)
 {
     int32_t size = g_width * g_height;
     uint8_t data[size];
-    std::shared_ptr<AVSharedMemoryBase> avMemBuffer = std::make_shared<AVSharedMemoryBase>
-    (size, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
+    std::shared_ptr<AVSharedMemoryBase> avMemBuffer =
+        std::make_shared<AVSharedMemoryBase>(size, AVSharedMemory::FLAGS_READ_WRITE, "userBuffer");
     avMemBuffer->Init();
     (void)memcpy_s(avMemBuffer->GetBase(), avMemBuffer->GetSize(), data, size);
 

@@ -27,9 +27,9 @@ public:
     AudioFFMpegAmrwbDecoderPlugin();
     ~AudioFFMpegAmrwbDecoderPlugin() override;
 
-    int32_t Init(const Format &format) override;
-    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
-    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
+    int32_t Init(const Format& format) override;
+    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer) override;
+    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer) override;
     int32_t Reset() override;
     int32_t Release() override;
     int32_t Flush() override;
@@ -44,8 +44,8 @@ public:
     }
 
 private:
-    int32_t Checkinit(const Format &format);
-    bool CheckSampleFormat(const Format &format);
+    int32_t Checkinit(const Format& format);
+    bool CheckSampleFormat(const Format& format);
     int channels;
     int sampleRate;
     int64_t bitRate;

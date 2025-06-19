@@ -71,17 +71,9 @@ bool DOMChart::SetSpecializedAttr(const std::pair<std::string, std::string>& att
     // this map should be sorted by key.
     static const LinearMapNode<void (*)(const std::string&, DOMChart&)> chartAttrsOperators[] = {
         { DOM_CHART_ANIMATION_DURATION,
-            [](const std::string& val, DOMChart& chart) {
-              chart.animationDuration_ = StringToDouble(val);
-            } },
-        { DOM_AUTO_SCALE,
-            [](const std::string& val, DOMChart& chart) {
-              chart.autoScale_ = StringToBool(val);
-            } },
-        { DOM_EFFECTS_ON,
-            [](const std::string& val, DOMChart& chart) {
-              chart.showEffect_ = StringToBool(val);
-            } },
+            [](const std::string& val, DOMChart& chart) { chart.animationDuration_ = StringToDouble(val); } },
+        { DOM_AUTO_SCALE, [](const std::string& val, DOMChart& chart) { chart.autoScale_ = StringToBool(val); } },
+        { DOM_EFFECTS_ON, [](const std::string& val, DOMChart& chart) { chart.showEffect_ = StringToBool(val); } },
         { DOM_PROGRESS_PERCENT,
             [](const std::string& val, DOMChart& chart) {
                 chart.percent_ = StringToDouble(val);
@@ -155,13 +147,8 @@ bool DOMChart::SetSpecializedStyle(const std::pair<std::string, std::string>& st
                 StringUtils::StringSplitter(val, ',', chart.colors_);
             } },
         { DOM_TEXT_FONT_FAMILY,
-            [](const std::string& val, DOMChart& chart) {
-              chart.fontFamily_ = ConvertStrToFontFamilies(val);
-            } },
-        { DOM_TEXT_FONT_SIZE,
-            [](const std::string& val, DOMChart& chart) {
-                chart.textSize_ = StringToDouble(val);
-            } },
+            [](const std::string& val, DOMChart& chart) { chart.fontFamily_ = ConvertStrToFontFamilies(val); } },
+        { DOM_TEXT_FONT_SIZE, [](const std::string& val, DOMChart& chart) { chart.textSize_ = StringToDouble(val); } },
         { DOM_PROGRESS_RADIUS,
             [](const std::string& val, DOMChart& chart) {
                 chart.radius_.first = StringToDouble(val);
@@ -291,8 +278,8 @@ void DOMChart::SetChart(MainChart& chartDataset)
         }
         if ((chartType_ == ChartType::LINE && point.GetX() < chartOptions_.GetXAxis().min) ||
             (chartType_ == ChartType::LINE && point.GetX() > chartOptions_.GetXAxis().max) ||
-            ((chartType_ != ChartType::LINE && chartType_ != ChartType::BAR)
-            && (point.GetY() < chartOptions_.GetYAxis().min || point.GetY() > chartOptions_.GetYAxis().max))) {
+            ((chartType_ != ChartType::LINE && chartType_ != ChartType::BAR) &&
+                (point.GetY() < chartOptions_.GetYAxis().min || point.GetY() > chartOptions_.GetYAxis().max))) {
             points.erase(pointInfo);
         } else {
             if (point.GetY() > topPoint.GetY()) {

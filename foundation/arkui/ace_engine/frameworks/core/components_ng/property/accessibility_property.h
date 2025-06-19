@@ -34,9 +34,11 @@ namespace OHOS::Ace::NG {
 using ActionNoParam = std::function<void()>;
 using ActionSetTextImpl = std::function<void(const std::string&)>;
 using ActionScrollForwardImpl = ActionNoParam;
-using ActionScrollForwardWithParamImpl = std::function<void(AccessibilityScrollType scrollType)>;;
+using ActionScrollForwardWithParamImpl = std::function<void(AccessibilityScrollType scrollType)>;
+;
 using ActionScrollBackwardImpl = ActionNoParam;
-using ActionScrollBackwardWithParamImpl = std::function<void(AccessibilityScrollType scrollType)>;;
+using ActionScrollBackwardWithParamImpl = std::function<void(AccessibilityScrollType scrollType)>;
+;
 using ActionSetSelectionImpl = std::function<void(int32_t start, int32_t end, bool isForward)>;
 using ActionCopyImpl = ActionNoParam;
 using ActionCutImpl = ActionNoParam;
@@ -257,7 +259,7 @@ public:
     {
         actionSetCursorIndexImpl_ = actionSetCursorIndexImpl;
     }
-    
+
     bool ActActionSetIndex(int32_t index)
     {
         if (actionSetCursorIndexImpl_) {
@@ -588,8 +590,7 @@ public:
 
     void SetAccessibilityLevel(const std::string& accessibilityLevel)
     {
-        if (accessibilityLevel == Level::YES_STR ||
-            accessibilityLevel == Level::NO_STR ||
+        if (accessibilityLevel == Level::YES_STR || accessibilityLevel == Level::NO_STR ||
             accessibilityLevel == Level::NO_HIDE_DESCENDANTS) {
             accessibilityLevel_ = accessibilityLevel;
         } else {
@@ -602,25 +603,22 @@ public:
     };
 
     /*
-    * Get path from root to node which hit the hoverPoint.
-    * return: path contains nodes whose border cover the hoverPoint.
-    */
+     * Get path from root to node which hit the hoverPoint.
+     * return: path contains nodes whose border cover the hoverPoint.
+     */
     static AccessibilityHoverTestPath HoverTest(
-        const PointF& point,
-        const RefPtr<FrameNode>& root,
-        std::unique_ptr<HoverTestDebugTraceInfo>& debugInfo
-    );
+        const PointF& point, const RefPtr<FrameNode>& root, std::unique_ptr<HoverTestDebugTraceInfo>& debugInfo);
 
     /*
-    * Judge whether a node can be accessibility focused.
-    * return: if node is accessibility focusable, return true.
-    * param: {node} should be not-null
-    */
+     * Judge whether a node can be accessibility focused.
+     * return: if node is accessibility focusable, return true.
+     * param: {node} should be not-null
+     */
     static bool IsAccessibilityFocusable(const RefPtr<FrameNode>& node);
 
     /*
-    * param: {node}, {info} should be not-null
-    */
+     * param: {node}, {info} should be not-null
+     */
     static bool IsAccessibilityFocusableDebug(const RefPtr<FrameNode>& node, std::unique_ptr<JsonValue>& info);
 
     virtual void GetExtraElementInfo(Accessibility::ExtraElementInfo& extraElementInfo) {}
@@ -629,7 +627,7 @@ public:
     {
         getRelatedElementInfoImpl_ = getRelatedElementInfoImpl;
     }
-    
+
     void GetAllExtraElementInfo(Accessibility::ExtraElementInfo& extraElementInfo)
     {
         if (getRelatedElementInfoImpl_) {
@@ -681,13 +679,8 @@ public:
 
 private:
     // node should be not-null
-    static bool HoverTestRecursive(
-        const PointF& parentPoint,
-        const RefPtr<FrameNode>& node,
-        AccessibilityHoverTestPath& path,
-        std::unique_ptr<HoverTestDebugTraceInfo>& debugInfo,
-        bool& ancestorGroupFlag
-    );
+    static bool HoverTestRecursive(const PointF& parentPoint, const RefPtr<FrameNode>& node,
+        AccessibilityHoverTestPath& path, std::unique_ptr<HoverTestDebugTraceInfo>& debugInfo, bool& ancestorGroupFlag);
 
     struct RecursiveParam {
         bool hitTarget;
@@ -698,15 +691,15 @@ private:
         AccessibilityHoverTestPath& path, std::unique_ptr<HoverTestDebugTraceInfo>& debugInfo,
         RecursiveParam recursiveParam);
 
-    static std::unique_ptr<JsonValue> CreateNodeSearchInfo(const RefPtr<FrameNode>& node, const PointF& parentPoint,
-        bool& ancestorGroupFlag);
+    static std::unique_ptr<JsonValue> CreateNodeSearchInfo(
+        const RefPtr<FrameNode>& node, const PointF& parentPoint, bool& ancestorGroupFlag);
 
     /*
-    * Get whether node and its children should be searched.
-    * return: first: node itself should be searched.
-    *         second: children of node should be searched.
-    * param: {node} should be not-null
-    */
+     * Get whether node and its children should be searched.
+     * return: first: node itself should be searched.
+     *         second: children of node should be searched.
+     * param: {node} should be not-null
+     */
     static std::tuple<bool, bool, bool> GetSearchStrategy(const RefPtr<FrameNode>& node, bool& ancestorGroupFlag);
 
     void GetGroupTextRecursive(bool forceGetChildren, std::string& text) const;

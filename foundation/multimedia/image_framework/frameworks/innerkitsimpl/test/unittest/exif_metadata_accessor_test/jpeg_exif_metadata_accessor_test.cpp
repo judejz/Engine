@@ -58,13 +58,13 @@ static const std::string IMAGE_OUTPUT_WRITE6_JPEG_PATH = "/data/local/tmp/image/
 static const std::string IMAGE_OUTPUT_WRITE7_JPEG_PATH = "/data/local/tmp/image/no_marknote.jpg";
 constexpr auto EXIF_ID = "Exif\0\0";
 constexpr auto EXIF_ID_SIZE = 6;
-}
+} // namespace
 
 class JpegExifMetadataAccessorTest : public testing::Test {
 public:
     JpegExifMetadataAccessorTest() {}
     ~JpegExifMetadataAccessorTest() {}
-    std::string GetProperty(const std::shared_ptr<ExifMetadata> &metadata, const std::string &prop);
+    std::string GetProperty(const std::shared_ptr<ExifMetadata>& metadata, const std::string& prop);
 };
 
 /**
@@ -246,8 +246,8 @@ HWTEST_F(JpegExifMetadataAccessorTest, Read004, TestSize.Level3)
     ASSERT_EQ(GetProperty(exifMetadata, "SubsecTimeDigitized"), "427000");
     ASSERT_EQ(GetProperty(exifMetadata, "SubsecTimeOriginal"), "427000");
     ASSERT_EQ(GetProperty(exifMetadata, "SubfileType"), "");
-    ASSERT_EQ(GetProperty(exifMetadata, "SubjectArea"),
-        "Within rectangle (width 183, height 259) around (x,y) = (10,20)");
+    ASSERT_EQ(
+        GetProperty(exifMetadata, "SubjectArea"), "Within rectangle (width 183, height 259) around (x,y) = (10,20)");
     ASSERT_EQ(GetProperty(exifMetadata, "SubjectDistanceRange"), "Unknown");
     ASSERT_EQ(GetProperty(exifMetadata, "BodySerialNumber"), "xx");
     ASSERT_EQ(GetProperty(exifMetadata, "BrightnessValue"), "2.50 EV (19.38 cd/m^2)");
@@ -367,7 +367,8 @@ HWTEST_F(JpegExifMetadataAccessorTest, Read006, TestSize.Level3)
     ASSERT_EQ(GetProperty(exifMetadata, "HwMnoteSceneSunsetConf"), "8");
     ASSERT_EQ(GetProperty(exifMetadata, "HwMnoteSceneTextConf"), "11");
     ASSERT_EQ(GetProperty(exifMetadata, "HwMnoteSceneVersion"), "1");
-    ASSERT_EQ(GetProperty(exifMetadata, "MakerNote"), "HwMnoteCaptureMode:1,HwMnoteBurstNumber:2,HwMnoteFrontCamera:3,"
+    ASSERT_EQ(GetProperty(exifMetadata, "MakerNote"),
+        "HwMnoteCaptureMode:1,HwMnoteBurstNumber:2,HwMnoteFrontCamera:3,"
         "HwMnoteRollAngle:4,HwMnotePitchAngle:5,HwMnotePhysicalAperture:6,"
         "HwMnoteFocusMode:7,HwMnoteFacePointer:122,HwMnoteFaceVersion:1,"
         "HwMnoteFaceCount:2,HwMnoteFaceConf:3,HwMnoteFaceSmileScore:1 2 3 4 5 6 7 8,"
@@ -395,18 +396,16 @@ HWTEST_F(JpegExifMetadataAccessorTest, Read007, TestSize.Level3)
     std::shared_ptr<ExifMetadata> exifMetadata = imageAccessor.Get();
     ASSERT_NE(exifMetadata, nullptr);
 
-    ASSERT_NE(GetProperty(exifMetadata, "MakerNote"),
-              "HwMnoteScenePointer:170,"
-              "HwMnoteSceneVersion:1207959808,"
-              "HwMnoteFacePointer:188,"
-              "HwMnoteFaceVersion:1207959808,"
-              "HwMnoteCaptureMode:0,"
-              "HwMnoteFrontCamera:0,"
-              "HwMnoteRollAngle:26,"
-              "HwMnotePitchAngle:-83,"
-              "HwMnotePhysicalAperture:1");
+    ASSERT_NE(GetProperty(exifMetadata, "MakerNote"), "HwMnoteScenePointer:170,"
+                                                      "HwMnoteSceneVersion:1207959808,"
+                                                      "HwMnoteFacePointer:188,"
+                                                      "HwMnoteFaceVersion:1207959808,"
+                                                      "HwMnoteCaptureMode:0,"
+                                                      "HwMnoteFrontCamera:0,"
+                                                      "HwMnoteRollAngle:26,"
+                                                      "HwMnotePitchAngle:-83,"
+                                                      "HwMnotePhysicalAperture:1");
 }
-
 
 /**
  * @tc.name: ReadBlob002
@@ -1190,8 +1189,8 @@ HWTEST_F(JpegExifMetadataAccessorTest, Write016, TestSize.Level3)
     ASSERT_EQ(GetProperty(exifMetadata, "RowsPerStrip"), "");
     ASSERT_EQ(GetProperty(exifMetadata, "StripByteCounts"), "");
     ASSERT_EQ(GetProperty(exifMetadata, "StripOffsets"), "");
-    ASSERT_EQ(GetProperty(exifMetadata, "SubjectArea"),
-        "Within rectangle (width 183, height 259) around (x,y) = (10,20)");
+    ASSERT_EQ(
+        GetProperty(exifMetadata, "SubjectArea"), "Within rectangle (width 183, height 259) around (x,y) = (10,20)");
 
     ASSERT_TRUE(exifMetadata->SetValue("LensSerialNumber", "XXX"));
     ASSERT_TRUE(exifMetadata->SetValue("CompositeImage", "1"));
@@ -1217,8 +1216,8 @@ HWTEST_F(JpegExifMetadataAccessorTest, Write016, TestSize.Level3)
     ASSERT_EQ(GetProperty(exifMetadata, "RowsPerStrip"), "0");
     ASSERT_EQ(GetProperty(exifMetadata, "StripByteCounts"), "0");
     ASSERT_EQ(GetProperty(exifMetadata, "StripOffsets"), "0");
-    ASSERT_EQ(GetProperty(exifMetadata, "SubjectArea"),
-        "Within rectangle (width 183, height 259) around (x,y) = (11,21)");
+    ASSERT_EQ(
+        GetProperty(exifMetadata, "SubjectArea"), "Within rectangle (width 183, height 259) around (x,y) = (11,21)");
 }
 
 /**
@@ -1309,8 +1308,8 @@ HWTEST_F(JpegExifMetadataAccessorTest, WriteBlob003, TestSize.Level3)
     ASSERT_EQ(outputBuf.Size(), inputBuf.Size());
 }
 
-std::string JpegExifMetadataAccessorTest::GetProperty(const std::shared_ptr<ExifMetadata> &metadata,
-    const std::string &prop)
+std::string JpegExifMetadataAccessorTest::GetProperty(
+    const std::shared_ptr<ExifMetadata>& metadata, const std::string& prop)
 {
     std::string value;
     metadata->GetValue(prop, value);

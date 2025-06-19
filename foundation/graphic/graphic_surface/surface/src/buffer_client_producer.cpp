@@ -23,39 +23,34 @@
 #include "securec.h"
 #include "rs_frame_report_ext.h"
 
-#define DEFINE_MESSAGE_VARIABLES(arg, ret, opt)                            \
-    MessageOption opt;                                                     \
-    MessageParcel arg;                                                     \
-    MessageParcel ret;                                                     \
-    do {                                                                   \
-        GSError retCode = MessageVariables(arg);                           \
-        if (retCode != GSERROR_OK) {                                       \
-            return retCode;                                                \
-        }                                                                  \
+#define DEFINE_MESSAGE_VARIABLES(arg, ret, opt)  \
+    MessageOption opt;                           \
+    MessageParcel arg;                           \
+    MessageParcel ret;                           \
+    do {                                         \
+        GSError retCode = MessageVariables(arg); \
+        if (retCode != GSERROR_OK) {             \
+            return retCode;                      \
+        }                                        \
     } while (0)
 
-#define SEND_REQUEST(COMMAND, arguments, reply, option)                    \
-    do {                                                                   \
-        GSError ret = SendRequest(COMMAND, arguments, reply, option);      \
-        if (ret != GSERROR_OK) {                                           \
-            return ret;                                                    \
-        }                                                                  \
+#define SEND_REQUEST(COMMAND, arguments, reply, option)               \
+    do {                                                              \
+        GSError ret = SendRequest(COMMAND, arguments, reply, option); \
+        if (ret != GSERROR_OK) {                                      \
+            return ret;                                               \
+        }                                                             \
     } while (0)
 
 namespace OHOS {
 namespace {
-    constexpr size_t MATRIX4_SIZE = 16;
+constexpr size_t MATRIX4_SIZE = 16;
 }
-BufferClientProducer::BufferClientProducer(const sptr<IRemoteObject>& impl)
-    : IRemoteProxy<IBufferProducer>(impl)
-{
-}
+BufferClientProducer::BufferClientProducer(const sptr<IRemoteObject>& impl) : IRemoteProxy<IBufferProducer>(impl) {}
 
-BufferClientProducer::~BufferClientProducer()
-{
-}
+BufferClientProducer::~BufferClientProducer() {}
 
-GSError BufferClientProducer::MessageVariables(MessageParcel &arg)
+GSError BufferClientProducer::MessageVariables(MessageParcel& arg)
 {
     if (!(arg).WriteInterfaceToken(GetDescriptor())) {
         BLOGE("write interface token failed");
@@ -64,8 +59,8 @@ GSError BufferClientProducer::MessageVariables(MessageParcel &arg)
     return GSERROR_OK;
 }
 
-GSError BufferClientProducer::SendRequest(uint32_t command, MessageParcel &arg,
-                                          MessageParcel &reply, MessageOption &opt)
+GSError BufferClientProducer::SendRequest(
+    uint32_t command, MessageParcel& arg, MessageParcel& reply, MessageOption& opt)
 {
     sptr<IRemoteObject> remote = Remote();
     if (remote == nullptr) {
@@ -80,7 +75,7 @@ GSError BufferClientProducer::SendRequest(uint32_t command, MessageParcel &arg,
     return GSERROR_OK;
 }
 
-GSError BufferClientProducer::CheckRetval(MessageParcel &reply)
+GSError BufferClientProducer::CheckRetval(MessageParcel& reply)
 {
     int32_t ret = reply.ReadInt32();
     if (ret != GSERROR_OK) {
@@ -90,8 +85,8 @@ GSError BufferClientProducer::CheckRetval(MessageParcel &reply)
     return GSERROR_OK;
 }
 
-GSError BufferClientProducer::RequestBuffer(const BufferRequestConfig &config, sptr<BufferExtraData> &bedata,
-                                            RequestBufferReturnValue &retval)
+GSError BufferClientProducer::RequestBuffer(
+    const BufferRequestConfig& config, sptr<BufferExtraData>& bedata, RequestBufferReturnValue& retval)
 {
     DEFINE_MESSAGE_VARIABLES(arguments, reply, option);
 
@@ -121,8 +116,8 @@ GSError BufferClientProducer::RequestBuffer(const BufferRequestConfig &config, s
     return GSERROR_OK;
 }
 
-GSError BufferClientProducer::RequestBuffers(const BufferRequestConfig &config,
-    std::vector<sptr<BufferExtraData>> &bedata, std::vector<RequestBufferReturnValue> &retvalues)
+GSError BufferClientProducer::RequestBuffers(const BufferRequestConfig& config,
+    std::vector<sptr<BufferExtraData>>& bedata, std::vector<RequestBufferReturnValue>& retvalues)
 {
     DEFINE_MESSAGE_VARIABLES(arguments, reply, option);
 
@@ -140,11 +135,11 @@ GSError BufferClientProducer::RequestBuffers(const BufferRequestConfig &config,
         BLOGNE("num is invalid, %{public}u", num);
         return SURFACE_ERROR_UNKOWN;
     }
-    
+
     ret = GSERROR_OK;
     retvalues.resize(num);
     for (size_t i = 0; i < num; ++i) {
-        auto &retval = retvalues[i];
+        auto& retval = retvalues[i];
         ret = ReadSurfaceBufferImpl(reply, retval.sequence, retval.buffer);
         if (ret != GSERROR_OK) {
             return SURFACE_ERROR_UNKOWN;
@@ -162,8 +157,8 @@ GSError BufferClientProducer::RequestBuffers(const BufferRequestConfig &config,
     return ret;
 }
 
-GSError BufferClientProducer::GetLastFlushedBufferCommon(sptr<SurfaceBuffer>& buffer,
-    sptr<SyncFence>& fence, float matrix[16], uint32_t matrixSize, bool isUseNewMatrix, uint32_t command)
+GSError BufferClientProducer::GetLastFlushedBufferCommon(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence,
+    float matrix[16], uint32_t matrixSize, bool isUseNewMatrix, uint32_t command)
 {
     DEFINE_MESSAGE_VARIABLES(arguments, reply, option);
     arguments.WriteBool(isUseNewMatrix);
@@ -185,22 +180,22 @@ GSError BufferClientProducer::GetLastFlushedBufferCommon(sptr<SurfaceBuffer>& bu
     fence = SyncFence::ReadFromMessageParcel(reply);
     std::vector<float> readMatrixVector;
     reply.ReadFloatVector(&readMatrixVector);
-    if (memcpy_s(matrix, matrixSize * sizeof(float),
-        readMatrixVector.data(), readMatrixVector.size() * sizeof(float)) != EOK) {
+    if (memcpy_s(matrix, matrixSize * sizeof(float), readMatrixVector.data(),
+            readMatrixVector.size() * sizeof(float)) != EOK) {
         BLOGN_FAILURE("memcpy_s fail");
         return SURFACE_ERROR_UNKOWN;
     }
     return GSERROR_OK;
 }
 
-GSError BufferClientProducer::GetLastFlushedBuffer(sptr<SurfaceBuffer>& buffer,
-    sptr<SyncFence>& fence, float matrix[16], bool isUseNewMatrix)
+GSError BufferClientProducer::GetLastFlushedBuffer(
+    sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, float matrix[16], bool isUseNewMatrix)
 {
-    return GetLastFlushedBufferCommon(buffer, fence,
-        matrix, MATRIX4_SIZE, isUseNewMatrix, BUFFER_PRODUCER_GET_LAST_FLUSHED_BUFFER);
+    return GetLastFlushedBufferCommon(
+        buffer, fence, matrix, MATRIX4_SIZE, isUseNewMatrix, BUFFER_PRODUCER_GET_LAST_FLUSHED_BUFFER);
 }
 
-GSError BufferClientProducer::GetProducerInitInfo(ProducerInitInfo &info)
+GSError BufferClientProducer::GetProducerInitInfo(ProducerInitInfo& info)
 {
     DEFINE_MESSAGE_VARIABLES(arguments, reply, option);
     token_ = new IRemoteStub<IBufferProducerToken>();
@@ -224,8 +219,8 @@ GSError BufferClientProducer::CancelBuffer(uint32_t sequence, sptr<BufferExtraDa
     return CheckRetval(reply);
 }
 
-GSError BufferClientProducer::FlushBuffer(uint32_t sequence, sptr<BufferExtraData> bedata,
-                                          sptr<SyncFence> fence, BufferFlushConfigWithDamages &config)
+GSError BufferClientProducer::FlushBuffer(
+    uint32_t sequence, sptr<BufferExtraData> bedata, sptr<SyncFence> fence, BufferFlushConfigWithDamages& config)
 {
     DEFINE_MESSAGE_VARIABLES(arguments, reply, option);
 
@@ -246,10 +241,9 @@ GSError BufferClientProducer::FlushBuffer(uint32_t sequence, sptr<BufferExtraDat
     return GSERROR_OK;
 }
 
-GSError BufferClientProducer::FlushBuffers(const std::vector<uint32_t> &sequences,
-    const std::vector<sptr<BufferExtraData>> &bedata,
-    const std::vector<sptr<SyncFence>> &fences,
-    const std::vector<BufferFlushConfigWithDamages> &configs)
+GSError BufferClientProducer::FlushBuffers(const std::vector<uint32_t>& sequences,
+    const std::vector<sptr<BufferExtraData>>& bedata, const std::vector<sptr<SyncFence>>& fences,
+    const std::vector<BufferFlushConfigWithDamages>& configs)
 {
     DEFINE_MESSAGE_VARIABLES(arguments, reply, option);
 
@@ -345,7 +339,7 @@ GSError BufferClientProducer::SetQueueSize(uint32_t queueSize)
     return CheckRetval(reply);
 }
 
-GSError BufferClientProducer::GetName(std::string &name)
+GSError BufferClientProducer::GetName(std::string& name)
 {
     {
         std::lock_guard<std::mutex> lockGuard(mutex_);
@@ -502,8 +496,8 @@ GSError BufferClientProducer::SetTransform(GraphicTransformType transform)
     return GSERROR_OK;
 }
 
-GSError BufferClientProducer::IsSupportedAlloc(const std::vector<BufferVerifyAllocInfo> &infos,
-                                               std::vector<bool> &supporteds)
+GSError BufferClientProducer::IsSupportedAlloc(
+    const std::vector<BufferVerifyAllocInfo>& infos, std::vector<bool>& supporteds)
 {
     DEFINE_MESSAGE_VARIABLES(arguments, reply, option);
 
@@ -564,7 +558,7 @@ GSError BufferClientProducer::SetBufferHold(bool hold)
     return CheckRetval(reply);
 }
 
-GSError BufferClientProducer::SetMetaData(uint32_t sequence, const std::vector<GraphicHDRMetaData> &metaData)
+GSError BufferClientProducer::SetMetaData(uint32_t sequence, const std::vector<GraphicHDRMetaData>& metaData)
 {
     DEFINE_MESSAGE_VARIABLES(arguments, reply, option);
     arguments.WriteUint32(sequence);
@@ -573,8 +567,8 @@ GSError BufferClientProducer::SetMetaData(uint32_t sequence, const std::vector<G
     return CheckRetval(reply);
 }
 
-GSError BufferClientProducer::SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey key,
-                                             const std::vector<uint8_t> &metaData)
+GSError BufferClientProducer::SetMetaDataSet(
+    uint32_t sequence, GraphicHDRMetadataKey key, const std::vector<uint8_t>& metaData)
 {
     DEFINE_MESSAGE_VARIABLES(arguments, reply, option);
     arguments.WriteUint32(sequence);
@@ -584,7 +578,7 @@ GSError BufferClientProducer::SetMetaDataSet(uint32_t sequence, GraphicHDRMetada
     return CheckRetval(reply);
 }
 
-GSError BufferClientProducer::SetTunnelHandle(const GraphicExtDataHandle *handle)
+GSError BufferClientProducer::SetTunnelHandle(const GraphicExtDataHandle* handle)
 {
     DEFINE_MESSAGE_VARIABLES(arguments, reply, option);
     if (handle == nullptr) {
@@ -597,7 +591,7 @@ GSError BufferClientProducer::SetTunnelHandle(const GraphicExtDataHandle *handle
     return CheckRetval(reply);
 }
 
-GSError BufferClientProducer::GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type, int64_t &time)
+GSError BufferClientProducer::GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type, int64_t& time)
 {
     DEFINE_MESSAGE_VARIABLES(arguments, reply, option);
     arguments.WriteUint32(sequence);
@@ -616,7 +610,7 @@ sptr<NativeSurface> BufferClientProducer::GetNativeSurface()
     return nullptr;
 }
 
-GSError BufferClientProducer::GetTransform(GraphicTransformType &transform)
+GSError BufferClientProducer::GetTransform(GraphicTransformType& transform)
 {
     DEFINE_MESSAGE_VARIABLES(arguments, reply, option);
     SEND_REQUEST(BUFFER_PRODUCER_GET_TRANSFORM, arguments, reply, option);
@@ -629,7 +623,7 @@ GSError BufferClientProducer::GetTransform(GraphicTransformType &transform)
     return GSERROR_OK;
 }
 
-GSError BufferClientProducer::GetTransformHint(GraphicTransformType &transformHint)
+GSError BufferClientProducer::GetTransformHint(GraphicTransformType& transformHint)
 {
     return GSERROR_NOT_SUPPORT;
 }
@@ -652,7 +646,7 @@ GSError BufferClientProducer::SetSurfaceSourceType(OHSurfaceSource sourceType)
     return CheckRetval(reply);
 }
 
-GSError BufferClientProducer::GetSurfaceSourceType(OHSurfaceSource &sourceType)
+GSError BufferClientProducer::GetSurfaceSourceType(OHSurfaceSource& sourceType)
 {
     DEFINE_MESSAGE_VARIABLES(arguments, reply, option);
     SEND_REQUEST(BUFFER_PRODUCER_GET_SOURCE_TYPE, arguments, reply, option);
@@ -672,7 +666,7 @@ GSError BufferClientProducer::SetSurfaceAppFrameworkType(std::string appFramewor
     return CheckRetval(reply);
 }
 
-GSError BufferClientProducer::GetSurfaceAppFrameworkType(std::string &appFrameworkType)
+GSError BufferClientProducer::GetSurfaceAppFrameworkType(std::string& appFrameworkType)
 {
     DEFINE_MESSAGE_VARIABLES(arguments, reply, option);
     SEND_REQUEST(BUFFER_PRODUCER_GET_APP_FRAMEWORK_TYPE, arguments, reply, option);
@@ -704,11 +698,11 @@ GSError BufferClientProducer::SetSdrWhitePointBrightness(float brightness)
     return CheckRetval(reply);
 }
 
-GSError BufferClientProducer::AcquireLastFlushedBuffer(sptr<SurfaceBuffer> &buffer, sptr<SyncFence> &fence,
-    float matrix[16], uint32_t matrixSize, bool isUseNewMatrix)
+GSError BufferClientProducer::AcquireLastFlushedBuffer(
+    sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, float matrix[16], uint32_t matrixSize, bool isUseNewMatrix)
 {
-    return GetLastFlushedBufferCommon(buffer, fence,
-        matrix, matrixSize, isUseNewMatrix, BUFFER_PRODUCER_ACQUIRE_LAST_FLUSHED_BUFFER);
+    return GetLastFlushedBufferCommon(
+        buffer, fence, matrix, matrixSize, isUseNewMatrix, BUFFER_PRODUCER_ACQUIRE_LAST_FLUSHED_BUFFER);
 }
 
 GSError BufferClientProducer::ReleaseLastFlushedBuffer(uint32_t sequence)

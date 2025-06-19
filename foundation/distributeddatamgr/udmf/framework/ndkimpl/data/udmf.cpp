@@ -72,7 +72,7 @@ static char** StrVectorToTypesArray(const std::vector<std::string>& strVector)
     if (vectorSize > MAX_RECORDS_COUNT) {
         return nullptr;
     }
-    char** typesArray = new (std::nothrow) char* [vectorSize] {nullptr};
+    char** typesArray = new (std::nothrow) char* [vectorSize] { nullptr };
     for (unsigned int i = 0; i < vectorSize; ++i) {
         unsigned int strLen = strVector[i].length() + 1;
         if (strLen > MAX_KEY_STRING_LEN) {
@@ -81,8 +81,7 @@ static char** StrVectorToTypesArray(const std::vector<std::string>& strVector)
             return nullptr;
         }
         typesArray[i] = new (std::nothrow) char[strLen];
-        if (typesArray[i] == nullptr ||
-            (strcpy_s(typesArray[i], strLen, strVector[i].c_str())) != EOK) {
+        if (typesArray[i] == nullptr || (strcpy_s(typesArray[i], strLen, strVector[i].c_str())) != EOK) {
             LOG_ERROR(UDMF_CAPI, "string copy failed");
             DestroyStringArray(typesArray, vectorSize);
             return nullptr;
@@ -91,8 +90,8 @@ static char** StrVectorToTypesArray(const std::vector<std::string>& strVector)
     return typesArray;
 }
 
-static OH_UdmfRecord** CreateUnifiedDataRecordsArray(OH_UdmfData* unifiedData,
-                                                     std::vector<std::shared_ptr<UnifiedRecord>>& records)
+static OH_UdmfRecord** CreateUnifiedDataRecordsArray(
+    OH_UdmfData* unifiedData, std::vector<std::shared_ptr<UnifiedRecord>>& records)
 {
     unsigned int size = static_cast<unsigned int>(records.size());
     if (unifiedData == nullptr || size == 0 || size > MAX_RECORDS_COUNT) {
@@ -117,14 +116,12 @@ static OH_UdmfRecord** CreateUnifiedDataRecordsArray(OH_UdmfData* unifiedData,
 
 static bool IsUnifiedDataValid(OH_UdmfData* data)
 {
-    return data != nullptr && data->unifiedData_ != nullptr &&
-           data->cid == NdkStructId::UDMF_UNIFIED_DATA_STRUCT_ID;
+    return data != nullptr && data->unifiedData_ != nullptr && data->cid == NdkStructId::UDMF_UNIFIED_DATA_STRUCT_ID;
 }
 
 static bool IsUnifiedRecordValid(OH_UdmfRecord* record)
 {
-    return record != nullptr && record->record_ != nullptr &&
-           record->cid == NdkStructId::UDMF_UNIFIED_RECORD_STRUCT_ID;
+    return record != nullptr && record->record_ != nullptr && record->cid == NdkStructId::UDMF_UNIFIED_RECORD_STRUCT_ID;
 }
 
 static bool IsUnifiedPropertiesValid(OH_UdmfProperty* properties)
@@ -235,7 +232,7 @@ int OH_Udmf_GetUnifiedData(const char* key, Udmf_Intention intention, OH_UdmfDat
         default:
             return UDMF_E_INVALID_PARAM;
     }
-    QueryOption query = {.key = std::string(key), .intention = queryOptIntent};
+    QueryOption query = { .key = std::string(key), .intention = queryOptIntent };
     if (UdmfClient::GetInstance().GetData(query, *(data->unifiedData_)) != E_OK) {
         LOG_ERROR(UDMF_CAPI, "get data error");
         return UDMF_ERR;
@@ -256,7 +253,7 @@ int OH_Udmf_SetUnifiedData(Udmf_Intention intention, OH_UdmfData* unifiedData, c
         default:
             return UDMF_E_INVALID_PARAM;
     }
-    CustomOption option = {.intention = customOptIntent};
+    CustomOption option = { .intention = customOptIntent };
     std::string keyStr;
     if ((UdmfClient::GetInstance().SetData(option, *(unifiedData->unifiedData_), keyStr)) != E_OK) {
         LOG_ERROR(UDMF_CAPI, "set data error");
@@ -410,7 +407,7 @@ int OH_UdmfRecord_GetPlainText(OH_UdmfRecord* record, OH_UdsPlainText* plainText
     if (record->record_->GetType() != PLAIN_TEXT) {
         return UDMF_ERR;
     }
-    auto plain = static_cast<PlainText *>((record->record_).get());
+    auto plain = static_cast<PlainText*>((record->record_).get());
     if (plain == nullptr) {
         return UDMF_ERR;
     }
@@ -428,7 +425,7 @@ int OH_UdmfRecord_GetHyperlink(OH_UdmfRecord* record, OH_UdsHyperlink* hyperlink
     if (record->record_->GetType() != HYPERLINK) {
         return UDMF_ERR;
     }
-    auto link = static_cast<Link *>((record->record_).get());
+    auto link = static_cast<Link*>((record->record_).get());
     if (link == nullptr) {
         return UDMF_ERR;
     }
@@ -446,7 +443,7 @@ int OH_UdmfRecord_GetHtml(OH_UdmfRecord* record, OH_UdsHtml* html)
     if (record->record_->GetType() != HTML) {
         return UDMF_ERR;
     }
-    auto htmlPtr = static_cast<Html *>((record->record_).get());
+    auto htmlPtr = static_cast<Html*>((record->record_).get());
     if (htmlPtr == nullptr) {
         return UDMF_ERR;
     }
@@ -464,7 +461,7 @@ int OH_UdmfRecord_GetAppItem(OH_UdmfRecord* record, OH_UdsAppItem* appItem)
     if (record->record_->GetType() != SYSTEM_DEFINED_APP_ITEM) {
         return UDMF_ERR;
     }
-    auto appDefRecord = static_cast<SystemDefinedAppItem *>((record->record_).get());
+    auto appDefRecord = static_cast<SystemDefinedAppItem*>((record->record_).get());
     if (appDefRecord == nullptr) {
         return UDMF_ERR;
     }
@@ -531,8 +528,9 @@ Udmf_ShareOption OH_UdmfProperty_GetShareOption(OH_UdmfProperty* properties)
 
 int OH_UdmfProperty_GetExtrasIntParam(OH_UdmfProperty* properties, const char* key, const int defaultValue)
 {
-    return (IsUnifiedPropertiesValid(properties) && key != nullptr) ?
-           properties->properties_->extras.GetIntParam(key, defaultValue) : defaultValue;
+    return (IsUnifiedPropertiesValid(properties) && key != nullptr)
+               ? properties->properties_->extras.GetIntParam(key, defaultValue)
+               : defaultValue;
 }
 
 const char* OH_UdmfProperty_GetExtrasStringParam(OH_UdmfProperty* properties, const char* key)

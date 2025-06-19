@@ -42,8 +42,8 @@ Typeface* FontMgr::LoadDynamicFont(const std::string& familyName, const uint8_t*
     return nullptr;
 }
 
-Typeface* FontMgr::LoadThemeFont(const std::string& familyName, const std::string& themeName,
-    const uint8_t* data, size_t dataLength)
+Typeface* FontMgr::LoadThemeFont(
+    const std::string& familyName, const std::string& themeName, const uint8_t* data, size_t dataLength)
 {
     if (fontMgrImpl_) {
         return fontMgrImpl_->LoadThemeFont(familyName, themeName, data, dataLength);
@@ -60,9 +60,8 @@ void FontMgr::LoadThemeFont(const std::string& themeName, std::shared_ptr<Typefa
 }
 #endif
 
-Typeface* FontMgr::MatchFamilyStyleCharacter(const char familyName[], const FontStyle& fontStyle,
-                                             const char* bcp47[], int bcp47Count,
-                                             int32_t character) const
+Typeface* FontMgr::MatchFamilyStyleCharacter(
+    const char familyName[], const FontStyle& fontStyle, const char* bcp47[], int bcp47Count, int32_t character) const
 {
     if (fontMgrImpl_) {
         return fontMgrImpl_->MatchFamilyStyleCharacter(familyName, fontStyle, bcp47, bcp47Count, character);

@@ -28,7 +28,7 @@
 
 namespace OHOS::DistributedRdb {
 using namespace OHOS::Rdb;
-using RdbServiceProxy =  DistributedRdb::RdbServiceProxy;
+using RdbServiceProxy = DistributedRdb::RdbServiceProxy;
 using namespace OHOS::NativeRdb;
 using namespace OHOS::DistributedRdb::RelationalStore;
 
@@ -36,9 +36,8 @@ class DeathStub : public IRemoteBroker {
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.DistributedRdb.DeathStub");
 };
-class DeathStubImpl : public IRemoteStub<DeathStub> {
-};
-std::shared_ptr<RdbStoreDataServiceProxy> RdbManagerImpl::GetDistributedDataManager(const std::string &bundleName)
+class DeathStubImpl : public IRemoteStub<DeathStub> {};
+std::shared_ptr<RdbStoreDataServiceProxy> RdbManagerImpl::GetDistributedDataManager(const std::string& bundleName)
 {
     auto manager = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
     if (manager == nullptr) {
@@ -58,14 +57,14 @@ std::shared_ptr<RdbStoreDataServiceProxy> RdbManagerImpl::GetDistributedDataMana
 
     sptr<IRemoteObject> observer = new (std::nothrow) DeathStubImpl();
     dataService->RegisterDeathObserver(bundleName, observer);
-    return std::shared_ptr<RdbStoreDataServiceProxy>(dataService.GetRefPtr(), [dataService, observer](const auto *) {});
+    return std::shared_ptr<RdbStoreDataServiceProxy>(dataService.GetRefPtr(), [dataService, observer](const auto*) {});
 }
 
 static void LinkToDeath(const sptr<IRemoteObject>& remote)
 {
     auto& manager = RdbManagerImpl::GetInstance();
     sptr<RdbManagerImpl::ServiceDeathRecipient> deathRecipient =
-        new(std::nothrow) RdbManagerImpl::ServiceDeathRecipient(&manager);
+        new (std::nothrow) RdbManagerImpl::ServiceDeathRecipient(&manager);
     if (deathRecipient == nullptr) {
         LOG_ERROR("new ServiceDeathRecipient failed.");
         return;
@@ -75,9 +74,7 @@ static void LinkToDeath(const sptr<IRemoteObject>& remote)
     }
 }
 
-RdbManagerImpl::RdbManagerImpl()
-{
-}
+RdbManagerImpl::RdbManagerImpl() {}
 
 RdbManagerImpl::~RdbManagerImpl()
 {
@@ -90,7 +87,7 @@ RdbManagerImpl& RdbManagerImpl::GetInstance()
     return manager;
 }
 
-std::pair<int32_t, std::shared_ptr<RdbService>> RdbManagerImpl::GetRdbService(const RdbSyncerParam &param)
+std::pair<int32_t, std::shared_ptr<RdbService>> RdbManagerImpl::GetRdbService(const RdbSyncerParam& param)
 {
     if (param.bundleName_.empty()) {
         return { E_INVALID_ARGS, nullptr };
@@ -132,7 +129,7 @@ std::pair<int32_t, std::shared_ptr<RdbService>> RdbManagerImpl::GetRdbService(co
     sptr<IRdbService> serviceBase = rdbService;
     LinkToDeath(serviceBase->AsObject());
     // the rdbService is not null, so rdbService.GetRefPtr() is not null;
-    rdbService_ = std::shared_ptr<RdbService>(rdbService.GetRefPtr(), [rdbService](const auto *) {});
+    rdbService_ = std::shared_ptr<RdbService>(rdbService.GetRefPtr(), [rdbService](const auto*) {});
     param_ = param;
     return { E_OK, rdbService_ };
 }
@@ -167,12 +164,11 @@ void RdbManagerImpl::ResetServiceHandle()
     rdbService_ = nullptr;
 }
 
-RdbStoreDataServiceProxy::RdbStoreDataServiceProxy(const sptr<IRemoteObject> &impl)
+RdbStoreDataServiceProxy::RdbStoreDataServiceProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<DistributedRdb::IKvStoreDataService>(impl)
-{
-}
+{}
 
-sptr<IRemoteObject> RdbStoreDataServiceProxy::GetFeatureInterface(const std::string &name)
+sptr<IRemoteObject> RdbStoreDataServiceProxy::GetFeatureInterface(const std::string& name)
 {
     LOG_DEBUG("%{public}s", name.c_str());
     MessageParcel data;
@@ -188,8 +184,8 @@ sptr<IRemoteObject> RdbStoreDataServiceProxy::GetFeatureInterface(const std::str
 
     MessageParcel reply;
     MessageOption mo { MessageOption::TF_SYNC };
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(KvStoreInterfaceCode::GET_FEATURE_INTERFACE), data, reply, mo);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(KvStoreInterfaceCode::GET_FEATURE_INTERFACE), data, reply, mo);
     if (error != 0) {
         LOG_ERROR("SendRequest returned %{public}d", error);
         return nullptr;
@@ -203,7 +199,7 @@ sptr<IRemoteObject> RdbStoreDataServiceProxy::GetFeatureInterface(const std::str
     return remoteObject;
 }
 
-int32_t RdbStoreDataServiceProxy::RegisterDeathObserver(const std::string &bundleName, sptr<IRemoteObject> observer)
+int32_t RdbStoreDataServiceProxy::RegisterDeathObserver(const std::string& bundleName, sptr<IRemoteObject> observer)
 {
     MessageParcel data;
     if (!data.WriteInterfaceToken(RdbStoreDataServiceProxy::GetDescriptor())) {
@@ -218,8 +214,8 @@ int32_t RdbStoreDataServiceProxy::RegisterDeathObserver(const std::string &bundl
 
     MessageParcel reply;
     MessageOption mo { MessageOption::TF_SYNC };
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(KvStoreInterfaceCode::REGISTER_DEATH_OBSERVER), data, reply, mo);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(KvStoreInterfaceCode::REGISTER_DEATH_OBSERVER), data, reply, mo);
     if (error != 0) {
         LOG_ERROR("SendRequest returned %{public}d", error);
         return E_ERROR;

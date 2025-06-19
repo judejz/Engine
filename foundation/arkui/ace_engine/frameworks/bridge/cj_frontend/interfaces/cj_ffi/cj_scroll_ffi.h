@@ -133,7 +133,7 @@ CJ_EXPORT CJOffset FfiOHOSAceFrameworkScrollerCurrentOffset(int64_t selfID);
 CJ_EXPORT bool FfiOHOSAceFrameworkScrollerIsAtEnd(int64_t selfID);
 CJ_EXPORT CJRectResult FfiOHOSAceFrameworkScrollerGetItemRect(int64_t selfID, int32_t index);
 // CJ_EXPORT int32_t FfiOHOSAceFrameworkScrollerGetItemIndex(
-    // int64_t selfID, double xOffset, int32_t xUnit, double yOffset, int32_t yUnit);
+// int64_t selfID, double xOffset, int32_t xUnit, double yOffset, int32_t yUnit);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_SCROLL_FFI_H

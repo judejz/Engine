@@ -85,8 +85,8 @@ void IEventObserver::SyncBundleName(int32_t pid, int32_t uid, std::string bundle
     int32_t getUid = uid;
     std::string getName = bundleName;
     int32_t getStatus = syncStatus;
-    MMI_HILOGD("SyncBundleName info is : %{public}d, %{public}d, %{public}s, %{public}d",
-        getPid, getUid, getName.c_str(), getStatus);
+    MMI_HILOGD("SyncBundleName info is : %{public}d, %{public}d, %{public}s, %{public}d", getPid, getUid,
+        getName.c_str(), getStatus);
 }
 
 int32_t MMIWindowChecker::CheckWindowId(int32_t windowId) const
@@ -180,7 +180,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_InterceptTabletToolEvent_001, TestSi
 {
     CALL_TEST_DEBUG;
     auto interceptor = GetPtr<InputEventCallback>();
-    int32_t interceptorId{InputManager::GetInstance()->AddInterceptor(interceptor)};
+    int32_t interceptorId { InputManager::GetInstance()->AddInterceptor(interceptor) };
     EXPECT_TRUE(IsValidHandlerId(interceptorId));
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_WAIT_FOR_OP));
 
@@ -420,8 +420,8 @@ HWTEST_F(InputManagerTest, InputManagerTest_SubscribeKeyEvent_04, TestSize.Level
 HWTEST_F(InputManagerTest, TestGetKeystrokeAbility_001, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::vector<int32_t> keyCodes = {
-        KeyEvent::KEYCODE_VOLUME_DOWN, KeyEvent::KEYCODE_VOLUME_MUTE, KeyEvent::KEYCODE_DEL};
+    std::vector<int32_t> keyCodes = { KeyEvent::KEYCODE_VOLUME_DOWN, KeyEvent::KEYCODE_VOLUME_MUTE,
+        KeyEvent::KEYCODE_DEL };
     int32_t result = InputManager::GetInstance()->SupportKeys(
         0, keyCodes, [](std::vector<bool> keystrokeAbility) { MMI_HILOGD("TestGetKeystrokeAbility_001 callback ok"); });
     ASSERT_EQ(result, 0);
@@ -731,7 +731,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_EnableCombineKey_002, TestSize.Level
 HWTEST_F(InputManagerTest, InputManagerTest_TouchScreenHotArea_001, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupTouchScreenEvent001()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupTouchScreenEvent001() };
     ASSERT_TRUE(pointerEvent != nullptr);
     InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
     ASSERT_EQ(pointerEvent->GetSourceType(), PointerEvent::SOURCE_TYPE_TOUCHSCREEN);
@@ -746,7 +746,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_TouchScreenHotArea_001, TestSize.Lev
 HWTEST_F(InputManagerTest, InputManagerTest_TouchScreenHotArea_002, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    std::shared_ptr<PointerEvent> pointerEvent{InputManagerUtil::SetupTouchScreenEvent002()};
+    std::shared_ptr<PointerEvent> pointerEvent { InputManagerUtil::SetupTouchScreenEvent002() };
     ASSERT_TRUE(pointerEvent != nullptr);
     InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
     ASSERT_EQ(pointerEvent->GetSourceType(), PointerEvent::SOURCE_TYPE_TOUCHSCREEN);
@@ -784,7 +784,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_UpdateDisplayInfo001, TestSize.Level
     displayGroupInfo.height = 2000;
     DisplayInfo displayInfo;
     displayInfo.id = 0;
-    displayInfo.x =1;
+    displayInfo.x = 1;
     displayInfo.y = 1;
     displayInfo.width = 2;
     displayInfo.height = 2;
@@ -797,11 +797,11 @@ HWTEST_F(InputManagerTest, InputManagerTest_UpdateDisplayInfo001, TestSize.Level
     info.id = 1;
     info.pid = 1;
     info.uid = 1;
-    info.area = {1, 1, 1, 1};
+    info.area = { 1, 1, 1, 1 };
     info.defaultHotAreas = { info.area };
     info.pointerHotAreas = { info.area };
-    info.pointerChangeAreas = {16, 5, 16, 5, 16, 5, 16, 5};
-    info.transform = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    info.pointerChangeAreas = { 16, 5, 16, 5, 16, 5, 16, 5 };
+    info.transform = { 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f };
     info.agentWindowId = 1;
     info.flags = 0;
     info.displayId = 0;
@@ -824,7 +824,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_UpdateDisplayInfo002, TestSize.Level
     displayGroupInfo.height = 2000;
     DisplayInfo displayInfo;
     displayInfo.id = 0;
-    displayInfo.x =1;
+    displayInfo.x = 1;
     displayInfo.y = 1;
     displayInfo.width = 2;
     displayInfo.height = 2;
@@ -839,11 +839,11 @@ HWTEST_F(InputManagerTest, InputManagerTest_UpdateDisplayInfo002, TestSize.Level
         info.id = i + 1;
         info.pid = 1;
         info.uid = 1;
-        info.area = {1, 1, 1, 1};
+        info.area = { 1, 1, 1, 1 };
         info.defaultHotAreas = { info.area };
         info.pointerHotAreas = { info.area };
-        info.pointerChangeAreas = {16, 5, 16, 5, 16, 5, 16, 5};
-        info.transform = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+        info.pointerChangeAreas = { 16, 5, 16, 5, 16, 5, 16, 5 };
+        info.transform = { 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f };
         info.agentWindowId = 1;
         info.flags = 0;
         info.displayId = 0;
@@ -869,7 +869,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_UpdateDisplayInfo003, TestSize.Level
     DisplayInfo displayInfo;
     for (uint32_t i = 0; i < 2; i++) { // one is default-display and another is simulate display
         displayInfo.id = i;
-        displayInfo.x =1;
+        displayInfo.x = 1;
         displayInfo.y = 1;
         displayInfo.width = 2;
         displayInfo.height = 2;
@@ -884,7 +884,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_UpdateDisplayInfo003, TestSize.Level
         info.id = 1;
         info.pid = 1;
         info.uid = 1;
-        info.defaultHotAreas = { {1, 1, 1, 1} };
+        info.defaultHotAreas = { { 1, 1, 1, 1 } };
         info.agentWindowId = 1;
         info.flags = 0;
         info.displayId = i;
@@ -908,7 +908,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_UpdateWindowGroupInfo_001, TestSize.
     WindowGroupInfo windowGroupInfo;
     windowGroupInfo.displayId = 0;
     windowGroupInfo.focusWindowId = 1;
-    windowGroupInfo.windowsInfo = {window};
+    windowGroupInfo.windowsInfo = { window };
     ASSERT_NO_FATAL_FAILURE(InputManager::GetInstance()->UpdateWindowInfo(windowGroupInfo));
 }
 
@@ -925,7 +925,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_UpdateWindowGroupInfo_002, TestSize.
     window.id = 1;
     window.action = WINDOW_UPDATE_ACTION::CHANGE;
     WindowGroupInfo windowGroupInfo;
-    windowGroupInfo.windowsInfo = {window};
+    windowGroupInfo.windowsInfo = { window };
     ASSERT_NO_FATAL_FAILURE(InputManager::GetInstance()->UpdateWindowInfo(windowGroupInfo));
 }
 
@@ -942,7 +942,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_UpdateWindowGroupInfo_003, TestSize.
     window.id = 1;
     window.action = WINDOW_UPDATE_ACTION::DEL;
     WindowGroupInfo windowGroupInfo;
-    windowGroupInfo.windowsInfo = {window};
+    windowGroupInfo.windowsInfo = { window };
     ASSERT_NO_FATAL_FAILURE(InputManager::GetInstance()->UpdateWindowInfo(windowGroupInfo));
 }
 
@@ -960,7 +960,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_UpdateWindowGroupInfo_004, TestSize.
     window.action = WINDOW_UPDATE_ACTION::UNKNOWN;
 
     WindowGroupInfo windowGroupInfo;
-    windowGroupInfo.windowsInfo = {window};
+    windowGroupInfo.windowsInfo = { window };
     ASSERT_NO_FATAL_FAILURE(InputManager::GetInstance()->UpdateWindowInfo(windowGroupInfo));
 }
 
@@ -980,7 +980,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_UpdateWindowGroupInfo_005, TestSize.
     window.flags |= SHELL_FLAGS_VALUE;
 #endif // OHOS_BUILD_ENABLE_ANCO
     WindowGroupInfo windowGroupInfo;
-    windowGroupInfo.windowsInfo = {window};
+    windowGroupInfo.windowsInfo = { window };
     ASSERT_NO_FATAL_FAILURE(InputManager::GetInstance()->UpdateWindowInfo(windowGroupInfo));
 }
 
@@ -994,7 +994,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_UpdateWindowGroupInfo_005, TestSize.
 HWTEST_F(InputManagerTest, InputManagerTest_SetEnhanceConfig_001, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    uint8_t cfgData[16] = {0};
+    uint8_t cfgData[16] = { 0 };
     ASSERT_NO_FATAL_FAILURE(InputManager::GetInstance()->SetEnhanceConfig(cfgData, 16));
 }
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
@@ -1139,10 +1139,8 @@ HWTEST_F(InputManagerTest, InputManagerTest_SetAnrObserver, TestSize.Level1)
     CALL_TEST_DEBUG;
     class IAnrObserverTest : public IAnrObserver {
     public:
-        IAnrObserverTest() : IAnrObserver()
-        {}
-        virtual ~IAnrObserverTest()
-        {}
+        IAnrObserverTest() : IAnrObserver() {}
+        virtual ~IAnrObserverTest() {}
         void OnAnr(int32_t pid) const override
         {
             MMI_HILOGD("Set anr success");
@@ -1340,7 +1338,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_SetPointerVisible_001, TestSize.Leve
     CALL_TEST_DEBUG;
     auto ret = InputManager::GetInstance()->SetPointerVisible(false);
     ASSERT_EQ(ret, RET_OK);
-    bool isVisible{true};
+    bool isVisible { true };
     if (InputManager::GetInstance()->SetPointerVisible(isVisible) == RET_OK) {
         ASSERT_TRUE(InputManager::GetInstance()->IsPointerVisible() == isVisible);
     }
@@ -1549,7 +1547,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_SetCustomCursor, TestSize.Level1)
     std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
     ASSERT_NE(pixelMap, nullptr);
     pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    ASSERT_TRUE(InputManager::GetInstance()->SetCustomCursor(fakeWindowId, (void *)pixelMap.get(), 32, 32) == RET_ERR);
+    ASSERT_TRUE(InputManager::GetInstance()->SetCustomCursor(fakeWindowId, (void*)pixelMap.get(), 32, 32) == RET_ERR);
 }
 
 /**
@@ -1567,7 +1565,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_SetMouseIcon, TestSize.Level1)
     std::unique_ptr<OHOS::Media::PixelMap> pixelMap = InputManagerUtil::SetMouseIconTest(iconPath);
     ASSERT_NE(pixelMap, nullptr);
     pointerStyle.id = MOUSE_ICON::DEVELOPER_DEFINED_ICON;
-    ASSERT_TRUE(InputManager::GetInstance()->SetMouseIcon(fakeWindoId, (void *)pixelMap.get()) == RET_ERR);
+    ASSERT_TRUE(InputManager::GetInstance()->SetMouseIcon(fakeWindoId, (void*)pixelMap.get()) == RET_ERR);
 }
 
 /**
@@ -1583,10 +1581,8 @@ HWTEST_F(InputManagerTest, InputManagerTest_SetMouseHotSpot, TestSize.Level1)
     pointerStyle.id = MOUSE_ICON::CROSS;
     int32_t fakeWindoId = 100;
     int32_t mouseIcon = 20;
-    ASSERT_TRUE(
-        InputManager::GetInstance()->SetMouseHotSpot(fakeWindoId, mouseIcon, mouseIcon) == RET_ERR);
+    ASSERT_TRUE(InputManager::GetInstance()->SetMouseHotSpot(fakeWindoId, mouseIcon, mouseIcon) == RET_ERR);
 }
-
 
 /**
  * @tc.name: InputManagerTest_SetKeyDownDuration_001
@@ -1830,13 +1826,11 @@ static bool SimulateInputEventInjectKeyTest(int32_t keyAction, int32_t keyCode, 
 HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_001, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
+    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Add monitor success"); };
     int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
     ASSERT_NE(monitorId, ERROR_UNSUPPORT);
-    ASSERT_TRUE(SimulateInputEventInjectKeyTest(KeyEvent::KEY_ACTION_DOWN,
-        KeyEvent::KEYCODE_CALL_NOTIFICATION_CENTER, true, 500));
+    ASSERT_TRUE(SimulateInputEventInjectKeyTest(
+        KeyEvent::KEY_ACTION_DOWN, KeyEvent::KEYCODE_CALL_NOTIFICATION_CENTER, true, 500));
     InputManager::GetInstance()->RemoveMonitor(monitorId);
 }
 
@@ -1849,13 +1843,11 @@ HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_001, TestSize.Level1)
 HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_002, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
+    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Add monitor success"); };
     int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
     ASSERT_NE(monitorId, ERROR_UNSUPPORT);
-    ASSERT_TRUE(SimulateInputEventInjectKeyTest(KeyEvent::KEY_ACTION_DOWN,
-        KeyEvent::KEYCODE_CALL_CONTROL_CENTER, true, 500));
+    ASSERT_TRUE(
+        SimulateInputEventInjectKeyTest(KeyEvent::KEY_ACTION_DOWN, KeyEvent::KEYCODE_CALL_CONTROL_CENTER, true, 500));
     InputManager::GetInstance()->RemoveMonitor(monitorId);
 }
 
@@ -1868,13 +1860,11 @@ HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_002, TestSize.Level1)
 HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_003, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
+    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Add monitor success"); };
     int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
     ASSERT_NE(monitorId, ERROR_UNSUPPORT);
-    ASSERT_TRUE(SimulateInputEventInjectKeyTest(KeyEvent::KEY_ACTION_DOWN,
-        KeyEvent::KEYCODE_CALL_NOTIFICATION_CENTER, false, 500));
+    ASSERT_TRUE(SimulateInputEventInjectKeyTest(
+        KeyEvent::KEY_ACTION_DOWN, KeyEvent::KEYCODE_CALL_NOTIFICATION_CENTER, false, 500));
     InputManager::GetInstance()->RemoveMonitor(monitorId);
 }
 
@@ -1887,13 +1877,11 @@ HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_003, TestSize.Level1)
 HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_004, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
+    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Add monitor success"); };
     int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
     ASSERT_NE(monitorId, ERROR_UNSUPPORT);
-    ASSERT_TRUE(SimulateInputEventInjectKeyTest(KeyEvent::KEY_ACTION_DOWN,
-        KeyEvent::KEYCODE_CALL_CONTROL_CENTER, false, 500));
+    ASSERT_TRUE(
+        SimulateInputEventInjectKeyTest(KeyEvent::KEY_ACTION_DOWN, KeyEvent::KEYCODE_CALL_CONTROL_CENTER, false, 500));
     InputManager::GetInstance()->RemoveMonitor(monitorId);
 }
 
@@ -1906,13 +1894,11 @@ HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_004, TestSize.Level1)
 HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_005, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
+    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Add monitor success"); };
     int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
     ASSERT_NE(monitorId, ERROR_UNSUPPORT);
-    ASSERT_TRUE(SimulateInputEventInjectKeyTest(KeyEvent::KEY_ACTION_DOWN,
-        KeyEvent::KEYCODE_CALL_NOTIFICATION_CENTER, true, 1000));
+    ASSERT_TRUE(SimulateInputEventInjectKeyTest(
+        KeyEvent::KEY_ACTION_DOWN, KeyEvent::KEYCODE_CALL_NOTIFICATION_CENTER, true, 1000));
     InputManager::GetInstance()->RemoveMonitor(monitorId);
 }
 
@@ -1925,13 +1911,11 @@ HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_005, TestSize.Level1)
 HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_006, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
+    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Add monitor success"); };
     int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
     ASSERT_NE(monitorId, ERROR_UNSUPPORT);
-    ASSERT_TRUE(SimulateInputEventInjectKeyTest(KeyEvent::KEY_ACTION_DOWN,
-        KeyEvent::KEYCODE_CALL_CONTROL_CENTER, true, 1000));
+    ASSERT_TRUE(
+        SimulateInputEventInjectKeyTest(KeyEvent::KEY_ACTION_DOWN, KeyEvent::KEYCODE_CALL_CONTROL_CENTER, true, 1000));
     InputManager::GetInstance()->RemoveMonitor(monitorId);
 }
 
@@ -1944,13 +1928,11 @@ HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_006, TestSize.Level1)
 HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_007, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
+    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Add monitor success"); };
     int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
     ASSERT_NE(monitorId, ERROR_UNSUPPORT);
-    ASSERT_TRUE(SimulateInputEventInjectKeyTest(KeyEvent::KEY_ACTION_DOWN,
-        KeyEvent::KEYCODE_CALL_NOTIFICATION_CENTER, false, 1000));
+    ASSERT_TRUE(SimulateInputEventInjectKeyTest(
+        KeyEvent::KEY_ACTION_DOWN, KeyEvent::KEYCODE_CALL_NOTIFICATION_CENTER, false, 1000));
     InputManager::GetInstance()->RemoveMonitor(monitorId);
 }
 
@@ -1963,13 +1945,11 @@ HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_007, TestSize.Level1)
 HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_008, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
+    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Add monitor success"); };
     int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
     ASSERT_NE(monitorId, ERROR_UNSUPPORT);
-    ASSERT_TRUE(SimulateInputEventInjectKeyTest(KeyEvent::KEY_ACTION_DOWN,
-        KeyEvent::KEYCODE_CALL_CONTROL_CENTER, false, 1000));
+    ASSERT_TRUE(
+        SimulateInputEventInjectKeyTest(KeyEvent::KEY_ACTION_DOWN, KeyEvent::KEYCODE_CALL_CONTROL_CENTER, false, 1000));
     InputManager::GetInstance()->RemoveMonitor(monitorId);
 }
 
@@ -1982,9 +1962,7 @@ HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_008, TestSize.Level1)
 HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_009, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
+    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Add monitor success"); };
     int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
     ASSERT_NE(monitorId, ERROR_UNSUPPORT);
     auto keyEvent = KeyEvent::Create();
@@ -2019,9 +1997,7 @@ HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_009, TestSize.Level1)
 HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_010, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
+    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Add monitor success"); };
     int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
     ASSERT_NE(monitorId, ERROR_UNSUPPORT);
     auto keyEvent = KeyEvent::Create();
@@ -2056,9 +2032,7 @@ HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_010, TestSize.Level1)
 HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_011, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
+    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Add monitor success"); };
     int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
     ASSERT_NE(monitorId, ERROR_UNSUPPORT);
     auto keyEvent = KeyEvent::Create();
@@ -2093,9 +2067,7 @@ HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_011, TestSize.Level1)
 HWTEST_F(InputManagerTest, InputManager_InjectKeyEvent_012, TestSize.Level1)
 {
     CALL_TEST_DEBUG;
-    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) {
-        MMI_HILOGD("Add monitor success");
-    };
+    auto keyEventFun = [](std::shared_ptr<KeyEvent> event) { MMI_HILOGD("Add monitor success"); };
     int32_t monitorId = InputManager::GetInstance()->AddMonitor(keyEventFun);
     ASSERT_NE(monitorId, ERROR_UNSUPPORT);
     auto keyEvent = KeyEvent::Create();
@@ -2670,8 +2642,7 @@ public:
     ServiceWatcher() = default;
     ~ServiceWatcher() = default;
 
-    void OnServiceDied() override
-    {}
+    void OnServiceDied() override {}
 };
 
 /**
@@ -2934,7 +2905,6 @@ HWTEST_F(InputManagerTest, InputManagerTest_GetTouchpadTapSwitch_001, TestSize.L
     ASSERT_TRUE(flag == newFlag);
 }
 
-
 /**
  * @tc.name: InputManagerTest_SetTouchpadRotateSwitch_001
  * @tc.desc: Set touchpad rotate switch
@@ -2991,8 +2961,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_GetInfraredFrequenciesTest_001, Test
     EXPECT_GE(size, 0);
     for (int32_t i = 0; i < size; i++) {
         InfraredFrequency fre = requencys[i];
-        MMI_HILOGI("GetInfraredFrequencies i:%{public}d, max_:%{public}lld, min_:%{public}lld",
-            i, fre.max_, fre.min_);
+        MMI_HILOGI("GetInfraredFrequencies i:%{public}d, max_:%{public}lld, min_:%{public}lld", i, fre.max_, fre.min_);
     }
     ASSERT_TRUE(ret == RET_OK);
 }
@@ -3005,7 +2974,7 @@ HWTEST_F(InputManagerTest, InputManagerTest_GetInfraredFrequenciesTest_001, Test
  */
 HWTEST_F(InputManagerTest, InputManagerTest_TransmitInfraredTest_001, TestSize.Level1)
 {
-    std::vector<int64_t> requencys = {9000, 4500, 5800};
+    std::vector<int64_t> requencys = { 9000, 4500, 5800 };
     int64_t frequency = 3800;
     int32_t ret = InputManager::GetInstance()->TransmitInfrared(frequency, requencys);
     ASSERT_TRUE(ret == RET_OK);

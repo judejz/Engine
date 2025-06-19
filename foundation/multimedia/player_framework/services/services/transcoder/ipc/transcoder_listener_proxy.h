@@ -25,10 +25,10 @@ namespace OHOS {
 namespace Media {
 class TransCoderListenerCallback : public TransCoderCallback, public NoCopyable {
 public:
-    explicit TransCoderListenerCallback(const sptr<IStandardTransCoderListener> &listener);
+    explicit TransCoderListenerCallback(const sptr<IStandardTransCoderListener>& listener);
     virtual ~TransCoderListenerCallback();
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
     void OnInfo(int32_t type, int32_t extra) override;
 
 private:
@@ -37,15 +37,15 @@ private:
 
 class TransCoderListenerProxy : public IRemoteProxy<IStandardTransCoderListener>, public NoCopyable {
 public:
-    explicit TransCoderListenerProxy(const sptr<IRemoteObject> &impl);
+    explicit TransCoderListenerProxy(const sptr<IRemoteObject>& impl);
     virtual ~TransCoderListenerProxy();
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
     void OnInfo(int32_t type, int32_t extra) override;
 
 private:
     static inline BrokerDelegator<TransCoderListenerProxy> delegator_;
 };
-}
+} // namespace Media
 } // namespace OHOS
 #endif // TransCoder_LISTENER_PROXY_H

@@ -31,43 +31,37 @@ namespace Media {
 namespace Plugin {
 namespace Minimp3 {
 namespace {
-constexpr uint32_t MAX_SAMPLES_PERFRAME    = 1152 * 2;
-constexpr uint32_t MP3_SEEK_DISCARD_ITEMS  = 2;
-constexpr uint32_t ID3_DETECT_SIZE         = 10;
-constexpr uint32_t PROBE_READ_LENGTH       = 16 * 1024;
-constexpr uint32_t MAX_RANK                = 100;
-constexpr uint32_t MEDIA_IO_SIZE           = 4 * 1024;
-constexpr uint32_t MAX_FRAME_SIZE          = MEDIA_IO_SIZE;
+constexpr uint32_t MAX_SAMPLES_PERFRAME = 1152 * 2;
+constexpr uint32_t MP3_SEEK_DISCARD_ITEMS = 2;
+constexpr uint32_t ID3_DETECT_SIZE = 10;
+constexpr uint32_t PROBE_READ_LENGTH = 16 * 1024;
+constexpr uint32_t MAX_RANK = 100;
+constexpr uint32_t MEDIA_IO_SIZE = 4 * 1024;
+constexpr uint32_t MAX_FRAME_SIZE = MEDIA_IO_SIZE;
 constexpr uint32_t AUDIO_DEMUXER_SOURCE_ONCE_LENGTH_MAX = 1024;
 uint32_t durationMs = 0;
 uint32_t fileSize = 0;
 AudioDemuxerMp3Attr mp3ProbeAttr;
 AudioDemuxerRst mp3ProbeRst;
-std::vector<uint32_t> infoLayer         = {1, 2, 3};
-std::vector<uint32_t> infoSampleRate    = {8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000};
-std::vector<uint32_t> infoBitrateKbps   = {8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 176,
-                                           192, 224, 256, 288, 320, 352, 384, 416, 448};
-size_t AudioDecmuxerMp3Id3v2SizeCalculate(const uint8_t *buf);
-bool AudioDemuxerMp3HasId3v2(const uint8_t *buf);
-size_t AudioDemuxerMp3GetId3v2Size(const uint8_t *buf, size_t bufSize);
-int AudioDemuxerMp3ProbeDecodeCheck(Mp3DemuxerFrameInfo *info);
-int AudioDemuxerMp3IterateCallbackForProbe(void *userData, const uint8_t *frame, int frameSize, int freeFormatBytes,
-                                           size_t bufSize, uint64_t offset, Mp3DemuxerFrameInfo *info);
-Status AudioDemuxerMp3Probe(AudioDemuxerMp3Attr *mp3DemuxerAttr, uint8_t *inputBuffer, uint32_t inputLength,
-                            AudioDemuxerRst *mp3DemuxerRst);
+std::vector<uint32_t> infoLayer = { 1, 2, 3 };
+std::vector<uint32_t> infoSampleRate = { 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000 };
+std::vector<uint32_t> infoBitrateKbps = { 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 176, 192, 224, 256,
+    288, 320, 352, 384, 416, 448 };
+size_t AudioDecmuxerMp3Id3v2SizeCalculate(const uint8_t* buf);
+bool AudioDemuxerMp3HasId3v2(const uint8_t* buf);
+size_t AudioDemuxerMp3GetId3v2Size(const uint8_t* buf, size_t bufSize);
+int AudioDemuxerMp3ProbeDecodeCheck(Mp3DemuxerFrameInfo* info);
+int AudioDemuxerMp3IterateCallbackForProbe(void* userData, const uint8_t* frame, int frameSize, int freeFormatBytes,
+    size_t bufSize, uint64_t offset, Mp3DemuxerFrameInfo* info);
+Status AudioDemuxerMp3Probe(
+    AudioDemuxerMp3Attr* mp3DemuxerAttr, uint8_t* inputBuffer, uint32_t inputLength, AudioDemuxerRst* mp3DemuxerRst);
 int Sniff(const std::string& pluginName, std::shared_ptr<DataSource> dataSource);
 Status RegisterPlugin(const std::shared_ptr<Register>& reg);
-}
+} // namespace
 
 Minimp3DemuxerPlugin::Minimp3DemuxerPlugin(std::string name)
-    : DemuxerPlugin(std::move(name)),
-      inIoBufferSize_(MEDIA_IO_SIZE),
-      fileSize_(0),
-      inIoBuffer_(nullptr),
-      ioDataRemainSize_(0),
-      currentDemuxerPos_(0),
-      durationMs_(0),
-      ioContext_()
+    : DemuxerPlugin(std::move(name)), inIoBufferSize_(MEDIA_IO_SIZE), fileSize_(0), inIoBuffer_(nullptr),
+      ioDataRemainSize_(0), currentDemuxerPos_(0), durationMs_(0), ioContext_()
 {
     FALSE_LOG(memset_s(&mp3DemuxerAttr_, sizeof(mp3DemuxerAttr_), 0x00, sizeof(AudioDemuxerMp3Attr)) == 0);
     FALSE_LOG(memset_s(&mp3DemuxerRst_, sizeof(mp3DemuxerRst_), 0x00, sizeof(AudioDemuxerRst)) == 0);
@@ -100,8 +94,9 @@ Status Minimp3DemuxerPlugin::DoReadFromSource(uint32_t readSize)
     auto buffer = std::make_shared<Buffer>();
     auto bufData = buffer->AllocMemory(nullptr, readSize);
     int retryTimes = 0;
-    MEDIA_LOG_DD("ioNeedReadSize " PUBLIC_LOG_U32 " inIoBufferSize_ " PUBLIC_LOG_D32 " ioDataRemainSize_ "
-                PUBLIC_LOG_U32, readSize, inIoBufferSize_, ioDataRemainSize_);
+    MEDIA_LOG_DD("ioNeedReadSize " PUBLIC_LOG_U32 " inIoBufferSize_ " PUBLIC_LOG_D32
+                 " ioDataRemainSize_ " PUBLIC_LOG_U32,
+        readSize, inIoBufferSize_, ioDataRemainSize_);
     do {
         auto res = ioContext_.dataSource->ReadAt(ioContext_.offset, buffer, static_cast<size_t>(readSize));
         FALSE_RETURN_V_MSG_W(res == Status::OK, res, "read data from source error " PUBLIC_LOG_D32, (int)res);
@@ -112,7 +107,7 @@ Status Minimp3DemuxerPlugin::DoReadFromSource(uint32_t readSize)
             continue;
         }
         FALSE_RETURN_V_MSG_E(retryTimes < 200, Status::ERROR_NOT_ENOUGH_DATA, // 200 times
-                             "not eof, but doesn't have enough data");
+            "not eof, but doesn't have enough data");
         MEDIA_LOG_DD("bufData->GetSize() " PUBLIC_LOG "d", bufData->GetSize());
         if (bufData->GetSize() > 0) {
             if (readSize < bufData->GetSize()) {
@@ -120,7 +115,7 @@ Status Minimp3DemuxerPlugin::DoReadFromSource(uint32_t readSize)
                 return Status::ERROR_UNKNOWN;
             }
             auto ret = memcpy_s(inIoBuffer_ + ioDataRemainSize_, readSize,
-                                const_cast<uint8_t *>(bufData->GetReadOnlyData()), bufData->GetSize());
+                const_cast<uint8_t*>(bufData->GetReadOnlyData()), bufData->GetSize());
             if (ret != EOK) {
                 MEDIA_LOG_W("memcpy into buffer failed with code " PUBLIC_LOG_D32, ret);
                 return Status::ERROR_UNKNOWN;
@@ -139,8 +134,8 @@ Status Minimp3DemuxerPlugin::GetDataFromSource()
     MEDIA_LOG_DD("remain size_ " PUBLIC_LOG_D32 " need read size " PUBLIC_LOG_D32, ioDataRemainSize_, ioNeedReadSize);
     if (ioDataRemainSize_) {
         // 将剩余数据移动到buffer的起始位置
-        auto ret = memmove_s(inIoBuffer_, ioDataRemainSize_, inIoBuffer_ + mp3DemuxerRst_.usedInputLength,
-            ioDataRemainSize_);
+        auto ret =
+            memmove_s(inIoBuffer_, ioDataRemainSize_, inIoBuffer_ + mp3DemuxerRst_.usedInputLength, ioDataRemainSize_);
         FALSE_RETURN_V_MSG_W(ret == 0, Status::ERROR_UNKNOWN, "copy buffer error " PUBLIC_LOG_D32, ret);
         ret = memset_s(inIoBuffer_ + ioDataRemainSize_, ioNeedReadSize, 0x00, ioNeedReadSize);
         FALSE_RETURN_V_MSG_W(ret == 0, Status::ERROR_UNKNOWN, "memset_s buffer error " PUBLIC_LOG_D32, ret);
@@ -192,8 +187,8 @@ Status Minimp3DemuxerPlugin::GetMediaInfo(MediaInfo& mediaInfo)
         status = AudioDemuxerMp3Prepare(&mp3DemuxerAttr_, inIoBuffer_, ioDataRemainSize_, &mp3DemuxerRst_);
         switch (status) {
             case Status::ERROR_NOT_ENOUGH_DATA:
-                MEDIA_LOG_D("GetMediaInfo: need more data usedInputLength " PUBLIC_LOG_U64,
-                            mp3DemuxerRst_.usedInputLength);
+                MEDIA_LOG_D(
+                    "GetMediaInfo: need more data usedInputLength " PUBLIC_LOG_U64, mp3DemuxerRst_.usedInputLength);
                 ioDataRemainSize_ -= mp3DemuxerRst_.usedInputLength;
                 currentDemuxerPos_ += mp3DemuxerRst_.usedInputLength;
                 processLoop = 1;
@@ -216,14 +211,14 @@ Status Minimp3DemuxerPlugin::GetMediaInfo(MediaInfo& mediaInfo)
 
     mp3DemuxerAttr_.bitRate = mp3DemuxerRst_.frameBitrateKbps;
     MEDIA_LOG_D("mp3DemuxerAttr_.bitRate " PUBLIC_LOG_U32 "kbps durationMs " PUBLIC_LOG_U32 " ms",
-                mp3DemuxerRst_.frameBitrateKbps, durationMs);
+        mp3DemuxerRst_.frameBitrateKbps, durationMs);
     return Status::OK;
 }
 
 uint64_t Minimp3DemuxerPlugin::GetCurrentPositionTimeS(void)
 {
     uint64_t currentTime = (static_cast<uint64_t>(currentDemuxerPos_ - mp3DemuxerAttr_.id3v2Size) * 8 * HST_MSECOND) /
-        mp3DemuxerAttr_.bitRate;
+                           mp3DemuxerAttr_.bitRate;
     return currentTime;
 }
 
@@ -236,7 +231,7 @@ void Minimp3DemuxerPlugin::WriteMp3Data(Buffer& outBuffer)
         mp3FrameData = outBuffer.GetMemory();
     }
     MEDIA_LOG_DD("ReadFrame: success usedInputLength " PUBLIC_LOG_D32 " ioDataRemainSize_ " PUBLIC_LOG_D32,
-                 (uint32_t)mp3DemuxerRst_.usedInputLength, ioDataRemainSize_);
+        (uint32_t)mp3DemuxerRst_.usedInputLength, ioDataRemainSize_);
     if (mp3DemuxerRst_.frameLength) {
         mp3FrameData->Write(mp3DemuxerRst_.frameBuffer, mp3DemuxerRst_.frameLength);
         ioDataRemainSize_ -= mp3DemuxerRst_.usedInputLength;
@@ -255,7 +250,7 @@ void Minimp3DemuxerPlugin::WriteMp3Data(Buffer& outBuffer)
     }
     outBuffer.pts = GetCurrentPositionTimeS();
     MEDIA_LOG_DD("ReadFrame: mp3DemuxerRst_.frameLength " PUBLIC_LOG_U32 ", pts " PUBLIC_LOG_U64,
-                 mp3DemuxerRst_.frameLength, outBuffer.pts);
+        mp3DemuxerRst_.frameLength, outBuffer.pts);
     if (mp3DemuxerRst_.frameBuffer) {
         free(mp3DemuxerRst_.frameBuffer);
         mp3DemuxerRst_.frameBuffer = nullptr;
@@ -264,7 +259,7 @@ void Minimp3DemuxerPlugin::WriteMp3Data(Buffer& outBuffer)
 
 Status Minimp3DemuxerPlugin::ReadFrame(Buffer& outBuffer, int32_t timeOutMs)
 {
-    int  status  = -1;
+    int status = -1;
     Status retResult = Status::OK;
     NOK_RETURN(GetDataFromSource());
     MEDIA_LOG_DD("ioDataRemainSize_ = " PUBLIC_LOG_D32, ioDataRemainSize_);
@@ -277,8 +272,9 @@ Status Minimp3DemuxerPlugin::ReadFrame(Buffer& outBuffer, int32_t timeOutMs)
         case AUDIO_DEMUXER_PROCESS_NEED_MORE_DATA:
             ioDataRemainSize_ -= mp3DemuxerRst_.usedInputLength;
             currentDemuxerPos_ += mp3DemuxerRst_.usedInputLength;
-            MEDIA_LOG_D("ReadFrame: need more data usedInputLength " PUBLIC_LOG_U64 " ioDataRemainSize_ "
-                        PUBLIC_LOG_U32, mp3DemuxerRst_.usedInputLength, ioDataRemainSize_);
+            MEDIA_LOG_D("ReadFrame: need more data usedInputLength " PUBLIC_LOG_U64
+                        " ioDataRemainSize_ " PUBLIC_LOG_U32,
+                mp3DemuxerRst_.usedInputLength, ioDataRemainSize_);
             break;
         case AUDIO_DEMUXER_ERROR:
         default:
@@ -357,12 +353,12 @@ Status Minimp3DemuxerPlugin::Stop()
     return Status::OK;
 }
 
-Status Minimp3DemuxerPlugin::GetParameter(Tag tag, ValueType &value)
+Status Minimp3DemuxerPlugin::GetParameter(Tag tag, ValueType& value)
 {
     return Status::ERROR_UNIMPLEMENTED;
 }
 
-Status Minimp3DemuxerPlugin::SetParameter(Tag tag, const ValueType &value)
+Status Minimp3DemuxerPlugin::SetParameter(Tag tag, const ValueType& value)
 {
     return Status::ERROR_UNIMPLEMENTED;
 }
@@ -394,14 +390,14 @@ Status Minimp3DemuxerPlugin::GetSelectedTracks(std::vector<int32_t>& trackIds)
     return Status::OK;
 }
 
-void Minimp3DemuxerPlugin::AudioDemuxerMp3IgnoreTailZero(uint8_t *data, uint32_t *dataLen)
+void Minimp3DemuxerPlugin::AudioDemuxerMp3IgnoreTailZero(uint8_t* data, uint32_t* dataLen)
 {
     if ((data == nullptr) || (dataLen == nullptr) || (*dataLen == 0)) {
         return;
     }
 
     uint32_t len = *dataLen;
-    uint8_t  *ptr = data + len - 1;
+    uint8_t* ptr = data + len - 1;
 
     do {
         if (*ptr == 0) {
@@ -415,12 +411,11 @@ void Minimp3DemuxerPlugin::AudioDemuxerMp3IgnoreTailZero(uint8_t *data, uint32_t
     *dataLen = len;
 }
 
-int Minimp3DemuxerPlugin::AudioDemuxerMp3IterateCallback(void *userData, const uint8_t *frame, int frameSize,
-                                                         int freeFormatBytes, size_t bufSize, uint64_t offset,
-                                                         Mp3DemuxerFrameInfo *info)
+int Minimp3DemuxerPlugin::AudioDemuxerMp3IterateCallback(void* userData, const uint8_t* frame, int frameSize,
+    int freeFormatBytes, size_t bufSize, uint64_t offset, Mp3DemuxerFrameInfo* info)
 {
-    AudioDemuxerMp3Attr *mp3Demuxer = static_cast<AudioDemuxerMp3Attr *>(userData);
-    AudioDemuxerRst *rst = mp3Demuxer->rst;
+    AudioDemuxerMp3Attr* mp3Demuxer = static_cast<AudioDemuxerMp3Attr*>(userData);
+    AudioDemuxerRst* rst = mp3Demuxer->rst;
     uint64_t usedInputLength = 0;
 
     if (mp3Demuxer->internalRemainLen >= offset + frameSize) {
@@ -430,8 +425,8 @@ int Minimp3DemuxerPlugin::AudioDemuxerMp3IterateCallback(void *userData, const u
     } else {
         usedInputLength = 0;
     }
-    MEDIA_LOG_DD("offset = " PUBLIC_LOG_U64 " internalRemainLen " PUBLIC_LOG_U32 " frameSize "
-                PUBLIC_LOG_D32, offset, mp3Demuxer->internalRemainLen, frameSize);
+    MEDIA_LOG_DD("offset = " PUBLIC_LOG_U64 " internalRemainLen " PUBLIC_LOG_U32 " frameSize " PUBLIC_LOG_D32, offset,
+        mp3Demuxer->internalRemainLen, frameSize);
 
     if (frameSize == 0) {
         rst->usedInputLength = 0;
@@ -444,7 +439,7 @@ int Minimp3DemuxerPlugin::AudioDemuxerMp3IterateCallback(void *userData, const u
         return AUDIO_DEMUXER_ERROR;
     }
 
-    uint8_t *rstFrame = static_cast<uint8_t *>(calloc(frameSize, sizeof(uint8_t)));
+    uint8_t* rstFrame = static_cast<uint8_t*>(calloc(frameSize, sizeof(uint8_t)));
     if (!rstFrame) {
         MEDIA_LOG_E("rstFrame null error");
         return AUDIO_DEMUXER_ERROR;
@@ -454,16 +449,14 @@ int Minimp3DemuxerPlugin::AudioDemuxerMp3IterateCallback(void *userData, const u
     rst->frameBuffer = rstFrame;
     rst->frameLength = frameSize;
     rst->frameBitrateKbps = info->bitrate_kbps;
-    rst->frameChannels    = info->channels;
-    rst->frameSampleRate  = info->hz;
-    rst->usedInputLength  = usedInputLength;
+    rst->frameChannels = info->channels;
+    rst->frameSampleRate = info->hz;
+    rst->usedInputLength = usedInputLength;
     return 1;
 }
 
-int Minimp3DemuxerPlugin::AudioDemuxerMp3IterateCallbackForPrepare(void *userData, const uint8_t *frame,
-                                                                   int frameSize, int freeFormatBytes,
-                                                                   size_t bufSize, uint64_t offset,
-                                                                   Mp3DemuxerFrameInfo *info)
+int Minimp3DemuxerPlugin::AudioDemuxerMp3IterateCallbackForPrepare(void* userData, const uint8_t* frame, int frameSize,
+    int freeFormatBytes, size_t bufSize, uint64_t offset, Mp3DemuxerFrameInfo* info)
 {
     return AudioDemuxerMp3IterateCallbackForProbe(userData, frame, frameSize, freeFormatBytes, bufSize, offset, info);
 }
@@ -474,18 +467,18 @@ void Minimp3DemuxerPlugin::AudioDemuxerMp3Open()
     return;
 }
 
-int  Minimp3DemuxerPlugin::AudioDemuxerMp3Close()
+int Minimp3DemuxerPlugin::AudioDemuxerMp3Close()
 {
     return 0;
 }
 
-Status Minimp3DemuxerPlugin::AudioDemuxerMp3Prepare(AudioDemuxerMp3Attr *mp3DemuxerAttr, uint8_t *inputBuffer,
-                                                    uint32_t inputLength, AudioDemuxerRst *mp3DemuxerRst)
+Status Minimp3DemuxerPlugin::AudioDemuxerMp3Prepare(
+    AudioDemuxerMp3Attr* mp3DemuxerAttr, uint8_t* inputBuffer, uint32_t inputLength, AudioDemuxerRst* mp3DemuxerRst)
 {
     return AudioDemuxerMp3Probe(mp3DemuxerAttr, inputBuffer, inputLength, mp3DemuxerRst);
 }
 
-int Minimp3DemuxerPlugin::AudioDemuxerMp3Process(uint8_t *buf, uint32_t len)
+int Minimp3DemuxerPlugin::AudioDemuxerMp3Process(uint8_t* buf, uint32_t len)
 {
     if (buf == nullptr) {
         MEDIA_LOG_E(PUBLIC_LOG_S " arg error", __func__);
@@ -517,7 +510,7 @@ int Minimp3DemuxerPlugin::AudioDemuxerMp3Process(uint8_t *buf, uint32_t len)
     }
 }
 
-int Minimp3DemuxerPlugin::AudioDemuxerMp3FreeFrame(uint8_t *frame)
+int Minimp3DemuxerPlugin::AudioDemuxerMp3FreeFrame(uint8_t* frame)
 {
     if (frame) {
         free(frame);
@@ -527,12 +520,12 @@ int Minimp3DemuxerPlugin::AudioDemuxerMp3FreeFrame(uint8_t *frame)
     }
 }
 
-int Minimp3DemuxerPlugin::AudioDemuxerMp3Seek(uint32_t pos, uint8_t *buf, uint32_t len, AudioDemuxerRst *rst)
+int Minimp3DemuxerPlugin::AudioDemuxerMp3Seek(uint32_t pos, uint8_t* buf, uint32_t len, AudioDemuxerRst* rst)
 {
     return 0;
 }
 
-int Minimp3DemuxerPlugin::AudioDemuxerMp3GetSeekPosition(uint32_t targetTimeMs, uint64_t *pos)
+int Minimp3DemuxerPlugin::AudioDemuxerMp3GetSeekPosition(uint32_t targetTimeMs, uint64_t* pos)
 {
     if (!pos) {
         MEDIA_LOG_I("pos nullptr error");
@@ -549,18 +542,18 @@ int Minimp3DemuxerPlugin::AudioDemuxerMp3GetSeekPosition(uint32_t targetTimeMs, 
 }
 
 namespace {
-size_t AudioDecmuxerMp3Id3v2SizeCalculate(const uint8_t *buf)
+size_t AudioDecmuxerMp3Id3v2SizeCalculate(const uint8_t* buf)
 {
     return (((buf[6] & 0x7f) << 21) | ((buf[7] & 0x7f) << 14) | ((buf[8] & 0x7f) << 7) | (buf[9] & 0x7f)) + 10;
 }
 
-bool AudioDemuxerMp3HasId3v2(const uint8_t *buf)
+bool AudioDemuxerMp3HasId3v2(const uint8_t* buf)
 {
-    return !memcmp(buf, "ID3", 3) && !((buf[5] & 15) || (buf[6] & 0x80) || (buf[7] & 0x80) ||
-                  (buf[8] & 0x80) || (buf[9] & 0x80));
+    return !memcmp(buf, "ID3", 3) &&
+           !((buf[5] & 15) || (buf[6] & 0x80) || (buf[7] & 0x80) || (buf[8] & 0x80) || (buf[9] & 0x80));
 }
 
-size_t AudioDemuxerMp3GetId3v2Size(const uint8_t *buf, size_t bufSize)
+size_t AudioDemuxerMp3GetId3v2Size(const uint8_t* buf, size_t bufSize)
 {
     if (bufSize >= ID3_DETECT_SIZE && AudioDemuxerMp3HasId3v2(buf)) {
         size_t id3v2Size = AudioDecmuxerMp3Id3v2SizeCalculate(buf);
@@ -572,23 +565,23 @@ size_t AudioDemuxerMp3GetId3v2Size(const uint8_t *buf, size_t bufSize)
     return 0;
 }
 
-int AudioDemuxerMp3ProbeDecodeCheck(Mp3DemuxerFrameInfo *info)
+int AudioDemuxerMp3ProbeDecodeCheck(Mp3DemuxerFrameInfo* info)
 {
     if (!info) {
         return -1;
     }
 
-    std::vector<uint32_t>::iterator it = find (infoLayer.begin(), infoLayer.end(), info->layer);
+    std::vector<uint32_t>::iterator it = find(infoLayer.begin(), infoLayer.end(), info->layer);
     if (it == infoLayer.end()) {
         return -1;
     }
 
-    it = find (infoSampleRate.begin(), infoSampleRate.end(), info->hz);
+    it = find(infoSampleRate.begin(), infoSampleRate.end(), info->hz);
     if (it == infoSampleRate.end()) {
         return -1;
     }
 
-    it = find (infoBitrateKbps.begin(), infoBitrateKbps.end(), info->bitrate_kbps);
+    it = find(infoBitrateKbps.begin(), infoBitrateKbps.end(), info->bitrate_kbps);
     if (it == infoBitrateKbps.end()) {
         return -1;
     }
@@ -596,28 +589,28 @@ int AudioDemuxerMp3ProbeDecodeCheck(Mp3DemuxerFrameInfo *info)
     return 0;
 }
 
-int AudioDemuxerMp3IterateCallbackForProbe(void *userData, const uint8_t *frame, int frameSize, int freeFormatBytes,
-                                           size_t bufSize, uint64_t offset, Mp3DemuxerFrameInfo *info)
+int AudioDemuxerMp3IterateCallbackForProbe(void* userData, const uint8_t* frame, int frameSize, int freeFormatBytes,
+    size_t bufSize, uint64_t offset, Mp3DemuxerFrameInfo* info)
 {
     int sampleCount;
     Minimp3WrapperMp3decFrameInfo frameInfo;
-    AudioDemuxerMp3Attr *mp3Demuxer = static_cast<AudioDemuxerMp3Attr *>(userData);
-    AudioDemuxerRst *rst  = mp3Demuxer->rst;
+    AudioDemuxerMp3Attr* mp3Demuxer = static_cast<AudioDemuxerMp3Attr*>(userData);
+    AudioDemuxerRst* rst = mp3Demuxer->rst;
     rst->frameBitrateKbps = info->bitrate_kbps;
-    rst->frameChannels    = info->channels;
-    rst->frameSampleRate  = info->hz;
-    rst->audioLayer       = info->layer;
-    rst->samplesPerFrame  = info->samples_per_frame;
-    sampleCount = Minimp3WrapperMp3decDecodeFrame(&mp3Demuxer->mp3DemuxerHandle, frame, frameSize,
-                                                  mp3Demuxer->probePcmBuf, &frameInfo);
+    rst->frameChannels = info->channels;
+    rst->frameSampleRate = info->hz;
+    rst->audioLayer = info->layer;
+    rst->samplesPerFrame = info->samples_per_frame;
+    sampleCount = Minimp3WrapperMp3decDecodeFrame(
+        &mp3Demuxer->mp3DemuxerHandle, frame, frameSize, mp3Demuxer->probePcmBuf, &frameInfo);
     if (sampleCount <= 0 && AudioDemuxerMp3ProbeDecodeCheck(info) != 0) {
         return -1;
     }
     return 1;
 }
 
-Status AudioDemuxerMp3Probe(AudioDemuxerMp3Attr* mp3DemuxerAttr, uint8_t* inputBuffer, uint32_t inputLength,
-                            AudioDemuxerRst* mp3DemuxerRst)
+Status AudioDemuxerMp3Probe(
+    AudioDemuxerMp3Attr* mp3DemuxerAttr, uint8_t* inputBuffer, uint32_t inputLength, AudioDemuxerRst* mp3DemuxerRst)
 {
     FALSE_RETURN_V_MSG_W(inputBuffer != nullptr, Status::ERROR_INVALID_PARAMETER, "invalid parameter");
     if (inputLength == 0) {
@@ -637,10 +630,10 @@ Status AudioDemuxerMp3Probe(AudioDemuxerMp3Attr* mp3DemuxerAttr, uint8_t* inputB
 
         if (mp3DemuxerAttr->id3v2Offset) {
             MEDIA_LOG_D("mp3 id3v2Offset = " PUBLIC_LOG_U32 ", input data inputLength " PUBLIC_LOG_U32,
-                        mp3DemuxerAttr->id3v2Offset, inputLength);
+                mp3DemuxerAttr->id3v2Offset, inputLength);
             if (inputLength >= mp3DemuxerAttr->id3v2Offset) {
                 mp3DemuxerRst->usedInputLength = mp3DemuxerAttr->id3v2Offset;
-                mp3DemuxerAttr->id3v2SkipFlag  = 1;
+                mp3DemuxerAttr->id3v2SkipFlag = 1;
                 inputLength -= mp3DemuxerAttr->id3v2Offset;
                 inputBuffer += mp3DemuxerAttr->id3v2Offset;
                 mp3DemuxerAttr->id3v2Offset = 0;
@@ -653,8 +646,8 @@ Status AudioDemuxerMp3Probe(AudioDemuxerMp3Attr* mp3DemuxerAttr, uint8_t* inputB
     }
     mp3DemuxerAttr->rst = mp3DemuxerRst;
     mp3DemuxerAttr->internalRemainLen = inputLength;
-    ret = Minimp3WrapperMp3decIterateBuf(inputBuffer, inputLength, AudioDemuxerMp3IterateCallbackForProbe,
-                                         mp3DemuxerAttr);
+    ret = Minimp3WrapperMp3decIterateBuf(
+        inputBuffer, inputLength, AudioDemuxerMp3IterateCallbackForProbe, mp3DemuxerAttr);
     if (ret != 1) {
         if (mp3DemuxerAttr->id3v2SkipFlag) {
             return Status::ERROR_NOT_ENOUGH_DATA;
@@ -664,9 +657,8 @@ Status AudioDemuxerMp3Probe(AudioDemuxerMp3Attr* mp3DemuxerAttr, uint8_t* inputB
     if (mp3DemuxerRst->frameBitrateKbps != 0) {
         durationMs = static_cast<uint64_t>(fileSize * 8 / mp3DemuxerRst->frameBitrateKbps); // 8
     }
-    MEDIA_LOG_I("bitrate_kbps = " PUBLIC_LOG_U32 " info->channels = " PUBLIC_LOG_U8 " info->hz = "
-                PUBLIC_LOG_U32, mp3DemuxerRst->frameBitrateKbps, mp3DemuxerRst->frameChannels,
-                mp3DemuxerRst->frameSampleRate);
+    MEDIA_LOG_I("bitrate_kbps = " PUBLIC_LOG_U32 " info->channels = " PUBLIC_LOG_U8 " info->hz = " PUBLIC_LOG_U32,
+        mp3DemuxerRst->frameBitrateKbps, mp3DemuxerRst->frameChannels, mp3DemuxerRst->frameSampleRate);
     return Status::OK;
 }
 
@@ -677,7 +669,7 @@ int Sniff(const std::string& name, std::shared_ptr<DataSource> dataSource)
     auto buffer = std::make_shared<Buffer>();
     auto bufData = buffer->AllocMemory(nullptr, PROBE_READ_LENGTH);
     int processLoop = 1;
-    uint8_t *inputDataPtr = nullptr;
+    uint8_t* inputDataPtr = nullptr;
     int offset = 0;
     int readSize = PROBE_READ_LENGTH;
     uint64_t sourceSize = 0;
@@ -691,7 +683,7 @@ int Sniff(const std::string& name, std::shared_ptr<DataSource> dataSource)
             MEDIA_LOG_E("Sniff Read Data Error");
             return 0;
         }
-        inputDataPtr = const_cast<uint8_t *>(bufData->GetReadOnlyData());
+        inputDataPtr = const_cast<uint8_t*>(bufData->GetReadOnlyData());
 
         status = AudioDemuxerMp3Probe(&mp3ProbeAttr, inputDataPtr, bufData->GetSize(), &mp3ProbeRst);
         switch (status) {
@@ -728,7 +720,7 @@ Status RegisterPlugin(const std::shared_ptr<Register>& reg)
     regInfo.name = pluginName;
     regInfo.description = "adapter for minimp3 demuxer plugin";
     regInfo.rank = MAX_RANK;
-    regInfo.creator = [](const std::string &name) -> std::shared_ptr<DemuxerPlugin> {
+    regInfo.creator = [](const std::string& name) -> std::shared_ptr<DemuxerPlugin> {
         return std::make_shared<Minimp3DemuxerPlugin>(name);
     };
     regInfo.sniffer = Sniff;
@@ -738,7 +730,7 @@ Status RegisterPlugin(const std::shared_ptr<Register>& reg)
     }
     return Status::OK;
 }
-}
+} // namespace
 
 PLUGIN_DEFINITION(Minimp3Demuxer, LicenseType::CC0, RegisterPlugin, [] {});
 } // namespace Minimp3

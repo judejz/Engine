@@ -29,25 +29,25 @@ public:
 
 protected:
     std::shared_ptr<AVCodecList> avCodecList_ = nullptr;
-    void CheckAVDecH264(const std::shared_ptr<VideoCaps> &videoCaps) const;
-    void CheckAVDecH263(const std::shared_ptr<VideoCaps> &videoCaps) const;
-    void CheckAVDecMpeg2Video(const std::shared_ptr<VideoCaps> &videoCaps) const;
-    void CheckAVDecMpeg4(const std::shared_ptr<VideoCaps> &videoCaps) const;
-    void CheckAVDecAVC(const std::shared_ptr<VideoCaps> &videoCaps) const;
-    void CheckAVEncAVC(const std::shared_ptr<VideoCaps> &videoCaps) const;
-    void CheckAVEncMpeg4(const std::shared_ptr<VideoCaps> &videoCaps) const;
-    void CheckVideoCaps(const std::shared_ptr<VideoCaps> &videoCaps) const;
-    void CheckVideoCapsArray(const std::vector<std::shared_ptr<VideoCaps>> &videoCapsArray) const;
-    void CheckAVDecMP3(const std::shared_ptr<AudioCaps> &audioCaps) const;
-    void CheckAVDecAAC(const std::shared_ptr<AudioCaps> &audioCaps) const;
-    void CheckAVDecVorbis(const std::shared_ptr<AudioCaps> &audioCaps) const;
-    void CheckAVDecFlac(const std::shared_ptr<AudioCaps> &audioCaps) const;
-    void CheckAVDecOpus(const std::shared_ptr<AudioCaps> &audioCaps) const;
-    void CheckAVEncAAC(const std::shared_ptr<AudioCaps> &audioCaps) const;
-    void CheckAVEncOpus(const std::shared_ptr<AudioCaps> &audioCaps) const;
-    void CheckAudioCaps(const std::shared_ptr<AudioCaps> &audioCaps) const;
-    void CheckAVDecVivid(const std::shared_ptr<AudioCaps> &audioCaps) const;
-    void CheckAudioCapsArray(const std::vector<std::shared_ptr<AudioCaps>> &audioCapsArray) const;
+    void CheckAVDecH264(const std::shared_ptr<VideoCaps>& videoCaps) const;
+    void CheckAVDecH263(const std::shared_ptr<VideoCaps>& videoCaps) const;
+    void CheckAVDecMpeg2Video(const std::shared_ptr<VideoCaps>& videoCaps) const;
+    void CheckAVDecMpeg4(const std::shared_ptr<VideoCaps>& videoCaps) const;
+    void CheckAVDecAVC(const std::shared_ptr<VideoCaps>& videoCaps) const;
+    void CheckAVEncAVC(const std::shared_ptr<VideoCaps>& videoCaps) const;
+    void CheckAVEncMpeg4(const std::shared_ptr<VideoCaps>& videoCaps) const;
+    void CheckVideoCaps(const std::shared_ptr<VideoCaps>& videoCaps) const;
+    void CheckVideoCapsArray(const std::vector<std::shared_ptr<VideoCaps>>& videoCapsArray) const;
+    void CheckAVDecMP3(const std::shared_ptr<AudioCaps>& audioCaps) const;
+    void CheckAVDecAAC(const std::shared_ptr<AudioCaps>& audioCaps) const;
+    void CheckAVDecVorbis(const std::shared_ptr<AudioCaps>& audioCaps) const;
+    void CheckAVDecFlac(const std::shared_ptr<AudioCaps>& audioCaps) const;
+    void CheckAVDecOpus(const std::shared_ptr<AudioCaps>& audioCaps) const;
+    void CheckAVEncAAC(const std::shared_ptr<AudioCaps>& audioCaps) const;
+    void CheckAVEncOpus(const std::shared_ptr<AudioCaps>& audioCaps) const;
+    void CheckAudioCaps(const std::shared_ptr<AudioCaps>& audioCaps) const;
+    void CheckAVDecVivid(const std::shared_ptr<AudioCaps>& audioCaps) const;
+    void CheckAudioCapsArray(const std::vector<std::shared_ptr<AudioCaps>>& audioCapsArray) const;
 
     std::vector<std::shared_ptr<VideoCaps>> GetVideoDecoderCaps();
     std::vector<std::shared_ptr<VideoCaps>> GetVideoEncoderCaps();

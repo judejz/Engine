@@ -20,8 +20,8 @@
 
 namespace OHOS::Ace {
 
-ListItemGroupComponent::ListItemGroupComponent(const std::string& type)
-    : ListItemComponent(type, RefPtr<Component>()) {}
+ListItemGroupComponent::ListItemGroupComponent(const std::string& type) : ListItemComponent(type, RefPtr<Component>())
+{}
 
 RefPtr<Element> ListItemGroupComponent::CreateElement()
 {

@@ -39,7 +39,7 @@ void RSAnimationManager::DumpAnimations(std::string& out) const
     }
     const auto lengthTwo = 2;
     out += ", RSAnimationManager: [";
-    for (auto[id, animation]: animations_) {
+    for (auto [id, animation] : animations_) {
         if (!animation) {
             continue;
         }
@@ -151,33 +151,35 @@ std::tuple<bool, bool, bool> RSAnimationManager::Animate(int64_t time, bool node
     rsRange_.Reset();
     rateDecider_.Reset();
     // iterate and execute all animations, remove finished animations
-    EraseIf(animations_, [this, &hasRunningAnimation, time,
-        &needRequestNextVsync, nodeIsOnTheTree, &isCalculateAnimationValue](auto& iter) -> bool {
-        auto& animation = iter.second;
-        if (!nodeIsOnTheTree && animation->GetRepeatCount() == -1) {
-            hasRunningAnimation = animation->IsRunning() || hasRunningAnimation;
-            return false;
-        }
-        bool isFinished = animation->Animate(time);
-        if (isFinished) {
-            isCalculateAnimationValue = true;
-            OnAnimationFinished(animation);
-        } else {
-            hasRunningAnimation = animation->IsRunning() || hasRunningAnimation;
-            needRequestNextVsync = animation->IsRunning() || needRequestNextVsync;
-            isCalculateAnimationValue = animation->IsCalculateAniamtionValue() || isCalculateAnimationValue;
-
-            auto range = animation->GetFrameRateRange();
-            if (range.IsValid()) {
-                rsRange_.Merge(range);
+    EraseIf(animations_,
+        [this, &hasRunningAnimation, time, &needRequestNextVsync, nodeIsOnTheTree, &isCalculateAnimationValue](
+            auto& iter) -> bool {
+            auto& animation = iter.second;
+            if (!nodeIsOnTheTree && animation->GetRepeatCount() == -1) {
+                hasRunningAnimation = animation->IsRunning() || hasRunningAnimation;
+                return false;
             }
-            RS_OPTIONAL_TRACE_BEGIN("AddDecisionElement property id: [" + std::to_string(animation->GetPropertyId()) +
-                "], animation id: [" + std::to_string(animation->GetAnimationId()) + "]");
-            rateDecider_.AddDecisionElement(animation->GetPropertyId(), animation->GetAnimateVelocity(), range);
-            RS_OPTIONAL_TRACE_END();
-        }
-        return isFinished;
-    });
+            bool isFinished = animation->Animate(time);
+            if (isFinished) {
+                isCalculateAnimationValue = true;
+                OnAnimationFinished(animation);
+            } else {
+                hasRunningAnimation = animation->IsRunning() || hasRunningAnimation;
+                needRequestNextVsync = animation->IsRunning() || needRequestNextVsync;
+                isCalculateAnimationValue = animation->IsCalculateAniamtionValue() || isCalculateAnimationValue;
+
+                auto range = animation->GetFrameRateRange();
+                if (range.IsValid()) {
+                    rsRange_.Merge(range);
+                }
+                RS_OPTIONAL_TRACE_BEGIN("AddDecisionElement property id: [" +
+                                        std::to_string(animation->GetPropertyId()) + "], animation id: [" +
+                                        std::to_string(animation->GetAnimationId()) + "]");
+                rateDecider_.AddDecisionElement(animation->GetPropertyId(), animation->GetAnimateVelocity(), range);
+                RS_OPTIONAL_TRACE_END();
+            }
+            return isFinished;
+        });
     rateDecider_.MakeDecision(frameRateGetFunc_);
     isCalculateAnimationValue = isCalculateAnimationValue && nodeIsOnTheTree;
 
@@ -220,10 +222,8 @@ void RSAnimationManager::OnAnimationFinished(const std::shared_ptr<RSRenderAnima
     NodeId targetId = animation->GetTargetId();
     AnimationId animationId = animation->GetAnimationId();
 
-    RSAnimationTraceUtils::GetInstance().addAnimationFinishTrace(
-        "Animation Send Finish", targetId, animationId, false);
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSAnimationCallback>(targetId, animationId, FINISHED);
+    RSAnimationTraceUtils::GetInstance().addAnimationFinishTrace("Animation Send Finish", targetId, animationId, false);
+    std::unique_ptr<RSCommand> command = std::make_unique<RSAnimationCallback>(targetId, animationId, FINISHED);
     RSMessageProcessor::Instance().AddUIMessage(ExtractPid(animationId), command);
     animation->Detach();
 }

@@ -22,12 +22,12 @@
 #include <rs_trace.h>
 #include <mutex>
 
-#define CHECK_DEVICE_NULL(sptrDevice)                                \
-    do {                                                             \
-        if ((sptrDevice) == nullptr) {                               \
-            HLOGE("[%{public}s]: HdiDevice is nullptr.", __func__);  \
-            return GRAPHIC_DISPLAY_NULL_PTR;                         \
-        }                                                            \
+#define CHECK_DEVICE_NULL(sptrDevice)                               \
+    do {                                                            \
+        if ((sptrDevice) == nullptr) {                              \
+            HLOGE("[%{public}s]: HdiDevice is nullptr.", __func__); \
+            return GRAPHIC_DISPLAY_NULL_PTR;                        \
+        }                                                           \
     } while (0)
 
 namespace OHOS {
@@ -48,7 +48,7 @@ HdiScreen::~HdiScreen()
     HLOGI("Destroy screen, screenId is %{public}d", screenId_);
 }
 
-void HdiScreen::OnVsync(uint32_t sequence, uint64_t ns, void *data)
+void HdiScreen::OnVsync(uint32_t sequence, uint64_t ns, void* data)
 {
     (void)data;
     ScopedBytrace onVsyncTrace("HdiScreen::OnVsync_" + std::to_string((ns)));
@@ -112,19 +112,19 @@ bool HdiScreen::SetHdiDevice(HdiDevice* device)
     return true;
 }
 
-int32_t HdiScreen::GetScreenCapability(GraphicDisplayCapability &dcap) const
+int32_t HdiScreen::GetScreenCapability(GraphicDisplayCapability& dcap) const
 {
     CHECK_DEVICE_NULL(device_);
     return device_->GetScreenCapability(screenId_, dcap);
 }
 
-int32_t HdiScreen::GetScreenSupportedModes(std::vector<GraphicDisplayModeInfo> &modes) const
+int32_t HdiScreen::GetScreenSupportedModes(std::vector<GraphicDisplayModeInfo>& modes) const
 {
     CHECK_DEVICE_NULL(device_);
     return device_->GetScreenSupportedModes(screenId_, modes);
 }
 
-int32_t HdiScreen::GetScreenMode(uint32_t &modeId)
+int32_t HdiScreen::GetScreenMode(uint32_t& modeId)
 {
     std::unique_lock<std::mutex> locker(mutex_);
     CHECK_DEVICE_NULL(device_);
@@ -158,7 +158,7 @@ int32_t HdiScreen::SetScreenOverlayResolution(uint32_t width, uint32_t height) c
     return device_->SetScreenOverlayResolution(screenId_, width, height);
 }
 
-int32_t HdiScreen::GetScreenPowerStatus(GraphicDispPowerStatus &status) const
+int32_t HdiScreen::GetScreenPowerStatus(GraphicDispPowerStatus& status) const
 {
     CHECK_DEVICE_NULL(device_);
     return device_->GetScreenPowerStatus(screenId_, status);
@@ -170,7 +170,7 @@ int32_t HdiScreen::SetScreenPowerStatus(GraphicDispPowerStatus status) const
     return device_->SetScreenPowerStatus(screenId_, status);
 }
 
-int32_t HdiScreen::GetScreenBacklight(uint32_t &level) const
+int32_t HdiScreen::GetScreenBacklight(uint32_t& level) const
 {
     CHECK_DEVICE_NULL(device_);
     return device_->GetScreenBacklight(screenId_, level);
@@ -187,14 +187,14 @@ int32_t HdiScreen::SetScreenVsyncEnabled(bool enabled) const
     CHECK_DEVICE_NULL(device_);
     int32_t ret = device_->SetScreenVsyncEnabled(screenId_, enabled);
     if (ret != HDF_SUCCESS) {
-        HLOGE("SetScreenVsyncEnabled Failed, screenId:%{public}u, enabled:%{public}d, ret:%{public}d",
-            screenId_, enabled, ret);
+        HLOGE("SetScreenVsyncEnabled Failed, screenId:%{public}u, enabled:%{public}d, ret:%{public}d", screenId_,
+            enabled, ret);
         RS_TRACE_NAME_FMT("SetScreenVsyncEnabled Failed, screenId:%u, enabled:%d, ret:%d", screenId_, enabled, ret);
     }
     return ret;
 }
 
-int32_t HdiScreen::GetScreenSupportedColorGamuts(std::vector<GraphicColorGamut> &gamuts) const
+int32_t HdiScreen::GetScreenSupportedColorGamuts(std::vector<GraphicColorGamut>& gamuts) const
 {
     CHECK_DEVICE_NULL(device_);
     return device_->GetScreenSupportedColorGamuts(screenId_, gamuts);
@@ -206,7 +206,7 @@ int32_t HdiScreen::SetScreenColorGamut(GraphicColorGamut gamut) const
     return device_->SetScreenColorGamut(screenId_, gamut);
 }
 
-int32_t HdiScreen::GetScreenColorGamut(GraphicColorGamut &gamut) const
+int32_t HdiScreen::GetScreenColorGamut(GraphicColorGamut& gamut) const
 {
     CHECK_DEVICE_NULL(device_);
     return device_->GetScreenColorGamut(screenId_, gamut);
@@ -218,7 +218,7 @@ int32_t HdiScreen::SetScreenGamutMap(GraphicGamutMap gamutMap) const
     return device_->SetScreenGamutMap(screenId_, gamutMap);
 }
 
-int32_t HdiScreen::GetScreenGamutMap(GraphicGamutMap &gamutMap) const
+int32_t HdiScreen::GetScreenGamutMap(GraphicGamutMap& gamutMap) const
 {
     CHECK_DEVICE_NULL(device_);
     return device_->GetScreenGamutMap(screenId_, gamutMap);
@@ -230,13 +230,13 @@ int32_t HdiScreen::SetScreenColorTransform(const std::vector<float>& matrix) con
     return device_->SetScreenColorTransform(screenId_, matrix);
 }
 
-int32_t HdiScreen::GetHDRCapabilityInfos(GraphicHDRCapability &info) const
+int32_t HdiScreen::GetHDRCapabilityInfos(GraphicHDRCapability& info) const
 {
     CHECK_DEVICE_NULL(device_);
     return device_->GetHDRCapabilityInfos(screenId_, info);
 }
 
-int32_t HdiScreen::GetSupportedMetaDataKey(std::vector<GraphicHDRMetadataKey> &keys) const
+int32_t HdiScreen::GetSupportedMetaDataKey(std::vector<GraphicHDRMetadataKey>& keys) const
 {
     CHECK_DEVICE_NULL(device_);
     return device_->GetSupportedMetaDataKey(screenId_, keys);

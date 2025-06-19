@@ -32,6 +32,7 @@ public:
     {
         return properties_;
     }
+
 private:
     DialogProperties properties_;
 };

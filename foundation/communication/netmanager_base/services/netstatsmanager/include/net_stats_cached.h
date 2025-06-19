@@ -44,19 +44,19 @@ public:
 
     void SetCycleThreshold(uint32_t threshold);
 
-    void GetUidStatsCached(std::vector<NetStatsInfo> &uidStatsInfo);
+    void GetUidStatsCached(std::vector<NetStatsInfo>& uidStatsInfo);
 
-    void GetUidSimStatsCached(std::vector<NetStatsInfo> &uidSimStatsInfo);
+    void GetUidSimStatsCached(std::vector<NetStatsInfo>& uidSimStatsInfo);
 
-    void GetUidPushStatsCached(std::vector<NetStatsInfo> &uidPushStatsInfo);
+    void GetUidPushStatsCached(std::vector<NetStatsInfo>& uidPushStatsInfo);
 
-    void GetAllPushStatsCached(std::vector<NetStatsInfo> &uidPushStatsInfo);
+    void GetAllPushStatsCached(std::vector<NetStatsInfo>& uidPushStatsInfo);
 
-    void GetIfaceStatsCached(std::vector<NetStatsInfo> &ifaceStatsInfo);
+    void GetIfaceStatsCached(std::vector<NetStatsInfo>& ifaceStatsInfo);
 
-    void SetAppStats(const PushStatsInfo &info);
+    void SetAppStats(const PushStatsInfo& info);
 
-    void GetKernelStats(std::vector<NetStatsInfo> &statsInfo);
+    void GetKernelStats(std::vector<NetStatsInfo>& statsInfo);
 
     inline void SetTrafficThreshold(uint64_t threshold)
     {
@@ -68,7 +68,7 @@ public:
         cycleThreshold_ = threshold;
     }
 
-    inline void SetCallbackManager(const std::shared_ptr<NetStatsCallback> &callbackManager)
+    inline void SetCallbackManager(const std::shared_ptr<NetStatsCallback>& callbackManager)
     {
         stats_.SetNotifier(callbackManager);
     }
@@ -78,7 +78,7 @@ public:
 private:
     class CachedInfo {
     public:
-        void PushUidStats(NetStatsInfo &info)
+        void PushUidStats(NetStatsInfo& info)
         {
             if (info.HasNoData()) {
                 return;
@@ -91,7 +91,7 @@ private:
             }
         }
 
-        void PushUidSimStats(NetStatsInfo &info)
+        void PushUidSimStats(NetStatsInfo& info)
         {
             if (info.HasNoData()) {
                 return;
@@ -104,7 +104,7 @@ private:
             }
         }
 
-        void PushIfaceStats(NetStatsInfo &info)
+        void PushIfaceStats(NetStatsInfo& info)
         {
             if (info.HasNoData()) {
                 return;
@@ -117,17 +117,17 @@ private:
             }
         }
 
-        inline std::vector<NetStatsInfo> &GetUidStatsInfo()
+        inline std::vector<NetStatsInfo>& GetUidStatsInfo()
         {
             return uidStatsInfo_;
         }
 
-        inline std::vector<NetStatsInfo> &GetUidSimStatsInfo()
+        inline std::vector<NetStatsInfo>& GetUidSimStatsInfo()
         {
             return uidSimStatsInfo_;
         }
 
-        inline std::vector<NetStatsInfo> &GetIfaceStatsInfo()
+        inline std::vector<NetStatsInfo>& GetIfaceStatsInfo()
         {
             return ifaceStatsInfo_;
         }
@@ -155,14 +155,14 @@ private:
 
         void ResetUidStats(uint32_t uid)
         {
-            for (const auto &item : uidStatsInfo_) {
+            for (const auto& item : uidStatsInfo_) {
                 if (item.uid_ == uid) {
                     currentUidStats_ -= item.GetStats();
                 }
             }
             uidStatsInfo_.erase(std::remove_if(uidStatsInfo_.begin(), uidStatsInfo_.end(),
-                                               [uid](const auto &item) { return item.uid_ == uid; }),
-                                uidStatsInfo_.end());
+                                    [uid](const auto& item) { return item.uid_ == uid; }),
+                uidStatsInfo_.end());
         }
 
         void ResetUidSimStats()
@@ -173,14 +173,14 @@ private:
 
         void ResetUidSimStats(uint32_t uid)
         {
-            for (const auto &item : uidSimStatsInfo_) {
+            for (const auto& item : uidSimStatsInfo_) {
                 if (item.uid_ == uid) {
                     currentUidSimStats_ -= item.GetStats();
                 }
             }
             uidSimStatsInfo_.erase(std::remove_if(uidSimStatsInfo_.begin(), uidSimStatsInfo_.end(),
-                                                  [uid](const auto &item) { return item.uid_ == uid; }),
-                                   uidSimStatsInfo_.end());
+                                       [uid](const auto& item) { return item.uid_ == uid; }),
+                uidSimStatsInfo_.end());
         }
 
         void ResetIfaceStats()
@@ -189,7 +189,7 @@ private:
             currentIfaceStats_ = 0;
         }
 
-        inline void SetNotifier(const std::shared_ptr<NetStatsCallback> &callbackManager)
+        inline void SetNotifier(const std::shared_ptr<NetStatsCallback>& callbackManager)
         {
             netStatsCallbackManager_ = callbackManager;
         }
@@ -239,9 +239,9 @@ private:
     void WriteUidSimStats();
     void WriteIfaceStats();
 
-    NetStatsInfo GetIncreasedStats(const NetStatsInfo &info);
+    NetStatsInfo GetIncreasedStats(const NetStatsInfo& info);
 
-    NetStatsInfo GetIncreasedSimStats(const NetStatsInfo &info);
+    NetStatsInfo GetIncreasedSimStats(const NetStatsInfo& info);
 
     inline bool CheckUidStor()
     {

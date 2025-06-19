@@ -45,13 +45,12 @@ private:
 
     class RenderServiceDeathRecipient final : public IRemoteObject::DeathRecipient {
     public:
-        explicit RenderServiceDeathRecipient(wptr<RSRenderServiceConnectHub> rsConnHub)
-            : rsConnHub_(rsConnHub) {}
+        explicit RenderServiceDeathRecipient(wptr<RSRenderServiceConnectHub> rsConnHub) : rsConnHub_(rsConnHub) {}
         ~RenderServiceDeathRecipient() noexcept final = default;
 
         DISALLOW_COPY_AND_MOVE(RenderServiceDeathRecipient);
 
-        void OnRemoteDied(const wptr<IRemoteObject> &remote) final override;
+        void OnRemoteDied(const wptr<IRemoteObject>& remote) final override;
 
     private:
         wptr<RSRenderServiceConnectHub> rsConnHub_;

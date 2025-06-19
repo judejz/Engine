@@ -67,12 +67,12 @@ void ConsumerSurfaceDelegatorTest::TearDownTestCase()
 }
 
 /*
-* Function: DequeueBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call DequeueBuffer
-*                  2. check ret
+ * Function: DequeueBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call DequeueBuffer
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceDelegatorTest, DequeueBuffer001, Function | MediumTest | Level2)
 {
@@ -81,14 +81,13 @@ HWTEST_F(ConsumerSurfaceDelegatorTest, DequeueBuffer001, Function | MediumTest |
     ASSERT_EQ(ret, GSERROR_OK);
 }
 
-
 /*
-* Function: QueueBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call QueueBuffer
-*                  2. check ret
+ * Function: QueueBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call QueueBuffer
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceDelegatorTest, QueueBuffer001, Function | MediumTest | Level2)
 {
@@ -98,12 +97,12 @@ HWTEST_F(ConsumerSurfaceDelegatorTest, QueueBuffer001, Function | MediumTest | L
 }
 
 /*
-* Function: ReleaseBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call ReleaseBuffer
-*                  2. check ret
+ * Function: ReleaseBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ReleaseBuffer
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceDelegatorTest, ReleaseBuffer001, Function | MediumTest | Level2)
 {
@@ -114,12 +113,12 @@ HWTEST_F(ConsumerSurfaceDelegatorTest, ReleaseBuffer001, Function | MediumTest |
 }
 
 /*
-* Function: CancelBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call CancelBuffer
-*                  2. check ret
+ * Function: CancelBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call CancelBuffer
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceDelegatorTest, CancelBuffer001, Function | MediumTest | Level2)
 {
@@ -128,12 +127,12 @@ HWTEST_F(ConsumerSurfaceDelegatorTest, CancelBuffer001, Function | MediumTest | 
 }
 
 /*
-* Function: DetachBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call DetachBuffer
-*                  2. check ret
+ * Function: DetachBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call DetachBuffer
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceDelegatorTest, DetachBuffer001, Function | MediumTest | Level2)
 {
@@ -142,12 +141,12 @@ HWTEST_F(ConsumerSurfaceDelegatorTest, DetachBuffer001, Function | MediumTest | 
 }
 
 /*
-* Function: SetBufferQueue
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetBufferQueue
-*                  2. check ret
+ * Function: SetBufferQueue
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetBufferQueue
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceDelegatorTest, SetBufferQueue001, Function | MediumTest | Level2)
 {
@@ -156,12 +155,12 @@ HWTEST_F(ConsumerSurfaceDelegatorTest, SetBufferQueue001, Function | MediumTest 
 }
 
 /*
-* Function: OnRemoteRequest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OnRemoteRequest
-*                  2. check ret
+ * Function: OnRemoteRequest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OnRemoteRequest
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceDelegatorTest, OnRemoteRequest001, Function | MediumTest | Level2)
 {
@@ -174,4 +173,4 @@ HWTEST_F(ConsumerSurfaceDelegatorTest, OnRemoteRequest001, Function | MediumTest
     int ret = consumerDelegator->OnRemoteRequest(code, dataQueue, reply, option);
     ASSERT_EQ(ret, ERR_NONE);
 }
-}
+} // namespace OHOS::Rosen

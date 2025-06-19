@@ -28,8 +28,8 @@ namespace Media {
 namespace Plugin {
 struct DataCallbackHelper {
     virtual ~DataCallbackHelper() = default;
-    virtual void OnInputBufferDone(const std::shared_ptr<Buffer> &input) = 0;
-    virtual void OnOutputBufferDone(const std::shared_ptr<Buffer> &output) = 0;
+    virtual void OnInputBufferDone(const std::shared_ptr<Buffer>& input) = 0;
+    virtual void OnOutputBufferDone(const std::shared_ptr<Buffer>& output) = 0;
 };
 
 struct CodecPlugin;
@@ -38,9 +38,9 @@ struct DataCallback;
 
 class Codec : public Base {
 public:
-    Codec(const Codec &) = delete;
+    Codec(const Codec&) = delete;
 
-    Codec operator=(const Codec &) = delete;
+    Codec operator=(const Codec&) = delete;
 
     ~Codec() override = default;
 

@@ -111,31 +111,31 @@ struct SpanInfo {
 class OHAudioBuffer {
 public:
     static const int INVALID_BUFFER_FD = -1;
-    OHAudioBuffer(AudioBufferHolder bufferHolder, uint32_t totalSizeInFrame, uint32_t spanSizeInFrame,
-        uint32_t byteSizePerFrame);
+    OHAudioBuffer(
+        AudioBufferHolder bufferHolder, uint32_t totalSizeInFrame, uint32_t spanSizeInFrame, uint32_t byteSizePerFrame);
     ~OHAudioBuffer();
 
     // create OHAudioBuffer locally or remotely
-    static std::shared_ptr<OHAudioBuffer> CreateFromLocal(uint32_t totalSizeInFrame, uint32_t spanSizeInFrame,
-        uint32_t byteSizePerFrame);
+    static std::shared_ptr<OHAudioBuffer> CreateFromLocal(
+        uint32_t totalSizeInFrame, uint32_t spanSizeInFrame, uint32_t byteSizePerFrame);
     static std::shared_ptr<OHAudioBuffer> CreateFromRemote(uint32_t totalSizeInFrame, uint32_t spanSizeInFrame,
         uint32_t byteSizePerFrame, AudioBufferHolder holder, int dataFd, int infoFd = INVALID_BUFFER_FD);
 
     // for ipc.
-    static int32_t WriteToParcel(const std::shared_ptr<OHAudioBuffer> &buffer, MessageParcel &parcel);
-    static std::shared_ptr<OHAudioBuffer> ReadFromParcel(MessageParcel &parcel);
+    static int32_t WriteToParcel(const std::shared_ptr<OHAudioBuffer>& buffer, MessageParcel& parcel);
+    static std::shared_ptr<OHAudioBuffer> ReadFromParcel(MessageParcel& parcel);
 
     AudioBufferHolder GetBufferHolder();
 
-    int32_t GetSizeParameter(uint32_t &totalSizeInFrame, uint32_t &spanSizeInFrame, uint32_t &byteSizePerFrame);
+    int32_t GetSizeParameter(uint32_t& totalSizeInFrame, uint32_t& spanSizeInFrame, uint32_t& byteSizePerFrame);
 
-    std::atomic<StreamStatus> *GetStreamStatus();
+    std::atomic<StreamStatus>* GetStreamStatus();
 
     uint32_t GetUnderrunCount();
 
     bool SetUnderrunCount(uint32_t count);
 
-    bool GetHandleInfo(uint64_t &frames, int64_t &nanoTime);
+    bool GetHandleInfo(uint64_t& frames, int64_t& nanoTime);
 
     void SetHandleInfo(uint64_t frames, int64_t nanoTime);
 
@@ -155,23 +155,24 @@ public:
     int32_t SetCurWriteFrame(uint64_t writeFrame);
     int32_t SetCurReadFrame(uint64_t readFrame);
 
-    int32_t GetWriteBuffer(uint64_t writePosInFrame, BufferDesc &bufferDesc);
+    int32_t GetWriteBuffer(uint64_t writePosInFrame, BufferDesc& bufferDesc);
 
-    int32_t GetReadbuffer(uint64_t readPosInFrame, BufferDesc &bufferDesc);
+    int32_t GetReadbuffer(uint64_t readPosInFrame, BufferDesc& bufferDesc);
 
-    int32_t GetBufferByFrame(uint64_t posInFrame, BufferDesc &bufferDesc);
+    int32_t GetBufferByFrame(uint64_t posInFrame, BufferDesc& bufferDesc);
 
-    SpanInfo *GetSpanInfo(uint64_t posInFrame);
-    SpanInfo *GetSpanInfoByIndex(uint32_t spanIndex);
+    SpanInfo* GetSpanInfo(uint64_t posInFrame);
+    SpanInfo* GetSpanInfoByIndex(uint32_t spanIndex);
 
     uint32_t GetSpanCount();
 
     int64_t GetLastWrittenTime();
     void SetLastWrittenTime(int64_t time);
 
-    std::atomic<uint32_t> *GetFutex();
-    uint8_t *GetDataBase();
+    std::atomic<uint32_t>* GetFutex();
+    uint8_t* GetDataBase();
     size_t GetDataSize();
+
 private:
     int32_t Init(int dataFd, int infoFd);
     int32_t SizeCheck();
@@ -194,12 +195,12 @@ private:
 
     // for StatusInfo buffer
     std::shared_ptr<AudioSharedMemory> statusInfoMem_ = nullptr;
-    BasicBufferInfo *basicBufferInfo_ = nullptr;
-    SpanInfo *spanInfoList_ = nullptr;
+    BasicBufferInfo* basicBufferInfo_ = nullptr;
+    SpanInfo* spanInfoList_ = nullptr;
 
     // for audio data buffer
     std::shared_ptr<AudioSharedMemory> dataMem_ = nullptr;
-    uint8_t *dataBase_ = nullptr;
+    uint8_t* dataBase_ = nullptr;
 };
 } // namespace AudioStandard
 } // namespace OHOS

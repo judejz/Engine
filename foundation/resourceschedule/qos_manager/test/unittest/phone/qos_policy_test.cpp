@@ -24,7 +24,6 @@ using namespace OHOS::FFRT_TEST;
 using namespace ConcurrentTask;
 using namespace std;
 
-
 class QosPolicyTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -33,21 +32,13 @@ public:
     void TearDown();
 };
 
-void QosPolicyTest::SetUpTestCase()
-{
-}
+void QosPolicyTest::SetUpTestCase() {}
 
-void QosPolicyTest::TearDownTestCase()
-{
-}
+void QosPolicyTest::TearDownTestCase() {}
 
-void QosPolicyTest::SetUp()
-{
-}
+void QosPolicyTest::SetUp() {}
 
-void QosPolicyTest::TearDown()
-{
-}
+void QosPolicyTest::TearDown() {}
 
 /**
  * @tc.name: DecDepRefTest
@@ -59,5 +50,5 @@ HWTEST_F(QosPolicyTest, TaskHandleTest, TestSize.Level1)
     QosPolicy qosPolicy;
     qosPolicy.Init();
 }
-}
-}
+} // namespace FFRT_TEST
+} // namespace OHOS

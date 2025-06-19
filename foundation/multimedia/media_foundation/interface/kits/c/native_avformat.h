@@ -62,7 +62,7 @@ typedef enum OH_AVPixelFormat {
  * @since 9
  * @version 1.0
  */
-struct OH_AVFormat *OH_AVFormat_Create(void);
+struct OH_AVFormat* OH_AVFormat_Create(void);
 
 /**
  * @briefCreate an audio OH_AVFormat handle pointer to read and write data
@@ -74,9 +74,7 @@ struct OH_AVFormat *OH_AVFormat_Create(void);
  * @since 10
  * @version 1.0
  */
-struct OH_AVFormat *OH_AVFormat_CreateAudioFormat(const char *mimeType,
-                                                  int32_t sampleRate,
-                                                  int32_t channelCount);
+struct OH_AVFormat* OH_AVFormat_CreateAudioFormat(const char* mimeType, int32_t sampleRate, int32_t channelCount);
 
 /**
  * @briefCreate an video OH_AVFormat handle pointer to read and write data
@@ -88,9 +86,7 @@ struct OH_AVFormat *OH_AVFormat_CreateAudioFormat(const char *mimeType,
  * @since 10
  * @version 1.0
  */
-struct OH_AVFormat *OH_AVFormat_CreateVideoFormat(const char *mimeType,
-                                                  int32_t width,
-                                                  int32_t height);
+struct OH_AVFormat* OH_AVFormat_CreateVideoFormat(const char* mimeType, int32_t width, int32_t height);
 
 /**
  * @brief Destroy the specified OH_AVFormat handle resource
@@ -100,7 +96,7 @@ struct OH_AVFormat *OH_AVFormat_CreateVideoFormat(const char *mimeType,
  * @since 9
  * @version 1.0
  */
-void OH_AVFormat_Destroy(struct OH_AVFormat *format);
+void OH_AVFormat_Destroy(struct OH_AVFormat* format);
 
 /**
  * @brief Copy OH_AVFormat handle resource
@@ -111,7 +107,7 @@ void OH_AVFormat_Destroy(struct OH_AVFormat *format);
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_Copy(struct OH_AVFormat *to, struct OH_AVFormat *from);
+bool OH_AVFormat_Copy(struct OH_AVFormat* to, struct OH_AVFormat* from);
 
 /**
  * @brief Write Int data to OH_AVFormat
@@ -123,7 +119,7 @@ bool OH_AVFormat_Copy(struct OH_AVFormat *to, struct OH_AVFormat *from);
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_SetIntValue(struct OH_AVFormat *format, const char *key, int32_t value);
+bool OH_AVFormat_SetIntValue(struct OH_AVFormat* format, const char* key, int32_t value);
 
 /**
  * @brief Write Long data to OH_AVFormat
@@ -135,7 +131,7 @@ bool OH_AVFormat_SetIntValue(struct OH_AVFormat *format, const char *key, int32_
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_SetLongValue(struct OH_AVFormat *format, const char *key, int64_t value);
+bool OH_AVFormat_SetLongValue(struct OH_AVFormat* format, const char* key, int64_t value);
 
 /**
  * @brief Write Float data to OH_AVFormat
@@ -147,7 +143,7 @@ bool OH_AVFormat_SetLongValue(struct OH_AVFormat *format, const char *key, int64
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_SetFloatValue(struct OH_AVFormat *format, const char *key, float value);
+bool OH_AVFormat_SetFloatValue(struct OH_AVFormat* format, const char* key, float value);
 
 /**
  * @brief Write Double data to OH_AVFormat
@@ -159,7 +155,7 @@ bool OH_AVFormat_SetFloatValue(struct OH_AVFormat *format, const char *key, floa
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_SetDoubleValue(struct OH_AVFormat *format, const char *key, double value);
+bool OH_AVFormat_SetDoubleValue(struct OH_AVFormat* format, const char* key, double value);
 
 /**
  * @brief Write String data to OH_AVFormat
@@ -171,7 +167,7 @@ bool OH_AVFormat_SetDoubleValue(struct OH_AVFormat *format, const char *key, dou
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_SetStringValue(struct OH_AVFormat *format, const char *key, const char *value);
+bool OH_AVFormat_SetStringValue(struct OH_AVFormat* format, const char* key, const char* value);
 
 /**
  * @brief Write a block of data of a specified length to OH_AVFormat
@@ -184,7 +180,7 @@ bool OH_AVFormat_SetStringValue(struct OH_AVFormat *format, const char *key, con
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_SetBuffer(struct OH_AVFormat *format, const char *key, const uint8_t *addr, size_t size);
+bool OH_AVFormat_SetBuffer(struct OH_AVFormat* format, const char* key, const uint8_t* addr, size_t size);
 
 /**
  * @brief Read Int data from OH_AVFormat
@@ -196,7 +192,7 @@ bool OH_AVFormat_SetBuffer(struct OH_AVFormat *format, const char *key, const ui
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_GetIntValue(struct OH_AVFormat *format, const char *key, int32_t *out);
+bool OH_AVFormat_GetIntValue(struct OH_AVFormat* format, const char* key, int32_t* out);
 
 /**
  * @brief Read Long data from OH_AVFormat
@@ -208,7 +204,7 @@ bool OH_AVFormat_GetIntValue(struct OH_AVFormat *format, const char *key, int32_
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_GetLongValue(struct OH_AVFormat *format, const char *key, int64_t *out);
+bool OH_AVFormat_GetLongValue(struct OH_AVFormat* format, const char* key, int64_t* out);
 
 /**
  * @brief Read Float data from OH_AVFormat
@@ -220,7 +216,7 @@ bool OH_AVFormat_GetLongValue(struct OH_AVFormat *format, const char *key, int64
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_GetFloatValue(struct OH_AVFormat *format, const char *key, float *out);
+bool OH_AVFormat_GetFloatValue(struct OH_AVFormat* format, const char* key, float* out);
 
 /**
  * @brief Read Double data from OH_AVFormat
@@ -232,7 +228,7 @@ bool OH_AVFormat_GetFloatValue(struct OH_AVFormat *format, const char *key, floa
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_GetDoubleValue(struct OH_AVFormat *format, const char *key, double *out);
+bool OH_AVFormat_GetDoubleValue(struct OH_AVFormat* format, const char* key, double* out);
 
 /**
  * @brief Read String data from OH_AVFormat
@@ -245,7 +241,7 @@ bool OH_AVFormat_GetDoubleValue(struct OH_AVFormat *format, const char *key, dou
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_GetStringValue(struct OH_AVFormat *format, const char *key, const char **out);
+bool OH_AVFormat_GetStringValue(struct OH_AVFormat* format, const char* key, const char** out);
 
 /**
  * @brief Read a block of data of specified length from OH_AVFormat
@@ -259,7 +255,7 @@ bool OH_AVFormat_GetStringValue(struct OH_AVFormat *format, const char *key, con
  * @since 9
  * @version 1.0
  */
-bool OH_AVFormat_GetBuffer(struct OH_AVFormat *format, const char *key, uint8_t **addr, size_t *size);
+bool OH_AVFormat_GetBuffer(struct OH_AVFormat* format, const char* key, uint8_t** addr, size_t* size);
 
 /**
  * @brief Output the information contained in OH_AVFormat as a string.
@@ -269,7 +265,7 @@ bool OH_AVFormat_GetBuffer(struct OH_AVFormat *format, const char *key, uint8_t 
  * @since 9
  * @version 1.0
  */
-const char *OH_AVFormat_DumpInfo(struct OH_AVFormat *format);
+const char* OH_AVFormat_DumpInfo(struct OH_AVFormat* format);
 
 #ifdef __cplusplus
 }

@@ -56,8 +56,7 @@ bool HeifHwDecoderFlow::InputParser::ParseGridInfo(GridInfo& gridInfo)
     string baseDir = filesystem::path(source_).filename().string();
     vector<string> vec;
     SplitString(baseDir, MAIN_SEP, vec);
-    IF_TRUE_RETURN_VAL_WITH_MSG(vec.size() < MIN_MAIN_SEG_CNT, false,
-                                "invalid source: %{public}s", source_.c_str());
+    IF_TRUE_RETURN_VAL_WITH_MSG(vec.size() < MIN_MAIN_SEG_CNT, false, "invalid source: %{public}s", source_.c_str());
 
     vector<string> vecTmp;
     SplitString(vec[DISPLAY_SIZE], SUB_SEP, vecTmp);
@@ -72,20 +71,18 @@ bool HeifHwDecoderFlow::InputParser::ParseGridInfo(GridInfo& gridInfo)
         gridInfo.tileWidth = 0;
         gridInfo.tileHeight = 0;
     } else {
-        IF_TRUE_RETURN_VAL_WITH_MSG(vec.size() < MAX_MAIN_SEG_CNT, false,
-                                    "invalid source: %{public}s", source_.c_str());
+        IF_TRUE_RETURN_VAL_WITH_MSG(
+            vec.size() < MAX_MAIN_SEG_CNT, false, "invalid source: %{public}s", source_.c_str());
 
         gridInfo.enableGrid = true;
-    
+
         SplitString(vec[TILE_SIZE], SUB_SEP, vecTmp);
-        IF_TRUE_RETURN_VAL_WITH_MSG(vecTmp.size() != SUB_SEG_CNT, false,
-                                    "invalid source: %{public}s", source_.c_str());
+        IF_TRUE_RETURN_VAL_WITH_MSG(vecTmp.size() != SUB_SEG_CNT, false, "invalid source: %{public}s", source_.c_str());
         gridInfo.tileWidth = static_cast<uint32_t>(stol(vecTmp[HORIZONTAL].c_str()));
         gridInfo.tileHeight = static_cast<uint32_t>(stol(vecTmp[VERTICAL].c_str()));
 
         SplitString(vec[GRID_SIZE], SUB_SEP, vecTmp);
-        IF_TRUE_RETURN_VAL_WITH_MSG(vecTmp.size() != SUB_SEG_CNT, false,
-                                    "invalid source: %{public}s", source_.c_str());
+        IF_TRUE_RETURN_VAL_WITH_MSG(vecTmp.size() != SUB_SEG_CNT, false, "invalid source: %{public}s", source_.c_str());
         gridInfo.cols = static_cast<uint32_t>(stol(vecTmp[HORIZONTAL].c_str()));
         gridInfo.rows = static_cast<uint32_t>(stol(vecTmp[VERTICAL].c_str()));
     }
@@ -94,16 +91,16 @@ bool HeifHwDecoderFlow::InputParser::ParseGridInfo(GridInfo& gridInfo)
 
 void HeifHwDecoderFlow::InputParser::FindXpsAndIFrameFile()
 {
-    DIR *dirp = opendir(source_.c_str());
-    IF_TRUE_RETURN_VOID_WITH_MSG(dirp == nullptr, "failed to open: %{public}s, errno=%{public}d",
-                                 source_.c_str(), errno);
-    struct dirent *dp;
+    DIR* dirp = opendir(source_.c_str());
+    IF_TRUE_RETURN_VOID_WITH_MSG(
+        dirp == nullptr, "failed to open: %{public}s, errno=%{public}d", source_.c_str(), errno);
+    struct dirent* dp;
     while ((dp = readdir(dirp)) != nullptr) {
         if (strcmp(dp->d_name, ".") == 0 || strcmp(dp->d_name, "..") == 0) {
             continue;
         }
         string path = JoinPath(source_, dp->d_name);
-        struct stat st{};
+        struct stat st {};
         if (stat(path.c_str(), &st) != 0 || !S_ISREG(st.st_mode)) {
             continue;
         }
@@ -149,14 +146,13 @@ bool HeifHwDecoderFlow::InputParser::ReadInput(vector<vector<uint8_t>>& inputs)
     IF_TRUE_RETURN_VAL_WITH_MSG(xpsFile_.empty(), false, "no xps file in %{public}s", source_.c_str());
     IF_TRUE_RETURN_VAL_WITH_MSG(iFrameFile_.empty(), false, "no iframe file in %{public}s", source_.c_str());
 
-    IF_TRUE_RETURN_VAL_WITH_MSG(!ReadFileToVec(xpsFile_, inputs), false,
-                                "failed to read xps file: %{public}s", xpsFile_.c_str());
-    std::sort(iFrameFile_.begin(), iFrameFile_.end(), [](const string& a, const string& b) {
-        return ExtractIFrameNum(a) < ExtractIFrameNum(b);
-    });
+    IF_TRUE_RETURN_VAL_WITH_MSG(
+        !ReadFileToVec(xpsFile_, inputs), false, "failed to read xps file: %{public}s", xpsFile_.c_str());
+    std::sort(iFrameFile_.begin(), iFrameFile_.end(),
+        [](const string& a, const string& b) { return ExtractIFrameNum(a) < ExtractIFrameNum(b); });
     for (const string& one : iFrameFile_) {
-        IF_TRUE_RETURN_VAL_WITH_MSG(!ReadFileToVec(one, inputs), false,
-                                    "failed to read iframe file: %{public}s", one.c_str());
+        IF_TRUE_RETURN_VAL_WITH_MSG(
+            !ReadFileToVec(one, inputs), false, "failed to read iframe file: %{public}s", one.c_str());
     }
     return true;
 }
@@ -190,8 +186,8 @@ bool HeifHwDecoderFlow::PrepareInput(const std::string& inputPath)
 bool HeifHwDecoderFlow::AllocOutput(UserPixelFormat userPixelFormat)
 {
     static const map<UserPixelFormat, GraphicPixelFormat> userPixelFmtToGraphicPixelFmt = {
-        { UserPixelFormat::NV12,       GRAPHIC_PIXEL_FMT_YCBCR_420_SP },
-        { UserPixelFormat::NV21,       GRAPHIC_PIXEL_FMT_YCRCB_420_SP },
+        { UserPixelFormat::NV12, GRAPHIC_PIXEL_FMT_YCBCR_420_SP },
+        { UserPixelFormat::NV21, GRAPHIC_PIXEL_FMT_YCRCB_420_SP },
         { UserPixelFormat::NV12_10bit, GRAPHIC_PIXEL_FMT_YCBCR_P010 },
         { UserPixelFormat::NV21_10bit, GRAPHIC_PIXEL_FMT_YCRCB_P010 },
     };

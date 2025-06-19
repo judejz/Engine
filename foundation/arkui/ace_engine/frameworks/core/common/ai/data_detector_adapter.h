@@ -36,7 +36,7 @@ namespace OHOS::Ace {
 namespace NG {
 class TextPattern;
 class RichEditorPattern;
-}
+} // namespace NG
 
 struct AISpan {
     int32_t start = 0;

@@ -26,12 +26,12 @@ namespace DistributedDB {
 using LabelType = std::vector<uint8_t>;
 using Finalizer = std::function<void(void)>;
 using OnSendEnd = std::function<void(int result)>;
-using OnConnectCallback = std::function<void(const std::string &target, bool isConnect)>;
+using OnConnectCallback = std::function<void(const std::string& target, bool isConnect)>;
 constexpr unsigned int COMM_LABEL_LENGTH = 32; // Using SHA256 which length is 32
-constexpr uint32_t MAX_TOTAL_LEN = 104857600; // 100M Limitation For Max Total Length
+constexpr uint32_t MAX_TOTAL_LEN = 104857600;  // 100M Limitation For Max Total Length
 
 template<typename T>
-int RegCallBack(const T &newCallback, T &oldCallback, const Finalizer &newFinalizer, Finalizer &oldFinalizer)
+int RegCallBack(const T& newCallback, T& oldCallback, const Finalizer& newFinalizer, Finalizer& oldFinalizer)
 {
     if (newCallback && oldCallback) {
         // Already registered, not allowed
@@ -56,13 +56,13 @@ int RegCallBack(const T &newCallback, T &oldCallback, const Finalizer &newFinali
 }
 
 enum class Priority {
-    LOW = 0,        // Usually for datasync and its response
-    NORMAL = 1,     // Usually for timesync and its response
-    HIGH = 2,       // Only for communicator inside
+    LOW = 0,    // Usually for datasync and its response
+    NORMAL = 1, // Usually for timesync and its response
+    HIGH = 2,   // Only for communicator inside
 };
 
 enum class FrameType {
-    EMPTY = 0,      // Used for gossip or help version negotiation
+    EMPTY = 0, // Used for gossip or help version negotiation
     APPLICATION_MESSAGE = 1,
     COMMUNICATION_LABEL_EXCHANGE = 2,
     COMMUNICATION_LABEL_EXCHANGE_ACK = 3,

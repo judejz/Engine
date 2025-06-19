@@ -39,7 +39,7 @@ public:
     static void MakeWalNoReachLimit();
     static void MakeWalIncrease();
     static void KeepReadConnection();
-    static ValuesBucket MakeValueBucket(const int &id);
+    static ValuesBucket MakeValueBucket(const int& id);
 
     static const std::string DATABASE_NAME;
     static std::shared_ptr<RdbStore> store;
@@ -55,8 +55,8 @@ std::vector<uint8_t> blobValue = RdbWalLimitTest::CreateRandomData(1 * 1024 * 10
 
 class RdbWalLimitCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -64,23 +64,19 @@ const std::string RdbWalLimitCallback::CREATE_TABLE_TEST(
     "CREATE TABLE IF NOT EXISTS test "
     "(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, age INTEGER, salary REAL, blobType BLOB)");
 
-int RdbWalLimitCallback::OnCreate(RdbStore &store)
+int RdbWalLimitCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int RdbWalLimitCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int RdbWalLimitCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
 
-void RdbWalLimitTest::SetUpTestCase(void)
-{
-}
+void RdbWalLimitTest::SetUpTestCase(void) {}
 
-void RdbWalLimitTest::TearDownTestCase(void)
-{
-}
+void RdbWalLimitTest::TearDownTestCase(void) {}
 
 void RdbWalLimitTest::SetUp(void)
 {
@@ -123,7 +119,7 @@ void RdbWalLimitTest::KeepReadConnection()
     values.PutString("name", std::string("lisi"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 200.8);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     EXPECT_EQ(store->Insert(id, "test", values), E_OK);
 
     resultSet = store->QueryByStep("SELECT * FROM test");
@@ -184,14 +180,14 @@ void RdbWalLimitTest::MakeWalNoReachLimit()
     }
 }
 
-ValuesBucket RdbWalLimitTest::MakeValueBucket(const int &id)
+ValuesBucket RdbWalLimitTest::MakeValueBucket(const int& id)
 {
     ValuesBucket values;
     values.PutInt("id", id);
     values.PutString("name", std::string("lisi"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 200.8);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     return values;
 }
 

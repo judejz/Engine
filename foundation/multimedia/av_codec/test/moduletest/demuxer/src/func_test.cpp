@@ -41,14 +41,14 @@ public:
     void TearDown(void);
 };
 
-static OH_AVMemory *memory = nullptr;
-static OH_AVSource *source = nullptr;
+static OH_AVMemory* memory = nullptr;
+static OH_AVSource* source = nullptr;
 static OH_AVErrCode ret = AV_ERR_OK;
-static OH_AVDemuxer *demuxer = nullptr;
-static OH_AVFormat *sourceFormat = nullptr;
-static OH_AVFormat *trackFormat = nullptr;
-static OH_AVBuffer *avBuffer = nullptr;
-static OH_AVFormat *format = nullptr;
+static OH_AVDemuxer* demuxer = nullptr;
+static OH_AVFormat* sourceFormat = nullptr;
+static OH_AVFormat* trackFormat = nullptr;
+static OH_AVBuffer* avBuffer = nullptr;
+static OH_AVFormat* format = nullptr;
 static int32_t g_trackCount;
 static int32_t g_width = 3840;
 static int32_t g_height = 2160;
@@ -101,7 +101,7 @@ using namespace OHOS;
 using namespace OHOS::Media;
 using namespace testing::ext;
 
-static int64_t GetFileSize(const char *fileName)
+static int64_t GetFileSize(const char* fileName)
 {
     int64_t fileSize = 0;
     if (fileName != nullptr) {
@@ -113,7 +113,7 @@ static int64_t GetFileSize(const char *fileName)
     return fileSize;
 }
 
-static void SetAudioValue(OH_AVCodecBufferAttr attr, bool &audioIsEnd, int &audioFrame, int &aKeyCount)
+static void SetAudioValue(OH_AVCodecBufferAttr attr, bool& audioIsEnd, int& audioFrame, int& aKeyCount)
 {
     if (attr.flags & OH_AVCodecBufferFlags::AVCODEC_BUFFER_FLAGS_EOS) {
         audioIsEnd = true;
@@ -126,7 +126,7 @@ static void SetAudioValue(OH_AVCodecBufferAttr attr, bool &audioIsEnd, int &audi
     }
 }
 
-static void SetVideoValue(OH_AVCodecBufferAttr attr, bool &videoIsEnd, int &videoFrame, int &vKeyCount)
+static void SetVideoValue(OH_AVCodecBufferAttr attr, bool& videoIsEnd, int& videoFrame, int& vKeyCount)
 {
     if (attr.flags & OH_AVCodecBufferFlags::AVCODEC_BUFFER_FLAGS_EOS) {
         videoIsEnd = true;
@@ -140,7 +140,7 @@ static void SetVideoValue(OH_AVCodecBufferAttr attr, bool &videoIsEnd, int &vide
     }
 }
 
-static void SetVarValue(OH_AVCodecBufferAttr attr, const int &tarckType, bool &audioIsEnd, bool &videoIsEnd)
+static void SetVarValue(OH_AVCodecBufferAttr attr, const int& tarckType, bool& audioIsEnd, bool& videoIsEnd)
 {
     if (tarckType == MEDIA_TYPE_AUD && (attr.flags & OH_AVCodecBufferFlags::AVCODEC_BUFFER_FLAGS_EOS)) {
         audioIsEnd = true;
@@ -153,14 +153,14 @@ static void SetVarValue(OH_AVCodecBufferAttr attr, const int &tarckType, bool &a
     }
 }
 
-static void SetFirstFrameFlag(bool &isFirstFrame)
+static void SetFirstFrameFlag(bool& isFirstFrame)
 {
     if (isFirstFrame) {
         isFirstFrame = false;
     }
 }
 
-static void SetEndFlag(bool &audioIsEnd, bool &videoIsEnd)
+static void SetEndFlag(bool& audioIsEnd, bool& videoIsEnd)
 {
     audioIsEnd = true;
     videoIsEnd = true;
@@ -173,8 +173,8 @@ static void SetEndFlag(bool &audioIsEnd, bool &videoIsEnd)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_0200, TestSize.Level0)
 {
-    const char *uri = "http://10.174.172.228:8080/share/audio/AAC_48000_1.aac";
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    const char* uri = "http://10.174.172.228:8080/share/audio/AAC_48000_1.aac";
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_EQ(nullptr, source);
 }
 
@@ -185,8 +185,8 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_0200, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_0300, TestSize.Level1)
 {
-    const char *uri = "http://invalidPath/invalid.mp4";
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    const char* uri = "http://invalidPath/invalid.mp4";
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_EQ(nullptr, source);
 }
 
@@ -197,7 +197,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_0300, TestSize.Level1)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_0400, TestSize.Level1)
 {
-    const char *file = "/data/media/noPermission.mp4";
+    const char* file = "/data/media/noPermission.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -216,7 +216,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_0400, TestSize.Level1)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_0500, TestSize.Level1)
 {
-    const char *file = "/data/test/media/invalid.mp4";
+    const char* file = "/data/test/media/invalid.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -236,7 +236,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_0700, TestSize.Level0)
     OH_AVCodecBufferAttr attr;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -255,7 +255,6 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_0700, TestSize.Level0)
 
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
-
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
             ASSERT_NE(trackFormat, nullptr);
             ASSERT_TRUE(OH_AVFormat_GetIntValue(trackFormat, OH_MD_KEY_TRACK_TYPE, &tarckType));
@@ -284,7 +283,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_0800, TestSize.Level0)
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    const char *file = "/data/test/media/avcc_10sec.mp4";
+    const char* file = "/data/test/media/avcc_10sec.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -342,7 +341,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_0900, TestSize.Level0)
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    const char *file = "/data/test/media/hvcc.mp4";
+    const char* file = "/data/test/media/hvcc.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     source = OH_AVSource_CreateWithFD(fd, 0, size);
@@ -399,7 +398,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_1000, TestSize.Level0)
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    const char *file = "/data/test/media/mpeg2.mp4";
+    const char* file = "/data/test/media/mpeg2.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -456,7 +455,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_1100, TestSize.Level0)
     bool audioIsEnd = false;
     int audioFrame = 0;
 
-    const char *file = "/data/test/media/audio/M4A_48000_1.m4a";
+    const char* file = "/data/test/media/audio/M4A_48000_1.m4a";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -483,7 +482,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_1100, TestSize.Level0)
                 cout << audioFrame << "    audio is end !!!!!!!!!!!!!!!" << endl;
                 continue;
             }
-            
+
             audioFrame++;
             if (attr.flags & OH_AVCodecBufferFlags::AVCODEC_BUFFER_FLAGS_SYNC_FRAME) {
                 keyCount++;
@@ -507,7 +506,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_1200, TestSize.Level0)
     bool audioIsEnd = false;
     int audioFrame = 0;
 
-    const char *file = "/data/test/media/audio/AAC_48000_1.aac";
+    const char* file = "/data/test/media/audio/AAC_48000_1.aac";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -556,7 +555,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_1300, TestSize.Level0)
     bool audioIsEnd = false;
     int audioFrame = 0;
 
-    const char *file = "/data/test/media/audio/MP3_48000_1.mp3";
+    const char* file = "/data/test/media/audio/MP3_48000_1.mp3";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -605,7 +604,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_1400, TestSize.Level0)
     bool audioIsEnd = false;
     int audioFrame = 0;
 
-    const char *file = "/data/test/media/audio/OGG_48000_1.ogg";
+    const char* file = "/data/test/media/audio/OGG_48000_1.ogg";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -654,7 +653,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_1500, TestSize.Level0)
     bool audioIsEnd = false;
     int audioFrame = 0;
 
-    const char *file = "/data/test/media/audio/FLAC_48000_1.flac";
+    const char* file = "/data/test/media/audio/FLAC_48000_1.flac";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -704,7 +703,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_1600, TestSize.Level0)
     bool audioIsEnd = false;
     int audioFrame = 0;
 
-    const char *file = "/data/test/media/audio/wav_48000_1.wav";
+    const char* file = "/data/test/media/audio/wav_48000_1.wav";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -756,7 +755,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_1700, TestSize.Level0)
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    const char *file = "/data/test/media/ts_video.ts";
+    const char* file = "/data/test/media/ts_video.ts";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -778,7 +777,6 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_1700, TestSize.Level0)
     int aKeyCount = 0;
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
-
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
             ASSERT_NE(trackFormat, nullptr);
             ASSERT_TRUE(OH_AVFormat_GetIntValue(trackFormat, OH_MD_KEY_TRACK_TYPE, &tarckType));
@@ -809,7 +807,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_1700, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_1800, TestSize.Level2)
 {
-    const char *file = "/data/test/media/mkv.mkv";
+    const char* file = "/data/test/media/mkv.mkv";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -825,7 +823,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_1800, TestSize.Level2)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_1900, TestSize.Level1)
 {
-    const char *file = "/data/test/media/zero_track.mp4";
+    const char* file = "/data/test/media/zero_track.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -853,10 +851,10 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_2000, TestSize.Level0)
     bool audioIsEnd = false;
     int audioFrame = 0;
 
-    const char *file1 = "/data/test/media/audio/MP3_48000_1.mp3";
+    const char* file1 = "/data/test/media/audio/MP3_48000_1.mp3";
     int64_t size1 = GetFileSize(file1);
 
-    const char *file = "/data/test/media/MP3_avcc_10sec.bin";
+    const char* file = "/data/test/media/MP3_avcc_10sec.bin";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -907,13 +905,13 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_2100, TestSize.Level0)
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    const char *file1 = "/data/test/media/audio/MP3_48000_1.mp3";
+    const char* file1 = "/data/test/media/audio/MP3_48000_1.mp3";
     int64_t size1 = GetFileSize(file1);
 
-    const char *file2 = "/data/test/media/avcc_10sec.mp4";
+    const char* file2 = "/data/test/media/avcc_10sec.mp4";
     int64_t size2 = GetFileSize(file2);
 
-    const char *file = "/data/test/media/MP3_avcc_10sec.bin";
+    const char* file = "/data/test/media/MP3_avcc_10sec.bin";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -969,10 +967,10 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_2200, TestSize.Level0)
     bool audioIsEnd = false;
     int audioFrame = 0;
 
-    const char *file1 = "/data/test/media/audio/MP3_48000_1.mp3";
+    const char* file1 = "/data/test/media/audio/MP3_48000_1.mp3";
     int64_t size1 = GetFileSize(file1);
 
-    const char *file = "/data/test/media/MP3_OGG_48000_1.bin";
+    const char* file = "/data/test/media/MP3_OGG_48000_1.bin";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -1022,13 +1020,13 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_2300, TestSize.Level0)
     bool audioIsEnd = false;
     int audioFrame = 0;
 
-    const char *file1 = "/data/test/media/audio/MP3_48000_1.mp3";
+    const char* file1 = "/data/test/media/audio/MP3_48000_1.mp3";
     int64_t size1 = GetFileSize(file1);
 
-    const char *file2 = "/data/test/media/audio/OGG_48000_1.ogg";
+    const char* file2 = "/data/test/media/audio/OGG_48000_1.ogg";
     int64_t size2 = GetFileSize(file2);
 
-    const char *file = "/data/test/media/MP3_OGG_48000_1.bin";
+    const char* file = "/data/test/media/MP3_OGG_48000_1.bin";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -1079,10 +1077,10 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_2400, TestSize.Level0)
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    const char *file1 = "/data/test/media/ts_video.ts";
+    const char* file1 = "/data/test/media/ts_video.ts";
     int64_t size1 = GetFileSize(file1);
 
-    const char *file = "/data/test/media/test_video_avcc_10sec.bin";
+    const char* file = "/data/test/media/test_video_avcc_10sec.bin";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -1136,7 +1134,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_3100, TestSize.Level1)
 {
     uint32_t trackIndex = 0;
     OH_AVCodecBufferAttr attr;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int count = 0;
     srand(time(nullptr));
     int fd = open(file, O_RDONLY);
@@ -1198,7 +1196,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_3200, TestSize.Level1)
     bool isEnd = false;
     uint32_t trackIndex = 0;
     OH_AVCodecBufferAttr attr;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int count = 0;
     srand(time(nullptr));
     int fd = open(file, O_RDONLY);
@@ -1259,7 +1257,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_3300, TestSize.Level1)
     bool isEnd = false;
     uint32_t trackIndex = 0;
     OH_AVCodecBufferAttr attr;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int count = 0;
     srand(time(nullptr));
     int fd = open(file, O_RDONLY);
@@ -1319,7 +1317,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_3400, TestSize.Level1)
     bool isEnd = false;
     uint32_t trackIndex = 1;
     OH_AVCodecBufferAttr attr;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int count = 0;
     srand(time(nullptr));
     int fd = open(file, O_RDONLY);
@@ -1374,7 +1372,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_3500, TestSize.Level1)
     bool isEnd = false;
     uint32_t trackIndex = 1;
     OH_AVCodecBufferAttr attr;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int count = 0;
     srand(time(nullptr));
     int fd = open(file, O_RDONLY);
@@ -1430,7 +1428,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_3600, TestSize.Level1)
     bool isEnd = false;
     uint32_t trackIndex = 1;
     OH_AVCodecBufferAttr attr;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int count = 0;
     srand(time(nullptr));
     int fd = open(file, O_RDONLY);
@@ -1491,7 +1489,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_3700, TestSize.Level0)
     OH_AVCodecBufferAttr attr;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     cout << file << "pos: " << pos << "toMs: " << toMs << " fd:" << fd << " size:" << GetFileSize(file) << endl;
     source = OH_AVSource_CreateWithFD(fd, 0, GetFileSize(file));
@@ -1525,12 +1523,12 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_3700, TestSize.Level0)
                 SetEndFlag(audioIsEnd, videoIsEnd);
                 break;
             }
-            
+
             SetVarValue(attr, tarckType, audioIsEnd, videoIsEnd);
         }
         count++;
     }
-    
+
     ASSERT_EQ(AV_ERR_OK, OH_AVDemuxer_SeekToTime(demuxer, toMs / 1000, SEEK_MODE_PREVIOUS_SYNC));
     ASSERT_EQ(AV_ERR_OK, OH_AVDemuxer_ReadSample(demuxer, trackIndex, memory, &attr));
     bool ans = abs(toMs - attr.pts) < 40000 ? true : false;
@@ -1549,7 +1547,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_3800, TestSize.Level0)
     bool isFirstFrame = true;
     uint32_t trackIndex = 1;
     OH_AVCodecBufferAttr attr;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int count = 0;
     srand(time(nullptr));
     int fd = open(file, O_RDONLY);
@@ -1607,7 +1605,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_3900, TestSize.Level0)
     bool isFirstFrame = true;
     uint32_t trackIndex = 1;
     OH_AVCodecBufferAttr attr;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int count = 0;
     srand(time(nullptr));
     int fd = open(file, O_RDONLY);
@@ -1662,7 +1660,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_3900, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_4000, TestSize.Level2)
 {
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     srand(time(nullptr));
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
@@ -1687,7 +1685,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_4000, TestSize.Level2)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_4100, TestSize.Level2)
 {
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     srand(time(nullptr));
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
@@ -1712,7 +1710,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_4100, TestSize.Level2)
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_4200, TestSize.Level1)
 {
     OH_AVCodecBufferAttr attr;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     bool isEnd = false;
 
     int fd = open(file, O_RDONLY);
@@ -1757,7 +1755,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_4200, TestSize.Level1)
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_4300, TestSize.Level1)
 {
     OH_AVCodecBufferAttr attr;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     bool isEnd = false;
     int count = 0;
     int fd = open(file, O_RDONLY);
@@ -1810,7 +1808,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_4300, TestSize.Level1)
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_4400, TestSize.Level1)
 {
     OH_AVCodecBufferAttr attr;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
 
     int audioCount = 0;
     int fd = open(file, O_RDONLY);
@@ -1864,7 +1862,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_4500, TestSize.Level2)
 {
     uint32_t trackIndex = 0;
     OH_AVCodecBufferAttr attr;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     srand(time(nullptr));
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
@@ -1886,8 +1884,8 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_4500, TestSize.Level2)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7000, TestSize.Level0)
 {
-    OH_AVFormat *trackFormat2 = nullptr;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    OH_AVFormat* trackFormat2 = nullptr;
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -1914,7 +1912,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7000, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7100, TestSize.Level0)
 {
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -1934,8 +1932,8 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7100, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7200, TestSize.Level0)
 {
-    const char *stringVal;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* stringVal;
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -1956,7 +1954,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7200, TestSize.Level0)
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7300, TestSize.Level0)
 {
     int64_t br = 0;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -1978,7 +1976,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7300, TestSize.Level0)
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7400, TestSize.Level0)
 {
     int32_t cc = 0;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2001,7 +1999,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7400, TestSize.Level0)
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7500, TestSize.Level0)
 {
     int32_t sr = 0;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2023,7 +2021,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7500, TestSize.Level0)
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7600, TestSize.Level0)
 {
     int32_t height = 0;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2045,7 +2043,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7600, TestSize.Level0)
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7700, TestSize.Level0)
 {
     int32_t weight = 0;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2066,8 +2064,8 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7700, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7800, TestSize.Level0)
 {
-    const char *stringVal;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* stringVal;
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2089,7 +2087,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7800, TestSize.Level0)
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7900, TestSize.Level0)
 {
     int32_t type = 0;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2111,8 +2109,8 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_7900, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8000, TestSize.Level0)
 {
-    const char *stringVal;
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* stringVal;
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2133,7 +2131,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8000, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8100, TestSize.Level0)
 {
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2141,7 +2139,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8100, TestSize.Level0)
     ASSERT_NE(source, nullptr);
     sourceFormat = OH_AVSource_GetSourceFormat(source);
     ASSERT_NE(sourceFormat, nullptr);
-    const char *stringVal;
+    const char* stringVal;
     ASSERT_FALSE(OH_AVFormat_GetStringValue(sourceFormat, OH_MD_KEY_ALBUM, &stringVal));
     close(fd);
 }
@@ -2153,7 +2151,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8100, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8200, TestSize.Level0)
 {
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2161,7 +2159,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8200, TestSize.Level0)
     ASSERT_NE(source, nullptr);
     sourceFormat = OH_AVSource_GetSourceFormat(source);
     ASSERT_NE(sourceFormat, nullptr);
-    const char *stringVal;
+    const char* stringVal;
     ASSERT_FALSE(OH_AVFormat_GetStringValue(sourceFormat, OH_MD_KEY_ALBUM_ARTIST, &stringVal));
     close(fd);
 }
@@ -2173,7 +2171,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8200, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8300, TestSize.Level0)
 {
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2181,7 +2179,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8300, TestSize.Level0)
     ASSERT_NE(source, nullptr);
     sourceFormat = OH_AVSource_GetSourceFormat(source);
     ASSERT_NE(sourceFormat, nullptr);
-    const char *stringVal;
+    const char* stringVal;
     ASSERT_TRUE(OH_AVFormat_GetStringValue(sourceFormat, OH_MD_KEY_DATE, &stringVal));
     ASSERT_EQ(0, strcmp(stringVal, "2023"));
     close(fd);
@@ -2194,7 +2192,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8300, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8400, TestSize.Level0)
 {
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2202,7 +2200,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8400, TestSize.Level0)
     ASSERT_NE(source, nullptr);
     sourceFormat = OH_AVSource_GetSourceFormat(source);
     ASSERT_NE(sourceFormat, nullptr);
-    const char *stringVal;
+    const char* stringVal;
     ASSERT_TRUE(OH_AVFormat_GetStringValue(sourceFormat, OH_MD_KEY_COMMENT, &stringVal));
     ASSERT_EQ(0, strcmp(stringVal, "COMMENT"));
     close(fd);
@@ -2215,7 +2213,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8400, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8500, TestSize.Level0)
 {
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2223,7 +2221,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8500, TestSize.Level0)
     ASSERT_NE(source, nullptr);
     sourceFormat = OH_AVSource_GetSourceFormat(source);
     ASSERT_NE(sourceFormat, nullptr);
-    const char *stringVal;
+    const char* stringVal;
     ASSERT_TRUE(OH_AVFormat_GetStringValue(sourceFormat, OH_MD_KEY_GENRE, &stringVal));
     ASSERT_EQ(0, strcmp(stringVal, "Classical"));
     close(fd);
@@ -2236,7 +2234,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8500, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8600, TestSize.Level0)
 {
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2244,7 +2242,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8600, TestSize.Level0)
     ASSERT_NE(source, nullptr);
     sourceFormat = OH_AVSource_GetSourceFormat(source);
     ASSERT_NE(sourceFormat, nullptr);
-    const char *stringVal;
+    const char* stringVal;
     ASSERT_FALSE(OH_AVFormat_GetStringValue(sourceFormat, OH_MD_KEY_COPYRIGHT, &stringVal));
     close(fd);
 }
@@ -2256,7 +2254,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8600, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8700, TestSize.Level0)
 {
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2264,7 +2262,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8700, TestSize.Level0)
     ASSERT_NE(source, nullptr);
     sourceFormat = OH_AVSource_GetSourceFormat(source);
     ASSERT_NE(sourceFormat, nullptr);
-    const char *stringVal;
+    const char* stringVal;
     ASSERT_FALSE(OH_AVFormat_GetStringValue(sourceFormat, OH_MD_KEY_LANGUAGE, &stringVal));
     close(fd);
 }
@@ -2276,7 +2274,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8700, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8800, TestSize.Level0)
 {
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2284,7 +2282,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8800, TestSize.Level0)
     ASSERT_NE(source, nullptr);
     sourceFormat = OH_AVSource_GetSourceFormat(source);
     ASSERT_NE(sourceFormat, nullptr);
-    const char *stringVal;
+    const char* stringVal;
     ASSERT_FALSE(OH_AVFormat_GetStringValue(sourceFormat, OH_MD_KEY_DESCRIPTION, &stringVal));
     close(fd);
 }
@@ -2296,7 +2294,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8800, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8900, TestSize.Level0)
 {
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2304,7 +2302,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8900, TestSize.Level0)
     ASSERT_NE(source, nullptr);
     sourceFormat = OH_AVSource_GetSourceFormat(source);
     ASSERT_NE(sourceFormat, nullptr);
-    const char *stringVal;
+    const char* stringVal;
     ASSERT_FALSE(OH_AVFormat_GetStringValue(sourceFormat, OH_MD_KEY_LYRICS, &stringVal));
     close(fd);
 }
@@ -2316,7 +2314,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_8900, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_9000, TestSize.Level0)
 {
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2324,7 +2322,7 @@ HWTEST_F(DemuxerFuncNdkTest, DEMUXER_FUNCTION_9000, TestSize.Level0)
     ASSERT_NE(source, nullptr);
     sourceFormat = OH_AVSource_GetSourceFormat(source);
     ASSERT_NE(sourceFormat, nullptr);
-    const char *stringVal;
+    const char* stringVal;
     ASSERT_TRUE(OH_AVFormat_GetStringValue(sourceFormat, OH_MD_KEY_ARTIST, &stringVal));
     ASSERT_EQ(0, strcmp(stringVal, "sam"));
     close(fd);
@@ -2339,7 +2337,7 @@ HWTEST_F(DemuxerFuncNdkTest, SUB_MEDIA_DEMUXER_FUNCTION_0200, TestSize.Level0)
     OH_AVCodecBufferAttr attr;
     bool audioIsEnd = false;
     int audioFrame = 0;
-    const char *file = "/data/test/media/audio/amr_nb_8000_1.amr";
+    const char* file = "/data/test/media/audio/amr_nb_8000_1.amr";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2356,7 +2354,7 @@ HWTEST_F(DemuxerFuncNdkTest, SUB_MEDIA_DEMUXER_FUNCTION_0200, TestSize.Level0)
         ASSERT_EQ(AV_ERR_OK, OH_AVDemuxer_ReadSample(demuxer, 0, memory, &attr));
         SetAudioValue(attr, audioIsEnd, audioFrame, aKeyCount);
     }
-    cout << file << "audioFrame " << audioFrame <<   "   aKeyCount " << aKeyCount  << endl;
+    cout << file << "audioFrame " << audioFrame << "   aKeyCount " << aKeyCount << endl;
     ASSERT_EQ(audioFrame, 1501);
     ASSERT_EQ(aKeyCount, 1501);
     close(fd);
@@ -2372,7 +2370,7 @@ HWTEST_F(DemuxerFuncNdkTest, SUB_MEDIA_DEMUXER_FUNCTION_0300, TestSize.Level0)
     OH_AVCodecBufferAttr attr;
     bool audioIsEnd = false;
     int audioFrame = 0;
-    const char *file = "/data/test/media/audio/amr_wb_16000_1.amr";
+    const char* file = "/data/test/media/audio/amr_wb_16000_1.amr";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2389,7 +2387,7 @@ HWTEST_F(DemuxerFuncNdkTest, SUB_MEDIA_DEMUXER_FUNCTION_0300, TestSize.Level0)
         ASSERT_EQ(AV_ERR_OK, OH_AVDemuxer_ReadSample(demuxer, 0, memory, &attr));
         SetAudioValue(attr, audioIsEnd, audioFrame, aKeyCount);
     }
-    cout << file << "audioFrame " << audioFrame <<  "   aKeyCount " << aKeyCount << endl;
+    cout << file << "audioFrame " << audioFrame << "   aKeyCount " << aKeyCount << endl;
     ASSERT_EQ(audioFrame, 1500);
     ASSERT_EQ(aKeyCount, 1500);
     close(fd);
@@ -2402,7 +2400,7 @@ HWTEST_F(DemuxerFuncNdkTest, SUB_MEDIA_DEMUXER_FUNCTION_0300, TestSize.Level0)
  */
 HWTEST_F(DemuxerFuncNdkTest, SUB_MEDIA_DEMUXER_FUNCTION_1000, TestSize.Level2)
 {
-    const char *file = "/data/test/media/audio/amr_nb_8000_1.amr";
+    const char* file = "/data/test/media/audio/amr_nb_8000_1.amr";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2412,7 +2410,7 @@ HWTEST_F(DemuxerFuncNdkTest, SUB_MEDIA_DEMUXER_FUNCTION_1000, TestSize.Level2)
     ASSERT_NE(demuxer, nullptr);
     trackFormat = OH_AVSource_GetTrackFormat(source, 0);
     ASSERT_NE(trackFormat, nullptr);
-    const char *codecMime = "";
+    const char* codecMime = "";
     ASSERT_TRUE(OH_AVFormat_GetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, &codecMime));
     cout << "codecMime" << codecMime << endl;
     ASSERT_EQ(0, strcmp(codecMime, "audio/3gpp"));
@@ -2426,7 +2424,7 @@ HWTEST_F(DemuxerFuncNdkTest, SUB_MEDIA_DEMUXER_FUNCTION_1000, TestSize.Level2)
  */
 HWTEST_F(DemuxerFuncNdkTest, SUB_MEDIA_DEMUXER_FUNCTION_1100, TestSize.Level2)
 {
-    const char *file = "/data/test/media/audio/amr_wb_16000_1.amr";
+    const char* file = "/data/test/media/audio/amr_wb_16000_1.amr";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2436,13 +2434,12 @@ HWTEST_F(DemuxerFuncNdkTest, SUB_MEDIA_DEMUXER_FUNCTION_1100, TestSize.Level2)
     ASSERT_NE(demuxer, nullptr);
     trackFormat = OH_AVSource_GetTrackFormat(source, 0);
     ASSERT_NE(trackFormat, nullptr);
-    const char *codecMime = "";
+    const char* codecMime = "";
     ASSERT_TRUE(OH_AVFormat_GetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, &codecMime));
     cout << "codecMime" << codecMime << endl;
     ASSERT_EQ(0, strcmp(codecMime, "audio/amr-wb"));
     close(fd);
 }
-
 
 /**
  * @tc.number    : SUB_MEDIA_DEMUXER_FUNCTION_1200
@@ -2460,7 +2457,7 @@ HWTEST_F(DemuxerFuncNdkTest, SUB_MEDIA_DEMUXER_FUNCTION_1200, TestSize.Level0)
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    const char *file = "/data/test/media/hevc_v_a.ts";
+    const char* file = "/data/test/media/hevc_v_a.ts";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -2516,7 +2513,7 @@ HWTEST_F(DemuxerFuncNdkTest, SUB_MEDIA_DEMUXER_FUNCTION_1300, TestSize.Level0)
     OH_AVCodecBufferAttr attr;
     bool videoIsEnd = false;
     int videoFrame = 0;
-    const char *file = "/data/test/media/hevc_v.ts";
+    const char* file = "/data/test/media/hevc_v.ts";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;

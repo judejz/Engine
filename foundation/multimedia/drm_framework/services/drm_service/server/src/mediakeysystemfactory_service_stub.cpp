@@ -32,9 +32,7 @@ MediaKeySystemFactoryServiceStub::MediaKeySystemFactoryServiceStub()
     deathRecipientMap_.clear();
 }
 
-MediaKeySystemFactoryServiceStub::~MediaKeySystemFactoryServiceStub()
-{
-}
+MediaKeySystemFactoryServiceStub::~MediaKeySystemFactoryServiceStub() {}
 
 void MediaKeySystemFactoryServiceStub::MediaKeySystemFactoryClientDied(pid_t pid)
 {
@@ -51,7 +49,7 @@ void MediaKeySystemFactoryServiceStub::MediaKeySystemFactoryClientDied(pid_t pid
     DistroyForClientDied(pid);
 }
 
-int32_t MediaKeySystemFactoryServiceStub::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t MediaKeySystemFactoryServiceStub::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     pid_t pid = IPCSkeleton::GetCallingPid();
     std::lock_guard<std::recursive_mutex> lock(factoryServiceStubMutex_);
@@ -63,17 +61,14 @@ int32_t MediaKeySystemFactoryServiceStub::SetListenerObject(const sptr<IRemoteOb
         deathRecipientMap_.erase(pid);
         clientListenerMap_.erase(pid);
     }
-    DRM_CHECK_AND_RETURN_RET_LOG(clientListenerMap_.size() < MAX_LISTNER_NUM,
-        DRM_OPERATION_NOT_ALLOWED, "the number of listeners exceeds MAX_LISTNER_NUM: 64");
+    DRM_CHECK_AND_RETURN_RET_LOG(clientListenerMap_.size() < MAX_LISTNER_NUM, DRM_OPERATION_NOT_ALLOWED,
+        "the number of listeners exceeds MAX_LISTNER_NUM: 64");
     DRM_CHECK_AND_RETURN_RET_LOG(object != nullptr, DRM_MEMORY_ERROR, "set listener object is nullptr");
     sptr<IDrmListener> clientListener = iface_cast<IDrmListener>(object);
-    DRM_CHECK_AND_RETURN_RET_LOG(
-        clientListener != nullptr, DRM_MEMORY_ERROR, "failed to convert IDrmListener");
+    DRM_CHECK_AND_RETURN_RET_LOG(clientListener != nullptr, DRM_MEMORY_ERROR, "failed to convert IDrmListener");
     sptr<DrmDeathRecipient> deathRecipient = new (std::nothrow) DrmDeathRecipient(pid);
     DRM_CHECK_AND_RETURN_RET_LOG(deathRecipient != nullptr, DRM_MEMORY_ERROR, "failed to new DrmDeathRecipient");
-    deathRecipient->SetNotifyCb([this] (pid_t pid) {
-        this->MediaKeySystemFactoryClientDied(pid);
-    });
+    deathRecipient->SetNotifyCb([this](pid_t pid) { this->MediaKeySystemFactoryClientDied(pid); });
     if (clientListener->AsObject() != nullptr) {
         (void)clientListener->AsObject()->AddDeathRecipient(deathRecipient);
     }
@@ -83,8 +78,8 @@ int32_t MediaKeySystemFactoryServiceStub::SetListenerObject(const sptr<IRemoteOb
     return DRM_OK;
 }
 
-static int32_t ProcessCreateMediaKeySystem(MediaKeySystemFactoryServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+static int32_t ProcessCreateMediaKeySystem(
+    MediaKeySystemFactoryServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     sptr<IMediaKeySystemService> mediaKeysystemProxy = nullptr;
     std::string name = data.ReadString();
@@ -100,8 +95,8 @@ static int32_t ProcessCreateMediaKeySystem(MediaKeySystemFactoryServiceStub *stu
     return ret;
 }
 
-static int32_t ProcessMediaKeySystemSupportedRequest(MediaKeySystemFactoryServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+static int32_t ProcessMediaKeySystemSupportedRequest(
+    MediaKeySystemFactoryServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     int32_t paramNum = data.ReadInt32();
     bool isSurpported = false;
@@ -112,16 +107,16 @@ static int32_t ProcessMediaKeySystemSupportedRequest(MediaKeySystemFactoryServic
     if (paramNum == ARGS_NUM_ONE) {
         int32_t ret = stub->IsMediaKeySystemSupported(name, &isSurpported);
         DRM_CHECK_AND_RETURN_RET_LOG(ret == DRM_OK, ret, "IsMediaKeySystemSupported faild, errCode:%{public}d", ret);
-        DRM_CHECK_AND_RETURN_RET_LOG(reply.WriteBool(isSurpported), IPC_STUB_WRITE_PARCEL_ERR,
-            "Write isSurpported failed.");
+        DRM_CHECK_AND_RETURN_RET_LOG(
+            reply.WriteBool(isSurpported), IPC_STUB_WRITE_PARCEL_ERR, "Write isSurpported failed.");
         return ret;
     }
     std::string mimeType = data.ReadString();
     if (paramNum == ARGS_NUM_TWO) {
         int32_t ret = stub->IsMediaKeySystemSupported(name, mimeType, &isSurpported);
         DRM_CHECK_AND_RETURN_RET_LOG(ret == DRM_OK, ret, "IsMediaKeySystemSupported faild, errCode:%{public}d", ret);
-        DRM_CHECK_AND_RETURN_RET_LOG(reply.WriteBool(isSurpported), IPC_STUB_WRITE_PARCEL_ERR,
-            "Write isSurpported failed.");
+        DRM_CHECK_AND_RETURN_RET_LOG(
+            reply.WriteBool(isSurpported), IPC_STUB_WRITE_PARCEL_ERR, "Write isSurpported failed.");
         return ret;
     }
 
@@ -129,27 +124,26 @@ static int32_t ProcessMediaKeySystemSupportedRequest(MediaKeySystemFactoryServic
     if (paramNum == ARGS_NUM_THREE) {
         int32_t ret = stub->IsMediaKeySystemSupported(name, mimeType, securityLevel, &isSurpported);
         DRM_CHECK_AND_RETURN_RET_LOG(ret == DRM_OK, ret, "IsMediaKeySystemSupported faild, errCode:%{public}d", ret);
-        DRM_CHECK_AND_RETURN_RET_LOG(reply.WriteBool(isSurpported), IPC_STUB_WRITE_PARCEL_ERR,
-            "Write isSurpported failed.");
+        DRM_CHECK_AND_RETURN_RET_LOG(
+            reply.WriteBool(isSurpported), IPC_STUB_WRITE_PARCEL_ERR, "Write isSurpported failed.");
         return ret;
     }
     return DRM_OK;
 }
 
-static int32_t ProcessSetListenerObject(MediaKeySystemFactoryServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+static int32_t ProcessSetListenerObject(
+    MediaKeySystemFactoryServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessSetListenerObject enter.");
     (void)reply;
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     int32_t ret = stub->SetListenerObject(object);
-    DRM_CHECK_AND_RETURN_RET_LOG(ret == DRM_OK, ret,
-        "ProcessSetListenerObject faild, errCode:%{public}d", ret);
+    DRM_CHECK_AND_RETURN_RET_LOG(ret == DRM_OK, ret, "ProcessSetListenerObject faild, errCode:%{public}d", ret);
     return ret;
 }
 
-static int32_t ProcessGetMediaKeySystems(MediaKeySystemFactoryServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+static int32_t ProcessGetMediaKeySystems(
+    MediaKeySystemFactoryServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessGetMediaKeySystems enter.");
     std::map<std::string, std::string> mediaKeySystemNames;
@@ -165,8 +159,8 @@ static int32_t ProcessGetMediaKeySystems(MediaKeySystemFactoryServiceStub *stub,
     return DRM_OK;
 }
 
-static int32_t ProcessGetMediaKeySystemUuid(MediaKeySystemFactoryServiceStub *stub, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+static int32_t ProcessGetMediaKeySystemUuid(
+    MediaKeySystemFactoryServiceStub* stub, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     DRM_INFO_LOG("ProcessGetMediaKeySystemUuid enter.");
     std::string name = data.ReadString();
@@ -180,8 +174,8 @@ static int32_t ProcessGetMediaKeySystemUuid(MediaKeySystemFactoryServiceStub *st
     return DRM_OK;
 }
 
-int32_t MediaKeySystemFactoryServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int32_t MediaKeySystemFactoryServiceStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     int32_t ret = DRM_OK;
     if (data.ReadInterfaceToken() != GetDescriptor()) {

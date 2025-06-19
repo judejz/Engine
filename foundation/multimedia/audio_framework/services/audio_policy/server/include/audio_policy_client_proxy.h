@@ -24,38 +24,38 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioPolicyClientProxy : public IRemoteProxy<IAudioPolicyClient> {
 public:
-    AudioPolicyClientProxy(const sptr<IRemoteObject> &impl);
+    AudioPolicyClientProxy(const sptr<IRemoteObject>& impl);
     virtual ~AudioPolicyClientProxy();
-    int32_t RegisterPolicyCallbackClient(const sptr<IRemoteObject> &object);
+    int32_t RegisterPolicyCallbackClient(const sptr<IRemoteObject>& object);
     void UnregisterPolicyCallbackClient();
 
     void OnVolumeKeyEvent(VolumeEvent volumeEvent) override;
-    void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList) override;
-    void OnAudioFocusRequested(const AudioInterrupt &requestFocus) override;
-    void OnAudioFocusAbandoned(const AudioInterrupt &abandonFocus) override;
-    void OnDeviceChange(const DeviceChangeAction &deviceChangeAction) override;
-    void OnRingerModeUpdated(const AudioRingerMode &ringerMode) override;
-    void OnMicStateUpdated(const MicStateChangeEvent &micStateChangeEvent) override;
-    void OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc) override;
-    void OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc) override;
+    void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList) override;
+    void OnAudioFocusRequested(const AudioInterrupt& requestFocus) override;
+    void OnAudioFocusAbandoned(const AudioInterrupt& abandonFocus) override;
+    void OnDeviceChange(const DeviceChangeAction& deviceChangeAction) override;
+    void OnRingerModeUpdated(const AudioRingerMode& ringerMode) override;
+    void OnMicStateUpdated(const MicStateChangeEvent& micStateChangeEvent) override;
+    void OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>>& desc) override;
+    void OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>>& desc) override;
     void OnRendererStateChange(
-        std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos) override;
+        std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos) override;
     void OnCapturerStateChange(
-        std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos) override;
-    void OnRendererDeviceChange(const uint32_t sessionId,
-        const DeviceInfo &deviceInfo, const AudioStreamDeviceChangeReasonExt reason) override;
-    void OnRecreateRendererStreamEvent(const uint32_t sessionId, const int32_t streamFlag,
-        const AudioStreamDeviceChangeReasonExt) override;
-    void OnRecreateCapturerStreamEvent(const uint32_t sessionId, const int32_t streamFlag,
-        const AudioStreamDeviceChangeReasonExt) override;
-    void OnHeadTrackingDeviceChange(const std::unordered_map<std::string, bool> &changeInfo) override;
-    void OnSpatializationEnabledChange(const bool &enabled) override;
-    void OnSpatializationEnabledChangeForAnyDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor,
-        const bool &enabled) override;
-    void OnHeadTrackingEnabledChange(const bool &enabled) override;
-    void OnHeadTrackingEnabledChangeForAnyDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor,
-        const bool &enabled) override;
-    void OnAudioSessionDeactive(const AudioSessionDeactiveEvent &deactiveEvent) override;
+        std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos) override;
+    void OnRendererDeviceChange(
+        const uint32_t sessionId, const DeviceInfo& deviceInfo, const AudioStreamDeviceChangeReasonExt reason) override;
+    void OnRecreateRendererStreamEvent(
+        const uint32_t sessionId, const int32_t streamFlag, const AudioStreamDeviceChangeReasonExt) override;
+    void OnRecreateCapturerStreamEvent(
+        const uint32_t sessionId, const int32_t streamFlag, const AudioStreamDeviceChangeReasonExt) override;
+    void OnHeadTrackingDeviceChange(const std::unordered_map<std::string, bool>& changeInfo) override;
+    void OnSpatializationEnabledChange(const bool& enabled) override;
+    void OnSpatializationEnabledChangeForAnyDevice(
+        const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled) override;
+    void OnHeadTrackingEnabledChange(const bool& enabled) override;
+    void OnHeadTrackingEnabledChangeForAnyDevice(
+        const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled) override;
+    void OnAudioSessionDeactive(const AudioSessionDeactiveEvent& deactiveEvent) override;
 
 private:
     static inline BrokerDelegator<AudioPolicyClientProxy> delegator_;

@@ -40,11 +40,11 @@ using namespace std;
 
 constexpr int32_t PIXEL_MAP_INFO_MAX_LENGTH = 128;
 
-void PixelMapParcel::ReleaseMemory(AllocatorType allocType, void *addr, void *context, uint32_t size)
+void PixelMapParcel::ReleaseMemory(AllocatorType allocType, void* addr, void* context, uint32_t size)
 {
     if (allocType == AllocatorType::SHARE_MEM_ALLOC) {
 #if !defined(_WIN32) && !defined(_APPLE)
-        int *fd = static_cast<int *>(context);
+        int* fd = static_cast<int*>(context);
         if (addr != nullptr) {
             ::munmap(addr, size);
         }
@@ -61,9 +61,9 @@ void PixelMapParcel::ReleaseMemory(AllocatorType allocType, void *addr, void *co
     }
 }
 
-uint8_t *PixelMapParcel::ReadAshmemDataFromParcel(OHOS::MessageParcel& data, int32_t bufferSize, int32_t*& context)
+uint8_t* PixelMapParcel::ReadAshmemDataFromParcel(OHOS::MessageParcel& data, int32_t bufferSize, int32_t*& context)
 {
-    uint8_t *base = nullptr;
+    uint8_t* base = nullptr;
     int fd = data.ReadFileDescriptor();
     if (fd < 0) {
         IMAGE_LOGE("read fileDescriptor failed, fd < 0");
@@ -75,22 +75,22 @@ uint8_t *PixelMapParcel::ReadAshmemDataFromParcel(OHOS::MessageParcel& data, int
         IMAGE_LOGE("mmap shared memory failed");
         return nullptr;
     }
-    context = new(std::nothrow) int32_t();
+    context = new (std::nothrow) int32_t();
     if (context == nullptr) {
         IMAGE_LOGE("alloc context failed.");
         ::munmap(ptr, bufferSize);
         ::close(fd);
         return nullptr;
     }
-    *static_cast<int32_t *>(context) = fd;
-    base = static_cast<uint8_t *>(ptr);
+    *static_cast<int32_t*>(context) = fd;
+    base = static_cast<uint8_t*>(ptr);
     return base;
 }
 
-uint8_t *PixelMapParcel::ReadHeapDataFromParcel(OHOS::MessageParcel& data, int32_t bufferSize)
+uint8_t* PixelMapParcel::ReadHeapDataFromParcel(OHOS::MessageParcel& data, int32_t bufferSize)
 {
-    const uint8_t *addr = data.ReadBuffer(bufferSize);
-    uint8_t *base = nullptr;
+    const uint8_t* addr = data.ReadBuffer(bufferSize);
+    uint8_t* base = nullptr;
     if (addr == nullptr) {
         IMAGE_LOGE("read buffer from parcel failed, read buffer addr is null");
         return nullptr;
@@ -99,7 +99,7 @@ uint8_t *PixelMapParcel::ReadHeapDataFromParcel(OHOS::MessageParcel& data, int32
         IMAGE_LOGE("read bufferSize failed, invalid bufferSize.");
         return nullptr;
     }
-    base = static_cast<uint8_t *>(malloc(bufferSize));
+    base = static_cast<uint8_t*>(malloc(bufferSize));
     if (base == nullptr) {
         IMAGE_LOGE("alloc new pixel memory size:[%{public}d] failed.", bufferSize);
         return nullptr;
@@ -130,8 +130,8 @@ std::unique_ptr<PixelMap> PixelMapParcel::CreateFromParcel(OHOS::MessageParcel& 
     imgInfo.baseDensity = data.ReadInt32();
     int32_t bufferSize = data.ReadInt32();
     AllocatorType allocType = static_cast<AllocatorType>(data.ReadInt32());
-    uint8_t *base = nullptr;
-    int32_t *context = nullptr;
+    uint8_t* base = nullptr;
+    int32_t* context = nullptr;
     if (allocType == AllocatorType::SHARE_MEM_ALLOC) {
 #if !defined(_WIN32) && !defined(_APPLE)
         base = ReadAshmemDataFromParcel(data, bufferSize, context);
@@ -142,11 +142,11 @@ std::unique_ptr<PixelMap> PixelMapParcel::CreateFromParcel(OHOS::MessageParcel& 
 
     uint32_t ret = pixelMap->SetImageInfo(imgInfo);
     if (ret != SUCCESS) {
-        ReleaseMemory(allocType, base, reinterpret_cast<void *>(context), bufferSize);
+        ReleaseMemory(allocType, base, reinterpret_cast<void*>(context), bufferSize);
         IMAGE_LOGE("create pixel map from parcel failed, set image info error.");
         return nullptr;
     }
-    pixelMap->SetPixelsAddr(base, reinterpret_cast<void *>(context), bufferSize, allocType, nullptr);
+    pixelMap->SetPixelsAddr(base, reinterpret_cast<void*>(context), bufferSize, allocType, nullptr);
     return pixelMap;
 }
 
@@ -187,8 +187,7 @@ bool PixelMapParcel::WriteImageInfo(PixelMap* pixelMap, OHOS::MessageParcel& dat
         return false;
     }
     if (!data.WriteInt32(static_cast<int32_t>(pixelMap->GetAllocatorType()))) {
-        IMAGE_LOGE("write pixel map allocator type:[%{public}d] to parcel failed.",
-            pixelMap->GetAllocatorType());
+        IMAGE_LOGE("write pixel map allocator type:[%{public}d] to parcel failed.", pixelMap->GetAllocatorType());
         return false;
     }
     return true;
@@ -206,7 +205,7 @@ bool PixelMapParcel::WriteToParcel(PixelMap* pixelMap, OHOS::MessageParcel& data
     }
     if (pixelMap->GetAllocatorType() == AllocatorType::SHARE_MEM_ALLOC) {
 #if !defined(_WIN32) && !defined(_APPLE)
-        int *fd = static_cast<int *>(pixelMap->GetFd());
+        int* fd = static_cast<int*>(pixelMap->GetFd());
         if (*fd < 0) {
             IMAGE_LOGE("write pixel map failed, fd < 0.");
             return false;
@@ -217,7 +216,7 @@ bool PixelMapParcel::WriteToParcel(PixelMap* pixelMap, OHOS::MessageParcel& data
         }
 #endif
     } else {
-        const uint8_t *addr = pixelMap->GetPixels();
+        const uint8_t* addr = pixelMap->GetPixels();
         if (addr == nullptr) {
             IMAGE_LOGE("write to parcel failed, pixel memory is null.");
             return false;
@@ -229,5 +228,5 @@ bool PixelMapParcel::WriteToParcel(PixelMap* pixelMap, OHOS::MessageParcel& data
     }
     return true;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

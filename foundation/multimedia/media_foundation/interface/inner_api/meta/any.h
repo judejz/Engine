@@ -53,19 +53,19 @@
 
 namespace {
 #if CPP_STANDARD < 201402L
-template <typename T>
+template<typename T>
 using decay_t = typename std::decay<T>::type;
 
-template <bool B, typename T = void>
+template<bool B, typename T = void>
 using enable_if_t = typename std::enable_if<B, T>::type;
 
-template <bool B, typename T, typename F>
+template<bool B, typename T, typename F>
 using conditional_t = typename std::conditional<B, T, F>::type;
 
-template <typename T>
+template<typename T>
 using remove_cv_t = typename std::remove_cv<T>::type;
 
-template <typename T>
+template<typename T>
 using remove_reference_t = typename std::remove_reference<T>::type;
 #else
 using std::decay_t;
@@ -77,19 +77,19 @@ using std::remove_reference_t;
 
 constexpr size_t STACK_STORAGE_SIZE = 2 * sizeof(void*); // NOLINT: global var
 
-template <typename T>
+template<typename T>
 struct IsTrivialStackStorable {
     static constexpr bool value =
         alignof(T) <= alignof(max_align_t) && std::is_trivially_copyable<T>::value && sizeof(T) <= STACK_STORAGE_SIZE;
 };
 
-template <typename T>
+template<typename T>
 struct IsStackStorable {
     static constexpr bool value = alignof(T) <= alignof(max_align_t) && std::is_nothrow_move_constructible<T>::value &&
-        sizeof(T) <= STACK_STORAGE_SIZE;
+                                  sizeof(T) <= STACK_STORAGE_SIZE;
 };
 
-template <typename T>
+template<typename T>
 struct IsValidCast {
     static constexpr bool value = std::is_reference<T>::value || std::is_copy_constructible<T>::value;
 };
@@ -126,9 +126,9 @@ public:
     }
 };
 class Any;
-template <typename T>
+template<typename T>
 inline typename std::enable_if<std::is_enum<T>::value, bool>::type MakeAnyFromParcel(Any& value, MessageParcel& parcel);
-template <typename T>
+template<typename T>
 inline typename std::enable_if<!std::is_enum<T>::value, bool>::type MakeAnyFromParcel(Any& value, MessageParcel& parcel)
 {
     (void)value;
@@ -136,32 +136,32 @@ inline typename std::enable_if<!std::is_enum<T>::value, bool>::type MakeAnyFromP
     // current only support enum from parcel
     return false;
 }
-template <typename T>
-inline typename std::enable_if<std::is_enum<T>::value, bool>::type WriteValueToParcel(const T &value,
-                                                                                      MessageParcel &parcel)
+template<typename T>
+inline typename std::enable_if<std::is_enum<T>::value, bool>::type WriteValueToParcel(
+    const T& value, MessageParcel& parcel)
 {
     parcel.WriteInt32(static_cast<int32_t>(value));
     return true;
 }
-template <typename T>
-inline typename std::enable_if<!std::is_enum<T>::value, bool>::type WriteValueToParcel(const T &value,
-                                                                                       MessageParcel &parcel)
+template<typename T>
+inline typename std::enable_if<!std::is_enum<T>::value, bool>::type WriteValueToParcel(
+    const T& value, MessageParcel& parcel)
 {
     (void)value;
     (void)parcel;
     // current only support write enum to parcel
     return false;
 }
-template <typename T>
-inline typename std::enable_if<std::is_enum<T>::value, bool>::type WriteValueToParcelInt64(const T &value,
-                                                                                           MessageParcel &parcel)
+template<typename T>
+inline typename std::enable_if<std::is_enum<T>::value, bool>::type WriteValueToParcelInt64(
+    const T& value, MessageParcel& parcel)
 {
     parcel.WriteInt64(static_cast<int64_t>(value));
     return true;
 }
-template <typename T>
-inline typename std::enable_if<!std::is_enum<T>::value, bool>::type WriteValueToParcelInt64(const T &value,
-                                                                                            MessageParcel &parcel)
+template<typename T>
+inline typename std::enable_if<!std::is_enum<T>::value, bool>::type WriteValueToParcelInt64(
+    const T& value, MessageParcel& parcel)
 {
     (void)value;
     (void)parcel;
@@ -176,18 +176,16 @@ inline typename std::enable_if<!std::is_enum<T>::value, bool>::type WriteValueTo
  */
 class Any final {
 public:
-    constexpr Any() noexcept
-    {
-    }
+    constexpr Any() noexcept {}
 
-    __attribute__((no_sanitize("cfi"))) Any(const Any &other) : functionTable_(other.functionTable_)
+    __attribute__((no_sanitize("cfi"))) Any(const Any& other) : functionTable_(other.functionTable_)
     {
         if (other.HasValue()) {
             functionTable_->copy(storage_, other.storage_);
         }
     }
 
-    __attribute__((no_sanitize("cfi"))) Any(Any &&other) noexcept : functionTable_(other.functionTable_)
+    __attribute__((no_sanitize("cfi"))) Any(Any&& other) noexcept : functionTable_(other.functionTable_)
     {
         if (other.HasValue()) {
             functionTable_->move(storage_, other.storage_);
@@ -201,9 +199,9 @@ public:
      * @tparam Type ValueType is not the same as Any itself. The decay type of ValueType must be copy constructible.
      * @param value content
      */
-    template <typename ValueType, enable_if_t<!std::is_same<decay_t<ValueType>, Any>::value &&
-        std::is_copy_constructible<decay_t<ValueType>>::value,
-        bool> = true>
+    template<typename ValueType, enable_if_t<!std::is_same<decay_t<ValueType>, Any>::value &&
+                                                 std::is_copy_constructible<decay_t<ValueType>>::value,
+                                     bool> = true>
     Any(ValueType&& value) // NOLINT: explicit
     {
         DoEmplace<decay_t<ValueType>>(std::forward<ValueType>(value));
@@ -230,9 +228,9 @@ public:
      * @param value content
      * @return
      */
-    template <typename ValueType, enable_if_t<!std::is_same<decay_t<ValueType>, Any>::value &&
-        std::is_copy_constructible<decay_t<ValueType>>::value,
-        bool> = true>
+    template<typename ValueType, enable_if_t<!std::is_same<decay_t<ValueType>, Any>::value &&
+                                                 std::is_copy_constructible<decay_t<ValueType>>::value,
+                                     bool> = true>
     Any& operator=(ValueType&& value)
     {
         *this = Any(std::forward<ValueType>(value));
@@ -246,7 +244,7 @@ public:
     template<typename T>
     static constexpr std::string_view GetTypeName() noexcept
     {
-        const char* functionInfo = __PRETTY_FUNCTION__ ;
+        const char* functionInfo = __PRETTY_FUNCTION__;
         return GetTypeNameFromFunctionInfo(functionInfo);
     }
 
@@ -273,10 +271,10 @@ public:
      * @param args args
      * @return content with type of decay ValueType
      */
-    template <typename ValueType, typename... Args,
+    template<typename ValueType, typename... Args,
         enable_if_t<std::is_constructible<decay_t<ValueType>, Args...>::value &&
-        std::is_copy_constructible<decay_t<ValueType>>::value,
-        bool> = true>
+                        std::is_copy_constructible<decay_t<ValueType>>::value,
+            bool> = true>
     decay_t<ValueType>& Emplace(Args&&... args)
     {
         Reset();
@@ -294,10 +292,10 @@ public:
      * @param args args
      * @return content with type of decay ValueType
      */
-    template <typename ValueType, typename U, typename... Args,
+    template<typename ValueType, typename U, typename... Args,
         enable_if_t<std::is_constructible<decay_t<ValueType>, std::initializer_list<U>&, Args...>::value &&
-        std::is_copy_constructible<decay_t<ValueType>>::value,
-        bool> = true>
+                        std::is_copy_constructible<decay_t<ValueType>>::value,
+            bool> = true>
     decay_t<ValueType>& Emplace(std::initializer_list<U> il, Args&&... args)
     {
         Reset();
@@ -359,16 +357,16 @@ public:
         }
         return functionTable_->type_name();
     }
-    bool __attribute__((no_sanitize("cfi"))) ToParcel(MessageParcel &parcel) const noexcept
+    bool __attribute__((no_sanitize("cfi"))) ToParcel(MessageParcel& parcel) const noexcept
     {
         if (!HasValue()) {
             return false; // no value
         }
         return functionTable_->toParcel(this, parcel);
     }
-    bool __attribute__((no_sanitize("cfi"))) FromParcel(MessageParcel &parcel) const noexcept
+    bool __attribute__((no_sanitize("cfi"))) FromParcel(MessageParcel& parcel) const noexcept
     {
-        return functionTable_->fromParcel(const_cast<Any *>(this), parcel);
+        return functionTable_->fromParcel(const_cast<Any*>(this), parcel);
     }
 #endif
 
@@ -390,7 +388,7 @@ public:
     }
 #endif
 
-    bool __attribute__((no_sanitize("cfi"))) SameTypeWith(const Any &other) const noexcept
+    bool __attribute__((no_sanitize("cfi"))) SameTypeWith(const Any& other) const noexcept
     {
 #ifndef HST_ANY_WITH_NO_RTTI
         return IsSameType(functionTable_->type(), other.Type());
@@ -400,11 +398,11 @@ public:
     }
 
 private:
-    template <typename T>
+    template<typename T>
     friend const T* AnyCast(const Any* operand) noexcept;
-    template <typename T>
+    template<typename T>
     friend T* AnyCast(Any* operand) noexcept;
-    template <typename T>
+    template<typename T>
     friend bool AnyCast(const Any* operand, T& value) noexcept;
 
     union Storage {
@@ -421,8 +419,8 @@ private:
         const std::type_info& (*type)() noexcept;
 #else
         std::string_view (*type_name)() noexcept;
-        bool (*toParcel)(const Any *operand, MessageParcel& parcel) noexcept;
-        bool (*fromParcel)(Any *operand, MessageParcel& parcel) noexcept;
+        bool (*toParcel)(const Any* operand, MessageParcel& parcel) noexcept;
+        bool (*fromParcel)(Any* operand, MessageParcel& parcel) noexcept;
 #endif
         void (*destroy)(Storage&) noexcept;
         void (*copy)(Storage&, const Storage&) noexcept;
@@ -430,13 +428,13 @@ private:
         void* (*getPtr)(Storage&) noexcept;
         const void* (*getConstPtr)(const Storage&) noexcept;
     };
-    static bool BaseTypesToParcel(const Any *operand, MessageParcel& parcel) noexcept;
+    static bool BaseTypesToParcel(const Any* operand, MessageParcel& parcel) noexcept;
     // returnValue : 0 -- success; 1 -- retry enum; 2 -- failed no retry
-    static int BaseTypesFromParcel(Any *operand, MessageParcel& parcel) noexcept;
+    static int BaseTypesFromParcel(Any* operand, MessageParcel& parcel) noexcept;
 
     static std::string_view GetTypeNameFromFunctionInfo(const char* functionInfo) noexcept;
 
-    template <typename T>
+    template<typename T>
     struct TrivialStackFunctionTable {
 #ifndef HST_ANY_WITH_NO_RTTI
         static const std::type_info& Type() noexcept
@@ -449,7 +447,7 @@ private:
             return GetTypeName<T>();
         }
         // Only support parcel enum value to int32_t except base types
-        static bool ToParcel(const Any *operand, MessageParcel& parcel) noexcept
+        static bool ToParcel(const Any* operand, MessageParcel& parcel) noexcept
         {
             if (BaseTypesToParcel(operand, parcel)) {
                 return true;
@@ -473,7 +471,7 @@ private:
             return false;
         }
 
-        static bool FromParcel(Any *operand, MessageParcel& parcel) noexcept
+        static bool FromParcel(Any* operand, MessageParcel& parcel) noexcept
         {
             int ret = BaseTypesFromParcel(operand, parcel);
             if (ret == 0) {
@@ -503,16 +501,16 @@ private:
 
         static const void* GetConstPtr(const Storage& storage) noexcept
         {
-            return reinterpret_cast<const void *>(storage.trivialStack_.data());
+            return reinterpret_cast<const void*>(storage.trivialStack_.data());
         }
 
         static void* GetPtr(Storage& storage) noexcept
         {
-            return reinterpret_cast<void *>(storage.trivialStack_.data());
+            return reinterpret_cast<void*>(storage.trivialStack_.data());
         }
     };
 
-    template <typename T>
+    template<typename T>
     struct StackFunctionTable {
 #ifndef HST_ANY_WITH_NO_RTTI
         static const std::type_info& Type() noexcept
@@ -525,7 +523,7 @@ private:
             return GetTypeName<T>();
         }
         // Only support parcel enum value to int32_t except base types
-        static bool ToParcel(const Any *operand, MessageParcel& parcel) noexcept
+        static bool ToParcel(const Any* operand, MessageParcel& parcel) noexcept
         {
             if (BaseTypesToParcel(operand, parcel)) {
                 return true;
@@ -549,7 +547,7 @@ private:
             return false;
         }
 
-        static bool FromParcel(Any *operand, MessageParcel& parcel) noexcept
+        static bool FromParcel(Any* operand, MessageParcel& parcel) noexcept
         {
             int ret = BaseTypesFromParcel(operand, parcel);
             if (ret == 0) {
@@ -589,7 +587,7 @@ private:
         }
     };
 
-    template <typename T>
+    template<typename T>
     struct HeapFunctionTable {
 #ifndef HST_ANY_WITH_NO_RTTI
         static const std::type_info& Type() noexcept
@@ -602,7 +600,7 @@ private:
             return GetTypeName<T>();
         }
         // Only support parcel enum value to int32_t except base types
-        static bool ToParcel(const Any *operand, MessageParcel& parcel) noexcept
+        static bool ToParcel(const Any* operand, MessageParcel& parcel) noexcept
         {
             if (BaseTypesToParcel(operand, parcel)) {
                 return true;
@@ -626,7 +624,7 @@ private:
             return false;
         }
 
-        static bool FromParcel(Any *operand, MessageParcel& parcel) noexcept
+        static bool FromParcel(Any* operand, MessageParcel& parcel) noexcept
         {
             int ret = BaseTypesFromParcel(operand, parcel);
             if (ret == 0) {
@@ -661,15 +659,14 @@ private:
         }
     };
 
-    template <typename ValueType>
+    template<typename ValueType>
     static FunctionTable* GetFunctionTable()
     {
         using DecayedValueType = decay_t<ValueType>;
         using DetailFunctionTable =
-            conditional_t<IsTrivialStackStorable<DecayedValueType>::value,
-            TrivialStackFunctionTable<DecayedValueType>,
-            conditional_t<IsStackStorable<DecayedValueType>::value,
-            StackFunctionTable<DecayedValueType>, HeapFunctionTable<DecayedValueType>>>;
+            conditional_t<IsTrivialStackStorable<DecayedValueType>::value, TrivialStackFunctionTable<DecayedValueType>,
+                conditional_t<IsStackStorable<DecayedValueType>::value, StackFunctionTable<DecayedValueType>,
+                    HeapFunctionTable<DecayedValueType>>>;
         static FunctionTable table = {
 #ifndef HST_ANY_WITH_NO_RTTI
             .type = DetailFunctionTable::Type,
@@ -692,8 +689,8 @@ private:
         return functionTable_ != nullptr;
     }
 
-    template <typename DecayedValueType, typename... Args>
-    DecayedValueType &__attribute__((no_sanitize("cfi"))) DoEmplace(Args &&...args)
+    template<typename DecayedValueType, typename... Args>
+    DecayedValueType& __attribute__((no_sanitize("cfi"))) DoEmplace(Args&&... args)
     {
         functionTable_ = GetFunctionTable<DecayedValueType>();
         DecayedValueType* ptr = nullptr;
@@ -707,7 +704,7 @@ private:
         return *ptr;
     }
 
-    void __attribute__((no_sanitize("cfi"))) MoveFrom(Any &&other) noexcept
+    void __attribute__((no_sanitize("cfi"))) MoveFrom(Any&& other) noexcept
     {
         if (other.HasValue()) {
             functionTable_ = other.functionTable_;
@@ -716,7 +713,7 @@ private:
         }
     }
 
-    template <typename ValueType>
+    template<typename ValueType>
     ValueType* Cast() noexcept
     {
         using DecayedValueType = decay_t<ValueType>;
@@ -731,12 +728,12 @@ private:
             return nullptr;
         }
         return IsTrivialStackStorable<DecayedValueType>::value
-            ? reinterpret_cast<DecayedValueType*>(storage_.trivialStack_.data())
-            : (IsStackStorable<DecayedValueType>::value
-            ? reinterpret_cast<DecayedValueType*>(&storage_.nonTrivialStack_)
-            : reinterpret_cast<DecayedValueType*>(storage_.heap_));
+                   ? reinterpret_cast<DecayedValueType*>(storage_.trivialStack_.data())
+                   : (IsStackStorable<DecayedValueType>::value
+                             ? reinterpret_cast<DecayedValueType*>(&storage_.nonTrivialStack_)
+                             : reinterpret_cast<DecayedValueType*>(storage_.heap_));
     }
-    template <typename ValueType>
+    template<typename ValueType>
     const ValueType* Cast() const noexcept
     {
         using DecayedValueType = decay_t<ValueType>;
@@ -746,20 +743,20 @@ private:
 #ifndef HST_ANY_WITH_NO_RTTI
         if (!SameTypeWith(typeid(DecayedValueType))) {
 #else
-            if (!SameTypeWith(Any::GetTypeName<DecayedValueType>())) {
+        if (!SameTypeWith(Any::GetTypeName<DecayedValueType>())) {
 #endif
             return nullptr;
         }
         return IsTrivialStackStorable<DecayedValueType>::value
-            ? reinterpret_cast<const DecayedValueType*>(storage_.trivialStack_.data())
-            : (IsStackStorable<DecayedValueType>::value
-            ? reinterpret_cast<const DecayedValueType*>(&storage_.nonTrivialStack_)
-            : reinterpret_cast<const DecayedValueType*>(storage_.heap_));
+                   ? reinterpret_cast<const DecayedValueType*>(storage_.trivialStack_.data())
+                   : (IsStackStorable<DecayedValueType>::value
+                             ? reinterpret_cast<const DecayedValueType*>(&storage_.nonTrivialStack_)
+                             : reinterpret_cast<const DecayedValueType*>(storage_.heap_));
     }
 
 private:
     Storage storage_ {};
-    FunctionTable* functionTable_ {nullptr};
+    FunctionTable* functionTable_ { nullptr };
 };
 
 /**
@@ -770,7 +767,7 @@ private:
  * @return nullptr if type mismatch, operand is nullptr, or valueType is function/array. Otherwise, a pointer to the
  * const value contained by operand.
  */
-template <typename ValueType>
+template<typename ValueType>
 const ValueType* AnyCast(const Any* operand) noexcept
 {
     static_assert(!std::is_void<ValueType>::value, "ValueType of any_cast must not be void");
@@ -780,16 +777,16 @@ const ValueType* AnyCast(const Any* operand) noexcept
     return operand->Cast<ValueType>();
 }
 
- /**
-  * cast one Any pointer into ValueType object
-  *
-  * @tparam ValueType target value type
-  * @param operand any object
-  * @param value ValueType
-  * @return false if type mismatch, operand is nullptr, or valueType is function/array. Otherwise, true to the
-  *  value contained by operand.
-  */
-template <typename ValueType>
+/**
+ * cast one Any pointer into ValueType object
+ *
+ * @tparam ValueType target value type
+ * @param operand any object
+ * @param value ValueType
+ * @return false if type mismatch, operand is nullptr, or valueType is function/array. Otherwise, true to the
+ *  value contained by operand.
+ */
+template<typename ValueType>
 bool AnyCast(const Any* operand, ValueType& value) noexcept
 {
     static_assert(!std::is_void<ValueType>::value, "ValueType of any_cast must not be void");
@@ -799,7 +796,7 @@ bool AnyCast(const Any* operand, ValueType& value) noexcept
 #ifndef HST_ANY_WITH_NO_RTTI
     if (!operand->SameTypeWith(typeid(ValueType))) {
 #else
-        if (!operand->SameTypeWith(Any::GetTypeName<ValueType>())) {
+    if (!operand->SameTypeWith(Any::GetTypeName<ValueType>())) {
 #endif
         return false;
     } else {
@@ -819,7 +816,7 @@ bool AnyCast(const Any* operand, ValueType& value) noexcept
  * @return nullptr if type mismatch, operand is nullptr, or valueType is function/array. Otherwise, a pointer to the
  * value contained by operand.
  */
-template <typename ValueType>
+template<typename ValueType>
 ValueType* AnyCast(Any* operand) noexcept
 {
     static_assert(!std::is_void<ValueType>::value, "ValueType of any_cast must not be void");
@@ -839,14 +836,14 @@ ValueType* AnyCast(Any* operand) noexcept
  * @return throws BadAnyCast exception if type mismatch, operand is nullptr, or valueType is function/array. Otherwise,
  * one object of ValueType contained in Any.
  */
-template <typename ValueType>
+template<typename ValueType>
 ValueType AnyCast(const Any& other)
 {
     using U = remove_cv_t<remove_reference_t<ValueType>>;
     static_assert(IsValidCast<ValueType>::value, "template argument must be a reference or has copy constructors");
     static_assert(std::is_constructible<ValueType, const U&>::value,
-                  "any_cast<ValueType>(const any&) requires ValueType constructable from const "
-                  "remove_cv_t<remove_reference_t<ValueType>>&");
+        "any_cast<ValueType>(const any&) requires ValueType constructable from const "
+        "remove_cv_t<remove_reference_t<ValueType>>&");
     auto ptr = AnyCast<U>(&other);
     return static_cast<ValueType>(*ptr);
 }
@@ -861,14 +858,14 @@ ValueType AnyCast(const Any& other)
  * @return throws BadAnyCast exception if type mismatch, operand is nullptr, or valueType is function/array. Otherwise,
  * one object of ValueType contained in Any.
  */
-template <typename ValueType>
+template<typename ValueType>
 ValueType AnyCast(Any& other)
 {
     using U = remove_cv_t<remove_reference_t<ValueType>>;
     static_assert(IsValidCast<ValueType>::value, "template argument must be a reference or has copy constructors");
     static_assert(std::is_constructible<ValueType, U&>::value,
-                  "any_cast<ValueType>(const any&) requires ValueType constructable from "
-                  "remove_cv_t<remove_reference_t<ValueType>>&");
+        "any_cast<ValueType>(const any&) requires ValueType constructable from "
+        "remove_cv_t<remove_reference_t<ValueType>>&");
     auto ptr = AnyCast<U>(&other);
     return static_cast<ValueType>(*ptr);
 }
@@ -883,14 +880,14 @@ ValueType AnyCast(Any& other)
  * @return throws BadAnyCast exception if type mismatch, operand is nullptr, or valueType is function/array. Otherwise,
  * one object of ValueType contained in Any.
  */
-template <typename ValueType>
+template<typename ValueType>
 ValueType AnyCast(Any&& other)
 {
     using U = remove_cv_t<remove_reference_t<ValueType>>;
     static_assert(IsValidCast<ValueType>::value, "template argument must be a reference or has copy constructors");
     static_assert(std::is_constructible<ValueType, U>::value,
-                  "any_cast<ValueType>(const any&) requires ValueType constructable from "
-                  "remove_cv_t<remove_reference_t<ValueType>>");
+        "any_cast<ValueType>(const any&) requires ValueType constructable from "
+        "remove_cv_t<remove_reference_t<ValueType>>");
     auto ptr = AnyCast<U>(&other);
     return static_cast<ValueType>(std::move(*ptr));
 }
@@ -903,7 +900,7 @@ ValueType AnyCast(Any&& other)
  * @param args args used to construct the content
  * @return Any object
  */
-template <typename T, typename... Args>
+template<typename T, typename... Args>
 Any MakeAny(Args&&... args)
 {
     Any tmp;
@@ -921,7 +918,7 @@ Any MakeAny(Args&&... args)
  * @param args args
  * @return Any object
  */
-template <typename T, typename U, typename... Args>
+template<typename T, typename U, typename... Args>
 Any MakeAny(std::initializer_list<U> il, Args&&... args)
 {
     Any tmp;
@@ -929,9 +926,8 @@ Any MakeAny(std::initializer_list<U> il, Args&&... args)
     return tmp;
 }
 
-template <typename T>
-inline typename std::enable_if<std::is_enum<T>::value, bool>::type MakeAnyFromParcel(Any& value, MessageParcel
-& parcel)
+template<typename T>
+inline typename std::enable_if<std::is_enum<T>::value, bool>::type MakeAnyFromParcel(Any& value, MessageParcel& parcel)
 {
     if (sizeof(T) == sizeof(int64_t)) {
         value.Emplace<T>(static_cast<T>(parcel.ReadInt64()));

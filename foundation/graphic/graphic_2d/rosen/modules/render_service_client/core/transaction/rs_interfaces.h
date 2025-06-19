@@ -28,20 +28,14 @@ namespace Rosen {
 
 class RSC_EXPORT RSInterfaces {
 public:
-    static RSInterfaces &GetInstance();
-    RSInterfaces(const RSInterfaces &) = delete;
-    void operator=(const RSInterfaces &) = delete;
+    static RSInterfaces& GetInstance();
+    RSInterfaces(const RSInterfaces&) = delete;
+    void operator=(const RSInterfaces&) = delete;
 
     // mirrorId: decide which screen id to mirror, INVALID_SCREEN_ID means do not mirror any screen.
 #ifndef ROSEN_CROSS_PLATFORM
-    ScreenId CreateVirtualScreen(
-        const std::string &name,
-        uint32_t width,
-        uint32_t height,
-        sptr<Surface> surface,
-        ScreenId mirrorId = 0,
-        int flags = 0,
-        std::vector<NodeId> whiteList = {});
+    ScreenId CreateVirtualScreen(const std::string& name, uint32_t width, uint32_t height, sptr<Surface> surface,
+        ScreenId mirrorId = 0, int flags = 0, std::vector<NodeId> whiteList = {});
 
     int32_t SetVirtualScreenBlackList(ScreenId id, std::vector<NodeId>& blackListVector);
 
@@ -52,8 +46,8 @@ public:
     int32_t SetVirtualScreenSurface(ScreenId id, sptr<Surface> surface);
 #endif
 
-    bool TakeSurfaceCaptureForUI(std::shared_ptr<RSNode> node,
-        std::shared_ptr<SurfaceCaptureCallback> callback, float scaleX = 1.f, float scaleY = 1.f, bool isSync = false);
+    bool TakeSurfaceCaptureForUI(std::shared_ptr<RSNode> node, std::shared_ptr<SurfaceCaptureCallback> callback,
+        float scaleX = 1.f, float scaleY = 1.f, bool isSync = false);
 
     bool RegisterTypeface(std::shared_ptr<Drawing::Typeface>& typeface);
     bool UnRegisterTypeface(std::shared_ptr<Drawing::Typeface>& typeface);
@@ -92,14 +86,10 @@ public:
 #endif // !ROSEN_KEELS
 
     std::shared_ptr<VSyncReceiver> CreateVSyncReceiver(
-        const std::string& name,
-        const std::shared_ptr<OHOS::AppExecFwk::EventHandler> &looper = nullptr);
+        const std::string& name, const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper = nullptr);
 
-    std::shared_ptr<VSyncReceiver> CreateVSyncReceiver(
-        const std::string& name,
-        uint64_t id,
-        const std::shared_ptr<OHOS::AppExecFwk::EventHandler> &looper = nullptr,
-        NodeId windowNodeId = 0);
+    std::shared_ptr<VSyncReceiver> CreateVSyncReceiver(const std::string& name, uint64_t id,
+        const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper = nullptr, NodeId windowNodeId = 0);
 
 #ifdef TP_FEATURE_ENABLE
     void SetTpFeatureConfig(int32_t feature, const char* config);
@@ -109,8 +99,8 @@ private:
     RSInterfaces();
     ~RSInterfaces() noexcept;
 
-    bool TakeSurfaceCaptureForUIWithoutUni(NodeId id, std::shared_ptr<SurfaceCaptureCallback> callback,
-        float scaleX, float scaleY);
+    bool TakeSurfaceCaptureForUIWithoutUni(
+        NodeId id, std::shared_ptr<SurfaceCaptureCallback> callback, float scaleX, float scaleY);
 
     std::unique_ptr<RSRenderServiceClient> renderServiceClient_;
 };

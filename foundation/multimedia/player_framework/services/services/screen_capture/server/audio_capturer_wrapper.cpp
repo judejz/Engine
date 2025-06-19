@@ -20,7 +20,7 @@
 #include "media_utils.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureACW"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureACW" };
 }
 
 namespace OHOS {
@@ -28,7 +28,7 @@ namespace Media {
 
 static const std::string SCREEN_RECORDER_BUNDLE_NAME = "com.ohos.screenrecorder";
 
-void AudioCapturerCallbackImpl::OnInterrupt(const InterruptEvent &interruptEvent)
+void AudioCapturerCallbackImpl::OnInterrupt(const InterruptEvent& interruptEvent)
 {
     MEDIA_LOGI("AudioCapturerCallbackImpl OnInterrupt hintType:%{public}d, eventType:%{public}d, forceType:%{public}d",
         interruptEvent.hintType, interruptEvent.eventType, interruptEvent.forceType);
@@ -47,7 +47,7 @@ void AudioCapturerCallbackImpl::OnStateChange(const CapturerState state)
     }
 }
 
-int32_t AudioCapturerWrapper::Start(const OHOS::AudioStandard::AppInfo &appInfo)
+int32_t AudioCapturerWrapper::Start(const OHOS::AudioStandard::AppInfo& appInfo)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (isRunning_.load()) {
@@ -59,14 +59,11 @@ int32_t AudioCapturerWrapper::Start(const OHOS::AudioStandard::AppInfo &appInfo)
     std::shared_ptr<AudioCapturer> audioCapturer = CreateAudioCapturer(appInfo);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, MSERR_UNKNOWN, "Start failed, create AudioCapturer failed");
     if (SCREEN_RECORDER_BUNDLE_NAME.compare(bundleName_) == 0) {
-        std::vector<SourceType> targetSources = {
-            SourceType::SOURCE_TYPE_MIC,
-            SourceType::SOURCE_TYPE_VOICE_MESSAGE
-        };
+        std::vector<SourceType> targetSources = { SourceType::SOURCE_TYPE_MIC, SourceType::SOURCE_TYPE_VOICE_MESSAGE };
         int32_t ret = audioCapturer->SetAudioSourceConcurrency(targetSources);
         if (ret != MSERR_OK) {
-            MEDIA_LOGE("SetAudioSourceConcurrency failed, ret:%{public}d, threadName:%{public}s", ret,
-                threadName_.c_str());
+            MEDIA_LOGE(
+                "SetAudioSourceConcurrency failed, ret:%{public}d, threadName:%{public}s", ret, threadName_.c_str());
         }
     }
     if (!audioCapturer->Start()) {
@@ -130,8 +127,8 @@ int32_t AudioCapturerWrapper::Resume()
         OnStartFailed(ScreenCaptureErrorType::SCREEN_CAPTURE_ERROR_INTERNAL, SCREEN_CAPTURE_ERR_UNKNOWN);
         return MSERR_UNKNOWN;
     }
-    MEDIA_LOGI("0x%{public}06" PRIXPTR "Resume success, threadName:%{public}s", FAKE_POINTER(this),
-        threadName_.c_str());
+    MEDIA_LOGI(
+        "0x%{public}06" PRIXPTR "Resume success, threadName:%{public}s", FAKE_POINTER(this), threadName_.c_str());
 
     isRunning_.store(true);
     readAudioLoop_ = std::make_unique<std::thread>([this] { this->CaptureAudio(); });
@@ -180,14 +177,14 @@ bool AudioCapturerWrapper::GetIsMuted()
     return isMuted_.load();
 }
 
-int32_t AudioCapturerWrapper::UpdateAudioCapturerConfig(ScreenCaptureContentFilter &filter)
+int32_t AudioCapturerWrapper::UpdateAudioCapturerConfig(ScreenCaptureContentFilter& filter)
 {
     MEDIA_LOGI("AudioCapturerWrapper::UpdateAudioCapturerConfig start");
     contentFilter_ = filter;
     AudioPlaybackCaptureConfig config;
     SetInnerStreamUsage(config.filterOptions.usages);
     if (contentFilter_.filteredAudioContents.find(
-        AVScreenCaptureFilterableAudioContent::SCREEN_CAPTURE_CURRENT_APP_AUDIO) !=
+            AVScreenCaptureFilterableAudioContent::SCREEN_CAPTURE_CURRENT_APP_AUDIO) !=
         contentFilter_.filteredAudioContents.end()) {
         config.filterOptions.pids.push_back(appInfo_.appPid);
         config.filterOptions.pidFilterMode = OHOS::AudioStandard::FilterMode::EXCLUDE;
@@ -196,8 +193,8 @@ int32_t AudioCapturerWrapper::UpdateAudioCapturerConfig(ScreenCaptureContentFilt
     CHECK_AND_RETURN_RET_LOG(audioCapturer_ != nullptr, MSERR_INVALID_VAL,
         "AudioCapturerWrapper::UpdateAudioCapturerConfig audioCapturer_ is nullptr");
     int32_t ret = audioCapturer_->UpdatePlaybackCaptureConfig(config);
-    CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_VAL,
-        "AudioCapturerWrapper::UpdateAudioCapturerConfig failed");
+    CHECK_AND_RETURN_RET_LOG(
+        ret == MSERR_OK, MSERR_INVALID_VAL, "AudioCapturerWrapper::UpdateAudioCapturerConfig failed");
     MEDIA_LOGI("AudioCapturerWrapper::UpdateAudioCapturerConfig success");
     return MSERR_OK;
 }
@@ -207,7 +204,7 @@ AudioCapturerWrapperState AudioCapturerWrapper::GetAudioCapturerState()
     return captureState_.load();
 }
 
-void AudioCapturerWrapper::SetInnerStreamUsage(std::vector<OHOS::AudioStandard::StreamUsage> &usages)
+void AudioCapturerWrapper::SetInnerStreamUsage(std::vector<OHOS::AudioStandard::StreamUsage>& usages)
 {
     // If do not call this function, the audio framework use MUSIC/MOVIE/GAME/AUDIOBOOK
     usages.push_back(AudioStandard::StreamUsage::STREAM_USAGE_MUSIC);
@@ -219,13 +216,13 @@ void AudioCapturerWrapper::SetInnerStreamUsage(std::vector<OHOS::AudioStandard::
     usages.push_back(AudioStandard::StreamUsage::STREAM_USAGE_UNKNOWN);
     usages.push_back(AudioStandard::StreamUsage::STREAM_USAGE_VOICE_ASSISTANT);
     if (contentFilter_.filteredAudioContents.find(
-        AVScreenCaptureFilterableAudioContent::SCREEN_CAPTURE_NOTIFICATION_AUDIO) ==
+            AVScreenCaptureFilterableAudioContent::SCREEN_CAPTURE_NOTIFICATION_AUDIO) ==
         contentFilter_.filteredAudioContents.end()) {
         usages.push_back(OHOS::AudioStandard::StreamUsage::STREAM_USAGE_NOTIFICATION);
     }
 }
 
-std::shared_ptr<AudioCapturer> AudioCapturerWrapper::CreateAudioCapturer(const OHOS::AudioStandard::AppInfo &appInfo)
+std::shared_ptr<AudioCapturer> AudioCapturerWrapper::CreateAudioCapturer(const OHOS::AudioStandard::AppInfo& appInfo)
 {
     bundleName_ = GetClientBundleName(appInfo.appUid);
     AudioCapturerOptions capturerOptions;
@@ -237,16 +234,15 @@ std::shared_ptr<AudioCapturer> AudioCapturerWrapper::CreateAudioCapturer(const O
         audioInfo_.audioSource == AudioCaptureSourceType::MIC) {
         capturerOptions.capturerInfo.sourceType = SourceType::SOURCE_TYPE_MIC; // Audio Source Type Mic is 0
     } else if (audioInfo_.audioSource == AudioCaptureSourceType::ALL_PLAYBACK ||
-        audioInfo_.audioSource == AudioCaptureSourceType::APP_PLAYBACK) {
+               audioInfo_.audioSource == AudioCaptureSourceType::APP_PLAYBACK) {
         capturerOptions.capturerInfo.sourceType = SourceType::SOURCE_TYPE_PLAYBACK_CAPTURE;
         SetInnerStreamUsage(capturerOptions.playbackCaptureConfig.filterOptions.usages);
     }
     if (contentFilter_.filteredAudioContents.find(
-        AVScreenCaptureFilterableAudioContent::SCREEN_CAPTURE_CURRENT_APP_AUDIO) !=
+            AVScreenCaptureFilterableAudioContent::SCREEN_CAPTURE_CURRENT_APP_AUDIO) !=
         contentFilter_.filteredAudioContents.end()) {
         capturerOptions.playbackCaptureConfig.filterOptions.pids.push_back(appInfo.appPid);
-        capturerOptions.playbackCaptureConfig.filterOptions.pidFilterMode =
-            OHOS::AudioStandard::FilterMode::EXCLUDE;
+        capturerOptions.playbackCaptureConfig.filterOptions.pidFilterMode = OHOS::AudioStandard::FilterMode::EXCLUDE;
         MEDIA_LOGI("createAudioCapturer exclude current app audio");
     }
     capturerOptions.capturerInfo.capturerFlags = 0;
@@ -277,7 +273,7 @@ int32_t AudioCapturerWrapper::CaptureAudio()
     std::shared_ptr<AudioBuffer> audioBuffer;
     while (true) {
         CHECK_AND_RETURN_RET_LOG(isRunning_.load(), MSERR_OK, "CaptureAudio is not running, stop capture");
-        uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferLen));
+        uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferLen));
         CHECK_AND_RETURN_RET_LOG(buffer != nullptr, MSERR_OK, "CaptureAudio buffer is no momery, stop capture");
         audioBuffer = std::make_shared<AudioBuffer>(buffer, 0, 0, audioInfo_.audioSource);
         memset_s(audioBuffer->buffer, bufferLen, 0, bufferLen);
@@ -311,7 +307,7 @@ int32_t AudioCapturerWrapper::CaptureAudio()
     return MSERR_OK;
 }
 
-int32_t AudioCapturerWrapper::AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer)
+int32_t AudioCapturerWrapper::AcquireAudioBuffer(std::shared_ptr<AudioBuffer>& audioBuffer)
 {
     using namespace std::chrono_literals;
     std::unique_lock<std::mutex> lock(bufferMutex_);
@@ -319,7 +315,7 @@ int32_t AudioCapturerWrapper::AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &a
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Acquire Buffer S, name:%{public}s", FAKE_POINTER(this), threadName_.c_str());
 
     if (!bufferCond_.wait_for(lock, std::chrono::milliseconds(OPERATION_TIMEOUT_IN_MS),
-        [this] { return !availBuffers_.empty() || captureState_.load() == CAPTURER_RELEASED; })) {
+            [this] { return !availBuffers_.empty() || captureState_.load() == CAPTURER_RELEASED; })) {
         MEDIA_LOGE("AcquireAudioBuffer timeout, threadName:%{public}s", threadName_.c_str());
         return MSERR_UNKNOWN;
     }
@@ -332,20 +328,20 @@ int32_t AudioCapturerWrapper::AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &a
     return MSERR_OK;
 }
 
-int32_t AudioCapturerWrapper::GetBufferSize(size_t &size)
+int32_t AudioCapturerWrapper::GetBufferSize(size_t& size)
 {
     using namespace std::chrono_literals;
     std::unique_lock<std::mutex> lock(bufferMutex_);
-    MEDIA_LOGD("0x%{public}06" PRIXPTR " GetBufferSize Buffer S, name:%{public}s",
-        FAKE_POINTER(this), threadName_.c_str());
+    MEDIA_LOGD(
+        "0x%{public}06" PRIXPTR " GetBufferSize Buffer S, name:%{public}s", FAKE_POINTER(this), threadName_.c_str());
     if (!isRunning_.load()) {
         MEDIA_LOGD("GetBufferSize failed, not running");
         return MSERR_UNKNOWN;
     }
-    CHECK_AND_RETURN_RET_LOG(audioCapturer_ != nullptr && audioCapturer_->GetBufferSize(size) >= 0,
-        MSERR_NO_MEMORY, "CaptureAudio GetBufferSize failed");
-    MEDIA_LOGD("0x%{public}06" PRIXPTR " GetBufferSize Buffer E, name:%{public}s",
-        FAKE_POINTER(this), threadName_.c_str());
+    CHECK_AND_RETURN_RET_LOG(audioCapturer_ != nullptr && audioCapturer_->GetBufferSize(size) >= 0, MSERR_NO_MEMORY,
+        "CaptureAudio GetBufferSize failed");
+    MEDIA_LOGD(
+        "0x%{public}06" PRIXPTR " GetBufferSize Buffer E, name:%{public}s", FAKE_POINTER(this), threadName_.c_str());
     return MSERR_OK;
 }
 

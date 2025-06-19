@@ -46,7 +46,7 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFastStartPause)
 
     // file name: 44100_2_02.pcm,  44100 - sample rate, 2 - channel count, 02 - file index
     DATA_PROVIDER(pcmSources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 320000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 320000)));
 
     // The recorder  start error and release
     // @test(data="pcmSources", tags=audio_record_fast)
@@ -367,4 +367,4 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFastStartPause)
     }
 };
 
-#endif //HISTREAMER_TEST_SINGLE_AUDIO_RECORDER_FAST_START_PAUSE_H
+#endif // HISTREAMER_TEST_SINGLE_AUDIO_RECORDER_FAST_START_PAUSE_H

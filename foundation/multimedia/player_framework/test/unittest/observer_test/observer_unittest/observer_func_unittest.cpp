@@ -64,7 +64,7 @@ void InCallObserverInnerUnitTest::TearDownTestCase(void) {}
 
 void InCallObserverInnerUnitTest::SetUp(void)
 {
-    std::cout << "[SetUp]: SetUp!!!, test: "<< std::endl;
+    std::cout << "[SetUp]: SetUp!!!, test: " << std::endl;
 }
 
 void InCallObserverInnerUnitTest::TearDown(void)
@@ -107,8 +107,7 @@ HWTEST_F(InCallObserverInnerUnitTest, RegisterInCallObserverCallBack_01, TestSiz
     auto inCallObserverCallBack = std::make_shared<InCallObserverTestCallBack>();
     ASSERT_TRUE(InCallObserver::GetInstance().RegisterInCallObserverCallBack(inCallObserverCallBack));
     InCallObserver::GetInstance().UnRegisterInCallObserverCallBack();
-    ASSERT_TRUE(inCallObserverCallBack->StopAndRelease(
-        AVScreenCaptureStateCode::SCREEN_CAPTURE_STATE_STOPPED_BY_CALL));
+    ASSERT_TRUE(inCallObserverCallBack->StopAndRelease(AVScreenCaptureStateCode::SCREEN_CAPTURE_STATE_STOPPED_BY_CALL));
 }
 
 /**

@@ -22,17 +22,17 @@
 #include "ipc_skeleton.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_METADATA, "AVMetadataHelperServer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_METADATA, "AVMetadataHelperServer" };
 }
 
 namespace OHOS {
 namespace Media {
 static const std::unordered_map<int32_t, std::string> STATUS_TO_STATUS_DESCRIPTION_TABLE = {
-    {HELPER_STATE_ERROR, "HELPER_STATE_ERROR"},
-    {HELPER_IDLE, "HELPER_IDLE"},
-    {HELPER_PREPARED, "HELPER_PREPARED"},
-    {HELPER_CALL_DONE, "HELPER_CALL_DONE"},
-    {HELPER_RELEASED, "HELPER_RELEASED"},
+    { HELPER_STATE_ERROR, "HELPER_STATE_ERROR" },
+    { HELPER_IDLE, "HELPER_IDLE" },
+    { HELPER_PREPARED, "HELPER_PREPARED" },
+    { HELPER_CALL_DONE, "HELPER_CALL_DONE" },
+    { HELPER_RELEASED, "HELPER_RELEASED" },
 };
 
 std::shared_ptr<IAVMetadataHelperService> AVMetadataHelperServer::Create()
@@ -56,7 +56,7 @@ AVMetadataHelperServer::~AVMetadataHelperServer()
     uriHelper_ = nullptr;
 }
 
-int32_t AVMetadataHelperServer::SetSource(const std::string &uri, int32_t usage)
+int32_t AVMetadataHelperServer::SetSource(const std::string& uri, int32_t usage)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     MediaTrace trace("AVMetadataHelperServer::SetSource_uri");
@@ -64,9 +64,8 @@ int32_t AVMetadataHelperServer::SetSource(const std::string &uri, int32_t usage)
     CHECK_AND_RETURN_RET_LOG(!uri.empty(), MSERR_INVALID_VAL, "uri is empty");
 
     uriHelper_ = std::make_unique<UriHelper>(uri);
-    CHECK_AND_RETURN_RET_LOG(!uriHelper_->FormattedUri().empty(),
-                             MSERR_INVALID_VAL,
-                             "Failed to construct formatted uri");
+    CHECK_AND_RETURN_RET_LOG(
+        !uriHelper_->FormattedUri().empty(), MSERR_INVALID_VAL, "Failed to construct formatted uri");
     if (!uriHelper_->AccessCheck(UriHelper::URI_READ)) {
         MEDIA_LOGE("Failed to read the file");
         return MSERR_INVALID_VAL;
@@ -82,11 +81,11 @@ int32_t AVMetadataHelperServer::SetSource(int32_t fd, int64_t offset, int64_t si
 {
     std::lock_guard<std::mutex> lock(mutex_);
     MediaTrace trace("AVMetadataHelperServer::SetSource_fd");
-    MEDIA_LOGD("Current is fd source, offset: %{public}" PRIi64 ", size: %{public}" PRIi64 " usage: %{public}u",
-               offset, size, usage);
+    MEDIA_LOGD("Current is fd source, offset: %{public}" PRIi64 ", size: %{public}" PRIi64 " usage: %{public}u", offset,
+        size, usage);
     uriHelper_ = std::make_unique<UriHelper>(fd, offset, size);
-    CHECK_AND_RETURN_RET_LOG(!uriHelper_->FormattedUri().empty(),
-        MSERR_INVALID_VAL, "Failed to construct formatted uri");
+    CHECK_AND_RETURN_RET_LOG(
+        !uriHelper_->FormattedUri().empty(), MSERR_INVALID_VAL, "Failed to construct formatted uri");
     CHECK_AND_RETURN_RET_LOG(uriHelper_->AccessCheck(UriHelper::URI_READ), MSERR_INVALID_VAL, "Failed to read the fd");
     int32_t ret = InitEngine(uriHelper_->FormattedUri());
 
@@ -95,7 +94,7 @@ int32_t AVMetadataHelperServer::SetSource(int32_t fd, int64_t offset, int64_t si
     return ret;
 }
 
-int32_t AVMetadataHelperServer::SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc)
+int32_t AVMetadataHelperServer::SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     MediaTrace trace("AVMetadataHelperServer::SetSource dataSrc");
@@ -109,15 +108,15 @@ int32_t AVMetadataHelperServer::SetSource(const std::shared_ptr<IMediaDataSource
     return ret;
 }
 
-int32_t AVMetadataHelperServer::InitEngine(const std::string &uri)
+int32_t AVMetadataHelperServer::InitEngine(const std::string& uri)
 {
-    auto engineFactory = EngineFactoryRepo::Instance().GetEngineFactory(
-        IEngineFactory::Scene::SCENE_AVMETADATA, appUid_, uri);
-    CHECK_AND_RETURN_RET_LOG(engineFactory != nullptr,
-        (int32_t)MSERR_CREATE_AVMETADATAHELPER_ENGINE_FAILED,  "Failed to get engine factory");
+    auto engineFactory =
+        EngineFactoryRepo::Instance().GetEngineFactory(IEngineFactory::Scene::SCENE_AVMETADATA, appUid_, uri);
+    CHECK_AND_RETURN_RET_LOG(
+        engineFactory != nullptr, (int32_t)MSERR_CREATE_AVMETADATAHELPER_ENGINE_FAILED, "Failed to get engine factory");
     avMetadataHelperEngine_ = engineFactory->CreateAVMetadataHelperEngine();
-    CHECK_AND_RETURN_RET_LOG(avMetadataHelperEngine_ != nullptr,
-        (int32_t)MSERR_CREATE_AVMETADATAHELPER_ENGINE_FAILED, "Failed to create avmetadatahelper engine");
+    CHECK_AND_RETURN_RET_LOG(avMetadataHelperEngine_ != nullptr, (int32_t)MSERR_CREATE_AVMETADATAHELPER_ENGINE_FAILED,
+        "Failed to create avmetadatahelper engine");
     return MSERR_OK;
 }
 
@@ -167,8 +166,8 @@ std::shared_ptr<AVSharedMemory> AVMetadataHelperServer::FetchArtPicture()
     return result;
 }
 
-std::shared_ptr<AVSharedMemory> AVMetadataHelperServer::FetchFrameAtTime(int64_t timeUs, int32_t option,
-    const OutputConfiguration &param)
+std::shared_ptr<AVSharedMemory> AVMetadataHelperServer::FetchFrameAtTime(
+    int64_t timeUs, int32_t option, const OutputConfiguration& param)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     MediaTrace trace("AVMetadataHelperServer::FetchFrameAtTime");
@@ -178,8 +177,8 @@ std::shared_ptr<AVSharedMemory> AVMetadataHelperServer::FetchFrameAtTime(int64_t
     return result;
 }
 
-std::shared_ptr<AVBuffer> AVMetadataHelperServer::FetchFrameYuv(int64_t timeUs, int32_t option,
-    const OutputConfiguration &param)
+std::shared_ptr<AVBuffer> AVMetadataHelperServer::FetchFrameYuv(
+    int64_t timeUs, int32_t option, const OutputConfiguration& param)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     MediaTrace trace("AVMetadataHelperServer::FetchFrameAtTime");
@@ -200,14 +199,13 @@ void AVMetadataHelperServer::Release()
     helperCb_ = nullptr;
 }
 
-int32_t AVMetadataHelperServer::SetHelperCallback(const std::shared_ptr<HelperCallback> &callback)
+int32_t AVMetadataHelperServer::SetHelperCallback(const std::shared_ptr<HelperCallback>& callback)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, MSERR_INVALID_VAL, "callback is nullptr");
 
     if (currState_ != HELPER_IDLE) {
-        MEDIA_LOGE("Can not SetHelperCallback, currentState is %{public}s",
-            GetStatusDescription(currState_).c_str());
+        MEDIA_LOGE("Can not SetHelperCallback, currentState is %{public}s", GetStatusDescription(currState_).c_str());
         return MSERR_INVALID_OPERATION;
     }
     std::lock_guard<std::mutex> lockCb(mutexCb_);
@@ -215,14 +213,14 @@ int32_t AVMetadataHelperServer::SetHelperCallback(const std::shared_ptr<HelperCa
     return MSERR_OK;
 }
 
-int32_t AVMetadataHelperServer::GetTimeByFrameIndex(uint32_t index, uint64_t &time)
+int32_t AVMetadataHelperServer::GetTimeByFrameIndex(uint32_t index, uint64_t& time)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(avMetadataHelperEngine_ != nullptr, 0, "avmetadatahelper server is nullptr");
     return avMetadataHelperEngine_->GetTimeByFrameIndex(index, time);
 }
 
-int32_t AVMetadataHelperServer::GetFrameIndexByTime(uint64_t time, uint32_t &index)
+int32_t AVMetadataHelperServer::GetFrameIndexByTime(uint64_t time, uint32_t& index)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(avMetadataHelperEngine_ != nullptr, 0, "avmetadatahelper server is nullptr");
@@ -284,7 +282,7 @@ void AVMetadataHelperServer::NotifyInfoCallback(HelperOnInfoType type, int32_t e
     }
 }
 
-const std::string &AVMetadataHelperServer::GetStatusDescription(int32_t status)
+const std::string& AVMetadataHelperServer::GetStatusDescription(int32_t status)
 {
     static const std::string ILLEGAL_STATE = "PLAYER_STATUS_ILLEGAL";
     if (status < HELPER_STATE_ERROR || status > HELPER_RELEASED) {

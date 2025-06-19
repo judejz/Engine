@@ -28,7 +28,7 @@ Plugin::SeekMode Transform2SeekMode(PlayerSeekMode mode);
 const std::string& StringnessPlayerState(PlayerStates state);
 inline float TransformPlayRate2Float(PlaybackRateMode rateMode);
 inline PlaybackRateMode TransformFloat2PlayRate(float rate);
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS
 
-#endif  // HISTREAMER_MEDIA_UTILS_H
+#endif // HISTREAMER_MEDIA_UTILS_H

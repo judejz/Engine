@@ -33,9 +33,9 @@ class ScreenCaptureAcquireAudioBufferFuzzer : public TestScreenCapture {
 public:
     ScreenCaptureAcquireAudioBufferFuzzer();
     ~ScreenCaptureAcquireAudioBufferFuzzer();
-    bool FuzzScreenCaptureAcquireAudioBuffer(uint8_t *data, size_t size);
+    bool FuzzScreenCaptureAcquireAudioBuffer(uint8_t* data, size_t size);
 };
 } // namespace Media
-bool FuzzTestScreenCaptureAcquireAudioBuffer(uint8_t *data, size_t size);
+bool FuzzTestScreenCaptureAcquireAudioBuffer(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

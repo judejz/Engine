@@ -47,9 +47,7 @@ public:
     void ClearBuffer() override;
     void ClearAllBuffer() override;
     void ResetBufferAge() override;
-    void SetColorSpace(GraphicColorGamut colorSpace) override
-    {
-    }
+    void SetColorSpace(GraphicColorGamut colorSpace) override {}
 
     GraphicColorGamut GetColorSpace() const override
     {
@@ -57,7 +55,7 @@ public:
     }
 
 private:
-    void YInvert(void *addr, int32_t width, int32_t height);
+    void YInvert(void* addr, int32_t width, int32_t height);
     bool SetupGrContext();
 
     RenderContext* renderContext_ = nullptr;

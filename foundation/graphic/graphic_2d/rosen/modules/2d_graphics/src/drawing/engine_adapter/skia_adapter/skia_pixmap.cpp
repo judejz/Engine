@@ -90,8 +90,8 @@ bool SkiaPixmap::ScalePixels(const Pixmap& dst, const SamplingOptions& options) 
     if (options.GetUseCubic()) {
         skSamplingOptions = SkSamplingOptions({ options.GetCubicCoffB(), options.GetCubicCoffC() });
     } else {
-        skSamplingOptions = SkSamplingOptions(static_cast<SkFilterMode>(options.GetFilterMode()),
-            static_cast<SkMipmapMode>(options.GetMipmapMode()));
+        skSamplingOptions = SkSamplingOptions(
+            static_cast<SkFilterMode>(options.GetFilterMode()), static_cast<SkMipmapMode>(options.GetMipmapMode()));
     }
     return skiaPixmap_.scalePixels(dst.GetImpl<SkiaPixmap>()->ExportSkiaPixmap(), skSamplingOptions);
 }

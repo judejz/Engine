@@ -38,82 +38,82 @@ public:
     ~ImagePixelMapTest() {}
 };
 
-    std::unique_ptr<PixelMap> ConstructPixmap()
-    {
-        int32_t pixelMapWidth = 4;
-        int32_t pixelMapHeight = 3;
-        int32_t bytesPerPixel = 3;
-        std::unique_ptr<PixelMap> pixelMap = std::make_unique<PixelMap>();
-        ImageInfo info;
-        info.size.width = pixelMapWidth;
-        info.size.height = pixelMapHeight;
-        info.pixelFormat = PixelFormat::RGB_888;
-        info.colorSpace = ColorSpace::SRGB;
-        pixelMap->SetImageInfo(info);
+std::unique_ptr<PixelMap> ConstructPixmap()
+{
+    int32_t pixelMapWidth = 4;
+    int32_t pixelMapHeight = 3;
+    int32_t bytesPerPixel = 3;
+    std::unique_ptr<PixelMap> pixelMap = std::make_unique<PixelMap>();
+    ImageInfo info;
+    info.size.width = pixelMapWidth;
+    info.size.height = pixelMapHeight;
+    info.pixelFormat = PixelFormat::RGB_888;
+    info.colorSpace = ColorSpace::SRGB;
+    pixelMap->SetImageInfo(info);
 
-        int32_t rowDataSize = pixelMapWidth * bytesPerPixel;
-        uint32_t bufferSize = rowDataSize * pixelMapHeight;
-        if (bufferSize <= 0) {
-            return nullptr;
-        }
-        void *buffer = malloc(bufferSize);
-        if (buffer == nullptr) {
-            return nullptr;
-        }
-        char *ch = static_cast<char *>(buffer);
-        for (unsigned int i = 0; i < bufferSize; i++) {
-            *(ch++) = (char)i;
-        }
-
-        pixelMap->SetPixelsAddr(buffer, nullptr, bufferSize, AllocatorType::HEAP_ALLOC, nullptr);
-        return pixelMap;
+    int32_t rowDataSize = pixelMapWidth * bytesPerPixel;
+    uint32_t bufferSize = rowDataSize * pixelMapHeight;
+    if (bufferSize <= 0) {
+        return nullptr;
+    }
+    void* buffer = malloc(bufferSize);
+    if (buffer == nullptr) {
+        return nullptr;
+    }
+    char* ch = static_cast<char*>(buffer);
+    for (unsigned int i = 0; i < bufferSize; i++) {
+        *(ch++) = (char)i;
     }
 
-    std::unique_ptr<PixelMap> ConstructBigPixmap()
-    {
-        int32_t pixelMapWidth = PIXEL_MAP_BIG_TEST_WIDTH;
-        int32_t pixelMapHeight = PIXEL_MAP_BIG_TEST_HEIGHT;
-        std::unique_ptr<PixelMap> pixelMap = std::make_unique<PixelMap>();
-        ImageInfo info;
-        info.size.width = pixelMapWidth;
-        info.size.height = pixelMapHeight;
-        info.pixelFormat = PixelFormat::RGB_888;
-        info.colorSpace = ColorSpace::SRGB;
-        pixelMap->SetImageInfo(info);
+    pixelMap->SetPixelsAddr(buffer, nullptr, bufferSize, AllocatorType::HEAP_ALLOC, nullptr);
+    return pixelMap;
+}
 
-        int32_t bufferSize = pixelMap->GetByteCount();
-        if (bufferSize <= 0) {
-            return nullptr;
-        }
-        void *buffer = malloc(bufferSize);
-        if (buffer == nullptr) {
-            return nullptr;
-        }
-        char *ch = reinterpret_cast<char *>(buffer);
-        for (int32_t i = 0; i < bufferSize; i++) {
-            *(ch++) = 'a';
-        }
+std::unique_ptr<PixelMap> ConstructBigPixmap()
+{
+    int32_t pixelMapWidth = PIXEL_MAP_BIG_TEST_WIDTH;
+    int32_t pixelMapHeight = PIXEL_MAP_BIG_TEST_HEIGHT;
+    std::unique_ptr<PixelMap> pixelMap = std::make_unique<PixelMap>();
+    ImageInfo info;
+    info.size.width = pixelMapWidth;
+    info.size.height = pixelMapHeight;
+    info.pixelFormat = PixelFormat::RGB_888;
+    info.colorSpace = ColorSpace::SRGB;
+    pixelMap->SetImageInfo(info);
 
-        pixelMap->SetPixelsAddr(buffer, nullptr, bufferSize, AllocatorType::HEAP_ALLOC, nullptr);
-        return pixelMap;
+    int32_t bufferSize = pixelMap->GetByteCount();
+    if (bufferSize <= 0) {
+        return nullptr;
+    }
+    void* buffer = malloc(bufferSize);
+    if (buffer == nullptr) {
+        return nullptr;
+    }
+    char* ch = reinterpret_cast<char*>(buffer);
+    for (int32_t i = 0; i < bufferSize; i++) {
+        *(ch++) = 'a';
     }
 
-    std::unique_ptr<PixelMap> ConstructPixelMap(uint32_t** dataIn)
-    {
-        const uint32_t dataLength = PIXEL_MAP_TEST_WIDTH * PIXEL_MAP_TEST_HEIGHT;
-        uint32_t* data = new uint32_t[dataLength];
-        for (uint32_t i = 0; i < dataLength; i++) {
-            data[i] = 0xFFFF0000;
-        }
-        InitializationOptions opts;
-        opts.pixelFormat = OHOS::Media::PixelFormat::ARGB_8888;
-        opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
-        opts.size.width = PIXEL_MAP_TEST_WIDTH;
-        opts.size.height = PIXEL_MAP_TEST_HEIGHT;
-        std::unique_ptr<PixelMap> pixelMap = PixelMap::Create(data, dataLength, opts);
-        *dataIn = data;
-        return pixelMap;
+    pixelMap->SetPixelsAddr(buffer, nullptr, bufferSize, AllocatorType::HEAP_ALLOC, nullptr);
+    return pixelMap;
+}
+
+std::unique_ptr<PixelMap> ConstructPixelMap(uint32_t** dataIn)
+{
+    const uint32_t dataLength = PIXEL_MAP_TEST_WIDTH * PIXEL_MAP_TEST_HEIGHT;
+    uint32_t* data = new uint32_t[dataLength];
+    for (uint32_t i = 0; i < dataLength; i++) {
+        data[i] = 0xFFFF0000;
     }
+    InitializationOptions opts;
+    opts.pixelFormat = OHOS::Media::PixelFormat::ARGB_8888;
+    opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_OPAQUE;
+    opts.size.width = PIXEL_MAP_TEST_WIDTH;
+    opts.size.height = PIXEL_MAP_TEST_HEIGHT;
+    std::unique_ptr<PixelMap> pixelMap = PixelMap::Create(data, dataLength, opts);
+    *dataIn = data;
+    return pixelMap;
+}
 
 /**
  * @tc.name: ImagePixelMap001
@@ -136,10 +136,10 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap001, TestSize.Level3)
     pixelMap.SetImageInfo(info);
     int32_t rowDataSize = (PIXEL_MAP_TEST_WIDTH + 3) / 4 * 4;
     uint32_t bufferSize = rowDataSize * PIXEL_MAP_TEST_HEIGHT;
-    void *buffer = malloc(bufferSize);
+    void* buffer = malloc(bufferSize);
     EXPECT_NE(buffer, nullptr);
     pixelMap.SetPixelsAddr(buffer, nullptr, bufferSize, AllocatorType::HEAP_ALLOC, nullptr);
-    uint8_t *data = const_cast<uint8_t *>(pixelMap.GetPixels());
+    uint8_t* data = const_cast<uint8_t*>(pixelMap.GetPixels());
     EXPECT_NE(data, nullptr);
     EXPECT_EQ(pixelMap.GetHeight(), PIXEL_MAP_TEST_HEIGHT);
     EXPECT_EQ(pixelMap.GetWidth(), PIXEL_MAP_TEST_WIDTH);
@@ -199,10 +199,10 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap002, TestSize.Level3)
     pixelMap.SetImageInfo(info);
     uint32_t bufferSize = rowDataSize * PIXEL_MAP_TEST_HEIGHT;
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap002 start" << bufferSize;
-    void *buffer = malloc(bufferSize);
+    void* buffer = malloc(bufferSize);
     EXPECT_NE(buffer, nullptr);
     pixelMap.SetPixelsAddr(buffer, nullptr, bufferSize, AllocatorType::HEAP_ALLOC, nullptr);
-    uint8_t *data = const_cast<uint8_t *>(pixelMap.GetPixels());
+    uint8_t* data = const_cast<uint8_t*>(pixelMap.GetPixels());
     EXPECT_NE(data, nullptr);
     EXPECT_EQ(pixelMap.GetHeight(), PIXEL_MAP_TEST_HEIGHT);
     EXPECT_EQ(pixelMap.GetWidth(), PIXEL_MAP_TEST_WIDTH);
@@ -235,9 +235,9 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap002, TestSize.Level3)
     // another method:
     //                 (x<<3 | x>>2)  (x<<2 | x>>4)
     EXPECT_EQ(pixelMap.GetARGB32ColorA(color), 255);
-    EXPECT_EQ(pixelMap.GetARGB32ColorR(color), 66);  // (8<<3 | 8 >> 2)
-    EXPECT_EQ(pixelMap.GetARGB32ColorG(color), 32);  // (8<<2 | 8 >> 4)
-    EXPECT_EQ(pixelMap.GetARGB32ColorB(color), 8);   // (1<<3 | 1 >> 2)
+    EXPECT_EQ(pixelMap.GetARGB32ColorR(color), 66); // (8<<3 | 8 >> 2)
+    EXPECT_EQ(pixelMap.GetARGB32ColorG(color), 32); // (8<<2 | 8 >> 4)
+    EXPECT_EQ(pixelMap.GetARGB32ColorB(color), 8);  // (1<<3 | 1 >> 2)
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap002 end";
 }
 
@@ -263,10 +263,10 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap003, TestSize.Level3)
     PixelMap pixelMap;
     pixelMap.SetImageInfo(info);
     uint32_t bufferSize = rowDataSize * PIXEL_MAP_TEST_HEIGHT;
-    void *buffer = malloc(bufferSize);
+    void* buffer = malloc(bufferSize);
     EXPECT_NE(buffer, nullptr);
     pixelMap.SetPixelsAddr(buffer, nullptr, bufferSize, AllocatorType::HEAP_ALLOC, nullptr);
-    uint8_t *data = const_cast<uint8_t *>(pixelMap.GetPixels());
+    uint8_t* data = const_cast<uint8_t*>(pixelMap.GetPixels());
     EXPECT_NE(data, nullptr);
     EXPECT_EQ(pixelMap.GetHeight(), PIXEL_MAP_TEST_HEIGHT);
     EXPECT_EQ(pixelMap.GetWidth(), PIXEL_MAP_TEST_WIDTH);
@@ -315,10 +315,10 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap004, TestSize.Level3)
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
     uint32_t bufferSize = rowDataSize * PIXEL_MAP_TEST_HEIGHT;
-    void *buffer = malloc(bufferSize);
+    void* buffer = malloc(bufferSize);
     EXPECT_NE(buffer, nullptr);
     pixelMap.SetPixelsAddr(buffer, nullptr, bufferSize, AllocatorType::HEAP_ALLOC, nullptr);
-    uint8_t *data = const_cast<uint8_t *>(pixelMap.GetPixels());
+    uint8_t* data = const_cast<uint8_t*>(pixelMap.GetPixels());
     EXPECT_NE(data, nullptr);
     EXPECT_EQ(pixelMap.GetHeight(), PIXEL_MAP_TEST_HEIGHT);
     EXPECT_EQ(pixelMap.GetWidth(), PIXEL_MAP_TEST_WIDTH);
@@ -361,7 +361,7 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap005, TestSize.Level3)
     EXPECT_EQ(pixelMap.GetPixelFormat(), PixelFormat::UNKNOWN);
     EXPECT_EQ(pixelMap.GetColorSpace(), ColorSpace::SRGB);
     EXPECT_EQ(pixelMap.GetByteCount(), 0);
-    uint8_t *data = const_cast<uint8_t *>(pixelMap.GetPixels());
+    uint8_t* data = const_cast<uint8_t*>(pixelMap.GetPixels());
     EXPECT_EQ(data, nullptr);
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap005 end";
 }
@@ -388,7 +388,7 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap006, TestSize.Level3)
     EXPECT_EQ(pixelMap.GetPixelFormat(), PixelFormat::UNKNOWN);
     EXPECT_EQ(pixelMap.GetColorSpace(), ColorSpace::SRGB);
     EXPECT_EQ(pixelMap.GetByteCount(), 0);
-    uint8_t *data = const_cast<uint8_t *>(pixelMap.GetPixels());
+    uint8_t* data = const_cast<uint8_t*>(pixelMap.GetPixels());
     EXPECT_EQ(data, nullptr);
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap006 end";
 }
@@ -415,7 +415,7 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap007, TestSize.Level3)
     EXPECT_EQ(pixelMap.GetHeight(), info.size.height);
     EXPECT_EQ(pixelMap.GetWidth(), info.size.width);
     EXPECT_NE(pixelMap.GetByteCount(), 0);
-    uint8_t *data = const_cast<uint8_t *>(pixelMap.GetPixels());
+    uint8_t* data = const_cast<uint8_t*>(pixelMap.GetPixels());
     EXPECT_EQ(data, nullptr);
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap007 end";
 }
@@ -442,10 +442,10 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap008, TestSize.Level3)
     PixelMap pixelMap;
     pixelMap.SetImageInfo(info);
     uint32_t bufferSize = rowDataSize * PIXEL_MAP_TEST_HEIGHT;
-    void *buffer = malloc(bufferSize);
+    void* buffer = malloc(bufferSize);
     EXPECT_NE(buffer, nullptr);
     pixelMap.SetPixelsAddr(buffer, nullptr, bufferSize, AllocatorType::HEAP_ALLOC, nullptr);
-    uint8_t *data = const_cast<uint8_t *>(pixelMap.GetPixels());
+    uint8_t* data = const_cast<uint8_t*>(pixelMap.GetPixels());
     EXPECT_NE(data, nullptr);
     EXPECT_EQ(pixelMap.GetHeight(), PIXEL_MAP_TEST_HEIGHT);
     EXPECT_EQ(pixelMap.GetWidth(), PIXEL_MAP_TEST_WIDTH);
@@ -497,11 +497,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap009, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap010
-* @tc.desc: test WriteToParcel
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap010
+ * @tc.desc: test WriteToParcel
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap010, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap010 start";
@@ -514,11 +514,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap010, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap011
-* @tc.desc: test CreateFromParcel
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap011
+ * @tc.desc: test CreateFromParcel
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap011, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap011 start";
@@ -528,7 +528,7 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap011, TestSize.Level3)
     bool ret = pixelmap1.get()->Marshalling(data);
     EXPECT_EQ(true, ret);
 
-    PixelMap *pixelmap2 = PixelMap::Unmarshalling(data);
+    PixelMap* pixelmap2 = PixelMap::Unmarshalling(data);
     EXPECT_EQ(pixelmap1->GetHeight(), pixelmap2->GetHeight());
     EXPECT_EQ(pixelmap1->GetWidth(), pixelmap2->GetWidth());
     EXPECT_EQ(pixelmap1->GetPixelFormat(), pixelmap2->GetPixelFormat());
@@ -537,7 +537,7 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap011, TestSize.Level3)
     Parcel data2;
     pixelmap2->Marshalling(data2);
     PIXEL_MAP_ERR err;
-    PixelMap *pixelmap3 = PixelMap::Unmarshalling(data2, err);
+    PixelMap* pixelmap3 = PixelMap::Unmarshalling(data2, err);
     EXPECT_EQ(pixelmap2->GetHeight(), pixelmap3->GetHeight());
     EXPECT_EQ(pixelmap2->GetWidth(), pixelmap3->GetWidth());
     EXPECT_EQ(pixelmap2->GetPixelFormat(), pixelmap3->GetPixelFormat());
@@ -578,13 +578,12 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap012, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap012 end";
 }
 
-
 /**
-* @tc.name: ImagePixelMap013
-* @tc.desc: test CreateFromParcel
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap013
+ * @tc.desc: test CreateFromParcel
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap013, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap013 start";
@@ -597,7 +596,7 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap013, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImagePixelMap013 Marshalling success";
     EXPECT_EQ(true, ret);
 
-    PixelMap *pixelmap2 = PixelMap::Unmarshalling(data);
+    PixelMap* pixelmap2 = PixelMap::Unmarshalling(data);
     GTEST_LOG_(INFO) << "ImagePixelMap013 Unmarshalling success";
     GTEST_LOG_(INFO) << "ImagePixelMap013 pixelmap1 GetHeight :" << pixelmap1->GetHeight();
     GTEST_LOG_(INFO) << "ImagePixelMap013 pixelmap2 GetHeight :" << pixelmap2->GetHeight();
@@ -613,47 +612,46 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap013, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap013 end";
 }
 
-
 /**
-* @tc.name: ImagePixelMap014
-* @tc.desc: test GetPixel8
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap014
+ * @tc.desc: test GetPixel8
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap014, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap014 GetPixel8 start";
     PixelMap pixelMap;
     int32_t x = 1;
     int32_t y = 1;
-    uint8_t *ret = 0;
+    uint8_t* ret = 0;
     EXPECT_EQ(ret, pixelMap.GetPixel8(x, y));
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap014 GetPixel8 end";
 }
 
 /**
-* @tc.name: ImagePixelMap015
-* @tc.desc: test GetPixel16
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap015
+ * @tc.desc: test GetPixel16
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap015, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap015 GetPixel16 start";
     PixelMap pixelMap;
     int32_t x = 1;
     int32_t y = 1;
-    uint16_t *ret = 0;
+    uint16_t* ret = 0;
     EXPECT_EQ(ret, pixelMap.GetPixel16(x, y));
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap015 GetPixel16 end";
 }
 
 /**
-* @tc.name: ImagePixelMap016
-* @tc.desc: test GetPixelBytes
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap016
+ * @tc.desc: test GetPixelBytes
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap016, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap016 GetPixelBytes start";
@@ -664,11 +662,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap016, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap017
-* @tc.desc: test GetPixelBytes
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap017
+ * @tc.desc: test GetPixelBytes
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap017, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap017 scale start";
@@ -691,11 +689,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap017, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap018
-* @tc.desc: test translate
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap018
+ * @tc.desc: test translate
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap018, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap018 translate start";
@@ -714,11 +712,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap018, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap019
-* @tc.desc: test rotate
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap019
+ * @tc.desc: test rotate
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap019, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap019 rotate start";
@@ -740,11 +738,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap019, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap020
-* @tc.desc: test flip
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap020
+ * @tc.desc: test flip
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap020, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap020 flip start";
@@ -765,11 +763,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap020, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap021
-* @tc.desc: test crop
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap021
+ * @tc.desc: test crop
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap021, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap021 crop start";
@@ -795,11 +793,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap021, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap022
-* @tc.desc: test SetAlpha
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap022
+ * @tc.desc: test SetAlpha
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap022, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap022 SetAlpha start";
@@ -823,11 +821,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap022, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap023
-* @tc.desc: test GetARGB32ColorA
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap023
+ * @tc.desc: test GetARGB32ColorA
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap023, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap023 GetARGB32ColorA start";
@@ -850,11 +848,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap023, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap024
-* @tc.desc: test GetARGB32ColorR
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap024
+ * @tc.desc: test GetARGB32ColorR
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap024, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap024 GetARGB32ColorR start";
@@ -877,11 +875,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap024, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap025
-* @tc.desc: test GetARGB32ColorG
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap025
+ * @tc.desc: test GetARGB32ColorG
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap025, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap025 GetARGB32ColorG start";
@@ -904,11 +902,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap025, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap026
-* @tc.desc: test GetARGB32ColorB
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap026
+ * @tc.desc: test GetARGB32ColorB
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap026, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap026 GetARGB32ColorB start";
@@ -931,11 +929,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap026, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap027
-* @tc.desc: test IsSameImage
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap027
+ * @tc.desc: test IsSameImage
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap027, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap027 IsSameImage start";
@@ -953,11 +951,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap027, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap028
-* @tc.desc: test ReadPixels
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap028
+ * @tc.desc: test ReadPixels
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap028, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap028 ReadPixels start";
@@ -976,7 +974,7 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap028, TestSize.Level3)
     rect.top = 0;
     rect.height = 1;
     rect.width = 2;
-    uint8_t *dst = 0;
+    uint8_t* dst = 0;
     uint32_t ret = pixelMap.ReadPixels(bufferSize, offset, stride, rect, dst);
     bool getReadPixels = true;
     if (ret != SUCCESS) {
@@ -987,11 +985,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap028, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap029
-* @tc.desc: test ReadPixels
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap029
+ * @tc.desc: test ReadPixels
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap029, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap029 ReadPixels start";
@@ -1003,7 +1001,7 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap029, TestSize.Level3)
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
     uint64_t bufferSize = 96;
-    uint8_t *dst = 0;
+    uint8_t* dst = 0;
     uint32_t ret = pixelMap.ReadPixels(bufferSize, dst);
     bool getReadPixels = true;
     if (ret != SUCCESS) {
@@ -1014,11 +1012,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap029, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap030
-* @tc.desc: test ReadPixel
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap030
+ * @tc.desc: test ReadPixel
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap030, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap030 ReadPixel start";
@@ -1045,11 +1043,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap030, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap031
-* @tc.desc: test ResetConfig
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap031
+ * @tc.desc: test ResetConfig
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap031, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap031 ResetConfig start";
@@ -1074,11 +1072,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap031, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap032
-* @tc.desc: test SetAlphaType
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap032
+ * @tc.desc: test SetAlphaType
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap032, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap032 SetAlphaType start";
@@ -1096,11 +1094,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap032, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap033
-* @tc.desc: test SetAlphaType
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap033
+ * @tc.desc: test SetAlphaType
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap033, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap033 SetAlphaType start";
@@ -1118,11 +1116,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap033, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap034
-* @tc.desc: test WritePixel
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap034
+ * @tc.desc: test WritePixel
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap034, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap034 WritePixel start";
@@ -1149,11 +1147,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap034, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap035
-* @tc.desc: test GetFd
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap035
+ * @tc.desc: test GetFd
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap035, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap035 GetFd start";
@@ -1165,7 +1163,7 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap035, TestSize.Level3)
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
 
-    void *ret = pixelMap.GetFd();
+    void* ret = pixelMap.GetFd();
     bool isFd = false;
     if (ret != nullptr) {
         isFd = true;
@@ -1175,11 +1173,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap035, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap036
-* @tc.desc: test GetCapacity
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap036
+ * @tc.desc: test GetCapacity
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap036, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap036 GetCapacity start";
@@ -1200,11 +1198,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap036, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap037
-* @tc.desc: test IsSourceAsResponse
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap037
+ * @tc.desc: test IsSourceAsResponse
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap037, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap037 IsSourceAsResponse start";
@@ -1221,11 +1219,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap037, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap038
-* @tc.desc: test GetWritablePixels
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap038
+ * @tc.desc: test GetWritablePixels
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap038, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap038 GetWritablePixels start";
@@ -1236,7 +1234,7 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap038, TestSize.Level3)
     info.pixelFormat = PixelFormat::ALPHA_8;
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
-    void *ret = pixelMap.GetWritablePixels();
+    void* ret = pixelMap.GetWritablePixels();
     bool getPixels = true;
     if (ret == nullptr) {
         getPixels = false;
@@ -1246,11 +1244,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap038, TestSize.Level3)
 }
 #ifdef IMAGE_COLORSPACE_FLAG
 /**
-* @tc.name: ImagePixelMap039
-* @tc.desc: test InnerSetColorSpace
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap039
+ * @tc.desc: test InnerSetColorSpace
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap039, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap039 InnerSetColorSpace start";
@@ -1265,8 +1263,7 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap039, TestSize.Level3)
         OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
     pixelMap.InnerSetColorSpace(grColorSpace);
     OHOS::ColorManager::ColorSpace outColorSpace = pixelMap.InnerGetGrColorSpace();
-    EXPECT_TRUE(SkColorSpace::Equals(
-        outColorSpace.ToSkColorSpace().get(), grColorSpace.ToSkColorSpace().get()));
+    EXPECT_TRUE(SkColorSpace::Equals(outColorSpace.ToSkColorSpace().get(), grColorSpace.ToSkColorSpace().get()));
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap039 InnerSetColorSpace end";
 }
 
@@ -1278,10 +1275,10 @@ static constexpr uint32_t PIXEL_MAP_TEST_BT2020_PIXEL = 0xFF1C3E74;
 static constexpr int32_t POINT_ZERO = 0;
 
 /**
-* @tc.name: ImagePixelMap040
-* @tc.desc: test ApplyColorSpace DISPLAY_P3
-* @tc.type: FUNC
-*/
+ * @tc.name: ImagePixelMap040
+ * @tc.desc: test ApplyColorSpace DISPLAY_P3
+ * @tc.type: FUNC
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap040, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap040 ApplyColorSpace start";
@@ -1305,10 +1302,10 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap040, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap041
-* @tc.desc: test ApplyColorSpace ADOBE_RGB
-* @tc.type: FUNC
-*/
+ * @tc.name: ImagePixelMap041
+ * @tc.desc: test ApplyColorSpace ADOBE_RGB
+ * @tc.type: FUNC
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap041, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap040 ApplyColorSpace start";
@@ -1332,10 +1329,10 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap041, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap042
-* @tc.desc: test ApplyColorSpace DCI_P3
-* @tc.type: FUNC
-*/
+ * @tc.name: ImagePixelMap042
+ * @tc.desc: test ApplyColorSpace DCI_P3
+ * @tc.type: FUNC
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap042, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap042 ApplyColorSpace start";
@@ -1359,10 +1356,10 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap042, TestSize.Level3)
 }
 
 /**
-* @tc.name: ImagePixelMap043
-* @tc.desc: test ApplyColorSpace Rec.2020
-* @tc.type: FUNC
-*/
+ * @tc.name: ImagePixelMap043
+ * @tc.desc: test ApplyColorSpace Rec.2020
+ * @tc.type: FUNC
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap043, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap043 ApplyColorSpace start";
@@ -1387,11 +1384,11 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap043, TestSize.Level3)
 #endif
 
 /**
-* @tc.name: ImagePixelMap044
-* @tc.desc: test getEncodedFormat
-* @tc.type: FUNC
-* @tc.require: AR000FTAMO
-*/
+ * @tc.name: ImagePixelMap044
+ * @tc.desc: test getEncodedFormat
+ * @tc.type: FUNC
+ * @tc.require: AR000FTAMO
+ */
 HWTEST_F(ImagePixelMapTest, ImagePixelMap044, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap044 getEncodedFormat start";
@@ -1411,7 +1408,7 @@ HWTEST_F(ImagePixelMapTest, ImagePixelMap044, TestSize.Level3)
 std::unique_ptr<PixelMap> CreatePixelMapCommon(int32_t width, int32_t height)
 {
     const uint32_t dataLength = width * height;
-    uint32_t *data = new uint32_t[dataLength];
+    uint32_t* data = new uint32_t[dataLength];
     for (uint32_t i = 0; i < dataLength; i++) {
         data[i] = 0xFFFF0000;
     }
@@ -1426,21 +1423,22 @@ std::unique_ptr<PixelMap> CreatePixelMapCommon(int32_t width, int32_t height)
 }
 
 /**
-* @tc.name: CheckPixelsInput001
-* @tc.desc: test CheckPixelsInput
-* @tc.type: FUNC
-*/
+ * @tc.name: CheckPixelsInput001
+ * @tc.desc: test CheckPixelsInput
+ * @tc.type: FUNC
+ */
 HWTEST_F(ImagePixelMapTest, CheckPixelsInput001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: CheckPixelsInput001 start";
-    std::unique_ptr<PixelMap> pixelMap = CreatePixelMapCommon(8, 8);;
+    std::unique_ptr<PixelMap> pixelMap = CreatePixelMapCommon(8, 8);
+    ;
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    uint8_t *source = nullptr;
+    uint8_t* source = nullptr;
     int32_t bufferSize = 0;
     uint32_t stride = 0;
     uint32_t offset = 0;
-    struct Rect region = {0};
+    struct Rect region = { 0 };
     uint32_t status = 0;
 
     ImageInfo imageInfo;
@@ -1452,7 +1450,7 @@ HWTEST_F(ImagePixelMapTest, CheckPixelsInput001, TestSize.Level3)
     ASSERT_EQ(status, ERR_IMAGE_INVALID_PARAMETER);
 
     // test bufferSize is 0
-    source = static_cast<uint8_t *>(malloc(1));
+    source = static_cast<uint8_t*>(malloc(1));
     ASSERT_NE(source, nullptr);
 
     ASSERT_EQ(bufferSize, 0);
@@ -1463,13 +1461,13 @@ HWTEST_F(ImagePixelMapTest, CheckPixelsInput001, TestSize.Level3)
     ASSERT_NE(bufferSize, 0);
 
     // test region.left < 0
-    region = {.left = -1, .top = 0, .width = imageInfo.size.width, .height = imageInfo.size.height};
+    region = { .left = -1, .top = 0, .width = imageInfo.size.width, .height = imageInfo.size.height };
     ASSERT_EQ(region.left < 0 ? 0 : 1, 0);
     status = pixelMap->WritePixels(source, bufferSize, offset, stride, region);
     ASSERT_EQ(status, ERR_IMAGE_INVALID_PARAMETER);
 
     // test region.top < 0
-    region = {.left = 0, .top = -1, .width = imageInfo.size.width, .height = imageInfo.size.height};
+    region = { .left = 0, .top = -1, .width = imageInfo.size.width, .height = imageInfo.size.height };
     ASSERT_NE(region.left < 0 ? 0 : 1, 0);
     ASSERT_EQ(region.top < 0 ? 0 : 1, 0);
     status = pixelMap->WritePixels(source, bufferSize, offset, stride, region);
@@ -1480,21 +1478,22 @@ HWTEST_F(ImagePixelMapTest, CheckPixelsInput001, TestSize.Level3)
 }
 
 /**
-* @tc.name: CheckPixelsInput002
-* @tc.desc: test CheckPixelsInput
-* @tc.type: FUNC
-*/
+ * @tc.name: CheckPixelsInput002
+ * @tc.desc: test CheckPixelsInput
+ * @tc.type: FUNC
+ */
 HWTEST_F(ImagePixelMapTest, CheckPixelsInput002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: CheckPixelsInput002 start";
-    std::unique_ptr<PixelMap> pixelMap = CreatePixelMapCommon(8, 8);;
+    std::unique_ptr<PixelMap> pixelMap = CreatePixelMapCommon(8, 8);
+    ;
     ASSERT_NE(pixelMap.get(), nullptr);
 
-    uint8_t *source = static_cast<uint8_t *>(malloc(1));
+    uint8_t* source = static_cast<uint8_t*>(malloc(1));
     uint64_t bufferSize = static_cast<uint64_t>(pixelMap->GetByteCount());
     uint32_t stride = 0;
     uint32_t offset = 0;
-    struct Rect region = {0};
+    struct Rect region = { 0 };
     uint32_t status = 0;
 
     ASSERT_NE(source, nullptr);
@@ -1502,7 +1501,7 @@ HWTEST_F(ImagePixelMapTest, CheckPixelsInput002, TestSize.Level3)
     ImageInfo imageInfo;
     pixelMap->GetImageInfo(imageInfo);
 
-    region = {.left = 0, .top = 0, .width = imageInfo.size.width, .height = imageInfo.size.height};
+    region = { .left = 0, .top = 0, .width = imageInfo.size.width, .height = imageInfo.size.height };
     ASSERT_NE(region.left < 0 ? 0 : 1, 0);
     ASSERT_NE(region.top < 0 ? 0 : 1, 0);
 
@@ -1531,25 +1530,26 @@ HWTEST_F(ImagePixelMapTest, CheckPixelsInput002, TestSize.Level3)
 }
 
 /**
-* @tc.name: CheckPixelsInput003
-* @tc.desc: test CheckPixelsInput
-* @tc.type: FUNC
-*/
+ * @tc.name: CheckPixelsInput003
+ * @tc.desc: test CheckPixelsInput
+ * @tc.type: FUNC
+ */
 HWTEST_F(ImagePixelMapTest, CheckPixelsInput003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: CheckPixelsInput003 start";
     // 8 means pixelmap width and height
-    std::unique_ptr<PixelMap> pixelMap = CreatePixelMapCommon(8, 8);;
+    std::unique_ptr<PixelMap> pixelMap = CreatePixelMapCommon(8, 8);
+    ;
     ASSERT_NE(pixelMap.get(), nullptr);
     ImageInfo imageInfo;
     pixelMap->GetImageInfo(imageInfo);
 
     // 1 means bytecount
-    uint8_t *source = static_cast<uint8_t *>(malloc(1));
+    uint8_t* source = static_cast<uint8_t*>(malloc(1));
     uint64_t bufferSize = static_cast<uint64_t>(pixelMap->GetByteCount());
     uint32_t stride = 0; // 0 means stride for test
     uint32_t offset = 0; // 0 means offset for test
-    struct Rect region = {.left = 0, .top = 0, .width = imageInfo.size.width, .height = imageInfo.size.height};
+    struct Rect region = { .left = 0, .top = 0, .width = imageInfo.size.width, .height = imageInfo.size.height };
     uint32_t status = 0;
 
     ASSERT_NE(source, nullptr);
@@ -1594,25 +1594,26 @@ HWTEST_F(ImagePixelMapTest, CheckPixelsInput003, TestSize.Level3)
 }
 
 /**
-* @tc.name: CheckPixelsInput004
-* @tc.desc: test CheckPixelsInput
-* @tc.type: FUNC
-*/
+ * @tc.name: CheckPixelsInput004
+ * @tc.desc: test CheckPixelsInput
+ * @tc.type: FUNC
+ */
 HWTEST_F(ImagePixelMapTest, CheckPixelsInput004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: CheckPixelsInput004 start";
     // 8 means pixelmap width and height
-    std::unique_ptr<PixelMap> pixelMap = CreatePixelMapCommon(8, 8);;
+    std::unique_ptr<PixelMap> pixelMap = CreatePixelMapCommon(8, 8);
+    ;
     ASSERT_NE(pixelMap.get(), nullptr);
 
     ImageInfo info;
     pixelMap->GetImageInfo(info);
 
-    uint8_t *source4 = static_cast<uint8_t *>(malloc(1));
+    uint8_t* source4 = static_cast<uint8_t*>(malloc(1));
     uint64_t size4 = static_cast<uint64_t>(pixelMap->GetByteCount());
     uint32_t stride4 = 0; // 0 means stride for test
     uint32_t offset4 = 0; // 0 means offset for test
-    struct Rect region4 = {.left = 0, .top = 0, .width = info.size.width, .height = info.size.height};
+    struct Rect region4 = { .left = 0, .top = 0, .width = info.size.width, .height = info.size.height };
     uint32_t status = 0;
 
     ASSERT_NE(source4, nullptr);
@@ -1656,25 +1657,26 @@ HWTEST_F(ImagePixelMapTest, CheckPixelsInput004, TestSize.Level3)
 }
 
 /**
-* @tc.name: CheckPixelsInput005
-* @tc.desc: test CheckPixelsInput
-* @tc.type: FUNC
-*/
+ * @tc.name: CheckPixelsInput005
+ * @tc.desc: test CheckPixelsInput
+ * @tc.type: FUNC
+ */
 HWTEST_F(ImagePixelMapTest, CheckPixelsInput005, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: CheckPixelsInput005 start";
     // 8 means pixelmap width and height
-    std::unique_ptr<PixelMap> pixelMap = CreatePixelMapCommon(8, 8);;
+    std::unique_ptr<PixelMap> pixelMap = CreatePixelMapCommon(8, 8);
+    ;
     ASSERT_NE(pixelMap.get(), nullptr);
 
     ImageInfo info;
     pixelMap->GetImageInfo(info);
 
-    uint8_t *source5 = static_cast<uint8_t *>(malloc(1));
+    uint8_t* source5 = static_cast<uint8_t*>(malloc(1));
     uint64_t size5 = static_cast<uint64_t>(pixelMap->GetByteCount());
     uint32_t stride5 = 0; // 0 means stride for test
     uint32_t offset5 = 0; // 0 means offset for test
-    struct Rect region5 = {.left = 0, .top = 0, .width = info.size.width, .height = info.size.height};
+    struct Rect region5 = { .left = 0, .top = 0, .width = info.size.width, .height = info.size.height };
     uint32_t status = 0;
 
     ASSERT_NE(source5, nullptr);
@@ -1716,25 +1718,26 @@ HWTEST_F(ImagePixelMapTest, CheckPixelsInput005, TestSize.Level3)
 }
 
 /**
-* @tc.name: CheckPixelsInput006
-* @tc.desc: test CheckPixelsInput
-* @tc.type: FUNC
-*/
+ * @tc.name: CheckPixelsInput006
+ * @tc.desc: test CheckPixelsInput
+ * @tc.type: FUNC
+ */
 HWTEST_F(ImagePixelMapTest, CheckPixelsInput006, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: CheckPixelsInput006 start";
     // 8 means pixelmap width and height
-    std::unique_ptr<PixelMap> pixelMap = CreatePixelMapCommon(8, 8);;
+    std::unique_ptr<PixelMap> pixelMap = CreatePixelMapCommon(8, 8);
+    ;
     ASSERT_NE(pixelMap.get(), nullptr);
     ImageInfo info;
     pixelMap->GetImageInfo(info);
 
     // 1 means bytecount
-    uint8_t *source6 = static_cast<uint8_t *>(malloc(1));
+    uint8_t* source6 = static_cast<uint8_t*>(malloc(1));
     uint64_t size6 = static_cast<uint64_t>(pixelMap->GetByteCount());
     uint32_t stride6 = 0; // 0 means stride for test
     uint32_t offset6 = 0; // 0 means offset for test
-    struct Rect region6 = {.left = 0, .top = 0, .width = info.size.width, .height = info.size.height};
+    struct Rect region6 = { .left = 0, .top = 0, .width = info.size.width, .height = info.size.height };
     uint32_t status = 0;
     ASSERT_NE(source6, nullptr);
     ASSERT_NE(size6, 0);
@@ -1766,11 +1769,11 @@ HWTEST_F(ImagePixelMapTest, CheckPixelsInput006, TestSize.Level3)
     uint64_t lastLinePos = offset6 + static_cast<uint64_t>(region6.height - 1) * stride6;
     // 1 for test
     size6 = lastLinePos + regionStride - 1;
-    ASSERT_EQ(lastLinePos > (size6  - regionStride) ? 0 : 1, 0);
+    ASSERT_EQ(lastLinePos > (size6 - regionStride) ? 0 : 1, 0);
     status = pixelMap->WritePixels(source6, size6, offset6, stride6, region6);
     ASSERT_EQ(status, ERR_IMAGE_INVALID_PARAMETER);
     size6 = static_cast<uint64_t>(pixelMap->GetByteCount());
-    ASSERT_NE(lastLinePos > (size6  - regionStride) ? 0 : 1, 0);
+    ASSERT_NE(lastLinePos > (size6 - regionStride) ? 0 : 1, 0);
     status = pixelMap->WritePixels(source6, size6, offset6, stride6, region6);
     ASSERT_NE(status, ERR_IMAGE_INVALID_PARAMETER);
     free(source6);
@@ -1778,20 +1781,20 @@ HWTEST_F(ImagePixelMapTest, CheckPixelsInput006, TestSize.Level3)
 }
 
 /**
-* @tc.name: SetAlpha001
-* @tc.desc: test SetAlpha
-* @tc.type: FUNC
-*/
+ * @tc.name: SetAlpha001
+ * @tc.desc: test SetAlpha
+ * @tc.type: FUNC
+ */
 HWTEST_F(ImagePixelMapTest, SetAlpha001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: SetAlpha001 start";
     // 64 means data length
     const uint32_t dataLength = 64;
-    uint32_t data[64] = {0};
+    uint32_t data[64] = { 0 };
     InitializationOptions opts;
     opts.pixelFormat = OHOS::Media::PixelFormat::RGBA_F16;
     opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
-    opts.size.width = 8; // 8 means pielmap width
+    opts.size.width = 8;  // 8 means pielmap width
     opts.size.height = 8; // 8 means pielmap height
     std::unique_ptr<PixelMap> pixelmap = PixelMap::Create(data, dataLength, opts);
     ASSERT_NE(pixelmap.get(), nullptr);
@@ -1824,20 +1827,20 @@ HWTEST_F(ImagePixelMapTest, SetAlpha001, TestSize.Level3)
 }
 
 /**
-* @tc.name: SetAlpha002
-* @tc.desc: test SetAlpha
-* @tc.type: FUNC
-*/
+ * @tc.name: SetAlpha002
+ * @tc.desc: test SetAlpha
+ * @tc.type: FUNC
+ */
 HWTEST_F(ImagePixelMapTest, SetAlpha002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: SetAlpha002 start";
     // 64 means data length
     const uint32_t dataLength = 64;
-    uint32_t data[64] = {0};
+    uint32_t data[64] = { 0 };
     InitializationOptions opts;
     opts.pixelFormat = OHOS::Media::PixelFormat::ALPHA_8;
     opts.alphaType = AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
-    opts.size.width = 8; // 8 means pielmap width
+    opts.size.width = 8;  // 8 means pielmap width
     opts.size.height = 8; // 8 means pielmap height
     std::unique_ptr<PixelMap> pixelmap2 = PixelMap::Create(data, dataLength, opts);
     ASSERT_NE(pixelmap2.get(), nullptr);
@@ -1869,22 +1872,23 @@ HWTEST_F(ImagePixelMapTest, SetAlpha002, TestSize.Level3)
 }
 
 /**
-* @tc.name: TlvEncode001
-* @tc.desc: test TlvEncode
-* @tc.type: FUNC
-*/
+ * @tc.name: TlvEncode001
+ * @tc.desc: test TlvEncode
+ * @tc.type: FUNC
+ */
 HWTEST_F(ImagePixelMapTest, TlvEncode001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: TlvEncode001 start";
     // 8 means pixelmap width and height
-    std::unique_ptr<PixelMap> pixelMap = CreatePixelMapCommon(8, 8);;
+    std::unique_ptr<PixelMap> pixelMap = CreatePixelMapCommon(8, 8);
+    ;
     ASSERT_NE(pixelMap.get(), nullptr);
 
     std::vector<uint8_t> buff;
     bool success = pixelMap->EncodeTlv(buff);
     ASSERT_EQ(success, true);
 
-    PixelMap *pixelMap2 = PixelMap::DecodeTlv(buff);
+    PixelMap* pixelMap2 = PixelMap::DecodeTlv(buff);
     ASSERT_NE(pixelMap2, nullptr);
 
     GTEST_LOG_(INFO) << "ImagePixelMapTest: TlvEncode001 end";
@@ -1909,11 +1913,11 @@ HWTEST_F(ImagePixelMapTest, TransformData001, TestSize.Level3)
     PixelMap pixelMap;
     pixelMap.SetImageInfo(imgInfo);
     uint32_t pixelsSize = rowDataSize * PIXEL_MAP_TEST_HEIGHT;
-    void *buffer = malloc(pixelsSize);
+    void* buffer = malloc(pixelsSize);
     EXPECT_NE(buffer, nullptr);
     pixelMap.SetPixelsAddr(buffer, nullptr, pixelsSize, AllocatorType::HEAP_ALLOC, nullptr);
     // {1.5, 1.5, 0, -1, -1, -1, -1, 0, 0, false, false} means astc transform data
-    TransformData transformData = {1.5, 1.5, 0, -1, -1, -1, -1, 0, 0, false, false};
+    TransformData transformData = { 1.5, 1.5, 0, -1, -1, -1, -1, 0, 0, false, false };
     pixelMap.SetTransformData(transformData);
     TransformData transformData2;
     pixelMap.GetTransformData(transformData2);

@@ -27,7 +27,7 @@ public:
     ~SingleVerSyncTarget() override;
 
     // Set a syncOperation
-    void SetSyncOperation(SyncOperation *operation) override;
+    void SetSyncOperation(SyncOperation* operation) override;
 
     // Set the end water mark of this task
     void SetEndWaterMark(WaterMark waterMark);
@@ -40,10 +40,11 @@ public:
     uint32_t GetResponseSessionId() const override;
 
     // For query sync
-    void SetQuery(const QuerySyncObject &query);
+    void SetQuery(const QuerySyncObject& query);
     QuerySyncObject GetQuery() const;
     void SetQuerySync(bool isQuerySync);
     bool IsQuerySync() const;
+
 private:
     WaterMark endWaterMark_;
     uint32_t responseSessionId_ = 0;

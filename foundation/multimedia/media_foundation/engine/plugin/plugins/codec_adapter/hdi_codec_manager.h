@@ -31,11 +31,12 @@ public:
     ~HdiCodecManager() override;
 
     int32_t CreateComponent(const Plugin::Any& component, uint32_t& id, const std::string& name,
-                                 const Plugin::Any& appData, const Plugin::Any& callbacks) override;
+        const Plugin::Any& appData, const Plugin::Any& callbacks) override;
     int32_t DestroyComponent(const Plugin::Any& component, uint32_t id) override;
 
     Status RegisterCodecPlugins(const std::shared_ptr<OHOS::Media::Plugin::Register>& reg) override;
     Status UnRegisterCodecPlugins() override;
+
 private:
     HdiCodecManager();
     void Init();
@@ -46,7 +47,7 @@ private:
     static std::string GetCodecMime(const AvCodecRole& role);
     static PluginType GetCodecType(const CodecType& hdiType);
 
-    CodecComponentManager* mgr_ {nullptr};
+    CodecComponentManager* mgr_ { nullptr };
     std::vector<CodecCapability> codecCapabilitys_;
 };
 } // namespace CodecAdapter

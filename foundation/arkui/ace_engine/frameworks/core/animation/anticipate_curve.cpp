@@ -17,8 +17,7 @@
 
 namespace OHOS::Ace {
 
-AnticipateCurve::AnticipateCurve(const float tension) : tension_(tension)
-{}
+AnticipateCurve::AnticipateCurve(const float tension) : tension_(tension) {}
 
 float AnticipateCurve::MoveInternal(float time)
 {

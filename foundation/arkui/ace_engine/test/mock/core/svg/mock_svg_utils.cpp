@@ -17,7 +17,7 @@
 
 namespace OHOS::Ace::NG {
 
-void SvgUtils::CalculateSvgConentSize(Size& svgContentSize, const Size& svgContainerSize,
-    const Size& svgSize, const Rect& viewBox)
+void SvgUtils::CalculateSvgConentSize(
+    Size& svgContentSize, const Size& svgContainerSize, const Size& svgSize, const Rect& viewBox)
 {}
-}
+} // namespace OHOS::Ace::NG

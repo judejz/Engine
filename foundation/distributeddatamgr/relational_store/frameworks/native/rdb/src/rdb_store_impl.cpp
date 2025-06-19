@@ -73,9 +73,9 @@ using RdbNotifyConfig = DistributedRdb::RdbNotifyConfig;
 using RdbMgr = DistributedRdb::RdbManagerImpl;
 #endif
 
-static constexpr const char *BEGIN_TRANSACTION_SQL = "begin;";
-static constexpr const char *COMMIT_TRANSACTION_SQL = "commit;";
-static constexpr const char *ROLLBACK_TRANSACTION_SQL = "rollback;";
+static constexpr const char* BEGIN_TRANSACTION_SQL = "begin;";
+static constexpr const char* COMMIT_TRANSACTION_SQL = "commit;";
+static constexpr const char* ROLLBACK_TRANSACTION_SQL = "rollback;";
 
 void RdbStoreImpl::InitSyncerParam()
 {
@@ -99,7 +99,7 @@ int RdbStoreImpl::InnerOpen()
     LOG_DEBUG("open %{public}s.", SqliteUtils::Anonymous(path_).c_str());
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
     pool_ = TaskExecutor::GetInstance().GetExecutor();
-    
+
     if (config_.GetRoleType() == OWNER) {
         AfterOpen(config_);
     }
@@ -114,7 +114,7 @@ int RdbStoreImpl::InnerOpen()
 }
 
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
-std::string RdbStoreImpl::GetSecManagerName(const RdbStoreConfig &config)
+std::string RdbStoreImpl::GetSecManagerName(const RdbStoreConfig& config)
 {
     auto name = config.GetBundleName();
     if (name.empty()) {
@@ -123,7 +123,7 @@ std::string RdbStoreImpl::GetSecManagerName(const RdbStoreConfig &config)
     return name;
 }
 
-void RdbStoreImpl::AfterOpen(const RdbStoreConfig &config)
+void RdbStoreImpl::AfterOpen(const RdbStoreConfig& config)
 {
     std::vector<uint8_t> key = config.GetEncryptKey();
     syncerParam_.password_ = std::vector<uint8_t>(key.data(), key.data() + key.size());
@@ -135,7 +135,7 @@ void RdbStoreImpl::AfterOpen(const RdbStoreConfig &config)
     }
 }
 
-void RdbStoreImpl::UploadSchema(const DistributedRdb::RdbSyncerParam &param, uint32_t retry)
+void RdbStoreImpl::UploadSchema(const DistributedRdb::RdbSyncerParam& param, uint32_t retry)
 {
     auto [err, service] = DistributedRdb::RdbManagerImpl::GetInstance().GetRdbService(param);
     if (err == E_NOT_SUPPORT) {
@@ -160,15 +160,15 @@ int32_t RdbStoreImpl::GetDbType() const
     return config_.GetDBType();
 }
 
-RdbStore::ModifyTime::ModifyTime(std::shared_ptr<ResultSet> result, std::map<std::vector<uint8_t>, PRIKey> hashKeys,
-    bool isFromRowId)
+RdbStore::ModifyTime::ModifyTime(
+    std::shared_ptr<ResultSet> result, std::map<std::vector<uint8_t>, PRIKey> hashKeys, bool isFromRowId)
     : result_(std::move(result)), hash_(std::move(hashKeys)), isFromRowId_(isFromRowId)
 {
-    for (auto &[_, priKey] : hash_) {
+    for (auto& [_, priKey] : hash_) {
         if (priKey.index() != Traits::variant_index_of_v<std::string, PRIKey>) {
             break;
         }
-        auto *val = Traits::get_if<std::string>(&priKey);
+        auto* val = Traits::get_if<std::string>(&priKey);
         if (val != nullptr && maxOriginKeySize_ <= val->length()) {
             maxOriginKeySize_ = val->length() + 1;
         }
@@ -210,7 +210,7 @@ RdbStore::ModifyTime::operator std::shared_ptr<ResultSet>()
     return result_;
 }
 
-RdbStore::PRIKey RdbStore::ModifyTime::GetOriginKey(const std::vector<uint8_t> &hash)
+RdbStore::PRIKey RdbStore::ModifyTime::GetOriginKey(const std::vector<uint8_t>& hash)
 {
     auto it = hash_.find(hash);
     return it != hash_.end() ? it->second : std::monostate();
@@ -226,8 +226,8 @@ bool RdbStore::ModifyTime::NeedConvert() const
     return !hash_.empty();
 }
 
-RdbStore::ModifyTime RdbStoreImpl::GetModifyTime(const std::string &table, const std::string &columnName,
-    std::vector<PRIKey> &keys)
+RdbStore::ModifyTime RdbStoreImpl::GetModifyTime(
+    const std::string& table, const std::string& columnName, std::vector<PRIKey>& keys)
 {
     if (table.empty() || columnName.empty() || keys.empty()) {
         LOG_ERROR("invalid para.");
@@ -242,7 +242,7 @@ RdbStore::ModifyTime RdbStoreImpl::GetModifyTime(const std::string &table, const
     hashKeys.reserve(keys.size());
     std::map<std::vector<uint8_t>, PRIKey> keyMap;
     std::map<std::string, DistributedDB::Type> tmp;
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         DistributedDB::Type value;
         RawDataParser::Convert(key, value);
         tmp[columnName] = value;
@@ -270,7 +270,7 @@ RdbStore::ModifyTime RdbStoreImpl::GetModifyTime(const std::string &table, const
     return { resultSet, keyMap, false };
 }
 
-RdbStore::ModifyTime RdbStoreImpl::GetModifyTimeByRowId(const std::string &logTable, std::vector<PRIKey> &keys)
+RdbStore::ModifyTime RdbStoreImpl::GetModifyTimeByRowId(const std::string& logTable, std::vector<PRIKey>& keys)
 {
     std::string sql;
     sql.append("select data_key as key, timestamp/10000 as modify_time from ");
@@ -280,7 +280,7 @@ RdbStore::ModifyTime RdbStoreImpl::GetModifyTimeByRowId(const std::string &logTa
     sql.append(")");
     std::vector<ValueObject> args;
     args.reserve(keys.size());
-    for (auto &key : keys) {
+    for (auto& key : keys) {
         ValueObject::Type value;
         RawDataParser::Convert(key, value);
         args.emplace_back(ValueObject(value));
@@ -294,7 +294,7 @@ RdbStore::ModifyTime RdbStoreImpl::GetModifyTimeByRowId(const std::string &logTa
     return { resultSet, {}, true };
 }
 
-int RdbStoreImpl::CleanDirtyData(const std::string &table, uint64_t cursor)
+int RdbStoreImpl::CleanDirtyData(const std::string& table, uint64_t cursor)
 {
     if ((config_.GetRoleType() == VISITOR) || (config_.GetDBType() == DB_VECTOR) || (config_.IsReadOnly())) {
         return E_NOT_SUPPORT;
@@ -311,15 +311,14 @@ int RdbStoreImpl::CleanDirtyData(const std::string &table, uint64_t cursor)
 }
 #endif
 
-RdbStoreImpl::RdbStoreImpl(const RdbStoreConfig &config)
+RdbStoreImpl::RdbStoreImpl(const RdbStoreConfig& config)
     : config_(config), isOpen_(false), isReadOnly_(config.IsReadOnly()), isMemoryRdb_(config.IsMemoryRdb()),
       isEncrypt_(config.IsEncrypt()), path_(config.GetPath()), name_(config.GetName()),
       fileType_(config.GetDatabaseFileType()), connectionPool_(nullptr), rebuild_(RebuiltType::NONE),
       slaveStatus_(SlaveStatus::UNDEFINED)
-{
-}
+{}
 
-RdbStoreImpl::RdbStoreImpl(const RdbStoreConfig &config, int &errCode)
+RdbStoreImpl::RdbStoreImpl(const RdbStoreConfig& config, int& errCode)
     : config_(config), isReadOnly_(config.IsReadOnly()), isMemoryRdb_(config.IsMemoryRdb()),
       isEncrypt_(config.IsEncrypt()), name_(config.GetName()), fileType_(config.GetDatabaseFileType()),
       rebuild_(RebuiltType::NONE), slaveStatus_(SlaveStatus::UNDEFINED)
@@ -356,7 +355,7 @@ RdbStoreImpl::~RdbStoreImpl()
     connectionPool_ = nullptr;
 }
 
-void RdbStoreImpl::RemoveDbFiles(std::string &path)
+void RdbStoreImpl::RemoveDbFiles(std::string& path)
 {
     SqliteUtils::DeleteFile(path);
     SqliteUtils::DeleteFile(path + "-shm");
@@ -366,24 +365,24 @@ void RdbStoreImpl::RemoveDbFiles(std::string &path)
     SqliteUtils::DeleteFile(path + "-syncInterrupt");
 }
 
-const RdbStoreConfig &RdbStoreImpl::GetConfig()
+const RdbStoreConfig& RdbStoreImpl::GetConfig()
 {
     return config_;
 }
 
-int RdbStoreImpl::Insert(int64_t &outRowId, const std::string &table, const ValuesBucket &values)
+int RdbStoreImpl::Insert(int64_t& outRowId, const std::string& table, const ValuesBucket& values)
 {
     return InsertWithConflictResolutionEntry(outRowId, table, values, ConflictResolution::ON_CONFLICT_NONE);
 }
 
-int RdbStoreImpl::BatchInsert(int64_t &outInsertNum, const std::string &table, const std::vector<ValuesBucket> &values)
+int RdbStoreImpl::BatchInsert(int64_t& outInsertNum, const std::string& table, const std::vector<ValuesBucket>& values)
 {
     SqlStatistic sqlStatistic("", SqlStatistic::Step::STEP_TOTAL);
     return BatchInsertEntry(outInsertNum, table, values);
 }
 
-int RdbStoreImpl::BatchInsertEntry(int64_t &outInsertNum, const std::string &table,
-    const std::vector<ValuesBucket> &values)
+int RdbStoreImpl::BatchInsertEntry(
+    int64_t& outInsertNum, const std::string& table, const std::vector<ValuesBucket>& values)
 {
     if ((config_.GetRoleType() == VISITOR) || (config_.GetDBType() == DB_VECTOR) || (config_.IsReadOnly())) {
         return E_NOT_SUPPORT;
@@ -398,24 +397,25 @@ int RdbStoreImpl::BatchInsertEntry(int64_t &outInsertNum, const std::string &tab
     }
     auto executeSqlArgs = GenerateSql(table, values, connection->GetMaxVariable());
     if (executeSqlArgs.empty()) {
-        LOG_ERROR("empty, table=%{public}s, values:%{public}zu, max number:%{public}d.", table.c_str(),
-            values.size(), connection->GetMaxVariable());
+        LOG_ERROR("empty, table=%{public}s, values:%{public}zu, max number:%{public}d.", table.c_str(), values.size(),
+            connection->GetMaxVariable());
         return E_INVALID_ARGS;
     }
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
     PauseDelayNotify pauseDelayNotify(delayNotifier_);
 #endif
-    for (const auto &[sql, bindArgs] : executeSqlArgs) {
+    for (const auto& [sql, bindArgs] : executeSqlArgs) {
         auto [errCode, statement] = GetStatement(sql, connection);
         if (statement == nullptr) {
             continue;
         }
-        for (const auto &args : bindArgs) {
+        for (const auto& args : bindArgs) {
             auto errCode = statement->Execute(args);
             if (errCode != E_OK) {
                 outInsertNum = -1;
                 LOG_ERROR("BatchInsert failed, errCode : %{public}d, bindArgs : %{public}zu,"
-                    "table : %{public}s, sql : %{public}s", errCode, bindArgs.size(), table.c_str(), sql.c_str());
+                          "table : %{public}s, sql : %{public}s",
+                    errCode, bindArgs.size(), table.c_str(), sql.c_str());
                 return E_OK;
             }
         }
@@ -426,18 +426,18 @@ int RdbStoreImpl::BatchInsertEntry(int64_t &outInsertNum, const std::string &tab
     return E_OK;
 }
 
-RdbStoreImpl::ExecuteSqls RdbStoreImpl::GenerateSql(const std::string& table, const std::vector<ValuesBucket>& buckets,
-    int limit)
+RdbStoreImpl::ExecuteSqls RdbStoreImpl::GenerateSql(
+    const std::string& table, const std::vector<ValuesBucket>& buckets, int limit)
 {
     std::vector<std::vector<ValueObject>> values;
     std::map<std::string, uint32_t> fields;
     int32_t valuePosition = 0;
     for (size_t row = 0; row < buckets.size(); row++) {
-        auto &vBucket = buckets[row];
+        auto& vBucket = buckets[row];
         if (values.max_size() == 0) {
             values.reserve(vBucket.values_.size() * EXPANSION);
         }
-        for (auto &[key, value] : vBucket.values_) {
+        for (auto& [key, value] : vBucket.values_) {
             if (value.GetType() == ValueObject::TYPE_ASSET || value.GetType() == ValueObject::TYPE_ASSETS) {
                 SetAssetStatus(value, AssetValue::STATUS_INSERT);
             }
@@ -458,7 +458,7 @@ RdbStoreImpl::ExecuteSqls RdbStoreImpl::GenerateSql(const std::string& table, co
     std::string sql = "INSERT OR REPLACE INTO " + table + " (";
     std::vector<ValueObject> args(buckets.size() * values.size());
     int32_t col = 0;
-    for (auto &[key, pos] : fields) {
+    for (auto& [key, pos] : fields) {
         for (size_t row = 0; row < buckets.size(); ++row) {
             args[col + static_cast<int32_t>(row * fields.size())] = std::move(values[pos][row]);
         }
@@ -470,19 +470,19 @@ RdbStoreImpl::ExecuteSqls RdbStoreImpl::GenerateSql(const std::string& table, co
     return SqliteSqlBuilder::MakeExecuteSqls(sql, std::move(args), fields.size(), limit);
 }
 
-int RdbStoreImpl::Replace(int64_t &outRowId, const std::string &table, const ValuesBucket &values)
+int RdbStoreImpl::Replace(int64_t& outRowId, const std::string& table, const ValuesBucket& values)
 {
     return InsertWithConflictResolutionEntry(outRowId, table, values, ConflictResolution::ON_CONFLICT_REPLACE);
 }
 
-int RdbStoreImpl::InsertWithConflictResolution(int64_t &outRowId, const std::string &table,
-    const ValuesBucket &values, ConflictResolution conflictResolution)
+int RdbStoreImpl::InsertWithConflictResolution(
+    int64_t& outRowId, const std::string& table, const ValuesBucket& values, ConflictResolution conflictResolution)
 {
     return InsertWithConflictResolutionEntry(outRowId, table, values, conflictResolution);
 }
 
-int RdbStoreImpl::InsertWithConflictResolutionEntry(int64_t &outRowId, const std::string &table,
-    const ValuesBucket &values, ConflictResolution conflictResolution)
+int RdbStoreImpl::InsertWithConflictResolutionEntry(
+    int64_t& outRowId, const std::string& table, const ValuesBucket& values, ConflictResolution conflictResolution)
 {
     SqlStatistic sqlStatistic("", SqlStatistic::Step::STEP_TOTAL);
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
@@ -507,8 +507,8 @@ int RdbStoreImpl::InsertWithConflictResolutionEntry(int64_t &outRowId, const std
     size_t bindArgsSize = values.values_.size();
     std::vector<ValueObject> bindArgs;
     bindArgs.reserve(bindArgsSize);
-    const char *split = "";
-    for (const auto &[key, val] : values.values_) {
+    const char* split = "";
+    for (const auto& [key, val] : values.values_) {
         sql.append(split).append(key);
         if (val.GetType() == ValueObject::TYPE_ASSETS &&
             conflictResolution == ConflictResolution::ON_CONFLICT_REPLACE) {
@@ -518,7 +518,7 @@ int RdbStoreImpl::InsertWithConflictResolutionEntry(int64_t &outRowId, const std
             SetAssetStatus(val, AssetValue::STATUS_INSERT);
         }
 
-        bindArgs.push_back(val);  // columnValue
+        bindArgs.push_back(val); // columnValue
         split = ",";
     }
 
@@ -536,66 +536,65 @@ int RdbStoreImpl::InsertWithConflictResolutionEntry(int64_t &outRowId, const std
     return E_OK;
 }
 
-void RdbStoreImpl::SetAssetStatus(const ValueObject &val, int32_t status)
+void RdbStoreImpl::SetAssetStatus(const ValueObject& val, int32_t status)
 {
     if (val.GetType() == ValueObject::TYPE_ASSET) {
-        auto *asset = Traits::get_if<ValueObject::Asset>(&val.value);
+        auto* asset = Traits::get_if<ValueObject::Asset>(&val.value);
         if (asset != nullptr) {
             asset->status = static_cast<AssetValue::Status>(status);
         }
     }
     if (val.GetType() == ValueObject::TYPE_ASSETS) {
-        auto *assets = Traits::get_if<ValueObject::Assets>(&val.value);
+        auto* assets = Traits::get_if<ValueObject::Assets>(&val.value);
         if (assets != nullptr) {
-            for (auto &asset : *assets) {
+            for (auto& asset : *assets) {
                 asset.status = static_cast<AssetValue::Status>(status);
             }
         }
     }
 }
 
-int RdbStoreImpl::Update(int &changedRows, const std::string &table, const ValuesBucket &values,
-    const std::string &whereClause, const std::vector<std::string> &whereArgs)
+int RdbStoreImpl::Update(int& changedRows, const std::string& table, const ValuesBucket& values,
+    const std::string& whereClause, const std::vector<std::string>& whereArgs)
 {
     std::vector<ValueObject> bindArgs;
     std::for_each(
-        whereArgs.begin(), whereArgs.end(), [&bindArgs](const auto &it) { bindArgs.push_back(ValueObject(it)); });
+        whereArgs.begin(), whereArgs.end(), [&bindArgs](const auto& it) { bindArgs.push_back(ValueObject(it)); });
     return UpdateWithConflictResolution(
         changedRows, table, values, whereClause, bindArgs, ConflictResolution::ON_CONFLICT_NONE);
 }
 
-int RdbStoreImpl::Update(int &changedRows, const std::string &table, const ValuesBucket &values,
-    const std::string &whereClause, const std::vector<ValueObject> &bindArgs)
+int RdbStoreImpl::Update(int& changedRows, const std::string& table, const ValuesBucket& values,
+    const std::string& whereClause, const std::vector<ValueObject>& bindArgs)
 {
     return UpdateWithConflictResolution(
         changedRows, table, values, whereClause, bindArgs, ConflictResolution::ON_CONFLICT_NONE);
 }
 
-int RdbStoreImpl::Update(int &changedRows, const ValuesBucket &values, const AbsRdbPredicates &predicates)
+int RdbStoreImpl::Update(int& changedRows, const ValuesBucket& values, const AbsRdbPredicates& predicates)
 {
     return Update(
         changedRows, predicates.GetTableName(), values, predicates.GetWhereClause(), predicates.GetBindArgs());
 }
 
-int RdbStoreImpl::UpdateWithConflictResolution(int &changedRows, const std::string &table, const ValuesBucket &values,
-    const std::string &whereClause, const std::vector<std::string> &whereArgs, ConflictResolution conflictResolution)
+int RdbStoreImpl::UpdateWithConflictResolution(int& changedRows, const std::string& table, const ValuesBucket& values,
+    const std::string& whereClause, const std::vector<std::string>& whereArgs, ConflictResolution conflictResolution)
 {
     std::vector<ValueObject> bindArgs;
     std::for_each(
-        whereArgs.begin(), whereArgs.end(), [&bindArgs](const auto &it) { bindArgs.push_back(ValueObject(it)); });
-    return UpdateWithConflictResolutionEntry(
-        changedRows, table, values, whereClause, bindArgs, conflictResolution);
+        whereArgs.begin(), whereArgs.end(), [&bindArgs](const auto& it) { bindArgs.push_back(ValueObject(it)); });
+    return UpdateWithConflictResolutionEntry(changedRows, table, values, whereClause, bindArgs, conflictResolution);
 }
 
-int RdbStoreImpl::UpdateWithConflictResolution(int &changedRows, const std::string &table, const ValuesBucket &values,
-    const std::string &whereClause, const std::vector<ValueObject> &bindArgs, ConflictResolution conflictResolution)
+int RdbStoreImpl::UpdateWithConflictResolution(int& changedRows, const std::string& table, const ValuesBucket& values,
+    const std::string& whereClause, const std::vector<ValueObject>& bindArgs, ConflictResolution conflictResolution)
 {
     SqlStatistic sqlStatistic("", SqlStatistic::Step::STEP_TOTAL);
     return UpdateWithConflictResolutionEntry(changedRows, table, values, whereClause, bindArgs, conflictResolution);
 }
 
-int RdbStoreImpl::UpdateWithConflictResolutionEntry(int &changedRows, const std::string &table,
-    const ValuesBucket &values, const std::string &whereClause, const std::vector<ValueObject> &bindArgs,
+int RdbStoreImpl::UpdateWithConflictResolutionEntry(int& changedRows, const std::string& table,
+    const ValuesBucket& values, const std::string& whereClause, const std::vector<ValueObject>& bindArgs,
     ConflictResolution conflictResolution)
 {
     SqlStatistic sqlStatistic("", SqlStatistic::Step::STEP_TOTAL);
@@ -621,8 +620,8 @@ int RdbStoreImpl::UpdateWithConflictResolutionEntry(int &changedRows, const std:
     std::vector<ValueObject> tmpBindArgs;
     size_t tmpBindSize = values.values_.size() + bindArgs.size();
     tmpBindArgs.reserve(tmpBindSize);
-    const char *split = "";
-    for (auto &[key, val] : values.values_) {
+    const char* split = "";
+    for (auto& [key, val] : values.values_) {
         sql.append(split);
         if (val.GetType() == ValueObject::TYPE_ASSETS) {
             sql.append(key).append("=merge_assets(").append(key).append(", ?)"); // columnName
@@ -651,24 +650,24 @@ int RdbStoreImpl::UpdateWithConflictResolutionEntry(int &changedRows, const std:
     return errCode;
 }
 
-int RdbStoreImpl::Delete(int &deletedRows, const AbsRdbPredicates &predicates)
+int RdbStoreImpl::Delete(int& deletedRows, const AbsRdbPredicates& predicates)
 {
     SqlStatistic sqlStatistic("", SqlStatistic::Step::STEP_TOTAL);
     return Delete(deletedRows, predicates.GetTableName(), predicates.GetWhereClause(), predicates.GetBindArgs());
 }
 
-int RdbStoreImpl::Delete(int &deletedRows, const std::string &table, const std::string &whereClause,
-    const std::vector<std::string> &whereArgs)
+int RdbStoreImpl::Delete(int& deletedRows, const std::string& table, const std::string& whereClause,
+    const std::vector<std::string>& whereArgs)
 {
     SqlStatistic sqlStatistic("", SqlStatistic::Step::STEP_TOTAL);
     std::vector<ValueObject> bindArgs;
     std::for_each(
-        whereArgs.begin(), whereArgs.end(), [&bindArgs](const auto &it) { bindArgs.push_back(ValueObject(it)); });
+        whereArgs.begin(), whereArgs.end(), [&bindArgs](const auto& it) { bindArgs.push_back(ValueObject(it)); });
     return Delete(deletedRows, table, whereClause, bindArgs);
 }
 
-int RdbStoreImpl::Delete(int &deletedRows, const std::string &table, const std::string &whereClause,
-    const std::vector<ValueObject> &bindArgs)
+int RdbStoreImpl::Delete(int& deletedRows, const std::string& table, const std::string& whereClause,
+    const std::vector<ValueObject>& bindArgs)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     if ((config_.GetRoleType() == VISITOR) || (config_.GetDBType() == DB_VECTOR) || (config_.IsReadOnly())) {
@@ -694,7 +693,7 @@ int RdbStoreImpl::Delete(int &deletedRows, const std::string &table, const std::
 }
 
 std::shared_ptr<ResultSet> RdbStoreImpl::QueryByStep(
-    const AbsRdbPredicates &predicates, const std::vector<std::string> &columns)
+    const AbsRdbPredicates& predicates, const std::vector<std::string>& columns)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     std::string sql;
@@ -710,7 +709,7 @@ std::shared_ptr<ResultSet> RdbStoreImpl::QueryByStep(
 
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
 std::shared_ptr<AbsSharedResultSet> RdbStoreImpl::Query(
-    const AbsRdbPredicates &predicates, const std::vector<std::string> &columns)
+    const AbsRdbPredicates& predicates, const std::vector<std::string>& columns)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     if (config_.GetDBType() == DB_VECTOR) {
@@ -729,7 +728,7 @@ std::shared_ptr<AbsSharedResultSet> RdbStoreImpl::Query(
 }
 
 std::pair<int32_t, std::shared_ptr<ResultSet>> RdbStoreImpl::QuerySharingResource(
-    const AbsRdbPredicates &predicates, const std::vector<std::string> &columns)
+    const AbsRdbPredicates& predicates, const std::vector<std::string>& columns)
 {
     if (config_.GetDBType() == DB_VECTOR) {
         return { E_NOT_SUPPORT, nullptr };
@@ -746,8 +745,8 @@ std::pair<int32_t, std::shared_ptr<ResultSet>> RdbStoreImpl::QuerySharingResourc
     return { status, resultSet };
 }
 
-std::shared_ptr<ResultSet> RdbStoreImpl::RemoteQuery(const std::string &device,
-    const AbsRdbPredicates &predicates, const std::vector<std::string> &columns, int &errCode)
+std::shared_ptr<ResultSet> RdbStoreImpl::RemoteQuery(const std::string& device, const AbsRdbPredicates& predicates,
+    const std::vector<std::string>& columns, int& errCode)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     if (config_.GetDBType() == DB_VECTOR) {
@@ -770,10 +769,10 @@ std::shared_ptr<ResultSet> RdbStoreImpl::RemoteQuery(const std::string &device,
     return resultSet;
 }
 
-std::shared_ptr<AbsSharedResultSet> RdbStoreImpl::Query(int &errCode, bool distinct,
-    const std::string &table, const std::vector<std::string> &columns,
-    const std::string &whereClause, const std::vector<ValueObject> &bindArgs, const std::string &groupBy,
-    const std::string &indexName, const std::string &orderBy, const int &limit, const int &offset)
+std::shared_ptr<AbsSharedResultSet> RdbStoreImpl::Query(int& errCode, bool distinct, const std::string& table,
+    const std::vector<std::string>& columns, const std::string& whereClause, const std::vector<ValueObject>& bindArgs,
+    const std::string& groupBy, const std::string& indexName, const std::string& orderBy, const int& limit,
+    const int& offset)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     std::string sql;
@@ -787,20 +786,20 @@ std::shared_ptr<AbsSharedResultSet> RdbStoreImpl::Query(int &errCode, bool disti
     return resultSet;
 }
 
-std::shared_ptr<AbsSharedResultSet> RdbStoreImpl::QuerySql(const std::string &sql,
-    const std::vector<std::string> &sqlArgs)
+std::shared_ptr<AbsSharedResultSet> RdbStoreImpl::QuerySql(
+    const std::string& sql, const std::vector<std::string>& sqlArgs)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     if (config_.GetDBType() == DB_VECTOR) {
         return nullptr;
     }
     std::vector<ValueObject> bindArgs;
-    std::for_each(sqlArgs.begin(), sqlArgs.end(), [&bindArgs](const auto &it) { bindArgs.push_back(ValueObject(it)); });
+    std::for_each(sqlArgs.begin(), sqlArgs.end(), [&bindArgs](const auto& it) { bindArgs.push_back(ValueObject(it)); });
     return std::make_shared<SqliteSharedResultSet>(connectionPool_, path_, sql, bindArgs);
 }
 
-std::shared_ptr<AbsSharedResultSet> RdbStoreImpl::QuerySql(const std::string &sql,
-    const std::vector<ValueObject> &bindArgs)
+std::shared_ptr<AbsSharedResultSet> RdbStoreImpl::QuerySql(
+    const std::string& sql, const std::vector<ValueObject>& bindArgs)
 {
     SqlStatistic sqlStatistic("", SqlStatistic::Step::STEP_TOTAL);
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
@@ -825,7 +824,7 @@ void RdbStoreImpl::NotifyDataChange()
 
 #if defined(WINDOWS_PLATFORM) || defined(MAC_PLATFORM) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
 std::shared_ptr<ResultSet> RdbStoreImpl::Query(
-    const AbsRdbPredicates &predicates, const std::vector<std::string> &columns)
+    const AbsRdbPredicates& predicates, const std::vector<std::string>& columns)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     LOG_DEBUG("RdbStoreImpl::Query on called.");
@@ -834,7 +833,7 @@ std::shared_ptr<ResultSet> RdbStoreImpl::Query(
 }
 #endif
 
-int RdbStoreImpl::Count(int64_t &outValue, const AbsRdbPredicates &predicates)
+int RdbStoreImpl::Count(int64_t& outValue, const AbsRdbPredicates& predicates)
 {
     if (config_.GetDBType() == DB_VECTOR) {
         return E_NOT_SUPPORT;
@@ -843,12 +842,12 @@ int RdbStoreImpl::Count(int64_t &outValue, const AbsRdbPredicates &predicates)
     return ExecuteAndGetLong(outValue, sql, predicates.GetBindArgs());
 }
 
-int RdbStoreImpl::ExecuteSql(const std::string &sql, const std::vector<ValueObject> &bindArgs)
+int RdbStoreImpl::ExecuteSql(const std::string& sql, const std::vector<ValueObject>& bindArgs)
 {
     return ExecuteSqlEntry(sql, bindArgs);
 }
 
-int RdbStoreImpl::ExecuteSqlEntry(const std::string &sql, const std::vector<ValueObject> &bindArgs)
+int RdbStoreImpl::ExecuteSqlEntry(const std::string& sql, const std::vector<ValueObject>& bindArgs)
 {
     SqlStatistic sqlStatistic("", SqlStatistic::Step::STEP_TOTAL);
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
@@ -877,7 +876,7 @@ int RdbStoreImpl::ExecuteSqlEntry(const std::string &sql, const std::vector<Valu
         statement = nullptr;
         if (vSchema_ < static_cast<int64_t>(version)) {
             LOG_INFO("db:%{public}s exe DDL schema<%{public}" PRIi64 "->%{public}" PRIi64 "> sql:%{public}s.",
-                     name_.c_str(), vSchema_, static_cast<int64_t>(version), sql.c_str());
+                name_.c_str(), vSchema_, static_cast<int64_t>(version), sql.c_str());
             vSchema_ = version;
             errCode = connectionPool_->RestartReaders();
         }
@@ -889,14 +888,14 @@ int RdbStoreImpl::ExecuteSqlEntry(const std::string &sql, const std::vector<Valu
     return errCode;
 }
 
-std::pair<int32_t, ValueObject> RdbStoreImpl::Execute(const std::string &sql, const std::vector<ValueObject> &bindArgs,
-    int64_t trxId)
+std::pair<int32_t, ValueObject> RdbStoreImpl::Execute(
+    const std::string& sql, const std::vector<ValueObject>& bindArgs, int64_t trxId)
 {
     return ExecuteEntry(sql, bindArgs, trxId);
 }
 
-std::pair<int32_t, ValueObject> RdbStoreImpl::HandleDifferentSqlTypes(std::shared_ptr<Statement> statement,
-    const std::string &sql, const ValueObject &object, int sqlType)
+std::pair<int32_t, ValueObject> RdbStoreImpl::HandleDifferentSqlTypes(
+    std::shared_ptr<Statement> statement, const std::string& sql, const ValueObject& object, int sqlType)
 {
     int32_t errCode = E_OK;
     if (sqlType == SqliteUtils::STATEMENT_INSERT) {
@@ -926,7 +925,7 @@ std::pair<int32_t, ValueObject> RdbStoreImpl::HandleDifferentSqlTypes(std::share
         auto [err, version] = statement->ExecuteForValue();
         if (vSchema_ < static_cast<int64_t>(version)) {
             LOG_INFO("db:%{public}s exe DDL schema<%{public}" PRIi64 "->%{public}" PRIi64 "> sql:%{public}s.",
-                     name_.c_str(), vSchema_, static_cast<int64_t>(version), sql.c_str());
+                name_.c_str(), vSchema_, static_cast<int64_t>(version), sql.c_str());
             vSchema_ = version;
             errCode = connectionPool_->RestartReaders();
         }
@@ -934,8 +933,8 @@ std::pair<int32_t, ValueObject> RdbStoreImpl::HandleDifferentSqlTypes(std::share
     return { errCode, object };
 }
 
-std::pair<int32_t, ValueObject> RdbStoreImpl::ExecuteEntry(const std::string &sql,
-    const std::vector<ValueObject> &bindArgs, int64_t trxId)
+std::pair<int32_t, ValueObject> RdbStoreImpl::ExecuteEntry(
+    const std::string& sql, const std::vector<ValueObject>& bindArgs, int64_t trxId)
 {
     ValueObject object;
     if (config_.IsReadOnly()) {
@@ -976,7 +975,7 @@ std::pair<int32_t, ValueObject> RdbStoreImpl::ExecuteEntry(const std::string &sq
     return HandleDifferentSqlTypes(statement, sql, object, sqlType);
 }
 
-int RdbStoreImpl::ExecuteAndGetLong(int64_t &outValue, const std::string &sql, const std::vector<ValueObject> &bindArgs)
+int RdbStoreImpl::ExecuteAndGetLong(int64_t& outValue, const std::string& sql, const std::vector<ValueObject>& bindArgs)
 {
     if (config_.GetDBType() == DB_VECTOR) {
         return E_NOT_SUPPORT;
@@ -994,7 +993,7 @@ int RdbStoreImpl::ExecuteAndGetLong(int64_t &outValue, const std::string &sql, c
 }
 
 int RdbStoreImpl::ExecuteAndGetString(
-    std::string &outValue, const std::string &sql, const std::vector<ValueObject> &bindArgs)
+    std::string& outValue, const std::string& sql, const std::vector<ValueObject>& bindArgs)
 {
     if (config_.GetDBType() == DB_VECTOR) {
         return E_NOT_SUPPORT;
@@ -1012,8 +1011,8 @@ int RdbStoreImpl::ExecuteAndGetString(
     return errCode;
 }
 
-int RdbStoreImpl::ExecuteForLastInsertedRowId(int64_t &outValue, const std::string &sql,
-    const std::vector<ValueObject> &bindArgs)
+int RdbStoreImpl::ExecuteForLastInsertedRowId(
+    int64_t& outValue, const std::string& sql, const std::vector<ValueObject>& bindArgs)
 {
     if ((config_.GetRoleType() == VISITOR) || (config_.GetDBType() == DB_VECTOR) || (config_.IsReadOnly())) {
         return E_NOT_SUPPORT;
@@ -1030,8 +1029,8 @@ int RdbStoreImpl::ExecuteForLastInsertedRowId(int64_t &outValue, const std::stri
     return E_OK;
 }
 
-int RdbStoreImpl::ExecuteForChangedRowCount(int64_t &outValue, const std::string &sql,
-    const std::vector<ValueObject> &bindArgs)
+int RdbStoreImpl::ExecuteForChangedRowCount(
+    int64_t& outValue, const std::string& sql, const std::vector<ValueObject>& bindArgs)
 {
     if ((config_.GetRoleType() == VISITOR) || (config_.GetDBType() == DB_VECTOR) || (config_.IsReadOnly())) {
         return E_NOT_SUPPORT;
@@ -1048,7 +1047,7 @@ int RdbStoreImpl::ExecuteForChangedRowCount(int64_t &outValue, const std::string
     return E_OK;
 }
 
-int RdbStoreImpl::GetDataBasePath(const std::string &databasePath, std::string &backupFilePath)
+int RdbStoreImpl::GetDataBasePath(const std::string& databasePath, std::string& backupFilePath)
 {
     if (databasePath.empty()) {
         LOG_ERROR("Empty databasePath.");
@@ -1076,7 +1075,7 @@ int RdbStoreImpl::GetDataBasePath(const std::string &databasePath, std::string &
     return E_OK;
 }
 
-int RdbStoreImpl::GetSlaveName(const std::string &path, std::string &backupFilePath)
+int RdbStoreImpl::GetSlaveName(const std::string& path, std::string& backupFilePath)
 {
     std::string suffix(".db");
     std::string slaveSuffix("_slave.db");
@@ -1089,7 +1088,7 @@ int RdbStoreImpl::GetSlaveName(const std::string &path, std::string &backupFileP
     return E_OK;
 }
 
-int RdbStoreImpl::ExecuteSqlInner(const std::string &sql, const std::vector<ValueObject> &bindArgs)
+int RdbStoreImpl::ExecuteSqlInner(const std::string& sql, const std::vector<ValueObject>& bindArgs)
 {
     auto [errCode, statement] = BeginExecuteSql(sql);
     if (statement == nullptr) {
@@ -1106,7 +1105,7 @@ int RdbStoreImpl::ExecuteSqlInner(const std::string &sql, const std::vector<Valu
 /**
  * Backup a database from a specified encrypted or unencrypted database file.
  */
-int RdbStoreImpl::Backup(const std::string &databasePath, const std::vector<uint8_t> &destEncryptKey)
+int RdbStoreImpl::Backup(const std::string& databasePath, const std::vector<uint8_t>& destEncryptKey)
 {
     LOG_INFO("Backup db: %{public}s.", config_.GetName().c_str());
     if ((config_.GetRoleType() == VISITOR)) {
@@ -1155,7 +1154,7 @@ int RdbStoreImpl::Backup(const std::string &databasePath, const std::vector<uint
 /**
  * Backup a database from a specified encrypted or unencrypted database file.
  */
-int RdbStoreImpl::InnerBackup(const std::string &databasePath, const std::vector<uint8_t> &destEncryptKey)
+int RdbStoreImpl::InnerBackup(const std::string& databasePath, const std::vector<uint8_t>& destEncryptKey)
 {
     if (config_.GetRoleType() == VISITOR) {
         return E_NOT_SUPPORT;
@@ -1238,7 +1237,7 @@ bool RdbStoreImpl::IsHoldingConnection()
 }
 
 int RdbStoreImpl::AttachInner(
-    const std::string &attachName, const std::string &dbPath, const std::vector<uint8_t> &key, int32_t waitTime)
+    const std::string& attachName, const std::string& dbPath, const std::vector<uint8_t>& key, int32_t waitTime)
 {
     auto [conn, readers] = connectionPool_->AcquireAll(waitTime);
     if (conn == nullptr) {
@@ -1288,11 +1287,11 @@ int RdbStoreImpl::AttachInner(
  * Attaches a database.
  */
 std::pair<int32_t, int32_t> RdbStoreImpl::Attach(
-    const RdbStoreConfig &config, const std::string &attachName, int32_t waitTime)
+    const RdbStoreConfig& config, const std::string& attachName, int32_t waitTime)
 {
     if ((config_.GetRoleType() == VISITOR) || (config_.GetDBType() == DB_VECTOR) || (config_.IsReadOnly()) ||
         config_.GetHaMode() != HAMode::SINGLE) {
-        return {E_NOT_SUPPORT, 0};
+        return { E_NOT_SUPPORT, 0 };
     }
     std::string dbPath;
     int err = SqliteGlobalConfig::GetDbPath(config, dbPath);
@@ -1335,7 +1334,7 @@ std::pair<int32_t, int32_t> RdbStoreImpl::Attach(
     return { E_OK, attachedInfo_.Size() };
 }
 
-std::pair<int32_t, int32_t> RdbStoreImpl::Detach(const std::string &attachName, int32_t waitTime)
+std::pair<int32_t, int32_t> RdbStoreImpl::Detach(const std::string& attachName, int32_t waitTime)
 {
     if ((config_.GetRoleType() == VISITOR) || (config_.GetDBType() == DB_VECTOR) || (config_.IsReadOnly())) {
         return { E_NOT_SUPPORT, 0 };
@@ -1379,7 +1378,7 @@ std::pair<int32_t, int32_t> RdbStoreImpl::Detach(const std::string &attachName, 
 /**
  * Obtains the database version.
  */
-int RdbStoreImpl::GetVersion(int &version)
+int RdbStoreImpl::GetVersion(int& version)
 {
     bool isRead = (config_.IsReadOnly()) || (config_.GetRoleType() == VISITOR);
     auto [errCode, statement] = GetStatement(GlobalExpr::PRAGMA_VERSION, isRead);
@@ -1429,8 +1428,8 @@ int RdbStoreImpl::BeginTransaction()
     }
     errCode = statement->Execute();
     if (errCode != E_OK) {
-        LOG_ERROR("transaction id: %{public}zu, storeName: %{public}s, errCode: %{public}d",
-            transactionId, name_.c_str(), errCode);
+        LOG_ERROR("transaction id: %{public}zu, storeName: %{public}s, errCode: %{public}d", transactionId,
+            name_.c_str(), errCode);
 
         return errCode;
     }
@@ -1438,8 +1437,8 @@ int RdbStoreImpl::BeginTransaction()
     connectionPool_->GetTransactionStack().push(transaction);
     // 1 means the number of transactions in process
     if (transactionId > 1) {
-        LOG_WARN("transaction id: %{public}zu, storeName: %{public}s, errCode: %{public}d",
-            transactionId, name_.c_str(), errCode);
+        LOG_WARN("transaction id: %{public}zu, storeName: %{public}s, errCode: %{public}d", transactionId,
+            name_.c_str(), errCode);
     }
 
     return E_OK;
@@ -1449,7 +1448,7 @@ std::pair<int, int64_t> RdbStoreImpl::BeginTrans()
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     if (!config_.IsVector() || config_.IsReadOnly()) {
-        return {E_NOT_SUPPORT, 0};
+        return { E_NOT_SUPPORT, 0 };
     }
 
     auto time = static_cast<uint64_t>(duration_cast<milliseconds>(system_clock::now().time_since_epoch()).count());
@@ -1457,7 +1456,7 @@ std::pair<int, int64_t> RdbStoreImpl::BeginTrans()
     auto [errCode, connection] = connectionPool_->CreateConnection(false);
     if (connection == nullptr) {
         LOG_ERROR("Get null connection, storeName: %{public}s time:%{public}" PRIu64 ".", name_.c_str(), time);
-        return {errCode, 0};
+        return { errCode, 0 };
     }
     tmpTrxId = newTrxId_.fetch_add(1);
     trxConnMap_.Insert(tmpTrxId, connection);
@@ -1465,12 +1464,12 @@ std::pair<int, int64_t> RdbStoreImpl::BeginTrans()
     if (errCode != E_OK) {
         trxConnMap_.Erase(tmpTrxId);
     }
-    return {errCode, tmpTrxId};
+    return { errCode, tmpTrxId };
 }
 
 /**
-* Begins a transaction in EXCLUSIVE mode.
-*/
+ * Begins a transaction in EXCLUSIVE mode.
+ */
 int RdbStoreImpl::RollBack()
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
@@ -1501,14 +1500,14 @@ int RdbStoreImpl::RollBack()
     }
     // 1 means the number of transactions in process
     if (transactionId > 1) {
-        LOG_WARN("transaction id: %{public}zu, storeName: %{public}s, errCode: %{public}d",
-            transactionId, name_.c_str(), errCode);
+        LOG_WARN("transaction id: %{public}zu, storeName: %{public}s, errCode: %{public}d", transactionId,
+            name_.c_str(), errCode);
     }
     return E_OK;
 }
 
-int RdbStoreImpl::ExecuteByTrxId(const std::string &sql, int64_t trxId, bool closeConnAfterExecute,
-    const std::vector<ValueObject> &bindArgs)
+int RdbStoreImpl::ExecuteByTrxId(
+    const std::string& sql, int64_t trxId, bool closeConnAfterExecute, const std::vector<ValueObject>& bindArgs)
 {
     if ((!config_.IsVector()) || (config_.IsReadOnly())) {
         return E_NOT_SUPPORT;
@@ -1534,8 +1533,7 @@ int RdbStoreImpl::ExecuteByTrxId(const std::string &sql, int64_t trxId, bool clo
     }
     ret = statement->Execute(bindArgs);
     if (ret != E_OK) {
-        LOG_ERROR(
-            "transaction id: %{public}" PRIu64 ", storeName: %{public}s, errCode: %{public}d" PRIu64, trxId,
+        LOG_ERROR("transaction id: %{public}" PRIu64 ", storeName: %{public}s, errCode: %{public}d" PRIu64, trxId,
             name_.c_str(), ret);
         trxConnMap_.Erase(trxId);
         return ret;
@@ -1553,8 +1551,8 @@ int RdbStoreImpl::RollBack(int64_t trxId)
 }
 
 /**
-* Begins a transaction in EXCLUSIVE mode.
-*/
+ * Begins a transaction in EXCLUSIVE mode.
+ */
 int RdbStoreImpl::Commit()
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
@@ -1570,8 +1568,8 @@ int RdbStoreImpl::Commit()
     BaseTransaction transaction = connectionPool_->GetTransactionStack().top();
     std::string sqlStr = transaction.GetCommitStr();
     if (sqlStr.size() <= 1) {
-        LOG_WARN("id: %{public}zu, storeName: %{public}s, sql: %{public}s",
-            transactionId, name_.c_str(), sqlStr.c_str());
+        LOG_WARN(
+            "id: %{public}zu, storeName: %{public}s, sql: %{public}s", transactionId, name_.c_str(), sqlStr.c_str());
         connectionPool_->GetTransactionStack().pop();
         return E_OK;
     }
@@ -1604,7 +1602,7 @@ bool RdbStoreImpl::IsInTransaction()
     return connectionPool_->IsInTransaction();
 }
 
-int RdbStoreImpl::CheckAttach(const std::string &sql)
+int RdbStoreImpl::CheckAttach(const std::string& sql)
 {
     size_t index = sql.find_first_not_of(' ');
     if (index == std::string::npos) {
@@ -1668,7 +1666,7 @@ std::string RdbStoreImpl::GetName()
     return name_;
 }
 
-void RdbStoreImpl::DoCloudSync(const std::string &table)
+void RdbStoreImpl::DoCloudSync(const std::string& table)
 {
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
     {
@@ -1721,7 +1719,7 @@ std::string RdbStoreImpl::GetFileType()
 /**
  * Sets the database locale.
  */
-int RdbStoreImpl::ConfigLocale(const std::string &localeStr)
+int RdbStoreImpl::ConfigLocale(const std::string& localeStr)
 {
     if (!isOpen_) {
         LOG_ERROR("The connection pool has been closed.");
@@ -1735,7 +1733,7 @@ int RdbStoreImpl::ConfigLocale(const std::string &localeStr)
     return connectionPool_->ConfigLocale(localeStr);
 }
 
-int RdbStoreImpl::GetDestPath(const std::string &backupPath, std::string &destPath)
+int RdbStoreImpl::GetDestPath(const std::string& backupPath, std::string& destPath)
 {
     int ret = GetDataBasePath(backupPath, destPath);
     if (ret != E_OK) {
@@ -1758,7 +1756,7 @@ int RdbStoreImpl::GetDestPath(const std::string &backupPath, std::string &destPa
     return E_OK;
 }
 
-int RdbStoreImpl::Restore(const std::string &backupPath, const std::vector<uint8_t> &newKey)
+int RdbStoreImpl::Restore(const std::string& backupPath, const std::vector<uint8_t>& newKey)
 {
     LOG_INFO("Restore db: %{public}s.", config_.GetName().c_str());
     if (config_.IsReadOnly()) {
@@ -1831,24 +1829,23 @@ void RdbStoreImpl::ReportDbRestoreSuccessEvent()
 /**
  * Queries data in the database based on specified conditions.
  */
-std::shared_ptr<ResultSet> RdbStoreImpl::QueryByStep(const std::string &sql,
-    const std::vector<std::string> &sqlArgs)
+std::shared_ptr<ResultSet> RdbStoreImpl::QueryByStep(const std::string& sql, const std::vector<std::string>& sqlArgs)
 {
     SqlStatistic sqlStatistic("", SqlStatistic::Step::STEP_TOTAL);
     std::vector<ValueObject> bindArgs;
-    std::for_each(sqlArgs.begin(), sqlArgs.end(), [&bindArgs](const auto &it) { bindArgs.push_back(ValueObject(it)); });
+    std::for_each(sqlArgs.begin(), sqlArgs.end(), [&bindArgs](const auto& it) { bindArgs.push_back(ValueObject(it)); });
     return std::make_shared<StepResultSet>(connectionPool_, sql, bindArgs);
 }
 
-std::shared_ptr<ResultSet> RdbStoreImpl::QueryByStep(const std::string &sql, const std::vector<ValueObject> &args)
+std::shared_ptr<ResultSet> RdbStoreImpl::QueryByStep(const std::string& sql, const std::vector<ValueObject>& args)
 {
     SqlStatistic sqlStatistic("", SqlStatistic::Step::STEP_TOTAL);
     return std::make_shared<StepResultSet>(connectionPool_, sql, args);
 }
 
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
-int RdbStoreImpl::SetDistributedTables(const std::vector<std::string> &tables, int32_t type,
-    const DistributedRdb::DistributedConfig &distributedConfig)
+int RdbStoreImpl::SetDistributedTables(
+    const std::vector<std::string>& tables, int32_t type, const DistributedRdb::DistributedConfig& distributedConfig)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     if (config_.GetDBType() == DB_VECTOR || config_.IsReadOnly()) {
@@ -1886,14 +1883,14 @@ int RdbStoreImpl::SetDistributedTables(const std::vector<std::string> &tables, i
     return E_OK;
 }
 
-std::string RdbStoreImpl::ObtainDistributedTableName(const std::string &device, const std::string &table, int &errCode)
+std::string RdbStoreImpl::ObtainDistributedTableName(const std::string& device, const std::string& table, int& errCode)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     if (config_.GetDBType() == DB_VECTOR) {
         return "";
     }
     std::string uuid;
-    DeviceManagerAdaptor::RdbDeviceManagerAdaptor &deviceManager =
+    DeviceManagerAdaptor::RdbDeviceManagerAdaptor& deviceManager =
         DeviceManagerAdaptor::RdbDeviceManagerAdaptor::GetInstance(syncerParam_.bundleName_);
     errCode = deviceManager.GetEncryptedUuidByNetworkId(device, uuid);
     if (errCode != E_OK) {
@@ -1901,22 +1898,20 @@ std::string RdbStoreImpl::ObtainDistributedTableName(const std::string &device, 
         return "";
     }
 
-    auto translateCall = [uuid](const std::string &oriDevId, const DistributedDB::StoreInfo &info) {
-        return uuid;
-    };
+    auto translateCall = [uuid](const std::string& oriDevId, const DistributedDB::StoreInfo& info) { return uuid; };
     DistributedDB::RuntimeConfig::SetTranslateToDeviceIdCallback(translateCall);
 
     return DistributedDB::RelationalStoreManager::GetDistributedTableName(uuid, table);
 }
 
-int RdbStoreImpl::Sync(const SyncOption &option, const AbsRdbPredicates &predicate, const AsyncBrief &callback)
+int RdbStoreImpl::Sync(const SyncOption& option, const AbsRdbPredicates& predicate, const AsyncBrief& callback)
 {
     if (config_.GetDBType() == DB_VECTOR) {
         return E_NOT_SUPPORT;
     }
-    return Sync(option, predicate, [callback](Details &&details) {
+    return Sync(option, predicate, [callback](Details&& details) {
         Briefs briefs;
-        for (auto &[key, value] : details) {
+        for (auto& [key, value] : details) {
             briefs.insert_or_assign(key, value.code);
         }
         if (callback != nullptr) {
@@ -1925,12 +1920,12 @@ int RdbStoreImpl::Sync(const SyncOption &option, const AbsRdbPredicates &predica
     });
 }
 
-int RdbStoreImpl::Sync(const SyncOption &option, const std::vector<std::string> &tables, const AsyncDetail &async)
+int RdbStoreImpl::Sync(const SyncOption& option, const std::vector<std::string>& tables, const AsyncDetail& async)
 {
     return Sync(option, AbsRdbPredicates(tables), async);
 }
 
-int RdbStoreImpl::Sync(const SyncOption &option, const AbsRdbPredicates &predicate, const AsyncDetail &async)
+int RdbStoreImpl::Sync(const SyncOption& option, const AbsRdbPredicates& predicate, const AsyncDetail& async)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     DistributedRdb::RdbService::Option rdbOption;
@@ -1941,16 +1936,16 @@ int RdbStoreImpl::Sync(const SyncOption &option, const AbsRdbPredicates &predica
     return ret;
 }
 
-int RdbStoreImpl::InnerSync(const DistributedRdb::RdbService::Option &option,
-    const DistributedRdb::PredicatesMemo &predicates, const RdbStore::AsyncDetail &async)
+int RdbStoreImpl::InnerSync(const DistributedRdb::RdbService::Option& option,
+    const DistributedRdb::PredicatesMemo& predicates, const RdbStore::AsyncDetail& async)
 {
     auto [errCode, service] = DistributedRdb::RdbManagerImpl::GetInstance().GetRdbService(syncerParam_);
     if (errCode == E_NOT_SUPPORT) {
         return errCode;
     }
     if (errCode != E_OK) {
-        LOG_ERROR("GetRdbService is failed, err is %{public}d, bundleName is %{public}s.",
-            errCode, syncerParam_.bundleName_.c_str());
+        LOG_ERROR("GetRdbService is failed, err is %{public}d, bundleName is %{public}s.", errCode,
+            syncerParam_.bundleName_.c_str());
         return errCode;
     }
     errCode = service->Sync(syncerParam_, option, predicates, async);
@@ -1961,7 +1956,7 @@ int RdbStoreImpl::InnerSync(const DistributedRdb::RdbService::Option &option,
     return E_OK;
 }
 
-Uri RdbStoreImpl::GetUri(const std::string &event)
+Uri RdbStoreImpl::GetUri(const std::string& event)
 {
     std::string rdbUri;
     if (config_.GetDataGroupId().empty()) {
@@ -1972,11 +1967,11 @@ Uri RdbStoreImpl::GetUri(const std::string &event)
     return Uri(rdbUri);
 }
 
-int RdbStoreImpl::SubscribeLocal(const SubscribeOption& option, RdbStoreObserver *observer)
+int RdbStoreImpl::SubscribeLocal(const SubscribeOption& option, RdbStoreObserver* observer)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     localObservers_.try_emplace(option.event);
-    auto &list = localObservers_.find(option.event)->second;
+    auto& list = localObservers_.find(option.event)->second;
     for (auto it = list.begin(); it != list.end(); it++) {
         if ((*it)->getObserver() == observer) {
             LOG_ERROR("duplicate subscribe.");
@@ -1988,11 +1983,11 @@ int RdbStoreImpl::SubscribeLocal(const SubscribeOption& option, RdbStoreObserver
     return E_OK;
 }
 
-int RdbStoreImpl::SubscribeLocalShared(const SubscribeOption& option, RdbStoreObserver *observer)
+int RdbStoreImpl::SubscribeLocalShared(const SubscribeOption& option, RdbStoreObserver* observer)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     localSharedObservers_.try_emplace(option.event);
-    auto &list = localSharedObservers_.find(option.event)->second;
+    auto& list = localSharedObservers_.find(option.event)->second;
     for (auto it = list.begin(); it != list.end(); it++) {
         if ((*it)->getObserver() == observer) {
             LOG_ERROR("duplicate subscribe.");
@@ -2015,8 +2010,8 @@ int RdbStoreImpl::SubscribeLocalShared(const SubscribeOption& option, RdbStoreOb
     return E_OK;
 }
 
-int32_t RdbStoreImpl::SubscribeLocalDetail(const SubscribeOption &option,
-    const std::shared_ptr<RdbStoreObserver> &observer)
+int32_t RdbStoreImpl::SubscribeLocalDetail(
+    const SubscribeOption& option, const std::shared_ptr<RdbStoreObserver>& observer)
 {
     auto connection = connectionPool_->AcquireConnection(false);
     if (connection == nullptr) {
@@ -2030,7 +2025,7 @@ int32_t RdbStoreImpl::SubscribeLocalDetail(const SubscribeOption &option,
     return errCode;
 }
 
-int RdbStoreImpl::SubscribeRemote(const SubscribeOption& option, RdbStoreObserver *observer)
+int RdbStoreImpl::SubscribeRemote(const SubscribeOption& option, RdbStoreObserver* observer)
 {
     auto [errCode, service] = DistributedRdb::RdbManagerImpl::GetInstance().GetRdbService(syncerParam_);
     if (errCode != E_OK) {
@@ -2039,7 +2034,7 @@ int RdbStoreImpl::SubscribeRemote(const SubscribeOption& option, RdbStoreObserve
     return service->Subscribe(syncerParam_, option, observer);
 }
 
-int RdbStoreImpl::Subscribe(const SubscribeOption &option, RdbStoreObserver *observer)
+int RdbStoreImpl::Subscribe(const SubscribeOption& option, RdbStoreObserver* observer)
 {
     if (config_.GetDBType() == DB_VECTOR) {
         return E_NOT_SUPPORT;
@@ -2053,7 +2048,7 @@ int RdbStoreImpl::Subscribe(const SubscribeOption &option, RdbStoreObserver *obs
     return SubscribeRemote(option, observer);
 }
 
-int RdbStoreImpl::UnSubscribeLocal(const SubscribeOption& option, RdbStoreObserver *observer)
+int RdbStoreImpl::UnSubscribeLocal(const SubscribeOption& option, RdbStoreObserver* observer)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     auto obs = localObservers_.find(option.event);
@@ -2061,7 +2056,7 @@ int RdbStoreImpl::UnSubscribeLocal(const SubscribeOption& option, RdbStoreObserv
         return E_OK;
     }
 
-    auto &list = obs->second;
+    auto& list = obs->second;
     for (auto it = list.begin(); it != list.end(); it++) {
         if ((*it)->getObserver() == observer) {
             it = list.erase(it);
@@ -2087,7 +2082,7 @@ int RdbStoreImpl::UnSubscribeLocalAll(const SubscribeOption& option)
     return E_OK;
 }
 
-int RdbStoreImpl::UnSubscribeLocalShared(const SubscribeOption& option, RdbStoreObserver *observer)
+int RdbStoreImpl::UnSubscribeLocalShared(const SubscribeOption& option, RdbStoreObserver* observer)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     auto obs = localSharedObservers_.find(option.event);
@@ -2101,7 +2096,7 @@ int RdbStoreImpl::UnSubscribeLocalShared(const SubscribeOption& option, RdbStore
         return E_GET_DATAOBSMGRCLIENT_FAIL;
     }
 
-    auto &list = obs->second;
+    auto& list = obs->second;
     for (auto it = list.begin(); it != list.end(); it++) {
         if ((*it)->getObserver() == observer) {
             int32_t err = client->UnregisterObserver(GetUri(option.event), *it);
@@ -2133,7 +2128,7 @@ int RdbStoreImpl::UnSubscribeLocalSharedAll(const SubscribeOption& option)
         return E_GET_DATAOBSMGRCLIENT_FAIL;
     }
 
-    auto &list = obs->second;
+    auto& list = obs->second;
     auto it = list.begin();
     while (it != list.end()) {
         int32_t err = client->UnregisterObserver(GetUri(option.event), *it);
@@ -2148,8 +2143,8 @@ int RdbStoreImpl::UnSubscribeLocalSharedAll(const SubscribeOption& option)
     return E_OK;
 }
 
-int32_t RdbStoreImpl::UnsubscribeLocalDetail(const SubscribeOption& option,
-    const std::shared_ptr<RdbStoreObserver> &observer)
+int32_t RdbStoreImpl::UnsubscribeLocalDetail(
+    const SubscribeOption& option, const std::shared_ptr<RdbStoreObserver>& observer)
 {
     auto connection = connectionPool_->AcquireConnection(false);
     if (connection == nullptr) {
@@ -2163,7 +2158,7 @@ int32_t RdbStoreImpl::UnsubscribeLocalDetail(const SubscribeOption& option,
     return errCode;
 }
 
-int RdbStoreImpl::UnSubscribeRemote(const SubscribeOption& option, RdbStoreObserver *observer)
+int RdbStoreImpl::UnSubscribeRemote(const SubscribeOption& option, RdbStoreObserver* observer)
 {
     auto [errCode, service] = DistributedRdb::RdbManagerImpl::GetInstance().GetRdbService(syncerParam_);
     if (errCode != E_OK) {
@@ -2172,7 +2167,7 @@ int RdbStoreImpl::UnSubscribeRemote(const SubscribeOption& option, RdbStoreObser
     return service->UnSubscribe(syncerParam_, option, observer);
 }
 
-int RdbStoreImpl::UnSubscribe(const SubscribeOption &option, RdbStoreObserver *observer)
+int RdbStoreImpl::UnSubscribe(const SubscribeOption& option, RdbStoreObserver* observer)
 {
     if (config_.GetDBType() == DB_VECTOR) {
         return E_NOT_SUPPORT;
@@ -2189,7 +2184,7 @@ int RdbStoreImpl::UnSubscribe(const SubscribeOption &option, RdbStoreObserver *o
     return UnSubscribeRemote(option, observer);
 }
 
-int RdbStoreImpl::SubscribeObserver(const SubscribeOption& option, const std::shared_ptr<RdbStoreObserver> &observer)
+int RdbStoreImpl::SubscribeObserver(const SubscribeOption& option, const std::shared_ptr<RdbStoreObserver>& observer)
 {
     if (config_.GetDBType() == DB_VECTOR) {
         return E_NOT_SUPPORT;
@@ -2197,7 +2192,7 @@ int RdbStoreImpl::SubscribeObserver(const SubscribeOption& option, const std::sh
     return SubscribeLocalDetail(option, observer);
 }
 
-int RdbStoreImpl::UnsubscribeObserver(const SubscribeOption& option, const std::shared_ptr<RdbStoreObserver> &observer)
+int RdbStoreImpl::UnsubscribeObserver(const SubscribeOption& option, const std::shared_ptr<RdbStoreObserver>& observer)
 {
     if (config_.GetDBType() == DB_VECTOR) {
         return E_NOT_SUPPORT;
@@ -2205,7 +2200,7 @@ int RdbStoreImpl::UnsubscribeObserver(const SubscribeOption& option, const std::
     return UnsubscribeLocalDetail(option, observer);
 }
 
-int RdbStoreImpl::Notify(const std::string &event)
+int RdbStoreImpl::Notify(const std::string& event)
 {
     if (config_.GetDBType() == DB_VECTOR) {
         return E_NOT_SUPPORT;
@@ -2223,8 +2218,8 @@ int RdbStoreImpl::Notify(const std::string &event)
     std::lock_guard<std::mutex> lock(mutex_);
     auto obs = localObservers_.find(event);
     if (obs != localObservers_.end()) {
-        auto &list = obs->second;
-        for (auto &it : list) {
+        auto& list = obs->second;
+        for (auto& it : list) {
             it->OnChange();
         }
     }
@@ -2275,8 +2270,8 @@ void RdbStoreImpl::InitDelayNotifier()
         return;
     }
     delayNotifier_->SetExecutorPool(pool_);
-    delayNotifier_->SetTask([param = syncerParam_]
-        (const DistributedRdb::RdbChangedData& rdbChangedData, const RdbNotifyConfig& rdbNotifyConfig) -> int {
+    delayNotifier_->SetTask([param = syncerParam_](const DistributedRdb::RdbChangedData& rdbChangedData,
+                                const RdbNotifyConfig& rdbNotifyConfig) -> int {
         auto [errCode, service] = DistributedRdb::RdbManagerImpl::GetInstance().GetRdbService(param);
         if (errCode == E_NOT_SUPPORT) {
             return errCode;
@@ -2299,7 +2294,7 @@ int RdbStoreImpl::RegisterDataChangeCallback()
         return E_NOT_SUPPORT;
     }
     InitDelayNotifier();
-    auto callBack = [delayNotifier = delayNotifier_](const std::set<std::string> &tables) {
+    auto callBack = [delayNotifier = delayNotifier_](const std::set<std::string>& tables) {
         DistributedRdb::RdbChangedData rdbChangedData;
         for (const auto& table : tables) {
             rdbChangedData.tableData[table].isTrackedDataChange = true;
@@ -2315,9 +2310,9 @@ int RdbStoreImpl::RegisterDataChangeCallback()
     return connection->SubscribeTableChanges(callBack);
 }
 
-bool RdbStoreImpl::ColHasSpecificField(const std::vector<std::string> &columns)
+bool RdbStoreImpl::ColHasSpecificField(const std::vector<std::string>& columns)
 {
-    for (const std::string &column : columns) {
+    for (const std::string& column : columns) {
         if (column.find(SqliteUtils::REP) != std::string::npos) {
             return true;
         }
@@ -2325,7 +2320,7 @@ bool RdbStoreImpl::ColHasSpecificField(const std::vector<std::string> &columns)
     return false;
 }
 
-int RdbStoreImpl::GetHashKeyForLockRow(const AbsRdbPredicates &predicates, std::vector<std::vector<uint8_t>> &hashKeys)
+int RdbStoreImpl::GetHashKeyForLockRow(const AbsRdbPredicates& predicates, std::vector<std::vector<uint8_t>>& hashKeys)
 {
     std::string table = predicates.GetTableName();
     if (table.empty()) {
@@ -2364,7 +2359,7 @@ int RdbStoreImpl::GetHashKeyForLockRow(const AbsRdbPredicates &predicates, std::
     return E_OK;
 }
 
-int RdbStoreImpl::ModifyLockStatus(const AbsRdbPredicates &predicates, bool isLock)
+int RdbStoreImpl::ModifyLockStatus(const AbsRdbPredicates& predicates, bool isLock)
 {
     std::vector<std::vector<uint8_t>> hashKeys;
     int ret = GetHashKeyForLockRow(predicates, hashKeys);
@@ -2421,7 +2416,7 @@ int32_t RdbStoreImpl::UnlockCloudContainer()
     }
     if (errCode != E_OK) {
         LOG_ERROR("GetRdbService is failed, err is %{public}d, bundleName is %{public}s.", errCode,
-                  syncerParam_.bundleName_.c_str());
+            syncerParam_.bundleName_.c_str());
         return errCode;
     }
     errCode = service->UnlockCloudContainer(syncerParam_);
@@ -2433,7 +2428,7 @@ int32_t RdbStoreImpl::UnlockCloudContainer()
 #endif
 
 std::pair<int32_t, std::shared_ptr<Statement>> RdbStoreImpl::GetStatement(
-    const std::string &sql, std::shared_ptr<Connection> conn) const
+    const std::string& sql, std::shared_ptr<Connection> conn) const
 {
     if (conn == nullptr) {
         return { E_DATABASE_BUSY, nullptr };
@@ -2450,7 +2445,7 @@ std::pair<int32_t, std::shared_ptr<Statement>> RdbStoreImpl::GetStatement(const 
     return conn->CreateStatement(sql, conn);
 }
 
-int RdbStoreImpl::GetRebuilt(RebuiltType &rebuilt)
+int RdbStoreImpl::GetRebuilt(RebuiltType& rebuilt)
 {
     rebuilt = static_cast<RebuiltType>(rebuild_);
     return E_OK;
@@ -2476,7 +2471,7 @@ int32_t RdbStoreImpl::GetBackupStatus() const
     return slaveStatus_;
 }
 
-bool RdbStoreImpl::TryGetMasterSlaveBackupPath(const std::string &srcPath, std::string &destPath, bool isRestore)
+bool RdbStoreImpl::TryGetMasterSlaveBackupPath(const std::string& srcPath, std::string& destPath, bool isRestore)
 {
     if (!srcPath.empty() || config_.GetHaMode() == HAMode::SINGLE || config_.GetDBType() != DB_SQLITE) {
         return false;

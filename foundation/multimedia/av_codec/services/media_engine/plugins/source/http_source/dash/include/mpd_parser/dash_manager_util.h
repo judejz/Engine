@@ -22,9 +22,9 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
-DashUrlType *CloneUrlType(const DashUrlType *srcUrlType);
-} // namespace HttpPluginLite
-} // namespace Plugin
+DashUrlType* CloneUrlType(const DashUrlType* srcUrlType);
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_MANAGER_UTIL_H

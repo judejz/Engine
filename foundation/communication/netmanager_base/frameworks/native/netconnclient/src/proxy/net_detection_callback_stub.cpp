@@ -26,8 +26,8 @@ NetDetectionCallbackStub::NetDetectionCallbackStub()
 
 NetDetectionCallbackStub::~NetDetectionCallbackStub() {}
 
-int32_t NetDetectionCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                                  MessageOption &option)
+int32_t NetDetectionCallbackStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     NETMGR_LOG_D("Stub call start, code:[%{public}d]", code);
     std::u16string myDescripter = NetDetectionCallbackStub::GetDescriptor();
@@ -48,7 +48,7 @@ int32_t NetDetectionCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NetDetectionCallbackStub::OnNetDetectionResult(MessageParcel &data, MessageParcel &reply)
+int32_t NetDetectionCallbackStub::OnNetDetectionResult(MessageParcel& data, MessageParcel& reply)
 {
     std::string urlRedirect;
     if (!data.ReadString(urlRedirect)) {
@@ -69,8 +69,8 @@ int32_t NetDetectionCallbackStub::OnNetDetectionResult(MessageParcel &data, Mess
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetDetectionCallbackStub::OnNetDetectionResultChanged(NetDetectionResultCode detectionResult,
-    const std::string &urlRedirect)
+int32_t NetDetectionCallbackStub::OnNetDetectionResultChanged(
+    NetDetectionResultCode detectionResult, const std::string& urlRedirect)
 {
     return NETMANAGER_SUCCESS;
 }

@@ -35,7 +35,6 @@ public:
 
 class InCallObserver {
 public:
-
     static InCallObserver& GetInstance();
     bool RegisterObserver();
     void UnRegisterObserver();
@@ -45,16 +44,15 @@ public:
     void UnRegisterInCallObserverCallBack();
 
 private:
-
-    std::vector<MediaTelephonyListener *> mediaTelephonyListeners_;
+    std::vector<MediaTelephonyListener*> mediaTelephonyListeners_;
     std::weak_ptr<InCallObserverCallBack> inCallObserverCallBack_;
     InCallObserver();
     ~InCallObserver();
-    std::atomic<bool> inCall_{false};
+    std::atomic<bool> inCall_ { false };
     std::mutex mutex_;
     bool Init();
     bool isTelephonyStateListenerDied_ = true;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif // IN_CALL_OBSERVER_H

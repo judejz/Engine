@@ -29,7 +29,7 @@ constexpr float REBOUND_SPRING_MASS = 1.f;
 constexpr float REBOUND_SPRING_STIFFNESS = 228.f;
 constexpr float REBOUND_SPRING_DAMPING = 30.f;
 constexpr float LOOP_TOSS_DAMPING = 100.f;
-} //namespace
+} // namespace
 bool TextPickerOverscroller::ApplyCurrentOffset(float yLast, float offsetY, float scrollDelta)
 {
     auto column = AceType::DynamicCast<TextPickerColumnPattern>(column_.Upgrade());

@@ -28,7 +28,7 @@ using namespace OHOS::Ace;
 namespace {
 constexpr double OPACITY_MAX = 1.0;
 constexpr double OPACITY_MIN = 0.0;
-}   // namespace
+} // namespace
 
 extern "C" {
 void FfiOHOSAceFrameworkQRCodeCreate(const char* value)

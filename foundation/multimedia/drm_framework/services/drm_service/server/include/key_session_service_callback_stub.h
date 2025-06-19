@@ -26,12 +26,12 @@ class MediaKeySessionServiceCallbackStub : public IRemoteStub<IMediaKeySessionSe
 public:
     MediaKeySessionServiceCallbackStub() = default;
     ~MediaKeySessionServiceCallbackStub() = default;
-    virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-        MessageOption &option) override;
+    virtual int32_t OnRemoteRequest(
+        uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
 private:
-    int32_t HandleSendEvent(MessageParcel &data);
-    int32_t HandleSendEventKeyChanged(MessageParcel &data);
+    int32_t HandleSendEvent(MessageParcel& data);
+    int32_t HandleSendEventKeyChanged(MessageParcel& data);
 };
 } // namespace DrmStandard
 } // namespace OHOS

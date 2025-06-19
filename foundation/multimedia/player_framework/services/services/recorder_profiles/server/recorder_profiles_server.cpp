@@ -20,7 +20,7 @@
 #include "recorder_profiles_ability_singleton.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderProfilesServer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderProfilesServer" };
 }
 
 namespace OHOS {
@@ -41,7 +41,7 @@ RecorderProfilesServer::~RecorderProfilesServer()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-bool RecorderProfilesServer::IsAudioRecorderConfigSupported(const RecorderProfilesData &profile)
+bool RecorderProfilesServer::IsAudioRecorderConfigSupported(const RecorderProfilesData& profile)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     bool ret = false;
@@ -125,7 +125,7 @@ std::vector<RecorderProfilesData> RecorderProfilesServer::GetCapabilityInfos()
 }
 
 bool RecorderProfilesServer::CompareProfile(
-    const RecorderProfilesData &compareProfile, const RecorderProfilesData &profile)
+    const RecorderProfilesData& compareProfile, const RecorderProfilesData& profile)
 {
     bool ret = false;
     if ((profile.recorderProfile.containerFormatType == compareProfile.recorderProfile.containerFormatType) &&
@@ -137,5 +137,5 @@ bool RecorderProfilesServer::CompareProfile(
     }
     return ret;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

@@ -17,10 +17,7 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-LockStatusObserver::LockStatusObserver()
-    : lockStatusChangedNotifier_(nullptr),
-      isStarted_(false)
-{}
+LockStatusObserver::LockStatusObserver() : lockStatusChangedNotifier_(nullptr), isStarted_(false) {}
 
 LockStatusObserver::~LockStatusObserver()
 {
@@ -80,8 +77,8 @@ int LockStatusObserver::PrepareNotifierChain()
     return errCode;
 }
 
-NotificationChain::Listener *LockStatusObserver::RegisterLockStatusChangedLister(const LockStatusNotifier &action,
-    int &errCode) const
+NotificationChain::Listener* LockStatusObserver::RegisterLockStatusChangedLister(
+    const LockStatusNotifier& action, int& errCode) const
 {
     if (lockStatusChangedNotifier_ == nullptr) {
         LOGE("lockStatusChangedNotifier_ is nullptr");
@@ -105,4 +102,4 @@ void LockStatusObserver::OnStatusChange(bool isLocked) const
     }
     lockStatusChangedNotifier_->NotifyEvent(LOCK_STATUS_CHANGE_EVENT, &isLocked);
 }
-}  // namespace DistributedDB
+} // namespace DistributedDB

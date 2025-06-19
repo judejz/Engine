@@ -41,20 +41,20 @@ public:
     void TearDown(void);
 };
 
-static OH_AVMemory *memory = nullptr;
-static OH_AVSource *source = nullptr;
-static OH_AVDemuxer *demuxer = nullptr;
-static OH_AVFormat *sourceFormat = nullptr;
-static OH_AVFormat *trackFormat = nullptr;
-const char *URI2 = "http://192.168.3.11:8080/share/audio/AAC_48000_1.aac";
-const char *URI1 = "http://192.168.3.11:8080/share/audio/MP3_48000_1.mp3";
+static OH_AVMemory* memory = nullptr;
+static OH_AVSource* source = nullptr;
+static OH_AVDemuxer* demuxer = nullptr;
+static OH_AVFormat* sourceFormat = nullptr;
+static OH_AVFormat* trackFormat = nullptr;
+const char* URI2 = "http://192.168.3.11:8080/share/audio/AAC_48000_1.aac";
+const char* URI1 = "http://192.168.3.11:8080/share/audio/MP3_48000_1.mp3";
 static int32_t g_trackCount;
 static int32_t g_width = 3840;
 static int32_t g_height = 2160;
 static int32_t g_maxThread = 16;
-OH_AVSource *source_list[16] = {};
-OH_AVMemory *memory_list[16] = {};
-OH_AVDemuxer *demuxer_list[16] = {};
+OH_AVSource* source_list[16] = {};
+OH_AVMemory* memory_list[16] = {};
+OH_AVDemuxer* demuxer_list[16] = {};
 int g_fdList[16] = {};
 int32_t g_track = 2;
 
@@ -117,7 +117,7 @@ using namespace OHOS;
 using namespace OHOS::Media;
 using namespace testing::ext;
 namespace {
-static int64_t GetFileSize(const char *fileName)
+static int64_t GetFileSize(const char* fileName)
 {
     int64_t fileSize = 0;
     if (fileName != nullptr) {
@@ -153,7 +153,7 @@ void DemuxFunc(int i, int loop)
     }
 }
 
-static void SetAudioValue(OH_AVCodecBufferAttr attr, bool &audioIsEnd, int &audioFrame)
+static void SetAudioValue(OH_AVCodecBufferAttr attr, bool& audioIsEnd, int& audioFrame)
 {
     if (attr.flags & OH_AVCodecBufferFlags::AVCODEC_BUFFER_FLAGS_EOS) {
         audioIsEnd = true;
@@ -163,7 +163,7 @@ static void SetAudioValue(OH_AVCodecBufferAttr attr, bool &audioIsEnd, int &audi
     }
 }
 
-static void SetVideoValue(OH_AVCodecBufferAttr attr, bool &videoIsEnd, int &videoFrame)
+static void SetVideoValue(OH_AVCodecBufferAttr attr, bool& videoIsEnd, int& videoFrame)
 {
     if (attr.flags & OH_AVCodecBufferFlags::AVCODEC_BUFFER_FLAGS_EOS) {
         videoIsEnd = true;
@@ -199,7 +199,7 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_1000, TestSize.Level3)
         ASSERT_NE(demuxer_list[i], nullptr);
         vecThread.emplace_back(DemuxFunc, i, num);
     }
-    for (auto &val : vecThread) {
+    for (auto& val : vecThread) {
         val.join();
     }
 }
@@ -231,7 +231,7 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_0200, TestSize.Level3)
             ASSERT_NE(demuxer_list[i], nullptr);
             vecThread.emplace_back(DemuxFunc, i, num);
         }
-        for (auto &val : vecThread) {
+        for (auto& val : vecThread) {
             val.join();
         }
 
@@ -283,7 +283,7 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_0300, TestSize.Level3)
         ASSERT_NE(demuxer_list[i], nullptr);
         vecThread.emplace_back(DemuxFunc, i, num);
     }
-    for (auto &val : vecThread) {
+    for (auto& val : vecThread) {
         val.join();
     }
 
@@ -303,7 +303,7 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_0400, TestSize.Level0)
     int num = 0;
     OH_AVCodecBufferAttr attr;
 
-    const char *file = "/data/test/media/01_video_audio.mp4";
+    const char* file = "/data/test/media/01_video_audio.mp4";
     bool audioIsEnd = false;
     bool videoIsEnd = false;
 
@@ -323,7 +323,6 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_0400, TestSize.Level0)
     }
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < 2; index++) {
-
             if ((audioIsEnd && (index == MEDIA_TYPE_AUD)) || (videoIsEnd && (index == MEDIA_TYPE_VID))) {
                 continue;
             }
@@ -360,7 +359,7 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_0500, TestSize.Level3)
     int num = 0;
     OH_AVCodecBufferAttr attr;
 
-    const char *file = "/data/test/media/long.mp4";
+    const char* file = "/data/test/media/long.mp4";
 
     bool audioIsEnd = false;
     bool videoIsEnd = false;
@@ -405,10 +404,10 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_0500, TestSize.Level3)
  */
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_0100, TestSize.Level2)
 {
-    OH_AVSource *source1 = OH_AVSource_CreateWithURI(const_cast<char *>(URI1));
+    OH_AVSource* source1 = OH_AVSource_CreateWithURI(const_cast<char*>(URI1));
     cout << URI1 << "-----------------------" << endl;
     ASSERT_NE(source1, nullptr);
-    OH_AVSource *source2 = OH_AVSource_CreateWithURI(const_cast<char *>(URI2));
+    OH_AVSource* source2 = OH_AVSource_CreateWithURI(const_cast<char*>(URI2));
     cout << URI2 << "-----------------------" << endl;
     ASSERT_NE(source2, nullptr);
     ASSERT_EQ(AV_ERR_OK, OH_AVSource_Destroy(source1));
@@ -424,9 +423,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_0100, TestSize.Level2)
  */
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_4400, TestSize.Level2)
 {
-    const char *uri = "rtp://192.168.3.11:12345";
+    const char* uri = "rtp://192.168.3.11:12345";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_EQ(source, nullptr);
 }
 
@@ -437,9 +436,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_4400, TestSize.Level2)
  */
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_4500, TestSize.Level2)
 {
-    const char *uri = "rtp://192.168.3.11:12345";
+    const char* uri = "rtp://192.168.3.11:12345";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_EQ(source, nullptr);
 }
 
@@ -450,9 +449,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_4500, TestSize.Level2)
  */
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_4600, TestSize.Level2)
 {
-    const char *uri = "https://media.w3.org/2010/05/sinte/trailer.mp4";
+    const char* uri = "https://media.w3.org/2010/05/sinte/trailer.mp4";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_EQ(source, nullptr);
 }
 
@@ -469,9 +468,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_4700, TestSize.Level2)
     int audioFrame = 0;
     int videoFrame = 0;
     int tarckType = 0;
-    const char *uri = "https://media.w3.org/2010/05/sintel/trailer.mp4";
+    const char* uri = "https://media.w3.org/2010/05/sintel/trailer.mp4";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
 
     demuxer = OH_AVDemuxer_CreateWithSource(source);
@@ -485,7 +484,6 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_4700, TestSize.Level2)
     }
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
-
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
             ASSERT_NE(trackFormat, nullptr);
             ASSERT_TRUE(OH_AVFormat_GetIntValue(trackFormat, OH_MD_KEY_TRACK_TYPE, &tarckType));
@@ -511,9 +509,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_4700, TestSize.Level2)
  */
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_4800, TestSize.Level2)
 {
-    const char *uri = "http://clips.vorwaerts-gmbh.de/big_buck_bunny.mp4";
+    const char* uri = "http://clips.vorwaerts-gmbh.de/big_buck_bunny.mp4";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
 
     demuxer = OH_AVDemuxer_CreateWithSource(source);
@@ -539,9 +537,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_4900, TestSize.Level0)
     bool audioIsEnd = false;
     int audioFrame = 0;
 
-    const char *uri = "http://192.168.3.11:8080/share/audio/MP3_48000_1.mp3";
+    const char* uri = "http://192.168.3.11:8080/share/audio/MP3_48000_1.mp3";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
 
     demuxer = OH_AVDemuxer_CreateWithSource(source);
@@ -584,9 +582,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_5000, TestSize.Level0)
     OH_AVCodecBufferAttr attr;
     bool isEnd = false;
 
-    const char *uri = "http://192.168.3.11:8080/share/audio/AAC_48000_1.aac";
+    const char* uri = "http://192.168.3.11:8080/share/audio/AAC_48000_1.aac";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
 
     demuxer = OH_AVDemuxer_CreateWithSource(source);
@@ -631,9 +629,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_5100, TestSize.Level0)
     OH_AVCodecBufferAttr attr;
     bool isEnd = false;
 
-    const char *uri = "http://192.168.3.11:8080/share/audio/FLAC_48000_1.flac";
+    const char* uri = "http://192.168.3.11:8080/share/audio/FLAC_48000_1.flac";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
 
     demuxer = OH_AVDemuxer_CreateWithSource(source);
@@ -678,9 +676,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_5200, TestSize.Level0)
     OH_AVCodecBufferAttr attr;
     bool isEnd = false;
 
-    const char *uri = "http://192.168.3.11:8080/share/audio/M4A_48000_1.m4a";
+    const char* uri = "http://192.168.3.11:8080/share/audio/M4A_48000_1.m4a";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
 
     demuxer = OH_AVDemuxer_CreateWithSource(source);
@@ -725,9 +723,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_5300, TestSize.Level0)
     OH_AVCodecBufferAttr attr;
     bool isEnd = false;
 
-    const char *uri = "http://192.168.3.11:8080/share/audio/MP3_48000_1.mp3";
+    const char* uri = "http://192.168.3.11:8080/share/audio/MP3_48000_1.mp3";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
 
     demuxer = OH_AVDemuxer_CreateWithSource(source);
@@ -772,9 +770,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_5400, TestSize.Level0)
     OH_AVCodecBufferAttr attr;
     bool isEnd = false;
 
-    const char *uri = "http://192.168.3.11:8080/share/audio/OGG_48000_1.ogg";
+    const char* uri = "http://192.168.3.11:8080/share/audio/OGG_48000_1.ogg";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
 
     demuxer = OH_AVDemuxer_CreateWithSource(source);
@@ -819,9 +817,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_5500, TestSize.Level0)
     OH_AVCodecBufferAttr attr;
     bool isEnd = false;
 
-    const char *uri = "http://192.168.3.11:8080/share/audio/wav_48000_1.wav";
+    const char* uri = "http://192.168.3.11:8080/share/audio/wav_48000_1.wav";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
 
     demuxer = OH_AVDemuxer_CreateWithSource(source);
@@ -869,9 +867,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_5600, TestSize.Level0)
     int audioFrame = 0;
     int videoFrame = 0;
     int tarckType = 0;
-    const char *uri = "http://192.168.3.11:8080/share/01_video_audio.mp4";
+    const char* uri = "http://192.168.3.11:8080/share/01_video_audio.mp4";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
 
     demuxer = OH_AVDemuxer_CreateWithSource(source);
@@ -885,7 +883,6 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_5600, TestSize.Level0)
     }
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
-
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
             ASSERT_NE(trackFormat, nullptr);
             ASSERT_TRUE(OH_AVFormat_GetIntValue(trackFormat, OH_MD_KEY_TRACK_TYPE, &tarckType));
@@ -904,10 +901,10 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_5600, TestSize.Level0)
     }
 }
 
-void CreateDemuxer(char *uri)
+void CreateDemuxer(char* uri)
 {
     int two = 2;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
 
     demuxer = OH_AVDemuxer_CreateWithSource(source);
@@ -935,14 +932,13 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_5700, TestSize.Level0)
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    const char *uri = "http://192.168.3.11:8080/share/hvcc_1920x1080_60.mp4";
+    const char* uri = "http://192.168.3.11:8080/share/hvcc_1920x1080_60.mp4";
     cout << uri << "------" << endl;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     int aKeyCount = 0;
     int vKeyCount = 0;
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
-
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
             ASSERT_NE(trackFormat, nullptr);
             ASSERT_TRUE(OH_AVFormat_GetIntValue(trackFormat, OH_MD_KEY_TRACK_TYPE, &tarckType));
@@ -960,8 +956,8 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_5700, TestSize.Level0)
 
             if (tarckType == MEDIA_TYPE_AUD && attr.flags & OH_AVCodecBufferFlags::AVCODEC_BUFFER_FLAGS_SYNC_FRAME) {
                 aKeyCount++;
-            } else if (tarckType == MEDIA_TYPE_VID && attr.flags &
-             OH_AVCodecBufferFlags::AVCODEC_BUFFER_FLAGS_SYNC_FRAME) {
+            } else if (tarckType == MEDIA_TYPE_VID &&
+                       attr.flags & OH_AVCodecBufferFlags::AVCODEC_BUFFER_FLAGS_SYNC_FRAME) {
                 vKeyCount++;
             }
         }
@@ -986,12 +982,11 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_5800, TestSize.Level0)
     int audioFrame = 0;
     int videoFrame = 0;
 
-    const char *uri = "http://192.168.3.11:8080/share/avcc_10sec.mp4";
+    const char* uri = "http://192.168.3.11:8080/share/avcc_10sec.mp4";
     cout << uri << "------" << endl;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
-
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
             ASSERT_NE(trackFormat, nullptr);
             ASSERT_TRUE(OH_AVFormat_GetIntValue(trackFormat, OH_MD_KEY_TRACK_TYPE, &tarckType));
@@ -1025,12 +1020,11 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_5900, TestSize.Level0)
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    const char *uri = "http://192.168.3.11:8080/share/ts_video.ts";
+    const char* uri = "http://192.168.3.11:8080/share/ts_video.ts";
     cout << uri << "------" << endl;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
-
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
             ASSERT_NE(trackFormat, nullptr);
             ASSERT_TRUE(OH_AVFormat_GetIntValue(trackFormat, OH_MD_KEY_TRACK_TYPE, &tarckType));
@@ -1058,9 +1052,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_5900, TestSize.Level0)
  */
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_6000, TestSize.Level0)
 {
-    const char *uri = "http://192.168.3.11:8080/share/zero_track.mp4";
+    const char* uri = "http://192.168.3.11:8080/share/zero_track.mp4";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
 
     demuxer = OH_AVDemuxer_CreateWithSource(source);
@@ -1082,15 +1076,15 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_6100, TestSize.Level0)
 {
     int num = 0;
     OH_AVCodecBufferAttr attr;
-    const char *uri = "http://192.168.3.11:8080/share/avcc_10sec.mp4";
+    const char* uri = "http://192.168.3.11:8080/share/avcc_10sec.mp4";
     cout << uri << "------" << endl;
-    cout<<"num: "<<num<<endl;
+    cout << "num: " << num << endl;
     int tarckType = 0;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
@@ -1101,7 +1095,7 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_6100, TestSize.Level0)
                 continue;
             }
             ASSERT_EQ(AV_ERR_OK, OH_AVDemuxer_ReadSample(demuxer, index, memory, &attr));
-            
+
             if (tarckType == MEDIA_TYPE_AUD) {
                 SetAudioValue(attr, audioIsEnd, audioFrame);
             } else if (tarckType == MEDIA_TYPE_VID) {
@@ -1123,18 +1117,17 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_6200, TestSize.Level3)
 {
     int num = 0;
     OH_AVCodecBufferAttr attr;
-    const char *uri = "https://media.w3.org/2010/05/sintel/trailer.mp4";
+    const char* uri = "https://media.w3.org/2010/05/sintel/trailer.mp4";
     cout << uri << "------" << endl;
-    cout<<"num: "<<num<<endl;
+    cout << "num: " << num << endl;
     int tarckType = 0;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
-
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
             ASSERT_NE(trackFormat, nullptr);
             ASSERT_TRUE(OH_AVFormat_GetIntValue(trackFormat, OH_MD_KEY_TRACK_TYPE, &tarckType));
@@ -1166,17 +1159,17 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_6300, TestSize.Level3)
         num++;
         vector<std::thread> vecThread;
         // "https://media.w3.org/2010/05/sintel/trailer.mp4"
-        const char *uri = "http://192.168.3.11:8080/share/avcc_10sec.mp4";
+        const char* uri = "http://192.168.3.11:8080/share/avcc_10sec.mp4";
         for (int i = 0; i < g_maxThread; i++) {
             memory_list[i] = OH_AVMemory_Create(g_width * g_height);
             cout << i << "  uri:  " << uri << endl;
-            source_list[i] = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+            source_list[i] = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
             ASSERT_NE(source_list[i], nullptr);
             demuxer_list[i] = OH_AVDemuxer_CreateWithSource(source_list[i]);
             ASSERT_NE(demuxer_list[i], nullptr);
             vecThread.emplace_back(DemuxFunc, i, num);
         }
-        for (auto &val : vecThread) {
+        for (auto& val : vecThread) {
             val.join();
         }
 
@@ -1209,9 +1202,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_6400, TestSize.Level0)
 {
     OH_AVCodecBufferAttr attr;
     bool isEnd = false;
-    const char *uri = "http://192.168.3.11:8080/share/amr_nb_8000_1.amr";
+    const char* uri = "http://192.168.3.11:8080/share/amr_nb_8000_1.amr";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
     demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
@@ -1251,9 +1244,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_6500, TestSize.Level0)
 {
     OH_AVCodecBufferAttr attr;
     bool isEnd = false;
-    const char *uri = "http://192.168.3.11:8080/share/amr_wb_16000_1.amr";
+    const char* uri = "http://192.168.3.11:8080/share/amr_wb_16000_1.amr";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
     demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
@@ -1293,14 +1286,14 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_6500, TestSize.Level0)
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_6600, TestSize.Level0)
 {
     OH_AVCodecBufferAttr attr;
-    const char *uri = "http://192.168.3.11:8080/share/hevc_v_a.ts";
+    const char* uri = "http://192.168.3.11:8080/share/hevc_v_a.ts";
     cout << uri << "------" << endl;
     int tarckType = 0;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
@@ -1332,17 +1325,17 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_6700, TestSize.Level3)
     while (num < 5) {
         num++;
         vector<std::thread> vecThread;
-        const char *uri = "http://192.168.3.11:8080/share/hevc_v_a.ts";
+        const char* uri = "http://192.168.3.11:8080/share/hevc_v_a.ts";
         for (int i = 0; i < g_maxThread; i++) {
             memory_list[i] = OH_AVMemory_Create(g_width * g_height);
             cout << i << "  uri:  " << uri << endl;
-            source_list[i] = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+            source_list[i] = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
             ASSERT_NE(source_list[i], nullptr);
             demuxer_list[i] = OH_AVDemuxer_CreateWithSource(source_list[i]);
             ASSERT_NE(demuxer_list[i], nullptr);
             vecThread.emplace_back(DemuxFunc, i, num);
         }
-        for (auto &val : vecThread) {
+        for (auto& val : vecThread) {
             val.join();
         }
         for (int i = 0; i < g_maxThread; i++) {
@@ -1392,7 +1385,7 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_6800, TestSize.Level3)
             ASSERT_NE(demuxer_list[i], nullptr);
             vecThread.emplace_back(DemuxFunc, i, num);
         }
-        for (auto &val : vecThread) {
+        for (auto& val : vecThread) {
             val.join();
         }
 
@@ -1430,8 +1423,8 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_6900, TestSize.Level0)
     OH_AVCodecBufferAttr attr;
     bool videoIsEnd = false;
     int videoFrame = 0;
-    const char *uri = "http://192.168.3.11:8080/share/video_2audio.mp4";
-    CreateDemuxer(const_cast<char *>(uri));
+    const char* uri = "http://192.168.3.11:8080/share/video_2audio.mp4";
+    CreateDemuxer(const_cast<char*>(uri));
     int audioFrame[2] = {};
     bool audioIsEnd = false;
     while (!audioIsEnd || !videoIsEnd) {
@@ -1446,7 +1439,7 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_6900, TestSize.Level0)
             if (tarckType == MEDIA_TYPE_VID) {
                 SetVideoValue(attr, videoIsEnd, videoFrame);
             } else if (tarckType == MEDIA_TYPE_AUD) {
-                SetAudioValue(attr, audioIsEnd, audioFrame[index-1]);
+                SetAudioValue(attr, audioIsEnd, audioFrame[index - 1]);
             }
         }
     }
@@ -1467,17 +1460,17 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7000, TestSize.Level3)
     while (num < 10) {
         num++;
         vector<std::thread> vecThread;
-        const char *uri = "http://192.168.3.11:8080/share/video_2audio.mp4";
+        const char* uri = "http://192.168.3.11:8080/share/video_2audio.mp4";
         for (int i = 0; i < g_maxThread; i++) {
             memory_list[i] = OH_AVMemory_Create(g_width * g_height);
             cout << i << "  uri:  " << uri << endl;
-            source_list[i] = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+            source_list[i] = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
             ASSERT_NE(source_list[i], nullptr);
             demuxer_list[i] = OH_AVDemuxer_CreateWithSource(source_list[i]);
             ASSERT_NE(demuxer_list[i], nullptr);
             vecThread.emplace_back(DemuxFunc, i, num);
         }
-        for (auto &val : vecThread) {
+        for (auto& val : vecThread) {
             val.join();
         }
         for (int i = 0; i < g_maxThread; i++) {
@@ -1500,7 +1493,7 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7000, TestSize.Level3)
     }
 }
 
-static void SetAudioValue(OH_AVCodecBufferAttr attr, bool &audioIsEnd, int &audioFrame, int &aKeyCount)
+static void SetAudioValue(OH_AVCodecBufferAttr attr, bool& audioIsEnd, int& audioFrame, int& aKeyCount)
 {
     if (attr.flags & OH_AVCodecBufferFlags::AVCODEC_BUFFER_FLAGS_EOS) {
         audioIsEnd = true;
@@ -1513,7 +1506,7 @@ static void SetAudioValue(OH_AVCodecBufferAttr attr, bool &audioIsEnd, int &audi
     }
 }
 
-static void SetVideoValue(OH_AVCodecBufferAttr attr, bool &videoIsEnd, int &videoFrame, int &vKeyCount)
+static void SetVideoValue(OH_AVCodecBufferAttr attr, bool& videoIsEnd, int& videoFrame, int& vKeyCount)
 {
     if (attr.flags & OH_AVCodecBufferFlags::AVCODEC_BUFFER_FLAGS_EOS) {
         videoIsEnd = true;
@@ -1538,7 +1531,7 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7100, TestSize.Level3)
     OH_AVCodecBufferAttr attr;
     bool videoIsEnd = false;
     int videoFrame = 0;
-    const char *file = "/data/test/media/hevc_aac_c.flv";
+    const char* file = "/data/test/media/hevc_aac_c.flv";
     int fd = open(file, O_RDONLY);
     int64_t size = GetFileSize(file);
     cout << file << "----------------------" << fd << "---------" << size << endl;
@@ -1587,14 +1580,14 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7100, TestSize.Level3)
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7200, TestSize.Level0)
 {
     OH_AVCodecBufferAttr attr;
-    const char *uri = "http://192.168.3.11:8080/share/avc_mp3.flv";
+    const char* uri = "http://192.168.3.11:8080/share/avc_mp3.flv";
     cout << uri << "------" << endl;
     int tarckType = 0;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
@@ -1626,17 +1619,17 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7300, TestSize.Level3)
     while (num < 10) {
         num++;
         vector<std::thread> vecThread;
-        const char *uri = "http://192.168.3.11:8080/share/avc_mp3.flv";
+        const char* uri = "http://192.168.3.11:8080/share/avc_mp3.flv";
         for (int i = 0; i < g_maxThread; i++) {
             memory_list[i] = OH_AVMemory_Create(g_width * g_height);
             cout << i << "  uri:  " << uri << endl;
-            source_list[i] = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+            source_list[i] = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
             ASSERT_NE(source_list[i], nullptr);
             demuxer_list[i] = OH_AVDemuxer_CreateWithSource(source_list[i]);
             ASSERT_NE(demuxer_list[i], nullptr);
             vecThread.emplace_back(DemuxFunc, i, num);
         }
-        for (auto &val : vecThread) {
+        for (auto& val : vecThread) {
             val.join();
         }
         for (int i = 0; i < g_maxThread; i++) {
@@ -1686,7 +1679,7 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7400, TestSize.Level3)
             ASSERT_NE(demuxer_list[i], nullptr);
             vecThread.emplace_back(DemuxFunc, i, num);
         }
-        for (auto &val : vecThread) {
+        for (auto& val : vecThread) {
             val.join();
         }
 
@@ -1721,9 +1714,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7500, TestSize.Level0)
 {
     OH_AVCodecBufferAttr attr;
     bool isEnd = false;
-    const char *uri = "http://192.168.3.11:8080/share/ape.ape";
+    const char* uri = "http://192.168.3.11:8080/share/ape.ape";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
     demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
@@ -1761,14 +1754,14 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7500, TestSize.Level0)
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7600, TestSize.Level2)
 {
     OH_AVCodecBufferAttr attr;
-    const char *uri = "http://192.168.3.11:8080/share/h264_mp3_3mevx_fmp4.mp4";
+    const char* uri = "http://192.168.3.11:8080/share/h264_mp3_3mevx_fmp4.mp4";
     cout << uri << "------" << endl;
     int tarckType = 0;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
@@ -1797,14 +1790,14 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7600, TestSize.Level2)
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7700, TestSize.Level2)
 {
     OH_AVCodecBufferAttr attr;
-    const char *uri = "http://192.168.3.11:8080/share/h265_aac_1mvex_fmp4.mp4";
+    const char* uri = "http://192.168.3.11:8080/share/h265_aac_1mvex_fmp4.mp4";
     cout << uri << "------" << endl;
     int tarckType = 0;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
@@ -1852,7 +1845,7 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7800, TestSize.Level3)
             ASSERT_NE(demuxer_list[i], nullptr);
             vecThread.emplace_back(DemuxFunc, i, num);
         }
-        for (auto &val : vecThread) {
+        for (auto& val : vecThread) {
             val.join();
         }
 
@@ -1889,17 +1882,17 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7900, TestSize.Level3)
     while (num < 1000) {
         num++;
         vector<std::thread> vecThread;
-        const char *uri = "http://192.168.3.11:8080/share/h264_mp3_3mevx_fmp4.mp4";
+        const char* uri = "http://192.168.3.11:8080/share/h264_mp3_3mevx_fmp4.mp4";
         for (int i = 0; i < g_maxThread; i++) {
             memory_list[i] = OH_AVMemory_Create(g_width * g_height);
             cout << i << "  uri:  " << uri << endl;
-            source_list[i] = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+            source_list[i] = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
             ASSERT_NE(source_list[i], nullptr);
             demuxer_list[i] = OH_AVDemuxer_CreateWithSource(source_list[i]);
             ASSERT_NE(demuxer_list[i], nullptr);
             vecThread.emplace_back(DemuxFunc, i, num);
         }
-        for (auto &val : vecThread) {
+        for (auto& val : vecThread) {
             val.join();
         }
         for (int i = 0; i < g_maxThread; i++) {
@@ -1930,14 +1923,14 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_7900, TestSize.Level3)
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8000, TestSize.Level0)
 {
     OH_AVCodecBufferAttr attr;
-    const char *uri = "http://192.168.3.11:8080/share/h264_aac.m3u8";
+    const char* uri = "http://192.168.3.11:8080/share/h264_aac.m3u8";
     cout << uri << "------" << endl;
     int tarckType = 0;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
@@ -1966,14 +1959,14 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8000, TestSize.Level0)
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8100, TestSize.Level0)
 {
     OH_AVCodecBufferAttr attr;
-    const char *uri = "http://192.168.3.11:8080/share/h265_mp3.m3u8";
+    const char* uri = "http://192.168.3.11:8080/share/h265_mp3.m3u8";
     cout << uri << "------" << endl;
     int tarckType = 0;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
@@ -2002,14 +1995,14 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8100, TestSize.Level0)
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8200, TestSize.Level2)
 {
     OH_AVCodecBufferAttr attr;
-    const char *uri = "http://192.168.3.11:8080/share/first_level.m3u8";
+    const char* uri = "http://192.168.3.11:8080/share/first_level.m3u8";
     cout << uri << "------" << endl;
     int tarckType = 0;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
@@ -2038,14 +2031,14 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8200, TestSize.Level2)
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8300, TestSize.Level2)
 {
     OH_AVCodecBufferAttr attr;
-    const char *uri = "http://192.168.3.11:8080/share/fixed_path.m3u8";
+    const char* uri = "http://192.168.3.11:8080/share/fixed_path.m3u8";
     cout << uri << "------" << endl;
     int tarckType = 0;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
@@ -2074,14 +2067,14 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8300, TestSize.Level2)
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8400, TestSize.Level2)
 {
     OH_AVCodecBufferAttr attr;
-    const char *uri = "http://192.168.3.11:8080/share/differemt_videos.m3u8";
+    const char* uri = "http://192.168.3.11:8080/share/differemt_videos.m3u8";
     cout << uri << "------" << endl;
     int tarckType = 0;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
@@ -2108,14 +2101,14 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8400, TestSize.Level2)
 HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8500, TestSize.Level2)
 {
     OH_AVCodecBufferAttr attr;
-    const char *uri = "http://192.168.3.11:8080/share/duration_error.m3u8";
+    const char* uri = "http://192.168.3.11:8080/share/duration_error.m3u8";
     cout << uri << "------" << endl;
     int tarckType = 0;
     bool audioIsEnd = false;
     bool videoIsEnd = false;
     int audioFrame = 0;
     int videoFrame = 0;
-    CreateDemuxer(const_cast<char *>(uri));
+    CreateDemuxer(const_cast<char*>(uri));
     while (!audioIsEnd || !videoIsEnd) {
         for (int32_t index = 0; index < g_trackCount; index++) {
             trackFormat = OH_AVSource_GetTrackFormat(source, index);
@@ -2161,7 +2154,7 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8600, TestSize.Level3)
             ASSERT_NE(demuxer_list[i], nullptr);
             vecThread.emplace_back(DemuxFunc, i, num);
         }
-        for (auto &val : vecThread) {
+        for (auto& val : vecThread) {
             val.join();
         }
 
@@ -2198,17 +2191,17 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8700, TestSize.Level3)
     while (num < 1000) {
         num++;
         vector<std::thread> vecThread;
-        const char *uri = "http://192.168.3.11:8080/share/h265_mp3.m3u8";
+        const char* uri = "http://192.168.3.11:8080/share/h265_mp3.m3u8";
         for (int i = 0; i < g_maxThread; i++) {
             memory_list[i] = OH_AVMemory_Create(g_width * g_height);
             cout << i << "  uri:  " << uri << endl;
-            source_list[i] = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+            source_list[i] = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
             ASSERT_NE(source_list[i], nullptr);
             demuxer_list[i] = OH_AVDemuxer_CreateWithSource(source_list[i]);
             ASSERT_NE(demuxer_list[i], nullptr);
             vecThread.emplace_back(DemuxFunc, i, num);
         }
-        for (auto &val : vecThread) {
+        for (auto& val : vecThread) {
             val.join();
         }
         for (int i = 0; i < g_maxThread; i++) {
@@ -2241,9 +2234,9 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8800, TestSize.Level2)
     OH_AVCodecBufferAttr attr;
     int srtIndex = 1;
     int srtSubtitle = 0;
-    const char *uri = "http://192.168.3.11:8080/share/srt_test.srt";
+    const char* uri = "http://192.168.3.11:8080/share/srt_test.srt";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
     demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
@@ -2257,9 +2250,10 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8800, TestSize.Level2)
             cout << "   srt is end !!!!!!!!!!!!!!!" << endl;
             break;
         }
-        uint8_t *data = OH_AVMemory_GetAddr(memory);
+        uint8_t* data = OH_AVMemory_GetAddr(memory);
         srtSubtitle = atoi(reinterpret_cast<const char*>(data));
-        cout << "subtitle" << "----------------" << srtSubtitle << "-----------------" << endl;
+        cout << "subtitle"
+             << "----------------" << srtSubtitle << "-----------------" << endl;
         ASSERT_EQ(srtSubtitle, srtIndex);
         srtIndex++;
     }
@@ -2275,10 +2269,10 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8900, TestSize.Level2)
     OH_AVCodecBufferAttr attr;
     int srtIndex = 1;
     int srtSubtitle = 0;
-    uint8_t *data;
-    const char *uri = "http://192.168.3.11:8080/share/srt_test.srt";
+    uint8_t* data;
+    const char* uri = "http://192.168.3.11:8080/share/srt_test.srt";
     cout << uri << "------" << endl;
-    source = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+    source = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
     ASSERT_NE(source, nullptr);
     demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
@@ -2291,7 +2285,8 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8900, TestSize.Level2)
         ASSERT_EQ(AV_ERR_OK, OH_AVDemuxer_ReadSample(demuxer, 0, memory, &attr));
         data = OH_AVMemory_GetAddr(memory);
         srtSubtitle = atoi(reinterpret_cast<const char*>(data));
-        cout << "subtitle"<< "----------------" << srtSubtitle << "-----------------" << endl;
+        cout << "subtitle"
+             << "----------------" << srtSubtitle << "-----------------" << endl;
         ASSERT_EQ(srtSubtitle, srtIndex);
         srtIndex++;
     }
@@ -2299,7 +2294,8 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8900, TestSize.Level2)
     ASSERT_EQ(AV_ERR_OK, OH_AVDemuxer_ReadSample(demuxer, 0, memory, &attr));
     data = OH_AVMemory_GetAddr(memory);
     srtSubtitle = atoi(reinterpret_cast<const char*>(data));
-    cout << "subtitle"<< "----------------" << srtSubtitle << "-----------------" << endl;
+    cout << "subtitle"
+         << "----------------" << srtSubtitle << "-----------------" << endl;
     srtIndex = 2;
     ASSERT_EQ(srtSubtitle, srtIndex);
 
@@ -2307,7 +2303,8 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8900, TestSize.Level2)
     ASSERT_EQ(AV_ERR_OK, OH_AVDemuxer_ReadSample(demuxer, 0, memory, &attr));
     data = OH_AVMemory_GetAddr(memory);
     srtSubtitle = atoi(reinterpret_cast<const char*>(data));
-    cout << "subtitle"<< "----------------" << srtSubtitle << "-----------------" << endl;
+    cout << "subtitle"
+         << "----------------" << srtSubtitle << "-----------------" << endl;
     srtIndex = 7;
     ASSERT_EQ(srtSubtitle, srtIndex);
 
@@ -2319,7 +2316,8 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_8900, TestSize.Level2)
         }
         data = OH_AVMemory_GetAddr(memory);
         srtSubtitle = atoi(reinterpret_cast<const char*>(data));
-        cout << "subtitle"<< "----------------" << srtSubtitle << "-----------------" << endl;
+        cout << "subtitle"
+             << "----------------" << srtSubtitle << "-----------------" << endl;
         srtIndex++;
         ASSERT_EQ(srtSubtitle, srtIndex);
     }
@@ -2352,7 +2350,7 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_9000, TestSize.Level3)
             ASSERT_NE(demuxer_list[i], nullptr);
             vecThread.emplace_back(DemuxSrtFunc, i, num);
         }
-        for (auto &val : vecThread) {
+        for (auto& val : vecThread) {
             val.join();
         }
 
@@ -2389,17 +2387,17 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_9100, TestSize.Level3)
     while (num < 10) {
         num++;
         vector<std::thread> vecThread;
-        const char *uri = "http://192.168.3.11:8080/share/srt_test.srt";
+        const char* uri = "http://192.168.3.11:8080/share/srt_test.srt";
         for (int i = 0; i < g_maxThread; i++) {
             memory_list[i] = OH_AVMemory_Create(g_width * g_height);
             cout << i << "  uri:  " << uri << endl;
-            source_list[i] = OH_AVSource_CreateWithURI(const_cast<char *>(uri));
+            source_list[i] = OH_AVSource_CreateWithURI(const_cast<char*>(uri));
             ASSERT_NE(source_list[i], nullptr);
             demuxer_list[i] = OH_AVDemuxer_CreateWithSource(source_list[i]);
             ASSERT_NE(demuxer_list[i], nullptr);
             vecThread.emplace_back(DemuxSrtFunc, i, num);
         }
-        for (auto &val : vecThread) {
+        for (auto& val : vecThread) {
             val.join();
         }
         for (int i = 0; i < g_maxThread; i++) {
@@ -2422,4 +2420,4 @@ HWTEST_F(DemuxerReliNdkTest, DEMUXER_RELI_9100, TestSize.Level3)
     }
 }
 
-}
+} // namespace

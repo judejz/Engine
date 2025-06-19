@@ -28,8 +28,8 @@ public:
     BufferQueueConsumer(sptr<BufferQueue>& bufferQueue);
     virtual ~BufferQueueConsumer();
 
-    GSError AcquireBuffer(sptr<SurfaceBuffer> &buffer, sptr<SyncFence> &fence,
-                               int64_t &timestamp, std::vector<Rect> &damages);
+    GSError AcquireBuffer(
+        sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, int64_t& timestamp, std::vector<Rect>& damages);
 
     GSError ReleaseBuffer(sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence);
 
@@ -42,21 +42,21 @@ public:
     bool QueryIfBufferAvailable();
 
     GSError RegisterConsumerListener(sptr<IBufferConsumerListener>& listener);
-    GSError RegisterConsumerListener(IBufferConsumerListenerClazz *listener);
+    GSError RegisterConsumerListener(IBufferConsumerListenerClazz* listener);
     GSError RegisterReleaseListener(OnReleaseFunc func);
     GSError RegisterDeleteBufferListener(OnDeleteBufferFunc func, bool isForUniRedraw = false);
     GSError UnregisterConsumerListener();
 
     GSError SetDefaultWidthAndHeight(int32_t width, int32_t height);
     GSError SetDefaultUsage(uint64_t usage);
-    void Dump(std::string &result) const;
+    void Dump(std::string& result) const;
     GraphicTransformType GetTransform() const;
-    GSError GetScalingMode(uint32_t sequence, ScalingMode &scalingMode) const;
-    GSError QueryMetaDataType(uint32_t sequence, HDRMetaDataType &type) const;
-    GSError GetMetaData(uint32_t sequence, std::vector<GraphicHDRMetaData> &metaData) const;
-    GSError GetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey &key, std::vector<uint8_t> &metaData) const;
+    GSError GetScalingMode(uint32_t sequence, ScalingMode& scalingMode) const;
+    GSError QueryMetaDataType(uint32_t sequence, HDRMetaDataType& type) const;
+    GSError GetMetaData(uint32_t sequence, std::vector<GraphicHDRMetaData>& metaData) const;
+    GSError GetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey& key, std::vector<uint8_t>& metaData) const;
     sptr<SurfaceTunnelHandle> GetTunnelHandle() const;
-    GSError SetPresentTimestamp(uint32_t sequence, const GraphicPresentTimestamp &timestamp);
+    GSError SetPresentTimestamp(uint32_t sequence, const GraphicPresentTimestamp& timestamp);
 
     bool GetStatus() const;
     void SetStatus(bool status);
@@ -79,7 +79,7 @@ public:
     }
     float GetHdrWhitePointBrightness() const;
     float GetSdrWhitePointBrightness() const;
-    GSError IsSurfaceBufferInCache(uint32_t seqNum, bool &isInCache);
+    GSError IsSurfaceBufferInCache(uint32_t seqNum, bool& isInCache);
 
 private:
     sptr<BufferQueue> bufferQueue_ = nullptr;

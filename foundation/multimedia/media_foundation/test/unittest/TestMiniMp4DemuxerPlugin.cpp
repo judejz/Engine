@@ -51,25 +51,25 @@ HWTEST(TestMiniMp4DemuxerPlugin, find_minimp4_demuxer_plugins_get_parameter, Tes
     std::shared_ptr<MiniMP4DemuxerPlugin> minimp4DemuxerPlugin = MiniMP4DemuxerPluginCreate("get parameter");
     ASSERT_TRUE(minimp4DemuxerPlugin != nullptr);
     ValueType para;
-    auto channelLayoutStatus =  minimp4DemuxerPlugin->GetParameter(Tag::AUDIO_CHANNEL_LAYOUT, para);
+    auto channelLayoutStatus = minimp4DemuxerPlugin->GetParameter(Tag::AUDIO_CHANNEL_LAYOUT, para);
     ASSERT_TRUE(channelLayoutStatus == Status::ERROR_UNIMPLEMENTED);
-    auto mediaTypeStatus =  minimp4DemuxerPlugin->GetParameter(Tag::MEDIA_TYPE, para);
+    auto mediaTypeStatus = minimp4DemuxerPlugin->GetParameter(Tag::MEDIA_TYPE, para);
     ASSERT_TRUE(mediaTypeStatus == Status::ERROR_UNIMPLEMENTED);
-    auto sampleRateStatus =  minimp4DemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_RATE, para);
+    auto sampleRateStatus = minimp4DemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_RATE, para);
     ASSERT_TRUE(sampleRateStatus == Status::ERROR_UNIMPLEMENTED);
-    auto bitrateStatus =  minimp4DemuxerPlugin->GetParameter(Tag::MEDIA_BITRATE, para);
+    auto bitrateStatus = minimp4DemuxerPlugin->GetParameter(Tag::MEDIA_BITRATE, para);
     ASSERT_TRUE(bitrateStatus == Status::ERROR_UNIMPLEMENTED);
-    auto channelsStatus =  minimp4DemuxerPlugin->GetParameter(Tag::AUDIO_CHANNELS, para);
+    auto channelsStatus = minimp4DemuxerPlugin->GetParameter(Tag::AUDIO_CHANNELS, para);
     ASSERT_TRUE(channelsStatus == Status::ERROR_UNIMPLEMENTED);
-    auto trackIdStatus =  minimp4DemuxerPlugin->GetParameter(Tag::TRACK_ID, para);
+    auto trackIdStatus = minimp4DemuxerPlugin->GetParameter(Tag::TRACK_ID, para);
     ASSERT_TRUE(trackIdStatus == Status::ERROR_UNIMPLEMENTED);
-    auto mimeStatus =  minimp4DemuxerPlugin->GetParameter(Tag::MIME, para);
+    auto mimeStatus = minimp4DemuxerPlugin->GetParameter(Tag::MIME, para);
     ASSERT_TRUE(mimeStatus == Status::ERROR_UNIMPLEMENTED);
-    auto mpegVersionStatus =  minimp4DemuxerPlugin->GetParameter(Tag::AUDIO_MPEG_VERSION, para);
+    auto mpegVersionStatus = minimp4DemuxerPlugin->GetParameter(Tag::AUDIO_MPEG_VERSION, para);
     ASSERT_TRUE(mpegVersionStatus == Status::ERROR_UNIMPLEMENTED);
-    auto sampleFormatStatus =  minimp4DemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_FORMAT, para);
+    auto sampleFormatStatus = minimp4DemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_FORMAT, para);
     ASSERT_TRUE(sampleFormatStatus == Status::ERROR_UNIMPLEMENTED);
-    auto samplePerFrameStatus =  minimp4DemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_PER_FRAME, para);
+    auto samplePerFrameStatus = minimp4DemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_PER_FRAME, para);
     ASSERT_TRUE(samplePerFrameStatus == Status::ERROR_UNIMPLEMENTED);
 }
 
@@ -77,22 +77,22 @@ HWTEST(TestMiniMp4DemuxerPlugin, find_minimp4_demuxer_plugins_set_parameter, Tes
 {
     std::shared_ptr<MiniMP4DemuxerPlugin> minimp4DemuxerPlugin = MiniMP4DemuxerPluginCreate("get parameter");
     ASSERT_TRUE(minimp4DemuxerPlugin != nullptr);
-    ASSERT_TRUE(minimp4DemuxerPlugin->SetParameter(Tag::AUDIO_CHANNEL_LAYOUT, AudioChannelLayout::STEREO)
-        == Status::ERROR_UNIMPLEMENTED);
+    ASSERT_TRUE(minimp4DemuxerPlugin->SetParameter(Tag::AUDIO_CHANNEL_LAYOUT, AudioChannelLayout::STEREO) ==
+                Status::ERROR_UNIMPLEMENTED);
     ASSERT_TRUE(minimp4DemuxerPlugin->SetParameter(Tag::MEDIA_TYPE, MediaType::AUDIO) == Status::ERROR_UNIMPLEMENTED);
     ASSERT_TRUE(minimp4DemuxerPlugin->SetParameter(Tag::TRACK_ID, 0) == Status::ERROR_UNIMPLEMENTED);
     ASSERT_TRUE(minimp4DemuxerPlugin->SetParameter(Tag::MIME, MEDIA_MIME_AUDIO_RAW) == Status::ERROR_UNIMPLEMENTED);
-    ASSERT_TRUE(minimp4DemuxerPlugin->SetParameter(Tag::AUDIO_SAMPLE_FORMAT, AudioSampleFormat::WAVE_FORMAT_PCM)
-        == Status::ERROR_UNIMPLEMENTED);
+    ASSERT_TRUE(minimp4DemuxerPlugin->SetParameter(Tag::AUDIO_SAMPLE_FORMAT, AudioSampleFormat::WAVE_FORMAT_PCM) ==
+                Status::ERROR_UNIMPLEMENTED);
     ASSERT_TRUE(minimp4DemuxerPlugin->SetParameter(Tag::AUDIO_SAMPLE_PER_FRAME, 8192) // sample per frame: 8192
-        == Status::ERROR_UNIMPLEMENTED);
+                == Status::ERROR_UNIMPLEMENTED);
 }
 
 HWTEST(TestMiniMp4DemuxerPlugin, find_minimp4_demuxer_plugins_get_allocator, TestSize.Level1)
 {
     std::shared_ptr<MiniMP4DemuxerPlugin> minimp4DemuxerPlugin = MiniMP4DemuxerPluginCreate("get allocator");
     ASSERT_TRUE(minimp4DemuxerPlugin != nullptr);
-    auto allocator =  minimp4DemuxerPlugin->GetAllocator();
+    auto allocator = minimp4DemuxerPlugin->GetAllocator();
     ASSERT_TRUE(allocator == nullptr);
 }
 

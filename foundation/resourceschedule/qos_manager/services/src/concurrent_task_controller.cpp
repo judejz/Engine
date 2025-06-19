@@ -33,24 +33,23 @@ using namespace OHOS::Security::AccessToken;
 namespace OHOS {
 namespace ConcurrentTask {
 namespace {
-    const std::string INTERVAL_DDL = "persist.ffrt.interval.renderthread";
-    const std::string INTERVAL_APP_RATE = "persist.ffrt.interval.appRate";
-    const std::string INTERVAL_RS_RATE = "persist.ffrt.interval.rsRate";
-    const std::string CONFIG_FILE_NAME = "etc/qos_manager/qos_manager_config.xml";
-    constexpr int CURRENT_RATE = 120;
-    constexpr int PARAM_TYPE = 1;
-    constexpr int UNI_APP_RATE_ID = -1;
-    const char RTG_SCHED_IPC_MAGIC = 0xAB;
-    constexpr int RTG_TYPE_MAX = 3;
-    constexpr int RS_UID = 1003;
-    constexpr int EXECUTOR_LIMIT_NUM = 3;
-    constexpr int APP_TYPE_VIDEO = 10067;
-    constexpr int APP_TYPE_VIDEO_CLIP = 10026;
-    constexpr int APP_TYPE_INVALID = -1;
-}
+const std::string INTERVAL_DDL = "persist.ffrt.interval.renderthread";
+const std::string INTERVAL_APP_RATE = "persist.ffrt.interval.appRate";
+const std::string INTERVAL_RS_RATE = "persist.ffrt.interval.rsRate";
+const std::string CONFIG_FILE_NAME = "etc/qos_manager/qos_manager_config.xml";
+constexpr int CURRENT_RATE = 120;
+constexpr int PARAM_TYPE = 1;
+constexpr int UNI_APP_RATE_ID = -1;
+const char RTG_SCHED_IPC_MAGIC = 0xAB;
+constexpr int RTG_TYPE_MAX = 3;
+constexpr int RS_UID = 1003;
+constexpr int EXECUTOR_LIMIT_NUM = 3;
+constexpr int APP_TYPE_VIDEO = 10067;
+constexpr int APP_TYPE_VIDEO_CLIP = 10026;
+constexpr int APP_TYPE_INVALID = -1;
+} // namespace
 
-#define CMD_ID_SET_RTG \
-    _IOWR(RTG_SCHED_IPC_MAGIC, SET_RTG, struct rtg_str_data)
+#define CMD_ID_SET_RTG _IOWR(RTG_SCHED_IPC_MAGIC, SET_RTG, struct rtg_str_data)
 
 TaskController& TaskController::GetInstance()
 {
@@ -243,7 +242,7 @@ void TaskController::QueryRenderServiceMain(int uid, int pid, IntervalReply& que
     }
     SetFrameRateAndPrioType(renderServiceMainGrpId_, CURRENT_RATE, PARAM_TYPE);
 }
- 
+
 void TaskController::QueryRenderServiceRender(int uid, int pid, IntervalReply& queryRs)
 {
     if (uid != RS_UID) {
@@ -398,14 +397,14 @@ void TaskController::TryCreateRSMainGrp()
         hardwareGrpId_ = renderServiceMainGrpId_;
     }
 }
- 
+
 void TaskController::TryCreateRSRenderGrp()
 {
     if (renderServiceRenderGrpId_ == -1) {
         renderServiceRenderGrpId_ = TryCreateSystemGroup();
     }
 }
- 
+
 void TaskController::TryCreateRsGroup()
 {
     TryCreateRSMainGrp();
@@ -449,7 +448,7 @@ bool TaskController::ParsePayload(const Json::Value& payload, int& uid, int& pid
         uid = stoi(payload["uid"].asString());
         pid = stoi(payload["pid"].asString());
         bundleName = payload["bundleName"].asString();
-    } catch(...) {
+    } catch (...) {
         CONCUR_LOGE("Unexpected uid or pid format");
         return false;
     }
@@ -693,7 +692,7 @@ void TaskController::InteractionSceneProcess(int status)
 {
     std::lock_guard<std::mutex> lock(ddlPowerModeLock_);
     if (ddlSceneSchedSwitch_) {
-        if (status ==  MSG_ENTER_INTERACTION_SCENE) {
+        if (status == MSG_ENTER_INTERACTION_SCENE) {
             DeadlinePerfMode();
         } else if (status == MSG_EXIT_INTERACTION_SCENE) {
             if (isVideoApp_) {
@@ -768,16 +767,15 @@ void TaskController::ModifyGameState(const Json::Value& payload)
     int oldGamePid = curGamePid_;
     int newGamePid = GetGamePid(gameMsg);
     curGamePid_ = newGamePid;
-    CONCUR_LOGI("[MSG_GAME]current game pid is %{public}d, old game pid is %{public}d",
-                newGamePid, oldGamePid);
+    CONCUR_LOGI("[MSG_GAME]current game pid is %{public}d, old game pid is %{public}d", newGamePid, oldGamePid);
     if (curGamePid_ == -1) {
         return;
     }
     std::lock_guard<std::mutex> lock(appInfoLock_);
     for (auto iter = foregroundApp_.begin(); iter != foregroundApp_.end(); iter++) {
         if (iter->GetPid() == curGamePid_ && iter->GetGrpId() >= 0) {
-            CONCUR_LOGI("[MSG_GAME]destroy rtg grp, pid is %{public}d grpId is %{public}d",
-                        iter->GetPid(), iter->GetGrpId());
+            CONCUR_LOGI(
+                "[MSG_GAME]destroy rtg grp, pid is %{public}d grpId is %{public}d", iter->GetPid(), iter->GetGrpId());
             DestroyRtgGrp(iter->GetGrpId());
             iter->SetGrpId(-1);
             break;
@@ -786,7 +784,7 @@ void TaskController::ModifyGameState(const Json::Value& payload)
     return;
 }
 
-int TaskController::GetGamePid(const std::string &gameMsg) const
+int TaskController::GetGamePid(const std::string& gameMsg) const
 {
     GameStatus status = GetGameScene(gameMsg);
     CONCUR_LOGI("[MSG_GAME]gamescene status %{public}d", status);
@@ -806,7 +804,7 @@ int TaskController::GetGamePid(const std::string &gameMsg) const
     return gamePid;
 }
 
-GameStatus TaskController::GetGameScene(const std::string &gameMsg) const
+GameStatus TaskController::GetGameScene(const std::string& gameMsg) const
 {
     if (gameMsg.find("gameScene\":\"1") != std::string::npos) {
         return GAME_ENTRY_MSG;
@@ -852,8 +850,7 @@ void TaskController::SetAppRate(const Json::Value& payload)
         if (ret == false) {
             CONCUR_LOGI("set app rate param failed");
         }
-        StartTrace(HITRACE_TAG_ACE,
-            "SetAppRate:" + std::to_string(appRate) + " ret:" + std::to_string(ret));
+        StartTrace(HITRACE_TAG_ACE, "SetAppRate:" + std::to_string(appRate) + " ret:" + std::to_string(ret));
         FinishTrace(HITRACE_TAG_ACE);
         return;
     }
@@ -866,8 +863,8 @@ void TaskController::SetAppRate(const Json::Value& payload)
         }
         appRate = FindRateFromInfo(uiTid, payload);
         if (appRate > 0 && appRate != iter->GetRate()) {
-            CONCUR_LOGI("set app rate %{public}d rtgId is %{public}d, old rate is %{public}d",
-                        appRate, rtgId, iter->GetRate());
+            CONCUR_LOGI(
+                "set app rate %{public}d rtgId is %{public}d, old rate is %{public}d", appRate, rtgId, iter->GetRate());
             SetFrameRate(rtgId, appRate);
             iter->SetRate(appRate);
         }
@@ -895,8 +892,8 @@ void TaskController::SetRenderServiceRate(const Json::Value& payload)
     int rsRate = FindRateFromInfo(renderServiceMainTid_, payload);
     std::lock_guard<std::mutex> lock(rateInfoLock_);
     if (renderServiceMainGrpId_ > 0 && rsRate > 0 && rsRate != systemRate_) {
-        CONCUR_LOGD("set rs rate %{public}d rtgId is %{public}d, old rate is %{public}d",
-                    rsRate, renderServiceMainGrpId_, systemRate_);
+        CONCUR_LOGD("set rs rate %{public}d rtgId is %{public}d, old rate is %{public}d", rsRate,
+            renderServiceMainGrpId_, systemRate_);
         SetFrameRate(renderServiceMainGrpId_, rsRate);
         systemRate_ = rsRate;
         if (ddlSceneSchedSwitch_ && ddlPowerModeEnable_ && configReader_) {
@@ -906,8 +903,7 @@ void TaskController::SetRenderServiceRate(const Json::Value& payload)
         if (ret == false) {
             CONCUR_LOGI("set rs rate param failed");
         }
-        StartTrace(HITRACE_TAG_ACE,
-            "SetRSRate:" + std::to_string(rsRate) + " ret:" + std::to_string(ret));
+        StartTrace(HITRACE_TAG_ACE, "SetRSRate:" + std::to_string(rsRate) + " ret:" + std::to_string(ret));
         FinishTrace(HITRACE_TAG_ACE);
     }
 }
@@ -918,16 +914,14 @@ void TaskController::SetAppAndRenderServicRate(int appRate, int rsRate)
     if (ret == false) {
         CONCUR_LOGI("set app rate param failed");
     }
-    StartTrace(HITRACE_TAG_ACE,
-        "SetAppRate:" + std::to_string(appRate) + " ret:" + std::to_string(ret));
+    StartTrace(HITRACE_TAG_ACE, "SetAppRate:" + std::to_string(appRate) + " ret:" + std::to_string(ret));
     FinishTrace(HITRACE_TAG_ACE);
 
     ret = OHOS::system::SetParameter(INTERVAL_RS_RATE, std::to_string(rsRate));
     if (ret == false) {
         CONCUR_LOGI("set rs rate param failed");
     }
-    StartTrace(HITRACE_TAG_ACE,
-        "SetRSRate:" + std::to_string(rsRate) + " ret:" + std::to_string(ret));
+    StartTrace(HITRACE_TAG_ACE, "SetRSRate:" + std::to_string(rsRate) + " ret:" + std::to_string(ret));
     FinishTrace(HITRACE_TAG_ACE);
 }
 
@@ -1009,8 +1003,7 @@ bool TaskController::IsVideoApp(int pid)
     }
     std::string bundleName = appBundleName[pid];
     if (appTypeCache_.find(bundleName) != appTypeCache_.end()) {
-        return appTypeCache_[bundleName] == APP_TYPE_VIDEO ||
-            appTypeCache_[bundleName]== APP_TYPE_VIDEO_CLIP;
+        return appTypeCache_[bundleName] == APP_TYPE_VIDEO || appTypeCache_[bundleName] == APP_TYPE_VIDEO_CLIP;
     }
     return false;
 }

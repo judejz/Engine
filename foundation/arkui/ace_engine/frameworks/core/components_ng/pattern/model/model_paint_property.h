@@ -45,7 +45,7 @@ public:
         propModelShaderInputBuffer_ = nullptr;
         propModelCustomRender_ = nullptr;
         propModelSource_ = std::string {};
-        propModelBackground_ = std::string{};
+        propModelBackground_ = std::string {};
     };
 
     ~ModelPaintProperty() override = default;
@@ -172,41 +172,27 @@ public:
         UpdateNeedsImageTexturePathsSetup(true);
     }
 
-    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(
-        CameraDistance, AnimatableFloat, Camera, PROPERTY_UPDATE_RENDER);
-    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(
-        CameraIsAngular, bool, Camera, PROPERTY_UPDATE_RENDER);
-    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(
-        CameraRotation, Quaternion, Camera, PROPERTY_UPDATE_RENDER);
-    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(
-        CameraLookAt, Vec3, Camera, PROPERTY_UPDATE_RENDER);
-    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(
-        CameraUp, Vec3, Camera, PROPERTY_UPDATE_RENDER);
-    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(
-        CameraZNear, float, Camera, PROPERTY_UPDATE_RENDER);
-    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(
-        CameraZFar, float, Camera, PROPERTY_UPDATE_RENDER);
-    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(
-        CameraFOV, float, Camera, PROPERTY_UPDATE_RENDER);
+    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(CameraDistance, AnimatableFloat, Camera, PROPERTY_UPDATE_RENDER);
+    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(CameraIsAngular, bool, Camera, PROPERTY_UPDATE_RENDER);
+    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(CameraRotation, Quaternion, Camera, PROPERTY_UPDATE_RENDER);
+    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(CameraLookAt, Vec3, Camera, PROPERTY_UPDATE_RENDER);
+    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(CameraUp, Vec3, Camera, PROPERTY_UPDATE_RENDER);
+    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(CameraZNear, float, Camera, PROPERTY_UPDATE_RENDER);
+    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(CameraZFar, float, Camera, PROPERTY_UPDATE_RENDER);
+    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(CameraFOV, float, Camera, PROPERTY_UPDATE_RENDER);
 
-    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(
-        ModelBackground, std::string, ModelBackground, PROPERTY_UPDATE_RENDER);
-    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(
-        ModelTransparent, bool, ModelBackground, PROPERTY_UPDATE_RENDER);
+    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(ModelBackground, std::string, ModelBackground, PROPERTY_UPDATE_RENDER);
+    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(ModelTransparent, bool, ModelBackground, PROPERTY_UPDATE_RENDER);
     DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(ModelSource, std::string, ModelSource, PROPERTY_UPDATE_RENDER);
-    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(
-        ShaderPath, std::string, ShaderPath, PROPERTY_UPDATE_RENDER);
+    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(ShaderPath, std::string, ShaderPath, PROPERTY_UPDATE_RENDER);
     DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(RenderWidth, float, RenderWidth, PROPERTY_UPDATE_RENDER);
     DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(RenderHeight, float, RenderHeight, PROPERTY_UPDATE_RENDER);
     DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(RenderFrameRate, float, RenderFrameRate, PROPERTY_UPDATE_RENDER);
     DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(
-        ModelCustomRender, std::shared_ptr<Render3D::CustomRenderDescriptor>, CustomRender,
-        PROPERTY_UPDATE_RENDER);
-    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(
-        ModelShaderInputBuffer, std::shared_ptr<Render3D::ShaderInputBuffer>, ShaderInputBuffer,
-        PROPERTY_UPDATE_RENDER);
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(
-        ModelLights, std::vector<RefPtr<ModelLight>>, PROPERTY_UPDATE_RENDER);
+        ModelCustomRender, std::shared_ptr<Render3D::CustomRenderDescriptor>, CustomRender, PROPERTY_UPDATE_RENDER);
+    DEFINE_NEEDS_SETUP_FLAG_TRIGGER_PROPERTY(ModelShaderInputBuffer, std::shared_ptr<Render3D::ShaderInputBuffer>,
+        ShaderInputBuffer, PROPERTY_UPDATE_RENDER);
+    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ModelLights, std::vector<RefPtr<ModelLight>>, PROPERTY_UPDATE_RENDER);
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_AND_USING_CALLBACK(
         ModelSingleLight, RefPtr<ModelLight>, PROPERTY_UPDATE_RENDER);
 
@@ -220,8 +206,7 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_AND_USING_CALLBACK(
         ModelSingleGeometry, std::shared_ptr<Render3D::Geometry>, PROPERTY_UPDATE_RENDER);
 
-    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(
-        ModelImageTexturePaths, std::vector<std::string>, PROPERTY_UPDATE_RENDER);
+    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ModelImageTexturePaths, std::vector<std::string>, PROPERTY_UPDATE_RENDER);
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_AND_USING_CALLBACK(
         ModelSingleImageTexturePath, std::string, PROPERTY_UPDATE_RENDER);
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ModelCameraMove, bool, PROPERTY_UPDATE_RENDER);

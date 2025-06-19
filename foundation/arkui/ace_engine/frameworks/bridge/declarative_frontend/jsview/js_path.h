@@ -23,6 +23,7 @@ namespace OHOS::Ace::Framework {
 
 class JSPath : public JSShapeAbstract {
     DECLARE_ACE_TYPE(JSPath, JSShapeAbstract);
+
 public:
     static void JSBind(BindingTarget globalObj);
     static void Create(const JSCallbackInfo& info);

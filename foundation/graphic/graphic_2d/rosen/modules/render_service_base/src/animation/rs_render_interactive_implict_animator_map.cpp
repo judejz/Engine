@@ -19,9 +19,7 @@
 namespace OHOS {
 namespace Rosen {
 using AnimatorPtr = std::shared_ptr<RSRenderInteractiveImplictAnimator>;
-RSRenderInteractiveImplictAnimatorMap::RSRenderInteractiveImplictAnimatorMap()
-{
-}
+RSRenderInteractiveImplictAnimatorMap::RSRenderInteractiveImplictAnimatorMap() {}
 
 bool RSRenderInteractiveImplictAnimatorMap::RegisterInteractiveImplictAnimator(const AnimatorPtr& animatorPtr)
 {

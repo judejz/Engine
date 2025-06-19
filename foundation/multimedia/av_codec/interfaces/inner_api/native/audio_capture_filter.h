@@ -31,8 +31,7 @@ class AudioCaptureFilter : public Filter, public std::enable_shared_from_this<Au
 public:
     explicit AudioCaptureFilter(std::string name, FilterType type);
     ~AudioCaptureFilter() override;
-    void Init(const std::shared_ptr<EventReceiver> &receiver,
-        const std::shared_ptr<FilterCallback> &callback) override;
+    void Init(const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback) override;
     Status DoPrepare() override;
     Status DoStart() override;
     Status DoPause() override;
@@ -40,32 +39,33 @@ public:
     Status DoStop() override;
     Status DoFlush() override;
     Status DoRelease() override;
-    void SetParameter(const std::shared_ptr<Meta> &meta) override;
-    void GetParameter(std::shared_ptr<Meta> &meta) override;
-    Status LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    Status UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    Status UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
+    void SetParameter(const std::shared_ptr<Meta>& meta) override;
+    void GetParameter(std::shared_ptr<Meta>& meta) override;
+    Status LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
+    Status UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
+    Status UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
     Status SendEos();
     FilterType GetFilterType();
     void SetAudioSource(int32_t source);
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &queue, std::shared_ptr<Meta> &meta);
-    Status OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-        const std::shared_ptr<FilterLinkCallback> &callback) override;
-    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-        const std::shared_ptr<FilterLinkCallback> &callback) override;
-    Status OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback> &callback) override;
-    void OnUnlinkedResult(const std::shared_ptr<Meta> &meta);
-    void OnUpdatedResult(const std::shared_ptr<Meta> &meta);
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta);
+    Status OnLinked(StreamType inType, const std::shared_ptr<Meta>& meta,
+        const std::shared_ptr<FilterLinkCallback>& callback) override;
+    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta>& meta,
+        const std::shared_ptr<FilterLinkCallback>& callback) override;
+    Status OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback>& callback) override;
+    void OnUnlinkedResult(const std::shared_ptr<Meta>& meta);
+    void OnUpdatedResult(const std::shared_ptr<Meta>& meta);
     Status SetAudioCaptureChangeCallback(
-        const std::shared_ptr<AudioStandard::AudioCapturerInfoChangeCallback> &callback);
-    Status GetCurrentCapturerChangeInfo(AudioStandard::AudioCapturerChangeInfo &changeInfo);
+        const std::shared_ptr<AudioStandard::AudioCapturerInfoChangeCallback>& callback);
+    Status GetCurrentCapturerChangeInfo(AudioStandard::AudioCapturerChangeInfo& changeInfo);
     int32_t GetMaxAmplitude();
-    void SetCallingInfo(int32_t appUid, int32_t appPid, const std::string &bundleName, uint64_t instanceId);
+    void SetCallingInfo(int32_t appUid, int32_t appPid, const std::string& bundleName, uint64_t instanceId);
+
 private:
     void ReadLoop();
     Status PrepareAudioCapture();
-    std::shared_ptr<Task> taskPtr_{nullptr};
-    std::shared_ptr<AudioCaptureModule::AudioCaptureModule> audioCaptureModule_{nullptr};
+    std::shared_ptr<Task> taskPtr_ { nullptr };
+    std::shared_ptr<AudioCaptureModule::AudioCaptureModule> audioCaptureModule_ { nullptr };
     sptr<AVBufferQueueProducer> outputBufferQueue_;
     AudioStandard::SourceType sourceType_ = AudioStandard::SourceType::SOURCE_TYPE_INVALID;
     std::shared_ptr<Meta> audioCaptureConfig_;
@@ -74,14 +74,13 @@ private:
     std::shared_ptr<FilterCallback> callback_;
 
     std::shared_ptr<Filter> nextFilter_;
-    std::atomic<bool> eos_{false};
+    std::atomic<bool> eos_ { false };
     std::string bundleName_;
-    uint64_t instanceId_{0};
-    int32_t appUid_ {0};
-    int32_t appPid_ {0};
+    uint64_t instanceId_ { 0 };
+    int32_t appUid_ { 0 };
+    int32_t appPid_ { 0 };
 };
 } // namespace Pipeline
 } // namespace Media
 } // namespace OHOS
 #endif // FILTERS_AUDIO_CAPTURE_FILTER_H
-

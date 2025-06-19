@@ -26,7 +26,7 @@ public:
     void SetQRCodeColor(const Color& color) override;
     void SetQRBackgroundColor(const Color& color) override;
     void SetContentOpacity(const double opacity) override;
-    
+
     static void SetQRCodeColor(FrameNode* frameNode, const Color& color);
     static void SetQRBackgroundColor(FrameNode* frameNode, const Color& color);
     static void SetContentOpacity(FrameNode* frameNode, const double opacity);

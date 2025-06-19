@@ -36,7 +36,8 @@ struct CJTextRange {
 class ACE_EXPORT NativePasteEvent : public OHOS::FFI::FFIData {
     DECL_TYPE(NativeTextCommonEvent, OHOS::FFI::FFIData)
 public:
-    explicit NativePasteEvent(OHOS::Ace::NG::TextCommonEvent* event) {
+    explicit NativePasteEvent(OHOS::Ace::NG::TextCommonEvent* event)
+    {
         event_ = event;
     }
 
@@ -55,20 +56,20 @@ private:
 };
 
 CJ_EXPORT void FfiOHOSAceFrameworkRichEditorCreateWithController(int64_t controller);
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorCustomKeyboard(void(*builder)());
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorCustomKeyboard(void (*builder)());
 CJ_EXPORT void FfiOHOSAceFrameworkRichEditorBindSelectionMenu(
-    int32_t spantype, void(*content)(), int32_t, void(*onAppear)(), void(*onDisappear)());
+    int32_t spantype, void (*content)(), int32_t, void (*onAppear)(), void (*onDisappear)());
 CJ_EXPORT void FfiOHOSAceFrameworkRichEditorCopyOptions(int32_t copyOptions);
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorOnReady(void(*callback)());
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorOnDeleteComplete(void(*callback)());
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorAboutToIMEInput(bool(*callback)(NativeRichEditorInsertValue));
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorOnIMEInputComplete(void(*callback)(NativeRichEditorTextSpanResult));
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorOnSelect(void(*callback)(NativeRichEditorSelection));
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorAboutToDelete(bool(*callback)(NativeRichEditorDeleteValue));
-CJ_EXPORT void FfiOHOSAceFrameworkRichEditorOnPaste(void(*callback)(int64_t));
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorOnReady(void (*callback)());
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorOnDeleteComplete(void (*callback)());
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorAboutToIMEInput(bool (*callback)(NativeRichEditorInsertValue));
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorOnIMEInputComplete(void (*callback)(NativeRichEditorTextSpanResult));
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorOnSelect(void (*callback)(NativeRichEditorSelection));
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorAboutToDelete(bool (*callback)(NativeRichEditorDeleteValue));
+CJ_EXPORT void FfiOHOSAceFrameworkRichEditorOnPaste(void (*callback)(int64_t));
 CJ_EXPORT void FfiOHOSAceFrameworkRichEditorPreventDefault(int64_t controller);
 CJ_EXPORT void FfiOHOSAceFrameworkRichEditorOnDidChange(
-    void(*callback)(CJTextRange rangeBefore, CJTextRange rangeAfter));
+    void (*callback)(CJTextRange rangeBefore, CJTextRange rangeAfter));
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_RICHEDITOR_FFI_H

@@ -18,13 +18,12 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MonitorServiceProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MonitorServiceProxy" };
 }
 
 namespace OHOS {
 namespace Media {
-MonitorServiceProxy::MonitorServiceProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<IStandardMonitorService>(impl)
+MonitorServiceProxy::MonitorServiceProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IStandardMonitorService>(impl)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -59,8 +58,8 @@ int32_t MonitorServiceProxy::SendIpc(uint32_t code)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(code, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Send %{public}d failed, error: %{public}d", code, error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "Send %{public}d failed, error: %{public}d", code, error);
 
     return reply.ReadInt32();
 }

@@ -53,25 +53,25 @@ struct PluginInfo {
  * Extra information about the plugin.
  * Describes the protocol types supported by the Source plugin for playback.
  */
-#define PLUGIN_INFO_EXTRA_PROTOCOL          "protocol"  // NOLINT: macro constant
+#define PLUGIN_INFO_EXTRA_PROTOCOL "protocol" // NOLINT: macro constant
 
 /**
  * Extra information about the plugin.
  * Describes the input source types supported by the Source plugin for record.
  */
-#define PLUGIN_INFO_EXTRA_INPUT_TYPE        "inputType"  // NOLINT: macro constant
+#define PLUGIN_INFO_EXTRA_INPUT_TYPE "inputType" // NOLINT: macro constant
 
 /**
  * Extra information about the plugin.
  * Describes the output types supported by the OutputSink plugin.
  */
-#define PLUGIN_INFO_EXTRA_OUTPUT_TYPE        "outputType"  // NOLINT: macro constant
+#define PLUGIN_INFO_EXTRA_OUTPUT_TYPE "outputType" // NOLINT: macro constant
 
 /**
  * Extra information about the plugin.
  * Describes the extensions supported by the Demuxer plugin.
  */
-#define PLUGIN_INFO_EXTRA_EXTENSIONS        "extensions" // NOLINT: macro constant
+#define PLUGIN_INFO_EXTRA_EXTENSIONS "extensions" // NOLINT: macro constant
 
 /**
  * Extra information about the plugin.
@@ -79,7 +79,7 @@ struct PluginInfo {
  *
  * ValueType: enum Plugin::CodecMode
  */
-#define PLUGIN_INFO_EXTRA_CODEC_MODE        "codec_mode" // NOLINT: macro constant
+#define PLUGIN_INFO_EXTRA_CODEC_MODE "codec_mode" // NOLINT: macro constant
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS

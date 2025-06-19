@@ -32,13 +32,13 @@ class Connection {
 public:
     using SConn = std::shared_ptr<Connection>;
     using Stmt = std::shared_ptr<Statement>;
-    using Notifier = std::function<void(const std::set<std::string> &tables)>;
-    using Creator = std::pair<int32_t, SConn> (*)(const RdbStoreConfig &config, bool isWriter);
-    using Repairer = int32_t (*)(const RdbStoreConfig &config);
-    using Deleter = int32_t (*)(const RdbStoreConfig &config);
-    static std::pair<int32_t, SConn> Create(const RdbStoreConfig &config, bool isWriter);
-    static int32_t Repair(const RdbStoreConfig &config);
-    static int32_t Delete(const RdbStoreConfig &config);
+    using Notifier = std::function<void(const std::set<std::string>& tables)>;
+    using Creator = std::pair<int32_t, SConn> (*)(const RdbStoreConfig& config, bool isWriter);
+    using Repairer = int32_t (*)(const RdbStoreConfig& config);
+    using Deleter = int32_t (*)(const RdbStoreConfig& config);
+    static std::pair<int32_t, SConn> Create(const RdbStoreConfig& config, bool isWriter);
+    static int32_t Repair(const RdbStoreConfig& config);
+    static int32_t Delete(const RdbStoreConfig& config);
     static int32_t RegisterCreator(int32_t dbType, Creator creator);
     static int32_t RegisterRepairer(int32_t dbType, Repairer repairer);
     static int32_t RegisterDeleter(int32_t dbType, Deleter deleter);
@@ -47,27 +47,27 @@ public:
     int32_t GetId() const;
     virtual ~Connection() = default;
     virtual int32_t OnInitialize() = 0;
-    virtual std::pair<int32_t, Stmt> CreateStatement(const std::string &sql, SConn conn) = 0;
+    virtual std::pair<int32_t, Stmt> CreateStatement(const std::string& sql, SConn conn) = 0;
     virtual int32_t GetDBType() const = 0;
     virtual bool IsWriter() const = 0;
-    virtual int32_t ReSetKey(const RdbStoreConfig &config) = 0;
+    virtual int32_t ReSetKey(const RdbStoreConfig& config) = 0;
     virtual int32_t TryCheckPoint() = 0;
     virtual int32_t LimitWalSize() = 0;
-    virtual int32_t ConfigLocale(const std::string &localeStr) = 0;
-    virtual int32_t CleanDirtyData(const std::string &table, uint64_t cursor) = 0;
-    virtual int32_t SubscribeTableChanges(const Notifier &notifier) = 0;
+    virtual int32_t ConfigLocale(const std::string& localeStr) = 0;
+    virtual int32_t CleanDirtyData(const std::string& table, uint64_t cursor) = 0;
+    virtual int32_t SubscribeTableChanges(const Notifier& notifier) = 0;
     virtual int32_t GetMaxVariable() const = 0;
     virtual int32_t GetJournalMode() = 0;
     virtual int32_t ClearCache() = 0;
-    virtual int32_t Subscribe(const std::string &event,
-        const std::shared_ptr<DistributedRdb::RdbStoreObserver> &observer) = 0;
-    virtual int32_t Unsubscribe(const std::string &event,
-        const std::shared_ptr<DistributedRdb::RdbStoreObserver> &observer) = 0;
-    virtual int32_t Backup(const std::string &databasePath, const std::vector<uint8_t> &destEncryptKey,
-        bool isAsync, SlaveStatus &slaveStatus) = 0;
-    virtual int32_t Restore(const std::string &databasePath, const std::vector<uint8_t> &destEncryptKey,
-        SlaveStatus &slaveStatus) = 0;
-    virtual ExchangeStrategy GenerateExchangeStrategy(const SlaveStatus &status) = 0;
+    virtual int32_t Subscribe(
+        const std::string& event, const std::shared_ptr<DistributedRdb::RdbStoreObserver>& observer) = 0;
+    virtual int32_t Unsubscribe(
+        const std::string& event, const std::shared_ptr<DistributedRdb::RdbStoreObserver>& observer) = 0;
+    virtual int32_t Backup(const std::string& databasePath, const std::vector<uint8_t>& destEncryptKey, bool isAsync,
+        SlaveStatus& slaveStatus) = 0;
+    virtual int32_t Restore(
+        const std::string& databasePath, const std::vector<uint8_t>& destEncryptKey, SlaveStatus& slaveStatus) = 0;
+    virtual ExchangeStrategy GenerateExchangeStrategy(const SlaveStatus& status) = 0;
 
 private:
     int32_t id_ = 0;

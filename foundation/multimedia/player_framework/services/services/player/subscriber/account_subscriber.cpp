@@ -21,7 +21,7 @@
 
 namespace OHOS {
 namespace Media {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "AccountSubscriber"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "AccountSubscriber" };
 std::shared_ptr<AccountSubscriber> AccountSubscriber::instance_ = nullptr;
 
 std::shared_ptr<AccountSubscriber> AccountSubscriber::GetInstance()
@@ -39,7 +39,7 @@ std::shared_ptr<AccountSubscriber> AccountSubscriber::GetInstance()
     return instance_;
 }
 
-AccountSubscriber::AccountSubscriber(const EventFwk::CommonEventSubscribeInfo &subscribeInfo)
+AccountSubscriber::AccountSubscriber(const EventFwk::CommonEventSubscribeInfo& subscribeInfo)
     : EventFwk::CommonEventSubscriber(subscribeInfo)
 {
     MEDIA_LOGI("create instance");
@@ -52,7 +52,7 @@ AccountSubscriber::~AccountSubscriber()
     MEDIA_LOGI("free instance");
 }
 
-void AccountSubscriber::DispatchEvent(int32_t userId, const std::string &action)
+void AccountSubscriber::DispatchEvent(int32_t userId, const std::string& action)
 {
     std::lock_guard<std::mutex> lock(userMutex_);
     auto mapIt = userMap_.find(userId);
@@ -66,7 +66,7 @@ void AccountSubscriber::DispatchEvent(int32_t userId, const std::string &action)
     }
 }
 
-void AccountSubscriber::OnReceiveEvent(const EventFwk::CommonEventData &eventData)
+void AccountSubscriber::OnReceiveEvent(const EventFwk::CommonEventData& eventData)
 {
     const AAFwk::Want& want = eventData.GetWant();
     std::string action = want.GetAction();
@@ -82,8 +82,8 @@ void AccountSubscriber::OnReceiveEvent(const EventFwk::CommonEventData &eventDat
     }
 }
 
-void AccountSubscriber::RegisterCommonEventReceiver(int32_t userId,
-    const std::shared_ptr<CommonEventReceiver> &receiver)
+void AccountSubscriber::RegisterCommonEventReceiver(
+    int32_t userId, const std::shared_ptr<CommonEventReceiver>& receiver)
 {
     MEDIA_LOGI("receiver is 0x%{public}06" PRIXPTR ", userId %{public}d", FAKE_POINTER(receiver.get()), userId);
     if (userId < 0 || receiver == nullptr) {
@@ -101,8 +101,7 @@ void AccountSubscriber::RegisterCommonEventReceiver(int32_t userId,
         userMap_[userId] = vct;
         return;
     }
-    auto receiverIt = std::find(mapIt->second.begin(), mapIt->second.end(),
-        receiver);
+    auto receiverIt = std::find(mapIt->second.begin(), mapIt->second.end(), receiver);
     if (receiverIt != mapIt->second.end()) {
         MEDIA_LOGI("register fail, receiver already exists");
         return;
@@ -110,8 +109,8 @@ void AccountSubscriber::RegisterCommonEventReceiver(int32_t userId,
     mapIt->second.push_back(receiver);
 }
 
-void AccountSubscriber::UnregisterCommonEventReceiver(int32_t userId,
-    const std::shared_ptr<CommonEventReceiver> &receiver)
+void AccountSubscriber::UnregisterCommonEventReceiver(
+    int32_t userId, const std::shared_ptr<CommonEventReceiver>& receiver)
 {
     MEDIA_LOGI("receiver is 0x%{public}06" PRIXPTR ", userId %{public}d", FAKE_POINTER(receiver.get()), userId);
     if (userId < 0 || receiver == nullptr) {
@@ -123,8 +122,7 @@ void AccountSubscriber::UnregisterCommonEventReceiver(int32_t userId,
         MEDIA_LOGI("unregister fail, cannot find userId");
         return;
     }
-    auto receiverIt = std::find(mapIt->second.begin(), mapIt->second.end(),
-        receiver);
+    auto receiverIt = std::find(mapIt->second.begin(), mapIt->second.end(), receiver);
     if (receiverIt == mapIt->second.end()) {
         MEDIA_LOGI("unregister fail, cannot find receiver");
         return;
@@ -132,8 +130,7 @@ void AccountSubscriber::UnregisterCommonEventReceiver(int32_t userId,
     mapIt->second.erase(receiverIt);
     if (mapIt->second.empty()) {
         userMap_.erase(mapIt);
-        MEDIA_LOGI("remove userId %{public}d, map size %{public}u", userId,
-            static_cast<uint32_t>(userMap_.size()));
+        MEDIA_LOGI("remove userId %{public}d, map size %{public}u", userId, static_cast<uint32_t>(userMap_.size()));
     }
     if (userMap_.empty()) {
         EventFwk::CommonEventManager::NewUnSubscribeCommonEvent(instance_);

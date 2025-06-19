@@ -22,7 +22,7 @@ extern const char _binary_gridobjectsortcomponent_abc_end[];
 
 // Napi get abc code function
 extern "C" __attribute__((visibility("default"))) void NAPI_arkui_advanced_GridObjectSortComponent_GetABCCode(
-    const char **buf, int *buflen)
+    const char** buf, int* buflen)
 {
     if (buf != nullptr) {
         *buf = _binary_gridobjectsortcomponent_abc_start;

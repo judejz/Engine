@@ -73,8 +73,7 @@ bool EventManager::DispatchKeyEvent(const KeyEvent& event, const RefPtr<FocusNod
     return true;
 }
 
-bool EventManager::DispatchTabIndexEventNG(
-    const KeyEvent& event, const RefPtr<NG::FrameNode>& mainView)
+bool EventManager::DispatchTabIndexEventNG(const KeyEvent& event, const RefPtr<NG::FrameNode>& mainView)
 {
     return !instanceId_;
 }
@@ -159,5 +158,5 @@ EventManager::EventManager() {}
 
 void EventManager::DumpEvent() const {}
 
-void AddGestureSnapshot(int32_t finger, int32_t depth,  const RefPtr<TouchEventTarget>& target) {}
+void AddGestureSnapshot(int32_t finger, int32_t depth, const RefPtr<TouchEventTarget>& target) {}
 } // namespace OHOS::Ace

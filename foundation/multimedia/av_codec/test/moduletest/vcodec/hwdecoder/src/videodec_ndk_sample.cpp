@@ -32,13 +32,13 @@ constexpr int32_t SIXTEEN = 16;
 constexpr int32_t TWENTY_FOUR = 24;
 constexpr uint8_t H264_NALU_TYPE = 0x1f;
 constexpr uint32_t START_CODE_SIZE = 4;
-constexpr uint8_t START_CODE[START_CODE_SIZE] = {0, 0, 0, 1};
+constexpr uint8_t START_CODE[START_CODE_SIZE] = { 0, 0, 0, 1 };
 constexpr uint8_t SPS = 7;
 constexpr uint8_t PPS = 8;
 constexpr int32_t RES_CHANGE_TIME = 4;
 constexpr int32_t CROP_INFO_SIZE = 2;
-constexpr int32_t CROP_INFO[RES_CHANGE_TIME][CROP_INFO_SIZE] = {{621, 1103},
-    {1079, 1919}, {719, 1279}, {855, 1919}};
+constexpr int32_t CROP_INFO[RES_CHANGE_TIME][CROP_INFO_SIZE] = { { 621, 1103 }, { 1079, 1919 }, { 719, 1279 },
+    { 855, 1919 } };
 
 constexpr int32_t CROP_BOTTOM = 0;
 constexpr int32_t CROP_RIGHT = 1;
@@ -46,15 +46,15 @@ constexpr int32_t DEFAULT_ANGLE = 90;
 constexpr int32_t SYS_MAX_INPUT_SIZE = 1024 * 1024 * 24;
 SHA512_CTX c;
 unsigned char md[SHA512_DIGEST_LENGTH];
-VDecNdkSample *dec_sample = nullptr;
+VDecNdkSample* dec_sample = nullptr;
 
-void clearIntqueue(std::queue<uint32_t> &q)
+void clearIntqueue(std::queue<uint32_t>& q)
 {
     std::queue<uint32_t> empty;
     swap(empty, q);
 }
 
-void clearBufferqueue(std::queue<OH_AVCodecBufferAttr> &q)
+void clearBufferqueue(std::queue<OH_AVCodecBufferAttr>& q)
 {
     std::queue<OH_AVCodecBufferAttr> empty;
     swap(empty, q);
@@ -77,7 +77,7 @@ public:
 private:
     int64_t timestamp = 0;
     Rect damage = {};
-    sptr<Surface> cs {nullptr};
+    sptr<Surface> cs { nullptr };
 };
 
 VDecNdkSample::~VDecNdkSample()
@@ -92,12 +92,12 @@ VDecNdkSample::~VDecNdkSample()
     Release();
 }
 
-void VdecError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+void VdecError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     cout << "Error errorCode=" << errorCode << endl;
 }
 
-void VdecFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+void VdecFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     int32_t current_width = 0;
     int32_t current_height = 0;
@@ -125,12 +125,12 @@ void VdecFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
     }
 }
 
-void VdecInputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+void VdecInputDataReady(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
     if (dec_sample->isFlushing_) {
         return;
     }
-    
+
     if (dec_sample->inputCallbackFlush && dec_sample->outCount > 1) {
         dec_sample->Flush();
         cout << "OH_VideoDecoder_Flush end" << endl;
@@ -147,15 +147,15 @@ void VdecInputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, vo
         dec_sample->signal_->outCond_.notify_all();
         return;
     }
-    VDecSignal *signal = static_cast<VDecSignal *>(userData);
+    VDecSignal* signal = static_cast<VDecSignal*>(userData);
     unique_lock<mutex> lock(signal->inMutex_);
     signal->inIdxQueue_.push(index);
     signal->inBufferQueue_.push(data);
     signal->inCond_.notify_all();
 }
 
-void VdecOutputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr,
-                         void *userData)
+void VdecOutputDataReady(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
     if (dec_sample->isFlushing_) {
         return;
@@ -176,7 +176,7 @@ void VdecOutputDataReady(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, O
         dec_sample->signal_->outCond_.notify_all();
         return;
     }
-    VDecSignal *signal = static_cast<VDecSignal *>(userData);
+    VDecSignal* signal = static_cast<VDecSignal*>(userData);
     unique_lock<mutex> lock(signal->outMutex_);
     signal->outIdxQueue_.push(index);
     signal->attrQueue_.push(*attr);
@@ -188,7 +188,7 @@ void VDecNdkSample::Flush_buffer()
 {
     unique_lock<mutex> inLock(signal_->inMutex_);
     clearIntqueue(signal_->inIdxQueue_);
-    std::queue<OH_AVMemory *> empty;
+    std::queue<OH_AVMemory*> empty;
     swap(empty, signal_->inBufferQueue_);
     signal_->inCond_.notify_all();
     inLock.unlock();
@@ -199,7 +199,7 @@ void VDecNdkSample::Flush_buffer()
     outLock.unlock();
 }
 
-bool VDecNdkSample::MdCompare(unsigned char buffer[], int len, const char *source[])
+bool VDecNdkSample::MdCompare(unsigned char buffer[], int len, const char* source[])
 {
     bool result = true;
     for (int i = 0; i < len; i++) {
@@ -223,7 +223,7 @@ int32_t VDecNdkSample::ConfigureVideoDecoder()
             errCount++;
         }
     }
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     if (format == nullptr) {
         cout << "Fatal: Failed to create format" << endl;
         return AV_ERR_UNKNOWN;
@@ -250,7 +250,7 @@ void VDecNdkSample::CreateSurface()
     auto p = cs[0]->GetProducer();
     ps[0] = Surface::CreateSurfaceAsProducer(p);
     nativeWindow[0] = CreateNativeWindowFromSurface(&ps[0]);
-    if (autoSwitchSurface)  {
+    if (autoSwitchSurface) {
         cs[1] = Surface::CreateSurfaceAsConsumer();
         sptr<IBufferConsumerListener> listener2 = new TestConsumerListener(cs[1], OUT_DIR2);
         cs[1]->RegisterConsumerListener(listener2);
@@ -344,7 +344,7 @@ int32_t VDecNdkSample::SetVideoDecoderCallback()
     cb_.onStreamChanged = VdecFormatChanged;
     cb_.onNeedInputData = VdecInputDataReady;
     cb_.onNeedOutputData = VdecOutputDataReady;
-    return OH_VideoDecoder_SetCallback(vdec_, cb_, static_cast<void *>(signal_));
+    return OH_VideoDecoder_SetCallback(vdec_, cb_, static_cast<void*>(signal_));
 }
 
 void VDecNdkSample::ReleaseInFile()
@@ -442,7 +442,7 @@ void VDecNdkSample::testAPI()
     OH_VideoDecoder_Prepare(vdec_);
     OH_VideoDecoder_Start(vdec_);
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, DEFAULT_WIDTH);
     (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, DEFAULT_HEIGHT);
     (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, AV_PIXEL_FORMAT_NV12);
@@ -515,7 +515,7 @@ void VDecNdkSample::InputFuncTest()
     }
 }
 
-int32_t VDecNdkSample::PushData(uint32_t index, OH_AVMemory *buffer)
+int32_t VDecNdkSample::PushData(uint32_t index, OH_AVMemory* buffer)
 {
     static uint32_t repeat_count = 0;
     OH_AVCodecBufferAttr attr;
@@ -551,7 +551,7 @@ int32_t VDecNdkSample::PushData(uint32_t index, OH_AVMemory *buffer)
     return SendData(bufferSize, index, buffer);
 }
 
-int32_t VDecNdkSample::CheckAndReturnBufferSize(OH_AVMemory *buffer)
+int32_t VDecNdkSample::CheckAndReturnBufferSize(OH_AVMemory* buffer)
 {
     int32_t size = OH_AVMemory_GetSize(buffer);
     if ((maxInputSize < 0) && (size < 0)) {
@@ -562,10 +562,10 @@ int32_t VDecNdkSample::CheckAndReturnBufferSize(OH_AVMemory *buffer)
     return size;
 }
 
-uint32_t VDecNdkSample::SendData(uint32_t bufferSize, uint32_t index, OH_AVMemory *buffer)
+uint32_t VDecNdkSample::SendData(uint32_t bufferSize, uint32_t index, OH_AVMemory* buffer)
 {
     OH_AVCodecBufferAttr attr;
-    uint8_t *fileBuffer = new uint8_t[bufferSize + START_CODE_SIZE];
+    uint8_t* fileBuffer = new uint8_t[bufferSize + START_CODE_SIZE];
     if (fileBuffer == nullptr) {
         delete[] fileBuffer;
         return 0;
@@ -573,7 +573,7 @@ uint32_t VDecNdkSample::SendData(uint32_t bufferSize, uint32_t index, OH_AVMemor
     if (memcpy_s(fileBuffer, bufferSize + START_CODE_SIZE, START_CODE, START_CODE_SIZE) != EOK) {
         cout << "Fatal: memory copy failed" << endl;
     }
-    (void)inFile_->read((char *)fileBuffer + START_CODE_SIZE, bufferSize);
+    (void)inFile_->read((char*)fileBuffer + START_CODE_SIZE, bufferSize);
     if ((fileBuffer[START_CODE_SIZE] & H264_NALU_TYPE) == SPS ||
         (fileBuffer[START_CODE_SIZE] & H264_NALU_TYPE) == PPS) {
         attr.flags = AVCODEC_BUFFER_FLAGS_CODEC_DATA;
@@ -585,7 +585,7 @@ uint32_t VDecNdkSample::SendData(uint32_t bufferSize, uint32_t index, OH_AVMemor
         delete[] fileBuffer;
         return 0;
     }
-    uint8_t *avBuffer = OH_AVMemory_GetAddr(buffer);
+    uint8_t* avBuffer = OH_AVMemory_GetAddr(buffer);
     if (avBuffer == nullptr) {
         cout << "avBuffer == nullptr" << endl;
         inFile_->clear();
@@ -616,7 +616,7 @@ uint32_t VDecNdkSample::SendData(uint32_t bufferSize, uint32_t index, OH_AVMemor
 
 void VDecNdkSample::CheckOutputDescription()
 {
-    OH_AVFormat *newFormat = OH_VideoDecoder_GetOutputDescription(vdec_);
+    OH_AVFormat* newFormat = OH_VideoDecoder_GetOutputDescription(vdec_);
     if (newFormat != nullptr) {
         int32_t cropTop = 0;
         int32_t cropBottom = 0;
@@ -635,7 +635,7 @@ void VDecNdkSample::CheckOutputDescription()
         OH_AVFormat_GetIntValue(newFormat, OH_MD_KEY_VIDEO_PIC_WIDTH, &picWidth);
         OH_AVFormat_GetIntValue(newFormat, OH_MD_KEY_VIDEO_PIC_HEIGHT, &picHeight);
         if (cropTop != expectCropTop || cropBottom != expectCropBottom || cropLeft != expectCropLeft) {
-            std::cout << "cropTop:" << cropTop << " cropBottom:" << cropBottom << " cropLeft:" << cropLeft <<std::endl;
+            std::cout << "cropTop:" << cropTop << " cropBottom:" << cropBottom << " cropLeft:" << cropLeft << std::endl;
             errCount++;
         }
         if (cropRight != expectCropRight || stride <= 0 || sliceHeight <= 0) {
@@ -660,7 +660,7 @@ void VDecNdkSample::AutoSwitchSurface()
         if (OH_VideoDecoder_SetSurface(vdec_, nativeWindow[switchSurfaceFlag]) != AV_ERR_OK) {
             errCount++;
         }
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         int32_t angle = DEFAULT_ANGLE * reinterpret_cast<int32_t>(switchSurfaceFlag);
         (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_ROTATION, angle);
         OH_VideoDecoder_SetParameter(vdec_, format);
@@ -689,7 +689,7 @@ void VDecNdkSample::OutputFuncTest()
         }
         index = signal_->outIdxQueue_.front();
         attr = signal_->attrQueue_.front();
-        OH_AVMemory *buffer = signal_->outBufferQueue_.front();
+        OH_AVMemory* buffer = signal_->outBufferQueue_.front();
         signal_->outBufferQueue_.pop();
         signal_->outIdxQueue_.pop();
         signal_->attrQueue_.pop();
@@ -712,20 +712,19 @@ void VDecNdkSample::OutputFuncTest()
     }
 }
 
-void VDecNdkSample::ProcessOutputData(OH_AVMemory *buffer, uint32_t index)
+void VDecNdkSample::ProcessOutputData(OH_AVMemory* buffer, uint32_t index)
 {
     if (!SF_OUTPUT) {
         uint32_t size = OH_AVMemory_GetSize(buffer);
         if (size >= DEFAULT_WIDTH * DEFAULT_HEIGHT * THREE >> 1) {
-            uint8_t *cropBuffer = new uint8_t[size];
-            if (memcpy_s(cropBuffer, size, OH_AVMemory_GetAddr(buffer),
-                         DEFAULT_WIDTH * DEFAULT_HEIGHT) != EOK) {
+            uint8_t* cropBuffer = new uint8_t[size];
+            if (memcpy_s(cropBuffer, size, OH_AVMemory_GetAddr(buffer), DEFAULT_WIDTH * DEFAULT_HEIGHT) != EOK) {
                 cout << "Fatal: memory copy failed Y" << endl;
             }
             // copy UV
             uint32_t uvSize = size - DEFAULT_WIDTH * DEFAULT_HEIGHT;
             if (memcpy_s(cropBuffer + DEFAULT_WIDTH * DEFAULT_HEIGHT, uvSize,
-                         OH_AVMemory_GetAddr(buffer) + DEFAULT_WIDTH * DEFAULT_HEIGHT, uvSize) != EOK) {
+                    OH_AVMemory_GetAddr(buffer) + DEFAULT_WIDTH * DEFAULT_HEIGHT, uvSize) != EOK) {
                 cout << "Fatal: memory copy failed UV" << endl;
             }
             SHA512_Update(&c, cropBuffer, size);
@@ -841,7 +840,7 @@ void VDecNdkSample::StopOutloop()
     }
 }
 
-int32_t VDecNdkSample::SetParameter(OH_AVFormat *format)
+int32_t VDecNdkSample::SetParameter(OH_AVFormat* format)
 {
     return OH_VideoDecoder_SetParameter(vdec_, format);
 }
@@ -850,7 +849,7 @@ int32_t VDecNdkSample::SwitchSurface()
 {
     int32_t ret = OH_VideoDecoder_SetSurface(vdec_, nativeWindow[switchSurfaceFlag]);
     switchSurfaceFlag = (switchSurfaceFlag == 1) ? 0 : 1;
-    cout << "manual switch surf "<< switchSurfaceFlag << endl;
+    cout << "manual switch surf " << switchSurfaceFlag << endl;
     return ret;
 }
 

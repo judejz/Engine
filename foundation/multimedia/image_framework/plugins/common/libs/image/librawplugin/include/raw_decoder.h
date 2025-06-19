@@ -27,14 +27,14 @@ public:
     ~RawDecoder() override;
 
 public:
-    void SetSource(InputDataStream &sourceStream) override;
+    void SetSource(InputDataStream& sourceStream) override;
     void Reset() override;
     bool HasProperty(std::string key) override;
-    uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info) override;
-    uint32_t Decode(uint32_t index, DecodeContext &context) override;
-    uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &progContext) override;
-    uint32_t GetTopLevelImageNum(uint32_t &num) override;
-    uint32_t GetImageSize(uint32_t index, Size &size) override;
+    uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info) override;
+    uint32_t Decode(uint32_t index, DecodeContext& context) override;
+    uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& progContext) override;
+    uint32_t GetTopLevelImageNum(uint32_t& num) override;
+    uint32_t GetImageSize(uint32_t index, Size& size) override;
 #ifdef IMAGE_COLORSPACE_FLAG
     bool IsSupportICCProfile() override
     {
@@ -46,10 +46,10 @@ private:
     uint32_t DoDecodeHeader();
     uint32_t DoDecodeHeaderByPiex();
 
-    uint32_t DoSetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info);
-    uint32_t DoGetImageSize(uint32_t index, Size &size);
+    uint32_t DoSetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info);
+    uint32_t DoGetImageSize(uint32_t index, Size& size);
 
-    uint32_t DoDecode(uint32_t index, DecodeContext &context);
+    uint32_t DoDecode(uint32_t index, DecodeContext& context);
 
 private:
     enum class RawDecodingState : int32_t {
@@ -63,8 +63,8 @@ private:
         IMAGE_DECODED = 7
     };
 
-    InputDataStream *inputStream_ {nullptr};
-    RawDecodingState state_ {RawDecodingState::UNDECIDED};
+    InputDataStream* inputStream_ { nullptr };
+    RawDecodingState state_ { RawDecodingState::UNDECIDED };
     PixelDecodeOptions opts_;
     PlImageInfo info_;
 

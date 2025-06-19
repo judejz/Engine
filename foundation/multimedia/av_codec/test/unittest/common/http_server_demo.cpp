@@ -55,12 +55,12 @@ void HttpServerDemo::StartServer(int32_t port)
     inet_pton(AF_INET, "127.0.0.1", &servaddr.sin_addr);
     servaddr.sin_port = htons(port);
     int32_t reuseAddr = 1;
-    setsockopt(listenFd_, SOL_SOCKET, SO_REUSEADDR, static_cast<void *>(&reuseAddr), sizeof(int32_t));
-    setsockopt(listenFd_, SOL_SOCKET, SO_REUSEPORT, static_cast<void *>(&reuseAddr), sizeof(int32_t));
+    setsockopt(listenFd_, SOL_SOCKET, SO_REUSEADDR, static_cast<void*>(&reuseAddr), sizeof(int32_t));
+    setsockopt(listenFd_, SOL_SOCKET, SO_REUSEPORT, static_cast<void*>(&reuseAddr), sizeof(int32_t));
     int32_t flags = fcntl(listenFd_, F_GETFL, 0);
     fcntl(listenFd_, F_SETFL, flags | O_NONBLOCK);
 
-    int32_t ret = bind(listenFd_, reinterpret_cast<struct sockaddr *>(&servaddr), sizeof(servaddr));
+    int32_t ret = bind(listenFd_, reinterpret_cast<struct sockaddr*>(&servaddr), sizeof(servaddr));
     if (ret == -1) {
         std::cout << "bind error" << std::endl;
         return;
@@ -87,7 +87,7 @@ void HttpServerDemo::StopServer()
     listenFd_ = 0;
 }
 
-void HttpServerDemo::CloseFd(int32_t &connFd, int32_t &fileFd, bool connCond, bool fileCond)
+void HttpServerDemo::CloseFd(int32_t& connFd, int32_t& fileFd, bool connCond, bool fileCond)
 {
     if (connCond) {
         close(connFd);
@@ -97,7 +97,7 @@ void HttpServerDemo::CloseFd(int32_t &connFd, int32_t &fileFd, bool connCond, bo
     }
 }
 
-void HttpServerDemo::GetRange(const std::string &recvStr, int32_t &startPos, int32_t &endPos)
+void HttpServerDemo::GetRange(const std::string& recvStr, int32_t& startPos, int32_t& endPos)
 {
     std::regex regexRange("Range:\\sbytes=(\\d+)-(\\d+)?");
     std::regex regexDigital("\\d+");
@@ -112,7 +112,7 @@ void HttpServerDemo::GetRange(const std::string &recvStr, int32_t &startPos, int
     }
 }
 
-void HttpServerDemo::GetKeepAlive(const std::string &recvStr, int32_t &keep)
+void HttpServerDemo::GetKeepAlive(const std::string& recvStr, int32_t& keep)
 {
     std::regex regexRange("Keep-(A|a)live:\\stimeout=(\\d+)");
     std::regex regexDigital("\\d+");
@@ -126,7 +126,7 @@ void HttpServerDemo::GetKeepAlive(const std::string &recvStr, int32_t &keep)
     }
 }
 
-void HttpServerDemo::GetFilePath(const std::string &recvStr, std::string &path)
+void HttpServerDemo::GetFilePath(const std::string& recvStr, std::string& path)
 {
     std::regex regexRange("GET\\s(.+)\\sHTTP");
     std::smatch matchVals;
@@ -139,7 +139,7 @@ void HttpServerDemo::GetFilePath(const std::string &recvStr, std::string &path)
     path = SERVER_FILE_PATH + path;
 }
 
-int32_t HttpServerDemo::SendRequestSize(int32_t &connFd, int32_t &fileFd, const std::string &recvStr)
+int32_t HttpServerDemo::SendRequestSize(int32_t& connFd, int32_t& fileFd, const std::string& recvStr)
 {
     int32_t startPos = 0;
     int32_t endPos = 0;
@@ -180,7 +180,7 @@ int32_t HttpServerDemo::SendRequestSize(int32_t &connFd, int32_t &fileFd, const 
     return size;
 }
 
-int32_t HttpServerDemo::SetKeepAlive(int32_t &connFd, int32_t &keepAlive, int32_t &keepIdle)
+int32_t HttpServerDemo::SetKeepAlive(int32_t& connFd, int32_t& keepAlive, int32_t& keepIdle)
 {
     int ret = 0;
     if (keepIdle <= 0) {
@@ -188,20 +188,20 @@ int32_t HttpServerDemo::SetKeepAlive(int32_t &connFd, int32_t &keepAlive, int32_
     }
     int32_t keepInterval = 1;
     int32_t keepCount = 1;
-    ret = setsockopt(connFd, SOL_SOCKET, SO_KEEPALIVE, static_cast<void *>(&keepAlive), sizeof(keepAlive));
+    ret = setsockopt(connFd, SOL_SOCKET, SO_KEEPALIVE, static_cast<void*>(&keepAlive), sizeof(keepAlive));
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == 0, ret, "set SO_KEEPALIVE failed, ret=%d", ret);
-    ret = setsockopt(connFd, SOL_TCP, TCP_KEEPIDLE, static_cast<void *>(&keepIdle), sizeof(keepIdle));
+    ret = setsockopt(connFd, SOL_TCP, TCP_KEEPIDLE, static_cast<void*>(&keepIdle), sizeof(keepIdle));
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == 0, ret, "set TCP_KEEPIDLE failed, ret=%d", ret);
-    ret = setsockopt(connFd, SOL_TCP, TCP_KEEPINTVL, static_cast<void *>(&keepInterval), sizeof(keepInterval));
+    ret = setsockopt(connFd, SOL_TCP, TCP_KEEPINTVL, static_cast<void*>(&keepInterval), sizeof(keepInterval));
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == 0, ret, "set TCP_KEEPINTVL failed, ret=%d", ret);
-    ret = setsockopt(connFd, SOL_TCP, TCP_KEEPCNT, static_cast<void *>(&keepCount), sizeof(keepCount));
+    ret = setsockopt(connFd, SOL_TCP, TCP_KEEPCNT, static_cast<void*>(&keepCount), sizeof(keepCount));
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == 0, ret, "set TCP_KEEPCNT failed, ret=%d", ret);
     return ret;
 }
 
 void HttpServerDemo::FileReadFunc(int32_t connFd)
 {
-    char recvBuff[BUFFER_LNE] = {0};
+    char recvBuff[BUFFER_LNE] = { 0 };
     int32_t ret = recv(connFd, recvBuff, BUFFER_LNE - 1, 0);
     int32_t fileFd = -1;
     int32_t keepAlive = 1;
@@ -254,7 +254,7 @@ void HttpServerDemo::ServerLoopFunc()
         struct sockaddr_in caddr;
         int32_t len = sizeof(caddr);
         int32_t connFd =
-            accept(listenFd_, reinterpret_cast<struct sockaddr *>(&caddr), reinterpret_cast<socklen_t *>(&len));
+            accept(listenFd_, reinterpret_cast<struct sockaddr*>(&caddr), reinterpret_cast<socklen_t*>(&len));
         if (connFd < 0) {
             continue;
         }

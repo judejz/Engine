@@ -22,7 +22,7 @@
 
 namespace OHOS {
 namespace Media {
-using MonitorStubFunc = std::function<int32_t(MessageParcel &data, MessageParcel &reply)>;
+using MonitorStubFunc = std::function<int32_t(MessageParcel& data, MessageParcel& reply)>;
 class MonitorServiceStub : public IRemoteStub<IStandardMonitorService>, public NoCopyable {
 public:
     virtual ~MonitorServiceStub();
@@ -32,7 +32,7 @@ public:
     int32_t DumpInfo(int32_t fd, bool needDetail);
     int32_t OnClientDie(int32_t pid);
 
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
     int32_t Click() override;
     int32_t EnableMonitor() override;
     int32_t DisableMonitor() override;
@@ -40,9 +40,9 @@ public:
 private:
     MonitorServiceStub();
     int32_t Init();
-    int32_t Click(MessageParcel &data, MessageParcel &reply);
-    int32_t EnableMonitor(MessageParcel &data, MessageParcel &reply);
-    int32_t DisableMonitor(MessageParcel &data, MessageParcel &reply);
+    int32_t Click(MessageParcel& data, MessageParcel& reply);
+    int32_t EnableMonitor(MessageParcel& data, MessageParcel& reply);
+    int32_t DisableMonitor(MessageParcel& data, MessageParcel& reply);
 
     std::map<uint32_t, MonitorStubFunc> monitorFuncs_;
 };

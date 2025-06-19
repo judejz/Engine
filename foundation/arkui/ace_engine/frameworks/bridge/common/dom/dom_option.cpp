@@ -24,7 +24,7 @@ namespace {
 const char MENU_OPTION_SHOW_TYPE[] = "show";
 const char MENU_OPTION_POPUP_TYPE[] = "popup";
 
-}
+} // namespace
 
 DOMOption::DOMOption(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {

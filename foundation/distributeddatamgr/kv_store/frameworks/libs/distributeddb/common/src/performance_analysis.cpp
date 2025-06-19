@@ -28,15 +28,14 @@ const std::string PerformanceAnalysis::CSV_FILE_EXTENSION = ".csv";
 const std::string PerformanceAnalysis::DEFAULT_FILE_NAME = "default00";
 std::once_flag PerformanceAnalysis::initFlag_;
 
-PerformanceAnalysis *PerformanceAnalysis::GetInstance(int stepNum)
+PerformanceAnalysis* PerformanceAnalysis::GetInstance(int stepNum)
 {
     static PerformanceAnalysis inst(stepNum);
     std::call_once(initFlag_, [] { inst.Initialization(); });
     return &inst;
 }
 
-PerformanceAnalysis::PerformanceAnalysis(uint32_t inStepNum)
-    : isOpen_(false)
+PerformanceAnalysis::PerformanceAnalysis(uint32_t inStepNum) : isOpen_(false)
 {
     stepNum_ = inStepNum;
     fileNumber_ = 0;
@@ -48,7 +47,7 @@ void PerformanceAnalysis::Initialization()
     counts_.resize(stepNum_);
     timeRecordData_.timeInfo.resize(stepNum_);
     stepTimeRecordInfo_.resize(stepNum_);
-    for (auto &stepIter : stepTimeRecordInfo_) {
+    for (auto& stepIter : stepTimeRecordInfo_) {
         stepIter.max = 0;
         stepIter.min = ULLONG_MAX;
         stepIter.average = 0;
@@ -80,7 +79,7 @@ void PerformanceAnalysis::ClosePerformanceAnalysis()
     isOpen_ = false;
 }
 
-bool PerformanceAnalysis::InsertTimeRecord(const TimePair &timePair, uint32_t step)
+bool PerformanceAnalysis::InsertTimeRecord(const TimePair& timePair, uint32_t step)
 {
     if (!IsStepValid(step)) {
         return false;
@@ -89,7 +88,7 @@ bool PerformanceAnalysis::InsertTimeRecord(const TimePair &timePair, uint32_t st
     return true;
 }
 
-bool PerformanceAnalysis::GetTimeRecord(uint32_t step, TimePair &timePair) const
+bool PerformanceAnalysis::GetTimeRecord(uint32_t step, TimePair& timePair) const
 {
     if (!IsStepValid(step)) {
         return false;
@@ -122,7 +121,7 @@ void PerformanceAnalysis::StepTimeRecordStart(uint32_t step)
     if (!IsStepValid(step)) {
         return;
     }
-    TimePair timePair = {0, 0};
+    TimePair timePair = { 0, 0 };
     uint64_t curTime = 0;
     int errCode = OS::GetCurrentSysTimeInMicrosecond(curTime);
     if (errCode != E_OK) {
@@ -142,12 +141,12 @@ void PerformanceAnalysis::StepTimeRecordEnd(uint32_t step)
     if (!IsStepValid(step)) {
         return;
     }
-    TimePair timePair = {0, 0};
+    TimePair timePair = { 0, 0 };
     bool errCode = GetTimeRecord(step, timePair);
     if (!errCode) {
         return;
     }
-    (void)InsertTimeRecord({0, 0}, step);
+    (void)InsertTimeRecord({ 0, 0 }, step);
 
     uint64_t curTime = 0;
     (void)OS::GetCurrentSysTimeInMicrosecond(curTime);
@@ -169,8 +168,8 @@ void PerformanceAnalysis::StepTimeRecordEnd(uint32_t step)
         stepTimeRecordInfo_[step].average = 0;
         return;
     }
-    stepTimeRecordInfo_[step].average += (static_cast<float>(offset) -
-        stepTimeRecordInfo_[step].average) / counts_[step];
+    stepTimeRecordInfo_[step].average +=
+        (static_cast<float>(offset) - stepTimeRecordInfo_[step].average) / counts_[step];
 }
 
 std::string PerformanceAnalysis::GetStatistics()
@@ -181,8 +180,8 @@ std::string PerformanceAnalysis::GetStatistics()
             result += "\nstep : " + std::to_string(i) + "\n";
             result += "max:                 " + std::to_string(stepTimeRecordInfo_[i].max) + "\n";
             result += "min:                 " + std::to_string(stepTimeRecordInfo_[i].min) + "\n";
-            result += "average:             " +
-                std::to_string(static_cast<uint64_t>(stepTimeRecordInfo_[i].average)) + "\n";
+            result +=
+                "average:             " + std::to_string(static_cast<uint64_t>(stepTimeRecordInfo_[i].average)) + "\n";
             result += "count:               " + std::to_string(counts_[i]) + "\n";
         }
     }
@@ -202,8 +201,9 @@ void PerformanceAnalysis::OutStatistics()
     outFile << "stepNum, maxTime(us), minTime(us), averageTime(us), count,\n";
     for (size_t i = 0; i < stepTimeRecordInfo_.size(); i++) { // output to performance file
         if (stepTimeRecordInfo_[i].max != 0) {
-            outFile << i << "," << stepTimeRecordInfo_[i].max<< "," << stepTimeRecordInfo_[i].min
-                << "," << stepTimeRecordInfo_[i].average << "," << counts_[i] << "," << "\n";
+            outFile << i << "," << stepTimeRecordInfo_[i].max << "," << stepTimeRecordInfo_[i].min << ","
+                    << stepTimeRecordInfo_[i].average << "," << counts_[i] << ","
+                    << "\n";
         }
     }
     LOGD("outFile success and exit!");
@@ -218,7 +218,7 @@ void PerformanceAnalysis::Clear()
     counts_.resize(stepNum_);
     timeRecordData_.timeInfo.resize(stepNum_);
     stepTimeRecordInfo_.resize(stepNum_);
-    for (auto &iter : stepTimeRecordInfo_) {
+    for (auto& iter : stepTimeRecordInfo_) {
         iter.max = 0;
         iter.min = ULLONG_MAX;
         iter.average = 0;
@@ -226,8 +226,8 @@ void PerformanceAnalysis::Clear()
     fileName_ = std::string(DEFAULT_FILE_NAME) + std::to_string(fileNumber_);
 }
 
-void PerformanceAnalysis::SetFileName(const std::string &fileName)
+void PerformanceAnalysis::SetFileName(const std::string& fileName)
 {
     fileName_ = fileName;
 }
-}  // namespace DistributedDB
+} // namespace DistributedDB

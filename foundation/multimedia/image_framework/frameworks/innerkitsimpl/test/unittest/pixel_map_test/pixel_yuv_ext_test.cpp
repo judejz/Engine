@@ -140,7 +140,7 @@ HWTEST_F(PixelYuvExtTest, ColorSpaceBGRAToYuvAbnormal_001, TestSize.Level3)
     GTEST_LOG_(INFO) << "PixelYuvExtTest: ColorSpaceBGRAToYuvAbnormal_001 start";
     PixelYuvExt pixelYuvExt;
     ImageInfo imageInfo;
-    uint8_t src[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+    uint8_t src[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
     SkTransYuvInfo dst;
     Size size;
     size.width = 1;
@@ -184,5 +184,5 @@ HWTEST_F(PixelYuvExtTest, ApplyColorSpaceAbnormal_002, TestSize.Level3)
 }
 #endif
 #endif
-} // namespace Multimedia
+} // namespace Media
 } // namespace OHOS

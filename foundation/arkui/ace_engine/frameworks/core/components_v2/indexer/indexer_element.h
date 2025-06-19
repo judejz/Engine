@@ -21,7 +21,6 @@
 #include "core/components_v2/indexer/render_indexer.h"
 #include "core/components_v2/indexer/render_indexer_item.h"
 
-
 namespace OHOS::Ace::V2 {
 class IndexerElement : public ComponentGroupElement, public FocusNode {
     DECLARE_ACE_TYPE(IndexerElement, ComponentGroupElement, FocusNode);

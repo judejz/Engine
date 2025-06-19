@@ -55,6 +55,6 @@ HWTEST_F(RSBackgroundThreadTest, PostSyncTaskTest, TestSize.Level1)
 {
     std::function<void()> func = []() -> void {};
     RSBackgroundThread::Instance().PostSyncTask(func);
-    EXPECT_TRUE(RSBackgroundThread::Instance().handler_!=nullptr);
+    EXPECT_TRUE(RSBackgroundThread::Instance().handler_ != nullptr);
 }
 } // namespace OHOS::Rosen

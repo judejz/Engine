@@ -30,18 +30,16 @@
 
 namespace DistributedDB {
 
-RdSingleVerNaturalStoreConnection::RdSingleVerNaturalStoreConnection(RdSingleVerNaturalStore *kvDB)
+RdSingleVerNaturalStoreConnection::RdSingleVerNaturalStoreConnection(RdSingleVerNaturalStore* kvDB)
     : SingleVerNaturalStoreConnection(kvDB), committedData_(nullptr), writeHandle_(nullptr)
 {
     LOGD("RdSingleVerNaturalStoreConnection Created");
 }
 
-RdSingleVerNaturalStoreConnection::~RdSingleVerNaturalStoreConnection()
-{
-}
+RdSingleVerNaturalStoreConnection::~RdSingleVerNaturalStoreConnection() {}
 
-int RdSingleVerNaturalStoreConnection::GetEntries(const IOption &option, const Key &keyPrefix,
-    std::vector<Entry> &entries) const
+int RdSingleVerNaturalStoreConnection::GetEntries(
+    const IOption& option, const Key& keyPrefix, std::vector<Entry>& entries) const
 {
     if (option.dataType != IOption::SYNC_DATA) {
         LOGE("[RdSingleVerStorageExecutor][GetEntries] IOption only support SYNC_DATA type.");
@@ -50,7 +48,7 @@ int RdSingleVerNaturalStoreConnection::GetEntries(const IOption &option, const K
     return GetEntriesInner(true, option, keyPrefix, entries);
 }
 
-int RdSingleVerNaturalStoreConnection::CheckOption(const IOption &option, SingleVerDataType &type)
+int RdSingleVerNaturalStoreConnection::CheckOption(const IOption& option, SingleVerDataType& type)
 {
     if (option.dataType == IOption::SYNC_DATA) {
         type = SingleVerDataType::SYNC_TYPE;
@@ -61,8 +59,8 @@ int RdSingleVerNaturalStoreConnection::CheckOption(const IOption &option, Single
     return E_OK;
 }
 
-int RdSingleVerNaturalStoreConnection::GetEntriesInner(bool isGetValue, const IOption &option,
-    const Key &keyPrefix, std::vector<Entry> &entries) const
+int RdSingleVerNaturalStoreConnection::GetEntriesInner(
+    bool isGetValue, const IOption& option, const Key& keyPrefix, std::vector<Entry>& entries) const
 {
     if (keyPrefix.size() > DBConstant::MAX_KEY_SIZE) {
         return -E_INVALID_ARGS;
@@ -84,7 +82,7 @@ int RdSingleVerNaturalStoreConnection::GetEntriesInner(bool isGetValue, const IO
             return errCode;
         }
     }
-    RdSingleVerStorageExecutor *handle = GetExecutor(false, errCode);
+    RdSingleVerStorageExecutor* handle = GetExecutor(false, errCode);
     if (handle == nullptr) {
         LOGE("[RdSingleVerNaturalStoreConnection]::[GetEntries] Get executor failed, errCode = [%d]", errCode);
         DBDfxAdapter::FinishTracing();
@@ -96,8 +94,8 @@ int RdSingleVerNaturalStoreConnection::GetEntriesInner(bool isGetValue, const IO
     return errCode;
 }
 
-int RdSingleVerNaturalStoreConnection::GetResultSet(const IOption &option, const Key &keyPrefix,
-    IKvDBResultSet *&resultSet) const
+int RdSingleVerNaturalStoreConnection::GetResultSet(
+    const IOption& option, const Key& keyPrefix, IKvDBResultSet*& resultSet) const
 {
     // maximum of result set size is 4
     std::lock_guard<std::mutex> lock(kvDbResultSetsMutex_);
@@ -106,12 +104,12 @@ int RdSingleVerNaturalStoreConnection::GetResultSet(const IOption &option, const
         return -E_MAX_LIMITS;
     }
 
-    RdSingleVerNaturalStore *naturalStore = GetDB<RdSingleVerNaturalStore>();
+    RdSingleVerNaturalStore* naturalStore = GetDB<RdSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
 
-    RdSingleVerResultSet *tmpResultSet = new (std::nothrow) RdSingleVerResultSet(naturalStore, keyPrefix);
+    RdSingleVerResultSet* tmpResultSet = new (std::nothrow) RdSingleVerResultSet(naturalStore, keyPrefix);
     if (tmpResultSet == nullptr) {
         LOGE("Create single version result set failed.");
         return -E_OUT_OF_MEMORY;
@@ -124,12 +122,12 @@ int RdSingleVerNaturalStoreConnection::GetResultSet(const IOption &option, const
         LOGE("Open result set failed.");
         return errCode;
     }
-    resultSet = (IKvDBResultSet *)tmpResultSet;
+    resultSet = (IKvDBResultSet*)tmpResultSet;
     kvDbResultSets_.insert(resultSet);
     return E_OK;
 }
 
-static void PrintResultsetKeys(const QueryExpression &queryExpression)
+static void PrintResultsetKeys(const QueryExpression& queryExpression)
 {
     std::vector<uint8_t> beginKeyVec = queryExpression.GetBeginKey();
     std::vector<uint8_t> endKeyVec = queryExpression.GetEndKey();
@@ -149,8 +147,8 @@ static void PrintResultsetKeys(const QueryExpression &queryExpression)
     LOGD("begin key: %s, end key: %s", beginKey.c_str(), endKey.c_str());
 }
 
-int RdSingleVerNaturalStoreConnection::GetResultSet(const IOption &option,
-    const Query &query, IKvDBResultSet *&resultSet) const
+int RdSingleVerNaturalStoreConnection::GetResultSet(
+    const IOption& option, const Query& query, IKvDBResultSet*& resultSet) const
 {
     // maximum of result set size is 4
     std::lock_guard<std::mutex> lock(kvDbResultSetsMutex_);
@@ -159,7 +157,7 @@ int RdSingleVerNaturalStoreConnection::GetResultSet(const IOption &option,
         return -E_MAX_LIMITS;
     }
 
-    RdSingleVerNaturalStore *naturalStore = GetDB<RdSingleVerNaturalStore>();
+    RdSingleVerNaturalStore* naturalStore = GetDB<RdSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
@@ -168,8 +166,8 @@ int RdSingleVerNaturalStoreConnection::GetResultSet(const IOption &option,
     if (errCode != E_OK) {
         return errCode;
     }
-    RdSingleVerResultSet *tmpResultSet = new (std::nothrow) RdSingleVerResultSet(naturalStore,
-        queryExpression.GetBeginKey(), queryExpression.GetEndKey(), KV_SCAN_RANGE);
+    RdSingleVerResultSet* tmpResultSet = new (std::nothrow)
+        RdSingleVerResultSet(naturalStore, queryExpression.GetBeginKey(), queryExpression.GetEndKey(), KV_SCAN_RANGE);
     if (tmpResultSet == nullptr) {
         LOGE("Create single version result set failed.");
         return -E_OUT_OF_MEMORY;
@@ -182,18 +180,17 @@ int RdSingleVerNaturalStoreConnection::GetResultSet(const IOption &option,
         LOGE("Open result set failed.");
         return errCode;
     }
-    resultSet = (IKvDBResultSet *)tmpResultSet;
+    resultSet = (IKvDBResultSet*)tmpResultSet;
     kvDbResultSets_.insert(resultSet);
     return E_OK;
 }
 
-
-void RdSingleVerNaturalStoreConnection::ReleaseResultSet(IKvDBResultSet *&resultSet)
+void RdSingleVerNaturalStoreConnection::ReleaseResultSet(IKvDBResultSet*& resultSet)
 {
     if (resultSet == nullptr) {
         return;
     }
-    RdSingleVerResultSet *tmpResultSet = (RdSingleVerResultSet *)resultSet;
+    RdSingleVerResultSet* tmpResultSet = (RdSingleVerResultSet*)resultSet;
     int errCode = tmpResultSet->Close();
     if (errCode != E_OK) {
         LOGE("Open result set failed.");
@@ -206,7 +203,7 @@ void RdSingleVerNaturalStoreConnection::ReleaseResultSet(IKvDBResultSet *&result
     return;
 }
 
-int RdSingleVerNaturalStoreConnection::Pragma(int cmd, void *parameter)
+int RdSingleVerNaturalStoreConnection::Pragma(int cmd, void* parameter)
 {
     switch (cmd) {
         case PRAGMA_EXEC_CHECKPOINT:
@@ -219,7 +216,7 @@ int RdSingleVerNaturalStoreConnection::Pragma(int cmd, void *parameter)
 }
 
 int RdSingleVerNaturalStoreConnection::TranslateObserverModeToEventTypes(
-    unsigned mode, std::list<int> &eventTypes) const
+    unsigned mode, std::list<int>& eventTypes) const
 {
     int errCode = E_OK;
     switch (mode) {
@@ -236,7 +233,7 @@ int RdSingleVerNaturalStoreConnection::TranslateObserverModeToEventTypes(
 int RdSingleVerNaturalStoreConnection::ForceCheckPoint() const
 {
     int errCode = E_OK;
-    RdSingleVerStorageExecutor *handle = GetExecutor(false, errCode);
+    RdSingleVerStorageExecutor* handle = GetExecutor(false, errCode);
     if (handle == nullptr) {
         LOGE("[Connection]::[GetEntries] Get executor failed, errCode = [%d]", errCode);
         return errCode;
@@ -248,9 +245,9 @@ int RdSingleVerNaturalStoreConnection::ForceCheckPoint() const
 }
 
 void RdSingleVerNaturalStoreConnection::CommitAndReleaseNotifyData(
-    SingleVerNaturalStoreCommitNotifyData *&committedData, bool isNeedCommit, int eventType)
+    SingleVerNaturalStoreCommitNotifyData*& committedData, bool isNeedCommit, int eventType)
 {
-    RdSingleVerNaturalStore *naturalStore = GetDB<RdSingleVerNaturalStore>();
+    RdSingleVerNaturalStore* naturalStore = GetDB<RdSingleVerNaturalStore>();
     if ((naturalStore != nullptr) && (committedData != nullptr)) {
         if (isNeedCommit) {
             if (!committedData->IsChangedDataEmpty()) {
@@ -261,7 +258,7 @@ void RdSingleVerNaturalStoreConnection::CommitAndReleaseNotifyData(
     ReleaseCommitData(committedData);
 }
 
-int RdSingleVerNaturalStoreConnection::Get(const IOption &option, const Key &key, Value &value) const
+int RdSingleVerNaturalStoreConnection::Get(const IOption& option, const Key& key, Value& value) const
 {
     SingleVerDataType dataType;
     int errCode = CheckOption(option, dataType);
@@ -293,7 +290,7 @@ int RdSingleVerNaturalStoreConnection::Get(const IOption &option, const Key &key
             return errCode;
         }
     }
-    RdSingleVerStorageExecutor *handle = GetExecutor(false, errCode);
+    RdSingleVerStorageExecutor* handle = GetExecutor(false, errCode);
     if (handle == nullptr) {
         DBDfxAdapter::FinishTracing();
         return errCode;
@@ -310,13 +307,13 @@ int RdSingleVerNaturalStoreConnection::Get(const IOption &option, const Key &key
 }
 
 // Clear all the data from the database
-int RdSingleVerNaturalStoreConnection::Clear(const IOption &option)
+int RdSingleVerNaturalStoreConnection::Clear(const IOption& option)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerNaturalStoreConnection::GetEntriesInner(const IOption &option, const Query &query,
-    std::vector<Entry> &entries) const
+int RdSingleVerNaturalStoreConnection::GetEntriesInner(
+    const IOption& option, const Query& query, std::vector<Entry>& entries) const
 {
     QueryExpression queryExpression = GetQueryInfo::GetQueryExpression(query);
     int errCode = GetQueryInfo::GetQueryExpression(query).RangeParamCheck();
@@ -328,21 +325,21 @@ int RdSingleVerNaturalStoreConnection::GetEntriesInner(const IOption &option, co
         std::lock_guard<std::mutex> lock(transactionMutex_);
         if (writeHandle_ != nullptr) {
             LOGD("[RdSingleVerNaturalStoreConnection] Transaction started already.");
-            errCode = writeHandle_->GetEntries(KV_SCAN_RANGE, std::pair<Key, Key>(queryExpression.GetBeginKey(),
-                queryExpression.GetEndKey()), entries);
+            errCode = writeHandle_->GetEntries(KV_SCAN_RANGE,
+                std::pair<Key, Key>(queryExpression.GetBeginKey(), queryExpression.GetEndKey()), entries);
             DBDfxAdapter::FinishTracing();
             return errCode;
         }
     }
-    RdSingleVerStorageExecutor *handle = GetExecutor(false, errCode);
+    RdSingleVerStorageExecutor* handle = GetExecutor(false, errCode);
     if (handle == nullptr) {
         LOGE("[RdSingleVerNaturalStoreConnection]::[GetEntries] Get executor failed, errCode = [%d]", errCode);
         DBDfxAdapter::FinishTracing();
         return errCode;
     }
 
-    errCode = handle->GetEntries(KV_SCAN_RANGE, std::pair<Key, Key>(queryExpression.GetBeginKey(),
-        queryExpression.GetEndKey()), entries);
+    errCode = handle->GetEntries(
+        KV_SCAN_RANGE, std::pair<Key, Key>(queryExpression.GetBeginKey(), queryExpression.GetEndKey()), entries);
     ReleaseExecutor(handle);
     DBDfxAdapter::FinishTracing();
     if (errCode != -E_NOT_FOUND) {
@@ -350,8 +347,8 @@ int RdSingleVerNaturalStoreConnection::GetEntriesInner(const IOption &option, co
     }
     return errCode;
 }
-int RdSingleVerNaturalStoreConnection::GetEntries(const IOption &option, const Query &query,
-    std::vector<Entry> &entries) const
+int RdSingleVerNaturalStoreConnection::GetEntries(
+    const IOption& option, const Query& query, std::vector<Entry>& entries) const
 {
     if (option.dataType != IOption::SYNC_DATA) {
         LOGE("[RdSingleVerStorageExecutor][GetEntries]unsupported data type");
@@ -360,17 +357,17 @@ int RdSingleVerNaturalStoreConnection::GetEntries(const IOption &option, const Q
     return GetEntriesInner(option, query, entries);
 }
 
-int RdSingleVerNaturalStoreConnection::GetCount(const IOption &option, const Query &query, int &count) const
+int RdSingleVerNaturalStoreConnection::GetCount(const IOption& option, const Query& query, int& count) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerNaturalStoreConnection::GetSnapshot(IKvDBSnapshot *&snapshot) const
+int RdSingleVerNaturalStoreConnection::GetSnapshot(IKvDBSnapshot*& snapshot) const
 {
     return -E_NOT_SUPPORT;
 }
 
-void RdSingleVerNaturalStoreConnection::ReleaseSnapshot(IKvDBSnapshot *&snapshot)
+void RdSingleVerNaturalStoreConnection::ReleaseSnapshot(IKvDBSnapshot*& snapshot)
 {
     return;
 }
@@ -395,22 +392,22 @@ bool RdSingleVerNaturalStoreConnection::IsTransactionStarted() const
     return false;
 }
 
-int RdSingleVerNaturalStoreConnection::Rekey(const CipherPassword &passwd)
+int RdSingleVerNaturalStoreConnection::Rekey(const CipherPassword& passwd)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerNaturalStoreConnection::Export(const std::string &filePath, const CipherPassword &passwd)
+int RdSingleVerNaturalStoreConnection::Export(const std::string& filePath, const CipherPassword& passwd)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerNaturalStoreConnection::Import(const std::string &filePath, const CipherPassword &passwd)
+int RdSingleVerNaturalStoreConnection::Import(const std::string& filePath, const CipherPassword& passwd)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerNaturalStoreConnection::RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier &notifier)
+int RdSingleVerNaturalStoreConnection::RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier& notifier)
 {
     return -E_NOT_SUPPORT;
 }
@@ -441,7 +438,7 @@ int RdSingleVerNaturalStoreConnection::PreClose()
 
 int RdSingleVerNaturalStoreConnection::CheckIntegrity() const
 {
-    RdSingleVerNaturalStore *naturalStore = GetDB<RdSingleVerNaturalStore>();
+    RdSingleVerNaturalStore* naturalStore = GetDB<RdSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         LOGE("[SingleVerConnection] the store is null");
         return -E_NOT_INIT;
@@ -449,29 +446,29 @@ int RdSingleVerNaturalStoreConnection::CheckIntegrity() const
     return naturalStore->CheckIntegrity();
 }
 
-int RdSingleVerNaturalStoreConnection::GetKeys(const IOption &option, const Key &keyPrefix,
-    std::vector<Key> &keys) const
+int RdSingleVerNaturalStoreConnection::GetKeys(
+    const IOption& option, const Key& keyPrefix, std::vector<Key>& keys) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerNaturalStoreConnection::UpdateKey(const UpdateKeyCallback &callback)
+int RdSingleVerNaturalStoreConnection::UpdateKey(const UpdateKeyCallback& callback)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerNaturalStoreConnection::CheckSyncEntriesValid(const std::vector<Entry> &entries) const
+int RdSingleVerNaturalStoreConnection::CheckSyncEntriesValid(const std::vector<Entry>& entries) const
 {
     if (entries.size() > DBConstant::MAX_BATCH_SIZE) {
         return -E_INVALID_ARGS;
     }
 
-    RdSingleVerNaturalStore *naturalStore = GetDB<RdSingleVerNaturalStore>();
+    RdSingleVerNaturalStore* naturalStore = GetDB<RdSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
 
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         int errCode = naturalStore->CheckDataStatus(entry.key, entry.value, false);
         if (errCode != E_OK) {
             return errCode;
@@ -480,7 +477,7 @@ int RdSingleVerNaturalStoreConnection::CheckSyncEntriesValid(const std::vector<E
     return E_OK;
 }
 
-int RdSingleVerNaturalStoreConnection::PutBatchInner(const IOption &option, const std::vector<Entry> &entries)
+int RdSingleVerNaturalStoreConnection::PutBatchInner(const IOption& option, const std::vector<Entry>& entries)
 {
     LOGD("PutBatchInner");
     std::lock_guard<std::mutex> lock(transactionMutex_);
@@ -511,7 +508,7 @@ int RdSingleVerNaturalStoreConnection::PutBatchInner(const IOption &option, cons
     return errCode;
 }
 
-int RdSingleVerNaturalStoreConnection::SaveSyncEntries(const std::vector<Entry> &entries, bool isDelete)
+int RdSingleVerNaturalStoreConnection::SaveSyncEntries(const std::vector<Entry>& entries, bool isDelete)
 {
     if (IsSinglePutOrDelete(entries)) {
         return SaveEntry(entries[0], isDelete);
@@ -522,10 +519,10 @@ int RdSingleVerNaturalStoreConnection::SaveSyncEntries(const std::vector<Entry> 
 // This function currently only be called in local procedure to change sync_data table, do not use in sync procedure.
 // It will check and amend value when need if it is a schema database. return error if some value disagree with the
 // schema. But in sync procedure, we just neglect the value that disagree with schema.
-int RdSingleVerNaturalStoreConnection::SaveEntry(const Entry &entry, bool isDelete, Timestamp timestamp)
+int RdSingleVerNaturalStoreConnection::SaveEntry(const Entry& entry, bool isDelete, Timestamp timestamp)
 {
     LOGD("Saving Entry");
-    RdSingleVerNaturalStore *naturalStore = GetDB<RdSingleVerNaturalStore>();
+    RdSingleVerNaturalStore* naturalStore = GetDB<RdSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         LOGE("[RdSingleVerNaturalStoreConnection][SaveEntry] the store is null");
         return -E_INVALID_DB;
@@ -538,7 +535,7 @@ int RdSingleVerNaturalStoreConnection::SaveEntry(const Entry &entry, bool isDele
     }
 }
 
-int RdSingleVerNaturalStoreConnection::SaveEntryNormally(const Entry &entry, bool isDelete)
+int RdSingleVerNaturalStoreConnection::SaveEntryNormally(const Entry& entry, bool isDelete)
 {
     int errCode = writeHandle_->SaveSyncDataItem(entry, committedData_, isDelete);
     if (errCode != E_OK) {
@@ -547,10 +544,10 @@ int RdSingleVerNaturalStoreConnection::SaveEntryNormally(const Entry &entry, boo
     return errCode;
 }
 
-RdSingleVerStorageExecutor *RdSingleVerNaturalStoreConnection::GetExecutor(bool isWrite, int &errCode) const
+RdSingleVerStorageExecutor* RdSingleVerNaturalStoreConnection::GetExecutor(bool isWrite, int& errCode) const
 {
     LOGD("[RdSingleVerNaturalStoreConnection] Getting Executor ");
-    RdSingleVerNaturalStore *naturalStore = GetDB<RdSingleVerNaturalStore>();
+    RdSingleVerNaturalStore* naturalStore = GetDB<RdSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         errCode = -E_NOT_INIT;
         LOGE("[SingleVerConnection] the store is null");
@@ -559,16 +556,16 @@ RdSingleVerStorageExecutor *RdSingleVerNaturalStoreConnection::GetExecutor(bool 
     return naturalStore->GetHandle(isWrite, errCode);
 }
 
-void RdSingleVerNaturalStoreConnection::ReleaseExecutor(RdSingleVerStorageExecutor *&executor) const
+void RdSingleVerNaturalStoreConnection::ReleaseExecutor(RdSingleVerStorageExecutor*& executor) const
 {
     kvDB_->ReEnableConnection(OperatePerm::NORMAL_WRITE);
-    RdSingleVerNaturalStore *naturalStore = GetDB<RdSingleVerNaturalStore>();
+    RdSingleVerNaturalStore* naturalStore = GetDB<RdSingleVerNaturalStore>();
     if (naturalStore != nullptr) {
         naturalStore->ReleaseHandle(executor);
     }
 }
 
-void RdSingleVerNaturalStoreConnection::ReleaseCommitData(SingleVerNaturalStoreCommitNotifyData *&committedData)
+void RdSingleVerNaturalStoreConnection::ReleaseCommitData(SingleVerNaturalStoreCommitNotifyData*& committedData)
 {
     if (committedData != nullptr) {
         committedData->DecObjRef(committedData);
@@ -588,7 +585,7 @@ int RdSingleVerNaturalStoreConnection::StartTransactionInner(TransactType transT
 int RdSingleVerNaturalStoreConnection::StartTransactionNormally(TransactType transType)
 {
     int errCode = E_OK;
-    RdSingleVerStorageExecutor *handle = GetExecutor(true, errCode);
+    RdSingleVerStorageExecutor* handle = GetExecutor(true, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -625,8 +622,8 @@ int RdSingleVerNaturalStoreConnection::CommitInner()
     ReleaseExecutor(writeHandle_);
     writeHandle_ = nullptr;
 
-    CommitAndReleaseNotifyData(committedData_, true,
-        static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_PUT_EVENT));
+    CommitAndReleaseNotifyData(
+        committedData_, true, static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_PUT_EVENT));
     return errCode;
 }
 
@@ -641,7 +638,7 @@ int RdSingleVerNaturalStoreConnection::RollbackInner()
 
 int RdSingleVerNaturalStoreConnection::CheckReadDataControlled() const
 {
-    RdSingleVerNaturalStore *naturalStore = GetDB<RdSingleVerNaturalStore>();
+    RdSingleVerNaturalStore* naturalStore = GetDB<RdSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         LOGE("[SingleVerConnection] natural store is nullptr in CheckReadDataControlled.");
         return E_OK;
@@ -649,18 +646,18 @@ int RdSingleVerNaturalStoreConnection::CheckReadDataControlled() const
     return naturalStore->CheckReadDataControlled();
 }
 
-int RdSingleVerNaturalStoreConnection::CheckSyncKeysValid(const std::vector<Key> &keys) const
+int RdSingleVerNaturalStoreConnection::CheckSyncKeysValid(const std::vector<Key>& keys) const
 {
     if (keys.size() > DBConstant::MAX_BATCH_SIZE) {
         return -E_INVALID_ARGS;
     }
 
-    RdSingleVerNaturalStore *naturalStore = GetDB<RdSingleVerNaturalStore>();
+    RdSingleVerNaturalStore* naturalStore = GetDB<RdSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
 
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         int errCode = naturalStore->CheckDataStatus(key, {}, true);
         if (errCode != E_OK) {
             return errCode;
@@ -669,7 +666,7 @@ int RdSingleVerNaturalStoreConnection::CheckSyncKeysValid(const std::vector<Key>
     return E_OK;
 }
 
-int RdSingleVerNaturalStoreConnection::DeleteBatchInner(const IOption &option, const std::vector<Key> &keys)
+int RdSingleVerNaturalStoreConnection::DeleteBatchInner(const IOption& option, const std::vector<Key>& keys)
 {
     DBDfxAdapter::StartTracing();
     bool isAuto = false;
@@ -703,10 +700,10 @@ int RdSingleVerNaturalStoreConnection::DeleteBatchInner(const IOption &option, c
     return errCode;
 }
 
-int RdSingleVerNaturalStoreConnection::DeleteSyncEntries(const std::vector<Key> &keys)
+int RdSingleVerNaturalStoreConnection::DeleteSyncEntries(const std::vector<Key>& keys)
 {
     std::vector<Entry> entries;
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         Entry entry;
         entry.key = std::move(key);
         entries.emplace_back(std::move(entry));
@@ -719,9 +716,9 @@ int RdSingleVerNaturalStoreConnection::DeleteSyncEntries(const std::vector<Key> 
     return (errCode == -E_NOT_FOUND) ? E_OK : errCode;
 }
 
-int RdSingleVerNaturalStoreConnection::GetSyncDataSize(const std::string &device, size_t &size) const
+int RdSingleVerNaturalStoreConnection::GetSyncDataSize(const std::string& device, size_t& size) const
 {
     return -E_NOT_SUPPORT;
 }
-}
+} // namespace DistributedDB
 // namespace DistributedDB

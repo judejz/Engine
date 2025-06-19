@@ -55,19 +55,18 @@ void FfiOHOSAceFrameworkScrollableBaseClipMode(int32_t clip)
 void FfiOHOSAceFrameworkScrollableBaseClipShape(int64_t shapeId)
 {
     auto context = FFIData::GetData<NativeShapeAbstract>(shapeId);
-    ScrollableModelNG::SetContentClip(NG::ContentClipMode::CUSTOM,
-        AceType::DynamicCast<ShapeRect>(context->GetBasicShape()));
+    ScrollableModelNG::SetContentClip(
+        NG::ContentClipMode::CUSTOM, AceType::DynamicCast<ShapeRect>(context->GetBasicShape()));
 }
 
 void FfiOHOSAceFrameworkScrollableBaseOnWillScroll(
     double (*callback)(double scrollOffset, int32_t state, int32_t source))
 {
-    auto lambda = [callback = CJLambda::Create(callback)]
-        (const Dimension& offset, const ScrollState& state, ScrollSource scrollSource) {
+    auto lambda = [callback = CJLambda::Create(callback)](
+                      const Dimension& offset, const ScrollState& state, ScrollSource scrollSource) {
         ScrollFrameResult scrollRes { .offset = offset };
-        auto res =
-            callback(offset.Value(), static_cast<int32_t>(state), static_cast<int32_t>(scrollSource));
-        scrollRes.offset =  Dimension { res, DimensionUnit::VP };
+        auto res = callback(offset.Value(), static_cast<int32_t>(state), static_cast<int32_t>(scrollSource));
+        scrollRes.offset = Dimension { res, DimensionUnit::VP };
         return scrollRes;
     };
     ScrollableModelNG::SetOnWillScroll(std::move(lambda));
@@ -76,7 +75,7 @@ void FfiOHOSAceFrameworkScrollableBaseOnWillScroll(
 void FfiOHOSAceFrameworkScrollableBaseOnDidScroll(void (*callback)(double scrollOffset, int32_t state))
 {
     auto onScroll = [callback = CJLambda::Create(callback)](
-                    const Dimension& scrollOffset, const ScrollState& scrollState) {
+                        const Dimension& scrollOffset, const ScrollState& scrollState) {
         callback(scrollOffset.Value(), static_cast<int32_t>(scrollState));
     };
     ScrollableModelNG::SetOnDidScroll(std::move(onScroll));

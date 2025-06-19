@@ -42,6 +42,6 @@ public:
 
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(RenderNodeFlag, int32_t, PROPERTY_UPDATE_RENDER);
 };
-}
+} // namespace OHOS::Ace::NG
 
 #endif

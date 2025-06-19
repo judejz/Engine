@@ -67,5 +67,5 @@ uint32_t AudioEffectVolume::GetDspVolume()
 {
     return dspVolume_;
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

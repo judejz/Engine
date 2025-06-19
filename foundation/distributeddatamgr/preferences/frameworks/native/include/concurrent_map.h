@@ -27,7 +27,7 @@ class ConcurrentMap {
 
 public:
     using map_type = typename std::map<_Key, _Tp>;
-    using filter_type = typename std::function<bool(map_type &)>;
+    using filter_type = typename std::function<bool(map_type&)>;
     using key_type = typename std::map<_Key, _Tp>::key_type;
     using mapped_type = typename std::map<_Key, _Tp>::mapped_type;
     using value_type = typename std::map<_Key, _Tp>::value_type;
@@ -41,17 +41,17 @@ public:
         Clear();
     }
 
-    ConcurrentMap(const ConcurrentMap &other)
+    ConcurrentMap(const ConcurrentMap& other)
     {
         operator=(std::move(other));
     }
 
-    ConcurrentMap(std::map<_Key, _Tp> &&other) noexcept
+    ConcurrentMap(std::map<_Key, _Tp>&& other) noexcept
     {
         operator=(std::move(other));
     }
 
-    ConcurrentMap &operator=(std::map<_Key, _Tp> &&other) noexcept
+    ConcurrentMap& operator=(std::map<_Key, _Tp>&& other) noexcept
     {
         if (&entries_ == &other) {
             return *this;
@@ -61,7 +61,7 @@ public:
         return *this;
     }
 
-    ConcurrentMap &operator=(const ConcurrentMap &other) noexcept
+    ConcurrentMap& operator=(const ConcurrentMap& other) noexcept
     {
         if (this == &other) {
             return *this;
@@ -72,12 +72,12 @@ public:
         return *this;
     }
 
-    ConcurrentMap(ConcurrentMap &&other) noexcept
+    ConcurrentMap(ConcurrentMap&& other) noexcept
     {
         operator=(std::move(other));
     }
 
-    ConcurrentMap &operator=(ConcurrentMap &&other) noexcept
+    ConcurrentMap& operator=(ConcurrentMap&& other) noexcept
     {
         if (this == &other) {
             return *this;
@@ -96,8 +96,8 @@ public:
     }
 
     template<typename... _Args>
-    typename std::enable_if<!std::is_convertible_v<decltype(First<_Args...>()), filter_type>, bool>::type
-    Emplace(_Args &&...args) noexcept
+    typename std::enable_if<!std::is_convertible_v<decltype(First<_Args...>()), filter_type>, bool>::type Emplace(
+        _Args&&... args) noexcept
     {
         std::unique_lock<decltype(mutex_)> lock(mutex_);
         auto it = entries_.emplace(std::forward<_Args>(args)...);
@@ -105,8 +105,8 @@ public:
     }
 
     template<typename _Filter, typename... _Args>
-    typename std::enable_if<std::is_convertible_v<_Filter, filter_type>, bool>::type
-    Emplace(const _Filter &filter, _Args &&...args) noexcept
+    typename std::enable_if<std::is_convertible_v<_Filter, filter_type>, bool>::type Emplace(
+        const _Filter& filter, _Args&&... args) noexcept
     {
         std::unique_lock<decltype(mutex_)> lock(mutex_);
         if (!filter(entries_)) {
@@ -116,7 +116,7 @@ public:
         return it.second;
     }
 
-    std::pair<bool, mapped_type> Find(const key_type &key) const noexcept
+    std::pair<bool, mapped_type> Find(const key_type& key) const noexcept
     {
         std::shared_lock<decltype(mutex_)> lock(mutex_);
         auto it = entries_.find(key);
@@ -127,7 +127,7 @@ public:
         return std::pair { true, it->second };
     }
 
-    bool ContainIf(const key_type &key, const std::function<bool(const mapped_type &value)> &action) const noexcept
+    bool ContainIf(const key_type& key, const std::function<bool(const mapped_type& value)>& action) const noexcept
     {
         std::shared_lock<decltype(mutex_)> lock(mutex_);
         auto it = entries_.find(key);
@@ -140,35 +140,35 @@ public:
         return true;
     }
 
-    bool Contains(const key_type &key) const noexcept
+    bool Contains(const key_type& key) const noexcept
     {
         std::shared_lock<decltype(mutex_)> lock(mutex_);
         return (entries_.find(key) != entries_.end());
     }
 
-    template <typename _Obj>
-    bool InsertOrAssign(const key_type &key, _Obj &&obj) noexcept
+    template<typename _Obj>
+    bool InsertOrAssign(const key_type& key, _Obj&& obj) noexcept
     {
         std::unique_lock<decltype(mutex_)> lock(mutex_);
         auto it = entries_.insert_or_assign(key, std::forward<_Obj>(obj));
         return it.second;
     }
 
-    bool Insert(const key_type &key, const mapped_type &value) noexcept
+    bool Insert(const key_type& key, const mapped_type& value) noexcept
     {
         std::unique_lock<decltype(mutex_)> lock(mutex_);
         auto it = entries_.insert(value_type { key, value });
         return it.second;
     }
 
-    size_type Erase(const key_type &key) noexcept
+    size_type Erase(const key_type& key) noexcept
     {
         std::unique_lock<decltype(mutex_)> lock(mutex_);
         return entries_.erase(key);
     }
 
-    size_type EraseIf(const key_type &key,
-        const std::function<bool(const key_type &key, mapped_type &value)> &action) noexcept
+    size_type EraseIf(
+        const key_type& key, const std::function<bool(const key_type& key, mapped_type& value)>& action) noexcept
     {
         if (action == nullptr) {
             return 0;
@@ -201,15 +201,15 @@ public:
 
     // The action`s return true means meeting the erase condition
     // The action`s return false means not meeting the erase condition
-    size_type EraseIf(const std::function<bool(const key_type &key, mapped_type &value)> &action) noexcept
+    size_type EraseIf(const std::function<bool(const key_type& key, mapped_type& value)>& action) noexcept
     {
         if (action == nullptr) {
             return 0;
         }
         std::unique_lock<decltype(mutex_)> lock(mutex_);
 #if __cplusplus > 201703L
-        auto count = std::erase_if(entries_,
-            [&action](value_type &value) -> bool { return action(value.first, value.second); });
+        auto count =
+            std::erase_if(entries_, [&action](value_type& value) -> bool { return action(value.first, value.second); });
 #else
         auto count = entries_.size();
         for (auto it = entries_.begin(); it != entries_.end();) {
@@ -224,26 +224,26 @@ public:
         return count;
     }
 
-    void ForEach(const std::function<bool(const key_type &, mapped_type &)> &action)
+    void ForEach(const std::function<bool(const key_type&, mapped_type&)>& action)
     {
         if (action == nullptr) {
             return;
         }
         std::shared_lock<decltype(mutex_)> lock(mutex_);
-        for (auto &[key, value] : entries_) {
+        for (auto& [key, value] : entries_) {
             if (action(key, value)) {
                 break;
             }
         }
     }
 
-    void ForEachCopies(const std::function<bool(const key_type &, mapped_type &)> &action)
+    void ForEachCopies(const std::function<bool(const key_type&, mapped_type&)>& action)
     {
         if (action == nullptr) {
             return;
         }
         auto entries = Clone();
-        for (auto &[key, value] : entries) {
+        for (auto& [key, value] : entries) {
             if (action(key, value)) {
                 break;
             }
@@ -251,7 +251,7 @@ public:
     }
 
     // The action's return value means that the element is keep in map or not; true means keeping, false means removing.
-    bool Compute(const key_type &key, const std::function<bool(const key_type &, mapped_type &)> &action)
+    bool Compute(const key_type& key, const std::function<bool(const key_type&, mapped_type&)>& action)
     {
         if (action == nullptr) {
             return false;
@@ -272,7 +272,7 @@ public:
     }
 
     // The action's return value means that the element is keep in map or not; true means keeping, false means removing.
-    bool ComputeIfPresent(const key_type &key, const std::function<bool(const key_type &, mapped_type &)> &action)
+    bool ComputeIfPresent(const key_type& key, const std::function<bool(const key_type&, mapped_type&)>& action)
     {
         if (action == nullptr) {
             return false;
@@ -288,7 +288,7 @@ public:
         return true;
     }
 
-    bool ComputeIfAbsent(const key_type &key, const std::function<mapped_type(const key_type &)> &action)
+    bool ComputeIfAbsent(const key_type& key, const std::function<mapped_type(const key_type&)>& action)
     {
         if (action == nullptr) {
             return false;
@@ -302,7 +302,7 @@ public:
         return true;
     }
 
-    void DoActionIfEmpty(const std::function<void(void)> &action)
+    void DoActionIfEmpty(const std::function<void(void)>& action)
     {
         if (action == nullptr) {
             return;
@@ -314,7 +314,7 @@ public:
         return;
     }
 
-    void DoActionWhenClone(const std::function<void(const std::map<_Key, _Tp> &)> &action)
+    void DoActionWhenClone(const std::function<void(const std::map<_Key, _Tp>&)>& action)
     {
         if (action == nullptr) {
             return;

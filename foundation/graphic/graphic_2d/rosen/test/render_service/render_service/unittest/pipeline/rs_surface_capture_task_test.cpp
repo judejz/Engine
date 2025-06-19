@@ -43,17 +43,17 @@ namespace Rosen {
 using namespace HiviewDFX;
 using DisplayId = ScreenId;
 namespace {
-    constexpr HiLogLabel LOG_LABEL = { LOG_CORE, 0xD001400, "RSSurfaceCaptureTaskTest" };
-    constexpr uint32_t SLEEP_TIME_FOR_PROXY = 100000; // 100ms
-    constexpr float DEFAULT_BOUNDS_WIDTH = 100.f;
-    constexpr float DEFAULT_BOUNDS_HEIGHT = 200.f;
-    constexpr uint32_t DEFAULT_CANVAS_WIDTH = 800;
-    constexpr uint32_t DEFAULT_CANVAS_HEIGHT = 600;
-    constexpr float DEFAULT_CANVAS_SCALE = 1.0f;
-    constexpr NodeId DEFAULT_NODEID = 0;
-    std::shared_ptr<Drawing::Canvas> drawingCanvas_;
-    std::shared_ptr<RSSurfaceCaptureVisitor> visitor_;
-}
+constexpr HiLogLabel LOG_LABEL = { LOG_CORE, 0xD001400, "RSSurfaceCaptureTaskTest" };
+constexpr uint32_t SLEEP_TIME_FOR_PROXY = 100000; // 100ms
+constexpr float DEFAULT_BOUNDS_WIDTH = 100.f;
+constexpr float DEFAULT_BOUNDS_HEIGHT = 200.f;
+constexpr uint32_t DEFAULT_CANVAS_WIDTH = 800;
+constexpr uint32_t DEFAULT_CANVAS_HEIGHT = 600;
+constexpr float DEFAULT_CANVAS_SCALE = 1.0f;
+constexpr NodeId DEFAULT_NODEID = 0;
+std::shared_ptr<Drawing::Canvas> drawingCanvas_;
+std::shared_ptr<RSSurfaceCaptureVisitor> visitor_;
+} // namespace
 
 class CustomizedSurfaceCapture : public SurfaceCaptureCallback {
 public:
@@ -102,8 +102,8 @@ public:
 
     static std::shared_ptr<RSSurfaceNode> CreateSurface(std::string surfaceNodeName = "DefaultSurfaceNode");
     static void InitRenderContext();
-    static void FillSurface(std::shared_ptr<RSSurfaceNode> surfaceNode,
-        const Drawing::Color color = Drawing::Color::COLOR_WHITE);
+    static void FillSurface(
+        std::shared_ptr<RSSurfaceNode> surfaceNode, const Drawing::Color color = Drawing::Color::COLOR_WHITE);
 
     static RSInterfaces* rsInterfaces_;
     static RenderContext* renderContext_;
@@ -114,8 +114,8 @@ public:
 };
 RSInterfaces* RSSurfaceCaptureTaskTest::rsInterfaces_ = nullptr;
 RenderContext* RSSurfaceCaptureTaskTest::renderContext_ = nullptr;
-RSDisplayNodeConfig RSSurfaceCaptureTaskTest::defaultConfig_ = {INVALID_SCREEN_ID, false, INVALID_SCREEN_ID};
-RSDisplayNodeConfig RSSurfaceCaptureTaskTest::mirrorConfig_ = {INVALID_SCREEN_ID, true, INVALID_SCREEN_ID};
+RSDisplayNodeConfig RSSurfaceCaptureTaskTest::defaultConfig_ = { INVALID_SCREEN_ID, false, INVALID_SCREEN_ID };
+RSDisplayNodeConfig RSSurfaceCaptureTaskTest::mirrorConfig_ = { INVALID_SCREEN_ID, true, INVALID_SCREEN_ID };
 std::shared_ptr<RSSurfaceNode> RSSurfaceCaptureTaskTest::surfaceNode_ = nullptr;
 std::shared_ptr<CustomizedSurfaceCapture> RSSurfaceCaptureTaskTest::surfaceCaptureCb_ = nullptr;
 
@@ -152,8 +152,8 @@ void RSSurfaceCaptureTaskTest::SetUpTestCase()
     ScreenId screenId = rsInterfaces_->GetDefaultScreenId();
     defaultConfig_.screenId = screenId;
     RSScreenModeInfo modeInfo = rsInterfaces_->GetScreenActiveMode(screenId);
-    DisplayId virtualDisplayId = rsInterfaces_->CreateVirtualScreen("virtualDisplayTest",
-        modeInfo.GetScreenWidth(), modeInfo.GetScreenHeight(), nullptr);
+    DisplayId virtualDisplayId = rsInterfaces_->CreateVirtualScreen(
+        "virtualDisplayTest", modeInfo.GetScreenWidth(), modeInfo.GetScreenHeight(), nullptr);
     mirrorConfig_.screenId = virtualDisplayId;
     mirrorConfig_.mirrorNodeId = screenId;
 
@@ -211,7 +211,7 @@ void RSSurfaceCaptureTaskTest::InitRenderContext()
 
 void RSSurfaceCaptureTaskTest::FillSurface(std::shared_ptr<RSSurfaceNode> surfaceNode, const Drawing::Color color)
 {
-    Vector4f bounds = { 0.0f, 0.0f, DEFAULT_BOUNDS_WIDTH, DEFAULT_BOUNDS_HEIGHT};
+    Vector4f bounds = { 0.0f, 0.0f, DEFAULT_BOUNDS_WIDTH, DEFAULT_BOUNDS_HEIGHT };
     surfaceNode->SetBounds(bounds); // x, y, w, h
     std::shared_ptr<RSSurface> rsSurface = RSSurfaceExtractor::ExtractRSSurface(surfaceNode);
     if (rsSurface == nullptr) {
@@ -246,7 +246,7 @@ void RSSurfaceCaptureTaskTest::FillSurface(std::shared_ptr<RSSurfaceNode> surfac
  * @tc.desc: Test RSSurfaceCaptureTaskTest.Run
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, Run001, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -262,7 +262,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, Run001, Function | SmallTest | Level2)
  * @tc.desc: Test RSSurfaceCaptureTaskTest.Run
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, Run002, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -277,7 +277,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, Run002, Function | SmallTest | Level2)
  * @tc.desc: Test RSSurfaceCaptureTaskTest.Run
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, Run003, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -292,7 +292,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, Run003, Function | SmallTest | Level2)
  * @tc.desc: Test RSSurfaceCaptureTaskTest.Run
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, Run004, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -306,7 +306,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, Run004, Function | SmallTest | Level2)
  * @tc.desc: Test RSSurfaceCaptureTaskTest.Run
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, Run005, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -321,7 +321,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, Run005, Function | SmallTest | Level2)
  * @tc.desc: Test RSSurfaceCaptureTaskTest.Run
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, Run007, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -336,7 +336,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, Run007, Function | SmallTest | Level2)
  * @tc.desc: Test RSSurfaceCaptureTaskTest.CreatePixelMapByDisplayNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, CreatePixelMapByDisplayNode001, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -352,7 +352,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, CreatePixelMapByDisplayNode001, Function | Sm
  * @tc.desc: Test RSSurfaceCaptureTaskTest.CreatePixelMapBySurfaceNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, CreatePixelMapBySurfaceNode001, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -368,7 +368,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, CreatePixelMapBySurfaceNode001, Function | Sm
  * @tc.desc: Test RSSurfaceCaptureTaskTest.CreatePixelMapBySurfaceNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, CreatePixelMapBySurfaceNode002, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -384,7 +384,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, CreatePixelMapBySurfaceNode002, Function | Sm
  * @tc.desc: Test RSSurfaceCaptureTaskTest.CreatePixelMapBySurfaceNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, CreatePixelMapBySurfaceNode003, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -402,7 +402,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, CreatePixelMapBySurfaceNode003, Function | Sm
  * @tc.desc: Test RSSurfaceCaptureTaskTest.CreatePixelMapBySurfaceNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, CreatePixelMapBySurfaceNode004, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -420,7 +420,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, CreatePixelMapBySurfaceNode004, Function | Sm
  * @tc.desc: Test RSSurfaceCaptureTaskTest.CreateSurface001
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, CreateSurface001, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -436,7 +436,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, CreateSurface001, Function | SmallTest | Leve
  * @tc.desc: Test RSSurfaceCaptureTaskTest.CreateSurface002
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, CreateSurface002, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -453,7 +453,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, CreateSurface002, Function | SmallTest | Leve
  * @tc.desc: Test RSSurfaceCaptureTaskTest.CreateSurface002
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, FindSecurityOrSkipOrProtectedLayer001, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -469,14 +469,13 @@ HWTEST_F(RSSurfaceCaptureTaskTest, FindSecurityOrSkipOrProtectedLayer001, Functi
  * @tc.desc: Test RSSurfaceCaptureTaskTest.SetSurface
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, SetSurface, Function | SmallTest | Level2)
 {
     RSSurfaceCaptureConfig captureConfig;
     captureConfig.scaleX = 0.f;
     captureConfig.scaleY = 0.f;
-    std::shared_ptr<RSSurfaceCaptureVisitor> visitor =
-        std::make_shared<RSSurfaceCaptureVisitor>(captureConfig, false);
+    std::shared_ptr<RSSurfaceCaptureVisitor> visitor = std::make_shared<RSSurfaceCaptureVisitor>(captureConfig, false);
     ASSERT_NE(nullptr, visitor);
     visitor->canvas_ = nullptr;
     visitor->SetSurface(nullptr);
@@ -488,15 +487,14 @@ HWTEST_F(RSSurfaceCaptureTaskTest, SetSurface, Function | SmallTest | Level2)
  * @tc.desc: Test RSSurfaceCaptureTaskTest.ProcessRootRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, ProcessRootRenderNode001, Function | SmallTest | Level2)
 {
     NodeId id = 0;
     RSSurfaceCaptureConfig captureConfig;
     captureConfig.scaleX = 0.f;
     captureConfig.scaleY = 0.f;
-    std::shared_ptr<RSSurfaceCaptureVisitor> visitor =
-        std::make_shared<RSSurfaceCaptureVisitor>(captureConfig, false);
+    std::shared_ptr<RSSurfaceCaptureVisitor> visitor = std::make_shared<RSSurfaceCaptureVisitor>(captureConfig, false);
     ASSERT_NE(nullptr, visitor);
     visitor->canvas_ = nullptr;
     visitor->SetSurface(nullptr);
@@ -510,15 +508,14 @@ HWTEST_F(RSSurfaceCaptureTaskTest, ProcessRootRenderNode001, Function | SmallTes
  * @tc.desc: Test RSSurfaceCaptureTaskTest.ProcessCanvasRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, ProcessCanvasRenderNode001, Function | SmallTest | Level2)
 {
     NodeId id = 0;
     RSSurfaceCaptureConfig captureConfig;
     captureConfig.scaleX = 0.f;
     captureConfig.scaleY = 0.f;
-    std::shared_ptr<RSSurfaceCaptureVisitor> visitor =
-        std::make_shared<RSSurfaceCaptureVisitor>(captureConfig, false);
+    std::shared_ptr<RSSurfaceCaptureVisitor> visitor = std::make_shared<RSSurfaceCaptureVisitor>(captureConfig, false);
     ASSERT_NE(nullptr, visitor);
     RSCanvasRenderNode node(id);
     visitor->isUniRender_ = true;
@@ -530,15 +527,14 @@ HWTEST_F(RSSurfaceCaptureTaskTest, ProcessCanvasRenderNode001, Function | SmallT
  * @tc.desc: Test RSSurfaceCaptureTaskTest.ProcessCanvasRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, ProcessCanvasRenderNode002, Function | SmallTest | Level2)
 {
     NodeId id = 0;
     RSSurfaceCaptureConfig captureConfig;
     captureConfig.scaleX = 0.f;
     captureConfig.scaleY = 0.f;
-    std::shared_ptr<RSSurfaceCaptureVisitor> visitor =
-        std::make_shared<RSSurfaceCaptureVisitor>(captureConfig, false);
+    std::shared_ptr<RSSurfaceCaptureVisitor> visitor = std::make_shared<RSSurfaceCaptureVisitor>(captureConfig, false);
     ASSERT_NE(nullptr, visitor);
     RSCanvasRenderNode node(id);
     visitor->isUniRender_ = false;
@@ -550,14 +546,13 @@ HWTEST_F(RSSurfaceCaptureTaskTest, ProcessCanvasRenderNode002, Function | SmallT
  * @tc.desc: Test RSSurfaceCaptureTaskTest.ProcessSurfaceRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, ProcessSurfaceRenderNode001, Function | SmallTest | Level2)
 {
     RSSurfaceCaptureConfig captureConfig;
     captureConfig.scaleX = 0.f;
     captureConfig.scaleY = 0.f;
-    std::shared_ptr<RSSurfaceCaptureVisitor> visitor =
-        std::make_shared<RSSurfaceCaptureVisitor>(captureConfig, false);
+    std::shared_ptr<RSSurfaceCaptureVisitor> visitor = std::make_shared<RSSurfaceCaptureVisitor>(captureConfig, false);
     ASSERT_NE(nullptr, visitor);
     RSSurfaceRenderNodeConfig config;
     RSSurfaceRenderNode node(config);
@@ -570,14 +565,13 @@ HWTEST_F(RSSurfaceCaptureTaskTest, ProcessSurfaceRenderNode001, Function | Small
  * @tc.desc: Test RSSurfaceCaptureTaskTest.ProcessSurfaceRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, ProcessSurfaceRenderNode002, Function | SmallTest | Level2)
 {
     RSSurfaceCaptureConfig captureConfig;
     captureConfig.scaleX = 0.f;
     captureConfig.scaleY = 0.f;
-    std::shared_ptr<RSSurfaceCaptureVisitor> visitor =
-        std::make_shared<RSSurfaceCaptureVisitor>(captureConfig, false);
+    std::shared_ptr<RSSurfaceCaptureVisitor> visitor = std::make_shared<RSSurfaceCaptureVisitor>(captureConfig, false);
     ASSERT_NE(nullptr, visitor);
     RSSurfaceRenderNodeConfig config;
     RSSurfaceRenderNode node(config);
@@ -590,7 +584,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, ProcessSurfaceRenderNode002, Function | Small
  * @tc.desc: Test RSSurfaceCaptureTaskTest.ProcessSurfaceRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, ProcessSurfaceRenderNode004, Function | SmallTest | Level2)
 {
     ASSERT_NE(nullptr, visitor_);
@@ -608,7 +602,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, ProcessSurfaceRenderNode004, Function | Small
  * @tc.desc: Test RSSurfaceCaptureTaskTest.ProcessSurfaceRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, ProcessSurfaceRenderNode005, Function | SmallTest | Level2)
 {
     ASSERT_NE(nullptr, visitor_);
@@ -626,7 +620,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, ProcessSurfaceRenderNode005, Function | Small
  * @tc.desc: Test RSSurfaceCaptureTaskTest.AdjustZOrderAndDrawSurfaceNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, AdjustZOrderAndDrawSurfaceNode001, Function | SmallTest | Level2)
 {
     ASSERT_NE(nullptr, visitor_);
@@ -640,7 +634,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, AdjustZOrderAndDrawSurfaceNode001, Function |
  * @tc.desc: Test RSSurfaceCaptureTaskTest.ProcessRootRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, ProcessRootRenderNode002, Function | SmallTest | Level2)
 {
     ASSERT_NE(nullptr, visitor_);
@@ -656,7 +650,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, ProcessRootRenderNode002, Function | SmallTes
  * @tc.desc: Test RSSurfaceCaptureTaskTest.ProcessRootRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, ProcessRootRenderNode003, Function | SmallTest | Level2)
 {
     ASSERT_NE(nullptr, visitor_);
@@ -673,7 +667,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, ProcessRootRenderNode003, Function | SmallTes
  * @tc.desc: Test RSSurfaceCaptureTaskTest.ProcessRootRenderNode
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, ProcessRootRenderNode004, Function | SmallTest | Level2)
 {
     ASSERT_NE(nullptr, visitor_);
@@ -689,7 +683,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, ProcessRootRenderNode004, Function | SmallTes
  * @tc.desc: Test RSSurfaceCaptureTaskTest.CaptureSingleSurfaceNodeWithoutUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, CaptureSingleSurfaceNodeWithoutUni003, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -706,7 +700,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, CaptureSingleSurfaceNodeWithoutUni003, Functi
  * @tc.desc: Test RSSurfaceCaptureTaskTest.CaptureSurfaceInDisplayWithoutUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, CaptureSurfaceInDisplayWithoutUni002, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -723,7 +717,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, CaptureSurfaceInDisplayWithoutUni002, Functio
  * @tc.desc: Test RSSurfaceCaptureTaskTest.CaptureSurfaceInDisplayWithoutUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, CaptureSurfaceInDisplayWithoutUni003, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -740,7 +734,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, CaptureSurfaceInDisplayWithoutUni003, Functio
  * @tc.desc: Test RSSurfaceCaptureTaskTest.CaptureSurfaceInDisplayWithUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, CaptureSurfaceInDisplayWithUni001, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -757,7 +751,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, CaptureSurfaceInDisplayWithUni001, Function |
  * @tc.desc: Test RSSurfaceCaptureTaskTest.ProcessSurfaceRenderNodeWithoutUni
  * @tc.type: FUNC
  * @tc.require: issueI794H6
-*/
+ */
 HWTEST_F(RSSurfaceCaptureTaskTest, ProcessSurfaceRenderNodeWithoutUni001, Function | SmallTest | Level2)
 {
     bool isUnirender = RSUniRenderJudgement::IsUniRender();
@@ -831,7 +825,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, DrawBlurInCache002, Function | SmallTest | Le
     ASSERT_NE(nullptr, visitor_);
     NodeId id = 1;
     visitor_->curCacheFilterRects_.insert(id);
-    auto node = std::make_shared<RSRenderNode>(id+1);
+    auto node = std::make_shared<RSRenderNode>(id + 1);
     node->InitRenderParams();
     node->SetChildHasVisibleFilter(false);
     ASSERT_TRUE(visitor_->DrawBlurInCache(*node));
@@ -849,7 +843,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, DrawBlurInCache003, Function | SmallTest | Le
     ASSERT_NE(nullptr, visitor_);
     NodeId id = 1;
     visitor_->curCacheFilterRects_.insert(id);
-    visitor_->curCacheFilterRects_.insert(id+1);
+    visitor_->curCacheFilterRects_.insert(id + 1);
     auto node = std::make_shared<RSRenderNode>(id);
     node->InitRenderParams();
     node->SetChildHasVisibleFilter(false);
@@ -1030,8 +1024,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, ProcessDisplayRenderNode004, Function | Small
     RSDisplayNodeConfig config;
     auto node = std::make_shared<RSDisplayRenderNode>(id, config);
     sptr<IConsumerSurface> consumer = IConsumerSurface::Create("test");
-    auto displayDrawable =
-        static_cast<RSDisplayRenderNodeDrawable*>(RSDisplayRenderNodeDrawable::OnGenerate(node));
+    auto displayDrawable = static_cast<RSDisplayRenderNodeDrawable*>(RSDisplayRenderNodeDrawable::OnGenerate(node));
     ASSERT_NE(nullptr, displayDrawable);
     auto surfaceHandler = displayDrawable->GetMutableRSSurfaceHandlerOnDraw();
     surfaceHandler->SetConsumer(consumer);
@@ -1142,7 +1135,7 @@ HWTEST_F(RSSurfaceCaptureTaskTest, ProcessDisplayRenderNode005, Function | Small
     RSMainThread::Instance()->SetCurtainScreenUsingStatus(true);
 
     ASSERT_NE(visitor_, nullptr);
-    visitor_->isUniRender_ =true;
+    visitor_->isUniRender_ = true;
     visitor_->ProcessDisplayRenderNode(*displayNode);
     // restore curtain screen status
     RSMainThread::Instance()->SetCurtainScreenUsingStatus(false);

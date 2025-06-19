@@ -611,7 +611,7 @@ HWTEST_F(SwiperTestNg, SwiperPatternOnTranslateFinish001, TestSize.Level1)
             frameNode_->AddChild(indicatorNode_);
             pattern_->isVisible_ = false;
         }
-            frameNode_->AddChild(leftArrowNode_);
+        frameNode_->AddChild(leftArrowNode_);
         frameNode_->AddChild(indicatorNode_);
         forceStop = false;
         pattern_->isVisible_ = true;
@@ -697,9 +697,7 @@ HWTEST_F(SwiperTestNg, UpdateCurrentOffset001, TestSize.Level1)
  */
 HWTEST_F(SwiperTestNg, UpdateCurrentOffset002, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetLoop(false);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetLoop(false); });
     EXPECT_EQ(pattern_->GetEdgeEffect(), EdgeEffect::SPRING);
     pattern_->isTouchPad_ = true;
     pattern_->childScrolling_ = true;
@@ -1109,9 +1107,7 @@ HWTEST_F(SwiperTestNg, SwiperPatternOnTranslateFinish002, TestSize.Level1)
  */
 HWTEST_F(SwiperTestNg, SwiperPatternOnModifyDone002, TestSize.Level1)
 {
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDirection(Axis::VERTICAL);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDirection(Axis::VERTICAL); });
     RefPtr<SwiperPattern> indicatorPattern = frameNode_->GetPattern<SwiperPattern>();
     indicatorPattern->OnModifyDone();
     indicatorPattern->swiperController_->removeSwiperEventCallback_();

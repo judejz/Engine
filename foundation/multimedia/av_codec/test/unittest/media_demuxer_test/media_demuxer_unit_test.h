@@ -28,7 +28,6 @@ namespace OHOS {
 namespace Media {
 class MediaDemuxerUnitTest : public testing::Test {
 public:
-
     static void SetUpTestCase(void);
 
     static void TearDownTestCase(void);
@@ -49,9 +48,7 @@ public:
         mapStatus_["StatusErrorNullPoint"] = Status::ERROR_NULL_POINTER;
         name_ = name;
     }
-    ~DemuxerPluginMock()
-    {
-    }
+    ~DemuxerPluginMock() {}
     virtual Status Reset()
     {
         return mapStatus_[name_];
@@ -88,8 +85,7 @@ public:
     {
         return mapStatus_[name_];
     }
-    virtual Status SeekTo(int32_t trackId, int64_t seekTime, SeekMode mode,
-        int64_t& realSeekTime)
+    virtual Status SeekTo(int32_t trackId, int64_t seekTime, SeekMode mode, int64_t& realSeekTime)
     {
         return mapStatus_[name_];
     }
@@ -117,34 +113,33 @@ public:
     {
         return mapStatus_[name_];
     }
-    virtual Status GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample,
-        FrameLayerInfo &frameLayerInfo)
+    virtual Status GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo& frameLayerInfo)
     {
         return mapStatus_[name_];
     }
-    virtual Status GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo &frameLayerInfo)
+    virtual Status GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo& frameLayerInfo)
     {
         return mapStatus_[name_];
     }
-    virtual Status GetGopLayerInfo(uint32_t gopId, GopLayerInfo &gopLayerInfo)
+    virtual Status GetGopLayerInfo(uint32_t gopId, GopLayerInfo& gopLayerInfo)
     {
         return mapStatus_[name_];
     }
-    virtual Status GetIFramePos(std::vector<uint32_t> &IFramePos)
+    virtual Status GetIFramePos(std::vector<uint32_t>& IFramePos)
     {
         return mapStatus_[name_];
     }
-    virtual Status Dts2FrameId(int64_t dts, uint32_t &frameId, bool offset = true)
+    virtual Status Dts2FrameId(int64_t dts, uint32_t& frameId, bool offset = true)
     {
         return mapStatus_[name_];
     }
-    virtual Status GetIndexByRelativePresentationTimeUs(const uint32_t trackIndex,
-        const uint64_t relativePresentationTimeUs, uint32_t &index)
+    virtual Status GetIndexByRelativePresentationTimeUs(
+        const uint32_t trackIndex, const uint64_t relativePresentationTimeUs, uint32_t& index)
     {
         return mapStatus_[name_];
     }
-    virtual  Status GetRelativePresentationTimeUsByIndex(const uint32_t trackIndex,
-        const uint32_t index, uint64_t &relativePresentationTimeUs)
+    virtual Status GetRelativePresentationTimeUsByIndex(
+        const uint32_t trackIndex, const uint32_t index, uint64_t& relativePresentationTimeUs)
     {
         return mapStatus_[name_];
     }
@@ -152,6 +147,7 @@ public:
     {
         return;
     }
+
 private:
     std::map<std::string, Status> mapStatus_;
     std::string name_;
@@ -168,9 +164,7 @@ public:
         mapStatus_["StatusErrorNullPoint"] = Status::ERROR_NULL_POINTER;
         name_ = name;
     }
-    ~SourcePluginMock()
-    {
-    }
+    ~SourcePluginMock() {}
     virtual Status SetSource(std::shared_ptr<MediaSource> source)
     {
         return mapStatus_[name_];
@@ -199,12 +193,13 @@ public:
     {
         return mapStatus_[name_];
     }
+
 private:
     std::map<std::string, Status> mapStatus_;
     std::string name_;
 };
 
-}
-}
+} // namespace Media
+} // namespace OHOS
 
 #endif

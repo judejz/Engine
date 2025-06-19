@@ -37,8 +37,8 @@ NetConnCallbackStub::NetConnCallbackStub()
 
 NetConnCallbackStub::~NetConnCallbackStub() {}
 
-int32_t NetConnCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                             MessageOption &option)
+int32_t NetConnCallbackStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     NETMGR_LOG_D("Stub call start, code:[%{public}d]", code);
     std::u16string myDescripter = NetConnCallbackStub::GetDescriptor();
@@ -60,7 +60,7 @@ int32_t NetConnCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NetConnCallbackStub::OnNetAvailable(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnCallbackStub::OnNetAvailable(MessageParcel& data, MessageParcel& reply)
 {
     if (!data.ContainFileDescriptors()) {
         NETMGR_LOG_D("sent raw data is less than 32k");
@@ -79,7 +79,7 @@ int32_t NetConnCallbackStub::OnNetAvailable(MessageParcel &data, MessageParcel &
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnCallbackStub::OnNetCapabilitiesChange(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnCallbackStub::OnNetCapabilitiesChange(MessageParcel& data, MessageParcel& reply)
 {
     if (!data.ContainFileDescriptors()) {
         NETMGR_LOG_D("sent raw data is less than 32k");
@@ -129,7 +129,7 @@ int32_t NetConnCallbackStub::OnNetCapabilitiesChange(MessageParcel &data, Messag
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnCallbackStub::OnNetConnectionPropertiesChange(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnCallbackStub::OnNetConnectionPropertiesChange(MessageParcel& data, MessageParcel& reply)
 {
     if (!data.ContainFileDescriptors()) {
         NETMGR_LOG_D("sent raw data is less than 32k");
@@ -150,7 +150,7 @@ int32_t NetConnCallbackStub::OnNetConnectionPropertiesChange(MessageParcel &data
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnCallbackStub::OnNetLost(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnCallbackStub::OnNetLost(MessageParcel& data, MessageParcel& reply)
 {
     if (!data.ContainFileDescriptors()) {
         NETMGR_LOG_D("sent raw data is less than 32k");
@@ -170,7 +170,7 @@ int32_t NetConnCallbackStub::OnNetLost(MessageParcel &data, MessageParcel &reply
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnCallbackStub::OnNetUnavailable(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnCallbackStub::OnNetUnavailable(MessageParcel& data, MessageParcel& reply)
 {
     if (!data.ContainFileDescriptors()) {
         NETMGR_LOG_D("sent raw data is less than 32k");
@@ -184,7 +184,7 @@ int32_t NetConnCallbackStub::OnNetUnavailable(MessageParcel &data, MessageParcel
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnCallbackStub::OnNetBlockStatusChange(MessageParcel &data, MessageParcel &reply)
+int32_t NetConnCallbackStub::OnNetBlockStatusChange(MessageParcel& data, MessageParcel& reply)
 {
     if (!data.ContainFileDescriptors()) {
         NETMGR_LOG_D("sent raw data is less than 32k");
@@ -208,23 +208,23 @@ int32_t NetConnCallbackStub::OnNetBlockStatusChange(MessageParcel &data, Message
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnCallbackStub::NetAvailable(sptr<NetHandle> &netHandle)
+int32_t NetConnCallbackStub::NetAvailable(sptr<NetHandle>& netHandle)
 {
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnCallbackStub::NetCapabilitiesChange(sptr<NetHandle> &netHandle,
-                                                   const sptr<NetAllCapabilities> &netAllCap)
+int32_t NetConnCallbackStub::NetCapabilitiesChange(
+    sptr<NetHandle>& netHandle, const sptr<NetAllCapabilities>& netAllCap)
 {
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnCallbackStub::NetConnectionPropertiesChange(sptr<NetHandle> &netHandle, const sptr<NetLinkInfo> &info)
+int32_t NetConnCallbackStub::NetConnectionPropertiesChange(sptr<NetHandle>& netHandle, const sptr<NetLinkInfo>& info)
 {
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnCallbackStub::NetLost(sptr<NetHandle> &netHandle)
+int32_t NetConnCallbackStub::NetLost(sptr<NetHandle>& netHandle)
 {
     return NETMANAGER_SUCCESS;
 }
@@ -234,7 +234,7 @@ int32_t NetConnCallbackStub::NetUnavailable()
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnCallbackStub::NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked)
+int32_t NetConnCallbackStub::NetBlockStatusChange(sptr<NetHandle>& netHandle, bool blocked)
 {
     return NETMANAGER_SUCCESS;
 }
@@ -245,8 +245,8 @@ PreAirplaneCallbackStub::PreAirplaneCallbackStub()
         &PreAirplaneCallbackStub::OnPreAirplaneStart;
 }
 
-int32_t PreAirplaneCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                                 MessageOption &option)
+int32_t PreAirplaneCallbackStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     NETMGR_LOG_D("Stub call start, code:[%{public}d]", code);
     std::u16string myDescripter = PreAirplaneCallbackStub::GetDescriptor();
@@ -274,7 +274,7 @@ int32_t PreAirplaneCallbackStub::PreAirplaneStart()
     return NETMANAGER_SUCCESS;
 }
 
-int32_t PreAirplaneCallbackStub::OnPreAirplaneStart(MessageParcel &data, MessageParcel &reply)
+int32_t PreAirplaneCallbackStub::OnPreAirplaneStart(MessageParcel& data, MessageParcel& reply)
 {
     if (!data.ContainFileDescriptors()) {
         NETMGR_LOG_W("sent raw data is less than 32k");

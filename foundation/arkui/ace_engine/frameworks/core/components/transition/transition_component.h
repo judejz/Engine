@@ -66,8 +66,8 @@ public:
     void SetIsFirstFrameShow(bool isFirstFrameShow);
 
 private:
-    TweenOption inOption_;  // In option
-    TweenOption outOption_; // Out option
+    TweenOption inOption_;         // In option
+    TweenOption outOption_;        // Out option
     TweenOption transitionOption_; // transition option
     bool optionChanged_ = false;
     bool isFirstFrameShow_ = true;

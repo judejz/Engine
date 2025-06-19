@@ -46,8 +46,7 @@ std::string GetDeclaration(const std::optional<Color>& color, const std::optiona
         "type", V2::ConvertWrapTextDecorationToStirng(textDecoration.value_or(TextDecoration::NONE)).c_str());
     jsonSpanDeclaration->Put("color", (color.value_or(Color::BLACK).ColorToString()).c_str());
     jsonSpanDeclaration->Put("style",
-        V2::ConvertWrapTextDecorationStyleToString(textDecorationStyle.value_or(TextDecorationStyle::SOLID))
-            .c_str());
+        V2::ConvertWrapTextDecorationStyleToString(textDecorationStyle.value_or(TextDecorationStyle::SOLID)).c_str());
     return jsonSpanDeclaration->ToString();
 }
 inline std::unique_ptr<JsonValue> ConvertShadowToJson(const Shadow& shadow)
@@ -91,14 +90,21 @@ void SpanItem::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilt
     if (fontStyle) {
         json->PutExtAttr("font", GetFont().c_str(), filter);
         json->PutExtAttr("fontSize", GetFontSizeInJson(fontStyle->GetFontSize()).c_str(), filter);
-        json->PutExtAttr("decoration", GetDeclaration(fontStyle->GetTextDecorationColor(),
-            fontStyle->GetTextDecoration(), fontStyle->GetTextDecorationStyle()).c_str(), filter);
-        json->PutExtAttr("letterSpacing",
-            fontStyle->GetLetterSpacing().value_or(Dimension()).ToString().c_str(), filter);
+        json->PutExtAttr("decoration",
+            GetDeclaration(fontStyle->GetTextDecorationColor(), fontStyle->GetTextDecoration(),
+                fontStyle->GetTextDecorationStyle())
+                .c_str(),
+            filter);
+        json->PutExtAttr(
+            "letterSpacing", fontStyle->GetLetterSpacing().value_or(Dimension()).ToString().c_str(), filter);
         json->PutExtAttr("textCase",
             V2::ConvertWrapTextCaseToStirng(fontStyle->GetTextCase().value_or(TextCase::NORMAL)).c_str(), filter);
-        json->PutExtAttr("fontColor", fontStyle->GetForegroundColor().value_or(fontStyle->GetTextColor()
-            .value_or(Color::BLACK)).ColorToString().c_str(), filter);
+        json->PutExtAttr("fontColor",
+            fontStyle->GetForegroundColor()
+                .value_or(fontStyle->GetTextColor().value_or(Color::BLACK))
+                .ColorToString()
+                .c_str(),
+            filter);
         json->PutExtAttr("fontStyle", GetFontStyleInJson(fontStyle->GetItalicFontStyle()).c_str(), filter);
         json->PutExtAttr("fontWeight", GetFontWeightInJson(fontStyle->GetFontWeight()).c_str(), filter);
         json->PutExtAttr("fontFamily", GetFontFamilyInJson(fontStyle->GetFontFamily()).c_str(), filter);
@@ -115,12 +121,11 @@ void SpanItem::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilt
         json->PutExtAttr("textShadow", jsonShadow, filter);
     }
     if (textLineStyle) {
-        json->PutExtAttr("lineHeight",
-            textLineStyle->GetLineHeight().value_or(Dimension()).ToString().c_str(), filter);
-        json->PutExtAttr("lineSpacing",
-            textLineStyle->GetLineSpacing().value_or(Dimension()).ToString().c_str(), filter);
-        json->PutExtAttr("baselineOffset",
-            textLineStyle->GetBaselineOffset().value_or(Dimension()).ToString().c_str(), filter);
+        json->PutExtAttr("lineHeight", textLineStyle->GetLineHeight().value_or(Dimension()).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "lineSpacing", textLineStyle->GetLineSpacing().value_or(Dimension()).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "baselineOffset", textLineStyle->GetBaselineOffset().value_or(Dimension()).ToString().c_str(), filter);
     }
     TextBackgroundStyle::ToJsonValue(json, backgroundStyle, filter);
 }
@@ -244,8 +249,9 @@ void SpanNode::DumpInfo()
         dumpLog.AddDesc(std::string("SymbolColor:").append(spanItem_->SymbolColorToString()));
         dumpLog.AddDesc(std::string("RenderStrategy: ").append(std::to_string(textStyle->GetRenderStrategy())));
         dumpLog.AddDesc(std::string("EffectStrategy: ").append(std::to_string(textStyle->GetEffectStrategy())));
-        dumpLog.AddDesc(std::string("SymbolEffect:").append(
-            spanItem_->fontStyle->GetSymbolEffectOptions().value_or(NG::SymbolEffectOptions()).ToString()));
+        dumpLog.AddDesc(
+            std::string("SymbolEffect:")
+                .append(spanItem_->fontStyle->GetSymbolEffectOptions().value_or(NG::SymbolEffectOptions()).ToString()));
     }
 }
 
@@ -315,7 +321,7 @@ void SpanItem::UpdateSymbolSpanParagraph(const RefPtr<FrameNode>& frameNode, con
         if (symbolUnicode != 0) {
             UpdateSymbolSpanColor(frameNode, themeTextStyle);
         }
-        themeTextStyle.SetFontFamilies({"HM Symbol"});
+        themeTextStyle.SetFontFamilies({ "HM Symbol" });
         builder->PushStyle(themeTextStyle);
     }
     textStyle_ = textStyle;
@@ -378,9 +384,9 @@ void SpanItem::UpdateTextStyleForAISpan(const std::string& spanContent, const Re
             contentStart = contentStart + aiSpanStartInSpan - preEnd;
         }
         auto displayContent = StringUtils::ToWstring(aiSpan.content)
-            .substr(aiSpanStartInSpan - aiSpan.start, aiSpanEndInSpan - aiSpanStartInSpan);
-        UpdateTextStyle(StringUtils::ToString(displayContent), builder, aiSpanStyle,
-            selectedStart - contentStart, selectedEnd - contentStart);
+                                  .substr(aiSpanStartInSpan - aiSpan.start, aiSpanEndInSpan - aiSpanStartInSpan);
+        UpdateTextStyle(StringUtils::ToString(displayContent), builder, aiSpanStyle, selectedStart - contentStart,
+            selectedEnd - contentStart);
         preEnd = aiSpanEndInSpan;
         if (aiSpan.end > position) {
             return;
@@ -660,19 +666,18 @@ RefPtr<SpanItem> SpanItem::GetSameStyleSpanItem() const
     return sameSpan;
 }
 
-
-#define WRITE_TEXT_STYLE_TLV(group, name, tag, type)                   \
-    do {                                                               \
-        if ((group)->Has##name()) {                                    \
-            TLVUtil::WriteUint8(buff, (tag));                          \
-            TLVUtil::Write##type(buff, (group)->prop##name.value());   \
-        }                                                              \
+#define WRITE_TEXT_STYLE_TLV(group, name, tag, type)                 \
+    do {                                                             \
+        if ((group)->Has##name()) {                                  \
+            TLVUtil::WriteUint8(buff, (tag));                        \
+            TLVUtil::Write##type(buff, (group)->prop##name.value()); \
+        }                                                            \
     } while (false)
 
-#define READ_TEXT_STYLE_TLV(group, func, tag, type)                         \
-    case tag: {                                                             \
-        sameSpan->group->func(TLVUtil::Read##type(buff, cursor));           \
-        break;                                                              \
+#define READ_TEXT_STYLE_TLV(group, func, tag, type)               \
+    case tag: {                                                   \
+        sameSpan->group->func(TLVUtil::Read##type(buff, cursor)); \
+        break;                                                    \
     }
 
 bool SpanItem::EncodeTlv(std::vector<uint8_t>& buff)
@@ -705,13 +710,13 @@ bool SpanItem::EncodeTlv(std::vector<uint8_t>& buff)
     WRITE_TEXT_STYLE_TLV(textLineStyle, TextAlign, TLV_SPAN_TEXT_LINE_STYLE_TEXTALIGN, TextAlign);
     WRITE_TEXT_STYLE_TLV(textLineStyle, MaxLength, TLV_SPAN_TEXT_LINE_STYLE_MAXLENGTH, Int32);
     WRITE_TEXT_STYLE_TLV(textLineStyle, MaxLines, TLV_SPAN_TEXT_LINE_STYLE_MAXLINES, Int32);
-    WRITE_TEXT_STYLE_TLV(textLineStyle, HeightAdaptivePolicy,
-        TLV_SPAN_TEXT_LINE_STYLE_HEIGHTADAPTIVEPOLICY, TextHeightAdaptivePolicy);
+    WRITE_TEXT_STYLE_TLV(
+        textLineStyle, HeightAdaptivePolicy, TLV_SPAN_TEXT_LINE_STYLE_HEIGHTADAPTIVEPOLICY, TextHeightAdaptivePolicy);
     WRITE_TEXT_STYLE_TLV(textLineStyle, TextIndent, TLV_SPAN_TEXT_LINE_STYLE_TEXTINDENT, Dimension);
     WRITE_TEXT_STYLE_TLV(textLineStyle, LeadingMargin, TLV_SPAN_TEXT_LINE_STYLE_LEADINGMARGIN, LeadingMargin);
     WRITE_TEXT_STYLE_TLV(textLineStyle, WordBreak, TLV_SPAN_TEXT_LINE_STYLE_WORDBREAK, WordBreak);
-    WRITE_TEXT_STYLE_TLV(textLineStyle, LineBreakStrategy,
-        TLV_SPAN_TEXT_LINE_STYLE_LINEBREAKSTRATEGY, LineBreakStrategy);
+    WRITE_TEXT_STYLE_TLV(
+        textLineStyle, LineBreakStrategy, TLV_SPAN_TEXT_LINE_STYLE_LINEBREAKSTRATEGY, LineBreakStrategy);
     WRITE_TEXT_STYLE_TLV(textLineStyle, EllipsisMode, TLV_SPAN_TEXT_LINE_STYLE_ELLIPSISMODE, EllipsisMode);
     if (backgroundStyle.has_value()) {
         if (backgroundStyle->backgroundColor.has_value()) {
@@ -738,11 +743,11 @@ RefPtr<SpanItem> SpanItem::DecodeTlv(std::vector<uint8_t>& buff, int32_t& cursor
 
     int32_t start = TLVUtil::ReadInt32(buff, cursor);
     int32_t end = TLVUtil::ReadInt32(buff, cursor);
-    sameSpan->interval = {start, end};
+    sameSpan->interval = { start, end };
     sameSpan->content = TLVUtil::ReadString(buff, cursor);
 
-    for (uint8_t tag = TLVUtil::ReadUint8(buff, cursor);
-        tag != TLV_SPANITEM_END_TAG; tag = TLVUtil::ReadUint8(buff, cursor)) {
+    for (uint8_t tag = TLVUtil::ReadUint8(buff, cursor); tag != TLV_SPANITEM_END_TAG;
+         tag = TLVUtil::ReadUint8(buff, cursor)) {
         switch (tag) {
             READ_TEXT_STYLE_TLV(fontStyle, UpdateFontSize, TLV_SPAN_FONT_STYLE_FONTSIZE, Dimension);
             READ_TEXT_STYLE_TLV(fontStyle, UpdateTextColor, TLV_SPAN_FONT_STYLE_TEXTCOLOR, Color);
@@ -753,8 +758,8 @@ RefPtr<SpanItem> SpanItem::DecodeTlv(std::vector<uint8_t>& buff, int32_t& cursor
             READ_TEXT_STYLE_TLV(fontStyle, UpdateFontFeature, TLV_SPAN_FONT_STYLE_FONTFEATURE, FontFeature);
             READ_TEXT_STYLE_TLV(fontStyle, UpdateTextDecoration, TLV_SPAN_FONT_STYLE_TEXTDECORATION, TextDecoration);
             READ_TEXT_STYLE_TLV(fontStyle, UpdateTextDecorationColor, TLV_SPAN_FONT_STYLE_TEXTDECORATIONCOLOR, Color);
-            READ_TEXT_STYLE_TLV(fontStyle, UpdateTextDecorationStyle,
-                TLV_SPAN_FONT_STYLE_TEXTDECORATIONSTYLE, TextDecorationStyle);
+            READ_TEXT_STYLE_TLV(
+                fontStyle, UpdateTextDecorationStyle, TLV_SPAN_FONT_STYLE_TEXTDECORATIONSTYLE, TextDecorationStyle);
             READ_TEXT_STYLE_TLV(fontStyle, UpdateTextCase, TLV_SPAN_FONT_STYLE_TEXTCASE, TextCase);
             READ_TEXT_STYLE_TLV(fontStyle, UpdateAdaptMinFontSize, TLV_SPAN_FONT_STYLE_ADPATMINFONTSIZE, Dimension);
             READ_TEXT_STYLE_TLV(fontStyle, UpdateAdaptMaxFontSize, TLV_SPAN_FONT_STYLE_ADPATMAXFONTSIZE, Dimension);
@@ -763,8 +768,8 @@ RefPtr<SpanItem> SpanItem::DecodeTlv(std::vector<uint8_t>& buff, int32_t& cursor
             READ_TEXT_STYLE_TLV(textLineStyle, UpdateLineHeight, TLV_SPAN_TEXT_LINE_STYLE_LINEHEIGHT, Dimension);
             READ_TEXT_STYLE_TLV(textLineStyle, UpdateLineSpacing, TLV_SPAN_TEXT_LINE_STYLE_LINESPACING, Dimension);
             READ_TEXT_STYLE_TLV(textLineStyle, UpdateTextBaseline, TLV_SPAN_TEXT_LINE_STYLE_TEXTBASELINE, TextBaseline);
-            READ_TEXT_STYLE_TLV(textLineStyle, UpdateBaselineOffset,
-                TLV_SPAN_TEXT_LINE_STYLE_BASELINEOFFSET, Dimension);
+            READ_TEXT_STYLE_TLV(
+                textLineStyle, UpdateBaselineOffset, TLV_SPAN_TEXT_LINE_STYLE_BASELINEOFFSET, Dimension);
             READ_TEXT_STYLE_TLV(textLineStyle, UpdateTextOverflow, TLV_SPAN_TEXT_LINE_STYLE_TEXTOVERFLOW, TextOverflow);
             READ_TEXT_STYLE_TLV(textLineStyle, UpdateTextAlign, TLV_SPAN_TEXT_LINE_STYLE_TEXTALIGN, TextAlign);
             READ_TEXT_STYLE_TLV(textLineStyle, UpdateMaxLength, TLV_SPAN_TEXT_LINE_STYLE_MAXLENGTH, Int32);
@@ -772,11 +777,11 @@ RefPtr<SpanItem> SpanItem::DecodeTlv(std::vector<uint8_t>& buff, int32_t& cursor
             READ_TEXT_STYLE_TLV(textLineStyle, UpdateHeightAdaptivePolicy,
                 TLV_SPAN_TEXT_LINE_STYLE_HEIGHTADAPTIVEPOLICY, TextHeightAdaptivePolicy);
             READ_TEXT_STYLE_TLV(textLineStyle, UpdateTextIndent, TLV_SPAN_TEXT_LINE_STYLE_TEXTINDENT, Dimension);
-            READ_TEXT_STYLE_TLV(textLineStyle, UpdateLeadingMargin,
-                TLV_SPAN_TEXT_LINE_STYLE_LEADINGMARGIN, LeadingMargin);
+            READ_TEXT_STYLE_TLV(
+                textLineStyle, UpdateLeadingMargin, TLV_SPAN_TEXT_LINE_STYLE_LEADINGMARGIN, LeadingMargin);
             READ_TEXT_STYLE_TLV(textLineStyle, UpdateWordBreak, TLV_SPAN_TEXT_LINE_STYLE_WORDBREAK, WordBreak);
-            READ_TEXT_STYLE_TLV(textLineStyle, UpdateLineBreakStrategy,
-                TLV_SPAN_TEXT_LINE_STYLE_LINEBREAKSTRATEGY, LineBreakStrategy);
+            READ_TEXT_STYLE_TLV(
+                textLineStyle, UpdateLineBreakStrategy, TLV_SPAN_TEXT_LINE_STYLE_LINEBREAKSTRATEGY, LineBreakStrategy);
             READ_TEXT_STYLE_TLV(textLineStyle, UpdateEllipsisMode, TLV_SPAN_TEXT_LINE_STYLE_ELLIPSISMODE, EllipsisMode);
 
             case TLV_SPAN_BACKGROUND_BACKGROUNDCOLOR: {
@@ -870,11 +875,11 @@ RefPtr<ImageSpanItem> ImageSpanItem::DecodeTlv(std::vector<uint8_t>& buff, int32
 
     int32_t start = TLVUtil::ReadInt32(buff, cursor);
     int32_t end = TLVUtil::ReadInt32(buff, cursor);
-    sameSpan->interval = {start, end};
+    sameSpan->interval = { start, end };
     sameSpan->content = TLVUtil::ReadString(buff, cursor);
 
-    for (uint8_t tag = TLVUtil::ReadUint8(buff, cursor);
-        tag != TLV_SPANITEM_END_TAG; tag = TLVUtil::ReadUint8(buff, cursor)) {
+    for (uint8_t tag = TLVUtil::ReadUint8(buff, cursor); tag != TLV_SPANITEM_END_TAG;
+         tag = TLVUtil::ReadUint8(buff, cursor)) {
         switch (tag) {
             case TLV_IMAGESPANOPTION_OFFSET_TAG: {
                 sameSpan->options.offset = TLVUtil::ReadInt32(buff, cursor);
@@ -1071,11 +1076,10 @@ std::set<PropertyInfo> SpanNode::CalculateInheritPropertyInfo()
         PropertyInfo::FONTSTYLE, PropertyInfo::FONTWEIGHT, PropertyInfo::FONTFAMILY, PropertyInfo::TEXTDECORATION,
         PropertyInfo::TEXTCASE, PropertyInfo::LETTERSPACE, PropertyInfo::BASELINE_OFFSET, PropertyInfo::LINEHEIGHT,
         PropertyInfo::TEXT_ALIGN, PropertyInfo::LEADING_MARGIN, PropertyInfo::TEXTSHADOW, PropertyInfo::SYMBOL_COLOR,
-        PropertyInfo::MIN_FONT_SCALE, PropertyInfo::MAX_FONT_SCALE,
-        PropertyInfo::SYMBOL_RENDERING_STRATEGY, PropertyInfo::SYMBOL_EFFECT_STRATEGY, PropertyInfo::WORD_BREAK,
-        PropertyInfo::LINE_BREAK_STRATEGY, PropertyInfo::FONTFEATURE, PropertyInfo::LINESPACING,
-        PropertyInfo::SYMBOL_EFFECT_OPTIONS, PropertyInfo::HALFLEADING, PropertyInfo::VARIABLE_FONT_WEIGHT,
-        PropertyInfo::ENABLE_VARIABLE_FONT_WEIGHT };
+        PropertyInfo::MIN_FONT_SCALE, PropertyInfo::MAX_FONT_SCALE, PropertyInfo::SYMBOL_RENDERING_STRATEGY,
+        PropertyInfo::SYMBOL_EFFECT_STRATEGY, PropertyInfo::WORD_BREAK, PropertyInfo::LINE_BREAK_STRATEGY,
+        PropertyInfo::FONTFEATURE, PropertyInfo::LINESPACING, PropertyInfo::SYMBOL_EFFECT_OPTIONS,
+        PropertyInfo::HALFLEADING, PropertyInfo::VARIABLE_FONT_WEIGHT, PropertyInfo::ENABLE_VARIABLE_FONT_WEIGHT };
     set_difference(propertyInfoContainer.begin(), propertyInfoContainer.end(), propertyInfo_.begin(),
         propertyInfo_.end(), inserter(inheritPropertyInfo, inheritPropertyInfo.begin()));
     return inheritPropertyInfo;

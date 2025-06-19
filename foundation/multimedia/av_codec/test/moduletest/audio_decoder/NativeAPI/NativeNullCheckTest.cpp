@@ -23,20 +23,19 @@ using namespace OHOS;
 using namespace OHOS::MediaAVCodec;
 
 namespace {
-    class NativeNullCheckTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
+class NativeNullCheckTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-    void NativeNullCheckTest::SetUpTestCase() {}
-    void NativeNullCheckTest::TearDownTestCase() {}
-    void NativeNullCheckTest::SetUp() {}
-    void NativeNullCheckTest::TearDown() {}
-}
-
+void NativeNullCheckTest::SetUpTestCase() {}
+void NativeNullCheckTest::TearDownTestCase() {}
+void NativeNullCheckTest::SetUp() {}
+void NativeNullCheckTest::TearDown() {}
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_001
@@ -52,7 +51,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_001, TestS
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_002
  * @tc.name      : OH_AudioDecoder_CreateByName - name check
@@ -66,7 +64,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_002, TestS
 
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_003
@@ -82,7 +79,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_003, TestS
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_004
  * @tc.name      : OH_AudioDecoder_SetCallback - codec check
@@ -94,15 +90,14 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_004, TestS
     OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     ASSERT_NE(nullptr, handle);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = decoderDemo->NativeSetCallback(nullptr, cb);
     ASSERT_EQ(AV_ERR_INVALID_VAL, ret);
 
     decoderDemo->NativeDestroy(handle);
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_005
@@ -115,8 +110,8 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_005, TestS
     OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     ASSERT_NE(nullptr, handle);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret;
 
     cb.onError = nullptr;
@@ -138,7 +133,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_005, TestS
     decoderDemo->NativeDestroy(handle);
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_006
@@ -165,7 +159,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_006, TestS
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_007
  * @tc.name      : OH_AudioDecoder_Configure - format check
@@ -184,7 +177,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_007, TestS
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_008
  * @tc.name      : OH_AudioDecoder_Prepare - codec check
@@ -202,8 +194,8 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_008, TestS
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, 4);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = decoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -217,7 +209,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_008, TestS
     decoderDemo->NativeDestroy(handle);
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_009
@@ -236,8 +227,8 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_009, TestS
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, 4);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = decoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -254,7 +245,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_009, TestS
     decoderDemo->NativeDestroy(handle);
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_010
@@ -273,8 +263,8 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_010, TestS
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, 4);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = decoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -295,7 +285,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_010, TestS
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_011
  * @tc.name      : OH_AudioDecoder_Flush - codec check
@@ -313,8 +302,8 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_011, TestS
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, 4);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = decoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -335,7 +324,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_011, TestS
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_012
  * @tc.name      : OH_AudioDecoder_Reset - codec check
@@ -349,11 +337,10 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_012, TestS
 
     OH_AVErrCode ret = decoderDemo->NativeReset(nullptr);
     ASSERT_EQ(AV_ERR_INVALID_VAL, ret);
-    
+
     decoderDemo->NativeDestroy(handle);
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_013
@@ -372,8 +359,8 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_013, TestS
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, 4);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = decoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -394,7 +381,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_013, TestS
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_014
  * @tc.name      : OH_AudioDecoder_SetParameter - codec check
@@ -412,8 +398,8 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_014, TestS
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, 4);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = decoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -434,7 +420,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_014, TestS
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_015
  * @tc.name      : OH_AudioDecoder_SetParameter - format check
@@ -452,8 +437,8 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_015, TestS
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, 4);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = decoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -474,7 +459,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_015, TestS
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_016
  * @tc.name      : OH_AudioDecoder_PushInputData - codec check
@@ -492,8 +476,8 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_016, TestS
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, 4);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = decoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -520,7 +504,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_016, TestS
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_017
  * @tc.name      : OH_AudioDecoder_FreeOutputData - codec check
@@ -538,8 +521,8 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_017, TestS
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, 4);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = decoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -561,7 +544,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_017, TestS
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_018
  * @tc.name      : OH_AudioDecoder_IsValid - codec check
@@ -579,8 +561,8 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_018, TestS
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, 4);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = decoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 
@@ -602,7 +584,6 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_018, TestS
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_019
  * @tc.name      : OH_AudioDecoder_IsValid - codec check
@@ -620,8 +601,8 @@ HWTEST_F(NativeNullCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_NULL_CHECK_019, TestS
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, 4);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 169000);
 
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     OH_AVErrCode ret = decoderDemo->NativeSetCallback(handle, cb);
     ASSERT_EQ(AV_ERR_OK, ret);
 

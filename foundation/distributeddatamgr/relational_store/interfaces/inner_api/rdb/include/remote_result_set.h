@@ -109,14 +109,14 @@ public:
      *
      * @return Returns the names of the columns contains in this query result.
      */
-    virtual int GetAllColumnNames(std::vector<std::string> &columnNames) = 0;
+    virtual int GetAllColumnNames(std::vector<std::string>& columnNames) = 0;
 
     /**
      * @brief Obtains the total number of columns.
      *
      * @return Returns the number of columns
      */
-    virtual int GetColumnCount(int &count) = 0;
+    virtual int GetColumnCount(int& count) = 0;
 
     /**
      * @brief Obtains data type of the given column's value.
@@ -124,7 +124,7 @@ public:
      * @param columnIndex Indicates the zero-based index of the target column.
      * @return Returns column value type.
      */
-    virtual int GetColumnType(int columnIndex, ColumnType &columnType) = 0;
+    virtual int GetColumnType(int columnIndex, ColumnType& columnType) = 0;
 
     /**
      * @brief Obtains the zero-based index for the given column name.
@@ -132,7 +132,7 @@ public:
      * @param columnName Indicates the name of the column.
      * @return Returns the column index for the given column, or -1 if the column does not exist.
      */
-    virtual int GetColumnIndex(const std::string &columnName, int &columnIndex) = 0;
+    virtual int GetColumnIndex(const std::string& columnName, int& columnIndex) = 0;
 
     /**
      * @brief Obtains the column name at the given column index.
@@ -140,12 +140,12 @@ public:
      * @param columnIndex Indicates the zero-based index.
      * @return Returns the column name for the given index.
      */
-    virtual int GetColumnName(int columnIndex, std::string &columnName) = 0;
+    virtual int GetColumnName(int columnIndex, std::string& columnName) = 0;
 
     /**
      * @brief Obtains the numbers of rows in the result set.
      */
-    virtual int GetRowCount(int &count) = 0;
+    virtual int GetRowCount(int& count) = 0;
 
     /**
      * @brief Obtains the current position of the cursor in the result set.
@@ -157,7 +157,7 @@ public:
      *
      * @return Returns the current cursor position.
      */
-    virtual int GetRowIndex(int &position) const = 0;
+    virtual int GetRowIndex(int& position) const = 0;
 
     /**
      * @brief Move the cursor a relative amount from current position. Positive offset move forward,
@@ -209,28 +209,28 @@ public:
      *
      * @return Returns whether the cursor is after the last row.
      */
-    virtual int IsEnded(bool &result) = 0;
+    virtual int IsEnded(bool& result) = 0;
 
     /**
      * @brief Obtains whether the cursor is pointing to the position before the first row.
      *
      * @return Returns whether the cursor is before the first row.
      */
-    virtual int IsStarted(bool &result) const = 0;
+    virtual int IsStarted(bool& result) const = 0;
 
     /**
      * @brief Obtains whether the cursor is pointing to the first row.
      *
      * @return Returns whether the cursor is pointing at the first entry.
      */
-    virtual int IsAtFirstRow(bool &result) const = 0;
+    virtual int IsAtFirstRow(bool& result) const = 0;
 
     /**
      * @brief Obtains whether the cursor is pointing to the last row.
      *
      * @return Returns whether the cursor is pointing at the last entry.
      */
-    virtual int IsAtLastRow(bool &result) = 0;
+    virtual int IsAtLastRow(bool& result) = 0;
 
     /**
      * @brief Obtains the value of the requested column as a byte array.
@@ -238,7 +238,7 @@ public:
      * @param columnIndex Indicates the zero-based index of the target column.
      * @return Returns the value of the requested column as a byte array.
      */
-    virtual int GetBlob(int columnIndex, std::vector<uint8_t> &blob) = 0;
+    virtual int GetBlob(int columnIndex, std::vector<uint8_t>& blob) = 0;
 
     /**
      * @brief Obtains the value of the requested column as a String.
@@ -246,7 +246,7 @@ public:
      * @param columnIndex Indicates the zero-based index of the target column.
      * @return Returns the value of the requested column as a String.
      */
-    virtual int GetString(int columnIndex, std::string &value) = 0;
+    virtual int GetString(int columnIndex, std::string& value) = 0;
 
     /**
      * @brief Obtains the value of the requested column as a int.
@@ -254,7 +254,7 @@ public:
      * @param columnIndex Indicates the zero-based index of the target column.
      * @return Returns the value of the requested column as a int.
      */
-    virtual int GetInt(int columnIndex, int &value) = 0;
+    virtual int GetInt(int columnIndex, int& value) = 0;
 
     /**
      * @brief Obtains the value of the requested column as a long.
@@ -262,7 +262,7 @@ public:
      * @param columnIndex Indicates the zero-based index of the target column.
      * @return Returns the value of the requested column as a long.
      */
-    virtual int GetLong(int columnIndex, int64_t &value) = 0;
+    virtual int GetLong(int columnIndex, int64_t& value) = 0;
 
     /**
      * @brief Obtains the value of the requested column as a double.
@@ -270,7 +270,7 @@ public:
      * @param columnIndex Indicates the zero-based index of the target column.
      * @return Returns the value of the requested column as a double.
      */
-    virtual int GetDouble(int columnIndex, double &value) = 0;
+    virtual int GetDouble(int columnIndex, double& value) = 0;
 
     /**
      * @brief Obtains Whether the value of the requested column is null.
@@ -278,7 +278,7 @@ public:
      * @param columnIndex Indicates the zero-based index of the target column.
      * @return Returns whether the column value is null.
      */
-    virtual int IsColumnNull(int columnIndex, bool &isNull) = 0;
+    virtual int IsColumnNull(int columnIndex, bool& isNull) = 0;
 
     /**
      * @brief Obtains Return true if the result set is closed.

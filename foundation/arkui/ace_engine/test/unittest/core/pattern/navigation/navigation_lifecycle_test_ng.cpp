@@ -410,8 +410,8 @@ HWTEST_F(NavigationLifecycleTestNg, NavigationLifecyclePopTest005, TestSize.Leve
     auto stack = AceType::MakeRefPtr<MockNavigationStack>();
     navigationModel.SetNavigationStack(stack);
     navigationModel.SetTitle("navigationModel", false);
-    RefPtr<NavigationGroupNode> navigationNode = AceType::DynamicCast<NavigationGroupNode>(
-        ViewStackProcessor::GetInstance()->Finish());
+    RefPtr<NavigationGroupNode> navigationNode =
+        AceType::DynamicCast<NavigationGroupNode>(ViewStackProcessor::GetInstance()->Finish());
     navigationNode->AttachToMainTree(false, AceType::RawPtr(context));
     auto navigationPattern = AceType::DynamicCast<NavigationPattern>(navigationNode->GetPattern());
     EXPECT_NE(navigationPattern, nullptr);
@@ -470,8 +470,8 @@ HWTEST_F(NavigationLifecycleTestNg, NavigationLifecycleReplaceTest006, TestSize.
     auto stack = AceType::MakeRefPtr<MockNavigationStack>();
     navigationModel.SetNavigationStack(stack);
     navigationModel.SetTitle("navigationModel", false);
-    RefPtr<NavigationGroupNode> navigationNode = AceType::DynamicCast<NavigationGroupNode>(
-        ViewStackProcessor::GetInstance()->Finish());
+    RefPtr<NavigationGroupNode> navigationNode =
+        AceType::DynamicCast<NavigationGroupNode>(ViewStackProcessor::GetInstance()->Finish());
     navigationNode->AttachToMainTree(false, AceType::RawPtr(context));
     auto navigationPattern = AceType::DynamicCast<NavigationPattern>(navigationNode->GetPattern());
     EXPECT_NE(navigationPattern, nullptr);
@@ -593,8 +593,8 @@ HWTEST_F(NavigationLifecycleTestNg, NavigationLifecyclePopTest008, TestSize.Leve
     auto stack = AceType::MakeRefPtr<MockNavigationStack>();
     navigationModel.SetNavigationStack(stack);
     navigationModel.SetTitle("navigationModel", false);
-    RefPtr<NavigationGroupNode> navigationNode = AceType::DynamicCast<NavigationGroupNode>(
-        ViewStackProcessor::GetInstance()->Finish());
+    RefPtr<NavigationGroupNode> navigationNode =
+        AceType::DynamicCast<NavigationGroupNode>(ViewStackProcessor::GetInstance()->Finish());
     navigationNode->AttachToMainTree(false, AceType::RawPtr(context));
     auto navigationPattern = AceType::DynamicCast<NavigationPattern>(navigationNode->GetPattern());
     EXPECT_NE(navigationPattern, nullptr);
@@ -650,8 +650,8 @@ HWTEST_F(NavigationLifecycleTestNg, NavigationLifecycleReplaceTest009, TestSize.
     auto stack = AceType::MakeRefPtr<MockNavigationStack>();
     navigationModel.SetNavigationStack(stack);
     navigationModel.SetTitle("navigationModel", false);
-    RefPtr<NavigationGroupNode> navigationNode = AceType::DynamicCast<NavigationGroupNode>(
-        ViewStackProcessor::GetInstance()->Finish());
+    RefPtr<NavigationGroupNode> navigationNode =
+        AceType::DynamicCast<NavigationGroupNode>(ViewStackProcessor::GetInstance()->Finish());
     navigationNode->AttachToMainTree(false, AceType::RawPtr(context));
     auto navigationPattern = AceType::DynamicCast<NavigationPattern>(navigationNode->GetPattern());
     EXPECT_NE(navigationPattern, nullptr);
@@ -701,4 +701,4 @@ HWTEST_F(NavigationLifecycleTestNg, NavigationLifecycleReplaceTest009, TestSize.
     navigationPattern->SyncWithJsStackIfNeeded();
     pipelineContext->FlushBuildFinishCallbacks();
 }
-}
+} // namespace OHOS::Ace::NG

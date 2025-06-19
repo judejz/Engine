@@ -24,16 +24,15 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-std::unique_ptr<TypographyBuilder> TypographyBuilder::Create(const TypographyStyle& ys,
-    std::shared_ptr<FontProviders> fontProviders)
+std::unique_ptr<TypographyBuilder> TypographyBuilder::Create(
+    const TypographyStyle& ys, std::shared_ptr<FontProviders> fontProviders)
 {
     return std::make_unique<TypographyBuilderImpl>(ys, fontProviders);
 }
 
-TypographyBuilderImpl::TypographyBuilderImpl(const TypographyStyle& ys,
-    std::shared_ptr<FontProviders> fontProviders): ys_(std::move(ys)), fontProviders_(fontProviders)
-{
-}
+TypographyBuilderImpl::TypographyBuilderImpl(const TypographyStyle& ys, std::shared_ptr<FontProviders> fontProviders)
+    : ys_(std::move(ys)), fontProviders_(fontProviders)
+{}
 
 void TypographyBuilderImpl::PushStyle(const TextStyle& style)
 {

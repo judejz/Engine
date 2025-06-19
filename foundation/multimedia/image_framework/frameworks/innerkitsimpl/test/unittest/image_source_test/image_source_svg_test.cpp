@@ -31,7 +31,7 @@ static const std::string OUTPUT_PATH = "/data/local/tmp/image/output_";
 static const std::string OUTPUT_EXT = ".jpg";
 static const std::string TEST_FILE_SVG = "test.svg";
 static const std::string TEST_FILE_LARGE_SVG = "test_large.svg";
-}
+} // namespace
 
 class ImageSourceSvgTest : public testing::Test {};
 

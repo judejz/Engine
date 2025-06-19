@@ -128,11 +128,8 @@ RefPtr<CanvasImage> ImageDecoder::MakePixmapImage(AIImageQuality imageQuality, b
             "decode to pixmap, src=%{private}s, resolutionQuality = %{public}s, desiredSize = %{public}s, pixmap size "
             "= "
             "%{public}d x %{public}d",
-            obj_->GetSourceInfo().ToString().c_str(),
-            GetResolutionQuality(imageQuality).c_str(),
-            desiredSize_.ToString().c_str(),
-            image->GetWidth(),
-            image->GetHeight());
+            obj_->GetSourceInfo().ToString().c_str(), GetResolutionQuality(imageQuality).c_str(),
+            desiredSize_.ToString().c_str(), image->GetWidth(), image->GetHeight());
     }
 
     return image;
@@ -190,9 +187,9 @@ std::shared_ptr<RSImage> ImageDecoder::ResizeDrawingImage()
     CHECK_NULL_RETURN(codec, {});
     auto info = codec->getInfo();
 
-    ACE_SCOPED_TRACE(
-        "ImageResize %s, sourceSize: [ %d, %d ], targetSize: [ %d, %d ]", obj_->GetSourceInfo().ToString().c_str(),
-        info.width(), info.height(), static_cast<int32_t>(width), static_cast<int32_t>(height));
+    ACE_SCOPED_TRACE("ImageResize %s, sourceSize: [ %d, %d ], targetSize: [ %d, %d ]",
+        obj_->GetSourceInfo().ToString().c_str(), info.width(), info.height(), static_cast<int32_t>(width),
+        static_cast<int32_t>(height));
 
     // sourceSize is set by developer, then we will force scaling to [TargetSize] using SkImage::scalePixels,
     // this method would succeed even if the codec doesn't support that size.
@@ -329,9 +326,8 @@ void ImageDecoder::TryCompress(const RefPtr<DrawingImage>& image)
         auto taskExecutor = Container::CurrentTaskExecutor();
         auto releaseTask = ImageCompressor::GetInstance()->ScheduleReleaseTask();
         if (taskExecutor) {
-            taskExecutor->PostDelayedTask(
-                releaseTask, TaskExecutor::TaskType::UI,
-                ImageCompressor::releaseTimeMs, "ArkUIImageCompressorScheduleRelease");
+            taskExecutor->PostDelayedTask(releaseTask, TaskExecutor::TaskType::UI, ImageCompressor::releaseTimeMs,
+                "ArkUIImageCompressorScheduleRelease");
         } else {
             ImageUtils::PostToBg(std::move(releaseTask), "ArkUIImageCompressorScheduleRelease");
         }

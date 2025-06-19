@@ -46,5 +46,5 @@ std::shared_ptr<RenderContextBase> RenderContextBaseFactory::CreateRenderContext
 #endif
     return renderContext;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

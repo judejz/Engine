@@ -55,36 +55,34 @@ class __attribute__((visibility("default"))) MediaEvent : public NoCopyable {
 public:
     MediaEvent() = default;
     ~MediaEvent() = default;
-    bool CreateMsg(const char *format, ...) __attribute__((__format__(printf, 2, 3)));
-    void EventWrite(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
-        std::string module);
-    void EventWriteWithAppInfo(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
-        std::string module, std::string status, int32_t appUid, int32_t appPid);
-    void EventWriteBundleName(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
-        std::string module, std::string status, int32_t appUid, int32_t appPid, std::string bundleName);
-    void SourceEventWrite(const std::string& eventName, OHOS::HiviewDFX::HiSysEvent::EventType type, const std::string&
-        appName, uint64_t instanceId, const std::string& callerType, int8_t sourceType, const std::string& sourceUrl,
-        const std::string& errMsg);
+    bool CreateMsg(const char* format, ...) __attribute__((__format__(printf, 2, 3)));
+    void EventWrite(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type, std::string module);
+    void EventWriteWithAppInfo(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type, std::string module,
+        std::string status, int32_t appUid, int32_t appPid);
+    void EventWriteBundleName(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type, std::string module,
+        std::string status, int32_t appUid, int32_t appPid, std::string bundleName);
+    void SourceEventWrite(const std::string& eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
+        const std::string& appName, uint64_t instanceId, const std::string& callerType, int8_t sourceType,
+        const std::string& sourceUrl, const std::string& errMsg);
     void ScreenCaptureEventWrite(const std::string& eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
         const std::string& appName, uint64_t instanceId, int8_t captureMode, int8_t dataMode, int32_t errorCode,
         const std::string& errMsg);
     void CommonStatisicsEventWrite(CallType callType, OHOS::HiviewDFX::HiSysEvent::EventType type,
         const std::map<int32_t, std::list<std::pair<uint64_t, std::shared_ptr<Meta>>>>& infoMap);
+
 private:
-    void StatisicsHiSysEventWrite(CallType callType, OHOS::HiviewDFX::HiSysEvent::EventType type,
-        const std::vector<std::string>& infoArr);
+    void StatisicsHiSysEventWrite(
+        CallType callType, OHOS::HiviewDFX::HiSysEvent::EventType type, const std::vector<std::string>& infoArr);
 #ifdef SUPPORT_JSON
-    void ParseOneEvent(const std::pair<uint64_t, std::shared_ptr<OHOS::Media::Meta>> &listPair, json& metaInfoJson);
+    void ParseOneEvent(const std::pair<uint64_t, std::shared_ptr<OHOS::Media::Meta>>& listPair, json& metaInfoJson);
 #endif
     std::string msg_;
 };
 
-
 __attribute__((visibility("default"))) void BehaviorEventWrite(std::string status, std::string module);
-__attribute__((visibility("default"))) void BehaviorEventWriteForScreenCapture(std::string status,
-    std::string module, int32_t appUid, int32_t appPid);
-__attribute__((visibility("default"))) void StatisticEventWriteBundleName(std::string status,
-    std::string module);
+__attribute__((visibility("default"))) void BehaviorEventWriteForScreenCapture(
+    std::string status, std::string module, int32_t appUid, int32_t appPid);
+__attribute__((visibility("default"))) void StatisticEventWriteBundleName(std::string status, std::string module);
 __attribute__((visibility("default"))) void FaultEventWrite(std::string msg, std::string module);
 __attribute__((visibility("default"))) void FaultSourceEventWrite(const std::string& appName, uint64_t instanceId,
     const std::string& callerType, int8_t sourceType, const std::string& sourceUrl, const std::string& errorMessage);
@@ -96,11 +94,12 @@ __attribute__((visibility("default"))) int32_t ReportMediaInfo(uint64_t instance
 
 class __attribute__((visibility("default"))) MediaTrace : public NoCopyable {
 public:
-    explicit MediaTrace(const std::string &funcName);
-    static void TraceBegin(const std::string &funcName, int32_t taskId);
-    static void TraceEnd(const std::string &funcName, int32_t taskId);
-    static void CounterTrace(const std::string &varName, int32_t val);
+    explicit MediaTrace(const std::string& funcName);
+    static void TraceBegin(const std::string& funcName, int32_t taskId);
+    static void TraceEnd(const std::string& funcName, int32_t taskId);
+    static void CounterTrace(const std::string& varName, int32_t val);
     ~MediaTrace();
+
 private:
     bool isSync_ = false;
 };

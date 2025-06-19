@@ -32,8 +32,8 @@ enum class MultiTransactionType {
 
 class MultiVerStorageExecutor : public StorageExecutor {
 public:
-    MultiVerStorageExecutor(IKvDB *kvDB, IKvDBMultiVerDataStorage *dataStorage, IKvDBCommitStorage *commitStorage,
-        MultiVerKvDataStorage *kvDataStorage, bool writable);
+    MultiVerStorageExecutor(IKvDB* kvDB, IKvDBMultiVerDataStorage* dataStorage, IKvDBCommitStorage* commitStorage,
+        MultiVerKvDataStorage* kvDataStorage, bool writable);
     ~MultiVerStorageExecutor() override;
 
     // Delete the copy and assign constructors
@@ -41,41 +41,41 @@ public:
 
     int Reset() override;
 
-    int Put(const Key &key, const Value &value);
+    int Put(const Key& key, const Value& value);
 
-    int Get(const Key &key, Value &value) const;
+    int Get(const Key& key, Value& value) const;
 
-    int GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const;
+    int GetEntries(const Key& keyPrefix, std::vector<Entry>& entries) const;
 
-    int Delete(const Key &key);
+    int Delete(const Key& key);
 
     int Clear();
 
-    int PutMetaData(const Key &key, const Value &value);
+    int PutMetaData(const Key& key, const Value& value);
 
-    int GetMetaData(const Key &key, Value &value) const;
+    int GetMetaData(const Key& key, Value& value) const;
 
-    int GetDeviceLatestCommit(std::map<std::string, MultiVerCommitNode> &commitMap) const;
+    int GetDeviceLatestCommit(std::map<std::string, MultiVerCommitNode>& commitMap) const;
 
-    int GetCommitTree(const std::map<std::string, MultiVerCommitNode> &commitMap,
-        std::vector<MultiVerCommitNode> &commits) const;
+    int GetCommitTree(
+        const std::map<std::string, MultiVerCommitNode>& commitMap, std::vector<MultiVerCommitNode>& commits) const;
 
-    bool IsCommitExisted(const MultiVerCommitNode &commit, int &errCode) const;
+    bool IsCommitExisted(const MultiVerCommitNode& commit, int& errCode) const;
 
-    int GetCommitData(const MultiVerCommitNode &commit, std::vector<MultiVerKvEntry *> &entries) const;
+    int GetCommitData(const MultiVerCommitNode& commit, std::vector<MultiVerKvEntry*>& entries) const;
 
-    bool IsValueSliceExisted(const ValueSliceHash &value, int &errCode) const;
+    bool IsValueSliceExisted(const ValueSliceHash& value, int& errCode) const;
 
-    int GetValueSlice(const ValueSliceHash &hashValue, ValueSlice &sliceValue) const;
+    int GetValueSlice(const ValueSliceHash& hashValue, ValueSlice& sliceValue) const;
 
-    int PutValueSlice(const ValueSliceHash &hashValue, const ValueSlice &sliceValue, bool isAddCount);
+    int PutValueSlice(const ValueSliceHash& hashValue, const ValueSlice& sliceValue, bool isAddCount);
 
-    int PutCommitData(const MultiVerCommitNode &commit, const std::vector<MultiVerKvEntry *> &entries,
-        const std::string &deviceName);
+    int PutCommitData(
+        const MultiVerCommitNode& commit, const std::vector<MultiVerKvEntry*>& entries, const std::string& deviceName);
 
-    int MergeSyncCommit(const MultiVerCommitNode &commit, const std::vector<MultiVerCommitNode> &commits);
+    int MergeSyncCommit(const MultiVerCommitNode& commit, const std::vector<MultiVerCommitNode>& commits);
 
-    int GetDiffEntries(const CommitID &begin, const CommitID &end, MultiVerDiffData &data) const;
+    int GetDiffEntries(const CommitID& begin, const CommitID& end, MultiVerDiffData& data) const;
 
     int StartTransaction(MultiTransactionType type = MultiTransactionType::NORMAL_DATA);
 
@@ -90,73 +90,73 @@ public:
     Version GetCurrentReadVersion() const;
 
     // Get all the commits with the view of one commit.
-    int GetAllCommitsInTree(std::list<MultiVerCommitNode> &commits) const;
+    int GetAllCommitsInTree(std::list<MultiVerCommitNode>& commits) const;
 
     // Get all the hash key of one version.
-    int GetEntriesByVersion(Version version, std::list<MultiVerTrimedVersionData> &data) const;
+    int GetEntriesByVersion(Version version, std::list<MultiVerTrimedVersionData>& data) const;
 
     // Get all the overwritten record whose version is less than the specified version and tag is less the cleard data.
-    int GetOverwrittenClearTypeEntries(Version clearVersion, std::list<MultiVerTrimedVersionData> &data) const;
+    int GetOverwrittenClearTypeEntries(Version clearVersion, std::list<MultiVerTrimedVersionData>& data) const;
 
     // Get all the overwritten non-cleared record whose version is less than the specified version.
-    int GetOverwrittenNonClearTypeEntries(Version version, const Key &hashKey,
-        std::list<MultiVerTrimedVersionData> &data) const;
+    int GetOverwrittenNonClearTypeEntries(
+        Version version, const Key& hashKey, std::list<MultiVerTrimedVersionData>& data) const;
 
     // Delete the data whose hash key is equal to the hashKey and version is less than the specified.
-    int DeleteEntriesByHashKey(Version version, const Key &hashKey);
+    int DeleteEntriesByHashKey(Version version, const Key& hashKey);
 
     // Update the trimmed flag for the hash key with the specified version.
-    int UpdateTrimedFlag(Version version, const Key &hashKey);
+    int UpdateTrimedFlag(Version version, const Key& hashKey);
 
     // Update the trimmed flag for the commit.
-    int UpdateTrimedFlag(const CommitID &commit);
+    int UpdateTrimedFlag(const CommitID& commit);
 
 private:
-    static void ReleaseMultiVerKvEntries(std::vector<MultiVerKvEntry *> &entries);
+    static void ReleaseMultiVerKvEntries(std::vector<MultiVerKvEntry*>& entries);
 
-    int GetSliceCount(std::vector<Entry> &&entries, uint32_t &count) const;
+    int GetSliceCount(std::vector<Entry>&& entries, uint32_t& count) const;
 
-    int PutSliceCount(const Key &sliceKey, uint32_t count) const;
+    int PutSliceCount(const Key& sliceKey, uint32_t count) const;
 
-    int CommitTransaction(const MultiVerCommitNode &multiVerCommit, bool isMerge);
+    int CommitTransaction(const MultiVerCommitNode& multiVerCommit, bool isMerge);
 
-    int GetResolvedConflictEntries(const MultiVerCommitNode &commitItem, std::vector<MultiVerKvEntry *> &entries) const;
+    int GetResolvedConflictEntries(const MultiVerCommitNode& commitItem, std::vector<MultiVerKvEntry*>& entries) const;
 
-    int TransferDiffEntries(MultiVerDiffData &data) const;
+    int TransferDiffEntries(MultiVerDiffData& data) const;
 
-    int TransferToUserValue(const Value &savedValue, Value &value) const;
+    int TransferToUserValue(const Value& savedValue, Value& value) const;
 
-    int TransferToSavedValue(const Value &value, Value &savedValue);
+    int TransferToSavedValue(const Value& value, Value& savedValue);
 
-    void CommitNotifiedData(const CommitID &commitId);
+    void CommitNotifiedData(const CommitID& commitId);
 
-    int GetParentCommitId(const CommitID &commitId, CommitID &parentId, Version &curVersion) const;
+    int GetParentCommitId(const CommitID& commitId, CommitID& parentId, Version& curVersion) const;
 
-    int AllocNewCommitId(CommitID &commitId) const;
+    int AllocNewCommitId(CommitID& commitId) const;
 
-    int FillAndCommitLogEntry(const Version &versionInfo, CommitID &commitId, uint64_t timestamp) const;
+    int FillAndCommitLogEntry(const Version& versionInfo, CommitID& commitId, uint64_t timestamp) const;
 
-    int FillCommitByForeign(IKvDBCommit *commit, const MultiVerCommitNode &multiVerCommit,
-        const Version &versionInfo, const CommitID &commitId, bool isMerge) const;
+    int FillCommitByForeign(IKvDBCommit* commit, const MultiVerCommitNode& multiVerCommit, const Version& versionInfo,
+        const CommitID& commitId, bool isMerge) const;
 
-    int FillAndCommitLogEntry(const Version &versionInfo, const MultiVerCommitNode &multiVerCommit,
-        CommitID &commitId, bool isMerge, Timestamp &timestamp) const;
+    int FillAndCommitLogEntry(const Version& versionInfo, const MultiVerCommitNode& multiVerCommit, CommitID& commitId,
+        bool isMerge, Timestamp& timestamp) const;
 
-    int MergeOneCommit(const MultiVerCommitNode &commit);
+    int MergeOneCommit(const MultiVerCommitNode& commit);
 
-    int MergeCommits(const std::vector<MultiVerCommitNode> &commits);
+    int MergeCommits(const std::vector<MultiVerCommitNode>& commits);
 
     int CommitSyncCommits();
 
     int StartAllDbTransaction();
 
-    int TransferToValueObject(const Value &value, MultiVerValueObject &valueObject);
+    int TransferToValueObject(const Value& value, MultiVerValueObject& valueObject);
 
     int RollBackAllDbTransaction();
 
     int CommitAllDbTransaction();
 
-    int ReInitTransactionVersion(const MultiVerCommitNode &commit);
+    int ReInitTransactionVersion(const MultiVerCommitNode& commit);
 
     int StartSliceTransaction();
 
@@ -164,23 +164,23 @@ private:
 
     int RollbackSliceTransaction();
 
-    int GetValueSliceInner(const SliceTransaction *sliceTransaction, const ValueSliceHash &hashValue,
-        ValueSlice &sliceValue) const;
+    int GetValueSliceInner(
+        const SliceTransaction* sliceTransaction, const ValueSliceHash& hashValue, ValueSlice& sliceValue) const;
 
-    int PutValueSliceInner(SliceTransaction *sliceTransaction, const ValueSliceHash &hashValue,
-        const ValueSlice &sliceValue, bool isAddCount);
+    int PutValueSliceInner(SliceTransaction* sliceTransaction, const ValueSliceHash& hashValue,
+        const ValueSlice& sliceValue, bool isAddCount);
 
-    int DeleteValueSliceInner(SliceTransaction *sliceTransaction, const ValueSliceHash &hashValue);
+    int DeleteValueSliceInner(SliceTransaction* sliceTransaction, const ValueSliceHash& hashValue);
 
-    int AddSliceDataCount(const std::vector<Value> &values);
+    int AddSliceDataCount(const std::vector<Value>& values);
 
     static const int COMMIT_ID_LENGTH = 20;
-    IKvDB *kvDB_;
-    IKvDBMultiVerDataStorage *dataStorage_;
-    IKvDBCommitStorage *commitStorage_;
-    MultiVerKvDataStorage *kvDataStorage_;
-    IKvDBMultiVerTransaction *transaction_;
-    SliceTransaction *sliceTransaction_;
+    IKvDB* kvDB_;
+    IKvDBMultiVerDataStorage* dataStorage_;
+    IKvDBCommitStorage* commitStorage_;
+    MultiVerKvDataStorage* kvDataStorage_;
+    IKvDBMultiVerTransaction* transaction_;
+    SliceTransaction* sliceTransaction_;
     Version readVersion_ = 0;
 };
 } // namespace DistributedDB

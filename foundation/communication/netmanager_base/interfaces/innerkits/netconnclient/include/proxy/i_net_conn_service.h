@@ -44,67 +44,63 @@ public:
 public:
     virtual int32_t SystemReady() = 0;
     virtual int32_t SetInternetPermission(uint32_t uid, uint8_t allow) = 0;
-    virtual int32_t RegisterNetSupplier(NetBearType bearerType, const std::string &ident,
-                                        const std::set<NetCap> &netCaps, uint32_t &supplierId) = 0;
+    virtual int32_t RegisterNetSupplier(
+        NetBearType bearerType, const std::string& ident, const std::set<NetCap>& netCaps, uint32_t& supplierId) = 0;
     virtual int32_t UnregisterNetSupplier(uint32_t supplierId) = 0;
-    virtual int32_t RegisterNetSupplierCallback(uint32_t supplierId, const sptr<INetSupplierCallback> &callback) = 0;
+    virtual int32_t RegisterNetSupplierCallback(uint32_t supplierId, const sptr<INetSupplierCallback>& callback) = 0;
     virtual int32_t RegisterNetConnCallback(const sptr<INetConnCallback> callback) = 0;
-    virtual int32_t RegisterNetConnCallback(const sptr<NetSpecifier> &netSpecifier,
-                                            const sptr<INetConnCallback> callback, const uint32_t &timeoutMS) = 0;
-    virtual int32_t RequestNetConnection(const sptr<NetSpecifier> netSpecifier,
-                                         const sptr<INetConnCallback> callback, const uint32_t timeoutMS) = 0;
-    virtual int32_t UnregisterNetConnCallback(const sptr<INetConnCallback> &callback) = 0;
-    virtual int32_t UpdateNetStateForTest(const sptr<NetSpecifier> &netSpecifier, int32_t netState) = 0;
-    virtual int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo> &netSupplierInfo) = 0;
-    virtual int32_t UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo> &netLinkInfo) = 0;
-    virtual int32_t GetIfaceNames(NetBearType bearerType, std::list<std::string> &ifaceNames) = 0;
-    virtual int32_t GetIfaceNameByType(NetBearType bearerType, const std::string &ident, std::string &ifaceName) = 0;
-    virtual int32_t GetIfaceNameIdentMaps(NetBearType bearerType,
-                                          SafeMap<std::string, std::string> &ifaceNameIdentMaps) = 0;
-    virtual int32_t RegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback> &callback) = 0;
-    virtual int32_t UnRegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback> &callback) = 0;
+    virtual int32_t RegisterNetConnCallback(
+        const sptr<NetSpecifier>& netSpecifier, const sptr<INetConnCallback> callback, const uint32_t& timeoutMS) = 0;
+    virtual int32_t RequestNetConnection(
+        const sptr<NetSpecifier> netSpecifier, const sptr<INetConnCallback> callback, const uint32_t timeoutMS) = 0;
+    virtual int32_t UnregisterNetConnCallback(const sptr<INetConnCallback>& callback) = 0;
+    virtual int32_t UpdateNetStateForTest(const sptr<NetSpecifier>& netSpecifier, int32_t netState) = 0;
+    virtual int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo>& netSupplierInfo) = 0;
+    virtual int32_t UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo>& netLinkInfo) = 0;
+    virtual int32_t GetIfaceNames(NetBearType bearerType, std::list<std::string>& ifaceNames) = 0;
+    virtual int32_t GetIfaceNameByType(NetBearType bearerType, const std::string& ident, std::string& ifaceName) = 0;
+    virtual int32_t GetIfaceNameIdentMaps(
+        NetBearType bearerType, SafeMap<std::string, std::string>& ifaceNameIdentMaps) = 0;
+    virtual int32_t RegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback>& callback) = 0;
+    virtual int32_t UnRegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback>& callback) = 0;
     virtual int32_t NetDetection(int32_t netId) = 0;
-    virtual int32_t GetDefaultNet(int32_t &netId) = 0;
-    virtual int32_t HasDefaultNet(bool &flag) = 0;
-    virtual int32_t GetAddressesByName(const std::string &host, int32_t netId, std::vector<INetAddr> &addrList) = 0;
-    virtual int32_t GetAddressByName(const std::string &host, int32_t netId, INetAddr &addr) = 0;
-    virtual int32_t GetSpecificNet(NetBearType bearerType, std::list<int32_t> &netIdList) = 0;
-    virtual int32_t GetAllNets(std::list<int32_t> &netIdList) = 0;
-    virtual int32_t GetSpecificUidNet(int32_t uid, int32_t &netId) = 0;
-    virtual int32_t GetConnectionProperties(int32_t netId, NetLinkInfo &info) = 0;
-    virtual int32_t GetNetCapabilities(int32_t netId, NetAllCapabilities &netAllCap) = 0;
+    virtual int32_t GetDefaultNet(int32_t& netId) = 0;
+    virtual int32_t HasDefaultNet(bool& flag) = 0;
+    virtual int32_t GetAddressesByName(const std::string& host, int32_t netId, std::vector<INetAddr>& addrList) = 0;
+    virtual int32_t GetAddressByName(const std::string& host, int32_t netId, INetAddr& addr) = 0;
+    virtual int32_t GetSpecificNet(NetBearType bearerType, std::list<int32_t>& netIdList) = 0;
+    virtual int32_t GetAllNets(std::list<int32_t>& netIdList) = 0;
+    virtual int32_t GetSpecificUidNet(int32_t uid, int32_t& netId) = 0;
+    virtual int32_t GetConnectionProperties(int32_t netId, NetLinkInfo& info) = 0;
+    virtual int32_t GetNetCapabilities(int32_t netId, NetAllCapabilities& netAllCap) = 0;
     virtual int32_t BindSocket(int32_t socketFd, int32_t netId) = 0;
     virtual int32_t SetAirplaneMode(bool state) = 0;
-    virtual int32_t IsDefaultNetMetered(bool &isMetered) = 0;
-    virtual int32_t SetGlobalHttpProxy(const HttpProxy &httpProxy) = 0;
-    virtual int32_t GetGlobalHttpProxy(HttpProxy &httpProxy) = 0;
-    virtual int32_t GetDefaultHttpProxy(int32_t bindNetId, HttpProxy &httpProxy) = 0;
-    virtual int32_t GetNetIdByIdentifier(const std::string &ident, std::list<int32_t> &netIdList) = 0;
+    virtual int32_t IsDefaultNetMetered(bool& isMetered) = 0;
+    virtual int32_t SetGlobalHttpProxy(const HttpProxy& httpProxy) = 0;
+    virtual int32_t GetGlobalHttpProxy(HttpProxy& httpProxy) = 0;
+    virtual int32_t GetDefaultHttpProxy(int32_t bindNetId, HttpProxy& httpProxy) = 0;
+    virtual int32_t GetNetIdByIdentifier(const std::string& ident, std::list<int32_t>& netIdList) = 0;
     virtual int32_t SetAppNet(int32_t netId) = 0;
-    virtual int32_t RegisterNetInterfaceCallback(const sptr<INetInterfaceStateCallback> &callback) = 0;
-    virtual int32_t GetNetInterfaceConfiguration(const std::string &iface, NetInterfaceConfiguration &config) = 0;
-    virtual int32_t AddNetworkRoute(int32_t netId, const std::string &ifName,
-                                    const std::string &destination, const std::string &nextHop) = 0;
-    virtual int32_t RemoveNetworkRoute(int32_t netId, const std::string &ifName,
-                                       const std::string &destination, const std::string &nextHop) = 0;
-    virtual int32_t AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                        int32_t prefixLength) = 0;
-    virtual int32_t DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                        int32_t prefixLength) = 0;
-    virtual int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                 const std::string &ifName) = 0;
-    virtual int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                 const std::string &ifName) = 0;
+    virtual int32_t RegisterNetInterfaceCallback(const sptr<INetInterfaceStateCallback>& callback) = 0;
+    virtual int32_t GetNetInterfaceConfiguration(const std::string& iface, NetInterfaceConfiguration& config) = 0;
+    virtual int32_t AddNetworkRoute(
+        int32_t netId, const std::string& ifName, const std::string& destination, const std::string& nextHop) = 0;
+    virtual int32_t RemoveNetworkRoute(
+        int32_t netId, const std::string& ifName, const std::string& destination, const std::string& nextHop) = 0;
+    virtual int32_t AddInterfaceAddress(const std::string& ifName, const std::string& ipAddr, int32_t prefixLength) = 0;
+    virtual int32_t DelInterfaceAddress(const std::string& ifName, const std::string& ipAddr, int32_t prefixLength) = 0;
+    virtual int32_t AddStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName) = 0;
+    virtual int32_t DelStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName) = 0;
     virtual int32_t RegisterSlotType(uint32_t supplierId, int32_t type) = 0;
-    virtual int32_t GetSlotType(std::string &type) = 0;
+    virtual int32_t GetSlotType(std::string& type) = 0;
 
     virtual int32_t FactoryResetNetwork() = 0;
-    virtual int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback) = 0;
+    virtual int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback>& callback) = 0;
     virtual int32_t IsPreferCellularUrl(const std::string& url, bool& preferCellular) = 0;
     virtual int32_t RegisterPreAirplaneCallback(const sptr<IPreAirplaneCallback> callback) = 0;
     virtual int32_t UnregisterPreAirplaneCallback(const sptr<IPreAirplaneCallback> callback) = 0;
     virtual int32_t UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t& supplierId) = 0;
-    virtual int32_t EnableVnicNetwork(const sptr<NetLinkInfo> &netLinkInfo, const std::set<int32_t> &uids) = 0;
+    virtual int32_t EnableVnicNetwork(const sptr<NetLinkInfo>& netLinkInfo, const std::set<int32_t>& uids) = 0;
     virtual int32_t DisableVnicNetwork() = 0;
 };
 } // namespace NetManagerStandard

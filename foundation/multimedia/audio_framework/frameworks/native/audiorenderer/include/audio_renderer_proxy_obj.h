@@ -25,18 +25,19 @@ namespace AudioStandard {
 class AudioRendererProxyObj : public AudioClientTracker {
 public:
     virtual ~AudioRendererProxyObj() = default;
-    void SaveRendererObj(AudioRenderer *rendererObj);
+    void SaveRendererObj(AudioRenderer* rendererObj);
     void UnsetRendererObj();
 
-    void PausedStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal);
-    void ResumeStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal);
+    void PausedStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal);
+    void ResumeStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal);
     void SetLowPowerVolumeImpl(float volume);
-    void GetLowPowerVolumeImpl(float &volume);
+    void GetLowPowerVolumeImpl(float& volume);
     void SetOffloadModeImpl(int32_t state, bool isAppBack);
     void UnsetOffloadModeImpl();
-    void GetSingleStreamVolumeImpl(float &volume);
+    void GetSingleStreamVolumeImpl(float& volume);
+
 private:
-    AudioRenderer *renderer;
+    AudioRenderer* renderer;
     std::mutex mutex_;
 };
 } // namespace AudioStandard

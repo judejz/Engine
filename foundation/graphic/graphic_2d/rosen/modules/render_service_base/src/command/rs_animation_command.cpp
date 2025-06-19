@@ -56,7 +56,8 @@ void AnimationCommandHelper::CreateAnimation(
     auto node = context.GetNodeMap().GetRenderNode<RSRenderNode>(targetId);
     if (node == nullptr) {
         RS_LOGE("AnimationCommandHelper::CreateAnimation, node[%{public}" PRIu64 "] is nullptr,"
-            " animation is %{public}" PRIu64, targetId, animation->GetAnimationId());
+                " animation is %{public}" PRIu64,
+            targetId, animation->GetAnimationId());
         context.AddSyncFinishAnimationList(targetId, animation->GetAnimationId());
         return;
     }
@@ -87,8 +88,8 @@ void AnimationCommandHelper::CreateParticleAnimation(
     RsCommonHook::Instance().OnStartNewAnimation();
     auto propertyId = animation->GetPropertyId();
     node->GetAnimationManager().AddAnimation(animation);
-    auto property = std::make_shared<RSRenderProperty<RSRenderParticleVector>>(
-        animation->GetRenderParticle(), propertyId);
+    auto property =
+        std::make_shared<RSRenderProperty<RSRenderParticleVector>>(animation->GetRenderParticle(), propertyId);
     auto modifier = std::make_shared<RSParticlesRenderModifier>(property);
     node->AddModifier(modifier);
     animation->AttachRenderProperty(property);
@@ -110,9 +111,8 @@ void AnimationCommandHelper::CancelAnimation(RSContext& context, NodeId targetId
     animationManager.CancelAnimationByPropertyId(propertyId);
 }
 
-void AnimationCommandHelper::CreateInteractiveAnimator(RSContext& context,
-    InteractiveImplictAnimatorId targetId, std::vector<std::pair<NodeId, AnimationId>> animations,
-    bool startImmediately)
+void AnimationCommandHelper::CreateInteractiveAnimator(RSContext& context, InteractiveImplictAnimatorId targetId,
+    std::vector<std::pair<NodeId, AnimationId>> animations, bool startImmediately)
 {
     auto animator = context.GetInteractiveImplictAnimatorMap().GetInteractiveImplictAnimator(targetId);
     if (animator == nullptr) {
@@ -134,8 +134,8 @@ void AnimationCommandHelper::DestoryInteractiveAnimator(RSContext& context, Inte
     context.GetInteractiveImplictAnimatorMap().UnregisterInteractiveImplictAnimator(targetId);
 }
 
-void AnimationCommandHelper::InteractiveAnimatorAddAnimations(RSContext& context,
-    InteractiveImplictAnimatorId targetId, std::vector<std::pair<NodeId, AnimationId>> animations)
+void AnimationCommandHelper::InteractiveAnimatorAddAnimations(
+    RSContext& context, InteractiveImplictAnimatorId targetId, std::vector<std::pair<NodeId, AnimationId>> animations)
 {
     auto animator = context.GetInteractiveImplictAnimatorMap().GetInteractiveImplictAnimator(targetId);
     if (animator == nullptr) {
@@ -162,8 +162,8 @@ void AnimationCommandHelper::ContinueInteractiveAnimator(RSContext& context, Int
     animator->ContinueAnimator();
 }
 
-void AnimationCommandHelper::FinishInteractiveAnimator(RSContext& context,
-    InteractiveImplictAnimatorId targetId, RSInteractiveAnimationPosition finishPos)
+void AnimationCommandHelper::FinishInteractiveAnimator(
+    RSContext& context, InteractiveImplictAnimatorId targetId, RSInteractiveAnimationPosition finishPos)
 {
     auto animator = context.GetInteractiveImplictAnimatorMap().GetInteractiveImplictAnimator(targetId);
     if (animator == nullptr) {
@@ -181,8 +181,8 @@ void AnimationCommandHelper::ReverseInteractiveAnimator(RSContext& context, Inte
     animator->ReverseAnimator();
 }
 
-void AnimationCommandHelper::SetFractionInteractiveAnimator(RSContext& context,
-    InteractiveImplictAnimatorId targetId, float fraction)
+void AnimationCommandHelper::SetFractionInteractiveAnimator(
+    RSContext& context, InteractiveImplictAnimatorId targetId, float fraction)
 {
     auto animator = context.GetInteractiveImplictAnimatorMap().GetInteractiveImplictAnimator(targetId);
     if (animator == nullptr) {

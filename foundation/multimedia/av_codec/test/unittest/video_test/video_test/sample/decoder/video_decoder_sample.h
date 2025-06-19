@@ -34,13 +34,13 @@ private:
     int32_t StartThread() override;
     void InputThread();
     void OutputThread();
-    int32_t CreateWindow(std::shared_ptr<NativeWindow> &window);
+    int32_t CreateWindow(std::shared_ptr<NativeWindow>& window);
     void OnBufferAvailable() override;
 
     OHOS::sptr<OHOS::Surface> surfaceConsumer_ = nullptr;
     sptr<Rosen::Window> rosenWindow_;
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_VIDEO_DECODER_SAMPLE_H

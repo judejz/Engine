@@ -34,7 +34,7 @@ extern "C" {
  * @since 9
  * @version 1.0
  */
-OH_AVCodec *OH_AudioDecoder_CreateByMime(const char *mime);
+OH_AVCodec* OH_AudioDecoder_CreateByMime(const char* mime);
 
 /**
  * @brief Create an audio decoder instance through the audio decoder name.
@@ -47,7 +47,7 @@ OH_AVCodec *OH_AudioDecoder_CreateByMime(const char *mime);
  * @since 9
  * @version 1.0
  */
-OH_AVCodec *OH_AudioDecoder_CreateByName(const char *name);
+OH_AVCodec* OH_AudioDecoder_CreateByName(const char* name);
 
 /**
  * @brief Clear the internal resources of the decoder and destroy the decoder instance
@@ -60,7 +60,7 @@ OH_AVCodec *OH_AudioDecoder_CreateByName(const char *name);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_AudioDecoder_Destroy(OH_AVCodec *codec);
+OH_AVErrCode OH_AudioDecoder_Destroy(OH_AVCodec* codec);
 
 /**
  * @brief Set the asynchronous callback function so that your application
@@ -76,7 +76,7 @@ OH_AVErrCode OH_AudioDecoder_Destroy(OH_AVCodec *codec);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_AudioDecoder_SetCallback(OH_AVCodec *codec, OH_AVCodecAsyncCallback callback, void *userData);
+OH_AVErrCode OH_AudioDecoder_SetCallback(OH_AVCodec* codec, OH_AVCodecAsyncCallback callback, void* userData);
 
 /**
  * @brief To configure the audio decoder, typically, you need to configure the description information of the decoded
@@ -91,7 +91,7 @@ OH_AVErrCode OH_AudioDecoder_SetCallback(OH_AVCodec *codec, OH_AVCodecAsyncCallb
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_AudioDecoder_Configure(OH_AVCodec *codec, OH_AVFormat *format);
+OH_AVErrCode OH_AudioDecoder_Configure(OH_AVCodec* codec, OH_AVFormat* format);
 
 /**
  * @brief To prepare the internal resources of the decoder, the Configure interface must be called
@@ -105,7 +105,7 @@ OH_AVErrCode OH_AudioDecoder_Configure(OH_AVCodec *codec, OH_AVFormat *format);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_AudioDecoder_Prepare(OH_AVCodec *codec);
+OH_AVErrCode OH_AudioDecoder_Prepare(OH_AVCodec* codec);
 
 /**
  * @brief Start the decoder, this interface must be called after the Prepare is successful.
@@ -119,7 +119,7 @@ OH_AVErrCode OH_AudioDecoder_Prepare(OH_AVCodec *codec);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_AudioDecoder_Start(OH_AVCodec *codec);
+OH_AVErrCode OH_AudioDecoder_Start(OH_AVCodec* codec);
 
 /**
  * @brief Stop the decoder. After stopping, you can re-enter the Started state through Start,
@@ -134,7 +134,7 @@ OH_AVErrCode OH_AudioDecoder_Start(OH_AVCodec *codec);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_AudioDecoder_Stop(OH_AVCodec *codec);
+OH_AVErrCode OH_AudioDecoder_Stop(OH_AVCodec* codec);
 
 /**
  * @brief Clear the input and output data buffered in the decoder. After this interface is called, all the Buffer
@@ -149,7 +149,7 @@ OH_AVErrCode OH_AudioDecoder_Stop(OH_AVCodec *codec);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_AudioDecoder_Flush(OH_AVCodec *codec);
+OH_AVErrCode OH_AudioDecoder_Flush(OH_AVCodec* codec);
 
 /**
  * @brief Reset the decoder. To continue decoding, you need to call the Configure interface again to
@@ -164,7 +164,7 @@ OH_AVErrCode OH_AudioDecoder_Flush(OH_AVCodec *codec);
  * @version 1.0
  */
 
-OH_AVErrCode OH_AudioDecoder_Reset(OH_AVCodec *codec);
+OH_AVErrCode OH_AudioDecoder_Reset(OH_AVCodec* codec);
 
 /**
  * @brief Get the description information of the output data of the decoder, refer to {@link OH_AVFormat} for details.
@@ -179,7 +179,7 @@ OH_AVErrCode OH_AudioDecoder_Reset(OH_AVCodec *codec);
  * @since 9
  * @version 1.0
  */
-OH_AVFormat *OH_AudioDecoder_GetOutputDescription(OH_AVCodec *codec);
+OH_AVFormat* OH_AudioDecoder_GetOutputDescription(OH_AVCodec* codec);
 
 /**
  * @brief Set dynamic parameters to the decoder. Note: This interface can only be called after the decoder is started.
@@ -194,7 +194,7 @@ OH_AVFormat *OH_AudioDecoder_GetOutputDescription(OH_AVCodec *codec);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_AudioDecoder_SetParameter(OH_AVCodec *codec, OH_AVFormat *format);
+OH_AVErrCode OH_AudioDecoder_SetParameter(OH_AVCodec* codec, OH_AVFormat* format);
 
 /**
  * @brief Submit the input buffer filled with data to the audio decoder. The {@link OH_AVCodecOnNeedInputData} callback
@@ -214,7 +214,7 @@ OH_AVErrCode OH_AudioDecoder_SetParameter(OH_AVCodec *codec, OH_AVFormat *format
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_AudioDecoder_PushInputData(OH_AVCodec *codec, uint32_t index, OH_AVCodecBufferAttr attr);
+OH_AVErrCode OH_AudioDecoder_PushInputData(OH_AVCodec* codec, uint32_t index, OH_AVCodecBufferAttr attr);
 
 /**
  * @brief Return the processed output Buffer to the decoder.
@@ -228,7 +228,7 @@ OH_AVErrCode OH_AudioDecoder_PushInputData(OH_AVCodec *codec, uint32_t index, OH
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_AudioDecoder_FreeOutputData(OH_AVCodec *codec, uint32_t index);
+OH_AVErrCode OH_AudioDecoder_FreeOutputData(OH_AVCodec* codec, uint32_t index);
 
 /**
  * @brief Check whether the current codec instance is valid. It can be used fault recovery or app
@@ -243,7 +243,7 @@ OH_AVErrCode OH_AudioDecoder_FreeOutputData(OH_AVCodec *codec, uint32_t index);
  * @useinstead OH_AudioCodec_IsValid
  * @since 10
  */
-OH_AVErrCode OH_AudioDecoder_IsValid(OH_AVCodec *codec, bool *isValid);
+OH_AVErrCode OH_AudioDecoder_IsValid(OH_AVCodec* codec, bool* isValid);
 
 #ifdef __cplusplus
 }

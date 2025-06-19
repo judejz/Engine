@@ -25,26 +25,23 @@ namespace {
 using namespace OHOS::NetsysNative;
 }
 
-const char *DNS_DIAG_WORK_THREAD = "DNS_DIAG_WORK_THREAD";
-const char *HW_HICLOUD_ADDR = "connectivitycheck.platform.hicloud.com";
+const char* DNS_DIAG_WORK_THREAD = "DNS_DIAG_WORK_THREAD";
+const char* HW_HICLOUD_ADDR = "connectivitycheck.platform.hicloud.com";
 const uint32_t MAX_RESULT_SIZE = 32;
-const char *URL_CFG_FILE = "/system/etc/netdetectionurl.conf";
-const char *DNS_URL_HEADER = "DnsProbeUrl:";
+const char* URL_CFG_FILE = "/system/etc/netdetectionurl.conf";
+const char* DNS_URL_HEADER = "DnsProbeUrl:";
 const char NEW_LINE_STR = '\n';
 const uint32_t TIME_DELAY = 500;
 
 DnsQualityDiag::DnsQualityDiag()
-    : defaultNetId_(0),
-      monitor_loop_delay(TIME_DELAY),
-      report_delay(TIME_DELAY),
-      handler_started(false),
+    : defaultNetId_(0), monitor_loop_delay(TIME_DELAY), report_delay(TIME_DELAY), handler_started(false),
       handler_(nullptr)
 {
     InitHandler();
     load_query_addr(HW_HICLOUD_ADDR);
 }
 
-DnsQualityDiag &DnsQualityDiag::GetInstance()
+DnsQualityDiag& DnsQualityDiag::GetInstance()
 {
     static DnsQualityDiag instance;
     return instance;
@@ -53,8 +50,7 @@ DnsQualityDiag &DnsQualityDiag::GetInstance()
 int32_t DnsQualityDiag::InitHandler()
 {
     if (handler_ == nullptr) {
-        std::shared_ptr<AppExecFwk::EventRunner> runner_ =
-            AppExecFwk::EventRunner::Create(DNS_DIAG_WORK_THREAD);
+        std::shared_ptr<AppExecFwk::EventRunner> runner_ = AppExecFwk::EventRunner::Create(DNS_DIAG_WORK_THREAD);
         if (!runner_) {
             NETNATIVE_LOGE("Create net policy work event runner.");
         } else {
@@ -66,17 +62,17 @@ int32_t DnsQualityDiag::InitHandler()
 
 int32_t DnsQualityDiag::SendHealthReport(NetsysNative::NetDnsHealthReport healthreport)
 {
-    for (auto cb: healthListeners_) {
+    for (auto cb : healthListeners_) {
         cb->OnDnsHealthReport(healthreport);
     }
 
     return 0;
 }
-int32_t DnsQualityDiag::ParseReportAddr(uint32_t size, AddrInfo* addrinfo, NetsysNative::NetDnsResultReport &report)
+int32_t DnsQualityDiag::ParseReportAddr(uint32_t size, AddrInfo* addrinfo, NetsysNative::NetDnsResultReport& report)
 {
     for (uint8_t i = 0; i < size; i++) {
         NetsysNative::NetDnsResultAddrInfo ai;
-        AddrInfo *tmp = &(addrinfo[i]);
+        AddrInfo* tmp = &(addrinfo[i]);
         void* addr = NULL;
         char c_addr[INET6_ADDRSTRLEN];
         switch (tmp->aiFamily) {
@@ -100,13 +96,13 @@ int32_t DnsQualityDiag::ParseReportAddr(uint32_t size, AddrInfo* addrinfo, Netsy
     return 0;
 }
 
-int32_t DnsQualityDiag::ReportDnsResult(uint16_t netId, uint16_t uid, uint32_t pid, int32_t usedtime,
-    char* name, uint32_t size, int32_t failreason, QueryParam queryParam, AddrInfo* addrinfo)
+int32_t DnsQualityDiag::ReportDnsResult(uint16_t netId, uint16_t uid, uint32_t pid, int32_t usedtime, char* name,
+    uint32_t size, int32_t failreason, QueryParam queryParam, AddrInfo* addrinfo)
 {
     bool reportSizeReachLimit = (report_.size() >= MAX_RESULT_SIZE);
 
-    NETNATIVE_LOG_D("ReportDnsResult: %{public}d, %{public}d, %{public}d, %{public}d, %{public}d, %{public}d",
-                    netId, uid, pid, usedtime, size, failreason);
+    NETNATIVE_LOG_D("ReportDnsResult: %{public}d, %{public}d, %{public}d, %{public}d, %{public}d, %{public}d", netId,
+        uid, pid, usedtime, size, failreason);
 
     if (queryParam.type == 1) {
         NETNATIVE_LOG_D("ReportDnsResult: query from Netmanager ignore report");
@@ -134,7 +130,7 @@ int32_t DnsQualityDiag::ReportDnsResult(uint16_t netId, uint16_t uid, uint32_t p
     return 0;
 }
 
-int32_t DnsQualityDiag::RegisterResultListener(const sptr<INetDnsResultCallback> &callback, uint32_t timeStep)
+int32_t DnsQualityDiag::RegisterResultListener(const sptr<INetDnsResultCallback>& callback, uint32_t timeStep)
 {
     report_delay = std::max(report_delay, timeStep);
 
@@ -154,7 +150,7 @@ int32_t DnsQualityDiag::RegisterResultListener(const sptr<INetDnsResultCallback>
     return 0;
 }
 
-int32_t DnsQualityDiag::UnregisterResultListener(const sptr<INetDnsResultCallback> &callback)
+int32_t DnsQualityDiag::UnregisterResultListener(const sptr<INetDnsResultCallback>& callback)
 {
     std::lock_guard<std::mutex> locker(resultListenersMutex_);
     resultListeners_.remove(callback);
@@ -162,26 +158,26 @@ int32_t DnsQualityDiag::UnregisterResultListener(const sptr<INetDnsResultCallbac
         handler_started = false;
     }
     NETNATIVE_LOG_D("UnregisterResultListener");
-    
+
     return 0;
 }
 
-int32_t DnsQualityDiag::RegisterHealthListener(const sptr<INetDnsHealthCallback> &callback)
+int32_t DnsQualityDiag::RegisterHealthListener(const sptr<INetDnsHealthCallback>& callback)
 {
     healthListeners_.push_back(callback);
     handler_started = true;
     handler_->SendEvent(DnsQualityEventHandler::MSG_DNS_MONITOR_LOOP, monitor_loop_delay);
-    
+
     return 0;
 }
 
-int32_t DnsQualityDiag::UnregisterHealthListener(const sptr<INetDnsHealthCallback> &callback)
+int32_t DnsQualityDiag::UnregisterHealthListener(const sptr<INetDnsHealthCallback>& callback)
 {
     healthListeners_.remove(callback);
     if (healthListeners_.empty()) {
         handler_started = false;
     }
-    
+
     return 0;
 }
 
@@ -194,7 +190,7 @@ int32_t DnsQualityDiag::SetLoopDelay(int32_t delay)
 int32_t DnsQualityDiag::query_default_host()
 {
 #if NETSYS_DNS_MONITOR
-    struct addrinfo *res;
+    struct addrinfo* res;
     struct queryparam param;
     param.qp_type = 1;
 #endif
@@ -245,7 +241,7 @@ int32_t DnsQualityDiag::send_dns_report()
         std::list<NetsysNative::NetDnsResultReport> reportSend(report_);
         report_.clear();
         NETNATIVE_LOG_D("send_dns_report (%{public}zu)", reportSend.size());
-        for (auto cb: resultListeners_) {
+        for (auto cb : resultListeners_) {
             NETNATIVE_LOG_D("send_dns_report cb)");
             cb->OnDnsResultReport(reportSend.size(), reportSend);
         }
@@ -297,7 +293,7 @@ int32_t DnsQualityDiag::load_query_addr(const char* defaultAddr)
     return 0;
 }
 
-int32_t DnsQualityDiag::HandleEvent(const AppExecFwk::InnerEvent::Pointer &event)
+int32_t DnsQualityDiag::HandleEvent(const AppExecFwk::InnerEvent::Pointer& event)
 {
     if (!handler_started) {
         NETNATIVE_LOGI("DnsQualityDiag Handler not started");

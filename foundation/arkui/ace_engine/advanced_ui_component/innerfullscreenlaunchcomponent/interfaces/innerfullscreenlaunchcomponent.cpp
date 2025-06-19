@@ -26,8 +26,7 @@ extern "C" __attribute__((visibility("default"))) void NAPI_arkui_advanced_Inner
         *buf = _binary_innerfullscreenlaunchcomponent_abc_start;
     }
     if (buflen != nullptr) {
-        *buflen = _binary_innerfullscreenlaunchcomponent_abc_end - 
-            _binary_innerfullscreenlaunchcomponent_abc_start;
+        *buflen = _binary_innerfullscreenlaunchcomponent_abc_end - _binary_innerfullscreenlaunchcomponent_abc_start;
     }
 }
 

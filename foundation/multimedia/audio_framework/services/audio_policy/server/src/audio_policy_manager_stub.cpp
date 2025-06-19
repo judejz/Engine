@@ -26,7 +26,7 @@ namespace OHOS {
 namespace AudioStandard {
 namespace {
 constexpr int MAX_PID_COUNT = 1000;
-const char *g_audioPolicyCodeStrs[] = {
+const char* g_audioPolicyCodeStrs[] = {
     "GET_MAX_VOLUMELEVEL",
     "GET_MIN_VOLUMELEVEL",
     "SET_SYSTEM_VOLUMELEVEL_LEGACY",
@@ -164,12 +164,12 @@ const char *g_audioPolicyCodeStrs[] = {
     "SET_DEFAULT_OUTPUT_DEVICE",
 };
 
-constexpr size_t codeNums = sizeof(g_audioPolicyCodeStrs) / sizeof(const char *);
-static_assert(codeNums == (static_cast<size_t> (AudioPolicyInterfaceCode::AUDIO_POLICY_MANAGER_CODE_MAX) + 1),
+constexpr size_t codeNums = sizeof(g_audioPolicyCodeStrs) / sizeof(const char*);
+static_assert(codeNums == (static_cast<size_t>(AudioPolicyInterfaceCode::AUDIO_POLICY_MANAGER_CODE_MAX) + 1),
     "keep same with AudioPolicyInterfaceCode");
-}
-void AudioPolicyManagerStub::ReadStreamChangeInfo(MessageParcel &data, const AudioMode &mode,
-    AudioStreamChangeInfo &streamChangeInfo)
+} // namespace
+void AudioPolicyManagerStub::ReadStreamChangeInfo(
+    MessageParcel& data, const AudioMode& mode, AudioStreamChangeInfo& streamChangeInfo)
 {
     if (mode == AUDIO_MODE_PLAYBACK) {
         streamChangeInfo.audioRendererChangeInfo.Unmarshalling(data);
@@ -180,21 +180,21 @@ void AudioPolicyManagerStub::ReadStreamChangeInfo(MessageParcel &data, const Aud
     }
 }
 
-void AudioPolicyManagerStub::GetMaxVolumeLevelInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetMaxVolumeLevelInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioVolumeType volumeType = static_cast<AudioVolumeType>(data.ReadInt32());
     int32_t maxLevel = GetMaxVolumeLevel(volumeType);
     reply.WriteInt32(maxLevel);
 }
 
-void AudioPolicyManagerStub::GetMinVolumeLevelInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetMinVolumeLevelInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioVolumeType volumeType = static_cast<AudioVolumeType>(data.ReadInt32());
     int32_t minLevel = GetMinVolumeLevel(volumeType);
     reply.WriteInt32(minLevel);
 }
 
-void AudioPolicyManagerStub::SetSystemVolumeLevelLegacyInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetSystemVolumeLevelLegacyInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioVolumeType volumeType = static_cast<AudioVolumeType>(data.ReadInt32());
     int32_t volumeLevel = data.ReadInt32();
@@ -202,7 +202,7 @@ void AudioPolicyManagerStub::SetSystemVolumeLevelLegacyInternal(MessageParcel &d
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::SetSystemVolumeLevelInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetSystemVolumeLevelInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioVolumeType volumeType = static_cast<AudioVolumeType>(data.ReadInt32());
     int32_t volumeLevel = data.ReadInt32();
@@ -211,14 +211,14 @@ void AudioPolicyManagerStub::SetSystemVolumeLevelInternal(MessageParcel &data, M
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::SetRingerModeLegacyInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetRingerModeLegacyInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioRingerMode rMode = static_cast<AudioRingerMode>(data.ReadInt32());
     int32_t result = SetRingerModeLegacy(rMode);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::SetRingerModeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetRingerModeInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioRingerMode rMode = static_cast<AudioRingerMode>(data.ReadInt32());
     int32_t result = SetRingerMode(rMode);
@@ -226,14 +226,14 @@ void AudioPolicyManagerStub::SetRingerModeInternal(MessageParcel &data, MessageP
 }
 
 #ifdef FEATURE_DTMF_TONE
-void AudioPolicyManagerStub::GetToneInfoInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetToneInfoInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::shared_ptr<ToneInfo> ltoneInfo = GetToneConfig(data.ReadInt32());
     CHECK_AND_RETURN_LOG(ltoneInfo != nullptr, "obj is null");
     ltoneInfo->Marshalling(reply);
 }
 
-void AudioPolicyManagerStub::GetSupportedTonesInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetSupportedTonesInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t lToneListSize = 0;
     std::vector<int32_t> lToneList = GetSupportedTones();
@@ -245,59 +245,59 @@ void AudioPolicyManagerStub::GetSupportedTonesInternal(MessageParcel &data, Mess
 }
 #endif
 
-void AudioPolicyManagerStub::GetRingerModeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetRingerModeInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioRingerMode rMode = GetRingerMode();
     reply.WriteInt32(static_cast<int>(rMode));
 }
 
-void AudioPolicyManagerStub::SetAudioSceneInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetAudioSceneInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioScene audioScene = static_cast<AudioScene>(data.ReadInt32());
     int32_t result = SetAudioScene(audioScene);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::SetMicrophoneMuteInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetMicrophoneMuteInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool isMute = data.ReadBool();
     int32_t result = SetMicrophoneMute(isMute);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::SetMicrophoneMuteAudioConfigInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetMicrophoneMuteAudioConfigInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool isMute = data.ReadBool();
     int32_t result = SetMicrophoneMuteAudioConfig(isMute);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::IsMicrophoneMuteLegacyInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsMicrophoneMuteLegacyInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = IsMicrophoneMuteLegacy();
     reply.WriteBool(result);
 }
 
-void AudioPolicyManagerStub::IsMicrophoneMuteInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsMicrophoneMuteInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = IsMicrophoneMute();
     reply.WriteBool(result);
 }
 
-void AudioPolicyManagerStub::GetAudioSceneInternal(MessageParcel & /* data */, MessageParcel &reply)
+void AudioPolicyManagerStub::GetAudioSceneInternal(MessageParcel& /* data */, MessageParcel& reply)
 {
     AudioScene audioScene = GetAudioScene();
     reply.WriteInt32(static_cast<int>(audioScene));
 }
 
-void AudioPolicyManagerStub::GetSystemVolumeLevelInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetSystemVolumeLevelInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioStreamType streamType = static_cast<AudioStreamType>(data.ReadInt32());
     int32_t volumeLevel = GetSystemVolumeLevel(streamType);
     reply.WriteInt32(volumeLevel);
 }
 
-void AudioPolicyManagerStub::SetLowPowerVolumeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetLowPowerVolumeInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t streamId = data.ReadInt32();
     float volume = data.ReadFloat();
@@ -308,21 +308,21 @@ void AudioPolicyManagerStub::SetLowPowerVolumeInternal(MessageParcel &data, Mess
         reply.WriteInt32(AUDIO_ERR);
 }
 
-void AudioPolicyManagerStub::GetLowPowerVolumeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetLowPowerVolumeInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t streamId = data.ReadInt32();
     float volume = GetLowPowerVolume(streamId);
     reply.WriteFloat(volume);
 }
 
-void AudioPolicyManagerStub::GetSingleStreamVolumeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetSingleStreamVolumeInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t streamId = data.ReadInt32();
     float volume = GetSingleStreamVolume(streamId);
     reply.WriteFloat(volume);
 }
 
-void AudioPolicyManagerStub::SetStreamMuteLegacyInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetStreamMuteLegacyInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioVolumeType volumeType = static_cast<AudioVolumeType>(data.ReadInt32());
     bool mute = data.ReadBool();
@@ -330,7 +330,7 @@ void AudioPolicyManagerStub::SetStreamMuteLegacyInternal(MessageParcel &data, Me
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::SetStreamMuteInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetStreamMuteInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioVolumeType volumeType = static_cast<AudioVolumeType>(data.ReadInt32());
     bool mute = data.ReadBool();
@@ -338,28 +338,28 @@ void AudioPolicyManagerStub::SetStreamMuteInternal(MessageParcel &data, MessageP
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::GetStreamMuteInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetStreamMuteInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioVolumeType volumeType = static_cast<AudioVolumeType>(data.ReadInt32());
     bool mute = GetStreamMute(volumeType);
     reply.WriteBool(mute);
 }
 
-void AudioPolicyManagerStub::IsStreamActiveInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsStreamActiveInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioVolumeType volumeType = static_cast<AudioVolumeType>(data.ReadInt32());
     bool isActive = IsStreamActive(volumeType);
     reply.WriteBool(isActive);
 }
 
-void AudioPolicyManagerStub::AdjustVolumeByStepInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::AdjustVolumeByStepInternal(MessageParcel& data, MessageParcel& reply)
 {
     VolumeAdjustType adjustType = static_cast<VolumeAdjustType>(data.ReadInt32());
     int32_t result = AdjustVolumeByStep(adjustType);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::GetSystemVolumeInDbInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetSystemVolumeInDbInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioVolumeType volumeType = static_cast<AudioVolumeType>(data.ReadInt32());
     int32_t volumeLevel = data.ReadInt32();
@@ -368,13 +368,13 @@ void AudioPolicyManagerStub::GetSystemVolumeInDbInternal(MessageParcel &data, Me
     reply.WriteFloat(result);
 }
 
-void AudioPolicyManagerStub::IsVolumeUnadjustableInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsVolumeUnadjustableInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool isVolumeUnadjustable = IsVolumeUnadjustable();
     reply.WriteBool(isVolumeUnadjustable);
 }
 
-void AudioPolicyManagerStub::AdjustSystemVolumeByStepInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::AdjustSystemVolumeByStepInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioVolumeType volumeType = static_cast<AudioVolumeType>(data.ReadInt32());
     VolumeAdjustType adjustType = static_cast<VolumeAdjustType>(data.ReadInt32());
@@ -382,7 +382,7 @@ void AudioPolicyManagerStub::AdjustSystemVolumeByStepInternal(MessageParcel &dat
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::GetDevicesInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetDevicesInternal(MessageParcel& data, MessageParcel& reply)
 {
     int deviceFlag = data.ReadInt32();
     DeviceFlag deviceFlagConfig = static_cast<DeviceFlag>(deviceFlag);
@@ -394,7 +394,7 @@ void AudioPolicyManagerStub::GetDevicesInternal(MessageParcel &data, MessageParc
     }
 }
 
-void AudioPolicyManagerStub::GetDevicesInnerInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetDevicesInnerInternal(MessageParcel& data, MessageParcel& reply)
 {
     int deviceFlag = data.ReadInt32();
     DeviceFlag deviceFlagConfig = static_cast<DeviceFlag>(deviceFlag);
@@ -406,7 +406,7 @@ void AudioPolicyManagerStub::GetDevicesInnerInternal(MessageParcel &data, Messag
     }
 }
 
-void AudioPolicyManagerStub::NotifyCapturerAddedInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::NotifyCapturerAddedInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioCapturerInfo capturerInfo;
     AudioStreamInfo streamInfo;
@@ -420,7 +420,7 @@ void AudioPolicyManagerStub::NotifyCapturerAddedInternal(MessageParcel &data, Me
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::GetPreferredOutputDeviceDescriptorsInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetPreferredOutputDeviceDescriptorsInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioRendererInfo rendererInfo;
     rendererInfo.Unmarshalling(data);
@@ -432,7 +432,7 @@ void AudioPolicyManagerStub::GetPreferredOutputDeviceDescriptorsInternal(Message
     }
 }
 
-void AudioPolicyManagerStub::GetPreferredInputDeviceDescriptorsInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetPreferredInputDeviceDescriptorsInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioCapturerInfo captureInfo;
     captureInfo.Unmarshalling(data);
@@ -444,7 +444,7 @@ void AudioPolicyManagerStub::GetPreferredInputDeviceDescriptorsInternal(MessageP
     }
 }
 
-void AudioPolicyManagerStub::SetClientCallbacksEnableInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetClientCallbacksEnableInternal(MessageParcel& data, MessageParcel& reply)
 {
     CallbackChange callbackchange = static_cast<CallbackChange>(data.ReadInt32());
     bool enable = data.ReadBool();
@@ -452,7 +452,7 @@ void AudioPolicyManagerStub::SetClientCallbacksEnableInternal(MessageParcel &dat
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::SetDeviceActiveInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetDeviceActiveInternal(MessageParcel& data, MessageParcel& reply)
 {
     InternalDeviceType deviceType = static_cast<InternalDeviceType>(data.ReadInt32());
     bool active = data.ReadBool();
@@ -463,33 +463,33 @@ void AudioPolicyManagerStub::SetDeviceActiveInternal(MessageParcel &data, Messag
         reply.WriteInt32(AUDIO_ERR);
 }
 
-void AudioPolicyManagerStub::IsDeviceActiveInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsDeviceActiveInternal(MessageParcel& data, MessageParcel& reply)
 {
     InternalDeviceType deviceType = static_cast<InternalDeviceType>(data.ReadInt32());
     bool result = IsDeviceActive(deviceType);
     reply.WriteBool(result);
 }
 
-void AudioPolicyManagerStub::GetActiveOutputDeviceInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetActiveOutputDeviceInternal(MessageParcel& data, MessageParcel& reply)
 {
     InternalDeviceType deviceType = GetActiveOutputDevice();
     reply.WriteInt32(static_cast<int>(deviceType));
 }
 
-void AudioPolicyManagerStub::GetActiveInputDeviceInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetActiveInputDeviceInternal(MessageParcel& data, MessageParcel& reply)
 {
     InternalDeviceType deviceType = GetActiveInputDevice();
     reply.WriteInt32(static_cast<int>(deviceType));
 }
 
-void AudioPolicyManagerStub::WriteAudioFocusInfo(MessageParcel &reply,
-    const std::pair<AudioInterrupt, AudioFocuState> &focusInfo)
+void AudioPolicyManagerStub::WriteAudioFocusInfo(
+    MessageParcel& reply, const std::pair<AudioInterrupt, AudioFocuState>& focusInfo)
 {
     AudioInterrupt::Marshalling(reply, focusInfo.first);
     reply.WriteInt32(focusInfo.second);
 }
 
-void AudioPolicyManagerStub::GetAudioFocusInfoListInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetAudioFocusInfoListInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::list<std::pair<AudioInterrupt, AudioFocuState>> focusInfoList;
     int32_t zoneID = data.ReadInt32();
@@ -504,7 +504,7 @@ void AudioPolicyManagerStub::GetAudioFocusInfoListInternal(MessageParcel &data, 
     }
 }
 
-void AudioPolicyManagerStub::SelectOutputDeviceInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SelectOutputDeviceInternal(MessageParcel& data, MessageParcel& reply)
 {
     sptr<AudioRendererFilter> audioRendererFilter = AudioRendererFilter::Unmarshalling(data);
     CHECK_AND_RETURN_LOG(audioRendererFilter != nullptr, "AudioRendererFilter unmarshall fail.");
@@ -526,17 +526,17 @@ void AudioPolicyManagerStub::SelectOutputDeviceInternal(MessageParcel &data, Mes
     reply.WriteInt32(ret);
 }
 
-void AudioPolicyManagerStub::GetSelectedDeviceInfoInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetSelectedDeviceInfoInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t uid = data.ReadInt32();
     int32_t pid = data.ReadInt32();
-    AudioStreamType streamType =  static_cast<AudioStreamType>(data.ReadInt32());
+    AudioStreamType streamType = static_cast<AudioStreamType>(data.ReadInt32());
 
     std::string deviceName = GetSelectedDeviceInfo(uid, pid, streamType);
     reply.WriteString(deviceName);
 }
 
-void AudioPolicyManagerStub::SelectInputDeviceInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SelectInputDeviceInternal(MessageParcel& data, MessageParcel& reply)
 {
     sptr<AudioCapturerFilter> audioCapturerFilter = AudioCapturerFilter::Unmarshalling(data);
     CHECK_AND_RETURN_LOG(audioCapturerFilter != nullptr, "AudioCapturerFilter unmarshall fail.");
@@ -555,7 +555,7 @@ void AudioPolicyManagerStub::SelectInputDeviceInternal(MessageParcel &data, Mess
     reply.WriteInt32(ret);
 }
 
-void AudioPolicyManagerStub::SetInterruptCallbackInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetInterruptCallbackInternal(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t sessionID = data.ReadUint32();
     sptr<IRemoteObject> object = data.ReadRemoteObject();
@@ -565,7 +565,7 @@ void AudioPolicyManagerStub::SetInterruptCallbackInternal(MessageParcel &data, M
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::UnsetInterruptCallbackInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::UnsetInterruptCallbackInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sessionID = data.ReadInt32();
     int32_t zoneID = data.ReadInt32();
@@ -573,7 +573,7 @@ void AudioPolicyManagerStub::UnsetInterruptCallbackInternal(MessageParcel &data,
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::ActivateInterruptInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::ActivateInterruptInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t zoneID = data.ReadInt32();
     AudioInterrupt audioInterrupt = {};
@@ -582,7 +582,7 @@ void AudioPolicyManagerStub::ActivateInterruptInternal(MessageParcel &data, Mess
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::DeactivateInterruptInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::DeactivateInterruptInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t zoneID = data.ReadInt32();
     AudioInterrupt audioInterrupt = {};
@@ -591,7 +591,7 @@ void AudioPolicyManagerStub::DeactivateInterruptInternal(MessageParcel &data, Me
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::SetAudioManagerInterruptCbInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetAudioManagerInterruptCbInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t clientId = data.ReadInt32();
     sptr<IRemoteObject> object = data.ReadRemoteObject();
@@ -600,14 +600,14 @@ void AudioPolicyManagerStub::SetAudioManagerInterruptCbInternal(MessageParcel &d
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::UnsetAudioManagerInterruptCbInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::UnsetAudioManagerInterruptCbInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t clientId = data.ReadInt32();
     int32_t result = UnsetAudioManagerInterruptCallback(clientId);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::RequestAudioFocusInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::RequestAudioFocusInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioInterrupt audioInterrupt = {};
     int32_t clientId = data.ReadInt32();
@@ -616,7 +616,7 @@ void AudioPolicyManagerStub::RequestAudioFocusInternal(MessageParcel &data, Mess
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::AbandonAudioFocusInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::AbandonAudioFocusInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioInterrupt audioInterrupt = {};
     int32_t clientId = data.ReadInt32();
@@ -625,35 +625,35 @@ void AudioPolicyManagerStub::AbandonAudioFocusInternal(MessageParcel &data, Mess
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::GetStreamInFocusInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetStreamInFocusInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t zoneID = data.ReadInt32();
     AudioStreamType streamInFocus = GetStreamInFocus(zoneID);
     reply.WriteInt32(static_cast<int32_t>(streamInFocus));
 }
 
-void AudioPolicyManagerStub::GetSessionInfoInFocusInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetSessionInfoInFocusInternal(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t invalidSessionID = static_cast<uint32_t>(-1);
-    AudioInterrupt audioInterrupt {STREAM_USAGE_UNKNOWN, CONTENT_TYPE_UNKNOWN,
-        {AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_INVALID, true}, invalidSessionID};
+    AudioInterrupt audioInterrupt { STREAM_USAGE_UNKNOWN, CONTENT_TYPE_UNKNOWN,
+        { AudioStreamType::STREAM_DEFAULT, SourceType::SOURCE_TYPE_INVALID, true }, invalidSessionID };
     int32_t zoneID = data.ReadInt32();
     int32_t ret = GetSessionInfoInFocus(audioInterrupt, zoneID);
     AudioInterrupt::Marshalling(reply, audioInterrupt);
     reply.WriteInt32(ret);
 }
 
-void AudioPolicyManagerStub::CheckRecordingCreateInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::CheckRecordingCreateInternal(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t appTokenId = data.ReadUint32();
     uint64_t appFullTokenId = data.ReadUint64();
     int32_t appUid = data.ReadInt32();
-    SourceType sourceType = static_cast<SourceType> (data.ReadInt32());
+    SourceType sourceType = static_cast<SourceType>(data.ReadInt32());
     bool ret = CheckRecordingCreate(appTokenId, appFullTokenId, appUid, sourceType);
     reply.WriteBool(ret);
 }
 
-void AudioPolicyManagerStub::CheckRecordingStateChangeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::CheckRecordingStateChangeInternal(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t appTokenId = data.ReadUint32();
     uint64_t appFullTokenId = data.ReadUint64();
@@ -663,19 +663,19 @@ void AudioPolicyManagerStub::CheckRecordingStateChangeInternal(MessageParcel &da
     reply.WriteBool(ret);
 }
 
-void AudioPolicyManagerStub::GetAudioLatencyFromXmlInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetAudioLatencyFromXmlInternal(MessageParcel& data, MessageParcel& reply)
 {
     int ret = GetAudioLatencyFromXml();
     reply.WriteInt32(ret);
 }
 
-void AudioPolicyManagerStub::GetSinkLatencyFromXmlInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetSinkLatencyFromXmlInternal(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t ret = GetSinkLatencyFromXml();
     reply.WriteUint32(ret);
 }
 
-void AudioPolicyManagerStub::GetPerferredOutputStreamTypeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetPerferredOutputStreamTypeInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioRendererInfo rendererInfo;
     rendererInfo.Unmarshalling(data);
@@ -683,7 +683,7 @@ void AudioPolicyManagerStub::GetPerferredOutputStreamTypeInternal(MessageParcel 
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::GetPerferredInputStreamTypeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetPerferredInputStreamTypeInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioCapturerInfo capturerInfo;
     capturerInfo.Unmarshalling(data);
@@ -691,7 +691,7 @@ void AudioPolicyManagerStub::GetPerferredInputStreamTypeInternal(MessageParcel &
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::ReconfigureAudioChannelInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::ReconfigureAudioChannelInternal(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t count = data.ReadUint32();
     DeviceType deviceType = static_cast<DeviceType>(data.ReadInt32());
@@ -699,10 +699,10 @@ void AudioPolicyManagerStub::ReconfigureAudioChannelInternal(MessageParcel &data
     reply.WriteInt32(ret);
 }
 
-void AudioPolicyManagerStub::RegisterTrackerInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::RegisterTrackerInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioStreamChangeInfo streamChangeInfo = {};
-    AudioMode mode = static_cast<AudioMode> (data.ReadInt32());
+    AudioMode mode = static_cast<AudioMode>(data.ReadInt32());
     ReadStreamChangeInfo(data, mode, streamChangeInfo);
     sptr<IRemoteObject> remoteObject = data.ReadRemoteObject();
     CHECK_AND_RETURN_LOG(remoteObject != nullptr, "Client Tracker obj is null");
@@ -711,16 +711,16 @@ void AudioPolicyManagerStub::RegisterTrackerInternal(MessageParcel &data, Messag
     reply.WriteInt32(ret);
 }
 
-void AudioPolicyManagerStub::UpdateTrackerInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::UpdateTrackerInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioStreamChangeInfo streamChangeInfo = {};
-    AudioMode mode = static_cast<AudioMode> (data.ReadInt32());
+    AudioMode mode = static_cast<AudioMode>(data.ReadInt32());
     ReadStreamChangeInfo(data, mode, streamChangeInfo);
     int ret = UpdateTracker(mode, streamChangeInfo);
     reply.WriteInt32(ret);
 }
 
-void AudioPolicyManagerStub::GetRendererChangeInfosInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetRendererChangeInfosInternal(MessageParcel& data, MessageParcel& reply)
 {
     size_t size = 0;
     std::vector<std::unique_ptr<AudioRendererChangeInfo>> audioRendererChangeInfos;
@@ -733,7 +733,7 @@ void AudioPolicyManagerStub::GetRendererChangeInfosInternal(MessageParcel &data,
 
     size = audioRendererChangeInfos.size();
     reply.WriteInt32(size);
-    for (const std::unique_ptr<AudioRendererChangeInfo> &rendererChangeInfo: audioRendererChangeInfos) {
+    for (const std::unique_ptr<AudioRendererChangeInfo>& rendererChangeInfo : audioRendererChangeInfos) {
         if (!rendererChangeInfo) {
             AUDIO_ERR_LOG("AudioPolicyManagerStub:Renderer change info null, something wrong!!");
             continue;
@@ -742,7 +742,7 @@ void AudioPolicyManagerStub::GetRendererChangeInfosInternal(MessageParcel &data,
     }
 }
 
-void AudioPolicyManagerStub::GetCapturerChangeInfosInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetCapturerChangeInfosInternal(MessageParcel& data, MessageParcel& reply)
 {
     size_t size = 0;
     std::vector<std::unique_ptr<AudioCapturerChangeInfo>> audioCapturerChangeInfos;
@@ -755,7 +755,7 @@ void AudioPolicyManagerStub::GetCapturerChangeInfosInternal(MessageParcel &data,
 
     size = audioCapturerChangeInfos.size();
     reply.WriteInt32(size);
-    for (const std::unique_ptr<AudioCapturerChangeInfo> &capturerChangeInfo: audioCapturerChangeInfos) {
+    for (const std::unique_ptr<AudioCapturerChangeInfo>& capturerChangeInfo : audioCapturerChangeInfos) {
         if (!capturerChangeInfo) {
             AUDIO_ERR_LOG("AudioPolicyManagerStub:Capturer change info null, something wrong!!");
             continue;
@@ -764,7 +764,7 @@ void AudioPolicyManagerStub::GetCapturerChangeInfosInternal(MessageParcel &data,
     }
 }
 
-void AudioPolicyManagerStub::UpdateStreamStateInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::UpdateStreamStateInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t clientUid = data.ReadInt32();
     StreamSetState streamSetState = static_cast<StreamSetState>(data.ReadInt32());
@@ -800,7 +800,7 @@ void AudioPolicyManagerStub::GetNetworkIdByGroupIdInternal(MessageParcel& data, 
     reply.WriteInt32(ret);
 }
 
-void AudioPolicyManagerStub::IsAudioRendererLowLatencySupportedInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsAudioRendererLowLatencySupportedInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioStreamInfo audioStreamInfo = {};
     audioStreamInfo.samplingRate = static_cast<AudioSamplingRate>(data.ReadInt32());
@@ -811,40 +811,40 @@ void AudioPolicyManagerStub::IsAudioRendererLowLatencySupportedInternal(MessageP
     reply.WriteBool(isSupported);
 }
 
-void AudioPolicyManagerStub::SetSystemSoundUriInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetSystemSoundUriInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::string key = data.ReadString();
     std::string value = data.ReadString();
-    int32_t result =  SetSystemSoundUri(key, value);
+    int32_t result = SetSystemSoundUri(key, value);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::GetSystemSoundUriInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetSystemSoundUriInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::string key = data.ReadString();
     std::string result = GetSystemSoundUri(key);
     reply.WriteString(result);
 }
 
-void AudioPolicyManagerStub::GetMinStreamVolumeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetMinStreamVolumeInternal(MessageParcel& data, MessageParcel& reply)
 {
     float volume = GetMinStreamVolume();
     reply.WriteFloat(volume);
 }
 
-void AudioPolicyManagerStub::GetMaxStreamVolumeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetMaxStreamVolumeInternal(MessageParcel& data, MessageParcel& reply)
 {
     float volume = GetMaxStreamVolume();
     reply.WriteFloat(volume);
 }
 
-void AudioPolicyManagerStub::GetMaxRendererInstancesInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetMaxRendererInstancesInternal(MessageParcel& data, MessageParcel& reply)
 {
-    int32_t result =  GetMaxRendererInstances();
+    int32_t result = GetMaxRendererInstances();
     reply.WriteInt32(result);
 }
 
-static void PreprocessMode(SupportedEffectConfig &supportedEffectConfig, MessageParcel &reply, int32_t i, int32_t j)
+static void PreprocessMode(SupportedEffectConfig& supportedEffectConfig, MessageParcel& reply, int32_t i, int32_t j)
 {
     reply.WriteString(supportedEffectConfig.preProcessNew.stream[i].streamEffectMode[j].mode);
     uint32_t countDev = supportedEffectConfig.preProcessNew.stream[i].streamEffectMode[j].devicePort.size();
@@ -856,7 +856,7 @@ static void PreprocessMode(SupportedEffectConfig &supportedEffectConfig, Message
         }
     }
 }
-static void PreprocessProcess(SupportedEffectConfig &supportedEffectConfig, MessageParcel &reply, int32_t i)
+static void PreprocessProcess(SupportedEffectConfig& supportedEffectConfig, MessageParcel& reply, int32_t i)
 {
     reply.WriteString(supportedEffectConfig.preProcessNew.stream[i].scene);
     uint32_t countMode = supportedEffectConfig.preProcessNew.stream[i].streamEffectMode.size();
@@ -867,7 +867,7 @@ static void PreprocessProcess(SupportedEffectConfig &supportedEffectConfig, Mess
         }
     }
 }
-static void PostprocessMode(SupportedEffectConfig &supportedEffectConfig, MessageParcel &reply, int32_t i, int32_t j)
+static void PostprocessMode(SupportedEffectConfig& supportedEffectConfig, MessageParcel& reply, int32_t i, int32_t j)
 {
     reply.WriteString(supportedEffectConfig.postProcessNew.stream[i].streamEffectMode[j].mode);
     uint32_t countDev = supportedEffectConfig.postProcessNew.stream[i].streamEffectMode[j].devicePort.size();
@@ -879,7 +879,7 @@ static void PostprocessMode(SupportedEffectConfig &supportedEffectConfig, Messag
         }
     }
 }
-static void PostprocessProcess(SupportedEffectConfig &supportedEffectConfig, MessageParcel &reply, int32_t i)
+static void PostprocessProcess(SupportedEffectConfig& supportedEffectConfig, MessageParcel& reply, int32_t i)
 {
     // i th stream
     reply.WriteString(supportedEffectConfig.postProcessNew.stream[i].scene);
@@ -892,7 +892,7 @@ static void PostprocessProcess(SupportedEffectConfig &supportedEffectConfig, Mes
     }
 }
 
-void AudioPolicyManagerStub::QueryEffectSceneModeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::QueryEffectSceneModeInternal(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t i;
     SupportedEffectConfig supportedEffectConfig;
@@ -923,7 +923,7 @@ void AudioPolicyManagerStub::QueryEffectSceneModeInternal(MessageParcel &data, M
     }
 }
 
-void AudioPolicyManagerStub::SetPlaybackCapturerFilterInfosInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetPlaybackCapturerFilterInfosInternal(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t maxUsageNum = 30;
     AudioPlaybackCaptureConfig config;
@@ -950,7 +950,7 @@ void AudioPolicyManagerStub::SetPlaybackCapturerFilterInfosInternal(MessageParce
     reply.WriteInt32(ret);
 }
 
-void AudioPolicyManagerStub::SetCaptureSilentStateInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetCaptureSilentStateInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool flag = data.ReadBool();
 
@@ -958,16 +958,16 @@ void AudioPolicyManagerStub::SetCaptureSilentStateInternal(MessageParcel &data, 
     reply.WriteInt32(ret);
 }
 
-void AudioPolicyManagerStub::GetHardwareOutputSamplingRateInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetHardwareOutputSamplingRateInternal(MessageParcel& data, MessageParcel& reply)
 {
     sptr<AudioDeviceDescriptor> audioDeviceDescriptor = AudioDeviceDescriptor::Unmarshalling(data);
     CHECK_AND_RETURN_LOG(audioDeviceDescriptor != nullptr, "Unmarshalling fail.");
 
-    int32_t result =  GetHardwareOutputSamplingRate(audioDeviceDescriptor);
+    int32_t result = GetHardwareOutputSamplingRate(audioDeviceDescriptor);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::GetAudioCapturerMicrophoneDescriptorsInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetAudioCapturerMicrophoneDescriptorsInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sessionId = data.ReadInt32();
     std::vector<sptr<MicrophoneDescriptor>> descs = GetAudioCapturerMicrophoneDescriptors(sessionId);
@@ -978,7 +978,7 @@ void AudioPolicyManagerStub::GetAudioCapturerMicrophoneDescriptorsInternal(Messa
     }
 }
 
-void AudioPolicyManagerStub::GetAvailableMicrophonesInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetAvailableMicrophonesInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::vector<sptr<MicrophoneDescriptor>> descs = GetAvailableMicrophones();
     int32_t size = static_cast<int32_t>(descs.size());
@@ -988,7 +988,7 @@ void AudioPolicyManagerStub::GetAvailableMicrophonesInternal(MessageParcel &data
     }
 }
 
-void AudioPolicyManagerStub::SetDeviceAbsVolumeSupportedInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetDeviceAbsVolumeSupportedInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::string macAddress = data.ReadString();
     bool support = data.ReadBool();
@@ -996,13 +996,13 @@ void AudioPolicyManagerStub::SetDeviceAbsVolumeSupportedInternal(MessageParcel &
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::IsAbsVolumeSceneInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsAbsVolumeSceneInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool result = IsAbsVolumeScene();
     reply.WriteBool(result);
 }
 
-void AudioPolicyManagerStub::SetA2dpDeviceVolumeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetA2dpDeviceVolumeInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::string macAddress = data.ReadString();
     int32_t volume = data.ReadInt32();
@@ -1011,9 +1011,9 @@ void AudioPolicyManagerStub::SetA2dpDeviceVolumeInternal(MessageParcel &data, Me
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::GetAvailableDevicesInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetAvailableDevicesInternal(MessageParcel& data, MessageParcel& reply)
 {
-    AudioDeviceUsage usage  = static_cast<AudioDeviceUsage>(data.ReadInt32());
+    AudioDeviceUsage usage = static_cast<AudioDeviceUsage>(data.ReadInt32());
     std::vector<std::unique_ptr<AudioDeviceDescriptor>> descs = GetAvailableDevices(usage);
     int32_t size = static_cast<int32_t>(descs.size());
     reply.WriteInt32(size);
@@ -1022,7 +1022,7 @@ void AudioPolicyManagerStub::GetAvailableDevicesInternal(MessageParcel &data, Me
     }
 }
 
-void AudioPolicyManagerStub::SetAvailableDeviceChangeCallbackInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetAvailableDeviceChangeCallbackInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t clientId = data.ReadInt32();
     AudioDeviceUsage usage = static_cast<AudioDeviceUsage>(data.ReadInt32());
@@ -1032,7 +1032,7 @@ void AudioPolicyManagerStub::SetAvailableDeviceChangeCallbackInternal(MessagePar
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::UnsetAvailableDeviceChangeCallbackInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::UnsetAvailableDeviceChangeCallbackInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t clientId = data.ReadInt32();
     AudioDeviceUsage usage = static_cast<AudioDeviceUsage>(data.ReadInt32());
@@ -1040,7 +1040,7 @@ void AudioPolicyManagerStub::UnsetAvailableDeviceChangeCallbackInternal(MessageP
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::ConfigDistributedRoutingRoleInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::ConfigDistributedRoutingRoleInternal(MessageParcel& data, MessageParcel& reply)
 {
     sptr<AudioDeviceDescriptor> descriptor = AudioDeviceDescriptor::Unmarshalling(data);
     CastType type = static_cast<CastType>(data.ReadInt32());
@@ -1048,7 +1048,7 @@ void AudioPolicyManagerStub::ConfigDistributedRoutingRoleInternal(MessageParcel 
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::SetDistributedRoutingRoleCallbackInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetDistributedRoutingRoleCallbackInternal(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     CHECK_AND_RETURN_LOG(object != nullptr, "SetDistributedRoutingRoleCallback obj is null");
@@ -1056,33 +1056,33 @@ void AudioPolicyManagerStub::SetDistributedRoutingRoleCallbackInternal(MessagePa
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::UnsetDistributedRoutingRoleCallbackInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::UnsetDistributedRoutingRoleCallbackInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = UnsetDistributedRoutingRoleCallback();
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::IsSpatializationEnabledInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsSpatializationEnabledInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool result = IsSpatializationEnabled();
     reply.WriteBool(result);
 }
 
-void AudioPolicyManagerStub::IsSpatializationEnabledForDeviceInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsSpatializationEnabledForDeviceInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::string address = data.ReadString();
     bool result = IsSpatializationEnabled(address);
     reply.WriteBool(result);
 }
 
-void AudioPolicyManagerStub::SetSpatializationEnabledInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetSpatializationEnabledInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool enable = data.ReadBool();
     int32_t result = SetSpatializationEnabled(enable);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::SetSpatializationEnabledForDeviceInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetSpatializationEnabledForDeviceInternal(MessageParcel& data, MessageParcel& reply)
 {
     sptr<AudioDeviceDescriptor> audioDeviceDescriptor = AudioDeviceDescriptor::Unmarshalling(data);
     CHECK_AND_RETURN_LOG(audioDeviceDescriptor != nullptr, "Unmarshalling fail.");
@@ -1091,27 +1091,27 @@ void AudioPolicyManagerStub::SetSpatializationEnabledForDeviceInternal(MessagePa
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::IsHeadTrackingEnabledInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsHeadTrackingEnabledInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool result = IsHeadTrackingEnabled();
     reply.WriteBool(result);
 }
 
-void AudioPolicyManagerStub::IsHeadTrackingEnabledForDeviceInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsHeadTrackingEnabledForDeviceInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::string address = data.ReadString();
     bool result = IsHeadTrackingEnabled(address);
     reply.WriteBool(result);
 }
 
-void AudioPolicyManagerStub::SetHeadTrackingEnabledInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetHeadTrackingEnabledInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool enable = data.ReadBool();
     int32_t result = SetHeadTrackingEnabled(enable);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::SetHeadTrackingEnabledForDeviceInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetHeadTrackingEnabledForDeviceInternal(MessageParcel& data, MessageParcel& reply)
 {
     sptr<AudioDeviceDescriptor> audioDeviceDescriptor = AudioDeviceDescriptor::Unmarshalling(data);
     CHECK_AND_RETURN_LOG(audioDeviceDescriptor != nullptr, "Unmarshalling fail.");
@@ -1120,7 +1120,7 @@ void AudioPolicyManagerStub::SetHeadTrackingEnabledForDeviceInternal(MessageParc
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::GetSpatializationStateInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetSpatializationStateInternal(MessageParcel& data, MessageParcel& reply)
 {
     StreamUsage streamUsage = static_cast<StreamUsage>(data.ReadInt32());
     AudioSpatializationState spatializationState = GetSpatializationState(streamUsage);
@@ -1128,33 +1128,33 @@ void AudioPolicyManagerStub::GetSpatializationStateInternal(MessageParcel &data,
     reply.WriteBool(spatializationState.headTrackingEnabled);
 }
 
-void AudioPolicyManagerStub::IsSpatializationSupportedInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsSpatializationSupportedInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool isSupported = IsSpatializationSupported();
     reply.WriteBool(isSupported);
 }
 
-void AudioPolicyManagerStub::IsSpatializationSupportedForDeviceInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsSpatializationSupportedForDeviceInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::string address = data.ReadString();
     bool result = IsSpatializationSupportedForDevice(address);
     reply.WriteBool(result);
 }
 
-void AudioPolicyManagerStub::IsHeadTrackingSupportedInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsHeadTrackingSupportedInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool isSupported = IsHeadTrackingSupported();
     reply.WriteBool(isSupported);
 }
 
-void AudioPolicyManagerStub::IsHeadTrackingSupportedForDeviceInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsHeadTrackingSupportedForDeviceInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::string address = data.ReadString();
     bool result = IsHeadTrackingSupportedForDevice(address);
     reply.WriteBool(result);
 }
 
-void AudioPolicyManagerStub::UpdateSpatialDeviceStateInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::UpdateSpatialDeviceStateInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioSpatialDeviceState audioSpatialDeviceState;
     audioSpatialDeviceState.address = data.ReadString();
@@ -1165,8 +1165,7 @@ void AudioPolicyManagerStub::UpdateSpatialDeviceStateInternal(MessageParcel &dat
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::RegisterSpatializationStateEventListenerInternal(MessageParcel &data,
-    MessageParcel &reply)
+void AudioPolicyManagerStub::RegisterSpatializationStateEventListenerInternal(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t sessionID = static_cast<uint32_t>(data.ReadInt32());
     StreamUsage streamUsage = static_cast<StreamUsage>(data.ReadInt32());
@@ -1176,15 +1175,15 @@ void AudioPolicyManagerStub::RegisterSpatializationStateEventListenerInternal(Me
     reply.WriteInt32(ret);
 }
 
-void AudioPolicyManagerStub::UnregisterSpatializationStateEventListenerInternal(MessageParcel &data,
-    MessageParcel &reply)
+void AudioPolicyManagerStub::UnregisterSpatializationStateEventListenerInternal(
+    MessageParcel& data, MessageParcel& reply)
 {
     uint32_t sessionID = static_cast<uint32_t>(data.ReadInt32());
     int32_t ret = UnregisterSpatializationStateEventListener(sessionID);
     reply.WriteInt32(ret);
 }
 
-void AudioPolicyManagerStub::RegisterPolicyCallbackClientInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::RegisterPolicyCallbackClientInternal(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     int32_t zoneID = data.ReadInt32();
@@ -1193,7 +1192,7 @@ void AudioPolicyManagerStub::RegisterPolicyCallbackClientInternal(MessageParcel 
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::ActivateAudioSessionInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::ActivateAudioSessionInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioSessionStrategy strategy;
     strategy.concurrencyMode = static_cast<AudioConcurrencyMode>(data.ReadInt32());
@@ -1201,26 +1200,26 @@ void AudioPolicyManagerStub::ActivateAudioSessionInternal(MessageParcel &data, M
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::DeactivateAudioSessionInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::DeactivateAudioSessionInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = DeactivateAudioSession();
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::IsAudioSessionActivatedInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsAudioSessionActivatedInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool result = IsAudioSessionActivated();
     reply.WriteBool(result);
 }
 
-void AudioPolicyManagerStub::CreateAudioInterruptZoneInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::CreateAudioInterruptZoneInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::set<int32_t> pids;
     int32_t zoneID = data.ReadInt32();
     int32_t pidsSize = data.ReadInt32();
     pidsSize = pidsSize > MAX_PID_COUNT ? MAX_PID_COUNT : pidsSize;
     if (pidsSize > 0) {
-        for (int32_t i = 0; i < pidsSize; i ++) {
+        for (int32_t i = 0; i < pidsSize; i++) {
             pids.insert(data.ReadInt32());
         }
     }
@@ -1228,14 +1227,14 @@ void AudioPolicyManagerStub::CreateAudioInterruptZoneInternal(MessageParcel &dat
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::AddAudioInterruptZonePidsInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::AddAudioInterruptZonePidsInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::set<int32_t> pids;
     int32_t zoneID = data.ReadInt32();
     int32_t pidsSize = data.ReadInt32();
     pidsSize = pidsSize > MAX_PID_COUNT ? MAX_PID_COUNT : pidsSize;
     if (pidsSize > 0) {
-        for (int32_t i = 0; i < pidsSize; i ++) {
+        for (int32_t i = 0; i < pidsSize; i++) {
             pids.insert(data.ReadInt32());
         }
     }
@@ -1243,14 +1242,14 @@ void AudioPolicyManagerStub::AddAudioInterruptZonePidsInternal(MessageParcel &da
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::RemoveAudioInterruptZonePidsInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::RemoveAudioInterruptZonePidsInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::set<int32_t> pids;
     int32_t zoneID = data.ReadInt32();
     int32_t pidsSize = data.ReadInt32();
     pidsSize = pidsSize > MAX_PID_COUNT ? MAX_PID_COUNT : pidsSize;
     if (pidsSize > 0) {
-        for (int32_t i = 0; i < pidsSize; i ++) {
+        for (int32_t i = 0; i < pidsSize; i++) {
             pids.insert(data.ReadInt32());
         }
     }
@@ -1258,14 +1257,14 @@ void AudioPolicyManagerStub::RemoveAudioInterruptZonePidsInternal(MessageParcel 
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::ReleaseAudioInterruptZoneInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::ReleaseAudioInterruptZoneInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t zoneID = data.ReadInt32();
     int32_t result = ReleaseAudioInterruptZone(zoneID);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::SetDefaultOutputDeviceInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetDefaultOutputDeviceInternal(MessageParcel& data, MessageParcel& reply)
 {
     DeviceType deviceType = static_cast<DeviceType>(data.ReadInt32());
     uint32_t sessionID = data.ReadUint32();
@@ -1276,7 +1275,7 @@ void AudioPolicyManagerStub::SetDefaultOutputDeviceInternal(MessageParcel &data,
 }
 
 int AudioPolicyManagerStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     CHECK_AND_RETURN_RET_LOG(data.ReadInterfaceToken() == GetDescriptor(), -1, "ReadInterfaceToken failed");
     Trace trace(code >= codeNums ? "invalid audio policy code" : g_audioPolicyCodeStrs[code]);
@@ -1288,7 +1287,7 @@ int AudioPolicyManagerStub::OnRemoteRequest(
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-void AudioPolicyManagerStub::SetCallDeviceActiveInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetCallDeviceActiveInternal(MessageParcel& data, MessageParcel& reply)
 {
     InternalDeviceType deviceType = static_cast<InternalDeviceType>(data.ReadInt32());
     bool active = data.ReadBool();
@@ -1297,13 +1296,13 @@ void AudioPolicyManagerStub::SetCallDeviceActiveInternal(MessageParcel &data, Me
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::GetActiveBluetoothDeviceInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetActiveBluetoothDeviceInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::unique_ptr<AudioDeviceDescriptor> desc = GetActiveBluetoothDevice();
     desc->Marshalling(reply);
 }
 
-void AudioPolicyManagerStub::GetConverterConfigInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetConverterConfigInternal(MessageParcel& data, MessageParcel& reply)
 {
     ConverterConfig result = GetConverterConfig();
     reply.WriteString(result.library.name);
@@ -1311,7 +1310,7 @@ void AudioPolicyManagerStub::GetConverterConfigInternal(MessageParcel &data, Mes
     reply.WriteUint64(result.outChannelLayout);
 }
 
-void AudioPolicyManagerStub::FetchOutputDeviceForTrackInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::FetchOutputDeviceForTrackInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioStreamChangeInfo streamChangeInfo = {};
     streamChangeInfo.audioRendererChangeInfo.Unmarshalling(data);
@@ -1319,73 +1318,73 @@ void AudioPolicyManagerStub::FetchOutputDeviceForTrackInternal(MessageParcel &da
     FetchOutputDeviceForTrack(streamChangeInfo, reason);
 }
 
-void AudioPolicyManagerStub::FetchInputDeviceForTrackInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::FetchInputDeviceForTrackInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioStreamChangeInfo streamChangeInfo = {};
     streamChangeInfo.audioCapturerChangeInfo.Unmarshalling(data);
     FetchInputDeviceForTrack(streamChangeInfo);
 }
 
-void AudioPolicyManagerStub::IsHighResolutionExistInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsHighResolutionExistInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool ret = IsHighResolutionExist();
     reply.WriteBool(ret);
 }
 
-void AudioPolicyManagerStub::SetHighResolutionExistInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetHighResolutionExistInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool highResExist = data.ReadBool();
     SetHighResolutionExist(highResExist);
 }
 
-void AudioPolicyManagerStub::GetSpatializationSceneTypeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetSpatializationSceneTypeInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioSpatializationSceneType spatializationSceneType = GetSpatializationSceneType();
     reply.WriteInt32(static_cast<int32_t>(spatializationSceneType));
 }
 
-void AudioPolicyManagerStub::SetSpatializationSceneTypeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetSpatializationSceneTypeInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioSpatializationSceneType spatializationSceneType = static_cast<AudioSpatializationSceneType>(data.ReadInt32());
     int32_t ret = SetSpatializationSceneType(spatializationSceneType);
     reply.WriteInt32(ret);
 }
 
-void AudioPolicyManagerStub::GetMaxAmplitudeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetMaxAmplitudeInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t deviceId = data.ReadInt32();
     float result = GetMaxAmplitude(deviceId);
     reply.WriteFloat(result);
 }
 
-void AudioPolicyManagerStub::IsHeadTrackingDataRequestedInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::IsHeadTrackingDataRequestedInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::string macAddress = data.ReadString();
     bool result = IsHeadTrackingDataRequested(macAddress);
     reply.WriteBool(result);
 }
 
-void AudioPolicyManagerStub::SetAudioDeviceRefinerCallbackInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetAudioDeviceRefinerCallbackInternal(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     int32_t result = SetAudioDeviceRefinerCallback(object);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::UnsetAudioDeviceRefinerCallbackInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::UnsetAudioDeviceRefinerCallbackInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = UnsetAudioDeviceRefinerCallback();
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::TriggerFetchDeviceInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::TriggerFetchDeviceInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioStreamDeviceChangeReasonExt reason(static_cast<AudioStreamDeviceChangeReasonExt::ExtEnum>(data.ReadInt32()));
     int32_t result = TriggerFetchDevice(reason);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::MoveToNewTypeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::MoveToNewTypeInternal(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t sessionId = data.ReadUint32();
     AudioPipeType pipeType = static_cast<AudioPipeType>(data.ReadInt32());
@@ -1393,13 +1392,13 @@ void AudioPolicyManagerStub::MoveToNewTypeInternal(MessageParcel &data, MessageP
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::DisableSafeMediaVolumeInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::DisableSafeMediaVolumeInternal(MessageParcel& data, MessageParcel& reply)
 {
     int32_t ret = DisableSafeMediaVolume();
     reply.WriteInt32(ret);
 }
 
-void AudioPolicyManagerStub::SetConcurrencyCallbackInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetConcurrencyCallbackInternal(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t sessionID = data.ReadUint32();
     sptr<IRemoteObject> object = data.ReadRemoteObject();
@@ -1408,21 +1407,21 @@ void AudioPolicyManagerStub::SetConcurrencyCallbackInternal(MessageParcel &data,
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::UnsetConcurrencyCallbackInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::UnsetConcurrencyCallbackInternal(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t sessionID = data.ReadUint32();
     int32_t result = UnsetAudioConcurrencyCallback(sessionID);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::ActivateAudioConcurrencyInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::ActivateAudioConcurrencyInternal(MessageParcel& data, MessageParcel& reply)
 {
     AudioPipeType pipeType = static_cast<AudioPipeType>(data.ReadInt32());
     int32_t result = ActivateAudioConcurrency(pipeType);
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::SetMicrophoneMutePersistentInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::SetMicrophoneMutePersistentInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool isMute = data.ReadBool();
     PolicyType type = static_cast<PolicyType>(data.ReadInt32());
@@ -1430,13 +1429,13 @@ void AudioPolicyManagerStub::SetMicrophoneMutePersistentInternal(MessageParcel &
     reply.WriteInt32(result);
 }
 
-void AudioPolicyManagerStub::GetMicrophoneMutePersistentInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::GetMicrophoneMutePersistentInternal(MessageParcel& data, MessageParcel& reply)
 {
     bool result = GetPersistentMicMuteState();
     reply.WriteBool(result);
 }
 
-void AudioPolicyManagerStub::InjectInterruptionInternal(MessageParcel &data, MessageParcel &reply)
+void AudioPolicyManagerStub::InjectInterruptionInternal(MessageParcel& data, MessageParcel& reply)
 {
     std::string networkId = data.ReadString();
     InterruptEvent event;
@@ -1447,5 +1446,5 @@ void AudioPolicyManagerStub::InjectInterruptionInternal(MessageParcel &data, Mes
     int32_t result = InjectInterruption(networkId, event);
     reply.WriteInt32(result);
 }
-} // namespace audio_policy
+} // namespace AudioStandard
 } // namespace OHOS

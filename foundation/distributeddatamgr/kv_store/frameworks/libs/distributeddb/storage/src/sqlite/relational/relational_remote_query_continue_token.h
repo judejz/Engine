@@ -23,23 +23,23 @@
 namespace DistributedDB {
 class RelationalRemoteQueryContinueToken {
 public:
-    RelationalRemoteQueryContinueToken(std::vector<std::string> &&colNames, std::vector<RelationalRowData *> &&data);
+    RelationalRemoteQueryContinueToken(std::vector<std::string>&& colNames, std::vector<RelationalRowData*>&& data);
     ~RelationalRemoteQueryContinueToken();
 
     // Check the magic number at the beginning and end of the RelationalRemoteQueryContinueToken.
     bool CheckValid() const;
 
     // if succeed, return E_UNFINISHED, E_OK; if error happened, return other errCode
-    int GetData(int packetSize, RelationalRowDataSet &dataSet);
+    int GetData(int packetSize, RelationalRowDataSet& dataSet);
 
 private:
-    static const unsigned int MAGIC_BEGIN = 0x600D0AC7;  // for token guard
-    static const unsigned int MAGIC_END = 0x0AC7600D;    // for token guard
+    static const unsigned int MAGIC_BEGIN = 0x600D0AC7; // for token guard
+    static const unsigned int MAGIC_END = 0x0AC7600D;   // for token guard
     unsigned int magicBegin_ = MAGIC_BEGIN;
     std::vector<std::string> colNames_;
-    std::vector<RelationalRowData *> data_;
+    std::vector<RelationalRowData*> data_;
     unsigned int magicEnd_ = MAGIC_END;
 };
-}  // namespace DistributedDB
-#endif  // RELATIONAL_STORE
-#endif  // RELATIONAL_REMOTE_QUERY_CONTINUE_TOKEN_H
+} // namespace DistributedDB
+#endif // RELATIONAL_STORE
+#endif // RELATIONAL_REMOTE_QUERY_CONTINUE_TOKEN_H

@@ -27,57 +27,56 @@ namespace OHOS::DistributedRdb {
 class RdbServiceProxy : public IRemoteProxy<IRdbService> {
 public:
     struct ObserverParam {
-        RdbStoreObserver *observer = nullptr;
+        RdbStoreObserver* observer = nullptr;
         std::string bundleName;
-        SubscribeOption subscribeOption{ SubscribeMode::REMOTE };
+        SubscribeOption subscribeOption { SubscribeMode::REMOTE };
     };
     using Observers = ConcurrentMap<std::string, std::list<ObserverParam>>;
     explicit RdbServiceProxy(const sptr<IRemoteObject>& object);
 
     std::string ObtainDistributedTableName(const std::string& device, const std::string& table) override;
 
-    int32_t InitNotifier(const RdbSyncerParam &param);
+    int32_t InitNotifier(const RdbSyncerParam& param);
 
-    int32_t InitNotifier(const RdbSyncerParam &param, sptr<IRemoteObject> notifier) override;
+    int32_t InitNotifier(const RdbSyncerParam& param, sptr<IRemoteObject> notifier) override;
 
-    int32_t SetDistributedTables(const RdbSyncerParam &param, const std::vector<std::string> &tables,
-        const std::vector<Reference> &references, int32_t type = DISTRIBUTED_DEVICE) override;
+    int32_t SetDistributedTables(const RdbSyncerParam& param, const std::vector<std::string>& tables,
+        const std::vector<Reference>& references, int32_t type = DISTRIBUTED_DEVICE) override;
 
-    int32_t Sync(const RdbSyncerParam& param, const Option& option,
-                 const PredicatesMemo& predicates, const AsyncDetail &async) override;
+    int32_t Sync(const RdbSyncerParam& param, const Option& option, const PredicatesMemo& predicates,
+        const AsyncDetail& async) override;
 
-    int32_t Subscribe(const RdbSyncerParam& param, const SubscribeOption& option,
-                      RdbStoreObserver *observer) override;
+    int32_t Subscribe(const RdbSyncerParam& param, const SubscribeOption& option, RdbStoreObserver* observer) override;
 
-    int32_t UnSubscribe(const RdbSyncerParam& param, const SubscribeOption& option,
-                        RdbStoreObserver *observer) override;
+    int32_t UnSubscribe(
+        const RdbSyncerParam& param, const SubscribeOption& option, RdbStoreObserver* observer) override;
 
     int32_t RegisterAutoSyncCallback(
-        const RdbSyncerParam &param, std::shared_ptr<DetailProgressObserver> observer) override;
+        const RdbSyncerParam& param, std::shared_ptr<DetailProgressObserver> observer) override;
 
     int32_t UnregisterAutoSyncCallback(
-        const RdbSyncerParam &param, std::shared_ptr<DetailProgressObserver> observer) override;
+        const RdbSyncerParam& param, std::shared_ptr<DetailProgressObserver> observer) override;
 
-    std::pair<int32_t, std::shared_ptr<ResultSet>> RemoteQuery(const RdbSyncerParam &param, const std::string &device,
-        const std::string &sql, const std::vector<std::string> &selectionArgs) override;
+    std::pair<int32_t, std::shared_ptr<ResultSet>> RemoteQuery(const RdbSyncerParam& param, const std::string& device,
+        const std::string& sql, const std::vector<std::string>& selectionArgs) override;
 
     Observers ExportObservers();
 
-    void ImportObservers(Observers &observers);
+    void ImportObservers(Observers& observers);
 
-    int32_t BeforeOpen(RdbSyncerParam &param) override;
+    int32_t BeforeOpen(RdbSyncerParam& param) override;
 
-    int32_t AfterOpen(const RdbSyncerParam &param) override;
+    int32_t AfterOpen(const RdbSyncerParam& param) override;
 
-    int32_t Delete(const RdbSyncerParam &param) override;
+    int32_t Delete(const RdbSyncerParam& param) override;
 
-    int32_t NotifyDataChange(const RdbSyncerParam& param, const RdbChangedData &clientChangedData,
-        const RdbNotifyConfig &rdbNotifyConfig) override;
+    int32_t NotifyDataChange(const RdbSyncerParam& param, const RdbChangedData& clientChangedData,
+        const RdbNotifyConfig& rdbNotifyConfig) override;
 
     int32_t SetSearchable(const RdbSyncerParam& param, bool isSearchable) override;
 
-    std::pair<int32_t, std::shared_ptr<ResultSet>> QuerySharingResource(const RdbSyncerParam &param,
-        const PredicatesMemo &predicates, const std::vector<std::string> &columns) override;
+    std::pair<int32_t, std::shared_ptr<ResultSet>> QuerySharingResource(const RdbSyncerParam& param,
+        const PredicatesMemo& predicates, const std::vector<std::string>& columns) override;
 
     int32_t Disable(const RdbSyncerParam& param) override;
 
@@ -87,39 +86,39 @@ public:
 
     int32_t UnlockCloudContainer(const RdbSyncerParam& param) override;
 
-    int32_t GetPassword(const RdbSyncerParam& param, std::vector<uint8_t> &key) override;
+    int32_t GetPassword(const RdbSyncerParam& param, std::vector<uint8_t>& key) override;
 
 private:
     using ChangeInfo = RdbStoreObserver::ChangeInfo;
     using PrimaryFields = RdbStoreObserver::PrimaryFields;
     using SyncCallbacks = ConcurrentMap<uint32_t, AsyncDetail>;
     using SyncObservers = ConcurrentMap<std::string, std::list<std::shared_ptr<DetailProgressObserver>>>;
-    std::pair<int32_t, Details> DoSync(const RdbSyncerParam &param, const Option &option,
-        const PredicatesMemo &predicates);
+    std::pair<int32_t, Details> DoSync(
+        const RdbSyncerParam& param, const Option& option, const PredicatesMemo& predicates);
 
-    int32_t DoAsync(const RdbSyncerParam &param, const Option &option, const PredicatesMemo &predicates);
+    int32_t DoAsync(const RdbSyncerParam& param, const Option& option, const PredicatesMemo& predicates);
 
-    int32_t DoSync(const RdbSyncerParam &param, const Option &option, const PredicatesMemo &predicates,
-        const AsyncDetail &async);
+    int32_t DoSync(
+        const RdbSyncerParam& param, const Option& option, const PredicatesMemo& predicates, const AsyncDetail& async);
 
-    int32_t DoAsync(const RdbSyncerParam &param, const Option &option, const PredicatesMemo &predicates,
-        const AsyncDetail &async);
+    int32_t DoAsync(
+        const RdbSyncerParam& param, const Option& option, const PredicatesMemo& predicates, const AsyncDetail& async);
 
-    int32_t DoSubscribe(const RdbSyncerParam& param, const SubscribeOption &option);
+    int32_t DoSubscribe(const RdbSyncerParam& param, const SubscribeOption& option);
 
     int32_t DoUnSubscribe(const RdbSyncerParam& param);
-	
-    int32_t DoRegister(const RdbSyncerParam &param);
-	
-    int32_t DoUnRegister(const RdbSyncerParam &param);
+
+    int32_t DoRegister(const RdbSyncerParam& param);
+
+    int32_t DoUnRegister(const RdbSyncerParam& param);
 
     uint32_t GetSeqNum();
 
-    void OnSyncComplete(uint32_t seqNum, Details &&result);
+    void OnSyncComplete(uint32_t seqNum, Details&& result);
 
-    void OnSyncComplete(const std::string &storeName, Details &&result);
+    void OnSyncComplete(const std::string& storeName, Details&& result);
 
-    void OnDataChange(const Origin &origin, const PrimaryFields &primaries, ChangeInfo &&changeInfo);
+    void OnDataChange(const Origin& origin, const PrimaryFields& primaries, ChangeInfo&& changeInfo);
 
     static std::string RemoveSuffix(const std::string& name);
 

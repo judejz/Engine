@@ -65,10 +65,10 @@ const std::string HEVC_LIB_PATH = std::string(AV_CODEC_PATH) + "/libav_codec_hev
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_001, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_M4A;
     int32_t fd = -1;
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_EQ(nullptr, handle);
 
     fd = muxerDemo->GetErrorFd();
@@ -89,10 +89,10 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_001
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_002, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_DEFAULT;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
     muxerDemo->NativeDestroy(handle);
     handle = nullptr;
@@ -120,10 +120,10 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_002
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_003, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     int32_t rotation;
@@ -164,15 +164,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_003
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_004, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -207,15 +207,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_004
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_005, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -267,15 +267,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_005
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_006, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -327,15 +327,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_006
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_007, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_VIDEO_AVC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, VIDEO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -374,15 +374,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_007
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_008, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_VIDEO_AVC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, 524569);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -435,15 +435,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_008
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_009, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_VIDEO_AVC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, 524569);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -496,13 +496,13 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_009
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_010, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, "aaaaa", "bbbbb");
 
     int32_t trackId;
@@ -523,15 +523,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_010
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_011, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -548,7 +548,7 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_011
     ret = muxerDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    OH_AVMemory *avMemBuffer = OH_AVMemory_Create(INFO_SIZE);
+    OH_AVMemory* avMemBuffer = OH_AVMemory_Create(INFO_SIZE);
 
     OH_AVCodecBufferAttr info;
     info.pts = 0;
@@ -577,15 +577,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_011
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_012, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -602,7 +602,7 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_012
     ret = muxerDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    OH_AVMemory *avMemBuffer = OH_AVMemory_Create(INFO_SIZE);
+    OH_AVMemory* avMemBuffer = OH_AVMemory_Create(INFO_SIZE);
 
     OH_AVCodecBufferAttr info;
     info.pts = 0;
@@ -631,15 +631,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_012
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_013, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -656,7 +656,7 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_013
     ret = muxerDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    OH_AVMemory *avMemBuffer = OH_AVMemory_Create(INFO_SIZE);
+    OH_AVMemory* avMemBuffer = OH_AVMemory_Create(INFO_SIZE);
 
     OH_AVCodecBufferAttr info;
     info.pts = 0;
@@ -685,15 +685,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_013
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_014, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -710,7 +710,7 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_014
     ret = muxerDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    OH_AVMemory *avMemBuffer = OH_AVMemory_Create(INFO_SIZE);
+    OH_AVMemory* avMemBuffer = OH_AVMemory_Create(INFO_SIZE);
 
     OH_AVCodecBufferAttr info;
     info.pts = 0;
@@ -739,15 +739,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_014
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_015, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -764,7 +764,7 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_015
     ret = muxerDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    OH_AVMemory *avMemBuffer = OH_AVMemory_Create(INFO_SIZE);
+    OH_AVMemory* avMemBuffer = OH_AVMemory_Create(INFO_SIZE);
 
     OH_AVCodecBufferAttr info;
     info.pts = 0;
@@ -793,15 +793,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_015
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_016, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -818,7 +818,7 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_016
     ret = muxerDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    OH_AVMemory *avMemBuffer = OH_AVMemory_Create(10);
+    OH_AVMemory* avMemBuffer = OH_AVMemory_Create(10);
 
     OH_AVCodecBufferAttr info;
     info.pts = 0;
@@ -847,13 +847,13 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_017
         std::cout << "the hevc of mimetype is not supported" << std::endl;
         return;
     }
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
     uint8_t a[CODEC_CONFIG];
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_VIDEO_HEVC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, 524569);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -861,10 +861,9 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_017
     OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_HEIGHT, HEIGHT);
     OH_AVFormat_SetDoubleValue(trackFormat, OH_MD_KEY_FRAME_RATE, FRAME_RATE);
     OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_COLOR_PRIMARIES, OH_ColorPrimary::COLOR_PRIMARY_BT709);
-    OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_TRANSFER_CHARACTERISTICS,
-        OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709);
-    OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_MATRIX_COEFFICIENTS,
-        OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709);
+    OH_AVFormat_SetIntValue(
+        trackFormat, OH_MD_KEY_TRANSFER_CHARACTERISTICS, OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709);
+    OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_MATRIX_COEFFICIENTS, OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709);
     OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_RANGE_FLAG, 0);
     OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_VIDEO_IS_HDR_VIVID, 1);
     int32_t trackId;
@@ -878,13 +877,12 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_017
     OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_TRANSFER_CHARACTERISTICS, 0);
     ret = muxerDemo->NativeAddTrack(handle, &trackId, trackFormat);
     ASSERT_NE(AV_ERR_OK, ret);
-    OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_TRANSFER_CHARACTERISTICS,
-        OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709);
+    OH_AVFormat_SetIntValue(
+        trackFormat, OH_MD_KEY_TRANSFER_CHARACTERISTICS, OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709);
     OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_MATRIX_COEFFICIENTS, 3);
     ret = muxerDemo->NativeAddTrack(handle, &trackId, trackFormat);
     ASSERT_NE(AV_ERR_OK, ret);
-    OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_MATRIX_COEFFICIENTS,
-        OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709);
+    OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_MATRIX_COEFFICIENTS, OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709);
     OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_VIDEO_IS_HDR_VIVID, 0);
     ret = muxerDemo->NativeAddTrack(handle, &trackId, trackFormat);
     ASSERT_EQ(AV_ERR_OK, ret);
@@ -893,7 +891,6 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_017
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_018
  * @tc.name      : OH_AVMuxer_WriteSampleBuffer - trackIndex check
@@ -901,15 +898,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_017
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_018, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -925,7 +922,7 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_018
     ret = muxerDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    OH_AVBuffer *avBuffer = OH_AVBuffer_Create(INFO_SIZE);
+    OH_AVBuffer* avBuffer = OH_AVBuffer_Create(INFO_SIZE);
 
     OH_AVCodecBufferAttr info;
     info.pts = 0;
@@ -954,15 +951,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_018
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_019, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -978,7 +975,7 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_019
     ret = muxerDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    OH_AVBuffer *avBuffer = OH_AVBuffer_Create(INFO_SIZE);
+    OH_AVBuffer* avBuffer = OH_AVBuffer_Create(INFO_SIZE);
 
     OH_AVCodecBufferAttr info;
     info.pts = 0;
@@ -1008,15 +1005,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_019
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_020, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -1032,7 +1029,7 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_020
     ret = muxerDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    OH_AVBuffer *avBuffer = OH_AVBuffer_Create(INFO_SIZE);
+    OH_AVBuffer* avBuffer = OH_AVBuffer_Create(INFO_SIZE);
 
     OH_AVCodecBufferAttr info;
     info.pts = 0;
@@ -1062,15 +1059,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_020
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_021, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -1086,7 +1083,7 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_021
     ret = muxerDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    OH_AVBuffer *avBuffer = OH_AVBuffer_Create(INFO_SIZE);
+    OH_AVBuffer* avBuffer = OH_AVBuffer_Create(INFO_SIZE);
 
     OH_AVCodecBufferAttr info;
     info.pts = 0;
@@ -1116,15 +1113,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_021
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_022, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -1140,7 +1137,7 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_022
     ret = muxerDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    OH_AVBuffer *avBuffer = OH_AVBuffer_Create(INFO_SIZE);
+    OH_AVBuffer* avBuffer = OH_AVBuffer_Create(INFO_SIZE);
 
     OH_AVCodecBufferAttr info;
     info.pts = 0;
@@ -1170,15 +1167,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_022
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_025, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MP3;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_MPEG);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -1194,7 +1191,7 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_025
     ret = muxerDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    OH_AVBuffer *avBuffer = OH_AVBuffer_Create(INFO_SIZE);
+    OH_AVBuffer* avBuffer = OH_AVBuffer_Create(INFO_SIZE);
 
     OH_AVCodecBufferAttr info;
     info.pts = 0;
@@ -1219,15 +1216,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_025
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_023, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
     uint8_t a[CODEC_CONFIG];
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC);
     OH_AVFormat_SetLongValue(trackFormat, OH_MD_KEY_BITRATE, AUDIO_BITRATE);
     OH_AVFormat_SetBuffer(trackFormat, OH_MD_KEY_CODEC_CONFIG, a, CODEC_CONFIG);
@@ -1243,7 +1240,7 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_023
     ret = muxerDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    OH_AVBuffer *avBuffer = OH_AVBuffer_Create(0x10);
+    OH_AVBuffer* avBuffer = OH_AVBuffer_Create(0x10);
 
     OH_AVCodecBufferAttr info;
     info.pts = 0;
@@ -1268,15 +1265,15 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_023
  */
 HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_024, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_AMR;
     int32_t fd = muxerDemo->GetFdByMode(format);
-    OH_AVMuxer *handle = muxerDemo->NativeCreate(fd, format);
+    OH_AVMuxer* handle = muxerDemo->NativeCreate(fd, format);
     ASSERT_NE(nullptr, handle);
 
-    OH_AVFormat *trackFormat = OH_AVFormat_Create();
+    OH_AVFormat* trackFormat = OH_AVFormat_Create();
     OH_AVFormat_SetStringValue(trackFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB);
-    OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_AUD_CHANNEL_COUNT, 1); // 1 audio channel, mono
+    OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_AUD_CHANNEL_COUNT, 1);  // 1 audio channel, mono
     OH_AVFormat_SetIntValue(trackFormat, OH_MD_KEY_AUD_SAMPLE_RATE, 8000); // 8000: 8khz sample rate
 
     int32_t trackId;
@@ -1287,7 +1284,7 @@ HWTEST_F(NativeAVMuxerParamCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_PARAM_CHECK_024
     ret = muxerDemo->NativeStart(handle);
     ASSERT_EQ(AV_ERR_OK, ret);
 
-    OH_AVBuffer *avBuffer = OH_AVBuffer_Create(INFO_SIZE);
+    OH_AVBuffer* avBuffer = OH_AVBuffer_Create(INFO_SIZE);
 
     OH_AVCodecBufferAttr info;
     info.pts = 0;

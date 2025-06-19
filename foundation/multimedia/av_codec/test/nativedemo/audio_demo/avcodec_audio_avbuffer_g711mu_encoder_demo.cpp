@@ -38,11 +38,11 @@ constexpr uint32_t CHANNEL_COUNT = 1;
 constexpr uint32_t SAMPLE_RATE = 8000;
 constexpr uint32_t FRAME_DURATION_US = 33000;
 constexpr int32_t SAMPLE_FORMAT = AudioSampleFormat::SAMPLE_S16LE;
-constexpr int32_t INPUT_FRAME_BYTES = 320;  // 20ms
+constexpr int32_t INPUT_FRAME_BYTES = 320; // 20ms
 
 constexpr string_view INPUT_FILE_PATH = "/data/test/media/g711mu_8kHz_10s.pcm";
 constexpr string_view OUTPUT_FILE_PATH = "/data/test/media/g711mu_8kHz_10s_afterEncode.raw";
-}  // namespace
+} // namespace
 
 static void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
@@ -60,7 +60,7 @@ static void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* 
     cout << "OnOutputFormatChanged received" << endl;
 }
 
-static void OnInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+static void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
     (void)codec;
     AEncSignal* signal = static_cast<AEncSignal*>(userData);
@@ -70,7 +70,7 @@ static void OnInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffe
     signal->inCond_.notify_all();
 }
 
-static void OnOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+static void OnOutputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
     (void)codec;
     AEncSignal* signal = static_cast<AEncSignal*>(userData);
@@ -112,11 +112,8 @@ void AEncAvbufferG711muDemo::RunCase()
     OH_AVFormat_GetLongValue(fmt, MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT.data(), &channelLayout);
     OH_AVFormat_GetIntValue(fmt, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLES_PER_FRAME.data(), &frameSize);
     std::cout << "GetOutputDescription "
-              << "channels: " << channels
-              << ", sampleRate: " << sampleRate
-              << ", bitRate: " << bitRate
-              << ", sampleFormat: " << sampleFormat
-              << ", channelLayout: " << channelLayout
+              << "channels: " << channels << ", sampleRate: " << sampleRate << ", bitRate: " << bitRate
+              << ", sampleFormat: " << sampleFormat << ", channelLayout: " << channelLayout
               << ", frameSize: " << frameSize << std::endl;
 
     DEMO_CHECK_AND_RETURN_LOG(Start() == AVCS_ERR_OK, "Fatal: Start fail");
@@ -143,7 +140,7 @@ int32_t AEncAvbufferG711muDemo::GetFileSize(const std::string& filePath)
         return -1;
     }
 
-    std::streampos fileSize = file.tellg();  // 获取文件大小
+    std::streampos fileSize = file.tellg(); // 获取文件大小
     file.close();
 
     return (int32_t)fileSize;
@@ -173,14 +170,14 @@ int32_t AEncAvbufferG711muDemo::CreateEnc()
     signal_ = new AEncSignal();
     DEMO_CHECK_AND_RETURN_RET_LOG(signal_ != nullptr, AVCS_ERR_UNKNOWN, "Fatal: No memory");
 
-    cb_ = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable};
+    cb_ = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable };
     int32_t ret = OH_AudioCodec_RegisterCallback(audioEnc_, cb_, signal_);
     DEMO_CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "Fatal: SetCallback fail");
 
     return AVCS_ERR_OK;
 }
 
-int32_t AEncAvbufferG711muDemo::Configure(OH_AVFormat *format)
+int32_t AEncAvbufferG711muDemo::Configure(OH_AVFormat* format)
 {
     return OH_AudioCodec_Configure(audioEnc_, format);
 }
@@ -367,11 +364,11 @@ void AEncAvbufferG711muDemo::OutputFunc()
         }
         if (avBuffer != nullptr) {
             cout << "OutputFunc write index:" << index << ", size:" << avBuffer->buffer_->memory_->GetSize() << endl;
-            outputFile_->write(reinterpret_cast<char*>(OH_AVBuffer_GetAddr(avBuffer)),
-                avBuffer->buffer_->memory_->GetSize());
+            outputFile_->write(
+                reinterpret_cast<char*>(OH_AVBuffer_GetAddr(avBuffer)), avBuffer->buffer_->memory_->GetSize());
         }
-        if (avBuffer != nullptr && (avBuffer->buffer_->flag_ == AVCODEC_BUFFER_FLAGS_EOS ||
-            avBuffer->buffer_->memory_->GetSize() == 0)) {
+        if (avBuffer != nullptr &&
+            (avBuffer->buffer_->flag_ == AVCODEC_BUFFER_FLAGS_EOS || avBuffer->buffer_->memory_->GetSize() == 0)) {
             cout << "encode eos" << endl;
             isRunning_.store(false);
             signal_->startCond_.notify_all();

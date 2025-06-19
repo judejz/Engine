@@ -33,13 +33,13 @@ namespace NativePreferences {
 std::map<std::string, std::pair<std::shared_ptr<Preferences>, bool>> PreferencesHelper::prefsCache_;
 std::mutex PreferencesHelper::prefsCacheMutex_;
 
-static bool IsFileExist(const std::string &path)
+static bool IsFileExist(const std::string& path)
 {
     struct stat buffer;
     return (stat(path.c_str(), &buffer) == 0);
 }
 
-static int RemoveEnhanceDbFileIfNeed(const std::string &filePath)
+static int RemoveEnhanceDbFileIfNeed(const std::string& filePath)
 {
     std::string dbFilePath = filePath + ".db";
     if (IsFileExist(dbFilePath) && std::remove(dbFilePath.c_str()) != 0) {
@@ -80,7 +80,7 @@ static int RemoveEnhanceDbFileIfNeed(const std::string &filePath)
     return E_OK;
 }
 
-std::string PreferencesHelper::GetRealPath(const std::string &path, int &errorCode)
+std::string PreferencesHelper::GetRealPath(const std::string& path, int& errorCode)
 {
     if (path.empty()) {
         LOG_ERROR("The path can not be empty.");
@@ -128,18 +128,18 @@ std::string PreferencesHelper::GetRealPath(const std::string &path, int &errorCo
 }
 
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
-static bool IsUseEnhanceDb(const Options &options)
+static bool IsUseEnhanceDb(const Options& options)
 {
     if (IsFileExist(options.filePath)) {
         return false;
     }
     bool bundleCheck = (options.bundleName.find("uttest") != std::string::npos ||
-        options.bundleName.find("alipay") != std::string::npos ||
-        options.bundleName.find("com.jd.") != std::string::npos ||
-        options.bundleName.find("cmblife") != std::string::npos ||
-        options.bundleName.find("os.mms") != std::string::npos ||
-        options.bundleName.find("os.ouc") != std::string::npos ||
-        options.bundleName.find("meetimeservice") != std::string::npos);
+                        options.bundleName.find("alipay") != std::string::npos ||
+                        options.bundleName.find("com.jd.") != std::string::npos ||
+                        options.bundleName.find("cmblife") != std::string::npos ||
+                        options.bundleName.find("os.mms") != std::string::npos ||
+                        options.bundleName.find("os.ouc") != std::string::npos ||
+                        options.bundleName.find("meetimeservice") != std::string::npos);
     if (!bundleCheck) {
         return false;
     }
@@ -148,7 +148,7 @@ static bool IsUseEnhanceDb(const Options &options)
 }
 #endif
 
-std::shared_ptr<Preferences> PreferencesHelper::GetPreferences(const Options &options, int &errCode)
+std::shared_ptr<Preferences> PreferencesHelper::GetPreferences(const Options& options, int& errCode)
 {
     std::string realPath = GetRealPath(options.filePath, errCode);
     if (realPath == "" || errCode != E_OK) {
@@ -167,10 +167,10 @@ std::shared_ptr<Preferences> PreferencesHelper::GetPreferences(const Options &op
         prefsCache_.erase(it);
     }
 
-    const_cast<Options &>(options).filePath = realPath;
+    const_cast<Options&>(options).filePath = realPath;
     std::shared_ptr<Preferences> pref = nullptr;
     bool isEnhancePreferences = false;
-#if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(ANDROID_PLATFORM) &&!defined(IOS_PLATFORM)
+#if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
     if (IsUseEnhanceDb(options)) {
         LOG_DEBUG("PreferencesHelper::GetPreferences using enhance db.");
         pref = PreferencesEnhanceImpl::GetPreferences(options);
@@ -187,11 +187,11 @@ std::shared_ptr<Preferences> PreferencesHelper::GetPreferences(const Options &op
     if (errCode != E_OK) {
         return nullptr;
     }
-    prefsCache_.insert({realPath, {pref, isEnhancePreferences}});
+    prefsCache_.insert({ realPath, { pref, isEnhancePreferences } });
     return pref;
 }
 
-int PreferencesHelper::DeletePreferences(const std::string &path)
+int PreferencesHelper::DeletePreferences(const std::string& path)
 {
     int errCode = E_OK;
     std::string realPath = GetRealPath(path, errCode);
@@ -245,7 +245,7 @@ int PreferencesHelper::DeletePreferences(const std::string &path)
     return E_OK;
 }
 
-int PreferencesHelper::RemovePreferencesFromCache(const std::string &path)
+int PreferencesHelper::RemovePreferencesFromCache(const std::string& path)
 {
     int errCode = E_OK;
     std::string realPath = GetRealPath(path, errCode);

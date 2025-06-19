@@ -19,10 +19,9 @@
 
 namespace OHOS {
 namespace DrmStandard {
-MediaDecryptModuleServiceProxy::MediaDecryptModuleServiceProxy(const sptr<IRemoteObject> &impl)
+MediaDecryptModuleServiceProxy::MediaDecryptModuleServiceProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IMediaDecryptModuleService>(impl)
-{
-}
+{}
 
 int32_t MediaDecryptModuleServiceProxy::Release()
 {
@@ -44,7 +43,7 @@ int32_t MediaDecryptModuleServiceProxy::Release()
     return ret;
 }
 
-int32_t MediaDecryptModuleServiceProxy::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t MediaDecryptModuleServiceProxy::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     DRM_INFO_LOG("SetListenerObject enter.");
     MessageParcel data;
@@ -61,8 +60,8 @@ int32_t MediaDecryptModuleServiceProxy::SetListenerObject(const sptr<IRemoteObje
     return reply.ReadInt32();
 }
 
-int32_t MediaDecryptModuleServiceProxy::ProcessDrmBuffer(MessageParcel &data,
-    IMediaDecryptModuleService::DrmBuffer &srcBuffer, IMediaDecryptModuleService::DrmBuffer &dstBuffer)
+int32_t MediaDecryptModuleServiceProxy::ProcessDrmBuffer(MessageParcel& data,
+    IMediaDecryptModuleService::DrmBuffer& srcBuffer, IMediaDecryptModuleService::DrmBuffer& dstBuffer)
 {
     DRM_CHECK_AND_RETURN_RET_LOG(data.WriteUint32(srcBuffer.bufferType), IPC_PROXY_ERR,
         "MediaDecryptModuleServiceProxy DecryptMediaData Write srcBuffer.bufferType failed.");
@@ -97,8 +96,8 @@ int32_t MediaDecryptModuleServiceProxy::ProcessDrmBuffer(MessageParcel &data,
 }
 
 int32_t MediaDecryptModuleServiceProxy::DecryptMediaData(bool secureDecodrtState,
-    IMediaDecryptModuleService::CryptInfo &cryptInfo, IMediaDecryptModuleService::DrmBuffer &srcBuffer,
-    IMediaDecryptModuleService::DrmBuffer &dstBuffer)
+    IMediaDecryptModuleService::CryptInfo& cryptInfo, IMediaDecryptModuleService::DrmBuffer& srcBuffer,
+    IMediaDecryptModuleService::DrmBuffer& dstBuffer)
 {
     DRM_INFO_LOG("DecryptMediaData enter.");
     MessageParcel data;
@@ -116,8 +115,8 @@ int32_t MediaDecryptModuleServiceProxy::DecryptMediaData(bool secureDecodrtState
 
     DRM_CHECK_AND_RETURN_RET_LOG(data.WriteUint32(cryptInfo.keyId.size()), IPC_PROXY_ERR,
         "MediaDecryptModuleServiceProxy DecryptMediaData Write cryptInfo.keyId size failed.");
-    DRM_CHECK_AND_RETURN_RET_LOG(cryptInfo.keyId.size() <= KEYID_MAX_LEN, DRM_MEMORY_ERROR,
-        "The size of keyId is too large.");
+    DRM_CHECK_AND_RETURN_RET_LOG(
+        cryptInfo.keyId.size() <= KEYID_MAX_LEN, DRM_MEMORY_ERROR, "The size of keyId is too large.");
     if (cryptInfo.keyId.size() != 0) {
         DRM_CHECK_AND_RETURN_RET_LOG(data.WriteBuffer(cryptInfo.keyId.data(), cryptInfo.keyId.size()), IPC_PROXY_ERR,
             "MediaDecryptModuleServiceProxy DecryptMediaData Write cryptInfo.keyId failed.");
@@ -156,5 +155,5 @@ int32_t MediaDecryptModuleServiceProxy::DecryptMediaData(bool secureDecodrtState
         "MediaDecryptModuleServiceProxy DecryptMediaData failed, errcode: %{public}d", ret);
     return ret;
 }
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS

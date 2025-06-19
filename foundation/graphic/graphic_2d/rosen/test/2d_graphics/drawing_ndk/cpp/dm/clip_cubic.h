@@ -23,6 +23,7 @@ class ClipCubic : public TestBase {
 public:
     ClipCubic();
     ~ClipCubic() override {};
+
 protected:
     void OnTestFunction(OH_Drawing_Canvas* canvas) override;
 };

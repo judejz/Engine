@@ -126,8 +126,7 @@ void ListEventHub::HandleOnItemDragStart(const GestureEvent& info)
             },
             TaskExecutor::TaskType::UI, "ArkUIListItemDragStart");
     };
-    NG::ComponentSnapshot::Create(customNode, std::move(callback), true,
-        SnapshotParam(CREATE_PIXELMAP_TIME));
+    NG::ComponentSnapshot::Create(customNode, std::move(callback), true, SnapshotParam(CREATE_PIXELMAP_TIME));
 #else
     DragDropInfo dragDropInfo;
     dragDropInfo.customNode = customNode;

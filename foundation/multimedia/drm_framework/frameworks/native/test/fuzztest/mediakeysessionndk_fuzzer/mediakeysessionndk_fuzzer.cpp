@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include <string>
 #include <refbase.h>
 #include <securec.h>
@@ -58,24 +57,24 @@ const int32_t STEP_ONE = 1;
 const int32_t STEP_TWO = 2;
 const int32_t STEP_THREE = 3;
 const int32_t STEP_FOUR = 4;
-}
+} // namespace
 namespace OHOS {
 namespace DrmStandard {
 
-Drm_ErrCode TestSessoinEventCallBack(DRM_EventType eventType, unsigned char *info, int32_t infoLen, char *extra)
+Drm_ErrCode TestSessoinEventCallBack(DRM_EventType eventType, unsigned char* info, int32_t infoLen, char* extra)
 {
     DRM_INFO_LOG("TestSessoinEventCallBack ok");
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode TestSessoinKeyChangeCallBack(DRM_KeysInfo *keysInfo, bool hasNewGoodKeys)
+Drm_ErrCode TestSessoinKeyChangeCallBack(DRM_KeysInfo* keysInfo, bool hasNewGoodKeys)
 {
     DRM_INFO_LOG("TestSessoinKeyChangeCallBack ok");
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode TestSessoinEventCallBackWithObj(MediaKeySession *mediaKeySessoin, DRM_EventType eventType,
-    uint8_t *info, int32_t infoLen, char *extra)
+Drm_ErrCode TestSessoinEventCallBackWithObj(
+    MediaKeySession* mediaKeySessoin, DRM_EventType eventType, uint8_t* info, int32_t infoLen, char* extra)
 {
     DRM_INFO_LOG("TestSessoinEventCallBackWithObj ok");
     DRM_INFO_LOG("Event: the mediaKeySession object is: 0x%{public}06" PRIXPTR, FAKE_POINTER(mediaKeySessoin));
@@ -92,17 +91,16 @@ Drm_ErrCode TestSessoinEventCallBackWithObj(MediaKeySession *mediaKeySessoin, DR
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode TestSessoinKeyChangeCallBackWithObj(MediaKeySession *mediaKeySessoin, DRM_KeysInfo *keysInfo,
-    bool hasNewGoodKeys)
+Drm_ErrCode TestSessoinKeyChangeCallBackWithObj(
+    MediaKeySession* mediaKeySessoin, DRM_KeysInfo* keysInfo, bool hasNewGoodKeys)
 {
     DRM_INFO_LOG("TestSessoinKeyChangeCallBackWithObj ok");
-    DRM_INFO_LOG("KeyChangedEvent: the mediaKeySession object is: 0x%{public}06" PRIXPTR,
-        FAKE_POINTER(mediaKeySessoin));
+    DRM_INFO_LOG(
+        "KeyChangedEvent: the mediaKeySession object is: 0x%{public}06" PRIXPTR, FAKE_POINTER(mediaKeySessoin));
     for (uint32_t i = 0; i < keysInfo->keysInfoCount; i++) {
         for (uint32_t j = 0; j < MAX_KEY_ID_LEN; j += STEP_FOUR) {
             DRM_INFO_LOG("KeyChangedEvent: keyid is: ");
-            DRM_INFO_LOG("%x %x %x %x",
-                keysInfo->keyId[i][j], keysInfo->keyId[i][j + STEP_ONE],
+            DRM_INFO_LOG("%x %x %x %x", keysInfo->keyId[i][j], keysInfo->keyId[i][j + STEP_ONE],
                 keysInfo->keyId[i][j + STEP_TWO], keysInfo->keyId[i][j + STEP_THREE]);
         }
         DRM_INFO_LOG("KeyChangedEvent: statusValue %s", keysInfo->statusValue[i]);
@@ -135,8 +133,8 @@ void MediaKeysessionNdkFuzzer::GenerateDeviceCertificate()
     DRM_INFO_LOG("MediaKeysessionNdkFuzzer::GenerateDeviceCertificate start");
     unsigned char request[12288] = { 0 }; // 12288:request len
     int32_t requestLen = 12288;           // 12288:request len
-    char defaultUrl[2048] = { 0 };       // 2048:url len
-    int32_t defaultUrlLen = 2048;        // 2048:url len
+    char defaultUrl[2048] = { 0 };        // 2048:url len
+    int32_t defaultUrlLen = 2048;         // 2048:url len
     OH_MediaKeySystem_GenerateKeySystemRequest(mediaKeySystem, request, &requestLen, defaultUrl, defaultUrlLen);
     uint8_t response[12288] = OFFRESPONSE;
     int32_t responseLen = sizeof(response);
@@ -179,10 +177,9 @@ void MediaKeysessionNdkFuzzer::GenerateLicense()
     }
     uint8_t mediaKeyId[64] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
     int32_t mediaKeyIdLen = 64;     // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, keySessionResponse, keySessionResponseLen,
-        mediaKeyId, &mediaKeyIdLen);
+    OH_MediaKeySession_ProcessMediaKeyResponse(
+        mediaKeySession, keySessionResponse, keySessionResponseLen, mediaKeyId, &mediaKeyIdLen);
 }
-
 
 void MediaKeysessionNdkFuzzer::Init()
 {
@@ -211,7 +208,7 @@ void MediaKeysessionNdkFuzzer::DestroySession()
     mediaKeySession = nullptr;
 }
 
-bool MediaKeysessionNdkFuzzer::FuzzTestMediaKeySessionGenerateLicenseNdk(uint8_t *rawData, size_t size)
+bool MediaKeysessionNdkFuzzer::FuzzTestMediaKeySessionGenerateLicenseNdk(uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < sizeof(int32_t)) {
         return false;
@@ -256,14 +253,14 @@ bool MediaKeysessionNdkFuzzer::FuzzTestMediaKeySessionGenerateLicenseNdk(uint8_t
     int32_t mediaKeyIdLen = 64;     // 64:OFFLINE_MEDIA_KEY_ID_LEN
     OH_MediaKeySession_ProcessMediaKeyResponse(nullptr, rawData, size, mediaKeyId, &mediaKeyIdLen);
     OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, rawData, size, mediaKeyId, &mediaKeyIdLen);
-    OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, keySessionResponse, keySessionResponseLen,
-        mediaKeyId, &mediaKeyIdLen);
+    OH_MediaKeySession_ProcessMediaKeyResponse(
+        mediaKeySession, keySessionResponse, keySessionResponseLen, mediaKeyId, &mediaKeyIdLen);
     DestroySession();
     Deinitialize();
     return true;
 }
 
-bool MediaKeysessionNdkFuzzer::FuzzTestMediaKeySessionLicenseOperationNdk(uint8_t *rawData, size_t size)
+bool MediaKeysessionNdkFuzzer::FuzzTestMediaKeySessionLicenseOperationNdk(uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < sizeof(int32_t)) {
         return false;
@@ -282,19 +279,18 @@ bool MediaKeysessionNdkFuzzer::FuzzTestMediaKeySessionLicenseOperationNdk(uint8_
 
     DRM_OfflineMediakeyIdArray onlineMediaKeyId;
     OH_MediaKeySystem_GetOfflineMediaKeyIds(mediaKeySystem, &onlineMediaKeyId);
-    uint8_t releaseRequest[12288] = { 0 }; // 12288:request len
-    int32_t releaseRequestLen = sizeof(releaseRequest);     // 12288:request len
+    uint8_t releaseRequest[12288] = { 0 };              // 12288:request len
+    int32_t releaseRequestLen = sizeof(releaseRequest); // 12288:request len
     OH_MediaKeySession_GenerateOfflineReleaseRequest(nullptr, rawData, size, releaseRequest, &releaseRequestLen);
-    OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, rawData, size, releaseRequest,
-        &releaseRequestLen);
+    OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, rawData, size, releaseRequest, &releaseRequestLen);
     releaseRequestLen = sizeof(releaseRequest);
     uint8_t testKeyReleaseResponse[50] = OFFRESPONSE;
     OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, onlineMediaKeyId.ids[0],
         onlineMediaKeyId.idsLen[0], testKeyReleaseResponse, (int32_t)(sizeof(testKeyReleaseResponse)));
     OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, rawData, size, rawData, size);
     OH_MediaKeySession_ProcessOfflineReleaseResponse(nullptr, rawData, size, rawData, size);
-    OH_MediaKeySession_RestoreOfflineMediaKeys(mediaKeySession, onlineMediaKeyId.ids[0],
-        onlineMediaKeyId.idsLen[0]);
+    OH_MediaKeySession_RestoreOfflineMediaKeys(mediaKeySession, onlineMediaKeyId.ids[0], onlineMediaKeyId.idsLen[0]);
     OH_MediaKeySession_RestoreOfflineMediaKeys(mediaKeySession, rawData, size);
     OH_MediaKeySession_RestoreOfflineMediaKeys(nullptr, rawData, size);
     if (mediaKeySession != nullptr) {
@@ -306,7 +302,7 @@ bool MediaKeysessionNdkFuzzer::FuzzTestMediaKeySessionLicenseOperationNdk(uint8_
     return true;
 }
 
-bool MediaKeysessionNdkFuzzer::FuzzTestMediaKeySessionsSetUpLicenseNdk(uint8_t *rawData, size_t size)
+bool MediaKeysessionNdkFuzzer::FuzzTestMediaKeySessionsSetUpLicenseNdk(uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < sizeof(int32_t)) {
         return false;
@@ -322,7 +318,7 @@ bool MediaKeysessionNdkFuzzer::FuzzTestMediaKeySessionsSetUpLicenseNdk(uint8_t *
     OH_MediaKeySession_SetCallback(mediaKeySession, &sessionCallbackObj);
 
     GenerateLicense();
-    char *mimeType = reinterpret_cast<char *>(rawData);
+    char* mimeType = reinterpret_cast<char*>(rawData);
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_UNKNOWN;
     OH_MediaKeySession_GetContentProtectionLevel(mediaKeySession, &contentProtectionLevel);
     OH_MediaKeySession_GetContentProtectionLevel(nullptr, &contentProtectionLevel);
@@ -340,7 +336,7 @@ bool MediaKeysessionNdkFuzzer::FuzzTestMediaKeySessionsSetUpLicenseNdk(uint8_t *
 }
 } // namespace DrmStandard
 
-bool FuzzMediaKeysessionNdk(uint8_t *data, size_t size)
+bool FuzzMediaKeysessionNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -352,10 +348,10 @@ bool FuzzMediaKeysessionNdk(uint8_t *data, size_t size)
     testMediasession.FuzzTestMediaKeySessionsSetUpLicenseNdk(data, size);
     return true;
 }
-} // namesapce OHOS
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     uint8_t rawData[DATAMAXSIZE] = { 0 };

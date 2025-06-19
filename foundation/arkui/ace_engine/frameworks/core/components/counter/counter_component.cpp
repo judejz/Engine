@@ -117,8 +117,7 @@ void CounterComponent::BuildControl(const RefPtr<CounterTheme>& counterTheme, co
     if (isLeft) {
         std::array<Radius, 4> radii = {
             Radius(Dimension(GetControlRadius().Value() - COUNTER_BORDER_WIDTH, GetControlRadius().Unit())),
-            Radius(0.0_vp),
-            Radius(0.0_vp),
+            Radius(0.0_vp), Radius(0.0_vp),
             Radius(Dimension(GetControlRadius().Value() - COUNTER_BORDER_WIDTH, GetControlRadius().Unit()))
         };
         button->SetRectRadii(radii);
@@ -133,12 +132,10 @@ void CounterComponent::BuildControl(const RefPtr<CounterTheme>& counterTheme, co
             button->SetBackgroundColor(Color::GRAY);
         }
     } else {
-        std::array<Radius, 4> radii = {
-            Radius(0.0_vp),
+        std::array<Radius, 4> radii = { Radius(0.0_vp),
             Radius(Dimension(GetControlRadius().Value() - COUNTER_BORDER_WIDTH, GetControlRadius().Unit())),
             Radius(Dimension(GetControlRadius().Value() - COUNTER_BORDER_WIDTH, GetControlRadius().Unit())),
-            Radius(0.0_vp)
-        };
+            Radius(0.0_vp) };
         button->SetRectRadii(radii);
         if (propState_) {
             button->SetClickFunction([weak = AceType::WeakClaim(this)] {

@@ -31,12 +31,12 @@
 
 namespace OHOS {
 namespace Media {
-#define RETURN_IF(cond, ret, ...)        \
-do {                                     \
-    if (!(cond)) {                       \
-        return ret;                      \
-    }                                    \
-} while (0)
+#define RETURN_IF(cond, ret, ...) \
+    do {                          \
+        if (!(cond)) {            \
+            return ret;           \
+        }                         \
+    } while (0)
 
 class TestNdkScreenCapture : public NoCopyable {
 public:
@@ -48,9 +48,9 @@ class TestScreenCaptureNdkCallback : public OH_AVScreenCaptureCallback, public N
 public:
     TestScreenCaptureNdkCallback() {}
     ~TestScreenCaptureNdkCallback() = default;
-    static void OnError(OH_AVScreenCapture *screenCapture, int32_t errorCode);
-    static void OnAudioBufferAvailable(OH_AVScreenCapture *screenCapture, bool isReady, OH_AudioCaptureSourceType type);
-    static void OnVideoBufferAvailable(OH_AVScreenCapture *screenCapture, bool isReady);
+    static void OnError(OH_AVScreenCapture* screenCapture, int32_t errorCode);
+    static void OnAudioBufferAvailable(OH_AVScreenCapture* screenCapture, bool isReady, OH_AudioCaptureSourceType type);
+    static void OnVideoBufferAvailable(OH_AVScreenCapture* screenCapture, bool isReady);
 };
 } // namespace Media
 } // namespace OHOS

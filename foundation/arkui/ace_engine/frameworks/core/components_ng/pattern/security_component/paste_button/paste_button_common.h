@@ -21,16 +21,9 @@
 #include "core/components_ng/pattern/security_component/security_component_common.h"
 
 namespace OHOS::Ace {
-enum class PasteButtonIconStyle : int32_t {
-    ICON_NULL = -1,
-    ICON_LINE = 0
-};
+enum class PasteButtonIconStyle : int32_t { ICON_NULL = -1, ICON_LINE = 0 };
 
-enum class PasteButtonPasteDescription : int32_t {
-    TEXT_NULL = -1,
-    PASTE = 0,
-    MAX_LABEL_TYPE
-};
+enum class PasteButtonPasteDescription : int32_t { TEXT_NULL = -1, PASTE = 0, MAX_LABEL_TYPE };
 } // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PASTE_BUTTON_PASTE_COMMON_H

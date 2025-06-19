@@ -38,13 +38,13 @@ struct AdaptiveImageInfo {
     uint32_t dynamicRangeMode = 0;
     Rect frameRect;
 };
-}
+} // namespace Drawing
 
 class RsImageInfo final {
 public:
     RsImageInfo(int fitNum, int repeatNum, const Drawing::Point* radius, double scale, uint32_t id, int w, int h)
-        : fitNum_(fitNum), repeatNum_(repeatNum), radius_(radius), scale_(scale),
-          uniqueId_(id), width_(w), height_(h) {};
+        : fitNum_(fitNum), repeatNum_(repeatNum), radius_(radius), scale_(scale), uniqueId_(id), width_(w),
+          height_(h) {};
     ~RsImageInfo() {}
     int fitNum_ = 0;
     int repeatNum_ = 0;
@@ -94,7 +94,10 @@ public:
     void SetImageRepeat(int repeatNum);
     void SetRadius(const std::vector<Drawing::Point>& radius);
     void SetScale(double scale);
-    void SetInnerRect(const std::optional<Drawing::RectI>& innerRect) { innerRect_ = innerRect;}
+    void SetInnerRect(const std::optional<Drawing::RectI>& innerRect)
+    {
+        innerRect_ = innerRect;
+    }
 
     void SetCompressData(const std::shared_ptr<Drawing::Data> data, uint32_t id, int width, int height);
     void SetCompressData(const std::shared_ptr<Drawing::Data> compressData);
@@ -104,7 +107,7 @@ public:
     void SetDyamicRangeMode(uint32_t dynamicRangeMode);
 
     void SetNodeId(NodeId nodeId);
-    
+
     void ApplyImageFit();
     ImageFit GetImageFit();
     Drawing::AdaptiveImageInfo GetAdaptiveImageInfoWithCustomizedFrameRect(const Drawing::Rect& frameRect) const;
@@ -114,7 +117,7 @@ public:
     bool Marshalling(Parcel& parcel) const override;
     [[nodiscard]] static RSImage* Unmarshalling(Parcel& parcel);
 #endif
-    void dump(std::string &desc, int depth) const
+    void dump(std::string& desc, int depth) const
     {
         std::string split(depth, '\t');
         desc += split + "RSImage:{";

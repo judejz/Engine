@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef HISTREAMER_DOWNLOADER_H
 #define HISTREAMER_DOWNLOADER_H
 
@@ -35,10 +35,10 @@ enum struct DownloadStatus {
 
 struct HeaderInfo {
     char contentType[32]; // 32 chars
-    size_t fileContentLen {0};
-    long contentLen {0};
-    bool isChunked {false};
-    bool isClosed {false};
+    size_t fileContentLen { 0 };
+    long contentLen { 0 };
+    bool isChunked { false };
+    bool isClosed { false };
 
     void Update(const HeaderInfo* info)
     {
@@ -62,15 +62,15 @@ struct HeaderInfo {
 using DataSaveFunc = std::function<bool(uint8_t*, uint32_t)>;
 class Downloader;
 class DownloadRequest;
-using StatusCallbackFunc = std::function<void(DownloadStatus, std::shared_ptr<Downloader>&,
-    std::shared_ptr<DownloadRequest>&)>;
+using StatusCallbackFunc =
+    std::function<void(DownloadStatus, std::shared_ptr<Downloader>&, std::shared_ptr<DownloadRequest>&)>;
 
 class DownloadRequest {
 public:
     DownloadRequest(const std::string& url, DataSaveFunc saveData, StatusCallbackFunc statusCallback,
-                    bool requestWholeFile = false);
+        bool requestWholeFile = false);
     DownloadRequest(const std::string& url, double duration, DataSaveFunc saveData, StatusCallbackFunc statusCallback,
-                    bool requestWholeFile = false);
+        bool requestWholeFile = false);
     size_t GetFileContentLength() const;
     void SaveHeader(const HeaderInfo* header);
     bool IsChunked() const;
@@ -100,15 +100,15 @@ private:
 
     HeaderInfo headerInfo_;
 
-    bool isHeaderUpdated {false};
-    bool isEos_ {false}; // file download finished
+    bool isHeaderUpdated { false };
+    bool isEos_ { false }; // file download finished
     int64_t startPos_;
     bool isDownloading_;
-    bool requestWholeFile_ {false};
+    bool requestWholeFile_ { false };
     int requestSize_;
-    int retryTimes_ {0};
-    NetworkClientErrorCode clientError_ {NetworkClientErrorCode::ERROR_OK};
-    NetworkServerErrorCode serverError_ {0};
+    int retryTimes_ { 0 };
+    NetworkClientErrorCode clientError_ { NetworkClientErrorCode::ERROR_OK };
+    NetworkServerErrorCode serverError_ { 0 };
 
     friend class Downloader;
 };
@@ -126,6 +126,7 @@ public:
     bool Seek(int64_t offset);
     void Cancle();
     bool Retry(const std::shared_ptr<DownloadRequest>& request);
+
 private:
     bool BeginDownload();
 
@@ -138,13 +139,13 @@ private:
     std::shared_ptr<NetworkClient> client_;
     std::shared_ptr<OSAL::Task> task_;
     std::shared_ptr<BlockingQueue<std::shared_ptr<DownloadRequest>>> requestQue_;
-    OSAL::Mutex operatorMutex_{};
+    OSAL::Mutex operatorMutex_ {};
 
     std::shared_ptr<DownloadRequest> currentRequest_;
-    bool shouldStartNextRequest {false};
+    bool shouldStartNextRequest { false };
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif

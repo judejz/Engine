@@ -33,7 +33,7 @@
 #endif
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecServerManager"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecServerManager" };
 } // namespace
 
 namespace OHOS {
@@ -78,19 +78,18 @@ AVCodecServerManager::~AVCodecServerManager()
 
 void AVCodecServerManager::Init()
 {
-    void *handle = dlopen(LIB_PATH, RTLD_NOW);
+    void* handle = dlopen(LIB_PATH, RTLD_NOW);
     CHECK_AND_RETURN_LOG(handle != nullptr, "Load so failed:%{public}s", LIB_PATH);
     libMemMgrClientHandle_ = std::shared_ptr<void>(handle, dlclose);
     notifyProcessStatusFunc_ = reinterpret_cast<NotifyProcessStatusFunc>(dlsym(handle, NOTIFY_STATUS_FUNC_NAME));
-    CHECK_AND_RETURN_LOG(notifyProcessStatusFunc_ != nullptr, "Load notifyProcessStatusFunc failed:%{public}s",
-                         NOTIFY_STATUS_FUNC_NAME);
+    CHECK_AND_RETURN_LOG(
+        notifyProcessStatusFunc_ != nullptr, "Load notifyProcessStatusFunc failed:%{public}s", NOTIFY_STATUS_FUNC_NAME);
     setCriticalFunc_ = reinterpret_cast<SetCriticalFunc>(dlsym(handle, SET_CRITICAL_FUNC_NAME));
-    CHECK_AND_RETURN_LOG(setCriticalFunc_ != nullptr, "Load setCriticalFunc failed:%{public}s",
-                         SET_CRITICAL_FUNC_NAME);
+    CHECK_AND_RETURN_LOG(setCriticalFunc_ != nullptr, "Load setCriticalFunc failed:%{public}s", SET_CRITICAL_FUNC_NAME);
     return;
 }
 
-int32_t AVCodecServerManager::CreateStubObject(StubType type, sptr<IRemoteObject> &object)
+int32_t AVCodecServerManager::CreateStubObject(StubType type, sptr<IRemoteObject>& object)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     switch (type) {
@@ -112,14 +111,14 @@ int32_t AVCodecServerManager::CreateStubObject(StubType type, sptr<IRemoteObject
 }
 
 #ifdef SUPPORT_CODECLIST
-int32_t AVCodecServerManager::CreateCodecListStubObject(sptr<IRemoteObject> &object)
+int32_t AVCodecServerManager::CreateCodecListStubObject(sptr<IRemoteObject>& object)
 {
     sptr<CodecListServiceStub> stub = CodecListServiceStub::Create();
-    CHECK_AND_RETURN_RET_LOG(stub != nullptr, AVCS_ERR_CREATE_CODECLIST_STUB_FAILED,
-        "Failed to create AVCodecListServiceStub");
+    CHECK_AND_RETURN_RET_LOG(
+        stub != nullptr, AVCS_ERR_CREATE_CODECLIST_STUB_FAILED, "Failed to create AVCodecListServiceStub");
     object = stub->AsObject();
-    CHECK_AND_RETURN_RET_LOG(object != nullptr, AVCS_ERR_CREATE_CODECLIST_STUB_FAILED,
-        "Failed to create AVCodecListServiceStub");
+    CHECK_AND_RETURN_RET_LOG(
+        object != nullptr, AVCS_ERR_CREATE_CODECLIST_STUB_FAILED, "Failed to create AVCodecListServiceStub");
 
     pid_t pid = IPCSkeleton::GetCallingPid();
     codecListStubMap_[object] = pid;
@@ -128,14 +127,14 @@ int32_t AVCodecServerManager::CreateCodecListStubObject(sptr<IRemoteObject> &obj
 }
 #endif
 #ifdef SUPPORT_CODEC
-int32_t AVCodecServerManager::CreateCodecStubObject(sptr<IRemoteObject> &object)
+int32_t AVCodecServerManager::CreateCodecStubObject(sptr<IRemoteObject>& object)
 {
     sptr<CodecServiceStub> stub = CodecServiceStub::Create();
     CHECK_AND_RETURN_RET_LOG(stub != nullptr, AVCS_ERR_CREATE_AVCODEC_STUB_FAILED, "Failed to create CodecServiceStub");
 
     object = stub->AsObject();
-    CHECK_AND_RETURN_RET_LOG(object != nullptr, AVCS_ERR_CREATE_AVCODEC_STUB_FAILED,
-        "Failed to create CodecServiceStub");
+    CHECK_AND_RETURN_RET_LOG(
+        object != nullptr, AVCS_ERR_CREATE_AVCODEC_STUB_FAILED, "Failed to create CodecServiceStub");
 
     pid_t pid = IPCSkeleton::GetCallingPid();
     codecStubMap_[object] = pid;
@@ -147,13 +146,11 @@ int32_t AVCodecServerManager::CreateCodecStubObject(sptr<IRemoteObject> &object)
 #endif
 
 void AVCodecServerManager::EraseObject(std::map<sptr<IRemoteObject>, pid_t>::iterator& iter,
-                                       std::map<sptr<IRemoteObject>, pid_t>& stubMap,
-                                       pid_t pid,
-                                       const std::string& stubName)
+    std::map<sptr<IRemoteObject>, pid_t>& stubMap, pid_t pid, const std::string& stubName)
 {
     if (iter != stubMap.end()) {
-        AVCODEC_LOGI("destroy %{public}s stub services(%{public}zu) pid(%{public}d).", stubName.c_str(),
-                     stubMap.size(), pid);
+        AVCODEC_LOGI(
+            "destroy %{public}s stub services(%{public}zu) pid(%{public}d).", stubName.c_str(), stubMap.size(), pid);
         (void)stubMap.erase(iter);
         return;
     }

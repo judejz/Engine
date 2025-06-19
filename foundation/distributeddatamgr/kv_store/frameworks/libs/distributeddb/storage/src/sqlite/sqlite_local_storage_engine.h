@@ -29,7 +29,7 @@ public:
     DISABLE_COPY_ASSIGN_MOVE(SQLiteLocalStorageEngine);
 
 protected:
-    StorageExecutor *NewSQLiteStorageExecutor(sqlite3 *dbHandle, bool isWrite, bool isMemDb) override;
+    StorageExecutor* NewSQLiteStorageExecutor(sqlite3* dbHandle, bool isWrite, bool isMemDb) override;
 };
 } // namespace DistributedDB
 

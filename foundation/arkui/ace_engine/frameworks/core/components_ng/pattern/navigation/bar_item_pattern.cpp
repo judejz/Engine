@@ -62,7 +62,7 @@ void UpdateSymbolBarButton(const RefPtr<BarItemNode>& barItemNode, const RefPtr<
         // symbol -> symbol
         auto symbolProperty = iconNode->GetLayoutProperty<TextLayoutProperty>();
         CHECK_NULL_VOID(symbolProperty);
-        symbolProperty->UpdateSymbolColorList({iconColor});
+        symbolProperty->UpdateSymbolColorList({ iconColor });
         // User-defined color overrides the default color of the theme
         symbol(AccessibilityManager::WeakClaim(AccessibilityManager::RawPtr(iconNode)));
         UpdateSymbolDefaultEffect(symbolProperty, false);
@@ -72,8 +72,8 @@ void UpdateSymbolBarButton(const RefPtr<BarItemNode>& barItemNode, const RefPtr<
     } else {
         // symbol -> image
         barItemNode->RemoveChild(iconNode);
-        auto iconNodeNew = FrameNode::CreateFrameNode(V2::IMAGE_ETS_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ImagePattern>());
+        auto iconNodeNew = FrameNode::CreateFrameNode(
+            V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ImagePattern>());
         auto imageLayoutProperty = iconNodeNew->GetLayoutProperty<ImageLayoutProperty>();
         CHECK_NULL_VOID(imageLayoutProperty);
         imageLayoutProperty->UpdateImageSourceInfo(info);
@@ -194,7 +194,7 @@ void BarItemPattern::UpdateBarItemActiveStatusResource()
 void BarItemPattern::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
 {
     Pattern::ToJsonValue(json, filter);
-    
+
     /* no fixed attr below, just return */
     if (filter.IsFastFilter()) {
         return;

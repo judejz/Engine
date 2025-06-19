@@ -22,7 +22,7 @@ namespace OHOS {
 namespace RdbNdk {
 // The class id used to uniquely identify the OH_VObject class.
 constexpr int RDB_PREDICATES_OBJECTS_CID = 1234565;
-int RelationalPredicatesObjects::PutInt64(OH_VObject *objects, int64_t *value, uint32_t count)
+int RelationalPredicatesObjects::PutInt64(OH_VObject* objects, int64_t* value, uint32_t count)
 {
     auto self = GetSelf(objects);
     if (self == nullptr || value == nullptr || count == 0) {
@@ -36,7 +36,7 @@ int RelationalPredicatesObjects::PutInt64(OH_VObject *objects, int64_t *value, u
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int RelationalPredicatesObjects::PutDouble(OH_VObject *objects, double *value, uint32_t count)
+int RelationalPredicatesObjects::PutDouble(OH_VObject* objects, double* value, uint32_t count)
 {
     auto self = GetSelf(objects);
     if (self == nullptr || value == nullptr || count == 0) {
@@ -50,7 +50,7 @@ int RelationalPredicatesObjects::PutDouble(OH_VObject *objects, double *value, u
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int RelationalPredicatesObjects::PutText(OH_VObject *objects, const char *value)
+int RelationalPredicatesObjects::PutText(OH_VObject* objects, const char* value)
 {
     auto self = GetSelf(objects);
     if (self == nullptr || value == nullptr) {
@@ -62,7 +62,7 @@ int RelationalPredicatesObjects::PutText(OH_VObject *objects, const char *value)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int RelationalPredicatesObjects::PutTexts(OH_VObject *objects, const char **value, uint32_t count)
+int RelationalPredicatesObjects::PutTexts(OH_VObject* objects, const char** value, uint32_t count)
 {
     auto self = GetSelf(objects);
     if (self == nullptr || value == nullptr || count == 0) {
@@ -77,7 +77,7 @@ int RelationalPredicatesObjects::PutTexts(OH_VObject *objects, const char **valu
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int RelationalPredicatesObjects::Destroy(OH_VObject *objects)
+int RelationalPredicatesObjects::Destroy(OH_VObject* objects)
 {
     auto self = GetSelf(objects);
     if (self == nullptr) {
@@ -97,16 +97,16 @@ RelationalPredicatesObjects::RelationalPredicatesObjects()
     destroy = Destroy;
 }
 
-RelationalPredicatesObjects *RelationalPredicatesObjects::GetSelf(OH_VObject *valueObject)
+RelationalPredicatesObjects* RelationalPredicatesObjects::GetSelf(OH_VObject* valueObject)
 {
     if (valueObject == nullptr || valueObject->id != OHOS::RdbNdk::RDB_PREDICATES_OBJECTS_CID) {
         LOG_ERROR("predicates objects invalid. is null %{public}d", (valueObject == nullptr));
         return nullptr;
     }
-    return static_cast<OHOS::RdbNdk::RelationalPredicatesObjects *>(valueObject);
+    return static_cast<OHOS::RdbNdk::RelationalPredicatesObjects*>(valueObject);
 }
 
-std::vector<ValueObject> &RelationalPredicatesObjects::Get()
+std::vector<ValueObject>& RelationalPredicatesObjects::Get()
 {
     return values_;
 }

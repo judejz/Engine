@@ -22,36 +22,34 @@
 #include "virtual_communicator_aggregator.h"
 
 namespace DistributedDB {
-int VirtualCommunicator::RegOnMessageCallback(const OnMessageCallback &onMessage, const Finalizer &inOper)
+int VirtualCommunicator::RegOnMessageCallback(const OnMessageCallback& onMessage, const Finalizer& inOper)
 {
     std::lock_guard<std::mutex> lock(onMessageLock_);
     onMessage_ = onMessage;
     return E_OK;
 }
 
-int VirtualCommunicator::RegOnConnectCallback(const OnConnectCallback &onConnect, const Finalizer &inOper)
+int VirtualCommunicator::RegOnConnectCallback(const OnConnectCallback& onConnect, const Finalizer& inOper)
 {
     std::lock_guard<std::mutex> lock(onConnectLock_);
     onConnect_ = onConnect;
     return E_OK;
 }
 
-int VirtualCommunicator::RegOnSendableCallback(const std::function<void(void)> &onSendable, const Finalizer &inOper)
+int VirtualCommunicator::RegOnSendableCallback(const std::function<void(void)>& onSendable, const Finalizer& inOper)
 {
     return E_OK;
 }
 
-void VirtualCommunicator::Activate()
-{
-}
+void VirtualCommunicator::Activate() {}
 
-int VirtualCommunicator::SendMessage(const std::string &dstTarget, const Message *inMsg, const SendConfig &config)
+int VirtualCommunicator::SendMessage(const std::string& dstTarget, const Message* inMsg, const SendConfig& config)
 {
     return SendMessage(dstTarget, inMsg, config, nullptr);
 }
 
-int VirtualCommunicator::SendMessage(const std::string &dstTarget, const Message *inMsg, const SendConfig &config,
-    const OnSendEnd &onEnd)
+int VirtualCommunicator::SendMessage(
+    const std::string& dstTarget, const Message* inMsg, const SendConfig& config, const OnSendEnd& onEnd)
 {
     AutoLock lock(this);
     if (IsKilled()) {
@@ -66,7 +64,7 @@ int VirtualCommunicator::SendMessage(const std::string &dstTarget, const Message
         inMsg = nullptr;
         return E_OK;
     }
-    Message *message = nullptr;
+    Message* message = nullptr;
     int errCode = TranslateMsg(inMsg, message);
     if (errCode == -E_NOT_REGISTER) {
         communicatorAggregator_->DispatchMessage(deviceId_, dstTarget, inMsg, onEnd);
@@ -86,17 +84,17 @@ void VirtualCommunicator::SetRemoteVersion(uint16_t remoteVersion)
     remoteVersion_ = remoteVersion;
 }
 
-int VirtualCommunicator::GetRemoteCommunicatorVersion(const std::string &deviceId, uint16_t &version) const
+int VirtualCommunicator::GetRemoteCommunicatorVersion(const std::string& deviceId, uint16_t& version) const
 {
     version = remoteVersion_;
     return E_OK;
 }
 
-void VirtualCommunicator::CallbackOnMessage(const std::string &srcTarget, Message *inMsg)
+void VirtualCommunicator::CallbackOnMessage(const std::string& srcTarget, Message* inMsg)
 {
     std::lock_guard<std::mutex> lock(onMessageLock_);
-    if (isEnable_ && onMessage_ && (srcTarget != deviceId_) && ((inMsg->GetMessageId() != dropMsgId_) ||
-        (dropMsgTimes_ == 0))) {
+    if (isEnable_ && onMessage_ && (srcTarget != deviceId_) &&
+        ((inMsg->GetMessageId() != dropMsgId_) || (dropMsgTimes_ == 0))) {
         onMessage_(srcTarget, inMsg);
     } else {
         LOGD("drop msg from dev=%s, localDev=%s", srcTarget.c_str(), deviceId_.c_str());
@@ -108,7 +106,7 @@ void VirtualCommunicator::CallbackOnMessage(const std::string &srcTarget, Messag
     }
 }
 
-void VirtualCommunicator::CallbackOnConnect(const std::string &target, bool isConnect) const
+void VirtualCommunicator::CallbackOnConnect(const std::string& target, bool isConnect) const
 {
     {
         std::lock_guard<std::mutex> lock(devicesMapLock_);
@@ -127,7 +125,7 @@ uint32_t VirtualCommunicator::GetCommunicatorMtuSize() const
     return mtuSize_;
 }
 
-uint32_t VirtualCommunicator::GetCommunicatorMtuSize(const std::string &target) const
+uint32_t VirtualCommunicator::GetCommunicatorMtuSize(const std::string& target) const
 {
     return GetCommunicatorMtuSize();
 }
@@ -143,7 +141,7 @@ uint32_t VirtualCommunicator::GetTimeout() const
     return timeout_;
 }
 
-uint32_t VirtualCommunicator::GetTimeout(const std::string &target) const
+uint32_t VirtualCommunicator::GetTimeout(const std::string& target) const
 {
     return GetTimeout();
 }
@@ -153,7 +151,7 @@ void VirtualCommunicator::SetTimeout(uint32_t timeout)
     timeout_ = timeout;
 }
 
-int VirtualCommunicator::GetLocalIdentity(std::string &outTarget) const
+int VirtualCommunicator::GetLocalIdentity(std::string& outTarget) const
 {
     outTarget = deviceId_;
     return E_OK;
@@ -176,7 +174,7 @@ void VirtualCommunicator::Enable()
     isEnable_ = true;
 }
 
-void VirtualCommunicator::SetDeviceId(const std::string &deviceId)
+void VirtualCommunicator::SetDeviceId(const std::string& deviceId)
 {
     deviceId_ = deviceId;
 }
@@ -191,7 +189,7 @@ bool VirtualCommunicator::IsEnabled() const
     return isEnable_;
 }
 
-bool VirtualCommunicator::IsDeviceOnline(const std::string &device) const
+bool VirtualCommunicator::IsDeviceOnline(const std::string& device) const
 {
     bool res = true;
     {
@@ -203,17 +201,14 @@ bool VirtualCommunicator::IsDeviceOnline(const std::string &device) const
     return res;
 }
 
-VirtualCommunicator::~VirtualCommunicator()
-{
-}
+VirtualCommunicator::~VirtualCommunicator() {}
 
-VirtualCommunicator::VirtualCommunicator(const std::string &deviceId,
-    VirtualCommunicatorAggregator *communicatorAggregator)
+VirtualCommunicator::VirtualCommunicator(
+    const std::string& deviceId, VirtualCommunicatorAggregator* communicatorAggregator)
     : deviceId_(deviceId), communicatorAggregator_(communicatorAggregator)
-{
-}
+{}
 
-int VirtualCommunicator::TranslateMsg(const Message *inMsg, Message *&outMsg)
+int VirtualCommunicator::TranslateMsg(const Message* inMsg, Message*& outMsg)
 {
     int errCode = E_OK;
     std::shared_ptr<ExtendHeaderHandle> extendHandle = nullptr;

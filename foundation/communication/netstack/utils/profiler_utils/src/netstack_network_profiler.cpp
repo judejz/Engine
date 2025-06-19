@@ -26,7 +26,7 @@ constexpr const size_t BUFFER_MAX_SIZE = 256 * 1024;
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
 constexpr const uint64_t NS_TO_MICRO = 1000;
 #endif
-}
+} // namespace
 
 NetworkProfilerUtils::NetworkProfilerUtils()
 {
@@ -45,7 +45,7 @@ NetworkProfilerUtils::~NetworkProfilerUtils()
     }
 }
 
-void NetworkProfilerUtils::NetworkProfiling(INetworkMessage &networkMessage)
+void NetworkProfilerUtils::NetworkProfiling(INetworkMessage& networkMessage)
 {
     if (!enable_) {
         return;
@@ -85,7 +85,7 @@ void NetworkProfilerUtils::SendNetworkProfiling()
         return;
     }
     auto profiler = OHOS::Developtools::Profiler::NetworkProfiler::GetInstance();
-    profiler->NetworkProfiling(0, static_cast<char *>(data_), dataSize_);
+    profiler->NetworkProfiling(0, static_cast<char*>(data_), dataSize_);
 #endif
 }
 
@@ -101,4 +101,4 @@ uint64_t NetworkProfilerUtils::GetBootTime()
     return 0;
 #endif
 }
-}
+} // namespace OHOS::NetStack

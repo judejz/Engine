@@ -25,7 +25,6 @@
 #include "drawing_bitmap.h"
 #include "drawing_image.h"
 
-
 namespace OHOS {
 namespace Rosen {
 namespace {
@@ -69,7 +68,6 @@ void NativeDrawingImageTest(const uint8_t* data, size_t size)
     OH_Drawing_BitmapDestroy(bitmap);
     OH_Drawing_ImageDestroy(image);
 }
-
 
 } // namespace Drawing
 } // namespace Rosen

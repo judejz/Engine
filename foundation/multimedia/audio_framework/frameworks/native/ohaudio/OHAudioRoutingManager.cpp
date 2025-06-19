@@ -22,38 +22,18 @@
 
 namespace {
 const size_t MAX_VALID_SIZE = 128; // MAX AudioDevice size.
-const std::set<OH_AudioDevice_Usage> VALID_OH_AUDIO_DEVICE_UASGES = {
-    AUDIO_DEVICE_USAGE_MEDIA_OUTPUT,
-    AUDIO_DEVICE_USAGE_MEDIA_INPUT,
-    AUDIO_DEVICE_USAGE_MEDIA_ALL,
-    AUDIO_DEVICE_USAGE_CALL_OUTPUT,
-    AUDIO_DEVICE_USAGE_CALL_INPUT,
-    AUDIO_DEVICE_USAGE_CALL_ALL
-};
-const std::set<OH_AudioStream_Usage> VALID_OH_STREAM_USAGES = {
-    AUDIOSTREAM_USAGE_UNKNOWN,
-    AUDIOSTREAM_USAGE_MUSIC,
-    AUDIOSTREAM_USAGE_VOICE_COMMUNICATION,
-    AUDIOSTREAM_USAGE_VOICE_ASSISTANT,
-    AUDIOSTREAM_USAGE_ALARM,
-    AUDIOSTREAM_USAGE_VOICE_MESSAGE,
-    AUDIOSTREAM_USAGE_RINGTONE,
-    AUDIOSTREAM_USAGE_NOTIFICATION,
-    AUDIOSTREAM_USAGE_ACCESSIBILITY,
-    AUDIOSTREAM_USAGE_MOVIE,
-    AUDIOSTREAM_USAGE_GAME,
-    AUDIOSTREAM_USAGE_AUDIOBOOK,
-    AUDIOSTREAM_USAGE_NAVIGATION,
-    AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION
-};
-const std::set<OH_AudioStream_SourceType> VALID_OH_SOURCE_TYPES = {
-    AUDIOSTREAM_SOURCE_TYPE_MIC,
-    AUDIOSTREAM_SOURCE_TYPE_VOICE_RECOGNITION,
-    AUDIOSTREAM_SOURCE_TYPE_PLAYBACK_CAPTURE,
-    AUDIOSTREAM_SOURCE_TYPE_VOICE_COMMUNICATION,
-    AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE
-};
-}
+const std::set<OH_AudioDevice_Usage> VALID_OH_AUDIO_DEVICE_UASGES = { AUDIO_DEVICE_USAGE_MEDIA_OUTPUT,
+    AUDIO_DEVICE_USAGE_MEDIA_INPUT, AUDIO_DEVICE_USAGE_MEDIA_ALL, AUDIO_DEVICE_USAGE_CALL_OUTPUT,
+    AUDIO_DEVICE_USAGE_CALL_INPUT, AUDIO_DEVICE_USAGE_CALL_ALL };
+const std::set<OH_AudioStream_Usage> VALID_OH_STREAM_USAGES = { AUDIOSTREAM_USAGE_UNKNOWN, AUDIOSTREAM_USAGE_MUSIC,
+    AUDIOSTREAM_USAGE_VOICE_COMMUNICATION, AUDIOSTREAM_USAGE_VOICE_ASSISTANT, AUDIOSTREAM_USAGE_ALARM,
+    AUDIOSTREAM_USAGE_VOICE_MESSAGE, AUDIOSTREAM_USAGE_RINGTONE, AUDIOSTREAM_USAGE_NOTIFICATION,
+    AUDIOSTREAM_USAGE_ACCESSIBILITY, AUDIOSTREAM_USAGE_MOVIE, AUDIOSTREAM_USAGE_GAME, AUDIOSTREAM_USAGE_AUDIOBOOK,
+    AUDIOSTREAM_USAGE_NAVIGATION, AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION };
+const std::set<OH_AudioStream_SourceType> VALID_OH_SOURCE_TYPES = { AUDIOSTREAM_SOURCE_TYPE_MIC,
+    AUDIOSTREAM_SOURCE_TYPE_VOICE_RECOGNITION, AUDIOSTREAM_SOURCE_TYPE_PLAYBACK_CAPTURE,
+    AUDIOSTREAM_SOURCE_TYPE_VOICE_COMMUNICATION, AUDIOSTREAM_SOURCE_TYPE_VOICE_MESSAGE };
+} // namespace
 
 using OHOS::AudioStandard::OHAudioRoutingManager;
 using OHOS::AudioStandard::OHAudioDeviceDescriptor;
@@ -63,41 +43,38 @@ using OHOS::AudioStandard::AudioDeviceUsage;
 using OHOS::AudioStandard::StreamUsage;
 using OHOS::AudioStandard::SourceType;
 
-static OHOS::AudioStandard::OHAudioRoutingManager *convertManager(OH_AudioRoutingManager* manager)
+static OHOS::AudioStandard::OHAudioRoutingManager* convertManager(OH_AudioRoutingManager* manager)
 {
-    return (OHAudioRoutingManager*) manager;
+    return (OHAudioRoutingManager*)manager;
 }
 
-OH_AudioCommon_Result OH_AudioManager_GetAudioRoutingManager(OH_AudioRoutingManager **audioRoutingManager)
+OH_AudioCommon_Result OH_AudioManager_GetAudioRoutingManager(OH_AudioRoutingManager** audioRoutingManager)
 {
     OHAudioRoutingManager* ohAudioRoutingManager = OHAudioRoutingManager::GetInstance();
     *audioRoutingManager = (OH_AudioRoutingManager*)ohAudioRoutingManager;
     return AUDIOCOMMON_RESULT_SUCCESS;
 }
 
-OH_AudioCommon_Result OH_AudioRoutingManager_GetDevices(OH_AudioRoutingManager *audioRoutingManager,
-    OH_AudioDevice_Flag deviceFlag, OH_AudioDeviceDescriptorArray **audioDeviceDescriptorArray)
+OH_AudioCommon_Result OH_AudioRoutingManager_GetDevices(OH_AudioRoutingManager* audioRoutingManager,
+    OH_AudioDevice_Flag deviceFlag, OH_AudioDeviceDescriptorArray** audioDeviceDescriptorArray)
 {
     OHAudioRoutingManager* ohAudioRoutingManager = convertManager(audioRoutingManager);
-    CHECK_AND_RETURN_RET_LOG(ohAudioRoutingManager != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "ohAudioRoutingManager is nullptr");
-    CHECK_AND_RETURN_RET_LOG((
-        deviceFlag == AUDIO_DEVICE_FLAG_NONE ||
-        deviceFlag == AUDIO_DEVICE_FLAG_OUTPUT ||
-        deviceFlag == AUDIO_DEVICE_FLAG_INPUT ||
-        deviceFlag == AUDIO_DEVICE_FLAG_ALL),
+    CHECK_AND_RETURN_RET_LOG(
+        ohAudioRoutingManager != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "ohAudioRoutingManager is nullptr");
+    CHECK_AND_RETURN_RET_LOG((deviceFlag == AUDIO_DEVICE_FLAG_NONE || deviceFlag == AUDIO_DEVICE_FLAG_OUTPUT ||
+                                 deviceFlag == AUDIO_DEVICE_FLAG_INPUT || deviceFlag == AUDIO_DEVICE_FLAG_ALL),
         AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "deviceFlag is invalid");
-    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptorArray != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "audioDeviceDescriptorArray is nullptr");
+    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptorArray != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM,
+        "audioDeviceDescriptorArray is nullptr");
     DeviceFlag flag = static_cast<DeviceFlag>(deviceFlag);
     *audioDeviceDescriptorArray = ohAudioRoutingManager->GetDevices(flag);
-    CHECK_AND_RETURN_RET_LOG(*audioDeviceDescriptorArray != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_NO_MEMORY, "*audioDeviceDescriptorArray is nullptr");
+    CHECK_AND_RETURN_RET_LOG(*audioDeviceDescriptorArray != nullptr, AUDIOCOMMON_RESULT_ERROR_NO_MEMORY,
+        "*audioDeviceDescriptorArray is nullptr");
     return AUDIOCOMMON_RESULT_SUCCESS;
 }
 
-OH_AudioCommon_Result OH_AudioRoutingManager_GetAvailableDevices(OH_AudioRoutingManager *audioRoutingManager,
-    OH_AudioDevice_Usage deviceUsage, OH_AudioDeviceDescriptorArray **audioDeviceDescriptorArray)
+OH_AudioCommon_Result OH_AudioRoutingManager_GetAvailableDevices(OH_AudioRoutingManager* audioRoutingManager,
+    OH_AudioDevice_Usage deviceUsage, OH_AudioDeviceDescriptorArray** audioDeviceDescriptorArray)
 {
     if (audioRoutingManager == nullptr || !VALID_OH_AUDIO_DEVICE_UASGES.count(deviceUsage) ||
         audioDeviceDescriptorArray == nullptr) {
@@ -105,19 +82,19 @@ OH_AudioCommon_Result OH_AudioRoutingManager_GetAvailableDevices(OH_AudioRouting
         return AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM;
     }
     OHAudioRoutingManager* ohAudioRoutingManager = convertManager(audioRoutingManager);
-    CHECK_AND_RETURN_RET_LOG(ohAudioRoutingManager != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "audioRoutingManager is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        ohAudioRoutingManager != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "audioRoutingManager is nullptr");
 
     AudioDeviceUsage usage = static_cast<AudioDeviceUsage>(deviceUsage);
     *audioDeviceDescriptorArray = ohAudioRoutingManager->GetAvailableDevices(usage);
-    CHECK_AND_RETURN_RET_LOG(*audioDeviceDescriptorArray != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_NO_MEMORY, "*audioDeviceDescriptorArray is nullptr");
+    CHECK_AND_RETURN_RET_LOG(*audioDeviceDescriptorArray != nullptr, AUDIOCOMMON_RESULT_ERROR_NO_MEMORY,
+        "*audioDeviceDescriptorArray is nullptr");
 
     return AUDIOCOMMON_RESULT_SUCCESS;
 }
 
-OH_AudioCommon_Result OH_AudioRoutingManager_GetPreferredOutputDevice(OH_AudioRoutingManager *audioRoutingManager,
-    OH_AudioStream_Usage streamUsage, OH_AudioDeviceDescriptorArray **audioDeviceDescriptorArray)
+OH_AudioCommon_Result OH_AudioRoutingManager_GetPreferredOutputDevice(OH_AudioRoutingManager* audioRoutingManager,
+    OH_AudioStream_Usage streamUsage, OH_AudioDeviceDescriptorArray** audioDeviceDescriptorArray)
 {
     if (audioRoutingManager == nullptr || !VALID_OH_STREAM_USAGES.count(streamUsage) ||
         audioDeviceDescriptorArray == nullptr) {
@@ -125,19 +102,19 @@ OH_AudioCommon_Result OH_AudioRoutingManager_GetPreferredOutputDevice(OH_AudioRo
         return AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM;
     }
     OHAudioRoutingManager* ohAudioRoutingManager = convertManager(audioRoutingManager);
-    CHECK_AND_RETURN_RET_LOG(ohAudioRoutingManager != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "audioRoutingManager is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        ohAudioRoutingManager != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "audioRoutingManager is nullptr");
 
     StreamUsage usage = static_cast<StreamUsage>(streamUsage);
     *audioDeviceDescriptorArray = ohAudioRoutingManager->GetPreferredOutputDevice(usage);
-    CHECK_AND_RETURN_RET_LOG(*audioDeviceDescriptorArray != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_NO_MEMORY, "*audioDeviceDescriptorArray is nullptr");
+    CHECK_AND_RETURN_RET_LOG(*audioDeviceDescriptorArray != nullptr, AUDIOCOMMON_RESULT_ERROR_NO_MEMORY,
+        "*audioDeviceDescriptorArray is nullptr");
 
     return AUDIOCOMMON_RESULT_SUCCESS;
 }
 
-OH_AudioCommon_Result OH_AudioRoutingManager_GetPreferredInputDevice(OH_AudioRoutingManager *audioRoutingManager,
-    OH_AudioStream_SourceType sourceType, OH_AudioDeviceDescriptorArray **audioDeviceDescriptorArray)
+OH_AudioCommon_Result OH_AudioRoutingManager_GetPreferredInputDevice(OH_AudioRoutingManager* audioRoutingManager,
+    OH_AudioStream_SourceType sourceType, OH_AudioDeviceDescriptorArray** audioDeviceDescriptorArray)
 {
     if (audioRoutingManager == nullptr || !VALID_OH_SOURCE_TYPES.count(sourceType) ||
         audioDeviceDescriptorArray == nullptr) {
@@ -145,29 +122,25 @@ OH_AudioCommon_Result OH_AudioRoutingManager_GetPreferredInputDevice(OH_AudioRou
         return AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM;
     }
     OHAudioRoutingManager* ohAudioRoutingManager = convertManager(audioRoutingManager);
-    CHECK_AND_RETURN_RET_LOG(ohAudioRoutingManager != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "audioRoutingManager is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        ohAudioRoutingManager != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "audioRoutingManager is nullptr");
 
     SourceType type = static_cast<SourceType>(sourceType);
     *audioDeviceDescriptorArray = ohAudioRoutingManager->GetPreferredInputDevice(type);
-    CHECK_AND_RETURN_RET_LOG(*audioDeviceDescriptorArray != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_NO_MEMORY, "*audioDeviceDescriptorArray is nullptr");
+    CHECK_AND_RETURN_RET_LOG(*audioDeviceDescriptorArray != nullptr, AUDIOCOMMON_RESULT_ERROR_NO_MEMORY,
+        "*audioDeviceDescriptorArray is nullptr");
 
     return AUDIOCOMMON_RESULT_SUCCESS;
 }
 
-OH_AudioCommon_Result OH_AudioRoutingManager_RegisterDeviceChangeCallback(
-    OH_AudioRoutingManager *audioRoutingManager, OH_AudioDevice_Flag deviceFlag,
-    OH_AudioRoutingManager_OnDeviceChangedCallback callback)
+OH_AudioCommon_Result OH_AudioRoutingManager_RegisterDeviceChangeCallback(OH_AudioRoutingManager* audioRoutingManager,
+    OH_AudioDevice_Flag deviceFlag, OH_AudioRoutingManager_OnDeviceChangedCallback callback)
 {
     OHAudioRoutingManager* ohAudioRoutingManager = convertManager(audioRoutingManager);
-    CHECK_AND_RETURN_RET_LOG(ohAudioRoutingManager != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "audioRoutingManager is nullptr");
-    CHECK_AND_RETURN_RET_LOG((
-        deviceFlag == AUDIO_DEVICE_FLAG_NONE ||
-        deviceFlag == AUDIO_DEVICE_FLAG_OUTPUT ||
-        deviceFlag == AUDIO_DEVICE_FLAG_INPUT ||
-        deviceFlag == AUDIO_DEVICE_FLAG_ALL),
+    CHECK_AND_RETURN_RET_LOG(
+        ohAudioRoutingManager != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "audioRoutingManager is nullptr");
+    CHECK_AND_RETURN_RET_LOG((deviceFlag == AUDIO_DEVICE_FLAG_NONE || deviceFlag == AUDIO_DEVICE_FLAG_OUTPUT ||
+                                 deviceFlag == AUDIO_DEVICE_FLAG_INPUT || deviceFlag == AUDIO_DEVICE_FLAG_ALL),
         AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "deviceFlag is invalid");
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "callback is nullptr");
     DeviceFlag flag = static_cast<DeviceFlag>(deviceFlag);
@@ -176,12 +149,11 @@ OH_AudioCommon_Result OH_AudioRoutingManager_RegisterDeviceChangeCallback(
 }
 
 OH_AudioCommon_Result OH_AudioRoutingManager_UnregisterDeviceChangeCallback(
-    OH_AudioRoutingManager *audioRoutingManager,
-    OH_AudioRoutingManager_OnDeviceChangedCallback callback)
+    OH_AudioRoutingManager* audioRoutingManager, OH_AudioRoutingManager_OnDeviceChangedCallback callback)
 {
     OHAudioRoutingManager* ohAudioRoutingManager = convertManager(audioRoutingManager);
-    CHECK_AND_RETURN_RET_LOG(ohAudioRoutingManager != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "audioRoutingManager is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        ohAudioRoutingManager != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "audioRoutingManager is nullptr");
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "callback is nullptr");
     DeviceFlag flag = static_cast<DeviceFlag>(AUDIO_DEVICE_FLAG_ALL);
     ohAudioRoutingManager->UnsetDeviceChangeCallback(flag, callback);
@@ -189,14 +161,13 @@ OH_AudioCommon_Result OH_AudioRoutingManager_UnregisterDeviceChangeCallback(
 }
 
 OH_AudioCommon_Result OH_AudioRoutingManager_ReleaseDevices(
-    OH_AudioRoutingManager *audioRoutingManager,
-    OH_AudioDeviceDescriptorArray *audioDeviceDescriptorArray)
+    OH_AudioRoutingManager* audioRoutingManager, OH_AudioDeviceDescriptorArray* audioDeviceDescriptorArray)
 {
     OHAudioRoutingManager* ohAudioRoutingManager = convertManager(audioRoutingManager);
-    CHECK_AND_RETURN_RET_LOG(ohAudioRoutingManager != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "audioRoutingManager is nullptr");
-    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptorArray != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "audioDeviceDescriptorArray is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        ohAudioRoutingManager != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "audioRoutingManager is nullptr");
+    CHECK_AND_RETURN_RET_LOG(audioDeviceDescriptorArray != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM,
+        "audioDeviceDescriptorArray is nullptr");
     if (audioDeviceDescriptorArray == nullptr) {
         return AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM;
     }
@@ -216,7 +187,7 @@ OH_AudioCommon_Result OH_AudioRoutingManager_ReleaseDevices(
 namespace OHOS {
 namespace AudioStandard {
 
-void DestroyAudioDeviceDescriptor(OH_AudioDeviceDescriptorArray *array)
+void DestroyAudioDeviceDescriptor(OH_AudioDeviceDescriptorArray* array)
 {
     if (array) {
         for (uint32_t index = 0; index < array->size; index++) {
@@ -239,7 +210,7 @@ OHAudioRoutingManager::~OHAudioRoutingManager()
     AUDIO_INFO_LOG("OHAudioRoutingManager destroyed!");
 }
 
-OH_AudioDeviceDescriptorArray *OHAudioRoutingManager::ConvertDesc(std::vector<sptr<AudioDeviceDescriptor>> &desc)
+OH_AudioDeviceDescriptorArray* OHAudioRoutingManager::ConvertDesc(std::vector<sptr<AudioDeviceDescriptor>>& desc)
 {
     size_t size = desc.size();
     if (size == 0 || size >= MAX_VALID_SIZE) {
@@ -247,8 +218,8 @@ OH_AudioDeviceDescriptorArray *OHAudioRoutingManager::ConvertDesc(std::vector<sp
         return nullptr;
     }
 
-    OH_AudioDeviceDescriptorArray *audioDeviceDescriptorArray =
-        (OH_AudioDeviceDescriptorArray *)malloc(sizeof(OH_AudioDeviceDescriptorArray));
+    OH_AudioDeviceDescriptorArray* audioDeviceDescriptorArray =
+        (OH_AudioDeviceDescriptorArray*)malloc(sizeof(OH_AudioDeviceDescriptorArray));
 
     if (audioDeviceDescriptorArray == nullptr) {
         AUDIO_ERR_LOG("failed to malloc.");
@@ -256,7 +227,7 @@ OH_AudioDeviceDescriptorArray *OHAudioRoutingManager::ConvertDesc(std::vector<sp
     }
     audioDeviceDescriptorArray->size = 0;
     audioDeviceDescriptorArray->descriptors =
-        (OH_AudioDeviceDescriptor **)malloc(sizeof(OH_AudioDeviceDescriptor *) * size);
+        (OH_AudioDeviceDescriptor**)malloc(sizeof(OH_AudioDeviceDescriptor*) * size);
     if (audioDeviceDescriptorArray->descriptors == nullptr) {
         free(audioDeviceDescriptorArray);
         audioDeviceDescriptorArray = nullptr;
@@ -267,7 +238,7 @@ OH_AudioDeviceDescriptorArray *OHAudioRoutingManager::ConvertDesc(std::vector<sp
     uint32_t index = 0;
     for (auto deviceDescriptor : desc) {
         audioDeviceDescriptorArray->descriptors[index] =
-            (OH_AudioDeviceDescriptor *)(new OHAudioDeviceDescriptor(deviceDescriptor));
+            (OH_AudioDeviceDescriptor*)(new OHAudioDeviceDescriptor(deviceDescriptor));
         if (audioDeviceDescriptorArray->descriptors[index] == nullptr) {
             DestroyAudioDeviceDescriptor(audioDeviceDescriptorArray);
             return nullptr;
@@ -280,8 +251,7 @@ OH_AudioDeviceDescriptorArray *OHAudioRoutingManager::ConvertDesc(std::vector<sp
 
 OH_AudioDeviceDescriptorArray* OHAudioRoutingManager::GetDevices(DeviceFlag deviceFlag)
 {
-    CHECK_AND_RETURN_RET_LOG(audioSystemManager_ != nullptr,
-        nullptr, "failed, audioSystemManager is null");
+    CHECK_AND_RETURN_RET_LOG(audioSystemManager_ != nullptr, nullptr, "failed, audioSystemManager is null");
     std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptors = audioSystemManager_->GetDevices(deviceFlag);
     uint32_t size = audioDeviceDescriptors.size();
     if (size <= 0) {
@@ -291,7 +261,7 @@ OH_AudioDeviceDescriptorArray* OHAudioRoutingManager::GetDevices(DeviceFlag devi
     return ConvertDesc(audioDeviceDescriptors);
 }
 
-OH_AudioDeviceDescriptorArray *OHAudioRoutingManager::GetAvailableDevices(AudioDeviceUsage deviceUsage)
+OH_AudioDeviceDescriptorArray* OHAudioRoutingManager::GetAvailableDevices(AudioDeviceUsage deviceUsage)
 {
     std::vector<std::unique_ptr<AudioDeviceDescriptor>> tempDesc =
         AudioRoutingManager::GetInstance()->GetAvailableDevices(deviceUsage);
@@ -300,14 +270,14 @@ OH_AudioDeviceDescriptorArray *OHAudioRoutingManager::GetAvailableDevices(AudioD
         return nullptr;
     }
     std::vector<sptr<AudioDeviceDescriptor>> altaDesc = {};
-    for (const auto &availableDesc : tempDesc) {
-        sptr<AudioDeviceDescriptor> dec = new(std::nothrow) AudioDeviceDescriptor(*availableDesc);
+    for (const auto& availableDesc : tempDesc) {
+        sptr<AudioDeviceDescriptor> dec = new (std::nothrow) AudioDeviceDescriptor(*availableDesc);
         altaDesc.push_back(dec);
     }
     return ConvertDesc(altaDesc);
 }
 
-OH_AudioDeviceDescriptorArray *OHAudioRoutingManager::GetPreferredOutputDevice(StreamUsage streamUsage)
+OH_AudioDeviceDescriptorArray* OHAudioRoutingManager::GetPreferredOutputDevice(StreamUsage streamUsage)
 {
     AudioRendererInfo rendererInfo = {};
     rendererInfo.streamUsage = streamUsage;
@@ -321,7 +291,7 @@ OH_AudioDeviceDescriptorArray *OHAudioRoutingManager::GetPreferredOutputDevice(S
     return ConvertDesc(desc);
 }
 
-OH_AudioDeviceDescriptorArray *OHAudioRoutingManager::GetPreferredInputDevice(SourceType sourceType)
+OH_AudioDeviceDescriptorArray* OHAudioRoutingManager::GetPreferredInputDevice(SourceType sourceType)
 {
     AudioCapturerInfo capturerInfo = {};
     capturerInfo.sourceType = sourceType;
@@ -335,11 +305,11 @@ OH_AudioDeviceDescriptorArray *OHAudioRoutingManager::GetPreferredInputDevice(So
     return ConvertDesc(desc);
 }
 
-OH_AudioCommon_Result OHAudioRoutingManager::SetDeviceChangeCallback(const DeviceFlag deviceFlag,
-    OH_AudioRoutingManager_OnDeviceChangedCallback callback)
+OH_AudioCommon_Result OHAudioRoutingManager::SetDeviceChangeCallback(
+    const DeviceFlag deviceFlag, OH_AudioRoutingManager_OnDeviceChangedCallback callback)
 {
-    CHECK_AND_RETURN_RET_LOG(audioSystemManager_ != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "failed, audioSystemManager is null");
+    CHECK_AND_RETURN_RET_LOG(
+        audioSystemManager_ != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "failed, audioSystemManager is null");
     std::shared_ptr<OHAudioDeviceChangedCallback> ohAudioOnDeviceChangedCallback =
         std::make_shared<OHAudioDeviceChangedCallback>(callback);
     if (ohAudioOnDeviceChangedCallback) {
@@ -350,15 +320,15 @@ OH_AudioCommon_Result OHAudioRoutingManager::SetDeviceChangeCallback(const Devic
     return AUDIOCOMMON_RESULT_ERROR_NO_MEMORY;
 }
 
-OH_AudioCommon_Result OHAudioRoutingManager::UnsetDeviceChangeCallback(DeviceFlag deviceFlag,
-    OH_AudioRoutingManager_OnDeviceChangedCallback ohOnDeviceChangedcallback)
+OH_AudioCommon_Result OHAudioRoutingManager::UnsetDeviceChangeCallback(
+    DeviceFlag deviceFlag, OH_AudioRoutingManager_OnDeviceChangedCallback ohOnDeviceChangedcallback)
 {
-    CHECK_AND_RETURN_RET_LOG(audioSystemManager_ != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "failed, audioSystemManager is null");
+    CHECK_AND_RETURN_RET_LOG(
+        audioSystemManager_ != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "failed, audioSystemManager is null");
     auto iter = std::find_if(ohAudioOnDeviceChangedCallbackArray_.begin(), ohAudioOnDeviceChangedCallbackArray_.end(),
-        [&](const std::shared_ptr<OHAudioDeviceChangedCallback> &item) {
-        return item->GetCallback() == ohOnDeviceChangedcallback;
-    });
+        [&](const std::shared_ptr<OHAudioDeviceChangedCallback>& item) {
+            return item->GetCallback() == ohOnDeviceChangedcallback;
+        });
     if (iter == ohAudioOnDeviceChangedCallbackArray_.end()) {
         return AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM;
     }
@@ -367,7 +337,7 @@ OH_AudioCommon_Result OHAudioRoutingManager::UnsetDeviceChangeCallback(DeviceFla
     return AUDIOCOMMON_RESULT_SUCCESS;
 }
 
-void OHAudioDeviceChangedCallback::OnDeviceChange(const DeviceChangeAction &deviceChangeAction)
+void OHAudioDeviceChangedCallback::OnDeviceChange(const DeviceChangeAction& deviceChangeAction)
 {
     CHECK_AND_RETURN_LOG(callback_ != nullptr, "failed, pointer to the fuction is nullptr");
     OH_AudioDevice_ChangeType type = static_cast<OH_AudioDevice_ChangeType>(deviceChangeAction.type);
@@ -376,9 +346,9 @@ void OHAudioDeviceChangedCallback::OnDeviceChange(const DeviceChangeAction &devi
         AUDIO_ERR_LOG("audioDeviceDescriptors is null");
         return;
     }
-    
-    OH_AudioDeviceDescriptorArray *audioDeviceDescriptorArray =
-        (OH_AudioDeviceDescriptorArray *)malloc(sizeof(OH_AudioDeviceDescriptorArray));
+
+    OH_AudioDeviceDescriptorArray* audioDeviceDescriptorArray =
+        (OH_AudioDeviceDescriptorArray*)malloc(sizeof(OH_AudioDeviceDescriptorArray));
     if (audioDeviceDescriptorArray) {
         audioDeviceDescriptorArray->descriptors =
             (OH_AudioDeviceDescriptor**)malloc(sizeof(OH_AudioDeviceDescriptor*) * size);
@@ -392,7 +362,7 @@ void OHAudioDeviceChangedCallback::OnDeviceChange(const DeviceChangeAction &devi
         uint32_t index = 0;
         for (auto deviceDescriptor : deviceChangeAction.deviceDescriptors) {
             audioDeviceDescriptorArray->descriptors[index] =
-                (OH_AudioDeviceDescriptor *)(new OHAudioDeviceDescriptor(deviceDescriptor));
+                (OH_AudioDeviceDescriptor*)(new OHAudioDeviceDescriptor(deviceDescriptor));
             if (audioDeviceDescriptorArray->descriptors[index] == nullptr) {
                 DestroyAudioDeviceDescriptor(audioDeviceDescriptorArray);
                 return;
@@ -402,5 +372,5 @@ void OHAudioDeviceChangedCallback::OnDeviceChange(const DeviceChangeAction &devi
     }
     callback_(type, audioDeviceDescriptorArray);
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

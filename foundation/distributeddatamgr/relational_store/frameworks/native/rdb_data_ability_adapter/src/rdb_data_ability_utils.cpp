@@ -22,18 +22,14 @@ using namespace OHOS::RdbDataAbilityAdapter;
 using namespace OHOS::DataShare;
 using namespace OHOS::NativeRdb;
 
-RdbDataAbilityUtils::RdbDataAbilityUtils()
-{
-}
+RdbDataAbilityUtils::RdbDataAbilityUtils() {}
 
-RdbDataAbilityUtils::~RdbDataAbilityUtils()
-{
-}
+RdbDataAbilityUtils::~RdbDataAbilityUtils() {}
 
 DataShareValuesBucket RdbDataAbilityUtils::ToDataShareValuesBucket(ValuesBucket valuesBucket)
 {
     std::map<std::string, DataShareValueObject::Type> values;
-    for (auto &[key, value] : valuesBucket.values_) {
+    for (auto& [key, value] : valuesBucket.values_) {
         DataShareValueObject::Type dsValue;
         RawDataParser::Convert(std::move(value.value), dsValue);
         values.insert(std::make_pair(key, std::move(dsValue)));
@@ -41,7 +37,7 @@ DataShareValuesBucket RdbDataAbilityUtils::ToDataShareValuesBucket(ValuesBucket 
     return DataShareValuesBucket(std::move(values));
 }
 
-DataSharePredicates RdbDataAbilityUtils::ToDataSharePredicates(const DataAbilityPredicates &predicates)
+DataSharePredicates RdbDataAbilityUtils::ToDataSharePredicates(const DataAbilityPredicates& predicates)
 {
     DataSharePredicates dataSharePredicates;
 

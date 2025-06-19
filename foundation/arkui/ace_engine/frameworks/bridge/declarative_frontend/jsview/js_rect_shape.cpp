@@ -20,7 +20,7 @@ namespace OHOS::Ace::Framework {
 namespace {
 const int32_t LENGTH_RADIUS_ARRAY = 2;
 const int32_t LENGTH_ARRAY = 4;
-}
+} // namespace
 void JSRectShape::ObjectRadiusWidth(const JSCallbackInfo& info)
 {
     info.ReturnSelf();

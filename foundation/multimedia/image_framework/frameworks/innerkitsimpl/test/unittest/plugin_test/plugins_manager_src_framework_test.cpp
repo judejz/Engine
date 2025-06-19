@@ -94,7 +94,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, CapabilityTest004, TestSize.Level3)
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: CapabilityTest004 start";
     Capability capability;
     std::string key;
-    const AttrData *ret = capability.GetCapability(key);
+    const AttrData* ret = capability.GetCapability(key);
     ASSERT_EQ(ret, nullptr);
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: CapabilityTest004 end";
 }
@@ -136,7 +136,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassKeyTest001, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassMgrTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassMgrTest001 start";
-    ImplClassMgr &implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
+    ImplClassMgr& implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
     std::weak_ptr<Plugin> plugin;
     const nlohmann::json classInfo;
     uint32_t ret = implClassMgr.AddClass(plugin, classInfo);
@@ -152,7 +152,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassMgrTest001, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassMgrTest002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassMgrTest002 start";
-    ImplClassMgr &implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
+    ImplClassMgr& implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
     std::weak_ptr<Plugin> plugin;
     implClassMgr.DeleteClass(plugin);
     std::shared_ptr<ImplClass> implClass = implClassMgr.GetImplClass("plugin", "plugin");
@@ -168,11 +168,11 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassMgrTest002, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassMgrTest003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassMgrTest003 start";
-    ImplClassMgr &implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
+    ImplClassMgr& implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
     const string implClassName = "";
     uint16_t id = 0;
     uint32_t errorCode;
-    PluginClassBase *obj = implClassMgr.CreateObject(id, implClassName, errorCode);
+    PluginClassBase* obj = implClassMgr.CreateObject(id, implClassName, errorCode);
     EXPECT_EQ(errorCode, ERR_MATCHING_PLUGIN);
     ASSERT_EQ(obj, nullptr);
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassMgrTest003 end";
@@ -186,13 +186,13 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassMgrTest003, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassMgrTest004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassMgrTest004 start";
-    ImplClassMgr &implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
+    ImplClassMgr& implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
     uint16_t id = 0;
     uint16_t serviceType = 0;
     const map<string, AttrData> capabilities;
     PriorityScheme priorityScheme;
     uint32_t errorCode;
-    PluginClassBase *obj = implClassMgr.CreateObject(id, serviceType, capabilities, priorityScheme, errorCode);
+    PluginClassBase* obj = implClassMgr.CreateObject(id, serviceType, capabilities, priorityScheme, errorCode);
     EXPECT_EQ(errorCode, ERR_MATCHING_PLUGIN);
     ASSERT_EQ(obj, nullptr);
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassMgrTest004 end";
@@ -206,7 +206,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassMgrTest004, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassMgrTest005, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassMgrTest005 start";
-    ImplClassMgr &implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
+    ImplClassMgr& implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
     uint16_t id = 0;
     uint16_t serviceType = 0;
     const map<string, AttrData> capabilities;
@@ -224,7 +224,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassMgrTest005, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassMgrTest006, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassMgrTest006 start";
-    ImplClassMgr &implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
+    ImplClassMgr& implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
     const string className = "";
     const string packageName = "";
     std::shared_ptr<ImplClass> implClass = implClassMgr.GetImplClass(packageName, className);
@@ -240,7 +240,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassMgrTest006, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest001 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     uint16_t id = 0;
     uint16_t serviceType = 0;
     uint32_t ret = implClass.MakeServiceFlag(id, serviceType);
@@ -256,7 +256,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest001, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest002 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     uint32_t serviceFlag = 0;
     uint16_t ret = implClass.MakeIID(serviceFlag);
     ASSERT_EQ(ret, SUCCESS);
@@ -271,9 +271,9 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest002, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest004 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     uint32_t errorCode;
-    PluginClassBase *obj = implClass.CreateObject(errorCode);
+    PluginClassBase* obj = implClass.CreateObject(errorCode);
     EXPECT_EQ(errorCode, ERR_INTERNAL);
     ASSERT_EQ(obj, nullptr);
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest004 end";
@@ -287,7 +287,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest004, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest005, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest005 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     std::weak_ptr<Plugin> obj = implClass.GetPluginRef();
     std::shared_ptr<Plugin> ret = obj.lock();
     ASSERT_EQ(ret, nullptr);
@@ -302,7 +302,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest005, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest006, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest006 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     const std::string obj = implClass.GetClassName();
     ASSERT_EQ(obj, "");
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest006 end";
@@ -316,7 +316,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest006, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest007, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest007 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     const std::string obj = implClass.GetPackageName();
     ASSERT_EQ(obj, "");
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest007 end";
@@ -330,7 +330,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest007, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest008, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest008 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     uint16_t id = 0;
     bool obj = implClass.IsSupport(id);
     ASSERT_EQ(obj, false);
@@ -345,7 +345,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest008, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest009, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest009 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     implClass.OnObjectDestroy();
     ASSERT_NE(&implClass, nullptr);
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest009 end";
@@ -359,7 +359,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest009, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest0010, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest0010 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     const std::set<uint32_t> ret = implClass.GetServices();
     ASSERT_NE(&ret, nullptr);
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest0010 end";
@@ -373,7 +373,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest0010, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest0011, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest0011 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     const map<string, AttrData> caps;
     bool ret = implClass.IsCompatible(caps);
     ASSERT_NE(ret, false);
@@ -388,7 +388,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest0011, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest0012, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest0012 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     uint16_t ret = implClass.GetPriority();
     ASSERT_EQ(ret, SUCCESS);
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest0012 end";
@@ -402,9 +402,9 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest0012, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest0013, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest0013 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     const std::string key = "";
-    const AttrData *ret = implClass.GetCapability(key);
+    const AttrData* ret = implClass.GetCapability(key);
     ASSERT_EQ(ret, nullptr);
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest0013 end";
 }
@@ -417,7 +417,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest0013, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest0014, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest0014 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     const std::map<std::string, AttrData> ret = implClass.GetCapability();
     ASSERT_EQ(ret.empty(), true);
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest0014 end";
@@ -431,7 +431,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest0014, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, ImplClassTest0015, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ImplClassTest0015 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     std::weak_ptr<Plugin> plugin;
     const nlohmann::json classInfo;
     uint32_t ret = implClass.Register(plugin, classInfo);
@@ -556,7 +556,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, JsonHelperTest007, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, PluginFwTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: PluginFwTest001 start";
-    PluginFw &pluginFw = DelayedRefSingleton<PluginFw>::GetInstance();
+    PluginFw& pluginFw = DelayedRefSingleton<PluginFw>::GetInstance();
     const std::vector<std::string> canonicalPaths;
     uint32_t ret = pluginFw.Register(canonicalPaths);
     ASSERT_EQ(ret, SUCCESS);
@@ -571,11 +571,11 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, PluginFwTest001, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, PluginFwTest002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: PluginFwTest002 start";
-    PluginFw &pluginFw = DelayedRefSingleton<PluginFw>::GetInstance();
+    PluginFw& pluginFw = DelayedRefSingleton<PluginFw>::GetInstance();
     const string implClassName = "";
     uint16_t id = 0;
     uint32_t errorCode;
-    PluginClassBase *obj = pluginFw.CreateObject(id, implClassName, errorCode);
+    PluginClassBase* obj = pluginFw.CreateObject(id, implClassName, errorCode);
     EXPECT_EQ(errorCode, ERR_MATCHING_PLUGIN);
     ASSERT_EQ(obj, nullptr);
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: PluginFwTest002 end";
@@ -589,13 +589,13 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, PluginFwTest002, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, PluginFwTest003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: PluginFwTest003 start";
-    PluginFw &pluginFw = DelayedRefSingleton<PluginFw>::GetInstance();
+    PluginFw& pluginFw = DelayedRefSingleton<PluginFw>::GetInstance();
     uint16_t id = 0;
     uint16_t serviceType = 0;
     const map<string, AttrData> capabilities;
     PriorityScheme priorityScheme;
     uint32_t errorCode;
-    PluginClassBase *obj = pluginFw.CreateObject(id, serviceType, capabilities, priorityScheme, errorCode);
+    PluginClassBase* obj = pluginFw.CreateObject(id, serviceType, capabilities, priorityScheme, errorCode);
     EXPECT_EQ(errorCode, ERR_MATCHING_PLUGIN);
     ASSERT_EQ(obj, nullptr);
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: PluginFwTest003 end";
@@ -609,7 +609,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, PluginFwTest003, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, PluginFwTest004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: PluginFwTest004 start";
-    PluginFw &pluginFw = DelayedRefSingleton<PluginFw>::GetInstance();
+    PluginFw& pluginFw = DelayedRefSingleton<PluginFw>::GetInstance();
     uint16_t id = 0;
     uint16_t serviceType = 0;
     const map<string, AttrData> capabilities;
@@ -627,7 +627,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, PluginFwTest004, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, PluginMgrTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: PluginMgrTest001 start";
-    PluginMgr &pluginMgr = DelayedRefSingleton<PluginMgr>::GetInstance();
+    PluginMgr& pluginMgr = DelayedRefSingleton<PluginMgr>::GetInstance();
     const std::vector<std::string> canonicalPaths;
     uint32_t ret = pluginMgr.Register(canonicalPaths);
     ASSERT_EQ(ret, SUCCESS);
@@ -759,7 +759,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, SetCapabilityTest001, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, SearchByPriority001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: SearchByPriority001 start";
-    ImplClassMgr &implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
+    ImplClassMgr& implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
     std::list<std::shared_ptr<ImplClass>> candidates;
     PriorityScheme priorityScheme;
     priorityScheme.type_ = PriorityType::PRIORITY_TYPE_NULL;
@@ -784,7 +784,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, SearchByPriority001, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, SearchSimplePriority001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: SearchSimplePriority001 start";
-    ImplClassMgr &implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
+    ImplClassMgr& implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
     std::list<std::shared_ptr<ImplClass>> candidates;
     std::shared_ptr<ImplClass> implClass = implClassMgr.SearchSimplePriority(candidates);
     ASSERT_EQ(implClass, nullptr);
@@ -803,7 +803,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, SearchSimplePriority001, TestSize.Level
 HWTEST_F(PluginsManagerSrcFrameWorkTest, CompareBoolPriority001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: CompareBoolPriority001 start";
-    ImplClassMgr &implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
+    ImplClassMgr& implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
     AttrData lhs;
     AttrData rhs;
     PriorityType type = PriorityType::PRIORITY_ORDER_BY_ATTR_ASCENDING;
@@ -828,7 +828,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, CompareBoolPriority001, TestSize.Level3
 HWTEST_F(PluginsManagerSrcFrameWorkTest, CompareUint32Priority001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: CompareUint32Priority001 start";
-    ImplClassMgr &implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
+    ImplClassMgr& implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
     AttrData lhs;
     AttrData rhs;
     PriorityType type = PriorityType::PRIORITY_ORDER_BY_ATTR_ASCENDING;
@@ -853,7 +853,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, CompareUint32Priority001, TestSize.Leve
 HWTEST_F(PluginsManagerSrcFrameWorkTest, CompareStringPriority001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: CompareStringPriority001 start";
-    ImplClassMgr &implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
+    ImplClassMgr& implClassMgr = DelayedRefSingleton<ImplClassMgr>::GetInstance();
     AttrData lhs;
     AttrData rhs;
     PriorityType type = PriorityType::PRIORITY_ORDER_BY_ATTR_ASCENDING;
@@ -862,8 +862,8 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, CompareStringPriority001, TestSize.Leve
     ASSERT_EQ(ret, ERR_COMP_ERROR);
     lhs.type_ = AttrDataType::ATTR_DATA_STRING;
     rhs.type_ = AttrDataType::ATTR_DATA_STRING;
-    string *str1 = new std::string("test");
-    string *str2 = new std::string("test");
+    string* str1 = new std::string("test");
+    string* str2 = new std::string("test");
     lhs.value_.stringValue = str1;
     rhs.value_.stringValue = str2;
     ret = implClassMgr.CompareStringPriority(lhs, rhs, type);
@@ -875,8 +875,8 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, CompareStringPriority001, TestSize.Leve
     ASSERT_EQ(ret, ERR_COMP_ERROR);
     lhs2.type_ = AttrDataType::ATTR_DATA_STRING;
     rhs2.type_ = AttrDataType::ATTR_DATA_STRING;
-    string *str3 = new std::string("test");
-    string *str4 = new std::string("test");
+    string* str3 = new std::string("test");
+    string* str4 = new std::string("test");
     lhs2.value_.stringValue = str3;
     rhs2.value_.stringValue = str4;
     ret = implClassMgr.CompareStringPriority(lhs, rhs, type);
@@ -988,7 +988,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, AnalyzeStringSetTest001, TestSize.Level
 HWTEST_F(PluginsManagerSrcFrameWorkTest, RegisterTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: RegisterTest001 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     std::weak_ptr<Plugin> plugin;
     const nlohmann::json classInfo;
     uint32_t ret = implClass.Register(plugin, classInfo);
@@ -1007,9 +1007,9 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, RegisterTest001, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, CreateObjectTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: CreateObjectTest001 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     uint32_t errorCode;
-    PluginClassBase *ret = implClass.CreateObject(errorCode);
+    PluginClassBase* ret = implClass.CreateObject(errorCode);
     ASSERT_EQ(errorCode, ERR_INTERNAL);
     ASSERT_EQ(ret, nullptr);
     implClass.state_ = ClassState::CLASS_STATE_REGISTERED;
@@ -1035,7 +1035,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, CreateObjectTest001, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, GetPackageNameTest002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: GetPackageNameTest002 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     implClass.state_ = ClassState::CLASS_STATE_REGISTERED;
     implClass.pluginRef_.lock() = nullptr;
     const std::string ret = implClass.GetPackageName();
@@ -1051,7 +1051,7 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, GetPackageNameTest002, TestSize.Level3)
 HWTEST_F(PluginsManagerSrcFrameWorkTest, IsSupportTest002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: IsSupportTest002 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     uint16_t interfaceID = 0;
     bool ret = implClass.IsSupport(interfaceID);
     ASSERT_EQ(ret, false);
@@ -1093,9 +1093,9 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, OnObjectDestroyTest002, TestSize.Level3
 HWTEST_F(PluginsManagerSrcFrameWorkTest, GetCapabilityTest002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: GetCapabilityTest002 start";
-    ImplClass &implClass = DelayedRefSingleton<ImplClass>::GetInstance();
+    ImplClass& implClass = DelayedRefSingleton<ImplClass>::GetInstance();
     const std::string key = "";
-    const AttrData *ret = implClass.GetCapability(key);
+    const AttrData* ret = implClass.GetCapability(key);
     ASSERT_EQ(ret, nullptr);
     implClass.state_ = ClassState::CLASS_STATE_REGISTERED;
     ret = implClass.GetCapability(key);
@@ -1113,20 +1113,20 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, ExecuteVersionAnalysis001, TestSize.Lev
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ExecuteVersionAnalysis001 start";
     Plugin plugin;
     string input = "";
-    VersionParseStep step = static_cast<OHOS::MultimediaPlugin::VersionParseStep> (0);
-    uint16_t versionArray[4] = {0};
+    VersionParseStep step = static_cast<OHOS::MultimediaPlugin::VersionParseStep>(0);
+    uint16_t versionArray[4] = { 0 };
     uint32_t ret = plugin.ExecuteVersionAnalysis(input, step, versionArray);
     ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
-    step = static_cast<OHOS::MultimediaPlugin::VersionParseStep> (1);
+    step = static_cast<OHOS::MultimediaPlugin::VersionParseStep>(1);
     ret = plugin.ExecuteVersionAnalysis(input, step, versionArray);
     ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
-    step = static_cast<OHOS::MultimediaPlugin::VersionParseStep> (2);
+    step = static_cast<OHOS::MultimediaPlugin::VersionParseStep>(2);
     ret = plugin.ExecuteVersionAnalysis(input, step, versionArray);
     ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
-    step = static_cast<OHOS::MultimediaPlugin::VersionParseStep> (3);
+    step = static_cast<OHOS::MultimediaPlugin::VersionParseStep>(3);
     ret = plugin.ExecuteVersionAnalysis(input, step, versionArray);
     ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
-    step = static_cast<OHOS::MultimediaPlugin::VersionParseStep> (7);
+    step = static_cast<OHOS::MultimediaPlugin::VersionParseStep>(7);
     ret = plugin.ExecuteVersionAnalysis(input, step, versionArray);
     ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: ExecuteVersionAnalysis001 end";
@@ -1153,5 +1153,5 @@ HWTEST_F(PluginsManagerSrcFrameWorkTest, GetUint16ValueFromDecimal001, TestSize.
     ASSERT_EQ(ret, ERR_INVALID_PARAMETER);
     GTEST_LOG_(INFO) << "PluginsManagerSrcFrameWorkTest: GetUint16ValueFromDecimal001 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

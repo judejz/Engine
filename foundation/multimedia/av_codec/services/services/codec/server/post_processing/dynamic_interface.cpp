@@ -18,7 +18,7 @@
 #include "utils.h"
 
 namespace {
-static constexpr const char* LIBRARY_PATH{"libvideoprocessingengine.z.so"};
+static constexpr const char* LIBRARY_PATH { "libvideoprocessingengine.z.so" };
 }
 
 namespace OHOS {

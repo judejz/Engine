@@ -21,20 +21,16 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-EventLoopSelect::EventLoopSelect()
-{
-}
+EventLoopSelect::EventLoopSelect() {}
 
-EventLoopSelect::~EventLoopSelect()
-{
-}
+EventLoopSelect::~EventLoopSelect() {}
 
 int EventLoopSelect::Initialize()
 {
     return E_OK;
 }
 
-int EventLoopSelect::Prepare(const std::set<EventImpl *> &polling)
+int EventLoopSelect::Prepare(const std::set<EventImpl*>& polling)
 {
     (void)polling;
     return E_OK;
@@ -55,25 +51,25 @@ int EventLoopSelect::WakeUp()
     return E_OK;
 }
 
-int EventLoopSelect::Exit(const std::set<EventImpl *> &polling)
+int EventLoopSelect::Exit(const std::set<EventImpl*>& polling)
 {
     (void)polling;
     return E_OK;
 }
 
-int EventLoopSelect::AddEvent(EventImpl *event)
+int EventLoopSelect::AddEvent(EventImpl* event)
 {
     (void)event;
     return E_OK;
 }
 
-int EventLoopSelect::RemoveEvent(EventImpl *event)
+int EventLoopSelect::RemoveEvent(EventImpl* event)
 {
     (void)event;
     return E_OK;
 }
 
-int EventLoopSelect::ModifyEvent(EventImpl *event, bool isAdd, EventsMask events)
+int EventLoopSelect::ModifyEvent(EventImpl* event, bool isAdd, EventsMask events)
 {
     (void)event;
     (void)isAdd;

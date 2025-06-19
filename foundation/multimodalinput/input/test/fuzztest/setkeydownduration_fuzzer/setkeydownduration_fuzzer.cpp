@@ -25,7 +25,8 @@
 
 namespace OHOS {
 namespace MMI {
-template <class T> size_t GetObject(T &object, const uint8_t *data, size_t size)
+template<class T>
+size_t GetObject(T& object, const uint8_t* data, size_t size)
 {
     size_t objectSize = sizeof(object);
     if (objectSize > size) {
@@ -38,7 +39,7 @@ template <class T> size_t GetObject(T &object, const uint8_t *data, size_t size)
     return objectSize;
 }
 
-size_t GetString(const uint8_t *data, size_t size, char *object, size_t objectSize)
+size_t GetString(const uint8_t* data, size_t size, char* object, size_t objectSize)
 {
     if (objectSize > size) {
         return 0;
@@ -50,7 +51,7 @@ size_t GetString(const uint8_t *data, size_t size, char *object, size_t objectSi
     return objectSize;
 }
 
-void SetKeyDownDurationFuzzTest(const uint8_t *data, size_t size)
+void SetKeyDownDurationFuzzTest(const uint8_t* data, size_t size)
 {
     size_t startPos = 0;
     size_t stringSize = 4;
@@ -61,11 +62,11 @@ void SetKeyDownDurationFuzzTest(const uint8_t *data, size_t size)
     startPos += GetObject<int32_t>(delay, data + startPos, size - startPos);
     InputManager::GetInstance()->SetKeyDownDuration(businessId, delay);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::MMI::SetKeyDownDurationFuzzTest(data, size);

@@ -62,7 +62,7 @@ typedef struct OH_AudioManager OH_AudioManager;
  *                                                        1.The param of audioManager is nullptr;
  * @since 12
  */
-OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager);
+OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager** audioManager);
 
 /**
  * @brief Get audio scene.
@@ -75,7 +75,7 @@ OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager);
  *                                                        2.The param of scene is nullptr.
  * @since 12
  */
-OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager* manager, OH_AudioScene *scene);
+OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager* manager, OH_AudioScene* scene);
 
 #ifdef __cplusplus
 }

@@ -57,7 +57,7 @@ public:
 
     void CorrectBuffer(const AVBufferPtr& bufferPtr)
     {
-        if (!enable_ || bufferPtr == nullptr ||bufferPtr->IsEmpty()) {
+        if (!enable_ || bufferPtr == nullptr || bufferPtr->IsEmpty()) {
             return;
         }
         CorrectBufferImpl(bufferPtr);
@@ -68,7 +68,7 @@ protected:
     virtual void DisableImpl() {}
     virtual void ResetImpl() {}
     virtual void CorrectBufferImpl(const AVBufferPtr& bufferPtr) {}
-    bool enable_ {false};
+    bool enable_ { false };
     std::unique_ptr<PtsCalibrationStrategy> ptsCalibrationStrategy_;
 };
 } // namespace Pipeline

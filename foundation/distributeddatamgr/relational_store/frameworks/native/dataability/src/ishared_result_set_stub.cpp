@@ -23,12 +23,12 @@
 namespace OHOS::NativeRdb {
 using namespace OHOS::Rdb;
 
-std::function<sptr<ISharedResultSet>(std::shared_ptr<AbsSharedResultSet>,
-    MessageParcel &)> ISharedResultSet::providerCreator_ = ISharedResultSetStub::CreateStub;
+std::function<sptr<ISharedResultSet>(std::shared_ptr<AbsSharedResultSet>, MessageParcel&)>
+    ISharedResultSet::providerCreator_ = ISharedResultSetStub::CreateStub;
 constexpr ISharedResultSetStub::Handler ISharedResultSetStub::handlers[static_cast<uint32_t>(ResultSetCode::FUNC_BUTT)];
 
-sptr<ISharedResultSet> ISharedResultSetStub::CreateStub(std::shared_ptr<AbsSharedResultSet> result,
-    OHOS::MessageParcel &parcel)
+sptr<ISharedResultSet> ISharedResultSetStub::CreateStub(
+    std::shared_ptr<AbsSharedResultSet> result, OHOS::MessageParcel& parcel)
 {
     sptr<ISharedResultSet> stub = new (std::nothrow) ISharedResultSetStub(result);
     if (stub == nullptr) {
@@ -49,14 +49,11 @@ sptr<ISharedResultSet> ISharedResultSetStub::CreateStub(std::shared_ptr<AbsShare
 
 ISharedResultSetStub::ISharedResultSetStub(std::shared_ptr<AbsSharedResultSet> resultSet)
     : resultSet_(std::move(resultSet))
-{
-}
-ISharedResultSetStub::~ISharedResultSetStub()
-{
-}
+{}
+ISharedResultSetStub::~ISharedResultSetStub() {}
 
-int ISharedResultSetStub::OnRemoteRequest(uint32_t code, OHOS::MessageParcel &data,
-    OHOS::MessageParcel &reply, OHOS::MessageOption &option)
+int ISharedResultSetStub::OnRemoteRequest(
+    uint32_t code, OHOS::MessageParcel& data, OHOS::MessageParcel& reply, OHOS::MessageOption& option)
 {
     if (GetDescriptor() != data.ReadInterfaceToken()) {
         LOG_ERROR("IPC descriptor is  not equal.");
@@ -75,7 +72,7 @@ int ISharedResultSetStub::OnRemoteRequest(uint32_t code, OHOS::MessageParcel &da
     return (this->*handler)(data, reply);
 }
 
-int ISharedResultSetStub::HandleGetRowCountRequest(MessageParcel &data, MessageParcel &reply)
+int ISharedResultSetStub::HandleGetRowCountRequest(MessageParcel& data, MessageParcel& reply)
 {
     int count = -1;
     int errCode = resultSet_->GetRowCount(count);
@@ -87,7 +84,7 @@ int ISharedResultSetStub::HandleGetRowCountRequest(MessageParcel &data, MessageP
     return NO_ERROR;
 }
 
-int ISharedResultSetStub::HandleGetColumnNamesRequest(MessageParcel &data, MessageParcel &reply)
+int ISharedResultSetStub::HandleGetColumnNamesRequest(MessageParcel& data, MessageParcel& reply)
 {
     auto [errCode, names] = GetColumnNames();
     reply.WriteInt32(errCode);
@@ -98,7 +95,7 @@ int ISharedResultSetStub::HandleGetColumnNamesRequest(MessageParcel &data, Messa
     return NO_ERROR;
 }
 
-int ISharedResultSetStub::HandleOnGoRequest(MessageParcel &data, MessageParcel &reply)
+int ISharedResultSetStub::HandleOnGoRequest(MessageParcel& data, MessageParcel& reply)
 {
     int oldRow = data.ReadInt32();
     int newRow = data.ReadInt32();
@@ -108,7 +105,7 @@ int ISharedResultSetStub::HandleOnGoRequest(MessageParcel &data, MessageParcel &
     return NO_ERROR;
 }
 
-int ISharedResultSetStub::HandleCloseRequest(MessageParcel &data, MessageParcel &reply)
+int ISharedResultSetStub::HandleCloseRequest(MessageParcel& data, MessageParcel& reply)
 {
     int errCode = resultSet_->Close();
     reply.WriteInt32(errCode);

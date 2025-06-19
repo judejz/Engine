@@ -33,10 +33,10 @@ namespace DistributedDB {
 class KvDBCommitNotifyFilterAbleData;
 
 struct ImportFileInfo {
-    std::string backupDir; // the directory of the current database backup
-    std::string unpackedDir; // the directory of the unpacked import file
-    std::string currentDir; // the directory of the current database
-    std::string curValidFile; // the file imply that the current directory is valid
+    std::string backupDir;     // the directory of the current database backup
+    std::string unpackedDir;   // the directory of the unpacked import file
+    std::string currentDir;    // the directory of the current database
+    std::string curValidFile;  // the file imply that the current directory is valid
     std::string backValidFile; // the file imply that the backup directory is valid
 };
 
@@ -60,16 +60,16 @@ public:
     DISABLE_COPY_ASSIGN_MOVE(GenericKvDB);
 
     // Get properties of this database.
-    const KvDBProperties &GetMyProperties() const override;
+    const KvDBProperties& GetMyProperties() const override;
 
     // Create a db connection.
-    IKvDBConnection *GetDBConnection(int &errCode) final;
+    IKvDBConnection* GetDBConnection(int& errCode) final;
 
     // Called when all connections of this database closed.
-    void OnClose(const std::function<void(void)> &notifier) final;
+    void OnClose(const std::function<void(void)>& notifier) final;
 
     // Publish event when a commit action happened.
-    virtual void CommitNotify(int notifyEvent, KvDBCommitNotifyFilterAbleData *data);
+    virtual void CommitNotify(int notifyEvent, KvDBCommitNotifyFilterAbleData* data);
 
     // Invoked automatically when connection count is zero
     virtual void Close() = 0;
@@ -78,22 +78,22 @@ public:
 
     virtual void ReEnableConnection(OperatePerm perm);
 
-    virtual int Rekey(const CipherPassword &passwd) = 0;
+    virtual int Rekey(const CipherPassword& passwd) = 0;
 
     // Empty passwords represent non-encrypted files.
     // Export existing database files to a specified database file in the specified directory.
-    virtual int Export(const std::string &filePath, const CipherPassword &passwd) = 0;
+    virtual int Export(const std::string& filePath, const CipherPassword& passwd) = 0;
 
     // Import the existing database files to the specified database file in the specified directory.
-    virtual int Import(const std::string &filePath, const CipherPassword &passwd) = 0;
+    virtual int Import(const std::string& filePath, const CipherPassword& passwd) = 0;
 
     // Release a db connection.
-    void ReleaseDBConnection(GenericKvDBConnection *connection);
+    void ReleaseDBConnection(GenericKvDBConnection* connection);
 
     // Register an event listener.
-    NotificationChain::Listener *RegisterEventListener(EventType type,
-        const NotificationChain::Listener::OnEvent &onEvent,
-        const NotificationChain::Listener::OnFinalize &onFinalize, int &errCode);
+    NotificationChain::Listener* RegisterEventListener(EventType type,
+        const NotificationChain::Listener::OnEvent& onEvent, const NotificationChain::Listener::OnFinalize& onFinalize,
+        int& errCode);
 
     // Get event notify counter.
     uint64_t GetEventNotifyCounter() const;
@@ -102,7 +102,7 @@ public:
 
     void EnableAutonomicUpgrade() override {};
 
-    void SetCorruptHandler(const DatabaseCorruptHandler &handler) override;
+    void SetCorruptHandler(const DatabaseCorruptHandler& handler) override;
 
     int RegisterFunction(RegisterFuncType type);
 
@@ -110,11 +110,11 @@ public:
 
     uint32_t GetRegisterFunctionCount(RegisterFuncType type) const;
 
-    virtual int TransObserverTypeToRegisterFunctionType(int observerType, RegisterFuncType &type) const;
+    virtual int TransObserverTypeToRegisterFunctionType(int observerType, RegisterFuncType& type) const;
 
-    virtual int TransConflictTypeToRegisterFunctionType(int conflictType, RegisterFuncType &type) const;
+    virtual int TransConflictTypeToRegisterFunctionType(int conflictType, RegisterFuncType& type) const;
 
-    virtual int CheckDataStatus(const Key &key, const Value &value, bool isDeleted) const;
+    virtual int CheckDataStatus(const Key& key, const Value& value, bool isDeleted) const;
 
     virtual bool CheckWritePermission() const;
 
@@ -132,10 +132,10 @@ public:
 
 protected:
     // Create a connection object, no DB ref increased.
-    virtual GenericKvDBConnection *NewConnection(int &errCode) = 0;
+    virtual GenericKvDBConnection* NewConnection(int& errCode) = 0;
 
     // Delete a connection object.
-    virtual void DelConnection(GenericKvDBConnection *connection);
+    virtual void DelConnection(GenericKvDBConnection* connection);
 
     // Called when a new connection created.
     void IncreaseConnectionCounter();
@@ -150,27 +150,27 @@ protected:
     void UnRegisterNotificationEventType(int eventType);
 
     // Access 'properties_' for derived class.
-    const KvDBProperties &MyProp() const;
-    KvDBProperties &MyProp();
+    const KvDBProperties& MyProp() const;
+    KvDBProperties& MyProp();
 
 #ifndef OMIT_MULTI_VER
-    static int GetWorkDir(const KvDBProperties &kvDBProp, std::string &workDir);
+    static int GetWorkDir(const KvDBProperties& kvDBProp, std::string& workDir);
 #endif
 
     void CorruptNotify() const;
 
-    std::string GetStoreIdOnlyIdentifier(const KvDBProperties &properties) const;
+    std::string GetStoreIdOnlyIdentifier(const KvDBProperties& properties) const;
 
-    void GetStoreDirectory(const KvDBProperties &properties, int dbType,
-        std::string &storeDir, std::string &storeOnlyDir) const;
+    void GetStoreDirectory(
+        const KvDBProperties& properties, int dbType, std::string& storeDir, std::string& storeOnlyDir) const;
 
-    PerformanceAnalysis *performance_;
+    PerformanceAnalysis* performance_;
     DatabaseCorruptHandler corruptHandler_;
     DeviceID devId_;
 
 private:
     // Do commit notify in task pool.
-    void CommitNotifyAsync(int notifyEvent, KvDBCommitNotifyFilterAbleData *data);
+    void CommitNotifyAsync(int notifyEvent, KvDBCommitNotifyFilterAbleData* data);
 
     void CorruptNotifyAsync() const;
 
@@ -185,7 +185,7 @@ private:
     // Fields for tracking the connection count and invoking callbacks.
     std::atomic<int> connectionCount_;
     std::vector<std::function<void(void)>> closeNotifiers_;
-    NotificationChain *notificationChain_;
+    NotificationChain* notificationChain_;
     KvDBProperties properties_;
     std::mutex connectMutex_;
     mutable std::mutex corruptMutex_;

@@ -40,7 +40,7 @@ public:
     virtual int GetCount() const = 0;
 
     // Get next entry, return errCode if it fails.
-    virtual int GetNext(Entry &entry, bool isCopy) const = 0;
+    virtual int GetNext(Entry& entry, bool isCopy) const = 0;
 };
 } // namespace DistributedDB
 

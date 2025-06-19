@@ -25,10 +25,10 @@
  * @param data event data
  * @param len  event data len
  */
-static __always_inline void output_to_user(enum event_type type, void *data, __u32 len)
+static __always_inline void output_to_user(enum event_type type, void* data, __u32 len)
 {
     if (data && len > 0) {
-        struct event *e = bpf_ringbuf_reserve(&EVENT_MAP, sizeof(struct event), 0);
+        struct event* e = bpf_ringbuf_reserve(&EVENT_MAP, sizeof(struct event), 0);
         if (!e) {
             return;
         }
@@ -59,7 +59,7 @@ static __always_inline void output_to_user(enum event_type type, void *data, __u
  *
  * @param tuple struct match_tuple
  */
-static __always_inline void log_intercept(struct match_tuple *tuple)
+static __always_inline void log_intercept(struct match_tuple* tuple)
 {
     if (!tuple) {
         return;
@@ -90,7 +90,7 @@ static __always_inline void log_intercept(struct match_tuple *tuple)
  *
  * @param tuple struct match_tuple
  */
-static __always_inline void log_tuple(struct match_tuple *tuple)
+static __always_inline void log_tuple(struct match_tuple* tuple)
 {
     if (!tuple) {
         return;
@@ -152,8 +152,8 @@ static __always_inline void log_dbg3(enum debug_type type, enum stream_dir dir, 
     output_to_user(EVENT_DEBUG, &ev, sizeof(struct debug_event));
 }
 
-static __always_inline void log_dbg4(enum debug_type type, enum stream_dir dir, __u32 arg1, __u32 arg2, __u32 arg3,
-    __u32 arg4)
+static __always_inline void log_dbg4(
+    enum debug_type type, enum stream_dir dir, __u32 arg1, __u32 arg2, __u32 arg3, __u32 arg4)
 {
     struct debug_event ev = {
         .type = type,
@@ -167,8 +167,8 @@ static __always_inline void log_dbg4(enum debug_type type, enum stream_dir dir, 
     output_to_user(EVENT_DEBUG, &ev, sizeof(struct debug_event));
 }
 
-static __always_inline void log_dbg5(enum debug_type type, enum stream_dir dir, __u32 arg1, __u32 arg2, __u32 arg3,
-    __u32 arg4, __u32 arg5)
+static __always_inline void log_dbg5(
+    enum debug_type type, enum stream_dir dir, __u32 arg1, __u32 arg2, __u32 arg3, __u32 arg4, __u32 arg5)
 {
     struct debug_event ev = {
         .type = type,

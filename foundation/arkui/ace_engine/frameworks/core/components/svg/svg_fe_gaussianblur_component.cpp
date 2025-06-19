@@ -45,7 +45,6 @@ RefPtr<Element> SvgFeGaussianBlurComponent::CreateElement()
     return AceType::MakeRefPtr<SvgFeGaussianBlurElement>();
 }
 
-
 RefPtr<RenderNode> SvgFeGaussianBlurComponent::CreateRenderNode()
 {
     return RenderSvgFeGaussianBlur::Create();

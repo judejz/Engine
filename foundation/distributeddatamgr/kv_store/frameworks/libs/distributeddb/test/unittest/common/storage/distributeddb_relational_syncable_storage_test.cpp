@@ -32,18 +32,18 @@ constexpr const char* STORE_ID = "Relational_Store_ID";
 std::string g_testDir;
 std::string g_dbDir;
 
-const std::string NORMAL_CREATE_TABLE_SQL = "CREATE TABLE IF NOT EXISTS sync_data(" \
-    "key         BLOB NOT NULL UNIQUE," \
-    "value       BLOB," \
-    "timestamp   INT  NOT NULL," \
-    "flag        INT  NOT NULL," \
-    "device      BLOB," \
-    "ori_device  BLOB," \
-    "hash_key    BLOB PRIMARY KEY NOT NULL," \
-    "w_timestamp INT," \
-    "UNIQUE(device, ori_device));" \
-    "CREATE INDEX key_index ON sync_data (key, flag);";
-}
+const std::string NORMAL_CREATE_TABLE_SQL = "CREATE TABLE IF NOT EXISTS sync_data("
+                                            "key         BLOB NOT NULL UNIQUE,"
+                                            "value       BLOB,"
+                                            "timestamp   INT  NOT NULL,"
+                                            "flag        INT  NOT NULL,"
+                                            "device      BLOB,"
+                                            "ori_device  BLOB,"
+                                            "hash_key    BLOB PRIMARY KEY NOT NULL,"
+                                            "w_timestamp INT,"
+                                            "UNIQUE(device, ori_device));"
+                                            "CREATE INDEX key_index ON sync_data (key, flag);";
+} // namespace
 
 class DistributedDBRelationalSyncableStorageTest : public testing::Test {
 public:
@@ -53,12 +53,9 @@ public:
     void TearDown();
 };
 
+void DistributedDBRelationalSyncableStorageTest::SetUpTestCase(void) {}
 
-void DistributedDBRelationalSyncableStorageTest::SetUpTestCase(void)
-{}
-
-void DistributedDBRelationalSyncableStorageTest::TearDownTestCase(void)
-{}
+void DistributedDBRelationalSyncableStorageTest::TearDownTestCase(void) {}
 
 void DistributedDBRelationalSyncableStorageTest::SetUp(void)
 {
@@ -79,16 +76,16 @@ void DistributedDBRelationalSyncableStorageTest::TearDown(void)
  * @tc.type: FUNC
  * @tc.require:
  * @tc.author: xulianhui
-  */
+ */
 HWTEST_F(DistributedDBRelationalSyncableStorageTest, SchemaRefTest001, TestSize.Level1)
 {
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     ASSERT_NE(db, nullptr);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, "PRAGMA journal_mode=WAL;"), SQLITE_OK);
 
     RelationalDBProperties properties;
     auto sqliteStorageEngine = std::make_shared<SQLiteSingleRelationalStorageEngine>(properties);
-    RelationalSyncAbleStorage *syncAbleStorage = new RelationalSyncAbleStorage(sqliteStorageEngine);
+    RelationalSyncAbleStorage* syncAbleStorage = new RelationalSyncAbleStorage(sqliteStorageEngine);
 
     static std::atomic<bool> isFinish(false);
     int getCount = 0;

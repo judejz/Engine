@@ -21,7 +21,7 @@
 
 namespace OHOS::Ace::NG {
 
-class  ACE_EXPORT LinearSplitModelNG : public OHOS::Ace::LinearSplitModel {
+class ACE_EXPORT LinearSplitModelNG : public OHOS::Ace::LinearSplitModel {
 public:
     void Create(SplitType splitType) override;
     void SetResizable(NG::SplitType splitType, bool resizable) override;

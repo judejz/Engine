@@ -52,7 +52,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_001, TestSize.Lev
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->StartScreenCapture());
     sleep(RECORDER_TIME);
@@ -137,7 +137,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_004, TestSize.Lev
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->StartScreenCapture());
@@ -187,15 +187,11 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_006, TestSize.Lev
     MEDIA_LOGI("ScreenCaptureUnitTest screen_capture_exclude_content_006 before");
     SetConfig(config_);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 0,
-        .audioChannels = 0,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 0, .audioChannels = 0, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.videoInfo.videoCapInfo.videoSource = VIDEO_SOURCE_SURFACE_RGBA;
@@ -228,15 +224,11 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_007, TestSize.Lev
     MEDIA_LOGI("ScreenCaptureUnitTest screen_capture_exclude_content_007 before");
     SetConfig(config_);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 0,
-        .audioChannels = 0,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 0, .audioChannels = 0, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 0,
-        .audioChannels = 0,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 0, .audioChannels = 0, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.videoInfo.videoCapInfo.videoSource = VIDEO_SOURCE_SURFACE_RGBA;
@@ -278,7 +270,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_008, TestSize.Lev
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
@@ -300,15 +292,11 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_009, TestSize.Lev
     MEDIA_LOGI("ScreenCaptureUnitTest screen_capture_exclude_content_009 after");
     SetConfig(config_);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 0,
-        .audioChannels = 0,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 0, .audioChannels = 0, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 0,
-        .audioChannels = 0,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 0, .audioChannels = 0, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
     config_.videoInfo.videoCapInfo.videoSource = VIDEO_SOURCE_SURFACE_RGBA;
@@ -321,7 +309,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_009, TestSize.Lev
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
@@ -352,9 +340,9 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_010, TestSize.Lev
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds1 = {1, 3, 5};
+    vector<int> windowIds1 = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds1[0], static_cast<int32_t>(windowIds1.size())));
-    vector<int> windowIds2 = {2, 4, 6};
+    vector<int> windowIds2 = { 2, 4, 6 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds2[0], static_cast<int32_t>(windowIds2.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
@@ -385,9 +373,9 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_011, TestSize.Lev
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds1 = {1, 3, 5};
+    vector<int> windowIds1 = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds1[0], static_cast<int32_t>(windowIds1.size())));
-    vector<int> windowIds2 = {1, 4, 6};
+    vector<int> windowIds2 = { 1, 4, 6 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds2[0], static_cast<int32_t>(windowIds2.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
@@ -418,9 +406,9 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_012, TestSize.Lev
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds1 = {1, 3, 5};
+    vector<int> windowIds1 = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds1[0], static_cast<int32_t>(windowIds1.size())));
-    vector<int> windowIds2 = {1, 3, 5};
+    vector<int> windowIds2 = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds2[0], static_cast<int32_t>(windowIds2.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
@@ -444,20 +432,16 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_save_file_01, Tes
     SetRecorderInfo("screen_capture_exclude_content_save_file_01.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
 
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->StartScreenRecording());
     sleep(RECORDER_TIME);
@@ -479,15 +463,11 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_save_file_02, Tes
     SetRecorderInfo("screen_capture_exclude_content_save_file_02.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
 
@@ -513,15 +493,11 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_save_file_03, Tes
     SetRecorderInfo("screen_capture_exclude_content_save_file_03.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
 
@@ -547,20 +523,16 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_save_file_04, Tes
     SetRecorderInfo("screen_capture_exclude_content_save_file_04.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 0,
-        .audioChannels = 0,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 0, .audioChannels = 0, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
 
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
@@ -584,20 +556,16 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_save_file_05, Tes
     SetRecorderInfo("screen_capture_exclude_content_save_file_05.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
 
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
@@ -621,22 +589,18 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_save_file_06, Tes
     SetRecorderInfo("screen_capture_exclude_content_save_file_06.mp4", recorderInfo);
     SetConfigFile(config_, recorderInfo);
     AudioCaptureInfo micCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::SOURCE_DEFAULT
     };
     config_.audioInfo.micCapInfo = micCapInfo;
     AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 16000,
-        .audioChannels = 2,
-        .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
+        .audioSampleRate = 16000, .audioChannels = 2, .audioSource = AudioCaptureSourceType::ALL_PLAYBACK
     };
     config_.audioInfo.innerCapInfo = innerCapInfo;
 
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds1 = {1, 3, 5};
+    vector<int> windowIds1 = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds1[0], static_cast<int32_t>(windowIds1.size())));
-    vector<int> windowIds2 = {2, 4, 6};
+    vector<int> windowIds2 = { 2, 4, 6 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds2[0], static_cast<int32_t>(windowIds2.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
@@ -678,7 +642,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_with_surface_01, 
     EXPECT_EQ(MSERR_OK, recorder->Prepare());
     sptr<OHOS::Surface> consumer = recorder->GetSurface(videoSourceId);
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
@@ -732,7 +696,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_with_surface_02, 
     EXPECT_EQ(MSERR_OK, recorder->Prepare());
     sptr<OHOS::Surface> consumer = recorder->GetSurface(videoSourceId);
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
@@ -780,9 +744,9 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_with_surface_03, 
     EXPECT_EQ(MSERR_OK, recorder->Prepare());
     sptr<OHOS::Surface> consumer = recorder->GetSurface(videoSourceId);
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds1 = {1, 3, 5};
+    vector<int> windowIds1 = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds1[0], static_cast<int32_t>(windowIds1.size())));
-    vector<int> windowIds2 = {2, 4, 6};
+    vector<int> windowIds2 = { 2, 4, 6 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds2[0], static_cast<int32_t>(windowIds2.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
@@ -820,7 +784,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_after_start_001, 
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
     EXPECT_EQ(MSERR_OK, screenCapture_->StartScreenCapture());
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     sleep(RECORDER_TIME);
     EXPECT_EQ(MSERR_OK, screenCapture_->StopScreenCapture());
@@ -905,7 +869,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_after_start_004, 
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
     EXPECT_EQ(MSERR_OK, screenCapture_->StartScreenCapture());
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
@@ -943,7 +907,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_video_size_0001, 
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->StartScreenCapture());
     sleep(RECORDER_TIME);
@@ -1056,7 +1020,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_video_size_0004, 
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
@@ -1096,9 +1060,9 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_video_size_0005, 
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds1 = {1, 3, 5};
+    vector<int> windowIds1 = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds1[0], static_cast<int32_t>(windowIds1.size())));
-    vector<int> windowIds2 = {2, 4, 6};
+    vector<int> windowIds2 = { 2, 4, 6 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds2[0], static_cast<int32_t>(windowIds2.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
@@ -1124,8 +1088,8 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_from_display_001,
     sptr<Display> display = DisplayManager::GetInstance().GetDefaultDisplaySync();
     ASSERT_NE(display, nullptr);
     cout << "get displayinfo: " << endl;
-    cout << "width: " << display->GetWidth() << "; height: " << display->GetHeight() << "; density: " <<
-        display->GetDpi() << "; refreshRate: " << display->GetRefreshRate() << endl;
+    cout << "width: " << display->GetWidth() << "; height: " << display->GetHeight()
+         << "; density: " << display->GetDpi() << "; refreshRate: " << display->GetRefreshRate() << endl;
 
     config_.videoInfo.videoCapInfo.videoFrameWidth = display->GetWidth();
     config_.videoInfo.videoCapInfo.videoFrameHeight = display->GetHeight();
@@ -1138,7 +1102,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_from_display_001,
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->StartScreenCapture());
     sleep(RECORDER_TIME);
@@ -1161,8 +1125,8 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_from_display_002,
     sptr<Display> display = DisplayManager::GetInstance().GetDefaultDisplaySync();
     ASSERT_NE(display, nullptr);
     cout << "get displayinfo: " << endl;
-    cout << "width: " << display->GetWidth() << "; height: " << display->GetHeight() << "; density: " <<
-        display->GetDpi() << "; refreshRate: " << display->GetRefreshRate() << endl;
+    cout << "width: " << display->GetWidth() << "; height: " << display->GetHeight()
+         << "; density: " << display->GetDpi() << "; refreshRate: " << display->GetRefreshRate() << endl;
 
     config_.videoInfo.videoCapInfo.videoFrameWidth = display->GetWidth();
     config_.videoInfo.videoCapInfo.videoFrameHeight = display->GetHeight();
@@ -1197,8 +1161,8 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_from_display_003,
     sptr<Display> display = DisplayManager::GetInstance().GetDefaultDisplaySync();
     ASSERT_NE(display, nullptr);
     cout << "get displayinfo: " << endl;
-    cout << "width: " << display->GetWidth() << "; height: " << display->GetHeight() << "; density: " <<
-        display->GetDpi() << "; refreshRate: " << display->GetRefreshRate() << endl;
+    cout << "width: " << display->GetWidth() << "; height: " << display->GetHeight()
+         << "; density: " << display->GetDpi() << "; refreshRate: " << display->GetRefreshRate() << endl;
 
     config_.videoInfo.videoCapInfo.videoFrameWidth = display->GetWidth();
     config_.videoInfo.videoCapInfo.videoFrameHeight = display->GetHeight();
@@ -1234,8 +1198,8 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_from_display_004,
     sptr<Display> display = DisplayManager::GetInstance().GetDefaultDisplaySync();
     ASSERT_NE(display, nullptr);
     cout << "get displayinfo: " << endl;
-    cout << "width: " << display->GetWidth() << "; height: " << display->GetHeight() << "; density: " <<
-        display->GetDpi() << "; refreshRate: " << display->GetRefreshRate() << endl;
+    cout << "width: " << display->GetWidth() << "; height: " << display->GetHeight()
+         << "; density: " << display->GetDpi() << "; refreshRate: " << display->GetRefreshRate() << endl;
 
     config_.videoInfo.videoCapInfo.videoFrameWidth = display->GetWidth();
     config_.videoInfo.videoCapInfo.videoFrameHeight = display->GetHeight();
@@ -1248,7 +1212,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_from_display_004,
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
@@ -1273,8 +1237,8 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_from_display_005,
     sptr<Display> display = DisplayManager::GetInstance().GetDefaultDisplaySync();
     ASSERT_NE(display, nullptr);
     cout << "get displayinfo: " << endl;
-    cout << "width: " << display->GetWidth() << "; height: " << display->GetHeight() << "; density: " <<
-        display->GetDpi() << "; refreshRate: " << display->GetRefreshRate() << endl;
+    cout << "width: " << display->GetWidth() << "; height: " << display->GetHeight()
+         << "; density: " << display->GetDpi() << "; refreshRate: " << display->GetRefreshRate() << endl;
 
     config_.videoInfo.videoCapInfo.videoFrameWidth = display->GetWidth();
     config_.videoInfo.videoCapInfo.videoFrameHeight = display->GetHeight();
@@ -1287,9 +1251,9 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_from_display_005,
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds1 = {1, 3, 5};
+    vector<int> windowIds1 = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds1[0], static_cast<int32_t>(windowIds1.size())));
-    vector<int> windowIds2 = {2, 4, 6};
+    vector<int> windowIds2 = { 2, 4, 6 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds2[0], static_cast<int32_t>(windowIds2.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
@@ -1315,7 +1279,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_buffertest_001, T
     bool isMicrophone = true;
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->StartScreenCapture());
     int index = 200;
@@ -1328,8 +1292,9 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_buffertest_001, T
         sptr<OHOS::SurfaceBuffer> surfacebuffer = screenCapture_->AcquireVideoBuffer(fence, timestamp, damage);
         if (surfacebuffer != nullptr) {
             int32_t length = surfacebuffer->GetSize();
-            cout << "index video:" << index_video_frame++ << "; AcquireVideoBuffer, videoBufferLen:" <<
-                surfacebuffer->GetSize() << ", timestamp:" << timestamp << ", size:"<< length << endl;
+            cout << "index video:" << index_video_frame++
+                 << "; AcquireVideoBuffer, videoBufferLen:" << surfacebuffer->GetSize() << ", timestamp:" << timestamp
+                 << ", size:" << length << endl;
         } else {
             cout << "AcquireVideoBuffer failed" << endl;
         }
@@ -1372,8 +1337,9 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_buffertest_002, T
         sptr<OHOS::SurfaceBuffer> surfacebuffer = screenCapture_->AcquireVideoBuffer(fence, timestamp, damage);
         if (surfacebuffer != nullptr) {
             int32_t length = surfacebuffer->GetSize();
-            cout << "index video:" << index_video_frame++ << "; AcquireVideoBuffer, videoBufferLen:" <<
-                surfacebuffer->GetSize() << ", timestamp:" << timestamp << ", size:"<< length << endl;
+            cout << "index video:" << index_video_frame++
+                 << "; AcquireVideoBuffer, videoBufferLen:" << surfacebuffer->GetSize() << ", timestamp:" << timestamp
+                 << ", size:" << length << endl;
         } else {
             cout << "AcquireVideoBuffer failed" << endl;
         }
@@ -1417,8 +1383,9 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_buffertest_003, T
         sptr<OHOS::SurfaceBuffer> surfacebuffer = screenCapture_->AcquireVideoBuffer(fence, timestamp, damage);
         if (surfacebuffer != nullptr) {
             int32_t length = surfacebuffer->GetSize();
-            cout << "index video:" << index_video_frame++ << "; AcquireVideoBuffer, videoBufferLen:" <<
-                surfacebuffer->GetSize() << ", timestamp:" << timestamp << ", size:"<< length << endl;
+            cout << "index video:" << index_video_frame++
+                 << "; AcquireVideoBuffer, videoBufferLen:" << surfacebuffer->GetSize() << ", timestamp:" << timestamp
+                 << ", size:" << length << endl;
         } else {
             cout << "AcquireVideoBuffer failed" << endl;
         }
@@ -1449,7 +1416,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_buffertest_004, T
     bool isMicrophone = true;
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
@@ -1464,8 +1431,9 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_buffertest_004, T
         sptr<OHOS::SurfaceBuffer> surfacebuffer = screenCapture_->AcquireVideoBuffer(fence, timestamp, damage);
         if (surfacebuffer != nullptr) {
             int32_t length = surfacebuffer->GetSize();
-            cout << "index video:" << index_video_frame++ << "; AcquireVideoBuffer, videoBufferLen:" <<
-                surfacebuffer->GetSize() << ", timestamp:" << timestamp << ", size:"<< length << endl;
+            cout << "index video:" << index_video_frame++
+                 << "; AcquireVideoBuffer, videoBufferLen:" << surfacebuffer->GetSize() << ", timestamp:" << timestamp
+                 << ", size:" << length << endl;
         } else {
             cout << "AcquireVideoBuffer failed" << endl;
         }
@@ -1496,9 +1464,9 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_buffertest_005, T
     bool isMicrophone = true;
     screenCapture_->SetMicrophoneEnabled(isMicrophone);
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds1 = {1, 3, 5};
+    vector<int> windowIds1 = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds1[0], static_cast<int32_t>(windowIds1.size())));
-    vector<int> windowIds2 = {2, 4, 6};
+    vector<int> windowIds2 = { 2, 4, 6 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds2[0], static_cast<int32_t>(windowIds2.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
@@ -1513,8 +1481,9 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_buffertest_005, T
         sptr<OHOS::SurfaceBuffer> surfacebuffer = screenCapture_->AcquireVideoBuffer(fence, timestamp, damage);
         if (surfacebuffer != nullptr) {
             int32_t length = surfacebuffer->GetSize();
-            cout << "index video:" << index_video_frame++ << "; AcquireVideoBuffer, videoBufferLen:" <<
-                surfacebuffer->GetSize() << ", timestamp:" << timestamp << ", size:"<< length << endl;
+            cout << "index video:" << index_video_frame++
+                 << "; AcquireVideoBuffer, videoBufferLen:" << surfacebuffer->GetSize() << ", timestamp:" << timestamp
+                 << ", size:" << length << endl;
         } else {
             cout << "AcquireVideoBuffer failed" << endl;
         }
@@ -1575,7 +1544,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_with_surface_cb_0
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_, true, true, true));
 
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->StartScreenCaptureWithSurface(consumer));
     EXPECT_EQ(MSERR_OK, recorder->Start());
@@ -1696,7 +1665,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_with_surface_cb_0
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_, true, true, true));
 
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
@@ -1755,7 +1724,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_with_surface_cb_0
     screenCaptureCb_->InitCaptureTrackInfo(videoFile_, 1, SCREEN_CAPTURE_BUFFERTYPE_VIDEO);
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_, true, true, true));
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->StartScreenCaptureWithSurface(consumer));
@@ -1812,7 +1781,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_with_surface_cb_0
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_, true, true, true));
 
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));
@@ -1932,7 +1901,7 @@ HWTEST_F(ScreenCaptureUnitTest, screen_capture_exclude_content_with_surface_cb_0
     EXPECT_EQ(MSERR_OK, screenCapture_->SetScreenCaptureCallback(screenCaptureCb_, true, true, true));
 
     EXPECT_EQ(MSERR_OK, screenCapture_->Init(config_));
-    vector<int> windowIds = {1, 3, 5};
+    vector<int> windowIds = { 1, 3, 5 };
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeWindowContent(&windowIds[0], static_cast<int32_t>(windowIds.size())));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_NOTIFICATION_AUDIO));
     EXPECT_EQ(MSERR_OK, screenCapture_->ExcludeAudioContent(SCREEN_CAPTURE_CURRENT_APP_AUDIO));

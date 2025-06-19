@@ -77,5 +77,5 @@ int32_t TestRecorderImpl::GetRecordedFile(std::string& path)
 {
     return 0;
 }
-}
+} // namespace OHOS::Media::Test
 #endif

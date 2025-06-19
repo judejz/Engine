@@ -34,17 +34,15 @@ namespace OHOS {
 namespace DistributedKv {
 using namespace OHOS::DistributedDataDfx;
 bool DistributedKvDataManager::isAlreadySet_ = false;
-DistributedKvDataManager::DistributedKvDataManager()
-{}
+DistributedKvDataManager::DistributedKvDataManager() {}
 
-DistributedKvDataManager::~DistributedKvDataManager()
-{}
+DistributedKvDataManager::~DistributedKvDataManager() {}
 
-Status DistributedKvDataManager::GetSingleKvStore(const Options &options, const AppId &appId, const StoreId &storeId,
-                                                  std::shared_ptr<SingleKvStore> &singleKvStore)
+Status DistributedKvDataManager::GetSingleKvStore(
+    const Options& options, const AppId& appId, const StoreId& storeId, std::shared_ptr<SingleKvStore>& singleKvStore)
 {
-    DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__),
-        TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(
+        std::string(LOG_TAG "::") + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
 
     singleKvStore = nullptr;
     if (options.securityLevel == INVALID_LABEL) {
@@ -71,7 +69,7 @@ Status DistributedKvDataManager::GetSingleKvStore(const Options &options, const 
     return status;
 }
 
-Status DistributedKvDataManager::GetAllKvStoreId(const AppId &appId, std::vector<StoreId> &storeIds)
+Status DistributedKvDataManager::GetAllKvStoreId(const AppId& appId, std::vector<StoreId>& storeIds)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__));
 
@@ -79,10 +77,10 @@ Status DistributedKvDataManager::GetAllKvStoreId(const AppId &appId, std::vector
     return StoreManager::GetInstance().GetStoreIds(appId, storeIds);
 }
 
-Status DistributedKvDataManager::CloseKvStore(const AppId &appId, const StoreId &storeId)
+Status DistributedKvDataManager::CloseKvStore(const AppId& appId, const StoreId& storeId)
 {
-    DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__),
-        TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(
+        std::string(LOG_TAG "::") + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
 
     KvStoreServiceDeathNotifier::SetAppId(appId);
     if (!storeId.IsValid()) {
@@ -93,10 +91,10 @@ Status DistributedKvDataManager::CloseKvStore(const AppId &appId, const StoreId 
     return StoreManager::GetInstance().CloseKVStore(appId, storeId);
 }
 
-Status DistributedKvDataManager::CloseKvStore(const AppId &appId, std::shared_ptr<SingleKvStore> &kvStorePtr)
+Status DistributedKvDataManager::CloseKvStore(const AppId& appId, std::shared_ptr<SingleKvStore>& kvStorePtr)
 {
-    DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__),
-        TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(
+        std::string(LOG_TAG "::") + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
 
     if (kvStorePtr == nullptr) {
         ZLOGE("kvStorePtr is nullptr.");
@@ -109,19 +107,19 @@ Status DistributedKvDataManager::CloseKvStore(const AppId &appId, std::shared_pt
     return StoreManager::GetInstance().CloseKVStore(appId, storeId);
 }
 
-Status DistributedKvDataManager::CloseAllKvStore(const AppId &appId)
+Status DistributedKvDataManager::CloseAllKvStore(const AppId& appId)
 {
-    DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__),
-        TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(
+        std::string(LOG_TAG "::") + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
 
     KvStoreServiceDeathNotifier::SetAppId(appId);
     return StoreManager::GetInstance().CloseAllKVStore(appId);
 }
 
-Status DistributedKvDataManager::DeleteKvStore(const AppId &appId, const StoreId &storeId, const std::string &path)
+Status DistributedKvDataManager::DeleteKvStore(const AppId& appId, const StoreId& storeId, const std::string& path)
 {
-    DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__),
-        TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(
+        std::string(LOG_TAG "::") + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
     if (!storeId.IsValid()) {
         ZLOGE("invalid storeId.");
         return Status::INVALID_ARGUMENT;
@@ -135,10 +133,10 @@ Status DistributedKvDataManager::DeleteKvStore(const AppId &appId, const StoreId
     return StoreManager::GetInstance().Delete(appId, storeId, path);
 }
 
-Status DistributedKvDataManager::DeleteAllKvStore(const AppId &appId, const std::string &path)
+Status DistributedKvDataManager::DeleteAllKvStore(const AppId& appId, const std::string& path)
 {
-    DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__),
-        TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
+    DdsTrace trace(
+        std::string(LOG_TAG "::") + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON | TraceSwitch::TRACE_CHAIN_ON);
     if (path.empty()) {
         ZLOGE("path empty");
         return Status::INVALID_ARGUMENT;
@@ -150,7 +148,7 @@ Status DistributedKvDataManager::DeleteAllKvStore(const AppId &appId, const std:
     if (status != SUCCESS) {
         return status;
     }
-    for (auto &storeId : storeIds) {
+    for (auto& storeId : storeIds) {
         status = StoreManager::GetInstance().Delete(appId, storeId, path);
         if (status != SUCCESS) {
             return status;
@@ -222,11 +220,9 @@ Status DistributedKvDataManager::SetEndpoint(std::shared_ptr<Endpoint> endpoint)
         return status;
     }
 
-    auto permissionCallback = [endpoint](const DistributedDB::PermissionCheckParam &param, uint8_t flag) -> bool {
-        StoreBriefInfo params = {
-            std::move(param.userId), std::move(param.appId), std::move(param.storeId), std::move(param.deviceId),
-            std::move(param.instanceId), std::move(param.extraConditions)
-        };
+    auto permissionCallback = [endpoint](const DistributedDB::PermissionCheckParam& param, uint8_t flag) -> bool {
+        StoreBriefInfo params = { std::move(param.userId), std::move(param.appId), std::move(param.storeId),
+            std::move(param.deviceId), std::move(param.instanceId), std::move(param.extraConditions) };
         return endpoint->HasDataSyncPermission(params, flag);
     };
 
@@ -240,24 +236,24 @@ Status DistributedKvDataManager::SetEndpoint(std::shared_ptr<Endpoint> endpoint)
     return status;
 }
 
-Status DistributedKvDataManager::PutSwitch(const AppId &appId, const SwitchData &data)
+Status DistributedKvDataManager::PutSwitch(const AppId& appId, const SwitchData& data)
 {
     return StoreManager::GetInstance().PutSwitch(appId, data);
 }
 
-std::pair<Status, SwitchData> DistributedKvDataManager::GetSwitch(const AppId &appId, const std::string &networkId)
+std::pair<Status, SwitchData> DistributedKvDataManager::GetSwitch(const AppId& appId, const std::string& networkId)
 {
     return StoreManager::GetInstance().GetSwitch(appId, networkId);
 }
 
-Status DistributedKvDataManager::SubscribeSwitchData(const AppId &appId, std::shared_ptr<KvStoreObserver> observer)
+Status DistributedKvDataManager::SubscribeSwitchData(const AppId& appId, std::shared_ptr<KvStoreObserver> observer)
 {
     return StoreManager::GetInstance().SubscribeSwitchData(appId, observer);
 }
 
-Status DistributedKvDataManager::UnsubscribeSwitchData(const AppId &appId, std::shared_ptr<KvStoreObserver> observer)
+Status DistributedKvDataManager::UnsubscribeSwitchData(const AppId& appId, std::shared_ptr<KvStoreObserver> observer)
 {
     return StoreManager::GetInstance().UnsubscribeSwitchData(appId, observer);
 }
-}  // namespace DistributedKv
-}  // namespace OHOS
+} // namespace DistributedKv
+} // namespace OHOS

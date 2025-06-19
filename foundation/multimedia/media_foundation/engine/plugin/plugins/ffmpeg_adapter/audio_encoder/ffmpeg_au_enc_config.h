@@ -33,7 +33,7 @@ namespace Plugin {
 namespace Ffmpeg {
 void ConfigAudioEncoder(AVCodecContext& codecContext, const std::map<Tag, ValueType>& meta);
 Status GetAudioEncoderParameters(const AVCodecContext& codecContext, Tag tag, Plugin::ValueType& outVal);
-} // Ffmpeg
+} // namespace Ffmpeg
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS

@@ -45,11 +45,11 @@ struct RdbCorruptedEvent {
 
 class RdbFaultHiViewReporter {
 public:
-    static void ReportRdbCorruptedFault(RdbCorruptedEvent &eventInfo);
+    static void ReportRdbCorruptedFault(RdbCorruptedEvent& eventInfo);
 
 private:
-    static std::string GetFileStatInfo(const struct stat &fileStat);
+    static std::string GetFileStatInfo(const struct stat& fileStat);
     static std::string GetDateInfo(time_t time);
 };
 } // namespace OHOS::NativeRdb
-#endif //DISTRIBUTEDDATAMGR_RDB_FAULT_HIVIEW_REPORTER_H
+#endif // DISTRIBUTEDDATAMGR_RDB_FAULT_HIVIEW_REPORTER_H

@@ -169,8 +169,8 @@ public:
     {
         return lastStandardIndex_;
     }
-    AnimationOption CreateAnimationOption(const RefPtr<Curve>& curve, FillMode mode,
-        int32_t duration, const AnimationFinishCallback& callback);
+    AnimationOption CreateAnimationOption(
+        const RefPtr<Curve>& curve, FillMode mode, int32_t duration, const AnimationFinishCallback& callback);
     NavigationMode GetNavigationMode();
 
     void SetIsOnAnimation(bool isOnAnimation)
@@ -231,16 +231,14 @@ private:
     bool UpdateNavDestinationVisibility(const RefPtr<NavDestinationGroupNode>& navDestination,
         const RefPtr<UINode>& remainChild, int32_t index, size_t destinationSize,
         const RefPtr<UINode>& preLastStandardNode);
-    bool ReorderNavDestination(
-        const std::vector<std::pair<std::string, RefPtr<UINode>>>& navDestinationNodes,
+    bool ReorderNavDestination(const std::vector<std::pair<std::string, RefPtr<UINode>>>& navDestinationNodes,
         RefPtr<FrameNode>& navigationContentNode, int32_t& slot, bool& hasChanged);
-    void RemoveRedundantNavDestination(RefPtr<FrameNode>& navigationContentNode,
-        const RefPtr<UINode>& remainChild, int32_t slot, bool& hasChanged, int32_t beforeLastStandardIndex);
+    void RemoveRedundantNavDestination(RefPtr<FrameNode>& navigationContentNode, const RefPtr<UINode>& remainChild,
+        int32_t slot, bool& hasChanged, int32_t beforeLastStandardIndex);
     void ReorderAnimatingDestination(RefPtr<FrameNode>& navigationContentNode, RefPtr<UINode>& maxAnimatingDestination,
         RefPtr<UINode>& remainDestination, RefPtr<UINode>& curTopDestination);
     bool FindNavigationParent(const std::string& parentName);
-    bool GetCurTitleBarNode(RefPtr<TitleBarNode>& curTitleBarNode, const RefPtr<FrameNode>& curNode,
-        bool isNavBar);
+    bool GetCurTitleBarNode(RefPtr<TitleBarNode>& curTitleBarNode, const RefPtr<FrameNode>& curNode, bool isNavBar);
 
     void DealRemoveDestination(const RefPtr<NavDestinationGroupNode>& destination);
 

@@ -27,55 +27,55 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    // define some variables to init a KvStoreDelegateManager object.
-    KvStoreDelegateManager g_mgr("app0", "user0");
-    string g_testDir;
-    KvStoreConfig g_config;
-    Key g_keyPrefix = {'A', 'B', 'C'};
+// define some variables to init a KvStoreDelegateManager object.
+KvStoreDelegateManager g_mgr("app0", "user0");
+string g_testDir;
+KvStoreConfig g_config;
+Key g_keyPrefix = { 'A', 'B', 'C' };
 
-    const int BASE_NUMBER = 100000;
-    const int INSERT_NUMBER = 100;
-    const int ENTRY_VALUE_SIZE = 3000;
-    const int BATCH_ENTRY_NUMBER = 100;
+const int BASE_NUMBER = 100000;
+const int INSERT_NUMBER = 100;
+const int ENTRY_VALUE_SIZE = 3000;
+const int BATCH_ENTRY_NUMBER = 100;
 
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
 
-    void KvStoreNbDelegateCallback(DBStatus statusSrc, KvStoreNbDelegate* kvStoreSrc,
-        DBStatus* statusDst, KvStoreNbDelegate** kvStoreDst)
-    {
-        *statusDst = statusSrc;
-        *kvStoreDst = kvStoreSrc;
-    }
-
-    // the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvNbDelegateCallback = bind(&KvStoreNbDelegateCallback, placeholders::_1,
-        placeholders::_2, &g_kvDelegateStatus, &g_kvNbDelegatePtr);
-
-    void InitResultSet()
-    {
-        Key testKey;
-        Value testValue;
-        for (int i = BASE_NUMBER; i < BASE_NUMBER + INSERT_NUMBER; i++) {
-            testKey.clear();
-            testValue.clear();
-            testKey = g_keyPrefix;
-            std::string strIndex = std::to_string(i);
-            testKey.insert(testKey.end(), strIndex.begin(), strIndex.end());
-
-            DistributedDBToolsUnitTest::GetRandomKeyValue(testValue, ENTRY_VALUE_SIZE);
-            if ((i % BATCH_ENTRY_NUMBER) == 0) {
-                g_kvNbDelegatePtr->StartTransaction();
-            }
-            EXPECT_EQ(g_kvNbDelegatePtr->Put(testKey, testValue), OK);
-            if (((i + 1) % BATCH_ENTRY_NUMBER) == 0) {
-                g_kvNbDelegatePtr->Commit();
-            }
-        }
-
-        std::this_thread::sleep_for(std::chrono::seconds(2)); // sleep 2 s for the cache.
-    }
+void KvStoreNbDelegateCallback(
+    DBStatus statusSrc, KvStoreNbDelegate* kvStoreSrc, DBStatus* statusDst, KvStoreNbDelegate** kvStoreDst)
+{
+    *statusDst = statusSrc;
+    *kvStoreDst = kvStoreSrc;
 }
+
+// the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvNbDelegateCallback =
+    bind(&KvStoreNbDelegateCallback, placeholders::_1, placeholders::_2, &g_kvDelegateStatus, &g_kvNbDelegatePtr);
+
+void InitResultSet()
+{
+    Key testKey;
+    Value testValue;
+    for (int i = BASE_NUMBER; i < BASE_NUMBER + INSERT_NUMBER; i++) {
+        testKey.clear();
+        testValue.clear();
+        testKey = g_keyPrefix;
+        std::string strIndex = std::to_string(i);
+        testKey.insert(testKey.end(), strIndex.begin(), strIndex.end());
+
+        DistributedDBToolsUnitTest::GetRandomKeyValue(testValue, ENTRY_VALUE_SIZE);
+        if ((i % BATCH_ENTRY_NUMBER) == 0) {
+            g_kvNbDelegatePtr->StartTransaction();
+        }
+        EXPECT_EQ(g_kvNbDelegatePtr->Put(testKey, testValue), OK);
+        if (((i + 1) % BATCH_ENTRY_NUMBER) == 0) {
+            g_kvNbDelegatePtr->Commit();
+        }
+    }
+
+    std::this_thread::sleep_for(std::chrono::seconds(2)); // sleep 2 s for the cache.
+}
+} // namespace
 class DistributedDBInterfacesNBResultsetPerfTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
@@ -91,9 +91,7 @@ void DistributedDBInterfacesNBResultsetPerfTest::SetUpTestCase(void)
     g_mgr.SetKvStoreConfig(g_config);
 }
 
-void DistributedDBInterfacesNBResultsetPerfTest::TearDownTestCase(void)
-{
-}
+void DistributedDBInterfacesNBResultsetPerfTest::TearDownTestCase(void) {}
 
 void DistributedDBInterfacesNBResultsetPerfTest::SetUp(void)
 {
@@ -109,19 +107,19 @@ void DistributedDBInterfacesNBResultsetPerfTest::TearDown(void)
 }
 
 /**
-  * @tc.name: ResultSetPerfTest001
-  * @tc.desc: Test the NbDelegate for result set function.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: ResultSetPerfTest001
+ * @tc.desc: Test the NbDelegate for result set function.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesNBResultsetPerfTest, ResultSetPerfTest001, TestSize.Level4)
 {
     /**
      * @tc.steps: step1. initialize result set.
      * @tc.expected: step1. Success.
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("resultset_perf_test", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -132,7 +130,7 @@ HWTEST_F(DistributedDBInterfacesNBResultsetPerfTest, ResultSetPerfTest001, TestS
      * @tc.expected: step2. Success.
      */
     LOGI("######## Before get resultset");
-    KvStoreResultSet *readResultSet = nullptr;
+    KvStoreResultSet* readResultSet = nullptr;
     Key keyGet = g_keyPrefix;
     keyGet.push_back('1');
 

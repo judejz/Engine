@@ -34,16 +34,16 @@ public:
     DISABLE_COPY_ASSIGN_MOVE(SyncAbleKvDB);
 
     // Delete a connection object.
-    void DelConnection(GenericKvDBConnection *connection) override;
+    void DelConnection(GenericKvDBConnection* connection) override;
 
     // Used to notify Syncer and other listeners data has changed
-    void CommitNotify(int notifyEvent, KvDBCommitNotifyFilterAbleData *data) override;
+    void CommitNotify(int notifyEvent, KvDBCommitNotifyFilterAbleData* data) override;
 
     // Invoked automatically when connection count is zero
     void Close() override;
 
     // Start a sync action.
-    int Sync(const ISyncer::SyncParma &parma, uint64_t connectionId);
+    int Sync(const ISyncer::SyncParma& parma, uint64_t connectionId);
 
     // Enable auto sync
     void EnableAutoSync(bool enable);
@@ -57,13 +57,13 @@ public:
     void WakeUpSyncer() override;
 
     // Get manual sync queue size
-    int GetQueuedSyncSize(int *queuedSyncSize) const;
+    int GetQueuedSyncSize(int* queuedSyncSize) const;
 
     // Set manual sync queue limit
-    int SetQueuedSyncLimit(const int *queuedSyncLimit);
+    int SetQueuedSyncLimit(const int* queuedSyncLimit);
 
     // Get manual sync queue limit
-    int GetQueuedSyncLimit(int *queuedSyncLimit) const;
+    int GetQueuedSyncLimit(int* queuedSyncLimit) const;
 
     // Disable add new manual sync , for rekey
     int DisableManualSync(void);
@@ -73,25 +73,25 @@ public:
 
     int SetStaleDataWipePolicy(WipePolicy policy);
 
-    int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash);
+    int EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash);
 
-    NotificationChain::Listener *AddRemotePushFinishedNotify(const RemotePushFinishedNotifier &notifier, int &errCode);
+    NotificationChain::Listener* AddRemotePushFinishedNotify(const RemotePushFinishedNotifier& notifier, int& errCode);
 
-    void NotifyRemotePushFinishedInner(const std::string &targetId) const;
+    void NotifyRemotePushFinishedInner(const std::string& targetId) const;
 
     int SetSyncRetry(bool isRetry);
     // Set an equal identifier for this database, After this called, send msg to the target will use this identifier
-    int SetEqualIdentifier(const std::string &identifier, const std::vector<std::string> &targets);
+    int SetEqualIdentifier(const std::string& identifier, const std::vector<std::string>& targets);
 
-    virtual void SetSendDataInterceptor(const PushDataInterceptor &interceptor) = 0;
+    virtual void SetSendDataInterceptor(const PushDataInterceptor& interceptor) = 0;
 
     void Dump(int fd) override;
 
-    int GetSyncDataSize(const std::string &device, size_t &size) const;
+    int GetSyncDataSize(const std::string& device, size_t& size) const;
 
-    int GetHashDeviceId(const std::string &clientId, std::string &hashDevId);
+    int GetHashDeviceId(const std::string& clientId, std::string& hashDevId);
 
-    int GetWatermarkInfo(const std::string &device, WatermarkInfo &info);
+    int GetWatermarkInfo(const std::string& device, WatermarkInfo& info);
 
     int UpgradeSchemaVerInMeta();
 
@@ -99,17 +99,18 @@ public:
 
     TimeOffset GetLocalTimeOffset();
 
-    int Sync(const CloudSyncOption &option, const SyncProcessCallback &onProcess);
+    int Sync(const CloudSyncOption& option, const SyncProcessCallback& onProcess);
 
-    int SetCloudDB(const std::map<std::string, std::shared_ptr<ICloudDb>> &cloudDBs);
+    int SetCloudDB(const std::map<std::string, std::shared_ptr<ICloudDb>>& cloudDBs);
 
     int32_t GetTaskCount();
 
-    void SetGenCloudVersionCallback(const GenerateCloudVersionCallback &callback);
+    void SetGenCloudVersionCallback(const GenerateCloudVersionCallback& callback);
 
-    virtual void SetReceiveDataInterceptor(const DataInterceptor &interceptor) = 0;
+    virtual void SetReceiveDataInterceptor(const DataInterceptor& interceptor) = 0;
+
 protected:
-    virtual IKvDBSyncInterface *GetSyncInterface() = 0;
+    virtual IKvDBSyncInterface* GetSyncInterface() = 0;
 
     void SetSyncModuleActive();
 
@@ -133,15 +134,16 @@ protected:
     // Get the dataItem's append length, the append length = after-serialized-len - original-dataItem-len
     uint32_t GetAppendedLen() const;
 
-    int GetLocalIdentity(std::string &outTarget) const;
+    int GetLocalIdentity(std::string& outTarget) const;
 
     void TriggerSync(int notifyEvent);
 
-    virtual ICloudSyncStorageInterface *GetICloudSyncInterface() const;
+    virtual ICloudSyncStorageInterface* GetICloudSyncInterface() const;
 
     int CleanAllWaterMark();
 
     virtual std::map<std::string, DataBaseSchema> GetDataBaseSchemas();
+
 private:
     int RegisterEventType(EventType type);
 
@@ -149,12 +151,12 @@ private:
 
     void StartCloudSyncer();
 
-    void FillSyncInfo(const CloudSyncOption &option, const SyncProcessCallback &onProcess,
-        CloudSyncer::CloudTaskInfo &info);
+    void FillSyncInfo(
+        const CloudSyncOption& option, const SyncProcessCallback& onProcess, CloudSyncer::CloudTaskInfo& info);
 
-    int CheckSyncOption(const CloudSyncOption &option, const CloudSyncer &syncer);
+    int CheckSyncOption(const CloudSyncOption& option, const CloudSyncer& syncer);
 
-    CloudSyncer *GetAndIncCloudSyncer();
+    CloudSyncer* GetAndIncCloudSyncer();
 
     SyncerProxy syncer_;
     std::atomic<bool> started_;
@@ -162,16 +164,16 @@ private:
     std::atomic<bool> isSyncModuleActiveCheck_;
     std::atomic<bool> isSyncNeedActive_;
     mutable std::shared_mutex notifyChainLock_;
-    NotificationChain *notifyChain_;
+    NotificationChain* notifyChain_;
 
     mutable std::mutex syncerOperateLock_;
-    NotificationChain::Listener *userChangeListener_;
+    NotificationChain::Listener* userChangeListener_;
 
     mutable std::mutex cloudSyncerLock_;
-    CloudSyncer *cloudSyncer_;
+    CloudSyncer* cloudSyncer_;
 
     static const EventType REMOTE_PUSH_FINISHED;
 };
-}
+} // namespace DistributedDB
 
 #endif // SYNC_ABLE_KVDB_H

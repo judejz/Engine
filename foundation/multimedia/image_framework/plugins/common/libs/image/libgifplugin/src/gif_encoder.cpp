@@ -53,9 +53,9 @@ const int DEFAULT_DELAY_TIME = 100;
 const int DEFAULT_DISPOSAL_TYPE = 1;
 const int DISPOSAL_METHOD_SHIFT_BIT = 2;
 
-const uint8_t GIF89_STAMP[] = {0x47, 0x49, 0x46, 0x38, 0x39, 0x61};
-const uint8_t APPLICATION_IDENTIFIER[] = {0x4E, 0x45, 0x54, 0x53, 0x43, 0x41, 0x50, 0x45};
-const uint8_t APPLICATION_AUTENTICATION_CODE[] = {0x32, 0x2E, 0x30};
+const uint8_t GIF89_STAMP[] = { 0x47, 0x49, 0x46, 0x38, 0x39, 0x61 };
+const uint8_t APPLICATION_IDENTIFIER[] = { 0x4E, 0x45, 0x54, 0x53, 0x43, 0x41, 0x50, 0x45 };
+const uint8_t APPLICATION_AUTENTICATION_CODE[] = { 0x32, 0x2E, 0x30 };
 
 static int g_sortRGBAxis = 0;
 
@@ -100,9 +100,9 @@ typedef struct ImageDescriptor {
 } ImageDescriptor;
 
 typedef struct ColorInput {
-    const uint8_t *redInput;
-    const uint8_t *greenInput;
-    const uint8_t *blueInput;
+    const uint8_t* redInput;
+    const uint8_t* greenInput;
+    const uint8_t* blueInput;
 } ColorInput;
 #pragma pack()
 
@@ -122,10 +122,9 @@ GifEncoder::~GifEncoder()
     IMAGE_LOGD("release OUT");
 }
 
-uint32_t GifEncoder::StartEncode(OutputDataStream &outputStream, PlEncodeOptions &option)
+uint32_t GifEncoder::StartEncode(OutputDataStream& outputStream, PlEncodeOptions& option)
 {
-    IMAGE_LOGD("StartEncode IN, quality=%{public}u, numberHint=%{public}u",
-        option.quality, option.numberHint);
+    IMAGE_LOGD("StartEncode IN, quality=%{public}u, numberHint=%{public}u", option.quality, option.numberHint);
 
     pixelMaps_.clear();
     outputStream_ = &outputStream;
@@ -135,7 +134,7 @@ uint32_t GifEncoder::StartEncode(OutputDataStream &outputStream, PlEncodeOptions
     return SUCCESS;
 }
 
-uint32_t GifEncoder::AddImage(Media::PixelMap &pixelMap)
+uint32_t GifEncoder::AddImage(Media::PixelMap& pixelMap)
 {
     IMAGE_LOGD("AddImage IN");
 
@@ -212,10 +211,10 @@ uint32_t GifEncoder::WriteFileInfo()
     ae.extensionIntroducer = EXTENSION_INTRODUCER;
     ae.extensionLabel = APPLICATION_EXTENSION_LABEL;
     ae.blockSize = 0x0B;
-    memcpy_s(&ae.applicationIdentifier, sizeof(ae.applicationIdentifier),
-             &APPLICATION_IDENTIFIER, sizeof(ae.applicationIdentifier));
-    memcpy_s(&ae.applicationAuthenticationCode, sizeof(ae.applicationIdentifier),
-             &APPLICATION_AUTENTICATION_CODE, sizeof(ae.applicationAuthenticationCode));
+    memcpy_s(&ae.applicationIdentifier, sizeof(ae.applicationIdentifier), &APPLICATION_IDENTIFIER,
+        sizeof(ae.applicationIdentifier));
+    memcpy_s(&ae.applicationAuthenticationCode, sizeof(ae.applicationIdentifier), &APPLICATION_AUTENTICATION_CODE,
+        sizeof(ae.applicationAuthenticationCode));
     ae.applicationDataSize = 0x03;
     ae.applicationDataIndex = 0x01;
     ae.loopTime = encodeOpts_.loop;
@@ -236,8 +235,9 @@ uint32_t GifEncoder::WriteFrameInfo(int index)
     gce.graphicControlLabel = GRAPHIC_CONTROL_LABEL;
     gce.blockSize = 0x04;
     gce.packedFields = 0x00;
-    gce.packedFields |= (((index < encodeOpts_.disposalTypes.size() ?
-        encodeOpts_.disposalTypes[index] : DEFAULT_DISPOSAL_TYPE) & 0x07) << DISPOSAL_METHOD_SHIFT_BIT);
+    gce.packedFields |=
+        (((index < encodeOpts_.disposalTypes.size() ? encodeOpts_.disposalTypes[index] : DEFAULT_DISPOSAL_TYPE) & 0x07)
+            << DISPOSAL_METHOD_SHIFT_BIT);
     gce.delayTime = index < encodeOpts_.delayTimes.size() ? encodeOpts_.delayTimes[index] : DEFAULT_DELAY_TIME;
     gce.transparentColorIndex = 0x00;
     gce.blockTerminator = 0x00;
@@ -264,7 +264,7 @@ uint32_t GifEncoder::WriteFrameInfo(int index)
 
 uint32_t GifEncoder::processFrame(int index)
 {
-    ColorType *colorMap = (ColorType *)malloc(sizeof(ColorType) * COLOR_MAP_SIZE);
+    ColorType* colorMap = (ColorType*)malloc(sizeof(ColorType) * COLOR_MAP_SIZE);
     if (colorMap == NULL) {
         IMAGE_LOGE("Failed to allocate memory.");
         return ERR_IMAGE_ENCODE_FAILED;
@@ -272,7 +272,7 @@ uint32_t GifEncoder::processFrame(int index)
     uint16_t width = static_cast<uint16_t>(pixelMaps_[index]->GetWidth());
     uint16_t height = static_cast<uint16_t>(pixelMaps_[index]->GetHeight());
     uint64_t frameSize = width * height;
-    uint8_t *colorBuffer = (uint8_t *)malloc(frameSize);
+    uint8_t* colorBuffer = (uint8_t*)malloc(frameSize);
     if (colorBuffer == NULL) {
         IMAGE_LOGE("Failed to allocate memory.");
         free(colorMap);
@@ -303,16 +303,15 @@ uint32_t GifEncoder::processFrame(int index)
     return SUCCESS;
 }
 
-uint32_t GifEncoder::colorQuantize(int index, uint16_t width, uint16_t height,
-                                   uint8_t *outputBuffer, ColorType *outputColorMap)
+uint32_t GifEncoder::colorQuantize(
+    int index, uint16_t width, uint16_t height, uint8_t* outputBuffer, ColorType* outputColorMap)
 {
-    uint8_t *redBuffer = NULL;
-    uint8_t *greenBuffer = NULL;
-    uint8_t *blueBuffer = NULL;
+    uint8_t* redBuffer = NULL;
+    uint8_t* greenBuffer = NULL;
+    uint8_t* blueBuffer = NULL;
     uint64_t frameSize = width * height;
-    if ((redBuffer = (uint8_t *)malloc(frameSize)) == NULL ||
-        (greenBuffer = (uint8_t *)malloc(frameSize)) == NULL ||
-        (blueBuffer = (uint8_t *)malloc(frameSize)) == NULL) {
+    if ((redBuffer = (uint8_t*)malloc(frameSize)) == NULL || (greenBuffer = (uint8_t*)malloc(frameSize)) == NULL ||
+        (blueBuffer = (uint8_t*)malloc(frameSize)) == NULL) {
         IMAGE_LOGE("Failed to allocate memory.");
         return ERR_IMAGE_ENCODE_FAILED;
     }
@@ -340,8 +339,8 @@ uint32_t GifEncoder::colorQuantize(int index, uint16_t width, uint16_t height,
     return SUCCESS;
 }
 
-uint32_t GifEncoder::separateRGB(int index, uint16_t width, uint16_t height,
-                                 uint8_t *redBuffer, uint8_t *greenBuffer, uint8_t *blueBuffer)
+uint32_t GifEncoder::separateRGB(
+    int index, uint16_t width, uint16_t height, uint8_t* redBuffer, uint8_t* greenBuffer, uint8_t* blueBuffer)
 {
     for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
@@ -359,8 +358,7 @@ uint32_t GifEncoder::separateRGB(int index, uint16_t width, uint16_t height,
     return SUCCESS;
 }
 
-void InitColorCube(ColorCoordinate *colorCoordinate, uint16_t width, uint16_t height,
-                   ColorInput *colorInput)
+void InitColorCube(ColorCoordinate* colorCoordinate, uint16_t width, uint16_t height, ColorInput* colorInput)
 {
     for (int i = 0; i < COLOR_ARRAY_SIZE; i++) {
         colorCoordinate[i].rgb[R_IN_RGB] = (i >> RED_COORDINATE) & 0x1F;
@@ -371,8 +369,8 @@ void InitColorCube(ColorCoordinate *colorCoordinate, uint16_t width, uint16_t he
 
     for (int i = 0; i < static_cast<int>(width * height); i++) {
         uint16_t index = ((colorInput->redInput[i] >> (BITS_IN_BYTE - BITS_PER_PRIM_COLOR)) << RED_COORDINATE) +
-                 ((colorInput->greenInput[i] >> (BITS_IN_BYTE - BITS_PER_PRIM_COLOR)) << GREEN_COORDINATE) +
-                 ((colorInput->blueInput[i] >> (BITS_IN_BYTE - BITS_PER_PRIM_COLOR)) << BLUE_COORDINATE);
+                         ((colorInput->greenInput[i] >> (BITS_IN_BYTE - BITS_PER_PRIM_COLOR)) << GREEN_COORDINATE) +
+                         ((colorInput->blueInput[i] >> (BITS_IN_BYTE - BITS_PER_PRIM_COLOR)) << BLUE_COORDINATE);
         colorCoordinate[index].pixelNum++;
     }
 }
@@ -391,7 +389,7 @@ void InitColorSubdivMap(ColorSubdivMap* colorSubdivMap, uint16_t width, uint16_t
     colorSubdivMap[0].pixelNum = ((long)width) * height;
 }
 
-void InitForQuantize(ColorCoordinate *colorCoordinate, ColorSubdivMap* colorSubdivMap)
+void InitForQuantize(ColorCoordinate* colorCoordinate, ColorSubdivMap* colorSubdivMap)
 {
     ColorCoordinate* coordinate;
     for (int i = 0; i < COLOR_ARRAY_SIZE; i++) {
@@ -410,14 +408,13 @@ void InitForQuantize(ColorCoordinate *colorCoordinate, ColorSubdivMap* colorSubd
     coordinate->next = NULL;
 }
 
-uint32_t GifEncoder::doColorQuantize(uint16_t width, uint16_t height,
-                                     const uint8_t *redInput, const uint8_t *greenInput, const uint8_t *blueInput,
-                                     uint8_t *outputBuffer, ColorType *outputColorMap)
+uint32_t GifEncoder::doColorQuantize(uint16_t width, uint16_t height, const uint8_t* redInput,
+    const uint8_t* greenInput, const uint8_t* blueInput, uint8_t* outputBuffer, ColorType* outputColorMap)
 {
     uint32_t colorSubdivMapSize = 1;
     ColorSubdivMap colorSubdivMap[COLOR_OF_GIF];
 
-    ColorCoordinate *colorCoordinate = (ColorCoordinate *)malloc(sizeof(ColorCoordinate) * COLOR_ARRAY_SIZE);
+    ColorCoordinate* colorCoordinate = (ColorCoordinate*)malloc(sizeof(ColorCoordinate) * COLOR_ARRAY_SIZE);
     if (colorCoordinate == NULL) {
         return ERR_IMAGE_ENCODE_FAILED;
     }
@@ -440,7 +437,7 @@ uint32_t GifEncoder::doColorQuantize(uint16_t width, uint16_t height,
 
     for (int i = 0; i < colorSubdivMapSize; i++) {
         if (colorSubdivMap[i].colorNum > 0) {
-            ColorCoordinate *coordinate = colorSubdivMap[i].coordinate;
+            ColorCoordinate* coordinate = colorSubdivMap[i].coordinate;
             long red = 0;
             long green = 0;
             long blue = 0;
@@ -458,8 +455,8 @@ uint32_t GifEncoder::doColorQuantize(uint16_t width, uint16_t height,
     }
     for (int i = 0; i < ((long)width) * height; i++) {
         uint32_t index = ((redInput[i] >> (BITS_IN_BYTE - BITS_PER_PRIM_COLOR)) << RED_COORDINATE) +
-            ((greenInput[i] >> (BITS_IN_BYTE - BITS_PER_PRIM_COLOR)) << GREEN_COORDINATE) +
-            ((blueInput[i] >> (BITS_IN_BYTE - BITS_PER_PRIM_COLOR)) << BLUE_COORDINATE);
+                         ((greenInput[i] >> (BITS_IN_BYTE - BITS_PER_PRIM_COLOR)) << GREEN_COORDINATE) +
+                         ((blueInput[i] >> (BITS_IN_BYTE - BITS_PER_PRIM_COLOR)) << BLUE_COORDINATE);
         outputBuffer[i] = colorCoordinate[index].newColorIndex;
     }
 
@@ -468,23 +465,22 @@ uint32_t GifEncoder::doColorQuantize(uint16_t width, uint16_t height,
     return SUCCESS;
 }
 
-int32_t SortCmpRtn(const void *inEntry1, const void *inEntry2)
+int32_t SortCmpRtn(const void* inEntry1, const void* inEntry2)
 {
-    ColorCoordinate *entry1 = (*((ColorCoordinate **)inEntry1));
-    ColorCoordinate *entry2 = (*((ColorCoordinate **)inEntry2));
+    ColorCoordinate* entry1 = (*((ColorCoordinate**)inEntry1));
+    ColorCoordinate* entry2 = (*((ColorCoordinate**)inEntry2));
 
     int32_t hash1 = entry1->rgb[(g_sortRGBAxis + R_IN_RGB)] * COLOR_OF_GIF * COLOR_OF_GIF +
-                entry1->rgb[(g_sortRGBAxis + G_IN_RGB) % NUM_OF_RGB] * COLOR_OF_GIF +
-                entry1->rgb[(g_sortRGBAxis + B_IN_RGB) % NUM_OF_RGB];
+                    entry1->rgb[(g_sortRGBAxis + G_IN_RGB) % NUM_OF_RGB] * COLOR_OF_GIF +
+                    entry1->rgb[(g_sortRGBAxis + B_IN_RGB) % NUM_OF_RGB];
     int32_t hash2 = entry2->rgb[(g_sortRGBAxis + R_IN_RGB)] * COLOR_OF_GIF * COLOR_OF_GIF +
-                entry2->rgb[(g_sortRGBAxis + G_IN_RGB) % NUM_OF_RGB] * COLOR_OF_GIF +
-                entry2->rgb[(g_sortRGBAxis + B_IN_RGB) % NUM_OF_RGB];
+                    entry2->rgb[(g_sortRGBAxis + G_IN_RGB) % NUM_OF_RGB] * COLOR_OF_GIF +
+                    entry2->rgb[(g_sortRGBAxis + B_IN_RGB) % NUM_OF_RGB];
 
     return (hash1 - hash2);
 }
 
-
-uint32_t PrepareSort(ColorSubdivMap *colorSubdivMap, uint32_t colorSubdivMapSize)
+uint32_t PrepareSort(ColorSubdivMap* colorSubdivMap, uint32_t colorSubdivMapSize)
 {
     int maxSize = -1;
     int index = -1;
@@ -500,26 +496,24 @@ uint32_t PrepareSort(ColorSubdivMap *colorSubdivMap, uint32_t colorSubdivMapSize
     return index;
 }
 
-void doSort(ColorCoordinate **sortArray, ColorSubdivMap *colorSubdivMap, uint32_t index)
+void doSort(ColorCoordinate** sortArray, ColorSubdivMap* colorSubdivMap, uint32_t index)
 {
     int i;
-    ColorCoordinate *colorCoordinate = nullptr;
+    ColorCoordinate* colorCoordinate = nullptr;
     for (i = 0, colorCoordinate = colorSubdivMap[index].coordinate;
-         i < colorSubdivMap[index].colorNum && colorCoordinate != NULL;
-         i++, colorCoordinate = colorCoordinate->next) {
+         i < colorSubdivMap[index].colorNum && colorCoordinate != NULL; i++, colorCoordinate = colorCoordinate->next) {
         sortArray[i] = colorCoordinate;
     }
-    qsort(sortArray, colorSubdivMap[index].colorNum, sizeof(ColorCoordinate *), SortCmpRtn);
+    qsort(sortArray, colorSubdivMap[index].colorNum, sizeof(ColorCoordinate*), SortCmpRtn);
 }
 
-void SubdivColorByPartition(ColorCoordinate *colorCoordinate, ColorSubdivMap *colorSubdivMap,
-    uint32_t colorSubdivMapSize, int index)
+void SubdivColorByPartition(
+    ColorCoordinate* colorCoordinate, ColorSubdivMap* colorSubdivMap, uint32_t colorSubdivMapSize, int index)
 {
     long sum = (colorSubdivMap[index].pixelNum >> 1) - colorCoordinate->pixelNum;
     uint32_t colorNum = 1;
     long pixelNum = colorCoordinate->pixelNum;
-    while (colorCoordinate->next != NULL &&
-        (sum -= colorCoordinate->next->pixelNum) >= 0 &&
+    while (colorCoordinate->next != NULL && (sum -= colorCoordinate->next->pixelNum) >= 0 &&
            colorCoordinate->next->next != NULL) {
         colorCoordinate = colorCoordinate->next;
         colorNum++;
@@ -544,17 +538,17 @@ void SubdivColorByPartition(ColorCoordinate *colorCoordinate, ColorSubdivMap *co
     colorSubdivMap[index].rgbWidth[g_sortRGBAxis] = maxColor - colorSubdivMap[index].rgbMin[g_sortRGBAxis];
 }
 
-uint32_t GifEncoder::BuildColorSubdivMap(ColorSubdivMap *colorSubdivMap, uint32_t *colorSubdivMapSize)
+uint32_t GifEncoder::BuildColorSubdivMap(ColorSubdivMap* colorSubdivMap, uint32_t* colorSubdivMapSize)
 {
     int index = 0;
-    ColorCoordinate **sortArray;
+    ColorCoordinate** sortArray;
 
     while (*colorSubdivMapSize < COLOR_MAP_SIZE) {
         index = PrepareSort(colorSubdivMap, *colorSubdivMapSize);
         if (index < 0) {
             return SUCCESS;
         }
-        sortArray = (ColorCoordinate **)malloc(sizeof(ColorCoordinate *) * colorSubdivMap[index].colorNum);
+        sortArray = (ColorCoordinate**)malloc(sizeof(ColorCoordinate*) * colorSubdivMap[index].colorNum);
         if (sortArray == NULL) {
             return ERR_IMAGE_ENCODE_FAILED;
         }
@@ -565,7 +559,7 @@ uint32_t GifEncoder::BuildColorSubdivMap(ColorSubdivMap *colorSubdivMap, uint32_
         }
         sortArray[colorSubdivMap[index].colorNum - 1]->next = NULL;
         colorSubdivMap[index].coordinate = sortArray[0];
-        ColorCoordinate *colorCoordinate = sortArray[0];
+        ColorCoordinate* colorCoordinate = sortArray[0];
         free(sortArray);
         SubdivColorByPartition(colorCoordinate, colorSubdivMap, *colorSubdivMapSize, index);
         (*colorSubdivMapSize)++;
@@ -599,7 +593,7 @@ int GifEncoder::IsInDictionary(uint32_t Key)
     }
     return -1;
 }
- 
+
 void GifEncoder::AddToDictionary(uint32_t Key, int Code)
 {
     int key = ((Key >> LZ_BITS) ^ Key) & 0x1FFF;
@@ -609,9 +603,9 @@ void GifEncoder::AddToDictionary(uint32_t Key, int Code)
     dictionary_[key] = (Key << LZ_BITS) | (Code & 0x0FFF);
 }
 
-uint32_t GifEncoder::LZWEncodeFrame(uint8_t *outputBuffer, uint16_t width, uint16_t height)
+uint32_t GifEncoder::LZWEncodeFrame(uint8_t* outputBuffer, uint16_t width, uint16_t height)
 {
-    uint8_t *pTmp = outputBuffer;
+    uint8_t* pTmp = outputBuffer;
     uint8_t bitsPerPixel = BITS_IN_BYTE;
     Write((const uint8_t*)&bitsPerPixel, 1);
     LZWWriteOut(clearCode_);
@@ -637,7 +631,7 @@ uint32_t GifEncoder::LZWEncodeFrame(uint8_t *outputBuffer, uint16_t width, uint1
     return SUCCESS;
 }
 
-uint32_t GifEncoder::LZWEncode(uint8_t *buffer, int length)
+uint32_t GifEncoder::LZWEncode(uint8_t* buffer, int length)
 {
     int i = 0;
     int curChar;

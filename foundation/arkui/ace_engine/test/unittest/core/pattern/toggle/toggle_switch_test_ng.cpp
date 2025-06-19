@@ -185,10 +185,10 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest002, TestSize.Level1)
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
     // different branch: update frameWidth = frameHeight = 0
     LayoutConstraintF layoutConstraintSize;
-    layoutConstraintSize.maxSize = SizeF(30, 10); //30 is width of toggle, 10 is height of toggle
+    layoutConstraintSize.maxSize = SizeF(30, 10); // 30 is width of toggle, 10 is height of toggle
     auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
-    EXPECT_EQ(switchSize->Width(), 30);  //30 is width of toggle
-    EXPECT_EQ(switchSize->Height(), 10); //10 is height of toggle
+    EXPECT_EQ(switchSize->Width(), 30);  // 30 is width of toggle
+    EXPECT_EQ(switchSize->Height(), 10); // 10 is height of toggle
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
 
@@ -298,10 +298,10 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest004, TestSize.Level1)
     // different branch: update (frameWidth / frameHeight) < ratio = 1.8
     LayoutConstraintF layoutConstraintSize;
     layoutConstraintSize.maxSize = CONTAINER_SIZE;
-    layoutConstraintSize.selfIdealSize.SetSize(SizeF(60, 40)); //60 is width of toggle, 40 is height of toggle
+    layoutConstraintSize.selfIdealSize.SetSize(SizeF(60, 40)); // 60 is width of toggle, 40 is height of toggle
     auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
-    EXPECT_EQ(switchSize->Width(), 60);  //60 is width of toggle
-    EXPECT_EQ(switchSize->Height(), 40); //40 is height of toggle
+    EXPECT_EQ(switchSize->Width(), 60);  // 60 is width of toggle
+    EXPECT_EQ(switchSize->Height(), 40); // 40 is height of toggle
 
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
@@ -355,10 +355,10 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest005, TestSize.Level1)
     // different branch: update (frameWidth / frameHeight) = ratio = 1.8
     LayoutConstraintF layoutConstraintSize;
     layoutConstraintSize.maxSize = CONTAINER_SIZE;
-    layoutConstraintSize.selfIdealSize.SetSize(SizeF(180, 100)); //180 is width of toggle, 100 is height of toggle
+    layoutConstraintSize.selfIdealSize.SetSize(SizeF(180, 100)); // 180 is width of toggle, 100 is height of toggle
     auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
-    EXPECT_EQ(switchSize->Width(), 180);  //180 is width of toggle
-    EXPECT_EQ(switchSize->Height(), 100); //100 is height of toggle
+    EXPECT_EQ(switchSize->Width(), 180);  // 180 is width of toggle
+    EXPECT_EQ(switchSize->Height(), 100); // 100 is height of toggle
 
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
@@ -412,10 +412,10 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest006, TestSize.Level1)
     // different branch: update width and height over constraint
     LayoutConstraintF layoutConstraintSize;
     layoutConstraintSize.maxSize = CONTAINER_SIZE;
-    layoutConstraintSize.selfIdealSize.SetSize(SizeF(280, 180)); //280 is width of toggle, 180 is height of toggle
+    layoutConstraintSize.selfIdealSize.SetSize(SizeF(280, 180)); // 280 is width of toggle, 180 is height of toggle
     auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
-    EXPECT_EQ(switchSize->Width(), 280);  //280 is width of toggle
-    EXPECT_EQ(switchSize->Height(), 180); //180 is height of toggle
+    EXPECT_EQ(switchSize->Width(), 280);  // 280 is width of toggle
+    EXPECT_EQ(switchSize->Height(), 180); // 180 is height of toggle
 
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
@@ -517,8 +517,8 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest008, TestSize.Level1)
 
     // update switchTheme values
     auto switchTheme = AceType::MakeRefPtr<SwitchTheme>();
-    switchTheme->width_ = 280.0_px;  //280.0_px is width of switchTheme
-    switchTheme->height_ = 180.0_px; //180.0_px is height of switchTheme
+    switchTheme->width_ = 280.0_px;  // 280.0_px is width of switchTheme
+    switchTheme->height_ = 180.0_px; // 180.0_px is height of switchTheme
     switchTheme->hotZoneHorizontalPadding_ = ZERO;
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(switchTheme));
 
@@ -582,7 +582,7 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchLayoutTest009, TestSize.Level1)
     LayoutConstraintF layoutConstraintSize;
     layoutConstraintSize.maxSize = CONTAINER_SIZE;
     layoutConstraintSize.selfIdealSize.SetSize(
-        SizeF(0, CONTAINER_HEIGHT)); //280 is width of toggle, 180 is height of toggle
+        SizeF(0, CONTAINER_HEIGHT)); // 280 is width of toggle, 180 is height of toggle
     auto switchSize = switchLayoutAlgorithm->MeasureContent(layoutConstraintSize, &layoutWrapper);
     EXPECT_EQ(switchSize->Width(), 0);
     EXPECT_EQ(switchSize->Height(), CONTAINER_HEIGHT);

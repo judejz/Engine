@@ -22,7 +22,7 @@
 #include "iremote_stub.h"
 #include "netsys_net_dns_result_data.h"
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 
 namespace OHOS {
 namespace NetsysNative {
@@ -31,12 +31,12 @@ public:
     NetDnsResultCallbackStub();
     virtual ~NetDnsResultCallbackStub() = default;
 
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int32_t OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
     int32_t OnDnsResultReport(uint32_t size, std::list<NetDnsResultReport> res) override;
 
 private:
-    using NetDnsResultCallbackFunc = int32_t (NetDnsResultCallbackStub::*)(MessageParcel &, MessageParcel &);
-    int32_t CmdDnsResultReport(MessageParcel &data, MessageParcel &reply);
+    using NetDnsResultCallbackFunc = int32_t (NetDnsResultCallbackStub::*)(MessageParcel&, MessageParcel&);
+    int32_t CmdDnsResultReport(MessageParcel& data, MessageParcel& reply);
     std::map<uint32_t, NetDnsResultCallbackFunc> memberFuncMap_;
 };
 } // namespace NetsysNative

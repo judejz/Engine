@@ -74,11 +74,10 @@ bool WriteToFile(uintptr_t data, size_t size, const std::string& filePath)
         RS_LOGE("FileUtils: %{public}s failed. file: %{public}s, fd < 0", __func__, filePath.c_str());
         return false;
     }
-    ssize_t nwrite = write(fd, reinterpret_cast<uint8_t *>(data), size);
+    ssize_t nwrite = write(fd, reinterpret_cast<uint8_t*>(data), size);
     close(fd);
     if (nwrite < 0) {
-        RS_LOGE("FileUtils: %{public}s failed to write data, size = %{public}zu",
-            __func__, size);
+        RS_LOGE("FileUtils: %{public}s failed to write data, size = %{public}zu", __func__, size);
         return false;
     }
     return true;
@@ -130,14 +129,14 @@ bool WriteMessageParcelToFile(std::shared_ptr<MessageParcel> messageParcel, cons
     // get data
     size_t sz = messageParcel->GetDataSize();
     auto buf = reinterpret_cast<uintptr_t>(messageParcel->GetData());
-    std::string line = "RSRecordingThread::FinishRecordingOneFrame curDumpFrame = " +
-        std::to_string(frameNum) + ", size = " + std::to_string(sz);
+    std::string line = "RSRecordingThread::FinishRecordingOneFrame curDumpFrame = " + std::to_string(frameNum) +
+                       ", size = " + std::to_string(sz);
     RS_LOGD("%{public}s", line.c_str());
     RS_TRACE_NAME(line);
 
     return OHOS::Rosen::Benchmarks::WriteToFile(buf, sz, drawCmdListFile) &&
-        OHOS::Rosen::Benchmarks::WriteStringToFile(opsDescription, opsFile);
+           OHOS::Rosen::Benchmarks::WriteStringToFile(opsDescription, opsFile);
 }
-}
+} // namespace Benchmarks
 } // namespace Rosen
 } // namespace OHOS

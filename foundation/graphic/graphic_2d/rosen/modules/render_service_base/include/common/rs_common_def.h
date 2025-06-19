@@ -45,14 +45,14 @@ constexpr uint32_t RGBA_MAX = 255;
 // types in the same layer should be 0/1/2/4/8
 // types for UINode
 enum class RSUINodeType : uint32_t {
-    UNKNOW              = 0x0000u,
-    RS_NODE             = 0x0001u,
-    DISPLAY_NODE        = 0x0011u,
-    SURFACE_NODE        = 0x0021u,
-    PROXY_NODE          = 0x0041u,
-    CANVAS_NODE         = 0x0081u,
-    EFFECT_NODE         = 0x0101u,
-    ROOT_NODE           = 0x1081u,
+    UNKNOW = 0x0000u,
+    RS_NODE = 0x0001u,
+    DISPLAY_NODE = 0x0011u,
+    SURFACE_NODE = 0x0021u,
+    PROXY_NODE = 0x0041u,
+    CANVAS_NODE = 0x0081u,
+    EFFECT_NODE = 0x0101u,
+    ROOT_NODE = 0x1081u,
     CANVAS_DRAWING_NODE = 0x2081u,
 };
 
@@ -67,25 +67,25 @@ enum class FollowType : uint8_t {
 
 // types for RenderNode
 enum class RSRenderNodeType : uint32_t {
-    UNKNOW              = 0x0000u,
-    RS_NODE             = 0x0001u,
-    DISPLAY_NODE        = 0x0011u,
-    SURFACE_NODE        = 0x0021u,
-    PROXY_NODE          = 0x0041u,
-    CANVAS_NODE         = 0x0081u,
-    EFFECT_NODE         = 0x0101u,
-    ROOT_NODE           = 0x1081u,
+    UNKNOW = 0x0000u,
+    RS_NODE = 0x0001u,
+    DISPLAY_NODE = 0x0011u,
+    SURFACE_NODE = 0x0021u,
+    PROXY_NODE = 0x0041u,
+    CANVAS_NODE = 0x0081u,
+    EFFECT_NODE = 0x0101u,
+    ROOT_NODE = 0x1081u,
     CANVAS_DRAWING_NODE = 0x2081u,
 };
 
 // types for Processor
 enum class RSProcessorType : uint32_t {
-    UNKNOW                          = 0x0000u,
-    RS_PROCESSOR                    = 0x0001u,
-    PHYSICAL_SCREEN_PROCESSOR       = 0x0011u,
-    VIRTUAL_SCREEN_PROCESSOR        = 0x0021u,
-    UNIRENDER_PROCESSOR             = 0x0041u,
-    UNIRENDER_VIRTUAL_PROCESSOR     = 0x0081u,
+    UNKNOW = 0x0000u,
+    RS_PROCESSOR = 0x0001u,
+    PHYSICAL_SCREEN_PROCESSOR = 0x0011u,
+    VIRTUAL_SCREEN_PROCESSOR = 0x0021u,
+    UNIRENDER_PROCESSOR = 0x0041u,
+    UNIRENDER_VIRTUAL_PROCESSOR = 0x0081u,
 };
 
 enum RSRenderParamsDirtyType {
@@ -116,10 +116,10 @@ enum RSDrawingCacheType : uint8_t {
 };
 
 enum class FilterCacheType : uint8_t {
-    NONE              = 0,
-    SNAPSHOT          = 1,
+    NONE = 0,
+    SNAPSHOT = 1,
     FILTERED_SNAPSHOT = 2,
-    BOTH              = SNAPSHOT | FILTERED_SNAPSHOT,
+    BOTH = SNAPSHOT | FILTERED_SNAPSHOT,
 };
 
 // opinc state
@@ -160,10 +160,10 @@ enum DrawAreaEnableState : uint8_t {
 
 // priority for node, higher number means lower priority
 enum class NodePriorityType : uint8_t {
-    MAIN_PRIORITY = 0, // node must render in main thread
+    MAIN_PRIORITY = 0,      // node must render in main thread
     SUB_FOCUSNODE_PRIORITY, // node render in sub thread with the highest priority
-    SUB_HIGH_PRIORITY, // node render in sub thread with the second priority
-    SUB_LOW_PRIORITY, // node render in sub thread with low priority
+    SUB_HIGH_PRIORITY,      // node render in sub thread with the second priority
+    SUB_LOW_PRIORITY,       // node render in sub thread with low priority
 };
 
 enum class RSVisibleLevel : uint32_t {
@@ -178,9 +178,9 @@ enum class RSVisibleLevel : uint32_t {
 // status for sub thread node
 enum class CacheProcessStatus : uint8_t {
     WAITING = 0, // waiting for process
-    DOING, // processing
-    DONE, // processed
-    SKIPPED, // skip cur process and wait for next new data to process
+    DOING,       // processing
+    DONE,        // processed
+    SKIPPED,     // skip cur process and wait for next new data to process
     UNKNOWN,
 };
 
@@ -219,24 +219,24 @@ enum GrallocBufferAttr : uint32_t {
 
 // types for PC SystemAnimatedScenes
 enum class SystemAnimatedScenes : uint32_t {
-    ENTER_MISSION_CENTER, // Enter the mission center
-    EXIT_MISSION_CENTER, // Exit the mission center
-    ENTER_TFS_WINDOW, // Three-finger sliding window recovery
-    EXIT_TFU_WINDOW, // The three-finger up window disappears
+    ENTER_MISSION_CENTER,     // Enter the mission center
+    EXIT_MISSION_CENTER,      // Exit the mission center
+    ENTER_TFS_WINDOW,         // Three-finger sliding window recovery
+    EXIT_TFU_WINDOW,          // The three-finger up window disappears
     ENTER_WINDOW_FULL_SCREEN, // Enter the window full screen
-    EXIT_WINDOW_FULL_SCREEN, // Exit the window full screen
-    ENTER_MAX_WINDOW, // Enter the window maximization state
-    EXIT_MAX_WINDOW, // Exit the window maximization state
-    ENTER_SPLIT_SCREEN, // Enter the split screen
-    EXIT_SPLIT_SCREEN, // Exit the split screen
-    ENTER_APP_CENTER, // Enter the app center
-    EXIT_APP_CENTER, // Exit the app center
-    APPEAR_MISSION_CENTER, // A special case scenario that displays the mission center
-    ENTER_WIND_CLEAR, // Enter win+D in clear screen mode
-    ENTER_WIND_RECOVER, // Enter win+D in recover mode
-    ENTER_RECENTS, // Enter recents
-    EXIT_RECENTS, // Exit recents
-    OTHERS, // 1.Default state 2.The state in which the animation ends
+    EXIT_WINDOW_FULL_SCREEN,  // Exit the window full screen
+    ENTER_MAX_WINDOW,         // Enter the window maximization state
+    EXIT_MAX_WINDOW,          // Exit the window maximization state
+    ENTER_SPLIT_SCREEN,       // Enter the split screen
+    EXIT_SPLIT_SCREEN,        // Exit the split screen
+    ENTER_APP_CENTER,         // Enter the app center
+    EXIT_APP_CENTER,          // Exit the app center
+    APPEAR_MISSION_CENTER,    // A special case scenario that displays the mission center
+    ENTER_WIND_CLEAR,         // Enter win+D in clear screen mode
+    ENTER_WIND_RECOVER,       // Enter win+D in recover mode
+    ENTER_RECENTS,            // Enter recents
+    EXIT_RECENTS,             // Exit recents
+    OTHERS,                   // 1.Default state 2.The state in which the animation ends
 };
 
 // types for RSSurfaceRenderNode
@@ -248,7 +248,7 @@ enum class RSSurfaceNodeType : uint8_t {
     LEASH_WINDOW_NODE,        // leashwindow
     ABILITY_COMPONENT_NODE,   // surfacenode created as ability component
     SELF_DRAWING_NODE,        // surfacenode created by arkui component (except ability component)
-    SURFACE_TEXTURE_NODE,      // create by video
+    SURFACE_TEXTURE_NODE,     // create by video
     FOREGROUND_SURFACE,
     SCB_SCREEN_NODE,          // surfacenode created as sceneboard
     UI_EXTENSION_COMMON_NODE, // uiextension node

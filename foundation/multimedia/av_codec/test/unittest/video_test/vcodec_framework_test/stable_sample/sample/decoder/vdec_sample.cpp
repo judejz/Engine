@@ -30,7 +30,7 @@
 #define TITLE_LOG UNITTEST_INFO_LOG("")
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "VideoDecSample"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "VideoDecSample" };
 } // namespace
 using namespace std;
 using namespace OHOS;
@@ -63,15 +63,15 @@ namespace OHOS {
 namespace MediaAVCodec {
 class TestConsumerListener : public IBufferConsumerListener {
 public:
-    static sptr<IBufferConsumerListener> GetTestConsumerListener(Surface *cs, sptr<IBufferConsumerListener> &listener)
+    static sptr<IBufferConsumerListener> GetTestConsumerListener(Surface* cs, sptr<IBufferConsumerListener>& listener)
     {
-        TestConsumerListener *testListener = reinterpret_cast<TestConsumerListener *>(listener.GetRefPtr());
-        return new TestConsumerListener(cs, testListener->signal_, testListener->sampleId_,
-                                        testListener->frameOutputCount_);
+        TestConsumerListener* testListener = reinterpret_cast<TestConsumerListener*>(listener.GetRefPtr());
+        return new TestConsumerListener(
+            cs, testListener->signal_, testListener->sampleId_, testListener->frameOutputCount_);
     }
 
-    TestConsumerListener(Surface *cs, std::shared_ptr<VideoDecSignal> &signal, int32_t id,
-                         std::shared_ptr<std::atomic<uint32_t>> outputCount = nullptr)
+    TestConsumerListener(Surface* cs, std::shared_ptr<VideoDecSignal>& signal, int32_t id,
+        std::shared_ptr<std::atomic<uint32_t>> outputCount = nullptr)
     {
         sampleId_ = id;
         TITLE_LOG;
@@ -98,8 +98,8 @@ public:
                 pixelbytes = 2;        // 2 10bit per pixel 2 bytes
             }
             for (int32_t i = 0; i < height * 3 / 2; ++i) { // 3: nom, 2: denom
-                (void)signal_->outFile_->write(reinterpret_cast<char *>(buffer->GetVirAddr()) + i * stride,
-                                               width * pixelbytes);
+                (void)signal_->outFile_->write(
+                    reinterpret_cast<char*>(buffer->GetVirAddr()) + i * stride, width * pixelbytes);
             }
         }
         cs_->ReleaseBuffer(buffer, -1);
@@ -108,7 +108,7 @@ public:
 
 private:
     Rect damage_ = {};
-    Surface *cs_ = nullptr;
+    Surface* cs_ = nullptr;
     int32_t sampleId_ = 0;
     int64_t timestamp_ = 0;
     std::shared_ptr<VideoDecSignal> signal_ = nullptr;
@@ -117,7 +117,7 @@ private:
 
 class VideoDecSample::SurfaceObject {
 public:
-    SurfaceObject(std::shared_ptr<VideoDecSignal> &signal, int32_t id) : sampleId_(id), signal_(signal) {}
+    SurfaceObject(std::shared_ptr<VideoDecSignal>& signal, int32_t id) : sampleId_(id), signal_(signal) {}
 
     ~SurfaceObject()
     {
@@ -127,7 +127,7 @@ public:
         }
     }
 
-    OHNativeWindow *GetNativeWindow(const bool isNew = false)
+    OHNativeWindow* GetNativeWindow(const bool isNew = false)
     {
         TITLE_LOG;
         if (isNew || queue_.empty()) {
@@ -152,14 +152,14 @@ public:
 
 private:
     typedef struct WindowObject {
-        OHNativeWindow *nativeWindow_ = nullptr;
+        OHNativeWindow* nativeWindow_ = nullptr;
         sptr<IBufferConsumerListener> listener_ = nullptr;
         sptr<Surface> consumer_ = nullptr;
         sptr<Surface> producer_ = nullptr;
         sptr<Rosen::Window> rosenWindow_ = nullptr;
     } WindowObject;
 
-    void CreateDumpWindow(WindowObject &obj)
+    void CreateDumpWindow(WindowObject& obj)
     {
         obj.consumer_ = Surface::CreateSurfaceAsConsumer();
         if (queue_.empty()) {
@@ -176,11 +176,11 @@ private:
         obj.nativeWindow_ = CreateNativeWindowFromSurface(&obj.producer_);
     }
 
-    void CreateRosenWindow(WindowObject &obj)
+    void CreateRosenWindow(WindowObject& obj)
     {
         sptr<Rosen::WindowOption> option = new Rosen::WindowOption();
-        int32_t sizeModValue = static_cast<int32_t>(queue_.size()) % 2;                                // 2: surface num
-        Rosen::Rect rect = {720 * sizeModValue, (sampleId_ % VideoDecSample::threadNum_) * 320, 0, 0}; // 720 320: x y
+        int32_t sizeModValue = static_cast<int32_t>(queue_.size()) % 2; // 2: surface num
+        Rosen::Rect rect = { 720 * sizeModValue, (sampleId_ % VideoDecSample::threadNum_) * 320, 0, 0 }; // 720 320: x y
         option->SetWindowRect(rect);
         option->SetWindowType(Rosen::WindowType::WINDOW_TYPE_FLOAT);
         option->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FULLSCREEN);
@@ -215,7 +215,7 @@ VideoDecSample::VideoDecSample()
     static atomic<int32_t> sampleId = 0;
     sampleId_ = ++sampleId;
     TITLE_LOG;
-    dyFormat_ = std::shared_ptr<OH_AVFormat>(OH_AVFormat_Create(), [](OH_AVFormat *ptr) { OH_AVFormat_Destroy(ptr); });
+    dyFormat_ = std::shared_ptr<OH_AVFormat>(OH_AVFormat_Create(), [](OH_AVFormat* ptr) { OH_AVFormat_Destroy(ptr); });
 }
 
 VideoDecSample::~VideoDecSample()
@@ -236,10 +236,10 @@ bool VideoDecSample::Create()
     outPath_ = "/data/test/media/" + outPath_ + to_string(sampleId_ % threadNum_) + ".yuv";
 
     OH_AVCodecCategory category = isHardware_ ? HARDWARE : SOFTWARE;
-    OH_AVCapability *capability = OH_AVCodec_GetCapabilityByCategory(mime_.c_str(), false, category);
+    OH_AVCapability* capability = OH_AVCodec_GetCapabilityByCategory(mime_.c_str(), false, category);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(capability != nullptr, false, "OH_AVCodec_GetCapabilityByCategory failed");
 
-    const char *name = OH_AVCapability_GetName(capability);
+    const char* name = OH_AVCapability_GetName(capability);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(name != nullptr, false, "OH_AVCapability_GetName failed");
 
     codec_ = OH_VideoDecoder_CreateByName(name);
@@ -276,7 +276,7 @@ bool VideoDecSample::InitFile()
     return true;
 }
 
-int32_t VideoDecSample::SetCallback(OH_AVCodecAsyncCallback callback, shared_ptr<VideoDecSignal> &signal)
+int32_t VideoDecSample::SetCallback(OH_AVCodecAsyncCallback callback, shared_ptr<VideoDecSignal>& signal)
 {
     TITLE_LOG;
     signal_ = signal;
@@ -284,12 +284,12 @@ int32_t VideoDecSample::SetCallback(OH_AVCodecAsyncCallback callback, shared_ptr
         return AV_ERR_UNKNOWN;
     }
     asyncCallback_ = callback;
-    int32_t ret = OH_VideoDecoder_SetCallback(codec_, callback, reinterpret_cast<void *>(signal_.get()));
+    int32_t ret = OH_VideoDecoder_SetCallback(codec_, callback, reinterpret_cast<void*>(signal_.get()));
     isAVBufferMode_ = ret != AV_ERR_OK;
     return ret;
 }
 
-int32_t VideoDecSample::RegisterCallback(OH_AVCodecCallback callback, shared_ptr<VideoDecSignal> &signal)
+int32_t VideoDecSample::RegisterCallback(OH_AVCodecCallback callback, shared_ptr<VideoDecSignal>& signal)
 {
     TITLE_LOG;
     signal_ = signal;
@@ -297,7 +297,7 @@ int32_t VideoDecSample::RegisterCallback(OH_AVCodecCallback callback, shared_ptr
         return AV_ERR_UNKNOWN;
     }
     callback_ = callback;
-    int32_t ret = OH_VideoDecoder_RegisterCallback(codec_, callback, reinterpret_cast<void *>(signal_.get()));
+    int32_t ret = OH_VideoDecoder_RegisterCallback(codec_, callback, reinterpret_cast<void*>(signal_.get()));
     isAVBufferMode_ = ret == AV_ERR_OK;
     return ret;
 }
@@ -316,7 +316,7 @@ int32_t VideoDecSample::SetOutputSurface(const bool isNew)
 int32_t VideoDecSample::Configure()
 {
     TITLE_LOG;
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     UNITTEST_CHECK_AND_RETURN_RET_LOG(format != nullptr, AV_ERR_UNKNOWN, "create format failed");
     bool setFormatRet = OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, sampleWidth_) &&
                         OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, sampleHeight_) &&
@@ -436,8 +436,8 @@ int32_t VideoDecSample::Release()
 std::shared_ptr<OH_AVFormat> VideoDecSample::GetOutputDescription()
 {
     TITLE_LOG;
-    auto avformat = std::shared_ptr<OH_AVFormat>(OH_VideoDecoder_GetOutputDescription(codec_),
-                                                 [](OH_AVFormat *ptr) { OH_AVFormat_Destroy(ptr); });
+    auto avformat = std::shared_ptr<OH_AVFormat>(
+        OH_VideoDecoder_GetOutputDescription(codec_), [](OH_AVFormat* ptr) { OH_AVFormat_Destroy(ptr); });
     UNITTEST_CHECK_AND_RETURN_RET_LOG(avformat != nullptr, nullptr, "OH_VideoDecoder_GetOutputDescription failed");
     return avformat;
 }
@@ -492,13 +492,13 @@ int32_t VideoDecSample::ReleaseOutputData(uint32_t index)
     return AV_ERR_OK;
 }
 
-int32_t VideoDecSample::IsValid(bool &isValid)
+int32_t VideoDecSample::IsValid(bool& isValid)
 {
     TITLE_LOG;
     return OH_VideoDecoder_IsValid(codec_, &isValid);
 }
 
-bool VideoDecSample::IsCodecData(const uint8_t *const addr)
+bool VideoDecSample::IsCodecData(const uint8_t* const addr)
 {
     uint8_t naluType = isH264Stream_ ? (addr[FRAME_HEAD_LEN] & H264_NALU_TYPE_MASK)
                                      : ((addr[FRAME_HEAD_LEN] & H265_NALU_TYPE_MASK) >> 1);
@@ -509,7 +509,7 @@ bool VideoDecSample::IsCodecData(const uint8_t *const addr)
     return false;
 }
 
-int32_t VideoDecSample::SetAVBufferAttr(OH_AVBuffer *avBuffer, OH_AVCodecBufferAttr &attr)
+int32_t VideoDecSample::SetAVBufferAttr(OH_AVBuffer* avBuffer, OH_AVCodecBufferAttr& attr)
 {
     if (!isAVBufferMode_) {
         return AV_ERR_OK;
@@ -519,11 +519,11 @@ int32_t VideoDecSample::SetAVBufferAttr(OH_AVBuffer *avBuffer, OH_AVCodecBufferA
     return ret;
 }
 
-int32_t VideoDecSample::HandleInputFrame(uint32_t &index, OH_AVCodecBufferAttr &attr)
+int32_t VideoDecSample::HandleInputFrame(uint32_t& index, OH_AVCodecBufferAttr& attr)
 {
-    uint8_t *addr = nullptr;
+    uint8_t* addr = nullptr;
     index = signal_->inQueue_.front();
-    OH_AVBuffer *avBuffer = nullptr;
+    OH_AVBuffer* avBuffer = nullptr;
     if (isAVBufferMode_) {
         avBuffer = signal_->inBufferQueue_.front();
         addr = OH_AVBuffer_GetAddr(avBuffer);
@@ -537,9 +537,9 @@ int32_t VideoDecSample::HandleInputFrame(uint32_t &index, OH_AVCodecBufferAttr &
     return SetAVBufferAttr(avBuffer, attr);
 }
 
-int32_t VideoDecSample::HandleOutputFrame(uint32_t &index, OH_AVCodecBufferAttr &attr)
+int32_t VideoDecSample::HandleOutputFrame(uint32_t& index, OH_AVCodecBufferAttr& attr)
 {
-    uint8_t *addr = nullptr;
+    uint8_t* addr = nullptr;
     index = signal_->outQueue_.front();
     int32_t ret = AV_ERR_OK;
     if (isAVBufferMode_) {
@@ -553,28 +553,28 @@ int32_t VideoDecSample::HandleOutputFrame(uint32_t &index, OH_AVCodecBufferAttr 
     }
     signal_->PopOutQueue();
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, ret, "OH_AVBuffer_GetBufferAttr failed, index: %d", index);
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(addr != nullptr || isSurfaceMode_, AV_ERR_UNKNOWN,
-                                      "out buffer is nullptr, index: %d", index);
+    UNITTEST_CHECK_AND_RETURN_RET_LOG(
+        addr != nullptr || isSurfaceMode_, AV_ERR_UNKNOWN, "out buffer is nullptr, index: %d", index);
     ret = HandleOutputFrameInner(addr, attr);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, ret, "HandleOutputFrameInner failed, index: %d", index);
     return ret;
 }
 
-int32_t VideoDecSample::HandleInputFrame(OH_AVMemory *data, OH_AVCodecBufferAttr &attr)
+int32_t VideoDecSample::HandleInputFrame(OH_AVMemory* data, OH_AVCodecBufferAttr& attr)
 {
-    uint8_t *addr = OH_AVMemory_GetAddr(data);
+    uint8_t* addr = OH_AVMemory_GetAddr(data);
     return HandleInputFrameInner(addr, attr);
 }
 
-int32_t VideoDecSample::HandleOutputFrame(OH_AVMemory *data, OH_AVCodecBufferAttr &attr)
+int32_t VideoDecSample::HandleOutputFrame(OH_AVMemory* data, OH_AVCodecBufferAttr& attr)
 {
-    uint8_t *addr = isSurfaceMode_ ? nullptr : OH_AVMemory_GetAddr(data);
+    uint8_t* addr = isSurfaceMode_ ? nullptr : OH_AVMemory_GetAddr(data);
     return HandleOutputFrameInner(addr, attr);
 }
 
-int32_t VideoDecSample::HandleInputFrame(OH_AVBuffer *data)
+int32_t VideoDecSample::HandleInputFrame(OH_AVBuffer* data)
 {
-    uint8_t *addr = OH_AVBuffer_GetAddr(data);
+    uint8_t* addr = OH_AVBuffer_GetAddr(data);
     OH_AVCodecBufferAttr attr;
     int32_t ret = HandleInputFrameInner(addr, attr);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, ret, "HandleInputFrameInner failed");
@@ -583,16 +583,16 @@ int32_t VideoDecSample::HandleInputFrame(OH_AVBuffer *data)
     return AV_ERR_OK;
 }
 
-int32_t VideoDecSample::HandleOutputFrame(OH_AVBuffer *data)
+int32_t VideoDecSample::HandleOutputFrame(OH_AVBuffer* data)
 {
-    uint8_t *addr = isSurfaceMode_ ? nullptr : OH_AVBuffer_GetAddr(data);
+    uint8_t* addr = isSurfaceMode_ ? nullptr : OH_AVBuffer_GetAddr(data);
     OH_AVCodecBufferAttr attr;
     int32_t ret = OH_AVBuffer_GetBufferAttr(data, &attr);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, ret, "OH_AVBuffer_GetBufferAttr failed");
     return HandleOutputFrameInner(addr, attr);
 }
 
-int32_t VideoDecSample::HandleInputFrameInner(uint8_t *addr, OH_AVCodecBufferAttr &attr)
+int32_t VideoDecSample::HandleInputFrameInner(uint8_t* addr, OH_AVCodecBufferAttr& attr)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(addr != nullptr, AV_ERR_UNKNOWN, "in buffer is nullptr");
     attr.offset = 0;
@@ -615,7 +615,7 @@ int32_t VideoDecSample::HandleInputFrameInner(uint8_t *addr, OH_AVCodecBufferAtt
         static_cast<uint32_t>(((head[3] & 0xFF)) | ((head[2] & 0xFF) << OFFSET_8) | ((head[1] & 0xFF) << OFFSET_16) |
                               ((head[0] & 0xFF) << OFFSET_24)); // 0 1 2 3: avcc frame head offset
 
-    (void)signal_->inFile_->read(reinterpret_cast<char *>(addr + FRAME_HEAD_LEN), bufferSize);
+    (void)signal_->inFile_->read(reinterpret_cast<char*>(addr + FRAME_HEAD_LEN), bufferSize);
     addr[0] = 0;
     addr[1] = 0;
     addr[2] = 0; // 2: annexB frame head offset 2
@@ -624,12 +624,12 @@ int32_t VideoDecSample::HandleInputFrameInner(uint8_t *addr, OH_AVCodecBufferAtt
     attr.flags = IsCodecData(addr) ? AVCODEC_BUFFER_FLAGS_CODEC_DATA : AVCODEC_BUFFER_FLAGS_NONE;
     attr.size = bufferSize + FRAME_HEAD_LEN;
 
-    uint64_t *addr64 = reinterpret_cast<uint64_t *>(addr);
+    uint64_t* addr64 = reinterpret_cast<uint64_t*>(addr);
     UNITTEST_INFO_LOG("attr.size: %d, attr.flags: %d, addr[0]:%" PRIX64, attr.size, (int32_t)(attr.flags), addr64[0]);
     return AV_ERR_OK;
 }
 
-int32_t VideoDecSample::HandleOutputFrameInner(uint8_t *addr, OH_AVCodecBufferAttr &attr)
+int32_t VideoDecSample::HandleOutputFrameInner(uint8_t* addr, OH_AVCodecBufferAttr& attr)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(addr != nullptr || isSurfaceMode_, AV_ERR_UNKNOWN, "out buffer is nullptr");
 
@@ -652,19 +652,19 @@ int32_t VideoDecSample::HandleOutputFrameInner(uint8_t *addr, OH_AVCodecBufferAt
             pixelbytes = 2;          // 2 10bit per pixel 2 bytes
         }
         for (int32_t i = 0; i < heightSlice_; ++i) {
-            (void)signal_->outFile_->write(reinterpret_cast<char *>(addr) + i * stride_, width_ * pixelbytes);
+            (void)signal_->outFile_->write(reinterpret_cast<char*>(addr) + i * stride_, width_ * pixelbytes);
         }
         for (int32_t i = 0; i < (height_ >> 1); ++i) { // 2: denom
-            (void)signal_->outFile_->write(reinterpret_cast<char *>(addr) + (heightSlice_ + i) * stride_,
-                                           width_ * pixelbytes);
+            (void)signal_->outFile_->write(
+                reinterpret_cast<char*>(addr) + (heightSlice_ + i) * stride_, width_ * pixelbytes);
         }
     }
     if (addr == nullptr) {
         UNITTEST_INFO_LOG("attr.size: %d, attr.flags: %d", attr.size, (int32_t)(attr.flags));
     } else {
-        uint64_t *addr64 = reinterpret_cast<uint64_t *>(addr);
-        UNITTEST_INFO_LOG("attr.size: %d, attr.flags: %d, addr[0]:%" PRIX64, attr.size, (int32_t)(attr.flags),
-                          addr64[0]);
+        uint64_t* addr64 = reinterpret_cast<uint64_t*>(addr);
+        UNITTEST_INFO_LOG(
+            "attr.size: %d, attr.flags: %d, addr[0]:%" PRIX64, attr.size, (int32_t)(attr.flags), addr64[0]);
     }
     return AV_ERR_OK;
 }

@@ -30,7 +30,8 @@ static constexpr char AUDIO_EFFECT_CONFIG_FILE[] = "etc/audio/audio_effect_confi
 #else
 static constexpr char AUDIO_EFFECT_CONFIG_FILE[] = "system/etc/audio/audio_effect_config.xml";
 #endif
-static const std::string EFFECT_CONFIG_NAME[5] = {"libraries", "effects", "effectChains", "preProcess", "postProcess"};
+static const std::string EFFECT_CONFIG_NAME[5] = { "libraries", "effects", "effectChains", "preProcess",
+    "postProcess" };
 static constexpr int32_t FILE_CONTENT_ERROR = -2;
 static constexpr int32_t FILE_PARSE_ERROR = -3;
 static constexpr int32_t INDEX_LIBRARIES = 0;
@@ -53,19 +54,16 @@ AudioEffectConfigParser::AudioEffectConfigParser()
     AUDIO_INFO_LOG("AudioEffectConfigParser created");
 }
 
-AudioEffectConfigParser::~AudioEffectConfigParser()
-{
-}
+AudioEffectConfigParser::~AudioEffectConfigParser() {}
 
-static int32_t ParseEffectConfigFile(xmlDoc* &doc)
+static int32_t ParseEffectConfigFile(xmlDoc*& doc)
 {
 #ifdef USE_CONFIG_POLICY
-    CfgFiles *cfgFiles = GetCfgFiles(AUDIO_EFFECT_CONFIG_FILE);
+    CfgFiles* cfgFiles = GetCfgFiles(AUDIO_EFFECT_CONFIG_FILE);
     if (cfgFiles == nullptr) {
         AUDIO_ERR_LOG("Not found audio_effect_config.xml!");
         std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-            Media::MediaMonitor::AUDIO, Media::MediaMonitor::LOAD_CONFIG_ERROR,
-            Media::MediaMonitor::FAULT_EVENT);
+            Media::MediaMonitor::AUDIO, Media::MediaMonitor::LOAD_CONFIG_ERROR, Media::MediaMonitor::FAULT_EVENT);
         bean->Add("CATEGORY", Media::MediaMonitor::AUDIO_EFFECT_CONFIG);
         Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
         return FILE_PARSE_ERROR;
@@ -85,8 +83,7 @@ static int32_t ParseEffectConfigFile(xmlDoc* &doc)
 #endif
     if (doc == nullptr) {
         std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-            Media::MediaMonitor::AUDIO, Media::MediaMonitor::LOAD_CONFIG_ERROR,
-            Media::MediaMonitor::FAULT_EVENT);
+            Media::MediaMonitor::AUDIO, Media::MediaMonitor::LOAD_CONFIG_ERROR, Media::MediaMonitor::FAULT_EVENT);
         bean->Add("CATEGORY", Media::MediaMonitor::AUDIO_EFFECT_CONFIG);
         Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
     }
@@ -94,7 +91,7 @@ static int32_t ParseEffectConfigFile(xmlDoc* &doc)
     return 0;
 }
 
-static int32_t LoadConfigCheck(xmlDoc *doc, xmlNode *currNode)
+static int32_t LoadConfigCheck(xmlDoc* doc, xmlNode* currNode)
 {
     CHECK_AND_RETURN_RET_LOG(currNode != nullptr, FILE_PARSE_ERROR, "error: could not parse file");
     if (xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar*>("audio_effects_conf"))) {
@@ -112,17 +109,17 @@ static int32_t LoadConfigCheck(xmlDoc *doc, xmlNode *currNode)
     }
 }
 
-static void LoadConfigVersion(OriginalEffectConfig &result, xmlNode *currNode)
+static void LoadConfigVersion(OriginalEffectConfig& result, xmlNode* currNode)
 {
     bool ret = xmlHasProp(currNode, reinterpret_cast<const xmlChar*>("version"));
     CHECK_AND_RETURN_LOG(ret, "missing information: audio_effects_conf node has no version attribute");
 
-    result.version = reinterpret_cast<char *>(xmlGetProp(currNode, reinterpret_cast<const xmlChar *>("version")));
+    result.version = reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("version")));
 }
 
-static void LoadLibrary(OriginalEffectConfig &result, xmlNode *secondNode)
+static void LoadLibrary(OriginalEffectConfig& result, xmlNode* secondNode)
 {
-    xmlNode *currNode = secondNode;
+    xmlNode* currNode = secondNode;
     int32_t countLibrary = 0;
     while (currNode != nullptr) {
         CHECK_AND_RETURN_LOG(countLibrary < AUDIO_EFFECT_COUNT_UPPER_LIMIT,
@@ -137,11 +134,11 @@ static void LoadLibrary(OriginalEffectConfig &result, xmlNode *secondNode)
             } else if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar*>("path"))) {
                 AUDIO_ERR_LOG("missing information: library has no path attribute");
             } else {
-                std::string pLibName = reinterpret_cast<char*>
-                                      (xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("name")));
-                std::string pLibPath = reinterpret_cast<char*>
-                                      (xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("path")));
-                Library tmp = {pLibName, pLibPath};
+                std::string pLibName =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("name")));
+                std::string pLibPath =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("path")));
+                Library tmp = { pLibName, pLibPath };
                 result.libraries.push_back(tmp);
             }
         } else {
@@ -155,14 +152,14 @@ static void LoadLibrary(OriginalEffectConfig &result, xmlNode *secondNode)
     }
 }
 
-static void LoadEffectConfigLibraries(OriginalEffectConfig &result, const xmlNode *currNode,
-                                      int32_t (&countFirstNode)[NODE_SIZE])
+static void LoadEffectConfigLibraries(
+    OriginalEffectConfig& result, const xmlNode* currNode, int32_t (&countFirstNode)[NODE_SIZE])
 {
     if (countFirstNode[INDEX_LIBRARIES] >= AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT) {
         if (countFirstNode[INDEX_LIBRARIES] == AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT) {
             countFirstNode[INDEX_LIBRARIES]++;
-            AUDIO_WARNING_LOG("the number of libraries nodes exceeds limit: %{public}d",
-                AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT);
+            AUDIO_WARNING_LOG(
+                "the number of libraries nodes exceeds limit: %{public}d", AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT);
         }
     } else if (currNode->xmlChildrenNode) {
         LoadLibrary(result, currNode->xmlChildrenNode);
@@ -173,9 +170,9 @@ static void LoadEffectConfigLibraries(OriginalEffectConfig &result, const xmlNod
     }
 }
 
-static void LoadEffect(OriginalEffectConfig &result, xmlNode *secondNode)
+static void LoadEffect(OriginalEffectConfig& result, xmlNode* secondNode)
 {
-    xmlNode *currNode = secondNode;
+    xmlNode* currNode = secondNode;
     int32_t countEffect = 0;
     while (currNode != nullptr) {
         CHECK_AND_RETURN_LOG(countEffect < AUDIO_EFFECT_COUNT_UPPER_LIMIT,
@@ -190,11 +187,11 @@ static void LoadEffect(OriginalEffectConfig &result, xmlNode *secondNode)
             } else if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar*>("library"))) {
                 AUDIO_ERR_LOG("missing information: effect has no library attribute");
             } else {
-                std::string pEffectName = reinterpret_cast<char*>
-                              (xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("name")));
-                std::string pEffectLib = reinterpret_cast<char*>
-                             (xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("library")));
-                Effect tmp = {pEffectName, pEffectLib};
+                std::string pEffectName =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("name")));
+                std::string pEffectLib =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("library")));
+                Effect tmp = { pEffectName, pEffectLib };
                 result.effects.push_back(tmp);
             }
         } else {
@@ -208,14 +205,14 @@ static void LoadEffect(OriginalEffectConfig &result, xmlNode *secondNode)
     }
 }
 
-static void LoadEffectConfigEffects(OriginalEffectConfig &result, const xmlNode *currNode,
-                                    int32_t (&countFirstNode)[NODE_SIZE])
+static void LoadEffectConfigEffects(
+    OriginalEffectConfig& result, const xmlNode* currNode, int32_t (&countFirstNode)[NODE_SIZE])
 {
     if (countFirstNode[INDEX_EFFECS] >= AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT) {
         if (countFirstNode[INDEX_EFFECS] == AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT) {
             countFirstNode[INDEX_EFFECS]++;
-            AUDIO_WARNING_LOG("the number of effects nodes exceeds limit: %{public}d",
-                AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT);
+            AUDIO_WARNING_LOG(
+                "the number of effects nodes exceeds limit: %{public}d", AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT);
         }
     } else if (currNode->xmlChildrenNode) {
         LoadEffect(result, currNode->xmlChildrenNode);
@@ -226,11 +223,11 @@ static void LoadEffectConfigEffects(OriginalEffectConfig &result, const xmlNode 
     }
 }
 
-static void LoadApply(OriginalEffectConfig &result, const xmlNode *thirdNode, const int32_t segInx)
+static void LoadApply(OriginalEffectConfig& result, const xmlNode* thirdNode, const int32_t segInx)
 {
     CHECK_AND_RETURN_LOG(thirdNode->xmlChildrenNode, "missing information: effectChain has no child apply");
     int32_t countApply = 0;
-    xmlNode *currNode = thirdNode->xmlChildrenNode;
+    xmlNode* currNode = thirdNode->xmlChildrenNode;
     while (currNode != nullptr) {
         CHECK_AND_RETURN_LOG(countApply < AUDIO_EFFECT_COUNT_UPPER_LIMIT,
             "the number of apply nodes exceeds limit: %{public}d", AUDIO_EFFECT_COUNT_UPPER_LIMIT);
@@ -242,8 +239,8 @@ static void LoadApply(OriginalEffectConfig &result, const xmlNode *thirdNode, co
             if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar*>("effect"))) {
                 AUDIO_WARNING_LOG("missing information: apply has no effect attribute");
             } else {
-                std::string ppValue = reinterpret_cast<char*>
-                                     (xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("effect")));
+                std::string ppValue =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("effect")));
                 result.effectChains[segInx].apply.push_back(ppValue);
             }
         } else {
@@ -257,9 +254,9 @@ static void LoadApply(OriginalEffectConfig &result, const xmlNode *thirdNode, co
     }
 }
 
-static void LoadEffectChain(OriginalEffectConfig &result, xmlNode *secondNode)
+static void LoadEffectChain(OriginalEffectConfig& result, xmlNode* secondNode)
 {
-    xmlNode *currNode = secondNode;
+    xmlNode* currNode = secondNode;
     int32_t countEffectChain = 0;
     int32_t segInx = 0;
     std::vector<std::string> apply;
@@ -278,9 +275,9 @@ static void LoadEffectChain(OriginalEffectConfig &result, xmlNode *secondNode)
             if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar*>("name"))) {
                 AUDIO_WARNING_LOG("missing information: effectChain has no name attribute");
             } else {
-                std::string peffectChainName = reinterpret_cast<char*>
-                                   (xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("name")));
-                EffectChain tmp = {peffectChainName, apply, label};
+                std::string peffectChainName =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("name")));
+                EffectChain tmp = { peffectChainName, apply, label };
                 result.effectChains.push_back(tmp);
                 LoadApply(result, currNode, segInx);
                 segInx++;
@@ -296,8 +293,8 @@ static void LoadEffectChain(OriginalEffectConfig &result, xmlNode *secondNode)
     }
 }
 
-static void LoadEffectConfigEffectChains(OriginalEffectConfig &result, const xmlNode *currNode,
-                                         int32_t (&countFirstNode)[NODE_SIZE])
+static void LoadEffectConfigEffectChains(
+    OriginalEffectConfig& result, const xmlNode* currNode, int32_t (&countFirstNode)[NODE_SIZE])
 {
     if (countFirstNode[INDEX_EFFECTCHAINE] >= AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT) {
         if (countFirstNode[INDEX_EFFECTCHAINE] == AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT) {
@@ -314,12 +311,12 @@ static void LoadEffectConfigEffectChains(OriginalEffectConfig &result, const xml
     }
 }
 
-static void LoadPreDevice(OriginalEffectConfig &result, const xmlNode *fourthNode,
-                          const int32_t modeNum, const int32_t streamNum)
+static void LoadPreDevice(
+    OriginalEffectConfig& result, const xmlNode* fourthNode, const int32_t modeNum, const int32_t streamNum)
 {
     CHECK_AND_RETURN_LOG(fourthNode->xmlChildrenNode, "missing information: streamEffectMode has no child devicePort");
     int32_t countDevice = 0;
-    xmlNode *currNode = fourthNode->xmlChildrenNode;
+    xmlNode* currNode = fourthNode->xmlChildrenNode;
     while (currNode != nullptr) {
         CHECK_AND_RETURN_LOG(countDevice < AUDIO_EFFECT_COUNT_UPPER_LIMIT,
             "the number of devicePort nodes exceeds limit: %{public}d", AUDIO_EFFECT_COUNT_UPPER_LIMIT);
@@ -333,11 +330,11 @@ static void LoadPreDevice(OriginalEffectConfig &result, const xmlNode *fourthNod
             } else if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar*>("effectChain"))) {
                 AUDIO_ERR_LOG("missing information: devicePort has no effectChain attribute");
             } else {
-                std::string pDevType = reinterpret_cast<char*>
-                           (xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("type")));
-                std::string pChain = reinterpret_cast<char*>
-                         (xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("effectChain")));
-                Device tmpdev = {pDevType, pChain};
+                std::string pDevType =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("type")));
+                std::string pChain =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("effectChain")));
+                Device tmpdev = { pDevType, pChain };
                 result.preProcess[streamNum].device[modeNum].push_back(tmpdev);
             }
         } else {
@@ -351,13 +348,12 @@ static void LoadPreDevice(OriginalEffectConfig &result, const xmlNode *fourthNod
     }
 }
 
-static void LoadPreMode(OriginalEffectConfig &result, const xmlNode *thirdNode, const int32_t streamNum)
+static void LoadPreMode(OriginalEffectConfig& result, const xmlNode* thirdNode, const int32_t streamNum)
 {
-    CHECK_AND_RETURN_LOG(thirdNode->xmlChildrenNode,
-        "missing information: stream has no child streamEffectMode");
+    CHECK_AND_RETURN_LOG(thirdNode->xmlChildrenNode, "missing information: stream has no child streamEffectMode");
     int32_t countMode = 0;
     int32_t modeNum = 0;
-    xmlNode *currNode = thirdNode->xmlChildrenNode;
+    xmlNode* currNode = thirdNode->xmlChildrenNode;
     while (currNode != nullptr) {
         CHECK_AND_RETURN_LOG(countMode < AUDIO_EFFECT_COUNT_UPPER_LIMIT,
             "the number of streamEffectMode nodes exceeds limit: %{public}d", AUDIO_EFFECT_COUNT_UPPER_LIMIT);
@@ -369,8 +365,8 @@ static void LoadPreMode(OriginalEffectConfig &result, const xmlNode *thirdNode, 
             if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar*>("mode"))) {
                 AUDIO_WARNING_LOG("missing information: streamEffectMode has no mode attribute");
             } else {
-                std::string pStreamAEMode = reinterpret_cast<char*>
-                                (xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("mode")));
+                std::string pStreamAEMode =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("mode")));
                 result.preProcess[streamNum].mode.push_back(pStreamAEMode);
                 result.preProcess[streamNum].device.push_back({});
                 LoadPreDevice(result, currNode, modeNum, streamNum);
@@ -387,13 +383,13 @@ static void LoadPreMode(OriginalEffectConfig &result, const xmlNode *thirdNode, 
     }
 }
 
-static void LoadPreProcess(OriginalEffectConfig &result, xmlNode *secondNode)
+static void LoadPreProcess(OriginalEffectConfig& result, xmlNode* secondNode)
 {
     std::string stream;
     std::vector<std::string> mode;
     std::vector<std::vector<Device>> device;
-    Preprocess tmp = {stream, mode, device};
-    xmlNode *currNode = secondNode;
+    Preprocess tmp = { stream, mode, device };
+    xmlNode* currNode = secondNode;
     int32_t countPreprocess = 0;
     int32_t streamNum = 0;
     while (currNode != nullptr) {
@@ -407,8 +403,8 @@ static void LoadPreProcess(OriginalEffectConfig &result, xmlNode *secondNode)
             if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar*>("scene"))) {
                 AUDIO_WARNING_LOG("missing information: stream has no scene attribute");
             } else {
-                std::string pStreamType = reinterpret_cast<char*>
-                                         (xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("scene")));
+                std::string pStreamType =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("scene")));
                 tmp.stream = pStreamType;
                 result.preProcess.push_back(tmp);
                 LoadPreMode(result, currNode, streamNum);
@@ -425,14 +421,14 @@ static void LoadPreProcess(OriginalEffectConfig &result, xmlNode *secondNode)
     }
 }
 
-static void LoadEffectConfigPreProcess(OriginalEffectConfig &result, const xmlNode *currNode,
-                                       int32_t (&countFirstNode)[NODE_SIZE])
+static void LoadEffectConfigPreProcess(
+    OriginalEffectConfig& result, const xmlNode* currNode, int32_t (&countFirstNode)[NODE_SIZE])
 {
     if (countFirstNode[INDEX_PREPROCESS] >= AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT) {
         if (countFirstNode[INDEX_PREPROCESS] == AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT) {
             countFirstNode[INDEX_PREPROCESS]++;
-            AUDIO_WARNING_LOG("the number of preProcess nodes exceeds limit: %{public}d",
-                AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT);
+            AUDIO_WARNING_LOG(
+                "the number of preProcess nodes exceeds limit: %{public}d", AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT);
         }
     } else if (currNode->xmlChildrenNode) {
         LoadPreProcess(result, currNode->xmlChildrenNode);
@@ -443,10 +439,10 @@ static void LoadEffectConfigPreProcess(OriginalEffectConfig &result, const xmlNo
     }
 }
 
-static void LoadStreamUsageMapping(OriginalEffectConfig &result, xmlNode *thirdNode)
+static void LoadStreamUsageMapping(OriginalEffectConfig& result, xmlNode* thirdNode)
 {
     SceneMappingItem tmp;
-    xmlNode *currNode = thirdNode;
+    xmlNode* currNode = thirdNode;
     int32_t countUsage = 0;
     while (currNode != nullptr) {
         CHECK_AND_RETURN_LOG(countUsage < AUDIO_EFFECT_COUNT_STREAM_USAGE_UPPER_LIMIT,
@@ -460,10 +456,9 @@ static void LoadStreamUsageMapping(OriginalEffectConfig &result, xmlNode *thirdN
                 !xmlHasProp(currNode, reinterpret_cast<const xmlChar*>("scene"))) {
                 AUDIO_WARNING_LOG("missing information: streamUsage misses attribute");
             } else {
-                tmp.name = reinterpret_cast<char*>(
-                    xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("name")));
-                tmp.sceneType = reinterpret_cast<char*>(
-                    xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("scene")));
+                tmp.name = reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("name")));
+                tmp.sceneType =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("scene")));
                 result.postProcess.sceneMap.push_back(tmp);
             }
         } else {
@@ -477,12 +472,12 @@ static void LoadStreamUsageMapping(OriginalEffectConfig &result, xmlNode *thirdN
     }
 }
 
-static void LoadPostDevice(OriginalEffectConfig &result, const xmlNode *fifthNode,
-                           const int32_t modeNum, const int32_t streamNum)
+static void LoadPostDevice(
+    OriginalEffectConfig& result, const xmlNode* fifthNode, const int32_t modeNum, const int32_t streamNum)
 {
     CHECK_AND_RETURN_LOG(fifthNode->xmlChildrenNode, "missing information: streamEffectMode has no child devicePort");
     int32_t countDevice = 0;
-    xmlNode *currNode = fifthNode->xmlChildrenNode;
+    xmlNode* currNode = fifthNode->xmlChildrenNode;
     while (currNode != nullptr) {
         CHECK_AND_RETURN_LOG(countDevice < AUDIO_EFFECT_COUNT_UPPER_LIMIT,
             "the number of devicePort nodes exceeds limit: %{public}d", AUDIO_EFFECT_COUNT_UPPER_LIMIT);
@@ -496,11 +491,11 @@ static void LoadPostDevice(OriginalEffectConfig &result, const xmlNode *fifthNod
             } else if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar*>("effectChain"))) {
                 AUDIO_WARNING_LOG("missing information: devicePort has no effectChain attribute");
             } else {
-                std::string pDevType = reinterpret_cast<char*>
-                           (xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("type")));
-                std::string pChain = reinterpret_cast<char*>
-                         (xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("effectChain")));
-                Device tmpdev = {pDevType, pChain};
+                std::string pDevType =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("type")));
+                std::string pChain =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("effectChain")));
+                Device tmpdev = { pDevType, pChain };
                 result.postProcess.effectSceneStreams[streamNum].device[modeNum].push_back(tmpdev);
             }
         } else {
@@ -514,13 +509,12 @@ static void LoadPostDevice(OriginalEffectConfig &result, const xmlNode *fifthNod
     }
 }
 
-static void LoadPostMode(OriginalEffectConfig &result, const xmlNode *fourthNode, const int32_t streamNum)
+static void LoadPostMode(OriginalEffectConfig& result, const xmlNode* fourthNode, const int32_t streamNum)
 {
-    CHECK_AND_RETURN_LOG(fourthNode->xmlChildrenNode,
-        "missing information: stream has no child streamEffectMode");
+    CHECK_AND_RETURN_LOG(fourthNode->xmlChildrenNode, "missing information: stream has no child streamEffectMode");
     int32_t countMode = 0;
     int32_t modeNum = 0;
-    xmlNode *currNode = fourthNode->xmlChildrenNode;
+    xmlNode* currNode = fourthNode->xmlChildrenNode;
     while (currNode != nullptr) {
         CHECK_AND_RETURN_LOG(countMode < AUDIO_EFFECT_COUNT_UPPER_LIMIT,
             "the number of streamEffectMode nodes exceeds limit: %{public}d", AUDIO_EFFECT_COUNT_UPPER_LIMIT);
@@ -532,8 +526,8 @@ static void LoadPostMode(OriginalEffectConfig &result, const xmlNode *fourthNode
             if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar*>("mode"))) {
                 AUDIO_ERR_LOG("missing information: streamEffectMode has no mode attribute");
             } else {
-                std::string pStreamAEMode = reinterpret_cast<char*>
-                                (xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("mode")));
+                std::string pStreamAEMode =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("mode")));
                 result.postProcess.effectSceneStreams[streamNum].mode.push_back(pStreamAEMode);
                 result.postProcess.effectSceneStreams[streamNum].device.push_back({});
                 LoadPostDevice(result, currNode, modeNum, streamNum);
@@ -550,13 +544,13 @@ static void LoadPostMode(OriginalEffectConfig &result, const xmlNode *fourthNode
     }
 }
 
-static void LoadEffectSceneStreams(OriginalEffectConfig &result, xmlNode *thirdNode)
+static void LoadEffectSceneStreams(OriginalEffectConfig& result, xmlNode* thirdNode)
 {
     std::string stream;
     std::vector<std::string> mode;
     std::vector<std::vector<Device>> device;
-    EffectSceneStream tmp = {stream, mode, device};
-    xmlNode *currNode = thirdNode;
+    EffectSceneStream tmp = { stream, mode, device };
+    xmlNode* currNode = thirdNode;
     int32_t countPostProcess = 0;
     int32_t streamNum = 0;
     while (currNode != nullptr) {
@@ -570,8 +564,8 @@ static void LoadEffectSceneStreams(OriginalEffectConfig &result, xmlNode *thirdN
             if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar*>("scene"))) {
                 AUDIO_WARNING_LOG("missing information: stream has no scene attribute");
             } else {
-                std::string pStreamType = reinterpret_cast<char*>
-                                         (xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("scene")));
+                std::string pStreamType =
+                    reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<const xmlChar*>("scene")));
                 tmp.stream = pStreamType;
                 result.postProcess.effectSceneStreams.push_back(tmp);
                 LoadPostMode(result, currNode, streamNum);
@@ -588,8 +582,8 @@ static void LoadEffectSceneStreams(OriginalEffectConfig &result, xmlNode *thirdN
     }
 }
 
-static void LoadEffectSceneStreamsCheck(OriginalEffectConfig &result, const xmlNode *currNode,
-                                        int32_t (&countPostSecondNode)[NODE_SIZE_POST])
+static void LoadEffectSceneStreamsCheck(
+    OriginalEffectConfig& result, const xmlNode* currNode, int32_t (&countPostSecondNode)[NODE_SIZE_POST])
 {
     if (countPostSecondNode[INDEX_POST_STREAMS] >= AUDIO_EFFECT_COUNT_POST_SECOND_NODE_UPPER_LIMIT) {
         if (countPostSecondNode[INDEX_POST_STREAMS] == AUDIO_EFFECT_COUNT_POST_SECOND_NODE_UPPER_LIMIT) {
@@ -606,8 +600,8 @@ static void LoadEffectSceneStreamsCheck(OriginalEffectConfig &result, const xmlN
     }
 }
 
-static void LoadStreamUsageMappingCheck(OriginalEffectConfig &result, const xmlNode *currNode,
-                                        int32_t (&countPostSecondNode)[NODE_SIZE_POST])
+static void LoadStreamUsageMappingCheck(
+    OriginalEffectConfig& result, const xmlNode* currNode, int32_t (&countPostSecondNode)[NODE_SIZE_POST])
 {
     if (countPostSecondNode[INDEX_POST_MAPPING] >= AUDIO_EFFECT_COUNT_POST_SECOND_NODE_UPPER_LIMIT) {
         if (countPostSecondNode[INDEX_POST_MAPPING] == AUDIO_EFFECT_COUNT_POST_SECOND_NODE_UPPER_LIMIT) {
@@ -624,8 +618,8 @@ static void LoadStreamUsageMappingCheck(OriginalEffectConfig &result, const xmlN
     }
 }
 
-static void LoadPostprocessExceptionCheck(OriginalEffectConfig &result, const xmlNode *currNode,
-                                          int32_t (&countPostSecondNode)[NODE_SIZE_POST])
+static void LoadPostprocessExceptionCheck(
+    OriginalEffectConfig& result, const xmlNode* currNode, int32_t (&countPostSecondNode)[NODE_SIZE_POST])
 {
     if (countPostSecondNode[INDEX_POST_EXCEPTION] >= AUDIO_EFFECT_COUNT_POST_SECOND_NODE_UPPER_LIMIT) {
         if (countPostSecondNode[INDEX_POST_EXCEPTION] == AUDIO_EFFECT_COUNT_POST_SECOND_NODE_UPPER_LIMIT) {
@@ -639,10 +633,10 @@ static void LoadPostprocessExceptionCheck(OriginalEffectConfig &result, const xm
     }
 }
 
-static void LoadPostProcessCfg(OriginalEffectConfig &result, xmlNode *secondNode)
+static void LoadPostProcessCfg(OriginalEffectConfig& result, xmlNode* secondNode)
 {
-    int32_t countPostSecondNode[NODE_SIZE_POST] = {0};
-    xmlNode *currNode = secondNode;
+    int32_t countPostSecondNode[NODE_SIZE_POST] = { 0 };
+    xmlNode* currNode = secondNode;
     while (currNode != nullptr) {
         if (currNode->type != XML_ELEMENT_NODE) {
             currNode = currNode->next;
@@ -660,14 +654,14 @@ static void LoadPostProcessCfg(OriginalEffectConfig &result, xmlNode *secondNode
     }
 }
 
-static void LoadEffectConfigPostProcessCfg(OriginalEffectConfig &result, const xmlNode *currNode,
-                                           int32_t (&countFirstNode)[NODE_SIZE])
+static void LoadEffectConfigPostProcessCfg(
+    OriginalEffectConfig& result, const xmlNode* currNode, int32_t (&countFirstNode)[NODE_SIZE])
 {
     if (countFirstNode[INDEX_POSTPROCESS] >= AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT) {
         if (countFirstNode[INDEX_POSTPROCESS] == AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT) {
             countFirstNode[INDEX_POSTPROCESS]++;
-            AUDIO_WARNING_LOG("the number of postProcess nodes exceeds limit: %{public}d",
-                AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT);
+            AUDIO_WARNING_LOG(
+                "the number of postProcess nodes exceeds limit: %{public}d", AUDIO_EFFECT_COUNT_FIRST_NODE_UPPER_LIMIT);
         }
     } else if (currNode->xmlChildrenNode) {
         LoadPostProcessCfg(result, currNode->xmlChildrenNode);
@@ -678,14 +672,14 @@ static void LoadEffectConfigPostProcessCfg(OriginalEffectConfig &result, const x
     }
 }
 
-static void LoadEffectConfigException(OriginalEffectConfig &result, const xmlNode *currNode,
-                                      int32_t (&countFirstNode)[NODE_SIZE])
+static void LoadEffectConfigException(
+    OriginalEffectConfig& result, const xmlNode* currNode, int32_t (&countFirstNode)[NODE_SIZE])
 {
     if (countFirstNode[INDEX_EXCEPTION] >= AUDIO_EFFECT_COUNT_UPPER_LIMIT) {
         if (countFirstNode[INDEX_EXCEPTION] == AUDIO_EFFECT_COUNT_UPPER_LIMIT) {
             countFirstNode[INDEX_EXCEPTION]++;
-            AUDIO_ERR_LOG("the number of nodes with wrong name exceeds limit: %{public}d",
-                AUDIO_EFFECT_COUNT_UPPER_LIMIT);
+            AUDIO_ERR_LOG(
+                "the number of nodes with wrong name exceeds limit: %{public}d", AUDIO_EFFECT_COUNT_UPPER_LIMIT);
         }
     } else {
         AUDIO_WARNING_LOG("wrong name: %{public}s", currNode->name);
@@ -693,17 +687,17 @@ static void LoadEffectConfigException(OriginalEffectConfig &result, const xmlNod
     }
 }
 
-int32_t AudioEffectConfigParser::LoadEffectConfig(OriginalEffectConfig &result)
+int32_t AudioEffectConfigParser::LoadEffectConfig(OriginalEffectConfig& result)
 {
-    int32_t countFirstNode[NODE_SIZE] = {0};
-    xmlDoc *doc = nullptr;
-    xmlNode *rootElement = nullptr;
+    int32_t countFirstNode[NODE_SIZE] = { 0 };
+    xmlDoc* doc = nullptr;
+    xmlNode* rootElement = nullptr;
 
     int32_t ret = ParseEffectConfigFile(doc);
     CHECK_AND_RETURN_RET_LOG(ret == 0, ret, "error: could not parse audio effect config file");
 
     rootElement = xmlDocGetRootElement(doc);
-    xmlNode *currNode = rootElement;
+    xmlNode* currNode = rootElement;
 
     if (LoadConfigCheck(doc, currNode) == 0) {
         LoadConfigVersion(result, currNode);

@@ -40,10 +40,10 @@ void RSRenderNodeGC::NodeDestructorInner(RSRenderNode* ptr)
         if (bucket.size() < BUCKET_MAX_SIZE) {
             bucket.push_back(ptr);
         } else {
-            nodeBucket_.push({ptr});
+            nodeBucket_.push({ ptr });
         }
     } else {
-        nodeBucket_.push({ptr});
+        nodeBucket_.push({ ptr });
     }
 }
 
@@ -99,10 +99,10 @@ void RSRenderNodeGC::DrawableDestructorInner(DrawableV2::RSRenderNodeDrawableAda
         if (bucket.size() < BUCKET_MAX_SIZE) {
             bucket.push_back(ptr);
         } else {
-            drawableBucket_.push({ptr});
+            drawableBucket_.push({ ptr });
         }
     } else {
-        drawableBucket_.push({ptr});
+        drawableBucket_.push({ ptr });
     }
 }
 

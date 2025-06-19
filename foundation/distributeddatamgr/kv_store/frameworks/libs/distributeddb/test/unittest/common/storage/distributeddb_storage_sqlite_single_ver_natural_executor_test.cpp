@@ -28,23 +28,23 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    string g_databaseName;
-    string g_identifier;
-    KvDBProperties g_property;
+string g_testDir;
+string g_databaseName;
+string g_identifier;
+KvDBProperties g_property;
 
-    SQLiteSingleVerNaturalStore *g_store = nullptr;
-    SQLiteSingleVerNaturalStoreConnection *g_connection = nullptr;
-    SQLiteSingleVerStorageExecutor *g_handle = nullptr;
-    SQLiteSingleVerStorageExecutor *g_nullHandle = nullptr;
+SQLiteSingleVerNaturalStore* g_store = nullptr;
+SQLiteSingleVerNaturalStoreConnection* g_connection = nullptr;
+SQLiteSingleVerStorageExecutor* g_handle = nullptr;
+SQLiteSingleVerStorageExecutor* g_nullHandle = nullptr;
 
-    const char * const ADD_SYNC = "ALTER TABLE sync_data ADD column version INT";
-    const char * const DROP_CREATE = "ALTER TABLE sync_data DROP column create_time";
-    const char * const DROP_MODIFY = "ALTER TABLE sync_data DROP column modify_time";
-    const char * const ADD_LOCAL = "ALTER TABLE local_data ADD column flag INT";
-    const char * const INSERT_SQL = "INSERT INTO sync_data VALUES('a', 'b', 1, 2, '', '', 'efdef', 100 , 1);";
-    const int SQL_STATE_ERR = -1;
-}
+const char* const ADD_SYNC = "ALTER TABLE sync_data ADD column version INT";
+const char* const DROP_CREATE = "ALTER TABLE sync_data DROP column create_time";
+const char* const DROP_MODIFY = "ALTER TABLE sync_data DROP column modify_time";
+const char* const ADD_LOCAL = "ALTER TABLE local_data ADD column flag INT";
+const char* const INSERT_SQL = "INSERT INTO sync_data VALUES('a', 'b', 1, 2, '', '', 'efdef', 100 , 1);";
+const int SQL_STATE_ERR = -1;
+} // namespace
 
 class DistributedDBStorageSQLiteSingleVerNaturalExecutorTest : public testing::Test {
 public:
@@ -63,7 +63,7 @@ void DistributedDBStorageSQLiteSingleVerNaturalExecutorTest::SetUpTestCase(void)
     g_identifier = DBCommon::TransferStringToHex(identifier);
 
     g_databaseName = "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR + "/" + DBConstant::MAINDB_DIR + "/" +
-        DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+                     DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     g_property.SetStringProp(KvDBProperties::DATA_DIR, g_testDir);
     g_property.SetStringProp(KvDBProperties::STORE_ID, "TestGeneralNBExecutor");
     g_property.SetStringProp(KvDBProperties::IDENTIFIER_DIR, g_identifier);
@@ -84,13 +84,13 @@ void DistributedDBStorageSQLiteSingleVerNaturalExecutorTest::SetUp(void)
     ASSERT_EQ(g_store->Open(g_property), E_OK);
 
     int erroCode = E_OK;
-    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection *>(g_store->GetDBConnection(erroCode));
+    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection*>(g_store->GetDBConnection(erroCode));
     ASSERT_NE(g_connection, nullptr);
     g_store->DecObjRef(g_store);
     EXPECT_EQ(erroCode, E_OK);
 
-    g_handle = static_cast<SQLiteSingleVerStorageExecutor *>(
-        g_store->GetHandle(true, erroCode, OperatePerm::NORMAL_PERM));
+    g_handle =
+        static_cast<SQLiteSingleVerStorageExecutor*>(g_store->GetHandle(true, erroCode, OperatePerm::NORMAL_PERM));
     ASSERT_EQ(erroCode, E_OK);
     ASSERT_NE(g_handle, nullptr);
 
@@ -116,12 +116,12 @@ void DistributedDBStorageSQLiteSingleVerNaturalExecutorTest::TearDown(void)
 }
 
 /**
-  * @tc.name: InvalidParam001
-  * @tc.desc: Get Kv Data with Invalid condition
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam001
+ * @tc.desc: Get Kv Data with Invalid condition
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam001, TestSize.Level1)
 {
     /**
@@ -148,12 +148,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam001
 }
 
 /**
-  * @tc.name: InvalidParam002
-  * @tc.desc: Put Kv Data with Invalid condition
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam002
+ * @tc.desc: Put Kv Data with Invalid condition
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam002, TestSize.Level1)
 {
     /**
@@ -178,12 +178,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam002
 }
 
 /**
-  * @tc.name: InvalidParam003
-  * @tc.desc: Get entries with Invalid condition
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam003
+ * @tc.desc: Get entries with Invalid condition
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam003, TestSize.Level1)
 {
     /**
@@ -208,12 +208,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam003
 }
 
 /**
-  * @tc.name: InvalidParam004
-  * @tc.desc: Get count with Invalid condition
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam004
+ * @tc.desc: Get count with Invalid condition
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam004, TestSize.Level1)
 {
     /**
@@ -233,12 +233,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam004
 }
 
 /**
-  * @tc.name: InvalidParam005
-  * @tc.desc: Test timestamp with Invalid condition
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam005
+ * @tc.desc: Test timestamp with Invalid condition
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam005, TestSize.Level1)
 {
     /**
@@ -262,12 +262,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam005
 }
 
 /**
-  * @tc.name: InvalidParam006
-  * @tc.desc: Open and get resultSet with Invalid condition
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam006
+ * @tc.desc: Open and get resultSet with Invalid condition
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam006, TestSize.Level1)
 {
     /**
@@ -306,12 +306,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam006
 }
 
 /**
-  * @tc.name: InvalidParam007
-  * @tc.desc: Reload resultSet with Invalid condition
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam007
+ * @tc.desc: Reload resultSet with Invalid condition
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam007, TestSize.Level1)
 {
     /**
@@ -346,12 +346,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam007
 }
 
 /**
-  * @tc.name: InvalidParam008
-  * @tc.desc: Test transaction with Invalid condition
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam008
+ * @tc.desc: Test transaction with Invalid condition
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam008, TestSize.Level1)
 {
     EXPECT_EQ(g_nullHandle->StartTransaction(TransactType::DEFERRED), -E_INVALID_DB);
@@ -363,12 +363,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam008
 }
 
 /**
-  * @tc.name: InvalidParam009
-  * @tc.desc: Get identifier with Invalid condition
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam009
+ * @tc.desc: Get identifier with Invalid condition
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam009, TestSize.Level1)
 {
     /**
@@ -392,12 +392,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam009
 }
 
 /**
-  * @tc.name: InvalidParam010
-  * @tc.desc: Fail to call function with Invalid condition
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam010
+ * @tc.desc: Fail to call function with Invalid condition
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam010, TestSize.Level1)
 {
     vector<Key> keys;
@@ -410,12 +410,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam010
 }
 
 /**
-  * @tc.name: InvalidParam011
-  * @tc.desc: Change executor state to operate data
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam011
+ * @tc.desc: Change executor state to operate data
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam011, TestSize.Level1)
 {
     /**
@@ -431,14 +431,14 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam011
      * @tc.steps: step2. Get sqlite3 handle,then create executor for state CACHE_ATTACH_MAIN
      * @tc.expected: step2. Expect not null
      */
-    sqlite3 *sqlHandle = nullptr;
+    sqlite3* sqlHandle = nullptr;
     std::string dbPath = g_testDir + g_databaseName;
-    OpenDbProperties property = {dbPath, false, false};
+    OpenDbProperties property = { dbPath, false, false };
     EXPECT_EQ(SQLiteUtils::OpenDatabase(property, sqlHandle), E_OK);
     ASSERT_NE(sqlHandle, nullptr);
 
-    auto executor = std::make_unique<SQLiteSingleVerStorageExecutor>(
-        sqlHandle, false, false, ExecutorState::CACHE_ATTACH_MAIN);
+    auto executor =
+        std::make_unique<SQLiteSingleVerStorageExecutor>(sqlHandle, false, false, ExecutorState::CACHE_ATTACH_MAIN);
     ASSERT_NE(executor, nullptr);
 
     /**
@@ -466,12 +466,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidParam011
 }
 
 /**
-  * @tc.name: InvalidSync001
-  * @tc.desc: Save sync data with Invalid condition
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidSync001
+ * @tc.desc: Save sync data with Invalid condition
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidSync001, TestSize.Level1)
 {
     /**
@@ -514,12 +514,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, InvalidSync001,
 }
 
 /**
-  * @tc.name: ConnectionTest001
-  * @tc.desc: Failed to get the keys
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest001
+ * @tc.desc: Failed to get the keys
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest001, TestSize.Level1)
 {
     /**
@@ -536,8 +536,8 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest0
      * @tc.expected: step2. Expect -E_EKEYREVOKED
      */
     int errCode = E_OK;
-    SQLiteSingleVerStorageEngine *storageEngine =
-        static_cast<SQLiteSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
+    SQLiteSingleVerStorageEngine* storageEngine =
+        static_cast<SQLiteSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(g_property, errCode));
     ASSERT_EQ(errCode, E_OK);
     ASSERT_NE(storageEngine, nullptr);
     storageEngine->SetEngineState(EngineState::CACHEDB);
@@ -556,17 +556,17 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest0
 }
 
 /**
-  * @tc.name: ConnectionTest002
-  * @tc.desc: Push and delete on empty connect
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest002
+ * @tc.desc: Push and delete on empty connect
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest002, TestSize.Level1)
 {
     std::unique_ptr<SQLiteSingleVerNaturalStoreConnection> emptyConn =
         std::make_unique<SQLiteSingleVerNaturalStoreConnection>(nullptr);
-    IOption option = {IOption::LOCAL_DATA};
+    IOption option = { IOption::LOCAL_DATA };
     std::vector<Entry> entries;
     EXPECT_EQ(emptyConn->PutBatch(option, entries), -E_INVALID_DB);
     std::vector<Key> keys;
@@ -579,12 +579,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest0
 }
 
 /**
-  * @tc.name: ConnectionTest003
-  * @tc.desc: Failed to Put and Delete
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest003
+ * @tc.desc: Failed to Put and Delete
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest003, TestSize.Level1)
 {
     /**
@@ -592,12 +592,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest0
      * @tc.expected: step1. Expect SQL_STATE_ERR
      */
     int errCode = E_OK;
-    SQLiteSingleVerStorageEngine *storageEngine =
-        static_cast<SQLiteSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
+    SQLiteSingleVerStorageEngine* storageEngine =
+        static_cast<SQLiteSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(g_property, errCode));
     ASSERT_EQ(errCode, E_OK);
     ASSERT_NE(storageEngine, nullptr);
     storageEngine->SetEngineState(EngineState::CACHEDB);
-    IOption option = {IOption::SYNC_DATA};
+    IOption option = { IOption::SYNC_DATA };
     std::vector<Entry> entries;
     entries.push_back(ENTRY_1);
     g_store->ReleaseHandle(g_handle);
@@ -618,9 +618,9 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest0
      * @tc.steps: step3. Table sync_data adds a column to make the num of cols equal to the cacheDB
      * @tc.expected: step3. Expect E_OK
      */
-    sqlite3 *db;
-    ASSERT_TRUE(sqlite3_open_v2((g_testDir + g_databaseName).c_str(),
-        &db, SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr) == SQLITE_OK);
+    sqlite3* db;
+    ASSERT_TRUE(sqlite3_open_v2((g_testDir + g_databaseName).c_str(), &db,
+                    SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr) == SQLITE_OK);
     ASSERT_TRUE(SQLiteUtils::ExecuteRawSQL(db, DROP_MODIFY) == E_OK);
     ASSERT_TRUE(SQLiteUtils::ExecuteRawSQL(db, DROP_CREATE) == E_OK);
     ASSERT_TRUE(SQLiteUtils::ExecuteRawSQL(db, ADD_SYNC) == E_OK);
@@ -631,12 +631,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest0
 }
 
 /**
-  * @tc.name: ConnectionTest004
-  * @tc.desc: Failed to GetResultSet
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest004
+ * @tc.desc: Failed to GetResultSet
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest004, TestSize.Level1)
 {
     /**
@@ -646,7 +646,7 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest0
     g_store->ReleaseHandle(g_handle);
     IOption option;
     option.dataType = IOption::SYNC_DATA;
-    IKvDBResultSet *set = nullptr;
+    IKvDBResultSet* set = nullptr;
     Query query = Query::Select();
     std::unique_ptr<SQLiteSingleVerNaturalStoreConnection> emptyConn =
         std::make_unique<SQLiteSingleVerNaturalStoreConnection>(nullptr);
@@ -665,8 +665,8 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest0
      * @tc.expected: step3. Expect -E_EKEYREVOKED
      */
     int errCode = E_OK;
-    SQLiteSingleVerStorageEngine *storageEngine =
-        static_cast<SQLiteSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
+    SQLiteSingleVerStorageEngine* storageEngine =
+        static_cast<SQLiteSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(g_property, errCode));
     ASSERT_EQ(errCode, E_OK);
     ASSERT_NE(storageEngine, nullptr);
     storageEngine->SetEngineState(EngineState::CACHEDB);
@@ -676,12 +676,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest0
 }
 
 /**
-  * @tc.name: ConnectionTest005
-  * @tc.desc: Failed to Get entries,value and count
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest005
+ * @tc.desc: Failed to Get entries,value and count
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest005, TestSize.Level1)
 {
     /**
@@ -726,8 +726,8 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest0
      * @tc.expected: step4. Expect -E_EKEYREVOKED
      */
     int errCode = E_OK;
-    SQLiteSingleVerStorageEngine *storageEngine =
-        static_cast<SQLiteSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
+    SQLiteSingleVerStorageEngine* storageEngine =
+        static_cast<SQLiteSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(g_property, errCode));
     ASSERT_EQ(errCode, E_OK);
     ASSERT_NE(storageEngine, nullptr);
     storageEngine->SetEngineState(EngineState::CACHEDB);
@@ -738,12 +738,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ConnectionTest0
 }
 
 /**
-  * @tc.name: PragmaTest001
-  * @tc.desc: Calling Pragma incorrectly
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: PragmaTest001
+ * @tc.desc: Calling Pragma incorrectly
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, PragmaTest001, TestSize.Level1)
 {
     /**
@@ -766,7 +766,7 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, PragmaTest001, 
     std::unique_ptr<SQLiteSingleVerNaturalStoreConnection> emptyConn =
         std::make_unique<SQLiteSingleVerNaturalStoreConnection>(nullptr);
     ASSERT_NE(emptyConn, nullptr);
-    SecurityOption option = {S3, SECE};
+    SecurityOption option = { S3, SECE };
     EXPECT_EQ(emptyConn->Pragma(PRAGMA_TRIGGER_TO_MIGRATE_DATA, &option), -E_INVALID_CONNECTION);
 
     /**
@@ -794,12 +794,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, PragmaTest001, 
 }
 
 /**
-  * @tc.name: PragmaTest002
-  * @tc.desc: Incorrect publishing and unPublishing
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: PragmaTest002
+ * @tc.desc: Incorrect publishing and unPublishing
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, PragmaTest002, TestSize.Level1)
 {
     /**
@@ -827,8 +827,8 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, PragmaTest002, 
      * @tc.expected: step3. Expect -E_EKEYREVOKED
      */
     int errCode = E_OK;
-    SQLiteSingleVerStorageEngine *storageEngine =
-        static_cast<SQLiteSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
+    SQLiteSingleVerStorageEngine* storageEngine =
+        static_cast<SQLiteSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(g_property, errCode));
     ASSERT_EQ(errCode, E_OK);
     ASSERT_NE(storageEngine, nullptr);
     storageEngine->SetEngineState(EngineState::CACHEDB);
@@ -840,16 +840,16 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, PragmaTest002, 
 }
 
 /**
-  * @tc.name: PragmaTest003
-  * @tc.desc: Failed to call function with empty connection
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: PragmaTest003
+ * @tc.desc: Failed to call function with empty connection
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, PragmaTest003, TestSize.Level1)
 {
     auto emptyConn = std::make_unique<SQLiteSingleVerNaturalStoreConnection>(nullptr);
-    PragmaEntryDeviceIdentifier identifier = {.key = KEY_1};
+    PragmaEntryDeviceIdentifier identifier = { .key = KEY_1 };
     EXPECT_EQ(emptyConn->Pragma(PRAGMA_GET_DEVICE_IDENTIFIER_OF_ENTRY, &identifier), -E_NOT_INIT);
     EXPECT_EQ(emptyConn->Pragma(PRAGMA_EXEC_CHECKPOINT, nullptr), -E_NOT_INIT);
     EXPECT_EQ(emptyConn->CheckIntegrity(), -E_NOT_INIT);
@@ -864,19 +864,19 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, PragmaTest003, 
     EXPECT_EQ(emptyConn->RegisterLifeCycleCallback(notifier), -E_INVALID_DB);
 
     EXPECT_EQ(emptyConn->SetConflictNotifier(0, nullptr), -E_INVALID_ARGS);
-    KvDBConflictAction func = [&](const KvDBCommitNotifyData &data) {};
+    KvDBConflictAction func = [&](const KvDBCommitNotifyData& data) {};
     EXPECT_EQ(emptyConn->SetConflictNotifier(0, func), -E_INVALID_DB);
-    IKvDBSnapshot *shot;
+    IKvDBSnapshot* shot;
     EXPECT_EQ(emptyConn->GetSnapshot(shot), -E_NOT_SUPPORT);
 }
 
 /**
-  * @tc.name: ExecutorCache001
-  * @tc.desc: Fail to operate data
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecutorCache001
+ * @tc.desc: Fail to operate data
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ExecutorCache001, TestSize.Level1)
 {
     g_handle->SetAttachMetaMode(true);
@@ -894,12 +894,12 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ExecutorCache00
 }
 
 /**
-  * @tc.name: ExecutorCache002
-  * @tc.desc: Fail to call func in each ExecutorState
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecutorCache002
+ * @tc.desc: Fail to call func in each ExecutorState
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ExecutorCache002, TestSize.Level1)
 {
     /**
@@ -920,11 +920,11 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ExecutorCache00
      * @tc.steps: step2. Change executor to CACHE_ATTACH_MAIN
      * @tc.expected: step2. Expect SQL_STATE_ERR
      */
-    sqlite3 *sqlHandle = nullptr;
-    EXPECT_EQ(SQLiteUtils::OpenDatabase({g_testDir + g_databaseName, false, false}, sqlHandle), E_OK);
+    sqlite3* sqlHandle = nullptr;
+    EXPECT_EQ(SQLiteUtils::OpenDatabase({ g_testDir + g_databaseName, false, false }, sqlHandle), E_OK);
     ASSERT_NE(sqlHandle, nullptr);
-    auto executor = std::make_unique<SQLiteSingleVerStorageExecutor>(
-        sqlHandle, false, false, ExecutorState::CACHE_ATTACH_MAIN);
+    auto executor =
+        std::make_unique<SQLiteSingleVerStorageExecutor>(sqlHandle, false, false, ExecutorState::CACHE_ATTACH_MAIN);
     ASSERT_NE(executor, nullptr);
     EXPECT_EQ(executor->MigrateSyncDataByVersion(0u, syncData, items), SQL_STATE_ERR);
     EXPECT_EQ(executor->GetMinVersionCacheData(items, version), SQL_STATE_ERR);
@@ -936,8 +936,8 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ExecutorCache00
     /**
      * @tc.steps: step3. Change executor to MAIN_ATTACH_CACHE
      */
-    auto executor2 = std::make_unique<SQLiteSingleVerStorageExecutor>(
-        sqlHandle, false, false, ExecutorState::MAIN_ATTACH_CACHE);
+    auto executor2 =
+        std::make_unique<SQLiteSingleVerStorageExecutor>(sqlHandle, false, false, ExecutorState::MAIN_ATTACH_CACHE);
     ASSERT_NE(executor2, nullptr);
     items.clear();
     EXPECT_EQ(executor2->MigrateSyncDataByVersion(0u, syncData, items), -E_INVALID_ARGS);
@@ -951,29 +951,28 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ExecutorCache00
 }
 
 /**
-  * @tc.name: ExecutorCache003
-  * @tc.desc: Test different condition to attach db
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecutorCache003
+ * @tc.desc: Test different condition to attach db
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ExecutorCache003, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Copy empty db, then attach
      */
-    string cacheDir = g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR +
-        "/" + DBConstant::CACHEDB_DIR + "/" + DBConstant::SINGLE_VER_CACHE_STORE + DBConstant::DB_EXTENSION;
+    string cacheDir = g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR + "/" +
+                      DBConstant::CACHEDB_DIR + "/" + DBConstant::SINGLE_VER_CACHE_STORE + DBConstant::DB_EXTENSION;
     EXPECT_EQ(DBCommon::CopyFile(g_testDir + g_databaseName, cacheDir), E_OK);
     CipherPassword password;
-    EXPECT_EQ(g_nullHandle->AttachMainDbAndCacheDb(
-        CipherType::DEFAULT, password, cacheDir, EngineState::INVALID), -E_INVALID_ARGS);
-    EXPECT_EQ(g_nullHandle->AttachMainDbAndCacheDb(
-        CipherType::DEFAULT, password, cacheDir, EngineState::CACHEDB), -E_INVALID_DB);
-    EXPECT_EQ(g_nullHandle->AttachMainDbAndCacheDb(
-        CipherType::DEFAULT, password, cacheDir, EngineState::ATTACHING), E_OK);
-    EXPECT_EQ(g_handle->AttachMainDbAndCacheDb(
-        CipherType::DEFAULT, password, cacheDir, EngineState::MAINDB), E_OK);
+    EXPECT_EQ(g_nullHandle->AttachMainDbAndCacheDb(CipherType::DEFAULT, password, cacheDir, EngineState::INVALID),
+        -E_INVALID_ARGS);
+    EXPECT_EQ(g_nullHandle->AttachMainDbAndCacheDb(CipherType::DEFAULT, password, cacheDir, EngineState::CACHEDB),
+        -E_INVALID_DB);
+    EXPECT_EQ(
+        g_nullHandle->AttachMainDbAndCacheDb(CipherType::DEFAULT, password, cacheDir, EngineState::ATTACHING), E_OK);
+    EXPECT_EQ(g_handle->AttachMainDbAndCacheDb(CipherType::DEFAULT, password, cacheDir, EngineState::MAINDB), E_OK);
 
     /**
      * @tc.steps: step2. Try migrate data after attaching cache
@@ -987,25 +986,24 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ExecutorCache00
 }
 
 /**
-  * @tc.name: ExecutorCache004
-  * @tc.desc: Test migrate after attaching
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecutorCache004
+ * @tc.desc: Test migrate after attaching
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ExecutorCache004, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Copy normal db, attach cache
      * @tc.expected: step1. Expect E_OK
      */
-    string cacheDir = g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR +
-        "/" + DBConstant::CACHEDB_DIR + "/" + DBConstant::SINGLE_VER_CACHE_STORE + DBConstant::DB_EXTENSION;
+    string cacheDir = g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR + "/" +
+                      DBConstant::CACHEDB_DIR + "/" + DBConstant::SINGLE_VER_CACHE_STORE + DBConstant::DB_EXTENSION;
     EXPECT_EQ(g_handle->ForceCheckPoint(), E_OK);
     EXPECT_EQ(DBCommon::CopyFile(g_testDir + g_databaseName, cacheDir), E_OK);
     CipherPassword password;
-    EXPECT_EQ(g_handle->AttachMainDbAndCacheDb(
-        CipherType::DEFAULT, password, cacheDir, EngineState::MAINDB), E_OK);
+    EXPECT_EQ(g_handle->AttachMainDbAndCacheDb(CipherType::DEFAULT, password, cacheDir, EngineState::MAINDB), E_OK);
 
     /**
      * @tc.steps: step2. Migrate sync data but param incomplete
@@ -1022,7 +1020,7 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ExecutorCache00
     items.front().neglect = false;
     items.front().flag = DataItem::REMOVE_DEVICE_DATA_FLAG;
     EXPECT_EQ(g_handle->MigrateSyncDataByVersion(0u, syncData, items), -E_INVALID_ARGS);
-    items.front().key = {'r', 'e', 'm', 'o', 'v', 'e'};
+    items.front().key = { 'r', 'e', 'm', 'o', 'v', 'e' };
     EXPECT_EQ(g_handle->MigrateSyncDataByVersion(0u, syncData, items), SQL_STATE_ERR);
     items.front().flag = DataItem::REMOVE_DEVICE_DATA_NOTIFY_FLAG;
     EXPECT_EQ(g_handle->MigrateSyncDataByVersion(0u, syncData, items), SQL_STATE_ERR);
@@ -1039,14 +1037,13 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ExecutorCache00
     /**
      * @tc.steps: step3. Attach maindb
      */
-    EXPECT_EQ(g_handle->AttachMainDbAndCacheDb(
-        CipherType::DEFAULT, password, cacheDir, EngineState::CACHEDB), E_OK);
+    EXPECT_EQ(g_handle->AttachMainDbAndCacheDb(CipherType::DEFAULT, password, cacheDir, EngineState::CACHEDB), E_OK);
     EXPECT_EQ(g_handle->MigrateLocalData(), E_OK);
     EXPECT_EQ(g_handle->MigrateSyncDataByVersion(0u, syncData, items), -E_BUSY);
 
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(g_handle->GetDbHandle(db), E_OK);
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     ASSERT_EQ(SQLiteUtils::GetStatement(db, MIGRATE_UPDATE_DATA_TO_MAINDB_FROM_CACHEHANDLE, stmt), E_OK);
     int errCode = E_OK;
     EXPECT_EQ(SQLiteUtils::BindBlobToStatement(stmt, BIND_SYNC_UPDATE_HASH_KEY_INDEX, {}), E_OK);
@@ -1055,18 +1052,18 @@ HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ExecutorCache00
 }
 
 /**
-  * @tc.name: ExecutorCache005
-  * @tc.desc: Alter table then save data in cache mode
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecutorCache005
+ * @tc.desc: Alter table then save data in cache mode
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageSQLiteSingleVerNaturalExecutorTest, ExecutorCache005, TestSize.Level1)
 {
     g_store->ReleaseHandle(g_handle);
-    sqlite3 *db = nullptr;
-    ASSERT_TRUE(sqlite3_open_v2((g_testDir + g_databaseName).c_str(),
-        &db, SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr) == SQLITE_OK);
+    sqlite3* db = nullptr;
+    ASSERT_TRUE(sqlite3_open_v2((g_testDir + g_databaseName).c_str(), &db,
+                    SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr) == SQLITE_OK);
     ASSERT_TRUE(SQLiteUtils::ExecuteRawSQL(db, ADD_LOCAL) == E_OK);
     ASSERT_TRUE(SQLiteUtils::ExecuteRawSQL(db, ADD_SYNC) == E_OK);
     auto executor = std::make_unique<SQLiteSingleVerStorageExecutor>(db, false, false);

@@ -24,7 +24,7 @@ namespace OHOS {
 namespace ImagePlugin {
 class HeifDecoderWrapper {
 public:
-    static std::unique_ptr<HeifDecoderInterface> CreateHeifDecoderInterface(InputDataStream &stream);
+    static std::unique_ptr<HeifDecoderInterface> CreateHeifDecoderInterface(InputDataStream& stream);
 };
 } // namespace ImagePlugin
 } // namespace OHOS

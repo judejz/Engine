@@ -42,12 +42,7 @@ enum MixedModeContent {
     MIXED_CONTENT_COMPATIBILITY_MODE = 2
 };
 
-enum WebCacheMode {
-    DEFAULT = 0,
-    USE_CACHE_ELSE_NETWORK,
-    USE_NO_CACHE,
-    USE_CACHE_ONLY
-};
+enum WebCacheMode { DEFAULT = 0, USE_CACHE_ELSE_NETWORK, USE_NO_CACHE, USE_CACHE_ONLY };
 
 enum OverScrollMode {
     NEVER = 0,
@@ -65,12 +60,7 @@ enum class WebLayoutMode {
     FIT_CONTENT,
 };
 
-enum class WebKeyboardAvoidMode : int32_t {
-    RESIZE_VISUAL = 0,
-    RESIZE_CONTENT,
-    OVERLAYS_CONTENT,
-    DEFAULT
-};
+enum class WebKeyboardAvoidMode : int32_t { RESIZE_VISUAL = 0, RESIZE_CONTENT, OVERLAYS_CONTENT, DEFAULT };
 
 struct WebMenuOptionsParam {
     std::vector<NG::MenuOptionsParam> menuOption;
@@ -293,52 +283,52 @@ public:
         }
     }
 
-    void SetLoadUrlImpl(LoadUrlImpl && loadUrlImpl)
+    void SetLoadUrlImpl(LoadUrlImpl&& loadUrlImpl)
     {
         loadUrlImpl_ = std::move(loadUrlImpl);
     }
 
-    void SetAccessBackwardImpl(AccessBackwardImpl && accessBackwardImpl)
+    void SetAccessBackwardImpl(AccessBackwardImpl&& accessBackwardImpl)
     {
         accessBackwardImpl_ = std::move(accessBackwardImpl);
     }
 
-    void SetAccessForwardImpl(AccessForwardImpl && accessForwardImpl)
+    void SetAccessForwardImpl(AccessForwardImpl&& accessForwardImpl)
     {
         accessForwardImpl_ = std::move(accessForwardImpl);
     }
 
-    void SetAccessStepImpl(AccessStepImpl && accessStepImpl)
+    void SetAccessStepImpl(AccessStepImpl&& accessStepImpl)
     {
         accessStepImpl_ = std::move(accessStepImpl);
     }
 
-    void SetBackOrForwardImpl(BackOrForwardImpl && backOrForwardImpl)
+    void SetBackOrForwardImpl(BackOrForwardImpl&& backOrForwardImpl)
     {
         backOrForwardImpl_ = std::move(backOrForwardImpl);
     }
 
-    void SetBackwardImpl(BackwardImpl && backwardImpl)
+    void SetBackwardImpl(BackwardImpl&& backwardImpl)
     {
         backwardImpl_ = std::move(backwardImpl);
     }
 
-    void SetForwardImpl(ForwardImpl && forwardImpl)
+    void SetForwardImpl(ForwardImpl&& forwardImpl)
     {
         forwardimpl_ = std::move(forwardImpl);
     }
 
-    void SetClearHistoryImpl(ClearHistoryImpl && clearHistoryImpl)
+    void SetClearHistoryImpl(ClearHistoryImpl&& clearHistoryImpl)
     {
         clearHistoryImpl_ = std::move(clearHistoryImpl);
     }
 
-    void SetClearSslCacheImpl(ClearSslCacheImpl && clearSslCacheImpl)
+    void SetClearSslCacheImpl(ClearSslCacheImpl&& clearSslCacheImpl)
     {
         clearSslCacheImpl_ = std::move(clearSslCacheImpl);
     }
 
-    void SetClearClientAuthenticationCacheImpl(ClearClientAuthenticationCacheImpl && clearClientAuthenticationCacheImpl)
+    void SetClearClientAuthenticationCacheImpl(ClearClientAuthenticationCacheImpl&& clearClientAuthenticationCacheImpl)
     {
         clearClientAuthenticationCacheImpl_ = std::move(clearClientAuthenticationCacheImpl);
     }
@@ -350,22 +340,22 @@ public:
             executeTypeScriptImpl_(jscode, std::move(callback));
         }
     }
-    void SetExecuteTypeScriptImpl(ExecuteTypeScriptImpl && executeTypeScriptImpl)
+    void SetExecuteTypeScriptImpl(ExecuteTypeScriptImpl&& executeTypeScriptImpl)
     {
         executeTypeScriptImpl_ = std::move(executeTypeScriptImpl);
     }
 
-    using LoadDataWithBaseUrlImpl = std::function<void(
-        std::string, std::string, std::string, std::string, std::string)>;
-    void LoadDataWithBaseUrl(std::string baseUrl, std::string data, std::string mimeType, std::string encoding,
-        std::string historyUrl) const
+    using LoadDataWithBaseUrlImpl =
+        std::function<void(std::string, std::string, std::string, std::string, std::string)>;
+    void LoadDataWithBaseUrl(
+        std::string baseUrl, std::string data, std::string mimeType, std::string encoding, std::string historyUrl) const
     {
         if (loadDataWithBaseUrlImpl_) {
             loadDataWithBaseUrlImpl_(baseUrl, data, mimeType, encoding, historyUrl);
         }
     }
 
-    void SetLoadDataWithBaseUrlImpl(LoadDataWithBaseUrlImpl && loadDataWithBaseUrlImpl)
+    void SetLoadDataWithBaseUrlImpl(LoadDataWithBaseUrlImpl&& loadDataWithBaseUrlImpl)
     {
         loadDataWithBaseUrlImpl_ = std::move(loadDataWithBaseUrlImpl);
     }
@@ -390,7 +380,7 @@ public:
         }
     }
 
-    void SetOnInactiveImpl(OnInactiveImpl && onInactiveImpl)
+    void SetOnInactiveImpl(OnInactiveImpl&& onInactiveImpl)
     {
         onInactiveImpl_ = std::move(onInactiveImpl);
     }
@@ -403,7 +393,7 @@ public:
         }
     }
 
-    void SetOnActiveImpl(OnActiveImpl && onActiveImpl)
+    void SetOnActiveImpl(OnActiveImpl&& onActiveImpl)
     {
         onActiveImpl_ = std::move(onActiveImpl);
     }
@@ -456,7 +446,7 @@ public:
             refreshImpl_();
         }
     }
-    void SetRefreshImpl(RefreshImpl && refreshImpl)
+    void SetRefreshImpl(RefreshImpl&& refreshImpl)
     {
         refreshImpl_ = std::move(refreshImpl);
     }
@@ -468,7 +458,7 @@ public:
             stopLoadingImpl_();
         }
     }
-    void SetStopLoadingImpl(StopLoadingImpl && stopLoadingImpl)
+    void SetStopLoadingImpl(StopLoadingImpl&& stopLoadingImpl)
     {
         stopLoadingImpl_ = std::move(stopLoadingImpl);
     }
@@ -641,18 +631,14 @@ public:
         saveCookieSyncImpl_ = saveCookieSyncImpl;
     }
 
-    using AddJavascriptInterfaceImpl = std::function<void(
-        const std::string&,
-        const std::vector<std::string>&)>;
-    void AddJavascriptInterface(
-        const std::string& objectName,
-        const std::vector<std::string>& methodList)
+    using AddJavascriptInterfaceImpl = std::function<void(const std::string&, const std::vector<std::string>&)>;
+    void AddJavascriptInterface(const std::string& objectName, const std::vector<std::string>& methodList)
     {
         if (addJavascriptInterfaceImpl_) {
             addJavascriptInterfaceImpl_(objectName, methodList);
         }
     }
-    void SetAddJavascriptInterfaceImpl(AddJavascriptInterfaceImpl && addJavascriptInterfaceImpl)
+    void SetAddJavascriptInterfaceImpl(AddJavascriptInterfaceImpl&& addJavascriptInterfaceImpl)
     {
         addJavascriptInterfaceImpl_ = std::move(addJavascriptInterfaceImpl);
     }
@@ -664,18 +650,16 @@ public:
             removeJavascriptInterfaceImpl_(objectName, methodList);
         }
     }
-    void SetRemoveJavascriptInterfaceImpl(RemoveJavascriptInterfaceImpl && removeJavascriptInterfaceImpl)
+    void SetRemoveJavascriptInterfaceImpl(RemoveJavascriptInterfaceImpl&& removeJavascriptInterfaceImpl)
     {
         removeJavascriptInterfaceImpl_ = std::move(removeJavascriptInterfaceImpl);
     }
 
-    using JavaScriptCallBackImpl = std::function<std::shared_ptr<WebJSValue>(
-        const std::string& objectName,
-        const std::string& objectMethod,
-        const std::vector<std::shared_ptr<WebJSValue>>& args)>;
+    using JavaScriptCallBackImpl = std::function<std::shared_ptr<WebJSValue>(const std::string& objectName,
+        const std::string& objectMethod, const std::vector<std::shared_ptr<WebJSValue>>& args)>;
     using WebViewJavaScriptResultCallBackImpl = std::function<void(JavaScriptCallBackImpl&& javaScriptCallBackImpl)>;
     void SetWebViewJavaScriptResultCallBackImpl(
-        WebViewJavaScriptResultCallBackImpl && webViewJavaScriptResultCallBackImpl)
+        WebViewJavaScriptResultCallBackImpl&& webViewJavaScriptResultCallBackImpl)
     {
         webViewJavaScriptResultCallBackImpl_ = webViewJavaScriptResultCallBackImpl;
     }
@@ -693,7 +677,7 @@ public:
             return requestFocusImpl_();
         }
     }
-    void SetRequestFocusImpl(RequestFocusImpl  && requestFocusImpl)
+    void SetRequestFocusImpl(RequestFocusImpl&& requestFocusImpl)
     {
         requestFocusImpl_ = std::move(requestFocusImpl);
     }
@@ -750,7 +734,7 @@ public:
         return "";
     }
 
-    void SetGetUrlImpl(GetUrlImpl && getUrlImpl)
+    void SetGetUrlImpl(GetUrlImpl&& getUrlImpl)
     {
         getUrlImpl_ = std::move(getUrlImpl);
     }

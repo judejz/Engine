@@ -51,7 +51,7 @@ void InputEventHandler::Init(UDSServer& udsServer)
     BuildInputHandlerChain();
 }
 
-void InputEventHandler::OnEvent(void *event, int64_t frameTime)
+void InputEventHandler::OnEvent(void* event, int64_t frameTime)
 {
     CHKPV(eventNormalizeHandler_);
     if (event == nullptr) {
@@ -67,20 +67,21 @@ void InputEventHandler::OnEvent(void *event, int64_t frameTime)
         idSeed_ = 1;
     }
 
-    auto *lpEvent = static_cast<libinput_event *>(event);
+    auto* lpEvent = static_cast<libinput_event*>(event);
     CHKPV(lpEvent);
     int32_t eventType = libinput_event_get_type(lpEvent);
     int64_t beginTime = GetSysClockTime();
     MMI_HILOGD("Event reporting. id:%{public}" PRId64 ",tid:%{public}" PRId64 ",eventType:%{public}d,"
-               "beginTime:%{public}" PRId64, idSeed_, GetThisThreadId(), eventType, beginTime);
+               "beginTime:%{public}" PRId64,
+        idSeed_, GetThisThreadId(), eventType, beginTime);
     if (IsTouchpadMistouch(lpEvent)) {
         return;
     }
     eventNormalizeHandler_->HandleEvent(lpEvent, frameTime);
     int64_t endTime = GetSysClockTime();
     int64_t lostTime = endTime - beginTime;
-    MMI_HILOGD("Event handling completed. id:%{public}" PRId64 ",endTime:%{public}" PRId64
-               ",lostTime:%{public}" PRId64, idSeed_, endTime, lostTime);
+    MMI_HILOGD("Event handling completed. id:%{public}" PRId64 ",endTime:%{public}" PRId64 ",lostTime:%{public}" PRId64,
+        idSeed_, endTime, lostTime);
 }
 
 bool InputEventHandler::IsTouchpadMistouch(libinput_event* event)

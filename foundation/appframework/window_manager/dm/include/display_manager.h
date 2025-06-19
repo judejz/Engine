@@ -25,20 +25,20 @@
 
 namespace OHOS::Rosen {
 class DisplayManager {
-WM_DECLARE_SINGLE_INSTANCE_BASE(DisplayManager);
-public:
+    WM_DECLARE_SINGLE_INSTANCE_BASE(DisplayManager);
 
+public:
     /**
      * @brief Get the default display object by means of sync.
      *
      * @return Default display id.
      */
     sptr<Display> GetDefaultDisplaySync();
-    
+
 private:
     DisplayManager();
     ~DisplayManager();
-    
+
     class Impl;
     std::recursive_mutex mutex_;
     bool destroyed_ = false;

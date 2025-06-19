@@ -34,23 +34,23 @@ namespace MMI {
 namespace {
 constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, MMI_LOG_DOMAIN, "EventDumpTest" };
 using namespace testing::ext;
-constexpr const char *TEST_FILE_NAME = "/data/log.log";
+constexpr const char* TEST_FILE_NAME = "/data/log.log";
 } // namespace
 
 class EventDumpTest : public testing::Test {
 public:
-void SetUp() override
-{
-    fd_ = open(TEST_FILE_NAME, O_WRONLY);
-}
+    void SetUp() override
+    {
+        fd_ = open(TEST_FILE_NAME, O_WRONLY);
+    }
 
-void TearDown() override
-{
-    close(fd_);
-    fd_ = -1;
-}
+    void TearDown() override
+    {
+        close(fd_);
+        fd_ = -1;
+    }
 
-int32_t fd_;
+    int32_t fd_;
 };
 
 /**
@@ -75,7 +75,7 @@ HWTEST_F(EventDumpTest, EventDumpTest001, TestSize.Level1)
  */
 HWTEST_F(EventDumpTest, EventDumpTest002, TestSize.Level1)
 {
-    std::vector<std::string> args = {"--help"};
+    std::vector<std::string> args = { "--help" };
     size_t count = 0;
     MMIEventDump->CheckCount(fd_, args, count);
     MMIEventDump->ParseCommand(fd_, args);
@@ -90,7 +90,7 @@ HWTEST_F(EventDumpTest, EventDumpTest002, TestSize.Level1)
  */
 HWTEST_F(EventDumpTest, EventDumpTest003, TestSize.Level1)
 {
-    std::vector<std::string> args = {"-h"};
+    std::vector<std::string> args = { "-h" };
     size_t count = 0;
     MMIEventDump->CheckCount(fd_, args, count);
     MMIEventDump->ParseCommand(fd_, args);
@@ -103,8 +103,9 @@ HWTEST_F(EventDumpTest, EventDumpTest003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(EventDumpTest, EventDumpTest004, TestSize.Level1) {
-    std::vector<std::string> args = {"-abc"};
+HWTEST_F(EventDumpTest, EventDumpTest004, TestSize.Level1)
+{
+    std::vector<std::string> args = { "-abc" };
     size_t count = 0;
     MMIEventDump->CheckCount(fd_, args, count);
     MMIEventDump->ParseCommand(fd_, args);
@@ -117,9 +118,9 @@ HWTEST_F(EventDumpTest, EventDumpTest004, TestSize.Level1) {
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(EventDumpTest, EventDumpTest005, TestSize.Level1) {
-
-    std::vector<std::string> args = {"-a", "--help", "foo", "-bc", "bar"};
+HWTEST_F(EventDumpTest, EventDumpTest005, TestSize.Level1)
+{
+    std::vector<std::string> args = { "-a", "--help", "foo", "-bc", "bar" };
     size_t count = 0;
     MMIEventDump->CheckCount(fd_, args, count);
     MMIEventDump->ParseCommand(fd_, args);
@@ -135,7 +136,7 @@ HWTEST_F(EventDumpTest, EventDumpTest005, TestSize.Level1) {
  */
 HWTEST_F(EventDumpTest, EventDumpTest006, TestSize.Level1)
 {
-    std::vector<std::string> args = {"-d"};
+    std::vector<std::string> args = { "-d" };
     size_t count = 0;
     MMIEventDump->CheckCount(fd_, args, count);
     MMIEventDump->ParseCommand(fd_, args);
@@ -150,7 +151,7 @@ HWTEST_F(EventDumpTest, EventDumpTest006, TestSize.Level1)
  */
 HWTEST_F(EventDumpTest, EventDumpTest007, TestSize.Level1)
 {
-    std::vector<std::string> args = {"-l"};
+    std::vector<std::string> args = { "-l" };
     size_t count = 0;
     MMIEventDump->CheckCount(fd_, args, count);
     MMIEventDump->ParseCommand(fd_, args);
@@ -165,7 +166,7 @@ HWTEST_F(EventDumpTest, EventDumpTest007, TestSize.Level1)
  */
 HWTEST_F(EventDumpTest, EventDumpTest008, TestSize.Level1)
 {
-    std::vector<std::string> args = {"-w"};
+    std::vector<std::string> args = { "-w" };
     size_t count = 0;
     MMIEventDump->CheckCount(fd_, args, count);
     MMIEventDump->ParseCommand(fd_, args);
@@ -180,7 +181,7 @@ HWTEST_F(EventDumpTest, EventDumpTest008, TestSize.Level1)
  */
 HWTEST_F(EventDumpTest, EventDumpTest009, TestSize.Level1)
 {
-    std::vector<std::string> args = {"-u"};
+    std::vector<std::string> args = { "-u" };
     size_t count = 0;
     auto udsServer = InputHandler->GetUDSServer();
     CHKPV(udsServer);
@@ -197,7 +198,7 @@ HWTEST_F(EventDumpTest, EventDumpTest009, TestSize.Level1)
  */
 HWTEST_F(EventDumpTest, EventDumpTest010, TestSize.Level1)
 {
-    std::vector<std::string> args = {"-s"};
+    std::vector<std::string> args = { "-s" };
     size_t count = 0;
     auto subscriberHandler = InputHandler->GetSubscriberHandler();
     CHKPV(subscriberHandler);
@@ -214,7 +215,7 @@ HWTEST_F(EventDumpTest, EventDumpTest010, TestSize.Level1)
  */
 HWTEST_F(EventDumpTest, EventDumpTest011, TestSize.Level1)
 {
-    std::vector<std::string> args = {"-o"};
+    std::vector<std::string> args = { "-o" };
     size_t count = 0;
     auto monitorHandler = InputHandler->GetMonitorHandler();
     CHKPV(monitorHandler);
@@ -231,7 +232,7 @@ HWTEST_F(EventDumpTest, EventDumpTest011, TestSize.Level1)
  */
 HWTEST_F(EventDumpTest, EventDumpTest012, TestSize.Level1)
 {
-    std::vector<std::string> args = {"-i"};
+    std::vector<std::string> args = { "-i" };
     size_t count = 0;
     auto interceptorHandler = InputHandler->GetInterceptorHandler();
     CHKPV(interceptorHandler);
@@ -248,7 +249,7 @@ HWTEST_F(EventDumpTest, EventDumpTest012, TestSize.Level1)
  */
 HWTEST_F(EventDumpTest, EventDumpTest013, TestSize.Level1)
 {
-    std::vector<std::string> args = {"-f"};
+    std::vector<std::string> args = { "-f" };
     size_t count = 0;
     auto filterHandler = InputHandler->GetFilterHandler();
     CHKPV(filterHandler);
@@ -265,7 +266,7 @@ HWTEST_F(EventDumpTest, EventDumpTest013, TestSize.Level1)
  */
 HWTEST_F(EventDumpTest, EventDumpTest014, TestSize.Level1)
 {
-    std::vector<std::string> args = {"-m"};
+    std::vector<std::string> args = { "-m" };
     size_t count = 0;
     MMIEventDump->CheckCount(fd_, args, count);
     MMIEventDump->ParseCommand(fd_, args);

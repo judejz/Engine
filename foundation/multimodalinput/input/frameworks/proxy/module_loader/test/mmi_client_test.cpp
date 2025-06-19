@@ -110,5 +110,5 @@ HWTEST_F(MMIClientTest, MMIClientTest_OnDisconnect_001, TestSize.Level1)
     ASSERT_NO_FATAL_FAILURE(client->OnDisconnect());
     client->Stop();
 }
-}
 } // namespace MMI
+} // namespace OHOS

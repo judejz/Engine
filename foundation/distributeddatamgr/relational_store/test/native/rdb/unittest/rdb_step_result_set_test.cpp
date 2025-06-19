@@ -48,7 +48,7 @@ public:
     void CheckColumnType(std::shared_ptr<ResultSet> resultSet, int columnIndex, ColumnType type);
     void CheckResultSetAttribute(
         std::shared_ptr<ResultSet> resultSet, int pos, bool isStart, bool isAtFirstRow, bool isEnded);
-    void CheckResultSetData(int columnIndex, std::shared_ptr<ResultSet> resultSet, ResultSetData &rowData);
+    void CheckResultSetData(int columnIndex, std::shared_ptr<ResultSet> resultSet, ResultSetData& rowData);
 
     static const std::string DATABASE_NAME;
     static std::shared_ptr<RdbStore> store;
@@ -57,22 +57,22 @@ public:
 
 const std::string RdbStepResultSetTest::DATABASE_NAME = RDB_TEST_PATH + "stepResultSet_test.db";
 std::shared_ptr<RdbStore> RdbStepResultSetTest::store = nullptr;
-ResultSetData RdbStepResultSetTest::g_resultSetData[3] = { { "2", -5, 2.5, std::vector<uint8_t>{} },
-    { "hello", 10, 1.0, std::vector<uint8_t>{ 66 } }, { "hello world", 3, 1.8, std::vector<uint8_t>{} } };
+ResultSetData RdbStepResultSetTest::g_resultSetData[3] = { { "2", -5, 2.5, std::vector<uint8_t> {} },
+    { "hello", 10, 1.0, std::vector<uint8_t> { 66 } }, { "hello world", 3, 1.8, std::vector<uint8_t> {} } };
 
 class RdbStepResultSetOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
-int RdbStepResultSetOpenCallback::OnCreate(RdbStore &store)
+int RdbStepResultSetOpenCallback::OnCreate(RdbStore& store)
 {
     return E_OK;
 }
 
-int RdbStepResultSetOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int RdbStepResultSetOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -115,18 +115,18 @@ void RdbStepResultSetTest::GenerateDefaultTable()
     uint8_t uValue = 66;
     std::vector<uint8_t> typeBlob;
     typeBlob.push_back(uValue);
-    store->ExecuteSql(insertSql, std::vector<ValueObject>{ ValueObject(std::string("hello")), ValueObject((int)10),
+    store->ExecuteSql(insertSql, std::vector<ValueObject> { ValueObject(std::string("hello")), ValueObject((int)10),
                                      ValueObject((double)1.0), ValueObject((std::vector<uint8_t>)typeBlob) });
 
     /* insert second entry data */
     typeBlob.clear();
-    store->ExecuteSql(insertSql, std::vector<ValueObject>{
+    store->ExecuteSql(insertSql, std::vector<ValueObject> {
                                      ValueObject(std::string("2")), ValueObject((int)-5), ValueObject((double)2.5),
                                      ValueObject() // set double value 2.5
                                  });
 
     /* insert third entry data */
-    store->ExecuteSql(insertSql, std::vector<ValueObject>{
+    store->ExecuteSql(insertSql, std::vector<ValueObject> {
                                      ValueObject(std::string("hello world")), ValueObject((int)3),
                                      ValueObject((double)1.8), ValueObject() // set int value 3, double 1.8
                                  });
@@ -172,7 +172,7 @@ void RdbStepResultSetTest::CheckResultSetAttribute(
 }
 
 void RdbStepResultSetTest::CheckResultSetData(
-    int columnIndex, std::shared_ptr<ResultSet> resultSet, ResultSetData &resultSetData)
+    int columnIndex, std::shared_ptr<ResultSet> resultSet, ResultSetData& resultSetData)
 {
     std::string strValue;
     int iValue;
@@ -1270,7 +1270,7 @@ HWTEST_F(RdbStepResultSetTest, testSqlStep011, TestSize.Level1)
     uint8_t uValue = 66;
     std::vector<uint8_t> typeBlob;
     typeBlob.push_back(uValue);
-    store->ExecuteSql(insertSql, std::vector<ValueObject>{ ValueObject(std::string(arr, arrLen)), ValueObject((int)10),
+    store->ExecuteSql(insertSql, std::vector<ValueObject> { ValueObject(std::string(arr, arrLen)), ValueObject((int)10),
                                      ValueObject((double)1.0), ValueObject((std::vector<uint8_t>)typeBlob) });
     std::shared_ptr<ResultSet> resultSet = store->QueryByStep("SELECT data1, data2, data3, data4 FROM test");
     EXPECT_NE(resultSet, nullptr);
@@ -1304,11 +1304,11 @@ HWTEST_F(RdbStepResultSetTest, testSqlStep012, TestSize.Level1)
     uint8_t uValue = 66;
     std::vector<uint8_t> typeBlob;
     typeBlob.push_back(uValue);
-    store->ExecuteSql(insertSql, std::vector<ValueObject>{ ValueObject(std::string(arr, arrLen)), ValueObject((int)10),
+    store->ExecuteSql(insertSql, std::vector<ValueObject> { ValueObject(std::string(arr, arrLen)), ValueObject((int)10),
                                      ValueObject((double)1.0), ValueObject((std::vector<uint8_t>)typeBlob) });
 
     std::shared_ptr<ResultSet> resultSet =
-        store->QueryByStep("SELECT ? FROM test", std::vector<ValueObject>{ ValueObject((std::string) "data1") });
+        store->QueryByStep("SELECT ? FROM test", std::vector<ValueObject> { ValueObject((std::string) "data1") });
     EXPECT_NE(resultSet, nullptr);
 
     int iRet = resultSet->GoToFirstRow();
@@ -1534,7 +1534,7 @@ HWTEST_F(RdbStepResultSetTest, testSqlStep019, TestSize.Level1)
     std::string sqlstr;
     std::pair<bool, bool> queryStatus = { true, false };
 
-    //Distinct is false, columns has spacial field
+    // Distinct is false, columns has spacial field
     queryStatus = { true, false };
     columns.push_back("name");
     columns.push_back("#_sharing_resource_field");
@@ -1544,7 +1544,7 @@ HWTEST_F(RdbStepResultSetTest, testSqlStep019, TestSize.Level1)
                         "ON test.ROWID = naturalbase_rdb_aux_test_log.data_key";
     EXPECT_EQ(value, sqlstr);
 
-    //Distinct is true, columns has spacial field
+    // Distinct is true, columns has spacial field
     predicates.Distinct();
     sqlstr = SqliteSqlBuilder::BuildCursorQueryString(predicates, columns, logTable, queryStatus);
     value = "SELECT DISTINCT test.name, naturalbase_rdb_aux_test_log.sharing_resource AS sharing_resource_field"
@@ -1552,7 +1552,7 @@ HWTEST_F(RdbStepResultSetTest, testSqlStep019, TestSize.Level1)
             "ON test.ROWID = naturalbase_rdb_aux_test_log.data_key";
     EXPECT_EQ(value, sqlstr);
 
-    //Distinct is true, columns and predicates have spacial fields
+    // Distinct is true, columns and predicates have spacial fields
     queryStatus = { true, true };
     sqlstr = SqliteSqlBuilder::BuildCursorQueryString(predicates, columns, logTable, queryStatus);
     value = "SELECT DISTINCT test.name, naturalbase_rdb_aux_test_log.sharing_resource AS sharing_resource_field, "
@@ -1711,14 +1711,14 @@ HWTEST_F(RdbStepResultSetTest, Normal_CacheResultSet002, TestSize.Level1)
     value1.PutInt("id", 1);
     value1.PutString("name", std::string("zhangsan"));
     value1.PutLong("age", 18);
-    value1.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    value1.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     valueBuckets.push_back(value1);
 
     OHOS::NativeRdb::ValuesBucket value2;
     value2.PutInt("id", 2);
     value2.PutString("name", std::string("lisi"));
     value2.PutLong("age", 19);
-    value2.PutBlob("blobType", std::vector<uint8_t>{ 4, 5, 6 });
+    value2.PutBlob("blobType", std::vector<uint8_t> { 4, 5, 6 });
     valueBuckets.push_back(value2);
 
     std::shared_ptr<OHOS::NativeRdb::CacheResultSet> resultSet =
@@ -1763,7 +1763,7 @@ HWTEST_F(RdbStepResultSetTest, Abnormal_CacheResultSet005, TestSize.Level1)
     value1.PutInt("id", 1);
     value1.PutString("name", std::string("zhangsan"));
     value1.PutLong("age", 18);
-    value1.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    value1.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     valueBuckets.push_back(value1);
     std::shared_ptr<OHOS::NativeRdb::CacheResultSet> resultSet =
         std::make_shared<CacheResultSet>(std::move(valueBuckets));
@@ -1775,7 +1775,7 @@ HWTEST_F(RdbStepResultSetTest, Abnormal_CacheResultSet005, TestSize.Level1)
     // if position < 0
     errCode = resultSet->GoToRow(-1);
     EXPECT_NE(errCode, E_OK);
-    //if position > maxRow_
+    // if position > maxRow_
     errCode = resultSet->GoToRow(3);
     EXPECT_NE(errCode, E_OK);
     // if row_ = maxRow_

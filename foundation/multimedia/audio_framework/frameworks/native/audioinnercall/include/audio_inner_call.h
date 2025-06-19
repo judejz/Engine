@@ -22,15 +22,16 @@ namespace OHOS {
 namespace AudioStandard {
 class IAudioServerInnerCall {
 public:
-    virtual int32_t SetSinkRenderEmpty(const std::string &devceClass, int32_t durationUs) = 0;
+    virtual int32_t SetSinkRenderEmpty(const std::string& devceClass, int32_t durationUs) = 0;
 };
 class AudioInnerCall {
 public:
-    static AudioInnerCall *GetInstance();
-    IAudioServerInnerCall *GetIAudioServerInnerCall();
-    void RegisterAudioServer(IAudioServerInnerCall *audioServer);
+    static AudioInnerCall* GetInstance();
+    IAudioServerInnerCall* GetIAudioServerInnerCall();
+    void RegisterAudioServer(IAudioServerInnerCall* audioServer);
+
 private:
-    IAudioServerInnerCall *audioServer_ = nullptr;
+    IAudioServerInnerCall* audioServer_ = nullptr;
     std::atomic<bool> isAudioServerRegistered_ = false;
 };
 } // namespace AudioStandard

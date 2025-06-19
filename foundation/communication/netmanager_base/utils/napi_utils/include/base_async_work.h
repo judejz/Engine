@@ -36,13 +36,14 @@ public:
 
     BaseAsyncWork() = delete;
 
-    template <class Context, bool (*Executor)(Context *)> static void ExecAsyncWork(napi_env env, void *data)
+    template<class Context, bool (*Executor)(Context*)>
+    static void ExecAsyncWork(napi_env env, void* data)
     {
         static_assert(std::is_base_of<BaseContext, Context>::value);
 
         (void)env;
 
-        auto context = reinterpret_cast<Context *>(data);
+        auto context = reinterpret_cast<Context*>(data);
         if (context == nullptr || Executor == nullptr) {
             NETMANAGER_BASE_LOGE("context or Executor is nullptr");
             return;
@@ -51,18 +52,18 @@ public:
         /* do not have async executor, execOK should be set in sync work */
     }
 
-    template <class Context, napi_value (*Callback)(Context *)>
-    static void AsyncWorkCallback(napi_env env, napi_status status, void *data)
+    template<class Context, napi_value (*Callback)(Context*)>
+    static void AsyncWorkCallback(napi_env env, napi_status status, void* data)
     {
         static_assert(std::is_base_of<BaseContext, Context>::value);
 
         if ((status != napi_ok) || (data == nullptr)) {
             return;
         }
-        auto deleter = [](Context *context) { delete context; };
-        std::unique_ptr<Context, decltype(deleter)> context(static_cast<Context *>(data), deleter);
+        auto deleter = [](Context* context) { delete context; };
+        std::unique_ptr<Context, decltype(deleter)> context(static_cast<Context*>(data), deleter);
         size_t argc = 2;
-        napi_value argv[2] = {nullptr};
+        napi_value argv[2] = { nullptr };
         if (context->IsExecOK()) {
             argv[0] = NapiUtils::GetUndefined(env);
 
@@ -78,8 +79,8 @@ public:
         } else {
             argv[0] = NapiUtils::CreateErrorMessage(env, context->GetErrorCode(), context->GetErrorMessage());
             if (argv[0] == nullptr) {
-                NETMANAGER_BASE_LOGE("AsyncWorkName %{public}s createErrorMessage fail",
-                                     context->GetAsyncWorkName().c_str());
+                NETMANAGER_BASE_LOGE(
+                    "AsyncWorkName %{public}s createErrorMessage fail", context->GetAsyncWorkName().c_str());
                 return;
             }
 
@@ -100,16 +101,16 @@ public:
         (void)NapiUtils::CallFunction(env, undefined, func, argc, argv);
     }
 
-    template <class Context, napi_value (*Callback)(Context *)>
-    static void AsyncWorkCallbackForSystem(napi_env env, napi_status status, void *data)
+    template<class Context, napi_value (*Callback)(Context*)>
+    static void AsyncWorkCallbackForSystem(napi_env env, napi_status status, void* data)
     {
         static_assert(std::is_base_of<BaseContext, Context>::value);
 
         if ((status != napi_ok) || (data == nullptr)) {
             return;
         }
-        auto deleter = [](Context *context) { delete context; };
-        std::unique_ptr<Context, decltype(deleter)> context(static_cast<Context *>(data), deleter);
+        auto deleter = [](Context* context) { delete context; };
+        std::unique_ptr<Context, decltype(deleter)> context(static_cast<Context*>(data), deleter);
         if (Callback != nullptr) {
             (void)Callback(context.get());
         }

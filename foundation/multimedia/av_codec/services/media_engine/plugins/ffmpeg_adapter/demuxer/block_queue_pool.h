@@ -50,8 +50,7 @@ class BlockQueuePool {
 public:
     explicit BlockQueuePool(std::string name, size_t singleQueSize = SINGLE_QUEUE_SIZE)
         : name_(std::move(name)), quePool_(), queMap_(), sizeMap_(), singleQueSize_(singleQueSize)
-    {
-    }
+    {}
     ~BlockQueuePool();
 
     Status AddTrackQueue(uint32_t trackIndex);
@@ -64,20 +63,20 @@ public:
     std::shared_ptr<SamplePacket> Pop(uint32_t trackIndex);
     std::shared_ptr<SamplePacket> Front(uint32_t trackIndex);
     std::shared_ptr<SamplePacket> Back(uint32_t trackIndex);
-    
+
 private:
     struct InnerQueue {
-        bool isValid {false};
-        uint32_t dataSize {0};
-        std::shared_ptr<BlockQueue<std::shared_ptr<SamplePacket>>> blockQue {nullptr};
+        bool isValid { false };
+        uint32_t dataSize { 0 };
+        std::shared_ptr<BlockQueue<std::shared_ptr<SamplePacket>>> blockQue { nullptr };
     };
     static constexpr size_t SINGLE_QUEUE_SIZE = 100;
     std::string name_;
-    uint32_t queCount_ {0};
+    uint32_t queCount_ { 0 };
     std::map<uint32_t, InnerQueue> quePool_;
     std::map<uint32_t, std::vector<uint32_t>> queMap_;
     std::map<uint32_t, uint32_t> sizeMap_;
-    size_t singleQueSize_ {0};
+    size_t singleQueSize_ { 0 };
 
     uint32_t GetValidQueue();
     bool InnerQueueIsFull(uint32_t queueIndex);

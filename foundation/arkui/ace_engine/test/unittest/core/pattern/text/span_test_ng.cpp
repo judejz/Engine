@@ -797,7 +797,7 @@ HWTEST_F(SpanTestNg, SpanItemUpdateParagraph006, TestSize.Level1)
     SpanModelNG spanModelNG;
     spanModelNG.Create(CREATE_VALUE);
     auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    
+
     auto pattern = AceType::MakeRefPtr<TextPattern>();
     pattern->SetTextDetectEnable(true);
     auto node = FrameNode::CreateFrameNode("Test", 1, pattern);
@@ -846,7 +846,7 @@ HWTEST_F(SpanTestNg, UpdateTextStyleForAISpan001, TestSize.Level1)
     SpanModelNG spanModelNG;
     spanModelNG.Create(CREATE_VALUE);
     auto spanNode = AceType::DynamicCast<SpanNode>(ViewStackProcessor::GetInstance()->GetMainElementNode());
-    
+
     auto pattern = AceType::MakeRefPtr<TextPattern>();
     pattern->SetTextDetectEnable(true);
     auto node = FrameNode::CreateFrameNode("Test", 1, pattern);
@@ -879,7 +879,7 @@ HWTEST_F(SpanTestNg, UpdateTextStyleForAISpan001, TestSize.Level1)
         .fontLocale = "zh-CN",
         .wordBreak = textStyle.GetWordBreak(),
         .textOverflow = textStyle.GetTextOverflow() };
-    auto paragraph= MockParagraph::GetOrCreateMockParagraph();
+    auto paragraph = MockParagraph::GetOrCreateMockParagraph();
 
     auto aiSpanStyle = textStyle;
     pattern->ModifyAISpanStyle(aiSpanStyle);

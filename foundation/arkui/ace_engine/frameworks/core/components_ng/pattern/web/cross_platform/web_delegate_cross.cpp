@@ -154,7 +154,7 @@ constexpr int RESOURCESID_THREE = 3;
 
 const std::string RESOURCE_VIDEO_CAPTURE = "TYPE_VIDEO_CAPTURE";
 const std::string RESOURCE_AUDIO_CAPTURE = "TYPE_AUDIO_CAPTURE";
-}
+} // namespace
 
 std::map<std::string, std::string> WebResourceRequsetImpl::GetRequestHeader() const
 {
@@ -657,52 +657,55 @@ void WebDelegateCross::CreatePluginResource(
         SingleTaskExecutor::Make(pipelineContext->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
     auto resRegister = pipelineContext->GetPlatformResRegister();
     auto weakRes = AceType::WeakClaim(AceType::RawPtr(resRegister));
-    platformTaskExecutor.PostSyncTask([weakWeb = AceType::WeakClaim(this), weakRes, size, position] {
-        auto webDelegate = weakWeb.Upgrade();
-        if (webDelegate == nullptr) {
-            return;
-        }
-        auto webPattern = webDelegate->webPattern_.Upgrade();
-        if (!webPattern) {
-            webDelegate->OnError(WEB_ERROR_CODE_CREATEFAIL, WEB_ERROR_MSG_CREATEFAIL);
-            return;
-        }
-        auto resRegister = weakRes.Upgrade();
-        if (!resRegister) {
-            webDelegate->OnError(WEB_ERROR_CODE_CREATEFAIL, WEB_ERROR_MSG_CREATEFAIL);
-            return;
-        }
-        auto context = webDelegate->context_.Upgrade();
-        if (!context) {
-            return;
-        }
+    platformTaskExecutor.PostSyncTask(
+        [weakWeb = AceType::WeakClaim(this), weakRes, size, position] {
+            auto webDelegate = weakWeb.Upgrade();
+            if (webDelegate == nullptr) {
+                return;
+            }
+            auto webPattern = webDelegate->webPattern_.Upgrade();
+            if (!webPattern) {
+                webDelegate->OnError(WEB_ERROR_CODE_CREATEFAIL, WEB_ERROR_MSG_CREATEFAIL);
+                return;
+            }
+            auto resRegister = weakRes.Upgrade();
+            if (!resRegister) {
+                webDelegate->OnError(WEB_ERROR_CODE_CREATEFAIL, WEB_ERROR_MSG_CREATEFAIL);
+                return;
+            }
+            auto context = webDelegate->context_.Upgrade();
+            if (!context) {
+                return;
+            }
 
-        std::string pageUrl;
-        int32_t pageId;
-        OHOS::Ace::Framework::DelegateClient::GetInstance().GetWebPageUrl(pageUrl, pageId);
+            std::string pageUrl;
+            int32_t pageId;
+            OHOS::Ace::Framework::DelegateClient::GetInstance().GetWebPageUrl(pageUrl, pageId);
 
-        std::stringstream paramStream;
-        paramStream << NTC_PARAM_WEB << WEB_PARAM_EQUALS << webDelegate->id_ << WEB_PARAM_AND << NTC_PARAM_WIDTH
-                    << WEB_PARAM_EQUALS << size.Width() * context->GetViewScale() << WEB_PARAM_AND << NTC_PARAM_HEIGHT
-                    << WEB_PARAM_EQUALS << size.Height() * context->GetViewScale() << WEB_PARAM_AND << NTC_PARAM_LEFT
-                    << WEB_PARAM_EQUALS << position.GetX() * context->GetViewScale() << WEB_PARAM_AND << NTC_PARAM_TOP
-                    << WEB_PARAM_EQUALS << position.GetY() * context->GetViewScale() << WEB_PARAM_AND << NTC_PARAM_SRC
-                    << WEB_PARAM_EQUALS << webPattern->GetWebSrc().value_or("") << WEB_PARAM_AND << NTC_PARAM_PAGE_URL
-                    << WEB_PARAM_EQUALS << pageUrl << WEB_PARAM_AND << NTC_PARAM_RICH_TEXT_INIT << WEB_PARAM_EQUALS
-                    << webPattern->GetRichTextInit();
+            std::stringstream paramStream;
+            paramStream << NTC_PARAM_WEB << WEB_PARAM_EQUALS << webDelegate->id_ << WEB_PARAM_AND << NTC_PARAM_WIDTH
+                        << WEB_PARAM_EQUALS << size.Width() * context->GetViewScale() << WEB_PARAM_AND
+                        << NTC_PARAM_HEIGHT << WEB_PARAM_EQUALS << size.Height() * context->GetViewScale()
+                        << WEB_PARAM_AND << NTC_PARAM_LEFT << WEB_PARAM_EQUALS
+                        << position.GetX() * context->GetViewScale() << WEB_PARAM_AND << NTC_PARAM_TOP
+                        << WEB_PARAM_EQUALS << position.GetY() * context->GetViewScale() << WEB_PARAM_AND
+                        << NTC_PARAM_SRC << WEB_PARAM_EQUALS << webPattern->GetWebSrc().value_or("") << WEB_PARAM_AND
+                        << NTC_PARAM_PAGE_URL << WEB_PARAM_EQUALS << pageUrl << WEB_PARAM_AND
+                        << NTC_PARAM_RICH_TEXT_INIT << WEB_PARAM_EQUALS << webPattern->GetRichTextInit();
 
-        std::string param = paramStream.str();
-        webDelegate->id_ = resRegister->CreateResource(WEB_CREATE, param);
+            std::string param = paramStream.str();
+            webDelegate->id_ = resRegister->CreateResource(WEB_CREATE, param);
 
-        if (webDelegate->id_ == INVALID_ID) {
-            webDelegate->OnError(WEB_ERROR_CODE_CREATEFAIL, WEB_ERROR_MSG_CREATEFAIL);
-            return;
-        }
-        webDelegate->state_ = State::CREATED;
-        webDelegate->hash_ = webDelegate->MakeResourceHash();
-        webDelegate->RegisterWebEvent();
-        webDelegate->RegisterWebObjectEvent();
-        }, "ArkUIWebCreatePluginResource");
+            if (webDelegate->id_ == INVALID_ID) {
+                webDelegate->OnError(WEB_ERROR_CODE_CREATEFAIL, WEB_ERROR_MSG_CREATEFAIL);
+                return;
+            }
+            webDelegate->state_ = State::CREATED;
+            webDelegate->hash_ = webDelegate->MakeResourceHash();
+            webDelegate->RegisterWebEvent();
+            webDelegate->RegisterWebObjectEvent();
+        },
+        "ArkUIWebCreatePluginResource");
 }
 
 int WebDelegateCross::GetWebId()
@@ -761,13 +764,13 @@ void WebDelegateCross::RegisterWebEvent()
 
 void WebDelegateCross::RegisterWebObjectEvent()
 {
-    WebObjectEventManager::GetInstance().RegisterObjectEvent(MakeEventHash(WEB_EVENT_ERRORRECEIVE),
-        [weak = WeakClaim(this)](const std::string& param, void* object) {
-        auto delegate = weak.Upgrade();
-        if (delegate) {
-            delegate->OnErrorReceive(object);
-        }
-    });
+    WebObjectEventManager::GetInstance().RegisterObjectEvent(
+        MakeEventHash(WEB_EVENT_ERRORRECEIVE), [weak = WeakClaim(this)](const std::string& param, void* object) {
+            auto delegate = weak.Upgrade();
+            if (delegate) {
+                delegate->OnErrorReceive(object);
+            }
+        });
     WebObjectEventManager::GetInstance().RegisterObjectEvent(
         MakeEventHash(WEB_EVENT_SCROLL), [weak = WeakClaim(this)](const std::string& param, void* object) {
             auto delegate = weak.Upgrade();
@@ -869,24 +872,21 @@ void WebDelegateCross::RegisterWebObjectEvent()
         });
 }
 
-void WebDelegateCross::HandleTouchDown(
-    const int32_t& id, const double& x, const double& y, bool from_overlay)
+void WebDelegateCross::HandleTouchDown(const int32_t& id, const double& x, const double& y, bool from_overlay)
 {
     hash_ = MakeResourceHash();
     touchDownMethod_ = MakeMethodHash(WEB_METHOD_TOUCH_DOWN);
     CallResRegisterMethod(touchDownMethod_, "", nullptr);
 }
 
-void WebDelegateCross::HandleTouchUp(
-    const int32_t& id, const double& x, const double& y, bool from_overlay)
+void WebDelegateCross::HandleTouchUp(const int32_t& id, const double& x, const double& y, bool from_overlay)
 {
     hash_ = MakeResourceHash();
     touchUpMethod_ = MakeMethodHash(WEB_METHOD_TOUCH_UP);
     CallResRegisterMethod(touchUpMethod_, "", nullptr);
 }
 
-void WebDelegateCross::HandleTouchMove(
-    const int32_t& id, const double& x, const double& y, bool from_overlay)
+void WebDelegateCross::HandleTouchMove(const int32_t& id, const double& x, const double& y, bool from_overlay)
 {
     hash_ = MakeResourceHash();
     touchMoveMethod_ = MakeMethodHash(WEB_METHOD_TOUCH_MOVE);
@@ -910,30 +910,22 @@ bool WebDelegateCross::OnKeyEvent(int32_t keyCode, int32_t keyAction)
     return true;
 }
 
-void WebDelegateCross::OnMouseEvent(
-    int32_t x, int32_t y, const MouseButton button, const MouseAction action, int count)
+void WebDelegateCross::OnMouseEvent(int32_t x, int32_t y, const MouseButton button, const MouseAction action, int count)
 {}
 
-void WebDelegateCross::OnFocus()
-{}
+void WebDelegateCross::OnFocus() {}
 
-void WebDelegateCross::OnBlur()
-{}
+void WebDelegateCross::OnBlur() {}
 
-void WebDelegateCross::UpdateLocale()
-{}
+void WebDelegateCross::UpdateLocale() {}
 
-void WebDelegateCross::OnInactive()
-{}
+void WebDelegateCross::OnInactive() {}
 
-void WebDelegateCross::OnActive()
-{}
+void WebDelegateCross::OnActive() {}
 
-void WebDelegateCross::ShowWebView()
-{}
+void WebDelegateCross::ShowWebView() {}
 
-void WebDelegateCross::HideWebView()
-{}
+void WebDelegateCross::HideWebView() {}
 
 void WebDelegateCross::RecordWebEvent(Recorder::EventType eventType, const std::string& param) const
 {
@@ -1003,8 +995,7 @@ void WebDelegateCross::OnPageFinished(const std::string& param)
         TaskExecutor::TaskType::JS, "ArkUIWebPageFinishEvent");
 }
 
-void WebDelegateCross::OnPageError(const std::string& param)
-{}
+void WebDelegateCross::OnPageError(const std::string& param) {}
 
 void WebDelegateCross::OnProgressChanged(const std::string& param)
 {
@@ -1548,44 +1539,31 @@ void WebDelegateCross::UpdateSupportZoom(const bool& isZoomAccessEnabled)
     CallResRegisterMethod(updateZoomAccess_, param, nullptr);
 }
 
-void WebDelegateCross::UpdateDomStorageEnabled(const bool& isDomStorageAccessEnabled)
-{}
+void WebDelegateCross::UpdateDomStorageEnabled(const bool& isDomStorageAccessEnabled) {}
 
-void WebDelegateCross::UpdateGeolocationEnabled(const bool& isGeolocationAccessEnabled)
-{}
+void WebDelegateCross::UpdateGeolocationEnabled(const bool& isGeolocationAccessEnabled) {}
 
-void WebDelegateCross::UpdateCacheMode(const WebCacheMode& mode)
-{}
+void WebDelegateCross::UpdateCacheMode(const WebCacheMode& mode) {}
 
-void WebDelegateCross::UpdateDarkMode(const WebDarkMode& mode)
-{}
+void WebDelegateCross::UpdateDarkMode(const WebDarkMode& mode) {}
 
-void WebDelegateCross::UpdateForceDarkAccess(const bool& access)
-{}
+void WebDelegateCross::UpdateForceDarkAccess(const bool& access) {}
 
-void WebDelegateCross::UpdateAudioResumeInterval(const int32_t& resumeInterval)
-{}
+void WebDelegateCross::UpdateAudioResumeInterval(const int32_t& resumeInterval) {}
 
-void WebDelegateCross::UpdateAudioExclusive(const bool& audioExclusive)
-{}
+void WebDelegateCross::UpdateAudioExclusive(const bool& audioExclusive) {}
 
-void WebDelegateCross::UpdateOverviewModeEnabled(const bool& isOverviewModeAccessEnabled)
-{}
+void WebDelegateCross::UpdateOverviewModeEnabled(const bool& isOverviewModeAccessEnabled) {}
 
-void WebDelegateCross::UpdateFileFromUrlEnabled(const bool& isFileFromUrlAccessEnabled)
-{}
+void WebDelegateCross::UpdateFileFromUrlEnabled(const bool& isFileFromUrlAccessEnabled) {}
 
-void WebDelegateCross::UpdateDatabaseEnabled(const bool& isDatabaseAccessEnabled)
-{}
+void WebDelegateCross::UpdateDatabaseEnabled(const bool& isDatabaseAccessEnabled) {}
 
-void WebDelegateCross::UpdateTextZoomRatio(const int32_t& textZoomRatioNum)
-{}
+void WebDelegateCross::UpdateTextZoomRatio(const int32_t& textZoomRatioNum) {}
 
-void WebDelegateCross::UpdateWebDebuggingAccess(bool isWebDebuggingAccessEnabled)
-{}
+void WebDelegateCross::UpdateWebDebuggingAccess(bool isWebDebuggingAccessEnabled) {}
 
-void WebDelegateCross::UpdatePinchSmoothModeEnabled(bool isPinchSmoothModeEnabled)
-{}
+void WebDelegateCross::UpdatePinchSmoothModeEnabled(bool isPinchSmoothModeEnabled) {}
 
 void WebDelegateCross::UpdateMediaPlayGestureAccess(bool isNeedGestureAccess)
 {
@@ -1597,35 +1575,25 @@ void WebDelegateCross::UpdateMediaPlayGestureAccess(bool isNeedGestureAccess)
     CallResRegisterMethod(updateMediaPlayGestureAccess_, param, nullptr);
 }
 
-void WebDelegateCross::UpdateMultiWindowAccess(bool isMultiWindowAccessEnabled)
-{}
+void WebDelegateCross::UpdateMultiWindowAccess(bool isMultiWindowAccessEnabled) {}
 
-void WebDelegateCross::UpdateAllowWindowOpenMethod(bool isAllowWindowOpenMethod)
-{}
+void WebDelegateCross::UpdateAllowWindowOpenMethod(bool isAllowWindowOpenMethod) {}
 
-void WebDelegateCross::UpdateWebCursiveFont(const std::string& cursiveFontFamily)
-{}
+void WebDelegateCross::UpdateWebCursiveFont(const std::string& cursiveFontFamily) {}
 
-void WebDelegateCross::UpdateWebFantasyFont(const std::string& fantasyFontFamily)
-{}
+void WebDelegateCross::UpdateWebFantasyFont(const std::string& fantasyFontFamily) {}
 
-void WebDelegateCross::UpdateWebFixedFont(const std::string& fixedFontFamily)
-{}
+void WebDelegateCross::UpdateWebFixedFont(const std::string& fixedFontFamily) {}
 
-void WebDelegateCross::UpdateWebSansSerifFont(const std::string& sansSerifFontFamily)
-{}
+void WebDelegateCross::UpdateWebSansSerifFont(const std::string& sansSerifFontFamily) {}
 
-void WebDelegateCross::UpdateWebSerifFont(const std::string& serifFontFamily)
-{}
+void WebDelegateCross::UpdateWebSerifFont(const std::string& serifFontFamily) {}
 
-void WebDelegateCross::UpdateWebStandardFont(const std::string& standardFontFamily)
-{}
+void WebDelegateCross::UpdateWebStandardFont(const std::string& standardFontFamily) {}
 
-void WebDelegateCross::UpdateDefaultFixedFontSize(int32_t size)
-{}
+void WebDelegateCross::UpdateDefaultFixedFontSize(int32_t size) {}
 
-void WebDelegateCross::UpdateDefaultFontSize(int32_t defaultFontSize)
-{}
+void WebDelegateCross::UpdateDefaultFontSize(int32_t defaultFontSize) {}
 
 void WebDelegateCross::UpdateMinFontSize(int32_t minFontSize)
 {
@@ -1637,11 +1605,9 @@ void WebDelegateCross::UpdateMinFontSize(int32_t minFontSize)
     CallResRegisterMethod(updateMinFontSize_, param, nullptr);
 }
 
-void WebDelegateCross::UpdateMinLogicalFontSize(int32_t minLogicalFontSize)
-{}
+void WebDelegateCross::UpdateMinLogicalFontSize(int32_t minLogicalFontSize) {}
 
-void WebDelegateCross::UpdateBlockNetwork(bool isNetworkBlocked)
-{}
+void WebDelegateCross::UpdateBlockNetwork(bool isNetworkBlocked) {}
 
 void WebDelegateCross::UpdateHorizontalScrollBarAccess(bool isHorizontalScrollBarAccessEnabled)
 {
@@ -1663,11 +1629,9 @@ void WebDelegateCross::UpdateVerticalScrollBarAccess(bool isVerticalScrollBarAcc
     CallResRegisterMethod(updateVerticalScrollBarAccess_, param, nullptr);
 }
 
-void WebDelegateCross::UpdateScrollBarColor(const std::string& colorValue)
-{}
+void WebDelegateCross::UpdateScrollBarColor(const std::string& colorValue) {}
 
-void WebDelegateCross::LoadUrl()
-{}
+void WebDelegateCross::LoadUrl() {}
 
 bool WebDelegateCross::LoadDataWithRichText()
 {
@@ -1682,19 +1646,15 @@ bool WebDelegateCross::LoadDataWithRichText()
     hash_ = MakeResourceHash();
     loadDataMethod_ = MakeMethodHash(WEB_METHOD_LOAD_DATA);
     std::stringstream paramStream;
-    paramStream << NTC_PARAM_LOADDATA_DATA << WEB_PARAM_EQUALS
-                << data.c_str() << WEB_PARAM_AND
-                << NTC_PARAM_LOADDATA_MIMETYPE << WEB_PARAM_EQUALS
-                << MIMETYPE << WEB_PARAM_AND
-                << NTC_PARAM_LOADDATA_ENCODING << WEB_PARAM_EQUALS
-                << ENCODING;
+    paramStream << NTC_PARAM_LOADDATA_DATA << WEB_PARAM_EQUALS << data.c_str() << WEB_PARAM_AND
+                << NTC_PARAM_LOADDATA_MIMETYPE << WEB_PARAM_EQUALS << MIMETYPE << WEB_PARAM_AND
+                << NTC_PARAM_LOADDATA_ENCODING << WEB_PARAM_EQUALS << ENCODING;
     std::string param = paramStream.str();
     CallResRegisterMethod(loadDataMethod_, param, nullptr);
     return true;
 }
 
-void WebDelegateCross::SetBackgroundColor(int32_t backgroundColor)
-{}
+void WebDelegateCross::SetBackgroundColor(int32_t backgroundColor) {}
 
 void WebDelegateCross::SetBoundsOrResize(const Size& drawSize, const Offset& offset)
 {
@@ -1706,14 +1666,10 @@ void WebDelegateCross::SetBoundsOrResize(const Size& drawSize, const Offset& off
     }
     std::stringstream paramStream;
     float viewScale = context->GetViewScale();
-    paramStream << NTC_PARAM_WIDTH << WEB_PARAM_EQUALS
-                << drawSize.Width() * viewScale << WEB_PARAM_AND
-                << NTC_PARAM_HEIGHT << WEB_PARAM_EQUALS
-                << drawSize.Height() * viewScale << WEB_PARAM_AND
-                << NTC_PARAM_LEFT << WEB_PARAM_EQUALS
-                << offset.GetX() * viewScale << WEB_PARAM_AND
-                << NTC_PARAM_TOP << WEB_PARAM_EQUALS
-                << offset.GetY() * viewScale;
+    paramStream << NTC_PARAM_WIDTH << WEB_PARAM_EQUALS << drawSize.Width() * viewScale << WEB_PARAM_AND
+                << NTC_PARAM_HEIGHT << WEB_PARAM_EQUALS << drawSize.Height() * viewScale << WEB_PARAM_AND
+                << NTC_PARAM_LEFT << WEB_PARAM_EQUALS << offset.GetX() * viewScale << WEB_PARAM_AND << NTC_PARAM_TOP
+                << WEB_PARAM_EQUALS << offset.GetY() * viewScale;
     std::string param = paramStream.str();
     CallResRegisterMethod(updateLayoutMethod_, param, nullptr);
 }
@@ -1722,4 +1678,4 @@ void WebDelegateCross::SetDrawRect(int32_t x, int32_t y, int32_t width, int32_t 
 {
     // cross platform is not support now;
 }
-}
+} // namespace OHOS::Ace

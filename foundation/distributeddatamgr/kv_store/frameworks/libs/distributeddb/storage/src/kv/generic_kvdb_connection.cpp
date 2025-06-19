@@ -25,12 +25,9 @@
 #include "kvdb_commit_notify_filterable_data.h"
 
 namespace DistributedDB {
-GenericKvDBConnection::GenericKvDBConnection(GenericKvDB *kvDB)
-    : kvDB_(kvDB),
-      isExclusive_(false),
-      isSafeDeleted_(false)
-{
-}
+GenericKvDBConnection::GenericKvDBConnection(GenericKvDB* kvDB)
+    : kvDB_(kvDB), isExclusive_(false), isSafeDeleted_(false)
+{}
 
 GenericKvDBConnection::~GenericKvDBConnection()
 {
@@ -38,14 +35,14 @@ GenericKvDBConnection::~GenericKvDBConnection()
         LOGF("The connection is deleted directly by user.");
     }
 
-    for (auto &observer : observerList_) {
+    for (auto& observer : observerList_) {
         delete observer;
         observer = nullptr;
     }
 }
 
-int GenericKvDBConnection::RegisterObserverForOneType(int type, const Key &key, const KvDBObserverAction &action,
-    NotificationChain::Listener *&listener)
+int GenericKvDBConnection::RegisterObserverForOneType(
+    int type, const Key& key, const KvDBObserverAction& action, NotificationChain::Listener*& listener)
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_CONNECTION;
@@ -67,8 +64,8 @@ int GenericKvDBConnection::RegisterObserverForOneType(int type, const Key &key, 
     return E_OK;
 }
 
-KvDBObserverHandle *GenericKvDBConnection::RegisterObserver(unsigned mode,
-    const Key &key, const KvDBObserverAction &action, int &errCode)
+KvDBObserverHandle* GenericKvDBConnection::RegisterObserver(
+    unsigned mode, const Key& key, const KvDBObserverAction& action, int& errCode)
 {
     if (!action || key.size() > DBConstant::MAX_KEY_SIZE) {
         errCode = -E_INVALID_ARGS;
@@ -97,13 +94,13 @@ KvDBObserverHandle *GenericKvDBConnection::RegisterObserver(unsigned mode,
         return nullptr;
     }
 
-    std::list<NotificationChain::Listener *> listenerList;
-    for (const auto &type : eventTypes) {
-        NotificationChain::Listener *listenerObj = nullptr;
+    std::list<NotificationChain::Listener*> listenerList;
+    for (const auto& type : eventTypes) {
+        NotificationChain::Listener* listenerObj = nullptr;
         // Register function count in db is also protected by observer list lock.
         errCode = RegisterObserverForOneType(type, key, action, listenerObj);
         if (errCode != E_OK) {
-            for (auto &listener : listenerList) {
+            for (auto& listener : listenerList) {
                 listener->Drop();
             }
             LOGE("Register observer failed, register listener failed, err:'%d'.", errCode);
@@ -114,7 +111,7 @@ KvDBObserverHandle *GenericKvDBConnection::RegisterObserver(unsigned mode,
         listenerList.push_back(listenerObj);
     }
 
-    for (auto &listener : listenerList) {
+    for (auto& listener : listenerList) {
         observerHandle->InsertListener(listener);
     }
     observerList_.push_back(observerHandle);
@@ -122,7 +119,7 @@ KvDBObserverHandle *GenericKvDBConnection::RegisterObserver(unsigned mode,
     return observerHandle;
 }
 
-int GenericKvDBConnection::UnRegisterObserver(const KvDBObserverHandle *observerHandle)
+int GenericKvDBConnection::UnRegisterObserver(const KvDBObserverHandle* observerHandle)
 {
     if (observerHandle == nullptr) {
         return -E_INVALID_ARGS;
@@ -167,7 +164,7 @@ int GenericKvDBConnection::UnRegisterObserver(const KvDBObserverHandle *observer
     return E_OK;
 }
 
-int GenericKvDBConnection::SetConflictNotifier(int conflictType, const KvDBConflictAction &action)
+int GenericKvDBConnection::SetConflictNotifier(int conflictType, const KvDBConflictAction& action)
 {
     (void)conflictType;
     (void)action;
@@ -206,7 +203,7 @@ std::string GenericKvDBConnection::GetIdentifier() const
     return kvDB_->GetMyProperties().GetStringProp(KvDBProperties::IDENTIFIER_DATA, "");
 }
 
-int GenericKvDBConnection::Pragma(int cmd, void *parameter)
+int GenericKvDBConnection::Pragma(int cmd, void* parameter)
 {
     (void)cmd;
     (void)parameter;
@@ -223,7 +220,7 @@ void GenericKvDBConnection::SetSafeDeleted()
     isSafeDeleted_ = true;
 }
 
-int GenericKvDBConnection::GetEntries(const IOption &option, const Key &keyPrefix, std::vector<Entry> &entries) const
+int GenericKvDBConnection::GetEntries(const IOption& option, const Key& keyPrefix, std::vector<Entry>& entries) const
 {
     (void)option;
     (void)keyPrefix;
@@ -231,7 +228,7 @@ int GenericKvDBConnection::GetEntries(const IOption &option, const Key &keyPrefi
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::GetEntries(const IOption &option, const Query &query, std::vector<Entry> &entries) const
+int GenericKvDBConnection::GetEntries(const IOption& option, const Query& query, std::vector<Entry>& entries) const
 {
     (void)option;
     (void)query;
@@ -239,7 +236,7 @@ int GenericKvDBConnection::GetEntries(const IOption &option, const Query &query,
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::GetResultSet(const IOption &option, const Key &keyPrefix, IKvDBResultSet *&resultSet) const
+int GenericKvDBConnection::GetResultSet(const IOption& option, const Key& keyPrefix, IKvDBResultSet*& resultSet) const
 {
     (void)option;
     (void)keyPrefix;
@@ -247,7 +244,7 @@ int GenericKvDBConnection::GetResultSet(const IOption &option, const Key &keyPre
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::GetResultSet(const IOption &option, const Query &query, IKvDBResultSet *&resultSet) const
+int GenericKvDBConnection::GetResultSet(const IOption& option, const Query& query, IKvDBResultSet*& resultSet) const
 {
     (void)option;
     (void)query;
@@ -255,7 +252,7 @@ int GenericKvDBConnection::GetResultSet(const IOption &option, const Query &quer
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::GetCount(const IOption &option, const Query &query, int &count) const
+int GenericKvDBConnection::GetCount(const IOption& option, const Query& query, int& count) const
 {
     (void)option;
     (void)query;
@@ -263,19 +260,19 @@ int GenericKvDBConnection::GetCount(const IOption &option, const Query &query, i
     return -E_NOT_SUPPORT;
 }
 
-void GenericKvDBConnection::ReleaseResultSet(IKvDBResultSet *&resultSet)
+void GenericKvDBConnection::ReleaseResultSet(IKvDBResultSet*& resultSet)
 {
     (void)resultSet;
     return;
 }
 
-int GenericKvDBConnection::RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier &notifier)
+int GenericKvDBConnection::RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier& notifier)
 {
     (void)notifier;
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::GetSecurityOption(int &securityLabel, int &securityFlag) const
+int GenericKvDBConnection::GetSecurityOption(int& securityLabel, int& securityFlag) const
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_CONNECTION;
@@ -285,8 +282,8 @@ int GenericKvDBConnection::GetSecurityOption(int &securityLabel, int &securityFl
     return E_OK;
 }
 
-NotificationChain::Listener *GenericKvDBConnection::RegisterSpecialListener(int type,
-    const Key &key, const KvDBObserverAction &action, bool conflict, int &errCode)
+NotificationChain::Listener* GenericKvDBConnection::RegisterSpecialListener(
+    int type, const Key& key, const KvDBObserverAction& action, bool conflict, int& errCode)
 {
     if (!action) {
         errCode = -E_INVALID_ARGS;
@@ -299,12 +296,13 @@ NotificationChain::Listener *GenericKvDBConnection::RegisterSpecialListener(int 
     }
 
     uint64_t notifyBarrier = kvDB_->GetEventNotifyCounter();
-    return kvDB_->RegisterEventListener(static_cast<EventType>(type),
-        [key, action, conflict, notifyBarrier](void *ptr) {
+    return kvDB_->RegisterEventListener(
+        static_cast<EventType>(type),
+        [key, action, conflict, notifyBarrier](void* ptr) {
             if (ptr == nullptr) {
                 return;
             }
-            KvDBCommitNotifyFilterAbleData *data = static_cast<KvDBCommitNotifyFilterAbleData *>(ptr);
+            KvDBCommitNotifyFilterAbleData* data = static_cast<KvDBCommitNotifyFilterAbleData*>(ptr);
             if (data->GetNotifyID() <= notifyBarrier) {
                 return;
             }
@@ -318,7 +316,8 @@ NotificationChain::Listener *GenericKvDBConnection::RegisterSpecialListener(int 
                     action(*data);
                 }
             }
-        }, nullptr, errCode);
+        },
+        nullptr, errCode);
 }
 
 int GenericKvDBConnection::PreCheckExclusiveStatus()
@@ -336,7 +335,7 @@ void GenericKvDBConnection::ResetExclusiveStatus()
     isExclusive_.store(false);
 }
 
-int GenericKvDBConnection::GetEventType(unsigned mode, std::list<int> &eventTypes) const
+int GenericKvDBConnection::GetEventType(unsigned mode, std::list<int>& eventTypes) const
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_CONNECTION;
@@ -350,23 +349,23 @@ int GenericKvDBConnection::CheckIntegrity() const
     return E_OK;
 }
 
-int GenericKvDBConnection::GetKeys(const IOption &option, const Key &keyPrefix, std::vector<Key> &keys) const
+int GenericKvDBConnection::GetKeys(const IOption& option, const Key& keyPrefix, std::vector<Key>& keys) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::GetSyncDataSize(const std::string &device, size_t &size) const
+int GenericKvDBConnection::GetSyncDataSize(const std::string& device, size_t& size) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::UpdateKey(const UpdateKeyCallback &callback)
+int GenericKvDBConnection::UpdateKey(const UpdateKeyCallback& callback)
 {
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::GetWatermarkInfo([[gnu::unused]] const std::string &device,
-    [[gnu::unused]] WatermarkInfo &info)
+int GenericKvDBConnection::GetWatermarkInfo(
+    [[gnu::unused]] const std::string& device, [[gnu::unused]] WatermarkInfo& info)
 {
     return -E_NOT_SUPPORT;
 }
@@ -377,29 +376,29 @@ bool GenericKvDBConnection::IsObserverEmpty()
     return observerList_.empty();
 }
 
-int GenericKvDBConnection::Sync([[gnu::unused]] const CloudSyncOption &option,
-    [[gnu::unused]] const SyncProcessCallback &onProcess)
+int GenericKvDBConnection::Sync(
+    [[gnu::unused]] const CloudSyncOption& option, [[gnu::unused]] const SyncProcessCallback& onProcess)
 {
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::SetCloudDB([[gnu::unused]] const std::map<std::string, std::shared_ptr<ICloudDb>> &cloudDBs)
+int GenericKvDBConnection::SetCloudDB([[gnu::unused]] const std::map<std::string, std::shared_ptr<ICloudDb>>& cloudDBs)
 {
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::SetCloudDbSchema([[gnu::unused]] const std::map<std::string, DataBaseSchema> &schema)
+int GenericKvDBConnection::SetCloudDbSchema([[gnu::unused]] const std::map<std::string, DataBaseSchema>& schema)
 {
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::RemoveDeviceData([[gnu::unused]] const std::string &device, [[gnu::unused]] ClearMode mode)
+int GenericKvDBConnection::RemoveDeviceData([[gnu::unused]] const std::string& device, [[gnu::unused]] ClearMode mode)
 {
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::RemoveDeviceData([[gnu::unused]] const std::string &device,
-    [[gnu::unused]] const std::string &user, [[gnu::unused]] ClearMode mode)\
+int GenericKvDBConnection::RemoveDeviceData(
+    [[gnu::unused]] const std::string& device, [[gnu::unused]] const std::string& user, [[gnu::unused]] ClearMode mode)
 {
     return -E_NOT_SUPPORT;
 }
@@ -409,40 +408,40 @@ int32_t GenericKvDBConnection::GetTaskCount()
     return 0;
 }
 
-int GenericKvDBConnection::RegisterObserverAction([[gnu::unused]] const KvStoreObserver *observer,
-    [[gnu::unused]] const ObserverAction &action)
+int GenericKvDBConnection::RegisterObserverAction(
+    [[gnu::unused]] const KvStoreObserver* observer, [[gnu::unused]] const ObserverAction& action)
 {
     return E_OK;
 }
 
-int GenericKvDBConnection::UnRegisterObserverAction([[gnu::unused]] const KvStoreObserver *observer)
+int GenericKvDBConnection::UnRegisterObserverAction([[gnu::unused]] const KvStoreObserver* observer)
 {
     return E_OK;
 }
 
-void GenericKvDBConnection::SetGenCloudVersionCallback(const GenerateCloudVersionCallback &callback)
+void GenericKvDBConnection::SetGenCloudVersionCallback(const GenerateCloudVersionCallback& callback)
 {
     (void)callback;
     return;
 }
 
-int GenericKvDBConnection::GetCloudVersion(const std::string &device, std::map<std::string, std::string> &versionMap)
+int GenericKvDBConnection::GetCloudVersion(const std::string& device, std::map<std::string, std::string>& versionMap)
 {
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::SetReceiveDataInterceptor(const DataInterceptor &interceptor)
+int GenericKvDBConnection::SetReceiveDataInterceptor(const DataInterceptor& interceptor)
 {
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::SetCloudSyncConfig(const CloudSyncConfig &config)
+int GenericKvDBConnection::SetCloudSyncConfig(const CloudSyncConfig& config)
 {
     return -E_NOT_SUPPORT;
 }
 
-int GenericKvDBConnection::GetEntries(const std::string &device, std::vector<Entry> &entries) const
+int GenericKvDBConnection::GetEntries(const std::string& device, std::vector<Entry>& entries) const
 {
     return -E_NOT_SUPPORT;
 }
-}
+} // namespace DistributedDB

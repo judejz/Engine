@@ -25,13 +25,14 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-static constexpr size_t PARCEL_MAX_CPACITY = 4000 * 1024; // upper bound of parcel capacity
+static constexpr size_t PARCEL_MAX_CPACITY = 4000 * 1024;     // upper bound of parcel capacity
 static constexpr size_t PARCEL_SPLIT_THRESHOLD = 1800 * 1024; // should be < PARCEL_MAX_CPACITY
-}
+} // namespace
 
 std::function<void(uint64_t, int, int)> RSTransactionData::alarmLogFunc = [](uint64_t nodeId, int count, int num) {
     ROSEN_LOGW("rsNode:%{public}" PRId64 " send %{public}d commands, "
-                "total num of rsNode is %{public}d", nodeId, count, num);
+               "total num of rsNode is %{public}d",
+        nodeId, count, num);
 };
 
 RSTransactionData* RSTransactionData::Unmarshalling(Parcel& parcel)
@@ -58,7 +59,7 @@ RSTransactionData::~RSTransactionData()
 void RSTransactionData::AlarmRsNodeLog() const
 {
     std::unordered_map<NodeId, int> commandNodeIdCount;
-    for (size_t countIndex = 0; countIndex < payload_.size();countIndex++) {
+    for (size_t countIndex = 0; countIndex < payload_.size(); countIndex++) {
         auto nodeId = std::get<0>(payload_[countIndex]);
 
         if (commandNodeIdCount.count(nodeId)) {
@@ -79,7 +80,7 @@ void RSTransactionData::AlarmRsNodeLog() const
         }
         rsNodeNum++;
     }
-        
+
     RSTransactionData::alarmLogFunc(maxNodeId, maxCount, rsNodeNum);
 }
 
@@ -95,7 +96,7 @@ bool RSTransactionData::Marshalling(Parcel& parcel) const
     success = success && parcel.WriteBool(isUniRender);
     while (marshallingIndex_ < payload_.size()) {
         auto& [nodeId, followType, command] = payload_[marshallingIndex_];
-        
+
         if (!isUniRender) {
             success = success && parcel.WriteUint64(nodeId);
             success = success && parcel.WriteUint8(static_cast<uint8_t>(followType));
@@ -117,7 +118,7 @@ bool RSTransactionData::Marshalling(Parcel& parcel) const
         ++marshallingIndex_;
         ++marshaledSize;
         if ((RSSystemProperties::GetUnmarshParallelFlag() &&
-            parcel.GetDataSize() > RSSystemProperties::GetUnMarshParallelSize()) ||
+                parcel.GetDataSize() > RSSystemProperties::GetUnMarshParallelSize()) ||
             parcel.GetDataSize() > PARCEL_SPLIT_THRESHOLD) {
             break;
         }
@@ -147,8 +148,7 @@ void RSTransactionData::ProcessBySingleFrameComposer(RSContext& context)
 {
     std::unique_lock<std::mutex> lock(commandMutex_);
     for (auto& [nodeId, followType, command] : payload_) {
-        if (command != nullptr &&
-            command->GetType() == RSCommandType::CANVAS_NODE &&
+        if (command != nullptr && command->GetType() == RSCommandType::CANVAS_NODE &&
             command->GetSubType() == RSCanvasNodeCommandType::CANVAS_NODE_UPDATE_RECORDING) {
             command->Process(context);
         }
@@ -213,7 +213,8 @@ bool RSTransactionData::UnmarshallingCommand(Parcel& parcel)
     size_t len = static_cast<size_t>(commandSize);
     if (len > readableSize || len > payload_.max_size()) {
         ROSEN_LOGE("RSTransactionData UnmarshallingCommand Failed read vector, size:%{public}zu,"
-            " readAbleSize:%{public}zu", len, readableSize);
+                   " readAbleSize:%{public}zu",
+            len, readableSize);
         return false;
     }
 
@@ -262,13 +263,20 @@ bool RSTransactionData::UnmarshallingCommand(Parcel& parcel)
     }
     int32_t pid;
     return parcel.ReadBool(needSync_) && parcel.ReadBool(needCloseSync_) && parcel.ReadInt32(syncTransactionCount_) &&
-        parcel.ReadUint64(timestamp_) && ({RS_PROFILER_PATCH_TRANSACTION_TIME(parcel, timestamp_); true;}) &&
-        parcel.ReadInt32(pid) && ({RS_PROFILER_PATCH_PID(parcel, pid); pid_ = pid; true;}) &&
-        parcel.ReadUint64(index_) && parcel.ReadUint64(syncId_) && parcel.ReadInt32(parentPid_);
+           parcel.ReadUint64(timestamp_) && ({
+               RS_PROFILER_PATCH_TRANSACTION_TIME(parcel, timestamp_);
+               true;
+           }) &&
+           parcel.ReadInt32(pid) && ({
+               RS_PROFILER_PATCH_PID(parcel, pid);
+               pid_ = pid;
+               true;
+           }) &&
+           parcel.ReadUint64(index_) && parcel.ReadUint64(syncId_) && parcel.ReadInt32(parentPid_);
 }
 
-bool RSTransactionData::IsCallingPidValid(pid_t callingPid, const RSRenderNodeMap& nodeMap, pid_t& conflictCommandPid,
-    std::string& commandMapDesc) const
+bool RSTransactionData::IsCallingPidValid(
+    pid_t callingPid, const RSRenderNodeMap& nodeMap, pid_t& conflictCommandPid, std::string& commandMapDesc) const
 {
     // Since GetCallingPid interface always returns 0 in asynchronous binder in Linux kernel system,
     // we temporarily add a white list to avoid abnormal functionality or abnormal display.
@@ -277,8 +285,8 @@ bool RSTransactionData::IsCallingPidValid(pid_t callingPid, const RSRenderNodeMa
         return true;
     }
 
-    std::unordered_map<pid_t, std::unordered_map<NodeId, std::set<
-        std::pair<uint16_t, uint16_t>>>> conflictPidToCommandMap_;
+    std::unordered_map<pid_t, std::unordered_map<NodeId, std::set<std::pair<uint16_t, uint16_t>>>>
+        conflictPidToCommandMap_;
     std::unique_lock<std::mutex> lock(commandMutex_);
     for (auto& [_, followType, command] : payload_) {
         if (command == nullptr) {

@@ -23,9 +23,7 @@ namespace OHOS {
 namespace Media {
 class RecorderExecutor {
 public:
-    virtual ~RecorderExecutor()
-    {
-    }
+    virtual ~RecorderExecutor() {}
 
     virtual ErrorCode DoSetVideoSource(const Plugin::Any& param) const
     {

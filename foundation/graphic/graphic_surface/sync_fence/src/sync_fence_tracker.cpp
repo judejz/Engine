@@ -28,7 +28,7 @@
 #define RS_TRACE_NAME_FMT(fmt, ...) HITRACE_METER_FMT(HITRACE_TAG_GRAPHIC_AGP, fmt, ##__VA_ARGS__)
 #else
 #define RS_TRACE_NAME_FMT(fmt, ...)
-#endif //ROSEN_TRACE_DISABLE
+#endif // ROSEN_TRACE_DISABLE
 
 #ifdef FENCE_SCHED_ENABLE
 #include <fcntl.h>
@@ -51,8 +51,7 @@ constexpr int FRAME_SET_CONTAINER_NODE_ID = 100008;
 #ifdef FENCE_SCHED_ENABLE
 constexpr unsigned int QOS_CTRL_IPC_MAGIC = 0xCC;
 
-#define QOS_CTRL_BASIC_OPERATION \
-    _IOWR(QOS_CTRL_IPC_MAGIC, 1, struct QosCtrlData)
+#define QOS_CTRL_BASIC_OPERATION _IOWR(QOS_CTRL_IPC_MAGIC, 1, struct QosCtrlData)
 
 #define QOS_APPLY 1
 
@@ -105,21 +104,17 @@ void QosApply(unsigned int level)
     close(fd);
 }
 #endif
-}
+} // namespace
 
 SyncFenceTracker::SyncFenceTracker(const std::string threadName)
-    : threadName_(threadName),
-    fencesQueued_(0),
-    fencesSignaled_(0)
+    : threadName_(threadName), fencesQueued_(0), fencesSignaled_(0)
 {
     runner_ = OHOS::AppExecFwk::EventRunner::Create(threadName_);
     handler_ = std::make_shared<OHOS::AppExecFwk::EventHandler>(runner_);
 
 #ifdef FENCE_SCHED_ENABLE
     if (handler_) {
-        handler_->PostTask([]() {
-            QosApply(QosLevel::QOS_USER_INTERACTIVE);
-        });
+        handler_->PostTask([]() { QosApply(QosLevel::QOS_USER_INTERACTIVE); });
     }
 #endif
     if (threadName_.compare("Acquire Fence") == 0) {
@@ -165,7 +160,7 @@ bool SyncFenceTracker::CheckGpuSubhealthEventLimit()
 {
     auto now = std::chrono::system_clock::now();
     std::time_t t = std::chrono::system_clock::to_time_t(now);
-    std::tm *tm = std::localtime(&t);
+    std::tm* tm = std::localtime(&t);
     if (tm != nullptr && (gpuSubhealthEventNum == 0 || tm->tm_yday > gpuSubhealthEventDay)) {
         gpuSubhealthEventDay = tm->tm_yday;
         gpuSubhealthEventNum = 0;
@@ -174,12 +169,12 @@ bool SyncFenceTracker::CheckGpuSubhealthEventLimit()
         return true;
     } else if (gpuSubhealthEventNum < GPU_SUBHEALTH_EVENT_LIMIT) {
         gpuSubhealthEventNum++;
-        HILOG_DEBUG(LOG_CORE, "%{public}" PRId32 "event of %{public}" PRId32 "day",
-            gpuSubhealthEventNum, gpuSubhealthEventDay);
+        HILOG_DEBUG(
+            LOG_CORE, "%{public}" PRId32 "event of %{public}" PRId32 "day", gpuSubhealthEventNum, gpuSubhealthEventDay);
         return true;
     }
-    HILOG_DEBUG(LOG_CORE, "%{public}" PRId32 "event exceed %{public}" PRId32 "day",
-        gpuSubhealthEventNum, gpuSubhealthEventDay);
+    HILOG_DEBUG(
+        LOG_CORE, "%{public}" PRId32 "event exceed %{public}" PRId32 "day", gpuSubhealthEventNum, gpuSubhealthEventDay);
     return false;
 }
 
@@ -210,11 +205,10 @@ void SyncFenceTracker::ReportEventGpuSubhealth(int32_t duration)
         handler_->PostTask([this, duration]() {
             RS_TRACE_NAME_FMT("report GPU_SUBHEALTH_MONITORING");
             auto reportName = "GPU_SUBHEALTH_MONITORING";
-            HILOG_DEBUG(LOG_CORE, "report GPU_SUBHEALTH_MONITORING. duration : %{public}"
-                PRId32, duration);
+            HILOG_DEBUG(LOG_CORE, "report GPU_SUBHEALTH_MONITORING. duration : %{public}" PRId32, duration);
             HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
-                OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, "WAIT_ACQUIRE_FENCE_TIME",
-                duration, "FRAME_RATE", GetFrameRate());
+                OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, "WAIT_ACQUIRE_FENCE_TIME", duration, "FRAME_RATE",
+                GetFrameRate());
         });
     }
 }
@@ -227,14 +221,14 @@ void SyncFenceTracker::Loop(const sptr<SyncFence>& fence, bool traceTag)
         RS_TRACE_NAME_FMT("Waiting for %s %d", threadName_.c_str(), fenceIndex);
         int32_t result = 0;
         if (isGpuFence_ && traceTag) {
-            int32_t startTimestamp = static_cast<int32_t>(
-                std::chrono::duration_cast<std::chrono::milliseconds>(
-                std::chrono::steady_clock::now().time_since_epoch()).count());
+            int32_t startTimestamp = static_cast<int32_t>(std::chrono::duration_cast<std::chrono::milliseconds>(
+                std::chrono::steady_clock::now().time_since_epoch())
+                                                              .count());
             UpdateFrameQueue(startTimestamp);
             result = WaitFence(fence);
-            int32_t endTimestamp = static_cast<int32_t>(
-                std::chrono::duration_cast<std::chrono::milliseconds>(
-                std::chrono::steady_clock::now().time_since_epoch()).count());
+            int32_t endTimestamp = static_cast<int32_t>(std::chrono::duration_cast<std::chrono::milliseconds>(
+                std::chrono::steady_clock::now().time_since_epoch())
+                                                            .count());
             int32_t duration = endTimestamp - startTimestamp;
             HILOG_DEBUG(LOG_CORE, "Waiting for Acquire Fence: %{public}" PRId32 "ms", duration);
             if (duration > GPU_SUBHEALTH_EVENT_THRESHOLD && CheckGpuSubhealthEventLimit()) {
@@ -266,9 +260,8 @@ int32_t SyncFenceTracker::WaitFence(const sptr<SyncFence>& fence)
 void SyncFenceTracker::SetBlurSize(int32_t blurSize)
 {
     if (handler_) {
-        handler_->PostTask([blurSize]() {
-            Rosen::FrameSched::GetInstance().SetFrameParam(FRAME_SET_BLUR_SIZE_ID, 0, 0, blurSize);
-        });
+        handler_->PostTask(
+            [blurSize]() { Rosen::FrameSched::GetInstance().SetFrameParam(FRAME_SET_BLUR_SIZE_ID, 0, 0, blurSize); });
     }
 }
 

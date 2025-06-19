@@ -20,9 +20,7 @@
 namespace OHOS {
 namespace Rosen {
 namespace AdapterTxt {
-RunImpl::RunImpl(std::unique_ptr<SPText::Run> run): run_(std::move(run))
-{
-}
+RunImpl::RunImpl(std::unique_ptr<SPText::Run> run) : run_(std::move(run)) {}
 
 Drawing::Font RunImpl::GetFont() const
 {
@@ -64,7 +62,7 @@ std::vector<Drawing::Point> RunImpl::GetOffsets()
     return run_->GetOffsets();
 }
 
-void RunImpl::Paint(Drawing::Canvas *canvas, double x, double y)
+void RunImpl::Paint(Drawing::Canvas* canvas, double x, double y)
 {
     if (!run_) {
         return;

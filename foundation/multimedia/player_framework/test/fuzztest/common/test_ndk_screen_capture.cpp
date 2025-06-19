@@ -21,26 +21,22 @@ using namespace std;
 using namespace OHOS;
 using namespace OHOS::Media;
 
-void TestScreenCaptureNdkCallback::OnError(OH_AVScreenCapture *screenCapture, int32_t errorCode)
+void TestScreenCaptureNdkCallback::OnError(OH_AVScreenCapture* screenCapture, int32_t errorCode)
 {
     cout << "Error received, errorCode: " << errorCode << endl;
 }
 
-void TestScreenCaptureNdkCallback::OnAudioBufferAvailable(OH_AVScreenCapture *screenCapture, bool isReady,
-    OH_AudioCaptureSourceType type)
+void TestScreenCaptureNdkCallback::OnAudioBufferAvailable(
+    OH_AVScreenCapture* screenCapture, bool isReady, OH_AudioCaptureSourceType type)
 {
     cout << "OnAudioBufferAvailable received: " << isReady << ", AudioCaptureSourceType: " << type << endl;
 }
 
-void TestScreenCaptureNdkCallback::OnVideoBufferAvailable(OH_AVScreenCapture *screenCapture, bool isReady)
+void TestScreenCaptureNdkCallback::OnVideoBufferAvailable(OH_AVScreenCapture* screenCapture, bool isReady)
 {
     cout << "OnVideoBufferAvailable received: " << isReady << endl;
 }
 
-TestNdkScreenCapture::TestNdkScreenCapture()
-{
-}
+TestNdkScreenCapture::TestNdkScreenCapture() {}
 
-TestNdkScreenCapture::~TestNdkScreenCapture()
-{
-}
+TestNdkScreenCapture::~TestNdkScreenCapture() {}

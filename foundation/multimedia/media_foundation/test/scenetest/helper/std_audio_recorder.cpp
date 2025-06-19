@@ -39,9 +39,7 @@ public:
         MEDIA_LOG_I("player_framework recorder error : " PUBLIC_LOG_D32, errorCode);
     }
 
-    void OnInfo(InfoType type, int32_t extra) override
-    {
-    }
+    void OnInfo(InfoType type, int32_t extra) override {}
 };
 
 class TestRecorderImpl : public TestRecorder {
@@ -55,6 +53,7 @@ public:
     int32_t Stop() override;
     int32_t Reset() override;
     int32_t Release() override;
+
 private:
     std::unique_ptr<IRecorderEngine> recorder_;
 };
@@ -79,10 +78,10 @@ int32_t TestRecorderImpl::Configure(const AudioRecordSource& recordSource)
     OHOS::AudioStandard::AudioCaptureCreator::GetInstance().SetPcmPath(recordSource.pcmPath_);
     recorder_->SetAudioSource(recordSource.sourceType_, audioSourceId);
     recorder_->SetOutputFormat(recordSource.outputFormat_);
-    auto audSampleRate = AudSampleRate {recordSource.sampleRate_};
-    auto audChannel = AudChannel {recordSource.channel_};
-    auto audBitRate = AudBitRate {recordSource.bitRate_};
-    auto auEncoder = AudEnc {recordSource.encodeType_};
+    auto audSampleRate = AudSampleRate { recordSource.sampleRate_ };
+    auto audChannel = AudChannel { recordSource.channel_ };
+    auto audBitRate = AudBitRate { recordSource.bitRate_ };
+    auto auEncoder = AudEnc { recordSource.encodeType_ };
 
     FALSE_RETURN_V((recorder_->Configure(audioSourceId, audSampleRate)) == 0, ERR_INVALID_VALUE);
     FALSE_RETURN_V((recorder_->Configure(audioSourceId, audChannel)) == 0, ERR_INVALID_VALUE);
@@ -90,10 +89,10 @@ int32_t TestRecorderImpl::Configure(const AudioRecordSource& recordSource)
     FALSE_RETURN_V((recorder_->Configure(audioSourceId, auEncoder)) == 0, ERR_INVALID_VALUE);
 
     if (recordSource.isFD_) {
-        auto outFileFD = OutFd {recordSource.outFD_};
+        auto outFileFD = OutFd { recordSource.outFD_ };
         return recorder_->Configure(DUMMY_SOURCE_ID, outFileFD);
     } else {
-        auto outFilePath = OutFilePath {TestRecorder::GetOutputDir()};
+        auto outFilePath = OutFilePath { TestRecorder::GetOutputDir() };
         return recorder_->Configure(DUMMY_SOURCE_ID, outFilePath); // result record file name
     }
 
@@ -135,5 +134,5 @@ int32_t TestRecorderImpl::Release()
     recorder_ = nullptr;
     return 0;
 }
-}
+} // namespace OHOS::Media::Test
 #endif

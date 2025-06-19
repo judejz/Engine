@@ -37,11 +37,7 @@ public:
     static constexpr Duration INVALID_DELAY = std::chrono::seconds(0);
     static constexpr TaskId INVALID_TASK_ID = static_cast<uint64_t>(0l);
 
-    enum Status {
-        RUNNING,
-        IS_STOPPING,
-        STOPPED
-    };
+    enum Status { RUNNING, IS_STOPPING, STOPPED };
     struct InnerTask {
         std::function<void()> exec = []() {};
         Duration interval = INVALID_INTERVAL;
@@ -55,7 +51,7 @@ public:
         }
     };
 
-    Executor(const std::string &name)
+    Executor(const std::string& name)
         : thread_([this, name] {
               auto realName = std::string("task_queue_") + name;
               PthreadSetNameNp(realName);
@@ -76,7 +72,7 @@ public:
         thread_.detach();
     }
 
-    void Bind(PriorityQueue<InnerTask, Time, TaskId> *queue, std::function<bool(std::shared_ptr<Executor>)> idle,
+    void Bind(PriorityQueue<InnerTask, Time, TaskId>* queue, std::function<bool(std::shared_ptr<Executor>)> idle,
         std::function<bool(std::shared_ptr<Executor>, bool)> release)
     {
         std::unique_lock<decltype(mutex_)> lock(mutex_);
@@ -102,9 +98,7 @@ private:
         std::unique_lock<decltype(mutex_)> lock(mutex_);
         do {
             do {
-                condition_.wait(lock, [this] {
-                    return running_ == IS_STOPPING || waits_ != nullptr;
-                });
+                condition_.wait(lock, [this] { return running_ == IS_STOPPING || waits_ != nullptr; });
                 while (running_ == RUNNING && waits_ != nullptr && waits_->Size() > 0) {
                     auto currentTask = waits_->Pop();
                     lock.unlock();
@@ -116,10 +110,8 @@ private:
                     continue;
                 }
                 waits_ = nullptr;
-            } while (running_ == RUNNING &&
-                     condition_.wait_until(lock, std::chrono::steady_clock::now() + TIME_OUT, [this]() {
-                         return waits_ != nullptr;
-                     }));
+            } while (running_ == RUNNING && condition_.wait_until(lock, std::chrono::steady_clock::now() + TIME_OUT,
+                                                [this]() { return waits_ != nullptr; }));
         } while (!release_(self_, running_ == IS_STOPPING));
         running_ = STOPPED;
         cond_.notify_all();
@@ -130,7 +122,7 @@ private:
     std::condition_variable condition_;
     std::condition_variable cond_;
     std::shared_ptr<Executor> self_;
-    PriorityQueue<InnerTask, Time, TaskId> *waits_ = nullptr;
+    PriorityQueue<InnerTask, Time, TaskId>* waits_ = nullptr;
     std::function<bool(std::shared_ptr<Executor>)> idle_;
     std::function<bool(std::shared_ptr<Executor>, bool)> release_;
     std::thread thread_;

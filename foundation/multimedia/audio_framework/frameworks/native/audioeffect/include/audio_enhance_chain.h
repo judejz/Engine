@@ -26,11 +26,11 @@ namespace OHOS {
 namespace AudioStandard {
 
 struct EnhanceBuffer {
-    std::vector<uint8_t> ecBuffer;  // voip: ref data = mic data * 2
-    std::vector<uint8_t> micBufferIn; // mic data input
+    std::vector<uint8_t> ecBuffer;     // voip: ref data = mic data * 2
+    std::vector<uint8_t> micBufferIn;  // mic data input
     std::vector<uint8_t> micBufferOut; // mic data output
-    uint32_t length;  // mic length
-    uint32_t lengthEc;  // EC length
+    uint32_t length;                   // mic length
+    uint32_t lengthEc;                 // EC length
 };
 
 struct AlgoAttr {
@@ -50,11 +50,11 @@ struct AlgoConfig {
 
 class AudioEnhanceChain {
 public:
-    AudioEnhanceChain(const std::string &scene, const std::string &mode);
+    AudioEnhanceChain(const std::string& scene, const std::string& mode);
     ~AudioEnhanceChain();
-    void AddEnhanceHandle(AudioEffectHandle handle, AudioEffectLibrary *libHandle);
+    void AddEnhanceHandle(AudioEffectHandle handle, AudioEffectLibrary* libHandle);
     bool IsEmptyEnhanceHandles();
-    void GetAlgoConfig(AudioBufferConfig &algoConfig);
+    void GetAlgoConfig(AudioBufferConfig& algoConfig);
     uint32_t GetAlgoBufferSize();
     uint32_t GetAlgoBufferSizeEc();
 
@@ -72,6 +72,6 @@ private:
     std::vector<AudioEffectLibrary*> enhanceLibHandles_;
 };
 
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // AUDIO_ENHANCE_CHAIN_H

@@ -32,9 +32,9 @@ inline long long TmToNs(struct timespec tm)
 
 inline struct timespec NsToTm(long long ns)
 {
-    return {ns / std::giga::num, static_cast<long>(ns % std::giga::num)};
+    return { ns / std::giga::num, static_cast<long>(ns % std::giga::num) };
 }
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -94,11 +94,10 @@ void ConditionVariable::Wait(AutoLock& lock, std::function<bool()> pred) noexcep
 
 bool ConditionVariable::WaitFor(AutoLock& lock, int timeoutMs)
 {
-    FALSE_RETURN_V_MSG_E(timeoutMs >= 0,
-        false, "ConditionVariable WaitUntil invalid timeoutMs: " PUBLIC_LOG_D32, timeoutMs);
-    FALSE_RETURN_V_MSG_E(condInited_,
-        false, "WaitFor uninitialized pthread cond");
-    struct timespec timeout = {0, 0};
+    FALSE_RETURN_V_MSG_E(
+        timeoutMs >= 0, false, "ConditionVariable WaitUntil invalid timeoutMs: " PUBLIC_LOG_D32, timeoutMs);
+    FALSE_RETURN_V_MSG_E(condInited_, false, "WaitFor uninitialized pthread cond");
+    struct timespec timeout = { 0, 0 };
 #ifdef USING_CLOCK_REALTIME
     clock_gettime(CLOCK_REALTIME, &timeout);
 #else
@@ -110,11 +109,10 @@ bool ConditionVariable::WaitFor(AutoLock& lock, int timeoutMs)
 
 bool ConditionVariable::WaitFor(AutoLock& lock, int timeoutMs, std::function<bool()> pred)
 {
-    FALSE_RETURN_V_MSG_E(timeoutMs >= 0,
-        false, "ConditionVariable WaitUntil invalid timeoutMs: " PUBLIC_LOG_D32, timeoutMs);
-    FALSE_RETURN_V_MSG_E(condInited_,
-        false, "WaitFor uninitialized pthread cond");
-    struct timespec timeout = {0, 0};
+    FALSE_RETURN_V_MSG_E(
+        timeoutMs >= 0, false, "ConditionVariable WaitUntil invalid timeoutMs: " PUBLIC_LOG_D32, timeoutMs);
+    FALSE_RETURN_V_MSG_E(condInited_, false, "WaitFor uninitialized pthread cond");
+    struct timespec timeout = { 0, 0 };
 #ifdef USING_CLOCK_REALTIME
     clock_gettime(CLOCK_REALTIME, &timeout);
 #else

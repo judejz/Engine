@@ -23,10 +23,10 @@
 namespace OHOS::NetStack::HttpOverCurl {
 
 struct RequestInfo {
-    CURL *easyHandle;
+    CURL* easyHandle;
     TransferStartedCallback startedCallback;
     TransferDoneCallback doneCallback;
-    void *opaqueData;
+    void* opaqueData;
 };
 
 } // namespace OHOS::NetStack::HttpOverCurl

@@ -38,13 +38,9 @@ public:
 
 void NetCapsTest::SetUpTestCase()
 {
-    std::set<NetCap> caps = {NetCap::NET_CAPABILITY_MMS,
-                             NetCap::NET_CAPABILITY_NOT_METERED,
-                             NetCap::NET_CAPABILITY_INTERNET,
-                             NetCap::NET_CAPABILITY_VALIDATED,
-                             NetCap::NET_CAPABILITY_PORTAL,
-                             NetCap::NET_CAPABILITY_INTERNAL_DEFAULT,
-                             NetCap::NET_CAPABILITY_END};
+    std::set<NetCap> caps = { NetCap::NET_CAPABILITY_MMS, NetCap::NET_CAPABILITY_NOT_METERED,
+        NetCap::NET_CAPABILITY_INTERNET, NetCap::NET_CAPABILITY_VALIDATED, NetCap::NET_CAPABILITY_PORTAL,
+        NetCap::NET_CAPABILITY_INTERNAL_DEFAULT, NetCap::NET_CAPABILITY_END };
     instance_ = std::make_unique<NetCaps>(caps);
 }
 
@@ -62,14 +58,9 @@ HWTEST_F(NetCapsTest, ConstructorTest001, TestSize.Level1)
 
 HWTEST_F(NetCapsTest, ConstructorTest002, TestSize.Level1)
 {
-    std::set<NetCap> caps = {NetCap::NET_CAPABILITY_MMS,
-                             NetCap::NET_CAPABILITY_NOT_METERED,
-                             NetCap::NET_CAPABILITY_INTERNET,
-                             NetCap::NET_CAPABILITY_NOT_VPN,
-                             NetCap::NET_CAPABILITY_VALIDATED,
-                             NetCap::NET_CAPABILITY_PORTAL,
-                             NetCap::NET_CAPABILITY_INTERNAL_DEFAULT,
-                             NetCap::NET_CAPABILITY_END};
+    std::set<NetCap> caps = { NetCap::NET_CAPABILITY_MMS, NetCap::NET_CAPABILITY_NOT_METERED,
+        NetCap::NET_CAPABILITY_INTERNET, NetCap::NET_CAPABILITY_NOT_VPN, NetCap::NET_CAPABILITY_VALIDATED,
+        NetCap::NET_CAPABILITY_PORTAL, NetCap::NET_CAPABILITY_INTERNAL_DEFAULT, NetCap::NET_CAPABILITY_END };
     std::unique_ptr<NetCaps> netCaps = std::make_unique<NetCaps>(caps);
     EXPECT_NE(netCaps, nullptr);
 }
@@ -134,14 +125,14 @@ HWTEST_F(NetCapsTest, HasNetCapsTest001, TestSize.Level1)
 
 HWTEST_F(NetCapsTest, HasNetCapsTest002, TestSize.Level1)
 {
-    std::set<NetCap> caps = {NetCap::NET_CAPABILITY_NOT_VPN};
+    std::set<NetCap> caps = { NetCap::NET_CAPABILITY_NOT_VPN };
     auto result = instance_->HasNetCaps(caps);
     EXPECT_FALSE(result);
 }
 
 HWTEST_F(NetCapsTest, HasNetCapsTest003, TestSize.Level1)
 {
-    std::set<NetCap> caps = {NetCap::NET_CAPABILITY_INTERNAL_DEFAULT};
+    std::set<NetCap> caps = { NetCap::NET_CAPABILITY_INTERNAL_DEFAULT };
     auto result = instance_->HasNetCaps(caps);
     EXPECT_TRUE(result);
 }

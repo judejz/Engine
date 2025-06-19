@@ -23,7 +23,6 @@
 #include "core/components_ng/pattern/picker/datepicker_row_layout_property.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-
 namespace OHOS::Ace::NG {
 
 namespace {
@@ -58,8 +57,8 @@ CanvasDrawFunction DatePickerPaintMethod::GetForegroundDrawFunction(PaintWrapper
     return [weak = WeakClaim(this), dividerLineWidth = DIVIDER_LINE_WIDTH, layoutProperty, frameRect, dividerSpacing,
                dividerColor, enabled = enabled_, pattern = pattern_](RSCanvas& canvas) {
         PaddingPropertyF padding = layoutProperty->CreatePaddingAndBorder();
-        RectF contentRect = { padding.left.value_or(0), padding.top.value_or(0),
-            frameRect.Width() - padding.Width(), frameRect.Height() - padding.Height() };
+        RectF contentRect = { padding.left.value_or(0), padding.top.value_or(0), frameRect.Width() - padding.Width(),
+            frameRect.Height() - padding.Height() };
         if (contentRect.Height() >= dividerSpacing) {
             DividerPainter dividerPainter(dividerLineWidth, contentRect.Width(), false, dividerColor, LineCap::SQUARE);
             double upperLine = (contentRect.Height() - dividerSpacing) / 2.0 + contentRect.GetY();

@@ -53,7 +53,7 @@ public:
      * After this interface called, the engine will not accept any source setting interface call.
      * Return MSERR_OK indicates success, or others indicate failed.
      */
-    virtual int32_t SetInputFile(const std::string &url) = 0;
+    virtual int32_t SetInputFile(const std::string& url) = 0;
 
     /**
      * Sets the output file. The function must be called before Prepare.
@@ -73,7 +73,7 @@ public:
      * Register a transCodering observer.
      * Return MSERR_OK indicates success, or others indicate failed.
      */
-    virtual int32_t SetObs(const std::weak_ptr<ITransCoderEngineObs> &obs) = 0;
+    virtual int32_t SetObs(const std::weak_ptr<ITransCoderEngineObs>& obs) = 0;
 
     /**
      * Configure static transCoder parameters before calling the Prepare interface. The interface must be called after
@@ -81,7 +81,7 @@ public:
      * or SetAudioSource. Use the DUMMY_SOURCE_ID  to configure the source-independent parameters.
      * Return MSERR_OK indicates success, or others indicate failed.
      */
-    virtual int32_t Configure(const TransCoderParam &recParam) = 0;
+    virtual int32_t Configure(const TransCoderParam& recParam) = 0;
 
     /**
      * Prepares for transCodering. This function must be called before Start. Ensure all required transCoder parameter
@@ -119,13 +119,13 @@ public:
      * Get current transcodering time.
      * Return MSERR_OK indicates success, or others indicate failed.
      */
-    virtual int32_t GetCurrentTime(int32_t &currentTime) = 0;
+    virtual int32_t GetCurrentTime(int32_t& currentTime) = 0;
 
     /**
      * Get the input file duration.
      * Return MSERR_OK indicates success, or others indicate failed.
      */
-    virtual int32_t GetDuration(int32_t &duration) = 0;
+    virtual int32_t GetDuration(int32_t& duration) = 0;
 };
 } // namespace Media
 } // namespace OHOS

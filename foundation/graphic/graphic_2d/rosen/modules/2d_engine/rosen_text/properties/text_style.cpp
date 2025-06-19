@@ -38,11 +38,8 @@ std::string FontFeatures::GetFeatureSettings() const
 }
 
 TextShadow::TextShadow(OHOS::Rosen::Drawing::Color color, OHOS::Rosen::Drawing::Point offset, double blurRadius)
-    : color_(color),
-    offset_(offset),
-    blurRadius_(blurRadius)
-{
-}
+    : color_(color), offset_(offset), blurRadius_(blurRadius)
+{}
 
 bool TextShadow::operator==(const TextShadow& rhs) const
 {
@@ -52,14 +49,14 @@ bool TextShadow::operator==(const TextShadow& rhs) const
     return true;
 }
 
-bool TextShadow::operator != (const TextShadow& rhs) const
+bool TextShadow::operator!=(const TextShadow& rhs) const
 {
     return !(*this == rhs);
 }
 
 bool TextShadow::hasShadow() const
 {
-    if (offset_.GetX()  != 0.0 || offset_.GetY() != 0.0 || blurRadius_ != 0.0) {
+    if (offset_.GetX() != 0.0 || offset_.GetY() != 0.0 || blurRadius_ != 0.0) {
         return true;
     }
     return false;

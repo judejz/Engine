@@ -30,22 +30,22 @@ using namespace std;
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    constexpr int32_t FIVE_SEC = 5;
-    constexpr int32_t MIN_NO_OF_ARGS = 3;
-    constexpr int32_t ARG_INDEX_1 = 1;
-    constexpr int32_t ARG_INDEX_2 = 2;
-    constexpr int32_t ARG_INDEX_3 = 3;
-    constexpr int32_t ARG_INDEX_4 = 4;
-    constexpr int32_t NUM_BASE = 10;
-    
-    constexpr int32_t SAMPLE_FORMAT_U8 = 8;
-    constexpr int32_t SAMPLE_FORMAT_S16LE = 16;
-    constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
-    constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
-}
+constexpr int32_t FIVE_SEC = 5;
+constexpr int32_t MIN_NO_OF_ARGS = 3;
+constexpr int32_t ARG_INDEX_1 = 1;
+constexpr int32_t ARG_INDEX_2 = 2;
+constexpr int32_t ARG_INDEX_3 = 3;
+constexpr int32_t ARG_INDEX_4 = 4;
+constexpr int32_t NUM_BASE = 10;
 
-void AudioRendererCallbackTestImpl::OnStateChange(const RendererState state,
-    const StateChangeCmdType __attribute__((unused)) cmdType)
+constexpr int32_t SAMPLE_FORMAT_U8 = 8;
+constexpr int32_t SAMPLE_FORMAT_S16LE = 16;
+constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
+constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
+} // namespace
+
+void AudioRendererCallbackTestImpl::OnStateChange(
+    const RendererState state, const StateChangeCmdType __attribute__((unused)) cmdType)
 {
     AUDIO_DEBUG_LOG("AudioRendererCallbackTestImpl:: OnStateChange");
 
@@ -71,7 +71,7 @@ void AudioRendererCallbackTestImpl::OnStateChange(const RendererState state,
     }
 }
 
-void AudioRendererCallbackTestImpl::OnInterrupt(const InterruptEvent &interruptEvent)
+void AudioRendererCallbackTestImpl::OnInterrupt(const InterruptEvent& interruptEvent)
 {
     AUDIO_DEBUG_LOG("InterruptMultiRendererTest:  OnInterrupt");
     AUDIO_DEBUG_LOG("InterruptMultiRendererTest: interrupt hintType: %{public}d", interruptEvent.hintType);
@@ -96,7 +96,7 @@ void AudioRendererCallbackTestImpl::OnInterrupt(const InterruptEvent &interruptE
                 AUDIO_ERR_LOG("InterruptMultiRendererTest: OnInterrupt NOT A VALID force HINT");
                 break;
         }
-    } else if  (interruptEvent.forceType == INTERRUPT_SHARE) {
+    } else if (interruptEvent.forceType == INTERRUPT_SHARE) {
         switch (interruptEvent.hintType) {
             case INTERRUPT_HINT_PAUSE:
                 AUDIO_DEBUG_LOG("InterruptMultiRendererTest: SharePause Hint received, Do pause if required");
@@ -112,8 +112,8 @@ void AudioRendererCallbackTestImpl::OnInterrupt(const InterruptEvent &interruptE
     }
 }
 
-void InterruptMultiRendererTest::WriteBuffer(AudioRenderer* audioRenderer, FILE* wavFile,
-                                             const shared_ptr<AudioRendererCallbackTestImpl> &cb) const
+void InterruptMultiRendererTest::WriteBuffer(
+    AudioRenderer* audioRenderer, FILE* wavFile, const shared_ptr<AudioRendererCallbackTestImpl>& cb) const
 {
     size_t bufferLen = 4096;
     audioRenderer->GetBufferSize(bufferLen);
@@ -131,14 +131,12 @@ void InterruptMultiRendererTest::WriteBuffer(AudioRenderer* audioRenderer, FILE*
             }
         }
 
-        while (!feof(wavFile) &&
-               !cb->isRendererPaused_ && !cb->isRendererStopped_ && !cb->isStopInProgress_) {
+        while (!feof(wavFile) && !cb->isRendererPaused_ && !cb->isRendererStopped_ && !cb->isStopInProgress_) {
             bytesToWrite = fread(buffer.get(), 1, bufferLen, wavFile);
             bytesWritten = 0;
 
             while ((bytesWritten < bytesToWrite) && ((bytesToWrite - bytesWritten) > minBytes)) {
-                int32_t retBytes = audioRenderer->Write(buffer.get() + bytesWritten,
-                                                        bytesToWrite - bytesWritten);
+                int32_t retBytes = audioRenderer->Write(buffer.get() + bytesWritten, bytesToWrite - bytesWritten);
                 if (retBytes < 0) {
                     AUDIO_ERR_LOG("InterruptMultiRendererTest: Error occurred in writing buffer: %{public}d", retBytes);
                     if (audioRenderer->GetStatus() == RENDERER_PAUSED) {
@@ -171,7 +169,7 @@ void InterruptMultiRendererTest::WriteBuffer(AudioRenderer* audioRenderer, FILE*
     }
 }
 
-bool InterruptMultiRendererTest::StartRender(const unique_ptr<AudioRenderer> &audioRenderer) const
+bool InterruptMultiRendererTest::StartRender(const unique_ptr<AudioRenderer>& audioRenderer) const
 {
     AUDIO_INFO_LOG("InterruptMultiRendererTest: Starting renderer");
     if (!audioRenderer->Start()) {
@@ -201,7 +199,7 @@ AudioSampleFormat InterruptMultiRendererTest::GetSampleFormat(int32_t wavSampleF
     }
 }
 
-bool InterruptMultiRendererTest::InitRender(const unique_ptr<AudioRenderer> &audioRenderer, FILE* &wavFile) const
+bool InterruptMultiRendererTest::InitRender(const unique_ptr<AudioRenderer>& audioRenderer, FILE*& wavFile) const
 {
     wav_hdr wavHeader;
     size_t headerSize = sizeof(wav_hdr);
@@ -229,7 +227,7 @@ bool InterruptMultiRendererTest::InitRender(const unique_ptr<AudioRenderer> &aud
     return true;
 }
 
-int32_t InterruptMultiRendererTest::ValidateFile(char *filePath, char path[]) const
+int32_t InterruptMultiRendererTest::ValidateFile(char* filePath, char path[]) const
 {
     if ((strlen(filePath) > PATH_MAX) || (realpath(filePath, path) == nullptr)) {
         AUDIO_ERR_LOG("InterruptMultiRendererTest: Invalid input filepath");
@@ -239,14 +237,14 @@ int32_t InterruptMultiRendererTest::ValidateFile(char *filePath, char path[]) co
     return 0;
 }
 
-int32_t InterruptMultiRendererTest::TestPlayback(int argc, char *argv[]) const
+int32_t InterruptMultiRendererTest::TestPlayback(int argc, char* argv[]) const
 {
-    char *file1Path = argv[ARG_INDEX_1];
-    char path1[PATH_MAX + 1] = {0x00};
-    char *file2Path = argv[ARG_INDEX_2];
-    char path2[PATH_MAX + 1] = {0x00};
-    FILE *wavFile1 = nullptr;
-    FILE *wavFile2 = nullptr;
+    char* file1Path = argv[ARG_INDEX_1];
+    char path1[PATH_MAX + 1] = { 0x00 };
+    char* file2Path = argv[ARG_INDEX_2];
+    char path2[PATH_MAX + 1] = { 0x00 };
+    FILE* wavFile1 = nullptr;
+    FILE* wavFile2 = nullptr;
 
     if (!ValidateFile(file1Path, path1)) {
         wavFile1 = fopen(path1, "rb");
@@ -289,8 +287,8 @@ int32_t InterruptMultiRendererTest::TestPlayback(int argc, char *argv[]) const
         std::static_pointer_cast<AudioRendererCallbackTestImpl>(cb1);
     unique_ptr<thread> writeThread1 = nullptr;
     if (audioRenderer1->GetStatus() == RENDERER_PREPARED && StartRender(audioRenderer1)) {
-        writeThread1 = make_unique<thread>(&InterruptMultiRendererTest::WriteBuffer, this,
-                                           audioRenderer1.get(), wavFile1, cb1Impl);
+        writeThread1 = make_unique<thread>(
+            &InterruptMultiRendererTest::WriteBuffer, this, audioRenderer1.get(), wavFile1, cb1Impl);
         this_thread::sleep_for(chrono::seconds(FIVE_SEC));
     }
 
@@ -298,8 +296,8 @@ int32_t InterruptMultiRendererTest::TestPlayback(int argc, char *argv[]) const
         std::static_pointer_cast<AudioRendererCallbackTestImpl>(cb2);
     unique_ptr<thread> writeThread2 = nullptr;
     if (audioRenderer2->GetStatus() == RENDERER_PREPARED && StartRender(audioRenderer2)) {
-        writeThread2 = make_unique<thread>(&InterruptMultiRendererTest::WriteBuffer, this,
-                                           audioRenderer2.get(), wavFile2, cb2Impl);
+        writeThread2 = make_unique<thread>(
+            &InterruptMultiRendererTest::WriteBuffer, this, audioRenderer2.get(), wavFile2, cb2Impl);
     }
 
     if (writeThread1 && writeThread1->joinable()) {
@@ -319,7 +317,7 @@ int32_t InterruptMultiRendererTest::TestPlayback(int argc, char *argv[]) const
 using namespace OHOS;
 using namespace OHOS::AudioStandard;
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     AUDIO_INFO_LOG("InterruptMultiRendererTest: Render test in");
 

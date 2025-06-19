@@ -24,32 +24,29 @@
 #include "sqlite_single_ver_continue_token.h"
 
 namespace DistributedDB {
-SqliteCloudKvStore::SqliteCloudKvStore(KvStorageHandle *handle)
-    : storageHandle_(handle), transactionHandle_(nullptr)
-{
-}
+SqliteCloudKvStore::SqliteCloudKvStore(KvStorageHandle* handle) : storageHandle_(handle), transactionHandle_(nullptr) {}
 
-int SqliteCloudKvStore::GetMetaData(const Key &key, Value &value) const
+int SqliteCloudKvStore::GetMetaData(const Key& key, Value& value) const
 {
     return storageHandle_->GetMetaData(key, value);
 }
 
-int SqliteCloudKvStore::PutMetaData(const Key &key, const Value &value)
+int SqliteCloudKvStore::PutMetaData(const Key& key, const Value& value)
 {
     return storageHandle_->PutMetaData(key, value, false);
 }
 
-int SqliteCloudKvStore::ChkSchema(const TableName &tableName)
+int SqliteCloudKvStore::ChkSchema(const TableName& tableName)
 {
     return E_OK;
 }
 
-int SqliteCloudKvStore::SetCloudDbSchema(const DataBaseSchema &schema)
+int SqliteCloudKvStore::SetCloudDbSchema(const DataBaseSchema& schema)
 {
     return E_OK;
 }
 
-int SqliteCloudKvStore::SetCloudDbSchema(const std::map<std::string, DataBaseSchema> &schema)
+int SqliteCloudKvStore::SetCloudDbSchema(const std::map<std::string, DataBaseSchema>& schema)
 {
     std::lock_guard<std::mutex> autoLock(schemaMutex_);
     if (!CheckSchema(schema)) {
@@ -59,24 +56,22 @@ int SqliteCloudKvStore::SetCloudDbSchema(const std::map<std::string, DataBaseSch
     return E_OK;
 }
 
-int SqliteCloudKvStore::GetCloudDbSchema(std::shared_ptr<DataBaseSchema> &cloudSchema)
+int SqliteCloudKvStore::GetCloudDbSchema(std::shared_ptr<DataBaseSchema>& cloudSchema)
 {
     std::lock_guard<std::mutex> autoLock(schemaMutex_);
     cloudSchema = std::make_shared<DataBaseSchema>(schema_[user_]);
     return E_OK;
 }
 
-int SqliteCloudKvStore::GetCloudTableSchema(const TableName &tableName,
-    TableSchema &tableSchema)
+int SqliteCloudKvStore::GetCloudTableSchema(const TableName& tableName, TableSchema& tableSchema)
 {
     std::lock_guard<std::mutex> autoLock(schemaMutex_);
     if (schema_.find(user_) == schema_.end()) {
         LOGE("[SqliteCloudKvStore] not set cloud schema");
         return -E_NOT_FOUND;
     }
-    auto it = std::find_if(schema_[user_].tables.begin(), schema_[user_].tables.end(), [&](const auto &table) {
-        return table.name == tableName;
-    });
+    auto it = std::find_if(schema_[user_].tables.begin(), schema_[user_].tables.end(),
+        [&](const auto& table) { return table.name == tableName; });
     if (it != schema_[user_].tables.end()) {
         tableSchema = *it;
         return E_OK;
@@ -111,7 +106,7 @@ int SqliteCloudKvStore::StartTransaction(TransactType type)
 
 int SqliteCloudKvStore::Commit()
 {
-    SQLiteSingleVerStorageExecutor *handle;
+    SQLiteSingleVerStorageExecutor* handle;
     {
         std::lock_guard<std::mutex> autoLock(transactionMutex_);
         if (transactionHandle_ == nullptr) {
@@ -129,7 +124,7 @@ int SqliteCloudKvStore::Commit()
 
 int SqliteCloudKvStore::Rollback()
 {
-    SQLiteSingleVerStorageExecutor *handle;
+    SQLiteSingleVerStorageExecutor* handle;
     {
         std::lock_guard<std::mutex> autoLock(transactionMutex_);
         if (transactionHandle_ == nullptr) {
@@ -145,9 +140,8 @@ int SqliteCloudKvStore::Rollback()
     return errCode;
 }
 
-int SqliteCloudKvStore::GetUploadCount([[gnu::unused]] const QuerySyncObject &query,
-    const Timestamp &timestamp, bool isCloudForcePush, [[gnu::unused]] bool isCompensatedTask,
-    int64_t &count)
+int SqliteCloudKvStore::GetUploadCount([[gnu::unused]] const QuerySyncObject& query, const Timestamp& timestamp,
+    bool isCloudForcePush, [[gnu::unused]] bool isCompensatedTask, int64_t& count)
 {
     auto [db, isMemory] = GetTransactionDbHandleAndMemoryStatus();
     if (db == nullptr) {
@@ -155,14 +149,13 @@ int SqliteCloudKvStore::GetUploadCount([[gnu::unused]] const QuerySyncObject &qu
         return -E_INTERNAL_ERROR;
     }
     int errCode = E_OK;
-    std::tie(errCode, count) = SqliteCloudKvExecutorUtils::CountCloudData(db, isMemory, timestamp, user_,
-        isCloudForcePush);
+    std::tie(errCode, count) =
+        SqliteCloudKvExecutorUtils::CountCloudData(db, isMemory, timestamp, user_, isCloudForcePush);
     return errCode;
 }
 
-int SqliteCloudKvStore::GetAllUploadCount(const QuerySyncObject &query,
-    const std::vector<Timestamp> &timestampVec, bool isCloudForcePush, [[gnu::unused]] bool isCompensatedTask,
-    int64_t &count)
+int SqliteCloudKvStore::GetAllUploadCount(const QuerySyncObject& query, const std::vector<Timestamp>& timestampVec,
+    bool isCloudForcePush, [[gnu::unused]] bool isCompensatedTask, int64_t& count)
 {
     auto [db, isMemory] = GetTransactionDbHandleAndMemoryStatus();
     if (db == nullptr) {
@@ -171,13 +164,13 @@ int SqliteCloudKvStore::GetAllUploadCount(const QuerySyncObject &query,
     }
     int errCode = E_OK;
     QuerySyncObject queryObj = query;
-    std::tie(errCode, count) = SqliteCloudKvExecutorUtils::CountAllCloudData({ db, isMemory }, timestampVec, user_,
-        isCloudForcePush, queryObj);
+    std::tie(errCode, count) = SqliteCloudKvExecutorUtils::CountAllCloudData(
+        { db, isMemory }, timestampVec, user_, isCloudForcePush, queryObj);
     return errCode;
 }
 
-int SqliteCloudKvStore::GetCloudData(const TableSchema &tableSchema, const QuerySyncObject &object,
-    const Timestamp &beginTime, ContinueToken &continueStmtToken, CloudSyncData &cloudDataResult)
+int SqliteCloudKvStore::GetCloudData(const TableSchema& tableSchema, const QuerySyncObject& object,
+    const Timestamp& beginTime, ContinueToken& continueStmtToken, CloudSyncData& cloudDataResult)
 {
     SyncTimeRange timeRange;
     // memory db use watermark
@@ -194,13 +187,13 @@ int SqliteCloudKvStore::GetCloudData(const TableSchema &tableSchema, const Query
     return GetCloudDataNext(continueStmtToken, cloudDataResult);
 }
 
-int SqliteCloudKvStore::GetCloudDataNext(ContinueToken &continueStmtToken, CloudSyncData &cloudDataResult)
+int SqliteCloudKvStore::GetCloudDataNext(ContinueToken& continueStmtToken, CloudSyncData& cloudDataResult)
 {
     if (continueStmtToken == nullptr) {
         LOGE("[SqliteCloudKvStore] token is null");
         return -E_INVALID_ARGS;
     }
-    auto token = static_cast<SQLiteSingleVerContinueToken *>(continueStmtToken);
+    auto token = static_cast<SQLiteSingleVerContinueToken*>(continueStmtToken);
     if (!token->CheckValid()) {
         LOGE("[SqliteCloudKvStore] token is invalid");
         return -E_INVALID_ARGS;
@@ -211,8 +204,8 @@ int SqliteCloudKvStore::GetCloudDataNext(ContinueToken &continueStmtToken, Cloud
         ReleaseCloudDataToken(continueStmtToken);
         return -E_INTERNAL_ERROR;
     }
-    int errCode = SqliteCloudKvExecutorUtils::GetCloudData(GetCloudSyncConfig(), {db, isMemory}, recorder_, *token,
-        cloudDataResult);
+    int errCode = SqliteCloudKvExecutorUtils::GetCloudData(
+        GetCloudSyncConfig(), { db, isMemory }, recorder_, *token, cloudDataResult);
     if (errCode != -E_UNFINISHED) {
         ReleaseCloudDataToken(continueStmtToken);
     } else {
@@ -221,12 +214,12 @@ int SqliteCloudKvStore::GetCloudDataNext(ContinueToken &continueStmtToken, Cloud
     return errCode;
 }
 
-int SqliteCloudKvStore::ReleaseCloudDataToken(ContinueToken &continueStmtToken)
+int SqliteCloudKvStore::ReleaseCloudDataToken(ContinueToken& continueStmtToken)
 {
     if (continueStmtToken == nullptr) {
         return E_OK;
     }
-    auto token = static_cast<SQLiteSingleVerContinueToken *>(continueStmtToken);
+    auto token = static_cast<SQLiteSingleVerContinueToken*>(continueStmtToken);
     if (!token->CheckValid()) {
         return E_OK;
     }
@@ -236,8 +229,8 @@ int SqliteCloudKvStore::ReleaseCloudDataToken(ContinueToken &continueStmtToken)
     return E_OK;
 }
 
-int SqliteCloudKvStore::GetInfoByPrimaryKeyOrGid([[gnu::unused]] const std::string &tableName, const VBucket &vBucket,
-    DataInfoWithLog &dataInfoWithLog, [[gnu::unused]] VBucket &assetInfo)
+int SqliteCloudKvStore::GetInfoByPrimaryKeyOrGid([[gnu::unused]] const std::string& tableName, const VBucket& vBucket,
+    DataInfoWithLog& dataInfoWithLog, [[gnu::unused]] VBucket& assetInfo)
 {
     auto [db, isMemory] = GetTransactionDbHandleAndMemoryStatus();
     if (db == nullptr) {
@@ -249,7 +242,7 @@ int SqliteCloudKvStore::GetInfoByPrimaryKeyOrGid([[gnu::unused]] const std::stri
     return errCode;
 }
 
-int SqliteCloudKvStore::PutCloudSyncData([[gnu::unused]] const std::string &tableName, DownloadData &downloadData)
+int SqliteCloudKvStore::PutCloudSyncData([[gnu::unused]] const std::string& tableName, DownloadData& downloadData)
 {
     auto [db, isMemory] = GetTransactionDbHandleAndMemoryStatus();
     if (db == nullptr) {
@@ -260,8 +253,8 @@ int SqliteCloudKvStore::PutCloudSyncData([[gnu::unused]] const std::string &tabl
     return SqliteCloudKvExecutorUtils::PutCloudData(db, isMemory, downloadData);
 }
 
-int SqliteCloudKvStore::FillCloudLogAndAsset(OpType opType, const CloudSyncData &data, bool fillAsset,
-    bool ignoreEmptyGid)
+int SqliteCloudKvStore::FillCloudLogAndAsset(
+    OpType opType, const CloudSyncData& data, bool fillAsset, bool ignoreEmptyGid)
 {
     auto [errCode, handle] = storageHandle_->GetStorageExecutor(true);
     if (errCode != E_OK) {
@@ -276,9 +269,9 @@ int SqliteCloudKvStore::FillCloudLogAndAsset(OpType opType, const CloudSyncData 
             return errCode;
         }
     }
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     (void)handle->GetDbHandle(db);
-    errCode = SqliteCloudKvExecutorUtils::FillCloudLog({db, ignoreEmptyGid}, opType, data, user_, recorder_);
+    errCode = SqliteCloudKvExecutorUtils::FillCloudLog({ db, ignoreEmptyGid }, opType, data, user_, recorder_);
     int ret = E_OK;
     if (handle->IsMemory()) {
         ret = StartTransaction(TransactType::DEFERRED);
@@ -290,29 +283,31 @@ int SqliteCloudKvStore::FillCloudLogAndAsset(OpType opType, const CloudSyncData 
     return errCode == E_OK ? ret : errCode;
 }
 
-void SqliteCloudKvStore::FilterCloudVersionPrefixKey(std::vector<std::vector<Type>> &changeValList)
+void SqliteCloudKvStore::FilterCloudVersionPrefixKey(std::vector<std::vector<Type>>& changeValList)
 {
     changeValList.erase(std::remove_if(changeValList.begin(), changeValList.end(),
-        [&](const std::vector<Type> &existPkVal) {
-            bool isFilter = false;
-            for (auto type : existPkVal) {
-                std::string prefixKey;
-                int errCode = CloudStorageUtils::GetValueFromOneField(type, prefixKey);
-                if (errCode != E_OK) {
-                    LOGE("[SqliteCloudKvStore] can not get key from changedData, %d", errCode);
-                    break;
-                }
-                isFilter = !prefixKey.empty() && prefixKey.find(CloudDbConstant::CLOUD_VERSION_RECORD_PREFIX_KEY) == 0;
-                if (isFilter) {
-                    break;
-                }
-            }
-            return isFilter;
-        }), changeValList.end());
+                            [&](const std::vector<Type>& existPkVal) {
+                                bool isFilter = false;
+                                for (auto type : existPkVal) {
+                                    std::string prefixKey;
+                                    int errCode = CloudStorageUtils::GetValueFromOneField(type, prefixKey);
+                                    if (errCode != E_OK) {
+                                        LOGE("[SqliteCloudKvStore] can not get key from changedData, %d", errCode);
+                                        break;
+                                    }
+                                    isFilter = !prefixKey.empty() &&
+                                               prefixKey.find(CloudDbConstant::CLOUD_VERSION_RECORD_PREFIX_KEY) == 0;
+                                    if (isFilter) {
+                                        break;
+                                    }
+                                }
+                                return isFilter;
+                            }),
+        changeValList.end());
 }
 
-void SqliteCloudKvStore::TriggerObserverAction(const std::string &deviceName, ChangedData &&changedData,
-    bool isChangedData)
+void SqliteCloudKvStore::TriggerObserverAction(
+    const std::string& deviceName, ChangedData&& changedData, bool isChangedData)
 {
     {
         std::lock_guard<std::mutex> autoLock(observerMapMutex_);
@@ -320,14 +315,14 @@ void SqliteCloudKvStore::TriggerObserverAction(const std::string &deviceName, Ch
             return;
         }
     }
-    for (auto &changeValList : changedData.primaryData) {
+    for (auto& changeValList : changedData.primaryData) {
         FilterCloudVersionPrefixKey(changeValList);
     }
     RefObject::IncObjRef(this);
     int errCode = RuntimeContext::GetInstance()->ScheduleTask([this, deviceName, changedData, isChangedData]() {
         {
             std::lock_guard<std::mutex> autoLock(observerMapMutex_);
-            for (const auto &item : cloudObserverMap_) {
+            for (const auto& item : cloudObserverMap_) {
                 ChangedData observerChangeData = changedData;
                 item.second(deviceName, std::move(observerChangeData), isChangedData);
             }
@@ -345,15 +340,15 @@ std::string SqliteCloudKvStore::GetIdentify() const
     return "";
 }
 
-int SqliteCloudKvStore::GetCloudGid(const TableSchema &tableSchema, const QuerySyncObject &querySyncObject,
-    bool isCloudForcePush, bool isCompensatedTask, std::vector<std::string> &cloudGid)
+int SqliteCloudKvStore::GetCloudGid(const TableSchema& tableSchema, const QuerySyncObject& querySyncObject,
+    bool isCloudForcePush, bool isCompensatedTask, std::vector<std::string>& cloudGid)
 {
-    auto[errCode, handle] = storageHandle_->GetStorageExecutor(false);
+    auto [errCode, handle] = storageHandle_->GetStorageExecutor(false);
     if (errCode != E_OK) {
         LOGE("[SqliteCloudKvStore] get handle failed %d", errCode);
         return errCode;
     }
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     (void)handle->GetDbHandle(db);
     QuerySyncObject query = querySyncObject;
     errCode = SqliteCloudKvExecutorUtils::QueryCloudGid(db, handle->IsMemory(), user_, query, cloudGid);
@@ -364,7 +359,7 @@ int SqliteCloudKvStore::GetCloudGid(const TableSchema &tableSchema, const QueryS
     return errCode;
 }
 
-int SqliteCloudKvStore::FillCloudAssetForDownload(const std::string &tableName, VBucket &asset, bool isDownloadSuccess)
+int SqliteCloudKvStore::FillCloudAssetForDownload(const std::string& tableName, VBucket& asset, bool isDownloadSuccess)
 {
     return E_OK;
 }
@@ -374,52 +369,52 @@ int SqliteCloudKvStore::SetLogTriggerStatus(bool status)
     return E_OK;
 }
 
-int SqliteCloudKvStore::CheckQueryValid(const QuerySyncObject &query)
+int SqliteCloudKvStore::CheckQueryValid(const QuerySyncObject& query)
 {
     return E_OK;
 }
 
-bool SqliteCloudKvStore::IsSharedTable(const std::string &tableName)
+bool SqliteCloudKvStore::IsSharedTable(const std::string& tableName)
 {
     return false;
 }
 
-void SqliteCloudKvStore::SetUser(const std::string &user)
+void SqliteCloudKvStore::SetUser(const std::string& user)
 {
     user_ = user;
 }
 
-std::pair<sqlite3 *, bool> SqliteCloudKvStore::GetTransactionDbHandleAndMemoryStatus()
+std::pair<sqlite3*, bool> SqliteCloudKvStore::GetTransactionDbHandleAndMemoryStatus()
 {
     std::lock_guard<std::mutex> autoLock(transactionMutex_);
     if (transactionHandle_ == nullptr) {
-        return {nullptr, false};
+        return { nullptr, false };
     }
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     (void)transactionHandle_->GetDbHandle(db);
-    return {db, transactionHandle_->IsMemory()};
+    return { db, transactionHandle_->IsMemory() };
 }
 
-void SqliteCloudKvStore::RegisterObserverAction(const KvStoreObserver *observer, const ObserverAction &action)
+void SqliteCloudKvStore::RegisterObserverAction(const KvStoreObserver* observer, const ObserverAction& action)
 {
     std::lock_guard<std::mutex> autoLock(observerMapMutex_);
     cloudObserverMap_[observer] = action;
 }
 
-void SqliteCloudKvStore::UnRegisterObserverAction(const KvStoreObserver *observer)
+void SqliteCloudKvStore::UnRegisterObserverAction(const KvStoreObserver* observer)
 {
     std::lock_guard<std::mutex> autoLock(observerMapMutex_);
     cloudObserverMap_.erase(observer);
 }
 
-int SqliteCloudKvStore::GetCloudVersion(const std::string &device, std::map<std::string, std::string> &versionMap)
+int SqliteCloudKvStore::GetCloudVersion(const std::string& device, std::map<std::string, std::string>& versionMap)
 {
-    auto[errCode, handle] = storageHandle_->GetStorageExecutor(false);
+    auto [errCode, handle] = storageHandle_->GetStorageExecutor(false);
     if (errCode != E_OK) {
         LOGE("[SqliteCloudKvStore] get handle failed %d", errCode);
         return errCode;
     }
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     (void)handle->GetDbHandle(db);
     std::vector<VBucket> dataVector = {};
     errCode = SqliteCloudKvExecutorUtils::GetCloudVersionFromCloud(db, handle->IsMemory(), user_, device, dataVector);
@@ -428,9 +423,9 @@ int SqliteCloudKvStore::GetCloudVersion(const std::string &device, std::map<std:
         LOGE("[SqliteCloudKvStore] get cloud version record failed %d", errCode);
         return errCode;
     }
-    for (VBucket &data : dataVector) {
+    for (VBucket& data : dataVector) {
         auto res = CloudStorageUtils::GetDataItemFromCloudVersionData(data);
-        auto &[errCodeNext, dataItem] = res;
+        auto& [errCodeNext, dataItem] = res;
         if (errCodeNext != E_OK) {
             LOGE("[SqliteCloudKvStore] get dataItem failed %d", errCodeNext);
             return errCodeNext;
@@ -446,17 +441,17 @@ int SqliteCloudKvStore::GetCloudVersion(const std::string &device, std::map<std:
 std::pair<int, CloudSyncData> SqliteCloudKvStore::GetLocalCloudVersion()
 {
     std::pair<int, CloudSyncData> res;
-    auto &[errCode, data] = res;
+    auto& [errCode, data] = res;
     Timestamp currentTime = storageHandle_->GetCurrentTimestamp();
     TimeOffset timeOffset = storageHandle_->GetLocalTimeOffsetForCloud();
     Timestamp rawSysTime = static_cast<Timestamp>(static_cast<TimeOffset>(currentTime) - timeOffset);
-    SQLiteSingleVerStorageExecutor *handle = nullptr;
+    SQLiteSingleVerStorageExecutor* handle = nullptr;
     std::tie(errCode, handle) = storageHandle_->GetStorageExecutor(false);
     if (errCode != E_OK) {
         LOGE("[SqliteCloudKvStore] get handle failed %d when fill log", errCode);
         return res;
     }
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     (void)handle->GetDbHandle(db);
     std::tie(errCode, data) = SqliteCloudKvExecutorUtils::GetLocalCloudVersion(db, handle->IsMemory(), user_);
     data.isCloudVersionRecord = true;
@@ -467,9 +462,9 @@ std::pair<int, CloudSyncData> SqliteCloudKvStore::GetLocalCloudVersion()
     return res;
 }
 
-void SqliteCloudKvStore::FillTimestamp(Timestamp rawSystemTime, Timestamp virtualTime, CloudSyncBatch &syncBatch)
+void SqliteCloudKvStore::FillTimestamp(Timestamp rawSystemTime, Timestamp virtualTime, CloudSyncBatch& syncBatch)
 {
-    for (auto &item : syncBatch.extend) {
+    for (auto& item : syncBatch.extend) {
         item[CloudDbConstant::MODIFY_FIELD] = static_cast<int64_t>(rawSystemTime);
         if (item.find(CloudDbConstant::CREATE_FIELD) == item.end()) {
             item[CloudDbConstant::CREATE_FIELD] = static_cast<int64_t>(rawSystemTime);
@@ -493,13 +488,12 @@ bool SqliteCloudKvStore::CheckSchema(std::map<std::string, DataBaseSchema> schem
         TableSchema actualTable = tables[0];
         std::string expectTableName = CloudDbConstant::CLOUD_KV_TABLE_NAME;
         std::string expectSharedTableName = "";
-        std::vector<Field> expectFields = {
-            {CloudDbConstant::CLOUD_KV_FIELD_KEY, TYPE_INDEX<std::string>, true, true},
-            {CloudDbConstant::CLOUD_KV_FIELD_DEVICE, TYPE_INDEX<std::string>, false, true},
-            {CloudDbConstant::CLOUD_KV_FIELD_ORI_DEVICE, TYPE_INDEX<std::string>, false, true},
-            {CloudDbConstant::CLOUD_KV_FIELD_VALUE, TYPE_INDEX<std::string>, false, true},
-            {CloudDbConstant::CLOUD_KV_FIELD_DEVICE_CREATE_TIME, TYPE_INDEX<int64_t>, false, true}
-        };
+        std::vector<Field> expectFields = { { CloudDbConstant::CLOUD_KV_FIELD_KEY, TYPE_INDEX<std::string>, true,
+                                                true },
+            { CloudDbConstant::CLOUD_KV_FIELD_DEVICE, TYPE_INDEX<std::string>, false, true },
+            { CloudDbConstant::CLOUD_KV_FIELD_ORI_DEVICE, TYPE_INDEX<std::string>, false, true },
+            { CloudDbConstant::CLOUD_KV_FIELD_VALUE, TYPE_INDEX<std::string>, false, true },
+            { CloudDbConstant::CLOUD_KV_FIELD_DEVICE_CREATE_TIME, TYPE_INDEX<int64_t>, false, true } };
         if (actualTable.name != expectTableName || actualTable.sharedTableName != expectSharedTableName ||
             actualTable.fields.size() != expectFields.size()) {
             LOGE("[SqliteCloudKvStore] check table failed.");
@@ -516,7 +510,7 @@ bool SqliteCloudKvStore::CheckSchema(std::map<std::string, DataBaseSchema> schem
     return true;
 }
 
-void SqliteCloudKvStore::SetCloudSyncConfig(const CloudSyncConfig &config)
+void SqliteCloudKvStore::SetCloudSyncConfig(const CloudSyncConfig& config)
 {
     std::lock_guard<std::mutex> autoLock(configMutex_);
     config_ = config;
@@ -534,22 +528,22 @@ std::map<std::string, DataBaseSchema> SqliteCloudKvStore::GetDataBaseSchemas()
     return schema_;
 }
 
-void SqliteCloudKvStore::ReleaseUploadRecord(const std::string &tableName, const CloudWaterType &type,
-    Timestamp localMark)
+void SqliteCloudKvStore::ReleaseUploadRecord(
+    const std::string& tableName, const CloudWaterType& type, Timestamp localMark)
 {
     recorder_.ReleaseUploadRecord(tableName, type, localMark);
 }
 
-bool SqliteCloudKvStore::IsTagCloudUpdateLocal(const LogInfo &localInfo, const LogInfo &cloudInfo,
-    SingleVerConflictResolvePolicy policy)
+bool SqliteCloudKvStore::IsTagCloudUpdateLocal(
+    const LogInfo& localInfo, const LogInfo& cloudInfo, SingleVerConflictResolvePolicy policy)
 {
     std::string cloudInfoDev;
     auto decodeCloudInfoDev = DBBase64Utils::Decode(cloudInfo.device);
     if (!decodeCloudInfoDev.empty()) {
         cloudInfoDev = std::string(decodeCloudInfoDev.begin(), decodeCloudInfoDev.end());
     }
-    if (policy == SingleVerConflictResolvePolicy::DENY_OTHER_DEV_AMEND_CUR_DEV_DATA &&
-        !localInfo.originDev.empty() && localInfo.originDev == cloudInfoDev) {
+    if (policy == SingleVerConflictResolvePolicy::DENY_OTHER_DEV_AMEND_CUR_DEV_DATA && !localInfo.originDev.empty() &&
+        localInfo.originDev == cloudInfoDev) {
         return true;
     }
     std::string device;
@@ -563,9 +557,9 @@ bool SqliteCloudKvStore::IsTagCloudUpdateLocal(const LogInfo &localInfo, const L
         return false;
     }
     bool isLocal = (localInfo.flag & static_cast<uint32_t>(LogInfoFlag::FLAG_LOCAL)) ==
-        static_cast<uint32_t>(LogInfoFlag::FLAG_LOCAL);
+                   static_cast<uint32_t>(LogInfoFlag::FLAG_LOCAL);
     bool isLocalDelete = (localInfo.flag & static_cast<uint32_t>(LogInfoFlag::FLAG_DELETE)) ==
-        static_cast<uint32_t>(LogInfoFlag::FLAG_DELETE);
+                         static_cast<uint32_t>(LogInfoFlag::FLAG_DELETE);
     if (cloudInfoDev.empty()) {
         return !isLocal;
     } else if (isLocalDelete) {
@@ -574,7 +568,7 @@ bool SqliteCloudKvStore::IsTagCloudUpdateLocal(const LogInfo &localInfo, const L
     return localInfoDev == cloudInfoDev && localInfoDev != device;
 }
 
-int SqliteCloudKvStore::GetCompensatedSyncQuery(std::vector<QuerySyncObject> &syncQuery)
+int SqliteCloudKvStore::GetCompensatedSyncQuery(std::vector<QuerySyncObject>& syncQuery)
 {
     std::shared_ptr<DataBaseSchema> cloudSchema;
     (void)GetCloudDbSchema(cloudSchema);
@@ -588,12 +582,12 @@ int SqliteCloudKvStore::GetCompensatedSyncQuery(std::vector<QuerySyncObject> &sy
     if (ret != E_OK) {
         return ret;
     }
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     (void)transactionHandle_->GetDbHandle(db);
-    for (const auto &table: cloudSchema->tables) {
+    for (const auto& table : cloudSchema->tables) {
         std::vector<VBucket> syncDataPk;
-        int errCode = SqliteCloudKvExecutorUtils::GetWaitCompensatedSyncDataPk(db, transactionHandle_->IsMemory(),
-            syncDataPk);
+        int errCode =
+            SqliteCloudKvExecutorUtils::GetWaitCompensatedSyncDataPk(db, transactionHandle_->IsMemory(), syncDataPk);
         if (errCode != E_OK) {
             LOGW("[SqliteCloudKvStore] Get wait compensated sync date failed, continue! errCode=%d", errCode);
             continue;
@@ -611,4 +605,4 @@ int SqliteCloudKvStore::GetCompensatedSyncQuery(std::vector<QuerySyncObject> &sy
     }
     return Commit();
 }
-}
+} // namespace DistributedDB

@@ -33,9 +33,7 @@ RSFrameRatePolicy* RSFrameRatePolicy::GetInstance()
     return &instance;
 }
 
-RSFrameRatePolicy::~RSFrameRatePolicy()
-{
-}
+RSFrameRatePolicy::~RSFrameRatePolicy() {}
 
 void RSFrameRatePolicy::HgmRefreshRateModeChangeCallback(int32_t refreshRateMode)
 {
@@ -59,12 +57,11 @@ int32_t RSFrameRatePolicy::GetPreferredFps(const std::string& scene, float speed
     float speedMM = speed / ppi_ * INCH_2_MM;
     const auto& attributes = animAttributes_[scene];
     auto iter = std::find_if(attributes.begin(), attributes.end(), [&speedMM](const auto& pair) {
-        return speedMM >= pair.second.minSpeed && (speedMM < pair.second.maxSpeed ||
-            pair.second.maxSpeed == -1);
+        return speedMM >= pair.second.minSpeed && (speedMM < pair.second.maxSpeed || pair.second.maxSpeed == -1);
     });
     if (iter != attributes.end()) {
-        RS_TRACE_NAME_FMT("GetPreferredFps: scene: %s, speed: %f, rate: %d",
-            scene.c_str(), speedMM, iter->second.preferredFps);
+        RS_TRACE_NAME_FMT(
+            "GetPreferredFps: scene: %s, speed: %f, rate: %d", scene.c_str(), speedMM, iter->second.preferredFps);
         return iter->second.preferredFps;
     }
     return 0;

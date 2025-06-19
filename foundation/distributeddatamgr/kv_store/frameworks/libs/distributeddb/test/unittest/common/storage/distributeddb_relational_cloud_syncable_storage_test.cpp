@@ -29,7 +29,6 @@
 #include "virtual_asset_loader.h"
 #include "virtual_cloud_data_translate.h"
 
-
 using namespace testing::ext;
 using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
@@ -44,36 +43,40 @@ string g_storePath;
 const Timestamp g_startTime = 100000;
 const int g_deleteFlag = 0x01;
 const int g_localFlag = 0x02;
-const std::string CREATE_LOCAL_TABLE_SQL =
-    "CREATE TABLE IF NOT EXISTS " + g_tableName + "(" \
-    "name TEXT ," \
-    "height REAL ," \
-    "married INT ," \
-    "photo BLOB ," \
-    "assert BLOB," \
-    "asserts BLOB," \
-    "age INT);";
-const std::vector<Field> g_cloudFiled = {
-    {"name", TYPE_INDEX<std::string>}, {"age", TYPE_INDEX<int64_t>},
-    {"height", TYPE_INDEX<double>}, {"married", TYPE_INDEX<bool>}, {"photo", TYPE_INDEX<Bytes>},
-    {"assert", TYPE_INDEX<Asset>}, {"asserts", TYPE_INDEX<Assets>}
-};
-const Asset g_localAsset = {
-    .version = 1, .name = "Phone", .assetId = "0", .subpath = "/local/sync", .uri = "/local/sync",
-    .modifyTime = "123456", .createTime = "", .size = "256", .hash = " ",
-    .flag = static_cast<uint32_t>(AssetOpType::NO_CHANGE), .status = static_cast<uint32_t>(AssetStatus::NORMAL),
-    .timestamp = 0L
-};
+const std::string CREATE_LOCAL_TABLE_SQL = "CREATE TABLE IF NOT EXISTS " + g_tableName +
+                                           "("
+                                           "name TEXT ,"
+                                           "height REAL ,"
+                                           "married INT ,"
+                                           "photo BLOB ,"
+                                           "assert BLOB,"
+                                           "asserts BLOB,"
+                                           "age INT);";
+const std::vector<Field> g_cloudFiled = { { "name", TYPE_INDEX<std::string> }, { "age", TYPE_INDEX<int64_t> },
+    { "height", TYPE_INDEX<double> }, { "married", TYPE_INDEX<bool> }, { "photo", TYPE_INDEX<Bytes> },
+    { "assert", TYPE_INDEX<Asset> }, { "asserts", TYPE_INDEX<Assets> } };
+const Asset g_localAsset = { .version = 1,
+    .name = "Phone",
+    .assetId = "0",
+    .subpath = "/local/sync",
+    .uri = "/local/sync",
+    .modifyTime = "123456",
+    .createTime = "",
+    .size = "256",
+    .hash = " ",
+    .flag = static_cast<uint32_t>(AssetOpType::NO_CHANGE),
+    .status = static_cast<uint32_t>(AssetStatus::NORMAL),
+    .timestamp = 0L };
 DistributedDB::RelationalStoreManager g_mgr(APP_ID, USER_ID);
-RelationalStoreDelegate *g_delegate = nullptr;
-IRelationalStore *g_store = nullptr;
-ICloudSyncStorageInterface *g_cloudStore = nullptr;
+RelationalStoreDelegate* g_delegate = nullptr;
+IRelationalStore* g_store = nullptr;
+ICloudSyncStorageInterface* g_cloudStore = nullptr;
 std::shared_ptr<StorageProxy> g_storageProxy = nullptr;
 TableSchema g_tableSchema;
 
 void CreateDB()
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     int errCode = sqlite3_open(g_storePath.c_str(), &db);
     if (errCode != SQLITE_OK) {
         LOGE("open db failed:%d", errCode);
@@ -81,8 +84,7 @@ void CreateDB()
         return;
     }
 
-    const string sql =
-        "PRAGMA journal_mode=WAL;";
+    const string sql = "PRAGMA journal_mode=WAL;";
     ASSERT_EQ(SQLiteUtils::ExecuteRawSQL(db, sql), E_OK);
     sqlite3_close(db);
 }
@@ -92,7 +94,7 @@ void CreateLogTable()
     TableInfo table;
     table.SetTableName(g_tableName);
     table.SetTableSyncType(TableSyncType::CLOUD_COOPERATION);
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     auto tableManager =
         LogTableManagerFactory::GetTableManager(DistributedTableMode::COLLABORATION, TableSyncType::CLOUD_COOPERATION);
@@ -101,9 +103,9 @@ void CreateLogTable()
     sqlite3_close(db);
 }
 
-void CreateAndInitUserTable(int64_t count, int64_t photoSize, const Asset &expect)
+void CreateAndInitUserTable(int64_t count, int64_t photoSize, const Asset& expect)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
 
     ASSERT_EQ(SQLiteUtils::ExecuteRawSQL(db, CREATE_LOCAL_TABLE_SQL), E_OK);
@@ -122,9 +124,9 @@ void CreateAndInitUserTable(int64_t count, int64_t photoSize, const Asset &expec
     ASSERT_EQ(RuntimeContext::GetInstance()->AssetsToBlob(assets, assetsBlob), E_OK);
     for (int i = 1; i <= count; ++i) {
         string sql = "INSERT OR REPLACE INTO " + g_tableName +
-            " (name, height, married, photo, assert, asserts, age) VALUES ('Tom" + std::to_string(i) +
-            "', '175.8', '0', '" + photo + "', ? , ?,  '18');";
-        sqlite3_stmt *stmt = nullptr;
+                     " (name, height, married, photo, assert, asserts, age) VALUES ('Tom" + std::to_string(i) +
+                     "', '175.8', '0', '" + photo + "', ? , ?,  '18');";
+        sqlite3_stmt* stmt = nullptr;
         ASSERT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
         if (SQLiteUtils::BindBlobToStatement(stmt, 1, assetBlob, false) != E_OK) { // 1 is asset index
             SQLiteUtils::ResetStatement(stmt, true, errCode);
@@ -140,7 +142,7 @@ void CreateAndInitUserTable(int64_t count, int64_t photoSize, const Asset &expec
 
 void InitLogData(int64_t insCount, int64_t updCount, int64_t delCount, int64_t excludeCount)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     std::string flag;
     std::string cloudGid;
@@ -161,10 +163,10 @@ void InitLogData(int64_t insCount, int64_t updCount, int64_t delCount, int64_t e
         }
         Bytes hashKey(index.begin(), index.end());
         string sql = "INSERT OR REPLACE INTO " + g_logTblName +
-            " (data_key, device, ori_device, timestamp, wtimestamp, flag, hash_key, cloud_gid)" +
-            " VALUES ('" + std::to_string(i) + "', '', '', '" +  std::to_string(g_startTime + i) + "', '" +
-            std::to_string(g_startTime + i) + "','" + flag + "', ? , " + cloudGid + ");";
-        sqlite3_stmt *stmt = nullptr;
+                     " (data_key, device, ori_device, timestamp, wtimestamp, flag, hash_key, cloud_gid)" +
+                     " VALUES ('" + std::to_string(i) + "', '', '', '" + std::to_string(g_startTime + i) + "', '" +
+                     std::to_string(g_startTime + i) + "','" + flag + "', ? , " + cloudGid + ");";
+        sqlite3_stmt* stmt = nullptr;
         int errCode = E_OK;
         EXPECT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
         EXPECT_EQ(SQLiteUtils::BindBlobToStatement(stmt, 1, hashKey, false), E_OK);
@@ -176,11 +178,11 @@ void InitLogData(int64_t insCount, int64_t updCount, int64_t delCount, int64_t e
 
 void InitLogGid(int64_t count)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     for (int i = 1; i <= count; i++) {
         string sql = "update " + g_logTblName + " set cloud_gid = '" + std::to_string(i) +
-            "' where data_key = " + std::to_string(i);
+                     "' where data_key = " + std::to_string(i);
         ASSERT_EQ(SQLiteUtils::ExecuteRawSQL(db, sql), E_OK);
     }
     sqlite3_close(db);
@@ -188,14 +190,13 @@ void InitLogGid(int64_t count)
 
 void UpdateLogGidAndHashKey(int64_t count)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     int errCode;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     for (int i = 1; i <= count; i++) {
         std::string id = std::to_string(i);
-        string sql = "update " + g_logTblName + " set cloud_gid = '" + id +
-            "' , hash_key = ? where data_key = " + id;
-        sqlite3_stmt *stmt = nullptr;
+        string sql = "update " + g_logTblName + " set cloud_gid = '" + id + "' , hash_key = ? where data_key = " + id;
+        sqlite3_stmt* stmt = nullptr;
         EXPECT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
         Bytes hashKey(id.begin(), id.end());
         EXPECT_EQ(SQLiteUtils::BindBlobToStatement(stmt, 1, hashKey, false), E_OK);
@@ -205,7 +206,7 @@ void UpdateLogGidAndHashKey(int64_t count)
     sqlite3_close(db);
 }
 
-void CheckGetAsset(VBucket &assets, uint32_t status)
+void CheckGetAsset(VBucket& assets, uint32_t status)
 {
     EXPECT_EQ(assets.size(), 2u);
     ASSERT_TRUE(assets["assert"].index() == TYPE_INDEX<Asset>);
@@ -219,17 +220,19 @@ void CheckGetAsset(VBucket &assets, uint32_t status)
 
 void InitLogicDelete(int64_t count)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     for (int i = 1; i <= count; i++) {
-        string sql = "update " + g_logTblName + " set flag = flag | 0x09"
-                     " where data_key = " + std::to_string(i);
+        string sql = "update " + g_logTblName +
+                     " set flag = flag | 0x09"
+                     " where data_key = " +
+                     std::to_string(i);
         ASSERT_EQ(SQLiteUtils::ExecuteRawSQL(db, sql), E_OK);
     }
     sqlite3_close(db);
 }
 
-void ConstructMultiDownloadData(int64_t count, DownloadData &downloadData, std::vector<OpType> &opTypes)
+void ConstructMultiDownloadData(int64_t count, DownloadData& downloadData, std::vector<OpType>& opTypes)
 {
     for (size_t i = 1; i <= opTypes.size(); i++) {
         Asset asset = g_localAsset;
@@ -263,30 +266,30 @@ void ConstructMultiDownloadData(int64_t count, DownloadData &downloadData, std::
     downloadData.opType = opTypes;
 }
 
-void AddVersionToDownloadData(DownloadData &downloadData)
+void AddVersionToDownloadData(DownloadData& downloadData)
 {
     for (size_t i = 0; i < downloadData.data.size(); i++) {
         downloadData.data[i].insert_or_assign(CloudDbConstant::VERSION_FIELD, std::string("11"));
     }
 }
 
-void AddCloudOwnerToDownloadData(DownloadData &downloadData)
+void AddCloudOwnerToDownloadData(DownloadData& downloadData)
 {
     for (size_t i = 0; i < downloadData.data.size(); i++) {
         downloadData.data[i].insert_or_assign(CloudDbConstant::CLOUD_OWNER, std::to_string(i));
     }
 }
 
-void SetDbSchema(const TableSchema &tableSchema)
+void SetDbSchema(const TableSchema& tableSchema)
 {
     DataBaseSchema dataBaseSchema;
     dataBaseSchema.tables.push_back(tableSchema);
     EXPECT_EQ(g_delegate->SetCloudDbSchema(dataBaseSchema), E_OK);
 }
 
-void InitUserDataForAssetTest(int64_t insCount, int64_t photoSize, const Asset &expect)
+void InitUserDataForAssetTest(int64_t insCount, int64_t photoSize, const Asset& expect)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     ASSERT_EQ(SQLiteUtils::ExecuteRawSQL(db, CREATE_LOCAL_TABLE_SQL), E_OK);
     sqlite3_close(db);
@@ -295,7 +298,7 @@ void InitUserDataForAssetTest(int64_t insCount, int64_t photoSize, const Asset &
     SetDbSchema(g_tableSchema);
 }
 
-int QueryCountCallback(void *data, int count, char **colValue, char **colName)
+int QueryCountCallback(void* data, int count, char** colValue, char** colName)
 {
     if (count != 1) {
         return 0;
@@ -309,7 +312,7 @@ void fillCloudAssetTest(int64_t count, AssetStatus statusType, bool isDownloadSu
 {
     VBucket vBucket;
     vBucket[CloudDbConstant::GID_FIELD] = std::to_string(1);
-    for (int i = 0; i < 4; i ++) { // 4 is AssetStatus Num
+    for (int i = 0; i < 4; i++) { // 4 is AssetStatus Num
         Asset asset = g_localAsset;
         asset.flag = static_cast<uint32_t>(i);
         asset.status = static_cast<uint32_t>(statusType);
@@ -330,15 +333,15 @@ void fillCloudAssetTest(int64_t count, AssetStatus statusType, bool isDownloadSu
     }
 }
 
-void UpdateLocalAsset(const std::string &tableName, Asset &asset, int64_t rowid)
+void UpdateLocalAsset(const std::string& tableName, Asset& asset, int64_t rowid)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     string sql = "UPDATE " + tableName + " SET assert = ? where rowid = '" + std::to_string(rowid) + "';";
     std::vector<uint8_t> assetBlob;
     int errCode;
     RuntimeContext::GetInstance()->AssetToBlob(asset, assetBlob);
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     ASSERT_EQ(SQLiteUtils::GetStatement(db, sql, stmt), E_OK);
     if (SQLiteUtils::BindBlobToStatement(stmt, 1, assetBlob, false) == E_OK) {
         EXPECT_EQ(SQLiteUtils::StepWithRetry(stmt), SQLiteUtils::MapSQLiteErrno(SQLITE_DONE));
@@ -347,8 +350,8 @@ void UpdateLocalAsset(const std::string &tableName, Asset &asset, int64_t rowid)
     sqlite3_close(db);
 }
 
-void InitStoreProp(const std::string &storePath, const std::string &appId, const std::string &userId,
-    RelationalDBProperties &properties)
+void InitStoreProp(const std::string& storePath, const std::string& appId, const std::string& userId,
+    RelationalDBProperties& properties)
 {
     properties.SetStringProp(RelationalDBProperties::DATA_DIR, storePath);
     properties.SetStringProp(RelationalDBProperties::APP_ID, appId);
@@ -359,7 +362,7 @@ void InitStoreProp(const std::string &storePath, const std::string &appId, const
     properties.SetStringProp(RelationalDBProperties::IDENTIFIER_DATA, hashIdentifier);
 }
 
-const RelationalSyncAbleStorage *GetRelationalStore()
+const RelationalSyncAbleStorage* GetRelationalStore()
 {
     RelationalDBProperties properties;
     InitStoreProp(g_storePath, APP_ID, USER_ID, properties);
@@ -369,10 +372,10 @@ const RelationalSyncAbleStorage *GetRelationalStore()
         LOGE("Get db failed:%d", errCode);
         return nullptr;
     }
-    return static_cast<SQLiteRelationalStore *>(g_store)->GetStorageEngine();
+    return static_cast<SQLiteRelationalStore*>(g_store)->GetStorageEngine();
 }
 
-std::shared_ptr<StorageProxy> GetStorageProxy(ICloudSyncStorageInterface *store)
+std::shared_ptr<StorageProxy> GetStorageProxy(ICloudSyncStorageInterface* store)
 {
     return StorageProxy::GetCloudDb(store);
 }
@@ -384,7 +387,6 @@ public:
     void SetUp();
     void TearDown();
 };
-
 
 void DistributedDBRelationalCloudSyncableStorageTest::SetUpTestCase(void)
 {
@@ -398,8 +400,7 @@ void DistributedDBRelationalCloudSyncableStorageTest::SetUpTestCase(void)
     g_tableSchema.fields = g_cloudFiled;
 }
 
-void DistributedDBRelationalCloudSyncableStorageTest::TearDownTestCase(void)
-{}
+void DistributedDBRelationalCloudSyncableStorageTest::TearDownTestCase(void) {}
 
 void DistributedDBRelationalCloudSyncableStorageTest::SetUp(void)
 {
@@ -411,7 +412,7 @@ void DistributedDBRelationalCloudSyncableStorageTest::SetUp(void)
     CreateDB();
     ASSERT_EQ(g_mgr.OpenStore(g_storePath, g_storeID, RelationalStoreDelegate::Option {}, g_delegate), DBStatus::OK);
     ASSERT_NE(g_delegate, nullptr);
-    g_cloudStore = (ICloudSyncStorageInterface *) GetRelationalStore();
+    g_cloudStore = (ICloudSyncStorageInterface*)GetRelationalStore();
     ASSERT_NE(g_cloudStore, nullptr);
     g_storageProxy = GetStorageProxy(g_cloudStore);
     ASSERT_NE(g_storageProxy, nullptr);
@@ -475,7 +476,7 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, MetaDataTest002, TestS
  * @tc.type: FUNC
  * @tc.require:
  * @tc.author: bty
-  */
+ */
 HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, TransactionTest001, TestSize.Level0)
 {
     /**
@@ -581,7 +582,7 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, TransactionTest003, Te
  * @tc.type: FUNC
  * @tc.require:
  * @tc.author: bty
-  */
+ */
 HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, TransactionTest004, TestSize.Level0)
 {
     /**
@@ -646,7 +647,7 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, GetUploadCount001, Tes
  * @tc.type: FUNC
  * @tc.require:
  * @tc.author: bty
-  */
+ */
 HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, GetUploadCount002, TestSize.Level0)
 {
     CreateLogTable();
@@ -777,8 +778,8 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, FillCloudGid001, TestS
     syncData.insData.extend.pop_back();
     bucket2.insert_or_assign(CloudDbConstant::GID_FIELD, std::string("2"));
     syncData.insData.extend.push_back(bucket2);
-    syncData.insData.hashKey.push_back({'3', '3'});
-    syncData.insData.hashKey.push_back({'3', '3'});
+    syncData.insData.hashKey.push_back({ '3', '3' });
+    syncData.insData.hashKey.push_back({ '3', '3' });
     EXPECT_EQ(g_cloudStore->FillCloudLogAndAsset(OpType::INSERT, syncData, false, false), E_OK);
 
     /**
@@ -837,7 +838,7 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, GetCloudData004, TestS
     CreateAndInitUserTable(3 * insCount, photoSize, g_localAsset); // 3 is insert,update and delete type data
 
     SetDbSchema(g_tableSchema);
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     ASSERT_EQ(SQLiteUtils::ExecuteRawSQL(db, "UPDATE " + g_tableName + " SET assert = NULL, asserts = NULL;"), E_OK);
     sqlite3_close(db);
@@ -846,7 +847,7 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, GetCloudData004, TestS
     EXPECT_EQ(g_storageProxy->StartTransaction(), E_OK);
     EXPECT_EQ(g_storageProxy->GetCloudData(g_tableName, g_startTime, token, cloudSyncData), E_OK);
     EXPECT_NE(cloudSyncData.insData.record.size(), 0u);
-    for (const auto &item: cloudSyncData.insData.record) {
+    for (const auto& item : cloudSyncData.insData.record) {
         auto assert = item.find("assert");
         auto asserts = item.find("asserts");
         ASSERT_NE(assert, item.end());
@@ -951,7 +952,7 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, GetInfoByPrimaryKeyOrG
         EXPECT_EQ(asset.name, "Phone");
         Assets assets = std::get<Assets>(entry2->second);
         int id = 0;
-        for (const auto &item: assets) {
+        for (const auto& item : assets) {
             EXPECT_EQ(item.name, "Phone" + std::to_string(id++));
         }
     }
@@ -994,8 +995,8 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, PutCloudSyncData001, T
     InitLogGid(insCount);
 
     DownloadData downloadData;
-    std::vector<OpType> opTypes = { OpType::DELETE, OpType::INSERT, OpType::UPDATE,
-                                    OpType::UPDATE, OpType::NOT_HANDLE };
+    std::vector<OpType> opTypes = { OpType::DELETE, OpType::INSERT, OpType::UPDATE, OpType::UPDATE,
+        OpType::NOT_HANDLE };
     ConstructMultiDownloadData(insCount, downloadData, opTypes);
     EXPECT_EQ(g_storageProxy->StartTransaction(), E_OK);
     EXPECT_EQ(g_storageProxy->PutCloudSyncData(g_tableName, downloadData), E_OK);
@@ -1028,11 +1029,13 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, FillCloudAsset002, Tes
     InitUserDataForAssetTest(insCount, photoSize, asset1);
     InitLogGid(insCount);
 
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
-    sqlite3_stmt *stmt = nullptr;
-    ASSERT_EQ(SQLiteUtils::GetStatement(db, "SELECT timestamp, hash_key FROM " + DBCommon::GetLogTableName(g_tableName)
-        + " WHERE data_key = 1;", stmt), E_OK);
+    sqlite3_stmt* stmt = nullptr;
+    ASSERT_EQ(
+        SQLiteUtils::GetStatement(db,
+            "SELECT timestamp, hash_key FROM " + DBCommon::GetLogTableName(g_tableName) + " WHERE data_key = 1;", stmt),
+        E_OK);
     ASSERT_EQ(SQLiteUtils::StepWithRetry(stmt, false), SQLiteUtils::MapSQLiteErrno(SQLITE_ROW));
     int64_t timeStamp = static_cast<int64_t>(sqlite3_column_int64(stmt, 0));
     Bytes hashKey;
@@ -1064,8 +1067,8 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, FillCloudAsset002, Tes
     ASSERT_EQ(g_storageProxy->FillCloudLogAndAsset(OpType::UPDATE, syncData), E_OK);
     EXPECT_EQ(g_storageProxy->Commit(), E_OK);
 
-    ASSERT_EQ(SQLiteUtils::GetStatement(db, "SELECT assert, asserts FROM " + g_tableName + " WHERE rowid = 1;",
-        stmt), E_OK);
+    ASSERT_EQ(
+        SQLiteUtils::GetStatement(db, "SELECT assert, asserts FROM " + g_tableName + " WHERE rowid = 1;", stmt), E_OK);
     ASSERT_EQ(SQLiteUtils::StepWithRetry(stmt, false), SQLiteUtils::MapSQLiteErrno(SQLITE_ROW));
     ASSERT_EQ(sqlite3_column_type(stmt, 0), SQLITE_NULL);
     ASSERT_EQ(sqlite3_column_type(stmt, 1), SQLITE_NULL);
@@ -1087,11 +1090,13 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, FillCloudAsset003, Tes
     InitUserDataForAssetTest(insCount, photoSize, g_localAsset);
     InitLogGid(insCount);
 
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
-    sqlite3_stmt *stmt = nullptr;
-    ASSERT_EQ(SQLiteUtils::GetStatement(db, "SELECT timestamp FROM " + DBCommon::GetLogTableName(g_tableName) +
-        " WHERE data_key in ('1', '2');", stmt), E_OK);
+    sqlite3_stmt* stmt = nullptr;
+    ASSERT_EQ(
+        SQLiteUtils::GetStatement(db,
+            "SELECT timestamp FROM " + DBCommon::GetLogTableName(g_tableName) + " WHERE data_key in ('1', '2');", stmt),
+        E_OK);
     ASSERT_EQ(SQLiteUtils::StepWithRetry(stmt, false), SQLiteUtils::MapSQLiteErrno(SQLITE_ROW));
     int64_t timeStamp1 = static_cast<int64_t>(sqlite3_column_int64(stmt, 0));
     int64_t timeStamp2 = static_cast<int64_t>(sqlite3_column_int64(stmt, 1));
@@ -1138,11 +1143,13 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, FillCloudAsset004, Tes
     int64_t photoSize = 10;
     InitUserDataForAssetTest(insCount, photoSize, g_localAsset);
 
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
-    sqlite3_stmt *stmt = nullptr;
-    ASSERT_EQ(SQLiteUtils::GetStatement(db, "SELECT timestamp FROM " + DBCommon::GetLogTableName(g_tableName) +
-        " WHERE data_key in ('1', '2');", stmt), E_OK);
+    sqlite3_stmt* stmt = nullptr;
+    ASSERT_EQ(
+        SQLiteUtils::GetStatement(db,
+            "SELECT timestamp FROM " + DBCommon::GetLogTableName(g_tableName) + " WHERE data_key in ('1', '2');", stmt),
+        E_OK);
     ASSERT_EQ(SQLiteUtils::StepWithRetry(stmt, false), SQLiteUtils::MapSQLiteErrno(SQLITE_ROW));
     std::vector<int64_t> timeVector;
     timeVector.push_back(static_cast<int64_t>(sqlite3_column_int64(stmt, 0)));
@@ -1189,16 +1196,16 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, CalPrimaryKeyHash001, 
      * @tc.expected: OK.
      */
     std::string tableName = "user2";
-    const std::string CREATE_LOCAL_TABLE_SQL =
-        "CREATE TABLE IF NOT EXISTS " + tableName + "(" \
-        "name TEXT PRIMARY KEY, age INT);";
-    sqlite3 *db = nullptr;
+    const std::string CREATE_LOCAL_TABLE_SQL = "CREATE TABLE IF NOT EXISTS " + tableName +
+                                               "("
+                                               "name TEXT PRIMARY KEY, age INT);";
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, CREATE_LOCAL_TABLE_SQL), SQLITE_OK);
     ASSERT_EQ(g_delegate->CreateDistributedTable(tableName, CLOUD_COOPERATION), DBStatus::OK);
     std::string name = "Local0";
-    std::map<std::string, Type> primaryKey = {{"name", name}};
-    std::map<std::string, CollateType> collateType = {{"name", CollateType::COLLATE_NONE}};
+    std::map<std::string, Type> primaryKey = { { "name", name } };
+    std::map<std::string, CollateType> collateType = { { "name", CollateType::COLLATE_NONE } };
     string sql = "INSERT OR REPLACE INTO user2(name, age) VALUES ('Local" + std::to_string(0) + "', '18');";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), SQLITE_OK);
     std::vector<uint8_t> result = RelationalStoreManager::CalcPrimaryKeyHash(primaryKey, collateType);
@@ -1209,7 +1216,7 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, CalPrimaryKeyHash001, 
      * @tc.expected: OK.
      */
     std::string querysql = "select timestamp/10000 from " + logTableName + " where hash_key=?";
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, querysql, statement);
     EXPECT_EQ(errCode, E_OK);
     errCode = SQLiteUtils::BindBlobToStatement(statement, 1, result); // 1 means hashkey index
@@ -1244,18 +1251,18 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, CalPrimaryKeyHash002, 
      * @tc.expected: OK.
      */
     std::string tableName = "user3";
-    const std::string CREATE_LOCAL_TABLE_SQL =
-        "CREATE TABLE IF NOT EXISTS " + tableName + "(" \
-        "id INT PRIMARY KEY, name TEXT);";
-    sqlite3 *db = nullptr;
+    const std::string CREATE_LOCAL_TABLE_SQL = "CREATE TABLE IF NOT EXISTS " + tableName +
+                                               "("
+                                               "id INT PRIMARY KEY, name TEXT);";
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, CREATE_LOCAL_TABLE_SQL), SQLITE_OK);
     ASSERT_EQ(g_delegate->CreateDistributedTable(tableName, CLOUD_COOPERATION), DBStatus::OK);
     int64_t id = 1;
-    std::map<std::string, Type> primaryKey = {{"id", id}};
-    std::map<std::string, CollateType> collateType = {{"id", CollateType::COLLATE_NONE}};
-    std::string sql = "INSERT OR REPLACE INTO " + tableName + " (id, name) VALUES ('" + '1' + "', 'Local" +
-        std::to_string(0) + "');";
+    std::map<std::string, Type> primaryKey = { { "id", id } };
+    std::map<std::string, CollateType> collateType = { { "id", CollateType::COLLATE_NONE } };
+    std::string sql =
+        "INSERT OR REPLACE INTO " + tableName + " (id, name) VALUES ('" + '1' + "', 'Local" + std::to_string(0) + "');";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), SQLITE_OK);
     std::vector<uint8_t> result = RelationalStoreManager::CalcPrimaryKeyHash(primaryKey, collateType);
     EXPECT_NE(result.size(), 0u);
@@ -1265,7 +1272,7 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, CalPrimaryKeyHash002, 
      * @tc.expected: OK.
      */
     std::string querysql = "select timestamp/10000 from " + logTableName + " where hash_key=?";
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, querysql, statement);
     EXPECT_EQ(errCode, E_OK);
     errCode = SQLiteUtils::BindBlobToStatement(statement, 1, result); // 1 means hashkey index
@@ -1388,12 +1395,11 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, PutCloudSyncVersion001
     EXPECT_EQ(g_storageProxy->StartTransaction(), E_OK);
     EXPECT_EQ(g_storageProxy->PutCloudSyncData(g_tableName + CloudDbConstant::SHARED, downloadData), E_OK);
     EXPECT_EQ(g_storageProxy->Commit(), E_OK);
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
-    std::string querySql = "SELECT COUNT(*) FROM " + DBConstant::RELATIONAL_PREFIX + g_tableName +
-        CloudDbConstant::SHARED + "_log";
-    EXPECT_EQ(sqlite3_exec(db, querySql.c_str(),
-        QueryCountCallback, reinterpret_cast<void *>(2L), nullptr), SQLITE_OK);
+    std::string querySql =
+        "SELECT COUNT(*) FROM " + DBConstant::RELATIONAL_PREFIX + g_tableName + CloudDbConstant::SHARED + "_log";
+    EXPECT_EQ(sqlite3_exec(db, querySql.c_str(), QueryCountCallback, reinterpret_cast<void*>(2L), nullptr), SQLITE_OK);
     sqlite3_close(db);
 }
 
@@ -1555,7 +1561,7 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, GetCloudData007, TestS
     CreateLogTable();
     int64_t insCount = 10;
     int64_t photoSize = 1024 * 100;
-    InitLogData(insCount * 3, insCount * 3, 1, insCount); // 3 is multiple
+    InitLogData(insCount * 3, insCount * 3, 1, insCount);      // 3 is multiple
     CreateAndInitUserTable(insCount, photoSize, g_localAsset); // 2 is insert,update type data
     Asset asset = g_localAsset;
     asset.status = static_cast<uint32_t>(AssetStatus::ABNORMAL);
@@ -1573,5 +1579,5 @@ HWTEST_F(DistributedDBRelationalCloudSyncableStorageTest, GetCloudData007, TestS
     ASSERT_EQ(g_storageProxy->GetCloudData(g_tableName, g_startTime, token, cloudSyncData), E_OK);
     EXPECT_EQ(g_storageProxy->Rollback(), E_OK);
 }
-}
+} // namespace
 #endif // RELATIONAL_STORE

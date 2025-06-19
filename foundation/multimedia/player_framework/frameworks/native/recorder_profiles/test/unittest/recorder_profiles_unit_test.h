@@ -26,9 +26,10 @@ public:
     static void TearDownTestCase(void);
     void SetUp(void);
     void TearDown(void);
+
 protected:
-    bool CheckAudioRecorderCapsArray(const std::vector<std::shared_ptr<AudioRecorderCaps>> &audioRecorderArray) const;
-    bool CheckVideoRecorderCapsArray(const std::vector<std::shared_ptr<VideoRecorderCaps>> &videoRecorderArray) const;
+    bool CheckAudioRecorderCapsArray(const std::vector<std::shared_ptr<AudioRecorderCaps>>& audioRecorderArray) const;
+    bool CheckVideoRecorderCapsArray(const std::vector<std::shared_ptr<VideoRecorderCaps>>& videoRecorderArray) const;
 };
 } // namespace Media
 } // namespace OHOS

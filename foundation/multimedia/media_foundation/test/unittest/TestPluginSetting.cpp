@@ -154,8 +154,8 @@ HWTEST(TestPluginSetting, coding_type_hst_to_hdi, TestSize.Level1)
 {
     ASSERT_TRUE(CodingTypeHstToHdi(MEDIA_MIME_VIDEO_H264) == OMX_VIDEO_CodingAVC);
     ASSERT_TRUE(CodingTypeHstToHdi("NULL") == OMX_VIDEO_CodingUnused);
-    ASSERT_TRUE(CodingTypeHstToHdi(MEDIA_MIME_VIDEO_H265)
-                == static_cast<OMX_VIDEO_CODINGTYPE>(CODEC_OMX_VIDEO_CodingHEVC));
+    ASSERT_TRUE(
+        CodingTypeHstToHdi(MEDIA_MIME_VIDEO_H265) == static_cast<OMX_VIDEO_CODINGTYPE>(CODEC_OMX_VIDEO_CodingHEVC));
 }
 
 HWTEST(TestPluginSetting, format_hst_to_omx, TestSize.Level1)
@@ -170,10 +170,10 @@ HWTEST(TestPluginSetting, format_hst_to_omx, TestSize.Level1)
 
 HWTEST(TestPluginSetting, get_omx_buffer_type, TestSize.Level1)
 {
-    ASSERT_TRUE(GetOmxBufferType(static_cast<const Plugin::MemoryType>(MemoryType::SHARE_MEMORY), true)
-                == CODEC_BUFFER_TYPE_AVSHARE_MEM_FD);
-    ASSERT_TRUE(GetOmxBufferType(static_cast<const Plugin::MemoryType>(MemoryType::VIRTUAL_ADDR), true)
-                == CODEC_BUFFER_TYPE_INVALID);
+    ASSERT_TRUE(GetOmxBufferType(static_cast<const Plugin::MemoryType>(MemoryType::SHARE_MEMORY), true) ==
+                CODEC_BUFFER_TYPE_AVSHARE_MEM_FD);
+    ASSERT_TRUE(GetOmxBufferType(static_cast<const Plugin::MemoryType>(MemoryType::VIRTUAL_ADDR), true) ==
+                CODEC_BUFFER_TYPE_INVALID);
 }
 
 HWTEST(TestPluginSetting, assign_parameter_if_match, TestSize.Level1)

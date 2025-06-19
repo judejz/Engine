@@ -24,9 +24,9 @@ class SourceBase {
 public:
     virtual ~SourceBase() = default;
     virtual int32_t Init(std::string& uri) = 0;
-    virtual int32_t GetTrackCount(uint32_t &trackCount) = 0;
-    virtual int32_t GetSourceFormat(Media::Format &format)  = 0;
-    virtual int32_t GetTrackFormat(Media::Format &format, uint32_t trackIndex) = 0;
+    virtual int32_t GetTrackCount(uint32_t& trackCount) = 0;
+    virtual int32_t GetSourceFormat(Media::Format& format) = 0;
+    virtual int32_t GetTrackFormat(Media::Format& format, uint32_t trackIndex) = 0;
     virtual uintptr_t GetSourceAddr() = 0;
 };
 } // namespace MediaAVCodec

@@ -58,7 +58,7 @@ public:
     std::string GetMediaPath(uint32_t resId) override;
     std::string GetMediaPathByName(const std::string& resName) override;
     std::string GetRawfile(const std::string& fileName) override;
-    bool GetRawFileData(const std::string& rawFile, size_t& len, std::unique_ptr<uint8_t[]> &dest) override;
+    bool GetRawFileData(const std::string& rawFile, size_t& len, std::unique_ptr<uint8_t[]>& dest) override;
     bool GetRawFileData(const std::string& rawFile, size_t& len, std::unique_ptr<uint8_t[]>& dest,
         const std::string& bundleName, const std::string& moduleName) override;
     bool GetMediaData(uint32_t resId, size_t& len, std::unique_ptr<uint8_t[]>& dest) override;

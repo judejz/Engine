@@ -27,119 +27,102 @@ using namespace OHOS;
 using namespace OHOS::AudioStandard;
 
 namespace {
-    class BenchmarkAudiomanagerTest : public benchmark::Fixture {
-    public:
-        BenchmarkAudiomanagerTest()
-        {
-            Iterations(iterations);
-            Repetitions(repetitions);
-            ReportAggregatesOnly();
-        }
-
-        ~BenchmarkAudiomanagerTest() override = default;
-
-        void SetUp(const ::benchmark::State &state) override
-        {
-            sleep(1);
-            instance = AudioSystemManager::GetInstance();
-            sleep(1);
-        }
-
-        void TearDown(const ::benchmark::State &state) override
-        {
-        }
-
-    protected:
-        AudioSystemManager *instance;
-        const int32_t RENDERER_FLAG = 0;
-        const int32_t repetitions = 3;
-        const int32_t iterations = 300;
-        const int32_t MAX_VOL = 15;
-        const int32_t MIN_VOL = 0;
-    };
-
-    // SetDeviceActiveAbility
-    BENCHMARK_F(BenchmarkAudiomanagerTest, SetDeviceActiveAbilityTestCase)
-    (
-        benchmark::State &state)
+class BenchmarkAudiomanagerTest : public benchmark::Fixture {
+public:
+    BenchmarkAudiomanagerTest()
     {
-        while (state.KeepRunning())
-        {
-            auto ret = instance->SetDeviceActive(ActiveDeviceType::SPEAKER, true);
-            if (ret != SUCCESS)
-            {
-                state.SkipWithError("SetDeviceActiveAbilityTestCase audioManager SetDeviceActive true failed.");
-            }
-            state.PauseTiming();
-            ret = instance->SetDeviceActive(ActiveDeviceType::SPEAKER, false);
-            if (ret != SUCCESS)
-            {
-                state.SkipWithError("SetDeviceActiveAbilityTestCase audioManager SetDeviceActive false failed.");
-            }
-            state.ResumeTiming();
-        }
+        Iterations(iterations);
+        Repetitions(repetitions);
+        ReportAggregatesOnly();
     }
 
-    // SetVolumeAbility
-    BENCHMARK_F(BenchmarkAudiomanagerTest, SetVolumeAbilityTestCase)
-    (
-        benchmark::State &state)
+    ~BenchmarkAudiomanagerTest() override = default;
+
+    void SetUp(const ::benchmark::State& state) override
     {
-        while (state.KeepRunning())
-        {
-            auto ret = instance->SetVolume(AudioVolumeType::STREAM_RING, MAX_VOL);
-            if (ret != SUCCESS)
-            {
-                state.SkipWithError("SetVolumeAbilityTestCase audioManager SetVolume MAX_VOL failed.");
-            }
-            state.PauseTiming();
-            ret = instance->SetVolume(AudioVolumeType::STREAM_RING, MIN_VOL);
-            if (ret != SUCCESS)
-            {
-                state.SkipWithError("SetVolumeAbilityTestCase audioManager SetVolume MIN_VOL failed.");
-            }
-            state.ResumeTiming();
-        }
+        sleep(1);
+        instance = AudioSystemManager::GetInstance();
+        sleep(1);
     }
 
-    // SetMuteAbility
-    BENCHMARK_F(BenchmarkAudiomanagerTest, SetMuteAbilityTestCase)
-    (
-        benchmark::State &state)
-    {
-        while (state.KeepRunning())
-        {
-            state.PauseTiming();
-            int32_t ret = instance->SetMute(AudioVolumeType::STREAM_RING, true);
-            if (ret != SUCCESS)
-            {
-                state.SkipWithError("SetVolumeAbilityTestCase audioManager SetDeviceActive false failed.");
-            }
-            state.ResumeTiming();
-            ret = instance->SetMute(AudioVolumeType::STREAM_RING, false);
-            if (ret != SUCCESS)
-            {
-                state.SkipWithError("SetVolumeAbilityTestCase audioManager SetDeviceActive false failed.");
-            }
-        }
-    }
+    void TearDown(const ::benchmark::State& state) override {}
 
-    // GetPreferredInputDeviceForCapturerInfo
-    BENCHMARK_F(BenchmarkAudiomanagerTest, GetPreferredInputDeviceForCapturerInfoTestCase)
-    (
-        benchmark::State &state)
-    {
-        while (state.KeepRunning())
-        {
-            int32_t ret = instance->GetPreferredInputDeviceDescriptors();
-            if (ret != SUCCESS)
-            {
-                state.SkipWithError("Get preferred input device for capturer info failed.");
-            }
-        }
-    }
+protected:
+    AudioSystemManager* instance;
+    const int32_t RENDERER_FLAG = 0;
+    const int32_t repetitions = 3;
+    const int32_t iterations = 300;
+    const int32_t MAX_VOL = 15;
+    const int32_t MIN_VOL = 0;
+};
 
+// SetDeviceActiveAbility
+BENCHMARK_F(BenchmarkAudiomanagerTest, SetDeviceActiveAbilityTestCase)
+(benchmark::State& state)
+{
+    while (state.KeepRunning()) {
+        auto ret = instance->SetDeviceActive(ActiveDeviceType::SPEAKER, true);
+        if (ret != SUCCESS) {
+            state.SkipWithError("SetDeviceActiveAbilityTestCase audioManager SetDeviceActive true failed.");
+        }
+        state.PauseTiming();
+        ret = instance->SetDeviceActive(ActiveDeviceType::SPEAKER, false);
+        if (ret != SUCCESS) {
+            state.SkipWithError("SetDeviceActiveAbilityTestCase audioManager SetDeviceActive false failed.");
+        }
+        state.ResumeTiming();
+    }
 }
+
+// SetVolumeAbility
+BENCHMARK_F(BenchmarkAudiomanagerTest, SetVolumeAbilityTestCase)
+(benchmark::State& state)
+{
+    while (state.KeepRunning()) {
+        auto ret = instance->SetVolume(AudioVolumeType::STREAM_RING, MAX_VOL);
+        if (ret != SUCCESS) {
+            state.SkipWithError("SetVolumeAbilityTestCase audioManager SetVolume MAX_VOL failed.");
+        }
+        state.PauseTiming();
+        ret = instance->SetVolume(AudioVolumeType::STREAM_RING, MIN_VOL);
+        if (ret != SUCCESS) {
+            state.SkipWithError("SetVolumeAbilityTestCase audioManager SetVolume MIN_VOL failed.");
+        }
+        state.ResumeTiming();
+    }
+}
+
+// SetMuteAbility
+BENCHMARK_F(BenchmarkAudiomanagerTest, SetMuteAbilityTestCase)
+(benchmark::State& state)
+{
+    while (state.KeepRunning()) {
+        state.PauseTiming();
+        int32_t ret = instance->SetMute(AudioVolumeType::STREAM_RING, true);
+        if (ret != SUCCESS) {
+            state.SkipWithError("SetVolumeAbilityTestCase audioManager SetDeviceActive false failed.");
+        }
+        state.ResumeTiming();
+        ret = instance->SetMute(AudioVolumeType::STREAM_RING, false);
+        if (ret != SUCCESS) {
+            state.SkipWithError("SetVolumeAbilityTestCase audioManager SetDeviceActive false failed.");
+        }
+    }
+}
+
+// GetPreferredInputDeviceForCapturerInfo
+BENCHMARK_F(BenchmarkAudiomanagerTest, GetPreferredInputDeviceForCapturerInfoTestCase)
+(benchmark::State& state)
+{
+    while (state.KeepRunning()) {
+        int32_t ret = instance->GetPreferredInputDeviceDescriptors();
+        if (ret != SUCCESS) {
+            state.SkipWithError("Get preferred input device for capturer info failed.");
+        }
+    }
+}
+
+} // namespace
 
 // Run the benchmark
 BENCHMARK_MAIN();

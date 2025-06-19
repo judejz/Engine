@@ -49,7 +49,7 @@ const static std::string EXTENDED_ENCODER = "image/jpeg,image/png,image/webp";
 static constexpr size_t SIZE_ZERO = 0;
 
 #ifdef HEIF_HW_ENCODE_ENABLE
-static bool IsEncodeSecureMode(const std::string &name)
+static bool IsEncodeSecureMode(const std::string& name)
 {
     std::string prefix = ".secure";
     if (name.length() <= prefix.length()) {
@@ -62,8 +62,7 @@ static bool IsEncodeSecureMode(const std::string &name)
 static bool IsSupportHeifEncode()
 {
 #ifdef HEIF_HW_ENCODE_ENABLE
-    sptr<HDI::Codec::V3_0::ICodecComponentManager> manager =
-            HDI::Codec::V3_0::ICodecComponentManager::Get(false);
+    sptr<HDI::Codec::V3_0::ICodecComponentManager> manager = HDI::Codec::V3_0::ICodecComponentManager::Get(false);
     if (manager == nullptr) {
         return false;
     }
@@ -78,8 +77,8 @@ static bool IsSupportHeifEncode()
         return false;
     }
     for (const auto& cap : capList) {
-        if (cap.role == HDI::Codec::V3_0::MEDIA_ROLETYPE_VIDEO_HEVC &&
-            cap.type == HDI::Codec::V3_0::VIDEO_ENCODER && !IsEncodeSecureMode(cap.compName)) {
+        if (cap.role == HDI::Codec::V3_0::MEDIA_ROLETYPE_VIDEO_HEVC && cap.type == HDI::Codec::V3_0::VIDEO_ENCODER &&
+            !IsEncodeSecureMode(cap.compName)) {
             return true;
         }
     }
@@ -87,22 +86,23 @@ static bool IsSupportHeifEncode()
     return false;
 }
 
-uint32_t ImagePacker::GetSupportedFormats(std::set<std::string> &formats)
+uint32_t ImagePacker::GetSupportedFormats(std::set<std::string>& formats)
 {
     formats.clear();
     std::vector<ClassInfo> classInfos;
-    uint32_t ret = ImageUtils::GetPluginServer().PluginServerGetClassInfo<AbsImageEncoder>(AbsImageEncoder::SERVICE_DEFAULT, classInfos);
+    uint32_t ret = ImageUtils::GetPluginServer().PluginServerGetClassInfo<AbsImageEncoder>(
+        AbsImageEncoder::SERVICE_DEFAULT, classInfos);
     if (ret != SUCCESS) {
         IMAGE_LOGE("get class info from plugin server failed, ret:%{public}u.", ret);
         return ret;
     }
-    for (auto &info : classInfos) {
-        std::map<std::string, AttrData> &capbility = info.capabilities;
+    for (auto& info : classInfos) {
+        std::map<std::string, AttrData>& capbility = info.capabilities;
         auto iter = capbility.find(IMAGE_ENCODE_FORMAT);
         if (iter == capbility.end()) {
             continue;
         }
-        AttrData &attr = iter->second;
+        AttrData& attr = iter->second;
         std::string format;
         if (attr.GetValue(format) != SUCCESS) {
             IMAGE_LOGE("attr data get format failed.");
@@ -121,7 +121,7 @@ uint32_t ImagePacker::GetSupportedFormats(std::set<std::string> &formats)
     return SUCCESS;
 }
 
-uint32_t ImagePacker::StartPackingImpl(const PackOption &option)
+uint32_t ImagePacker::StartPackingImpl(const PackOption& option)
 {
     if (packerStream_ == nullptr || packerStream_.get() == nullptr) {
         IMAGE_LOGE("make buffer packer stream failed.");
@@ -132,7 +132,7 @@ uint32_t ImagePacker::StartPackingImpl(const PackOption &option)
         return ERR_IMAGE_MISMATCHED_FORMAT;
     }
     encodeToSdr_ = ((option.desiredDynamicRange == EncodeDynamicRange::SDR) ||
-        (option.format != IMAGE_JPEG_FORMAT && option.format != IMAGE_HEIF_FORMAT));
+                    (option.format != IMAGE_JPEG_FORMAT && option.format != IMAGE_HEIF_FORMAT));
     PlEncodeOptions plOpts;
     CopyOptionsToPlugin(option, plOpts);
     return DoEncodingFunc([this, &plOpts](ImagePlugin::AbsImageEncoder* encoder) {
@@ -140,12 +140,11 @@ uint32_t ImagePacker::StartPackingImpl(const PackOption &option)
     });
 }
 
-uint32_t ImagePacker::StartPacking(uint8_t *outputData, uint32_t maxSize, const PackOption &option)
+uint32_t ImagePacker::StartPacking(uint8_t* outputData, uint32_t maxSize, const PackOption& option)
 {
     ImageTrace imageTrace("ImagePacker::StartPacking by outputData");
     if (!IsPackOptionValid(option)) {
-        IMAGE_LOGE("array startPacking option invalid %{public}s, %{public}u.", option.format.c_str(),
-            option.quality);
+        IMAGE_LOGE("array startPacking option invalid %{public}s, %{public}u.", option.format.c_str(), option.quality);
         return ERR_IMAGE_INVALID_PARAMETER;
     }
 
@@ -153,7 +152,7 @@ uint32_t ImagePacker::StartPacking(uint8_t *outputData, uint32_t maxSize, const 
         IMAGE_LOGE("output buffer is null.");
         return ERR_IMAGE_INVALID_PARAMETER;
     }
-    BufferPackerStream *stream = new (std::nothrow) BufferPackerStream(outputData, maxSize);
+    BufferPackerStream* stream = new (std::nothrow) BufferPackerStream(outputData, maxSize);
     if (stream == nullptr) {
         IMAGE_LOGE("make buffer packer stream failed.");
         return ERR_IMAGE_DATA_ABNORMAL;
@@ -163,15 +162,15 @@ uint32_t ImagePacker::StartPacking(uint8_t *outputData, uint32_t maxSize, const 
     return StartPackingImpl(option);
 }
 
-uint32_t ImagePacker::StartPacking(const std::string &filePath, const PackOption &option)
+uint32_t ImagePacker::StartPacking(const std::string& filePath, const PackOption& option)
 {
     ImageTrace imageTrace("ImagePacker::StartPacking by filePath");
     if (!IsPackOptionValid(option)) {
-        IMAGE_LOGE("filepath startPacking option invalid %{public}s, %{public}u.", option.format.c_str(),
-            option.quality);
+        IMAGE_LOGE(
+            "filepath startPacking option invalid %{public}s, %{public}u.", option.format.c_str(), option.quality);
         return ERR_IMAGE_INVALID_PARAMETER;
     }
-    FilePackerStream *stream = new (std::nothrow) FilePackerStream(filePath);
+    FilePackerStream* stream = new (std::nothrow) FilePackerStream(filePath);
     if (stream == nullptr) {
         IMAGE_LOGE("make file packer stream failed.");
         return ERR_IMAGE_DATA_ABNORMAL;
@@ -181,14 +180,14 @@ uint32_t ImagePacker::StartPacking(const std::string &filePath, const PackOption
     return StartPackingImpl(option);
 }
 
-uint32_t ImagePacker::StartPacking(const int &fd, const PackOption &option)
+uint32_t ImagePacker::StartPacking(const int& fd, const PackOption& option)
 {
     ImageTrace imageTrace("ImagePacker::StartPacking by fd");
     if (!IsPackOptionValid(option)) {
         IMAGE_LOGE("fd startPacking option invalid %{public}s, %{public}u.", option.format.c_str(), option.quality);
         return ERR_IMAGE_INVALID_PARAMETER;
     }
-    FilePackerStream *stream = new (std::nothrow) FilePackerStream(fd);
+    FilePackerStream* stream = new (std::nothrow) FilePackerStream(fd);
     if (stream == nullptr) {
         IMAGE_LOGE("make file packer stream failed.");
         return ERR_IMAGE_DATA_ABNORMAL;
@@ -198,15 +197,15 @@ uint32_t ImagePacker::StartPacking(const int &fd, const PackOption &option)
     return StartPackingImpl(option);
 }
 
-uint32_t ImagePacker::StartPacking(std::ostream &outputStream, const PackOption &option)
+uint32_t ImagePacker::StartPacking(std::ostream& outputStream, const PackOption& option)
 {
     ImageTrace imageTrace("ImagePacker::StartPacking by outputStream");
     if (!IsPackOptionValid(option)) {
-        IMAGE_LOGE("outputStream startPacking option invalid %{public}s, %{public}u.", option.format.c_str(),
-            option.quality);
+        IMAGE_LOGE(
+            "outputStream startPacking option invalid %{public}s, %{public}u.", option.format.c_str(), option.quality);
         return ERR_IMAGE_INVALID_PARAMETER;
     }
-    OstreamPackerStream *stream = new (std::nothrow) OstreamPackerStream(outputStream);
+    OstreamPackerStream* stream = new (std::nothrow) OstreamPackerStream(outputStream);
     if (stream == nullptr) {
         IMAGE_LOGE("make ostream packer stream failed.");
         return ERR_IMAGE_DATA_ABNORMAL;
@@ -218,7 +217,7 @@ uint32_t ImagePacker::StartPacking(std::ostream &outputStream, const PackOption 
 
 // JNI adapter method, this method be called by jni and the outputStream be created by jni, here we manage the lifecycle
 // of the outputStream
-uint32_t ImagePacker::StartPackingAdapter(PackerStream &outputStream, const PackOption &option)
+uint32_t ImagePacker::StartPackingAdapter(PackerStream& outputStream, const PackOption& option)
 {
     FreeOldPackerStream();
     packerStream_ = std::unique_ptr<PackerStream>(&outputStream);
@@ -230,24 +229,23 @@ uint32_t ImagePacker::StartPackingAdapter(PackerStream &outputStream, const Pack
     return StartPackingImpl(option);
 }
 
-uint32_t ImagePacker::AddImage(PixelMap &pixelMap)
+uint32_t ImagePacker::AddImage(PixelMap& pixelMap)
 {
     ImageUtils::DumpPixelMapBeforeEncode(pixelMap);
     ImageTrace imageTrace("ImagePacker::AddImage by pixelMap");
 
-    return DoEncodingFunc([this, &pixelMap](ImagePlugin::AbsImageEncoder* encoder) {
-        return encoder->AddImage(pixelMap);
-    });
+    return DoEncodingFunc(
+        [this, &pixelMap](ImagePlugin::AbsImageEncoder* encoder) { return encoder->AddImage(pixelMap); });
 }
 
-uint32_t ImagePacker::AddImage(ImageSource &source)
+uint32_t ImagePacker::AddImage(ImageSource& source)
 {
     ImageTrace imageTrace("ImagePacker::AddImage by imageSource");
     DecodeOptions decodeOpts;
     decodeOpts.desiredDynamicRange = encodeToSdr_ ? DecodeDynamicRange::SDR : DecodeDynamicRange::AUTO;
     uint32_t ret = SUCCESS;
     if (pixelMap_ != nullptr) {
-        pixelMap_.reset();  // release old inner pixelmap
+        pixelMap_.reset(); // release old inner pixelmap
     }
     pixelMap_ = source.CreatePixelMap(decodeOpts, ret);
     if (ret != SUCCESS) {
@@ -263,14 +261,14 @@ uint32_t ImagePacker::AddImage(ImageSource &source)
     return AddImage(*pixelMap_.get());
 }
 
-uint32_t ImagePacker::AddImage(ImageSource &source, uint32_t index)
+uint32_t ImagePacker::AddImage(ImageSource& source, uint32_t index)
 {
     ImageTrace imageTrace("ImagePacker::AddImage by imageSource and index %{public}u", index);
     DecodeOptions decodeOpts;
     decodeOpts.desiredDynamicRange = encodeToSdr_ ? DecodeDynamicRange::SDR : DecodeDynamicRange::AUTO;
     uint32_t ret = SUCCESS;
     if (pixelMap_ != nullptr) {
-        pixelMap_.reset();  // release old inner pixelmap
+        pixelMap_.reset(); // release old inner pixelmap
     }
     pixelMap_ = source.CreatePixelMap(index, decodeOpts, ret);
     if (ret != SUCCESS) {
@@ -288,16 +286,18 @@ uint32_t ImagePacker::AddImage(ImageSource &source, uint32_t index)
 uint32_t ImagePacker::FinalizePacking()
 {
     ImageTrace imageTrace("ImagePacker::FinalizePacking");
-    return DoEncodingFunc([](ImagePlugin::AbsImageEncoder* encoder) {
-        auto res = encoder->FinalizeEncode();
-        if (res != SUCCESS) {
-            IMAGE_LOGE("FinalizePacking failed %{public}d.", res);
-        }
-        return res;
-        }, false);
+    return DoEncodingFunc(
+        [](ImagePlugin::AbsImageEncoder* encoder) {
+            auto res = encoder->FinalizeEncode();
+            if (res != SUCCESS) {
+                IMAGE_LOGE("FinalizePacking failed %{public}d.", res);
+            }
+            return res;
+        },
+        false);
 }
 
-uint32_t ImagePacker::FinalizePacking(int64_t &packedSize)
+uint32_t ImagePacker::FinalizePacking(int64_t& packedSize)
 {
     uint32_t ret = FinalizePacking();
     if (packerStream_ != nullptr) {
@@ -307,18 +307,18 @@ uint32_t ImagePacker::FinalizePacking(int64_t &packedSize)
     return ret;
 }
 
-static ImagePlugin::AbsImageEncoder* GetEncoder(PluginServer &pluginServer, std::string format)
+static ImagePlugin::AbsImageEncoder* GetEncoder(PluginServer& pluginServer, std::string format)
 {
     std::map<std::string, AttrData> capabilities;
     capabilities.insert(std::map<std::string, AttrData>::value_type(IMAGE_ENCODE_FORMAT, AttrData(format)));
     return pluginServer.CreateObject<AbsImageEncoder>(AbsImageEncoder::SERVICE_DEFAULT, capabilities);
 }
 
-bool ImagePacker::GetEncoderPlugin(const PackOption &option)
+bool ImagePacker::GetEncoderPlugin(const PackOption& option)
 {
     encoders_.clear();
     IMAGE_LOGD("GetEncoderPlugin current encoder plugin size %{public}zu.", encoders_.size());
-    auto &pluginServer = ImageUtils::GetPluginServer();
+    auto& pluginServer = ImageUtils::GetPluginServer();
     auto encoder = GetEncoder(pluginServer, EXTENDED_ENCODER);
     if (encoder != nullptr) {
         encoders_.emplace_back(std::unique_ptr<ImagePlugin::AbsImageEncoder>(encoder));
@@ -329,13 +329,12 @@ bool ImagePacker::GetEncoderPlugin(const PackOption &option)
     if (encoder != nullptr) {
         encoders_.emplace_back(std::unique_ptr<ImagePlugin::AbsImageEncoder>(encoder));
     } else {
-        IMAGE_LOGD("GetEncoderPlugin get %{public}s plugin failed, use ext_encoder plugin",
-            option.format.c_str());
+        IMAGE_LOGD("GetEncoderPlugin get %{public}s plugin failed, use ext_encoder plugin", option.format.c_str());
     }
     return encoders_.size() != SIZE_ZERO;
 }
 
-void ImagePacker::CopyOptionsToPlugin(const PackOption &opts, PlEncodeOptions &plOpts)
+void ImagePacker::CopyOptionsToPlugin(const PackOption& opts, PlEncodeOptions& plOpts)
 {
     plOpts.delayTimes = opts.delayTimes;
     plOpts.loop = opts.loop;
@@ -354,7 +353,7 @@ void ImagePacker::FreeOldPackerStream()
     }
 }
 
-bool ImagePacker::IsPackOptionValid(const PackOption &option)
+bool ImagePacker::IsPackOptionValid(const PackOption& option)
 {
     return !(option.quality > QUALITY_MAX || option.format.empty());
 }
@@ -386,14 +385,12 @@ uint32_t ImagePacker::DoEncodingFunc(std::function<uint32_t(ImagePlugin::AbsImag
     if (isSuccessOnce) {
         return SUCCESS;
     }
-    return (rets.size() == SIZE_ZERO)?ERR_IMAGE_DECODE_ABNORMAL:rets.front();
+    return (rets.size() == SIZE_ZERO) ? ERR_IMAGE_DECODE_ABNORMAL : rets.front();
 }
 
 // class reference need explicit constructor and destructor, otherwise unique_ptr<T> use unnormal
-ImagePacker::ImagePacker()
-{}
+ImagePacker::ImagePacker() {}
 
-ImagePacker::~ImagePacker()
-{}
+ImagePacker::~ImagePacker() {}
 } // namespace Media
 } // namespace OHOS

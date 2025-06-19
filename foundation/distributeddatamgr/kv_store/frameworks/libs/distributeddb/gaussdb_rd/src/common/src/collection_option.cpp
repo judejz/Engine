@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "collection_option.h"
 
@@ -24,11 +24,11 @@
 
 namespace DocumentDB {
 namespace {
-constexpr const char *OPT_MAX_DOC = "maxdoc";
-constexpr const char *OPT_COLLECTION_MODE = "mode";
-constexpr const char *KV_COLLECTION_MODE = "kv";
+constexpr const char* OPT_MAX_DOC = "maxdoc";
+constexpr const char* OPT_COLLECTION_MODE = "mode";
+constexpr const char* KV_COLLECTION_MODE = "kv";
 
-int CFG_IsValid(const JsonObject &config)
+int CFG_IsValid(const JsonObject& config)
 {
     JsonObject child = config.GetChild();
     while (!child.IsNull()) {
@@ -51,16 +51,15 @@ int CFG_IsValid(const JsonObject &config)
 }
 } // namespace
 
-CollectionOption CollectionOption::ReadOption(const std::string &optStr, int &errCode)
+CollectionOption CollectionOption::ReadOption(const std::string& optStr, int& errCode)
 {
     if (optStr.empty()) {
         return {};
     }
 
     std::string lowerCaseOptStr = optStr;
-    std::transform(lowerCaseOptStr.begin(), lowerCaseOptStr.end(), lowerCaseOptStr.begin(), [](unsigned char c) {
-        return std::tolower(c);
-    });
+    std::transform(lowerCaseOptStr.begin(), lowerCaseOptStr.end(), lowerCaseOptStr.begin(),
+        [](unsigned char c) { return std::tolower(c); });
 
     JsonObject collOpt = JsonObject::Parse(lowerCaseOptStr, errCode);
     if (errCode != E_OK) {

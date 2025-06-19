@@ -36,24 +36,16 @@ public:
     void TearDown();
 };
 
-void PreferencesFileTest::SetUpTestCase(void)
-{
-}
+void PreferencesFileTest::SetUpTestCase(void) {}
 
-void PreferencesFileTest::TearDownTestCase(void)
-{
-}
+void PreferencesFileTest::TearDownTestCase(void) {}
 
-void PreferencesFileTest::SetUp(void)
-{
-}
+void PreferencesFileTest::SetUp(void) {}
 
-void PreferencesFileTest::TearDown(void)
-{
-}
+void PreferencesFileTest::TearDown(void) {}
 
-int PreferencesPutValue(std::shared_ptr<Preferences> pref, const std::string &intKey, int intValue,
-    const std::string &strKey, const std::string &strValue)
+int PreferencesPutValue(std::shared_ptr<Preferences> pref, const std::string& intKey, int intValue,
+    const std::string& strKey, const std::string& strValue)
 {
     pref->PutInt(intKey, intValue);
     pref->PutString(strKey, strValue);
@@ -250,4 +242,4 @@ HWTEST_F(PreferencesFileTest, NativePreferencesFileTest_004, TestSize.Level3)
     ret = PreferencesHelper::DeletePreferences("/data/test/test_helper");
     EXPECT_EQ(ret, E_OK);
 }
-}
+} // namespace

@@ -29,7 +29,6 @@ public:
 
 protected:
     void PrepareSpecializedComponent() override;
-
 };
 
 } // namespace OHOS::Ace::Framework

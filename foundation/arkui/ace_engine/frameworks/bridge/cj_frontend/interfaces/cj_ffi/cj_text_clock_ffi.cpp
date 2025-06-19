@@ -23,7 +23,6 @@
 #include "bridge/common/utils/utils.h"
 #include "core/components/common/properties/text_style_parser.h"
 
-
 using namespace OHOS::Ace;
 using namespace OHOS::FFI;
 using namespace OHOS::Ace::Framework;
@@ -82,8 +81,7 @@ VectorNativeTextShadow FFICJCreateVectorNativeTextShadow(int64_t size)
     return new std::vector<NativeTextShadow>(size);
 }
 
-void FFICJVectorNativeTextShadowSetElement(
-    VectorNativeTextShadow vec, int64_t index, NativeTextShadow textShadow)
+void FFICJVectorNativeTextShadowSetElement(VectorNativeTextShadow vec, int64_t index, NativeTextShadow textShadow)
 {
     LOGI("NativeTextShadow Vector Set Element");
     auto actualVec = reinterpret_cast<std::vector<NativeTextShadow>*>(vec);
@@ -189,7 +187,7 @@ void FfiOHOSAceFrameworkTextClockFontFamily(const char* fontFamily)
 void FfiOHOSAceFrameworkTextClockTextShadow(VectorStringPtr vecContent)
 {
     auto nativeTextShadowVec = *reinterpret_cast<std::vector<NativeTextShadow>*>(vecContent);
-    
+
     std::vector<Shadow> shadows(nativeTextShadowVec.size());
     for (size_t i = 0; i < nativeTextShadowVec.size(); i++) {
         Dimension dOffsetX(nativeTextShadowVec[i].offsetX, DimensionUnit::VP);
@@ -200,7 +198,7 @@ void FfiOHOSAceFrameworkTextClockTextShadow(VectorStringPtr vecContent)
         shadows[i].SetOffsetY(dOffsetY.Value());
         shadows[i].SetColor(Color(nativeTextShadowVec[i].color));
     }
-    
+
     TextClockModel::GetInstance()->SetTextShadow(shadows);
 }
 

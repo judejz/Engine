@@ -31,8 +31,8 @@ public:
     DISALLOW_COPY_AND_MOVE(HdfDeviceEventDispatch);
     virtual ~HdfDeviceEventDispatch();
 
-    int32_t EventPkgCallback(const std::vector<EventPackage> &pkgs, uint32_t devIndex) override;
-    int32_t HotPlugCallback(const HotPlugEvent &event) override;
+    int32_t EventPkgCallback(const std::vector<EventPackage>& pkgs, uint32_t devIndex) override;
+    int32_t HotPlugCallback(const HotPlugEvent& event) override;
 
 private:
     static InjectThread injectThread_;

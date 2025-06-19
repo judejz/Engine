@@ -119,8 +119,8 @@ const Dimension CALC_TEST { 10.0, DimensionUnit::CALC };
 const Dimension ERROR_CALC_TEST { -10.0, DimensionUnit::CALC };
 const Offset MOUSE_GLOBAL_LOCATION = { 100, 200 };
 const uint32_t SYMBOL_ID = 1;
-std::list<std::pair<std::string, int32_t>> TEXT_FONTFEATURE = {{ "subs", 1 }};
-std::list<std::pair<std::string, int32_t>> TEXT_FONTFEATURE_2 = {{ "subs", 0 }};
+std::list<std::pair<std::string, int32_t>> TEXT_FONTFEATURE = { { "subs", 1 } };
+std::list<std::pair<std::string, int32_t>> TEXT_FONTFEATURE_2 = { { "subs", 0 } };
 std::vector<Color> SYMBOL_COLOR_LIST_1 = { Color::FromRGB(255, 100, 100) };
 std::vector<Color> SYMBOL_COLOR_LIST_2 = { Color::FromRGB(255, 100, 100), Color::FromRGB(255, 255, 100) };
 const uint32_t RENDER_STRATEGY_SINGLE = 0;
@@ -153,22 +153,18 @@ const TextStyle TEXT_STYLE_1(10.0);
 const TextStyle TEXT_STYLE_2(20.0);
 const TextStyle TEXT_STYLE_3(30.0);
 const TextSpanOptions TEXT_SPAN_OPTIONS_1 = { .value = INIT_VALUE_1, .style = TEXT_STYLE_1 };
-const ImageSpanAttribute IMAGE_SPAN_ATTRIBUTE_1 = {
-    .size = ImageSpanSize{ .width = 200.0_px, .height = 100.0_px },
+const ImageSpanAttribute IMAGE_SPAN_ATTRIBUTE_1 = { .size = ImageSpanSize { .width = 200.0_px, .height = 100.0_px },
     .verticalAlign = VerticalAlign::CENTER,
     .objectFit = ImageFit::COVER,
     .marginProp = std::nullopt,
     .borderRadius = std::nullopt,
-    .paddingProp = std::nullopt
-};
-const ImageSpanOptions IMAGE_SPAN_OPTIONS_1 = {
-    .offset = std::nullopt,
+    .paddingProp = std::nullopt };
+const ImageSpanOptions IMAGE_SPAN_OPTIONS_1 = { .offset = std::nullopt,
     .image = "app.media.icon",
     .bundleName = std::nullopt,
     .moduleName = std::nullopt,
     .imagePixelMap = std::nullopt,
-    .imageAttribute = IMAGE_SPAN_ATTRIBUTE_1
-};
+    .imageAttribute = IMAGE_SPAN_ATTRIBUTE_1 };
 
 struct TestCursorItem {
     int32_t index;
@@ -372,29 +368,29 @@ void RichEditorTestNg::ClearSpan()
 void RichEditorTestNg::InitAdjustObject(MockDataDetectorMgr& mockDataDetectorMgr)
 {
     EXPECT_CALL(mockDataDetectorMgr, GetCursorPosition(_, _))
-            .WillRepeatedly([](const std::string &text, int8_t offset) -> int8_t {
-                if (text.empty()) {
-                    return DEFAULT_RETURN_VALUE;
-                }
-                if (text.length() <= WORD_LIMIT_LEN) {
-                    return WORD_LIMIT_RETURN;
-                } else {
-                    return BEYOND_LIMIT_RETURN;
-                }
-            });
+        .WillRepeatedly([](const std::string& text, int8_t offset) -> int8_t {
+            if (text.empty()) {
+                return DEFAULT_RETURN_VALUE;
+            }
+            if (text.length() <= WORD_LIMIT_LEN) {
+                return WORD_LIMIT_RETURN;
+            } else {
+                return BEYOND_LIMIT_RETURN;
+            }
+        });
 
     EXPECT_CALL(mockDataDetectorMgr, GetWordSelection(_, _))
-            .WillRepeatedly([](const std::string &text, int8_t offset) -> std::vector<int8_t> {
-                if (text.empty()) {
-                    return std::vector<int8_t> { -1, -1 };
-                }
+        .WillRepeatedly([](const std::string& text, int8_t offset) -> std::vector<int8_t> {
+            if (text.empty()) {
+                return std::vector<int8_t> { -1, -1 };
+            }
 
-                if (text.length() <= WORD_LIMIT_LEN) {
-                    return std::vector<int8_t> { 2, 3 };
-                } else {
-                    return std::vector<int8_t> { 0, 2 };
-                }
-            });
+            if (text.length() <= WORD_LIMIT_LEN) {
+                return std::vector<int8_t> { 2, 3 };
+            } else {
+                return std::vector<int8_t> { 0, 2 };
+            }
+        });
 }
 
 void RichEditorTestNg::RequestFocus()
@@ -786,7 +782,7 @@ HWTEST_F(RichEditorTestNg, RichEditorModel010, TestSize.Level1)
     // add symbol
     SymbolSpanOptions symbolSpanOptions;
     symbolSpanOptions.symbolId = SYMBOL_ID;
-    auto richEditorController =  richEditorPattern->GetRichEditorController();
+    auto richEditorController = richEditorPattern->GetRichEditorController();
     ASSERT_NE(richEditorController, nullptr);
     richEditorController->AddSymbolSpan(symbolSpanOptions);
     richEditorPattern->HandleOnSelectAll();
@@ -955,25 +951,25 @@ HWTEST_F(RichEditorTestNg, RichEditorModel014, TestSize.Level1)
     ASSERT_NE(richEditorController, nullptr);
     TextSpanOptions options;
     options.value = INIT_VALUE_1;
- 
+
     // test paragraph  style wordBreak default value
     richEditorController->AddTextSpan(options);
     auto info = richEditorController->GetParagraphsInfo(1, sizeof(INIT_VALUE_1));
     EXPECT_EQ(static_cast<WordBreak>(info[0].wordBreak), WordBreak::BREAK_WORD);
- 
+
     // test paragraph style wordBreak value of WordBreak.NORMAL
     struct UpdateParagraphStyle style;
     style.wordBreak = WordBreak::NORMAL;
     richEditorController->UpdateParagraphStyle(1, sizeof(INIT_VALUE_1), style);
     info = richEditorController->GetParagraphsInfo(1, sizeof(INIT_VALUE_1));
     EXPECT_EQ(static_cast<WordBreak>(info[0].wordBreak), WordBreak::NORMAL);
- 
+
     // test paragraph style wordBreak value of WordBreak.BREAK_ALL
     style.wordBreak = WordBreak::BREAK_ALL;
     richEditorController->UpdateParagraphStyle(1, sizeof(INIT_VALUE_1), style);
     info = richEditorController->GetParagraphsInfo(1, sizeof(INIT_VALUE_1));
     EXPECT_EQ(static_cast<WordBreak>(info[0].wordBreak), WordBreak::BREAK_ALL);
-    
+
     // test paragraph style wordBreak value of WordBreak.BREAK_WORD
     style.wordBreak = WordBreak::BREAK_WORD;
     richEditorController->UpdateParagraphStyle(1, sizeof(INIT_VALUE_1), style);
@@ -1663,9 +1659,7 @@ HWTEST_F(RichEditorTestNg, PreventDefault001, TestSize.Level1)
     // add imageSpan
     ClearSpan();
     ImageSpanOptions imageSpanOptions;
-    GestureEventFunc callback2 = [](GestureEvent& info) {
-        info.SetPreventDefault(true);
-    };
+    GestureEventFunc callback2 = [](GestureEvent& info) { info.SetPreventDefault(true); };
     imageSpanOptions.userGestureOption.onClick = callback2;
     richEditorController->AddImageSpan(imageSpanOptions);
 
@@ -2604,13 +2598,13 @@ HWTEST_F(RichEditorTestNg, Selection003, TestSize.Level1)
     AddSpan(INIT_VALUE_1);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
- 
+
     /**
      * @tc.step: step2. Request focus.
      */
     auto focusHub = richEditorNode_->GetOrCreateFocusHub();
     focusHub->RequestFocusImmediately();
- 
+
     /**
      * @tc.step: step3. Call SetSelection with no menu
      * @tc.expected: Text is selected and the menu doesn't pop up
@@ -2641,7 +2635,7 @@ HWTEST_F(RichEditorTestNg, Selection003, TestSize.Level1)
     EXPECT_EQ(richEditorPattern->textSelector_.baseOffset, start);
     EXPECT_EQ(richEditorPattern->textSelector_.destinationOffset, end);
 }
- 
+
 /**
  * @tc.name: Selection004
  * @tc.desc: test SetSelection
@@ -2655,13 +2649,13 @@ HWTEST_F(RichEditorTestNg, Selection004, TestSize.Level1)
     AddSpan(INIT_VALUE_1);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
- 
+
     /**
      * @tc.step: step2. Request focus.
      */
     auto focusHub = richEditorNode_->GetOrCreateFocusHub();
     focusHub->RequestFocusImmediately();
- 
+
     /**
      * @tc.step: step3. Create a scene where the text menu has popped up.
      */
@@ -2671,7 +2665,7 @@ HWTEST_F(RichEditorTestNg, Selection004, TestSize.Level1)
     richEditorPattern->ShowSelectOverlay(
         richEditorPattern->textSelector_.firstHandle, richEditorPattern->textSelector_.secondHandle, false);
     EXPECT_TRUE(richEditorPattern->SelectOverlayIsOn());
- 
+
     /**
      * @tc.step: step4. Call SetSelection with menu pop up
      * @tc.expected: Text is selected and the menu still pop up
@@ -2701,7 +2695,7 @@ HWTEST_F(RichEditorTestNg, Selection004, TestSize.Level1)
     EXPECT_EQ(richEditorPattern->textSelector_.baseOffset, 0);
     EXPECT_EQ(richEditorPattern->textSelector_.destinationOffset, INIT_VALUE_1.length());
 }
- 
+
 /**
  * @tc.name: Selection005
  * @tc.desc: test SetSelection
@@ -2715,13 +2709,13 @@ HWTEST_F(RichEditorTestNg, Selection005, TestSize.Level1)
     AddSpan(INIT_VALUE_1);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
- 
+
     /**
      * @tc.step: step2. Request focus.
      */
     auto focusHub = richEditorNode_->GetOrCreateFocusHub();
     focusHub->RequestFocusImmediately();
- 
+
     /**
      * @tc.step: step3. Call SetSelection with no menu
      * @tc.expected: Text is selected and the menu doesn't pop up
@@ -2737,7 +2731,7 @@ HWTEST_F(RichEditorTestNg, Selection005, TestSize.Level1)
     EXPECT_EQ(richEditorPattern->textSelector_.baseOffset, start);
     EXPECT_EQ(richEditorPattern->textSelector_.destinationOffset, end);
 }
- 
+
 /**
  * @tc.name: Selection006
  * @tc.desc: test SetSelection
@@ -2751,13 +2745,13 @@ HWTEST_F(RichEditorTestNg, Selection006, TestSize.Level1)
     AddSpan(INIT_VALUE_1);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
- 
+
     /**
      * @tc.step: step2. Request focus.
      */
     auto focusHub = richEditorNode_->GetOrCreateFocusHub();
     focusHub->RequestFocusImmediately();
- 
+
     /**
      * @tc.step: step3. Create a scene where the text menu has popped up.
      */
@@ -2767,7 +2761,7 @@ HWTEST_F(RichEditorTestNg, Selection006, TestSize.Level1)
     richEditorPattern->ShowSelectOverlay(
         richEditorPattern->textSelector_.firstHandle, richEditorPattern->textSelector_.secondHandle, false);
     EXPECT_TRUE(richEditorPattern->SelectOverlayIsOn());
- 
+
     /**
      * @tc.step: step4. Call SetSelection with menu pop up.
      * @tc.expected: Text is selected and menu doesn't pop up.
@@ -2782,7 +2776,7 @@ HWTEST_F(RichEditorTestNg, Selection006, TestSize.Level1)
     EXPECT_EQ(richEditorPattern->textSelector_.baseOffset, 0);
     EXPECT_EQ(richEditorPattern->textSelector_.destinationOffset, INIT_VALUE_1.length());
 }
- 
+
 /**
  * @tc.name: Selection007
  * @tc.desc: test SetSelection
@@ -2796,13 +2790,13 @@ HWTEST_F(RichEditorTestNg, Selection007, TestSize.Level1)
     AddSpan(INIT_VALUE_1);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
- 
+
     /**
      * @tc.step: step2. Request focus.
      */
     auto focusHub = richEditorNode_->GetOrCreateFocusHub();
     focusHub->RequestFocusImmediately();
- 
+
     /**
      * @tc.step: step3. Call SetSelection with no menu
      * @tc.expected: Text is selected and the menu pop up
@@ -2818,7 +2812,7 @@ HWTEST_F(RichEditorTestNg, Selection007, TestSize.Level1)
     EXPECT_EQ(richEditorPattern->textSelector_.baseOffset, start);
     EXPECT_EQ(richEditorPattern->textSelector_.destinationOffset, end);
 }
- 
+
 /**
  * @tc.name: Selection008
  * @tc.desc: test SetSelection
@@ -2832,13 +2826,13 @@ HWTEST_F(RichEditorTestNg, Selection008, TestSize.Level1)
     AddSpan(INIT_VALUE_1);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
- 
+
     /**
      * @tc.step: step2. Request focus.
      */
     auto focusHub = richEditorNode_->GetOrCreateFocusHub();
     focusHub->RequestFocusImmediately();
- 
+
     /**
      * @tc.step: step3. Create a scene where the text menu has popped up.
      */
@@ -2848,7 +2842,7 @@ HWTEST_F(RichEditorTestNg, Selection008, TestSize.Level1)
     richEditorPattern->ShowSelectOverlay(
         richEditorPattern->textSelector_.firstHandle, richEditorPattern->textSelector_.secondHandle, false);
     EXPECT_TRUE(richEditorPattern->SelectOverlayIsOn());
- 
+
     /**
      * @tc.step: step4. Call SetSelection with menu pop up.
      * @tc.expected: Text is selected and menu pop up.
@@ -3227,7 +3221,7 @@ HWTEST_F(RichEditorTestNg, MoveHandle, TestSize.Level1)
     ASSERT_NE(richEditorPattern, nullptr);
 
     richEditorPattern->textResponseType_ = TextResponseType::LONG_PRESS;
-    richEditorPattern->selectOverlay_->ProcessOverlay({.animation = true});
+    richEditorPattern->selectOverlay_->ProcessOverlay({ .animation = true });
 
     richEditorPattern->textSelector_.selectionBaseOffset = OffsetF(20, 20);
     richEditorPattern->textSelector_.firstHandle = RectF(20, 20, 20, 20);
@@ -3412,7 +3406,8 @@ HWTEST_F(RichEditorTestNg, DoubleHandleClickEvent002, TestSize.Level1)
     AddSpan(TEST_INSERT_VALUE);
 
     TestParagraphRect paragraphRect = { .start = 0, .end = 1, .rects = { { -400.0, -400.0, 200.0, 200.0 } } };
-    TestParagraphItem paragraphItem = { .start = 0, .end = 1,
+    TestParagraphItem paragraphItem = { .start = 0,
+        .end = 1,
         .indexOffsetMap = { { 0, Offset(0, 0) }, { 6, Offset(50, 0) } },
         .testParagraphRects = { paragraphRect } };
     AddParagraph(paragraphItem);
@@ -3508,17 +3503,17 @@ HWTEST_F(RichEditorTestNg, CheckScrollable, TestSize.Level1)
  */
 HWTEST_F(RichEditorTestNg, NeedSoftKeyboard001, TestSize.Level1)
 {
-        /**
-         * @tc.step: step1. Get frameNode and pattern.
-         */
-        ASSERT_NE(richEditorNode_, nullptr);
-        auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
-        ASSERT_NE(richEditorPattern, nullptr);
+    /**
+     * @tc.step: step1. Get frameNode and pattern.
+     */
+    ASSERT_NE(richEditorNode_, nullptr);
+    auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
+    ASSERT_NE(richEditorPattern, nullptr);
 
-        /**
-         * @tc.steps: step2. Test whether rich editor need soft keyboard.
-         */
-        EXPECT_TRUE(richEditorPattern->NeedSoftKeyboard());
+    /**
+     * @tc.steps: step2. Test whether rich editor need soft keyboard.
+     */
+    EXPECT_TRUE(richEditorPattern->NeedSoftKeyboard());
 }
 /*
  * @tc.name: DoubleHandleClickEvent001
@@ -3578,8 +3573,8 @@ HWTEST_F(RichEditorTestNg, AdjustWordCursorAndSelect01, TestSize.Level1)
     richEditorPattern->lastClickTimeStamp_ = richEditorPattern->lastAiPosTimeStamp_ + seconds(2);
     int32_t spanStart = -1;
     std::string content = richEditorPattern->GetPositionSpansText(pos, spanStart);
-    mockDataDetectorMgr.AdjustCursorPosition(pos, content, richEditorPattern->lastAiPosTimeStamp_,
-                                             richEditorPattern->lastClickTimeStamp_);
+    mockDataDetectorMgr.AdjustCursorPosition(
+        pos, content, richEditorPattern->lastAiPosTimeStamp_, richEditorPattern->lastClickTimeStamp_);
     EXPECT_EQ(pos, 2);
 
     int32_t start = 1;
@@ -3591,8 +3586,8 @@ HWTEST_F(RichEditorTestNg, AdjustWordCursorAndSelect01, TestSize.Level1)
     AddSpan(INIT_VALUE_2);
     pos = 1;
     content = richEditorPattern->GetPositionSpansText(pos, spanStart);
-    mockDataDetectorMgr.AdjustCursorPosition(pos, content, richEditorPattern->lastAiPosTimeStamp_,
-                                             richEditorPattern->lastClickTimeStamp_);
+    mockDataDetectorMgr.AdjustCursorPosition(
+        pos, content, richEditorPattern->lastAiPosTimeStamp_, richEditorPattern->lastClickTimeStamp_);
     EXPECT_EQ(pos, 4);
 
     start = 1;
@@ -3604,8 +3599,8 @@ HWTEST_F(RichEditorTestNg, AdjustWordCursorAndSelect01, TestSize.Level1)
     ClearSpan();
     pos = 2;
     content = richEditorPattern->GetPositionSpansText(pos, spanStart);
-    mockDataDetectorMgr.AdjustCursorPosition(pos, content, richEditorPattern->lastAiPosTimeStamp_,
-                                             richEditorPattern->lastClickTimeStamp_);
+    mockDataDetectorMgr.AdjustCursorPosition(
+        pos, content, richEditorPattern->lastAiPosTimeStamp_, richEditorPattern->lastClickTimeStamp_);
     EXPECT_EQ(pos, -1);
 
     start = 1;
@@ -4015,25 +4010,25 @@ HWTEST_F(RichEditorTestNg, RichEditorModel017, TestSize.Level1)
     ASSERT_NE(richEditorController, nullptr);
     TextSpanOptions options;
     options.value = INIT_VALUE_1;
- 
+
     // test paragraph  style linebreakstrategy default value
     richEditorController->AddTextSpan(options);
     auto info = richEditorController->GetParagraphsInfo(1, sizeof(INIT_VALUE_1));
     EXPECT_EQ(static_cast<LineBreakStrategy>(info[0].lineBreakStrategy), LineBreakStrategy::GREEDY);
- 
+
     // test paragraph style linebreakstrategy value of LineBreakStrategy.GREEDY
     struct UpdateParagraphStyle style;
     style.lineBreakStrategy = LineBreakStrategy::GREEDY;
     richEditorController->UpdateParagraphStyle(1, sizeof(INIT_VALUE_1), style);
     info = richEditorController->GetParagraphsInfo(1, sizeof(INIT_VALUE_1));
     EXPECT_EQ(static_cast<LineBreakStrategy>(info[0].lineBreakStrategy), LineBreakStrategy::GREEDY);
- 
+
     // test paragraph style linebreakstrategy value of LineBreakStrategy.HIGH_QUALITY
     style.lineBreakStrategy = LineBreakStrategy::HIGH_QUALITY;
     richEditorController->UpdateParagraphStyle(1, sizeof(INIT_VALUE_1), style);
     info = richEditorController->GetParagraphsInfo(1, sizeof(INIT_VALUE_1));
     EXPECT_EQ(static_cast<LineBreakStrategy>(info[0].lineBreakStrategy), LineBreakStrategy::HIGH_QUALITY);
- 
+
     // test paragraph style linebreakstrategy value of LineBreakStrategy.BALANCED
     style.lineBreakStrategy = LineBreakStrategy::BALANCED;
     richEditorController->UpdateParagraphStyle(1, sizeof(INIT_VALUE_1), style);
@@ -4278,23 +4273,23 @@ HWTEST_F(RichEditorTestNg, HandleOnEditChanged001, TestSize.Level1)
      * @tc.steps: step1. get richEditor richEditorPattern
      */
     ASSERT_NE(richEditorNode_, nullptr);
- 
+
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
- 
+
     /* *
      * @tc.steps: step2. Setting Callback Function
      */
     RichEditorModelNG richEditorModel;
     richEditorModel.Create();
     richEditorModel.SetOnEditingChange([](bool value) {});
- 
+
     /* *
      * @tc.steps: step3. Get the focus to trigger the callback function and modify the editing status
      */
     auto richEditorController = richEditorPattern->GetRichEditorController();
     ASSERT_NE(richEditorController, nullptr);
- 
+
     richEditorPattern->HandleFocusEvent();
     EXPECT_TRUE(richEditorController->IsEditing());
 }
@@ -4310,23 +4305,23 @@ HWTEST_F(RichEditorTestNg, HandleOnEditChanged002, TestSize.Level1)
      * @tc.steps: step1. get richEditor richEditorPattern
      */
     ASSERT_NE(richEditorNode_, nullptr);
- 
+
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
- 
+
     /* *
      * @tc.steps: step2. Setting Callback Function
      */
     RichEditorModelNG richEditorModel;
     richEditorModel.Create();
     richEditorModel.SetOnEditingChange([](bool value) {});
- 
+
     /* *
      * @tc.steps: step3. Lose the focus to trigger the callback function and modify the editing status
      */
     auto richEditorController = richEditorPattern->GetRichEditorController();
     ASSERT_NE(richEditorController, nullptr);
- 
+
     richEditorPattern->HandleBlurEvent();
     EXPECT_FALSE(richEditorController->IsEditing());
 }
@@ -4342,28 +4337,28 @@ HWTEST_F(RichEditorTestNg, HandleOnEditChanged003, TestSize.Level1)
      * @tc.steps: step1. get richEditor richEditorPattern
      */
     ASSERT_NE(richEditorNode_, nullptr);
- 
+
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
- 
+
     /* *
      * @tc.steps: step2. Setting Callback Function
      */
     auto richEditorController = richEditorPattern->GetRichEditorController();
     ASSERT_NE(richEditorController, nullptr);
- 
+
     GestureEvent info;
     richEditorPattern->HandleDoubleClickOrLongPress(info);
     EXPECT_TRUE(richEditorController->IsEditing());
- 
+
     RichEditorModelNG richEditorModel;
     richEditorModel.Create();
     richEditorModel.SetOnEditingChange([](bool value) {});
- 
+
     /* *
      * @tc.steps: step3. Long press to trigger the callback function and modify the editing status
      */
- 
+
     richEditorPattern->HandleDoubleClickOrLongPress(info);
     EXPECT_TRUE(richEditorController->IsEditing());
 }
@@ -4379,23 +4374,23 @@ HWTEST_F(RichEditorTestNg, HandleOnEditChanged004, TestSize.Level1)
      * @tc.steps: step1. get richEditor richEditorPattern
      */
     ASSERT_NE(richEditorNode_, nullptr);
- 
+
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
- 
+
     /* *
      * @tc.steps: step2. Setting Callback Function
      */
     RichEditorModelNG richEditorModel;
     richEditorModel.Create();
     richEditorModel.SetOnEditingChange([](bool value) {});
- 
+
     /* *
      * @tc.steps: step3. Click on to trigger the callback function and modify the editing status
      */
     auto richEditorController = richEditorPattern->GetRichEditorController();
     ASSERT_NE(richEditorController, nullptr);
- 
+
     GestureEvent info;
     info.SetSourceDevice(SourceType::MOUSE);
     richEditorPattern->HandleSingleClickEvent(info);
@@ -4413,23 +4408,23 @@ HWTEST_F(RichEditorTestNg, HandleOnEditChanged005, TestSize.Level1)
      * @tc.steps: step1. get richEditor richEditorPattern
      */
     ASSERT_NE(richEditorNode_, nullptr);
- 
+
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
- 
+
     /* *
      * @tc.steps: step2. Setting Callback Function
      */
     RichEditorModelNG richEditorModel;
     richEditorModel.Create();
     richEditorModel.SetOnEditingChange([](bool value) {});
- 
+
     /* *
      * @tc.steps: step3. mouse release while dragging to trigger the callback function and modify the editing status
      */
     auto richEditorController = richEditorPattern->GetRichEditorController();
     ASSERT_NE(richEditorController, nullptr);
- 
+
     MouseInfo info;
     auto focusHub = richEditorPattern->GetHost()->GetOrCreateFocusHub();
     focusHub->currentFocus_ = true;
@@ -4454,13 +4449,13 @@ HWTEST_F(RichEditorTestNg, StopEditingTest, TestSize.Level1)
     ASSERT_NE(richEditorController, nullptr);
     auto focusHub = richEditorNode_->GetOrCreateFocusHub();
     ASSERT_NE(focusHub, nullptr);
- 
+
     /**
      * @tc.steps: step2. initalize span properties
      */
     TextSpanOptions options2;
     options2.value = INIT_VALUE_1;
- 
+
     /**
      * @tc.steps: step3. test add span
      */
@@ -4469,9 +4464,9 @@ HWTEST_F(RichEditorTestNg, StopEditingTest, TestSize.Level1)
     EXPECT_TRUE(focusHub->IsCurrentFocus());
     richEditorPattern->caretTwinkling_ = true;
     richEditorController->StopEditing();
- 
+
     EXPECT_FALSE(richEditorPattern->caretTwinkling_);
- 
+
     ClearSpan();
 }
 
@@ -4497,12 +4492,12 @@ HWTEST_F(RichEditorTestNg, OnSubmitTest, TestSize.Level1)
      */
     TextSpanOptions options2;
     options2.value = INIT_VALUE_1;
- 
+
     /**
      * @tc.steps: step3. test add span
      */
     richEditorController->AddTextSpan(options2);
- 
+
     int count = 0;
     TextFieldCommonEvent event2;
     auto callback = [&count, &event2](int32_t key, NG::TextFieldCommonEvent& event) {
@@ -4513,12 +4508,12 @@ HWTEST_F(RichEditorTestNg, OnSubmitTest, TestSize.Level1)
         count = count + 1;
     };
     eventHub->SetOnSubmit(std::move(callback));
- 
+
     TextInputAction action2 = TextInputAction::NEW_LINE;
     bool forceCloseKeyboard = false;
     richEditorPattern->PerformAction(action2, forceCloseKeyboard);
     EXPECT_EQ(count, 0);
- 
+
     action2 = TextInputAction::DONE;
     richEditorPattern->PerformAction(action2, forceCloseKeyboard);
     EXPECT_EQ(count, 1);
@@ -4540,7 +4535,7 @@ HWTEST_F(RichEditorTestNg, SetEnterKeyType, TestSize.Level1)
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
- 
+
     RichEditorModelNG richEditorModel;
     richEditorModel.Create();
     richEditorModel.SetEnterKeyType(TextInputAction::NEW_LINE);
@@ -5037,33 +5032,33 @@ HWTEST_F(RichEditorTestNg, GetTextSpansInfo, TestSize.Level1)
     ASSERT_NE(richEditorPattern, nullptr);
     auto richEditorController = richEditorPattern->GetRichEditorController();
     ASSERT_NE(richEditorController, nullptr);
- 
+
     /**
      * @tc.steps: step2. initalize span properties
      */
     TextSpanOptions options;
     options.value = INIT_VALUE_1;
- 
+
     /**
      * @tc.steps: step3. test add span
      */
     richEditorController->AddTextSpan(options);
- 
+
     struct UpdateParagraphStyle style1;
     style1.textAlign = TextAlign::END;
     style1.leadingMargin = std::make_optional<NG::LeadingMargin>();
     style1.leadingMargin->size = LeadingMarginSize(Dimension(5.0), Dimension(10.0));
     richEditorPattern->UpdateParagraphStyle(0, 6, style1);
- 
+
     auto info = richEditorController->GetSpansInfo(0, 6);
     EXPECT_EQ(info.selection_.resultObjects.size(), 1);
     auto valueString = info.selection_.resultObjects.begin()->valueString;
     auto textStyle = info.selection_.resultObjects.begin()->textStyle;
- 
+
     EXPECT_EQ(textStyle.textAlign, int(TextAlign::END));
     EXPECT_EQ(textStyle.leadingMarginSize[0], "5.00px");
     EXPECT_EQ(textStyle.leadingMarginSize[1], "10.00px");
- 
+
     ClearSpan();
 }
 
@@ -5082,7 +5077,7 @@ HWTEST_F(RichEditorTestNg, GetImageSpansInfo, TestSize.Level1)
     ASSERT_NE(richEditorPattern, nullptr);
     auto richEditorController = richEditorPattern->GetRichEditorController();
     ASSERT_NE(richEditorController, nullptr);
- 
+
     /**
      * @tc.steps: step2. initalize span properties
      */
@@ -5096,7 +5091,7 @@ HWTEST_F(RichEditorTestNg, GetImageSpansInfo, TestSize.Level1)
     imageStyle.marginProp = marginProp;
     imageStyle.borderRadius = borderRadius;
     options.imageAttribute = imageStyle;
- 
+
     /**
      * @tc.steps: step3. test add span
      */
@@ -5125,7 +5120,7 @@ HWTEST_F(RichEditorTestNg, DeleteValueSetTextSpan, TestSize.Level1)
     ASSERT_NE(richEditorPattern, nullptr);
     auto richEditorController = richEditorPattern->GetRichEditorController();
     ASSERT_NE(richEditorController, nullptr);
- 
+
     /**
      * @tc.steps: step2. test add span
      */
@@ -5137,7 +5132,7 @@ HWTEST_F(RichEditorTestNg, DeleteValueSetTextSpan, TestSize.Level1)
     richEditorPattern->UpdateParagraphStyle(0, 6, style1);
     auto info = richEditorController->GetSpansInfo(0, 6);
     EXPECT_EQ(info.selection_.resultObjects.size(), 1);
- 
+
     auto it = AceType::DynamicCast<SpanNode>(richEditorNode_->GetLastChild());
     auto spanItem = it->GetSpanItem();
     spanItem->position = 0;
@@ -5146,11 +5141,11 @@ HWTEST_F(RichEditorTestNg, DeleteValueSetTextSpan, TestSize.Level1)
     RichEditorAbstractSpanResult spanResult;
     spanResult.SetSpanIndex(0);
     richEditorPattern->DeleteValueSetTextSpan(spanItem, 0, 1, spanResult);
- 
+
     EXPECT_EQ(spanResult.GetTextStyle().textAlign, int(TextAlign::END));
     EXPECT_EQ(spanResult.GetTextStyle().leadingMarginSize[0], "5.00px");
     EXPECT_EQ(spanResult.GetTextStyle().leadingMarginSize[1], "10.00px");
- 
+
     ClearSpan();
 }
 
@@ -5169,7 +5164,7 @@ HWTEST_F(RichEditorTestNg, onIMEInputComplete, TestSize.Level1)
     ASSERT_NE(richEditorPattern, nullptr);
     auto richEditorController = richEditorPattern->GetRichEditorController();
     ASSERT_NE(richEditorController, nullptr);
- 
+
     /**
      * @tc.steps: step2. add text span
      */
@@ -5181,7 +5176,7 @@ HWTEST_F(RichEditorTestNg, onIMEInputComplete, TestSize.Level1)
     richEditorPattern->UpdateParagraphStyle(0, 6, style1);
     auto info = richEditorController->GetSpansInfo(0, 6);
     EXPECT_EQ(info.selection_.resultObjects.size(), 1);
- 
+
     auto eventHub = richEditorPattern->GetEventHub<RichEditorEventHub>();
     ASSERT_NE(eventHub, nullptr);
     TextStyleResult textStyle;
@@ -5195,7 +5190,7 @@ HWTEST_F(RichEditorTestNg, onIMEInputComplete, TestSize.Level1)
     while (!ViewStackProcessor::GetInstance()->elementsStack_.empty()) {
         ViewStackProcessor::GetInstance()->elementsStack_.pop();
     }
- 
+
     ClearSpan();
 }
 
@@ -5214,7 +5209,7 @@ HWTEST_F(RichEditorTestNg, DeleteValueSetImageSpan, TestSize.Level1)
     ASSERT_NE(richEditorPattern, nullptr);
     auto richEditorController = richEditorPattern->GetRichEditorController();
     ASSERT_NE(richEditorController, nullptr);
- 
+
     /**
      * @tc.steps: step2. initalize span properties
      */
@@ -5228,7 +5223,7 @@ HWTEST_F(RichEditorTestNg, DeleteValueSetImageSpan, TestSize.Level1)
     imageStyle.marginProp = marginProp;
     imageStyle.borderRadius = borderRadius;
     options.imageAttribute = imageStyle;
- 
+
     /**
      * @tc.steps: step3. test delete image span
      */
@@ -5240,7 +5235,7 @@ HWTEST_F(RichEditorTestNg, DeleteValueSetImageSpan, TestSize.Level1)
     EXPECT_EQ(spanResult.GetMargin(), "left: [10.00px]right: [10.00px]top: [10.00px]bottom: [10.00px]");
     EXPECT_EQ(spanResult.GetBorderRadius(),
         "{\"topLeft\":\"10.00px\",\"topRight\":\"10.00px\",\"bottomLeft\":\"10.00px\",\"bottomRight\":\"10.00px\"}");
- 
+
     ClearSpan();
 }
 
@@ -5265,7 +5260,7 @@ HWTEST_F(RichEditorTestNg, HandleOnCut002, TestSize.Level1)
     bool isEventCalled = false;
     auto onCutWithEvent = [&isEventCalled](NG::TextCommonEvent& event) { isEventCalled = true; };
     richEditorModel.SetOnCut(std::move(onCutWithEvent));
- 
+
     /**
      * @tc.steps: step2. call the callback function
      * @tc.expected: UpdateType_ and isEventCalled is valid
@@ -5304,7 +5299,7 @@ HWTEST_F(RichEditorTestNg, HandleOnCut003, TestSize.Level1)
         event.SetPreventDefault(true);
     };
     richEditorModel.SetOnCut(std::move(onCutWithEvent));
- 
+
     /**
      * @tc.steps: step2. call the callback function
      * @tc.expected: when PreventDefault is true, UpdateType_ and isEventCalled is valid
@@ -5343,7 +5338,7 @@ HWTEST_F(RichEditorTestNg, HandleOnCopy002, TestSize.Level1)
     bool isEventCalled = false;
     auto onCopyWithEvent = [&isEventCalled](NG::TextCommonEvent& event) { isEventCalled = true; };
     richEditorModel.SetOnCopy(std::move(onCopyWithEvent));
- 
+
     /**
      * @tc.steps: step2. call the callback function
      * @tc.expected: UpdateType_ and isEventCalled is valid
@@ -5385,7 +5380,7 @@ HWTEST_F(RichEditorTestNg, HandleOnCopy003, TestSize.Level1)
         event.SetPreventDefault(true);
     };
     richEditorModel.SetOnCopy(std::move(onCopyWithEvent));
- 
+
     /**
      * @tc.steps: step2. call the callback function
      * @tc.expected: when PreventDefault is true, UpdateType_ and isEventCalled is valid
@@ -5435,7 +5430,7 @@ HWTEST_F(RichEditorTestNg, ChangeTextCallbackTest001, TestSize.Level1)
         afterCount = afterResult.GetRichEditorReplacedSpans().size();
     };
     richEditorModel.SetOnDidChange(std::move(onDidChange));
- 
+
     /**
      * @tc.steps: step2. change text with InsertValue When callback return false
      * @tc.expected: return value is valid
@@ -5483,7 +5478,7 @@ HWTEST_F(RichEditorTestNg, ChangeTextCallbackTest002, TestSize.Level1)
         afterCount = afterResult.GetRichEditorReplacedSpans().size();
     };
     richEditorModel.SetOnDidChange(std::move(onDidChange));
- 
+
     /**
      * @tc.steps: step2. change text with AddTextSpan
      * @tc.expected: return value is valid
@@ -5496,7 +5491,7 @@ HWTEST_F(RichEditorTestNg, ChangeTextCallbackTest002, TestSize.Level1)
     EXPECT_EQ(originalCount, 0);
     EXPECT_EQ(replacedCount, 1);
     EXPECT_EQ(afterCount, 1);
- 
+
     /**
      * @tc.steps: step3. change text with AddTextSpan of TextStyle
      * @tc.expected: return value is valid
@@ -5686,7 +5681,7 @@ HWTEST_F(RichEditorTestNg, ChangeTextCallbackTest005, TestSize.Level1)
         afterCount = afterResult.GetRichEditorReplacedSpans().size();
     };
     richEditorModel.SetOnDidChange(std::move(onDidChange));
- 
+
     /**
      * @tc.steps: step2. change text with ResetAfterPaste
      * @tc.expected: return value is valid
@@ -5735,7 +5730,7 @@ HWTEST_F(RichEditorTestNg, ChangeTextCallbackTest006, TestSize.Level1)
         afterCount = afterResult.GetRichEditorReplacedSpans().size();
     };
     richEditorModel.SetOnDidChange(std::move(onDidChange));
- 
+
     /**
      * @tc.steps: step2. change text with HandleOnDragDropTextOperation
      * @tc.expected: return value is valid
@@ -5795,7 +5790,7 @@ HWTEST_F(RichEditorTestNg, ChangeTextCallbackTest007, TestSize.Level1)
         afterCount = afterResult.GetRichEditorReplacedSpans().size();
     };
     richEditorModel.SetOnDidChange(std::move(onDidChange));
- 
+
     /**
      * @tc.steps: step2. change text with HandleOnUndoAction
      * @tc.expected: return value is valid
@@ -5806,7 +5801,7 @@ HWTEST_F(RichEditorTestNg, ChangeTextCallbackTest007, TestSize.Level1)
     richEditorPattern->HandleOnUndoAction();
     EXPECT_EQ(isWillCalled, true);
     EXPECT_EQ(isDidCalled, true);
- 
+
     /**
      * @tc.steps: step3. change text with HandleOnRedoAction
      * @tc.expected: return value is valid
@@ -5859,7 +5854,7 @@ HWTEST_F(RichEditorTestNg, ChangeTextCallbackTest008, TestSize.Level1)
         afterCount = afterResult.GetRichEditorReplacedSpans().size();
     };
     richEditorModel.SetOnDidChange(std::move(onDidChange));
- 
+
     /**
      * @tc.steps: step2. change text with AddTextSpan & DeleteSpans & HandleOnUndoAction
      * @tc.expected: return value is valid
@@ -5872,7 +5867,7 @@ HWTEST_F(RichEditorTestNg, ChangeTextCallbackTest008, TestSize.Level1)
     delOptions.end = 2;
     richEditorPattern->DeleteSpans(delOptions);
     richEditorPattern->HandleOnUndoAction();
- 
+
     /**
      * @tc.steps: step4. change text with HandleOnRedoAction
      * @tc.expected: return value is valid
@@ -5945,7 +5940,7 @@ HWTEST_F(RichEditorTestNg, ChangeTextCallbackTest010, TestSize.Level1)
     InitContentChangeCallback(richEditorModel);
 
     richEditorPattern->AddTextSpan(TEXT_SPAN_OPTIONS_1); // content = hello1
-    richEditorPattern->textSelector_.Update(1, 5); // select h[ello]1
+    richEditorPattern->textSelector_.Update(1, 5);       // select h[ello]1
     richEditorPattern->InsertValue(INIT_VALUE_1, true);
 
     // check onWill rangeBefore
@@ -6144,7 +6139,7 @@ HWTEST_F(RichEditorTestNg, SetPreviewText001, TestSize.Level1)
     overlayMod->PaintPreviewTextDecoration(context);
     EXPECT_EQ(overlayMod->showPreviewTextDecoration_->Get(), true);
 }
- 
+
 /**
  * @tc.name: SetPreviewText002
  * @tc.desc: test setPreviewText init, update, and delete available
@@ -6185,7 +6180,7 @@ HWTEST_F(RichEditorTestNg, SetPreviewText002, TestSize.Level1)
     length = static_cast<int32_t>(StringUtils::ToWstring(PREVIEW_TEXT_VALUE3).length());
     EXPECT_EQ(richEditorPattern->previewTextRecord_.endOffset, previewTextRecord.startOffset + length);
 }
- 
+
 /**
  * @tc.name: FinishTextPreview001
  * @tc.desc: test FinishTextPreview available
@@ -6216,7 +6211,7 @@ HWTEST_F(RichEditorTestNg, FinishTextPreview001, TestSize.Level1)
     EXPECT_EQ(previewTextRecord.startOffset, -1);
     EXPECT_EQ(previewTextRecord.endOffset, -1);
 }
- 
+
 /**
  * @tc.name: FinishTextPreview002
  * @tc.desc: test FinishTextPreview by insertValue available
@@ -6294,8 +6289,9 @@ HWTEST_F(RichEditorTestNg, SingleHandle002, TestSize.Level1)
      * @tc.steps: step1. add text and paragraph
      */
     AddSpan(INIT_VALUE_1);
-    TestParagraphItem paragraphItem = { .start = 0, .end = 6,
-        .indexOffsetMap = { { 0, Offset(0, 5) }, { 6, Offset(50, 0) } } };
+    TestParagraphItem paragraphItem = {
+        .start = 0, .end = 6, .indexOffsetMap = { { 0, Offset(0, 5) }, { 6, Offset(50, 0) } }
+    };
     AddParagraph(paragraphItem);
     /**
      * @tc.steps: step2. first click does not show single handle
@@ -6344,8 +6340,9 @@ HWTEST_F(RichEditorTestNg, SingleHandle003, TestSize.Level1)
      * @tc.steps: step1. add text and paragraph
      */
     AddSpan(INIT_VALUE_1);
-    TestParagraphItem paragraphItem = { .start = 0, .end = 6,
-        .indexOffsetMap = { { 0, Offset(0, 0) }, { 6, Offset(50, 0) } } };
+    TestParagraphItem paragraphItem = {
+        .start = 0, .end = 6, .indexOffsetMap = { { 0, Offset(0, 0) }, { 6, Offset(50, 0) } }
+    };
     AddParagraph(paragraphItem);
     /**
      * @tc.steps: step2. request foucus and show caret
@@ -6392,7 +6389,7 @@ HWTEST_F(RichEditorTestNg, IsSelectAreaVisible001, TestSize.Level1)
     auto res = richEditorPattern->IsSelectAreaVisible();
     EXPECT_FALSE(res);
 }
- 
+
 /**
  * @tc.name: IsSelectAreaVisible002
  * @tc.desc: test selectArea Visible
@@ -6430,25 +6427,25 @@ HWTEST_F(RichEditorTestNg, onDraw001, TestSize.Level1)
     SymbolSpanOptions symbolSpanOptions;
     symbolSpanOptions.symbolId = SYMBOL_ID;
 
-    //Verify the selected single line text magnifying glass
+    // Verify the selected single line text magnifying glass
     OnDrawVerify(SelectSpanType::TYPESPAN, INIT_VALUE_1, symbolSpanOptions, localOffset, true);
 
-    //Verify the selected multi line text magnifying glass
+    // Verify the selected multi line text magnifying glass
     OnDrawVerify(SelectSpanType::TYPESPAN, INIT_VALUE_3, symbolSpanOptions, localOffset, true);
 
-    //Verify the selected image magnifying glass
+    // Verify the selected image magnifying glass
     OnDrawVerify(SelectSpanType::TYPEIMAGE, INIT_VALUE_1, symbolSpanOptions, localOffset, true);
 
-    //Verify the selected symbol magnifying glass
+    // Verify the selected symbol magnifying glass
     OnDrawVerify(SelectSpanType::TYPESYMBOLSPAN, INIT_VALUE_1, symbolSpanOptions, localOffset, true);
 
-    //Verify insertion status with a regular text magnifying glass
+    // Verify insertion status with a regular text magnifying glass
     OnDrawVerify(SelectSpanType::TYPESPAN, INIT_VALUE_1, symbolSpanOptions, localOffset);
 
-    //Verify the insertion status of the image magnifying glass
+    // Verify the insertion status of the image magnifying glass
     OnDrawVerify(SelectSpanType::TYPEIMAGE, INIT_VALUE_1, symbolSpanOptions, localOffset);
 
-    //Verify the insertion state symbol magnifying glass
+    // Verify the insertion state symbol magnifying glass
     OnDrawVerify(SelectSpanType::TYPESYMBOLSPAN, INIT_VALUE_1, symbolSpanOptions, localOffset);
 }
 

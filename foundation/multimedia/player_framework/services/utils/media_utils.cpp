@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023-2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023-2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include <cmath>
 #include <media_errors.h>
@@ -31,17 +31,17 @@ namespace OHOS {
 namespace Media {
 namespace {
 const std::pair<Status, int> g_statusPair[] = {
-    {Status::OK, MSERR_OK},
-    {Status::ERROR_UNKNOWN, MSERR_UNKNOWN},
-    {Status::ERROR_AGAIN, MSERR_UNKNOWN},
-    {Status::ERROR_UNIMPLEMENTED, MSERR_UNSUPPORT},
-    {Status::ERROR_INVALID_PARAMETER, MSERR_INVALID_VAL},
-    {Status::ERROR_INVALID_OPERATION, MSERR_INVALID_OPERATION},
-    {Status::ERROR_UNSUPPORTED_FORMAT, MSERR_UNSUPPORT_CONTAINER_TYPE},
-    {Status::ERROR_NOT_EXISTED, MSERR_OPEN_FILE_FAILED},
-    {Status::ERROR_TIMED_OUT, MSERR_EXT_TIMEOUT},
-    {Status::ERROR_NO_MEMORY, MSERR_EXT_NO_MEMORY},
-    {Status::ERROR_INVALID_STATE, MSERR_INVALID_STATE},
+    { Status::OK, MSERR_OK },
+    { Status::ERROR_UNKNOWN, MSERR_UNKNOWN },
+    { Status::ERROR_AGAIN, MSERR_UNKNOWN },
+    { Status::ERROR_UNIMPLEMENTED, MSERR_UNSUPPORT },
+    { Status::ERROR_INVALID_PARAMETER, MSERR_INVALID_VAL },
+    { Status::ERROR_INVALID_OPERATION, MSERR_INVALID_OPERATION },
+    { Status::ERROR_UNSUPPORTED_FORMAT, MSERR_UNSUPPORT_CONTAINER_TYPE },
+    { Status::ERROR_NOT_EXISTED, MSERR_OPEN_FILE_FAILED },
+    { Status::ERROR_TIMED_OUT, MSERR_EXT_TIMEOUT },
+    { Status::ERROR_NO_MEMORY, MSERR_EXT_NO_MEMORY },
+    { Status::ERROR_INVALID_STATE, MSERR_INVALID_STATE },
 };
 const std::array<std::pair<PlaybackRateMode, float>, 9> PLAY_RATE_REFS = {
     std::make_pair(PlaybackRateMode::SPEED_FORWARD_0_75_X, 0.75),
@@ -54,7 +54,7 @@ const std::array<std::pair<PlaybackRateMode, float>, 9> PLAY_RATE_REFS = {
     std::make_pair(PlaybackRateMode::SPEED_FORWARD_0_25_X, 0.25),
     std::make_pair(PlaybackRateMode::SPEED_FORWARD_0_125_X, 0.125),
 };
-}  // namespace
+} // namespace
 
 std::string __attribute__((visibility("default"))) GetClientBundleName(int32_t uid, bool shouldLog)
 {
@@ -116,8 +116,8 @@ std::string __attribute__((visibility("default"))) GetBundleResourceLabel(std::s
         return bundleName;
     }
     AppExecFwk::BundleResourceInfo resourceInfo;
-    auto result = bundleResourceProxy->GetBundleResourceInfo(bundleName,
-        static_cast<uint32_t>(OHOS::AppExecFwk::ResourceFlag::GET_RESOURCE_INFO_ALL), resourceInfo);
+    auto result = bundleResourceProxy->GetBundleResourceInfo(
+        bundleName, static_cast<uint32_t>(OHOS::AppExecFwk::ResourceFlag::GET_RESOURCE_INFO_ALL), resourceInfo);
     if (result != ERR_OK) {
         MEDIA_LOG_E("GetBundleResourceInfo failed");
         return bundleName;
@@ -125,7 +125,6 @@ std::string __attribute__((visibility("default"))) GetBundleResourceLabel(std::s
     MEDIA_LOG_I("bundle resource label is %{public}s ", (resourceInfo.label).c_str());
     return resourceInfo.label;
 }
-
 
 int __attribute__((visibility("default"))) TransStatus(Status status)
 {
@@ -188,7 +187,8 @@ Plugins::SeekMode __attribute__((visibility("default"))) Transform2SeekMode(Play
 const std::string& __attribute__((visibility("default"))) StringnessPlayerState(PlayerStates state)
 {
     using StateString = std::pair<PlayerStates, std::string>;
-    const static std::array<StateString, 9> maps = { // array size
+    const static std::array<StateString, 9> maps = {
+        // array size
         std::make_pair(PlayerStates::PLAYER_STATE_ERROR, "state error"),
         std::make_pair(PlayerStates::PLAYER_IDLE, "idle"),
         std::make_pair(PlayerStates::PLAYER_INITIALIZED, "init"),
@@ -200,9 +200,8 @@ const std::string& __attribute__((visibility("default"))) StringnessPlayerState(
         std::make_pair(PlayerStates::PLAYER_PLAYBACK_COMPLETE, "completed"),
     };
     const static std::string UNKNOWN = "unknown";
-    auto ite = std::find_if(maps.begin(), maps.end(), [&] (const StateString& item) -> bool {
-        return item.first == state;
-    });
+    auto ite =
+        std::find_if(maps.begin(), maps.end(), [&](const StateString& item) -> bool { return item.first == state; });
     if (ite == maps.end()) {
         return UNKNOWN;
     }
@@ -210,9 +209,8 @@ const std::string& __attribute__((visibility("default"))) StringnessPlayerState(
 }
 float __attribute__((visibility("default"))) TransformPlayRate2Float(PlaybackRateMode rateMode)
 {
-    auto ite = std::find_if(PLAY_RATE_REFS.begin(), PLAY_RATE_REFS.end(), [&](const auto& pair) ->bool {
-        return pair.first == rateMode;
-    });
+    auto ite = std::find_if(
+        PLAY_RATE_REFS.begin(), PLAY_RATE_REFS.end(), [&](const auto& pair) -> bool { return pair.first == rateMode; });
     if (ite == PLAY_RATE_REFS.end()) {
         return 1.0f;
     }
@@ -220,9 +218,8 @@ float __attribute__((visibility("default"))) TransformPlayRate2Float(PlaybackRat
 }
 PlaybackRateMode __attribute__((visibility("default"))) TransformFloat2PlayRate(float rate)
 {
-    auto ite = std::find_if(PLAY_RATE_REFS.begin(), PLAY_RATE_REFS.end(), [&](const auto& pair) ->bool {
-        return std::fabs(rate - pair.second) < 1e-3;
-    });
+    auto ite = std::find_if(PLAY_RATE_REFS.begin(), PLAY_RATE_REFS.end(),
+        [&](const auto& pair) -> bool { return std::fabs(rate - pair.second) < 1e-3; });
     if (ite == PLAY_RATE_REFS.end()) {
         return PlaybackRateMode::SPEED_FORWARD_1_00_X;
     }
@@ -250,7 +247,7 @@ double __attribute__((visibility("default"))) TransformPlayRateToSpeed(const Pla
 
 bool __attribute__((visibility("default"))) IsEnableOptimizeDecode()
 {
-    char useOptimizeDecode[10] = {0}; // 10: system param usage
+    char useOptimizeDecode[10] = { 0 }; // 10: system param usage
     auto res = GetParameter("debug.media_service.optimize_decode", "1", useOptimizeDecode, sizeof(useOptimizeDecode));
     return res == 1 && useOptimizeDecode[0] == '1';
 }
@@ -259,5 +256,5 @@ bool __attribute__((visibility("default"))) IsAppEnableRenderFirstFrame(int32_t 
 {
     return uid != 1003; // 1003 is bootanimation uid
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

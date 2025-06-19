@@ -19,31 +19,31 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 // event name
-constexpr const char *NET_CONN_SUPPLER_FAULT = "NET_CONN_SUPPLER_FAULT";
-constexpr const char *NET_CONN_REQUEST_FAULT = "NET_CONN_REQUEST_FAULT";
-constexpr const char *NET_CONN_MONITOR_FAULT = "NET_CONN_MONITOR_FAULT";
-constexpr const char *NET_CONN_SUPPLER_STAT = "NET_CONN_SUPPLER_STAT";
-constexpr const char *NET_CONN_REQUEST_STAT = "NET_CONN_REQUEST_STAT";
-constexpr const char *NET_CONN_MONITOR_STAT = "NET_CONN_MONITOR_STAT";
+constexpr const char* NET_CONN_SUPPLER_FAULT = "NET_CONN_SUPPLER_FAULT";
+constexpr const char* NET_CONN_REQUEST_FAULT = "NET_CONN_REQUEST_FAULT";
+constexpr const char* NET_CONN_MONITOR_FAULT = "NET_CONN_MONITOR_FAULT";
+constexpr const char* NET_CONN_SUPPLER_STAT = "NET_CONN_SUPPLER_STAT";
+constexpr const char* NET_CONN_REQUEST_STAT = "NET_CONN_REQUEST_STAT";
+constexpr const char* NET_CONN_MONITOR_STAT = "NET_CONN_MONITOR_STAT";
 // event params
-constexpr const char *EVENT_KEY_NET_SUPPLIER_UPDATE_SUPPLIERID = "UPDATE_SUPPLIERID";
-constexpr const char *EVENT_KEY_NET_SUPPLIER_UPDATE_SUPPLIERINFO = "UPDATE_SUPPLIERINFO";
-constexpr const char *EVENT_KEY_NET_SUPPLIER_UPDATE_NETLINKID = "UPDATE_NETLINKID";
-constexpr const char *EVENT_KEY_NET_SUPPLIER_UPDATE_NETLINKINFO = "UPDATE_NETLINKINFO";
-constexpr const char *EVENT_KEY_ERROR_TYPE = "ERROR_TYPE";
-constexpr const char *EVENT_KEY_ERROR_MSG = "ERROR_MSG";
-constexpr const char *EVENT_KEY_NET_REQUEST_CAPABILITY = "CAPABILITIES";
-constexpr const char *EVENT_KEY_NET_MONITOR_SOCKETFD = "SOCKETFD";
-constexpr const char *EVENT_KEY_NET_MONITOR_NETID = "NETID";
-constexpr const char *EVENT_KEY_NET_SUPPLIER_REGISTER_BEARERTYPE = "REGISTER_BEARERTYPE";
-constexpr const char *EVENT_KEY_NET_SUPPLIER_REGISTER_IDENT = "REGISTER_IDENT";
-constexpr const char *EVENT_KEY_NET_SUPPLIER_REGISTER_SUPPLIERID = "REGISTER_SUPPLIERID";
-constexpr const char *EVENT_KEY_NET_REQUEST_CALLBACK_AVAILABLE = "CALLBACK_AVAILABLE";
-constexpr const char *EVENT_KEY_NET_REQUEST_SUPPLIERIDENT = "SUPPLIERIDENT";
-constexpr const char *EVENT_KEY_NET_MONITOR_STATUS = "STATUS";
+constexpr const char* EVENT_KEY_NET_SUPPLIER_UPDATE_SUPPLIERID = "UPDATE_SUPPLIERID";
+constexpr const char* EVENT_KEY_NET_SUPPLIER_UPDATE_SUPPLIERINFO = "UPDATE_SUPPLIERINFO";
+constexpr const char* EVENT_KEY_NET_SUPPLIER_UPDATE_NETLINKID = "UPDATE_NETLINKID";
+constexpr const char* EVENT_KEY_NET_SUPPLIER_UPDATE_NETLINKINFO = "UPDATE_NETLINKINFO";
+constexpr const char* EVENT_KEY_ERROR_TYPE = "ERROR_TYPE";
+constexpr const char* EVENT_KEY_ERROR_MSG = "ERROR_MSG";
+constexpr const char* EVENT_KEY_NET_REQUEST_CAPABILITY = "CAPABILITIES";
+constexpr const char* EVENT_KEY_NET_MONITOR_SOCKETFD = "SOCKETFD";
+constexpr const char* EVENT_KEY_NET_MONITOR_NETID = "NETID";
+constexpr const char* EVENT_KEY_NET_SUPPLIER_REGISTER_BEARERTYPE = "REGISTER_BEARERTYPE";
+constexpr const char* EVENT_KEY_NET_SUPPLIER_REGISTER_IDENT = "REGISTER_IDENT";
+constexpr const char* EVENT_KEY_NET_SUPPLIER_REGISTER_SUPPLIERID = "REGISTER_SUPPLIERID";
+constexpr const char* EVENT_KEY_NET_REQUEST_CALLBACK_AVAILABLE = "CALLBACK_AVAILABLE";
+constexpr const char* EVENT_KEY_NET_REQUEST_SUPPLIERIDENT = "SUPPLIERIDENT";
+constexpr const char* EVENT_KEY_NET_MONITOR_STATUS = "STATUS";
 } // namespace
 
-void EventReport::SendSupplierFaultEvent(const EventInfo &eventInfo)
+void EventReport::SendSupplierFaultEvent(const EventInfo& eventInfo)
 {
     HiSysEventWrite(HiSysEvent::Domain::NETMANAGER_STANDARD, NET_CONN_SUPPLER_FAULT, HiSysEvent::EventType::FAULT,
         EVENT_KEY_NET_SUPPLIER_UPDATE_SUPPLIERID, eventInfo.updateSupplierId,
@@ -52,7 +52,7 @@ void EventReport::SendSupplierFaultEvent(const EventInfo &eventInfo)
         EVENT_KEY_ERROR_TYPE, eventInfo.errorType, EVENT_KEY_ERROR_MSG, eventInfo.errorMsg);
 }
 
-void EventReport::SendSupplierBehaviorEvent(const EventInfo &eventInfo)
+void EventReport::SendSupplierBehaviorEvent(const EventInfo& eventInfo)
 {
     HiSysEventWrite(HiSysEvent::Domain::NETMANAGER_STANDARD, NET_CONN_SUPPLER_STAT, HiSysEvent::EventType::BEHAVIOR,
         EVENT_KEY_NET_SUPPLIER_REGISTER_BEARERTYPE, eventInfo.bearerType, EVENT_KEY_NET_SUPPLIER_REGISTER_IDENT,
@@ -62,28 +62,28 @@ void EventReport::SendSupplierBehaviorEvent(const EventInfo &eventInfo)
         eventInfo.updateNetlinkId, EVENT_KEY_NET_SUPPLIER_UPDATE_NETLINKINFO, eventInfo.netlinkInfo);
 }
 
-void EventReport::SendRequestFaultEvent(const EventInfo &eventInfo)
+void EventReport::SendRequestFaultEvent(const EventInfo& eventInfo)
 {
     HiSysEventWrite(HiSysEvent::Domain::NETMANAGER_STANDARD, NET_CONN_REQUEST_FAULT, HiSysEvent::EventType::FAULT,
         EVENT_KEY_NET_REQUEST_CAPABILITY, eventInfo.capabilities, EVENT_KEY_NET_REQUEST_SUPPLIERIDENT,
         eventInfo.supplierIdent, EVENT_KEY_ERROR_TYPE, eventInfo.errorType, EVENT_KEY_ERROR_MSG, eventInfo.errorMsg);
 }
 
-void EventReport::SendRequestBehaviorEvent(const EventInfo &eventInfo)
+void EventReport::SendRequestBehaviorEvent(const EventInfo& eventInfo)
 {
     HiSysEventWrite(HiSysEvent::Domain::NETMANAGER_STANDARD, NET_CONN_REQUEST_STAT, HiSysEvent::EventType::BEHAVIOR,
         EVENT_KEY_NET_REQUEST_CAPABILITY, eventInfo.capabilities, EVENT_KEY_NET_REQUEST_SUPPLIERIDENT,
         eventInfo.supplierIdent, EVENT_KEY_NET_REQUEST_CALLBACK_AVAILABLE, eventInfo.callbackAvailable);
 }
 
-void EventReport::SendMonitorFaultEvent(const EventInfo &eventInfo)
+void EventReport::SendMonitorFaultEvent(const EventInfo& eventInfo)
 {
     HiSysEventWrite(HiSysEvent::Domain::NETMANAGER_STANDARD, NET_CONN_MONITOR_FAULT, HiSysEvent::EventType::FAULT,
         EVENT_KEY_NET_MONITOR_SOCKETFD, eventInfo.socketFd, EVENT_KEY_NET_MONITOR_NETID, eventInfo.netId,
         EVENT_KEY_ERROR_TYPE, eventInfo.errorType, EVENT_KEY_ERROR_MSG, eventInfo.errorMsg);
 }
 
-void EventReport::SendMonitorBehaviorEvent(const EventInfo &eventInfo)
+void EventReport::SendMonitorBehaviorEvent(const EventInfo& eventInfo)
 {
     HiSysEventWrite(HiSysEvent::Domain::NETMANAGER_STANDARD, NET_CONN_MONITOR_STAT, HiSysEvent::EventType::BEHAVIOR,
         EVENT_KEY_NET_MONITOR_STATUS, eventInfo.monitorStatus);

@@ -34,16 +34,15 @@ namespace Record {
 using namespace Pipeline;
 
 HiRecorderImpl::HiRecorderImpl(int32_t appUid, int32_t appPid, uint32_t appTokenId, uint64_t appFullTokenId)
-    : appUid_(appUid), appPid_(appPid), appTokenId_(appTokenId), appFullTokenId_(appFullTokenId),
-      fsm_(*this), curFsmState_(StateId::INIT)
+    : appUid_(appUid), appPid_(appPid), appTokenId_(appTokenId), appFullTokenId_(appFullTokenId), fsm_(*this),
+      curFsmState_(StateId::INIT)
 {
     SYNC_TRACER();
     MEDIA_LOG_I("hiRecorderImpl ctor");
     FilterFactory::Instance().Init();
-    muxer_ = FilterFactory::Instance().CreateFilterWithType<MuxerFilter>(
-            "builtin.recorder.muxer", "muxer");
-    outputSink_ = FilterFactory::Instance().CreateFilterWithType<OutputSinkFilter>(
-            "builtin.recorder.output_sink", "output_sink");
+    muxer_ = FilterFactory::Instance().CreateFilterWithType<MuxerFilter>("builtin.recorder.muxer", "muxer");
+    outputSink_ =
+        FilterFactory::Instance().CreateFilterWithType<OutputSinkFilter>("builtin.recorder.output_sink", "output_sink");
     FALSE_RETURN(muxer_ != nullptr);
     FALSE_RETURN(outputSink_ != nullptr);
     pipeline_ = std::make_shared<PipelineCore>();
@@ -63,9 +62,9 @@ ErrorCode HiRecorderImpl::Init()
     }
     mediaStatStub_.Reset();
     pipeline_->Init(this, nullptr);
-    ErrorCode ret = pipeline_->AddFilters({muxer_.get(), outputSink_.get()});
+    ErrorCode ret = pipeline_->AddFilters({ muxer_.get(), outputSink_.get() });
     if (ret == ErrorCode::SUCCESS) {
-        ret = pipeline_->LinkFilters({muxer_.get(), outputSink_.get()});
+        ret = pipeline_->LinkFilters({ muxer_.get(), outputSink_.get() });
     }
     FALSE_LOG(ret == ErrorCode::SUCCESS);
     if (ret == ErrorCode::SUCCESS) {
@@ -84,10 +83,10 @@ int32_t HiRecorderImpl::SetAudioSource(AudioSourceType source, int32_t& sourceId
     MEDIA_LOG_I("SetAudioSource enter");
     PROFILE_BEGIN("SetAudioSource begin");
     sourceId = INVALID_SOURCE_ID;
-    FALSE_RETURN_V(source != AudioSourceType::AUDIO_SOURCE_INVALID,
-                   TransErrorCode(ErrorCode::ERROR_INVALID_PARAMETER_VALUE));
-    FALSE_RETURN_V(audioCount_ < static_cast<int32_t>(AUDIO_SOURCE_MAX_COUNT),
-                   TransErrorCode(ErrorCode::ERROR_INVALID_OPERATION));
+    FALSE_RETURN_V(
+        source != AudioSourceType::AUDIO_SOURCE_INVALID, TransErrorCode(ErrorCode::ERROR_INVALID_PARAMETER_VALUE));
+    FALSE_RETURN_V(
+        audioCount_ < static_cast<int32_t>(AUDIO_SOURCE_MAX_COUNT), TransErrorCode(ErrorCode::ERROR_INVALID_OPERATION));
     auto tempSourceId = SourceIdGenerator::GenerateAudioSourceId(audioCount_);
     auto ret = SetAudioSourceInternal(source, tempSourceId);
     if (ret == ErrorCode::SUCCESS) {
@@ -105,10 +104,10 @@ int32_t HiRecorderImpl::SetVideoSource(VideoSourceType source, int32_t& sourceId
     MEDIA_LOG_I("SetVideoSource enter");
     PROFILE_BEGIN("SetVideoSource begin");
     sourceId = INVALID_SOURCE_ID;
-    FALSE_RETURN_V(source != VideoSourceType::VIDEO_SOURCE_BUTT,
-                   TransErrorCode(ErrorCode::ERROR_INVALID_PARAMETER_VALUE));
-    FALSE_RETURN_V(videoCount_ < static_cast<int32_t>(VIDEO_SOURCE_MAX_COUNT),
-                   TransErrorCode(ErrorCode::ERROR_INVALID_OPERATION));
+    FALSE_RETURN_V(
+        source != VideoSourceType::VIDEO_SOURCE_BUTT, TransErrorCode(ErrorCode::ERROR_INVALID_PARAMETER_VALUE));
+    FALSE_RETURN_V(
+        videoCount_ < static_cast<int32_t>(VIDEO_SOURCE_MAX_COUNT), TransErrorCode(ErrorCode::ERROR_INVALID_OPERATION));
     auto tempSourceId = SourceIdGenerator::GenerateVideoSourceId(videoCount_);
     auto ret = SetVideoSourceInternal(source, tempSourceId);
     if (ret == ErrorCode::SUCCESS) {
@@ -127,10 +126,12 @@ sptr<Surface> HiRecorderImpl::GetSurface(int32_t sourceId)
 {
 #ifdef VIDEO_SUPPORT
     FALSE_RETURN_V(SourceIdGenerator::IsVideo(sourceId) && sourceId == static_cast<int32_t>(videoSourceId_) &&
-        videoCapture_ != nullptr, nullptr);
+                       videoCapture_ != nullptr,
+        nullptr);
     Plugin::Any any;
-    FALSE_RETURN_V(videoCapture_ ->GetParameter(static_cast<int32_t>(Plugin::Tag::VIDEO_SURFACE), any)
-                   != ErrorCode::SUCCESS, nullptr);
+    FALSE_RETURN_V(
+        videoCapture_->GetParameter(static_cast<int32_t>(Plugin::Tag::VIDEO_SURFACE), any) != ErrorCode::SUCCESS,
+        nullptr);
     return Plugin::Any::IsSameTypeWith<sptr<Surface>>(any) ? Plugin::AnyCast<sptr<Surface>>(any) : nullptr;
 #else
     return nullptr;
@@ -141,8 +142,8 @@ int32_t HiRecorderImpl::SetOutputFormat(OutputFormatType format)
 {
     MEDIA_LOG_I("OutputFormatType enter, format = " PUBLIC_LOG_D32, static_cast<int32_t>(format));
     FALSE_RETURN_V(format != OutputFormatType::FORMAT_BUTT, TransErrorCode(ErrorCode::ERROR_INVALID_OPERATION));
-    FALSE_RETURN_V((audioCount_ + videoCount_) > static_cast<uint32_t>(0),
-                   TransErrorCode(ErrorCode::ERROR_INVALID_OPERATION));
+    FALSE_RETURN_V(
+        (audioCount_ + videoCount_) > static_cast<uint32_t>(0), TransErrorCode(ErrorCode::ERROR_INVALID_OPERATION));
     outputFormatType_ = format;
     auto ret = fsm_.SendEvent(Intent::SET_OUTPUT_FORMAT, outputFormatType_);
     if (ret != ErrorCode::SUCCESS) {
@@ -162,11 +163,11 @@ int32_t HiRecorderImpl::Configure(int32_t sourceId, const RecorderParam& recPara
 {
     SYNC_TRACER();
     MEDIA_LOG_I("Configure enter");
-    FALSE_RETURN_V(outputFormatType_ != OutputFormatType::FORMAT_BUTT,
-                   TransErrorCode(ErrorCode::ERROR_INVALID_OPERATION));
+    FALSE_RETURN_V(
+        outputFormatType_ != OutputFormatType::FORMAT_BUTT, TransErrorCode(ErrorCode::ERROR_INVALID_OPERATION));
     FALSE_RETURN_V(CheckParamType(sourceId, recParam), TransErrorCode(ErrorCode::ERROR_INVALID_PARAMETER_VALUE));
     HstRecParam hstRecParam;
-    auto castRet  = CastRecorderParam(sourceId, recParam, hstRecParam);
+    auto castRet = CastRecorderParam(sourceId, recParam, hstRecParam);
     FALSE_RETURN_V(castRet, TransErrorCode(ErrorCode::ERROR_INVALID_PARAMETER_VALUE));
     auto ret = fsm_.SendEvent(Intent::CONFIGURE, hstRecParam);
     if (ret != ErrorCode::SUCCESS) {
@@ -269,7 +270,7 @@ int32_t HiRecorderImpl::Reset()
     return ret;
 }
 
-int32_t HiRecorderImpl::SetParameter(int32_t sourceId, const RecorderParam &recParam)
+int32_t HiRecorderImpl::SetParameter(int32_t sourceId, const RecorderParam& recParam)
 {
     return Configure(sourceId, recParam);
 }
@@ -283,7 +284,7 @@ void HiRecorderImpl::OnEvent(const Event& event)
             auto ptr = obs_.lock();
             if (ptr != nullptr) {
                 ptr->OnError(IRecorderEngineObs::ErrorType::ERROR_INTERNAL,
-                             TransErrorCode(Plugin::AnyCast<ErrorCode>(event.param)));
+                    TransErrorCode(Plugin::AnyCast<ErrorCode>(event.param)));
             }
             break;
         }
@@ -319,8 +320,7 @@ void HiRecorderImpl::OnStateChanged(StateId state)
 ErrorCode HiRecorderImpl::DoSetVideoSource(const Plugin::Any& param) const
 {
 #ifdef VIDEO_SUPPORT
-    FALSE_RETURN_V_MSG_E(videoCapture_ != nullptr, ErrorCode::ERROR_INVALID_OPERATION,
-                         "videoCapture is NULL");
+    FALSE_RETURN_V_MSG_E(videoCapture_ != nullptr, ErrorCode::ERROR_INVALID_OPERATION, "videoCapture is NULL");
     using SrcInputPair = std::pair<int32_t, Plugin::SrcInputType>;
     if (Plugin::Any::IsSameTypeWith<SrcInputPair>(param)) {
         auto srcType = Plugin::AnyCast<SrcInputPair>(param).second;
@@ -335,8 +335,7 @@ ErrorCode HiRecorderImpl::DoSetVideoSource(const Plugin::Any& param) const
 
 ErrorCode HiRecorderImpl::DoSetAudioSource(const Plugin::Any& param) const
 {
-    FALSE_RETURN_V_MSG_E(audioCapture_ != nullptr, ErrorCode::ERROR_INVALID_OPERATION,
-                         "audioCapture is NULL");
+    FALSE_RETURN_V_MSG_E(audioCapture_ != nullptr, ErrorCode::ERROR_INVALID_OPERATION, "audioCapture is NULL");
     using SrcInputPair = std::pair<int32_t, Plugin::SrcInputType>;
     if (Plugin::Any::IsSameTypeWith<SrcInputPair>(param)) {
         auto srcType = Plugin::AnyCast<SrcInputPair>(param).second;
@@ -346,12 +345,12 @@ ErrorCode HiRecorderImpl::DoSetAudioSource(const Plugin::Any& param) const
     }
 }
 
-ErrorCode HiRecorderImpl::DoConfigure(const Plugin::Any &param) const
+ErrorCode HiRecorderImpl::DoConfigure(const Plugin::Any& param) const
 {
     if (!Plugin::Any::IsSameTypeWith<HstRecParam>(param)) {
         return ErrorCode::ERROR_INVALID_PARAMETER_TYPE;
     }
-    ErrorCode ret  = ErrorCode::SUCCESS;
+    ErrorCode ret = ErrorCode::SUCCESS;
     const auto* hstParam = Plugin::AnyCast<HstRecParam>(&param);
     switch (hstParam->stdParamType) {
         case RecorderPublicParamType::AUD_SAMPLERATE:
@@ -381,7 +380,7 @@ ErrorCode HiRecorderImpl::DoConfigure(const Plugin::Any &param) const
 
 ErrorCode HiRecorderImpl::DoSetOutputFormat(const Plugin::Any& param) const
 {
-    ErrorCode ret {ErrorCode::SUCCESS};
+    ErrorCode ret { ErrorCode::SUCCESS };
     if (Plugin::Any::IsSameTypeWith<OutputFormatType>(param)) {
         auto outputFormatType = Plugin::AnyCast<OutputFormatType>(param);
         if (g_outputFormatToMimeMap.find(outputFormatType) != g_outputFormatToMimeMap.end()) {
@@ -410,7 +409,7 @@ ErrorCode HiRecorderImpl::DoStart()
 
 ErrorCode HiRecorderImpl::DoPause()
 {
-    return curFsmState_ == StateId::READY ? ErrorCode::SUCCESS: pipeline_->Pause();
+    return curFsmState_ == StateId::READY ? ErrorCode::SUCCESS : pipeline_->Pause();
 }
 
 ErrorCode HiRecorderImpl::DoResume()
@@ -461,50 +460,50 @@ ErrorCode HiRecorderImpl::SetAudioSourceInternal(AudioSourceType source, int32_t
 {
     if (!audioCapture_) {
         audioCapture_ = FilterFactory::Instance().CreateFilterWithType<AudioCaptureFilter>(
-                "builtin.recorder.audiocapture", "audiocapture");
+            "builtin.recorder.audiocapture", "audiocapture");
         audioEncoder_ = FilterFactory::Instance().CreateFilterWithType<AudioEncoderFilter>(
-                "builtin.recorder.audioencoder", "audioencoder");
-        auto ret = pipeline_->AddFilters({audioCapture_.get(), audioEncoder_.get()});
+            "builtin.recorder.audioencoder", "audioencoder");
+        auto ret = pipeline_->AddFilters({ audioCapture_.get(), audioEncoder_.get() });
         FALSE_RETURN_V_MSG_E(ret == ErrorCode::SUCCESS, ret, "AddFilters audioCapture to pipeline fail");
-        ret = pipeline_->LinkFilters({audioCapture_.get(), audioEncoder_.get()});
+        ret = pipeline_->LinkFilters({ audioCapture_.get(), audioEncoder_.get() });
         FALSE_RETURN_V_MSG_E(ret == ErrorCode::SUCCESS, ret, "LinkFilters audioCapture and audioEncoder fail");
-        std::shared_ptr<InPort> muxerInPort {nullptr};
+        std::shared_ptr<InPort> muxerInPort { nullptr };
         ret = muxer_->AddTrack(muxerInPort);
         FALSE_RETURN_V_MSG_E(ret == ErrorCode::SUCCESS, ret, "muxer AddTrack fail");
         ret = pipeline_->LinkPorts(audioEncoder_->GetOutPort(PORT_NAME_DEFAULT), muxerInPort);
         FALSE_RETURN_V_MSG_E(ret == ErrorCode::SUCCESS, ret, "LinkPorts audioEncoderOutPort and muxerInPort fail");
     }
     FALSE_RETURN_V_MSG_E(audioCapture_ != nullptr && audioEncoder_ != nullptr, ErrorCode::ERROR_UNKNOWN,
-                         "create audioCapture/audioEncoder filter fail");
+        "create audioCapture/audioEncoder filter fail");
     audioCapture_->SetParameter(static_cast<int32_t>(Plugin::Tag::APP_TOKEN_ID), appTokenId_);
     audioCapture_->SetParameter(static_cast<int32_t>(Plugin::Tag::APP_FULL_TOKEN_ID), appFullTokenId_);
     audioCapture_->SetParameter(static_cast<int32_t>(Plugin::Tag::APP_UID), appUid_);
     audioCapture_->SetParameter(static_cast<int32_t>(Plugin::Tag::APP_PID), appPid_);
-    return fsm_.SendEvent(Intent::SET_AUDIO_SOURCE,
-                          std::pair<int32_t, Plugin::SrcInputType>(sourceId, TransAudioInputType(source)));
+    return fsm_.SendEvent(
+        Intent::SET_AUDIO_SOURCE, std::pair<int32_t, Plugin::SrcInputType>(sourceId, TransAudioInputType(source)));
 }
 
 ErrorCode HiRecorderImpl::SetVideoSourceInternal(VideoSourceType source, int32_t sourceId)
 {
 #ifdef VIDEO_SUPPORT
     videoCapture_ = FilterFactory::Instance().CreateFilterWithType<VideoCaptureFilter>(
-            "builtin.recorder.videocapture", "videocapture");
+        "builtin.recorder.videocapture", "videocapture");
     videoEncoder_ = FilterFactory::Instance().CreateFilterWithType<VideoEncoderFilter>(
-            "builtin.recorder.videoencoder", "videoencoder");
+        "builtin.recorder.videoencoder", "videoencoder");
     FALSE_RETURN_V_MSG_E(videoCapture_ != nullptr && videoEncoder_ != nullptr, ErrorCode::ERROR_UNKNOWN,
-                         "create videoCapture/videoEncoder filter fail");
-    auto ret = pipeline_->AddFilters({videoCapture_.get(), videoEncoder_.get()});
+        "create videoCapture/videoEncoder filter fail");
+    auto ret = pipeline_->AddFilters({ videoCapture_.get(), videoEncoder_.get() });
     FALSE_RETURN_V_MSG_E(ret == ErrorCode::SUCCESS, ret, "AddFilters videoCapture to pipeline fail");
-    ret = pipeline_->LinkFilters({videoCapture_.get(), videoEncoder_.get()});
+    ret = pipeline_->LinkFilters({ videoCapture_.get(), videoEncoder_.get() });
     FALSE_RETURN_V_MSG_E(ret == ErrorCode::SUCCESS, ret, "LinkFilters videoCapture and videoEncoder fail");
-    std::shared_ptr<InPort> muxerInPort {nullptr};
-    ret =muxer_->AddTrack(muxerInPort);
+    std::shared_ptr<InPort> muxerInPort { nullptr };
+    ret = muxer_->AddTrack(muxerInPort);
     FALSE_RETURN_V_MSG_E(ret == ErrorCode::SUCCESS, ret, "muxer AddTrack fail");
     ret = pipeline_->LinkPorts(videoEncoder_->GetOutPort(PORT_NAME_DEFAULT), muxerInPort);
     FALSE_RETURN_V_MSG_E(ret == ErrorCode::SUCCESS, ret, "LinkPorts videoEncoderOutPort and muxerInPort fail");
     MEDIA_LOG_E("SendEvent: SET_VIDEO_SOURCE");
-    return fsm_.SendEvent(Intent::SET_VIDEO_SOURCE,
-                          std::pair<int32_t, Plugin::SrcInputType>(sourceId, TransVideoInputType(source)));
+    return fsm_.SendEvent(
+        Intent::SET_VIDEO_SOURCE, std::pair<int32_t, Plugin::SrcInputType>(sourceId, TransVideoInputType(source)));
 #else
     return ErrorCode::ERROR_UNIMPLEMENTED;
 #endif
@@ -513,29 +512,29 @@ ErrorCode HiRecorderImpl::SetVideoSourceInternal(VideoSourceType source, int32_t
 ErrorCode HiRecorderImpl::DoConfigureAudio(const HstRecParam& param) const
 {
     FALSE_RETURN_V_MSG_E(audioCapture_ != nullptr && audioEncoder_ != nullptr, ErrorCode::ERROR_INVALID_OPERATION,
-                         "audioCapture/audioEncoder is NULL");
+        "audioCapture/audioEncoder is NULL");
     switch (param.stdParamType) {
         case RecorderPublicParamType::AUD_SAMPLERATE: {
             auto ptr = param.GetValPtr<AudSampleRate>();
             FALSE_RETURN_V(ptr != nullptr, ErrorCode::ERROR_INVALID_PARAMETER_VALUE);
             MEDIA_LOG_I("set sample rate : " PUBLIC_LOG_D32, ptr->sampleRate);
-            return audioCapture_->SetParameter(static_cast<int32_t>(Plugin::Tag::AUDIO_SAMPLE_RATE),
-                                               static_cast<uint32_t>(ptr->sampleRate));
+            return audioCapture_->SetParameter(
+                static_cast<int32_t>(Plugin::Tag::AUDIO_SAMPLE_RATE), static_cast<uint32_t>(ptr->sampleRate));
         }
         case RecorderPublicParamType::AUD_CHANNEL: {
             auto ptr = param.GetValPtr<AudChannel>();
             FALSE_RETURN_V(ptr != nullptr, ErrorCode::ERROR_INVALID_PARAMETER_VALUE);
             MEDIA_LOG_I("set channel : " PUBLIC_LOG_D32, ptr->channel);
-            return audioCapture_->SetParameter(static_cast<int32_t>(Plugin::Tag::AUDIO_CHANNELS),
-                                               static_cast<uint32_t>(ptr->channel));
+            return audioCapture_->SetParameter(
+                static_cast<int32_t>(Plugin::Tag::AUDIO_CHANNELS), static_cast<uint32_t>(ptr->channel));
         }
         case RecorderPublicParamType::AUD_BITRATE: {
             auto ptr = param.GetValPtr<AudBitRate>();
-            FALSE_RETURN_V(ptr != nullptr && static_cast<int32_t>(ptr->bitRate) > 0,
-                ErrorCode::ERROR_INVALID_PARAMETER_VALUE);
+            FALSE_RETURN_V(
+                ptr != nullptr && static_cast<int32_t>(ptr->bitRate) > 0, ErrorCode::ERROR_INVALID_PARAMETER_VALUE);
             MEDIA_LOG_I("set bitRate : " PUBLIC_LOG_D32, ptr->bitRate);
-            return audioCapture_->SetParameter(static_cast<int32_t>(Plugin::Tag::MEDIA_BITRATE),
-                                               static_cast<int64_t>(ptr->bitRate));
+            return audioCapture_->SetParameter(
+                static_cast<int32_t>(Plugin::Tag::MEDIA_BITRATE), static_cast<int64_t>(ptr->bitRate));
         }
         case RecorderPublicParamType::AUD_ENC_FMT: {
             auto ptr = param.GetValPtr<AudEnc>();
@@ -556,24 +555,24 @@ ErrorCode HiRecorderImpl::DoConfigureVideo(const HstRecParam& param) const
 {
 #ifdef VIDEO_SUPPORT
     FALSE_RETURN_V_MSG_E(videoCapture_ != nullptr && videoEncoder_ != nullptr, ErrorCode::ERROR_INVALID_OPERATION,
-                         "videoCapture/videoEncoder is NULL");
+        "videoCapture/videoEncoder is NULL");
     switch (param.stdParamType) {
         case RecorderPublicParamType::VID_RECTANGLE: {
             auto ptr = param.GetValPtr<VidRectangle>();
             FALSE_RETURN_V(ptr != nullptr, ErrorCode::ERROR_INVALID_PARAMETER_VALUE);
-            auto ret = videoCapture_->SetParameter(static_cast<int32_t>(Plugin::Tag::VIDEO_WIDTH),
-                                                   static_cast<uint32_t>(ptr->width));
+            auto ret = videoCapture_->SetParameter(
+                static_cast<int32_t>(Plugin::Tag::VIDEO_WIDTH), static_cast<uint32_t>(ptr->width));
             if (ret == ErrorCode::SUCCESS) {
-                ret = videoCapture_->SetParameter(static_cast<int32_t>(Plugin::Tag::VIDEO_HEIGHT),
-                                                  static_cast<uint32_t>(ptr->height));
+                ret = videoCapture_->SetParameter(
+                    static_cast<int32_t>(Plugin::Tag::VIDEO_HEIGHT), static_cast<uint32_t>(ptr->height));
             }
             return ret;
         }
         case RecorderPublicParamType::VID_CAPTURERATE: {
             auto ptr = param.GetValPtr<CaptureRate>();
             FALSE_RETURN_V(ptr != nullptr, ErrorCode::ERROR_INVALID_PARAMETER_VALUE);
-            return videoCapture_->SetParameter(static_cast<int32_t>(Plugin::Tag::VIDEO_CAPTURE_RATE),
-                                               static_cast<double>(ptr->capRate));
+            return videoCapture_->SetParameter(
+                static_cast<int32_t>(Plugin::Tag::VIDEO_CAPTURE_RATE), static_cast<double>(ptr->capRate));
         }
         case RecorderPublicParamType::VID_BITRATE: {
             auto ptr = param.GetValPtr<VidBitRate>();
@@ -591,8 +590,7 @@ ErrorCode HiRecorderImpl::DoConfigureVideo(const HstRecParam& param) const
             auto ptr = param.GetValPtr<VidEnc>();
             FALSE_RETURN_V(ptr != nullptr, ErrorCode::ERROR_INVALID_PARAMETER_VALUE);
             auto encoderMeta = std::make_shared<Plugin::Meta>();
-            FALSE_RETURN_V(TransVideoEncoderFmt(ptr->encFmt, *encoderMeta),
-                           ErrorCode::ERROR_INVALID_PARAMETER_VALUE);
+            FALSE_RETURN_V(TransVideoEncoderFmt(ptr->encFmt, *encoderMeta), ErrorCode::ERROR_INVALID_PARAMETER_VALUE);
             return videoEncoder_->SetVideoEncoder(param.srcId, encoderMeta);
         }
         default:
@@ -606,13 +604,13 @@ ErrorCode HiRecorderImpl::DoConfigureVideo(const HstRecParam& param) const
 
 ErrorCode HiRecorderImpl::DoConfigureOther(const HstRecParam& param) const
 {
-    FALSE_RETURN_V_MSG_E(muxer_ != nullptr && outputSink_ != nullptr, ErrorCode::ERROR_INVALID_OPERATION,
-                         "muxer/outputSink is NULL");
+    FALSE_RETURN_V_MSG_E(
+        muxer_ != nullptr && outputSink_ != nullptr, ErrorCode::ERROR_INVALID_OPERATION, "muxer/outputSink is NULL");
     switch (param.stdParamType) {
         case RecorderPublicParamType::OUT_FD: {
             auto ptr = param.GetValPtr<OutFd>();
             FALSE_RETURN_V(ptr != nullptr, ErrorCode::ERROR_INVALID_PARAMETER_VALUE);
-            MediaSink mediaSink {Plugin::ProtocolType::FD};
+            MediaSink mediaSink { Plugin::ProtocolType::FD };
             int32_t fd = ptr->fd;
 #ifndef WIN32
             fd = dup(fd);
@@ -644,10 +642,11 @@ ErrorCode HiRecorderImpl::DoConfigureOther(const HstRecParam& param) const
 bool HiRecorderImpl::CheckParamType(int32_t sourceId, const RecorderParam& recParam) const
 {
     FALSE_RETURN_V((SourceIdGenerator::IsAudio(sourceId) && recParam.IsAudioParam() &&
-        static_cast<int32_t>(audioSourceId_) == sourceId) ||
-        (SourceIdGenerator::IsVideo(sourceId) && recParam.IsVideoParam() &&
-        static_cast<int32_t>(videoSourceId_) == sourceId) ||
-        ((sourceId == DUMMY_SOURCE_ID) && !(recParam.IsAudioParam() || recParam.IsVideoParam())), false);
+                       static_cast<int32_t>(audioSourceId_) == sourceId) ||
+                       (SourceIdGenerator::IsVideo(sourceId) && recParam.IsVideoParam() &&
+                           static_cast<int32_t>(videoSourceId_) == sourceId) ||
+                       ((sourceId == DUMMY_SOURCE_ID) && !(recParam.IsAudioParam() || recParam.IsVideoParam())),
+        false);
     return true;
 }
 } // namespace Record

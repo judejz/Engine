@@ -26,12 +26,13 @@
 namespace OHOS::Ace::NG {
 class DividerModifier : public ContentModifier {
     DECLARE_ACE_TYPE(DividerModifier, ContentModifier);
+
 public:
     DividerModifier();
     ~DividerModifier() override = default;
     void PaintDivider(DrawingContext& context) const;
     void onDraw(DrawingContext& context) override;
-    
+
     void SetColor(LinearColor color)
     {
         color_->Set(color);

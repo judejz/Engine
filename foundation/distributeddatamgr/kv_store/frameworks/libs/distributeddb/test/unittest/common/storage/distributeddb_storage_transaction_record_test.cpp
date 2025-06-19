@@ -27,14 +27,14 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    string g_storeDir;
-    SQLiteMultiVerTransaction *g_transaction = nullptr;
-    const std::string CREATE_TABLE =
-        "CREATE TABLE IF NOT EXISTS version_data(key BLOB, value BLOB, oper_flag INTEGER, version INTEGER, " \
-        "timestamp INTEGER, ori_timestamp INTEGER, hash_key BLOB, " \
-        "PRIMARY key(hash_key, version));";
-}
+string g_testDir;
+string g_storeDir;
+SQLiteMultiVerTransaction* g_transaction = nullptr;
+const std::string CREATE_TABLE =
+    "CREATE TABLE IF NOT EXISTS version_data(key BLOB, value BLOB, oper_flag INTEGER, version INTEGER, "
+    "timestamp INTEGER, ori_timestamp INTEGER, hash_key BLOB, "
+    "PRIMARY key(hash_key, version));";
+} // namespace
 
 class DistributedDBStorageTransactionRecordTest : public testing::Test {
 public:
@@ -79,12 +79,12 @@ void DistributedDBStorageTransactionRecordTest::TearDown(void)
 }
 
 /**
-  * @tc.name: MultiverStorage001
-  * @tc.desc: test the putting non empty data with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage001
+ * @tc.desc: test the putting non empty data with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage001, TestSize.Level1)
 {
     /**
@@ -124,12 +124,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage001, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage002
-  * @tc.desc: test the putting data(empty key) with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage002
+ * @tc.desc: test the putting data(empty key) with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage002, TestSize.Level1)
 {
     /**
@@ -147,7 +147,7 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage002, TestSize
      */
     g_transaction->SetVersion(originVer + 1);
     EXPECT_NE(g_transaction->Put(key, value), E_OK);
-     /**
+    /**
      * @tc.steps: step3. Get the current max version.
      * @tc.expected: step3. The current max version is equal to the max version before put
      */
@@ -157,12 +157,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage002, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage003
-  * @tc.desc: test the putting data(empty value) with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage003
+ * @tc.desc: test the putting data(empty value) with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage003, TestSize.Level1)
 {
     /**
@@ -198,12 +198,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage003, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage004
-  * @tc.desc: Update the data value to non-empty with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage004
+ * @tc.desc: Update the data value to non-empty with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage004, TestSize.Level1)
 {
     /**
@@ -252,12 +252,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage004, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage005
-  * @tc.desc: Update the data value to empty with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage005
+ * @tc.desc: Update the data value to empty with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage005, TestSize.Level1)
 {
     /**
@@ -302,12 +302,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage005, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage006
-  * @tc.desc: Delete the existed data with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage006
+ * @tc.desc: Delete the existed data with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage006, TestSize.Level1)
 {
     /**
@@ -355,12 +355,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage006, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage007
-  * @tc.desc: Delete the non-existed data with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage007
+ * @tc.desc: Delete the non-existed data with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage007, TestSize.Level1)
 {
     /**
@@ -369,7 +369,7 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage007, TestSize
     Version originVer = 0;
     EXPECT_EQ(g_transaction->GetMaxVersion(MultiVerDataType::ALL_TYPE, originVer), E_OK);
 
-    Key key = {12, 57, 89};
+    Key key = { 12, 57, 89 };
     Value value;
     DistributedDBToolsUnitTest::GetRandomKeyValue(value);
     g_transaction->SetVersion(originVer + 1);
@@ -380,7 +380,7 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage007, TestSize
     originVer = currentVer;
     g_transaction->ResetVersion();
 
-    Key newKey = {87, 68, 78};
+    Key newKey = { 87, 68, 78 };
     /**
      * @tc.steps: step2. Delete the non-existed data according the key.
      * @tc.expected: step2. Delete returns not E_OK.
@@ -396,12 +396,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage007, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage008
-  * @tc.desc: Delete an empty key with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage008
+ * @tc.desc: Delete an empty key with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage008, TestSize.Level1)
 {
     /**
@@ -451,12 +451,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage008, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage009
-  * @tc.desc: Clear the existed data with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage009
+ * @tc.desc: Clear the existed data with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage009, TestSize.Level1)
 {
     /**
@@ -506,12 +506,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage009, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage010
-  * @tc.desc: Get the existed data with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage010
+ * @tc.desc: Get the existed data with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage010, TestSize.Level1)
 {
     /**
@@ -529,12 +529,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage010, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage011
-  * @tc.desc: Get the non-existed data with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage011
+ * @tc.desc: Get the non-existed data with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage011, TestSize.Level1)
 {
     /**
@@ -561,12 +561,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage011, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage012
-  * @tc.desc: Get the empty-key data with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage012
+ * @tc.desc: Get the empty-key data with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage012, TestSize.Level1)
 {
     /**
@@ -594,12 +594,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage012, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage013
-  * @tc.desc: Get the deleted data with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage013
+ * @tc.desc: Get the deleted data with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage013, TestSize.Level1)
 {
     /**
@@ -627,12 +627,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage013, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage014
-  * @tc.desc: Get the modified data with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage014
+ * @tc.desc: Get the modified data with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage014, TestSize.Level1)
 {
     /**
@@ -663,12 +663,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage014, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage015
-  * @tc.desc: Get the data after clear with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage015
+ * @tc.desc: Get the data after clear with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage015, TestSize.Level1)
 {
     /**
@@ -697,12 +697,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage015, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage016
-  * @tc.desc: Get the new inserted data after clear with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage016
+ * @tc.desc: Get the new inserted data after clear with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage016, TestSize.Level1)
 {
     /**
@@ -739,12 +739,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage016, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage017
-  * @tc.desc: Get the new inserted data after delete with the transaction.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage017
+ * @tc.desc: Get the new inserted data after delete with the transaction.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage017, TestSize.Level1)
 {
     /**
@@ -784,12 +784,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage017, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage018
-  * @tc.desc: Get the batch inserted data through the non-empty prefix key.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage018
+ * @tc.desc: Get the batch inserted data through the non-empty prefix key.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage018, TestSize.Level1)
 {
     /**
@@ -826,12 +826,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage018, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage019
-  * @tc.desc: Get the non-existed data through the non-empty prefix key.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage019
+ * @tc.desc: Get the non-existed data through the non-empty prefix key.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage019, TestSize.Level1)
 {
     /**
@@ -857,12 +857,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage019, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage020
-  * @tc.desc: Get all the data through the empty prefix key.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage020
+ * @tc.desc: Get all the data through the empty prefix key.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage020, TestSize.Level1)
 {
     /**
@@ -893,12 +893,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage020, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage021
-  * @tc.desc: Get the data through the empty prefix key for multiple put the same key data.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage021
+ * @tc.desc: Get the data through the empty prefix key for multiple put the same key data.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage021, TestSize.Level1)
 {
     /**
@@ -921,18 +921,18 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage021, TestSize
     std::vector<Entry> entriesRead;
     EXPECT_EQ(g_transaction->GetEntries(key, entriesRead), E_OK);
     EXPECT_EQ(entriesRead.size(), 1UL);
-    Entry entry = {key, value3};
+    Entry entry = { key, value3 };
 
     EXPECT_EQ(DistributedDBToolsUnitTest::IsKvEntryExist(entry, entriesRead), true);
 }
 
 /**
-  * @tc.name: MultiverStorage022
-  * @tc.desc: Get the data through the empty prefix key for deleted data.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage022
+ * @tc.desc: Get the data through the empty prefix key for deleted data.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage022, TestSize.Level1)
 {
     std::vector<Entry> entries;
@@ -964,12 +964,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage022, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage023
-  * @tc.desc: Get the data through the empty prefix key for updated data.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage023
+ * @tc.desc: Get the data through the empty prefix key for updated data.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage023, TestSize.Level1)
 {
     Key key1, key2;
@@ -1001,19 +1001,19 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage023, TestSize
     EXPECT_EQ(g_transaction->GetEntries(keyEmpty, entriesRead), E_OK);
     ASSERT_EQ(entriesRead.size(), 2UL);
 
-    Entry entry1 = {key1, value1Changed};
-    Entry entry2 = {key2, value2Changed};
+    Entry entry1 = { key1, value1Changed };
+    Entry entry2 = { key2, value2Changed };
     EXPECT_EQ(DistributedDBToolsUnitTest::IsKvEntryExist(entry1, entriesRead), true);
     EXPECT_EQ(DistributedDBToolsUnitTest::IsKvEntryExist(entry2, entriesRead), true);
 }
 
 /**
-  * @tc.name: MultiverStorage024
-  * @tc.desc: Get the data through the empty prefix key for cleared data.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage024
+ * @tc.desc: Get the data through the empty prefix key for cleared data.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage024, TestSize.Level1)
 {
     Key key1, key2;
@@ -1044,12 +1044,12 @@ HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage024, TestSize
 }
 
 /**
-  * @tc.name: MultiverStorage025
-  * @tc.desc: Get the data through the put, delete, re-put operation.
-  * @tc.type: FUNC
-  * @tc.require: AR000C6TRV AR000CQDTM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: MultiverStorage025
+ * @tc.desc: Get the data through the put, delete, re-put operation.
+ * @tc.type: FUNC
+ * @tc.require: AR000C6TRV AR000CQDTM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageTransactionRecordTest, MultiverStorage025, TestSize.Level1)
 {
     std::vector<Entry> entries;

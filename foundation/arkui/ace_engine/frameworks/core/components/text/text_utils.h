@@ -25,12 +25,7 @@
 
 namespace OHOS::Ace::TextUtils {
 
-enum class CharType {
-    NUMBER = 0,
-    LETTER,
-    OTHERS,
-    NONE
-};
+enum class CharType { NUMBER = 0, LETTER, OTHERS, NONE };
 
 inline CharType GetCharType(const std::wstring& value, int32_t position)
 {
@@ -52,7 +47,7 @@ inline bool IsSameCharType(const std::wstring& wstring, int32_t position, CharTy
 {
     return GetCharType(wstring, position) == type;
 }
-  
+
 inline int32_t FindSameCharTypeStart(const std::wstring& wstring, int32_t position, CharType type)
 {
     for (int32_t i = position - 1; i >= 0; --i) {
@@ -62,7 +57,7 @@ inline int32_t FindSameCharTypeStart(const std::wstring& wstring, int32_t positi
     }
     return 0;
 }
-  
+
 inline int32_t FindSameCharTypeEnd(const std::wstring& wstring, int32_t position, int32_t length, CharType type)
 {
     for (int32_t i = position; i < length; ++i) {

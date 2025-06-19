@@ -18,7 +18,7 @@
 namespace OHOS {
 namespace CJSystemapi {
 
-unsigned int CommonFunc::ConvertCjFlags(unsigned int &flags)
+unsigned int CommonFunc::ConvertCjFlags(unsigned int& flags)
 {
     // default value is usrReadOnly 00
     unsigned int flagsABI = 0;
@@ -61,5 +61,5 @@ string CommonFunc::GetModeFromFlags(unsigned int flags)
     return mode;
 }
 
-}
-}
+} // namespace CJSystemapi
+} // namespace OHOS

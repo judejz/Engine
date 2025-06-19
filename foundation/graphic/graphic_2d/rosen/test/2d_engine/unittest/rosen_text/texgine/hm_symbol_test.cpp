@@ -87,9 +87,9 @@ HWTEST_F(OHHmSymbolTest, OHHmSymbolTest004, TestSize.Level1)
     Drawing::Color color1 = Drawing::Color::COLOR_BLUE;
     Drawing::Color color2 = Drawing::Color::COLOR_GREEN;
     Drawing::Color color3 = Drawing::Color::COLOR_RED;
-    std::vector<Drawing::Color> colors = {color1, color2, color3};
+    std::vector<Drawing::Color> colors = { color1, color2, color3 };
     symbol.SetRenderColor(colors);
-    symbol.SetRenderMode(1); // this 1 is MULTIPLE_COLOR of render mode
+    symbol.SetRenderMode(1);   // this 1 is MULTIPLE_COLOR of render mode
     symbol.SetSymbolEffect(1); // this 1 is EFFECT_SCALE of effect strategy
 
     TextEngine::TextStyle textStyle;

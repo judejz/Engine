@@ -27,7 +27,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 using namespace AppExecFwk;
 namespace {
-constexpr const char *DEVICE_IDLE_MODE_KEY = "0";
+constexpr const char* DEVICE_IDLE_MODE_KEY = "0";
 constexpr uint32_t AGAIN_REGISTER_CALLBACK_INTERVAL = 500;
 constexpr uint32_t CORE_EVENT_PRIORITY = 1;
 constexpr uint32_t MAX_RETRY_TIMES = 10;
@@ -40,7 +40,7 @@ NetPolicyCore::~NetPolicyCore()
     cores_.clear();
 }
 
-void NetPolicyCore::Init(std::shared_ptr<NetPolicyEventHandler> &handler)
+void NetPolicyCore::Init(std::shared_ptr<NetPolicyEventHandler>& handler)
 {
     handler_ = handler;
     SubscribeCommonEvent();
@@ -73,14 +73,14 @@ void NetPolicyCore::Init(std::shared_ptr<NetPolicyEventHandler> &handler)
 
 void NetPolicyCore::HandleEvent(int32_t eventId, std::shared_ptr<PolicyEvent> eventData)
 {
-    for (const auto &core : cores_) {
+    for (const auto& core : cores_) {
         if (eventData && core && core != eventData->sender) {
             core->HandleEvent(eventId, eventData);
         }
     }
 }
 
-void NetPolicyCore::SendEvent(int32_t eventId, std::shared_ptr<PolicyEvent> &eventData, int64_t delayTime)
+void NetPolicyCore::SendEvent(int32_t eventId, std::shared_ptr<PolicyEvent>& eventData, int64_t delayTime)
 {
     NETMGR_LOG_D("NetPolicyCore SendEvent: eventId[%{public}d]", eventId);
     auto event = AppExecFwk::InnerEvent::Get(eventId, eventData);
@@ -121,15 +121,15 @@ void NetPolicyCore::SubscribeCommonEvent()
     t.detach();
 }
 
-void NetPolicyCore::ReceiveMessage::OnReceiveEvent(const EventFwk::CommonEventData &eventData)
+void NetPolicyCore::ReceiveMessage::OnReceiveEvent(const EventFwk::CommonEventData& eventData)
 {
     if (receiveMessage_ == nullptr) {
         NETMGR_LOG_E("receive message is nullptr");
         return;
     }
-    const auto &action = eventData.GetWant().GetAction();
-    const auto &data = eventData.GetData();
-    const auto &code = eventData.GetCode();
+    const auto& action = eventData.GetWant().GetAction();
+    const auto& data = eventData.GetData();
+    const auto& code = eventData.GetCode();
     if (action == COMMON_EVENT_POWER_SAVE_MODE_CHANGED) {
 #ifdef NETMGR_POWER_SAVE_ENABLE
         bool isPowerSave = (code == SAVE_MODE || code == LOWPOWER_MODE);
@@ -159,13 +159,13 @@ void NetPolicyCore::ReceiveMessage::OnReceiveEvent(const EventFwk::CommonEventDa
         receiveMessage_->SendEvent(NetPolicyEventHandler::MSG_UID_REMOVED, policyEvent);
         return;
     }
-    NETMGR_LOG_E("Unknow action:[%{public}s], data:[%{public}s], code:[%{public}d]", action.c_str(), data.c_str(),
-                 code);
+    NETMGR_LOG_E(
+        "Unknow action:[%{public}s], data:[%{public}s], code:[%{public}d]", action.c_str(), data.c_str(), code);
 }
 
-void NetPolicyCore::SendAppStatusMessage(const AppProcessData &appProcessData)
+void NetPolicyCore::SendAppStatusMessage(const AppProcessData& appProcessData)
 {
-    for (const auto &appdata : appProcessData.appDatas) {
+    for (const auto& appdata : appProcessData.appDatas) {
         auto policyEvent = std::make_shared<PolicyEvent>();
         NETMGR_LOG_D(
             "SendAppStatusMessage : appProcessData.appState[%{public}d] appProcessName[%{public}s] uid[%{public}d]",
@@ -181,10 +181,9 @@ void NetPolicyCore::SendAppStatusMessage(const AppProcessData &appProcessData)
     }
 }
 
-NetPolicyCore::ReceiveMessage::ReceiveMessage(const EventFwk::CommonEventSubscribeInfo &subscriberInfo,
-                                              std::shared_ptr<NetPolicyCore> core)
+NetPolicyCore::ReceiveMessage::ReceiveMessage(
+    const EventFwk::CommonEventSubscribeInfo& subscriberInfo, std::shared_ptr<NetPolicyCore> core)
     : EventFwk::CommonEventSubscriber(subscriberInfo), receiveMessage_(core)
-{
-}
+{}
 } // namespace NetManagerStandard
 } // namespace OHOS

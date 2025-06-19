@@ -148,10 +148,10 @@ Dimension ToastPattern::GetOffsetY(const RefPtr<LayoutWrapper>& layoutWrapper)
             offsetY = Dimension(rootHeight - textHeight - safeAreaOffset);
         }
     }
-    //TOP_MOST Toast need to avoid keyboard
+    // TOP_MOST Toast need to avoid keyboard
     auto deviceHeight = context->GetRootHeight();
     if (showMode == ToastShowMode::TOP_MOST && (offsetY.Value() + textHeight > deviceHeight - keyboardOffset)) {
-        offsetY = Dimension(deviceHeight - keyboardOffset - defaultBottom_.ConvertToPx() -textHeight);
+        offsetY = Dimension(deviceHeight - keyboardOffset - defaultBottom_.ConvertToPx() - textHeight);
     }
     return offsetY + toastProp->GetToastOffsetValue(DimensionOffset()).GetY();
 }

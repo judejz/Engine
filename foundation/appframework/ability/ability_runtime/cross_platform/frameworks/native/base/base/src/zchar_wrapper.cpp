@@ -19,7 +19,7 @@ namespace OHOS {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Char, Object, IChar);
 
-ErrCode Char::GetValue(zchar &value) /* [out] */
+ErrCode Char::GetValue(zchar& value) /* [out] */
 {
     VALIDATE_NOT_NULL(&value);
 
@@ -27,9 +27,9 @@ ErrCode Char::GetValue(zchar &value) /* [out] */
     return ERR_OK;
 }
 
-bool Char::Equals(IObject &other) /* [in] */
+bool Char::Equals(IObject& other) /* [in] */
 {
-    Char *otherObj = static_cast<Char *>(IChar::Query(&other));
+    Char* otherObj = static_cast<Char*>(IChar::Query(&other));
     return otherObj != nullptr && otherObj->value_ == value_;
 }
 
@@ -50,14 +50,14 @@ sptr<IChar> Char::Box(zchar value) /* [in] */
     return object;
 }
 
-zchar Char::Unbox(IChar *object) /* [in] */
+zchar Char::Unbox(IChar* object) /* [in] */
 {
     zchar value;
     object->GetValue(value);
     return value;
 }
 
-sptr<IChar> Char::Parse(const std::string &str) /* [in] */
+sptr<IChar> Char::Parse(const std::string& str) /* [in] */
 {
     return Box(GetChar(str, 0));
 }
@@ -79,7 +79,7 @@ int Char::GetByteSize(zchar c) /* [in] */
     return bsize;
 }
 
-void Char::WriteUTF8Bytes(char *dst, /* [in] */
+void Char::WriteUTF8Bytes(char* dst, /* [in] */
     zchar c,                         /* [in] */
     int size)                        /* [in] */
 {
@@ -111,7 +111,7 @@ void Char::WriteUTF8Bytes(char *dst, /* [in] */
     }
 }
 
-zchar Char::GetChar(const std::string &str, /* [in] */
+zchar Char::GetChar(const std::string& str, /* [in] */
     int index)                              /* [in] */
 {
     if (str.empty() || index < 0) {
@@ -119,14 +119,14 @@ zchar Char::GetChar(const std::string &str, /* [in] */
     }
 
     int bsize;
-    const char *p = str.c_str();
-    const char *end = p + str.length() + 1;
+    const char* p = str.c_str();
+    const char* end = p + str.length() + 1;
     while (*p && p < end) {
-        zchar unicode = GetCharInternal((unsigned char *)p, bsize);
+        zchar unicode = GetCharInternal((unsigned char*)p, bsize);
         if (bsize == 0 || p + bsize >= end) {
             break;
         }
-        
+
         if (index == 0) {
             return unicode;
         }
@@ -137,8 +137,8 @@ zchar Char::GetChar(const std::string &str, /* [in] */
     return INVALID_CHAR;
 }
 
-zchar Char::GetCharInternal(const unsigned char *cur, /* [in] */
-    int &size)                                        /* [in] */
+zchar Char::GetCharInternal(const unsigned char* cur, /* [in] */
+    int& size)                                        /* [in] */
 {
     if (isascii(*cur) != 0) {
         size = 1;
@@ -158,5 +158,5 @@ zchar Char::GetCharInternal(const unsigned char *cur, /* [in] */
     size = static_cast<int>(num2Read);
     return result;
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

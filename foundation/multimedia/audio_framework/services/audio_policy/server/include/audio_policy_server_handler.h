@@ -101,8 +101,8 @@ public:
 
     struct RendererDeviceChangeEvent {
         RendererDeviceChangeEvent() = delete;
-        RendererDeviceChangeEvent(const int32_t clientPid, const uint32_t sessionId,
-            const DeviceInfo outputDeviceInfo, const AudioStreamDeviceChangeReason &reason)
+        RendererDeviceChangeEvent(const int32_t clientPid, const uint32_t sessionId, const DeviceInfo outputDeviceInfo,
+            const AudioStreamDeviceChangeReason& reason)
             : clientPid_(clientPid), sessionId_(sessionId), outputDeviceInfo_(outputDeviceInfo), reason_(reason)
         {}
 
@@ -114,8 +114,8 @@ public:
 
     struct CapturerCreateEvent {
         CapturerCreateEvent() = delete;
-        CapturerCreateEvent(const AudioCapturerInfo &capturerInfo, const AudioStreamInfo &streamInfo,
-            uint64_t sessionId, int32_t error)
+        CapturerCreateEvent(
+            const AudioCapturerInfo& capturerInfo, const AudioStreamInfo& streamInfo, uint64_t sessionId, int32_t error)
             : capturerInfo_(capturerInfo), streamInfo_(streamInfo), sessionId_(sessionId), error_(error)
         {}
         AudioCapturerInfo capturerInfo_;
@@ -126,102 +126,100 @@ public:
 
     void Init(std::shared_ptr<IAudioInterruptEventDispatcher> dispatcher);
 
-    void AddAudioPolicyClientProxyMap(int32_t clientPid, const sptr<IAudioPolicyClient> &cb);
+    void AddAudioPolicyClientProxyMap(int32_t clientPid, const sptr<IAudioPolicyClient>& cb);
     void RemoveAudioPolicyClientProxyMap(pid_t clientPid);
-    void AddExternInterruptCbsMap(int32_t clientId, const std::shared_ptr<AudioInterruptCallback> &callback);
+    void AddExternInterruptCbsMap(int32_t clientId, const std::shared_ptr<AudioInterruptCallback>& callback);
     int32_t RemoveExternInterruptCbsMap(int32_t clientId);
-    void AddAvailableDeviceChangeMap(int32_t clientId, const AudioDeviceUsage usage,
-        const sptr<IStandardAudioPolicyManagerListener> &callback);
+    void AddAvailableDeviceChangeMap(
+        int32_t clientId, const AudioDeviceUsage usage, const sptr<IStandardAudioPolicyManagerListener>& callback);
     void RemoveAvailableDeviceChangeMap(const int32_t clientId, AudioDeviceUsage usage);
-    void AddDistributedRoutingRoleChangeCbsMap(int32_t clientId,
-        const sptr<IStandardAudioRoutingManagerListener> &callback);
+    void AddDistributedRoutingRoleChangeCbsMap(
+        int32_t clientId, const sptr<IStandardAudioRoutingManagerListener>& callback);
     int32_t RemoveDistributedRoutingRoleChangeCbsMap(int32_t clientId);
     void AddConcurrencyEventDispatcher(std::shared_ptr<IAudioConcurrencyEventDispatcher> dispatcher);
-    bool SendDeviceChangedCallback(const std::vector<sptr<AudioDeviceDescriptor>> &desc, bool isConnected);
-    bool SendAvailableDeviceChange(const std::vector<sptr<AudioDeviceDescriptor>> &desc, bool isConnected);
-    bool SendVolumeKeyEventCallback(const VolumeEvent &volumeEvent);
-    bool SendAudioFocusInfoChangeCallback(int32_t callbackCategory, const AudioInterrupt &audioInterrupt,
-        const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList);
-    bool SendRingerModeUpdatedCallback(const AudioRingerMode &ringMode);
-    bool SendMicStateUpdatedCallback(const MicStateChangeEvent &micStateChangeEvent);
-    bool SendMicStateWithClientIdCallback(const MicStateChangeEvent &micStateChangeEvent, int32_t clientId);
-    bool SendInterruptEventInternalCallback(const InterruptEventInternal &interruptEvent);
-    bool SendInterruptEventWithSessionIdCallback(const InterruptEventInternal &interruptEvent,
-        const uint32_t &sessionId);
-    bool SendInterruptEventWithClientIdCallback(const InterruptEventInternal &interruptEvent,
-        const int32_t &clientId);
+    bool SendDeviceChangedCallback(const std::vector<sptr<AudioDeviceDescriptor>>& desc, bool isConnected);
+    bool SendAvailableDeviceChange(const std::vector<sptr<AudioDeviceDescriptor>>& desc, bool isConnected);
+    bool SendVolumeKeyEventCallback(const VolumeEvent& volumeEvent);
+    bool SendAudioFocusInfoChangeCallback(int32_t callbackCategory, const AudioInterrupt& audioInterrupt,
+        const std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList);
+    bool SendRingerModeUpdatedCallback(const AudioRingerMode& ringMode);
+    bool SendMicStateUpdatedCallback(const MicStateChangeEvent& micStateChangeEvent);
+    bool SendMicStateWithClientIdCallback(const MicStateChangeEvent& micStateChangeEvent, int32_t clientId);
+    bool SendInterruptEventInternalCallback(const InterruptEventInternal& interruptEvent);
+    bool SendInterruptEventWithSessionIdCallback(
+        const InterruptEventInternal& interruptEvent, const uint32_t& sessionId);
+    bool SendInterruptEventWithClientIdCallback(const InterruptEventInternal& interruptEvent, const int32_t& clientId);
     bool SendPreferredOutputDeviceUpdated();
     bool SendPreferredInputDeviceUpdated();
-    bool SendDistributedRoutingRoleChange(const sptr<AudioDeviceDescriptor> descriptor,
-        const CastType &type);
-    bool SendRendererInfoEvent(const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos);
-    bool SendCapturerInfoEvent(const std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos);
+    bool SendDistributedRoutingRoleChange(const sptr<AudioDeviceDescriptor> descriptor, const CastType& type);
+    bool SendRendererInfoEvent(const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos);
+    bool SendCapturerInfoEvent(const std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos);
     bool SendRendererDeviceChangeEvent(const int32_t clientPid, const uint32_t sessionId,
-        const DeviceInfo &outputDeviceInfo, const AudioStreamDeviceChangeReasonExt reason);
-    bool SendCapturerCreateEvent(AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo,
-        uint64_t sessionId, bool isSync, int32_t &error);
+        const DeviceInfo& outputDeviceInfo, const AudioStreamDeviceChangeReasonExt reason);
+    bool SendCapturerCreateEvent(
+        AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo, uint64_t sessionId, bool isSync, int32_t& error);
     bool SendCapturerRemovedEvent(uint64_t sessionId, bool isSync);
     bool SendWakeupCloseEvent(bool isSync);
-    bool SendRecreateRendererStreamEvent(int32_t clientId, uint32_t sessionID, int32_t streamFlag,
-        const AudioStreamDeviceChangeReasonExt reason);
-    bool SendRecreateCapturerStreamEvent(int32_t clientId, uint32_t sessionID, int32_t streamFlag,
-        const AudioStreamDeviceChangeReasonExt reason);
-    bool SendHeadTrackingDeviceChangeEvent(const std::unordered_map<std::string, bool> &changeInfo);
-    void AddAudioDeviceRefinerCb(const sptr<IStandardAudioRoutingManagerListener> &callback);
+    bool SendRecreateRendererStreamEvent(
+        int32_t clientId, uint32_t sessionID, int32_t streamFlag, const AudioStreamDeviceChangeReasonExt reason);
+    bool SendRecreateCapturerStreamEvent(
+        int32_t clientId, uint32_t sessionID, int32_t streamFlag, const AudioStreamDeviceChangeReasonExt reason);
+    bool SendHeadTrackingDeviceChangeEvent(const std::unordered_map<std::string, bool>& changeInfo);
+    void AddAudioDeviceRefinerCb(const sptr<IStandardAudioRoutingManagerListener>& callback);
     int32_t RemoveAudioDeviceRefinerCb();
-    bool SendSpatializatonEnabledChangeEvent(const bool &enabled);
-    bool SendSpatializatonEnabledChangeForAnyDeviceEvent(const sptr<AudioDeviceDescriptor> &selectedAudioDevice,
-        const bool &enabled);
-    bool SendHeadTrackingEnabledChangeEvent(const bool &enabled);
-    bool SendHeadTrackingEnabledChangeForAnyDeviceEvent(const sptr<AudioDeviceDescriptor> &selectedAudioDevice,
-    const bool &enabled);
+    bool SendSpatializatonEnabledChangeEvent(const bool& enabled);
+    bool SendSpatializatonEnabledChangeForAnyDeviceEvent(
+        const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool& enabled);
+    bool SendHeadTrackingEnabledChangeEvent(const bool& enabled);
+    bool SendHeadTrackingEnabledChangeForAnyDeviceEvent(
+        const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool& enabled);
     bool SendPipeStreamCleanEvent(AudioPipeType pipeType);
     bool SendConcurrencyEventWithSessionIDCallback(const uint32_t sessionID);
-    int32_t SetClientCallbacksEnable(const CallbackChange &callbackchange, const bool &enable);
-    bool SendAudioSessionDeactiveCallback(const std::pair<int32_t, AudioSessionDeactiveEvent> &sessionDeactivePair);
+    int32_t SetClientCallbacksEnable(const CallbackChange& callbackchange, const bool& enable);
+    bool SendAudioSessionDeactiveCallback(const std::pair<int32_t, AudioSessionDeactiveEvent>& sessionDeactivePair);
 
 protected:
-    void ProcessEvent(const AppExecFwk::InnerEvent::Pointer &event) override;
+    void ProcessEvent(const AppExecFwk::InnerEvent::Pointer& event) override;
 
 private:
     /* Handle Event*/
-    void HandleDeviceChangedCallback(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleAvailableDeviceChange(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleVolumeKeyEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleRequestCateGoryEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleAbandonCateGoryEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleFocusInfoChangeEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleRingerModeUpdatedEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleMicStateUpdatedEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleMicStateUpdatedEventWithClientId(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleInterruptEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleInterruptEventWithSessionId(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleInterruptEventWithClientId(const AppExecFwk::InnerEvent::Pointer &event);
+    void HandleDeviceChangedCallback(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleAvailableDeviceChange(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleVolumeKeyEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleRequestCateGoryEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleAbandonCateGoryEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleFocusInfoChangeEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleRingerModeUpdatedEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleMicStateUpdatedEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleMicStateUpdatedEventWithClientId(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleInterruptEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleInterruptEventWithSessionId(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleInterruptEventWithClientId(const AppExecFwk::InnerEvent::Pointer& event);
     void HandlePreferredOutputDeviceUpdated();
     void HandlePreferredInputDeviceUpdated();
-    void HandleDistributedRoutingRoleChangeEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleRendererInfoEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleCapturerInfoEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleRendererDeviceChangeEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleCapturerCreateEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleCapturerRemovedEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleWakeupCloseEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleSendRecreateRendererStreamEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleSendRecreateCapturerStreamEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleHeadTrackingDeviceChangeEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleSpatializatonEnabledChangeEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleSpatializatonEnabledChangeForAnyDeviceEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleHeadTrackingEnabledChangeEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleHeadTrackingEnabledChangeForAnyDeviceEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandlePipeStreamCleanEvent(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleConcurrencyEventWithSessionID(const AppExecFwk::InnerEvent::Pointer &event);
-    void HandleAudioSessionDeactiveCallback(const AppExecFwk::InnerEvent::Pointer &event);
+    void HandleDistributedRoutingRoleChangeEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleRendererInfoEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleCapturerInfoEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleRendererDeviceChangeEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleCapturerCreateEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleCapturerRemovedEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleWakeupCloseEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleSendRecreateRendererStreamEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleSendRecreateCapturerStreamEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleHeadTrackingDeviceChangeEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleSpatializatonEnabledChangeEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleSpatializatonEnabledChangeForAnyDeviceEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleHeadTrackingEnabledChangeEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleHeadTrackingEnabledChangeForAnyDeviceEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandlePipeStreamCleanEvent(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleConcurrencyEventWithSessionID(const AppExecFwk::InnerEvent::Pointer& event);
+    void HandleAudioSessionDeactiveCallback(const AppExecFwk::InnerEvent::Pointer& event);
 
-    void HandleServiceEvent(const uint32_t &eventId, const AppExecFwk::InnerEvent::Pointer &event);
+    void HandleServiceEvent(const uint32_t& eventId, const AppExecFwk::InnerEvent::Pointer& event);
 
-    void HandleOtherServiceEvent(const uint32_t &eventId, const AppExecFwk::InnerEvent::Pointer &event);
+    void HandleOtherServiceEvent(const uint32_t& eventId, const AppExecFwk::InnerEvent::Pointer& event);
 
-    void ResetRingerModeMute(const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos);
+    void ResetRingerModeMute(const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos);
 
     std::mutex runnerMutex_;
     std::weak_ptr<IAudioInterruptEventDispatcher> interruptEventDispatcher_;
@@ -229,10 +227,10 @@ private:
 
     std::unordered_map<int32_t, sptr<IAudioPolicyClient>> audioPolicyClientProxyAPSCbsMap_;
     std::unordered_map<int32_t, std::shared_ptr<AudioInterruptCallback>> amInterruptCbsMap_;
-    std::map<std::pair<int32_t, AudioDeviceUsage>,
-        sptr<IStandardAudioPolicyManagerListener>> availableDeviceChangeCbsMap_;
+    std::map<std::pair<int32_t, AudioDeviceUsage>, sptr<IStandardAudioPolicyManagerListener>>
+        availableDeviceChangeCbsMap_;
     std::unordered_map<int32_t, sptr<IStandardAudioRoutingManagerListener>> distributedRoutingRoleChangeCbsMap_;
-    std::unordered_map<int32_t,  std::unordered_map<CallbackChange, bool>> clientCallbacksMap_;
+    std::unordered_map<int32_t, std::unordered_map<CallbackChange, bool>> clientCallbacksMap_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

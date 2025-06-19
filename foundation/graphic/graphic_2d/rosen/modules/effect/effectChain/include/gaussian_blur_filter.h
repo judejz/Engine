@@ -33,6 +33,7 @@ public:
     void SetValue(const std::string& key, std::shared_ptr<void> value, int size) override;
     std::string GetVertexShader() override;
     std::string GetFragmentShader() override;
+
 private:
     void DoProcess(ProcessData& data) override;
     void LoadFilterParams() override {};
@@ -44,4 +45,3 @@ private:
 } // namespace Rosen
 } // namespace OHOS
 #endif // GAUSSIAN_BLUR_FILTER_H
-

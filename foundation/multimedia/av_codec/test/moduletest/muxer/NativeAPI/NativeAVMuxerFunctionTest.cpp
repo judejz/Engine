@@ -71,7 +71,7 @@ int32_t AddAudioTrack(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle)
         return -1;
     }
     int extraSize = 0;
-    
+
     read(g_inputFile, static_cast<void*>(&extraSize), sizeof(extraSize));
     if (extraSize <= BIG_EXTRA_SIZE && extraSize > SMALL_EXTRA_SIZE) {
         unsigned char buffer[100] = { 0 };
@@ -90,7 +90,6 @@ int32_t AddAudioTrack(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle)
     return trackId;
 }
 
-
 int32_t AddVideoTrack(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle)
 {
     OH_AVFormat* videoFormat = OH_AVFormat_Create();
@@ -99,7 +98,7 @@ int32_t AddVideoTrack(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle)
         return -1;
     }
     int extraSize = 0;
-    
+
     read(g_inputFile, static_cast<void*>(&extraSize), sizeof(extraSize));
     if (extraSize <= BIG_EXTRA_SIZE && extraSize > SMALL_EXTRA_SIZE) {
         unsigned char buffer[100] = { 0 };
@@ -116,7 +115,6 @@ int32_t AddVideoTrack(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle)
     OH_AVFormat_Destroy(videoFormat);
     return trackId;
 }
-
 
 int32_t AddCoverTrack(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, const string coverType)
 {
@@ -166,7 +164,7 @@ bool ReadFile(int& dataTrackId, int64_t& pts, int& dataSize)
 
 void WriteTrackSample(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, int audioTrackIndex, int videoTrackIndex)
 {
-    OH_AVCodecBufferAttr info {0, 0, 0, 0};
+    OH_AVCodecBufferAttr info { 0, 0, 0, 0 };
     OH_AVMemory* avMemBuffer = nullptr;
     uint8_t* data = nullptr;
     bool readRet;
@@ -209,10 +207,10 @@ void WriteTrackSample(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, int audioTrack
     } while (readRet)
 }
 
-void WriteTrackSampleShort(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, int audioTrackIndex,
-    int videoTrackIndex, int audioWriteTime)
+void WriteTrackSampleShort(
+    AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, int audioTrackIndex, int videoTrackIndex, int audioWriteTime)
 {
-    OH_AVCodecBufferAttr info {0, 0, 0, 0};
+    OH_AVCodecBufferAttr info { 0, 0, 0, 0 };
     OH_AVMemory* avMemBuffer = nullptr;
     uint8_t* data = nullptr;
     bool readRet;
@@ -230,7 +228,9 @@ void WriteTrackSampleShort(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, int audio
         avMemBuffer = OH_AVMemory_Create(dataSize);
         data = OH_AVMemory_GetAddr(avMemBuffer);
         ret = read(g_inputFile, static_cast<void*>(data), dataSize);
-        if (ret <= 0) { return; }
+        if (ret <= 0) {
+            return;
+        }
 
         info.size = dataSize;
         if (dataTrackId == DATA_AUDIO_ID) {
@@ -256,7 +256,7 @@ void WriteTrackSampleShort(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, int audio
             OH_AVMemory_Destroy(avMemBuffer);
             avMemBuffer = nullptr;
         }
-    }while (readRet)
+    } while (readRet)
 }
 
 int32_t AddAudioTrackByFd(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, int32_t inputFile)
@@ -360,10 +360,10 @@ bool ReadFileByFd(int& dataTrackId, int64_t& pts, int& dataSize, int32_t inputFi
     return true;
 }
 
-void WriteTrackSampleByFd(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, int audioTrackIndex,
-    int videoTrackIndex, int32_t inputFile)
+void WriteTrackSampleByFd(
+    AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, int audioTrackIndex, int videoTrackIndex, int32_t inputFile)
 {
-    OH_AVCodecBufferAttr info {0, 0, 0, 0};
+    OH_AVCodecBufferAttr info { 0, 0, 0, 0 };
     OH_AVMemory* avMemBuffer = nullptr;
     uint8_t* data = nullptr;
     string resultStr = "";
@@ -441,8 +441,8 @@ void RunMuxer(const string testcaseName, int threadId, OH_AVOutputFormat format)
         videoTrackId = AddVideoTrackByFd(muxerDemo, handle, inputFile);
     }
 
-    cout << "thread id is: " << threadId  << ", audio track id is: " << audioTrackId <<
-        ", video track id is: " << videoTrackId << endl;
+    cout << "thread id is: " << threadId << ", audio track id is: " << audioTrackId
+         << ", video track id is: " << videoTrackId << endl;
 
     ret = muxerDemo->NativeStart(handle);
     cout << "thread id is: " << threadId << ", Start ret is:" << ret << endl;
@@ -514,8 +514,7 @@ void WriteSingleTrackSample(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, int trac
             break;
         }
         FreeBuffer(avMemBuffer);
-    } while (ret > 0)
-    FreeBuffer(avMemBuffer);
+    } while (ret > 0) FreeBuffer(avMemBuffer);
 }
 
 void WriteTrackCover(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, int coverTrackIndex, int fdInput)
@@ -529,7 +528,7 @@ void WriteTrackCover(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, int coverTrackI
     OH_AVMemory* avMemBuffer = OH_AVMemory_Create(info.size);
     uint8_t* data = OH_AVMemory_GetAddr(avMemBuffer);
 
-    int ret = read(fdInput, static_cast<void *>data, info.size);
+    int ret = read(fdInput, static_cast<void*> data, info.size);
     if (ret <= 0) {
         OH_AVMemory_Destroy(avMemBuffer);
         return;
@@ -573,8 +572,7 @@ int32_t AddVideoTrackH264ByFd(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, int32_
     OH_AVFormat_Destroy(videoFormat);
     return trackId;
 }
-}
-
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_001
@@ -584,8 +582,7 @@ int32_t AddVideoTrackH264ByFd(AVMuxerDemo* muxerDemo, OH_AVMuxer* handle, int32_
 HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_001, TestSize.Level2)
 {
     OH_AVOutputFormat formatList[] = { AV_OUTPUT_FORMAT_M4A, AV_OUTPUT_FORMAT_MPEG_4 };
-    for (int i = 0; i < 2; i++)
-    {
+    for (int i = 0; i < 2; i++) {
         AVMuxerDemo* muxerDemo = new AVMuxerDemo();
 
         OH_AVOutputFormat format = formatList[i];
@@ -627,9 +624,8 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_001, Tes
  */
 HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_002, TestSize.Level2)
 {
-    OH_AVOutputFormat formatList[] = {AV_OUTPUT_FORMAT_M4A, AV_OUTPUT_FORMAT_MPEG_4};
-    for (int i = 0; i < 2; i++)
-    {
+    OH_AVOutputFormat formatList[] = { AV_OUTPUT_FORMAT_M4A, AV_OUTPUT_FORMAT_MPEG_4 };
+    for (int i = 0; i < 2; i++) {
         AVMuxerDemo* muxerDemo = new AVMuxerDemo();
 
         OH_AVOutputFormat format = formatList[i];
@@ -663,7 +659,6 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_002, Tes
     }
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_003
  * @tc.name      : audio and video
@@ -671,9 +666,8 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_002, Tes
  */
 HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_003, TestSize.Level2)
 {
-    OH_AVOutputFormat formatList[] = {AV_OUTPUT_FORMAT_M4A, AV_OUTPUT_FORMAT_MPEG_4};
-    for (int i = 0; i < 2; i++)
-    {
+    OH_AVOutputFormat formatList[] = { AV_OUTPUT_FORMAT_M4A, AV_OUTPUT_FORMAT_MPEG_4 };
+    for (int i = 0; i < 2; i++) {
         AVMuxerDemo* muxerDemo = new AVMuxerDemo();
 
         OH_AVOutputFormat format = formatList[i];
@@ -715,7 +709,6 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_003, Tes
         delete muxerDemo;
     }
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_004
@@ -759,7 +752,6 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_004, Tes
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_005
  * @tc.name      : mp4(video audio length not equal)
@@ -800,7 +792,6 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_005, Tes
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_006
  * @tc.name      : m4a(thread)
@@ -810,20 +801,16 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_006, Tes
 {
     vector<thread> threadVec;
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_M4A;
-    for (int i = 0; i < 16; i++)
-    {
+    for (int i = 0; i < 16; i++) {
         threadVec.push_back(thread(RunMuxer, "FUNCTION_006", i, format));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 10; i++)
-    {
+    for (int32_t i = 0; i < 10; i++) {
         ASSERT_EQ(AV_ERR_OK, testResult[i]);
     }
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_007
@@ -834,20 +821,16 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_007, Tes
 {
     vector<thread> threadVec;
     OH_AVOutputFormat format = AV_OUTPUT_FORMAT_MPEG_4;
-    for (int i = 0; i < 16; i++)
-    {
+    for (int i = 0; i < 16; i++) {
         threadVec.push_back(thread(RunMuxer, "FUNCTION_007", i, format));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 10; i++)
-    {
+    for (int32_t i = 0; i < 10; i++) {
         ASSERT_EQ(AV_ERR_OK, testResult[i]);
     }
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_008
@@ -896,7 +879,6 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_008, Tes
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_009
  * @tc.name      : mp4(multi video track)
@@ -932,7 +914,6 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_009, Tes
         WriteSingleTrackSample(muxerDemo, handle, videoTrackId2, videoFileFd2);
     }
 
-
     ret = muxerDemo->NativeStop(handle);
     cout << "Stop ret is:" << ret << endl;
 
@@ -945,7 +926,6 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_009, Tes
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_010
  * @tc.name      : m4a(auido video with cover)
@@ -953,9 +933,8 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_009, Tes
  */
 HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_010, TestSize.Level2)
 {
-    string coverTypeList[] = {"bmp", "jpg", "png"};
-    for (int i = 0; i < 3; i++)
-    {
+    string coverTypeList[] = { "bmp", "jpg", "png" };
+    for (int i = 0; i < 3; i++) {
         AVMuxerDemo* muxerDemo = new AVMuxerDemo();
         string outputFile = "FUNCTION_010_" + coverTypeList[i];
         string coverFile = "greatwall." + coverTypeList[i];
@@ -998,7 +977,6 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_010, Tes
     }
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_011
  * @tc.name      : mp4(audio video with cover)
@@ -1007,8 +985,7 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_010, Tes
 HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_011, TestSize.Level2)
 {
     string coverTypeList[] = { "bmp", "jpg", "png" };
-    for (int i = 0; i < 3; i++)
-    {
+    for (int i = 0; i < 3; i++) {
         AVMuxerDemo* muxerDemo = new AVMuxerDemo();
         string outputFile = "FUNCTION_011_" + coverTypeList[i];
         string coverFile = "greatwall." + coverTypeList[i];
@@ -1027,8 +1004,8 @@ HWTEST_F(NativeAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_011, Tes
         int32_t videoTrackId = AddVideoTrackByFd(muxerDemo, handle, videoFileFd);
         int32_t coverTrackId = AddCoverTrack(muxerDemo, handle, coverTypeList[i]);
 
-        cout << "audio track id is: " << audioTrackId << ", video track id is: " << videoTrackId <<
-            ", cover track id is: " << coverTrackId << endl;
+        cout << "audio track id is: " << audioTrackId << ", video track id is: " << videoTrackId
+             << ", cover track id is: " << coverTrackId << endl;
 
         OH_AVErrCode ret;
 

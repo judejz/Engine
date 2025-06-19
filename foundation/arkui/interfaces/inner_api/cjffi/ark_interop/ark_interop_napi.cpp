@@ -278,7 +278,7 @@ ARKTS_Value ARKTS_CreateFunc(ARKTS_Env env, int64_t lambdaId)
     ARKTS_ASSERT_P(env, "env is null");
 
     auto vm = P_CAST(env, EcmaVM*);
-    auto result = FunctionRef::New(vm, CJLambdaInvoker, CJLambdaDeleter, new LambdaData {env, lambdaId}, true);
+    auto result = FunctionRef::New(vm, CJLambdaInvoker, CJLambdaDeleter, new LambdaData { env, lambdaId }, true);
 
     return ARKTS_FromHandle(result);
 }
@@ -300,8 +300,8 @@ ARKTS_Value ARKTS_CreateClass(ARKTS_Env env, int64_t lambdaId, ARKTS_Value base)
 
     auto vm = P_CAST(env, EcmaVM*);
 
-    auto result = FunctionRef::NewClassFunction(vm, CJLambdaInvoker, CJLambdaDeleter,
-                                                new LambdaData {env, lambdaId}, true);
+    auto result =
+        FunctionRef::NewClassFunction(vm, CJLambdaInvoker, CJLambdaDeleter, new LambdaData { env, lambdaId }, true);
 
     if (ARKTS_IsClass(env, base)) {
         auto baseClass = BIT_CAST(base, Local<FunctionRef>);
@@ -343,7 +343,7 @@ static constexpr auto MAX_CALL_ARGS = 255;
 
 ARKTS_INLINE void FormatArguments(int32_t numArgs, ARKTS_Value args[], Local<JSValueRef>* result)
 {
-    for (int32_t i = 0;i < numArgs; ++i) {
+    for (int32_t i = 0; i < numArgs; ++i) {
         result[i] = ARKTS_ToHandle<JSValueRef>(args[i]);
     }
 }
@@ -406,7 +406,7 @@ ARKTS_Value ARKTS_CreateArrayWithInit(ARKTS_Env env, uint32_t size, ARKTS_Value*
     auto vm = P_CAST(env, EcmaVM*);
 
     auto result = ArrayRef::New(vm, size);
-    for (uint32_t i = 0;i < size; ++i) {
+    for (uint32_t i = 0; i < size; ++i) {
         ArrayRef::SetValueAt(vm, result, i, ARKTS_ToHandle<JSValueRef>(data[i]));
     }
 
@@ -468,14 +468,13 @@ ARKTS_Value ARKTS_CreateArrayBuffer(ARKTS_Env env, int32_t length)
     return ARKTS_FromHandle(result);
 }
 
-ARKTS_Value ARKTS_CreateArrayBufferWithData(ARKTS_Env env, void* buffer, int32_t length,
-    int64_t finalizerHint)
+ARKTS_Value ARKTS_CreateArrayBufferWithData(ARKTS_Env env, void* buffer, int32_t length, int64_t finalizerHint)
 {
     ARKTS_ASSERT_P(env, "env is null");
 
     auto vm = P_CAST(env, EcmaVM*);
-    auto result = ArrayBufferRef::New(vm, buffer, length, ARKTSInner_CJArrayBufferDeleter,
-                                      reinterpret_cast<void*>(finalizerHint));
+    auto result = ArrayBufferRef::New(
+        vm, buffer, length, ARKTSInner_CJArrayBufferDeleter, reinterpret_cast<void*>(finalizerHint));
 
     return ARKTS_FromHandle(result);
 }
@@ -622,7 +621,7 @@ bool ARKTS_IsPromise(ARKTS_Env env, ARKTS_Value value)
         return false;
     }
     auto vm = P_CAST(env, EcmaVM*);
-    v= *P_CAST(value, JSValueRef*);
+    v = *P_CAST(value, JSValueRef*);
     return v.IsPromise(vm);
 }
 

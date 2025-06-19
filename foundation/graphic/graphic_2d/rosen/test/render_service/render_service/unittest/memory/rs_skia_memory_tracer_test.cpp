@@ -24,7 +24,6 @@ using namespace testing::ext;
 
 namespace OHOS::Rosen {
 
-
 class RSSkiaMemoryTracerTest : public testing::Test {
 public:
     static void SetUpTestCase();

@@ -65,13 +65,13 @@ void FontCollection::DisableSystemFont()
     disableSystemFont_ = true;
 }
 
-void FontCollection::LoadFont(const std::string &familyName, const uint8_t *data, size_t datalen)
+void FontCollection::LoadFont(const std::string& familyName, const uint8_t* data, size_t datalen)
 {
     dfmanager_->LoadDynamicFont(familyName, data, datalen);
     fontCollection_->ClearFontFamilyCache();
 }
 
-void FontCollection::LoadThemeFont(const std::string &familyName, const uint8_t *data, size_t datalen)
+void FontCollection::LoadThemeFont(const std::string& familyName, const uint8_t* data, size_t datalen)
 {
     dfmanager_->LoadThemeFont(familyName, OHOS_THEME_FONT, data, datalen);
     fontCollection_->ClearFontFamilyCache();

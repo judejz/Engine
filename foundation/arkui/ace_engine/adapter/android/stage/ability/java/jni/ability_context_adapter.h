@@ -36,14 +36,13 @@ public:
     void AddStageActivity(const std::string& instanceName, jobject stageActivity);
     void RemoveStageActivity(const std::string& instanceName);
     int32_t StartAbility(const std::string& instanceName, const AAFwk::Want& want);
-    int32_t DoAbilityForeground(const std::string &fullName);
-    int32_t DoAbilityBackground(const std::string &fullName);
+    int32_t DoAbilityForeground(const std::string& fullName);
+    int32_t DoAbilityBackground(const std::string& fullName);
     void TerminateSelf(const std::string& instanceName);
-    void GetThreeElement(const std::string &fullName, std::string &bundleName,
-        std::string &moduleName, std::string &abilityName);
-    void GetNewFullName(const std::string &fullName, std::string &newFullName);
-    int32_t StartAbilityForResult(
-        const std::string& instanceName, const AAFwk::Want& want, int32_t requestCode);
+    void GetThreeElement(
+        const std::string& fullName, std::string& bundleName, std::string& moduleName, std::string& abilityName);
+    void GetNewFullName(const std::string& fullName, std::string& newFullName);
+    int32_t StartAbilityForResult(const std::string& instanceName, const AAFwk::Want& want, int32_t requestCode);
     int32_t TerminateAbilityWithResult(
         const std::string& instanceName, const AAFwk::Want& resultWant, int32_t resultCode);
     void SetPlatformBundleName(const std::string& platformBundleName);

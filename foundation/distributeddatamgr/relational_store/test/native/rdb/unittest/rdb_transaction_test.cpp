@@ -42,8 +42,8 @@ std::shared_ptr<RdbStore> RdbTransactionTest::store = nullptr;
 
 class TransactionTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -53,12 +53,12 @@ const std::string TransactionTestOpenCallback::CREATE_TABLE_TEST =
                                                                   "age INTEGER, salary REAL, blobType "
                                                                   "BLOB)");
 
-int TransactionTestOpenCallback::OnCreate(RdbStore &store)
+int TransactionTestOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int TransactionTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int TransactionTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -85,9 +85,7 @@ void RdbTransactionTest::SetUp(void)
     store->ExecuteSql("DELETE FROM test");
 }
 
-void RdbTransactionTest::TearDown(void)
-{
-}
+void RdbTransactionTest::TearDown(void) {}
 
 /**
  * @tc.name: RdbStore_Transaction_001
@@ -96,7 +94,7 @@ void RdbTransactionTest::TearDown(void)
  */
 HWTEST_F(RdbTransactionTest, RdbStore_Transaction_001, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbTransactionTest::store;
+    std::shared_ptr<RdbStore>& store = RdbTransactionTest::store;
 
     int64_t id;
     int ret = store->BeginTransaction();
@@ -135,7 +133,7 @@ HWTEST_F(RdbTransactionTest, RdbStore_Transaction_001, TestSize.Level1)
  */
 HWTEST_F(RdbTransactionTest, RdbStore_Transaction_002, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbTransactionTest::store;
+    std::shared_ptr<RdbStore>& store = RdbTransactionTest::store;
 
     int64_t id;
     int ret = store->BeginTransaction();
@@ -181,7 +179,7 @@ HWTEST_F(RdbTransactionTest, RdbStore_Transaction_002, TestSize.Level1)
  */
 HWTEST_F(RdbTransactionTest, RdbStore_Transaction_003, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbTransactionTest::store;
+    std::shared_ptr<RdbStore>& store = RdbTransactionTest::store;
 
     int64_t id;
     int ret = store->BeginTransaction();
@@ -225,7 +223,7 @@ HWTEST_F(RdbTransactionTest, RdbStore_Transaction_003, TestSize.Level1)
  */
 HWTEST_F(RdbTransactionTest, RdbStore_NestedTransaction_001, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbTransactionTest::store;
+    std::shared_ptr<RdbStore>& store = RdbTransactionTest::store;
 
     int64_t id;
     int ret = store->BeginTransaction();
@@ -275,7 +273,7 @@ HWTEST_F(RdbTransactionTest, RdbStore_NestedTransaction_001, TestSize.Level1)
  */
 HWTEST_F(RdbTransactionTest, RdbStore_NestedTransaction_002, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbTransactionTest::store;
+    std::shared_ptr<RdbStore>& store = RdbTransactionTest::store;
 
     int64_t id;
     int ret = store->BeginTransaction();
@@ -324,7 +322,7 @@ HWTEST_F(RdbTransactionTest, RdbStore_NestedTransaction_002, TestSize.Level1)
  */
 HWTEST_F(RdbTransactionTest, RdbStore_NestedTransaction_003, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbTransactionTest::store;
+    std::shared_ptr<RdbStore>& store = RdbTransactionTest::store;
 
     int64_t id;
     int ret = store->BeginTransaction();
@@ -374,7 +372,7 @@ HWTEST_F(RdbTransactionTest, RdbStore_NestedTransaction_003, TestSize.Level1)
  */
 HWTEST_F(RdbTransactionTest, RdbStore_NestedTransaction_004, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbTransactionTest::store;
+    std::shared_ptr<RdbStore>& store = RdbTransactionTest::store;
 
     int64_t id;
     int ret = store->BeginTransaction();
@@ -431,14 +429,14 @@ HWTEST_F(RdbTransactionTest, RdbStore_NestedTransaction_004, TestSize.Level1)
  */
 HWTEST_F(RdbTransactionTest, RdbStore_BatchInsert_001, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbTransactionTest::store;
+    std::shared_ptr<RdbStore>& store = RdbTransactionTest::store;
 
     ValuesBucket values;
 
     values.PutString("name", "zhangsan");
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
 
     std::vector<ValuesBucket> valuesBuckets;
     for (int i = 0; i < 100; i++) {
@@ -462,7 +460,7 @@ HWTEST_F(RdbTransactionTest, RdbStore_BatchInsert_001, TestSize.Level1)
  */
 HWTEST_F(RdbTransactionTest, RdbStore_BatchInsert_002, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbTransactionTest::store;
+    std::shared_ptr<RdbStore>& store = RdbTransactionTest::store;
     store->ExecuteSql("delete from test");
     std::string name = "zhangsan";
     int age = 18;
@@ -496,7 +494,7 @@ HWTEST_F(RdbTransactionTest, RdbStore_BatchInsert_002, TestSize.Level1)
  */
 HWTEST_F(RdbTransactionTest, RdbStore_BatchInsert_003, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbTransactionTest::store;
+    std::shared_ptr<RdbStore>& store = RdbTransactionTest::store;
     store->ExecuteSql("delete from test");
 
     int id = 0;

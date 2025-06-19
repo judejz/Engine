@@ -28,11 +28,11 @@ public:
     virtual ~DataObsMgrClient();
     static std::shared_ptr<DataObsMgrClient> GetInstance();
 
-    int RegisterObserver(const Uri &uri, sptr<IDataAbilityObserver> dataObserver);
+    int RegisterObserver(const Uri& uri, sptr<IDataAbilityObserver> dataObserver);
 
-    int UnregisterObserver(const Uri &uri, sptr<IDataAbilityObserver> dataObserver);
+    int UnregisterObserver(const Uri& uri, sptr<IDataAbilityObserver> dataObserver);
 
-    int NotifyChange(const Uri &uri);
+    int NotifyChange(const Uri& uri);
 };
 } // namespace AAFwk
 } // namespace OHOS

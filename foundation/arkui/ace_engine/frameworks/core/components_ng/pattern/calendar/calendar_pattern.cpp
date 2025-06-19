@@ -187,7 +187,7 @@ void CalendarPattern::InitSwiperChangeDoneEvent()
     auto swiperEventHub = swiperFrameNode->GetEventHub<SwiperEventHub>();
     CHECK_NULL_VOID(swiperEventHub);
     auto requestDataCallBack = [weak = WeakClaim(this), textDirection,
-                                    swiperEventHubWeak = WeakPtr<SwiperEventHub>(swiperEventHub)]() {
+                                   swiperEventHubWeak = WeakPtr<SwiperEventHub>(swiperEventHub)]() {
         auto pattern = weak.Upgrade();
         CHECK_NULL_VOID(pattern);
         auto swiperEventHub = swiperEventHubWeak.Upgrade();
@@ -445,8 +445,7 @@ void CalendarPattern::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspec
     CHECK_NULL_VOID(swiperNode);
     auto swiperLayoutProperty = swiperNode->GetLayoutProperty<SwiperLayoutProperty>();
     CHECK_NULL_VOID(swiperLayoutProperty);
-    json->PutExtAttr("needSlide",
-        !swiperLayoutProperty->GetDisableSwipe().value_or(false) ? "true" : "false", filter);
+    json->PutExtAttr("needSlide", !swiperLayoutProperty->GetDisableSwipe().value_or(false) ? "true" : "false", filter);
     json->PutExtAttr("direction",
         swiperLayoutProperty->GetDirection().value_or(Axis::HORIZONTAL) == Axis::VERTICAL ? "0" : "1", filter);
 }

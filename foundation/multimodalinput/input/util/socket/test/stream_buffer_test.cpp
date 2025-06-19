@@ -31,11 +31,11 @@ public:
 
 class StreamBufferUnitTest : public StreamBuffer {
 public:
-    const char *ReadBufUnitTest() const
+    const char* ReadBufUnitTest() const
     {
         return ReadBuf();
     }
-    const char *WriteBufUnitTest() const
+    const char* WriteBufUnitTest() const
     {
         return WriteBuf();
     }
@@ -44,7 +44,6 @@ public:
         return Clone(buf);
     }
 };
-
 
 /**
  * @tc.name:read_Type1_001
@@ -86,7 +85,7 @@ HWTEST_F(StreamBufferTest, read_Type1_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest,  read_Type2_001, TestSize.Level1)
+HWTEST_F(StreamBufferTest, read_Type2_001, TestSize.Level1)
 {
     std::string buf = "";
 
@@ -118,7 +117,7 @@ HWTEST_F(StreamBufferTest, read_Type2_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(StreamBufferTest,  read_Type3_001, TestSize.Level1)
+HWTEST_F(StreamBufferTest, read_Type3_001, TestSize.Level1)
 {
     StreamBuffer buf;
 
@@ -213,7 +212,7 @@ HWTEST_F(StreamBufferTest, write_Type3_002, TestSize.Level1)
 HWTEST_F(StreamBufferTest, Data, TestSize.Level1)
 {
     StreamBuffer bufObj;
-    const char *retResult = bufObj.Data();
+    const char* retResult = bufObj.Data();
     EXPECT_TRUE(retResult);
 }
 
@@ -271,7 +270,7 @@ HWTEST_F(StreamBufferTest, operatorRight, TestSize.Level1)
 HWTEST_F(StreamBufferTest, ReadBuf, TestSize.Level1)
 {
     StreamBufferUnitTest bufObj;
-    const char *retResult = bufObj.ReadBufUnitTest();
+    const char* retResult = bufObj.ReadBufUnitTest();
     EXPECT_NE(retResult, nullptr);
 }
 
@@ -284,7 +283,7 @@ HWTEST_F(StreamBufferTest, ReadBuf, TestSize.Level1)
 HWTEST_F(StreamBufferTest, WriteBuf, TestSize.Level1)
 {
     StreamBufferUnitTest bufObj;
-    const char *retResult = bufObj.WriteBufUnitTest();
+    const char* retResult = bufObj.WriteBufUnitTest();
     EXPECT_NE(retResult, nullptr);
 }
 

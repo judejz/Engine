@@ -28,7 +28,8 @@ public:
     ~FakeMultimodalSubscriber() override = default;
 
     void RegisterCallback(const std::function<void(const AceMultimodalEvent&)>& callback,
-                          const std::function<void()>& successCallback) override {}
+        const std::function<void()>& successCallback) override
+    {}
     bool SubscribeVoiceEvents(const std::vector<VoiceEvent>& voiceEvents) override
     {
         return false;

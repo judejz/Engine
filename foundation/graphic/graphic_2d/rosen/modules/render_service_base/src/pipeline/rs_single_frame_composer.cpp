@@ -53,8 +53,8 @@ void RSSingleFrameComposer::SingleFrameModifierAdd(
     }
 }
 
-bool RSSingleFrameComposer::SingleFrameModifierAddToList(RSModifierType type,
-    std::list<std::shared_ptr<RSRenderModifier>>& modifierList)
+bool RSSingleFrameComposer::SingleFrameModifierAddToList(
+    RSModifierType type, std::list<std::shared_ptr<RSRenderModifier>>& modifierList)
 {
     bool needSkip = false;
     EraseSingleFrameModifier(modifierList);
@@ -135,5 +135,5 @@ bool RSSingleFrameComposer::IsShouldProcessByIpcThread(pid_t pid)
     }
     return false;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

@@ -238,7 +238,7 @@ bool NavigationStack::GetFromPreBackup(const std::string& name, RefPtr<UINode>& 
     int32_t curIndex = 0;
     for (auto it = preNavPathList_.begin(); it != preNavPathList_.end(); ++it) {
         if ((*it).first == name) {
-            navDestinationNode =  (*it).second;
+            navDestinationNode = (*it).second;
             index = curIndex;
             return true;
         }
@@ -328,15 +328,14 @@ NavPathList NavigationStack::GetAllCacheNodes()
     return cacheNodes_;
 }
 
-void NavigationStack::AddCacheNode(
-    const std::string& name, const RefPtr<UINode>& uiNode)
+void NavigationStack::AddCacheNode(const std::string& name, const RefPtr<UINode>& uiNode)
 {
     if (name.empty() || uiNode == nullptr) {
         return;
     }
 
-    auto navDestination = AceType::DynamicCast<NG::NavDestinationGroupNode>(
-        NG::NavigationGroupNode::GetNavDestinationNode(uiNode));
+    auto navDestination =
+        AceType::DynamicCast<NG::NavDestinationGroupNode>(NG::NavigationGroupNode::GetNavDestinationNode(uiNode));
     if (navDestination) {
         navDestination->SetIsCacheNode(true);
     }
@@ -396,8 +395,7 @@ void NavigationStack::ReOrderCache(const std::string& name, const RefPtr<UINode>
     }
 }
 
-RefPtr<UINode> NavigationStack::GetFromCacheNode(
-    NavPathList& cacheNodes, const std::string& name)
+RefPtr<UINode> NavigationStack::GetFromCacheNode(NavPathList& cacheNodes, const std::string& name)
 {
     if (cacheNodes.empty() || name.empty()) {
         return nullptr;

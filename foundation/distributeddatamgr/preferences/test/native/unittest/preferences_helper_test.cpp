@@ -38,21 +38,13 @@ public:
     void TearDown();
 };
 
-void PreferencesHelperTest::SetUpTestCase(void)
-{
-}
+void PreferencesHelperTest::SetUpTestCase(void) {}
 
-void PreferencesHelperTest::TearDownTestCase(void)
-{
-}
+void PreferencesHelperTest::TearDownTestCase(void) {}
 
-void PreferencesHelperTest::SetUp(void)
-{
-}
+void PreferencesHelperTest::SetUp(void) {}
 
-void PreferencesHelperTest::TearDown(void)
-{
-}
+void PreferencesHelperTest::TearDown(void) {}
 
 /**
  * @tc.name: NativePreferencesHelperTest_001
@@ -134,4 +126,4 @@ HWTEST_F(PreferencesHelperTest, NativePreferencesHelperTest_004, TestSize.Level1
     pref = PreferencesHelper::RemovePreferencesFromCache("");
     EXPECT_EQ(pref, E_EMPTY_FILE_PATH);
 }
-}
+} // namespace

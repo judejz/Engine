@@ -269,7 +269,7 @@ void ParseAnimatorOption(const RefPtr<Animator>& animator, ArkUIAnimatorOption* 
 void RegisterAnimatorOnFrameEvent(const RefPtr<Animator>& animator, ArkUIAnimatorOption* option)
 {
     animator->ClearInterpolators();
-    //onframe
+    // onframe
     auto onFrameCallback = [callback = option->onFrame, userData = option->frameUserData](double value) {
         if (callback) {
             ArkUI_AnimatorOnFrameEvent event;
@@ -292,8 +292,8 @@ void RegisterAnimatorEvent(const RefPtr<Animator>& animator, ArkUIAnimatorOption
     animator->ClearRepeatListeners();
 
     RegisterAnimatorOnFrameEvent(animator, option);
-    
-    //onfinish
+
+    // onfinish
     animator->AddStopListener([callback = option->onFinish, userData = option->finishUserData] {
         if (callback) {
             ArkUI_AnimatorEvent event;
@@ -302,7 +302,7 @@ void RegisterAnimatorEvent(const RefPtr<Animator>& animator, ArkUIAnimatorOption
         }
     });
 
-    //oncancel
+    // oncancel
     animator->AddIdleListener([callback = option->onCancel, userData = option->cancelUserData] {
         if (callback) {
             ArkUI_AnimatorEvent event;
@@ -311,7 +311,7 @@ void RegisterAnimatorEvent(const RefPtr<Animator>& animator, ArkUIAnimatorOption
         }
     });
 
-    //onRepeat
+    // onRepeat
     animator->AddRepeatListener([callback = option->onRepeat, userData = option->repeatUserData] {
         if (callback) {
             ArkUI_AnimatorEvent event;

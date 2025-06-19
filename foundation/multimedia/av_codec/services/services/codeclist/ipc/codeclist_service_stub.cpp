@@ -24,19 +24,19 @@
 #include "codeclist_service_stub.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecListServiceStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecListServiceStub" };
 
-    const std::map<uint32_t, std::string> CODECLIST_FUNC_NAME = {
-        { static_cast<uint32_t>(OHOS::MediaAVCodec::AVCodecListServiceInterfaceCode::FIND_DECODER),
-            "CodecListServiceStub DoFindDecoder" },
-        { static_cast<uint32_t>(OHOS::MediaAVCodec::AVCodecListServiceInterfaceCode::FIND_ENCODER),
-            "CodecListServiceStub DoFindEncoder" },
-        { static_cast<uint32_t>(OHOS::MediaAVCodec::AVCodecListServiceInterfaceCode::GET_CAPABILITY),
-            "CodecListServiceStub DoGetCapability" },
-        { static_cast<uint32_t>(OHOS::MediaAVCodec::AVCodecListServiceInterfaceCode::DESTROY),
-            "CodecListServiceStub DoDestroyStub" },
-    };
-}
+const std::map<uint32_t, std::string> CODECLIST_FUNC_NAME = {
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::AVCodecListServiceInterfaceCode::FIND_DECODER),
+        "CodecListServiceStub DoFindDecoder" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::AVCodecListServiceInterfaceCode::FIND_ENCODER),
+        "CodecListServiceStub DoFindEncoder" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::AVCodecListServiceInterfaceCode::GET_CAPABILITY),
+        "CodecListServiceStub DoGetCapability" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::AVCodecListServiceInterfaceCode::DESTROY),
+        "CodecListServiceStub DoDestroyStub" },
+};
+} // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
@@ -77,8 +77,8 @@ int32_t CodecListServiceStub::DestroyStub()
     return AVCS_ERR_OK;
 }
 
-int CodecListServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                          MessageOption &option)
+int CodecListServiceStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     AVCODEC_LOGD("Stub: OnRemoteRequest of code: %{public}u is received", code);
 
@@ -112,30 +112,30 @@ int CodecListServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, Me
     return ret;
 }
 
-std::string CodecListServiceStub::FindDecoder(const Format &format)
+std::string CodecListServiceStub::FindDecoder(const Format& format)
 {
     std::shared_lock<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecListServer_ != nullptr, "", "Find decoder failed: avcodeclist server is nullptr");
     return codecListServer_->FindDecoder(format);
 }
 
-std::string CodecListServiceStub::FindEncoder(const Format &format)
+std::string CodecListServiceStub::FindEncoder(const Format& format)
 {
     std::shared_lock<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecListServer_ != nullptr, "", "Find encoder failed: avcodeclist server is nullptr");
     return codecListServer_->FindEncoder(format);
 }
 
-int32_t CodecListServiceStub::GetCapability(CapabilityData &capabilityData, const std::string &mime,
-                                            const bool isEncoder, const AVCodecCategory &category)
+int32_t CodecListServiceStub::GetCapability(
+    CapabilityData& capabilityData, const std::string& mime, const bool isEncoder, const AVCodecCategory& category)
 {
     std::shared_lock<std::shared_mutex> lock(mutex_);
-    CHECK_AND_RETURN_RET_LOG(codecListServer_ != nullptr, AVCS_ERR_NO_MEMORY,
-                             "Get capability failed: avcodeclist server is null");
+    CHECK_AND_RETURN_RET_LOG(
+        codecListServer_ != nullptr, AVCS_ERR_NO_MEMORY, "Get capability failed: avcodeclist server is null");
     return codecListServer_->GetCapability(capabilityData, mime, isEncoder, category);
 }
 
-int32_t CodecListServiceStub::DoFindDecoder(MessageParcel &data, MessageParcel &reply)
+int32_t CodecListServiceStub::DoFindDecoder(MessageParcel& data, MessageParcel& reply)
 {
     Format format;
     (void)AVCodecParcel::Unmarshalling(data, format);
@@ -143,7 +143,7 @@ int32_t CodecListServiceStub::DoFindDecoder(MessageParcel &data, MessageParcel &
     return AVCS_ERR_OK;
 }
 
-int32_t CodecListServiceStub::DoFindEncoder(MessageParcel &data, MessageParcel &reply)
+int32_t CodecListServiceStub::DoFindEncoder(MessageParcel& data, MessageParcel& reply)
 {
     Format format;
     (void)AVCodecParcel::Unmarshalling(data, format);
@@ -151,7 +151,7 @@ int32_t CodecListServiceStub::DoFindEncoder(MessageParcel &data, MessageParcel &
     return AVCS_ERR_OK;
 }
 
-int32_t CodecListServiceStub::DoGetCapability(MessageParcel &data, MessageParcel &reply)
+int32_t CodecListServiceStub::DoGetCapability(MessageParcel& data, MessageParcel& reply)
 {
     std::string mime = data.ReadString();
     bool isEncoder = data.ReadBool();
@@ -162,7 +162,7 @@ int32_t CodecListServiceStub::DoGetCapability(MessageParcel &data, MessageParcel
     return AVCS_ERR_OK;
 }
 
-int32_t CodecListServiceStub::DoDestroyStub(MessageParcel &data, MessageParcel &reply)
+int32_t CodecListServiceStub::DoDestroyStub(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(DestroyStub());

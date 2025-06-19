@@ -28,27 +28,27 @@ public:
     SubscribeRecorder() = default;
     ~SubscribeRecorder() = default;
 
-    void RecordSubscribe(const DBInfo &dbInfo, const DeviceID &deviceId, const QuerySyncObject &query);
+    void RecordSubscribe(const DBInfo& dbInfo, const DeviceID& deviceId, const QuerySyncObject& query);
 
     void RemoveAllSubscribe();
 
-    void RemoveRemoteSubscribe(const DeviceID &deviceId);
+    void RemoveRemoteSubscribe(const DeviceID& deviceId);
 
-    void RemoveRemoteSubscribe(const DBInfo &dbInfo);
+    void RemoveRemoteSubscribe(const DBInfo& dbInfo);
 
-    void RemoveRemoteSubscribe(const DBInfo &dbInfo, const DeviceID &deviceId);
+    void RemoveRemoteSubscribe(const DBInfo& dbInfo, const DeviceID& deviceId);
 
-    void RemoveRemoteSubscribe(const DBInfo &dbInfo, const DeviceID &deviceId, const QuerySyncObject &query);
+    void RemoveRemoteSubscribe(const DBInfo& dbInfo, const DeviceID& deviceId, const QuerySyncObject& query);
 
-    void GetSubscribeQuery(const DBInfo &dbInfo,
-        std::map<std::string, std::vector<QuerySyncObject>> &subscribeQuery) const;
+    void GetSubscribeQuery(
+        const DBInfo& dbInfo, std::map<std::string, std::vector<QuerySyncObject>>& subscribeQuery) const;
+
 private:
+    void RemoveSubscribeQueries(const DBInfo& dbInfo, const DeviceID& deviceId);
 
-    void RemoveSubscribeQueries(const DBInfo &dbInfo, const DeviceID &deviceId);
+    void RemoveSubscribeQuery(const DBInfo& dbInfo, const DeviceID& deviceId, const std::string& queryId);
 
-    void RemoveSubscribeQuery(const DBInfo &dbInfo, const DeviceID &deviceId, const std::string &queryId);
-
-    static bool CheckSameDBInfo(const DBInfo &srcDbInfo, const DBInfo &dtsDbInfo);
+    static bool CheckSameDBInfo(const DBInfo& srcDbInfo, const DBInfo& dtsDbInfo);
 
     struct SubscribeEntry {
         DBInfo dbInfo;
@@ -57,5 +57,5 @@ private:
     mutable std::mutex subscribeMutex_;
     std::vector<SubscribeEntry> subscribeCache_;
 };
-}
+} // namespace DistributedDB
 #endif // SUBSCRIBE_RECORDER_H

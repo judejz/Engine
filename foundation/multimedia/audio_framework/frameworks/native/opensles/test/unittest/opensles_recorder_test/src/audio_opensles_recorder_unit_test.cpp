@@ -28,20 +28,20 @@ using namespace testing::ext;
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    const char *TEST_FILE_PATH = "/data/test_capture.pcm";
-    FILE *wavFile_;
-    SLObjectItf engineObject_;
-    SLRecordItf captureItf_;
-    SLOHBufferQueueItf bufferQueueItf_;
-    SLObjectItf pcmCapturerObject_;
-    SLEngineItf engineEngine_;
+const char* TEST_FILE_PATH = "/data/test_capture.pcm";
+FILE* wavFile_;
+SLObjectItf engineObject_;
+SLRecordItf captureItf_;
+SLOHBufferQueueItf bufferQueueItf_;
+SLObjectItf pcmCapturerObject_;
+SLEngineItf engineEngine_;
 } // namespace
 
-static void BufferQueueCallback(SLOHBufferQueueItf bufferQueueItf, void *pContext, SLuint32 size)
+static void BufferQueueCallback(SLOHBufferQueueItf bufferQueueItf, void* pContext, SLuint32 size)
 {
-    FILE *wavFile = (FILE *)pContext;
+    FILE* wavFile = (FILE*)pContext;
     if (wavFile != nullptr) {
-        SLuint8 *buffer = nullptr;
+        SLuint8* buffer = nullptr;
         SLuint32 bufferSize = 0;
         (*bufferQueueItf)->GetBuffer(bufferQueueItf, &buffer, &bufferSize);
         if (buffer != nullptr) {
@@ -53,13 +53,13 @@ static void BufferQueueCallback(SLOHBufferQueueItf bufferQueueItf, void *pContex
     return;
 }
 
-void AudioOpenslesRecorderUnitTest::SetUpTestCase(void) { }
+void AudioOpenslesRecorderUnitTest::SetUpTestCase(void) {}
 
-void AudioOpenslesRecorderUnitTest::TearDownTestCase(void) { }
+void AudioOpenslesRecorderUnitTest::TearDownTestCase(void) {}
 
-void AudioOpenslesRecorderUnitTest::SetUp(void) { }
+void AudioOpenslesRecorderUnitTest::SetUp(void) {}
 
-void AudioOpenslesRecorderUnitTest::TearDown(void) { }
+void AudioOpenslesRecorderUnitTest::TearDown(void) {}
 
 HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_CreateEngine_001, TestSize.Level0)
 {
@@ -86,40 +86,21 @@ HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_CreateAudioRecorder
         AUDIO_INFO_LOG("AudioCaptureTest: Unable to open record file.");
     }
 
-    SLDataLocator_IODevice io_device = {
-        SL_DATALOCATOR_IODEVICE,
-        SL_IODEVICE_AUDIOINPUT,
-        SL_DEFAULTDEVICEID_AUDIOINPUT,
-        NULL
-    };
+    SLDataLocator_IODevice io_device = { SL_DATALOCATOR_IODEVICE, SL_IODEVICE_AUDIOINPUT, SL_DEFAULTDEVICEID_AUDIOINPUT,
+        NULL };
 
-    SLDataSource audioSource = {
-        &io_device,
-        NULL
-    };
+    SLDataSource audioSource = { &io_device, NULL };
 
-    SLDataLocator_BufferQueue buffer_queue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        3
-    };
+    SLDataLocator_BufferQueue buffer_queue = { SL_DATALOCATOR_BUFFERQUEUE, 3 };
 
-    SLDataFormat_PCM format_pcm = {
-        SL_DATAFORMAT_PCM,
-        OHOS::AudioStandard::AudioChannel::MONO,
-        OHOS::AudioStandard::AudioSamplingRate::SAMPLE_RATE_44100,
-        SL_PCMSAMPLEFORMAT_FIXED_16,
-        0,
-        0,
-        0
-    };
+    SLDataFormat_PCM format_pcm = { SL_DATAFORMAT_PCM, OHOS::AudioStandard::AudioChannel::MONO,
+        OHOS::AudioStandard::AudioSamplingRate::SAMPLE_RATE_44100, SL_PCMSAMPLEFORMAT_FIXED_16, 0, 0, 0 };
 
-    SLDataSink audioSink = {
-        &buffer_queue,
-        &format_pcm
-    };
+    SLDataSink audioSink = { &buffer_queue, &format_pcm };
 
-    SLresult result = (*engineEngine_)->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource,
-                                                            &audioSink, 0, nullptr, nullptr);
+    SLresult result =
+        (*engineEngine_)
+            ->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource, &audioSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmCapturerObject_)->Destroy(pcmCapturerObject_);
 }
@@ -322,8 +303,8 @@ HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_Destroy_003, TestSi
 
 HWTEST(AudioOpenslesRecorderUnitTest, Prf_Audio_Opensles_Capture_CreateEngine_001, TestSize.Level0)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t performanceTestTimes = 10;
     int64_t usecTimes = 1000000000;
     int64_t totalTime = 0;
@@ -339,8 +320,8 @@ HWTEST(AudioOpenslesRecorderUnitTest, Prf_Audio_Opensles_Capture_CreateEngine_00
 
 HWTEST(AudioOpenslesRecorderUnitTest, Prf_Audio_Opensles_Capture_DestoryEngine_001, TestSize.Level0)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t performanceTestTimes = 10;
     int64_t usecTimes = 1000000000;
     int64_t totalTime = 0;
@@ -358,8 +339,8 @@ HWTEST(AudioOpenslesRecorderUnitTest, Prf_Audio_Opensles_Capture_DestoryEngine_0
 
 HWTEST(AudioOpenslesRecorderUnitTest, Prf_Audio_Opensles_Capture_Realize_001, TestSize.Level0)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t performanceTestTimes = 10;
     int64_t usecTimes = 1000000000;
     int64_t totalTime = 0;
@@ -377,8 +358,8 @@ HWTEST(AudioOpenslesRecorderUnitTest, Prf_Audio_Opensles_Capture_Realize_001, Te
 
 HWTEST(AudioOpenslesRecorderUnitTest, Prf_Audio_Opensles_Capture_GetInterface_001, TestSize.Level0)
 {
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t performanceTestTimes = 10;
     int64_t usecTimes = 1000000000;
     int64_t totalTime = 0;
@@ -399,47 +380,27 @@ HWTEST(AudioOpenslesRecorderUnitTest, Prf_Audio_Opensles_CreateAudioRecorder_001
         AUDIO_INFO_LOG("AudioCaptureTest: Unable to open record file.");
     }
 
-    SLDataLocator_IODevice io_device = {
-        SL_DATALOCATOR_IODEVICE,
-        SL_IODEVICE_AUDIOINPUT,
-        SL_DEFAULTDEVICEID_AUDIOINPUT,
-        NULL
-    };
+    SLDataLocator_IODevice io_device = { SL_DATALOCATOR_IODEVICE, SL_IODEVICE_AUDIOINPUT, SL_DEFAULTDEVICEID_AUDIOINPUT,
+        NULL };
 
-    SLDataSource audioSource = {
-        &io_device,
-        NULL
-    };
+    SLDataSource audioSource = { &io_device, NULL };
 
-    SLDataLocator_BufferQueue buffer_queue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        3
-    };
+    SLDataLocator_BufferQueue buffer_queue = { SL_DATALOCATOR_BUFFERQUEUE, 3 };
 
-    SLDataFormat_PCM format_pcm = {
-        SL_DATAFORMAT_PCM,
-        OHOS::AudioStandard::AudioChannel::MONO,
-        OHOS::AudioStandard::AudioSamplingRate::SAMPLE_RATE_44100,
-        SL_PCMSAMPLEFORMAT_FIXED_16,
-        0,
-        0,
-        0
-    };
+    SLDataFormat_PCM format_pcm = { SL_DATAFORMAT_PCM, OHOS::AudioStandard::AudioChannel::MONO,
+        OHOS::AudioStandard::AudioSamplingRate::SAMPLE_RATE_44100, SL_PCMSAMPLEFORMAT_FIXED_16, 0, 0, 0 };
 
-    SLDataSink audioSink = {
-        &buffer_queue,
-        &format_pcm
-    };
+    SLDataSink audioSink = { &buffer_queue, &format_pcm };
 
-    struct timespec tv1 = {0};
-    struct timespec tv2 = {0};
+    struct timespec tv1 = { 0 };
+    struct timespec tv2 = { 0 };
     int64_t performanceTestTimes = 10;
     int64_t usecTimes = 1000000000;
     int64_t totalTime = 0;
     for (int32_t i = 0; i < performanceTestTimes; i++) {
         clock_gettime(CLOCK_REALTIME, &tv1);
-        (*engineEngine_)->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource,
-                                              &audioSink, 0, nullptr, nullptr);
+        (*engineEngine_)
+            ->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource, &audioSink, 0, nullptr, nullptr);
         clock_gettime(CLOCK_REALTIME, &tv2);
         totalTime += tv2.tv_sec * usecTimes + tv2.tv_nsec - (tv1.tv_sec * usecTimes + tv1.tv_nsec);
         (*pcmCapturerObject_)->Destroy(pcmCapturerObject_);
@@ -455,39 +416,20 @@ HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_SlToOhosChannel_001
         AUDIO_INFO_LOG("SlToOhosChannel_001: Unable to open record file.");
     }
 
-    SLDataLocator_IODevice io_device = {
-        SL_DATALOCATOR_IODEVICE,
-        SL_IODEVICE_AUDIOINPUT,
-        SL_DEFAULTDEVICEID_AUDIOINPUT,
-        NULL
-    };
+    SLDataLocator_IODevice io_device = { SL_DATALOCATOR_IODEVICE, SL_IODEVICE_AUDIOINPUT, SL_DEFAULTDEVICEID_AUDIOINPUT,
+        NULL };
 
-    SLDataSource audioSource = {
-        &io_device,
-        NULL
-    };
+    SLDataSource audioSource = { &io_device, NULL };
 
-    SLDataLocator_BufferQueue buffer_queue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        3
-    };
+    SLDataLocator_BufferQueue buffer_queue = { SL_DATALOCATOR_BUFFERQUEUE, 3 };
 
-    SLDataFormat_PCM format_pcm = {
-        SL_DATAFORMAT_PCM,
-        OHOS::AudioStandard::AudioChannel::MONO,
-        OHOS::AudioStandard::AudioSamplingRate::SAMPLE_RATE_8000,
-        SL_PCMSAMPLEFORMAT_FIXED_8,
-        0,
-        0,
-        0
-    };
+    SLDataFormat_PCM format_pcm = { SL_DATAFORMAT_PCM, OHOS::AudioStandard::AudioChannel::MONO,
+        OHOS::AudioStandard::AudioSamplingRate::SAMPLE_RATE_8000, SL_PCMSAMPLEFORMAT_FIXED_8, 0, 0, 0 };
 
-    SLDataSink audioSink = {
-        &buffer_queue,
-        &format_pcm
-    };
-    SLresult result = (*engineEngine_)->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource,
-        &audioSink, 0, nullptr, nullptr);
+    SLDataSink audioSink = { &buffer_queue, &format_pcm };
+    SLresult result =
+        (*engineEngine_)
+            ->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource, &audioSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmCapturerObject_)->Destroy(pcmCapturerObject_);
 }
@@ -499,38 +441,19 @@ HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_SlToOhosChannel_002
         AUDIO_INFO_LOG("SlToOhosChannel_002: Unable to open record file.");
     }
 
-    SLDataLocator_IODevice io_device = {
-        SL_DATALOCATOR_IODEVICE,
-        SL_IODEVICE_AUDIOINPUT,
-        SL_DEFAULTDEVICEID_AUDIOINPUT,
-        NULL
-    };
+    SLDataLocator_IODevice io_device = { SL_DATALOCATOR_IODEVICE, SL_IODEVICE_AUDIOINPUT, SL_DEFAULTDEVICEID_AUDIOINPUT,
+        NULL };
 
-    SLDataSource audioSource = {
-        &io_device,
-        NULL
-    };
+    SLDataSource audioSource = { &io_device, NULL };
 
-    SLDataLocator_BufferQueue buffer_queue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        3
-    };
+    SLDataLocator_BufferQueue buffer_queue = { SL_DATALOCATOR_BUFFERQUEUE, 3 };
 
-    SLDataFormat_PCM format_pcm = {
-        SL_DATAFORMAT_PCM,
-        OHOS::AudioStandard::AudioChannel::STEREO,
-        SL_SAMPLINGRATE_11_025,
-        SL_PCMSAMPLEFORMAT_FIXED_16,
-        0,
-        0,
-        0
-    };
-    SLDataSink audioSink = {
-        &buffer_queue,
-        &format_pcm
-    };
-    SLresult result = (*engineEngine_)->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource,
-        &audioSink, 0, nullptr, nullptr);
+    SLDataFormat_PCM format_pcm = { SL_DATAFORMAT_PCM, OHOS::AudioStandard::AudioChannel::STEREO,
+        SL_SAMPLINGRATE_11_025, SL_PCMSAMPLEFORMAT_FIXED_16, 0, 0, 0 };
+    SLDataSink audioSink = { &buffer_queue, &format_pcm };
+    SLresult result =
+        (*engineEngine_)
+            ->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource, &audioSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmCapturerObject_)->Destroy(pcmCapturerObject_);
 }
@@ -542,38 +465,18 @@ HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_SlToOhosChannel_003
         AUDIO_INFO_LOG("SlToOhosChannel_003: Unable to open record file.");
     }
 
-    SLDataLocator_IODevice io_device = {
-        SL_DATALOCATOR_IODEVICE,
-        SL_IODEVICE_AUDIOINPUT,
-        SL_DEFAULTDEVICEID_AUDIOINPUT,
-        NULL
-    };
+    SLDataLocator_IODevice io_device = { SL_DATALOCATOR_IODEVICE, SL_IODEVICE_AUDIOINPUT, SL_DEFAULTDEVICEID_AUDIOINPUT,
+        NULL };
 
-    SLDataSource audioSource = {
-        &io_device,
-        NULL
-    };
+    SLDataSource audioSource = { &io_device, NULL };
 
-    SLDataLocator_BufferQueue buffer_queue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        3
-    };
+    SLDataLocator_BufferQueue buffer_queue = { SL_DATALOCATOR_BUFFERQUEUE, 3 };
 
-    SLDataFormat_PCM format_pcm = {
-        SL_DATAFORMAT_PCM,
-        3,
-        SL_SAMPLINGRATE_12,
-        SL_PCMSAMPLEFORMAT_FIXED_16,
-        0,
-        0,
-        0
-    };
-    SLDataSink audioSink = {
-        &buffer_queue,
-        &format_pcm
-    };
-    SLresult result = (*engineEngine_)->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource,
-        &audioSink, 0, nullptr, nullptr);
+    SLDataFormat_PCM format_pcm = { SL_DATAFORMAT_PCM, 3, SL_SAMPLINGRATE_12, SL_PCMSAMPLEFORMAT_FIXED_16, 0, 0, 0 };
+    SLDataSink audioSink = { &buffer_queue, &format_pcm };
+    SLresult result =
+        (*engineEngine_)
+            ->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource, &audioSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmCapturerObject_)->Destroy(pcmCapturerObject_);
 }
@@ -585,37 +488,18 @@ HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_SlToOhosChannel_004
         AUDIO_INFO_LOG("SlToOhosChannel_004: Unable to open record file.");
     }
 
-    SLDataLocator_IODevice io_device = {
-        SL_DATALOCATOR_IODEVICE,
-        SL_IODEVICE_AUDIOINPUT,
-        SL_DEFAULTDEVICEID_AUDIOINPUT,
-        NULL
-    };
+    SLDataLocator_IODevice io_device = { SL_DATALOCATOR_IODEVICE, SL_IODEVICE_AUDIOINPUT, SL_DEFAULTDEVICEID_AUDIOINPUT,
+        NULL };
 
-    SLDataSource audioSource = {
-        &io_device,
-        NULL
-    };
+    SLDataSource audioSource = { &io_device, NULL };
 
-    SLDataLocator_BufferQueue buffer_queue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        3
-    };
-    SLDataFormat_PCM format_pcm = {
-        SL_DATAFORMAT_PCM,
-        OHOS::AudioStandard::AudioChannel::CHANNEL_3,
-        SL_SAMPLINGRATE_16,
-        SL_PCMSAMPLEFORMAT_FIXED_24,
-        0,
-        0,
-        0
-    };
-    SLDataSink audioSink = {
-        &buffer_queue,
-        &format_pcm
-    };
-    SLresult result = (*engineEngine_)->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource,
-        &audioSink, 0, nullptr, nullptr);
+    SLDataLocator_BufferQueue buffer_queue = { SL_DATALOCATOR_BUFFERQUEUE, 3 };
+    SLDataFormat_PCM format_pcm = { SL_DATAFORMAT_PCM, OHOS::AudioStandard::AudioChannel::CHANNEL_3, SL_SAMPLINGRATE_16,
+        SL_PCMSAMPLEFORMAT_FIXED_24, 0, 0, 0 };
+    SLDataSink audioSink = { &buffer_queue, &format_pcm };
+    SLresult result =
+        (*engineEngine_)
+            ->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource, &audioSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmCapturerObject_)->Destroy(pcmCapturerObject_);
 }
@@ -627,39 +511,20 @@ HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_SlToOhosChannel_005
         AUDIO_INFO_LOG("SlToOhosChannel_005: Unable to open record file.");
     }
 
-    SLDataLocator_IODevice io_device = {
-        SL_DATALOCATOR_IODEVICE,
-        SL_IODEVICE_AUDIOINPUT,
-        SL_DEFAULTDEVICEID_AUDIOINPUT,
-        NULL
-    };
+    SLDataLocator_IODevice io_device = { SL_DATALOCATOR_IODEVICE, SL_IODEVICE_AUDIOINPUT, SL_DEFAULTDEVICEID_AUDIOINPUT,
+        NULL };
 
-    SLDataSource audioSource = {
-        &io_device,
-        NULL
-    };
+    SLDataSource audioSource = { &io_device, NULL };
 
-    SLDataLocator_BufferQueue buffer_queue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        3
-    };
+    SLDataLocator_BufferQueue buffer_queue = { SL_DATALOCATOR_BUFFERQUEUE, 3 };
 
-    SLDataFormat_PCM format_pcm = {
-        SL_DATAFORMAT_PCM,
-        OHOS::AudioStandard::AudioChannel::STEREO,
-        SL_SAMPLINGRATE_22_05,
-        SL_PCMSAMPLEFORMAT_FIXED_8,
-        0,
-        0,
-        0
-    };
-    SLDataSink audioSink = {
-        &buffer_queue,
-        &format_pcm
-    };
+    SLDataFormat_PCM format_pcm = { SL_DATAFORMAT_PCM, OHOS::AudioStandard::AudioChannel::STEREO, SL_SAMPLINGRATE_22_05,
+        SL_PCMSAMPLEFORMAT_FIXED_8, 0, 0, 0 };
+    SLDataSink audioSink = { &buffer_queue, &format_pcm };
 
-    SLresult result = (*engineEngine_)->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource,
-        &audioSink, 0, nullptr, nullptr);
+    SLresult result =
+        (*engineEngine_)
+            ->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource, &audioSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmCapturerObject_)->Destroy(pcmCapturerObject_);
 }
@@ -671,38 +536,19 @@ HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_SlToOhosChannel_006
         AUDIO_INFO_LOG("SlToOhosChannel_006: Unable to open record file.");
     }
 
-    SLDataLocator_IODevice io_device = {
-        SL_DATALOCATOR_IODEVICE,
-        SL_IODEVICE_AUDIOINPUT,
-        SL_DEFAULTDEVICEID_AUDIOINPUT,
-        NULL
-    };
+    SLDataLocator_IODevice io_device = { SL_DATALOCATOR_IODEVICE, SL_IODEVICE_AUDIOINPUT, SL_DEFAULTDEVICEID_AUDIOINPUT,
+        NULL };
 
-    SLDataSource audioSource = {
-        &io_device,
-        NULL
-    };
+    SLDataSource audioSource = { &io_device, NULL };
 
-    SLDataLocator_BufferQueue buffer_queue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        3
-    };
+    SLDataLocator_BufferQueue buffer_queue = { SL_DATALOCATOR_BUFFERQUEUE, 3 };
 
-    SLDataFormat_PCM format_pcm = {
-        SL_DATAFORMAT_PCM,
-        OHOS::AudioStandard::AudioChannel::STEREO,
-        SL_SAMPLINGRATE_24,
-        SL_PCMSAMPLEFORMAT_FIXED_32,
-        0,
-        0,
-        0
-    };
-    SLDataSink audioSink = {
-        &buffer_queue,
-        &format_pcm
-    };
-    SLresult result = (*engineEngine_)->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource,
-        &audioSink, 0, nullptr, nullptr);
+    SLDataFormat_PCM format_pcm = { SL_DATAFORMAT_PCM, OHOS::AudioStandard::AudioChannel::STEREO, SL_SAMPLINGRATE_24,
+        SL_PCMSAMPLEFORMAT_FIXED_32, 0, 0, 0 };
+    SLDataSink audioSink = { &buffer_queue, &format_pcm };
+    SLresult result =
+        (*engineEngine_)
+            ->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource, &audioSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmCapturerObject_)->Destroy(pcmCapturerObject_);
 }
@@ -714,38 +560,19 @@ HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_SlToOhosChannel_007
         AUDIO_INFO_LOG("SlToOhosChannel_007: Unable to open record file.");
     }
 
-    SLDataLocator_IODevice io_device = {
-        SL_DATALOCATOR_IODEVICE,
-        SL_IODEVICE_AUDIOINPUT,
-        SL_DEFAULTDEVICEID_AUDIOINPUT,
-        NULL
-    };
+    SLDataLocator_IODevice io_device = { SL_DATALOCATOR_IODEVICE, SL_IODEVICE_AUDIOINPUT, SL_DEFAULTDEVICEID_AUDIOINPUT,
+        NULL };
 
-    SLDataSource audioSource = {
-        &io_device,
-        NULL
-    };
+    SLDataSource audioSource = { &io_device, NULL };
 
-    SLDataLocator_BufferQueue buffer_queue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        3
-    };
+    SLDataLocator_BufferQueue buffer_queue = { SL_DATALOCATOR_BUFFERQUEUE, 3 };
 
-    SLDataFormat_PCM format_pcm = {
-        SL_DATAFORMAT_PCM,
-        OHOS::AudioStandard::AudioChannel::MONO,
-        SL_SAMPLINGRATE_32,
-        SL_PCMSAMPLEFORMAT_FIXED_8,
-        0,
-        0,
-        0
-    };
-    SLDataSink audioSink = {
-        &buffer_queue,
-        &format_pcm
-    };
-    SLresult result = (*engineEngine_)->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource,
-        &audioSink, 0, nullptr, nullptr);
+    SLDataFormat_PCM format_pcm = { SL_DATAFORMAT_PCM, OHOS::AudioStandard::AudioChannel::MONO, SL_SAMPLINGRATE_32,
+        SL_PCMSAMPLEFORMAT_FIXED_8, 0, 0, 0 };
+    SLDataSink audioSink = { &buffer_queue, &format_pcm };
+    SLresult result =
+        (*engineEngine_)
+            ->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource, &audioSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmCapturerObject_)->Destroy(pcmCapturerObject_);
 }
@@ -757,37 +584,18 @@ HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_SlToOhosChannel_008
         AUDIO_INFO_LOG("SlToOhosChannel_008: Unable to open record file.");
     }
 
-    SLDataLocator_IODevice io_device = {
-        SL_DATALOCATOR_IODEVICE,
-        SL_IODEVICE_AUDIOINPUT,
-        SL_DEFAULTDEVICEID_AUDIOINPUT,
-        NULL
-    };
+    SLDataLocator_IODevice io_device = { SL_DATALOCATOR_IODEVICE, SL_IODEVICE_AUDIOINPUT, SL_DEFAULTDEVICEID_AUDIOINPUT,
+        NULL };
 
-    SLDataSource audioSource = {
-        &io_device,
-        NULL
-    };
+    SLDataSource audioSource = { &io_device, NULL };
 
-    SLDataLocator_BufferQueue buffer_queue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        3
-    };
-    SLDataFormat_PCM format_pcm = {
-        SL_DATAFORMAT_PCM,
-        OHOS::AudioStandard::AudioChannel::STEREO,
-        SL_SAMPLINGRATE_44_1,
-        SL_PCMSAMPLEFORMAT_FIXED_16,
-        0,
-        0,
-        0
-    };
-    SLDataSink audioSink = {
-        &buffer_queue,
-        &format_pcm
-    };
-    SLresult result = (*engineEngine_)->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource,
-        &audioSink, 0, nullptr, nullptr);
+    SLDataLocator_BufferQueue buffer_queue = { SL_DATALOCATOR_BUFFERQUEUE, 3 };
+    SLDataFormat_PCM format_pcm = { SL_DATAFORMAT_PCM, OHOS::AudioStandard::AudioChannel::STEREO, SL_SAMPLINGRATE_44_1,
+        SL_PCMSAMPLEFORMAT_FIXED_16, 0, 0, 0 };
+    SLDataSink audioSink = { &buffer_queue, &format_pcm };
+    SLresult result =
+        (*engineEngine_)
+            ->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource, &audioSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmCapturerObject_)->Destroy(pcmCapturerObject_);
 }
@@ -799,38 +607,19 @@ HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_SlToOhosChannel_009
         AUDIO_INFO_LOG("SlToOhosChannel_009: Unable to open record file.");
     }
 
-    SLDataLocator_IODevice io_device = {
-        SL_DATALOCATOR_IODEVICE,
-        SL_IODEVICE_AUDIOINPUT,
-        SL_DEFAULTDEVICEID_AUDIOINPUT,
-        NULL
-    };
+    SLDataLocator_IODevice io_device = { SL_DATALOCATOR_IODEVICE, SL_IODEVICE_AUDIOINPUT, SL_DEFAULTDEVICEID_AUDIOINPUT,
+        NULL };
 
-    SLDataSource audioSource = {
-        &io_device,
-        NULL
-    };
+    SLDataSource audioSource = { &io_device, NULL };
 
-    SLDataLocator_BufferQueue buffer_queue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        3
-    };
+    SLDataLocator_BufferQueue buffer_queue = { SL_DATALOCATOR_BUFFERQUEUE, 3 };
 
-    SLDataFormat_PCM format_pcm = {
-        SL_DATAFORMAT_PCM,
-        OHOS::AudioStandard::AudioChannel::CHANNEL_3,
-        SL_SAMPLINGRATE_48,
-        SL_PCMSAMPLEFORMAT_FIXED_16,
-        0,
-        0,
-        0
-    };
-    SLDataSink audioSink = {
-        &buffer_queue,
-        &format_pcm
-    };
-    SLresult result = (*engineEngine_)->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource,
-        &audioSink, 0, nullptr, nullptr);
+    SLDataFormat_PCM format_pcm = { SL_DATAFORMAT_PCM, OHOS::AudioStandard::AudioChannel::CHANNEL_3, SL_SAMPLINGRATE_48,
+        SL_PCMSAMPLEFORMAT_FIXED_16, 0, 0, 0 };
+    SLDataSink audioSink = { &buffer_queue, &format_pcm };
+    SLresult result =
+        (*engineEngine_)
+            ->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource, &audioSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmCapturerObject_)->Destroy(pcmCapturerObject_);
 }
@@ -842,38 +631,19 @@ HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_SlToOhosChannel_010
         AUDIO_INFO_LOG("SlToOhosChannel_010: Unable to open record file.");
     }
 
-    SLDataLocator_IODevice io_device = {
-        SL_DATALOCATOR_IODEVICE,
-        SL_IODEVICE_AUDIOINPUT,
-        SL_DEFAULTDEVICEID_AUDIOINPUT,
-        NULL
-    };
+    SLDataLocator_IODevice io_device = { SL_DATALOCATOR_IODEVICE, SL_IODEVICE_AUDIOINPUT, SL_DEFAULTDEVICEID_AUDIOINPUT,
+        NULL };
 
-    SLDataSource audioSource = {
-        &io_device,
-        NULL
-    };
+    SLDataSource audioSource = { &io_device, NULL };
 
-    SLDataLocator_BufferQueue buffer_queue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        3
-    };
+    SLDataLocator_BufferQueue buffer_queue = { SL_DATALOCATOR_BUFFERQUEUE, 3 };
 
-    SLDataFormat_PCM format_pcm = {
-        SL_DATAFORMAT_PCM,
-        OHOS::AudioStandard::AudioChannel::CHANNEL_3,
-        SL_SAMPLINGRATE_64,
-        SL_PCMSAMPLEFORMAT_FIXED_8,
-        0,
-        0,
-        0
-    };
-    SLDataSink audioSink = {
-        &buffer_queue,
-        &format_pcm
-    };
-    SLresult result = (*engineEngine_)->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource,
-        &audioSink, 0, nullptr, nullptr);
+    SLDataFormat_PCM format_pcm = { SL_DATAFORMAT_PCM, OHOS::AudioStandard::AudioChannel::CHANNEL_3, SL_SAMPLINGRATE_64,
+        SL_PCMSAMPLEFORMAT_FIXED_8, 0, 0, 0 };
+    SLDataSink audioSink = { &buffer_queue, &format_pcm };
+    SLresult result =
+        (*engineEngine_)
+            ->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource, &audioSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmCapturerObject_)->Destroy(pcmCapturerObject_);
 }
@@ -885,38 +655,19 @@ HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_SlToOhosChannel_011
         AUDIO_INFO_LOG("SlToOhosChannel_011: Unable to open record file.");
     }
 
-    SLDataLocator_IODevice io_device = {
-        SL_DATALOCATOR_IODEVICE,
-        SL_IODEVICE_AUDIOINPUT,
-        SL_DEFAULTDEVICEID_AUDIOINPUT,
-        NULL
-    };
+    SLDataLocator_IODevice io_device = { SL_DATALOCATOR_IODEVICE, SL_IODEVICE_AUDIOINPUT, SL_DEFAULTDEVICEID_AUDIOINPUT,
+        NULL };
 
-    SLDataSource audioSource = {
-        &io_device,
-        NULL
-    };
+    SLDataSource audioSource = { &io_device, NULL };
 
-    SLDataLocator_BufferQueue buffer_queue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        3
-    };
+    SLDataLocator_BufferQueue buffer_queue = { SL_DATALOCATOR_BUFFERQUEUE, 3 };
 
-    SLDataFormat_PCM format_pcm = {
-        SL_DATAFORMAT_PCM,
-        OHOS::AudioStandard::AudioChannel::CHANNEL_3,
-        SL_SAMPLINGRATE_96,
-        SL_PCMSAMPLEFORMAT_FIXED_16,
-        0,
-        0,
-        0
-    };
-    SLDataSink audioSink = {
-        &buffer_queue,
-        &format_pcm
-    };
-    SLresult result = (*engineEngine_)->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource,
-        &audioSink, 0, nullptr, nullptr);
+    SLDataFormat_PCM format_pcm = { SL_DATAFORMAT_PCM, OHOS::AudioStandard::AudioChannel::CHANNEL_3, SL_SAMPLINGRATE_96,
+        SL_PCMSAMPLEFORMAT_FIXED_16, 0, 0, 0 };
+    SLDataSink audioSink = { &buffer_queue, &format_pcm };
+    SLresult result =
+        (*engineEngine_)
+            ->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource, &audioSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmCapturerObject_)->Destroy(pcmCapturerObject_);
 }
@@ -928,37 +679,18 @@ HWTEST(AudioOpenslesRecorderUnitTest, Audio_Opensles_Capture_SlToOhosChannel_012
         AUDIO_INFO_LOG("SlToOhosChannel_012: Unable to open record file.");
     }
 
-    SLDataLocator_IODevice io_device = {
-        SL_DATALOCATOR_IODEVICE,
-        SL_IODEVICE_AUDIOINPUT,
-        SL_DEFAULTDEVICEID_AUDIOINPUT,
-        NULL
-    };
+    SLDataLocator_IODevice io_device = { SL_DATALOCATOR_IODEVICE, SL_IODEVICE_AUDIOINPUT, SL_DEFAULTDEVICEID_AUDIOINPUT,
+        NULL };
 
-    SLDataSource audioSource = {
-        &io_device,
-        NULL
-    };
+    SLDataSource audioSource = { &io_device, NULL };
 
-    SLDataLocator_BufferQueue buffer_queue = {
-        SL_DATALOCATOR_BUFFERQUEUE,
-        3
-    };
-    SLDataFormat_PCM format_pcm = {
-        SL_DATAFORMAT_PCM,
-        OHOS::AudioStandard::AudioChannel::CHANNEL_3,
-        SL_SAMPLINGRATE_88_2,
-        SL_PCMSAMPLEFORMAT_FIXED_16,
-        0,
-        0,
-        0
-    };
-    SLDataSink audioSink = {
-        &buffer_queue,
-        &format_pcm
-    };
-    SLresult result = (*engineEngine_)->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource,
-        &audioSink, 0, nullptr, nullptr);
+    SLDataLocator_BufferQueue buffer_queue = { SL_DATALOCATOR_BUFFERQUEUE, 3 };
+    SLDataFormat_PCM format_pcm = { SL_DATAFORMAT_PCM, OHOS::AudioStandard::AudioChannel::CHANNEL_3,
+        SL_SAMPLINGRATE_88_2, SL_PCMSAMPLEFORMAT_FIXED_16, 0, 0, 0 };
+    SLDataSink audioSink = { &buffer_queue, &format_pcm };
+    SLresult result =
+        (*engineEngine_)
+            ->CreateAudioRecorder(engineEngine_, &pcmCapturerObject_, &audioSource, &audioSink, 0, nullptr, nullptr);
     EXPECT_TRUE(result == SL_RESULT_SUCCESS);
     (*pcmCapturerObject_)->Destroy(pcmCapturerObject_);
 }

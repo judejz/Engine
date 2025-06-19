@@ -78,15 +78,13 @@ using namespace testing::ext;
 namespace OHOS::Ace::NG {
 namespace {
 const NG::BorderWidthProperty BORDER_WIDTH_TEST = { 1.0_vp, 1.0_vp, 1.0_vp, 0.0_vp };
-const NG::BorderStyleProperty BORDER_STYLE_TEST = {BorderStyle::SOLID,
-    BorderStyle::SOLID, BorderStyle::SOLID, BorderStyle::SOLID};
-const NG::BorderColorProperty BORDER_COLOR_TEST = { Color::BLUE,
-    Color::BLUE, Color::BLUE, Color::BLUE };
+const NG::BorderStyleProperty BORDER_STYLE_TEST = { BorderStyle::SOLID, BorderStyle::SOLID, BorderStyle::SOLID,
+    BorderStyle::SOLID };
+const NG::BorderColorProperty BORDER_COLOR_TEST = { Color::BLUE, Color::BLUE, Color::BLUE, Color::BLUE };
 const NG::BorderWidthProperty NEW_BORDER_WIDTH_TEST = { 10.0_vp, 15.0_vp, 5.0_vp, 0.0_vp };
-const NG::BorderStyleProperty NEW_BORDER_STYLE_TEST = {BorderStyle::SOLID,
-    BorderStyle::DASHED, BorderStyle::DOTTED, BorderStyle::NONE};
-const NG::BorderColorProperty NEW_BORDER_COLOR_TEST = { Color::RED,
-    Color::GREEN, Color::GRAY, Color::BLACK };
+const NG::BorderStyleProperty NEW_BORDER_STYLE_TEST = { BorderStyle::SOLID, BorderStyle::DASHED, BorderStyle::DOTTED,
+    BorderStyle::NONE };
+const NG::BorderColorProperty NEW_BORDER_COLOR_TEST = { Color::RED, Color::GREEN, Color::GRAY, Color::BLACK };
 const std::string TEXT_TAG = "text";
 const OffsetF MENU_OFFSET(10.0, 10.0);
 const std::string MESSAGE = "hello world";
@@ -243,21 +241,19 @@ HWTEST_F(OverlayManagerTestUpdateNg, OnBindSheet001, TestSize.Level1)
      * @tc.expected: the sheetStyle width is updated successfully
      */
     sheetStyle.sheetType = SheetType::SHEET_BOTTOMLANDSPACE;
-    Dimension width{ 300, DimensionUnit::VP };
+    Dimension width { 300, DimensionUnit::VP };
     sheetStyle.width = width;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
     EXPECT_EQ(style->width.value(), width);
 
-    Dimension widthNew{ 400, DimensionUnit::VP };
+    Dimension widthNew { 400, DimensionUnit::VP };
     sheetStyle.width = widthNew;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
@@ -304,21 +300,19 @@ HWTEST_F(OverlayManagerTestUpdateNg, OnBindSheet002, TestSize.Level1)
      * @tc.expected: the sheetStyle width is updated successfully
      */
     sheetStyle.sheetType = SheetType::SHEET_CENTER;
-    Dimension width{ 300, DimensionUnit::VP };
+    Dimension width { 300, DimensionUnit::VP };
     sheetStyle.width = width;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
     EXPECT_EQ(style->width.value(), width);
 
-    Dimension widthNew{ 400, DimensionUnit::VP };
+    Dimension widthNew { 400, DimensionUnit::VP };
     sheetStyle.width = widthNew;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
@@ -365,21 +359,19 @@ HWTEST_F(OverlayManagerTestUpdateNg, OnBindSheet003, TestSize.Level1)
      * @tc.expected: the sheetStyle width is updated successfully
      */
     sheetStyle.sheetType = SheetType::SHEET_POPUP;
-    Dimension width{ 300, DimensionUnit::VP };
+    Dimension width { 300, DimensionUnit::VP };
     sheetStyle.width = width;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
     EXPECT_EQ(style->width.value(), width);
 
-    Dimension widthNew{ 400, DimensionUnit::VP };
+    Dimension widthNew { 400, DimensionUnit::VP };
     sheetStyle.width = widthNew;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
@@ -426,21 +418,19 @@ HWTEST_F(OverlayManagerTestUpdateNg, OnBindSheet004, TestSize.Level1)
      * @tc.expected: the sheetStyle width is updated successfully
      */
     sheetStyle.sheetType = SheetType::SHEET_BOTTOMLANDSPACE;
-    Dimension width{ 300, DimensionUnit::FP };
+    Dimension width { 300, DimensionUnit::FP };
     sheetStyle.width = width;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
     EXPECT_EQ(style->width.value(), width);
 
-    Dimension widthNew{ 400, DimensionUnit::FP };
+    Dimension widthNew { 400, DimensionUnit::FP };
     sheetStyle.width = widthNew;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
@@ -487,21 +477,19 @@ HWTEST_F(OverlayManagerTestUpdateNg, OnBindSheet005, TestSize.Level1)
      * @tc.expected: the sheetStyle width is updated successfully
      */
     sheetStyle.sheetType = SheetType::SHEET_CENTER;
-    Dimension width{ 300, DimensionUnit::FP };
+    Dimension width { 300, DimensionUnit::FP };
     sheetStyle.width = width;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
     EXPECT_EQ(style->width.value(), width);
 
-    Dimension widthNew{ 400, DimensionUnit::FP };
+    Dimension widthNew { 400, DimensionUnit::FP };
     sheetStyle.width = widthNew;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
@@ -548,21 +536,19 @@ HWTEST_F(OverlayManagerTestUpdateNg, OnBindSheet006, TestSize.Level1)
      * @tc.expected: the sheetStyle width is updated successfully
      */
     sheetStyle.sheetType = SheetType::SHEET_POPUP;
-    Dimension width{ 300, DimensionUnit::FP };
+    Dimension width { 300, DimensionUnit::FP };
     sheetStyle.width = width;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
     EXPECT_EQ(style->width.value(), width);
 
-    Dimension widthNew{ 400, DimensionUnit::FP };
+    Dimension widthNew { 400, DimensionUnit::FP };
     sheetStyle.width = widthNew;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
@@ -609,21 +595,19 @@ HWTEST_F(OverlayManagerTestUpdateNg, OnBindSheet007, TestSize.Level1)
      * @tc.expected: the sheetStyle width is updated successfully
      */
     sheetStyle.sheetType = SheetType::SHEET_BOTTOMLANDSPACE;
-    Dimension width{ 300, DimensionUnit::PX };
+    Dimension width { 300, DimensionUnit::PX };
     sheetStyle.width = width;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
     EXPECT_EQ(style->width.value(), width);
 
-    Dimension widthNew{ 400, DimensionUnit::PX };
+    Dimension widthNew { 400, DimensionUnit::PX };
     sheetStyle.width = widthNew;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
@@ -670,21 +654,19 @@ HWTEST_F(OverlayManagerTestUpdateNg, OnBindSheet008, TestSize.Level1)
      * @tc.expected: the sheetStyle width is updated successfully
      */
     sheetStyle.sheetType = SheetType::SHEET_CENTER;
-    Dimension width{ 300, DimensionUnit::PX };
+    Dimension width { 300, DimensionUnit::PX };
     sheetStyle.width = width;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
     EXPECT_EQ(style->width.value(), width);
 
-    Dimension widthNew{ 400, DimensionUnit::PX };
+    Dimension widthNew { 400, DimensionUnit::PX };
     sheetStyle.width = widthNew;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
@@ -731,21 +713,19 @@ HWTEST_F(OverlayManagerTestUpdateNg, OnBindSheet009, TestSize.Level1)
      * @tc.expected: the sheetStyle width is updated successfully
      */
     sheetStyle.sheetType = SheetType::SHEET_POPUP;
-    Dimension width{ 300, DimensionUnit::PX };
+    Dimension width { 300, DimensionUnit::PX };
     sheetStyle.width = width;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
     EXPECT_EQ(style->width.value(), width);
 
-    Dimension widthNew{ 400, DimensionUnit::PX };
+    Dimension widthNew { 400, DimensionUnit::PX };
     sheetStyle.width = widthNew;
     overlayManager->OnBindSheet(isShow, nullptr, std::move(builderFunc_), std::move(titleBuilderFunc_), sheetStyle,
-        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
-        nullptr, targetNode);
+        nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, targetNode);
     sheetNode = overlayManager->modalStack_.top().Upgrade();
     sheetLayoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
     style = sheetLayoutProperty->GetSheetStyle();
@@ -1760,7 +1740,7 @@ HWTEST_F(OverlayManagerTestUpdateNg, OnBindSheet028, TestSize.Level1)
     ASSERT_NE(sheetNode, nullptr);
     auto renderContext = sheetNode->GetRenderContext();
     ASSERT_NE(renderContext, nullptr);
-    
+
     /**
      * @tc.steps: step3. Set sheetType = SHEET_BOTTOMLANDSPACE. Change the sheetStyle border.
      * @tc.expected: the sheetStyle is updated successfully

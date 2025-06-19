@@ -43,7 +43,7 @@ DnsManager::DnsManager() : dnsProxyListen_(std::make_shared<DnsProxyListen>())
     t.detach();
 }
 
-void DnsManager::EnableIpv6(uint16_t netId, std::string &destination, const std::string &nextHop)
+void DnsManager::EnableIpv6(uint16_t netId, std::string& destination, const std::string& nextHop)
 {
     auto pos = destination.find("/");
     if (pos != std::string::npos) {
@@ -57,15 +57,14 @@ void DnsManager::EnableIpv6(uint16_t netId, std::string &destination, const std:
 }
 
 int32_t DnsManager::SetResolverConfig(uint16_t netId, uint16_t baseTimeoutMillis, uint8_t retryCount,
-                                      const std::vector<std::string> &servers, const std::vector<std::string> &domains)
+    const std::vector<std::string>& servers, const std::vector<std::string>& domains)
 {
     NETNATIVE_LOG_D("manager_SetResolverConfig netId[%{public}d]", netId);
     return DnsParamCache::GetInstance().SetResolverConfig(netId, baseTimeoutMillis, retryCount, servers, domains);
 }
 
-int32_t DnsManager::GetResolverConfig(uint16_t netId, std::vector<std::string> &servers,
-                                      std::vector<std::string> &domains, uint16_t &baseTimeoutMillis,
-                                      uint8_t &retryCount)
+int32_t DnsManager::GetResolverConfig(uint16_t netId, std::vector<std::string>& servers,
+    std::vector<std::string>& domains, uint16_t& baseTimeoutMillis, uint8_t& retryCount)
 {
     NETNATIVE_LOG_D("manager_GetResolverConfig netId[%{public}d]", netId);
     return DnsParamCache::GetInstance().GetResolverConfig(netId, servers, domains, baseTimeoutMillis, retryCount);
@@ -112,21 +111,21 @@ void DnsManager::StopDnsProxyListen()
     dnsProxyListen_->OffListen();
 }
 
-void DnsManager::GetDumpInfo(std::string &info)
+void DnsManager::GetDumpInfo(std::string& info)
 {
     NETNATIVE_LOG_D("Get dump info");
     DnsParamCache::GetInstance().GetDumpInfo(info);
 }
 
-int32_t DnsManager::GetAddrInfo(const std::string &hostName, const std::string &serverName, const AddrInfo &hints,
-                                uint16_t netId, std::vector<AddrInfo> &res)
+int32_t DnsManager::GetAddrInfo(const std::string& hostName, const std::string& serverName, const AddrInfo& hints,
+    uint16_t netId, std::vector<AddrInfo>& res)
 {
     if (netId == 0) {
         netId = DnsParamCache::GetInstance().GetDefaultNetwork();
         NETNATIVE_LOG_D("DnsManager DnsGetaddrinfo netId == 0 defaultNetId_ : %{public}d", netId);
     }
     struct addrinfo hint = {};
-    struct addrinfo *result;
+    struct addrinfo* result;
     struct queryparam qparam = {};
 
     if ((hostName.size() == 0) && (serverName.size() == 0)) {
@@ -140,10 +139,9 @@ int32_t DnsManager::GetAddrInfo(const std::string &hostName, const std::string &
     hint.ai_flags = hints.aiFlags;
     hint.ai_protocol = hints.aiProtocol;
     hint.ai_socktype = hints.aiSockType;
- 
+
     int32_t ret = getaddrinfo_ext(((hostName.size() == 0) ? NULL : hostName.c_str()),
-                                  ((serverName.size() == 0) ? NULL : serverName.c_str()),
-                                  &hint, &result, &qparam);
+        ((serverName.size() == 0) ? NULL : serverName.c_str()), &hint, &result, &qparam);
     if (ret == 0) {
         ret = FillAddrInfo(res, result);
         freeaddrinfo(result);
@@ -152,43 +150,43 @@ int32_t DnsManager::GetAddrInfo(const std::string &hostName, const std::string &
     return ret;
 }
 
-int32_t DnsManager::RegisterDnsResultCallback(const sptr<NetsysNative::INetDnsResultCallback> &callback,
-                                              uint32_t timeStep)
+int32_t DnsManager::RegisterDnsResultCallback(
+    const sptr<NetsysNative::INetDnsResultCallback>& callback, uint32_t timeStep)
 {
     return DnsQualityDiag::GetInstance().RegisterResultListener(callback, timeStep);
 }
 
-int32_t DnsManager::UnregisterDnsResultCallback(const sptr<NetsysNative::INetDnsResultCallback> &callback)
+int32_t DnsManager::UnregisterDnsResultCallback(const sptr<NetsysNative::INetDnsResultCallback>& callback)
 {
     return DnsQualityDiag::GetInstance().UnregisterResultListener(callback);
 }
 
-int32_t DnsManager::RegisterDnsHealthCallback(const sptr<NetsysNative::INetDnsHealthCallback> &callback)
+int32_t DnsManager::RegisterDnsHealthCallback(const sptr<NetsysNative::INetDnsHealthCallback>& callback)
 {
     return DnsQualityDiag::GetInstance().RegisterHealthListener(callback);
 }
 
-int32_t DnsManager::UnregisterDnsHealthCallback(const sptr<NetsysNative::INetDnsHealthCallback> &callback)
+int32_t DnsManager::UnregisterDnsHealthCallback(const sptr<NetsysNative::INetDnsHealthCallback>& callback)
 {
     return DnsQualityDiag::GetInstance().UnregisterHealthListener(callback);
 }
 
-int32_t DnsManager::AddUidRange(int32_t netId, const std::vector<NetManagerStandard::UidRange> &uidRanges)
+int32_t DnsManager::AddUidRange(int32_t netId, const std::vector<NetManagerStandard::UidRange>& uidRanges)
 {
     NETNATIVE_LOG_D("DnsManager::AddUidRange");
     return DnsParamCache::GetInstance().AddUidRange(netId, uidRanges);
 }
 
-int32_t DnsManager::DelUidRange(int32_t netId, const std::vector<NetManagerStandard::UidRange> &uidRanges)
+int32_t DnsManager::DelUidRange(int32_t netId, const std::vector<NetManagerStandard::UidRange>& uidRanges)
 {
     NETNATIVE_LOG_D("DnsManager::DelUidRange");
     return DnsParamCache::GetInstance().DelUidRange(netId, uidRanges);
 }
 
-int32_t DnsManager::FillAddrInfo(std::vector<AddrInfo> &addrInfo, addrinfo *res)
+int32_t DnsManager::FillAddrInfo(std::vector<AddrInfo>& addrInfo, addrinfo* res)
 {
     int32_t resNum = 0;
-    addrinfo *tmp = res;
+    addrinfo* tmp = res;
 
     while (tmp) {
         AddrInfo info;
@@ -226,8 +224,8 @@ int32_t DnsManager::SetFirewallCurrentUserId(int32_t userId)
     return DnsParamCache::GetInstance().SetFirewallCurrentUserId(userId);
 }
 
-int32_t DnsManager::SetFirewallRules(NetFirewallRuleType type, const std::vector<sptr<NetFirewallBaseRule>> &ruleList,
-                                     bool isFinish)
+int32_t DnsManager::SetFirewallRules(
+    NetFirewallRuleType type, const std::vector<sptr<NetFirewallBaseRule>>& ruleList, bool isFinish)
 {
     return DnsParamCache::GetInstance().SetFirewallRules(type, ruleList, isFinish);
 }
@@ -237,11 +235,11 @@ int32_t DnsManager::ClearFirewallRules(NetFirewallRuleType type)
     return DnsParamCache::GetInstance().ClearFirewallRules(type);
 }
 
-int32_t DnsManager::RegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback> &callback)
+int32_t DnsManager::RegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback>& callback)
 {
     return DnsParamCache::GetInstance().RegisterNetFirewallCallback(callback);
 }
-int32_t DnsManager::UnRegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback> &callback)
+int32_t DnsManager::UnRegisterNetFirewallCallback(const sptr<NetsysNative::INetFirewallCallback>& callback)
 {
     return DnsParamCache::GetInstance().UnRegisterNetFirewallCallback(callback);
 }

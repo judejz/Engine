@@ -44,13 +44,12 @@ constexpr int32_t INVALID_DEVICE_ID = -1;
 constexpr int32_t SUPPORT_KEY = 1;
 const std::string UNKNOWN_SCREEN_ID = "";
 const std::string INPUT_VIRTUAL_DEVICE_NAME = "DistributedInput ";
-std::unordered_map<int32_t, std::string> axisType{
-    { ABS_MT_TOUCH_MAJOR, "TOUCH_MAJOR" }, { ABS_MT_TOUCH_MINOR, "TOUCH_MINOR" }, { ABS_MT_ORIENTATION, "ORIENTATION" },
-    { ABS_MT_POSITION_X, "POSITION_X" },   { ABS_MT_POSITION_Y, "POSITION_Y" },   { ABS_MT_PRESSURE, "PRESSURE" },
-    { ABS_MT_WIDTH_MAJOR, "WIDTH_MAJOR" }, { ABS_MT_WIDTH_MINOR, "WIDTH_MINOR" }
-};
+std::unordered_map<int32_t, std::string> axisType { { ABS_MT_TOUCH_MAJOR, "TOUCH_MAJOR" },
+    { ABS_MT_TOUCH_MINOR, "TOUCH_MINOR" }, { ABS_MT_ORIENTATION, "ORIENTATION" }, { ABS_MT_POSITION_X, "POSITION_X" },
+    { ABS_MT_POSITION_Y, "POSITION_Y" }, { ABS_MT_PRESSURE, "PRESSURE" }, { ABS_MT_WIDTH_MAJOR, "WIDTH_MAJOR" },
+    { ABS_MT_WIDTH_MINOR, "WIDTH_MINOR" } };
 
-std::vector<std::pair<enum libinput_device_capability, InputDeviceCapability>> devCapEnumMaps{
+std::vector<std::pair<enum libinput_device_capability, InputDeviceCapability>> devCapEnumMaps {
     { LIBINPUT_DEVICE_CAP_KEYBOARD, InputDeviceCapability::INPUT_DEV_CAP_KEYBOARD },
     { LIBINPUT_DEVICE_CAP_POINTER, InputDeviceCapability::INPUT_DEV_CAP_POINTER },
     { LIBINPUT_DEVICE_CAP_TOUCH, InputDeviceCapability::INPUT_DEV_CAP_TOUCH },
@@ -61,8 +60,8 @@ std::vector<std::pair<enum libinput_device_capability, InputDeviceCapability>> d
     { LIBINPUT_DEVICE_CAP_JOYSTICK, InputDeviceCapability::INPUT_DEV_CAP_JOYSTICK },
 };
 
-constexpr size_t EXPECTED_N_SUBMATCHES{ 2 };
-constexpr size_t EXPECTED_SUBMATCH{ 1 };
+constexpr size_t EXPECTED_N_SUBMATCHES { 2 };
+constexpr size_t EXPECTED_SUBMATCH { 1 };
 } // namespace
 
 InputDeviceManager::InputDeviceManager() {}
@@ -82,11 +81,11 @@ std::shared_ptr<InputDevice> InputDeviceManager::GetInputDevice(int32_t id, bool
     }
     std::shared_ptr<InputDevice> inputDevice = std::make_shared<InputDevice>();
     inputDevice->SetId(iter->first);
-    struct libinput_device *inputDeviceOrigin = iter->second.inputDeviceOrigin;
+    struct libinput_device* inputDeviceOrigin = iter->second.inputDeviceOrigin;
     FillInputDevice(inputDevice, inputDeviceOrigin);
 
     InputDevice::AxisInfo axis;
-    for (const auto &item : axisType) {
+    for (const auto& item : axisType) {
         int32_t min = libinput_device_get_axis_min(inputDeviceOrigin, item.first);
         if (min == -1) {
             MMI_HILOGD("The device does not support this axis");
@@ -108,21 +107,21 @@ std::shared_ptr<InputDevice> InputDeviceManager::GetInputDevice(int32_t id, bool
     return inputDevice;
 }
 
-void InputDeviceManager::FillInputDevice(std::shared_ptr<InputDevice> inputDevice, libinput_device *deviceOrigin) const
+void InputDeviceManager::FillInputDevice(std::shared_ptr<InputDevice> inputDevice, libinput_device* deviceOrigin) const
 {
     inputDevice->SetType(static_cast<int32_t>(libinput_device_get_tags(deviceOrigin)));
-    const char *name = libinput_device_get_name(deviceOrigin);
+    const char* name = libinput_device_get_name(deviceOrigin);
     inputDevice->SetName((name == nullptr) ? ("null") : (name));
     inputDevice->SetBus(libinput_device_get_id_bustype(deviceOrigin));
     inputDevice->SetVersion(libinput_device_get_id_version(deviceOrigin));
     inputDevice->SetProduct(libinput_device_get_id_product(deviceOrigin));
     inputDevice->SetVendor(libinput_device_get_id_vendor(deviceOrigin));
-    const char *phys = libinput_device_get_phys(deviceOrigin);
+    const char* phys = libinput_device_get_phys(deviceOrigin);
     inputDevice->SetPhys((phys == nullptr) ? ("null") : (phys));
-    const char *uniq = libinput_device_get_uniq(deviceOrigin);
+    const char* uniq = libinput_device_get_uniq(deviceOrigin);
     inputDevice->SetUniq((uniq == nullptr) ? ("null") : (uniq));
 
-    for (const auto &[first, second] : devCapEnumMaps) {
+    for (const auto& [first, second] : devCapEnumMaps) {
         if (libinput_device_has_capability(deviceOrigin, first)) {
             inputDevice->AddCapability(second);
         }
@@ -133,7 +132,7 @@ std::vector<int32_t> InputDeviceManager::GetInputDeviceIds() const
 {
     CALL_DEBUG_ENTER;
     std::vector<int32_t> ids;
-    for (const auto &item : inputDevice_) {
+    for (const auto& item : inputDevice_) {
         if (!item.second.enable) {
             MMI_HILOGE("The current device has been disabled");
             continue;
@@ -143,7 +142,7 @@ std::vector<int32_t> InputDeviceManager::GetInputDeviceIds() const
     return ids;
 }
 
-int32_t InputDeviceManager::SupportKeys(int32_t deviceId, std::vector<int32_t> &keyCodes, std::vector<bool> &keystroke)
+int32_t InputDeviceManager::SupportKeys(int32_t deviceId, std::vector<int32_t>& keyCodes, std::vector<bool>& keystroke)
 {
     CALL_DEBUG_ENTER;
     auto iter = inputDevice_.find(deviceId);
@@ -154,9 +153,9 @@ int32_t InputDeviceManager::SupportKeys(int32_t deviceId, std::vector<int32_t> &
         MMI_HILOGE("The current device has been disabled");
         return RET_ERR;
     }
-    for (const auto &item : keyCodes) {
+    for (const auto& item : keyCodes) {
         bool ret = false;
-        for (const auto &it : KeyMapMgr->InputTransferKeyValue(deviceId, item)) {
+        for (const auto& it : KeyMapMgr->InputTransferKeyValue(deviceId, item)) {
             ret |= libinput_device_has_key(iter->second.inputDeviceOrigin, it) == SUPPORT_KEY;
         }
         keystroke.push_back(ret);
@@ -164,10 +163,10 @@ int32_t InputDeviceManager::SupportKeys(int32_t deviceId, std::vector<int32_t> &
     return RET_OK;
 }
 
-bool InputDeviceManager::IsMatchKeys(struct libinput_device *device, const std::vector<int32_t> &keyCodes) const
+bool InputDeviceManager::IsMatchKeys(struct libinput_device* device, const std::vector<int32_t>& keyCodes) const
 {
     CHKPF(device);
-    for (const auto &key : keyCodes) {
+    for (const auto& key : keyCodes) {
         int32_t value = InputTransformationKeyValue(key);
         if (libinput_device_keyboard_has_key(device, value) == SUPPORT_KEY) {
             return true;
@@ -176,7 +175,7 @@ bool InputDeviceManager::IsMatchKeys(struct libinput_device *device, const std::
     return false;
 }
 
-bool InputDeviceManager::GetDeviceConfig(int32_t deviceId, int32_t &keyboardType)
+bool InputDeviceManager::GetDeviceConfig(int32_t deviceId, int32_t& keyboardType)
 {
     CALL_DEBUG_ENTER;
     if (auto iter = inputDevice_.find(deviceId); iter == inputDevice_.end()) {
@@ -202,7 +201,7 @@ int32_t InputDeviceManager::GetKeyboardBusMode(int32_t deviceId)
     return dev->GetBus();
 }
 
-int32_t InputDeviceManager::GetDeviceSupportKey(int32_t deviceId, int32_t &keyboardType)
+int32_t InputDeviceManager::GetDeviceSupportKey(int32_t deviceId, int32_t& keyboardType)
 {
     CALL_DEBUG_ENTER;
     std::vector<int32_t> keyCodes;
@@ -232,7 +231,7 @@ int32_t InputDeviceManager::GetDeviceSupportKey(int32_t deviceId, int32_t &keybo
         keyboardType = KEYBOARD_TYPE_ALPHABETICKEYBOARD;
         MMI_HILOGD("The keyboard type is standard:%{public}d", keyboardType);
     } else if (determineKbType[KeyEvent::KEYCODE_CTRL_LEFT] && determineKbType[KeyEvent::KEYCODE_SHIFT_RIGHT] &&
-        determineKbType[KeyEvent::KEYCODE_F20]) {
+               determineKbType[KeyEvent::KEYCODE_F20]) {
         keyboardType = KEYBOARD_TYPE_HANDWRITINGPEN;
         MMI_HILOGD("The keyboard type is handwriting pen:%{public}d", keyboardType);
     } else {
@@ -243,7 +242,7 @@ int32_t InputDeviceManager::GetDeviceSupportKey(int32_t deviceId, int32_t &keybo
     return RET_OK;
 }
 
-int32_t InputDeviceManager::GetKeyboardType(int32_t deviceId, int32_t &keyboardType)
+int32_t InputDeviceManager::GetKeyboardType(int32_t deviceId, int32_t& keyboardType)
 {
     CALL_DEBUG_ENTER;
     int32_t tempKeyboardType = KEYBOARD_TYPE_NONE;
@@ -305,12 +304,12 @@ bool InputDeviceManager::HasTouchDevice()
     return false;
 }
 
-std::string InputDeviceManager::GetInputIdentification(struct libinput_device *inputDevice)
+std::string InputDeviceManager::GetInputIdentification(struct libinput_device* inputDevice)
 {
     CALL_DEBUG_ENTER;
     int32_t deviceVendor = libinput_device_get_id_vendor(inputDevice);
     int32_t deviceProduct = libinput_device_get_id_product(inputDevice);
-    struct udev_device *udevDevice = libinput_device_get_udev_device(inputDevice);
+    struct udev_device* udevDevice = libinput_device_get_udev_device(inputDevice);
     std::string sysPath = udev_device_get_syspath(udevDevice);
     if ((deviceVendor < 0) || (deviceProduct < 0) || sysPath.empty()) {
         MMI_HILOGE("Get device identification failed");
@@ -344,12 +343,12 @@ void InputDeviceManager::NotifyDevCallback(int32_t deviceId, struct InputDeviceI
     }
 }
 
-int32_t InputDeviceManager::ParseDeviceId(struct libinput_device *inputDevice)
+int32_t InputDeviceManager::ParseDeviceId(struct libinput_device* inputDevice)
 {
     CALL_DEBUG_ENTER;
     std::regex pattern("^event(\\d+)$");
     std::smatch mr;
-    const char *sysName = libinput_device_get_sysname(inputDevice);
+    const char* sysName = libinput_device_get_sysname(inputDevice);
     if (sysName == nullptr) {
         MMI_HILOGE("The return value of the libinput_device_get_sysname is null");
         return -1;
@@ -364,12 +363,12 @@ int32_t InputDeviceManager::ParseDeviceId(struct libinput_device *inputDevice)
     return -1;
 }
 
-void InputDeviceManager::OnInputDeviceAdded(struct libinput_device *inputDevice)
+void InputDeviceManager::OnInputDeviceAdded(struct libinput_device* inputDevice)
 {
     CALL_DEBUG_ENTER;
     CHKPV(inputDevice);
     bool hasPointer = false;
-    for (const auto &item : inputDevice_) {
+    for (const auto& item : inputDevice_) {
         if (item.second.inputDeviceOrigin == inputDevice) {
             MMI_HILOGI("The device is already existent");
             DfxHisysevent::OnDeviceConnect(item.first, OHOS::HiviewDFX::HiSysEvent::EventType::FAULT);
@@ -416,7 +415,7 @@ void InputDeviceManager::OnInputDeviceAdded(struct libinput_device *inputDevice)
     DfxHisysevent::OnDeviceConnect(deviceId, OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR);
 }
 
-void InputDeviceManager::MakeDeviceInfo(struct libinput_device *inputDevice, struct InputDeviceInfo &info)
+void InputDeviceManager::MakeDeviceInfo(struct libinput_device* inputDevice, struct InputDeviceInfo& info)
 {
     info.inputDeviceOrigin = inputDevice;
     info.isRemote = IsRemote(inputDevice);
@@ -427,7 +426,7 @@ void InputDeviceManager::MakeDeviceInfo(struct libinput_device *inputDevice, str
     info.vendorConfig = configManagement_.GetVendorConfig(inputDevice);
 }
 
-void InputDeviceManager::OnInputDeviceRemoved(struct libinput_device *inputDevice)
+void InputDeviceManager::OnInputDeviceRemoved(struct libinput_device* inputDevice)
 {
     CALL_DEBUG_ENTER;
     CHKPV(inputDevice);
@@ -485,7 +484,7 @@ void InputDeviceManager::ScanPointerDevice()
     }
 }
 
-bool InputDeviceManager::IsPointerDevice(struct libinput_device *device) const
+bool InputDeviceManager::IsPointerDevice(struct libinput_device* device) const
 {
     CHKPF(device);
     enum evdev_device_udev_tags udevTags = libinput_device_get_tags(device);
@@ -495,10 +494,10 @@ bool InputDeviceManager::IsPointerDevice(struct libinput_device *device) const
         return false;
     }
     return (udevTags & (EVDEV_UDEV_TAG_MOUSE | EVDEV_UDEV_TAG_TRACKBALL | EVDEV_UDEV_TAG_POINTINGSTICK |
-        EVDEV_UDEV_TAG_TOUCHPAD | EVDEV_UDEV_TAG_TABLET_PAD)) != 0;
+                           EVDEV_UDEV_TAG_TOUCHPAD | EVDEV_UDEV_TAG_TABLET_PAD)) != 0;
 }
 
-bool InputDeviceManager::IsKeyboardDevice(struct libinput_device *device) const
+bool InputDeviceManager::IsKeyboardDevice(struct libinput_device* device) const
 {
     CHKPF(device);
     enum evdev_device_udev_tags udevTags = libinput_device_get_tags(device);
@@ -506,7 +505,7 @@ bool InputDeviceManager::IsKeyboardDevice(struct libinput_device *device) const
     return udevTags & EVDEV_UDEV_TAG_KEYBOARD;
 }
 
-bool InputDeviceManager::IsTouchDevice(struct libinput_device *device) const
+bool InputDeviceManager::IsTouchDevice(struct libinput_device* device) const
 {
     CHKPF(device);
     return libinput_device_has_capability(device, LIBINPUT_DEVICE_CAP_TOUCH);
@@ -532,11 +531,11 @@ void InputDeviceManager::NotifyPointerDevice(bool hasPointerDevice, bool isVisib
     }
 }
 
-int32_t InputDeviceManager::FindInputDeviceId(struct libinput_device *inputDevice)
+int32_t InputDeviceManager::FindInputDeviceId(struct libinput_device* inputDevice)
 {
     CALL_DEBUG_ENTER;
     CHKPR(inputDevice, INVALID_DEVICE_ID);
-    for (const auto &item : inputDevice_) {
+    for (const auto& item : inputDevice_) {
         if (item.second.inputDeviceOrigin == inputDevice) {
             MMI_HILOGD("Find input device id success");
             return item.first;
@@ -546,14 +545,14 @@ int32_t InputDeviceManager::FindInputDeviceId(struct libinput_device *inputDevic
     return INVALID_DEVICE_ID;
 }
 
-struct libinput_device *InputDeviceManager::GetKeyboardDevice() const
+struct libinput_device* InputDeviceManager::GetKeyboardDevice() const
 {
     CALL_DEBUG_ENTER;
     std::vector<int32_t> keyCodes;
     keyCodes.push_back(KeyEvent::KEYCODE_Q);
     keyCodes.push_back(KeyEvent::KEYCODE_NUMPAD_1);
-    for (const auto &item : inputDevice_) {
-        const auto &device = item.second.inputDeviceOrigin;
+    for (const auto& item : inputDevice_) {
+        const auto& device = item.second.inputDeviceOrigin;
         if (IsMatchKeys(device, keyCodes)) {
             MMI_HILOGI("Find keyboard device success");
             return device;
@@ -563,12 +562,12 @@ struct libinput_device *InputDeviceManager::GetKeyboardDevice() const
     return nullptr;
 }
 
-void InputDeviceManager::Dump(int32_t fd, const std::vector<std::string> &args)
+void InputDeviceManager::Dump(int32_t fd, const std::vector<std::string>& args)
 {
     CALL_DEBUG_ENTER;
     mprintf(fd, "Device information:\t");
     mprintf(fd, "Input devices: count=%d", inputDevice_.size());
-    for (const auto &item : inputDevice_) {
+    for (const auto& item : inputDevice_) {
         std::shared_ptr<InputDevice> inputDevice = GetInputDevice(item.first, false);
         CHKPV(inputDevice);
         mprintf(fd,
@@ -579,7 +578,7 @@ void InputDeviceManager::Dump(int32_t fd, const std::vector<std::string> &args)
             inputDevice->GetPhys().c_str());
         std::vector<InputDevice::AxisInfo> axisinfo = inputDevice->GetAxisInfo();
         mprintf(fd, "axis: count=%d", axisinfo.size());
-        for (const auto &axis : axisinfo) {
+        for (const auto& axis : axisinfo) {
             auto iter = axisType.find(axis.GetAxisType());
             if (iter == axisType.end()) {
                 MMI_HILOGE("The axisType is not found");
@@ -592,12 +591,12 @@ void InputDeviceManager::Dump(int32_t fd, const std::vector<std::string> &args)
     }
 }
 
-void InputDeviceManager::DumpDeviceList(int32_t fd, const std::vector<std::string> &args)
+void InputDeviceManager::DumpDeviceList(int32_t fd, const std::vector<std::string>& args)
 {
     CALL_DEBUG_ENTER;
     std::vector<int32_t> ids = GetInputDeviceIds();
-    mprintf(fd, "Total device:%d, Device list:\t", int32_t{ ids.size() });
-    for (const auto &item : inputDevice_) {
+    mprintf(fd, "Total device:%d, Device list:\t", int32_t { ids.size() });
+    for (const auto& item : inputDevice_) {
         std::shared_ptr<InputDevice> inputDevice = GetInputDevice(item.first, false);
         CHKPV(inputDevice);
         int32_t deviceId = inputDevice->GetId();
@@ -607,11 +606,11 @@ void InputDeviceManager::DumpDeviceList(int32_t fd, const std::vector<std::strin
     }
 }
 
-bool InputDeviceManager::IsRemote(struct libinput_device *inputDevice) const
+bool InputDeviceManager::IsRemote(struct libinput_device* inputDevice) const
 {
     CHKPF(inputDevice);
     bool isRemote = false;
-    const char *name = libinput_device_get_name(inputDevice);
+    const char* name = libinput_device_get_name(inputDevice);
     if (name == nullptr || name[0] == '\0') {
         MMI_HILOGD("Device name is empty");
         return false;
@@ -651,7 +650,7 @@ int32_t InputDeviceManager::OnEnableInputDevice(bool enable)
 {
     CALL_DEBUG_ENTER;
     MMI_HILOGD("Enable input device: %{public}s", enable ? "true" : "false");
-    for (auto &item : inputDevice_) {
+    for (auto& item : inputDevice_) {
         if (item.second.isRemote && item.second.enable != enable) {
             int32_t keyboardType = KEYBOARD_TYPE_NONE;
             if (enable) {
@@ -670,7 +669,7 @@ int32_t InputDeviceManager::OnEnableInputDevice(bool enable)
             }
         }
     }
-    for (const auto &item : inputDevice_) {
+    for (const auto& item : inputDevice_) {
         if (item.second.isPointerDevice && item.second.enable) {
             NotifyPointerDevice(true, true, false);
             break;
@@ -679,7 +678,7 @@ int32_t InputDeviceManager::OnEnableInputDevice(bool enable)
     return RET_OK;
 }
 
-int32_t InputDeviceManager::NotifyMessage(SessionPtr sess, int32_t id, const std::string &type)
+int32_t InputDeviceManager::NotifyMessage(SessionPtr sess, int32_t id, const std::string& type)
 {
     CALL_DEBUG_ENTER;
     CHKPR(sess, ERROR_NULL_POINTER);
@@ -697,14 +696,13 @@ int32_t InputDeviceManager::NotifyMessage(SessionPtr sess, int32_t id, const std
 
 void InputDeviceManager::InitSessionLostCallback()
 {
-    if (sessionLostCallbackInitialized_)  {
+    if (sessionLostCallbackInitialized_) {
         MMI_HILOGE("Init session is failed");
         return;
     }
     auto udsServerPtr = InputHandler->GetUDSServer();
     CHKPV(udsServerPtr);
-    udsServerPtr->AddSessionDeletedCallback(std::bind(
-        &InputDeviceManager::OnSessionLost, this, std::placeholders::_1));
+    udsServerPtr->AddSessionDeletedCallback(std::bind(&InputDeviceManager::OnSessionLost, this, std::placeholders::_1));
     sessionLostCallbackInitialized_ = true;
     MMI_HILOGD("The callback on session deleted is registered successfully");
 }

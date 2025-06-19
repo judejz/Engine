@@ -43,7 +43,7 @@ constexpr string_view INPUT_FILE_PATH = "/data/test/media/aac_2c_44100hz_199k.pc
 constexpr string_view OUTPUT_FILE_PATH = "/data/test/media/encode2.aac";
 } // namespace
 
-static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+static void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     (void)codec;
     (void)errorCode;
@@ -51,7 +51,7 @@ static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
     cout << "Error received, errorCode:" << errorCode << endl;
 }
 
-static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     (void)codec;
     (void)format;
@@ -59,20 +59,20 @@ static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *
     cout << "OnOutputFormatChanged received" << endl;
 }
 
-static void OnInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+static void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
     (void)codec;
-    AEncSignal *signal = static_cast<AEncSignal *>(userData);
+    AEncSignal* signal = static_cast<AEncSignal*>(userData);
     unique_lock<mutex> lock(signal->inMutex_);
     signal->inQueue_.push(index);
     signal->inBufferQueue_.push(buffer);
     signal->inCond_.notify_all();
 }
 
-static void OnOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+static void OnOutputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
     (void)codec;
-    AEncSignal *signal = static_cast<AEncSignal *>(userData);
+    AEncSignal* signal = static_cast<AEncSignal*>(userData);
     unique_lock<mutex> lock(signal->outMutex_);
     signal->outQueue_.push(index);
     signal->outBufferQueue_.push(buffer);
@@ -90,7 +90,7 @@ void AudioBufferAacEncDemo::RunCase()
     std::cout << "RunCase enter" << std::endl;
     DEMO_CHECK_AND_RETURN_LOG(CreateEnc() == AVCS_ERR_OK, "Fatal: CreateEnc fail");
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), SAMPLE_RATE);
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), SAMPLE_FORMAT);
@@ -131,7 +131,7 @@ void AudioBufferAacEncDemo::RunCase()
     OH_AVFormat_Destroy(format);
 }
 
-int32_t AudioBufferAacEncDemo::GetFileSize(const std::string &filePath)
+int32_t AudioBufferAacEncDemo::GetFileSize(const std::string& filePath)
 {
     std::ifstream file(filePath, std::ios::binary | std::ios::ate);
     if (!file) {
@@ -168,14 +168,14 @@ int32_t AudioBufferAacEncDemo::CreateEnc()
     signal_ = new AEncSignal();
     DEMO_CHECK_AND_RETURN_RET_LOG(signal_ != nullptr, AVCS_ERR_UNKNOWN, "Fatal: No memory");
 
-    cb_ = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable};
+    cb_ = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable };
     int32_t ret = OH_AudioCodec_RegisterCallback(audioEnc_, cb_, signal_);
     DEMO_CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "Fatal: SetCallback fail");
 
     return AVCS_ERR_OK;
 }
 
-int32_t AudioBufferAacEncDemo::Configure(OH_AVFormat *format)
+int32_t AudioBufferAacEncDemo::Configure(OH_AVFormat* format)
 {
     return OH_AudioCodec_Configure(audioEnc_, format);
 }
@@ -276,7 +276,7 @@ int32_t AudioBufferAacEncDemo::Release()
     return OH_AudioCodec_Destroy(audioEnc_);
 }
 
-void AudioBufferAacEncDemo::HandleEOS(const uint32_t &index)
+void AudioBufferAacEncDemo::HandleEOS(const uint32_t& index)
 {
     OH_AudioCodec_PushInputBuffer(audioEnc_, index);
     std::cout << "end buffer\n";
@@ -298,7 +298,7 @@ void AudioBufferAacEncDemo::InputFunc()
         auto buffer = signal_->inBufferQueue_.front();
         DEMO_CHECK_AND_BREAK_LOG(buffer != nullptr, "Fatal: GetInputBuffer fail");
         if (!inputFile_->eof()) {
-            inputFile_->read(reinterpret_cast<char *>(OH_AVBuffer_GetAddr(buffer)), INPUT_FRAME_BYTES);
+            inputFile_->read(reinterpret_cast<char*>(OH_AVBuffer_GetAddr(buffer)), INPUT_FRAME_BYTES);
             buffer->buffer_->memory_->SetSize(INPUT_FRAME_BYTES);
             sumReadSize += INPUT_FRAME_BYTES;
         } else {
@@ -312,7 +312,7 @@ void AudioBufferAacEncDemo::InputFunc()
 
         cout << "InputFunc, INPUT_FRAME_BYTES:" << INPUT_FRAME_BYTES << " flag:" << buffer->buffer_->flag_
              << " sumReadSize:" << sumReadSize << " fileSize_:" << fileSize_
-             << " process:" << 100 * sumReadSize / fileSize_ << "%" << endl;   // 100
+             << " process:" << 100 * sumReadSize / fileSize_ << "%" << endl; // 100
 
         int32_t ret = AVCS_ERR_OK;
         if (isFirstFrame_) {
@@ -349,7 +349,7 @@ void AudioBufferAacEncDemo::OutputFunc()
         }
 
         uint32_t index = signal_->outQueue_.front();
-        OH_AVBuffer *avBuffer = signal_->outBufferQueue_.front();
+        OH_AVBuffer* avBuffer = signal_->outBufferQueue_.front();
         if (avBuffer == nullptr) {
             cout << "OutputFunc OH_AVBuffer is nullptr" << endl;
             continue;
@@ -357,8 +357,8 @@ void AudioBufferAacEncDemo::OutputFunc()
         if (avBuffer != nullptr) {
             cout << "OutputFunc write file,buffer index:" << index
                  << ", data size:" << avBuffer->buffer_->memory_->GetSize() << endl;
-            outputFile_->write(reinterpret_cast<char *>(OH_AVBuffer_GetAddr(avBuffer)),
-                               avBuffer->buffer_->memory_->GetSize());
+            outputFile_->write(
+                reinterpret_cast<char*>(OH_AVBuffer_GetAddr(avBuffer)), avBuffer->buffer_->memory_->GetSize());
         }
         if (avBuffer != nullptr &&
             (avBuffer->buffer_->flag_ == AVCODEC_BUFFER_FLAGS_EOS || avBuffer->buffer_->memory_->GetSize() == 0)) {

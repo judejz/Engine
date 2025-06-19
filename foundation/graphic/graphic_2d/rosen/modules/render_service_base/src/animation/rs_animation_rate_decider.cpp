@@ -73,7 +73,7 @@ void RSAnimationRateDecider::MakeDecision(const FrameRateGetFunc& func)
         if (element.first != nullptr && func != nullptr) {
             int32_t preferred = CalculatePreferredRate(element.first, func);
             if (preferred > 0) {
-                propertyRange = {0, RANGE_MAX_REFRESHRATE, preferred};
+                propertyRange = { 0, RANGE_MAX_REFRESHRATE, preferred };
             }
         }
         FrameRateRange finalRange;

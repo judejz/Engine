@@ -42,7 +42,7 @@ NotifyCallbackStub::NotifyCallbackStub()
 NotifyCallbackStub::~NotifyCallbackStub() {}
 
 int32_t NotifyCallbackStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     NETNATIVE_LOG_D("Stub call start, code:[%{public}d]", code);
     std::u16string myDescripter = NotifyCallbackStub::GetDescriptor();
@@ -64,7 +64,7 @@ int32_t NotifyCallbackStub::OnRemoteRequest(
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NotifyCallbackStub::CmdOnInterfaceAddressUpdated(MessageParcel &data, MessageParcel &reply)
+int32_t NotifyCallbackStub::CmdOnInterfaceAddressUpdated(MessageParcel& data, MessageParcel& reply)
 {
     std::string addr = data.ReadString();
     std::string ifName = data.ReadString();
@@ -80,7 +80,7 @@ int32_t NotifyCallbackStub::CmdOnInterfaceAddressUpdated(MessageParcel &data, Me
     return ERR_NONE;
 }
 
-int32_t NotifyCallbackStub::CmdOnInterfaceAddressRemoved(MessageParcel &data, MessageParcel &reply)
+int32_t NotifyCallbackStub::CmdOnInterfaceAddressRemoved(MessageParcel& data, MessageParcel& reply)
 {
     std::string addr = data.ReadString();
     std::string ifName = data.ReadString();
@@ -96,7 +96,7 @@ int32_t NotifyCallbackStub::CmdOnInterfaceAddressRemoved(MessageParcel &data, Me
     return ERR_NONE;
 }
 
-int32_t NotifyCallbackStub::CmdOnInterfaceAdded(MessageParcel &data, MessageParcel &reply)
+int32_t NotifyCallbackStub::CmdOnInterfaceAdded(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifName = data.ReadString();
 
@@ -108,7 +108,7 @@ int32_t NotifyCallbackStub::CmdOnInterfaceAdded(MessageParcel &data, MessageParc
 
     return ERR_NONE;
 }
-int32_t NotifyCallbackStub::CmdOnInterfaceRemoved(MessageParcel &data, MessageParcel &reply)
+int32_t NotifyCallbackStub::CmdOnInterfaceRemoved(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifName = data.ReadString();
 
@@ -121,7 +121,7 @@ int32_t NotifyCallbackStub::CmdOnInterfaceRemoved(MessageParcel &data, MessagePa
     return ERR_NONE;
 }
 
-int32_t NotifyCallbackStub::CmdOnInterfaceChanged(MessageParcel &data, MessageParcel &reply)
+int32_t NotifyCallbackStub::CmdOnInterfaceChanged(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifName = data.ReadString();
     bool up = data.ReadBool();
@@ -135,7 +135,7 @@ int32_t NotifyCallbackStub::CmdOnInterfaceChanged(MessageParcel &data, MessagePa
     return ERR_NONE;
 }
 
-int32_t NotifyCallbackStub::CmdOnInterfaceLinkStateChanged(MessageParcel &data, MessageParcel &reply)
+int32_t NotifyCallbackStub::CmdOnInterfaceLinkStateChanged(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifName = data.ReadString();
     bool up = data.ReadBool();
@@ -149,7 +149,7 @@ int32_t NotifyCallbackStub::CmdOnInterfaceLinkStateChanged(MessageParcel &data, 
     return ERR_NONE;
 }
 
-int32_t NotifyCallbackStub::CmdOnRouteChanged(MessageParcel &data, MessageParcel &reply)
+int32_t NotifyCallbackStub::CmdOnRouteChanged(MessageParcel& data, MessageParcel& reply)
 {
     bool up = data.ReadBool();
     std::string route = data.ReadString();
@@ -165,7 +165,7 @@ int32_t NotifyCallbackStub::CmdOnRouteChanged(MessageParcel &data, MessageParcel
     return ERR_NONE;
 }
 
-int32_t NotifyCallbackStub::CmdDhcpSuccess(MessageParcel &data, MessageParcel &reply)
+int32_t NotifyCallbackStub::CmdDhcpSuccess(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOGI("CmdDhcpSuccess");
     static sptr<DhcpResultParcel> dhcpResult = DhcpResultParcel::Unmarshalling(data);
@@ -173,7 +173,7 @@ int32_t NotifyCallbackStub::CmdDhcpSuccess(MessageParcel &data, MessageParcel &r
     return ERR_NONE;
 }
 
-int32_t NotifyCallbackStub::CmdOnBandwidthReachedLimit(MessageParcel &data, MessageParcel &reply)
+int32_t NotifyCallbackStub::CmdOnBandwidthReachedLimit(MessageParcel& data, MessageParcel& reply)
 {
     std::string limitName = data.ReadString();
     std::string iface = data.ReadString();

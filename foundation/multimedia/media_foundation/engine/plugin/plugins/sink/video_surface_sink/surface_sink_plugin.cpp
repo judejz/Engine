@@ -42,9 +42,8 @@ Status SurfaceSinkRegister(const std::shared_ptr<Register>& reg)
     definition.name = "surface_sink";
     definition.rank = 100; // 100
     Capability cap(OHOS::Media::MEDIA_MIME_VIDEO_RAW);
-    cap.AppendDiscreteKeys<VideoPixelFormat>(
-        Capability::Key::VIDEO_PIXEL_FORMAT,
-        {VideoPixelFormat::RGBA, VideoPixelFormat::NV12, VideoPixelFormat::NV21});
+    cap.AppendDiscreteKeys<VideoPixelFormat>(Capability::Key::VIDEO_PIXEL_FORMAT,
+        { VideoPixelFormat::RGBA, VideoPixelFormat::NV12, VideoPixelFormat::NV21 });
     definition.inCaps.emplace_back(cap);
     definition.creator = VideoSinkPluginCreator;
     return reg->AddPlugin(definition);
@@ -104,14 +103,9 @@ static PixelFormat TranslatePixelFormat(const VideoPixelFormat pixelFormat)
 }
 
 SurfaceSinkPlugin::SurfaceSinkPlugin(std::string name)
-    : VideoSinkPlugin(std::move(name)),
-      width_(DEFAULT_WIDTH),
-      height_(DEFAULT_HEIGHT),
-      decodeOutputPixelFmt_(VideoPixelFormat::NV21),
-      maxSurfaceNum_(DEFAULT_BUFFER_NUM),
-      needConvFormat(false)
-{
-}
+    : VideoSinkPlugin(std::move(name)), width_(DEFAULT_WIDTH), height_(DEFAULT_HEIGHT),
+      decodeOutputPixelFmt_(VideoPixelFormat::NV21), maxSurfaceNum_(DEFAULT_BUFFER_NUM), needConvFormat(false)
+{}
 
 Status SurfaceSinkPlugin::Init()
 {
@@ -142,10 +136,10 @@ Status SurfaceSinkPlugin::Deinit()
 
 Status SurfaceSinkPlugin::Prepare()
 {
-    FALSE_RETURN_V_MSG_E(surface_ != nullptr && mAllocator_ != nullptr,
-                         Status::ERROR_UNKNOWN, "need surface config first");
+    FALSE_RETURN_V_MSG_E(
+        surface_ != nullptr && mAllocator_ != nullptr, Status::ERROR_UNKNOWN, "need surface config first");
     FALSE_RETURN_V_MSG_E(surface_->SetQueueSize(maxSurfaceNum_) == OHOS::SurfaceError::SURFACE_ERROR_OK,
-                         Status::ERROR_UNKNOWN, "surface SetQueueSize fail");
+        Status::ERROR_UNKNOWN, "surface SetQueueSize fail");
     PixelFormat decodeOutputSurfacePixelFmt = TranslatePixelFormat(decodeOutputPixelFmt_);
     if (decodeOutputSurfacePixelFmt == PixelFormat::PIXEL_FMT_BUTT) {
         MEDIA_LOG_E("surface can not support decode output pixel fmt: " PUBLIC_LOG_U32, decodeOutputPixelFmt_);
@@ -153,8 +147,9 @@ Status SurfaceSinkPlugin::Prepare()
     }
     auto surfacePixelFmt = static_cast<PixelFormat>(std::stoi(surface_->GetUserData("SURFACE_FORMAT")));
     if (decodeOutputSurfacePixelFmt != surfacePixelFmt) {
-        MEDIA_LOG_W("decode output surface pixel fmt: " PUBLIC_LOG_U32 " is diff from surface pixel fmt: "
-            PUBLIC_LOG_U32, static_cast<uint32_t>(decodeOutputSurfacePixelFmt), static_cast<uint32_t>(surfacePixelFmt));
+        MEDIA_LOG_W("decode output surface pixel fmt: " PUBLIC_LOG_U32
+                    " is diff from surface pixel fmt: " PUBLIC_LOG_U32,
+            static_cast<uint32_t>(decodeOutputSurfacePixelFmt), static_cast<uint32_t>(surfacePixelFmt));
         if (decodeOutputPixelFmt_ == VideoPixelFormat::RGBA || decodeOutputPixelFmt_ == VideoPixelFormat::NV12 ||
             decodeOutputPixelFmt_ == VideoPixelFormat::NV21) {
             surfacePixelFmt = decodeOutputSurfacePixelFmt;
@@ -166,8 +161,8 @@ Status SurfaceSinkPlugin::Prepare()
     uint64_t usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA;
     MEDIA_LOG_D("decode output pixel fmt: " PUBLIC_LOG_U32 ", surface pixel fmt: " PUBLIC_LOG_U32,
         static_cast<uint32_t>(decodeOutputPixelFmt_), static_cast<uint32_t>(surfacePixelFmt));
-    mAllocator_->Config(static_cast<int32_t>(width_), static_cast<int32_t>(height_), usage, surfacePixelFmt,
-                        DEFAULT_STRIDE_ALIGN, 0);
+    mAllocator_->Config(
+        static_cast<int32_t>(width_), static_cast<int32_t>(height_), usage, surfacePixelFmt, DEFAULT_STRIDE_ALIGN, 0);
     MEDIA_LOG_D("Prepare success");
     return Status::OK;
 }
@@ -314,17 +309,14 @@ Status SurfaceSinkPlugin::UpdateSurfaceMemory(std::shared_ptr<SurfaceMemory>& su
     FALSE_RETURN_V_MSG_E(surfaceBuffer != nullptr, Status::ERROR_NULL_POINTER, "surfaceBuffer is NULL");
 #ifdef DUMP_RAW_DATA
     if (dumpFd_ && surfaceBuffer->GetVirAddr()) {
-        std::fwrite(reinterpret_cast<const char*>(surfaceBuffer->GetVirAddr()),
-                    surfaceBuffer->GetSize(), 1, dumpFd_);
+        std::fwrite(reinterpret_cast<const char*>(surfaceBuffer->GetVirAddr()), surfaceBuffer->GetSize(), 1, dumpFd_);
     }
 #endif
     FALSE_RETURN_V_MSG_E(needConvFormat == false, Status::ERROR_UNIMPLEMENTED, "Need to convert format");
     if (!pts) {
         pts = 1;
     }
-    OHOS::BufferFlushConfig flushConfig = {
-        {0, 0, surfaceBuffer->GetWidth(), surfaceBuffer->GetHeight()}, pts
-    };
+    OHOS::BufferFlushConfig flushConfig = { { 0, 0, surfaceBuffer->GetWidth(), surfaceBuffer->GetHeight() }, pts };
     surfaceMemory->SetNeedRender(true);
     mAllocator_->UpdateSurfaceBufferScaleMode(surfaceBuffer);
     auto res = surface_->FlushBuffer(surfaceBuffer, surfaceMemory->GetFlushFence(), flushConfig);
@@ -345,7 +337,7 @@ Status SurfaceSinkPlugin::Write(const std::shared_ptr<Buffer>& inputInfo)
     auto memory = inputInfo->GetMemory();
     FALSE_RETURN_V_MSG_E(memory != nullptr, Status::ERROR_NULL_POINTER, "GetMemory fail");
     FALSE_RETURN_V_MSG_E(memory->GetMemoryType() == MemoryType::SURFACE_BUFFER, Status::ERROR_INVALID_PARAMETER,
-                         "memory type is not SURFACE_BUFFER");
+        "memory type is not SURFACE_BUFFER");
     std::shared_ptr<SurfaceMemory> surfaceMemory = ReinterpretPointerCast<SurfaceMemory>(memory);
     auto ret = UpdateSurfaceMemory(surfaceMemory, inputInfo->pts);
     if (ret != Status::OK) {

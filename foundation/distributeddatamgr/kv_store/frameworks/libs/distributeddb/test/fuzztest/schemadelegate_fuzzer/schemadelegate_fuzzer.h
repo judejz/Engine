@@ -25,4 +25,3 @@
 #define FUZZ_PROJECT_NAME "schemadelegate_fuzzer"
 
 #endif // SCHEMA_DELTEGATE_FUZZER_H
-

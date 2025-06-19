@@ -281,10 +281,10 @@ void MagnifierController::InitMagnifierParams()
 
 uint32_t MagnifierController::ArgbToRgba(const uint32_t& color)
 {
-    uint8_t a = (color >> 24) & 0xff; // 24: get alpha
-    uint8_t r = (color >> 16) & 0xff; // 16: get red
-    uint8_t g = (color >> 8) & 0xff; // 8: get green
-    uint8_t b = color & 0xff; // get blue
+    uint8_t a = (color >> 24) & 0xff;            // 24: get alpha
+    uint8_t r = (color >> 16) & 0xff;            // 16: get red
+    uint8_t g = (color >> 8) & 0xff;             // 8: get green
+    uint8_t b = color & 0xff;                    // get blue
     return (r << 24) | (g << 16) | (b << 8) | a; // 24: red, 16: green, 8: blue
 }
 
@@ -297,8 +297,8 @@ void MagnifierController::CreateMagnifierChildNode()
 
     auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
     ACE_SCOPED_TRACE("Create[%s][self:%d]", V2::TEXTINPUT_ETS_TAG, nodeId);
-    auto childNode = FrameNode::GetOrCreateFrameNode(
-        V2::TEXTINPUT_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto childNode =
+        FrameNode::GetOrCreateFrameNode(V2::TEXTINPUT_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
     CHECK_NULL_VOID(childNode);
     InitMagnifierParams();
     ViewAbstract::SetWidth(AceType::RawPtr(childNode), CalcLength(magnifierNodeWidth_));

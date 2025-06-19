@@ -42,13 +42,13 @@ public:
     void TearDown(void);
 
 protected:
-    const ::testing::TestInfo *testInfo_ = nullptr;
+    const ::testing::TestInfo* testInfo_ = nullptr;
     bool createCodecSuccess_ = false;
 };
 
 void SwdecStateNdkTest::SetUpTestCase(void) {}
 void SwdecStateNdkTest::TearDownTestCase(void) {}
-VDecNdkSample *vDecSample = NULL;
+VDecNdkSample* vDecSample = NULL;
 
 void SwdecStateNdkTest::SetUp(void)
 {

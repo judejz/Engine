@@ -35,7 +35,7 @@ public:
         return retSize;
     }
 
-    T &Push(const T& t)
+    T& Push(const T& t)
     {
         if (realcap != 0 && front_ == (back_ + 1) % realcap) {
             front_ = (front_ + 1) % realcap;
@@ -57,12 +57,9 @@ public:
 
     class Iter {
     public:
-        Iter(Array *ptr, int offset)
-            : ptr_(ptr), offset_(offset)
-        {
-        }
+        Iter(Array* ptr, int offset) : ptr_(ptr), offset_(offset) {}
 
-        Iter &operator++()
+        Iter& operator++()
         {
             if (realcap != 0) {
                 offset_ = (offset_ + 1) % realcap;
@@ -79,39 +76,36 @@ public:
             return ret;
         }
 
-        T &operator*()
+        T& operator*()
         {
             return (*ptr_)[offset_];
         }
 
-        T *operator->()
+        T* operator->()
         {
             return &(*ptr_)[offset_];
         }
 
-        bool operator==(const Iter &rhs)
+        bool operator==(const Iter& rhs)
         {
             return offset_ == rhs.offset_;
         }
 
-        bool operator!=(const Iter &rhs)
+        bool operator!=(const Iter& rhs)
         {
             return offset_ != rhs.offset_;
         }
 
     private:
-        Array *ptr_;
+        Array* ptr_;
         int offset_;
     };
 
     class RevertIter {
     public:
-        RevertIter(Array *ptr, int offset)
-            : ptr_(ptr), offset_(offset)
-        {
-        }
+        RevertIter(Array* ptr, int offset) : ptr_(ptr), offset_(offset) {}
 
-        RevertIter &operator++()
+        RevertIter& operator++()
         {
             if (realcap != 0) {
                 offset_ = (offset_ + cap) % realcap;
@@ -128,28 +122,28 @@ public:
             return ret;
         }
 
-        T &operator*()
+        T& operator*()
         {
             return (*ptr_)[offset_];
         }
 
-        T *operator->()
+        T* operator->()
         {
             return &(*ptr_)[offset_];
         }
 
-        bool operator==(const RevertIter &rhs)
+        bool operator==(const RevertIter& rhs)
         {
             return offset_ == rhs.offset_;
         }
 
-        bool operator!=(const RevertIter &rhs)
+        bool operator!=(const RevertIter& rhs)
         {
             return offset_ != rhs.offset_;
         }
 
     private:
-        Array *ptr_;
+        Array* ptr_;
         int offset_;
     };
 

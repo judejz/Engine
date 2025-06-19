@@ -42,10 +42,10 @@ struct TimeoutTimer {
         close(underlying_);
     }
 
-    TimeoutTimer(const TimeoutTimer &) = delete;
-    TimeoutTimer(TimeoutTimer &&other) = default;
+    TimeoutTimer(const TimeoutTimer&) = delete;
+    TimeoutTimer(TimeoutTimer&& other) = default;
 
-    void RegisterForPolling(Epoller &poller) const
+    void RegisterForPolling(Epoller& poller) const
     {
         poller.RegisterMe(underlying_);
     }
@@ -62,7 +62,7 @@ struct TimeoutTimer {
 
     void SetTimeoutNs(long timeoutNs)
     {
-        itimerspec its{};
+        itimerspec its {};
         memset_s(&its, sizeof(itimerspec), 0, sizeof(itimerspec));
 
         if (timeoutNs > 0) {
@@ -74,7 +74,7 @@ struct TimeoutTimer {
 
     void SetTimeoutMs(long timeoutMs)
     {
-        itimerspec its{};
+        itimerspec its {};
         memset_s(&its, sizeof(itimerspec), 0, sizeof(itimerspec));
 
         if (timeoutMs > 0) {

@@ -29,43 +29,42 @@ class RefObject {
 public:
     class AutoLock final {
     public:
-        explicit AutoLock(const RefObject *obj, bool unlocked = true);
+        explicit AutoLock(const RefObject* obj, bool unlocked = true);
         ~AutoLock();
         void Lock();
         void Unlock();
 
     private:
         DISABLE_COPY_ASSIGN_MOVE(AutoLock);
-        const RefObject *refObj_;
+        const RefObject* refObj_;
         bool isLocked_;
     };
 
     RefObject();
 
     /* Invoked before this object deleted. */
-    void OnLastRef(const std::function<void(void)> &callback) const;
+    void OnLastRef(const std::function<void(void)>& callback) const;
 
     /* Invoked when kill object, with lock held. */
-    void OnKill(const std::function<void(void)> &callback);
+    void OnKill(const std::function<void(void)>& callback);
 
     bool IsKilled() const;
     void KillObj();
     void LockObj() const;
     void UnlockObj() const;
-    bool WaitLockedUntil(std::condition_variable &cv,
-        const std::function<bool(void)> &condition, int seconds = 0);
+    bool WaitLockedUntil(std::condition_variable& cv, const std::function<bool(void)>& condition, int seconds = 0);
 
     /* Work as static members, avoid to 'delete this' */
-    static void IncObjRef(const RefObject *obj);
-    static void DecObjRef(const RefObject *obj);
-    static void KillAndDecObjRef(RefObject *obj);
+    static void IncObjRef(const RefObject* obj);
+    static void DecObjRef(const RefObject* obj);
+    static void KillAndDecObjRef(RefObject* obj);
 
 protected:
     virtual ~RefObject();
     virtual std::string GetObjectTag() const;
 
 private:
-    constexpr static const char * const classTag = "Class-RefObject";
+    constexpr static const char* const classTag = "Class-RefObject";
 
     DISABLE_COPY_ASSIGN_MOVE(RefObject);
 

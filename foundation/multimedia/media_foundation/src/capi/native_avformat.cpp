@@ -32,15 +32,15 @@ constexpr uint32_t MAX_DUMP_LENGTH = 1024;
 
 using namespace OHOS::Media;
 
-struct OH_AVFormat *OH_AVFormat_Create(void)
+struct OH_AVFormat* OH_AVFormat_Create(void)
 {
     return new (std::nothrow) OH_AVFormat();
 }
 
-struct OH_AVFormat *OH_AVFormat_CreateAudioFormat(const char *mimeType, int32_t sampleRate, int32_t channelCount)
+struct OH_AVFormat* OH_AVFormat_CreateAudioFormat(const char* mimeType, int32_t sampleRate, int32_t channelCount)
 {
     FALSE_RETURN_V_MSG_E(mimeType != nullptr, nullptr, "mimeType is nullptr!");
-    OH_AVFormat *audioFormat = new (std::nothrow) OH_AVFormat();
+    OH_AVFormat* audioFormat = new (std::nothrow) OH_AVFormat();
     FALSE_RETURN_V_MSG_E(audioFormat != nullptr, nullptr, "new format is nullptr!");
     audioFormat->format_.PutStringValue(Tag::MIME_TYPE, mimeType);
     audioFormat->format_.PutIntValue(Tag::AUDIO_SAMPLE_RATE, sampleRate);
@@ -48,10 +48,10 @@ struct OH_AVFormat *OH_AVFormat_CreateAudioFormat(const char *mimeType, int32_t 
     return audioFormat;
 }
 
-struct OH_AVFormat *OH_AVFormat_CreateVideoFormat(const char *mimeType, int32_t width, int32_t height)
+struct OH_AVFormat* OH_AVFormat_CreateVideoFormat(const char* mimeType, int32_t width, int32_t height)
 {
     FALSE_RETURN_V_MSG_E(mimeType != nullptr, nullptr, "mimeType is nullptr!");
-    OH_AVFormat *videoFormat = new (std::nothrow) OH_AVFormat();
+    OH_AVFormat* videoFormat = new (std::nothrow) OH_AVFormat();
     FALSE_RETURN_V_MSG_E(videoFormat != nullptr, nullptr, "new format is nullptr!");
     videoFormat->format_.PutStringValue(Tag::MIME_TYPE, mimeType);
     videoFormat->format_.PutIntValue(Tag::VIDEO_WIDTH, width);
@@ -59,12 +59,12 @@ struct OH_AVFormat *OH_AVFormat_CreateVideoFormat(const char *mimeType, int32_t 
     return videoFormat;
 }
 
-void OH_AVFormat_Destroy(struct OH_AVFormat *format)
+void OH_AVFormat_Destroy(struct OH_AVFormat* format)
 {
     delete format;
 }
 
-bool OH_AVFormat_Copy(struct OH_AVFormat *to, struct OH_AVFormat *from)
+bool OH_AVFormat_Copy(struct OH_AVFormat* to, struct OH_AVFormat* from)
 {
     FALSE_RETURN_V_MSG_E(to != nullptr, false, "to format is nullptr!");
     FALSE_RETURN_V_MSG_E(to->magic_ == MFMagic::MFMAGIC_FORMAT, false, "magic error!");
@@ -75,7 +75,7 @@ bool OH_AVFormat_Copy(struct OH_AVFormat *to, struct OH_AVFormat *from)
     return true;
 }
 
-bool OH_AVFormat_SetIntValue(struct OH_AVFormat *format, const char *key, int32_t value)
+bool OH_AVFormat_SetIntValue(struct OH_AVFormat* format, const char* key, int32_t value)
 {
     FALSE_RETURN_V_MSG_E(format != nullptr, false, "input format is nullptr!");
     FALSE_RETURN_V_MSG_E(format->magic_ == MFMagic::MFMAGIC_FORMAT, false, "magic error!");
@@ -84,7 +84,7 @@ bool OH_AVFormat_SetIntValue(struct OH_AVFormat *format, const char *key, int32_
     return format->format_.PutIntValue(key, value);
 }
 
-bool OH_AVFormat_SetLongValue(struct OH_AVFormat *format, const char *key, int64_t value)
+bool OH_AVFormat_SetLongValue(struct OH_AVFormat* format, const char* key, int64_t value)
 {
     FALSE_RETURN_V_MSG_E(format != nullptr, false, "input format is nullptr!");
     FALSE_RETURN_V_MSG_E(format->magic_ == MFMagic::MFMAGIC_FORMAT, false, "magic error!");
@@ -93,7 +93,7 @@ bool OH_AVFormat_SetLongValue(struct OH_AVFormat *format, const char *key, int64
     return format->format_.PutLongValue(key, value);
 }
 
-bool OH_AVFormat_SetFloatValue(struct OH_AVFormat *format, const char *key, float value)
+bool OH_AVFormat_SetFloatValue(struct OH_AVFormat* format, const char* key, float value)
 {
     FALSE_RETURN_V_MSG_E(format != nullptr, false, "input format is nullptr!");
     FALSE_RETURN_V_MSG_E(format->magic_ == MFMagic::MFMAGIC_FORMAT, false, "magic error!");
@@ -102,7 +102,7 @@ bool OH_AVFormat_SetFloatValue(struct OH_AVFormat *format, const char *key, floa
     return format->format_.PutFloatValue(key, value);
 }
 
-bool OH_AVFormat_SetDoubleValue(struct OH_AVFormat *format, const char *key, double value)
+bool OH_AVFormat_SetDoubleValue(struct OH_AVFormat* format, const char* key, double value)
 {
     FALSE_RETURN_V_MSG_E(format != nullptr, false, "input format is nullptr!");
     FALSE_RETURN_V_MSG_E(format->magic_ == MFMagic::MFMAGIC_FORMAT, false, "magic error!");
@@ -111,7 +111,7 @@ bool OH_AVFormat_SetDoubleValue(struct OH_AVFormat *format, const char *key, dou
     return format->format_.PutDoubleValue(key, value);
 }
 
-bool OH_AVFormat_SetStringValue(struct OH_AVFormat *format, const char *key, const char *value)
+bool OH_AVFormat_SetStringValue(struct OH_AVFormat* format, const char* key, const char* value)
 {
     FALSE_RETURN_V_MSG_E(format != nullptr, false, "input format is nullptr!");
     FALSE_RETURN_V_MSG_E(format->magic_ == MFMagic::MFMAGIC_FORMAT, false, "magic error!");
@@ -121,7 +121,7 @@ bool OH_AVFormat_SetStringValue(struct OH_AVFormat *format, const char *key, con
     return format->format_.PutStringValue(key, value);
 }
 
-bool OH_AVFormat_SetBuffer(struct OH_AVFormat *format, const char *key, const uint8_t *addr, size_t size)
+bool OH_AVFormat_SetBuffer(struct OH_AVFormat* format, const char* key, const uint8_t* addr, size_t size)
 {
     FALSE_RETURN_V_MSG_E(format != nullptr, false, "input format is nullptr!");
     FALSE_RETURN_V_MSG_E(format->magic_ == MFMagic::MFMAGIC_FORMAT, false, "magic error!");
@@ -132,7 +132,7 @@ bool OH_AVFormat_SetBuffer(struct OH_AVFormat *format, const char *key, const ui
     return format->format_.PutBuffer(key, addr, size);
 }
 
-bool OH_AVFormat_GetIntValue(struct OH_AVFormat *format, const char *key, int32_t *out)
+bool OH_AVFormat_GetIntValue(struct OH_AVFormat* format, const char* key, int32_t* out)
 {
     FALSE_RETURN_V_MSG_E(format != nullptr, false, "input format is nullptr!");
     FALSE_RETURN_V_MSG_E(format->magic_ == MFMagic::MFMAGIC_FORMAT, false, "magic error!");
@@ -142,7 +142,7 @@ bool OH_AVFormat_GetIntValue(struct OH_AVFormat *format, const char *key, int32_
     return format->format_.GetIntValue(key, *out);
 }
 
-bool OH_AVFormat_GetLongValue(struct OH_AVFormat *format, const char *key, int64_t *out)
+bool OH_AVFormat_GetLongValue(struct OH_AVFormat* format, const char* key, int64_t* out)
 {
     FALSE_RETURN_V_MSG_E(format != nullptr, false, "input format is nullptr!");
     FALSE_RETURN_V_MSG_E(format->magic_ == MFMagic::MFMAGIC_FORMAT, false, "magic error!");
@@ -152,7 +152,7 @@ bool OH_AVFormat_GetLongValue(struct OH_AVFormat *format, const char *key, int64
     return format->format_.GetLongValue(key, *out);
 }
 
-bool OH_AVFormat_GetFloatValue(struct OH_AVFormat *format, const char *key, float *out)
+bool OH_AVFormat_GetFloatValue(struct OH_AVFormat* format, const char* key, float* out)
 {
     FALSE_RETURN_V_MSG_E(format != nullptr, false, "input format is nullptr!");
     FALSE_RETURN_V_MSG_E(format->magic_ == MFMagic::MFMAGIC_FORMAT, false, "magic error!");
@@ -162,7 +162,7 @@ bool OH_AVFormat_GetFloatValue(struct OH_AVFormat *format, const char *key, floa
     return format->format_.GetFloatValue(key, *out);
 }
 
-bool OH_AVFormat_GetDoubleValue(struct OH_AVFormat *format, const char *key, double *out)
+bool OH_AVFormat_GetDoubleValue(struct OH_AVFormat* format, const char* key, double* out)
 {
     FALSE_RETURN_V_MSG_E(format != nullptr, false, "input format is nullptr!");
     FALSE_RETURN_V_MSG_E(format->magic_ == MFMagic::MFMAGIC_FORMAT, false, "magic error!");
@@ -172,7 +172,7 @@ bool OH_AVFormat_GetDoubleValue(struct OH_AVFormat *format, const char *key, dou
     return format->format_.GetDoubleValue(key, *out);
 }
 
-bool OH_AVFormat_GetStringValue(struct OH_AVFormat *format, const char *key, const char **out)
+bool OH_AVFormat_GetStringValue(struct OH_AVFormat* format, const char* key, const char** out)
 {
     FALSE_RETURN_V_MSG_E(format != nullptr, false, "input format is nullptr!");
     FALSE_RETURN_V_MSG_E(format->magic_ == MFMagic::MFMAGIC_FORMAT, false, "magic error!");
@@ -191,7 +191,7 @@ bool OH_AVFormat_GetStringValue(struct OH_AVFormat *format, const char *key, con
     }
     uint32_t bufLength = str.size() > MAX_STRING_LENGTH ? MAX_STRING_LENGTH : str.size();
 
-    format->outString_ = static_cast<char *>(malloc((bufLength + 1) * sizeof(char)));
+    format->outString_ = static_cast<char*>(malloc((bufLength + 1) * sizeof(char)));
     FALSE_RETURN_V_MSG_E(format->outString_ != nullptr, false, "malloc out string nullptr!");
 
     if (strcpy_s(format->outString_, bufLength + 1, str.c_str()) != EOK) {
@@ -205,7 +205,7 @@ bool OH_AVFormat_GetStringValue(struct OH_AVFormat *format, const char *key, con
     return true;
 }
 
-bool OH_AVFormat_GetBuffer(struct OH_AVFormat *format, const char *key, uint8_t **addr, size_t *size)
+bool OH_AVFormat_GetBuffer(struct OH_AVFormat* format, const char* key, uint8_t** addr, size_t* size)
 {
     FALSE_RETURN_V_MSG_E(format != nullptr, false, "input format is nullptr!");
     FALSE_RETURN_V_MSG_E(format->magic_ == MFMagic::MFMAGIC_FORMAT, false, "magic error!");
@@ -216,7 +216,7 @@ bool OH_AVFormat_GetBuffer(struct OH_AVFormat *format, const char *key, uint8_t 
     return format->format_.GetBuffer(key, addr, *size);
 }
 
-const char *OH_AVFormat_DumpInfo(struct OH_AVFormat *format)
+const char* OH_AVFormat_DumpInfo(struct OH_AVFormat* format)
 {
     FALSE_RETURN_V_MSG_E(format != nullptr, nullptr, "input format is nullptr!");
     if (format->dumpInfo_ != nullptr) {
@@ -228,7 +228,7 @@ const char *OH_AVFormat_DumpInfo(struct OH_AVFormat *format)
         return nullptr;
     }
     uint32_t bufLength = info.size() > MAX_DUMP_LENGTH ? MAX_DUMP_LENGTH : info.size();
-    format->dumpInfo_ = static_cast<char *>(malloc((bufLength + 1) * sizeof(char)));
+    format->dumpInfo_ = static_cast<char*>(malloc((bufLength + 1) * sizeof(char)));
     FALSE_RETURN_V_MSG_E(format->dumpInfo_ != nullptr, nullptr, "malloc dump info nullptr!");
     if (strcpy_s(format->dumpInfo_, bufLength + 1, info.c_str()) != EOK) {
         MEDIA_LOG_E("Failed to strcpy_s");

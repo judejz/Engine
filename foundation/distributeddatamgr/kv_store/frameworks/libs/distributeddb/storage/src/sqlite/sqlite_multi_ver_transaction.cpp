@@ -35,36 +35,34 @@
 
 namespace DistributedDB {
 const std::string SQLiteMultiVerTransaction::CREATE_TABLE_SQL =
-    "CREATE TABLE IF NOT EXISTS version_data(key BLOB, value BLOB, oper_flag INTEGER, version INTEGER, " \
-    "timestamp INTEGER, ori_timestamp INTEGER, hash_key BLOB, " \
+    "CREATE TABLE IF NOT EXISTS version_data(key BLOB, value BLOB, oper_flag INTEGER, version INTEGER, "
+    "timestamp INTEGER, ori_timestamp INTEGER, hash_key BLOB, "
     "PRIMARY key(hash_key, version));";
 
-    const std::string SQLiteMultiVerTransaction::CREATE_TABLE_VERSION_INDEX_SQL =
-        "CREATE INDEX IF NOT EXISTS version_index ON version_data (version);";
+const std::string SQLiteMultiVerTransaction::CREATE_TABLE_VERSION_INDEX_SQL =
+    "CREATE INDEX IF NOT EXISTS version_index ON version_data (version);";
 
-    const std::string SQLiteMultiVerTransaction::CREATE_TABLE_FLAG_INDEX_SQL =
-        "CREATE INDEX IF NOT EXISTS flag_index ON version_data (oper_flag);";
+const std::string SQLiteMultiVerTransaction::CREATE_TABLE_FLAG_INDEX_SQL =
+    "CREATE INDEX IF NOT EXISTS flag_index ON version_data (oper_flag);";
 
 const std::string SQLiteMultiVerTransaction::SELECT_ONE_SQL =
-    "SELECT oper_flag, key, value FROM version_data WHERE hash_key=? AND (timestamp>? OR (timestamp=? AND rowid>=?)) " \
+    "SELECT oper_flag, key, value FROM version_data WHERE hash_key=? AND (timestamp>? OR (timestamp=? AND rowid>=?)) "
     "AND version<=? AND (oper_flag&0x08=0x08) ORDER BY version DESC LIMIT 1;";
 const std::string SQLiteMultiVerTransaction::SELECT_BY_HASHKEY_VER_SQL =
     "SELECT oper_flag, value FROM version_data WHERE hash_key=? AND version=? ";
 const std::string SQLiteMultiVerTransaction::SELECT_BATCH_SQL =
-    "SELECT oper_flag, key, value, version FROM version_data WHERE key>=? AND key<=?" \
-    "AND (timestamp>? OR (timestamp=? AND rowid>=?)) AND version<=? AND (oper_flag&0x08=0x08) " \
+    "SELECT oper_flag, key, value, version FROM version_data WHERE key>=? AND key<=?"
+    "AND (timestamp>? OR (timestamp=? AND rowid>=?)) AND version<=? AND (oper_flag&0x08=0x08) "
     "ORDER BY key ASC, version DESC;";
 // select the data whose hash key is same to the current data.
 const std::string SQLiteMultiVerTransaction::SELECT_HASH_ENTRY_SQL =
-    "SELECT oper_flag FROM version_data WHERE hash_key=? AND version>? AND version<=? AND (oper_flag&0x08=0x08) " \
+    "SELECT oper_flag FROM version_data WHERE hash_key=? AND version>? AND version<=? AND (oper_flag&0x08=0x08) "
     "ORDER BY version DESC LIMIT 1;";
 const std::string SQLiteMultiVerTransaction::SELECT_ONE_VER_RAW_SQL =
-    "SELECT key, value, oper_flag, timestamp, ori_timestamp, hash_key FROM version_data " \
+    "SELECT key, value, oper_flag, timestamp, ori_timestamp, hash_key FROM version_data "
     "WHERE version=? ORDER BY rowid ASC;";
-const std::string SQLiteMultiVerTransaction::INSERT_SQL =
-    "INSERT OR REPLACE INTO version_data VALUES(?,?,?,?,?,?,?);";
-const std::string SQLiteMultiVerTransaction::DELETE_VER_SQL =
-    "DELETE FROM version_data WHERE version=?;";
+const std::string SQLiteMultiVerTransaction::INSERT_SQL = "INSERT OR REPLACE INTO version_data VALUES(?,?,?,?,?,?,?);";
+const std::string SQLiteMultiVerTransaction::DELETE_VER_SQL = "DELETE FROM version_data WHERE version=?;";
 const std::string SQLiteMultiVerTransaction::DELETE_BY_VER_HASHKEY_SQL =
     "DELETE FROM version_data WHERE version=? and hash_key=?;";
 const std::string SQLiteMultiVerTransaction::SELECT_PRE_PUT_VER_DATA_SQL =
@@ -73,59 +71,52 @@ const std::string SQLiteMultiVerTransaction::DELETE_PRE_PUT_VER_DATA_SQL =
     "DELETE FROM version_data WHERE version=? AND timestamp<=?;";
 
 const std::string SQLiteMultiVerTransaction::SELECT_ONE_BY_KEY_TIMESTAMP_SQL =
-    "SELECT timestamp, ori_timestamp, version, value FROM version_data WHERE hash_key=? AND (oper_flag&0x08=0x08) " \
+    "SELECT timestamp, ori_timestamp, version, value FROM version_data WHERE hash_key=? AND (oper_flag&0x08=0x08) "
     "ORDER BY version DESC LIMIT 1;";
 
 const std::string SQLiteMultiVerTransaction::SELECT_LATEST_CLEAR_ID =
-    "SELECT rowid, timestamp FROM version_data WHERE (oper_flag&0x07=0x03) AND (oper_flag&0x08=0x08) " \
+    "SELECT rowid, timestamp FROM version_data WHERE (oper_flag&0x07=0x03) AND (oper_flag&0x08=0x08) "
     "ORDER BY rowid DESC LIMIT 1;"; // clear flag and the local flag.
 
 const std::string SQLiteMultiVerTransaction::SELECT_MAX_LOCAL_VERSION =
     "SELECT MAX(version) FROM version_data WHERE (oper_flag&0x08=0x08);";
 
-const std::string SQLiteMultiVerTransaction::SELECT_MAX_VERSION =
-    "SELECT MAX(version) FROM version_data;";
+const std::string SQLiteMultiVerTransaction::SELECT_MAX_VERSION = "SELECT MAX(version) FROM version_data;";
 
-const std::string SQLiteMultiVerTransaction::SELECT_MAX_TIMESTAMP =
-    "SELECT MAX(timestamp) FROM version_data;";
+const std::string SQLiteMultiVerTransaction::SELECT_MAX_TIMESTAMP = "SELECT MAX(timestamp) FROM version_data;";
 
 const std::string SQLiteMultiVerTransaction::UPDATE_VERSION_TIMESTAMP =
     "UPDATE version_data SET timestamp=? WHERE version=?;";
 
 const std::string SQLiteMultiVerTransaction::SELECT_OVERWRITTEN_CLEAR_TYPE =
-    "SELECT hash_key, oper_flag, version FROM version_data WHERE version <? AND (oper_flag&0x08=0x08) " \
+    "SELECT hash_key, oper_flag, version FROM version_data WHERE version <? AND (oper_flag&0x08=0x08) "
     "AND timestamp < (SELECT timestamp FROM version_data WHERE version =? AND (oper_flag&0x07=0x03) );";
 
 const std::string SQLiteMultiVerTransaction::SELECT_OVERWRITTEN_NO_CLEAR_TYPE =
-    "SELECT hash_key, oper_flag, version FROM version_data WHERE version <? AND (oper_flag&0x08=0x08) " \
+    "SELECT hash_key, oper_flag, version FROM version_data WHERE version <? AND (oper_flag&0x08=0x08) "
     "AND hash_key =?;";
 
 namespace {
-    // just for the insert sql argument index.
-    const int BIND_INSERT_KEY_INDEX = 1;
-    const int BIND_INSERT_VAL_INDEX = 2;
-    const int BIND_INSERT_OPER_FLG_INDEX = 3;
-    const int BIND_INSERT_VER_INDEX = 4;
-    const int BIND_INSERT_TIME_INDEX = 5;
-    const int BIND_INSERT_ORI_TIME_INDEX = 6;
-    const int BIND_INSERT_HASH_KEY_INDEX = 7;
+// just for the insert sql argument index.
+const int BIND_INSERT_KEY_INDEX = 1;
+const int BIND_INSERT_VAL_INDEX = 2;
+const int BIND_INSERT_OPER_FLG_INDEX = 3;
+const int BIND_INSERT_VER_INDEX = 4;
+const int BIND_INSERT_TIME_INDEX = 5;
+const int BIND_INSERT_ORI_TIME_INDEX = 6;
+const int BIND_INSERT_HASH_KEY_INDEX = 7;
 
-    // just for query entries.
-    const int STEP_SUCCESS = 0; // result OK, and put the data into the result set.
-    const int STEP_CONTINUE = 1; // the current key has been put into the result set, discard this one.
-    const int STEP_NEXTKEY = 2; // the current key has been deleted or abandoned.
-    const int STEP_ERROR = 3; // errors occur while executing the query.
+// just for query entries.
+const int STEP_SUCCESS = 0;  // result OK, and put the data into the result set.
+const int STEP_CONTINUE = 1; // the current key has been put into the result set, discard this one.
+const int STEP_NEXTKEY = 2;  // the current key has been deleted or abandoned.
+const int STEP_ERROR = 3;    // errors occur while executing the query.
 
-    const uint64_t NO_TIMESTAMP = 0;
-}
+const uint64_t NO_TIMESTAMP = 0;
+} // namespace
 
 SQLiteMultiVerTransaction::SQLiteMultiVerTransaction()
-    : clearId_(0),
-      clearTime_(0),
-      currentMaxTimestamp_(NO_TIMESTAMP),
-      version_(0),
-      db_(nullptr),
-      isReadOnly_(false),
+    : clearId_(0), clearTime_(0), currentMaxTimestamp_(NO_TIMESTAMP), version_(0), db_(nullptr), isReadOnly_(false),
       isDataChanged_(false)
 {}
 
@@ -137,14 +128,14 @@ SQLiteMultiVerTransaction::~SQLiteMultiVerTransaction()
     }
 }
 
-int SQLiteMultiVerTransaction::Initialize(const std::string &uri,
-    bool isReadOnly, CipherType type, const CipherPassword &passwd)
+int SQLiteMultiVerTransaction::Initialize(
+    const std::string& uri, bool isReadOnly, CipherType type, const CipherPassword& passwd)
 {
     std::vector<std::string> tableVect;
     tableVect.push_back(CREATE_TABLE_SQL);
     tableVect.push_back(CREATE_TABLE_VERSION_INDEX_SQL);
     tableVect.push_back(CREATE_TABLE_FLAG_INDEX_SQL);
-    OpenDbProperties option = {uri, true, false, tableVect, type, passwd};
+    OpenDbProperties option = { uri, true, false, tableVect, type, passwd };
     int errCode = SQLiteUtils::OpenDatabase(option, db_);
     if (errCode != E_OK) {
         LOGE("Init db error:%d", errCode);
@@ -156,12 +147,12 @@ int SQLiteMultiVerTransaction::Initialize(const std::string &uri,
     return E_OK;
 }
 
-void SQLiteMultiVerTransaction::SetVersion(const Version &versionInfo)
+void SQLiteMultiVerTransaction::SetVersion(const Version& versionInfo)
 {
     version_ = versionInfo;
 }
 
-int SQLiteMultiVerTransaction::Put(const Key &key, const Value &value)
+int SQLiteMultiVerTransaction::Put(const Key& key, const Value& value)
 {
     // for only read transaction, not support for writing.
     if (isReadOnly_) {
@@ -169,11 +160,11 @@ int SQLiteMultiVerTransaction::Put(const Key &key, const Value &value)
     }
 
     uint64_t flag = ADD_FLAG | LOCAL_FLAG;
-    MultiVerEntryAuxData data = {flag, NO_TIMESTAMP, NO_TIMESTAMP};
+    MultiVerEntryAuxData data = { flag, NO_TIMESTAMP, NO_TIMESTAMP };
     return AddRecord(key, value, data);
 }
 
-int SQLiteMultiVerTransaction::Delete(const Key &key)
+int SQLiteMultiVerTransaction::Delete(const Key& key)
 {
     if (key.empty() || key.size() > DBConstant::MAX_VALUE_SIZE) {
         return -E_INVALID_ARGS;
@@ -203,7 +194,7 @@ int SQLiteMultiVerTransaction::Delete(const Key &key)
         return errCode;
     }
 
-    MultiVerEntryAuxData data = {DEL_FLAG | LOCAL_FLAG, NO_TIMESTAMP, NO_TIMESTAMP};
+    MultiVerEntryAuxData data = { DEL_FLAG | LOCAL_FLAG, NO_TIMESTAMP, NO_TIMESTAMP };
     return AddRecord(hashKey, value, data);
 }
 
@@ -213,7 +204,7 @@ int SQLiteMultiVerTransaction::Clear()
         return -E_NOT_SUPPORT;
     }
 
-    Key key = {'c', 'l', 'e', 'a', 'r'};
+    Key key = { 'c', 'l', 'e', 'a', 'r' };
     Value emptyValue;
     MultiVerValueObject valueObject;
     int errCode = valueObject.SetValue(emptyValue);
@@ -227,7 +218,7 @@ int SQLiteMultiVerTransaction::Clear()
         return errCode;
     }
 
-    MultiVerEntryAuxData data = {LOCAL_FLAG | CLEAR_FLAG, NO_TIMESTAMP, NO_TIMESTAMP};
+    MultiVerEntryAuxData data = { LOCAL_FLAG | CLEAR_FLAG, NO_TIMESTAMP, NO_TIMESTAMP };
     errCode = AddRecord(key, value, data);
 
     clearId_ = 0;
@@ -235,9 +226,9 @@ int SQLiteMultiVerTransaction::Clear()
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::Get(const Key &key, Value &value) const
+int SQLiteMultiVerTransaction::Get(const Key& key, Value& value) const
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     std::lock_guard<std::mutex> lock(readMutex_);
     int errCode = SQLiteUtils::GetStatement(db_, SELECT_ONE_SQL, statement);
     if (errCode != E_OK) {
@@ -257,9 +248,9 @@ END:
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::GetValueForTrimSlice(const Key &hashKey, const Version version, Value &value) const
+int SQLiteMultiVerTransaction::GetValueForTrimSlice(const Key& hashKey, const Version version, Value& value) const
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     std::lock_guard<std::mutex> lock(readMutex_);
     int errCode = SQLiteUtils::GetStatement(db_, SELECT_BY_HASHKEY_VER_SQL, statement);
     if (errCode != E_OK) {
@@ -298,7 +289,7 @@ END:
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const
+int SQLiteMultiVerTransaction::GetEntries(const Key& keyPrefix, std::vector<Entry>& entries) const
 {
     GetEntriesStatements statements;
     std::lock_guard<std::mutex> lock(readMutex_);
@@ -351,8 +342,8 @@ END:
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::CheckToSaveRecord(const MultiVerKvEntry *entry, bool &isNeedSave,
-    std::vector<Value> &values)
+int SQLiteMultiVerTransaction::CheckToSaveRecord(
+    const MultiVerKvEntry* entry, bool& isNeedSave, std::vector<Value>& values)
 {
     Value disVal;
     int errCode = CheckIfNeedSaveRecord(entry, isNeedSave, disVal);
@@ -361,13 +352,13 @@ int SQLiteMultiVerTransaction::CheckToSaveRecord(const MultiVerKvEntry *entry, b
     }
 
     if (!isNeedSave) {
-        static_cast<const GenericMultiVerKvEntry *>(entry)->GetValue(disVal);
+        static_cast<const GenericMultiVerKvEntry*>(entry)->GetValue(disVal);
         return E_OK;
     }
     // Should erase the data inserted before the clear operation.
     uint64_t operFlag = 0;
     uint64_t timestamp = 0;
-    (static_cast<const GenericMultiVerKvEntry *>(entry))->GetOperFlag(operFlag);
+    (static_cast<const GenericMultiVerKvEntry*>(entry))->GetOperFlag(operFlag);
     entry->GetTimestamp(timestamp);
     if ((operFlag & OPERATE_MASK) == CLEAR_FLAG && version_ != 0) {
         LOGD("Erase one version:%" PRIu64, version_);
@@ -386,7 +377,7 @@ int SQLiteMultiVerTransaction::CheckToSaveRecord(const MultiVerKvEntry *entry, b
     return E_OK;
 }
 
-int SQLiteMultiVerTransaction::PutBatch(const std::vector<Entry> &entries)
+int SQLiteMultiVerTransaction::PutBatch(const std::vector<Entry>& entries)
 {
     for (auto iter = entries.begin(); iter != entries.end(); iter++) {
         int errCode = Put(iter->key, iter->value);
@@ -398,15 +389,15 @@ int SQLiteMultiVerTransaction::PutBatch(const std::vector<Entry> &entries)
     return E_OK;
 }
 
-int SQLiteMultiVerTransaction::PutBatch(const std::vector<MultiVerKvEntry *> &entries, bool isLocal,
-    std::vector<Value> &values)
+int SQLiteMultiVerTransaction::PutBatch(
+    const std::vector<MultiVerKvEntry*>& entries, bool isLocal, std::vector<Value>& values)
 {
-    for (const auto &item : entries) {
+    for (const auto& item : entries) {
         if (item == nullptr) {
             continue;
         }
 
-        auto entry = static_cast<GenericMultiVerKvEntry *>(item);
+        auto entry = static_cast<GenericMultiVerKvEntry*>(item);
         MultiVerEntryAuxData data;
         entry->GetOperFlag(data.operFlag);
         entry->GetTimestamp(data.timestamp);
@@ -446,9 +437,9 @@ int SQLiteMultiVerTransaction::PutBatch(const std::vector<MultiVerKvEntry *> &en
     return E_OK;
 }
 
-int SQLiteMultiVerTransaction::GetDiffEntries(const Version &begin, const Version &end, MultiVerDiffData &data) const
+int SQLiteMultiVerTransaction::GetDiffEntries(const Version& begin, const Version& end, MultiVerDiffData& data) const
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db_, SELECT_ONE_VER_RAW_SQL, statement);
     if (errCode != E_OK) {
         LOGE("Fail to get the version raw data statement:%d", errCode);
@@ -463,7 +454,7 @@ int SQLiteMultiVerTransaction::GetDiffEntries(const Version &begin, const Versio
         goto ERROR;
     }
 
-    for (auto &item : savedEntries) {
+    for (auto& item : savedEntries) {
         if ((item.auxData.operFlag & OPERATE_MASK) == CLEAR_FLAG) {
             data.Reset();
             data.isCleared = true;
@@ -498,13 +489,13 @@ ERROR:
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::GetMaxVersion(MultiVerDataType type, Version &maxVersion) const
+int SQLiteMultiVerTransaction::GetMaxVersion(MultiVerDataType type, Version& maxVersion) const
 {
     std::string sql = SELECT_MAX_VERSION;
     if (type == MultiVerDataType::NATIVE_TYPE) {
         sql = SELECT_MAX_LOCAL_VERSION;
     }
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db_, sql, statement);
     if (errCode != E_OK) {
         return errCode;
@@ -529,10 +520,10 @@ int SQLiteMultiVerTransaction::GetMaxVersion(MultiVerDataType type, Version &max
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::ClearEntriesByVersion(const Version &versionInfo)
+int SQLiteMultiVerTransaction::ClearEntriesByVersion(const Version& versionInfo)
 {
     // consider to get the statement.
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db_, DELETE_VER_SQL, statement);
     if (errCode != E_OK) {
         LOGE("Get delete version statement error:%d", errCode);
@@ -560,10 +551,10 @@ END:
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::GetPrePutValues(const Version &versionInfo, Timestamp timestamp,
-    std::vector<Value> &values) const
+int SQLiteMultiVerTransaction::GetPrePutValues(
+    const Version& versionInfo, Timestamp timestamp, std::vector<Value>& values) const
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db_, SELECT_PRE_PUT_VER_DATA_SQL, statement);
     if (errCode != E_OK) {
         LOGE("get delete version statement for clear error:%d", errCode);
@@ -608,9 +599,9 @@ ERROR:
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::RemovePrePutEntries(const Version &versionInfo, Timestamp timestamp)
+int SQLiteMultiVerTransaction::RemovePrePutEntries(const Version& versionInfo, Timestamp timestamp)
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db_, DELETE_PRE_PUT_VER_DATA_SQL, statement);
     if (errCode != E_OK) {
         LOGE("get delete version statement for clear error:%d", errCode);
@@ -661,10 +652,10 @@ int SQLiteMultiVerTransaction::CommitTransaction()
     return SQLiteUtils::CommitTransaction(db_);
 }
 
-int SQLiteMultiVerTransaction::GetEntriesByVersion(Version version, std::list<MultiVerTrimedVersionData> &data) const
+int SQLiteMultiVerTransaction::GetEntriesByVersion(Version version, std::list<MultiVerTrimedVersionData>& data) const
 {
     std::lock_guard<std::mutex> lock(readMutex_);
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db_, SELECT_ONE_VER_RAW_SQL, statement);
     if (errCode != E_OK) {
         return errCode;
@@ -677,7 +668,7 @@ int SQLiteMultiVerTransaction::GetEntriesByVersion(Version version, std::list<Mu
         goto ERROR;
     }
 
-    for (auto &item : savedEntries) {
+    for (auto& item : savedEntries) {
         MultiVerTrimedVersionData versionData;
         versionData.operFlag = item.auxData.operFlag;
         if ((versionData.operFlag & OPERATE_MASK) == ADD_FLAG) {
@@ -694,11 +685,11 @@ ERROR:
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::GetEntriesByVersion(const Version &versionInfo,
-    std::vector<MultiVerKvEntry *> &entries) const
+int SQLiteMultiVerTransaction::GetEntriesByVersion(
+    const Version& versionInfo, std::vector<MultiVerKvEntry*>& entries) const
 {
     std::lock_guard<std::mutex> lock(readMutex_);
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db_, SELECT_ONE_VER_RAW_SQL, statement);
     if (errCode != E_OK) {
         return errCode;
@@ -711,8 +702,8 @@ int SQLiteMultiVerTransaction::GetEntriesByVersion(const Version &versionInfo,
         goto ERROR;
     }
 
-    for (auto &item : savedEntries) {
-        GenericMultiVerKvEntry *entry = new (std::nothrow) GenericMultiVerKvEntry;
+    for (auto& item : savedEntries) {
+        GenericMultiVerKvEntry* entry = new (std::nothrow) GenericMultiVerKvEntry;
         if (entry == nullptr) {
             errCode = -E_OUT_OF_MEMORY;
             break;
@@ -727,7 +718,7 @@ int SQLiteMultiVerTransaction::GetEntriesByVersion(const Version &versionInfo,
 
 ERROR:
     if (errCode != E_OK) {
-        for (auto &entry : entries) {
+        for (auto& entry : entries) {
             delete entry;
             entry = nullptr;
         }
@@ -743,7 +734,7 @@ ERROR:
 Timestamp SQLiteMultiVerTransaction::GetCurrentMaxTimestamp() const
 {
     // consider to get the statement.
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db_, SELECT_MAX_TIMESTAMP, statement);
     if (errCode != E_OK) {
         LOGE("Get current max timestamp statement error:%d", errCode);
@@ -763,14 +754,13 @@ Timestamp SQLiteMultiVerTransaction::GetCurrentMaxTimestamp() const
     return timestamp;
 }
 
-int SQLiteMultiVerTransaction::UpdateTimestampByVersion(const Version &version,
-    Timestamp stamp) const
+int SQLiteMultiVerTransaction::UpdateTimestampByVersion(const Version& version, Timestamp stamp) const
 {
     if (isReadOnly_) {
         return -E_NOT_SUPPORT;
     }
 
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db_, UPDATE_VERSION_TIMESTAMP, statement);
     if (errCode != E_OK) {
         LOGE("Get update timestamp statement error:%d", errCode);
@@ -828,12 +818,12 @@ void SQLiteMultiVerTransaction::ResetVersion()
     isDataChanged_ = false;
 }
 
-int SQLiteMultiVerTransaction::Reset(CipherType type, const CipherPassword &passwd)
+int SQLiteMultiVerTransaction::Reset(CipherType type, const CipherPassword& passwd)
 {
     std::lock_guard<std::mutex> lock(resetMutex_);
-    std::vector<std::string> tableVect = {CREATE_TABLE_SQL};
-    OpenDbProperties option = {uri_, true, false, tableVect, type, passwd};
-    sqlite3 *newConnection = nullptr;
+    std::vector<std::string> tableVect = { CREATE_TABLE_SQL };
+    OpenDbProperties option = { uri_, true, false, tableVect, type, passwd };
+    sqlite3* newConnection = nullptr;
     int errCode = SQLiteUtils::OpenDatabase(option, newConnection);
     if (errCode != E_OK) {
         LOGE("Reset the transaction error:%d", errCode);
@@ -851,10 +841,10 @@ Version SQLiteMultiVerTransaction::GetVersion() const
     return version_;
 }
 
-int SQLiteMultiVerTransaction::GetOverwrittenClearTypeEntries(Version clearVersion,
-    std::list<MultiVerTrimedVersionData> &data) const
+int SQLiteMultiVerTransaction::GetOverwrittenClearTypeEntries(
+    Version clearVersion, std::list<MultiVerTrimedVersionData>& data) const
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     std::lock_guard<std::mutex> lock(readMutex_);
     int errCode = SQLiteUtils::GetStatement(db_, SELECT_OVERWRITTEN_CLEAR_TYPE, statement);
     if (errCode != E_OK) {
@@ -898,10 +888,10 @@ END:
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::GetOverwrittenNonClearTypeEntries(Version version, const Key &hashKey,
-    std::list<MultiVerTrimedVersionData> &data) const
+int SQLiteMultiVerTransaction::GetOverwrittenNonClearTypeEntries(
+    Version version, const Key& hashKey, std::list<MultiVerTrimedVersionData>& data) const
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     std::lock_guard<std::mutex> lock(readMutex_);
     int errCode = SQLiteUtils::GetStatement(db_, SELECT_OVERWRITTEN_NO_CLEAR_TYPE, statement);
     if (errCode != E_OK) {
@@ -929,7 +919,7 @@ int SQLiteMultiVerTransaction::GetOverwrittenNonClearTypeEntries(Version version
                 goto END;
             }
 
-            trimedVerData.operFlag = operFlag & OPERATE_MASK;  // get the meta flag
+            trimedVerData.operFlag = operFlag & OPERATE_MASK;                                  // get the meta flag
             trimedVerData.version = static_cast<uint64_t>(sqlite3_column_int64(statement, 2)); // 2 is ver for getting
             data.push_front(trimedVerData);
         } else if (errCode == SQLiteUtils::MapSQLiteErrno(SQLITE_DONE)) {
@@ -945,10 +935,10 @@ END:
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::DeleteEntriesByHashKey(Version version, const Key &hashKey)
+int SQLiteMultiVerTransaction::DeleteEntriesByHashKey(Version version, const Key& hashKey)
 {
     // consider to get the statement.
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db_, DELETE_BY_VER_HASHKEY_SQL, statement);
     if (errCode != E_OK) {
         LOGE("Get delete version statement error:%d", errCode);
@@ -981,7 +971,7 @@ END:
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::GetRawMultiVerEntry(sqlite3_stmt *statement, MultiVerEntryData &keyEntry)
+int SQLiteMultiVerTransaction::GetRawMultiVerEntry(sqlite3_stmt* statement, MultiVerEntryData& keyEntry)
 {
     int errCode = SQLiteUtils::GetColumnBlobValue(statement, 1, keyEntry.value);
     if (errCode != E_OK) {
@@ -989,9 +979,9 @@ int SQLiteMultiVerTransaction::GetRawMultiVerEntry(sqlite3_stmt *statement, Mult
     }
 
     uint64_t flag = static_cast<uint64_t>(sqlite3_column_int64(statement, 2)); // 2 is oper flag index
-    keyEntry.auxData.operFlag = flag & OPERATE_MASK; // remove the local flag.
+    keyEntry.auxData.operFlag = flag & OPERATE_MASK;                           // remove the local flag.
 
-    keyEntry.auxData.timestamp = static_cast<uint64_t>(sqlite3_column_int64(statement, 3)); // 3 is timestamp index
+    keyEntry.auxData.timestamp = static_cast<uint64_t>(sqlite3_column_int64(statement, 3));    // 3 is timestamp index
     keyEntry.auxData.oriTimestamp = static_cast<uint64_t>(sqlite3_column_int64(statement, 4)); // 4 is ori timestamp
 
     // if the data is deleted data, just use the hash key.
@@ -1012,8 +1002,8 @@ int SQLiteMultiVerTransaction::GetRawMultiVerEntry(sqlite3_stmt *statement, Mult
     return E_OK;
 }
 
-int SQLiteMultiVerTransaction::GetRawDataByVersion(sqlite3_stmt *&statement,
-    const Version &version, std::vector<MultiVerEntryData> &entries)
+int SQLiteMultiVerTransaction::GetRawDataByVersion(
+    sqlite3_stmt*& statement, const Version& version, std::vector<MultiVerEntryData>& entries)
 {
     // Bind the version
     int errCode = sqlite3_bind_int64(statement, 1, static_cast<int64_t>(version)); // only one parameter.
@@ -1064,13 +1054,12 @@ int SQLiteMultiVerTransaction::GetDiffOperator(int errCode, uint64_t flag)
     return oper;
 }
 
-int SQLiteMultiVerTransaction::AddRecord(const Key &key, const Value &value,
-    const MultiVerEntryAuxData &data)
+int SQLiteMultiVerTransaction::AddRecord(const Key& key, const Value& value, const MultiVerEntryAuxData& data)
 {
     if (isReadOnly_) {
         return -E_NOT_SUPPORT;
     }
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db_, INSERT_SQL, statement);
     if (errCode != E_OK) {
         return errCode;
@@ -1110,8 +1099,8 @@ END:
     return errCode;
 }
 
-void SQLiteMultiVerTransaction::ClassifyDiffEntries(int errCode, uint64_t flag,
-    const Value &value, MultiVerEntryData &item, MultiVerDiffData &data) const
+void SQLiteMultiVerTransaction::ClassifyDiffEntries(
+    int errCode, uint64_t flag, const Value& value, MultiVerEntryData& item, MultiVerDiffData& data) const
 {
     int oper = GetDiffOperator(errCode, flag);
     Entry entry;
@@ -1147,7 +1136,7 @@ void SQLiteMultiVerTransaction::GetClearId() const
     }
 
     // consider to get the statement.
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db_, SELECT_LATEST_CLEAR_ID, statement);
     if (errCode != E_OK) {
         LOGE("Get latest clear id error:%d", errCode);
@@ -1165,13 +1154,13 @@ void SQLiteMultiVerTransaction::GetClearId() const
         clearId_ = 1;
         clearTime_ = 0;
     } else {
-        clearId_ = sqlite3_column_int64(statement, 0); // Get the max rowid from the 1st column.
+        clearId_ = sqlite3_column_int64(statement, 0);   // Get the max rowid from the 1st column.
         clearTime_ = sqlite3_column_int64(statement, 1); // Get the max timestamp from the 2nd column.
     }
     SQLiteUtils::ResetStatement(statement, true, errCode);
 }
 
-int SQLiteMultiVerTransaction::BindClearIdAndVersion(sqlite3_stmt *statement, int index) const
+int SQLiteMultiVerTransaction::BindClearIdAndVersion(sqlite3_stmt* statement, int index) const
 {
     int errCode = sqlite3_bind_int64(statement, index, clearTime_); // bind the 1st for the clear time
     if (errCode != SQLITE_OK) {
@@ -1201,8 +1190,7 @@ END:
     return SQLiteUtils::MapSQLiteErrno(errCode);
 }
 
-int SQLiteMultiVerTransaction::BindQueryEntryArgs(sqlite3_stmt *statement,
-    const Key &key) const
+int SQLiteMultiVerTransaction::BindQueryEntryArgs(sqlite3_stmt* statement, const Key& key) const
 {
     int errCode = SQLiteUtils::BindBlobToStatement(statement, 1, key, false); // first argument is key
     if (errCode != E_OK) {
@@ -1212,8 +1200,7 @@ int SQLiteMultiVerTransaction::BindQueryEntryArgs(sqlite3_stmt *statement,
     return BindClearIdAndVersion(statement, 2); // 2 is clear id.
 }
 
-int SQLiteMultiVerTransaction::BindQueryEntriesArgs(sqlite3_stmt *statement,
-    const Key &key) const
+int SQLiteMultiVerTransaction::BindQueryEntriesArgs(sqlite3_stmt* statement, const Key& key) const
 {
     // bind the prefix key for the first and second args.
     int errCode = SQLiteUtils::BindPrefixKey(statement, 1, key); // first argument is key
@@ -1224,8 +1211,8 @@ int SQLiteMultiVerTransaction::BindQueryEntriesArgs(sqlite3_stmt *statement,
     return BindClearIdAndVersion(statement, 3); // 3 is clear id.
 }
 
-int SQLiteMultiVerTransaction::BindAddRecordKeysToStatement(sqlite3_stmt *statement, const Key &key,
-    const MultiVerEntryAuxData &data)
+int SQLiteMultiVerTransaction::BindAddRecordKeysToStatement(
+    sqlite3_stmt* statement, const Key& key, const MultiVerEntryAuxData& data)
 {
     if ((data.operFlag & OPERATE_MASK) != ADD_FLAG) {
         Key emptyKey;
@@ -1257,8 +1244,8 @@ int SQLiteMultiVerTransaction::BindAddRecordKeysToStatement(sqlite3_stmt *statem
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::BindAddRecordArgs(sqlite3_stmt *statement,
-    const Key &key, const Value &value, const MultiVerEntryAuxData &data) const
+int SQLiteMultiVerTransaction::BindAddRecordArgs(
+    sqlite3_stmt* statement, const Key& key, const Value& value, const MultiVerEntryAuxData& data) const
 {
     int errCode = BindAddRecordKeysToStatement(statement, key, data);
     if (errCode != E_OK) {
@@ -1298,8 +1285,8 @@ END:
     return SQLiteUtils::MapSQLiteErrno(errCode);
 }
 
-int SQLiteMultiVerTransaction::GetOneEntry(const GetEntriesStatements &statements,
-    const Key &lastKey, Entry &entry, int &errCode) const
+int SQLiteMultiVerTransaction::GetOneEntry(
+    const GetEntriesStatements& statements, const Key& lastKey, Entry& entry, int& errCode) const
 {
     // SQL: "select oper_flag, key, value, version from data;"
     errCode = SQLiteUtils::GetColumnBlobValue(statements.getEntriesStatement, 1, entry.key); // 2th is key
@@ -1365,17 +1352,17 @@ bool SQLiteMultiVerTransaction::IsRecordCleared(const Timestamp timestamp) const
     return false;
 }
 
-int SQLiteMultiVerTransaction::CheckIfNeedSaveRecord(sqlite3_stmt *statement, const MultiVerKvEntry *multiVerKvEntry,
-    bool &isNeedSave, Value &origVal) const
+int SQLiteMultiVerTransaction::CheckIfNeedSaveRecord(
+    sqlite3_stmt* statement, const MultiVerKvEntry* multiVerKvEntry, bool& isNeedSave, Value& origVal) const
 {
     // Bind the input args for sql
     int errCode;
     Key key;
     Value value;
     uint64_t operFlag = 0;
-    static_cast<const GenericMultiVerKvEntry *>(multiVerKvEntry)->GetKey(key);
-    static_cast<const GenericMultiVerKvEntry *>(multiVerKvEntry)->GetOperFlag(operFlag);
-    static_cast<const GenericMultiVerKvEntry *>(multiVerKvEntry)->GetValue(value);
+    static_cast<const GenericMultiVerKvEntry*>(multiVerKvEntry)->GetKey(key);
+    static_cast<const GenericMultiVerKvEntry*>(multiVerKvEntry)->GetOperFlag(operFlag);
+    static_cast<const GenericMultiVerKvEntry*>(multiVerKvEntry)->GetValue(value);
     if ((operFlag & OPERATE_MASK) == ADD_FLAG) {
         Key hashKey;
         errCode = DBCommon::CalcValueHash(key, hashKey);
@@ -1397,21 +1384,22 @@ int SQLiteMultiVerTransaction::CheckIfNeedSaveRecord(sqlite3_stmt *statement, co
         errCode = E_OK;
         isNeedSave = true;
     } else if (errCode == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
-        auto readTime = static_cast<Timestamp>(sqlite3_column_int64(statement, 0)); // the first for time
+        auto readTime = static_cast<Timestamp>(sqlite3_column_int64(statement, 0));    // the first for time
         auto readOriTime = static_cast<Timestamp>(sqlite3_column_int64(statement, 1)); // the second for orig time.
-        auto readVersion = static_cast<Version>(sqlite3_column_int64(statement, 2)); // 2 is version.
-        errCode = SQLiteUtils::GetColumnBlobValue(statement, 3, origVal); // 3 is origin value.
+        auto readVersion = static_cast<Version>(sqlite3_column_int64(statement, 2));   // 2 is version.
+        errCode = SQLiteUtils::GetColumnBlobValue(statement, 3, origVal);              // 3 is origin value.
         if (errCode != E_OK) {
             return errCode;
         }
         Timestamp timestamp = NO_TIMESTAMP;
-        static_cast<const GenericMultiVerKvEntry *>(multiVerKvEntry)->GetTimestamp(timestamp);
+        static_cast<const GenericMultiVerKvEntry*>(multiVerKvEntry)->GetTimestamp(timestamp);
         Timestamp oriTimestamp = NO_TIMESTAMP;
-        static_cast<const GenericMultiVerKvEntry *>(multiVerKvEntry)->GetOriTimestamp(oriTimestamp);
+        static_cast<const GenericMultiVerKvEntry*>(multiVerKvEntry)->GetOriTimestamp(oriTimestamp);
         // Only the latest origin time  is same or the reading time is bigger than putting time.
         isNeedSave = ((readTime < timestamp) && (readOriTime != oriTimestamp || value != origVal));
         LOGD("Timestamp :%" PRIu64 " vs %" PRIu64 ", %" PRIu64 " vs %" PRIu64 ", readVersion:%" PRIu64 ", version:"
-            "%" PRIu64 ", %d", readOriTime, oriTimestamp, readTime, timestamp, readVersion, version_, isNeedSave);
+             "%" PRIu64 ", %d",
+            readOriTime, oriTimestamp, readTime, timestamp, readVersion, version_, isNeedSave);
         // if the version of the data to be saved is same to the original, you should notify the caller.
         if (readVersion != version_) {
             origVal.resize(0);
@@ -1423,10 +1411,10 @@ int SQLiteMultiVerTransaction::CheckIfNeedSaveRecord(sqlite3_stmt *statement, co
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::CheckIfNeedSaveRecord(const MultiVerKvEntry *multiVerKvEntry, bool &isNeedSave,
-    Value &value) const
+int SQLiteMultiVerTransaction::CheckIfNeedSaveRecord(
+    const MultiVerKvEntry* multiVerKvEntry, bool& isNeedSave, Value& value) const
 {
-    auto entry = static_cast<const GenericMultiVerKvEntry *>(multiVerKvEntry);
+    auto entry = static_cast<const GenericMultiVerKvEntry*>(multiVerKvEntry);
     Timestamp timestamp = NO_TIMESTAMP;
     entry->GetTimestamp(timestamp);
     if (IsRecordCleared(timestamp)) {
@@ -1435,7 +1423,7 @@ int SQLiteMultiVerTransaction::CheckIfNeedSaveRecord(const MultiVerKvEntry *mult
         return E_OK;
     }
 
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db_, SELECT_ONE_BY_KEY_TIMESTAMP_SQL, statement);
     if (errCode != E_OK) {
         return errCode;
@@ -1446,7 +1434,7 @@ int SQLiteMultiVerTransaction::CheckIfNeedSaveRecord(const MultiVerKvEntry *mult
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::PrepareForGetEntries(const Key &keyPrefix, GetEntriesStatements &statements) const
+int SQLiteMultiVerTransaction::PrepareForGetEntries(const Key& keyPrefix, GetEntriesStatements& statements) const
 {
     int innerCode;
     int errCode = SQLiteUtils::GetStatement(db_, SELECT_BATCH_SQL, statements.getEntriesStatement);
@@ -1472,7 +1460,7 @@ END:
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::ReleaseGetEntriesStatements(GetEntriesStatements &statements) const
+int SQLiteMultiVerTransaction::ReleaseGetEntriesStatements(GetEntriesStatements& statements) const
 {
     int errCode = E_OK;
     SQLiteUtils::ResetStatement(statements.getEntriesStatement, true, errCode);
@@ -1480,8 +1468,8 @@ int SQLiteMultiVerTransaction::ReleaseGetEntriesStatements(GetEntriesStatements 
     return errCode;
 }
 
-int SQLiteMultiVerTransaction::GetKeyAndValueByHashKey(sqlite3_stmt *statement, const Key &hashKey,
-    Key &key, Value &value, bool isNeedReadKey) const
+int SQLiteMultiVerTransaction::GetKeyAndValueByHashKey(
+    sqlite3_stmt* statement, const Key& hashKey, Key& key, Value& value, bool isNeedReadKey) const
 {
     int errCode = BindQueryEntryArgs(statement, hashKey);
     if (errCode != E_OK) {
@@ -1496,7 +1484,7 @@ int SQLiteMultiVerTransaction::GetKeyAndValueByHashKey(sqlite3_stmt *statement, 
     }
 
     uint64_t flag = static_cast<uint64_t>(sqlite3_column_int64(statement, 0)); // get the flag
-    if ((flag & OPERATE_MASK) != ADD_FLAG) { // if not add or replace,
+    if ((flag & OPERATE_MASK) != ADD_FLAG) {                                   // if not add or replace,
         return -E_NOT_FOUND;
     }
     if (isNeedReadKey) {
@@ -1509,9 +1497,9 @@ int SQLiteMultiVerTransaction::GetKeyAndValueByHashKey(sqlite3_stmt *statement, 
     return SQLiteUtils::GetColumnBlobValue(statement, 2, value); // 2 is value.
 }
 
-int SQLiteMultiVerTransaction::GetOriginKeyValueByHash(MultiVerEntryData &item, Value &value) const
+int SQLiteMultiVerTransaction::GetOriginKeyValueByHash(MultiVerEntryData& item, Value& value) const
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = SQLiteUtils::GetStatement(db_, SELECT_ONE_SQL, statement);
     if (errCode != E_OK) {
         return errCode;

@@ -43,6 +43,7 @@ public:
     Status Write(const std::shared_ptr<Buffer>& input);
 
     Status GetLatency(uint64_t& hstTime);
+
 private:
     friend class PluginManager;
 

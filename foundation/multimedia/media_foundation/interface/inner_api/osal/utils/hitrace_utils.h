@@ -37,27 +37,28 @@
 #define SYNC_TRACE_END() FinishTrace(DEFAULT_HITRACE_TAG)
 #define ASYNC_TRACER() AsyncTracker __asyncTracker(BUILD_TRACE_TITLE(), DEFAULT_HITRACE_TASK_ID)
 #define ASYNC_TRACE_START(title, taskId) \
-StartAsyncTrace(DEFAULT_HITRACE_TAG, WRAP_TITLE_PREFIX(title), taskId, DEFAULT_HITRACE_LIMIT)
+    StartAsyncTrace(DEFAULT_HITRACE_TAG, WRAP_TITLE_PREFIX(title), taskId, DEFAULT_HITRACE_LIMIT)
 #define ASYNC_TRACE_END(title, taskId) FinishAsyncTrace(WRAP_TITLE_PREFIX(title), taskId, DEFAULT_HITRACE_TAG)
 #define COUNT_TRACE(title, count) CountTrace(DEFAULT_HITRACE_TAG, WRAP_TITLE_PREFIX(title), count)
 
 namespace OHOS {
 namespace Media {
-    class SyncTracker {
-    public:
-        explicit SyncTracker(const std::string &title);
-        ~SyncTracker();
-    };
+class SyncTracker {
+public:
+    explicit SyncTracker(const std::string& title);
+    ~SyncTracker();
+};
 
-    class AsyncTracker {
-    public:
-        AsyncTracker(const std::string &title, int32_t taskId);
-        ~AsyncTracker();
-    private:
-        const std::string title_;
-        int32_t taskId_;
-    };
-}
-}
+class AsyncTracker {
+public:
+    AsyncTracker(const std::string& title, int32_t taskId);
+    ~AsyncTracker();
+
+private:
+    const std::string title_;
+    int32_t taskId_;
+};
+} // namespace Media
+} // namespace OHOS
 #endif
 #endif // HISTREAMER_HITRACE_UTILS_H

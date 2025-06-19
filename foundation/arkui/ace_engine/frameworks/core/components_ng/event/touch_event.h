@@ -84,7 +84,7 @@ public:
             userCallback_.Reset();
         }
     }
-    
+
     void ClearJSFrameNodeCallback()
     {
         // When the event param is undefined, it will clear the callback.

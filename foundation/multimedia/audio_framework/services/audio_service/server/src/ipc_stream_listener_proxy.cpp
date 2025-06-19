@@ -22,7 +22,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-IpcStreamListenerProxy::IpcStreamListenerProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<IpcStreamListener>(impl)
+IpcStreamListenerProxy::IpcStreamListenerProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IpcStreamListener>(impl)
 {
     AUDIO_INFO_LOG("IpcStreamListenerProxy()");
 }
@@ -37,11 +37,11 @@ int32_t IpcStreamListenerProxy::OnOperationHandled(Operation operation, int64_t 
     MessageParcel data;
     MessageParcel reply;
     int32_t flag = operation == SET_OFFLOAD_ENABLE ? (MessageOption::TF_ASYNC | MessageOption::TF_ASYNC_WAKEUP_LATER)
-        : MessageOption::TF_ASYNC;
+                                                   : MessageOption::TF_ASYNC;
     MessageOption option(flag); // server call client in async
 
-    CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERR_OPERATION_FAILED,
-        "Write descriptor failed!");
+    CHECK_AND_RETURN_RET_LOG(
+        data.WriteInterfaceToken(GetDescriptor()), ERR_OPERATION_FAILED, "Write descriptor failed!");
 
     data.WriteInt32(operation);
     data.WriteInt64(result);

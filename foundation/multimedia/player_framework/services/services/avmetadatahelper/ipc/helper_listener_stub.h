@@ -27,13 +27,13 @@ public:
     HelperListenerStub();
     virtual ~HelperListenerStub();
     // IStandardHelperListener override
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
     void OnError(HelperErrorType errorType, int32_t errorCode) override;
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(HelperOnInfoType type, int32_t extra, const Format &infoBody = {}) override;
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
+    void OnInfo(HelperOnInfoType type, int32_t extra, const Format& infoBody = {}) override;
 
     // HelperListenerStub
-    void SetHelperCallback(const std::weak_ptr<HelperCallback> &callback);
+    void SetHelperCallback(const std::weak_ptr<HelperCallback>& callback);
 
 private:
     std::weak_ptr<HelperCallback> callback_;

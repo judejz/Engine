@@ -29,89 +29,89 @@
 #endif
 
 EXTERN_C_START
-    struct CHttpProxy {
-        char* host;
-        uint16_t port;
-        char** exclusionList;
-        int64_t exclusionListSize;
-    };
+struct CHttpProxy {
+    char* host;
+    uint16_t port;
+    char** exclusionList;
+    int64_t exclusionListSize;
+};
 
-    struct CMultiFormData {
-        char* name;
-        char* contentType;
-        char* remoteFileName;
-        CArrUI8 data;
-        char* filePath;
-    };
+struct CMultiFormData {
+    char* name;
+    char* contentType;
+    char* remoteFileName;
+    CArrUI8 data;
+    char* filePath;
+};
 
-    struct CArrMultiFormData {
-        CMultiFormData* data;
-        int64_t size;
-    };
+struct CArrMultiFormData {
+    CMultiFormData* data;
+    int64_t size;
+};
 
-    struct CClientCert {
-        char* certPath;
-        char* keyPath;
-        char* certType;
-        char* keyPassword;
-    };
+struct CClientCert {
+    char* certPath;
+    char* keyPath;
+    char* certType;
+    char* keyPassword;
+};
 
-    struct CPerformanceTiming {
-        double dnsTiming;
-        double tcpTiming;
-        double tlsTiming;
-        double firstSendTiming;
-        double firstReceiveTiming;
-        double totalFinishTiming;
-        double redirectTiming;
-        double responseHeaderTiming;
-        double responseBodyTiming;
-        double totalTiming;
-    };
+struct CPerformanceTiming {
+    double dnsTiming;
+    double tcpTiming;
+    double tlsTiming;
+    double firstSendTiming;
+    double firstReceiveTiming;
+    double totalFinishTiming;
+    double redirectTiming;
+    double responseHeaderTiming;
+    double responseBodyTiming;
+    double totalTiming;
+};
 
-    struct CHttpRequestOptions {
-        char* method;
-        CArrUI8 extraData;
-        int32_t expectDataType;
-        bool usingCache;
-        uint32_t priority;
-        CArrString header;
-        uint32_t readTimeout;
-        uint32_t connectTimeout;
-        int32_t usingProtocol;
-        bool usingDefaultProxy;
-        CHttpProxy* usingProxy;
-        char* caPath;
-        int64_t resumeFrom;
-        int64_t resumeTo;
-        CClientCert* clientCert;
-        char* dnsOverHttps;
-        CArrString dnsServer;
-        uint32_t maxLimit;
-        CArrMultiFormData multiFormDataList;
-    };
+struct CHttpRequestOptions {
+    char* method;
+    CArrUI8 extraData;
+    int32_t expectDataType;
+    bool usingCache;
+    uint32_t priority;
+    CArrString header;
+    uint32_t readTimeout;
+    uint32_t connectTimeout;
+    int32_t usingProtocol;
+    bool usingDefaultProxy;
+    CHttpProxy* usingProxy;
+    char* caPath;
+    int64_t resumeFrom;
+    int64_t resumeTo;
+    CClientCert* clientCert;
+    char* dnsOverHttps;
+    CArrString dnsServer;
+    uint32_t maxLimit;
+    CArrMultiFormData multiFormDataList;
+};
 
-    struct CHttpResponse {
-        int32_t errCode;
-        char* errMsg;
-        CArrUI8 result;
-        int32_t resultType;
-        uint32_t responseCode;
-        CArrString header;
-        char* cookies;
-        CArrString setCookie;
-        CPerformanceTiming performanceTiming;
-    };
+struct CHttpResponse {
+    int32_t errCode;
+    char* errMsg;
+    CArrUI8 result;
+    int32_t resultType;
+    uint32_t responseCode;
+    CArrString header;
+    char* cookies;
+    CArrString setCookie;
+    CPerformanceTiming performanceTiming;
+};
 
-    struct CDataReceiveProgressInfo {
-        uint32_t receiveSize;
-        uint32_t totalSize;
-    };
+struct CDataReceiveProgressInfo {
+    uint32_t receiveSize;
+    uint32_t totalSize;
+};
 
-    struct CDataSendProgressInfo {
-        uint32_t sendSize;
-        uint32_t totalSize;
-    };
+struct CDataSendProgressInfo {
+    uint32_t sendSize;
+    uint32_t totalSize;
+};
 EXTERN_C_END
 
 #endif

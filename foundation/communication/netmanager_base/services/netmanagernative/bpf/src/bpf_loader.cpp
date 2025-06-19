@@ -49,19 +49,19 @@
         progName, progType                   \
     }
 #define DEFINE_ATTACH_TYPE(progName, attachType, needExpectedAttach) \
-    {                                                               \
-        progName, attachType, needExpectedAttach                    \
+    {                                                                \
+        progName, attachType, needExpectedAttach                     \
     }
 
 namespace OHOS::NetManagerStandard {
-static constexpr const char *BPF_DIR = "/sys/fs/bpf";
-static constexpr const char *CGROUP_DIR = "/sys/fs/cgroup";
-static constexpr const char *MAPS_DIR = "/sys/fs/bpf/netsys/maps";
-static constexpr const char *PROGS_DIR = "/sys/fs/bpf/netsys/progs";
+static constexpr const char* BPF_DIR = "/sys/fs/bpf";
+static constexpr const char* CGROUP_DIR = "/sys/fs/cgroup";
+static constexpr const char* MAPS_DIR = "/sys/fs/bpf/netsys/maps";
+static constexpr const char* PROGS_DIR = "/sys/fs/bpf/netsys/progs";
 
 // There is no limit to the size of SECTION_NAMES.
 static const struct SectionName {
-    const char *sectionName;
+    const char* sectionName;
     size_t sectionNameLength;
 } SECTION_NAMES[] = {
     DEFINE_SECTION_NAME("kprobe/"),
@@ -84,7 +84,7 @@ static const struct SectionName {
 };
 
 static const constexpr struct {
-    const char *event;
+    const char* event;
     bpf_prog_type progType;
 } PROG_TYPES[] = {
     DEFINE_PROG_TYPE("socket", BPF_PROG_TYPE_SOCKET_FILTER),
@@ -98,7 +98,7 @@ static const constexpr struct {
 };
 
 static const constexpr struct {
-    const char *progName;
+    const char* progName;
     bpf_attach_type attachType;
     bool needExpectedAttach;
 } PROG_ATTACH_TYPES[] = {
@@ -126,15 +126,16 @@ struct BpfMapData {
 
     int32_t fd;
     std::string name;
-    bpf_map_def def{};
+    bpf_map_def def {};
 };
 
-template <typename type> inline uint64_t PtrToU64(const type ptr)
+template<typename type>
+inline uint64_t PtrToU64(const type ptr)
 {
     return static_cast<uint64_t>(reinterpret_cast<uintptr_t>(ptr));
 }
 
-inline bool EndsWith(const std::string &str, const std::string &searchFor)
+inline bool EndsWith(const std::string& str, const std::string& searchFor)
 {
     if (searchFor.size() > str.size()) {
         return false;
@@ -144,12 +145,12 @@ inline bool EndsWith(const std::string &str, const std::string &searchFor)
     return source == searchFor;
 }
 
-inline int32_t SysBpf(bpf_cmd cmd, bpf_attr *attr, uint32_t size)
+inline int32_t SysBpf(bpf_cmd cmd, bpf_attr* attr, uint32_t size)
 {
     return static_cast<int32_t>(syscall(__NR_bpf, cmd, attr, size));
 }
 
-inline int32_t SysBpfObjGet(const std::string &pathName, uint32_t fileFlags)
+inline int32_t SysBpfObjGet(const std::string& pathName, uint32_t fileFlags)
 {
     bpf_attr attr = {};
     if (memset_s(&attr, sizeof(attr), 0, sizeof(attr)) != EOK) {
@@ -160,7 +161,7 @@ inline int32_t SysBpfObjGet(const std::string &pathName, uint32_t fileFlags)
     return SysBpf(BPF_OBJ_GET, &attr, sizeof(attr));
 }
 
-inline int32_t SysBpfObjPin(int32_t fd, const std::string &pathName)
+inline int32_t SysBpfObjPin(int32_t fd, const std::string& pathName)
 {
     bpf_attr attr = {};
 
@@ -176,7 +177,7 @@ inline int32_t SysBpfObjPin(int32_t fd, const std::string &pathName)
     return SysBpf(BPF_OBJ_PIN, &attr, sizeof(attr));
 }
 
-inline int32_t SysBpfProgLoad(bpf_attr *attr, uint32_t size)
+inline int32_t SysBpfProgLoad(bpf_attr* attr, uint32_t size)
 {
     int32_t fd = SysBpf(BPF_PROG_LOAD, attr, size);
     while (fd < 0 && errno == EAGAIN) {
@@ -215,9 +216,9 @@ inline int32_t SysBpfObjAttach(bpf_attach_type type, const int progFd, const int
     return SysBpf(BPF_PROG_ATTACH, &attr, sizeof(attr));
 }
 
-inline bool MatchSecName(const std::string &name)
+inline bool MatchSecName(const std::string& name)
 {
-    auto matchFunc = [name](const SectionName &sec) -> bool {
+    auto matchFunc = [name](const SectionName& sec) -> bool {
         if (name.size() < sec.sectionNameLength) {
             return false;
         }
@@ -227,7 +228,7 @@ inline bool MatchSecName(const std::string &name)
     return std::any_of(SECTION_NAMES, SECTION_NAMES + size, matchFunc);
 }
 
-inline int32_t UnPin(const std::string &path)
+inline int32_t UnPin(const std::string& path)
 {
     return unlink(path.c_str());
 }
@@ -240,18 +241,18 @@ public:
     {
         const struct {
             uint32_t index;
-            const char *infoMsg;
+            const char* infoMsg;
             std::function<ElfLoadError()> fun;
-            const char *errorMsg;
-        } funList[]{
-            {1, "path is valid", isPathValid_, "path is not valid"},
-            {2, "load elf file ok", loadElfFile_, "load elf file failed"},
-            {3, "load elf map section ok", loadElfMapsSection_, "load elf map section failed"},
-            {4, "delete maps ok", deleteMaps_, "delete maps failed"},
-            {5, "unload progs ok", unloadProgs_, "unload progs ok"},
+            const char* errorMsg;
+        } funList[] {
+            { 1, "path is valid", isPathValid_, "path is not valid" },
+            { 2, "load elf file ok", loadElfFile_, "load elf file failed" },
+            { 3, "load elf map section ok", loadElfMapsSection_, "load elf map section failed" },
+            { 4, "delete maps ok", deleteMaps_, "delete maps failed" },
+            { 5, "unload progs ok", unloadProgs_, "unload progs ok" },
         };
 
-        for (const auto &fun : funList) {
+        for (const auto& fun : funList) {
             auto ret = fun.fun();
             if (ret != ELF_LOAD_ERR_NONE) {
                 NETNATIVE_LOGE("error msg is %{public}s", fun.errorMsg);
@@ -267,22 +268,22 @@ public:
     {
         const struct {
             uint32_t index;
-            const char *infoMsg;
+            const char* infoMsg;
             std::function<ElfLoadError()> fun;
-            const char *errorMsg;
-        } funList[]{
-            {1, "path is valid", isPathValid_, "path is not valid"},
-            {2, "make directories fs ok", makeDirectories, "make directories fs failed"},
-            {3, "load elf file ok", loadElfFile_, "load elf file failed"},
-            {4, "version is valid", isVersionValid_, "version is not valid"},
-            {5, "set license and version ok", setLicenseAndVersion_, "set license and version failed"},
-            {6, "load elf map section ok", loadElfMapsSection_, "load elf map section failed"},
-            {7, "set rlimit ok", setRlimit_, "set rlimit failed"},
-            {8, "create maps ok", createMaps_, "create maps failed"},
-            {9, "parse relocation ok", parseRelocation_, "parse relocation failed"},
-            {10, "load progs ok", loadProgs_, "load progs failed"},
+            const char* errorMsg;
+        } funList[] {
+            { 1, "path is valid", isPathValid_, "path is not valid" },
+            { 2, "make directories fs ok", makeDirectories, "make directories fs failed" },
+            { 3, "load elf file ok", loadElfFile_, "load elf file failed" },
+            { 4, "version is valid", isVersionValid_, "version is not valid" },
+            { 5, "set license and version ok", setLicenseAndVersion_, "set license and version failed" },
+            { 6, "load elf map section ok", loadElfMapsSection_, "load elf map section failed" },
+            { 7, "set rlimit ok", setRlimit_, "set rlimit failed" },
+            { 8, "create maps ok", createMaps_, "create maps failed" },
+            { 9, "parse relocation ok", parseRelocation_, "parse relocation failed" },
+            { 10, "load progs ok", loadProgs_, "load progs failed" },
         };
-        for (const auto &fun : funList) {
+        for (const auto& fun : funList) {
             auto ret = fun.fun();
             if (ret != ELF_LOAD_ERR_NONE) {
                 NETNATIVE_LOGE("error msg is %{public}s", fun.errorMsg);
@@ -324,11 +325,11 @@ private:
 
     static bool SetRlimit()
     {
-        rlimit r = {RLIM_INFINITY, RLIM_INFINITY};
+        rlimit r = { RLIM_INFINITY, RLIM_INFINITY };
         return setrlimit(RLIMIT_MEMLOCK, &r) >= 0;
     }
 
-    static bool IsMounted(const std::string &dir)
+    static bool IsMounted(const std::string& dir)
     {
         std::ifstream ifs("/proc/mounts", std::ios::in);
         if (!ifs.is_open()) {
@@ -346,7 +347,7 @@ private:
         return false;
     }
 
-    static bool MakeDir(const std::string &dir)
+    static bool MakeDir(const std::string& dir)
     {
         if (std::filesystem::exists(dir) && std::filesystem::is_directory(dir)) {
             return true;
@@ -394,7 +395,7 @@ private:
 
     bool SetLicenseAndVersion()
     {
-        return std::all_of(elfIo_.sections.begin(), elfIo_.sections.end(), [this](const auto &section) {
+        return std::all_of(elfIo_.sections.begin(), elfIo_.sections.end(), [this](const auto& section) {
             if (section->get_name() == "license") {
                 license_ = section->get_data();
                 if (license_.empty()) {
@@ -414,7 +415,7 @@ private:
     std::map<ELFIO::Elf64_Addr, std::string> LoadElfMapSectionCore()
     {
         std::map<ELFIO::Elf64_Addr, std::string> mapName;
-        for (const auto &section : elfIo_.sections) {
+        for (const auto& section : elfIo_.sections) {
             if (section->get_type() != ELFIO::SHT_SYMTAB && section->get_type() != ELFIO::SHT_DYNSYM) {
                 continue;
             }
@@ -447,13 +448,13 @@ private:
         }
 
         auto it = std::find_if(elfIo_.sections.begin(), elfIo_.sections.end(),
-                               [](const auto &section) { return section->get_name() == "maps"; });
+            [](const auto& section) { return section->get_name() == "maps"; });
         if (it == elfIo_.sections.end()) {
             return true;
         }
 
-        ELFIO::section *mapsSection = it->get();
-        auto defs = reinterpret_cast<const bpf_map_def *>(mapsSection->get_data());
+        ELFIO::section* mapsSection = it->get();
+        auto defs = reinterpret_cast<const bpf_map_def*>(mapsSection->get_data());
         auto mapNum = mapsSection->get_size() / sizeof(bpf_map_def);
         for (size_t i = 0; i < static_cast<size_t>(mapNum); i++) {
             BpfMapData map;
@@ -465,7 +466,7 @@ private:
             return false;
         }
         size_t mapIndex = 0;
-        for (const auto &[addr, name] : mapName) {
+        for (const auto& [addr, name] : mapName) {
             maps_[mapIndex].name = name;
             ++mapIndex;
         }
@@ -473,7 +474,7 @@ private:
         return true;
     }
 
-    static void PrintMapAttr(const bpf_attr &attr)
+    static void PrintMapAttr(const bpf_attr& attr)
     {
         NETNATIVE_LOGI("%{public}s", "BPF_MAP_CREATE:");
         NETNATIVE_LOGI("  .map_type    = %{public}u", attr.map_type);
@@ -484,7 +485,7 @@ private:
         NETNATIVE_LOGI("  .map_name    = %{public}s", attr.map_name);
     }
 
-    static int32_t BpfCreateMapNode(const BpfMapData &map)
+    static int32_t BpfCreateMapNode(const BpfMapData& map)
     {
         bpf_attr attr = {};
         if (memset_s(&attr, sizeof(attr), 0, sizeof(attr)) != EOK) {
@@ -497,7 +498,7 @@ private:
         attr.map_flags = map.def.map_flags;
         if (!map.name.empty()) {
             if (memcpy_s(attr.map_name, sizeof(attr.map_name) - 1, map.name.c_str(),
-                         std::min<size_t>(map.name.size(), sizeof(attr.map_name) - 1)) != EOK) {
+                    std::min<size_t>(map.name.size(), sizeof(attr.map_name) - 1)) != EOK) {
                 NETNATIVE_LOGE("Failed copy map name %{public}s", map.name.c_str());
                 return NETMANAGER_ERROR;
             }
@@ -514,7 +515,7 @@ private:
 
     bool CreateMaps()
     {
-        for (auto &map : maps_) {
+        for (auto& map : maps_) {
             auto fd = BpfCreateMapNode(map);
             if (fd < 0) {
                 NETNATIVE_LOGE("Failed create map (%{public}s): %{public}d", map.name.c_str(), fd);
@@ -537,7 +538,7 @@ private:
 
     bool DeleteMaps()
     {
-        return std::all_of(maps_.begin(), maps_.end(), [](const auto &map) {
+        return std::all_of(maps_.begin(), maps_.end(), [](const auto& map) {
             std::string mapPinLocation = std::string(MAPS_DIR) + "/" + map.name;
             if (access(mapPinLocation.c_str(), F_OK) == 0) {
                 auto ret = UnPin(mapPinLocation);
@@ -547,7 +548,7 @@ private:
         });
     }
 
-    bool ApplyRelocation(bpf_insn *insn, ELFIO::section *section) const
+    bool ApplyRelocation(bpf_insn* insn, ELFIO::section* section) const
     {
         if (insn == nullptr || section == nullptr || section->get_entry_size() == 0) {
             return false;
@@ -570,7 +571,7 @@ private:
             uint32_t index = offset / sizeof(bpf_insn);
             if (insn[index].code != (BPF_LD | BPF_IMM | BPF_DW)) {
                 NETNATIVE_LOGE("Invalid relo for insn[%{public}u].code 0x%{public}x 0x%{public}x", index,
-                               insn[index].code, (BPF_LD | BPF_IMM | BPF_DW));
+                    insn[index].code, (BPF_LD | BPF_IMM | BPF_DW));
                 continue;
             }
 
@@ -584,7 +585,7 @@ private:
             }
             if (!match) {
                 NETNATIVE_LOGE("Invalid relo for insn[%{public}u] no map_data match %{public}s index %{public}zu",
-                               index, section->get_name().c_str(), i);
+                    index, section->get_name().c_str(), i);
                 continue;
             }
             insn[index].src_reg = BPF_PSEUDO_MAP_FD;
@@ -593,7 +594,7 @@ private:
         return true;
     }
 
-    int32_t BpfLoadProgram(std::string &progName, bpf_prog_type type, const bpf_insn *insns, size_t insnsCnt)
+    int32_t BpfLoadProgram(std::string& progName, bpf_prog_type type, const bpf_insn* insns, size_t insnsCnt)
     {
         if (insns == nullptr) {
             return NETMANAGER_ERROR;
@@ -611,7 +612,7 @@ private:
         attr.insn_cnt = static_cast<uint32_t>(insnsCnt);
         attr.insns = PtrToU64(insns);
         attr.license = PtrToU64(license_.c_str());
-        for (const auto &prog : PROG_ATTACH_TYPES) {
+        for (const auto& prog : PROG_ATTACH_TYPES) {
             if (prog.progName != nullptr && progName == prog.progName) {
                 if (prog.needExpectedAttach) {
                     attr.expected_attach_type = prog.attachType;
@@ -623,9 +624,9 @@ private:
         return SysBpfProgLoad(&attr, sizeof(attr));
     }
 
-    static bpf_prog_type ConvertEventToProgType(const std::string &event)
+    static bpf_prog_type ConvertEventToProgType(const std::string& event)
     {
-        for (const auto &prog : PROG_TYPES) {
+        for (const auto& prog : PROG_TYPES) {
             size_t size = strlen(prog.event);
             if (event.size() < size) {
                 continue;
@@ -637,7 +638,7 @@ private:
         return static_cast<bpf_prog_type>(NETMANAGER_ERROR);
     }
 
-    static bool DoAttach(int32_t progFd, const std::string &progName)
+    static bool DoAttach(int32_t progFd, const std::string& progName)
     {
         if (progName.size() < 1) {
             NETNATIVE_LOGE("progName is null");
@@ -645,7 +646,7 @@ private:
         }
         NETNATIVE_LOG_D("The progName = %{public}s", progName.c_str());
 
-        for (const auto &prog : PROG_ATTACH_TYPES) {
+        for (const auto& prog : PROG_ATTACH_TYPES) {
             if (prog.progName != nullptr && progName == prog.progName) {
                 int cgroupFd = open(CGROUP_DIR, O_DIRECTORY | O_RDONLY | O_CLOEXEC);
                 if (cgroupFd < 0) {
@@ -667,7 +668,7 @@ private:
         return true;
     }
 
-    static void DoDetach(const std::string &progPinLocation, const std::string &progName)
+    static void DoDetach(const std::string& progPinLocation, const std::string& progName)
     {
         if (progName.size() < 1) {
             NETNATIVE_LOGE("progName is null");
@@ -675,7 +676,7 @@ private:
         }
         NETNATIVE_LOG_D("The progName = %{public}s", progName.c_str());
 
-        for (const auto &prog : PROG_ATTACH_TYPES) {
+        for (const auto& prog : PROG_ATTACH_TYPES) {
             if (prog.progName != nullptr && progName == prog.progName) {
                 int cgroupFd = open(CGROUP_DIR, O_DIRECTORY | O_RDONLY | O_CLOEXEC);
                 if (cgroupFd < NETSYS_SUCCESS) {
@@ -701,7 +702,7 @@ private:
         }
     }
 
-    bool LoadProg(const std::string &event, const bpf_insn *insn, size_t insnCnt)
+    bool LoadProg(const std::string& event, const bpf_insn* insn, size_t insnCnt)
     {
         auto progType = ConvertEventToProgType(event);
         if (progType < NETSYS_SUCCESS) {
@@ -757,7 +758,7 @@ private:
 
     bool ParseRelocation()
     {
-        return std::all_of(elfIo_.sections.begin(), elfIo_.sections.end(), [this](auto &section) -> bool {
+        return std::all_of(elfIo_.sections.begin(), elfIo_.sections.end(), [this](auto& section) -> bool {
             if (section->get_type() != ELFIO::SHT_REL) {
                 return true;
             }
@@ -772,7 +773,7 @@ private:
                 return true;
             }
 
-            auto insn = reinterpret_cast<bpf_insn *>(const_cast<char *>(progSec->get_data()));
+            auto insn = reinterpret_cast<bpf_insn*>(const_cast<char*>(progSec->get_data()));
             if (insn == nullptr) {
                 return false;
             }
@@ -789,7 +790,7 @@ private:
             close(g_sockFd);
             g_sockFd = -1;
         }
-        return std::all_of(elfIo_.sections.begin(), elfIo_.sections.end(), [this](const auto &section) -> bool {
+        return std::all_of(elfIo_.sections.begin(), elfIo_.sections.end(), [this](const auto& section) -> bool {
             if (!MatchSecName(section->get_name())) {
                 return true;
             }
@@ -812,12 +813,12 @@ private:
             close(g_sockFd);
         }
         g_sockFd = socket(PF_PACKET, SOCK_RAW, htons(ETH_P_ALL));
-        return std::all_of(elfIo_.sections.begin(), elfIo_.sections.end(), [this](const auto &section) -> bool {
+        return std::all_of(elfIo_.sections.begin(), elfIo_.sections.end(), [this](const auto& section) -> bool {
             if (!MatchSecName(section->get_name())) {
                 return true;
             }
-            return LoadProg(section->get_name(), reinterpret_cast<const bpf_insn *>(section->get_data()),
-                            section->get_size() / sizeof(bpf_insn));
+            return LoadProg(section->get_name(), reinterpret_cast<const bpf_insn*>(section->get_data()),
+                section->get_size() / sizeof(bpf_insn));
         });
     }
 
@@ -912,13 +913,13 @@ private:
     };
 };
 
-ElfLoadError LoadElf(const std::string &elfPath)
+ElfLoadError LoadElf(const std::string& elfPath)
 {
     ElfLoader loader(elfPath);
     return loader.Load();
 }
 
-ElfLoadError UnloadElf(const std::string &elfPath)
+ElfLoadError UnloadElf(const std::string& elfPath)
 {
     ElfLoader loader(elfPath);
     return loader.Unload();

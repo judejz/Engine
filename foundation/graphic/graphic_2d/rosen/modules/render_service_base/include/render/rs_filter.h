@@ -28,10 +28,10 @@ namespace OHOS {
 namespace Rosen {
 constexpr float BLUR_SIGMA_SCALE = 0.57735f;
 enum BLUR_COLOR_MODE : int {
-    PRE_DEFINED = 0,           // use the pre-defined mask color
-    AVERAGE     = 1,           // use the average color of the blurred area as mask color
+    PRE_DEFINED = 0, // use the pre-defined mask color
+    AVERAGE = 1,     // use the average color of the blurred area as mask color
     FASTAVERAGE = 2,
-    DEFAULT     = PRE_DEFINED
+    DEFAULT = PRE_DEFINED
 };
 
 class RSB_EXPORT RSFilter : public std::enable_shared_from_this<RSFilter> {
@@ -46,9 +46,8 @@ public:
     static std::shared_ptr<RSFilter> CreateBlurFilter(float blurRadiusX, float blurRadiusY);
     static std::shared_ptr<RSFilter> CreateMaterialFilter(
         int style, float dipScale, BLUR_COLOR_MODE mode = DEFAULT, float ratio = 1.0);
-    static std::shared_ptr<RSFilter> CreateMaterialFilter(
-        float radius, float saturation, float brightness, uint32_t colorValue,
-        BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT);
+    static std::shared_ptr<RSFilter> CreateMaterialFilter(float radius, float saturation, float brightness,
+        uint32_t colorValue, BLUR_COLOR_MODE mode = BLUR_COLOR_MODE::DEFAULT);
     static std::shared_ptr<RSFilter> CreateLightUpEffectFilter(float lightUpDegree);
     static float RadiusVp2Sigma(float radiusVp, float dipScale);
 
@@ -131,14 +130,26 @@ protected:
     uint32_t hash_ = 0;
     bool needSnapshotOutset_ = true;
     RSFilter();
-    virtual std::shared_ptr<RSFilter> Add(const std::shared_ptr<RSFilter>& rhs) { return nullptr; }
-    virtual std::shared_ptr<RSFilter> Sub(const std::shared_ptr<RSFilter>& rhs) { return nullptr; }
-    virtual std::shared_ptr<RSFilter> Multiply(float rhs) { return nullptr; }
-    virtual std::shared_ptr<RSFilter> Negate() { return nullptr; }
-    friend RSB_EXPORT std::shared_ptr<RSFilter> operator+(const std::shared_ptr<RSFilter>& lhs,
-                                                         const std::shared_ptr<RSFilter>& rhs);
-    friend RSB_EXPORT std::shared_ptr<RSFilter> operator-(const std::shared_ptr<RSFilter>& lhs,
-                                                         const std::shared_ptr<RSFilter>& rhs);
+    virtual std::shared_ptr<RSFilter> Add(const std::shared_ptr<RSFilter>& rhs)
+    {
+        return nullptr;
+    }
+    virtual std::shared_ptr<RSFilter> Sub(const std::shared_ptr<RSFilter>& rhs)
+    {
+        return nullptr;
+    }
+    virtual std::shared_ptr<RSFilter> Multiply(float rhs)
+    {
+        return nullptr;
+    }
+    virtual std::shared_ptr<RSFilter> Negate()
+    {
+        return nullptr;
+    }
+    friend RSB_EXPORT std::shared_ptr<RSFilter> operator+(
+        const std::shared_ptr<RSFilter>& lhs, const std::shared_ptr<RSFilter>& rhs);
+    friend RSB_EXPORT std::shared_ptr<RSFilter> operator-(
+        const std::shared_ptr<RSFilter>& lhs, const std::shared_ptr<RSFilter>& rhs);
     friend RSB_EXPORT std::shared_ptr<RSFilter> operator*(const std::shared_ptr<RSFilter>& lhs, float rhs);
 };
 } // namespace Rosen

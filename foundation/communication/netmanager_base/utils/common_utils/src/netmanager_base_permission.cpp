@@ -30,7 +30,7 @@ namespace NetManagerStandard {
  * @param permissionName permission name.
  * @return Returns true on success, false on failure.
  */
-bool NetManagerPermission::CheckPermission(const std::string &permissionName)
+bool NetManagerPermission::CheckPermission(const std::string& permissionName)
 {
     if (permissionName.empty()) {
         NETMGR_LOG_E("permission check failed,permission name is empty.");
@@ -40,13 +40,13 @@ bool NetManagerPermission::CheckPermission(const std::string &permissionName)
     int result = Security::AccessToken::AccessTokenKit::VerifyAccessToken(callerToken, permissionName);
     if (result != Security::AccessToken::PERMISSION_GRANTED) {
         NETMGR_LOG_E("permission check failed, permission:%{public}s, callerToken:%{public}u", permissionName.c_str(),
-                     callerToken);
+            callerToken);
         return false;
     }
     return true;
 }
 
-bool NetManagerPermission::CheckPermissionWithCache(const std::string &permissionName)
+bool NetManagerPermission::CheckPermissionWithCache(const std::string& permissionName)
 {
     if (permissionName.empty()) {
         NETMGR_LOG_E("permission check failed,permission name is empty.");
@@ -85,7 +85,7 @@ bool NetManagerPermission::IsSystemCaller()
     return checkResult;
 }
 
-bool NetManagerPermission::CheckNetSysInternalPermission(const std::string &permissionName)
+bool NetManagerPermission::CheckNetSysInternalPermission(const std::string& permissionName)
 {
     if (permissionName.empty()) {
         NETMGR_LOG_E("permission check failed,permission name is empty.");
@@ -97,7 +97,7 @@ bool NetManagerPermission::CheckNetSysInternalPermission(const std::string &perm
     int result = Security::AccessToken::AccessTokenKit::VerifyAccessToken(callerToken, permissionName);
     if (result != Security::AccessToken::PERMISSION_GRANTED) {
         NETMGR_LOG_E("permission check failed, permission:%{public}s, callerToken:%{public}u, tokenType:%{public}d",
-                     permissionName.c_str(), callerToken, tokenType);
+            permissionName.c_str(), callerToken, tokenType);
         return false;
     }
     return true;

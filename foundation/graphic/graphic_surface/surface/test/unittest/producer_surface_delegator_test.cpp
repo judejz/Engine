@@ -45,11 +45,14 @@ public:
 
 class IRemoteObjectMocker : public IRemoteObject {
 public:
-    IRemoteObjectMocker() : IRemoteObject{u"IRemoteObjectMocker"} {}
+    IRemoteObjectMocker() : IRemoteObject { u"IRemoteObjectMocker" } {}
     ~IRemoteObjectMocker() {}
-    int32_t GetObjectRefCount() { return 0; }
+    int32_t GetObjectRefCount()
+    {
+        return 0;
+    }
 
-    int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    int SendRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
     {
         return 0;
     }
@@ -64,12 +67,12 @@ public:
         return true;
     }
 
-    bool AddDeathRecipient(const sptr<DeathRecipient> &recipient)
+    bool AddDeathRecipient(const sptr<DeathRecipient>& recipient)
     {
         return true;
     }
 
-    bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient)
+    bool RemoveDeathRecipient(const sptr<DeathRecipient>& recipient)
     {
         return true;
     }
@@ -79,7 +82,7 @@ public:
         return nullptr;
     }
 
-    int Dump(int fd, const std::vector<std::u16string> &args)
+    int Dump(int fd, const std::vector<std::u16string>& args)
     {
         return 0;
     }
@@ -109,12 +112,12 @@ void ProducerSurfaceDelegatorTest::TearDownTestCase()
 }
 
 /*
-* Function: QueueBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call QueueBuffer
-*                  2. check ret
+ * Function: QueueBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call QueueBuffer
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, QueueBuffer002, Function | MediumTest | Level2)
 {
@@ -127,12 +130,12 @@ HWTEST_F(ProducerSurfaceDelegatorTest, QueueBuffer002, Function | MediumTest | L
 }
 
 /*
-* Function: DequeueBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call DequeueBuffer
-*                  2. check ret
+ * Function: DequeueBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call DequeueBuffer
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, DequeueBuffer002, Function | MediumTest | Level2)
 {
@@ -143,12 +146,12 @@ HWTEST_F(ProducerSurfaceDelegatorTest, DequeueBuffer002, Function | MediumTest |
 }
 
 /*
-* Function: QueueBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call QueueBuffer
-*                  2. check SendMessage ret
+ * Function: QueueBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call QueueBuffer
+ *                  2. check SendMessage ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, QueueBuffer003, Function | MediumTest | Level2)
 {
@@ -160,12 +163,12 @@ HWTEST_F(ProducerSurfaceDelegatorTest, QueueBuffer003, Function | MediumTest | L
 }
 
 /*
-* Function: ReleaseBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call ReleaseBuffer
-*                  2. check ret
+ * Function: ReleaseBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ReleaseBuffer
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, ReleaseBuffer001, Function | MediumTest | Level2)
 {
@@ -175,12 +178,12 @@ HWTEST_F(ProducerSurfaceDelegatorTest, ReleaseBuffer001, Function | MediumTest |
 }
 
 /*
-* Function: DetachBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call DetachBuffer
-*                  2. check ret
+ * Function: DetachBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call DetachBuffer
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, DetachBuffer001, Function | MediumTest | Level2)
 {
@@ -190,12 +193,12 @@ HWTEST_F(ProducerSurfaceDelegatorTest, DetachBuffer001, Function | MediumTest | 
 }
 
 /*
-* Function: CancelBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call CancelBuffer
-*                  2. check ret
+ * Function: CancelBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call CancelBuffer
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, CancelBuffer001, Function | MediumTest | Level2)
 {
@@ -206,12 +209,12 @@ HWTEST_F(ProducerSurfaceDelegatorTest, CancelBuffer001, Function | MediumTest | 
 }
 
 /*
-* Function: ClearBufferSlot
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call ClearBufferSlot
-*                  2. check ret
+ * Function: ClearBufferSlot
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ClearBufferSlot
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, ClearBufferSlot001, Function | MediumTest | Level2)
 {
@@ -221,12 +224,12 @@ HWTEST_F(ProducerSurfaceDelegatorTest, ClearBufferSlot001, Function | MediumTest
 }
 
 /*
-* Function: OnRemoteRequest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OnRemoteRequest
-*                  2. check ret
+ * Function: OnRemoteRequest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OnRemoteRequest
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, OnRemoteRequest001, Function | MediumTest | Level2)
 {
@@ -241,12 +244,12 @@ HWTEST_F(ProducerSurfaceDelegatorTest, OnRemoteRequest001, Function | MediumTest
 }
 
 /*
-* Function: ClearAllBuffers
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call ClearAllBuffers
-*                  2. check ret
+ * Function: ClearAllBuffers
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ClearAllBuffers
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, ClearAllBuffers001, Function | MediumTest | Level2)
 {
@@ -255,27 +258,25 @@ HWTEST_F(ProducerSurfaceDelegatorTest, ClearAllBuffers001, Function | MediumTest
 }
 
 /*
-* Function: AddBufferLocked
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AddBufferLocked
-*                  2. check ret
+ * Function: AddBufferLocked
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AddBufferLocked
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, AddBufferLocked001, Function | MediumTest | Level2)
 {
-    ASSERT_NO_FATAL_FAILURE({
-        qwe->AddBufferLocked(nullptr, 0);
-    });
+    ASSERT_NO_FATAL_FAILURE({ qwe->AddBufferLocked(nullptr, 0); });
 }
 
 /*
-* Function: GetBufferLocked
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetBufferLocked
-*                  2. check ret
+ * Function: GetBufferLocked
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetBufferLocked
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, GetBufferLocked001, Function | MediumTest | Level2)
 {
@@ -283,12 +284,12 @@ HWTEST_F(ProducerSurfaceDelegatorTest, GetBufferLocked001, Function | MediumTest
 }
 
 /*
-* Function: GetSlotLocked
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetSlotLocked
-*                  2. check ret
+ * Function: GetSlotLocked
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetSlotLocked
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, GetSlotLocked001, Function | MediumTest | Level2)
 {
@@ -296,13 +297,13 @@ HWTEST_F(ProducerSurfaceDelegatorTest, GetSlotLocked001, Function | MediumTest |
 }
 
 /*
-* Function: RetryFlushBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RetryFlushBuffer
-*                  2. check ret
-*/
+ * Function: RetryFlushBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RetryFlushBuffer
+ *                  2. check ret
+ */
 HWTEST_F(ProducerSurfaceDelegatorTest, RetryFlushBuffer001, Function | MediumTest | Level2)
 {
     BufferFlushConfig config = {
@@ -319,12 +320,12 @@ HWTEST_F(ProducerSurfaceDelegatorTest, RetryFlushBuffer001, Function | MediumTes
 }
 
 /*
-* Function: OnSetDataspace
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call OnSetDataspace
-*                  2. check ret
+ * Function: OnSetDataspace
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OnSetDataspace
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, SetDataspace001, Function | MediumTest | Level2)
 {
@@ -335,12 +336,12 @@ HWTEST_F(ProducerSurfaceDelegatorTest, SetDataspace001, Function | MediumTest | 
 }
 
 /*
-* Function: HasSlotInSet
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call HasSlotInSet
-*                  2. check ret
+ * Function: HasSlotInSet
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call HasSlotInSet
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, HasSlotInSet, Function | MediumTest | Level2)
 {
@@ -353,12 +354,12 @@ HWTEST_F(ProducerSurfaceDelegatorTest, HasSlotInSet, Function | MediumTest | Lev
 }
 
 /*
-* Function: InsertSlotIntoSet
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call InsertSlotIntoSet
-*                  2. check ret
+ * Function: InsertSlotIntoSet
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call InsertSlotIntoSet
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, InsertSlotIntoSet, Function | MediumTest | Level2)
 {
@@ -371,12 +372,12 @@ HWTEST_F(ProducerSurfaceDelegatorTest, InsertSlotIntoSet, Function | MediumTest 
 }
 
 /*
-* Function: EraseSlotFromSet
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call EraseSlotFromSet
-*                  2. check ret
+ * Function: EraseSlotFromSet
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call EraseSlotFromSet
+ *                  2. check ret
  */
 HWTEST_F(ProducerSurfaceDelegatorTest, EraseSlotFromSet, Function | MediumTest | Level2)
 {

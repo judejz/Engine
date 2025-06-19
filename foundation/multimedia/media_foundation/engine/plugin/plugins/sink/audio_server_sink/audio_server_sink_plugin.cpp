@@ -31,57 +31,57 @@ using namespace OHOS::Media::Plugin;
 constexpr uint32_t DEFAULT_OUTPUT_CHANNELS = 2;
 constexpr AudioChannelLayout DEFAULT_OUTPUT_CHANNEL_LAYOUT = AudioChannelLayout::STEREO;
 const std::pair<OHOS::AudioStandard::AudioSamplingRate, uint32_t> g_auSampleRateMap[] = {
-    {OHOS::AudioStandard::SAMPLE_RATE_8000, 8000},
-    {OHOS::AudioStandard::SAMPLE_RATE_11025, 11025},
-    {OHOS::AudioStandard::SAMPLE_RATE_12000, 12000},
-    {OHOS::AudioStandard::SAMPLE_RATE_16000, 16000},
-    {OHOS::AudioStandard::SAMPLE_RATE_22050, 22050},
-    {OHOS::AudioStandard::SAMPLE_RATE_24000, 24000},
-    {OHOS::AudioStandard::SAMPLE_RATE_32000, 32000},
-    {OHOS::AudioStandard::SAMPLE_RATE_44100, 44100},
-    {OHOS::AudioStandard::SAMPLE_RATE_48000, 48000},
-    {OHOS::AudioStandard::SAMPLE_RATE_64000, 64000},
-    {OHOS::AudioStandard::SAMPLE_RATE_96000, 96000},
+    { OHOS::AudioStandard::SAMPLE_RATE_8000, 8000 },
+    { OHOS::AudioStandard::SAMPLE_RATE_11025, 11025 },
+    { OHOS::AudioStandard::SAMPLE_RATE_12000, 12000 },
+    { OHOS::AudioStandard::SAMPLE_RATE_16000, 16000 },
+    { OHOS::AudioStandard::SAMPLE_RATE_22050, 22050 },
+    { OHOS::AudioStandard::SAMPLE_RATE_24000, 24000 },
+    { OHOS::AudioStandard::SAMPLE_RATE_32000, 32000 },
+    { OHOS::AudioStandard::SAMPLE_RATE_44100, 44100 },
+    { OHOS::AudioStandard::SAMPLE_RATE_48000, 48000 },
+    { OHOS::AudioStandard::SAMPLE_RATE_64000, 64000 },
+    { OHOS::AudioStandard::SAMPLE_RATE_96000, 96000 },
 };
 
 const std::pair<AudioInterruptMode, OHOS::AudioStandard::InterruptMode> g_auInterruptMap[] = {
-    {AudioInterruptMode::SHARE_MODE, OHOS::AudioStandard::InterruptMode::SHARE_MODE},
-    {AudioInterruptMode::INDEPENDENT_MODE, OHOS::AudioStandard::InterruptMode::INDEPENDENT_MODE},
+    { AudioInterruptMode::SHARE_MODE, OHOS::AudioStandard::InterruptMode::SHARE_MODE },
+    { AudioInterruptMode::INDEPENDENT_MODE, OHOS::AudioStandard::InterruptMode::INDEPENDENT_MODE },
 };
 
 const std::vector<std::tuple<AudioSampleFormat, OHOS::AudioStandard::AudioSampleFormat, AVSampleFormat>> g_aduFmtMap = {
-    {AudioSampleFormat::S8, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE},
-    {AudioSampleFormat::U8, OHOS::AudioStandard::AudioSampleFormat::SAMPLE_U8, AV_SAMPLE_FMT_U8},
-    {AudioSampleFormat::S8P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE},
-    {AudioSampleFormat::U8P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_U8P},
-    {AudioSampleFormat::S16, OHOS::AudioStandard::AudioSampleFormat::SAMPLE_S16LE, AV_SAMPLE_FMT_S16},
-    {AudioSampleFormat::U16, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE},
-    {AudioSampleFormat::S16P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_S16P},
-    {AudioSampleFormat::U16P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE},
-    {AudioSampleFormat::S24, OHOS::AudioStandard::AudioSampleFormat::SAMPLE_S24LE, AV_SAMPLE_FMT_NONE},
-    {AudioSampleFormat::U24, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE},
-    {AudioSampleFormat::S24P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE},
-    {AudioSampleFormat::U24P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE},
-    {AudioSampleFormat::S32, OHOS::AudioStandard::AudioSampleFormat::SAMPLE_S32LE, AV_SAMPLE_FMT_S32},
-    {AudioSampleFormat::U32, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE},
-    {AudioSampleFormat::S32P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_S32P},
-    {AudioSampleFormat::U32P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE},
-    {AudioSampleFormat::F32, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_FLT},
-    {AudioSampleFormat::F32P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_FLTP},
-    {AudioSampleFormat::F64, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_DBL},
-    {AudioSampleFormat::F64P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_DBLP},
-    {AudioSampleFormat::S64, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_S64},
-    {AudioSampleFormat::U64, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE},
-    {AudioSampleFormat::S64P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_S64P},
-    {AudioSampleFormat::U64P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE},
+    { AudioSampleFormat::S8, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE },
+    { AudioSampleFormat::U8, OHOS::AudioStandard::AudioSampleFormat::SAMPLE_U8, AV_SAMPLE_FMT_U8 },
+    { AudioSampleFormat::S8P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE },
+    { AudioSampleFormat::U8P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_U8P },
+    { AudioSampleFormat::S16, OHOS::AudioStandard::AudioSampleFormat::SAMPLE_S16LE, AV_SAMPLE_FMT_S16 },
+    { AudioSampleFormat::U16, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE },
+    { AudioSampleFormat::S16P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_S16P },
+    { AudioSampleFormat::U16P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE },
+    { AudioSampleFormat::S24, OHOS::AudioStandard::AudioSampleFormat::SAMPLE_S24LE, AV_SAMPLE_FMT_NONE },
+    { AudioSampleFormat::U24, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE },
+    { AudioSampleFormat::S24P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE },
+    { AudioSampleFormat::U24P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE },
+    { AudioSampleFormat::S32, OHOS::AudioStandard::AudioSampleFormat::SAMPLE_S32LE, AV_SAMPLE_FMT_S32 },
+    { AudioSampleFormat::U32, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE },
+    { AudioSampleFormat::S32P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_S32P },
+    { AudioSampleFormat::U32P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE },
+    { AudioSampleFormat::F32, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_FLT },
+    { AudioSampleFormat::F32P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_FLTP },
+    { AudioSampleFormat::F64, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_DBL },
+    { AudioSampleFormat::F64P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_DBLP },
+    { AudioSampleFormat::S64, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_S64 },
+    { AudioSampleFormat::U64, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE },
+    { AudioSampleFormat::S64P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_S64P },
+    { AudioSampleFormat::U64P, OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH, AV_SAMPLE_FMT_NONE },
 };
 
 const std::pair<OHOS::AudioStandard::AudioChannel, uint32_t> g_auChannelsMap[] = {
-    {OHOS::AudioStandard::MONO, 1},
-    {OHOS::AudioStandard::STEREO, 2},
+    { OHOS::AudioStandard::MONO, 1 },
+    { OHOS::AudioStandard::STEREO, 2 },
 };
 
-bool SampleRateEnum2Num (OHOS::AudioStandard::AudioSamplingRate enumVal, uint32_t& numVal)
+bool SampleRateEnum2Num(OHOS::AudioStandard::AudioSamplingRate enumVal, uint32_t& numVal)
 {
     for (const auto& item : g_auSampleRateMap) {
         if (item.first == enumVal) {
@@ -93,7 +93,7 @@ bool SampleRateEnum2Num (OHOS::AudioStandard::AudioSamplingRate enumVal, uint32_
     return false;
 }
 
-bool SampleRateNum2Enum (uint32_t numVal, OHOS::AudioStandard::AudioSamplingRate& enumVal)
+bool SampleRateNum2Enum(uint32_t numVal, OHOS::AudioStandard::AudioSamplingRate& enumVal)
 {
     for (const auto& item : g_auSampleRateMap) {
         if (item.second == numVal) {
@@ -115,8 +115,8 @@ bool ChannelNumNum2Enum(uint32_t numVal, OHOS::AudioStandard::AudioChannel& enum
     return false;
 }
 
-void AudioInterruptMode2InterruptMode(AudioInterruptMode audioInterruptMode,
-                                      OHOS::AudioStandard::InterruptMode& interruptMode)
+void AudioInterruptMode2InterruptMode(
+    AudioInterruptMode audioInterruptMode, OHOS::AudioStandard::InterruptMode& interruptMode)
 {
     for (const auto& item : g_auInterruptMap) {
         if (item.first == audioInterruptMode) {
@@ -191,11 +191,9 @@ namespace Plugin {
 namespace AuSrSinkPlugin {
 using namespace OHOS::Media::Plugin;
 
-
 AudioServerSinkPlugin::AudioRendererCallbackImpl::AudioRendererCallbackImpl(Callback* cb, const bool& isPaused)
     : callback_(cb), isPaused_(isPaused)
-{
-}
+{}
 
 void AudioServerSinkPlugin::AudioRendererCallbackImpl::OnInterrupt(
     const OHOS::AudioStandard::InterruptEvent& interruptEvent)
@@ -210,15 +208,15 @@ void AudioServerSinkPlugin::AudioRendererCallbackImpl::OnInterrupt(
                 break;
         }
     }
-    callback_->OnEvent(PluginEvent{PluginEventType::AUDIO_INTERRUPT, interruptEvent, "Audio interrupt event"});
+    callback_->OnEvent(PluginEvent { PluginEventType::AUDIO_INTERRUPT, interruptEvent, "Audio interrupt event" });
 }
 
-void AudioServerSinkPlugin::AudioRendererCallbackImpl::OnStateChange(const OHOS::AudioStandard::RendererState state,
-    const OHOS::AudioStandard::StateChangeCmdType cmdType)
+void AudioServerSinkPlugin::AudioRendererCallbackImpl::OnStateChange(
+    const OHOS::AudioStandard::RendererState state, const OHOS::AudioStandard::StateChangeCmdType cmdType)
 {
     MEDIA_LOG_D("RenderState is " PUBLIC_LOG_U32, static_cast<uint32_t>(state));
     if (cmdType == AudioStandard::StateChangeCmdType::CMD_FROM_SYSTEM) {
-        callback_->OnEvent(PluginEvent{PluginEventType::AUDIO_STATE_CHANGE, state});
+        callback_->OnEvent(PluginEvent { PluginEventType::AUDIO_STATE_CHANGE, state });
     }
 }
 
@@ -242,14 +240,15 @@ Status AudioServerSinkPlugin::Init()
         AudioStandard::AppInfo appInfo;
         appInfo.appPid = appPid_;
         appInfo.appUid = appUid_;
-        MEDIA_LOG_I("Create audio renderer for apppid_ " PUBLIC_LOG_D32 " appuid_ " PUBLIC_LOG_D32 " contentType "
-            PUBLIC_LOG_D32 " streamUsage " PUBLIC_LOG_D32 " rendererFlags " PUBLIC_LOG_D32 " audioInterruptMode_ "
-            PUBLIC_LOG_U32, appPid_, appUid_, audioRenderInfo_.contentType, audioRenderInfo_.streamUsage,
+        MEDIA_LOG_I("Create audio renderer for apppid_ " PUBLIC_LOG_D32 " appuid_ " PUBLIC_LOG_D32
+                    " contentType " PUBLIC_LOG_D32 " streamUsage " PUBLIC_LOG_D32 " rendererFlags " PUBLIC_LOG_D32
+                    " audioInterruptMode_ " PUBLIC_LOG_U32,
+            appPid_, appUid_, audioRenderInfo_.contentType, audioRenderInfo_.streamUsage,
             audioRenderInfo_.rendererFlags, static_cast<uint32_t>(audioInterruptMode_));
-        rendererOptions_.rendererInfo.contentType = static_cast<AudioStandard::ContentType>(
-            audioRenderInfo_.contentType);
-        rendererOptions_.rendererInfo.streamUsage = static_cast<AudioStandard::StreamUsage>(
-            audioRenderInfo_.streamUsage);
+        rendererOptions_.rendererInfo.contentType =
+            static_cast<AudioStandard::ContentType>(audioRenderInfo_.contentType);
+        rendererOptions_.rendererInfo.streamUsage =
+            static_cast<AudioStandard::StreamUsage>(audioRenderInfo_.streamUsage);
         rendererOptions_.rendererInfo.rendererFlags = audioRenderInfo_.rendererFlags;
         rendererOptions_.streamInfo.samplingRate = AudioStandard::SAMPLE_RATE_8000;
         rendererOptions_.streamInfo.encoding = AudioStandard::ENCODING_PCM;
@@ -297,15 +296,14 @@ Status AudioServerSinkPlugin::Prepare()
         rendererParams_.sampleFormat = reStdDestFmt_;
     }
     auto types = AudioStandard::AudioRenderer::GetSupportedEncodingTypes();
-    if (!CppExt::AnyOf(types.begin(), types.end(), [](AudioStandard::AudioEncodingType tmp) -> bool {
-        return tmp == AudioStandard::ENCODING_PCM;
-    })) {
+    if (!CppExt::AnyOf(types.begin(), types.end(),
+            [](AudioStandard::AudioEncodingType tmp) -> bool { return tmp == AudioStandard::ENCODING_PCM; })) {
         MEDIA_LOG_E("audio renderer do not support pcm encoding");
         return Status::ERROR_INVALID_PARAMETER;
     }
     rendererParams_.encodingType = AudioStandard::ENCODING_PCM;
     MEDIA_LOG_I("set param with fmt " PUBLIC_LOG_D32 " sampleRate " PUBLIC_LOG_D32 " channel " PUBLIC_LOG_D32
-        " encode type " PUBLIC_LOG_D32,
+                " encode type " PUBLIC_LOG_D32,
         rendererParams_.sampleFormat, rendererParams_.sampleRate, rendererParams_.channelCount,
         rendererParams_.encodingType);
     {
@@ -408,7 +406,7 @@ Status AudioServerSinkPlugin::GetParameter(Tag tag, ValueType& para)
             if (audioRenderer_ && audioRenderer_->GetParams(params) == AudioStandard::SUCCESS) {
                 if (params.sampleRate != rendererParams_.sampleRate) {
                     MEDIA_LOG_W("samplingRate has changed from " PUBLIC_LOG_U32 " to " PUBLIC_LOG_U32,
-                                rendererParams_.sampleRate, params.sampleRate);
+                        rendererParams_.sampleRate, params.sampleRate);
                 }
                 para = params.sampleRate;
             }
@@ -428,7 +426,7 @@ Status AudioServerSinkPlugin::GetParameter(Tag tag, ValueType& para)
             if (audioRenderer_ && audioRenderer_->GetParams(params) == AudioStandard::SUCCESS) {
                 if (params.sampleFormat != rendererParams_.sampleFormat) {
                     MEDIA_LOG_W("sampleFormat has changed from " PUBLIC_LOG_U32 " to " PUBLIC_LOG_U32,
-                                rendererParams_.sampleFormat, params.sampleFormat);
+                        rendererParams_.sampleFormat, params.sampleFormat);
                 }
                 para = params.sampleFormat;
             }
@@ -487,9 +485,8 @@ bool AudioServerSinkPlugin::AssignChannelNumIfSupported(uint32_t channelNum)
 
 bool AudioServerSinkPlugin::AssignSampleFmtIfSupported(Plugin::AudioSampleFormat sampleFormat)
 {
-    const auto& item = std::find_if(g_aduFmtMap.begin(), g_aduFmtMap.end(), [&sampleFormat] (const auto& tmp) -> bool {
-        return std::get<0>(tmp) == sampleFormat;
-    });
+    const auto& item = std::find_if(g_aduFmtMap.begin(), g_aduFmtMap.end(),
+        [&sampleFormat](const auto& tmp) -> bool { return std::get<0>(tmp) == sampleFormat; });
     auto stdFmt = std::get<1>(*item);
     if (stdFmt == OHOS::AudioStandard::AudioSampleFormat::INVALID_WIDTH) {
         if (std::get<2>(*item) == AV_SAMPLE_FMT_NONE) { // 2
@@ -502,9 +499,8 @@ bool AudioServerSinkPlugin::AssignSampleFmtIfSupported(Plugin::AudioSampleFormat
         }
     } else {
         auto supportedFmts = OHOS::AudioStandard::AudioRenderer::GetSupportedFormats();
-        if (CppExt::AnyOf(supportedFmts.begin(), supportedFmts.end(), [&stdFmt](const auto& tmp) -> bool {
-            return tmp == stdFmt;
-        })) {
+        if (CppExt::AnyOf(supportedFmts.begin(), supportedFmts.end(),
+                [&stdFmt](const auto& tmp) -> bool { return tmp == stdFmt; })) {
             fmtSupported_ = true;
             needReformat_ = false;
             rendererParams_.sampleFormat = stdFmt;
@@ -543,39 +539,39 @@ void AudioServerSinkPlugin::SetUpParamsSetterMap()
 void AudioServerSinkPlugin::SetUpSampleRateSetter()
 {
     paramsSetterMap_[Tag::AUDIO_SAMPLE_RATE] = [this](const ValueType& para) {
-        FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<uint32_t>(para), Status::ERROR_MISMATCHED_TYPE,
-                             "sample rate type should be uint32_t");
+        FALSE_RETURN_V_MSG_E(
+            Any::IsSameTypeWith<uint32_t>(para), Status::ERROR_MISMATCHED_TYPE, "sample rate type should be uint32_t");
         FALSE_RETURN_V_MSG_E(AssignSampleRateIfSupported(Plugin::AnyCast<uint32_t>(para)),
-                             Status::ERROR_INVALID_PARAMETER, "sampleRate isn't supported");
+            Status::ERROR_INVALID_PARAMETER, "sampleRate isn't supported");
         return Status::OK;
     };
 }
 
 void AudioServerSinkPlugin::SetUpAudioOutputChannelsSetter()
 {
-    paramsSetterMap_[Tag::AUDIO_OUTPUT_CHANNELS] = [this](const ValueType &para) {
-        FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<uint32_t>(para), Status::ERROR_MISMATCHED_TYPE,
-                             "channels type should be uint32_t");
+    paramsSetterMap_[Tag::AUDIO_OUTPUT_CHANNELS] = [this](const ValueType& para) {
+        FALSE_RETURN_V_MSG_E(
+            Any::IsSameTypeWith<uint32_t>(para), Status::ERROR_MISMATCHED_TYPE, "channels type should be uint32_t");
         channels_ = Plugin::AnyCast<uint32_t>(para);
         MEDIA_LOG_I("Set outputChannels: " PUBLIC_LOG_U32, channels_);
-        FALSE_RETURN_V_MSG_E(AssignChannelNumIfSupported(channels_), Status::ERROR_INVALID_PARAMETER,
-                             "channel isn't supported");
+        FALSE_RETURN_V_MSG_E(
+            AssignChannelNumIfSupported(channels_), Status::ERROR_INVALID_PARAMETER, "channel isn't supported");
         return Status::OK;
     };
 }
 
 void AudioServerSinkPlugin::SetUpMediaBitRateSetter()
 {
-    paramsSetterMap_[Tag::MEDIA_BITRATE] = [this](const ValueType &para) {
-        FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<int64_t>(para), Status::ERROR_MISMATCHED_TYPE,
-            "bit rate type should be int64_t");
+    paramsSetterMap_[Tag::MEDIA_BITRATE] = [this](const ValueType& para) {
+        FALSE_RETURN_V_MSG_E(
+            Any::IsSameTypeWith<int64_t>(para), Status::ERROR_MISMATCHED_TYPE, "bit rate type should be int64_t");
         bitRate_ = Plugin::AnyCast<int64_t>(para);
         return Status::OK;
     };
 }
 void AudioServerSinkPlugin::SetUpAudioSampleFormatSetter()
 {
-    paramsSetterMap_[Tag::AUDIO_SAMPLE_FORMAT] = [this](const ValueType &para) {
+    paramsSetterMap_[Tag::AUDIO_SAMPLE_FORMAT] = [this](const ValueType& para) {
         FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<AudioSampleFormat>(para), Status::ERROR_MISMATCHED_TYPE,
             "AudioSampleFormat type should be AudioSampleFormat");
         FALSE_RETURN_V_MSG_E(AssignSampleFmtIfSupported(Plugin::AnyCast<AudioSampleFormat>(para)),
@@ -585,7 +581,7 @@ void AudioServerSinkPlugin::SetUpAudioSampleFormatSetter()
 }
 void AudioServerSinkPlugin::SetUpAudioOutputChannelLayoutSetter()
 {
-    paramsSetterMap_[Tag::AUDIO_OUTPUT_CHANNEL_LAYOUT] = [this](const ValueType &para) {
+    paramsSetterMap_[Tag::AUDIO_OUTPUT_CHANNEL_LAYOUT] = [this](const ValueType& para) {
         FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<AudioChannelLayout>(para), Status::ERROR_MISMATCHED_TYPE,
             "channel layout type should be AudioChannelLayout");
         channelLayout_ = Plugin::AnyCast<AudioChannelLayout>(para);
@@ -595,7 +591,7 @@ void AudioServerSinkPlugin::SetUpAudioOutputChannelLayoutSetter()
 }
 void AudioServerSinkPlugin::SetUpAudioSamplePerFrameSetter()
 {
-    paramsSetterMap_[Tag::AUDIO_SAMPLE_PER_FRAME] = [this](const ValueType &para) {
+    paramsSetterMap_[Tag::AUDIO_SAMPLE_PER_FRAME] = [this](const ValueType& para) {
         FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<uint32_t>(para), Status::ERROR_MISMATCHED_TYPE,
             "SAMPLE_PER_FRAME type should be uint32_t");
         samplesPerFrame_ = Plugin::AnyCast<uint32_t>(para);
@@ -604,54 +600,54 @@ void AudioServerSinkPlugin::SetUpAudioSamplePerFrameSetter()
 }
 void AudioServerSinkPlugin::SetUpBitsPerCodedSampleSetter()
 {
-    paramsSetterMap_[Tag::BITS_PER_CODED_SAMPLE] = [this](const ValueType &para) {
+    paramsSetterMap_[Tag::BITS_PER_CODED_SAMPLE] = [this](const ValueType& para) {
         FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<uint32_t>(para), Status::ERROR_MISMATCHED_TYPE,
-                             "BITS_PER_CODED_SAMPLE type should be uint32_t");
+            "BITS_PER_CODED_SAMPLE type should be uint32_t");
         bitsPerSample_ = Plugin::AnyCast<uint32_t>(para);
         return Status::OK;
     };
 }
 void AudioServerSinkPlugin::SetUpMediaSeekableSetter()
 {
-    paramsSetterMap_[Tag::MEDIA_SEEKABLE] = [this](const ValueType &para) {
+    paramsSetterMap_[Tag::MEDIA_SEEKABLE] = [this](const ValueType& para) {
         FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<Seekable>(para), Status::ERROR_MISMATCHED_TYPE,
-                             "MEDIA_SEEKABLE type should be Seekable");
+            "MEDIA_SEEKABLE type should be Seekable");
         seekable_ = Plugin::AnyCast<Plugin::Seekable>(para);
         return Status::OK;
     };
 }
 void AudioServerSinkPlugin::SetUpAppPidSetter()
 {
-    paramsSetterMap_[Tag::APP_PID] = [this](const ValueType &para) {
-        FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<int32_t>(para), Status::ERROR_MISMATCHED_TYPE,
-            "APP_PID type should be int32_t");
+    paramsSetterMap_[Tag::APP_PID] = [this](const ValueType& para) {
+        FALSE_RETURN_V_MSG_E(
+            Any::IsSameTypeWith<int32_t>(para), Status::ERROR_MISMATCHED_TYPE, "APP_PID type should be int32_t");
         appPid_ = Plugin::AnyCast<int32_t>(para);
         return Status::OK;
     };
 }
 void AudioServerSinkPlugin::SetUpAppUidSetter()
 {
-    paramsSetterMap_[Tag::APP_UID] = [this](const ValueType &para) {
-        FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<int32_t>(para), Status::ERROR_MISMATCHED_TYPE,
-            "APP_UID type should be int32_t");
+    paramsSetterMap_[Tag::APP_UID] = [this](const ValueType& para) {
+        FALSE_RETURN_V_MSG_E(
+            Any::IsSameTypeWith<int32_t>(para), Status::ERROR_MISMATCHED_TYPE, "APP_UID type should be int32_t");
         appUid_ = Plugin::AnyCast<int32_t>(para);
         return Status::OK;
     };
 }
 void AudioServerSinkPlugin::SetUpAudioRenderInfoSetter()
 {
-    paramsSetterMap_[Tag::AUDIO_RENDER_INFO] = [this](const ValueType &para) {
+    paramsSetterMap_[Tag::AUDIO_RENDER_INFO] = [this](const ValueType& para) {
         FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<AudioRenderInfo>(para), Status::ERROR_MISMATCHED_TYPE,
-                             "AUDIO_RENDER_INFO type should be AudioRenderInfo");
+            "AUDIO_RENDER_INFO type should be AudioRenderInfo");
         audioRenderInfo_ = Plugin::AnyCast<AudioRenderInfo>(para);
         return Status::OK;
     };
 }
 void AudioServerSinkPlugin::SetUpAudioInterruptModeSetter()
 {
-    paramsSetterMap_[Tag::AUDIO_INTERRUPT_MODE] = [this](const ValueType &para) {
+    paramsSetterMap_[Tag::AUDIO_INTERRUPT_MODE] = [this](const ValueType& para) {
         FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<AudioInterruptMode>(para), Status::ERROR_MISMATCHED_TYPE,
-                             "AUDIO_INTERRUPT_MODE type should be AudioInterruptMode");
+            "AUDIO_INTERRUPT_MODE type should be AudioInterruptMode");
         AudioInterruptMode2InterruptMode(Plugin::AnyCast<AudioInterruptMode>(para), audioInterruptMode_);
         SetInterruptMode(audioInterruptMode_);
         return Status::OK;
@@ -707,8 +703,8 @@ Status AudioServerSinkPlugin::Pause()
 {
     MEDIA_LOG_I("Pause entered.");
     OSAL::ScopedLock lock(renderMutex_);
-    if (audioRenderer_ && audioRenderer_->GetStatus() == OHOS::AudioStandard::RENDERER_RUNNING
-        && !audioRenderer_->Pause()) {
+    if (audioRenderer_ && audioRenderer_->GetStatus() == OHOS::AudioStandard::RENDERER_RUNNING &&
+        !audioRenderer_->Pause()) {
         MEDIA_LOG_E("audio renderer pause fail");
         return Status::ERROR_UNKNOWN;
     }
@@ -730,7 +726,7 @@ Status AudioServerSinkPlugin::Write(const std::shared_ptr<Buffer>& input)
     auto destBuffer = const_cast<uint8_t*>(srcBuffer);
     auto srcLength = mem->GetSize();
     auto destLength = srcLength;
-    if (needReformat_ && resample_ && srcLength >0) {
+    if (needReformat_ && resample_ && srcLength > 0) {
         FALSE_LOG(resample_->Convert(srcBuffer, srcLength, destBuffer, destLength) == Status::OK);
     }
     MEDIA_LOG_DD("write data size " PUBLIC_LOG_ZU, destLength);
@@ -780,10 +776,10 @@ Status AudioServerSinkPlugin::Drain()
     if (!audioRenderer_->Drain()) {
         uint64_t latency = 0;
         audioRenderer_->GetLatency(latency);
-        latency /= 1000; // 1000 cast into ms
+        latency /= 1000;    // 1000 cast into ms
         if (latency > 50) { // 50 latency too large
-            MEDIA_LOG_W("Drain failed and latency is too large, will sleep " PUBLIC_LOG_U64 " ms, aka. latency.",
-                        latency);
+            MEDIA_LOG_W(
+                "Drain failed and latency is too large, will sleep " PUBLIC_LOG_U64 " ms, aka. latency.", latency);
             OSAL::SleepFor(latency);
         }
     }
@@ -791,6 +787,6 @@ Status AudioServerSinkPlugin::Drain()
     return Status::OK;
 }
 } // namespace AuSrSinkPlugin
-} // Plugin
+} // namespace Plugin
 } // namespace Media
 } // namespace OHOS

@@ -25,40 +25,40 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    constexpr const char* DB_SUFFIX = ".db";
-    constexpr const char* STORE_ID = "Relational_Store_ID";
-    string g_testDir;
-    string g_dbDir;
-    const std::string NORMAL_CREATE_TABLE_SQL = "CREATE TABLE IF NOT EXISTS sync_data(" \
-        "key         BLOB NOT NULL UNIQUE," \
-        "value       BLOB," \
-        "timestamp   INT  NOT NULL," \
-        "flag        INT  NOT NULL," \
-        "device      BLOB," \
-        "ori_device  BLOB," \
-        "hash_key    BLOB PRIMARY KEY NOT NULL," \
-        "w_timestamp INT," \
-        "UNIQUE(device, ori_device));" \
-        "CREATE INDEX key_index ON sync_data (key, flag);";
+constexpr const char* DB_SUFFIX = ".db";
+constexpr const char* STORE_ID = "Relational_Store_ID";
+string g_testDir;
+string g_dbDir;
+const std::string NORMAL_CREATE_TABLE_SQL = "CREATE TABLE IF NOT EXISTS sync_data("
+                                            "key         BLOB NOT NULL UNIQUE,"
+                                            "value       BLOB,"
+                                            "timestamp   INT  NOT NULL,"
+                                            "flag        INT  NOT NULL,"
+                                            "device      BLOB,"
+                                            "ori_device  BLOB,"
+                                            "hash_key    BLOB PRIMARY KEY NOT NULL,"
+                                            "w_timestamp INT,"
+                                            "UNIQUE(device, ori_device));"
+                                            "CREATE INDEX key_index ON sync_data (key, flag);";
 
+const std::string MULTI_PRIMARI_KEY_SQL = "CREATE TABLE IF NOT EXISTS sync_data("
+                                          "key         BLOB NOT NULL UNIQUE,"
+                                          "value       BLOB,"
+                                          "timestamp   INT  NOT NULL,"
+                                          "flag        INT  NOT NULL,"
+                                          "device      BLOB,"
+                                          "ori_device  BLOB,"
+                                          "hash_key    BLOB NOT NULL,"
+                                          "w_timestamp INT,"
+                                          "PRIMARY KEY(hash_key, device)"
+                                          "UNIQUE(device, ori_device));"
+                                          "CREATE INDEX key_index ON sync_data (key, flag);";
 
-    const std::string MULTI_PRIMARI_KEY_SQL = "CREATE TABLE IF NOT EXISTS sync_data(" \
-        "key         BLOB NOT NULL UNIQUE," \
-        "value       BLOB," \
-        "timestamp   INT  NOT NULL," \
-        "flag        INT  NOT NULL," \
-        "device      BLOB," \
-        "ori_device  BLOB," \
-        "hash_key    BLOB NOT NULL," \
-        "w_timestamp INT," \
-        "PRIMARY KEY(hash_key, device)" \
-        "UNIQUE(device, ori_device));" \
-        "CREATE INDEX key_index ON sync_data (key, flag);";
+const std::string NO_PRIMARI_KEY_SQL = "CREATE TABLE IF NOT EXISTS t1 (a INT, b INT, c INT);";
 
-    const std::string NO_PRIMARI_KEY_SQL = "CREATE TABLE IF NOT EXISTS t1 (a INT, b INT, c INT);";
-
-    const std::string ASSET_AFFINITY_SQL = "CREATE TABLE IF NOT EXISTS t1 (a ASSET PRIMARY KEY, b ASSETS," \
-        "c asset, d assets, e aSSet, f AssEtS, g passet, h asset0, j assets1, k assetsq, m ass2et, n asusets);";
+const std::string ASSET_AFFINITY_SQL =
+    "CREATE TABLE IF NOT EXISTS t1 (a ASSET PRIMARY KEY, b ASSETS,"
+    "c asset, d assets, e aSSet, f AssEtS, g passet, h asset0, j assets1, k assetsq, m ass2et, n asusets);";
 
 class DistributedDBRelationalSchemaAnalysisTest : public testing::Test {
 public:
@@ -76,8 +76,7 @@ void DistributedDBRelationalSchemaAnalysisTest::SetUpTestCase(void)
     g_dbDir = g_testDir + "/";
 }
 
-void DistributedDBRelationalSchemaAnalysisTest::TearDownTestCase(void)
-{}
+void DistributedDBRelationalSchemaAnalysisTest::TearDownTestCase(void) {}
 
 void DistributedDBRelationalSchemaAnalysisTest::SetUp(void)
 {
@@ -92,11 +91,10 @@ void DistributedDBRelationalSchemaAnalysisTest::TearDown(void)
     return;
 }
 
-
 namespace {
-TableInfo AnalysisTable(const std::string &name, const std::string &sql)
+TableInfo AnalysisTable(const std::string& name, const std::string& sql)
 {
-    sqlite3 *db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
+    sqlite3* db = RelationalTestUtils::CreateDataBase(g_dbDir + STORE_ID + DB_SUFFIX);
     EXPECT_NE(db, nullptr);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, "PRAGMA journal_mode=WAL;"), SQLITE_OK);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, sql), SQLITE_OK);
@@ -107,7 +105,7 @@ TableInfo AnalysisTable(const std::string &name, const std::string &sql)
     EXPECT_EQ(sqlite3_close_v2(db), SQLITE_OK);
     return table;
 }
-}
+} // namespace
 
 /**
  * @tc.name: AnalysisTable001
@@ -115,7 +113,7 @@ TableInfo AnalysisTable(const std::string &name, const std::string &sql)
  * @tc.type: FUNC
  * @tc.require: AR000H2PKN
  * @tc.author: xulianhui
-  */
+ */
 HWTEST_F(DistributedDBRelationalSchemaAnalysisTest, AnalysisTable001, TestSize.Level1)
 {
     TableInfo table = AnalysisTable("sync_data", NORMAL_CREATE_TABLE_SQL);
@@ -128,7 +126,7 @@ HWTEST_F(DistributedDBRelationalSchemaAnalysisTest, AnalysisTable001, TestSize.L
  * @tc.type: FUNC
  * @tc.require: AR000H2PKN
  * @tc.author: xulianhui
-  */
+ */
 HWTEST_F(DistributedDBRelationalSchemaAnalysisTest, AnalysisTable002, TestSize.Level1)
 {
     TableInfo table = AnalysisTable("sync_data", MULTI_PRIMARI_KEY_SQL);
@@ -141,7 +139,7 @@ HWTEST_F(DistributedDBRelationalSchemaAnalysisTest, AnalysisTable002, TestSize.L
  * @tc.type: FUNC
  * @tc.require: AR000H2PKN
  * @tc.author: xulianhui
-  */
+ */
 HWTEST_F(DistributedDBRelationalSchemaAnalysisTest, AnalysisTable003, TestSize.Level1)
 {
     TableInfo table = AnalysisTable("t1", NO_PRIMARI_KEY_SQL);
@@ -154,7 +152,7 @@ HWTEST_F(DistributedDBRelationalSchemaAnalysisTest, AnalysisTable003, TestSize.L
  * @tc.type: FUNC
  * @tc.require: AR000H2PKN
  * @tc.author: xulianhui
-  */
+ */
 HWTEST_F(DistributedDBRelationalSchemaAnalysisTest, AnalysisTable004, TestSize.Level1)
 {
     TableInfo table = AnalysisTable("t1", "create table t1(a integer primary key autoincrement, b integer);");
@@ -185,7 +183,7 @@ HWTEST_F(DistributedDBRelationalSchemaAnalysisTest, AnalysisTable004, TestSize.L
  * @tc.type: FUNC
  * @tc.require:
  * @tc.author: zhangshijie
-  */
+ */
 HWTEST_F(DistributedDBRelationalSchemaAnalysisTest, AnalysisTable005, TestSize.Level1)
 {
     TableInfo table = AnalysisTable("t1", ASSET_AFFINITY_SQL);
@@ -193,8 +191,8 @@ HWTEST_F(DistributedDBRelationalSchemaAnalysisTest, AnalysisTable005, TestSize.L
     std::vector<FieldInfo> fieldInfos = table.GetFieldInfos();
     EXPECT_EQ(fieldInfos.size(), 12u); // 12 is column count
     int index = 1;
-    for (const auto &field : fieldInfos) {
-        if (index < 7) { // 7 is field index
+    for (const auto& field : fieldInfos) {
+        if (index < 7) {                                                       // 7 is field index
             EXPECT_EQ(field.GetStorageType(), StorageType::STORAGE_TYPE_BLOB); // asset and assets affinity blob
         } else {
             EXPECT_EQ(field.GetStorageType(), StorageType::STORAGE_TYPE_NULL); // asset and assets affinity blob
@@ -202,5 +200,5 @@ HWTEST_F(DistributedDBRelationalSchemaAnalysisTest, AnalysisTable005, TestSize.L
         index++;
     }
 }
-}
+} // namespace
 #endif // RELATIONAL_STORE

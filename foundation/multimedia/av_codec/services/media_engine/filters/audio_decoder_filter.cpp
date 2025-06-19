@@ -29,19 +29,19 @@ namespace Media {
 namespace Pipeline {
 using namespace MediaAVCodec;
 using namespace OHOS::Media::Plugins;
-static AutoRegisterFilter<AudioDecoderFilter> g_registerAudioDecoderFilter("builtin.player.audiodecoder",
-    FilterType::FILTERTYPE_ADEC, [](const std::string& name, const FilterType type) {
+static AutoRegisterFilter<AudioDecoderFilter> g_registerAudioDecoderFilter(
+    "builtin.player.audiodecoder", FilterType::FILTERTYPE_ADEC, [](const std::string& name, const FilterType type) {
         return std::make_shared<AudioDecoderFilter>(name, FilterType::FILTERTYPE_ADEC);
     });
 
 class AudioDecoderFilterLinkCallback : public FilterLinkCallback {
 public:
-    explicit AudioDecoderFilterLinkCallback(std::shared_ptr<AudioDecoderFilter> codecFilter)
-        : codecFilter_(codecFilter) {}
+    explicit AudioDecoderFilterLinkCallback(std::shared_ptr<AudioDecoderFilter> codecFilter) : codecFilter_(codecFilter)
+    {}
 
     ~AudioDecoderFilterLinkCallback() = default;
 
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &queue, std::shared_ptr<Meta> &meta) override
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta) override
     {
         if (auto codecFilter = codecFilter_.lock()) {
             codecFilter->OnLinkedResult(queue, meta);
@@ -50,7 +50,7 @@ public:
         }
     }
 
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta) override
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto codecFilter = codecFilter_.lock()) {
             codecFilter->OnUnlinkedResult(meta);
@@ -59,7 +59,7 @@ public:
         }
     }
 
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta) override
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto codecFilter = codecFilter_.lock()) {
             codecFilter->OnUpdatedResult(meta);
@@ -67,21 +67,21 @@ public:
             MEDIA_LOG_I_SHORT("invalid codecFilter");
         }
     }
+
 private:
     std::weak_ptr<AudioDecoderFilter> codecFilter_;
 };
 
 class CodecBrokerListener : public IBrokerListener {
 public:
-    explicit CodecBrokerListener(std::shared_ptr<AudioDecoderFilter> codecFilter)
-        : codecFilter_(codecFilter) {}
+    explicit CodecBrokerListener(std::shared_ptr<AudioDecoderFilter> codecFilter) : codecFilter_(codecFilter) {}
 
     sptr<IRemoteObject> AsObject() override
     {
         return nullptr;
     }
 
-    void OnBufferFilled(std::shared_ptr<AVBuffer> &avBuffer) override
+    void OnBufferFilled(std::shared_ptr<AVBuffer>& avBuffer) override
     {
         if (auto codecFilter = codecFilter_.lock()) {
             codecFilter->OnBufferFilled(avBuffer);
@@ -94,7 +94,7 @@ private:
     std::weak_ptr<AudioDecoderFilter> codecFilter_;
 };
 
-AudioDecoderFilter::AudioDecoderFilter(std::string name, FilterType type): Filter(name, type)
+AudioDecoderFilter::AudioDecoderFilter(std::string name, FilterType type) : Filter(name, type)
 {
     filterType_ = type;
     MEDIA_LOG_I_SHORT("audio decoder filter create");
@@ -106,8 +106,8 @@ AudioDecoderFilter::~AudioDecoderFilter()
     MEDIA_LOG_I_SHORT("audio decoder filter destroy");
 }
 
-void AudioDecoderFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
-    const std::shared_ptr<FilterCallback> &callback)
+void AudioDecoderFilter::Init(
+    const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback)
 {
     MEDIA_LOG_I_SHORT("AudioDecoderFilter::Init.");
     eventReceiver_ = receiver;
@@ -121,12 +121,12 @@ Status AudioDecoderFilter::DoPrepare()
     switch (filterType_) {
         case FilterType::FILTERTYPE_AENC:
             MEDIA_LOG_I_SHORT("AudioDecoderFilter::FILTERTYPE_AENC.");
-            filterCallback_->OnCallback(shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED,
-                StreamType::STREAMTYPE_ENCODED_AUDIO);
+            filterCallback_->OnCallback(
+                shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED, StreamType::STREAMTYPE_ENCODED_AUDIO);
             break;
         case FilterType::FILTERTYPE_ADEC:
-            filterCallback_->OnCallback(shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED,
-                StreamType::STREAMTYPE_RAW_AUDIO);
+            filterCallback_->OnCallback(
+                shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED, StreamType::STREAMTYPE_RAW_AUDIO);
             break;
         default:
             break;
@@ -196,18 +196,18 @@ Status AudioDecoderFilter::DoRelease()
     return (Status)mediaCodec_->Release();
 }
 
-void AudioDecoderFilter::SetParameter(const std::shared_ptr<Meta> &parameter)
+void AudioDecoderFilter::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_E_SHORT("AudioDecoderFilter::SetParameter.");
     mediaCodec_->SetParameter(parameter);
 }
 
-void AudioDecoderFilter::GetParameter(std::shared_ptr<Meta> &parameter)
+void AudioDecoderFilter::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     mediaCodec_->GetOutputFormat(parameter);
 }
 
-Status AudioDecoderFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status AudioDecoderFilter::LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_E_SHORT("AudioDecoderFilter::LinkNext.");
     nextFilter_ = nextFilter;
@@ -217,12 +217,12 @@ Status AudioDecoderFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, S
     return nextFilter->OnLinked(outType, meta_, filterLinkCallback);
 }
 
-Status AudioDecoderFilter::UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status AudioDecoderFilter::UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     return Status::OK;
 }
 
-Status AudioDecoderFilter::UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status AudioDecoderFilter::UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     return Status::OK;
 }
@@ -235,7 +235,7 @@ Status AudioDecoderFilter::ChangePlugin(std::shared_ptr<Meta> meta)
     bool mimeGetRes = meta_->GetData(Tag::MIME_TYPE, mime);
     if (!mimeGetRes && eventReceiver_ != nullptr) {
         MEDIA_LOG_I_SHORT("AudioDecoderFilter cannot get mime");
-        eventReceiver_->OnEvent({"audioDecoder", EventType::EVENT_ERROR, MSERR_UNSUPPORT_AUD_DEC_TYPE});
+        eventReceiver_->OnEvent({ "audioDecoder", EventType::EVENT_ERROR, MSERR_UNSUPPORT_AUD_DEC_TYPE });
         return Status::ERROR_UNSUPPORTED_FORMAT;
     }
     meta->SetData(Tag::AUDIO_SAMPLE_FORMAT, Plugins::SAMPLE_S16LE);
@@ -247,8 +247,8 @@ FilterType AudioDecoderFilter::GetFilterType()
     return filterType_;
 }
 
-Status AudioDecoderFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status AudioDecoderFilter::OnLinked(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I_SHORT("AudioDecoderFilter::OnLinked.");
     onLinkedResultCallback_ = callback;
@@ -257,22 +257,22 @@ Status AudioDecoderFilter::OnLinked(StreamType inType, const std::shared_ptr<Met
     bool mimeGetRes = meta_->GetData(Tag::MIME_TYPE, mime);
     if (!mimeGetRes && eventReceiver_ != nullptr) {
         MEDIA_LOG_I_SHORT("AudioDecoderFilter cannot get mime");
-        eventReceiver_->OnEvent({"audioDecoder", EventType::EVENT_ERROR, MSERR_UNSUPPORT_AUD_DEC_TYPE});
+        eventReceiver_->OnEvent({ "audioDecoder", EventType::EVENT_ERROR, MSERR_UNSUPPORT_AUD_DEC_TYPE });
         return Status::ERROR_UNSUPPORTED_FORMAT;
     }
     meta->SetData(Tag::AUDIO_SAMPLE_FORMAT, Plugins::SAMPLE_S16LE);
     SetParameter(meta);
     mediaCodec_->Init(mime, false);
 
-    std::shared_ptr<AudioDecoderCallback> mediaCodecCallback
-        = std::make_shared<AudioDecoderCallback>(shared_from_this());
+    std::shared_ptr<AudioDecoderCallback> mediaCodecCallback =
+        std::make_shared<AudioDecoderCallback>(shared_from_this());
     mediaCodec_->SetCodecCallback(mediaCodecCallback);
 
     auto ret = mediaCodec_->Configure(meta);
     if (ret != (int32_t)Status::OK && ret != (int32_t)Status::ERROR_INVALID_STATE) {
         MEDIA_LOG_I_SHORT("AudioDecoderFilter unsupport format");
         if (eventReceiver_ != nullptr) {
-            eventReceiver_->OnEvent({"audioDecoder", EventType::EVENT_ERROR, MSERR_UNSUPPORT_AUD_DEC_TYPE});
+            eventReceiver_->OnEvent({ "audioDecoder", EventType::EVENT_ERROR, MSERR_UNSUPPORT_AUD_DEC_TYPE });
         }
         return Status::ERROR_UNSUPPORTED_FORMAT;
     }
@@ -283,8 +283,8 @@ Status AudioDecoderFilter::OnLinked(StreamType inType, const std::shared_ptr<Met
     return Status::OK;
 }
 
-Status AudioDecoderFilter::OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status AudioDecoderFilter::OnUpdated(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     return Status::OK;
 }
@@ -304,8 +304,8 @@ sptr<AVBufferQueueProducer> AudioDecoderFilter::GetInputBufferQueue()
     return inputBufferQueueProducer_;
 }
 
-Status AudioDecoderFilter::SetDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySessionProxy,
-    bool svp)
+Status AudioDecoderFilter::SetDecryptionConfig(
+    const sptr<DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp)
 {
     MEDIA_LOG_I_SHORT("AudioDecoderFilter SetDecryptionConfig enter.");
     if (keySessionProxy == nullptr) {
@@ -328,8 +328,8 @@ void AudioDecoderFilter::SetDumpFlag(bool isDump)
     }
 }
 
-void AudioDecoderFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue,
-    std::shared_ptr<Meta> &meta)
+void AudioDecoderFilter::OnLinkedResult(
+    const sptr<AVBufferQueueProducer>& outputBufferQueue, std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_E_SHORT("AudioDecoderFilter::OnLinkedResult.");
     FALSE_RETURN(mediaCodec_ != nullptr);
@@ -343,20 +343,20 @@ void AudioDecoderFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &outpu
     onLinkedResultCallback_->OnLinkedResult(inputBufferQueueProducer_, meta_);
 }
 
-void AudioDecoderFilter::OnUpdatedResult(std::shared_ptr<Meta> &meta)
+void AudioDecoderFilter::OnUpdatedResult(std::shared_ptr<Meta>& meta)
 {
     meta_ = meta;
 }
 
-void AudioDecoderFilter::OnUnlinkedResult(std::shared_ptr<Meta> &meta)
+void AudioDecoderFilter::OnUnlinkedResult(std::shared_ptr<Meta>& meta)
 {
     meta_ = meta;
 }
 
-void AudioDecoderFilter::OnBufferFilled(std::shared_ptr<AVBuffer> &inputBuffer)
+void AudioDecoderFilter::OnBufferFilled(std::shared_ptr<AVBuffer>& inputBuffer)
 {
-    MEDIA_LOG_D_SHORT("AudioDecoderFilter::OnBufferFilled. pts: %{public}" PRId64,
-            (inputBuffer == nullptr ? -1 : inputBuffer->pts_));
+    MEDIA_LOG_D_SHORT(
+        "AudioDecoderFilter::OnBufferFilled. pts: %{public}" PRId64, (inputBuffer == nullptr ? -1 : inputBuffer->pts_));
     FALSE_RETURN(inputBufferQueueProducer_ != nullptr);
     FALSE_RETURN(inputBuffer != nullptr);
     inputBufferQueueProducer_->ReturnBuffer(inputBuffer, true);
@@ -386,14 +386,14 @@ void AudioDecoderFilter::OnError(CodecErrorType errorType, int32_t errorCode)
     }
     switch (errorType) {
         case CodecErrorType::CODEC_DRM_DECRYTION_FAILED:
-            eventReceiver_->OnEvent({"audioDecoder", EventType::EVENT_ERROR, MSERR_DRM_VERIFICATION_FAILED});
+            eventReceiver_->OnEvent({ "audioDecoder", EventType::EVENT_ERROR, MSERR_DRM_VERIFICATION_FAILED });
             break;
         default:
             break;
     }
 }
 
-void AudioDecoderFilter::OnOutputBufferDone(const std::shared_ptr<AVBuffer> &outputBuffer)
+void AudioDecoderFilter::OnOutputBufferDone(const std::shared_ptr<AVBuffer>& outputBuffer)
 {
     (void)outputBuffer;
 }
@@ -418,10 +418,10 @@ void AudioDecoderCallback::OnError(CodecErrorType errorType, int32_t errorCode)
     }
 }
 
-void AudioDecoderCallback::OnOutputBufferDone(const std::shared_ptr<AVBuffer> &outputBuffer)
+void AudioDecoderCallback::OnOutputBufferDone(const std::shared_ptr<AVBuffer>& outputBuffer)
 {
     (void)outputBuffer;
 }
 } // namespace Pipeline
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS

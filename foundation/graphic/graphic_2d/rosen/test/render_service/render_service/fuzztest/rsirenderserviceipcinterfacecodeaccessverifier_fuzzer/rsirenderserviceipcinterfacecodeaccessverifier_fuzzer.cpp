@@ -55,7 +55,7 @@ bool RSIRenderServiceInterfaceCodeAccessVerifierFuzztest(const uint8_t* data, si
     DATA = data;
     g_size = size;
     g_pos = 0;
-    
+
     // get data
     uint32_t code = GetData<CodeUnderlyingType>();
 

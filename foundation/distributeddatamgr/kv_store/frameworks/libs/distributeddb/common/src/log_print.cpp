@@ -25,12 +25,12 @@
 #include "hilog/log.h"
 
 namespace DistributedDB {
-Logger *Logger::logHandler = nullptr;
+Logger* Logger::logHandler = nullptr;
 const std::string Logger::PRIVATE_TAG = "s{private}";
 
 class HiLogger : public Logger {
 public:
-    void Print(Level level, const std::string &tag, const std::string &msg) override
+    void Print(Level level, const std::string& tag, const std::string& msg) override
     {
         if (msg.empty()) {
             return;
@@ -63,10 +63,10 @@ public:
     }
 };
 
-Logger *Logger::GetInstance()
+Logger* Logger::GetInstance()
 {
     static std::mutex logInstanceLock;
-    static std::atomic<Logger *> logInstance = nullptr;
+    static std::atomic<Logger*> logInstance = nullptr;
     // For Double-Checked Locking, we need check logInstance twice
     if (logInstance == nullptr) {
         std::lock_guard<std::mutex> lock(logInstanceLock);
@@ -78,7 +78,7 @@ Logger *Logger::GetInstance()
     return logInstance;
 }
 
-void Logger::RegisterLogger(Logger *logger)
+void Logger::RegisterLogger(Logger* logger)
 {
     static std::mutex logHandlerLock;
     if (logger == nullptr) {
@@ -92,7 +92,7 @@ void Logger::RegisterLogger(Logger *logger)
     }
 }
 
-void Logger::Log(Level level, const std::string &tag, const char *func, int line, const char *format, ...)
+void Logger::Log(Level level, const std::string& tag, const char* func, int line, const char* format, ...)
 {
     (void)func;
     (void)line;
@@ -125,7 +125,7 @@ void Logger::Log(Level level, const std::string &tag, const char *func, int line
     }
 }
 
-void Logger::PreparePrivateLog(const char *format, std::string &outStrFormat)
+void Logger::PreparePrivateLog(const char* format, std::string& outStrFormat)
 {
     outStrFormat = format;
     std::string::size_type pos = outStrFormat.find(PRIVATE_TAG);

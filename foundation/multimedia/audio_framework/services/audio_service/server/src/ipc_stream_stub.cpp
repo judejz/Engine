@@ -24,7 +24,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-bool IpcStreamStub::CheckInterfaceToken(MessageParcel &data)
+bool IpcStreamStub::CheckInterfaceToken(MessageParcel& data)
 {
     static auto localDescriptor = IpcStream::GetDescriptor();
     auto remoteDescriptor = data.ReadInterfaceToken();
@@ -35,7 +35,7 @@ bool IpcStreamStub::CheckInterfaceToken(MessageParcel &data)
     return true;
 }
 
-int IpcStreamStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+int IpcStreamStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     if (!CheckInterfaceToken(data)) {
         return AUDIO_ERR;
@@ -48,7 +48,7 @@ int IpcStreamStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessagePa
     return (this->*funcList_[code])(data, reply);
 }
 
-int32_t IpcStreamStub::HandleRegisterStreamListener(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleRegisterStreamListener(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     if (object == nullptr) {
@@ -60,7 +60,7 @@ int32_t IpcStreamStub::HandleRegisterStreamListener(MessageParcel &data, Message
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleResolveBuffer(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleResolveBuffer(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     std::shared_ptr<OHAudioBuffer> buffer;
@@ -76,14 +76,14 @@ int32_t IpcStreamStub::HandleResolveBuffer(MessageParcel &data, MessageParcel &r
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleUpdatePosition(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleUpdatePosition(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(UpdatePosition());
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleGetAudioSessionID(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleGetAudioSessionID(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     uint32_t sessionId = 0;
@@ -93,41 +93,41 @@ int32_t IpcStreamStub::HandleGetAudioSessionID(MessageParcel &data, MessageParce
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleStart(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleStart(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Start());
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandlePause(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandlePause(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Pause());
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleStop(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleStop(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Stop());
     return AUDIO_OK;
 }
-int32_t IpcStreamStub::HandleRelease(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleRelease(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Release());
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleFlush(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleFlush(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Flush());
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleDrain(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleDrain(MessageParcel& data, MessageParcel& reply)
 {
     bool stopFlag = data.ReadBool();
     AUDIO_INFO_LOG("stopFlag:%{public}d", stopFlag);
@@ -135,7 +135,7 @@ int32_t IpcStreamStub::HandleDrain(MessageParcel &data, MessageParcel &reply)
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleUpdatePlaybackCaptureConfig(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleUpdatePlaybackCaptureConfig(MessageParcel& data, MessageParcel& reply)
 {
     AudioPlaybackCaptureConfig config;
     int32_t ret = ProcessConfig::ReadInnerCapConfigFromParcel(config, data);
@@ -146,7 +146,7 @@ int32_t IpcStreamStub::HandleUpdatePlaybackCaptureConfig(MessageParcel &data, Me
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleGetAudioTime(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleGetAudioTime(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     uint64_t framePos = 0;
@@ -157,7 +157,7 @@ int32_t IpcStreamStub::HandleGetAudioTime(MessageParcel &data, MessageParcel &re
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleGetAudioPosition(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleGetAudioPosition(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     uint64_t framePos = 0;
@@ -168,7 +168,7 @@ int32_t IpcStreamStub::HandleGetAudioPosition(MessageParcel &data, MessageParcel
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleGetLatency(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleGetLatency(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     uint64_t latency = 0;
@@ -178,7 +178,7 @@ int32_t IpcStreamStub::HandleGetLatency(MessageParcel &data, MessageParcel &repl
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleSetRate(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleSetRate(MessageParcel& data, MessageParcel& reply)
 {
     int32_t rate = data.ReadInt32();
     reply.WriteInt32(SetRate(rate));
@@ -186,7 +186,7 @@ int32_t IpcStreamStub::HandleSetRate(MessageParcel &data, MessageParcel &reply)
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleGetRate(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleGetRate(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     int32_t rate = -1;
@@ -196,7 +196,7 @@ int32_t IpcStreamStub::HandleGetRate(MessageParcel &data, MessageParcel &reply)
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleSetLowPowerVolume(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleSetLowPowerVolume(MessageParcel& data, MessageParcel& reply)
 {
     float lowPowerVolume = data.ReadFloat();
     reply.WriteInt32(SetLowPowerVolume(lowPowerVolume));
@@ -204,7 +204,7 @@ int32_t IpcStreamStub::HandleSetLowPowerVolume(MessageParcel &data, MessageParce
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleGetLowPowerVolume(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleGetLowPowerVolume(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     float lowPowerVolume = 0.0;
@@ -214,7 +214,7 @@ int32_t IpcStreamStub::HandleGetLowPowerVolume(MessageParcel &data, MessageParce
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleSetAudioEffectMode(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleSetAudioEffectMode(MessageParcel& data, MessageParcel& reply)
 {
     int32_t effectMode = data.ReadInt32();
     reply.WriteInt32(SetAudioEffectMode(effectMode));
@@ -222,7 +222,7 @@ int32_t IpcStreamStub::HandleSetAudioEffectMode(MessageParcel &data, MessageParc
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleGetAudioEffectMode(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleGetAudioEffectMode(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     int32_t effectMode = -1;
@@ -232,7 +232,7 @@ int32_t IpcStreamStub::HandleGetAudioEffectMode(MessageParcel &data, MessageParc
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleSetPrivacyType(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleSetPrivacyType(MessageParcel& data, MessageParcel& reply)
 {
     int32_t privacyType = data.ReadInt32();
     reply.WriteInt32(SetPrivacyType(privacyType));
@@ -240,7 +240,7 @@ int32_t IpcStreamStub::HandleSetPrivacyType(MessageParcel &data, MessageParcel &
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleGetPrivacyType(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleGetPrivacyType(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     int32_t privacyType = -1;
@@ -250,7 +250,7 @@ int32_t IpcStreamStub::HandleGetPrivacyType(MessageParcel &data, MessageParcel &
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleSetOffloadMode(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleSetOffloadMode(MessageParcel& data, MessageParcel& reply)
 {
     int32_t state = data.ReadInt32();
     bool isAppBack = data.ReadBool();
@@ -259,14 +259,14 @@ int32_t IpcStreamStub::HandleSetOffloadMode(MessageParcel &data, MessageParcel &
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleUnsetOffloadMode(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleUnsetOffloadMode(MessageParcel& data, MessageParcel& reply)
 {
     reply.WriteInt32(UnsetOffloadMode());
 
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleGetOffloadApproximatelyCacheTime(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleGetOffloadApproximatelyCacheTime(MessageParcel& data, MessageParcel& reply)
 {
     uint64_t timestamp = data.ReadUint64();
     uint64_t paWriteIndex = data.ReadUint64();
@@ -281,7 +281,7 @@ int32_t IpcStreamStub::HandleGetOffloadApproximatelyCacheTime(MessageParcel &dat
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleOffloadSetVolume(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleOffloadSetVolume(MessageParcel& data, MessageParcel& reply)
 {
     float volume = data.ReadFloat();
     reply.WriteInt32(OffloadSetVolume(volume));
@@ -289,7 +289,7 @@ int32_t IpcStreamStub::HandleOffloadSetVolume(MessageParcel &data, MessageParcel
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleUpdateSpatializationState(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleUpdateSpatializationState(MessageParcel& data, MessageParcel& reply)
 {
     bool spatializationEnabled = data.ReadBool();
     bool headTrackingEnabled = data.ReadBool();
@@ -297,14 +297,14 @@ int32_t IpcStreamStub::HandleUpdateSpatializationState(MessageParcel &data, Mess
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleGetStreamManagerType(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleGetStreamManagerType(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(GetStreamManagerType());
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleSetSilentModeAndMixWithOthers(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleSetSilentModeAndMixWithOthers(MessageParcel& data, MessageParcel& reply)
 {
     bool on = data.ReadBool();
     reply.WriteInt32(SetSilentModeAndMixWithOthers(on));
@@ -312,14 +312,14 @@ int32_t IpcStreamStub::HandleSetSilentModeAndMixWithOthers(MessageParcel &data, 
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleSetClientVolume(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleSetClientVolume(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(SetClientVolume());
     return AUDIO_OK;
 }
 
-int32_t IpcStreamStub::HandleRegisterThreadPriority(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamStub::HandleRegisterThreadPriority(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t tid = data.ReadUint32();
     std::string bundleName = data.ReadString();

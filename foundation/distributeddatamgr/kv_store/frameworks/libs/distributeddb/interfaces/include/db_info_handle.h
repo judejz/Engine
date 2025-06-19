@@ -30,8 +30,8 @@ public:
     virtual bool IsSupport() = 0;
     // check is need auto sync when remote db is open
     // return true if data has changed
-    virtual bool IsNeedAutoSync(const std::string &userId, const std::string &appId, const std::string &storeId,
-        const DeviceInfos &devInfo) = 0;
+    virtual bool IsNeedAutoSync(const std::string& userId, const std::string& appId, const std::string& storeId,
+        const DeviceInfos& devInfo) = 0;
 };
-}
+} // namespace DistributedDB
 #endif // DB_INFO_HANDLE_H

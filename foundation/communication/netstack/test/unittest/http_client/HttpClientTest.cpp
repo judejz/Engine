@@ -47,7 +47,7 @@ HWTEST_F(HttpClientTest, AddRequestInfoTest001, TestSize.Level1)
     std::string url = "http://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
     task->Start();
 

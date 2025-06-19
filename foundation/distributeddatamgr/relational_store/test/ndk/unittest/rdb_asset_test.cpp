@@ -47,12 +47,12 @@ public:
     static OH_Rdb_Config config_;
 };
 
-OH_Rdb_Store *assetTestRdbStore_;
+OH_Rdb_Store* assetTestRdbStore_;
 OH_Rdb_Config RdbNativeAssetTest::config_ = { 0 };
 void RdbNativeAssetTest::SetUpTestCase(void)
 {
     InitRdbConfig();
-    //0770表示文件拥有者及其所在群组成员有对该文件读写的权限
+    // 0770表示文件拥有者及其所在群组成员有对该文件读写的权限
     mkdir(config_.dataBaseDir, 0770);
     int errCode = 0;
     assetTestRdbStore_ = OH_Rdb_GetOrOpen(&config_, &errCode);
@@ -71,13 +71,9 @@ void RdbNativeAssetTest::TearDownTestCase(void)
     EXPECT_EQ(errCode, 0);
 }
 
-void RdbNativeAssetTest::SetUp(void)
-{
-}
+void RdbNativeAssetTest::SetUp(void) {}
 
-void RdbNativeAssetTest::TearDown(void)
-{
-}
+void RdbNativeAssetTest::TearDown(void) {}
 
 void RdbNativeAssetTest::CreateAssetTable()
 {
@@ -99,7 +95,7 @@ void RdbNativeAssetTest::CreateAssetTable()
  */
 HWTEST_F(RdbNativeAssetTest, Abnormal_testCase_of_asset_for_setName, TestSize.Level1)
 {
-    Data_Asset *asset = OH_Data_Asset_CreateOne();
+    Data_Asset* asset = OH_Data_Asset_CreateOne();
     int errCode = OH_Data_Asset_SetName(nullptr, nullptr);
     EXPECT_EQ(errCode, RDB_E_INVALID_ARGS);
     errCode = OH_Data_Asset_SetName(asset, nullptr);
@@ -121,7 +117,7 @@ HWTEST_F(RdbNativeAssetTest, Abnormal_testCase_of_asset_for_setName, TestSize.Le
  */
 HWTEST_F(RdbNativeAssetTest, Abnormal_testCase_of_asset_for_setUri, TestSize.Level1)
 {
-    Data_Asset *asset = OH_Data_Asset_CreateOne();
+    Data_Asset* asset = OH_Data_Asset_CreateOne();
     int errCode = OH_Data_Asset_SetUri(nullptr, nullptr);
     EXPECT_EQ(errCode, RDB_E_INVALID_ARGS);
     errCode = OH_Data_Asset_SetUri(asset, nullptr);
@@ -143,7 +139,7 @@ HWTEST_F(RdbNativeAssetTest, Abnormal_testCase_of_asset_for_setUri, TestSize.Lev
  */
 HWTEST_F(RdbNativeAssetTest, Abnormal_testCase_of_asset_for_setPath, TestSize.Level1)
 {
-    Data_Asset *asset = OH_Data_Asset_CreateOne();
+    Data_Asset* asset = OH_Data_Asset_CreateOne();
     int errCode = OH_Data_Asset_SetPath(nullptr, nullptr);
     EXPECT_EQ(errCode, RDB_E_INVALID_ARGS);
     errCode = OH_Data_Asset_SetPath(asset, nullptr);
@@ -185,7 +181,7 @@ HWTEST_F(RdbNativeAssetTest, Abnormal_testCase_for_setCreateTime_setModifyTime_s
  */
 HWTEST_F(RdbNativeAssetTest, Abnormal_testCase_of_asset_for_getName, TestSize.Level1)
 {
-    Data_Asset *asset = OH_Data_Asset_CreateOne();
+    Data_Asset* asset = OH_Data_Asset_CreateOne();
     int errCode = OH_Data_Asset_SetName(asset, "name");
     EXPECT_EQ(errCode, RDB_OK);
     char name[10] = "";
@@ -211,7 +207,7 @@ HWTEST_F(RdbNativeAssetTest, Abnormal_testCase_of_asset_for_getName, TestSize.Le
  */
 HWTEST_F(RdbNativeAssetTest, Abnormal_testCase_of_asset_for_getUri, TestSize.Level1)
 {
-    Data_Asset *asset = OH_Data_Asset_CreateOne();
+    Data_Asset* asset = OH_Data_Asset_CreateOne();
     int errCode = OH_Data_Asset_SetUri(asset, "uri");
     EXPECT_EQ(errCode, RDB_OK);
     char uri[10] = "";
@@ -237,7 +233,7 @@ HWTEST_F(RdbNativeAssetTest, Abnormal_testCase_of_asset_for_getUri, TestSize.Lev
  */
 HWTEST_F(RdbNativeAssetTest, Abnormal_testCase_of_asset_for_getPath, TestSize.Level1)
 {
-    Data_Asset *asset = OH_Data_Asset_CreateOne();
+    Data_Asset* asset = OH_Data_Asset_CreateOne();
     int errCode = OH_Data_Asset_SetPath(asset, "path");
     EXPECT_EQ(errCode, RDB_OK);
     char path[10] = "";

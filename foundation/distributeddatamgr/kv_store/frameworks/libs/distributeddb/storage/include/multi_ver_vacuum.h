@@ -46,7 +46,7 @@ struct VacuumTaskContext {
     bool immediatelyRelaunchable = true;
     uint64_t runWaitOrder = 0;
     uint64_t pauseNeedCount = 0;
-    MultiVerVacuumExecutor *databaseHandle = nullptr;
+    MultiVerVacuumExecutor* databaseHandle = nullptr;
     // Information to conduct the vacuum task and record the progress.
     // When in RUN_NING, PAUSE_WAIT, ABORT_WAIT status, no other thread except the only one background task thread
     // will access and change these field, so there is no concurrency risk accessing and changing it without a lock.
@@ -68,66 +68,67 @@ public:
     DISABLE_COPY_ASSIGN_MOVE(MultiVerVacuum);
 
     // Call it when database firstly open
-    int Launch(const std::string &dbIdentifier, MultiVerVacuumExecutor *dbHandle);
+    int Launch(const std::string& dbIdentifier, MultiVerVacuumExecutor* dbHandle);
 
     // Call it before database do write operation, it may block for a while if task is running
     // It is guaranteed that no write transaction of this database will be used by vacuum after pause return
-    int Pause(const std::string &dbIdentifier);
+    int Pause(const std::string& dbIdentifier);
 
     // Call it after database do write operation, and write transaction of this database may be used by vacuum.
     // If autoRelaunchOnce true, the task will relaunch itself when finish, set false will not override previous true
-    int Continue(const std::string &dbIdentifier, bool autoRelaunchOnce);
+    int Continue(const std::string& dbIdentifier, bool autoRelaunchOnce);
 
     // Call it when database is about to close, it may block for a while if task is running
-    int Abort(const std::string &dbIdentifier);
+    int Abort(const std::string& dbIdentifier);
 
     // Call it when observer_callback done or release an snapshot, to relaunch with some newer vacuumable commits
-    int AutoRelaunchOnce(const std::string &dbIdentifier);
+    int AutoRelaunchOnce(const std::string& dbIdentifier);
 
-    int QueryStatus(const std::string &dbIdentifier, VacuumTaskStatus &outStatus) const;
+    int QueryStatus(const std::string& dbIdentifier, VacuumTaskStatus& outStatus) const;
 
     MultiVerVacuum() = default;
     ~MultiVerVacuum();
+
 private:
     void VacuumTaskExecutor();
-    void ExecuteSpecificVacuumTask(VacuumTaskContext &inTask);
+    void ExecuteSpecificVacuumTask(VacuumTaskContext& inTask);
 
-    int DealWithLeftBranchCommit(VacuumTaskContext &inTask);
-    int DealWithLeftBranchVacuumNeedRecord(VacuumTaskContext &inTask);
-    int DealWithLeftBranchShadowRecord(VacuumTaskContext &inTask);
-    int DealWithRightBranchCommit(VacuumTaskContext &inTask);
-    int DealWithRightBranchVacuumNeedRecord(VacuumTaskContext &inTask);
+    int DealWithLeftBranchCommit(VacuumTaskContext& inTask);
+    int DealWithLeftBranchVacuumNeedRecord(VacuumTaskContext& inTask);
+    int DealWithLeftBranchShadowRecord(VacuumTaskContext& inTask);
+    int DealWithRightBranchCommit(VacuumTaskContext& inTask);
+    int DealWithRightBranchVacuumNeedRecord(VacuumTaskContext& inTask);
 
     // Reducing duplicated code by merging similar code procedure of "DealLeftCommit" and "DealRightCommit"
-    int DoDealCommitOfLeftOrRight(VacuumTaskContext &inTask, std::list<MultiVerCommitInfo> &commitList, bool isLeft);
+    int DoDealCommitOfLeftOrRight(VacuumTaskContext& inTask, std::list<MultiVerCommitInfo>& commitList, bool isLeft);
 
     // Reducing duplicated code by merging similar code procedure of "DealLeftShadow" and "DealRightVacuumNeed"
-    int DoDeleteRecordOfLeftShadowOrRightVacuumNeed(VacuumTaskContext &inTask,
-        std::list<MultiVerRecordInfo> &recordList);
+    int DoDeleteRecordOfLeftShadowOrRightVacuumNeed(
+        VacuumTaskContext& inTask, std::list<MultiVerRecordInfo>& recordList);
 
     // Only for reducing duplicated code
-    void DoRollBackAndFinish(VacuumTaskContext &inTask);
-    int DoCommitAndQuitIfWaitStatusObserved(VacuumTaskContext &inTask); // Return E_OK continue otherwise quit
+    void DoRollBackAndFinish(VacuumTaskContext& inTask);
+    int DoCommitAndQuitIfWaitStatusObserved(VacuumTaskContext& inTask); // Return E_OK continue otherwise quit
 
     // Call this immediately before changing the database
-    int StartTransactionIfNotYet(VacuumTaskContext &inTask);
+    int StartTransactionIfNotYet(VacuumTaskContext& inTask);
 
     // Call this immediately before normally quit
-    int CommitTransactionIfNeed(VacuumTaskContext &inTask);
+    int CommitTransactionIfNeed(VacuumTaskContext& inTask);
 
     // Call this immediately before abnormally quit, return void since already in abnormal.
-    void RollBackTransactionIfNeed(VacuumTaskContext &inTask);
+    void RollBackTransactionIfNeed(VacuumTaskContext& inTask);
 
     // All these following functions should be protected by the vacuumTaskMutex_ when called
-    void FinishVaccumTask(VacuumTaskContext &inTask);
-    void RelaunchVacuumTask(VacuumTaskContext &inTask);
-    void AbortVacuumTask(VacuumTaskContext &inTask);
-    void ResetNodeAndRecordContextInfo(VacuumTaskContext &inTask);
-    int SearchVacuumTaskToExecute(std::string &outDbIdentifier);
+    void FinishVaccumTask(VacuumTaskContext& inTask);
+    void RelaunchVacuumTask(VacuumTaskContext& inTask);
+    void AbortVacuumTask(VacuumTaskContext& inTask);
+    void ResetNodeAndRecordContextInfo(VacuumTaskContext& inTask);
+    int SearchVacuumTaskToExecute(std::string& outDbIdentifier);
     void ActivateBackgroundVacuumTaskExecution();
-    void IncPauseNeedCount(VacuumTaskContext &inTask);
-    void DecPauseNeedCount(VacuumTaskContext &inTask);
-    bool IsPauseNotNeed(VacuumTaskContext &inTask);
+    void IncPauseNeedCount(VacuumTaskContext& inTask);
+    void DecPauseNeedCount(VacuumTaskContext& inTask);
+    bool IsPauseNotNeed(VacuumTaskContext& inTask);
 
     static std::atomic<bool> enabled_;
 

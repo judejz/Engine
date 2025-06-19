@@ -28,9 +28,9 @@ namespace Media {
 namespace Plugin {
 namespace CodecAdapter {
 struct PortInfo {
-    uint32_t bufferCount{};
-    uint32_t bufferSize{};
-    bool enabled{false};
+    uint32_t bufferCount {};
+    uint32_t bufferSize {};
+    bool enabled { false };
 };
 
 class CodecPort {
@@ -39,8 +39,9 @@ public:
     ~CodecPort() = default;
     Status Config(Meta& meta);
     Status QueryParam(PortInfo& portInfo);
+
 private:
-    CodecComponentType* codecComp_ {nullptr};
+    CodecComponentType* codecComp_ { nullptr };
     OMX_PARAM_PORTDEFINITIONTYPE portDef_ {};
     CompVerInfo verInfo_ {};
 };

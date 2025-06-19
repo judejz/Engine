@@ -25,11 +25,11 @@
 namespace OHOS {
 namespace AudioStandard {
 #if (defined(__aarch64__) || defined(__x86_64__))
-const char *DOWN_MIXER_FILE_NAME = "/system/lib64/libaudio_downmixer_mcr.z.so";
+const char* DOWN_MIXER_FILE_NAME = "/system/lib64/libaudio_downmixer_mcr.z.so";
 #else
-const char *DOWN_MIXER_FILE_NAME = "/system/lib/libaudio_downmixer_mcr.z.so";
+const char* DOWN_MIXER_FILE_NAME = "/system/lib/libaudio_downmixer_mcr.z.so";
 #endif
-const char *DOWN_MIX_FUNC_NAME = "AudioMcrMixerClassCreate";
+const char* DOWN_MIX_FUNC_NAME = "AudioMcrMixerClassCreate";
 
 AudioDownMixStereo::AudioDownMixStereo() : handle_(nullptr), mixer_(nullptr)
 {
@@ -42,8 +42,8 @@ AudioDownMixStereo::AudioDownMixStereo() : handle_(nullptr), mixer_(nullptr)
         AUDIO_ERR_LOG("dlopen failed check so file exists");
         return;
     }
-    AudioMcrMixerClassCreateFunc *createMixerFunc =
-        reinterpret_cast<AudioMcrMixerClassCreateFunc *>(dlsym(handle_, DOWN_MIX_FUNC_NAME));
+    AudioMcrMixerClassCreateFunc* createMixerFunc =
+        reinterpret_cast<AudioMcrMixerClassCreateFunc*>(dlsym(handle_, DOWN_MIX_FUNC_NAME));
     if (!createMixerFunc) {
         AUDIO_ERR_LOG("dlsym failed.check so has this function.");
         return;
@@ -77,7 +77,7 @@ int32_t AudioDownMixStereo::InitMixer(AudioChannelLayout mode, int32_t channels)
     return SUCCESS;
 }
 
-int32_t AudioDownMixStereo::Apply(const int32_t &frameLength, float *input, float *output)
+int32_t AudioDownMixStereo::Apply(const int32_t& frameLength, float* input, float* output)
 {
     if (!mixer_) {
         AUDIO_ERR_LOG("mixer is nullptr.");

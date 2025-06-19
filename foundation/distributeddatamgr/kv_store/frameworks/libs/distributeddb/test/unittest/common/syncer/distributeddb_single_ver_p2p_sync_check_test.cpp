@@ -31,39 +31,39 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    const string STORE_ID = "kv_stroe_sync_check_test";
-    const std::string DEVICE_B = "deviceB";
-    const std::string DEVICE_C = "deviceC";
-    const int LOCAL_WATER_MARK_NOT_INIT = 0xaa;
-    const int EIGHT_HUNDRED = 800;
-    const int NORMAL_SYNC_SEND_REQUEST_CNT = 3;
-    const int TWO_CNT = 2;
-    const int SLEEP_MILLISECONDS = 500;
-    const int TEN_SECONDS = 10;
-    const int THREE_HUNDRED = 300;
-    const int WAIT_30_SECONDS = 30000;
-    const int WAIT_40_SECONDS = 40000;
-    const int TIMEOUT_6_SECONDS = 6000;
+string g_testDir;
+const string STORE_ID = "kv_stroe_sync_check_test";
+const std::string DEVICE_B = "deviceB";
+const std::string DEVICE_C = "deviceC";
+const int LOCAL_WATER_MARK_NOT_INIT = 0xaa;
+const int EIGHT_HUNDRED = 800;
+const int NORMAL_SYNC_SEND_REQUEST_CNT = 3;
+const int TWO_CNT = 2;
+const int SLEEP_MILLISECONDS = 500;
+const int TEN_SECONDS = 10;
+const int THREE_HUNDRED = 300;
+const int WAIT_30_SECONDS = 30000;
+const int WAIT_40_SECONDS = 40000;
+const int TIMEOUT_6_SECONDS = 6000;
 
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreConfig g_config;
-    DistributedDBToolsUnitTest g_tool;
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate* g_kvDelegatePtr = nullptr;
-    VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
-    KvVirtualDevice* g_deviceB = nullptr;
-    KvVirtualDevice* g_deviceC = nullptr;
-    VirtualSingleVerSyncDBInterface *g_syncInterfaceB = nullptr;
-    VirtualSingleVerSyncDBInterface *g_syncInterfaceC = nullptr;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreConfig g_config;
+DistributedDBToolsUnitTest g_tool;
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvDelegatePtr = nullptr;
+VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
+KvVirtualDevice* g_deviceB = nullptr;
+KvVirtualDevice* g_deviceC = nullptr;
+VirtualSingleVerSyncDBInterface* g_syncInterfaceB = nullptr;
+VirtualSingleVerSyncDBInterface* g_syncInterfaceC = nullptr;
 
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
 #ifndef LOW_LEVEL_MEM_DEV
-    const int KEY_LEN = 20; // 20 Bytes
-    const int VALUE_LEN = 4 * 1024 * 1024; // 4MB
-    const int ENTRY_NUM = 2; // 16 entries
+const int KEY_LEN = 20;                // 20 Bytes
+const int VALUE_LEN = 4 * 1024 * 1024; // 4MB
+const int ENTRY_NUM = 2;               // 16 entries
 #endif
 
 class DistributedDBSingleVerP2PSyncCheckTest : public testing::Test {
@@ -184,14 +184,14 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck001, TestSize.Lev
     /**
      * @tc.steps: step1. deviceA put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     status = g_kvDelegatePtr->Put(key, value);
     ASSERT_TRUE(status == OK);
 
     ASSERT_TRUE(g_syncInterfaceB != nullptr);
     ASSERT_TRUE(g_syncInterfaceC != nullptr);
-    SecurityOption secOption{SecurityLabel::S4, SecurityFlag::ECE};
+    SecurityOption secOption { SecurityLabel::S4, SecurityFlag::ECE };
     g_syncInterfaceB->SetSecurityOption(secOption);
     g_syncInterfaceC->SetSecurityOption(secOption);
 
@@ -204,7 +204,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck001, TestSize.Lev
     ASSERT_TRUE(status == OK);
 
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == SECURITY_OPTION_CHECK_ERROR);
     }
@@ -232,13 +232,13 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck002, TestSize.Lev
     /**
      * @tc.steps: step1. deviceA put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     status = g_kvDelegatePtr->Put(key, value);
     ASSERT_TRUE(status == OK);
 
     ASSERT_TRUE(g_syncInterfaceC != nullptr);
-    SecurityOption secOption{SecurityLabel::S4, SecurityFlag::ECE};
+    SecurityOption secOption { SecurityLabel::S4, SecurityFlag::ECE };
     g_syncInterfaceC->SetSecurityOption(secOption);
     secOption.securityLabel = SecurityLabel::S3;
     secOption.securityFlag = SecurityFlag::SECE;
@@ -253,7 +253,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck002, TestSize.Lev
     ASSERT_TRUE(status == OK);
 
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         if (pair.first == DEVICE_B) {
             EXPECT_TRUE(pair.second == OK);
@@ -279,17 +279,13 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck003, TestSize.Lev
 {
     auto adapter = std::make_shared<ProcessSystemApiAdapterImpl>();
     RuntimeContext::GetInstance()->SetProcessSystemApiAdapter(adapter);
-    adapter->ForkCheckDeviceSecurityAbility([](const std::string &, const SecurityOption &) {
-        return false;
-    });
+    adapter->ForkCheckDeviceSecurityAbility([](const std::string&, const SecurityOption&) { return false; });
     /**
      * @tc.steps: step1. record packet
      * @tc.expected: step1. sync should failed in source.
      */
     std::atomic<int> messageCount = 0;
-    g_communicatorAggregator->RegOnDispatch([&messageCount](const std::string &, Message *) {
-        messageCount++;
-    });
+    g_communicatorAggregator->RegOnDispatch([&messageCount](const std::string&, Message*) { messageCount++; });
     /**
      * @tc.steps: step2. deviceA call sync and wait
      * @tc.expected: step2. sync should return SECURITY_OPTION_CHECK_ERROR.
@@ -301,7 +297,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck003, TestSize.Lev
     status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PUSH_ONLY, result);
     EXPECT_EQ(status, OK);
     EXPECT_EQ(messageCount, 4); // 4 = 2 time sync + 2 ability sync
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == SECURITY_OPTION_CHECK_ERROR);
     }
@@ -329,23 +325,19 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck004, TestSize.Lev
 
     auto adapter = std::make_shared<ProcessSystemApiAdapterImpl>();
     RuntimeContext::GetInstance()->SetProcessSystemApiAdapter(adapter);
-    adapter->ForkCheckDeviceSecurityAbility([](const std::string &, const SecurityOption &) {
-        return false;
-    });
-    adapter->ForkGetSecurityOption([](const std::string &, SecurityOption &securityOption) {
+    adapter->ForkCheckDeviceSecurityAbility([](const std::string&, const SecurityOption&) { return false; });
+    adapter->ForkGetSecurityOption([](const std::string&, SecurityOption& securityOption) {
         securityOption.securityLabel = NOT_SET;
         return OK;
     });
-    g_syncInterfaceB->ForkGetSecurityOption([](SecurityOption &) {
-        return -E_NOT_SUPPORT;
-    });
+    g_syncInterfaceB->ForkGetSecurityOption([](SecurityOption&) { return -E_NOT_SUPPORT; });
 
     std::vector<std::string> devices;
     devices.push_back(g_deviceB->GetDeviceId());
     std::map<std::string, DBStatus> result;
     DBStatus status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PUSH_PULL, result);
     EXPECT_EQ(status, OK);
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -366,11 +358,11 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck005, TestSize.Lev
 {
     auto adapter = std::make_shared<ProcessSystemApiAdapterImpl>();
     RuntimeContext::GetInstance()->SetProcessSystemApiAdapter(adapter);
-    g_syncInterfaceB->ForkGetSecurityOption([](SecurityOption &option) {
+    g_syncInterfaceB->ForkGetSecurityOption([](SecurityOption& option) {
         option.securityLabel = NOT_SET;
         return E_OK;
     });
-    adapter->ForkGetSecurityOption([](const std::string &, SecurityOption &securityOption) {
+    adapter->ForkGetSecurityOption([](const std::string&, SecurityOption& securityOption) {
         securityOption.securityLabel = NOT_SET;
         return OK;
     });
@@ -380,7 +372,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck005, TestSize.Lev
     std::map<std::string, DBStatus> result;
     DBStatus status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PULL_ONLY, result);
     EXPECT_EQ(status, OK);
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == SECURITY_OPTION_CHECK_ERROR);
     }
@@ -410,14 +402,12 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck006, TestSize.Lev
 
     auto adapter = std::make_shared<ProcessSystemApiAdapterImpl>();
     RuntimeContext::GetInstance()->SetProcessSystemApiAdapter(adapter);
-    adapter->ForkCheckDeviceSecurityAbility([](const std::string &, const SecurityOption &) {
-        return true;
-    });
-    adapter->ForkGetSecurityOption([](const std::string &, SecurityOption &securityOption) {
+    adapter->ForkCheckDeviceSecurityAbility([](const std::string&, const SecurityOption&) { return true; });
+    adapter->ForkGetSecurityOption([](const std::string&, SecurityOption& securityOption) {
         securityOption.securityLabel = S1;
         return OK;
     });
-    g_syncInterfaceB->ForkGetSecurityOption([](SecurityOption &option) {
+    g_syncInterfaceB->ForkGetSecurityOption([](SecurityOption& option) {
         option.securityLabel = SecurityLabel::S0;
         return E_OK;
     });
@@ -427,7 +417,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck006, TestSize.Lev
     std::map<std::string, DBStatus> result;
     DBStatus status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PULL_ONLY, result);
     EXPECT_EQ(status, OK);
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -451,7 +441,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck007, TestSize.Lev
      */
     auto adapter = std::make_shared<ProcessSystemApiAdapterImpl>();
     RuntimeContext::GetInstance()->SetProcessSystemApiAdapter(adapter);
-    adapter->ForkCheckDeviceSecurityAbility([](const std::string &, const SecurityOption &option) {
+    adapter->ForkCheckDeviceSecurityAbility([](const std::string&, const SecurityOption& option) {
         EXPECT_EQ(option.securityLabel, SecurityLabel::S3);
         EXPECT_EQ(option.securityFlag, SecurityFlag::SECE);
         return true;
@@ -467,7 +457,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck007, TestSize.Lev
     auto status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PUSH_ONLY, result);
     ASSERT_TRUE(status == OK);
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -486,13 +476,13 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck008, TestSize.Lev
     auto adapter = std::make_shared<ProcessSystemApiAdapterImpl>();
     RuntimeContext::GetInstance()->SetProcessSystemApiAdapter(adapter);
     auto deviceB = g_deviceB->GetDeviceId();
-    adapter->ForkCheckDeviceSecurityAbility([deviceB](const std::string &dev, const SecurityOption &) {
+    adapter->ForkCheckDeviceSecurityAbility([deviceB](const std::string& dev, const SecurityOption&) {
         if (dev != "real_device") {
             return true;
         }
         return false;
     });
-    g_syncInterfaceB->ForkGetSecurityOption([](SecurityOption &option) {
+    g_syncInterfaceB->ForkGetSecurityOption([](SecurityOption& option) {
         option.securityLabel = SecurityLabel::S3;
         option.securityFlag = SecurityFlag::SECE;
         return E_OK;
@@ -503,7 +493,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SecOptionCheck008, TestSize.Lev
     std::map<std::string, DBStatus> result;
     DBStatus status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PULL_ONLY, result);
     EXPECT_EQ(status, OK);
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_EQ(pair.second, SECURITY_OPTION_CHECK_ERROR);
     }
@@ -534,7 +524,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, BigDataSync001, TestSize.Level1
     std::vector<Entry> entries;
     std::vector<Key> keys;
     DistributedDBUnitTest::GenerateRecords(ENTRY_NUM, entries, keys, KEY_LEN, VALUE_LEN);
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         status = g_kvDelegatePtr->Put(entry.key, entry.value);
         ASSERT_TRUE(status == OK);
     }
@@ -551,12 +541,12 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, BigDataSync001, TestSize.Level1
      * @tc.expected: step2. onComplete should be called, DeviceB,C have {k1,v1}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
     VirtualDataItem item;
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         item.value.clear();
         g_deviceB->GetData(entry.key, item);
         EXPECT_TRUE(item.value == entry.value);
@@ -607,11 +597,11 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, BigDataSync002, TestSize.Level1
      * @tc.expected: step3. onComplete should be called, DeviceA have all bigData
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         Value value;
         EXPECT_EQ(g_kvDelegatePtr->Get(entry.key, value), OK);
         EXPECT_EQ(value, entry.value);
@@ -663,7 +653,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, BigDataSync003, TestSize.Level1
      * deviceB and deviceC has deviceA data
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -675,12 +665,12 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, BigDataSync003, TestSize.Level1
         EXPECT_EQ(value, entries[i].value);
 
         if (i % 3 == 2) { // 2 5 8 11 14 for device A
-        item.value.clear();
-        g_deviceB->GetData(entries[i].key, item);
-        EXPECT_TRUE(item.value == entries[i].value);
-        item.value.clear();
-        g_deviceC->GetData(entries[i].key, item);
-        EXPECT_TRUE(item.value == entries[i].value);
+            item.value.clear();
+            g_deviceB->GetData(entries[i].key, item);
+            EXPECT_TRUE(item.value == entries[i].value);
+            item.value.clear();
+            g_deviceC->GetData(entries[i].key, item);
+            EXPECT_TRUE(item.value == entries[i].value);
         }
     }
 }
@@ -703,11 +693,11 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, PushFinishedNotify001, TestSize
      * @tc.expected: step1. set should return OK.
      */
     int pushfinishedFlag = 0;
-    DBStatus status = g_kvDelegatePtr->SetRemotePushFinishedNotify(
-        [&pushfinishedFlag](const RemotePushNotifyInfo &info) {
+    DBStatus status =
+        g_kvDelegatePtr->SetRemotePushFinishedNotify([&pushfinishedFlag](const RemotePushNotifyInfo& info) {
             EXPECT_TRUE(info.deviceId == DEVICE_B);
             pushfinishedFlag = 1;
-    });
+        });
     ASSERT_EQ(status, OK);
 
     /**
@@ -735,7 +725,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, PushFinishedNotify001, TestSize
      * @tc.steps: step4. deviceA call SetRemotePushFinishedNotify to reset notify
      * @tc.expected: step4. set should return OK.
      */
-    status = g_kvDelegatePtr->SetRemotePushFinishedNotify([&pushfinishedFlag](const RemotePushNotifyInfo &info) {
+    status = g_kvDelegatePtr->SetRemotePushFinishedNotify([&pushfinishedFlag](const RemotePushNotifyInfo& info) {
         EXPECT_TRUE(info.deviceId == DEVICE_B);
         pushfinishedFlag = 2;
     });
@@ -750,14 +740,14 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, PushFinishedNotify001, TestSize
 }
 
 namespace {
-void RegOnDispatchWithDelayAck(bool &errCodeAck, bool &afterErrAck)
+void RegOnDispatchWithDelayAck(bool& errCodeAck, bool& afterErrAck)
 {
     // just delay the busy ack
-    g_communicatorAggregator->RegOnDispatch([&errCodeAck, &afterErrAck](const std::string &dev, Message *inMsg) {
+    g_communicatorAggregator->RegOnDispatch([&errCodeAck, &afterErrAck](const std::string& dev, Message* inMsg) {
         if (dev != g_deviceB->GetDeviceId()) {
             return;
         }
-        auto *packet = inMsg->GetObject<DataAckPacket>();
+        auto* packet = inMsg->GetObject<DataAckPacket>();
         if (packet != nullptr && packet->GetRecvCode() == -E_BUSY) {
             errCodeAck = true;
             while (!afterErrAck) {
@@ -770,31 +760,30 @@ void RegOnDispatchWithDelayAck(bool &errCodeAck, bool &afterErrAck)
     });
 }
 
-void RegOnDispatchWithOffline(bool &offlineFlag, bool &invalid, condition_variable &conditionOffline)
+void RegOnDispatchWithOffline(bool& offlineFlag, bool& invalid, condition_variable& conditionOffline)
 {
-    g_communicatorAggregator->RegOnDispatch([&offlineFlag, &invalid, &conditionOffline](
-                                                const std::string &dev, Message *inMsg) {
-        auto *packet = inMsg->GetObject<DataAckPacket>();
-        if (dev != DEVICE_B) {
-            if (packet != nullptr && (packet->GetRecvCode() == LOCAL_WATER_MARK_NOT_INIT)) {
-                offlineFlag = true;
-                conditionOffline.notify_all();
-                LOGW("[Dispatch] NOTIFY OFFLINE");
-                std::this_thread::sleep_for(std::chrono::microseconds(EIGHT_HUNDRED));
+    g_communicatorAggregator->RegOnDispatch(
+        [&offlineFlag, &invalid, &conditionOffline](const std::string& dev, Message* inMsg) {
+            auto* packet = inMsg->GetObject<DataAckPacket>();
+            if (dev != DEVICE_B) {
+                if (packet != nullptr && (packet->GetRecvCode() == LOCAL_WATER_MARK_NOT_INIT)) {
+                    offlineFlag = true;
+                    conditionOffline.notify_all();
+                    LOGW("[Dispatch] NOTIFY OFFLINE");
+                    std::this_thread::sleep_for(std::chrono::microseconds(EIGHT_HUNDRED));
+                }
+            } else if (!invalid && inMsg->GetMessageType() == TYPE_REQUEST) {
+                LOGW("[Dispatch] NOW INVALID THIS MSG");
+                inMsg->SetMessageType(TYPE_INVALID);
+                inMsg->SetMessageId(INVALID_MESSAGE_ID);
+                invalid = true;
             }
-        } else if (!invalid && inMsg->GetMessageType() == TYPE_REQUEST) {
-            LOGW("[Dispatch] NOW INVALID THIS MSG");
-            inMsg->SetMessageType(TYPE_INVALID);
-            inMsg->SetMessageId(INVALID_MESSAGE_ID);
-            invalid = true;
-        }
-    });
+        });
 }
 
-void RegOnDispatchWithInvalidMsg(bool &invalid)
+void RegOnDispatchWithInvalidMsg(bool& invalid)
 {
-    g_communicatorAggregator->RegOnDispatch([&invalid](
-        const std::string &dev, Message *inMsg) {
+    g_communicatorAggregator->RegOnDispatch([&invalid](const std::string& dev, Message* inMsg) {
         if (dev == DEVICE_B && !invalid && inMsg->GetMessageType() == TYPE_REQUEST) {
             LOGW("[Dispatch] NOW INVALID THIS MSG");
             inMsg->SetMessageType(TYPE_INVALID);
@@ -804,13 +793,13 @@ void RegOnDispatchWithInvalidMsg(bool &invalid)
     });
 }
 
-void PrepareEnv(vector<std::string> &devices, Key &key, Query &query)
+void PrepareEnv(vector<std::string>& devices, Key& key, Query& query)
 {
     /**
      * @tc.steps: step1. ensure the watermark is no zero and finish timeSync and abilitySync
      * @tc.expected: step1. should return OK.
      */
-    Value value = {'1'};
+    Value value = { '1' };
     std::map<std::string, DBStatus> result;
     ASSERT_TRUE(g_kvDelegatePtr->Put(key, value) == OK);
 
@@ -819,40 +808,39 @@ void PrepareEnv(vector<std::string> &devices, Key &key, Query &query)
     ASSERT_TRUE(result[g_deviceB->GetDeviceId()] == OK);
 }
 
-void Sync(KvStoreNbDelegate *kvDelegatePtr, vector<std::string> &devices, const DBStatus &targetStatus)
+void Sync(KvStoreNbDelegate* kvDelegatePtr, vector<std::string>& devices, const DBStatus& targetStatus)
 {
     std::map<std::string, DBStatus> result;
     DBStatus status = g_tool.SyncTest(kvDelegatePtr, devices, DistributedDB::SYNC_MODE_PUSH_ONLY, result);
     EXPECT_TRUE(status == OK);
-    for (const auto &deviceId : devices) {
+    for (const auto& deviceId : devices) {
         ASSERT_TRUE(result[deviceId] == targetStatus);
     }
 }
 
-void Sync(vector<std::string> &devices, const DBStatus &targetStatus)
+void Sync(vector<std::string>& devices, const DBStatus& targetStatus)
 {
     Sync(g_kvDelegatePtr, devices, targetStatus);
 }
 
-void SyncWithQuery(vector<std::string> &devices, const Query &query, const SyncMode &mode,
-    const DBStatus &targetStatus)
+void SyncWithQuery(vector<std::string>& devices, const Query& query, const SyncMode& mode, const DBStatus& targetStatus)
 {
     std::map<std::string, DBStatus> result;
     DBStatus status = g_tool.SyncTest(g_kvDelegatePtr, devices, mode, result, query);
     EXPECT_TRUE(status == OK);
-    for (const auto &deviceId : devices) {
+    for (const auto& deviceId : devices) {
         ASSERT_EQ(result[deviceId], targetStatus);
     }
 }
 
-void SyncWithQuery(vector<std::string> &devices, const Query &query, const DBStatus &targetStatus)
+void SyncWithQuery(vector<std::string>& devices, const Query& query, const DBStatus& targetStatus)
 {
     SyncWithQuery(devices, query, DistributedDB::SYNC_MODE_PUSH_ONLY, targetStatus);
 }
 
-void SyncWithDeviceOffline(vector<std::string> &devices, Key &key, const Query &query)
+void SyncWithDeviceOffline(vector<std::string>& devices, Key& key, const Query& query)
 {
-    Value value = {'2'};
+    Value value = { '2' };
     ASSERT_TRUE(g_kvDelegatePtr->Put(key, value) == OK);
 
     /**
@@ -868,7 +856,7 @@ void SyncWithDeviceOffline(vector<std::string> &devices, Key &key, const Query &
     SyncWithQuery(devices, query, COMM_FAILURE);
 }
 
-void PrepareWaterMarkError(std::vector<std::string> &devices, Query &query)
+void PrepareWaterMarkError(std::vector<std::string>& devices, Query& query)
 {
     /**
      * @tc.steps: step1. prepare data
@@ -876,7 +864,7 @@ void PrepareWaterMarkError(std::vector<std::string> &devices, Query &query)
     devices.push_back(g_deviceB->GetDeviceId());
     g_deviceB->Online();
 
-    Key key = {'1'};
+    Key key = { '1' };
     query = Query::Select().PrefixKey(key);
     PrepareEnv(devices, key, query);
 
@@ -884,7 +872,7 @@ void PrepareWaterMarkError(std::vector<std::string> &devices, Query &query)
      * @tc.steps: step2. query sync and set queryWaterMark
      * @tc.expected: step2. should return OK.
      */
-    Value value = {'2'};
+    Value value = { '2' };
     ASSERT_TRUE(g_kvDelegatePtr->Put(key, value) == OK);
     SyncWithQuery(devices, query, OK);
 
@@ -894,15 +882,15 @@ void PrepareWaterMarkError(std::vector<std::string> &devices, Query &query)
      */
     bool invalidMsg = false;
     RegOnDispatchWithInvalidMsg(invalidMsg);
-    value = {'3'};
+    value = { '3' };
     ASSERT_TRUE(g_kvDelegatePtr->Put(key, value) == OK);
     Sync(devices, TIME_OUT);
     g_communicatorAggregator->RegOnDispatch(nullptr);
 }
 
-void RegOnDispatchWithoutDataPacket(std::atomic<int> &messageCount, bool calResponse = false)
+void RegOnDispatchWithoutDataPacket(std::atomic<int>& messageCount, bool calResponse = false)
 {
-    g_communicatorAggregator->RegOnDispatch([calResponse, &messageCount](const std::string &dev, Message *msg) {
+    g_communicatorAggregator->RegOnDispatch([calResponse, &messageCount](const std::string& dev, Message* msg) {
         if (msg->GetMessageId() != TIME_SYNC_MESSAGE && msg->GetMessageId() != ABILITY_SYNC_MESSAGE) {
             return;
         }
@@ -924,7 +912,7 @@ void ReOpenDB()
     ASSERT_TRUE(g_kvDelegateStatus == OK);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
 }
-}
+} // namespace
 
 /**
  * @tc.name: AckSessionCheck 001
@@ -954,8 +942,8 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, AckSessionCheck001, TestSize.Le
     bool afterErrAck = false;
     RegOnDispatchWithDelayAck(errCodeAck, afterErrAck);
 
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     Timestamp currentTime;
     (void)OS::GetCurrentSysTimeInMicrosecond(currentTime);
     EXPECT_TRUE(g_deviceB->PutData(key, value, currentTime, 0) == OK);
@@ -988,7 +976,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, AckSafeCheck001, TestSize.Level
     devices.push_back(g_deviceB->GetDeviceId());
     g_deviceB->Online();
 
-    Key key = {'1'};
+    Key key = { '1' };
     Query query = Query::Select().PrefixKey(key);
     PrepareEnv(devices, key, query);
 
@@ -1001,7 +989,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, AckSafeCheck001, TestSize.Level
         LOGW("[Dispatch] NOW DEVICES IS OFFLINE");
         std::mutex offlineMtx;
         std::unique_lock<std::mutex> lck(offlineMtx);
-        conditionOffline.wait(lck, [&offlineFlag]{ return offlineFlag; });
+        conditionOffline.wait(lck, [&offlineFlag] { return offlineFlag; });
         g_deviceB->Offline();
         std::this_thread::sleep_for(std::chrono::seconds(1));
         g_deviceB->Online();
@@ -1017,7 +1005,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, AckSafeCheck001, TestSize.Level
 
     std::mutex onlineMtx;
     std::unique_lock<std::mutex> lck(onlineMtx);
-    conditionOnline.wait(lck, [&onlineFlag]{ return onlineFlag; });
+    conditionOnline.wait(lck, [&onlineFlag] { return onlineFlag; });
 
     /**
      * @tc.steps: step4. sync again if has problem it will sync never end
@@ -1063,7 +1051,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, WaterMarkCheck002, TestSize.Lev
      * @tc.steps: step4. sync again see it work correct
      * @tc.expected: step4. should return OK.
      */
-    Key key = {'2'};
+    Key key = { '2' };
     ASSERT_TRUE(g_kvDelegatePtr->Put(key, {}) == OK);
     query = Query::Select();
     SyncWithQuery(devices, query, DistributedDB::SYNC_MODE_PULL_ONLY, OK);
@@ -1072,10 +1060,9 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, WaterMarkCheck002, TestSize.Lev
     EXPECT_EQ(g_deviceB->GetData(key, item), -E_NOT_FOUND);
 }
 
-void RegOnDispatchToGetSyncCount(int &sendRequestCount, int sleepMs = 0)
+void RegOnDispatchToGetSyncCount(int& sendRequestCount, int sleepMs = 0)
 {
-    g_communicatorAggregator->RegOnDispatch([sleepMs, &sendRequestCount](
-            const std::string &dev, Message *inMsg) {
+    g_communicatorAggregator->RegOnDispatch([sleepMs, &sendRequestCount](const std::string& dev, Message* inMsg) {
         if (dev == DEVICE_B && inMsg->GetMessageType() == TYPE_REQUEST) {
             std::this_thread::sleep_for(std::chrono::milliseconds(sleepMs));
             sendRequestCount++;
@@ -1092,8 +1079,8 @@ void TestDifferentSyncMode(SyncMode mode)
     /**
      * @tc.steps: step1. deviceA put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     DBStatus status = g_kvDelegatePtr->Put(key, value);
     ASSERT_TRUE(status == OK);
 
@@ -1112,7 +1099,7 @@ void TestDifferentSyncMode(SyncMode mode)
      * @tc.expected: step2. onComplete should be called, DeviceB have {k1,v1}, send request message 3 times
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -1159,13 +1146,13 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SyncMergeCheck002, TestSize.Lev
     TestDifferentSyncMode(SYNC_MODE_PUSH_PULL);
 }
 
-void PrepareForSyncMergeTest(std::vector<std::string> &devices, int &sendRequestCount)
+void PrepareForSyncMergeTest(std::vector<std::string>& devices, int& sendRequestCount)
 {
     /**
      * @tc.steps: step1. deviceA put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     DBStatus status = g_kvDelegatePtr->Put(key, value);
     ASSERT_TRUE(status == OK);
 
@@ -1177,19 +1164,19 @@ void PrepareForSyncMergeTest(std::vector<std::string> &devices, int &sendRequest
      */
     status = g_kvDelegatePtr->Sync(devices, SYNC_MODE_PUSH_ONLY,
         [&sendRequestCount, devices, key, value](const std::map<std::string, DBStatus>& statusMap) {
-        ASSERT_TRUE(statusMap.size() == devices.size());
-        for (const auto &pair : statusMap) {
-            LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
-            EXPECT_TRUE(pair.second == OK);
-        }
-        VirtualDataItem item;
-        g_deviceB->GetData(key, item);
-        EXPECT_EQ(item.value, value);
-        EXPECT_EQ(sendRequestCount, NORMAL_SYNC_SEND_REQUEST_CNT);
+            ASSERT_TRUE(statusMap.size() == devices.size());
+            for (const auto& pair : statusMap) {
+                LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
+                EXPECT_TRUE(pair.second == OK);
+            }
+            VirtualDataItem item;
+            g_deviceB->GetData(key, item);
+            EXPECT_EQ(item.value, value);
+            EXPECT_EQ(sendRequestCount, NORMAL_SYNC_SEND_REQUEST_CNT);
 
-        // reset sendRequestCount to 0
-        sendRequestCount = 0;
-    });
+            // reset sendRequestCount to 0
+            sendRequestCount = 0;
+        });
     ASSERT_TRUE(status == OK);
 }
 
@@ -1213,23 +1200,23 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SyncMergeCheck003, TestSize.Lev
      * @tc.steps: step3. deviceA call sync and don't wait
      * @tc.expected: step3. sync should return OK.
      */
-    Key key = {'1'};
-    Value value = {'2'};
+    Key key = { '1' };
+    Value value = { '2' };
     status = g_kvDelegatePtr->Sync(devices, SYNC_MODE_PUSH_ONLY,
         [&sendRequestCount, devices, key, value, this](const std::map<std::string, DBStatus>& statusMap) {
-        /**
-         * @tc.expected: when the second sync task return, sendRequestCount should be 1, because this merge can not be
-         * skipped, but it is no need to do time sync and ability sync, only need to do data sync
-         */
-        ASSERT_TRUE(statusMap.size() == devices.size());
-        for (const auto &pair : statusMap) {
-            LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
-            EXPECT_TRUE(pair.second == OK);
-        }
-        VirtualDataItem item;
-        g_deviceB->GetData(key, item);
-        EXPECT_EQ(item.value, value);
-    });
+            /**
+             * @tc.expected: when the second sync task return, sendRequestCount should be 1, because this merge can not
+             * be skipped, but it is no need to do time sync and ability sync, only need to do data sync
+             */
+            ASSERT_TRUE(statusMap.size() == devices.size());
+            for (const auto& pair : statusMap) {
+                LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
+                EXPECT_TRUE(pair.second == OK);
+            }
+            VirtualDataItem item;
+            g_deviceB->GetData(key, item);
+            EXPECT_EQ(item.value, value);
+        });
     ASSERT_TRUE(status == OK);
 
     /**
@@ -1265,36 +1252,36 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SyncMergeCheck004, TestSize.Lev
      * @tc.steps: step3. deviceA call sync and don't wait
      * @tc.expected: step3. sync should return OK.
      */
-    status = g_kvDelegatePtr->Sync(devices, SYNC_MODE_PUSH_ONLY,
-        [devices, this](const std::map<std::string, DBStatus>& statusMap) {
-        /**
-         * @tc.expected: when the second sync task return, sendRequestCount should be 0, because this merge can  be
-         * skipped
-         */
-        ASSERT_TRUE(statusMap.size() == devices.size());
-        for (const auto &pair : statusMap) {
-            LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
-            EXPECT_TRUE(pair.second == OK);
-        }
-    });
+    status = g_kvDelegatePtr->Sync(
+        devices, SYNC_MODE_PUSH_ONLY, [devices, this](const std::map<std::string, DBStatus>& statusMap) {
+            /**
+             * @tc.expected: when the second sync task return, sendRequestCount should be 0, because this merge can  be
+             * skipped
+             */
+            ASSERT_TRUE(statusMap.size() == devices.size());
+            for (const auto& pair : statusMap) {
+                LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
+                EXPECT_TRUE(pair.second == OK);
+            }
+        });
     ASSERT_TRUE(status == OK);
     std::this_thread::sleep_for(std::chrono::seconds(TEN_SECONDS));
     EXPECT_EQ(sendRequestCount, 0);
 }
 
-void RegOnDispatchWithInvalidMsgAndCnt(int &sendRequestCount, int sleepMs, bool &invalid)
+void RegOnDispatchWithInvalidMsgAndCnt(int& sendRequestCount, int sleepMs, bool& invalid)
 {
-    g_communicatorAggregator->RegOnDispatch([&sendRequestCount, sleepMs, &invalid](
-        const std::string &dev, Message *inMsg) {
-        if (dev == DEVICE_B && !invalid && inMsg->GetMessageType() == TYPE_REQUEST) {
-            inMsg->SetMessageType(TYPE_INVALID);
-            inMsg->SetMessageId(INVALID_MESSAGE_ID);
-            sendRequestCount++;
-            invalid = true;
-            LOGW("[Dispatch]invalid THIS MSG, sendRequestCount = %d", sendRequestCount);
-            std::this_thread::sleep_for(std::chrono::milliseconds(sleepMs));
-        }
-    });
+    g_communicatorAggregator->RegOnDispatch(
+        [&sendRequestCount, sleepMs, &invalid](const std::string& dev, Message* inMsg) {
+            if (dev == DEVICE_B && !invalid && inMsg->GetMessageType() == TYPE_REQUEST) {
+                inMsg->SetMessageType(TYPE_INVALID);
+                inMsg->SetMessageId(INVALID_MESSAGE_ID);
+                sendRequestCount++;
+                invalid = true;
+                LOGW("[Dispatch]invalid THIS MSG, sendRequestCount = %d", sendRequestCount);
+                std::this_thread::sleep_for(std::chrono::milliseconds(sleepMs));
+            }
+        });
 }
 
 /**
@@ -1313,8 +1300,8 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SyncMergeCheck005, TestSize.Lev
     /**
      * @tc.steps: step1. deviceA put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     status = g_kvDelegatePtr->Put(key, value);
     ASSERT_TRUE(status == OK);
 
@@ -1328,11 +1315,11 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SyncMergeCheck005, TestSize.Lev
      */
     status = g_kvDelegatePtr->Sync(devices, SYNC_MODE_PUSH_ONLY,
         [&sendRequestCount, devices, this](const std::map<std::string, DBStatus>& statusMap) {
-        ASSERT_TRUE(statusMap.size() == devices.size());
-        for (const auto &deviceId : devices) {
-            ASSERT_EQ(statusMap.at(deviceId), TIME_OUT);
-        }
-    });
+            ASSERT_TRUE(statusMap.size() == devices.size());
+            for (const auto& deviceId : devices) {
+                ASSERT_EQ(statusMap.at(deviceId), TIME_OUT);
+            }
+        });
     EXPECT_TRUE(status == OK);
 
     /**
@@ -1341,19 +1328,19 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SyncMergeCheck005, TestSize.Lev
      */
     status = g_kvDelegatePtr->Sync(devices, SYNC_MODE_PUSH_ONLY,
         [key, value, &sendRequestCount, devices, this](const std::map<std::string, DBStatus>& statusMap) {
-        /**
-         * @tc.expected: when the second sync task return, sendRequestCount should be 3, because this merge can not be
-         * skipped, deviceB should have {k1, v1}.
-         */
-        ASSERT_TRUE(statusMap.size() == devices.size());
-        for (const auto &pair : statusMap) {
-            LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
-            EXPECT_EQ(pair.second, OK);
-        }
-        VirtualDataItem item;
-        g_deviceB->GetData(key, item);
-        EXPECT_EQ(item.value, value);
-    });
+            /**
+             * @tc.expected: when the second sync task return, sendRequestCount should be 3, because this merge can not
+             * be skipped, deviceB should have {k1, v1}.
+             */
+            ASSERT_TRUE(statusMap.size() == devices.size());
+            for (const auto& pair : statusMap) {
+                LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
+                EXPECT_EQ(pair.second, OK);
+            }
+            VirtualDataItem item;
+            g_deviceB->GetData(key, item);
+            EXPECT_EQ(item.value, value);
+        });
     ASSERT_TRUE(status == OK);
     while (sendRequestCount < 1) {
         std::this_thread::sleep_for(std::chrono::milliseconds(THREE_HUNDRED));
@@ -1366,8 +1353,8 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, SyncMergeCheck005, TestSize.Lev
     EXPECT_EQ(sendRequestCount, NORMAL_SYNC_SEND_REQUEST_CNT);
 }
 
-void PrePareForQuerySyncMergeTest(bool isQuerySync, std::vector<std::string> &devices,
-    Key &key, Value &value, int &sendRequestCount)
+void PrePareForQuerySyncMergeTest(
+    bool isQuerySync, std::vector<std::string>& devices, Key& key, Value& value, int& sendRequestCount)
 {
     DBStatus status = OK;
     /**
@@ -1389,10 +1376,10 @@ void PrePareForQuerySyncMergeTest(bool isQuerySync, std::vector<std::string> &de
      * @tc.steps: step2. deviceA call query sync and don't wait
      * @tc.expected: step2. sync should return OK.
      */
-    auto completeCallBack = [&sendRequestCount, &key, &value, dataSize, devices]
-        (const std::map<std::string, DBStatus>& statusMap) {
+    auto completeCallBack = [&sendRequestCount, &key, &value, dataSize, devices](
+                                const std::map<std::string, DBStatus>& statusMap) {
         ASSERT_TRUE(statusMap.size() == devices.size());
-        for (const auto &pair : statusMap) {
+        for (const auto& pair : statusMap) {
             LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
             EXPECT_EQ(pair.second, OK);
         }
@@ -1431,8 +1418,8 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, QuerySyncMergeCheck001, TestSiz
     int sendRequestCount = 0;
     devices.push_back(g_deviceB->GetDeviceId());
 
-    Key key {'1'};
-    Value value {'1'};
+    Key key { '1' };
+    Value value { '1' };
     Query query = Query::Select().PrefixKey(key);
     PrePareForQuerySyncMergeTest(true, devices, key, value, sendRequestCount);
 
@@ -1440,18 +1427,20 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, QuerySyncMergeCheck001, TestSiz
      * @tc.steps: step3. deviceA call query sync and don't wait
      * @tc.expected: step3. sync should return OK.
      */
-    DBStatus status = g_kvDelegatePtr->Sync(devices, SYNC_MODE_PUSH_ONLY,
+    DBStatus status = g_kvDelegatePtr->Sync(
+        devices, SYNC_MODE_PUSH_ONLY,
         [devices, this](const std::map<std::string, DBStatus>& statusMap) {
-        /**
-         * @tc.expected: when the second sync task return, sendRequestCount should be 0, because this merge can be
-         * skipped because there is no change in db since last query sync
-         */
-        ASSERT_TRUE(statusMap.size() == devices.size());
-        for (const auto &pair : statusMap) {
-            LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
-            EXPECT_TRUE(pair.second == OK);
-        }
-    }, query, false);
+            /**
+             * @tc.expected: when the second sync task return, sendRequestCount should be 0, because this merge can be
+             * skipped because there is no change in db since last query sync
+             */
+            ASSERT_TRUE(statusMap.size() == devices.size());
+            for (const auto& pair : statusMap) {
+                LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
+                EXPECT_TRUE(pair.second == OK);
+            }
+        },
+        query, false);
     ASSERT_TRUE(status == OK);
     std::this_thread::sleep_for(std::chrono::seconds(TEN_SECONDS));
     EXPECT_EQ(sendRequestCount, 0);
@@ -1470,8 +1459,8 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, QuerySyncMergeCheck002, TestSiz
     int sendRequestCount = 0;
     devices.push_back(g_deviceB->GetDeviceId());
 
-    Key key {'1'};
-    Value value {'1'};
+    Key key { '1' };
+    Value value { '1' };
     Query query = Query::Select().PrefixKey(key);
     PrePareForQuerySyncMergeTest(true, devices, key, value, sendRequestCount);
 
@@ -1479,23 +1468,25 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, QuerySyncMergeCheck002, TestSiz
      * @tc.steps: step3. deviceA call query sync and don't wait
      * @tc.expected: step3. sync should return OK.
      */
-    Value value3{'3'};
-    DBStatus status = g_kvDelegatePtr->Sync(devices, SYNC_MODE_PUSH_ONLY,
+    Value value3 { '3' };
+    DBStatus status = g_kvDelegatePtr->Sync(
+        devices, SYNC_MODE_PUSH_ONLY,
         [&sendRequestCount, devices, key, value3, this](const std::map<std::string, DBStatus>& statusMap) {
-        /**
-         * @tc.expected: when the second sync task return, sendRequestCount should be 1, because this merge can not be
-         * skipped when there is change in db since last query sync, deviceB have {k1, v1'}
-         */
-        ASSERT_TRUE(statusMap.size() == devices.size());
-        for (const auto &pair : statusMap) {
-            LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
-            EXPECT_TRUE(pair.second == OK);
-        }
-        VirtualDataItem item;
-        g_deviceB->GetData(key, item);
-        EXPECT_TRUE(item.value == value3);
-        EXPECT_EQ(sendRequestCount, 1);
-        }, query, false);
+            /**
+             * @tc.expected: when the second sync task return, sendRequestCount should be 1, because this merge can not
+             * be skipped when there is change in db since last query sync, deviceB have {k1, v1'}
+             */
+            ASSERT_TRUE(statusMap.size() == devices.size());
+            for (const auto& pair : statusMap) {
+                LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
+                EXPECT_TRUE(pair.second == OK);
+            }
+            VirtualDataItem item;
+            g_deviceB->GetData(key, item);
+            EXPECT_TRUE(item.value == value3);
+            EXPECT_EQ(sendRequestCount, 1);
+        },
+        query, false);
     ASSERT_TRUE(status == OK);
 
     /**
@@ -1524,54 +1515,56 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, QuerySyncMergeCheck003, TestSiz
     int sendRequestCount = 0;
     devices.push_back(g_deviceB->GetDeviceId());
 
-    Key key {'1'};
-    Value value {'1'};
+    Key key { '1' };
+    Value value { '1' };
     PrePareForQuerySyncMergeTest(true, devices, key, value, sendRequestCount);
 
     /**
      * @tc.steps: step3.  deviceA call another query sync
      * @tc.expected: step3. sync should return OK.
      */
-    Key key2 = {'2'};
-    Value value2 = {'2'};
+    Key key2 = { '2' };
+    Value value2 = { '2' };
     DBStatus status = g_kvDelegatePtr->Put(key2, value2);
     ASSERT_TRUE(status == OK);
     Query query2 = Query::Select().PrefixKey(key2);
-    status = g_kvDelegatePtr->Sync(devices, SYNC_MODE_PUSH_ONLY,
+    status = g_kvDelegatePtr->Sync(
+        devices, SYNC_MODE_PUSH_ONLY,
         [&sendRequestCount, key2, value2, devices, this](const std::map<std::string, DBStatus>& statusMap) {
-        /**
-         * @tc.expected: when the second sync task return, sendRequestCount should be 1, because this merge can not be
-         * skipped, deviceB have {k2,v2}
-         */
-        ASSERT_TRUE(statusMap.size() == devices.size());
-        for (const auto &pair : statusMap) {
-            LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
-            EXPECT_TRUE(pair.second == OK);
-        }
-        VirtualDataItem item;
-        g_deviceB->GetData(key2, item);
-        EXPECT_TRUE(item.value == value2);
-        EXPECT_EQ(sendRequestCount, 1);
-        }, query2, false);
+            /**
+             * @tc.expected: when the second sync task return, sendRequestCount should be 1, because this merge can not
+             * be skipped, deviceB have {k2,v2}
+             */
+            ASSERT_TRUE(statusMap.size() == devices.size());
+            for (const auto& pair : statusMap) {
+                LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
+                EXPECT_TRUE(pair.second == OK);
+            }
+            VirtualDataItem item;
+            g_deviceB->GetData(key2, item);
+            EXPECT_TRUE(item.value == value2);
+            EXPECT_EQ(sendRequestCount, 1);
+        },
+        query2, false);
     ASSERT_TRUE(status == OK);
     std::this_thread::sleep_for(std::chrono::seconds(TEN_SECONDS));
 }
 
 /**
-* @tc.name: QuerySyncMergeCheck004
-* @tc.desc: Test query push sync task merge, task can be merged when there is no change in db since last push sync
-* @tc.type: FUNC
-* @tc.require: AR000F3OOV
-* @tc.author: zhangshijie
-*/
+ * @tc.name: QuerySyncMergeCheck004
+ * @tc.desc: Test query push sync task merge, task can be merged when there is no change in db since last push sync
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OOV
+ * @tc.author: zhangshijie
+ */
 HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, QuerySyncMergeCheck004, TestSize.Level3)
 {
     DBStatus status = OK;
     std::vector<std::string> devices;
     devices.push_back(g_deviceB->GetDeviceId());
 
-    Key key {'1'};
-    Value value {'1'};
+    Key key { '1' };
+    Value value { '1' };
     int sendRequestCount = 0;
     PrePareForQuerySyncMergeTest(false, devices, key, value, sendRequestCount);
 
@@ -1580,30 +1573,32 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, QuerySyncMergeCheck004, TestSiz
      * @tc.expected: step3. sync should return OK, and sendRequestCount should be 0, because this merge can be skipped
      */
     Query query = Query::Select().PrefixKey(key);
-    status = g_kvDelegatePtr->Sync(devices, SYNC_MODE_PUSH_ONLY,
+    status = g_kvDelegatePtr->Sync(
+        devices, SYNC_MODE_PUSH_ONLY,
         [devices, this](const std::map<std::string, DBStatus>& statusMap) {
             /**
              * @tc.expected step3: when the second sync task return, sendRequestCount should be 0, because this merge
              * can be skipped because there is no change in db since last push sync
              */
             ASSERT_TRUE(statusMap.size() == devices.size());
-            for (const auto &pair : statusMap) {
+            for (const auto& pair : statusMap) {
                 LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
                 EXPECT_TRUE(pair.second == OK);
             }
-        }, query, false);
+        },
+        query, false);
     ASSERT_TRUE(status == OK);
     std::this_thread::sleep_for(std::chrono::seconds(TEN_SECONDS));
     EXPECT_EQ(sendRequestCount, 0);
 }
 
 /**
-  * @tc.name: GetDataNotify001
-  * @tc.desc: Test GetDataNotify function, delay < 30s should sync ok, > 36 should timeout
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: zhangqiquan
-  */
+ * @tc.name: GetDataNotify001
+ * @tc.desc: Test GetDataNotify function, delay < 30s should sync ok, > 36 should timeout
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, GetDataNotify001, TestSize.Level3)
 {
     ASSERT_NE(g_kvDelegatePtr, nullptr);
@@ -1629,9 +1624,9 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, GetDataNotify001, TestSize.Leve
     EXPECT_EQ(result[DEVICE_B], TIME_OUT);
     std::this_thread::sleep_for(std::chrono::seconds(TEN_SECONDS));
     Query query = Query::Select();
-    g_deviceB->Sync(SYNC_MODE_PUSH_ONLY, query, [&virtualRes](std::map<std::string, int> resMap) {
-        virtualRes = std::move(resMap);
-    }, true);
+    g_deviceB->Sync(
+        SYNC_MODE_PUSH_ONLY, query,
+        [&virtualRes](std::map<std::string, int> resMap) { virtualRes = std::move(resMap); }, true);
     EXPECT_EQ(virtualRes.size(), devices.size());
     EXPECT_EQ(virtualRes[DEVICE_A], static_cast<int>(SyncOperation::OP_TIMEOUT));
     std::this_thread::sleep_for(std::chrono::seconds(TEN_SECONDS));
@@ -1649,21 +1644,21 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, GetDataNotify001, TestSize.Leve
     EXPECT_EQ(result.size(), devices.size());
     EXPECT_EQ(result[DEVICE_B], OK);
     std::this_thread::sleep_for(std::chrono::seconds(TEN_SECONDS));
-    g_deviceB->Sync(SYNC_MODE_PUSH_ONLY, query, [&virtualRes](std::map<std::string, int> resMap) {
-        virtualRes = std::move(resMap);
-    }, true);
+    g_deviceB->Sync(
+        SYNC_MODE_PUSH_ONLY, query,
+        [&virtualRes](std::map<std::string, int> resMap) { virtualRes = std::move(resMap); }, true);
     EXPECT_EQ(virtualRes.size(), devices.size());
     EXPECT_EQ(virtualRes[DEVICE_A], static_cast<int>(SyncOperation::OP_FINISHED_ALL));
     g_deviceB->DelayGetSyncData(0);
 }
 
 /**
-  * @tc.name: GetDataNotify002
-  * @tc.desc: Test GetDataNotify function, two device sync each other at same time
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: zhangqiquan
-  */
+ * @tc.name: GetDataNotify002
+ * @tc.desc: Test GetDataNotify function, two device sync each other at same time
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, GetDataNotify002, TestSize.Level3)
 {
     ASSERT_NE(g_kvDelegatePtr, nullptr);
@@ -1691,9 +1686,9 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, GetDataNotify002, TestSize.Leve
     std::thread asyncThread([]() {
         std::map<std::string, int> virtualRes;
         Query query = Query::Select();
-        g_deviceB->Sync(SYNC_MODE_PUSH_ONLY, query, [&virtualRes](std::map<std::string, int> resMap) {
-                virtualRes = std::move(resMap);
-            }, true);
+        g_deviceB->Sync(
+            SYNC_MODE_PUSH_ONLY, query,
+            [&virtualRes](std::map<std::string, int> resMap) { virtualRes = std::move(resMap); }, true);
     });
 
     /**
@@ -1719,18 +1714,18 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, GetDataNotify002, TestSize.Leve
 HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, DelaySync001, TestSize.Level3)
 {
     // B put (k, b) after A put (k, a)
-    Key key = {'k'};
-    Value aValue = {'a'};
+    Key key = { 'k' };
+    Value aValue = { 'a' };
     g_kvDelegatePtr->Put(key, aValue);
     std::this_thread::sleep_for(std::chrono::seconds(1)); // sleep 1s for data conflict
     Timestamp currentTime = TimeHelper::GetSysCurrentTime() + TimeHelper::BASE_OFFSET;
-    Value bValue = {'b'};
+    Value bValue = { 'b' };
     EXPECT_EQ(g_deviceB->PutData(key, bValue, currentTime, 0), OK);
 
     // delay time sync message, delay time/2 should greater than put sleep time
     g_communicatorAggregator->SetTimeout(DEVICE_B, DBConstant::MAX_TIMEOUT);
     g_communicatorAggregator->SetTimeout("real_device", DBConstant::MAX_TIMEOUT);
-    g_communicatorAggregator->RegBeforeDispatch([](const std::string &dstTarget, const Message *msg) {
+    g_communicatorAggregator->RegBeforeDispatch([](const std::string& dstTarget, const Message* msg) {
         if (dstTarget == DEVICE_B && msg->GetMessageId() == MessageId::TIME_SYNC_MESSAGE) {
             std::this_thread::sleep_for(std::chrono::seconds(3)); // sleep for 3s
         }
@@ -1765,7 +1760,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, KVAbilitySyncOpt001, TestSize.L
      * @tc.expected: step1. sync should failed in source.
      */
     std::atomic<int> messageCount = 0;
-    g_communicatorAggregator->RegOnDispatch([&messageCount](const std::string &dev, Message *msg) {
+    g_communicatorAggregator->RegOnDispatch([&messageCount](const std::string& dev, Message* msg) {
         if (msg->GetMessageId() != ABILITY_SYNC_MESSAGE) {
             return;
         }
@@ -1783,7 +1778,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, KVAbilitySyncOpt001, TestSize.L
     status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PUSH_ONLY, result);
     EXPECT_EQ(status, OK);
     EXPECT_EQ(messageCount, 2); // 2 ability sync
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         EXPECT_EQ(pair.second, OK);
     }
 }
@@ -1801,10 +1796,10 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, KVAbilitySyncOpt002, TestSize.L
      * @tc.steps: step1. record packet while conn is nullptr.
      * @tc.expected: step1. sync should failed in source and get task count return DB_ERROR.
      */
-    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl *>(g_kvDelegatePtr);
+    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl*>(g_kvDelegatePtr);
     EXPECT_EQ(kvStoreImpl->Close(), OK);
     std::atomic<int> messageCount = 0;
-    g_communicatorAggregator->RegOnDispatch([&messageCount](const std::string &dev, Message *msg) {
+    g_communicatorAggregator->RegOnDispatch([&messageCount](const std::string& dev, Message* msg) {
         if (msg->GetMessageId() != ABILITY_SYNC_MESSAGE) {
             return;
         }
@@ -1859,7 +1854,7 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, KVSyncOpt001, TestSize.Level0)
  */
 HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, KVSyncOpt002, TestSize.Level0)
 {
-/**
+    /**
      * @tc.steps: step1. record packet which send to B
      */
     std::atomic<int> messageCount = 0;
@@ -1884,8 +1879,8 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, KVSyncOpt002, TestSize.Level0)
     KvStoreNbDelegate::Option option;
     option.secOption.securityLabel = SecurityLabel::S3;
     option.secOption.securityFlag = SecurityFlag::SECE;
-    KvStoreNbDelegate *delegate2 = nullptr;
-    g_mgr.GetKvStore(STORE_ID_2, option, [&delegate2](DBStatus status, KvStoreNbDelegate *delegate) {
+    KvStoreNbDelegate* delegate2 = nullptr;
+    g_mgr.GetKvStore(STORE_ID_2, option, [&delegate2](DBStatus status, KvStoreNbDelegate* delegate) {
         delegate2 = delegate;
         EXPECT_EQ(status, OK);
     });
@@ -1965,11 +1960,11 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, KVSyncOpt004, TestSize.Level0)
      */
     std::map<std::string, DBStatus> result;
     std::set<Key> condition;
-    condition.insert({'k'});
+    condition.insert({ 'k' });
     Query query = Query::Select().InKeys(condition);
     DBStatus status = g_tool.SyncTest(g_kvDelegatePtr, devices, DistributedDB::SYNC_MODE_PUSH_ONLY, result, query);
     EXPECT_EQ(status, OK);
-    for (const auto &deviceId : devices) {
+    for (const auto& deviceId : devices) {
         EXPECT_EQ(result[deviceId], OK);
     }
 }
@@ -2136,4 +2131,4 @@ HWTEST_F(DistributedDBSingleVerP2PSyncCheckTest, KVTimeChange001, TestSize.Level
     EXPECT_EQ(messageCount, 0);
     g_communicatorAggregator->RegOnDispatch(nullptr);
 }
-}
+} // namespace

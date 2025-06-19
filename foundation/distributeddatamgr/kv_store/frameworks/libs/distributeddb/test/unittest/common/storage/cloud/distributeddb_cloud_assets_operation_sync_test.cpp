@@ -32,36 +32,40 @@ namespace {
 using namespace testing::ext;
 using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
-const char *g_createSQL =
-    "CREATE TABLE IF NOT EXISTS DistributedDBCloudAssetsOperationSyncTest(" \
-    "id TEXT PRIMARY KEY," \
-    "name TEXT," \
-    "height REAL ," \
-    "photo BLOB," \
-    "asset ASSET," \
-    "assets ASSETS," \
-    "age INT);";
+const char* g_createSQL = "CREATE TABLE IF NOT EXISTS DistributedDBCloudAssetsOperationSyncTest("
+                          "id TEXT PRIMARY KEY,"
+                          "name TEXT,"
+                          "height REAL ,"
+                          "photo BLOB,"
+                          "asset ASSET,"
+                          "assets ASSETS,"
+                          "age INT);";
 const int64_t g_syncWaitTime = 60;
-const Asset g_localAsset = {
-    .version = 2, .name = "Phone", .assetId = "0", .subpath = "/local/sync", .uri = "/cloud/sync",
-    .modifyTime = "123456", .createTime = "0", .size = "1024", .hash = "DEC"
-};
+const Asset g_localAsset = { .version = 2,
+    .name = "Phone",
+    .assetId = "0",
+    .subpath = "/local/sync",
+    .uri = "/cloud/sync",
+    .modifyTime = "123456",
+    .createTime = "0",
+    .size = "1024",
+    .hash = "DEC" };
 SyncProcess lastProcess_;
 
-void CreateUserDBAndTable(sqlite3 *&db)
+void CreateUserDBAndTable(sqlite3*& db)
 {
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, "PRAGMA journal_mode=WAL;"), SQLITE_OK);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, g_createSQL), SQLITE_OK);
 }
 
-void BlockSync(const Query &query, RelationalStoreDelegate *delegate)
+void BlockSync(const Query& query, RelationalStoreDelegate* delegate)
 {
     std::mutex dataMutex;
     std::condition_variable cv;
     bool finish = false;
     SyncProcess last;
-    auto callback = [&last, &cv, &dataMutex, &finish](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback = [&last, &cv, &dataMutex, &finish](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             if (item.second.process == DistributedDB::FINISHED) {
                 {
                     std::lock_guard<std::mutex> autoLock(dataMutex);
@@ -75,9 +79,7 @@ void BlockSync(const Query &query, RelationalStoreDelegate *delegate)
     LOGW("begin call sync");
     ASSERT_EQ(delegate->Sync({ "CLOUD" }, SYNC_MODE_CLOUD_MERGE, query, callback, g_syncWaitTime), OK);
     std::unique_lock<std::mutex> uniqueLock(dataMutex);
-    cv.wait(uniqueLock, [&finish]() {
-        return finish;
-    });
+    cv.wait(uniqueLock, [&finish]() { return finish; });
     lastProcess_ = last;
     LOGW("end call sync");
 }
@@ -88,19 +90,20 @@ public:
     static void TearDownTestCase();
     void SetUp() override;
     void TearDown() override;
+
 protected:
     void InitTestDir();
     DataBaseSchema GetSchema();
     void CloseDb();
-    void InsertUserTableRecord(const std::string &tableName, int64_t begin, int64_t count, int64_t photoSize,
-        bool assetIsNull);
-    void CheckAssetsCount(const std::vector<size_t> &expectCount);
+    void InsertUserTableRecord(
+        const std::string& tableName, int64_t begin, int64_t count, int64_t photoSize, bool assetIsNull);
+    void CheckAssetsCount(const std::vector<size_t>& expectCount);
     void UpdateCloudTableRecord(int64_t begin, int64_t count, bool assetIsNull);
-    void ForkDownloadAndRemoveAsset(DBStatus removeStatus, int &downLoadCount, int &removeCount);
+    void ForkDownloadAndRemoveAsset(DBStatus removeStatus, int& downLoadCount, int& removeCount);
     std::string testDir_;
     std::string storePath_;
-    sqlite3 *db_ = nullptr;
-    RelationalStoreDelegate *delegate_ = nullptr;
+    sqlite3* db_ = nullptr;
+    RelationalStoreDelegate* delegate_ = nullptr;
     std::shared_ptr<VirtualCloudDb> virtualCloudDb_ = nullptr;
     std::shared_ptr<VirtualAssetLoader> virtualAssetLoader_ = nullptr;
     std::shared_ptr<VirtualCloudDataTranslate> virtualTranslator_ = nullptr;
@@ -113,8 +116,7 @@ void DistributedDBCloudAssetsOperationSyncTest::SetUpTestCase()
     RuntimeConfig::SetCloudTranslate(std::make_shared<VirtualCloudDataTranslate>());
 }
 
-void DistributedDBCloudAssetsOperationSyncTest::TearDownTestCase()
-{}
+void DistributedDBCloudAssetsOperationSyncTest::TearDownTestCase() {}
 
 void DistributedDBCloudAssetsOperationSyncTest::SetUp()
 {
@@ -167,11 +169,9 @@ DataBaseSchema DistributedDBCloudAssetsOperationSyncTest::GetSchema()
     TableSchema tableSchema;
     tableSchema.name = tableName_;
     tableSchema.sharedTableName = tableName_ + "_shared";
-    tableSchema.fields = {
-        {"id", TYPE_INDEX<std::string>, true}, {"name", TYPE_INDEX<std::string>}, {"height", TYPE_INDEX<double>},
-        {"photo", TYPE_INDEX<Bytes>}, {"asset", TYPE_INDEX<Asset>}, {"assets", TYPE_INDEX<Assets>},
-        {"age", TYPE_INDEX<int64_t>}
-    };
+    tableSchema.fields = { { "id", TYPE_INDEX<std::string>, true }, { "name", TYPE_INDEX<std::string> },
+        { "height", TYPE_INDEX<double> }, { "photo", TYPE_INDEX<Bytes> }, { "asset", TYPE_INDEX<Asset> },
+        { "assets", TYPE_INDEX<Assets> }, { "age", TYPE_INDEX<int64_t> } };
     schema.tables.push_back(tableSchema);
     return schema;
 }
@@ -185,8 +185,8 @@ void DistributedDBCloudAssetsOperationSyncTest::CloseDb()
     mgr_ = nullptr;
 }
 
-void DistributedDBCloudAssetsOperationSyncTest::InsertUserTableRecord(const std::string &tableName, int64_t begin,
-    int64_t count, int64_t photoSize, bool assetIsNull)
+void DistributedDBCloudAssetsOperationSyncTest::InsertUserTableRecord(
+    const std::string& tableName, int64_t begin, int64_t count, int64_t photoSize, bool assetIsNull)
 {
     std::string photo(photoSize, 'v');
     int errCode;
@@ -205,9 +205,9 @@ void DistributedDBCloudAssetsOperationSyncTest::InsertUserTableRecord(const std:
         asset.name = name + "_2";
         assets.push_back(asset);
         string sql = "INSERT OR REPLACE INTO " + tableName +
-            " (id, name, height, photo, asset, assets, age) VALUES ('" + std::to_string(i) +
-            "', 'local', '178.0', '" + photo + "', ?, ?, '18');";
-        sqlite3_stmt *stmt = nullptr;
+                     " (id, name, height, photo, asset, assets, age) VALUES ('" + std::to_string(i) +
+                     "', 'local', '178.0', '" + photo + "', ?, ?, '18');";
+        sqlite3_stmt* stmt = nullptr;
         ASSERT_EQ(SQLiteUtils::GetStatement(db_, sql, stmt), E_OK);
         RuntimeContext::GetInstance()->AssetsToBlob(assets, assetsBlob);
         if (assetIsNull) {
@@ -241,10 +241,8 @@ void DistributedDBCloudAssetsOperationSyncTest::UpdateCloudTableRecord(int64_t b
         }
         record.push_back(data);
         VBucket log;
-        log.insert_or_assign(CloudDbConstant::CREATE_FIELD, static_cast<int64_t>(
-            now / CloudDbConstant::TEN_THOUSAND));
-        log.insert_or_assign(CloudDbConstant::MODIFY_FIELD, static_cast<int64_t>(
-            now / CloudDbConstant::TEN_THOUSAND));
+        log.insert_or_assign(CloudDbConstant::CREATE_FIELD, static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND));
+        log.insert_or_assign(CloudDbConstant::MODIFY_FIELD, static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND));
         log.insert_or_assign(CloudDbConstant::DELETE_FIELD, false);
         log.insert_or_assign(CloudDbConstant::GID_FIELD, std::to_string(i));
         extend.push_back(log);
@@ -253,7 +251,7 @@ void DistributedDBCloudAssetsOperationSyncTest::UpdateCloudTableRecord(int64_t b
     ASSERT_EQ(virtualCloudDb_->BatchUpdate(tableName_, std::move(record), extend), DBStatus::OK);
 }
 
-void DistributedDBCloudAssetsOperationSyncTest::CheckAssetsCount(const std::vector<size_t> &expectCount)
+void DistributedDBCloudAssetsOperationSyncTest::CheckAssetsCount(const std::vector<size_t>& expectCount)
 {
     std::vector<VBucket> allData;
     auto dbSchema = GetSchema();
@@ -261,7 +259,7 @@ void DistributedDBCloudAssetsOperationSyncTest::CheckAssetsCount(const std::vect
     ASSERT_EQ(RelationalTestUtils::SelectData(db_, dbSchema.tables[0], allData), E_OK);
     int index = 0;
     ASSERT_EQ(allData.size(), expectCount.size());
-    for (const auto &data : allData) {
+    for (const auto& data : allData) {
         auto colIter = data.find("assets");
         EXPECT_NE(colIter, data.end());
         if (colIter == data.end()) {
@@ -273,7 +271,7 @@ void DistributedDBCloudAssetsOperationSyncTest::CheckAssetsCount(const std::vect
         auto assets = RelationalTestUtils::GetAssets(colValue, translate);
         LOGI("[DistributedDBCloudAssetsOperationSyncTest] Check data index %d", index);
         EXPECT_EQ(assets.size(), expectCount[index]);
-        for (const auto &item : assets) {
+        for (const auto& item : assets) {
             LOGI("[DistributedDBCloudAssetsOperationSyncTest] Asset name %s status %" PRIu32, item.name.c_str(),
                 item.status);
         }
@@ -281,17 +279,17 @@ void DistributedDBCloudAssetsOperationSyncTest::CheckAssetsCount(const std::vect
     }
 }
 
-void DistributedDBCloudAssetsOperationSyncTest::ForkDownloadAndRemoveAsset(DBStatus removeStatus, int &downLoadCount,
-    int &removeCount)
+void DistributedDBCloudAssetsOperationSyncTest::ForkDownloadAndRemoveAsset(
+    DBStatus removeStatus, int& downLoadCount, int& removeCount)
 {
-    virtualAssetLoader_->ForkDownload([this, &downLoadCount](std::map<std::string, Assets> &assets) {
+    virtualAssetLoader_->ForkDownload([this, &downLoadCount](std::map<std::string, Assets>& assets) {
         downLoadCount++;
         if (downLoadCount == 1) {
             std::string sql = "UPDATE " + tableName_ + " SET assets = NULL WHERE id = 0;";
             ASSERT_EQ(RelationalTestUtils::ExecSql(db_, sql), SQLITE_OK);
         }
     });
-    virtualAssetLoader_->ForkRemoveLocalAssets([removeStatus, &removeCount](const std::vector<Asset> &assets) {
+    virtualAssetLoader_->ForkRemoveLocalAssets([removeStatus, &removeCount](const std::vector<Asset>& assets) {
         EXPECT_EQ(assets.size(), 2u); // one record has 2 asset
         removeCount++;
         return removeStatus;
@@ -313,14 +311,14 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, SyncWithAssetOperation001, T
     const int deleteAssetsCount = 4;
     InsertUserTableRecord(tableName_, 0, photoSize, actualCount, false);
     std::string tableName = tableName_;
-    virtualCloudDb_->ForkUpload([this, deleteDataCount, deleteAssetsCount](const std::string &, VBucket &) {
+    virtualCloudDb_->ForkUpload([this, deleteDataCount, deleteAssetsCount](const std::string&, VBucket&) {
         for (int64_t i = 0; i < deleteDataCount; i++) {
             std::string sql = "DELETE FROM " + tableName_ + " WHERE id = " + std::to_string(i) + ";";
             ASSERT_EQ(RelationalTestUtils::ExecSql(db_, sql), SQLITE_OK);
         }
         for (int64_t i = deleteDataCount; i < deleteDataCount + deleteAssetsCount; i++) {
-            std::string sql = "UPDATE " + tableName_ + " SET asset = NULL, assets = NULL WHERE id = " +
-                std::to_string(i) + ";";
+            std::string sql =
+                "UPDATE " + tableName_ + " SET asset = NULL, assets = NULL WHERE id = " + std::to_string(i) + ";";
             ASSERT_EQ(RelationalTestUtils::ExecSql(db_, sql), SQLITE_OK);
         }
     });
@@ -370,7 +368,7 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, SyncWithAssetOperation003, T
 {
     InsertUserTableRecord(tableName_, 0, 1, 10, false); // 1 is size, 10 is count
     int uploadCount = 0;
-    virtualCloudDb_->ForkUpload([this, &uploadCount](const std::string &, VBucket &) {
+    virtualCloudDb_->ForkUpload([this, &uploadCount](const std::string&, VBucket&) {
         if (uploadCount > 0) {
             return;
         }
@@ -385,7 +383,7 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, SyncWithAssetOperation003, T
     virtualCloudDb_->ForkUpload(nullptr);
 
     std::string sql = "SELECT assets from " + tableName_ + " where id = 0;";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     ASSERT_EQ(SQLiteUtils::GetStatement(db_, sql, stmt), E_OK);
     while (SQLiteUtils::StepWithRetry(stmt) == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
         ASSERT_EQ(sqlite3_column_type(stmt, 0), SQLITE_BLOB);
@@ -458,7 +456,7 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, IgnoreRecord001, TestSize.Le
 
     std::vector<VBucket> logs;
     EXPECT_EQ(RelationalTestUtils::GetRecordLog(db_, tableName_, logs), E_OK);
-    for (const auto &log : logs) {
+    for (const auto& log : logs) {
         int64_t cursor = std::get<int64_t>(log.at("cursor"));
         EXPECT_GE(cursor, 0);
     }
@@ -574,7 +572,7 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, UpsertData002, TestSize.Leve
     auto dbSchema = GetSchema();
     ASSERT_GT(dbSchema.tables.size(), 0u);
     ASSERT_EQ(RelationalTestUtils::SelectData(db_, dbSchema.tables[0], allData), E_OK);
-    for (const auto &data : allData) {
+    for (const auto& data : allData) {
         ASSERT_EQ(std::get<std::string>(data.at("name")), "local");
     }
 }
@@ -599,8 +597,8 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, SyncWithAssetConflict001, Te
     auto dbSchema = GetSchema();
     ASSERT_GT(dbSchema.tables.size(), 0u);
     auto assets = RelationalTestUtils::GetAllAssets(db_, dbSchema.tables[0], virtualTranslator_);
-    for (const auto &oneRow : assets) {
-        for (const auto &asset : oneRow) {
+    for (const auto& oneRow : assets) {
+        for (const auto& asset : oneRow) {
             EXPECT_EQ(asset.status, static_cast<uint32_t>(AssetStatus::NORMAL));
         }
     }
@@ -632,15 +630,14 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, UpsertDataInvalid001, TestSi
      * @tc.steps:step3. UpsertData to not device table and shared table.
      * @tc.expected: step3. NOT_FOUND.
      */
-    const char *createSQL =
-        "CREATE TABLE IF NOT EXISTS testing(" \
-        "id TEXT PRIMARY KEY," \
-        "name TEXT," \
-        "height REAL ," \
-        "photo BLOB," \
-        "asset ASSET," \
-        "assets ASSETS," \
-        "age INT);";
+    const char* createSQL = "CREATE TABLE IF NOT EXISTS testing("
+                            "id TEXT PRIMARY KEY,"
+                            "name TEXT,"
+                            "height REAL ,"
+                            "photo BLOB,"
+                            "asset ASSET,"
+                            "assets ASSETS,"
+                            "age INT);";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db_, createSQL), SQLITE_OK);
     EXPECT_EQ(delegate_->UpsertData("testing", { record }), NOT_FOUND);
     /**
@@ -666,21 +663,20 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, UpsertDataInvalid002, TestSi
      * @tc.steps:step1. create user table.
      * @tc.expected: step1. INVALID_ARGS.
      */
-    const char *createSQL =
-        "CREATE TABLE IF NOT EXISTS devTable(" \
-        "id TEXT PRIMARY KEY," \
-        "name TEXT," \
-        "height REAL ," \
-        "photo BLOB," \
-        "asset ASSET," \
-        "assets ASSETS," \
-        "age INT);";
+    const char* createSQL = "CREATE TABLE IF NOT EXISTS devTable("
+                            "id TEXT PRIMARY KEY,"
+                            "name TEXT,"
+                            "height REAL ,"
+                            "photo BLOB,"
+                            "asset ASSET,"
+                            "assets ASSETS,"
+                            "age INT);";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db_, createSQL), SQLITE_OK);
     /**
      * @tc.steps:step2. create device table.
      * @tc.expected: step2. OK.
      */
-    RelationalStoreDelegate *delegate1 = nullptr;
+    RelationalStoreDelegate* delegate1 = nullptr;
     std::shared_ptr<RelationalStoreManager> mgr1 = std::make_shared<RelationalStoreManager>(APP_ID, USER_ID);
     RelationalStoreDelegate::Option option;
     ASSERT_EQ(mgr1->OpenStore(storePath_, STORE_ID_1, option, delegate1), DBStatus::OK);
@@ -691,11 +687,9 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, UpsertDataInvalid002, TestSi
     TableSchema tableSchema;
     tableSchema.name = deviceTableName;
     tableSchema.sharedTableName = deviceTableName + "_shared";
-    tableSchema.fields = {
-        {"id", TYPE_INDEX<std::string>, true}, {"name", TYPE_INDEX<std::string>}, {"height", TYPE_INDEX<double>},
-        {"photo", TYPE_INDEX<Bytes>}, {"asset", TYPE_INDEX<Asset>}, {"assets", TYPE_INDEX<Assets>},
-        {"age", TYPE_INDEX<int64_t>}
-    };
+    tableSchema.fields = { { "id", TYPE_INDEX<std::string>, true }, { "name", TYPE_INDEX<std::string> },
+        { "height", TYPE_INDEX<double> }, { "photo", TYPE_INDEX<Bytes> }, { "asset", TYPE_INDEX<Asset> },
+        { "assets", TYPE_INDEX<Assets> }, { "age", TYPE_INDEX<int64_t> } };
     dataBaseSchema.tables.push_back(tableSchema);
     ASSERT_EQ(delegate1->SetCloudDbSchema(dataBaseSchema), DBStatus::OK);
     /**
@@ -728,11 +722,16 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, UploadAssetsTest001, TestSiz
      * @tc.expected: step2. ok.
      */
     int recordIndex = 0;
-    Asset tempAsset = {
-            .version = 2, .name = "Phone", .assetId = "0", .subpath = "/local/sync", .uri = "/cloud/sync",
-            .modifyTime = "123456", .createTime = "0", .size = "1024", .hash = "DEC"
-    };
-    virtualCloudDb_->ForkUpload([&tempAsset, &recordIndex](const std::string &tableName, VBucket &extend) {
+    Asset tempAsset = { .version = 2,
+        .name = "Phone",
+        .assetId = "0",
+        .subpath = "/local/sync",
+        .uri = "/cloud/sync",
+        .modifyTime = "123456",
+        .createTime = "0",
+        .size = "1024",
+        .hash = "DEC" };
+    virtualCloudDb_->ForkUpload([&tempAsset, &recordIndex](const std::string& tableName, VBucket& extend) {
         Asset asset;
         Assets assets;
         switch (recordIndex) {
@@ -770,7 +769,7 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, UploadAssetsTest001, TestSiz
      */
     Query query = Query::Select().FromTable({ tableName_ });
     BlockSync(query, delegate_);
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.total, 10u);
         EXPECT_EQ(table.second.upLoadInfo.failCount, 3u);
         EXPECT_EQ(table.second.upLoadInfo.successCount, 7u);
@@ -805,11 +804,10 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, UploadAssetsTest002, TestSiz
      * @tc.steps:step3. Set callback function to cause some upstream data to fail.
      * @tc.expected: step3. ok.
      */
-    virtualCloudDb_->ForkUpload([](const std::string &tableName, VBucket &extend) {
-        extend[std::string(CloudDbConstant::GID_FIELD)] = "";
-    });
+    virtualCloudDb_->ForkUpload(
+        [](const std::string& tableName, VBucket& extend) { extend[std::string(CloudDbConstant::GID_FIELD)] = ""; });
     BlockSync(query, delegate_);
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.total, 5u);
         EXPECT_EQ(table.second.upLoadInfo.failCount, 0u);
         EXPECT_EQ(table.second.upLoadInfo.successCount, 5u);
@@ -837,7 +835,7 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, UploadAssetsTest003, TestSiz
      * @tc.expected: step2. ok.
      */
     int uploadCount = 0;
-    virtualCloudDb_->ForkUpload([&uploadCount](const std::string &tableName, VBucket &extend) {
+    virtualCloudDb_->ForkUpload([&uploadCount](const std::string& tableName, VBucket& extend) {
         if (uploadCount < 30) { // There are a total of 30 pieces of data in one batch of upstream data
             extend[std::string(CloudDbConstant::ERROR_FIELD)] =
                 static_cast<int64_t>(DBStatus::CLOUD_RECORD_ALREADY_EXISTED);
@@ -846,7 +844,7 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, UploadAssetsTest003, TestSiz
     });
     Query query = Query::Select().FromTable({ tableName_ });
     BlockSync(query, delegate_);
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.batchIndex, 4u);
         EXPECT_EQ(table.second.upLoadInfo.total, 70u);
         EXPECT_EQ(table.second.upLoadInfo.failCount, 0u);
@@ -855,5 +853,5 @@ HWTEST_F(DistributedDBCloudAssetsOperationSyncTest, UploadAssetsTest003, TestSiz
     }
     virtualCloudDb_->ForkUpload(nullptr);
 }
-}
+} // namespace
 #endif

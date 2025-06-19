@@ -386,8 +386,8 @@ void UpdateOptionSizeByMaxOrMinCalcLayoutConstraint(OptionalSizeF& frameSize,
     }
 }
 
-void UpdateConstraintByRawConstraint(SizeF& validMinSize, SizeF& validMaxSize,
-    const std::unique_ptr<MeasureProperty>& rawConstraint)
+void UpdateConstraintByRawConstraint(
+    SizeF& validMinSize, SizeF& validMaxSize, const std::unique_ptr<MeasureProperty>& rawConstraint)
 {
     if (rawConstraint->minSize) {
         if (!rawConstraint->minSize.value().Width()) {
@@ -425,9 +425,8 @@ void ApplyConstraint(OptionalSizeF& idealSize, const LayoutConstraintF& layoutCo
         rawConstraint != nullptr);
 }
 
-OptionalSizeF CreateIdealSizeByPercentRef(
-    const LayoutConstraintF& layoutConstraint, Axis axis, MeasureType measureType, bool needToConstrain,
-    const std::unique_ptr<MeasureProperty>& rawConstraint)
+OptionalSizeF CreateIdealSizeByPercentRef(const LayoutConstraintF& layoutConstraint, Axis axis, MeasureType measureType,
+    bool needToConstrain, const std::unique_ptr<MeasureProperty>& rawConstraint)
 {
     OptionalSizeF idealSize;
     do {

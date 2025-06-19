@@ -123,8 +123,8 @@ const float BUILDER_WIDTH = 150.0f;
 const float BUILDER_HEIGHT = 75.0f;
 const SizeF BUILDER_SIZE(BUILDER_WIDTH, BUILDER_HEIGHT);
 const uint32_t SYMBOL_ID = 1;
-std::list<std::pair<std::string, int32_t>> TEXT_FONTFEATURE = {{ "subs", 1 }};
-std::list<std::pair<std::string, int32_t>> TEXT_FONTFEATURE_2 = {{ "subs", 0 }};
+std::list<std::pair<std::string, int32_t>> TEXT_FONTFEATURE = { { "subs", 1 } };
+std::list<std::pair<std::string, int32_t>> TEXT_FONTFEATURE_2 = { { "subs", 0 } };
 std::vector<Color> SYMBOL_COLOR_LIST_1 = { Color::FromRGB(255, 100, 100) };
 std::vector<Color> SYMBOL_COLOR_LIST_2 = { Color::FromRGB(255, 100, 100), Color::FromRGB(255, 255, 100) };
 const uint32_t RENDER_STRATEGY_SINGLE = 0;
@@ -153,28 +153,22 @@ const TextStyle TEXT_STYLE_1(10.0);
 const TextStyle TEXT_STYLE_2(20.0);
 const TextStyle TEXT_STYLE_3(30.0);
 TextSpanOptions TEXT_SPAN_OPTIONS_1 = { .value = INIT_VALUE_1, .style = TEXT_STYLE_1 };
-const ImageSpanAttribute IMAGE_SPAN_ATTRIBUTE_1 = {
-    .size = ImageSpanSize{ .width = 200.0_px, .height = 100.0_px },
+const ImageSpanAttribute IMAGE_SPAN_ATTRIBUTE_1 = { .size = ImageSpanSize { .width = 200.0_px, .height = 100.0_px },
     .verticalAlign = VerticalAlign::CENTER,
     .objectFit = ImageFit::COVER,
     .marginProp = std::nullopt,
     .borderRadius = std::nullopt,
-    .paddingProp = std::nullopt
-};
-const ImageSpanOptions IMAGE_SPAN_OPTIONS_1 = {
-    .offset = std::nullopt,
+    .paddingProp = std::nullopt };
+const ImageSpanOptions IMAGE_SPAN_OPTIONS_1 = { .offset = std::nullopt,
     .image = "app.media.icon",
     .bundleName = std::nullopt,
     .moduleName = std::nullopt,
     .imagePixelMap = std::nullopt,
-    .imageAttribute = IMAGE_SPAN_ATTRIBUTE_1
-};
-const SymbolSpanOptions SYMBOL_SPAN_OPTIONS_1 = {
-    .offset = std::nullopt,
+    .imageAttribute = IMAGE_SPAN_ATTRIBUTE_1 };
+const SymbolSpanOptions SYMBOL_SPAN_OPTIONS_1 = { .offset = std::nullopt,
     .symbolId = 0,
     .style = TEXT_STYLE_1,
-    .resourceObject = nullptr
-};
+    .resourceObject = nullptr };
 } // namespace
 
 struct TestCursorItem {

@@ -207,10 +207,12 @@ void MarqueePattern::PlayMarqueeAnimation(float start, int32_t playCount, bool n
     float calculateStart = CalculateStart();
     auto direction = GetLayoutProperty<MarqueeLayoutProperty>()->GetNonAutoLayoutDirection();
     bool isRtl = direction == TextDirection::RTL ? true : false;
-    if (isRtl) std::swap(calculateEnd, calculateStart);
+    if (isRtl)
+        std::swap(calculateEnd, calculateStart);
     lastAnimationParam_.lastEnd = calculateEnd;
     lastAnimationParam_.lastStart = calculateStart;
-    if (isFirstStart) calculateStart = start;
+    if (isFirstStart)
+        calculateStart = start;
     auto duration = static_cast<int32_t>(std::abs(calculateEnd - calculateStart) * DEFAULT_MARQUEE_SCROLL_DELAY);
     lastAnimationParam_.lastDistance = std::abs(calculateEnd - calculateStart);
     lastAnimationParam_.lastStep = 1.0f;
@@ -272,7 +274,8 @@ void MarqueePattern::ActionAnimation(AnimationOption& option, float end, int32_t
                 onFinish();
                 return;
             }
-            taskExecutor->PostTask([onFinish]() {onFinish();}, TaskExecutor::TaskType::UI, "ArkUIMarqueePlayAnimation");
+            taskExecutor->PostTask(
+                [onFinish]() { onFinish(); }, TaskExecutor::TaskType::UI, "ArkUIMarqueePlayAnimation");
         },
         [weak = AceType::WeakClaim(this)]() {
             auto pattern = weak.Upgrade();
@@ -375,7 +378,7 @@ float MarqueePattern::GetTextOffset()
     if (playStatus && (lastAnimationParam_.lastStartMilliseconds > ANIMATION_INITIAL_TIME) &&
         (marqueeUpdateStrategy == MarqueeUpdateStrategy::PRESERVE_POSITION)) {
         auto currentMilliseconds = GetMilliseconds();
-        auto animationSpeed = lastAnimationParam_.lastDistance/ lastAnimationParam_.lastDuration;
+        auto animationSpeed = lastAnimationParam_.lastDistance / lastAnimationParam_.lastDuration;
         auto diffMilliseconds =
             std::abs(static_cast<int32_t>(currentMilliseconds - lastAnimationParam_.lastStartMilliseconds));
         auto tempStartPosition = lastAnimationParam_.lastAnimationPosition;
@@ -608,7 +611,8 @@ float MarqueePattern::GetTextStart()
     float start = GetTextOffset();
     auto direction = GetLayoutProperty<MarqueeLayoutProperty>()->GetNonAutoLayoutDirection();
     bool isRtl = direction == TextDirection::RTL ? true : false;
-    if (!isRtl || !IsRunMarquee()) return start;
+    if (!isRtl || !IsRunMarquee())
+        return start;
 
     auto host = GetHost();
     CHECK_NULL_RETURN(host, start);
@@ -651,7 +655,7 @@ bool MarqueePattern::IsRunMarquee()
     if (layoutProperty->GetPaddingProperty()) {
         const auto& paddingProperty = layoutProperty->GetPaddingProperty();
         padding = paddingProperty->left.value_or(CalcLength(0.0)).GetDimension().ConvertToPx() +
-            paddingProperty->right.value_or(CalcLength(0.0)).GetDimension().ConvertToPx();
+                  paddingProperty->right.value_or(CalcLength(0.0)).GetDimension().ConvertToPx();
     }
     return GreatOrEqual(textWidth + padding, marqueeSize.Width());
 }

@@ -55,17 +55,17 @@ public:
 private:
     struct State {
         virtual ~State() = default;
-        std::function<void()> func{};
+        std::function<void()> func {};
         std::string name;
     };
 
     void SetNameInternal();
     static void* Run(void* arg); // NOLINT: void*
 
-    pthread_t id_{};
+    pthread_t id_ {};
     std::string name_;
     ThreadPriority priority_;
-    std::unique_ptr<State> state_{};
+    std::unique_ptr<State> state_ {};
 };
 } // namespace OSAL
 } // namespace Media

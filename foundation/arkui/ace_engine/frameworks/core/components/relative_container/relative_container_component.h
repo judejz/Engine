@@ -22,16 +22,13 @@
 #include "core/components/relative_container/relative_container_element.h"
 #include "core/components/relative_container/render_relative_container.h"
 
-
 namespace OHOS::Ace {
 
 class ACE_EXPORT RelativeContainerComponent : public ComponentGroup {
     DECLARE_ACE_TYPE(RelativeContainerComponent, ComponentGroup);
 
 public:
-    RelativeContainerComponent(const std::list<RefPtr<Component>>& children)
-        : ComponentGroup(children)
-    {}
+    RelativeContainerComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children) {}
     ~RelativeContainerComponent() override = default;
 
     RefPtr<Element> CreateElement() override

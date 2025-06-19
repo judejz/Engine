@@ -72,8 +72,7 @@ DisplayInfo::DisplayInfo()
     SetDisplayOrientation(arkOrientation);
 }
 
-DisplayInfo::~DisplayInfo()
-{}
+DisplayInfo::~DisplayInfo() {}
 
 DisplayId DisplayInfo::GetDisplayId() const
 {

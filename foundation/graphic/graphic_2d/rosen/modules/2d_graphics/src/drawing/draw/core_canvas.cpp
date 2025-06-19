@@ -20,77 +20,76 @@
 
 namespace OHOS {
 namespace Rosen {
-#define DRAW_API_WITH_PAINT(func, ...)                                                     \
-    do {                                                                                   \
-        bool brushValid = paintBrush_.IsValid();                                           \
-        bool penValid = paintPen_.IsValid();                                               \
-        if (!brushValid && !penValid) {                                                    \
-            impl_->func(__VA_ARGS__, defaultPaint_);                                       \
-            return;                                                                        \
-        }                                                                                  \
-        if (brushValid && penValid && Paint::CanCombinePaint(paintBrush_, paintPen_)) {    \
-            paintPen_.SetStyle(Paint::PaintStyle::PAINT_FILL_STROKE);                      \
-            impl_->func(__VA_ARGS__, paintPen_);                                           \
-            paintPen_.SetStyle(Paint::PaintStyle::PAINT_STROKE);                           \
-            return;                                                                        \
-        }                                                                                  \
-        if (brushValid) {                                                                  \
-            impl_->func(__VA_ARGS__, paintBrush_);                                         \
-        }                                                                                  \
-        if (penValid) {                                                                    \
-            impl_->func(__VA_ARGS__, paintPen_);                                           \
-        }                                                                                  \
+#define DRAW_API_WITH_PAINT(func, ...)                                                  \
+    do {                                                                                \
+        bool brushValid = paintBrush_.IsValid();                                        \
+        bool penValid = paintPen_.IsValid();                                            \
+        if (!brushValid && !penValid) {                                                 \
+            impl_->func(__VA_ARGS__, defaultPaint_);                                    \
+            return;                                                                     \
+        }                                                                               \
+        if (brushValid && penValid && Paint::CanCombinePaint(paintBrush_, paintPen_)) { \
+            paintPen_.SetStyle(Paint::PaintStyle::PAINT_FILL_STROKE);                   \
+            impl_->func(__VA_ARGS__, paintPen_);                                        \
+            paintPen_.SetStyle(Paint::PaintStyle::PAINT_STROKE);                        \
+            return;                                                                     \
+        }                                                                               \
+        if (brushValid) {                                                               \
+            impl_->func(__VA_ARGS__, paintBrush_);                                      \
+        }                                                                               \
+        if (penValid) {                                                                 \
+            impl_->func(__VA_ARGS__, paintPen_);                                        \
+        }                                                                               \
     } while (0)
 
-
-#define DRAW_API_WITH_PAINT_LOOPER(func, ...)                                              \
-do {                                                                                       \
-    bool brushValid = paintBrush_.IsValid();                                               \
-    bool penValid = paintPen_.IsValid();                                                   \
-    if (!brushValid && !penValid) {                                                        \
-        impl_->func(__VA_ARGS__, defaultPaint_);                                           \
-        return;                                                                            \
-    }                                                                                      \
-    if (brushValid && penValid && Paint::CanCombinePaint(paintBrush_, paintPen_)) {        \
-        paintPen_.SetStyle(Paint::PaintStyle::PAINT_FILL_STROKE);                          \
-        std::shared_ptr looper = paintPen_.GetLooper();                                    \
-        if (looper != nullptr) {                                                           \
-            Paint looperPaint;                                                             \
-            GetLooperPaint(paintPen_, looperPaint);                                        \
-            impl_->Save();                                                                 \
-            impl_->Translate(looper->GetXOffset(), looper->GetYOffset());                  \
-            impl_->func(__VA_ARGS__, looperPaint);                                         \
-            impl_->Restore();                                                              \
-        }                                                                                  \
-        impl_->func(__VA_ARGS__, paintPen_);                                               \
-        paintPen_.SetStyle(Paint::PaintStyle::PAINT_STROKE);                               \
-        return;                                                                            \
-    }                                                                                      \
-    if (brushValid) {                                                                      \
-        std::shared_ptr looper = paintBrush_.GetLooper();                                  \
-        if (looper != nullptr) {                                                           \
-            Paint looperPaint;                                                             \
-            GetLooperPaint(paintBrush_, looperPaint);                                      \
-            impl_->Save();                                                                 \
-            impl_->Translate(looper->GetXOffset(), looper->GetYOffset());                  \
-            impl_->func(__VA_ARGS__, looperPaint);                                         \
-            impl_->Restore();                                                              \
-        }                                                                                  \
-        impl_->func(__VA_ARGS__, paintBrush_);                                             \
-    }                                                                                      \
-    if (penValid) {                                                                        \
-        std::shared_ptr looper = paintPen_.GetLooper();                                    \
-        if (looper != nullptr) {                                                           \
-            Paint looperPaint;                                                             \
-            GetLooperPaint(paintPen_, looperPaint);                                        \
-            impl_->Save();                                                                 \
-            impl_->Translate(looper->GetXOffset(), looper->GetYOffset());                  \
-            impl_->func(__VA_ARGS__, looperPaint);                                         \
-            impl_->Restore();                                                              \
-        }                                                                                  \
-        impl_->func(__VA_ARGS__, paintPen_);                                               \
-    }                                                                                      \
-} while (0)
+#define DRAW_API_WITH_PAINT_LOOPER(func, ...)                                           \
+    do {                                                                                \
+        bool brushValid = paintBrush_.IsValid();                                        \
+        bool penValid = paintPen_.IsValid();                                            \
+        if (!brushValid && !penValid) {                                                 \
+            impl_->func(__VA_ARGS__, defaultPaint_);                                    \
+            return;                                                                     \
+        }                                                                               \
+        if (brushValid && penValid && Paint::CanCombinePaint(paintBrush_, paintPen_)) { \
+            paintPen_.SetStyle(Paint::PaintStyle::PAINT_FILL_STROKE);                   \
+            std::shared_ptr looper = paintPen_.GetLooper();                             \
+            if (looper != nullptr) {                                                    \
+                Paint looperPaint;                                                      \
+                GetLooperPaint(paintPen_, looperPaint);                                 \
+                impl_->Save();                                                          \
+                impl_->Translate(looper->GetXOffset(), looper->GetYOffset());           \
+                impl_->func(__VA_ARGS__, looperPaint);                                  \
+                impl_->Restore();                                                       \
+            }                                                                           \
+            impl_->func(__VA_ARGS__, paintPen_);                                        \
+            paintPen_.SetStyle(Paint::PaintStyle::PAINT_STROKE);                        \
+            return;                                                                     \
+        }                                                                               \
+        if (brushValid) {                                                               \
+            std::shared_ptr looper = paintBrush_.GetLooper();                           \
+            if (looper != nullptr) {                                                    \
+                Paint looperPaint;                                                      \
+                GetLooperPaint(paintBrush_, looperPaint);                               \
+                impl_->Save();                                                          \
+                impl_->Translate(looper->GetXOffset(), looper->GetYOffset());           \
+                impl_->func(__VA_ARGS__, looperPaint);                                  \
+                impl_->Restore();                                                       \
+            }                                                                           \
+            impl_->func(__VA_ARGS__, paintBrush_);                                      \
+        }                                                                               \
+        if (penValid) {                                                                 \
+            std::shared_ptr looper = paintPen_.GetLooper();                             \
+            if (looper != nullptr) {                                                    \
+                Paint looperPaint;                                                      \
+                GetLooperPaint(paintPen_, looperPaint);                                 \
+                impl_->Save();                                                          \
+                impl_->Translate(looper->GetXOffset(), looper->GetYOffset());           \
+                impl_->func(__VA_ARGS__, looperPaint);                                  \
+                impl_->Restore();                                                       \
+            }                                                                           \
+            impl_->func(__VA_ARGS__, paintPen_);                                        \
+        }                                                                               \
+    } while (0)
 
 namespace Drawing {
 static void GetLooperPaint(const Paint& paint, Paint& looperPaint)
@@ -171,8 +170,7 @@ ImageInfo CoreCanvas::GetImageInfo()
     return impl_->GetImageInfo();
 }
 
-bool CoreCanvas::ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-    int srcX, int srcY)
+bool CoreCanvas::ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int srcX, int srcY)
 {
     return impl_->ReadPixels(dstInfo, dstPixels, dstRowBytes, srcX, srcY);
 }
@@ -301,14 +299,13 @@ void CoreCanvas::DrawBitmap(const Bitmap& bitmap, const scalar px, const scalar 
     DRAW_API_WITH_PAINT(DrawBitmap, bitmap, px, py);
 }
 
-void CoreCanvas::DrawImageNine(const Image* image, const RectI& center, const Rect& dst,
-    FilterMode filter, const Brush* brush)
+void CoreCanvas::DrawImageNine(
+    const Image* image, const RectI& center, const Rect& dst, FilterMode filter, const Brush* brush)
 {
     impl_->DrawImageNine(image, center, dst, filter, brush);
 }
 
-void CoreCanvas::DrawImageLattice(const Image* image, const Lattice& lattice, const Rect& dst,
-    FilterMode filter)
+void CoreCanvas::DrawImageLattice(const Image* image, const Lattice& lattice, const Rect& dst, FilterMode filter)
 {
     DRAW_API_WITH_PAINT(DrawImageLattice, image, lattice, dst, filter);
 }

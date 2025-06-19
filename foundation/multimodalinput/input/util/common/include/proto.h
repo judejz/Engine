@@ -45,9 +45,7 @@ enum TokenType : int32_t {
     TOKEN_SHELL,
 };
 
-enum ANTTimeOutTime : int64_t {
-    INPUT_UI_TIMEOUT_TIME = 5 * 1000000
-};
+enum ANTTimeOutTime : int64_t { INPUT_UI_TIMEOUT_TIME = 5 * 1000000 };
 
 enum ANREventType {
     ANR_DISPATCH,

@@ -24,11 +24,11 @@ namespace OHOS {
 namespace Media {
 class BufferPackerStream : public PackerStream {
 public:
-    BufferPackerStream(uint8_t *outputData, uint32_t maxSize);
+    BufferPackerStream(uint8_t* outputData, uint32_t maxSize);
     ~BufferPackerStream() = default;
-    bool Write(const uint8_t *buffer, uint32_t size) override;
+    bool Write(const uint8_t* buffer, uint32_t size) override;
     int64_t BytesWritten() override;
-    bool GetCapicity(size_t &size) override;
+    bool GetCapicity(size_t& size) override;
 
     uint8_t* GetAddr() const override
     {
@@ -41,10 +41,11 @@ public:
     }
 
     ImagePlugin::OutputStreamType GetType() override;
+
 private:
     DISALLOW_COPY(BufferPackerStream);
 
-    uint8_t *outputData_ = nullptr;
+    uint8_t* outputData_ = nullptr;
     uint32_t maxSize_ = 0;
     int64_t offset_ = 0;
 };

@@ -23,28 +23,28 @@ namespace Media {
 namespace Plugins {
 class ReferenceParserManager {
 public:
-    static std::shared_ptr<ReferenceParserManager> Create(CodecType codecType, std::vector<uint32_t> &IFramePos);
+    static std::shared_ptr<ReferenceParserManager> Create(CodecType codecType, std::vector<uint32_t>& IFramePos);
     ReferenceParserManager() {};
-    ReferenceParserManager(const ReferenceParserManager &) = delete;
-    ReferenceParserManager operator=(const ReferenceParserManager &) = delete;
+    ReferenceParserManager(const ReferenceParserManager&) = delete;
+    ReferenceParserManager operator=(const ReferenceParserManager&) = delete;
     ~ReferenceParserManager();
     static bool Init();
 
-    Status ParserNalUnits(uint8_t *nalData, int32_t nalDataSize, uint32_t frameId, int64_t dts);
-    Status ParserExtraData(uint8_t *extraData, int32_t extraDataSize);
-    Status ParserSdtpData(uint8_t *sdtpData, int32_t sdtpDataSize);
-    Status GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo &frameLayerInfo);
-    Status GetFrameLayerInfo(int64_t dts, FrameLayerInfo &frameLayerInfo);
-    Status GetGopLayerInfo(uint32_t gopId, GopLayerInfo &gopLayerInfo);
-    
+    Status ParserNalUnits(uint8_t* nalData, int32_t nalDataSize, uint32_t frameId, int64_t dts);
+    Status ParserExtraData(uint8_t* extraData, int32_t extraDataSize);
+    Status ParserSdtpData(uint8_t* sdtpData, int32_t sdtpDataSize);
+    Status GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo& frameLayerInfo);
+    Status GetFrameLayerInfo(int64_t dts, FrameLayerInfo& frameLayerInfo);
+    Status GetGopLayerInfo(uint32_t gopId, GopLayerInfo& gopLayerInfo);
+
 private:
-    RefParser *referenceParser_ {nullptr};
+    RefParser* referenceParser_ { nullptr };
     // .so initialize
-    static void *handler_;
-    static void *LoadPluginFile(const std::string &path);
-    static bool CheckSymbol(void *handler);
-    using CreateFunc = RefParser *(*)(CodecType, std::vector<uint32_t>&);
-    using DestroyFunc = void (*)(RefParser *);
+    static void* handler_;
+    static void* LoadPluginFile(const std::string& path);
+    static bool CheckSymbol(void* handler);
+    using CreateFunc = RefParser* (*)(CodecType, std::vector<uint32_t>&);
+    using DestroyFunc = void (*)(RefParser*);
     static CreateFunc createFunc_;
     static DestroyFunc destroyFunc_;
     static std::mutex mtx_;

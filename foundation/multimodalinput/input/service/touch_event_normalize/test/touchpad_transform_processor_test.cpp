@@ -39,13 +39,9 @@ private:
     bool preRotateSwitch_ { true };
 };
 
-void TouchPadTransformProcessorTest::SetUpTestCase(void)
-{
-}
+void TouchPadTransformProcessorTest::SetUpTestCase(void) {}
 
-void TouchPadTransformProcessorTest::TearDownTestCase(void)
-{
-}
+void TouchPadTransformProcessorTest::TearDownTestCase(void) {}
 
 void TouchPadTransformProcessorTest::SetUp()
 {

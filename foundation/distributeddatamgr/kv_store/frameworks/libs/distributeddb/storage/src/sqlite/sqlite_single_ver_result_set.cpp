@@ -23,17 +23,21 @@
 
 namespace DistributedDB {
 namespace {
-    const int64_t MEM_WINDOW_SIZE = 0xFFFFFFFF; // 4G for max
-    const double MEM_WINDOW_SCALE = 0.5; // set default window size to 2G
-    const double DEFAULT_WINDOW_SCALE = 1; // For non-mem db
-    const int64_t WINDOW_SIZE_MB_UNIT = 1024 * 1024; // 1024 is scale
-}
+const int64_t MEM_WINDOW_SIZE = 0xFFFFFFFF;      // 4G for max
+const double MEM_WINDOW_SCALE = 0.5;             // set default window size to 2G
+const double DEFAULT_WINDOW_SCALE = 1;           // For non-mem db
+const int64_t WINDOW_SIZE_MB_UNIT = 1024 * 1024; // 1024 is scale
+} // namespace
 
-SQLiteSingleVerResultSet::SQLiteSingleVerResultSet(SQLiteSingleVerNaturalStore *kvDB, const Key &keyPrefix,
-    const Option& option) : option_(option), type_(ResultSetType::KEYPREFIX), keyPrefix_(keyPrefix), kvDB_(kvDB) {}
+SQLiteSingleVerResultSet::SQLiteSingleVerResultSet(
+    SQLiteSingleVerNaturalStore* kvDB, const Key& keyPrefix, const Option& option)
+    : option_(option), type_(ResultSetType::KEYPREFIX), keyPrefix_(keyPrefix), kvDB_(kvDB)
+{}
 
-SQLiteSingleVerResultSet::SQLiteSingleVerResultSet(SQLiteSingleVerNaturalStore *kvDB, const QueryObject &queryObj,
-    const Option& option) : option_(option), type_(ResultSetType::QUERY), queryObj_(queryObj), kvDB_(kvDB) {}
+SQLiteSingleVerResultSet::SQLiteSingleVerResultSet(
+    SQLiteSingleVerNaturalStore* kvDB, const QueryObject& queryObj, const Option& option)
+    : option_(option), type_(ResultSetType::QUERY), queryObj_(queryObj), kvDB_(kvDB)
+{}
 
 SQLiteSingleVerResultSet::~SQLiteSingleVerResultSet()
 {
@@ -301,15 +305,15 @@ int SQLiteSingleVerResultSet::MoveToForCacheEntryIdMode(int position) const
         position_ = INIT_POSITION; // Reset Position As MoveForEntry Do
         return -E_UNEXPECTED_DATA;
     }
-    LOGD("[SqlSinResSet][MoveForRowid] Reload: position=%d, cacheStartPos=%d, cached=%zu, count=%d.",
-        position, newCacheStartPos, cachedRowIds_.size(), count_);
+    LOGD("[SqlSinResSet][MoveForRowid] Reload: position=%d, cacheStartPos=%d, cached=%zu, count=%d.", position,
+        newCacheStartPos, cachedRowIds_.size(), count_);
     // Everything OK
     position_ = position;
     cacheStartPosition_ = newCacheStartPos;
     return E_OK;
 }
 
-int SQLiteSingleVerResultSet::GetEntry(Entry &entry) const
+int SQLiteSingleVerResultSet::GetEntry(Entry& entry) const
 {
     std::lock_guard<std::mutex> lockGuard(mutex_);
     if (!isOpen_ || count_ == 0) {

@@ -44,6 +44,6 @@ private:
     std::condition_variable conditionVar_;
     int32_t count_ = 0;
 };
-} // NetManagerStandard
-} // OHOS
+} // namespace NetManagerStandard
+} // namespace OHOS
 #endif

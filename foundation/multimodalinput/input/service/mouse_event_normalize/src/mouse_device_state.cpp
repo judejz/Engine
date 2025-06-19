@@ -56,7 +56,7 @@ bool MouseDeviceState::IsLeftBtnPressed()
 
 void MouseDeviceState::GetPressedButtons(std::vector<int32_t>& pressedButtons)
 {
-    for (const auto &item : mouseBtnState_) {
+    for (const auto& item : mouseBtnState_) {
         if (item.second > 0) {
             pressedButtons.push_back(LibinputChangeToPointer(item.first));
         }
@@ -85,7 +85,7 @@ int32_t MouseDeviceState::LibinputChangeToPointer(const uint32_t keyValue)
     return it->second;
 }
 
-void MouseDeviceState::ChangeMouseState(const BUTTON_STATE btnState, int32_t &btnStateCount)
+void MouseDeviceState::ChangeMouseState(const BUTTON_STATE btnState, int32_t& btnStateCount)
 {
     if (btnState == BUTTON_STATE_PRESSED) {
         btnStateCount++;

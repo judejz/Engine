@@ -21,7 +21,7 @@
 #include "log_print.h"
 
 namespace OHOS::DistributedKv {
-AutoSyncTimer &AutoSyncTimer::GetInstance()
+AutoSyncTimer& AutoSyncTimer::GetInstance()
 {
     static AutoSyncTimer instance;
     return instance;
@@ -43,15 +43,15 @@ void AutoSyncTimer::StartTimer()
     }
 }
 
-void AutoSyncTimer::DoAutoSync(const std::string &appId, std::set<StoreId> storeIds)
+void AutoSyncTimer::DoAutoSync(const std::string& appId, std::set<StoreId> storeIds)
 {
     AddSyncStores(appId, std::move(storeIds));
     StartTimer();
 }
 
-void AutoSyncTimer::AddSyncStores(const std::string &appId, std::set<StoreId> storeIds)
+void AutoSyncTimer::AddSyncStores(const std::string& appId, std::set<StoreId> storeIds)
 {
-    stores_.Compute(appId, [&storeIds](const auto &key, std::vector<StoreId> &value) {
+    stores_.Compute(appId, [&storeIds](const auto& key, std::vector<StoreId>& value) {
         std::set<StoreId> tempStores(value.begin(), value.end());
         for (auto it = storeIds.begin(); it != storeIds.end(); it++) {
             if (tempStores.count(*it) == 0) {
@@ -71,14 +71,14 @@ std::map<std::string, std::vector<StoreId>> AutoSyncTimer::GetStoreIds()
 {
     std::map<std::string, std::vector<StoreId>> stores;
     int count = SYNC_STORE_NUM;
-    stores_.EraseIf([&stores, &count](const std::string &key, std::vector<StoreId> &value) {
+    stores_.EraseIf([&stores, &count](const std::string& key, std::vector<StoreId>& value) {
         int size = value.size();
         if (size <= count) {
             stores.insert({ key, std::move(value) });
             count = count - size;
             return true;
         }
-        auto &innerStore = stores[key];
+        auto& innerStore = stores[key];
         auto it = value.begin();
         while (it != value.end() && count > 0) {
             innerStore.push_back(*it);
@@ -101,7 +101,7 @@ std::function<void()> AutoSyncTimer::ProcessTask()
             return;
         }
         auto storeIds = GetStoreIds();
-        for (const auto &id : storeIds) {
+        for (const auto& id : storeIds) {
             auto res = HasCollaboration(id.first);
             if (!res.first) {
                 continue;
@@ -109,7 +109,7 @@ std::function<void()> AutoSyncTimer::ProcessTask()
             KVDBService::SyncInfo syncInfo;
             syncInfo.devices.push_back(res.second);
             ZLOGD("DoSync appId:%{public}s store size:%{public}zu", id.first.c_str(), id.second.size());
-            for (const auto &storeId : id.second) {
+            for (const auto& storeId : id.second) {
                 service->Sync({ id.first }, storeId, syncInfo);
             }
         }
@@ -119,7 +119,7 @@ std::function<void()> AutoSyncTimer::ProcessTask()
     };
 }
 
-std::pair<bool, std::string> AutoSyncTimer::HasCollaboration(const std::string &appId)
+std::pair<bool, std::string> AutoSyncTimer::HasCollaboration(const std::string& appId)
 {
     std::vector<DistributedSchedule::EventNotify> events;
     auto status = DistributedSchedule::DmsHandler::GetInstance().GetDSchedEventInfo(
@@ -128,7 +128,7 @@ std::pair<bool, std::string> AutoSyncTimer::HasCollaboration(const std::string &
         ZLOGE("Get collaboration events failed, status:%{public}d", status);
         return { false, "" };
     }
-    for (const auto &event : events) {
+    for (const auto& event : events) {
         if (event.srcBundleName_ == appId || event.destBundleName_ == appId) {
             ZLOGI("The application is collaboration, srcBundleName:%{public}s, destBundleName:%{public}s",
                 event.srcBundleName_.c_str(), event.destBundleName_.c_str());

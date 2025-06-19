@@ -26,31 +26,31 @@
 namespace OHOS {
 namespace Media {
 
-Matrix &Matrix::Reset()
+Matrix& Matrix::Reset()
 {
     *this = Matrix();
     return *this;
 }
 
-Matrix &Matrix::SetTranslate(const float tx, const float ty)
+Matrix& Matrix::SetTranslate(const float tx, const float ty)
 {
     *this = Matrix(1, 0, tx, 0, 1, ty, 0, 1, 1, (tx == 0 || ty == 0) ? IDENTITY : TRANSLATE);
     return *this;
 }
 
-Matrix &Matrix::SetScale(const float sx, const float sy)
+Matrix& Matrix::SetScale(const float sx, const float sy)
 {
     *this = Matrix(sx, 0, 0, 0, sy, 0, 0, 0, 1, (sx == 1 && sy == 1) ? IDENTITY : SCALE);
     return *this;
 }
 
-Matrix &Matrix::SetRotate(const float degrees, const float px, const float py)
+Matrix& Matrix::SetRotate(const float degrees, const float px, const float py)
 {
     float radians = DegreesToRadians(degrees);
     return SetSinCos(ValueNearToZero(radians, true), ValueNearToZero(radians, false), px, py);
 }
 
-Matrix &Matrix::SetSinCos(const float sinValue, const float cosValue, const float px, const float py)
+Matrix& Matrix::SetSinCos(const float sinValue, const float cosValue, const float px, const float py)
 {
     const float reverseCosValue = 1.0f - cosValue;
 
@@ -70,7 +70,7 @@ Matrix &Matrix::SetSinCos(const float sinValue, const float cosValue, const floa
     return *this;
 }
 
-Matrix &Matrix::SetConcat(const Matrix &m)
+Matrix& Matrix::SetConcat(const Matrix& m)
 {
     OperType aOperType = this->GetOperType();
     OperType bOperType = m.GetOperType();
@@ -79,8 +79,8 @@ Matrix &Matrix::SetConcat(const Matrix &m)
         *this = m;
     } else if (((static_cast<uint8_t>(aOperType) | static_cast<uint8_t>(bOperType)) & ROTATEORSKEW) == 0) {
         SetTranslateAndScale(fMat_[IMAGE_TRANSX] * m.fMat_[IMAGE_TRANSX] + fMat_[IMAGE_TRANSX],
-                             fMat_[IMAGE_TRANSY] * m.fMat_[IMAGE_TRANSY] + fMat_[IMAGE_TRANSY],
-                             fMat_[IMAGE_SCALEX] * m.fMat_[IMAGE_SCALEX], fMat_[IMAGE_SCALEY] * m.fMat_[IMAGE_SCALEY]);
+            fMat_[IMAGE_TRANSY] * m.fMat_[IMAGE_TRANSY] + fMat_[IMAGE_TRANSY],
+            fMat_[IMAGE_SCALEX] * m.fMat_[IMAGE_SCALEX], fMat_[IMAGE_SCALEY] * m.fMat_[IMAGE_SCALEY]);
     } else {
         Matrix src = *this;
         fMat_[IMAGE_SCALEX] = static_cast<float>(
@@ -137,7 +137,7 @@ void Matrix::SetTranslateAndScale(const float tx, const float ty, const float sx
     }
 }
 
-bool Matrix::Invert(Matrix &invMatrix)
+bool Matrix::Invert(Matrix& invMatrix)
 {
     invMatrix.operType_ = operType_;
     if (IsIdentity()) {
@@ -175,13 +175,13 @@ bool Matrix::Invert(Matrix &invMatrix)
     return InvertForRotate(invMatrix);
 }
 
-bool Matrix::InvertForRotate(Matrix &invMatrix)
+bool Matrix::InvertForRotate(Matrix& invMatrix)
 {
     double invDet = MulSubMul(fMat_[IMAGE_SCALEX], fMat_[IMAGE_SCALEY], fMat_[IMAGE_SKEWX], fMat_[IMAGE_SKEWY]);
     if (fabsf(static_cast<float>(invDet)) < (FLOAT_NEAR_ZERO * FLOAT_NEAR_ZERO * FLOAT_NEAR_ZERO)) {
         return false;
     } else {
-        invDet = 1.0 / invDet;  // 1.0 used when calculating the inverse matrix
+        invDet = 1.0 / invDet; // 1.0 used when calculating the inverse matrix
     }
 
     invMatrix.fMat_[IMAGE_SCALEX] = static_cast<float>(fMat_[IMAGE_SCALEY] * invDet);
@@ -200,7 +200,7 @@ bool Matrix::InvertForRotate(Matrix &invMatrix)
     return true;
 }
 
-void Matrix::IdentityXY(const Matrix &m, const float sx, const float sy, Point &pt)
+void Matrix::IdentityXY(const Matrix& m, const float sx, const float sy, Point& pt)
 {
     if (m.GetOperType() == 0) {
         pt.x = sx;
@@ -208,7 +208,7 @@ void Matrix::IdentityXY(const Matrix &m, const float sx, const float sy, Point &
     }
 }
 
-void Matrix::ScaleXY(const Matrix &m, const float sx, const float sy, Point &pt)
+void Matrix::ScaleXY(const Matrix& m, const float sx, const float sy, Point& pt)
 {
     if ((static_cast<uint8_t>(m.GetOperType()) & SCALE) == SCALE) {
         pt.x = sx * m.fMat_[IMAGE_SCALEX] + m.fMat_[IMAGE_TRANSX];
@@ -216,7 +216,7 @@ void Matrix::ScaleXY(const Matrix &m, const float sx, const float sy, Point &pt)
     }
 }
 
-void Matrix::TransXY(const Matrix &m, const float tx, const float ty, Point &pt)
+void Matrix::TransXY(const Matrix& m, const float tx, const float ty, Point& pt)
 {
     if (m.GetOperType() == TRANSLATE) {
         pt.x = tx + m.fMat_[IMAGE_TRANSX];
@@ -224,7 +224,7 @@ void Matrix::TransXY(const Matrix &m, const float tx, const float ty, Point &pt)
     }
 }
 
-void Matrix::RotXY(const Matrix &m, const float rx, const float ry, Point &pt)
+void Matrix::RotXY(const Matrix& m, const float rx, const float ry, Point& pt)
 {
     if ((static_cast<uint8_t>(m.GetOperType()) & ROTATEORSKEW) == ROTATEORSKEW) {
         pt.x = rx * m.fMat_[IMAGE_SCALEX] + ry * m.fMat_[IMAGE_SKEWX] + m.fMat_[IMAGE_TRANSX];
@@ -233,16 +233,15 @@ void Matrix::RotXY(const Matrix &m, const float rx, const float ry, Point &pt)
 }
 
 const Matrix::CalcXYProc Matrix::gCalcXYProcs[] = { Matrix::IdentityXY, Matrix::TransXY, Matrix::ScaleXY,
-                                                    Matrix::ScaleXY,    Matrix::RotXY,   Matrix::RotXY,
-                                                    Matrix::RotXY,      Matrix::RotXY };
+    Matrix::ScaleXY, Matrix::RotXY, Matrix::RotXY, Matrix::RotXY, Matrix::RotXY };
 
 // Matrix print function, including 9 elements
 void Matrix::Print()
 {
     IMAGE_LOGD("[Matrix][%{public}8.4f %{public}8.4f %{public}8.4f]"
-        "[%{public}8.4f %{public}8.4f %{public}8.4f][%{public}8.4f %{public}8.4f %{public}8.4f].",
-        fMat_[IMAGE_SCALEX], fMat_[IMAGE_SKEWX], fMat_[IMAGE_TRANSX], fMat_[IMAGE_SKEWY],
-        fMat_[IMAGE_SCALEY], fMat_[IMAGE_TRANSY], fMat_[IMAGE_PERSP0], fMat_[IMAGE_PERSP1], fMat_[IMAGE_PERSP2]);
+               "[%{public}8.4f %{public}8.4f %{public}8.4f][%{public}8.4f %{public}8.4f %{public}8.4f].",
+        fMat_[IMAGE_SCALEX], fMat_[IMAGE_SKEWX], fMat_[IMAGE_TRANSX], fMat_[IMAGE_SKEWY], fMat_[IMAGE_SCALEY],
+        fMat_[IMAGE_TRANSY], fMat_[IMAGE_PERSP0], fMat_[IMAGE_PERSP1], fMat_[IMAGE_PERSP2]);
 }
 } // namespace Media
 } // namespace OHOS

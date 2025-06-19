@@ -22,7 +22,7 @@ namespace OHOS::Ace {
  * @param pictureInfo
  * @return
  */
-bool APngImageAnimation::AddPicture(float duration, const int32_t &pictureInfo)
+bool APngImageAnimation::AddPicture(float duration, const int32_t& pictureInfo)
 {
     if (pictures_.empty()) {
         this->duration_ = 0.0f;
@@ -37,7 +37,7 @@ bool APngImageAnimation::AddPicture(float duration, const int32_t &pictureInfo)
  * Send notify to listener
  * @param picture
  */
-void APngImageAnimation::UpdateAndNotifyPicture(const RefPtr<PictureFrame<int32_t>> &picture)
+void APngImageAnimation::UpdateAndNotifyPicture(const RefPtr<PictureFrame<int32_t>>& picture)
 {
     if (!picture) {
         LOGE("update picture is null.");

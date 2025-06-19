@@ -25,7 +25,7 @@ public:
     virtual ~INetMonitorCallback() = default;
 
 public:
-    virtual void OnHandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string &urlRedirect) = 0;
+    virtual void OnHandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string& urlRedirect) = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

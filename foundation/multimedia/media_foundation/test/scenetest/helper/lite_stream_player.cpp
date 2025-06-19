@@ -37,8 +37,8 @@
 
 using namespace OHOS::Media;
 
-#define INPUT_BUFFER_SIZE           10 * 1024
-#define INPUT_BUFFER_ITEM           3
+#define INPUT_BUFFER_SIZE 10 * 1024
+#define INPUT_BUFFER_ITEM 3
 
 static uint32_t readPos = 0;
 std::vector<uint32_t> testData;
@@ -50,11 +50,11 @@ enum SourceFlag {
     SOURCE_EOS,
 };
 
-uint8_t *GetDataFromSource(int8_t *flag, uint32_t *getDataSize)
+uint8_t* GetDataFromSource(int8_t* flag, uint32_t* getDataSize)
 {
     uint32_t inputSize = INPUT_BUFFER_SIZE;
     MEDIA_LOG_I("testDataSize:" PUBLIC_LOG_U32 " ,readPos:" PUBLIC_LOG_U32, testDataSize, readPos);
-    uint8_t *outDataPtr = nullptr;
+    uint8_t* outDataPtr = nullptr;
     if (readPos == testDataSize) {
         *flag = SOURCE_EOS;
         *getDataSize = 0;
@@ -81,9 +81,9 @@ void DataProcessThread()
     while (!g_playFinished) {
         int8_t sourceFlag = -1;
         uint32_t realGetSize = 0;
-        uint8_t *sourceData = GetDataFromSource(&sourceFlag, &realGetSize);
+        uint8_t* sourceData = GetDataFromSource(&sourceFlag, &realGetSize);
         std::shared_ptr<DataBuffer> buffer;
-        (void) stream->GetEmptyBuffer(buffer);
+        (void)stream->GetEmptyBuffer(buffer);
         if (buffer == nullptr) {
             MEDIA_LOG_E("buffer null error.");
             if (sourceData != nullptr) {
@@ -93,7 +93,7 @@ void DataProcessThread()
         } else {
             MEDIA_LOG_I("realGetSize:" PUBLIC_LOG_U32, realGetSize);
             if (sourceData != nullptr) { // get data
-                (void) memcpy_s(buffer->GetAddress(), buffer->GetCapacity(), sourceData, realGetSize);
+                (void)memcpy_s(buffer->GetAddress(), buffer->GetCapacity(), sourceData, realGetSize);
                 buffer->SetSize(realGetSize);
                 free(sourceData);
             } else { // not get data, must be eos
@@ -116,18 +116,10 @@ class PlayerCallbackImpl : public PlayerCallback {
         g_playFinished = true;
         MEDIA_LOG_I("OnPlaybackComplete called, g_playFinished is true now.");
     }
-    void OnError(int32_t errorType, int32_t errorCode) override
-    {
-    }
-    void OnInfo(int type, int extra) override
-    {
-    }
-    void OnVideoSizeChanged(int width, int height) override
-    {
-    }
-    void OnRewindToComplete() override
-    {
-    }
+    void OnError(int32_t errorType, int32_t errorCode) override {}
+    void OnInfo(int type, int extra) override {}
+    void OnVideoSizeChanged(int width, int height) override {}
+    void OnRewindToComplete() override {}
 };
 
 int ReadDataFromFile(std::string dataPath)
@@ -156,7 +148,7 @@ int ReadDataFromFile(std::string dataPath)
         auto ret = sscanf_s(p, "%x", &dataValue);
         FALSE_LOG_MSG_W(ret == 0, "sscanf_s failed.");
         testData.push_back(dataValue);
-        p=strtok(nullptr, split);
+        p = strtok(nullptr, split);
     }
     return testData.size() * 4; // 4
 }

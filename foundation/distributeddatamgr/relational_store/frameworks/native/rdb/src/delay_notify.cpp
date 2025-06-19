@@ -1,25 +1,23 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 #define LOG_TAG "DelayNotify"
 #include "delay_notify.h"
 #include "logger.h"
 namespace OHOS::NativeRdb {
 using namespace OHOS::Rdb;
-DelayNotify::DelayNotify() : pauseCount_(0), task_(nullptr), pool_(nullptr)
-{
-}
+DelayNotify::DelayNotify() : pauseCount_(0), task_(nullptr), pool_(nullptr) {}
 
 DelayNotify::~DelayNotify()
 {
@@ -40,7 +38,7 @@ DelayNotify::~DelayNotify()
     }
 }
 
-void DelayNotify::UpdateNotify(const DistributedRdb::RdbChangedData &changedData, bool isFull)
+void DelayNotify::UpdateNotify(const DistributedRdb::RdbChangedData& changedData, bool isFull)
 {
     LOG_DEBUG("Update changed data.");
     {
@@ -86,11 +84,10 @@ void DelayNotify::StartTimer()
         }
 
         if (delaySyncTaskId_ == Executor::INVALID_TASK_ID) {
-            delaySyncTaskId_ = pool_->Schedule(std::chrono::milliseconds(autoSyncInterval_),
-                [this]() { ExecuteTask(); });
-        } else {
             delaySyncTaskId_ =
-                pool_->Reset(delaySyncTaskId_, std::chrono::milliseconds(autoSyncInterval_));
+                pool_->Schedule(std::chrono::milliseconds(autoSyncInterval_), [this]() { ExecuteTask(); });
+        } else {
+            delaySyncTaskId_ = pool_->Reset(delaySyncTaskId_, std::chrono::milliseconds(autoSyncInterval_));
         }
 
         if (autoSyncInterval_ == AUTO_SYNC_INTERVAL || changedData.tableData.empty()) {
@@ -194,4 +191,4 @@ PauseDelayNotify::~PauseDelayNotify()
         delayNotifier_->Resume();
     }
 }
-}
+} // namespace OHOS::NativeRdb

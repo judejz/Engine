@@ -30,7 +30,7 @@ public:
     ProcessCommunicatorTestStub() {}
     ~ProcessCommunicatorTestStub() override {}
 
-    DBStatus Start(const std::string &processLabel) override
+    DBStatus Start(const std::string& processLabel) override
     {
         return OK;
     }
@@ -41,16 +41,16 @@ public:
         return OK;
     }
 
-    DBStatus RegOnDeviceChange(const OnDeviceChange &callback) override
+    DBStatus RegOnDeviceChange(const OnDeviceChange& callback) override
     {
         return OK;
     }
-    DBStatus RegOnDataReceive(const OnDataReceive &callback) override
+    DBStatus RegOnDataReceive(const OnDataReceive& callback) override
     {
         return OK;
     }
 
-    DBStatus SendData(const DeviceInfos &dstDevInfo, const uint8_t *data, uint32_t length) override
+    DBStatus SendData(const DeviceInfos& dstDevInfo, const uint8_t* data, uint32_t length) override
     {
         if (isCommErr) {
             return COMM_FAILURE;
@@ -76,7 +76,7 @@ public:
         return info;
     }
 
-    bool IsSameProcessLabelStartedOnPeerDevice(const DeviceInfos &peerDevInfo) override
+    bool IsSameProcessLabelStartedOnPeerDevice(const DeviceInfos& peerDevInfo) override
     {
         return true;
     }
@@ -85,6 +85,7 @@ public:
     {
         isCommErr = commErr;
     }
+
 private:
     bool isCommErr = false;
 };

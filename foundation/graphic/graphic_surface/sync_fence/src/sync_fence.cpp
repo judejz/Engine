@@ -37,17 +37,15 @@ namespace {
 #undef LOG_TAG
 #define LOG_TAG "SyncFence"
 
-#define B_CPRINTF(func, fmt, ...) \
-    func(LOG_CORE, "<%{public}d>%{public}s: " fmt, \
-        __LINE__, __func__, ##__VA_ARGS__)
-        
+#define B_CPRINTF(func, fmt, ...) func(LOG_CORE, "<%{public}d>%{public}s: " fmt, __LINE__, __func__, ##__VA_ARGS__)
+
 #define UTILS_LOGD(fmt, ...) B_CPRINTF(HILOG_DEBUG, fmt, ##__VA_ARGS__)
 #define UTILS_LOGI(fmt, ...) B_CPRINTF(HILOG_INFO, fmt, ##__VA_ARGS__)
 #define UTILS_LOGW(fmt, ...) B_CPRINTF(HILOG_WARN, fmt, ##__VA_ARGS__)
 #define UTILS_LOGE(fmt, ...) B_CPRINTF(HILOG_ERROR, fmt, ##__VA_ARGS__)
 
 constexpr int32_t INVALID_FD = -1;
-}  // namespace
+} // namespace
 
 const sptr<SyncFence> SyncFence::INVALID_FENCE = sptr<SyncFence>(new SyncFence(INVALID_FD));
 const ns_sec_t SyncFence::INVALID_TIMESTAMP = -1;
@@ -108,13 +106,9 @@ int32_t SyncTimeline::GenerateFence(std::string name, uint32_t point)
     return fd;
 }
 
-SyncFence::SyncFence(int32_t fenceFd) : fenceFd_(fenceFd)
-{
-}
+SyncFence::SyncFence(int32_t fenceFd) : fenceFd_(fenceFd) {}
 
-SyncFence::~SyncFence()
-{
-}
+SyncFence::~SyncFence() {}
 
 int32_t SyncFence::Wait(uint32_t timeout)
 {
@@ -123,7 +117,7 @@ int32_t SyncFence::Wait(uint32_t timeout)
         return retCode;
     }
 
-    struct pollfd pollfds = {0};
+    struct pollfd pollfds = { 0 };
     pollfds.fd = fenceFd_;
     pollfds.events = POLLIN;
 
@@ -145,7 +139,7 @@ int32_t SyncFence::Wait(uint32_t timeout)
     return retCode < 0 ? -errno : 0;
 }
 
-int SyncFence::SyncMerge(const char *name, int fd1, int fd2)
+int SyncFence::SyncMerge(const char* name, int fd1, int fd2)
 {
     int retCode = -1;
     struct sync_merge_data syncMergeData = {};
@@ -165,8 +159,8 @@ int SyncFence::SyncMerge(const char *name, int fd1, int fd2)
     return syncMergeData.fence;
 }
 
-sptr<SyncFence> SyncFence::MergeFence(const std::string &name,
-                                      const sptr<SyncFence>& fence1, const sptr<SyncFence>& fence2)
+sptr<SyncFence> SyncFence::MergeFence(
+    const std::string& name, const sptr<SyncFence>& fence1, const sptr<SyncFence>& fence2)
 {
     int32_t newFenceFd = INVALID_FD;
     int32_t fenceFd1 = fence1->fenceFd_;
@@ -183,8 +177,8 @@ sptr<SyncFence> SyncFence::MergeFence(const std::string &name,
     }
 
     if (newFenceFd == INVALID_FD) {
-        UTILS_LOGE("sync_merge(%{public}s) failed, error: %{public}s (%{public}d)",
-                     name.c_str(), strerror(errno), errno);
+        UTILS_LOGE(
+            "sync_merge(%{public}s) failed, error: %{public}s (%{public}d)", name.c_str(), strerror(errno), errno);
         return INVALID_FENCE;
     }
 
@@ -198,7 +192,7 @@ ns_sec_t SyncFence::SyncFileReadTimestamp()
         return FENCE_PENDING_TIMESTAMP;
     }
     size_t signalFenceCount = 0;
-    for (const auto &info : ptInfos) {
+    for (const auto& info : ptInfos) {
         if (info.status == SIGNALED) {
             signalFenceCount++;
         }
@@ -206,7 +200,7 @@ ns_sec_t SyncFence::SyncFileReadTimestamp()
     if (signalFenceCount == ptInfos.size()) {
         // fence signaled
         uint64_t timestamp = 0;
-        for (const auto &ptInfo : ptInfos) {
+        for (const auto& ptInfo : ptInfos) {
             if (ptInfo.timestampNs > timestamp) {
                 timestamp = ptInfo.timestampNs;
             }
@@ -221,7 +215,7 @@ ns_sec_t SyncFence::SyncFileReadTimestamp()
 std::vector<SyncPointInfo> SyncFence::GetFenceInfo()
 {
     struct sync_file_info arg;
-    struct sync_file_info *infoPtr = nullptr;
+    struct sync_file_info* infoPtr = nullptr;
 
     errno_t retCode = memset_s(&arg, sizeof(struct sync_file_info), 0, sizeof(struct sync_file_info));
     if (retCode != 0) {
@@ -240,7 +234,7 @@ std::vector<SyncPointInfo> SyncFence::GetFenceInfo()
     }
     // to malloc sync_file_info and the number of 'sync_fence_info' memory
     size_t syncFileInfoMemSize = sizeof(struct sync_file_info) + sizeof(struct sync_fence_info) * arg.num_fences;
-    infoPtr = (struct sync_file_info *)malloc(syncFileInfoMemSize);
+    infoPtr = (struct sync_file_info*)malloc(syncFileInfoMemSize);
     if (infoPtr == nullptr) {
         UTILS_LOGD("GetFenceInfo malloc failed oom");
         return {};
@@ -261,10 +255,9 @@ std::vector<SyncPointInfo> SyncFence::GetFenceInfo()
         return {};
     }
     std::vector<SyncPointInfo> infos;
-    const auto fenceInfos = (struct sync_fence_info *)(uintptr_t)(infoPtr->sync_fence_info);
+    const auto fenceInfos = (struct sync_fence_info*)(uintptr_t)(infoPtr->sync_fence_info);
     for (uint32_t i = 0; i < infoPtr->num_fences; i++) {
-        infos.push_back(SyncPointInfo { fenceInfos[i].timestamp_ns,
-            static_cast<FenceStatus>(fenceInfos[i].status) } );
+        infos.push_back(SyncPointInfo { fenceInfos[i].timestamp_ns, static_cast<FenceStatus>(fenceInfos[i].status) });
     }
 
     free(infoPtr);
@@ -286,7 +279,7 @@ FenceStatus SyncFence::GetStatus()
         return ERROR;
     }
     size_t signalFenceCount = 0;
-    for (const auto &info : ptInfos) {
+    for (const auto& info : ptInfos) {
         if (info.status == SIGNALED) {
             signalFenceCount++;
         }
@@ -308,7 +301,7 @@ bool SyncFence::IsValid() const
     return fenceFd_ != -1;
 }
 
-sptr<SyncFence> SyncFence::ReadFromMessageParcel(MessageParcel &parcel)
+sptr<SyncFence> SyncFence::ReadFromMessageParcel(MessageParcel& parcel)
 {
     int32_t fence = parcel.ReadInt32();
     if (fence < 0) {
@@ -320,7 +313,7 @@ sptr<SyncFence> SyncFence::ReadFromMessageParcel(MessageParcel &parcel)
     return sptr<SyncFence>(new SyncFence(fence));
 }
 
-void SyncFence::WriteToMessageParcel(MessageParcel &parcel)
+void SyncFence::WriteToMessageParcel(MessageParcel& parcel)
 {
     int32_t fence = fenceFd_;
     if (fence >= 0 && fcntl(fence, F_GETFL) == -1 && errno == EBADF) {

@@ -23,10 +23,10 @@
 #include "plugin/common/plugin_buffer.h"
 
 namespace {
-    constexpr uint32_t HDI_FRAME_RATE_MOVE = 16; // hdi frame rate need move 16
-    constexpr uint32_t HDI_VIDEO_ALIGNMENT = 16;
-    constexpr uint32_t HDI_VIDEO_WIDTH_ALIGNMENT = 32;
-}
+constexpr uint32_t HDI_FRAME_RATE_MOVE = 16; // hdi frame rate need move 16
+constexpr uint32_t HDI_VIDEO_ALIGNMENT = 16;
+constexpr uint32_t HDI_VIDEO_WIDTH_ALIGNMENT = 32;
+} // namespace
 namespace OHOS {
 namespace Media {
 namespace Plugin {

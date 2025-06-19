@@ -22,7 +22,7 @@
 #include "media_errors.h"
 #include "securec.h"
 
-#if !defined(_WIN32) && !defined(_APPLE) &&!defined(IOS_PLATFORM) &&!defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
 #include <sys/mman.h>
 #include "ashmem.h"
 #include "surface_buffer.h"
@@ -53,7 +53,7 @@ uint32_t HeapMemory::Create()
         IMAGE_LOGE("HeapMemory::Create Invalid value of bufferSize");
         return ERR_IMAGE_DATA_ABNORMAL;
     }
-    data.data = static_cast<uint8_t *>(malloc(data.size));
+    data.data = static_cast<uint8_t*>(malloc(data.size));
     if (data.data == nullptr) {
         IMAGE_LOGE("HeapMemory::Create malloc buffer failed");
         return ERR_IMAGE_MALLOC_ABNORMAL;
@@ -66,7 +66,7 @@ uint32_t HeapMemory::Create()
 
 uint32_t HeapMemory::Release()
 {
-#if !defined(IOS_PLATFORM) &&!defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     IMAGE_LOGD("HeapMemory::Release IN");
     if (data.data == nullptr) {
         IMAGE_LOGI("HeapMemory::Release nullptr data");
@@ -80,7 +80,7 @@ uint32_t HeapMemory::Release()
 
 static inline void ReleaseSharedMemory(int* fdPtr, uint8_t* ptr = nullptr, size_t size = SIZE_ZERO)
 {
-#if !defined(IOS_PLATFORM) &&!defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
     if (ptr != nullptr && ptr != MAP_FAILED) {
         ::munmap(ptr, size);
     }
@@ -94,7 +94,7 @@ uint32_t SharedMemory::Create()
 {
 #ifdef SUPPORT_SHARED_MEMORY
     IMAGE_LOGD("SharedMemory::Create IN tag %{public}s, data size %{public}zu",
-        (data.tag == nullptr)?"nullptr":data.tag, data.size);
+        (data.tag == nullptr) ? "nullptr" : data.tag, data.size);
 
     if (data.tag == nullptr || data.size == SIZE_ZERO) {
         IMAGE_LOGE("SharedMemory::Create tag is nullptr or data size %{public}zu", data.size);
@@ -179,7 +179,7 @@ uint32_t DmaMemory::Create()
         .width = data.desiredSize.width,
         .height = data.desiredSize.height,
         .strideAlignment = 0x8, // set 0x8 as default value to alloc SurfaceBufferImpl
-        .format = format, // PixelFormat
+        .format = format,       // PixelFormat
         .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA | BUFFER_USAGE_MEM_MMZ_CACHE,
         .timeout = 0,
     };
@@ -222,13 +222,13 @@ uint32_t DmaMemory::Release()
 #endif
 }
 
-std::unique_ptr<AbsMemory> MemoryManager::CreateMemory(AllocatorType type, MemoryData &data)
+std::unique_ptr<AbsMemory> MemoryManager::CreateMemory(AllocatorType type, MemoryData& data)
 {
-    MemoryData extend{};
+    MemoryData extend {};
     return CreateMemory(type, data, extend);
 }
 
-std::unique_ptr<AbsMemory> MemoryManager::CreateMemory(AllocatorType type, MemoryData &data, MemoryData &extend)
+std::unique_ptr<AbsMemory> MemoryManager::CreateMemory(AllocatorType type, MemoryData& data, MemoryData& extend)
 {
     std::unique_ptr<AbsMemory> res = nullptr;
     switch (type) {
@@ -269,10 +269,10 @@ std::unique_ptr<AbsMemory> MemoryManager::CreateMemory(AllocatorType type, Memor
     return res;
 }
 
-std::unique_ptr<AbsMemory> MemoryManager::TransMemoryType(const AbsMemory &source, AllocatorType target,
-    std::string tag)
+std::unique_ptr<AbsMemory> MemoryManager::TransMemoryType(
+    const AbsMemory& source, AllocatorType target, std::string tag)
 {
-    MemoryData data = { nullptr, source.data.size, tag.c_str()};
+    MemoryData data = { nullptr, source.data.size, tag.c_str() };
     data.format = source.data.format;
     auto res = CreateMemory(target, data);
     if (res == nullptr) {

@@ -26,8 +26,8 @@ namespace OHOS::Ace::NG {
 class ACE_EXPORT TextDragPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(TextDragPaintMethod, NodePaintMethod)
 public:
-    TextDragPaintMethod(const WeakPtr<Pattern>& pattern,
-        const RefPtr<TextDragOverlayModifier>& textDragOverlayModifier);
+    TextDragPaintMethod(
+        const WeakPtr<Pattern>& pattern, const RefPtr<TextDragOverlayModifier>& textDragOverlayModifier);
 
     ~TextDragPaintMethod() override = default;
 

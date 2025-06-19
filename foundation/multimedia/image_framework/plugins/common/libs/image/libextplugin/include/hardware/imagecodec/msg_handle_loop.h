@@ -37,10 +37,10 @@ class MsgHandleLoop {
 protected:
     MsgHandleLoop();
     ~MsgHandleLoop();
-    void SendAsyncMsg(MsgType type, const ParamSP &msg, uint32_t delayUs = 0);
-    bool SendSyncMsg(MsgType type, const ParamSP &msg, ParamSP &reply, uint32_t waitMs = 0);
-    virtual void OnMsgReceived(const MsgInfo &info) = 0;
-    void PostReply(MsgId id, const ParamSP &reply);
+    void SendAsyncMsg(MsgType type, const ParamSP& msg, uint32_t delayUs = 0);
+    bool SendSyncMsg(MsgType type, const ParamSP& msg, ParamSP& reply, uint32_t waitMs = 0);
+    virtual void OnMsgReceived(const MsgInfo& info) = 0;
+    void PostReply(MsgId id, const ParamSP& reply);
     void Stop();
     static constexpr MsgId ASYNC_MSG_ID = 0;
 
@@ -55,7 +55,7 @@ private:
     std::mutex m_mtx;
     bool m_threadNeedStop = false;
     MsgId m_lastMsgId = 0;
-    std::map<TimeUs, MsgInfo> m_msgQueue;  // msg will be sorted by timeUs
+    std::map<TimeUs, MsgInfo> m_msgQueue; // msg will be sorted by timeUs
     std::condition_variable m_threadCond;
 
     std::mutex m_replyMtx;

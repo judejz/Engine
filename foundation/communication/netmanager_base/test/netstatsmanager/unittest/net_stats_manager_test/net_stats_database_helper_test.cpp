@@ -30,7 +30,7 @@ namespace NetManagerStandard {
 using namespace NetStatsDatabaseDefines;
 using namespace testing::ext;
 namespace {
-constexpr const char *NET_STATS_DATABASE_TEST_PATH = "/data/service/el1/public/netmanager/net_stats_test.db";
+constexpr const char* NET_STATS_DATABASE_TEST_PATH = "/data/service/el1/public/netmanager/net_stats_test.db";
 } // namespace
 class NetStatsDatabaseHelperTest : public testing::Test {
 public:
@@ -111,9 +111,9 @@ HWTEST_F(NetStatsDatabaseHelperTest, SelectDataHelperTest001, TestSize.Level1)
     std::vector<NetStatsInfo> infos;
     int32_t ret = helper->SelectData(infos, UID_TABLE, 0, LONG_MAX);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
-    for (auto const &info : infos) {
+    for (auto const& info : infos) {
         NETMGR_LOG_I("uid:%{public}d, iface:%{public}s, date:%{public}s", info.uid_, info.iface_.c_str(),
-                     std::to_string(info.date_).c_str());
+            std::to_string(info.date_).c_str());
     }
     infos.clear();
     uint64_t date = 15254400;

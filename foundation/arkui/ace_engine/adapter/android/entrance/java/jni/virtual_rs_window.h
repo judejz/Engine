@@ -147,7 +147,7 @@ public:
 
     bool IsSubWindow() const
     {
-        return windowType_  == OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
+        return windowType_ == OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
     }
     // event process
     bool ProcessBackPressed();
@@ -157,8 +157,8 @@ public:
     bool ProcessKeyEvent(int32_t keyCode, int32_t keyAction, int32_t repeatTime, int64_t timeStamp = 0,
         int64_t timeStampStart = 0, int32_t source = 0, int32_t deviceId = 0, int32_t metaKey = 0);
 
-    WMError SetUIContent(const std::string& contentInfo, bool isdistributed,
-        AbilityRuntime::Platform::Ability* ability, bool loadContentByName);
+    WMError SetUIContent(const std::string& contentInfo, bool isdistributed, AbilityRuntime::Platform::Ability* ability,
+        bool loadContentByName);
 
     Ace::Platform::UIContent* GetUIContent();
 
@@ -284,7 +284,7 @@ public:
 
     void SetUpThreadInfo();
 
-    const std::shared_ptr<OHOS::AbilityRuntime::Platform::Context>GetContext() const
+    const std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> GetContext() const
     {
         return context_;
     }

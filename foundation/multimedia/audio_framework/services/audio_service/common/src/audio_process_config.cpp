@@ -29,35 +29,21 @@ namespace AudioStandard {
 namespace {
 static const uint32_t MAX_VALID_USAGE_SIZE = 30; // 128 for pids
 static const uint32_t MAX_VALID_PIDS_SIZE = 128; // 128 for pids
-static std::map<StreamUsage, std::string> USAGE_TO_STRING_MAP = {
-    {STREAM_USAGE_INVALID, "INVALID"},
-    {STREAM_USAGE_UNKNOWN, "UNKNOWN"},
-    {STREAM_USAGE_MEDIA, "MEDIA"},
-    {STREAM_USAGE_MUSIC, "MUSIC"},
-    {STREAM_USAGE_VOICE_COMMUNICATION, "VOICE_COMMUNICATION"},
-    {STREAM_USAGE_VOICE_ASSISTANT, "VOICE_ASSISTANT"},
-    {STREAM_USAGE_ALARM, "ALARM"},
-    {STREAM_USAGE_VOICE_MESSAGE, "VOICE_MESSAGE"},
-    {STREAM_USAGE_NOTIFICATION_RINGTONE, "NOTIFICATION_RINGTONE"},
-    {STREAM_USAGE_RINGTONE, "RINGTONE"},
-    {STREAM_USAGE_NOTIFICATION, "NOTIFICATION"},
-    {STREAM_USAGE_ACCESSIBILITY, "ACCESSIBILITY"},
-    {STREAM_USAGE_SYSTEM, "SYSTEM"},
-    {STREAM_USAGE_MOVIE, "MOVIE"},
-    {STREAM_USAGE_GAME, "GAME"},
-    {STREAM_USAGE_AUDIOBOOK, "AUDIOBOOK"},
-    {STREAM_USAGE_NAVIGATION, "NAVIGATION"},
-    {STREAM_USAGE_DTMF, "DTMF"},
-    {STREAM_USAGE_ENFORCED_TONE, "ENFORCED_TONE"},
-    {STREAM_USAGE_ULTRASONIC, "ULTRASONIC"},
-    {STREAM_USAGE_VIDEO_COMMUNICATION, "VIDEO_COMMUNICATION"},
-    {STREAM_USAGE_RANGING, "RANGING"},
-    {STREAM_USAGE_VOICE_CALL_ASSISTANT, "VOICE_CALL_ASSISTANT"},
-    {STREAM_USAGE_VOICE_MODEM_COMMUNICATION, "VOICE_MODEM_COMMUNICATION"}
-};
-}
+static std::map<StreamUsage, std::string> USAGE_TO_STRING_MAP = { { STREAM_USAGE_INVALID, "INVALID" },
+    { STREAM_USAGE_UNKNOWN, "UNKNOWN" }, { STREAM_USAGE_MEDIA, "MEDIA" }, { STREAM_USAGE_MUSIC, "MUSIC" },
+    { STREAM_USAGE_VOICE_COMMUNICATION, "VOICE_COMMUNICATION" }, { STREAM_USAGE_VOICE_ASSISTANT, "VOICE_ASSISTANT" },
+    { STREAM_USAGE_ALARM, "ALARM" }, { STREAM_USAGE_VOICE_MESSAGE, "VOICE_MESSAGE" },
+    { STREAM_USAGE_NOTIFICATION_RINGTONE, "NOTIFICATION_RINGTONE" }, { STREAM_USAGE_RINGTONE, "RINGTONE" },
+    { STREAM_USAGE_NOTIFICATION, "NOTIFICATION" }, { STREAM_USAGE_ACCESSIBILITY, "ACCESSIBILITY" },
+    { STREAM_USAGE_SYSTEM, "SYSTEM" }, { STREAM_USAGE_MOVIE, "MOVIE" }, { STREAM_USAGE_GAME, "GAME" },
+    { STREAM_USAGE_AUDIOBOOK, "AUDIOBOOK" }, { STREAM_USAGE_NAVIGATION, "NAVIGATION" }, { STREAM_USAGE_DTMF, "DTMF" },
+    { STREAM_USAGE_ENFORCED_TONE, "ENFORCED_TONE" }, { STREAM_USAGE_ULTRASONIC, "ULTRASONIC" },
+    { STREAM_USAGE_VIDEO_COMMUNICATION, "VIDEO_COMMUNICATION" }, { STREAM_USAGE_RANGING, "RANGING" },
+    { STREAM_USAGE_VOICE_CALL_ASSISTANT, "VOICE_CALL_ASSISTANT" },
+    { STREAM_USAGE_VOICE_MODEM_COMMUNICATION, "VOICE_MODEM_COMMUNICATION" } };
+} // namespace
 
-int32_t ProcessConfig::WriteInnerCapConfigToParcel(const AudioPlaybackCaptureConfig &config, MessageParcel &parcel)
+int32_t ProcessConfig::WriteInnerCapConfigToParcel(const AudioPlaybackCaptureConfig& config, MessageParcel& parcel)
 {
     // filterOptions.usages
     size_t usageSize = config.filterOptions.usages.size();
@@ -86,7 +72,7 @@ int32_t ProcessConfig::WriteInnerCapConfigToParcel(const AudioPlaybackCaptureCon
     return SUCCESS;
 }
 
-int32_t ProcessConfig::ReadInnerCapConfigFromParcel(AudioPlaybackCaptureConfig &config, MessageParcel &parcel)
+int32_t ProcessConfig::ReadInnerCapConfigFromParcel(AudioPlaybackCaptureConfig& config, MessageParcel& parcel)
 {
     // filterOptions.usages
     uint32_t usageSize = parcel.ReadUint32();
@@ -146,7 +132,7 @@ int32_t ProcessConfig::ReadInnerCapConfigFromParcel(AudioPlaybackCaptureConfig &
 }
 
 // INCLUDE 3 usages { 1 2 4 } && EXCLUDE 1 pids { 1234 }
-std::string ProcessConfig::DumpInnerCapConfig(const AudioPlaybackCaptureConfig &config)
+std::string ProcessConfig::DumpInnerCapConfig(const AudioPlaybackCaptureConfig& config)
 {
     std::stringstream temp;
 
@@ -191,7 +177,7 @@ std::string ProcessConfig::DumpInnerCapConfig(const AudioPlaybackCaptureConfig &
     return temp.str();
 }
 
-int32_t ProcessConfig::WriteConfigToParcel(const AudioProcessConfig &config, MessageParcel &parcel)
+int32_t ProcessConfig::WriteConfigToParcel(const AudioProcessConfig& config, MessageParcel& parcel)
 {
     // AppInfo
     parcel.WriteInt32(config.appInfo.appUid);
@@ -219,7 +205,7 @@ int32_t ProcessConfig::WriteConfigToParcel(const AudioProcessConfig &config, Mes
     parcel.WriteBool(config.rendererInfo.headTrackingEnabled);
     parcel.WriteInt32(config.rendererInfo.pipeType);
 
-    //AudioPrivacyType
+    // AudioPrivacyType
     parcel.WriteInt32(config.privacyType);
 
     // AudioCapturerInfo
@@ -241,7 +227,7 @@ int32_t ProcessConfig::WriteConfigToParcel(const AudioProcessConfig &config, Mes
     return SUCCESS;
 }
 
-int32_t ProcessConfig::ReadConfigFromParcel(AudioProcessConfig &config, MessageParcel &parcel)
+int32_t ProcessConfig::ReadConfigFromParcel(AudioProcessConfig& config, MessageParcel& parcel)
 {
     // AppInfo
     config.appInfo.appUid = parcel.ReadInt32();
@@ -269,7 +255,7 @@ int32_t ProcessConfig::ReadConfigFromParcel(AudioProcessConfig &config, MessageP
     config.rendererInfo.headTrackingEnabled = parcel.ReadBool();
     config.rendererInfo.pipeType = static_cast<AudioPipeType>(parcel.ReadInt32());
 
-    //AudioPrivacyType
+    // AudioPrivacyType
     config.privacyType = static_cast<AudioPrivacyType>(parcel.ReadInt32());
 
     // AudioCapturerInfo
@@ -290,25 +276,25 @@ int32_t ProcessConfig::ReadConfigFromParcel(AudioProcessConfig &config, MessageP
     return SUCCESS;
 }
 
-std::string ProcessConfig::DumpProcessConfig(const AudioProcessConfig &config)
+std::string ProcessConfig::DumpProcessConfig(const AudioProcessConfig& config)
 {
     std::stringstream temp;
 
     // AppInfo
-    temp << "appInfo:pid<" << config.appInfo.appPid << "> uid<" << config.appInfo.appUid << "> tokenId<" <<
-        config.appInfo.appTokenId << "> ";
+    temp << "appInfo:pid<" << config.appInfo.appPid << "> uid<" << config.appInfo.appUid << "> tokenId<"
+         << config.appInfo.appTokenId << "> ";
 
     // streamInfo
-    temp << "streamInfo:format(" << config.streamInfo.format << ") encoding(" << config.streamInfo.encoding <<
-        ") channels(" << config.streamInfo.channels << ") samplingRate(" << config.streamInfo.samplingRate << ") ";
+    temp << "streamInfo:format(" << config.streamInfo.format << ") encoding(" << config.streamInfo.encoding
+         << ") channels(" << config.streamInfo.channels << ") samplingRate(" << config.streamInfo.samplingRate << ") ";
 
     // audioMode
     if (config.audioMode == AudioMode::AUDIO_MODE_PLAYBACK) {
-        temp << "[rendererInfo]:streamUsage(" << config.rendererInfo.streamUsage << ") contentType(" <<
-            config.rendererInfo.contentType << ") flag(" << config.rendererInfo.rendererFlags << ") ";
+        temp << "[rendererInfo]:streamUsage(" << config.rendererInfo.streamUsage << ") contentType("
+             << config.rendererInfo.contentType << ") flag(" << config.rendererInfo.rendererFlags << ") ";
     } else {
-        temp << "[capturerInfo]:sourceType(" << config.capturerInfo.sourceType << ") flag(" <<
-            config.capturerInfo.capturerFlags << ") ";
+        temp << "[capturerInfo]:sourceType(" << config.capturerInfo.sourceType << ") flag("
+             << config.capturerInfo.capturerFlags << ") ";
     }
 
     temp << "streamType<" << config.streamType << ">";
@@ -317,4 +303,3 @@ std::string ProcessConfig::DumpProcessConfig(const AudioProcessConfig &config)
 }
 } // namespace AudioStandard
 } // namespace OHOS
-

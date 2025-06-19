@@ -31,8 +31,7 @@ static std::unordered_map<InternalResource::ResourceId, std::string> RESOURCE_IC
     { InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_MINIMIZE, "container_modal_window_minimize" },
     { InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_RECOVER, "container_modal_window_recover" },
     { InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_SPLIT_LEFT, "container_modal_window_split_left" },
-    { InternalResource::ResourceId::CLOSE_SVG, "close" },
-    { InternalResource::ResourceId::CORRECT_SVG, "correct" },
+    { InternalResource::ResourceId::CLOSE_SVG, "close" }, { InternalResource::ResourceId::CORRECT_SVG, "correct" },
     { InternalResource::ResourceId::DOWN_ARROW_SVG, "down_arrow" },
     { InternalResource::ResourceId::FA_BLACK_CLOCK_WIDGET_HOUR, "fa_black_clock_widget_hour" },
     { InternalResource::ResourceId::FA_BLACK_CLOCK_WIDGET_MINUTE, "fa_black_clock_widget_minute" },
@@ -43,8 +42,7 @@ static std::unordered_map<InternalResource::ResourceId, std::string> RESOURCE_IC
     { InternalResource::ResourceId::FULLSCREEN_SVG, "full_screen" },
     { InternalResource::ResourceId::HIDE_PASSWORD_SVG, "hide_password" },
     { InternalResource::ResourceId::TITLEBAR_BACK, "titlebar_back" },
-    { InternalResource::ResourceId::IC_BACK, "ic_back" },
-    { InternalResource::ResourceId::IC_MORE, "ic_more" },
+    { InternalResource::ResourceId::IC_BACK, "ic_back" }, { InternalResource::ResourceId::IC_MORE, "ic_more" },
     { InternalResource::ResourceId::INDEXER_ARROW_PNG, "indexer_arrow" },
     { InternalResource::ResourceId::LEFT_ARROW_SVG, "left_arrow" },
     { InternalResource::ResourceId::PAUSE_SVG, "pause" },
@@ -79,12 +77,12 @@ static std::unordered_map<InternalResource::ResourceId, std::string> RESOURCE_IC
     { InternalResource::ResourceId::APP_BAR_MENU_SVG, "app_bar_menu" },
     { InternalResource::ResourceId::APP_BAR_CLOSE_SVG, "app_bar_close" },
     { InternalResource::ResourceId::MENU_OK_SVG, "ic_public_ok" },
-    { InternalResource::ResourceId::LOCATION_BUTTON_FILLED_SVG, "location_button_filled"},
-    { InternalResource::ResourceId::LOCATION_BUTTON_LINE_SVG, "location_button_line"},
-    { InternalResource::ResourceId::PASTE_BUTTON_LINE_SVG, "paste_button_line"},
-    { InternalResource::ResourceId::SAVE_BUTTON_FILLED_SVG, "save_button_filled"},
-    { InternalResource::ResourceId::SAVE_BUTTON_LINE_SVG, "save_button_line"},
-    { InternalResource::ResourceId::SAVE_BUTTON_PICTURE_SVG, "save_button_picture"},
+    { InternalResource::ResourceId::LOCATION_BUTTON_FILLED_SVG, "location_button_filled" },
+    { InternalResource::ResourceId::LOCATION_BUTTON_LINE_SVG, "location_button_line" },
+    { InternalResource::ResourceId::PASTE_BUTTON_LINE_SVG, "paste_button_line" },
+    { InternalResource::ResourceId::SAVE_BUTTON_FILLED_SVG, "save_button_filled" },
+    { InternalResource::ResourceId::SAVE_BUTTON_LINE_SVG, "save_button_line" },
+    { InternalResource::ResourceId::SAVE_BUTTON_PICTURE_SVG, "save_button_picture" },
     { InternalResource::ResourceId::IC_PUBLIC_ARROW_LEFT_SVG, "ic_public_arrow_left" },
     { InternalResource::ResourceId::IC_PUBLIC_ARROW_RIGHT_SVG, "ic_public_arrow_right" },
     { InternalResource::ResourceId::IC_PUBLIC_ARROW_UP_SVG, "ic_public_arrow_up" },
@@ -118,7 +116,7 @@ static std::unordered_map<InternalResource::ResourceId, std::string> RESOURCE_IC
 
 RefPtr<IconTheme> IconTheme::Builder::Build(const RefPtr<ThemeConstants>& themeConstants) const
 {
-    RefPtr<IconTheme>theme  = AceType::Claim(new IconTheme());
+    RefPtr<IconTheme> theme = AceType::Claim(new IconTheme());
     if (!themeConstants) {
         return theme;
     }

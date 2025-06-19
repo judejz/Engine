@@ -29,79 +29,79 @@ namespace OHOS {
 namespace nmd {
 using namespace NetManagerStandard;
 namespace {
-constexpr const char *IPV4_FORWARDING_PROC_FILE = "/proc/sys/net/ipv4/ip_forward";
-constexpr const char *IPV6_FORWARDING_PROC_FILE = "/proc/sys/net/ipv6/conf/all/forwarding";
-constexpr const char *IPTABLES_TMP_BAK = "/data/service/el1/public/netmanager/ipfwd.bak";
-constexpr const char *IPV6_PROC_PATH = "/proc/sys/net/ipv6/conf/";
-constexpr const char *IP6TABLES_TMP_BAK = "/data/service/el1/public/netmanager/ip6fwd.bak";
+constexpr const char* IPV4_FORWARDING_PROC_FILE = "/proc/sys/net/ipv4/ip_forward";
+constexpr const char* IPV6_FORWARDING_PROC_FILE = "/proc/sys/net/ipv6/conf/all/forwarding";
+constexpr const char* IPTABLES_TMP_BAK = "/data/service/el1/public/netmanager/ipfwd.bak";
+constexpr const char* IPV6_PROC_PATH = "/proc/sys/net/ipv6/conf/";
+constexpr const char* IP6TABLES_TMP_BAK = "/data/service/el1/public/netmanager/ip6fwd.bak";
 constexpr const int MAX_MATCH_SIZE = 4;
 constexpr const int TWO_LIST_CORRECT_DATA = 2;
 constexpr const int NEXT_LIST_CORRECT_DATA = 1;
 constexpr uint32_t NET_TRAFFIC_RESULT_INDEX_OFFSET = 2;
 
 // commands of create tables
-constexpr const char *CREATE_TETHERCTRL_NAT_POSTROUTING = "-t nat -N tetherctrl_nat_POSTROUTING";
-constexpr const char *CREATE_TETHERCTRL_FORWARD = "-t filter -N tetherctrl_FORWARD";
-constexpr const char *CREATE_TETHERCTRL_COUNTERS = "-t filter -N tetherctrl_counters";
-constexpr const char *CREATE_TETHERCTRL_MANGLE_FORWARD = "-t mangle -N tetherctrl_mangle_FORWARD";
-constexpr const char *OPEN_IPV6_PRIVACY_EXTENSIONS = "2";
-constexpr const char *CLOSE_IPV6_PRIVACY_EXTENSIONS = "0";
-constexpr const char *ENABLE_IPV6_VALUE = "0";
-constexpr const char *DISABLE_IPV6_VALUE = "1";
+constexpr const char* CREATE_TETHERCTRL_NAT_POSTROUTING = "-t nat -N tetherctrl_nat_POSTROUTING";
+constexpr const char* CREATE_TETHERCTRL_FORWARD = "-t filter -N tetherctrl_FORWARD";
+constexpr const char* CREATE_TETHERCTRL_COUNTERS = "-t filter -N tetherctrl_counters";
+constexpr const char* CREATE_TETHERCTRL_MANGLE_FORWARD = "-t mangle -N tetherctrl_mangle_FORWARD";
+constexpr const char* OPEN_IPV6_PRIVACY_EXTENSIONS = "2";
+constexpr const char* CLOSE_IPV6_PRIVACY_EXTENSIONS = "0";
+constexpr const char* ENABLE_IPV6_VALUE = "0";
+constexpr const char* DISABLE_IPV6_VALUE = "1";
 
 // commands of set nat
-constexpr const char *APPEND_NAT_POSTROUTING = "-t nat -A POSTROUTING -j tetherctrl_nat_POSTROUTING";
-constexpr const char *APPEND_MANGLE_FORWARD = "-t mangle -A FORWARD -j tetherctrl_mangle_FORWARD";
-constexpr const char *APPEND_TETHERCTRL_MANGLE_FORWARD =
+constexpr const char* APPEND_NAT_POSTROUTING = "-t nat -A POSTROUTING -j tetherctrl_nat_POSTROUTING";
+constexpr const char* APPEND_MANGLE_FORWARD = "-t mangle -A FORWARD -j tetherctrl_mangle_FORWARD";
+constexpr const char* APPEND_TETHERCTRL_MANGLE_FORWARD =
     "-t mangle -A tetherctrl_mangle_FORWARD "
     "-p tcp -m tcp --tcp-flags SYN SYN -j TCPMSS --clamp-mss-to-pmtu";
-constexpr const char *CLEAR_TETHERCTRL_NAT_POSTROUTING = "-t nat -F tetherctrl_nat_POSTROUTING";
-constexpr const char *CLEAR_TETHERCTRL_MANGLE_FORWARD = "-t mangle -F tetherctrl_mangle_FORWARD";
-constexpr const char *DELETE_TETHERCTRL_NAT_POSTROUTING = "-t nat -D POSTROUTING -j tetherctrl_nat_POSTROUTING";
-constexpr const char *DELETE_TETHERCTRL_MANGLE_FORWARD = "-t mangle -D FORWARD -j tetherctrl_mangle_FORWARD";
+constexpr const char* CLEAR_TETHERCTRL_NAT_POSTROUTING = "-t nat -F tetherctrl_nat_POSTROUTING";
+constexpr const char* CLEAR_TETHERCTRL_MANGLE_FORWARD = "-t mangle -F tetherctrl_mangle_FORWARD";
+constexpr const char* DELETE_TETHERCTRL_NAT_POSTROUTING = "-t nat -D POSTROUTING -j tetherctrl_nat_POSTROUTING";
+constexpr const char* DELETE_TETHERCTRL_MANGLE_FORWARD = "-t mangle -D FORWARD -j tetherctrl_mangle_FORWARD";
 
-constexpr const char *IPATBLES_RESTORE_CMD_PATH = "/system/bin/iptables-restore";
-constexpr const char *IPATBLES_SAVE_CMD_PATH = "/system/bin/iptables-save";
+constexpr const char* IPATBLES_RESTORE_CMD_PATH = "/system/bin/iptables-restore";
+constexpr const char* IPATBLES_SAVE_CMD_PATH = "/system/bin/iptables-save";
 
-constexpr const char *IP6ATBLES_RESTORE_CMD_PATH = "/system/bin/ip6tables-restore";
-constexpr const char *IP6ATBLES_SAVE_CMD_PATH = "/system/bin/ip6tables-save";
+constexpr const char* IP6ATBLES_RESTORE_CMD_PATH = "/system/bin/ip6tables-restore";
+constexpr const char* IP6ATBLES_SAVE_CMD_PATH = "/system/bin/ip6tables-save";
 
-const std::string EnableNatCmd(const std::string &down)
+const std::string EnableNatCmd(const std::string& down)
 {
     return "-t nat -A tetherctrl_nat_POSTROUTING -o " + down + " -j MASQUERADE";
 }
 
 // commands of set ipfwd, all commands with filter
-constexpr const char *FORWARD_JUMP_TETHERCTRL_FORWARD = " FORWARD -j tetherctrl_FORWARD";
-constexpr const char *SET_TETHERCTRL_FORWARD_DROP = " tetherctrl_FORWARD -j DROP";
-const std::string SetTetherctrlForward1(const std::string &from, const std::string &to)
+constexpr const char* FORWARD_JUMP_TETHERCTRL_FORWARD = " FORWARD -j tetherctrl_FORWARD";
+constexpr const char* SET_TETHERCTRL_FORWARD_DROP = " tetherctrl_FORWARD -j DROP";
+const std::string SetTetherctrlForward1(const std::string& from, const std::string& to)
 {
     return " tetherctrl_FORWARD -i " + from + " -o " + to +
            " -m state --state RELATED,ESTABLISHED"
            " -g tetherctrl_counters";
 }
 
-const std::string SetTetherctrlForward2(const std::string &from, const std::string &to)
+const std::string SetTetherctrlForward2(const std::string& from, const std::string& to)
 {
     return " tetherctrl_FORWARD -i " + to + " -o " + from + " -m state --state INVALID -j DROP";
 }
 
-const std::string SetTetherctrlForward3(const std::string &from, const std::string &to)
+const std::string SetTetherctrlForward3(const std::string& from, const std::string& to)
 {
     return " tetherctrl_FORWARD -i " + to + " -o " + from + " -g tetherctrl_counters";
 }
 
-const std::string SetTetherctrlCounters1(const std::string &from, const std::string &to)
+const std::string SetTetherctrlCounters1(const std::string& from, const std::string& to)
 {
     return " tetherctrl_counters -i " + to + " -o " + from + " -j RETURN";
 }
 
-const std::string SetTetherctrlCounters2(const std::string &from, const std::string &to)
+const std::string SetTetherctrlCounters2(const std::string& from, const std::string& to)
 {
     return " tetherctrl_counters -i " + from + " -o " + to + " -j RETURN";
 }
 
-bool WriteToFile(const char *fileName, const char *value)
+bool WriteToFile(const char* fileName, const char* value)
 {
     if (fileName == nullptr) {
         return false;
@@ -150,7 +150,7 @@ void SharingManager::InitChildChains()
     inited_ = true;
 }
 
-int32_t SharingManager::IpEnableForwarding(const std::string &requestor)
+int32_t SharingManager::IpEnableForwarding(const std::string& requestor)
 {
     NETNATIVE_LOG_D("IpEnableForwarding requestor: %{public}s", requestor.c_str());
     {
@@ -160,7 +160,7 @@ int32_t SharingManager::IpEnableForwarding(const std::string &requestor)
     return SetIpFwdEnable();
 }
 
-int32_t SharingManager::IpDisableForwarding(const std::string &requestor)
+int32_t SharingManager::IpDisableForwarding(const std::string& requestor)
 {
     NETNATIVE_LOG_D("IpDisableForwarding requestor: %{public}s", requestor.c_str());
     {
@@ -170,13 +170,13 @@ int32_t SharingManager::IpDisableForwarding(const std::string &requestor)
     return SetIpFwdEnable();
 }
 
-int32_t SharingManager::EnableNat(const std::string &downstreamIface, const std::string &upstreamIface)
+int32_t SharingManager::EnableNat(const std::string& downstreamIface, const std::string& upstreamIface)
 {
     DisableNat(downstreamIface, upstreamIface);
     CheckInited();
     if (downstreamIface == upstreamIface) {
-        NETNATIVE_LOGE("Duplicate interface specified: %{public}s %{public}s", downstreamIface.c_str(),
-                       upstreamIface.c_str());
+        NETNATIVE_LOGE(
+            "Duplicate interface specified: %{public}s %{public}s", downstreamIface.c_str(), upstreamIface.c_str());
         return -1;
     }
     if (!CommonUtils::CheckIfaceName(upstreamIface)) {
@@ -187,7 +187,7 @@ int32_t SharingManager::EnableNat(const std::string &downstreamIface, const std:
     iptablesWrapper_->RunCommand(IPTYPE_IPV4V6, APPEND_MANGLE_FORWARD);
 
     NETNATIVE_LOGI("EnableNat downstreamIface: %{public}s, upstreamIface: %{public}s", downstreamIface.c_str(),
-                   upstreamIface.c_str());
+        upstreamIface.c_str());
 
     if (iptablesWrapper_->RunCommand(IPTYPE_IPV4V6, EnableNatCmd(upstreamIface)) !=
         NetManagerStandard::NETMANAGER_SUCCESS) {
@@ -203,7 +203,7 @@ int32_t SharingManager::EnableNat(const std::string &downstreamIface, const std:
     return 0;
 }
 
-int32_t SharingManager::DisableNat(const std::string &downstreamIface, const std::string &upstreamIface)
+int32_t SharingManager::DisableNat(const std::string& downstreamIface, const std::string& upstreamIface)
 {
     CheckInited();
     if (downstreamIface == upstreamIface) {
@@ -216,7 +216,7 @@ int32_t SharingManager::DisableNat(const std::string &downstreamIface, const std
     }
 
     NETNATIVE_LOGI("DisableNat downstreamIface: %{public}s, upstreamIface: %{public}s", downstreamIface.c_str(),
-                   upstreamIface.c_str());
+        upstreamIface.c_str());
 
     if (iptablesWrapper_->RunCommand(IPTYPE_IPV4V6, CLEAR_TETHERCTRL_NAT_POSTROUTING) !=
         NetManagerStandard::NETMANAGER_SUCCESS) {
@@ -233,18 +233,18 @@ int32_t SharingManager::DisableNat(const std::string &downstreamIface, const std
     iptablesWrapper_->RunCommand(IPTYPE_IPV4V6, DELETE_TETHERCTRL_MANGLE_FORWARD);
     return 0;
 }
-int32_t SharingManager::SetIpv6PrivacyExtensions(const std::string &interfaceName, const uint32_t on)
+int32_t SharingManager::SetIpv6PrivacyExtensions(const std::string& interfaceName, const uint32_t on)
 {
     std::string option = IPV6_PROC_PATH + interfaceName + "/use_tempaddr";
-    const char *value = on ? OPEN_IPV6_PRIVACY_EXTENSIONS : CLOSE_IPV6_PRIVACY_EXTENSIONS;
+    const char* value = on ? OPEN_IPV6_PRIVACY_EXTENSIONS : CLOSE_IPV6_PRIVACY_EXTENSIONS;
     bool ipv6Success = WriteToFile(option.c_str(), value);
     return ipv6Success ? 0 : -1;
 }
 
-int32_t SharingManager::SetEnableIpv6(const std::string &interfaceName, const uint32_t on)
+int32_t SharingManager::SetEnableIpv6(const std::string& interfaceName, const uint32_t on)
 {
     std::string option = IPV6_PROC_PATH + interfaceName + "/disable_ipv6";
-    const char *value = on ? ENABLE_IPV6_VALUE : DISABLE_IPV6_VALUE;
+    const char* value = on ? ENABLE_IPV6_VALUE : DISABLE_IPV6_VALUE;
     bool ipv6Success = WriteToFile(option.c_str(), value);
     return ipv6Success ? 0 : -1;
 }
@@ -252,7 +252,7 @@ int32_t SharingManager::SetEnableIpv6(const std::string &interfaceName, const ui
 int32_t SharingManager::SetIpFwdEnable()
 {
     bool disable = forwardingRequests_.empty();
-    const char *value = disable ? "0" : "1";
+    const char* value = disable ? "0" : "1";
     bool ipv4Success = WriteToFile(IPV4_FORWARDING_PROC_FILE, value);
     bool ipv6Success = WriteToFile(IPV6_FORWARDING_PROC_FILE, value);
     return (ipv4Success && ipv6Success) ? 0 : -1;
@@ -268,7 +268,7 @@ void SharingManager::IpfwdExecSaveBak()
     CommonUtils::ForkExec(saveBak);
 }
 
-int32_t SharingManager::IpfwdAddInterfaceForward(const std::string &fromIface, const std::string &toIface)
+int32_t SharingManager::IpfwdAddInterfaceForward(const std::string& fromIface, const std::string& toIface)
 {
     CheckInited();
     if (fromIface == toIface) {
@@ -279,8 +279,8 @@ int32_t SharingManager::IpfwdAddInterfaceForward(const std::string &fromIface, c
         NETNATIVE_LOGE("iface name valid check fail: %{public}s %{public}s", fromIface.c_str(), toIface.c_str());
         return -1;
     }
-    NETNATIVE_LOGI("IpfwdAddInterfaceForward fromIface: %{public}s, toIface: %{public}s", fromIface.c_str(),
-                   toIface.c_str());
+    NETNATIVE_LOGI(
+        "IpfwdAddInterfaceForward fromIface: %{public}s, toIface: %{public}s", fromIface.c_str(), toIface.c_str());
     if (interfaceForwards_.empty()) {
         SetForwardRules(true, FORWARD_JUMP_TETHERCTRL_FORWARD);
     }
@@ -344,7 +344,7 @@ int32_t SharingManager::IpfwdAddInterfaceForward(const std::string &fromIface, c
     return 0;
 }
 
-int32_t SharingManager::IpfwdRemoveInterfaceForward(const std::string &fromIface, const std::string &toIface)
+int32_t SharingManager::IpfwdRemoveInterfaceForward(const std::string& fromIface, const std::string& toIface)
 {
     CheckInited();
     if (fromIface == toIface) {
@@ -355,8 +355,8 @@ int32_t SharingManager::IpfwdRemoveInterfaceForward(const std::string &fromIface
         NETNATIVE_LOGE("iface name valid check fail: %{public}s %{public}s", fromIface.c_str(), toIface.c_str());
         return -1;
     }
-    NETNATIVE_LOGI("IpfwdRemoveInterfaceForward fromIface: %{public}s, toIface: %{public}s", fromIface.c_str(),
-                   toIface.c_str());
+    NETNATIVE_LOGI(
+        "IpfwdRemoveInterfaceForward fromIface: %{public}s, toIface: %{public}s", fromIface.c_str(), toIface.c_str());
 
     SetForwardRules(false, SetTetherctrlForward1(toIface, fromIface));
     SetForwardRules(false, SetTetherctrlForward2(toIface, fromIface));
@@ -375,8 +375,8 @@ int32_t SharingManager::IpfwdRemoveInterfaceForward(const std::string &fromIface
     return 0;
 }
 
-int32_t SharingManager::GetNetworkSharingTraffic(const std::string &downIface, const std::string &upIface,
-                                                 NetworkSharingTraffic &traffic)
+int32_t SharingManager::GetNetworkSharingTraffic(
+    const std::string& downIface, const std::string& upIface, NetworkSharingTraffic& traffic)
 {
     const std::string cmds = "-t filter -L tetherctrl_counters -nvx";
     std::string result = iptablesWrapper_->RunCommandForRes(IPTYPE_IPV4V6, cmds);
@@ -434,7 +434,7 @@ void SharingManager::CheckInited()
     InitChildChains();
 }
 
-int32_t SharingManager::SetForwardRules(bool set, const std::string &cmds)
+int32_t SharingManager::SetForwardRules(bool set, const std::string& cmds)
 {
     const std::string op = set ? "-A" : "-D";
 

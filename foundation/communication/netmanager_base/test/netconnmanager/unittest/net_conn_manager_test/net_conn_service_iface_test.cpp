@@ -24,7 +24,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 using namespace testing::ext;
-constexpr const char *TEST_IDENT = "test_ident";
+constexpr const char* TEST_IDENT = "test_ident";
 uint32_t g_supplierId = 0;
 } // namespace
 
@@ -48,7 +48,7 @@ void NetConnServiceIfaceTest::TearDown() {}
 HWTEST_F(NetConnServiceIfaceTest, RegisterNetSupplierTest001, TestSize.Level1)
 {
     uint32_t supplierId = 0;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET };
     int32_t ret = instance_.RegisterNetSupplier(NetBearType::BEARER_CELLULAR, "", netCaps, supplierId);
     EXPECT_EQ(ret, NETMANAGER_ERROR);
     ret = instance_.UnregisterNetSupplier(supplierId);

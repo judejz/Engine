@@ -42,8 +42,8 @@ public:
     void CreateStartIcon(const std::string& icon, const RefPtr<FrameNode>& parent);
     std::string GetIconPath(const std::string& abilityType);
     RefPtr<FrameNode> CreateMainMenuItem(const std::string& value, const std::string& icon, const Color& color);
-    RefPtr<FrameNode> CreateMainMenuItem(const std::string& value, InternalResource::ResourceId resId,
-        const Color& color);
+    RefPtr<FrameNode> CreateMainMenuItem(
+        const std::string& value, InternalResource::ResourceId resId, const Color& color);
     RefPtr<FrameNode> CreateDeviceMenuItem(const std::string& value, const std::string& icon);
     void RemoveSubmenu(const RefPtr<FrameNode>& menuWrapper);
     void SubMenuDown(const RefPtr<FrameNode>& menuWrapper);
@@ -56,6 +56,7 @@ public:
     bool subMenuIsShow_ = false;
     bool mainMenuIsHover_ = false;
     uint32_t photoCount_ = 0;
+
 private:
     static constexpr int32_t TEXT_RIGHT_MARGIN = 121;
     static constexpr int32_t TEXT_LEFT_MARGIN = 0;
@@ -94,10 +95,9 @@ public:
     void CreateStartIcon(const std::string& icon, const RefPtr<FrameNode>& parent);
     RefPtr<PopupParam> GetPopupParam(bool isShow, StateChangeFunc& stateChangeFunc);
     void RemovePopupNode();
-    int32_t OnEvent(uint32_t code, uint32_t eventId, std::string &category, StateChangeFunc& onStateChange_);
-    int32_t OnDataCallback(uint32_t code, uint32_t collaborationId,
-        uint32_t dataLength, std::unique_ptr<char[]>& data);
-    RefPtr<PixelMap> CreatePixelMap(void *buffer, uint32_t code, uint32_t dataLength);
+    int32_t OnEvent(uint32_t code, uint32_t eventId, std::string& category, StateChangeFunc& onStateChange_);
+    int32_t OnDataCallback(uint32_t code, uint32_t collaborationId, uint32_t dataLength, std::unique_ptr<char[]>& data);
+    RefPtr<PixelMap> CreatePixelMap(void* buffer, uint32_t code, uint32_t dataLength);
     void SetMenuHelper(std::shared_ptr<ServiceCollaborationMenuAceHelper> menuHelper)
     {
         menuHelper_ = menuHelper;
@@ -119,6 +119,7 @@ public:
     std::shared_ptr<ServiceCollaborationMenuAceHelper> menuHelper_;
     std::shared_ptr<SelectOverlayInfo> info_;
     std::string ability_;
+
 private:
     static constexpr int32_t TEXT_MAX_WIDTH = 500;
     static constexpr int32_t TEXT_MAX_HIGHT = 456;

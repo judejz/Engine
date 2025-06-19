@@ -27,7 +27,6 @@
 
 namespace OHOS::Ace::Framework {
 
-
 void ForEachModelImpl::Create(const std::string& compilerGenId, const OHOS::Ace::ForEachFunc& ForEachFunc)
 {
     if (compilerGenId == "") {

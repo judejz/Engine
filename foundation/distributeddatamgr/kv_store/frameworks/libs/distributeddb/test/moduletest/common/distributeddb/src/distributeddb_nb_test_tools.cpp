@@ -31,7 +31,7 @@ using namespace std::placeholders;
 using namespace DistributedDB;
 using namespace DistributedDBDataGenerator;
 
-void DelegateMgrNbCallback::Callback(DBStatus status, KvStoreNbDelegate *kvStoreNbDelegate)
+void DelegateMgrNbCallback::Callback(DBStatus status, KvStoreNbDelegate* kvStoreNbDelegate)
 {
     this->status_ = status;
     this->kvStoreNbDelegate_ = kvStoreNbDelegate;
@@ -43,16 +43,15 @@ DBStatus DelegateMgrNbCallback::GetStatus()
     return status_;
 }
 
-KvStoreNbDelegate *DelegateMgrNbCallback::GetKvStore()
+KvStoreNbDelegate* DelegateMgrNbCallback::GetKvStore()
 {
     return kvStoreNbDelegate_;
 }
 
-KvStoreNbDelegate* DistributedDBNbTestTools::GetNbDelegateSuccess(KvStoreDelegateManager *&outManager,
-    const DBParameters &param, const Option &optionParam, const string &dbPath)
+KvStoreNbDelegate* DistributedDBNbTestTools::GetNbDelegateSuccess(
+    KvStoreDelegateManager*& outManager, const DBParameters& param, const Option& optionParam, const string& dbPath)
 {
-    MST_LOG("GetNbDelegate isMemoryDb= %d, isEncryptedDb= %d", optionParam.isMemoryDb,
-        optionParam.isEncryptedDb);
+    MST_LOG("GetNbDelegate isMemoryDb= %d, isEncryptedDb= %d", optionParam.isMemoryDb, optionParam.isEncryptedDb);
     SetDir(dbPath);
     if (param.storeId.empty() || param.appId.empty() || param.userId.empty()) {
         return nullptr;
@@ -60,19 +59,19 @@ KvStoreNbDelegate* DistributedDBNbTestTools::GetNbDelegateSuccess(KvStoreDelegat
 
     // define a Callback to hold the KvStoreNbDelegate and status.
     DelegateMgrNbCallback delegateMgrCallback;
-    function<void(DBStatus, KvStoreNbDelegate*)> function
-        = bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
+    function<void(DBStatus, KvStoreNbDelegate*)> function =
+        bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
 
     // use appid and userid to initialize a kvStoreDelegateManager, and set the default cfg.
     if (outManager != nullptr) {
         delete outManager;
         outManager = nullptr;
     }
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(param.appId, param.userId);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(param.appId, param.userId);
     if (manager == nullptr) {
         return nullptr;
     }
-    DBStatus status = manager->SetKvStoreConfig({ .dataDir = dbPath});
+    DBStatus status = manager->SetKvStoreConfig({ .dataDir = dbPath });
     if (status != DBStatus::OK) {
         MST_LOG("%s SetConfig failed! Status= %d", TAG.c_str(), status);
         delete manager;
@@ -90,7 +89,7 @@ KvStoreNbDelegate* DistributedDBNbTestTools::GetNbDelegateSuccess(KvStoreDelegat
         manager = nullptr;
         return nullptr;
     }
-    const KvStoreNbDelegate* delegate = const_cast<KvStoreNbDelegate *>(delegateMgrCallback.GetKvStore());
+    const KvStoreNbDelegate* delegate = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
     if (delegate == nullptr) {
         MST_LOG("%s GetKvStore failed! delegate nullptr.", TAG.c_str());
         delete manager;
@@ -98,17 +97,16 @@ KvStoreNbDelegate* DistributedDBNbTestTools::GetNbDelegateSuccess(KvStoreDelegat
         return nullptr;
     }
 
-    MST_LOG("%s GetKvStore success: %s %s %s %d", TAG.c_str(),
-        param.storeId.c_str(), param.appId.c_str(), param.userId.c_str(), option.createIfNecessary);
+    MST_LOG("%s GetKvStore success: %s %s %s %d", TAG.c_str(), param.storeId.c_str(), param.appId.c_str(),
+        param.userId.c_str(), option.createIfNecessary);
     outManager = manager;
-    return const_cast<KvStoreNbDelegate *>(delegate);
+    return const_cast<KvStoreNbDelegate*>(delegate);
 }
 
-KvStoreNbDelegate* DistributedDBNbTestTools::GetNbDelegateStatus(KvStoreDelegateManager *&outManager,
-    DBStatus &statusReturn, const DBParameters &param, const Option &optionParam)
+KvStoreNbDelegate* DistributedDBNbTestTools::GetNbDelegateStatus(
+    KvStoreDelegateManager*& outManager, DBStatus& statusReturn, const DBParameters& param, const Option& optionParam)
 {
-    MST_LOG("GetNbDelegate isMemoryDb= %d, isEncryptedDb= %d", optionParam.isMemoryDb,
-        optionParam.isEncryptedDb);
+    MST_LOG("GetNbDelegate isMemoryDb= %d, isEncryptedDb= %d", optionParam.isMemoryDb, optionParam.isEncryptedDb);
     SetDir(DistributedDBConstant::NB_DIRECTOR);
     if (param.storeId.empty() || param.appId.empty() || param.userId.empty()) {
         return nullptr;
@@ -116,15 +114,15 @@ KvStoreNbDelegate* DistributedDBNbTestTools::GetNbDelegateStatus(KvStoreDelegate
 
     // define a Callback to hold the KvStoreNbDelegate and status.
     DelegateMgrNbCallback delegateMgrCallback;
-    function<void(DBStatus, KvStoreNbDelegate*)> function
-        = bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
+    function<void(DBStatus, KvStoreNbDelegate*)> function =
+        bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
 
     // use appid and userid to initialize a kvStoreDelegateManager, and set the default cfg.
     if (outManager != nullptr) {
         delete outManager;
         outManager = nullptr;
     }
-    KvStoreDelegateManager *manager1 = new (std::nothrow) KvStoreDelegateManager(param.appId, param.userId);
+    KvStoreDelegateManager* manager1 = new (std::nothrow) KvStoreDelegateManager(param.appId, param.userId);
     if (manager1 == nullptr) {
         return nullptr;
     }
@@ -146,7 +144,7 @@ KvStoreNbDelegate* DistributedDBNbTestTools::GetNbDelegateStatus(KvStoreDelegate
         manager1 = nullptr;
         return nullptr;
     }
-    const KvStoreNbDelegate* delegate = const_cast<KvStoreNbDelegate *>(delegateMgrCallback.GetKvStore());
+    const KvStoreNbDelegate* delegate = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
     if (delegate == nullptr) {
         MST_LOG("%s GetKvStore failed! delegate nullptr.", TAG.c_str());
         delete manager1;
@@ -154,15 +152,15 @@ KvStoreNbDelegate* DistributedDBNbTestTools::GetNbDelegateStatus(KvStoreDelegate
         return nullptr;
     }
 
-    MST_LOG("%s GetKvStore success: %s %s %s %d", TAG.c_str(),
-        param.storeId.c_str(), param.appId.c_str(), param.userId.c_str(), option.createIfNecessary);
+    MST_LOG("%s GetKvStore success: %s %s %s %d", TAG.c_str(), param.storeId.c_str(), param.appId.c_str(),
+        param.userId.c_str(), option.createIfNecessary);
     outManager = manager1;
-    return const_cast<KvStoreNbDelegate *>(delegate);
+    return const_cast<KvStoreNbDelegate*>(delegate);
 }
 
-DBStatus DistributedDBNbTestTools::GetNbDelegateStoresSuccess(KvStoreDelegateManager *&outManager,
-    vector<KvStoreNbDelegate *> &outDelegateVec,
-    const vector<string> &storeIds, const string &appId, const string &userId, const Option &optionParam)
+DBStatus DistributedDBNbTestTools::GetNbDelegateStoresSuccess(KvStoreDelegateManager*& outManager,
+    vector<KvStoreNbDelegate*>& outDelegateVec, const vector<string>& storeIds, const string& appId,
+    const string& userId, const Option& optionParam)
 {
     SetDir(DistributedDBConstant::NB_DIRECTOR);
     unsigned long opCnt;
@@ -174,7 +172,7 @@ DBStatus DistributedDBNbTestTools::GetNbDelegateStoresSuccess(KvStoreDelegateMan
     }
 
     // use appid and userid to initialize a kvStoreDelegateManager, and set the default cfg.
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(appId, userId);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(appId, userId);
     if (manager == nullptr) {
         return DBStatus::DB_ERROR;
     }
@@ -183,8 +181,8 @@ DBStatus DistributedDBNbTestTools::GetNbDelegateStoresSuccess(KvStoreDelegateMan
     for (opCnt = 0; opCnt < storeIds.size(); ++opCnt) {
         // define a Callback to hold the KvStoreNbDelegate and status.
         DelegateMgrNbCallback delegateMgrCallback;
-        function<void(DBStatus, KvStoreNbDelegate*)> function
-            = bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
+        function<void(DBStatus, KvStoreNbDelegate*)> function =
+            bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
 
         status = manager->SetKvStoreConfig(DistributedDBConstant::CONFIG);
         if (status != DBStatus::OK) {
@@ -199,12 +197,12 @@ DBStatus DistributedDBNbTestTools::GetNbDelegateStoresSuccess(KvStoreDelegateMan
             MST_LOG("%s GetKvStore failed! Status= %d", TAG.c_str(), status);
             goto END;
         }
-        const KvStoreNbDelegate *delegate = const_cast<KvStoreNbDelegate *>(delegateMgrCallback.GetKvStore());
+        const KvStoreNbDelegate* delegate = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
         if (delegate == nullptr) {
             MST_LOG("%s GetKvStore failed! delegate nullptr.", TAG.c_str());
             goto END;
         }
-        outDelegateVec.push_back(const_cast<KvStoreNbDelegate *>(delegate));
+        outDelegateVec.push_back(const_cast<KvStoreNbDelegate*>(delegate));
     }
     outManager = manager;
     return OK;
@@ -214,7 +212,7 @@ END:
     return status;
 }
 
-KvStoreNbDelegate::Option DistributedDBNbTestTools::TransferNbOptionType(const Option &optionParam)
+KvStoreNbDelegate::Option DistributedDBNbTestTools::TransferNbOptionType(const Option& optionParam)
 {
     KvStoreNbDelegate::Option option;
     option.createIfNecessary = optionParam.createIfNecessary;
@@ -243,7 +241,7 @@ KvStoreNbDelegate::Option DistributedDBNbTestTools::TransferNbOptionType(const O
 }
 
 // this static method is to compare if the two Value has the same data.
-bool DistributedDBNbTestTools::isValueEquals(const DistributedDB::Value &v1, const DistributedDB::Value &v2)
+bool DistributedDBNbTestTools::isValueEquals(const DistributedDB::Value& v1, const DistributedDB::Value& v2)
 {
     // just return false if the sizes are not the same.
     if (v1.size() != v2.size()) {
@@ -254,20 +252,20 @@ bool DistributedDBNbTestTools::isValueEquals(const DistributedDB::Value &v1, con
     return v1 == v2;
 }
 
-DistributedDB::DBStatus DistributedDBNbTestTools::Get(DistributedDB::KvStoreNbDelegate &kvStoreNbDelegate,
-    const DistributedDB::Key &key, DistributedDB::Value &value)
+DistributedDB::DBStatus DistributedDBNbTestTools::Get(
+    DistributedDB::KvStoreNbDelegate& kvStoreNbDelegate, const DistributedDB::Key& key, DistributedDB::Value& value)
 {
     return kvStoreNbDelegate.Get(key, value);
 }
 
-DistributedDB::DBStatus DistributedDBNbTestTools::GetEntries(DistributedDB::KvStoreNbDelegate &kvStoreNbDelegate,
-    const DistributedDB::Key &keyPrefix, std::vector<DistributedDB::Entry> &entries)
+DistributedDB::DBStatus DistributedDBNbTestTools::GetEntries(DistributedDB::KvStoreNbDelegate& kvStoreNbDelegate,
+    const DistributedDB::Key& keyPrefix, std::vector<DistributedDB::Entry>& entries)
 {
     return kvStoreNbDelegate.GetEntries(keyPrefix, entries);
 }
 
-DistributedDB::DBStatus DistributedDBNbTestTools::Put(DistributedDB::KvStoreNbDelegate &kvStoreNbDelegate,
-    const DistributedDB::Key &key, const DistributedDB::Value &value, bool isNeedRetry, int waitTime)
+DistributedDB::DBStatus DistributedDBNbTestTools::Put(DistributedDB::KvStoreNbDelegate& kvStoreNbDelegate,
+    const DistributedDB::Key& key, const DistributedDB::Value& value, bool isNeedRetry, int waitTime)
 {
     if (isNeedRetry) {
         DBStatus status = kvStoreNbDelegate.Put(key, value);
@@ -281,13 +279,13 @@ DistributedDB::DBStatus DistributedDBNbTestTools::Put(DistributedDB::KvStoreNbDe
     return kvStoreNbDelegate.Put(key, value);
 }
 
-DistributedDB::DBStatus DistributedDBNbTestTools::PutBatch(DistributedDB::KvStoreNbDelegate &kvStoreNbDelegate,
-    const std::vector<DistributedDB::Entry> &entries, bool isNeedRetry)
+DistributedDB::DBStatus DistributedDBNbTestTools::PutBatch(DistributedDB::KvStoreNbDelegate& kvStoreNbDelegate,
+    const std::vector<DistributedDB::Entry>& entries, bool isNeedRetry)
 {
 #ifdef RELEASE_MODE_V2
     DistributedDB::DBStatus status;
     for (int cnt = 0; cnt < static_cast<int>(entries.size()); cnt += 128) { // 128 is the max records of deleteBatch.
-        auto last = std::min(static_cast<int>(entries.size()), cnt + 128); // 128 is the max records of deleteBatch.
+        auto last = std::min(static_cast<int>(entries.size()), cnt + 128);  // 128 is the max records of deleteBatch.
         std::vector<DistributedDB::Entry> entriesBatch(entries.begin() + cnt, entries.begin() + last);
 
         int retryTimes = 1000;
@@ -304,7 +302,7 @@ DistributedDB::DBStatus DistributedDBNbTestTools::PutBatch(DistributedDB::KvStor
 #else
     MST_LOG("[DistributedDBNbTestTools::PutBatch] is NeedRetry is %d", isNeedRetry);
     DBStatus status;
-    for (const auto &iter : entries) {
+    for (const auto& iter : entries) {
         status = kvStoreNbDelegate.Put(iter.key, iter.value);
         if (status != OK) {
             return status;
@@ -314,19 +312,19 @@ DistributedDB::DBStatus DistributedDBNbTestTools::PutBatch(DistributedDB::KvStor
 #endif // endif of RELEASE_MODE_V2
 }
 
-DistributedDB::DBStatus DistributedDBNbTestTools::Delete(DistributedDB::KvStoreNbDelegate &kvStoreNbDelegate,
-    const DistributedDB::Key &key)
+DistributedDB::DBStatus DistributedDBNbTestTools::Delete(
+    DistributedDB::KvStoreNbDelegate& kvStoreNbDelegate, const DistributedDB::Key& key)
 {
     return kvStoreNbDelegate.Delete(key);
 }
 
-DistributedDB::DBStatus DistributedDBNbTestTools::DeleteBatch(DistributedDB::KvStoreNbDelegate &kvStoreNbDelegate,
-    const std::vector<DistributedDB::Key> &keys, bool isNeedRetry)
+DistributedDB::DBStatus DistributedDBNbTestTools::DeleteBatch(
+    DistributedDB::KvStoreNbDelegate& kvStoreNbDelegate, const std::vector<DistributedDB::Key>& keys, bool isNeedRetry)
 {
 #ifdef RELEASE_MODE_V2
     DistributedDB::DBStatus status;
     for (int cnt = 0; cnt < static_cast<int>(keys.size()); cnt = cnt + 128) { // 128 is the max records of deleteBatch.
-        auto last = std::min(static_cast<int>(keys.size()), cnt + 128); // 128 is the max records of deleteBatch.
+        auto last = std::min(static_cast<int>(keys.size()), cnt + 128);       // 128 is the max records of deleteBatch.
         std::vector<DistributedDB::Key> keysBatch(keys.begin() + cnt, keys.begin() + last);
 
         int retryTimes = 1000;
@@ -343,7 +341,7 @@ DistributedDB::DBStatus DistributedDBNbTestTools::DeleteBatch(DistributedDB::KvS
 #else
     MST_LOG("[DistributedDBNbTestTools::DeleteBatch] is NeedRetry is %d", isNeedRetry);
     DBStatus status;
-    for (const auto &iter : keys) {
+    for (const auto& iter : keys) {
         status = kvStoreNbDelegate.Delete(iter);
         if (status != OK) {
             return status;
@@ -353,14 +351,14 @@ DistributedDB::DBStatus DistributedDBNbTestTools::DeleteBatch(DistributedDB::KvS
 #endif // endif of RELEASE_MODE_V2
 }
 
-DistributedDB::DBStatus DistributedDBNbTestTools::GetLocal(DistributedDB::KvStoreNbDelegate &kvStoreNbDelegate,
-    const DistributedDB::Key &key, DistributedDB::Value &value)
+DistributedDB::DBStatus DistributedDBNbTestTools::GetLocal(
+    DistributedDB::KvStoreNbDelegate& kvStoreNbDelegate, const DistributedDB::Key& key, DistributedDB::Value& value)
 {
     return kvStoreNbDelegate.GetLocal(key, value);
 }
 
-DistributedDB::DBStatus DistributedDBNbTestTools::PutLocal(DistributedDB::KvStoreNbDelegate &kvStoreNbDelegate,
-    const DistributedDB::Key &key, const DistributedDB::Value &value, bool isNeedRetry, int waitTime)
+DistributedDB::DBStatus DistributedDBNbTestTools::PutLocal(DistributedDB::KvStoreNbDelegate& kvStoreNbDelegate,
+    const DistributedDB::Key& key, const DistributedDB::Value& value, bool isNeedRetry, int waitTime)
 {
     if (isNeedRetry) {
         DBStatus status = kvStoreNbDelegate.PutLocal(key, value);
@@ -374,14 +372,14 @@ DistributedDB::DBStatus DistributedDBNbTestTools::PutLocal(DistributedDB::KvStor
     return kvStoreNbDelegate.PutLocal(key, value);
 }
 
-DistributedDB::DBStatus DistributedDBNbTestTools::PutLocalBatch(DistributedDB::KvStoreNbDelegate &kvStoreNbDelegate,
-    const std::vector<DistributedDB::Entry> &entries)
+DistributedDB::DBStatus DistributedDBNbTestTools::PutLocalBatch(
+    DistributedDB::KvStoreNbDelegate& kvStoreNbDelegate, const std::vector<DistributedDB::Entry>& entries)
 {
 #ifdef RELEASE_MODE_V3
     int cnt = 0;
     std::vector<DistributedDB::Entry> entriesBatch;
     DistributedDB::DBStatus status;
-    for (const auto &iter : entries) {
+    for (const auto& iter : entries) {
         entriesBatch.push_back(iter);
         cnt++;
         if (cnt % BATCH_RECORDS == 0 || cnt == static_cast<int>(entries.size())) {
@@ -406,19 +404,19 @@ DistributedDB::DBStatus DistributedDBNbTestTools::PutLocalBatch(DistributedDB::K
 }
 
 DistributedDB::DBStatus DistributedDBNbTestTools::DeleteLocal(
-    DistributedDB::KvStoreNbDelegate &kvStoreNbDelegate, const DistributedDB::Key &key)
+    DistributedDB::KvStoreNbDelegate& kvStoreNbDelegate, const DistributedDB::Key& key)
 {
     return kvStoreNbDelegate.DeleteLocal(key);
 }
 
-DistributedDB::DBStatus DistributedDBNbTestTools::DeleteLocalBatch(DistributedDB::KvStoreNbDelegate &kvStoreNbDelegate,
-    const std::vector<DistributedDB::Key> &keys)
+DistributedDB::DBStatus DistributedDBNbTestTools::DeleteLocalBatch(
+    DistributedDB::KvStoreNbDelegate& kvStoreNbDelegate, const std::vector<DistributedDB::Key>& keys)
 {
 #ifdef RELEASE_MODE_V3
     int cnt = 0;
     std::vector<DistributedDB::Key> keysBatch;
     DistributedDB::DBStatus status;
-    for (const auto &iter : keys) {
+    for (const auto& iter : keys) {
         keysBatch.push_back(iter);
         cnt++;
         if (cnt % BATCH_RECORDS == 0 || cnt == static_cast<int>(keys.size())) {
@@ -442,19 +440,19 @@ DistributedDB::DBStatus DistributedDBNbTestTools::DeleteLocalBatch(DistributedDB
 #endif
 }
 
-DistributedDB::DBStatus DistributedDBNbTestTools::RegisterObserver(DistributedDB::KvStoreNbDelegate &kvStoreNbDelegate,
-    const DistributedDB::Key &key, unsigned int mode, DistributedDB::KvStoreObserver *observer)
+DistributedDB::DBStatus DistributedDBNbTestTools::RegisterObserver(DistributedDB::KvStoreNbDelegate& kvStoreNbDelegate,
+    const DistributedDB::Key& key, unsigned int mode, DistributedDB::KvStoreObserver* observer)
 {
     return kvStoreNbDelegate.RegisterObserver(key, mode, observer);
 }
 
 DistributedDB::DBStatus DistributedDBNbTestTools::UnRegisterObserver(
-    DistributedDB::KvStoreNbDelegate &kvStoreNbDelegate, const DistributedDB::KvStoreObserver *observer)
+    DistributedDB::KvStoreNbDelegate& kvStoreNbDelegate, const DistributedDB::KvStoreObserver* observer)
 {
     return kvStoreNbDelegate.UnRegisterObserver(observer);
 }
 
-bool DistributedDBNbTestTools::CloseNbAndRelease(KvStoreDelegateManager *&manager, KvStoreNbDelegate *&delegate)
+bool DistributedDBNbTestTools::CloseNbAndRelease(KvStoreDelegateManager*& manager, KvStoreNbDelegate*& delegate)
 {
     bool result = true;
     if (delegate != nullptr && manager != nullptr) {
@@ -469,8 +467,8 @@ bool DistributedDBNbTestTools::CloseNbAndRelease(KvStoreDelegateManager *&manage
     return result;
 }
 
-bool EndCaseDeleteDB(DistributedDB::KvStoreDelegateManager *&manager,
-    DistributedDB::KvStoreNbDelegate *&nbDelegate, const std::string base, bool isMemoryDb)
+bool EndCaseDeleteDB(DistributedDB::KvStoreDelegateManager*& manager, DistributedDB::KvStoreNbDelegate*& nbDelegate,
+    const std::string base, bool isMemoryDb)
 {
     bool isResult = true;
     isResult = (manager->CloseKvStore(nbDelegate) == OK);
@@ -486,8 +484,8 @@ bool EndCaseDeleteDB(DistributedDB::KvStoreDelegateManager *&manager,
     return isResult;
 }
 
-void ConflictNbCallback::NotifyCallBack(const DistributedDB::KvStoreNbConflictData &data,
-    std::vector<ConflictData> *&conflictData)
+void ConflictNbCallback::NotifyCallBack(
+    const DistributedDB::KvStoreNbConflictData& data, std::vector<ConflictData>*& conflictData)
 {
     MST_LOG("[ConflictCallback] Calling CallBack...");
     Key key;
@@ -496,14 +494,14 @@ void ConflictNbCallback::NotifyCallBack(const DistributedDB::KvStoreNbConflictDa
     data.GetKey(key);
     data.GetValue(KvStoreNbConflictData::ValueType::OLD_VALUE, oldValue);
     data.GetValue(KvStoreNbConflictData::ValueType::NEW_VALUE, newValue);
-    conflictData->push_back({data.GetType(), key, oldValue, newValue,
-        data.IsDeleted(KvStoreNbConflictData::ValueType::OLD_VALUE),
-        data.IsDeleted(KvStoreNbConflictData::ValueType::NEW_VALUE),
-        data.IsNative(KvStoreNbConflictData::ValueType::OLD_VALUE),
-        data.IsNative(KvStoreNbConflictData::ValueType::NEW_VALUE)});
+    conflictData->push_back(
+        { data.GetType(), key, oldValue, newValue, data.IsDeleted(KvStoreNbConflictData::ValueType::OLD_VALUE),
+            data.IsDeleted(KvStoreNbConflictData::ValueType::NEW_VALUE),
+            data.IsNative(KvStoreNbConflictData::ValueType::OLD_VALUE),
+            data.IsNative(KvStoreNbConflictData::ValueType::NEW_VALUE) });
 }
 
-bool DistributedDBNbTestTools::ModifyDatabaseFile(const std::string &fileDir)
+bool DistributedDBNbTestTools::ModifyDatabaseFile(const std::string& fileDir)
 {
     MST_LOG("Modify file:%s", fileDir.c_str());
     std::fstream dataFile(fileDir, std::fstream::binary | std::fstream::out | std::fstream::in);
@@ -533,7 +531,7 @@ bool DistributedDBNbTestTools::ModifyDatabaseFile(const std::string &fileDir)
         return false;
     }
     for (uint32_t i = 0; i < pos / sizeof(uint32_t); i++) {
-        if (!dataFile.write(reinterpret_cast<char *>(&currentCount), sizeof(uint32_t))) {
+        if (!dataFile.write(reinterpret_cast<char*>(&currentCount), sizeof(uint32_t))) {
             return false;
         }
     }
@@ -541,16 +539,16 @@ bool DistributedDBNbTestTools::ModifyDatabaseFile(const std::string &fileDir)
     dataFile.close();
     return true;
 }
-std::string DistributedDBNbTestTools::GetKvNbStoreDirectory(const DBParameters &param, const std::string &dbFilePath,
-    const std::string &dbDir)
+std::string DistributedDBNbTestTools::GetKvNbStoreDirectory(
+    const DBParameters& param, const std::string& dbFilePath, const std::string& dbDir)
 {
     std::string identifier = param.userId + "-" + param.appId + "-" + param.storeId;
     std::string identifierName = TransferStringToHashHexString(identifier);
     std::string filePath = dbDir + identifierName + "/" + dbFilePath;
     return filePath;
 }
-bool DistributedDBNbTestTools::MoveToNextFromBegin(KvStoreResultSet &resultSet,
-    const vector<DistributedDB::Entry> &entries, int recordCnt)
+bool DistributedDBNbTestTools::MoveToNextFromBegin(
+    KvStoreResultSet& resultSet, const vector<DistributedDB::Entry>& entries, int recordCnt)
 {
     bool result = (static_cast<int>(entries.size()) >= recordCnt);
     if (!result) {
@@ -608,11 +606,11 @@ std::string DistributedDBNbTestTools::GetResourceDir()
     return dir;
 }
 
-bool DistributedDBNbTestTools::GetCurrentDir(std::string &dir)
+bool DistributedDBNbTestTools::GetCurrentDir(std::string& dir)
 {
     static const int maxFileLength = 1024;
     dir = "";
-    char buffer[maxFileLength] = {0};
+    char buffer[maxFileLength] = { 0 };
 #if defined(RUNNING_ON_LINUX)
     int length = readlink("/proc/self/exe", buffer, maxFileLength);
 #elif defined RUNNING_ON_WIN
@@ -635,7 +633,7 @@ bool DistributedDBNbTestTools::GetCurrentDir(std::string &dir)
     }
     return true;
 }
-bool DistributedDBNbTestTools::CheckNbNoRecord(KvStoreNbDelegate *&delegate, const Key &key, bool bIsLocalQuery)
+bool DistributedDBNbTestTools::CheckNbNoRecord(KvStoreNbDelegate*& delegate, const Key& key, bool bIsLocalQuery)
 {
     Value realValue;
     bool result = true;
@@ -647,15 +645,15 @@ bool DistributedDBNbTestTools::CheckNbNoRecord(KvStoreNbDelegate *&delegate, con
     }
     result = result && (status == NOT_FOUND);
     if (!result) {
-        MST_LOG("[DistributedDBNbTestTools] bIsLocalQuery:%d, status: %d, realValue.size() is: %zd",
-            bIsLocalQuery, status, realValue.size());
+        MST_LOG("[DistributedDBNbTestTools] bIsLocalQuery:%d, status: %d, realValue.size() is: %zd", bIsLocalQuery,
+            status, realValue.size());
         return result;
     }
     return (realValue.size() == 0);
 }
 
-bool DistributedDBNbTestTools::CheckNbRecord(KvStoreNbDelegate *&delegate,
-    const Key &key, const Value &value, bool bIsLocalQuery)
+bool DistributedDBNbTestTools::CheckNbRecord(
+    KvStoreNbDelegate*& delegate, const Key& key, const Value& value, bool bIsLocalQuery)
 {
     Value realValue;
     bool result = true;
@@ -686,15 +684,15 @@ bool DistributedDBNbTestTools::CheckNbRecord(KvStoreNbDelegate *&delegate,
     }
     return result;
 }
-void KvStoreNbCorruptInfo::CorruptNewCallBack(const std::string &appId, const std::string &userId,
-    const std::string &storeId, DistributedDB::KvStoreDelegateManager *&manager, CallBackParam &pathResult)
+void KvStoreNbCorruptInfo::CorruptNewCallBack(const std::string& appId, const std::string& userId,
+    const std::string& storeId, DistributedDB::KvStoreDelegateManager*& manager, CallBackParam& pathResult)
 {
     MST_LOG("Begin to recover the corrupt DB.");
     manager->DeleteKvStore(storeId);
     delete manager;
     manager = nullptr;
     DBParameters param(storeId, appId, userId);
-    KvStoreNbDelegate *delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, param, g_option);
+    KvStoreNbDelegate* delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, param, g_option);
     if (manager == nullptr || delegate == nullptr) {
         MST_LOG("[KvStoreNbCorruptInfo::CorruptNewCallBack] Get delegate or manager failed!");
         pathResult.result = false;
@@ -714,8 +712,8 @@ void KvStoreNbCorruptInfo::CorruptNewCallBack(const std::string &appId, const st
     manager = nullptr;
 }
 
-void KvStoreNbCorruptInfo::CorruptCallBackOfImport(const std::string &appId, const std::string &userId,
-    const std::string &storeId, DistributedDB::KvStoreNbDelegate *&delegate, CallBackParam &pathResult)
+void KvStoreNbCorruptInfo::CorruptCallBackOfImport(const std::string& appId, const std::string& userId,
+    const std::string& storeId, DistributedDB::KvStoreNbDelegate*& delegate, CallBackParam& pathResult)
 {
     MST_LOG("Begin to Import the recover db files.");
     MST_LOG("The corrupt Db is %s, %s, %s", appId.c_str(), userId.c_str(), storeId.c_str());
@@ -727,8 +725,8 @@ void KvStoreNbCorruptInfo::CorruptCallBackOfImport(const std::string &appId, con
     }
 }
 
-void KvStoreNbCorruptInfo::CorruptCallBackOfExport(const std::string &appId, const std::string &userId,
-    const std::string &storeId, DistributedDB::KvStoreNbDelegate *&delegate, CallBackParam &pathResult)
+void KvStoreNbCorruptInfo::CorruptCallBackOfExport(const std::string& appId, const std::string& userId,
+    const std::string& storeId, DistributedDB::KvStoreNbDelegate*& delegate, CallBackParam& pathResult)
 {
     MST_LOG("The corrupt Db is %s, %s, %s", appId.c_str(), userId.c_str(), storeId.c_str());
     MST_LOG("Begin to Export the DB data.");

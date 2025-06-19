@@ -30,16 +30,16 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    string g_databaseName;
-    string g_identifier;
-    KvDBProperties g_property;
+string g_testDir;
+string g_databaseName;
+string g_identifier;
+KvDBProperties g_property;
 
-    RdSingleVerNaturalStore *g_store = nullptr;
-    RdSingleVerNaturalStoreConnection *g_connection = nullptr;
-    RdSingleVerStorageExecutor *g_handle = nullptr;
-    RdSingleVerStorageExecutor *g_nullHandle = nullptr;
-}
+RdSingleVerNaturalStore* g_store = nullptr;
+RdSingleVerNaturalStoreConnection* g_connection = nullptr;
+RdSingleVerStorageExecutor* g_handle = nullptr;
+RdSingleVerStorageExecutor* g_nullHandle = nullptr;
+} // namespace
 
 class DistributedDBStorageRdSingleVerNaturalExecutorTest : public testing::Test {
 public:
@@ -58,7 +58,7 @@ void DistributedDBStorageRdSingleVerNaturalExecutorTest::SetUpTestCase(void)
     g_identifier = DBCommon::TransferStringToHex(identifier);
 
     g_databaseName = "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR + "/" + DBConstant::MAINDB_DIR + "/" +
-        DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+                     DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     g_property.SetStringProp(KvDBProperties::DATA_DIR, g_testDir);
     g_property.SetStringProp(KvDBProperties::STORE_ID, "TestGeneralNBExecutor");
     g_property.SetStringProp(KvDBProperties::IDENTIFIER_DIR, g_identifier);
@@ -79,13 +79,12 @@ void DistributedDBStorageRdSingleVerNaturalExecutorTest::SetUp(void)
     ASSERT_EQ(g_store->Open(g_property), E_OK);
 
     int erroCode = E_OK;
-    g_connection = static_cast<RdSingleVerNaturalStoreConnection *>(g_store->GetDBConnection(erroCode));
+    g_connection = static_cast<RdSingleVerNaturalStoreConnection*>(g_store->GetDBConnection(erroCode));
     ASSERT_NE(g_connection, nullptr);
     g_store->DecObjRef(g_store);
     EXPECT_EQ(erroCode, E_OK);
 
-    g_handle = static_cast<RdSingleVerStorageExecutor *>(
-        g_store->GetHandle(true, erroCode, OperatePerm::NORMAL_PERM));
+    g_handle = static_cast<RdSingleVerStorageExecutor*>(g_store->GetHandle(true, erroCode, OperatePerm::NORMAL_PERM));
     ASSERT_EQ(erroCode, E_OK);
     ASSERT_NE(g_handle, nullptr);
 
@@ -111,12 +110,12 @@ void DistributedDBStorageRdSingleVerNaturalExecutorTest::TearDown(void)
 }
 
 /**
-  * @tc.name: InvalidParam001
-  * @tc.desc: Get Kv Data with Invalid condition
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam001
+ * @tc.desc: Get Kv Data with Invalid condition
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, InvalidParam001, TestSize.Level1)
 {
     /**
@@ -143,12 +142,12 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, InvalidParam001, Te
 }
 
 /**
-  * @tc.name: InvalidParam002
-  * @tc.desc: Put Kv Data check
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam002
+ * @tc.desc: Put Kv Data check
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, InvalidParam002, TestSize.Level1)
 {
     /**
@@ -166,12 +165,12 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, InvalidParam002, Te
 }
 
 /**
-  * @tc.name: InvalidParam005
-  * @tc.desc: Test timestamp with Invalid condition (rd not support timestamp)
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam005
+ * @tc.desc: Test timestamp with Invalid condition (rd not support timestamp)
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, InvalidParam005, TestSize.Level1)
 {
     /**
@@ -191,34 +190,33 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, InvalidParam005, Te
     Timestamp end = INT64_MAX;
     DataSizeSpecInfo info;
     EXPECT_EQ(g_nullHandle->GetSyncDataByTimestamp(dataItems, sizeof("time"), begin, end, info), -E_NOT_SUPPORT);
-    EXPECT_EQ(g_nullHandle->GetDeletedSyncDataByTimestamp(dataItems, sizeof("time"), begin, end, info),
-        -E_NOT_SUPPORT);
+    EXPECT_EQ(g_nullHandle->GetDeletedSyncDataByTimestamp(dataItems, sizeof("time"), begin, end, info), -E_NOT_SUPPORT);
 }
 
 /**
-  * @tc.name: InvalidParam008
-  * @tc.desc: Test transaction with Invalid condition (rd not support transcaction yet)
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam008
+ * @tc.desc: Test transaction with Invalid condition (rd not support transcaction yet)
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, InvalidParam008, TestSize.Level1)
 {
-    EXPECT_EQ(g_nullHandle->StartTransaction(TransactType::DEFERRED), E_OK);    // -E_INVALID_DB
-    EXPECT_EQ(g_nullHandle->Commit(), E_OK);   // -E_INVALID_DB
-    EXPECT_EQ(g_nullHandle->Rollback(), E_OK); // -E_INVALID_DB
+    EXPECT_EQ(g_nullHandle->StartTransaction(TransactType::DEFERRED), E_OK); // -E_INVALID_DB
+    EXPECT_EQ(g_nullHandle->Commit(), E_OK);                                 // -E_INVALID_DB
+    EXPECT_EQ(g_nullHandle->Rollback(), E_OK);                               // -E_INVALID_DB
 
     EXPECT_EQ(g_handle->StartTransaction(TransactType::DEFERRED), E_OK);
     EXPECT_EQ(g_handle->Reset(), -E_NOT_SUPPORT);
 }
 
 /**
-  * @tc.name: InvalidParam009
-  * @tc.desc: Get identifier with Invalid condition (rd not support)
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam009
+ * @tc.desc: Get identifier with Invalid condition (rd not support)
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, InvalidParam009, TestSize.Level1)
 {
     /**
@@ -242,12 +240,12 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, InvalidParam009, Te
 }
 
 /**
-  * @tc.name: InvalidParam010
-  * @tc.desc: Fail to call function with Invalid condition
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: InvalidParam010
+ * @tc.desc: Fail to call function with Invalid condition
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, InvalidParam010, TestSize.Level1)
 {
     vector<Key> keys;
@@ -260,12 +258,12 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, InvalidParam010, Te
 }
 
 /**
-  * @tc.name: ConnectionTest001
-  * @tc.desc: Failed to get the keys (rd not support yet)
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest001
+ * @tc.desc: Failed to get the keys (rd not support yet)
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, ConnectionTest001, TestSize.Level1)
 {
     /**
@@ -282,8 +280,8 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, ConnectionTest001, 
      * @tc.expected: step2. Expect -E_EKEYREVOKED
      */
     int errCode = E_OK;
-    RdSingleVerStorageEngine *storageEngine =
-        static_cast<RdSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
+    RdSingleVerStorageEngine* storageEngine =
+        static_cast<RdSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(g_property, errCode));
     ASSERT_EQ(errCode, E_OK);
     ASSERT_NE(storageEngine, nullptr);
     storageEngine->SetEngineState(EngineState::CACHEDB);
@@ -302,17 +300,17 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, ConnectionTest001, 
 }
 
 /**
-  * @tc.name: ConnectionTest002
-  * @tc.desc: Push and delete on empty connect
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest002
+ * @tc.desc: Push and delete on empty connect
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, ConnectionTest002, TestSize.Level1)
 {
     std::unique_ptr<RdSingleVerNaturalStoreConnection> emptyConn =
         std::make_unique<RdSingleVerNaturalStoreConnection>(nullptr);
-    IOption option = {IOption::SYNC_DATA};
+    IOption option = { IOption::SYNC_DATA };
     std::vector<Entry> entries;
     EXPECT_EQ(emptyConn->PutBatch(option, entries), -E_INVALID_DB);
     std::vector<Key> keys;
@@ -325,12 +323,12 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, ConnectionTest002, 
 }
 
 /**
-  * @tc.name: PragmaTest001
-  * @tc.desc: Calling Pragma incorrectly
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: PragmaTest001
+ * @tc.desc: Calling Pragma incorrectly
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, PragmaTest001, TestSize.Level1)
 {
     /**
@@ -354,7 +352,7 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, PragmaTest001, Test
     std::unique_ptr<RdSingleVerNaturalStoreConnection> emptyConn =
         std::make_unique<RdSingleVerNaturalStoreConnection>(nullptr);
     ASSERT_NE(emptyConn, nullptr);
-    SecurityOption option = {S3, SECE};
+    SecurityOption option = { S3, SECE };
     EXPECT_EQ(emptyConn->Pragma(PRAGMA_TRIGGER_TO_MIGRATE_DATA, &option), -E_NOT_SUPPORT);
 
     /**
@@ -382,12 +380,12 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, PragmaTest001, Test
 }
 
 /**
-  * @tc.name: PragmaTest002
-  * @tc.desc: Incorrect publishing and unPublishing
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: PragmaTest002
+ * @tc.desc: Incorrect publishing and unPublishing
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, PragmaTest002, TestSize.Level1)
 {
     /**
@@ -415,8 +413,8 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, PragmaTest002, Test
      * @tc.expected: step3. Expect -E_EKEYREVOKED
      */
     int errCode = E_OK;
-    RdSingleVerStorageEngine *storageEngine =
-        static_cast<RdSingleVerStorageEngine *>(StorageEngineManager::GetStorageEngine(g_property, errCode));
+    RdSingleVerStorageEngine* storageEngine =
+        static_cast<RdSingleVerStorageEngine*>(StorageEngineManager::GetStorageEngine(g_property, errCode));
     ASSERT_EQ(errCode, E_OK);
     ASSERT_NE(storageEngine, nullptr);
     storageEngine->SetEngineState(EngineState::CACHEDB);
@@ -428,16 +426,16 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, PragmaTest002, Test
 }
 
 /**
-  * @tc.name: PragmaTest003
-  * @tc.desc: Failed to call function with empty connection
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: PragmaTest003
+ * @tc.desc: Failed to call function with empty connection
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, PragmaTest003, TestSize.Level1)
 {
     auto emptyConn = std::make_unique<RdSingleVerNaturalStoreConnection>(nullptr);
-    PragmaEntryDeviceIdentifier identifier = {.key = KEY_1};
+    PragmaEntryDeviceIdentifier identifier = { .key = KEY_1 };
     EXPECT_EQ(emptyConn->Pragma(PRAGMA_GET_DEVICE_IDENTIFIER_OF_ENTRY, &identifier), -E_NOT_SUPPORT);
     EXPECT_EQ(emptyConn->Pragma(PRAGMA_EXEC_CHECKPOINT, nullptr), -E_NOT_INIT);
     EXPECT_EQ(emptyConn->CheckIntegrity(), -E_NOT_INIT);
@@ -452,19 +450,19 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, PragmaTest003, Test
     EXPECT_EQ(emptyConn->RegisterLifeCycleCallback(notifier), -E_NOT_SUPPORT);
 
     EXPECT_EQ(emptyConn->SetConflictNotifier(0, nullptr), -E_NOT_SUPPORT);
-    KvDBConflictAction func = [&](const KvDBCommitNotifyData &data) {};
+    KvDBConflictAction func = [&](const KvDBCommitNotifyData& data) {};
     EXPECT_EQ(emptyConn->SetConflictNotifier(0, func), -E_NOT_SUPPORT);
-    IKvDBSnapshot *shot;
+    IKvDBSnapshot* shot;
     EXPECT_EQ(emptyConn->GetSnapshot(shot), -E_NOT_SUPPORT);
 }
 
 /**
-  * @tc.name: ExecutorCache001
-  * @tc.desc: Fail to operate data
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecutorCache001
+ * @tc.desc: Fail to operate data
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, ExecutorCache001, TestSize.Level1)
 {
     g_handle->SetAttachMetaMode(true);
@@ -482,29 +480,29 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, ExecutorCache001, T
 }
 
 /**
-  * @tc.name: ExecutorCache003
-  * @tc.desc: Test different condition to attach db
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecutorCache003
+ * @tc.desc: Test different condition to attach db
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, ExecutorCache003, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Copy empty db, then attach
      */
-    string cacheDir = g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR +
-        "/" + DBConstant::CACHEDB_DIR + "/" + DBConstant::SINGLE_VER_CACHE_STORE + DBConstant::DB_EXTENSION;
+    string cacheDir = g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR + "/" +
+                      DBConstant::CACHEDB_DIR + "/" + DBConstant::SINGLE_VER_CACHE_STORE + DBConstant::DB_EXTENSION;
     EXPECT_EQ(DBCommon::CopyFile(g_testDir + g_databaseName, cacheDir), E_OK);
     CipherPassword password;
-    EXPECT_EQ(g_nullHandle->AttachMainDbAndCacheDb(
-        CipherType::DEFAULT, password, cacheDir, EngineState::INVALID), -E_NOT_SUPPORT);
-    EXPECT_EQ(g_nullHandle->AttachMainDbAndCacheDb(
-        CipherType::DEFAULT, password, cacheDir, EngineState::CACHEDB), -E_NOT_SUPPORT);
-    EXPECT_EQ(g_nullHandle->AttachMainDbAndCacheDb(
-        CipherType::DEFAULT, password, cacheDir, EngineState::ATTACHING), -E_NOT_SUPPORT);
-    EXPECT_EQ(g_handle->AttachMainDbAndCacheDb(
-        CipherType::DEFAULT, password, cacheDir, EngineState::MAINDB), -E_NOT_SUPPORT);
+    EXPECT_EQ(g_nullHandle->AttachMainDbAndCacheDb(CipherType::DEFAULT, password, cacheDir, EngineState::INVALID),
+        -E_NOT_SUPPORT);
+    EXPECT_EQ(g_nullHandle->AttachMainDbAndCacheDb(CipherType::DEFAULT, password, cacheDir, EngineState::CACHEDB),
+        -E_NOT_SUPPORT);
+    EXPECT_EQ(g_nullHandle->AttachMainDbAndCacheDb(CipherType::DEFAULT, password, cacheDir, EngineState::ATTACHING),
+        -E_NOT_SUPPORT);
+    EXPECT_EQ(
+        g_handle->AttachMainDbAndCacheDb(CipherType::DEFAULT, password, cacheDir, EngineState::MAINDB), -E_NOT_SUPPORT);
 
     /**
      * @tc.steps: step2. Try migrate data after attaching cache
@@ -518,25 +516,25 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, ExecutorCache003, T
 }
 
 /**
-  * @tc.name: ExecutorCache004
-  * @tc.desc: Test migrate after attaching
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ExecutorCache004
+ * @tc.desc: Test migrate after attaching
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, ExecutorCache004, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Copy normal db, attach cache
      * @tc.expected: step1. Expect E_OK
      */
-    string cacheDir = g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR +
-        "/" + DBConstant::CACHEDB_DIR + "/" + DBConstant::SINGLE_VER_CACHE_STORE + DBConstant::DB_EXTENSION;
+    string cacheDir = g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR + "/" +
+                      DBConstant::CACHEDB_DIR + "/" + DBConstant::SINGLE_VER_CACHE_STORE + DBConstant::DB_EXTENSION;
     EXPECT_EQ(g_handle->ForceCheckPoint(), E_OK);
     EXPECT_EQ(DBCommon::CopyFile(g_testDir + g_databaseName, cacheDir), E_OK);
     CipherPassword password;
-    EXPECT_EQ(g_handle->AttachMainDbAndCacheDb(
-        CipherType::DEFAULT, password, cacheDir, EngineState::MAINDB), -E_NOT_SUPPORT);
+    EXPECT_EQ(
+        g_handle->AttachMainDbAndCacheDb(CipherType::DEFAULT, password, cacheDir, EngineState::MAINDB), -E_NOT_SUPPORT);
 
     /**
      * @tc.steps: step2. Migrate sync data but param incomplete
@@ -553,7 +551,7 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, ExecutorCache004, T
     items.front().neglect = false;
     items.front().flag = DataItem::REMOVE_DEVICE_DATA_FLAG;
     EXPECT_EQ(g_handle->MigrateSyncDataByVersion(0u, syncData, items), -E_NOT_SUPPORT);
-    items.front().key = {'r', 'e', 'm', 'o', 'v', 'e'};
+    items.front().key = { 'r', 'e', 'm', 'o', 'v', 'e' };
     EXPECT_EQ(g_handle->MigrateSyncDataByVersion(0u, syncData, items), -E_NOT_SUPPORT);
     items.front().flag = DataItem::REMOVE_DEVICE_DATA_NOTIFY_FLAG;
     EXPECT_EQ(g_handle->MigrateSyncDataByVersion(0u, syncData, items), -E_NOT_SUPPORT);
@@ -570,8 +568,8 @@ HWTEST_F(DistributedDBStorageRdSingleVerNaturalExecutorTest, ExecutorCache004, T
     /**
      * @tc.steps: step3. Attach maindb
      */
-    EXPECT_EQ(g_handle->AttachMainDbAndCacheDb(
-        CipherType::DEFAULT, password, cacheDir, EngineState::CACHEDB), -E_NOT_SUPPORT);
+    EXPECT_EQ(g_handle->AttachMainDbAndCacheDb(CipherType::DEFAULT, password, cacheDir, EngineState::CACHEDB),
+        -E_NOT_SUPPORT);
     EXPECT_EQ(g_handle->MigrateLocalData(), -E_NOT_SUPPORT);
     EXPECT_EQ(g_handle->MigrateSyncDataByVersion(0u, syncData, items), -E_NOT_SUPPORT);
 }

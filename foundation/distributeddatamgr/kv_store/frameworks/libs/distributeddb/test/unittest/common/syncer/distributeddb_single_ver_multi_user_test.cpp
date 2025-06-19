@@ -31,52 +31,52 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    const string STORE_ID = "kv_stroe_sync_test";
-    const string USER_ID_1 = "userId1";
-    const string USER_ID_2 = "userId2";
-    const std::string DEVICE_B = "deviceB";
-    const std::string DEVICE_C = "deviceC";
-    const int WAIT_TIME = 1000; // 1000ms
-    const int WAIT_3_SECONDS = 3000;
+string g_testDir;
+const string STORE_ID = "kv_stroe_sync_test";
+const string USER_ID_1 = "userId1";
+const string USER_ID_2 = "userId2";
+const std::string DEVICE_B = "deviceB";
+const std::string DEVICE_C = "deviceC";
+const int WAIT_TIME = 1000; // 1000ms
+const int WAIT_3_SECONDS = 3000;
 
-    KvStoreDelegateManager g_mgr1(APP_ID, USER_ID_1);
-    KvStoreDelegateManager g_mgr2(APP_ID, USER_ID_2);
-    KvStoreConfig g_config;
-    DistributedDBToolsUnitTest g_tool;
-    KvStoreNbDelegate* g_kvDelegatePtr1 = nullptr;
-    KvStoreNbDelegate* g_kvDelegatePtr2 = nullptr;
-    VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
-    KvVirtualDevice *g_deviceB = nullptr;
-    KvVirtualDevice *g_deviceC = nullptr;
-    DBStatus g_kvDelegateStatus1 = INVALID_ARGS;
-    DBStatus g_kvDelegateStatus2 = INVALID_ARGS;
-    std::string g_identifier;
+KvStoreDelegateManager g_mgr1(APP_ID, USER_ID_1);
+KvStoreDelegateManager g_mgr2(APP_ID, USER_ID_2);
+KvStoreConfig g_config;
+DistributedDBToolsUnitTest g_tool;
+KvStoreNbDelegate* g_kvDelegatePtr1 = nullptr;
+KvStoreNbDelegate* g_kvDelegatePtr2 = nullptr;
+VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
+KvVirtualDevice* g_deviceB = nullptr;
+KvVirtualDevice* g_deviceC = nullptr;
+DBStatus g_kvDelegateStatus1 = INVALID_ARGS;
+DBStatus g_kvDelegateStatus2 = INVALID_ARGS;
+std::string g_identifier;
 
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvDelegateCallback1 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus1), std::ref(g_kvDelegatePtr1));
-    auto g_kvDelegateCallback2 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus2), std::ref(g_kvDelegatePtr2));
-    auto g_syncActivationCheckCallback1 = [] (const std::string &userId, const std::string &appId,
-        const std::string &storeId)-> bool {
-        if (userId == USER_ID_2) {
-            return true;
-        } else {
-            return false;
-        }
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvDelegateCallback1 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus1), std::ref(g_kvDelegatePtr1));
+auto g_kvDelegateCallback2 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus2), std::ref(g_kvDelegatePtr2));
+auto g_syncActivationCheckCallback1 = [](const std::string& userId, const std::string& appId,
+                                          const std::string& storeId) -> bool {
+    if (userId == USER_ID_2) {
         return true;
-    };
-    auto g_syncActivationCheckCallback2 = [] (const std::string &userId, const std::string &appId,
-        const std::string &storeId)-> bool {
-        if (userId == USER_ID_1) {
-            return true;
-        } else {
-            return false;
-        }
+    } else {
+        return false;
+    }
+    return true;
+};
+auto g_syncActivationCheckCallback2 = [](const std::string& userId, const std::string& appId,
+                                          const std::string& storeId) -> bool {
+    if (userId == USER_ID_1) {
         return true;
-    };
-}
+    } else {
+        return false;
+    }
+    return true;
+};
+} // namespace
 
 class DistributedDBSingleVerMultiUserTest : public testing::Test {
 public:
@@ -128,12 +128,12 @@ void DistributedDBSingleVerMultiUserTest::SetUp(void)
      */
     g_deviceB = new (std::nothrow) KvVirtualDevice(DEVICE_B);
     ASSERT_TRUE(g_deviceB != nullptr);
-    VirtualSingleVerSyncDBInterface *syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_TRUE(syncInterfaceB != nullptr);
     ASSERT_EQ(g_deviceB->Initialize(g_communicatorAggregator, syncInterfaceB), E_OK);
     g_deviceC = new (std::nothrow) KvVirtualDevice(DEVICE_C);
     ASSERT_TRUE(g_deviceC != nullptr);
-    VirtualSingleVerSyncDBInterface *syncInterfaceC = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncInterfaceC = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_TRUE(syncInterfaceC != nullptr);
     ASSERT_EQ(g_deviceC->Initialize(g_communicatorAggregator, syncInterfaceC), E_OK);
 }
@@ -193,13 +193,13 @@ void CloseStore()
     }
 }
 
-void CheckSyncTest(DBStatus status1, DBStatus status2, std::vector<std::string> &devices)
+void CheckSyncTest(DBStatus status1, DBStatus status2, std::vector<std::string>& devices)
 {
     std::map<std::string, DBStatus> result;
     DBStatus status = g_tool.SyncTest(g_kvDelegatePtr1, devices, SYNC_MODE_PUSH_ONLY, result);
     ASSERT_TRUE(status == status1);
     if (status == OK) {
-        for (const auto &pair : result) {
+        for (const auto& pair : result) {
             LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
             EXPECT_TRUE(pair.second == OK);
         }
@@ -209,23 +209,22 @@ void CheckSyncTest(DBStatus status1, DBStatus status2, std::vector<std::string> 
     ASSERT_TRUE(status == status2);
     if (status == OK) {
         ASSERT_TRUE(result.size() == devices.size());
-        for (const auto &pair : result) {
+        for (const auto& pair : result) {
             LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
             EXPECT_TRUE(pair.second == OK);
         }
     }
 }
 
-bool AutoLaunchCallBack(const std::string &identifier, AutoLaunchParam &param, KvStoreObserverUnitTest *observer,
-    bool ret)
+bool AutoLaunchCallBack(
+    const std::string& identifier, AutoLaunchParam& param, KvStoreObserverUnitTest* observer, bool ret)
 {
     LOGD("int AutoLaunchCallBack");
     EXPECT_TRUE(identifier == g_identifier);
     param.appId = APP_ID;
     param.storeId = STORE_ID;
     CipherPassword passwd;
-    param.option = {true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, observer,
-        0, nullptr};
+    param.option = { true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, observer, 0, nullptr };
     param.notifier = nullptr;
     param.option.syncDualTupleMode = true;
     return ret;
@@ -262,7 +261,7 @@ void TestSyncWithUserChange(bool wait)
         EXPECT_TRUE(KvStoreDelegateManager::NotifyUserChanged() == OK);
     });
     subThread.detach();
-    g_communicatorAggregator->RegOnDispatch([&](const std::string&, Message *inMsg) {
+    g_communicatorAggregator->RegOnDispatch([&](const std::string&, Message* inMsg) {
         if (!startSync) {
             startSync = true;
             cv.notify_all();
@@ -283,13 +282,13 @@ void TestSyncWithUserChange(bool wait)
      * @tc.expected: step6. onComplete should be called, and status is USER_CHANGED
      */
     EXPECT_EQ(result.size(), devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_EQ(pair.second, USER_CHANGED);
     }
     CloseStore();
 }
-}
+} // namespace
 
 /**
  * @tc.name: multi user 001
@@ -313,9 +312,9 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser001, TestSize.Level0)
     /**
      * @tc.steps: step3. g_kvDelegatePtr1 and g_kvDelegatePtr2 put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
-    Value value2 = {'2'};
+    Key key = { '1' };
+    Value value = { '1' };
+    Value value2 = { '2' };
     EXPECT_TRUE(g_kvDelegatePtr1->Put(key, value2) == OK);
     EXPECT_TRUE(g_kvDelegatePtr2->Put(key, value) == OK);
     /**
@@ -389,8 +388,8 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser002, TestSize.Level0)
     /**
      * @tc.steps: step3. g_kvDelegatePtr1 and g_kvDelegatePtr2 put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     EXPECT_TRUE(g_kvDelegatePtr1->Put(key, value) == OK);
     EXPECT_TRUE(g_kvDelegatePtr2->Put(key, value) == OK);
     /**
@@ -420,8 +419,8 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser002, TestSize.Level0)
     /**
      * @tc.steps: step8. g_kvDelegatePtr1 and g_kvDelegatePtr2 put {k2, v2}
      */
-    key = {'2'};
-    value = {'2'};
+    key = { '2' };
+    value = { '2' };
     EXPECT_TRUE(g_kvDelegatePtr1->Put(key, value) == OK);
     EXPECT_TRUE(g_kvDelegatePtr2->Put(key, value) == OK);
     /**
@@ -453,7 +452,7 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser003, TestSize.Level3)
      */
     g_mgr1.SetSyncActivationCheckCallback(g_syncActivationCheckCallback1);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     EXPECT_TRUE(observer != nullptr);
     /**
      * @tc.steps: step2. SetAutoLaunchRequestCallback
@@ -476,8 +475,8 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser003, TestSize.Level3)
      * @tc.steps: step3. device B put {k1, v1}
      * @tc.expected: step3. success.
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     Timestamp currentTime;
     (void)OS::GetCurrentSysTimeInMicrosecond(currentTime);
     EXPECT_TRUE(g_deviceB->PutData(key, value, currentTime, 0) == OK);
@@ -522,12 +521,11 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser004, TestSize.Level0)
      * @tc.expected: step2. success.
      */
     AutoLaunchNotifier notifier = nullptr;
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     EXPECT_TRUE(observer != nullptr);
     AutoLaunchOption option;
     CipherPassword passwd;
-    option = {true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, observer,
-        0, nullptr};
+    option = { true, false, CipherType::DEFAULT, passwd, "", false, g_testDir, observer, 0, nullptr };
     option.notifier = nullptr;
     option.observer = observer;
     option.syncDualTupleMode = true;
@@ -548,8 +546,8 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser004, TestSize.Level0)
      * @tc.steps: step5. device B put {k1, v1}
      * @tc.expected: step5. success.
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     Timestamp currentTime;
     (void)OS::GetCurrentSysTimeInMicrosecond(currentTime);
     EXPECT_TRUE(g_deviceB->PutData(key, value, currentTime, 0) == OK);
@@ -641,9 +639,7 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser006, TestSize.Level0)
      * @tc.steps: step4. call NotifyUserChanged and close db concurrently
      * @tc.expected: step4. return OK
      */
-    thread subThread([]() {
-        EXPECT_TRUE(KvStoreDelegateManager::NotifyUserChanged() == OK);
-    });
+    thread subThread([]() { EXPECT_TRUE(KvStoreDelegateManager::NotifyUserChanged() == OK); });
     subThread.detach();
     EXPECT_EQ(g_mgr1.CloseKvStore(g_kvDelegatePtr1), OK);
     g_kvDelegatePtr1 = nullptr;
@@ -678,9 +674,7 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser007, TestSize.Level0)
      * @tc.expected: step2. return OK
      */
     CipherPassword passwd;
-    thread subThread([]() {
-        EXPECT_TRUE(KvStoreDelegateManager::NotifyUserChanged() == OK);
-    });
+    thread subThread([]() { EXPECT_TRUE(KvStoreDelegateManager::NotifyUserChanged() == OK); });
     subThread.detach();
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
     EXPECT_TRUE(g_kvDelegatePtr1->Rekey(passwd) == OK);
@@ -737,8 +731,8 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser010, TestSize.Level3)
     /**
      * @tc.steps: step4. deviceA put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     EXPECT_TRUE(g_kvDelegatePtr1->Put(key, value) == OK);
 
     /**
@@ -760,7 +754,7 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser010, TestSize.Level3)
      * @tc.expected: step7. sync should return OK.
      */
     std::map<std::string, DBStatus> result;
-    std::vector<std::string> devices = {g_deviceB->GetDeviceId(), g_deviceC->GetDeviceId()};
+    std::vector<std::string> devices = { g_deviceB->GetDeviceId(), g_deviceC->GetDeviceId() };
     DBStatus status = g_tool.SyncTest(g_kvDelegatePtr1, devices, SYNC_MODE_PUSH_ONLY, result, false);
     EXPECT_TRUE(status == OK);
 
@@ -768,7 +762,7 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser010, TestSize.Level3)
      * @tc.expected: step8. onComplete should be called, and status is USER_CHANGED
      */
     EXPECT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         if (pair.first == g_deviceB->GetDeviceId()) {
             EXPECT_TRUE(pair.second == OK);
@@ -793,11 +787,11 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser011, TestSize.Level1)
     /**
      * @tc.steps: step1. set SyncActivationCheckCallback and record call count, only first call return not active
      */
-    g_mgr1.SetSyncActivationCheckCallback([&callCount] (const std::string &userId, const std::string &appId,
-        const std::string &storeId) -> bool {
-        callCount++;
-        return callCount != 1;
-    });
+    g_mgr1.SetSyncActivationCheckCallback(
+        [&callCount](const std::string& userId, const std::string& appId, const std::string& storeId) -> bool {
+            callCount++;
+            return callCount != 1;
+        });
     /**
      * @tc.steps: step2. openstore1 in dual tuple sync mode
      * @tc.expected: step2. it should be activated finally
@@ -808,7 +802,7 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser011, TestSize.Level1)
      * @tc.expected: step3. should return OK, not NOT_ACTIVE
      */
     std::map<std::string, DBStatus> result;
-    std::vector<std::string> devices = {g_deviceB->GetDeviceId()};
+    std::vector<std::string> devices = { g_deviceB->GetDeviceId() };
     EXPECT_EQ(g_tool.SyncTest(g_kvDelegatePtr1, devices, SYNC_MODE_PUSH_ONLY, result, true), OK);
     CloseStore();
 }
@@ -839,11 +833,9 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser012, TestSize.Level1)
     /**
      * @tc.steps: step4. SetEqualIdentifier and NotifyUserChanged concurrently called
      */
-    thread subThread([]() {
-        EXPECT_TRUE(KvStoreDelegateManager::NotifyUserChanged() == OK);
-    });
+    thread subThread([]() { EXPECT_TRUE(KvStoreDelegateManager::NotifyUserChanged() == OK); });
     std::string identifier = KvStoreDelegateManager::GetKvStoreIdentifier("default", APP_ID, STORE_ID);
-    std::vector<std::string> devices = {g_deviceB->GetDeviceId()};
+    std::vector<std::string> devices = { g_deviceB->GetDeviceId() };
     g_kvDelegatePtr1->SetEqualIdentifier(identifier, devices);
     std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_3_SECONDS));
     subThread.join();
@@ -864,10 +856,10 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser013, TestSize.Level1)
      * @tc.steps: step1. set SyncActivationCheckCallback and record call count
      */
     KvStoreDelegateManager::SetSyncActivationCheckCallback(
-        [&callCount] (const std::string &userId, const std::string &appId, const std::string &storeId) -> bool {
-        callCount++;
-        return true;
-    });
+        [&callCount](const std::string& userId, const std::string& appId, const std::string& storeId) -> bool {
+            callCount++;
+            return true;
+        });
     /**
      * @tc.steps: step2. openStore in no dual tuple sync mode
      * @tc.expected: step2. it should be activated finally, and callCount should be zero
@@ -891,7 +883,7 @@ HWTEST_F(DistributedDBSingleVerMultiUserTest, MultiUser014, TestSize.Level1)
      * @tc.steps: step1. set SyncActivationCheckCallback and record call count
      */
     KvStoreDelegateManager::SetSyncActivationCheckCallback(
-        [&callCount] (const std::string &userId, const std::string &appId, const std::string &storeId) -> bool {
+        [&callCount](const std::string& userId, const std::string& appId, const std::string& storeId) -> bool {
             callCount++;
             return false;
         });

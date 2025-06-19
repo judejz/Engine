@@ -35,80 +35,75 @@ namespace DistributedDB {
 using Event = SingleVerSyncStateMachine::Event;
 using State = SingleVerSyncStateMachine::State;
 namespace {
-    // used for state switch table
-    const int CURRENT_STATE_INDEX = 0;
-    const int EVENT_INDEX = 1;
-    const int OUTPUT_STATE_INDEX = 2;
+// used for state switch table
+const int CURRENT_STATE_INDEX = 0;
+const int EVENT_INDEX = 1;
+const int OUTPUT_STATE_INDEX = 2;
 
-    // drop v1 and v2 table by one optimize, dataSend mode in all version go with slide window mode.
-    // State switch table v3, has three columns, CurrentState, Event, and OutSate
-    const std::vector<std::vector<uint8_t>> STATE_SWITCH_TABLE_V3 = {
-        {State::IDLE, Event::START_SYNC_EVENT, State::TIME_SYNC},
+// drop v1 and v2 table by one optimize, dataSend mode in all version go with slide window mode.
+// State switch table v3, has three columns, CurrentState, Event, and OutSate
+const std::vector<std::vector<uint8_t>> STATE_SWITCH_TABLE_V3 = {
+    { State::IDLE, Event::START_SYNC_EVENT, State::TIME_SYNC },
 
-        // In TIME_SYNC state
-        {State::TIME_SYNC, Event::TIME_SYNC_FINISHED_EVENT, State::ABILITY_SYNC},
-        {State::TIME_SYNC, Event::TIME_OUT_EVENT, State::SYNC_TIME_OUT},
-        {State::TIME_SYNC, Event::INNER_ERR_EVENT, State::INNER_ERR},
+    // In TIME_SYNC state
+    { State::TIME_SYNC, Event::TIME_SYNC_FINISHED_EVENT, State::ABILITY_SYNC },
+    { State::TIME_SYNC, Event::TIME_OUT_EVENT, State::SYNC_TIME_OUT },
+    { State::TIME_SYNC, Event::INNER_ERR_EVENT, State::INNER_ERR },
 
-        // In ABILITY_SYNC state, compare version num and schema
-        {State::ABILITY_SYNC, Event::VERSION_NOT_SUPPOR_EVENT, State::INNER_ERR},
-        {State::ABILITY_SYNC, Event::ABILITY_SYNC_FINISHED_EVENT, State::START_INITIACTIVE_DATA_SYNC},
-        {State::ABILITY_SYNC, Event::TIME_OUT_EVENT, State::SYNC_TIME_OUT},
-        {State::ABILITY_SYNC, Event::INNER_ERR_EVENT, State::INNER_ERR},
-        {State::ABILITY_SYNC, Event::CONTROL_CMD_EVENT, State::SYNC_CONTROL_CMD},
+    // In ABILITY_SYNC state, compare version num and schema
+    { State::ABILITY_SYNC, Event::VERSION_NOT_SUPPOR_EVENT, State::INNER_ERR },
+    { State::ABILITY_SYNC, Event::ABILITY_SYNC_FINISHED_EVENT, State::START_INITIACTIVE_DATA_SYNC },
+    { State::ABILITY_SYNC, Event::TIME_OUT_EVENT, State::SYNC_TIME_OUT },
+    { State::ABILITY_SYNC, Event::INNER_ERR_EVENT, State::INNER_ERR },
+    { State::ABILITY_SYNC, Event::CONTROL_CMD_EVENT, State::SYNC_CONTROL_CMD },
 
-        // In START_INITIACTIVE_DATA_SYNC state, send a sync request, and send first packt of data sync
-        {State::START_INITIACTIVE_DATA_SYNC, Event::NEED_ABILITY_SYNC_EVENT, State::ABILITY_SYNC},
-        {State::START_INITIACTIVE_DATA_SYNC, Event::TIME_OUT_EVENT, State::SYNC_TIME_OUT},
-        {State::START_INITIACTIVE_DATA_SYNC, Event::INNER_ERR_EVENT, State::INNER_ERR},
-        {State::START_INITIACTIVE_DATA_SYNC, Event::SEND_FINISHED_EVENT, State::START_PASSIVE_DATA_SYNC},
-        {State::START_INITIACTIVE_DATA_SYNC, Event::RE_SEND_DATA_EVENT, State::START_INITIACTIVE_DATA_SYNC},
-        {State::START_INITIACTIVE_DATA_SYNC, Event::NEED_TIME_SYNC_EVENT, State::TIME_SYNC},
+    // In START_INITIACTIVE_DATA_SYNC state, send a sync request, and send first packt of data sync
+    { State::START_INITIACTIVE_DATA_SYNC, Event::NEED_ABILITY_SYNC_EVENT, State::ABILITY_SYNC },
+    { State::START_INITIACTIVE_DATA_SYNC, Event::TIME_OUT_EVENT, State::SYNC_TIME_OUT },
+    { State::START_INITIACTIVE_DATA_SYNC, Event::INNER_ERR_EVENT, State::INNER_ERR },
+    { State::START_INITIACTIVE_DATA_SYNC, Event::SEND_FINISHED_EVENT, State::START_PASSIVE_DATA_SYNC },
+    { State::START_INITIACTIVE_DATA_SYNC, Event::RE_SEND_DATA_EVENT, State::START_INITIACTIVE_DATA_SYNC },
+    { State::START_INITIACTIVE_DATA_SYNC, Event::NEED_TIME_SYNC_EVENT, State::TIME_SYNC },
 
-        // In START_PASSIVE_DATA_SYNC state, do response pull request, and send first packt of data sync
-        {State::START_PASSIVE_DATA_SYNC, Event::SEND_FINISHED_EVENT, State::START_PASSIVE_DATA_SYNC},
-        {State::START_PASSIVE_DATA_SYNC, Event::RESPONSE_TASK_FINISHED_EVENT, State::WAIT_FOR_RECEIVE_DATA_FINISH},
-        {State::START_PASSIVE_DATA_SYNC, Event::TIME_OUT_EVENT, State::SYNC_TIME_OUT},
-        {State::START_PASSIVE_DATA_SYNC, Event::INNER_ERR_EVENT, State::INNER_ERR},
-        {State::START_PASSIVE_DATA_SYNC, Event::NEED_ABILITY_SYNC_EVENT, State::ABILITY_SYNC},
-        {State::START_PASSIVE_DATA_SYNC, Event::RE_SEND_DATA_EVENT, State::START_PASSIVE_DATA_SYNC},
-        {State::START_PASSIVE_DATA_SYNC, Event::NEED_TIME_SYNC_EVENT, State::TIME_SYNC},
+    // In START_PASSIVE_DATA_SYNC state, do response pull request, and send first packt of data sync
+    { State::START_PASSIVE_DATA_SYNC, Event::SEND_FINISHED_EVENT, State::START_PASSIVE_DATA_SYNC },
+    { State::START_PASSIVE_DATA_SYNC, Event::RESPONSE_TASK_FINISHED_EVENT, State::WAIT_FOR_RECEIVE_DATA_FINISH },
+    { State::START_PASSIVE_DATA_SYNC, Event::TIME_OUT_EVENT, State::SYNC_TIME_OUT },
+    { State::START_PASSIVE_DATA_SYNC, Event::INNER_ERR_EVENT, State::INNER_ERR },
+    { State::START_PASSIVE_DATA_SYNC, Event::NEED_ABILITY_SYNC_EVENT, State::ABILITY_SYNC },
+    { State::START_PASSIVE_DATA_SYNC, Event::RE_SEND_DATA_EVENT, State::START_PASSIVE_DATA_SYNC },
+    { State::START_PASSIVE_DATA_SYNC, Event::NEED_TIME_SYNC_EVENT, State::TIME_SYNC },
 
-        // In WAIT_FOR_RECEIVE_DATA_FINISH,
-        {State::WAIT_FOR_RECEIVE_DATA_FINISH, Event::RECV_FINISHED_EVENT, State::SYNC_TASK_FINISHED},
-        {State::WAIT_FOR_RECEIVE_DATA_FINISH, Event::START_PULL_RESPONSE_EVENT, State::START_PASSIVE_DATA_SYNC},
-        {State::WAIT_FOR_RECEIVE_DATA_FINISH, Event::TIME_OUT_EVENT, State::SYNC_TIME_OUT},
-        {State::WAIT_FOR_RECEIVE_DATA_FINISH, Event::INNER_ERR_EVENT, State::INNER_ERR},
-        {State::WAIT_FOR_RECEIVE_DATA_FINISH, Event::NEED_ABILITY_SYNC_EVENT, State::ABILITY_SYNC},
+    // In WAIT_FOR_RECEIVE_DATA_FINISH,
+    { State::WAIT_FOR_RECEIVE_DATA_FINISH, Event::RECV_FINISHED_EVENT, State::SYNC_TASK_FINISHED },
+    { State::WAIT_FOR_RECEIVE_DATA_FINISH, Event::START_PULL_RESPONSE_EVENT, State::START_PASSIVE_DATA_SYNC },
+    { State::WAIT_FOR_RECEIVE_DATA_FINISH, Event::TIME_OUT_EVENT, State::SYNC_TIME_OUT },
+    { State::WAIT_FOR_RECEIVE_DATA_FINISH, Event::INNER_ERR_EVENT, State::INNER_ERR },
+    { State::WAIT_FOR_RECEIVE_DATA_FINISH, Event::NEED_ABILITY_SYNC_EVENT, State::ABILITY_SYNC },
 
-        {State::SYNC_CONTROL_CMD, Event::SEND_FINISHED_EVENT, State::SYNC_TASK_FINISHED},
-        {State::SYNC_CONTROL_CMD, Event::TIME_OUT_EVENT, State::SYNC_TIME_OUT},
-        {State::SYNC_CONTROL_CMD, Event::INNER_ERR_EVENT, State::INNER_ERR},
-        {State::SYNC_CONTROL_CMD, Event::NEED_ABILITY_SYNC_EVENT, State::ABILITY_SYNC},
+    { State::SYNC_CONTROL_CMD, Event::SEND_FINISHED_EVENT, State::SYNC_TASK_FINISHED },
+    { State::SYNC_CONTROL_CMD, Event::TIME_OUT_EVENT, State::SYNC_TIME_OUT },
+    { State::SYNC_CONTROL_CMD, Event::INNER_ERR_EVENT, State::INNER_ERR },
+    { State::SYNC_CONTROL_CMD, Event::NEED_ABILITY_SYNC_EVENT, State::ABILITY_SYNC },
 
-        // In SYNC_TASK_FINISHED,
-        {State::SYNC_TASK_FINISHED, Event::ALL_TASK_FINISHED_EVENT, State::IDLE},
-        {State::SYNC_TASK_FINISHED, Event::START_SYNC_EVENT, State::TIME_SYNC},
+    // In SYNC_TASK_FINISHED,
+    { State::SYNC_TASK_FINISHED, Event::ALL_TASK_FINISHED_EVENT, State::IDLE },
+    { State::SYNC_TASK_FINISHED, Event::START_SYNC_EVENT, State::TIME_SYNC },
 
-        // SYNC_TIME_OUT and INNE_ERR state, just do some exception resolve
-        {State::SYNC_TIME_OUT, Event::ANY_EVENT, State::SYNC_TASK_FINISHED},
-        {State::INNER_ERR, Event::ANY_EVENT, State::SYNC_TASK_FINISHED},
-    };
-}
+    // SYNC_TIME_OUT and INNE_ERR state, just do some exception resolve
+    { State::SYNC_TIME_OUT, Event::ANY_EVENT, State::SYNC_TASK_FINISHED },
+    { State::INNER_ERR, Event::ANY_EVENT, State::SYNC_TASK_FINISHED },
+};
+} // namespace
 
 std::mutex SingleVerSyncStateMachine::stateSwitchTableLock_;
 std::vector<StateSwitchTable> SingleVerSyncStateMachine::stateSwitchTables_;
 bool SingleVerSyncStateMachine::isStateSwitchTableInited_ = false;
 
 SingleVerSyncStateMachine::SingleVerSyncStateMachine()
-    : context_(nullptr),
-      syncInterface_(nullptr),
-      timeSync_(nullptr),
-      abilitySync_(nullptr),
-      dataSync_(nullptr),
+    : context_(nullptr), syncInterface_(nullptr), timeSync_(nullptr), abilitySync_(nullptr), dataSync_(nullptr),
       currentRemoteVersionId_(0)
-{
-}
+{}
 
 SingleVerSyncStateMachine::~SingleVerSyncStateMachine()
 {
@@ -116,8 +111,8 @@ SingleVerSyncStateMachine::~SingleVerSyncStateMachine()
     Clear();
 }
 
-int SingleVerSyncStateMachine::Initialize(ISyncTaskContext *context, ISyncInterface *syncInterface,
-    const std::shared_ptr<Metadata> &metaData, ICommunicator *communicator)
+int SingleVerSyncStateMachine::Initialize(ISyncTaskContext* context, ISyncInterface* syncInterface,
+    const std::shared_ptr<Metadata>& metaData, ICommunicator* communicator)
 {
     if ((context == nullptr) || (syncInterface == nullptr) || (metaData == nullptr) || (communicator == nullptr)) {
         return -E_INVALID_ARGS;
@@ -153,8 +148,8 @@ int SingleVerSyncStateMachine::Initialize(ISyncTaskContext *context, ISyncInterf
     abilitySync_->InitAbilitySyncFinishStatus(*context);
 
     currentState_ = IDLE;
-    context_ = static_cast<SingleVerSyncTaskContext *>(context);
-    syncInterface_ = static_cast<SyncGenericInterface *>(syncInterface);
+    context_ = static_cast<SingleVerSyncTaskContext*>(context);
+    syncInterface_ = static_cast<SyncGenericInterface*>(syncInterface);
 
     InitStateSwitchTables();
     InitStateMapping();
@@ -177,7 +172,7 @@ void SingleVerSyncStateMachine::SyncStep()
     }
 }
 
-int SingleVerSyncStateMachine::ReceiveMessageCallback(Message *inMsg)
+int SingleVerSyncStateMachine::ReceiveMessageCallback(Message* inMsg)
 {
     int errCode = MessageCallbackPre(inMsg);
     if (errCode != E_OK) {
@@ -242,7 +237,7 @@ void SingleVerSyncStateMachine::SetCurStateErrStatus()
 
 int SingleVerSyncStateMachine::StartSyncInner()
 {
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(PT_TEST_RECORDS::RECORD_MACHINE_START_TO_PUSH_SEND);
     }
@@ -270,7 +265,7 @@ void SingleVerSyncStateMachine::AbortInner()
     context_->Clear();
 }
 
-const std::vector<StateSwitchTable> &SingleVerSyncStateMachine::GetStateSwitchTables() const
+const std::vector<StateSwitchTable>& SingleVerSyncStateMachine::GetStateSwitchTables() const
 {
     return stateSwitchTables_;
 }
@@ -288,8 +283,8 @@ int SingleVerSyncStateMachine::PrepareNextSyncTask()
     }
 
     if (currentState_ != State::IDLE && currentState_ != State::SYNC_TASK_FINISHED) {
-        LOGW("[StateMachine][PrepareNextSyncTask] PreSync may get an err, state=%" PRIu8 ",dev=%s",
-            currentState_, STR_MASK(context_->GetDeviceId()));
+        LOGW("[StateMachine][PrepareNextSyncTask] PreSync may get an err, state=%" PRIu8 ",dev=%s", currentState_,
+            STR_MASK(context_->GetDeviceId()));
         currentState_ = State::IDLE;
     }
     return E_OK;
@@ -327,18 +322,16 @@ void SingleVerSyncStateMachine::InitStateSwitchTables()
 
     InitStateSwitchTable(SINGLE_VER_SYNC_PROCTOL_V3, STATE_SWITCH_TABLE_V3);
     std::sort(stateSwitchTables_.begin(), stateSwitchTables_.end(),
-        [](const auto &tableA, const auto &tableB) {
-            return tableA.version > tableB.version;
-        }); // descending
+        [](const auto& tableA, const auto& tableB) { return tableA.version > tableB.version; }); // descending
     isStateSwitchTableInited_ = true;
 }
 
-void SingleVerSyncStateMachine::InitStateSwitchTable(uint32_t version,
-    const std::vector<std::vector<uint8_t>> &switchTable)
+void SingleVerSyncStateMachine::InitStateSwitchTable(
+    uint32_t version, const std::vector<std::vector<uint8_t>>& switchTable)
 {
     StateSwitchTable table;
     table.version = version;
-    for (const auto &stateSwitch : switchTable) {
+    for (const auto& stateSwitch : switchTable) {
         if (stateSwitch.size() <= OUTPUT_STATE_INDEX) {
             LOGE("[StateMachine][InitSwitchTable] stateSwitch size err,size=%zu", stateSwitch.size());
             return;
@@ -348,7 +341,7 @@ void SingleVerSyncStateMachine::InitStateSwitchTable(uint32_t version,
             eventToState[stateSwitch[EVENT_INDEX]] = stateSwitch[OUTPUT_STATE_INDEX];
             table.switchTable[stateSwitch[CURRENT_STATE_INDEX]] = eventToState;
         } else { // key stateSwitch[CURRENT_STATE_INDEX] already has EventToState
-            EventToState &eventToState = table.switchTable[stateSwitch[CURRENT_STATE_INDEX]];
+            EventToState& eventToState = table.switchTable[stateSwitch[CURRENT_STATE_INDEX]];
             eventToState[stateSwitch[EVENT_INDEX]] = stateSwitch[OUTPUT_STATE_INDEX];
         }
     }
@@ -370,8 +363,8 @@ void SingleVerSyncStateMachine::InitStateMapping()
 
 Event SingleVerSyncStateMachine::DoInitiactiveDataSyncWithSlidingWindow() const
 {
-    LOGD("[StateMachine][activeDataSync] mode=%d,label=%s,dev=%s", context_->GetMode(),
-        dataSync_->GetLabel().c_str(), STR_MASK(context_->GetDeviceId()));
+    LOGD("[StateMachine][activeDataSync] mode=%d,label=%s,dev=%s", context_->GetMode(), dataSync_->GetLabel().c_str(),
+        STR_MASK(context_->GetDeviceId()));
     int errCode = E_OK;
     switch (context_->GetMode()) {
         case SyncModeType::PUSH:
@@ -417,7 +410,7 @@ Event SingleVerSyncStateMachine::DoPassiveDataSyncWithSlidingWindow()
         if (context_->GetRspTargetQueueSize() != 0) {
             PreStartPullResponse();
         } else if (context_->GetResponseSessionId() == 0 ||
-            context_->GetRetryStatus() == static_cast<int>(SyncTaskContext::NO_NEED_RETRY)) {
+                   context_->GetRetryStatus() == static_cast<int>(SyncTaskContext::NO_NEED_RETRY)) {
             return RESPONSE_TASK_FINISHED_EVENT;
         }
     }
@@ -442,7 +435,7 @@ Event SingleVerSyncStateMachine::DoInitiactiveControlSync() const
     return TransformErrCodeToEvent(errCode);
 }
 
-int SingleVerSyncStateMachine::HandleControlAckRecv(const Message *inMsg)
+int SingleVerSyncStateMachine::HandleControlAckRecv(const Message* inMsg)
 {
     std::lock_guard<std::mutex> lock(stateMachineLock_);
     if (IsNeedResetWatchdog(inMsg)) {
@@ -477,9 +470,8 @@ Event SingleVerSyncStateMachine::DoTimeSync() const
         CommErrHandler handler = nullptr;
         // Auto sync need do retry don't use errHandler to return.
         if (!context_->IsAutoSync()) {
-            handler = [this, context = context_, requestSessionId = context_->GetRequestSessionId()](int ret) {
-                SyncTaskContext::CommErrHandlerFunc(ret, context, requestSessionId);
-            };
+            handler = [this, context = context_, requestSessionId = context_->GetRequestSessionId()](
+                          int ret) { SyncTaskContext::CommErrHandlerFunc(ret, context, requestSessionId); };
         }
         int errCode = timeSync_->SyncStart(handler, context_->GetRequestSessionId());
         if (errCode == E_OK) {
@@ -509,13 +501,12 @@ Event SingleVerSyncStateMachine::DoAbilitySync() const
         return GetEventAfterTimeSync(context_->GetMode());
     }
 
-    CommErrHandler handler = [this, context = context_, requestSessionId = context_->GetRequestSessionId()](int ret) {
-        SyncTaskContext::CommErrHandlerFunc(ret, context, requestSessionId);
-    };
+    CommErrHandler handler = [this, context = context_, requestSessionId = context_->GetRequestSessionId()](
+                                 int ret) { SyncTaskContext::CommErrHandlerFunc(ret, context, requestSessionId); };
     LOGI("[StateMachine][AbilitySync] start abilitySync,label=%s,dev=%s", dataSync_->GetLabel().c_str(),
         STR_MASK(context_->GetDeviceId()));
-    errCode = abilitySync_->SyncStart(context_->GetRequestSessionId(), context_->GetSequenceId(),
-        remoteCommunicatorVersion, handler, context_);
+    errCode = abilitySync_->SyncStart(
+        context_->GetRequestSessionId(), context_->GetSequenceId(), remoteCommunicatorVersion, handler, context_);
     if (errCode != E_OK) {
         LOGE("[StateMachine][DoAbilitySync] ability sync start failed,errCode=%d", errCode);
         return TransformErrCodeToEvent(errCode);
@@ -578,7 +569,7 @@ Event SingleVerSyncStateMachine::DoInnerErr()
     return Event::ANY_EVENT;
 }
 
-int SingleVerSyncStateMachine::AbilitySyncRecv(const Message *inMsg)
+int SingleVerSyncStateMachine::AbilitySyncRecv(const Message* inMsg)
 {
     if (inMsg->GetMessageType() == TYPE_REQUEST) {
         int errCode = abilitySync_->RequestRecv(inMsg, context_);
@@ -592,7 +583,7 @@ int SingleVerSyncStateMachine::AbilitySyncRecv(const Message *inMsg)
     return AbilitySyncResponseRecv(inMsg);
 }
 
-int SingleVerSyncStateMachine::AbilitySyncResponseRecv(const Message *inMsg)
+int SingleVerSyncStateMachine::AbilitySyncResponseRecv(const Message* inMsg)
 {
     if (inMsg->GetMessageType() == TYPE_RESPONSE && AbilityMsgSessionIdCheck(inMsg)) {
         std::lock_guard<std::mutex> lock(stateMachineLock_);
@@ -608,8 +599,8 @@ int SingleVerSyncStateMachine::AbilitySyncResponseRecv(const Message *inMsg)
             SwitchStateAndStep(TransformErrCodeToEvent(errCode));
         } else if (context_->GetRemoteSoftwareVersion() <= SOFTWARE_VERSION_RELEASE_2_0) {
             abilitySync_->SetAbilitySyncFinishedStatus(true, *context_);
-            LOGI("[StateMachine][AbilitySyncRecv] ability Sync Finished,label=%s,dev=%s",
-                dataSync_->GetLabel().c_str(), STR_MASK(context_->GetDeviceId()));
+            LOGI("[StateMachine][AbilitySyncRecv] ability Sync Finished,label=%s,dev=%s", dataSync_->GetLabel().c_str(),
+                STR_MASK(context_->GetDeviceId()));
             currentRemoteVersionId_ = context_->GetRemoteSoftwareVersionId();
             JumpStatusAfterAbilitySync(context_->GetMode());
         }
@@ -622,7 +613,7 @@ int SingleVerSyncStateMachine::AbilitySyncResponseRecv(const Message *inMsg)
     return -E_NOT_SUPPORT;
 }
 
-int SingleVerSyncStateMachine::HandleDataRequestRecv(const Message *inMsg)
+int SingleVerSyncStateMachine::HandleDataRequestRecv(const Message* inMsg)
 {
     TimeOffset offset = 0;
     auto [systemOffset, senderLocalOffset] = SingleVerDataSyncUtils::GetTimeOffsetFromRequestMsg(inMsg);
@@ -639,7 +630,7 @@ int SingleVerSyncStateMachine::HandleDataRequestRecv(const Message *inMsg)
         return errCode;
     }
     context_->SetTimeOffset(offset);
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(PT_TEST_RECORDS::RECORD_DATA_REQUEST_RECV_TO_SEND_ACK);
     }
@@ -681,8 +672,8 @@ int SingleVerSyncStateMachine::HandleDataRequestRecv(const Message *inMsg)
     return E_OK;
 }
 
-void SingleVerSyncStateMachine::HandleDataAckRecvWithSlidingWindow(int errCode, const Message *inMsg,
-    bool ignoreInnerErr)
+void SingleVerSyncStateMachine::HandleDataAckRecvWithSlidingWindow(
+    int errCode, const Message* inMsg, bool ignoreInnerErr)
 {
     if (errCode == -E_RE_SEND_DATA) { // LOCAL_WATER_MARK_NOT_INIT
         dataSync_->ClearSyncStatus();
@@ -714,7 +705,7 @@ void SingleVerSyncStateMachine::NeedAbilitySyncHandle()
     abilitySync_->SetAbilitySyncFinishedStatus(false, *context_);
 }
 
-int SingleVerSyncStateMachine::HandleDataAckRecv(const Message *inMsg)
+int SingleVerSyncStateMachine::HandleDataAckRecv(const Message* inMsg)
 {
     if (inMsg->GetMessageType() == TYPE_RESPONSE) {
         DecRefCountOfFeedDogTimer(SyncDirectionFlag::SEND);
@@ -749,16 +740,16 @@ int SingleVerSyncStateMachine::HandleDataAckRecv(const Message *inMsg)
         return errCode;
     }
     // when this msg is from response task while request task is running,  ignore the errCode
-    bool ignoreInnerErr = inMsg->GetSessionId() == context_->GetResponseSessionId() &&
-        context_->GetRequestSessionId() != 0;
+    bool ignoreInnerErr =
+        inMsg->GetSessionId() == context_->GetResponseSessionId() && context_->GetRequestSessionId() != 0;
     DataAckRecvErrCodeHandle(errCode, !ignoreInnerErr);
     HandleDataAckRecvWithSlidingWindow(errCode, inMsg, ignoreInnerErr);
     return errCode;
 }
 
-int SingleVerSyncStateMachine::DataPktRecv(Message *inMsg)
+int SingleVerSyncStateMachine::DataPktRecv(Message* inMsg)
 {
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     int errCode = E_OK;
     switch (inMsg->GetMessageType()) {
         case TYPE_REQUEST:
@@ -780,13 +771,13 @@ int SingleVerSyncStateMachine::DataPktRecv(Message *inMsg)
     return errCode;
 }
 
-void SingleVerSyncStateMachine::ScheduleMsgAndHandle(Message *inMsg)
+void SingleVerSyncStateMachine::ScheduleMsgAndHandle(Message* inMsg)
 {
     dataSync_->PutDataMsg(inMsg);
     while (true) {
         bool isNeedHandle = true;
         bool isNeedContinue = true;
-        Message *msg = dataSync_->MoveNextDataMsg(context_, isNeedHandle, isNeedContinue);
+        Message* msg = dataSync_->MoveNextDataMsg(context_, isNeedHandle, isNeedContinue);
         if (!isNeedContinue) {
             break;
         }
@@ -818,7 +809,7 @@ void SingleVerSyncStateMachine::ScheduleMsgAndHandle(Message *inMsg)
     }
 }
 
-int SingleVerSyncStateMachine::ControlPktRecv(Message *inMsg)
+int SingleVerSyncStateMachine::ControlPktRecv(Message* inMsg)
 {
     int errCode = E_OK;
     switch (inMsg->GetMessageType()) {
@@ -850,36 +841,30 @@ struct StateNode {
     int errCode = 0;
     SyncOperation::Status status = SyncOperation::OP_WAITING;
 };
-}
+} // namespace
 int SingleVerSyncStateMachine::GetSyncOperationStatus(int errCode) const
 {
-    static const StateNode stateNodes[] = {
-        { -E_SCHEMA_MISMATCH,                 SyncOperation::OP_SCHEMA_INCOMPATIBLE },
-        { -E_EKEYREVOKED,                     SyncOperation::OP_EKEYREVOKED_FAILURE },
-        { -E_SECURITY_OPTION_CHECK_ERROR,     SyncOperation::OP_SECURITY_OPTION_CHECK_FAILURE },
-        { -E_BUSY,                            SyncOperation::OP_BUSY_FAILURE },
-        { -E_NOT_PERMIT,                      SyncOperation::OP_PERMISSION_CHECK_FAILED },
-        { -E_TIMEOUT,                         SyncOperation::OP_TIMEOUT },
-        { -E_INVALID_QUERY_FORMAT,            SyncOperation::OP_QUERY_FORMAT_FAILURE },
-        { -E_INVALID_QUERY_FIELD,             SyncOperation::OP_QUERY_FIELD_FAILURE },
-        { -E_FEEDBACK_UNKNOWN_MESSAGE,        SyncOperation::OP_NOT_SUPPORT },
+    static const StateNode stateNodes[] = { { -E_SCHEMA_MISMATCH, SyncOperation::OP_SCHEMA_INCOMPATIBLE },
+        { -E_EKEYREVOKED, SyncOperation::OP_EKEYREVOKED_FAILURE },
+        { -E_SECURITY_OPTION_CHECK_ERROR, SyncOperation::OP_SECURITY_OPTION_CHECK_FAILURE },
+        { -E_BUSY, SyncOperation::OP_BUSY_FAILURE }, { -E_NOT_PERMIT, SyncOperation::OP_PERMISSION_CHECK_FAILED },
+        { -E_TIMEOUT, SyncOperation::OP_TIMEOUT }, { -E_INVALID_QUERY_FORMAT, SyncOperation::OP_QUERY_FORMAT_FAILURE },
+        { -E_INVALID_QUERY_FIELD, SyncOperation::OP_QUERY_FIELD_FAILURE },
+        { -E_FEEDBACK_UNKNOWN_MESSAGE, SyncOperation::OP_NOT_SUPPORT },
         { -E_FEEDBACK_COMMUNICATOR_NOT_FOUND, SyncOperation::OP_COMM_ABNORMAL },
-        { -E_NOT_SUPPORT,                     SyncOperation::OP_NOT_SUPPORT },
-        { -E_INTERCEPT_DATA_FAIL,             SyncOperation::OP_INTERCEPT_DATA_FAIL },
-        { -E_MAX_LIMITS,                      SyncOperation::OP_MAX_LIMITS },
-        { -E_DISTRIBUTED_SCHEMA_CHANGED,      SyncOperation::OP_SCHEMA_CHANGED },
-        { -E_NOT_REGISTER,                    SyncOperation::OP_NOT_SUPPORT },
-        { -E_DENIED_SQL,                      SyncOperation::OP_DENIED_SQL },
-        { -E_REMOTE_OVER_SIZE,                SyncOperation::OP_MAX_LIMITS },
-        { -E_INVALID_PASSWD_OR_CORRUPTED_DB,  SyncOperation::OP_NOTADB_OR_CORRUPTED }
-    };
-    const auto &result = std::find_if(std::begin(stateNodes), std::end(stateNodes), [errCode](const auto &node) {
-        return node.errCode == errCode;
-    });
+        { -E_NOT_SUPPORT, SyncOperation::OP_NOT_SUPPORT },
+        { -E_INTERCEPT_DATA_FAIL, SyncOperation::OP_INTERCEPT_DATA_FAIL },
+        { -E_MAX_LIMITS, SyncOperation::OP_MAX_LIMITS },
+        { -E_DISTRIBUTED_SCHEMA_CHANGED, SyncOperation::OP_SCHEMA_CHANGED },
+        { -E_NOT_REGISTER, SyncOperation::OP_NOT_SUPPORT }, { -E_DENIED_SQL, SyncOperation::OP_DENIED_SQL },
+        { -E_REMOTE_OVER_SIZE, SyncOperation::OP_MAX_LIMITS },
+        { -E_INVALID_PASSWD_OR_CORRUPTED_DB, SyncOperation::OP_NOTADB_OR_CORRUPTED } };
+    const auto& result = std::find_if(
+        std::begin(stateNodes), std::end(stateNodes), [errCode](const auto& node) { return node.errCode == errCode; });
     return result == std::end(stateNodes) ? SyncOperation::OP_FAILED : static_cast<int>((*result).status);
 }
 
-int SingleVerSyncStateMachine::TimeMarkSyncRecv(const Message *inMsg)
+int SingleVerSyncStateMachine::TimeMarkSyncRecv(const Message* inMsg)
 {
     LOGD("[StateMachine][TimeMarkSyncRecv] type=%d,label=%s,dev=%s", inMsg->GetMessageType(),
         dataSync_->GetLabel().c_str(), STR_MASK(context_->GetDeviceId()));
@@ -916,7 +901,7 @@ void SingleVerSyncStateMachine::Clear()
     syncInterface_ = nullptr;
 }
 
-bool SingleVerSyncStateMachine::IsPacketValid(const Message *inMsg) const
+bool SingleVerSyncStateMachine::IsPacketValid(const Message* inMsg) const
 {
     if (inMsg == nullptr) {
         return false;
@@ -937,8 +922,8 @@ bool SingleVerSyncStateMachine::IsPacketValid(const Message *inMsg) const
     if (isResponseType && (inMsg->GetMessageId() != TIME_SYNC_MESSAGE) &&
         (inMsg->GetSessionId() != context_->GetRequestSessionId()) &&
         (inMsg->GetSessionId() != context_->GetResponseSessionId())) {
-        LOGE("[StateMachine][IsPacketValid] Data Message is invalid, label=%s, dev=%s",
-            dataSync_->GetLabel().c_str(), STR_MASK(context_->GetDeviceId()));
+        LOGE("[StateMachine][IsPacketValid] Data Message is invalid, label=%s, dev=%s", dataSync_->GetLabel().c_str(),
+            STR_MASK(context_->GetDeviceId()));
         return false;
     }
 
@@ -972,7 +957,7 @@ bool SingleVerSyncStateMachine::CheckIsStartPullResponse() const
     return false;
 }
 
-int SingleVerSyncStateMachine::MessageCallbackPre(const Message *inMsg)
+int SingleVerSyncStateMachine::MessageCallbackPre(const Message* inMsg)
 {
     RefObject::AutoLock lock(context_);
     if (context_->IsKilled()) {
@@ -985,7 +970,7 @@ int SingleVerSyncStateMachine::MessageCallbackPre(const Message *inMsg)
     return E_OK;
 }
 
-void SingleVerSyncStateMachine::AddPullResponseTarget(const Message *inMsg, WaterMark pullEndWatermark)
+void SingleVerSyncStateMachine::AddPullResponseTarget(const Message* inMsg, WaterMark pullEndWatermark)
 {
     int messageType = static_cast<int>(inMsg->GetMessageId());
     uint32_t sessionId = inMsg->GetSessionId();
@@ -997,12 +982,12 @@ void SingleVerSyncStateMachine::AddPullResponseTarget(const Message *inMsg, Wate
         LOGI("[StateMachine][AddPullResponseTarget] task is already running");
         return;
     }
-    const DataRequestPacket *packet = inMsg->GetObject<DataRequestPacket>();
+    const DataRequestPacket* packet = inMsg->GetObject<DataRequestPacket>();
     if (packet == nullptr) {
         LOGE("[AddPullResponseTarget] get packet object failed");
         return;
     }
-    SingleVerSyncTarget *targetTmp = new (std::nothrow) SingleVerSyncTarget;
+    SingleVerSyncTarget* targetTmp = new (std::nothrow) SingleVerSyncTarget;
     if (targetTmp == nullptr) {
         LOGE("[StateMachine][AddPullResponseTarget] add failed, may oom");
         return;
@@ -1052,7 +1037,7 @@ Event SingleVerSyncStateMachine::TransformErrCodeToEvent(int errCode) const
     }
 }
 
-bool SingleVerSyncStateMachine::IsNeedResetWatchdog(const Message *inMsg) const
+bool SingleVerSyncStateMachine::IsNeedResetWatchdog(const Message* inMsg) const
 {
     if (inMsg == nullptr) {
         return false;
@@ -1146,7 +1131,7 @@ void SingleVerSyncStateMachine::DataRecvErrCodeHandle(uint32_t sessionId, int er
     }
 }
 
-bool SingleVerSyncStateMachine::AbilityMsgSessionIdCheck(const Message *inMsg)
+bool SingleVerSyncStateMachine::AbilityMsgSessionIdCheck(const Message* inMsg)
 {
     if (inMsg != nullptr && inMsg->GetSessionId() == context_->GetRequestSessionId()) {
         return true;
@@ -1200,7 +1185,7 @@ void SingleVerSyncStateMachine::DataAckRecvErrCodeHandle(int errCode, bool handl
     }
 }
 
-bool SingleVerSyncStateMachine::IsNeedTriggerQueryAutoSync(Message *inMsg, QuerySyncObject &query)
+bool SingleVerSyncStateMachine::IsNeedTriggerQueryAutoSync(Message* inMsg, QuerySyncObject& query)
 {
     return SingleVerDataSyncUtils::IsNeedTriggerQueryAutoSync(inMsg, query);
 }
@@ -1233,13 +1218,13 @@ void SingleVerSyncStateMachine::ControlAckRecvErrCodeHandle(int errCode)
     }
 }
 
-void SingleVerSyncStateMachine::GetLocalWaterMark(const DeviceID &deviceId, uint64_t &outValue)
+void SingleVerSyncStateMachine::GetLocalWaterMark(const DeviceID& deviceId, uint64_t& outValue)
 {
     metadata_->GetLocalWaterMark(deviceId, outValue);
 }
 
-int SingleVerSyncStateMachine::GetSendQueryWaterMark(const std::string &queryId,  const DeviceID &deviceId,
-    bool isAutoLift, uint64_t &outValue)
+int SingleVerSyncStateMachine::GetSendQueryWaterMark(
+    const std::string& queryId, const DeviceID& deviceId, bool isAutoLift, uint64_t& outValue)
 {
     return metadata_->GetSendQueryWaterMark(queryId, deviceId, outValue, isAutoLift);
 }
@@ -1277,9 +1262,9 @@ void SingleVerSyncStateMachine::NotifyClosing()
     }
 }
 
-int SingleVerSyncStateMachine::AbilitySyncNotifyRecv(const Message *inMsg)
+int SingleVerSyncStateMachine::AbilitySyncNotifyRecv(const Message* inMsg)
 {
-    const AbilitySyncAckPacket *packet = inMsg->GetObject<AbilitySyncAckPacket>();
+    const AbilitySyncAckPacket* packet = inMsg->GetObject<AbilitySyncAckPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -1294,8 +1279,8 @@ int SingleVerSyncStateMachine::AbilitySyncNotifyRecv(const Message *inMsg)
     if (ackCode == AbilitySync::LAST_NOTIFY && AbilityMsgSessionIdCheck(inMsg)) {
         abilitySync_->SetAbilitySyncFinishedStatus(true, *context_);
         // while recv last notify means ability sync finished,it is better to reset watchDog to avoid timeout.
-        LOGI("[StateMachine][AbilitySyncRecv] ability sync finished,label=%s,dev=%s",
-            dataSync_->GetLabel().c_str(), STR_MASK(context_->GetDeviceId()));
+        LOGI("[StateMachine][AbilitySyncRecv] ability sync finished,label=%s,dev=%s", dataSync_->GetLabel().c_str(),
+            STR_MASK(context_->GetDeviceId()));
         context_->SetRemoteSoftwareVersion(packet->GetSoftwareVersion());
         currentRemoteVersionId_ = context_->GetRemoteSoftwareVersionId();
         std::lock_guard<std::mutex> lock(stateMachineLock_);

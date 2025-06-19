@@ -29,62 +29,32 @@ using namespace AudioStandard;
 
 namespace OHOS {
 namespace Media {
-SoundPoolCreateFuzzer::SoundPoolCreateFuzzer()
-{
-}
+SoundPoolCreateFuzzer::SoundPoolCreateFuzzer() {}
 
-SoundPoolCreateFuzzer::~SoundPoolCreateFuzzer()
-{
-}
+SoundPoolCreateFuzzer::~SoundPoolCreateFuzzer() {}
 
 constexpr int32_t CONTENT_TYPE_LIST = 10;
-const ContentType contentType_[CONTENT_TYPE_LIST] {
-    CONTENT_TYPE_UNKNOWN,
-    CONTENT_TYPE_SPEECH,
-    CONTENT_TYPE_MUSIC,
-    CONTENT_TYPE_MOVIE,
-    CONTENT_TYPE_SONIFICATION,
-    CONTENT_TYPE_RINGTONE,
-    CONTENT_TYPE_PROMPT,
-    CONTENT_TYPE_GAME,
-    CONTENT_TYPE_DTMF,
-    CONTENT_TYPE_ULTRASONIC
-};
+const ContentType contentType_[CONTENT_TYPE_LIST] { CONTENT_TYPE_UNKNOWN, CONTENT_TYPE_SPEECH, CONTENT_TYPE_MUSIC,
+    CONTENT_TYPE_MOVIE, CONTENT_TYPE_SONIFICATION, CONTENT_TYPE_RINGTONE, CONTENT_TYPE_PROMPT, CONTENT_TYPE_GAME,
+    CONTENT_TYPE_DTMF, CONTENT_TYPE_ULTRASONIC };
 
 constexpr int32_t STREAM_USAGE_LIST = 21;
-const StreamUsage streamUsage_[STREAM_USAGE_LIST] {
-    STREAM_USAGE_UNKNOWN,
-    STREAM_USAGE_MEDIA,
-    STREAM_USAGE_MUSIC,
-    STREAM_USAGE_VOICE_COMMUNICATION,
-    STREAM_USAGE_VOICE_ASSISTANT,
-    STREAM_USAGE_ALARM,
-    STREAM_USAGE_VOICE_MESSAGE,
-    STREAM_USAGE_NOTIFICATION_RINGTONE,
-    STREAM_USAGE_RINGTONE,
-    STREAM_USAGE_NOTIFICATION,
-    STREAM_USAGE_ACCESSIBILITY,
-    STREAM_USAGE_SYSTEM,
-    STREAM_USAGE_MOVIE,
-    STREAM_USAGE_GAME,
-    STREAM_USAGE_AUDIOBOOK,
-    STREAM_USAGE_NAVIGATION,
-    STREAM_USAGE_DTMF,
-    STREAM_USAGE_ENFORCED_TONE,
-    STREAM_USAGE_ULTRASONIC,
-    STREAM_USAGE_RANGING,
-    STREAM_USAGE_VOICE_MODEM_COMMUNICATION
-};
+const StreamUsage streamUsage_[STREAM_USAGE_LIST] { STREAM_USAGE_UNKNOWN, STREAM_USAGE_MEDIA, STREAM_USAGE_MUSIC,
+    STREAM_USAGE_VOICE_COMMUNICATION, STREAM_USAGE_VOICE_ASSISTANT, STREAM_USAGE_ALARM, STREAM_USAGE_VOICE_MESSAGE,
+    STREAM_USAGE_NOTIFICATION_RINGTONE, STREAM_USAGE_RINGTONE, STREAM_USAGE_NOTIFICATION, STREAM_USAGE_ACCESSIBILITY,
+    STREAM_USAGE_SYSTEM, STREAM_USAGE_MOVIE, STREAM_USAGE_GAME, STREAM_USAGE_AUDIOBOOK, STREAM_USAGE_NAVIGATION,
+    STREAM_USAGE_DTMF, STREAM_USAGE_ENFORCED_TONE, STREAM_USAGE_ULTRASONIC, STREAM_USAGE_RANGING,
+    STREAM_USAGE_VOICE_MODEM_COMMUNICATION };
 
-bool SoundPoolCreateFuzzer::FuzzSoundPoolCreate(uint8_t *data, size_t size)
+bool SoundPoolCreateFuzzer::FuzzSoundPoolCreate(uint8_t* data, size_t size)
 {
-    int32_t maxStreams = *reinterpret_cast<int32_t *>(data);
+    int32_t maxStreams = *reinterpret_cast<int32_t*>(data);
     AudioStandard::AudioRendererInfo audioRenderInfo;
 
-    int32_t contenttypesubscript = *reinterpret_cast<int32_t *>(data) % (CONTENT_TYPE_LIST);
+    int32_t contenttypesubscript = *reinterpret_cast<int32_t*>(data) % (CONTENT_TYPE_LIST);
     audioRenderInfo.contentType = contentType_[contenttypesubscript];
 
-    int32_t streamusagesubscript = *reinterpret_cast<int32_t *>(data) % (STREAM_USAGE_LIST);
+    int32_t streamusagesubscript = *reinterpret_cast<int32_t*>(data) % (STREAM_USAGE_LIST);
     audioRenderInfo.streamUsage = streamUsage_[streamusagesubscript];
 
     audioRenderInfo.rendererFlags = 0;
@@ -94,18 +64,18 @@ bool SoundPoolCreateFuzzer::FuzzSoundPoolCreate(uint8_t *data, size_t size)
     return true;
 }
 
-bool SoundPoolCreateFuzzer::FuzzSoundPoolCreateFlags(uint8_t *data, size_t size)
+bool SoundPoolCreateFuzzer::FuzzSoundPoolCreateFlags(uint8_t* data, size_t size)
 {
     int maxStreams = 3;
     AudioStandard::AudioRendererInfo audioRenderInfo;
 
-    int32_t contenttypesubscript = *reinterpret_cast<int32_t *>(data) % (CONTENT_TYPE_LIST);
+    int32_t contenttypesubscript = *reinterpret_cast<int32_t*>(data) % (CONTENT_TYPE_LIST);
     audioRenderInfo.contentType = contentType_[contenttypesubscript];
 
-    int32_t streamusagesubscript = *reinterpret_cast<int32_t *>(data) % (STREAM_USAGE_LIST);
+    int32_t streamusagesubscript = *reinterpret_cast<int32_t*>(data) % (STREAM_USAGE_LIST);
     audioRenderInfo.streamUsage = streamUsage_[streamusagesubscript];
 
-    audioRenderInfo.rendererFlags = *reinterpret_cast<int32_t *>(data);
+    audioRenderInfo.rendererFlags = *reinterpret_cast<int32_t*>(data);
 
     TestSoundPool::CreateSoundPool(maxStreams, audioRenderInfo);
     TestSoundPool::Release();
@@ -113,13 +83,13 @@ bool SoundPoolCreateFuzzer::FuzzSoundPoolCreateFlags(uint8_t *data, size_t size)
 }
 } // namespace Media
 
-bool FuzzTestSoundPoolCreate(uint8_t *data, size_t size)
+bool FuzzTestSoundPoolCreate(uint8_t* data, size_t size)
 {
     auto soundPool_ = std::make_unique<SoundPoolCreateFuzzer>();
     return soundPool_->FuzzSoundPoolCreate(data, size);
 }
 
-bool FuzzTestSoundPoolCreateFlags(uint8_t *data, size_t size)
+bool FuzzTestSoundPoolCreateFlags(uint8_t* data, size_t size)
 {
     auto soundPool_ = std::make_unique<SoundPoolCreateFuzzer>();
     return soundPool_->FuzzSoundPoolCreateFlags(data, size);
@@ -127,7 +97,7 @@ bool FuzzTestSoundPoolCreateFlags(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     FuzzTestSoundPoolCreateFlags(data, size);

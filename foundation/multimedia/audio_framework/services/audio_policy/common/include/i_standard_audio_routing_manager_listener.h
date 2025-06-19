@@ -27,7 +27,7 @@ class IStandardAudioRoutingManagerListener : public IRemoteBroker, public AudioD
 public:
     virtual ~IStandardAudioRoutingManagerListener() = default;
     virtual void OnDistributedRoutingRoleChange(const sptr<AudioDeviceDescriptor> descriptor, const CastType type) = 0;
-    
+
     bool hasBTPermission_ = true;
     bool hasSystemPermission_ = true;
 

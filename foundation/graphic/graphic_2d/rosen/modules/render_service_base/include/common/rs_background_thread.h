@@ -55,5 +55,5 @@ private:
     std::shared_ptr<Drawing::GPUContext> gpuContext_ = nullptr;
 #endif
 };
-}
+} // namespace OHOS::Rosen
 #endif // RS_BACKGROUND_THREAD_H

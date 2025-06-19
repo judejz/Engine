@@ -34,8 +34,7 @@ public:
     }
 
     virtual ~DisplyChangedReceiver() = default;
-    __attribute__((no_sanitize("cfi")))
-    void OnReceiveEvent(const EventFwk::CommonEventData &eventData)
+    __attribute__((no_sanitize("cfi"))) void OnReceiveEvent(const EventFwk::CommonEventData& eventData)
     {
         CALL_DEBUG_ENTER;
         std::string action = eventData.GetWant().GetAction();
@@ -106,5 +105,5 @@ bool DisplayEventMonitor::IsCommonEventSubscriberInit()
     return hasInit_;
 }
 #endif // OHOS_BUILD_ENABLE_FINGERSENSE_WRAPPER
-} // namespace AppExecFwk
+} // namespace MMI
 } // namespace OHOS

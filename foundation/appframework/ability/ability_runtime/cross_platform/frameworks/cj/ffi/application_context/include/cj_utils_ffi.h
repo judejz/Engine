@@ -58,9 +58,9 @@ struct CArrProcessInformation {
 
 CConfiguration CreateCConfiguration(const Configuration& configuration);
 CConfiguration OHOS_ConvertConfiguration(void* param);
-}
-}
-}
+} // namespace Platform
+} // namespace AbilityRuntime
+} // namespace OHOS
 
 // The return variable needs free in CJ.
 char* CreateCStringFromString(const std::string& source);

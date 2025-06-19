@@ -26,7 +26,7 @@ constexpr int8_t RIGHT_GRADIENT = 1;
 constexpr int8_t TOP_GRADIENT = 2;
 constexpr int8_t BOTTOM_GRADIENT = 3;
 constexpr int8_t POS_NUM = 4;
-}
+} // namespace
 
 CanvasDrawFunction TabBarPaintMethod::GetForegroundDrawFunction(PaintWrapper* paintWrapper)
 {
@@ -35,7 +35,7 @@ CanvasDrawFunction TabBarPaintMethod::GetForegroundDrawFunction(PaintWrapper* pa
     if (!paintProperty->GetFadingEdge().value_or(true)) {
         return nullptr;
     }
-    
+
     const auto& geometryNode = paintWrapper->GetGeometryNode();
     CHECK_NULL_RETURN(geometryNode, nullptr);
     auto frameRect = geometryNode->GetFrameRect();
@@ -116,8 +116,8 @@ void TabBarPaintMethod::PaintRightGradient(RSCanvas& canvas, const RectF& barRec
         canvas, gradientRect, backgroundColor, rightStartPoint, rightEndPoint, shadowMargin + padding, gradientWidth);
 }
 
-void TabBarPaintMethod::PaintTopGradient(RSCanvas& canvas, const RectF& barRect, const Color& backgroundColor,
-    float shadowMargin, float gradientWidth)
+void TabBarPaintMethod::PaintTopGradient(
+    RSCanvas& canvas, const RectF& barRect, const Color& backgroundColor, float shadowMargin, float gradientWidth)
 {
     RSRect gradientRect(0.0f, 0.0f, barRect.Width(), shadowMargin + gradientWidth);
     RSPoint topStartPoint;
@@ -126,23 +126,21 @@ void TabBarPaintMethod::PaintTopGradient(RSCanvas& canvas, const RectF& barRect,
     RSPoint topEndPoint;
     topEndPoint.SetX(0.0f);
     topEndPoint.SetY(0.0f);
-    PaintGradientRect(canvas, gradientRect, backgroundColor, topStartPoint, topEndPoint, shadowMargin,
-        gradientWidth);
+    PaintGradientRect(canvas, gradientRect, backgroundColor, topStartPoint, topEndPoint, shadowMargin, gradientWidth);
 }
 
-void TabBarPaintMethod::PaintBottomGradient(RSCanvas& canvas, const RectF& barRect, const Color& backgroundColor,
-    float shadowMargin, float gradientWidth)
+void TabBarPaintMethod::PaintBottomGradient(
+    RSCanvas& canvas, const RectF& barRect, const Color& backgroundColor, float shadowMargin, float gradientWidth)
 {
-    RSRect gradientRect(0.0f, barRect.Height() - shadowMargin - gradientWidth,
-        barRect.Width(), barRect.Height());
+    RSRect gradientRect(0.0f, barRect.Height() - shadowMargin - gradientWidth, barRect.Width(), barRect.Height());
     RSPoint bottomStartPoint;
     bottomStartPoint.SetX(0.0f);
     bottomStartPoint.SetY(barRect.Height() - shadowMargin - gradientWidth);
     RSPoint bottomEndPoint;
     bottomEndPoint.SetX(0.0f);
     bottomEndPoint.SetY(barRect.Height());
-    PaintGradientRect(canvas, gradientRect, backgroundColor, bottomStartPoint, bottomEndPoint, shadowMargin,
-        gradientWidth);
+    PaintGradientRect(
+        canvas, gradientRect, backgroundColor, bottomStartPoint, bottomEndPoint, shadowMargin, gradientWidth);
 }
 
 void TabBarPaintMethod::PaintGradientRect(RSCanvas& canvas, const RSRect& gradientRect, const Color& backgroundColor,
@@ -154,8 +152,7 @@ void TabBarPaintMethod::PaintGradientRect(RSCanvas& canvas, const RSRect& gradie
     std::vector<float> gradientPos { 0.0f, gradientWidth / (shadowMargin + gradientWidth), 1.0f };
     std::vector<RSColorQuad> gradientColors { startColor.GetValue(), endColor.GetValue(), endColor.GetValue() };
     brush.SetShaderEffect(
-        RSShaderEffect::CreateLinearGradient(
-            startPoint, endPoint, gradientColors, gradientPos, RSTileMode::CLAMP));
+        RSShaderEffect::CreateLinearGradient(startPoint, endPoint, gradientColors, gradientPos, RSTileMode::CLAMP));
     canvas.DetachPen().AttachBrush(brush);
     canvas.DrawRect(gradientRect);
     canvas.DetachBrush();

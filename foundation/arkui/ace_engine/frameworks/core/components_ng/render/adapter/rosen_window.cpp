@@ -156,10 +156,10 @@ void RosenWindow::RequestFrame()
                 LOGE("ArkUI request vsync,but no vsync was received within 3 seconds");
                 EventReport::SendVsyncException(VsyncExcepType::UI_VSYNC_TIMEOUT, windowId, instanceId, timeStamp);
             };
-            taskExecutor->PostDelayedTaskWithoutTraceId(task, TaskExecutor::TaskType::JS,
-                VSYNC_TASK_DELAY_MILLISECOND, "ArkUIVsyncTimeoutCheck");
+            taskExecutor->PostDelayedTaskWithoutTraceId(
+                task, TaskExecutor::TaskType::JS, VSYNC_TASK_DELAY_MILLISECOND, "ArkUIVsyncTimeoutCheck");
         }
-    #endif
+#endif
     }
     if (taskExecutor) {
         taskExecutor->PostDelayedTask(
@@ -271,9 +271,9 @@ void RosenWindow::OnVsync(uint64_t nanoTimestamp, uint32_t frameCount)
     Window::OnVsync(nanoTimestamp, frameCount);
     auto taskExecutor = taskExecutor_.Upgrade();
 #ifdef VSYNC_TIMEOUT_CHECK
-        if (taskExecutor) {
-            taskExecutor->RemoveTask(TaskExecutor::TaskType::JS, "ArkUIVsyncTimeoutCheck");
-        }
+    if (taskExecutor) {
+        taskExecutor->RemoveTask(TaskExecutor::TaskType::JS, "ArkUIVsyncTimeoutCheck");
+    }
 #endif
 }
 } // namespace OHOS::Ace::NG

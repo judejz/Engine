@@ -30,8 +30,8 @@ static int64_t CalculateOffset(int64_t offset, int64_t fPointer)
 }
 static int DoWriteRAF(char* buf, size_t len, int fd, int64_t offset)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> write_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> write_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (write_req == nullptr) {
         LOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -43,8 +43,8 @@ static int DoWriteRAF(char* buf, size_t len, int fd, int64_t offset)
 }
 static int DoReadRAF(char* buf, size_t len, int fd, int64_t offset)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> read_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> read_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (read_req == nullptr) {
         LOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -53,8 +53,8 @@ static int DoReadRAF(char* buf, size_t len, int fd, int64_t offset)
     int ret = uv_fs_read(nullptr, read_req.get(), fd, &iov, 1, offset, nullptr);
     return ret;
 }
-RandomAccessFileImpl::RandomAccessFileImpl(std::shared_ptr<
-        OHOS::FileManagement::ModuleFileIO::RandomAccessFileEntity> entity)
+RandomAccessFileImpl::RandomAccessFileImpl(
+    std::shared_ptr<OHOS::FileManagement::ModuleFileIO::RandomAccessFileEntity> entity)
 {
     entity_ = entity;
 }
@@ -82,8 +82,8 @@ void RandomAccessFileImpl::SetFilePointerSync(int64_t fp)
 }
 void RandomAccessFileImpl::CloseSync()
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> close_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> close_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!close_req) {
         LOGE("Failed to close file with ret: %{public}d", ENOMEM);
         return;
@@ -101,10 +101,10 @@ std::tuple<int32_t, int64_t> RandomAccessFileImpl::WriteSync(char* buf, size_t l
     int writeCode = DoWriteRAF(buf, len, entity_->fd.get()->GetFD(), newOffset);
     if (writeCode < 0) {
         LOGE("Failed to read file for %{public}d", writeCode);
-        return {GetErrorCode(-writeCode), 0};
+        return { GetErrorCode(-writeCode), 0 };
     }
     entity_->filePointer = newOffset + writeCode;
-    return {SUCCESS_CODE, writeCode};
+    return { SUCCESS_CODE, writeCode };
 }
 std::tuple<int32_t, int64_t> RandomAccessFileImpl::ReadSync(char* buf, size_t len, int64_t offset)
 {
@@ -112,9 +112,9 @@ std::tuple<int32_t, int64_t> RandomAccessFileImpl::ReadSync(char* buf, size_t le
     int readCode = DoReadRAF(buf, len, entity_->fd.get()->GetFD(), newOffset);
     if (readCode < 0) {
         LOGE("Failed to read file for %{public}d", readCode);
-        return {GetErrorCode(-readCode), 0};
+        return { GetErrorCode(-readCode), 0 };
     }
     entity_->filePointer = newOffset + readCode;
-    return {SUCCESS_CODE, readCode};
+    return { SUCCESS_CODE, readCode };
 }
-}
+} // namespace OHOS::CJSystemapi

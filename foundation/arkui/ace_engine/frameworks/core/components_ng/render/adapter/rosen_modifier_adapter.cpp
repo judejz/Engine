@@ -148,10 +148,8 @@ inline std::shared_ptr<RSPropertyBase> ConvertToRSProperty(const RefPtr<Property
         };
         castProp->SetUpCallbacks(getter, setter);
         if (castProp->GetUpdateCallback()) {
-            rsProp->SetUpdateCallback(
-                [cb = castProp->GetUpdateCallback()](const AnimatableArithmeticProxy& value) {
-                    cb(value.GetObject());
-                });
+            rsProp->SetUpdateCallback([cb = castProp->GetUpdateCallback()](
+                                          const AnimatableArithmeticProxy& value) { cb(value.GetObject()); });
         }
         return rsProp;
     }
@@ -272,8 +270,8 @@ Rosen::RSAnimationTimingProtocol OptionToTimingProtocol(const AnimationOption& o
 } // namespace
 
 template<>
-void NodeAnimatableProperty<float, AnimatablePropertyFloat>::AnimateWithVelocity(const AnimationOption& option,
-    float value, float velocity, const FinishCallback& finishCallback)
+void NodeAnimatableProperty<float, AnimatablePropertyFloat>::AnimateWithVelocity(
+    const AnimationOption& option, float value, float velocity, const FinishCallback& finishCallback)
 {
     const auto& timingProtocol = OptionToTimingProtocol(option);
     auto targetValue = std::make_shared<RSAnimatableProperty<float>>(value);

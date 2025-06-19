@@ -32,7 +32,7 @@ using namespace Media;
 
 constexpr uint32_t HEIF_IMAGE_NUM = 1;
 
-void HeifDecoder::SetSource(InputDataStream &sourceStream)
+void HeifDecoder::SetSource(InputDataStream& sourceStream)
 {
     heifDecoderInterface_ = HeifDecoderWrapper::CreateHeifDecoderInterface(sourceStream);
 }
@@ -45,7 +45,7 @@ void HeifDecoder::Reset()
     bytesPerPixel_ = 0;
 }
 
-uint32_t HeifDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info)
+uint32_t HeifDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info)
 {
     uint32_t ret = GetImageSize(index, info.size);
     if (ret != SUCCESS) {
@@ -73,7 +73,7 @@ uint32_t HeifDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions 
     return SUCCESS;
 }
 
-uint32_t HeifDecoder::Decode(uint32_t index, DecodeContext &context)
+uint32_t HeifDecoder::Decode(uint32_t index, DecodeContext& context)
 {
     if (heifDecoderInterface_ == nullptr) {
         IMAGE_LOGE("create heif interface object failed!");
@@ -92,7 +92,7 @@ uint32_t HeifDecoder::Decode(uint32_t index, DecodeContext &context)
     return heifDecoderInterface_->OnGetPixels(heifSize_, heifSize_.width * bytesPerPixel_, context);
 }
 
-uint32_t HeifDecoder::GetImageSize(uint32_t index, Size &size)
+uint32_t HeifDecoder::GetImageSize(uint32_t index, Size& size)
 {
     if (index >= HEIF_IMAGE_NUM) {
         IMAGE_LOGE("decode image out of range, index:%{public}u, range:%{public}d.", index, HEIF_IMAGE_NUM);
@@ -106,26 +106,25 @@ uint32_t HeifDecoder::GetImageSize(uint32_t index, Size &size)
 
     heifDecoderInterface_->GetHeifSize(size);
     if (size.width == 0 || size.height == 0) {
-        IMAGE_LOGE("get width and height fail, height:%{public}u, width:%{public}u.", size.height,
-            size.height);
+        IMAGE_LOGE("get width and height fail, height:%{public}u, width:%{public}u.", size.height, size.height);
         return ERR_IMAGE_GET_DATA_ABNORMAL;
     }
     return SUCCESS;
 }
 
-uint32_t HeifDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context)
+uint32_t HeifDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& context)
 {
     // currently not support increment decode
     return ERR_IMAGE_DATA_UNSUPPORT;
 }
-uint32_t HeifDecoder::GetTopLevelImageNum(uint32_t &num)
+uint32_t HeifDecoder::GetTopLevelImageNum(uint32_t& num)
 {
     // currently only supports single frame
     num = HEIF_IMAGE_NUM;
     return SUCCESS;
 }
 
-bool HeifDecoder::AllocHeapBuffer(DecodeContext &context)
+bool HeifDecoder::AllocHeapBuffer(DecodeContext& context)
 {
     if (context.pixelsBuffer.buffer == nullptr) {
         if (!IsHeifImageParaValid(heifSize_, bytesPerPixel_)) {
@@ -136,10 +135,10 @@ bool HeifDecoder::AllocHeapBuffer(DecodeContext &context)
         if (context.allocatorType == Media::AllocatorType::SHARE_MEM_ALLOC) {
             return AllocShareMem(context, byteCount);
         } else {
-            void *outputBuffer = malloc(byteCount);
+            void* outputBuffer = malloc(byteCount);
             if (outputBuffer == nullptr) {
-                IMAGE_LOGE("alloc output buffer size:[%{public}llu] error.",
-                    static_cast<unsigned long long>(byteCount));
+                IMAGE_LOGE(
+                    "alloc output buffer size:[%{public}llu] error.", static_cast<unsigned long long>(byteCount));
                 return false;
             }
             if (memset_s(outputBuffer, byteCount, 0, byteCount) != EOK) {
@@ -158,7 +157,7 @@ bool HeifDecoder::AllocHeapBuffer(DecodeContext &context)
     return true;
 }
 
-bool HeifDecoder::AllocShareMem(DecodeContext &context, uint64_t byteCount)
+bool HeifDecoder::AllocShareMem(DecodeContext& context, uint64_t byteCount)
 {
     uint32_t id = context.pixelmapUniqueId_;
     std::string name = "HEIF RawData, uniqueId: " + std::to_string(getpid()) + '_' + std::to_string(id);
@@ -177,7 +176,7 @@ bool HeifDecoder::AllocShareMem(DecodeContext &context, uint64_t byteCount)
         return false;
     }
     context.pixelsBuffer.buffer = ptr;
-    void *fdBuffer = new int32_t();
+    void* fdBuffer = new int32_t();
     if (fdBuffer == nullptr) {
         IMAGE_LOGE("new fdBuffer fail");
         ::munmap(ptr, byteCount);
@@ -185,7 +184,7 @@ bool HeifDecoder::AllocShareMem(DecodeContext &context, uint64_t byteCount)
         context.pixelsBuffer.buffer = nullptr;
         return false;
     }
-    *static_cast<int32_t *>(fdBuffer) = fd;
+    *static_cast<int32_t*>(fdBuffer) = fd;
     context.pixelsBuffer.context = fdBuffer;
     context.pixelsBuffer.bufferSize = byteCount;
     context.allocatorType = AllocatorType::SHARE_MEM_ALLOC;

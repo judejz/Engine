@@ -29,15 +29,11 @@ using namespace AudioStandard;
 
 namespace OHOS {
 namespace Media {
-SoundPoolSetPriorityFuzzer::SoundPoolSetPriorityFuzzer()
-{
-}
+SoundPoolSetPriorityFuzzer::SoundPoolSetPriorityFuzzer() {}
 
-SoundPoolSetPriorityFuzzer::~SoundPoolSetPriorityFuzzer()
-{
-}
+SoundPoolSetPriorityFuzzer::~SoundPoolSetPriorityFuzzer() {}
 
-bool SoundPoolSetPriorityFuzzer::FuzzSoundPoolSetPriority(uint8_t *data, size_t size)
+bool SoundPoolSetPriorityFuzzer::FuzzSoundPoolSetPriority(uint8_t* data, size_t size)
 {
     int maxStreams = 3;
     AudioStandard::AudioRendererInfo audioRenderInfo;
@@ -65,8 +61,8 @@ bool SoundPoolSetPriorityFuzzer::FuzzSoundPoolSetPriority(uint8_t *data, size_t 
     sleep(waitTime3);
 
     struct PlayParams playParameters;
-    playParameters.priority = *reinterpret_cast<int32_t *>(data);
-    int32_t priority = *reinterpret_cast<int32_t *>(data);
+    playParameters.priority = *reinterpret_cast<int32_t*>(data);
+    int32_t priority = *reinterpret_cast<int32_t*>(data);
     if (soundID > 0) {
         int32_t streamID = TestSoundPool::Play(soundID, playParameters);
         sleep(waitTime1);
@@ -74,7 +70,7 @@ bool SoundPoolSetPriorityFuzzer::FuzzSoundPoolSetPriority(uint8_t *data, size_t 
             TestSoundPool::SetPriority(streamID, priority);
             sleep(waitTime1);
         }
-        int32_t streamId = *reinterpret_cast<int32_t *>(data);
+        int32_t streamId = *reinterpret_cast<int32_t*>(data);
         TestSoundPool::SetPriority(streamId, priority);
         sleep(waitTime1);
     } else {
@@ -85,7 +81,7 @@ bool SoundPoolSetPriorityFuzzer::FuzzSoundPoolSetPriority(uint8_t *data, size_t 
 }
 } // namespace Media
 
-bool FuzzTestSoundPoolSetPriority(uint8_t *data, size_t size)
+bool FuzzTestSoundPoolSetPriority(uint8_t* data, size_t size)
 {
     auto soundPool_ = std::make_unique<SoundPoolSetPriorityFuzzer>();
     return soundPool_->FuzzSoundPoolSetPriority(data, size);
@@ -93,7 +89,7 @@ bool FuzzTestSoundPoolSetPriority(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     FuzzTestSoundPoolSetPriority(data, size);

@@ -26,17 +26,17 @@ using namespace std;
 namespace OHOS {
 namespace ConcurrentTask {
 namespace {
-    const std::string XML_TAG_QOS_CONFIG = "qosconfig";
-    const std::string XML_TAG_QOS_AUTH = "auth";
-    const std::string XML_TAG_UIDLIST = "uidlist";
-    const std::string XML_TAG_UID = "uid";
-    const std::string XML_TAG_BUNDLENAMELIST = "bundlenamelist";
-    const std::string XML_TAG_BUNDLENAME = "bundlename";
-    const std::string XML_TAG_POWER_MODE = "powermode";
-    const std::string XML_TAG_SWITCH = "switch";
-    const std::string XML_TAG_FPS = "fps";
-    const std::string XML_TAG_DEGRADATION_FPS = "degradationfps";
-}
+const std::string XML_TAG_QOS_CONFIG = "qosconfig";
+const std::string XML_TAG_QOS_AUTH = "auth";
+const std::string XML_TAG_UIDLIST = "uidlist";
+const std::string XML_TAG_UID = "uid";
+const std::string XML_TAG_BUNDLENAMELIST = "bundlenamelist";
+const std::string XML_TAG_BUNDLENAME = "bundlename";
+const std::string XML_TAG_POWER_MODE = "powermode";
+const std::string XML_TAG_SWITCH = "switch";
+const std::string XML_TAG_FPS = "fps";
+const std::string XML_TAG_DEGRADATION_FPS = "degradationfps";
+} // namespace
 
 bool ConfigReader::IsValidNode(const xmlNode* currNode)
 {
@@ -58,7 +58,7 @@ bool ConfigReader::FillinUidInfo(const xmlNode* currNode)
     xmlNodePtr currNodePtr = currNode->xmlChildrenNode;
     for (; currNodePtr; currNodePtr = currNodePtr->next) {
         if (xmlStrcmp(currNodePtr->name, reinterpret_cast<const xmlChar*>(XML_TAG_UID.c_str())) == 0) {
-            xmlChar *attrValue = xmlGetProp(currNodePtr, reinterpret_cast<const xmlChar*>(XML_TAG_UID.c_str()));
+            xmlChar* attrValue = xmlGetProp(currNodePtr, reinterpret_cast<const xmlChar*>(XML_TAG_UID.c_str()));
             if (!attrValue) {
                 CONCUR_LOGE("FillinUidInfo:: uid null!");
                 return false;
@@ -80,7 +80,7 @@ bool ConfigReader::FillinBundleNameInfo(const xmlNode* currNode)
     xmlNodePtr currNodePtr = currNode->xmlChildrenNode;
     for (; currNodePtr; currNodePtr = currNodePtr->next) {
         if (xmlStrcmp(currNodePtr->name, reinterpret_cast<const xmlChar*>(XML_TAG_BUNDLENAME.c_str())) == 0) {
-            xmlChar *attrValue = xmlGetProp(currNodePtr, reinterpret_cast<const xmlChar*>(XML_TAG_BUNDLENAME.c_str()));
+            xmlChar* attrValue = xmlGetProp(currNodePtr, reinterpret_cast<const xmlChar*>(XML_TAG_BUNDLENAME.c_str()));
             if (!attrValue) {
                 CONCUR_LOGE("FillinBundleNameInfo:: bundleName null!");
                 return false;
@@ -138,8 +138,8 @@ void ConfigReader::ParsePowerMode(const xmlNode* currNode)
         }
 
         if (xmlStrcmp(currNodePtr->name, reinterpret_cast<const xmlChar*>(XML_TAG_DEGRADATION_FPS.c_str())) == 0) {
-            char* fpsValue = reinterpret_cast<char*>(xmlGetProp(currNodePtr,
-                reinterpret_cast<const xmlChar*>(XML_TAG_FPS.c_str())));
+            char* fpsValue =
+                reinterpret_cast<char*>(xmlGetProp(currNodePtr, reinterpret_cast<const xmlChar*>(XML_TAG_FPS.c_str())));
             char* deFpsValue = reinterpret_cast<char*>(xmlNodeGetContent(currNode));
             if (!fpsValue || !deFpsValue) {
                 CONCUR_LOGE("ParsePowerMode:: fps is null!");
@@ -159,8 +159,8 @@ void ConfigReader::ParsePowerMode(const xmlNode* currNode)
 bool ConfigReader::LoadFromConfigFile(const std::string& configFile)
 {
     // skip the empty string, else you will get empty node
-    xmlDocPtr xmlDocPtr = xmlReadFile(configFile.c_str(), nullptr,
-        XML_PARSE_NOBLANKS | XML_PARSE_NOERROR | XML_PARSE_NOWARNING);
+    xmlDocPtr xmlDocPtr =
+        xmlReadFile(configFile.c_str(), nullptr, XML_PARSE_NOBLANKS | XML_PARSE_NOERROR | XML_PARSE_NOWARNING);
     if (!xmlDocPtr) {
         CONCUR_LOGE("LoadFromConfigFile:: xmlReadFile error!");
         return false;
@@ -196,9 +196,9 @@ void ConfigReader::GetRealConfigPath(const char* configName, std::string& config
         CONCUR_LOGE("GetRealConfigPath:: configName is nullptr!");
         return;
     }
-    char buf[PATH_MAX] = {0};
+    char buf[PATH_MAX] = { 0 };
     char* configFilePath = GetOneCfgFile(configName, buf, PATH_MAX);
-    char tmpPath[PATH_MAX] = {0};
+    char tmpPath[PATH_MAX] = { 0 };
     if (!configFilePath || strlen(configFilePath) == 0 || strlen(configFilePath) > PATH_MAX ||
         !realpath(configFilePath, tmpPath)) {
         CONCUR_LOGE("GetRealConfigPath:: get config file path error!");
@@ -245,7 +245,7 @@ bool ConfigReader::IsValidFps(const std::string& fps)
     return false;
 }
 
-bool  ConfigReader::IsPositiveInt(const std::string& intStr)
+bool ConfigReader::IsPositiveInt(const std::string& intStr)
 {
     int num = 0;
     try {
@@ -273,5 +273,5 @@ void ConfigReader::ConfigHilog()
         }
     }
 }
-}
-}
+} // namespace ConcurrentTask
+} // namespace OHOS

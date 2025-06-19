@@ -78,18 +78,15 @@ void Typography::Paint(Canvas* canvas, double x, double y)
     typography_->Paint(canvas, x, y);
 }
 
-std::vector<TypographyProperties::TextBox> Typography::GetRectsForRange(
-    size_t start,
-    size_t end,
-    TypographyProperties::RectHeightStyle heightStyle,
-    TypographyProperties::RectWidthStyle widthStyle)
+std::vector<TypographyProperties::TextBox> Typography::GetRectsForRange(size_t start, size_t end,
+    TypographyProperties::RectHeightStyle heightStyle, TypographyProperties::RectWidthStyle widthStyle)
 {
     return typography_->GetRectsForRange(start, end, heightStyle, widthStyle);
 }
 
 std::vector<TypographyProperties::TextBox> Typography::GetRectsForPlaceholders()
 {
-    return  typography_->GetRectsForPlaceholders();
+    return typography_->GetRectsForPlaceholders();
 }
 
 TypographyProperties::PositionAndAffinity Typography::GetGlyphPositionAtCoordinate(double dx, double dy)

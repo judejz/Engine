@@ -46,7 +46,7 @@ public:
     static OH_Rdb_Config config_;
 };
 
-OH_Rdb_Store *predicatesTestRdbStore_;
+OH_Rdb_Store* predicatesTestRdbStore_;
 OH_Rdb_Config RdbNativePredicatesTest::config_ = { 0 };
 void RdbNativePredicatesTest::SetUpTestCase(void)
 {
@@ -61,7 +61,7 @@ void RdbNativePredicatesTest::SetUpTestCase(void)
                             "data3 FLOAT, data4 BLOB, data5 TEXT);";
     errCode = OH_Rdb_Execute(predicatesTestRdbStore_, createTableSql);
 
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putInt64(valueBucket, "id", 1);
     valueBucket->putText(valueBucket, "data1", "zhangSan");
     valueBucket->putInt64(valueBucket, "data2", 12800);
@@ -104,13 +104,9 @@ void RdbNativePredicatesTest::TearDownTestCase(void)
     OH_Rdb_DeleteStore(&config_);
 }
 
-void RdbNativePredicatesTest::SetUp(void)
-{
-}
+void RdbNativePredicatesTest::SetUp(void) {}
 
-void RdbNativePredicatesTest::TearDown(void)
-{
-}
+void RdbNativePredicatesTest::TearDown(void) {}
 
 /**
  * @tc.name: RDB_Native_predicates_test_001
@@ -120,17 +116,17 @@ void RdbNativePredicatesTest::TearDown(void)
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_001, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
     uint32_t count = 1;
-    const char *data1Value = "zhangSan";
+    const char* data1Value = "zhangSan";
     valueObject->putText(valueObject, data1Value);
     predicates->beginWrap(predicates)->equalTo(predicates, "data1", valueObject)->orOperate(predicates);
     double data3Value = 200.1;
     valueObject->putDouble(valueObject, &data3Value, count);
     predicates->equalTo(predicates, "data3", valueObject)->endWrap(predicates);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -149,14 +145,14 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_001, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_002, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data1Value = "zhangSan";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data1Value = "zhangSan";
     valueObject->putText(valueObject, data1Value);
     predicates->notEqualTo(predicates, "data1", valueObject);
     EXPECT_EQ(errCode, 0);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -175,13 +171,13 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_002, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_003, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data5Value = "ABCDEFG";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data5Value = "ABCDEFG";
     valueObject->putText(valueObject, data5Value);
     predicates->greaterThan(predicates, "data5", valueObject);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -236,13 +232,13 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_003, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_004, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data5Value = "ABCDEFG";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data5Value = "ABCDEFG";
     valueObject->putText(valueObject, data5Value);
     predicates->greaterThanOrEqualTo(predicates, "data5", valueObject);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -261,13 +257,13 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_004, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_005, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data5Value = "ABCDEFG";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data5Value = "ABCDEFG";
     valueObject->putText(valueObject, data5Value);
     predicates->lessThan(predicates, "data5", valueObject);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -286,13 +282,13 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_005, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_006, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data5Value = "ABCDEFG";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data5Value = "ABCDEFG";
     valueObject->putText(valueObject, data5Value);
     predicates->lessThanOrEqualTo(predicates, "data5", valueObject);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -311,10 +307,10 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_006, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_007, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
     predicates->isNull(predicates, "data4");
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -332,10 +328,10 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_007, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_008, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
     predicates->isNotNull(predicates, "data4");
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -353,8 +349,8 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_008, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_009, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
     int64_t data2Value[] = { 12000, 13000 };
     uint32_t len = sizeof(data2Value) / sizeof(data2Value[0]);
     valueObject->putInt64(valueObject, data2Value, len);
@@ -364,7 +360,7 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_009, TestSize.Level
     valueObject->putDouble(valueObject, data3Value, len);
     predicates->between(predicates, "data3", valueObject);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -383,14 +379,14 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_009, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_010, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
     int64_t data2Value[] = { 12000, 13000 };
     int len = sizeof(data2Value) / sizeof(data2Value[0]);
     valueObject->putInt64(valueObject, data2Value, len);
     predicates->notBetween(predicates, "data2", valueObject);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -409,13 +405,13 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_010, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_011, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
     predicates->orderBy(predicates, "data2", OH_OrderType::ASC);
     predicates->limit(predicates, 1);
     predicates->offset(predicates, 1);
     predicates->distinct(predicates);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -441,14 +437,14 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_011, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_012, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data1Value[] = { "zhangSan", "liSi" };
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data1Value[] = { "zhangSan", "liSi" };
     int len = sizeof(data1Value) / sizeof(data1Value[0]);
     valueObject->putTexts(valueObject, data1Value, len);
     predicates->in(predicates, "data1", valueObject);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -467,14 +463,14 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_012, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_013, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data1Value[] = { "zhangSan", "liSi" };
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data1Value[] = { "zhangSan", "liSi" };
     int len = sizeof(data1Value) / sizeof(data1Value[0]);
     valueObject->putTexts(valueObject, data1Value, len);
     predicates->notIn(predicates, "data1", valueObject);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -493,16 +489,16 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_013, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_014, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data5Value = "ABCD%";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data5Value = "ABCD%";
     valueObject->putText(valueObject, data5Value);
     predicates->like(predicates, "data5", valueObject);
-    const char *data2Value = "%800";
+    const char* data2Value = "%800";
     valueObject->putText(valueObject, data2Value);
     predicates->like(predicates, "data2", valueObject);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -521,12 +517,12 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_014, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_015, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
-    const char *columnNames[] = { "data1", "data2" };
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
+    const char* columnNames[] = { "data1", "data2" };
     int len = sizeof(columnNames) / sizeof(columnNames[0]);
     predicates->groupBy(predicates, columnNames, len);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -544,9 +540,9 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_015, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_016, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data1Value = "zhangSan";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data1Value = "zhangSan";
     valueObject->putText(valueObject, data1Value);
     predicates->equalTo(predicates, "data1", valueObject);
     predicates->andOperate(predicates);
@@ -554,7 +550,7 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_016, TestSize.Level
     valueObject->putDouble(valueObject, &data3Value, 1);
     predicates->equalTo(predicates, "data3", valueObject);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -573,13 +569,13 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_016, TestSize.Level
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_017, TestSize.Level1)
 {
     int errCode = 0;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data1Value = "zhangSan";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data1Value = "zhangSan";
     valueObject->putText(valueObject, data1Value);
     predicates->equalTo(predicates, "data1", valueObject);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
     int rowCount = 0;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -604,11 +600,11 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_017, TestSize.Level
  */
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_018, TestSize.Level1)
 {
-    char *table = NULL;
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates(table);
+    char* table = NULL;
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates(table);
     EXPECT_EQ(predicates, NULL);
 
-    OH_Cursor *cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(predicatesTestRdbStore_, predicates, NULL, 0);
     EXPECT_EQ(cursor, NULL);
 }
 
@@ -619,11 +615,11 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_018, TestSize.Level
  */
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_019, TestSize.Level1)
 {
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
     EXPECT_NE(predicates, NULL);
 
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data1Value = "zhangSan";
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data1Value = "zhangSan";
     valueObject->putText(valueObject, data1Value);
     predicates->equalTo(nullptr, "data1", valueObject);
     predicates->equalTo(predicates, nullptr, valueObject);
@@ -643,7 +639,7 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_019, TestSize.Level
     predicates->isNotNull(nullptr, "data4");
     predicates->isNotNull(predicates, nullptr);
 
-    const char *data5ValueLike = "ABCD%";
+    const char* data5ValueLike = "ABCD%";
     valueObject->putText(valueObject, data5ValueLike);
     predicates->like(nullptr, "data5", valueObject);
     predicates->like(predicates, nullptr, valueObject);
@@ -675,14 +671,14 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_019, TestSize.Level
  */
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_020, TestSize.Level1)
 {
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("test");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("test");
     EXPECT_NE(predicates, NULL);
 
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data1Value = "zhangSan";
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data1Value = "zhangSan";
     valueObject->putText(valueObject, data1Value);
 
-    const char *data5Value = "ABCDEFG";
+    const char* data5Value = "ABCDEFG";
     valueObject->putText(valueObject, data5Value);
     predicates->greaterThan(nullptr, "data5", valueObject);
     predicates->greaterThan(predicates, nullptr, valueObject);
@@ -704,13 +700,13 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_020, TestSize.Level
     predicates->limit(nullptr, 1);
     predicates->offset(nullptr, 1);
 
-    const char *columnNames[] = { "data1", "data2" };
+    const char* columnNames[] = { "data1", "data2" };
     uint32_t len = sizeof(columnNames) / sizeof(columnNames[0]);
     predicates->groupBy(nullptr, columnNames, len);
     predicates->groupBy(predicates, nullptr, len);
     predicates->groupBy(predicates, columnNames, 0);
 
-    const char *data1ValueIn[] = { "zhangSan", "liSi" };
+    const char* data1ValueIn[] = { "zhangSan", "liSi" };
     len = sizeof(data1ValueIn) / sizeof(data1ValueIn[0]);
     valueObject->putTexts(valueObject, data1ValueIn, len);
     predicates->in(nullptr, "data1", valueObject);
@@ -734,7 +730,7 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_020, TestSize.Level
  */
 HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_021, TestSize.Level1)
 {
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
     int64_t data2Value[] = { 12000, 13000 };
     uint32_t len = sizeof(data2Value) / sizeof(data2Value[0]);
     int errCode = valueObject->putInt64(nullptr, data2Value, len);
@@ -753,11 +749,11 @@ HWTEST_F(RdbNativePredicatesTest, RDB_Native_predicates_test_021, TestSize.Level
     errCode = valueObject->putDouble(valueObject, &data3Value, 0);
     EXPECT_EQ(errCode, OH_Rdb_ErrCode::RDB_E_INVALID_ARGS);
 
-    const char *data1Value = "zhangSan";
+    const char* data1Value = "zhangSan";
     valueObject->putText(nullptr, data1Value);
     valueObject->putText(valueObject, nullptr);
 
-    const char *data1ValueTexts[] = { "zhangSan", "liSi" };
+    const char* data1ValueTexts[] = { "zhangSan", "liSi" };
     len = sizeof(data1ValueTexts) / sizeof(data1ValueTexts[0]);
     errCode = valueObject->putTexts(nullptr, data1ValueTexts, len);
     EXPECT_EQ(errCode, OH_Rdb_ErrCode::RDB_E_INVALID_ARGS);

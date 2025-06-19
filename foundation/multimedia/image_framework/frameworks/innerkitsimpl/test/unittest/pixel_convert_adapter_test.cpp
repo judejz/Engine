@@ -52,7 +52,7 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest001, TestSize.Level3)
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
     uint32_t bufferSize = rowDataSize * 3;
-    void *srcPixels = malloc(bufferSize);
+    void* srcPixels = malloc(bufferSize);
     EXPECT_NE(srcPixels, nullptr);
 
     PixelMap pixelMap1;
@@ -65,14 +65,14 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest001, TestSize.Level3)
     dstInfo.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(dstInfo);
     uint32_t bufferSize1 = rowDataSize1 * 3;
-    void *dstPixels = malloc(bufferSize1);
+    void* dstPixels = malloc(bufferSize1);
     EXPECT_NE(dstPixels, nullptr);
 
     Position dstPos;
     dstPos.x = 0;
     dstPos.y = 0;
-    bool ret = PixelConvertAdapter::WritePixelsConvert(srcPixels,
-        srcRowBytes, info, dstPixels, dstPos, dstRowBytes, dstInfo);
+    bool ret =
+        PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, info, dstPixels, dstPos, dstRowBytes, dstInfo);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "PixelConvertAdapterTest: PixelConvertAdapterTest001 end";
 }
@@ -85,17 +85,17 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest001, TestSize.Level3)
 HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelConvertAdapterTest: PixelConvertAdapterTest002 start";
-    void *srcPixels = nullptr;
+    void* srcPixels = nullptr;
     uint32_t srcRowBytes = 1;
     ImageInfo srcInfo;
-    void *dstPixels = nullptr;
+    void* dstPixels = nullptr;
     Position dstPos;
     dstPos.x = 0;
     dstPos.y = 0;
     uint32_t dstRowBytes = 1;
     ImageInfo dstInfo;
-    bool ret = PixelConvertAdapter::WritePixelsConvert(srcPixels,
-        srcRowBytes, srcInfo, dstPixels, dstPos, dstRowBytes, dstInfo);
+    bool ret = PixelConvertAdapter::WritePixelsConvert(
+        srcPixels, srcRowBytes, srcInfo, dstPixels, dstPos, dstRowBytes, dstInfo);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "PixelConvertAdapterTest: PixelConvertAdapterTest002 end";
 }
@@ -118,7 +118,7 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest003, TestSize.Level3)
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
     uint32_t bufferSize = rowDataSize * 3;
-    void *srcPixels = malloc(bufferSize);
+    void* srcPixels = malloc(bufferSize);
     EXPECT_NE(srcPixels, nullptr);
 
     PixelMap pixelMap1;
@@ -131,14 +131,14 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest003, TestSize.Level3)
     dstInfo.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(dstInfo);
     uint32_t bufferSize1 = rowDataSize1 * 3;
-    void *dstPixels = malloc(bufferSize1);
+    void* dstPixels = malloc(bufferSize1);
     EXPECT_NE(dstPixels, nullptr);
 
     Position dstPos;
     dstPos.x = 0;
     dstPos.y = 0;
-    bool ret = PixelConvertAdapter::ReadPixelsConvert(srcPixels,
-        dstPos, srcRowBytes, info, dstPixels, dstRowBytes, dstInfo);
+    bool ret =
+        PixelConvertAdapter::ReadPixelsConvert(srcPixels, dstPos, srcRowBytes, info, dstPixels, dstRowBytes, dstInfo);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "PixelConvertAdapterTest: PixelConvertAdapterTest003 end";
 }
@@ -151,21 +151,21 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest003, TestSize.Level3)
 HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelConvertAdapterTest: PixelConvertAdapterTest004 start";
-    void *srcPixels = nullptr;
+    void* srcPixels = nullptr;
     uint32_t srcRowBytes = 1;
     ImageInfo srcInfo;
     srcInfo.size.width = 3;
     srcInfo.size.height = 3;
     srcInfo.pixelFormat = PixelFormat::RGB_565;
     srcInfo.colorSpace = ColorSpace::SRGB;
-    void *dstPixels = nullptr;
+    void* dstPixels = nullptr;
     Position dstPos;
     dstPos.x = 0;
     dstPos.y = 0;
     uint32_t dstRowBytes = 1;
     ImageInfo dstInfo;
-    bool ret = PixelConvertAdapter::ReadPixelsConvert(srcPixels,
-        dstPos, srcRowBytes, srcInfo, dstPixels, dstRowBytes, dstInfo);
+    bool ret = PixelConvertAdapter::ReadPixelsConvert(
+        srcPixels, dstPos, srcRowBytes, srcInfo, dstPixels, dstRowBytes, dstInfo);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "PixelConvertAdapterTest: PixelConvertAdapterTest004 end";
 }
@@ -188,7 +188,7 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest005, TestSize.Level3)
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
     uint32_t bufferSize = rowDataSize * 3;
-    void *srcPixels = malloc(bufferSize);
+    void* srcPixels = malloc(bufferSize);
     EXPECT_NE(srcPixels, nullptr);
     uint32_t color = 0;
     bool ret = PixelConvertAdapter::EraseBitmap(srcPixels, srcRowBytes, info, color);
@@ -212,7 +212,7 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest006, TestSize.Level3)
     info.pixelFormat = PixelFormat::RGB_565;
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
-    void *srcPixels = nullptr;
+    void* srcPixels = nullptr;
     uint32_t color = 0;
     bool ret = PixelConvertAdapter::EraseBitmap(srcPixels, srcRowBytes, info, color);
     ASSERT_EQ(ret, false);
@@ -237,7 +237,7 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest007, TestSize.Level3)
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
     uint32_t bufferSize = rowDataSize * 3;
-    void *srcPixels = malloc(bufferSize);
+    void* srcPixels = malloc(bufferSize);
     EXPECT_NE(srcPixels, nullptr);
 
     PixelMap pixelMap1;
@@ -250,14 +250,14 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest007, TestSize.Level3)
     dstInfo.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(dstInfo);
     uint32_t bufferSize1 = rowDataSize1 * 3;
-    void *dstPixels = malloc(bufferSize1);
+    void* dstPixels = malloc(bufferSize1);
     EXPECT_NE(dstPixels, nullptr);
 
     Position dstPos;
     dstPos.x = 0;
     dstPos.y = 0;
-    bool ret = PixelConvertAdapter::WritePixelsConvert(srcPixels,
-        srcRowBytes, info, dstPixels, dstPos, dstRowBytes, dstInfo);
+    bool ret =
+        PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, info, dstPixels, dstPos, dstRowBytes, dstInfo);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "PixelConvertAdapterTest: PixelConvertAdapterTest007 end";
 }
@@ -280,7 +280,7 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest008, TestSize.Level3)
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
     uint32_t bufferSize = rowDataSize * 3;
-    void *srcPixels = malloc(bufferSize);
+    void* srcPixels = malloc(bufferSize);
     EXPECT_NE(srcPixels, nullptr);
 
     PixelMap pixelMap1;
@@ -293,14 +293,14 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest008, TestSize.Level3)
     dstInfo.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(dstInfo);
     uint32_t bufferSize1 = rowDataSize1 * 3;
-    void *dstPixels = malloc(bufferSize1);
+    void* dstPixels = malloc(bufferSize1);
     EXPECT_NE(dstPixels, nullptr);
 
     Position dstPos;
     dstPos.x = 0;
     dstPos.y = 0;
-    bool ret = PixelConvertAdapter::WritePixelsConvert(srcPixels,
-        srcRowBytes, info, dstPixels, dstPos, dstRowBytes, dstInfo);
+    bool ret =
+        PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, info, dstPixels, dstPos, dstRowBytes, dstInfo);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "PixelConvertAdapterTest: PixelConvertAdapterTest008 end";
 }
@@ -323,7 +323,7 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest009, TestSize.Level3)
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
     uint32_t bufferSize = rowDataSize * 3;
-    void *srcPixels = malloc(bufferSize);
+    void* srcPixels = malloc(bufferSize);
     EXPECT_NE(srcPixels, nullptr);
 
     PixelMap pixelMap1;
@@ -336,14 +336,14 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest009, TestSize.Level3)
     dstInfo.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(dstInfo);
     uint32_t bufferSize1 = rowDataSize1 * 3;
-    void *dstPixels = malloc(bufferSize1);
+    void* dstPixels = malloc(bufferSize1);
     EXPECT_NE(dstPixels, nullptr);
 
     Position dstPos;
     dstPos.x = 0;
     dstPos.y = 0;
-    bool ret = PixelConvertAdapter::WritePixelsConvert(srcPixels,
-        srcRowBytes, info, dstPixels, dstPos, dstRowBytes, dstInfo);
+    bool ret =
+        PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, info, dstPixels, dstPos, dstRowBytes, dstInfo);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "PixelConvertAdapterTest: PixelConvertAdapterTest009 end";
 }
@@ -366,7 +366,7 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest0010, TestSize.Level3)
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
     uint32_t bufferSize = rowDataSize * 3;
-    void *srcPixels = malloc(bufferSize);
+    void* srcPixels = malloc(bufferSize);
     EXPECT_NE(srcPixels, nullptr);
 
     PixelMap pixelMap1;
@@ -379,17 +379,16 @@ HWTEST_F(PixelConvertAdapterTest, PixelConvertAdapterTest0010, TestSize.Level3)
     dstInfo.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(dstInfo);
     uint32_t bufferSize1 = rowDataSize1 * 3;
-    void *dstPixels = malloc(bufferSize1);
+    void* dstPixels = malloc(bufferSize1);
     EXPECT_NE(dstPixels, nullptr);
 
     Position dstPos;
     dstPos.x = 0;
     dstPos.y = 0;
-    bool ret = PixelConvertAdapter::WritePixelsConvert(srcPixels,
-        srcRowBytes, info, dstPixels, dstPos, dstRowBytes, dstInfo);
+    bool ret =
+        PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, info, dstPixels, dstPos, dstRowBytes, dstInfo);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "PixelConvertAdapterTest: PixelConvertAdapterTest0010 end";
 }
-}
-}
-
+} // namespace Multimedia
+} // namespace OHOS

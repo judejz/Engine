@@ -28,32 +28,29 @@ using namespace std;
 using namespace DistributedDB;
 using namespace DistributedDBDataGenerator;
 namespace DistributeddbNbCursor {
-KvStoreNbDelegate *g_nbCursorDelegate = nullptr;
-KvStoreDelegateManager *g_manager = nullptr;
+KvStoreNbDelegate* g_nbCursorDelegate = nullptr;
+KvStoreDelegateManager* g_manager = nullptr;
 class DistributeddbNbCursorTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
-void DistributeddbNbCursorTest::SetUpTestCase(void)
-{
-}
+void DistributeddbNbCursorTest::SetUpTestCase(void) {}
 
-void DistributeddbNbCursorTest::TearDownTestCase(void)
-{
-}
+void DistributeddbNbCursorTest::TearDownTestCase(void) {}
 
 void DistributeddbNbCursorTest::SetUp(void)
 {
     RemoveDir(DistributedDBConstant::NB_DIRECTOR);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
@@ -787,4 +784,4 @@ HWTEST_F(DistributeddbNbCursorTest, CacheRowIdTest027, TestSize.Level2)
     // test with RESULT_SET_CACHE_MODE = CACHE_ENTRY_ID_ONLY.
     DistributeddbNbCursorTestcase::ResultSetDb027(true);
 }
-}
+} // namespace DistributeddbNbCursor

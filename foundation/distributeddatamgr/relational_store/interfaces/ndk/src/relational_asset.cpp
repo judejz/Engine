@@ -22,7 +22,7 @@
 
 using namespace OHOS::RdbNdk;
 constexpr int ASSET_TRANSFORM_BASE = 10;
-int OH_Data_Asset_SetName(Data_Asset *asset, const char *name)
+int OH_Data_Asset_SetName(Data_Asset* asset, const char* name)
 {
     if (asset == nullptr || name == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -31,7 +31,7 @@ int OH_Data_Asset_SetName(Data_Asset *asset, const char *name)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int OH_Data_Asset_SetUri(Data_Asset *asset, const char *uri)
+int OH_Data_Asset_SetUri(Data_Asset* asset, const char* uri)
 {
     if (asset == nullptr || uri == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -41,7 +41,7 @@ int OH_Data_Asset_SetUri(Data_Asset *asset, const char *uri)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int OH_Data_Asset_SetPath(Data_Asset *asset, const char *path)
+int OH_Data_Asset_SetPath(Data_Asset* asset, const char* path)
 {
     if (asset == nullptr || path == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -51,7 +51,7 @@ int OH_Data_Asset_SetPath(Data_Asset *asset, const char *path)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int OH_Data_Asset_SetCreateTime(Data_Asset *asset, int64_t createTime)
+int OH_Data_Asset_SetCreateTime(Data_Asset* asset, int64_t createTime)
 {
     if (asset == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -61,7 +61,7 @@ int OH_Data_Asset_SetCreateTime(Data_Asset *asset, int64_t createTime)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int OH_Data_Asset_SetModifyTime(Data_Asset *asset, int64_t modifyTime)
+int OH_Data_Asset_SetModifyTime(Data_Asset* asset, int64_t modifyTime)
 {
     if (asset == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -71,7 +71,7 @@ int OH_Data_Asset_SetModifyTime(Data_Asset *asset, int64_t modifyTime)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int OH_Data_Asset_SetSize(Data_Asset *asset, size_t size)
+int OH_Data_Asset_SetSize(Data_Asset* asset, size_t size)
 {
     if (asset == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -81,7 +81,7 @@ int OH_Data_Asset_SetSize(Data_Asset *asset, size_t size)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int OH_Data_Asset_SetStatus(Data_Asset *asset, Data_AssetStatus status)
+int OH_Data_Asset_SetStatus(Data_Asset* asset, Data_AssetStatus status)
 {
     if (asset == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -91,7 +91,7 @@ int OH_Data_Asset_SetStatus(Data_Asset *asset, Data_AssetStatus status)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int OH_Data_Asset_GetName(Data_Asset *asset, char *name, size_t *length)
+int OH_Data_Asset_GetName(Data_Asset* asset, char* name, size_t* length)
 {
     if (asset == nullptr) {
         LOG_ERROR("Asset get name error: asset is NULL ? %{public}d.", (asset == nullptr));
@@ -111,7 +111,7 @@ int OH_Data_Asset_GetName(Data_Asset *asset, char *name, size_t *length)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int OH_Data_Asset_GetUri(Data_Asset *asset, char *uri, size_t *length)
+int OH_Data_Asset_GetUri(Data_Asset* asset, char* uri, size_t* length)
 {
     if (asset == nullptr) {
         LOG_ERROR("Asset get uri error: asset is NULL ? %{public}d.", (asset == nullptr));
@@ -132,7 +132,7 @@ int OH_Data_Asset_GetUri(Data_Asset *asset, char *uri, size_t *length)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int OH_Data_Asset_GetPath(Data_Asset *asset, char *path, size_t *length)
+int OH_Data_Asset_GetPath(Data_Asset* asset, char* path, size_t* length)
 {
     if (asset == nullptr) {
         LOG_ERROR("Asset get path error: asset is NULL ? %{public}d.", (asset == nullptr));
@@ -152,12 +152,12 @@ int OH_Data_Asset_GetPath(Data_Asset *asset, char *path, size_t *length)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int OH_Data_Asset_GetCreateTime(Data_Asset *asset, int64_t *createTime)
+int OH_Data_Asset_GetCreateTime(Data_Asset* asset, int64_t* createTime)
 {
     if (asset == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
     }
-    char *endPtr;
+    char* endPtr;
     *createTime = strtol(asset->asset_.createTime.c_str(), &endPtr, ASSET_TRANSFORM_BASE);
     if (*endPtr != '\0') {
         LOG_ERROR("GetCreateTime failed.");
@@ -166,12 +166,12 @@ int OH_Data_Asset_GetCreateTime(Data_Asset *asset, int64_t *createTime)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int OH_Data_Asset_GetModifyTime(Data_Asset *asset, int64_t *modifyTime)
+int OH_Data_Asset_GetModifyTime(Data_Asset* asset, int64_t* modifyTime)
 {
     if (asset == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
     }
-    char *endPtr;
+    char* endPtr;
     *modifyTime = strtol(asset->asset_.modifyTime.c_str(), &endPtr, ASSET_TRANSFORM_BASE);
     if (*endPtr != '\0') {
         LOG_ERROR("GetModifyTime failed.");
@@ -180,12 +180,12 @@ int OH_Data_Asset_GetModifyTime(Data_Asset *asset, int64_t *modifyTime)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int OH_Data_Asset_GetSize(Data_Asset *asset, size_t *size)
+int OH_Data_Asset_GetSize(Data_Asset* asset, size_t* size)
 {
     if (asset == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
     }
-    char *endPtr;
+    char* endPtr;
     *size = strtol(asset->asset_.size.c_str(), &endPtr, ASSET_TRANSFORM_BASE);
     if (*endPtr != '\0') {
         LOG_ERROR("GetModifyTime failed.");
@@ -194,7 +194,7 @@ int OH_Data_Asset_GetSize(Data_Asset *asset, size_t *size)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int OH_Data_Asset_GetStatus(Data_Asset *asset, Data_AssetStatus *status)
+int OH_Data_Asset_GetStatus(Data_Asset* asset, Data_AssetStatus* status)
 {
     if (asset == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -203,28 +203,28 @@ int OH_Data_Asset_GetStatus(Data_Asset *asset, Data_AssetStatus *status)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-Data_Asset *OH_Data_Asset_CreateOne()
+Data_Asset* OH_Data_Asset_CreateOne()
 {
     return new (std::nothrow) Data_Asset();
 }
 
-int OH_Data_Asset_DestroyOne(Data_Asset *asset)
+int OH_Data_Asset_DestroyOne(Data_Asset* asset)
 {
     delete asset;
     asset = nullptr;
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-Data_Asset **OH_Data_Asset_CreateMultiple(uint32_t count)
+Data_Asset** OH_Data_Asset_CreateMultiple(uint32_t count)
 {
-    auto assets = new Data_Asset *[count];
+    auto assets = new Data_Asset*[count];
     for (uint32_t i = 0; i < count; ++i) {
         assets[i] = new Data_Asset();
     }
     return assets;
 }
 
-int OH_Data_Asset_DestroyMultiple(Data_Asset **assets, uint32_t count)
+int OH_Data_Asset_DestroyMultiple(Data_Asset** assets, uint32_t count)
 {
     for (uint32_t i = 0; i < count; ++i) {
         delete assets[i];

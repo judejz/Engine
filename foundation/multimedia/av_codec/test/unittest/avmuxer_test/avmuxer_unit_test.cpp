@@ -72,8 +72,7 @@ void AVMuxerUnitTest::TearDown()
     }
 }
 
-int32_t AVMuxerUnitTest::WriteSample(int32_t trackId, std::shared_ptr<std::ifstream> file,
-                                     bool &eosFlag, uint32_t flag)
+int32_t AVMuxerUnitTest::WriteSample(int32_t trackId, std::shared_ptr<std::ifstream> file, bool& eosFlag, uint32_t flag)
 {
     OH_AVCodecBufferAttr info;
 
@@ -104,7 +103,7 @@ int32_t AVMuxerUnitTest::WriteSample(int32_t trackId, std::shared_ptr<std::ifstr
         info.flags |= flag;
     }
 
-    OH_AVBuffer *buffer = OH_AVBuffer_Create(info.size);
+    OH_AVBuffer* buffer = OH_AVBuffer_Create(info.size);
     file->read(reinterpret_cast<char*>(OH_AVBuffer_GetAddr(buffer)), info.size);
     OH_AVBuffer_SetBufferAttr(buffer, &info);
     int32_t ret = avmuxer_->WriteSampleBuffer(trackId, buffer);
@@ -112,8 +111,8 @@ int32_t AVMuxerUnitTest::WriteSample(int32_t trackId, std::shared_ptr<std::ifstr
     return ret;
 }
 
-int32_t AVMuxerUnitTest::WriteSample(sptr<AVBufferQueueProducer> bqProducer,
-    std::shared_ptr<std::ifstream> file, bool &eosFlag)
+int32_t AVMuxerUnitTest::WriteSample(
+    sptr<AVBufferQueueProducer> bqProducer, std::shared_ptr<std::ifstream> file, bool& eosFlag)
 {
     if (file->eof()) {
         eosFlag = true;
@@ -384,8 +383,7 @@ HWTEST_F(AVMuxerUnitTest, Muxer_AddTrack_004, TestSize.Level0)
 {
     int32_t trackId = -1;
     int32_t ret = 0;
-    const std::vector<std::string_view> testMp4MimeTypeList =
-    {
+    const std::vector<std::string_view> testMp4MimeTypeList = {
         OH_AVCODEC_MIMETYPE_AUDIO_MPEG,
         OH_AVCODEC_MIMETYPE_AUDIO_AAC,
         OH_AVCODEC_MIMETYPE_VIDEO_AVC,
@@ -394,8 +392,7 @@ HWTEST_F(AVMuxerUnitTest, Muxer_AddTrack_004, TestSize.Level0)
         OH_AVCODEC_MIMETYPE_IMAGE_BMP,
     };
 
-    const std::vector<std::string_view> testM4aMimeTypeList =
-    {
+    const std::vector<std::string_view> testM4aMimeTypeList = {
         OH_AVCODEC_MIMETYPE_AUDIO_AAC,
         OH_AVCODEC_MIMETYPE_IMAGE_JPG,
         OH_AVCODEC_MIMETYPE_IMAGE_PNG,
@@ -559,7 +556,7 @@ HWTEST_F(AVMuxerUnitTest, Muxer_AddTrack_007, TestSize.Level0)
     std::shared_ptr<FormatMock> avParam = FormatMockFactory::CreateFormat();
     avParam->PutStringValue(OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB);
     avParam->PutIntValue(OH_MD_KEY_AUD_SAMPLE_RATE, 8000); // 8000: 8khz sample rate
-    avParam->PutIntValue(OH_MD_KEY_AUD_CHANNEL_COUNT, 1); // 1: 1 audio channel,mono
+    avParam->PutIntValue(OH_MD_KEY_AUD_CHANNEL_COUNT, 1);  // 1: 1 audio channel,mono
 
     int32_t ret = avmuxer_->AddTrack(trackId, avParam);
     ASSERT_EQ(ret, 0);
@@ -581,7 +578,7 @@ HWTEST_F(AVMuxerUnitTest, Muxer_AddTrack_008, TestSize.Level0)
     std::shared_ptr<FormatMock> avParam = FormatMockFactory::CreateFormat();
     avParam->PutStringValue(OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AMR_WB);
     avParam->PutIntValue(OH_MD_KEY_AUD_SAMPLE_RATE, 16000); // 16000: 16khz sample rate
-    avParam->PutIntValue(OH_MD_KEY_AUD_CHANNEL_COUNT, 1); // 1: 1 audio channel, mono
+    avParam->PutIntValue(OH_MD_KEY_AUD_CHANNEL_COUNT, 1);   // 1: 1 audio channel, mono
 
     int32_t ret = avmuxer_->AddTrack(trackId, avParam);
     ASSERT_EQ(ret, 0);
@@ -1022,7 +1019,6 @@ HWTEST_F(AVMuxerUnitTest, Muxer_SetRotation_001, TestSize.Level0)
     EXPECT_EQ(avmuxer_->Stop(), 0);
 }
 
-
 /**
  * @tc.name: Muxer_SetRotation_002
  * @tc.desc: Muxer SetRotation after Create
@@ -1042,7 +1038,7 @@ HWTEST_F(AVMuxerUnitTest, Muxer_SetRotation_002, TestSize.Level0)
     EXPECT_EQ(ret, 0);
 
     std::shared_ptr<FormatMock> vParam =
-    FormatMockFactory::CreateVideoFormat(OH_AVCODEC_MIMETYPE_VIDEO_AVC, TEST_WIDTH, TEST_HEIGHT);
+        FormatMockFactory::CreateVideoFormat(OH_AVCODEC_MIMETYPE_VIDEO_AVC, TEST_WIDTH, TEST_HEIGHT);
     ret = avmuxer_->AddTrack(trackId, vParam);
     ASSERT_EQ(ret, 0);
     ASSERT_GE(trackId, 0);
@@ -1320,7 +1316,7 @@ HWTEST_F(AVMuxerUnitTest, Muxer_Hevc_WriteSample_001, TestSize.Level0)
     OH_AVCodecBufferAttr info;
     info.pts = 0;
     info.size = sizeof(buffer_);
-    OH_AVBuffer *buffer = OH_AVBuffer_Create(info.size);
+    OH_AVBuffer* buffer = OH_AVBuffer_Create(info.size);
     ASSERT_EQ(memcpy_s(OH_AVBuffer_GetAddr(buffer), info.size, buffer_, sizeof(buffer_)), 0);
     OH_AVBuffer_SetBufferAttr(buffer, &info);
 
@@ -1369,7 +1365,7 @@ HWTEST_F(AVMuxerUnitTest, Muxer_Hevc_WriteSample_002, TestSize.Level0)
     OH_AVCodecBufferAttr info;
     info.pts = 0;
     info.size = sizeof(annexBuffer_);
-    OH_AVBuffer *buffer = OH_AVBuffer_Create(info.size);
+    OH_AVBuffer* buffer = OH_AVBuffer_Create(info.size);
     ASSERT_EQ(memcpy_s(OH_AVBuffer_GetAddr(buffer), info.size, annexBuffer_, sizeof(annexBuffer_)), 0);
 
     info.flags = AVCODEC_BUFFER_FLAGS_CODEC_DATA;
@@ -1415,7 +1411,7 @@ HWTEST_F(AVMuxerUnitTest, Muxer_Hevc_WriteSample_003, TestSize.Level0)
     OH_AVCodecBufferAttr info;
     info.pts = 0;
     info.size = sizeof(annexBuffer_);
-    OH_AVBuffer *buffer = OH_AVBuffer_Create(info.size);
+    OH_AVBuffer* buffer = OH_AVBuffer_Create(info.size);
     ASSERT_EQ(memcpy_s(OH_AVBuffer_GetAddr(buffer), info.size, annexBuffer_, sizeof(annexBuffer_)), 0);
 
     info.flags = AVCODEC_BUFFER_FLAGS_CODEC_DATA | AVCODEC_BUFFER_FLAGS_SYNC_FRAME;
@@ -1461,7 +1457,7 @@ HWTEST_F(AVMuxerUnitTest, Muxer_Hevc_WriteSample_004, TestSize.Level0)
     OH_AVCodecBufferAttr info;
     info.pts = 0;
     info.size = sizeof(annexBuffer_);
-    OH_AVBuffer *buffer = OH_AVBuffer_Create(info.size);
+    OH_AVBuffer* buffer = OH_AVBuffer_Create(info.size);
     ASSERT_EQ(memcpy_s(OH_AVBuffer_GetAddr(buffer), info.size, annexBuffer_, sizeof(annexBuffer_)), 0);
 
     info.flags = AVCODEC_BUFFER_FLAGS_SYNC_FRAME;
@@ -1622,9 +1618,9 @@ HWTEST_F(AVMuxerUnitTest, Muxer_WAV_001, TestSize.Level0)
     std::shared_ptr<FormatMock> audioParams = FormatMockFactory::CreateFormat();
     audioParams->PutStringValue(OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_G711MU);
     audioParams->PutIntValue(OH_MD_KEY_AUD_SAMPLE_RATE, 44100); // 44100 sample rate
-    audioParams->PutIntValue(OH_MD_KEY_AUD_CHANNEL_COUNT, 2); // 2 channels
+    audioParams->PutIntValue(OH_MD_KEY_AUD_CHANNEL_COUNT, 2);   // 2 channels
     audioParams->PutIntValue(OH_MD_KEY_AUDIO_SAMPLE_FORMAT, SAMPLE_U8);
-    audioParams->PutLongValue(OH_MD_KEY_BITRATE, 705600); // 705600 bit rate
+    audioParams->PutLongValue(OH_MD_KEY_BITRATE, 705600);      // 705600 bit rate
     audioParams->PutIntValue("audio_samples_per_frame", 2048); // 2048 frame size
     int32_t ret = avmuxer_->AddTrack(trackId, audioParams);
     ASSERT_EQ(ret, 0);
@@ -1668,9 +1664,9 @@ HWTEST_F(AVMuxerUnitTest, Muxer_WAV_002, TestSize.Level0)
     std::shared_ptr<FormatMock> audioParams = FormatMockFactory::CreateFormat();
     audioParams->PutStringValue(OH_MD_KEY_CODEC_MIME, "audio/raw");
     audioParams->PutIntValue(OH_MD_KEY_AUD_SAMPLE_RATE, 44100); // 44100 sample rate
-    audioParams->PutIntValue(OH_MD_KEY_AUD_CHANNEL_COUNT, 2); // 2 channels
+    audioParams->PutIntValue(OH_MD_KEY_AUD_CHANNEL_COUNT, 2);   // 2 channels
     audioParams->PutIntValue(OH_MD_KEY_AUDIO_SAMPLE_FORMAT, SAMPLE_S16LE);
-    audioParams->PutLongValue(OH_MD_KEY_BITRATE, 1411200); // 1411200 bit rate
+    audioParams->PutLongValue(OH_MD_KEY_BITRATE, 1411200);     // 1411200 bit rate
     audioParams->PutIntValue("audio_samples_per_frame", 1024); // 1024 frame size
     audioParams->PutLongValue(OH_MD_KEY_CHANNEL_LAYOUT, CH_LAYOUT_STEREO);
     int32_t ret = avmuxer_->AddTrack(trackId, audioParams);
@@ -1715,9 +1711,9 @@ HWTEST_F(AVMuxerUnitTest, Muxer_WAV_003, TestSize.Level0)
     std::shared_ptr<FormatMock> audioParams = FormatMockFactory::CreateFormat();
     audioParams->PutStringValue(OH_MD_KEY_CODEC_MIME, "audio/raw");
     audioParams->PutIntValue(OH_MD_KEY_AUD_SAMPLE_RATE, 44100); // 44100 sample rate
-    audioParams->PutIntValue(OH_MD_KEY_AUD_CHANNEL_COUNT, 2); // 2 channels
+    audioParams->PutIntValue(OH_MD_KEY_AUD_CHANNEL_COUNT, 2);   // 2 channels
     audioParams->PutIntValue(OH_MD_KEY_AUDIO_SAMPLE_FORMAT, SAMPLE_U8P);
-    audioParams->PutLongValue(OH_MD_KEY_BITRATE, 705600); // 705600 bit rate
+    audioParams->PutLongValue(OH_MD_KEY_BITRATE, 705600);      // 705600 bit rate
     audioParams->PutIntValue("audio_samples_per_frame", 1024); // 1024 frame size
     audioParams->PutLongValue(OH_MD_KEY_CHANNEL_LAYOUT, CH_LAYOUT_STEREO);
     ASSERT_NE(avmuxer_->AddTrack(trackId, audioParams), 0);
@@ -1749,9 +1745,9 @@ HWTEST_F(AVMuxerUnitTest, Muxer_WAV_004, TestSize.Level0)
     std::shared_ptr<FormatMock> audioParams = FormatMockFactory::CreateFormat();
     audioParams->PutStringValue(OH_MD_KEY_CODEC_MIME, "audio/raw");
     audioParams->PutIntValue(OH_MD_KEY_AUD_SAMPLE_RATE, 44100); // 44100 sample rate
-    audioParams->PutIntValue(OH_MD_KEY_AUD_CHANNEL_COUNT, 2); // 2 channels
+    audioParams->PutIntValue(OH_MD_KEY_AUD_CHANNEL_COUNT, 2);   // 2 channels
     audioParams->PutIntValue(OH_MD_KEY_AUDIO_SAMPLE_FORMAT, SAMPLE_S16LE);
-    audioParams->PutLongValue(OH_MD_KEY_BITRATE, 1411200); // 1411200 bit rate
+    audioParams->PutLongValue(OH_MD_KEY_BITRATE, 1411200);     // 1411200 bit rate
     audioParams->PutIntValue("audio_samples_per_frame", 1024); // 1024 frame size
     audioParams->PutLongValue(OH_MD_KEY_CHANNEL_LAYOUT, CH_LAYOUT_2POINT0POINT2);
     ASSERT_NE(avmuxer_->AddTrack(trackId, audioParams), 0);
@@ -1796,7 +1792,7 @@ HWTEST_F(AVMuxerUnitTest, Muxer_Destroy_002, TestSize.Level0)
     std::string outputFile = TEST_FILE_PATH + std::string("Muxer_Destroy.mp4");
     fd_ = open(outputFile.c_str(), O_CREAT | O_RDWR | O_TRUNC, S_IRUSR | S_IWUSR);
     OH_AVOutputFormat outputFormat = AV_OUTPUT_FORMAT_MPEG_4;
-    OH_AVMuxer *muxer = OH_AVMuxer_Create(fd_, outputFormat);
+    OH_AVMuxer* muxer = OH_AVMuxer_Create(fd_, outputFormat);
     int32_t ret = OH_AVMuxer_Destroy(muxer);
     ASSERT_EQ(ret, 0);
     muxer = nullptr;
@@ -1820,7 +1816,7 @@ HWTEST_F(AVMuxerUnitTest, Muxer_Destroy_003, TestSize.Level0)
  */
 HWTEST_F(AVMuxerUnitTest, Muxer_Destroy_004, TestSize.Level0)
 {
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     int32_t ret = OH_AVMuxer_Destroy(reinterpret_cast<OH_AVMuxer*>(format));
     ASSERT_EQ(ret, AV_ERR_INVALID_VAL);
     OH_AVFormat_Destroy(format);
@@ -1855,7 +1851,7 @@ HWTEST_F(AVMuxerUnitTest, Muxer_SetParameter_001, TestSize.Level0)
     std::shared_ptr<Meta> param = std::make_shared<Meta>();
     param->Set<Tag::VIDEO_ROTATION>(Plugins::VideoRotation::VIDEO_ROTATION_0);
     param->Set<Tag::MEDIA_CREATION_TIME>("2023-12-19T03:16:00.000Z");
-    param->Set<Tag::MEDIA_LATITUDE>(22.67f); // 22.67f test latitude
+    param->Set<Tag::MEDIA_LATITUDE>(22.67f);   // 22.67f test latitude
     param->Set<Tag::MEDIA_LONGITUDE>(114.06f); // 114.06f test longitude
     param->Set<Tag::MEDIA_TITLE>("ohos muxer");
     param->Set<Tag::MEDIA_ARTIST>("ohos muxer");
@@ -1994,7 +1990,7 @@ HWTEST_F(AVMuxerUnitTest, Muxer_SetUserMeta_001, TestSize.Level0)
     std::shared_ptr<Meta> param = std::make_shared<Meta>();
     param->Set<Tag::VIDEO_ROTATION>(Plugins::VideoRotation::VIDEO_ROTATION_0);
     param->Set<Tag::MEDIA_CREATION_TIME>("2023-12-19T03:16:00.000Z");
-    param->Set<Tag::MEDIA_LATITUDE>(22.67f); // 22.67f test latitude
+    param->Set<Tag::MEDIA_LATITUDE>(22.67f);   // 22.67f test latitude
     param->Set<Tag::MEDIA_LONGITUDE>(114.06f); // 114.06f test longitude
     param->Set<Tag::MEDIA_TITLE>("ohos muxer");
     param->Set<Tag::MEDIA_ARTIST>("ohos muxer");
@@ -2072,7 +2068,7 @@ HWTEST_F(AVMuxerUnitTest, Muxer_SetFlag_004, TestSize.Level0)
         ret = WriteSample(vidTrackId, inputFile_, eosFlag, flag);
     }
     ASSERT_EQ(ret, 0);
-    
+
     auto inputFileMeta = std::make_shared<std::ifstream>(INPUT_FILE_PATH, std::ios::binary);
     extSize = 0;
     inputFileMeta->read(reinterpret_cast<char*>(&extSize), sizeof(extSize));
@@ -2116,11 +2112,11 @@ HWTEST_F(AVMuxerUnitTest, Muxer_MP4_001, TestSize.Level0)
     std::shared_ptr<Meta> param = std::make_shared<Meta>();
     param->Set<Tag::VIDEO_ROTATION>(Plugins::VideoRotation::VIDEO_ROTATION_90);
     param->Set<Tag::MEDIA_CREATION_TIME>("2023-12-19T03:16:00.000Z");
-    param->Set<Tag::MEDIA_LATITUDE>(22.67f); // 22.67f test latitude
-    param->Set<Tag::MEDIA_LONGITUDE>(114.06f); // 114.06f test longitude
+    param->Set<Tag::MEDIA_LATITUDE>(22.67f);               // 22.67f test latitude
+    param->Set<Tag::MEDIA_LONGITUDE>(114.06f);             // 114.06f test longitude
     param->SetData("fast_start", static_cast<int32_t>(1)); // 1 moov 前置
     EXPECT_EQ(avmuxer->SetParameter(param), 0);
-    OHOS::sptr<AVBufferQueueProducer> bqProducer= avmuxer->GetInputBufferQueue(trackId);
+    OHOS::sptr<AVBufferQueueProducer> bqProducer = avmuxer->GetInputBufferQueue(trackId);
     ASSERT_NE(bqProducer, nullptr);
 
     ASSERT_EQ(avmuxer->Start(), 0);

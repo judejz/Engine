@@ -24,11 +24,13 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT Texture : public Resource {
     DECLARE_ACE_TYPE(Texture, Resource);
+
 public:
     using RefreshListener = std::function<void()>;
 
     Texture(const WeakPtr<PipelineBase>& context, ErrorCallback&& onError)
-        : Resource("texture", context, std::move(onError)) {}
+        : Resource("texture", context, std::move(onError))
+    {}
     ~Texture() override;
 
     void Create(const std::function<void(int64_t)>& onCreate);

@@ -41,10 +41,12 @@ enum class BindSheetDismissReason {
     CLOSE_BUTTON,
     SLIDE_DOWN,
 };
-class ACE_EXPORT SheetPresentationPattern :
-    public LinearLayoutPattern, public PopupBasePattern, public FocusView, public NestableScrollContainer{
-    DECLARE_ACE_TYPE(SheetPresentationPattern,
-        LinearLayoutPattern, PopupBasePattern, FocusView, NestableScrollContainer);
+class ACE_EXPORT SheetPresentationPattern : public LinearLayoutPattern,
+                                            public PopupBasePattern,
+                                            public FocusView,
+                                            public NestableScrollContainer {
+    DECLARE_ACE_TYPE(
+        SheetPresentationPattern, LinearLayoutPattern, PopupBasePattern, FocusView, NestableScrollContainer);
 
 public:
     SheetPresentationPattern(
@@ -444,7 +446,7 @@ public:
     {
         return sheetKey_;
     }
-    
+
     bool GetAnimationBreak() const
     {
         return isAnimationBreak_;
@@ -584,7 +586,7 @@ public:
     {
         if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
             return sheetType_ == SheetType::SHEET_BOTTOM || sheetType_ == SheetType::SHEET_BOTTOM_FREE_WINDOW ||
-            sheetType_ == SheetType::SHEET_BOTTOMLANDSPACE;
+                   sheetType_ == SheetType::SHEET_BOTTOMLANDSPACE;
         }
         return sheetType_ == SheetType::SHEET_BOTTOM || sheetType_ == SheetType::SHEET_BOTTOM_FREE_WINDOW;
     }
@@ -596,12 +598,13 @@ public:
     {
         return Axis::VERTICAL;
     }
-    ScrollResult HandleScroll(float scrollOffset, int32_t source,
-        NestedState state = NestedState::GESTURE, float velocity = 0.f) override;
+    ScrollResult HandleScroll(
+        float scrollOffset, int32_t source, NestedState state = NestedState::GESTURE, float velocity = 0.f) override;
     void OnScrollStartRecursive(float position, float dragVelocity = 0.0f) override;
-    void OnScrollEndRecursive (const std::optional<float>& velocity) override;
+    void OnScrollEndRecursive(const std::optional<float>& velocity) override;
     bool HandleScrollVelocity(float velocity, const RefPtr<NestableScrollContainer>& child = nullptr) override;
     ScrollResult HandleScrollWithSheet(float scrollOffset);
+
 protected:
     void OnDetachFromFrameNode(FrameNode* frameNode) override;
 
@@ -663,10 +666,10 @@ private:
 
     float preDidHeight_ = 0.0f;
     float sheetHeightUp_ = 0.0f; // sheet offset to move up when avoiding keyboard
-    float height_ = 0.0f; // sheet height, start from the bottom, before avoiding keyboard
-    float sheetHeight_ = 0.0f; // sheet frameSize Height
+    float height_ = 0.0f;        // sheet height, start from the bottom, before avoiding keyboard
+    float sheetHeight_ = 0.0f;   // sheet frameSize Height
     float wrapperHeight_ = 0.0f; // sheetWrapper frameSize Height
-    float pageHeight_ = 0.0f; // root Height, = maxSize.Height()
+    float pageHeight_ = 0.0f;    // root Height, = maxSize.Height()
     float scrollHeight_ = 0.0f;
     float preWidth_ = 0.0f;
     int32_t preType_ = -1;
@@ -691,10 +694,10 @@ private:
     bool topSafeAreaChanged_ = false;
     ScrollSizeMode scrollSizeMode_ = ScrollSizeMode::FOLLOW_DETENT;
 
-    //record sheet sored detent index
+    // record sheet sored detent index
     uint32_t detentsIndex_ = 0;
 
-    //record sheet unsoreddetent index
+    // record sheet unsoreddetent index
     uint32_t detentsFinalIndex_ = 0;
     std::string sheetThemeType_ = "auto";
 

@@ -26,12 +26,12 @@ public:
      * @tc.steps: step1. Delete the copy and assign constructors.
      * @tc.expected: step1. operate successfully.
      */
-    KvStoreSnapshotCallback(const KvStoreSnapshotCallback &callback) = delete;
-    KvStoreSnapshotCallback& operator=(const KvStoreSnapshotCallback &callback) = delete;
-    KvStoreSnapshotCallback(KvStoreSnapshotCallback &&callback) = delete;
-    KvStoreSnapshotCallback& operator=(KvStoreSnapshotCallback &&callback) = delete;
+    KvStoreSnapshotCallback(const KvStoreSnapshotCallback& callback) = delete;
+    KvStoreSnapshotCallback& operator=(const KvStoreSnapshotCallback& callback) = delete;
+    KvStoreSnapshotCallback(KvStoreSnapshotCallback&& callback) = delete;
+    KvStoreSnapshotCallback& operator=(KvStoreSnapshotCallback&& callback) = delete;
 
-    void Callback(DistributedDB::DBStatus status, const std::vector<DistributedDB::Entry> &entriesVec);
+    void Callback(DistributedDB::DBStatus status, const std::vector<DistributedDB::Entry>& entriesVec);
     DistributedDB::DBStatus GetStatus();
     std::vector<DistributedDB::Entry> GetEntries();
 

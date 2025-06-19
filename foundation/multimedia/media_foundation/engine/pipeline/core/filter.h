@@ -69,17 +69,14 @@ public:
     virtual std::vector<WorkMode> GetWorkModes() = 0; // OutPort调用
 
     // InPort调用此接口确定是否要继续往后协商
-    virtual bool Negotiate(const std::string& inPort,
-                           const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                           Plugin::Capability& negotiatedCap,
-                           const Plugin::Meta& upstreamParams,
-                           Plugin::Meta& downstreamParams)
+    virtual bool Negotiate(const std::string& inPort, const std::shared_ptr<const Plugin::Capability>& upstreamCap,
+        Plugin::Capability& negotiatedCap, const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
     {
         return false;
     }
 
     virtual bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                           Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
+        Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
     {
         return false;
     }
@@ -95,7 +92,7 @@ public:
      */
     virtual ErrorCode PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset) = 0; // InPort调用
     virtual ErrorCode PullData(const std::string& outPort, uint64_t offset, size_t size,
-                               AVBufferPtr& data) = 0; // OutPort调用
+        AVBufferPtr& data) = 0; // OutPort调用
     virtual const EventReceiver* GetOwnerPipeline() const = 0;
 };
 

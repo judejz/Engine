@@ -240,7 +240,7 @@ typedef enum {
      * @since 10
      */
     AUDIOSTREAM_USAGE_NAVIGATION = 13,
-     /**
+    /**
      * Video call usage.
      *
      * @since 12
@@ -522,11 +522,7 @@ typedef struct OH_AudioRenderer_Callbacks_Struct {
      *
      * @since 10
      */
-    int32_t (*OH_AudioRenderer_OnWriteData)(
-            OH_AudioRenderer* renderer,
-            void* userData,
-            void* buffer,
-            int32_t length);
+    int32_t (*OH_AudioRenderer_OnWriteData)(OH_AudioRenderer* renderer, void* userData, void* buffer, int32_t length);
 
     /**
      * This function pointer will point to the callback function that
@@ -534,10 +530,7 @@ typedef struct OH_AudioRenderer_Callbacks_Struct {
      *
      * @since 10
      */
-    int32_t (*OH_AudioRenderer_OnStreamEvent)(
-            OH_AudioRenderer* renderer,
-            void* userData,
-            OH_AudioStream_Event event);
+    int32_t (*OH_AudioRenderer_OnStreamEvent)(OH_AudioRenderer* renderer, void* userData, OH_AudioStream_Event event);
 
     /**
      * This function pointer will point to the callback function that
@@ -546,10 +539,7 @@ typedef struct OH_AudioRenderer_Callbacks_Struct {
      * @since 10
      */
     int32_t (*OH_AudioRenderer_OnInterruptEvent)(
-            OH_AudioRenderer* renderer,
-            void* userData,
-            OH_AudioInterrupt_ForceType type,
-            OH_AudioInterrupt_Hint hint);
+        OH_AudioRenderer* renderer, void* userData, OH_AudioInterrupt_ForceType type, OH_AudioInterrupt_Hint hint);
 
     /**
      * This function pointer will point to the callback function that
@@ -557,10 +547,7 @@ typedef struct OH_AudioRenderer_Callbacks_Struct {
      *
      * @since 10
      */
-    int32_t (*OH_AudioRenderer_OnError)(
-            OH_AudioRenderer* renderer,
-            void* userData,
-            OH_AudioStream_Result error);
+    int32_t (*OH_AudioRenderer_OnError)(OH_AudioRenderer* renderer, void* userData, OH_AudioStream_Result error);
 } OH_AudioRenderer_Callbacks;
 
 /**
@@ -575,11 +562,7 @@ typedef struct OH_AudioCapturer_Callbacks_Struct {
      *
      * @since 10
      */
-    int32_t (*OH_AudioCapturer_OnReadData)(
-            OH_AudioCapturer* capturer,
-            void* userData,
-            void* buffer,
-            int32_t length);
+    int32_t (*OH_AudioCapturer_OnReadData)(OH_AudioCapturer* capturer, void* userData, void* buffer, int32_t length);
 
     /**
      * This function pointer will point to the callback function that
@@ -587,10 +570,7 @@ typedef struct OH_AudioCapturer_Callbacks_Struct {
      *
      * @since 10
      */
-    int32_t (*OH_AudioCapturer_OnStreamEvent)(
-            OH_AudioCapturer* capturer,
-            void* userData,
-            OH_AudioStream_Event event);
+    int32_t (*OH_AudioCapturer_OnStreamEvent)(OH_AudioCapturer* capturer, void* userData, OH_AudioStream_Event event);
 
     /**
      * This function pointer will point to the callback function that
@@ -599,10 +579,7 @@ typedef struct OH_AudioCapturer_Callbacks_Struct {
      * @since 10
      */
     int32_t (*OH_AudioCapturer_OnInterruptEvent)(
-            OH_AudioCapturer* capturer,
-            void* userData,
-            OH_AudioInterrupt_ForceType type,
-            OH_AudioInterrupt_Hint hint);
+        OH_AudioCapturer* capturer, void* userData, OH_AudioInterrupt_ForceType type, OH_AudioInterrupt_Hint hint);
 
     /**
      * This function pointer will point to the callback function that
@@ -610,10 +587,7 @@ typedef struct OH_AudioCapturer_Callbacks_Struct {
      *
      * @since 10
      */
-    int32_t (*OH_AudioCapturer_OnError)(
-            OH_AudioCapturer* capturer,
-            void* userData,
-            OH_AudioStream_Result error);
+    int32_t (*OH_AudioCapturer_OnError)(OH_AudioCapturer* capturer, void* userData, OH_AudioStream_Result error);
 } OH_AudioCapturer_Callbacks;
 
 /**
@@ -641,8 +615,8 @@ typedef enum {
  * @param reason Indicates that why does the output device changes.
  * @since 11
  */
-typedef void (*OH_AudioRenderer_OutputDeviceChangeCallback)(OH_AudioRenderer* renderer, void* userData,
-    OH_AudioStream_DeviceChangeReason reason);
+typedef void (*OH_AudioRenderer_OutputDeviceChangeCallback)(
+    OH_AudioRenderer* renderer, void* userData, OH_AudioStream_DeviceChangeReason reason);
 
 /**
  * @brief Callback when the mark position reached.
@@ -667,8 +641,8 @@ typedef void (*OH_AudioRenderer_OnMarkReachedCallback)(OH_AudioRenderer* rendere
  * @return Error code of the callback function returned by user.
  * @since 12
  */
-typedef int32_t (*OH_AudioRenderer_WriteDataWithMetadataCallback)(OH_AudioRenderer* renderer,
-    void* userData, void* audioData, int32_t audioDataSize, void* metadata, int32_t metadataSize);
+typedef int32_t (*OH_AudioRenderer_WriteDataWithMetadataCallback)(OH_AudioRenderer* renderer, void* userData,
+    void* audioData, int32_t audioDataSize, void* metadata, int32_t metadataSize);
 
 /**
  * @brief Defines Enumeration of audio stream privacy type for playback capture.
@@ -713,8 +687,8 @@ typedef enum {
  * @see OH_AudioRenderer_Callbacks_Struct.OH_AudioRenderer_OnWriteData
  * @since 12
  */
-typedef OH_AudioData_Callback_Result (*OH_AudioRenderer_OnWriteDataCallback)(OH_AudioRenderer* renderer, void* userData,
-    void* audioData, int32_t audioDataSize);
+typedef OH_AudioData_Callback_Result (*OH_AudioRenderer_OnWriteDataCallback)(
+    OH_AudioRenderer* renderer, void* userData, void* audioData, int32_t audioDataSize);
 #ifdef __cplusplus
 }
 #endif

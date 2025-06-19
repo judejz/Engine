@@ -33,8 +33,7 @@ namespace Rosen {
 namespace TextEngine {
 static const std::string FILE_NAME = "/system/fonts/visibility_list.json";
 
-class FontParserTest : public testing::Test {
-};
+class FontParserTest : public testing::Test {};
 
 class MockCmapTableParser : public CmapTableParser {
 public:
@@ -50,17 +49,12 @@ std::vector<std::string> GetFontSet(const char* fname)
 
 void ShowVisibilityFonts(std::vector<FontParser::FontDescriptor>& visibilityFonts)
 {
-    for (auto &it : visibilityFonts) {
-        LOGSO_FUNC_LINE(INFO) << "\n fontFamily: " << it.fontFamily
-                              << "\n fontSubfamily: " << it.fontSubfamily
-                              << "\n fullName: " << it.fullName
-                              << "\n italic: " << it.italic
-                              << "\n monoSpace: " << it.monoSpace
-                              << "\n path: " << it.path
-                              << "\n postScriptName: " << it.postScriptName
-                              << "\n symbolic: " << it.symbolic
-                              << "\n weight: " << it.weight
-                              << "\n width: " << it.width;
+    for (auto& it : visibilityFonts) {
+        LOGSO_FUNC_LINE(INFO) << "\n fontFamily: " << it.fontFamily << "\n fontSubfamily: " << it.fontSubfamily
+                              << "\n fullName: " << it.fullName << "\n italic: " << it.italic
+                              << "\n monoSpace: " << it.monoSpace << "\n path: " << it.path
+                              << "\n postScriptName: " << it.postScriptName << "\n symbolic: " << it.symbolic
+                              << "\n weight: " << it.weight << "\n width: " << it.width;
     }
 }
 
@@ -113,8 +107,7 @@ HWTEST_F(FontParserTest, FontParserTest2, TestSize.Level1)
 HWTEST_F(FontParserTest, FontParserTest3, TestSize.Level1)
 {
     FontParser fontParser;
-    std::unique_ptr<FontParser::FontDescriptor> font =
-        fontParser.GetVisibilityFontByName("Noto Sans Regular");
+    std::unique_ptr<FontParser::FontDescriptor> font = fontParser.GetVisibilityFontByName("Noto Sans Regular");
 }
 
 /**
@@ -190,21 +183,21 @@ HWTEST_F(FontParserTest, NameTableParserTest2, TestSize.Level1)
     auto size = typeface->GetTableSize(tag);
     if (size <= 0) {
         LOGSO_FUNC_LINE(ERROR) << "haven't name";
-        return ;
+        return;
     }
     std::unique_ptr<char[]> tableData = nullptr;
     tableData = std::make_unique<char[]>(size);
     auto retTableData = typeface->GetTableData(tag, 0, size, tableData.get());
     if (size != retTableData) {
         LOGSO_FUNC_LINE(ERROR) << "get table data failed size:" << size << ",ret:" << retTableData;
-        return ;
+        return;
     }
     hb_blob_t* hblob = nullptr;
     hblob = hb_blob_create(
-            reinterpret_cast<const char *>(tableData.get()), size, HB_MEMORY_MODE_WRITABLE, tableData.get(), nullptr);
+        reinterpret_cast<const char*>(tableData.get()), size, HB_MEMORY_MODE_WRITABLE, tableData.get(), nullptr);
     if (hblob == nullptr) {
         LOGSO_FUNC_LINE(ERROR) << "hblob is nullptr";
-        return ;
+        return;
     }
     const char* data_ = nullptr;
     unsigned int length_ = 0;
@@ -237,7 +230,7 @@ HWTEST_F(FontParserTest, PostTableParserTest1, TestSize.Level1)
  */
 HWTEST_F(FontParserTest, OpenTypeBasicTypeTest1, TestSize.Level1)
 {
-    char test[4] = {'a', 'b', 'c', 'd'};
+    char test[4] = { 'a', 'b', 'c', 'd' };
     struct OpenTypeBasicType::Tag tag;
     tag.Get();
     struct OpenTypeBasicType::Int16 int16;

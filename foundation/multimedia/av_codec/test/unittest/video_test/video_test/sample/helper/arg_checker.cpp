@@ -26,16 +26,16 @@ bool ArgumentChecker(T value, T lowerLimit, T upperLimit)
 
     return true;
 }
-}
+} // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
 namespace Sample {
-bool SampleInfoChecker(const SampleInfo &sampleInfo)
+bool SampleInfoChecker(const SampleInfo& sampleInfo)
 {
     (void)sampleInfo;
     return true;
 }
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS

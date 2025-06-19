@@ -19,13 +19,13 @@
 #include "avsharedmemory_ipc.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureControllerProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureControllerProxy" };
 }
 
 namespace OHOS {
 namespace Media {
 
-ScreenCaptureControllerProxy::ScreenCaptureControllerProxy(const sptr<IRemoteObject> &impl)
+ScreenCaptureControllerProxy::ScreenCaptureControllerProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardScreenCaptureController>(impl)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -46,8 +46,8 @@ int32_t ScreenCaptureControllerProxy::DestroyStub()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(DESTROY, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "DestroyStub failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "DestroyStub failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -69,12 +69,11 @@ int32_t ScreenCaptureControllerProxy::ReportAVScreenCaptureUserChoice(int32_t se
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write choice!");
 
     int error = Remote()->SendRequest(REPORT_USER_CHOICE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "ReportAVScreenCaptureUserChoice failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "ReportAVScreenCaptureUserChoice failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
-
 
 } // namespace Media
 } // namespace OHOS

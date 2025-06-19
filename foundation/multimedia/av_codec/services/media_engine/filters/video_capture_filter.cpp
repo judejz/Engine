@@ -30,9 +30,8 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SYSTEM_PLAY
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
-static AutoRegisterFilter<VideoCaptureFilter> g_registerSurfaceEncoderFilter("builtin.recorder.videocapture",
-    FilterType::VIDEO_CAPTURE,
-    [](const std::string& name, const FilterType type) {
+static AutoRegisterFilter<VideoCaptureFilter> g_registerSurfaceEncoderFilter(
+    "builtin.recorder.videocapture", FilterType::VIDEO_CAPTURE, [](const std::string& name, const FilterType type) {
         return std::make_shared<VideoCaptureFilter>(name, FilterType::VIDEO_CAPTURE);
     });
 
@@ -40,12 +39,11 @@ class VideoCaptureFilterLinkCallback : public FilterLinkCallback {
 public:
     explicit VideoCaptureFilterLinkCallback(std::shared_ptr<VideoCaptureFilter> videoCaptureFilter)
         : videoCaptureFilter_(std::move(videoCaptureFilter))
-    {
-    }
+    {}
 
     ~VideoCaptureFilterLinkCallback() = default;
 
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &queue, std::shared_ptr<Meta> &meta) override
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta) override
     {
         if (auto videoCaptureFilter = videoCaptureFilter_.lock()) {
             videoCaptureFilter->OnLinkedResult(queue, meta);
@@ -54,7 +52,7 @@ public:
         }
     }
 
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta) override
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto videoCaptureFilter = videoCaptureFilter_.lock()) {
             videoCaptureFilter->OnUnlinkedResult(meta);
@@ -63,7 +61,7 @@ public:
         }
     }
 
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta) override
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto videoCaptureFilter = videoCaptureFilter_.lock()) {
             videoCaptureFilter->OnUpdatedResult(meta);
@@ -71,6 +69,7 @@ public:
             MEDIA_LOG_I("invalid videoCaptureFilter");
         }
     }
+
 private:
     std::weak_ptr<VideoCaptureFilter> videoCaptureFilter_;
 };
@@ -79,9 +78,8 @@ class ConsumerSurfaceBufferListener : public IBufferConsumerListener {
 public:
     explicit ConsumerSurfaceBufferListener(std::shared_ptr<VideoCaptureFilter> videoCaptureFilter)
         : videoCaptureFilter_(std::move(videoCaptureFilter))
-    {
-    }
-    
+    {}
+
     void OnBufferAvailable()
     {
         if (auto videoCaptureFilter = videoCaptureFilter_.lock()) {
@@ -95,7 +93,7 @@ private:
     std::weak_ptr<VideoCaptureFilter> videoCaptureFilter_;
 };
 
-VideoCaptureFilter::VideoCaptureFilter(std::string name, FilterType type): Filter(name, type)
+VideoCaptureFilter::VideoCaptureFilter(std::string name, FilterType type) : Filter(name, type)
 {
     MEDIA_LOG_I("video capture filter create");
 }
@@ -105,14 +103,14 @@ VideoCaptureFilter::~VideoCaptureFilter()
     MEDIA_LOG_I("video capture filter destroy");
 }
 
-Status VideoCaptureFilter::SetCodecFormat(const std::shared_ptr<Meta> &format)
+Status VideoCaptureFilter::SetCodecFormat(const std::shared_ptr<Meta>& format)
 {
     MEDIA_LOG_I("SetCodecFormat");
     return Status::OK;
 }
 
-void VideoCaptureFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
-    const std::shared_ptr<FilterCallback> &callback)
+void VideoCaptureFilter::Init(
+    const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback)
 {
     MEDIA_LOG_I("Init");
     MediaAVCodec::AVCodecTrace trace("VideoCaptureFilter::Init");
@@ -120,7 +118,7 @@ void VideoCaptureFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
     filterCallback_ = callback;
 }
 
-Status VideoCaptureFilter::Configure(const std::shared_ptr<Meta> &parameter)
+Status VideoCaptureFilter::Configure(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("Configure");
     configureParameter_ = parameter;
@@ -176,8 +174,8 @@ Status VideoCaptureFilter::DoPrepare()
 {
     MEDIA_LOG_I("Prepare");
     MediaAVCodec::AVCodecTrace trace("VideoCaptureFilter::Prepare");
-    filterCallback_->OnCallback(shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED,
-        StreamType::STREAMTYPE_ENCODED_VIDEO);
+    filterCallback_->OnCallback(
+        shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED, StreamType::STREAMTYPE_ENCODED_VIDEO);
     return Status::OK;
 }
 
@@ -238,19 +236,19 @@ Status VideoCaptureFilter::NotifyEos()
     return Status::OK;
 }
 
-void VideoCaptureFilter::SetParameter(const std::shared_ptr<Meta> &parameter)
+void VideoCaptureFilter::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("SetParameter");
     MediaAVCodec::AVCodecTrace trace("VideoCaptureFilter::SetParameter");
 }
 
-void VideoCaptureFilter::GetParameter(std::shared_ptr<Meta> &parameter)
+void VideoCaptureFilter::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("GetParameter");
     MediaAVCodec::AVCodecTrace trace("VideoCaptureFilter::GetParameter");
 }
 
-Status VideoCaptureFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status VideoCaptureFilter::LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("LinkNext");
     MediaAVCodec::AVCodecTrace trace("VideoCaptureFilter::LinkNext");
@@ -262,13 +260,13 @@ Status VideoCaptureFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, S
     return Status::OK;
 }
 
-Status VideoCaptureFilter::UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status VideoCaptureFilter::UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UpdateNext");
     return Status::OK;
 }
 
-Status VideoCaptureFilter::UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status VideoCaptureFilter::UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UnLinkNext");
     return Status::OK;
@@ -280,15 +278,15 @@ FilterType VideoCaptureFilter::GetFilterType()
     return filterType_;
 }
 
-Status VideoCaptureFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status VideoCaptureFilter::OnLinked(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnLinked");
     return Status::OK;
 }
 
-Status VideoCaptureFilter::OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status VideoCaptureFilter::OnUpdated(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnUpdated");
     return Status::OK;
@@ -300,20 +298,20 @@ Status VideoCaptureFilter::OnUnLinked(StreamType inType, const std::shared_ptr<F
     return Status::OK;
 }
 
-void VideoCaptureFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue,
-    std::shared_ptr<Meta> &meta)
+void VideoCaptureFilter::OnLinkedResult(
+    const sptr<AVBufferQueueProducer>& outputBufferQueue, std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnLinkedResult");
     MediaAVCodec::AVCodecTrace trace("VideoCaptureFilter::OnLinkedResult");
     outputBufferQueueProducer_ = outputBufferQueue;
 }
 
-void VideoCaptureFilter::OnUpdatedResult(std::shared_ptr<Meta> &meta)
+void VideoCaptureFilter::OnUpdatedResult(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnUpdatedResult");
 }
 
-void VideoCaptureFilter::OnUnlinkedResult(std::shared_ptr<Meta> &meta)
+void VideoCaptureFilter::OnUnlinkedResult(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnUnlinkedResult");
 }
@@ -357,14 +355,14 @@ void VideoCaptureFilter::OnBufferAvailable()
         inputSurface_->ReleaseBuffer(buffer, -1);
         return;
     }
-    std::shared_ptr<AVMemory> &bufferMem = emptyOutputBuffer->memory_;
+    std::shared_ptr<AVMemory>& bufferMem = emptyOutputBuffer->memory_;
     if (emptyOutputBuffer->memory_ == nullptr) {
         MEDIA_LOG_I("emptyOutputBuffer->memory_ is nullptr.");
         inputSurface_->ReleaseBuffer(buffer, -1);
         return;
     }
     emptyOutputBuffer->flag_ = isKeyFrame != 0 ? static_cast<uint32_t>(Plugins::AVBufferFlag::SYNC_FRAME) : 0;
-    bufferMem->Write((const uint8_t *)buffer->GetVirAddr(), bufferSize, 0);
+    bufferMem->Write((const uint8_t*)buffer->GetVirAddr(), bufferSize, 0);
     UpdateBufferConfig(emptyOutputBuffer, timestamp);
     status = outputBufferQueueProducer_->PushBuffer(emptyOutputBuffer, true);
     FALSE_LOG_MSG(status == Status::OK, "PushBuffer fail");
@@ -375,8 +373,7 @@ void VideoCaptureFilter::UpdateBufferConfig(std::shared_ptr<AVBuffer> buffer, in
 {
     if (startBufferTime_ == TIME_NONE) {
         startBufferTime_ = timestamp;
-        buffer->flag_ =
-            (uint32_t)Plugins::AVBufferFlag::SYNC_FRAME | (uint32_t)Plugins::AVBufferFlag::CODEC_DATA;
+        buffer->flag_ = (uint32_t)Plugins::AVBufferFlag::SYNC_FRAME | (uint32_t)Plugins::AVBufferFlag::CODEC_DATA;
     }
     latestBufferTime_ = timestamp;
     if (refreshTotalPauseTime_) {
@@ -393,5 +390,5 @@ void VideoCaptureFilter::UpdateBufferConfig(std::shared_ptr<AVBuffer> buffer, in
 }
 
 } // namespace Pipeline
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS

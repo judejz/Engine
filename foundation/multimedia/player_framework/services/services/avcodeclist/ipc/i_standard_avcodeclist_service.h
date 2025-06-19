@@ -28,11 +28,11 @@ namespace Media {
 class IStandardAVCodecListService : public IRemoteBroker {
 public:
     virtual ~IStandardAVCodecListService() = default;
-    virtual std::string FindVideoDecoder(const Format &format) = 0;
-    virtual std::string FindVideoEncoder(const Format &format) = 0;
-    virtual std::string FindAudioDecoder(const Format &format) = 0;
-    virtual std::string FindAudioEncoder(const Format &format) = 0;
-    virtual std::vector<CapabilityData>  GetCodecCapabilityInfos() = 0;
+    virtual std::string FindVideoDecoder(const Format& format) = 0;
+    virtual std::string FindVideoEncoder(const Format& format) = 0;
+    virtual std::string FindAudioDecoder(const Format& format) = 0;
+    virtual std::string FindAudioEncoder(const Format& format) = 0;
+    virtual std::vector<CapabilityData> GetCodecCapabilityInfos() = 0;
     virtual int32_t DestroyStub() = 0;
 
     /**

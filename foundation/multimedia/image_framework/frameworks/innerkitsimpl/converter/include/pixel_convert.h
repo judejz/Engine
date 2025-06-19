@@ -37,9 +37,9 @@ struct ProcFuncExtension {
 };
 
 struct BufferInfo {
-    void *pixels;
+    void* pixels;
     int32_t rowStride;
-    ImageInfo *imageInfo;
+    ImageInfo* imageInfo;
 };
 
 // These values SHOULD be sync with image_type.h PixelFormat
@@ -139,23 +139,22 @@ static inline uint32_t Unpremul255(uint32_t colorComponent, uint32_t alpha)
 
 static inline uint32_t FloatToUint(float f)
 {
-    uint32_t *p = reinterpret_cast<uint32_t*>(&f);
+    uint32_t* p = reinterpret_cast<uint32_t*>(&f);
     return *p;
 }
 
 static inline float UintToFloat(uint32_t ui)
 {
-    float *pf = reinterpret_cast<float*>(&ui);
+    float* pf = reinterpret_cast<float*>(&ui);
     return *pf;
 }
 
 static inline uint16_t FloatToHalf(float f)
 {
     uint32_t u32 = FloatToUint(f);
-    uint16_t u16 = static_cast<uint16_t>(
-        (((u32 & MAX_31_BIT_VALUE) >> SHIFT_HALF_BIT) - SHIFT_7_MASK) & MAX_16_BIT_VALUE);
-    u16 |= static_cast<uint16_t>(
-        ((u32 & SHIFT_32_MASK) >> SHIFT_16_BIT) & MAX_16_BIT_VALUE);
+    uint16_t u16 =
+        static_cast<uint16_t>((((u32 & MAX_31_BIT_VALUE) >> SHIFT_HALF_BIT) - SHIFT_7_MASK) & MAX_16_BIT_VALUE);
+    u16 |= static_cast<uint16_t>(((u32 & SHIFT_32_MASK) >> SHIFT_16_BIT) & MAX_16_BIT_VALUE);
     return u16;
 }
 
@@ -179,21 +178,21 @@ static inline uint32_t HalfToUint32(const uint8_t* ui, bool isLittleEndian)
     return static_cast<uint32_t>(fRet);
 }
 
-using ProcFuncType = void (*)(void *destinationRow, const uint8_t *sourceRow, uint32_t sourceWidth,
-                              const ProcFuncExtension &extension);
+using ProcFuncType = void (*)(
+    void* destinationRow, const uint8_t* sourceRow, uint32_t sourceWidth, const ProcFuncExtension& extension);
 class PixelConvert {
 public:
     PixelConvert(ProcFuncType funcPtr, ProcFuncExtension extension, bool isNeedConvert);
     ~PixelConvert() = default;
-    static std::unique_ptr<PixelConvert> Create(const ImageInfo &srcInfo, const ImageInfo &dstInfo);
-    void Convert(void *destinationPixels, const uint8_t *sourcePixels, uint32_t sourcePixelsNum);
+    static std::unique_ptr<PixelConvert> Create(const ImageInfo& srcInfo, const ImageInfo& dstInfo);
+    void Convert(void* destinationPixels, const uint8_t* sourcePixels, uint32_t sourcePixelsNum);
 
-    static int32_t PixelsConvert(const BufferInfo &srcInfo, BufferInfo &dstInfo, int32_t srcLength, bool useDMA);
+    static int32_t PixelsConvert(const BufferInfo& srcInfo, BufferInfo& dstInfo, int32_t srcLength, bool useDMA);
 
 private:
-    static AlphaConvertType GetAlphaConvertType(const AlphaType &srcType, const AlphaType &dstType);
-    static bool IsValidRowStride(int32_t rowStride, const ImageInfo &imageInfo);
-    static bool IsValidBufferInfo(const BufferInfo &bufferInfo);
+    static AlphaConvertType GetAlphaConvertType(const AlphaType& srcType, const AlphaType& dstType);
+    static bool IsValidRowStride(int32_t rowStride, const ImageInfo& imageInfo);
+    static bool IsValidBufferInfo(const BufferInfo& bufferInfo);
 
     ProcFuncType procFunc_;
     ProcFuncExtension procFuncExtension_;

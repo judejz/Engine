@@ -25,11 +25,12 @@ namespace AudioStandard {
 class IpcStreamListenerStub : public IRemoteStub<IpcStreamListener> {
 public:
     virtual ~IpcStreamListenerStub() = default;
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-private:
-    static bool CheckInterfaceToken(MessageParcel &data);
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
-    int32_t HandleOnOperationHandled(MessageParcel &data, MessageParcel &reply);
+private:
+    static bool CheckInterfaceToken(MessageParcel& data);
+
+    int32_t HandleOnOperationHandled(MessageParcel& data, MessageParcel& reply);
 };
 } // namespace AudioStandard
 } // namespace OHOS

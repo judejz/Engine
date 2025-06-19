@@ -24,24 +24,16 @@ namespace DistributedDB {
 namespace {
 const int INVALID_LIMIT = INT_MAX;
 const int LIMIT_FIELD_VALUE_SIZE = 2;
-}
+} // namespace
 
 QueryObject::QueryObject()
-    : isValid_(true),
-      initialized_(false),
-      limit_(INVALID_LIMIT),
-      offset_(0),
-      hasOrderBy_(false),
-      hasLimit_(false),
-      hasPrefixKey_(false),
-      hasInKeys_(false),
-      orderByCounts_(0)
-{
-}
+    : isValid_(true), initialized_(false), limit_(INVALID_LIMIT), offset_(0), hasOrderBy_(false), hasLimit_(false),
+      hasPrefixKey_(false), hasInKeys_(false), orderByCounts_(0)
+{}
 
 void QueryObject::SetAttrWithQueryObjNodes()
 {
-    for (const auto &iter : queryObjNodes_) {
+    for (const auto& iter : queryObjNodes_) {
         SymbolType symbolType = SqliteQueryHelper::GetSymbolType(iter.operFlag);
         if (iter.operFlag == QueryObjType::LIMIT) {
             hasLimit_ = true;
@@ -59,20 +51,11 @@ void QueryObject::SetAttrWithQueryObjNodes()
     }
 }
 
-QueryObject::QueryObject(const Query &query)
-    : QueryObject(GetQueryInfo::GetQueryExpression(query))
-{
-}
+QueryObject::QueryObject(const Query& query) : QueryObject(GetQueryInfo::GetQueryExpression(query)) {}
 
-QueryObject::QueryObject(const QueryExpression &queryExpression)
-    : initialized_(false),
-      limit_(INVALID_LIMIT),
-      offset_(0),
-      hasOrderBy_(false),
-      hasLimit_(false),
-      hasPrefixKey_(false),
-      hasInKeys_(false),
-      orderByCounts_(0)
+QueryObject::QueryObject(const QueryExpression& queryExpression)
+    : initialized_(false), limit_(INVALID_LIMIT), offset_(0), hasOrderBy_(false), hasLimit_(false),
+      hasPrefixKey_(false), hasInKeys_(false), orderByCounts_(0)
 {
     QueryExpression queryExpressions = queryExpression;
     queryObjNodes_ = queryExpressions.GetQueryExpression();
@@ -88,26 +71,16 @@ QueryObject::QueryObject(const QueryExpression &queryExpression)
     validStatus = queryExpressions.GetExpressionStatus();
 }
 
-QueryObject::QueryObject(const std::list<QueryObjNode> &queryObjNodes, const std::vector<uint8_t> &prefixKey,
-    const std::set<Key> &keys)
-    : queryObjNodes_(queryObjNodes),
-      prefixKey_(prefixKey),
-      keys_(keys),
-      isValid_(true),
-      initialized_(false),
-      limit_(INVALID_LIMIT),
-      offset_(0),
-      hasOrderBy_(false),
-      hasLimit_(false),
-      hasPrefixKey_(false),
-      hasInKeys_(false),
+QueryObject::QueryObject(
+    const std::list<QueryObjNode>& queryObjNodes, const std::vector<uint8_t>& prefixKey, const std::set<Key>& keys)
+    : queryObjNodes_(queryObjNodes), prefixKey_(prefixKey), keys_(keys), isValid_(true), initialized_(false),
+      limit_(INVALID_LIMIT), offset_(0), hasOrderBy_(false), hasLimit_(false), hasPrefixKey_(false), hasInKeys_(false),
       orderByCounts_(0)
 {
     SetAttrWithQueryObjNodes();
 }
 
-QueryObject::~QueryObject()
-{}
+QueryObject::~QueryObject() {}
 
 int QueryObject::Init()
 {
@@ -125,15 +98,15 @@ int QueryObject::Init()
     return errCode;
 }
 
-SqliteQueryHelper QueryObject::GetQueryHelper(int &errCode)
+SqliteQueryHelper QueryObject::GetQueryHelper(int& errCode)
 {
     errCode = Init();
     if (errCode != E_OK) {
-        return SqliteQueryHelper(QueryObjInfo{});
+        return SqliteQueryHelper(QueryObjInfo {});
     }
-    QueryObjInfo info {schema_, queryObjNodes_, prefixKey_, suggestIndex_, keys_,
-        orderByCounts_, isValid_, hasOrderBy_, hasLimit_, hasPrefixKey_, tableName_, isTableNameSpecified_, sortType_};
-    return SqliteQueryHelper {info}; // compiler RVO by default, and RVO is generally required after C++17
+    QueryObjInfo info { schema_, queryObjNodes_, prefixKey_, suggestIndex_, keys_, orderByCounts_, isValid_,
+        hasOrderBy_, hasLimit_, hasPrefixKey_, tableName_, isTableNameSpecified_, sortType_ };
+    return SqliteQueryHelper { info }; // compiler RVO by default, and RVO is generally required after C++17
 }
 
 bool QueryObject::IsValid()
@@ -149,13 +122,13 @@ bool QueryObject::HasLimit() const
     return hasLimit_;
 }
 
-void QueryObject::GetLimitVal(int &limit, int &offset) const
+void QueryObject::GetLimitVal(int& limit, int& offset) const
 {
     limit = limit_;
     offset = offset_;
 }
 
-void QueryObject::SetSchema(const SchemaObject &schema)
+void QueryObject::SetSchema(const SchemaObject& schema)
 {
     schema_ = schema;
 }
@@ -169,7 +142,7 @@ bool QueryObject::IsCountValid() const
     return true;
 }
 
-const std::vector<uint8_t> &QueryObject::GetPrefixKey() const
+const std::vector<uint8_t>& QueryObject::GetPrefixKey() const
 {
     return prefixKey_;
 }
@@ -216,7 +189,7 @@ int QueryObject::ParseQueryObjNodes()
     return errCode;
 }
 
-int QueryObject::ParseNode(const std::list<QueryObjNode>::iterator &iter)
+int QueryObject::ParseNode(const std::list<QueryObjNode>::iterator& iter)
 {
     // The object is newly instantiated in the connection, and there is no reentrancy problem.
     if (!iter->IsValid()) {
@@ -261,7 +234,7 @@ int QueryObject::ParseNode(const std::list<QueryObjNode>::iterator &iter)
     return E_OK;
 }
 
-int QueryObject::ParseNodeByOperFlag(const std::list<QueryObjNode>::iterator &iter)
+int QueryObject::ParseNodeByOperFlag(const std::list<QueryObjNode>::iterator& iter)
 {
     switch (iter->operFlag) {
         case QueryObjType::LIMIT:
@@ -278,7 +251,7 @@ int QueryObject::ParseNodeByOperFlag(const std::list<QueryObjNode>::iterator &it
     }
 }
 
-int QueryObject::CheckLinkerBefore(const std::list<QueryObjNode>::iterator &iter) const
+int QueryObject::CheckLinkerBefore(const std::list<QueryObjNode>::iterator& iter) const
 {
     auto preIter = std::prev(iter, 1);
     SymbolType symbolType = SqliteQueryHelper::GetSymbolType(preIter->operFlag);
@@ -291,7 +264,7 @@ int QueryObject::CheckLinkerBefore(const std::list<QueryObjNode>::iterator &iter
     return E_OK;
 }
 
-int QueryObject::CheckEqualFormat(const std::list<QueryObjNode>::iterator &iter) const
+int QueryObject::CheckEqualFormat(const std::list<QueryObjNode>::iterator& iter) const
 {
     if (!schema_.IsSchemaValid()) {
         LOGE("Schema is invalid!");
@@ -310,8 +283,8 @@ int QueryObject::CheckEqualFormat(const std::list<QueryObjNode>::iterator &iter)
     FieldType schemaFieldType = FieldType::LEAF_FIELD_BOOL;
     errCode = schema_.CheckQueryableAndGetFieldType(fieldPath, schemaFieldType);
     if (errCode != E_OK) {
-        LOGE("Get field type fail when check compare format! errCode = %d, fieldType = %u",
-            errCode, static_cast<unsigned>(schemaFieldType));
+        LOGE("Get field type fail when check compare format! errCode = %d, fieldType = %u", errCode,
+            static_cast<unsigned>(schemaFieldType));
         return -E_INVALID_QUERY_FIELD;
     }
 
@@ -333,7 +306,7 @@ int QueryObject::CheckEqualFormat(const std::list<QueryObjNode>::iterator &iter)
     return E_OK;
 }
 
-int QueryObject::CheckLinkerFormat(const std::list<QueryObjNode>::iterator &iter) const
+int QueryObject::CheckLinkerFormat(const std::list<QueryObjNode>::iterator& iter) const
 {
     auto itPre = iter;
     for (; itPre != queryObjNodes_.begin(); itPre = std::prev(itPre, 1)) {
@@ -361,7 +334,7 @@ int QueryObject::CheckLinkerFormat(const std::list<QueryObjNode>::iterator &iter
     return CheckLinkerBefore(iter);
 }
 
-int QueryObject::CheckSuggestIndexFormat(const std::list<QueryObjNode>::iterator &iter) const
+int QueryObject::CheckSuggestIndexFormat(const std::list<QueryObjNode>::iterator& iter) const
 {
     auto next = std::next(iter, 1);
     if (next != queryObjNodes_.end()) {
@@ -371,7 +344,7 @@ int QueryObject::CheckSuggestIndexFormat(const std::list<QueryObjNode>::iterator
     return E_OK;
 }
 
-int QueryObject::CheckOrderByFormat(const std::list<QueryObjNode>::iterator &iter)
+int QueryObject::CheckOrderByFormat(const std::list<QueryObjNode>::iterator& iter)
 {
     if (!schema_.IsSchemaValid()) {
         return -E_NOT_SUPPORT;
@@ -397,11 +370,11 @@ int QueryObject::CheckOrderByFormat(const std::list<QueryObjNode>::iterator &ite
     return E_OK;
 }
 
-int QueryObject::CheckLimitFormat(const std::list<QueryObjNode>::iterator &iter) const
+int QueryObject::CheckLimitFormat(const std::list<QueryObjNode>::iterator& iter) const
 {
     auto next = std::next(iter, 1);
-    if (next != queryObjNodes_.end() && SqliteQueryHelper::GetSymbolType(next->operFlag) !=
-        SymbolType::SUGGEST_INDEX_SYMBOL) {
+    if (next != queryObjNodes_.end() &&
+        SqliteQueryHelper::GetSymbolType(next->operFlag) != SymbolType::SUGGEST_INDEX_SYMBOL) {
         LOGE("Limit should be last node or just before suggest-index node!");
         return -E_INVALID_QUERY_FORMAT;
     }
@@ -410,27 +383,26 @@ int QueryObject::CheckLimitFormat(const std::list<QueryObjNode>::iterator &iter)
 
 bool QueryObject::IsQueryOnlyByKey() const
 {
-    return std::none_of(queryObjNodes_.begin(), queryObjNodes_.end(), [&](const QueryObjNode &node) {
+    return std::none_of(queryObjNodes_.begin(), queryObjNodes_.end(), [&](const QueryObjNode& node) {
         return node.operFlag != QueryObjType::LIMIT && node.operFlag != QueryObjType::QUERY_BY_KEY_PREFIX &&
-            node.operFlag != QueryObjType::IN_KEYS;
+               node.operFlag != QueryObjType::IN_KEYS;
     });
 }
 
 bool QueryObject::IsQueryByRange() const
 {
-    return std::any_of(queryObjNodes_.begin(), queryObjNodes_.end(), [&](const QueryObjNode &node) {
-        return node.operFlag == QueryObjType::KEY_RANGE;
-    });
+    return std::any_of(queryObjNodes_.begin(), queryObjNodes_.end(),
+        [&](const QueryObjNode& node) { return node.operFlag == QueryObjType::KEY_RANGE; });
 }
 
 bool QueryObject::IsQueryForRelationalDB() const
 {
     return isTableNameSpecified_ &&
-        std::none_of(queryObjNodes_.begin(), queryObjNodes_.end(), [&](const QueryObjNode &node) {
-        return node.operFlag != QueryObjType::EQUALTO && node.operFlag != QueryObjType::NOT_EQUALTO &&
-            node.operFlag != QueryObjType::AND && node.operFlag != QueryObjType::OR &&
-            node.operFlag != QueryObjType::ORDERBY && node.operFlag != QueryObjType::LIMIT;
-    });
+           std::none_of(queryObjNodes_.begin(), queryObjNodes_.end(), [&](const QueryObjNode& node) {
+               return node.operFlag != QueryObjType::EQUALTO && node.operFlag != QueryObjType::NOT_EQUALTO &&
+                      node.operFlag != QueryObjType::AND && node.operFlag != QueryObjType::OR &&
+                      node.operFlag != QueryObjType::ORDERBY && node.operFlag != QueryObjType::LIMIT;
+           });
 }
 
 bool QueryObject::HasOrderBy() const
@@ -453,7 +425,7 @@ int QueryObject::CheckInKeys() const
         LOGE("Inkeys cannot be over 128.");
         return -E_MAX_LIMITS;
     }
-    for (const auto &key : keys_) {
+    for (const auto& key : keys_) {
         if (key.empty() || key.size() > DBConstant::MAX_KEY_SIZE) {
             LOGE("The key in Inkeys cannot be empty or overlong, size:%zu.", key.size());
             return -E_INVALID_ARGS;
@@ -463,12 +435,12 @@ int QueryObject::CheckInKeys() const
 }
 
 #ifdef RELATIONAL_STORE
-int QueryObject::SetSchema(const RelationalSchemaObject &schemaObj)
+int QueryObject::SetSchema(const RelationalSchemaObject& schemaObj)
 {
     if (!isTableNameSpecified_) {
         return -E_INVALID_ARGS;
     }
-    const auto &tableInfo = schemaObj.GetTable(tableName_);
+    const auto& tableInfo = schemaObj.GetTable(tableName_);
     SchemaObject schema(tableInfo);
     schema_ = schema;
     return E_OK;
@@ -479,7 +451,7 @@ void QueryObject::SetLimit(int limit, int offset)
 {
     limit_ = limit;
     offset_ = offset;
-    for (auto &iter : queryObjNodes_) {
+    for (auto& iter : queryObjNodes_) {
         if (iter.operFlag == QueryObjType::LIMIT) {
             if (iter.fieldValue.size() == LIMIT_FIELD_VALUE_SIZE) {
                 iter.fieldValue[0].integerValue = limit_;
@@ -490,13 +462,13 @@ void QueryObject::SetLimit(int limit, int offset)
     }
 }
 
-void QueryObject::SetTableName(const std::string &tableName)
+void QueryObject::SetTableName(const std::string& tableName)
 {
     tableName_ = tableName;
     isTableNameSpecified_ = true;
 }
 
-const std::string &QueryObject::GetTableName() const
+const std::string& QueryObject::GetTableName() const
 {
     return tableName_;
 }
@@ -516,20 +488,20 @@ SortType QueryObject::GetSortType() const
     return sortType_;
 }
 
-int QueryObject::CheckPrimaryKey(const std::map<int, FieldName> &primaryKeyMap) const
+int QueryObject::CheckPrimaryKey(const std::map<int, FieldName>& primaryKeyMap) const
 {
     // 1 primary key and name is "rowid" means no user-defined rowid
     if (primaryKeyMap.size() == 1 && primaryKeyMap.begin()->second == "rowid") {
         return -E_NOT_SUPPORT;
     }
     std::set<std::string> pkSet;
-    for (const auto &item : primaryKeyMap) {
+    for (const auto& item : primaryKeyMap) {
         std::string pk = item.second;
         std::transform(pk.begin(), pk.end(), pk.begin(), ::tolower);
         pkSet.insert(pk);
     }
     std::set<std::string> queryPkSet;
-    for (const auto &queryObjNode : queryObjNodes_) {
+    for (const auto& queryObjNode : queryObjNodes_) {
         if (queryObjNode.operFlag != QueryObjType::IN && queryObjNode.operFlag != QueryObjType::EQUALTO) {
             continue;
         }
@@ -552,9 +524,8 @@ int QueryObject::CheckPrimaryKey(const std::map<int, FieldName> &primaryKeyMap) 
     return E_OK;
 }
 
-std::vector<QueryExpression> QueryObject::GetQueryExpressions(const Query &query)
+std::vector<QueryExpression> QueryObject::GetQueryExpressions(const Query& query)
 {
     return GetQueryInfo::GetQueryExpression(query).GetQueryExpressions();
 }
-}
-
+} // namespace DistributedDB

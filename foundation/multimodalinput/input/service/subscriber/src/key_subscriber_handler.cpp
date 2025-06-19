@@ -89,11 +89,11 @@ int32_t KeySubscriberHandler::SubscribeKeyEvent(
         return RET_ERR;
     }
 
-    for (const auto &keyCode : keyOption->GetPreKeys()) {
+    for (const auto& keyCode : keyOption->GetPreKeys()) {
         MMI_HILOGD("keyOption->prekey:%{public}d", keyCode);
     }
     MMI_HILOGI("SubscribeId:%{public}d, finalKey:%{public}d,"
-        "isFinalKeyDown:%{public}s, finalKeyDownDuration:%{public}d, pid:%{public}d",
+               "isFinalKeyDown:%{public}s, finalKeyDownDuration:%{public}d, pid:%{public}d",
         subscribeId, keyOption->GetFinalKey(), keyOption->IsFinalKeyDown() ? "true" : "false",
         keyOption->GetFinalKeyDownDuration(), sess->GetPid());
     auto subscriber = std::make_shared<Subscriber>(subscribeId, sess, keyOption);
@@ -114,15 +114,16 @@ int32_t KeySubscriberHandler::RemoveSubscriber(SessionPtr sess, int32_t subscrib
 {
     CALL_DEBUG_ENTER;
     for (auto iter = subscriberMap_.begin(); iter != subscriberMap_.end(); iter++) {
-        auto &subscribers = iter->second;
+        auto& subscribers = iter->second;
         for (auto it = subscribers.begin(); it != subscribers.end(); it++) {
             if ((*it)->id_ == subscribeId && (*it)->sess_ == sess) {
                 ClearTimer(*it);
                 auto option = (*it)->keyOption_;
                 CHKPR(option, ERROR_NULL_POINTER);
                 MMI_HILOGI("SubscribeId:%{public}d, finalKey:%{public}d, isFinalKeyDown:%{public}s,"
-                    "finalKeyDownDuration:%{public}d, pid:%{public}d", subscribeId, option->GetFinalKey(),
-                    option->IsFinalKeyDown() ? "true" : "false", option->GetFinalKeyDownDuration(), sess->GetPid());
+                           "finalKeyDownDuration:%{public}d, pid:%{public}d",
+                    subscribeId, option->GetFinalKey(), option->IsFinalKeyDown() ? "true" : "false",
+                    option->GetFinalKeyDownDuration(), sess->GetPid());
                 subscribers.erase(it);
                 return RET_OK;
             }
@@ -131,14 +132,13 @@ int32_t KeySubscriberHandler::RemoveSubscriber(SessionPtr sess, int32_t subscrib
     return RET_ERR;
 }
 
-void KeySubscriberHandler::AddSubscriber(std::shared_ptr<Subscriber> subscriber,
-    std::shared_ptr<KeyOption> option)
+void KeySubscriberHandler::AddSubscriber(std::shared_ptr<Subscriber> subscriber, std::shared_ptr<KeyOption> option)
 {
     CALL_DEBUG_ENTER;
     CHKPV(subscriber);
     CHKPV(option);
     PrintKeyOption(option);
-    for (auto &iter : subscriberMap_) {
+    for (auto& iter : subscriberMap_) {
         if (IsEqualKeyOption(option, iter.first)) {
             MMI_HILOGI("add subscriber Id:%{public}d", subscriber->id_);
             iter.second.push_back(std::move(subscriber));
@@ -147,11 +147,10 @@ void KeySubscriberHandler::AddSubscriber(std::shared_ptr<Subscriber> subscriber,
         }
     }
     MMI_HILOGI("add subscriber Id:%{public}d", subscriber->id_);
-    subscriberMap_[option] = {subscriber};
+    subscriberMap_[option] = { subscriber };
 }
 
-bool KeySubscriberHandler::IsEqualKeyOption(std::shared_ptr<KeyOption> newOption,
-    std::shared_ptr<KeyOption> oldOption)
+bool KeySubscriberHandler::IsEqualKeyOption(std::shared_ptr<KeyOption> newOption, std::shared_ptr<KeyOption> oldOption)
 {
     CALL_DEBUG_ENTER;
     CHKPF(newOption);
@@ -180,7 +179,7 @@ bool KeySubscriberHandler::IsEqualKeyOption(std::shared_ptr<KeyOption> newOption
     return true;
 }
 
-void KeySubscriberHandler::GetForegroundPids(std::set<int32_t> &pids)
+void KeySubscriberHandler::GetForegroundPids(std::set<int32_t>& pids)
 {
     CALL_DEBUG_ENTER;
     std::vector<AppExecFwk::AppStateData> list = APP_OBSERVER_MGR->GetForegroundAppData();
@@ -200,19 +199,18 @@ int32_t KeySubscriberHandler::EnableCombineKey(bool enable)
 bool KeySubscriberHandler::IsFunctionKey(const std::shared_ptr<KeyEvent> keyEvent)
 {
     MMI_HILOGD("Is Funciton Key In");
-    if (keyEvent->GetKeyCode() == KeyEvent::KEYCODE_BRIGHTNESS_DOWN
-        || keyEvent->GetKeyCode() == KeyEvent::KEYCODE_BRIGHTNESS_UP) {
+    if (keyEvent->GetKeyCode() == KeyEvent::KEYCODE_BRIGHTNESS_DOWN ||
+        keyEvent->GetKeyCode() == KeyEvent::KEYCODE_BRIGHTNESS_UP) {
         return true;
     }
-    if (keyEvent->GetKeyCode() == KeyEvent::KEYCODE_VOLUME_UP
-        || keyEvent->GetKeyCode() == KeyEvent::KEYCODE_VOLUME_DOWN
-        || keyEvent->GetKeyCode() == KeyEvent::KEYCODE_VOLUME_MUTE) {
+    if (keyEvent->GetKeyCode() == KeyEvent::KEYCODE_VOLUME_UP ||
+        keyEvent->GetKeyCode() == KeyEvent::KEYCODE_VOLUME_DOWN ||
+        keyEvent->GetKeyCode() == KeyEvent::KEYCODE_VOLUME_MUTE) {
         return true;
     }
-    if (keyEvent->GetKeyCode() == KeyEvent::KEYCODE_MUTE
-        || keyEvent->GetKeyCode() == KeyEvent::KEYCODE_SWITCHVIDEOMODE
-        || keyEvent->GetKeyCode() == KeyEvent::KEYCODE_WLAN
-        || keyEvent->GetKeyCode() == KeyEvent::KEYCODE_CONFIG) {
+    if (keyEvent->GetKeyCode() == KeyEvent::KEYCODE_MUTE ||
+        keyEvent->GetKeyCode() == KeyEvent::KEYCODE_SWITCHVIDEOMODE ||
+        keyEvent->GetKeyCode() == KeyEvent::KEYCODE_WLAN || keyEvent->GetKeyCode() == KeyEvent::KEYCODE_CONFIG) {
         return true;
     }
     return false;
@@ -240,7 +238,7 @@ bool KeySubscriberHandler::IsEnableCombineKey(const std::shared_ptr<KeyEvent> ke
         return IsEnableCombineKeySwipe(keyEvent);
     }
     if (keyEvent->GetKeyCode() == KeyEvent::KEYCODE_L) {
-        for (const auto &item : keyEvent->GetKeyItems()) {
+        for (const auto& item : keyEvent->GetKeyItems()) {
             int32_t keyCode = item.GetKeyCode();
             if (keyCode != KeyEvent::KEYCODE_L && keyCode != KeyEvent::KEYCODE_META_LEFT &&
                 keyCode != KeyEvent::KEYCODE_META_RIGHT) {
@@ -254,7 +252,7 @@ bool KeySubscriberHandler::IsEnableCombineKey(const std::shared_ptr<KeyEvent> ke
 
 bool KeySubscriberHandler::IsEnableCombineKeySwipe(const std::shared_ptr<KeyEvent> keyEvent)
 {
-    for (const auto &item : keyEvent->GetKeyItems()) {
+    for (const auto& item : keyEvent->GetKeyItems()) {
         int32_t keyCode = item.GetKeyCode();
         if (keyCode != KeyEvent::KEYCODE_CTRL_LEFT && keyCode != KeyEvent::KEYCODE_META_LEFT &&
             keyCode != KeyEvent::KEYCODE_DPAD_RIGHT && keyCode != KeyEvent::KEYCODE_CTRL_RIGHT) {
@@ -269,15 +267,14 @@ bool KeySubscriberHandler::HandleRingMute(std::shared_ptr<KeyEvent> keyEvent)
     CALL_DEBUG_ENTER;
     CHKPF(keyEvent);
     if (keyEvent->GetKeyCode() != KeyEvent::KEYCODE_VOLUME_DOWN &&
-        keyEvent->GetKeyCode() != KeyEvent::KEYCODE_VOLUME_UP &&
-        keyEvent->GetKeyCode() != KeyEvent::KEYCODE_POWER) {
+        keyEvent->GetKeyCode() != KeyEvent::KEYCODE_VOLUME_UP && keyEvent->GetKeyCode() != KeyEvent::KEYCODE_POWER) {
         MMI_HILOGE("There is no need to set mute");
         return false;
     }
     int32_t ret = -1;
     if (DEVICE_MONITOR->GetCallState() == StateType::CALL_STATUS_INCOMING) {
         if (!AudioStandard::AudioSystemManager::GetInstance()->IsStreamMute(
-            AudioStandard::AudioVolumeType::STREAM_RING)) {
+                AudioStandard::AudioVolumeType::STREAM_RING)) {
             ret = AudioStandard::AudioSystemManager::GetInstance()->SetMute(
                 AudioStandard::AudioVolumeType::STREAM_RING, true);
             if (ret != ERR_OK) {
@@ -318,15 +315,14 @@ bool KeySubscriberHandler::OnSubscribeKeyEvent(std::shared_ptr<KeyEvent> keyEven
     }
     keyEvent_ = KeyEvent::Clone(keyEvent);
     int32_t keyAction = keyEvent->GetKeyAction();
-    MMI_HILOGD("keyCode:%{public}d, keyAction:%{public}s", keyEvent->GetKeyCode(),
-        KeyEvent::ActionToString(keyAction));
-    if (needSkipPowerKeyUp_ && keyEvent->GetKeyCode() == KeyEvent::KEYCODE_POWER
-        && keyAction == KeyEvent::KEY_ACTION_UP) {
+    MMI_HILOGD("keyCode:%{public}d, keyAction:%{public}s", keyEvent->GetKeyCode(), KeyEvent::ActionToString(keyAction));
+    if (needSkipPowerKeyUp_ && keyEvent->GetKeyCode() == KeyEvent::KEYCODE_POWER &&
+        keyAction == KeyEvent::KEY_ACTION_UP) {
         MMI_HILOGD("Skip power key up");
         needSkipPowerKeyUp_ = false;
         return true;
     }
-    for (const auto &keyCode : keyEvent->GetPressedKeys()) {
+    for (const auto& keyCode : keyEvent->GetPressedKeys()) {
         MMI_HILOGD("Pressed KeyCode:%{public}d", keyCode);
     }
     bool handled = false;
@@ -349,7 +345,7 @@ void KeySubscriberHandler::OnSessionDelete(SessionPtr sess)
     CALL_DEBUG_ENTER;
     CHKPV(sess);
     for (auto iter = subscriberMap_.begin(); iter != subscriberMap_.end(); iter++) {
-        auto &subscribers = iter->second;
+        auto& subscribers = iter->second;
         for (auto it = subscribers.begin(); it != subscribers.end();) {
             if ((*it)->sess_ == sess) {
                 ClearTimer(*it);
@@ -361,8 +357,8 @@ void KeySubscriberHandler::OnSessionDelete(SessionPtr sess)
     }
 }
 
-bool KeySubscriberHandler::IsPreKeysMatch(const std::set<int32_t> &preKeys,
-                                          const std::vector<int32_t> &pressedKeys) const
+bool KeySubscriberHandler::IsPreKeysMatch(
+    const std::set<int32_t>& preKeys, const std::vector<int32_t>& pressedKeys) const
 {
     if (preKeys.size() == 0) {
         return true;
@@ -372,7 +368,7 @@ bool KeySubscriberHandler::IsPreKeysMatch(const std::set<int32_t> &preKeys,
         return false;
     }
 
-    for (const auto &pressedKey : pressedKeys) {
+    for (const auto& pressedKey : pressedKeys) {
         auto it = std::find(preKeys.begin(), preKeys.end(), pressedKey);
         if (it == preKeys.end()) {
             return false;
@@ -382,14 +378,14 @@ bool KeySubscriberHandler::IsPreKeysMatch(const std::set<int32_t> &preKeys,
     return true;
 }
 
-bool KeySubscriberHandler::IsEqualPreKeys(const std::set<int32_t> &preKeys, const std::set<int32_t> &pressedKeys)
+bool KeySubscriberHandler::IsEqualPreKeys(const std::set<int32_t>& preKeys, const std::set<int32_t>& pressedKeys)
 {
     if (preKeys.size() != pressedKeys.size()) {
         MMI_HILOGD("pre key size not equal");
         return false;
     }
 
-    for (const auto &pressedKey : pressedKeys) {
+    for (const auto& pressedKey : pressedKeys) {
         auto it = std::find(preKeys.begin(), preKeys.end(), pressedKey);
         if (it == preKeys.end()) {
             return false;
@@ -399,13 +395,13 @@ bool KeySubscriberHandler::IsEqualPreKeys(const std::set<int32_t> &preKeys, cons
     return true;
 }
 
-bool KeySubscriberHandler::IsMatchForegroundPid(std::list<std::shared_ptr<Subscriber>> subs,
-    std::set<int32_t> foregroundPids)
+bool KeySubscriberHandler::IsMatchForegroundPid(
+    std::list<std::shared_ptr<Subscriber>> subs, std::set<int32_t> foregroundPids)
 {
     CALL_DEBUG_ENTER;
     isForegroundExits_ = false;
     foregroundPids_.clear();
-    for (const auto &item : subs) {
+    for (const auto& item : subs) {
         CHKPF(item);
         auto sess = item->sess_;
         CHKPF(sess);
@@ -415,13 +411,12 @@ bool KeySubscriberHandler::IsMatchForegroundPid(std::list<std::shared_ptr<Subscr
             isForegroundExits_ = true;
         }
     }
-    MMI_HILOGD("isForegroundExits_:%{public}d, foregroundPids:%{public}zu",
-        isForegroundExits_, foregroundPids_.size());
+    MMI_HILOGD("isForegroundExits_:%{public}d, foregroundPids:%{public}zu", isForegroundExits_, foregroundPids_.size());
     return isForegroundExits_;
 }
 
-void KeySubscriberHandler::NotifyKeyDownSubscriber(const std::shared_ptr<KeyEvent> &keyEvent,
-    std::shared_ptr<KeyOption> keyOption, std::list<std::shared_ptr<Subscriber>> &subscribers, bool &handled)
+void KeySubscriberHandler::NotifyKeyDownSubscriber(const std::shared_ptr<KeyEvent>& keyEvent,
+    std::shared_ptr<KeyOption> keyOption, std::list<std::shared_ptr<Subscriber>>& subscribers, bool& handled)
 {
     CALL_DEBUG_ENTER;
     CHKPV(keyEvent);
@@ -433,11 +428,11 @@ void KeySubscriberHandler::NotifyKeyDownSubscriber(const std::shared_ptr<KeyEven
         NotifyKeyDownDelay(keyEvent, subscribers, handled);
     }
 }
-void KeySubscriberHandler::NotifyKeyDownRightNow(const std::shared_ptr<KeyEvent> &keyEvent,
-    std::list<std::shared_ptr<Subscriber>> &subscribers, bool &handled)
+void KeySubscriberHandler::NotifyKeyDownRightNow(
+    const std::shared_ptr<KeyEvent>& keyEvent, std::list<std::shared_ptr<Subscriber>>& subscribers, bool& handled)
 {
     CALL_DEBUG_ENTER;
-    for (auto &subscriber : subscribers) {
+    for (auto& subscriber : subscribers) {
         CHKPC(subscriber);
         auto sess = subscriber->sess_;
         CHKPC(sess);
@@ -450,11 +445,11 @@ void KeySubscriberHandler::NotifyKeyDownRightNow(const std::shared_ptr<KeyEvent>
     }
 }
 
-void KeySubscriberHandler::NotifyKeyDownDelay(const std::shared_ptr<KeyEvent> &keyEvent,
-    std::list<std::shared_ptr<Subscriber>> &subscribers, bool &handled)
+void KeySubscriberHandler::NotifyKeyDownDelay(
+    const std::shared_ptr<KeyEvent>& keyEvent, std::list<std::shared_ptr<Subscriber>>& subscribers, bool& handled)
 {
     CALL_DEBUG_ENTER;
-    for (auto &subscriber : subscribers) {
+    for (auto& subscriber : subscribers) {
         CHKPC(subscriber);
         auto sess = subscriber->sess_;
         CHKPC(sess);
@@ -470,12 +465,12 @@ void KeySubscriberHandler::NotifyKeyDownDelay(const std::shared_ptr<KeyEvent> &k
     }
 }
 
-void KeySubscriberHandler::NotifyKeyUpSubscriber(const std::shared_ptr<KeyEvent> &keyEvent,
-    std::list<std::shared_ptr<Subscriber>> subscribers, bool &handled)
+void KeySubscriberHandler::NotifyKeyUpSubscriber(
+    const std::shared_ptr<KeyEvent>& keyEvent, std::list<std::shared_ptr<Subscriber>> subscribers, bool& handled)
 {
     CALL_DEBUG_ENTER;
     MMI_HILOGD("subscribers size:%{public}zu", subscribers.size());
-    for (auto &subscriber : subscribers) {
+    for (auto& subscriber : subscribers) {
         CHKPC(subscriber);
         auto sess = subscriber->sess_;
         CHKPC(sess);
@@ -486,8 +481,8 @@ void KeySubscriberHandler::NotifyKeyUpSubscriber(const std::shared_ptr<KeyEvent>
     }
 }
 
-void KeySubscriberHandler::NotifySubscriber(std::shared_ptr<KeyEvent> keyEvent,
-    const std::shared_ptr<Subscriber> &subscriber)
+void KeySubscriberHandler::NotifySubscriber(
+    std::shared_ptr<KeyEvent> keyEvent, const std::shared_ptr<Subscriber>& subscriber)
 {
     CALL_DEBUG_ENTER;
     CHKPV(keyEvent);
@@ -504,8 +499,8 @@ void KeySubscriberHandler::NotifySubscriber(std::shared_ptr<KeyEvent> keyEvent,
     CHKPV(sess);
     int32_t fd = sess->GetFd();
     pkt << fd << subscriber->id_;
-    MMI_HILOGI("Notify subscriber id:%{public}d, keycode:%{public}d, pid:%{public}d",
-        subscriber->id_, keyEvent->GetKeyCode(), sess->GetPid());
+    MMI_HILOGI("Notify subscriber id:%{public}d, keycode:%{public}d, pid:%{public}d", subscriber->id_,
+        keyEvent->GetKeyCode(), sess->GetPid());
     if (pkt.ChkRWError()) {
         MMI_HILOGE("Packet write dispatch subscriber failed");
         return;
@@ -516,8 +511,8 @@ void KeySubscriberHandler::NotifySubscriber(std::shared_ptr<KeyEvent> keyEvent,
     }
 }
 
-bool KeySubscriberHandler::AddTimer(const std::shared_ptr<Subscriber> &subscriber,
-                                    const std::shared_ptr<KeyEvent> &keyEvent)
+bool KeySubscriberHandler::AddTimer(
+    const std::shared_ptr<Subscriber>& subscriber, const std::shared_ptr<KeyEvent>& keyEvent)
 {
     CALL_DEBUG_ENTER;
     CHKPF(keyEvent);
@@ -528,7 +523,7 @@ bool KeySubscriberHandler::AddTimer(const std::shared_ptr<Subscriber> &subscribe
         return true;
     }
 
-    auto &keyOption = subscriber->keyOption_;
+    auto& keyOption = subscriber->keyOption_;
     bool isKeyDown = keyOption->IsFinalKeyDown();
     int32_t duration = isKeyDown ? keyOption->GetFinalKeyDownDuration() : keyOption->GetFinalKeyUpDelay();
     if (duration <= 0) {
@@ -542,7 +537,7 @@ bool KeySubscriberHandler::AddTimer(const std::shared_ptr<Subscriber> &subscribe
     }
 
     std::weak_ptr<Subscriber> weakSubscriber = subscriber;
-    subscriber->timerId_ = TimerMgr->AddTimer(duration, 1, [this, weakSubscriber] () {
+    subscriber->timerId_ = TimerMgr->AddTimer(duration, 1, [this, weakSubscriber]() {
         MMI_HILOGD("Timer callback");
         auto subscriber = weakSubscriber.lock();
         CHKPV(subscriber);
@@ -556,7 +551,7 @@ bool KeySubscriberHandler::AddTimer(const std::shared_ptr<Subscriber> &subscribe
     subscriber->keyEvent_ = keyEvent_;
     hasEventExecuting_ = true;
     MMI_HILOGD("Leave, add timer success, subscribeId:%{public}d,"
-        "duration:%{public}d, timerId:%{public}d",
+               "duration:%{public}d, timerId:%{public}d",
         subscriber->id_, duration, subscriber->timerId_);
     return true;
 }
@@ -565,13 +560,13 @@ void KeySubscriberHandler::ClearSubscriberTimer(std::list<std::shared_ptr<Subscr
 {
     CALL_DEBUG_ENTER;
     MMI_HILOGD("clear subscriber timer size:%{public}zu", subscribers.size());
-    for (auto &subscriber : subscribers) {
+    for (auto& subscriber : subscribers) {
         CHKPC(subscriber);
         ClearTimer(subscriber);
     }
 }
 
-void KeySubscriberHandler::ClearTimer(const std::shared_ptr<Subscriber> &subscriber)
+void KeySubscriberHandler::ClearTimer(const std::shared_ptr<Subscriber>& subscriber)
 {
     CALL_DEBUG_ENTER;
     CHKPV(subscriber);
@@ -620,7 +615,7 @@ bool KeySubscriberHandler::InitSessionDeleteCallback()
     return true;
 }
 
-bool KeySubscriberHandler::HandleKeyDown(const std::shared_ptr<KeyEvent> &keyEvent)
+bool KeySubscriberHandler::HandleKeyDown(const std::shared_ptr<KeyEvent>& keyEvent)
 {
     CALL_DEBUG_ENTER;
     CHKPF(keyEvent);
@@ -631,7 +626,7 @@ bool KeySubscriberHandler::HandleKeyDown(const std::shared_ptr<KeyEvent> &keyEve
     std::set<int32_t> pids;
     GetForegroundPids(pids);
     MMI_HILOGI("foreground pid size:%{public}zu", pids.size());
-    for (auto &iter : subscriberMap_) {
+    for (auto& iter : subscriberMap_) {
         auto keyOption = iter.first;
         auto subscribers = iter.second;
         PrintKeyOption(keyOption);
@@ -679,7 +674,7 @@ void KeySubscriberHandler::SubscriberNotifyNap(const std::shared_ptr<Subscriber>
     }
 }
 
-bool KeySubscriberHandler::HandleKeyUp(const std::shared_ptr<KeyEvent> &keyEvent)
+bool KeySubscriberHandler::HandleKeyUp(const std::shared_ptr<KeyEvent>& keyEvent)
 {
     CALL_DEBUG_ENTER;
     CHKPF(keyEvent);
@@ -689,7 +684,7 @@ bool KeySubscriberHandler::HandleKeyUp(const std::shared_ptr<KeyEvent> &keyEvent
     RemoveKeyCode(keyCode, pressedKeys);
     std::set<int32_t> pids;
     GetForegroundPids(pids);
-    for (auto &iter : subscriberMap_) {
+    for (auto& iter : subscriberMap_) {
         auto keyOption = iter.first;
         auto subscribers = iter.second;
         PrintKeyOption(keyOption);
@@ -730,14 +725,14 @@ bool KeySubscriberHandler::HandleKeyUp(const std::shared_ptr<KeyEvent> &keyEvent
     return handled;
 }
 
-bool KeySubscriberHandler::HandleKeyCancel(const std::shared_ptr<KeyEvent> &keyEvent)
+bool KeySubscriberHandler::HandleKeyCancel(const std::shared_ptr<KeyEvent>& keyEvent)
 {
     CALL_DEBUG_ENTER;
     CHKPF(keyEvent);
-    for (auto &iter : subscriberMap_) {
+    for (auto& iter : subscriberMap_) {
         auto keyOption = iter.first;
         auto subscribers = iter.second;
-        for (auto &subscriber : subscribers) {
+        for (auto& subscriber : subscribers) {
             PrintKeyUpLog(subscriber);
             ClearTimer(subscriber);
         }
@@ -748,11 +743,11 @@ bool KeySubscriberHandler::HandleKeyCancel(const std::shared_ptr<KeyEvent> &keyE
 bool KeySubscriberHandler::IsKeyEventSubscribed(int32_t keyCode, int32_t trrigerType)
 {
     CALL_DEBUG_ENTER;
-    for (const auto &iter : subscriberMap_) {
+    for (const auto& iter : subscriberMap_) {
         auto keyOption = iter.first;
         auto subscribers = iter.second;
         MMI_HILOGD("keyOption->finalKey:%{public}d, keyOption->isFinalKeyDown:%{public}s, "
-            "keyOption->finalKeyDownDuration:%{public}d",
+                   "keyOption->finalKeyDownDuration:%{public}d",
             keyOption->GetFinalKey(), keyOption->IsFinalKeyDown() ? "true" : "false",
             keyOption->GetFinalKeyDownDuration());
         int32_t keyAction = KeyEvent::KEY_ACTION_UP;
@@ -779,7 +774,7 @@ bool KeySubscriberHandler::CloneKeyEvent(std::shared_ptr<KeyEvent> keyEvent)
     return true;
 }
 
-void KeySubscriberHandler::RemoveKeyCode(int32_t keyCode, std::vector<int32_t> &keyCodes)
+void KeySubscriberHandler::RemoveKeyCode(int32_t keyCode, std::vector<int32_t>& keyCodes)
 {
     for (auto it = keyCodes.begin(); it != keyCodes.end(); ++it) {
         if (*it == keyCode) {
@@ -808,10 +803,10 @@ bool KeySubscriberHandler::IsRepeatedKeyEvent(std::shared_ptr<KeyEvent> keyEvent
         return false;
     }
 
-    for (const auto &item : keyEvent->GetKeyItems()) {
+    for (const auto& item : keyEvent->GetKeyItems()) {
         int32_t keyCode = item.GetKeyCode();
         bool findResult = false;
-        for (const auto &item1 : keyEvent_->GetKeyItems()) {
+        for (const auto& item1 : keyEvent_->GetKeyItems()) {
             if (keyCode == item1.GetKeyCode()) {
                 findResult = true;
                 break;
@@ -827,7 +822,7 @@ bool KeySubscriberHandler::IsRepeatedKeyEvent(std::shared_ptr<KeyEvent> keyEvent
 void KeySubscriberHandler::RemoveSubscriberKeyUpTimer(int32_t keyCode)
 {
     for (auto iter = subscriberMap_.begin(); iter != subscriberMap_.end(); iter++) {
-        auto &subscribers = iter->second;
+        auto& subscribers = iter->second;
         for (auto it = subscribers.begin(); it != subscribers.end(); it++) {
             if (((*it)->timerId_ >= 0) && ((*it)->keyOption_->GetFinalKey() == keyCode)) {
                 ClearTimer(*it);
@@ -836,13 +831,13 @@ void KeySubscriberHandler::RemoveSubscriberKeyUpTimer(int32_t keyCode)
     }
 }
 
-bool KeySubscriberHandler::IsNotifyPowerKeySubsciber(int32_t keyCode, const std::vector<int32_t> &keyCodes)
+bool KeySubscriberHandler::IsNotifyPowerKeySubsciber(int32_t keyCode, const std::vector<int32_t>& keyCodes)
 {
     if (keyCode != KeyEvent::KEYCODE_POWER) {
         return true;
     }
 
-    for (const auto& pressedKey: keyCodes) {
+    for (const auto& pressedKey : keyCodes) {
         if (pressedKey == KeyEvent::KEYCODE_VOLUME_DOWN || pressedKey == KeyEvent::KEYCODE_VOLUME_UP) {
             return false;
         }
@@ -850,8 +845,8 @@ bool KeySubscriberHandler::IsNotifyPowerKeySubsciber(int32_t keyCode, const std:
     return true;
 }
 
-void KeySubscriberHandler::HandleKeyUpWithDelay(std::shared_ptr<KeyEvent> keyEvent,
-    const std::shared_ptr<Subscriber> &subscriber)
+void KeySubscriberHandler::HandleKeyUpWithDelay(
+    std::shared_ptr<KeyEvent> keyEvent, const std::shared_ptr<Subscriber>& subscriber)
 {
     auto keyUpDelay = subscriber->keyOption_->GetFinalKeyUpDelay();
     if (keyUpDelay <= 0) {
@@ -867,36 +862,35 @@ void KeySubscriberHandler::PrintKeyOption(const std::shared_ptr<KeyOption> keyOp
 {
     CHKPV(keyOption);
     MMI_HILOGD("keyOption->finalKey:%{public}d,keyOption->isFinalKeyDown:%{public}s, "
-        "keyOption->finalKeyDownDuration:%{public}d",
-        keyOption->GetFinalKey(), keyOption->IsFinalKeyDown() ? "true" : "false",
-        keyOption->GetFinalKeyDownDuration());
-    for (const auto &keyCode : keyOption->GetPreKeys()) {
+               "keyOption->finalKeyDownDuration:%{public}d",
+        keyOption->GetFinalKey(), keyOption->IsFinalKeyDown() ? "true" : "false", keyOption->GetFinalKeyDownDuration());
+    for (const auto& keyCode : keyOption->GetPreKeys()) {
         MMI_HILOGD("keyOption->prekey:%{public}d", keyCode);
     }
 }
 
-void KeySubscriberHandler::PrintKeyUpLog(const std::shared_ptr<Subscriber> &subscriber)
+void KeySubscriberHandler::PrintKeyUpLog(const std::shared_ptr<Subscriber>& subscriber)
 {
     CHKPV(subscriber);
-    auto &keyOption = subscriber->keyOption_;
+    auto& keyOption = subscriber->keyOption_;
     MMI_HILOGD("subscribeId:%{public}d, keyOption->finalKey:%{public}d,"
-        "keyOption->isFinalKeyDown:%{public}s, keyOption->finalKeyDownDuration:%{public}d,"
-        "keyOption->finalKeyUpDelay:%{public}d",
+               "keyOption->isFinalKeyDown:%{public}s, keyOption->finalKeyDownDuration:%{public}d,"
+               "keyOption->finalKeyUpDelay:%{public}d",
         subscriber->id_, keyOption->GetFinalKey(), keyOption->IsFinalKeyDown() ? "true" : "false",
         keyOption->GetFinalKeyDownDuration(), keyOption->GetFinalKeyUpDelay());
-    for (const auto &keyCode : keyOption->GetPreKeys()) {
+    for (const auto& keyCode : keyOption->GetPreKeys()) {
         MMI_HILOGD("keyOption->prekey:%{public}d", keyCode);
     }
 }
 
-void KeySubscriberHandler::Dump(int32_t fd, const std::vector<std::string> &args)
+void KeySubscriberHandler::Dump(int32_t fd, const std::vector<std::string>& args)
 {
     CALL_DEBUG_ENTER;
     mprintf(fd, "Subscriber information:\t");
     mprintf(fd, "subscribers: count = %d", subscriberMap_.size());
 
     for (auto iter = subscriberMap_.begin(); iter != subscriberMap_.end(); iter++) {
-        auto &subscribers = iter->second;
+        auto& subscribers = iter->second;
         for (auto item = subscribers.begin(); item != subscribers.end(); item++) {
             std::shared_ptr<Subscriber> subscriber = *item;
             CHKPV(subscriber);
@@ -905,13 +899,13 @@ void KeySubscriberHandler::Dump(int32_t fd, const std::vector<std::string> &args
             std::shared_ptr<KeyOption> keyOption = subscriber->keyOption_;
             CHKPV(keyOption);
             mprintf(fd,
-                    "subscriber id:%d | timer id:%d | Pid:%d | Uid:%d | Fd:%d "
-                    "| FinalKey:%d | finalKeyDownDuration:%d | IsFinalKeyDown:%s\t",
-                    subscriber->id_, subscriber->timerId_, session->GetPid(),
-                    session->GetUid(), session->GetFd(), keyOption->GetFinalKey(),
-                    keyOption->GetFinalKeyDownDuration(), keyOption->IsFinalKeyDown() ? "true" : "false");
+                "subscriber id:%d | timer id:%d | Pid:%d | Uid:%d | Fd:%d "
+                "| FinalKey:%d | finalKeyDownDuration:%d | IsFinalKeyDown:%s\t",
+                subscriber->id_, subscriber->timerId_, session->GetPid(), session->GetUid(), session->GetFd(),
+                keyOption->GetFinalKey(), keyOption->GetFinalKeyDownDuration(),
+                keyOption->IsFinalKeyDown() ? "true" : "false");
             std::set<int32_t> preKeys = keyOption->GetPreKeys();
-            for (const auto &preKey : preKeys) {
+            for (const auto& preKey : preKeys) {
                 mprintf(fd, "preKeys:%d\t", preKey);
             }
         }

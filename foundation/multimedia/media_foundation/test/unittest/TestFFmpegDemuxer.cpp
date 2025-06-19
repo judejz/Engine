@@ -28,24 +28,20 @@ using namespace Plugin;
 using namespace Plugin::Ffmpeg;
 using namespace std;
 
-void propagateAVSampleFormats(const AVStream& avStream,
-                              const shared_ptr<AVFormatContext>& avFormatContextPtr,
-                              const shared_ptr<AVCodecContext>& avCodecContextPtr,
-                              Meta& meta)
+void propagateAVSampleFormats(const AVStream& avStream, const shared_ptr<AVFormatContext>& avFormatContextPtr,
+    const shared_ptr<AVCodecContext>& avCodecContextPtr, Meta& meta)
 {
-    AVSampleFormat avSampleFormats[] = {AV_SAMPLE_FMT_NONE, AV_SAMPLE_FMT_U8};
+    AVSampleFormat avSampleFormats[] = { AV_SAMPLE_FMT_NONE, AV_SAMPLE_FMT_U8 };
     for (auto avSampleFormat : avSampleFormats) {
         avCodecContextPtr->sample_fmt = avSampleFormat;
         ConvertAVStreamToMetaInfo(avStream, avFormatContextPtr, avCodecContextPtr, meta);
     }
 }
 
-void propagateFrameSize(const AVStream& avStream,
-                        const shared_ptr<AVFormatContext>& avFormatContextPtr,
-                        const shared_ptr<AVCodecContext>& avCodecContextPtr,
-                        Meta& meta)
+void propagateFrameSize(const AVStream& avStream, const shared_ptr<AVFormatContext>& avFormatContextPtr,
+    const shared_ptr<AVCodecContext>& avCodecContextPtr, Meta& meta)
 {
-    int fameSizes[] = {0, 2073600};
+    int fameSizes[] = { 0, 2073600 };
     for (auto frameSize : fameSizes) {
         avCodecContextPtr->frame_size = frameSize;
         avStream.codecpar->frame_size = frameSize;
@@ -53,10 +49,8 @@ void propagateFrameSize(const AVStream& avStream,
     }
 }
 
-void propagateChannelLayouts(const AVStream& avStream,
-                             const shared_ptr<AVFormatContext>& avFormatContextPtr,
-                             const shared_ptr<AVCodecContext>& avCodecContextPtr,
-                             Meta& meta)
+void propagateChannelLayouts(const AVStream& avStream, const shared_ptr<AVFormatContext>& avFormatContextPtr,
+    const shared_ptr<AVCodecContext>& avCodecContextPtr, Meta& meta)
 {
     int channelLayoutsNum = 12;
     for (int shift = 0, channelLayout = 0; shift <= channelLayoutsNum; shift++) {
@@ -66,45 +60,39 @@ void propagateChannelLayouts(const AVStream& avStream,
     }
 }
 
-void propagateChannels(const AVStream& avStream,
-                       const shared_ptr<AVFormatContext>& avFormatContextPtr,
-                       const shared_ptr<AVCodecContext>& avCodecContextPtr,
-                       Meta& meta)
+void propagateChannels(const AVStream& avStream, const shared_ptr<AVFormatContext>& avFormatContextPtr,
+    const shared_ptr<AVCodecContext>& avCodecContextPtr, Meta& meta)
 {
-    int channels[] = {0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 24};
+    int channels[] = { 0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 24 };
     for (auto channel : channels) {
         avCodecContextPtr->channels = channel;
         propagateChannelLayouts(avStream, avFormatContextPtr, avCodecContextPtr, meta);
     }
 }
 
-void propagateBitRate(const AVStream& avStream,
-                      const shared_ptr<AVFormatContext>& avFormatContextPtr,
-                      const shared_ptr<AVCodecContext>& avCodecContextPtr,
-                      Meta& meta)
+void propagateBitRate(const AVStream& avStream, const shared_ptr<AVFormatContext>& avFormatContextPtr,
+    const shared_ptr<AVCodecContext>& avCodecContextPtr, Meta& meta)
 {
-    int bitRates[] = {0, 14400};
+    int bitRates[] = { 0, 14400 };
     for (auto bitRate : bitRates) {
         avCodecContextPtr->bit_rate = bitRate;
         propagateChannels(avStream, avFormatContextPtr, avCodecContextPtr, meta);
     }
 }
 
-void propagateExtraData(const AVStream& avStream,
-                        const shared_ptr<AVFormatContext>& avFormatContextPtr,
-                        const shared_ptr<AVCodecContext>& avCodecContextPtr,
-                        Meta& meta)
+void propagateExtraData(const AVStream& avStream, const shared_ptr<AVFormatContext>& avFormatContextPtr,
+    const shared_ptr<AVCodecContext>& avCodecContextPtr, Meta& meta)
 {
     int extraDataSize = avCodecContextPtr->extradata_size;
     avCodecContextPtr->extradata = new uint8_t[extraDataSize];
 
-    uint8_t extraDatasInValid[] = {0x2A, 0xE6};
+    uint8_t extraDatasInValid[] = { 0x2A, 0xE6 };
     for (int index = 0; index < extraDataSize; index++) {
         avCodecContextPtr->extradata[index] = extraDatasInValid[index];
     }
     propagateBitRate(avStream, avFormatContextPtr, avCodecContextPtr, meta);
 
-    uint8_t extraDatasValid[] = {0x8A, 0xE6};
+    uint8_t extraDatasValid[] = { 0x8A, 0xE6 };
     for (int index = 0; index < extraDataSize; index++) {
         avCodecContextPtr->extradata[index] = extraDatasValid[index];
     }
@@ -124,12 +112,12 @@ HWTEST(FFmpegDemuxerTrackMetaTest, test_ffmpetrack_meta, TestSize.Level1)
     const shared_ptr<AVCodecContext> avCodecContextPtr = make_shared<AVCodecContext>();
     Meta meta;
 
-    AVCodecID codecIds[] = {AV_CODEC_ID_PCM_S16LE, AV_CODEC_ID_PCM_S16BE, AV_CODEC_ID_PCM_U16LE, AV_CODEC_ID_PCM_U16BE,
+    AVCodecID codecIds[] = { AV_CODEC_ID_PCM_S16LE, AV_CODEC_ID_PCM_S16BE, AV_CODEC_ID_PCM_U16LE, AV_CODEC_ID_PCM_U16BE,
         AV_CODEC_ID_PCM_S24LE, AV_CODEC_ID_PCM_F32LE, AV_CODEC_ID_PCM_S8, AV_CODEC_ID_PCM_U8, AV_CODEC_ID_MP1,
         AV_CODEC_ID_MP2, AV_CODEC_ID_MP3, AV_CODEC_ID_AAC, AV_CODEC_ID_AAC_LATM, AV_CODEC_ID_VORBIS, AV_CODEC_ID_FLAC,
-        AV_CODEC_ID_APE};
+        AV_CODEC_ID_APE };
 
-    int extraDataSizes[] = {0, 2};
+    int extraDataSizes[] = { 0, 2 };
 
     for (auto codecId : codecIds) {
         avStream.codecpar->codec_id = codecId;
@@ -146,6 +134,6 @@ HWTEST(FFmpegDemuxerTrackMetaTest, test_ffmpetrack_meta, TestSize.Level1)
 
     delete avStream.codecpar;
 }
-}
-}
-}
+} // namespace Test
+} // namespace Media
+} // namespace OHOS

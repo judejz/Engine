@@ -36,8 +36,8 @@ namespace Media {
 namespace Plugins {
 namespace Ffmpeg {
 const uint32_t MS_TO_SEC = 1000;
-bool Mime2CodecId(const std::string &mime, AVCodecID &codecId);
-bool Raw2CodecId(AudioSampleFormat sampleFormat, AVCodecID &codecId);
+bool Mime2CodecId(const std::string& mime, AVCodecID& codecId);
+bool Raw2CodecId(AudioSampleFormat sampleFormat, AVCodecID& codecId);
 std::string AVStrError(int errnum);
 int64_t ConvertTimeFromFFmpeg(int64_t pts, AVRational base);
 int64_t ConvertPts(int64_t pts, int64_t startTime);
@@ -47,7 +47,7 @@ std::string_view ConvertFFmpegMediaTypeToString(AVMediaType mediaType);
 bool StartWith(const char* name, const char* chars);
 uint32_t ConvertFlagsFromFFmpeg(const AVPacket& pkt, bool memoryNotEnough);
 int64_t CalculateTimeByFrameIndex(AVStream* avStream, int keyFrameIdx);
-void ReplaceDelimiter(const std::string &delimiters, char newDelimiter, std::string &str);
+void ReplaceDelimiter(const std::string& delimiters, char newDelimiter, std::string& str);
 
 std::vector<std::string> SplitString(const char* str, char delimiter);
 std::vector<std::string> SplitString(const std::string& str, char delimiter);

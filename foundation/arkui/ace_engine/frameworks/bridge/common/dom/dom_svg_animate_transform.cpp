@@ -22,8 +22,8 @@ namespace OHOS::Ace::Framework {
 void DOMSvgAnimateTransform::PrepareSpecializedComponent()
 {
     if (!animateComponent_) {
-        animateComponent_ = AceType::MakeRefPtr<SvgAnimateComponent>(std::to_string(GetNodeId()),
-            GetTag(), SvgAnimateType::TRANSFORM);
+        animateComponent_ =
+            AceType::MakeRefPtr<SvgAnimateComponent>(std::to_string(GetNodeId()), GetTag(), SvgAnimateType::TRANSFORM);
     }
     DOMSvgAnimate::SetAnimateAttrs();
 }

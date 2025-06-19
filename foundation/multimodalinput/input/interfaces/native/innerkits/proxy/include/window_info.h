@@ -28,7 +28,7 @@ inline constexpr int32_t DEFAULT_DISPLAY_ID = -1;
 /**
  * @brief Enumerates the fold display mode.
  */
-enum class DisplayMode: uint32_t {
+enum class DisplayMode : uint32_t {
     /**
      * The default display mode
      *
@@ -65,7 +65,7 @@ enum class DisplayMode: uint32_t {
     COORDINATION = 4,
 };
 
-enum class WINDOW_UPDATE_ACTION: uint32_t {
+enum class WINDOW_UPDATE_ACTION : uint32_t {
     /**
      * The default window update action
      *
@@ -87,7 +87,7 @@ enum class WINDOW_UPDATE_ACTION: uint32_t {
      */
     DEL = 2,
 
-     /**
+    /**
      * Change the window action
      *
      * @since 9
@@ -162,12 +162,7 @@ struct Rect {
     int32_t height;
 };
 
-enum class WindowInputType : uint8_t {
-    NORMAL = 0,
-    TRANSMIT_ALL = 1,
-    TRANSMIT_EXCEPT_MOVE = 2,
-    ANTI_MISTAKE_TOUCH = 3
-};
+enum class WindowInputType : uint8_t { NORMAL = 0, TRANSMIT_ALL = 1, TRANSMIT_EXCEPT_MOVE = 2, ANTI_MISTAKE_TOUCH = 3 };
 
 struct WindowInfo {
     /**
@@ -464,7 +459,7 @@ struct DisplayBindInfo {
     int32_t displayId { -1 };
     std::string displayName;
 };
-enum class WindowArea: int32_t {
+enum class WindowArea : int32_t {
     ENTER = 0,
     EXIT,
     FOCUS_ON_INNER,

@@ -42,6 +42,7 @@ public:
     {
         return uiExtensionType_;
     }
+
 private:
     class DialogAbilityConnection : public OHOS::AAFwk::AbilityConnectionStub {
     public:
@@ -53,7 +54,7 @@ private:
         std::mutex mutex_;
     };
 
-    sptr<OHOS::AAFwk::IAbilityConnection> dialogConnectionCallback_ {nullptr};
+    sptr<OHOS::AAFwk::IAbilityConnection> dialogConnectionCallback_ { nullptr };
     static std::string bundleName_;
     static std::string abilityName_;
     static std::string uiExtensionType_;

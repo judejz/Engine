@@ -23,17 +23,17 @@
 namespace OHOS::MediaAVCodec {
 using namespace std;
 
-void TesterCapi::OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+void TesterCapi::OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     TLOGI(">>");
 }
 
-void TesterCapi::OnStreamChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+void TesterCapi::OnStreamChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     TLOGI(">>");
 }
 
-void TesterCapiOld::OnNeedInputData(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+void TesterCapiOld::OnNeedInputData(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
     TesterCapiOld* tester = static_cast<TesterCapiOld*>(userData);
     if (tester == nullptr) {
@@ -45,7 +45,7 @@ void TesterCapiOld::OnNeedInputData(OH_AVCodec *codec, uint32_t index, OH_AVMemo
 }
 
 void TesterCapiOld::OnNewOutputData(
-    OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr, void *userData)
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
     TesterCapiOld* tester = static_cast<TesterCapiOld*>(userData);
     if (tester == nullptr || attr == nullptr) {
@@ -57,7 +57,7 @@ void TesterCapiOld::OnNewOutputData(
     tester->outputCond_.notify_all();
 }
 
-void TesterCapiNew::OnNeedInputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+void TesterCapiNew::OnNeedInputBuffer(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
     TesterCapiNew* tester = static_cast<TesterCapiNew*>(userData);
     if (tester == nullptr) {
@@ -68,7 +68,7 @@ void TesterCapiNew::OnNeedInputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBu
     tester->inputCond_.notify_all();
 }
 
-void TesterCapiNew::OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+void TesterCapiNew::OnNewOutputBuffer(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
     TesterCapiNew* tester = static_cast<TesterCapiNew*>(userData);
     if (tester == nullptr) {
@@ -91,8 +91,8 @@ bool TesterCapi::Create()
         TLOGE("Create failed");
         return false;
     }
-    CostRecorder::Instance().Update(begin,
-        opt_.isEncoder ? "OH_VideoEncoder_CreateByMime" : "OH_VideoDecoder_CreateByMime");
+    CostRecorder::Instance().Update(
+        begin, opt_.isEncoder ? "OH_VideoEncoder_CreateByMime" : "OH_VideoDecoder_CreateByMime");
     return true;
 }
 
@@ -105,14 +105,14 @@ bool TesterCapiOld::SetCallback()
         &TesterCapiOld::OnNewOutputData,
     };
     auto begin = std::chrono::steady_clock::now();
-    OH_AVErrCode ret = opt_.isEncoder ? OH_VideoEncoder_SetCallback(codec_, cb, this) :
-                                        OH_VideoDecoder_SetCallback(codec_, cb, this);
+    OH_AVErrCode ret =
+        opt_.isEncoder ? OH_VideoEncoder_SetCallback(codec_, cb, this) : OH_VideoDecoder_SetCallback(codec_, cb, this);
     if (ret != AV_ERR_OK) {
         TLOGE("SetCallback failed");
         return false;
     }
-    CostRecorder::Instance().Update(begin,
-        opt_.isEncoder ? "OH_VideoEncoder_SetCallback" : "OH_VideoDecoder_SetCallback");
+    CostRecorder::Instance().Update(
+        begin, opt_.isEncoder ? "OH_VideoEncoder_SetCallback" : "OH_VideoDecoder_SetCallback");
     return true;
 }
 
@@ -125,70 +125,62 @@ bool TesterCapiNew::SetCallback()
         &TesterCapiNew::OnNeedInputBuffer,
         &TesterCapiNew::OnNewOutputBuffer,
     };
-    OH_AVErrCode ret = opt_.isEncoder ? OH_VideoEncoder_RegisterCallback(codec_, cb, this) :
-                                        OH_VideoDecoder_RegisterCallback(codec_, cb, this);
+    OH_AVErrCode ret = opt_.isEncoder ? OH_VideoEncoder_RegisterCallback(codec_, cb, this)
+                                      : OH_VideoDecoder_RegisterCallback(codec_, cb, this);
     if (ret != AV_ERR_OK) {
         TLOGE("RegisterCallback failed");
         return false;
     }
-    CostRecorder::Instance().Update(begin,
-        opt_.isEncoder ? "OH_VideoEncoder_RegisterCallback" : "OH_VideoDecoder_RegisterCallback");
+    CostRecorder::Instance().Update(
+        begin, opt_.isEncoder ? "OH_VideoEncoder_RegisterCallback" : "OH_VideoDecoder_RegisterCallback");
     return true;
 }
 
 bool TesterCapi::Start()
 {
     auto begin = std::chrono::steady_clock::now();
-    OH_AVErrCode ret = opt_.isEncoder ? OH_VideoEncoder_Start(codec_) :
-                                        OH_VideoDecoder_Start(codec_);
+    OH_AVErrCode ret = opt_.isEncoder ? OH_VideoEncoder_Start(codec_) : OH_VideoDecoder_Start(codec_);
     if (ret != AV_ERR_OK) {
         TLOGE("Start failed");
         return false;
     }
-    CostRecorder::Instance().Update(begin,
-        opt_.isEncoder ? "OH_VideoEncoder_Start" : "OH_VideoDecoder_Start");
+    CostRecorder::Instance().Update(begin, opt_.isEncoder ? "OH_VideoEncoder_Start" : "OH_VideoDecoder_Start");
     return true;
 }
 
 bool TesterCapi::Stop()
 {
     auto begin = std::chrono::steady_clock::now();
-    OH_AVErrCode ret = opt_.isEncoder ? OH_VideoEncoder_Stop(codec_) :
-                                        OH_VideoDecoder_Stop(codec_);
+    OH_AVErrCode ret = opt_.isEncoder ? OH_VideoEncoder_Stop(codec_) : OH_VideoDecoder_Stop(codec_);
     if (ret != AV_ERR_OK) {
         TLOGE("Stop failed");
         return false;
     }
-    CostRecorder::Instance().Update(begin,
-        opt_.isEncoder ? "OH_VideoEncoder_Stop" : "OH_VideoDecoder_Stop");
+    CostRecorder::Instance().Update(begin, opt_.isEncoder ? "OH_VideoEncoder_Stop" : "OH_VideoDecoder_Stop");
     return true;
 }
 
 bool TesterCapi::Release()
 {
     auto begin = std::chrono::steady_clock::now();
-    OH_AVErrCode ret = opt_.isEncoder ? OH_VideoEncoder_Destroy(codec_) :
-                                        OH_VideoDecoder_Destroy(codec_);
+    OH_AVErrCode ret = opt_.isEncoder ? OH_VideoEncoder_Destroy(codec_) : OH_VideoDecoder_Destroy(codec_);
     if (ret != AV_ERR_OK) {
         TLOGE("Destroy failed");
         return false;
     }
-    CostRecorder::Instance().Update(begin,
-        opt_.isEncoder ? "OH_VideoEncoder_Destroy" : "OH_VideoDecoder_Destroy");
+    CostRecorder::Instance().Update(begin, opt_.isEncoder ? "OH_VideoEncoder_Destroy" : "OH_VideoDecoder_Destroy");
     return true;
 }
 
 bool TesterCapi::Flush()
 {
     auto begin = std::chrono::steady_clock::now();
-    OH_AVErrCode ret = opt_.isEncoder ? OH_VideoEncoder_Flush(codec_) :
-                                        OH_VideoDecoder_Flush(codec_);
+    OH_AVErrCode ret = opt_.isEncoder ? OH_VideoEncoder_Flush(codec_) : OH_VideoDecoder_Flush(codec_);
     if (ret != AV_ERR_OK) {
         TLOGE("Flush failed");
         return false;
     }
-    CostRecorder::Instance().Update(begin,
-        opt_.isEncoder ? "OH_VideoEncoder_Flush" : "OH_VideoDecoder_Flush");
+    CostRecorder::Instance().Update(begin, opt_.isEncoder ? "OH_VideoEncoder_Flush" : "OH_VideoDecoder_Flush");
     return true;
 }
 
@@ -264,7 +256,7 @@ bool TesterCapi::ConfigureEncoder()
 
 sptr<Surface> TesterCapi::CreateInputSurface()
 {
-    OHNativeWindow *window = nullptr;
+    OHNativeWindow* window = nullptr;
     auto begin = std::chrono::steady_clock::now();
     OH_AVErrCode ret = OH_VideoEncoder_GetSurface(codec_, &window);
     if (ret != AV_ERR_OK || window == nullptr) {
@@ -316,7 +308,7 @@ bool TesterCapi::GetInputFormat()
         return true;
     }
     auto begin = std::chrono::steady_clock::now();
-    OH_AVFormat *fmt = OH_VideoEncoder_GetInputDescription(codec_);
+    OH_AVFormat* fmt = OH_VideoEncoder_GetInputDescription(codec_);
     if (fmt == nullptr) {
         TLOGE("GetInputFormat failed");
         return false;
@@ -330,14 +322,14 @@ bool TesterCapi::GetInputFormat()
 bool TesterCapi::GetOutputFormat()
 {
     auto begin = std::chrono::steady_clock::now();
-    OH_AVFormat *fmt = opt_.isEncoder ? OH_VideoEncoder_GetOutputDescription(codec_) :
-                                        OH_VideoDecoder_GetOutputDescription(codec_);
+    OH_AVFormat* fmt =
+        opt_.isEncoder ? OH_VideoEncoder_GetOutputDescription(codec_) : OH_VideoDecoder_GetOutputDescription(codec_);
     if (fmt == nullptr) {
         TLOGE("GetOutputFormat failed");
         return false;
     }
-    CostRecorder::Instance().Update(begin,
-        opt_.isEncoder ? "OH_VideoEncoder_GetOutputDescription" : "OH_VideoDecoder_GetOutputDescription");
+    CostRecorder::Instance().Update(
+        begin, opt_.isEncoder ? "OH_VideoEncoder_GetOutputDescription" : "OH_VideoDecoder_GetOutputDescription");
     OH_AVFormat_Destroy(fmt);
     return true;
 }
@@ -357,13 +349,10 @@ bool TesterCapiOld::WaitForInput(BufInfo& buf)
     {
         unique_lock<mutex> lk(inputMtx_);
         if (opt_.timeout == -1) {
-            inputCond_.wait(lk, [this] {
-                return !inputList_.empty();
-            });
+            inputCond_.wait(lk, [this] { return !inputList_.empty(); });
         } else {
-            bool ret = inputCond_.wait_for(lk, chrono::milliseconds(opt_.timeout), [this] {
-                return !inputList_.empty();
-            });
+            bool ret =
+                inputCond_.wait_for(lk, chrono::milliseconds(opt_.timeout), [this] { return !inputList_.empty(); });
             if (!ret) {
                 TLOGE("time out");
                 return false;
@@ -396,13 +385,10 @@ bool TesterCapiNew::WaitForInput(BufInfo& buf)
     {
         unique_lock<mutex> lk(inputMtx_);
         if (opt_.timeout == -1) {
-            inputCond_.wait(lk, [this] {
-                return !inputList_.empty();
-            });
+            inputCond_.wait(lk, [this] { return !inputList_.empty(); });
         } else {
-            bool ret = inputCond_.wait_for(lk, chrono::milliseconds(opt_.timeout), [this] {
-                return !inputList_.empty();
-            });
+            bool ret =
+                inputCond_.wait_for(lk, chrono::milliseconds(opt_.timeout), [this] { return !inputList_.empty(); });
             if (!ret) {
                 TLOGE("time out");
                 return false;
@@ -431,13 +417,10 @@ bool TesterCapiOld::WaitForOutput(BufInfo& buf)
     {
         unique_lock<mutex> lk(outputMtx_);
         if (opt_.timeout == -1) {
-            outputCond_.wait(lk, [this] {
-                return !outputList_.empty();
-            });
+            outputCond_.wait(lk, [this] { return !outputList_.empty(); });
         } else {
-            bool waitRes = outputCond_.wait_for(lk, chrono::milliseconds(opt_.timeout), [this] {
-                return !outputList_.empty();
-            });
+            bool waitRes =
+                outputCond_.wait_for(lk, chrono::milliseconds(opt_.timeout), [this] { return !outputList_.empty(); });
             if (!waitRes) {
                 TLOGE("time out");
                 return false;
@@ -462,13 +445,10 @@ bool TesterCapiNew::WaitForOutput(BufInfo& buf)
     {
         unique_lock<mutex> lk(outputMtx_);
         if (opt_.timeout == -1) {
-            outputCond_.wait(lk, [this] {
-                return !outputList_.empty();
-            });
+            outputCond_.wait(lk, [this] { return !outputList_.empty(); });
         } else {
-            bool waitRes = outputCond_.wait_for(lk, chrono::milliseconds(opt_.timeout), [this] {
-                return !outputList_.empty();
-            });
+            bool waitRes =
+                outputCond_.wait_for(lk, chrono::milliseconds(opt_.timeout), [this] { return !outputList_.empty(); });
             if (!waitRes) {
                 TLOGE("time out");
                 return false;
@@ -492,14 +472,14 @@ bool TesterCapiNew::WaitForOutput(BufInfo& buf)
 bool TesterCapiOld::ReturnInput(const BufInfo& buf)
 {
     auto begin = std::chrono::steady_clock::now();
-    OH_AVErrCode err = opt_.isEncoder ? OH_VideoEncoder_PushInputData(codec_, buf.idx, buf.attr) :
-                                        OH_VideoDecoder_PushInputData(codec_, buf.idx, buf.attr);
+    OH_AVErrCode err = opt_.isEncoder ? OH_VideoEncoder_PushInputData(codec_, buf.idx, buf.attr)
+                                      : OH_VideoDecoder_PushInputData(codec_, buf.idx, buf.attr);
     if (err != AV_ERR_OK) {
         TLOGE("QueueInputBuffer failed");
         return false;
     }
-    CostRecorder::Instance().Update(begin,
-        opt_.isEncoder ? "OH_VideoEncoder_PushInputData" : "OH_VideoDecoder_PushInputData");
+    CostRecorder::Instance().Update(
+        begin, opt_.isEncoder ? "OH_VideoEncoder_PushInputData" : "OH_VideoDecoder_PushInputData");
     return true;
 }
 
@@ -507,14 +487,14 @@ bool TesterCapiNew::ReturnInput(const BufInfo& buf)
 {
     OH_AVBuffer_SetBufferAttr(buf.cavbuf, &buf.attr);
     auto begin = std::chrono::steady_clock::now();
-    OH_AVErrCode err = opt_.isEncoder ? OH_VideoEncoder_PushInputBuffer(codec_, buf.idx) :
-                                        OH_VideoDecoder_PushInputBuffer(codec_, buf.idx);
+    OH_AVErrCode err = opt_.isEncoder ? OH_VideoEncoder_PushInputBuffer(codec_, buf.idx)
+                                      : OH_VideoDecoder_PushInputBuffer(codec_, buf.idx);
     if (err != AV_ERR_OK) {
         TLOGE("PushInputBuffer failed");
         return false;
     }
-    CostRecorder::Instance().Update(begin,
-        opt_.isEncoder ? "OH_VideoEncoder_PushInputBuffer" : "OH_VideoDecoder_PushInputBuffer");
+    CostRecorder::Instance().Update(
+        begin, opt_.isEncoder ? "OH_VideoEncoder_PushInputBuffer" : "OH_VideoDecoder_PushInputBuffer");
     return true;
 }
 
@@ -570,7 +550,7 @@ bool TesterCapiNew::ReturnOutput(uint32_t idx)
 
 bool TesterCapi::SetOutputSurface(sptr<Surface>& surface)
 {
-    OHNativeWindow *window = CreateNativeWindowFromSurface(&surface);
+    OHNativeWindow* window = CreateNativeWindowFromSurface(&surface);
     if (window == nullptr) {
         TLOGE("CreateNativeWindowFromSurface failed");
         return false;
@@ -604,4 +584,4 @@ bool TesterCapi::ConfigureDecoder()
     CostRecorder::Instance().Update(begin, "OH_VideoDecoder_Configure");
     return true;
 }
-}
+} // namespace OHOS::MediaAVCodec

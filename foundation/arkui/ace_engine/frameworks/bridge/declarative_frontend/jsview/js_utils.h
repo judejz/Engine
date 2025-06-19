@@ -38,7 +38,7 @@ class WantWrap;
 namespace OHOS::Rosen {
 class VisualEffect;
 class Filter;
-}
+} // namespace OHOS::Rosen
 
 namespace OHOS::Ace::Framework {
 class ScopeRAII {
@@ -51,6 +51,7 @@ public:
     {
         napi_close_handle_scope(env_, scope_);
     };
+
 private:
     napi_env env_;
     napi_handle_scope scope_;
@@ -63,8 +64,8 @@ RefPtr<OHOS::Ace::WantWrap> CreateWantWrapFromNapiValue(JSRef<JSVal> obj);
 #ifdef PIXEL_MAP_SUPPORTED
 JSRef<JSVal> ConvertPixmap(const RefPtr<PixelMap>& pixelMap);
 napi_value ConvertPixmapNapi(const RefPtr<PixelMap>& pixelMap);
-bool GetPixelMapListFromAnimatedDrawable(JSRef<JSVal> obj, std::vector<RefPtr<PixelMap>>& pixelMaps,
-    int32_t& duration, int32_t& iterations);
+bool GetPixelMapListFromAnimatedDrawable(
+    JSRef<JSVal> obj, std::vector<RefPtr<PixelMap>>& pixelMaps, int32_t& duration, int32_t& iterations);
 #endif
 
 const Rosen::VisualEffect* CreateRSEffectFromNapiValue(JSRef<JSVal> obj);

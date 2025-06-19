@@ -23,9 +23,9 @@ namespace OHOS {
 namespace Media {
 static const std::string ERROR_MESSAGE = "PixelYuvExtUtilsTest SetDecodeErrorMsg";
 class PixelYuvExtUtilsTest : public testing::Test {
-    public:
-        PixelYuvExtUtilsTest() {}
-        ~PixelYuvExtUtilsTest() {}
+public:
+    PixelYuvExtUtilsTest() {}
+    ~PixelYuvExtUtilsTest() {}
 };
 
 #ifdef EXT_PIXEL
@@ -40,8 +40,8 @@ static constexpr int32_t NUM_2 = 2;
 HWTEST_F(PixelYuvExtUtilsTest, Yuv420ToARGB001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelYuvExtUtilsTest: Yuv420ToARGB001 start";
-    uint8_t src[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
-    uint8_t dst[LENGTH] = {0};
+    uint8_t src[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
+    uint8_t dst[LENGTH] = { 0 };
     Size size;
     size.width = 1;
     size.height = 1;
@@ -62,7 +62,7 @@ HWTEST_F(PixelYuvExtUtilsTest, Yuv420ToARGB001, TestSize.Level3)
 HWTEST_F(PixelYuvExtUtilsTest, Yuv420ToARGB002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelYuvExtUtilsTest: Yuv420ToARGB002 start";
-    uint8_t src[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+    uint8_t src[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
     Size size;
     size.width = 1;
     size.height = 1;
@@ -83,8 +83,8 @@ HWTEST_F(PixelYuvExtUtilsTest, Yuv420ToARGB002, TestSize.Level3)
 HWTEST_F(PixelYuvExtUtilsTest, NV12Rotate001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelYuvExtUtilsTest: NV12Rotate001 start";
-    uint8_t src[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
-    uint8_t dst[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+    uint8_t src[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
+    uint8_t dst[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
     PixelSize size;
     size.srcW = 1;
     size.srcH = 1;
@@ -107,8 +107,8 @@ HWTEST_F(PixelYuvExtUtilsTest, NV12Rotate001, TestSize.Level3)
 HWTEST_F(PixelYuvExtUtilsTest, YuvRotate001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelYuvExtUtilsTest: YuvRotate001 start";
-    uint8_t srcPixels[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
-    uint8_t dstPixels[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+    uint8_t srcPixels[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
+    uint8_t dstPixels[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
     PixelFormat pixelFormat = PixelFormat::ARGB_8888;
     Size dstSize;
     YUVStrideInfo dstStrides;
@@ -164,8 +164,8 @@ HWTEST_F(PixelYuvExtUtilsTest, ConvertYuvMode002, TestSize.Level3)
 HWTEST_F(PixelYuvExtUtilsTest, Mirror001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelYuvExtUtilsTest: Mirror001 start";
-    uint8_t src[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
-    uint8_t dst[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+    uint8_t src[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
+    uint8_t dst[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
     Size size;
     size.width = 0;
     size.height = 0;
@@ -186,8 +186,8 @@ HWTEST_F(PixelYuvExtUtilsTest, Mirror001, TestSize.Level3)
  */
 HWTEST_F(PixelYuvExtUtilsTest, YuvRotate002, TestSize.Level3)
 {
-    uint8_t srcPixels[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
-    uint8_t dstPixels[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+    uint8_t srcPixels[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
+    uint8_t dstPixels[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
     PixelFormat pixelFormat = PixelFormat::YCBCR_P010;
     Size dstSize;
     YUVStrideInfo dstStrides;
@@ -209,8 +209,8 @@ HWTEST_F(PixelYuvExtUtilsTest, YuvRotate002, TestSize.Level3)
  */
 HWTEST_F(PixelYuvExtUtilsTest, YuvRotate003, TestSize.Level3)
 {
-    uint8_t srcPixels[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
-    uint8_t dstPixels[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+    uint8_t srcPixels[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
+    uint8_t dstPixels[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
     PixelFormat pixelFormat = PixelFormat::YCBCR_P010;
     Size dstSize;
     YUVStrideInfo dstStrides;
@@ -236,8 +236,8 @@ HWTEST_F(PixelYuvExtUtilsTest, YuvRotate003, TestSize.Level3)
  */
 HWTEST_F(PixelYuvExtUtilsTest, YuvRotate004, TestSize.Level3)
 {
-    uint8_t srcPixels[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
-    uint8_t dstPixels[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+    uint8_t srcPixels[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
+    uint8_t dstPixels[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
     PixelFormat pixelFormat = PixelFormat::YCBCR_P010;
     Size dstSize;
     dstSize.width = NUM_2;
@@ -262,5 +262,5 @@ HWTEST_F(PixelYuvExtUtilsTest, YuvRotate004, TestSize.Level3)
     ASSERT_EQ(res, true);
 }
 #endif
-} // namespace Multimedia
+} // namespace Media
 } // namespace OHOS

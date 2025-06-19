@@ -131,8 +131,8 @@ HWTEST_F(NativeNodeNapiTest, NativeNodeNapiTest008, TestSize.Level1)
  */
 HWTEST_F(NativeNodeNapiTest, NativeNodeNapiTest009, TestSize.Level1)
 {
-    void* object = OH_ArkUI_QueryModuleInterfaceByName(
-        static_cast<ArkUI_NativeAPIVariantKind>(ARKUI_NATIVE_GESTURE + 1), "");
+    void* object =
+        OH_ArkUI_QueryModuleInterfaceByName(static_cast<ArkUI_NativeAPIVariantKind>(ARKUI_NATIVE_GESTURE + 1), "");
     EXPECT_EQ(object, nullptr);
 }
 

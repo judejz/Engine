@@ -24,6 +24,7 @@
 namespace OHOS::Ace {
 class ImageAnalyzerAdapter : public AceType {
     DECLARE_ACE_TYPE(ImageAnalyzerAdapter, AceType);
+
 public:
     virtual void SetImageAnalyzerConfig(void* config, bool isOptions = false) = 0;
     virtual void* GetImageAnalyzerConfig() = 0;
@@ -31,5 +32,5 @@ public:
     virtual bool HasImageAnalyzerConfig() = 0;
 };
 ImageAnalyzerAdapter* CreateImageAnalyzerAdapter();
-}
+} // namespace OHOS::Ace
 #endif

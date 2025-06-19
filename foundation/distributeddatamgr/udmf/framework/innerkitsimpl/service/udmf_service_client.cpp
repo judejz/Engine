@@ -28,7 +28,7 @@ std::shared_ptr<UdmfServiceClient> UdmfServiceClient::instance_;
 std::mutex UdmfServiceClient::mutex_;
 sptr<DistributedKv::IKvStoreDataService> UdmfServiceClient::kvDataServiceProxy_;
 
-UdmfServiceClient::UdmfServiceClient(const sptr<UdmfServiceProxy> &proxy) : udmfProxy_(proxy)
+UdmfServiceClient::UdmfServiceClient(const sptr<UdmfServiceProxy>& proxy) : udmfProxy_(proxy)
 {
     LOG_INFO(UDMF_SERVICE, "construct");
 }
@@ -73,7 +73,7 @@ sptr<DistributedKv::IKvStoreDataService> UdmfServiceClient::GetDistributedKvData
         LOG_ERROR(UDMF_SERVICE, "initialize proxy failed.");
         return nullptr;
     }
-    sptr<UdmfServiceClient::ServiceDeathRecipient> deathRecipientPtr = new (std::nothrow)ServiceDeathRecipient();
+    sptr<UdmfServiceClient::ServiceDeathRecipient> deathRecipientPtr = new (std::nothrow) ServiceDeathRecipient();
     if (deathRecipientPtr == nullptr) {
         return nullptr;
     }
@@ -93,7 +93,7 @@ UdmfServiceClient::ServiceDeathRecipient::~ServiceDeathRecipient()
     LOG_INFO(UDMF_SERVICE, "Destruct!");
 }
 
-void UdmfServiceClient::ServiceDeathRecipient::OnRemoteDied(const wptr<IRemoteObject> &remote)
+void UdmfServiceClient::ServiceDeathRecipient::OnRemoteDied(const wptr<IRemoteObject>& remote)
 {
     LOG_WARN(UDMF_SERVICE, "DistributedDataService die!");
     std::lock_guard<decltype(mutex_)> lockGuard(mutex_);
@@ -101,7 +101,7 @@ void UdmfServiceClient::ServiceDeathRecipient::OnRemoteDied(const wptr<IRemoteOb
     instance_ = nullptr;
 }
 
-int32_t UdmfServiceClient::SetData(CustomOption &option, UnifiedData &unifiedData, std::string &key)
+int32_t UdmfServiceClient::SetData(CustomOption& option, UnifiedData& unifiedData, std::string& key)
 {
     LOG_DEBUG(UDMF_SERVICE, "start, tag: %{public}d", option.intention);
     if (!UnifiedDataUtils::IsValidIntention(option.intention)) {
@@ -122,7 +122,7 @@ int32_t UdmfServiceClient::SetData(CustomOption &option, UnifiedData &unifiedDat
     return udmfProxy_->SetData(option, unifiedData, key);
 }
 
-int32_t UdmfServiceClient::GetData(const QueryOption &query, UnifiedData &unifiedData)
+int32_t UdmfServiceClient::GetData(const QueryOption& query, UnifiedData& unifiedData)
 {
     LOG_DEBUG(UDMF_SERVICE, "start, tag: %{public}s", query.key.c_str());
     UnifiedKey key(query.key);
@@ -143,7 +143,7 @@ int32_t UdmfServiceClient::GetData(const QueryOption &query, UnifiedData &unifie
     return err;
 }
 
-int32_t UdmfServiceClient::GetBatchData(const QueryOption &query, std::vector<UnifiedData> &unifiedDataSet)
+int32_t UdmfServiceClient::GetBatchData(const QueryOption& query, std::vector<UnifiedData>& unifiedDataSet)
 {
     LOG_DEBUG(UDMF_SERVICE, "start, tag: intention = %{public}d, key = %{public}s", query.intention, query.key.c_str());
     auto find = UD_INTENTION_MAP.find(query.intention);
@@ -158,7 +158,7 @@ int32_t UdmfServiceClient::GetBatchData(const QueryOption &query, std::vector<Un
     if (err != E_OK) {
         return err;
     }
-    for (auto &data : tempDataSet) {
+    for (auto& data : tempDataSet) {
         if (UnifiedDataHelper::IsTempUData(data)) {
             if (!UnifiedDataHelper::Unpack(data)) {
                 LOG_ERROR(UDMF_SERVICE, "failed to unpack unified data");
@@ -170,7 +170,7 @@ int32_t UdmfServiceClient::GetBatchData(const QueryOption &query, std::vector<Un
     return E_OK;
 }
 
-int32_t UdmfServiceClient::UpdateData(const QueryOption &query, UnifiedData &unifiedData)
+int32_t UdmfServiceClient::UpdateData(const QueryOption& query, UnifiedData& unifiedData)
 {
     LOG_DEBUG(UDMF_SERVICE, "start, tag: %{public}s", query.key.c_str());
     UnifiedKey key(query.key);
@@ -192,7 +192,7 @@ int32_t UdmfServiceClient::UpdateData(const QueryOption &query, UnifiedData &uni
     return udmfProxy_->UpdateData(query, unifiedData);
 }
 
-int32_t UdmfServiceClient::DeleteData(const QueryOption &query, std::vector<UnifiedData> &unifiedDataSet)
+int32_t UdmfServiceClient::DeleteData(const QueryOption& query, std::vector<UnifiedData>& unifiedDataSet)
 {
     LOG_DEBUG(UDMF_SERVICE, "start, tag: intention = %{public}d, key = %{public}s", query.intention, query.key.c_str());
     auto find = UD_INTENTION_MAP.find(query.intention);
@@ -205,7 +205,7 @@ int32_t UdmfServiceClient::DeleteData(const QueryOption &query, std::vector<Unif
     return udmfProxy_->DeleteData(query, unifiedDataSet);
 }
 
-int32_t UdmfServiceClient::GetSummary(const QueryOption &query, Summary &summary)
+int32_t UdmfServiceClient::GetSummary(const QueryOption& query, Summary& summary)
 {
     LOG_DEBUG(UDMF_SERVICE, "start, tag: %{public}s", query.key.c_str());
     UnifiedKey key(query.key);
@@ -216,7 +216,7 @@ int32_t UdmfServiceClient::GetSummary(const QueryOption &query, Summary &summary
     return udmfProxy_->GetSummary(query, summary);
 }
 
-int32_t UdmfServiceClient::AddPrivilege(const QueryOption &query, Privilege &privilege)
+int32_t UdmfServiceClient::AddPrivilege(const QueryOption& query, Privilege& privilege)
 {
     LOG_DEBUG(UDMF_SERVICE, "start, key: %{public}s", query.key.c_str());
     UnifiedKey key(query.key);
@@ -227,7 +227,7 @@ int32_t UdmfServiceClient::AddPrivilege(const QueryOption &query, Privilege &pri
     return udmfProxy_->AddPrivilege(query, privilege);
 }
 
-int32_t UdmfServiceClient::Sync(const QueryOption &query, const std::vector<std::string> &devices)
+int32_t UdmfServiceClient::Sync(const QueryOption& query, const std::vector<std::string>& devices)
 {
     LOG_DEBUG(UDMF_SERVICE, "start, key: %{public}s", query.key.c_str());
     UnifiedKey key(query.key);
@@ -238,7 +238,7 @@ int32_t UdmfServiceClient::Sync(const QueryOption &query, const std::vector<std:
     return udmfProxy_->Sync(query, devices);
 }
 
-int32_t UdmfServiceClient::IsRemoteData(const QueryOption &query, bool &result)
+int32_t UdmfServiceClient::IsRemoteData(const QueryOption& query, bool& result)
 {
     LOG_DEBUG(UDMF_SERVICE, "start, key: %{public}s", query.key.c_str());
     UnifiedKey key(query.key);
@@ -249,10 +249,9 @@ int32_t UdmfServiceClient::IsRemoteData(const QueryOption &query, bool &result)
     return udmfProxy_->IsRemoteData(query, result);
 }
 
-int32_t UdmfServiceClient::SetAppShareOption(const std::string &intention, int32_t shareOption)
+int32_t UdmfServiceClient::SetAppShareOption(const std::string& intention, int32_t shareOption)
 {
-    LOG_DEBUG(UDMF_SERVICE, "start, intention: %{public}s, shareOption: %{public}d",
-              intention.c_str(), shareOption);
+    LOG_DEBUG(UDMF_SERVICE, "start, intention: %{public}s, shareOption: %{public}d", intention.c_str(), shareOption);
     if (intention.empty() || shareOption < IN_APP || shareOption > CROSS_APP) {
         LOG_ERROR(UDMF_SERVICE, "invalid parameters");
         return E_INVALID_PARAMETERS;
@@ -260,7 +259,7 @@ int32_t UdmfServiceClient::SetAppShareOption(const std::string &intention, int32
     return udmfProxy_->SetAppShareOption(intention, shareOption);
 }
 
-int32_t UdmfServiceClient::GetAppShareOption(const std::string &intention, int32_t &shareOption)
+int32_t UdmfServiceClient::GetAppShareOption(const std::string& intention, int32_t& shareOption)
 {
     LOG_DEBUG(UDMF_SERVICE, "start, intention: %{public}s", intention.c_str());
     if (intention.empty()) {
@@ -270,7 +269,7 @@ int32_t UdmfServiceClient::GetAppShareOption(const std::string &intention, int32
     return udmfProxy_->GetAppShareOption(intention, shareOption);
 }
 
-int32_t UdmfServiceClient::RemoveAppShareOption(const std::string &intention)
+int32_t UdmfServiceClient::RemoveAppShareOption(const std::string& intention)
 {
     LOG_DEBUG(UDMF_SERVICE, "start, intention: %{public}s", intention.c_str());
     if (intention.empty()) {

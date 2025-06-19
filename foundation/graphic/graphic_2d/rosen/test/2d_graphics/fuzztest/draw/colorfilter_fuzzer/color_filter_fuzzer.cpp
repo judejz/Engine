@@ -69,8 +69,8 @@ bool ColorFilterFuzzTest002(const uint8_t* data, size_t size)
         static_cast<BlendMode>(mode % BLENDMODE_SIZE));
     ColorMatrix matrix;
     ColorFilter colorFilterOne = ColorFilter(static_cast<ColorFilter::FilterType>(type % FILTERTYPE_SIZE), matrix);
-    std::shared_ptr<ColorFilter> colorFilterTwo = ColorFilter::CreateBlendModeColorFilter(colorQuad,
-        static_cast<BlendMode>(mode % BLENDMODE_SIZE));
+    std::shared_ptr<ColorFilter> colorFilterTwo =
+        ColorFilter::CreateBlendModeColorFilter(colorQuad, static_cast<BlendMode>(mode % BLENDMODE_SIZE));
     std::shared_ptr<ColorFilter> colorFilterThree = ColorFilter::CreateComposeColorFilter(colorFilter, colorFilterOne);
     float fOne[MATRIX_SIZE];
     for (size_t i = 0; i < MATRIX_SIZE; i++) {

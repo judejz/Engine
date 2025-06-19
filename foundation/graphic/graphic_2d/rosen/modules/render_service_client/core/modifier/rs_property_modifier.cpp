@@ -78,14 +78,14 @@ std::shared_ptr<RSRenderModifier> RSEnvForegroundColorStrategyModifier::CreateRe
         return renderModifier;                                                                     \
     }
 
-#define DECLARE_NOANIMATABLE_MODIFIER(MODIFIER_NAME, TYPE, MODIFIER_TYPE, MODIFIER_TIER)                            \
-    RS##MODIFIER_NAME##Modifier::RS##MODIFIER_NAME##Modifier(const std::shared_ptr<RSPropertyBase>& property)       \
-        : RS##MODIFIER_TIER##Modifier(property, RSModifierType::MODIFIER_TYPE)                                      \
-    {}                                                                                                              \
-    RSModifierType RS##MODIFIER_NAME##Modifier::GetModifierType() const                                             \
-    {                                                                                                               \
-        return RSModifierType::MODIFIER_TYPE;                                                                       \
-    }                                                                                                               \
+#define DECLARE_NOANIMATABLE_MODIFIER(MODIFIER_NAME, TYPE, MODIFIER_TYPE, MODIFIER_TIER)                      \
+    RS##MODIFIER_NAME##Modifier::RS##MODIFIER_NAME##Modifier(const std::shared_ptr<RSPropertyBase>& property) \
+        : RS##MODIFIER_TIER##Modifier(property, RSModifierType::MODIFIER_TYPE)                                \
+    {}                                                                                                        \
+    RSModifierType RS##MODIFIER_NAME##Modifier::GetModifierType() const                                       \
+    {                                                                                                         \
+        return RSModifierType::MODIFIER_TYPE;                                                                 \
+    }                                                                                                         \
     DECLARE_NOANIMATABLE_MODIFIER_CREATE(MODIFIER_NAME)
 
 #include "modifier/rs_modifiers_def.in"

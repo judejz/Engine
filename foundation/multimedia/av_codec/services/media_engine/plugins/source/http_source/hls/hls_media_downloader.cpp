@@ -57,7 +57,7 @@ constexpr int SEEK_STATUS_SLEEP_TIME = 50;
 constexpr uint64_t CURRENT_BIT_RATE = 1 * 1024 * 1024; // bps
 constexpr int32_t ONE_SECONDS = 1000;
 constexpr int32_t TEN_MILLISECONDS = 10;
-}
+} // namespace
 
 //   hls manifest, m3u8 --- content get from m3u8 url, we get play list from the content
 //   fragment --- one item in play list, download media data according to the fragment address.
@@ -70,7 +70,7 @@ HlsMediaDownloader::HlsMediaDownloader() noexcept
     downloader_ = std::make_shared<Downloader>("hlsMedia");
     playList_ = std::make_shared<BlockingQueue<PlayInfo>>("PlayList");
 
-    dataSave_ =  [this] (uint8_t*&& data, uint32_t&& len) {
+    dataSave_ = [this](uint8_t*&& data, uint32_t&& len) {
         return SaveData(std::forward<decltype(data)>(data), std::forward<decltype(len)>(len));
     };
 
@@ -91,7 +91,7 @@ HlsMediaDownloader::HlsMediaDownloader(int expectBufferDuration)
     MEDIA_LOG_I("user define buffer duration.");
     downloader_ = std::make_shared<Downloader>("hlsMedia");
     playList_ = std::make_shared<BlockingQueue<PlayInfo>>("PlayList");
-    dataSave_ =  [this] (uint8_t*&& data, uint32_t&& len) {
+    dataSave_ = [this](uint8_t*&& data, uint32_t&& len) {
         return SaveData(std::forward<decltype(data)>(data), std::forward<decltype(len)>(len));
     };
 
@@ -112,7 +112,7 @@ HlsMediaDownloader::HlsMediaDownloader(std::string mimeType)
     downloader_ = std::make_shared<Downloader>("hlsMedia");
     playList_ = std::make_shared<BlockingQueue<PlayInfo>>("PlayList");
 
-    dataSave_ =  [this] (uint8_t*&& data, uint32_t&& len) {
+    dataSave_ = [this](uint8_t*&& data, uint32_t&& len) {
         return SaveData(std::forward<decltype(data)>(data), std::forward<decltype(len)>(len));
     };
     playListDownloader_ = std::make_shared<HlsPlayListDownloader>();
@@ -138,11 +138,11 @@ HlsMediaDownloader::~HlsMediaDownloader()
 
 void HlsMediaDownloader::PutRequestIntoDownloader(const PlayInfo& playInfo)
 {
-    auto realStatusCallback = [this] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-                                        std::shared_ptr<DownloadRequest>& request) {
+    auto realStatusCallback = [this](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                                  std::shared_ptr<DownloadRequest>& request) {
         statusCallback_(status, downloader_, std::forward<decltype(request)>(request));
     };
-    auto downloadDoneCallback = [this] (const std::string &url, const std::string& location) {
+    auto downloadDoneCallback = [this](const std::string& url, const std::string& location) {
         UpdateDownloadFinished(url, location);
     };
 
@@ -150,8 +150,8 @@ void HlsMediaDownloader::PutRequestIntoDownloader(const PlayInfo& playInfo)
     mediaSouce.url = playInfo.url_;
     mediaSouce.httpHeader = httpHeader_;
     // TO DO: If the fragment file is too large, should not requestWholeFile.
-    downloadRequest_ = std::make_shared<DownloadRequest>(playInfo.duration_, dataSave_,
-                                                         realStatusCallback, mediaSouce, true);
+    downloadRequest_ =
+        std::make_shared<DownloadRequest>(playInfo.duration_, dataSave_, realStatusCallback, mediaSouce, true);
     // push request to back queue for seek
     fragmentDownloadStart[playInfo.url_] = true;
     int64_t startTimePos = playInfo.startTimePos_;
@@ -180,15 +180,17 @@ bool HlsMediaDownloader::Open(const std::string& url, const std::map<std::string
         MEDIA_LOG_I("User setting buffer duration playListDownloader_ opened.");
         totalRingBufferSize_ = expectDuration_ * CURRENT_BIT_RATE;
         if (totalRingBufferSize_ < RING_BUFFER_SIZE) {
-            MEDIA_LOG_I("Failed setting buffer size: " PUBLIC_LOG_ZU ". already lower than the min buffer size: "
-            PUBLIC_LOG_D64 ", setting buffer size: " PUBLIC_LOG_D64 ". ",
-            totalRingBufferSize_, RING_BUFFER_SIZE, RING_BUFFER_SIZE);
+            MEDIA_LOG_I("Failed setting buffer size: " PUBLIC_LOG_ZU
+                        ". already lower than the min buffer size: " PUBLIC_LOG_D64
+                        ", setting buffer size: " PUBLIC_LOG_D64 ". ",
+                totalRingBufferSize_, RING_BUFFER_SIZE, RING_BUFFER_SIZE);
             buffer_ = std::make_shared<RingBuffer>(RING_BUFFER_SIZE);
             totalRingBufferSize_ = RING_BUFFER_SIZE;
         } else if (totalRingBufferSize_ > MAX_BUFFER_SIZE) {
-            MEDIA_LOG_I("Failed setting buffer size: " PUBLIC_LOG_ZU ". already exceed the max buffer size: "
-            PUBLIC_LOG_D64 ", setting buffer size: " PUBLIC_LOG_D64 ". ",
-            totalRingBufferSize_, MAX_BUFFER_SIZE, MAX_BUFFER_SIZE);
+            MEDIA_LOG_I("Failed setting buffer size: " PUBLIC_LOG_ZU
+                        ". already exceed the max buffer size: " PUBLIC_LOG_D64 ", setting buffer size: " PUBLIC_LOG_D64
+                        ". ",
+                totalRingBufferSize_, MAX_BUFFER_SIZE, MAX_BUFFER_SIZE);
             buffer_ = std::make_shared<RingBuffer>(MAX_BUFFER_SIZE);
             totalRingBufferSize_ = MAX_BUFFER_SIZE;
         } else {
@@ -213,8 +215,8 @@ void HlsMediaDownloader::Close(bool isAsync)
         MEDIA_LOG_D("Download close, average download speed: " PUBLIC_LOG_D32 " bit/s", avgDownloadSpeed_);
         int64_t nowTime = steadyClock_.ElapsedMilliseconds();
         auto downloadTime = nowTime - startDownloadTime_;
-        MEDIA_LOG_D("Download close, Data usage: " PUBLIC_LOG_U64 " bits in " PUBLIC_LOG_D64 "ms",
-            totalBits_, downloadTime);
+        MEDIA_LOG_D(
+            "Download close, Data usage: " PUBLIC_LOG_U64 " bits in " PUBLIC_LOG_D64 "ms", totalBits_, downloadTime);
     }
 }
 
@@ -233,9 +235,8 @@ void HlsMediaDownloader::Resume()
 bool HlsMediaDownloader::CheckReadStatus()
 {
     // eos:palylist is empty, request is finished, hls is vod, do not select bitrate
-    bool isEos = playList_->Empty() && (downloadRequest_ != nullptr) &&
-                 downloadRequest_->IsEos() && playListDownloader_ != nullptr &&
-                 (playListDownloader_->GetDuration() > 0) &&
+    bool isEos = playList_->Empty() && (downloadRequest_ != nullptr) && downloadRequest_->IsEos() &&
+                 playListDownloader_ != nullptr && (playListDownloader_->GetDuration() > 0) &&
                  playListDownloader_->IsParseAndNotifyFinished();
     if (isEos) {
         MEDIA_LOG_I("HLS download done.");
@@ -264,7 +265,7 @@ bool HlsMediaDownloader::CheckReadTimeOut()
         }
         if (callback_ != nullptr) {
             MEDIA_LOG_I("Read time out, OnEvent");
-            callback_->OnEvent({PluginEventType::CLIENT_ERROR, {NetworkClientErrorCode::ERROR_TIME_OUT}, "read"});
+            callback_->OnEvent({ PluginEventType::CLIENT_ERROR, { NetworkClientErrorCode::ERROR_TIME_OUT }, "read" });
         }
         return true;
     }
@@ -297,7 +298,7 @@ bool HlsMediaDownloader::HandleBuffering()
     if (!isBuffering_ && isFirstFrameArrived_ && callback_ != nullptr) {
         MEDIA_LOG_I("CacheData onEvent BUFFERING_END");
         UpdateCachedPercent(BufferingInfoType::BUFFERING_END);
-        callback_->OnEvent({PluginEventType::BUFFERING_END, {BufferingInfoType::BUFFERING_END}, "end"});
+        callback_->OnEvent({ PluginEventType::BUFFERING_END, { BufferingInfoType::BUFFERING_END }, "end" });
     }
     return isBuffering_;
 }
@@ -309,7 +310,7 @@ bool HlsMediaDownloader::HandleCache()
         MEDIA_LOG_I("DownloadTask start.");
         isBuffering_ = true;
         UpdateCachedPercent(BufferingInfoType::BUFFERING_START);
-        callback_->OnEvent({PluginEventType::BUFFERING_START, {BufferingInfoType::BUFFERING_START}, "start"});
+        callback_->OnEvent({ PluginEventType::BUFFERING_START, { BufferingInfoType::BUFFERING_START }, "start" });
         return true;
     }
     return false;
@@ -322,7 +323,7 @@ Status HlsMediaDownloader::CheckPlaylist(unsigned char* buff, ReadDataInfo& read
         readDataInfo.isEos_ = downloadRequest_->IsEos();
     }
     if (isFinishedPlay && buffer_->GetSize() > 0) {
-        readDataInfo.realReadLength_ = buffer_->ReadBuffer(buff, buffer_->GetSize(), 2);  // wait 2 times
+        readDataInfo.realReadLength_ = buffer_->ReadBuffer(buff, buffer_->GetSize(), 2); // wait 2 times
         return Status::OK;
     }
     if (isFinishedPlay && buffer_->GetSize() == 0 && GetSeekable() == Seekable::SEEKABLE) {
@@ -366,7 +367,7 @@ Status HlsMediaDownloader::ReadDelegate(unsigned char* buff, ReadDataInfo& readD
             MEDIA_LOG_I("HlsMediaDownloader: read time out, eos");
             return Status::END_OF_STREAM;
         }
-        OSAL::SleepFor(READ_SLEEP_INTERVAL);  // 5
+        OSAL::SleepFor(READ_SLEEP_INTERVAL); // 5
         int64_t endTime = steadyClock_.ElapsedMilliseconds();
         readTime_ = static_cast<uint64_t>(endTime - startTime);
     }
@@ -375,10 +376,10 @@ Status HlsMediaDownloader::ReadDelegate(unsigned char* buff, ReadDataInfo& readD
         MEDIA_LOG_I("HlsMediaDownloader: InterruptNeeded, eos");
         return Status::END_OF_STREAM;
     }
-    readDataInfo.realReadLength_ = buffer_->ReadBuffer(buff, readDataInfo.wantReadLength_, 2);  // wait 2 times
+    readDataInfo.realReadLength_ = buffer_->ReadBuffer(buff, readDataInfo.wantReadLength_, 2); // wait 2 times
     OnReadRingBuffer(readDataInfo.realReadLength_);
-    MEDIA_LOG_D("Read: wantReadLength " PUBLIC_LOG_D32 ", realReadLength " PUBLIC_LOG_D32 ", isEos "
-                PUBLIC_LOG_D32, readDataInfo.wantReadLength_, readDataInfo.realReadLength_, readDataInfo.isEos_);
+    MEDIA_LOG_D("Read: wantReadLength " PUBLIC_LOG_D32 ", realReadLength " PUBLIC_LOG_D32 ", isEos " PUBLIC_LOG_D32,
+        readDataInfo.wantReadLength_, readDataInfo.realReadLength_, readDataInfo.isEos_);
     return Status::OK;
 }
 
@@ -391,20 +392,20 @@ Status HlsMediaDownloader::Read(unsigned char* buff, ReadDataInfo& readDataInfo)
         readRecordDuringTime_ = now - lastReadCheckTime_;
         double readDuration = static_cast<double>(readRecordDuringTime_) / SECOND_TO_MILLIONSECOND;
         if (readDuration > ZERO_THRESHOLD) {
-            double readSpeed = static_cast<double>(readTotalBytes_ * BYTES_TO_BIT) / readDuration;    // bps
-            currentBitrate_ = static_cast<uint64_t>(readSpeed);     // bps
+            double readSpeed = static_cast<double>(readTotalBytes_ * BYTES_TO_BIT) / readDuration; // bps
+            currentBitrate_ = static_cast<uint64_t>(readSpeed);                                    // bps
             size_t curBufferSize = 0;
             if (buffer_ != nullptr) {
                 curBufferSize = buffer_->GetSize();
             }
-            MEDIA_LOG_D("Current read speed: " PUBLIC_LOG_D32 " Kbit/s,Current buffer size: " PUBLIC_LOG_U64
-            " KByte", static_cast<int32_t>(readSpeed / 1024), static_cast<uint64_t>(curBufferSize / 1024));
+            MEDIA_LOG_D("Current read speed: " PUBLIC_LOG_D32 " Kbit/s,Current buffer size: " PUBLIC_LOG_U64 " KByte",
+                static_cast<int32_t>(readSpeed / 1024), static_cast<uint64_t>(curBufferSize / 1024));
             readTotalBytes_ = 0;
         }
         lastReadCheckTime_ = now;
         readRecordDuringTime_ = 0;
     }
-    
+
     return ret;
 }
 
@@ -415,7 +416,7 @@ bool HlsMediaDownloader::SeekToTime(int64_t seekTime, SeekMode mode)
     MEDIA_LOG_I("Seek: buffer size " PUBLIC_LOG_ZU ", seekTime " PUBLIC_LOG_D64, buffer_->GetSize(), seekTime);
     isSeekingFlag = true;
     seekTime_ = static_cast<uint64_t>(seekTime);
-    int32_t retry {0};
+    int32_t retry { 0 };
     do {
         retry++;
         if (retry >= SEEK_STATUS_RETRY_TIMES) { // 100 means retry times
@@ -529,8 +530,8 @@ bool HlsMediaDownloader::SaveData(uint8_t* data, uint32_t len)
     } else {
         ret = SaveEncryptData(data, len);
     }
-    MEDIA_LOG_D("SaveData ret: " PUBLIC_LOG_D32 ", bufferSize: " PUBLIC_LOG_ZU ", len: " PUBLIC_LOG_U32,
-        ret, buffer_->GetSize(), len);
+    MEDIA_LOG_D("SaveData ret: " PUBLIC_LOG_D32 ", bufferSize: " PUBLIC_LOG_ZU ", len: " PUBLIC_LOG_U32, ret,
+        buffer_->GetSize(), len);
     HandleCachedDuration();
     HandleBuffering();
     return ret;
@@ -539,18 +540,17 @@ bool HlsMediaDownloader::SaveData(uint8_t* data, uint32_t len)
 uint32_t HlsMediaDownloader::GetDecrptyRealLen(uint8_t* writeDataPoint, uint32_t waitLen, uint32_t writeLen)
 {
     uint32_t realLen;
-    errno_t err {0};
+    errno_t err { 0 };
     if (afterAlignRemainedLength_ > 0) {
-        err = memcpy_s(decryptBuffer_, afterAlignRemainedLength_,
-                       afterAlignRemainedBuffer_, afterAlignRemainedLength_);
+        err = memcpy_s(decryptBuffer_, afterAlignRemainedLength_, afterAlignRemainedBuffer_, afterAlignRemainedLength_);
         if (err != 0) {
             MEDIA_LOG_D("afterAlignRemainedLength_: " PUBLIC_LOG_D64, afterAlignRemainedLength_);
         }
     }
-    uint32_t minWriteLen = (RING_BUFFER_SIZE - afterAlignRemainedLength_) > writeLen ?
-                            writeLen : RING_BUFFER_SIZE - afterAlignRemainedLength_;
-    err = memcpy_s(decryptBuffer_ + afterAlignRemainedLength_,
-                   minWriteLen, writeDataPoint, minWriteLen);
+    uint32_t minWriteLen = (RING_BUFFER_SIZE - afterAlignRemainedLength_) > writeLen
+                               ? writeLen
+                               : RING_BUFFER_SIZE - afterAlignRemainedLength_;
+    err = memcpy_s(decryptBuffer_ + afterAlignRemainedLength_, minWriteLen, writeDataPoint, minWriteLen);
     if (err != 0) {
         MEDIA_LOG_D("minWriteLen: " PUBLIC_LOG_D32, minWriteLen);
     }
@@ -562,23 +562,21 @@ uint32_t HlsMediaDownloader::GetDecrptyRealLen(uint8_t* writeDataPoint, uint32_t
 bool HlsMediaDownloader::SaveEncryptData(uint8_t* data, uint32_t len)
 {
     uint32_t writeLen = 0;
-    uint8_t *writeDataPoint = data;
+    uint8_t* writeDataPoint = data;
     uint32_t waitLen = len;
-    errno_t err {0};
+    errno_t err { 0 };
     uint32_t realLen;
     if ((waitLen + afterAlignRemainedLength_) < DECRYPT_UNIT_LEN) {
         err = memcpy_s(afterAlignRemainedBuffer_ + afterAlignRemainedLength_,
-                       DECRYPT_UNIT_LEN - afterAlignRemainedLength_,
-                       writeDataPoint, waitLen);
+            DECRYPT_UNIT_LEN - afterAlignRemainedLength_, writeDataPoint, waitLen);
         if (err != 0) {
-            MEDIA_LOG_D("afterAlignRemainedLength_: " PUBLIC_LOG_D64,
-                        DECRYPT_UNIT_LEN - afterAlignRemainedLength_);
+            MEDIA_LOG_D("afterAlignRemainedLength_: " PUBLIC_LOG_D64, DECRYPT_UNIT_LEN - afterAlignRemainedLength_);
         }
         afterAlignRemainedLength_ += waitLen;
         return true;
     }
-    writeLen = ((waitLen + afterAlignRemainedLength_) / DECRYPT_UNIT_LEN) *
-                DECRYPT_UNIT_LEN - afterAlignRemainedLength_;
+    writeLen =
+        ((waitLen + afterAlignRemainedLength_) / DECRYPT_UNIT_LEN) * DECRYPT_UNIT_LEN - afterAlignRemainedLength_;
     realLen = GetDecrptyRealLen(writeDataPoint, waitLen, writeLen);
     totalLen_ += realLen;
     bool isWriteRingBufferSuccess = buffer_->WriteBuffer(decryptCache_, realLen);
@@ -608,8 +606,8 @@ bool HlsMediaDownloader::SaveEncryptData(uint8_t* data, uint32_t len)
 void HlsMediaDownloader::DownloadRecordHistory(int64_t nowTime)
 {
     if ((static_cast<uint64_t>(nowTime) - lastWriteTime_) >= SAMPLE_INTERVAL) {
-        MEDIA_LOG_I("OnWriteRingBuffer nowTime: " PUBLIC_LOG_D64
-        " lastWriteTime:" PUBLIC_LOG_D64 ".\n", nowTime, lastWriteTime_);
+        MEDIA_LOG_I("OnWriteRingBuffer nowTime: " PUBLIC_LOG_D64 " lastWriteTime:" PUBLIC_LOG_D64 ".\n", nowTime,
+            lastWriteTime_);
         BufferDownRecord* record = new BufferDownRecord();
         record->dataBits = lastWriteBit_;
         record->timeoff = static_cast<uint64_t>(nowTime) - lastWriteTime_;
@@ -650,7 +648,7 @@ void HlsMediaDownloader::OnWriteRingBuffer(uint32_t len)
         startDownloadTime_ = nowTime;
         lastReportUsageTime_ = nowTime;
     }
-    uint32_t writeBits = len * BYTES_TO_BIT;   // bit
+    uint32_t writeBits = len * BYTES_TO_BIT; // bit
     bufferedDuration_ += writeBits;
     totalBits_ += writeBits;
     lastWriteBit_ += writeBits;
@@ -675,7 +673,7 @@ double HlsMediaDownloader::CalculateCurrentDownloadSpeed()
         downloadDuringTime_ = 0;
         downloadBits_ = 0;
     }
-    
+
     return downloadRate;
 }
 
@@ -697,7 +695,8 @@ void HlsMediaDownloader::DownloadReport()
                 remainingBuffer = buffer_->GetSize();
             }
             MEDIA_LOG_D("Current download speed : " PUBLIC_LOG_D32 " Kbit/s,Current buffer size : " PUBLIC_LOG_U64
-                " KByte", static_cast<int32_t>(downloadRate / 1024), static_cast<uint64_t>(remainingBuffer / 1024));
+                        " KByte",
+                static_cast<int32_t>(downloadRate / 1024), static_cast<uint64_t>(remainingBuffer / 1024));
             // Remaining playable time: s
             uint64_t bufferDuration = 0;
             if (currentBitrate_ > 0) {
@@ -721,7 +720,7 @@ void HlsMediaDownloader::DownloadReport()
     }
 }
 
-void HlsMediaDownloader::OnSourceKeyChange(const uint8_t *key, size_t keyLen, const uint8_t *iv)
+void HlsMediaDownloader::OnSourceKeyChange(const uint8_t* key, size_t keyLen, const uint8_t* iv)
 {
     keyLen_ = keyLen;
     if (keyLen == 0) {
@@ -735,7 +734,7 @@ void HlsMediaDownloader::OnSourceKeyChange(const uint8_t *key, size_t keyLen, co
 void HlsMediaDownloader::OnDrmInfoChanged(const std::multimap<std::string, std::vector<uint8_t>>& drmInfos)
 {
     if (callback_ != nullptr) {
-        callback_->OnEvent({PluginEventType::SOURCE_DRM_INFO_UPDATE, {drmInfos}, "drm_info_update"});
+        callback_->OnEvent({ PluginEventType::SOURCE_DRM_INFO_UPDATE, { drmInfos }, "drm_info_update" });
     }
 }
 
@@ -767,7 +766,7 @@ bool HlsMediaDownloader::SelectBitRate(uint32_t bitRate)
     fragmentDownloadStart.clear();
     fragmentPushed.clear();
     backPlayList_.clear();
-    
+
     // switch to des bitrate
     playListDownloader_->SelectBitRate(bitRate);
     playListDownloader_->Start();
@@ -782,23 +781,23 @@ void HlsMediaDownloader::SeekToTs(uint64_t seekTime, SeekMode mode)
     double totalDuration = 0;
     isDownloadStarted_ = false;
     playList_->Clear();
-    for (const auto &item : backPlayList_) {
+    for (const auto& item : backPlayList_) {
         double hstTime = item.duration_ * HST_SECOND;
         totalDuration += hstTime / HST_NSECOND;
-        if (seekTime >=  static_cast<uint64_t>(totalDuration)) {
+        if (seekTime >= static_cast<uint64_t>(totalDuration)) {
             havePlayedTsNum_++;
             continue;
         }
         if (RequestNewTs(seekTime, mode, totalDuration, hstTime, item) == -1) {
-            seekFailedCount_ ++;
+            seekFailedCount_++;
             MEDIA_LOG_D("Seek failed count: " PUBLIC_LOG_D32, seekFailedCount_);
             continue;
         }
     }
 }
 
-uint64_t HlsMediaDownloader::RequestNewTs(uint64_t seekTime, SeekMode mode, double totalDuration,
-    double hstTime, const PlayInfo& item)
+uint64_t HlsMediaDownloader::RequestNewTs(
+    uint64_t seekTime, SeekMode mode, double totalDuration, double hstTime, const PlayInfo& item)
 {
     PlayInfo playInfo;
     playInfo.url_ = item.url_;
@@ -829,7 +828,7 @@ uint64_t HlsMediaDownloader::RequestNewTs(uint64_t seekTime, SeekMode mode, doub
     return 0;
 }
 
-void HlsMediaDownloader::UpdateDownloadFinished(const std::string &url, const std::string& location)
+void HlsMediaDownloader::UpdateDownloadFinished(const std::string& url, const std::string& location)
 {
     uint32_t bitRate = downloadRequest_->GetBitRate();
     if (!playList_->Empty()) {
@@ -844,14 +843,14 @@ void HlsMediaDownloader::UpdateDownloadFinished(const std::string &url, const st
         MEDIA_LOG_D("Download done, average download speed : " PUBLIC_LOG_D32 " bit/s", avgDownloadSpeed_);
         int64_t nowTime = steadyClock_.ElapsedMilliseconds();
         auto downloadTime = (nowTime - startDownloadTime_) / 1000;
-        MEDIA_LOG_D("Download done, data usage: " PUBLIC_LOG_U64 " bits in " PUBLIC_LOG_D64 "ms",
-            totalBits_, downloadTime * 1000);
+        MEDIA_LOG_D("Download done, data usage: " PUBLIC_LOG_U64 " bits in " PUBLIC_LOG_D64 "ms", totalBits_,
+            downloadTime * 1000);
         HandleBuffering();
     }
 
     // bitrate above 0, user is not selecting, auto seliect is not going, playlist is done, is not seeking
-    if ((bitRate > 0) && !isSelectingBitrate_ && isAutoSelectBitrate_ &&
-        playListDownloader_ != nullptr && playListDownloader_->IsParseAndNotifyFinished() && !isSeekingFlag) {
+    if ((bitRate > 0) && !isSelectingBitrate_ && isAutoSelectBitrate_ && playListDownloader_ != nullptr &&
+        playListDownloader_->IsParseAndNotifyFinished() && !isSeekingFlag) {
         AutoSelectBitrate(bitRate);
     }
 }
@@ -876,12 +875,12 @@ void HlsMediaDownloader::ReportVideoSizeChange()
     }
     int32_t videoWidth = playListDownloader_->GetVedioWidth();
     int32_t videoHeight = playListDownloader_->GetVedioHeight();
-    MEDIA_LOG_I("ReportVideoSizeChange videoWidth : " PUBLIC_LOG_D32 "videoHeight: "
-        PUBLIC_LOG_D32, videoWidth, videoHeight);
+    MEDIA_LOG_I(
+        "ReportVideoSizeChange videoWidth : " PUBLIC_LOG_D32 "videoHeight: " PUBLIC_LOG_D32, videoWidth, videoHeight);
     changeBitRateCount_++;
     MEDIA_LOG_I("Change bit rate count : " PUBLIC_LOG_U32, changeBitRateCount_);
-    std::pair<int32_t, int32_t> videoSize {videoWidth, videoHeight};
-    callback_->OnEvent({PluginEventType::VIDEO_SIZE_CHANGE, {videoSize}, "video_size_change"});
+    std::pair<int32_t, int32_t> videoSize { videoWidth, videoHeight };
+    callback_->OnEvent({ PluginEventType::VIDEO_SIZE_CHANGE, { videoSize }, "video_size_change" });
 }
 
 void HlsMediaDownloader::SetDemuxerState(int32_t streamId)
@@ -906,7 +905,7 @@ void HlsMediaDownloader::AutoSelectBitrate(uint32_t bitRate)
     }
     sort(bitRates.begin(), bitRates.end());
     uint32_t desBitRate = bitRates[0];
-    for (const auto &item : bitRates) {
+    for (const auto& item : bitRates) {
         if (item < bitRate * 0.8) { // 0.8
             desBitRate = item;
         } else {
@@ -922,7 +921,8 @@ void HlsMediaDownloader::AutoSelectBitrate(uint32_t bitRate)
     // switch to high bitrate,if buffersize less than lowsize, do not switch
     if (curBitrate < desBitRate && buffer_->GetSize() < bufferLowSize) {
         MEDIA_LOG_I("AutoSelectBitrate curBitrate " PUBLIC_LOG_D32 ", desBitRate " PUBLIC_LOG_D32
-                    ", bufferLowSize " PUBLIC_LOG_D32, curBitrate, desBitRate, bufferLowSize);
+                    ", bufferLowSize " PUBLIC_LOG_D32,
+            curBitrate, desBitRate, bufferLowSize);
         return;
     }
     uint32_t bufferHighSize = RING_BUFFER_SIZE * 0.8; // high size: buffersize * 0.8
@@ -930,7 +930,8 @@ void HlsMediaDownloader::AutoSelectBitrate(uint32_t bitRate)
     // switch to low bitrate, if buffersize more than highsize, do not switch
     if (curBitrate > desBitRate && buffer_->GetSize() > bufferHighSize) {
         MEDIA_LOG_I("AutoSelectBitrate curBitrate " PUBLIC_LOG_D32 ", desBitRate " PUBLIC_LOG_D32
-                     ", bufferHighSize " PUBLIC_LOG_D32, curBitrate, desBitRate, bufferHighSize);
+                    ", bufferHighSize " PUBLIC_LOG_D32,
+            curBitrate, desBitRate, bufferHighSize);
         return;
     }
     MEDIA_LOG_I("AutoSelectBitrate " PUBLIC_LOG_D32 " switch to " PUBLIC_LOG_D32, curBitrate, desBitRate);
@@ -944,13 +945,13 @@ bool HlsMediaDownloader::CheckRiseBufferSize()
     }
     bool isHistoryLow = false;
     std::shared_ptr<RecordData> search = recordData_;
-    uint64_t playingBitrate = playListDownloader_ -> GetCurrentBitRate();
+    uint64_t playingBitrate = playListDownloader_->GetCurrentBitRate();
     if (playingBitrate == 0) {
         playingBitrate = TransferSizeToBitRate(playListDownloader_->GetVedioWidth());
     }
     if (search->downloadRate > playingBitrate) {
-        MEDIA_LOG_I("downloadRate: " PUBLIC_LOG_D64 "current bit rate: "
-        PUBLIC_LOG_D64 ", increasing buffer size.", static_cast<uint64_t>(search->downloadRate), playingBitrate);
+        MEDIA_LOG_I("downloadRate: " PUBLIC_LOG_D64 "current bit rate: " PUBLIC_LOG_D64 ", increasing buffer size.",
+            static_cast<uint64_t>(search->downloadRate), playingBitrate);
         isHistoryLow = true;
     }
     return isHistoryLow;
@@ -962,14 +963,14 @@ bool HlsMediaDownloader::CheckPulldownBufferSize()
         return false;
     }
     bool isPullDown = false;
-    uint64_t playingBitrate = playListDownloader_ -> GetCurrentBitRate();
+    uint64_t playingBitrate = playListDownloader_->GetCurrentBitRate();
     if (playingBitrate == 0) {
         playingBitrate = TransferSizeToBitRate(playListDownloader_->GetVedioWidth());
     }
     std::shared_ptr<RecordData> search = recordData_;
     if (search->downloadRate < playingBitrate) {
-        MEDIA_LOG_I("downloadRate: " PUBLIC_LOG_D64 "current bit rate: "
-        PUBLIC_LOG_D64 ", reducing buffer size.", static_cast<uint64_t>(search->downloadRate), playingBitrate);
+        MEDIA_LOG_I("downloadRate: " PUBLIC_LOG_D64 "current bit rate: " PUBLIC_LOG_D64 ", reducing buffer size.",
+            static_cast<uint64_t>(search->downloadRate), playingBitrate);
         isPullDown = true;
     }
     return isPullDown;
@@ -978,8 +979,9 @@ bool HlsMediaDownloader::CheckPulldownBufferSize()
 void HlsMediaDownloader::RiseBufferSize()
 {
     if (totalRingBufferSize_ >= MAX_BUFFER_SIZE) {
-        MEDIA_LOG_I("increasing buffer size failed, already reach the max buffer size: "
-        PUBLIC_LOG_D64 ", current buffer size: " PUBLIC_LOG_ZU, MAX_BUFFER_SIZE, totalRingBufferSize_);
+        MEDIA_LOG_I("increasing buffer size failed, already reach the max buffer size: " PUBLIC_LOG_D64
+                    ", current buffer size: " PUBLIC_LOG_ZU,
+            MAX_BUFFER_SIZE, totalRingBufferSize_);
         return;
     }
     size_t tmpBufferSize = totalRingBufferSize_ + 1 * 1024 * 1024;
@@ -990,8 +992,9 @@ void HlsMediaDownloader::RiseBufferSize()
 void HlsMediaDownloader::DownBufferSize()
 {
     if (totalRingBufferSize_ <= RING_BUFFER_SIZE) {
-        MEDIA_LOG_I("reducing buffer size failed, already reach the min buffer size: "
-        PUBLIC_LOG_D64 ", current buffer size: " PUBLIC_LOG_ZU, RING_BUFFER_SIZE, totalRingBufferSize_);
+        MEDIA_LOG_I("reducing buffer size failed, already reach the min buffer size: " PUBLIC_LOG_D64
+                    ", current buffer size: " PUBLIC_LOG_ZU,
+            RING_BUFFER_SIZE, totalRingBufferSize_);
         return;
     }
     size_t tmpBufferSize = totalRingBufferSize_ - 1 * 1024 * 1024;
@@ -1140,7 +1143,7 @@ void HlsMediaDownloader::ReportBitrateStart(uint32_t bitRate)
         return;
     }
     MEDIA_LOG_I("ReportBitrateStart bitRate : " PUBLIC_LOG_U32, bitRate);
-    callback_->OnEvent({PluginEventType::SOURCE_BITRATE_START, {bitRate}, "source_bitrate_start"});
+    callback_->OnEvent({ PluginEventType::SOURCE_BITRATE_START, { bitRate }, "source_bitrate_start" });
 }
 
 std::pair<int32_t, int32_t> HlsMediaDownloader::GetDownloadInfo()
@@ -1203,14 +1206,16 @@ void HlsMediaDownloader::HandleCachedDuration()
         return;
     }
 
-    uint64_t cachedDuration = static_cast<uint64_t>((static_cast<int64_t>(buffer_->GetSize()) *
-        BYTES_TO_BIT * SECOND_TO_MILLIONSECOND) / static_cast<int64_t>(currentBitRate_));
+    uint64_t cachedDuration =
+        static_cast<uint64_t>((static_cast<int64_t>(buffer_->GetSize()) * BYTES_TO_BIT * SECOND_TO_MILLIONSECOND) /
+                              static_cast<int64_t>(currentBitRate_));
     if ((cachedDuration > lastDurationReacord_ &&
-        cachedDuration - lastDurationReacord_ > DURATION_CHANGE_AMOUT_MILLIONSECOND) ||
+            cachedDuration - lastDurationReacord_ > DURATION_CHANGE_AMOUT_MILLIONSECOND) ||
         (lastDurationReacord_ > cachedDuration &&
-        lastDurationReacord_ - cachedDuration > DURATION_CHANGE_AMOUT_MILLIONSECOND)) { // 无符号整数需要先判断大小再相减
+            lastDurationReacord_ - cachedDuration >
+                DURATION_CHANGE_AMOUT_MILLIONSECOND)) { // 无符号整数需要先判断大小再相减
         MEDIA_LOG_I("OnEvet cachedDuration: " PUBLIC_LOG_U64, cachedDuration);
-        callback_->OnEvent({PluginEventType::CACHED_DURATION, {cachedDuration}, "buffering_duration"});
+        callback_->OnEvent({ PluginEventType::CACHED_DURATION, { cachedDuration }, "buffering_duration" });
         lastDurationReacord_ = cachedDuration;
     }
 }
@@ -1222,12 +1227,12 @@ void HlsMediaDownloader::UpdateCachedPercent(BufferingInfoType infoType)
         return;
     }
     if (infoType == BufferingInfoType::BUFFERING_START) {
-        callback_->OnEvent({PluginEventType::EVENT_BUFFER_PROGRESS, {0}, "buffer percent"}); // 0
+        callback_->OnEvent({ PluginEventType::EVENT_BUFFER_PROGRESS, { 0 }, "buffer percent" }); // 0
         lastCachedSize_ = 0;
         return;
     }
     if (infoType == BufferingInfoType::BUFFERING_END) {
-        callback_->OnEvent({PluginEventType::EVENT_BUFFER_PROGRESS, {100}, "buffer percent"}); // 100
+        callback_->OnEvent({ PluginEventType::EVENT_BUFFER_PROGRESS, { 100 }, "buffer percent" }); // 100
         lastCachedSize_ = 0;
         return;
     }
@@ -1240,9 +1245,10 @@ void HlsMediaDownloader::UpdateCachedPercent(BufferingInfoType infoType)
     }
     int32_t deltaSize = bufferSize - lastCachedSize_;
     if (deltaSize >= static_cast<int32_t>(UPDATE_CACHE_STEP)) {
-        int percent = (bufferSize >= static_cast<int32_t>(waterLineAbove_)) ?
-                        100 : bufferSize * 100 / static_cast<int32_t>(waterLineAbove_); // 100
-        callback_->OnEvent({PluginEventType::EVENT_BUFFER_PROGRESS, {percent}, "buffer percent"});
+        int percent = (bufferSize >= static_cast<int32_t>(waterLineAbove_))
+                          ? 100
+                          : bufferSize * 100 / static_cast<int32_t>(waterLineAbove_); // 100
+        callback_->OnEvent({ PluginEventType::EVENT_BUFFER_PROGRESS, { percent }, "buffer percent" });
         lastCachedSize_ = bufferSize;
     }
 }
@@ -1266,7 +1272,7 @@ bool HlsMediaDownloader::CheckBufferingOneSeconds()
     MEDIA_LOG_I("CheckBufferingOneSeconds out");
     return isBuffering_;
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

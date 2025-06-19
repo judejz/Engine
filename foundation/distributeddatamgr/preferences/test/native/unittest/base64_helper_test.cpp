@@ -32,21 +32,13 @@ public:
     void TearDown();
 };
 
-void Base64HelperTest::SetUpTestCase(void)
-{
-}
+void Base64HelperTest::SetUpTestCase(void) {}
 
-void Base64HelperTest::TearDownTestCase(void)
-{
-}
+void Base64HelperTest::TearDownTestCase(void) {}
 
-void Base64HelperTest::SetUp(void)
-{
-}
+void Base64HelperTest::SetUp(void) {}
 
-void Base64HelperTest::TearDown(void)
-{
-}
+void Base64HelperTest::TearDown(void) {}
 
 /**
  * @tc.name: Base64HelperTest_0001
@@ -139,4 +131,4 @@ HWTEST_F(Base64HelperTest, Base64HelperTest_004, TestSize.Level1)
     EXPECT_TRUE(Base64Helper::Decode(encodeStr, decodeArray));
     EXPECT_TRUE(array == decodeArray);
 }
-}
+} // namespace

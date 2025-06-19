@@ -40,28 +40,25 @@ static const std::string SPATIALIZATION_SCENE_SETTINGKEY = "spatialization_scene
 static sptr<IStandardAudioService> g_adProxy = nullptr;
 mutex g_adSpatializationProxyMutex;
 
-enum SpatializationStateOffset {
-    SPATIALIZATION_OFFSET,
-    HEADTRACKING_OFFSET
-};
+enum SpatializationStateOffset { SPATIALIZATION_OFFSET, HEADTRACKING_OFFSET };
 
-static void UnpackSpatializationState(uint32_t pack, AudioSpatializationState &state)
+static void UnpackSpatializationState(uint32_t pack, AudioSpatializationState& state)
 {
-    state = {.spatializationEnabled = pack >> SPATIALIZATION_OFFSET & 1,
-        .headTrackingEnabled = pack >> HEADTRACKING_OFFSET & 1};
+    state = { .spatializationEnabled = pack >> SPATIALIZATION_OFFSET & 1,
+        .headTrackingEnabled = pack >> HEADTRACKING_OFFSET & 1 };
 }
 
 static uint32_t PackSpatializationState(AudioSpatializationState state)
 {
     uint32_t spatializationEnabled = state.spatializationEnabled ? 1 : 0;
-    uint32_t headTrackingEnabled = state.headTrackingEnabled ? 1 :0;
+    uint32_t headTrackingEnabled = state.headTrackingEnabled ? 1 : 0;
     return (spatializationEnabled << SPATIALIZATION_OFFSET) | (headTrackingEnabled << HEADTRACKING_OFFSET);
 }
 
-static bool IsAudioSpatialDeviceStateEqual(const AudioSpatialDeviceState &a, const AudioSpatialDeviceState &b)
+static bool IsAudioSpatialDeviceStateEqual(const AudioSpatialDeviceState& a, const AudioSpatialDeviceState& b)
 {
     return ((a.address == b.address) && (a.isSpatializationSupported == b.isSpatializationSupported) &&
-        (a.isHeadTrackingSupported == b.isHeadTrackingSupported) && (a.spatialDeviceType == b.spatialDeviceType));
+            (a.isHeadTrackingSupported == b.isHeadTrackingSupported) && (a.spatialDeviceType == b.spatialDeviceType));
 }
 
 static bool IsSpatializationSupportedUsage(StreamUsage usage)
@@ -74,9 +71,9 @@ AudioSpatializationService::~AudioSpatializationService()
     AUDIO_ERR_LOG("~AudioSpatializationService()");
 }
 
-void AudioSpatializationService::Init(const std::vector<EffectChain> &effectChains)
+void AudioSpatializationService::Init(const std::vector<EffectChain>& effectChains)
 {
-    for (auto effectChain: effectChains) {
+    for (auto effectChain : effectChains) {
         if (effectChain.name != BLUETOOTH_EFFECT_CHAIN_NAME) {
             continue;
         }
@@ -103,16 +100,14 @@ const sptr<IStandardAudioService> AudioSpatializationService::GetAudioServerProx
 
     if (g_adProxy == nullptr) {
         auto samgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
-        CHECK_AND_RETURN_RET_LOG(samgr != nullptr, nullptr,
-            "[Spatialization Service] Get samgr failed.");
+        CHECK_AND_RETURN_RET_LOG(samgr != nullptr, nullptr, "[Spatialization Service] Get samgr failed.");
 
         sptr<IRemoteObject> object = samgr->GetSystemAbility(AUDIO_DISTRIBUTED_SERVICE_ID);
-        CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr,
-            "[Spatialization Service] audio service remote object is NULL.");
+        CHECK_AND_RETURN_RET_LOG(
+            object != nullptr, nullptr, "[Spatialization Service] audio service remote object is NULL.");
 
         g_adProxy = iface_cast<IStandardAudioService>(object);
-        CHECK_AND_RETURN_RET_LOG(g_adProxy != nullptr, nullptr,
-            "[Spatialization Service] init g_adProxy is NULL.");
+        CHECK_AND_RETURN_RET_LOG(g_adProxy != nullptr, nullptr, "[Spatialization Service] init g_adProxy is NULL.");
     }
     const sptr<IStandardAudioService> gsp = g_adProxy;
     return gsp;
@@ -156,8 +151,8 @@ int32_t AudioSpatializationService::SetSpatializationEnabled(const bool enable)
     return SPATIALIZATION_SERVICE_OK;
 }
 
-int32_t AudioSpatializationService::SetSpatializationEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice,
-    const bool enable)
+int32_t AudioSpatializationService::SetSpatializationEnabled(
+    const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable)
 {
     std::lock_guard<std::mutex> lock(spatializationServiceMutex_);
     std::string address = selectedAudioDevice->macAddress_;
@@ -216,8 +211,8 @@ int32_t AudioSpatializationService::SetHeadTrackingEnabled(const bool enable)
     return SPATIALIZATION_SERVICE_OK;
 }
 
-int32_t AudioSpatializationService::SetHeadTrackingEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice,
-    const bool enable)
+int32_t AudioSpatializationService::SetHeadTrackingEnabled(
+    const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable)
 {
     std::lock_guard<std::mutex> lock(spatializationServiceMutex_);
     std::string address = selectedAudioDevice->macAddress_;
@@ -238,7 +233,7 @@ int32_t AudioSpatializationService::SetHeadTrackingEnabled(const sptr<AudioDevic
     return SPATIALIZATION_SERVICE_OK;
 }
 
-void AudioSpatializationService::HandleSpatializationEnabledChange(const bool &enabled)
+void AudioSpatializationService::HandleSpatializationEnabledChange(const bool& enabled)
 {
     AUDIO_INFO_LOG("Spatialization enabled callback is triggered: state is %{public}d", enabled);
     if (audioPolicyServerHandler_ != nullptr) {
@@ -246,8 +241,8 @@ void AudioSpatializationService::HandleSpatializationEnabledChange(const bool &e
     }
 }
 
-void AudioSpatializationService::HandleSpatializationEnabledChange(const sptr<AudioDeviceDescriptor>
-    &selectedAudioDevice, const bool &enabled)
+void AudioSpatializationService::HandleSpatializationEnabledChange(
+    const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool& enabled)
 {
     AUDIO_INFO_LOG("device Spatialization enabled callback is triggered: state is %{public}d", enabled);
     if (audioPolicyServerHandler_ != nullptr) {
@@ -255,7 +250,7 @@ void AudioSpatializationService::HandleSpatializationEnabledChange(const sptr<Au
     }
 }
 
-void AudioSpatializationService::HandleHeadTrackingEnabledChange(const bool &enabled)
+void AudioSpatializationService::HandleHeadTrackingEnabledChange(const bool& enabled)
 {
     AUDIO_INFO_LOG("Head tracking enabled callback is triggered: state is %{public}d", enabled);
     if (audioPolicyServerHandler_ != nullptr) {
@@ -263,8 +258,8 @@ void AudioSpatializationService::HandleHeadTrackingEnabledChange(const bool &ena
     }
 }
 
-void AudioSpatializationService::HandleHeadTrackingEnabledChange(const sptr<AudioDeviceDescriptor> &selectedAudioDevice,
-    const bool &enabled)
+void AudioSpatializationService::HandleHeadTrackingEnabledChange(
+    const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool& enabled)
 {
     AUDIO_INFO_LOG("device Head tracking enabled callback is triggered: state is %{public}d", enabled);
     if (audioPolicyServerHandler_ != nullptr) {
@@ -275,7 +270,7 @@ void AudioSpatializationService::HandleHeadTrackingEnabledChange(const sptr<Audi
 AudioSpatializationState AudioSpatializationService::GetSpatializationState(const StreamUsage streamUsage)
 {
     std::lock_guard<std::mutex> lock(spatializationServiceMutex_);
-    AudioSpatializationState spatializationState = {false, false};
+    AudioSpatializationState spatializationState = { false, false };
     if (IsSpatializationSupportedUsage(streamUsage)) {
         spatializationState.spatializationEnabled = spatializationEnabledReal_;
         spatializationState.headTrackingEnabled = headTrackingEnabledReal_;
@@ -318,22 +313,22 @@ bool AudioSpatializationService::IsHeadTrackingSupportedForDevice(const std::str
 int32_t AudioSpatializationService::UpdateSpatialDeviceState(const AudioSpatialDeviceState audioSpatialDeviceState)
 {
     AUDIO_INFO_LOG("UpdateSpatialDeviceState Entered, "
-        "isSpatializationSupported = %{public}d, isHeadTrackingSupported = %{public}d",
+                   "isSpatializationSupported = %{public}d, isHeadTrackingSupported = %{public}d",
         audioSpatialDeviceState.isSpatializationSupported, audioSpatialDeviceState.isHeadTrackingSupported);
     {
         std::lock_guard<std::mutex> lock(spatializationSupportedMutex_);
         std::string encryptedAddress = GetSha256EncryptAddress(audioSpatialDeviceState.address);
         if (addressToSpatialDeviceStateMap_.count(encryptedAddress) > 0 &&
-            IsAudioSpatialDeviceStateEqual(addressToSpatialDeviceStateMap_[encryptedAddress],
-            audioSpatialDeviceState)) {
+            IsAudioSpatialDeviceStateEqual(
+                addressToSpatialDeviceStateMap_[encryptedAddress], audioSpatialDeviceState)) {
             AUDIO_INFO_LOG("no need to UpdateSpatialDeviceState");
             return SPATIALIZATION_SERVICE_OK;
         }
         addressToSpatialDeviceStateMap_[encryptedAddress] = audioSpatialDeviceState;
     }
 
-    AUDIO_INFO_LOG("currSpatialDeviceType_ = %{public}d,  nextSpatialDeviceType_ = %{public}d",
-        currSpatialDeviceType_, audioSpatialDeviceState.spatialDeviceType);
+    AUDIO_INFO_LOG("currSpatialDeviceType_ = %{public}d,  nextSpatialDeviceType_ = %{public}d", currSpatialDeviceType_,
+        audioSpatialDeviceState.spatialDeviceType);
     if (audioSpatialDeviceState.spatialDeviceType != currSpatialDeviceType_) {
         UpdateSpatialDeviceType(audioSpatialDeviceState.spatialDeviceType);
         currSpatialDeviceType_ = audioSpatialDeviceState.spatialDeviceType;
@@ -346,20 +341,19 @@ int32_t AudioSpatializationService::UpdateSpatialDeviceState(const AudioSpatialD
     return SPATIALIZATION_SERVICE_OK;
 }
 
-int32_t AudioSpatializationService::RegisterSpatializationStateEventListener(const uint32_t sessionID,
-    const StreamUsage streamUsage, const sptr<IRemoteObject> &object)
+int32_t AudioSpatializationService::RegisterSpatializationStateEventListener(
+    const uint32_t sessionID, const StreamUsage streamUsage, const sptr<IRemoteObject>& object)
 {
     std::lock_guard<std::mutex> lock(spatializationStateChangeListnerMutex_);
-    CHECK_AND_RETURN_RET_LOG(object != nullptr, ERR_INVALID_PARAM,
-        "set spatialization state event listener object is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        object != nullptr, ERR_INVALID_PARAM, "set spatialization state event listener object is nullptr");
     sptr<IStandardSpatializationStateChangeListener> listener =
         iface_cast<IStandardSpatializationStateChangeListener>(object);
     CHECK_AND_RETURN_RET_LOG(listener != nullptr, ERR_INVALID_PARAM, "spatialization state obj cast failed");
 
     std::shared_ptr<AudioSpatializationStateChangeCallback> callback =
         std::make_shared<AudioSpatializationStateChangeListenerCallback>(listener);
-    CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM,
-        "failed to create spatialization state cb obj");
+    CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "failed to create spatialization state cb obj");
 
     spatializationStateCBMap_[sessionID] = std::make_pair(callback, streamUsage);
     return SUCCESS;
@@ -390,7 +384,7 @@ void AudioSpatializationService::UpdateCurrentDevice(const std::string macAddres
 
     std::string currEncryptedAddress_ = GetSha256EncryptAddress(currentDeviceAddress_);
     if (addressToSpatialDeviceStateMap_.find(currEncryptedAddress_) != addressToSpatialDeviceStateMap_.end()) {
-        auto nextSpatialDeviceType{ addressToSpatialDeviceStateMap_[currEncryptedAddress_].spatialDeviceType };
+        auto nextSpatialDeviceType { addressToSpatialDeviceStateMap_[currEncryptedAddress_].spatialDeviceType };
         AUDIO_INFO_LOG("currSpatialDeviceType_ = %{public}d,  nextSpatialDeviceType_ = %{public}d",
             currSpatialDeviceType_, nextSpatialDeviceType);
         if (nextSpatialDeviceType != currSpatialDeviceType_) {
@@ -429,7 +423,7 @@ int32_t AudioSpatializationService::SetSpatializationSceneType(
     return SPATIALIZATION_SERVICE_OK;
 }
 
-bool AudioSpatializationService::IsHeadTrackingDataRequested(const std::string &macAddress)
+bool AudioSpatializationService::IsHeadTrackingDataRequested(const std::string& macAddress)
 {
     std::lock_guard<std::mutex> lock(spatializationServiceMutex_);
 
@@ -441,7 +435,7 @@ bool AudioSpatializationService::IsHeadTrackingDataRequested(const std::string &
 }
 
 void AudioSpatializationService::UpdateRendererInfo(
-    const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &rendererChangeInfo)
+    const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& rendererChangeInfo)
 {
     AUDIO_DEBUG_LOG("Start");
     {
@@ -449,7 +443,7 @@ void AudioSpatializationService::UpdateRendererInfo(
         AudioRendererInfoForSpatialization spatializationRendererInfo;
 
         spatializationRendererInfoList_.clear();
-        for (const auto &it : rendererChangeInfo) {
+        for (const auto& it : rendererChangeInfo) {
             spatializationRendererInfo.rendererState = it->rendererState;
             spatializationRendererInfo.deviceMacAddress = it->outputDeviceInfo.macAddress;
             spatializationRendererInfo.streamUsage = it->rendererInfo.streamUsage;
@@ -466,16 +460,17 @@ int32_t AudioSpatializationService::UpdateSpatializationStateReal(bool outputDev
     bool headTrackingEnabled = false;
     std::string currEncryptedAddress_ = GetSha256EncryptAddress(currentDeviceAddress_);
     if (preSettingSpatialAddress_ == "NO_PREVIOUS_SET_DEVICE") {
-        spatializationEnabled = spatializationStateFlag_.spatializationEnabled &&
-            IsSpatializationSupported() && IsSpatializationSupportedForDevice(currentDeviceAddress_);
+        spatializationEnabled = spatializationStateFlag_.spatializationEnabled && IsSpatializationSupported() &&
+                                IsSpatializationSupportedForDevice(currentDeviceAddress_);
         headTrackingEnabled = spatializationStateFlag_.headTrackingEnabled && IsHeadTrackingSupported() &&
-            IsHeadTrackingSupportedForDevice(currentDeviceAddress_) && spatializationEnabled;
+                              IsHeadTrackingSupportedForDevice(currentDeviceAddress_) && spatializationEnabled;
     } else {
         spatializationEnabled = addressToSpatialEnabledMap_[currEncryptedAddress_].spatializationEnabled &&
-            IsSpatializationSupported() && IsSpatializationSupportedForDevice(currentDeviceAddress_);
+                                IsSpatializationSupported() &&
+                                IsSpatializationSupportedForDevice(currentDeviceAddress_);
         headTrackingEnabled = addressToSpatialEnabledMap_[currEncryptedAddress_].headTrackingEnabled &&
-            IsHeadTrackingSupported() && IsHeadTrackingSupportedForDevice(currentDeviceAddress_) &&
-            spatializationEnabled;
+                              IsHeadTrackingSupported() && IsHeadTrackingSupportedForDevice(currentDeviceAddress_) &&
+                              spatializationEnabled;
     }
 
     if ((spatializationEnabledReal_ == spatializationEnabled) && (headTrackingEnabledReal_ == headTrackingEnabled)) {
@@ -500,7 +495,7 @@ int32_t AudioSpatializationService::UpdateSpatializationState()
         AUDIO_ERR_LOG("Service proxy unavailable: g_adProxy null");
         return -1;
     }
-    AudioSpatializationState spatializationState = {spatializationEnabledReal_, headTrackingEnabledReal_};
+    AudioSpatializationState spatializationState = { spatializationEnabledReal_, headTrackingEnabledReal_ };
     std::string identity = IPCSkeleton::ResetCallingIdentity();
     int32_t ret = gsp->UpdateSpatializationState(spatializationState);
     IPCSkeleton::SetCallingIdentity(identity);
@@ -562,15 +557,15 @@ void AudioSpatializationService::HandleSpatializationStateChange(bool outputDevi
     AUDIO_INFO_LOG("Spatialization State callback is triggered");
     std::lock_guard<std::mutex> lock(spatializationStateChangeListnerMutex_);
 
-    AudioSpatializationState spatializationState = {spatializationEnabledReal_, headTrackingEnabledReal_};
-    AudioSpatializationState spatializationNotSupported = {false, false};
+    AudioSpatializationState spatializationState = { spatializationEnabledReal_, headTrackingEnabledReal_ };
+    AudioSpatializationState spatializationNotSupported = { false, false };
     std::unordered_map<uint32_t, bool> sessionIDToSpatializationEnabledMap;
 
     for (auto it = spatializationStateCBMap_.begin(); it != spatializationStateCBMap_.end(); ++it) {
         std::shared_ptr<AudioSpatializationStateChangeCallback> spatializationStateChangeCb = (it->second).first;
         if (spatializationStateChangeCb == nullptr) {
-            AUDIO_ERR_LOG("spatializationStateChangeCb : nullptr for sessionID : %{public}d",
-                static_cast<int32_t>(it->first));
+            AUDIO_ERR_LOG(
+                "spatializationStateChangeCb : nullptr for sessionID : %{public}d", static_cast<int32_t>(it->first));
             it = spatializationStateCBMap_.erase(it);
             continue;
         }
@@ -590,10 +585,8 @@ void AudioSpatializationService::HandleSpatializationStateChange(bool outputDevi
     if (!outputDeviceChange) {
         AUDIO_INFO_LOG("notify offload entered");
         std::thread notifyOffloadThread = std::thread(std::bind(
-            &AudioPolicyService::UpdateA2dpOffloadFlagBySpatialService,
-            &AudioPolicyService::GetAudioPolicyService(),
-            currentDeviceAddress_,
-            sessionIDToSpatializationEnabledMap));
+            &AudioPolicyService::UpdateA2dpOffloadFlagBySpatialService, &AudioPolicyService::GetAudioPolicyService(),
+            currentDeviceAddress_, sessionIDToSpatializationEnabledMap));
         notifyOffloadThread.detach();
     }
 }
@@ -606,7 +599,7 @@ void AudioSpatializationService::InitSpatializationState()
     int32_t sceneType = 0;
     std::string deviceSpatialInfo;
 
-    AudioSettingProvider &settingProvider = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID);
+    AudioSettingProvider& settingProvider = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID);
     ErrCode ret = settingProvider.GetIntValue(SPATIALIZATION_STATE_SETTINGKEY, pack);
     if (ret != SUCCESS) {
         AUDIO_WARNING_LOG("Failed to read spatialization_state from setting db! Err: %{public}d", ret);
@@ -626,11 +619,11 @@ void AudioSpatializationService::InitSpatializationState()
     }
 
     for (uint32_t i = 1; i <= MAX_DEVICE_NUM; ++i) {
-        ret = settingProvider.GetStringValue(SPATIALIZATION_STATE_SETTINGKEY + "_device" + std::to_string(i),
-            deviceSpatialInfo);
+        ret = settingProvider.GetStringValue(
+            SPATIALIZATION_STATE_SETTINGKEY + "_device" + std::to_string(i), deviceSpatialInfo);
         if (ret != SUCCESS) {
-            AUDIO_DEBUG_LOG("Failed to read spatialization_state_device%{public}d from setting db! Err: %{public}d",
-                i, ret);
+            AUDIO_DEBUG_LOG(
+                "Failed to read spatialization_state_device%{public}d from setting db! Err: %{public}d", i, ret);
             break;
         }
         UpdateDeviceSpatialInfo(i, deviceSpatialInfo);
@@ -641,7 +634,7 @@ void AudioSpatializationService::InitSpatializationState()
 
 void AudioSpatializationService::WriteSpatializationStateToDb(WriteToDbOperation operation, const std::string address)
 {
-    AudioSettingProvider &settingProvider = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID);
+    AudioSettingProvider& settingProvider = AudioSettingProvider::GetInstance(AUDIO_POLICY_SERVICE_ID);
     switch (operation) {
         case WRITE_SPATIALIZATION_STATE: {
             ErrCode ret = settingProvider.PutIntValue(
@@ -658,10 +651,13 @@ void AudioSpatializationService::WriteSpatializationStateToDb(WriteToDbOperation
         case WRITE_DEVICESPATIAL_INFO: {
             std::string encryptedAddress = GetSha256EncryptAddress(address);
             uint32_t tmpID = addressToDeviceIDMap_[encryptedAddress];
-            ErrCode ret = settingProvider.PutStringValue(SPATIALIZATION_STATE_SETTINGKEY + "_device" +
-                std::to_string(tmpID), addressToDeviceSpatialInfoMap_[encryptedAddress]);
-            CHECK_AND_RETURN_LOG(ret == SUCCESS, "Failed to write spatialization_state_device%{public}d to"
-                    "setting db: %{public}d", tmpID, ret);
+            ErrCode ret =
+                settingProvider.PutStringValue(SPATIALIZATION_STATE_SETTINGKEY + "_device" + std::to_string(tmpID),
+                    addressToDeviceSpatialInfoMap_[encryptedAddress]);
+            CHECK_AND_RETURN_LOG(ret == SUCCESS,
+                "Failed to write spatialization_state_device%{public}d to"
+                "setting db: %{public}d",
+                tmpID, ret);
             break;
         }
         default:
@@ -673,7 +669,7 @@ bool AudioSpatializationService::IsHeadTrackingDataRequestedForCurrentDevice()
 {
     std::lock_guard<std::mutex> lock(rendererInfoChangingMutex_);
     bool isStreamRunning = false;
-    for (const auto &rendererInfo : spatializationRendererInfoList_) {
+    for (const auto& rendererInfo : spatializationRendererInfoList_) {
         if (rendererInfo.rendererState == RENDERER_RUNNING && rendererInfo.deviceMacAddress == currentDeviceAddress_ &&
             IsSpatializationSupportedUsage(rendererInfo.streamUsage)) {
             isStreamRunning = true;
@@ -691,9 +687,8 @@ void AudioSpatializationService::UpdateHeadTrackingDeviceState(bool outputDevice
     }
 
     bool isRequested = IsHeadTrackingDataRequestedForCurrentDevice();
-    if (!currentDeviceAddress_.empty() &&
-        ((!outputDeviceChange && (isHeadTrackingDataRequested_ != isRequested)) ||
-        (outputDeviceChange && isRequested))) {
+    if (!currentDeviceAddress_.empty() && ((!outputDeviceChange && (isHeadTrackingDataRequested_ != isRequested)) ||
+                                              (outputDeviceChange && isRequested))) {
         headTrackingDeviceChangeInfo.insert(std::make_pair(currentDeviceAddress_, isRequested));
     }
 
@@ -702,7 +697,7 @@ void AudioSpatializationService::UpdateHeadTrackingDeviceState(bool outputDevice
     HandleHeadTrackingDeviceChange(headTrackingDeviceChangeInfo);
 }
 
-void AudioSpatializationService::HandleHeadTrackingDeviceChange(const std::unordered_map<std::string, bool> &changeInfo)
+void AudioSpatializationService::HandleHeadTrackingDeviceChange(const std::unordered_map<std::string, bool>& changeInfo)
 {
     AUDIO_DEBUG_LOG("callback is triggered, change info size is %{public}zu", changeInfo.size());
 
@@ -732,7 +727,7 @@ std::string AudioSpatializationService::GetSha256EncryptAddress(const std::strin
 {
     const int32_t HexWidth = 2;
     unsigned char hash[SHA256_DIGEST_LENGTH];
-    SHA256(reinterpret_cast<const unsigned char *>(address.c_str()), address.size(), hash);
+    SHA256(reinterpret_cast<const unsigned char*>(address.c_str()), address.size(), hash);
     std::stringstream ss;
     for (int32_t i = 0; i < SHA256_DIGEST_LENGTH; ++i) {
         ss << std::hex << std::setw(HexWidth) << std::setfill('0') << (int32_t)hash[i];

@@ -31,34 +31,34 @@ const int32_t SYSTEM_ABILITY_ID = 3009;
 const bool RUN_ON_CREATE = false;
 const std::u16string FORMMGR_INTERFACE_TOKEN = u"IAudioPolicy";
 
-void AudioBluetoothManagerFuzzTest(const uint8_t *rawData, size_t size)
+void AudioBluetoothManagerFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
     }
-    
+
     std::shared_ptr<AudioPolicyServer> AudioPolicyServerPtr =
         std::make_shared<AudioPolicyServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
 
-    DeviceType devType = *reinterpret_cast<const DeviceType *>(rawData);
-    bool isConnected = *reinterpret_cast<const bool *>(rawData);
+    DeviceType devType = *reinterpret_cast<const DeviceType*>(rawData);
+    bool isConnected = *reinterpret_cast<const bool*>(rawData);
     std::string macAddress(reinterpret_cast<const char*>(rawData), size);
     std::string deviceName(reinterpret_cast<const char*>(rawData), size);
 
     AudioStreamInfo audioStreamInfo = {};
-    audioStreamInfo.samplingRate = *reinterpret_cast<const AudioSamplingRate *>(rawData);
-    audioStreamInfo.encoding = *reinterpret_cast<const AudioEncodingType *>(rawData);
-    audioStreamInfo.format = *reinterpret_cast<const AudioSampleFormat *>(rawData);
-    audioStreamInfo.channels = *reinterpret_cast<const AudioChannel *>(rawData);
+    audioStreamInfo.samplingRate = *reinterpret_cast<const AudioSamplingRate*>(rawData);
+    audioStreamInfo.encoding = *reinterpret_cast<const AudioEncodingType*>(rawData);
+    audioStreamInfo.format = *reinterpret_cast<const AudioSampleFormat*>(rawData);
+    audioStreamInfo.channels = *reinterpret_cast<const AudioChannel*>(rawData);
 
-    AudioPolicyServerPtr->audioPolicyService_
-        .OnDeviceStatusUpdated(devType, isConnected, macAddress, deviceName, audioStreamInfo);
+    AudioPolicyServerPtr->audioPolicyService_.OnDeviceStatusUpdated(
+        devType, isConnected, macAddress, deviceName, audioStreamInfo);
 
-    AudioPolicyServerPtr->audioPolicyService_
-        .OnDeviceConfigurationChanged(devType, macAddress, deviceName, audioStreamInfo);
+    AudioPolicyServerPtr->audioPolicyService_.OnDeviceConfigurationChanged(
+        devType, macAddress, deviceName, audioStreamInfo);
 }
 
-void AudioA2dpManagerFuzzTest(const uint8_t *rawData, size_t size)
+void AudioA2dpManagerFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -74,7 +74,7 @@ void AudioA2dpManagerFuzzTest(const uint8_t *rawData, size_t size)
     Bluetooth::AudioA2dpManager::A2dpOffloadSessionRequest(info);
 }
 
-void AudioHfpManagerFuzzTest(const uint8_t *rawData, size_t size)
+void AudioHfpManagerFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
@@ -88,12 +88,12 @@ void AudioHfpManagerFuzzTest(const uint8_t *rawData, size_t size)
     Bluetooth::AudioHfpManager::UpdateAudioScene(scene);
 }
 
-void FetchOutputDeviceForTrackInternalFuzzTest(const uint8_t *rawData, size_t size)
+void FetchOutputDeviceForTrackInternalFuzzTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
     }
-    
+
     MessageParcel data;
     data.WriteInterfaceToken(FORMMGR_INTERFACE_TOKEN);
     data.WriteBuffer(rawData, size);
@@ -103,14 +103,14 @@ void FetchOutputDeviceForTrackInternalFuzzTest(const uint8_t *rawData, size_t si
     streamChangeInfo.audioRendererChangeInfo.Unmarshalling(data);
     std::shared_ptr<AudioPolicyServer> AudioPolicyServerPtr =
         std::make_shared<AudioPolicyServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
-    AudioPolicyServerPtr->audioPolicyService_.FetchOutputDeviceForTrack(streamChangeInfo,
-        AudioStreamDeviceChangeReasonExt::ExtEnum::UNKNOWN);
+    AudioPolicyServerPtr->audioPolicyService_.FetchOutputDeviceForTrack(
+        streamChangeInfo, AudioStreamDeviceChangeReasonExt::ExtEnum::UNKNOWN);
 }
 } // namespace AudioStandard
-} // namesapce OHOS
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::AudioStandard::AudioBluetoothManagerFuzzTest(data, size);

@@ -29,9 +29,9 @@ CodecCmdExecutor::CodecCmdExecutor(CodecComponentType* component, uint32_t inPor
     : codecComp_(component), inPortIndex_(inPortIndex)
 {
     resultMap_[OMX_CommandStateSet] = OMX_StateInvalid;
-    resultMap_[OMX_CommandFlush] = std::pair<Result, Result>{Result::INVALID, Result::INVALID};
-    resultMap_[OMX_CommandPortEnable] = std::pair<Result, Result>{Result::INVALID, Result::INVALID};
-    resultMap_[OMX_CommandPortDisable] = std::pair<Result, Result>{Result::INVALID, Result::INVALID};
+    resultMap_[OMX_CommandFlush] = std::pair<Result, Result> { Result::INVALID, Result::INVALID };
+    resultMap_[OMX_CommandPortEnable] = std::pair<Result, Result> { Result::INVALID, Result::INVALID };
+    resultMap_[OMX_CommandPortDisable] = std::pair<Result, Result> { Result::INVALID, Result::INVALID };
 }
 
 Status CodecCmdExecutor::OnEvent(OMX_EVENTTYPE event, EventInfo* info)
@@ -64,13 +64,13 @@ Status CodecCmdExecutor::SendCmd(OMX_COMMANDTYPE cmd, const Plugin::Any& param)
     switch (cmd) {
         case OMX_CommandStateSet: {
             resultMap_[cmd] = OMX_StateInvalid;
-            auto ret = HdiSendCommand(codecComp_, cmd,  Plugin::AnyCast<OMX_STATETYPE>(param), 0);
+            auto ret = HdiSendCommand(codecComp_, cmd, Plugin::AnyCast<OMX_STATETYPE>(param), 0);
             FALSE_RETURN_V_MSG(ret == HDF_SUCCESS, Status::ERROR_INVALID_OPERATION, "HdiSendCommand failed");
             break;
         }
         case OMX_CommandFlush: {
             uint32_t portIndex;
-            if (Plugin::Any::IsSameTypeWith<int32_t >(param) && Plugin::AnyCast<int32_t>(param) == -1) {
+            if (Plugin::Any::IsSameTypeWith<int32_t>(param) && Plugin::AnyCast<int32_t>(param) == -1) {
                 portIndex = static_cast<uint32_t>(-1);
             } else {
                 portIndex = Plugin::AnyCast<uint32_t>(param);
@@ -94,8 +94,8 @@ Status CodecCmdExecutor::SendCmd(OMX_COMMANDTYPE cmd, const Plugin::Any& param)
 bool CodecCmdExecutor::WaitCmdResult(OMX_COMMANDTYPE cmd, const Plugin::Any& param)
 {
     OSAL::ScopedLock lock(mutex_);
-    MEDIA_LOG_D("WaitCmdResult lastCmd: " PUBLIC_LOG_D32 ", cmd:" PUBLIC_LOG_D32, lastCmd_,  static_cast<int32_t>(cmd));
-    bool result {true};
+    MEDIA_LOG_D("WaitCmdResult lastCmd: " PUBLIC_LOG_D32 ", cmd:" PUBLIC_LOG_D32, lastCmd_, static_cast<int32_t>(cmd));
+    bool result { true };
     static constexpr int32_t timeout = 2000; // ms
     switch (cmd) {
         case OMX_CommandStateSet: {
@@ -117,21 +117,21 @@ bool CodecCmdExecutor::WaitCmdResult(OMX_COMMANDTYPE cmd, const Plugin::Any& par
                 auto tempPair = AnyCast<std::pair<Result, Result>>(resultMap_[cmd]);
                 if (lastCmd_ == -1) {
                     if (portIndex == inPortIndex_) {
-                        resultMap_[cmd] = std::pair<Result, Result>{Result::FAIL, tempPair.second};
+                        resultMap_[cmd] = std::pair<Result, Result> { Result::FAIL, tempPair.second };
                     } else {
-                        resultMap_[cmd] = std::pair<Result, Result>{tempPair.second, Result::FAIL};
+                        resultMap_[cmd] = std::pair<Result, Result> { tempPair.second, Result::FAIL };
                     }
                     result = false;
                     return true;
                 }
                 if (portIndex == inPortIndex_) {
                     if (tempPair.first != Result::INVALID) {
-                        resultMap_[cmd] = std::pair<Result, Result>{Result::INVALID, tempPair.second};
+                        resultMap_[cmd] = std::pair<Result, Result> { Result::INVALID, tempPair.second };
                     }
                     return tempPair.first == Result::SUCCESS;
                 } else {
                     if (tempPair.second != Result::INVALID) {
-                        resultMap_[cmd] = std::pair<Result, Result>{tempPair.second, Result::INVALID};
+                        resultMap_[cmd] = std::pair<Result, Result> { tempPair.second, Result::INVALID };
                     }
                     return tempPair.second == Result::SUCCESS;
                 }
@@ -163,9 +163,9 @@ void CodecCmdExecutor::HandleEventCmdComplete(uint32_t data1, uint32_t data2)
         case OMX_CommandPortDisable: {
             auto tempPair = AnyCast<std::pair<Result, Result>>(resultMap_[cmd]);
             if (data2 == inPortIndex_) {
-                resultMap_[cmd] = std::pair<Result, Result>{Result::SUCCESS, tempPair.second};
+                resultMap_[cmd] = std::pair<Result, Result> { Result::SUCCESS, tempPair.second };
             } else {
-                resultMap_[cmd] = std::pair<Result, Result>{tempPair.second, Result::SUCCESS};
+                resultMap_[cmd] = std::pair<Result, Result> { tempPair.second, Result::SUCCESS };
             }
             break;
         }

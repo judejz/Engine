@@ -19,7 +19,7 @@
 #include "xcollie/watchdog.h"
 
 namespace OHOS::Ace {
-namespace  {
+namespace {
 constexpr uint64_t SECOND_TO_MILLISECOND = 1000;
 } // namespace
 

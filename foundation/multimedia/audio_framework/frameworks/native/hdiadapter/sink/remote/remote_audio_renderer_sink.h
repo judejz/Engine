@@ -23,11 +23,11 @@ namespace OHOS {
 namespace AudioStandard {
 class RemoteAudioRendererSink : public IAudioRendererSink {
 public:
-    static RemoteAudioRendererSink *GetInstance(const std::string &deviceNetworkId);
+    static RemoteAudioRendererSink* GetInstance(const std::string& deviceNetworkId);
 
     RemoteAudioRendererSink() = default;
     ~RemoteAudioRendererSink() = default;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // REMOTE_AUDIO_RENDERER_SINK_H

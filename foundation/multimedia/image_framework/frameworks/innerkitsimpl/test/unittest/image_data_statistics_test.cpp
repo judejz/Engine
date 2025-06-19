@@ -24,9 +24,9 @@ namespace Multimedia {
 static const uint32_t BUFFER = 1024 * 1024;
 static const std::string INPUT_STRING = "hello10,title";
 class ImageDataStatisticsTest : public testing::Test {
-    public:
-        ImageDataStatisticsTest() {}
-        ~ImageDataStatisticsTest() {}
+public:
+    ImageDataStatisticsTest() {}
+    ~ImageDataStatisticsTest() {}
 };
 
 /**

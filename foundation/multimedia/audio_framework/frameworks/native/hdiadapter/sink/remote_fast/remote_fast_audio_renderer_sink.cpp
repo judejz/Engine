@@ -72,13 +72,13 @@ const uint32_t PCM_32_BIT = 32;
 const uint32_t REMOTE_FAST_OUTPUT_STREAM_ID = 37; // 13 + 3 * 8
 const int64_t SECOND_TO_NANOSECOND = 1000000000;
 const int32_t INVALID_FD = -1;
-}
+} // namespace
 class RemoteFastAudioRendererSinkInner : public RemoteFastAudioRendererSink, public IAudioDeviceAdapterCallback {
 public:
-    explicit RemoteFastAudioRendererSinkInner(const std::string &deviceNetworkId);
+    explicit RemoteFastAudioRendererSinkInner(const std::string& deviceNetworkId);
     ~RemoteFastAudioRendererSinkInner();
 
-    int32_t Init(const IAudioSinkAttr &attr) override;
+    int32_t Init(const IAudioSinkAttr& attr) override;
     bool IsInited(void) override;
     void DeInit(void) override;
 
@@ -91,28 +91,28 @@ public:
     int32_t SuspendRenderSink(void) override;
     int32_t RestoreRenderSink(void) override;
 
-    int32_t RenderFrame(char &data, uint64_t len, uint64_t &writeLen) override;
+    int32_t RenderFrame(char& data, uint64_t len, uint64_t& writeLen) override;
     int32_t SetVolume(float left, float right) override;
-    int32_t GetVolume(float &left, float &right) override;
+    int32_t GetVolume(float& left, float& right) override;
     int32_t SetVoiceVolume(float volume) override;
-    int32_t GetTransactionId(uint64_t *transactionId) override;
-    int32_t GetLatency(uint32_t *latency) override;
-    int32_t SetAudioScene(AudioScene audioScene, std::vector<DeviceType> &activeDevices) override;
-    int32_t SetOutputRoutes(std::vector<DeviceType> &outputDevices) override;
-    void SetAudioParameter(const AudioParamKey key, const std::string &condition, const std::string &value) override;
-    std::string GetAudioParameter(const AudioParamKey key, const std::string &condition) override;
+    int32_t GetTransactionId(uint64_t* transactionId) override;
+    int32_t GetLatency(uint32_t* latency) override;
+    int32_t SetAudioScene(AudioScene audioScene, std::vector<DeviceType>& activeDevices) override;
+    int32_t SetOutputRoutes(std::vector<DeviceType>& outputDevices) override;
+    void SetAudioParameter(const AudioParamKey key, const std::string& condition, const std::string& value) override;
+    std::string GetAudioParameter(const AudioParamKey key, const std::string& condition) override;
     void SetAudioMonoState(bool audioMono) override;
     void SetAudioBalanceValue(float audioBalance) override;
     int32_t GetPresentationPosition(uint64_t& frames, int64_t& timeSec, int64_t& timeNanoSec) override;
     void RegisterParameterCallback(IAudioSinkCallback* callback) override;
 
-    int32_t GetMmapBufferInfo(int &fd, uint32_t &totalSizeInframe, uint32_t &spanSizeInframe,
-        uint32_t &byteSizePerFrame) override;
-    int32_t GetMmapHandlePosition(uint64_t &frames, int64_t &timeSec, int64_t &timeNanoSec) override;
+    int32_t GetMmapBufferInfo(
+        int& fd, uint32_t& totalSizeInframe, uint32_t& spanSizeInframe, uint32_t& byteSizePerFrame) override;
+    int32_t GetMmapHandlePosition(uint64_t& frames, int64_t& timeSec, int64_t& timeNanoSec) override;
     int32_t CheckPositionTime();
 
-    void OnAudioParamChange(const std::string &adapterName, const AudioParamKey key, const std::string &condition,
-        const std::string &value) override;
+    void OnAudioParamChange(const std::string& adapterName, const AudioParamKey key, const std::string& condition,
+        const std::string& value) override;
     float GetMaxAmplitude() override;
 
     void ResetOutputRouteForDisconnect(DeviceType device) override;
@@ -120,14 +120,14 @@ public:
     int32_t SetPriPaPower() override;
 
     int32_t UpdateAppsUid(const int32_t appsUid[MAX_MIX_CHANNELS], const size_t size) final;
-    int32_t UpdateAppsUid(const std::vector<int32_t> &appsUid) final;
+    int32_t UpdateAppsUid(const std::vector<int32_t>& appsUid) final;
 
     std::string GetNetworkId();
     IAudioSinkCallback* GetParamCallback();
 
 private:
-    int32_t CreateRender(const struct AudioPort &renderPort);
-    void InitAttrs(struct AudioSampleAttributes &attrs);
+    int32_t CreateRender(const struct AudioPort& renderPort);
+    void InitAttrs(struct AudioSampleAttributes& attrs);
     AudioFormat ConvertToHdiFormat(HdiAdapterFormat format);
     int32_t PrepareMmapBuffer();
     uint32_t PcmFormatToBits(HdiAdapterFormat format);
@@ -142,7 +142,7 @@ private:
     float rightVolume_ = 0;
     std::shared_ptr<IAudioDeviceManager> audioManager_ = nullptr;
     std::shared_ptr<IAudioDeviceAdapter> audioAdapter_ = nullptr;
-    IAudioSinkCallback *callback_ = nullptr;
+    IAudioSinkCallback* callback_ = nullptr;
     sptr<IAudioRender> audioRender_ = nullptr;
     struct AudioPort audioPort_ = {};
     IAudioSinkAttr attr_ = {};
@@ -161,8 +161,8 @@ private:
 };
 
 std::mutex g_remoteFRSinksMutex;
-std::map<std::string, RemoteFastAudioRendererSinkInner *> allRFSinks;
-IMmapAudioRendererSink *RemoteFastAudioRendererSink::GetInstance(const std::string &deviceNetworkId)
+std::map<std::string, RemoteFastAudioRendererSinkInner*> allRFSinks;
+IMmapAudioRendererSink* RemoteFastAudioRendererSink::GetInstance(const std::string& deviceNetworkId)
 {
     std::lock_guard<std::mutex> lock(g_remoteFRSinksMutex);
     AUDIO_INFO_LOG("GetInstance.");
@@ -171,14 +171,14 @@ IMmapAudioRendererSink *RemoteFastAudioRendererSink::GetInstance(const std::stri
     if (allRFSinks.count(deviceNetworkId)) {
         return allRFSinks[deviceNetworkId];
     }
-    RemoteFastAudioRendererSinkInner *audioRenderer =
-        new(std::nothrow) RemoteFastAudioRendererSinkInner(deviceNetworkId);
+    RemoteFastAudioRendererSinkInner* audioRenderer =
+        new (std::nothrow) RemoteFastAudioRendererSinkInner(deviceNetworkId);
     AUDIO_DEBUG_LOG("New daudio remote fast render device networkId: [%{public}s].", deviceNetworkId.c_str());
     allRFSinks[deviceNetworkId] = audioRenderer;
     return audioRenderer;
 }
 
-RemoteFastAudioRendererSinkInner::RemoteFastAudioRendererSinkInner(const std::string &deviceNetworkId)
+RemoteFastAudioRendererSinkInner::RemoteFastAudioRendererSinkInner(const std::string& deviceNetworkId)
     : deviceNetworkId_(deviceNetworkId)
 {
     AUDIO_DEBUG_LOG("RemoteFastAudioRendererSinkInner Constract.");
@@ -240,9 +240,9 @@ void RemoteFastAudioRendererSinkInner::DeInit()
     AUDIO_INFO_LOG("RemoteFastAudioRendererSinkInner::DeInit");
     ClearRender();
 
-    CHECK_AND_RETURN_LOG(allRFSinks.count(this->deviceNetworkId_) > 0,
-        "not find %{public}s", this->deviceNetworkId_.c_str());
-    RemoteFastAudioRendererSink *temp = allRFSinks[this->deviceNetworkId_];
+    CHECK_AND_RETURN_LOG(
+        allRFSinks.count(this->deviceNetworkId_) > 0, "not find %{public}s", this->deviceNetworkId_.c_str());
+    RemoteFastAudioRendererSink* temp = allRFSinks[this->deviceNetworkId_];
     allRFSinks.erase(this->deviceNetworkId_);
     if (temp == nullptr) {
         AUDIO_ERR_LOG("temp is nullptr");
@@ -251,22 +251,21 @@ void RemoteFastAudioRendererSinkInner::DeInit()
     }
 }
 
-int32_t RemoteFastAudioRendererSinkInner::Init(const IAudioSinkAttr &attr)
+int32_t RemoteFastAudioRendererSinkInner::Init(const IAudioSinkAttr& attr)
 {
     AUDIO_INFO_LOG("RemoteFastAudioRendererSinkInner::Init");
     attr_ = attr;
     audioManager_ = AudioDeviceManagerFactory::GetInstance().CreatDeviceManager(REMOTE_DEV_MGR);
     CHECK_AND_RETURN_RET_LOG(audioManager_ != nullptr, ERR_NOT_STARTED, "Init audio manager fail.");
 
-    struct AudioAdapterDescriptor *desc = audioManager_->GetTargetAdapterDesc(deviceNetworkId_, true);
+    struct AudioAdapterDescriptor* desc = audioManager_->GetTargetAdapterDesc(deviceNetworkId_, true);
     CHECK_AND_RETURN_RET_LOG(desc != nullptr, ERR_NOT_STARTED, "Get target adapters descriptor fail.");
     for (uint32_t port = 0; port < desc->ports.size(); port++) {
         if (desc->ports[port].portId == AudioPortPin::PIN_OUT_SPEAKER) {
             audioPort_ = desc->ports[port];
             break;
         }
-        CHECK_AND_RETURN_RET_LOG(port != (desc->ports.size() - 1), ERR_INVALID_INDEX,
-            "Not found the audio spk port.");
+        CHECK_AND_RETURN_RET_LOG(port != (desc->ports.size() - 1), ERR_INVALID_INDEX, "Not found the audio spk port.");
     }
 
     audioAdapter_ = audioManager_->LoadAdapters(deviceNetworkId_, true);
@@ -276,22 +275,22 @@ int32_t RemoteFastAudioRendererSinkInner::Init(const IAudioSinkAttr &attr)
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret, "Audio adapter init fail, ret %{public}d.", ret);
 
     ret = CreateRender(audioPort_);
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret, "Create render fail, audio port %{public}d, ret %{public}d.",
-        audioPort_.portId, ret);
+    CHECK_AND_RETURN_RET_LOG(
+        ret == SUCCESS, ret, "Create render fail, audio port %{public}d, ret %{public}d.", audioPort_.portId, ret);
 
     rendererInited_.store(true);
     AUDIO_DEBUG_LOG("RemoteFastAudioRendererSink: Init end.");
     return SUCCESS;
 }
 
-int32_t RemoteFastAudioRendererSinkInner::CreateRender(const struct AudioPort &renderPort)
+int32_t RemoteFastAudioRendererSinkInner::CreateRender(const struct AudioPort& renderPort)
 {
     int64_t start = ClockTime::GetCurNano();
 
     struct AudioSampleAttributes param;
     InitAttrs(param);
-    param.type = attr_.audioStreamFlag == AUDIO_FLAG_VOIP_FAST ? AudioCategory::AUDIO_MMAP_VOIP :
-        AudioCategory::AUDIO_MMAP_NOIRQ;
+    param.type = attr_.audioStreamFlag == AUDIO_FLAG_VOIP_FAST ? AudioCategory::AUDIO_MMAP_VOIP
+                                                               : AudioCategory::AUDIO_MMAP_NOIRQ;
     param.sampleRate = attr_.sampleRate;
     param.channelCount = attr_.channel;
     param.format = ConvertToHdiFormat(attr_.format);
@@ -307,8 +306,7 @@ int32_t RemoteFastAudioRendererSinkInner::CreateRender(const struct AudioPort &r
     CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_INVALID_HANDLE, "CreateRender: Audio adapter is null.");
     int32_t ret = audioAdapter_->CreateRender(deviceDesc, param, audioRender_, this, renderId_);
 
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS && audioRender_ != nullptr, ret,
-        "AudioDeviceCreateRender failed");
+    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS && audioRender_ != nullptr, ret, "AudioDeviceCreateRender failed");
     if (param.type == AudioCategory::AUDIO_MMAP_NOIRQ || param.type == AudioCategory::AUDIO_MMAP_VOIP) {
         PrepareMmapBuffer();
     }
@@ -328,24 +326,25 @@ int32_t RemoteFastAudioRendererSinkInner::PrepareMmapBuffer()
 
     struct AudioMmapBufferDescriptor desc;
     int32_t ret = audioRender_->ReqMmapBuffer(reqBufferFrameSize, desc);
-    CHECK_AND_RETURN_RET_LOG((ret == SUCCESS), ERR_OPERATION_FAILED,
-        "PrepareMmapBuffer require mmap buffer failed, ret:%{public}d.", ret);
+    CHECK_AND_RETURN_RET_LOG(
+        (ret == SUCCESS), ERR_OPERATION_FAILED, "PrepareMmapBuffer require mmap buffer failed, ret:%{public}d.", ret);
 
     AUDIO_INFO_LOG("AudioMmapBufferDescriptor  memoryFd[%{public}d] totalBufferFrames"
-        "[%{public}d] transferFrameSize[%{public}d] isShareable[%{public}d] offset[%{public}d]",
+                   "[%{public}d] transferFrameSize[%{public}d] isShareable[%{public}d] offset[%{public}d]",
         desc.memoryFd, desc.totalBufferFrames, desc.transferFrameSize, desc.isShareable, desc.offset);
 
-    bufferFd_ = desc.memoryFd; // fcntl(fd, 1030,3) after dup?
+    bufferFd_ = desc.memoryFd;            // fcntl(fd, 1030,3) after dup?
     int32_t periodFrameMaxSize = 1920000; // 192khz * 10s
-    CHECK_AND_RETURN_RET_LOG(desc.totalBufferFrames >= 0 && desc.transferFrameSize >= 0 &&
-        desc.transferFrameSize <= periodFrameMaxSize, ERR_OPERATION_FAILED,
+    CHECK_AND_RETURN_RET_LOG(
+        desc.totalBufferFrames >= 0 && desc.transferFrameSize >= 0 && desc.transferFrameSize <= periodFrameMaxSize,
+        ERR_OPERATION_FAILED,
         "ReqMmapBuffer invalid values: totalBufferFrames[%{public}d] transferFrameSize[%{public}d]",
         desc.totalBufferFrames, desc.transferFrameSize);
     bufferTotalFrameSize_ = static_cast<uint32_t>(desc.totalBufferFrames); // 1440 ~ 3840
-    eachReadFrameSize_ = static_cast<uint32_t>(desc.transferFrameSize); // 240
+    eachReadFrameSize_ = static_cast<uint32_t>(desc.transferFrameSize);    // 240
 
-    CHECK_AND_RETURN_RET_LOG(frameSizeInByte_ <= ULLONG_MAX / bufferTotalFrameSize_, ERR_OPERATION_FAILED,
-        "BufferSize will overflow!");
+    CHECK_AND_RETURN_RET_LOG(
+        frameSizeInByte_ <= ULLONG_MAX / bufferTotalFrameSize_, ERR_OPERATION_FAILED, "BufferSize will overflow!");
 
 #ifdef DEBUG_DIRECT_USE_HDI
     bufferSize_ = bufferTotalFrameSize_ * frameSizeInByte_;
@@ -357,11 +356,10 @@ int32_t RemoteFastAudioRendererSinkInner::PrepareMmapBuffer()
     return SUCCESS;
 }
 
-int32_t RemoteFastAudioRendererSinkInner::GetMmapBufferInfo(int &fd, uint32_t &totalSizeInframe,
-    uint32_t &spanSizeInframe, uint32_t &byteSizePerFrame)
+int32_t RemoteFastAudioRendererSinkInner::GetMmapBufferInfo(
+    int& fd, uint32_t& totalSizeInframe, uint32_t& spanSizeInframe, uint32_t& byteSizePerFrame)
 {
-    CHECK_AND_RETURN_RET_LOG(bufferFd_ != INVALID_FD, ERR_INVALID_HANDLE,
-        "buffer fd has been released!");
+    CHECK_AND_RETURN_RET_LOG(bufferFd_ != INVALID_FD, ERR_INVALID_HANDLE, "buffer fd has been released!");
     fd = bufferFd_;
     totalSizeInframe = bufferTotalFrameSize_;
     spanSizeInframe = eachReadFrameSize_;
@@ -369,20 +367,20 @@ int32_t RemoteFastAudioRendererSinkInner::GetMmapBufferInfo(int &fd, uint32_t &t
     return SUCCESS;
 }
 
-int32_t RemoteFastAudioRendererSinkInner::GetMmapHandlePosition(uint64_t &frames, int64_t &timeSec,
-    int64_t &timeNanoSec)
+int32_t RemoteFastAudioRendererSinkInner::GetMmapHandlePosition(
+    uint64_t& frames, int64_t& timeSec, int64_t& timeNanoSec)
 {
-    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-        "GetMmapHandlePosition: Audio render is null.");
+    CHECK_AND_RETURN_RET_LOG(
+        audioRender_ != nullptr, ERR_INVALID_HANDLE, "GetMmapHandlePosition: Audio render is null.");
 
     struct AudioTimeStamp timestamp;
     int32_t ret = audioRender_->GetMmapPosition(frames, timestamp);
-    CHECK_AND_RETURN_RET_LOG(ret == 0, ERR_OPERATION_FAILED,
-        "Hdi GetMmapPosition filed, ret:%{public}d!", ret);
+    CHECK_AND_RETURN_RET_LOG(ret == 0, ERR_OPERATION_FAILED, "Hdi GetMmapPosition filed, ret:%{public}d!", ret);
 
     int64_t maxSec = 9223372036; // (9223372036 + 1) * 10^9 > INT64_MAX, seconds should not bigger than it.
     CHECK_AND_RETURN_RET_LOG(timestamp.tvSec >= 0 && timestamp.tvSec <= maxSec && timestamp.tvNSec >= 0 &&
-        timestamp.tvNSec <= SECOND_TO_NANOSECOND, ERR_OPERATION_FAILED,
+                                 timestamp.tvNSec <= SECOND_TO_NANOSECOND,
+        ERR_OPERATION_FAILED,
         "Hdi GetMmapPosition get invaild second:%{public}" PRId64 " or nanosecond:%{public}" PRId64 " !",
         timestamp.tvSec, timestamp.tvNSec);
     timeSec = timestamp.tvSec;
@@ -433,7 +431,7 @@ AudioFormat RemoteFastAudioRendererSinkInner::ConvertToHdiFormat(HdiAdapterForma
     return hdiFormat;
 }
 
-void RemoteFastAudioRendererSinkInner::InitAttrs(struct AudioSampleAttributes &attrs)
+void RemoteFastAudioRendererSinkInner::InitAttrs(struct AudioSampleAttributes& attrs)
 {
     /* Initialization of audio parameters for playback */
     attrs.channelCount = AUDIO_CHANNELCOUNT;
@@ -447,7 +445,7 @@ void RemoteFastAudioRendererSinkInner::InitAttrs(struct AudioSampleAttributes &a
     attrs.silenceThreshold = 0;
 }
 
-inline std::string PrintRemoteAttr(const IAudioSinkAttr &attr)
+inline std::string PrintRemoteAttr(const IAudioSinkAttr& attr)
 {
     std::stringstream value;
     value << "adapterName[" << attr.adapterName << "] openMicSpeaker[" << attr.openMicSpeaker << "] ";
@@ -458,7 +456,7 @@ inline std::string PrintRemoteAttr(const IAudioSinkAttr &attr)
     return value.str();
 }
 
-int32_t RemoteFastAudioRendererSinkInner::RenderFrame(char &data, uint64_t len, uint64_t &writeLen)
+int32_t RemoteFastAudioRendererSinkInner::RenderFrame(char& data, uint64_t len, uint64_t& writeLen)
 {
     AUDIO_DEBUG_LOG("RenderFrame is not supported.");
     return SUCCESS;
@@ -477,7 +475,7 @@ int32_t RemoteFastAudioRendererSinkInner::CheckPositionTime()
     int64_t timeSec = 0;
     int64_t timeNanoSec = 0;
     int64_t maxHandleCost = 10000000; // ns
-    int64_t waitTime = 2000000; // 2ms
+    int64_t waitTime = 2000000;       // 2ms
     while (tryCount-- > 0) {
         ClockTime::RelativeSleep(waitTime); // us
         int32_t ret = GetMmapHandlePosition(frames, timeSec, timeNanoSec);
@@ -622,25 +620,22 @@ int32_t RemoteFastAudioRendererSinkInner::SetVolume(float left, float right)
     return ret;
 }
 
-int32_t RemoteFastAudioRendererSinkInner::GetVolume(float &left, float &right)
+int32_t RemoteFastAudioRendererSinkInner::GetVolume(float& left, float& right)
 {
     left = leftVolume_;
     right = rightVolume_;
     return SUCCESS;
 }
 
-int32_t RemoteFastAudioRendererSinkInner::GetLatency(uint32_t *latency)
+int32_t RemoteFastAudioRendererSinkInner::GetLatency(uint32_t* latency)
 {
-    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE,
-        "GetLatency failed audio render null");
+    CHECK_AND_RETURN_RET_LOG(audioRender_ != nullptr, ERR_INVALID_HANDLE, "GetLatency failed audio render null");
 
-    CHECK_AND_RETURN_RET_LOG(latency, ERR_INVALID_PARAM,
-        "GetLatency failed latency null");
+    CHECK_AND_RETURN_RET_LOG(latency, ERR_INVALID_PARAM, "GetLatency failed latency null");
 
     uint32_t hdiLatency = 0;
     int32_t ret = audioRender_->GetLatency(hdiLatency);
-    CHECK_AND_RETURN_RET_LOG(ret == 0, ERR_OPERATION_FAILED,
-        "GetLatency failed.");
+    CHECK_AND_RETURN_RET_LOG(ret == 0, ERR_OPERATION_FAILED, "GetLatency failed.");
 
     *latency = hdiLatency;
     return SUCCESS;
@@ -658,11 +653,11 @@ void RemoteFastAudioRendererSinkInner::RegisterParameterCallback(IAudioSinkCallb
 #endif
 }
 
-void RemoteFastAudioRendererSinkInner::OnAudioParamChange(const std::string &adapterName, const AudioParamKey key,
-    const std::string &condition, const std::string &value)
+void RemoteFastAudioRendererSinkInner::OnAudioParamChange(
+    const std::string& adapterName, const AudioParamKey key, const std::string& condition, const std::string& value)
 {
-    AUDIO_INFO_LOG("Audio param change event, key:%{public}d, condition:%{public}s, value:%{public}s",
-        key, condition.c_str(), value.c_str());
+    AUDIO_INFO_LOG("Audio param change event, key:%{public}d, condition:%{public}s, value:%{public}s", key,
+        condition.c_str(), value.c_str());
     if (key == AudioParamKey::PARAM_KEY_STATE) {
         ClearRender();
     }
@@ -671,7 +666,7 @@ void RemoteFastAudioRendererSinkInner::OnAudioParamChange(const std::string &ada
     callback_->OnAudioSinkParamChange(adapterName, key, condition, value);
 }
 
-int32_t RemoteFastAudioRendererSinkInner::GetTransactionId(uint64_t *transactionId)
+int32_t RemoteFastAudioRendererSinkInner::GetTransactionId(uint64_t* transactionId)
 {
     (void)transactionId;
     AUDIO_ERR_LOG("GetTransactionId not supported");
@@ -685,7 +680,7 @@ int32_t RemoteFastAudioRendererSinkInner::SetVoiceVolume(float volume)
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t RemoteFastAudioRendererSinkInner::SetOutputRoutes(std::vector<DeviceType> &outputDevices)
+int32_t RemoteFastAudioRendererSinkInner::SetOutputRoutes(std::vector<DeviceType>& outputDevices)
 {
     (void)outputDevices;
     AUDIO_DEBUG_LOG("SetOutputRoutes not supported.");
@@ -706,26 +701,26 @@ void RemoteFastAudioRendererSinkInner::SetAudioBalanceValue(float audioBalance)
     return;
 }
 
-int32_t RemoteFastAudioRendererSinkInner::GetPresentationPosition(uint64_t& frames, int64_t& timeSec,
-    int64_t& timeNanoSec)
+int32_t RemoteFastAudioRendererSinkInner::GetPresentationPosition(
+    uint64_t& frames, int64_t& timeSec, int64_t& timeNanoSec)
 {
     AUDIO_ERR_LOG("GetPresentationPosition not supported");
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t RemoteFastAudioRendererSinkInner::SetAudioScene(AudioScene audioScene, std::vector<DeviceType> &activeDevices)
+int32_t RemoteFastAudioRendererSinkInner::SetAudioScene(AudioScene audioScene, std::vector<DeviceType>& activeDevices)
 {
     AUDIO_INFO_LOG("SetAudioScene not supported");
     return SUCCESS;
 }
 
-void RemoteFastAudioRendererSinkInner::SetAudioParameter(const AudioParamKey key, const std::string &condition,
-    const std::string &value)
+void RemoteFastAudioRendererSinkInner::SetAudioParameter(
+    const AudioParamKey key, const std::string& condition, const std::string& value)
 {
     AUDIO_INFO_LOG("SetAudioParameter not support.");
 }
 
-std::string RemoteFastAudioRendererSinkInner::GetAudioParameter(const AudioParamKey key, const std::string &condition)
+std::string RemoteFastAudioRendererSinkInner::GetAudioParameter(const AudioParamKey key, const std::string& condition)
 {
     AUDIO_INFO_LOG("GetAudioParameter not support.");
     return "";
@@ -763,7 +758,7 @@ int32_t RemoteFastAudioRendererSinkInner::UpdateAppsUid(const int32_t appsUid[MA
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t RemoteFastAudioRendererSinkInner::UpdateAppsUid(const std::vector<int32_t> &appsUid)
+int32_t RemoteFastAudioRendererSinkInner::UpdateAppsUid(const std::vector<int32_t>& appsUid)
 {
     AUDIO_WARNING_LOG("not supported.");
     return ERR_NOT_SUPPORTED;

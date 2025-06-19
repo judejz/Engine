@@ -19,16 +19,15 @@
 #define protected public
 #include "core/components_ng/pattern/ui_extension/ui_extension_pattern.h"
 
-
 using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS::Ace::NG {
 namespace {
-    const std::string UI_EXTENSION_COMPONENT_ETS_TAG = "UIExtensionComponent";
-    const int32_t CODE = 10001;
-    const std::string NAME = "Test name";
-    const std::string MSG = "Test msg";
+const std::string UI_EXTENSION_COMPONENT_ETS_TAG = "UIExtensionComponent";
+const int32_t CODE = 10001;
+const std::string NAME = "Test name";
+const std::string MSG = "Test msg";
 } // namespace
 
 class UIExtensionComponentTextNg : public testing::Test {
@@ -154,8 +153,7 @@ HWTEST_F(UIExtensionComponentTextNg, UIExtensionComponentTest003, TestSize.Level
     /**
      * @tc.steps: step3. Test not compatible oldVersion and OnTerminated
      */
-    auto onTerminatedFuntion =
-        [](int32_t code, const RefPtr<WantWrap>& wantWrap) { EXPECT_EQ(code, CODE); };
+    auto onTerminatedFuntion = [](int32_t code, const RefPtr<WantWrap>& wantWrap) { EXPECT_EQ(code, CODE); };
     uiExtensionPattern->SetOnTerminatedCallback(onTerminatedFuntion);
     uiExtensionPattern->FireOnTerminatedCallback(CODE, nullptr);
     EXPECT_FALSE(uiExtensionPattern->IsCompatibleOldVersion());
@@ -168,12 +166,11 @@ HWTEST_F(UIExtensionComponentTextNg, UIExtensionComponentTest003, TestSize.Level
     /**
      * @tc.steps: step4. Test onError
      */
-    auto onError =
-        [](int32_t code, const std::string& name, const std::string& message) {
-            EXPECT_EQ(code, CODE);
-            EXPECT_EQ(name, NAME);
-            EXPECT_EQ(message, MSG);
-        };
+    auto onError = [](int32_t code, const std::string& name, const std::string& message) {
+        EXPECT_EQ(code, CODE);
+        EXPECT_EQ(name, NAME);
+        EXPECT_EQ(message, MSG);
+    };
     uiExtensionPattern->SetOnErrorCallback(std::move(onError));
     uiExtensionPattern->FireOnErrorCallback(CODE, NAME, MSG);
 #endif

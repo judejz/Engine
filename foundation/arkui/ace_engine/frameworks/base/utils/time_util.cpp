@@ -168,7 +168,7 @@ TimeOfZone GetTimeOfZone(int32_t hoursWest)
         secondsOfToday += TOTAL_SECONDS_OF_DAY;
     }
     timeOfZone.minute_ = (secondsOfToday / TOTAL_SECONDS_OF_MINUTE) % TOTAL_MINUTE_OF_HOUR +
-                        secondsOfToday % TOTAL_SECONDS_OF_MINUTE / TOTAL_SECONDS_OF_MINUTE;
+                         secondsOfToday % TOTAL_SECONDS_OF_MINUTE / TOTAL_SECONDS_OF_MINUTE;
     timeOfZone.hour24_ =
         (secondsOfToday / TOTAL_SECONDS_OF_HOUR) % TWENTY_FOUR_HOUR_BASE + timeOfZone.minute_ / TOTAL_MINUTE_OF_HOUR;
     timeOfZone.hour12_ =

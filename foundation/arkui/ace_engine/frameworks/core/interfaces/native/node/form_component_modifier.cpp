@@ -55,13 +55,12 @@ void SetModuleName(ArkUINodeHandle node, const char* value)
     FormModelNG::SetModuleName(frameNode, moduleName);
 }
 
-void SetFormSize(ArkUINodeHandle node, ArkUI_Float32 widthValue, ArkUI_Int32 widthUnit,
-    ArkUI_Float32 heightValue, ArkUI_Int32 heightUnit)
+void SetFormSize(ArkUINodeHandle node, ArkUI_Float32 widthValue, ArkUI_Int32 widthUnit, ArkUI_Float32 heightValue,
+    ArkUI_Int32 heightUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    FormModelNG::SetSize(frameNode,
-        Dimension(widthValue, static_cast<OHOS::Ace::DimensionUnit>(widthUnit)),
+    FormModelNG::SetSize(frameNode, Dimension(widthValue, static_cast<OHOS::Ace::DimensionUnit>(widthUnit)),
         Dimension(heightValue, static_cast<OHOS::Ace::DimensionUnit>(heightUnit)));
 }
 
@@ -101,20 +100,18 @@ void ResetFormSize(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIFormComponentModifier* GetFormComponentModifier()
 {
-    static const ArkUIFormComponentModifier modifier = { SetFormVisibility, AllowUpdate, SetDimension,
-        SetModuleName, SetFormSize, ResetFormVisibility, DisallowUpdate, ResetDimension, ResetModuleName,
-        ResetFormSize };
+    static const ArkUIFormComponentModifier modifier = { SetFormVisibility, AllowUpdate, SetDimension, SetModuleName,
+        SetFormSize, ResetFormVisibility, DisallowUpdate, ResetDimension, ResetModuleName, ResetFormSize };
 
     return &modifier;
 }
 
 const CJUIFormComponentModifier* GetCJUIFormComponentModifier()
 {
-    static const CJUIFormComponentModifier modifier = { SetFormVisibility, AllowUpdate, SetDimension,
-        SetModuleName, SetFormSize, ResetFormVisibility, DisallowUpdate, ResetDimension, ResetModuleName,
-        ResetFormSize };
+    static const CJUIFormComponentModifier modifier = { SetFormVisibility, AllowUpdate, SetDimension, SetModuleName,
+        SetFormSize, ResetFormVisibility, DisallowUpdate, ResetDimension, ResetModuleName, ResetFormSize };
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

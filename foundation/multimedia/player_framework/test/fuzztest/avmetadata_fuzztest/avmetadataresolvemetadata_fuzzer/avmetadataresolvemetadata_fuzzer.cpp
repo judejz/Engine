@@ -27,15 +27,11 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-AVMetadataResolveMetadataFuzzer::AVMetadataResolveMetadataFuzzer()
-{
-}
+AVMetadataResolveMetadataFuzzer::AVMetadataResolveMetadataFuzzer() {}
 
-AVMetadataResolveMetadataFuzzer::~AVMetadataResolveMetadataFuzzer()
-{
-}
+AVMetadataResolveMetadataFuzzer::~AVMetadataResolveMetadataFuzzer() {}
 
-bool AVMetadataResolveMetadataFuzzer::FuzzAVMetadataResolveMetadata(uint8_t *data, size_t size)
+bool AVMetadataResolveMetadataFuzzer::FuzzAVMetadataResolveMetadata(uint8_t* data, size_t size)
 {
     constexpr int32_t AV_METADATA_CODELIST = 17;
 
@@ -51,33 +47,18 @@ bool AVMetadataResolveMetadataFuzzer::FuzzAVMetadataResolveMetadata(uint8_t *dat
         return false;
     }
 
-    int32_t avMetadataCodes[AV_METADATA_CODELIST] {
-        AV_KEY_ALBUM,
-        AV_KEY_ALBUM_ARTIST,
-        AV_KEY_ARTIST,
-        AV_KEY_AUTHOR,
-        AV_KEY_DATE_TIME,
-        AV_KEY_COMPOSER,
-        AV_KEY_DURATION,
-        AV_KEY_GENRE,
-        AV_KEY_HAS_AUDIO,
-        AV_KEY_HAS_VIDEO,
-        AV_KEY_MIME_TYPE,
-        AV_KEY_NUM_TRACKS,
-        AV_KEY_SAMPLE_RATE,
-        AV_KEY_TITLE,
-        AV_KEY_VIDEO_HEIGHT,
-        AV_KEY_VIDEO_WIDTH,
-        AV_KEY_VIDEO_ORIENTATION
-    };
-    int32_t keyParameter = avMetadataCodes[*reinterpret_cast<int64_t *>(data) % AV_METADATA_CODELIST];
+    int32_t avMetadataCodes[AV_METADATA_CODELIST] { AV_KEY_ALBUM, AV_KEY_ALBUM_ARTIST, AV_KEY_ARTIST, AV_KEY_AUTHOR,
+        AV_KEY_DATE_TIME, AV_KEY_COMPOSER, AV_KEY_DURATION, AV_KEY_GENRE, AV_KEY_HAS_AUDIO, AV_KEY_HAS_VIDEO,
+        AV_KEY_MIME_TYPE, AV_KEY_NUM_TRACKS, AV_KEY_SAMPLE_RATE, AV_KEY_TITLE, AV_KEY_VIDEO_HEIGHT, AV_KEY_VIDEO_WIDTH,
+        AV_KEY_VIDEO_ORIENTATION };
+    int32_t keyParameter = avMetadataCodes[*reinterpret_cast<int64_t*>(data) % AV_METADATA_CODELIST];
     std::string retResolvemetadata = avmetadata->ResolveMetadata(keyParameter);
     avmetadata->Release();
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzTestAVMetadataResolveMetadata(uint8_t *data, size_t size)
+bool FuzzTestAVMetadataResolveMetadata(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return 0;
@@ -89,10 +70,10 @@ bool FuzzTestAVMetadataResolveMetadata(uint8_t *data, size_t size)
     AVMetadataResolveMetadataFuzzer metadata;
     return metadata.FuzzAVMetadataResolveMetadata(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestAVMetadataResolveMetadata(data, size);

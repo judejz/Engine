@@ -20,10 +20,7 @@
 namespace DistributedDB {
 const int KvStoreResultSetImpl::INIT_POSITION = -1;
 
-KvStoreResultSetImpl::KvStoreResultSetImpl(IKvDBResultSet *resultSet)
-    : resultSet_(resultSet)
-{
-}
+KvStoreResultSetImpl::KvStoreResultSetImpl(IKvDBResultSet* resultSet) : resultSet_(resultSet) {}
 
 int KvStoreResultSetImpl::GetCount() const
 {
@@ -129,7 +126,7 @@ bool KvStoreResultSetImpl::IsAfterLast() const
     return resultSet_->IsAfterLast();
 }
 
-DBStatus KvStoreResultSetImpl::GetEntry(Entry &entry) const
+DBStatus KvStoreResultSetImpl::GetEntry(Entry& entry) const
 {
     if (resultSet_ == nullptr) {
         return DB_ERROR;
@@ -141,7 +138,7 @@ DBStatus KvStoreResultSetImpl::GetEntry(Entry &entry) const
     return NOT_FOUND;
 }
 
-void KvStoreResultSetImpl::GetResultSet(IKvDBResultSet *&resultSet) const
+void KvStoreResultSetImpl::GetResultSet(IKvDBResultSet*& resultSet) const
 {
     resultSet = resultSet_;
 }
@@ -151,72 +148,70 @@ bool KvStoreResultSetImpl::IsClosed() const
     return false;
 }
 
-void KvStoreResultSetImpl::Close()
-{
-}
+void KvStoreResultSetImpl::Close() {}
 
-void KvStoreResultSetImpl::GetColumnNames(std::vector<std::string> &columnNames) const
+void KvStoreResultSetImpl::GetColumnNames(std::vector<std::string>& columnNames) const
 {
     (void)columnNames;
 }
 
-DBStatus KvStoreResultSetImpl::GetColumnType(int columnIndex, ColumnType &columnType) const
+DBStatus KvStoreResultSetImpl::GetColumnType(int columnIndex, ColumnType& columnType) const
 {
     (void)columnIndex;
     (void)columnType;
     return NOT_SUPPORT;
 }
 
-DBStatus KvStoreResultSetImpl::GetColumnIndex(const std::string &columnName, int &columnIndex) const
+DBStatus KvStoreResultSetImpl::GetColumnIndex(const std::string& columnName, int& columnIndex) const
 {
     (void)columnIndex;
     (void)columnName;
     return NOT_SUPPORT;
 }
 
-DBStatus KvStoreResultSetImpl::GetColumnName(int columnIndex, std::string &columnName) const
+DBStatus KvStoreResultSetImpl::GetColumnName(int columnIndex, std::string& columnName) const
 {
     (void)columnIndex;
     (void)columnName;
     return NOT_SUPPORT;
 }
 
-DBStatus KvStoreResultSetImpl::Get(int columnIndex, std::vector<uint8_t> &value) const
+DBStatus KvStoreResultSetImpl::Get(int columnIndex, std::vector<uint8_t>& value) const
 {
     (void)columnIndex;
     (void)value;
     return NOT_SUPPORT;
 }
 
-DBStatus KvStoreResultSetImpl::Get(int columnIndex, std::string &value) const
+DBStatus KvStoreResultSetImpl::Get(int columnIndex, std::string& value) const
 {
     (void)columnIndex;
     (void)value;
     return NOT_SUPPORT;
 }
 
-DBStatus KvStoreResultSetImpl::Get(int columnIndex, int64_t &value) const
+DBStatus KvStoreResultSetImpl::Get(int columnIndex, int64_t& value) const
 {
     (void)columnIndex;
     (void)value;
     return NOT_SUPPORT;
 }
 
-DBStatus KvStoreResultSetImpl::Get(int columnIndex, double &value) const
+DBStatus KvStoreResultSetImpl::Get(int columnIndex, double& value) const
 {
     (void)columnIndex;
     (void)value;
     return NOT_SUPPORT;
 }
 
-DBStatus KvStoreResultSetImpl::IsColumnNull(int columnIndex, bool &isNull) const
+DBStatus KvStoreResultSetImpl::IsColumnNull(int columnIndex, bool& isNull) const
 {
     (void)columnIndex;
     (void)isNull;
     return NOT_SUPPORT;
 }
 
-DBStatus KvStoreResultSetImpl::GetRow(std::map<std::string, VariantData> &data) const
+DBStatus KvStoreResultSetImpl::GetRow(std::map<std::string, VariantData>& data) const
 {
     (void)data;
     return NOT_SUPPORT;

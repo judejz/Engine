@@ -30,7 +30,7 @@ public:
     ~AudioHapticPlayerImpl();
 
     // AudioHapticPlayer override
-    bool IsMuted(const AudioHapticType &audioHapticType) const override;
+    bool IsMuted(const AudioHapticType& audioHapticType) const override;
     int32_t Prepare() override;
     int32_t Start() override;
     int32_t Stop() override;
@@ -38,13 +38,13 @@ public:
     int32_t SetVolume(float volume) override;
     int32_t SetHapticIntensity(float intensity) override;
     int32_t SetLoop(bool loop) override;
-    int32_t SetAudioHapticPlayerCallback(const std::shared_ptr<AudioHapticPlayerCallback> &playerCallback) override;
+    int32_t SetAudioHapticPlayerCallback(const std::shared_ptr<AudioHapticPlayerCallback>& playerCallback) override;
     int32_t GetAudioCurrentTime() override;
 
-    void SetPlayerParam(const AudioHapticPlayerParam &param);
+    void SetPlayerParam(const AudioHapticPlayerParam& param);
     void LoadPlayer();
-    void NotifyStartVibrate(const uint64_t &latency);
-    void NotifyInterruptEvent(const AudioStandard::InterruptEvent &interruptEvent);
+    void NotifyStartVibrate(const uint64_t& latency);
+    void NotifyInterruptEvent(const AudioStandard::InterruptEvent& interruptEvent);
     void NotifyEndOfStreamEvent();
     void NotifyErrorEvent(int32_t errCode);
 
@@ -96,7 +96,7 @@ public:
     void OnEndOfStream() override;
     void OnError(int32_t errorCode) override;
     void OnFirstFrameWriting(uint64_t latency) override;
-    void OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) override;
+    void OnInterrupt(const AudioStandard::InterruptEvent& interruptEvent) override;
 
 private:
     std::weak_ptr<AudioHapticPlayerImpl> audioHapticPlayerImpl_;

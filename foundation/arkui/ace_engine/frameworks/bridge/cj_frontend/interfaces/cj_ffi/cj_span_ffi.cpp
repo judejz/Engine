@@ -24,21 +24,10 @@ using namespace OHOS::Ace::Framework;
 using namespace OHOS::Ace;
 
 namespace {
-const std::vector<FontStyle> FONT_STYLES = {
-    FontStyle::NORMAL,
-    FontStyle::ITALIC
-};
-const std::vector<TextCase> TEXT_CASES = {
-    TextCase::NORMAL,
-    TextCase::LOWERCASE,
-    TextCase::UPPERCASE
-};
-const std::vector<TextDecoration> TEXT_DECRATIONS = {
-    TextDecoration::NONE,
-    TextDecoration::UNDERLINE,
-    TextDecoration::OVERLINE,
-    TextDecoration::LINE_THROUGH
-};
+const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
+const std::vector<TextCase> TEXT_CASES = { TextCase::NORMAL, TextCase::LOWERCASE, TextCase::UPPERCASE };
+const std::vector<TextDecoration> TEXT_DECRATIONS = { TextDecoration::NONE, TextDecoration::UNDERLINE,
+    TextDecoration::OVERLINE, TextDecoration::LINE_THROUGH };
 } // namespace
 
 extern "C" {

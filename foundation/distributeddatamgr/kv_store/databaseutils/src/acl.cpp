@@ -29,24 +29,21 @@
 #include <type_traits>
 #include "log_print.h"
 
-
 namespace OHOS {
 namespace DATABASE_UTILS {
 using namespace DistributedKv;
-Acl::Acl(const std::string &path) : path_(path), hasError_(false)
+Acl::Acl(const std::string& path) : path_(path), hasError_(false)
 {
     /* init acl from file's defaule or mode*/
     AclFromDefault();
 }
 
-Acl::Acl()
-{
-}
+Acl::Acl() {}
 
 ACL_PERM Acl::ReCalcMaskPerm()
 {
     ACL_PERM perm;
-    for (const auto &e : entries_) {
+    for (const auto& e : entries_) {
         if (e.tag_ == ACL_TAG::USER || e.tag_ == ACL_TAG::GROUP_OBJ || e.tag_ == ACL_TAG::GROUP) {
             perm.Merge(e.perm_);
         }
@@ -59,21 +56,20 @@ bool Acl::IsEmpty()
     return entries_.empty();
 }
 
-void Acl::CompareInsertEntry(const AclXattrEntry &entry)
+void Acl::CompareInsertEntry(const AclXattrEntry& entry)
 {
     if (entries_.count(entry)) {
         auto it = entries_.find(entry);
         entries_.erase(it);
     }
-    bool isNecessary = (entry.tag_ == ACL_TAG::USER_OBJ ||
-                        entry.tag_ == ACL_TAG::GROUP_OBJ ||
-                        entry.tag_ == ACL_TAG::OTHER);
+    bool isNecessary =
+        (entry.tag_ == ACL_TAG::USER_OBJ || entry.tag_ == ACL_TAG::GROUP_OBJ || entry.tag_ == ACL_TAG::OTHER);
     if (isNecessary || entry.perm_.IsReadable() || entry.perm_.IsWritable() || entry.perm_.IsExecutable()) {
         entries_.insert(entry);
     }
 }
 
-int Acl::InsertEntry(const AclXattrEntry &entry)
+int Acl::InsertEntry(const AclXattrEntry& entry)
 {
     if (entries_.size() >= ENTRIES_MAX_NUM) {
         return E_ERROR;
@@ -82,19 +78,19 @@ int Acl::InsertEntry(const AclXattrEntry &entry)
 
     maskDemand_++;
     /*
-    * In either case there's no or already one ACL_MASK entry in the set,
-    * we need to re-calculate MASK's permission and *insert* it (to replace
-    * the old one in latter case since we can't change std::set's element
-    * in-place). So do the following unconditionally.
-    *
-    * Be warned: do _NOT_ combine the following into one line, otherwise
-    * you can't pass the !!genius!! CI coding style check.
-    */
+     * In either case there's no or already one ACL_MASK entry in the set,
+     * we need to re-calculate MASK's permission and *insert* it (to replace
+     * the old one in latter case since we can't change std::set's element
+     * in-place). So do the following unconditionally.
+     *
+     * Be warned: do _NOT_ combine the following into one line, otherwise
+     * you can't pass the !!genius!! CI coding style check.
+     */
     CompareInsertEntry(AclXattrEntry(ACL_TAG::MASK, AclXattrEntry::ACL_UNDEFINED_ID, ReCalcMaskPerm()));
     return E_OK;
 }
 
-std::unique_ptr<char[]> Acl::Serialize(uint32_t &bufSize)
+std::unique_ptr<char[]> Acl::Serialize(uint32_t& bufSize)
 {
     bufSize = sizeof(AclXattrHeader) + sizeof(AclXattrEntry) * entries_.size();
     if (bufSize > BUF_MAX_SIZE) {
@@ -109,8 +105,8 @@ std::unique_ptr<char[]> Acl::Serialize(uint32_t &bufSize)
     }
 
     int32_t restSize = static_cast<int32_t>(bufSize - sizeof(AclXattrHeader));
-    AclXattrEntry *ptr = reinterpret_cast<AclXattrEntry *>(buf.get() + sizeof(AclXattrHeader));
-    for (const auto &e : entries_) {
+    AclXattrEntry* ptr = reinterpret_cast<AclXattrEntry*>(buf.get() + sizeof(AclXattrHeader));
+    for (const auto& e : entries_) {
         auto err = memcpy_s(ptr++, restSize, &e, sizeof(AclXattrEntry));
         if (err != EOK) {
             bufSize = 0;
@@ -121,9 +117,9 @@ std::unique_ptr<char[]> Acl::Serialize(uint32_t &bufSize)
     return buf;
 }
 
-int Acl::DeSerialize(const char *p, int32_t bufSize)
+int Acl::DeSerialize(const char* p, int32_t bufSize)
 {
-    header_ = *reinterpret_cast<const AclXattrHeader *>(p);
+    header_ = *reinterpret_cast<const AclXattrHeader*>(p);
     bufSize -= sizeof(AclXattrHeader);
     p += sizeof(AclXattrHeader);
 
@@ -131,9 +127,8 @@ int Acl::DeSerialize(const char *p, int32_t bufSize)
      * `e->tag != ACL_TAG::UNDEFINED` is unreliable outside the buffer, so check
      * it after checking the size of remaining buffer.
      */
-    for (const AclXattrEntry *e = reinterpret_cast<const AclXattrEntry *>(p);
-            bufSize >= static_cast<int32_t>(sizeof(AclXattrEntry)) && e->tag_ != ACL_TAG::UNDEFINED;
-            e++) {
+    for (const AclXattrEntry* e = reinterpret_cast<const AclXattrEntry*>(p);
+         bufSize >= static_cast<int32_t>(sizeof(AclXattrEntry)) && e->tag_ != ACL_TAG::UNDEFINED; e++) {
         InsertEntry(*e);
         bufSize -= sizeof(AclXattrEntry);
     }
@@ -167,12 +162,11 @@ void Acl::AclFromMode()
         return;
     }
 
-    InsertEntry(AclXattrEntry(ACL_TAG::USER_OBJ, AclXattrEntry::ACL_UNDEFINED_ID,
-        (st.st_mode & S_IRWXU) >> USER_OFFSET));
-    InsertEntry(AclXattrEntry(ACL_TAG::GROUP_OBJ, AclXattrEntry::ACL_UNDEFINED_ID,
-        (st.st_mode & S_IRWXG) >> GROUP_OFFSET));
-    InsertEntry(AclXattrEntry(ACL_TAG::OTHER, AclXattrEntry::ACL_UNDEFINED_ID,
-        (st.st_mode & S_IRWXO)));
+    InsertEntry(
+        AclXattrEntry(ACL_TAG::USER_OBJ, AclXattrEntry::ACL_UNDEFINED_ID, (st.st_mode & S_IRWXU) >> USER_OFFSET));
+    InsertEntry(
+        AclXattrEntry(ACL_TAG::GROUP_OBJ, AclXattrEntry::ACL_UNDEFINED_ID, (st.st_mode & S_IRWXG) >> GROUP_OFFSET));
+    InsertEntry(AclXattrEntry(ACL_TAG::OTHER, AclXattrEntry::ACL_UNDEFINED_ID, (st.st_mode & S_IRWXO)));
 }
 
 int32_t Acl::SetDefault()
@@ -213,9 +207,9 @@ Acl::~Acl()
     }
 }
 
-bool Acl::HasEntry(const AclXattrEntry &Acl)
+bool Acl::HasEntry(const AclXattrEntry& Acl)
 {
     return entries_.find(Acl) != entries_.end();
 }
-}
-}
+} // namespace DATABASE_UTILS
+} // namespace OHOS

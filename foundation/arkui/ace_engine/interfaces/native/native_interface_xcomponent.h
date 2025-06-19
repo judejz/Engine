@@ -514,8 +514,8 @@ int32_t OH_NativeXComponent_GetTouchPointDisplayY(OH_NativeXComponent* component
  * @since 10
  * @version 1.0
  */
-int32_t OH_NativeXComponent_GetHistoricalPoints(OH_NativeXComponent* component, const void* window,
-    int32_t* size, OH_NativeXComponent_HistoricalPoint** historicalPoints);
+int32_t OH_NativeXComponent_GetHistoricalPoints(OH_NativeXComponent* component, const void* window, int32_t* size,
+    OH_NativeXComponent_HistoricalPoint** historicalPoints);
 
 /**
  * @brief Obtains the mouse event dispatched by the ArkUI XComponent.

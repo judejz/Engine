@@ -55,8 +55,8 @@ extern "C" {
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ImageFilter* OH_Drawing_ImageFilterCreateBlur(float sigmaX, float sigmaY, OH_Drawing_TileMode,
-    OH_Drawing_ImageFilter*);
+OH_Drawing_ImageFilter* OH_Drawing_ImageFilterCreateBlur(
+    float sigmaX, float sigmaY, OH_Drawing_TileMode, OH_Drawing_ImageFilter*);
 
 /**
  * @brief Creates an <b>OH_Drawing_ImageFilter</b> object that applies the color filter to the input.

@@ -48,25 +48,19 @@ public:
         }
         AUDIO_DEBUG_LOG("AudioConcurrencyParser dtor");
     }
-    int32_t LoadConfig(std::map<std::pair<AudioPipeType, AudioPipeType>, ConcurrencyAction> &concurrencyMap);
+    int32_t LoadConfig(std::map<std::pair<AudioPipeType, AudioPipeType>, ConcurrencyAction>& concurrencyMap);
 
 private:
-    void ParseInternal(xmlNode *node, std::map<std::pair<AudioPipeType, AudioPipeType>,
-        ConcurrencyAction> &concurrencyMap);
-    void ParseIncoming(const std::string &existing, xmlNode *node,
-        std::map<std::pair<AudioPipeType, AudioPipeType>, ConcurrencyAction> &concurrencyMap);
-    xmlDoc *doc_ = nullptr;
-    std::map<std::string, AudioPipeType> audioPipeTypeMap_ = {
-        {"primary out", PIPE_TYPE_NORMAL_OUT},
-        {"primary in", PIPE_TYPE_NORMAL_IN},
-        {"lowlatency out", PIPE_TYPE_LOWLATENCY_OUT},
-        {"lowlatency in", PIPE_TYPE_LOWLATENCY_IN},
-        {"offload", PIPE_TYPE_OFFLOAD},
-        {"multichannel", PIPE_TYPE_MULTICHANNEL},
-        {"direct", PIPE_TYPE_DIRECT_MUSIC},
-        {"call out", PIPE_TYPE_CALL_OUT},
-        {"call in", PIPE_TYPE_CALL_IN}
-    };
+    void ParseInternal(
+        xmlNode* node, std::map<std::pair<AudioPipeType, AudioPipeType>, ConcurrencyAction>& concurrencyMap);
+    void ParseIncoming(const std::string& existing, xmlNode* node,
+        std::map<std::pair<AudioPipeType, AudioPipeType>, ConcurrencyAction>& concurrencyMap);
+    xmlDoc* doc_ = nullptr;
+    std::map<std::string, AudioPipeType> audioPipeTypeMap_ = { { "primary out", PIPE_TYPE_NORMAL_OUT },
+        { "primary in", PIPE_TYPE_NORMAL_IN }, { "lowlatency out", PIPE_TYPE_LOWLATENCY_OUT },
+        { "lowlatency in", PIPE_TYPE_LOWLATENCY_IN }, { "offload", PIPE_TYPE_OFFLOAD },
+        { "multichannel", PIPE_TYPE_MULTICHANNEL }, { "direct", PIPE_TYPE_DIRECT_MUSIC },
+        { "call out", PIPE_TYPE_CALL_OUT }, { "call in", PIPE_TYPE_CALL_IN } };
 };
 } // namespace AudioStandard
 } // namespace OHOS

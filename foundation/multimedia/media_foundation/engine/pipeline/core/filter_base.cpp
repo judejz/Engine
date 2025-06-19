@@ -58,14 +58,14 @@ std::shared_ptr<OutPort> FilterBase::GetOutPort(const std::string& name)
 ErrorCode FilterBase::Prepare()
 {
     MEDIA_LOG_I("prepare is called");
-    FALSE_RETURN_V_MSG_W(state_ == FilterState::INITIALIZED, ErrorCode::ERROR_INVALID_OPERATION,
-                         "filter is not in init state");
+    FALSE_RETURN_V_MSG_W(
+        state_ == FilterState::INITIALIZED, ErrorCode::ERROR_INVALID_OPERATION, "filter is not in init state");
     state_ = FilterState::PREPARING;
 
     // Filter默认InPort按Push方式获取数据
     // 只有 Demuxer 的 Prepare() 需要覆写此实现， Demuxer的 InPort可能按 Pull 或 Push 方式获取数据
     WorkMode mode;
-    return GetInPort(PORT_NAME_DEFAULT)->Activate({WorkMode::PUSH}, mode);
+    return GetInPort(PORT_NAME_DEFAULT)->Activate({ WorkMode::PUSH }, mode);
 }
 
 ErrorCode FilterBase::Start()
@@ -107,8 +107,8 @@ std::vector<Filter*> FilterBase::GetNextFilters()
     for (auto&& outPort : outPorts_) {
         auto peerPort = outPort->GetPeerPort();
         if (!peerPort) {
-            MEDIA_LOG_I("Filter " PUBLIC_LOG_S " outport " PUBLIC_LOG_S " has no peer port (" PUBLIC_LOG_ZU
-                        ").", name_.c_str(), outPort->GetName().c_str(), outPorts_.size());
+            MEDIA_LOG_I("Filter " PUBLIC_LOG_S " outport " PUBLIC_LOG_S " has no peer port (" PUBLIC_LOG_ZU ").",
+                name_.c_str(), outPort->GetName().c_str(), outPorts_.size());
             continue;
         }
         auto filter = const_cast<Filter*>(reinterpret_cast<const Filter*>(peerPort->GetOwnerFilter()));
@@ -126,8 +126,8 @@ std::vector<Filter*> FilterBase::GetPreFilters()
     for (auto&& inPort : inPorts_) {
         auto peerPort = inPort->GetPeerPort();
         if (!peerPort) {
-            MEDIA_LOG_I("Filter " PUBLIC_LOG_S " inport " PUBLIC_LOG_S " has no peer port (" PUBLIC_LOG_ZU
-                        ").", name_.c_str(), inPort->GetName().c_str(), inPorts_.size());
+            MEDIA_LOG_I("Filter " PUBLIC_LOG_S " inport " PUBLIC_LOG_S " has no peer port (" PUBLIC_LOG_ZU ").",
+                name_.c_str(), inPort->GetName().c_str(), inPorts_.size());
             continue;
         }
         auto filter = const_cast<Filter*>(reinterpret_cast<const Filter*>(peerPort->GetOwnerFilter()));
@@ -176,7 +176,7 @@ void FilterBase::InitPorts()
     routeMap_.emplace_back(inPort->GetName(), outPort->GetName());
 }
 
-template <typename T>
+template<typename T>
 T FilterBase::FindPort(const std::vector<T>& list, const std::string& name)
 {
     auto find = std::find_if(list.begin(), list.end(), [name](const T& item) {
@@ -204,14 +204,14 @@ ErrorCode FilterBase::ConfigPluginWithMeta(Plugin::Base& plugin, const Plugin::M
         if (ret && keyPair.second.first(keyPair.first, outValPtr)) {
             if (plugin.SetParameter(keyPair.first, outValPtr) != Plugin::Status::OK) {
                 MEDIA_LOG_W("set parameter " PUBLIC_LOG_S "(" PUBLIC_LOG_D32 ") on plugin " PUBLIC_LOG_S " failed",
-                            Plugin::GetTagStrName(keyPair.first), keyPair.first, plugin.GetName().c_str());
+                    Plugin::GetTagStrName(keyPair.first), keyPair.first, plugin.GetName().c_str());
             }
         } else {
             if (!Plugin::HasTagInfo(keyPair.first)) {
                 MEDIA_LOG_W("tag " PUBLIC_LOG_D32 " is not in map, may be update it?", keyPair.first);
             } else {
                 MEDIA_LOG_W("parameter " PUBLIC_LOG_S " in meta is not found or type mismatch",
-                            Plugin::GetTagStrName(keyPair.first));
+                    Plugin::GetTagStrName(keyPair.first));
             }
         }
     }
@@ -231,8 +231,8 @@ std::string FilterBase::NamePort(const std::string& mime)
 
 PInPort FilterBase::GetRouteInPort(const std::string& outPortName)
 {
-    auto ite = std::find_if(routeMap_.begin(), routeMap_.end(),
-                            [&outPortName](const PairPort& pp) { return outPortName == pp.second; });
+    auto ite = std::find_if(
+        routeMap_.begin(), routeMap_.end(), [&outPortName](const PairPort& pp) { return outPortName == pp.second; });
     if (ite == routeMap_.end()) {
         MEDIA_LOG_W("out port " PUBLIC_LOG_S " has no route map port", outPortName.c_str());
         return nullptr;
@@ -242,8 +242,8 @@ PInPort FilterBase::GetRouteInPort(const std::string& outPortName)
 
 POutPort FilterBase::GetRouteOutPort(const std::string& inPortName)
 {
-    auto ite = std::find_if(routeMap_.begin(), routeMap_.end(),
-                            [&inPortName](const PairPort& pp) { return inPortName == pp.first; });
+    auto ite = std::find_if(
+        routeMap_.begin(), routeMap_.end(), [&inPortName](const PairPort& pp) { return inPortName == pp.first; });
     if (ite == routeMap_.end()) {
         MEDIA_LOG_W("in port " PUBLIC_LOG_S " has no route map port", inPortName.c_str());
         return nullptr;
@@ -251,7 +251,7 @@ POutPort FilterBase::GetRouteOutPort(const std::string& inPortName)
     return GetOutPort(ite->second);
 }
 
-template <typename T>
+template<typename T>
 bool FilterBase::UpdateAndInitPluginByInfo(std::shared_ptr<T>& plugin, std::shared_ptr<Plugin::PluginInfo>& pluginInfo,
     const std::shared_ptr<Plugin::PluginInfo>& selectedPluginInfo,
     const std::function<std::shared_ptr<T>(const std::string&)>& pluginCreator)
@@ -265,8 +265,8 @@ bool FilterBase::UpdateAndInitPluginByInfo(std::shared_ptr<T>& plugin, std::shar
             if (plugin->Reset() == Plugin::Status::OK) {
                 return true;
             }
-            MEDIA_LOG_W("reuse previous plugin " PUBLIC_LOG_S " failed, will create new plugin",
-                        pluginInfo->name.c_str());
+            MEDIA_LOG_W(
+                "reuse previous plugin " PUBLIC_LOG_S " failed, will create new plugin", pluginInfo->name.c_str());
         }
         plugin->Deinit();
     }
@@ -285,31 +285,26 @@ bool FilterBase::UpdateAndInitPluginByInfo(std::shared_ptr<T>& plugin, std::shar
     return true;
 }
 template bool FilterBase::UpdateAndInitPluginByInfo(std::shared_ptr<Plugin::Codec>& plugin,
-    std::shared_ptr<Plugin::PluginInfo>& pluginInfo,
-    const std::shared_ptr<Plugin::PluginInfo>& selectedPluginInfo,
+    std::shared_ptr<Plugin::PluginInfo>& pluginInfo, const std::shared_ptr<Plugin::PluginInfo>& selectedPluginInfo,
     const std::function<std::shared_ptr<Plugin::Codec>(const std::string&)>& pluginCreator);
 template bool FilterBase::UpdateAndInitPluginByInfo(std::shared_ptr<Plugin::AudioSink>& plugin,
-    std::shared_ptr<Plugin::PluginInfo>& pluginInfo,
-    const std::shared_ptr<Plugin::PluginInfo>& selectedPluginInfo,
+    std::shared_ptr<Plugin::PluginInfo>& pluginInfo, const std::shared_ptr<Plugin::PluginInfo>& selectedPluginInfo,
     const std::function<std::shared_ptr<Plugin::AudioSink>(const std::string&)>& pluginCreator);
 template bool FilterBase::UpdateAndInitPluginByInfo(std::shared_ptr<Plugin::VideoSink>& plugin,
-    std::shared_ptr<Plugin::PluginInfo>& pluginInfo,
-    const std::shared_ptr<Plugin::PluginInfo>& selectedPluginInfo,
+    std::shared_ptr<Plugin::PluginInfo>& pluginInfo, const std::shared_ptr<Plugin::PluginInfo>& selectedPluginInfo,
     const std::function<std::shared_ptr<Plugin::VideoSink>(const std::string&)>& pluginCreator);
 template bool FilterBase::UpdateAndInitPluginByInfo(std::shared_ptr<Plugin::OutputSink>& plugin,
-    std::shared_ptr<Plugin::PluginInfo>& pluginInfo,
-    const std::shared_ptr<Plugin::PluginInfo>& selectedPluginInfo,
+    std::shared_ptr<Plugin::PluginInfo>& pluginInfo, const std::shared_ptr<Plugin::PluginInfo>& selectedPluginInfo,
     const std::function<std::shared_ptr<Plugin::OutputSink>(const std::string&)>& pluginCreator);
 
-void FilterBase::OnEvent(const Plugin::PluginEvent &event)
+void FilterBase::OnEvent(const Plugin::PluginEvent& event)
 {
     if (eventReceiver_ != nullptr) {
         if (event.type == Plugin::PluginEventType::CLIENT_ERROR ||
-            event.type == Plugin::PluginEventType::SERVER_ERROR ||
-            event.type == Plugin::PluginEventType::OTHER_ERROR) {
-            eventReceiver_->OnEvent({name_, EventType::EVENT_PLUGIN_ERROR, event});
+            event.type == Plugin::PluginEventType::SERVER_ERROR || event.type == Plugin::PluginEventType::OTHER_ERROR) {
+            eventReceiver_->OnEvent({ name_, EventType::EVENT_PLUGIN_ERROR, event });
         } else {
-            eventReceiver_->OnEvent({name_, EventType::EVENT_PLUGIN_EVENT, event});
+            eventReceiver_->OnEvent({ name_, EventType::EVENT_PLUGIN_EVENT, event });
         }
     }
 }

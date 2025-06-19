@@ -57,7 +57,6 @@ void NativeDrawingColorTest(const uint8_t* data, size_t size)
     OH_Drawing_BrushDestroy(brush);
 }
 
-
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS

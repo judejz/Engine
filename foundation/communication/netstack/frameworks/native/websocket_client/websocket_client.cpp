@@ -21,12 +21,12 @@
 #include "netstack_log.h"
 #include "websocket_client_innerapi.h"
 
-static constexpr const char *PATH_START = "/";
-static constexpr const char *NAME_END = ":";
-static constexpr const char *STATUS_LINE_SEP = " ";
+static constexpr const char* PATH_START = "/";
+static constexpr const char* NAME_END = ":";
+static constexpr const char* STATUS_LINE_SEP = " ";
 static constexpr const size_t STATUS_LINE_ELEM_NUM = 2;
-static constexpr const char *PREFIX_HTTPS = "https";
-static constexpr const char *PREFIX_WSS = "wss";
+static constexpr const char* PREFIX_HTTPS = "https";
+static constexpr const char* PREFIX_WSS = "wss";
 static constexpr const int MAX_URI_LENGTH = 1024;
 static constexpr const int MAX_HDR_LENGTH = 1024;
 static constexpr const int MAX_HEADER_LENGTH = 8192;
@@ -34,10 +34,10 @@ static constexpr const size_t MAX_DATA_LENGTH = 4 * 1024 * 1024;
 static constexpr const int FD_LIMIT_PER_THREAD = 1 + 1 + 1;
 static constexpr const int CLOSE_RESULT_FROM_SERVER_CODE = 1001;
 static constexpr const int CLOSE_RESULT_FROM_CLIENT_CODE = 1000;
-static constexpr const char *LINK_DOWN = "The link is down";
-static constexpr const char *CLOSE_REASON_FORM_SERVER = "websocket close from server";
+static constexpr const char* LINK_DOWN = "The link is down";
+static constexpr const char* CLOSE_REASON_FORM_SERVER = "websocket close from server";
 static constexpr const int FUNCTION_PARAM_TWO = 2;
-static constexpr const char *WEBSOCKET_CLIENT_THREAD_RUN = "OS_NET_WSCli";
+static constexpr const char* WEBSOCKET_CLIENT_THREAD_RUN = "OS_NET_WSCli";
 static std::atomic<int> g_clientID(0);
 namespace OHOS::NetStack::WebSocketClient {
 static const lws_retry_bo_t RETRY = {
@@ -58,12 +58,12 @@ WebSocketClient::~WebSocketClient()
     clientContext = nullptr;
 }
 
-ClientContext *WebSocketClient::GetClientContext() const
+ClientContext* WebSocketClient::GetClientContext() const
 {
     return clientContext;
 }
 
-void RunService(WebSocketClient *Client)
+void RunService(WebSocketClient* Client)
 {
     if (Client->GetClientContext()->GetContext() == nullptr) {
         return;
@@ -73,7 +73,7 @@ void RunService(WebSocketClient *Client)
     }
 }
 
-int HttpDummy(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int HttpDummy(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
     int ret = lws_callback_http_dummy(wsi, reason, user, in, len);
     return ret;
@@ -81,37 +81,37 @@ int HttpDummy(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_
 
 struct CallbackDispatcher {
     lws_callback_reasons reason;
-    int (*callback)(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len);
+    int (*callback)(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len);
 };
 
-int LwsCallbackClientAppendHandshakeHeader(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int LwsCallbackClientAppendHandshakeHeader(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
-    WebSocketClient *client = static_cast<WebSocketClient *>(user);
+    WebSocketClient* client = static_cast<WebSocketClient*>(user);
     if (client->GetClientContext() == nullptr) {
         NETSTACK_LOGE("Callback ClientContext is nullptr");
         return -1;
     }
-    NETSTACK_LOGD("ClientId:%{public}d, Lws Callback AppendHandshakeHeader,",
-                  client->GetClientContext()->GetClientId());
-    auto payload = reinterpret_cast<unsigned char **>(in);
+    NETSTACK_LOGD(
+        "ClientId:%{public}d, Lws Callback AppendHandshakeHeader,", client->GetClientContext()->GetClientId());
+    auto payload = reinterpret_cast<unsigned char**>(in);
     if (payload == nullptr || (*payload) == nullptr || len == 0) {
         return -1;
     }
     auto payloadEnd = (*payload) + len;
-    for (const auto &pair : client->GetClientContext()->header) {
+    for (const auto& pair : client->GetClientContext()->header) {
         std::string name = pair.first + NAME_END;
-        if (lws_add_http_header_by_name(wsi, reinterpret_cast<const unsigned char *>(name.c_str()),
-                                        reinterpret_cast<const unsigned char *>(pair.second.c_str()),
-                                        static_cast<int>(strlen(pair.second.c_str())), payload, payloadEnd)) {
+        if (lws_add_http_header_by_name(wsi, reinterpret_cast<const unsigned char*>(name.c_str()),
+                reinterpret_cast<const unsigned char*>(pair.second.c_str()),
+                static_cast<int>(strlen(pair.second.c_str())), payload, payloadEnd)) {
             return -1;
         }
     }
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int LwsCallbackWsPeerInitiatedClose(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int LwsCallbackWsPeerInitiatedClose(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
-    WebSocketClient *client = static_cast<WebSocketClient *>(user);
+    WebSocketClient* client = static_cast<WebSocketClient*>(user);
     if (client->GetClientContext() == nullptr) {
         NETSTACK_LOGE("Lws Callback ClientContext is nullptr");
         return -1;
@@ -122,28 +122,26 @@ int LwsCallbackWsPeerInitiatedClose(lws *wsi, lws_callback_reasons reason, void 
         client->GetClientContext()->Close(LWS_CLOSE_STATUS_NORMAL, "");
         return HttpDummy(wsi, reason, user, in, len);
     }
-    uint16_t closeStatus = ntohs(*reinterpret_cast<uint16_t *>(in));
+    uint16_t closeStatus = ntohs(*reinterpret_cast<uint16_t*>(in));
     std::string closeReason;
-    closeReason.append(reinterpret_cast<char *>(in) + sizeof(uint16_t), len - sizeof(uint16_t));
+    closeReason.append(reinterpret_cast<char*>(in) + sizeof(uint16_t), len - sizeof(uint16_t));
     client->GetClientContext()->Close(static_cast<lws_close_status>(closeStatus), closeReason);
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int LwsCallbackClientWritable(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int LwsCallbackClientWritable(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
-    WebSocketClient *client = static_cast<WebSocketClient *>(user);
+    WebSocketClient* client = static_cast<WebSocketClient*>(user);
     if (client->GetClientContext() == nullptr) {
         NETSTACK_LOGE("Lws Callback ClientContext is nullptr");
         return -1;
     }
-    NETSTACK_LOGD("ClientId:%{public}d,Callback CallbackClientWritable,",
-                  client->GetClientContext()->GetClientId());
+    NETSTACK_LOGD("ClientId:%{public}d,Callback CallbackClientWritable,", client->GetClientContext()->GetClientId());
     if (client->GetClientContext()->IsClosed()) {
-        NETSTACK_LOGD("ClientId:%{public}d,Callback ClientWritable need to close",
-                      client->GetClientContext()->GetClientId());
-        lws_close_reason(
-            wsi, client->GetClientContext()->closeStatus,
-            reinterpret_cast<unsigned char *>(const_cast<char *>(client->GetClientContext()->closeReason.c_str())),
+        NETSTACK_LOGD(
+            "ClientId:%{public}d,Callback ClientWritable need to close", client->GetClientContext()->GetClientId());
+        lws_close_reason(wsi, client->GetClientContext()->closeStatus,
+            reinterpret_cast<unsigned char*>(const_cast<char*>(client->GetClientContext()->closeReason.c_str())),
             strlen(client->GetClientContext()->closeReason.c_str()));
         // here do not emit error, because we close it
         return -1;
@@ -152,7 +150,7 @@ int LwsCallbackClientWritable(lws *wsi, lws_callback_reasons reason, void *user,
     if (sendData.data == nullptr || sendData.length == 0) {
         return HttpDummy(wsi, reason, user, in, len);
     }
-    const char *message = sendData.data;
+    const char* message = sendData.data;
     size_t messageLen = sendData.length;
     auto buffer = std::make_unique<unsigned char[]>(LWS_PRE + messageLen);
     if (buffer == nullptr) {
@@ -165,16 +163,16 @@ int LwsCallbackClientWritable(lws *wsi, lws_callback_reasons reason, void *user,
     free(sendData.data);
     int bytesSent = lws_write(wsi, buffer.get() + LWS_PRE, messageLen, sendData.protocol);
     NETSTACK_LOGD("ClientId:%{public}d,Client Writable send data length = %{public}d",
-                  client->GetClientContext()->GetClientId(), bytesSent);
+        client->GetClientContext()->GetClientId(), bytesSent);
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int LwsCallbackClientConnectionError(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int LwsCallbackClientConnectionError(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
-    WebSocketClient *client = static_cast<WebSocketClient *>(user);
+    WebSocketClient* client = static_cast<WebSocketClient*>(user);
     NETSTACK_LOGE("ClientId:%{public}d,Callback ClientConnectionError", client->GetClientContext()->GetClientId());
     std::string buf;
-    char *data = static_cast<char *>(in);
+    char* data = static_cast<char*>(in);
     buf.assign(data, len);
     ErrorResult errorResult;
     errorResult.errorCode = WebSocketErrorCode::WEBSOCKET_CONNECTION_ERROR;
@@ -183,18 +181,18 @@ int LwsCallbackClientConnectionError(lws *wsi, lws_callback_reasons reason, void
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int LwsCallbackClientReceive(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int LwsCallbackClientReceive(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
-    WebSocketClient *client = static_cast<WebSocketClient *>(user);
+    WebSocketClient* client = static_cast<WebSocketClient*>(user);
     NETSTACK_LOGD("ClientId:%{public}d,Callback ClientReceive", client->GetClientContext()->GetClientId());
     std::string buf;
-    char *data = static_cast<char *>(in);
+    char* data = static_cast<char*>(in);
     buf.assign(data, len);
     client->onMessageCallback_(client, data, len);
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-std::vector<std::string> Split(const std::string &str, const std::string &sep, size_t size)
+std::vector<std::string> Split(const std::string& str, const std::string& sep, size_t size)
 {
     std::string s = str;
     std::vector<std::string> res;
@@ -214,17 +212,17 @@ std::vector<std::string> Split(const std::string &str, const std::string &sep, s
     return res;
 }
 
-int LwsCallbackClientFilterPreEstablish(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int LwsCallbackClientFilterPreEstablish(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
-    WebSocketClient *client = static_cast<WebSocketClient *>(user);
+    WebSocketClient* client = static_cast<WebSocketClient*>(user);
     if (client->GetClientContext() == nullptr) {
         NETSTACK_LOGE("Callback ClientContext is nullptr");
         return -1;
     }
     client->GetClientContext()->openStatus = lws_http_client_http_response(wsi);
     NETSTACK_LOGD("ClientId:%{public}d, libwebsockets Callback ClientFilterPreEstablish openStatus = %{public}d",
-                  client->GetClientContext()->GetClientId(), client->GetClientContext()->openStatus);
-    char statusLine[MAX_HDR_LENGTH] = {0};
+        client->GetClientContext()->GetClientId(), client->GetClientContext()->openStatus);
+    char statusLine[MAX_HDR_LENGTH] = { 0 };
     if (lws_hdr_copy(wsi, statusLine, MAX_HDR_LENGTH, WSI_TOKEN_HTTP) < 0 || strlen(statusLine) == 0) {
         return HttpDummy(wsi, reason, user, in, len);
     }
@@ -235,9 +233,9 @@ int LwsCallbackClientFilterPreEstablish(lws *wsi, lws_callback_reasons reason, v
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int LwsCallbackClientEstablished(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int LwsCallbackClientEstablished(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
-    WebSocketClient *client = static_cast<WebSocketClient *>(user);
+    WebSocketClient* client = static_cast<WebSocketClient*>(user);
     if (client->GetClientContext() == nullptr) {
         NETSTACK_LOGE("libwebsockets Callback ClientContext is nullptr");
         return -1;
@@ -251,16 +249,16 @@ int LwsCallbackClientEstablished(lws *wsi, lws_callback_reasons reason, void *us
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int LwsCallbackClientClosed(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int LwsCallbackClientClosed(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
-    WebSocketClient *client = static_cast<WebSocketClient *>(user);
+    WebSocketClient* client = static_cast<WebSocketClient*>(user);
     if (client->GetClientContext() == nullptr) {
         NETSTACK_LOGE("Callback ClientContext is nullptr");
         return -1;
     }
     NETSTACK_LOGI("ClientId:%{public}d,Callback ClientClosed", client->GetClientContext()->GetClientId());
     std::string buf;
-    char *data = static_cast<char *>(in);
+    char* data = static_cast<char*>(in);
     buf.assign(data, len);
     CloseResult closeResult;
     closeResult.code = CLOSE_RESULT_FROM_SERVER_CODE;
@@ -273,9 +271,9 @@ int LwsCallbackClientClosed(lws *wsi, lws_callback_reasons reason, void *user, v
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int LwsCallbackWsiDestroy(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int LwsCallbackWsiDestroy(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
-    WebSocketClient *client = static_cast<WebSocketClient *>(user);
+    WebSocketClient* client = static_cast<WebSocketClient*>(user);
     if (client->GetClientContext() == nullptr) {
         NETSTACK_LOGE("Callback ClientContext is nullptr");
         return -1;
@@ -284,38 +282,38 @@ int LwsCallbackWsiDestroy(lws *wsi, lws_callback_reasons reason, void *user, voi
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int LwsCallbackProtocolDestroy(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int LwsCallbackProtocolDestroy(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
     NETSTACK_LOGI("Lws Callback ProtocolDestroy");
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-int LwsCallback(lws *wsi, lws_callback_reasons reason, void *user, void *in, size_t len)
+int LwsCallback(lws* wsi, lws_callback_reasons reason, void* user, void* in, size_t len)
 {
     constexpr CallbackDispatcher dispatchers[] = {
-        {LWS_CALLBACK_CLIENT_APPEND_HANDSHAKE_HEADER, LwsCallbackClientAppendHandshakeHeader},
-        {LWS_CALLBACK_WS_PEER_INITIATED_CLOSE, LwsCallbackWsPeerInitiatedClose},
-        {LWS_CALLBACK_CLIENT_WRITEABLE, LwsCallbackClientWritable},
-        {LWS_CALLBACK_CLIENT_CONNECTION_ERROR, LwsCallbackClientConnectionError},
-        {LWS_CALLBACK_CLIENT_RECEIVE, LwsCallbackClientReceive},
-        {LWS_CALLBACK_CLIENT_FILTER_PRE_ESTABLISH, LwsCallbackClientFilterPreEstablish},
-        {LWS_CALLBACK_CLIENT_ESTABLISHED, LwsCallbackClientEstablished},
-        {LWS_CALLBACK_CLIENT_CLOSED, LwsCallbackClientClosed},
-        {LWS_CALLBACK_WSI_DESTROY, LwsCallbackWsiDestroy},
-        {LWS_CALLBACK_PROTOCOL_DESTROY, LwsCallbackProtocolDestroy},
+        { LWS_CALLBACK_CLIENT_APPEND_HANDSHAKE_HEADER, LwsCallbackClientAppendHandshakeHeader },
+        { LWS_CALLBACK_WS_PEER_INITIATED_CLOSE, LwsCallbackWsPeerInitiatedClose },
+        { LWS_CALLBACK_CLIENT_WRITEABLE, LwsCallbackClientWritable },
+        { LWS_CALLBACK_CLIENT_CONNECTION_ERROR, LwsCallbackClientConnectionError },
+        { LWS_CALLBACK_CLIENT_RECEIVE, LwsCallbackClientReceive },
+        { LWS_CALLBACK_CLIENT_FILTER_PRE_ESTABLISH, LwsCallbackClientFilterPreEstablish },
+        { LWS_CALLBACK_CLIENT_ESTABLISHED, LwsCallbackClientEstablished },
+        { LWS_CALLBACK_CLIENT_CLOSED, LwsCallbackClientClosed },
+        { LWS_CALLBACK_WSI_DESTROY, LwsCallbackWsiDestroy },
+        { LWS_CALLBACK_PROTOCOL_DESTROY, LwsCallbackProtocolDestroy },
     };
     auto it = std::find_if(std::begin(dispatchers), std::end(dispatchers),
-        [&reason](const CallbackDispatcher &dispatcher) { return dispatcher.reason == reason; });
+        [&reason](const CallbackDispatcher& dispatcher) { return dispatcher.reason == reason; });
     if (it != std::end(dispatchers)) {
         return it->callback(wsi, reason, user, in, len);
     }
     return HttpDummy(wsi, reason, user, in, len);
 }
 
-static struct lws_protocols protocols[] = {{"lws-minimal-client1", LwsCallback, 0, 0, 0, NULL, 0},
-                                           LWS_PROTOCOL_LIST_TERM};
+static struct lws_protocols protocols[] = { { "lws-minimal-client1", LwsCallback, 0, 0, 0, NULL, 0 },
+    LWS_PROTOCOL_LIST_TERM };
 
-static void FillContextInfo(lws_context_creation_info &info)
+static void FillContextInfo(lws_context_creation_info& info)
 {
     info.options = LWS_SERVER_OPTION_DO_SSL_GLOBAL_INIT;
     info.port = CONTEXT_PORT_NO_LISTEN;
@@ -323,16 +321,16 @@ static void FillContextInfo(lws_context_creation_info &info)
     info.fd_limit_per_thread = FD_LIMIT_PER_THREAD;
 }
 
-bool ParseUrl(const std::string url, char *prefix, char *address, char *path, int *port)
+bool ParseUrl(const std::string url, char* prefix, char* address, char* path, int* port)
 {
-    char uri[MAX_URI_LENGTH] = {0};
+    char uri[MAX_URI_LENGTH] = { 0 };
     if (strcpy_s(uri, MAX_URI_LENGTH, url.c_str()) < 0) {
         NETSTACK_LOGE("strcpy_s failed");
         return false;
     }
-    const char *tempPrefix = nullptr;
-    const char *tempAddress = nullptr;
-    const char *tempPath = nullptr;
+    const char* tempPrefix = nullptr;
+    const char* tempAddress = nullptr;
+    const char* tempPath = nullptr;
     (void)lws_parse_uri(uri, &tempPrefix, &tempAddress, port, &tempPath);
     if (strcpy_s(prefix, MAX_URI_LENGTH, tempPrefix) < 0) {
         NETSTACK_LOGE("strcpy_s failed");
@@ -349,12 +347,12 @@ bool ParseUrl(const std::string url, char *prefix, char *address, char *path, in
     return true;
 }
 
-int CreatConnectInfo(const std::string url, lws_context *lwsContext, WebSocketClient *client)
+int CreatConnectInfo(const std::string url, lws_context* lwsContext, WebSocketClient* client)
 {
     lws_client_connect_info connectInfo = {};
-    char prefix[MAX_URI_LENGTH] = {0};
-    char address[MAX_URI_LENGTH] = {0};
-    char pathWithoutStart[MAX_URI_LENGTH] = {0};
+    char prefix[MAX_URI_LENGTH] = { 0 };
+    char address[MAX_URI_LENGTH] = { 0 };
+    char pathWithoutStart[MAX_URI_LENGTH] = { 0 };
     int port = 0;
     if (!ParseUrl(url, prefix, address, pathWithoutStart, &port)) {
         return WebSocketErrorCode::WEBSOCKET_CONNECTION_PARSEURL_ERROR;
@@ -374,7 +372,7 @@ int CreatConnectInfo(const std::string url, lws_context *lwsContext, WebSocketCl
         connectInfo.ssl_connection =
             LCCSCF_USE_SSL | LCCSCF_SKIP_SERVER_CERT_HOSTNAME_CHECK | LCCSCF_ALLOW_INSECURE | LCCSCF_ALLOW_SELFSIGNED;
     }
-    lws *wsi = nullptr;
+    lws* wsi = nullptr;
     connectInfo.pwsi = &wsi;
     connectInfo.userdata = client;
     if (lws_client_connect_via_info(&connectInfo) == nullptr) {
@@ -391,15 +389,15 @@ int WebSocketClient::Connect(std::string url, struct OpenOptions options)
         if (options.headers.size() > MAX_HEADER_LENGTH) {
             return WebSocketErrorCode::WEBSOCKET_ERROR_NO_HEADR_EXCEEDS;
         }
-        for (const auto &item : options.headers) {
-            const std::string &key = item.first;
-            const std::string &value = item.second;
+        for (const auto& item : options.headers) {
+            const std::string& key = item.first;
+            const std::string& value = item.second;
             this->GetClientContext()->header[key] = value;
         }
     }
     lws_context_creation_info info = {};
     FillContextInfo(info);
-    lws_context *lwsContext = lws_create_context(&info);
+    lws_context* lwsContext = lws_create_context(&info);
     if (lwsContext == nullptr) {
         return WebSocketErrorCode::WEBSOCKET_CONNECTION_NO_MEMOERY;
     }
@@ -421,7 +419,7 @@ int WebSocketClient::Connect(std::string url, struct OpenOptions options)
     return WebSocketErrorCode::WEBSOCKET_NONE_ERR;
 }
 
-int WebSocketClient::Send(char *data, size_t length)
+int WebSocketClient::Send(char* data, size_t length)
 {
     if (data == nullptr) {
         return WebSocketErrorCode::WEBSOCKET_SEND_DATA_NULL;
@@ -437,7 +435,7 @@ int WebSocketClient::Send(char *data, size_t length)
     }
 
     lws_write_protocol protocol = (strlen(data) == length) ? LWS_WRITE_TEXT : LWS_WRITE_BINARY;
-    auto dataCopy = reinterpret_cast<char *>(malloc(length));
+    auto dataCopy = reinterpret_cast<char*>(malloc(length));
     if (dataCopy == nullptr) {
         NETSTACK_LOGE("webSocketClient malloc error");
         return WEBSOCKET_SEND_NO_MEMOERY_ERROR;
@@ -467,8 +465,8 @@ int WebSocketClient::Close(CloseOption options)
     return WebSocketErrorCode::WEBSOCKET_NONE_ERR;
 }
 
-int WebSocketClient::Registcallback(OnOpenCallback onOpen, OnMessageCallback onMessage, OnErrorCallback onError,
-                                    OnCloseCallback onClose)
+int WebSocketClient::Registcallback(
+    OnOpenCallback onOpen, OnMessageCallback onMessage, OnErrorCallback onError, OnCloseCallback onClose)
 {
     onMessageCallback_ = onMessage;
     onCloseCallback_ = onClose;

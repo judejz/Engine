@@ -17,15 +17,15 @@
 
 namespace OHOS {
 namespace ImagePlugin {
-HWE_ReturnVal HWE_InitMemoryManager(HWE_HANDLE *memoryHandle,
-    const int32_t *outHandle, HWE_MallocCallback mallocFunc, HWE_FreeCallback freeFunc)
+HWE_ReturnVal HWE_InitMemoryManager(
+    HWE_HANDLE* memoryHandle, const int32_t* outHandle, HWE_MallocCallback mallocFunc, HWE_FreeCallback freeFunc)
 {
     int32_t ret;
     if (!memoryHandle) {
         HWE_LOGE("Init memoryInfoArray memoryHandle is nullptr.");
         return HWE_RET_FAILED;
     }
-    MemoryManager *memoryManager = static_cast<MemoryManager *>(HWE_Malloc(sizeof(MemoryManager)));
+    MemoryManager* memoryManager = static_cast<MemoryManager*>(HWE_Malloc(sizeof(MemoryManager)));
     HWE_RETURN_IF_NULL(memoryManager, "memoryManager malloc failed!");
     *memoryHandle = memoryManager;
 
@@ -55,7 +55,7 @@ HWE_ReturnVal HWE_InitMemoryManager(HWE_HANDLE *memoryHandle,
 HWE_ReturnVal HWE_FreeMemory(HWE_HANDLE memoryHandle)
 {
     HWE_RETURN_IF_NULL(memoryHandle, "memoryHandle is nullptr!");
-    MemoryManager *memoryManager = static_cast<MemoryManager *>(memoryHandle);
+    MemoryManager* memoryManager = static_cast<MemoryManager*>(memoryHandle);
     uint64_t i;
     int32_t ret;
     for (i = 0; i < memoryManager->usedCount; i++) {
@@ -101,14 +101,14 @@ void* HWE_MemAlloc(HWE_HANDLE memoryHandle, size_t size)
         HWE_LOGE("Alloc size is zero");
         return nullptr;
     }
-    MemoryManager *memoryManager = static_cast<MemoryManager *>(memoryHandle);
+    MemoryManager* memoryManager = static_cast<MemoryManager*>(memoryHandle);
     HWE_PthreadMutexLock(&memoryManager->mutex);
     if (memoryManager->usedCount >= memoryManager->maxMemoryNumber) {
         HWE_LOGE("Don't enough memory[max:%d, used:%d]!", memoryManager->maxMemoryNumber, memoryManager->usedCount);
         HWE_PthreadMutexUnLock(&memoryManager->mutex);
         return nullptr;
     }
-    void *p = nullptr;
+    void* p = nullptr;
 
     if (memoryManager->outHandle && memoryManager->mallocCallback) {
         p = memoryManager->mallocCallback(memoryManager->outHandle, size);

@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include <gtest/gtest.h>
 #define private public
 #include <fstream>
@@ -51,8 +51,8 @@ HWTEST_F(ImageReceiverTest, ImageReceiver001, TestSize.Level3)
     opts.size.width = RECEIVER_TEST_WIDTH;
     opts.size.height = RECEIVER_TEST_HEIGHT;
     opts.editable = true;
-    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
     OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1 = imageReceiver->ReadLastImage();
     int fd = open("/data/receiver/Receiver_buffer7.jpg", O_RDWR | O_CREAT, S_IRUSR | S_IWUSR);
@@ -74,8 +74,8 @@ HWTEST_F(ImageReceiverTest, ImageReceiver002, TestSize.Level3)
     opts.size.width = RECEIVER_TEST_WIDTH;
     opts.size.height = RECEIVER_TEST_HEIGHT;
     opts.editable = true;
-    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
     OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1 = nullptr;
     ASSERT_EQ(surfaceBuffer1, nullptr);
@@ -98,8 +98,8 @@ HWTEST_F(ImageReceiverTest, ImageReceiver003, TestSize.Level3)
     opts.size.width = RECEIVER_TEST_WIDTH;
     opts.size.height = RECEIVER_TEST_HEIGHT;
     opts.editable = true;
-    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
     OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1 = nullptr;
     ASSERT_EQ(surfaceBuffer1, nullptr);
@@ -121,8 +121,8 @@ HWTEST_F(ImageReceiverTest, ImageReceiver004, TestSize.Level3)
     opts.size.width = RECEIVER_TEST_WIDTH;
     opts.size.height = RECEIVER_TEST_HEIGHT;
     opts.editable = true;
-    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
     int fd = open("/data/receiver/Receiver_buffer7.jpg", O_RDWR | O_CREAT, S_IRUSR | S_IWUSR);
     ASSERT_NE(fd, 0);
@@ -143,8 +143,8 @@ HWTEST_F(ImageReceiverTest, ImageReceiver005, TestSize.Level3)
     opts.size.width = RECEIVER_TEST_WIDTH;
     opts.size.height = RECEIVER_TEST_HEIGHT;
     opts.editable = true;
-    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
     int fd = -1;
     int32_t res = imageReceiver->SaveBufferAsImage(fd, opts);
@@ -164,8 +164,8 @@ HWTEST_F(ImageReceiverTest, ImageReceiver006, TestSize.Level3)
     opts.size.width = RECEIVER_TEST_WIDTH;
     opts.size.height = RECEIVER_TEST_HEIGHT;
     opts.editable = true;
-    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
     OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1 = imageReceiver->ReadLastImage();
     imageReceiver->ReleaseBuffer(surfaceBuffer1);
@@ -185,8 +185,8 @@ HWTEST_F(ImageReceiverTest, ImageReceiver007, TestSize.Level3)
     opts.size.width = RECEIVER_TEST_WIDTH;
     opts.size.height = RECEIVER_TEST_HEIGHT;
     opts.editable = true;
-    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
     OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1 = nullptr;
     imageReceiver->ReleaseBuffer(surfaceBuffer1);
@@ -206,8 +206,8 @@ HWTEST_F(ImageReceiverTest, ImageReceiver008, TestSize.Level3)
     opts.size.width = RECEIVER_TEST_WIDTH;
     opts.size.height = RECEIVER_TEST_HEIGHT;
     opts.editable = true;
-    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
     ASSERT_NE(imageReceiver->iraContext_, nullptr);
     auto listenerConsumerSurface = imageReceiver->iraContext_->GetReceiverBufferConsumer();
@@ -223,14 +223,15 @@ HWTEST_F(ImageReceiverTest, ImageReceiver008, TestSize.Level3)
  * @tc.desc: test OnBufferAvailable
  * @tc.type: FUNC
  */
-HWTEST_F(ImageReceiverTest, ImageReceiver009, TestSize.Level3) {
+HWTEST_F(ImageReceiverTest, ImageReceiver009, TestSize.Level3)
+{
     GTEST_LOG_(INFO) << "ImageReceiverTest: ImageReceiver009 start";
     InitializationOptions opts;
     opts.size.width = RECEIVER_TEST_WIDTH;
     opts.size.height = RECEIVER_TEST_HEIGHT;
     opts.editable = true;
-    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
     sptr<ImageReceiverSurfaceListener> listener = new ImageReceiverSurfaceListener();
     listener->ir_ = imageReceiver;
@@ -243,7 +244,8 @@ HWTEST_F(ImageReceiverTest, ImageReceiver009, TestSize.Level3) {
  * @tc.desc: test CreateImageReceiverContext
  * @tc.type: FUNC
  */
-HWTEST_F(ImageReceiverTest, ImageReceiver0010, TestSize.Level3) {
+HWTEST_F(ImageReceiverTest, ImageReceiver0010, TestSize.Level3)
+{
     GTEST_LOG_(INFO) << "ImageReceiverTest: ImageReceiver0010 start";
     std::shared_ptr<ImageReceiver> iva = std::make_shared<ImageReceiver>();
     iva->iraContext_ = ImageReceiverContext::CreateImageReceiverContext();
@@ -259,8 +261,8 @@ HWTEST_F(ImageReceiverTest, ImageReceiver0011, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageReceiverTest: ImageReceiver0011 start";
     std::shared_ptr<ImageReceiver> imageReceiver;
-    imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
     GTEST_LOG_(INFO) << "ImageReceiverTest: ImageReceiver0011 end";
 }
@@ -274,8 +276,8 @@ HWTEST_F(ImageReceiverTest, ImageReceiver0012, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageReceiverTest: ImageReceiver0012 start";
     std::shared_ptr<ImageReceiver> imageReceiver;
-    imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     OHOS::sptr<OHOS::SurfaceBuffer> surfacebuffer = imageReceiver->ReadNextImage();
     ASSERT_EQ(surfacebuffer, nullptr);
     GTEST_LOG_(INFO) << "ImageReceiverTest: ImageReceiver0012 end";
@@ -290,8 +292,8 @@ HWTEST_F(ImageReceiverTest, ImageReceiver0013, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageReceiverTest: ImageReceiver0013 start";
     std::shared_ptr<ImageReceiver> imageReceiver;
-    imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     OHOS::sptr<OHOS::SurfaceBuffer> surfacebuffer = imageReceiver->ReadLastImage();
     ASSERT_EQ(surfacebuffer, nullptr);
     GTEST_LOG_(INFO) << "ImageReceiverTest: ImageReceiver0013 end";
@@ -309,8 +311,8 @@ HWTEST_F(ImageReceiverTest, ImageReceiver0014, TestSize.Level3)
     opts.size.width = RECEIVER_TEST_WIDTH;
     opts.size.height = RECEIVER_TEST_HEIGHT;
     opts.editable = true;
-    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
     ASSERT_NE(imageReceiver->iraContext_, nullptr);
     auto listenerConsumerSurface = imageReceiver->iraContext_->GetReceiverBufferConsumer();
@@ -332,8 +334,8 @@ HWTEST_F(ImageReceiverTest, ImageReceiver0015, TestSize.Level3)
     opts.size.width = RECEIVER_TEST_WIDTH;
     opts.size.height = RECEIVER_TEST_HEIGHT;
     opts.editable = true;
-    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    std::shared_ptr<ImageReceiver> imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     ASSERT_NE(imageReceiver, nullptr);
     OHOS::sptr<OHOS::SurfaceBuffer> surfaceBuffer1 = imageReceiver->ReadLastImage();
     imageReceiver->iraContext_ = nullptr;
@@ -375,8 +377,8 @@ HWTEST_F(ImageReceiverTest, GetBufferProcessorTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageReceiverTest: GetBufferProcessorTest001 start";
     std::shared_ptr<ImageReceiver> imageReceiver;
-    imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     std::shared_ptr<IBufferProcessor> surfacebuffer = imageReceiver->GetBufferProcessor();
     ASSERT_EQ(surfacebuffer, imageReceiver->bufferProcessor_);
     ASSERT_NE(nullptr, imageReceiver->bufferProcessor_);
@@ -394,8 +396,8 @@ HWTEST_F(ImageReceiverTest, NextNativeImageTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageReceiverTest: NextNativeImageTest001 start";
     std::shared_ptr<ImageReceiver> imageReceiver;
-    imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     std::shared_ptr<NativeImage> surfacebuffer = imageReceiver->NextNativeImage();
     ASSERT_EQ(surfacebuffer, nullptr);
     GTEST_LOG_(INFO) << "ImageReceiverTest: NextNativeImageTest001 end";
@@ -410,8 +412,8 @@ HWTEST_F(ImageReceiverTest, LastNativeImageTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageReceiverTest: LastNativeImageTest001 start";
     std::shared_ptr<ImageReceiver> imageReceiver;
-    imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     std::shared_ptr<NativeImage> surfacebuffer = imageReceiver->LastNativeImage();
     ASSERT_EQ(surfacebuffer, nullptr);
     GTEST_LOG_(INFO) << "ImageReceiverTest: LastNativeImageTest001 end";
@@ -451,8 +453,8 @@ HWTEST_F(ImageReceiverTest, getSurfaceByIdTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageReceiverTest: getSurfaceByIdTest001 start";
     std::shared_ptr<ImageReceiver> imageReceiver;
-    imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     std::string id;
     auto surfacebuffer = imageReceiver->getSurfaceById(id);
     ASSERT_EQ(surfacebuffer, nullptr);
@@ -468,10 +470,10 @@ HWTEST_F(ImageReceiverTest, ReleaseReceiverTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageReceiverTest: ReleaseReceiverTest001 start";
     std::shared_ptr<ImageReceiver> imageReceiver;
-    imageReceiver = ImageReceiver::CreateImageReceiver(RECEIVER_TEST_WIDTH,
-        RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
+    imageReceiver = ImageReceiver::CreateImageReceiver(
+        RECEIVER_TEST_WIDTH, RECEIVER_TEST_HEIGHT, RECEIVER_TEST_FORMAT, RECEIVER_TEST_CAPACITY);
     imageReceiver->ReleaseReceiver();
     GTEST_LOG_(INFO) << "ImageReceiverTest: ReleaseReceiverTest001 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

@@ -97,8 +97,8 @@ public:
     RefPtr<SelectPattern> selectPattern_;
 
 protected:
-    static RefPtr<FrameNode> SelectPropertyConfig(SelectModelNG instance, const std::vector<SelectParam>& value,
-        const TestProperty& test);
+    static RefPtr<FrameNode> SelectPropertyConfig(
+        SelectModelNG instance, const std::vector<SelectParam>& value, const TestProperty& test);
 };
 
 void SelectControlSizeNg::SetUpTestCase()
@@ -131,8 +131,8 @@ void SelectControlSizeNg::TearDown()
     selectPattern_ = nullptr;
 }
 
-RefPtr<FrameNode> SelectControlSizeNg::SelectPropertyConfig(SelectModelNG instance,
-    const std::vector<SelectParam>& value, const TestProperty& test)
+RefPtr<FrameNode> SelectControlSizeNg::SelectPropertyConfig(
+    SelectModelNG instance, const std::vector<SelectParam>& value, const TestProperty& test)
 {
     if (test.FontSize.has_value()) {
         instance.SetFontSize(test.FontSize.value());

@@ -19,9 +19,7 @@
 namespace DistributedDB {
 constexpr static int MAX_REF_COUNT = 1024;
 
-RefObject::AutoLock::AutoLock(const RefObject *obj, bool unlocked)
-    : refObj_(obj),
-      isLocked_(false)
+RefObject::AutoLock::AutoLock(const RefObject* obj, bool unlocked) : refObj_(obj), isLocked_(false)
 {
     if (refObj_ != nullptr) {
         if (unlocked) {
@@ -66,10 +64,7 @@ RefObject::AutoLock::~AutoLock()
     }
 }
 
-RefObject::RefObject()
-    : refCount_(1),
-      isKilled_(false)
-{}
+RefObject::RefObject() : refCount_(1), isKilled_(false) {}
 
 RefObject::~RefObject()
 {
@@ -79,7 +74,7 @@ RefObject::~RefObject()
     }
 }
 
-void RefObject::OnLastRef(const std::function<void(void)> &callback) const
+void RefObject::OnLastRef(const std::function<void(void)>& callback) const
 {
     if (onLast_) {
         std::string tag = GetObjectTag();
@@ -89,7 +84,7 @@ void RefObject::OnLastRef(const std::function<void(void)> &callback) const
     onLast_ = callback;
 }
 
-void RefObject::OnKill(const std::function<void(void)> &callback)
+void RefObject::OnKill(const std::function<void(void)>& callback)
 {
     if (onKill_) {
         std::string tag = GetObjectTag();
@@ -125,8 +120,7 @@ void RefObject::UnlockObj() const
     objLock_.unlock();
 }
 
-bool RefObject::WaitLockedUntil(std::condition_variable &cv,
-    const std::function<bool(void)> &condition, int seconds)
+bool RefObject::WaitLockedUntil(std::condition_variable& cv, const std::function<bool(void)>& condition, int seconds)
 {
     // Enter with lock held.
     if (!condition) {
@@ -153,7 +147,7 @@ bool RefObject::WaitLockedUntil(std::condition_variable &cv,
     return waitOk;
 }
 
-void RefObject::IncObjRef(const RefObject *obj)
+void RefObject::IncObjRef(const RefObject* obj)
 {
     if (obj == nullptr) {
         return;
@@ -165,7 +159,7 @@ void RefObject::IncObjRef(const RefObject *obj)
     }
 }
 
-void RefObject::DecObjRef(const RefObject *obj)
+void RefObject::DecObjRef(const RefObject* obj)
 {
     if (obj == nullptr) {
         return;
@@ -184,7 +178,7 @@ void RefObject::DecObjRef(const RefObject *obj)
     }
 }
 
-void RefObject::KillAndDecObjRef(RefObject *obj)
+void RefObject::KillAndDecObjRef(RefObject* obj)
 {
     if (obj == nullptr) {
         return;

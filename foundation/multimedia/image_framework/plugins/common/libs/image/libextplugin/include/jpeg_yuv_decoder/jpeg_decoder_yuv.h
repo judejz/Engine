@@ -56,9 +56,9 @@ enum JpegYuvDecodeError {
 struct JpegDecoderYuvParameter {
     uint32_t jpgwidth_ = 0;
     uint32_t jpgheight_ = 0;
-    const uint8_t *jpegBuffer_ = nullptr;
+    const uint8_t* jpegBuffer_ = nullptr;
     uint32_t jpegBufferSize_ = 0;
-    uint8_t *yuvBuffer_ = nullptr;
+    uint8_t* yuvBuffer_ = nullptr;
     uint32_t yuvBufferSize_ = 0;
     JpegYuvFmt outfmt_ = JpegYuvFmt::OutFmt_YU12;
     uint32_t outwidth_ = 0;
@@ -71,22 +71,22 @@ struct JpegScaleFactor {
 };
 
 typedef int (*FUNC_I444ToI420)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_u, int src_stride_u,
-    const uint8_t* src_v, int src_stride_v, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_u,
-    int dst_stride_u, uint8_t* dst_v, int dst_stride_v, int width, int height);
+    const uint8_t* src_v, int src_stride_v, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_u, int dst_stride_u,
+    uint8_t* dst_v, int dst_stride_v, int width, int height);
 typedef int (*FUNC_I444ToNV21)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_u, int src_stride_u,
-    const uint8_t* src_v, int src_stride_v, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_vu,
-    int dst_stride_vu, int width, int height);
+    const uint8_t* src_v, int src_stride_v, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_vu, int dst_stride_vu,
+    int width, int height);
 typedef int (*FUNC_I422ToI420)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_u, int src_stride_u,
-    const uint8_t* src_v, int src_stride_v, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_u,
-    int dst_stride_u, uint8_t* dst_v, int dst_stride_v, int width, int height);
+    const uint8_t* src_v, int src_stride_v, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_u, int dst_stride_u,
+    uint8_t* dst_v, int dst_stride_v, int width, int height);
 typedef int (*FUNC_I422ToNV21)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_u, int src_stride_u,
-    const uint8_t* src_v, int src_stride_v, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_vu,
-    int dst_stride_vu, int width, int height);
+    const uint8_t* src_v, int src_stride_v, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_vu, int dst_stride_vu,
+    int width, int height);
 typedef int (*FUNC_I420ToNV21)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_u, int src_stride_u,
-    const uint8_t* src_v, int src_stride_v, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_vu,
-    int dst_stride_vu, int width, int height);
-typedef int (*FUNC_I400ToI420)(const uint8_t* src_y, int src_stride_y, uint8_t* dst_y, int dst_stride_y,
-    uint8_t* dst_u, int dst_stride_u, uint8_t* dst_v, int dst_stride_v, int width, int height);
+    const uint8_t* src_v, int src_stride_v, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_vu, int dst_stride_vu,
+    int width, int height);
+typedef int (*FUNC_I400ToI420)(const uint8_t* src_y, int src_stride_y, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_u,
+    int dst_stride_u, uint8_t* dst_v, int dst_stride_v, int width, int height);
 
 struct LibYuvConvertFuncs {
     FUNC_I444ToI420 I444ToI420 = nullptr;
@@ -102,22 +102,26 @@ public:
     JpegDecoderYuv();
     static bool LoadLibYuv();
     static void UnloadLibYuv();
-    static LibYuvConvertFuncs& GetLibyuvConverter() { return libyuvFuncs_; }
-    int DoDecode(DecodeContext &context, JpegDecoderYuvParameter &decodeParameter);
-    static bool GetScaledSize(uint32_t jpgwidth, uint32_t jpgheight, int32_t &width, int32_t &height);
+    static LibYuvConvertFuncs& GetLibyuvConverter()
+    {
+        return libyuvFuncs_;
+    }
+    int DoDecode(DecodeContext& context, JpegDecoderYuvParameter& decodeParameter);
+    static bool GetScaledSize(uint32_t jpgwidth, uint32_t jpgheight, int32_t& width, int32_t& height);
     static uint32_t GetYuvOutSize(uint32_t width, uint32_t height);
 
 protected:
-    static void InitPlaneOutInfoTo420(uint32_t width, uint32_t height, YuvPlaneInfo &info);
-    static void InitPlaneOutInfoTo420NV(uint32_t width, uint32_t height, YuvPlaneInfo &info);
+    static void InitPlaneOutInfoTo420(uint32_t width, uint32_t height, YuvPlaneInfo& info);
+    static void InitPlaneOutInfoTo420NV(uint32_t width, uint32_t height, YuvPlaneInfo& info);
     static void FillJpgOutYuvInfo(YuvPlaneInfo& info, uint32_t width, uint32_t height, uint8_t* data, int samp);
     static uint32_t Get420OutPlaneWidth(YuvComponentIndex com, int imageWidth);
     static uint32_t Get420OutPlaneHeight(YuvComponentIndex com, int imageHeight);
     static uint32_t Get420OutPlaneSize(YuvComponentIndex com, int imageWidth, int imageHeight);
     static uint32_t GetJpegDecompressedYuvSize(uint32_t width, uint32_t height, int subsample);
-    static void InitYuvDataOutInfoTo420(uint32_t width, uint32_t height, OHOS::Media::YUVDataInfo &info, JpegYuvFmt fmt);
-    static void InitYuvDataOutInfoTo420NV(uint32_t width, uint32_t height, OHOS::Media::YUVDataInfo &info);
-    static void InitYuvDataOutInfo(uint32_t width, uint32_t height, OHOS::Media::YUVDataInfo &info);
+    static void InitYuvDataOutInfoTo420(
+        uint32_t width, uint32_t height, OHOS::Media::YUVDataInfo& info, JpegYuvFmt fmt);
+    static void InitYuvDataOutInfoTo420NV(uint32_t width, uint32_t height, OHOS::Media::YUVDataInfo& info);
+    static void InitYuvDataOutInfo(uint32_t width, uint32_t height, OHOS::Media::YUVDataInfo& info);
     static bool IsYU12YV12Format(JpegYuvFmt fmt);
     static tjscalingfactor GetScaledFactor(uint32_t jpgwidth, uint32_t jpgheight, uint32_t width, uint32_t height);
     static void JpegCalculateOutputSize(uint32_t jpgwidth, uint32_t jpgheight, uint32_t& width, uint32_t& height);
@@ -125,11 +129,11 @@ protected:
     bool IsOutSizeValid(uint32_t outwidth, uint32_t outheight);
     bool CanFastDecodeFrom420to420(uint32_t width, uint32_t height, uint32_t jpgYuvSizeOut, int subsamp);
     int DecodeHeader(tjhandle dehandle, int& retSubsamp);
-    int DoDecodeToYuvPlane(DecodeContext &context, tjhandle dehandle, uint32_t outw, uint32_t outh);
-    int DecodeFrom420To420(DecodeContext &context, tjhandle dehandle, uint32_t width, uint32_t height);
-    bool ValidateParameter(YuvPlaneInfo &srcPlaneInfo, ConverterPair &converter);
-    int ConvertFrom4xx(YuvPlaneInfo &srcPlaneInfo, ConverterPair &converter);
-    int ConvertFromGray(YuvPlaneInfo &srcPlaneInfo);
+    int DoDecodeToYuvPlane(DecodeContext& context, tjhandle dehandle, uint32_t outw, uint32_t outh);
+    int DecodeFrom420To420(DecodeContext& context, tjhandle dehandle, uint32_t width, uint32_t height);
+    bool ValidateParameter(YuvPlaneInfo& srcPlaneInfo, ConverterPair& converter);
+    int ConvertFrom4xx(YuvPlaneInfo& srcPlaneInfo, ConverterPair& converter);
+    int ConvertFromGray(YuvPlaneInfo& srcPlaneInfo);
 
 protected:
     JpegDecoderYuvParameter decodeParameter_;
@@ -137,6 +141,6 @@ protected:
     static LibYuvConvertFuncs libyuvFuncs_;
 };
 
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS
 #endif

@@ -42,10 +42,10 @@ public:
     ~RenderContext() noexcept;
 
     // disallow copy and move
-    RenderContext(const RenderContext &) = delete;
-    void operator=(const RenderContext &) = delete;
-    RenderContext(const RenderContext &&) = delete;
-    void operator=(const RenderContext &&) = delete;
+    RenderContext(const RenderContext&) = delete;
+    void operator=(const RenderContext&) = delete;
+    RenderContext(const RenderContext&&) = delete;
+    void operator=(const RenderContext&&) = delete;
 
     bool Init();
 

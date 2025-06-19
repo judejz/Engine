@@ -16,8 +16,8 @@
 #include "sqlite_log_table_manager.h"
 
 namespace DistributedDB {
-int SqliteLogTableManager::AddRelationalLogTableTrigger(sqlite3 *db, const TableInfo &table,
-    const std::string &identity)
+int SqliteLogTableManager::AddRelationalLogTableTrigger(
+    sqlite3* db, const TableInfo& table, const std::string& identity)
 {
     std::vector<std::string> sqls = GetDropTriggers(table);
     std::string insertTrigger = GetInsertTrigger(table, identity);
@@ -33,7 +33,7 @@ int SqliteLogTableManager::AddRelationalLogTableTrigger(sqlite3 *db, const Table
         sqls.emplace_back(deleteTrigger);
     }
     // add insert,update,delete trigger
-    for (const auto &sql : sqls) {
+    for (const auto& sql : sqls) {
         int errCode = SQLiteUtils::ExecuteRawSQL(db, sql);
         if (errCode != E_OK) {
             LOGE("[LogTableManager] execute create log trigger sql failed, errCode=%d", errCode);
@@ -43,31 +43,28 @@ int SqliteLogTableManager::AddRelationalLogTableTrigger(sqlite3 *db, const Table
     return E_OK;
 }
 
-int SqliteLogTableManager::CreateRelationalLogTable(sqlite3 *db, const TableInfo &table)
+int SqliteLogTableManager::CreateRelationalLogTable(sqlite3* db, const TableInfo& table)
 {
     const std::string tableName = GetLogTableName(table);
     std::string primaryKey = GetPrimaryKeySql(table);
 
-    std::string createTableSql = "CREATE TABLE IF NOT EXISTS " + tableName + "(" \
-        "data_key    INT NOT NULL," \
-        "device      BLOB," \
-        "ori_device  BLOB," \
-        "timestamp   INT  NOT NULL," \
-        "wtimestamp  INT  NOT NULL," \
-        "flag        INT  NOT NULL," \
-        "hash_key    BLOB NOT NULL," \
-        "cloud_gid   TEXT," + \
-        "extend_field BLOB," + \
-        "cursor INT DEFAULT 0," + \
-        "version TEXT DEFAULT ''," + \
-        "sharing_resource TEXT DEFAULT ''," + \
-        "status INT DEFAULT 0," + \
-        primaryKey + ");";
+    std::string createTableSql = "CREATE TABLE IF NOT EXISTS " + tableName +
+                                 "("
+                                 "data_key    INT NOT NULL,"
+                                 "device      BLOB,"
+                                 "ori_device  BLOB,"
+                                 "timestamp   INT  NOT NULL,"
+                                 "wtimestamp  INT  NOT NULL,"
+                                 "flag        INT  NOT NULL,"
+                                 "hash_key    BLOB NOT NULL,"
+                                 "cloud_gid   TEXT," +
+                                 "extend_field BLOB," + "cursor INT DEFAULT 0," + "version TEXT DEFAULT ''," +
+                                 "sharing_resource TEXT DEFAULT ''," + "status INT DEFAULT 0," + primaryKey + ");";
     std::vector<std::string> logTableSchema;
     logTableSchema.emplace_back(createTableSql);
     GetIndexSql(table, logTableSchema);
 
-    for (const auto &sql : logTableSchema) {
+    for (const auto& sql : logTableSchema) {
         int errCode = SQLiteUtils::ExecuteRawSQL(db, sql);
         if (errCode != E_OK) {
             LOGE("[LogTableManager] execute create log table schema failed, errCode=%d", errCode);
@@ -77,17 +74,15 @@ int SqliteLogTableManager::CreateRelationalLogTable(sqlite3 *db, const TableInfo
     return E_OK;
 }
 
-int SqliteLogTableManager::CreateKvSyncLogTable(sqlite3 *db)
+int SqliteLogTableManager::CreateKvSyncLogTable(sqlite3* db)
 {
     const std::string tableName = "naturalbase_kv_aux_sync_data_log";
     const std::string primaryKey = "PRIMARY KEY(userid, hash_key)";
-    std::string createTableSql = "CREATE TABLE IF NOT EXISTS " + tableName + "(" \
-        "userid    TEXT NOT NULL," + \
-        "hash_key  BLOB NOT NULL," + \
-        "cloud_gid TEXT," + \
-        "version   TEXT," + \
-        "cloud_flag INT DEFAULT 0," + \
-        primaryKey + ");";
+    std::string createTableSql = "CREATE TABLE IF NOT EXISTS " + tableName +
+                                 "("
+                                 "userid    TEXT NOT NULL," +
+                                 "hash_key  BLOB NOT NULL," + "cloud_gid TEXT," + "version   TEXT," +
+                                 "cloud_flag INT DEFAULT 0," + primaryKey + ");";
     int errCode = SQLiteUtils::ExecuteRawSQL(db, createTableSql);
     if (errCode != E_OK) {
         LOGE("[LogTableManager] execute create cloud log table schema failed, errCode=%d", errCode);
@@ -101,25 +96,25 @@ int SqliteLogTableManager::CreateKvSyncLogTable(sqlite3 *db)
     return UpgradeKvSyncLogTable(tableName, db);
 }
 
-void SqliteLogTableManager::GetIndexSql(const TableInfo &table, std::vector<std::string> &schema)
+void SqliteLogTableManager::GetIndexSql(const TableInfo& table, std::vector<std::string>& schema)
 {
     const std::string tableName = GetLogTableName(table);
 
     std::string indexTimestampFlag = "CREATE INDEX IF NOT EXISTS " + DBConstant::RELATIONAL_PREFIX +
-        "time_flag_index ON " + tableName + "(timestamp, flag);";
+                                     "time_flag_index ON " + tableName + "(timestamp, flag);";
     schema.emplace_back(indexTimestampFlag);
 
-    std::string indexHashkey = "CREATE INDEX IF NOT EXISTS " + DBConstant::RELATIONAL_PREFIX +
-        "hashkey_index ON " + tableName + "(hash_key);";
+    std::string indexHashkey =
+        "CREATE INDEX IF NOT EXISTS " + DBConstant::RELATIONAL_PREFIX + "hashkey_index ON " + tableName + "(hash_key);";
     schema.emplace_back(indexHashkey);
 }
 
-std::string SqliteLogTableManager::GetLogTableName(const TableInfo &table) const
+std::string SqliteLogTableManager::GetLogTableName(const TableInfo& table) const
 {
     return DBConstant::RELATIONAL_PREFIX + table.GetTableName() + "_log";
 }
 
-int SqliteLogTableManager::UpgradeKvSyncLogTable(const std::string &tableName, sqlite3 *db)
+int SqliteLogTableManager::UpgradeKvSyncLogTable(const std::string& tableName, sqlite3* db)
 {
     TableInfo tableInfo;
     int errCode = SQLiteUtils::AnalysisSchemaFieldDefine(db, tableName, tableInfo);
@@ -139,14 +134,14 @@ int SqliteLogTableManager::UpgradeKvSyncLogTable(const std::string &tableName, s
     return CreateKvCloudFlagIndex(tableName, db);
 }
 
-int SqliteLogTableManager::CreateKvCloudFlagIndex(const std::string &tableName, sqlite3 *db)
+int SqliteLogTableManager::CreateKvCloudFlagIndex(const std::string& tableName, sqlite3* db)
 {
-    std::string createIndexSql = "CREATE INDEX IF NOT EXISTS gid_hash_key_flag ON " + tableName +
-        "(cloud_gid, hash_key, cloud_flag)";
+    std::string createIndexSql =
+        "CREATE INDEX IF NOT EXISTS gid_hash_key_flag ON " + tableName + "(cloud_gid, hash_key, cloud_flag)";
     int errCode = SQLiteUtils::ExecuteRawSQL(db, createIndexSql);
     if (errCode != E_OK) {
         LOGE("[LogTableManager] add cloud_flag index failed, errCode=%d", errCode);
     }
     return errCode;
 }
-}
+} // namespace DistributedDB

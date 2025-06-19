@@ -26,9 +26,7 @@ namespace Media {
 namespace Record {
 class RecordingState : public State {
 public:
-    explicit RecordingState(StateId stateId, RecorderExecutor& executor) : State(stateId, "RecordingState", executor)
-    {
-    }
+    explicit RecordingState(StateId stateId, RecorderExecutor& executor) : State(stateId, "RecordingState", executor) {}
 
     ~RecordingState() override = default;
 
@@ -41,36 +39,36 @@ public:
         } else {
             ret = executor_.DoStart();
         }
-        return {ret, Action::ACTION_BUTT};
+        return { ret, Action::ACTION_BUTT };
     }
 
     std::tuple<ErrorCode, Action> Start() override
     {
-        return {ErrorCode::SUCCESS, Action::ACTION_BUTT};
+        return { ErrorCode::SUCCESS, Action::ACTION_BUTT };
     }
 
     std::tuple<ErrorCode, Action> Resume() override
     {
-        return {ErrorCode::SUCCESS, Action::ACTION_BUTT};
+        return { ErrorCode::SUCCESS, Action::ACTION_BUTT };
     }
 
     std::tuple<ErrorCode, Action> Pause() override
     {
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_PAUSE};
+        return { ErrorCode::SUCCESS, Action::TRANS_TO_PAUSE };
     }
 
     std::tuple<ErrorCode, Action> Stop(const Plugin::Any& param) override
     {
         auto ret = executor_.DoStop(param);
         Action action = (ret == ErrorCode::SUCCESS) ? Action::ACTION_BUTT : Action::TRANS_TO_ERROR;
-        return {ret, action};
+        return { ret, action };
     }
 
     std::tuple<ErrorCode, Action> OnComplete() override
     {
         auto ret = executor_.DoOnComplete();
         Action action = (ret == ErrorCode::SUCCESS) ? Action::TRANS_TO_INIT : Action::ACTION_BUTT;
-        return {ret, action};
+        return { ret, action };
     }
 };
 } // namespace Record

@@ -25,15 +25,15 @@ namespace OHOS {
 namespace Media {
 class EngineFactoryRepo {
 public:
-    static EngineFactoryRepo &Instance();
-    std::shared_ptr<IEngineFactory> GetEngineFactory(IEngineFactory::Scene scene, const int32_t& appUid,
-        const std::string &uri = "");
+    static EngineFactoryRepo& Instance();
+    std::shared_ptr<IEngineFactory> GetEngineFactory(
+        IEngineFactory::Scene scene, const int32_t& appUid, const std::string& uri = "");
 
 private:
     EngineFactoryRepo() = default;
     ~EngineFactoryRepo();
     int32_t LoadHistreamerEngine(const int32_t& appUid);
-    __attribute__((no_sanitize("cfi"))) int32_t LoadLib(const std::string &libPath);
+    __attribute__((no_sanitize("cfi"))) int32_t LoadLib(const std::string& libPath);
     __attribute__((no_sanitize("cfi"))) void UnloadLib();
 
     std::mutex mutex_;

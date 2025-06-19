@@ -37,12 +37,12 @@ std::string ScrollEventInfo::ToJSONString() const
             return std::string("\"scrolltouchup\",null");
         case ScrollEvent::SCROLL_POSITION:
             return std::string("\"scroll\",{\"scrollX\":")
-                        .append(std::to_string(scrollX_))
-                        .append(",\"scrollY\":")
-                        .append(std::to_string(scrollY_))
-                        .append(",\"scrollState\":")
-                        .append(std::to_string(scrollState_))
-                        .append("},null");
+                .append(std::to_string(scrollX_))
+                .append(",\"scrollY\":")
+                .append(std::to_string(scrollY_))
+                .append(",\"scrollState\":")
+                .append(std::to_string(scrollState_))
+                .append("},null");
         default:
             return "";
     }

@@ -210,8 +210,7 @@ Drawing::Canvas* GLESRenderBackend::AcquireDrCanvas(std::unique_ptr<SurfaceFrame
 
     std::shared_ptr<Drawing::ColorSpace> colorSpace = nullptr;
 
-    colorSpace = Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB,
-        Drawing::CMSMatrixType::DCIP3);
+    colorSpace = Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::DCIP3);
 
     struct Drawing::FrameBuffer bufferInfo;
     bufferInfo.width = width;
@@ -233,5 +232,5 @@ Drawing::Canvas* GLESRenderBackend::AcquireDrCanvas(std::unique_ptr<SurfaceFrame
     pSkSurface_ = drSurface_->GetImpl<Drawing::SkiaSurface>()->GetSkSurface().get();
     return drSurface_->GetCanvas().get();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

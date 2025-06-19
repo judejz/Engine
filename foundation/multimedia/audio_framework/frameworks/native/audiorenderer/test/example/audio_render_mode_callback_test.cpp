@@ -30,15 +30,15 @@ using namespace OHOS;
 using namespace OHOS::AudioStandard;
 
 namespace {
-    constexpr int32_t SAMPLE_FORMAT_U8 = 8;
-    constexpr int32_t SAMPLE_FORMAT_S16LE = 16;
-    constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
-    constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
-    constexpr int32_t ARGS_COUNT_THREE = 3;
-    constexpr int32_t PARAM2 = 2;
-}
+constexpr int32_t SAMPLE_FORMAT_U8 = 8;
+constexpr int32_t SAMPLE_FORMAT_S16LE = 16;
+constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
+constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
+constexpr int32_t ARGS_COUNT_THREE = 3;
+constexpr int32_t PARAM2 = 2;
+} // namespace
 class AudioRenderModeCallbackTest : public AudioRendererWriteCallback,
-    public enable_shared_from_this<AudioRenderModeCallbackTest> {
+                                    public enable_shared_from_this<AudioRenderModeCallbackTest> {
 public:
     void OnWriteData(size_t length) override
     {
@@ -46,7 +46,7 @@ public:
         reqBufLen_ = length;
         isEnqueue_ = true;
     }
-    
+
     AudioSampleFormat GetSampleFormat(int32_t wavSampleFormat)
     {
         switch (wavSampleFormat) {
@@ -83,7 +83,7 @@ public:
         rendererOptions.rendererInfo.rendererFlags = 0;
 
         audioRenderer_ = AudioRenderer::Create(rendererOptions);
-        if (audioRenderer_== nullptr) {
+        if (audioRenderer_ == nullptr) {
             AUDIO_ERR_LOG("RenderCallbackTest: Renderer create failed");
             return false;
         }
@@ -109,7 +109,7 @@ public:
         return true;
     }
 
-    int32_t TestPlayback(int argc, char *argv[])
+    int32_t TestPlayback(int argc, char* argv[])
     {
         AUDIO_INFO_LOG("RenderCallbackTest: TestPlayback start");
         if (!InitRender()) {
@@ -123,7 +123,7 @@ public:
         }
 
         enqueueThread_ = make_unique<thread>(&AudioRenderModeCallbackTest::EnqueueBuffer, this);
-        enqueueThread_ ->join();
+        enqueueThread_->join();
 
         audioRenderer_->Clear();
         audioRenderer_->Stop();
@@ -154,7 +154,8 @@ public:
         blendMode_ = blendMode;
     }
 
-    FILE *wavFile_ = nullptr;
+    FILE* wavFile_ = nullptr;
+
 private:
     void EnqueueBuffer()
     {
@@ -191,10 +192,10 @@ private:
     int32_t blendMode_ = 0;
 };
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
-    char *inputPath = argv[1];
-    char path[PATH_MAX + 1] = {0x00};
+    char* inputPath = argv[1];
+    char path[PATH_MAX + 1] = { 0x00 };
     if ((strlen(inputPath) > PATH_MAX) || (realpath(inputPath, path) == nullptr)) {
         AUDIO_ERR_LOG("RenderCallbackTest: Invalid input filepath");
         return -1;

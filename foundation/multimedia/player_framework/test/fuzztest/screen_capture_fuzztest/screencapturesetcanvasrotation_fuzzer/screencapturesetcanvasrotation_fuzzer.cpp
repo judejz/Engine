@@ -28,35 +28,23 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureSetCanvasRotationFuzzer::ScreenCaptureSetCanvasRotationFuzzer()
-{
-}
+ScreenCaptureSetCanvasRotationFuzzer::ScreenCaptureSetCanvasRotationFuzzer() {}
 
-ScreenCaptureSetCanvasRotationFuzzer::~ScreenCaptureSetCanvasRotationFuzzer()
-{
-}
+ScreenCaptureSetCanvasRotationFuzzer::~ScreenCaptureSetCanvasRotationFuzzer() {}
 
-void SetConfig(AVScreenCaptureConfig &config)
+void SetConfig(AVScreenCaptureConfig& config)
 {
-    AudioCaptureInfo miccapinfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = SOURCE_DEFAULT
-    };
+    AudioCaptureInfo miccapinfo = { .audioSampleRate = 48000, .audioChannels = 2, .audioSource = SOURCE_DEFAULT };
 
     VideoCaptureInfo videocapinfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1280,
-        .videoSource = VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1280, .videoSource = VIDEO_SOURCE_SURFACE_RGBA
     };
 
     AudioInfo audioinfo = {
         .micCapInfo = miccapinfo,
     };
 
-    VideoInfo videoinfo = {
-        .videoCapInfo = videocapinfo
-    };
+    VideoInfo videoinfo = { .videoCapInfo = videocapinfo };
 
     config = {
         .captureMode = CAPTURE_HOME_SCREEN,
@@ -66,7 +54,7 @@ void SetConfig(AVScreenCaptureConfig &config)
     };
 }
 
-bool ScreenCaptureSetCanvasRotationFuzzer::FuzzScreenCaptureSetCanvasRotation(uint8_t *data, size_t size)
+bool ScreenCaptureSetCanvasRotationFuzzer::FuzzScreenCaptureSetCanvasRotation(uint8_t* data, size_t size)
 {
     if (data == nullptr || size < sizeof(bool)) {
         return false;
@@ -78,9 +66,8 @@ bool ScreenCaptureSetCanvasRotationFuzzer::FuzzScreenCaptureSetCanvasRotation(ui
     SetConfig(config);
     constexpr uint32_t recorderTime = 3;
 
-    std::shared_ptr<TestScreenCaptureCallbackTest> callbackobj
-        = std::make_shared<TestScreenCaptureCallbackTest>();
-    TestScreenCapture::SetCanvasRotation(*reinterpret_cast<bool *>(data));
+    std::shared_ptr<TestScreenCaptureCallbackTest> callbackobj = std::make_shared<TestScreenCaptureCallbackTest>();
+    TestScreenCapture::SetCanvasRotation(*reinterpret_cast<bool*>(data));
     TestScreenCapture::SetScreenCaptureCallback(callbackobj);
     TestScreenCapture::Init(config);
     TestScreenCapture::StartScreenCapture();
@@ -91,7 +78,7 @@ bool ScreenCaptureSetCanvasRotationFuzzer::FuzzScreenCaptureSetCanvasRotation(ui
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureSetCanvasRotation(uint8_t *data, size_t size)
+bool FuzzTestScreenCaptureSetCanvasRotation(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -106,7 +93,7 @@ bool FuzzTestScreenCaptureSetCanvasRotation(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestScreenCaptureSetCanvasRotation(data, size);

@@ -52,7 +52,7 @@ void RosenRenderGridLayout::PaintSelectedZone(RenderContext& context)
 
 #ifndef USE_ROSEN_DRAWING
     SkRect skRect = SkRect::MakeXYWH(mouseStartOffset_.GetX(), mouseStartOffset_.GetY(),
-        mouseEndOffset_.GetX()-mouseStartOffset_.GetX(), mouseEndOffset_.GetY()-mouseStartOffset_.GetY());
+        mouseEndOffset_.GetX() - mouseStartOffset_.GetX(), mouseEndOffset_.GetY() - mouseStartOffset_.GetY());
 
     SkPaint fillGeometry;
     fillGeometry.setAntiAlias(true);
@@ -68,8 +68,8 @@ void RosenRenderGridLayout::PaintSelectedZone(RenderContext& context)
     canvas->drawRect(skRect, fillGeometry);
     canvas->drawRect(skRect, strokeGeometry);
 #else
-    RSRect rect = RSRect(mouseStartOffset_.GetX(), mouseStartOffset_.GetY(),
-        mouseEndOffset_.GetX(), mouseEndOffset_.GetY());
+    RSRect rect =
+        RSRect(mouseStartOffset_.GetX(), mouseStartOffset_.GetY(), mouseEndOffset_.GetX(), mouseEndOffset_.GetY());
     RSBrush fillGeometry;
     fillGeometry.SetAntiAlias(true);
     fillGeometry.SetColor(0x1A000000);
@@ -102,8 +102,8 @@ void RosenRenderGridLayout::PaintItemZone(RenderContext& context, const Rect& pa
     }
 
 #ifndef USE_ROSEN_DRAWING
-    SkRect skRect = SkRect::MakeXYWH(paintRect.GetOffset().GetX(), paintRect.GetOffset().GetY(),
-        paintRect.Width(), paintRect.Height());
+    SkRect skRect = SkRect::MakeXYWH(
+        paintRect.GetOffset().GetX(), paintRect.GetOffset().GetY(), paintRect.Width(), paintRect.Height());
 
     SkPaint fillGeometry;
     fillGeometry.setAntiAlias(true);

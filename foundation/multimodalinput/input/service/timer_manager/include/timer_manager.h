@@ -49,6 +49,7 @@ private:
         int64_t nextCallTime { 0 };
         std::function<void()> callback;
     };
+
 private:
     int32_t TakeNextTimerId();
     int32_t AddTimerInternal(int32_t intervalMs, int32_t repeatCount, std::function<void()> callback);

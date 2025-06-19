@@ -28,11 +28,10 @@ void TexgineMaskFilter::SetMaskFilter(const std::shared_ptr<RSMaskFilter> filter
     filter_ = filter;
 }
 
-std::shared_ptr<TexgineMaskFilter> TexgineMaskFilter::MakeBlur(TexgineBlurStyle style,
-    float sigma, bool respectCTM)
+std::shared_ptr<TexgineMaskFilter> TexgineMaskFilter::MakeBlur(TexgineBlurStyle style, float sigma, bool respectCTM)
 {
-    std::shared_ptr<RSMaskFilter> filter = RSMaskFilter::CreateBlurMaskFilter(static_cast<Drawing::BlurType>(style),
-        sigma, respectCTM);
+    std::shared_ptr<RSMaskFilter> filter =
+        RSMaskFilter::CreateBlurMaskFilter(static_cast<Drawing::BlurType>(style), sigma, respectCTM);
     auto maskFilter = std::make_shared<TexgineMaskFilter>();
     maskFilter->SetMaskFilter(filter);
     return maskFilter;

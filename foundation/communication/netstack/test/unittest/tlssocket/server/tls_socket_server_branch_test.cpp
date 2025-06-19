@@ -99,7 +99,7 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest002, testing::ext::
     auto ret = connection->Send(data);
     EXPECT_FALSE(ret);
 
-    char *buffer = nullptr;
+    char* buffer = nullptr;
     int maxBufferSize = 0;
     auto value = connection->Recv(buffer, maxBufferSize);
     EXPECT_EQ(value, -1);
@@ -179,7 +179,7 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest004, testing::ext::
     Socket::NetAddress address;
     sockaddr_in addr4 = { 0 };
     sockaddr_in6 addr6 = { 0 };
-    sockaddr *addr = nullptr;
+    sockaddr* addr = nullptr;
     socklen_t len;
     tlsSocketServer->GetAddr(address, &addr4, &addr6, &addr, &len);
 
@@ -207,7 +207,7 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest004, testing::ext::
     ret = connection->Send(data);
     EXPECT_FALSE(ret);
 
-    char *buffer = nullptr;
+    char* buffer = nullptr;
     int maxBufferSize = 0;
     auto value = connection->Recv(buffer, maxBufferSize);
     EXPECT_EQ(value, -1);
@@ -316,11 +316,11 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest007, testing::ext::
 {
     auto connection = std::make_shared<TLSSocketServer::Connection>();
     std::string hostName = "testHost";
-    X509 *x509Certificates = X509_new();
+    X509* x509Certificates = X509_new();
 
     std::string result = connection->CheckServerIdentityLegal(hostName, x509Certificates);
     EXPECT_GE(result.length(), 0);
-    X509_EXTENSION *ext = X509_EXTENSION_new();
+    X509_EXTENSION* ext = X509_EXTENSION_new();
     X509_add_ext(x509Certificates, ext, -1);
     result = connection->CheckServerIdentityLegal(hostName, x509Certificates);
     EXPECT_GE(result.length(), 0);
@@ -333,11 +333,11 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest008, testing::ext::
 {
     auto connection = std::make_shared<TLSSocketServer::Connection>();
     std::string hostName = "172.0.0.1";
-    X509 *x509Certificates = X509_new();
+    X509* x509Certificates = X509_new();
 
     std::string result = connection->CheckServerIdentityLegal(hostName, x509Certificates);
     EXPECT_GE(result.length(), 0);
-    X509_EXTENSION *ext = X509_EXTENSION_new();
+    X509_EXTENSION* ext = X509_EXTENSION_new();
     X509_add_ext(x509Certificates, ext, -1);
     result = connection->CheckServerIdentityLegal(hostName, x509Certificates);
     EXPECT_GE(result.length(), 0);
@@ -350,11 +350,11 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest009, testing::ext::
 {
     auto connection = std::make_shared<TLSSocketServer::Connection>();
     std::string hostName = "testHost";
-    X509 *x509Certificates = X509_new();
-    X509_NAME *subjectName = X509_get_subject_name(x509Certificates);
-    X509_NAME_add_entry_by_txt(subjectName, "CN", MBSTRING_ASC, (unsigned char *)"testHost", -1, -1, 0);
+    X509* x509Certificates = X509_new();
+    X509_NAME* subjectName = X509_get_subject_name(x509Certificates);
+    X509_NAME_add_entry_by_txt(subjectName, "CN", MBSTRING_ASC, (unsigned char*)"testHost", -1, -1, 0);
     int index = X509_get_ext_by_NID(x509Certificates, NID_subject_alt_name, -1);
-    X509_EXTENSION *ext = X509_EXTENSION_new();
+    X509_EXTENSION* ext = X509_EXTENSION_new();
     X509_add_ext(x509Certificates, ext, index);
     std::string result = connection->CheckServerIdentityLegal(hostName, x509Certificates);
     EXPECT_GE(result.length(), 0);
@@ -362,7 +362,7 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest009, testing::ext::
     X509_free(x509Certificates);
 }
 
-extern bool IsIP(const std::string &ip);
+extern bool IsIP(const std::string& ip);
 HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest010, testing::ext::TestSize.Level2)
 {
     std::string ip = "192.168.1.1";
@@ -374,28 +374,28 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest010, testing::ext::
     EXPECT_EQ(IsIP(ip3), false);
 }
 
-extern std::vector<std::string> SplitHostName(std::string &hostName);
+extern std::vector<std::string> SplitHostName(std::string& hostName);
 HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest011, testing::ext::TestSize.Level2)
 {
     std::string hostName = "www.example.com";
     std::vector<std::string> result = TlsSocketServer::SplitHostName(hostName);
-    std::vector<std::string> expect = {"www", "example", "com"};
+    std::vector<std::string> expect = { "www", "example", "com" };
     EXPECT_EQ(result, expect);
 }
 
-extern bool SeekIntersection(std::vector<std::string> &vecA, std::vector<std::string> &vecB);
+extern bool SeekIntersection(std::vector<std::string>& vecA, std::vector<std::string>& vecB);
 HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest012, testing::ext::TestSize.Level2)
 {
-    std::vector<std::string> vecA = {"apple", "banana", "cherry"};
-    std::vector<std::string> vecB = {"banana", "cherry", "date"};
+    std::vector<std::string> vecA = { "apple", "banana", "cherry" };
+    std::vector<std::string> vecB = { "banana", "cherry", "date" };
     EXPECT_TRUE(SeekIntersection(vecA, vecB));
 }
 
-extern std::vector<std::string> SplitEscapedAltNames(std::string &altNames);
+extern std::vector<std::string> SplitEscapedAltNames(std::string& altNames);
 HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest014, testing::ext::TestSize.Level2)
 {
     std::string altNames = R"("test1", "test2", "test3", "test4")";
-    std::vector<std::string> expected = {""};
+    std::vector<std::string> expected = { "" };
     std::vector<std::string> result = SplitEscapedAltNames(altNames);
     EXPECT_EQ(result, expected);
 }
@@ -403,7 +403,7 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest014, testing::ext::
 HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest015, testing::ext::TestSize.Level2)
 {
     std::string altNames = "test1";
-    std::vector<std::string> expected = {"test1"};
+    std::vector<std::string> expected = { "test1" };
     std::vector<std::string> result = SplitEscapedAltNames(altNames);
     EXPECT_EQ(result, expected);
 }
@@ -412,7 +412,7 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest016, testing::ext::
 {
     auto tlsSocketServer = new TLSSocketServer();
     bool callbackCalled = false;
-    tlsSocketServer->GetCertificate([&callbackCalled](int32_t errorNumber, const TlsSocket::X509CertRawData &cert) {
+    tlsSocketServer->GetCertificate([&callbackCalled](int32_t errorNumber, const TlsSocket::X509CertRawData& cert) {
         EXPECT_EQ(errorNumber, -1);
         callbackCalled = true;
     });
@@ -426,10 +426,10 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest017, testing::ext::
     int sockFd = 0;
     bool callbackCalled = false;
     tlsSocketServer->GetRemoteCertificate(
-        sockFd, [&callbackCalled](int32_t errorNumber, const TlsSocket::X509CertRawData &cert) {
-        EXPECT_EQ(errorNumber, TlsSocket::TLS_ERR_SYS_EINVAL);
-        callbackCalled = true;
-    });
+        sockFd, [&callbackCalled](int32_t errorNumber, const TlsSocket::X509CertRawData& cert) {
+            EXPECT_EQ(errorNumber, TlsSocket::TLS_ERR_SYS_EINVAL);
+            callbackCalled = true;
+        });
     EXPECT_TRUE(callbackCalled);
     delete tlsSocketServer;
 }
@@ -444,11 +444,11 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest018, testing::ext::
     tlsSocketServer->clientIdConnections_.emplace(sockFd, connection);
     bool callbackCalled = false;
     tlsSocketServer->GetRemoteCertificate(
-        sockFd, [&callbackCalled, testLen](int32_t errorNumber, const TlsSocket::X509CertRawData &cert) {
-        EXPECT_EQ(errorNumber, TlsSocket::TLSSOCKET_SUCCESS);
-        EXPECT_EQ(cert.data.Length(), testLen);
-        callbackCalled = true;
-    });
+        sockFd, [&callbackCalled, testLen](int32_t errorNumber, const TlsSocket::X509CertRawData& cert) {
+            EXPECT_EQ(errorNumber, TlsSocket::TLSSOCKET_SUCCESS);
+            EXPECT_EQ(cert.data.Length(), testLen);
+            callbackCalled = true;
+        });
     EXPECT_TRUE(callbackCalled);
     delete tlsSocketServer;
 }
@@ -463,11 +463,11 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest019, testing::ext::
     tlsSocketServer->clientIdConnections_.emplace(sockFd, connection);
     bool callbackCalled = false;
     tlsSocketServer->GetRemoteCertificate(
-        sockFd, [&callbackCalled, testLen](int32_t errorNumber, const TlsSocket::X509CertRawData &cert) {
-        EXPECT_NE(errorNumber, TlsSocket::TLSSOCKET_SUCCESS);
-        EXPECT_EQ(cert.data.Length(), testLen);
-        callbackCalled = true;
-    });
+        sockFd, [&callbackCalled, testLen](int32_t errorNumber, const TlsSocket::X509CertRawData& cert) {
+            EXPECT_NE(errorNumber, TlsSocket::TLSSOCKET_SUCCESS);
+            EXPECT_EQ(cert.data.Length(), testLen);
+            callbackCalled = true;
+        });
     EXPECT_TRUE(callbackCalled);
     delete tlsSocketServer;
 }
@@ -477,7 +477,7 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest020, testing::ext::
     auto tlsSocketServer = new TLSSocketServer();
     tlsSocketServer->TLSServerConfiguration_.protocol_ = TlsSocket::TLS_V1_3;
     bool callbackCalled = false;
-    tlsSocketServer->GetProtocol([&callbackCalled](int32_t errorNumber, const std::string &protocol) {
+    tlsSocketServer->GetProtocol([&callbackCalled](int32_t errorNumber, const std::string& protocol) {
         EXPECT_EQ(errorNumber, TlsSocket::TLSSOCKET_SUCCESS);
         EXPECT_EQ(protocol, TlsSocket::PROTOCOL_TLS_V13);
         callbackCalled = true;
@@ -491,7 +491,7 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest021, testing::ext::
     auto tlsSocketServer = new TLSSocketServer();
     tlsSocketServer->TLSServerConfiguration_.protocol_ = TlsSocket::TLS_V1_2;
     bool callbackCalled = false;
-    tlsSocketServer->GetProtocol([&callbackCalled](int32_t errorNumber, const std::string &protocol) {
+    tlsSocketServer->GetProtocol([&callbackCalled](int32_t errorNumber, const std::string& protocol) {
         EXPECT_EQ(errorNumber, TlsSocket::TLSSOCKET_SUCCESS);
         EXPECT_EQ(protocol, TlsSocket::PROTOCOL_TLS_V12);
         callbackCalled = true;
@@ -505,11 +505,11 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest022, testing::ext::
     auto tlsSocketServer = new TLSSocketServer();
     constexpr int sockFd = 1;
     bool callbackCalled = false;
-    tlsSocketServer->GetCipherSuite(sockFd,
-                                    [&callbackCalled](int32_t errorNumber, const std::vector<std::string> &suite) {
-        EXPECT_EQ(errorNumber, TlsSocket::TLS_ERR_SYS_EINVAL);
-        callbackCalled = true;
-    });
+    tlsSocketServer->GetCipherSuite(
+        sockFd, [&callbackCalled](int32_t errorNumber, const std::vector<std::string>& suite) {
+            EXPECT_EQ(errorNumber, TlsSocket::TLS_ERR_SYS_EINVAL);
+            callbackCalled = true;
+        });
     EXPECT_TRUE(callbackCalled);
     delete tlsSocketServer;
 }
@@ -522,11 +522,11 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest023, testing::ext::
     tlsSocketServer->clientIdConnections_.emplace(sockFd, connection);
 
     bool callbackCalled = false;
-    tlsSocketServer->GetCipherSuite(sockFd,
-                                    [&callbackCalled](int32_t errorNumber, const std::vector<std::string> &suite) {
-        EXPECT_NE(errorNumber, TlsSocket::TLSSOCKET_SUCCESS);
-        callbackCalled = true;
-    });
+    tlsSocketServer->GetCipherSuite(
+        sockFd, [&callbackCalled](int32_t errorNumber, const std::vector<std::string>& suite) {
+            EXPECT_NE(errorNumber, TlsSocket::TLSSOCKET_SUCCESS);
+            callbackCalled = true;
+        });
     EXPECT_TRUE(callbackCalled);
     delete tlsSocketServer;
 }
@@ -538,10 +538,10 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest024, testing::ext::
 
     bool callbackCalled = false;
     tlsSocketServer->GetSignatureAlgorithms(
-        sockFd, [&callbackCalled](int32_t errorNumber, const std::vector<std::string> &algorithms) {
-        EXPECT_EQ(errorNumber, TlsSocket::TLS_ERR_SYS_EINVAL);
-        callbackCalled = true;
-    });
+        sockFd, [&callbackCalled](int32_t errorNumber, const std::vector<std::string>& algorithms) {
+            EXPECT_EQ(errorNumber, TlsSocket::TLS_ERR_SYS_EINVAL);
+            callbackCalled = true;
+        });
     EXPECT_TRUE(callbackCalled);
     delete tlsSocketServer;
 }
@@ -555,10 +555,10 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest025, testing::ext::
 
     bool callbackCalled = false;
     tlsSocketServer->GetSignatureAlgorithms(
-        sockFd, [&callbackCalled](int32_t errorNumber, const std::vector<std::string> &suite) {
-        EXPECT_NE(errorNumber, TlsSocket::TLSSOCKET_SUCCESS);
-        callbackCalled = true;
-    });
+        sockFd, [&callbackCalled](int32_t errorNumber, const std::vector<std::string>& suite) {
+            EXPECT_NE(errorNumber, TlsSocket::TLSSOCKET_SUCCESS);
+            callbackCalled = true;
+        });
     EXPECT_TRUE(callbackCalled);
     delete tlsSocketServer;
 }
@@ -568,29 +568,28 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest026, testing::ext::
     constexpr int sockFd = 1;
     auto tlsSocketServer = new TLSSocketServer();
     auto connection = std::make_shared<TLSSocketServer::Connection>();
-    connection->signatureAlgorithms_ = {"TEST"};
+    connection->signatureAlgorithms_ = { "TEST" };
     tlsSocketServer->clientIdConnections_.emplace(sockFd, connection);
 
     bool callbackCalled = false;
     tlsSocketServer->GetSignatureAlgorithms(
-        sockFd, [&callbackCalled](int32_t errorNumber, const std::vector<std::string> &suite) {
-        EXPECT_EQ(errorNumber, TlsSocket::TLSSOCKET_SUCCESS);
-        callbackCalled = true;
-    });
+        sockFd, [&callbackCalled](int32_t errorNumber, const std::vector<std::string>& suite) {
+            EXPECT_EQ(errorNumber, TlsSocket::TLSSOCKET_SUCCESS);
+            callbackCalled = true;
+        });
     EXPECT_TRUE(callbackCalled);
     delete tlsSocketServer;
 }
 
-extern void CheckIpAndDnsName(const std::string &hostName, std::vector<std::string> &dnsNames,
-                              std::vector<std::string> &ips, const X509 *x509Certificates,
-                              std::tuple<bool, std::string> &result);
+extern void CheckIpAndDnsName(const std::string& hostName, std::vector<std::string>& dnsNames,
+    std::vector<std::string>& ips, const X509* x509Certificates, std::tuple<bool, std::string>& result);
 HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest027, testing::ext::TestSize.Level2)
 {
     auto tlsSocketServer = new TLSSocketServer();
     std::string hostName = "192.168.1.1";
-    std::vector<std::string> dnsNames = {"www.test.com", "www.example.com"};
-    std::vector<std::string>  ips = {"192.168.1.1", "192.168.1.2"};
-    const X509 *x509Certificates = X509_new();
+    std::vector<std::string> dnsNames = { "www.test.com", "www.example.com" };
+    std::vector<std::string> ips = { "192.168.1.1", "192.168.1.2" };
+    const X509* x509Certificates = X509_new();
     std::tuple<bool, std::string> result;
     CheckIpAndDnsName(hostName, dnsNames, ips, x509Certificates, result);
     EXPECT_FALSE(std::get<0>(result));
@@ -601,9 +600,9 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest028, testing::ext::
 {
     auto tlsSocketServer = new TLSSocketServer();
     std::string hostName = "192.168.1.3";
-    std::vector<std::string> dnsNames = {"www.test.com", "www.example.com"};
-    std::vector<std::string>  ips = {"192.168.1.1", "192.168.1.2"};
-    const X509 *x509Certificates = X509_new();
+    std::vector<std::string> dnsNames = { "www.test.com", "www.example.com" };
+    std::vector<std::string> ips = { "192.168.1.1", "192.168.1.2" };
+    const X509* x509Certificates = X509_new();
     std::tuple<bool, std::string> result;
     CheckIpAndDnsName(hostName, dnsNames, ips, x509Certificates, result);
     EXPECT_FALSE(std::get<0>(result));
@@ -611,14 +610,13 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest028, testing::ext::
     delete tlsSocketServer;
 }
 
-
 HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest029, testing::ext::TestSize.Level2)
 {
     auto tlsSocketServer = new TLSSocketServer();
     std::string hostName = "www.test.com";
-    std::vector<std::string> dnsNames = {"www", "test", "com"};
-    std::vector<std::string>  ips = {"192.168.1.1", "192.168.1.2"};
-    const X509 *x509Certificates = X509_new();
+    std::vector<std::string> dnsNames = { "www", "test", "com" };
+    std::vector<std::string> ips = { "192.168.1.1", "192.168.1.2" };
+    const X509* x509Certificates = X509_new();
     std::tuple<bool, std::string> result;
     CheckIpAndDnsName(hostName, dnsNames, ips, x509Certificates, result);
     EXPECT_TRUE(std::get<0>(result));
@@ -629,7 +627,7 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest031, testing::ext::
 {
     auto connection = std::make_shared<TLSSocketServer::Connection>();
     std::string hostName = "testHost";
-    X509 *x509Certificates = X509_new();
+    X509* x509Certificates = X509_new();
     std::string result = connection->CheckServerIdentityLegal(hostName, x509Certificates);
     ASSERT_EQ(result, "X509 get ext nid error");
     X509_free(x509Certificates);
@@ -639,8 +637,8 @@ HWTEST_F(TlsSocketServerBranchTest, TlsSocketServerBranchTest032, testing::ext::
 {
     auto connection = std::make_shared<TLSSocketServer::Connection>();
     std::string hostName = "testHost";
-    X509 *x509Certificates = X509_new();
-    X509_EXTENSION *ext = X509_EXTENSION_new();
+    X509* x509Certificates = X509_new();
+    X509_EXTENSION* ext = X509_EXTENSION_new();
     X509_add_ext(x509Certificates, ext, -1);
     std::string result = connection->CheckServerIdentityLegal(hostName, x509Certificates);
     ASSERT_EQ(result, "X509 get ext nid error");

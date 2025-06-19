@@ -22,7 +22,6 @@
 namespace DistributedDB {
 class SingleVerRelationalSyncTaskContext : public SingleVerSyncTaskContext {
 public:
-
     explicit SingleVerRelationalSyncTaskContext();
 
     DISABLE_COPY_ASSIGN_MOVE(SingleVerRelationalSyncTaskContext);
@@ -31,15 +30,16 @@ public:
     std::string GetQuerySyncId() const override;
     std::string GetDeleteSyncId() const override;
 
-    void SetRelationalSyncStrategy(const RelationalSyncStrategy &strategy, bool isSchemaSync);
-    std::pair<bool, bool> GetSchemaSyncStatus(QuerySyncObject &querySyncObject) const override;
+    void SetRelationalSyncStrategy(const RelationalSyncStrategy& strategy, bool isSchemaSync);
+    std::pair<bool, bool> GetSchemaSyncStatus(QuerySyncObject& querySyncObject) const override;
 
     void SchemaChange() override;
 
     bool IsSchemaCompatible() const override;
+
 protected:
     ~SingleVerRelationalSyncTaskContext() override;
-    void CopyTargetData(const ISyncTarget *target, const TaskParam &taskParam) override;
+    void CopyTargetData(const ISyncTarget* target, const TaskParam& taskParam) override;
 
     mutable std::mutex querySyncIdMutex_;
     std::string querySyncId_;
@@ -52,6 +52,6 @@ protected:
     RelationalSyncStrategy relationalSyncStrategy_;
     bool isSchemaSync_ = false;
 };
-}
+} // namespace DistributedDB
 #endif // RELATIONAL_STORE
 #endif // SINGLE_VER_RELATIONAL_SYNC_TASK_CONTEXT_H

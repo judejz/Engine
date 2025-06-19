@@ -45,6 +45,7 @@ public:
     {
         return autoFillNewPasswordTriggered_;
     }
+
 private:
     bool autoFillPasswordTriggered_ = false;
     bool autoFillNewPasswordTriggered_ = false;

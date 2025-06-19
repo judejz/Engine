@@ -42,15 +42,15 @@ void HdiLayerSysTest::TearDownTestCase() {}
 
 namespace {
 /*
-* Function: TestHdiLayer001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetLayerStatus()
-*                  2. call GetLayerStatus()
-*                  3. check ret
-*/
-HWTEST_F(HdiLayerSysTest, TestHdiLayer001, Function | MediumTest| Level3)
+ * Function: TestHdiLayer001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetLayerStatus()
+ *                  2. call GetLayerStatus()
+ *                  3. check ret
+ */
+HWTEST_F(HdiLayerSysTest, TestHdiLayer001, Function | MediumTest | Level3)
 {
     bool isUsing = true;
     HdiLayerSysTest::hdiLayer_->SetLayerStatus(isUsing);

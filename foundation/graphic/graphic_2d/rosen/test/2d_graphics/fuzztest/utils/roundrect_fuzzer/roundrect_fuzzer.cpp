@@ -26,8 +26,8 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 namespace {
-    constexpr uint32_t PATH_FIVE = 5;
-    constexpr double PATH_DOUBLE = 1.0;
+constexpr uint32_t PATH_FIVE = 5;
+constexpr double PATH_DOUBLE = 1.0;
 } // namespace
 
 void RoundRectFuzzTest000(const uint8_t* data, size_t size)
@@ -67,10 +67,10 @@ void RoundRectFuzzTest001(const uint8_t* data, size_t size)
     scalar yRad = GetObject<scalar>();
     scalar x = GetObject<scalar>();
     scalar y = GetObject<scalar>();
-    Point point{xRad, yRad};
+    Point point { xRad, yRad };
     std::vector<Point> radiusXY;
     radiusXY.push_back(point);
-    Point point1{x, y};
+    Point point1 { x, y };
     std::vector<Point> radiusXY1;
     radiusXY1.push_back(point1);
 

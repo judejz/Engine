@@ -20,25 +20,25 @@
 
 namespace OHOS {
 namespace AudioStandard {
-    ReadOrWriteCallbackAdapter::ReadOrWriteCallbackAdapter
-        (SlOHBufferQueueCallback callback, SLOHBufferQueueItf itf, void *context)
-    {
-        callback_ = callback;
-        itf_ = itf;
-        context_ = context;
-    }
+ReadOrWriteCallbackAdapter::ReadOrWriteCallbackAdapter(
+    SlOHBufferQueueCallback callback, SLOHBufferQueueItf itf, void* context)
+{
+    callback_ = callback;
+    itf_ = itf;
+    context_ = context;
+}
 
-    ReadOrWriteCallbackAdapter::~ReadOrWriteCallbackAdapter() { }
+ReadOrWriteCallbackAdapter::~ReadOrWriteCallbackAdapter() {}
 
-    void ReadOrWriteCallbackAdapter::OnWriteData(size_t length)
-    {
-        callback_(itf_, context_, length);
-        return;
-    }
+void ReadOrWriteCallbackAdapter::OnWriteData(size_t length)
+{
+    callback_(itf_, context_, length);
+    return;
+}
 
-    void ReadOrWriteCallbackAdapter::OnReadData(size_t length)
-    {
-        callback_(itf_, context_, length);
-    }
-}  // namespace AudioStandard
-}  // namespace OHOS
+void ReadOrWriteCallbackAdapter::OnReadData(size_t length)
+{
+    callback_(itf_, context_, length);
+}
+} // namespace AudioStandard
+} // namespace OHOS

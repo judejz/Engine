@@ -253,13 +253,13 @@
 
 #define PA_DEFAULT_CONFIG_DIR "/system/etc/pulse"
 
-#define PA_DEFAULT_CONFIG_DIR_UNQUOTED /usr/local/etc/pulse
+#define PA_DEFAULT_CONFIG_DIR_UNQUOTED / usr / local / etc / pulse
 
 #define PA_DLSEARCHPATH "/system/lib"
 
-#define PA_INCDIR /usr/local/include
+#define PA_INCDIR / usr / local / include
 
-#define PA_LIBDIR /usr/local/lib/x86_64-linux-gnu
+#define PA_LIBDIR / usr / local / lib / x86_64 - linux - gnu
 
 #define PA_MACHINE_ID "/usr/local/etc/machine-id"
 
@@ -283,7 +283,7 @@
 
 #define PA_SYSTEM_USER "pulse"
 
-#define PULSEDSP_LOCATION /usr/local/lib/x86_64-linux-gnu/pulseaudio
+#define PULSEDSP_LOCATION / usr / local / lib / x86_64 - linux - gnu / pulseaudio
 
 #define PULSE_LOCALEDIR "/usr/local/share/locale"
 

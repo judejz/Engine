@@ -16,14 +16,13 @@
 #include "avcodec_errors.h"
 #include "avcodec_log.h"
 
-
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecServiceProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecServiceProxy" };
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
-AVCodecServiceProxy::AVCodecServiceProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<IStandardAVCodecService>(impl)
+AVCodecServiceProxy::AVCodecServiceProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IStandardAVCodecService>(impl)
 {
     AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -34,7 +33,7 @@ AVCodecServiceProxy::~AVCodecServiceProxy()
 }
 
 int32_t AVCodecServiceProxy::GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
-                                                 const sptr<IRemoteObject> &listener, sptr<IRemoteObject> &object)
+    const sptr<IRemoteObject>& listener, sptr<IRemoteObject>& object)
 {
     CHECK_AND_RETURN_RET_LOG(listener != nullptr, AVCS_ERR_IPC_GET_SUB_SYSTEM_ABILITY_FAILED, "listener is nullptr");
 

@@ -53,6 +53,7 @@ public:
             }
             return theme;
         }
+
     private:
         void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<DragBarTheme>& theme) const
         {

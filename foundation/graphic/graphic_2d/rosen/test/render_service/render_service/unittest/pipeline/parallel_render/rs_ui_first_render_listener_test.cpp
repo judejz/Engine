@@ -52,4 +52,4 @@ HWTEST_F(RSUIFirstRenderListenerTest, OnBufferAvailable001, TestSize.Level1)
     listener.OnBufferAvailable();
     EXPECT_TRUE(sharedSurfaceHandler);
 }
-}
+} // namespace OHOS::Rosen

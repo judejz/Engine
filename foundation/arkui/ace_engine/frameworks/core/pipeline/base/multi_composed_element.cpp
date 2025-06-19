@@ -160,8 +160,8 @@ void MultiComposedElement::UpdateChildrenForRebuild(const std::list<RefPtr<Compo
     // 6. Try to update children at end with new components by order
     while (itChildEnd != children_.end() && itComponentEnd != newComponents.end()) {
         auto child = *(itChildEnd++);
-        auto newChild = UpdateChildWithSlot(child, *(itComponentEnd++), slot++,
-            useSlot ? countRenderNode_ + GetRenderSlot() : DEFAULT_RENDER_SLOT);
+        auto newChild = UpdateChildWithSlot(
+            child, *(itComponentEnd++), slot++, useSlot ? countRenderNode_ + GetRenderSlot() : DEFAULT_RENDER_SLOT);
         countRenderNode_ += newChild->CountRenderNode();
     }
 }

@@ -19,7 +19,7 @@ using namespace std;
 
 namespace OHOS {
 namespace AudioStandard {
-void AudioRendererProxyObj::SaveRendererObj(AudioRenderer *rendererObj)
+void AudioRendererProxyObj::SaveRendererObj(AudioRenderer* rendererObj)
 {
     renderer = rendererObj;
 }
@@ -30,14 +30,14 @@ void AudioRendererProxyObj::UnsetRendererObj()
     renderer = nullptr;
 }
 
-void AudioRendererProxyObj::PausedStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal)
+void AudioRendererProxyObj::PausedStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal)
 {
     if (renderer != nullptr) {
         renderer->Pause(CMD_FROM_SYSTEM);
     }
 }
 
-void AudioRendererProxyObj::ResumeStreamImpl(const StreamSetStateEventInternal &streamSetStateEventInternal)
+void AudioRendererProxyObj::ResumeStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal)
 {
     if (renderer != nullptr) {
         renderer->Start(CMD_FROM_SYSTEM);
@@ -51,7 +51,7 @@ void AudioRendererProxyObj::SetLowPowerVolumeImpl(float volume)
     }
 }
 
-void AudioRendererProxyObj::GetLowPowerVolumeImpl(float &volume)
+void AudioRendererProxyObj::GetLowPowerVolumeImpl(float& volume)
 {
     if (renderer != nullptr) {
         volume = renderer->GetLowPowerVolume();
@@ -73,7 +73,7 @@ void AudioRendererProxyObj::UnsetOffloadModeImpl()
     }
 }
 
-void AudioRendererProxyObj::GetSingleStreamVolumeImpl(float &volume)
+void AudioRendererProxyObj::GetSingleStreamVolumeImpl(float& volume)
 {
     if (renderer != nullptr) {
         volume = renderer->GetSingleStreamVolume();

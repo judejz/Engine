@@ -39,7 +39,7 @@ public:
     void SetRenderServiceClient(const std::shared_ptr<RSIRenderClient>& renderServiceClient);
 
     void AddCommand(std::unique_ptr<RSCommand>& command, bool isRenderServiceCommand = false,
-                    FollowType followType = FollowType::NONE, NodeId nodeId = 0);
+        FollowType followType = FollowType::NONE, NodeId nodeId = 0);
 
     void FlushImplicitTransaction(uint64_t timestamp = 0, const std::string& abilityName = "");
 
@@ -65,6 +65,7 @@ public:
     }
 
     void SetParentPid(const int32_t parentPid);
+
 private:
     RSTransactionProxy();
     virtual ~RSTransactionProxy();
@@ -80,7 +81,7 @@ private:
 
     // Command Transaction Triggered by UI Thread.
     std::mutex mutex_;
-    std::unique_ptr<RSTransactionData> implicitCommonTransactionData_{std::make_unique<RSTransactionData>()};
+    std::unique_ptr<RSTransactionData> implicitCommonTransactionData_ { std::make_unique<RSTransactionData>() };
 
     std::stack<std::unique_ptr<RSTransactionData>> implicitCommonTransactionDataStack_;
 

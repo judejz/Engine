@@ -27,9 +27,9 @@ public:
      * @brief Would called when kvstore service died.
      *
      * client should override this function.
-    */
+     */
     virtual void OnRemoteDied() = 0;
 };
-}  // namespace DistributedKv
-}  // namespace OHOS
-#endif  // KVSTORE_DEATH_RECIPIENT_H
+} // namespace DistributedKv
+} // namespace OHOS
+#endif // KVSTORE_DEATH_RECIPIENT_H

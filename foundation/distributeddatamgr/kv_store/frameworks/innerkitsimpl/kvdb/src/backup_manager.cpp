@@ -21,39 +21,35 @@
 #include "task_executor.h"
 namespace OHOS::DistributedKv {
 namespace {
-constexpr const char *BACKUP_POSTFIX = ".bak";
+constexpr const char* BACKUP_POSTFIX = ".bak";
 constexpr const int BACKUP_POSTFIX_SIZE = 4;
-constexpr const char *BACKUP_TMP_POSTFIX = ".bk";
+constexpr const char* BACKUP_TMP_POSTFIX = ".bk";
 constexpr const int BACKUP_TMP_POSTFIX_SIZE = 3;
-constexpr const char *BACKUP_KEY_POSTFIX = ".key";
-constexpr const char *BACKUP_KEY_PREFIX = "Prefix_backup_";
-constexpr const char *AUTO_BACKUP_NAME = "autoBackup";
-constexpr const char *BACKUP_TOP_PATH = "/kvdb/backup";
-constexpr const char *KEY_PATH = "/key";
+constexpr const char* BACKUP_KEY_POSTFIX = ".key";
+constexpr const char* BACKUP_KEY_PREFIX = "Prefix_backup_";
+constexpr const char* AUTO_BACKUP_NAME = "autoBackup";
+constexpr const char* BACKUP_TOP_PATH = "/kvdb/backup";
+constexpr const char* KEY_PATH = "/key";
 } // namespace
 
-BackupManager &BackupManager::GetInstance()
+BackupManager& BackupManager::GetInstance()
 {
     static BackupManager instance;
     return instance;
 }
 
-BackupManager::BackupManager()
-{
-}
+BackupManager::BackupManager() {}
 
-BackupManager::~BackupManager()
-{
-}
+BackupManager::~BackupManager() {}
 
-void BackupManager::Init(const std::string &baseDir)
+void BackupManager::Init(const std::string& baseDir)
 {
     TaskExecutor::Task task = [this, baseDir]() {
         auto topPath = baseDir + BACKUP_TOP_PATH;
         auto keyPath = baseDir + KEY_PATH;
         auto storeIds = StoreUtil::GetSubPath(topPath);
         auto keyFiles = StoreUtil::GetFiles(keyPath);
-        for (auto &storeId : storeIds) {
+        for (auto& storeId : storeIds) {
             if (storeId == "." || storeId == "..") {
                 continue;
             }
@@ -68,7 +64,7 @@ void BackupManager::Init(const std::string &baseDir)
     TaskExecutor::GetInstance().Execute(std::move(task));
 }
 
-void BackupManager::Prepare(const std::string &path, const std::string &storeId)
+void BackupManager::Prepare(const std::string& path, const std::string& storeId)
 {
     std::string topPath = path + BACKUP_TOP_PATH;
     std::string storePath = topPath + "/" + storeId;
@@ -78,7 +74,7 @@ void BackupManager::Prepare(const std::string &path, const std::string &storeId)
     (void)StoreUtil::CreateFile(autoBackupName);
 }
 
-void BackupManager::KeepData(const std::string &name, bool isCreated)
+void BackupManager::KeepData(const std::string& name, bool isCreated)
 {
     auto tmpName = name + BACKUP_TMP_POSTFIX;
     if (isCreated) {
@@ -88,7 +84,7 @@ void BackupManager::KeepData(const std::string &name, bool isCreated)
     }
 }
 
-void BackupManager::RollBackData(const std::string &name, bool isCreated)
+void BackupManager::RollBackData(const std::string& name, bool isCreated)
 {
     auto tmpName = name + BACKUP_TMP_POSTFIX;
     if (isCreated) {
@@ -100,14 +96,14 @@ void BackupManager::RollBackData(const std::string &name, bool isCreated)
     }
 }
 
-void BackupManager::CleanTmpData(const std::string &name)
+void BackupManager::CleanTmpData(const std::string& name)
 {
     auto tmpName = name + BACKUP_TMP_POSTFIX;
     StoreUtil::Remove(tmpName);
 }
 
 Status BackupManager::Backup(
-    const std::string &name, const std::string &baseDir, const std::string &storeId, std::shared_ptr<DBStore> dbStore)
+    const std::string& name, const std::string& baseDir, const std::string& storeId, std::shared_ptr<DBStore> dbStore)
 {
     if (dbStore == nullptr) {
         return ALREADY_CLOSED;
@@ -152,7 +148,7 @@ Status BackupManager::Backup(
 }
 
 StoreUtil::FileInfo BackupManager::GetBackupFileInfo(
-    const std::string &name, const std::string &baseDir, const std::string &storeId)
+    const std::string& name, const std::string& baseDir, const std::string& storeId)
 {
     StoreUtil::FileInfo backupFile;
     std::string path = baseDir + BACKUP_TOP_PATH + "/" + storeId;
@@ -160,7 +156,7 @@ StoreUtil::FileInfo BackupManager::GetBackupFileInfo(
 
     auto files = StoreUtil::GetFiles(path);
     time_t modifyTime = 0;
-    for (auto &file : files) {
+    for (auto& file : files) {
         if (file.name == backupName) {
             backupFile = std::move(file);
             break;
@@ -173,8 +169,8 @@ StoreUtil::FileInfo BackupManager::GetBackupFileInfo(
     return backupFile;
 }
 
-Status BackupManager::Restore(const std::string &name, const std::string &baseDir, const std::string &appId,
-    const std::string &storeId, std::shared_ptr<DBStore> dbStore)
+Status BackupManager::Restore(const std::string& name, const std::string& baseDir, const std::string& appId,
+    const std::string& storeId, std::shared_ptr<DBStore> dbStore)
 {
     if (dbStore == nullptr) {
         return ALREADY_CLOSED;
@@ -194,7 +190,7 @@ Status BackupManager::Restore(const std::string &name, const std::string &baseDi
 }
 
 BackupManager::DBPassword BackupManager::GetRestorePassword(
-    const std::string &name, const std::string &baseDir, const std::string &appId, const std::string &storeId)
+    const std::string& name, const std::string& baseDir, const std::string& appId, const std::string& storeId)
 {
     auto backupName = name.substr(0, name.length() - BACKUP_POSTFIX_SIZE);
     auto keyName = BACKUP_KEY_PREFIX + storeId + "_" + backupName;
@@ -215,7 +211,7 @@ BackupManager::DBPassword BackupManager::GetRestorePassword(
 }
 
 Status BackupManager::DeleteBackup(
-    std::map<std::string, Status> &deleteList, const std::string &baseDir, const std::string &storeId)
+    std::map<std::string, Status>& deleteList, const std::string& baseDir, const std::string& storeId)
 {
     if (deleteList.empty() || baseDir.size() == 0 || storeId.size() == 0) {
         return INVALID_ARGUMENT;
@@ -223,7 +219,7 @@ Status BackupManager::DeleteBackup(
 
     std::string path = baseDir + BACKUP_TOP_PATH + "/" + storeId;
     auto fileInfos = StoreUtil::GetFiles(path);
-    for (auto &info : fileInfos) {
+    for (auto& info : fileInfos) {
         auto it = deleteList.find(info.name.substr(0, info.name.length() - BACKUP_POSTFIX_SIZE));
         if (it == deleteList.end()) {
             continue;
@@ -240,9 +236,9 @@ Status BackupManager::DeleteBackup(
     return SUCCESS;
 }
 
-bool BackupManager::HaveResidueFile(const std::vector<StoreUtil::FileInfo> &files)
+bool BackupManager::HaveResidueFile(const std::vector<StoreUtil::FileInfo>& files)
 {
-    for (auto &file : files) {
+    for (auto& file : files) {
         if (IsEndWith(file.name, BACKUP_TMP_POSTFIX)) {
             return true;
         }
@@ -250,9 +246,9 @@ bool BackupManager::HaveResidueFile(const std::vector<StoreUtil::FileInfo> &file
     return false;
 }
 
-bool BackupManager::HaveResidueKey(const std::vector<StoreUtil::FileInfo> &files, std::string storeId)
+bool BackupManager::HaveResidueKey(const std::vector<StoreUtil::FileInfo>& files, std::string storeId)
 {
-    for (auto &file : files) {
+    for (auto& file : files) {
         auto prefix = BACKUP_KEY_PREFIX + storeId;
         if (IsBeginWith(file.name, prefix) && IsEndWith(file.name, BACKUP_TMP_POSTFIX)) {
             return true;
@@ -261,17 +257,17 @@ bool BackupManager::HaveResidueKey(const std::vector<StoreUtil::FileInfo> &files
     return false;
 }
 
-std::string BackupManager::GetBackupName(const std::string &fileName)
+std::string BackupManager::GetBackupName(const std::string& fileName)
 {
-    int postFixLen = IsEndWith(fileName, BACKUP_TMP_POSTFIX) ? BACKUP_POSTFIX_SIZE + BACKUP_TMP_POSTFIX_SIZE
-                                                             : BACKUP_POSTFIX_SIZE;
+    int postFixLen =
+        IsEndWith(fileName, BACKUP_TMP_POSTFIX) ? BACKUP_POSTFIX_SIZE + BACKUP_TMP_POSTFIX_SIZE : BACKUP_POSTFIX_SIZE;
     return fileName.substr(0, fileName.length() - postFixLen);
 }
 
-void BackupManager::SetResidueInfo(BackupManager::ResidueInfo &residueInfo,
-    const std::vector<StoreUtil::FileInfo> &files, const std::string &name, const std::string &postFix)
+void BackupManager::SetResidueInfo(BackupManager::ResidueInfo& residueInfo,
+    const std::vector<StoreUtil::FileInfo>& files, const std::string& name, const std::string& postFix)
 {
-    for (const auto &file : files) {
+    for (const auto& file : files) {
         auto fullName = name + postFix;
         auto fullTmpName = fullName + BACKUP_TMP_POSTFIX;
         if ((file.name == fullTmpName) && (postFix == BACKUP_POSTFIX)) {
@@ -292,11 +288,11 @@ void BackupManager::SetResidueInfo(BackupManager::ResidueInfo &residueInfo,
 }
 
 std::map<std::string, BackupManager::ResidueInfo> BackupManager::BuildResidueInfo(
-    const std::vector<StoreUtil::FileInfo> &files, const std::vector<StoreUtil::FileInfo> &keys,
-    const std::string &storeId)
+    const std::vector<StoreUtil::FileInfo>& files, const std::vector<StoreUtil::FileInfo>& keys,
+    const std::string& storeId)
 {
     std::map<std::string, ResidueInfo> residueInfoList;
-    for (auto &file : files) {
+    for (auto& file : files) {
         auto backupName = GetBackupName(file.name);
         if (backupName == AUTO_BACKUP_NAME) {
             continue;
@@ -355,7 +351,7 @@ std::map<std::string, BackupManager::ResidueInfo> BackupManager::BuildResidueInf
  *                          -               -                                   tmp = 0
  *
  * */
-BackupManager::ClearType BackupManager::GetClearType(const BackupManager::ResidueInfo &residueInfo)
+BackupManager::ClearType BackupManager::GetClearType(const BackupManager::ResidueInfo& residueInfo)
 {
     int rawFile = 0;
     int tmpFile = 0;
@@ -384,9 +380,9 @@ BackupManager::ClearType BackupManager::GetClearType(const BackupManager::Residu
 }
 
 void BackupManager::ClearResidueFile(
-    std::map<std::string, ResidueInfo> residueInfo, const std::string &baseDir, const std::string &storeId)
+    std::map<std::string, ResidueInfo> residueInfo, const std::string& baseDir, const std::string& storeId)
 {
-    for (auto &info : residueInfo) {
+    for (auto& info : residueInfo) {
         auto backupFullName = baseDir + BACKUP_TOP_PATH + "/" + storeId + "/" + info.first + BACKUP_POSTFIX;
         auto keyFullName =
             baseDir + KEY_PATH + "/" + BACKUP_KEY_PREFIX + storeId + "_" + info.first + BACKUP_KEY_POSTFIX;
@@ -412,7 +408,7 @@ void BackupManager::ClearResidueFile(
     }
 }
 
-bool BackupManager::IsEndWith(const std::string &fullString, const std::string &end)
+bool BackupManager::IsEndWith(const std::string& fullString, const std::string& end)
 {
     if (fullString.length() >= end.length()) {
         return (fullString.compare(fullString.length() - end.length(), end.length(), end) == 0);
@@ -421,7 +417,7 @@ bool BackupManager::IsEndWith(const std::string &fullString, const std::string &
     }
 }
 
-bool BackupManager::IsBeginWith(const std::string &fullString, const std::string &begin)
+bool BackupManager::IsBeginWith(const std::string& fullString, const std::string& begin)
 {
     if (fullString.length() >= begin.length()) {
         return (fullString.compare(0, begin.length(), begin) == 0);

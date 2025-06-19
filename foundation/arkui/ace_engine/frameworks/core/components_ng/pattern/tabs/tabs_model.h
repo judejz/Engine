@@ -40,10 +40,7 @@ enum class LayoutStyle {
     SPACE_BETWEEN_OR_CENTER,
 };
 
-enum class TabsCacheMode {
-    CACHE_BOTH_SIDE = 0,
-    CACHE_LATEST_SWITCHED
-};
+enum class TabsCacheMode { CACHE_BOTH_SIDE = 0, CACHE_LATEST_SWITCHED };
 
 struct TabsItemDivider final {
     Dimension strokeWidth = 0.0_vp;

@@ -19,7 +19,7 @@
 
 namespace OHOS {
 namespace UDMF {
-TLVObject::TLVObject(std::vector<std::uint8_t> &buffer)
+TLVObject::TLVObject(std::vector<std::uint8_t>& buffer)
 {
     total_ += buffer.size();
     buffer_ = &buffer;
@@ -27,7 +27,7 @@ TLVObject::TLVObject(std::vector<std::uint8_t> &buffer)
     file_ = nullptr;
 }
 
-void TLVObject::SetFile(std::FILE *file)
+void TLVObject::SetFile(std::FILE* file)
 {
     file_ = file;
 }
@@ -75,19 +75,19 @@ void TLVObject::Count(const double value)
     total_ += sizeof(value) + sizeof(TLVHead);
 }
 
-void TLVObject::Count(const std::string &value)
+void TLVObject::Count(const std::string& value)
 {
     total_ += value.size() + sizeof(TLVHead);
 }
 
-void TLVObject::Count(const std::vector<uint8_t> &value)
+void TLVObject::Count(const std::vector<uint8_t>& value)
 {
     std::size_t expectSize = sizeof(TLVHead);
     expectSize += value.size();
     total_ += expectSize;
 }
 
-void TLVObject::Count(const UDVariant &value)
+void TLVObject::Count(const UDVariant& value)
 {
     total_ += sizeof(TLVHead);
     auto int32Value = std::get_if<int32_t>(&value);
@@ -123,7 +123,7 @@ void TLVObject::Count(const UDVariant &value)
     total_ += sizeof(TLVHead);
 }
 
-void TLVObject::Count(const ValueType &value)
+void TLVObject::Count(const ValueType& value)
 {
     total_ += sizeof(TLVHead);
     auto int32Value = std::get_if<int32_t>(&value);
@@ -184,16 +184,16 @@ void TLVObject::Count(const ValueType &value)
     total_ += sizeof(TLVHead);
 }
 
-void TLVObject::Count(const UDDetails &value)
+void TLVObject::Count(const UDDetails& value)
 {
-    for (auto &item : value) {
+    for (auto& item : value) {
         Count(item.first);
         Count(item.second);
     }
     total_ += sizeof(TLVHead);
 }
 
-void TLVObject::Count(const UnifiedKey &value)
+void TLVObject::Count(const UnifiedKey& value)
 {
     Count(value.key);
     Count(value.intention);
@@ -201,14 +201,14 @@ void TLVObject::Count(const UnifiedKey &value)
     Count(value.groupId);
 }
 
-void TLVObject::Count(const Privilege &value)
+void TLVObject::Count(const Privilege& value)
 {
     Count(value.tokenId);
     Count(value.readPermission);
     Count(value.writePermission);
 }
 
-void TLVObject::Count(const std::shared_ptr<OHOS::AAFwk::Want> &value)
+void TLVObject::Count(const std::shared_ptr<OHOS::AAFwk::Want>& value)
 {
     std::size_t expectSize = sizeof(TLVHead);
     Parcel parcel;
@@ -220,7 +220,7 @@ void TLVObject::Count(const std::shared_ptr<OHOS::AAFwk::Want> &value)
     total_ += expectSize;
 }
 
-void TLVObject::Count(const std::shared_ptr<OHOS::Media::PixelMap> &value)
+void TLVObject::Count(const std::shared_ptr<OHOS::Media::PixelMap>& value)
 {
     std::size_t expectSize = sizeof(TLVHead);
     std::vector<std::uint8_t> val;
@@ -232,32 +232,32 @@ void TLVObject::Count(const std::shared_ptr<OHOS::Media::PixelMap> &value)
     total_ += expectSize;
 }
 
-void TLVObject::Count(const std::shared_ptr<Object> &value)
+void TLVObject::Count(const std::shared_ptr<Object>& value)
 {
-    for (auto &item : value->value_) {
+    for (auto& item : value->value_) {
         Count(item.first);
         Count(item.second);
     }
     total_ += sizeof(TLVHead);
 }
 
-void TLVObject::Count(const std::monostate &value)
+void TLVObject::Count(const std::monostate& value)
 {
     total_ += sizeof(TLVHead);
 }
 
-void TLVObject::Count(const void *value)
+void TLVObject::Count(const void* value)
 {
     total_ += sizeof(TLVHead);
 }
 
-bool TLVObject::WriteString(const std::string &value)
+bool TLVObject::WriteString(const std::string& value)
 {
     PrepareBuffer(sizeof(TLVHead) + value.size());
     if (!HasExpectBuffer(sizeof(TLVHead) + value.size())) {
         return false;
     }
-    auto *tlvHead = reinterpret_cast<TLVHead *>(buffer_->data() + cursor_);
+    auto* tlvHead = reinterpret_cast<TLVHead*>(buffer_->data() + cursor_);
     tlvHead->tag = HostToNet(static_cast<uint16_t>(TAG::TAG_STRING));
     tlvHead->len = HostToNet((uint32_t)value.size());
     if (!value.empty()) {
@@ -273,7 +273,7 @@ bool TLVObject::WriteString(const std::string &value)
     return true;
 }
 
-bool TLVObject::ReadString(std::string &value)
+bool TLVObject::ReadString(std::string& value)
 {
     TLVHead head {};
     if (!ReadHead(head)) {
@@ -285,7 +285,7 @@ bool TLVObject::ReadString(std::string &value)
     if (!LoadBufferFormFile(head.len)) {
         return false;
     }
-    value.append(reinterpret_cast<const char *>(buffer_->data() + cursor_), head.len);
+    value.append(reinterpret_cast<const char*>(buffer_->data() + cursor_), head.len);
     cursor_ += head.len;
     if (file_ != nullptr) {
         cursor_ += sizeof(TLVHead);
@@ -293,7 +293,7 @@ bool TLVObject::ReadString(std::string &value)
     return true;
 }
 
-bool TLVObject::WriteVector(const std::vector<uint8_t> &value)
+bool TLVObject::WriteVector(const std::vector<uint8_t>& value)
 {
     PrepareBuffer(sizeof(TLVHead) + value.size());
     if (!HasExpectBuffer(sizeof(TLVHead) + value.size())) {
@@ -315,7 +315,7 @@ bool TLVObject::WriteVector(const std::vector<uint8_t> &value)
     return true;
 }
 
-bool TLVObject::ReadVector(std::vector<uint8_t> &value)
+bool TLVObject::ReadVector(std::vector<uint8_t>& value)
 {
     TLVHead head {};
     if (!ReadHead(head)) {
@@ -336,7 +336,7 @@ bool TLVObject::ReadVector(std::vector<uint8_t> &value)
     return true;
 }
 
-bool TLVObject::WriteVariantInner(TAG &tag, const UDVariant &value)
+bool TLVObject::WriteVariantInner(TAG& tag, const UDVariant& value)
 {
     auto int32Value = std::get_if<int32_t>(&value);
     if (int32Value != nullptr) {
@@ -383,7 +383,7 @@ bool TLVObject::WriteVariantInner(TAG &tag, const UDVariant &value)
     return true;
 }
 
-bool TLVObject::WriteVariant(const UDVariant &value)
+bool TLVObject::WriteVariant(const UDVariant& value)
 {
     if (!HasExpectBuffer(sizeof(TLVHead))) {
         return false;
@@ -414,7 +414,7 @@ bool TLVObject::WriteVariant(const UDVariant &value)
     return true;
 }
 
-bool TLVObject::ReadVariantInner(uint16_t tag, UDVariant &value)
+bool TLVObject::ReadVariantInner(uint16_t tag, UDVariant& value)
 {
     switch (tag) {
         case static_cast<uint16_t>(TAG::TAG_INT32): {
@@ -456,7 +456,7 @@ bool TLVObject::ReadVariantInner(uint16_t tag, UDVariant &value)
     return true;
 }
 
-bool TLVObject::ReadVariant(UDVariant &value)
+bool TLVObject::ReadVariant(UDVariant& value)
 {
     TLVHead head {};
     if (!ReadHead(head)) {
@@ -502,7 +502,7 @@ bool TLVObject::ReadVariant(UDVariant &value)
     return true;
 }
 
-bool TLVObject::WriteVariantInner(TAG &tag, const ValueType &value)
+bool TLVObject::WriteVariantInner(TAG& tag, const ValueType& value)
 {
     if (std::get_if<int32_t>(&value) != nullptr) {
         if (!WriteBasic(TAG::TAG_INT32, std::get<int32_t>(value))) {
@@ -563,7 +563,7 @@ bool TLVObject::WriteVariantInner(TAG &tag, const ValueType &value)
     return true;
 }
 
-bool TLVObject::WriteVariant(const ValueType &value)
+bool TLVObject::WriteVariant(const ValueType& value)
 {
     if (!HasExpectBuffer(sizeof(TLVHead))) {
         return false;
@@ -594,7 +594,7 @@ bool TLVObject::WriteVariant(const ValueType &value)
     return true;
 }
 
-bool TLVObject::ReadVariantInner(uint16_t tag, ValueType &value)
+bool TLVObject::ReadVariantInner(uint16_t tag, ValueType& value)
 {
     switch (tag) {
         case static_cast<uint16_t>(TAG::TAG_INT32): {
@@ -636,7 +636,7 @@ bool TLVObject::ReadVariantInner(uint16_t tag, ValueType &value)
     return true;
 }
 
-bool TLVObject::ReadVariant(ValueType &value)
+bool TLVObject::ReadVariant(ValueType& value)
 {
     TLVHead head {};
     if (!ReadHead(head)) {
@@ -721,7 +721,7 @@ bool TLVObject::ReadVariant(ValueType &value)
     return true;
 }
 
-bool TLVObject::WriteMap(const UDDetails &value)
+bool TLVObject::WriteMap(const UDDetails& value)
 {
     if (!HasExpectBuffer(sizeof(TLVHead))) {
         return false;
@@ -739,7 +739,7 @@ bool TLVObject::WriteMap(const UDDetails &value)
     auto valueCursor = cursor_;
 
     size_t total = 0;
-    for (const auto &item : value) {
+    for (const auto& item : value) {
         if (!WriteString(item.first)) {
             return false;
         }
@@ -761,7 +761,7 @@ bool TLVObject::WriteMap(const UDDetails &value)
     return true;
 }
 
-bool TLVObject::ReadMap(UDDetails &value)
+bool TLVObject::ReadMap(UDDetails& value)
 {
     TLVHead head {};
     if (!ReadHead(head)) {
@@ -791,7 +791,7 @@ bool TLVObject::ReadMap(UDDetails &value)
     return true;
 }
 
-bool TLVObject::WriteObject(const std::shared_ptr<Object> &value)
+bool TLVObject::WriteObject(const std::shared_ptr<Object>& value)
 {
     if (!HasExpectBuffer(sizeof(TLVHead))) {
         return false;
@@ -809,7 +809,7 @@ bool TLVObject::WriteObject(const std::shared_ptr<Object> &value)
     auto valueCursor = cursor_;
 
     size_t total = 0;
-    for (const auto &item : value->value_) {
+    for (const auto& item : value->value_) {
         if (!WriteString(item.first)) {
             return false;
         }
@@ -831,7 +831,7 @@ bool TLVObject::WriteObject(const std::shared_ptr<Object> &value)
     return true;
 }
 
-bool TLVObject::ReadObject(std::shared_ptr<Object> &value)
+bool TLVObject::ReadObject(std::shared_ptr<Object>& value)
 {
     TLVHead head {};
     if (!ReadHead(head)) {
@@ -862,7 +862,7 @@ bool TLVObject::ReadObject(std::shared_ptr<Object> &value)
     return true;
 }
 
-bool TLVObject::WriteWant(const std::shared_ptr<OHOS::AAFwk::Want> &value)
+bool TLVObject::WriteWant(const std::shared_ptr<OHOS::AAFwk::Want>& value)
 {
     Parcel parcel;
     if (!value->Marshalling(parcel)) {
@@ -880,8 +880,8 @@ bool TLVObject::WriteWant(const std::shared_ptr<OHOS::AAFwk::Want> &value)
     cursor_ += sizeof(TLVHead);
 
     if (size != 0) {
-        auto err = memcpy_s(buffer_->data() + cursor_, buffer_->size() - cursor_,
-            reinterpret_cast<const void *>(buffer), size);
+        auto err =
+            memcpy_s(buffer_->data() + cursor_, buffer_->size() - cursor_, reinterpret_cast<const void*>(buffer), size);
         if (err != EOK) {
             return false;
         }
@@ -893,7 +893,7 @@ bool TLVObject::WriteWant(const std::shared_ptr<OHOS::AAFwk::Want> &value)
     return true;
 }
 
-bool TLVObject::ReadWant(std::shared_ptr<OHOS::AAFwk::Want> &value)
+bool TLVObject::ReadWant(std::shared_ptr<OHOS::AAFwk::Want>& value)
 {
     TLVHead head {};
     if (!ReadHead(head)) {
@@ -925,7 +925,7 @@ bool TLVObject::ReadWant(std::shared_ptr<OHOS::AAFwk::Want> &value)
     return true;
 }
 
-bool TLVObject::WritePixelMap(const std::shared_ptr<OHOS::Media::PixelMap> &value)
+bool TLVObject::WritePixelMap(const std::shared_ptr<OHOS::Media::PixelMap>& value)
 {
     std::vector<std::uint8_t> val;
     if (!value->EncodeTlv(val)) {
@@ -952,7 +952,7 @@ bool TLVObject::WritePixelMap(const std::shared_ptr<OHOS::Media::PixelMap> &valu
     return true;
 }
 
-bool TLVObject::ReadPixelMap(std::shared_ptr<OHOS::Media::PixelMap> &value)
+bool TLVObject::ReadPixelMap(std::shared_ptr<OHOS::Media::PixelMap>& value)
 {
     TLVHead head {};
     if (!ReadHead(head)) {
@@ -974,13 +974,13 @@ bool TLVObject::ReadPixelMap(std::shared_ptr<OHOS::Media::PixelMap> &value)
     return true;
 }
 
-bool TLVObject::WriteUndefined(const std::monostate &value)
+bool TLVObject::WriteUndefined(const std::monostate& value)
 {
     PrepareBuffer(sizeof(TLVHead));
     if (!HasExpectBuffer(sizeof(TLVHead))) {
         return false;
     }
-    auto *tlvHead = reinterpret_cast<TLVHead *>(buffer_->data() + cursor_);
+    auto* tlvHead = reinterpret_cast<TLVHead*>(buffer_->data() + cursor_);
     tlvHead->tag = HostToNet(static_cast<uint16_t>(TAG::TAG_UNDEFINED));
     tlvHead->len = HostToNet((uint32_t)0);
     if (!SaveBufferToFile()) {
@@ -990,7 +990,7 @@ bool TLVObject::WriteUndefined(const std::monostate &value)
     return true;
 }
 
-bool TLVObject::ReadUndefined(std::monostate &value)
+bool TLVObject::ReadUndefined(std::monostate& value)
 {
     TLVHead head {};
     if (!ReadHead(head)) {
@@ -1008,13 +1008,13 @@ bool TLVObject::ReadUndefined(std::monostate &value)
     return true;
 }
 
-bool TLVObject::WriteNull(const void *value)
+bool TLVObject::WriteNull(const void* value)
 {
     PrepareBuffer(sizeof(TLVHead));
     if (!HasExpectBuffer(sizeof(TLVHead))) {
         return false;
     }
-    auto *tlvHead = reinterpret_cast<TLVHead *>(buffer_->data() + cursor_);
+    auto* tlvHead = reinterpret_cast<TLVHead*>(buffer_->data() + cursor_);
     tlvHead->tag = HostToNet(static_cast<uint16_t>(TAG::TAG_NULL));
     tlvHead->len = HostToNet((uint32_t)0);
     if (!SaveBufferToFile()) {
@@ -1024,7 +1024,7 @@ bool TLVObject::WriteNull(const void *value)
     return true;
 }
 
-bool TLVObject::ReadNull(void *value)
+bool TLVObject::ReadNull(void* value)
 {
     TLVHead head {};
     if (!ReadHead(head)) {
@@ -1043,7 +1043,7 @@ bool TLVObject::ReadNull(void *value)
     return true;
 }
 
-bool TLVObject::ReadHead(TLVHead &head)
+bool TLVObject::ReadHead(TLVHead& head)
 {
     if (!LoadBufferFormFile(sizeof(TLVHead))) {
         return false;
@@ -1051,9 +1051,8 @@ bool TLVObject::ReadHead(TLVHead &head)
     if (!HasExpectBuffer(sizeof(TLVHead))) {
         return false;
     }
-    const auto *pHead = reinterpret_cast<const TLVHead *>(buffer_->data() + cursor_);
-    if (!HasExpectBuffer(NetToHost(pHead->len)) &&
-        !HasExpectBuffer(NetToHost(pHead->len) + sizeof(TLVHead))) {
+    const auto* pHead = reinterpret_cast<const TLVHead*>(buffer_->data() + cursor_);
+    if (!HasExpectBuffer(NetToHost(pHead->len)) && !HasExpectBuffer(NetToHost(pHead->len) + sizeof(TLVHead))) {
         return false;
     }
     head.tag = NetToHost(pHead->tag);
@@ -1064,7 +1063,7 @@ bool TLVObject::ReadHead(TLVHead &head)
 
 void TLVObject::WriteHead(uint16_t type, size_t tagCursor, uint32_t len)
 {
-    auto *tlvHead = reinterpret_cast<TLVHead *>(buffer_->data() + tagCursor);
+    auto* tlvHead = reinterpret_cast<TLVHead*>(buffer_->data() + tagCursor);
     tlvHead->tag = HostToNet(type);
     tlvHead->len = HostToNet(len);
 }
@@ -1074,19 +1073,19 @@ bool TLVObject::HasExpectBuffer(const uint32_t expectLen) const
     if (file_ != nullptr) {
         return true;
     }
-    if (buffer_== nullptr) {
+    if (buffer_ == nullptr) {
         return false;
     }
     return buffer_->size() >= cursor_ && buffer_->size() - cursor_ >= expectLen;
 }
 
-void TLVObject::PrepareHeader(size_t size, size_t &tagCursor, size_t &valueCursor)
+void TLVObject::PrepareHeader(size_t size, size_t& tagCursor, size_t& valueCursor)
 {
     if (file_ != nullptr) {
         cursor_ = size;
         fseek(file_, -static_cast<long long>(cursor_) - sizeof(TLVHead), SEEK_CUR);
         buffer_->resize(sizeof(TLVHead));
-        tagCursor  = 0;
+        tagCursor = 0;
         valueCursor = 0;
     }
 }

@@ -60,16 +60,15 @@ float ListLanesLayoutAlgorithm::GetChildHeight(LayoutWrapper* layoutWrapper, int
     return mainLen;
 }
 
-float ListLanesLayoutAlgorithm::MeasureAndGetChildHeight(LayoutWrapper* layoutWrapper, int32_t childIndex,
-    bool groupLayoutAll)
+float ListLanesLayoutAlgorithm::MeasureAndGetChildHeight(
+    LayoutWrapper* layoutWrapper, int32_t childIndex, bool groupLayoutAll)
 {
     auto wrapper = layoutWrapper->GetOrCreateChildByIndex(childIndex);
     CHECK_NULL_RETURN(wrapper, 0.0f);
     bool isGroup = wrapper->GetHostTag() == V2::LIST_ITEM_GROUP_ETS_TAG;
     float mainLen = 0.0f;
     if (isGroup) {
-        auto listLayoutProperty =
-            AceType::DynamicCast<ListLayoutProperty>(layoutWrapper->GetLayoutProperty());
+        auto listLayoutProperty = AceType::DynamicCast<ListLayoutProperty>(layoutWrapper->GetLayoutProperty());
         // true: layout forward, true: layout all group items.
         SetListItemGroupParam(wrapper, childIndex, 0.0f, true, listLayoutProperty, true);
         wrapper->Measure(groupLayoutConstraint_);
@@ -85,8 +84,8 @@ float ListLanesLayoutAlgorithm::MeasureAndGetChildHeight(LayoutWrapper* layoutWr
     return mainLen;
 }
 
-void ListLanesLayoutAlgorithm::MeasureGroup(LayoutWrapper* listWrapper, const RefPtr<LayoutWrapper>& groupWrapper,
-    int32_t index, float& pos, bool forward)
+void ListLanesLayoutAlgorithm::MeasureGroup(
+    LayoutWrapper* listWrapper, const RefPtr<LayoutWrapper>& groupWrapper, int32_t index, float& pos, bool forward)
 {
     CHECK_NULL_VOID(groupWrapper);
     auto host = groupWrapper->GetHostNode();
@@ -115,8 +114,8 @@ void ListLanesLayoutAlgorithm::MeasureItem(const RefPtr<LayoutWrapper>& itemWrap
     itemWrapper->Measure(childLayoutConstraint_);
 }
 
-int32_t ListLanesLayoutAlgorithm::LayoutALineForward(LayoutWrapper* layoutWrapper,
-    int32_t& currentIndex, float startPos, float& endPos)
+int32_t ListLanesLayoutAlgorithm::LayoutALineForward(
+    LayoutWrapper* layoutWrapper, int32_t& currentIndex, float startPos, float& endPos)
 {
     float mainLen = 0.0f;
     bool isGroup = false;
@@ -150,8 +149,9 @@ int32_t ListLanesLayoutAlgorithm::LayoutALineForward(LayoutWrapper* layoutWrappe
         } else if (CheckNeedMeasure(wrapper)) {
             MeasureItem(wrapper, currentIndex, true);
         }
-        mainLen = std::max(mainLen, childrenSize_ ? childrenSize_->GetChildSize(currentIndex) :
-            GetMainAxisSize(wrapper->GetGeometryNode()->GetMarginFrameSize(), axis_));
+        mainLen =
+            std::max(mainLen, childrenSize_ ? childrenSize_->GetChildSize(currentIndex)
+                                            : GetMainAxisSize(wrapper->GetGeometryNode()->GetMarginFrameSize(), axis_));
     }
     if (cnt > 0) {
         endPos = startPos + mainLen;
@@ -165,8 +165,8 @@ int32_t ListLanesLayoutAlgorithm::LayoutALineForward(LayoutWrapper* layoutWrappe
     return cnt;
 }
 
-int32_t ListLanesLayoutAlgorithm::LayoutALineBackward(LayoutWrapper* layoutWrapper,
-    int32_t& currentIndex, float endPos, float& startPos)
+int32_t ListLanesLayoutAlgorithm::LayoutALineBackward(
+    LayoutWrapper* layoutWrapper, int32_t& currentIndex, float endPos, float& startPos)
 {
     float mainLen = 0.0f;
     bool isGroup = false;
@@ -204,8 +204,9 @@ int32_t ListLanesLayoutAlgorithm::LayoutALineBackward(LayoutWrapper* layoutWrapp
         } else if (CheckNeedMeasure(wrapper)) {
             MeasureItem(wrapper, currentIndex, false);
         }
-        mainLen = std::max(mainLen, childrenSize_ ? childrenSize_->GetChildSize(currentIndex) :
-            GetMainAxisSize(wrapper->GetGeometryNode()->GetMarginFrameSize(), axis_));
+        mainLen =
+            std::max(mainLen, childrenSize_ ? childrenSize_->GetChildSize(currentIndex)
+                                            : GetMainAxisSize(wrapper->GetGeometryNode()->GetMarginFrameSize(), axis_));
         if (CheckCurRowMeasureFinished(layoutWrapper, currentIndex, isGroup)) {
             break;
         }
@@ -235,7 +236,7 @@ void ListLanesLayoutAlgorithm::SetCacheCount(LayoutWrapper* layoutWrapper, int32
 {
     bool hasGroup = false;
     auto& itemPosition = GetItemPosition();
-    for (auto &pos : itemPosition) {
+    for (auto& pos : itemPosition) {
         if (pos.second.isGroup) {
             hasGroup = true;
             break;
@@ -324,8 +325,9 @@ void ListLanesLayoutAlgorithm::CalculateLanes(const RefPtr<ListLayoutProperty>& 
     }
     float laneGutter = 0.0f;
     if (layoutProperty->GetLaneGutter().has_value()) {
-        laneGutter = ConvertToPx(layoutProperty->GetLaneGutter().value(),
-            layoutConstraint.scaleProperty, crossSizeOptional.value_or(0.0)).value();
+        laneGutter = ConvertToPx(
+            layoutProperty->GetLaneGutter().value(), layoutConstraint.scaleProperty, crossSizeOptional.value_or(0.0))
+                         .value();
         SetLaneGutter(laneGutter);
     }
     lanes_ = CalculateLanesParam(minLaneLength_, maxLaneLength_, lanes, crossSizeOptional, laneGutter);
@@ -344,8 +346,8 @@ float ListLanesLayoutAlgorithm::CalculateLaneCrossOffset(float crossSize, float 
     if (lanes_ <= 0) {
         return 0.0f;
     }
-    return ListLayoutAlgorithm::CalculateLaneCrossOffset((crossSize + GetLaneGutter()) / lanes_,
-        childCrossSize / lanes_);
+    return ListLayoutAlgorithm::CalculateLaneCrossOffset(
+        (crossSize + GetLaneGutter()) / lanes_, childCrossSize / lanes_);
 }
 
 int32_t ListLanesLayoutAlgorithm::GetLazyForEachIndex(const RefPtr<FrameNode>& host)
@@ -439,8 +441,8 @@ int32_t ListLanesLayoutAlgorithm::GetLanesCeil(LayoutWrapper* layoutWrapper, int
     return index;
 }
 
-void ListLanesLayoutAlgorithm::LayoutCachedALine(LayoutWrapper* layoutWrapper,
-    std::pair<const int, ListItemInfo>& pos, int32_t startIndex, float crossSize)
+void ListLanesLayoutAlgorithm::LayoutCachedALine(
+    LayoutWrapper* layoutWrapper, std::pair<const int, ListItemInfo>& pos, int32_t startIndex, float crossSize)
 {
     auto wrapper = layoutWrapper->GetChildByIndex(pos.first, true);
     CHECK_NULL_VOID(wrapper);
@@ -449,8 +451,8 @@ void ListLanesLayoutAlgorithm::LayoutCachedALine(LayoutWrapper* layoutWrapper,
     wrapper->SetActive(false);
 }
 
-std::list<int32_t> ListLanesLayoutAlgorithm::LayoutCachedALineForward(LayoutWrapper* layoutWrapper,
-    int32_t& index, float& startPos, float crossSize)
+std::list<int32_t> ListLanesLayoutAlgorithm::LayoutCachedALineForward(
+    LayoutWrapper* layoutWrapper, int32_t& index, float& startPos, float crossSize)
 {
     std::list<int32_t> predictBuildList;
     ListLayoutAlgorithm::PositionMap posMap;
@@ -488,7 +490,7 @@ std::list<int32_t> ListLanesLayoutAlgorithm::LayoutCachedALineForward(LayoutWrap
         auto endPos = startPos + mainLen;
         startPos = endPos + GetSpaceWidth();
         auto startIndex = index;
-        for (auto& pos: posMap) {
+        for (auto& pos : posMap) {
             pos.second.endPos = endPos;
             LayoutCachedALine(layoutWrapper, pos, startIndex, crossSize);
         }
@@ -497,8 +499,8 @@ std::list<int32_t> ListLanesLayoutAlgorithm::LayoutCachedALineForward(LayoutWrap
     return predictBuildList;
 }
 
-std::list<int32_t> ListLanesLayoutAlgorithm::LayoutCachedALineBackward(LayoutWrapper* layoutWrapper,
-    int32_t& index, float& endPos, float crossSize)
+std::list<int32_t> ListLanesLayoutAlgorithm::LayoutCachedALineBackward(
+    LayoutWrapper* layoutWrapper, int32_t& index, float& endPos, float crossSize)
 {
     std::list<int32_t> predictBuildList;
     ListLayoutAlgorithm::PositionMap posMap;
@@ -537,7 +539,7 @@ std::list<int32_t> ListLanesLayoutAlgorithm::LayoutCachedALineBackward(LayoutWra
         auto startPos = endPos - mainLen;
         endPos = startPos - GetSpaceWidth();
         auto startIndex = index - cnt + 1;
-        for (auto& pos: posMap) {
+        for (auto& pos : posMap) {
             pos.second.startPos = startPos;
             LayoutCachedALine(layoutWrapper, pos, startIndex, crossSize);
         }
@@ -575,8 +577,8 @@ float ListLanesLayoutAlgorithm::GetLayoutCrossAxisSize(LayoutWrapper* layoutWrap
     return GetCrossAxisSize(size, axis_);
 }
 
-int32_t ListLanesLayoutAlgorithm::LayoutCachedForward(LayoutWrapper* layoutWrapper,
-    int32_t cacheCount, int32_t cached, int32_t& currIndex)
+int32_t ListLanesLayoutAlgorithm::LayoutCachedForward(
+    LayoutWrapper* layoutWrapper, int32_t cacheCount, int32_t cached, int32_t& currIndex)
 {
     ACE_SCOPED_TRACE("LayoutCachedForward:%d,%d", cacheCount, cached);
     float crossSize = GetLayoutCrossAxisSize(layoutWrapper);
@@ -607,7 +609,7 @@ int32_t ListLanesLayoutAlgorithm::LayoutCachedForward(LayoutWrapper* layoutWrapp
             posMap[currIndex + i] = { id, startPos, startPos + mainLen, isGroup };
         }
         auto startIndex = currIndex;
-        for (auto& pos: posMap) {
+        for (auto& pos : posMap) {
             pos.second.endPos = startPos + mainLen;
             LayoutCachedALine(layoutWrapper, pos, startIndex, crossSize);
         }
@@ -626,8 +628,8 @@ int32_t ListLanesLayoutAlgorithm::LayoutCachedForward(LayoutWrapper* layoutWrapp
     return -1;
 }
 
-int32_t ListLanesLayoutAlgorithm::LayoutCachedBackward(LayoutWrapper* layoutWrapper,
-    int32_t cacheCount, int32_t cached, int32_t& currIndex)
+int32_t ListLanesLayoutAlgorithm::LayoutCachedBackward(
+    LayoutWrapper* layoutWrapper, int32_t cacheCount, int32_t cached, int32_t& currIndex)
 {
     ACE_SCOPED_TRACE("LayoutCachedBackward:%d,%d", cacheCount, cached);
     float crossSize = GetLayoutCrossAxisSize(layoutWrapper);
@@ -661,7 +663,7 @@ int32_t ListLanesLayoutAlgorithm::LayoutCachedBackward(LayoutWrapper* layoutWrap
             }
         }
         auto startIndex = currIndex - cnt + 1;
-        for (auto& pos: posMap) {
+        for (auto& pos : posMap) {
             pos.second.startPos = endPos - mainLen;
             LayoutCachedALine(layoutWrapper, pos, startIndex, crossSize);
         }

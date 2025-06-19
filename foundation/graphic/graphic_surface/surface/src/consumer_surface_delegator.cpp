@@ -26,7 +26,7 @@ sptr<ConsumerSurfaceDelegator> ConsumerSurfaceDelegator::Create()
 }
 
 GSError ConsumerSurfaceDelegator::DequeueBuffer(const BufferRequestConfig& config, sptr<BufferExtraData>& bedata,
-                                                struct IBufferProducer::RequestBufferReturnValue& retval)
+    struct IBufferProducer::RequestBufferReturnValue& retval)
 {
     return GSERROR_OK;
 }
@@ -57,8 +57,8 @@ bool ConsumerSurfaceDelegator::SetBufferQueue(BufferQueue* bufferQueue)
     return true;
 }
 
-int ConsumerSurfaceDelegator::OnRemoteRequest(uint32_t code,
-    MessageParcel& data, MessageParcel& reply, MessageOption& option)
+int ConsumerSurfaceDelegator::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     return ERR_NONE;
 }

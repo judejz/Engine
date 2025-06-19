@@ -24,34 +24,14 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 namespace {
-std::vector<FontStyle> FONTSTYLE_TYPES = {
-    FontStyle::NORMAL, FontStyle::ITALIC
-};
+std::vector<FontStyle> FONTSTYLE_TYPES = { FontStyle::NORMAL, FontStyle::ITALIC };
 
-std::vector<TextAlign> TEXT_ALIGNS = {
-    TextAlign::START,
-    TextAlign::CENTER,
-    TextAlign::END,
-    TextAlign::LEFT,
-    TextAlign::RIGHT,
-    TextAlign::JUSTIFY
-};
-std::vector<TextOverflow> TEXTOVERFLOW = {
-    TextOverflow::NONE,
-    TextOverflow::CLIP,
-    TextOverflow::ELLIPSIS,
-    TextOverflow::MARQUEE
-};
-std::vector<TextCase> TEXTCASE = {
-    TextCase::NORMAL,
-    TextCase::LOWERCASE,
-    TextCase::UPPERCASE
-};
-std::vector<WordBreak> WORDBREAK = {
-    WordBreak::NORMAL,
-    WordBreak::BREAK_ALL,
-    WordBreak::BREAK_WORD
-};
+std::vector<TextAlign> TEXT_ALIGNS = { TextAlign::START, TextAlign::CENTER, TextAlign::END, TextAlign::LEFT,
+    TextAlign::RIGHT, TextAlign::JUSTIFY };
+std::vector<TextOverflow> TEXTOVERFLOW = { TextOverflow::NONE, TextOverflow::CLIP, TextOverflow::ELLIPSIS,
+    TextOverflow::MARQUEE };
+std::vector<TextCase> TEXTCASE = { TextCase::NORMAL, TextCase::LOWERCASE, TextCase::UPPERCASE };
+std::vector<WordBreak> WORDBREAK = { WordBreak::NORMAL, WordBreak::BREAK_ALL, WordBreak::BREAK_WORD };
 
 MeasureContext FromCJCreateMeasureContext(CJMeasureContextToC context)
 {
@@ -68,51 +48,38 @@ MeasureContext FromCJCreateMeasureContext(CJMeasureContextToC context)
     measureContext.wordBreak = WORDBREAK[context.wordBreak];
 
     if (context.constraintWidth.hasValue) {
-        measureContext.constraintWidth = Dimension(
-            context.constraintWidth.value.value,
-            DimensionUnit(context.constraintWidth.value.unitType)
-        );
+        measureContext.constraintWidth =
+            Dimension(context.constraintWidth.value.value, DimensionUnit(context.constraintWidth.value.unitType));
     }
 
     if (context.fontSize.hasValue) {
-        measureContext.fontSize = Dimension(
-            context.fontSize.value.value,
-            DimensionUnit(context.fontSize.value.unitType)
-        );
+        measureContext.fontSize =
+            Dimension(context.fontSize.value.value, DimensionUnit(context.fontSize.value.unitType));
     }
 
     if (context.lineHeight.hasValue) {
-        measureContext.lineHeight = Dimension(
-            context.lineHeight.value.value,
-            DimensionUnit(context.lineHeight.value.unitType)
-        );
+        measureContext.lineHeight =
+            Dimension(context.lineHeight.value.value, DimensionUnit(context.lineHeight.value.unitType));
     }
 
     if (context.baselineOffset.hasValue) {
-        measureContext.baselineOffset = Dimension(
-            context.baselineOffset.value.value,
-            DimensionUnit(context.baselineOffset.value.unitType)
-        );
+        measureContext.baselineOffset =
+            Dimension(context.baselineOffset.value.value, DimensionUnit(context.baselineOffset.value.unitType));
     }
 
     if (context.letterSpacing.hasValue) {
-        measureContext.letterSpacing = Dimension(
-            context.letterSpacing.value.value,
-            DimensionUnit(context.letterSpacing.value.unitType)
-        );
+        measureContext.letterSpacing =
+            Dimension(context.letterSpacing.value.value, DimensionUnit(context.letterSpacing.value.unitType));
     }
 
     if (context.textIndent.hasValue) {
-        measureContext.textIndent = Dimension(
-            context.textIndent.value.value,
-            DimensionUnit(context.textIndent.value.unitType)
-        );
+        measureContext.textIndent =
+            Dimension(context.textIndent.value.value, DimensionUnit(context.textIndent.value.unitType));
     }
 
     return measureContext;
 }
 } // namespace
-
 
 extern "C" {
 double FfiMeasureText(const CJMeasureContextToC cjcontext)

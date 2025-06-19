@@ -22,21 +22,22 @@
 
 // Generate 'TypeInfo' for each classes.
 // And using hash code of its name for 'TypeId'.
-#define DECLARE_CLASS_TYPE_INFO(classname)                                              \
-public:                                                                                 \
-    static const char* TypeName()                                                       \
-    {                                                                                   \
-        return #classname;                                                              \
-    }                                                                                   \
-    static TypeInfoBase::IdType TypeId()                                                \
-    {                                                                                   \
-        static TypeInfoBase::IdType myTypeId = std::hash<std::string> {}(TypeName());   \
-        return myTypeId;                                                                \
-    }                                                                                   \
+#define DECLARE_CLASS_TYPE_INFO(classname)                                            \
+public:                                                                               \
+    static const char* TypeName()                                                     \
+    {                                                                                 \
+        return #classname;                                                            \
+    }                                                                                 \
+    static TypeInfoBase::IdType TypeId()                                              \
+    {                                                                                 \
+        static TypeInfoBase::IdType myTypeId = std::hash<std::string> {}(TypeName()); \
+        return myTypeId;                                                              \
+    }                                                                                 \
     DECLARE_CLASS_TYPE_SIZE(classname)
 
 // Integrate it into class declaration to support 'DynamicCast'.
-#define DECLARE_RELATIONSHIP_OF_CLASSES(classname, ...) DECLARE_CLASS_TYPE_INFO(classname)            \
+#define DECLARE_RELATIONSHIP_OF_CLASSES(classname, ...)                                               \
+    DECLARE_CLASS_TYPE_INFO(classname)                                                                \
 protected:                                                                                            \
     template<class __T, class __O, class... __V>                                                      \
     uintptr_t TrySafeCastById(TypeInfoBase::IdType id) const                                          \
@@ -84,7 +85,10 @@ protected:
 
     virtual IdType GetTypeId() const = 0;
     virtual const char* GetTypeName() const = 0;
-    virtual size_t GetTypeSize() const { return 0; }
+    virtual size_t GetTypeSize() const
+    {
+        return 0;
+    }
 };
 
 class TypeInfoHelper final {

@@ -33,9 +33,9 @@ enum TraceSwitch {
 };
 class __attribute__((visibility("hidden"))) DdsTrace {
 public:
-    using Action = std::function<void(const std::string &value, uint64_t delta)>;
+    using Action = std::function<void(const std::string& value, uint64_t delta)>;
     using System = std::chrono::system_clock;
-    DdsTrace(const std::string &value, unsigned int option = BYTRACE_ON, Action action = nullptr)
+    DdsTrace(const std::string& value, unsigned int option = BYTRACE_ON, Action action = nullptr)
     {
         traceSwitch_ = option;
         traceValue_ = value;
@@ -53,7 +53,7 @@ public:
     }
 
 private:
-    void Start(const std::string &value)
+    void Start(const std::string& value)
     {
         if ((traceSwitch_ & BYTRACE_ON) == BYTRACE_ON) {
             StartTrace(HITRACE_TAG_DISTRIBUTEDDATA, value);
@@ -65,7 +65,7 @@ private:
             lastTime_ = System::now();
         }
     }
-    void Finish(const std::string &value)
+    void Finish(const std::string& value)
     {
         if ((traceSwitch_ & BYTRACE_ON) == BYTRACE_ON) {
             FinishTrace(HITRACE_TAG_DISTRIBUTEDDATA);
@@ -78,9 +78,9 @@ private:
         }
     }
     Action action_;
-    std::string traceValue_{ };
+    std::string traceValue_ {};
     HiviewDFX::HiTraceId traceId_;
-    uint32_t traceSwitch_{ 0 };
+    uint32_t traceSwitch_ { 0 };
     System::time_point lastTime_;
 };
 } // namespace DistributedDataDfx

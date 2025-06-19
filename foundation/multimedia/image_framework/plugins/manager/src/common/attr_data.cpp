@@ -45,8 +45,7 @@ namespace MultimediaPlugin {
 using std::set;
 using std::string;
 
-AttrData::AttrData() : type_(AttrDataType::ATTR_DATA_NULL)
-{}
+AttrData::AttrData() : type_(AttrDataType::ATTR_DATA_NULL) {}
 
 AttrData::AttrData(bool value) : type_(AttrDataType::ATTR_DATA_BOOL)
 {
@@ -58,7 +57,7 @@ AttrData::AttrData(uint32_t value) : type_(AttrDataType::ATTR_DATA_UINT32)
     value_.uint32Value = value;
 }
 
-AttrData::AttrData(const string &value) : type_(AttrDataType::ATTR_DATA_STRING)
+AttrData::AttrData(const string& value) : type_(AttrDataType::ATTR_DATA_STRING)
 {
     value_.stringValue = new (std::nothrow) string(value);
     if (value_.stringValue == nullptr) {
@@ -67,7 +66,7 @@ AttrData::AttrData(const string &value) : type_(AttrDataType::ATTR_DATA_STRING)
     }
 }
 
-AttrData::AttrData(string &&value) : type_(AttrDataType::ATTR_DATA_STRING)
+AttrData::AttrData(string&& value) : type_(AttrDataType::ATTR_DATA_STRING)
 {
     value_.stringValue = new (std::nothrow) string(std::move(value));
     if (value_.stringValue == nullptr) {
@@ -86,7 +85,7 @@ AttrData::AttrData(uint32_t lowerBound, uint32_t upperBound) : type_(AttrDataTyp
     value_.uint32Rang[UPPER_BOUND_INDEX] = upperBound;
 }
 
-AttrData::AttrData(const AttrData &data)
+AttrData::AttrData(const AttrData& data)
 {
     switch (data.type_) {
         case AttrDataType::ATTR_DATA_BOOL: {
@@ -124,7 +123,7 @@ AttrData::AttrData(const AttrData &data)
     }
 }
 
-AttrData::AttrData(AttrData &&data) noexcept
+AttrData::AttrData(AttrData&& data) noexcept
 {
     if (memcpy_s(&value_, sizeof(value_), &data.value_, sizeof(data.value_)) == EOK) {
         type_ = data.type_;
@@ -140,7 +139,7 @@ AttrData::~AttrData()
     ClearData();
 }
 
-AttrData &AttrData::operator=(const AttrData &data)
+AttrData& AttrData::operator=(const AttrData& data)
 {
     // make a copy, avoid self-assignment problems.
     AttrData temp(data);
@@ -156,7 +155,7 @@ AttrData &AttrData::operator=(const AttrData &data)
     return *this;
 }
 
-AttrData &AttrData::operator=(AttrData &&data) noexcept
+AttrData& AttrData::operator=(AttrData&& data) noexcept
 {
     // case if self-assignment.
     if (&data == this) {
@@ -189,14 +188,14 @@ void AttrData::SetData(uint32_t value)
     type_ = AttrDataType::ATTR_DATA_UINT32;
 }
 
-uint32_t AttrData::SetData(const string &value)
+uint32_t AttrData::SetData(const string& value)
 {
     if (type_ == AttrDataType::ATTR_DATA_STRING) {
         *(value_.stringValue) = value;
         return SUCCESS;
     }
 
-    string *newValue = new (std::nothrow) string(value);
+    string* newValue = new (std::nothrow) string(value);
     if (newValue == nullptr) {
         IMAGE_LOGE("SetData: alloc string result null!");
         return ERR_INTERNAL;
@@ -208,14 +207,14 @@ uint32_t AttrData::SetData(const string &value)
     return SUCCESS;
 }
 
-uint32_t AttrData::SetData(string &&value)
+uint32_t AttrData::SetData(string&& value)
 {
     if (type_ == AttrDataType::ATTR_DATA_STRING) {
         *(value_.stringValue) = std::move(value);
         return SUCCESS;
     }
 
-    string *newValue = new (std::nothrow) string(std::move(value));
+    string* newValue = new (std::nothrow) string(std::move(value));
     if (newValue == nullptr) {
         IMAGE_LOGE("SetData: alloc string result null!");
         return ERR_INTERNAL;
@@ -230,8 +229,8 @@ uint32_t AttrData::SetData(string &&value)
 uint32_t AttrData::SetData(uint32_t lowerBound, uint32_t upperBound)
 {
     if (lowerBound > upperBound) {
-        IMAGE_LOGE("SetData: lowerBound is upper than upperBound, lower: %{public}u, upper: %{public}u.",
-            lowerBound, upperBound);
+        IMAGE_LOGE("SetData: lowerBound is upper than upperBound, lower: %{public}u, upper: %{public}u.", lowerBound,
+            upperBound);
         return ERR_INVALID_PARAMETER;
     }
 
@@ -303,7 +302,7 @@ uint32_t AttrData::InsertSet(uint32_t value)
     return SUCCESS;
 }
 
-uint32_t AttrData::InsertSet(const string &value)
+uint32_t AttrData::InsertSet(const string& value)
 {
     if (type_ == AttrDataType::ATTR_DATA_NULL) {
         value_.stringSet = new (std::nothrow) set<string>({ value });
@@ -330,7 +329,7 @@ uint32_t AttrData::InsertSet(const string &value)
     return SUCCESS;
 }
 
-uint32_t AttrData::InsertSet(string &&value)
+uint32_t AttrData::InsertSet(string&& value)
 {
     if (type_ == AttrDataType::ATTR_DATA_NULL) {
         value_.stringSet = new (std::nothrow) set<string>;
@@ -394,7 +393,7 @@ bool AttrData::InRange(uint32_t value) const
     }
 }
 
-bool AttrData::InRange(const string &value) const
+bool AttrData::InRange(const string& value) const
 {
     switch (type_) {
         case AttrDataType::ATTR_DATA_STRING: {
@@ -410,7 +409,7 @@ bool AttrData::InRange(const string &value) const
     }
 }
 
-bool AttrData::InRange(const AttrData &data) const
+bool AttrData::InRange(const AttrData& data) const
 {
     switch (data.type_) {
         case AttrDataType::ATTR_DATA_NULL: {
@@ -446,7 +445,7 @@ AttrDataType AttrData::GetType() const
     return type_;
 }
 
-uint32_t AttrData::GetMinValue(uint32_t &value) const
+uint32_t AttrData::GetMinValue(uint32_t& value) const
 {
     switch (type_) {
         case AttrDataType::ATTR_DATA_UINT32: {
@@ -473,7 +472,7 @@ uint32_t AttrData::GetMinValue(uint32_t &value) const
     }
 }
 
-uint32_t AttrData::GetMaxValue(uint32_t &value) const
+uint32_t AttrData::GetMaxValue(uint32_t& value) const
 {
     switch (type_) {
         case AttrDataType::ATTR_DATA_UINT32: {
@@ -501,7 +500,7 @@ uint32_t AttrData::GetMaxValue(uint32_t &value) const
     }
 }
 
-uint32_t AttrData::GetMinValue(const string *&value) const
+uint32_t AttrData::GetMinValue(const string*& value) const
 {
     switch (type_) {
         case AttrDataType::ATTR_DATA_STRING: {
@@ -525,7 +524,7 @@ uint32_t AttrData::GetMinValue(const string *&value) const
     }
 }
 
-uint32_t AttrData::GetMaxValue(const string *&value) const
+uint32_t AttrData::GetMaxValue(const string*& value) const
 {
     switch (type_) {
         case AttrDataType::ATTR_DATA_STRING: {
@@ -549,7 +548,7 @@ uint32_t AttrData::GetMaxValue(const string *&value) const
     }
 }
 
-uint32_t AttrData::GetValue(bool &value) const
+uint32_t AttrData::GetValue(bool& value) const
 {
     if (type_ != AttrDataType::ATTR_DATA_BOOL) {
         IMAGE_LOGE("Get uint32 value: not a bool AttrData type: %{public}d.", type_);
@@ -560,7 +559,7 @@ uint32_t AttrData::GetValue(bool &value) const
     return SUCCESS;
 }
 
-uint32_t AttrData::GetValue(uint32_t &value) const
+uint32_t AttrData::GetValue(uint32_t& value) const
 {
     if (type_ != AttrDataType::ATTR_DATA_UINT32) {
         IMAGE_LOGE("Get uint32 value: not a uint32 AttrData type: %{public}d.", type_);
@@ -571,7 +570,7 @@ uint32_t AttrData::GetValue(uint32_t &value) const
     return SUCCESS;
 }
 
-uint32_t AttrData::GetValue(string &value) const
+uint32_t AttrData::GetValue(string& value) const
 {
     if (type_ != AttrDataType::ATTR_DATA_STRING) {
         IMAGE_LOGE("Get string value by reference: not a string AttrData type: %{public}d.", type_);
@@ -582,7 +581,7 @@ uint32_t AttrData::GetValue(string &value) const
     return SUCCESS;
 }
 
-uint32_t AttrData::GetValue(const string *&value) const
+uint32_t AttrData::GetValue(const string*& value) const
 {
     if (type_ != AttrDataType::ATTR_DATA_STRING) {
         IMAGE_LOGE("Get string value: not a string AttrData type: %{public}d.", type_);
@@ -594,7 +593,7 @@ uint32_t AttrData::GetValue(const string *&value) const
 }
 
 // ------------------------------- private method -------------------------------
-uint32_t AttrData::InitStringAttrData(const AttrData &data)
+uint32_t AttrData::InitStringAttrData(const AttrData& data)
 {
     value_.stringValue = new (std::nothrow) string(*(data.value_.stringValue));
     if (value_.stringValue == nullptr) {
@@ -606,7 +605,7 @@ uint32_t AttrData::InitStringAttrData(const AttrData &data)
     return SUCCESS;
 }
 
-uint32_t AttrData::InitUint32SetAttrData(const AttrData &data)
+uint32_t AttrData::InitUint32SetAttrData(const AttrData& data)
 {
     value_.uint32Set = new (std::nothrow) set<uint32_t>(*(data.value_.uint32Set));
     if (value_.uint32Set == nullptr) {
@@ -618,7 +617,7 @@ uint32_t AttrData::InitUint32SetAttrData(const AttrData &data)
     return SUCCESS;
 }
 
-uint32_t AttrData::InitStringSetAttrData(const AttrData &data)
+uint32_t AttrData::InitStringSetAttrData(const AttrData& data)
 {
     value_.stringSet = new (std::nothrow) set<string>(*(data.value_.stringSet));
     if (value_.stringSet == nullptr) {
@@ -635,7 +634,7 @@ bool AttrData::InRangeUint32Range(uint32_t value) const
     return value >= value_.uint32Rang[LOWER_BOUND_INDEX] && value <= value_.uint32Rang[UPPER_BOUND_INDEX];
 }
 
-bool AttrData::InRange(const set<uint32_t> &uint32Set) const
+bool AttrData::InRange(const set<uint32_t>& uint32Set) const
 {
     if (uint32Set.empty()) {
         return false;
@@ -650,14 +649,14 @@ bool AttrData::InRange(const set<uint32_t> &uint32Set) const
     return true;
 }
 
-bool AttrData::InRange(const set<string> &stringSet) const
+bool AttrData::InRange(const set<string>& stringSet) const
 {
     if (stringSet.empty()) {
         IMAGE_LOGD("InRange: empty set of parameter.");
         return false;
     }
 
-    for (const string &value : stringSet) {
+    for (const string& value : stringSet) {
         if (!InRange(value)) {
             return false;
         }

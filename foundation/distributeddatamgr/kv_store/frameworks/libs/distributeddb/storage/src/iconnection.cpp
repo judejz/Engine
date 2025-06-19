@@ -17,10 +17,7 @@
 #include "runtime_context.h"
 
 namespace DistributedDB {
-IConnection::IConnection()
-    : connectionId_(0)
-{
-}
+IConnection::IConnection() : connectionId_(0) {}
 
 uint64_t IConnection::GetConnectionId()
 {
@@ -34,4 +31,4 @@ uint64_t IConnection::GetConnectionId()
     }
     return connectionId_;
 }
-}
+} // namespace DistributedDB

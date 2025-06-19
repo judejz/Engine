@@ -21,15 +21,15 @@
 namespace DistributedDB {
 class HeaderConverter {
 public:
-    static void ConvertHostToNet(const CommPhyHeader &headerOriginal, CommPhyHeader &headerConverted);
-    static void ConvertHostToNet(const CommPhyOptHeader &headerOriginal, CommPhyOptHeader &headerConverted);
-    static void ConvertHostToNet(const CommDivergeHeader &headerOriginal, CommDivergeHeader &headerConverted);
-    static void ConvertHostToNet(const MessageHeader &headerOriginal, MessageHeader &headerConverted);
+    static void ConvertHostToNet(const CommPhyHeader& headerOriginal, CommPhyHeader& headerConverted);
+    static void ConvertHostToNet(const CommPhyOptHeader& headerOriginal, CommPhyOptHeader& headerConverted);
+    static void ConvertHostToNet(const CommDivergeHeader& headerOriginal, CommDivergeHeader& headerConverted);
+    static void ConvertHostToNet(const MessageHeader& headerOriginal, MessageHeader& headerConverted);
 
-    static void ConvertNetToHost(const CommPhyHeader &headerOriginal, CommPhyHeader &headerConverted);
-    static void ConvertNetToHost(const CommPhyOptHeader &headerOriginal, CommPhyOptHeader &headerConverted);
-    static void ConvertNetToHost(const CommDivergeHeader &headerOriginal, CommDivergeHeader &headerConverted);
-    static void ConvertNetToHost(const MessageHeader &headerOriginal, MessageHeader &headerConverted);
+    static void ConvertNetToHost(const CommPhyHeader& headerOriginal, CommPhyHeader& headerConverted);
+    static void ConvertNetToHost(const CommPhyOptHeader& headerOriginal, CommPhyOptHeader& headerConverted);
+    static void ConvertNetToHost(const CommDivergeHeader& headerOriginal, CommDivergeHeader& headerConverted);
+    static void ConvertNetToHost(const MessageHeader& headerOriginal, MessageHeader& headerConverted);
 };
 } // namespace DistributedDB
 

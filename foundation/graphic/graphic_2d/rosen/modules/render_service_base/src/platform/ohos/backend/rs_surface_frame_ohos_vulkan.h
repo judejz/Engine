@@ -27,8 +27,8 @@ namespace Rosen {
 
 class RSSurfaceFrameOhosVulkan : public RSSurfaceFrameOhos {
 public:
-    RSSurfaceFrameOhosVulkan(std::shared_ptr<Drawing::Surface> surface, int32_t width,
-        int32_t height, int32_t bufferAge);
+    RSSurfaceFrameOhosVulkan(
+        std::shared_ptr<Drawing::Surface> surface, int32_t width, int32_t height, int32_t bufferAge);
     ~RSSurfaceFrameOhosVulkan() override = default;
 
     Drawing::Canvas* GetCanvas() override;

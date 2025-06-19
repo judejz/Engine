@@ -61,9 +61,7 @@ PathEffect::PathEffect() noexcept
     : type_(PathEffect::PathEffectType::NO_TYPE), impl_(ImplFactory::CreatePathEffectImpl())
 {}
 
-PathEffect::PathEffect(PathEffectType t) noexcept
-    : type_(t), impl_(ImplFactory::CreatePathEffectImpl())
-{}
+PathEffect::PathEffect(PathEffectType t) noexcept : type_(t), impl_(ImplFactory::CreatePathEffectImpl()) {}
 
 PathEffect::PathEffectType PathEffect::GetType() const
 {

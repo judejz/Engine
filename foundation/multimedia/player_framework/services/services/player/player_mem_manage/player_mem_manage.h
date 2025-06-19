@@ -31,21 +31,21 @@ struct MemManageRecall {
     ResetForMemManageRecall resetBackGroundRecall;
     ResetForMemManageRecall resetMemmgrRecall;
     RecoverByMemManageRecall recoverRecall;
-    void *signAddr;
+    void* signAddr;
 };
 class PlayerMemManage {
 public:
     virtual ~PlayerMemManage();
 
     static PlayerMemManage& GetInstance();
-    int32_t RegisterPlayerServer(int32_t uid, int32_t pid, const MemManageRecall &memRecallStruct);
-    int32_t DeregisterPlayerServer(const MemManageRecall &memRecallStruct);
+    int32_t RegisterPlayerServer(int32_t uid, int32_t pid, const MemManageRecall& memRecallStruct);
+    int32_t DeregisterPlayerServer(const MemManageRecall& memRecallStruct);
     int32_t HandleForceReclaim(int32_t uid, int32_t pid);
     int32_t HandleOnTrim(Memory::SystemMemoryLevel level);
     int32_t RecordAppState(int32_t uid, int32_t pid, int32_t state);
     void HandleOnConnected();
     void HandleOnDisconnected();
-    void HandleOnRemoteDied(const wptr<IRemoteObject> &object);
+    void HandleOnRemoteDied(const wptr<IRemoteObject>& object);
 
 private:
     struct AppPlayerInfo {
@@ -58,13 +58,13 @@ private:
     bool Init();
     void ProbeTask();
     void HandleOnTrimLevelLow();
-    void FindBackGroundPlayerFromVec(AppPlayerInfo &appPlayerInfo);
-    void FindFrontGroundPlayerFromVec(AppPlayerInfo &appPlayerInfo);
+    void FindBackGroundPlayerFromVec(AppPlayerInfo& appPlayerInfo);
+    void FindFrontGroundPlayerFromVec(AppPlayerInfo& appPlayerInfo);
     void FindProbeTaskPlayer();
-    void FindDeregisterPlayerFromVec(bool &isFind, AppPlayerInfo &appPlayerInfo,
-        const MemManageRecall &memRecallStruct);
-    void AwakeFrontGroundAppMedia(AppPlayerInfo &appPlayerInfo);
-    void SetAppPlayerInfo(AppPlayerInfo &appPlayerInfo, int32_t state);
+    void FindDeregisterPlayerFromVec(
+        bool& isFind, AppPlayerInfo& appPlayerInfo, const MemManageRecall& memRecallStruct);
+    void AwakeFrontGroundAppMedia(AppPlayerInfo& appPlayerInfo);
+    void SetAppPlayerInfo(AppPlayerInfo& appPlayerInfo, int32_t state);
     void RemoteDieAgainRegisterActiveApps();
     static void WritePurgeableEvent(int32_t level, int32_t useTime);
 
@@ -79,6 +79,6 @@ private:
     std::unique_ptr<TaskQueue> probeTaskQueue_;
     bool isProbeTaskCreated_ = false;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif // PLAYER_MEM_MANAGE_H

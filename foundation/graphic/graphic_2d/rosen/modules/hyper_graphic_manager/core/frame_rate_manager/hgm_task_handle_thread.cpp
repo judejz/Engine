@@ -70,4 +70,4 @@ void HgmTaskHandleThread::RemoveEvent(std::string eventId)
         handler_->RemoveTask(eventId);
     }
 }
-}
+} // namespace OHOS::Rosen

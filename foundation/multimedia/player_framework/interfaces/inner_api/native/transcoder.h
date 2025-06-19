@@ -38,9 +38,7 @@ using ConfigMap = std::map<std::string, int32_t>;
  * @since 5.0
  * @version 5.0
  */
-enum TransCoderErrorType : int32_t {
-    TRANSCODER_ERROR_INTERNAL
-};
+enum TransCoderErrorType : int32_t { TRANSCODER_ERROR_INTERNAL };
 
 enum TransCoderOnInfoType : int32_t {
     /* return the current progress of transcoder automatically. */
@@ -67,7 +65,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual void OnError(int32_t errorCode, const std::string &errorMsg) = 0;
+    virtual void OnError(int32_t errorCode, const std::string& errorMsg) = 0;
 
     /**
      * @brief Called when an information event occurs during transcodering. This callback is used to report
@@ -199,7 +197,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetTransCoderCallback(const std::shared_ptr<TransCoderCallback> &callback) = 0;
+    virtual int32_t SetTransCoderCallback(const std::shared_ptr<TransCoderCallback>& callback) = 0;
 
     /**
      * @brief Prepares for transcodering.
@@ -235,9 +233,9 @@ public:
     virtual int32_t Pause() = 0;
 
     /**
-    * @brief Resumes transcodering.
-    *
-    * You can call this function to resume transcodering after {@link Pause} is called.
+     * @brief Resumes transcodering.
+     *
+     * You can call this function to resume transcodering after {@link Pause} is called.
      *
      * @return Returns {@link MSERR_OK} if the transcodering is resumed; returns an error code otherwise.
      * @since 1.0

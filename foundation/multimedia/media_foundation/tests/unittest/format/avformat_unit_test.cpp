@@ -36,7 +36,7 @@ constexpr int32_t INT_VALUE = 124;
 constexpr int64_t LONG_VALUE = 12435;
 constexpr double DOUBLE_VALUE = 666.625;
 const std::string STRING_VALUE = "STRING_VALUE";
-const std::vector<uint8_t> BUFFER_VALUE{1, 2, 3, 4, 255, 0, 255};
+const std::vector<uint8_t> BUFFER_VALUE { 1, 2, 3, 4, 255, 0, 255 };
 
 #define INT_TESTKEY Tag::APP_PID
 #define INT_ENUM_TESTKEY Tag::VIDEO_ROTATION
@@ -119,10 +119,10 @@ HWTEST_F(AVFormatUnitTest, Format_Buffer_001, TestSize.Level1)
 {
     constexpr size_t size = 3;
     const std::string_view key = "BufferKey";
-    uint8_t buffer[size] = {'a', 'b', 'b'};
+    uint8_t buffer[size] = { 'a', 'b', 'b' };
 
     EXPECT_TRUE(format_->PutBuffer(key, buffer, size));
-    uint8_t *getBuffer;
+    uint8_t* getBuffer;
     size_t getSize;
     EXPECT_TRUE(format_->GetBuffer(key, &getBuffer, getSize));
     EXPECT_TRUE(getSize == size);
@@ -468,7 +468,7 @@ HWTEST_F(AVFormatUnitTest, Format_DumpInfo_007, TestSize.Level1)
     checkFunc();
 }
 
-void CheckFormatMap(Format::FormatDataMap &formatMap)
+void CheckFormatMap(Format::FormatDataMap& formatMap)
 {
     const std::string floatKey = "FloatKey";
     float floatValue = 1.0;
@@ -582,7 +582,7 @@ HWTEST_F(AVFormatUnitTest, Format_GetFormatMap_002, TestSize.Level1)
     CheckFormatMap(formatMap);
 }
 
-void CheckValueType(std::shared_ptr<Format> &format)
+void CheckValueType(std::shared_ptr<Format>& format)
 {
     const std::string floatKey = "FloatKey";
 

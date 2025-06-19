@@ -42,10 +42,9 @@ public:
     };
     class TestRemoteObjectProxy : public IRemoteProxy<ITestRemoteObject> {
     public:
-        explicit TestRemoteObjectProxy(const sptr<IRemoteObject> &impl)
-            : IRemoteProxy<ITestRemoteObject>(impl)
-        {}
+        explicit TestRemoteObjectProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<ITestRemoteObject>(impl) {}
         ~TestRemoteObjectProxy() = default;
+
     private:
         static inline BrokerDelegator<TestRemoteObjectProxy> delegator_;
     };
@@ -119,7 +118,6 @@ HWTEST_F(TypesUtilTest, ChangeNotification, TestSize.Level1)
     EXPECT_EQ(changeOut.IsClear(), false);
 }
 
-
 HWTEST_F(TypesUtilTest, Multiple, TestSize.Level1)
 {
     uint32_t input1 = 10;
@@ -129,7 +127,7 @@ HWTEST_F(TypesUtilTest, Multiple, TestSize.Level1)
     Entry input5;
     input5.key = "my test";
     input5.value = "test value";
-    DeviceInfo input6 = {.deviceId = "mock deviceId", .deviceName = "mock phone", .deviceType = "0"};
+    DeviceInfo input6 = { .deviceId = "mock deviceId", .deviceName = "mock phone", .deviceType = "0" };
     sptr<ITestRemoteObject> input7 = new TestRemoteObjectClient();
     MessageParcel parcel;
     ASSERT_TRUE(ITypesUtil::Marshal(parcel, input1, input2, input3, input4, input5, input6, input7->AsObject()));
@@ -200,12 +198,12 @@ HWTEST_F(TypesUtilTest, Variant, TestSize.Level0)
 }
 
 /**
-* @tc.name: MarshalToBufferLimitTest001
-* @tc.desc: construct a invalid vector and check MarshalToBuffer function.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: ht
-*/
+ * @tc.name: MarshalToBufferLimitTest001
+ * @tc.desc: construct a invalid vector and check MarshalToBuffer function.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: ht
+ */
 HWTEST_F(TypesUtilTest, MarshalToBufferLimitTest001, TestSize.Level1)
 {
     MessageParcel parcel;
@@ -214,12 +212,12 @@ HWTEST_F(TypesUtilTest, MarshalToBufferLimitTest001, TestSize.Level1)
 }
 
 /**
-* @tc.name: MarshalToBufferLimitTest002
-* @tc.desc: construct a invalid vector and check MarshalToBuffer function.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: ht
-*/
+ * @tc.name: MarshalToBufferLimitTest002
+ * @tc.desc: construct a invalid vector and check MarshalToBuffer function.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: ht
+ */
 HWTEST_F(TypesUtilTest, MarshalToBufferLimitTest002, TestSize.Level1)
 {
     MessageParcel parcel;
@@ -229,18 +227,18 @@ HWTEST_F(TypesUtilTest, MarshalToBufferLimitTest002, TestSize.Level1)
 }
 
 /**
-* @tc.name: UnmarshalFromBufferLimitTest001
-* @tc.desc: construct a invalid parcel and check UnmarshalFromBuffer function.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: ht
-*/
+ * @tc.name: UnmarshalFromBufferLimitTest001
+ * @tc.desc: construct a invalid parcel and check UnmarshalFromBuffer function.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: ht
+ */
 HWTEST_F(TypesUtilTest, UnmarshalFromBufferLimitTest001, TestSize.Level1)
 {
     MessageParcel parcel;
     int32_t normalSize = 100;
-    parcel.WriteInt32(normalSize);                //normal size
-    parcel.WriteInt32(ITypesUtil::MAX_COUNT + 1); //exceed MAX_COUNT
+    parcel.WriteInt32(normalSize);                // normal size
+    parcel.WriteInt32(ITypesUtil::MAX_COUNT + 1); // exceed MAX_COUNT
     std::unique_ptr<uint8_t[]> buffer = std::make_unique<uint8_t[]>(normalSize);
     parcel.WriteRawData(buffer.get(), normalSize);
 
@@ -250,18 +248,18 @@ HWTEST_F(TypesUtilTest, UnmarshalFromBufferLimitTest001, TestSize.Level1)
 }
 
 /**
-* @tc.name: UnmarshalFromBufferLimitTest002
-* @tc.desc: construct a invalid parcel and check UnmarshalFromBuffer function.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: ht
-*/
+ * @tc.name: UnmarshalFromBufferLimitTest002
+ * @tc.desc: construct a invalid parcel and check UnmarshalFromBuffer function.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: ht
+ */
 HWTEST_F(TypesUtilTest, UnmarshalFromBufferLimitTest002, TestSize.Level1)
 {
     MessageParcel parcel;
-    parcel.WriteInt32(ITypesUtil::MAX_SIZE + 1); //exceedMaxSize size
+    parcel.WriteInt32(ITypesUtil::MAX_SIZE + 1); // exceedMaxSize size
     std::vector<Entry> output;
     ASSERT_FALSE(ITypesUtil::UnmarshalFromBuffer(parcel, output));
     ASSERT_TRUE(output.empty());
 }
-}
+} // namespace OHOS::Test

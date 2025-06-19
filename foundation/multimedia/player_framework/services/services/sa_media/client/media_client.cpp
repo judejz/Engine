@@ -41,13 +41,13 @@
 #include "player_xcollie.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MediaClient"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MediaClient" };
 }
 
 namespace OHOS {
 namespace Media {
 static MediaClient g_mediaClientInstance;
-IMediaService &MediaServiceFactory::GetInstance()
+IMediaService& MediaServiceFactory::GetInstance()
 {
     return g_mediaClientInstance;
 }
@@ -132,21 +132,21 @@ std::shared_ptr<ITransCoderService> MediaClient::CreateTransCoderService()
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(IsAlived(), nullptr, "media service does not exist.");
- 
+
     sptr<IRemoteObject> object = mediaProxy_->GetSubSystemAbility(
         IStandardMediaService::MediaSystemAbility::MEDIA_TRANSCODER, listenerStub_->AsObject());
     CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "transCoder proxy object is nullptr.");
- 
+
     sptr<IStandardTransCoderService> transCoderProxy = iface_cast<IStandardTransCoderService>(object);
     CHECK_AND_RETURN_RET_LOG(transCoderProxy != nullptr, nullptr, "transCoder proxy is nullptr.");
- 
+
     std::shared_ptr<TransCoderClient> transCoder = TransCoderClient::Create(transCoderProxy);
     CHECK_AND_RETURN_RET_LOG(transCoder != nullptr, nullptr, "failed to create transCoder client.");
- 
+
     transCoderClientList_.push_back(transCoder);
     return transCoder;
 }
- 
+
 int32_t MediaClient::DestroyTransCoderService(std::shared_ptr<ITransCoderService> transCoder)
 {
     std::lock_guard<std::mutex> lock(mutex_);
@@ -208,8 +208,7 @@ std::shared_ptr<IAVMetadataHelperService> MediaClient::CreateAVMetadataHelperSer
 int32_t MediaClient::DestroyAVMetadataHelperService(std::shared_ptr<IAVMetadataHelperService> avMetadataHelper)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    CHECK_AND_RETURN_RET_LOG(avMetadataHelper != nullptr, MSERR_NO_MEMORY,
-        "input avmetadatahelper is nullptr.");
+    CHECK_AND_RETURN_RET_LOG(avMetadataHelper != nullptr, MSERR_NO_MEMORY, "input avmetadatahelper is nullptr.");
     avMetadataHelperClientList_.remove(avMetadataHelper);
     return MSERR_OK;
 }
@@ -240,8 +239,7 @@ int32_t MediaClient::DestroyScreenCaptureMonitorService(
     std::shared_ptr<IScreenCaptureMonitorService> screenCaptureMonitor)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    CHECK_AND_RETURN_RET_LOG(screenCaptureMonitor != nullptr, MSERR_NO_MEMORY,
-        "input screenCapture is nullptr.");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureMonitor != nullptr, MSERR_NO_MEMORY, "input screenCapture is nullptr.");
     screenCaptureMonitorClientList_.remove(screenCaptureMonitor);
     return MSERR_OK;
 }
@@ -268,8 +266,7 @@ std::shared_ptr<IScreenCaptureService> MediaClient::CreateScreenCaptureService()
 int32_t MediaClient::DestroyScreenCaptureService(std::shared_ptr<IScreenCaptureService> screenCapture)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    CHECK_AND_RETURN_RET_LOG(screenCapture != nullptr, MSERR_NO_MEMORY,
-        "input screenCapture is nullptr.");
+    CHECK_AND_RETURN_RET_LOG(screenCapture != nullptr, MSERR_NO_MEMORY, "input screenCapture is nullptr.");
     screenCaptureClientList_.remove(screenCapture);
     return MSERR_OK;
 }
@@ -298,8 +295,7 @@ std::shared_ptr<IScreenCaptureController> MediaClient::CreateScreenCaptureContro
 int32_t MediaClient::DestroyScreenCaptureControllerClient(std::shared_ptr<IScreenCaptureController> controller)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    CHECK_AND_RETURN_RET_LOG(controller != nullptr, MSERR_NO_MEMORY,
-        "input screenCapture controller is nullptr.");
+    CHECK_AND_RETURN_RET_LOG(controller != nullptr, MSERR_NO_MEMORY, "input screenCapture controller is nullptr.");
     screenCaptureControllerList_.remove(controller);
     return MSERR_OK;
 }
@@ -334,7 +330,7 @@ sptr<IStandardMediaService> MediaClient::GetMediaProxy()
     CHECK_AND_RETURN_RET_LOG(mediaProxy_ != nullptr, nullptr, "media proxy is nullptr.");
 
     pid_t pid = 0;
-    deathRecipient_ = new(std::nothrow) MediaDeathRecipient(pid);
+    deathRecipient_ = new (std::nothrow) MediaDeathRecipient(pid);
     CHECK_AND_RETURN_RET_LOG(deathRecipient_ != nullptr, nullptr, "failed to new MediaDeathRecipient.");
 
     deathRecipient_->SetNotifyCb(std::bind(&MediaClient::MediaServerDied, std::placeholders::_1));
@@ -344,7 +340,7 @@ sptr<IStandardMediaService> MediaClient::GetMediaProxy()
         return nullptr;
     }
 
-    listenerStub_ = new(std::nothrow) MediaListenerStub();
+    listenerStub_ = new (std::nothrow) MediaListenerStub();
     CHECK_AND_RETURN_RET_LOG(listenerStub_ != nullptr, nullptr, "failed to new MediaListenerStub");
     return mediaProxy_;
 }
@@ -358,7 +354,7 @@ void MediaClient::MediaServerDied(pid_t pid)
 void MediaClient::AVPlayerServerDied()
 {
 #ifdef SUPPORT_PLAYER
-    for (auto &it : playerClientList_) {
+    for (auto& it : playerClientList_) {
         auto player = std::static_pointer_cast<PlayerClient>(it);
         if (player != nullptr) {
             player->MediaServerDied();
@@ -367,7 +363,7 @@ void MediaClient::AVPlayerServerDied()
 #endif
 
 #ifdef SUPPORT_METADATA
-    for (auto &it : avMetadataHelperClientList_) {
+    for (auto& it : avMetadataHelperClientList_) {
         auto avMetadataHelper = std::static_pointer_cast<AVMetadataHelperClient>(it);
         if (avMetadataHelper != nullptr) {
             avMetadataHelper->MediaServerDied();
@@ -392,14 +388,14 @@ void MediaClient::DoMediaServerDied()
 
     AVPlayerServerDied();
 #ifdef SUPPORT_RECORDER
-    for (auto &it : recorderClientList_) {
+    for (auto& it : recorderClientList_) {
         auto recorder = std::static_pointer_cast<RecorderClient>(it);
         if (recorder != nullptr) {
             recorder->MediaServerDied();
         }
     }
 
-    for (auto &it : recorderProfilesClientList_) {
+    for (auto& it : recorderProfilesClientList_) {
         auto recorderProfilesClient = std::static_pointer_cast<RecorderProfilesClient>(it);
         if (recorderProfilesClient != nullptr) {
             recorderProfilesClient->MediaServerDied();
@@ -408,19 +404,19 @@ void MediaClient::DoMediaServerDied()
 #endif
 
 #ifdef SUPPORT_SCREEN_CAPTURE
-    for (auto &it : screenCaptureClientList_) {
+    for (auto& it : screenCaptureClientList_) {
         auto screenCaptureClient = std::static_pointer_cast<ScreenCaptureClient>(it);
         if (screenCaptureClient != nullptr) {
             screenCaptureClient->MediaServerDied();
         }
     }
-    for (auto &it : screenCaptureMonitorClientList_) {
+    for (auto& it : screenCaptureMonitorClientList_) {
         auto screenCaptureMonitorClient = std::static_pointer_cast<ScreenCaptureMonitorClient>(it);
         if (screenCaptureMonitorClient != nullptr) {
             screenCaptureMonitorClient->MediaServerDied();
         }
     }
-    for (auto &it : screenCaptureControllerList_) {
+    for (auto& it : screenCaptureControllerList_) {
         auto screenCaptureControllerClient = std::static_pointer_cast<ScreenCaptureControllerClient>(it);
         if (screenCaptureControllerClient != nullptr) {
             screenCaptureControllerClient->MediaServerDied();

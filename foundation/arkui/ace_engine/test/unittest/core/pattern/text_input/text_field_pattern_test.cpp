@@ -1704,7 +1704,7 @@ HWTEST_F(TextFieldPatternTest, TextPattern075, TestSize.Level0)
     pattern->contentRect_.height_ = 0;
     pattern->OnTextAreaScroll(1.0f);
     pattern->textRect_.y_ = 1;
-    pattern->contentRect_.y_  = 10;
+    pattern->contentRect_.y_ = 10;
     pattern->OnTextAreaScroll(1.0f);
 }
 
@@ -1729,7 +1729,7 @@ HWTEST_F(TextFieldPatternTest, TextPattern076, TestSize.Level0)
     pattern->textRect_.width_ = 10;
     pattern->contentRect_.width_ = 0;
     pattern->textRect_.x_ = 10;
-    pattern->contentRect_.x_  = 1;
+    pattern->contentRect_.x_ = 1;
     pattern->OnTextInputScroll(1.0f);
 }
 
@@ -1913,7 +1913,7 @@ HWTEST_F(TextFieldPatternTest, TextPattern082, TestSize.Level0)
 
     pattern->isMoveCaretAnywhere_ = true;
     pattern->HandleTouchEvent(touchEventInfo);
-    
+
     pattern->isMoveCaretAnywhere_ = false;
     pattern->ProcessOverlay();
     pattern->moveCaretState_.isTouchCaret = true;

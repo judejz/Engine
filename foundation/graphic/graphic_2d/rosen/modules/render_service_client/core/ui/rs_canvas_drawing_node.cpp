@@ -27,7 +27,8 @@
 namespace OHOS {
 namespace Rosen {
 RSCanvasDrawingNode::RSCanvasDrawingNode(bool isRenderServiceNode, bool isTextureExportNode)
-    : RSCanvasNode(isRenderServiceNode, isTextureExportNode) {}
+    : RSCanvasNode(isRenderServiceNode, isTextureExportNode)
+{}
 
 RSCanvasDrawingNode::~RSCanvasDrawingNode() {}
 
@@ -67,8 +68,8 @@ void RSCanvasDrawingNode::CreateTextureExportRenderNodeInRT()
     }
 }
 
-bool RSCanvasDrawingNode::GetBitmap(Drawing::Bitmap& bitmap,
-    std::shared_ptr<Drawing::DrawCmdList> drawCmdList, const Drawing::Rect* rect)
+bool RSCanvasDrawingNode::GetBitmap(
+    Drawing::Bitmap& bitmap, std::shared_ptr<Drawing::DrawCmdList> drawCmdList, const Drawing::Rect* rect)
 {
     if (IsUniRenderEnabled()) {
         return false;

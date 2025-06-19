@@ -35,7 +35,6 @@ enum class GeometryBoxType {
     CONTENT_BOX,
 };
 
-
 enum class LengthMode {
     HORIZONTAL,
     VERTICAL,

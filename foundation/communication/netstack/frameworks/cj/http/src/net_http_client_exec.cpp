@@ -47,7 +47,7 @@
     do {                                                                                                 \
         CURLcode result = curl_easy_setopt(handle, opt, data);                                           \
         if (result != CURLE_OK) {                                                                        \
-            const char *err = curl_easy_strerror(result);                                                \
+            const char* err = curl_easy_strerror(result);                                                \
             NETSTACK_LOGE("Failed to set option: %{public}s, %{public}s %{public}d", #opt, err, result); \
             (asyncContext)->SetErrorCode(result);                                                        \
             return false;                                                                                \
@@ -59,23 +59,23 @@ static constexpr int CURL_TIMEOUT_MS = 50;
 static constexpr int CONDITION_TIMEOUT_S = 3600;
 static constexpr int CURL_MAX_WAIT_MSECS = 10;
 static constexpr int CURL_HANDLE_NUM = 10;
-static constexpr const char *TLS12_SECURITY_CIPHER_SUITE = R"(DEFAULT:!eNULL:!EXPORT)";
+static constexpr const char* TLS12_SECURITY_CIPHER_SUITE = R"(DEFAULT:!eNULL:!EXPORT)";
 static constexpr int NETSTACK_NAPI_INTERNAL_ERROR = 2300002;
 
 #ifdef HTTP_MULTIPATH_CERT_ENABLE
 static constexpr const int32_t UID_TRANSFORM_DIVISOR = 200000;
-static constexpr const char *BASE_PATH = "/data/certificates/user_cacerts/";
-static constexpr const char *USER_CERT_ROOT_PATH = "/data/certificates/user_cacerts/0/";
+static constexpr const char* BASE_PATH = "/data/certificates/user_cacerts/";
+static constexpr const char* USER_CERT_ROOT_PATH = "/data/certificates/user_cacerts/0/";
 static constexpr int32_t SYSPARA_MAX_SIZE = 128;
-static constexpr const char *DEFAULT_HTTP_PROXY_HOST = "NONE";
-static constexpr const char *DEFAULT_HTTP_PROXY_PORT = "0";
-static constexpr const char *DEFAULT_HTTP_PROXY_EXCLUSION_LIST = "NONE";
-static constexpr const char *HTTP_PROXY_HOST_KEY = "persist.netmanager_base.http_proxy.host";
-static constexpr const char *HTTP_PROXY_PORT_KEY = "persist.netmanager_base.http_proxy.port";
-static constexpr const char *HTTP_PROXY_EXCLUSIONS_KEY = "persist.netmanager_base.http_proxy.exclusion_list";
+static constexpr const char* DEFAULT_HTTP_PROXY_HOST = "NONE";
+static constexpr const char* DEFAULT_HTTP_PROXY_PORT = "0";
+static constexpr const char* DEFAULT_HTTP_PROXY_EXCLUSION_LIST = "NONE";
+static constexpr const char* HTTP_PROXY_HOST_KEY = "persist.netmanager_base.http_proxy.host";
+static constexpr const char* HTTP_PROXY_PORT_KEY = "persist.netmanager_base.http_proxy.port";
+static constexpr const char* HTTP_PROXY_EXCLUSIONS_KEY = "persist.netmanager_base.http_proxy.exclusion_list";
 #endif
 
-bool NetHttpClientExec::AddCurlHandle(CURL *handle, RequestContext *context)
+bool NetHttpClientExec::AddCurlHandle(CURL* handle, RequestContext* context)
 {
     if (handle == nullptr || staticVariable_.curlMulti == nullptr) {
         NETSTACK_LOGE("handle nullptr");
@@ -100,7 +100,7 @@ bool NetHttpClientExec::AddCurlHandle(CURL *handle, RequestContext *context)
 NetHttpClientExec::StaticVariable NetHttpClientExec::staticVariable_; /* NOLINT */
 NetHttpClientExec::StaticContextVec NetHttpClientExec::staticContextSet_;
 
-void NetHttpClientExec::ExecRequest(RequestContext *context)
+void NetHttpClientExec::ExecRequest(RequestContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -119,7 +119,7 @@ void NetHttpClientExec::ExecRequest(RequestContext *context)
     }
 }
 
-bool NetHttpClientExec::RequestWithoutCache(RequestContext *context)
+bool NetHttpClientExec::RequestWithoutCache(RequestContext* context)
 {
     if (!staticVariable_.initialized) {
         NETSTACK_LOGE("curl not init");
@@ -134,13 +134,13 @@ bool NetHttpClientExec::RequestWithoutCache(RequestContext *context)
 
     std::vector<std::string> vec;
     std::for_each(context->options.GetHeader().begin(), context->options.GetHeader().end(),
-                  [&vec](const std::pair<std::string, std::string> &p) {
-                      if (!p.second.empty()) {
-                          vec.emplace_back(p.first + HTTP_HEADER_SEPARATOR + p.second);
-                      } else {
-                          vec.emplace_back(p.first + HTTP_HEADER_BLANK_SEPARATOR);
-                      }
-                  });
+        [&vec](const std::pair<std::string, std::string>& p) {
+            if (!p.second.empty()) {
+                vec.emplace_back(p.first + HTTP_HEADER_SEPARATOR + p.second);
+            } else {
+                vec.emplace_back(p.first + HTTP_HEADER_BLANK_SEPARATOR);
+            }
+        });
     context->SetCurlHeaderList(MakeHeaders(vec));
 
     if (!SetOption(handle, context, context->GetCurlHeaderList())) {
@@ -158,7 +158,7 @@ bool NetHttpClientExec::RequestWithoutCache(RequestContext *context)
     return true;
 }
 
-bool NetHttpClientExec::GetCurlDataFromHandle(CURL *handle, RequestContext *context, CURLMSG curlMsg, CURLcode result)
+bool NetHttpClientExec::GetCurlDataFromHandle(CURL* handle, RequestContext* context, CURLMSG curlMsg, CURLcode result)
 {
     if (curlMsg != CURLMSG_DONE) {
         NETSTACK_LOGE("CURLMSG %{public}s", std::to_string(curlMsg).c_str());
@@ -188,7 +188,7 @@ bool NetHttpClientExec::GetCurlDataFromHandle(CURL *handle, RequestContext *cont
     }
     NETSTACK_LOGI("responseCode is %{public}s", std::to_string(responseCode).c_str());
 
-    struct curl_slist *cookies = nullptr;
+    struct curl_slist* cookies = nullptr;
     code = curl_easy_getinfo(handle, CURLINFO_COOKIELIST, &cookies);
     if (code != CURLE_OK) {
         context->SetErrorCode(code);
@@ -199,15 +199,14 @@ bool NetHttpClientExec::GetCurlDataFromHandle(CURL *handle, RequestContext *cont
     while (cookies) {
         context->response.AppendCookies(cookies->data, strlen(cookies->data));
         if (cookies->next != nullptr) {
-            context->response.AppendCookies(HTTP_LINE_SEPARATOR,
-                strlen(HTTP_LINE_SEPARATOR));
+            context->response.AppendCookies(HTTP_LINE_SEPARATOR, strlen(HTTP_LINE_SEPARATOR));
         }
         cookies = cookies->next;
     }
     return true;
 }
 
-double NetHttpClientExec::GetTimingFromCurl(CURL *handle, CURLINFO info)
+double NetHttpClientExec::GetTimingFromCurl(CURL* handle, CURLINFO info)
 {
     time_t timing;
     CURLcode result = curl_easy_getinfo(handle, info, &timing);
@@ -228,15 +227,15 @@ void NetHttpClientExec::CacheCurlPerformanceTiming(CURL* handle, RequestContext*
         RESPONSE_TLS_TIMING, NetHttpClientExec::GetTimingFromCurl(handle, CURLINFO_APPCONNECT_TIME_T));
     context->CachePerformanceTimingItem(
         RESPONSE_FIRST_SEND_TIMING, NetHttpClientExec::GetTimingFromCurl(handle, CURLINFO_PRETRANSFER_TIME_T));
-    context->CachePerformanceTimingItem(RESPONSE_FIRST_RECEIVE_TIMING,
-        NetHttpClientExec::GetTimingFromCurl(handle, CURLINFO_STARTTRANSFER_TIME_T));
+    context->CachePerformanceTimingItem(
+        RESPONSE_FIRST_RECEIVE_TIMING, NetHttpClientExec::GetTimingFromCurl(handle, CURLINFO_STARTTRANSFER_TIME_T));
     context->CachePerformanceTimingItem(
         RESPONSE_TOTAL_FINISH_TIMING, NetHttpClientExec::GetTimingFromCurl(handle, CURLINFO_TOTAL_TIME_T));
     context->CachePerformanceTimingItem(
         RESPONSE_REDIRECT_TIMING, NetHttpClientExec::GetTimingFromCurl(handle, CURLINFO_REDIRECT_TIME_T));
 }
 
-void NetHttpClientExec::HandleCurlData(CURLMsg *msg)
+void NetHttpClientExec::HandleCurlData(CURLMsg* msg)
 {
     if (msg == nullptr) {
         return;
@@ -281,7 +280,7 @@ void NetHttpClientExec::HandleCurlData(CURLMsg *msg)
     context = nullptr;
 }
 
-std::string NetHttpClientExec::MakeUrl(const std::string &url, std::string param, const std::string &extraParam)
+std::string NetHttpClientExec::MakeUrl(const std::string& url, std::string param, const std::string& extraParam)
 {
     if (param.empty()) {
         param += extraParam;
@@ -297,21 +296,18 @@ std::string NetHttpClientExec::MakeUrl(const std::string &url, std::string param
     return url + HTTP_URL_PARAM_START + param;
 }
 
-
-bool NetHttpClientExec::MethodForGet(const std::string &method)
+bool NetHttpClientExec::MethodForGet(const std::string& method)
 {
-    return (method == HTTP_METHOD_HEAD || method == HTTP_METHOD_OPTIONS ||
-            method == HTTP_METHOD_TRACE || method == HTTP_METHOD_GET ||
-            method == HTTP_METHOD_CONNECT);
+    return (method == HTTP_METHOD_HEAD || method == HTTP_METHOD_OPTIONS || method == HTTP_METHOD_TRACE ||
+            method == HTTP_METHOD_GET || method == HTTP_METHOD_CONNECT);
 }
 
-bool NetHttpClientExec::MethodForPost(const std::string &method)
+bool NetHttpClientExec::MethodForPost(const std::string& method)
 {
-    return (method == HTTP_METHOD_POST || method == HTTP_METHOD_PUT ||
-            method == HTTP_METHOD_DELETE);
+    return (method == HTTP_METHOD_POST || method == HTTP_METHOD_PUT || method == HTTP_METHOD_DELETE);
 }
 
-bool NetHttpClientExec::EncodeUrlParam(std::string &str)
+bool NetHttpClientExec::EncodeUrlParam(std::string& str)
 {
     char encoded[4];
     std::string encodeOut;
@@ -358,7 +354,7 @@ void NetHttpClientExec::AddRequestInfo()
     }
 }
 
-bool NetHttpClientExec::IsContextDeleted(RequestContext *context)
+bool NetHttpClientExec::IsContextDeleted(RequestContext* context)
 {
     if (context == nullptr) {
         return true;
@@ -366,7 +362,7 @@ bool NetHttpClientExec::IsContextDeleted(RequestContext *context)
     {
         std::lock_guard<std::mutex> lockGuard(NetHttpClientExec::staticContextSet_.mutexForContextVec);
         auto it = std::find(NetHttpClientExec::staticContextSet_.contextSet.begin(),
-                            NetHttpClientExec::staticContextSet_.contextSet.end(), context);
+            NetHttpClientExec::staticContextSet_.contextSet.end(), context);
         if (it == NetHttpClientExec::staticContextSet_.contextSet.end()) {
             NETSTACK_LOGI("context has been deleted in libuv thread");
             return true;
@@ -383,9 +379,8 @@ void NetHttpClientExec::RunThread()
         ReadResponse();
         std::this_thread::sleep_for(std::chrono::milliseconds(CURL_TIMEOUT_MS));
         std::unique_lock l(staticVariable_.curlMultiMutex);
-        staticVariable_.conditionVariable.wait_for(l, std::chrono::seconds(CONDITION_TIMEOUT_S), [] {
-            return !staticVariable_.infoQueue.empty() || !staticVariable_.contextMap.empty();
-        });
+        staticVariable_.conditionVariable.wait_for(l, std::chrono::seconds(CONDITION_TIMEOUT_S),
+            [] { return !staticVariable_.infoQueue.empty() || !staticVariable_.contextMap.empty(); });
     }
 }
 
@@ -420,7 +415,7 @@ void NetHttpClientExec::SendRequest()
 void NetHttpClientExec::ReadResponse()
 {
     std::lock_guard guard(staticVariable_.curlMultiMutex);
-    CURLMsg *msg = nullptr; /* NOLINT */
+    CURLMsg* msg = nullptr; /* NOLINT */
     do {
         if (!staticVariable_.runThread || staticVariable_.curlMulti == nullptr) {
             break;
@@ -440,16 +435,16 @@ void NetHttpClientExec::ReadResponse()
     } while (msg);
 }
 
-void NetHttpClientExec::GetGlobalHttpProxyInfo(std::string &host, int32_t &port, std::string &exclusions)
+void NetHttpClientExec::GetGlobalHttpProxyInfo(std::string& host, int32_t& port, std::string& exclusions)
 {
 #ifdef HTTP_PROXY_ENABLE
-    char httpProxyHost[SYSPARA_MAX_SIZE] = {0};
-    char httpProxyPort[SYSPARA_MAX_SIZE] = {0};
-    char httpProxyExclusions[SYSPARA_MAX_SIZE] = {0};
+    char httpProxyHost[SYSPARA_MAX_SIZE] = { 0 };
+    char httpProxyPort[SYSPARA_MAX_SIZE] = { 0 };
+    char httpProxyExclusions[SYSPARA_MAX_SIZE] = { 0 };
     GetParameter(HTTP_PROXY_HOST_KEY, DEFAULT_HTTP_PROXY_HOST, httpProxyHost, sizeof(httpProxyHost));
     GetParameter(HTTP_PROXY_PORT_KEY, DEFAULT_HTTP_PROXY_PORT, httpProxyPort, sizeof(httpProxyPort));
-    GetParameter(HTTP_PROXY_EXCLUSIONS_KEY, DEFAULT_HTTP_PROXY_EXCLUSION_LIST, httpProxyExclusions,
-                 sizeof(httpProxyExclusions));
+    GetParameter(
+        HTTP_PROXY_EXCLUSIONS_KEY, DEFAULT_HTTP_PROXY_EXCLUSION_LIST, httpProxyExclusions, sizeof(httpProxyExclusions));
 
     host = Decode(httpProxyHost);
     if (host == DEFAULT_HTTP_PROXY_HOST) {
@@ -464,8 +459,8 @@ void NetHttpClientExec::GetGlobalHttpProxyInfo(std::string &host, int32_t &port,
 #endif
 }
 
-void NetHttpClientExec::GetHttpProxyInfo(RequestContext *context, std::string &host,
-    int32_t &port, std::string &exclusions)
+void NetHttpClientExec::GetHttpProxyInfo(
+    RequestContext* context, std::string& host, int32_t& port, std::string& exclusions)
 {
     if (context->options.GetUsingHttpProxyType() == UsingHttpProxyType::USE_DEFAULT) {
 #ifdef HAS_NETMANAGER_BASE
@@ -507,7 +502,7 @@ bool NetHttpClientExec::Initialize()
     return staticVariable_.initialized;
 }
 
-bool NetHttpClientExec::SetOtherOption(CURL *curl, OHOS::NetStack::Http::RequestContext *context)
+bool NetHttpClientExec::SetOtherOption(CURL* curl, OHOS::NetStack::Http::RequestContext* context)
 {
     std::string url = context->options.GetUrl();
     std::string host;
@@ -538,10 +533,10 @@ bool NetHttpClientExec::SetOtherOption(CURL *curl, OHOS::NetStack::Http::Request
     return true;
 }
 
-CURLcode SslCtxFunction(CURL *curl, void *ssl_ctx, void *parm)
+CURLcode SslCtxFunction(CURL* curl, void* ssl_ctx, void* parm)
 {
 #ifdef HTTP_MULTIPATH_CERT_ENABLE
-    auto certsPath = static_cast<CertsPath *>(parm);
+    auto certsPath = static_cast<CertsPath*>(parm);
     if (certsPath == nullptr) {
         NETSTACK_LOGE("certsPath is null");
         return CURLE_SSL_CERTPROBLEM;
@@ -551,26 +546,26 @@ CURLcode SslCtxFunction(CURL *curl, void *ssl_ctx, void *parm)
         return CURLE_SSL_CERTPROBLEM;
     }
 
-    for (const auto &path : certsPath->certPathList) {
+    for (const auto& path : certsPath->certPathList) {
         if (path.empty() || access(path.c_str(), F_OK) != 0) {
             NETSTACK_LOGD("certificate directory path is not exist");
             continue;
         }
-        if (!SSL_CTX_load_verify_locations(static_cast<SSL_CTX *>(ssl_ctx), nullptr, path.c_str())) {
+        if (!SSL_CTX_load_verify_locations(static_cast<SSL_CTX*>(ssl_ctx), nullptr, path.c_str())) {
             NETSTACK_LOGE("loading certificates from directory error.");
             continue;
         }
     }
     if (access(certsPath->certFile.c_str(), F_OK) != 0) {
         NETSTACK_LOGD("certificate directory path is not exist");
-    } else if (!SSL_CTX_load_verify_locations(static_cast<SSL_CTX *>(ssl_ctx), certsPath->certFile.c_str(), nullptr)) {
+    } else if (!SSL_CTX_load_verify_locations(static_cast<SSL_CTX*>(ssl_ctx), certsPath->certFile.c_str(), nullptr)) {
         NETSTACK_LOGE("loading certificates from context cert error.");
     }
 #endif // HTTP_MULTIPATH_CERT_ENABLE
     return CURLE_OK;
 }
 
-bool NetHttpClientExec::SetServerSSLCertOption(CURL *curl, OHOS::NetStack::Http::RequestContext *context)
+bool NetHttpClientExec::SetServerSSLCertOption(CURL* curl, OHOS::NetStack::Http::RequestContext* context)
 {
 #ifndef NO_SSL_CERTIFICATION
 #ifdef HAS_NETMANAGER_BASE
@@ -625,9 +620,9 @@ bool NetHttpClientExec::SetServerSSLCertOption(CURL *curl, OHOS::NetStack::Http:
     return true;
 }
 
-bool NetHttpClientExec::SetMultiPartOption(CURL *curl, RequestContext *context)
+bool NetHttpClientExec::SetMultiPartOption(CURL* curl, RequestContext* context)
 {
-    auto header =  context->options.GetHeader();
+    auto header = context->options.GetHeader();
     auto type = CommonUtils::ToLower(header[HTTP_CONTENT_TYPE]);
     if (type != HTTP_CONTENT_TYPE_MULTIPART) {
         return true;
@@ -636,14 +631,14 @@ bool NetHttpClientExec::SetMultiPartOption(CURL *curl, RequestContext *context)
     if (multiPartDataList.empty()) {
         return true;
     }
-    curl_mime *multipart = curl_mime_init(curl);
+    curl_mime* multipart = curl_mime_init(curl);
     if (multipart == nullptr) {
         return false;
     }
     context->SetMultipart(multipart);
-    curl_mimepart *part = nullptr;
+    curl_mimepart* part = nullptr;
     bool hasData = false;
-    for (auto &multiFormData : multiPartDataList) {
+    for (auto& multiFormData : multiPartDataList) {
         if (multiFormData.name.empty()) {
             continue;
         }
@@ -661,8 +656,8 @@ bool NetHttpClientExec::SetMultiPartOption(CURL *curl, RequestContext *context)
     return true;
 }
 
-void NetHttpClientExec::SetFormDataOption(MultiFormData &multiFormData, curl_mimepart *part,
-    CURL *curl, RequestContext *context)
+void NetHttpClientExec::SetFormDataOption(
+    MultiFormData& multiFormData, curl_mimepart* part, CURL* curl, RequestContext* context)
 {
     CURLcode result = curl_mime_name(part, multiFormData.name.c_str());
     if (result != CURLE_OK) {
@@ -694,7 +689,7 @@ void NetHttpClientExec::SetFormDataOption(MultiFormData &multiFormData, curl_mim
     }
 }
 
-bool NetHttpClientExec::SetSSLCertOption(CURL *curl, OHOS::NetStack::Http::RequestContext *context)
+bool NetHttpClientExec::SetSSLCertOption(CURL* curl, OHOS::NetStack::Http::RequestContext* context)
 {
     std::string cert;
     std::string certType;
@@ -718,14 +713,14 @@ bool NetHttpClientExec::SetSSLCertOption(CURL *curl, OHOS::NetStack::Http::Reque
     return true;
 }
 
-bool NetHttpClientExec::SetDnsOption(CURL *curl, RequestContext *context)
+bool NetHttpClientExec::SetDnsOption(CURL* curl, RequestContext* context)
 {
     std::vector<std::string> dnsServers = context->options.GetDnsServers();
     if (dnsServers.empty()) {
         return true;
     }
     std::string serverList;
-    for (auto &server : dnsServers) {
+    for (auto& server : dnsServers) {
         serverList += server + ",";
         NETSTACK_LOGI("SetDns server: %{public}s", CommonUtils::AnonymizeIp(server).c_str());
     }
@@ -734,7 +729,7 @@ bool NetHttpClientExec::SetDnsOption(CURL *curl, RequestContext *context)
     return true;
 }
 
-bool NetHttpClientExec::SetRequestOption(CURL *curl, RequestContext *context)
+bool NetHttpClientExec::SetRequestOption(CURL* curl, RequestContext* context)
 {
     NETSTACK_CURL_EASY_SET_OPTION(curl, CURLOPT_HTTP_VERSION, context->options.GetHttpVersion(), context);
     const std::string range = context->options.GetRangeString();
@@ -760,9 +755,9 @@ bool NetHttpClientExec::SetRequestOption(CURL *curl, RequestContext *context)
     return true;
 }
 
-bool NetHttpClientExec::SetOption(CURL *curl, RequestContext *context, struct curl_slist *requestHeader)
+bool NetHttpClientExec::SetOption(CURL* curl, RequestContext* context, struct curl_slist* requestHeader)
 {
-    const std::string &method = context->options.GetMethod();
+    const std::string& method = context->options.GetMethod();
     if (!MethodForGet(method) && !MethodForPost(method)) {
         NETSTACK_LOGE("method %{public}s not supported", method.c_str());
         return false;
@@ -807,9 +802,9 @@ bool NetHttpClientExec::SetOption(CURL *curl, RequestContext *context, struct cu
     return true;
 }
 
-size_t NetHttpClientExec::OnWritingMemoryBody(const void *data, size_t size, size_t memBytes, void *userData)
+size_t NetHttpClientExec::OnWritingMemoryBody(const void* data, size_t size, size_t memBytes, void* userData)
 {
-    auto context = static_cast<RequestContext *>(userData);
+    auto context = static_cast<RequestContext*>(userData);
     if (context == nullptr) {
         return 0;
     }
@@ -845,12 +840,12 @@ size_t NetHttpClientExec::OnWritingMemoryBody(const void *data, size_t size, siz
     return size * memBytes;
 }
 
-static std::map<std::string, std::string> MakeHeaderWithSetCookie(RequestContext *context)
+static std::map<std::string, std::string> MakeHeaderWithSetCookie(RequestContext* context)
 {
     std::map<std::string, std::string> tempMap = context->response.GetHeader();
     std::string setCookies;
     size_t loop = 0;
-    for (const auto &setCookie : context->response.GetsetCookie()) {
+    for (const auto& setCookie : context->response.GetsetCookie()) {
         setCookies += setCookie;
         if (loop + 1 < context->response.GetsetCookie().size()) {
             setCookies += HTTP_LINE_SEPARATOR;
@@ -861,9 +856,9 @@ static std::map<std::string, std::string> MakeHeaderWithSetCookie(RequestContext
     return tempMap;
 }
 
-size_t NetHttpClientExec::OnWritingMemoryHeader(const void *data, size_t size, size_t memBytes, void *userData)
+size_t NetHttpClientExec::OnWritingMemoryHeader(const void* data, size_t size, size_t memBytes, void* userData)
 {
-    auto context = static_cast<RequestContext *>(userData);
+    auto context = static_cast<RequestContext*>(userData);
     if (context == nullptr) {
         return 0;
     }
@@ -885,7 +880,7 @@ size_t NetHttpClientExec::OnWritingMemoryHeader(const void *data, size_t size, s
             callbackSize = static_cast<int>(context->streamingCallback->headersReceive.size());
             callOnceSize = static_cast<int>(context->streamingCallback->headersReceiveOnce.size());
         }
-        
+
         // call onHeadersReceive
         if (!context->IsDestroyed() && (callbackSize > 0 || callOnceSize > 0)) {
             auto headersMap = MakeHeaderWithSetCookie(context);
@@ -904,10 +899,10 @@ size_t NetHttpClientExec::OnWritingMemoryHeader(const void *data, size_t size, s
     return size * memBytes;
 }
 
-struct curl_slist *NetHttpClientExec::MakeHeaders(const std::vector<std::string> &vec)
+struct curl_slist* NetHttpClientExec::MakeHeaders(const std::vector<std::string>& vec)
 {
-    struct curl_slist *header = nullptr;
-    std::for_each(vec.begin(), vec.end(), [&header](const std::string &s) {
+    struct curl_slist* header = nullptr;
+    std::for_each(vec.begin(), vec.end(), [&header](const std::string& s) {
         if (!s.empty()) {
             header = curl_slist_append(header, s.c_str());
         }
@@ -915,8 +910,8 @@ struct curl_slist *NetHttpClientExec::MakeHeaders(const std::vector<std::string>
     return header;
 }
 
-int NetHttpClientExec::ProgressCallback(void *userData, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal,
-    curl_off_t ulnow)
+int NetHttpClientExec::ProgressCallback(
+    void* userData, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal, curl_off_t ulnow)
 {
     auto context = static_cast<RequestContext*>(userData);
     if (context == nullptr) {
@@ -932,7 +927,7 @@ int NetHttpClientExec::ProgressCallback(void *userData, curl_off_t dltotal, curl
         if (!IsContextDeleted(context) && callbackSize > 0) {
             auto ulLen = context->GetUlLen();
             for (size_t i = 0; i < callbackSize; i++) {
-                CDataSendProgressInfo info = {.sendSize = ulLen.nLen, .totalSize = ulLen.tLen};
+                CDataSendProgressInfo info = { .sendSize = ulLen.nLen, .totalSize = ulLen.tLen };
                 context->streamingCallback->dataSendProgress[i](info);
             }
         }
@@ -951,7 +946,7 @@ int NetHttpClientExec::ProgressCallback(void *userData, curl_off_t dltotal, curl
         if (!IsContextDeleted(context) && callbackSize > 0 && dlnow != 0) {
             auto dlLen = context->GetDlLen();
             for (int i = 0; i < callbackSize; i++) {
-                CDataReceiveProgressInfo info = {.receiveSize = dlLen.nLen, .totalSize = dlLen.tLen};
+                CDataReceiveProgressInfo info = { .receiveSize = dlLen.nLen, .totalSize = dlLen.tLen };
                 context->streamingCallback->dataReceiveProgress[i](info);
             }
         }
@@ -994,4 +989,4 @@ void NetHttpClientExec::DeInitialize()
     }
     staticVariable_.initialized = false;
 }
-}
+} // namespace OHOS::NetStack::Http

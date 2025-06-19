@@ -53,20 +53,20 @@ private:
 class AudioSettingProvider : public NoCopyable {
 public:
     static AudioSettingProvider& GetInstance(int32_t systemAbilityId);
-    ErrCode GetStringValue(const std::string &key, std::string &value, std::string tableType = "");
-    ErrCode GetIntValue(const std::string &key, int32_t &value, std::string tableType = "");
-    ErrCode GetLongValue(const std::string &key, int64_t &value, std::string tableType = "");
-    ErrCode GetBoolValue(const std::string &key, bool &value, std::string tableType = "");
-    ErrCode PutStringValue(const std::string &key, const std::string &value,
-        std::string tableType = "", bool needNotify = true);
-    ErrCode PutIntValue(const std::string &key, int32_t value, std::string tableType = "", bool needNotify = true);
-    ErrCode PutLongValue(const std::string &key, int64_t value, std::string tableType = "", bool needNotify = true);
-    ErrCode PutBoolValue(const std::string &key, bool value, std::string tableType = "", bool needNotify = true);
-    bool IsValidKey(const std::string &key);
-    sptr<AudioSettingObserver> CreateObserver(const std::string &key, AudioSettingObserver::UpdateFunc &func);
-    static void ExecRegisterCb(const sptr<AudioSettingObserver> &observer);
-    ErrCode RegisterObserver(const sptr<AudioSettingObserver> &observer);
-    ErrCode UnregisterObserver(const sptr<AudioSettingObserver> &observer);
+    ErrCode GetStringValue(const std::string& key, std::string& value, std::string tableType = "");
+    ErrCode GetIntValue(const std::string& key, int32_t& value, std::string tableType = "");
+    ErrCode GetLongValue(const std::string& key, int64_t& value, std::string tableType = "");
+    ErrCode GetBoolValue(const std::string& key, bool& value, std::string tableType = "");
+    ErrCode PutStringValue(
+        const std::string& key, const std::string& value, std::string tableType = "", bool needNotify = true);
+    ErrCode PutIntValue(const std::string& key, int32_t value, std::string tableType = "", bool needNotify = true);
+    ErrCode PutLongValue(const std::string& key, int64_t value, std::string tableType = "", bool needNotify = true);
+    ErrCode PutBoolValue(const std::string& key, bool value, std::string tableType = "", bool needNotify = true);
+    bool IsValidKey(const std::string& key);
+    sptr<AudioSettingObserver> CreateObserver(const std::string& key, AudioSettingObserver::UpdateFunc& func);
+    static void ExecRegisterCb(const sptr<AudioSettingObserver>& observer);
+    ErrCode RegisterObserver(const sptr<AudioSettingObserver>& observer);
+    ErrCode UnregisterObserver(const sptr<AudioSettingObserver>& observer);
 
 protected:
     ~AudioSettingProvider() override;
@@ -74,11 +74,11 @@ protected:
 private:
     static void Initialize(int32_t systemAbilityId);
     static std::shared_ptr<DataShare::DataShareHelper> CreateDataShareHelper(std::string tableType = "");
-    static bool ReleaseDataShareHelper(std::shared_ptr<DataShare::DataShareHelper> &helper);
-    static Uri AssembleUri(const std::string &key, std::string tableType = "");
+    static bool ReleaseDataShareHelper(std::shared_ptr<DataShare::DataShareHelper>& helper);
+    static Uri AssembleUri(const std::string& key, std::string tableType = "");
     static int32_t GetCurrentUserId();
 
-    static AudioSettingProvider *instance_;
+    static AudioSettingProvider* instance_;
     static std::mutex mutex_;
     static sptr<IRemoteObject> remoteObj_;
     static std::string SettingSystemUrlProxy_;

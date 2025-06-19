@@ -22,12 +22,12 @@
 namespace OHOS {
 namespace NativeRdb {
 using namespace OHOS::Rdb;
-__attribute__((used))
-const int32_t RdConnection::regCreator_ = Connection::RegisterCreator(DB_VECTOR, RdConnection::Create);
-__attribute__((used))
-const int32_t RdConnection::regRepairer_ = Connection::RegisterRepairer(DB_VECTOR, RdConnection::Repair);
-__attribute__((used))
-const int32_t RdConnection::regDeleter_ = Connection::RegisterDeleter(DB_VECTOR, RdConnection::Delete);
+__attribute__((used)) const int32_t RdConnection::regCreator_ =
+    Connection::RegisterCreator(DB_VECTOR, RdConnection::Create);
+__attribute__((used)) const int32_t RdConnection::regRepairer_ =
+    Connection::RegisterRepairer(DB_VECTOR, RdConnection::Repair);
+__attribute__((used)) const int32_t RdConnection::regDeleter_ =
+    Connection::RegisterDeleter(DB_VECTOR, RdConnection::Delete);
 
 std::pair<int32_t, std::shared_ptr<Connection>> RdConnection::Create(const RdbStoreConfig& config, bool isWrite)
 {
@@ -63,7 +63,7 @@ int32_t RdConnection::Repair(const RdbStoreConfig& config)
     return errCode;
 }
 
-static constexpr const char *RD_POST_FIXES[] = {
+static constexpr const char* RD_POST_FIXES[] = {
     "",
     ".redo",
     ".undo",
@@ -73,7 +73,7 @@ static constexpr const char *RD_POST_FIXES[] = {
     ".map",
 };
 
-int32_t RdConnection::Delete(const RdbStoreConfig &config)
+int32_t RdConnection::Delete(const RdbStoreConfig& config)
 {
     auto path = config.GetPath();
     for (auto postFix : RD_POST_FIXES) {
@@ -85,9 +85,7 @@ int32_t RdConnection::Delete(const RdbStoreConfig &config)
     return E_OK;
 }
 
-RdConnection::RdConnection(const RdbStoreConfig &config, bool isWriter) : isWriter_(isWriter), config_(config)
-{
-}
+RdConnection::RdConnection(const RdbStoreConfig& config, bool isWriter) : isWriter_(isWriter), config_(config) {}
 
 RdConnection::~RdConnection()
 {
@@ -100,7 +98,7 @@ RdConnection::~RdConnection()
     }
 }
 
-int RdConnection::InnerOpen(const RdbStoreConfig &config)
+int RdConnection::InnerOpen(const RdbStoreConfig& config)
 {
     std::string dbPath = "";
     auto errCode = SqliteGlobalConfig::GetDbPath(config, dbPath);
@@ -126,10 +124,10 @@ std::pair<int32_t, RdConnection::Stmt> RdConnection::CreateStatement(const std::
     auto stmt = std::make_shared<RdStatement>();
     stmt->conn_ = conn;
     stmt->config_ = &config_;
-    stmt->setPragmas_["user_version"] = ([this](const int &value) -> int32_t {
+    stmt->setPragmas_["user_version"] = ([this](const int& value) -> int32_t {
         return RdUtils::RdDbSetVersion(dbHandle_, GRD_CONFIG_USER_VERSION, value);
     });
-    stmt->getPragmas_["user_version"] = ([this](int &version) -> int32_t {
+    stmt->getPragmas_["user_version"] = ([this](int& version) -> int32_t {
         return RdUtils::RdDbGetVersion(dbHandle_, GRD_CONFIG_USER_VERSION, version);
     });
     int32_t ret = stmt->Prepare(dbHandle_, sql);
@@ -194,20 +192,20 @@ int32_t RdConnection::ClearCache()
     return E_NOT_SUPPORT;
 }
 
-int32_t RdConnection::Subscribe(const std::string& event,
-    const std::shared_ptr<DistributedRdb::RdbStoreObserver>& observer)
+int32_t RdConnection::Subscribe(
+    const std::string& event, const std::shared_ptr<DistributedRdb::RdbStoreObserver>& observer)
 {
     return E_NOT_SUPPORT;
 }
 
-int32_t RdConnection::Unsubscribe(const std::string& event,
-    const std::shared_ptr<DistributedRdb::RdbStoreObserver>& observer)
+int32_t RdConnection::Unsubscribe(
+    const std::string& event, const std::shared_ptr<DistributedRdb::RdbStoreObserver>& observer)
 {
     return E_NOT_SUPPORT;
 }
 
-int32_t RdConnection::Backup(const std::string &databasePath, const std::vector<uint8_t> &destEncryptKey,
-    bool isAsync, SlaveStatus &slaveStatus)
+int32_t RdConnection::Backup(
+    const std::string& databasePath, const std::vector<uint8_t>& destEncryptKey, bool isAsync, SlaveStatus& slaveStatus)
 {
     uint32_t size = destEncryptKey.size();
     if (size != 0) {
@@ -216,8 +214,8 @@ int32_t RdConnection::Backup(const std::string &databasePath, const std::vector<
     return RdUtils::RdDbBackup(dbHandle_, databasePath.c_str(), nullptr, 0);
 }
 
-int32_t RdConnection::Restore(const std::string &databasePath, const std::vector<uint8_t> &destEncryptKey,
-    SlaveStatus &slaveStatus)
+int32_t RdConnection::Restore(
+    const std::string& databasePath, const std::vector<uint8_t>& destEncryptKey, SlaveStatus& slaveStatus)
 {
     uint32_t size = destEncryptKey.size();
     if (size != 0) {
@@ -226,7 +224,7 @@ int32_t RdConnection::Restore(const std::string &databasePath, const std::vector
     return RdUtils::RdDbRestore(dbHandle_, databasePath.c_str(), nullptr, 0);
 }
 
-ExchangeStrategy RdConnection::GenerateExchangeStrategy(const SlaveStatus &status)
+ExchangeStrategy RdConnection::GenerateExchangeStrategy(const SlaveStatus& status)
 {
     return ExchangeStrategy::NOT_HANDLE;
 }

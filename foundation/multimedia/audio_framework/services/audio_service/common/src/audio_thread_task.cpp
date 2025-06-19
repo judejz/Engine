@@ -21,9 +21,8 @@ namespace OHOS {
 namespace AudioStandard {
 constexpr int32_t TIME_OUT_MS = 500;
 constexpr int32_t MAX_THREAD_NAME_LENGTH = 15;
-AudioThreadTask::AudioThreadTask(const std::string &name) : name_(name), state_(RunningState::STOPPED), loop_(nullptr)
-{
-}
+AudioThreadTask::AudioThreadTask(const std::string& name) : name_(name), state_(RunningState::STOPPED), loop_(nullptr)
+{}
 
 AudioThreadTask::~AudioThreadTask()
 {
@@ -97,9 +96,8 @@ void AudioThreadTask::Pause()
     switch (state_.load()) {
         case RunningState::STARTED: {
             state_ = RunningState::PAUSING;
-            cond_.wait(lock, [this] {
-                return state_.load() == RunningState::PAUSED || state_.load() == RunningState::STOPPED;
-            });
+            cond_.wait(lock,
+                [this] { return state_.load() == RunningState::PAUSED || state_.load() == RunningState::STOPPED; });
             break;
         }
         case RunningState::STOPPING: {
@@ -123,7 +121,7 @@ void AudioThreadTask::PauseAsync()
     }
 }
 
-void AudioThreadTask::RegisterJob(std::function<void()> &&job)
+void AudioThreadTask::RegisterJob(std::function<void()>&& job)
 {
     job_ = std::move(job);
 }
@@ -141,8 +139,8 @@ void AudioThreadTask::RunJob()
         if (state_.load() == RunningState::PAUSING || state_.load() == RunningState::PAUSED) {
             state_ = RunningState::PAUSED;
             cond_.notify_all();
-            cond_.wait_for(lock, std::chrono::milliseconds(TIME_OUT_MS),
-                [this] { return state_.load() != RunningState::PAUSED; });
+            cond_.wait_for(
+                lock, std::chrono::milliseconds(TIME_OUT_MS), [this] { return state_.load() != RunningState::PAUSED; });
         }
         if (state_.load() == RunningState::STOPPING || state_.load() == RunningState::STOPPED) {
             state_ = RunningState::STOPPED;

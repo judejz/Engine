@@ -25,11 +25,11 @@
 namespace DistributedDB {
 class SyncAbleEngine final {
 public:
-    explicit SyncAbleEngine(ISyncInterface *store);
+    explicit SyncAbleEngine(ISyncInterface* store);
     ~SyncAbleEngine();
 
     // Start a sync action.
-    int Sync(const ISyncer::SyncParma &parm, uint64_t connectionId);
+    int Sync(const ISyncer::SyncParma& parm, uint64_t connectionId);
 
     void WakeUpSyncer();
     void Close();
@@ -37,19 +37,20 @@ public:
     // Get The current virtual timestamp
     uint64_t GetTimestamp();
 
-    int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash, const std::string &tableName = "");
+    int EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash, const std::string& tableName = "");
 
-    int GetLocalIdentity(std::string &outTarget);
+    int GetLocalIdentity(std::string& outTarget);
 
     // Stop a sync action in progress
     void StopSync(uint64_t connectionId);
 
     void Dump(int fd);
 
-    int RemoteQuery(const std::string &device, const RemoteCondition &condition, uint64_t timeout,
-        uint64_t connectionId, std::shared_ptr<ResultSet> &result);
+    int RemoteQuery(const std::string& device, const RemoteCondition& condition, uint64_t timeout,
+        uint64_t connectionId, std::shared_ptr<ResultSet>& result);
 
-    int GetHashDeviceId(const std::string &clientId, std::string &hashDevId);
+    int GetHashDeviceId(const std::string& clientId, std::string& hashDevId);
+
 private:
     // Start syncer
     int StartSyncer(bool isCheckSyncActive = false, bool isNeedActive = true);
@@ -78,10 +79,10 @@ private:
     std::atomic<bool> closed_;
     std::atomic<bool> isSyncModuleActiveCheck_;
     std::atomic<bool> isSyncNeedActive_;
-    ISyncInterface *store_;
+    ISyncInterface* store_;
 
     mutable std::mutex syncerOperateLock_;
-    NotificationChain::Listener *userChangeListener_;
+    NotificationChain::Listener* userChangeListener_;
 };
-}  // namespace DistributedDB
+} // namespace DistributedDB
 #endif // SYNC_ABLE_ENGINE_H

@@ -25,14 +25,9 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-MultiVerSyncer::MultiVerSyncer()
-    : autoSyncEnable_(true)
-{
-}
+MultiVerSyncer::MultiVerSyncer() : autoSyncEnable_(true) {}
 
-MultiVerSyncer::~MultiVerSyncer()
-{
-}
+MultiVerSyncer::~MultiVerSyncer() {}
 
 void MultiVerSyncer::EnableAutoSync(bool enable)
 {
@@ -58,13 +53,12 @@ void MultiVerSyncer::EnableAutoSync(bool enable)
     }
 }
 
-int MultiVerSyncer::EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash)
+int MultiVerSyncer::EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash)
 {
     return EraseDeviceWaterMark(deviceId, isNeedHash, "");
 }
 
-int MultiVerSyncer::EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash,
-    const std::string &tableName)
+int MultiVerSyncer::EraseDeviceWaterMark(const std::string& deviceId, bool isNeedHash, const std::string& tableName)
 {
     return -E_NOT_SUPPORT;
 }
@@ -83,11 +77,11 @@ void MultiVerSyncer::LocalDataChanged(int notifyEvent)
     syncEngine_->BroadCastDataChanged();
 }
 
-void MultiVerSyncer::RemoteDataChanged(const std::string &device)
+void MultiVerSyncer::RemoteDataChanged(const std::string& device)
 {
     LOGD("[MultiVerSyncer] Remote data changed or device online dev %s{private}", device.c_str());
     if (autoSyncEnable_) {
-        std::vector<std::string> devices {device};
+        std::vector<std::string> devices { device };
         int errCode = Sync(devices, SyncModeType::AUTO_PULL, nullptr, nullptr, false);
         if (errCode != E_OK) {
             LOGE("[MultiVerSyncer] sync start by RemoteDataChanged failed err %d", errCode);
@@ -95,19 +89,19 @@ void MultiVerSyncer::RemoteDataChanged(const std::string &device)
     }
 }
 
-void MultiVerSyncer::RemoteDeviceOffline(const std::string &device)
+void MultiVerSyncer::RemoteDeviceOffline(const std::string& device)
 {
-    (void) device;
+    (void)device;
 }
 
-ISyncEngine *MultiVerSyncer::CreateSyncEngine()
+ISyncEngine* MultiVerSyncer::CreateSyncEngine()
 {
     return new (std::nothrow) MultiVerSyncEngine();
 }
 
-void MultiVerSyncer::AddSyncOperation(ISyncEngine *engine, SyncOperation *operation)
+void MultiVerSyncer::AddSyncOperation(ISyncEngine* engine, SyncOperation* operation)
 {
-    MultiVerKvDBSyncInterface *syncInterface = static_cast<MultiVerKvDBSyncInterface *>(syncInterface_);
+    MultiVerKvDBSyncInterface* syncInterface = static_cast<MultiVerKvDBSyncInterface*>(syncInterface_);
     syncInterface->NotifyStartSyncOperation();
     GenericSyncer::AddSyncOperation(syncEngine_, operation);
 }
@@ -116,7 +110,7 @@ void MultiVerSyncer::SyncOperationKillCallbackInner(int syncId)
 {
     if (syncInterface_ != nullptr) {
         LOGI("[MultiVerSyncer] Operation on kill id = %d", syncId);
-        MultiVerKvDBSyncInterface *syncInterface = static_cast<MultiVerKvDBSyncInterface *>(syncInterface_);
+        MultiVerKvDBSyncInterface* syncInterface = static_cast<MultiVerKvDBSyncInterface*>(syncInterface_);
         syncInterface->NotifyFinishSyncOperation();
     }
     GenericSyncer::SyncOperationKillCallbackInner(syncId);
@@ -124,7 +118,7 @@ void MultiVerSyncer::SyncOperationKillCallbackInner(int syncId)
 
 int MultiVerSyncer::SetStaleDataWipePolicy(WipePolicy policy)
 {
-    (void) policy;
+    (void)policy;
     return -E_NOT_SUPPORT;
 }
 } // namespace DistributedDB

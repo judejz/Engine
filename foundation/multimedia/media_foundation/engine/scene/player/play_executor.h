@@ -31,9 +31,7 @@ struct SeekInfo {
 
 class PlayExecutor {
 public:
-    virtual ~PlayExecutor()
-    {
-    }
+    virtual ~PlayExecutor() {}
 
     virtual bool IsSingleLoop() = 0;
 

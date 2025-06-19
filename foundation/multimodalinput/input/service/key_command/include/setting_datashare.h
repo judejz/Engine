@@ -51,6 +51,6 @@ private:
     static bool ReleaseDataShareHelper(std::shared_ptr<DataShare::DataShareHelper>& helper);
     static Uri AssembleUri(const std::string& key);
 };
-}
+} // namespace MMI
 } // namespace OHOS
 #endif // SETTING_DATASHARE_H

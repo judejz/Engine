@@ -26,7 +26,7 @@ namespace OHOS {
 namespace AudioStandard {
 class __attribute__((visibility("default"))) AudioThreadTask : public NoCopyable {
 public:
-    explicit AudioThreadTask(const std::string &name);
+    explicit AudioThreadTask(const std::string& name);
     ~AudioThreadTask();
     void Start();
     void Stop();
@@ -36,7 +36,7 @@ public:
 
     bool CheckThreadIsRunning() const noexcept;
 
-    void RegisterJob(std::function<void()> &&job);
+    void RegisterJob(std::function<void()>&& job);
 
 private:
     void doEmptyJob();

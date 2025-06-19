@@ -28,13 +28,13 @@ public:
     virtual ~IAssetLoader() = default;
 
     // for single primary key data, prefix is the key; otherwise, prefix is default value of std::std::monostate
-    virtual DBStatus Download(const std::string &tableName, const std::string &gid, const Type &prefix,
-        std::map<std::string, Assets> &assets)
+    virtual DBStatus Download(
+        const std::string& tableName, const std::string& gid, const Type& prefix, std::map<std::string, Assets>& assets)
     {
         return DBStatus::OK;
     }
 
-    virtual DBStatus RemoveLocalAssets(const std::vector<Asset> &assets)
+    virtual DBStatus RemoveLocalAssets(const std::vector<Asset>& assets)
     {
         return DBStatus::OK;
     }

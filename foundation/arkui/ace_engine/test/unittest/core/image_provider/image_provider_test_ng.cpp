@@ -127,14 +127,12 @@ HWTEST_F(ImageProviderTestNg, CreateFunc001, TestSize.Level1)
 HWTEST_F(ImageProviderTestNg, Destruction001, TestSize.Level1)
 {
     auto src = ImageSourceInfo(SRC_JPG);
-    auto ctx =
-        AceType::MakeRefPtr<ImageLoadingContext>(src, LoadNotifier(nullptr, nullptr, nullptr), true);
+    auto ctx = AceType::MakeRefPtr<ImageLoadingContext>(src, LoadNotifier(nullptr, nullptr, nullptr), true);
     EXPECT_NE(ctx, nullptr);
     ctx->syncLoad_ = false;
 
     auto src1 = ImageSourceInfo(SRC_JPG);
-    auto ctx1 =
-        AceType::MakeRefPtr<ImageLoadingContext>(src1, LoadNotifier(nullptr, nullptr, nullptr), true);
+    auto ctx1 = AceType::MakeRefPtr<ImageLoadingContext>(src1, LoadNotifier(nullptr, nullptr, nullptr), true);
     EXPECT_NE(ctx1, nullptr);
 
     ctx->stateManager_ = AceType::MakeRefPtr<ImageStateManager>(ctx1);
@@ -150,14 +148,12 @@ HWTEST_F(ImageProviderTestNg, Destruction001, TestSize.Level1)
 HWTEST_F(ImageProviderTestNg, Destruction002, TestSize.Level1)
 {
     auto src = ImageSourceInfo(SRC_JPG);
-    auto ctx =
-        AceType::MakeRefPtr<ImageLoadingContext>(src, LoadNotifier(nullptr, nullptr, nullptr), true);
+    auto ctx = AceType::MakeRefPtr<ImageLoadingContext>(src, LoadNotifier(nullptr, nullptr, nullptr), true);
     EXPECT_NE(ctx, nullptr);
     ctx->syncLoad_ = false;
 
     auto src1 = ImageSourceInfo(SRC_JPG);
-    auto ctx1 =
-        AceType::MakeRefPtr<ImageLoadingContext>(src1, LoadNotifier(nullptr, nullptr, nullptr), true);
+    auto ctx1 = AceType::MakeRefPtr<ImageLoadingContext>(src1, LoadNotifier(nullptr, nullptr, nullptr), true);
     EXPECT_NE(ctx1, nullptr);
 
     ctx->stateManager_ = AceType::MakeRefPtr<ImageStateManager>(ctx1);
@@ -174,14 +170,12 @@ HWTEST_F(ImageProviderTestNg, Destruction002, TestSize.Level1)
 HWTEST_F(ImageProviderTestNg, HandleCommand001, TestSize.Level1)
 {
     auto src = ImageSourceInfo(SRC_JPG);
-    auto ctx =
-        AceType::MakeRefPtr<ImageLoadingContext>(src, LoadNotifier(nullptr, nullptr, nullptr), true);
+    auto ctx = AceType::MakeRefPtr<ImageLoadingContext>(src, LoadNotifier(nullptr, nullptr, nullptr), true);
     EXPECT_NE(ctx, nullptr);
     ctx->syncLoad_ = false;
 
     auto src1 = ImageSourceInfo(SRC_JPG);
-    auto ctx1 =
-        AceType::MakeRefPtr<ImageLoadingContext>(src1, LoadNotifier(nullptr, nullptr, nullptr), true);
+    auto ctx1 = AceType::MakeRefPtr<ImageLoadingContext>(src1, LoadNotifier(nullptr, nullptr, nullptr), true);
     EXPECT_NE(ctx1, nullptr);
 
     ctx->stateManager_ = AceType::MakeRefPtr<ImageStateManager>(ctx1);
@@ -322,13 +316,9 @@ HWTEST_F(ImageProviderTestNg, MakeCanvasImageIfNeed001, TestSize.Level1)
     auto ctx = AceType::MakeRefPtr<ImageLoadingContext>(src, LoadNotifier(nullptr, nullptr, nullptr), true);
     EXPECT_EQ(ctx->stateManager_->GetCurrentState(), ImageLoadingState::UNLOADED);
 
-    std::vector<ImageFit> imageFitCases = {
-        ImageFit::COVER, ImageFit::FILL
-    };
-    std::vector<std::optional<SizeF>> sourceSizeCases = {
-        std::make_optional(SizeF(1, 1)),
-        std::make_optional(SizeF(2, 2))
-    };
+    std::vector<ImageFit> imageFitCases = { ImageFit::COVER, ImageFit::FILL };
+    std::vector<std::optional<SizeF>> sourceSizeCases = { std::make_optional(SizeF(1, 1)),
+        std::make_optional(SizeF(2, 2)) };
     ctx->SetSourceSize(SizeF(1, 1));
 
     for (int i = 0; i < 2; ++i) {

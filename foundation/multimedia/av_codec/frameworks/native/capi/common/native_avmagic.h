@@ -22,7 +22,6 @@
 #include "avcodec_common.h"
 #include "meta/format.h"
 
-
 #define AV_MAGIC(a, b, c, d) (((a) << 24) + ((b) << 16) + ((c) << 8) + ((d) << 0))
 
 enum class AVMagic {
@@ -46,13 +45,13 @@ struct OH_AVCodec : public AVObjectMagic {
 };
 
 struct OH_AVCapability : public OHOS::RefBase {
-    explicit OH_AVCapability(OHOS::MediaAVCodec::CapabilityData *capabilityData);
+    explicit OH_AVCapability(OHOS::MediaAVCodec::CapabilityData* capabilityData);
     ~OH_AVCapability() override;
-    OHOS::MediaAVCodec::CapabilityData *capabilityData_;
-    int32_t *profiles_ = nullptr;
-    int32_t *levels_ = nullptr;
-    int32_t *pixFormats_ = nullptr;
-    int32_t *sampleRates_ = nullptr;
+    OHOS::MediaAVCodec::CapabilityData* capabilityData_;
+    int32_t* profiles_ = nullptr;
+    int32_t* levels_ = nullptr;
+    int32_t* pixFormats_ = nullptr;
+    int32_t* sampleRates_ = nullptr;
 };
 
 struct OH_AVMuxer : public AVObjectMagic {

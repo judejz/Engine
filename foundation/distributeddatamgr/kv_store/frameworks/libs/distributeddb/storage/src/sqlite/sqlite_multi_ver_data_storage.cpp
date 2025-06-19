@@ -34,29 +34,25 @@
 
 namespace DistributedDB {
 namespace {
-    const std::string CREATE_TABLE_SQL =
-        "CREATE TABLE IF NOT EXISTS version_data(key BLOB, value BLOB, oper_flag INTEGER, version INTEGER, " \
-        "timestamp INTEGER, ori_timestamp INTEGER, hash_key BLOB, " \
-        "PRIMARY key(hash_key, version));";
-    const std::string CREATE_TABLE_VERSION_INDEX_SQL =
-        "CREATE INDEX IF NOT EXISTS version_index ON version_data (version);";
-    const std::string CREATE_TABLE_FLAG_INDEX_SQL =
-        "CREATE INDEX IF NOT EXISTS flag_index ON version_data (oper_flag);";
+const std::string CREATE_TABLE_SQL =
+    "CREATE TABLE IF NOT EXISTS version_data(key BLOB, value BLOB, oper_flag INTEGER, version INTEGER, "
+    "timestamp INTEGER, ori_timestamp INTEGER, hash_key BLOB, "
+    "PRIMARY key(hash_key, version));";
+const std::string CREATE_TABLE_VERSION_INDEX_SQL =
+    "CREATE INDEX IF NOT EXISTS version_index ON version_data (version);";
+const std::string CREATE_TABLE_FLAG_INDEX_SQL = "CREATE INDEX IF NOT EXISTS flag_index ON version_data (oper_flag);";
 
-    const std::size_t MAX_READ_CONNECT_NUM = 16;
-}
+const std::size_t MAX_READ_CONNECT_NUM = 16;
+} // namespace
 
-SQLiteMultiVerDataStorage::SQLiteMultiVerDataStorage()
-    : writeTransaction_(nullptr),
-      writeTransactionUsed_(false)
-{}
+SQLiteMultiVerDataStorage::SQLiteMultiVerDataStorage() : writeTransaction_(nullptr), writeTransactionUsed_(false) {}
 
 SQLiteMultiVerDataStorage::~SQLiteMultiVerDataStorage()
 {
     writeTransaction_ = nullptr;
 }
 
-int SQLiteMultiVerDataStorage::CheckVersion(const Property &property, bool &isDbExist) const
+int SQLiteMultiVerDataStorage::CheckVersion(const Property& property, bool& isDbExist) const
 {
     int dbVer = 0;
     int errCode = GetVersion(property, dbVer, isDbExist);
@@ -75,33 +71,34 @@ int SQLiteMultiVerDataStorage::CheckVersion(const Property &property, bool &isDb
     return E_OK;
 }
 
-int SQLiteMultiVerDataStorage::GetVersion(const Property &property, int &version, bool &isDbExisted) const
+int SQLiteMultiVerDataStorage::GetVersion(const Property& property, int& version, bool& isDbExisted) const
 {
     std::string uri = property.path + "/" + property.identifierName + "/" + DBConstant::MULTI_SUB_DIR + "/" +
-        DBConstant::MULTI_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+                      DBConstant::MULTI_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     isDbExisted = OS::CheckPathExistence(uri);
     if (isDbExisted) {
         std::vector<std::string> tableVect;
-        OpenDbProperties option = {uri, property.isNeedCreate, false, tableVect, property.cipherType, property.passwd};
+        OpenDbProperties option = { uri, property.isNeedCreate, false, tableVect, property.cipherType,
+            property.passwd };
         return SQLiteUtils::GetVersion(option, version);
     }
     return E_OK;
 }
 
-int SQLiteMultiVerDataStorage::Open(const Property &property)
+int SQLiteMultiVerDataStorage::Open(const Property& property)
 {
     // only set the property para or create the database and the table?
     // whether create the transactions.
     property_ = property;
     uri_ = property.path + "/" + property_.identifierName + "/" + DBConstant::MULTI_SUB_DIR + "/" +
-        DBConstant::MULTI_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+           DBConstant::MULTI_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     std::vector<std::string> tableVect;
     tableVect.push_back(CREATE_TABLE_SQL);
     tableVect.push_back(CREATE_TABLE_VERSION_INDEX_SQL);
     tableVect.push_back(CREATE_TABLE_FLAG_INDEX_SQL);
 
-    OpenDbProperties option = {uri_, property.isNeedCreate, false, tableVect, property.cipherType, property.passwd};
-    sqlite3 *db = nullptr;
+    OpenDbProperties option = { uri_, property.isNeedCreate, false, tableVect, property.cipherType, property.passwd };
+    sqlite3* db = nullptr;
     int errCode = SQLiteUtils::OpenDatabase(option, db);
     if (errCode != E_OK) {
         LOGE("Open the multi ver data store error:%d", errCode);
@@ -125,7 +122,7 @@ END:
 
 // start one write transaction
 // do the transaction initialization and call the start transaction;
-int SQLiteMultiVerDataStorage::StartWrite(KvDataType dataType, IKvDBMultiVerTransaction *&transaction)
+int SQLiteMultiVerDataStorage::StartWrite(KvDataType dataType, IKvDBMultiVerTransaction*& transaction)
 {
     (void)dataType;
     std::unique_lock<std::mutex> lock(transactionMutex_);
@@ -136,9 +133,7 @@ int SQLiteMultiVerDataStorage::StartWrite(KvDataType dataType, IKvDBMultiVerTran
     }
 
     if (writeTransaction_ != nullptr) {
-        writeCondition_.wait(lock, [&] {
-            return !writeTransactionUsed_;
-        });
+        writeCondition_.wait(lock, [&] { return !writeTransactionUsed_; });
 
         writeTransactionUsed_ = true;
         writeHolderId_ = std::this_thread::get_id();
@@ -153,8 +148,8 @@ int SQLiteMultiVerDataStorage::StartWrite(KvDataType dataType, IKvDBMultiVerTran
     }
 
     // initialize the transaction.
-    int errCode = static_cast<SQLiteMultiVerTransaction *>(transaction)->Initialize(uri_, false,
-        property_.cipherType, property_.passwd);
+    int errCode = static_cast<SQLiteMultiVerTransaction*>(transaction)
+                      ->Initialize(uri_, false, property_.cipherType, property_.passwd);
     if (errCode != E_OK) {
         LOGE("Init write transaction failed:%d", errCode);
         delete transaction;
@@ -162,7 +157,7 @@ int SQLiteMultiVerDataStorage::StartWrite(KvDataType dataType, IKvDBMultiVerTran
         return errCode;
     }
 
-    writeTransaction_ = static_cast<SQLiteMultiVerTransaction *>(transaction);
+    writeTransaction_ = static_cast<SQLiteMultiVerTransaction*>(transaction);
     writeTransactionUsed_ = true;
     writeHolderId_ = std::this_thread::get_id();
     return E_OK;
@@ -170,8 +165,8 @@ int SQLiteMultiVerDataStorage::StartWrite(KvDataType dataType, IKvDBMultiVerTran
 
 // do the first step of commit record.
 // commit the transaction, and avoid other operation reading the new data.
-int SQLiteMultiVerDataStorage::CommitWritePhaseOne(IKvDBMultiVerTransaction *transaction,
-    const UpdateVerTimestamp &multiVerTimestamp)
+int SQLiteMultiVerDataStorage::CommitWritePhaseOne(
+    IKvDBMultiVerTransaction* transaction, const UpdateVerTimestamp& multiVerTimestamp)
 {
     if (transaction == nullptr) {
         LOGE("Invalid transaction!");
@@ -187,7 +182,7 @@ int SQLiteMultiVerDataStorage::CommitWritePhaseOne(IKvDBMultiVerTransaction *tra
 
     int errCode = transaction->CommitTransaction();
     if (errCode != E_OK) {
-        auto sqliteTransaction = static_cast<SQLiteMultiVerTransaction *>(transaction);
+        auto sqliteTransaction = static_cast<SQLiteMultiVerTransaction*>(transaction);
         if (transaction != nullptr) {
             (void)sqliteTransaction->Reset(property_.cipherType, property_.passwd);
         }
@@ -197,15 +192,14 @@ int SQLiteMultiVerDataStorage::CommitWritePhaseOne(IKvDBMultiVerTransaction *tra
 }
 
 // when the commit history update failed, need delete the commit
-int SQLiteMultiVerDataStorage::RollbackWritePhaseOne(IKvDBMultiVerTransaction *transaction,
-    const Version &versionInfo)
+int SQLiteMultiVerDataStorage::RollbackWritePhaseOne(IKvDBMultiVerTransaction* transaction, const Version& versionInfo)
 {
     if (transaction == nullptr) {
         LOGE("Invalid transaction!");
         return -E_INVALID_DB;
     }
 
-    SQLiteMultiVerTransaction *sqliteTransaction = static_cast<SQLiteMultiVerTransaction *>(transaction);
+    SQLiteMultiVerTransaction* sqliteTransaction = static_cast<SQLiteMultiVerTransaction*>(transaction);
     sqliteTransaction->StartTransaction();
     int errCode = sqliteTransaction->ClearEntriesByVersion(versionInfo);
     if (errCode == E_OK) {
@@ -218,35 +212,35 @@ int SQLiteMultiVerDataStorage::RollbackWritePhaseOne(IKvDBMultiVerTransaction *t
 }
 
 // Rollback the write transaction.
-int SQLiteMultiVerDataStorage::RollbackWrite(IKvDBMultiVerTransaction *transaction)
+int SQLiteMultiVerDataStorage::RollbackWrite(IKvDBMultiVerTransaction* transaction)
 {
     if (transaction == nullptr) {
         LOGE("Invalid transaction!");
         return -E_INVALID_DB;
     }
     // call the rollback of the sqlite.
-    int errCode = static_cast<SQLiteMultiVerTransaction *>(transaction)->RollBackTransaction();
+    int errCode = static_cast<SQLiteMultiVerTransaction*>(transaction)->RollBackTransaction();
     if (errCode != E_OK) {
-        (void)static_cast<SQLiteMultiVerTransaction *>(transaction)->Reset(property_.cipherType, property_.passwd);
+        (void)static_cast<SQLiteMultiVerTransaction*>(transaction)->Reset(property_.cipherType, property_.passwd);
         LOGE("SQLite rollback failed:%d", errCode);
     }
     return errCode;
 }
 
 // should update the flag indicated that other operating could read the new record.
-void SQLiteMultiVerDataStorage::CommitWritePhaseTwo(IKvDBMultiVerTransaction *transaction)
+void SQLiteMultiVerDataStorage::CommitWritePhaseTwo(IKvDBMultiVerTransaction* transaction)
 {
     // just change the head version?
     (void)transaction;
 }
 
 // Get one start transaction.
-IKvDBMultiVerTransaction *SQLiteMultiVerDataStorage::StartRead(KvDataType dataType,
-    const Version &versionInfo, int &errCode)
+IKvDBMultiVerTransaction* SQLiteMultiVerDataStorage::StartRead(
+    KvDataType dataType, const Version& versionInfo, int& errCode)
 {
     (void)dataType;
     std::unique_lock<std::mutex> lock(transactionMutex_);
-    for (auto &iter : readTransactions_) {
+    for (auto& iter : readTransactions_) {
         if (iter.second) {
             iter.second = false;
             (iter.first)->SetVersion(versionInfo);
@@ -261,13 +255,13 @@ IKvDBMultiVerTransaction *SQLiteMultiVerDataStorage::StartRead(KvDataType dataTy
         return nullptr;
     }
 
-    IKvDBMultiVerTransaction *transaction = new (std::nothrow) SQLiteMultiVerTransaction;
+    IKvDBMultiVerTransaction* transaction = new (std::nothrow) SQLiteMultiVerTransaction;
     if (transaction == nullptr) {
         errCode = -E_OUT_OF_MEMORY;
         return nullptr;
     }
-    errCode = static_cast<SQLiteMultiVerTransaction *>(transaction)->Initialize(uri_,
-        true, property_.cipherType, property_.passwd);
+    errCode = static_cast<SQLiteMultiVerTransaction*>(transaction)
+                  ->Initialize(uri_, true, property_.cipherType, property_.passwd);
     if (errCode != E_OK) {
         delete transaction;
         transaction = nullptr;
@@ -280,7 +274,7 @@ IKvDBMultiVerTransaction *SQLiteMultiVerDataStorage::StartRead(KvDataType dataTy
 }
 
 // Release the transaction created.
-void SQLiteMultiVerDataStorage::ReleaseTransaction(IKvDBMultiVerTransaction *transaction)
+void SQLiteMultiVerDataStorage::ReleaseTransaction(IKvDBMultiVerTransaction* transaction)
 {
     // whether need manage the transaction.
     std::unique_lock<std::mutex> lock(transactionMutex_);
@@ -290,7 +284,7 @@ void SQLiteMultiVerDataStorage::ReleaseTransaction(IKvDBMultiVerTransaction *tra
     }
 
     if (transaction == writeTransaction_) {
-        static_cast<SQLiteMultiVerTransaction *>(writeTransaction_)->ResetVersion();
+        static_cast<SQLiteMultiVerTransaction*>(writeTransaction_)->ResetVersion();
         writeTransactionUsed_ = false;
         writeHolderId_ = std::thread::id();
         writeCondition_.notify_all();
@@ -299,7 +293,7 @@ void SQLiteMultiVerDataStorage::ReleaseTransaction(IKvDBMultiVerTransaction *tra
 
     auto iter = readTransactions_.find(transaction);
     if (iter != readTransactions_.end()) {
-        static_cast<SQLiteMultiVerTransaction *>(iter->first)->ResetVersion();
+        static_cast<SQLiteMultiVerTransaction*>(iter->first)->ResetVersion();
         iter->second = true;
     }
     return;
@@ -322,14 +316,15 @@ void SQLiteMultiVerDataStorage::Close()
     }
 }
 
-int SQLiteMultiVerDataStorage::RunRekeyLogic(CipherType type, const CipherPassword &passwd)
+int SQLiteMultiVerDataStorage::RunRekeyLogic(CipherType type, const CipherPassword& passwd)
 {
     (void)type;
     // openDatabase to get the sqlite3 pointer
     std::vector<std::string> tableVect;
     tableVect.push_back(CREATE_TABLE_SQL);
-    sqlite3 *db = nullptr;
-    OpenDbProperties option = {uri_, property_.isNeedCreate, false, tableVect, property_.cipherType, property_.passwd};
+    sqlite3* db = nullptr;
+    OpenDbProperties option = { uri_, property_.isNeedCreate, false, tableVect, property_.cipherType,
+        property_.passwd };
     int errCode = SQLiteUtils::OpenDatabase(option, db);
     if (errCode != E_OK) {
         LOGE("Open db error:%d", errCode);
@@ -348,12 +343,12 @@ int SQLiteMultiVerDataStorage::RunRekeyLogic(CipherType type, const CipherPasswo
     return errCode;
 }
 
-int SQLiteMultiVerDataStorage::RunExportLogic(CipherType type, const CipherPassword &passwd, const std::string &dbDir)
+int SQLiteMultiVerDataStorage::RunExportLogic(CipherType type, const CipherPassword& passwd, const std::string& dbDir)
 {
     // openDatabase to get the sqlite3 pointer
     std::vector<std::string> tableVect;
-    sqlite3 *db = nullptr;
-    OpenDbProperties option = {uri_, true, false, tableVect, property_.cipherType, property_.passwd};
+    sqlite3* db = nullptr;
+    OpenDbProperties option = { uri_, true, false, tableVect, property_.cipherType, property_.passwd };
     int errCode = SQLiteUtils::OpenDatabase(option, db);
     if (errCode != E_OK) {
         LOGE("Open db error:%d", errCode);
@@ -373,10 +368,10 @@ int SQLiteMultiVerDataStorage::RunExportLogic(CipherType type, const CipherPassw
     return errCode;
 }
 
-int SQLiteMultiVerDataStorage::BackupCurrentDatabase(const Property &property, const std::string &dir)
+int SQLiteMultiVerDataStorage::BackupCurrentDatabase(const Property& property, const std::string& dir)
 {
     std::string currentDb = property.path + "/" + property.identifierName + "/" + DBConstant::MULTI_SUB_DIR + "/" +
-        DBConstant::MULTI_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+                            DBConstant::MULTI_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     std::string dstDb = dir + "/" + DBConstant::MULTI_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     int errCode = DBCommon::CopyFile(currentDb, dstDb);
     if (errCode != E_OK) {
@@ -385,11 +380,11 @@ int SQLiteMultiVerDataStorage::BackupCurrentDatabase(const Property &property, c
     return errCode;
 }
 
-int SQLiteMultiVerDataStorage::ImportDatabase(const Property &property, const std::string &dir,
-    const CipherPassword &passwd)
+int SQLiteMultiVerDataStorage::ImportDatabase(
+    const Property& property, const std::string& dir, const CipherPassword& passwd)
 {
     std::string currentDb = property.path + "/" + property.identifierName + "/" + DBConstant::MULTI_SUB_DIR + "/" +
-        DBConstant::MULTI_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+                            DBConstant::MULTI_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     std::string srcDb = dir + "/" + DBConstant::MULTI_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     int errCode = SQLiteUtils::ExportDatabase(srcDb, property.cipherType, passwd, currentDb, property.passwd);
     if (errCode != E_OK) {

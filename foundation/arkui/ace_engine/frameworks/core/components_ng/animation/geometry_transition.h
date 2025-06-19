@@ -30,8 +30,8 @@ class GeometryTransition : public AceType {
     DECLARE_ACE_TYPE(GeometryTransition, AceType);
 
 public:
-    explicit GeometryTransition(const std::string& id,
-        bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
+    explicit GeometryTransition(
+        const std::string& id, bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
     ~GeometryTransition() override = default;
 
     bool IsNodeInAndActive(const WeakPtr<FrameNode>& frameNode) const;
@@ -44,7 +44,7 @@ public:
     {
         return id_;
     }
-    
+
     bool GetFollowWithoutTransition() const
     {
         return followWithoutTransition_;

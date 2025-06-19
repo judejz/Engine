@@ -29,7 +29,7 @@ inline bool AnyOf(Iterator first, Iterator last, UnaryPredicate p) // implementa
     }
     return false;
 }
-} // CppExt
-} // Media
-} // OHOS
+} // namespace CppExt
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_FOUNDATION_CPP_EXT_ALGO_EXT_H

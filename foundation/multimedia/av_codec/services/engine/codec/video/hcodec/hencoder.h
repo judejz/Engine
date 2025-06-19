@@ -23,8 +23,7 @@
 namespace OHOS::MediaAVCodec {
 class HEncoder : public HCodec {
 public:
-    HEncoder(CodecHDI::CodecCompCapability caps, OMX_VIDEO_CODINGTYPE codingType)
-        : HCodec(caps, codingType, true) {}
+    HEncoder(CodecHDI::CodecCompCapability caps, OMX_VIDEO_CODINGTYPE codingType) : HCodec(caps, codingType, true) {}
     ~HEncoder() override;
 
 private:
@@ -39,35 +38,35 @@ private:
     };
     struct InSurfaceBufferEntry {
         std::shared_ptr<BufferItem> item; // don't change after created
-        int64_t pts = -1;           // may change
-        int32_t repeatTimes = 0;    // may change
+        int64_t pts = -1;                 // may change
+        int32_t repeatTimes = 0;          // may change
     };
 
 private:
     // configure
-    int32_t OnConfigure(const Format &format) override;
+    int32_t OnConfigure(const Format& format) override;
     int32_t ConfigureBufferType();
-    int32_t SetupPort(const Format &format, std::optional<double> frameRate);
-    void ConfigureProtocol(const Format &format, std::optional<double> frameRate);
+    int32_t SetupPort(const Format& format, std::optional<double> frameRate);
+    void ConfigureProtocol(const Format& format, std::optional<double> frameRate);
     void CalcInputBufSize(PortInfo& info, VideoPixelFormat pixelFmt);
     int32_t UpdateInPortFormat() override;
     int32_t UpdateOutPortFormat() override;
-    int32_t ConfigureOutputBitrate(const Format &format);
-    static std::optional<uint32_t> GetBitRateFromUser(const Format &format);
-    int32_t SetupAVCEncoderParameters(const Format &format, std::optional<double> frameRate);
+    int32_t ConfigureOutputBitrate(const Format& format);
+    static std::optional<uint32_t> GetBitRateFromUser(const Format& format);
+    int32_t SetupAVCEncoderParameters(const Format& format, std::optional<double> frameRate);
     void SetAvcFields(OMX_VIDEO_PARAM_AVCTYPE& avcType, int32_t iFrameInterval, double frameRate);
-    int32_t SetupHEVCEncoderParameters(const Format &format, std::optional<double> frameRate);
-    int32_t SetColorAspects(const Format &format);
-    int32_t OnSetParameters(const Format &format) override;
+    int32_t SetupHEVCEncoderParameters(const Format& format, std::optional<double> frameRate);
+    int32_t SetColorAspects(const Format& format);
+    int32_t OnSetParameters(const Format& format) override;
     sptr<Surface> OnCreateInputSurface() override;
-    int32_t OnSetInputSurface(sptr<Surface> &inputSurface) override;
+    int32_t OnSetInputSurface(sptr<Surface>& inputSurface) override;
     int32_t RequestIDRFrame() override;
-    void CheckIfEnableCb(const Format &format);
-    int32_t SetLTRParam(const Format &format);
-    int32_t EnableEncoderParamsFeedback(const Format &format);
-    int32_t SetQpRange(const Format &format, bool isCfg);
-    int32_t SetRepeat(const Format &format);
-    int32_t SetTemperalLayer(const Format &format);
+    void CheckIfEnableCb(const Format& format);
+    int32_t SetLTRParam(const Format& format);
+    int32_t EnableEncoderParamsFeedback(const Format& format);
+    int32_t SetQpRange(const Format& format, bool isCfg);
+    int32_t SetRepeat(const Format& format);
+    int32_t SetTemperalLayer(const Format& format);
 
     // start
     int32_t AllocateBuffersOnPort(OMX_DIRTYPE portIndex) override;
@@ -85,28 +84,28 @@ private:
     bool GetOneBufferFromSurface();
     void TraverseAvaliableBuffers();
     void TraverseAvaliableSlots();
-    void SubmitOneBuffer(InSurfaceBufferEntry& entry, BufferInfo &info);
+    void SubmitOneBuffer(InSurfaceBufferEntry& entry, BufferInfo& info);
     void ResetSlot(BufferInfo& info);
     void OnOMXEmptyBufferDone(uint32_t bufferId, BufferOperationMode mode) override;
-    void OnSignalEndOfInputStream(const MsgInfo &msg) override;
-    void OnQueueInputBuffer(const MsgInfo &msg, BufferOperationMode mode) override;
+    void OnSignalEndOfInputStream(const MsgInfo& msg) override;
+    void OnQueueInputBuffer(const MsgInfo& msg, BufferOperationMode mode) override;
 
     // per frame param
-    void WrapPerFrameParamIntoOmxBuffer(std::shared_ptr<CodecHDI::OmxCodecBuffer> &omxBuffer,
-                                        const std::shared_ptr<Media::Meta> &meta);
-    void WrapLTRParamIntoOmxBuffer(std::shared_ptr<CodecHDI::OmxCodecBuffer> &omxBuffer,
-                                   const std::shared_ptr<Media::Meta> &meta);
-    void WrapRequestIFrameParamIntoOmxBuffer(std::shared_ptr<CodecHDI::OmxCodecBuffer> &omxBuffer,
-                                             const std::shared_ptr<Media::Meta> &meta);
-    void WrapQPRangeParamIntoOmxBuffer(std::shared_ptr<CodecHDI::OmxCodecBuffer> &omxBuffer,
-                                       const std::shared_ptr<Media::Meta> &meta);
-    void WrapStartQPIntoOmxBuffer(std::shared_ptr<CodecHDI::OmxCodecBuffer> &omxBuffer,
-                                  const std::shared_ptr<Media::Meta> &meta);
-    void WrapIsSkipFrameIntoOmxBuffer(std::shared_ptr<CodecHDI::OmxCodecBuffer> &omxBuffer,
-                                      const std::shared_ptr<Media::Meta> &meta);
-    void ExtractPerFrameParamFromOmxBuffer(const std::shared_ptr<CodecHDI::OmxCodecBuffer> &omxBuffer,
-                                           std::shared_ptr<Media::Meta> &meta) override;
-    void ExtractPerFrameLTRParam(const CodecEncOutLTRParam* ltrParam, std::shared_ptr<Media::Meta> &meta);
+    void WrapPerFrameParamIntoOmxBuffer(
+        std::shared_ptr<CodecHDI::OmxCodecBuffer>& omxBuffer, const std::shared_ptr<Media::Meta>& meta);
+    void WrapLTRParamIntoOmxBuffer(
+        std::shared_ptr<CodecHDI::OmxCodecBuffer>& omxBuffer, const std::shared_ptr<Media::Meta>& meta);
+    void WrapRequestIFrameParamIntoOmxBuffer(
+        std::shared_ptr<CodecHDI::OmxCodecBuffer>& omxBuffer, const std::shared_ptr<Media::Meta>& meta);
+    void WrapQPRangeParamIntoOmxBuffer(
+        std::shared_ptr<CodecHDI::OmxCodecBuffer>& omxBuffer, const std::shared_ptr<Media::Meta>& meta);
+    void WrapStartQPIntoOmxBuffer(
+        std::shared_ptr<CodecHDI::OmxCodecBuffer>& omxBuffer, const std::shared_ptr<Media::Meta>& meta);
+    void WrapIsSkipFrameIntoOmxBuffer(
+        std::shared_ptr<CodecHDI::OmxCodecBuffer>& omxBuffer, const std::shared_ptr<Media::Meta>& meta);
+    void ExtractPerFrameParamFromOmxBuffer(
+        const std::shared_ptr<CodecHDI::OmxCodecBuffer>& omxBuffer, std::shared_ptr<Media::Meta>& meta) override;
+    void ExtractPerFrameLTRParam(const CodecEncOutLTRParam* ltrParam, std::shared_ptr<Media::Meta>& meta);
 
     // stop/release
     void EraseBufferFromPool(OMX_DIRTYPE portIndex, size_t i) override;
@@ -115,8 +114,9 @@ private:
 private:
     class EncoderBuffersConsumerListener : public IBufferConsumerListener {
     public:
-        explicit EncoderBuffersConsumerListener(HEncoder *codec) : codec_(codec) {}
+        explicit EncoderBuffersConsumerListener(HEncoder* codec) : codec_(codec) {}
         void OnBufferAvailable() override;
+
     private:
         HEncoder* codec_;
     };
@@ -135,10 +135,10 @@ private:
 
     uint64_t currGeneration_ = 0;
     std::list<InSurfaceBufferEntry> avaliableBuffers_;
-    InSurfaceBufferEntry newestBuffer_{};
+    InSurfaceBufferEntry newestBuffer_ {};
     std::map<uint32_t, InSurfaceBufferEntry> encodingBuffers_;
-    uint64_t repeatUs_ = 0;      // 0 means user don't set this value
-    int32_t repeatMaxCnt_ = 10;  // default repeat 10 times. <0 means repeat forever. =0 means nothing.
+    uint64_t repeatUs_ = 0;     // 0 means user don't set this value
+    int32_t repeatMaxCnt_ = 10; // default repeat 10 times. <0 means repeat forever. =0 means nothing.
 };
 } // namespace OHOS::MediaAVCodec
 #endif // HCODEC_HENCODER_H

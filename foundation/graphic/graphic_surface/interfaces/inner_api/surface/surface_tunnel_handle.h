@@ -20,22 +20,22 @@
 #include "surface_type.h"
 
 namespace OHOS {
-GraphicExtDataHandle *AllocExtDataHandle(uint32_t reserveInts);
-void FreeExtDataHandle(GraphicExtDataHandle *handle);
+GraphicExtDataHandle* AllocExtDataHandle(uint32_t reserveInts);
+void FreeExtDataHandle(GraphicExtDataHandle* handle);
 class SurfaceTunnelHandle : public RefBase {
 public:
     SurfaceTunnelHandle();
     virtual ~SurfaceTunnelHandle();
-    GSError SetHandle(const GraphicExtDataHandle *handle);
-    GraphicExtDataHandle *GetHandle();
-    bool Different(const sptr<SurfaceTunnelHandle> &handle);
+    GSError SetHandle(const GraphicExtDataHandle* handle);
+    GraphicExtDataHandle* GetHandle();
+    bool Different(const sptr<SurfaceTunnelHandle>& handle);
 
 protected:
     SurfaceTunnelHandle(const SurfaceTunnelHandle&) = delete;
     SurfaceTunnelHandle& operator=(const SurfaceTunnelHandle&) = delete;
 
 private:
-    GraphicExtDataHandle *tunnelHandle_ = nullptr;
+    GraphicExtDataHandle* tunnelHandle_ = nullptr;
     mutable std::mutex mutex_;
 };
 } // namespace OHOS

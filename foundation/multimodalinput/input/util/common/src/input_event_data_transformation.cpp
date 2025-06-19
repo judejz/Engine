@@ -26,8 +26,7 @@
 
 namespace OHOS {
 namespace MMI {
-int32_t InputEventDataTransformation::KeyEventToNetPacket(
-    const std::shared_ptr<KeyEvent> key, NetPacket &pkt)
+int32_t InputEventDataTransformation::KeyEventToNetPacket(const std::shared_ptr<KeyEvent> key, NetPacket& pkt)
 {
     if (SerializeInputEvent(key, pkt) != RET_OK) {
         MMI_HILOGE("Serialize input event failed");
@@ -41,12 +40,10 @@ int32_t InputEventDataTransformation::KeyEventToNetPacket(
         return RET_ERR;
     }
     pkt << size;
-    for (const auto &item : keys) {
-        pkt << item.GetKeyCode() << item.GetDownTime()
-            << item.GetDeviceId() << item.IsPressed() << item.GetUnicode();
+    for (const auto& item : keys) {
+        pkt << item.GetKeyCode() << item.GetDownTime() << item.GetDeviceId() << item.IsPressed() << item.GetUnicode();
     }
-    pkt << key->GetFunctionKey(KeyEvent::NUM_LOCK_FUNCTION_KEY)
-        << key->GetFunctionKey(KeyEvent::CAPS_LOCK_FUNCTION_KEY)
+    pkt << key->GetFunctionKey(KeyEvent::NUM_LOCK_FUNCTION_KEY) << key->GetFunctionKey(KeyEvent::CAPS_LOCK_FUNCTION_KEY)
         << key->GetFunctionKey(KeyEvent::SCROLL_LOCK_FUNCTION_KEY);
     if (pkt.ChkRWError()) {
         MMI_HILOGE("Packet write key event failed");
@@ -55,7 +52,7 @@ int32_t InputEventDataTransformation::KeyEventToNetPacket(
     return RET_OK;
 }
 
-int32_t InputEventDataTransformation::NetPacketToKeyEvent(NetPacket &pkt, std::shared_ptr<KeyEvent> key)
+int32_t InputEventDataTransformation::NetPacketToKeyEvent(NetPacket& pkt, std::shared_ptr<KeyEvent> key)
 {
     if (DeserializeInputEvent(pkt, key) != RET_OK) {
         MMI_HILOGE("Deserialize input event failed");
@@ -103,7 +100,7 @@ int32_t InputEventDataTransformation::NetPacketToKeyEvent(NetPacket &pkt, std::s
     return RET_OK;
 }
 
-void InputEventDataTransformation::ReadFunctionKeys(NetPacket &pkt, std::shared_ptr<KeyEvent> key)
+void InputEventDataTransformation::ReadFunctionKeys(NetPacket& pkt, std::shared_ptr<KeyEvent> key)
 {
     CHKPV(key);
     bool state = false;
@@ -115,8 +112,7 @@ void InputEventDataTransformation::ReadFunctionKeys(NetPacket &pkt, std::shared_
     key->SetFunctionKey(KeyEvent::SCROLL_LOCK_FUNCTION_KEY, state);
 }
 
-int32_t InputEventDataTransformation::SwitchEventToNetPacket(
-    const std::shared_ptr<SwitchEvent> swEvent, NetPacket &pkt)
+int32_t InputEventDataTransformation::SwitchEventToNetPacket(const std::shared_ptr<SwitchEvent> swEvent, NetPacket& pkt)
 {
     if (SerializeInputEvent(swEvent, pkt) != RET_OK) {
         MMI_HILOGE("Serialize input event failed");
@@ -130,7 +126,7 @@ int32_t InputEventDataTransformation::SwitchEventToNetPacket(
     return RET_OK;
 }
 
-int32_t InputEventDataTransformation::NetPacketToSwitchEvent(NetPacket &pkt, std::shared_ptr<SwitchEvent> swEvent)
+int32_t InputEventDataTransformation::NetPacketToSwitchEvent(NetPacket& pkt, std::shared_ptr<SwitchEvent> swEvent)
 {
     if (DeserializeInputEvent(pkt, swEvent) != RET_OK) {
         MMI_HILOGE("Deserialize input event failed");
@@ -144,13 +140,13 @@ int32_t InputEventDataTransformation::NetPacketToSwitchEvent(NetPacket &pkt, std
     return RET_OK;
 }
 
-int32_t InputEventDataTransformation::SerializeInputEvent(std::shared_ptr<InputEvent> event, NetPacket &pkt)
+int32_t InputEventDataTransformation::SerializeInputEvent(std::shared_ptr<InputEvent> event, NetPacket& pkt)
 {
     CHKPR(event, ERROR_NULL_POINTER);
-    pkt << event->GetEventType() << event->GetId() << event->GetActionTime()
-        << event->GetAction() << event->GetActionStartTime() << event->GetSensorInputTime() << event->GetDeviceId()
-        << event->GetTargetDisplayId() << event->GetTargetWindowId()
-        << event->GetAgentWindowId() << event->GetFlag() << event->IsMarkEnabled();
+    pkt << event->GetEventType() << event->GetId() << event->GetActionTime() << event->GetAction()
+        << event->GetActionStartTime() << event->GetSensorInputTime() << event->GetDeviceId()
+        << event->GetTargetDisplayId() << event->GetTargetWindowId() << event->GetAgentWindowId() << event->GetFlag()
+        << event->IsMarkEnabled();
     if (pkt.ChkRWError()) {
         MMI_HILOGE("Serialize packet is failed");
         return RET_ERR;
@@ -158,7 +154,7 @@ int32_t InputEventDataTransformation::SerializeInputEvent(std::shared_ptr<InputE
     return RET_OK;
 }
 
-int32_t InputEventDataTransformation::DeserializeInputEvent(NetPacket &pkt, std::shared_ptr<InputEvent> event)
+int32_t InputEventDataTransformation::DeserializeInputEvent(NetPacket& pkt, std::shared_ptr<InputEvent> event)
 {
     CHKPR(event, ERROR_NULL_POINTER);
     int32_t tField = 0;
@@ -196,7 +192,7 @@ int32_t InputEventDataTransformation::DeserializeInputEvent(NetPacket &pkt, std:
     return RET_OK;
 }
 
-int32_t InputEventDataTransformation::Marshalling(std::shared_ptr<PointerEvent> event, NetPacket &pkt)
+int32_t InputEventDataTransformation::Marshalling(std::shared_ptr<PointerEvent> event, NetPacket& pkt)
 {
     CHKPR(event, ERROR_NULL_POINTER);
     if (SerializeInputEvent(event, pkt) != RET_OK) {
@@ -221,7 +217,7 @@ int32_t InputEventDataTransformation::Marshalling(std::shared_ptr<PointerEvent> 
     }
     std::vector<int32_t> pointerIds { event->GetPointerIds() };
     pkt << pointerIds.size();
-    for (const auto &pointerId : pointerIds) {
+    for (const auto& pointerId : pointerIds) {
         PointerEvent::PointerItem item;
         if (!event->GetPointerItem(pointerId, item)) {
             MMI_HILOGE("Get pointer item failed");
@@ -234,7 +230,7 @@ int32_t InputEventDataTransformation::Marshalling(std::shared_ptr<PointerEvent> 
     }
     std::vector<int32_t> pressedKeys = event->GetPressedKeys();
     pkt << pressedKeys.size();
-    for (const auto &keyCode : pressedKeys) {
+    for (const auto& keyCode : pressedKeys) {
         pkt << keyCode;
     }
     std::vector<uint8_t> buffer = event->GetBuffer();
@@ -243,7 +239,7 @@ int32_t InputEventDataTransformation::Marshalling(std::shared_ptr<PointerEvent> 
         return RET_ERR;
     }
     pkt << buffer.size();
-    for (const auto &buf : buffer) {
+    for (const auto& buf : buffer) {
         pkt << buf;
     }
     if (pkt.ChkRWError()) {
@@ -253,14 +249,14 @@ int32_t InputEventDataTransformation::Marshalling(std::shared_ptr<PointerEvent> 
     return RET_OK;
 }
 
-void InputEventDataTransformation::SerializeFingerprint(const std::shared_ptr<PointerEvent> event, NetPacket &pkt)
+void InputEventDataTransformation::SerializeFingerprint(const std::shared_ptr<PointerEvent> event, NetPacket& pkt)
 {
 #ifdef OHOS_BUILD_ENABLE_FINGERPRINT
     pkt << event->GetFingerprintDistanceX() << event->GetFingerprintDistanceY();
 #endif // OHOS_BUILD_ENABLE_FINGERPRINT
 }
 
-int32_t InputEventDataTransformation::DeserializePressedButtons(std::shared_ptr<PointerEvent> event, NetPacket &pkt)
+int32_t InputEventDataTransformation::DeserializePressedButtons(std::shared_ptr<PointerEvent> event, NetPacket& pkt)
 {
     CHKPR(event, ERROR_NULL_POINTER);
     int32_t tField;
@@ -289,7 +285,7 @@ int32_t InputEventDataTransformation::DeserializePressedButtons(std::shared_ptr<
     return RET_OK;
 }
 
-int32_t InputEventDataTransformation::DeserializePointerIds(std::shared_ptr<PointerEvent> event, NetPacket &pkt)
+int32_t InputEventDataTransformation::DeserializePointerIds(std::shared_ptr<PointerEvent> event, NetPacket& pkt)
 {
     CHKPR(event, ERROR_NULL_POINTER);
     std::vector<int32_t>::size_type pointerCnt;
@@ -305,7 +301,7 @@ int32_t InputEventDataTransformation::DeserializePointerIds(std::shared_ptr<Poin
     return RET_OK;
 }
 
-int32_t InputEventDataTransformation::Unmarshalling(NetPacket &pkt, std::shared_ptr<PointerEvent> event)
+int32_t InputEventDataTransformation::Unmarshalling(NetPacket& pkt, std::shared_ptr<PointerEvent> event)
 {
     if (DeserializeInputEvent(pkt, event) != RET_OK) {
         MMI_HILOGE("Deserialize input event failed");
@@ -313,8 +309,8 @@ int32_t InputEventDataTransformation::Unmarshalling(NetPacket &pkt, std::shared_
     }
 
 #ifdef OHOS_BUILD_ENABLE_FINGERPRINT
-    double distanceX {0.0};
-    double distanceY {0.0};
+    double distanceX { 0.0 };
+    double distanceY { 0.0 };
     pkt >> distanceX;
     pkt >> distanceY;
     event->SetFingerprintDistanceX(distanceX);
@@ -361,7 +357,7 @@ int32_t InputEventDataTransformation::Unmarshalling(NetPacket &pkt, std::shared_
     return RET_OK;
 }
 
-void InputEventDataTransformation::SetAxisInfo(NetPacket &pkt, std::shared_ptr<PointerEvent> event)
+void InputEventDataTransformation::SetAxisInfo(NetPacket& pkt, std::shared_ptr<PointerEvent> event)
 {
     uint32_t tAxes;
     pkt >> tAxes;
@@ -374,7 +370,7 @@ void InputEventDataTransformation::SetAxisInfo(NetPacket &pkt, std::shared_ptr<P
     }
 }
 
-int32_t InputEventDataTransformation::SerializePointerItem(NetPacket &pkt, PointerEvent::PointerItem &item)
+int32_t InputEventDataTransformation::SerializePointerItem(NetPacket& pkt, PointerEvent::PointerItem& item)
 {
     pkt << item;
     if (pkt.ChkRWError()) {
@@ -384,7 +380,7 @@ int32_t InputEventDataTransformation::SerializePointerItem(NetPacket &pkt, Point
     return RET_OK;
 }
 
-int32_t InputEventDataTransformation::DeserializePointerItem(NetPacket &pkt, PointerEvent::PointerItem &item)
+int32_t InputEventDataTransformation::DeserializePointerItem(NetPacket& pkt, PointerEvent::PointerItem& item)
 {
     pkt >> item;
     if (pkt.ChkRWError()) {
@@ -395,7 +391,7 @@ int32_t InputEventDataTransformation::DeserializePointerItem(NetPacket &pkt, Poi
 }
 
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-int32_t InputEventDataTransformation::MarshallingEnhanceData(std::shared_ptr<PointerEvent> event, NetPacket &pkt)
+int32_t InputEventDataTransformation::MarshallingEnhanceData(std::shared_ptr<PointerEvent> event, NetPacket& pkt)
 {
     CHKPR(event, ERROR_NULL_POINTER);
     int32_t pointerId = event->GetPointerId();
@@ -404,7 +400,7 @@ int32_t InputEventDataTransformation::MarshallingEnhanceData(std::shared_ptr<Poi
         MMI_HILOGE("Can't find pointer item, pointer:%{public}d", pointerId);
         return RET_ERR;
     }
-    SecCompPointEvent *secCompPointEvent = static_cast<SecCompPointEvent*>(malloc(sizeof(SecCompPointEvent)));
+    SecCompPointEvent* secCompPointEvent = static_cast<SecCompPointEvent*>(malloc(sizeof(SecCompPointEvent)));
     if (secCompPointEvent == NULL) {
         MMI_HILOGE("Malloc failed");
         return RET_ERR;
@@ -414,10 +410,10 @@ int32_t InputEventDataTransformation::MarshallingEnhanceData(std::shared_ptr<Poi
     secCompPointEvent->timeStamp = event->GetActionTime();
     uint32_t dataLen = sizeof(*secCompPointEvent);
     uint8_t outBuf[MAX_HMAC_SIZE] = { 0 };
-    uint8_t* enHanceData = reinterpret_cast<uint8_t *>(&outBuf[0]);
+    uint8_t* enHanceData = reinterpret_cast<uint8_t*>(&outBuf[0]);
     uint32_t enHanceDataLen = MAX_HMAC_SIZE;
-    int32_t result = Security::SecurityComponent::SecCompEnhanceKit::GetPointerEventEnhanceData(secCompPointEvent,
-        dataLen, enHanceData, enHanceDataLen);
+    int32_t result = Security::SecurityComponent::SecCompEnhanceKit::GetPointerEventEnhanceData(
+        secCompPointEvent, dataLen, enHanceData, enHanceDataLen);
     if (result != 0 || enHanceDataLen > MAX_HMAC_SIZE) {
         pkt << 0;
         free(secCompPointEvent);
@@ -440,7 +436,7 @@ int32_t InputEventDataTransformation::MarshallingEnhanceData(std::shared_ptr<Poi
     return RET_OK;
 }
 
-int32_t InputEventDataTransformation::UnmarshallingEnhanceData(NetPacket &pkt, std::shared_ptr<PointerEvent> event)
+int32_t InputEventDataTransformation::UnmarshallingEnhanceData(NetPacket& pkt, std::shared_ptr<PointerEvent> event)
 {
     uint32_t enHanceDataLen;
     pkt >> enHanceDataLen;
@@ -466,7 +462,7 @@ struct keyEventEnhanceData {
     int32_t keyCode;
 };
 
-int32_t InputEventDataTransformation::MarshallingEnhanceData(std::shared_ptr<KeyEvent> event, NetPacket &pkt)
+int32_t InputEventDataTransformation::MarshallingEnhanceData(std::shared_ptr<KeyEvent> event, NetPacket& pkt)
 {
     CHKPR(event, ERROR_NULL_POINTER);
     struct keyEventEnhanceData secCompKeyEvent;
@@ -474,10 +470,10 @@ int32_t InputEventDataTransformation::MarshallingEnhanceData(std::shared_ptr<Key
     secCompKeyEvent.keyCode = event->GetKeyCode();
     uint32_t dataLen = sizeof(secCompKeyEvent);
     uint8_t outBuf[MAX_HMAC_SIZE] = { 0 };
-    uint8_t* enHanceData = reinterpret_cast<uint8_t *>(&outBuf[0]);
+    uint8_t* enHanceData = reinterpret_cast<uint8_t*>(&outBuf[0]);
     uint32_t enHanceDataLen = MAX_HMAC_SIZE;
-    int32_t result = Security::SecurityComponent::SecCompEnhanceKit::GetPointerEventEnhanceData(&secCompKeyEvent,
-        dataLen, enHanceData, enHanceDataLen);
+    int32_t result = Security::SecurityComponent::SecCompEnhanceKit::GetPointerEventEnhanceData(
+        &secCompKeyEvent, dataLen, enHanceData, enHanceDataLen);
     if (result != 0 || enHanceDataLen > MAX_HMAC_SIZE) {
         pkt << 0;
         MMI_HILOGD("GetKeyEventEnhanceData failed!");
@@ -496,7 +492,7 @@ int32_t InputEventDataTransformation::MarshallingEnhanceData(std::shared_ptr<Key
     return RET_OK;
 }
 
-int32_t InputEventDataTransformation::UnmarshallingEnhanceData(NetPacket &pkt, std::shared_ptr<KeyEvent> event)
+int32_t InputEventDataTransformation::UnmarshallingEnhanceData(NetPacket& pkt, std::shared_ptr<KeyEvent> event)
 {
     uint32_t enHanceDataLen;
     pkt >> enHanceDataLen;

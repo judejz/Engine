@@ -27,12 +27,12 @@
 namespace OHOS {
 namespace NetManagerStandard {
 class NetConnService;
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 class NET_SYMBOL_VISIBLE HttpProxy final : public Parcelable {
 public:
     friend class NetConnService;
     HttpProxy();
-    HttpProxy(std::string host, uint16_t port, const std::list<std::string> &exclusionList);
+    HttpProxy(std::string host, uint16_t port, const std::list<std::string>& exclusionList);
 
     [[nodiscard]] std::string GetHost() const;
     [[nodiscard]] uint16_t GetPort() const;
@@ -40,8 +40,8 @@ public:
     [[nodiscard]] std::string ToString() const;
     [[nodiscard]] SecureData GetUsername() const;
     [[nodiscard]] SecureData GetPassword() const;
-    [[nodiscard]] static std::optional<HttpProxy> FromString(const std::string &str);
-    void inline SetHost(std::string &&host)
+    [[nodiscard]] static std::optional<HttpProxy> FromString(const std::string& str);
+    void inline SetHost(std::string&& host)
     {
         host_ = host;
     }
@@ -49,23 +49,23 @@ public:
     {
         port_ = port;
     }
-    void inline SetExclusionList(const std::list<std::string> &list)
+    void inline SetExclusionList(const std::list<std::string>& list)
     {
         exclusionList_ = list;
     }
-    void inline SetUserName(const SecureData &username)
+    void inline SetUserName(const SecureData& username)
     {
         username_ = username;
     }
-    void inline SetPassword(const SecureData &password)
+    void inline SetPassword(const SecureData& password)
     {
         password_ = password;
     }
 
-    bool operator==(const HttpProxy &httpProxy) const;
-    bool operator!=(const HttpProxy &httpProxy) const;
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Unmarshalling(Parcel &parcel, HttpProxy &httpProxy);
+    bool operator==(const HttpProxy& httpProxy) const;
+    bool operator!=(const HttpProxy& httpProxy) const;
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Unmarshalling(Parcel& parcel, HttpProxy& httpProxy);
 
 private:
     std::string host_;

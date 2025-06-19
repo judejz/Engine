@@ -20,7 +20,7 @@ namespace OHOS {
 namespace Media {
 static constexpr int32_t FORMAT_BUF_SIZE = 128;
 
-ImageTrace::ImageTrace(const std::string &title) : title_(title)
+ImageTrace::ImageTrace(const std::string& title) : title_(title)
 {
 #if !defined(_WIN32) && !defined(_APPLE)
     StartTrace(HITRACE_TAG_ZIMAGE, title);
@@ -34,7 +34,7 @@ ImageTrace::~ImageTrace()
 #endif
 }
 
-ImageTrace::ImageTrace(const char *fmt, ...)
+ImageTrace::ImageTrace(const char* fmt, ...)
 {
 #if !defined(_WIN32) && !defined(_APPLE)
     if (fmt == nullptr) {

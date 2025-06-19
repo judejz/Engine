@@ -43,15 +43,15 @@ HWTEST(TestAudioSinkPlugin, find_audio_sink_plugins_get_parameter, TestSize.Leve
     std::shared_ptr<AudioSinkPlugin> audioSinkPlugin = AudioServerSinkPluginCreate("get parameter");
     ASSERT_TRUE(audioSinkPlugin != nullptr);
     ValueType para;
-    auto sampleRateStatus =  audioSinkPlugin->GetParameter(Tag::AUDIO_SAMPLE_RATE, para);
+    auto sampleRateStatus = audioSinkPlugin->GetParameter(Tag::AUDIO_SAMPLE_RATE, para);
     ASSERT_TRUE(sampleRateStatus == Status::OK);
-    auto outputChannelsStatus =  audioSinkPlugin->GetParameter(Tag::AUDIO_OUTPUT_CHANNELS, para);
+    auto outputChannelsStatus = audioSinkPlugin->GetParameter(Tag::AUDIO_OUTPUT_CHANNELS, para);
     ASSERT_TRUE(outputChannelsStatus == Status::OK);
-    auto outputLayoutStatus =  audioSinkPlugin->GetParameter(Tag::AUDIO_OUTPUT_CHANNEL_LAYOUT, para);
+    auto outputLayoutStatus = audioSinkPlugin->GetParameter(Tag::AUDIO_OUTPUT_CHANNEL_LAYOUT, para);
     ASSERT_TRUE(outputLayoutStatus == Status::OK);
-    auto bitrateStatus =  audioSinkPlugin->GetParameter(Tag::MEDIA_BITRATE, para);
+    auto bitrateStatus = audioSinkPlugin->GetParameter(Tag::MEDIA_BITRATE, para);
     ASSERT_TRUE(bitrateStatus == Status::OK);
-    auto sampleFormatStatus =  audioSinkPlugin->GetParameter(Tag::AUDIO_SAMPLE_FORMAT, para);
+    auto sampleFormatStatus = audioSinkPlugin->GetParameter(Tag::AUDIO_SAMPLE_FORMAT, para);
     ASSERT_TRUE(sampleFormatStatus == Status::OK);
 }
 
@@ -59,7 +59,7 @@ HWTEST(TestAudioSinkPlugin, find_audio_sink_plugins_get_allocator, TestSize.Leve
 {
     std::shared_ptr<AudioSinkPlugin> audioSinkPlugin = AudioServerSinkPluginCreate("get allocator");
     ASSERT_TRUE(audioSinkPlugin != nullptr);
-    auto allocator =  audioSinkPlugin->GetAllocator();
+    auto allocator = audioSinkPlugin->GetAllocator();
     ASSERT_TRUE(allocator == nullptr);
 }
 
@@ -104,7 +104,7 @@ HWTEST(TestAudioSinkPlugin, find_audio_sink_plugins_get_frame_size, TestSize.Lev
     std::shared_ptr<AudioSinkPlugin> audioSinkPlugin = AudioServerSinkPluginCreate("get frame size");
     ASSERT_TRUE(audioSinkPlugin != nullptr);
     size_t frameSize;
-    auto frameSizeStatus =  audioSinkPlugin->GetFrameSize(frameSize);
+    auto frameSizeStatus = audioSinkPlugin->GetFrameSize(frameSize);
     ASSERT_TRUE(frameSizeStatus == Status::OK);
 }
 
@@ -113,7 +113,7 @@ HWTEST(TestAudioSinkPlugin, find_audio_sink_plugins_set_frame_count, TestSize.Le
     std::shared_ptr<AudioSinkPlugin> audioSinkPlugin = AudioServerSinkPluginCreate("set frame count");
     ASSERT_TRUE(audioSinkPlugin != nullptr);
     uint32_t frameCount;
-    auto frameCountStatus =  audioSinkPlugin->GetFrameCount(frameCount);
+    auto frameCountStatus = audioSinkPlugin->GetFrameCount(frameCount);
     ASSERT_TRUE(frameCountStatus == Status::OK);
 }
 
@@ -122,7 +122,7 @@ HWTEST(TestAudioSinkPlugin, find_audio_sink_plugins_get_latency, TestSize.Level1
     std::shared_ptr<AudioSinkPlugin> audioSinkPlugin = AudioServerSinkPluginCreate("get latency");
     ASSERT_TRUE(audioSinkPlugin != nullptr);
     uint64_t hstTime;
-    auto latencyStatus =  audioSinkPlugin->GetLatency(hstTime);
+    auto latencyStatus = audioSinkPlugin->GetLatency(hstTime);
     ASSERT_TRUE(latencyStatus == Status::OK);
 }
 

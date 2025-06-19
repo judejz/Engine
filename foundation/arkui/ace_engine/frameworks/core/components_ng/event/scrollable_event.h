@@ -89,8 +89,8 @@ public:
     bool IsHitTestBlock() const
     {
         if (scrollable_ && !scrollable_->Idle()) {
-            return std::abs(
-                scrollable_->GetCurrentVelocity()) > PipelineBase::Vp2PxWithCurrentDensity(HTMBLOCK_VELOCITY);
+            return std::abs(scrollable_->GetCurrentVelocity()) >
+                   PipelineBase::Vp2PxWithCurrentDensity(HTMBLOCK_VELOCITY);
         }
         if (getAnimateVelocityCallback_) {
             return std::abs(getAnimateVelocityCallback_()) > PipelineBase::Vp2PxWithCurrentDensity(HTMBLOCK_VELOCITY);

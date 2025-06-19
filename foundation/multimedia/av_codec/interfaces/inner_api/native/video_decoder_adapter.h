@@ -34,15 +34,15 @@ public:
     VideoDecoderAdapter();
     virtual ~VideoDecoderAdapter();
 
-    Status Init(MediaAVCodec::AVCodecType type, bool isMimeType, const std::string &name);
-    Status Configure(const Format &format);
-    int32_t SetParameter(const Format &format);
+    Status Init(MediaAVCodec::AVCodecType type, bool isMimeType, const std::string& name);
+    Status Configure(const Format& format);
+    int32_t SetParameter(const Format& format);
     Status Start();
     Status Flush();
     Status Stop();
     Status Reset();
     Status Release();
-    int32_t SetCallback(const std::shared_ptr<MediaAVCodec::MediaCodecCallback> &callback);
+    int32_t SetCallback(const std::shared_ptr<MediaAVCodec::MediaCodecCallback>& callback);
 
     void PrepareInputBufferQueue();
     sptr<AVBufferQueueProducer> GetBufferQueueProducer();
@@ -50,17 +50,16 @@ public:
 
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer);
     void OnError(MediaAVCodec::AVCodecErrorType errorType, int32_t errorCode);
-    void OnOutputFormatChanged(const MediaAVCodec::Format &format);
+    void OnOutputFormatChanged(const MediaAVCodec::Format& format);
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer);
     int32_t ReleaseOutputBuffer(uint32_t index, bool render);
     int32_t RenderOutputBufferAtTime(uint32_t index, int64_t renderTimestampNs);
     void AquireAvailableInputBuffer();
     int32_t SetOutputSurface(sptr<Surface> videoSurface);
-    int32_t GetOutputFormat(Format &format);
+    int32_t GetOutputFormat(Format& format);
     void SetEventReceiver(const std::shared_ptr<Pipeline::EventReceiver>& receiver);
 
-    int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-        const bool svpFlag);
+    int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag);
     void OnDumpInfo(int32_t fd);
 
     void SetCallingInfo(int32_t appUid, int32_t appPid, std::string bundleName, uint64_t instanceId);
@@ -68,6 +67,7 @@ public:
     int64_t GetCurrentMillisecond();
     Status GetLagInfo(int32_t& lagTimes, int32_t& maxLagDuration, int32_t& avgLagDuration);
     void ResetRenderTime();
+
 private:
     std::shared_ptr<Media::AVBufferQueue> inputBufferQueue_;
     sptr<Media::AVBufferQueueProducer> inputBufferQueueProducer_;
@@ -78,7 +78,7 @@ private:
     std::shared_ptr<AVBuffer> buffer_;
     std::string mediaCodecName_;
 
-    std::shared_ptr<Pipeline::EventReceiver> eventReceiver_ {nullptr};
+    std::shared_ptr<Pipeline::EventReceiver> eventReceiver_ { nullptr };
 
     std::mutex mutex_;
     std::vector<std::shared_ptr<AVBuffer>> bufferVector_;
@@ -86,7 +86,7 @@ private:
     int64_t currentTime_ = 0;
     int64_t maxLagDuration_ = 0;
     int64_t totalLagDuration_ = 0;
-    bool isConfigured_ {false};
+    bool isConfigured_ { false };
     uint64_t instanceId_ = 0;
     int32_t appUid_ = -1;
     int32_t appPid_ = -1;
@@ -99,7 +99,7 @@ public:
     virtual ~VideoDecoderCallback();
 
     void OnError(MediaAVCodec::AVCodecErrorType errorType, int32_t errorCode);
-    void OnOutputFormatChanged(const MediaAVCodec::Format &format);
+    void OnOutputFormatChanged(const MediaAVCodec::Format& format);
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer);
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer);
 

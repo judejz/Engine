@@ -65,20 +65,16 @@ protected:
     virtual VideoProcessing_ErrorCode GetParameter(OHOS::Media::Format& parameter);
     virtual bool IsProducerSurfaceValid(const OHNativeWindow& window);
     virtual VideoProcessing_ErrorCode SetProducerSurface(const OHNativeWindow& window, BufferRequestConfig& requestCfg);
-    virtual VideoProcessing_ErrorCode Process(const sptr<SurfaceBuffer>& sourceImage,
-        sptr<SurfaceBuffer>& destinationImage);
+    virtual VideoProcessing_ErrorCode Process(
+        const sptr<SurfaceBuffer>& sourceImage, sptr<SurfaceBuffer>& destinationImage);
     virtual void UpdateRequestCfg(const sptr<SurfaceBuffer>& consumerBuffer, BufferRequestConfig& requestCfg);
 
 private:
-    enum class VPEState : int {
-        IDLE = 0,
-        RUNNING,
-        STOPPING
-    };
+    enum class VPEState : int { IDLE = 0, RUNNING, STOPPING };
 
     struct SurfaceBufferInfo {
-        sptr<SurfaceBuffer> buffer{};
-        int64_t timestamp{};
+        sptr<SurfaceBuffer> buffer {};
+        int64_t timestamp {};
     };
 
     class ConsumerListener : public IBufferConsumerListener {
@@ -93,7 +89,7 @@ private:
         void OnBufferAvailable() final;
 
     private:
-        std::shared_ptr<VideoProcessingNative> owner_{};
+        std::shared_ptr<VideoProcessingNative> owner_ {};
     };
 
     void OnError(VideoProcessing_ErrorCode errorCode);
@@ -111,37 +107,37 @@ private:
     bool WaitCV(std::function<bool(void)>&& checker, std::unique_lock<std::mutex>& lock);
     void CheckStopping();
 
-    VideoProcessing_ErrorCode ExecuteWhenIdle(std::function<VideoProcessing_ErrorCode(void)>&& operation,
-        const std::string& errorMessage);
-    VideoProcessing_ErrorCode ExecuteWhenNotIdle(std::function<VideoProcessing_ErrorCode(void)>&& operation,
-        const std::string& errorMessage);
-    VideoProcessing_ErrorCode ExecuteWhenRunning(std::function<VideoProcessing_ErrorCode(void)>&& operation,
-        const std::string& errorMessage);
+    VideoProcessing_ErrorCode ExecuteWhenIdle(
+        std::function<VideoProcessing_ErrorCode(void)>&& operation, const std::string& errorMessage);
+    VideoProcessing_ErrorCode ExecuteWhenNotIdle(
+        std::function<VideoProcessing_ErrorCode(void)>&& operation, const std::string& errorMessage);
+    VideoProcessing_ErrorCode ExecuteWhenRunning(
+        std::function<VideoProcessing_ErrorCode(void)>&& operation, const std::string& errorMessage);
     VideoProcessing_ErrorCode ExecuteWithCheck(std::function<bool(void)>&& checker,
         std::function<VideoProcessing_ErrorCode(void)>&& operation, const std::string& errorMessage);
     void OnCallback(std::function<void(std::shared_ptr<VideoProcessingCallbackNative>&, void*)>&& task);
 
-    OH_VideoProcessing* context_{};
+    OH_VideoProcessing* context_ {};
 
-    mutable std::mutex lock_{};
+    mutable std::mutex lock_ {};
     // Guarded by lock_ begin
-    bool isInitialized_{false};
-    std::atomic<VPEState> state_{VPEState::IDLE};
-    std::atomic<bool> isExit_{false};
-    sptr<Surface> consumer_{};
-    sptr<Surface> producer_{};
-    std::shared_ptr<VideoProcessingCallbackNative> callback_{};
-    void* userData_{};
-    std::thread worker_{};
+    bool isInitialized_ { false };
+    std::atomic<VPEState> state_ { VPEState::IDLE };
+    std::atomic<bool> isExit_ { false };
+    sptr<Surface> consumer_ {};
+    sptr<Surface> producer_ {};
+    std::shared_ptr<VideoProcessingCallbackNative> callback_ {};
+    void* userData_ {};
+    std::thread worker_ {};
     // Guarded by lock_ end
 
-    std::condition_variable cv_{};
-    std::atomic<bool> isOnNewOutputBuffer_{};
+    std::condition_variable cv_ {};
+    std::atomic<bool> isOnNewOutputBuffer_ {};
 
-    mutable std::mutex bufferLock_{};
+    mutable std::mutex bufferLock_ {};
     // Guarded by bufferLock_ begin
-    bool isBufferQueueReady_{};
-    BufferRequestConfig requestCfg_{};
+    bool isBufferQueueReady_ {};
+    BufferRequestConfig requestCfg_ {};
     std::queue<SurfaceBufferInfo> producerBufferQueue_;
     std::queue<SurfaceBufferInfo> consumerBufferQueue_;
     std::queue<SurfaceBufferInfo> RenderBufferQueue_;

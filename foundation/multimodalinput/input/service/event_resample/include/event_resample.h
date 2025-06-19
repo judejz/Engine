@@ -33,12 +33,12 @@ class EventResample final {
 
 public:
     DISALLOW_COPY_AND_MOVE(EventResample);
-    std::shared_ptr<PointerEvent> OnEventConsume(std::shared_ptr<PointerEvent> pointerEvent,
-                                                 int64_t frameTime, ErrCode &status);
+    std::shared_ptr<PointerEvent> OnEventConsume(
+        std::shared_ptr<PointerEvent> pointerEvent, int64_t frameTime, ErrCode& status);
     std::shared_ptr<PointerEvent> GetPointerEvent();
 
     void PrintfDeviceName();
-    
+
     // Microseconds per milliseconds.
     static constexpr int64_t US_PER_MS = 1000;
 
@@ -61,7 +61,6 @@ public:
     static constexpr size_t HISTORY_SIZE_MAX = 2;
 
 private:
-
     struct Pointer {
         int32_t coordX;
         int32_t coordY;
@@ -107,7 +106,7 @@ private:
 
         void InitializeFrom(MotionEvent& other)
         {
-            for (auto &it : other.pointers) {
+            for (auto& it : other.pointers) {
                 pointers[it.first] = it.second;
             }
             actionTime = other.actionTime;
@@ -128,7 +127,7 @@ private:
 
             std::vector<int32_t> pointerIds = event->GetPointerIds();
             pointerCount = 0;
-            for (auto &it : pointerIds) {
+            for (auto& it : pointerIds) {
                 PointerEvent::PointerItem item;
                 if (event->GetPointerItem(it, item)) {
                     Pointer pointer;
@@ -152,18 +151,18 @@ private:
         std::map<uint32_t, Pointer> pointers;
         int64_t actionTime { 0 };
 
-        void InitializeFrom(const MotionEvent &event)
+        void InitializeFrom(const MotionEvent& event)
         {
             actionTime = event.actionTime;
-            for (auto &it : event.pointers) {
+            for (auto& it : event.pointers) {
                 pointers[it.first] = it.second;
             }
         }
 
-        void InitializeFrom(const History &other)
+        void InitializeFrom(const History& other)
         {
             actionTime = other.actionTime;
-            for (auto &it : other.pointers) {
+            for (auto& it : other.pointers) {
                 pointers[it.first] = it.second;
             }
         }
@@ -202,7 +201,7 @@ private:
             lastResample.actionTime = 0;
         }
 
-        void AddHistory(const MotionEvent &event)
+        void AddHistory(const MotionEvent& event)
         {
             historyCurrent ^= 1;
             if (historySize < HISTORY_SIZE_MAX) {
@@ -239,29 +238,29 @@ private:
 
     MotionEvent inputEvent_;
     MotionEvent outputEvent_;
-    int64_t frameTime_ {-1};
-    bool resampleTouch_ {true};
-    std::shared_ptr<PointerEvent> pointerEvent_ {nullptr};
+    int64_t frameTime_ { -1 };
+    bool resampleTouch_ { true };
+    std::shared_ptr<PointerEvent> pointerEvent_ { nullptr };
 
-    void EventDump(const char *msg, MotionEvent &event);
+    void EventDump(const char* msg, MotionEvent& event);
     ErrCode InitializeInputEvent(std::shared_ptr<PointerEvent> pointerEvent, int64_t frameTime);
-    bool UpdateBatch(MotionEvent** outEvent, ErrCode &result);
+    bool UpdateBatch(MotionEvent** outEvent, ErrCode& result);
     void UpdatePointerEvent(MotionEvent* outEvent);
     ErrCode ConsumeBatch(int64_t frameTime, MotionEvent** outEvent);
     ErrCode ConsumeSamples(Batch& batch, size_t count, MotionEvent** outEvent);
     void AddSample(MotionEvent* outEvent, const MotionEvent* event);
-    void UpdateTouchState(MotionEvent &event);
+    void UpdateTouchState(MotionEvent& event);
     void ResampleTouchState(int64_t sampleTime, MotionEvent* event, const MotionEvent* next);
-    void ResampleCoordinates(int64_t sampleTime, MotionEvent* event, TouchState &touchState,
-                             const History* current, const History* other, float alpha);
+    void ResampleCoordinates(int64_t sampleTime, MotionEvent* event, TouchState& touchState, const History* current,
+        const History* other, float alpha);
     ssize_t FindBatch(int32_t deviceId, int32_t source) const;
     ssize_t FindTouchState(int32_t deviceId, int32_t source) const;
-    bool CanAddSample(const Batch &batch, MotionEvent &event);
-    void RewriteMessage(TouchState& state, MotionEvent &event);
+    bool CanAddSample(const Batch& batch, MotionEvent& event);
+    void RewriteMessage(TouchState& state, MotionEvent& event);
     ssize_t FindSampleNoLaterThan(const Batch& batch, int64_t time);
     bool ShouldResampleTool(int32_t toolType);
-    std::pair<int32_t, int32_t> TransformSampleWindowXY(std::shared_ptr<PointerEvent> pointerEvent,
-        PointerEvent::PointerItem &item, int32_t logicX, int32_t logicY);
+    std::pair<int32_t, int32_t> TransformSampleWindowXY(
+        std::shared_ptr<PointerEvent> pointerEvent, PointerEvent::PointerItem& item, int32_t logicX, int32_t logicY);
 };
 
 inline static float CalcCoord(float a, float b, float alpha)

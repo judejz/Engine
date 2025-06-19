@@ -34,7 +34,7 @@ BlobCache* BlobCache::Get()
     return BlobCache::blobCache_;
 }
 
-BlobCache::Blob::Blob(const void *dataIn, size_t size) :dataSize(size)
+BlobCache::Blob::Blob(const void* dataIn, size_t size) : dataSize(size)
 {
     prev_ = nullptr;
     next_ = nullptr;
@@ -46,7 +46,7 @@ BlobCache::Blob::Blob(const void *dataIn, size_t size) :dataSize(size)
         dataSize = 0;
     }
     if (data != nullptr) {
-        memcpy_s(data, size, const_cast<void *>(dataIn), size);
+        memcpy_s(data, size, const_cast<void*>(dataIn), size);
     }
 }
 
@@ -99,32 +99,28 @@ void BlobCache::Init(EglWrapperDisplay* display)
     }
     EglWrapperDispatchTablePtr table = &gWrapperHook;
     if (table->isLoad && table->egl.eglSetBlobCacheFuncsANDROID) {
-        table->egl.eglSetBlobCacheFuncsANDROID(display->GetEglDisplay(),
-                                               BlobCache::SetBlobFunc, BlobCache::GetBlobFunc);
+        table->egl.eglSetBlobCacheFuncsANDROID(
+            display->GetEglDisplay(), BlobCache::SetBlobFunc, BlobCache::GetBlobFunc);
     } else {
         WLOGE("eglSetBlobCacheFuncsANDROID not found.");
     }
 }
 
-void BlobCache::SetBlobFunc(const void* key, EGLsizeiANDROID keySize, const void* value,
-                            EGLsizeiANDROID valueSize)
+void BlobCache::SetBlobFunc(const void* key, EGLsizeiANDROID keySize, const void* value, EGLsizeiANDROID valueSize)
 {
     BlobCache::Get()->SetBlobLock(key, keySize, value, valueSize);
 }
-EGLsizeiANDROID BlobCache::GetBlobFunc(const void *key, EGLsizeiANDROID keySize, void *value,
-                                       EGLsizeiANDROID valueSize)
+EGLsizeiANDROID BlobCache::GetBlobFunc(const void* key, EGLsizeiANDROID keySize, void* value, EGLsizeiANDROID valueSize)
 {
     return BlobCache::Get()->GetBlobLock(key, keySize, value, valueSize);
 }
 
-void BlobCache::SetBlobLock(const void* key, EGLsizeiANDROID keySize, const void* value,
-                            EGLsizeiANDROID valueSize)
+void BlobCache::SetBlobLock(const void* key, EGLsizeiANDROID keySize, const void* value, EGLsizeiANDROID valueSize)
 {
     std::lock_guard<std::mutex> lock(blobmutex_);
     SetBlob(key, keySize, value, valueSize);
 }
-EGLsizeiANDROID BlobCache::GetBlobLock(const void *key, EGLsizeiANDROID keySize, void *value,
-                                       EGLsizeiANDROID valueSize)
+EGLsizeiANDROID BlobCache::GetBlobLock(const void* key, EGLsizeiANDROID keySize, void* value, EGLsizeiANDROID valueSize)
 {
     std::lock_guard<std::mutex> lock(blobmutex_);
     return GetBlob(key, keySize, value, valueSize);
@@ -138,8 +134,7 @@ void BlobCache::MoveToFront(std::shared_ptr<Blob>& cur)
     cur->prev_ = head_;
 }
 
-void BlobCache::SetBlob(const void *key, EGLsizeiANDROID keySize, const void *value,
-                        EGLsizeiANDROID valueSize)
+void BlobCache::SetBlob(const void* key, EGLsizeiANDROID keySize, const void* value, EGLsizeiANDROID valueSize)
 {
     if (keySize <= 0 || valueSize <= 0 || key == nullptr || value == nullptr) {
         return;
@@ -189,8 +184,7 @@ void BlobCache::SetBlob(const void *key, EGLsizeiANDROID keySize, const void *va
     }
 }
 
-EGLsizeiANDROID BlobCache::GetBlob(const void *key, EGLsizeiANDROID keySize, void *value,
-                                   EGLsizeiANDROID valueSize)
+EGLsizeiANDROID BlobCache::GetBlob(const void* key, EGLsizeiANDROID keySize, void* value, EGLsizeiANDROID valueSize)
 {
     EGLsizeiANDROID ret = 0;
     if (keySize <= 0 || key == nullptr) {
@@ -305,7 +299,7 @@ void BlobCache::WriteToDisk()
     size_t filesize = GetCacheSize();
     size_t headsize = sizeof(CacheHeader);
     size_t bufsize = filesize + CACHE_HEAD;
-    uint8_t *buf = new uint8_t[bufsize];
+    uint8_t* buf = new uint8_t[bufsize];
     size_t offset = CACHE_HEAD;
     for (auto item = mBlobMap_.begin(); item != mBlobMap_.end(); ++item) {
         CacheHeader* eheader = reinterpret_cast<CacheHeader*>(&buf[offset]);
@@ -323,7 +317,7 @@ void BlobCache::WriteToDisk()
         close(fd);
         return;
     }
-    uint32_t *crc = reinterpret_cast<uint32_t*>(buf + CACHE_MAGIC_HEAD);
+    uint32_t* crc = reinterpret_cast<uint32_t*>(buf + CACHE_MAGIC_HEAD);
     *crc = CrcGen(buf + CACHE_HEAD, filesize);
     if (write(fd, buf, bufsize) != -1) {
         fchmod(fd, S_IRUSR);
@@ -351,7 +345,7 @@ void BlobCache::ReadFromDisk()
         return;
     }
     size_t filesize = static_cast<size_t>(bufstat.st_size);
-    uint8_t *buf = reinterpret_cast<uint8_t*>(mmap(nullptr, filesize, PROT_READ, MAP_PRIVATE, fd, 0));
+    uint8_t* buf = reinterpret_cast<uint8_t*>(mmap(nullptr, filesize, PROT_READ, MAP_PRIVATE, fd, 0));
     if (buf == MAP_FAILED) {
         close(fd);
         return;
@@ -370,11 +364,11 @@ void BlobCache::ReadFromDisk()
         if (byteoffset + headsize + keysize > filesize) {
             break;
         }
-        const uint8_t *key = eheader->mData;
+        const uint8_t* key = eheader->mData;
         if (byteoffset + headsize + keysize + valuesize > filesize) {
             break;
         }
-        const uint8_t *value = eheader->mData + keysize;
+        const uint8_t* value = eheader->mData + keysize;
         SetBlob(key, static_cast<EGLsizeiANDROID>(keysize), value, static_cast<EGLsizeiANDROID>(valuesize));
         size_t innerSize = headsize + keysize + valuesize;
         byteoffset += Formatfile(innerSize);
@@ -383,13 +377,13 @@ void BlobCache::ReadFromDisk()
     close(fd);
 }
 
-//CRC standard function
-uint32_t BlobCache::CrcGen(const uint8_t *buf, size_t len)
+// CRC standard function
+uint32_t BlobCache::CrcGen(const uint8_t* buf, size_t len)
 {
     const uint32_t polynoimal = 0xEDB88320;
     uint32_t crc = 0xFFFFFFFF;
 
-    for (size_t i = 0; i < len ; ++i) {
+    for (size_t i = 0; i < len; ++i) {
         crc ^= (static_cast<uint32_t>(buf[i]) << CRC_NUM);
         for (size_t j = 0; j < BYTE_SIZE; ++j) {
             if (crc & 0x80000000) {
@@ -402,7 +396,7 @@ uint32_t BlobCache::CrcGen(const uint8_t *buf, size_t len)
     return crc;
 }
 
-bool BlobCache::ValidFile(uint8_t *buf, size_t len)
+bool BlobCache::ValidFile(uint8_t* buf, size_t len)
 {
     if (memcmp(buf, CACHE_MAGIC, CACHE_MAGIC_HEAD) != 0) {
         WLOGE("CACHE_MAGIC failed");
@@ -423,4 +417,4 @@ void EglSetCacheDir(const std::string dir)
 {
     BlobCache::Get()->SetCacheDir(dir);
 }
-}
+} // namespace OHOS

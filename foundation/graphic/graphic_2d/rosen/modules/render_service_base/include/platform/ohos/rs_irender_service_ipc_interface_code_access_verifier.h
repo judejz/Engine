@@ -28,7 +28,7 @@ public:
      * note that term **CodeEnumType** should not be changed
      */
     using CodeEnumType = RSIRenderServiceInterfaceCode;
-    static inline const std::string codeEnumTypeName_ {"RSIRenderServiceInterfaceCode"};
+    static inline const std::string codeEnumTypeName_ { "RSIRenderServiceInterfaceCode" };
 
     /* specify constructor and destructor here */
     RSIRenderServiceInterfaceCodeAccessVerifier();

@@ -69,9 +69,9 @@ private:
     };
 
     struct IOContext {
-        std::shared_ptr<DataSource> dataSource {nullptr};
-        int64_t offset {0};
-        bool eos {false};
+        std::shared_ptr<DataSource> dataSource { nullptr };
+        int64_t offset { 0 };
+        bool eos { false };
     };
 
     void InitAVFormatContext();
@@ -82,7 +82,7 @@ private:
 
     bool IsSelectedTrack(int32_t trackId);
 
-    void SaveFileInfoToMetaInfo(Meta &meta);
+    void SaveFileInfoToMetaInfo(Meta& meta);
 
     bool ParseMediaData();
 
@@ -98,9 +98,9 @@ private:
 
     void ConvertAvcOrHevcToAnnexb(AVPacket& pkt);
 
-    VideoBitStreamFormat vdBitStreamFormat_ {VideoBitStreamFormat::UNKNOWN};
-    std::shared_ptr<AVBSFContext> avbsfContext_ {nullptr};
-    double playbackSpeed_ {1.0};
+    VideoBitStreamFormat vdBitStreamFormat_ { VideoBitStreamFormat::UNKNOWN };
+    std::shared_ptr<AVBSFContext> avbsfContext_ { nullptr };
+    double playbackSpeed_ { 1.0 };
     Seekable seekable_ = Seekable::UNSEEKABLE;
     IOContext ioContext_;
     Callback* callback_ {};

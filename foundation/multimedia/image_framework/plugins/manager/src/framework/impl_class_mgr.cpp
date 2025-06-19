@@ -37,7 +37,7 @@ using std::shared_ptr;
 using std::string;
 using std::weak_ptr;
 
-uint32_t ImplClassMgr::AddClass(weak_ptr<Plugin> &plugin, const json &classInfo)
+uint32_t ImplClassMgr::AddClass(weak_ptr<Plugin>& plugin, const json& classInfo)
 {
     shared_ptr<ImplClass> implClass = std::make_shared<ImplClass>();
     if (implClass == nullptr) {
@@ -51,7 +51,7 @@ uint32_t ImplClassMgr::AddClass(weak_ptr<Plugin> &plugin, const json &classInfo)
         return ret;
     }
 
-    const string &key = implClass->GetClassName();
+    const string& key = implClass->GetClassName();
     if (key.empty()) {
         IMAGE_LOGE("AddClass: empty className.");
         return ERR_INTERNAL;
@@ -61,8 +61,8 @@ uint32_t ImplClassMgr::AddClass(weak_ptr<Plugin> &plugin, const json &classInfo)
     classMultimap_.insert(NameClassMultimap::value_type(&key, implClass));
 
     // for fast search by service flag
-    const set<uint32_t> &services = implClass->GetServices();
-    for (const uint32_t &srv : services) {
+    const set<uint32_t>& services = implClass->GetServices();
+    for (const uint32_t& srv : services) {
         IMAGE_LOGD("AddClass: insert service: %{public}u.", srv);
         srvSearchMultimap_.insert(ServiceClassMultimap::value_type(srv, implClass));
     }
@@ -70,7 +70,7 @@ uint32_t ImplClassMgr::AddClass(weak_ptr<Plugin> &plugin, const json &classInfo)
     return SUCCESS;
 }
 
-void ImplClassMgr::DeleteClass(const weak_ptr<Plugin> &plugin)
+void ImplClassMgr::DeleteClass(const weak_ptr<Plugin>& plugin)
 {
     // delete all ImplClass under the specified plugin.
     auto targetPlugin = plugin.lock();
@@ -94,7 +94,7 @@ void ImplClassMgr::DeleteClass(const weak_ptr<Plugin> &plugin)
     }
 }
 
-PluginClassBase *ImplClassMgr::CreateObject(uint16_t interfaceID, const string &className, uint32_t &errorCode)
+PluginClassBase* ImplClassMgr::CreateObject(uint16_t interfaceID, const string& className, uint32_t& errorCode)
 {
     IMAGE_LOGD("create object iid: %{public}hu, className: %{public}s.", interfaceID, className.c_str());
 
@@ -113,15 +113,14 @@ PluginClassBase *ImplClassMgr::CreateObject(uint16_t interfaceID, const string &
     }
 
     // no this class
-    IMAGE_LOGE("failed to find matching class for iid: %{public}hu, className: %{public}s.", interfaceID,
-        className.c_str());
+    IMAGE_LOGE(
+        "failed to find matching class for iid: %{public}hu, className: %{public}s.", interfaceID, className.c_str());
     errorCode = ERR_MATCHING_PLUGIN;
     return nullptr;
 }
 
-PluginClassBase *ImplClassMgr::CreateObject(uint16_t interfaceID, uint16_t serviceType,
-                                            const map<string, AttrData> &capabilities,
-                                            const PriorityScheme &priorityScheme, uint32_t &errorCode)
+PluginClassBase* ImplClassMgr::CreateObject(uint16_t interfaceID, uint16_t serviceType,
+    const map<string, AttrData>& capabilities, const PriorityScheme& priorityScheme, uint32_t& errorCode)
 {
     uint32_t serviceFlag = ImplClass::MakeServiceFlag(interfaceID, serviceType);
     list<shared_ptr<ImplClass>> candidates;
@@ -131,7 +130,7 @@ PluginClassBase *ImplClassMgr::CreateObject(uint16_t interfaceID, uint16_t servi
     auto iter = srvSearchMultimap_.lower_bound(serviceFlag);
     auto endIter = srvSearchMultimap_.upper_bound(serviceFlag);
     for (; iter != endIter; ++iter) {
-        shared_ptr<ImplClass> &temp = iter->second;
+        shared_ptr<ImplClass>& temp = iter->second;
         if ((!capabilities.empty()) && (!temp->IsCompatible(capabilities))) {
             continue;
         }
@@ -150,8 +149,7 @@ PluginClassBase *ImplClassMgr::CreateObject(uint16_t interfaceID, uint16_t servi
 }
 
 uint32_t ImplClassMgr::ImplClassMgrGetClassInfo(uint16_t interfaceID, uint16_t serviceType,
-                                                const std::map<std::string, AttrData> &capabilities,
-                                                std::vector<ClassInfo> &classesInfo)
+    const std::map<std::string, AttrData>& capabilities, std::vector<ClassInfo>& classesInfo)
 {
     // get service flag by interfaceID and serviceType
     uint32_t serviceFlag = ImplClass::MakeServiceFlag(interfaceID, serviceType);
@@ -160,13 +158,13 @@ uint32_t ImplClassMgr::ImplClassMgrGetClassInfo(uint16_t interfaceID, uint16_t s
     auto iter = srvSearchMultimap_.lower_bound(serviceFlag);
     auto endIter = srvSearchMultimap_.upper_bound(serviceFlag);
     if (iter == endIter) {
-        IMAGE_LOGE("failed to get class by serviceFlag, iid: %{public}u, serviceType: %{public}u.",
-            interfaceID, serviceType);
+        IMAGE_LOGE(
+            "failed to get class by serviceFlag, iid: %{public}u, serviceType: %{public}u.", interfaceID, serviceType);
         return ERR_MATCHING_PLUGIN;
     }
 
     for (; iter != endIter; ++iter) {
-        shared_ptr<ImplClass> &temp = iter->second;
+        shared_ptr<ImplClass>& temp = iter->second;
         if ((capabilities.size() != 0) && (!temp->IsCompatible(capabilities))) {
             continue;
         }
@@ -181,15 +179,15 @@ uint32_t ImplClassMgr::ImplClassMgrGetClassInfo(uint16_t interfaceID, uint16_t s
     }
 
     if (classesInfo.empty()) {
-        IMAGE_LOGE("failed to get class by capabilities, iid: %{public}u, serviceType: %{public}u.", interfaceID,
-            serviceType);
+        IMAGE_LOGE(
+            "failed to get class by capabilities, iid: %{public}u, serviceType: %{public}u.", interfaceID, serviceType);
         return ERR_MATCHING_PLUGIN;
     }
 
     return SUCCESS;
 }
 
-shared_ptr<ImplClass> ImplClassMgr::GetImplClass(const string &packageName, const string &className)
+shared_ptr<ImplClass> ImplClassMgr::GetImplClass(const string& packageName, const string& className)
 {
     IMAGE_LOGD("search ImplClass, className: %{public}s.", className.c_str());
     shared_ptr<ImplClass> implClass = nullptr;
@@ -210,22 +208,20 @@ shared_ptr<ImplClass> ImplClassMgr::GetImplClass(const string &packageName, cons
 }
 
 // ------------------------------- private method -------------------------------
-ImplClassMgr::ImplClassMgr()
-{}
+ImplClassMgr::ImplClassMgr() {}
 
-ImplClassMgr::~ImplClassMgr()
-{}
+ImplClassMgr::~ImplClassMgr() {}
 
-shared_ptr<ImplClass> ImplClassMgr::SearchByPriority(const list<shared_ptr<ImplClass>> &candidates,
-                                                     const PriorityScheme &priorityScheme)
+shared_ptr<ImplClass> ImplClassMgr::SearchByPriority(
+    const list<shared_ptr<ImplClass>>& candidates, const PriorityScheme& priorityScheme)
 {
     auto size = candidates.size();
-    if (size == 0) {  // 0 means class no candidate,  return empty directly.
+    if (size == 0) { // 0 means class no candidate,  return empty directly.
         IMAGE_LOGD("SearchByPriority: candidates size is zero.");
         return nullptr;
     }
 
-    if (size == 1) {  // 1 means class only one candidate, no need to handle priority, return directly.
+    if (size == 1) { // 1 means class only one candidate, no need to handle priority, return directly.
         return candidates.front();
     }
 
@@ -235,17 +231,17 @@ shared_ptr<ImplClass> ImplClassMgr::SearchByPriority(const list<shared_ptr<ImplC
     }
 
     PriorityType priorityType = priorityScheme.GetPriorityType();
-    const string &attrKey = priorityScheme.GetAttrKey();
+    const string& attrKey = priorityScheme.GetAttrKey();
 
     auto targetIter = candidates.begin();
     // targetAttr is allowed to be empty.
     // when the target ImplClass does not have this attribute, the value of targetAttr is null,
     // and the subsequent priority comparison process will judge and handle this situation.
-    const AttrData *targetAttr = ((*targetIter)->GetCapability)(attrKey);
+    const AttrData* targetAttr = ((*targetIter)->GetCapability)(attrKey);
 
     auto tempIter = targetIter;
     for (++tempIter; tempIter != candidates.end(); ++tempIter) {
-        const AttrData *attrData = ((*tempIter)->GetCapability)(attrKey);
+        const AttrData* attrData = ((*tempIter)->GetCapability)(attrKey);
         if (attrData == nullptr) {
             continue;
         }
@@ -277,7 +273,7 @@ shared_ptr<ImplClass> ImplClassMgr::SearchByPriority(const list<shared_ptr<ImplC
     return *targetIter;
 }
 
-shared_ptr<ImplClass> ImplClassMgr::SearchSimplePriority(const list<shared_ptr<ImplClass>> &candidates)
+shared_ptr<ImplClass> ImplClassMgr::SearchSimplePriority(const list<shared_ptr<ImplClass>>& candidates)
 {
     if (candidates.size() == 0) {
         IMAGE_LOGE("SearchSimplePriority: candidates size is zero.");
@@ -295,11 +291,10 @@ shared_ptr<ImplClass> ImplClassMgr::SearchSimplePriority(const list<shared_ptr<I
     return *targetIter;
 }
 
-uint32_t ImplClassMgr::ComparePriority(const AttrData &lhs, const AttrData &rhs, PriorityType type)
+uint32_t ImplClassMgr::ComparePriority(const AttrData& lhs, const AttrData& rhs, PriorityType type)
 {
     if (lhs.GetType() != rhs.GetType()) {
-        IMAGE_LOGE("compare between different types, %{public}d and %{public}d.", lhs.GetType(),
-            rhs.GetType());
+        IMAGE_LOGE("compare between different types, %{public}d and %{public}d.", lhs.GetType(), rhs.GetType());
         return ERR_COMP_ERROR;
     }
 
@@ -327,7 +322,7 @@ uint32_t ImplClassMgr::ComparePriority(const AttrData &lhs, const AttrData &rhs,
 }
 
 // for the bool type, the meaning of the size is unknown. we artificially define true greater than false here.
-uint32_t ImplClassMgr::CompareBoolPriority(const AttrData &lhs, const AttrData &rhs, PriorityType type)
+uint32_t ImplClassMgr::CompareBoolPriority(const AttrData& lhs, const AttrData& rhs, PriorityType type)
 {
     bool lhsValue = false;
     bool rhsValue = false;
@@ -366,7 +361,7 @@ uint32_t ImplClassMgr::CompareBoolPriority(const AttrData &lhs, const AttrData &
     return ERR_COMP_EQUAL;
 }
 
-uint32_t ImplClassMgr::CompareUint32Priority(const AttrData &lhs, const AttrData &rhs, PriorityType type)
+uint32_t ImplClassMgr::CompareUint32Priority(const AttrData& lhs, const AttrData& rhs, PriorityType type)
 {
     uint32_t lhsValue = 0;
     uint32_t rhsValue = 0;
@@ -404,10 +399,10 @@ uint32_t ImplClassMgr::CompareUint32Priority(const AttrData &lhs, const AttrData
     return ERR_COMP_HIGHER;
 }
 
-uint32_t ImplClassMgr::CompareStringPriority(const AttrData &lhs, const AttrData &rhs, PriorityType type)
+uint32_t ImplClassMgr::CompareStringPriority(const AttrData& lhs, const AttrData& rhs, PriorityType type)
 {
-    const string *lhsValue = nullptr;
-    const string *rhsValue = nullptr;
+    const string* lhsValue = nullptr;
+    const string* rhsValue = nullptr;
 
     if (type == PriorityType::PRIORITY_ORDER_BY_ATTR_ASCENDING) {
         if ((lhs.GetMinValue(lhsValue) != SUCCESS) || (rhs.GetMinValue(rhsValue) != SUCCESS)) {

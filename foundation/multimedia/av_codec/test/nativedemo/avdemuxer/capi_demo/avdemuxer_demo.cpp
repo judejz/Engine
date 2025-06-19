@@ -38,7 +38,7 @@ int32_t AVDemuxerDemo::Destroy()
     return -1;
 }
 
-int32_t AVDemuxerDemo::CreateWithSource(OH_AVSource *avsource)
+int32_t AVDemuxerDemo::CreateWithSource(OH_AVSource* avsource)
 {
     this->avsource_ = avsource;
     if (!this->avsource_) {
@@ -57,7 +57,7 @@ int32_t AVDemuxerDemo::SelectTrackByID(uint32_t trackIndex)
 {
     int32_t ret = static_cast<int32_t>(OH_AVDemuxer_SelectTrackByID(this->avdemxuer_, trackIndex));
     if (ret != 0) {
-            printf("OH_AVDemuxer_SelectTrackByID is faild \n");
+        printf("OH_AVDemuxer_SelectTrackByID is faild \n");
     }
     return ret;
 }
@@ -74,13 +74,13 @@ int32_t AVDemuxerDemo::UnselectTrackByID(uint32_t trackIndex)
 int32_t AVDemuxerDemo::PrintInfo(int32_t tracks)
 {
     for (int32_t i = 0; i < tracks; i++) {
-        printf("streams[%d]==>total frames=%" PRId64 ",KeyFrames=%" PRId64 "\n", i,
-            frames_[i] + key_frames_[i], key_frames_[i]);
+        printf("streams[%d]==>total frames=%" PRId64 ",KeyFrames=%" PRId64 "\n", i, frames_[i] + key_frames_[i],
+            key_frames_[i]);
     }
     return 0;
 }
 
-int32_t AVDemuxerDemo::ReadSample(uint32_t trackIndex, OH_AVMemory *sample, OH_AVCodecBufferAttr *bufferAttr)
+int32_t AVDemuxerDemo::ReadSample(uint32_t trackIndex, OH_AVMemory* sample, OH_AVCodecBufferAttr* bufferAttr)
 {
     int32_t ret = OH_AVDemuxer_ReadSample(this->avdemxuer_, trackIndex, sample, bufferAttr);
     if (ret != 0) {
@@ -99,7 +99,7 @@ bool AVDemuxerDemo::isEOS(std::map<uint32_t, bool>& countFlag)
     return true;
 }
 
-int32_t AVDemuxerDemo::ReadAllSamples(OH_AVMemory *sample, int32_t tracks)
+int32_t AVDemuxerDemo::ReadAllSamples(OH_AVMemory* sample, int32_t tracks)
 {
     int32_t ret = -1;
     std::map<uint32_t, bool> eosFlag;
@@ -121,8 +121,8 @@ int32_t AVDemuxerDemo::ReadAllSamples(OH_AVMemory *sample, int32_t tracks)
                 frames_[i]++;
             } else {
                 printf("the value or flags is error, ret = %d\n", ret);
-                printf("the bufferInfo.flags=%d,bufferInfo.size=%d,bufferInfo.pts=%" PRId64 "\n",
-                bufferInfo.flags, bufferInfo.size, bufferInfo.pts);
+                printf("the bufferInfo.flags=%d,bufferInfo.size=%d,bufferInfo.pts=%" PRId64 "\n", bufferInfo.flags,
+                    bufferInfo.size, bufferInfo.pts);
                 return ret;
             }
         }
@@ -140,7 +140,7 @@ int32_t AVDemuxerDemo::SeekToTime(int64_t millisecond, OH_AVSeekMode mode)
     return ret;
 }
 
-static void OnDrmInfoChangedInApp(DRM_MediaKeySystemInfo *drmInfo)
+static void OnDrmInfoChangedInApp(DRM_MediaKeySystemInfo* drmInfo)
 {
     printf("OnDrmInfoChangedInApp \n");
     if (drmInfo == nullptr || drmInfo->psshCount > MAX_PSSH_INFO_COUNT) {
@@ -158,7 +158,7 @@ static void OnDrmInfoChangedInApp(DRM_MediaKeySystemInfo *drmInfo)
         if (drmInfo->psshInfo[i].dataLen > MAX_PSSH_DATA_LEN) {
             return;
         }
-        unsigned char *pssh = static_cast<unsigned char*>(drmInfo->psshInfo[i].data);
+        unsigned char* pssh = static_cast<unsigned char*>(drmInfo->psshInfo[i].data);
         for (uint32_t k = 0; k < drmInfo->psshInfo[i].dataLen; k++) {
             printf("%x ", pssh[k]);
         }
@@ -166,7 +166,7 @@ static void OnDrmInfoChangedInApp(DRM_MediaKeySystemInfo *drmInfo)
     }
 }
 
-static void OnDrmInfoChangedWithObjInApp(OH_AVDemuxer *demuxer, DRM_MediaKeySystemInfo *drmInfo)
+static void OnDrmInfoChangedWithObjInApp(OH_AVDemuxer* demuxer, DRM_MediaKeySystemInfo* drmInfo)
 {
     printf("OnDrmInfoChangedWithObjInApp \n");
     printf("OnDrmInfoChangedWithObjInApp demuxer is %p\n", static_cast<void*>(demuxer));
@@ -185,7 +185,7 @@ static void OnDrmInfoChangedWithObjInApp(OH_AVDemuxer *demuxer, DRM_MediaKeySyst
         if (drmInfo->psshInfo[i].dataLen > MAX_PSSH_DATA_LEN) {
             return;
         }
-        unsigned char *pssh = static_cast<unsigned char*>(drmInfo->psshInfo[i].data);
+        unsigned char* pssh = static_cast<unsigned char*>(drmInfo->psshInfo[i].data);
         for (uint32_t k = 0; k < drmInfo->psshInfo[i].dataLen; k++) {
             printf("%x ", pssh[k]);
         }
@@ -218,11 +218,11 @@ void AVDemuxerDemo::GetMediaKeySystemInfo()
         }
         printf("GetMediaKeySystemInfo print pssh length %d \n", mediaKeySystemInfo.psshInfo[i].dataLen);
         for (uint32_t k = 0; k < mediaKeySystemInfo.psshInfo[i].dataLen; k++) {
-            unsigned char *pssh = static_cast<unsigned char*>(mediaKeySystemInfo.psshInfo[i].data);
+            unsigned char* pssh = static_cast<unsigned char*>(mediaKeySystemInfo.psshInfo[i].data);
             printf("GetMediaKeySystemInfo print pssh %x \n", pssh[k]);
         }
     }
 }
 
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS

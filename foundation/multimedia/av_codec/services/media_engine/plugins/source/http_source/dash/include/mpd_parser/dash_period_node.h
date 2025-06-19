@@ -31,21 +31,21 @@ public:
     ~DashPeriodNode() override;
 
     void ParseNode(std::shared_ptr<XmlParser> xmlParser, std::shared_ptr<XmlElement> rootElement) override;
-    void GetAttr(const std::string &attrName, std::string &sAttrVal) override;
-    void GetAttr(const std::string &attrName, uint32_t &uiAttrVal) override;
-    void GetAttr(const std::string &attrName, int32_t &iAttrVal) override;
-    void GetAttr(const std::string &attrName, uint64_t &ullAttrVal) override;
-    void GetAttr(const std::string &attrName, double &dAttrVal) override;
+    void GetAttr(const std::string& attrName, std::string& sAttrVal) override;
+    void GetAttr(const std::string& attrName, uint32_t& uiAttrVal) override;
+    void GetAttr(const std::string& attrName, int32_t& iAttrVal) override;
+    void GetAttr(const std::string& attrName, uint64_t& ullAttrVal) override;
+    void GetAttr(const std::string& attrName, double& dAttrVal) override;
 
 private:
     static constexpr int32_t DASH_PERIOD_ATTR_NUM = 4;
-    static constexpr const char *periodAttrs_[DASH_PERIOD_ATTR_NUM] = {"id", "start", "duration",
-                                                                       "bitstreamSwitching"};
+    static constexpr const char* periodAttrs_[DASH_PERIOD_ATTR_NUM] = { "id", "start", "duration",
+        "bitstreamSwitching" };
 
     NodeAttr periodAttr_[DASH_PERIOD_ATTR_NUM];
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_PERIOD_NODE_H

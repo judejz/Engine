@@ -39,6 +39,7 @@ public:
     bool OnAccountsSwitch();
     bool RegisterAccountObserverCallBack(std::weak_ptr<AccountObserverCallBack> callback);
     void UnregisterAccountObserverCallBack();
+
 private:
     bool Init();
 

@@ -55,7 +55,7 @@ const uint16_t UPPER_BYTE_MASK = 0xff00U;
 
 DataBuf::DataBuf(size_t size) : pData_(size) {}
 
-DataBuf::DataBuf(const byte *pData, size_t size) : pData_(size)
+DataBuf::DataBuf(const byte* pData, size_t size) : pData_(size)
 {
     std::copy_n(pData, size, pData_.begin());
 }
@@ -74,7 +74,7 @@ uint8_t DataBuf::ReadUInt8(size_t offset) const
 {
     if (offset >= pData_.size()) {
         IMAGE_LOGE("Attempted to read beyond the buffer size while reading an 8-bit unsigned integer. "
-            "Offset: %{public}zu, Buffer size: %{public}zu",
+                   "Offset: %{public}zu, Buffer size: %{public}zu",
             offset, pData_.size());
         return 0;
     }
@@ -85,7 +85,7 @@ void DataBuf::WriteUInt8(size_t offset, uint8_t value)
 {
     if (offset >= pData_.size()) {
         IMAGE_LOGE("Attempted to write beyond the buffer size while writing an 8-bit unsigned integer. "
-            "Offset: %{public}zu, Buffer size: %{public}zu",
+                   "Offset: %{public}zu, Buffer size: %{public}zu",
             offset, pData_.size());
         return;
     }
@@ -96,7 +96,7 @@ void DataBuf::WriteUInt32(size_t offset, uint32_t x, ByteOrder byteOrder)
 {
     if (pData_.size() < UINT32_SIZE || offset > (pData_.size() - UINT32_SIZE)) {
         IMAGE_LOGE("Attempted to write beyond the buffer size while writing a 32-bit unsigned integer. "
-            "Offset: %{public}zu, Buffer size: %{public}zu",
+                   "Offset: %{public}zu, Buffer size: %{public}zu",
             offset, pData_.size());
         return;
     }
@@ -107,44 +107,44 @@ uint32_t DataBuf::ReadUInt32(size_t offset, ByteOrder byteOrder)
 {
     if (pData_.size() < UINT32_SIZE || offset > (pData_.size() - UINT32_SIZE)) {
         IMAGE_LOGE("Attempted to read beyond the buffer size while reading a 32-bit unsigned integer. "
-            "Offset: %{public}zu, Buffer size: %{public}zu",
+                   "Offset: %{public}zu, Buffer size: %{public}zu",
             offset, pData_.size());
         return 0;
     }
     return GetULong(&pData_[offset], byteOrder);
 }
 
-int DataBuf::CmpBytes(size_t offset, const void *buf, size_t bufsize) const
+int DataBuf::CmpBytes(size_t offset, const void* buf, size_t bufsize) const
 {
     if (pData_.size() < bufsize || offset > pData_.size() - bufsize) {
         IMAGE_LOGE("Attempted to compare bytes beyond the buffer size. "
-            "Offset: %{public}zu, Buffer size: %{public}zu, Compare size: %{public}zu",
+                   "Offset: %{public}zu, Buffer size: %{public}zu, Compare size: %{public}zu",
             offset, pData_.size(), bufsize);
         return -1;
     }
     return memcmp(&pData_[offset], buf, bufsize);
 }
 
-byte *DataBuf::Data(size_t offset)
+byte* DataBuf::Data(size_t offset)
 {
-    return const_cast<byte *>(CData(offset));
+    return const_cast<byte*>(CData(offset));
 }
 
-const byte *DataBuf::CData(size_t offset) const
+const byte* DataBuf::CData(size_t offset) const
 {
     if (pData_.empty() || offset == pData_.size()) {
         return nullptr;
     }
     if (offset > pData_.size()) {
         IMAGE_LOGE("Attempted to access beyond the buffer size. "
-            "Offset: %{public}zu, Buffer size: %{public}zu",
+                   "Offset: %{public}zu, Buffer size: %{public}zu",
             offset, pData_.size());
         return nullptr;
     }
     return &pData_[offset];
 }
 
-uint16_t GetUShort(const byte *buf, ByteOrder byteOrder)
+uint16_t GetUShort(const byte* buf, ByteOrder byteOrder)
 {
     if (byteOrder == littleEndian) {
         return static_cast<byte>(buf[1]) << DATA_BUF_BYTE_SIZE | static_cast<byte>(buf[0]);
@@ -152,7 +152,7 @@ uint16_t GetUShort(const byte *buf, ByteOrder byteOrder)
     return static_cast<byte>(buf[0]) << DATA_BUF_BYTE_SIZE | static_cast<byte>(buf[1]);
 }
 
-void US2Data(byte *buf, uint16_t value, ByteOrder byteOrder)
+void US2Data(byte* buf, uint16_t value, ByteOrder byteOrder)
 {
     if (byteOrder == littleEndian) {
         buf[0] = static_cast<byte>(value & LOWER_BYTE_MASK);
@@ -163,7 +163,7 @@ void US2Data(byte *buf, uint16_t value, ByteOrder byteOrder)
     }
 }
 
-size_t UL2Data(byte *buf, uint32_t l, ByteOrder byteOrder)
+size_t UL2Data(byte* buf, uint32_t l, ByteOrder byteOrder)
 {
     if (buf == nullptr) {
         return 0;
@@ -182,17 +182,17 @@ size_t UL2Data(byte *buf, uint32_t l, ByteOrder byteOrder)
     return UINT32_SIZE;
 }
 
-uint32_t GetULong(const byte *buf, ByteOrder byteOrder)
+uint32_t GetULong(const byte* buf, ByteOrder byteOrder)
 {
     if (buf == nullptr) {
         return 0;
     }
     if (byteOrder == littleEndian) {
         return (buf[BYTE_4_POSITION] << BYTE_4_SHIFT) | (buf[BYTE_3_POSITION] << BYTE_3_SHIFT) |
-            (buf[BYTE_2_POSITION] << BYTE_2_SHIFT) | (buf[BYTE_1_POSITION] << BYTE_1_SHIFT);
+               (buf[BYTE_2_POSITION] << BYTE_2_SHIFT) | (buf[BYTE_1_POSITION] << BYTE_1_SHIFT);
     }
     return (buf[BYTE_1_POSITION] << BYTE_4_SHIFT) | (buf[BYTE_2_POSITION] << BYTE_3_SHIFT) |
-        (buf[BYTE_3_POSITION] << BYTE_2_SHIFT) | (buf[BYTE_4_POSITION] << BYTE_1_SHIFT);
+           (buf[BYTE_3_POSITION] << BYTE_2_SHIFT) | (buf[BYTE_4_POSITION] << BYTE_1_SHIFT);
 }
 } // namespace Media
 } // namespace OHOS

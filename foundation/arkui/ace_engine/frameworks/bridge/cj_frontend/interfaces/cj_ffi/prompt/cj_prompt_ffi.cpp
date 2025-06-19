@@ -87,8 +87,8 @@ void FfiPromptShowToast(const char* message, int32_t duration, const char* botto
     frontend->ShowToast(message, duration, bottom, NG::ToastShowMode(mode));
 }
 
-void FfiPromptShowDialog(const char* title, const char* message, int32_t size,
-    CButtonInfo* buttonsInfo, ShowDialogCallBack callbackRef)
+void FfiPromptShowDialog(
+    const char* title, const char* message, int32_t size, CButtonInfo* buttonsInfo, ShowDialogCallBack callbackRef)
 {
     auto frontend = CheckFrontendLegality(size, buttonsInfo);
     if (!frontend) {
@@ -100,7 +100,7 @@ void FfiPromptShowDialog(const char* title, const char* message, int32_t size,
     callbacks.emplace("cancel");
 
     auto callback = [ffiOnClick = CJLambda::Create(callbackRef)](
-        int32_t callbackType, int32_t successType) { ffiOnClick(callbackType, successType); };
+                        int32_t callbackType, int32_t successType) { ffiOnClick(callbackType, successType); };
     frontend->ShowDialog(title, message, buttons, std::move(callback), callbacks);
 }
 
@@ -117,7 +117,7 @@ void FfiPromptShowActionMenu(
     frontend->ShowActionMenu(title, buttons, std::move(callback));
 }
 
-void FfiPromptOpenCustomDialog(void(*builder)(), NativeBaseOption options, void(*callback)(int32_t))
+void FfiPromptOpenCustomDialog(void (*builder)(), NativeBaseOption options, void (*callback)(int32_t))
 {
     auto frontend = AceType::DynamicCast<CJFrontendAbstract>(Utils::GetCurrentFrontend());
     if (!frontend) {
@@ -125,12 +125,8 @@ void FfiPromptOpenCustomDialog(void(*builder)(), NativeBaseOption options, void(
         return;
     }
 
-    auto builderFunc = [func = CJLambda::Create(builder)]() {
-        func();
-    };
-    auto callbackFunc = [func = CJLambda::Create(callback)](int32_t customId) {
-        func(customId);
-    };
+    auto builderFunc = [func = CJLambda::Create(builder)]() { func(); };
+    auto callbackFunc = [func = CJLambda::Create(callback)](int32_t customId) { func(customId); };
 
     std::function<void(const int32_t& info)> onWillDismiss = nullptr;
 
@@ -139,10 +135,8 @@ void FfiPromptOpenCustomDialog(void(*builder)(), NativeBaseOption options, void(
     // parse maskRect
     Dimension xDimen = Dimension(options.maskRect.x, static_cast<DimensionUnit>(options.maskRect.xUnit));
     Dimension yDimen = Dimension(options.maskRect.y, static_cast<DimensionUnit>(options.maskRect.yUnit));
-    Dimension widthDimen =
-        Dimension(options.maskRect.width, static_cast<DimensionUnit>(options.maskRect.widthUnit));
-    Dimension heightDimen =
-        Dimension(options.maskRect.height, static_cast<DimensionUnit>(options.maskRect.heightUnit));
+    Dimension widthDimen = Dimension(options.maskRect.width, static_cast<DimensionUnit>(options.maskRect.widthUnit));
+    Dimension heightDimen = Dimension(options.maskRect.height, static_cast<DimensionUnit>(options.maskRect.heightUnit));
     DimensionOffset offsetDimen(xDimen, yDimen);
     auto maskRect = DimensionRect(widthDimen, heightDimen, offsetDimen);
 

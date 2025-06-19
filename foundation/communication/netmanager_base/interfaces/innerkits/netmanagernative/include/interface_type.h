@@ -28,7 +28,7 @@ typedef struct InterfaceConfigurationParcel {
     std::string ipv4Addr;
     int prefixLength;
     std::vector<std::string> flags;
-    friend std::ostream &operator<<(std::ostream &os, const nmd::InterfaceConfigurationParcel &parcel)
+    friend std::ostream& operator<<(std::ostream& os, const nmd::InterfaceConfigurationParcel& parcel)
     {
         os << "ifName: " << parcel.ifName << "\n"
            << "hwAddr: " << parcel.hwAddr << "\n"

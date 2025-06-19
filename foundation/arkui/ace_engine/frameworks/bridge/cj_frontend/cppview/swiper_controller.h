@@ -23,7 +23,7 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT NativeSwiperController : public OHOS::FFI::FFIData {
-DECL_TYPE(NativeSwiperController, OHOS::FFI::FFIData)
+    DECL_TYPE(NativeSwiperController, OHOS::FFI::FFIData)
 public:
     NativeSwiperController();
     ~NativeSwiperController() override;
@@ -32,6 +32,7 @@ public:
     void FinishAnimation();
     void FinishAnimationWithCallback(const std::function<void()>& callback);
     void SetController(const RefPtr<SwiperController>& controller);
+
 private:
     RefPtr<SwiperController> controller_;
 };

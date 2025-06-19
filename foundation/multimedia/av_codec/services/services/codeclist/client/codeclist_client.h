@@ -24,15 +24,15 @@ namespace OHOS {
 namespace MediaAVCodec {
 class CodecListClient : public ICodecListService {
 public:
-    static std::shared_ptr<CodecListClient> Create(const sptr<IStandardCodecListService> &ipcProxy);
-    explicit CodecListClient(const sptr<IStandardCodecListService> &ipcProxy);
+    static std::shared_ptr<CodecListClient> Create(const sptr<IStandardCodecListService>& ipcProxy);
+    explicit CodecListClient(const sptr<IStandardCodecListService>& ipcProxy);
     ~CodecListClient();
     void MediaServerDied();
     // ICodecListService override
-    std::string FindDecoder(const Media::Format &format) override;
-    std::string FindEncoder(const Media::Format &format) override;
-    int32_t GetCapability(CapabilityData &capabilityData, const std::string &mime, const bool isEncoder,
-                          const AVCodecCategory &category) override;
+    std::string FindDecoder(const Media::Format& format) override;
+    std::string FindEncoder(const Media::Format& format) override;
+    int32_t GetCapability(CapabilityData& capabilityData, const std::string& mime, const bool isEncoder,
+        const AVCodecCategory& category) override;
     void AVCodecServerDied();
     bool IsServiceDied() override;
 

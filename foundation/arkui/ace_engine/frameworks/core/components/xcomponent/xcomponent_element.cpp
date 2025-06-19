@@ -93,12 +93,11 @@ void XComponentElement::Prepare(const WeakPtr<Element>& parent)
     if (!renderXComponent) {
         return;
     }
-    renderXComponent->SetXComponentSizeInit(
-        [weak = WeakClaim(this)](int64_t textureId, int32_t width, int32_t height) {
-            auto xcomponentElement = weak.Upgrade();
-            if (xcomponentElement) {
-                xcomponentElement->OnXComponentSizeInit(textureId, width, height);
-            }
+    renderXComponent->SetXComponentSizeInit([weak = WeakClaim(this)](int64_t textureId, int32_t width, int32_t height) {
+        auto xcomponentElement = weak.Upgrade();
+        if (xcomponentElement) {
+            xcomponentElement->OnXComponentSizeInit(textureId, width, height);
+        }
     });
     renderXComponent->SetXComponentSizeChange(
         [weak = WeakClaim(this)](int64_t textureId, int32_t width, int32_t height) {
@@ -106,14 +105,13 @@ void XComponentElement::Prepare(const WeakPtr<Element>& parent)
             if (xcomponentElement) {
                 xcomponentElement->OnXComponentSizeChange(textureId, width, height);
             }
-    });
+        });
     if (SystemProperties::GetExtSurfaceEnabled()) {
-        renderXComponent->SetXComponentPositionChange(
-            [weak = WeakClaim(this)](int32_t offsetX, int32_t offsetY) {
-                auto xcomponentElement = weak.Upgrade();
-                if (xcomponentElement) {
-                    xcomponentElement->OnXComponentPositionChange(offsetX, offsetY);
-                }
+        renderXComponent->SetXComponentPositionChange([weak = WeakClaim(this)](int32_t offsetX, int32_t offsetY) {
+            auto xcomponentElement = weak.Upgrade();
+            if (xcomponentElement) {
+                xcomponentElement->OnXComponentPositionChange(offsetX, offsetY);
+            }
         });
     }
 }
@@ -203,13 +201,15 @@ void XComponentElement::CreatePlatformResource()
     auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
 
     auto errorCallback = [weak = WeakClaim(this), uiTaskExecutor](
-            const std::string& errorId, const std::string& param) {
-        uiTaskExecutor.PostTask([weak, errorId, param] {
-            auto XComponentElement = weak.Upgrade();
-            if (XComponentElement) {
-                LOGE("XComponentElement errorCallback");
-            }
-        }, "KeelsComponentError");
+                             const std::string& errorId, const std::string& param) {
+        uiTaskExecutor.PostTask(
+            [weak, errorId, param] {
+                auto XComponentElement = weak.Upgrade();
+                if (XComponentElement) {
+                    LOGE("XComponentElement errorCallback");
+                }
+            },
+            "KeelsComponentError");
     };
 
     texture_ = AceType::MakeRefPtr<NativeTexture>(context_, errorCallback);
@@ -230,7 +230,8 @@ void XComponentElement::CreatePlatformResource()
                     }
                 }
             }
-        }, idStr_);
+        },
+        idStr_);
 
     auto onTextureRefresh = [weak = WeakClaim(this), uiTaskExecutor]() {
         uiTaskExecutor.PostSyncTask([weak] {
@@ -290,16 +291,17 @@ void XComponentElement::OnSurfaceCreated(const OHOS::sptr<OHOS::Surface>& surfac
     CHECK_NULL_VOID(nativeWindow_);
     xcomponent_->SetNativeWindow(nativeWindow_);
     auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    platformTaskExecutor.PostTask([weak = WeakClaim(this), scopeId = scopeId_] {
-        ContainerScope scope(scopeId);
-        auto xcomponentElement = weak.Upgrade();
-        if (xcomponentElement && xcomponentElement->xcomponent_) {
-            xcomponentElement->OnSurfaceInit(
-                xcomponentElement->xcomponent_->GetId(),
-                xcomponentElement->xcomponent_->GetNodeId());
-            xcomponentElement->OnXComponentInit("");
-        }
-    }, "KeelsComponentSurfaceInit");
+    platformTaskExecutor.PostTask(
+        [weak = WeakClaim(this), scopeId = scopeId_] {
+            ContainerScope scope(scopeId);
+            auto xcomponentElement = weak.Upgrade();
+            if (xcomponentElement && xcomponentElement->xcomponent_) {
+                xcomponentElement->OnSurfaceInit(
+                    xcomponentElement->xcomponent_->GetId(), xcomponentElement->xcomponent_->GetNodeId());
+                xcomponentElement->OnXComponentInit("");
+            }
+        },
+        "KeelsComponentSurfaceInit");
 }
 
 void XComponentElement::OnSurfaceChanged(const OHOS::sptr<OHOS::Surface>& surface, int32_t width, int32_t height)
@@ -310,8 +312,7 @@ void XComponentElement::OnSurfaceChanged(const OHOS::sptr<OHOS::Surface>& surfac
     CHECK_NULL_VOID(context);
     float viewScale = context->GetViewScale();
     CHECK_NULL_VOID(nativeWindow_);
-    NativeWindowHandleOpt(nativeWindow_, SET_BUFFER_GEOMETRY,
-        (int)(width * viewScale), (int)(height * viewScale));
+    NativeWindowHandleOpt(nativeWindow_, SET_BUFFER_GEOMETRY, (int)(width * viewScale), (int)(height * viewScale));
     renderNode->NativeXComponentChange();
 }
 #else
@@ -353,15 +354,17 @@ void XComponentElement::SetMethodCall()
         return;
     }
     auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-    xcomponentController_->SetConfigSurfaceImpl([weak = WeakClaim(this), uiTaskExecutor]
-                                                (uint32_t surfaceWidth, uint32_t surfaceHeight) {
-        uiTaskExecutor.PostSyncTask([weak, surfaceWidth, surfaceHeight]() {
-            auto xComponentElement = weak.Upgrade();
-            if (xComponentElement) {
-                xComponentElement->ConfigSurface(surfaceWidth, surfaceHeight);
-            }
-        }, "KeelsComponentSetSurfaceConfig");
-    });
+    xcomponentController_->SetConfigSurfaceImpl(
+        [weak = WeakClaim(this), uiTaskExecutor](uint32_t surfaceWidth, uint32_t surfaceHeight) {
+            uiTaskExecutor.PostSyncTask(
+                [weak, surfaceWidth, surfaceHeight]() {
+                    auto xComponentElement = weak.Upgrade();
+                    if (xComponentElement) {
+                        xComponentElement->ConfigSurface(surfaceWidth, surfaceHeight);
+                    }
+                },
+                "KeelsComponentSetSurfaceConfig");
+        });
 
 #ifdef OHOS_STANDARD_SYSTEM
     xcomponentController_->SetSurfaceId(std::to_string(producerSurface_->GetUniqueId()));
@@ -394,8 +397,8 @@ void XComponentElement::ReleasePlatformResource()
 
     // Reusing texture will cause a problem that last frame of last video will be display.
     if (texture_) {
-        auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(),
-                                                             TaskExecutor::TaskType::PLATFORM);
+        auto platformTaskExecutor =
+            SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
         if (platformTaskExecutor.IsRunOnCurrentThread()) {
             if (!isExternalResource_) {
                 texture_->Release();
@@ -437,8 +440,8 @@ void XComponentElement::OnXComponentSizeInit(int64_t textureId, int32_t textureW
         }
         nativeWindow_ = CreateNativeWindowFromSurface(&producerSurface_);
         if (nativeWindow_) {
-            NativeWindowHandleOpt(nativeWindow_, SET_BUFFER_GEOMETRY,
-                                  (int)(textureWidth * viewScale), (int)(textureHeight * viewScale));
+            NativeWindowHandleOpt(
+                nativeWindow_, SET_BUFFER_GEOMETRY, (int)(textureWidth * viewScale), (int)(textureHeight * viewScale));
             xcomponent_->SetNativeWindow(nativeWindow_);
         } else {
             LOGE("can not create NativeWindow");
@@ -446,31 +449,31 @@ void XComponentElement::OnXComponentSizeInit(int64_t textureId, int32_t textureW
     }
 
     auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    platformTaskExecutor.PostTask([weak = WeakClaim(this)] {
-        auto xcomponentElement = weak.Upgrade();
-        if (xcomponentElement) {
-            if (xcomponentElement->xcomponent_) {
-                xcomponentElement->OnSurfaceInit(
-                    xcomponentElement->xcomponent_->GetId(),
-                    xcomponentElement->xcomponent_->GetNodeId());
-                xcomponentElement->OnXComponentInit("");
+    platformTaskExecutor.PostTask(
+        [weak = WeakClaim(this)] {
+            auto xcomponentElement = weak.Upgrade();
+            if (xcomponentElement) {
+                if (xcomponentElement->xcomponent_) {
+                    xcomponentElement->OnSurfaceInit(
+                        xcomponentElement->xcomponent_->GetId(), xcomponentElement->xcomponent_->GetNodeId());
+                    xcomponentElement->OnXComponentInit("");
+                }
             }
-        }
-    }, "KeelsComponentSurfaceSizeInit");
+        },
+        "KeelsComponentSurfaceSizeInit");
 #else
     if (texture_) {
-        texture_->SetSize(textureId, textureWidth, textureHeight,
-                          [weak = WeakClaim(this), textureId](std::string& result) {
-                                auto xcomponentElement = weak.Upgrade();
-                                if (xcomponentElement) {
-                                    if (xcomponentElement->xcomponent_) {
-                                        xcomponentElement->OnSurfaceInit(
-                                            xcomponentElement->xcomponent_->GetId(),
-                                            xcomponentElement->xcomponent_->GetNodeId());
-                                        xcomponentElement->OnXComponentInit("");
-                                    }
-                                }
-        });
+        texture_->SetSize(
+            textureId, textureWidth, textureHeight, [weak = WeakClaim(this), textureId](std::string& result) {
+                auto xcomponentElement = weak.Upgrade();
+                if (xcomponentElement) {
+                    if (xcomponentElement->xcomponent_) {
+                        xcomponentElement->OnSurfaceInit(
+                            xcomponentElement->xcomponent_->GetId(), xcomponentElement->xcomponent_->GetNodeId());
+                        xcomponentElement->OnXComponentInit("");
+                    }
+                }
+            });
     }
 #endif
 }
@@ -497,19 +500,18 @@ void XComponentElement::OnXComponentSizeChange(int64_t textureId, int32_t textur
             return;
         }
         if (nativeWindow_) {
-            NativeWindowHandleOpt(nativeWindow_, SET_BUFFER_GEOMETRY,
-                (int)(textureWidth * viewScale), (int)(textureHeight * viewScale));
+            NativeWindowHandleOpt(
+                nativeWindow_, SET_BUFFER_GEOMETRY, (int)(textureWidth * viewScale), (int)(textureHeight * viewScale));
             renderNode->NativeXComponentChange();
         } else {
             LOGE("change nativewindow size failed, nativewindow NULL");
         }
 #else
         if (texture_) {
-            texture_->SetSize(textureId, textureWidth, textureHeight,
-                              [renderNode, textureId](std::string& result) {
-                                if (renderNode) {
-                                    renderNode->NativeXComponentChange();
-                                }
+            texture_->SetSize(textureId, textureWidth, textureHeight, [renderNode, textureId](std::string& result) {
+                if (renderNode) {
+                    renderNode->NativeXComponentChange();
+                }
             });
         }
 #endif

@@ -34,7 +34,6 @@ public:
 
     static void ResetBarrier(FrameNode* frameNode);
     static void ResetGuideline(FrameNode* frameNode);
-
 };
 } // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RELATIVE_CONTAINER_RELATIVE_CONTAINER_MODEL_NG_H

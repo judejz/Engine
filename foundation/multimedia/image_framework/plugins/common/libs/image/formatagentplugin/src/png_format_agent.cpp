@@ -43,7 +43,7 @@ uint32_t PngFormatAgent::GetHeaderSize()
     return (sizeof(PNG_HEADER));
 }
 
-bool PngFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
+bool PngFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
 {
     if (headerData == nullptr || dataSize == 0) {
         IMAGE_LOGE("check format input parameter abnormal.");

@@ -48,8 +48,8 @@ public:
 
 protected:
     const string CODEC_NAME = "video_decoder.avc";
-    const char *INP_DIR_720_30 = "/data/test/media/1280_720_30_10Mb.h264";
-    const char *INP_DIR_1080_30 = "/data/test/media/1920_1080_10_30Mb.h264";
+    const char* INP_DIR_720_30 = "/data/test/media/1280_720_30_10Mb.h264";
+    const char* INP_DIR_1080_30 = "/data/test/media/1920_1080_10_30Mb.h264";
 };
 } // namespace Media
 } // namespace OHOS
@@ -67,7 +67,7 @@ namespace {
  */
 HWTEST_F(SwdecFuncNdkTest, VIDEO_SWDEC_FUNCTION_0200, TestSize.Level1)
 {
-    OH_AVCodec *vdec_ = OH_VideoDecoder_CreateByName("OMX.h264.decode.111.222.333");
+    OH_AVCodec* vdec_ = OH_VideoDecoder_CreateByName("OMX.h264.decode.111.222.333");
     ASSERT_EQ(nullptr, vdec_);
 }
 

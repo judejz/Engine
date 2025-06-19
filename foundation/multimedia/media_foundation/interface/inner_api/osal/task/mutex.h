@@ -17,9 +17,9 @@
 #define HISTREAMER_FOUNDATION_OSAL_MUTEX_H
 
 #ifdef MEDIA_FOUNDATION_FFRT
-    #include "ffrt_inner.h"
+#include "ffrt_inner.h"
 #else
-    #include <pthread.h>
+#include <pthread.h>
 #endif
 
 namespace OHOS {
@@ -64,7 +64,7 @@ public:
 
 private:
     pthread_mutex_t failLockHandle_;
-    bool created_{false};
+    bool created_ { false };
 };
 #endif
 } // namespace Media

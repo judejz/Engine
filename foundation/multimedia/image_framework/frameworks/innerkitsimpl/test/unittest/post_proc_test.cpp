@@ -959,13 +959,13 @@ HWTEST_F(PostProcTest, CenterDisplayTest001, TestSize.Level3)
     targetWidth = 1;
     targetHeight = 1;
     pixelMap.imageInfo_.pixelFormat = PixelFormat::ALPHA_8;
-    pixelMap.allocatorType_ =  AllocatorType::HEAP_ALLOC;
+    pixelMap.allocatorType_ = AllocatorType::HEAP_ALLOC;
     ret = postProc.CenterDisplay(pixelMap, srcWidth, srcHeight, targetWidth, targetHeight);
     ASSERT_EQ(ret, true);
-    pixelMap.allocatorType_ =  AllocatorType::DMA_ALLOC;
+    pixelMap.allocatorType_ = AllocatorType::DMA_ALLOC;
     ret = postProc.CenterDisplay(pixelMap, srcWidth, srcHeight, targetWidth, targetHeight);
     ASSERT_EQ(ret, true);
-    pixelMap.allocatorType_ =  AllocatorType::DEFAULT;
+    pixelMap.allocatorType_ = AllocatorType::DEFAULT;
     ret = postProc.CenterDisplay(pixelMap, srcWidth, srcHeight, targetWidth, targetHeight);
     ASSERT_EQ(ret, true);
     GTEST_LOG_(INFO) << "PostProcTest: CenterDisplayTest001 end";
@@ -1029,5 +1029,5 @@ HWTEST_F(PostProcTest, ScalePixelMapExTest001, TestSize.Level3)
     delete pixelMap.data_;
     GTEST_LOG_(INFO) << "PostProcTest: ScalePixelMapExTest001 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

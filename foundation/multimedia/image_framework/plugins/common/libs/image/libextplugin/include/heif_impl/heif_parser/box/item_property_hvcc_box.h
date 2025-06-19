@@ -52,9 +52,15 @@ public:
 
     bool GetHeaders(std::vector<uint8_t>* outData) const;
 
-    void SetConfig(const HvccConfig& config) { config_ = config; }
+    void SetConfig(const HvccConfig& config)
+    {
+        config_ = config;
+    }
 
-    const HvccConfig& GetConfig() const { return config_; }
+    const HvccConfig& GetConfig() const
+    {
+        return config_;
+    }
 
     void AppendNalData(const std::vector<uint8_t>& nalData);
 
@@ -65,7 +71,7 @@ protected:
     heif_error ParseNalUnitArray(HeifStreamReader& reader, std::vector<std::vector<uint8_t>>& nalUnits);
 
 private:
-    HvccConfig config_{};
+    HvccConfig config_ {};
     uint8_t nalUnitLengthSize_ = 4;
     std::vector<HvccNalArray> nalArrays_;
 };

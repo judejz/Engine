@@ -23,7 +23,7 @@ std::shared_ptr<FormatMock> FormatMockFactory::CreateFormat()
 }
 
 std::shared_ptr<FormatMock> FormatMockFactory::CreateAudioFormat(
-    const std::string_view &mimeType, int32_t sampleRate, int32_t channelCount)
+    const std::string_view& mimeType, int32_t sampleRate, int32_t channelCount)
 {
     std::shared_ptr<FormatMock> format = std::make_shared<AVFormatInnerMock>();
     format->InitAudioTrackFormat(mimeType, sampleRate, channelCount);
@@ -31,7 +31,7 @@ std::shared_ptr<FormatMock> FormatMockFactory::CreateAudioFormat(
 }
 
 std::shared_ptr<FormatMock> FormatMockFactory::CreateVideoFormat(
-    const std::string_view &mimeType, int32_t width, int32_t height)
+    const std::string_view& mimeType, int32_t width, int32_t height)
 {
     std::shared_ptr<FormatMock> format = std::make_shared<AVFormatInnerMock>();
     format->InitVideoTrackFormat(mimeType, width, height);

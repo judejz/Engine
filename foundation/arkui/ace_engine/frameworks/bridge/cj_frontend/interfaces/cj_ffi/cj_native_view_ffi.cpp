@@ -168,8 +168,8 @@ void FfiOHOSAceFrameworkViewDeletedElmtIdsHaveBeenPurged(int64_t nativeViewId, V
 {
     auto view = FFIData::GetData<NativeView>(nativeViewId);
     if (!view) {
-        LOGE("FfiOHOSAceFrameworkViewDeletedElmtIdsHaveBeenPurged fail, no NativeView of %{public}"
-            PRId64, nativeViewId);
+        LOGE("FfiOHOSAceFrameworkViewDeletedElmtIdsHaveBeenPurged fail, no NativeView of %{public}" PRId64,
+            nativeViewId);
         return;
     }
 

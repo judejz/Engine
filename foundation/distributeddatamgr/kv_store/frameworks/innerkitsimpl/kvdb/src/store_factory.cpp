@@ -28,7 +28,7 @@
 #include "runtime_config.h"
 namespace OHOS::DistributedKv {
 using namespace DistributedDB;
-StoreFactory &StoreFactory::GetInstance()
+StoreFactory& StoreFactory::GetInstance()
 {
     static StoreFactory instance;
     return instance;
@@ -49,7 +49,7 @@ StoreFactory::StoreFactory()
 Status StoreFactory::SetDbConfig(std::shared_ptr<DBStore> dbStore)
 {
     PragmaData data =
-        static_cast<DistributedDB::PragmaData>(const_cast<void *>(static_cast<const void *>(&MAX_WAL_SIZE)));
+        static_cast<DistributedDB::PragmaData>(const_cast<void*>(static_cast<const void*>(&MAX_WAL_SIZE)));
     auto status = dbStore->Pragma(DistributedDB::SET_MAX_LOG_LIMIT, data);
     if (status != DistributedDB::DBStatus::OK) {
         ZLOGE("failed to set max log limit! status:%{public}d", status);
@@ -57,12 +57,12 @@ Status StoreFactory::SetDbConfig(std::shared_ptr<DBStore> dbStore)
     return StoreUtil::ConvertStatus(status);
 }
 
-std::shared_ptr<SingleKvStore> StoreFactory::GetOrOpenStore(const AppId &appId, const StoreId &storeId,
-    const Options &options, Status &status, bool &isCreate)
+std::shared_ptr<SingleKvStore> StoreFactory::GetOrOpenStore(
+    const AppId& appId, const StoreId& storeId, const Options& options, Status& status, bool& isCreate)
 {
     std::shared_ptr<SingleStoreImpl> kvStore;
     isCreate = false;
-    stores_.Compute(appId, [&](auto &, auto &stores) {
+    stores_.Compute(appId, [&](auto&, auto& stores) {
         if (stores.find(storeId) != stores.end()) {
             kvStore = stores[storeId];
             kvStore->AddRef();
@@ -71,8 +71,7 @@ std::shared_ptr<SingleKvStore> StoreFactory::GetOrOpenStore(const AppId &appId, 
         }
         std::string path = options.GetDatabaseDir();
         auto dbManager = GetDBManager(path, appId);
-        auto dbPassword =
-            SecurityManager::GetInstance().GetDBPassword(storeId.storeId, path, options.encrypt);
+        auto dbPassword = SecurityManager::GetInstance().GetDBPassword(storeId.storeId, path, options.encrypt);
         if (options.encrypt && !dbPassword.IsValid()) {
             status = CRYPT_ERROR;
             ZLOGE("Crypt kvStore failed to get password, storeId is %{public}s, error is %{public}d",
@@ -92,15 +91,15 @@ std::shared_ptr<SingleKvStore> StoreFactory::GetOrOpenStore(const AppId &appId, 
         }
         DBStatus dbStatus = DBStatus::DB_ERROR;
         dbManager->GetKvStore(storeId, GetDBOption(options, dbPassword),
-            [this, &dbManager, &kvStore, &appId, &dbStatus, &options](auto status, auto *store) {
+            [this, &dbManager, &kvStore, &appId, &dbStatus, &options](auto status, auto* store) {
                 dbStatus = status;
                 if (store == nullptr) {
                     return;
                 }
-                auto release = [dbManager](auto *store) { dbManager->CloseKvStore(store); };
+                auto release = [dbManager](auto* store) { dbManager->CloseKvStore(store); };
                 auto dbStore = std::shared_ptr<DBStore>(store, release);
                 SetDbConfig(dbStore);
-                const Convertor &convertor = *(convertors_[options.kvStoreType]);
+                const Convertor& convertor = *(convertors_[options.kvStoreType]);
                 kvStore = std::make_shared<SingleStoreImpl>(dbStore, appId, options, convertor);
             });
         status = StoreUtil::ConvertStatus(dbStatus);
@@ -117,7 +116,7 @@ std::shared_ptr<SingleKvStore> StoreFactory::GetOrOpenStore(const AppId &appId, 
     return kvStore;
 }
 
-Status StoreFactory::Delete(const AppId &appId, const StoreId &storeId, const std::string &path)
+Status StoreFactory::Delete(const AppId& appId, const StoreId& storeId, const std::string& path)
 {
     Close(appId, storeId, true);
     auto dbManager = GetDBManager(path, appId);
@@ -126,10 +125,10 @@ Status StoreFactory::Delete(const AppId &appId, const StoreId &storeId, const st
     return StoreUtil::ConvertStatus(status);
 }
 
-Status StoreFactory::Close(const AppId &appId, const StoreId &storeId, bool isForce)
+Status StoreFactory::Close(const AppId& appId, const StoreId& storeId, bool isForce)
 {
     Status status = STORE_NOT_OPEN;
-    stores_.ComputeIfPresent(appId, [&storeId, &status, isForce](auto &, auto &values) {
+    stores_.ComputeIfPresent(appId, [&storeId, &status, isForce](auto&, auto& values) {
         for (auto it = values.begin(); it != values.end();) {
             if (!storeId.storeId.empty() && (it->first != storeId.storeId)) {
                 ++it;
@@ -150,10 +149,10 @@ Status StoreFactory::Close(const AppId &appId, const StoreId &storeId, bool isFo
     return status;
 }
 
-std::shared_ptr<StoreFactory::DBManager> StoreFactory::GetDBManager(const std::string &path, const AppId &appId)
+std::shared_ptr<StoreFactory::DBManager> StoreFactory::GetDBManager(const std::string& path, const AppId& appId)
 {
     std::shared_ptr<DBManager> dbManager;
-    dbManagers_.Compute(path, [&dbManager, &appId](const auto &path, std::shared_ptr<DBManager> &manager) {
+    dbManagers_.Compute(path, [&dbManager, &appId](const auto& path, std::shared_ptr<DBManager>& manager) {
         if (manager != nullptr) {
             dbManager = manager;
             return true;
@@ -169,7 +168,7 @@ std::shared_ptr<StoreFactory::DBManager> StoreFactory::GetDBManager(const std::s
     return dbManager;
 }
 
-StoreFactory::DBOption StoreFactory::GetDBOption(const Options &options, const DBPassword &dbPassword) const
+StoreFactory::DBOption StoreFactory::GetDBOption(const Options& options, const DBPassword& dbPassword) const
 {
     DBOption dbOption;
     dbOption.syncDualTupleMode =
@@ -202,14 +201,14 @@ StoreFactory::DBOption StoreFactory::GetDBOption(const Options &options, const D
     return dbOption;
 }
 
-void StoreFactory::ReKey(const std::string &storeId, const std::string &path, DBPassword &dbPassword,
-    std::shared_ptr<DBManager> dbManager, const Options &options)
+void StoreFactory::ReKey(const std::string& storeId, const std::string& path, DBPassword& dbPassword,
+    std::shared_ptr<DBManager> dbManager, const Options& options)
 {
     int32_t retry = 0;
     DBStatus dbStatus;
-    DBStore *kvStore;
+    DBStore* kvStore;
     auto dbOption = GetDBOption(options, dbPassword);
-    dbManager->GetKvStore(storeId, dbOption, [&dbStatus, &kvStore](auto status, auto *dbStore) {
+    dbManager->GetKvStore(storeId, dbOption, [&dbStatus, &kvStore](auto status, auto* dbStore) {
         dbStatus = status;
         kvStore = dbStore;
     });
@@ -231,8 +230,8 @@ void StoreFactory::ReKey(const std::string &storeId, const std::string &path, DB
     kvStore = nullptr;
 }
 
-Status StoreFactory::RekeyRecover(const std::string &storeId, const std::string &path, DBPassword &dbPassword,
-    std::shared_ptr<DBManager> dbManager, const Options &options)
+Status StoreFactory::RekeyRecover(const std::string& storeId, const std::string& path, DBPassword& dbPassword,
+    std::shared_ptr<DBManager> dbManager, const Options& options)
 {
     auto rekeyPath = path + "/rekey";
     auto keyName = path + "/key/" + storeId + ".key";
@@ -261,13 +260,13 @@ Status StoreFactory::RekeyRecover(const std::string &storeId, const std::string 
     return pwdValid;
 }
 
-Status StoreFactory::IsPwdValid(const std::string &storeId, std::shared_ptr<DBManager> dbManager,
-    const Options &options, DBPassword &dbPassword)
+Status StoreFactory::IsPwdValid(
+    const std::string& storeId, std::shared_ptr<DBManager> dbManager, const Options& options, DBPassword& dbPassword)
 {
     DBStatus status = DistributedDB::DB_ERROR;
-    DBStore *kvstore = nullptr;
+    DBStore* kvstore = nullptr;
     auto dbOption = GetDBOption(options, dbPassword);
-    dbManager->GetKvStore(storeId, dbOption, [&status, &kvstore](auto dbStatus, auto *dbStore) {
+    dbManager->GetKvStore(storeId, dbOption, [&status, &kvstore](auto dbStatus, auto* dbStore) {
         status = dbStatus;
         kvstore = dbStore;
     });
@@ -275,8 +274,8 @@ Status StoreFactory::IsPwdValid(const std::string &storeId, std::shared_ptr<DBMa
     return StoreUtil::ConvertStatus(status);
 }
 
-bool StoreFactory::ExecuteRekey(const std::string &storeId, const std::string &path, DBPassword &dbPassword,
-    DBStore *dbStore)
+bool StoreFactory::ExecuteRekey(
+    const std::string& storeId, const std::string& path, DBPassword& dbPassword, DBStore* dbStore)
 {
     std::string rekeyPath = path + "/rekey";
     std::string rekeyName = rekeyPath + "/key/" + storeId + REKEY_NEW + ".key";

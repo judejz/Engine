@@ -43,16 +43,16 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 using namespace testing::ext;
-static constexpr const char *IFACE = "test0";
-static constexpr const char *WLAN = "wlan0";
-static constexpr const char *ETH0 = "eth0";
-static constexpr const char *DESTINATION = "192.168.1.3/24";
-static constexpr const char *NEXT_HOP = "192.168.1.1";
-static constexpr const char *PARCEL_IPV4_ADDR = "192.168.55.121";
-static constexpr const char *IP_ADDR = "172.17.5.245";
-static constexpr const char *INTERFACE_NAME = "";
-static constexpr const char *IF_NAME = "iface0";
-static constexpr const char *TCP_BUFFER_SIZES = "524288,1048576,2097152,262144,524288,1048576";
+static constexpr const char* IFACE = "test0";
+static constexpr const char* WLAN = "wlan0";
+static constexpr const char* ETH0 = "eth0";
+static constexpr const char* DESTINATION = "192.168.1.3/24";
+static constexpr const char* NEXT_HOP = "192.168.1.1";
+static constexpr const char* PARCEL_IPV4_ADDR = "192.168.55.121";
+static constexpr const char* IP_ADDR = "172.17.5.245";
+static constexpr const char* INTERFACE_NAME = "";
+static constexpr const char* IF_NAME = "iface0";
+static constexpr const char* TCP_BUFFER_SIZES = "524288,1048576,2097152,262144,524288,1048576";
 static constexpr uint64_t TEST_COOKIE = 1;
 static constexpr uint32_t TEST_STATS_TYPE1 = 0;
 static constexpr uint32_t TEST_STATS_TYPE2 = 2;
@@ -368,7 +368,7 @@ HWTEST_F(NetsysControllerTest, NetsysControllerTest015, TestSize.Level1)
     ret = NetsysController::GetInstance().FirewallEnableChain(TEST_UID, true);
     EXPECT_NE(ret, 0);
 
-    ret = NetsysController::GetInstance().FirewallSetUidRule(TEST_UID, {TEST_UID}, FIREWALL_RULE);
+    ret = NetsysController::GetInstance().FirewallSetUidRule(TEST_UID, { TEST_UID }, FIREWALL_RULE);
     EXPECT_NE(ret, 0);
 }
 
@@ -505,16 +505,16 @@ HWTEST_F(NetsysControllerTest, NetsysControllerErr002, TestSize.Level1)
     std::vector<std::string> servers;
     uint16_t baseTimeoutMsec = 0;
     uint8_t retryCount = 0;
-    AddrInfo hints = {0};
+    AddrInfo hints = { 0 };
     std::vector<AddrInfo> res;
     nmd::NetworkSharingTraffic traffic;
-    addrinfo *aihead = static_cast<addrinfo *>(malloc(sizeof(addrinfo)));
+    addrinfo* aihead = static_cast<addrinfo*>(malloc(sizeof(addrinfo)));
     if (aihead != nullptr) {
         aihead->ai_next = nullptr;
-        aihead->ai_addr = static_cast<sockaddr *>(malloc(sizeof(sockaddr)));
+        aihead->ai_addr = static_cast<sockaddr*>(malloc(sizeof(sockaddr)));
     }
     if (aihead != nullptr) {
-        aihead->ai_canonname = static_cast<char *>(malloc(10));
+        aihead->ai_canonname = static_cast<char*>(malloc(10));
     }
 
     int32_t ret = instance_->AddInterfaceAddress(iface, iface, 0);
@@ -750,19 +750,18 @@ HWTEST_F(NetsysControllerTest, NetDiagGetRouteTable001, TestSize.Level1)
     std::list<OHOS::NetsysNative::NetDiagRouteTable> diagrouteTable;
     auto ret = NetsysController::GetInstance().NetDiagGetRouteTable(diagrouteTable);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
-    for (const auto &lt : diagrouteTable) {
-        NETNATIVE_LOGI(
-            "show NetDiagRouteTable destination_:%{public}s gateway_:%{public}s"
-            "mask_:%{public}s iface_:%{public}s flags_:%{public}s metric_:%{public}d"
-            "ref_:%{public}d use_:%{public}d",
+    for (const auto& lt : diagrouteTable) {
+        NETNATIVE_LOGI("show NetDiagRouteTable destination_:%{public}s gateway_:%{public}s"
+                       "mask_:%{public}s iface_:%{public}s flags_:%{public}s metric_:%{public}d"
+                       "ref_:%{public}d use_:%{public}d",
             lt.destination_.c_str(), lt.gateway_.c_str(), lt.mask_.c_str(), lt.iface_.c_str(), lt.flags_.c_str(),
             lt.metric_, lt.ref_, lt.use_);
     }
 }
 
-void ShowSocketInfo(NetsysNative::NetDiagSocketsInfo &info)
+void ShowSocketInfo(NetsysNative::NetDiagSocketsInfo& info)
 {
-    for (const auto &lt : info.netProtoSocketsInfo_) {
+    for (const auto& lt : info.netProtoSocketsInfo_) {
         NETNATIVE_LOGI(
             "ShowSocketInfo NeyDiagNetProtoSocketInfo protocol_:%{public}s localAddr_:%{public}s"
             "foreignAddr_:%{public}s state_:%{public}s user_:%{public}s programName_:%{public}s recvQueue_:%{public}d"
@@ -771,10 +770,9 @@ void ShowSocketInfo(NetsysNative::NetDiagSocketsInfo &info)
             lt.programName_.c_str(), lt.recvQueue_, lt.sendQueue_, lt.inode_);
     }
 
-    for (const auto &lt : info.unixSocketsInfo_) {
-        NETNATIVE_LOGI(
-            "ShowSocketInfo  unixSocketsInfo_ refCnt_:%{public}d inode_:%{public}d protocol_:%{public}s"
-            "flags_:%{public}s type_:%{public}s state_:%{public}s path_:%{public}s",
+    for (const auto& lt : info.unixSocketsInfo_) {
+        NETNATIVE_LOGI("ShowSocketInfo  unixSocketsInfo_ refCnt_:%{public}d inode_:%{public}d protocol_:%{public}s"
+                       "flags_:%{public}s type_:%{public}s state_:%{public}s path_:%{public}s",
             lt.refCnt_, lt.inode_, lt.protocol_.c_str(), lt.flags_.c_str(), lt.type_.c_str(), lt.state_.c_str(),
             lt.path_.c_str());
     }
@@ -825,7 +823,7 @@ HWTEST_F(NetsysControllerTest, NetDiagGetInterfaceConfig001, TestSize.Level1)
     auto ret = NetsysController::GetInstance().NetDiagGetInterfaceConfig(configs, ifaceName);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 
-    for (const OHOS::NetsysNative::NetDiagIfaceConfig &lt : configs) {
+    for (const OHOS::NetsysNative::NetDiagIfaceConfig& lt : configs) {
         NETNATIVE_LOGI(
             "ShowSocketInfo  DiagGetInterfaceConfig  ifaceName_:%{public}s linkEncap_:%{public}s"
             "ipv4Addr_:%{public}s ipv4Bcast_:%{public}s ipv4Mask_:%{public}s mtu_:%{public}d txQueueLen_:%{public}d"
@@ -839,7 +837,7 @@ HWTEST_F(NetsysControllerTest, NetDiagGetInterfaceConfig001, TestSize.Level1)
     ret = NetsysController::GetInstance().NetDiagGetInterfaceConfig(configs, ifaceName);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 
-    for (const OHOS::NetsysNative::NetDiagIfaceConfig &lt : configs) {
+    for (const OHOS::NetsysNative::NetDiagIfaceConfig& lt : configs) {
         NETNATIVE_LOGI(
             "ShowSocketInfo  DiagGetInterfaceConfig ifaceName_:%{public}s linkEncap_:%{public}s"
             "ipv4Addr_:%{public}s ipv4Bcast_:%{public}s ipv4Mask_:%{public}s mtu_:%{public}d txQueueLen_:%{public}d"
@@ -935,8 +933,8 @@ HWTEST_F(NetsysControllerTest, NetsysControllerBranchTest001, TestSize.Level1)
     instance_->initFlag_ = false;
     instance_->Init();
 
-    std::vector<int32_t> beginUids = {1};
-    std::vector<int32_t> endUids = {1};
+    std::vector<int32_t> beginUids = { 1 };
+    std::vector<int32_t> endUids = { 1 };
     int32_t netId = 0;
 
     NetsysController::GetInstance().NetworkCreateVirtual(netId, false);
@@ -947,7 +945,7 @@ HWTEST_F(NetsysControllerTest, NetsysControllerBranchTest001, TestSize.Level1)
     ret = instance_->NetworkDelUids(netId, beginUids, endUids);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_SUCCESS);
 
-    endUids = {1, 2};
+    endUids = { 1, 2 };
     ret = instance_->NetworkAddUids(netId, beginUids, endUids);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
 

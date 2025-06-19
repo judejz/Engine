@@ -27,18 +27,13 @@
 #include "netstack_log.h"
 
 namespace OHOS::NetStack {
-EventListener::EventListener(long tid, napi_env env, std::string type, napi_value callback, bool once,
-                             bool asyncCallback)
-    : env_(env),
-      type_(std::move(type)),
-      once_(once),
-      callbackRef_(NapiUtils::CreateReference(env, callback)),
-      asyncCallback_(asyncCallback),
-      tid_(tid)
-{
-}
+EventListener::EventListener(
+    long tid, napi_env env, std::string type, napi_value callback, bool once, bool asyncCallback)
+    : env_(env), type_(std::move(type)), once_(once), callbackRef_(NapiUtils::CreateReference(env, callback)),
+      asyncCallback_(asyncCallback), tid_(tid)
+{}
 
-EventListener::EventListener(const EventListener &listener)
+EventListener::EventListener(const EventListener& listener)
 {
     env_ = listener.env_;
     type_ = listener.type_;
@@ -62,7 +57,7 @@ EventListener::~EventListener()
     callbackRef_ = nullptr;
 }
 
-EventListener &EventListener::operator=(const EventListener &listener)
+EventListener& EventListener::operator=(const EventListener& listener)
 {
     env_ = listener.env_;
     type_ = listener.type_;
@@ -83,7 +78,7 @@ EventListener &EventListener::operator=(const EventListener &listener)
     return *this;
 }
 
-void EventListener::Emit(const std::string &eventType, size_t argc, napi_value *argv) const
+void EventListener::Emit(const std::string& eventType, size_t argc, napi_value* argv) const
 {
     if (GetCurrentThreadId() != tid_) {
         return;
@@ -101,7 +96,7 @@ void EventListener::Emit(const std::string &eventType, size_t argc, napi_value *
     }
 }
 
-bool EventListener::Match(const std::string &type, napi_value callback) const
+bool EventListener::Match(const std::string& type, napi_value callback) const
 {
     if (GetCurrentThreadId() != tid_) {
         return false;
@@ -116,7 +111,7 @@ bool EventListener::Match(const std::string &type, napi_value callback) const
     return ret;
 }
 
-bool EventListener::MatchOnce(const std::string &type) const
+bool EventListener::MatchOnce(const std::string& type) const
 {
     if (type_ != type) {
         return false;
@@ -124,7 +119,7 @@ bool EventListener::MatchOnce(const std::string &type) const
     return once_;
 }
 
-bool EventListener::MatchType(const std::string &type) const
+bool EventListener::MatchType(const std::string& type) const
 {
     return type_ == type;
 }
@@ -134,7 +129,7 @@ bool EventListener::IsAsyncCallback() const
     return asyncCallback_;
 }
 
-void EventListener::EmitByUv(const std::string &type, void *data, void(Handler)(uv_work_t *, int status)) const
+void EventListener::EmitByUv(const std::string& type, void* data, void(Handler)(uv_work_t*, int status)) const
 {
     if (type_ != type) {
         NETSTACK_LOGE("event type does not match");

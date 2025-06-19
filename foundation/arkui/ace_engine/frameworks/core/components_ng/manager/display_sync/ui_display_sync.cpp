@@ -25,8 +25,7 @@ void UIDisplaySync::CheckRate(int32_t vsyncRate, int32_t refreshRateMode)
     CHECK_NULL_VOID(data_->rate_);
     CHECK_NULL_VOID(data_->rateRange_);
     drawFPS_ = FindMatchedRefreshRate(vsyncRate, data_->rateRange_->preferred_);
-    if (drawFPS_ < data_->rateRange_->min_ ||
-        drawFPS_ > data_->rateRange_->max_) {
+    if (drawFPS_ < data_->rateRange_->min_ || drawFPS_ > data_->rateRange_->max_) {
         drawFPS_ = SearchMatchedRate(vsyncRate);
     }
 
@@ -73,13 +72,13 @@ void UIDisplaySync::OnFrame()
 {
     ACE_SCOPED_TRACE("DisplaySyncId[%" PRIu64 "] Timestamp[%" PRIu64 "] TargetTimestamp[%" PRIu64 "]"
                      "FrameRateRange[%d, %d, %d] DrawFPS[%d] VSyncRate[%d] Rate[%d] noSkip[%d]",
-                     GetId(), data_->timestamp_, data_->targetTimestamp_, data_->rateRange_->min_,
-                     data_->rateRange_->max_, data_->rateRange_->preferred_, drawFPS_, sourceVsyncRate_,
-                     data_->rate_, data_->noSkip_);
-    TAG_LOGD(AceLogTag::ACE_DISPLAY_SYNC, "FrameRateRange[%{public}d, %{public}d, %{public}d], "
+        GetId(), data_->timestamp_, data_->targetTimestamp_, data_->rateRange_->min_, data_->rateRange_->max_,
+        data_->rateRange_->preferred_, drawFPS_, sourceVsyncRate_, data_->rate_, data_->noSkip_);
+    TAG_LOGD(AceLogTag::ACE_DISPLAY_SYNC,
+        "FrameRateRange[%{public}d, %{public}d, %{public}d], "
         "DrawFPS[%{public}d] VSyncRate[%{public}d] Rate[%{public}d] noSkip[%{public}d]",
-        data_->rateRange_->min_, data_->rateRange_->max_, data_->rateRange_->preferred_,
-        drawFPS_, sourceVsyncRate_, data_->rate_, data_->noSkip_);
+        data_->rateRange_->min_, data_->rateRange_->max_, data_->rateRange_->preferred_, drawFPS_, sourceVsyncRate_,
+        data_->rate_, data_->noSkip_);
     if (data_->noSkip_ && data_->onFrame_) {
         data_->onFrame_();
     }
@@ -305,8 +304,7 @@ int32_t UIDisplaySync::SearchMatchedRate(int32_t vsyncRate, int32_t iterCount)
     }
 
     int32_t expectedRate = vsyncRate / iterCount;
-    if (data_->rateRange_->min_ <= expectedRate &&
-        data_->rateRange_->max_ >= expectedRate) {
+    if (data_->rateRange_->min_ <= expectedRate && data_->rateRange_->max_ >= expectedRate) {
         return FindMatchedRefreshRate(vsyncRate, expectedRate);
     }
 
@@ -319,11 +317,10 @@ RefPtr<PipelineBase> UIDisplaySync::GetCurrentContext()
     return context;
 }
 
-UIDisplaySync::UIDisplaySync(UIObjectType uiObjectType)
-    : uiObjectType_(uiObjectType)
+UIDisplaySync::UIDisplaySync(UIObjectType uiObjectType) : uiObjectType_(uiObjectType)
 {
-    TAG_LOGD(AceLogTag::ACE_DISPLAY_SYNC, "Create UIDisplaySync, Type: %{public}d",
-        static_cast<int32_t>(uiObjectType_));
+    TAG_LOGD(
+        AceLogTag::ACE_DISPLAY_SYNC, "Create UIDisplaySync, Type: %{public}d", static_cast<int32_t>(uiObjectType_));
 }
 
 UIDisplaySync::UIDisplaySync() {}
@@ -352,8 +349,7 @@ RefPtr<DisplaySyncData> UIDisplaySync::GetDisplaySyncData() const
 int32_t UIDisplaySync::GetAnimatorExpectedRate()
 {
     // Callback from Animator
-    if (data_ && data_->onFrameWithTimestamp_ == nullptr &&
-        uiObjectType_ != UIObjectType::DISPLAYSYNC_ANIMATOR) {
+    if (data_ && data_->onFrameWithTimestamp_ == nullptr && uiObjectType_ != UIObjectType::DISPLAYSYNC_ANIMATOR) {
         return INVALID_ANIMATOR_EXPECTED_RATE;
     }
 

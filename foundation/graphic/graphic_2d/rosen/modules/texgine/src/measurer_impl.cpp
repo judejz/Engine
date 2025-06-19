@@ -36,23 +36,23 @@ constexpr static uint8_t THIRD_BYTE = 8;
 static std::string g_detectionName;
 
 namespace {
-void DumpCharGroup(int32_t index, const CharGroup &cg, double glyphEm,
-    const hb_glyph_info_t &info, const hb_glyph_position_t &position)
+void DumpCharGroup(int32_t index, const CharGroup& cg, double glyphEm, const hb_glyph_info_t& info,
+    const hb_glyph_position_t& position)
 {
     auto uTF8Str = TextConverter::ToUTF8(cg.chars);
     // 0xffffff is the default char when the cg is null or invalid
     auto ch = (cg.chars.size() > 0) ? cg.chars[0] : 0xffffff;
     // the follow numbers is to align log
     // 2 & 4 means output width，0 means fill with 0
-    LOGEX_FUNC_LINE_DEBUG() << std::setw(2) << std::setfill('0') << index <<
-        std::hex << std::uppercase <<
-        ": " << std::right << std::setw(4) << std::setfill(' ') << "\033[40m" << "'" <<
-        uTF8Str.data() << "'" << "\033[0m" <<
-        " (char: 0x" << std::setw(6) << std::setfill('0') << ch <<
-        ", codepoint: 0x" << std::setw(4) << std::setfill('0') << info.codepoint <<
-        ", cluster: " << std::setw(2) << std::setfill(' ') << std::dec << info.cluster << ")" <<
-        " {" << glyphEm * position.x_advance << ", " << glyphEm * position.y_advance <<
-        ", " << glyphEm * position.x_offset << ", " << glyphEm * position.y_offset << "}";
+    LOGEX_FUNC_LINE_DEBUG() << std::setw(2) << std::setfill('0') << index << std::hex << std::uppercase << ": "
+                            << std::right << std::setw(4) << std::setfill(' ') << "\033[40m"
+                            << "'" << uTF8Str.data() << "'"
+                            << "\033[0m"
+                            << " (char: 0x" << std::setw(6) << std::setfill('0') << ch << ", codepoint: 0x"
+                            << std::setw(4) << std::setfill('0') << info.codepoint << ", cluster: " << std::setw(2)
+                            << std::setfill(' ') << std::dec << info.cluster << ")"
+                            << " {" << glyphEm * position.x_advance << ", " << glyphEm * position.y_advance << ", "
+                            << glyphEm * position.x_offset << ", " << glyphEm * position.y_offset << "}";
 }
 } // namespace
 
@@ -86,21 +86,19 @@ hb_blob_t* HbFaceReferenceTableTypeface(hb_face_t* face, hb_tag_t tag, void* con
         return nullptr;
     }
 
-    return hb_blob_create(reinterpret_cast<char*>(buffer),
-                          tableSize, HB_MEMORY_MODE_WRITABLE, buffer, free);
+    return hb_blob_create(reinterpret_cast<char*>(buffer), tableSize, HB_MEMORY_MODE_WRITABLE, buffer, free);
 }
 
-std::unique_ptr<Measurer> Measurer::Create(const std::vector<uint16_t> &text, const FontCollection &fontCollection)
+std::unique_ptr<Measurer> Measurer::Create(const std::vector<uint16_t>& text, const FontCollection& fontCollection)
 {
     return std::make_unique<MeasurerImpl>(text, fontCollection);
 }
 
-MeasurerImpl::MeasurerImpl(const std::vector<uint16_t> &text, const FontCollection &fontCollection)
+MeasurerImpl::MeasurerImpl(const std::vector<uint16_t>& text, const FontCollection& fontCollection)
     : Measurer(text, fontCollection)
-{
-}
+{}
 
-const std::vector<Boundary> &MeasurerImpl::GetWordBoundary() const
+const std::vector<Boundary>& MeasurerImpl::GetWordBoundary() const
 {
     return boundaries_;
 }
@@ -113,7 +111,7 @@ void MeasurerImpl::UpdateCache()
     }
 }
 
-void MeasurerImpl::GetInitKey(struct MeasurerCacheKey &key) const
+void MeasurerImpl::GetInitKey(struct MeasurerCacheKey& key) const
 {
     key.text = text_;
     key.style = style_;
@@ -126,7 +124,7 @@ void MeasurerImpl::GetInitKey(struct MeasurerCacheKey &key) const
     key.wordSpacing = wordSpacing_;
 }
 
-int MeasurerImpl::Measure(CharGroups &cgs)
+int MeasurerImpl::Measure(CharGroups& cgs)
 {
 #ifdef LOGGER_ENABLE_SCOPE
     ScopedTrace scope("MeasurerImpl::Measure");
@@ -165,7 +163,7 @@ int MeasurerImpl::Measure(CharGroups &cgs)
     if (fontFeatures_ == nullptr || fontFeatures_->GetFeatures().size() == 0) {
         if (cgs.CheckCodePoint()) {
             g_detectionName = cgs.GetTypefaceName();
-            struct MeasurerCacheVal value = {cgs.Clone(), boundaries_};
+            struct MeasurerCacheVal value = { cgs.Clone(), boundaries_ };
             std::lock_guard<std::mutex> lock(mutex_);
             cache_[key] = value;
         }
@@ -173,7 +171,7 @@ int MeasurerImpl::Measure(CharGroups &cgs)
     return SUCCESSED;
 }
 
-void MeasurerImpl::SeekTypeface(std::list<struct MeasuringRun> &runs)
+void MeasurerImpl::SeekTypeface(std::list<struct MeasuringRun>& runs)
 {
 #ifdef LOGGER_ENABLE_SCOPE
     ScopedTrace scope("MeasurerImpl::SeekTypeface");
@@ -196,17 +194,17 @@ void MeasurerImpl::SeekTypeface(std::list<struct MeasuringRun> &runs)
             if (runsit->typeface) {
                 LOGCEX_DEBUG() << " new";
                 auto next = runsit;
-                struct MeasuringRun run = {.start = utf16Index - U16_LENGTH(cp), .end = runsit->end,
-                    .script = runsit->script};
+                struct MeasuringRun run = {
+                    .start = utf16Index - U16_LENGTH(cp), .end = runsit->end, .script = runsit->script
+                };
                 runs.insert(++next, run);
                 runsit->end = utf16Index - U16_LENGTH(cp);
                 break;
             }
 
-            char runScript[5] = {(char)(((runsit->script) >> FIRST_BYTE) & 0xFF),
-                                 (char)(((runsit->script) >> SECOND_BYTE) & 0xFF),
-                                 (char)(((runsit->script) >> THIRD_BYTE) & 0xFF),
-                                 (char)((runsit->script) & 0xFF), '\0'};
+            char runScript[5] = { (char)(((runsit->script) >> FIRST_BYTE) & 0xFF),
+                (char)(((runsit->script) >> SECOND_BYTE) & 0xFF), (char)(((runsit->script) >> THIRD_BYTE) & 0xFF),
+                (char)((runsit->script) & 0xFF), '\0' };
             lastTypeface = fontCollection_.GetTypefaceForChar(cp, style_, runScript, locale_);
             if (lastTypeface == nullptr) {
                 LOGCEX_DEBUG() << " no typeface";
@@ -219,7 +217,7 @@ void MeasurerImpl::SeekTypeface(std::list<struct MeasuringRun> &runs)
     }
 }
 
-void MeasurerImpl::SeekScript(std::list<struct MeasuringRun> &runs)
+void MeasurerImpl::SeekScript(std::list<struct MeasuringRun>& runs)
 {
 #ifdef LOGGER_ENABLE_SCOPE
     ScopedTrace scope("MeasurerImpl::SeekScript");
@@ -231,13 +229,13 @@ void MeasurerImpl::SeekScript(std::list<struct MeasuringRun> &runs)
         throw TEXGINE_EXCEPTION(API_FAILED);
     }
 
-    struct MeasuringRun run = {.start = startIndex_, .end = endIndex_};
+    struct MeasuringRun run = { .start = startIndex_, .end = endIndex_ };
     runs.push_back(run);
     DoSeekScript(runs, icuGetUnicodeFuncs);
     hb_unicode_funcs_destroy(icuGetUnicodeFuncs);
 }
 
-void MeasurerImpl::DoSeekScript(std::list<struct MeasuringRun> &runs, hb_unicode_funcs_t* icuGetUnicodeFuncs)
+void MeasurerImpl::DoSeekScript(std::list<struct MeasuringRun>& runs, hb_unicode_funcs_t* icuGetUnicodeFuncs)
 {
     int index = 0;
     for (auto it = runs.begin(); it != runs.end(); it++) {
@@ -247,7 +245,7 @@ void MeasurerImpl::DoSeekScript(std::list<struct MeasuringRun> &runs, hb_unicode
 
         size_t utf16Index = it->start;
         uint32_t cp = 0;
-        auto &script = it->script;
+        auto& script = it->script;
         while (utf16Index < it->end) {
             if (utf16Index >= text_.size()) {
                 LOGEX_FUNC_LINE(ERROR) << "u16index overflow of text_";
@@ -257,8 +255,9 @@ void MeasurerImpl::DoSeekScript(std::list<struct MeasuringRun> &runs, hb_unicode
             U16_NEXT(text_.data(), utf16Index, it->end, cp);
             auto s = hb_unicode_script(icuGetUnicodeFuncs, cp);
             // 2 & 6 means output width，0 means fill with 0
-            LOGEX_FUNC_LINE_DEBUG() << "[" << std::setw(2) << std::setfill('0') << index++ << ": 0x"
-                << std::setw(6) << std::setfill('0') << std::hex << std::uppercase << cp << "]" << " " << s;
+            LOGEX_FUNC_LINE_DEBUG() << "[" << std::setw(2) << std::setfill('0') << index++ << ": 0x" << std::setw(6)
+                                    << std::setfill('0') << std::hex << std::uppercase << cp << "]"
+                                    << " " << s;
             if (script == static_cast<size_t>(HB_SCRIPT_INVALID)) {
                 script = s;
             }
@@ -274,7 +273,7 @@ void MeasurerImpl::DoSeekScript(std::list<struct MeasuringRun> &runs, hb_unicode
             } else {
                 index--;
                 auto next = it;
-                struct MeasuringRun run = {.start = utf16Index - U16_LENGTH(cp), .end = it->end};
+                struct MeasuringRun run = { .start = utf16Index - U16_LENGTH(cp), .end = it->end };
                 runs.insert(++next, run);
                 it->end = utf16Index - U16_LENGTH(cp);
                 break;
@@ -290,7 +289,7 @@ void MeasurerImpl::DoSeekScript(std::list<struct MeasuringRun> &runs, hb_unicode
     }
 }
 
-int MeasurerImpl::Shape(CharGroups &cgs, std::list<struct MeasuringRun> &runs, std::vector<Boundary> boundaries)
+int MeasurerImpl::Shape(CharGroups& cgs, std::list<struct MeasuringRun>& runs, std::vector<Boundary> boundaries)
 {
 #ifdef LOGGER_ENABLE_SCOPE
     ScopedTrace scope("MeasurerImpl::Shape");
@@ -298,7 +297,7 @@ int MeasurerImpl::Shape(CharGroups &cgs, std::list<struct MeasuringRun> &runs, s
     cgs = CharGroups::CreateEmpty();
     LOGSCOPED(sl, LOGEX_FUNC_LINE_DEBUG(), "shape");
     size_t index = 0;
-    for (auto &run : runs) {
+    for (auto& run : runs) {
         if (run.end <= run.start) {
             LOGEX_FUNC_LINE(ERROR) << "run have error range";
             throw TEXGINE_EXCEPTION(ERROR_STATUS);
@@ -313,8 +312,8 @@ int MeasurerImpl::Shape(CharGroups &cgs, std::list<struct MeasuringRun> &runs, s
         }
     }
 
-    for (auto &[start, end] : boundaries) {
-        const auto &wordcgs = cgs.GetSubFromU16RangeAll(start, end);
+    for (auto& [start, end] : boundaries) {
+        const auto& wordcgs = cgs.GetSubFromU16RangeAll(start, end);
         auto cg = wordcgs.Get(static_cast<int32_t>(wordcgs.GetNumberOfCharGroup()) - 1);
         bool isWhitespace = (u_isWhitespace(cg.chars[0]) == 1);
         if (isWhitespace) {
@@ -325,7 +324,7 @@ int MeasurerImpl::Shape(CharGroups &cgs, std::list<struct MeasuringRun> &runs, s
     return SUCCESSED;
 }
 
-int MeasurerImpl::DoShape(CharGroups &cgs, MeasuringRun &run, size_t &index)
+int MeasurerImpl::DoShape(CharGroups& cgs, MeasuringRun& run, size_t& index)
 {
     auto typeface = run.typeface;
     if (typeface == nullptr) {
@@ -383,8 +382,8 @@ int MeasurerImpl::DoShape(CharGroups &cgs, MeasuringRun &run, size_t &index)
     return SUCCESSED;
 }
 
-void MeasurerImpl::HbDestroy(hb_buffer_t* hbuffer, hb_font_t* hfont, hb_face_t* hface,
-    hb_unicode_funcs_t* icuGetUnicodeFuncs)
+void MeasurerImpl::HbDestroy(
+    hb_buffer_t* hbuffer, hb_font_t* hfont, hb_face_t* hface, hb_unicode_funcs_t* icuGetUnicodeFuncs)
 {
     if (hbuffer) {
         hb_buffer_destroy(hbuffer);
@@ -403,7 +402,7 @@ void MeasurerImpl::HbDestroy(hb_buffer_t* hbuffer, hb_font_t* hfont, hb_face_t* 
     }
 }
 
-int MeasurerImpl::GetGlyphs(CharGroups &cgs, MeasuringRun &run, size_t &index, hb_buffer_t* hbuffer,
+int MeasurerImpl::GetGlyphs(CharGroups& cgs, MeasuringRun& run, size_t& index, hb_buffer_t* hbuffer,
     std::shared_ptr<TextEngine::Typeface> typeface)
 {
     uint32_t ng = 0u;
@@ -427,16 +426,14 @@ int MeasurerImpl::GetGlyphs(CharGroups &cgs, MeasuringRun &run, size_t &index, h
     }
 
     auto glyphEm = 1.0 * size_ / upe;
-    std::map<uint32_t, CharGroup> cgsByCluster{{run.end, {}}};
+    std::map<uint32_t, CharGroup> cgsByCluster { { run.end, {} } };
     for (uint32_t i = 0; i < ng; i++) {
-        auto &cg = cgsByCluster[hginfos[i].cluster];
-        struct Glyph glyph = {
-            .codepoint = hginfos[i].codepoint,
+        auto& cg = cgsByCluster[hginfos[i].cluster];
+        struct Glyph glyph = { .codepoint = hginfos[i].codepoint,
             .advanceX = glyphEm * hgpositions[i].x_advance,
             .advanceY = glyphEm * hgpositions[i].y_advance,
             .offsetX = glyphEm * hgpositions[i].x_offset,
-            .offsetY = glyphEm * hgpositions[i].y_offset
-        };
+            .offsetY = glyphEm * hgpositions[i].y_offset };
         cg.glyphs.push_back(glyph);
         cg.typeface = typeface;
     }
@@ -447,7 +444,7 @@ int MeasurerImpl::GetGlyphs(CharGroups &cgs, MeasuringRun &run, size_t &index, h
         DumpCharGroup(index++, cgsByCluster[hginfos[i].cluster], glyphEm, hginfos[i], hgpositions[i]);
     }
 
-    for (const auto &[cluster, cg] : cgsByCluster) {
+    for (const auto& [cluster, cg] : cgsByCluster) {
         cgs.PushBack(cg);
     }
 
@@ -457,7 +454,7 @@ int MeasurerImpl::GetGlyphs(CharGroups &cgs, MeasuringRun &run, size_t &index, h
     return SUCCESSED;
 }
 
-void MeasurerImpl::DoCgsByCluster(std::map<uint32_t, TextEngine::CharGroup> &cgsByCluster)
+void MeasurerImpl::DoCgsByCluster(std::map<uint32_t, TextEngine::CharGroup>& cgsByCluster)
 {
     for (auto it = cgsByCluster.begin(); it != cgsByCluster.end(); it++) {
         auto start = (it++)->first;
@@ -476,7 +473,7 @@ void MeasurerImpl::DoCgsByCluster(std::map<uint32_t, TextEngine::CharGroup> &cgs
             continue;
         }
         it->second.visibleWidth = 0;
-        for (const auto &glyph : it->second.glyphs) {
+        for (const auto& glyph : it->second.glyphs) {
             it->second.visibleWidth += glyph.advanceX;
         }
 
@@ -488,7 +485,7 @@ void MeasurerImpl::DoCgsByCluster(std::map<uint32_t, TextEngine::CharGroup> &cgs
     }
 }
 
-void MeasurerImpl::GenerateHBFeatures(std::vector<hb_feature_t> &fontFeatures, const FontFeatures* ff)
+void MeasurerImpl::GenerateHBFeatures(std::vector<hb_feature_t>& fontFeatures, const FontFeatures* ff)
 {
     LOGSCOPED(sl, LOGEX_FUNC_LINE_DEBUG(), "GenerateHBFeatures");
     if (ff == nullptr) {
@@ -500,7 +497,7 @@ void MeasurerImpl::GenerateHBFeatures(std::vector<hb_feature_t> &fontFeatures, c
         return;
     }
 
-    for (auto &[ft, fv] : features) {
+    for (auto& [ft, fv] : features) {
         hb_feature_t hf;
         if (hb_feature_from_string(ft.c_str(), ft.size(), &hf)) {
             hf.value = static_cast<size_t>(fv);

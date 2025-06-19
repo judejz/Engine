@@ -40,4 +40,4 @@ int GetValueByCache(const char* key, char* value, unsigned int maxLen);
 int ClearKVCacheInner(void);
 #endif
 
-#endif  // KV_STORE_COMMON_H
+#endif // KV_STORE_COMMON_H

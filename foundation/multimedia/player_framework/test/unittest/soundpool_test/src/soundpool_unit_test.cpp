@@ -22,12 +22,12 @@ using namespace testing::ext;
 using namespace std;
 
 static const std::string g_fileName[6] = {
-    {"/data/test/test_06.ogg"},
-    {"/data/test/test_02.mp3"},
-    {"/data/test/test_01.mp3"},
-    {"/data/test/test_05.ogg"},
-    {"/data/test/test_03.mp3"},
-    {"/data/test/test_04.mp3"},
+    { "/data/test/test_06.ogg" },
+    { "/data/test/test_02.mp3" },
+    { "/data/test/test_01.mp3" },
+    { "/data/test/test_05.ogg" },
+    { "/data/test/test_03.mp3" },
+    { "/data/test/test_04.mp3" },
 };
 
 namespace OHOS {
@@ -139,7 +139,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_001, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 4) {
-            cout << "All sound loaded url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -179,11 +179,11 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_002, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         } else {
-            cout << "Sound loaded url error. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "Sound loaded url error. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             break;
         }
     }
@@ -231,7 +231,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_004, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -284,7 +284,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_005, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 4) {
-            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -324,11 +324,11 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_006, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         } else {
-            cout << "Sound loaded error Fd. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "Sound loaded error Fd. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             break;
         }
     }
@@ -376,11 +376,11 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_008, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         } else {
-            cout << "Sound loaded Fd error. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "Sound loaded Fd error. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             break;
         }
     }
@@ -432,7 +432,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_009, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 4) {
-            cout << "All sound loaded break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -484,11 +484,11 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_010, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 2) {
-            cout << "All sound loaded break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         } else {
-            cout << "Sound loaded error. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "Sound loaded error. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             break;
         }
     }
@@ -550,7 +550,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_012, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -596,7 +596,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_013, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -713,7 +713,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_016, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 2) {
-            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -757,7 +757,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_017, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -806,7 +806,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_018, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 2) {
-            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -862,7 +862,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_019, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 3) {
-            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -918,7 +918,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_020, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Fd break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -952,7 +952,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_021, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -1003,7 +1003,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_022, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -1053,7 +1053,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_023, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -1103,7 +1103,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_024, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -1152,7 +1152,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_025, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 2) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -1207,7 +1207,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_026, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 2) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -1263,7 +1263,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_027, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -1315,7 +1315,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_028, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 2) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -1369,7 +1369,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_029, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 2) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -1425,7 +1425,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_030, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -1475,7 +1475,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_031, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -1527,7 +1527,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_032, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -1576,7 +1576,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_033, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 1) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -1627,14 +1627,14 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_034, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 2) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
     }
     struct PlayParams playParameters;
     playParameters.loop = -1;
-    int32_t priority  = 1;
+    int32_t priority = 1;
     if (soundIDs_[0] > 0) {
         streamIDs_[playNum_] = soundPool_->Play(soundIDs_[0], playParameters);
         EXPECT_GT(streamIDs_[playNum_], 0);
@@ -1657,8 +1657,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_034, TestSize.Level2)
     MEDIA_LOGI("soundpool_unit_test soundpool_function_034 after");
 }
 
-
- /**
+/**
  * @tc.name: soundpool_function_035
  * @tc.desc: function test SetPriority
  * @tc.type: FUNC
@@ -1681,7 +1680,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_035, TestSize.Level2)
     }
     while (true) {
         if (cb->GetHaveLoadedSoundNum() == 2) {
-            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum()  << endl;
+            cout << "All sound loaded Url break. loaded sound num = " << cb->GetHaveLoadedSoundNum() << endl;
             cb->ResetHaveLoadedSoundNum();
             break;
         }
@@ -1689,7 +1688,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_035, TestSize.Level2)
     struct PlayParams playParameters;
     playParameters.priority = 1;
     playParameters.loop = -1;
-    int32_t priority  = -1;
+    int32_t priority = -1;
     if (soundIDs_[0] > 0) {
         streamIDs_[playNum_] = soundPool_->Play(soundIDs_[0], playParameters);
         EXPECT_GT(streamIDs_[playNum_], 0);
@@ -1712,7 +1711,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_035, TestSize.Level2)
     MEDIA_LOGI("soundpool_unit_test soundpool_function_035 after");
 }
 
- /**
+/**
  * @tc.name: soundpool_function_036
  * @tc.desc: function test Priority
  * @tc.type: FUNC
@@ -1767,7 +1766,7 @@ HWTEST_F(SoundPoolUnitTest, soundpool_function_036, TestSize.Level2)
     MEDIA_LOGI("soundpool_unit_test soundpool_function_036 after");
 }
 
- /**
+/**
  * @tc.name: soundpool_function_037
  * @tc.desc: function test Priority
  * @tc.type: FUNC

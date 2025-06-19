@@ -89,32 +89,28 @@ RefPtr<RenderTextClock> TextClockComposedElement::GetRenderTextClock() const
 std::string TextClockComposedElement::GetTextFontColor() const
 {
     auto renderText = GetRenderText();
-    auto fontColor =
-        renderText ? renderText->GetTextStyle().GetTextColor() : Color::BLACK;
+    auto fontColor = renderText ? renderText->GetTextStyle().GetTextColor() : Color::BLACK;
     return fontColor.ColorToString();
 }
 
 std::string TextClockComposedElement::GetTextFontSize() const
 {
     auto renderText = GetRenderText();
-    auto fontSize =
-        renderText ? renderText->GetTextStyle().GetFontSize() : Dimension();
+    auto fontSize = renderText ? renderText->GetTextStyle().GetFontSize() : Dimension();
     return fontSize.ToString();
 }
 
 std::string TextClockComposedElement::GetTextFontStyle() const
 {
     auto renderText = GetRenderText();
-    auto fontStyle =
-        renderText ? renderText->GetTextStyle().GetFontStyle() : FontStyle::NORMAL;
+    auto fontStyle = renderText ? renderText->GetTextStyle().GetFontStyle() : FontStyle::NORMAL;
     return ConvertWrapFontStyleToStirng(fontStyle);
 }
 
 std::string TextClockComposedElement::GetTextFontWeight() const
 {
     auto renderText = GetRenderText();
-    auto fontWeight =
-        renderText ? renderText->GetTextStyle().GetFontWeight() : FontWeight::NORMAL;
+    auto fontWeight = renderText ? renderText->GetTextStyle().GetFontWeight() : FontWeight::NORMAL;
     return ConvertWrapFontWeightToStirng(fontWeight);
 }
 

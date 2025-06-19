@@ -44,9 +44,9 @@ struct RowDatas {
 
 class UTUtils {
 public:
-    static ValuesBucket SetRowData(const RowData &rowData);
+    static ValuesBucket SetRowData(const RowData& rowData);
 
-    static ValuesBucket SetRowDatas(const RowDatas &rowDatas);
+    static ValuesBucket SetRowDatas(const RowDatas& rowDatas);
 
     static const RowData g_rowData[3];
 

@@ -410,13 +410,10 @@ HWTEST_F(MatrixTest, MatrixSetPolyToPolyTest001, TestSize.Level1)
 {
     std::unique_ptr<Matrix> matrix = std::make_unique<Matrix>();
     ASSERT_TRUE(matrix != nullptr);
-    matrix->SetMatrix(
-        1, 0, 0,
-        0, -1, 0,
-        0, 0, 1);
+    matrix->SetMatrix(1, 0, 0, 0, -1, 0, 0, 0, 1);
     ASSERT_TRUE(matrix != nullptr);
-    Point src[] = {{0, 0}, {100, 0}, {100, 100}, {0, 100}, {0, 100}};
-    Point dst[] = {{0, 0}, {100, 30}, {100, 70}, {0, 100}, {0, 100}};
+    Point src[] = { { 0, 0 }, { 100, 0 }, { 100, 100 }, { 0, 100 }, { 0, 100 } };
+    Point dst[] = { { 0, 0 }, { 100, 30 }, { 100, 70 }, { 0, 100 }, { 0, 100 } };
     EXPECT_TRUE(matrix->SetPolyToPoly(src, dst, 0));
 }
 
@@ -429,13 +426,10 @@ HWTEST_F(MatrixTest, MatrixSetPolyToPolyTest001, TestSize.Level1)
 HWTEST_F(MatrixTest, MatrixSetPolyToPolyTest002, TestSize.Level1)
 {
     std::unique_ptr<Matrix> matrix = std::make_unique<Matrix>();
-    matrix->SetMatrix(
-        1, 0, 0,
-        0, -1, 0,
-        0, 0, 1);
+    matrix->SetMatrix(1, 0, 0, 0, -1, 0, 0, 0, 1);
     ASSERT_TRUE(matrix != nullptr);
-    Point src[] = {{0, 0}, {100, 0}, {100, 100}, {0, 100}, {0, 100}};
-    Point dst[] = {{0, 0}, {100, 30}, {100, 70}, {0, 100}, {0, 100}};
+    Point src[] = { { 0, 0 }, { 100, 0 }, { 100, 100 }, { 0, 100 }, { 0, 100 } };
+    Point dst[] = { { 0, 0 }, { 100, 30 }, { 100, 70 }, { 0, 100 }, { 0, 100 } };
     EXPECT_TRUE(matrix->SetPolyToPoly(src, dst, 1));
 }
 
@@ -448,13 +442,10 @@ HWTEST_F(MatrixTest, MatrixSetPolyToPolyTest002, TestSize.Level1)
 HWTEST_F(MatrixTest, MatrixSetPolyToPolyTest003, TestSize.Level1)
 {
     std::unique_ptr<Matrix> matrix = std::make_unique<Matrix>();
-    matrix->SetMatrix(
-        1, 0, 0,
-        0, -1, 0,
-        0, 0, 1);
+    matrix->SetMatrix(1, 0, 0, 0, -1, 0, 0, 0, 1);
     ASSERT_TRUE(matrix != nullptr);
-    Point src[] = {{0, 0}, {100, 0}, {100, 100}, {0, 100}, {0, 100}};
-    Point dst[] = {{0, 0}, {100, 30}, {100, 70}, {0, 100}, {0, 100}};
+    Point src[] = { { 0, 0 }, { 100, 0 }, { 100, 100 }, { 0, 100 }, { 0, 100 } };
+    Point dst[] = { { 0, 0 }, { 100, 30 }, { 100, 70 }, { 0, 100 }, { 0, 100 } };
     EXPECT_TRUE(matrix->SetPolyToPoly(src, dst, 4));
 }
 
@@ -467,13 +458,10 @@ HWTEST_F(MatrixTest, MatrixSetPolyToPolyTest003, TestSize.Level1)
 HWTEST_F(MatrixTest, MatrixSetPolyToPolyTest004, TestSize.Level1)
 {
     std::unique_ptr<Matrix> matrix = std::make_unique<Matrix>();
-    matrix->SetMatrix(
-        1, 0, 0,
-        0, -1, 0,
-        0, 0, 1);
+    matrix->SetMatrix(1, 0, 0, 0, -1, 0, 0, 0, 1);
     ASSERT_TRUE(matrix != nullptr);
-    Point src[] = {{0, 0}, {100, 0}, {100, 100}, {0, 100}, {0, 100}};
-    Point dst[] = {{0, 0}, {100, 30}, {100, 70}, {0, 100}, {0, 100}};
+    Point src[] = { { 0, 0 }, { 100, 0 }, { 100, 100 }, { 0, 100 }, { 0, 100 } };
+    Point dst[] = { { 0, 0 }, { 100, 30 }, { 100, 70 }, { 0, 100 }, { 0, 100 } };
     EXPECT_FALSE(matrix->SetPolyToPoly(src, dst, 5));
 }
 /**
@@ -537,4 +525,3 @@ HWTEST_F(MatrixTest, GetAll001, TestSize.Level1)
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
-

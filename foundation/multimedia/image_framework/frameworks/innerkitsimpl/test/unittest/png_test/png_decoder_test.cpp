@@ -687,8 +687,8 @@ HWTEST_F(PngDecoderTest, ProcessData001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PngDecoderTest: ProcessData001 start";
     auto pngDecoder = std::make_shared<PngDecoder>();
-    png_structp pngStructPtr = png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr,
-        ImagePlugin::PngDecoder::PngErrorExit, ImagePlugin::PngDecoder::PngWarning);
+    png_structp pngStructPtr = png_create_read_struct(
+        PNG_LIBPNG_VER_STRING, nullptr, ImagePlugin::PngDecoder::PngErrorExit, ImagePlugin::PngDecoder::PngWarning);
     png_infop infoStructPtr = png_create_info_struct(pngStructPtr);
     auto mock = std::make_shared<MockInputDataStream>();
     mock->SetReturn(false);
@@ -711,8 +711,8 @@ HWTEST_F(PngDecoderTest, ProcessData002, TestSize.Level3)
     auto mock = std::make_shared<MockInputDataStream>();
     mock->SetReturn(false);
     pngDecoder->SetSource(*mock.get());
-    png_structp pngStructPtr = png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr,
-        ImagePlugin::PngDecoder::PngErrorExit, ImagePlugin::PngDecoder::PngWarning);
+    png_structp pngStructPtr = png_create_read_struct(
+        PNG_LIBPNG_VER_STRING, nullptr, ImagePlugin::PngDecoder::PngErrorExit, ImagePlugin::PngDecoder::PngWarning);
     png_infop infoStructPtr = png_create_info_struct(pngStructPtr);
     DataStreamBuffer streamData;
     streamData.dataSize = 4;
@@ -943,8 +943,8 @@ HWTEST_F(PngDecoderTest, IsChunk001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PngDecoderTest: IsChunk001 start";
     PngDecoder png;
-    const png_byte *chunk = nullptr;
-    const char *flag = nullptr;
+    const png_byte* chunk = nullptr;
+    const char* flag = nullptr;
     bool ret = png.IsChunk(chunk, flag);
     ASSERT_EQ(ret, false);
     GTEST_LOG_(INFO) << "PngDecoderTest: IsChunk001 end";
@@ -980,7 +980,7 @@ HWTEST_F(PngDecoderTest, SaveRows001, TestSize.Level3)
     GTEST_LOG_(INFO) << "PngDecoderTest: SaveRows001 start";
     auto pngDecoder = std::make_shared<PngDecoder>();
     DataStreamBuffer readData;
-    readData.inputStreamBuffer= new uint8_t;
+    readData.inputStreamBuffer = new uint8_t;
     png_bytep row = const_cast<png_bytep>(readData.inputStreamBuffer);
     png_uint_32 rowNum = 1;
     pngDecoder->SaveRows(row, rowNum);
@@ -999,7 +999,7 @@ HWTEST_F(PngDecoderTest, SaveRows002, TestSize.Level3)
     GTEST_LOG_(INFO) << "PngDecoderTest: SaveRows002 start";
     auto pngDecoder = std::make_shared<PngDecoder>();
     DataStreamBuffer readData;
-    readData.inputStreamBuffer= new uint8_t;
+    readData.inputStreamBuffer = new uint8_t;
     png_bytep row = const_cast<png_bytep>(readData.inputStreamBuffer);
     png_uint_32 rowNum = 0;
     pngDecoder->SaveRows(row, rowNum);
@@ -1034,7 +1034,7 @@ HWTEST_F(PngDecoderTest, SaveInterlacedRows002, TestSize.Level3)
     GTEST_LOG_(INFO) << "PngDecoderTest: SaveInterlacedRows002 start";
     auto pngDecoder = std::make_shared<PngDecoder>();
     DataStreamBuffer readData;
-    readData.inputStreamBuffer= new uint8_t;
+    readData.inputStreamBuffer = new uint8_t;
     png_bytep row = const_cast<png_bytep>(readData.inputStreamBuffer);
     png_uint_32 rowNum = 1;
     int pass = 0;
@@ -1070,10 +1070,10 @@ HWTEST_F(PngDecoderTest, GetAllRows002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PngDecoderTest: GetAllRows002 start";
     auto pngDecoder = std::make_shared<PngDecoder>();
-    png_structp pngPtr = png_create_read_struct(PNG_LIBPNG_VER_STRING,
-        nullptr, pngDecoder->PngErrorExit, pngDecoder->PngWarning);
+    png_structp pngPtr =
+        png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, pngDecoder->PngErrorExit, pngDecoder->PngWarning);
     DataStreamBuffer readData;
-    readData.inputStreamBuffer= new uint8_t;
+    readData.inputStreamBuffer = new uint8_t;
     png_bytep row = const_cast<png_bytep>(readData.inputStreamBuffer);
     png_uint_32 rowNum = 0;
     int pass = 0;
@@ -1092,7 +1092,7 @@ HWTEST_F(PngDecoderTest, PushAllToDecode001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PngDecoderTest: PushAllToDecode001 start";
     auto pngDecoder = std::make_shared<PngDecoder>();
-    InputDataStream *stream = nullptr;
+    InputDataStream* stream = nullptr;
     size_t bufferSize = 0;
     size_t length = 0;
     uint32_t ret = pngDecoder->PushAllToDecode(stream, bufferSize, length);
@@ -1127,8 +1127,8 @@ HWTEST_F(PngDecoderTest, IncrementalReadRows003, TestSize.Level3)
     GTEST_LOG_(INFO) << "PngDecoderTest: IncrementalReadRows003 start";
     auto pngDecoder = std::make_shared<PngDecoder>();
     auto mock = std::make_shared<MockInputDataStream>();
-    pngDecoder->pngStructPtr_ = png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr,
-        pngDecoder->PngErrorExit, pngDecoder->PngWarning);
+    pngDecoder->pngStructPtr_ =
+        png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, pngDecoder->PngErrorExit, pngDecoder->PngWarning);
     pngDecoder->idatLength_ = 0;
     uint32_t ret = pngDecoder->IncrementalReadRows(mock.get());
     ASSERT_EQ(ret, ERR_IMAGE_DECODE_ABNORMAL);
@@ -1146,7 +1146,7 @@ HWTEST_F(PngDecoderTest, ConfigInfo001, TestSize.Level3)
     auto pngDecoder = std::make_shared<PngDecoder>();
     NinePatchListener nine;
     PixelDecodeOptions opts;
-    opts.desiredPixelFormat =  PixelFormat::RGB_565;
+    opts.desiredPixelFormat = PixelFormat::RGB_565;
     nine.patch_ = new PngNinePatchRes;
     pngDecoder->idatLength_ = 1;
     uint32_t ret = pngDecoder->ConfigInfo(opts);
@@ -1240,7 +1240,7 @@ HWTEST_F(PngDecoderTest, DealNinePatch001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PngDecoderTest: DealNinePatch001 start";
     auto pngDecoder = std::make_shared<PngDecoder>();
-    const  PixelDecodeOptions opts;
+    const PixelDecodeOptions opts;
     pngDecoder->ninePatch_.patch_ = new PngNinePatchRes;
     pngDecoder->DealNinePatch(opts);
     delete pngDecoder->ninePatch_.patch_;
@@ -1279,8 +1279,7 @@ HWTEST_F(PngDecoderTest, GetInterlacedRows001, TestSize.Level3)
     png_uint_32 rowNum = 0;
     int pass = 0;
     pngDecoder->GetInterlacedRows(pngPtr, row, rowNum, pass);
-    pngPtr = png_create_read_struct(PNG_LIBPNG_VER_STRING,
-        nullptr, pngDecoder->PngErrorExit, pngDecoder->PngWarning);
+    pngPtr = png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, pngDecoder->PngErrorExit, pngDecoder->PngWarning);
     row = const_cast<png_bytep>(readData.inputStreamBuffer);
     pngDecoder->GetInterlacedRows(pngPtr, row, rowNum, pass);
     ASSERT_NE(pngPtr, nullptr);
@@ -1377,8 +1376,8 @@ HWTEST_F(PngDecoderTest, FinishOldDecompress004, TestSize.Level3)
     GTEST_LOG_(INFO) << "PngDecoderTest: FinishOldDecompress004 start";
     auto pngDecoder = std::make_shared<PngDecoder>();
     pngDecoder->state_ = PngDecodingState::IMAGE_DECODED;
-    pngDecoder->pngStructPtr_ = png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr,
-        pngDecoder->PngErrorExit, pngDecoder->PngWarning);
+    pngDecoder->pngStructPtr_ =
+        png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, pngDecoder->PngErrorExit, pngDecoder->PngWarning);
     bool ret = pngDecoder->FinishOldDecompress();
     ASSERT_NE(ret, false);
     GTEST_LOG_(INFO) << "PngDecoderTest: FinishOldDecompress004 end";
@@ -1542,7 +1541,7 @@ HWTEST_F(PngDecoderTest, PromoteIncrementalDecodeTest007, TestSize.Level3)
     mock->SetReturn(false);
     pngDecoder->SetSource(*mock.get());
     ProgDecodeContext context;
-    context.decodeContext.pixelsBuffer.buffer  = malloc(1);
+    context.decodeContext.pixelsBuffer.buffer = malloc(1);
     pngDecoder->state_ = PngDecodingState::IMAGE_DECODING;
     uint32_t result = pngDecoder->PromoteIncrementalDecode(0, context);
     ASSERT_NE(result, ERR_IMAGE_MALLOC_ABNORMAL);
@@ -1600,7 +1599,7 @@ HWTEST_F(PngDecoderTest, GetImageSizeTest008, TestSize.Level3)
     pngDecoder->pngStructPtr_ = nullptr;
     pngDecoder->pngInfoPtr_ = nullptr;
     ImagePlugin::Size plSize;
-    uint32_t result =pngDecoder->GetImageSize(0, plSize);
+    uint32_t result = pngDecoder->GetImageSize(0, plSize);
     ASSERT_EQ(result, ERR_IMAGE_INIT_ABNORMAL);
     GTEST_LOG_(INFO) << "PngDecoderTest: GetImageSizeTest008 end";
 }
@@ -1667,7 +1666,7 @@ HWTEST_F(PngDecoderTest, SaveInterlacedRows004, TestSize.Level3)
     pngDecoder->pngImageInfo_.numberPasses = 2;
     pngDecoder->SaveInterlacedRows(row, rowNum, pass);
     ASSERT_NE(row, nullptr);
-    delete  row;
+    delete row;
     row = nullptr;
     GTEST_LOG_(INFO) << "PngDecoderTest: SaveInterlacedRows004 end";
 }
@@ -1683,8 +1682,8 @@ HWTEST_F(PngDecoderTest, GetInterlacedRows002, TestSize.Level3)
     auto pngDecoder = std::make_shared<PngDecoder>();
     png_uint_32 rowNum = 0;
     int pass = 0;
-    png_structp pngPtr = png_create_read_struct(PNG_LIBPNG_VER_STRING,
-        nullptr, pngDecoder->PngErrorExit, pngDecoder->PngWarning);
+    png_structp pngPtr =
+        png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, pngDecoder->PngErrorExit, pngDecoder->PngWarning);
     png_bytep row = new uint8_t;
     pngDecoder->GetInterlacedRows(pngPtr, row, rowNum, pass);
     ASSERT_NE(pngPtr, nullptr);
@@ -1702,8 +1701,8 @@ HWTEST_F(PngDecoderTest, PromoteIncrementalDecodeTest009, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PngDecoderTest: PromoteIncrementalDecodeTest009 start";
     auto pngDecoder = std::make_shared<PngDecoder>();
-    pngDecoder->pngStructPtr_ = png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr,
-        pngDecoder->PngErrorExit, pngDecoder->PngWarning);
+    pngDecoder->pngStructPtr_ =
+        png_create_read_struct(PNG_LIBPNG_VER_STRING, nullptr, pngDecoder->PngErrorExit, pngDecoder->PngWarning);
     pngDecoder->pngInfoPtr_ = png_create_info_struct(pngDecoder->pngStructPtr_);
     ProgDecodeContext context;
     pngDecoder->pngImageInfo_.rowDataSize = 0;

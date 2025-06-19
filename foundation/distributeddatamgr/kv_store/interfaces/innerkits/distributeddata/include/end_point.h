@@ -35,8 +35,7 @@ struct StoreBriefInfo {
 
 class API_EXPORT Endpoint {
 public:
-
-    using RecvHandler = std::function<void(const std::string &identifier, const uint8_t *data, uint32_t length)>;
+    using RecvHandler = std::function<void(const std::string& identifier, const uint8_t* data, uint32_t length)>;
 
     /**
      * @brief Constructor.
@@ -66,7 +65,7 @@ public:
      * @param callback Callback to register data change.
      * @return Return SUCCESS for success, others for failure.
      */
-    virtual Status RegOnDataReceive(const RecvHandler &callback) = 0;
+    virtual Status RegOnDataReceive(const RecvHandler& callback) = 0;
 
     /**
      * @brief Used to send data to the softbus.
@@ -75,14 +74,14 @@ public:
      * @param length Data length.
      * @return Return SUCCESS for success, others for failure.
      */
-    virtual Status SendData(const std::string &dtsIdentifier, const uint8_t *data, uint32_t length) = 0;
+    virtual Status SendData(const std::string& dtsIdentifier, const uint8_t* data, uint32_t length) = 0;
 
     /**
      * @brief Obtains the size of maximum unit sent by the bottom layer.
      * @param devInfo Remote device ID.
      * @return Data size.
      */
-    virtual uint32_t GetMtuSize(const std::string &identifier) = 0;
+    virtual uint32_t GetMtuSize(const std::string& identifier) = 0;
 
     /**
      * @brief Obtains the ID of the loacl device info.
@@ -96,7 +95,7 @@ public:
      * @param option Security params.
      * @return Return true for success, false for failure.
      */
-    virtual bool IsSaferThanDevice(int securityLevel, const std::string &devId) = 0;
+    virtual bool IsSaferThanDevice(int securityLevel, const std::string& devId) = 0;
 
     /**
      * @brief Verify sync permission.
@@ -104,8 +103,8 @@ public:
      * @param flag The direction of sync.
      * @return Return true for success, false for failure.
      */
-    virtual bool HasDataSyncPermission(const StoreBriefInfo &param, uint8_t flag) = 0;
+    virtual bool HasDataSyncPermission(const StoreBriefInfo& param, uint8_t flag) = 0;
 };
-}  // namespace DistributedKv
-}  // namespace OHOS
-#endif  // END_POINT_H
+} // namespace DistributedKv
+} // namespace OHOS
+#endif // END_POINT_H

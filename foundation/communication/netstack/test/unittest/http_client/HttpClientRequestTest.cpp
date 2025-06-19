@@ -180,7 +180,7 @@ HWTEST_F(HttpClientRequestTest, GetHttpProxyTest001, TestSize.Level1)
 {
     HttpClientRequest req;
 
-    const OHOS::NetStack::HttpClient::HttpProxy &proxyType = req.GetHttpProxy();
+    const OHOS::NetStack::HttpClient::HttpProxy& proxyType = req.GetHttpProxy();
     EXPECT_EQ(proxyType.host, "");
 }
 
@@ -190,7 +190,7 @@ HWTEST_F(HttpClientRequestTest, SetHttpProxyTest001, TestSize.Level1)
     HttpProxy proxy;
     proxy.host = "192.168.147.60";
     req.SetHttpProxy(proxy);
-    const OHOS::NetStack::HttpClient::HttpProxy &proxyType = req.GetHttpProxy();
+    const OHOS::NetStack::HttpClient::HttpProxy& proxyType = req.GetHttpProxy();
     EXPECT_EQ(proxyType.host, proxy.host);
 }
 

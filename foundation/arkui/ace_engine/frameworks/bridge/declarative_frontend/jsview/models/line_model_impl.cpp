@@ -28,7 +28,7 @@ void LineModelImpl::Create()
     ViewStackProcessor::GetInstance()->Push(lineComponent);
 }
 
-void LineModelImpl::StartPoint(const ShapePoint &value)
+void LineModelImpl::StartPoint(const ShapePoint& value)
 {
     auto line = AceType::DynamicCast<ShapeComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
     if (!line) {
@@ -38,7 +38,7 @@ void LineModelImpl::StartPoint(const ShapePoint &value)
     line->SetStart(value);
 }
 
-void LineModelImpl::EndPoint(const ShapePoint &value)
+void LineModelImpl::EndPoint(const ShapePoint& value)
 {
     auto line = AceType::DynamicCast<ShapeComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
     if (!line) {

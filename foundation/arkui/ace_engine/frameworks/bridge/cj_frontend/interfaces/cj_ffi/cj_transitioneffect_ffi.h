@@ -25,26 +25,26 @@
 
 namespace OHOS::Ace::Framework {
 extern "C" {
-    CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectOpacity(double number);
+CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectOpacity(double number);
 
-    CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectTranslate(CTranslateOptions translate);
+CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectTranslate(CTranslateOptions translate);
 
-    CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectScale(CScaleOptions options);
+CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectScale(CScaleOptions options);
 
-    CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectRotate(CRotateOptions options);
+CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectRotate(CRotateOptions options);
 
-    CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectMove(int32_t edge);
+CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectMove(int32_t edge);
 
-    CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectAsymmetric(int64_t appearId, int64_t disappearId);
+CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectAsymmetric(int64_t appearId, int64_t disappearId);
 
-    CJ_EXPORT void FfiOHOSAceFrameworkTransitionEffectCombine(int64_t id, int64_t effectId);
+CJ_EXPORT void FfiOHOSAceFrameworkTransitionEffectCombine(int64_t id, int64_t effectId);
 
-    CJ_EXPORT void FfiOHOSAceFrameworkTransitionEffectAnimation(int64_t id, NativeAnimateParam param);
+CJ_EXPORT void FfiOHOSAceFrameworkTransitionEffectAnimation(int64_t id, NativeAnimateParam param);
 
-    CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectIdentity();
+CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectIdentity();
 
-    CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectSlideSwitch();
+CJ_EXPORT int64_t FfiOHOSAceFrameworkTransitionEffectSlideSwitch();
 };
-}
+} // namespace OHOS::Ace::Framework
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_TRANSITIONEFFECT_FFI_H

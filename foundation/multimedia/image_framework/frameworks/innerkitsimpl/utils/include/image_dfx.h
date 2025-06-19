@@ -55,7 +55,7 @@ class ImageEvent {
 public:
     ImageEvent();
     ~ImageEvent();
-    void SetDecodeInfoOptions(const DecodeInfoOptions &options);
+    void SetDecodeInfoOptions(const DecodeInfoOptions& options);
     void SetDecodeErrorMsg(std::string msg);
     void ReportDecodeFault();
     void ReportDecodeInfo();
@@ -63,7 +63,8 @@ public:
     {
         options_.isIncrementalDecode = true;
     }
-    DecodeInfoOptions &GetDecodeInfoOptions();
+    DecodeInfoOptions& GetDecodeInfoOptions();
+
 private:
     DecodeInfoOptions options_ = {};
     uint64_t startTime_;

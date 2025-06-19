@@ -27,13 +27,14 @@ public:
     using DBOption = DistributedDB::SecurityOption;
     API_EXPORT explicit ProcessSystemApiAdapterImpl(std::shared_ptr<Endpoint> endpoint);
     API_EXPORT ~ProcessSystemApiAdapterImpl();
-    DBStatus RegOnAccessControlledEvent(const AccessEventHanle &callback) override;
+    DBStatus RegOnAccessControlledEvent(const AccessEventHanle& callback) override;
     bool IsAccessControlled() const override;
-    DBStatus SetSecurityOption(const std::string &filePath, const DBOption &option) override;
-    DBStatus GetSecurityOption(const std::string &filePath, DBOption &option) const override;
-    bool CheckDeviceSecurityAbility(const std::string &devId, const DBOption &option) const override;
+    DBStatus SetSecurityOption(const std::string& filePath, const DBOption& option) override;
+    DBStatus GetSecurityOption(const std::string& filePath, DBOption& option) const override;
+    bool CheckDeviceSecurityAbility(const std::string& devId, const DBOption& option) const override;
+
 private:
     std::shared_ptr<Endpoint> endpoint_;
 };
-}
+} // namespace OHOS::DistributedKv
 #endif // PROCESS_SYSTEM_API_ADAPTER_IMPL_H

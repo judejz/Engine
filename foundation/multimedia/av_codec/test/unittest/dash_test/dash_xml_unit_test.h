@@ -37,8 +37,8 @@ public:
 };
 
 std::shared_ptr<XmlParser> xmlParser_ = std::make_shared<XmlParser>();
-}
-}
-}
-}
-#endif //DASH_XML_UNIT_TEST_H
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
+#endif // DASH_XML_UNIT_TEST_H

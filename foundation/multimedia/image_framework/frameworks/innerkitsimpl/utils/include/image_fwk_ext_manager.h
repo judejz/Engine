@@ -20,20 +20,20 @@
 #include <vector>
 
 namespace OHOS::ImagePlugin {
-    struct PlEncodeOptions;
-    struct HevcSoftDecodeParam;
-}
+struct PlEncodeOptions;
+struct HevcSoftDecodeParam;
+} // namespace OHOS::ImagePlugin
 
 namespace OHOS::Media {
-    class PixelMap;
+class PixelMap;
 }
 
 class SkWStream;
 
-using DoHardWareEncodeFunc = int32_t (*)(SkWStream* output, const OHOS::ImagePlugin::PlEncodeOptions& opts,
-    OHOS::Media::PixelMap* pixelMap);
-using HevcSoftwareDecodeFunc = int32_t (*)(std::vector<std::vector<uint8_t>>& inputs,
-                                           OHOS::ImagePlugin::HevcSoftDecodeParam& param);
+using DoHardWareEncodeFunc = int32_t (*)(
+    SkWStream* output, const OHOS::ImagePlugin::PlEncodeOptions& opts, OHOS::Media::PixelMap* pixelMap);
+using HevcSoftwareDecodeFunc = int32_t (*)(
+    std::vector<std::vector<uint8_t>>& inputs, OHOS::ImagePlugin::HevcSoftDecodeParam& param);
 
 namespace OHOS {
 namespace Media {
@@ -44,6 +44,7 @@ public:
     bool LoadImageFwkExtNativeSo();
     DoHardWareEncodeFunc doHardWareEncodeFunc_;
     HevcSoftwareDecodeFunc hevcSoftwareDecodeFunc_;
+
 private:
     bool isImageFwkExtNativeSoOpened_;
     void* extNativeSoHandle_;

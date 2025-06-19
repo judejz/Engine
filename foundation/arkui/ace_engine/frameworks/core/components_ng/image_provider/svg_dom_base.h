@@ -36,7 +36,10 @@ public:
     virtual void SetFillColor(const std::optional<Color>& color) {}
     virtual void SetSmoothEdge(float value) {}
     virtual void SetColorFilter(const std::optional<ImageColorFilter>& colorFilter) {}
-    virtual std::string GetDumpInfo() { return ""; }
+    virtual std::string GetDumpInfo()
+    {
+        return "";
+    }
     void SetRadius(const BorderRadiusArray& radiusXY)
     {
         if (!radius_) {
@@ -55,8 +58,7 @@ public:
     virtual void SetAnimationOnFinishCallback(const std::function<void()>& onFinishCallback) {}
     virtual void ControlAnimation(bool play) {}
 
-    virtual void DrawImage(
-        RSCanvas& canvas, const ImageFit& imageFit, const Size& layout) = 0;
+    virtual void DrawImage(RSCanvas& canvas, const ImageFit& imageFit, const Size& layout) = 0;
 
     void ApplyImageFit(ImageFit imageFit, double& scaleX, double& scaleY)
     {

@@ -75,7 +75,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of received bytes.
      */
-    int64_t GetIfaceRxBytes(const std::string &interfaceName);
+    int64_t GetIfaceRxBytes(const std::string& interfaceName);
 
     /**
      * Obtains the bytes sent through a specified NIC.
@@ -83,7 +83,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of sent bytes.
      */
-    int64_t GetIfaceTxBytes(const std::string &interfaceName);
+    int64_t GetIfaceTxBytes(const std::string& interfaceName);
 
     /**
      * Obtains the packets received through a specified NIC.
@@ -91,7 +91,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of received packets.
      */
-    int64_t GetIfaceRxPackets(const std::string &interfaceName);
+    int64_t GetIfaceRxPackets(const std::string& interfaceName);
 
     /**
      * Obtains the packets sent through a specified NIC.
@@ -99,7 +99,7 @@ public:
      * @param iface The name of the interface.
      * @return The number of sent packets.
      */
-    int64_t GetIfaceTxPackets(const std::string &interfaceName);
+    int64_t GetIfaceTxPackets(const std::string& interfaceName);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

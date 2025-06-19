@@ -17,12 +17,12 @@
 #include "avcodec_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecListenerProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecListenerProxy" };
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
-AVCodecListenerProxy::AVCodecListenerProxy(const sptr<IRemoteObject> &impl)
+AVCodecListenerProxy::AVCodecListenerProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardAVCodecListener>(impl)
 {
     AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));

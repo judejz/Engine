@@ -31,12 +31,12 @@
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
-#define RETURN_AGAIN_IF_NULL(plugin) \
-do { \
-    if ((plugin) == nullptr) { \
-        return ErrorCode::ERROR_AGAIN; \
-    } \
-} while (0)
+#define RETURN_AGAIN_IF_NULL(plugin)       \
+    do {                                   \
+        if ((plugin) == nullptr) {         \
+            return ErrorCode::ERROR_AGAIN; \
+        }                                  \
+    } while (0)
 
 template<typename T>
 bool AssignParameterIfMatch(Tag tag, T& ret, const Plugin::ValueType& val);
@@ -48,20 +48,20 @@ bool AssignParameterIfMatch(Tag tag, T& ret, const Plugin::ValueType& val);
  */
 ErrorCode TranslatePluginStatus(Plugin::Status pluginError);
 
-bool TranslateIntoParameter(const int &key, OHOS::Media::Plugin::Tag &tag);
+bool TranslateIntoParameter(const int& key, OHOS::Media::Plugin::Tag& tag);
 
 std::vector<std::pair<std::shared_ptr<Plugin::PluginInfo>, Plugin::Capability>> FindAvailablePlugins(
     const Plugin::Capability& upStreamCaps, Plugin::PluginType pluginType,
     Plugin::CodecMode preferredCodecMode = Plugin::CodecMode::HARDWARE);
 
-std::vector<std::shared_ptr<Plugin::PluginInfo>> FindAvailablePluginsByOutputMime(const std::string& outputMime,
-                                                                                  Plugin::PluginType pluginType);
+std::vector<std::shared_ptr<Plugin::PluginInfo>> FindAvailablePluginsByOutputMime(
+    const std::string& outputMime, Plugin::PluginType pluginType);
 uint8_t GetBytesPerSample(Plugin::AudioSampleFormat fmt);
 
 std::string Capability2String(const Capability& capability);
 
 std::string Meta2String(const Plugin::Meta& meta);
-} // Pipeline
-} // Media
-} // OHOS
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PIPELINE_FILTER_PLUGIN_UTILS_H

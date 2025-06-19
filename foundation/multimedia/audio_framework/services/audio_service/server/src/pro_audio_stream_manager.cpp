@@ -43,7 +43,7 @@ ProAudioStreamManager::~ProAudioStreamManager()
     AUDIO_DEBUG_LOG("~ProAudioStreamManager");
 }
 
-int32_t ProAudioStreamManager::CreateRender(AudioProcessConfig processConfig, std::shared_ptr<IRendererStream> &stream)
+int32_t ProAudioStreamManager::CreateRender(AudioProcessConfig processConfig, std::shared_ptr<IRendererStream>& stream)
 {
     Trace trace("ProAudioStreamManager::CreateRender");
     AUDIO_DEBUG_LOG("Create renderer start,manager type:%{public}d", managerType_);
@@ -162,7 +162,7 @@ int32_t ProAudioStreamManager::GetStreamCount() const noexcept
     return rendererStreamMap_.size();
 }
 
-int32_t ProAudioStreamManager::CreatePlayBackEngine(const std::shared_ptr<IRendererStream> &stream)
+int32_t ProAudioStreamManager::CreatePlayBackEngine(const std::shared_ptr<IRendererStream>& stream)
 {
     Trace trace("ProAudioStreamManager::CreatePlayBackEngine");
     int32_t ret = SUCCESS;
@@ -190,8 +190,8 @@ std::shared_ptr<IRendererStream> ProAudioStreamManager::CreateRendererStream(Aud
     return rendererStream;
 }
 
-int32_t ProAudioStreamManager::CreateCapturer(AudioProcessConfig processConfig,
-                                              std::shared_ptr<ICapturerStream> &stream)
+int32_t ProAudioStreamManager::CreateCapturer(
+    AudioProcessConfig processConfig, std::shared_ptr<ICapturerStream>& stream)
 {
     AUDIO_ERR_LOG("Unsupported operation: CreateCapturer");
     return SUCCESS;

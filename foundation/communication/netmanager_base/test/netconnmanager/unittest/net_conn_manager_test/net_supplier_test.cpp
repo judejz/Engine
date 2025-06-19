@@ -24,15 +24,14 @@
 #include <gtest/gtest.h>
 #include <memory>
 
-
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 using namespace testing::ext;
 constexpr int32_t TEST_NETID = 12;
 constexpr uint32_t TEST_SUPPLIERID = 214;
-constexpr const char *TEST_IDENT = "testIdent";
-}
+constexpr const char* TEST_IDENT = "testIdent";
+} // namespace
 
 class NetSupplierTest : public testing::Test {
 public:
@@ -57,7 +56,6 @@ void NetSupplierTest::SetUp() {}
 
 void NetSupplierTest::TearDown() {}
 
-
 HWTEST_F(NetSupplierTest, ResumeNetworkInfoTest001, TestSize.Level1)
 {
     bool ret = supplier->ResumeNetworkInfo();
@@ -68,8 +66,8 @@ HWTEST_F(NetSupplierTest, ResumeNetworkInfoTest001, TestSize.Level1)
         std::cout << " IfValid:" << ifValid << std::endl;
     };
 
-    std::shared_ptr<Network> network = std::make_shared<Network>(TEST_NETID, TEST_SUPPLIERID, detectionHandler,
-        NetBearType::BEARER_ETHERNET, nullptr);
+    std::shared_ptr<Network> network =
+        std::make_shared<Network>(TEST_NETID, TEST_SUPPLIERID, detectionHandler, NetBearType::BEARER_ETHERNET, nullptr);
     supplier->SetNetwork(network);
     ret = supplier->ResumeNetworkInfo();
     EXPECT_TRUE(ret);

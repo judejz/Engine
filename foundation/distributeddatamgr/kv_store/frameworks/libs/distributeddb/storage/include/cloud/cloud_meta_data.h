@@ -30,22 +30,22 @@ namespace DistributedDB {
 
 class CloudMetaData {
 public:
-    explicit CloudMetaData(ICloudSyncStorageInterface *store);
+    explicit CloudMetaData(ICloudSyncStorageInterface* store);
     ~CloudMetaData() = default;
 
-    int GetLocalWaterMark(const TableName &tableName, Timestamp &localMark);
-    int GetLocalWaterMarkByType(const TableName &tableName, CloudWaterType type, Timestamp &localMark);
-    int GetCloudWaterMark(const TableName &tableName, std::string &cloudMark);
+    int GetLocalWaterMark(const TableName& tableName, Timestamp& localMark);
+    int GetLocalWaterMarkByType(const TableName& tableName, CloudWaterType type, Timestamp& localMark);
+    int GetCloudWaterMark(const TableName& tableName, std::string& cloudMark);
 
-    int SetLocalWaterMark(const TableName &tableName, Timestamp localMark);
-    int SetLocalWaterMarkByType(const TableName &tableName, CloudWaterType type, Timestamp localMark);
-    int SetCloudWaterMark(const TableName &tableName, std::string &cloudMark);
+    int SetLocalWaterMark(const TableName& tableName, Timestamp localMark);
+    int SetLocalWaterMarkByType(const TableName& tableName, CloudWaterType type, Timestamp localMark);
+    int SetCloudWaterMark(const TableName& tableName, std::string& cloudMark);
 
-    int CleanWaterMark(const TableName &tableName);
+    int CleanWaterMark(const TableName& tableName);
 
     void CleanAllWaterMark();
 
-    void CleanWaterMarkInMemory(const TableName &tableName);
+    void CleanWaterMarkInMemory(const TableName& tableName);
 
 private:
     typedef struct CloudMetaValue {
@@ -56,16 +56,16 @@ private:
         std::string cloudMark;
     } CloudMetaValue;
 
-    int ReadMarkFromMeta(const TableName &tableName);
-    int WriteMarkToMeta(const TableName &tableName, Timestamp localmark, std::string &cloudMark);
-    int WriteTypeMarkToMeta(const TableName &tableName, CloudMetaValue &cloudMetaValue);
-    int SerializeWaterMark(CloudMetaValue &cloudMetaValue, Value &blobMetaVal);
-    int DeserializeMark(Value &blobMark, CloudMetaValue &cloudMetaValue);
-    uint64_t GetParcelCurrentLength(CloudMetaValue &cloudMetaValue);
+    int ReadMarkFromMeta(const TableName& tableName);
+    int WriteMarkToMeta(const TableName& tableName, Timestamp localmark, std::string& cloudMark);
+    int WriteTypeMarkToMeta(const TableName& tableName, CloudMetaValue& cloudMetaValue);
+    int SerializeWaterMark(CloudMetaValue& cloudMetaValue, Value& blobMetaVal);
+    int DeserializeMark(Value& blobMark, CloudMetaValue& cloudMetaValue);
+    uint64_t GetParcelCurrentLength(CloudMetaValue& cloudMetaValue);
 
     mutable std::mutex cloudMetaMutex_;
     std::unordered_map<TableName, CloudMetaValue> cloudMetaVals_;
-    ICloudSyncStorageInterface *store_ = nullptr;
+    ICloudSyncStorageInterface* store_ = nullptr;
 };
 
 } // namespace DistributedDB

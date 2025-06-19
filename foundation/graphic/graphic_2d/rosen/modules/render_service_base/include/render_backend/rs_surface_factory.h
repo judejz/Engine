@@ -28,6 +28,6 @@ public:
     static std::shared_ptr<RSRenderSurface> CreateRSSurface(const PlatformName& platformName,
         const sptr<Surface>& surface, std::shared_ptr<DrawingContext> drawingContext = nullptr);
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

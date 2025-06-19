@@ -53,27 +53,19 @@ public:
     void TearDown() override;
 };
 
-void CustomUtdJsonParserTest::SetUpTestCase()
-{
-}
+void CustomUtdJsonParserTest::SetUpTestCase() {}
 
-void CustomUtdJsonParserTest::TearDownTestCase()
-{
-}
+void CustomUtdJsonParserTest::TearDownTestCase() {}
 
-void CustomUtdJsonParserTest::SetUp()
-{
-}
+void CustomUtdJsonParserTest::SetUp() {}
 
-void CustomUtdJsonParserTest::TearDown()
-{
-}
+void CustomUtdJsonParserTest::TearDown() {}
 
 /**
-* @tc.name: ParseJsonData001
-* @tc.desc: ParseJson
-* @tc.type: FUNC
-*/
+ * @tc.name: ParseJsonData001
+ * @tc.desc: ParseJson
+ * @tc.type: FUNC
+ */
 HWTEST_F(CustomUtdJsonParserTest, ParseJsonData001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "ParseJsonData001 begin.");
@@ -102,4 +94,4 @@ HWTEST_F(CustomUtdJsonParserTest, ParseJsonData001, TestSize.Level1)
 
     LOG_INFO(UDMF_TEST, "ParseJsonData001 end.");
 }
-} // OHOS::Test
+} // namespace OHOS::Test

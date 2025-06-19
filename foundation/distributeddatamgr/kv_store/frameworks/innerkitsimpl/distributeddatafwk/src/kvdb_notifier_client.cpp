@@ -32,7 +32,7 @@ KVDBNotifierClient::~KVDBNotifierClient()
     syncCallbackInfo_.Clear();
 }
 
-void KVDBNotifierClient::SyncCompleted(const std::map<std::string, Status> &results, uint64_t sequenceId)
+void KVDBNotifierClient::SyncCompleted(const std::map<std::string, Status>& results, uint64_t sequenceId)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON);
     auto finded = syncCallbackInfo_.Find(sequenceId);
@@ -43,10 +43,10 @@ void KVDBNotifierClient::SyncCompleted(const std::map<std::string, Status> &resu
     }
 }
 
-void KVDBNotifierClient::SyncCompleted(uint64_t seqNum, ProgressDetail &&detail)
+void KVDBNotifierClient::SyncCompleted(uint64_t seqNum, ProgressDetail&& detail)
 {
     DdsTrace trace(std::string(LOG_TAG "::") + std::string(__FUNCTION__), TraceSwitch::BYTRACE_ON);
-    cloudSyncCallbacks_.ComputeIfPresent(seqNum, [&detail](const auto &key, const AsyncDetail &callback) {
+    cloudSyncCallbacks_.ComputeIfPresent(seqNum, [&detail](const auto& key, const AsyncDetail& callback) {
         auto finished = (detail.progress == SYNC_FINISH);
         ZLOGD("Sync complete, seqNum%{public}" PRIu64, key);
         if (callback != nullptr) {
@@ -56,11 +56,11 @@ void KVDBNotifierClient::SyncCompleted(uint64_t seqNum, ProgressDetail &&detail)
     });
 }
 
-void KVDBNotifierClient::OnRemoteChange(const std::map<std::string, bool> &mask, int32_t dataType)
+void KVDBNotifierClient::OnRemoteChange(const std::map<std::string, bool>& mask, int32_t dataType)
 {
     ZLOGD("remote changed mask:%{public}zu dataType:%{public}d", mask.size(), dataType);
     DataType type = static_cast<DataType>(dataType);
-    for (const auto &[device, changed] : mask) {
+    for (const auto& [device, changed] : mask) {
         auto clientUuid = DevManager::GetInstance().ToUUID(device);
         if (clientUuid.empty()) {
             continue;
@@ -68,7 +68,7 @@ void KVDBNotifierClient::OnRemoteChange(const std::map<std::string, bool> &mask,
         if (!remotes_.Contains(clientUuid)) {
             remotes_.InsertOrAssign(clientUuid, std::make_pair<bool, bool>(true, true));
         }
-        remotes_.Compute(clientUuid, [isChange = changed, type](const auto &key, auto &value) -> bool {
+        remotes_.Compute(clientUuid, [isChange = changed, type](const auto& key, auto& value) -> bool {
             switch (type) {
                 case DataType::TYPE_STATICS:
                     value.first = isChange;
@@ -84,20 +84,18 @@ void KVDBNotifierClient::OnRemoteChange(const std::map<std::string, bool> &mask,
     }
 }
 
-void KVDBNotifierClient::OnSwitchChange(const SwitchNotification &notification)
+void KVDBNotifierClient::OnSwitchChange(const SwitchNotification& notification)
 {
-    switchObservers_.ForEachCopies(
-        [&notification](auto &, std::shared_ptr<KvStoreObserver> &observer) {
-            observer->OnSwitchChange(notification);
-            return false;
+    switchObservers_.ForEachCopies([&notification](auto&, std::shared_ptr<KvStoreObserver>& observer) {
+        observer->OnSwitchChange(notification);
+        return false;
     });
 }
 
-bool KVDBNotifierClient::IsChanged(const std::string &deviceId, DataType dataType)
+bool KVDBNotifierClient::IsChanged(const std::string& deviceId, DataType dataType)
 {
     auto [exist, value] = remotes_.Find(deviceId);
-    ZLOGD("exist:%{public}d, statics:%{public}d dynamic:%{public}d",
-        exist, value.first, value.second);
+    ZLOGD("exist:%{public}d, statics:%{public}d dynamic:%{public}d", exist, value.first, value.second);
     if (!exist) {
         return true;
     }
@@ -112,8 +110,7 @@ bool KVDBNotifierClient::IsChanged(const std::string &deviceId, DataType dataTyp
     return true;
 }
 
-void KVDBNotifierClient::AddSyncCallback(
-    const std::shared_ptr<KvStoreSyncCallback> callback, uint64_t sequenceId)
+void KVDBNotifierClient::AddSyncCallback(const std::shared_ptr<KvStoreSyncCallback> callback, uint64_t sequenceId)
 {
     if (callback == nullptr) {
         ZLOGE("callback is nullptr");
@@ -130,7 +127,7 @@ void KVDBNotifierClient::DeleteSyncCallback(uint64_t sequenceId)
     syncCallbackInfo_.Erase(sequenceId);
 }
 
-void KVDBNotifierClient::AddCloudSyncCallback(uint64_t sequenceId, const AsyncDetail &async)
+void KVDBNotifierClient::AddCloudSyncCallback(uint64_t sequenceId, const AsyncDetail& async)
 {
     if (async == nullptr) {
         ZLOGE("Cloud sync callback is nullptr");
@@ -144,7 +141,7 @@ void KVDBNotifierClient::DeleteCloudSyncCallback(uint64_t sequenceId)
     cloudSyncCallbacks_.Erase(sequenceId);
 }
 
-void KVDBNotifierClient::AddSwitchCallback(const std::string &appId, std::shared_ptr<KvStoreObserver> observer)
+void KVDBNotifierClient::AddSwitchCallback(const std::string& appId, std::shared_ptr<KvStoreObserver> observer)
 {
     if (observer == nullptr) {
         return;
@@ -156,12 +153,12 @@ void KVDBNotifierClient::AddSwitchCallback(const std::string &appId, std::shared
     switchObservers_.Insert(uintptr_t(observer.get()), observer);
 }
 
-void KVDBNotifierClient::DeleteSwitchCallback(const std::string &appId, std::shared_ptr<KvStoreObserver> observer)
+void KVDBNotifierClient::DeleteSwitchCallback(const std::string& appId, std::shared_ptr<KvStoreObserver> observer)
 {
     if (observer == nullptr) {
         return;
     }
     switchObservers_.Erase(uintptr_t(observer.get()));
 }
-}  // namespace DistributedKv
-}  // namespace OHOS
+} // namespace DistributedKv
+} // namespace OHOS

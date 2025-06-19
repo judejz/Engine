@@ -39,7 +39,7 @@ public:
     void TearDown(void);
 
     Mutex mutex_;
-    std::atomic<bool> isStop_{false};
+    std::atomic<bool> isStop_ { false };
     std::string modifyMsg_ = "";
     std::string groupId_ = "";
 };
@@ -51,7 +51,7 @@ void TaskInnerFuncUnitTest::TearDownTestCase(void) {}
 void TaskInnerFuncUnitTest::SetUp(void)
 {
     std::cout << "[SetUp]: SetUp!!!, test: ";
-    const ::testing::TestInfo *testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
+    const ::testing::TestInfo* testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
     std::string testName = testInfo_->name();
     std::cout << testName << std::endl;
 }
@@ -72,12 +72,12 @@ HWTEST_F(TaskInnerFuncUnitTest, Pause_Pause_Stop_Stop, TestSize.Level1)
     std::shared_ptr<Task> task = std::make_shared<Task>("workTask");
     AutoLock lock(mutex_);
     task->RegisterJob([]() {
-        bool runningState =true;
+        bool runningState = true;
         int count = 0;
         while (runningState) {
             count++;
             sleep(1);
-            if (count > 10){ //10 second
+            if (count > 10) { // 10 second
                 runningState = false;
             }
         }
@@ -102,16 +102,16 @@ HWTEST_F(TaskInnerFuncUnitTest, Pause_Pause_Stop_Stop, TestSize.Level1)
  */
 HWTEST_F(TaskInnerFuncUnitTest, UpdateTop_Empty_MsgQueue, TestSize.Level1)
 {
-    std::shared_ptr<Task> task = std::make_shared<Task>("workTask", groupId_, TaskType::SINGLETON,
-        TaskPriority::NORMAL, false);
+    std::shared_ptr<Task> task =
+        std::make_shared<Task>("workTask", groupId_, TaskType::SINGLETON, TaskPriority::NORMAL, false);
     AutoLock lock(mutex_);
     task->RegisterJob([]() {
-        bool runningState =true;
+        bool runningState = true;
         int count = 0;
         while (runningState) {
             count++;
             sleep(1);
-            if (count > 10){ //10 second
+            if (count > 10) { // 10 second
                 runningState = false;
             }
         }
@@ -129,15 +129,15 @@ HWTEST_F(TaskInnerFuncUnitTest, UpdateTop_Empty_MsgQueue, TestSize.Level1)
  */
 HWTEST_F(TaskInnerFuncUnitTest, Stop_SubmitJob_UpdateTop, TestSize.Level1)
 {
-    std::shared_ptr<Task> task = std::make_shared<Task>("workTask", groupId_, TaskType::SINGLETON,
-        TaskPriority::NORMAL, false);
+    std::shared_ptr<Task> task =
+        std::make_shared<Task>("workTask", groupId_, TaskType::SINGLETON, TaskPriority::NORMAL, false);
     std::function<int64_t()> job = []() {
-        bool runningState =true;
+        bool runningState = true;
         int count = 0;
         while (runningState) {
             count++;
             sleep(1);
-            if (count > 10){ //10 second
+            if (count > 10) { // 10 second
                 runningState = false;
             }
         }
@@ -159,15 +159,15 @@ HWTEST_F(TaskInnerFuncUnitTest, Stop_SubmitJob_UpdateTop, TestSize.Level1)
  */
 HWTEST_F(TaskInnerFuncUnitTest, Stop_SubmitJobOnce_UpdateTop, TestSize.Level1)
 {
-    std::shared_ptr<Task> task = std::make_shared<Task>("workTask", groupId_, TaskType::SINGLETON,
-        TaskPriority::NORMAL, false);
+    std::shared_ptr<Task> task =
+        std::make_shared<Task>("workTask", groupId_, TaskType::SINGLETON, TaskPriority::NORMAL, false);
     std::function<int64_t()> job = []() {
-        bool runningState =true;
+        bool runningState = true;
         int count = 0;
         while (runningState) {
             count++;
             sleep(1);
-            if (count > 10){ //10 second
+            if (count > 10) { // 10 second
                 runningState = false;
             }
         }

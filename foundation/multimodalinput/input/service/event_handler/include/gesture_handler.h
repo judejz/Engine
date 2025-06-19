@@ -32,6 +32,7 @@ class GestureHandler {
         double x = 0.0;
         double y = 0.0;
     };
+
 public:
     DISALLOW_COPY_AND_MOVE(GestureHandler);
     int32_t GestureIdentify(int32_t originType, int32_t seatSlot, double logicalX, double logicalY);

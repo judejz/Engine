@@ -34,25 +34,25 @@ public:
     AudioEnhanceChainManager();
     ~AudioEnhanceChainManager();
     static AudioEnhanceChainManager* GetInstance();
-    void InitAudioEnhanceChainManager(std::vector<EffectChain> &enhanceChains,
-        std::unordered_map<std::string, std::string> &enhanceChainNameMap,
-        std::vector<std::shared_ptr<AudioEffectLibEntry>> &enhanceLibraryList);
-    int32_t CreateAudioEnhanceChainDynamic(const std::string &scene, const std::string &mode, const std::string &up,
-        const std::string &down);
-    int32_t ReleaseAudioEnhanceChainDynamic(const std::string &sceneType, const std::string &upDevice,
-        const std::string &downDevice);
-    bool ExistAudioEnhanceChain(const std::string &sceneKey);
-    AudioBufferConfig AudioEnhanceChainGetAlgoConfig(const std::string &sceneType, const std::string &upDevice,
-        const std::string &downDevice);
+    void InitAudioEnhanceChainManager(std::vector<EffectChain>& enhanceChains,
+        std::unordered_map<std::string, std::string>& enhanceChainNameMap,
+        std::vector<std::shared_ptr<AudioEffectLibEntry>>& enhanceLibraryList);
+    int32_t CreateAudioEnhanceChainDynamic(
+        const std::string& scene, const std::string& mode, const std::string& up, const std::string& down);
+    int32_t ReleaseAudioEnhanceChainDynamic(
+        const std::string& sceneType, const std::string& upDevice, const std::string& downDevice);
+    bool ExistAudioEnhanceChain(const std::string& sceneKey);
+    AudioBufferConfig AudioEnhanceChainGetAlgoConfig(
+        const std::string& sceneType, const std::string& upDevice, const std::string& downDevice);
     bool IsEmptyEnhanceChain();
     int32_t InitEnhanceBuffer();
 
 private:
-    int32_t SetAudioEnhanceChainDynamic(const std::string &sceneType, const std::string &sceneMode,
-        const std::string &upDevice, const std::string &downDevice);
-    
+    int32_t SetAudioEnhanceChainDynamic(const std::string& sceneType, const std::string& sceneMode,
+        const std::string& upDevice, const std::string& downDevice);
+
     int32_t FreeEnhanceBuffer();
-    
+
     std::map<std::string, std::shared_ptr<AudioEnhanceChain>> sceneTypeToEnhanceChainMap_;
     std::map<std::string, int32_t> sceneTypeToEnhanceChainCountMap_;
     std::map<std::string, std::string> sceneTypeAndModeToEnhanceChainNameMap_;
@@ -64,6 +64,6 @@ private:
     bool isInitialized_;
 };
 
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // AUDIO_ENHANCE_CHAIN_MANAGER_H

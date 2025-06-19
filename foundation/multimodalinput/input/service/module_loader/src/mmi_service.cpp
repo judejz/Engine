@@ -78,7 +78,8 @@ constexpr int32_t SUBSCRIBED = 1;
 
 const bool REGISTER_RESULT = SystemAbility::MakeAndRegisterAbility(DelayedSingleton<MMIService>::GetInstance().get());
 
-template <class... Ts> void CheckDefineOutput(const char *fmt, Ts... args)
+template<class... Ts>
+void CheckDefineOutput(const char* fmt, Ts... args)
 {
     CHKPV(fmt);
     char buf[MAX_PACKET_BUF_SIZE] = {};
@@ -180,8 +181,8 @@ bool MMIService::IsRunning() const
 
 bool MMIService::InitLibinputService()
 {
-    if (!(libinputAdapter_.Init(std::bind(&InputEventHandler::OnEvent, InputHandler,
-        std::placeholders::_1, std::placeholders::_2)))) {
+    if (!(libinputAdapter_.Init(
+            std::bind(&InputEventHandler::OnEvent, InputHandler, std::placeholders::_1, std::placeholders::_2)))) {
         MMI_HILOGE("Libinput init, bind failed");
         return false;
     }
@@ -242,8 +243,7 @@ bool MMIService::InitDelegateTasks()
     MMI_HILOGI("AddEpoll, epollfd:%{public}d,fd:%{public}d", mmiFd_, delegateTasks_.GetReadFd());
     return true;
 }
-__attribute__((no_sanitize("cfi")))
-int32_t MMIService::Init()
+__attribute__((no_sanitize("cfi"))) int32_t MMIService::Init()
 {
     CheckDefine();
     MMI_HILOGD("WindowsManager Init");
@@ -326,8 +326,8 @@ void MMIService::OnStart()
             MMI_HILOGE("Timeout happened");
         }
     };
-    HiviewDFX::Watchdog::GetInstance().RunPeriodicalTask("MMIService", taskFunc, WATCHDOG_INTERVAL_TIME,
-        WATCHDOG_DELAY_TIME);
+    HiviewDFX::Watchdog::GetInstance().RunPeriodicalTask(
+        "MMIService", taskFunc, WATCHDOG_INTERVAL_TIME, WATCHDOG_DELAY_TIME);
     MMI_HILOGI("Run periodical task success");
 }
 
@@ -356,8 +356,7 @@ void MMIService::AddAppDebugListener()
 {
     CALL_DEBUG_ENTER;
     appDebugListener_ = AppDebugListener::GetInstance();
-    auto errCode =
-        AAFwk::AbilityManagerClient::GetInstance()->RegisterAppDebugListener(appDebugListener_);
+    auto errCode = AAFwk::AbilityManagerClient::GetInstance()->RegisterAppDebugListener(appDebugListener_);
     if (errCode != RET_OK) {
         MMI_HILOGE("Call RegisterAppDebugListener failed, errCode: %{public}d", errCode);
     }
@@ -367,15 +366,14 @@ void MMIService::RemoveAppDebugListener()
 {
     CALL_DEBUG_ENTER;
     CHKPV(appDebugListener_);
-    auto errCode =
-        AAFwk::AbilityManagerClient::GetInstance()->UnregisterAppDebugListener(appDebugListener_);
+    auto errCode = AAFwk::AbilityManagerClient::GetInstance()->UnregisterAppDebugListener(appDebugListener_);
     if (errCode != RET_OK) {
         MMI_HILOGE("Call UnregisterAppDebugListener failed, errCode: %{public}d", errCode);
     }
 }
 
-int32_t MMIService::AllocSocketFd(const std::string &programName, const int32_t moduleType, int32_t &toReturnClientFd,
-    int32_t &tokenType)
+int32_t MMIService::AllocSocketFd(
+    const std::string& programName, const int32_t moduleType, int32_t& toReturnClientFd, int32_t& tokenType)
 {
     MMI_HILOGI("Enter, programName:%{public}s,moduleType:%{public}d", programName.c_str(), moduleType);
 
@@ -386,11 +384,7 @@ int32_t MMIService::AllocSocketFd(const std::string &programName, const int32_t 
     int32_t ret = delegateTasks_.PostSyncTask(std::bind(&UDSServer::AddSocketPairInfo, this, programName, moduleType,
         uid, pid, serverFd, std::ref(toReturnClientFd), tokenType));
     DfxHisysevent::ClientConnectData data = {
-        .pid = pid,
-        .uid = uid,
-        .moduleType = moduleType,
-        .programName = programName,
-        .serverFd = serverFd
+        .pid = pid, .uid = uid, .moduleType = moduleType, .programName = programName, .serverFd = serverFd
     };
     if (ret != RET_OK) {
         MMI_HILOGE("Call AddSocketPairInfo failed,return %{public}d", ret);
@@ -402,15 +396,15 @@ int32_t MMIService::AllocSocketFd(const std::string &programName, const int32_t 
     return RET_OK;
 }
 
-int32_t MMIService::AddInputEventFilter(sptr<IEventFilter> filter, int32_t filterId, int32_t priority,
-    uint32_t deviceTags)
+int32_t MMIService::AddInputEventFilter(
+    sptr<IEventFilter> filter, int32_t filterId, int32_t priority, uint32_t deviceTags)
 {
     CALL_INFO_TRACE;
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH) || defined(OHOS_BUILD_ENABLE_KEYBOARD)
     CHKPR(filter, ERROR_NULL_POINTER);
     int32_t clientPid = GetCallingPid();
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&ServerMsgHandler::AddInputEventFilter, &sMsgHandler_, filter,
-        filterId, priority, deviceTags, clientPid));
+    int32_t ret = delegateTasks_.PostSyncTask(std::bind(
+        &ServerMsgHandler::AddInputEventFilter, &sMsgHandler_, filter, filterId, priority, deviceTags, clientPid));
     if (ret != RET_OK) {
         MMI_HILOGE("Add event filter failed,return %{public}d", ret);
         return ret;
@@ -492,8 +486,8 @@ int32_t MMIService::SetMouseIcon(int32_t pid, int32_t windowId, void* pixelMap)
     if (ret != RET_OK) {
         return ret;
     }
-    ret = delegateTasks_.PostSyncTask(std::bind(std::bind(&IPointerDrawingManager::SetMouseIcon,
-        IPointerDrawingManager::GetInstance(), pid, windowId, pixelMap)));
+    ret = delegateTasks_.PostSyncTask(std::bind(std::bind(
+        &IPointerDrawingManager::SetMouseIcon, IPointerDrawingManager::GetInstance(), pid, windowId, pixelMap)));
     if (ret != RET_OK) {
         MMI_HILOGE("Set the mouse icon failed, return %{public}d", ret);
         return ret;
@@ -532,14 +526,14 @@ int32_t MMIService::SetNapStatus(int32_t pid, int32_t uid, std::string bundleNam
 }
 
 #ifdef OHOS_BUILD_ENABLE_POINTER
-int32_t MMIService::ReadMouseScrollRows(int32_t &rows)
+int32_t MMIService::ReadMouseScrollRows(int32_t& rows)
 {
     rows = MouseEventHdr->GetMouseScrollRows();
     return RET_OK;
 }
 #endif // OHOS_BUILD_ENABLE_POINTER
 
-int32_t MMIService::GetMouseScrollRows(int32_t &rows)
+int32_t MMIService::GetMouseScrollRows(int32_t& rows)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -556,8 +550,8 @@ int32_t MMIService::SetPointerSize(int32_t size)
 {
     CALL_INFO_TRACE;
 #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_POINTER_DRAWING)
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&IPointerDrawingManager::SetPointerSize,
-        IPointerDrawingManager::GetInstance(), size));
+    int32_t ret = delegateTasks_.PostSyncTask(
+        std::bind(&IPointerDrawingManager::SetPointerSize, IPointerDrawingManager::GetInstance(), size));
     if (ret != RET_OK) {
         MMI_HILOGE("Set pointer size failed,return %{public}d", ret);
         return ret;
@@ -567,14 +561,14 @@ int32_t MMIService::SetPointerSize(int32_t size)
 }
 
 #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_POINTER_DRAWING)
-int32_t MMIService::ReadPointerSize(int32_t &size)
+int32_t MMIService::ReadPointerSize(int32_t& size)
 {
     size = IPointerDrawingManager::GetInstance()->GetPointerSize();
     return RET_OK;
 }
 #endif // OHOS_BUILD_ENABLE_POINTER && OHOS_BUILD_ENABLE_POINTER_DRAWING
 
-int32_t MMIService::GetPointerSize(int32_t &size)
+int32_t MMIService::GetPointerSize(int32_t& size)
 {
     CALL_INFO_TRACE;
 #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_POINTER_DRAWING)
@@ -602,14 +596,14 @@ int32_t MMIService::SetMousePrimaryButton(int32_t primaryButton)
 }
 
 #ifdef OHOS_BUILD_ENABLE_POINTER
-int32_t MMIService::ReadMousePrimaryButton(int32_t &primaryButton)
+int32_t MMIService::ReadMousePrimaryButton(int32_t& primaryButton)
 {
     primaryButton = MouseEventHdr->GetMousePrimaryButton();
     return RET_OK;
 }
 #endif // OHOS_BUILD_ENABLE_POINTER
 
-int32_t MMIService::GetMousePrimaryButton(int32_t &primaryButton)
+int32_t MMIService::GetMousePrimaryButton(int32_t& primaryButton)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -638,14 +632,14 @@ int32_t MMIService::SetPointerVisible(bool visible, int32_t priority)
 }
 
 #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_POINTER_DRAWING)
-int32_t MMIService::CheckPointerVisible(bool &visible)
+int32_t MMIService::CheckPointerVisible(bool& visible)
 {
     visible = IPointerDrawingManager::GetInstance()->IsPointerVisible();
     return RET_OK;
 }
 #endif // OHOS_BUILD_ENABLE_POINTER && OHOS_BUILD_ENABLE_POINTER_DRAWING
 
-int32_t MMIService::IsPointerVisible(bool &visible)
+int32_t MMIService::IsPointerVisible(bool& visible)
 {
     CALL_DEBUG_ENTER;
 #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_POINTER_DRAWING)
@@ -675,8 +669,8 @@ int32_t MMIService::SetPointerColor(int32_t color)
 {
     CALL_INFO_TRACE;
 #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_POINTER_DRAWING)
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&IPointerDrawingManager::SetPointerColor,
-        IPointerDrawingManager::GetInstance(), color));
+    int32_t ret = delegateTasks_.PostSyncTask(
+        std::bind(&IPointerDrawingManager::SetPointerColor, IPointerDrawingManager::GetInstance(), color));
     if (ret != RET_OK) {
         MMI_HILOGE("Set pointer color failed,return %{public}d", ret);
         return ret;
@@ -686,14 +680,14 @@ int32_t MMIService::SetPointerColor(int32_t color)
 }
 
 #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_POINTER_DRAWING)
-int32_t MMIService::ReadPointerColor(int32_t &color)
+int32_t MMIService::ReadPointerColor(int32_t& color)
 {
     color = IPointerDrawingManager::GetInstance()->GetPointerColor();
     return RET_OK;
 }
 #endif // OHOS_BUILD_ENABLE_POINTER && OHOS_BUILD_ENABLE_POINTER_DRAWING
 
-int32_t MMIService::GetPointerColor(int32_t &color)
+int32_t MMIService::GetPointerColor(int32_t& color)
 {
     CALL_INFO_TRACE;
 #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_POINTER_DRAWING)
@@ -720,14 +714,14 @@ int32_t MMIService::SetPointerSpeed(int32_t speed)
 }
 
 #ifdef OHOS_BUILD_ENABLE_POINTER
-int32_t MMIService::ReadPointerSpeed(int32_t &speed)
+int32_t MMIService::ReadPointerSpeed(int32_t& speed)
 {
     speed = MouseEventHdr->GetPointerSpeed();
     return RET_OK;
 }
 #endif // OHOS_BUILD_ENABLE_POINTER
 
-int32_t MMIService::GetPointerSpeed(int32_t &speed)
+int32_t MMIService::GetPointerSpeed(int32_t& speed)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -776,8 +770,8 @@ int32_t MMIService::ClearWindowPointerStyle(int32_t pid, int32_t windowId)
     if (ret != RET_OK) {
         return ret;
     }
-    ret = delegateTasks_.PostSyncTask(std::bind(&IPointerDrawingManager::ClearWindowPointerStyle,
-        IPointerDrawingManager::GetInstance(), pid, windowId));
+    ret = delegateTasks_.PostSyncTask(std::bind(
+        &IPointerDrawingManager::ClearWindowPointerStyle, IPointerDrawingManager::GetInstance(), pid, windowId));
     if (ret != RET_OK) {
         MMI_HILOGE("Set pointer style failed,return %{public}d", ret);
         return ret;
@@ -786,7 +780,7 @@ int32_t MMIService::ClearWindowPointerStyle(int32_t pid, int32_t windowId)
     return RET_OK;
 }
 
-int32_t MMIService::GetPointerStyle(int32_t windowId, PointerStyle &pointerStyle, bool isUiExtension)
+int32_t MMIService::GetPointerStyle(int32_t windowId, PointerStyle& pointerStyle, bool isUiExtension)
 {
     CALL_DEBUG_ENTER;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -814,14 +808,14 @@ int32_t MMIService::SetHoverScrollState(bool state)
 }
 
 #ifdef OHOS_BUILD_ENABLE_POINTER
-int32_t MMIService::ReadHoverScrollState(bool &state)
+int32_t MMIService::ReadHoverScrollState(bool& state)
 {
     state = WinMgr->GetHoverScrollState();
     return RET_OK;
 }
 #endif // OHOS_BUILD_ENABLE_POINTER
 
-int32_t MMIService::GetHoverScrollState(bool &state)
+int32_t MMIService::GetHoverScrollState(bool& state)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
@@ -834,7 +828,7 @@ int32_t MMIService::GetHoverScrollState(bool &state)
     return RET_OK;
 }
 
-int32_t MMIService::OnSupportKeys(int32_t deviceId, std::vector<int32_t> &keys, std::vector<bool> &keystroke)
+int32_t MMIService::OnSupportKeys(int32_t deviceId, std::vector<int32_t>& keys, std::vector<bool>& keystroke)
 {
     CALL_DEBUG_ENTER;
     int32_t ret = InputDevMgr->SupportKeys(deviceId, keys, keystroke);
@@ -849,7 +843,7 @@ int32_t MMIService::OnSupportKeys(int32_t deviceId, std::vector<int32_t> &keys, 
     return RET_OK;
 }
 
-int32_t MMIService::SupportKeys(int32_t deviceId, std::vector<int32_t> &keys, std::vector<bool> &keystroke)
+int32_t MMIService::SupportKeys(int32_t deviceId, std::vector<int32_t>& keys, std::vector<bool>& keystroke)
 {
     CALL_DEBUG_ENTER;
     int32_t ret =
@@ -861,14 +855,14 @@ int32_t MMIService::SupportKeys(int32_t deviceId, std::vector<int32_t> &keys, st
     return RET_OK;
 }
 
-int32_t MMIService::OnGetDeviceIds(std::vector<int32_t> &ids)
+int32_t MMIService::OnGetDeviceIds(std::vector<int32_t>& ids)
 {
     CALL_DEBUG_ENTER;
     ids = InputDevMgr->GetInputDeviceIds();
     return RET_OK;
 }
 
-int32_t MMIService::GetDeviceIds(std::vector<int32_t> &ids)
+int32_t MMIService::GetDeviceIds(std::vector<int32_t>& ids)
 {
     CALL_INFO_TRACE;
     int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::OnGetDeviceIds, this, std::ref(ids)));
@@ -879,7 +873,7 @@ int32_t MMIService::GetDeviceIds(std::vector<int32_t> &ids)
     return RET_OK;
 }
 
-int32_t MMIService::OnGetDevice(int32_t deviceId, std::shared_ptr<InputDevice> &inputDevice)
+int32_t MMIService::OnGetDevice(int32_t deviceId, std::shared_ptr<InputDevice>& inputDevice)
 {
     CALL_DEBUG_ENTER;
     if (InputDevMgr->GetInputDevice(deviceId) == nullptr) {
@@ -890,7 +884,7 @@ int32_t MMIService::OnGetDevice(int32_t deviceId, std::shared_ptr<InputDevice> &
     return RET_OK;
 }
 
-int32_t MMIService::GetDevice(int32_t deviceId, std::shared_ptr<InputDevice> &inputDevice)
+int32_t MMIService::GetDevice(int32_t deviceId, std::shared_ptr<InputDevice>& inputDevice)
 {
     CALL_INFO_TRACE;
     int32_t ret =
@@ -941,7 +935,7 @@ int32_t MMIService::UnregisterDevListener()
     return RET_OK;
 }
 
-int32_t MMIService::OnGetKeyboardType(int32_t deviceId, int32_t &keyboardType)
+int32_t MMIService::OnGetKeyboardType(int32_t deviceId, int32_t& keyboardType)
 {
     CALL_DEBUG_ENTER;
     int32_t ret = InputDevMgr->GetKeyboardType(deviceId, keyboardType);
@@ -952,7 +946,7 @@ int32_t MMIService::OnGetKeyboardType(int32_t deviceId, int32_t &keyboardType)
     return RET_OK;
 }
 
-int32_t MMIService::GetKeyboardType(int32_t deviceId, int32_t &keyboardType)
+int32_t MMIService::GetKeyboardType(int32_t deviceId, int32_t& keyboardType)
 {
     CALL_DEBUG_ENTER;
     int32_t ret =
@@ -990,7 +984,7 @@ int32_t MMIService::SetKeyboardRepeatRate(int32_t rate)
     return RET_OK;
 }
 
-int32_t MMIService::GetKeyboardRepeatDelay(int32_t &delay)
+int32_t MMIService::GetKeyboardRepeatDelay(int32_t& delay)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
@@ -1004,7 +998,7 @@ int32_t MMIService::GetKeyboardRepeatDelay(int32_t &delay)
     return RET_OK;
 }
 
-int32_t MMIService::GetKeyboardRepeatRate(int32_t &rate)
+int32_t MMIService::GetKeyboardRepeatRate(int32_t& rate)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
@@ -1019,8 +1013,8 @@ int32_t MMIService::GetKeyboardRepeatRate(int32_t &rate)
 }
 
 #if defined(OHOS_BUILD_ENABLE_INTERCEPTOR) || defined(OHOS_BUILD_ENABLE_MONITOR)
-int32_t MMIService::CheckAddInput(int32_t pid, InputHandlerType handlerType, HandleEventType eventType,
-    int32_t priority, uint32_t deviceTags)
+int32_t MMIService::CheckAddInput(
+    int32_t pid, InputHandlerType handlerType, HandleEventType eventType, int32_t priority, uint32_t deviceTags)
 {
     auto sess = GetSessionByPid(pid);
     CHKPR(sess, ERROR_NULL_POINTER);
@@ -1028,8 +1022,8 @@ int32_t MMIService::CheckAddInput(int32_t pid, InputHandlerType handlerType, Han
 }
 #endif // OHOS_BUILD_ENABLE_INTERCEPTOR || OHOS_BUILD_ENABLE_MONITOR
 
-int32_t MMIService::AddInputHandler(InputHandlerType handlerType, HandleEventType eventType, int32_t priority,
-    uint32_t deviceTags)
+int32_t MMIService::AddInputHandler(
+    InputHandlerType handlerType, HandleEventType eventType, int32_t priority, uint32_t deviceTags)
 {
     CALL_INFO_TRACE;
 #if defined(OHOS_BUILD_ENABLE_INTERCEPTOR) || defined(OHOS_BUILD_ENABLE_MONITOR)
@@ -1060,8 +1054,8 @@ int32_t MMIService::AddInputHandler(InputHandlerType handlerType, HandleEventTyp
 }
 
 #if defined(OHOS_BUILD_ENABLE_INTERCEPTOR) || defined(OHOS_BUILD_ENABLE_MONITOR)
-int32_t MMIService::CheckRemoveInput(int32_t pid, InputHandlerType handlerType, HandleEventType eventType,
-    int32_t priority, uint32_t deviceTags)
+int32_t MMIService::CheckRemoveInput(
+    int32_t pid, InputHandlerType handlerType, HandleEventType eventType, int32_t priority, uint32_t deviceTags)
 {
     auto sess = GetSessionByPid(pid);
     CHKPR(sess, ERROR_NULL_POINTER);
@@ -1069,8 +1063,8 @@ int32_t MMIService::CheckRemoveInput(int32_t pid, InputHandlerType handlerType, 
 }
 #endif // OHOS_BUILD_ENABLE_INTERCEPTOR || OHOS_BUILD_ENABLE_MONITOR
 
-int32_t MMIService::RemoveInputHandler(InputHandlerType handlerType, HandleEventType eventType, int32_t priority,
-    uint32_t deviceTags)
+int32_t MMIService::RemoveInputHandler(
+    InputHandlerType handlerType, HandleEventType eventType, int32_t priority, uint32_t deviceTags)
 {
     CALL_INFO_TRACE;
 #if defined(OHOS_BUILD_ENABLE_INTERCEPTOR) || defined(OHOS_BUILD_ENABLE_MONITOR)
@@ -1146,8 +1140,7 @@ int32_t MMIService::InjectKeyEvent(const std::shared_ptr<KeyEvent> keyEvent, boo
 #ifdef OHOS_BUILD_ENABLE_ANCO
     ret = InjectKeyEventExt(keyEvent, pid, isNativeInject);
 #else
-    ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::CheckInjectKeyEvent, this, keyEvent,
-        pid, isNativeInject));
+    ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::CheckInjectKeyEvent, this, keyEvent, pid, isNativeInject));
 #endif // OHOS_BUILD_ENABLE_ANCO
     if (ret != RET_OK) {
         MMI_HILOGE("Inject key event failed, ret:%{public}d", ret);
@@ -1164,7 +1157,7 @@ int32_t MMIService::CheckInjectKeyEvent(const std::shared_ptr<KeyEvent> keyEvent
     return sMsgHandler_.OnInjectKeyEvent(keyEvent, pid, isNativeInject);
 }
 
-int32_t MMIService::OnGetKeyState(std::vector<int32_t> &pressedKeys, std::map<int32_t, int32_t> &specialKeysState)
+int32_t MMIService::OnGetKeyState(std::vector<int32_t>& pressedKeys, std::map<int32_t, int32_t>& specialKeysState)
 {
     auto keyEvent = KeyEventHdr->GetKeyEvent();
     CHKPR(keyEvent, ERROR_NULL_POINTER);
@@ -1180,8 +1173,8 @@ int32_t MMIService::OnGetKeyState(std::vector<int32_t> &pressedKeys, std::map<in
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
-int32_t MMIService::CheckInjectPointerEvent(const std::shared_ptr<PointerEvent> pointerEvent, int32_t pid,
-    bool isNativeInject)
+int32_t MMIService::CheckInjectPointerEvent(
+    const std::shared_ptr<PointerEvent> pointerEvent, int32_t pid, bool isNativeInject)
 {
     CHKPR(pointerEvent, ERROR_NULL_POINTER);
     return sMsgHandler_.OnInjectPointerEvent(pointerEvent, pid, isNativeInject);
@@ -1197,8 +1190,8 @@ int32_t MMIService::InjectPointerEvent(const std::shared_ptr<PointerEvent> point
 #ifdef OHOS_BUILD_ENABLE_ANCO
     ret = InjectPointerEventExt(pointerEvent, pid, isNativeInject);
 #else
-    ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::CheckInjectPointerEvent, this, pointerEvent,
-        pid, isNativeInject));
+    ret = delegateTasks_.PostSyncTask(
+        std::bind(&MMIService::CheckInjectPointerEvent, this, pointerEvent, pid, isNativeInject));
 #endif // OHOS_BUILD_ENABLE_ANCO
     if (ret != RET_OK) {
         MMI_HILOGE("Inject pointer event failed, ret:%{public}d", ret);
@@ -1208,7 +1201,7 @@ int32_t MMIService::InjectPointerEvent(const std::shared_ptr<PointerEvent> point
     return RET_OK;
 }
 
-void MMIService::OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId)
+void MMIService::OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_RSS_CLIENT
@@ -1347,7 +1340,7 @@ int32_t MMIService::SetAnrObserver()
     return RET_OK;
 }
 
-int32_t MMIService::GetDisplayBindInfo(DisplayBindInfos &infos)
+int32_t MMIService::GetDisplayBindInfo(DisplayBindInfos& infos)
 {
     CALL_INFO_TRACE;
     int32_t ret =
@@ -1359,14 +1352,14 @@ int32_t MMIService::GetDisplayBindInfo(DisplayBindInfos &infos)
     return RET_OK;
 }
 
-int32_t MMIService::GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t, int32_t, std::string>, int32_t> &datas)
+int32_t MMIService::GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t, int32_t, std::string>, int32_t>& datas)
 {
     CALL_INFO_TRACE;
     NapProcess::GetInstance()->GetAllMmiSubscribedEvents(datas);
     return RET_OK;
 }
 
-int32_t MMIService::SetDisplayBind(int32_t deviceId, int32_t displayId, std::string &msg)
+int32_t MMIService::SetDisplayBind(int32_t deviceId, int32_t displayId, std::string& msg)
 {
     CALL_INFO_TRACE;
     int32_t ret = delegateTasks_.PostSyncTask(
@@ -1378,7 +1371,7 @@ int32_t MMIService::SetDisplayBind(int32_t deviceId, int32_t displayId, std::str
     return RET_OK;
 }
 
-int32_t MMIService::GetFunctionKeyState(int32_t funcKey, bool &state)
+int32_t MMIService::GetFunctionKeyState(int32_t funcKey, bool& state)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
@@ -1422,7 +1415,7 @@ int32_t MMIService::SetPointerLocation(int32_t x, int32_t y)
 #endif // OHOS_BUILD_ENABLE_POINTER && OHOS_BUILD_ENABLE_POINTER_DRAWING
     return RET_OK;
 }
-void MMIService::OnDelegateTask(epoll_event &ev)
+void MMIService::OnDelegateTask(epoll_event& ev)
 {
     if ((ev.events & EPOLLIN) == 0) {
         MMI_HILOGW("Not epollin");
@@ -1434,7 +1427,7 @@ void MMIService::OnDelegateTask(epoll_event &ev)
         MMI_HILOGW("Read failed erron:%{public}d", errno);
     }
     MMI_HILOGD("RemoteRequest notify td:%{public}" PRId64 ",std:%{public}" PRId64 ""
-        ",taskId:%{public}d",
+               ",taskId:%{public}d",
         GetThisThreadId(), data.tid, data.taskId);
     delegateTasks_.ProcessTasks();
 }
@@ -1558,7 +1551,7 @@ void MMIService::AddReloadDeviceTimer()
     });
 }
 
-int32_t MMIService::Dump(int32_t fd, const std::vector<std::u16string> &args)
+int32_t MMIService::Dump(int32_t fd, const std::vector<std::u16string>& args)
 {
     CALL_DEBUG_ENTER;
     if (fd < 0) {
@@ -1573,7 +1566,7 @@ int32_t MMIService::Dump(int32_t fd, const std::vector<std::u16string> &args)
     }
     std::vector<std::string> argList = { "" };
     std::transform(args.begin(), args.end(), std::back_inserter(argList),
-        [](const std::u16string &arg) { return Str16ToStr8(arg); });
+        [](const std::u16string& arg) { return Str16ToStr8(arg); });
     MMIEventDump->ParseCommand(fd, argList);
     return RET_OK;
 }
@@ -1590,7 +1583,7 @@ int32_t MMIService::SetMouseCaptureMode(int32_t windowId, bool isCaptureMode)
     return RET_OK;
 }
 
-int32_t MMIService::OnGetWindowPid(int32_t windowId, int32_t &windowPid)
+int32_t MMIService::OnGetWindowPid(int32_t windowId, int32_t& windowPid)
 {
     CALL_DEBUG_ENTER;
     windowPid = WinMgr->GetWindowPid(windowId);
@@ -1615,7 +1608,7 @@ int32_t MMIService::GetWindowPid(int32_t windowId)
     return windowPid;
 }
 
-int32_t MMIService::AppendExtraData(const ExtraData &extraData)
+int32_t MMIService::AppendExtraData(const ExtraData& extraData)
 {
     CALL_DEBUG_ENTER;
     int32_t ret = delegateTasks_.PostSyncTask(std::bind(&InputWindowsManager::AppendExtraData, WinMgr, extraData));
@@ -1675,14 +1668,14 @@ int32_t MMIService::EnableCombineKey(bool enable)
     return RET_OK;
 }
 
-int32_t MMIService::UpdateSettingsXml(const std::string &businessId, int32_t delay)
+int32_t MMIService::UpdateSettingsXml(const std::string& businessId, int32_t delay)
 {
     std::shared_ptr<KeyCommandHandler> eventKeyCommandHandler = InputHandler->GetKeyCommandHandler();
     CHKPR(eventKeyCommandHandler, RET_ERR);
     return eventKeyCommandHandler->UpdateSettingsXml(businessId, delay);
 }
 
-int32_t MMIService::SetKeyDownDuration(const std::string &businessId, int32_t delay)
+int32_t MMIService::SetKeyDownDuration(const std::string& businessId, int32_t delay)
 {
     CALL_INFO_TRACE;
     int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::UpdateSettingsXml, this, businessId, delay));
@@ -1694,49 +1687,49 @@ int32_t MMIService::SetKeyDownDuration(const std::string &businessId, int32_t de
 }
 
 #ifdef OHOS_BUILD_ENABLE_POINTER
-int32_t MMIService::ReadTouchpadScrollSwich(bool &switchFlag)
+int32_t MMIService::ReadTouchpadScrollSwich(bool& switchFlag)
 {
     MouseEventHdr->GetTouchpadScrollSwitch(switchFlag);
     return RET_OK;
 }
 
-int32_t MMIService::ReadTouchpadScrollDirection(bool &switchFlag)
+int32_t MMIService::ReadTouchpadScrollDirection(bool& switchFlag)
 {
     MouseEventHdr->GetTouchpadScrollDirection(switchFlag);
     return RET_OK;
 }
 
-int32_t MMIService::ReadTouchpadTapSwitch(bool &switchFlag)
+int32_t MMIService::ReadTouchpadTapSwitch(bool& switchFlag)
 {
     MouseEventHdr->GetTouchpadTapSwitch(switchFlag);
     return RET_OK;
 }
 
-int32_t MMIService::ReadTouchpadPointerSpeed(int32_t &speed)
+int32_t MMIService::ReadTouchpadPointerSpeed(int32_t& speed)
 {
     MouseEventHdr->GetTouchpadPointerSpeed(speed);
     return RET_OK;
 }
 
-int32_t MMIService::ReadTouchpadPinchSwitch(bool &switchFlag)
+int32_t MMIService::ReadTouchpadPinchSwitch(bool& switchFlag)
 {
     TouchEventHdr->GetTouchpadPinchSwitch(switchFlag);
     return RET_OK;
 }
 
-int32_t MMIService::ReadTouchpadSwipeSwitch(bool &switchFlag)
+int32_t MMIService::ReadTouchpadSwipeSwitch(bool& switchFlag)
 {
     TouchEventHdr->GetTouchpadSwipeSwitch(switchFlag);
     return RET_OK;
 }
 
-int32_t MMIService::ReadTouchpadRightMenuType(int32_t &type)
+int32_t MMIService::ReadTouchpadRightMenuType(int32_t& type)
 {
     MouseEventHdr->GetTouchpadRightClickType(type);
     return RET_OK;
 }
 
-int32_t MMIService::ReadTouchpadRotateSwitch(bool &rotateSwitch)
+int32_t MMIService::ReadTouchpadRotateSwitch(bool& rotateSwitch)
 {
     TouchEventHdr->GetTouchpadRotateSwitch(rotateSwitch);
     return RET_OK;
@@ -1748,8 +1741,8 @@ int32_t MMIService::SetTouchpadScrollSwitch(bool switchFlag)
 {
     CALL_INFO_TRACE;
 #if defined OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MouseEventNormalize::SetTouchpadScrollSwitch,
-        MouseEventHdr, switchFlag));
+    int32_t ret = delegateTasks_.PostSyncTask(
+        std::bind(&MouseEventNormalize::SetTouchpadScrollSwitch, MouseEventHdr, switchFlag));
     if (ret != RET_OK) {
         MMI_HILOGE("Set touchpad scroll switch failed, return %{public}d", ret);
         return ret;
@@ -1758,12 +1751,12 @@ int32_t MMIService::SetTouchpadScrollSwitch(bool switchFlag)
     return RET_OK;
 }
 
-int32_t MMIService::GetTouchpadScrollSwitch(bool &switchFlag)
+int32_t MMIService::GetTouchpadScrollSwitch(bool& switchFlag)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadScrollSwich, this,
-        std::ref(switchFlag)));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadScrollSwich, this, std::ref(switchFlag)));
     if (ret != RET_OK) {
         MMI_HILOGE("Get touchpad scroll switch failed, return %{public}d", ret);
         return RET_ERR;
@@ -1776,8 +1769,8 @@ int32_t MMIService::SetTouchpadScrollDirection(bool state)
 {
     CALL_INFO_TRACE;
 #if defined OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MouseEventNormalize::SetTouchpadScrollDirection,
-        MouseEventHdr, state));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&MouseEventNormalize::SetTouchpadScrollDirection, MouseEventHdr, state));
     if (ret != RET_OK) {
         MMI_HILOGE("Set touchpad scroll direction switch failed, return %{public}d", ret);
         return ret;
@@ -1786,12 +1779,12 @@ int32_t MMIService::SetTouchpadScrollDirection(bool state)
     return RET_OK;
 }
 
-int32_t MMIService::GetTouchpadScrollDirection(bool &state)
+int32_t MMIService::GetTouchpadScrollDirection(bool& state)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadScrollDirection, this,
-        std::ref(state)));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadScrollDirection, this, std::ref(state)));
     if (ret != RET_OK) {
         MMI_HILOGE("Get touchpad scroll direction switch failed, return %{public}d", ret);
         return RET_ERR;
@@ -1804,8 +1797,8 @@ int32_t MMIService::SetTouchpadTapSwitch(bool switchFlag)
 {
     CALL_INFO_TRACE;
 #if defined OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MouseEventNormalize::SetTouchpadTapSwitch,
-        MouseEventHdr, switchFlag));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&MouseEventNormalize::SetTouchpadTapSwitch, MouseEventHdr, switchFlag));
     if (ret != RET_OK) {
         MMI_HILOGE("Set touchpad tap switch failed, return %{public}d", ret);
         return ret;
@@ -1814,12 +1807,12 @@ int32_t MMIService::SetTouchpadTapSwitch(bool switchFlag)
     return RET_OK;
 }
 
-int32_t MMIService::GetTouchpadTapSwitch(bool &switchFlag)
+int32_t MMIService::GetTouchpadTapSwitch(bool& switchFlag)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadTapSwitch, this,
-        std::ref(switchFlag)));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadTapSwitch, this, std::ref(switchFlag)));
     if (ret != RET_OK) {
         MMI_HILOGE("Get touchpad tap switch failed, return %{public}d", ret);
         return RET_ERR;
@@ -1832,8 +1825,8 @@ int32_t MMIService::SetTouchpadPointerSpeed(int32_t speed)
 {
     CALL_INFO_TRACE;
 #if defined OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MouseEventNormalize::SetTouchpadPointerSpeed,
-        MouseEventHdr, speed));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&MouseEventNormalize::SetTouchpadPointerSpeed, MouseEventHdr, speed));
     if (ret != RET_OK) {
         MMI_HILOGE("Set touchpad speed failed, return %{public}d", ret);
         return ret;
@@ -1842,12 +1835,11 @@ int32_t MMIService::SetTouchpadPointerSpeed(int32_t speed)
     return RET_OK;
 }
 
-int32_t MMIService::GetTouchpadPointerSpeed(int32_t &speed)
+int32_t MMIService::GetTouchpadPointerSpeed(int32_t& speed)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadPointerSpeed, this,
-        std::ref(speed)));
+    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadPointerSpeed, this, std::ref(speed)));
     if (ret != RET_OK) {
         MMI_HILOGE("Get touchpad speed failed, return %{public}d", ret);
         return RET_ERR;
@@ -1860,8 +1852,8 @@ int32_t MMIService::SetTouchpadPinchSwitch(bool switchFlag)
 {
     CALL_INFO_TRACE;
 #if defined OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&TouchEventNormalize::SetTouchpadPinchSwitch,
-        TouchEventHdr, switchFlag));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&TouchEventNormalize::SetTouchpadPinchSwitch, TouchEventHdr, switchFlag));
     if (ret != RET_OK) {
         MMI_HILOGE("Set touch pad pinch switch failed, return %{public}d", ret);
         return ret;
@@ -1870,12 +1862,12 @@ int32_t MMIService::SetTouchpadPinchSwitch(bool switchFlag)
     return RET_OK;
 }
 
-int32_t MMIService::GetTouchpadPinchSwitch(bool &switchFlag)
+int32_t MMIService::GetTouchpadPinchSwitch(bool& switchFlag)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadPinchSwitch, this,
-        std::ref(switchFlag)));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadPinchSwitch, this, std::ref(switchFlag)));
     if (ret != RET_OK) {
         MMI_HILOGE("Get touch pad pinch switch failed, return %{public}d", ret);
         return RET_ERR;
@@ -1888,8 +1880,8 @@ int32_t MMIService::SetTouchpadSwipeSwitch(bool switchFlag)
 {
     CALL_INFO_TRACE;
 #if defined OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&TouchEventNormalize::SetTouchpadSwipeSwitch,
-        TouchEventHdr, switchFlag));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&TouchEventNormalize::SetTouchpadSwipeSwitch, TouchEventHdr, switchFlag));
     if (ret != RET_OK) {
         MMI_HILOGE("Set touchpad swipe switch failed, return %{public}d", ret);
         return ret;
@@ -1898,12 +1890,12 @@ int32_t MMIService::SetTouchpadSwipeSwitch(bool switchFlag)
     return RET_OK;
 }
 
-int32_t MMIService::GetTouchpadSwipeSwitch(bool &switchFlag)
+int32_t MMIService::GetTouchpadSwipeSwitch(bool& switchFlag)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadSwipeSwitch, this,
-        std::ref(switchFlag)));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadSwipeSwitch, this, std::ref(switchFlag)));
     if (ret != RET_OK) {
         MMI_HILOGE("Get touchpad swipe switch failed, return %{public}d", ret);
         return RET_ERR;
@@ -1916,8 +1908,8 @@ int32_t MMIService::SetTouchpadRightClickType(int32_t type)
 {
     CALL_INFO_TRACE;
 #if defined OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MouseEventNormalize::SetTouchpadRightClickType,
-        MouseEventHdr, type));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&MouseEventNormalize::SetTouchpadRightClickType, MouseEventHdr, type));
     if (ret != RET_OK) {
         MMI_HILOGE("Set touchpad right button menu type failed, return %{public}d", ret);
         return ret;
@@ -1926,12 +1918,11 @@ int32_t MMIService::SetTouchpadRightClickType(int32_t type)
     return RET_OK;
 }
 
-int32_t MMIService::GetTouchpadRightClickType(int32_t &type)
+int32_t MMIService::GetTouchpadRightClickType(int32_t& type)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadRightMenuType, this,
-        std::ref(type)));
+    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadRightMenuType, this, std::ref(type)));
     if (ret != RET_OK) {
         MMI_HILOGE("Get touchpad right button menu type failed, return %{public}d", ret);
         return RET_ERR;
@@ -1944,8 +1935,8 @@ int32_t MMIService::SetTouchpadRotateSwitch(bool rotateSwitch)
 {
     CALL_INFO_TRACE;
 #if defined OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&TouchEventNormalize::SetTouchpadRotateSwitch,
-        TouchEventHdr, rotateSwitch));
+    int32_t ret = delegateTasks_.PostSyncTask(
+        std::bind(&TouchEventNormalize::SetTouchpadRotateSwitch, TouchEventHdr, rotateSwitch));
     if (ret != RET_OK) {
         MMI_HILOGE("Set touchpad rotate switch failed, ret:%{public}d", ret);
         return ret;
@@ -1954,12 +1945,12 @@ int32_t MMIService::SetTouchpadRotateSwitch(bool rotateSwitch)
     return RET_OK;
 }
 
-int32_t MMIService::GetTouchpadRotateSwitch(bool &rotateSwitch)
+int32_t MMIService::GetTouchpadRotateSwitch(bool& rotateSwitch)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadRotateSwitch, this,
-        std::ref(rotateSwitch)));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&MMIService::ReadTouchpadRotateSwitch, this, std::ref(rotateSwitch)));
     if (ret != RET_OK) {
         MMI_HILOGE("Get touchpad rotate switch failed, ret:%{public}d", ret);
         return RET_ERR;
@@ -1971,15 +1962,15 @@ int32_t MMIService::GetTouchpadRotateSwitch(bool &rotateSwitch)
 int32_t MMIService::SetShieldStatus(int32_t shieldMode, bool isShield)
 {
     CALL_INFO_TRACE;
-    int32_t ret = delegateTasks_.PostSyncTask(
-        std::bind(&ServerMsgHandler::SetShieldStatus, &sMsgHandler_, shieldMode, isShield));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&ServerMsgHandler::SetShieldStatus, &sMsgHandler_, shieldMode, isShield));
     if (ret != RET_OK) {
         MMI_HILOGE("Set shield event interception state failed, return %{public}d", ret);
     }
     return ret;
 }
 
-int32_t MMIService::GetShieldStatus(int32_t shieldMode, bool &isShield)
+int32_t MMIService::GetShieldStatus(int32_t shieldMode, bool& isShield)
 {
     CALL_INFO_TRACE;
     int32_t ret = delegateTasks_.PostSyncTask(
@@ -1990,12 +1981,12 @@ int32_t MMIService::GetShieldStatus(int32_t shieldMode, bool &isShield)
     return ret;
 }
 
-int32_t MMIService::GetKeyState(std::vector<int32_t> &pressedKeys, std::map<int32_t, int32_t> &specialKeysState)
+int32_t MMIService::GetKeyState(std::vector<int32_t>& pressedKeys, std::map<int32_t, int32_t>& specialKeysState)
 {
     CALL_INFO_TRACE;
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::OnGetKeyState, this, std::ref(pressedKeys),
-        std::ref(specialKeysState)));
+    int32_t ret = delegateTasks_.PostSyncTask(
+        std::bind(&MMIService::OnGetKeyState, this, std::ref(pressedKeys), std::ref(specialKeysState)));
     if (ret != RET_OK) {
         MMI_HILOGE("Get pressed keys failed, return %{public}d", ret);
         return RET_ERR;
@@ -2036,7 +2027,7 @@ int32_t MMIService::OnCancelInjection()
     return sMsgHandler_.OnCancelInjection();
 }
 
-int32_t MMIService::HasIrEmitter(bool &hasIrEmitter)
+int32_t MMIService::HasIrEmitter(bool& hasIrEmitter)
 {
     CALL_DEBUG_ENTER;
     int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::OnHasIrEmitter, this, std::ref(hasIrEmitter)));
@@ -2050,8 +2041,8 @@ int32_t MMIService::HasIrEmitter(bool &hasIrEmitter)
 int32_t MMIService::GetInfraredFrequencies(std::vector<InfraredFrequency>& requencys)
 {
     CALL_DEBUG_ENTER;
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&MMIService::OnGetInfraredFrequencies,
-                                                        this, std::ref(requencys)));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&MMIService::OnGetInfraredFrequencies, this, std::ref(requencys)));
     if (ret != RET_OK) {
         MMI_HILOGE("OnGetInfraredFrequencies failed, returnCode:%{public}d", ret);
         return RET_ERR;
@@ -2070,7 +2061,7 @@ int32_t MMIService::TransmitInfrared(int64_t number, std::vector<int64_t>& patte
     return RET_OK;
 }
 
-int32_t MMIService::OnHasIrEmitter(bool &hasIrEmitter)
+int32_t MMIService::OnHasIrEmitter(bool& hasIrEmitter)
 {
     hasIrEmitter = false;
     return RET_OK;
@@ -2082,7 +2073,7 @@ int32_t MMIService::OnGetInfraredFrequencies(std::vector<InfraredFrequency>& req
 #ifdef OHOS_BUILD_ENABLE_INFRARED_EMITTER
     std::vector<InfraredFrequencyInfo> infos;
     InfraredEmitterController::GetInstance()->GetFrequencies(infos);
-    for (auto &item : infos) {
+    for (auto& item : infos) {
         InfraredFrequency info;
         info.min_ = item.min_;
         info.max_ = item.max_;
@@ -2092,8 +2083,8 @@ int32_t MMIService::OnGetInfraredFrequencies(std::vector<InfraredFrequency>& req
     std::string context = "";
     int32_t size = static_cast<int32_t>(requencys.size());
     for (int32_t i = 0; i < size; i++) {
-        context = context + "requencys[" + std::to_string(i) + "]. max="
-                + std::to_string(requencys[i].max_) + ",min=" + std::to_string(requencys[i].min_) +";";
+        context = context + "requencys[" + std::to_string(i) + "]. max=" + std::to_string(requencys[i].max_) +
+                  ",min=" + std::to_string(requencys[i].min_) + ";";
     }
     MMI_HILOGD("data from hdf is. %{public}s ", context.c_str());
     return RET_OK;
@@ -2117,8 +2108,8 @@ int32_t MMIService::SetPixelMapData(int32_t infoId, void* pixelMap)
 {
     CALL_DEBUG_ENTER;
     CHKPR(pixelMap, ERROR_NULL_POINTER);
-    int32_t ret = delegateTasks_.PostSyncTask(std::bind(&ServerMsgHandler::SetPixelMapData, &sMsgHandler_,
-        infoId, pixelMap));
+    int32_t ret =
+        delegateTasks_.PostSyncTask(std::bind(&ServerMsgHandler::SetPixelMapData, &sMsgHandler_, infoId, pixelMap));
     if (ret != RET_OK) {
         MMI_HILOGE("Failed to set pixelmap, ret:%{public}d", ret);
         return RET_ERR;

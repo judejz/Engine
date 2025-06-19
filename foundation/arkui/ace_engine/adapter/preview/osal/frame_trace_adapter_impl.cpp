@@ -20,4 +20,4 @@ FrameTraceAdapter* FrameTraceAdapter::GetInstance()
 {
     return nullptr;
 }
-}
+} // namespace OHOS::Ace

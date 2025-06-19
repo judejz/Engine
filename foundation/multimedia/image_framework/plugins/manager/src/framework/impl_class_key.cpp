@@ -29,8 +29,8 @@ namespace OHOS {
 namespace MultimediaPlugin {
 void ImplClassKey::OnObjectDestroy()
 {
-    IMAGE_LOGD("destroy object: className: %{public}s, packageName: %{public}s,",
-        implClass_.GetClassName().c_str(), implClass_.GetPackageName().c_str());
+    IMAGE_LOGD("destroy object: className: %{public}s, packageName: %{public}s,", implClass_.GetClassName().c_str(),
+        implClass_.GetPackageName().c_str());
 
     implClass_.OnObjectDestroy();
 }

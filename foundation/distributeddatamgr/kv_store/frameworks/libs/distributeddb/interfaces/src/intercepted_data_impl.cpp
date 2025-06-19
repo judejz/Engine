@@ -22,7 +22,7 @@
 
 namespace DistributedDB {
 namespace {
-bool CheckKey(const Key &key)
+bool CheckKey(const Key& key)
 {
     if (key.empty() || key.size() > DBConstant::MAX_KEY_SIZE) {
         LOGE("Key is too large:%zu.", key.size());
@@ -31,7 +31,7 @@ bool CheckKey(const Key &key)
     return true;
 }
 
-bool CheckValue(const Value &value, const std::function<int(const Value &)> &checkSchema)
+bool CheckValue(const Value& value, const std::function<int(const Value&)>& checkSchema)
 {
     if (value.size() > DBConstant::MAX_VALUE_SIZE) {
         LOGE("Value is too large:%zu.", value.size());
@@ -61,16 +61,10 @@ bool CheckLength(size_t len, size_t maxPacketSize)
 }
 } // anonymous namespace
 
-InterceptedDataImpl::InterceptedDataImpl(std::vector<SingleVerKvEntry *> dataItems,
-    const std::function<int(const Value&)> &checkSchema)
-    : kvEntriesReady_(false),
-      isError_(false),
-      totalLength_(),
-      maxPacketSize_(),
-      checkSchema_(checkSchema),
-      dataItems_(dataItems),
-      kvEntries_(),
-      indexes_()
+InterceptedDataImpl::InterceptedDataImpl(
+    std::vector<SingleVerKvEntry*> dataItems, const std::function<int(const Value&)>& checkSchema)
+    : kvEntriesReady_(false), isError_(false), totalLength_(), maxPacketSize_(), checkSchema_(checkSchema),
+      dataItems_(dataItems), kvEntries_(), indexes_()
 {
     totalLength_ = GenericSingleVerKvEntry::CalculateLens(dataItems, SOFTWARE_VERSION_CURRENT);
     // New packet cannot exceed both twice the MTU and twice the original size.
@@ -79,8 +73,7 @@ InterceptedDataImpl::InterceptedDataImpl(std::vector<SingleVerKvEntry *> dataIte
         std::max(totalLength_, static_cast<size_t>(DBConstant::MAX_MTU_SIZE)) * 2); // 2 times MAX_MTU size
 }
 
-InterceptedDataImpl::~InterceptedDataImpl()
-{}
+InterceptedDataImpl::~InterceptedDataImpl() {}
 
 std::vector<KVEntry> InterceptedDataImpl::GetEntries()
 {
@@ -103,7 +96,7 @@ bool InterceptedDataImpl::CheckIndex(size_t index)
     return true;
 }
 
-DBStatus InterceptedDataImpl::ModifyKey(size_t index, const Key &newKey)
+DBStatus InterceptedDataImpl::ModifyKey(size_t index, const Key& newKey)
 {
     // Check index.
     if (!CheckIndex(index)) {
@@ -118,7 +111,7 @@ DBStatus InterceptedDataImpl::ModifyKey(size_t index, const Key &newKey)
     }
 
     // Check length.
-    const auto &oldKey = dataItems_[indexes_[index]]->GetKey();
+    const auto& oldKey = dataItems_[indexes_[index]]->GetKey();
     size_t newLength = totalLength_ - Parcel::GetVectorCharLen(oldKey) + Parcel::GetVectorCharLen(newKey);
     if (!CheckLength(newLength, maxPacketSize_)) {
         isError_ = true;
@@ -140,7 +133,7 @@ DBStatus InterceptedDataImpl::ModifyKey(size_t index, const Key &newKey)
     return OK;
 }
 
-DBStatus InterceptedDataImpl::ModifyValue(size_t index, const Value &newValue)
+DBStatus InterceptedDataImpl::ModifyValue(size_t index, const Value& newValue)
 {
     // Check index.
     if (!CheckIndex(index)) {
@@ -155,7 +148,7 @@ DBStatus InterceptedDataImpl::ModifyValue(size_t index, const Value &newValue)
     }
 
     // Check length.
-    const auto &oldValue = dataItems_[indexes_[index]]->GetValue();
+    const auto& oldValue = dataItems_[indexes_[index]]->GetValue();
     size_t newLength = totalLength_ - Parcel::GetVectorCharLen(oldValue) + Parcel::GetVectorCharLen(newValue);
     if (!CheckLength(newLength, maxPacketSize_)) {
         isError_ = true;
@@ -177,7 +170,7 @@ bool InterceptedDataImpl::IsError() const
 void InterceptedDataImpl::GetKvEntries()
 {
     for (size_t i = 0; i < dataItems_.size(); ++i) {
-        const auto &kvEntry = dataItems_[i];
+        const auto& kvEntry = dataItems_[i];
         if (kvEntry == nullptr) {
             continue;
         }
@@ -189,4 +182,3 @@ void InterceptedDataImpl::GetKvEntries()
     kvEntriesReady_ = true;
 }
 } // namespace DistributedDB
-

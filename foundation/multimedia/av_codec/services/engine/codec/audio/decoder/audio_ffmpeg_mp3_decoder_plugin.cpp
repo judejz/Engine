@@ -20,7 +20,7 @@
 #include "avcodec_mime_type.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegMp3DecoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegMp3DecoderPlugin" };
 constexpr int MIN_CHANNELS = 1;
 constexpr int MAX_CHANNELS = 2;
 constexpr int SAMPLE_RATE_RATIO = 31;
@@ -46,7 +46,7 @@ AudioFFMpegMp3DecoderPlugin::~AudioFFMpegMp3DecoderPlugin()
     basePlugin = nullptr;
 }
 
-int32_t AudioFFMpegMp3DecoderPlugin::Init(const Format &format)
+int32_t AudioFFMpegMp3DecoderPlugin::Init(const Format& format)
 {
     int32_t ret = basePlugin->AllocateContext("mp3");
     int32_t checkresult = AudioFFMpegMp3DecoderPlugin::Checkinit(format);
@@ -65,12 +65,12 @@ int32_t AudioFFMpegMp3DecoderPlugin::Init(const Format &format)
     return basePlugin->OpenContext();
 }
 
-int32_t AudioFFMpegMp3DecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioFFMpegMp3DecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     return basePlugin->ProcessSendData(inputBuffer);
 }
 
-int32_t AudioFFMpegMp3DecoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioFFMpegMp3DecoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     return basePlugin->ProcessRecieveData(outBuffer);
 }
@@ -116,9 +116,9 @@ Format AudioFFMpegMp3DecoderPlugin::GetFormat() const noexcept
     return format;
 }
 
-int32_t AudioFFMpegMp3DecoderPlugin::Checkinit(const Format &format)
+int32_t AudioFFMpegMp3DecoderPlugin::Checkinit(const Format& format)
 {
-    int sampleRatePick[SUPPORT_SAMPLE_RATE] = {8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000};
+    int sampleRatePick[SUPPORT_SAMPLE_RATE] = { 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000 };
     format.GetIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, channels);
     format.GetIntValue(MediaDescriptionKey::MD_KEY_SAMPLE_RATE, sampleRate);
     if (channels < MIN_CHANNELS || channels > MAX_CHANNELS) {

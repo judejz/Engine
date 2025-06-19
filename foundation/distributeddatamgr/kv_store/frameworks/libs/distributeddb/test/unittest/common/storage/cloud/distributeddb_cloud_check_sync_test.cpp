@@ -35,37 +35,40 @@ namespace {
 using namespace testing::ext;
 using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
-const char *g_createSQL =
-    "CREATE TABLE IF NOT EXISTS DistributedDBCloudCheckSyncTest(" \
-    "id TEXT PRIMARY KEY," \
-    "name TEXT," \
-    "height REAL ," \
-    "photo BLOB," \
-    "age INT);";
-const char *g_createNonPrimaryKeySQL =
-    "CREATE TABLE IF NOT EXISTS NonPrimaryKeyTable(" \
-    "id TEXT," \
-    "name TEXT," \
-    "height REAL ," \
-    "photo BLOB," \
-    "age INT);";
+const char* g_createSQL = "CREATE TABLE IF NOT EXISTS DistributedDBCloudCheckSyncTest("
+                          "id TEXT PRIMARY KEY,"
+                          "name TEXT,"
+                          "height REAL ,"
+                          "photo BLOB,"
+                          "age INT);";
+const char* g_createNonPrimaryKeySQL = "CREATE TABLE IF NOT EXISTS NonPrimaryKeyTable("
+                                       "id TEXT,"
+                                       "name TEXT,"
+                                       "height REAL ,"
+                                       "photo BLOB,"
+                                       "age INT);";
 const int64_t g_syncWaitTime = 60;
 
-const Asset g_cloudAsset = {
-    .version = 2, .name = "Phone", .assetId = "0", .subpath = "/local/sync", .uri = "/cloud/sync",
-    .modifyTime = "123456", .createTime = "0", .size = "1024", .hash = "DEC"
-};
+const Asset g_cloudAsset = { .version = 2,
+    .name = "Phone",
+    .assetId = "0",
+    .subpath = "/local/sync",
+    .uri = "/cloud/sync",
+    .modifyTime = "123456",
+    .createTime = "0",
+    .size = "1024",
+    .hash = "DEC" };
 
 std::vector<DBStatus> g_actualDBStatus;
 
-void CreateUserDBAndTable(sqlite3 *&db)
+void CreateUserDBAndTable(sqlite3*& db)
 {
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, "PRAGMA journal_mode=WAL;"), SQLITE_OK);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, g_createSQL), SQLITE_OK);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, g_createNonPrimaryKeySQL), SQLITE_OK);
 }
 
-void PrepareOption(CloudSyncOption &option, const Query &query, bool isPriorityTask, bool isCompensatedSyncOnly = false)
+void PrepareOption(CloudSyncOption& option, const Query& query, bool isPriorityTask, bool isCompensatedSyncOnly = false)
 {
     option.devices = { "CLOUD" };
     option.mode = SYNC_MODE_CLOUD_MERGE;
@@ -75,14 +78,14 @@ void PrepareOption(CloudSyncOption &option, const Query &query, bool isPriorityT
     option.compensatedSyncOnly = isCompensatedSyncOnly;
 }
 
-void BlockSync(const Query &query, RelationalStoreDelegate *delegate, std::vector<DBStatus> &actualDBStatus,
+void BlockSync(const Query& query, RelationalStoreDelegate* delegate, std::vector<DBStatus>& actualDBStatus,
     bool prioritySync = false)
 {
     std::mutex dataMutex;
     std::condition_variable cv;
     bool finish = false;
-    auto callback = [&actualDBStatus, &cv, &dataMutex, &finish](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback = [&actualDBStatus, &cv, &dataMutex, &finish](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             actualDBStatus.push_back(item.second.errCode);
             if (item.second.process == DistributedDB::FINISHED) {
                 {
@@ -101,19 +104,17 @@ void BlockSync(const Query &query, RelationalStoreDelegate *delegate, std::vecto
     option.priorityTask = prioritySync;
     ASSERT_EQ(delegate->Sync(option, callback), OK);
     std::unique_lock<std::mutex> uniqueLock(dataMutex);
-    cv.wait(uniqueLock, [&finish]() {
-        return finish;
-    });
+    cv.wait(uniqueLock, [&finish]() { return finish; });
 }
 
-void BlockPrioritySync(const Query &query, RelationalStoreDelegate *delegate, bool isPriority, DBStatus expectResult,
+void BlockPrioritySync(const Query& query, RelationalStoreDelegate* delegate, bool isPriority, DBStatus expectResult,
     bool isCompensatedSyncOnly = false)
 {
     std::mutex dataMutex;
     std::condition_variable cv;
     bool finish = false;
-    auto callback = [&cv, &dataMutex, &finish](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback = [&cv, &dataMutex, &finish](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             if (item.second.process == DistributedDB::FINISHED) {
                 {
                     std::lock_guard<std::mutex> autoLock(dataMutex);
@@ -128,13 +129,11 @@ void BlockPrioritySync(const Query &query, RelationalStoreDelegate *delegate, bo
     ASSERT_EQ(delegate->Sync(option, callback), expectResult);
     if (expectResult == OK) {
         std::unique_lock<std::mutex> uniqueLock(dataMutex);
-        cv.wait(uniqueLock, [&finish]() {
-            return finish;
-        });
+        cv.wait(uniqueLock, [&finish]() { return finish; });
     }
 }
 
-int QueryCountCallback(void *data, int count, char **colValue, char **colName)
+int QueryCountCallback(void* data, int count, char** colValue, char** colName)
 {
     if (count != 1) {
         return 0;
@@ -144,11 +143,11 @@ int QueryCountCallback(void *data, int count, char **colValue, char **colName)
     return 0;
 }
 
-void CheckUserTableResult(sqlite3 *&db, const std::string &tableName, int64_t expectCount)
+void CheckUserTableResult(sqlite3*& db, const std::string& tableName, int64_t expectCount)
 {
     string query = "select count(*) from " + tableName + ";";
-    EXPECT_EQ(sqlite3_exec(db, query.c_str(), QueryCountCallback,
-        reinterpret_cast<void *>(expectCount), nullptr), SQLITE_OK);
+    EXPECT_EQ(
+        sqlite3_exec(db, query.c_str(), QueryCountCallback, reinterpret_cast<void*>(expectCount), nullptr), SQLITE_OK);
 }
 
 class DistributedDBCloudCheckSyncTest : public testing::Test {
@@ -157,30 +156,30 @@ public:
     static void TearDownTestCase();
     void SetUp() override;
     void TearDown() override;
+
 protected:
     void InitTestDir();
     DataBaseSchema GetSchema();
     void CloseDb();
-    void InsertUserTableRecord(const std::string &tableName, int64_t recordCounts, int64_t begin = 0);
+    void InsertUserTableRecord(const std::string& tableName, int64_t recordCounts, int64_t begin = 0);
     void InsertCloudTableRecord(int64_t begin, int64_t count, int64_t photoSize, bool assetIsNull);
-    void InsertCloudTableRecord(const std::string &tableName, int64_t begin, int64_t count, int64_t photoSize,
-        bool assetIsNull);
+    void InsertCloudTableRecord(
+        const std::string& tableName, int64_t begin, int64_t count, int64_t photoSize, bool assetIsNull);
     void DeleteUserTableRecord(int64_t id);
     void DeleteCloudTableRecord(int64_t gid);
-    void CheckCloudTableCount(const std::string &tableName, int64_t expectCount);
-    void PriorityAndNormalSync(const Query &normalQuery, const Query &priorityQuery,
-        RelationalStoreDelegate *delegate);
+    void CheckCloudTableCount(const std::string& tableName, int64_t expectCount);
+    void PriorityAndNormalSync(const Query& normalQuery, const Query& priorityQuery, RelationalStoreDelegate* delegate);
     void DeleteCloudDBData(int64_t begin, int64_t count);
-    void SetForkQueryForCloudPrioritySyncTest007(std::atomic<int> &count);
-    void SetForkQueryForCloudPrioritySyncTest008(std::atomic<int> &count);
+    void SetForkQueryForCloudPrioritySyncTest007(std::atomic<int>& count);
+    void SetForkQueryForCloudPrioritySyncTest008(std::atomic<int>& count);
     void InitLogicDeleteDataEnv(int64_t dataCount, bool prioritySync = false);
     void CheckLocalCount(int64_t expectCount);
     void CheckLogCleaned(int64_t expectCount);
     void SyncDataStatusTest(bool isCompensatedSyncOnly);
     std::string testDir_;
     std::string storePath_;
-    sqlite3 *db_ = nullptr;
-    RelationalStoreDelegate *delegate_ = nullptr;
+    sqlite3* db_ = nullptr;
+    RelationalStoreDelegate* delegate_ = nullptr;
     std::shared_ptr<VirtualCloudDb> virtualCloudDb_ = nullptr;
     std::shared_ptr<VirtualAssetLoader> virtualAssetLoader_ = nullptr;
     std::shared_ptr<RelationalStoreManager> mgr_ = nullptr;
@@ -196,8 +195,7 @@ void DistributedDBCloudCheckSyncTest::SetUpTestCase()
     RuntimeConfig::SetCloudTranslate(std::make_shared<VirtualCloudDataTranslate>());
 }
 
-void DistributedDBCloudCheckSyncTest::TearDownTestCase()
-{}
+void DistributedDBCloudCheckSyncTest::TearDownTestCase() {}
 
 void DistributedDBCloudCheckSyncTest::SetUp()
 {
@@ -252,17 +250,13 @@ DataBaseSchema DistributedDBCloudCheckSyncTest::GetSchema()
     TableSchema tableSchema;
     tableSchema.name = tableName_;
     tableSchema.sharedTableName = tableName_ + "_shared";
-    tableSchema.fields = {
-        {"id", TYPE_INDEX<std::string>, true}, {"name", TYPE_INDEX<std::string>}, {"height", TYPE_INDEX<double>},
-        {"photo", TYPE_INDEX<Bytes>}, {"age", TYPE_INDEX<int64_t>}
-    };
+    tableSchema.fields = { { "id", TYPE_INDEX<std::string>, true }, { "name", TYPE_INDEX<std::string> },
+        { "height", TYPE_INDEX<double> }, { "photo", TYPE_INDEX<Bytes> }, { "age", TYPE_INDEX<int64_t> } };
     TableSchema tableWithoutPrimaryKeySchema;
     tableWithoutPrimaryKeySchema.name = tableWithoutPrimaryName_;
     tableWithoutPrimaryKeySchema.sharedTableName = tableWithoutPrimaryNameShared_;
-    tableWithoutPrimaryKeySchema.fields = {
-        {"id", TYPE_INDEX<std::string>}, {"name", TYPE_INDEX<std::string>}, {"height", TYPE_INDEX<double>},
-        {"photo", TYPE_INDEX<Bytes>}, {"age", TYPE_INDEX<int64_t>}
-    };
+    tableWithoutPrimaryKeySchema.fields = { { "id", TYPE_INDEX<std::string> }, { "name", TYPE_INDEX<std::string> },
+        { "height", TYPE_INDEX<double> }, { "photo", TYPE_INDEX<Bytes> }, { "age", TYPE_INDEX<int64_t> } };
     schema.tables.push_back(tableSchema);
     schema.tables.push_back(tableWithoutPrimaryKeySchema);
     return schema;
@@ -278,26 +272,25 @@ void DistributedDBCloudCheckSyncTest::CloseDb()
     }
 }
 
-void DistributedDBCloudCheckSyncTest::InsertUserTableRecord(const std::string &tableName,
-    int64_t recordCounts, int64_t begin)
+void DistributedDBCloudCheckSyncTest::InsertUserTableRecord(
+    const std::string& tableName, int64_t recordCounts, int64_t begin)
 {
     ASSERT_NE(db_, nullptr);
     for (int64_t i = begin; i < begin + recordCounts; ++i) {
-        string sql = "INSERT OR REPLACE INTO " + tableName
-            + " (id, name, height, photo, age) VALUES ('" + std::to_string(i) + "', 'Local"
-            + std::to_string(i) + "', '155.10',  'text', '21');";
+        string sql = "INSERT OR REPLACE INTO " + tableName + " (id, name, height, photo, age) VALUES ('" +
+                     std::to_string(i) + "', 'Local" + std::to_string(i) + "', '155.10',  'text', '21');";
         ASSERT_EQ(SQLiteUtils::ExecuteRawSQL(db_, sql), E_OK);
     }
 }
 
-void DistributedDBCloudCheckSyncTest::InsertCloudTableRecord(int64_t begin, int64_t count, int64_t photoSize,
-    bool assetIsNull)
+void DistributedDBCloudCheckSyncTest::InsertCloudTableRecord(
+    int64_t begin, int64_t count, int64_t photoSize, bool assetIsNull)
 {
     InsertCloudTableRecord(tableName_, begin, count, photoSize, assetIsNull);
 }
 
-void DistributedDBCloudCheckSyncTest::InsertCloudTableRecord(const std::string &tableName, int64_t begin, int64_t count,
-    int64_t photoSize, bool assetIsNull)
+void DistributedDBCloudCheckSyncTest::InsertCloudTableRecord(
+    const std::string& tableName, int64_t begin, int64_t count, int64_t photoSize, bool assetIsNull)
 {
     std::vector<uint8_t> photo(photoSize, 'v');
     std::vector<VBucket> record1;
@@ -318,16 +311,16 @@ void DistributedDBCloudCheckSyncTest::InsertCloudTableRecord(const std::string &
         assetIsNull ? data.insert_or_assign("assert", Nil()) : data.insert_or_assign("assert", asset);
         record1.push_back(data);
         VBucket log;
-        log.insert_or_assign(CloudDbConstant::CREATE_FIELD, static_cast<int64_t>(
-            now / CloudDbConstant::TEN_THOUSAND + i));
-        log.insert_or_assign(CloudDbConstant::MODIFY_FIELD, static_cast<int64_t>(
-            now / CloudDbConstant::TEN_THOUSAND + i));
+        log.insert_or_assign(
+            CloudDbConstant::CREATE_FIELD, static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND + i));
+        log.insert_or_assign(
+            CloudDbConstant::MODIFY_FIELD, static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND + i));
         log.insert_or_assign(CloudDbConstant::DELETE_FIELD, false);
         extend1.push_back(log);
 
         std::vector<Asset> assets;
         data.insert_or_assign("height", 180.3); // 180.3 is random double value
-        for (int64_t j = i; j <= i + 2; j++) { // 2 extra num
+        for (int64_t j = i; j <= i + 2; j++) {  // 2 extra num
             asset.name = g_cloudAsset.name + std::to_string(j);
             assets.push_back(asset);
         }
@@ -355,7 +348,7 @@ void DistributedDBCloudCheckSyncTest::DeleteCloudTableRecord(int64_t gid)
     ASSERT_EQ(virtualCloudDb_->DeleteByGid(tableName_, idMap), DBStatus::OK);
 }
 
-void DistributedDBCloudCheckSyncTest::CheckCloudTableCount(const std::string &tableName, int64_t expectCount)
+void DistributedDBCloudCheckSyncTest::CheckCloudTableCount(const std::string& tableName, int64_t expectCount)
 {
     VBucket extend;
     extend[CloudDbConstant::CURSOR_FIELD] = std::to_string(0);
@@ -372,16 +365,16 @@ void DistributedDBCloudCheckSyncTest::CheckCloudTableCount(const std::string &ta
     EXPECT_EQ(realCount, expectCount); // ExpectCount represents the total amount of cloud data.
 }
 
-void DistributedDBCloudCheckSyncTest::PriorityAndNormalSync(const Query &normalQuery, const Query &priorityQuery,
-    RelationalStoreDelegate *delegate)
+void DistributedDBCloudCheckSyncTest::PriorityAndNormalSync(
+    const Query& normalQuery, const Query& priorityQuery, RelationalStoreDelegate* delegate)
 {
     std::mutex dataMutex;
     std::condition_variable cv;
     bool normalFinish = false;
     bool priorityFinish = false;
     auto normalCallback = [&cv, &dataMutex, &normalFinish, &priorityFinish](
-        const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+                              const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             if (item.second.process == DistributedDB::FINISHED) {
                 normalFinish = true;
                 ASSERT_EQ(priorityFinish, true);
@@ -389,8 +382,8 @@ void DistributedDBCloudCheckSyncTest::PriorityAndNormalSync(const Query &normalQ
             }
         }
     };
-    auto priorityCallback = [&cv, &priorityFinish](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto priorityCallback = [&cv, &priorityFinish](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             if (item.second.process == DistributedDB::FINISHED) {
                 priorityFinish = true;
                 cv.notify_one();
@@ -405,9 +398,7 @@ void DistributedDBCloudCheckSyncTest::PriorityAndNormalSync(const Query &normalQ
     std::this_thread::sleep_for(std::chrono::milliseconds(50)); // 50 ms
     ASSERT_EQ(delegate->Sync(option, priorityCallback), OK);
     std::unique_lock<std::mutex> uniqueLock(dataMutex);
-    cv.wait(uniqueLock, [&normalFinish]() {
-        return normalFinish;
-    });
+    cv.wait(uniqueLock, [&normalFinish]() { return normalFinish; });
 }
 
 void DistributedDBCloudCheckSyncTest::DeleteCloudDBData(int64_t begin, int64_t count)
@@ -419,17 +410,17 @@ void DistributedDBCloudCheckSyncTest::DeleteCloudDBData(int64_t begin, int64_t c
     }
 }
 
-void DistributedDBCloudCheckSyncTest::SetForkQueryForCloudPrioritySyncTest007(std::atomic<int> &count)
+void DistributedDBCloudCheckSyncTest::SetForkQueryForCloudPrioritySyncTest007(std::atomic<int>& count)
 {
-    virtualCloudDb_->ForkQuery([this, &count](const std::string &, VBucket &) {
+    virtualCloudDb_->ForkQuery([this, &count](const std::string&, VBucket&) {
         count++;
         if (count == 1) { // taskid1
             std::this_thread::sleep_for(std::chrono::seconds(1));
         }
-        if (count == 3) { // 3 means taskid3 because CheckCloudTableCount will query then count++
+        if (count == 3) {                        // 3 means taskid3 because CheckCloudTableCount will query then count++
             CheckCloudTableCount(tableName_, 1); // 1 is count of cloud records after last sync
         }
-        if (count == 6) { // 6 means taskid2 because CheckCloudTableCount will query then count++
+        if (count == 6) {                        // 6 means taskid2 because CheckCloudTableCount will query then count++
             CheckCloudTableCount(tableName_, 2); // 2 is count of cloud records after last sync
         }
         if (count == 9) { // 9 means taskid4 because CheckCloudTableCount will query then count++
@@ -438,17 +429,17 @@ void DistributedDBCloudCheckSyncTest::SetForkQueryForCloudPrioritySyncTest007(st
     });
 }
 
-void DistributedDBCloudCheckSyncTest::SetForkQueryForCloudPrioritySyncTest008(std::atomic<int> &count)
+void DistributedDBCloudCheckSyncTest::SetForkQueryForCloudPrioritySyncTest008(std::atomic<int>& count)
 {
-    virtualCloudDb_->ForkQuery([this, &count](const std::string &, VBucket &) {
+    virtualCloudDb_->ForkQuery([this, &count](const std::string&, VBucket&) {
         count++;
         if (count == 1) { // taskid1
             std::this_thread::sleep_for(std::chrono::seconds(1));
         }
-        if (count == 3) { // 3 means taskid3 because CheckCloudTableCount will query then count++
+        if (count == 3) {                        // 3 means taskid3 because CheckCloudTableCount will query then count++
             CheckCloudTableCount(tableName_, 1); // 1 is count of cloud records after last sync
         }
-        if (count == 6) { // 6 means taskid2 because CheckCloudTableCount will query then count++
+        if (count == 6) {                        // 6 means taskid2 because CheckCloudTableCount will query then count++
             CheckCloudTableCount(tableName_, 1); // 1 is count of cloud records after last sync
         }
         if (count == 9) { // 9 means taskid4 because CheckCloudTableCount will query then count++
@@ -477,7 +468,7 @@ void DistributedDBCloudCheckSyncTest::CheckLocalCount(int64_t expectCount)
     // check local data
     int dataCnt = -1;
     std::string checkLogSql = "SELECT count(*) FROM " + tableName_;
-    RelationalTestUtils::ExecSql(db_, checkLogSql, nullptr, [&dataCnt](sqlite3_stmt *stmt) {
+    RelationalTestUtils::ExecSql(db_, checkLogSql, nullptr, [&dataCnt](sqlite3_stmt* stmt) {
         dataCnt = sqlite3_column_int(stmt, 0);
         return E_OK;
     });
@@ -486,18 +477,17 @@ void DistributedDBCloudCheckSyncTest::CheckLocalCount(int64_t expectCount)
 
 void DistributedDBCloudCheckSyncTest::CheckLogCleaned(int64_t expectCount)
 {
-    std::string sql1 = "select count(*) from " + DBCommon::GetLogTableName(tableName_) +
-        " where device = 'cloud';";
-    EXPECT_EQ(sqlite3_exec(db_, sql1.c_str(), QueryCountCallback,
-        reinterpret_cast<void *>(expectCount), nullptr), SQLITE_OK);
-    std::string sql2 = "select count(*) from " + DBCommon::GetLogTableName(tableName_) + " where cloud_gid "
-        " is not null and cloud_gid != '';";
-    EXPECT_EQ(sqlite3_exec(db_, sql2.c_str(), QueryCountCallback,
-        reinterpret_cast<void *>(expectCount), nullptr), SQLITE_OK);
-    std::string sql3 = "select count(*) from " + DBCommon::GetLogTableName(tableName_) +
-        " where flag & 0x02 = 0;";
-    EXPECT_EQ(sqlite3_exec(db_, sql3.c_str(), QueryCountCallback,
-        reinterpret_cast<void *>(expectCount), nullptr), SQLITE_OK);
+    std::string sql1 = "select count(*) from " + DBCommon::GetLogTableName(tableName_) + " where device = 'cloud';";
+    EXPECT_EQ(
+        sqlite3_exec(db_, sql1.c_str(), QueryCountCallback, reinterpret_cast<void*>(expectCount), nullptr), SQLITE_OK);
+    std::string sql2 = "select count(*) from " + DBCommon::GetLogTableName(tableName_) +
+                       " where cloud_gid "
+                       " is not null and cloud_gid != '';";
+    EXPECT_EQ(
+        sqlite3_exec(db_, sql2.c_str(), QueryCountCallback, reinterpret_cast<void*>(expectCount), nullptr), SQLITE_OK);
+    std::string sql3 = "select count(*) from " + DBCommon::GetLogTableName(tableName_) + " where flag & 0x02 = 0;";
+    EXPECT_EQ(
+        sqlite3_exec(db_, sql3.c_str(), QueryCountCallback, reinterpret_cast<void*>(expectCount), nullptr), SQLITE_OK);
 }
 
 /**
@@ -521,7 +511,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudSyncTest001, TestSize.Level0)
     // check local data
     int dataCnt = -1;
     std::string checkLogSql = "SELECT count(*) FROM " + tableName_;
-    RelationalTestUtils::ExecSql(db_, checkLogSql, nullptr, [&dataCnt](sqlite3_stmt *stmt) {
+    RelationalTestUtils::ExecSql(db_, checkLogSql, nullptr, [&dataCnt](sqlite3_stmt* stmt) {
         dataCnt = sqlite3_column_int(stmt, 0);
         return E_OK;
     });
@@ -545,9 +535,9 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudSyncTest002, TestSize.Level0)
     BlockSync(query, delegate_, g_actualDBStatus);
     // cloud delete id=0 and insert id=0 but its gid is 1
     // local delete id=0
-    DeleteCloudTableRecord(0); // cloud gid is 0
+    DeleteCloudTableRecord(0);                        // cloud gid is 0
     InsertCloudTableRecord(0, actualCount, 0, false); // 0 is id
-    DeleteUserTableRecord(0); // 0 is id
+    DeleteUserTableRecord(0);                         // 0 is id
     BlockSync(query, delegate_, g_actualDBStatus);
     bool deleteStatus = true;
     EXPECT_EQ(virtualCloudDb_->GetDataStatus("1", deleteStatus), OK);
@@ -576,7 +566,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudSyncTest003, TestSize.Level0)
     // check local data, cloud date will insert into local
     int dataCnt = -1;
     std::string checkLogSql = "SELECT count(*) FROM " + tableName_;
-    RelationalTestUtils::ExecSql(db_, checkLogSql, nullptr, [&dataCnt](sqlite3_stmt *stmt) {
+    RelationalTestUtils::ExecSql(db_, checkLogSql, nullptr, [&dataCnt](sqlite3_stmt* stmt) {
         dataCnt = sqlite3_column_int(stmt, 0);
         return E_OK;
     });
@@ -631,14 +621,14 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudSyncObserverTest001, TestSize.Lev
     auto observer1 = new (std::nothrow) RelationalStoreObserverUnitTest();
     ASSERT_NE(observer1, nullptr);
     option.observer = observer1;
-    RelationalStoreDelegate *delegate1 = nullptr;
+    RelationalStoreDelegate* delegate1 = nullptr;
     EXPECT_EQ(mgr_->OpenStore(storePath_, STORE_ID_1, option, delegate1), DBStatus::OK);
     ASSERT_NE(delegate1, nullptr);
 
     auto observer2 = new (std::nothrow) RelationalStoreObserverUnitTest();
     ASSERT_NE(observer2, nullptr);
     option.observer = observer2;
-    RelationalStoreDelegate *delegate2 = nullptr;
+    RelationalStoreDelegate* delegate2 = nullptr;
     EXPECT_EQ(mgr_->OpenStore(storePath_, STORE_ID_1, option, delegate2), DBStatus::OK);
     ASSERT_NE(delegate2, nullptr);
 
@@ -698,14 +688,14 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest001, TestSize.Lev
      */
     const int actualCount = 10; // 10 is count of records
     InsertUserTableRecord(tableName_, actualCount);
-    std::vector<std::string> idValue = {"0", "1", "2"};
+    std::vector<std::string> idValue = { "0", "1", "2" };
     Query query = Query::Select().From(tableName_).In("id", idValue);
 
     /**
      * @tc.steps:step2. check ParserQueryNodes
      * @tc.expected: step2. ok.
      */
-    virtualCloudDb_->ForkQuery([this, &idValue](const std::string &tableName, VBucket &extend) {
+    virtualCloudDb_->ForkQuery([this, &idValue](const std::string& tableName, VBucket& extend) {
         EXPECT_EQ(tableName_, tableName);
         if (extend.find(CloudDbConstant::QUERY_FIELD) == extend.end()) {
             return;
@@ -743,7 +733,6 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest001, TestSize.Lev
     BlockPrioritySync(query, delegate_, true, OK);
     CheckCloudTableCount(tableName_, 20); // 20 is count of cloud records
 }
-
 
 /**
  * @tc.name: CloudPrioritySyncTest002
@@ -789,7 +778,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest002, TestSize.Lev
      * @tc.steps:step5. query select and fromtable then priority sync.
      * @tc.expected: step5. not support.
      */
-    query = Query::Select().From(tableName_).FromTable({tableName_});
+    query = Query::Select().From(tableName_).FromTable({ tableName_ });
     BlockPrioritySync(query, delegate_, true, NOT_SUPPORT);
     CheckCloudTableCount(tableName_, 0);
 
@@ -805,7 +794,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest002, TestSize.Lev
      * @tc.steps:step7. query select and from with in and other predicates then priority sync.
      * @tc.expected: step7 not support.
      */
-    std::vector<std::string> idValue = {"0"};
+    std::vector<std::string> idValue = { "0" };
     query = Query::Select().From(tableName_).IsNotNull("id").In("id", idValue);
     BlockPrioritySync(query, delegate_, true, NOT_SUPPORT);
     CheckCloudTableCount(tableName_, 0);
@@ -814,7 +803,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest002, TestSize.Lev
      * @tc.steps:step8. query select and from with in non-primary key then priority sync.
      * @tc.expected: step8. not support.
      */
-    std::vector<std::string> heightValue = {"155.10"};
+    std::vector<std::string> heightValue = { "155.10" };
     query = Query::Select().From(tableName_).In("height", heightValue);
     BlockPrioritySync(query, delegate_, true, NOT_SUPPORT);
     CheckCloudTableCount(tableName_, 0);
@@ -849,8 +838,8 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest003, TestSize.Lev
      * @tc.steps:step2. begin normal sync and priority sync.
      * @tc.expected: step2. ok.
      */
-    Query normalQuery = Query::Select().FromTable({tableName_});
-    std::vector<std::string> idValue = {"0", "1", "2"};
+    Query normalQuery = Query::Select().FromTable({ tableName_ });
+    std::vector<std::string> idValue = { "0", "1", "2" };
     Query priorityQuery = Query::Select().From(tableName_).In("id", idValue);
     PriorityAndNormalSync(normalQuery, priorityQuery, delegate_);
     EXPECT_EQ(virtualCloudDb_->GetLockCount(), 2);
@@ -879,7 +868,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest004, TestSize.Lev
      * @tc.steps:step2. begin priority sync.
      * @tc.expected: step2. not support.
      */
-    std::vector<std::string> idValue = {"0", "1", "2"};
+    std::vector<std::string> idValue = { "0", "1", "2" };
     Query query = Query::Select().From(tableWithoutPrimaryName_).In("id", idValue);
     BlockPrioritySync(query, delegate_, true, NOT_SUPPORT);
     CheckCloudTableCount(tableWithoutPrimaryName_, 0);
@@ -888,7 +877,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest004, TestSize.Lev
      * @tc.steps:step3. begin priority sync when in rowid.
      * @tc.expected: step3. invalid.
      */
-    std::vector<int64_t> rowidValue = {0, 1, 2}; // 0,1,2 are rowid value
+    std::vector<int64_t> rowidValue = { 0, 1, 2 }; // 0,1,2 are rowid value
     query = Query::Select().From(tableWithoutPrimaryName_).In("rowid", rowidValue);
     BlockPrioritySync(query, delegate_, true, INVALID_ARGS);
     CheckCloudTableCount(tableWithoutPrimaryName_, 0);
@@ -914,7 +903,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest005, TestSize.Lev
      * @tc.steps:step2. begin DistributedDBCloudCheckSyncTest priority sync and check records.
      * @tc.expected: step2. ok.
      */
-    std::vector<std::string> idValue = {"0", "1", "2"};
+    std::vector<std::string> idValue = { "0", "1", "2" };
     Query query = Query::Select().From(tableName_).In("id", idValue);
     BlockPrioritySync(query, delegate_, true, OK);
     CheckCloudTableCount(tableWithoutPrimaryName_, 0);
@@ -941,7 +930,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest006, TestSize.Lev
      * @tc.steps:step2. begin 32 priority sync tasks and then begin 1 priority sync task.
      * @tc.expected: step2. ok.
      */
-    std::vector<std::string> idValue = {"0", "1", "2"};
+    std::vector<std::string> idValue = { "0", "1", "2" };
     Query query = Query::Select().From(tableName_).In("id", idValue);
     std::mutex dataMutex;
     std::condition_variable cv;
@@ -949,14 +938,12 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest006, TestSize.Lev
     std::condition_variable callbackCv;
     bool finish = false;
     size_t finishCount = 0u;
-    virtualCloudDb_->ForkQuery([&cv, &finish, &dataMutex](const std::string &tableName, VBucket &extend) {
+    virtualCloudDb_->ForkQuery([&cv, &finish, &dataMutex](const std::string& tableName, VBucket& extend) {
         std::unique_lock<std::mutex> uniqueLock(dataMutex);
-        cv.wait(uniqueLock, [&finish]() {
-            return finish;
-        });
+        cv.wait(uniqueLock, [&finish]() { return finish; });
     });
-    auto callback = [&callbackCv, &callbackMutex, &finishCount](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback = [&callbackCv, &callbackMutex, &finishCount](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             if (item.second.process == DistributedDB::FINISHED) {
                 {
                     std::lock_guard<std::mutex> callbackAutoLock(callbackMutex);
@@ -1012,7 +999,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest007, TestSize.Lev
      * @tc.steps:step3. perform priority normal priority normal sync.
      * @tc.expected: step3. ok.
      */
-    std::vector<std::string> idValue = {"0"};
+    std::vector<std::string> idValue = { "0" };
     Query priorytyQuery = Query::Select().From(tableName_).In("id", idValue);
     CloudSyncOption option;
     PrepareOption(option, priorytyQuery, true);
@@ -1020,8 +1007,8 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest007, TestSize.Lev
     std::mutex callbackMutex;
     std::condition_variable callbackCv;
     size_t finishCount = 0u;
-    auto callback = [&callbackCv, &callbackMutex, &finishCount](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback = [&callbackCv, &callbackMutex, &finishCount](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             if (item.second.process == DistributedDB::FINISHED) {
                 {
                     std::lock_guard<std::mutex> callbackAutoLock(callbackMutex);
@@ -1032,10 +1019,10 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest007, TestSize.Lev
         }
     };
     ASSERT_EQ(delegate_->Sync(option, callback), OK);
-    Query normalQuery = Query::Select().FromTable({tableName_});
+    Query normalQuery = Query::Select().FromTable({ tableName_ });
     PrepareOption(option, normalQuery, false);
     ASSERT_EQ(delegate_->Sync(option, callback), OK);
-    idValue = {"1"};
+    idValue = { "1" };
     priorytyQuery = Query::Select().From(tableName_).In("id", idValue);
     PrepareOption(option, priorytyQuery, true);
     ASSERT_EQ(delegate_->Sync(option, callback), OK);
@@ -1075,7 +1062,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest008, TestSize.Lev
      * @tc.steps:step3. perform priority normal priority normal sync.
      * @tc.expected: step3. ok.
      */
-    std::vector<std::string> idValue = {"0"};
+    std::vector<std::string> idValue = { "0" };
     Query priorytyQuery = Query::Select().From(tableName_).In("id", idValue);
     CloudSyncOption option;
     option.lockAction = static_cast<LockAction>(0xff); // lock all
@@ -1083,8 +1070,8 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest008, TestSize.Lev
     std::mutex callbackMutex;
     std::condition_variable callbackCv;
     size_t finishCount = 0u;
-    auto callback = [&callbackCv, &callbackMutex, &finishCount](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback = [&callbackCv, &callbackMutex, &finishCount](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             if (item.second.process == DistributedDB::FINISHED) {
                 {
                     std::lock_guard<std::mutex> callbackAutoLock(callbackMutex);
@@ -1095,7 +1082,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest008, TestSize.Lev
         }
     };
     ASSERT_EQ(delegate_->Sync(option, callback), OK);
-    Query normalQuery = Query::Select().FromTable({tableName_});
+    Query normalQuery = Query::Select().FromTable({ tableName_ });
     PrepareOption(option, normalQuery, false);
     ASSERT_EQ(delegate_->Sync(option, callback), OK);
     priorytyQuery = Query::Select().From(tableName_).In("id", idValue);
@@ -1131,7 +1118,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest009, TestSize.Lev
      * @tc.steps:step2. check ParserQueryNodes
      * @tc.expected: step2. ok.
      */
-    virtualCloudDb_->ForkQuery([this](const std::string &tableName, VBucket &extend) {
+    virtualCloudDb_->ForkQuery([this](const std::string& tableName, VBucket& extend) {
         EXPECT_EQ(tableName_, tableName);
         Bytes bytes = std::get<Bytes>(extend[CloudDbConstant::QUERY_FIELD]);
         DBStatus status = OK;
@@ -1164,22 +1151,22 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest010, TestSize.Lev
      * @tc.steps:step2. normal sync and then delete cloud records.
      * @tc.expected: step2. ok.
      */
-    Query query = Query::Select().FromTable({tableName_});
+    Query query = Query::Select().FromTable({ tableName_ });
     BlockSync(query, delegate_, g_actualDBStatus);
-    CheckCloudTableCount(tableName_, 10); // 10 is count of cloud records after sync
-    DeleteCloudDBData(0, 3); // delete 0 1 2 record in cloud
-    CheckCloudTableCount(tableName_, 7); // 7 is count of cloud records after delete
+    CheckCloudTableCount(tableName_, 10);      // 10 is count of cloud records after sync
+    DeleteCloudDBData(0, 3);                   // delete 0 1 2 record in cloud
+    CheckCloudTableCount(tableName_, 7);       // 7 is count of cloud records after delete
     CheckUserTableResult(db_, tableName_, 10); // 10 is count of user records
 
     /**
      * @tc.steps:step3. priory sync and set query then check user table records.
      * @tc.expected: step3. ok.
      */
-    std::vector<std::string> idValue = {"3", "4", "5"};
+    std::vector<std::string> idValue = { "3", "4", "5" };
     query = Query::Select().From(tableName_).In("id", idValue);
     BlockPrioritySync(query, delegate_, true, OK);
     CheckUserTableResult(db_, tableName_, 10); // 10 is count of user records after sync
-    idValue = {"0", "1", "2"};
+    idValue = { "0", "1", "2" };
     query = Query::Select().From(tableName_).In("id", idValue);
     BlockPrioritySync(query, delegate_, true, OK);
     CheckUserTableResult(db_, tableName_, 7); // 7 is count of user records after sync
@@ -1200,7 +1187,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest011, TestSize.Lev
      */
     const int actualCount = 10; // 10 is count of records
     InsertCloudTableRecord(0, actualCount, actualCount, false);
-    std::vector<std::string> idValue = {"0", "1", "2"};
+    std::vector<std::string> idValue = { "0", "1", "2" };
     Query query = Query::Select().From(tableName_).In("id", idValue);
     std::atomic<int> count = 0;
 
@@ -1208,12 +1195,12 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest011, TestSize.Lev
      * @tc.steps:step2. check user records when query.
      * @tc.expected: step1. ok.
      */
-    virtualCloudDb_->ForkQuery([this, &count](const std::string &, VBucket &) {
+    virtualCloudDb_->ForkQuery([this, &count](const std::string&, VBucket&) {
         count++;
         if (count == 1) { // taskid1
             std::this_thread::sleep_for(std::chrono::seconds(1));
         }
-        if (count == 2) { // taskid2
+        if (count == 2) {                             // taskid2
             CheckUserTableResult(db_, tableName_, 3); // 3 is count of user records after first sync
         }
     });
@@ -1222,8 +1209,8 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest011, TestSize.Lev
     std::mutex callbackMutex;
     std::condition_variable callbackCv;
     size_t finishCount = 0u;
-    auto callback = [&callbackCv, &callbackMutex, &finishCount](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback = [&callbackCv, &callbackMutex, &finishCount](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             if (item.second.process == DistributedDB::FINISHED) {
                 {
                     std::lock_guard<std::mutex> callbackAutoLock(callbackMutex);
@@ -1239,7 +1226,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest011, TestSize.Lev
      * @tc.expected: step3. ok.
      */
     ASSERT_EQ(delegate_->Sync(option, callback), OK);
-    idValue = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"};
+    idValue = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9" };
     query = Query::Select().From(tableName_).In("id", idValue);
     PrepareOption(option, query, true);
     ASSERT_EQ(delegate_->Sync(option, callback), OK);
@@ -1265,7 +1252,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest012, TestSize.Lev
      */
     const int actualCount = 10; // 10 is count of records
     InsertCloudTableRecord(0, actualCount, actualCount, false);
-    std::vector<std::string> idValue = {"0", "1", "2"};
+    std::vector<std::string> idValue = { "0", "1", "2" };
     Query query = Query::Select().From(tableName_).In("id", idValue);
 
     /**
@@ -1364,7 +1351,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest013, TestSize.Lev
      * @tc.steps:step9. query and in then priority sync.
      * @tc.expected: step9. invalid.
      */
-    std::vector<std::string> idValue = {"0"};
+    std::vector<std::string> idValue = { "0" };
     query = Query::Select().From(tableName_).And().In("id", idValue);
     BlockPrioritySync(query, delegate_, true, INVALID_ARGS);
     CheckCloudTableCount(tableName_, 0);
@@ -1389,7 +1376,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloudPrioritySyncTest013, TestSize.Lev
      * @tc.steps:step12. query when the table name does not exit then sync.
      * @tc.expected: step12. schema mismatch.
      */
-    query = Query::Select().FromTable({"tableName"});
+    query = Query::Select().FromTable({ "tableName" });
     BlockPrioritySync(query, delegate_, false, SCHEMA_MISMATCH);
     CheckCloudTableCount(tableName_, 0);
 }
@@ -1455,7 +1442,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, LogicDeleteSyncTest003, TestSize.Level
     expectData.field.push_back(std::string("id"));
     const int count = 10;
     for (int64_t i = 0; i < count; ++i) {
-        expectData.primaryData[ChangeType::OP_DELETE].push_back({std::to_string(i)});
+        expectData.primaryData[ChangeType::OP_DELETE].push_back({ std::to_string(i) });
     }
     expectData.properties = { .isTrackedDataChange = true };
     observer->SetExpectedResult(expectData);
@@ -1615,12 +1602,12 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, LogicDeleteSyncTest008, TestSize.Level
     uint32_t logicDeleteCount = 4;
     InsertUserTableRecord(tableName_, dataCount);
     std::string sql = "update " + DBCommon::GetLogTableName(tableName_) +
-        " set flag = flag | 0x800 where data_key <= " + std::to_string(logicDeleteCount);
+                      " set flag = flag | 0x800 where data_key <= " + std::to_string(logicDeleteCount);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db_, sql), E_OK);
     InsertCloudTableRecord(0, dataCount, 0, false);
     sql = "select count(*) from " + DBCommon::GetLogTableName(tableName_) + " where flag & 0x800=0x800";
-    EXPECT_EQ(sqlite3_exec(db_, sql.c_str(), QueryCountCallback,
-        reinterpret_cast<void *>(logicDeleteCount), nullptr), SQLITE_OK);
+    EXPECT_EQ(sqlite3_exec(db_, sql.c_str(), QueryCountCallback, reinterpret_cast<void*>(logicDeleteCount), nullptr),
+        SQLITE_OK);
     /**
      * @tc.steps:step2. Do sync.
      * @tc.expected: step2. ok.
@@ -1631,8 +1618,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, LogicDeleteSyncTest008, TestSize.Level
      * @tc.steps:step3. Check data flag in local DB.
      * @tc.expected: step3. No data flag is 0x800.
      */
-    EXPECT_EQ(sqlite3_exec(db_, sql.c_str(), QueryCountCallback,
-        reinterpret_cast<void *>(0), nullptr), SQLITE_OK);
+    EXPECT_EQ(sqlite3_exec(db_, sql.c_str(), QueryCountCallback, reinterpret_cast<void*>(0), nullptr), SQLITE_OK);
 }
 
 /**
@@ -1672,7 +1658,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, SaveCursorTest001, TestSize.Level0)
      * @tc.steps:step2. check cursor when first sync
      * @tc.expected: step2. OK
      */
-    virtualCloudDb_->ForkQuery([this](const std::string &tableName, VBucket &extend) {
+    virtualCloudDb_->ForkQuery([this](const std::string& tableName, VBucket& extend) {
         EXPECT_EQ(tableName_, tableName);
         auto cursor = std::get<std::string>(extend[CloudDbConstant::CURSOR_FIELD]);
         EXPECT_EQ(cursor, "0");
@@ -1712,7 +1698,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, SaveCursorTest002, TestSize.Level0)
      * @tc.expected: step3. OK
      */
     virtualCloudDb_->SetCloudError(false);
-    virtualCloudDb_->ForkQuery([this](const std::string &tableName, VBucket &extend) {
+    virtualCloudDb_->ForkQuery([this](const std::string& tableName, VBucket& extend) {
         EXPECT_EQ(tableName_, tableName);
         auto cursor = std::get<std::string>(extend[CloudDbConstant::CURSOR_FIELD]);
         EXPECT_EQ(cursor, "0");
@@ -1751,7 +1737,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, SaveCursorTest003, TestSize.Level0)
      * @tc.expected: step3. OK
      */
     virtualCloudDb_->SetCloudError(false);
-    virtualCloudDb_->ForkQuery([this](const std::string &tableName, VBucket &extend) {
+    virtualCloudDb_->ForkQuery([this](const std::string& tableName, VBucket& extend) {
         EXPECT_EQ(tableName_, tableName);
         auto cursor = std::get<std::string>(extend[CloudDbConstant::CURSOR_FIELD]);
         EXPECT_EQ(cursor, "0");
@@ -1805,7 +1791,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, RangeQuerySyncTest001, TestSize.Level0
 HWTEST_F(DistributedDBCloudCheckSyncTest, RangeQuerySyncTest002, TestSize.Level1)
 {
     Query query = Query::Select().FromTable({ tableName_ }).Range({}, {});
-    ASSERT_EQ(delegate_->Sync({"CLOUD"}, SYNC_MODE_CLOUD_FORCE_PULL, query, nullptr, g_syncWaitTime),
+    ASSERT_EQ(delegate_->Sync({ "CLOUD" }, SYNC_MODE_CLOUD_FORCE_PULL, query, nullptr, g_syncWaitTime),
         DBStatus::NOT_SUPPORT);
 }
 
@@ -1871,10 +1857,8 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, SameDataSync002, TestSize.Level1)
     data.insert_or_assign("age", static_cast<int64_t>(14L)); // 14 is random age
     record.push_back(data);
     VBucket log;
-    log.insert_or_assign(CloudDbConstant::CREATE_FIELD, static_cast<int64_t>(
-        now / CloudDbConstant::TEN_THOUSAND));
-    log.insert_or_assign(CloudDbConstant::MODIFY_FIELD, static_cast<int64_t>(
-        now / CloudDbConstant::TEN_THOUSAND));
+    log.insert_or_assign(CloudDbConstant::CREATE_FIELD, static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND));
+    log.insert_or_assign(CloudDbConstant::MODIFY_FIELD, static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND));
     log.insert_or_assign(CloudDbConstant::DELETE_FIELD, false);
     log.insert_or_assign(CloudDbConstant::VERSION_FIELD, "1");
     extend.push_back(log);
@@ -1890,7 +1874,7 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, SameDataSync002, TestSize.Level1)
     std::string sql = "SELECT age FROM " + tableName_ + " where id=0;";
     int64_t actualAge = 0;
     int64_t expectAge = 14L;
-    RelationalTestUtils::ExecSql(db_, sql, nullptr, [&actualAge](sqlite3_stmt *stmt) {
+    RelationalTestUtils::ExecSql(db_, sql, nullptr, [&actualAge](sqlite3_stmt* stmt) {
         actualAge = sqlite3_column_int(stmt, 0);
         return E_OK;
     });
@@ -1907,13 +1891,13 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, SameDataSync002, TestSize.Level1)
 HWTEST_F(DistributedDBCloudCheckSyncTest, CreateDistributedTable001, TestSize.Level0)
 {
     const std::string table = "CreateDistributedTable001";
-    const std::string createSQL =
-        "CREATE TABLE IF NOT EXISTS " + table + "(" \
-        "id TEXT PRIMARY KEY," \
-        "name TEXT," \
-        "height REAL ," \
-        "photo BLOB," \
-        "age INT);";
+    const std::string createSQL = "CREATE TABLE IF NOT EXISTS " + table +
+                                  "("
+                                  "id TEXT PRIMARY KEY,"
+                                  "name TEXT,"
+                                  "height REAL ,"
+                                  "photo BLOB,"
+                                  "age INT);";
     ASSERT_EQ(RelationalTestUtils::ExecSql(db_, createSQL), SQLITE_OK);
     int actualCount = 10;
     InsertUserTableRecord(table, actualCount);
@@ -1956,11 +1940,10 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, CloseDbTest001, TestSize.Level1)
      */
     std::mutex callMutex;
     int callCount = 0;
-    virtualCloudDb_->ForkQuery([](const std::string &, VBucket &) {
+    virtualCloudDb_->ForkQuery([](const std::string&, VBucket&) {
         std::this_thread::sleep_for(std::chrono::seconds(2)); // block notify 2s
     });
-    const auto callback = [&callCount, &callMutex](
-        const std::map<std::string, SyncProcess> &) {
+    const auto callback = [&callCount, &callMutex](const std::map<std::string, SyncProcess>&) {
         {
             std::lock_guard<std::mutex> autoLock(callMutex);
             callCount++;
@@ -2005,10 +1988,9 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, ConsistentFlagTest001, TestSize.Level1
      * @tc.steps:step2. check the 0x20 bit of flag after sync
      * @tc.expected: step2. ok.
      */
-    std::string querySql = "select count(*) from " + DBCommon::GetLogTableName(tableName_) +
-        " where flag&0x20=0;";
-    EXPECT_EQ(sqlite3_exec(db_, querySql.c_str(), QueryCountCallback,
-        reinterpret_cast<void *>(localCount), nullptr), SQLITE_OK);
+    std::string querySql = "select count(*) from " + DBCommon::GetLogTableName(tableName_) + " where flag&0x20=0;";
+    EXPECT_EQ(sqlite3_exec(db_, querySql.c_str(), QueryCountCallback, reinterpret_cast<void*>(localCount), nullptr),
+        SQLITE_OK);
 
     /**
      * @tc.steps:step3. delete local data and check
@@ -2016,16 +1998,16 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, ConsistentFlagTest001, TestSize.Level1
      */
     std::string sql = "delete from " + tableName_ + " where id = '1';";
     EXPECT_EQ(RelationalTestUtils::ExecSql(db_, sql), E_OK);
-    EXPECT_EQ(sqlite3_exec(db_, querySql.c_str(), QueryCountCallback,
-        reinterpret_cast<void *>(localCount - 1), nullptr), SQLITE_OK);
+    EXPECT_EQ(sqlite3_exec(db_, querySql.c_str(), QueryCountCallback, reinterpret_cast<void*>(localCount - 1), nullptr),
+        SQLITE_OK);
 
     /**
      * @tc.steps:step4. check the 0x20 bit of flag after sync
      * @tc.expected: step4. ok.
      */
     BlockSync(query, delegate_, g_actualDBStatus);
-    EXPECT_EQ(sqlite3_exec(db_, querySql.c_str(), QueryCountCallback,
-        reinterpret_cast<void *>(localCount), nullptr), SQLITE_OK);
+    EXPECT_EQ(sqlite3_exec(db_, querySql.c_str(), QueryCountCallback, reinterpret_cast<void*>(localCount), nullptr),
+        SQLITE_OK);
 }
 
 void DistributedDBCloudCheckSyncTest::SyncDataStatusTest(bool isCompensatedSyncOnly)
@@ -2045,7 +2027,7 @@ void DistributedDBCloudCheckSyncTest::SyncDataStatusTest(bool isCompensatedSyncO
     EXPECT_EQ(RelationalTestUtils::ExecSql(db_, sql), E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
     InsertCloudTableRecord(tableName_, 0, cloudCount, 0, false);
-    Query query = Query::Select().FromTable({tableName_});
+    Query query = Query::Select().FromTable({ tableName_ });
 
     /**
      * @tc.steps:step2. check count
@@ -2102,5 +2084,5 @@ HWTEST_F(DistributedDBCloudCheckSyncTest, SyncDataStatusTest002, TestSize.Level1
 {
     SyncDataStatusTest(false);
 }
-}
+} // namespace
 #endif

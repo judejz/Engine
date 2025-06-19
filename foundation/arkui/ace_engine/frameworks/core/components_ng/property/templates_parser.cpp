@@ -75,8 +75,7 @@ double ConvertVirtualSize(const std::string& val, const DimensionUnit& unit, dou
             } else {
                 ret = Dimension(ret, DimensionUnit::VP).Value();
             }
-        }
-            break;
+        } break;
         case DimensionUnit::PX:
             break;
         default:

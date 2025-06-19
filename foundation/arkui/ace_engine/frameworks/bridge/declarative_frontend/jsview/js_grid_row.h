@@ -28,7 +28,6 @@ public:
     static void Height(const JSCallbackInfo& info);
     static void AlignItems(const JSCallbackInfo& info);
     static void ParseAlignItems(int32_t alignItem);
-
 };
 
 } // namespace OHOS::Ace::Framework

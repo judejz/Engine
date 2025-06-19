@@ -68,8 +68,7 @@ public:
     int32_t ApplyExtensionId();
     void RecycleExtensionId(int32_t id);
     void RegisterSecurityUIExtensionInFocus(
-        const WeakPtr<SecurityUIExtensionPattern>& uiExtensionFocused,
-        const WeakPtr<SessionWrapper>& sessionWrapper);
+        const WeakPtr<SecurityUIExtensionPattern>& uiExtensionFocused, const WeakPtr<SessionWrapper>& sessionWrapper);
 
     /**
      * @brief Create a UIExtensionComponent object on the page and save it in the UIExtension management object

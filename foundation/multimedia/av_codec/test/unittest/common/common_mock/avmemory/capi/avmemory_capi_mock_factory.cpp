@@ -19,11 +19,11 @@ namespace OHOS {
 namespace MediaAVCodec {
 std::shared_ptr<AVMemoryMock> AVMemoryMockFactory::CreateAVMemoryMock(int32_t size)
 {
-    OH_AVMemory *mem = OH_AVMemory_Create(size);
+    OH_AVMemory* mem = OH_AVMemory_Create(size);
     if (mem != nullptr) {
         return std::make_shared<AVMemoryCapiMock>(mem);
     }
     return nullptr;
 }
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS

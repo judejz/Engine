@@ -49,30 +49,16 @@ constexpr bool REVERSE = true;
 // true, true ---> UP
 // This map will adapter the Grid FlexDirection with Key Direction.
 const std::map<FlexDirection, std::map<bool, std::map<bool, KeyDirection>>> DIRECTION_MAP = {
-    { FlexDirection::ROW,
-        {
-            { HORIZONTAL, { { FORWARD, KeyDirection::DOWN }, { REVERSE, KeyDirection::UP } } },
-            { VERTICAL, { { FORWARD, KeyDirection::RIGHT }, { REVERSE, KeyDirection::LEFT } } }
-        }
-    },
-    { FlexDirection::COLUMN,
-        {
-            { HORIZONTAL, { { FORWARD, KeyDirection::RIGHT }, { REVERSE, KeyDirection::LEFT } } },
-            { VERTICAL, { { FORWARD, KeyDirection::DOWN }, { REVERSE, KeyDirection::UP } } }
-        }
-    },
+    { FlexDirection::ROW, { { HORIZONTAL, { { FORWARD, KeyDirection::DOWN }, { REVERSE, KeyDirection::UP } } },
+                              { VERTICAL, { { FORWARD, KeyDirection::RIGHT }, { REVERSE, KeyDirection::LEFT } } } } },
+    { FlexDirection::COLUMN, { { HORIZONTAL, { { FORWARD, KeyDirection::RIGHT }, { REVERSE, KeyDirection::LEFT } } },
+                                 { VERTICAL, { { FORWARD, KeyDirection::DOWN }, { REVERSE, KeyDirection::UP } } } } },
     { FlexDirection::ROW_REVERSE,
-        {
-            { HORIZONTAL, { { FORWARD, KeyDirection::UP }, { REVERSE, KeyDirection::DOWN } } },
-            { VERTICAL, { { FORWARD, KeyDirection::RIGHT }, { REVERSE, KeyDirection::LEFT } } }
-        }
-    },
+        { { HORIZONTAL, { { FORWARD, KeyDirection::UP }, { REVERSE, KeyDirection::DOWN } } },
+            { VERTICAL, { { FORWARD, KeyDirection::RIGHT }, { REVERSE, KeyDirection::LEFT } } } } },
     { FlexDirection::COLUMN_REVERSE,
-        {
-            { HORIZONTAL, { { FORWARD, KeyDirection::RIGHT }, { REVERSE, KeyDirection::LEFT } } },
-            { VERTICAL, { { FORWARD, KeyDirection::UP }, { REVERSE, KeyDirection::DOWN } } }
-        }
-    }
+        { { HORIZONTAL, { { FORWARD, KeyDirection::RIGHT }, { REVERSE, KeyDirection::LEFT } } },
+            { VERTICAL, { { FORWARD, KeyDirection::UP }, { REVERSE, KeyDirection::DOWN } } } } }
 };
 
 } // namespace
@@ -641,8 +627,7 @@ void RenderGrid::BuildPositionRelations(int32_t gridPos, int32_t columnSpan, int
     relation[KeyDirection::UP] = -1;
     relation[KeyDirection::DOWN] = -1;
     relation[KeyDirection::LEFT] = gridPos % columnCount_ > 0 ? index - 1 : -1;
-    relation[KeyDirection::RIGHT] = (gridPos + columnSpan) % columnCount_ == 0 ? -1 :
-                                    index + 1 < size ? index + 1 : -1;
+    relation[KeyDirection::RIGHT] = (gridPos + columnSpan) % columnCount_ == 0 ? -1 : index + 1 < size ? index + 1 : -1;
     if (gridPos >= columnCount_) {
         for (int32_t i = 0; i < columnSpan; ++i) {
             int32_t targetPos = gridPos - columnCount_ + i;
@@ -699,15 +684,19 @@ void RenderGrid::SetChildPosition(const RefPtr<RenderNode>& child, double mainSi
 void RenderGrid::CalculateAxisSize()
 {
     if (isVertical_) {
-        mainSize_ = ((gridHeight_ > 0.0) && (gridHeight_ < GetLayoutParam().GetMaxSize().Height())) ?
-            gridHeight_ : GetLayoutParam().GetMaxSize().Height();
-        crossSize_ = ((gridWidth_ > 0.0) && (gridWidth_ < GetLayoutParam().GetMaxSize().Width())) ?
-            gridWidth_ : GetLayoutParam().GetMaxSize().Width();
+        mainSize_ = ((gridHeight_ > 0.0) && (gridHeight_ < GetLayoutParam().GetMaxSize().Height()))
+                        ? gridHeight_
+                        : GetLayoutParam().GetMaxSize().Height();
+        crossSize_ = ((gridWidth_ > 0.0) && (gridWidth_ < GetLayoutParam().GetMaxSize().Width()))
+                         ? gridWidth_
+                         : GetLayoutParam().GetMaxSize().Width();
     } else {
-        mainSize_ = ((gridWidth_ > 0.0) && (gridWidth_ < GetLayoutParam().GetMaxSize().Width())) ?
-            gridWidth_ : GetLayoutParam().GetMaxSize().Width();
-        crossSize_ = ((gridHeight_ > 0.0) && (gridHeight_ < GetLayoutParam().GetMaxSize().Height())) ?
-            gridHeight_ : GetLayoutParam().GetMaxSize().Height();
+        mainSize_ = ((gridWidth_ > 0.0) && (gridWidth_ < GetLayoutParam().GetMaxSize().Width()))
+                        ? gridWidth_
+                        : GetLayoutParam().GetMaxSize().Width();
+        crossSize_ = ((gridHeight_ > 0.0) && (gridHeight_ < GetLayoutParam().GetMaxSize().Height()))
+                         ? gridHeight_
+                         : GetLayoutParam().GetMaxSize().Height();
     }
 }
 
@@ -983,12 +972,12 @@ void RenderGrid::OnScroll(double scrollX, double scrollY, int32_t scrollState) c
 {
     if (onScroll_) {
         std::string param = std::string("\"scroll\",{\"scrollX\":")
-            .append(std::to_string(scrollX))
-            .append(",\"scrollY\":")
-            .append(std::to_string(scrollY))
-            .append(",\"scrollState\":")
-            .append(std::to_string(scrollState))
-            .append("},null");
+                                .append(std::to_string(scrollX))
+                                .append(",\"scrollY\":")
+                                .append(std::to_string(scrollY))
+                                .append(",\"scrollState\":")
+                                .append(std::to_string(scrollState))
+                                .append("},null");
         onScroll_(param);
     }
 }

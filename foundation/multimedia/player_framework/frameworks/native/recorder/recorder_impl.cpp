@@ -20,7 +20,7 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderImpl" };
 }
 
 namespace OHOS {
@@ -44,13 +44,13 @@ int32_t RecorderImpl::Init()
     return MSERR_OK;
 }
 
-int32_t RecorderImpl::GetAVRecorderConfig(ConfigMap &configMap)
+int32_t RecorderImpl::GetAVRecorderConfig(ConfigMap& configMap)
 {
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->GetAVRecorderConfig(configMap);
 }
 
-int32_t RecorderImpl::GetLocation(Location &location)
+int32_t RecorderImpl::GetLocation(Location& location)
 {
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->GetLocation(location);
@@ -72,7 +72,7 @@ RecorderImpl::~RecorderImpl()
     MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int32_t RecorderImpl::SetVideoSource(VideoSourceType source, int32_t &sourceId)
+int32_t RecorderImpl::SetVideoSource(VideoSourceType source, int32_t& sourceId)
 {
     MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetVideoSource in, source is %{public}d, sourceId is %{public}d",
         FAKE_POINTER(this), source, sourceId);
@@ -83,7 +83,8 @@ int32_t RecorderImpl::SetVideoSource(VideoSourceType source, int32_t &sourceId)
 int32_t RecorderImpl::SetVideoEncoder(int32_t sourceId, VideoCodecFormat encoder)
 {
     MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetVideoEncoder in, sourceId is %{public}d, "
-        "encoder is %{public}d", FAKE_POINTER(this), sourceId, encoder);
+               "encoder is %{public}d",
+        FAKE_POINTER(this), sourceId, encoder);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetVideoEncoder(sourceId, encoder);
 }
@@ -91,7 +92,8 @@ int32_t RecorderImpl::SetVideoEncoder(int32_t sourceId, VideoCodecFormat encoder
 int32_t RecorderImpl::SetVideoSize(int32_t sourceId, int32_t width, int32_t height)
 {
     MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetVideoSize in, sourceId is %{public}d, width is %{public}d, "
-        "height is %{public}d", FAKE_POINTER(this), sourceId, width, height);
+               "height is %{public}d",
+        FAKE_POINTER(this), sourceId, width, height);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetVideoSize(sourceId, width, height);
 }
@@ -99,7 +101,8 @@ int32_t RecorderImpl::SetVideoSize(int32_t sourceId, int32_t width, int32_t heig
 int32_t RecorderImpl::SetVideoFrameRate(int32_t sourceId, int32_t frameRate)
 {
     MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetVideoFrameRate in, sourceId is %{public}d, "
-        "frameRate is %{public}d", FAKE_POINTER(this), sourceId, frameRate);
+               "frameRate is %{public}d",
+        FAKE_POINTER(this), sourceId, frameRate);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetVideoFrameRate(sourceId, frameRate);
 }
@@ -107,7 +110,8 @@ int32_t RecorderImpl::SetVideoFrameRate(int32_t sourceId, int32_t frameRate)
 int32_t RecorderImpl::RecorderImpl::SetVideoEncodingBitRate(int32_t sourceId, int32_t rate)
 {
     MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetVideoEncodingBitRate in, sourceId is %{public}d, "
-        "rate is %{public}d", FAKE_POINTER(this), sourceId, rate);
+               "rate is %{public}d",
+        FAKE_POINTER(this), sourceId, rate);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetVideoEncodingBitRate(sourceId, rate);
 }
@@ -123,7 +127,8 @@ int32_t RecorderImpl::RecorderImpl::SetVideoIsHdr(int32_t sourceId, bool isHdr)
 int32_t RecorderImpl::RecorderImpl::SetVideoEnableTemporalScale(int32_t sourceId, bool enableTemporalScale)
 {
     MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetVideoEnableTemporalScale in, sourceId is %{public}d, "
-        "enableTemporalScale is %{public}d", FAKE_POINTER(this), sourceId, enableTemporalScale);
+               "enableTemporalScale is %{public}d",
+        FAKE_POINTER(this), sourceId, enableTemporalScale);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetVideoEnableTemporalScale(sourceId, enableTemporalScale);
 }
@@ -131,15 +136,16 @@ int32_t RecorderImpl::RecorderImpl::SetVideoEnableTemporalScale(int32_t sourceId
 int32_t RecorderImpl::SetCaptureRate(int32_t sourceId, double fps)
 {
     MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetCaptureRate in, sourceId is %{public}d, "
-        "fps is %{public}lf", FAKE_POINTER(this), sourceId, fps);
+               "fps is %{public}lf",
+        FAKE_POINTER(this), sourceId, fps);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetCaptureRate(sourceId, fps);
 }
 
 sptr<OHOS::Surface> RecorderImpl::GetSurface(int32_t sourceId)
 {
-    MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " GetSurface in, sourceId is %{public}d",
-        FAKE_POINTER(this), sourceId);
+    MEDIA_LOGI(
+        "RecorderImpl:0x%{public}06" PRIXPTR " GetSurface in, sourceId is %{public}d", FAKE_POINTER(this), sourceId);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, nullptr, "recorder service does not exist..");
     surface_ = recorderService_->GetSurface(sourceId);
     return surface_;
@@ -147,14 +153,14 @@ sptr<OHOS::Surface> RecorderImpl::GetSurface(int32_t sourceId)
 
 sptr<OHOS::Surface> RecorderImpl::GetMetaSurface(int32_t sourceId)
 {
-    MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " GetMetaSurface in, sourceId is %{public}d",
-        FAKE_POINTER(this), sourceId);
+    MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " GetMetaSurface in, sourceId is %{public}d", FAKE_POINTER(this),
+        sourceId);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, nullptr, "recorder service does not exist..");
     metaSurface_ = recorderService_->GetMetaSurface(sourceId);
     return metaSurface_;
 }
 
-int32_t RecorderImpl::SetAudioSource(AudioSourceType source, int32_t &sourceId)
+int32_t RecorderImpl::SetAudioSource(AudioSourceType source, int32_t& sourceId)
 {
     MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetAudioSource in, source is %{public}d, sourceId is %{public}d",
         FAKE_POINTER(this), source, sourceId);
@@ -165,7 +171,8 @@ int32_t RecorderImpl::SetAudioSource(AudioSourceType source, int32_t &sourceId)
 int32_t RecorderImpl::SetAudioEncoder(int32_t sourceId, AudioCodecFormat encoder)
 {
     MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetAudioEncoder in, sourceId is %{public}d, "
-        "encoder is %{public}d", FAKE_POINTER(this), sourceId, encoder);
+               "encoder is %{public}d",
+        FAKE_POINTER(this), sourceId, encoder);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetAudioEncoder(sourceId, encoder);
 }
@@ -173,7 +180,8 @@ int32_t RecorderImpl::SetAudioEncoder(int32_t sourceId, AudioCodecFormat encoder
 int32_t RecorderImpl::SetAudioSampleRate(int32_t sourceId, int32_t rate)
 {
     MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetAudioSampleRate in, sourceId is %{public}d, "
-        "rate is %{public}d", FAKE_POINTER(this), sourceId, rate);
+               "rate is %{public}d",
+        FAKE_POINTER(this), sourceId, rate);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetAudioSampleRate(sourceId, rate);
 }
@@ -189,12 +197,13 @@ int32_t RecorderImpl::SetAudioChannels(int32_t sourceId, int32_t num)
 int32_t RecorderImpl::SetAudioEncodingBitRate(int32_t sourceId, int32_t bitRate)
 {
     MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetAudioEncodingBitRate in, sourceId is %{public}d, "
-        "bitRate is %{public}d", FAKE_POINTER(this), sourceId, bitRate);
+               "bitRate is %{public}d",
+        FAKE_POINTER(this), sourceId, bitRate);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetAudioEncodingBitRate(sourceId, bitRate);
 }
 
-int32_t RecorderImpl::SetMetaSource(MetaSourceType source, int32_t &sourceId)
+int32_t RecorderImpl::SetMetaSource(MetaSourceType source, int32_t& sourceId)
 {
     MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetMetaSource in, source is %{public}d, sourceId is %{public}d",
         FAKE_POINTER(this), source, sourceId);
@@ -204,25 +213,25 @@ int32_t RecorderImpl::SetMetaSource(MetaSourceType source, int32_t &sourceId)
 
 int32_t RecorderImpl::SetMetaConfigs(int32_t sourceId)
 {
-    MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetMetaConfigs in, sourceId is %{public}d",
-        FAKE_POINTER(this), sourceId);
+    MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetMetaConfigs in, sourceId is %{public}d", FAKE_POINTER(this),
+        sourceId);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetMetaConfigs(sourceId);
 }
 
-int32_t RecorderImpl::SetDataSource(DataSourceType dataType, int32_t &sourceId)
+int32_t RecorderImpl::SetDataSource(DataSourceType dataType, int32_t& sourceId)
 {
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetDataSource(dataType, sourceId);
 }
 
-int32_t RecorderImpl::SetUserCustomInfo(Meta &userCustomInfo)
+int32_t RecorderImpl::SetUserCustomInfo(Meta& userCustomInfo)
 {
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetUserCustomInfo(userCustomInfo);
 }
 
-int32_t RecorderImpl::SetGenre(std::string &genre)
+int32_t RecorderImpl::SetGenre(std::string& genre)
 {
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetGenre(genre);
@@ -230,16 +239,16 @@ int32_t RecorderImpl::SetGenre(std::string &genre)
 
 int32_t RecorderImpl::SetMaxDuration(int32_t duration)
 {
-    MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetMaxDuration in, duration is %{public}d",
-        FAKE_POINTER(this), duration);
+    MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetMaxDuration in, duration is %{public}d", FAKE_POINTER(this),
+        duration);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetMaxDuration(duration);
 }
 
 int32_t RecorderImpl::SetOutputFormat(OutputFormatType format)
 {
-    MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetOutputFormat in, format is %{public}d",
-        FAKE_POINTER(this), format);
+    MEDIA_LOGI(
+        "RecorderImpl:0x%{public}06" PRIXPTR " SetOutputFormat in, format is %{public}d", FAKE_POINTER(this), format);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetOutputFormat(format);
 }
@@ -283,14 +292,14 @@ void RecorderImpl::SetLocation(float latitude, float longitude)
 
 void RecorderImpl::SetOrientationHint(int32_t rotation)
 {
-    MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetMaxDuration in, rotation is %{public}d",
-        FAKE_POINTER(this), rotation);
+    MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetMaxDuration in, rotation is %{public}d", FAKE_POINTER(this),
+        rotation);
     CHECK_AND_RETURN_LOG(recorderService_ != nullptr, "recorder service does not exist..");
     recorderService_->SetOrientationHint(rotation);
     return;
 }
 
-int32_t RecorderImpl::SetRecorderCallback(const std::shared_ptr<RecorderCallback> &callback)
+int32_t RecorderImpl::SetRecorderCallback(const std::shared_ptr<RecorderCallback>& callback)
 {
     MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " SetRecorderCallback in", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, MSERR_INVALID_VAL, "input callback is nullptr.");
@@ -328,8 +337,7 @@ int32_t RecorderImpl::Resume()
 
 int32_t RecorderImpl::Stop(bool block)
 {
-    MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " Stop in, block is %{public}d",
-        FAKE_POINTER(this), block);
+    MEDIA_LOGI("RecorderImpl:0x%{public}06" PRIXPTR " Stop in, block is %{public}d", FAKE_POINTER(this), block);
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->Stop(block);
 }
@@ -358,19 +366,19 @@ int32_t RecorderImpl::SetFileSplitDuration(FileSplitType type, int64_t timestamp
     return recorderService_->SetFileSplitDuration(type, timestamp, duration);
 }
 
-int32_t RecorderImpl::SetParameter(int32_t sourceId, const Format &format)
+int32_t RecorderImpl::SetParameter(int32_t sourceId, const Format& format)
 {
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->SetParameter(sourceId, format);
 }
 
-int32_t RecorderImpl::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &changeInfo)
+int32_t RecorderImpl::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo& changeInfo)
 {
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->GetCurrentCapturerChangeInfo(changeInfo);
 }
 
-int32_t RecorderImpl::GetAvailableEncoder(std::vector<EncoderCapabilityData> &encoderInfo)
+int32_t RecorderImpl::GetAvailableEncoder(std::vector<EncoderCapabilityData>& encoderInfo)
 {
     CHECK_AND_RETURN_RET_LOG(recorderService_ != nullptr, MSERR_INVALID_OPERATION, "recorder service does not exist..");
     return recorderService_->GetAvailableEncoder(encoderInfo);

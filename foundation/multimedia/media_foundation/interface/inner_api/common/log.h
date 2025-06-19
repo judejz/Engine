@@ -28,7 +28,7 @@
 // If file name and line number is need, #define HST_DEBUG at the beginning of the cpp file.
 #define HST_DEBUG
 #ifdef HST_DEBUG
-inline std::string HstGetFileName(const std::string &file)
+inline std::string HstGetFileName(const std::string& file)
 {
     if (file == "") {
         return "Unknown File";
@@ -43,23 +43,23 @@ inline std::string HstGetFileName(const std::string &file)
 #undef LOG_DOMAIN_STREAM_SOURCE
 #define LOG_DOMAIN_STREAM_SOURCE 0xD002B23
 #undef LOG_DOMAIN_FOUNDATION
-#define LOG_DOMAIN_FOUNDATION    0xD002B24
+#define LOG_DOMAIN_FOUNDATION 0xD002B24
 #undef LOG_DOMAIN_DEMUXER
-#define LOG_DOMAIN_DEMUXER       0xD002B3A
+#define LOG_DOMAIN_DEMUXER 0xD002B3A
 #undef LOG_DOMAIN_MUXER
-#define LOG_DOMAIN_MUXER         0xD002B3B
+#define LOG_DOMAIN_MUXER 0xD002B3B
 #undef LOG_DOMAIN_AUDIO
-#define LOG_DOMAIN_AUDIO         0xD002B31
+#define LOG_DOMAIN_AUDIO 0xD002B31
 #undef LOG_DOMAIN_PLAYER
-#define LOG_DOMAIN_PLAYER        0xD002B2B
+#define LOG_DOMAIN_PLAYER 0xD002B2B
 #undef LOG_DOMAIN_RECORDER
-#define LOG_DOMAIN_RECORDER      0xD002B2C
+#define LOG_DOMAIN_RECORDER 0xD002B2C
 #undef LOG_DOMAIN_SCREENCAPTURE
 #define LOG_DOMAIN_SCREENCAPTURE 0xD002B2E
 #undef LOG_DOMAIN_HIPLAYER
-#define LOG_DOMAIN_HIPLAYER      0xD002B2D
+#define LOG_DOMAIN_HIPLAYER 0xD002B2D
 #undef LOG_DOMAIN_METADATA
-#define LOG_DOMAIN_METADATA      0xD002B2C
+#define LOG_DOMAIN_METADATA 0xD002B2C
 #define PUBLIC_LOG "%{public}"
 #else
 #define PUBLIC_LOG "%"
@@ -90,7 +90,6 @@ inline std::string HstGetFileName(const std::string &file)
 #undef LOG_TYPE
 #define LOG_TYPE LABEL.type
 
-
 #ifdef MEDIA_OHOS
 #ifndef HST_DEBUG
 #define HST_HILOG(op, fmt, args...)                              \
@@ -101,7 +100,7 @@ inline std::string HstGetFileName(const std::string &file)
 #define HST_HILOG(op, fmt, args...)                                                                                 \
     do {                                                                                                            \
         op(LOG_TYPE, "(" PUBLIC_LOG_S ", " PUBLIC_LOG_D32 "): " fmt, HstGetFileName(std::string(__FILE__)).c_str(), \
-           __LINE__, ##args);                                                                                       \
+            __LINE__, ##args);                                                                                      \
     } while (0)
 #define HST_HILOG_SHORT(op, fmt, args...)                           \
     do {                                                            \
@@ -110,7 +109,7 @@ inline std::string HstGetFileName(const std::string &file)
 #define HST_HILOG_NO_RELEASE(op, fmt, args...)                                  \
     do {                                                                        \
         op(LOG_ONLY_PRERELEASE, "(" PUBLIC_LOG_S ", " PUBLIC_LOG_D32 "): " fmt, \
-           HstGetFileName(std::string(__FILE__)).c_str(), __LINE__, ##args);    \
+            HstGetFileName(std::string(__FILE__)).c_str(), __LINE__, ##args);   \
     } while (0)
 
 #define HST_HILOG_TAG(op, fmt, args...)                               \
@@ -144,16 +143,15 @@ inline std::string HstGetFileName(const std::string &file)
 #define MEDIA_LOG_W_SHORT(fmt, ...) HST_HILOG_SHORT(HILOG_WARN, fmt, ##__VA_ARGS__)
 #define MEDIA_LOG_E_SHORT(fmt, ...) HST_HILOG_SHORT(HILOG_ERROR, fmt, ##__VA_ARGS__)
 #define MEDIA_LOG_F_SHORT(fmt, ...) HST_HILOG_SHORT(HILOG_FATAL, fmt, ##__VA_ARGS__)
-#define MEDIA_LOG_I_FALSE_D(con, fmt, ...) \
-    HST_HILOG_WITH_LEVEL_JUDGE(HILOG_INFO, HILOG_DEBUG, con, fmt, ##__VA_ARGS__)
+#define MEDIA_LOG_I_FALSE_D(con, fmt, ...) HST_HILOG_WITH_LEVEL_JUDGE(HILOG_INFO, HILOG_DEBUG, con, fmt, ##__VA_ARGS__)
 
-#define HST_HILOG_T_WITH_LEVEL_JUDGE(op1, op2, con, fmt, args...)           \
-    do {                                                                    \
-        if (!con) {                                                         \
-            op2(LOG_TYPE, "[" PUBLIC_LOG_S "]:" fmt, HST_LOG_TAG, ##args);  \
-        } else {                                                            \
-            op1(LOG_TYPE, "[" PUBLIC_LOG_S "]:" fmt, HST_LOG_TAG, ##args);  \
-        }                                                                   \
+#define HST_HILOG_T_WITH_LEVEL_JUDGE(op1, op2, con, fmt, args...)          \
+    do {                                                                   \
+        if (!con) {                                                        \
+            op2(LOG_TYPE, "[" PUBLIC_LOG_S "]:" fmt, HST_LOG_TAG, ##args); \
+        } else {                                                           \
+            op1(LOG_TYPE, "[" PUBLIC_LOG_S "]:" fmt, HST_LOG_TAG, ##args); \
+        }                                                                  \
     } while (0)
 
 #define MEDIA_LOG_D_T(fmt, ...) HST_HILOG_TAG(HILOG_DEBUG, fmt, ##__VA_ARGS__)
@@ -161,7 +159,7 @@ inline std::string HstGetFileName(const std::string &file)
 #define MEDIA_LOG_W_T(fmt, ...) HST_HILOG_TAG(HILOG_WARN, fmt, ##__VA_ARGS__)
 #define MEDIA_LOG_E_T(fmt, ...) HST_HILOG_TAG(HILOG_ERROR, fmt, ##__VA_ARGS__)
 #define MEDIA_LOG_F_T(fmt, ...) HST_HILOG_TAG(HILOG_FATAL, fmt, ##__VA_ARGS__)
-#define MEDIA_LOG_I_FALSE_D_T(con, fmt, ...)                                      \
+#define MEDIA_LOG_I_FALSE_D_T(con, fmt, ...) \
     HST_HILOG_T_WITH_LEVEL_JUDGE(HILOG_INFO, HILOG_DEBUG, con, fmt, ##__VA_ARGS__)
 
 #define MEDIA_LOG_LIMIT(op, frequency, fmt, ...)             \
@@ -369,4 +367,4 @@ inline std::string HstGetFileName(const std::string &file)
 
 #define POINTER_MASK 0x00FFFFFF
 #define FAKE_POINTER(addr) (POINTER_MASK & reinterpret_cast<uintptr_t>(addr))
-#endif  // HISTREAMER_FOUNDATION_LOG_H
+#endif // HISTREAMER_FOUNDATION_LOG_H

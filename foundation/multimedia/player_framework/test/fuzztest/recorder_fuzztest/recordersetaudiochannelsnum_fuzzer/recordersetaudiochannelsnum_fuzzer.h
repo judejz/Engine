@@ -32,9 +32,9 @@ class RecorderSetAudioChannelsNumFuzzer : public TestRecorder {
 public:
     RecorderSetAudioChannelsNumFuzzer();
     ~RecorderSetAudioChannelsNumFuzzer();
-    bool FuzzRecorderSetAudioChannelsNum(uint8_t *data, size_t size);
+    bool FuzzRecorderSetAudioChannelsNum(uint8_t* data, size_t size);
 };
-}
-bool FuzzTestRecorderSetAudioChannelsNum(uint8_t *data, size_t size);
-}
+} // namespace Media
+bool FuzzTestRecorderSetAudioChannelsNum(uint8_t* data, size_t size);
+} // namespace OHOS
 #endif

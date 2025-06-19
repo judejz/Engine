@@ -31,13 +31,13 @@
 #include "avcodec_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecClient"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecClient" };
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
 static AVCodecClient g_avCodecClientInstance;
-IAVCodecService &AVCodecServiceFactory::GetInstance()
+IAVCodecService& AVCodecServiceFactory::GetInstance()
 {
     return g_avCodecClientInstance;
 }
@@ -61,7 +61,7 @@ bool AVCodecClient::IsAlived()
     return avCodecProxy_ != nullptr;
 }
 #ifdef SUPPORT_CODEC
-int32_t AVCodecClient::CreateCodecService(std::shared_ptr<ICodecService> &codecClient)
+int32_t AVCodecClient::CreateCodecService(std::shared_ptr<ICodecService>& codecClient)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     bool alived = IsAlived();
@@ -125,15 +125,15 @@ sptr<IStandardAVCodecService> AVCodecClient::GetAVCodecProxy()
 {
     AVCODEC_LOGD("enter");
     sptr<ISystemAbilityManager> samgr = nullptr;
-    CLIENT_COLLIE_LISTEN(samgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager(),
-        "AVCodecClient GetAVCodecProxy");
+    CLIENT_COLLIE_LISTEN(
+        samgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager(), "AVCodecClient GetAVCodecProxy");
     CHECK_AND_RETURN_RET_LOG(samgr != nullptr, nullptr, "system ability manager is nullptr.");
 
     sptr<IRemoteObject> object = nullptr;
     CLIENT_COLLIE_LISTEN(object = samgr->GetSystemAbility(OHOS::AV_CODEC_SERVICE_ID), "AVCodecClient GetAVCodecProxy");
     if (object == nullptr) {
         CLIENT_COLLIE_LISTEN(object = samgr->LoadSystemAbility(OHOS::AV_CODEC_SERVICE_ID, 30), // 30: timeout
-                             "AVCodecClient LoadSystemAbility");
+            "AVCodecClient LoadSystemAbility");
         CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "avcodec object is nullptr.");
     }
 
@@ -171,7 +171,7 @@ void AVCodecClient::DoAVCodecServerDied()
     deathRecipient_ = nullptr;
 
 #ifdef SUPPORT_CODEC
-    for (auto &it : codecClientList_) {
+    for (auto& it : codecClientList_) {
         auto codecClient = std::static_pointer_cast<CodecClient>(it);
         if (codecClient != nullptr) {
             codecClient->AVCodecServerDied();
@@ -179,7 +179,7 @@ void AVCodecClient::DoAVCodecServerDied()
     }
 #endif
 #ifdef SUPPORT_CODECLIST
-    for (auto &it : codecListClientList_) {
+    for (auto& it : codecListClientList_) {
         auto codecListClient = std::static_pointer_cast<CodecListClient>(it);
         if (codecListClient != nullptr) {
             codecListClient->AVCodecServerDied();

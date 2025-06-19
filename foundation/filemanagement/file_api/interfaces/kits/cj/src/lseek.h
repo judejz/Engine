@@ -25,7 +25,6 @@ public:
     static RetDataI64 Lseek(int32_t fd, int64_t offset, int pos);
 };
 
-
 } // namespace CJSystemapi
 } // namespace OHOS
 #endif // OHOS_FILE_FS_LSEEK_H

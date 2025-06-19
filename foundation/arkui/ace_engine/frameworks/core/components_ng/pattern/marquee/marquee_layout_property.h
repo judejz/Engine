@@ -84,8 +84,9 @@ public:
         }
         json->PutExtAttr("allowScale", propAllowScale_.value_or(false) ? "true" : "false", filter);
         json->PutExtAttr("fontSize", propFontSize_.value_or(10.0_vp).ToString().c_str(), filter);
-        json->PutExtAttr("fontColor", propFontColor_.value_or(textLayoutProperty->GetTextColor().
-            value_or(Color::BLACK)).ColorToString().c_str(), filter);
+        json->PutExtAttr("fontColor",
+            propFontColor_.value_or(textLayoutProperty->GetTextColor().value_or(Color::BLACK)).ColorToString().c_str(),
+            filter);
         json->PutExtAttr("fontWeight",
             V2::ConvertWrapFontWeightToStirng(propFontWeight_.value_or(FontWeight::NORMAL)).c_str(), filter);
         std::vector<std::string> fontFamilyVector =
@@ -98,8 +99,11 @@ public:
             fontFamily += ',' + fontFamilyVector.at(i);
         }
         json->PutExtAttr("fontFamily", fontFamily.c_str(), filter);
-        json->PutExtAttr("marqueeUpdateStrategy", V2::ConvertWrapMarqueeUpdateStrategyToStirng(
-            propMarqueeUpdateStrategy_.value_or(MarqueeUpdateStrategy::DEFAULT)).c_str(), filter);
+        json->PutExtAttr("marqueeUpdateStrategy",
+            V2::ConvertWrapMarqueeUpdateStrategyToStirng(
+                propMarqueeUpdateStrategy_.value_or(MarqueeUpdateStrategy::DEFAULT))
+                .c_str(),
+            filter);
     }
 
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PlayerStatus, bool, PROPERTY_UPDATE_MEASURE);

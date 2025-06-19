@@ -21,7 +21,7 @@
 
 namespace OHOS {
 namespace Media {
-AVMetadataServiceProxyFuzzer::AVMetadataServiceProxyFuzzer(const sptr<IRemoteObject> &impl)
+AVMetadataServiceProxyFuzzer::AVMetadataServiceProxyFuzzer(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardAVMetadataHelperService>(impl)
 {
     avmetaFuncs_[SET_URI_SOURCE] = &AVMetadataServiceProxyFuzzer::SetUriSource;
@@ -48,9 +48,9 @@ sptr<AVMetadataServiceProxyFuzzer> AVMetadataServiceProxyFuzzer::Create()
         std::cout << "media proxy is nullptr." << std::endl;
         return nullptr;
     }
-    sptr<IRemoteObject> listenerStub = new(std::nothrow) MediaListenerStubFuzzer();
-    sptr<IRemoteObject> avmetaObject = proxy->GetSubSystemAbility(
-        IStandardMediaService::MediaSystemAbility::MEDIA_AVMETADATAHELPER, listenerStub);
+    sptr<IRemoteObject> listenerStub = new (std::nothrow) MediaListenerStubFuzzer();
+    sptr<IRemoteObject> avmetaObject =
+        proxy->GetSubSystemAbility(IStandardMediaService::MediaSystemAbility::MEDIA_AVMETADATAHELPER, listenerStub);
     if (avmetaObject == nullptr) {
         std::cout << "avmetaObject is nullptr." << std::endl;
         return nullptr;
@@ -64,7 +64,7 @@ sptr<AVMetadataServiceProxyFuzzer> AVMetadataServiceProxyFuzzer::Create()
     return avmetaProxy;
 }
 
-void AVMetadataServiceProxyFuzzer::SendRequest(int32_t code, uint8_t *inputData, size_t size, bool isFuzz)
+void AVMetadataServiceProxyFuzzer::SendRequest(int32_t code, uint8_t* inputData, size_t size, bool isFuzz)
 {
     auto itFunc = avmetaFuncs_.find(code);
     if (itFunc != avmetaFuncs_.end()) {
@@ -75,7 +75,7 @@ void AVMetadataServiceProxyFuzzer::SendRequest(int32_t code, uint8_t *inputData,
     }
 }
 
-int32_t AVMetadataServiceProxyFuzzer::SetUriSource(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t AVMetadataServiceProxyFuzzer::SetUriSource(uint8_t* inputData, size_t size, bool isFuzz)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -86,13 +86,13 @@ int32_t AVMetadataServiceProxyFuzzer::SetUriSource(uint8_t *inputData, size_t si
         std::cout << "SetUriSource:Failed to write descriptor!" << std::endl;
         return false;
     }
-    std::string url(reinterpret_cast<const char *>(inputData), size);
+    std::string url(reinterpret_cast<const char*>(inputData), size);
     (void)data.WriteString(url);
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(SET_URI_SOURCE, data, reply, option);
 }
 
-int32_t AVMetadataServiceProxyFuzzer::SetFdSource(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t AVMetadataServiceProxyFuzzer::SetFdSource(uint8_t* inputData, size_t size, bool isFuzz)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -109,10 +109,10 @@ int32_t AVMetadataServiceProxyFuzzer::SetFdSource(uint8_t *inputData, size_t siz
     int64_t lengthValue;
     int32_t usage;
     if (isFuzz) {
-        fdValue = *reinterpret_cast<int32_t *>(inputData);
-        lengthValue = *reinterpret_cast<int64_t *>(inputData);
-        offset = *reinterpret_cast<uint32_t *>(inputData) % *reinterpret_cast<int64_t *>(inputData);
-        usage = *reinterpret_cast<int32_t *>(inputData);
+        fdValue = *reinterpret_cast<int32_t*>(inputData);
+        lengthValue = *reinterpret_cast<int64_t*>(inputData);
+        offset = *reinterpret_cast<uint32_t*>(inputData) % *reinterpret_cast<int64_t*>(inputData);
+        usage = *reinterpret_cast<int32_t*>(inputData);
         (void)data.WriteFileDescriptor(fdValue);
         (void)data.WriteInt64(offset);
         (void)data.WriteInt64(lengthValue);
@@ -146,7 +146,7 @@ int32_t AVMetadataServiceProxyFuzzer::SetFdSource(uint8_t *inputData, size_t siz
     }
 }
 
-int32_t AVMetadataServiceProxyFuzzer::ResolveMetadata(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t AVMetadataServiceProxyFuzzer::ResolveMetadata(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)isFuzz;
     (void)size;
@@ -159,11 +159,11 @@ int32_t AVMetadataServiceProxyFuzzer::ResolveMetadata(uint8_t *inputData, size_t
         std::cout << "ResolveMetadata:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(RESOLVE_METADATA, data, reply, option);
 }
 
-int32_t AVMetadataServiceProxyFuzzer::ResolveMetadataMap(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t AVMetadataServiceProxyFuzzer::ResolveMetadataMap(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -176,11 +176,11 @@ int32_t AVMetadataServiceProxyFuzzer::ResolveMetadataMap(uint8_t *inputData, siz
         std::cout << "ResolveMetadataMap:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(RESOLVE_METADATA_MAP, data, reply, option);
 }
 
-int32_t AVMetadataServiceProxyFuzzer::GetAVMetadata(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t AVMetadataServiceProxyFuzzer::GetAVMetadata(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -193,11 +193,11 @@ int32_t AVMetadataServiceProxyFuzzer::GetAVMetadata(uint8_t *inputData, size_t s
         std::cout << "GetAVMetadata:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(RESOLVE_METADATA_MAP, data, reply, option);
 }
 
-int32_t AVMetadataServiceProxyFuzzer::FetchArtPicture(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t AVMetadataServiceProxyFuzzer::FetchArtPicture(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -210,11 +210,11 @@ int32_t AVMetadataServiceProxyFuzzer::FetchArtPicture(uint8_t *inputData, size_t
         std::cout << "FetchArtPicture:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(FETCH_ALBUM_COVER, data, reply, option);
 }
 
-int32_t AVMetadataServiceProxyFuzzer::FetchFrameAtTime(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t AVMetadataServiceProxyFuzzer::FetchFrameAtTime(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)isFuzz;
     (void)size;
@@ -227,15 +227,15 @@ int32_t AVMetadataServiceProxyFuzzer::FetchFrameAtTime(uint8_t *inputData, size_
         std::cout << "FetchFrameAtTime:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt64(*reinterpret_cast<int64_t *>(inputData));
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt64(*reinterpret_cast<int64_t*>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(FETCH_FRAME_AT_TIME, data, reply, option);
 }
 
-int32_t AVMetadataServiceProxyFuzzer::Release(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t AVMetadataServiceProxyFuzzer::Release(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     (void)isFuzz;
@@ -248,11 +248,11 @@ int32_t AVMetadataServiceProxyFuzzer::Release(uint8_t *inputData, size_t size, b
         std::cout << "Release:Failed to write descriptor!" << std::endl;
         return false;
     }
-    (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+    (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     return SendRequest(RELEASE, data, reply, option);
 }
 
-int32_t AVMetadataServiceProxyFuzzer::DestroyStub(uint8_t *inputData, size_t size, bool isFuzz)
+int32_t AVMetadataServiceProxyFuzzer::DestroyStub(uint8_t* inputData, size_t size, bool isFuzz)
 {
     (void)size;
     MessageParcel data;
@@ -265,15 +265,15 @@ int32_t AVMetadataServiceProxyFuzzer::DestroyStub(uint8_t *inputData, size_t siz
         return false;
     }
     if (isFuzz) {
-        (void)data.WriteInt32(*reinterpret_cast<int32_t *>(inputData));
+        (void)data.WriteInt32(*reinterpret_cast<int32_t*>(inputData));
     }
     return SendRequest(DESTROY, data, reply, option);
 }
 
-int32_t AVMetadataServiceProxyFuzzer::SendRequest(uint32_t code,
-    MessageParcel &data, MessageParcel &reply, MessageOption &option)
+int32_t AVMetadataServiceProxyFuzzer::SendRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     return Remote()->SendRequest(code, data, reply, option);
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

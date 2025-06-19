@@ -49,33 +49,33 @@ const std::map<int32_t, NapiError> NAPI_ERRORS = {
     { COMMON_PARAMETER_ERROR, { COMMON_PARAMETER_ERROR, "Parameter error. The type of %s must be %s." } },
 };
 
-#define THROWERR_CUSTOM(env, code, msg) \
-    do { \
-        napi_value businessError = nullptr; \
-        napi_value errorCode = nullptr; \
-        napi_value errorMsg = nullptr; \
-        napi_create_int32(env, code, &errorCode); \
+#define THROWERR_CUSTOM(env, code, msg)                                                      \
+    do {                                                                                     \
+        napi_value businessError = nullptr;                                                  \
+        napi_value errorCode = nullptr;                                                      \
+        napi_value errorMsg = nullptr;                                                       \
+        napi_create_int32(env, code, &errorCode);                                            \
         napi_create_string_utf8(env, std::string(msg).c_str(), NAPI_AUTO_LENGTH, &errorMsg); \
-        napi_create_error(env, nullptr, errorMsg, &businessError); \
-        napi_set_named_property(env, businessError, ERR_CODE.c_str(), errorCode); \
-        napi_throw(env, businessError); \
+        napi_create_error(env, nullptr, errorMsg, &businessError);                           \
+        napi_set_named_property(env, businessError, ERR_CODE.c_str(), errorCode);            \
+        napi_throw(env, businessError);                                                      \
     } while (0)
 
-#define THROWERR_API9(env, code, param1, param2) \
-    do { \
-        MMI_HILOGE("ErrorCode:%{public}s", (#code)); \
-        NapiError codeMsg; \
-        if (UtilNapiError::GetApiError(code, codeMsg)) { \
-            char buf[300]; \
+#define THROWERR_API9(env, code, param1, param2)                                        \
+    do {                                                                                \
+        MMI_HILOGE("ErrorCode:%{public}s", (#code));                                    \
+        NapiError codeMsg;                                                              \
+        if (UtilNapiError::GetApiError(code, codeMsg)) {                                \
+            char buf[300];                                                              \
             if (sprintf_s(buf, sizeof(buf), codeMsg.msg.c_str(), param1, param2) > 0) { \
-                THROWERR_CUSTOM(env, code, buf); \
-            } else { \
-                MMI_HILOGE("Failed to convert string type to char type"); \
-            } \
-        } \
+                THROWERR_CUSTOM(env, code, buf);                                        \
+            } else {                                                                    \
+                MMI_HILOGE("Failed to convert string type to char type");               \
+            }                                                                           \
+        }                                                                               \
     } while (0)
 namespace UtilNapiError {
-bool GetApiError(int32_t code, NapiError &codeMsg);
+bool GetApiError(int32_t code, NapiError& codeMsg);
 } // namespace UtilNapiError
 } // namespace MMI
 } // namespace OHOS

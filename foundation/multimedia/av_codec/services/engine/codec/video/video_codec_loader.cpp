@@ -20,7 +20,7 @@
 namespace OHOS {
 namespace MediaAVCodec {
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "VideoCodecLoader"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "VideoCodecLoader" };
 } // namespace
 
 int32_t VideoCodecLoader::Init()
@@ -28,15 +28,15 @@ int32_t VideoCodecLoader::Init()
     if (codecHandle_ != nullptr) {
         return AVCS_ERR_OK;
     }
-    void *handle = dlopen(libPath_, RTLD_LAZY);
+    void* handle = dlopen(libPath_, RTLD_LAZY);
     CHECK_AND_RETURN_RET_LOG(handle != nullptr, AVCS_ERR_UNKNOWN, "Load codec failed: %{public}s", libPath_);
     auto handleSP = std::shared_ptr<void>(handle, dlclose);
     auto createFunc = reinterpret_cast<CreateByNameFuncType>(dlsym(handle, createFuncName_));
-    CHECK_AND_RETURN_RET_LOG(createFunc != nullptr, AVCS_ERR_UNKNOWN, "Load createFunc failed: %{public}s",
-                             createFuncName_);
+    CHECK_AND_RETURN_RET_LOG(
+        createFunc != nullptr, AVCS_ERR_UNKNOWN, "Load createFunc failed: %{public}s", createFuncName_);
     auto getCapsFunc = reinterpret_cast<GetCapabilityFuncType>(dlsym(handle, getCapsFuncName_));
-    CHECK_AND_RETURN_RET_LOG(getCapsFunc != nullptr, AVCS_ERR_UNKNOWN, "Load getCapsFunc failed: %{public}s",
-                             getCapsFuncName_);
+    CHECK_AND_RETURN_RET_LOG(
+        getCapsFunc != nullptr, AVCS_ERR_UNKNOWN, "Load getCapsFunc failed: %{public}s", getCapsFuncName_);
     codecHandle_ = handleSP;
     createFunc_ = createFunc;
     getCapsFunc_ = getCapsFunc;
@@ -53,14 +53,14 @@ void VideoCodecLoader::Close()
     AVCODEC_LOGI("Close library:%{public}s", libPath_);
 }
 
-std::shared_ptr<CodecBase> VideoCodecLoader::Create(const std::string &name)
+std::shared_ptr<CodecBase> VideoCodecLoader::Create(const std::string& name)
 {
     std::shared_ptr<CodecBase> codec;
     (void)createFunc_(name, codec);
     return codec;
 }
 
-int32_t VideoCodecLoader::GetCaps(std::vector<CapabilityData> &caps)
+int32_t VideoCodecLoader::GetCaps(std::vector<CapabilityData>& caps)
 {
     return getCapsFunc_(caps);
 }

@@ -36,12 +36,12 @@ public:
     /**
      * @brief Constructor.
      */
-    API_EXPORT explicit DataAbilityPredicates(const std::string &rawSelection);
+    API_EXPORT explicit DataAbilityPredicates(const std::string& rawSelection);
 
     /**
      * @brief Constructor.
      */
-    API_EXPORT explicit DataAbilityPredicates(OHOS::Parcel *source);
+    API_EXPORT explicit DataAbilityPredicates(OHOS::Parcel* source);
 
     /**
      * @brief Destructor.
@@ -61,12 +61,12 @@ public:
     /**
      * @brief Write DataAbilityPredicates object to Parcel.
      */
-    API_EXPORT bool Marshalling(OHOS::Parcel &parcel) const override;
+    API_EXPORT bool Marshalling(OHOS::Parcel& parcel) const override;
 
     /**
      * @brief Read from Parcel object.
      */
-    API_EXPORT static DataAbilityPredicates *Unmarshalling(OHOS::Parcel &parcel);
+    API_EXPORT static DataAbilityPredicates* Unmarshalling(OHOS::Parcel& parcel);
 
     /**
      * @brief The initial value of the static variable is false.
@@ -74,8 +74,8 @@ public:
     API_EXPORT static bool result;
 
 private:
-    void MarshallingString(std::string value, OHOS::Parcel &parcel) const;
-    void MarshallingStringList(std::vector<std::string> list, OHOS::Parcel &parcel) const;
+    void MarshallingString(std::string value, OHOS::Parcel& parcel) const;
+    void MarshallingStringList(std::vector<std::string> list, OHOS::Parcel& parcel) const;
 
     bool isRawSelection;
     bool judgeSource;

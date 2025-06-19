@@ -29,11 +29,10 @@ constexpr int32_t AI_TEXT_GAP = 100;
 constexpr int32_t AI_DELAY_TIME = 100;
 constexpr uint32_t SECONDS_TO_MILLISECONDS = 1000;
 
-const std::unordered_map<TextDataDetectType, std::string> TEXT_DETECT_MAP = {
-    { TextDataDetectType::PHONE_NUMBER, "phoneNum" }, { TextDataDetectType::URL, "url" },
-    { TextDataDetectType::EMAIL, "email" }, { TextDataDetectType::ADDRESS, "location" },
-    { TextDataDetectType::DATE_TIME, "datetime" }
-};
+const std::unordered_map<TextDataDetectType, std::string> TEXT_DETECT_MAP = { { TextDataDetectType::PHONE_NUMBER,
+                                                                                  "phoneNum" },
+    { TextDataDetectType::URL, "url" }, { TextDataDetectType::EMAIL, "email" },
+    { TextDataDetectType::ADDRESS, "location" }, { TextDataDetectType::DATE_TIME, "datetime" } };
 const std::unordered_map<std::string, TextDataDetectType> TEXT_DETECT_MAP_REVERSE = {
     { "phoneNum", TextDataDetectType::PHONE_NUMBER }, { "url", TextDataDetectType::URL },
     { "email", TextDataDetectType::EMAIL }, { "location", TextDataDetectType::ADDRESS },
@@ -75,7 +74,7 @@ bool DataDetectorAdapter::ShowAIEntityMenu(const AISpan& aiSpan, const NG::RectF
         // delete the last option: selectText.
         menuOptionAndAction.pop_back();
         if (!isShowCopy) {
-        // delete the last option: copy.
+            // delete the last option: copy.
             menuOptionAndAction.pop_back();
         }
     }
@@ -360,7 +359,8 @@ std::function<void()> DataDetectorAdapter::GetDetectDelayTask(const std::map<int
                 auto aiContent = aiSpanMapIt->second.content;
                 auto wAIContent = StringUtils::ToWstring(aiContent);
                 if (isSameDetectText || aiContent == StringUtils::ToString(wTextForAI.substr(aiSpanMapIt->first,
-                    std::min(static_cast<int32_t>(wAIContent.length()), wTextForAILength - aiSpanMapIt->first)))) {
+                                                         std::min(static_cast<int32_t>(wAIContent.length()),
+                                                             wTextForAILength - aiSpanMapIt->first)))) {
                     dataDetectorAdapter->aiSpanMap_[aiSpanMapIt->first] = aiSpanMapIt->second;
                     hasSame = true;
                 }

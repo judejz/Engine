@@ -19,12 +19,7 @@
 
 namespace OHOS {
 namespace DrmStandard {
-DrmListenerProxy::DrmListenerProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<IDrmListener>(impl)
-{
-}
-DrmListenerProxy::~DrmListenerProxy()
-{
-}
+DrmListenerProxy::DrmListenerProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IDrmListener>(impl) {}
+DrmListenerProxy::~DrmListenerProxy() {}
 } // namespace DrmStandard
 } // namespace OHOS

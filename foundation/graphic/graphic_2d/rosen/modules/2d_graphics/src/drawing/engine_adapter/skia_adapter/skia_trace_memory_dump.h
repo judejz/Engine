@@ -53,8 +53,8 @@ public:
 protected:
     std::shared_ptr<SkiaMemoryTracer> skiaMemoryTrace_;
 };
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS
 
 #endif // SKIA_TRACE_MEMORY_DUMP_H

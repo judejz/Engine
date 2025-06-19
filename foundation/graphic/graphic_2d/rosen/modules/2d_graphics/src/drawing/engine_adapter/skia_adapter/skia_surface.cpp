@@ -55,7 +55,7 @@ SkSurface::BackendHandleAccess ConvertToSkiaBackendAccess(BackendAccess access)
     }
     return SkSurface::BackendHandleAccess::kFlushRead_BackendHandleAccess;
 }
-}
+} // namespace
 
 SkiaSurface::SkiaSurface() {}
 
@@ -92,7 +92,7 @@ SkiaSurface::~SkiaSurface()
 
 bool SkiaSurface::Bind(const Bitmap& bitmap)
 {
-    const auto &skBitmap = bitmap.GetImpl<SkiaBitmap>()->ExportSkiaBitmap();
+    const auto& skBitmap = bitmap.GetImpl<SkiaBitmap>()->ExportSkiaBitmap();
     skSurface_ = SkSurface::MakeRasterDirect(skBitmap.info(), skBitmap.getPixels(), skBitmap.rowBytes());
     if (skSurface_ == nullptr) {
         LOGD("SkiaSurface bind Bitmap failed: skSurface is nullptr");
@@ -165,8 +165,8 @@ bool SkiaSurface::Bind(const FrameBuffer& frameBuffer)
 
     SkSurfaceProps surfaceProps(SURFACE_PROPS_FLAGS, kRGB_H_SkPixelGeometry);
 
-    skSurface_ = SkSurface::MakeFromBackendRenderTarget(skiaContext->GetGrContext().get(),
-        backendRenderTarget, kBottomLeft_GrSurfaceOrigin, colorType, skColorSpace, &surfaceProps);
+    skSurface_ = SkSurface::MakeFromBackendRenderTarget(skiaContext->GetGrContext().get(), backendRenderTarget,
+        kBottomLeft_GrSurfaceOrigin, colorType, skColorSpace, &surfaceProps);
     if (skSurface_ == nullptr) {
         LOGD("SkiaSurface bind FBO failed: skSurface is nullptr");
         return false;
@@ -176,8 +176,8 @@ bool SkiaSurface::Bind(const FrameBuffer& frameBuffer)
 
 #ifdef RS_ENABLE_VK
 std::shared_ptr<Surface> SkiaSurface::MakeFromBackendRenderTarget(GPUContext* gpuContext, const TextureInfo& info,
-    TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
-    void (*deleteVkImage)(void *), void* cleanHelper)
+    TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace, void (*deleteVkImage)(void*),
+    void* cleanHelper)
 {
     if (SystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
         SystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
@@ -203,11 +203,9 @@ std::shared_ptr<Surface> SkiaSurface::MakeFromBackendRenderTarget(GPUContext* gp
         skColorSpace = SkColorSpace::MakeSRGB();
     }
 
-    sk_sp<SkSurface> skSurface =
-        SkSurface::MakeFromBackendRenderTarget(grContext.get(),
-        backendRenderTarget, SkiaTextureInfo::ConvertToGrSurfaceOrigin(origin),
-        SkiaImageInfo::ConvertToSkColorType(colorType),
-        skColorSpace, &surfaceProps, deleteVkImage, cleanHelper);
+    sk_sp<SkSurface> skSurface = SkSurface::MakeFromBackendRenderTarget(grContext.get(), backendRenderTarget,
+        SkiaTextureInfo::ConvertToGrSurfaceOrigin(origin), SkiaImageInfo::ConvertToSkColorType(colorType), skColorSpace,
+        &surfaceProps, deleteVkImage, cleanHelper);
     if (skSurface == nullptr) {
         return nullptr;
     }
@@ -218,8 +216,8 @@ std::shared_ptr<Surface> SkiaSurface::MakeFromBackendRenderTarget(GPUContext* gp
 }
 #endif
 std::shared_ptr<Surface> SkiaSurface::MakeFromBackendTexture(GPUContext* gpuContext, const TextureInfo& info,
-    TextureOrigin origin, int sampleCnt, ColorType colorType,
-    std::shared_ptr<ColorSpace> colorSpace, void (*deleteVkImage)(void *), void* cleanHelper)
+    TextureOrigin origin, int sampleCnt, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
+    void (*deleteVkImage)(void*), void* cleanHelper)
 {
     sk_sp<GrDirectContext> grContext = nullptr;
     if (gpuContext) {
@@ -244,20 +242,18 @@ std::shared_ptr<Surface> SkiaSurface::MakeFromBackendTexture(GPUContext* gpuCont
         GrVkImageInfo image_info;
         SkiaTextureInfo::ConvertToGrBackendTexture(info).getVkImageInfo(&image_info);
         GrBackendTexture backendRenderTarget(info.GetWidth(), info.GetHeight(), image_info);
-        skSurface = SkSurface::MakeFromBackendTexture(grContext.get(),
-            backendRenderTarget, SkiaTextureInfo::ConvertToGrSurfaceOrigin(origin),
-            sampleCnt, SkiaImageInfo::ConvertToSkColorType(colorType),
-            skColorSpace, &surfaceProps, deleteVkImage, cleanHelper);
+        skSurface = SkSurface::MakeFromBackendTexture(grContext.get(), backendRenderTarget,
+            SkiaTextureInfo::ConvertToGrSurfaceOrigin(origin), sampleCnt,
+            SkiaImageInfo::ConvertToSkColorType(colorType), skColorSpace, &surfaceProps, deleteVkImage, cleanHelper);
     }
 #endif
 #ifdef RS_ENABLE_GL
     if (SystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
         SystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
         GrBackendTexture glBackendTexture = SkiaTextureInfo::ConvertToGrBackendTexture(info);
-        skSurface = SkSurface::MakeFromBackendTexture(grContext.get(),
-            glBackendTexture, SkiaTextureInfo::ConvertToGrSurfaceOrigin(origin),
-            sampleCnt, SkiaImageInfo::ConvertToSkColorType(colorType),
-            skColorSpace, &surfaceProps, deleteVkImage, cleanHelper);
+        skSurface = SkSurface::MakeFromBackendTexture(grContext.get(), glBackendTexture,
+            SkiaTextureInfo::ConvertToGrSurfaceOrigin(origin), sampleCnt,
+            SkiaImageInfo::ConvertToSkColorType(colorType), skColorSpace, &surfaceProps, deleteVkImage, cleanHelper);
     }
 #endif
     if (skSurface == nullptr) {
@@ -269,8 +265,8 @@ std::shared_ptr<Surface> SkiaSurface::MakeFromBackendTexture(GPUContext* gpuCont
     return surface;
 }
 
-std::shared_ptr<Surface> SkiaSurface::MakeRenderTarget(GPUContext* gpuContext,
-    bool budgeted, const ImageInfo& imageInfo)
+std::shared_ptr<Surface> SkiaSurface::MakeRenderTarget(
+    GPUContext* gpuContext, bool budgeted, const ImageInfo& imageInfo)
 {
     sk_sp<GrDirectContext> grContext = nullptr;
     if (gpuContext) {
@@ -441,7 +437,7 @@ void SkiaSurface::FlushAndSubmit(bool syncCpu)
     skSurface_->flushAndSubmit(syncCpu);
 }
 
-void SkiaSurface::Flush(FlushInfo *drawingflushInfo)
+void SkiaSurface::Flush(FlushInfo* drawingflushInfo)
 {
     if (skSurface_ == nullptr) {
         LOGD("skSurface is nullptr");
@@ -455,8 +451,9 @@ void SkiaSurface::Flush(FlushInfo *drawingflushInfo)
         flushInfo.fFinishedContext = static_cast<GrGpuFinishedContext>(drawingflushInfo->finishedContext);
         flushInfo.fSubmittedProc = drawingflushInfo->submittedProc;
         flushInfo.fSubmittedContext = static_cast<GrGpuSubmittedContext>(drawingflushInfo->submittedContext);
-        skSurface_->flush(drawingflushInfo->backendSurfaceAccess == false ?
-            SkSurface::BackendSurfaceAccess::kNoAccess : SkSurface::BackendSurfaceAccess::kPresent, flushInfo);
+        skSurface_->flush(drawingflushInfo->backendSurfaceAccess == false ? SkSurface::BackendSurfaceAccess::kNoAccess
+                                                                          : SkSurface::BackendSurfaceAccess::kPresent,
+            flushInfo);
         return;
     }
     skSurface_->flush();
@@ -490,8 +487,8 @@ void SkiaSurface::SetDrawingArea(const std::vector<RectI>& rects)
         return;
     }
     std::vector<SkIRect> skIRects;
-    for (auto &rect : rects) {
-        SkIRect skIRect = {rect.GetLeft(), rect.GetTop(), rect.GetRight(), rect.GetBottom()};
+    for (auto& rect : rects) {
+        SkIRect skIRect = { rect.GetLeft(), rect.GetTop(), rect.GetRight(), rect.GetBottom() };
         skIRects.push_back(skIRect);
     }
     skSurface_->setDrawingArea(skIRects);

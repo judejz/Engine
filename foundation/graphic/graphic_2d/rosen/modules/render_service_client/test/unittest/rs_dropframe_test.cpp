@@ -70,13 +70,13 @@ void RSDropframeTest::TearDown()
 }
 
 /*
-* Function: GetGlobalRootRenderNode
-* Type: Function
-* Rank: Important(nodeId2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetGlobalRootRenderNode
-*                  2. check IsOnTheTree
-*/
+ * Function: GetGlobalRootRenderNode
+ * Type: Function
+ * Rank: Important(nodeId2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetGlobalRootRenderNode
+ *                  2. check IsOnTheTree
+ */
 HWTEST_F(RSDropframeTest, GetGlobalRootRenderNode, Function | SmallTest | Level2)
 {
     // call GetGlobalRootRenderNode
@@ -88,13 +88,13 @@ HWTEST_F(RSDropframeTest, GetGlobalRootRenderNode, Function | SmallTest | Level2
 }
 
 /*
-* Function: AddChild001
-* Type: Function
-* Rank: Important(nodeId2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AddChild
-*                  2. check IsOnTheTree
-*/
+ * Function: AddChild001
+ * Type: Function
+ * Rank: Important(nodeId2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AddChild
+ *                  2. check IsOnTheTree
+ */
 HWTEST_F(RSDropframeTest, AddChild001, Function | SmallTest | Level2)
 {
     // call AddChild
@@ -108,33 +108,33 @@ HWTEST_F(RSDropframeTest, AddChild001, Function | SmallTest | Level2)
 }
 
 /*
-* Function: AddChild002
-* Type: Function
-* Rank: Important(nodeId2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AddChild
-*                  2. check IsOnTheTree
-*/
+ * Function: AddChild002
+ * Type: Function
+ * Rank: Important(nodeId2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AddChild
+ *                  2. check IsOnTheTree
+ */
 HWTEST_F(RSDropframeTest, AddChild002, Function | SmallTest | Level2)
 {
     // call AddChild
     auto parent = context->GetMutableNodeMap().GetRenderNode<RSBaseRenderNode>(nodeId1);
     auto child = context->GetMutableNodeMap().GetRenderNode<RSBaseRenderNode>(nodeId2);
     parent->AddChild(child, -1);
-    
+
     // check IsOnTheTree
     bool isOnTheTree = child->IsOnTheTree();
     EXPECT_EQ(isOnTheTree, false);
 }
 
 /*
-* Function: RemoveChild
-* Type: Function
-* Rank: Important(nodeId2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RemoveChild
-*                  2. check IsOnTheTree
-*/
+ * Function: RemoveChild
+ * Type: Function
+ * Rank: Important(nodeId2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RemoveChild
+ *                  2. check IsOnTheTree
+ */
 HWTEST_F(RSDropframeTest, RemoveChild, Function | SmallTest | Level2)
 {
     // build render tree
@@ -155,13 +155,13 @@ HWTEST_F(RSDropframeTest, RemoveChild, Function | SmallTest | Level2)
 }
 
 /*
-* Function: RemoveFromTree
-* Type: Function
-* Rank: Important(nodeId2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RemoveFromTree
-*                  2. check IsOnTheTree
-*/
+ * Function: RemoveFromTree
+ * Type: Function
+ * Rank: Important(nodeId2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RemoveFromTree
+ *                  2. check IsOnTheTree
+ */
 HWTEST_F(RSDropframeTest, RemoveFromTree, Function | SmallTest | Level2)
 {
     // build render tree
@@ -170,7 +170,7 @@ HWTEST_F(RSDropframeTest, RemoveFromTree, Function | SmallTest | Level2)
     auto child2 = context->GetMutableNodeMap().GetRenderNode<RSBaseRenderNode>(nodeId2);
     child1->AddChild(child2, -1);
     rootNode->AddChild(child1, -1);
-    
+
     // call RemoveFromTree
     child1->RemoveFromTree();
 
@@ -182,13 +182,13 @@ HWTEST_F(RSDropframeTest, RemoveFromTree, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ClearChildren
-* Type: Function
-* Rank: Important(nodeId2)
-* EnvConditions: N/A
-* CaseDescription: 1. call ClearChildren
-*                  2. check IsOnTheTree
-*/
+ * Function: ClearChildren
+ * Type: Function
+ * Rank: Important(nodeId2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ClearChildren
+ *                  2. check IsOnTheTree
+ */
 HWTEST_F(RSDropframeTest, ClearChildren, Function | SmallTest | Level2)
 {
     // build render tree
@@ -197,7 +197,7 @@ HWTEST_F(RSDropframeTest, ClearChildren, Function | SmallTest | Level2)
     auto child2 = context->GetMutableNodeMap().GetRenderNode<RSBaseRenderNode>(nodeId2);
     rootNode->AddChild(child1, -1);
     rootNode->AddChild(child2, -1);
-    
+
     // call ClearChildren
     rootNode->ClearChildren();
 

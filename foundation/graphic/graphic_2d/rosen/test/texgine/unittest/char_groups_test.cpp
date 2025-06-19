@@ -24,12 +24,14 @@
 using namespace testing;
 using namespace testing::ext;
 
-#define INVALID_CGS(...) \
-    {.object = invalid1Cgs_, ##__VA_ARGS__, .exception = ExceptionType::ERROR_STATUS}, \
-    {.object = invalid2Cgs_, ##__VA_ARGS__, .exception = ExceptionType::ERROR_STATUS}, \
-    {.object = invalid3Cgs_, ##__VA_ARGS__, .exception = ExceptionType::ERROR_STATUS}, \
-    {.object = invalid4Cgs_, ##__VA_ARGS__, .exception = ExceptionType::ERROR_STATUS}, \
-    {.object = invalid5Cgs_, ##__VA_ARGS__, .exception = ExceptionType::ERROR_STATUS}
+#define INVALID_CGS(...)                                                                     \
+    { .object = invalid1Cgs_, ##__VA_ARGS__, .exception = ExceptionType::ERROR_STATUS },     \
+        { .object = invalid2Cgs_, ##__VA_ARGS__, .exception = ExceptionType::ERROR_STATUS }, \
+        { .object = invalid3Cgs_, ##__VA_ARGS__, .exception = ExceptionType::ERROR_STATUS }, \
+        { .object = invalid4Cgs_, ##__VA_ARGS__, .exception = ExceptionType::ERROR_STATUS }, \
+    {                                                                                        \
+        .object = invalid5Cgs_, ##__VA_ARGS__, .exception = ExceptionType::ERROR_STATUS      \
+    }
 
 namespace OHOS {
 namespace Rosen {
@@ -39,14 +41,14 @@ public:
     static void SetUpTestCase()
     {
         // {0x013B, 13.664} is {codepoint, advanceX}
-        normalCgs_.PushBack({.chars = TextConverter::ToUTF16("m"), .glyphs = {{0x013B, 13.664}}});
-        normalCgs_.PushBack({.chars = TextConverter::ToUTF16("o"), .glyphs = {{0x0145, 9.456}}});
-        normalCgs_.PushBack({.chars = TextConverter::ToUTF16("s"), .glyphs = {{0x0166, 7.28}}});
-        normalCgs_.PushBack({.chars = TextConverter::ToUTF16("t"), .glyphs = {{0x016E, 5.88}}});
-        glyphsCgs_.PushBack({.chars = TextConverter::ToUTF16("most"),
-            .glyphs = {{0x013B, 13.664}, {0x0145, 9.456}, {0x0166, 7.28}, {0x016E, 5.88}}});
+        normalCgs_.PushBack({ .chars = TextConverter::ToUTF16("m"), .glyphs = { { 0x013B, 13.664 } } });
+        normalCgs_.PushBack({ .chars = TextConverter::ToUTF16("o"), .glyphs = { { 0x0145, 9.456 } } });
+        normalCgs_.PushBack({ .chars = TextConverter::ToUTF16("s"), .glyphs = { { 0x0166, 7.28 } } });
+        normalCgs_.PushBack({ .chars = TextConverter::ToUTF16("t"), .glyphs = { { 0x016E, 5.88 } } });
+        glyphsCgs_.PushBack({ .chars = TextConverter::ToUTF16("most"),
+            .glyphs = { { 0x013B, 13.664 }, { 0x0145, 9.456 }, { 0x0166, 7.28 }, { 0x016E, 5.88 } } });
         normalSubCgs1_ = normalCgs_.GetSub(0, 1);
-        normalSubCgs2_ = normalCgs_.GetSub(1, 2);   // 1, 2 means getting the range of sub chargrops {start, end}
+        normalSubCgs2_ = normalCgs_.GetSub(1, 2); // 1, 2 means getting the range of sub chargrops {start, end}
     }
 
     static inline CharGroups normalCgs_ = CharGroups::CreateEmpty();
@@ -56,17 +58,17 @@ public:
     static inline CharGroups normalSubCgs1_;
     static inline CharGroups normalSubCgs2_;
     // {6, 2} is chargrops range {start, end}
-    static inline CharGroups invalid1Cgs_ = CharGroups::CreateWithInvalidRange({6, 2});
-    static inline CharGroups invalid2Cgs_ = CharGroups::CreateWithInvalidRange({-1, 1});
-    static inline CharGroups invalid3Cgs_ = CharGroups::CreateWithInvalidRange({-4, -1});
-    static inline CharGroups invalid4Cgs_ = CharGroups::CreateWithInvalidRange({2, 5});
-    static inline CharGroups invalid5Cgs_ = CharGroups::CreateWithInvalidRange({0x7ffffffe, 0x7fffffff});
-    static inline CharGroup  cg_ = {.chars = TextConverter::ToUTF16("n"), .glyphs = {{0x013C, 13.664}}};
+    static inline CharGroups invalid1Cgs_ = CharGroups::CreateWithInvalidRange({ 6, 2 });
+    static inline CharGroups invalid2Cgs_ = CharGroups::CreateWithInvalidRange({ -1, 1 });
+    static inline CharGroups invalid3Cgs_ = CharGroups::CreateWithInvalidRange({ -4, -1 });
+    static inline CharGroups invalid4Cgs_ = CharGroups::CreateWithInvalidRange({ 2, 5 });
+    static inline CharGroups invalid5Cgs_ = CharGroups::CreateWithInvalidRange({ 0x7ffffffe, 0x7fffffff });
+    static inline CharGroup cg_ = { .chars = TextConverter::ToUTF16("n"), .glyphs = { { 0x013C, 13.664 } } };
 };
 
 auto GetObjectRangeChecker(int t1, int t2)
 {
-    return [t1, t2](CharGroups &&ret) {
+    return [t1, t2](CharGroups&& ret) {
         ASSERT_EQ(t1, ret.GetRange().start);
         ASSERT_EQ(t2, ret.GetRange().end);
     };
@@ -86,13 +88,14 @@ auto GetIndexRangeChecker(int t1, int t2)
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST0(CharGroups, GetNumberOfGlyph, {
-    {.object = defaultCgs_,  .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    // 0u, 4u: check the return value
-    {.object = emptyCgs_,    .checkFunc = GetResultChecker(0u)},
-    {.object = normalCgs_,   .checkFunc = GetResultChecker(4u)},
-    {.object = glyphsCgs_,   .checkFunc = GetResultChecker(4u)},
-});
+DEFINE_PARAM_TEST0(CharGroups, GetNumberOfGlyph,
+    {
+        { .object = defaultCgs_, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        // 0u, 4u: check the return value
+        { .object = emptyCgs_, .checkFunc = GetResultChecker(0u) },
+        { .object = normalCgs_, .checkFunc = GetResultChecker(4u) },
+        { .object = glyphsCgs_, .checkFunc = GetResultChecker(4u) },
+    });
 
 /**
  * @tc.name: GetNumberOfCharGroup
@@ -100,12 +103,13 @@ DEFINE_PARAM_TEST0(CharGroups, GetNumberOfGlyph, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST0(CharGroups, GetNumberOfCharGroup, {
-    {.object = defaultCgs_,  .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = emptyCgs_,    .checkFunc = GetResultChecker(0u)},
-    {.object = normalCgs_,   .checkFunc = GetResultChecker(4u)},
-    {.object = glyphsCgs_,   .checkFunc = GetResultChecker(1u)},
-});
+DEFINE_PARAM_TEST0(CharGroups, GetNumberOfCharGroup,
+    {
+        { .object = defaultCgs_, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = emptyCgs_, .checkFunc = GetResultChecker(0u) },
+        { .object = normalCgs_, .checkFunc = GetResultChecker(4u) },
+        { .object = glyphsCgs_, .checkFunc = GetResultChecker(1u) },
+    });
 
 /**
  * @tc.name: GetRange
@@ -113,18 +117,19 @@ DEFINE_PARAM_TEST0(CharGroups, GetNumberOfCharGroup, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST0(CharGroups, GetRange, {
-    // (6, 2) check the IndexRange
-    {.object = invalid1Cgs_, .checkFunc = GetIndexRangeChecker(6, 2)},
-    {.object = invalid2Cgs_, .checkFunc = GetIndexRangeChecker(-1, 1)},
-    {.object = invalid3Cgs_, .checkFunc = GetIndexRangeChecker(-4, -1)},
-    {.object = invalid4Cgs_, .checkFunc = GetIndexRangeChecker(2, 5)},
-    {.object = invalid5Cgs_, .checkFunc = GetIndexRangeChecker(0x7ffffffe, 0x7fffffff)},
-    {.object = defaultCgs_,  .checkFunc = GetIndexRangeChecker(0, 0)},
-    {.object = emptyCgs_,    .checkFunc = GetIndexRangeChecker(0, 0)},
-    {.object = normalCgs_,   .checkFunc = GetIndexRangeChecker(0, 4)},
-    {.object = glyphsCgs_,   .checkFunc = GetIndexRangeChecker(0, 1)},
-});
+DEFINE_PARAM_TEST0(CharGroups, GetRange,
+    {
+        // (6, 2) check the IndexRange
+        { .object = invalid1Cgs_, .checkFunc = GetIndexRangeChecker(6, 2) },
+        { .object = invalid2Cgs_, .checkFunc = GetIndexRangeChecker(-1, 1) },
+        { .object = invalid3Cgs_, .checkFunc = GetIndexRangeChecker(-4, -1) },
+        { .object = invalid4Cgs_, .checkFunc = GetIndexRangeChecker(2, 5) },
+        { .object = invalid5Cgs_, .checkFunc = GetIndexRangeChecker(0x7ffffffe, 0x7fffffff) },
+        { .object = defaultCgs_, .checkFunc = GetIndexRangeChecker(0, 0) },
+        { .object = emptyCgs_, .checkFunc = GetIndexRangeChecker(0, 0) },
+        { .object = normalCgs_, .checkFunc = GetIndexRangeChecker(0, 4) },
+        { .object = glyphsCgs_, .checkFunc = GetIndexRangeChecker(0, 1) },
+    });
 
 /**
  * @tc.name: GetBack
@@ -132,16 +137,13 @@ DEFINE_PARAM_TEST0(CharGroups, GetRange, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST0(CharGroups, GetBack, {
-    {.object = defaultCgs_,  .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = emptyCgs_,    .exception = ExceptionType::OUT_OF_RANGE},
-    {.object = normalCgs_,   .checkFunc = [](CharGroup cg) {
-        ASSERT_EQ(TextConverter::ToStr(cg.chars), "t");
-    }},
-    {.object = glyphsCgs_,   .checkFunc = [](CharGroup cg) {
-        ASSERT_EQ(TextConverter::ToStr(cg.chars), "most");
-    }},
-});
+DEFINE_PARAM_TEST0(CharGroups, GetBack,
+    {
+        { .object = defaultCgs_, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = emptyCgs_, .exception = ExceptionType::OUT_OF_RANGE },
+        { .object = normalCgs_, .checkFunc = [](CharGroup cg) { ASSERT_EQ(TextConverter::ToStr(cg.chars), "t"); } },
+        { .object = glyphsCgs_, .checkFunc = [](CharGroup cg) { ASSERT_EQ(TextConverter::ToStr(cg.chars), "most"); } },
+    });
 
 /**
  * @tc.name: GetSize
@@ -149,12 +151,13 @@ DEFINE_PARAM_TEST0(CharGroups, GetBack, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST0(CharGroups, GetSize, {
-    {.object = defaultCgs_,  .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = emptyCgs_,    .checkFunc = GetResultChecker(0u)},
-    {.object = normalCgs_,   .checkFunc = GetResultChecker(4u)},
-    {.object = glyphsCgs_,   .checkFunc = GetResultChecker(1u)},
-});
+DEFINE_PARAM_TEST0(CharGroups, GetSize,
+    {
+        { .object = defaultCgs_, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = emptyCgs_, .checkFunc = GetResultChecker(0u) },
+        { .object = normalCgs_, .checkFunc = GetResultChecker(4u) },
+        { .object = glyphsCgs_, .checkFunc = GetResultChecker(1u) },
+    });
 
 /**
  * @tc.name: IsValid
@@ -162,12 +165,13 @@ DEFINE_PARAM_TEST0(CharGroups, GetSize, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST0(CharGroups, IsValid, {
-    {.object = defaultCgs_,  .checkFunc = GetResultChecker(false)},
-    {.object = emptyCgs_,    .checkFunc = GetResultChecker(true)},
-    {.object = normalCgs_,   .checkFunc = GetResultChecker(true)},
-    {.object = glyphsCgs_,   .checkFunc = GetResultChecker(true)},
-});
+DEFINE_PARAM_TEST0(CharGroups, IsValid,
+    {
+        { .object = defaultCgs_, .checkFunc = GetResultChecker(false) },
+        { .object = emptyCgs_, .checkFunc = GetResultChecker(true) },
+        { .object = normalCgs_, .checkFunc = GetResultChecker(true) },
+        { .object = glyphsCgs_, .checkFunc = GetResultChecker(true) },
+    });
 
 /**
  * @tc.name: IsSameCharGroups
@@ -175,13 +179,14 @@ DEFINE_PARAM_TEST0(CharGroups, IsValid, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST1(CharGroups, IsSameCharGroups, CharGroups, {
-    {.object = normalCgs_,     .arg1 = emptyCgs_,      .checkFunc = GetResultChecker(false)},
-    {.object = normalCgs_,     .arg1 = defaultCgs_,    .checkFunc = GetResultChecker(false)},
-    {.object = normalCgs_,     .arg1 = normalSubCgs1_, .checkFunc = GetResultChecker(true)},
-    {.object = normalCgs_,     .arg1 = normalSubCgs2_, .checkFunc = GetResultChecker(true)},
-    {.object = normalSubCgs1_, .arg1 = normalSubCgs2_, .checkFunc = GetResultChecker(true)},
-});
+DEFINE_PARAM_TEST1(CharGroups, IsSameCharGroups, CharGroups,
+    {
+        { .object = normalCgs_, .arg1 = emptyCgs_, .checkFunc = GetResultChecker(false) },
+        { .object = normalCgs_, .arg1 = defaultCgs_, .checkFunc = GetResultChecker(false) },
+        { .object = normalCgs_, .arg1 = normalSubCgs1_, .checkFunc = GetResultChecker(true) },
+        { .object = normalCgs_, .arg1 = normalSubCgs2_, .checkFunc = GetResultChecker(true) },
+        { .object = normalSubCgs1_, .arg1 = normalSubCgs2_, .checkFunc = GetResultChecker(true) },
+    });
 
 /**
  * @tc.name: IsIntersect
@@ -189,14 +194,15 @@ DEFINE_PARAM_TEST1(CharGroups, IsSameCharGroups, CharGroups, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST1(CharGroups, IsIntersect, CharGroups, {
-    {.object = emptyCgs_,      .arg1 = invalid3Cgs_,   .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = defaultCgs_,    .arg1 = defaultCgs_,    .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = normalSubCgs1_, .arg1 = normalSubCgs2_, .checkFunc = GetResultChecker(false)},
-    {.object = normalCgs_,     .arg1 = normalSubCgs1_, .checkFunc = GetResultChecker(true)},
-    {.object = normalCgs_,     .arg1 = normalSubCgs2_, .checkFunc = GetResultChecker(true)},
-    {.object = normalCgs_,     .arg1 = glyphsCgs_,     .checkFunc = GetResultChecker(false)},
-});
+DEFINE_PARAM_TEST1(CharGroups, IsIntersect, CharGroups,
+    {
+        { .object = emptyCgs_, .arg1 = invalid3Cgs_, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = defaultCgs_, .arg1 = defaultCgs_, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = normalSubCgs1_, .arg1 = normalSubCgs2_, .checkFunc = GetResultChecker(false) },
+        { .object = normalCgs_, .arg1 = normalSubCgs1_, .checkFunc = GetResultChecker(true) },
+        { .object = normalCgs_, .arg1 = normalSubCgs2_, .checkFunc = GetResultChecker(true) },
+        { .object = normalCgs_, .arg1 = glyphsCgs_, .checkFunc = GetResultChecker(false) },
+    });
 
 /**
  * @tc.name: GetSplit
@@ -204,21 +210,28 @@ DEFINE_PARAM_TEST1(CharGroups, IsIntersect, CharGroups, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST1(CharGroups, GetSplit, int, {
-    // arg1 is parameters of GetSplit
-    {.object = normalCgs_,   .arg1 = -1, .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = defaultCgs_,  .arg1 = 1,  .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = normalCgs_,   .arg1 = 0,  .exception = ExceptionType::OUT_OF_RANGE},
-    {.object = normalCgs_,   .arg1 = 4,  .exception = ExceptionType::OUT_OF_RANGE},
-    {.object = normalCgs_,   .arg1 = 1,  .checkFunc = [](CharGroupsPair ret) {
-        ASSERT_EQ(ret[0].GetRange().end, 1);
-        ASSERT_EQ(ret[1].GetRange().start, 1);
-    }},
-    {.object = normalCgs_,   .arg1 = 3,  .checkFunc = [](CharGroupsPair ret) {
-        ASSERT_EQ(ret[0].GetRange().end, 3);
-        ASSERT_EQ(ret[1].GetRange().start, 3);
-    }},
-});
+DEFINE_PARAM_TEST1(CharGroups, GetSplit, int,
+    {
+        // arg1 is parameters of GetSplit
+        { .object = normalCgs_, .arg1 = -1, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = defaultCgs_, .arg1 = 1, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = normalCgs_, .arg1 = 0, .exception = ExceptionType::OUT_OF_RANGE },
+        { .object = normalCgs_, .arg1 = 4, .exception = ExceptionType::OUT_OF_RANGE },
+        { .object = normalCgs_,
+            .arg1 = 1,
+            .checkFunc =
+                [](CharGroupsPair ret) {
+                    ASSERT_EQ(ret[0].GetRange().end, 1);
+                    ASSERT_EQ(ret[1].GetRange().start, 1);
+                } },
+        { .object = normalCgs_,
+            .arg1 = 3,
+            .checkFunc =
+                [](CharGroupsPair ret) {
+                    ASSERT_EQ(ret[0].GetRange().end, 3);
+                    ASSERT_EQ(ret[1].GetRange().start, 3);
+                } },
+    });
 
 /**
  * @tc.name: GetSplitAll
@@ -226,20 +239,27 @@ DEFINE_PARAM_TEST1(CharGroups, GetSplit, int, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST1(CharGroups, GetSplitAll, int, {
-    // arg1 is parameters of GetSplitAll
-    {.object = defaultCgs_,  .arg1 = 1, .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = normalCgs_,   .arg1 = 0, .exception = ExceptionType::OUT_OF_RANGE},
-    {.object = normalCgs_,   .arg1 = 4, .exception = ExceptionType::OUT_OF_RANGE},
-    {.object = normalCgs_,   .arg1 = 1, .checkFunc = [](CharGroupsPair ret) {
-        ASSERT_EQ(ret[0].GetRange().end, 1);
-        ASSERT_EQ(ret[1].GetRange().start, 1);
-    }},
-    {.object = normalCgs_,   .arg1 = 3, .checkFunc = [](CharGroupsPair ret) {
-        ASSERT_EQ(ret[0].GetRange().end, 3);
-        ASSERT_EQ(ret[1].GetRange().start, 3);
-    }},
-});
+DEFINE_PARAM_TEST1(CharGroups, GetSplitAll, int,
+    {
+        // arg1 is parameters of GetSplitAll
+        { .object = defaultCgs_, .arg1 = 1, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = normalCgs_, .arg1 = 0, .exception = ExceptionType::OUT_OF_RANGE },
+        { .object = normalCgs_, .arg1 = 4, .exception = ExceptionType::OUT_OF_RANGE },
+        { .object = normalCgs_,
+            .arg1 = 1,
+            .checkFunc =
+                [](CharGroupsPair ret) {
+                    ASSERT_EQ(ret[0].GetRange().end, 1);
+                    ASSERT_EQ(ret[1].GetRange().start, 1);
+                } },
+        { .object = normalCgs_,
+            .arg1 = 3,
+            .checkFunc =
+                [](CharGroupsPair ret) {
+                    ASSERT_EQ(ret[0].GetRange().end, 3);
+                    ASSERT_EQ(ret[1].GetRange().start, 3);
+                } },
+    });
 
 /**
  * @tc.name: GetSub
@@ -247,16 +267,17 @@ DEFINE_PARAM_TEST1(CharGroups, GetSplitAll, int, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST2(CharGroups, GetSub, int, int, {
-    // arg1 and arg2 are parameters of GetSub, arg1 is start, arg2 is end
-    {.object = normalCgs_,     .arg1 = -1, .arg2 = 2, .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = normalCgs_,     .arg1 = 2,  .arg2 = 1, .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = normalSubCgs2_, .arg1 = -1, .arg2 = 1, .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = normalCgs_,     .arg1 = 2,  .arg2 = 6, .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = normalCgs_,     .arg1 = 0,  .arg2 = 0, .checkFunc = GetObjectRangeChecker(0, 0)},
-    {.object = normalCgs_,     .arg1 = 1,  .arg2 = 2, .checkFunc = GetObjectRangeChecker(1, 2)},
-    {.object = normalCgs_,     .arg1 = 4,  .arg2 = 4, .checkFunc = GetObjectRangeChecker(4, 4)},
-});
+DEFINE_PARAM_TEST2(CharGroups, GetSub, int, int,
+    {
+        // arg1 and arg2 are parameters of GetSub, arg1 is start, arg2 is end
+        { .object = normalCgs_, .arg1 = -1, .arg2 = 2, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = normalCgs_, .arg1 = 2, .arg2 = 1, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = normalSubCgs2_, .arg1 = -1, .arg2 = 1, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = normalCgs_, .arg1 = 2, .arg2 = 6, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = normalCgs_, .arg1 = 0, .arg2 = 0, .checkFunc = GetObjectRangeChecker(0, 0) },
+        { .object = normalCgs_, .arg1 = 1, .arg2 = 2, .checkFunc = GetObjectRangeChecker(1, 2) },
+        { .object = normalCgs_, .arg1 = 4, .arg2 = 4, .checkFunc = GetObjectRangeChecker(4, 4) },
+    });
 
 /**
  * @tc.name: GetSubAll
@@ -264,16 +285,17 @@ DEFINE_PARAM_TEST2(CharGroups, GetSub, int, int, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST2(CharGroups, GetSubAll, int, int, {
-    // arg1 and arg2 are parameters of GetSubAll, arg1 is start, arg2 is end
-    {.object = defaultCgs_,  .arg1 = 0,  .arg2 = 0, .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = normalCgs_,   .arg1 = -1, .arg2 = 2, .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = normalCgs_,   .arg1 = 2,  .arg2 = 1, .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = normalCgs_,   .arg1 = 1,  .arg2 = 9, .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = normalCgs_,   .arg1 = 0,  .arg2 = 0, .checkFunc = GetObjectRangeChecker(0, 0)},
-    {.object = normalCgs_,   .arg1 = 0,  .arg2 = 4, .checkFunc = GetObjectRangeChecker(0, 4)},
-    {.object = normalCgs_,   .arg1 = 2,  .arg2 = 3, .checkFunc = GetObjectRangeChecker(2, 3)},
-});
+DEFINE_PARAM_TEST2(CharGroups, GetSubAll, int, int,
+    {
+        // arg1 and arg2 are parameters of GetSubAll, arg1 is start, arg2 is end
+        { .object = defaultCgs_, .arg1 = 0, .arg2 = 0, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = normalCgs_, .arg1 = -1, .arg2 = 2, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = normalCgs_, .arg1 = 2, .arg2 = 1, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = normalCgs_, .arg1 = 1, .arg2 = 9, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = normalCgs_, .arg1 = 0, .arg2 = 0, .checkFunc = GetObjectRangeChecker(0, 0) },
+        { .object = normalCgs_, .arg1 = 0, .arg2 = 4, .checkFunc = GetObjectRangeChecker(0, 4) },
+        { .object = normalCgs_, .arg1 = 2, .arg2 = 3, .checkFunc = GetObjectRangeChecker(2, 3) },
+    });
 
 /**
  * @tc.name: GetSubFromU16RangeAll
@@ -281,20 +303,21 @@ DEFINE_PARAM_TEST2(CharGroups, GetSubAll, int, int, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST2(CharGroups, GetSubFromU16RangeAll, int, int, {
-    // arg1 and arg2 are parameters of GetSubFromU16RangeAll, arg1 is start, arg2 is end
-    {.object = defaultCgs_,  .arg1 = 1,  .arg2 = 2,  .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = normalCgs_,   .arg1 = -1, .arg2 = 2,  .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = normalCgs_,   .arg1 = 2,  .arg2 = 1,  .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = normalCgs_,   .arg1 = 10, .arg2 = 20, .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = normalCgs_,   .arg1 = 0,  .arg2 = 0,  .checkFunc = GetObjectRangeChecker(0, 0)},
-    {.object = normalCgs_,   .arg1 = 1,  .arg2 = 2,  .checkFunc = GetObjectRangeChecker(1, 2)},
-    {.object = normalCgs_,   .arg1 = 4,  .arg2 = 4,  .checkFunc = GetObjectRangeChecker(4, 4)},
-    {.object = glyphsCgs_,   .arg1 = 0,  .arg2 = 1,  .checkFunc = GetObjectRangeChecker(0, 1)},
-    {.object = glyphsCgs_,   .arg1 = 0,  .arg2 = 2,  .checkFunc = GetObjectRangeChecker(0, 1)},
-    {.object = glyphsCgs_,   .arg1 = 0,  .arg2 = 3,  .checkFunc = GetObjectRangeChecker(0, 1)},
-    {.object = glyphsCgs_,   .arg1 = 0,  .arg2 = 4,  .checkFunc = GetObjectRangeChecker(0, 1)},
-});
+DEFINE_PARAM_TEST2(CharGroups, GetSubFromU16RangeAll, int, int,
+    {
+        // arg1 and arg2 are parameters of GetSubFromU16RangeAll, arg1 is start, arg2 is end
+        { .object = defaultCgs_, .arg1 = 1, .arg2 = 2, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = normalCgs_, .arg1 = -1, .arg2 = 2, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = normalCgs_, .arg1 = 2, .arg2 = 1, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = normalCgs_, .arg1 = 10, .arg2 = 20, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = normalCgs_, .arg1 = 0, .arg2 = 0, .checkFunc = GetObjectRangeChecker(0, 0) },
+        { .object = normalCgs_, .arg1 = 1, .arg2 = 2, .checkFunc = GetObjectRangeChecker(1, 2) },
+        { .object = normalCgs_, .arg1 = 4, .arg2 = 4, .checkFunc = GetObjectRangeChecker(4, 4) },
+        { .object = glyphsCgs_, .arg1 = 0, .arg2 = 1, .checkFunc = GetObjectRangeChecker(0, 1) },
+        { .object = glyphsCgs_, .arg1 = 0, .arg2 = 2, .checkFunc = GetObjectRangeChecker(0, 1) },
+        { .object = glyphsCgs_, .arg1 = 0, .arg2 = 3, .checkFunc = GetObjectRangeChecker(0, 1) },
+        { .object = glyphsCgs_, .arg1 = 0, .arg2 = 4, .checkFunc = GetObjectRangeChecker(0, 1) },
+    });
 
 /**
  * @tc.name: GetIntersect
@@ -302,14 +325,15 @@ DEFINE_PARAM_TEST2(CharGroups, GetSubFromU16RangeAll, int, int, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST1(CharGroups, GetIntersect, CharGroups, {
-    {.object = normalCgs_,     .arg1 = invalid1Cgs_,   .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = defaultCgs_,    .arg1 = normalCgs_,     .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = normalCgs_,     .arg1 = defaultCgs_,    .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = normalSubCgs1_, .arg1 = normalSubCgs2_, .exception = ExceptionType::CUSTOM},
-    {.object = normalCgs_,     .arg1 = normalSubCgs1_, .checkFunc = GetObjectRangeChecker(0, 1)},
-    {.object = normalCgs_,     .arg1 = normalSubCgs2_, .checkFunc = GetObjectRangeChecker(1, 2)},
-});
+DEFINE_PARAM_TEST1(CharGroups, GetIntersect, CharGroups,
+    {
+        { .object = normalCgs_, .arg1 = invalid1Cgs_, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = defaultCgs_, .arg1 = normalCgs_, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = normalCgs_, .arg1 = defaultCgs_, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = normalSubCgs1_, .arg1 = normalSubCgs2_, .exception = ExceptionType::CUSTOM },
+        { .object = normalCgs_, .arg1 = normalSubCgs1_, .checkFunc = GetObjectRangeChecker(0, 1) },
+        { .object = normalCgs_, .arg1 = normalSubCgs2_, .checkFunc = GetObjectRangeChecker(1, 2) },
+    });
 
 /**
  * @tc.name: Get
@@ -317,17 +341,16 @@ DEFINE_PARAM_TEST1(CharGroups, GetIntersect, CharGroups, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST1(CharGroups, Get, int32_t, {
-    {.object = normalSubCgs2_, .arg1 = -1, .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = normalSubCgs1_, .arg1 = 0,
-     .checkFunc = [](struct CharGroup ret) {
-         ASSERT_EQ(TextConverter::ToStr(ret.chars), "m");
-    }},
-    {.object = normalSubCgs2_, .arg1 = 0,
-     .checkFunc = [](struct CharGroup ret) {
-         ASSERT_EQ(TextConverter::ToStr(ret.chars), "o");
-    }},
-});
+DEFINE_PARAM_TEST1(CharGroups, Get, int32_t,
+    {
+        { .object = normalSubCgs2_, .arg1 = -1, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = normalSubCgs1_,
+            .arg1 = 0,
+            .checkFunc = [](struct CharGroup ret) { ASSERT_EQ(TextConverter::ToStr(ret.chars), "m"); } },
+        { .object = normalSubCgs2_,
+            .arg1 = 0,
+            .checkFunc = [](struct CharGroup ret) { ASSERT_EQ(TextConverter::ToStr(ret.chars), "o"); } },
+    });
 
 /**
  * @tc.name: GetAll
@@ -335,19 +358,18 @@ DEFINE_PARAM_TEST1(CharGroups, Get, int32_t, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST1(CharGroups, GetAll, int32_t, {
-    {.object = defaultCgs_,    .arg1 = 0,  .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = normalCgs_,     .arg1 = -1, .exception = ExceptionType::OUT_OF_RANGE},
-    {.object = normalCgs_,     .arg1 = 4,  .exception = ExceptionType::OUT_OF_RANGE},
-    {.object = normalCgs_,     .arg1 = 0,
-     .checkFunc = [](struct CharGroup ret) {
-         ASSERT_EQ(TextConverter::ToStr(ret.chars), "m");
-    }},
-    {.object = normalSubCgs2_, .arg1 = 0,
-     .checkFunc = [](struct CharGroup ret) {
-         ASSERT_EQ(TextConverter::ToStr(ret.chars), "m");
-    }},
-});
+DEFINE_PARAM_TEST1(CharGroups, GetAll, int32_t,
+    {
+        { .object = defaultCgs_, .arg1 = 0, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = normalCgs_, .arg1 = -1, .exception = ExceptionType::OUT_OF_RANGE },
+        { .object = normalCgs_, .arg1 = 4, .exception = ExceptionType::OUT_OF_RANGE },
+        { .object = normalCgs_,
+            .arg1 = 0,
+            .checkFunc = [](struct CharGroup ret) { ASSERT_EQ(TextConverter::ToStr(ret.chars), "m"); } },
+        { .object = normalSubCgs2_,
+            .arg1 = 0,
+            .checkFunc = [](struct CharGroup ret) { ASSERT_EQ(TextConverter::ToStr(ret.chars), "m"); } },
+    });
 
 /**
  * @tc.name: ToUTF16
@@ -355,15 +377,16 @@ DEFINE_PARAM_TEST1(CharGroups, GetAll, int32_t, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST0(CharGroups, ToUTF16, {
-    {.object = defaultCgs_,    .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    // 0 is the return size
-    {.object = emptyCgs_,      .checkFunc = GetVecSizeChecker<uint16_t>(0)},
-    {.object = normalCgs_,     .checkFunc = GetVecSizeChecker<uint16_t>(4)},
-    {.object = normalSubCgs1_, .checkFunc = GetVecSizeChecker<uint16_t>(1)},
-    {.object = normalSubCgs2_, .checkFunc = GetVecSizeChecker<uint16_t>(1)},
-    {.object = glyphsCgs_,     .checkFunc = GetVecSizeChecker<uint16_t>(4)},
-});
+DEFINE_PARAM_TEST0(CharGroups, ToUTF16,
+    {
+        { .object = defaultCgs_, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        // 0 is the return size
+        { .object = emptyCgs_, .checkFunc = GetVecSizeChecker<uint16_t>(0) },
+        { .object = normalCgs_, .checkFunc = GetVecSizeChecker<uint16_t>(4) },
+        { .object = normalSubCgs1_, .checkFunc = GetVecSizeChecker<uint16_t>(1) },
+        { .object = normalSubCgs2_, .checkFunc = GetVecSizeChecker<uint16_t>(1) },
+        { .object = glyphsCgs_, .checkFunc = GetVecSizeChecker<uint16_t>(4) },
+    });
 
 /**
  * @tc.name: ToUTF16All
@@ -371,14 +394,15 @@ DEFINE_PARAM_TEST0(CharGroups, ToUTF16, {
  * @tc.type:FUNC
  * @tc.require: issueI6TIIF
  */
-DEFINE_PARAM_TEST0(CharGroups, ToUTF16All, {
-    {.object = defaultCgs_,    .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = emptyCgs_,      .checkFunc = GetVecSizeChecker<uint16_t>(0)},
-    {.object = normalCgs_,     .checkFunc = GetVecSizeChecker<uint16_t>(4)},
-    {.object = normalSubCgs1_, .checkFunc = GetVecSizeChecker<uint16_t>(4)},
-    {.object = normalSubCgs2_, .checkFunc = GetVecSizeChecker<uint16_t>(4)},
-    {.object = glyphsCgs_,     .checkFunc = GetVecSizeChecker<uint16_t>(4)},
-});
+DEFINE_PARAM_TEST0(CharGroups, ToUTF16All,
+    {
+        { .object = defaultCgs_, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = emptyCgs_, .checkFunc = GetVecSizeChecker<uint16_t>(0) },
+        { .object = normalCgs_, .checkFunc = GetVecSizeChecker<uint16_t>(4) },
+        { .object = normalSubCgs1_, .checkFunc = GetVecSizeChecker<uint16_t>(4) },
+        { .object = normalSubCgs2_, .checkFunc = GetVecSizeChecker<uint16_t>(4) },
+        { .object = glyphsCgs_, .checkFunc = GetVecSizeChecker<uint16_t>(4) },
+    });
 
 /**
  * @tc.name: begin
@@ -386,15 +410,15 @@ DEFINE_PARAM_TEST0(CharGroups, ToUTF16All, {
  * @tc.type:FUNC
  * @tc.require: issueI6XQ27
  */
-DEFINE_PARAM_TEST0(CharGroups, begin, {
-    {.object = defaultCgs_,  .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = emptyCgs_,    .checkFunc = [&](std::vector<struct CharGroup>::iterator ret) {
-        ASSERT_EQ(ret, emptyCgs_.end());
-    }},
-    {.object = normalCgs_,   .checkFunc = [](std::vector<struct CharGroup>::iterator ret) {
-        ASSERT_EQ(TextConverter::ToStr(ret->chars), "m");
-    }},
-});
+DEFINE_PARAM_TEST0(CharGroups, begin,
+    {
+        { .object = defaultCgs_, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = emptyCgs_,
+            .checkFunc = [&](std::vector<struct CharGroup>::iterator ret) { ASSERT_EQ(ret, emptyCgs_.end()); } },
+        { .object = normalCgs_,
+            .checkFunc =
+                [](std::vector<struct CharGroup>::iterator ret) { ASSERT_EQ(TextConverter::ToStr(ret->chars), "m"); } },
+    });
 
 /**
  * @tc.name: end
@@ -402,19 +426,21 @@ DEFINE_PARAM_TEST0(CharGroups, begin, {
  * @tc.type:FUNC
  * @tc.require: issueI6XQ27
  */
-DEFINE_PARAM_TEST0(CharGroups, end, {
-    {.object = defaultCgs_,  .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = emptyCgs_,    .checkFunc = [](std::vector<struct CharGroup>::iterator ret) {
-        ASSERT_EQ(ret, emptyCgs_.begin());
-    }},
-    {.object = normalCgs_,   .checkFunc = [](std::vector<struct CharGroup>::iterator ret) {
-        ASSERT_EQ(TextConverter::ToStr((ret - 1)->chars), "t");
-    }},
-});
+DEFINE_PARAM_TEST0(CharGroups, end,
+    {
+        { .object = defaultCgs_, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = emptyCgs_,
+            .checkFunc = [](std::vector<struct CharGroup>::iterator ret) { ASSERT_EQ(ret, emptyCgs_.begin()); } },
+        { .object = normalCgs_,
+            .checkFunc =
+                [](std::vector<struct CharGroup>::iterator ret) {
+                    ASSERT_EQ(TextConverter::ToStr((ret - 1)->chars), "t");
+                } },
+    });
 
-auto GetCharGroupsEqualChecker(const CharGroups &cgs)
+auto GetCharGroupsEqualChecker(const CharGroups& cgs)
 {
-    return [cgs](CharGroups &&obj) {
+    return [cgs](CharGroups&& obj) {
         ASSERT_FALSE(obj.IsSameCharGroups(cgs));
         ASSERT_EQ(obj.GetRange().start, cgs.GetRange().start);
         ASSERT_EQ(obj.GetRange().end, cgs.GetRange().end);
@@ -427,14 +453,15 @@ auto GetCharGroupsEqualChecker(const CharGroups &cgs)
  * @tc.type:FUNC
  * @tc.require: issueI6XQ27
  */
-DEFINE_PARAM_TEST0(CharGroups, Clone, {
-    {.object = defaultCgs_,    .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = emptyCgs_,      .checkFunc = GetCharGroupsEqualChecker(emptyCgs_)},
-    {.object = normalCgs_,     .checkFunc = GetCharGroupsEqualChecker(normalCgs_)},
-    {.object = normalSubCgs1_, .checkFunc = GetCharGroupsEqualChecker(normalSubCgs1_)},
-    {.object = normalSubCgs2_, .checkFunc = GetCharGroupsEqualChecker(normalSubCgs2_)},
-    {.object = glyphsCgs_,     .checkFunc = GetCharGroupsEqualChecker(glyphsCgs_)},
-});
+DEFINE_PARAM_TEST0(CharGroups, Clone,
+    {
+        { .object = defaultCgs_, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = emptyCgs_, .checkFunc = GetCharGroupsEqualChecker(emptyCgs_) },
+        { .object = normalCgs_, .checkFunc = GetCharGroupsEqualChecker(normalCgs_) },
+        { .object = normalSubCgs1_, .checkFunc = GetCharGroupsEqualChecker(normalSubCgs1_) },
+        { .object = normalSubCgs2_, .checkFunc = GetCharGroupsEqualChecker(normalSubCgs2_) },
+        { .object = glyphsCgs_, .checkFunc = GetCharGroupsEqualChecker(glyphsCgs_) },
+    });
 
 /**
  * @tc.name: Merge
@@ -442,14 +469,15 @@ DEFINE_PARAM_TEST0(CharGroups, Clone, {
  * @tc.type:FUNC
  * @tc.require: issueI6XQ27
  */
-DEFINE_VOID_PARAM_TEST1(CharGroups, Merge, CharGroups, {
-    {.object = defaultCgs_,    .arg1 = normalSubCgs1_, .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = normalSubCgs1_, .arg1 = defaultCgs_,    .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = normalSubCgs1_, .arg1 = invalid1Cgs_,   .exception = ExceptionType::INVALID_ARGUMENT},
-    {.object = normalSubCgs1_, .arg1 = normalSubCgs2_, .checkFunc = [](CharGroups &arg1, CharGroups &obj) {
-        ASSERT_EQ(obj.GetRange().end, 2);
-    }},
-});
+DEFINE_VOID_PARAM_TEST1(CharGroups, Merge, CharGroups,
+    {
+        { .object = defaultCgs_, .arg1 = normalSubCgs1_, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = normalSubCgs1_, .arg1 = defaultCgs_, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = normalSubCgs1_, .arg1 = invalid1Cgs_, .exception = ExceptionType::INVALID_ARGUMENT },
+        { .object = normalSubCgs1_,
+            .arg1 = normalSubCgs2_,
+            .checkFunc = [](CharGroups& arg1, CharGroups& obj) { ASSERT_EQ(obj.GetRange().end, 2); } },
+    });
 
 /**
  * @tc.name: PushBack
@@ -457,23 +485,33 @@ DEFINE_VOID_PARAM_TEST1(CharGroups, Merge, CharGroups, {
  * @tc.type:FUNC
  * @tc.require: issueI6XQ27
  */
-DEFINE_VOID_PARAM_TEST1(CharGroups, PushBack, CharGroup, {
-    {.object = defaultCgs_,            .arg1 = cg_, .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = emptyCgs_.Clone(),      .arg1 = cg_, .checkFunc = [](CharGroup &arg1, CharGroups &obj) {
-        ASSERT_EQ(obj.GetSize(), 1);
-        ASSERT_EQ(TextConverter::ToStr(obj.GetAll(0).chars), "n");
-    }},
-    {.object = normalCgs_.Clone(),     .arg1 = cg_, .checkFunc = [](CharGroup &arg1, CharGroups &obj) {
-        ASSERT_EQ(obj.GetSize(), 5);
-        ASSERT_EQ(TextConverter::ToStr(obj.GetAll(4).chars), "n");
-    }},
-    {.object = normalSubCgs1_.Clone(), .arg1 = cg_, .exception = ExceptionType::CUSTOM},
-    {.object = normalSubCgs2_.Clone(), .arg1 = cg_, .exception = ExceptionType::CUSTOM},
-    {.object = glyphsCgs_.Clone(),     .arg1 = cg_, .checkFunc = [](CharGroup &arg1, CharGroups &obj) {
-        ASSERT_EQ(obj.GetSize(), 2);
-        ASSERT_EQ(TextConverter::ToStr(obj.GetAll(1).chars), "n");
-    }},
-});
+DEFINE_VOID_PARAM_TEST1(CharGroups, PushBack, CharGroup,
+    {
+        { .object = defaultCgs_, .arg1 = cg_, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = emptyCgs_.Clone(),
+            .arg1 = cg_,
+            .checkFunc =
+                [](CharGroup& arg1, CharGroups& obj) {
+                    ASSERT_EQ(obj.GetSize(), 1);
+                    ASSERT_EQ(TextConverter::ToStr(obj.GetAll(0).chars), "n");
+                } },
+        { .object = normalCgs_.Clone(),
+            .arg1 = cg_,
+            .checkFunc =
+                [](CharGroup& arg1, CharGroups& obj) {
+                    ASSERT_EQ(obj.GetSize(), 5);
+                    ASSERT_EQ(TextConverter::ToStr(obj.GetAll(4).chars), "n");
+                } },
+        { .object = normalSubCgs1_.Clone(), .arg1 = cg_, .exception = ExceptionType::CUSTOM },
+        { .object = normalSubCgs2_.Clone(), .arg1 = cg_, .exception = ExceptionType::CUSTOM },
+        { .object = glyphsCgs_.Clone(),
+            .arg1 = cg_,
+            .checkFunc =
+                [](CharGroup& arg1, CharGroups& obj) {
+                    ASSERT_EQ(obj.GetSize(), 2);
+                    ASSERT_EQ(TextConverter::ToStr(obj.GetAll(1).chars), "n");
+                } },
+    });
 
 /**
  * @tc.name: ReverseAll
@@ -481,19 +519,21 @@ DEFINE_VOID_PARAM_TEST1(CharGroups, PushBack, CharGroup, {
  * @tc.type:FUNC
  * @tc.require: issueI6XQ27
  */
-DEFINE_VOID_PARAM_TEST0(CharGroups, ReverseAll, {
-    {.object = defaultCgs_,            .exception = ExceptionType::INVALID_CHAR_GROUPS},
-    {.object = emptyCgs_.Clone(),      .checkFunc = [](CharGroups &obj) {}},
-    {.object = normalCgs_.Clone(),     .checkFunc = [](CharGroups &obj) {
-        ASSERT_EQ(TextConverter::ToStr((obj.begin())->chars), "t");
-        ASSERT_EQ(TextConverter::ToStr((obj.end() - 1)->chars), "m");
-    }},
-    {.object = normalSubCgs1_.Clone(), .exception = ExceptionType::CUSTOM},
-    {.object = normalSubCgs2_.Clone(), .exception = ExceptionType::CUSTOM},
-    {.object = glyphsCgs_.Clone(),     .checkFunc = [](CharGroups &obj) {
-        ASSERT_EQ(TextConverter::ToStr((obj.begin())->chars), "most");
-    }},
-});
+DEFINE_VOID_PARAM_TEST0(CharGroups, ReverseAll,
+    {
+        { .object = defaultCgs_, .exception = ExceptionType::INVALID_CHAR_GROUPS },
+        { .object = emptyCgs_.Clone(), .checkFunc = [](CharGroups& obj) {} },
+        { .object = normalCgs_.Clone(),
+            .checkFunc =
+                [](CharGroups& obj) {
+                    ASSERT_EQ(TextConverter::ToStr((obj.begin())->chars), "t");
+                    ASSERT_EQ(TextConverter::ToStr((obj.end() - 1)->chars), "m");
+                } },
+        { .object = normalSubCgs1_.Clone(), .exception = ExceptionType::CUSTOM },
+        { .object = normalSubCgs2_.Clone(), .exception = ExceptionType::CUSTOM },
+        { .object = glyphsCgs_.Clone(),
+            .checkFunc = [](CharGroups& obj) { ASSERT_EQ(TextConverter::ToStr((obj.begin())->chars), "most"); } },
+    });
 } // namespace TextEngine
 } // namespace Rosen
 } // namespace OHOS

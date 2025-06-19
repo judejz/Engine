@@ -42,8 +42,8 @@ struct Sample {
 class StartCodeDetector {
 public:
     static std::shared_ptr<StartCodeDetector> Create(CodeType type);
-    size_t SetSource(const std::string &path);  // return sample cnt
-    size_t SetSource(const uint8_t* pStart, size_t bufSize);  // return sample cnt
+    size_t SetSource(const std::string& path);               // return sample cnt
+    size_t SetSource(const uint8_t* pStart, size_t bufSize); // return sample cnt
     bool SeekTo(size_t sampleIdx);
     std::optional<Sample> PeekNextSample();
     void MoveToNext();
@@ -59,24 +59,27 @@ private:
         uint8_t nalType;
         std::vector<uint8_t> vividSei;
     };
-    void SaveVivid(NALUInfo& nal, const uint8_t *pStart);
+    void SaveVivid(NALUInfo& nal, const uint8_t* pStart);
     void BuildSampleList();
-    static size_t GetFileSizeInBytes(std::ifstream &ifs);
+    static size_t GetFileSizeInBytes(std::ifstream& ifs);
 
     virtual uint8_t GetNalType(uint8_t firstByte, uint8_t secondByte) = 0;
     virtual bool IsPPS(uint8_t nalType) = 0;
     virtual bool IsVCL(uint8_t nalType) = 0;
     virtual bool IsIDR(uint8_t nalType) = 0;
-    virtual bool IsPrefixSEI(uint8_t nalType) { return false; }
+    virtual bool IsPrefixSEI(uint8_t nalType)
+    {
+        return false;
+    }
 
-    static constexpr uint8_t START_CODE[] = {0, 0, 1};
+    static constexpr uint8_t START_CODE[] = { 0, 0, 1 };
     static constexpr size_t START_CODE_LEN = sizeof(START_CODE);
 
     std::list<NALUInfo> nals_;
     std::vector<Sample> samples_;
     std::list<size_t> csdIdxList_;
     std::list<size_t> idrIdxList_;
-    std::optional<size_t> waitingCsd_;  // if user seek previously, the csd sample will be stored here
+    std::optional<size_t> waitingCsd_; // if user seek previously, the csd sample will be stored here
     size_t nextSampleIdx_ = 0;
 };
 

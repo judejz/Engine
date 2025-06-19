@@ -56,12 +56,7 @@ struct InputEvent {
  * Click events on devices
  * such as mouse and keyboard
  */
-enum PressEvent {
-    EVENT_RELEASE = 0,
-    EVENT_PRESS = 1,
-    LONG_PRESS = 2,
-    TOUCH_PAD_PRESS = 15
-};
+enum PressEvent { EVENT_RELEASE = 0, EVENT_PRESS = 1, LONG_PRESS = 2, TOUCH_PAD_PRESS = 15 };
 
 struct DeviceInformation {
     bool status;
@@ -82,5 +77,5 @@ struct InputEventArray {
     std::vector<InjectEvent> events;
 };
 
-typedef std::function<int32_t (const InputEvent& inputEvent)> WriteDeviceFun;
+typedef std::function<int32_t(const InputEvent& inputEvent)> WriteDeviceFun;
 #endif // MSG_HEAD_H

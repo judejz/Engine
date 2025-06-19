@@ -106,8 +106,8 @@ int32_t InteractionImpl::UpdatePreviewStyle(const OHOS::Ace::PreviewStyle& previ
     return -1;
 }
 
-int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(const OHOS::Ace::PreviewStyle& previewStyle,
-    const OHOS::Ace::PreviewAnimation& animation)
+int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(
+    const OHOS::Ace::PreviewStyle& previewStyle, const OHOS::Ace::PreviewAnimation& animation)
 {
     return -1;
 }
@@ -136,7 +136,7 @@ int32_t InteractionImpl::StopDrag(DragDropRet result)
         taskExecutor->PostTask(task, TaskExecutor::TaskType::UI, "KeelsInteractionImplStopDrag");
     };
     OHOS::Ace::DragNotifyMsg msg { 0, 0, InteractionManager::GetInstance()->GetDragTargetPid(),
-            TranslateDragResult(dragDropResult.result), TranslateDragBehavior(dragDropResult.dragBehavior) };
+        TranslateDragResult(dragDropResult.result), TranslateDragBehavior(dragDropResult.dragBehavior) };
     if (callback_) {
         callback_(msg);
     }

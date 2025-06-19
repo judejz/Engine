@@ -140,8 +140,7 @@ void NavDestinationGroupNode::ToJsonValue(std::unique_ptr<JsonValue>& json, cons
         json->PutExtAttr("title", title.c_str(), filter);
         json->PutExtAttr("subtitle", subtitle.c_str(), filter);
     }
-    json->PutExtAttr("mode", mode_ == NavDestinationMode::DIALOG
-        ? "NavDestinationMode::DIALOG"
-        : "NavDestinationMode::STANDARD", filter);
+    json->PutExtAttr("mode",
+        mode_ == NavDestinationMode::DIALOG ? "NavDestinationMode::DIALOG" : "NavDestinationMode::STANDARD", filter);
 }
 } // namespace OHOS::Ace::NG

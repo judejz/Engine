@@ -33,10 +33,10 @@ public:
 
 class HDecoderCallback : public MediaCodecCallback {
 public:
-    explicit HDecoderCallback(std::shared_ptr<HDecoderSignal>& obj):signal_(obj) {}
+    explicit HDecoderCallback(std::shared_ptr<HDecoderSignal>& obj) : signal_(obj) {}
     ~HDecoderCallback() override = default;
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
+    void OnOutputFormatChanged(const Format& format) override;
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
 
@@ -74,10 +74,11 @@ public:
 
     class Listener : public IBufferConsumerListener {
     public:
-        explicit Listener(HDecoderUserCallingUnitTest *test) : mTest(test) {}
+        explicit Listener(HDecoderUserCallingUnitTest* test) : mTest(test) {}
         void OnBufferAvailable() override;
+
     private:
-        HDecoderUserCallingUnitTest *mTest;
+        HDecoderUserCallingUnitTest* mTest;
     };
 
     sptr<Surface> CreateOutputSurface();

@@ -59,8 +59,8 @@ HWTEST_F(ImageCreatorTest, SaveSTP001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageCreatorTest: SaveSTP001 start";
     ImageCreator creat;
-    uint32_t *buffer = nullptr;
-    uint8_t *tempBuffer = nullptr;
+    uint32_t* buffer = nullptr;
+    uint8_t* tempBuffer = nullptr;
     uint32_t bufferSize = 1;
     InitializationOptions initializationOpts;
     int32_t savesp = creat.SaveSTP(buffer, tempBuffer, bufferSize, initializationOpts);
@@ -77,8 +77,8 @@ HWTEST_F(ImageCreatorTest, SaveSTP002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageCreatorTest: SaveSTP002 start";
     ImageCreator creat;
-    uint32_t *buffer = nullptr;
-    uint8_t *tempBuffer = nullptr;
+    uint32_t* buffer = nullptr;
+    uint8_t* tempBuffer = nullptr;
     uint32_t bufferSize = 0;
     InitializationOptions initializationOpts;
     std::unique_ptr<PixelMap> pixelMap = PixelMap::Create(buffer, bufferSize, initializationOpts);
@@ -249,7 +249,7 @@ HWTEST_F(ImageCreatorTest, SaveSTP003, TestSize.Level3)
     ASSERT_NE(pixelMap.get(), nullptr);
 
     int64_t bufferSize = 2 * 1024 * 1024;
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
 
     ImagePacker imagePacker;
     PackOption option;

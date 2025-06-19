@@ -21,8 +21,8 @@
 namespace OHOS {
 namespace MediaAVCodec {
 namespace Sample {
-bool SampleInfoChecker(const SampleInfo &sampleInfo);
-} // Sample
-} // MediaAVCodec
-} // OHOS
+bool SampleInfoChecker(const SampleInfo& sampleInfo);
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_ARG_CHECKER_H

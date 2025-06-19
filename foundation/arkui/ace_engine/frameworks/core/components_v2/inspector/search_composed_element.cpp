@@ -34,10 +34,8 @@ void SearchComposedElement::Dump(void)
 {
     InspectorComposedElement::Dump();
     DumpLog::GetInstance().AddDesc(std::string("search_composed_element"));
-    DumpLog::GetInstance().AddDesc(
-        std::string("icon: ").append(GetIcon()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("searchButton: ").append(GetSearchButton()));
+    DumpLog::GetInstance().AddDesc(std::string("icon: ").append(GetIcon()));
+    DumpLog::GetInstance().AddDesc(std::string("searchButton: ").append(GetSearchButton()));
 }
 
 std::unique_ptr<OHOS::Ace::JsonValue> SearchComposedElement::ToJsonObject() const

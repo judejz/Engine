@@ -30,9 +30,12 @@ public:
     AcePointerDataPacket& operator=(const AcePointerDataPacket&) = delete;
 
     void SetPointerData(size_t i, const AcePointerData& data);
-    const std::vector<uint8_t>& data() const { return data_; }
+    const std::vector<uint8_t>& data() const
+    {
+        return data_;
+    }
 
- private:
+private:
     std::vector<uint8_t> data_;
 };
 } // namespace OHOS::Ace::Platform

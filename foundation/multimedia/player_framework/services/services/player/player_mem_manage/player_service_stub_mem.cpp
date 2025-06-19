@@ -24,7 +24,7 @@
 #include "mem_mgr_client.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerServiceStubMem"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerServiceStubMem" };
 }
 
 namespace OHOS {
@@ -42,12 +42,12 @@ sptr<PlayerServiceStub> PlayerServiceStubMem::Create()
     MEDIA_LOGD("System available memory:%{public}d, total memory:%{public}d", availableMemory, totalMemory);
     if (isMemInfoAvailable && availableMemory <= totalMemory / ONE_HUNDRED * PER_INSTANCE_NEED_MEMORY_PERCENT &&
         availableMemory <= INSTANCE_NEED_MEMORY_LOW) {
-        MEDIA_LOGE("System available memory:%{public}d is less than total memory:%{public}d",
-            availableMemory, totalMemory);
+        MEDIA_LOGE(
+            "System available memory:%{public}d is less than total memory:%{public}d", availableMemory, totalMemory);
         return nullptr;
     }
 
-    sptr<PlayerServiceStubMem> playerStubMem = new(std::nothrow) PlayerServiceStubMem();
+    sptr<PlayerServiceStubMem> playerStubMem = new (std::nothrow) PlayerServiceStubMem();
     CHECK_AND_RETURN_RET_LOG(playerStubMem != nullptr, nullptr, "failed to new PlayerServiceStubMem");
 
     int32_t ret = playerStubMem->Init();

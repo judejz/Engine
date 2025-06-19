@@ -24,7 +24,6 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_canvas_node.h"
 
-
 namespace OHOS {
 namespace Rosen {
 struct RSDrawingContext {
@@ -96,14 +95,14 @@ protected:
             transactionProxy->AddCommand(command, node->IsRenderServiceNode());
         }
     }
+
 private:
     bool lastDrawCmdListEmpty_ = false;
 };
 
 class RS_EXPORT RSGeometryTransModifier : public RSExtendedModifier {
 public:
-    RSGeometryTransModifier() : RSExtendedModifier(RSModifierType::GEOMETRYTRANS)
-    {}
+    RSGeometryTransModifier() : RSExtendedModifier(RSModifierType::GEOMETRYTRANS) {}
     virtual ~RSGeometryTransModifier() = default;
 
     RSModifierType GetModifierType() const override
@@ -154,8 +153,7 @@ protected:
 
 class RSC_EXPORT RSTransitionModifier : public RSExtendedModifier {
 public:
-    RSTransitionModifier() : RSExtendedModifier(RSModifierType::TRANSITION)
-    {}
+    RSTransitionModifier() : RSExtendedModifier(RSModifierType::TRANSITION) {}
 
     RSModifierType GetModifierType() const override
     {
@@ -169,8 +167,7 @@ public:
 
 class RSC_EXPORT RSBackgroundStyleModifier : public RSExtendedModifier {
 public:
-    RSBackgroundStyleModifier() : RSExtendedModifier(RSModifierType::BACKGROUND_STYLE)
-    {}
+    RSBackgroundStyleModifier() : RSExtendedModifier(RSModifierType::BACKGROUND_STYLE) {}
 
     RSModifierType GetModifierType() const override
     {
@@ -180,8 +177,7 @@ public:
 
 class RSC_EXPORT RSContentStyleModifier : public RSExtendedModifier {
 public:
-    RSContentStyleModifier() : RSExtendedModifier(RSModifierType::CONTENT_STYLE)
-    {}
+    RSContentStyleModifier() : RSExtendedModifier(RSModifierType::CONTENT_STYLE) {}
 
     RSModifierType GetModifierType() const override
     {
@@ -191,8 +187,7 @@ public:
 
 class RSC_EXPORT RSForegroundStyleModifier : public RSExtendedModifier {
 public:
-    RSForegroundStyleModifier() : RSExtendedModifier(RSModifierType::FOREGROUND_STYLE)
-    {}
+    RSForegroundStyleModifier() : RSExtendedModifier(RSModifierType::FOREGROUND_STYLE) {}
 
     RSModifierType GetModifierType() const override
     {
@@ -202,8 +197,7 @@ public:
 
 class RSC_EXPORT RSOverlayStyleModifier : public RSExtendedModifier {
 public:
-    RSOverlayStyleModifier() : RSExtendedModifier(RSModifierType::OVERLAY_STYLE)
-    {}
+    RSOverlayStyleModifier() : RSExtendedModifier(RSModifierType::OVERLAY_STYLE) {}
 
     RSModifierType GetModifierType() const override
     {
@@ -213,8 +207,7 @@ public:
 
 class RSC_EXPORT RSNodeModifier : public RSExtendedModifier {
 public:
-    RSNodeModifier() : RSExtendedModifier(RSModifierType::NODE_MODIFIER)
-    {}
+    RSNodeModifier() : RSExtendedModifier(RSModifierType::NODE_MODIFIER) {}
 
     RSModifierType GetModifierType() const override
     {

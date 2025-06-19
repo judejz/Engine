@@ -26,18 +26,17 @@
 #include "native_avmagic.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "NativeAudioEncoder"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "NativeAudioEncoder" };
 constexpr uint32_t MAX_LENGTH = 255;
-}
+} // namespace
 
 using namespace OHOS::MediaAVCodec;
 class NativeAudioEncoderCallback;
 
 struct AudioEncoderObject : public OH_AVCodec {
-    explicit AudioEncoderObject(const std::shared_ptr<AVCodecAudioEncoder> &encoder)
+    explicit AudioEncoderObject(const std::shared_ptr<AVCodecAudioEncoder>& encoder)
         : OH_AVCodec(AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER), audioEncoder_(encoder)
-    {
-    }
+    {}
     ~AudioEncoderObject() = default;
 
     const std::shared_ptr<AVCodecAudioEncoder> audioEncoder_;
@@ -52,10 +51,9 @@ struct AudioEncoderObject : public OH_AVCodec {
 
 class NativeAudioEncoderCallback : public AVCodecCallback {
 public:
-    NativeAudioEncoderCallback(OH_AVCodec *codec, struct OH_AVCodecAsyncCallback cb, void *userData)
+    NativeAudioEncoderCallback(OH_AVCodec* codec, struct OH_AVCodecAsyncCallback cb, void* userData)
         : codec_(codec), callback_(cb), userData_(userData)
-    {
-    }
+    {}
     virtual ~NativeAudioEncoderCallback() = default;
 
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override
@@ -68,13 +66,13 @@ public:
         }
     }
 
-    void OnOutputFormatChanged(const Format &format) override
+    void OnOutputFormatChanged(const Format& format) override
     {
         std::unique_lock<std::shared_mutex> lock(mutex_);
         if (codec_ != nullptr && callback_.onStreamChanged != nullptr) {
             OHOS::sptr<OH_AVFormat> object = new (std::nothrow) OH_AVFormat(format);
             // The object lifecycle is controlled by the current function stack
-            callback_.onStreamChanged(codec_, reinterpret_cast<OH_AVFormat *>(object.GetRefPtr()), userData_);
+            callback_.onStreamChanged(codec_, reinterpret_cast<OH_AVFormat*>(object.GetRefPtr()), userData_);
         }
     }
 
@@ -82,7 +80,7 @@ public:
     {
         std::shared_lock<std::shared_mutex> lock(mutex_);
         if (codec_ != nullptr && callback_.onNeedInputData != nullptr) {
-            struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec_);
+            struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec_);
             CHECK_AND_RETURN_LOG(audioEncObj->audioEncoder_ != nullptr, "audioEncoder_ is nullptr!");
             if (audioEncObj->isFlushing_.load() || audioEncObj->isFlushed_.load() || audioEncObj->isStop_.load() ||
                 audioEncObj->isEOS_.load()) {
@@ -90,26 +88,28 @@ public:
                 return;
             }
 
-            OH_AVMemory *data = GetInputData(codec_, index, buffer);
+            OH_AVMemory* data = GetInputData(codec_, index, buffer);
             callback_.onNeedInputData(codec_, index, data, userData_);
         }
     }
 
-    void OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                 std::shared_ptr<AVSharedMemory> buffer) override
+    void OnOutputBufferAvailable(
+        uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer) override
     {
         std::shared_lock<std::shared_mutex> lock(mutex_);
         if (codec_ != nullptr && callback_.onNeedOutputData != nullptr) {
-            struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec_);
+            struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec_);
             CHECK_AND_RETURN_LOG(audioEncObj->audioEncoder_ != nullptr, "audioEncoder_ is nullptr!");
             if (audioEncObj->isFlushing_.load() || audioEncObj->isFlushed_.load() || audioEncObj->isStop_.load()) {
                 AVCODEC_LOGD("At flush or stop, ignore");
                 return;
             }
-            struct OH_AVCodecBufferAttr bufferAttr { info.presentationTimeUs, info.size, info.offset, flag };
+            struct OH_AVCodecBufferAttr bufferAttr {
+                info.presentationTimeUs, info.size, info.offset, flag
+            };
             bufferAttr.flags = flag;
             // The bufferInfo lifecycle is controlled by the current function stack
-            OH_AVMemory *data = GetOutputData(codec_, index, buffer);
+            OH_AVMemory* data = GetOutputData(codec_, index, buffer);
             callback_.onNeedOutputData(codec_, index, data, &bufferAttr, userData_);
         }
     }
@@ -121,20 +121,20 @@ public:
     }
 
 private:
-    OH_AVMemory *GetInputData(struct OH_AVCodec *codec, uint32_t index, std::shared_ptr<AVSharedMemory> memory)
+    OH_AVMemory* GetInputData(struct OH_AVCodec* codec, uint32_t index, std::shared_ptr<AVSharedMemory> memory)
     {
         CHECK_AND_RETURN_RET_LOG(codec != nullptr, nullptr, "input codec is nullptr!");
         CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, nullptr, "magic error!");
 
-        struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec);
+        struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec);
         CHECK_AND_RETURN_RET_LOG(audioEncObj->audioEncoder_ != nullptr, nullptr, "audioEncoder_ is nullptr!");
         CHECK_AND_RETURN_RET_LOG(memory != nullptr, nullptr, "get input buffer is nullptr!");
 
         {
             std::shared_lock<std::shared_mutex> lock(audioEncObj->memoryObjListMutex_);
-            for (auto &memoryObj : audioEncObj->memoryObjList_) {
+            for (auto& memoryObj : audioEncObj->memoryObjList_) {
                 if (memoryObj->IsEqualMemory(memory)) {
-                    return reinterpret_cast<OH_AVMemory *>(memoryObj.GetRefPtr());
+                    return reinterpret_cast<OH_AVMemory*>(memoryObj.GetRefPtr());
                 }
             }
         }
@@ -144,23 +144,23 @@ private:
 
         std::lock_guard<std::shared_mutex> lock(audioEncObj->memoryObjListMutex_);
         audioEncObj->memoryObjList_.push_back(object);
-        return reinterpret_cast<OH_AVMemory *>(object.GetRefPtr());
+        return reinterpret_cast<OH_AVMemory*>(object.GetRefPtr());
     }
 
-    OH_AVMemory *GetOutputData(struct OH_AVCodec *codec, uint32_t index, std::shared_ptr<AVSharedMemory> memory)
+    OH_AVMemory* GetOutputData(struct OH_AVCodec* codec, uint32_t index, std::shared_ptr<AVSharedMemory> memory)
     {
         CHECK_AND_RETURN_RET_LOG(codec != nullptr, nullptr, "input codec is nullptr!");
         CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, nullptr, "magic error!");
 
-        struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec);
+        struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec);
         CHECK_AND_RETURN_RET_LOG(audioEncObj->audioEncoder_ != nullptr, nullptr, "audioEncoder_ is nullptr!");
         CHECK_AND_RETURN_RET_LOG(memory != nullptr, nullptr, "get output buffer is nullptr!");
 
         {
             std::shared_lock<std::shared_mutex> lock(audioEncObj->memoryObjListMutex_);
-            for (auto &memoryObj : audioEncObj->memoryObjList_) {
+            for (auto& memoryObj : audioEncObj->memoryObjList_) {
                 if (memoryObj->IsEqualMemory(memory)) {
-                    return reinterpret_cast<OH_AVMemory *>(memoryObj.GetRefPtr());
+                    return reinterpret_cast<OH_AVMemory*>(memoryObj.GetRefPtr());
                 }
             }
         }
@@ -170,12 +170,12 @@ private:
 
         std::lock_guard<std::shared_mutex> lock(audioEncObj->memoryObjListMutex_);
         audioEncObj->memoryObjList_.push_back(object);
-        return reinterpret_cast<OH_AVMemory *>(object.GetRefPtr());
+        return reinterpret_cast<OH_AVMemory*>(object.GetRefPtr());
     }
 
-    struct OH_AVCodec *codec_;
+    struct OH_AVCodec* codec_;
     struct OH_AVCodecAsyncCallback callback_;
-    void *userData_;
+    void* userData_;
     std::shared_mutex mutex_;
 };
 
@@ -185,7 +185,7 @@ namespace MediaAVCodec {
 extern "C" {
 #endif
 
-struct OH_AVCodec *OH_AudioEncoder_CreateByMime(const char *mime)
+struct OH_AVCodec* OH_AudioEncoder_CreateByMime(const char* mime)
 {
     CHECK_AND_RETURN_RET_LOG(mime != nullptr, nullptr, "input mime is nullptr!");
     CHECK_AND_RETURN_RET_LOG(strlen(mime) < MAX_LENGTH, nullptr, "input mime is too long!");
@@ -193,13 +193,13 @@ struct OH_AVCodec *OH_AudioEncoder_CreateByMime(const char *mime)
     std::shared_ptr<AVCodecAudioEncoder> audioEncoder = AudioEncoderFactory::CreateByMime(mime);
     CHECK_AND_RETURN_RET_LOG(audioEncoder != nullptr, nullptr, "failed to AudioEncoderFactory::CreateByMime");
 
-    struct AudioEncoderObject *object = new (std::nothrow) AudioEncoderObject(audioEncoder);
+    struct AudioEncoderObject* object = new (std::nothrow) AudioEncoderObject(audioEncoder);
     CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "failed to new AudioEncoderObject");
 
     return object;
 }
 
-struct OH_AVCodec *OH_AudioEncoder_CreateByName(const char *name)
+struct OH_AVCodec* OH_AudioEncoder_CreateByName(const char* name)
 {
     CHECK_AND_RETURN_RET_LOG(name != nullptr, nullptr, "input name is nullptr!");
     CHECK_AND_RETURN_RET_LOG(strlen(name) < MAX_LENGTH, nullptr, "input name is too long!");
@@ -207,19 +207,18 @@ struct OH_AVCodec *OH_AudioEncoder_CreateByName(const char *name)
     std::shared_ptr<AVCodecAudioEncoder> audioEncoder = AudioEncoderFactory::CreateByName(name);
     CHECK_AND_RETURN_RET_LOG(audioEncoder != nullptr, nullptr, "failed to AudioEncoderFactory::CreateByMime");
 
-    struct AudioEncoderObject *object = new (std::nothrow) AudioEncoderObject(audioEncoder);
+    struct AudioEncoderObject* object = new (std::nothrow) AudioEncoderObject(audioEncoder);
     CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "failed to new AudioEncoderObject");
 
     return object;
 }
 
-OH_AVErrCode OH_AudioEncoder_Destroy(struct OH_AVCodec *codec)
+OH_AVErrCode OH_AudioEncoder_Destroy(struct OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "input codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER,
-        AV_ERR_INVALID_VAL, "magic error!");
+    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, AV_ERR_INVALID_VAL, "magic error!");
 
-    struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec);
+    struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec);
 
     if (audioEncObj != nullptr && audioEncObj->audioEncoder_ != nullptr) {
         if (audioEncObj->callback_ != nullptr) {
@@ -243,47 +242,44 @@ OH_AVErrCode OH_AudioEncoder_Destroy(struct OH_AVCodec *codec)
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AudioEncoder_Configure(struct OH_AVCodec *codec, struct OH_AVFormat *format)
+OH_AVErrCode OH_AudioEncoder_Configure(struct OH_AVCodec* codec, struct OH_AVFormat* format)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "input codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER,
-        AV_ERR_INVALID_VAL, "magic error!");
+    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, AV_ERR_INVALID_VAL, "magic error!");
     CHECK_AND_RETURN_RET_LOG(format != nullptr, AV_ERR_INVALID_VAL, "input format is nullptr!");
     CHECK_AND_RETURN_RET_LOG(format->magic_ == MFMagic::MFMAGIC_FORMAT, AV_ERR_INVALID_VAL, "magic error!");
 
-    struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec);
+    struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(audioEncObj->audioEncoder_ != nullptr, AV_ERR_INVALID_VAL, "audioEncoder is nullptr!");
 
     int32_t ret = audioEncObj->audioEncoder_->Configure(format->format_);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "audioEncoder Configure failed!");
+        "audioEncoder Configure failed!");
 
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AudioEncoder_Prepare(struct OH_AVCodec *codec)
+OH_AVErrCode OH_AudioEncoder_Prepare(struct OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "input codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER,
-        AV_ERR_INVALID_VAL, "magic error!");
+    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, AV_ERR_INVALID_VAL, "magic error!");
 
-    struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec);
+    struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(audioEncObj->audioEncoder_ != nullptr, AV_ERR_INVALID_VAL, "audioEncoder_ is nullptr!");
 
     int32_t ret = audioEncObj->audioEncoder_->Prepare();
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "audioEncoder Prepare failed!");
+        "audioEncoder Prepare failed!");
 
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AudioEncoder_Start(struct OH_AVCodec *codec)
+OH_AVErrCode OH_AudioEncoder_Start(struct OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "input codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER,
-        AV_ERR_INVALID_VAL, "magic error!");
+    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, AV_ERR_INVALID_VAL, "magic error!");
 
-    struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec);
+    struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(audioEncObj->audioEncoder_ != nullptr, AV_ERR_INVALID_VAL, "audioEncoder_ is nullptr!");
     audioEncObj->isStop_.store(false);
     audioEncObj->isEOS_.store(false);
@@ -291,18 +287,17 @@ OH_AVErrCode OH_AudioEncoder_Start(struct OH_AVCodec *codec)
     AVCODEC_LOGD("Set stop and eos status to false");
     int32_t ret = audioEncObj->audioEncoder_->Start();
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "audioEncoder Start failed!");
+        "audioEncoder Start failed!");
 
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AudioEncoder_Stop(struct OH_AVCodec *codec)
+OH_AVErrCode OH_AudioEncoder_Stop(struct OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "input codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER,
-        AV_ERR_INVALID_VAL, "magic error!");
+    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, AV_ERR_INVALID_VAL, "magic error!");
 
-    struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec);
+    struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(audioEncObj->audioEncoder_ != nullptr, AV_ERR_INVALID_VAL, "audioEncoder_ is nullptr!");
     audioEncObj->isStop_.store(true);
     AVCODEC_LOGD("Set stop status to true");
@@ -319,13 +314,12 @@ OH_AVErrCode OH_AudioEncoder_Stop(struct OH_AVCodec *codec)
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AudioEncoder_Flush(struct OH_AVCodec *codec)
+OH_AVErrCode OH_AudioEncoder_Flush(struct OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "input codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER,
-        AV_ERR_INVALID_VAL, "magic error!");
+    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, AV_ERR_INVALID_VAL, "magic error!");
 
-    struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec);
+    struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(audioEncObj->audioEncoder_ != nullptr, AV_ERR_INVALID_VAL, "audioEncoder_ is nullptr!");
 
     audioEncObj->isFlushing_.store(true);
@@ -346,13 +340,12 @@ OH_AVErrCode OH_AudioEncoder_Flush(struct OH_AVCodec *codec)
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AudioEncoder_Reset(struct OH_AVCodec *codec)
+OH_AVErrCode OH_AudioEncoder_Reset(struct OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "input codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER,
-        AV_ERR_INVALID_VAL, "magic error!");
+    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, AV_ERR_INVALID_VAL, "magic error!");
 
-    struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec);
+    struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(audioEncObj->audioEncoder_ != nullptr, AV_ERR_INVALID_VAL, "audioEncoder_ is nullptr!");
     audioEncObj->isStop_.store(true);
     int32_t ret = audioEncObj->audioEncoder_->Reset();
@@ -366,14 +359,13 @@ OH_AVErrCode OH_AudioEncoder_Reset(struct OH_AVCodec *codec)
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AudioEncoder_PushInputData(struct OH_AVCodec *codec, uint32_t index, OH_AVCodecBufferAttr attr)
+OH_AVErrCode OH_AudioEncoder_PushInputData(struct OH_AVCodec* codec, uint32_t index, OH_AVCodecBufferAttr attr)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "input codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER,
-        AV_ERR_INVALID_VAL, "magic error!");
+    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, AV_ERR_INVALID_VAL, "magic error!");
     CHECK_AND_RETURN_RET_LOG(attr.size >= 0, AV_ERR_INVALID_VAL, "Invalid buffer size!");
 
-    struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec);
+    struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(audioEncObj->audioEncoder_ != nullptr, AV_ERR_INVALID_VAL, "audioEncoder_ is nullptr!");
 
     struct AVCodecBufferInfo bufferInfo;
@@ -384,7 +376,7 @@ OH_AVErrCode OH_AudioEncoder_PushInputData(struct OH_AVCodec *codec, uint32_t in
 
     int32_t ret = audioEncObj->audioEncoder_->QueueInputBuffer(index, bufferInfo, bufferFlag);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "audioEncoder QueueInputBuffer failed!");
+        "audioEncoder QueueInputBuffer failed!");
     if (bufferFlag == AVCODEC_BUFFER_FLAG_EOS) {
         audioEncObj->isEOS_.store(true);
         AVCODEC_LOGD("Set eos status to true");
@@ -393,32 +385,31 @@ OH_AVErrCode OH_AudioEncoder_PushInputData(struct OH_AVCodec *codec, uint32_t in
     return AV_ERR_OK;
 }
 
-OH_AVFormat *OH_AudioEncoder_GetOutputDescription(struct OH_AVCodec *codec)
+OH_AVFormat* OH_AudioEncoder_GetOutputDescription(struct OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, nullptr, "input codec is nullptr!");
     CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, nullptr, "magic error!");
 
-    struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec);
+    struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(audioEncObj->audioEncoder_ != nullptr, nullptr, "audioEncoder_ is nullptr!");
 
     Format format;
     int32_t ret = audioEncObj->audioEncoder_->GetOutputFormat(format);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, nullptr, "audioEncoder GetOutputFormat failed!");
 
-    OH_AVFormat *avFormat = OH_AVFormat_Create();
+    OH_AVFormat* avFormat = OH_AVFormat_Create();
     CHECK_AND_RETURN_RET_LOG(avFormat != nullptr, nullptr, "audioCodec OH_AVFormat_Create failed!");
     avFormat->format_ = format;
 
     return avFormat;
 }
 
-OH_AVErrCode OH_AudioEncoder_FreeOutputData(struct OH_AVCodec *codec, uint32_t index)
+OH_AVErrCode OH_AudioEncoder_FreeOutputData(struct OH_AVCodec* codec, uint32_t index)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "input codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER,
-        AV_ERR_INVALID_VAL, "magic error!");
+    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, AV_ERR_INVALID_VAL, "magic error!");
 
-    struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec);
+    struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(audioEncObj->audioEncoder_ != nullptr, AV_ERR_INVALID_VAL, "audioEncoder_ is nullptr!");
 
     int32_t ret = audioEncObj->audioEncoder_->ReleaseOutputBuffer(index);
@@ -428,52 +419,49 @@ OH_AVErrCode OH_AudioEncoder_FreeOutputData(struct OH_AVCodec *codec, uint32_t i
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AudioEncoder_SetParameter(struct OH_AVCodec *codec, struct OH_AVFormat *format)
+OH_AVErrCode OH_AudioEncoder_SetParameter(struct OH_AVCodec* codec, struct OH_AVFormat* format)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "input codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER,
-        AV_ERR_INVALID_VAL, "magic error!");
+    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, AV_ERR_INVALID_VAL, "magic error!");
     CHECK_AND_RETURN_RET_LOG(format != nullptr, AV_ERR_INVALID_VAL, "input format is nullptr!");
     CHECK_AND_RETURN_RET_LOG(format->magic_ == MFMagic::MFMAGIC_FORMAT, AV_ERR_INVALID_VAL, "magic error!");
 
-    struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec);
+    struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(audioEncObj->audioEncoder_ != nullptr, AV_ERR_INVALID_VAL, "audioEncoder_ is nullptr!");
 
     int32_t ret = audioEncObj->audioEncoder_->SetParameter(format->format_);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "audioEncoder SetParameter failed!");
+        "audioEncoder SetParameter failed!");
 
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AudioEncoder_SetCallback(struct OH_AVCodec *codec, struct OH_AVCodecAsyncCallback callback,
-                                         void *userData)
+OH_AVErrCode OH_AudioEncoder_SetCallback(
+    struct OH_AVCodec* codec, struct OH_AVCodecAsyncCallback callback, void* userData)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "input codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER,
-        AV_ERR_INVALID_VAL, "magic error!");
-    CHECK_AND_RETURN_RET_LOG(callback.onError != nullptr,
-        AV_ERR_INVALID_VAL, "Callback onError is nullptr");
-    CHECK_AND_RETURN_RET_LOG(callback.onNeedInputData != nullptr,
-        AV_ERR_INVALID_VAL, "Callback onNeedInputData is nullptr");
-    CHECK_AND_RETURN_RET_LOG(callback.onNeedOutputData != nullptr,
-        AV_ERR_INVALID_VAL, "Callback onNeedOutputData is nullptr");
-    CHECK_AND_RETURN_RET_LOG(callback.onStreamChanged != nullptr,
-        AV_ERR_INVALID_VAL, "Callback onStreamChanged is nullptr");
+    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, AV_ERR_INVALID_VAL, "magic error!");
+    CHECK_AND_RETURN_RET_LOG(callback.onError != nullptr, AV_ERR_INVALID_VAL, "Callback onError is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        callback.onNeedInputData != nullptr, AV_ERR_INVALID_VAL, "Callback onNeedInputData is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        callback.onNeedOutputData != nullptr, AV_ERR_INVALID_VAL, "Callback onNeedOutputData is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        callback.onStreamChanged != nullptr, AV_ERR_INVALID_VAL, "Callback onStreamChanged is nullptr");
 
-    struct AudioEncoderObject *audioEncObj = reinterpret_cast<AudioEncoderObject *>(codec);
+    struct AudioEncoderObject* audioEncObj = reinterpret_cast<AudioEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(audioEncObj->audioEncoder_ != nullptr, AV_ERR_INVALID_VAL, "audioEncoder_ is nullptr!");
 
     audioEncObj->callback_ = std::make_shared<NativeAudioEncoderCallback>(codec, callback, userData);
 
     int32_t ret = audioEncObj->audioEncoder_->SetCallback(audioEncObj->callback_);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "audioEncoder SetCallback failed!");
+        "audioEncoder SetCallback failed!");
 
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AudioEncoder_IsValid(OH_AVCodec *codec, bool *isValid)
+OH_AVErrCode OH_AudioEncoder_IsValid(OH_AVCodec* codec, bool* isValid)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Input codec is nullptr!");
     CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_AUDIO_ENCODER, AV_ERR_INVALID_VAL, "Magic error!");

@@ -28,8 +28,7 @@ constexpr int32_t RETRY_TIMES = 3;
 
 MediaKeySystemFactoryImpl::MediaKeySystemFactoryImpl()
 {
-    DRM_DEBUG_LOG("0x%{public}06" PRIXPTR "MediaKeySystemFactoryImpl Instances create",
-        FAKE_POINTER(this));
+    DRM_DEBUG_LOG("0x%{public}06" PRIXPTR "MediaKeySystemFactoryImpl Instances create", FAKE_POINTER(this));
     traceId_ = HiTraceChain::Begin("MediaKeySystemFactory", HITRACE_FLAG_DEFAULT);
     Init();
 }
@@ -51,26 +50,21 @@ const sptr<IMediaKeySystemFactoryService> MediaKeySystemFactoryImpl::GetServiceP
     DRM_INFO_LOG("Connect media key system service.");
     sptr<IRemoteObject> object = nullptr;
     auto samgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
-    DRM_CHECK_AND_RETURN_RET_LOG(samgr != nullptr, nullptr,
-        "Failed to get System ability manager!");
+    DRM_CHECK_AND_RETURN_RET_LOG(samgr != nullptr, nullptr, "Failed to get System ability manager!");
     object = samgr->GetSystemAbility(MEDIA_KEY_SYSTEM_SERVICE_ID);
-    DRM_CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr,
-        "the object returned by GetSystemAbility is nullptr!");
+    DRM_CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "the object returned by GetSystemAbility is nullptr!");
     sptr<IMediaKeySystemFactoryService> tmpProxy = iface_cast<IMediaKeySystemFactoryService>(object);
     DRM_CHECK_AND_RETURN_RET_LOG(tmpProxy != nullptr, nullptr, "cast the object to privateServiceProxy_ failed!");
 
     pid_t pid = 0;
     sptr<DrmDeathRecipient> deathRecipient = new (std::nothrow) DrmDeathRecipient(pid);
-    DRM_CHECK_AND_RETURN_RET_LOG(deathRecipient != nullptr, nullptr,
-        "failed to new DrmDeathRecipient!");
-    deathRecipient->SetNotifyCb([this] (pid_t pid) {
-        this->MediaKeySystemFactoryServerDied(pid);
-    });
+    DRM_CHECK_AND_RETURN_RET_LOG(deathRecipient != nullptr, nullptr, "failed to new DrmDeathRecipient!");
+    deathRecipient->SetNotifyCb([this](pid_t pid) { this->MediaKeySystemFactoryServerDied(pid); });
     bool result = object->AddDeathRecipient(deathRecipient);
     DRM_CHECK_AND_RETURN_RET_LOG(result, nullptr, "failed to new DrmDeathRecipient!");
 
     DRM_INFO_LOG("Ready to create listener object");
-    sptr<DrmListenerStub> tmpListenerStub = new(std::nothrow) DrmListenerStub();
+    sptr<DrmListenerStub> tmpListenerStub = new (std::nothrow) DrmListenerStub();
     DRM_CHECK_AND_RETURN_RET_LOG(tmpListenerStub != nullptr, nullptr, "failed to new DrmListenerStub object");
 
     sptr<IRemoteObject> listenerObject = tmpListenerStub->AsObject();
@@ -83,7 +77,7 @@ const sptr<IMediaKeySystemFactoryService> MediaKeySystemFactoryImpl::GetServiceP
     return privateServiceProxy_;
 }
 
-sptr<MediaKeySystemFactoryImpl> &MediaKeySystemFactoryImpl::GetInstance()
+sptr<MediaKeySystemFactoryImpl>& MediaKeySystemFactoryImpl::GetInstance()
 {
     DRM_INFO_LOG("GetInstance enter.");
     if (MediaKeySystemFactoryImpl::mediaKeySystemFactoryImpl_ == nullptr) {
@@ -130,7 +124,7 @@ void MediaKeySystemFactoryImpl::MediaKeySystemFactoryServerDied(pid_t pid)
     DRM_CHECK_AND_RETURN_LOG(serviceProxy != nullptr, "failed to reconnect service!");
 }
 
-bool MediaKeySystemFactoryImpl::IsMediaKeySystemSupported(std::string &name)
+bool MediaKeySystemFactoryImpl::IsMediaKeySystemSupported(std::string& name)
 {
     DRM_INFO_LOG("IsMediaKeySystemSupported enter.");
     int32_t ret = DRM_OK;
@@ -144,7 +138,7 @@ bool MediaKeySystemFactoryImpl::IsMediaKeySystemSupported(std::string &name)
     return isSurpported;
 }
 
-bool MediaKeySystemFactoryImpl::IsMediaKeySystemSupported(std::string &name, std::string &mimeType)
+bool MediaKeySystemFactoryImpl::IsMediaKeySystemSupported(std::string& name, std::string& mimeType)
 {
     DRM_INFO_LOG("IsMediaKeySystemSupported enter.");
     int32_t ret = DRM_OK;
@@ -159,8 +153,8 @@ bool MediaKeySystemFactoryImpl::IsMediaKeySystemSupported(std::string &name, std
     return isSurpported;
 }
 
-bool MediaKeySystemFactoryImpl::IsMediaKeySystemSupported(std::string &uuid, std::string &mimeType,
-    IMediaKeySessionService::ContentProtectionLevel securityLevel)
+bool MediaKeySystemFactoryImpl::IsMediaKeySystemSupported(
+    std::string& uuid, std::string& mimeType, IMediaKeySessionService::ContentProtectionLevel securityLevel)
 {
     DRM_INFO_LOG("IsMediaKeySystemSupported enter.");
     int32_t ret = DRM_OK;
@@ -175,7 +169,7 @@ bool MediaKeySystemFactoryImpl::IsMediaKeySystemSupported(std::string &uuid, std
     return isSurpported;
 }
 
-int32_t MediaKeySystemFactoryImpl::GetMediaKeySystems(std::map<std::string, std::string> &keySystemNames)
+int32_t MediaKeySystemFactoryImpl::GetMediaKeySystems(std::map<std::string, std::string>& keySystemNames)
 {
     DRM_INFO_LOG("GetMediaKeySystems enter.");
     int32_t ret = DRM_OK;
@@ -189,7 +183,7 @@ int32_t MediaKeySystemFactoryImpl::GetMediaKeySystems(std::map<std::string, std:
     return DRM_OK;
 }
 
-int32_t MediaKeySystemFactoryImpl::GetMediaKeySystemUuid(std::string &name, std::string &uuid)
+int32_t MediaKeySystemFactoryImpl::GetMediaKeySystemUuid(std::string& name, std::string& uuid)
 {
     DRM_INFO_LOG("GetMediaKeySystemUuid enter.");
     int32_t ret = DRM_OK;
@@ -203,7 +197,7 @@ int32_t MediaKeySystemFactoryImpl::GetMediaKeySystemUuid(std::string &name, std:
     return DRM_OK;
 }
 
-int32_t MediaKeySystemFactoryImpl::CreateMediaKeySystem(std::string &name, sptr<MediaKeySystemImpl> *mediaKeySystemImpl)
+int32_t MediaKeySystemFactoryImpl::CreateMediaKeySystem(std::string& name, sptr<MediaKeySystemImpl>* mediaKeySystemImpl)
 {
     DRM_INFO_LOG("CreateMediaKeySystem enter.");
     sptr<IMediaKeySystemService> mediaKeySystemProxy = nullptr;

@@ -28,74 +28,74 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    const string STORE_ID1 = "store1_singleVersionDB";
-    const string STORE_ID2 = "store2_localDB";
-    const string STORE_ID3 = "store3_multiVersionDB";
-    CipherPassword g_passwd1; // 5 '1'
-    CipherPassword g_passwd2; // 5 '2'
-    CipherPassword g_passwd3; // 5 '3'
-    const CipherPassword PASSWD_EMPTY;
-    const int CONFLICT_ALL = 15;
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    string g_testDir;
-    KvStoreConfig g_config;
-    DBStatus g_errCode = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_errCode), std::ref(g_kvNbDelegatePtr));
+const string STORE_ID1 = "store1_singleVersionDB";
+const string STORE_ID2 = "store2_localDB";
+const string STORE_ID3 = "store3_multiVersionDB";
+CipherPassword g_passwd1; // 5 '1'
+CipherPassword g_passwd2; // 5 '2'
+CipherPassword g_passwd3; // 5 '3'
+const CipherPassword PASSWD_EMPTY;
+const int CONFLICT_ALL = 15;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+string g_testDir;
+KvStoreConfig g_config;
+DBStatus g_errCode = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_errCode), std::ref(g_kvNbDelegatePtr));
 
 #ifndef OMIT_MULTI_VER
-    KvStoreDelegate *g_kvDelegatePtr = nullptr;
-    DBStatus g_valueStatus = INVALID_ARGS;
-    Value g_value;
+KvStoreDelegate* g_kvDelegatePtr = nullptr;
+DBStatus g_valueStatus = INVALID_ARGS;
+Value g_value;
 
-    // define the delegate call back
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_errCode), std::ref(g_kvDelegatePtr));
+// define the delegate call back
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_errCode), std::ref(g_kvDelegatePtr));
 
-    DBStatus g_snapshotDelegateStatus = INVALID_ARGS;
-    KvStoreSnapshotDelegate *g_snapshotDelegatePtr = nullptr;
+DBStatus g_snapshotDelegateStatus = INVALID_ARGS;
+KvStoreSnapshotDelegate* g_snapshotDelegatePtr = nullptr;
 
-    auto g_snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_snapshotDelegateStatus), std::ref(g_snapshotDelegatePtr));
+auto g_snapshotDelegateCallback = bind(&DistributedDBToolsUnitTest::SnapshotDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_snapshotDelegateStatus), std::ref(g_snapshotDelegatePtr));
 
-    auto g_valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_valueStatus), std::ref(g_value));
+auto g_valueCallback = bind(&DistributedDBToolsUnitTest::ValueCallback, placeholders::_1, placeholders::_2,
+    std::ref(g_valueStatus), std::ref(g_value));
 
-    void GetSnapshotAndValueCheck(const Key &testKey, const Value &testValue, DBStatus errCode)
-    {
-        g_kvDelegatePtr->GetKvStoreSnapshot(nullptr, g_snapshotDelegateCallback);
-        EXPECT_TRUE(g_snapshotDelegateStatus == OK);
-        ASSERT_TRUE(g_snapshotDelegatePtr != nullptr);
-        // check value and errCode
-        g_snapshotDelegatePtr->Get(testKey, g_valueCallback);
-        EXPECT_EQ(g_valueStatus, errCode);
+void GetSnapshotAndValueCheck(const Key& testKey, const Value& testValue, DBStatus errCode)
+{
+    g_kvDelegatePtr->GetKvStoreSnapshot(nullptr, g_snapshotDelegateCallback);
+    EXPECT_TRUE(g_snapshotDelegateStatus == OK);
+    ASSERT_TRUE(g_snapshotDelegatePtr != nullptr);
+    // check value and errCode
+    g_snapshotDelegatePtr->Get(testKey, g_valueCallback);
+    EXPECT_EQ(g_valueStatus, errCode);
 
-        if (errCode == OK) {
-            EXPECT_TRUE(g_value.size() > 0);
-            if (g_value.size() > 0) {
-                EXPECT_EQ(g_value.front(), testValue[0]);
-            }
+    if (errCode == OK) {
+        EXPECT_TRUE(g_value.size() > 0);
+        if (g_value.size() > 0) {
+            EXPECT_EQ(g_value.front(), testValue[0]);
         }
     }
-#endif // OMIT_MULTI_VER
-    void GetNbKvStoreAndCheckFun(const std::string &storeId, const KvStoreNbDelegate::Option &option,
-        const Key &testKey, const Value &testValue)
-    {
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
-        EXPECT_EQ(g_errCode, OK);
-        EXPECT_EQ(g_kvNbDelegatePtr->Put(testKey, testValue), OK);
-        Value valueRead;
-        EXPECT_EQ(g_kvNbDelegatePtr->Get(testKey, valueRead), OK);
-        EXPECT_EQ(valueRead, testValue);
-    }
-
-    void NotifierConnectTestCallback(const KvStoreNbConflictData &data)
-    {
-        g_errCode = INVALID_ARGS;
-    }
 }
+#endif // OMIT_MULTI_VER
+void GetNbKvStoreAndCheckFun(
+    const std::string& storeId, const KvStoreNbDelegate::Option& option, const Key& testKey, const Value& testValue)
+{
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
+    EXPECT_EQ(g_errCode, OK);
+    EXPECT_EQ(g_kvNbDelegatePtr->Put(testKey, testValue), OK);
+    Value valueRead;
+    EXPECT_EQ(g_kvNbDelegatePtr->Get(testKey, valueRead), OK);
+    EXPECT_EQ(valueRead, testValue);
+}
+
+void NotifierConnectTestCallback(const KvStoreNbConflictData& data)
+{
+    g_errCode = INVALID_ARGS;
+}
+} // namespace
 
 class DistributedDBInterfacesEncryptDelegateTest : public testing::Test {
 public:
@@ -110,13 +110,13 @@ void DistributedDBInterfacesEncryptDelegateTest::SetUpTestCase(void)
     DistributedDBToolsUnitTest::TestDirInit(g_testDir);
     g_config.dataDir = g_testDir;
     g_mgr.SetKvStoreConfig(g_config);
-    vector<uint8_t> passwdBuffer1(5, 1);  // 5 and 1 as random password.
+    vector<uint8_t> passwdBuffer1(5, 1); // 5 and 1 as random password.
     int errCode = g_passwd1.SetValue(passwdBuffer1.data(), passwdBuffer1.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
-    vector<uint8_t> passwdBuffer2(5, 2);  // 5 and 2 as random password.
+    vector<uint8_t> passwdBuffer2(5, 2); // 5 and 2 as random password.
     errCode = g_passwd2.SetValue(passwdBuffer2.data(), passwdBuffer2.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
-    vector<uint8_t> passwdBuffer3(5, 3);  // 5 and 3 as random password.
+    vector<uint8_t> passwdBuffer3(5, 3); // 5 and 3 as random password.
     errCode = g_passwd3.SetValue(passwdBuffer3.data(), passwdBuffer3.size());
     ASSERT_EQ(errCode, CipherPassword::ErrorCode::OK);
 }
@@ -141,15 +141,15 @@ void DistributedDBInterfacesEncryptDelegateTest::SetUp(void)
 void DistributedDBInterfacesEncryptDelegateTest::TearDown(void) {}
 
 /**
-  * @tc.name: EncryptedDbOperation001
-  * @tc.desc: Test the single version db encrypted function.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT5 AR000CQDT6
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbOperation001
+ * @tc.desc: Test the single version db encrypted function.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT5 AR000CQDT6
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbOperation001, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreNbDelegate::Option option = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID1, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     ASSERT_TRUE(g_errCode == OK);
@@ -219,15 +219,15 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbOperation001, Te
 
 #ifndef OMIT_MULTI_VER
 /**
-  * @tc.name: EncryptedDbOperation002
-  * @tc.desc: Test the local db encrypted function.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT5 AR000CQDT6
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbOperation002
+ * @tc.desc: Test the local db encrypted function.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT5 AR000CQDT6
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbOperation002, TestSize.Level1)
 {
-    KvStoreDelegate::Option option = {true, true, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreDelegate::Option option = { true, true, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID2, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
@@ -300,15 +300,15 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbOperation002, Te
 }
 
 /**
-  * @tc.name: EncryptedDbOperation003
-  * @tc.desc: Test the multi version db encrypted function.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT5 AR000CQDT6
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbOperation003
+ * @tc.desc: Test the multi version db encrypted function.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT5 AR000CQDT6
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbOperation003, TestSize.Level1)
 {
-    KvStoreDelegate::Option option = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreDelegate::Option option = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID3, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
@@ -382,19 +382,19 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbOperation003, Te
 #endif // OMIT_MULTI_VER
 
 /**
-  * @tc.name: EncryptedDbSwitch001
-  * @tc.desc: Test the single version db for Rekey function.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbSwitch001
+ * @tc.desc: Test the single version db for Rekey function.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1/step2. Put and get [KEY_1, V1]
      * @tc.expected: step1/step2. Get value of KEY_1, value of K1 is V1.
      */
-    KvStoreNbDelegate::Option option = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreNbDelegate::Option option = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     GetNbKvStoreAndCheckFun(STORE_ID1, option, KEY_1, VALUE_1);
     /**
      * @tc.steps: step3. Rekey passwd to passwd2
@@ -448,15 +448,15 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch001, TestS
 }
 
 /**
-  * @tc.name: EncryptedDbSwitch002
-  * @tc.desc: Test the single version db Rekey function return BUSY because of multiple instances.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbSwitch002
+ * @tc.desc: Test the single version db Rekey function return BUSY because of multiple instances.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch002, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreNbDelegate::Option option = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID1, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_errCode == OK);
@@ -465,7 +465,7 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch002, TestS
      * @tc.expected: step1. Get result OK
      */
     DBStatus errCode = INVALID_ARGS;
-    KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
+    KvStoreNbDelegate* kvNbDelegatePtr = nullptr;
     auto kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
         placeholders::_2, std::ref(errCode), std::ref(kvNbDelegatePtr));
     g_mgr.GetKvStore(STORE_ID1, option, kvNbDelegateCallback);
@@ -483,15 +483,15 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch002, TestS
 }
 
 /**
-  * @tc.name: EncryptedDbSwitch003
-  * @tc.desc: Test the single version db Rekey function return BUSY because of observer.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbSwitch003
+ * @tc.desc: Test the single version db Rekey function return BUSY because of observer.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch003, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreNbDelegate::Option option = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID1, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_errCode == OK);
@@ -499,7 +499,7 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch003, TestS
      * @tc.steps: step1. register observer
      * @tc.expected: step1. Get result OK
      */
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_NE(observer, nullptr);
     EXPECT_EQ(g_kvNbDelegatePtr->RegisterObserver(KEY_1, OBSERVER_CHANGES_NATIVE, observer), OK);
     /**
@@ -515,15 +515,15 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch003, TestS
 }
 
 /**
-  * @tc.name: EncryptedDbSwitch004
-  * @tc.desc: Test the single version db Rekey function return BUSY because of conflict notifier.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbSwitch004
+ * @tc.desc: Test the single version db Rekey function return BUSY because of conflict notifier.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch004, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreNbDelegate::Option option = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID1, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_errCode == OK);
@@ -543,19 +543,19 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch004, TestS
 }
 
 /**
-  * @tc.name: EncryptedDbSwitch009
-  * @tc.desc: Test the single version db Rekey function from password1 to password2.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbSwitch009
+ * @tc.desc: Test the single version db Rekey function from password1 to password2.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch009, TestSize.Level1)
 {
     /**
      * @tc.steps: step1/step2. Put and get [KEY_1, V1]
      * @tc.expected: step1/step2. Get value of KEY_1, value of K1 is V1.
      */
-    KvStoreNbDelegate::Option option = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreNbDelegate::Option option = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     GetNbKvStoreAndCheckFun(STORE_ID1, option, KEY_1, VALUE_1);
     /**
      * @tc.steps: step3. Rekey passwd to passwd2
@@ -580,19 +580,19 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch009, TestS
 }
 
 /**
-  * @tc.name: EncryptedDbSwitch010
-  * @tc.desc: Test the single version db Rekey function from encrypted db unencrypted db .
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbSwitch010
+ * @tc.desc: Test the single version db Rekey function from encrypted db unencrypted db .
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch010, TestSize.Level1)
 {
     /**
      * @tc.steps: step1/step2. Put and get [KEY_1, V1]
      * @tc.expected: step1/step2. Get value of KEY_1, value of K1 is V1.
      */
-    KvStoreNbDelegate::Option option = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreNbDelegate::Option option = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     GetNbKvStoreAndCheckFun(STORE_ID1, option, KEY_1, VALUE_1);
     /**
      * @tc.steps: step6. Rekey passwd to empty
@@ -615,19 +615,19 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch010, TestS
 }
 
 /**
-  * @tc.name: EncryptedDbSwitch011
-  * @tc.desc: Test the single version db Rekey function from unencrypted db to encrypted db.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbSwitch011
+ * @tc.desc: Test the single version db Rekey function from unencrypted db to encrypted db.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch011, TestSize.Level1)
 {
     /**
      * @tc.steps: step1/step2. Put and get [KEY_1, V1]
      * @tc.expected: step1/step2. Get value of KEY_1, value of K1 is V1.
      */
-    KvStoreNbDelegate::Option option = {true, false, false, CipherType::DEFAULT, PASSWD_EMPTY};
+    KvStoreNbDelegate::Option option = { true, false, false, CipherType::DEFAULT, PASSWD_EMPTY };
     GetNbKvStoreAndCheckFun(STORE_ID1, option, KEY_1, VALUE_1);
     /**
      * @tc.steps: step3. Rekey passwd to passwd2
@@ -652,15 +652,15 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch011, TestS
 
 #ifndef OMIT_MULTI_VER
 /**
-  * @tc.name: EncryptedDbSwitch012
-  * @tc.desc: Test the local db Rekey function from password1 to password2.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbSwitch012
+ * @tc.desc: Test the local db Rekey function from password1 to password2.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch012, TestSize.Level1)
 {
-    KvStoreDelegate::Option option = {true, true, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreDelegate::Option option = { true, true, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID2, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
@@ -701,15 +701,15 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch012, TestS
 }
 
 /**
-  * @tc.name: EncryptedDbSwitch013
-  * @tc.desc: Test the local db Rekey function from encrypted db unencrypted db .
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbSwitch013
+ * @tc.desc: Test the local db Rekey function from encrypted db unencrypted db .
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch013, TestSize.Level1)
 {
-    KvStoreDelegate::Option option = {true, true, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreDelegate::Option option = { true, true, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID2, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
@@ -748,15 +748,15 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch013, TestS
 }
 
 /**
-  * @tc.name: EncryptedDbSwitch014
-  * @tc.desc: Test the local db Rekey function from unencrypted db to encrypted db.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbSwitch014
+ * @tc.desc: Test the local db Rekey function from unencrypted db to encrypted db.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch014, TestSize.Level1)
 {
-    KvStoreDelegate::Option option = {true, true, false, CipherType::DEFAULT, PASSWD_EMPTY};
+    KvStoreDelegate::Option option = { true, true, false, CipherType::DEFAULT, PASSWD_EMPTY };
     g_mgr.GetKvStore(STORE_ID2, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
@@ -796,15 +796,15 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch014, TestS
 }
 
 /**
-  * @tc.name: EncryptedDbSwitch015
-  * @tc.desc: Test the multi version db Rekey function from password1 to password2.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbSwitch015
+ * @tc.desc: Test the multi version db Rekey function from password1 to password2.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch015, TestSize.Level1)
 {
-    KvStoreDelegate::Option option = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreDelegate::Option option = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID3, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
@@ -848,15 +848,15 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch015, TestS
 }
 
 /**
-  * @tc.name: EncryptedDbSwitch016
-  * @tc.desc: Test the multi version db Rekey function from encrypted db unencrypted db .
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbSwitch016
+ * @tc.desc: Test the multi version db Rekey function from encrypted db unencrypted db .
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch016, TestSize.Level1)
 {
-    KvStoreDelegate::Option option = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreDelegate::Option option = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID3, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
@@ -895,15 +895,15 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch016, TestS
 }
 
 /**
-  * @tc.name: EncryptedDbSwitch017
-  * @tc.desc: Test the multi version db Rekey function from unencrypted db to encrypted db.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT7
-  * @tc.author: wumin
-  */
+ * @tc.name: EncryptedDbSwitch017
+ * @tc.desc: Test the multi version db Rekey function from unencrypted db to encrypted db.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT7
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch017, TestSize.Level1)
 {
-    KvStoreDelegate::Option option = {true, false, false, CipherType::DEFAULT, PASSWD_EMPTY};
+    KvStoreDelegate::Option option = { true, false, false, CipherType::DEFAULT, PASSWD_EMPTY };
     g_mgr.GetKvStore(STORE_ID3, option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
@@ -944,19 +944,19 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, EncryptedDbSwitch017, TestS
 #endif // OMIT_MULTI_VER
 
 /**
-  * @tc.name: OpenEncryptedDb001
-  * @tc.desc: Test create an encrypted database successfully.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT5 AR000CQDT6
-  * @tc.author: wumin
-  */
+ * @tc.name: OpenEncryptedDb001
+ * @tc.desc: Test create an encrypted database successfully.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT5 AR000CQDT6
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, OpenEncryptedDb001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. create single version encrypted database
      * @tc.expected: step1. Get result OK.
      */
-    KvStoreNbDelegate::Option option1 = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreNbDelegate::Option option1 = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID1, option1, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_errCode == OK);
@@ -965,7 +965,7 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, OpenEncryptedDb001, TestSiz
      * @tc.steps: step2. create multi version encrypted database
      * @tc.expected: step2. Get result OK.
      */
-    KvStoreDelegate::Option option2 = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreDelegate::Option option2 = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID3, option2, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
@@ -982,19 +982,19 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, OpenEncryptedDb001, TestSiz
 }
 
 /**
-  * @tc.name: OpenEncryptedDb002
-  * @tc.desc: Test create an encrypted database failed.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT8
-  * @tc.author: wumin
-  */
+ * @tc.name: OpenEncryptedDb002
+ * @tc.desc: Test create an encrypted database failed.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT8
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, OpenEncryptedDb002, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. create single version encrypted database
      * @tc.expected: step1. Get result INVALID_ARGS.
      */
-    KvStoreNbDelegate::Option option1 = {true, false, true, CipherType::DEFAULT, PASSWD_EMPTY};
+    KvStoreNbDelegate::Option option1 = { true, false, true, CipherType::DEFAULT, PASSWD_EMPTY };
     g_mgr.GetKvStore(STORE_ID1, option1, g_kvNbDelegateCallback);
     EXPECT_TRUE(g_kvNbDelegatePtr == nullptr);
     EXPECT_EQ(g_errCode, INVALID_ARGS);
@@ -1004,7 +1004,7 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, OpenEncryptedDb002, TestSiz
      * @tc.steps: step2. create multi version encrypted database
      * @tc.expected: step2. Get result INVALID_ARGS.
      */
-    KvStoreDelegate::Option option2 = {true, false, true, CipherType::DEFAULT, PASSWD_EMPTY};
+    KvStoreDelegate::Option option2 = { true, false, true, CipherType::DEFAULT, PASSWD_EMPTY };
     g_mgr.GetKvStore(STORE_ID3, option2, g_kvDelegateCallback);
     EXPECT_TRUE(g_kvDelegatePtr == nullptr);
     EXPECT_EQ(g_errCode, INVALID_ARGS);
@@ -1022,22 +1022,22 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, OpenEncryptedDb002, TestSiz
 }
 
 /**
-  * @tc.name: OpenEncryptedDb003
-  * @tc.desc: Test reopen an encrypted database successfully.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT8
-  * @tc.author: wumin
-  */
+ * @tc.name: OpenEncryptedDb003
+ * @tc.desc: Test reopen an encrypted database successfully.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT8
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, OpenEncryptedDb003, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option1 = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreNbDelegate::Option option1 = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID1, option1, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
     EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
 
 #ifndef OMIT_MULTI_VER
-    KvStoreDelegate::Option option2 = {true, false, true, CipherType::DEFAULT, g_passwd3};
+    KvStoreDelegate::Option option2 = { true, false, true, CipherType::DEFAULT, g_passwd3 };
     g_mgr.GetKvStore(STORE_ID3, option2, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
@@ -1048,7 +1048,7 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, OpenEncryptedDb003, TestSiz
      * @tc.steps: step1. create single version encrypted database
      * @tc.expected: step1. Get result INVALID_ARGS.
      */
-    KvStoreNbDelegate::Option option3 = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreNbDelegate::Option option3 = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID1, option3, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
@@ -1059,7 +1059,7 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, OpenEncryptedDb003, TestSiz
      * @tc.steps: step2. create multi version encrypted database
      * @tc.expected: step2. Get result INVALID_ARGS.
      */
-    KvStoreDelegate::Option option4 = {true, false, true, CipherType::DEFAULT, g_passwd3};
+    KvStoreDelegate::Option option4 = { true, false, true, CipherType::DEFAULT, g_passwd3 };
     g_mgr.GetKvStore(STORE_ID3, option4, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
@@ -1074,22 +1074,22 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, OpenEncryptedDb003, TestSiz
 }
 
 /**
-  * @tc.name: OpenEncryptedDb004
-  * @tc.desc: Test reopen an encrypted database failed.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDT8
-  * @tc.author: wumin
-  */
+ * @tc.name: OpenEncryptedDb004
+ * @tc.desc: Test reopen an encrypted database failed.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDT8
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, OpenEncryptedDb004, TestSize.Level1)
 {
-    KvStoreNbDelegate::Option option1 = {true, false, true, CipherType::DEFAULT, g_passwd1};
+    KvStoreNbDelegate::Option option1 = { true, false, true, CipherType::DEFAULT, g_passwd1 };
     g_mgr.GetKvStore(STORE_ID1, option1, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
     EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
 
 #ifndef OMIT_MULTI_VER
-    KvStoreDelegate::Option option2 = {true, false, true, CipherType::DEFAULT, g_passwd3};
+    KvStoreDelegate::Option option2 = { true, false, true, CipherType::DEFAULT, g_passwd3 };
     g_mgr.GetKvStore(STORE_ID3, option2, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_EQ(g_errCode, OK);
@@ -1100,7 +1100,7 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, OpenEncryptedDb004, TestSiz
      * @tc.steps: step1. create single version encrypted database
      * @tc.expected: step1. Get result INVALID_ARGS.
      */
-    KvStoreNbDelegate::Option option3 = {true, false, true, CipherType::DEFAULT, g_passwd2};
+    KvStoreNbDelegate::Option option3 = { true, false, true, CipherType::DEFAULT, g_passwd2 };
     g_mgr.GetKvStore(STORE_ID1, option3, g_kvNbDelegateCallback);
     EXPECT_TRUE(g_kvNbDelegatePtr == nullptr);
     EXPECT_EQ(g_errCode, INVALID_PASSWD_OR_CORRUPTED_DB);
@@ -1111,7 +1111,7 @@ HWTEST_F(DistributedDBInterfacesEncryptDelegateTest, OpenEncryptedDb004, TestSiz
      * @tc.steps: step2. create multi version encrypted database
      * @tc.expected: step2. Get result INVALID_ARGS.
      */
-    KvStoreDelegate::Option option4 = {true, false, true, CipherType::DEFAULT, g_passwd2};
+    KvStoreDelegate::Option option4 = { true, false, true, CipherType::DEFAULT, g_passwd2 };
     g_mgr.GetKvStore(STORE_ID3, option4, g_kvDelegateCallback);
     EXPECT_TRUE(g_kvDelegatePtr == nullptr);
     EXPECT_EQ(g_errCode, INVALID_PASSWD_OR_CORRUPTED_DB);

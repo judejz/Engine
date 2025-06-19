@@ -24,7 +24,7 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
-int32_t XmlParser::ParseFromBuffer(const char *buf, int32_t length)
+int32_t XmlParser::ParseFromBuffer(const char* buf, int32_t length)
 {
     if (buf == nullptr || length == 0) {
         MEDIA_LOG_E("ParseFromBuffer buffer is empty, length: " PUBLIC_LOG_D32, length);
@@ -42,14 +42,14 @@ int32_t XmlParser::ParseFromBuffer(const char *buf, int32_t length)
     return 0;
 }
 
-int32_t XmlParser::ParseFromString(const std::string &xmlStr)
+int32_t XmlParser::ParseFromString(const std::string& xmlStr)
 {
     if (xmlStr.empty()) {
         MEDIA_LOG_E("ParseFromString buffer is empty.");
         return -1;
     }
 
-    const xmlChar *docData = reinterpret_cast<const unsigned char *>(xmlStr.c_str());
+    const xmlChar* docData = reinterpret_cast<const unsigned char*>(xmlStr.c_str());
     if (docData == nullptr) {
         MEDIA_LOG_E("ParseFromString xmlStr is error.");
         return -1;
@@ -66,7 +66,7 @@ int32_t XmlParser::ParseFromString(const std::string &xmlStr)
     return 0;
 }
 
-int32_t XmlParser::ParseFromFile(const std::string &filePath)
+int32_t XmlParser::ParseFromFile(const std::string& filePath)
 {
     if (filePath.empty()) {
         MEDIA_LOG_E("ParseFromString filePath is empty.");
@@ -95,7 +95,7 @@ std::shared_ptr<XmlElement> XmlParser::GetRootElement()
     return nullptr;
 }
 
-int32_t XmlParser::GetAttribute(std::shared_ptr<XmlElement> element, const std::string attrName, std::string &value)
+int32_t XmlParser::GetAttribute(std::shared_ptr<XmlElement> element, const std::string attrName, std::string& value)
 {
     if (element == nullptr) {
         return -1;
@@ -105,7 +105,7 @@ int32_t XmlParser::GetAttribute(std::shared_ptr<XmlElement> element, const std::
     return 0;
 }
 
-void XmlParser::SkipElementNameSpace(std::string &elementName) const
+void XmlParser::SkipElementNameSpace(std::string& elementName) const
 {
     std::string::size_type colonLastIndex = elementName.find_last_of(":");
     if (colonLastIndex != std::string::npos) {
@@ -121,7 +121,7 @@ void XmlParser::DestroyDoc()
         xmlMemoryDump();
     }
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

@@ -25,8 +25,8 @@ NetFirewallCallbackStub::NetFirewallCallbackStub()
     memberFuncMap_[static_cast<uint32_t>(NetFirewallfaceCode::ON_INTERCEPT)] = &NetFirewallCallbackStub::CmdOnIntercept;
 }
 
-int32_t NetFirewallCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int32_t NetFirewallCallbackStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     NETNATIVE_LOGI("Stub call start, code:[%{public}d]", code);
     std::u16string myDescriptor = NetFirewallCallbackStub::GetDescriptor();
@@ -48,7 +48,7 @@ int32_t NetFirewallCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &d
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NetFirewallCallbackStub::CmdOnIntercept(MessageParcel &data, MessageParcel &reply)
+int32_t NetFirewallCallbackStub::CmdOnIntercept(MessageParcel& data, MessageParcel& reply)
 {
     sptr<NetManagerStandard::InterceptRecord> recored = NetManagerStandard::InterceptRecord::Unmarshalling(data);
     int32_t result = OnIntercept(recored);

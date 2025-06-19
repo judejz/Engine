@@ -44,7 +44,7 @@ uint32_t BmpFormatAgent::GetHeaderSize()
     return sizeof(BMP_HEADER);
 }
 
-bool BmpFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
+bool BmpFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
 {
     if (headerData == nullptr) {
         IMAGE_LOGE("check format failed: header data is null.");

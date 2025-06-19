@@ -30,17 +30,17 @@ namespace DistributedDB {
 using CompositeFields = std::vector<FieldName>;
 class FieldInfo {
 public:
-    const std::string &GetFieldName() const;
-    void SetFieldName(const std::string &fileName);
-    const std::string &GetDataType() const;
-    void SetDataType(const std::string &dataType);
+    const std::string& GetFieldName() const;
+    void SetFieldName(const std::string& fileName);
+    const std::string& GetDataType() const;
+    void SetDataType(const std::string& dataType);
     bool IsNotNull() const;
     void SetNotNull(bool isNotNull);
     // Use string type to save the default value define in the create table sql.
     // No need to use the real value because sqlite will complete them.
     bool HasDefaultValue() const;
-    const std::string &GetDefaultValue() const;
-    void SetDefaultValue(const std::string &value);
+    const std::string& GetDefaultValue() const;
+    void SetDefaultValue(const std::string& value);
     // convert to StorageType according "Determination Of Column Affinity"
     StorageType GetStorageType() const;
     void SetStorageType(StorageType storageType);
@@ -51,7 +51,7 @@ public:
     // return field define string like ("fieldName": "MY INT(21), NOT NULL, DEFAULT 123")
     std::string ToAttributeString() const;
 
-    int CompareWithField(const FieldInfo &inField, bool isLite = false) const;
+    int CompareWithField(const FieldInfo& inField, bool isLite = false) const;
 
     bool IsAssetType() const;
     bool IsAssetsType() const;
@@ -74,44 +74,44 @@ using FieldInfoMap = std::map<std::string, FieldInfo, CaseInsensitiveComparator>
 using IndexInfoMap = std::map<std::string, CompositeFields, CaseInsensitiveComparator>;
 class TableInfo {
 public:
-    const std::string &GetTableName() const;
-    const std::string &GetOriginTableName() const;
+    const std::string& GetTableName() const;
+    const std::string& GetOriginTableName() const;
     bool GetSharedTableMark() const;
     bool GetAutoIncrement() const;
     TableSyncType GetTableSyncType() const;
-    const std::string &GetCreateTableSql() const;
-    const FieldInfoMap &GetFields() const; // <colName, colAttr>
-    const IndexInfoMap &GetIndexDefine() const;
-    const std::map<int, FieldName> &GetPrimaryKey() const;
-    const std::vector<CompositeFields> &GetUniqueDefine() const;
+    const std::string& GetCreateTableSql() const;
+    const FieldInfoMap& GetFields() const; // <colName, colAttr>
+    const IndexInfoMap& GetIndexDefine() const;
+    const std::map<int, FieldName>& GetPrimaryKey() const;
+    const std::vector<CompositeFields>& GetUniqueDefine() const;
 
-    void SetTableName(const std::string &tableName);
-    void SetOriginTableName(const std::string &originTableName);
+    void SetTableName(const std::string& tableName);
+    void SetOriginTableName(const std::string& originTableName);
     void SetSharedTableMark(bool sharedTableMark);
     void SetAutoIncrement(bool autoInc);
     void SetTableSyncType(TableSyncType tableSyncType);
-    void SetCreateTableSql(const std::string &sql); // set 'autoInc_' flag when set sql
-    void AddField(const FieldInfo &field);
-    void AddIndexDefine(const std::string &indexName, const CompositeFields &indexDefine);
-    void SetPrimaryKey(const std::map<int, FieldName> &key);
-    void SetPrimaryKey(const FieldName &fieldName, int keyIndex);
-    std::string ToTableInfoString(const std::string &schemaVersion) const;
-    void SetTrackerTable(const TrackerTable &table);
+    void SetCreateTableSql(const std::string& sql); // set 'autoInc_' flag when set sql
+    void AddField(const FieldInfo& field);
+    void AddIndexDefine(const std::string& indexName, const CompositeFields& indexDefine);
+    void SetPrimaryKey(const std::map<int, FieldName>& key);
+    void SetPrimaryKey(const FieldName& fieldName, int keyIndex);
+    std::string ToTableInfoString(const std::string& schemaVersion) const;
+    void SetTrackerTable(const TrackerTable& table);
     int CheckTrackerTable();
-    const TrackerTable &GetTrackerTable() const;
-    void AddTableReferenceProperty(const TableReferenceProperty &tableRefProperty);
-    void SetSourceTableReference(const std::vector<TableReferenceProperty> &tableReference);
-    const std::vector<TableReferenceProperty> &GetTableReference() const;
+    const TrackerTable& GetTrackerTable() const;
+    void AddTableReferenceProperty(const TableReferenceProperty& tableRefProperty);
+    void SetSourceTableReference(const std::vector<TableReferenceProperty>& tableReference);
+    const std::vector<TableReferenceProperty>& GetTableReference() const;
 
-    void SetUniqueDefine(const std::vector<CompositeFields> &uniqueDefine);
+    void SetUniqueDefine(const std::vector<CompositeFields>& uniqueDefine);
 
-    int CompareWithTable(const TableInfo &inTableInfo,
-        const std::string &schemaVersion = SchemaConstant::SCHEMA_SUPPORT_VERSION_V2) const;
-    int CompareWithLiteSchemaTable(const TableInfo &liteTableInfo) const;
+    int CompareWithTable(const TableInfo& inTableInfo,
+        const std::string& schemaVersion = SchemaConstant::SCHEMA_SUPPORT_VERSION_V2) const;
+    int CompareWithLiteSchemaTable(const TableInfo& liteTableInfo) const;
 
     std::map<FieldPath, SchemaAttribute> GetSchemaDefine() const;
-    std::string GetFieldName(uint32_t cid) const;  // cid begin with 0
-    const std::vector<FieldInfo> &GetFieldInfos() const;  // Sort by cid
+    std::string GetFieldName(uint32_t cid) const;        // cid begin with 0
+    const std::vector<FieldInfo>& GetFieldInfos() const; // Sort by cid
     bool IsValid() const;
 
     // return a key to Identify a row data,
@@ -128,17 +128,17 @@ public:
     bool IsNoPkTable() const;
 
 private:
-    void AddFieldDefineString(std::string &attrStr) const;
-    void AddIndexDefineString(std::string &attrStr) const;
-    void AddUniqueDefineString(std::string &attrStr) const;
+    void AddFieldDefineString(std::string& attrStr) const;
+    void AddIndexDefineString(std::string& attrStr) const;
+    void AddUniqueDefineString(std::string& attrStr) const;
 
-    int CompareWithPrimaryKey(const std::map<int, FieldName> &local, const std::map<int, FieldName> &remove) const;
-    int CompareWithTableFields(const FieldInfoMap &inTableFields, bool isLite = false) const;
-    int CompareWithTableIndex(const IndexInfoMap &inTableIndex) const;
-    int CompareWithTableUnique(const std::vector<CompositeFields> &inTableUnique) const;
-    int CompareCompositeFields(const CompositeFields &local, const CompositeFields &remote) const;
+    int CompareWithPrimaryKey(const std::map<int, FieldName>& local, const std::map<int, FieldName>& remove) const;
+    int CompareWithTableFields(const FieldInfoMap& inTableFields, bool isLite = false) const;
+    int CompareWithTableIndex(const IndexInfoMap& inTableIndex) const;
+    int CompareWithTableUnique(const std::vector<CompositeFields>& inTableUnique) const;
+    int CompareCompositeFields(const CompositeFields& local, const CompositeFields& remote) const;
 
-    int CompareWithLiteTableFields(const FieldInfoMap &liteTableFields) const;
+    int CompareWithLiteTableFields(const FieldInfoMap& liteTableFields) const;
 
     std::string tableName_;
     std::string originTableName_ = "";

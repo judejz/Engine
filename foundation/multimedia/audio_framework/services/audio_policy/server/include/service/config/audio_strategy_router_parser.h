@@ -59,13 +59,13 @@ public:
     std::vector<std::unique_ptr<RouterBase>> voiceMessageRouters_;
 
 private:
-    bool ParseInternal(xmlNode *node);
-    void ParserStrategyInfo(xmlNode *node);
-    void AddRouters(std::vector<std::unique_ptr<RouterBase>> &routers, string &routeName);
-    string ExtractPropertyValue(const string &propName, xmlNode *node);
-    std::vector<std::string> split(const std::string &line, const std::string &sep);
+    bool ParseInternal(xmlNode* node);
+    void ParserStrategyInfo(xmlNode* node);
+    void AddRouters(std::vector<std::unique_ptr<RouterBase>>& routers, string& routeName);
+    string ExtractPropertyValue(const string& propName, xmlNode* node);
+    std::vector<std::string> split(const std::string& line, const std::string& sep);
 
-    xmlDoc *doc_;
+    xmlDoc* doc_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

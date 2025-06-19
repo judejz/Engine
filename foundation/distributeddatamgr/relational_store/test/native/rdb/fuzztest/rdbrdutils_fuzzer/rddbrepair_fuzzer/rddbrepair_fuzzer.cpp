@@ -21,11 +21,11 @@ using namespace OHOS;
 using namespace OHOS::NativeRdb;
 namespace OHOS {
 
-void rddbrepairFuzzer(const uint8_t *data, size_t size)
+void rddbrepairFuzzer(const uint8_t* data, size_t size)
 {
-    RdUtils::RdDbRepair(reinterpret_cast<const char *>(data), reinterpret_cast<const char *>(data));
+    RdUtils::RdDbRepair(reinterpret_cast<const char*>(data), reinterpret_cast<const char*>(data));
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -34,4 +34,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::rddbrepairFuzzer(data, size);
     return 0;
 }
-

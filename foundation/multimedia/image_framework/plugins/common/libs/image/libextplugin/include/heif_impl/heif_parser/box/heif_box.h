@@ -27,27 +27,45 @@ class HeifBox {
 public:
     HeifBox() = default;
 
-    explicit HeifBox(uint32_t boxType) { boxType_ = boxType; }
+    explicit HeifBox(uint32_t boxType)
+    {
+        boxType_ = boxType;
+    }
 
     virtual ~HeifBox() = default;
 
-    static heif_error MakeFromReader(HeifStreamReader &reader, std::shared_ptr<HeifBox> *result);
+    static heif_error MakeFromReader(HeifStreamReader& reader, std::shared_ptr<HeifBox>* result);
 
-    virtual heif_error Write(HeifStreamWriter &writer) const;
+    virtual heif_error Write(HeifStreamWriter& writer) const;
 
-    uint64_t GetBoxSize() const { return boxSize_; }
+    uint64_t GetBoxSize() const
+    {
+        return boxSize_;
+    }
 
-    uint32_t GetHeaderSize() const { return headerSize_; }
+    uint32_t GetHeaderSize() const
+    {
+        return headerSize_;
+    }
 
-    uint32_t GetBoxType() const { return boxType_; }
+    uint32_t GetBoxType() const
+    {
+        return boxType_;
+    }
 
-    void SetBoxType(uint32_t type) { boxType_ = type; }
+    void SetBoxType(uint32_t type)
+    {
+        boxType_ = type;
+    }
 
-    const std::vector<uint8_t>& GetBoxUuidType() const { return boxUuidType_; }
+    const std::vector<uint8_t>& GetBoxUuidType() const
+    {
+        return boxUuidType_;
+    }
 
-    heif_error ParseHeader(HeifStreamReader &reader);
+    heif_error ParseHeader(HeifStreamReader& reader);
 
-    void SetHeaderInfo(const HeifBox &box);
+    void SetHeaderInfo(const HeifBox& box);
 
     int InferHeaderSize() const;
 
@@ -58,7 +76,7 @@ public:
     template<typename T>
     std::shared_ptr<T> GetChild(uint32_t boxType) const
     {
-        for (auto &box: children_) {
+        for (auto& box : children_) {
             if (box->GetBoxType() == boxType) {
                 return std::dynamic_pointer_cast<T>(box);
             }
@@ -66,13 +84,16 @@ public:
         return nullptr;
     }
 
-    const std::vector<std::shared_ptr<HeifBox>> &GetChildren() const { return children_; }
+    const std::vector<std::shared_ptr<HeifBox>>& GetChildren() const
+    {
+        return children_;
+    }
 
     template<typename T>
     std::vector<std::shared_ptr<T>> GetChildren(uint32_t boxType) const
     {
         std::vector<std::shared_ptr<T>> res;
-        for (auto &box: children_) {
+        for (auto& box : children_) {
             if (box->GetBoxType() == boxType) {
                 res.push_back(std::dynamic_pointer_cast<T>(box));
             }
@@ -80,10 +101,10 @@ public:
         return res;
     }
 
-    int AddChild(const std::shared_ptr<HeifBox> &box)
+    int AddChild(const std::shared_ptr<HeifBox>& box)
     {
         children_.push_back(box);
-        return (int) children_.size() - 1;
+        return (int)children_.size() - 1;
     }
 
 private:
@@ -96,40 +117,55 @@ protected:
 
     std::vector<std::shared_ptr<HeifBox>> children_;
 
-    virtual heif_error ParseContent(HeifStreamReader &reader);
+    virtual heif_error ParseContent(HeifStreamReader& reader);
 
-    heif_error ReadChildren(HeifStreamReader &reader);
+    heif_error ReadChildren(HeifStreamReader& reader);
 
-    heif_error WriteChildren(HeifStreamWriter &writer) const;
+    heif_error WriteChildren(HeifStreamWriter& writer) const;
 
-    virtual size_t ReserveHeader(HeifStreamWriter &writer) const;
+    virtual size_t ReserveHeader(HeifStreamWriter& writer) const;
 
-    heif_error WriteCalculatedHeader(HeifStreamWriter &, size_t startPos) const;
+    heif_error WriteCalculatedHeader(HeifStreamWriter&, size_t startPos) const;
 
-    virtual heif_error WriteHeader(HeifStreamWriter &, size_t boxSize) const;
+    virtual heif_error WriteHeader(HeifStreamWriter&, size_t boxSize) const;
 };
 
 class HeifFullBox : public HeifBox {
 public:
     HeifFullBox() = default;
-    explicit HeifFullBox(uint32_t boxType): HeifBox(boxType) {}
+    explicit HeifFullBox(uint32_t boxType) : HeifBox(boxType) {}
 
-    void InferFullBoxVersion() override { SetVersion(0); }
+    void InferFullBoxVersion() override
+    {
+        SetVersion(0);
+    }
 
-    heif_error ParseFullHeader(HeifStreamReader &reader);
+    heif_error ParseFullHeader(HeifStreamReader& reader);
 
-    uint8_t GetVersion() const { return version_; }
+    uint8_t GetVersion() const
+    {
+        return version_;
+    }
 
-    void SetVersion(uint8_t version) { version_ = version; }
+    void SetVersion(uint8_t version)
+    {
+        version_ = version;
+    }
 
-    uint32_t GetFlags() const { return flags_; }
+    uint32_t GetFlags() const
+    {
+        return flags_;
+    }
 
-    void SetFlags(uint32_t flags) { flags_ = flags; }
+    void SetFlags(uint32_t flags)
+    {
+        flags_ = flags;
+    }
 
 protected:
-    size_t ReserveHeader(HeifStreamWriter &writer) const override;
+    size_t ReserveHeader(HeifStreamWriter& writer) const override;
 
-    heif_error WriteHeader(HeifStreamWriter &, size_t boxSize) const override;
+    heif_error WriteHeader(HeifStreamWriter&, size_t boxSize) const override;
 
 private:
     uint8_t version_ = 0;

@@ -31,27 +31,27 @@ enum NetDnsResultAddrType : uint32_t {
     ADDR_TYPE_IPV4 = 0,
     ADDR_TYPE_IPV6 = 1,
 };
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 
 struct NET_SYMBOL_VISIBLE NetDnsResultAddrInfo final : public Parcelable {
-    uint32_t	    type_;
-    std::string     addr_;
+    uint32_t type_;
+    std::string addr_;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Unmarshalling(Parcel &parcel, NetDnsResultAddrInfo &addrinfo);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Unmarshalling(Parcel& parcel, NetDnsResultAddrInfo& addrinfo);
 };
 
 struct NET_SYMBOL_VISIBLE NetDnsResultReport final : public Parcelable {
-    uint32_t        netid_;
-    uint32_t        uid_;
-    uint32_t        pid_;
-    uint32_t        timeused_;
-    uint32_t        queryresult_;
-    std::string     host_;
+    uint32_t netid_;
+    uint32_t uid_;
+    uint32_t pid_;
+    uint32_t timeused_;
+    uint32_t queryresult_;
+    std::string host_;
     std::list<NetDnsResultAddrInfo> addrlist_;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Unmarshalling(Parcel &parcel, NetDnsResultReport &result);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Unmarshalling(Parcel& parcel, NetDnsResultReport& result);
 };
 } // namespace NetsysNative
 } // namespace OHOS

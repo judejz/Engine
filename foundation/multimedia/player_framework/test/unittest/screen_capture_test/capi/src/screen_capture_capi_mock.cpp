@@ -23,11 +23,11 @@ using namespace OHOS::Media;
 using namespace testing::ext;
 using namespace OHOS::Media::ScreenCaptureTestParam;
 std::mutex ScreenCaptureCapiMock::mutex_;
-std::map<OH_AVScreenCapture *, std::shared_ptr<ScreenCaptureCallBackMock>> ScreenCaptureCapiMock::mockCbMap_;
+std::map<OH_AVScreenCapture*, std::shared_ptr<ScreenCaptureCallBackMock>> ScreenCaptureCapiMock::mockCbMap_;
 
 typedef struct NativeWindow OHNativeWindow;
 
-void ScreenCaptureCapiMock::OnError(OH_AVScreenCapture *screenCapture, int32_t errorCode)
+void ScreenCaptureCapiMock::OnError(OH_AVScreenCapture* screenCapture, int32_t errorCode)
 {
     std::shared_ptr<ScreenCaptureCallBackMock> mockCb = GetCallback(screenCapture);
     if (mockCb != nullptr) {
@@ -35,8 +35,8 @@ void ScreenCaptureCapiMock::OnError(OH_AVScreenCapture *screenCapture, int32_t e
     }
 }
 
-void ScreenCaptureCapiMock::OnAudioBufferAvailable(OH_AVScreenCapture *screenCapture, bool isReady,
-    OH_AudioCaptureSourceType type)
+void ScreenCaptureCapiMock::OnAudioBufferAvailable(
+    OH_AVScreenCapture* screenCapture, bool isReady, OH_AudioCaptureSourceType type)
 {
     std::shared_ptr<ScreenCaptureCallBackMock> mockCb = GetCallback(screenCapture);
     if (mockCb != nullptr) {
@@ -44,7 +44,7 @@ void ScreenCaptureCapiMock::OnAudioBufferAvailable(OH_AVScreenCapture *screenCap
     }
 }
 
-void ScreenCaptureCapiMock::OnVideoBufferAvailable(OH_AVScreenCapture *screenCapture, bool isReady)
+void ScreenCaptureCapiMock::OnVideoBufferAvailable(OH_AVScreenCapture* screenCapture, bool isReady)
 {
     std::shared_ptr<ScreenCaptureCallBackMock> mockCb = GetCallback(screenCapture);
     if (mockCb != nullptr) {
@@ -52,7 +52,7 @@ void ScreenCaptureCapiMock::OnVideoBufferAvailable(OH_AVScreenCapture *screenCap
     }
 }
 
-void ScreenCaptureCapiMock::OnErrorNew(OH_AVScreenCapture *screenCapture, int32_t errorCode, void *userData)
+void ScreenCaptureCapiMock::OnErrorNew(OH_AVScreenCapture* screenCapture, int32_t errorCode, void* userData)
 {
     std::shared_ptr<ScreenCaptureCallBackMock> mockCb = GetCallback(screenCapture);
     if (mockCb != nullptr) {
@@ -60,8 +60,8 @@ void ScreenCaptureCapiMock::OnErrorNew(OH_AVScreenCapture *screenCapture, int32_
     }
 }
 
-void ScreenCaptureCapiMock::OnBufferAvailable(OH_AVScreenCapture *screenCapture, OH_AVBuffer *buffer,
-    OH_AVScreenCaptureBufferType bufferType, int64_t timestamp, void *userData)
+void ScreenCaptureCapiMock::OnBufferAvailable(OH_AVScreenCapture* screenCapture, OH_AVBuffer* buffer,
+    OH_AVScreenCaptureBufferType bufferType, int64_t timestamp, void* userData)
 {
     UNITTEST_CHECK_AND_RETURN_LOG(buffer != nullptr, "OH_AVBuffer buffer == nullptr");
     std::shared_ptr<ScreenCaptureCallBackMock> mockCb = GetCallback(screenCapture);
@@ -70,8 +70,8 @@ void ScreenCaptureCapiMock::OnBufferAvailable(OH_AVScreenCapture *screenCapture,
     }
 }
 
-void ScreenCaptureCapiMock::OnStateChange(OH_AVScreenCapture *screenCapture,
-    OH_AVScreenCaptureStateCode stateCode, void *userData)
+void ScreenCaptureCapiMock::OnStateChange(
+    OH_AVScreenCapture* screenCapture, OH_AVScreenCaptureStateCode stateCode, void* userData)
 {
     std::shared_ptr<ScreenCaptureCallBackMock> mockCb = GetCallback(screenCapture);
     if (mockCb != nullptr) {
@@ -84,23 +84,19 @@ OH_AVScreenCaptureConfig ScreenCaptureCapiMock::Convert(AVScreenCaptureConfig co
     OH_AVScreenCaptureConfig tempConfig;
     tempConfig.captureMode = static_cast<OH_CaptureMode>(config.captureMode);
     tempConfig.dataType = static_cast<OH_DataType>(config.dataType);
-    tempConfig.audioInfo.micCapInfo = {
-        .audioSampleRate = config.audioInfo.micCapInfo.audioSampleRate,
+    tempConfig.audioInfo.micCapInfo = { .audioSampleRate = config.audioInfo.micCapInfo.audioSampleRate,
         .audioChannels = config.audioInfo.micCapInfo.audioChannels,
-        .audioSource = static_cast<OH_AudioCaptureSourceType>(config.audioInfo.micCapInfo.audioSource)
-    };
-    tempConfig.audioInfo.innerCapInfo = {
-        .audioSampleRate = config.audioInfo.innerCapInfo.audioSampleRate,
+        .audioSource = static_cast<OH_AudioCaptureSourceType>(config.audioInfo.micCapInfo.audioSource) };
+    tempConfig.audioInfo.innerCapInfo = { .audioSampleRate = config.audioInfo.innerCapInfo.audioSampleRate,
         .audioChannels = config.audioInfo.innerCapInfo.audioChannels,
-        .audioSource = static_cast<OH_AudioCaptureSourceType>(config.audioInfo.innerCapInfo.audioSource)
-    };
+        .audioSource = static_cast<OH_AudioCaptureSourceType>(config.audioInfo.innerCapInfo.audioSource) };
     tempConfig.audioInfo.audioEncInfo.audioBitrate = config.audioInfo.audioEncInfo.audioBitrate;
     tempConfig.audioInfo.audioEncInfo.audioCodecformat =
         static_cast<OH_AudioCodecFormat>(config.audioInfo.audioEncInfo.audioCodecformat);
     tempConfig.videoInfo.videoCapInfo.displayId = config.videoInfo.videoCapInfo.displayId;
     std::list<int32_t> taskIds = config.videoInfo.videoCapInfo.taskIDs;
     if (taskIds.size() > 0) {
-        int32_t *taskIds_temp = static_cast<int*>(malloc(sizeof(int)));
+        int32_t* taskIds_temp = static_cast<int*>(malloc(sizeof(int)));
         for (std::list<int32_t>::iterator its = taskIds.begin(); its != taskIds.end(); ++its) {
             *taskIds_temp = *its;
             taskIds_temp++;
@@ -112,14 +108,13 @@ OH_AVScreenCaptureConfig ScreenCaptureCapiMock::Convert(AVScreenCaptureConfig co
     tempConfig.videoInfo.videoCapInfo.videoFrameHeight = config.videoInfo.videoCapInfo.videoFrameHeight;
     tempConfig.videoInfo.videoCapInfo.videoSource =
         static_cast<OH_VideoSourceType>(config.videoInfo.videoCapInfo.videoSource);
-    tempConfig.videoInfo.videoEncInfo = {
-        .videoCodec = static_cast<OH_VideoCodecFormat>(config.videoInfo.videoEncInfo.videoCodec),
+    tempConfig.videoInfo.videoEncInfo = { .videoCodec = static_cast<OH_VideoCodecFormat>(
+                                              config.videoInfo.videoEncInfo.videoCodec),
         .videoBitrate = static_cast<OH_VideoCodecFormat>(config.videoInfo.videoEncInfo.videoBitrate),
-        .videoFrameRate = static_cast<OH_VideoCodecFormat>(config.videoInfo.videoEncInfo.videoFrameRate)
-    };
+        .videoFrameRate = static_cast<OH_VideoCodecFormat>(config.videoInfo.videoEncInfo.videoFrameRate) };
     std::string url = config.recorderInfo.url;
     if (!(url.empty())) {
-        tempConfig.recorderInfo.url = const_cast<char *>(config.recorderInfo.url.c_str());
+        tempConfig.recorderInfo.url = const_cast<char*>(config.recorderInfo.url.c_str());
         tempConfig.recorderInfo.urlLen = config.recorderInfo.url.size();
     }
     if (config.recorderInfo.fileFormat == ContainerFormatType::CFT_MPEG_4A) {
@@ -130,7 +125,7 @@ OH_AVScreenCaptureConfig ScreenCaptureCapiMock::Convert(AVScreenCaptureConfig co
     return tempConfig;
 }
 
-std::shared_ptr<ScreenCaptureCallBackMock> ScreenCaptureCapiMock::GetCallback(OH_AVScreenCapture *screenCapture)
+std::shared_ptr<ScreenCaptureCallBackMock> ScreenCaptureCapiMock::GetCallback(OH_AVScreenCapture* screenCapture)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (mockCbMap_.empty()) {
@@ -142,7 +137,7 @@ std::shared_ptr<ScreenCaptureCallBackMock> ScreenCaptureCapiMock::GetCallback(OH
     return nullptr;
 }
 
-void ScreenCaptureCapiMock::DelCallback(OH_AVScreenCapture *screenCapture)
+void ScreenCaptureCapiMock::DelCallback(OH_AVScreenCapture* screenCapture)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (mockCbMap_.empty()) {
@@ -154,8 +149,8 @@ void ScreenCaptureCapiMock::DelCallback(OH_AVScreenCapture *screenCapture)
     }
 }
 
-void ScreenCaptureCapiMock::SetScreenCaptureCallback(OH_AVScreenCapture *screencapture,
-    std::shared_ptr<ScreenCaptureCallBackMock> cb)
+void ScreenCaptureCapiMock::SetScreenCaptureCallback(
+    OH_AVScreenCapture* screencapture, std::shared_ptr<ScreenCaptureCallBackMock> cb)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     mockCbMap_[screencapture] = cb;
@@ -276,17 +271,17 @@ int32_t ScreenCaptureCapiMock::ResizeCanvas(int32_t width, int32_t height)
     return OH_AVScreenCapture_ResizeCanvas(screenCapture_, width, height);
 }
 
-int32_t ScreenCaptureCapiMock::SkipPrivacyMode(int32_t *windowIDs, int32_t windowCount)
+int32_t ScreenCaptureCapiMock::SkipPrivacyMode(int32_t* windowIDs, int32_t windowCount)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(screenCapture_ != nullptr, MSERR_INVALID_OPERATION, "screenCapture_ == nullptr");
     return OH_AVScreenCapture_SkipPrivacyMode(screenCapture_, windowIDs, windowCount);
 }
 
-int32_t ScreenCaptureCapiMock::AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer,
-    AudioCaptureSourceType type)
+int32_t ScreenCaptureCapiMock::AcquireAudioBuffer(
+    std::shared_ptr<AudioBuffer>& audioBuffer, AudioCaptureSourceType type)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(screenCapture_ != nullptr, MSERR_INVALID_OPERATION, "screenCapture_ == nullptr");
-    OH_AudioBuffer *buffer = static_cast<OH_AudioBuffer *>(malloc(sizeof(OH_AudioBuffer)));
+    OH_AudioBuffer* buffer = static_cast<OH_AudioBuffer*>(malloc(sizeof(OH_AudioBuffer)));
     if (buffer == nullptr) {
         return MSERR_INVALID_OPERATION;
     }
@@ -294,17 +289,16 @@ int32_t ScreenCaptureCapiMock::AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &
     int32_t ret = OH_AVScreenCapture_AcquireAudioBuffer(screenCapture_, &buffer, t_type);
     if (ret == AV_SCREEN_CAPTURE_ERR_OK) {
         // If ret is not AV_SCREEN_CAPTURE_ERR_OK, the object referenced by buffer is not initialized and can't be used.
-        audioBuffer =
-            std::make_shared<AudioBuffer>(buffer->buf, buffer->size, buffer->timestamp,
-                static_cast<AudioCaptureSourceType>(buffer->type));
+        audioBuffer = std::make_shared<AudioBuffer>(
+            buffer->buf, buffer->size, buffer->timestamp, static_cast<AudioCaptureSourceType>(buffer->type));
     }
     free(buffer);
     buffer = nullptr;
     return ret;
 }
 
-sptr<OHOS::SurfaceBuffer> ScreenCaptureCapiMock::AcquireVideoBuffer(int32_t &fence, int64_t &timestamp,
-    OHOS::Rect &damage)
+sptr<OHOS::SurfaceBuffer> ScreenCaptureCapiMock::AcquireVideoBuffer(
+    int32_t& fence, int64_t& timestamp, OHOS::Rect& damage)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(screenCapture_ != nullptr, nullptr, "screenCapture_ == nullptr");
     OH_Rect damage_ = {
@@ -316,7 +310,7 @@ sptr<OHOS::SurfaceBuffer> ScreenCaptureCapiMock::AcquireVideoBuffer(int32_t &fen
     OH_NativeBuffer* buffer = OH_AVScreenCapture_AcquireVideoBuffer(screenCapture_, &fence, &timestamp, &damage_);
     sptr<OHOS::SurfaceBuffer> surfacebuffer;
     if (buffer != nullptr) {
-        surfacebuffer =  OHOS::SurfaceBuffer::NativeBufferToSurfaceBuffer(buffer);
+        surfacebuffer = OHOS::SurfaceBuffer::NativeBufferToSurfaceBuffer(buffer);
     }
     return surfacebuffer;
 }
@@ -334,7 +328,7 @@ int32_t ScreenCaptureCapiMock::ReleaseVideoBuffer()
     return OH_AVScreenCapture_ReleaseVideoBuffer(screenCapture_);
 }
 
-int32_t ScreenCaptureCapiMock::ExcludeWindowContent(int32_t *windowIDs, int32_t windowCount)
+int32_t ScreenCaptureCapiMock::ExcludeWindowContent(int32_t* windowIDs, int32_t windowCount)
 {
     int32_t ret = MSERR_OK;
     UNITTEST_CHECK_AND_RETURN_RET_LOG(screenCapture_ != nullptr, MSERR_INVALID_OPERATION, "screenCapture_ == nullptr");
@@ -356,7 +350,7 @@ int32_t ScreenCaptureCapiMock::ExcludeAudioContent(AVScreenCaptureFilterableAudi
         UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "release content failed");
     }
     contentFilter_ = OH_AVScreenCapture_CreateContentFilter();
-    OH_AVScreenCapture_ContentFilter_AddAudioContent(contentFilter_,
-        static_cast<OH_AVScreenCaptureFilterableAudioContent>(audioType));
+    OH_AVScreenCapture_ContentFilter_AddAudioContent(
+        contentFilter_, static_cast<OH_AVScreenCaptureFilterableAudioContent>(audioType));
     return OH_AVScreenCapture_ExcludeContent(screenCapture_, contentFilter_);
 }

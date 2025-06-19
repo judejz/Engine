@@ -44,8 +44,8 @@ public:
      * @param netLinkInfo Network link information
      * @param callback Network monitor callback weak reference
      */
-    NetMonitor(uint32_t netId, NetBearType bearType, const NetLinkInfo &netLinkInfo,
-               const std::weak_ptr<INetMonitorCallback> &callback);
+    NetMonitor(uint32_t netId, NetBearType bearType, const NetLinkInfo& netLinkInfo,
+        const std::weak_ptr<INetMonitorCallback>& callback);
 
     /**
      * Destroy the NetMonitor
@@ -82,7 +82,7 @@ public:
      * Update global http proxy
      *
      */
-    void UpdateGlobalHttpProxy(const HttpProxy &httpProxy);
+    void UpdateGlobalHttpProxy(const HttpProxy& httpProxy);
 
 private:
     void LoadGlobalHttpProxy();

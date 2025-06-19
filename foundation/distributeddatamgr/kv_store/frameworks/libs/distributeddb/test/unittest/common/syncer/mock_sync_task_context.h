@@ -63,7 +63,7 @@ public:
 
     MOCK_CONST_METHOD0(GetRequestSessionId, uint32_t(void));
 
-    MOCK_CONST_METHOD1(GetSchemaSyncStatus, std::pair<bool, bool>(QuerySyncObject &));
+    MOCK_CONST_METHOD1(GetSchemaSyncStatus, std::pair<bool, bool>(QuerySyncObject&));
 
     void CallCommErrHandlerFuncInner(int errCode, uint32_t sessionId)
     {
@@ -80,7 +80,7 @@ public:
         lastFullSyncTaskStatus_ = static_cast<int>(lastFullSyncTaskStatus);
     }
 
-    void RegForkGetDeviceIdFunc(const std::function<void ()> &forkGetDeviceIdFunc)
+    void RegForkGetDeviceIdFunc(const std::function<void()>& forkGetDeviceIdFunc)
     {
         forkGetDeviceIdFunc_ = forkGetDeviceIdFunc;
     }
@@ -93,7 +93,7 @@ public:
         return SingleVerKvSyncTaskContext::GetDeviceId();
     }
 
-    void SetSyncOperation(SyncOperation *operation)
+    void SetSyncOperation(SyncOperation* operation)
     {
         syncOperation_ = operation;
     }
@@ -112,8 +112,9 @@ public:
     {
         isAutoSync_ = autoSync;
     }
+
 private:
-    std::function<void ()> forkGetDeviceIdFunc_;
+    std::function<void()> forkGetDeviceIdFunc_;
 };
 } // namespace DistributedDB
-#endif  // #define MOCK_SYNC_TASK_CONTEXT_H
+#endif // #define MOCK_SYNC_TASK_CONTEXT_H

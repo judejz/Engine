@@ -98,39 +98,38 @@ void Init()
 
 void Prompt()
 {
-    printf(
-        "\n-----------start test netsys api--------------\n"
-        "0 TestSetResolverConfig\n"
-        "1 TestCreateNetworkCache\n"
-        "2 TestFlushNetworkCache\n"
-        "3 TestDestroyNetworkCache\n"
-        "5 TestInterfaceSetMtu\n"
-        "6 TestInterfaceGetMtu\n"
-        "7 TestRegisterNotifyCallback\n"
-        "8 TestNetworkAddRoute\n"
-        "9 TestNetworkRemoveRoute\n"
-        "10 TestNetworkAddRouteParcel\n"
-        "11 TestNetWorkRemoveRouteParcel\n"
-        "12 TestNetworkSetDefault\n"
-        "13 TestNetworkGetDefault\n"
-        "14 TestNetworkCreatePhysical\n"
-        "15 TestInterfaceAddAddress\n"
-        "16 TestInterfaceDelAddress\n"
-        "17 TestNetworkAddInterface\n"
-        "18 TestNetworkRemoveInterface\n"
-        "19 TestGetFwmarkForNetwork\n"
-        "20 TestInterfaceSetCfg\n"
-        "21 TestNetworkClearDefault\n"
-        "22 TestNetGetProcSysNet\n"
-        "23 TestInterfaceGetCfg\n"
-        "24 TestGetResolverConfig\n"
-        "25 TestNetworkClearDefault\n"
-        "26 TestNetworkGetDefaultUnion\n"
-        "27 TestNetworkAddInterfaceWIFI\n"
-        "28 TestNetworkRemoveInterfaceWIFI\n"
-        "29 TestNetworkSetDefaultWIFI\n"
-        "30 SetTcpBufferSizes\n"
-        "100:exit \n");
+    printf("\n-----------start test netsys api--------------\n"
+           "0 TestSetResolverConfig\n"
+           "1 TestCreateNetworkCache\n"
+           "2 TestFlushNetworkCache\n"
+           "3 TestDestroyNetworkCache\n"
+           "5 TestInterfaceSetMtu\n"
+           "6 TestInterfaceGetMtu\n"
+           "7 TestRegisterNotifyCallback\n"
+           "8 TestNetworkAddRoute\n"
+           "9 TestNetworkRemoveRoute\n"
+           "10 TestNetworkAddRouteParcel\n"
+           "11 TestNetWorkRemoveRouteParcel\n"
+           "12 TestNetworkSetDefault\n"
+           "13 TestNetworkGetDefault\n"
+           "14 TestNetworkCreatePhysical\n"
+           "15 TestInterfaceAddAddress\n"
+           "16 TestInterfaceDelAddress\n"
+           "17 TestNetworkAddInterface\n"
+           "18 TestNetworkRemoveInterface\n"
+           "19 TestGetFwmarkForNetwork\n"
+           "20 TestInterfaceSetCfg\n"
+           "21 TestNetworkClearDefault\n"
+           "22 TestNetGetProcSysNet\n"
+           "23 TestInterfaceGetCfg\n"
+           "24 TestGetResolverConfig\n"
+           "25 TestNetworkClearDefault\n"
+           "26 TestNetworkGetDefaultUnion\n"
+           "27 TestNetworkAddInterfaceWIFI\n"
+           "28 TestNetworkRemoveInterfaceWIFI\n"
+           "29 TestNetworkSetDefaultWIFI\n"
+           "30 SetTcpBufferSizes\n"
+           "100:exit \n");
 }
 
 int32_t GetInputData()
@@ -146,7 +145,7 @@ int32_t GetInputData()
     return input;
 }
 
-void ProcessInput(bool &loopFlag)
+void ProcessInput(bool& loopFlag)
 {
     int32_t inputCMD = GetInputData();
     printf("Your choice is %d \n", inputCMD);
@@ -170,8 +169,8 @@ void ProcessInput(bool &loopFlag)
             break;
     }
 }
-}
-int main(int argc, char const *argv[])
+} // namespace
+int main(int argc, char const* argv[])
 {
     Init();
     bool loopFlag = true;

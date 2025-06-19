@@ -33,10 +33,10 @@ class ScreenCaptureAudioSourceTypeFuzzer : public TestScreenCapture {
 public:
     ScreenCaptureAudioSourceTypeFuzzer();
     ~ScreenCaptureAudioSourceTypeFuzzer();
-    bool FuzzScreenCaptureAudioSourceType(uint8_t *data, size_t size);
+    bool FuzzScreenCaptureAudioSourceType(uint8_t* data, size_t size);
     std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
 };
 } // namespace Media
-bool FuzzTestScreenCaptureAudioSourceType(uint8_t *data, size_t size);
+bool FuzzTestScreenCaptureAudioSourceType(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

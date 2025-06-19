@@ -32,9 +32,9 @@ class RecorderSetLocationFuzzer : public TestRecorder {
 public:
     RecorderSetLocationFuzzer();
     ~RecorderSetLocationFuzzer();
-    bool FuzzRecorderSetLocation(uint8_t *data, size_t size);
+    bool FuzzRecorderSetLocation(uint8_t* data, size_t size);
 };
-}
-bool FuzzTestRecorderSetLocation(uint8_t *data, size_t size);
-}
+} // namespace Media
+bool FuzzTestRecorderSetLocation(uint8_t* data, size_t size);
+} // namespace OHOS
 #endif

@@ -204,12 +204,12 @@ bool SkiaPaint::GetFillPath(const Pen& pen, const Path& src, Path& dst, const Re
         return false;
     }
     if (!rect) {
-        return skPaint.getFillPath(srcPathImpl->GetMutablePath(), &dstPathImpl->GetMutablePath(),
-                                   nullptr, matrixImpl->ExportMatrix());
+        return skPaint.getFillPath(
+            srcPathImpl->GetMutablePath(), &dstPathImpl->GetMutablePath(), nullptr, matrixImpl->ExportMatrix());
     }
     SkRect skRect = SkRect::MakeLTRB(rect->GetLeft(), rect->GetTop(), rect->GetRight(), rect->GetBottom());
-    return skPaint.getFillPath(srcPathImpl->GetMutablePath(), &dstPathImpl->GetMutablePath(),
-                               &skRect, matrixImpl->ExportMatrix());
+    return skPaint.getFillPath(
+        srcPathImpl->GetMutablePath(), &dstPathImpl->GetMutablePath(), &skRect, matrixImpl->ExportMatrix());
 }
 
 bool SkiaPaint::CanComputeFastBounds(const Brush& brush)

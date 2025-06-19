@@ -21,6 +21,7 @@
 namespace OHOS::Ace {
 class MockVibrator : public Vibrator {
     DECLARE_ACE_TYPE(MockVibrator, Vibrator);
+
 public:
     ~MockVibrator() override = default;
 

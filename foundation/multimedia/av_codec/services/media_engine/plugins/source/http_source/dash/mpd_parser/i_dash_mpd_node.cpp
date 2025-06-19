@@ -33,7 +33,7 @@ namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
 // ISO/IEC 23009-1 define MPD node
-IDashMpdNode *IDashMpdNode::CreateNode(const std::string &nodeName)
+IDashMpdNode* IDashMpdNode::CreateNode(const std::string& nodeName)
 {
     if (nodeName == "MPD") {
         return new DashMpdNode();
@@ -91,13 +91,13 @@ IDashMpdNode *IDashMpdNode::CreateNode(const std::string &nodeName)
     return nullptr;
 }
 
-void IDashMpdNode::DestroyNode(IDashMpdNode *node)
+void IDashMpdNode::DestroyNode(IDashMpdNode* node)
 {
     if (node != nullptr) {
         delete node;
     }
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

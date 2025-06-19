@@ -22,8 +22,7 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS {
-class OH_Drawing_PlaceHolderTest : public testing::Test {
-};
+class OH_Drawing_PlaceHolderTest : public testing::Test {};
 
 /*
  * @tc.name: OH_Drawing_PlaceHolderTest001
@@ -44,4 +43,4 @@ HWTEST_F(OH_Drawing_PlaceHolderTest, OH_Drawing_PlaceHolderTest001, TestSize.Lev
     EXPECT_EQ(holder.textbaseline_, textBaseLine);
     EXPECT_EQ(holder.baselineOffset_, baseLineOffset);
 }
-}
+} // namespace OHOS

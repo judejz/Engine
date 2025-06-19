@@ -33,7 +33,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 using namespace NetStatsDatabaseDefines;
 namespace {
-constexpr const char *IFACE_LO = "lo";
+constexpr const char* IFACE_LO = "lo";
 } // namespace
 
 int32_t NetStatsCached::StartCached()
@@ -67,41 +67,41 @@ int32_t NetStatsCached::StartCached()
     return ret;
 }
 
-void NetStatsCached::GetUidStatsCached(std::vector<NetStatsInfo> &uidStatsInfo)
+void NetStatsCached::GetUidStatsCached(std::vector<NetStatsInfo>& uidStatsInfo)
 {
     std::lock_guard<ffrt::mutex> lock(lock_);
     uidStatsInfo.insert(uidStatsInfo.end(), stats_.GetUidStatsInfo().begin(), stats_.GetUidStatsInfo().end());
 }
 
-void NetStatsCached::GetUidSimStatsCached(std::vector<NetStatsInfo> &uidSimStatsInfo)
+void NetStatsCached::GetUidSimStatsCached(std::vector<NetStatsInfo>& uidSimStatsInfo)
 {
     std::lock_guard<ffrt::mutex> lock(lock_);
     std::transform(stats_.GetUidSimStatsInfo().begin(), stats_.GetUidSimStatsInfo().end(),
-                   std::back_inserter(uidSimStatsInfo), [](NetStatsInfo &info) {
-                       info.uid_ = Sim_UID;
-                       return info;
-                   });
+        std::back_inserter(uidSimStatsInfo), [](NetStatsInfo& info) {
+            info.uid_ = Sim_UID;
+            return info;
+        });
 }
 
-void NetStatsCached::GetUidPushStatsCached(std::vector<NetStatsInfo> &uidPushStatsInfo)
+void NetStatsCached::GetUidPushStatsCached(std::vector<NetStatsInfo>& uidPushStatsInfo)
 {
     std::lock_guard<ffrt::mutex> lock(lock_);
     uidPushStatsInfo.insert(uidPushStatsInfo.end(), uidPushStatsInfo_.begin(), uidPushStatsInfo_.end());
 }
 
-void NetStatsCached::GetAllPushStatsCached(std::vector<NetStatsInfo> &uidPushStatsInfo)
+void NetStatsCached::GetAllPushStatsCached(std::vector<NetStatsInfo>& uidPushStatsInfo)
 {
     std::lock_guard<ffrt::mutex> lock(lock_);
     uidPushStatsInfo.insert(uidPushStatsInfo.end(), allPushStatsInfo_.begin(), allPushStatsInfo_.end());
 }
 
-void NetStatsCached::GetIfaceStatsCached(std::vector<NetStatsInfo> &ifaceStatsInfo)
+void NetStatsCached::GetIfaceStatsCached(std::vector<NetStatsInfo>& ifaceStatsInfo)
 {
     std::lock_guard<ffrt::mutex> lock(lock_);
     ifaceStatsInfo.insert(ifaceStatsInfo.end(), stats_.GetIfaceStatsInfo().begin(), stats_.GetIfaceStatsInfo().end());
 }
 
-void NetStatsCached::SetAppStats(const PushStatsInfo &info)
+void NetStatsCached::SetAppStats(const PushStatsInfo& info)
 {
     std::lock_guard<ffrt::mutex> lock(lock_);
     NetStatsInfo stats;
@@ -119,19 +119,19 @@ void NetStatsCached::SetAppStats(const PushStatsInfo &info)
     uidPushStatsInfo_.push_back(std::move(stats));
 }
 
-void NetStatsCached::GetKernelStats(std::vector<NetStatsInfo> &statsInfo)
+void NetStatsCached::GetKernelStats(std::vector<NetStatsInfo>& statsInfo)
 {
     std::lock_guard<ffrt::mutex> lock(lock_);
     std::vector<NetStatsInfo> allInfos;
     NetsysController::GetInstance().GetAllStatsInfo(allInfos);
-    ifaceNameIdentMap_.Iterate([&allInfos](const std::string &k, const std::string &v) {
-        std::for_each(allInfos.begin(), allInfos.end(), [&k, &v](NetStatsInfo &item) {
+    ifaceNameIdentMap_.Iterate([&allInfos](const std::string& k, const std::string& v) {
+        std::for_each(allInfos.begin(), allInfos.end(), [&k, &v](NetStatsInfo& item) {
             if (item.iface_ == k) {
                 item.ident_ = v;
             }
         });
     });
-    std::for_each(allInfos.begin(), allInfos.end(), [this, &statsInfo](NetStatsInfo &info) {
+    std::for_each(allInfos.begin(), allInfos.end(), [this, &statsInfo](NetStatsInfo& info) {
         if (info.iface_ == IFACE_LO) {
             return;
         }
@@ -144,14 +144,14 @@ void NetStatsCached::GetKernelStats(std::vector<NetStatsInfo> &statsInfo)
     });
     std::vector<NetStatsInfo> SimInfos;
     NetsysController::GetInstance().GetAllSimStatsInfo(SimInfos);
-    ifaceNameIdentMap_.Iterate([&SimInfos](const std::string &k, const std::string &v) {
-        std::for_each(SimInfos.begin(), SimInfos.end(), [&k, &v](NetStatsInfo &item) {
+    ifaceNameIdentMap_.Iterate([&SimInfos](const std::string& k, const std::string& v) {
+        std::for_each(SimInfos.begin(), SimInfos.end(), [&k, &v](NetStatsInfo& item) {
             if (item.iface_ == k) {
                 item.ident_ = v;
             }
         });
     });
-    std::for_each(SimInfos.begin(), SimInfos.end(), [this, &statsInfo](NetStatsInfo &info) {
+    std::for_each(SimInfos.begin(), SimInfos.end(), [this, &statsInfo](NetStatsInfo& info) {
         if (info.iface_ == IFACE_LO) {
             return;
         }
@@ -165,20 +165,20 @@ void NetStatsCached::GetKernelStats(std::vector<NetStatsInfo> &statsInfo)
     });
 }
 
-NetStatsInfo NetStatsCached::GetIncreasedStats(const NetStatsInfo &info)
+NetStatsInfo NetStatsCached::GetIncreasedStats(const NetStatsInfo& info)
 {
     auto findRet = std::find_if(lastUidStatsInfo_.begin(), lastUidStatsInfo_.end(),
-                                [&info](const NetStatsInfo &lastInfo) { return info.Equals(lastInfo); });
+        [&info](const NetStatsInfo& lastInfo) { return info.Equals(lastInfo); });
     if (findRet == lastUidStatsInfo_.end()) {
         return info;
     }
     return info - *findRet;
 }
 
-NetStatsInfo NetStatsCached::GetIncreasedSimStats(const NetStatsInfo &info)
+NetStatsInfo NetStatsCached::GetIncreasedSimStats(const NetStatsInfo& info)
 {
     auto findRet = std::find_if(lastUidSimStatsInfo_.begin(), lastUidSimStatsInfo_.end(),
-                                [&info](const NetStatsInfo &lastInfo) { return info.Equals(lastInfo); });
+        [&info](const NetStatsInfo& lastInfo) { return info.Equals(lastInfo); });
     if (findRet == lastUidSimStatsInfo_.end()) {
         return info;
     }
@@ -194,20 +194,20 @@ void NetStatsCached::CacheUidStats()
         return;
     }
 
-    ifaceNameIdentMap_.Iterate([&statsInfos](const std::string &k, const std::string &v) {
-        std::for_each(statsInfos.begin(), statsInfos.end(), [&k, &v](NetStatsInfo &item) {
+    ifaceNameIdentMap_.Iterate([&statsInfos](const std::string& k, const std::string& v) {
+        std::for_each(statsInfos.begin(), statsInfos.end(), [&k, &v](NetStatsInfo& item) {
             if (item.iface_ == k) {
                 item.ident_ = v;
             }
         });
     });
 
-    std::for_each(statsInfos.begin(), statsInfos.end(), [this](NetStatsInfo &info) {
+    std::for_each(statsInfos.begin(), statsInfos.end(), [this](NetStatsInfo& info) {
         if (info.iface_ == IFACE_LO) {
             return;
         }
         auto findRet = std::find_if(lastUidStatsInfo_.begin(), lastUidStatsInfo_.end(),
-                                    [this, &info](const NetStatsInfo &lastInfo) { return info.Equals(lastInfo); });
+            [this, &info](const NetStatsInfo& lastInfo) { return info.Equals(lastInfo); });
         if (findRet == lastUidStatsInfo_.end()) {
             stats_.PushUidStats(info);
             return;
@@ -221,21 +221,19 @@ void NetStatsCached::CacheUidStats()
 void NetStatsCached::CacheAppStats()
 {
     std::vector<NetStatsInfo> pushInfos;
-    std::for_each(uidPushStatsInfo_.begin(), uidPushStatsInfo_.end(), [&pushInfos](NetStatsInfo &info) {
-        auto findRet = std::find_if(pushInfos.begin(), pushInfos.end(),
-                                    [&info](const NetStatsInfo &item) { return info.Equals(item); });
+    std::for_each(uidPushStatsInfo_.begin(), uidPushStatsInfo_.end(), [&pushInfos](NetStatsInfo& info) {
+        auto findRet = std::find_if(
+            pushInfos.begin(), pushInfos.end(), [&info](const NetStatsInfo& item) { return info.Equals(item); });
         if (findRet == pushInfos.end()) {
             pushInfos.push_back(info);
             return;
         }
         *findRet += info;
     });
-    std::for_each(pushInfos.begin(), pushInfos.end(), [this](auto &item) {
+    std::for_each(pushInfos.begin(), pushInfos.end(), [this](auto& item) {
         stats_.PushUidStats(item);
         auto findRet = std::find_if(allPushStatsInfo_.begin(), allPushStatsInfo_.end(),
-                                    [&item](const NetStatsInfo &info) {
-                                        return info.Equals(item) && info.ident_ == item.ident_;
-                                    });
+            [&item](const NetStatsInfo& info) { return info.Equals(item) && info.ident_ == item.ident_; });
         if (findRet == allPushStatsInfo_.end()) {
             allPushStatsInfo_.push_back(item);
             return;
@@ -254,20 +252,20 @@ void NetStatsCached::CacheUidSimStats()
         return;
     }
 
-    ifaceNameIdentMap_.Iterate([&statsInfos](const std::string &k, const std::string &v) {
-        std::for_each(statsInfos.begin(), statsInfos.end(), [&k, &v](NetStatsInfo &item) {
+    ifaceNameIdentMap_.Iterate([&statsInfos](const std::string& k, const std::string& v) {
+        std::for_each(statsInfos.begin(), statsInfos.end(), [&k, &v](NetStatsInfo& item) {
             if (item.iface_ == k) {
                 item.ident_ = v;
             }
         });
     });
 
-    std::for_each(statsInfos.begin(), statsInfos.end(), [this](NetStatsInfo &info) {
+    std::for_each(statsInfos.begin(), statsInfos.end(), [this](NetStatsInfo& info) {
         if (info.iface_ == IFACE_LO) {
             return;
         }
         auto findRet = std::find_if(lastUidSimStatsInfo_.begin(), lastUidSimStatsInfo_.end(),
-                                    [this, &info](const NetStatsInfo &lastInfo) { return info.Equals(lastInfo); });
+            [this, &info](const NetStatsInfo& lastInfo) { return info.Equals(lastInfo); });
         if (findRet == lastUidSimStatsInfo_.end()) {
             stats_.PushUidSimStats(info);
             return;
@@ -281,20 +279,20 @@ void NetStatsCached::CacheUidSimStats()
 void NetStatsCached::CacheIfaceStats()
 {
     std::vector<std::string> ifNameList = NetsysController::GetInstance().InterfaceGetList();
-    std::for_each(ifNameList.begin(), ifNameList.end(), [this](const auto &ifName) {
+    std::for_each(ifNameList.begin(), ifNameList.end(), [this](const auto& ifName) {
         if (ifName == IFACE_LO) {
             return;
         }
         NetStatsInfo statsInfo;
         statsInfo.iface_ = ifName;
-        NetsysController::GetInstance().GetIfaceStats(statsInfo.rxBytes_,
-                                                      static_cast<uint32_t>(StatsType::STATS_TYPE_RX_BYTES), ifName);
-        NetsysController::GetInstance().GetIfaceStats(statsInfo.rxPackets_,
-                                                      static_cast<uint32_t>(StatsType::STATS_TYPE_RX_PACKETS), ifName);
-        NetsysController::GetInstance().GetIfaceStats(statsInfo.txBytes_,
-                                                      static_cast<uint32_t>(StatsType::STATS_TYPE_TX_BYTES), ifName);
-        NetsysController::GetInstance().GetIfaceStats(statsInfo.txPackets_,
-                                                      static_cast<uint32_t>(StatsType::STATS_TYPE_TX_PACKETS), ifName);
+        NetsysController::GetInstance().GetIfaceStats(
+            statsInfo.rxBytes_, static_cast<uint32_t>(StatsType::STATS_TYPE_RX_BYTES), ifName);
+        NetsysController::GetInstance().GetIfaceStats(
+            statsInfo.rxPackets_, static_cast<uint32_t>(StatsType::STATS_TYPE_RX_PACKETS), ifName);
+        NetsysController::GetInstance().GetIfaceStats(
+            statsInfo.txBytes_, static_cast<uint32_t>(StatsType::STATS_TYPE_TX_BYTES), ifName);
+        NetsysController::GetInstance().GetIfaceStats(
+            statsInfo.txPackets_, static_cast<uint32_t>(StatsType::STATS_TYPE_TX_PACKETS), ifName);
         auto findRet = lastIfaceStatsMap_.find(ifName);
         if (findRet == lastIfaceStatsMap_.end()) {
             stats_.PushIfaceStats(statsInfo);
@@ -376,7 +374,7 @@ void NetStatsCached::SetCycleThreshold(uint32_t threshold)
 void NetStatsCached::ForceUpdateStats()
 {
     isForce_ = true;
-    std::function<void()> netCachedStats = [this] () {
+    std::function<void()> netCachedStats = [this]() {
         CacheStats();
         WriteStats();
         isForce_ = false;
@@ -401,14 +399,14 @@ void NetStatsCached::ForceDeleteStats(uint32_t uid)
     stats_.ResetUidStats(uid);
     stats_.ResetUidSimStats(uid);
     lastUidStatsInfo_.erase(std::remove_if(lastUidStatsInfo_.begin(), lastUidStatsInfo_.end(),
-                                           [uid](const auto &item) { return item.uid_ == uid; }),
-                            lastUidStatsInfo_.end());
+                                [uid](const auto& item) { return item.uid_ == uid; }),
+        lastUidStatsInfo_.end());
     lastUidSimStatsInfo_.erase(std::remove_if(lastUidSimStatsInfo_.begin(), lastUidSimStatsInfo_.end(),
-                                              [uid](const auto &item) { return item.uid_ == uid; }),
-                               lastUidSimStatsInfo_.end());
+                                   [uid](const auto& item) { return item.uid_ == uid; }),
+        lastUidSimStatsInfo_.end());
     uidPushStatsInfo_.erase(std::remove_if(uidPushStatsInfo_.begin(), uidPushStatsInfo_.end(),
-                                           [uid](const auto &item) { return item.uid_ == uid; }),
-                            uidPushStatsInfo_.end());
+                                [uid](const auto& item) { return item.uid_ == uid; }),
+        uidPushStatsInfo_.end());
 }
 
 void NetStatsCached::Reset() {}

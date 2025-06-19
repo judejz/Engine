@@ -22,12 +22,12 @@
 
 namespace OHOS {
 namespace Media {
-#define RETURN_IF(cond, ret, ...)        \
-do {                                     \
-    if (!(cond)) {                       \
-        return ret;                      \
-    }                                    \
-} while (0)
+#define RETURN_IF(cond, ret, ...) \
+    do {                          \
+        if (!(cond)) {            \
+            return ret;           \
+        }                         \
+    } while (0)
 
 class TestRecorder : public NoCopyable {
 public:
@@ -43,44 +43,44 @@ public:
     const std::string AUDIO_VIDEO = "av";
     uint32_t nowFrame = 0;
 
-    void CameraServicesForAudio(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void CameraServicesForVideo(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    bool RequesetBuffer(const std::string &recorderType, RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void StopBuffer(const std::string &recorderType);
+    void CameraServicesForAudio(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void CameraServicesForVideo(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    bool RequesetBuffer(const std::string& recorderType, RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void StopBuffer(const std::string& recorderType);
     bool GetStubFile();
     void HDICreateESBuffer();
     void HDICreateYUVBuffer();
     uint64_t GetPts();
-    void SetVideoSource(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetAudioSource(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetOutputFormat(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetAudioEncoder(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetAudioSampleRate(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetAudioChannels(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetAudioEncodingBitRate(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetMaxDuration(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetOutputFile(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetDataSource(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetRecorderCallback(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void Prepare(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void Start(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void Pause(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void Resume(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void Stop(bool block, RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void Reset(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void Release(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
+    void SetVideoSource(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetAudioSource(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetOutputFormat(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetAudioEncoder(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetAudioSampleRate(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetAudioChannels(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetAudioEncodingBitRate(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetMaxDuration(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetOutputFile(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetDataSource(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetRecorderCallback(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void Prepare(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void Start(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void Pause(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void Resume(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void Stop(bool block, RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void Reset(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void Release(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
     bool CreateRecorder();
-    void SetVideoEncoder(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetVideoSize(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetVideoFrameRate(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetVideoEncodingBitRate(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetCaptureRate(RecorderTestParam::VideoRecorderConfig_ &recorderConfig, double fps);
-    void SetNextOutputFile(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    bool GetSurface(RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetMaxFileSize(int64_t size, RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
+    void SetVideoEncoder(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetVideoSize(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetVideoFrameRate(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetVideoEncodingBitRate(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetCaptureRate(RecorderTestParam::VideoRecorderConfig_& recorderConfig, double fps);
+    void SetNextOutputFile(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    bool GetSurface(RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetMaxFileSize(int64_t size, RecorderTestParam::VideoRecorderConfig_& recorderConfig);
     void SetFileSplitDuration(FileSplitType type, int64_t timestamp, uint32_t duration,
-        RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
-    void SetParameter(int32_t sourceId, const Format &format, RecorderTestParam::VideoRecorderConfig_ &recorderConfig);
+        RecorderTestParam::VideoRecorderConfig_& recorderConfig);
+    void SetParameter(int32_t sourceId, const Format& format, RecorderTestParam::VideoRecorderConfig_& recorderConfig);
     void CloseFile();
 
 private:
@@ -98,11 +98,12 @@ public:
 
     void OnError(RecorderErrorType errorType, int32_t errorCode) override;
     void OnInfo(int32_t type, int32_t extra) override;
-    void OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRecorderChangeInfo) override;
+    void OnAudioCaptureChange(const AudioRecorderChangeInfo& audioRecorderChangeInfo) override;
     int32_t GetErrorCode();
+
 private:
     int32_t errorCode_ = 0;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif

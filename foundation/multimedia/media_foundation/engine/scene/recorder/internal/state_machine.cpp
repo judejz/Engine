@@ -23,9 +23,7 @@ namespace OHOS {
 namespace Media {
 namespace Record {
 StateMachine::StateMachine(RecorderExecutor& executor)
-    : Task("StateMachine"),
-      intentSync_("fsmSync"),
-      curState_(std::make_shared<InitState>(StateId::INIT, executor)),
+    : Task("StateMachine"), intentSync_("fsmSync"), curState_(std::make_shared<InitState>(StateId::INIT, executor)),
       jobs_("StateMachineJobQue")
 {
     AddState(curState_);
@@ -70,10 +68,9 @@ ErrorCode StateMachine::SendEvent(Intent intent, const Plugin::Any& param)
 {
     constexpr int timeoutMs = 30000; /// 30000 ms
     ErrorCode errorCode = ErrorCode::ERROR_TIMED_OUT;
-    if (!intentSync_.WaitFor(intent,
-                             [this, intent, param] { return SendEventAsync(intent, param) == ErrorCode::SUCCESS; },
-                             timeoutMs,
-                             errorCode)) {
+    if (!intentSync_.WaitFor(
+            intent, [this, intent, param] { return SendEventAsync(intent, param) == ErrorCode::SUCCESS; }, timeoutMs,
+            errorCode)) {
         MEDIA_LOG_E("SendEvent timeout, intent: " PUBLIC_LOG_D32, static_cast<int>(intent));
     }
     return errorCode;
@@ -95,10 +92,10 @@ ErrorCode StateMachine::SendEventAsync(Intent intent, const Plugin::Any& param)
 
 Action StateMachine::ProcessIntent(Intent intent, const Plugin::Any& param)
 {
-    MEDIA_LOG_D("ProcessIntent, curState: " PUBLIC_LOG_S ", intent: " PUBLIC_LOG_D32 ".",
-                curState_->GetName().c_str(), intent);
-    PROFILE_BEGIN("ProcessIntent, curState: " PUBLIC_LOG_S ", intent: " PUBLIC_LOG_D32 ".",
-                  curState_->GetName().c_str(), intent);
+    MEDIA_LOG_D(
+        "ProcessIntent, curState: " PUBLIC_LOG_S ", intent: " PUBLIC_LOG_D32 ".", curState_->GetName().c_str(), intent);
+    PROFILE_BEGIN(
+        "ProcessIntent, curState: " PUBLIC_LOG_S ", intent: " PUBLIC_LOG_D32 ".", curState_->GetName().c_str(), intent);
     OSAL::ScopedLock lock(mutex_);
     lastIntent = intent;
     ErrorCode rtv = ErrorCode::SUCCESS;
@@ -112,8 +109,8 @@ Action StateMachine::ProcessIntent(Intent intent, const Plugin::Any& param)
         }
     }
     OnIntentExecuted(intent, nextAction, rtv);
-    PROFILE_END("ProcessIntent, curState: " PUBLIC_LOG_S ", intent: " PUBLIC_LOG_D32 ".",
-                curState_->GetName().c_str(), intent);
+    PROFILE_END(
+        "ProcessIntent, curState: " PUBLIC_LOG_S ", intent: " PUBLIC_LOG_D32 ".", curState_->GetName().c_str(), intent);
     return (rtv == ErrorCode::SUCCESS) ? nextAction : Action::ACTION_BUTT;
 }
 
@@ -217,8 +214,8 @@ ErrorCode StateMachine::TransitionTo(const std::shared_ptr<State>& state)
 void StateMachine::OnIntentExecuted(Intent intent, Action action, ErrorCode result)
 {
     MEDIA_LOG_D("OnIntentExecuted, curState: " PUBLIC_LOG_S ", intent: " PUBLIC_LOG_D32 ", action: " PUBLIC_LOG
-                "d, result: " PUBLIC_LOG_S, curState_->GetName().c_str(),
-                static_cast<int>(intent), static_cast<int>(action), GetErrorName(result));
+                "d, result: " PUBLIC_LOG_S,
+        curState_->GetName().c_str(), static_cast<int>(intent), static_cast<int>(action), GetErrorName(result));
     if (action == Action::ACTION_PENDING) {
         return;
     }

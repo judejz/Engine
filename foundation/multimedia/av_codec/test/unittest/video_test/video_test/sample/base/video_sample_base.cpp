@@ -23,8 +23,8 @@
 namespace {
 using namespace std::string_literals;
 using namespace std::chrono_literals;
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "VideoSampleBase"};
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "VideoSampleBase" };
+} // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
@@ -41,28 +41,27 @@ int32_t VideoSampleBase::Create(SampleInfo sampleInfo)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(context_ == nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Already started.");
-    
+
     context_ = std::make_shared<SampleContext>();
     context_->sampleInfo = std::make_shared<SampleInfo>(sampleInfo);
-    auto &info = *context_->sampleInfo;
-    auto &videoCodec = context_->videoCodec_;
+    auto& info = *context_->sampleInfo;
+    auto& videoCodec = context_->videoCodec_;
 
     dataProducer_ = DataProducerFactory::CreateDataProducer(info.dataProducerInfo.dataProducerType);
     CHECK_AND_RETURN_RET_LOG(dataProducer_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Create data producer failed");
     int32_t ret = dataProducer_->Init(context_->sampleInfo);
     CHECK_AND_RETURN_RET_LOG(ret == AVCODEC_SAMPLE_ERR_OK, ret, "Data producer init failed");
-    
+
     videoCodec = VideoCodecFactory::CreateVideoCodec(info.codecType, info.codecRunMode);
-    CHECK_AND_RETURN_RET_LOG(videoCodec != nullptr, AVCODEC_SAMPLE_ERR_ERROR,
-        "Create video encoder failed, no memory");
-    ret = videoCodec->Create(info.codecMime, info.codecType & 0b1);  // 0b1: software codec mask
+    CHECK_AND_RETURN_RET_LOG(videoCodec != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Create video encoder failed, no memory");
+    ret = videoCodec->Create(info.codecMime, info.codecType & 0b1); // 0b1: software codec mask
     CHECK_AND_RETURN_RET_LOG(ret == AVCODEC_SAMPLE_ERR_OK, ret, "Create video codec failed");
 
     ret = Init();
     CHECK_AND_RETURN_RET_LOG(ret == AVCODEC_SAMPLE_ERR_OK, ret, "Init failed");
     PrintSampleInfo(info);
-    
-    ret = videoCodec->Config(info, reinterpret_cast<uintptr_t *>(context_.get()));
+
+    ret = videoCodec->Config(info, reinterpret_cast<uintptr_t*>(context_.get()));
     CHECK_AND_RETURN_RET_LOG(ret == AVCODEC_SAMPLE_ERR_OK, ret, "Video codec config failed");
 
     releaseThread_ = nullptr;
@@ -74,8 +73,8 @@ int32_t VideoSampleBase::Start()
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(context_ != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Already started.");
-    
-    auto &videoCodec = context_->videoCodec_;
+
+    auto& videoCodec = context_->videoCodec_;
     CHECK_AND_RETURN_RET_LOG(videoCodec != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Already started.");
 
     int32_t ret = videoCodec->Start();
@@ -125,23 +124,23 @@ void VideoSampleBase::StartRelease()
     }
 }
 
-void VideoSampleBase::DumpOutput(const CodecBufferInfo &bufferInfo)
+void VideoSampleBase::DumpOutput(const CodecBufferInfo& bufferInfo)
 {
-    auto &info = *context_->sampleInfo;
+    auto& info = *context_->sampleInfo;
     CHECK_AND_RETURN(info.needDumpOutput);
 
     if (outputFile_ == nullptr) {
         auto time = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
         if (info.outputFilePath.empty()) {
-            if (!(info.codecType & 0b10)) {  // 0b10: Video encoder mask
+            if (!(info.codecType & 0b10)) { // 0b10: Video encoder mask
                 info.outputFilePath = "VideoDecoderOut_"s + ToString(info.pixelFormat) + "_" +
-                    std::to_string(info.videoWidth) + "_" + std::to_string(info.videoHeight) + "_" +
-                    std::to_string(time) + ".yuv";
+                                      std::to_string(info.videoWidth) + "_" + std::to_string(info.videoHeight) + "_" +
+                                      std::to_string(time) + ".yuv";
             } else {
                 info.outputFilePath = "VideoEncoderOut_"s + std::to_string(time) + ".bin";
             }
         }
-        
+
         outputFile_ = std::make_unique<std::ofstream>(info.outputFilePath, std::ios::out | std::ios::trunc);
         if (!outputFile_->is_open()) {
             outputFile_ = nullptr;
@@ -150,42 +149,44 @@ void VideoSampleBase::DumpOutput(const CodecBufferInfo &bufferInfo)
         }
     }
 
-    uint8_t *bufferAddr = nullptr;
+    uint8_t* bufferAddr = nullptr;
     if (bufferInfo.bufferAddr != nullptr) {
         bufferAddr = bufferInfo.bufferAddr;
     } else {
-        bufferAddr = static_cast<uint8_t>(info.codecRunMode) & 0b10 ?    // 0b10: AVBuffer mode mask
-                        OH_AVBuffer_GetAddr(reinterpret_cast<OH_AVBuffer *>(bufferInfo.buffer)) :
-                        OH_AVMemory_GetAddr(reinterpret_cast<OH_AVMemory *>(bufferInfo.buffer));
+        bufferAddr = static_cast<uint8_t>(info.codecRunMode) & 0b10
+                         ? // 0b10: AVBuffer mode mask
+                         OH_AVBuffer_GetAddr(reinterpret_cast<OH_AVBuffer*>(bufferInfo.buffer))
+                         : OH_AVMemory_GetAddr(reinterpret_cast<OH_AVMemory*>(bufferInfo.buffer));
     }
 
     CHECK_AND_RETURN_LOG(bufferAddr != nullptr, "Buffer is nullptr");
-    if (!(info.codecType & 0b10)) {   // 0b10: Video encoder mask
+    if (!(info.codecType & 0b10)) { // 0b10: Video encoder mask
         WriteOutputFileWithStrideYUV420(bufferAddr, bufferInfo.attr.size);
     } else {
-        outputFile_->write(reinterpret_cast<char *>(bufferAddr), bufferInfo.attr.size);
+        outputFile_->write(reinterpret_cast<char*>(bufferAddr), bufferInfo.attr.size);
     }
 }
 
-void VideoSampleBase::WriteOutputFileWithStrideYUV420(uint8_t *bufferAddr, uint32_t size)
+void VideoSampleBase::WriteOutputFileWithStrideYUV420(uint8_t* bufferAddr, uint32_t size)
 {
     CHECK_AND_RETURN_LOG(bufferAddr != nullptr, "Buffer is nullptr");
-    auto &info = *context_->sampleInfo;
+    auto& info = *context_->sampleInfo;
     constexpr int8_t yuvSampleRatio = 2;
-    int32_t videoWidth = info.videoWidth *
+    int32_t videoWidth =
+        info.videoWidth *
         ((info.codecMime == OH_AVCODEC_MIMETYPE_VIDEO_HEVC && info.profile == HEVC_PROFILE_MAIN_10) ? 2 : 1);
-    int32_t &videoStrideWidth = info.videoStrideWidth;
+    int32_t& videoStrideWidth = info.videoStrideWidth;
 
     // copy Y
     for (int32_t row = 0; row < info.videoHeight; row++) {
-        outputFile_->write(reinterpret_cast<char *>(bufferAddr), videoWidth);
+        outputFile_->write(reinterpret_cast<char*>(bufferAddr), videoWidth);
         bufferAddr += videoStrideWidth;
     }
     bufferAddr += (info.videoSliceHeight - info.videoHeight) * videoStrideWidth;
 
     // copy UV
     for (int32_t row = 0; row < (info.videoHeight / yuvSampleRatio); row++) {
-        outputFile_->write(reinterpret_cast<char *>(bufferAddr), videoWidth);
+        outputFile_->write(reinterpret_cast<char*>(bufferAddr), videoWidth);
         bufferAddr += videoStrideWidth;
     }
 }
@@ -194,12 +195,12 @@ void VideoSampleBase::PushEosFrame()
 {
     auto bufferInfoOpt = context_->inputBufferQueue.DequeueBuffer();
     CHECK_AND_RETURN(bufferInfoOpt != std::nullopt);
-    auto &bufferInfo = bufferInfoOpt.value();
+    auto& bufferInfo = bufferInfoOpt.value();
 
     bufferInfo.attr.flags = AVCODEC_BUFFER_FLAGS_EOS;
 
     (void)context_->videoCodec_->PushInput(bufferInfo);
 }
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS

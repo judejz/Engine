@@ -27,10 +27,10 @@ using namespace OHOS::Ace::Framework;
 
 #ifdef DATAPANEL_SUPPORTED
 namespace {
-    const std::vector<ChartType> DataPanel_TYPE = { ChartType::LINE, ChartType::RAINBOW};
-    constexpr unsigned int MAX_VALUES_LENGTH = 9;
-    constexpr double DEFAULT_STROKE_WIDTH = 24.0;
-}
+const std::vector<ChartType> DataPanel_TYPE = { ChartType::LINE, ChartType::RAINBOW };
+constexpr unsigned int MAX_VALUES_LENGTH = 9;
+constexpr double DEFAULT_STROKE_WIDTH = 24.0;
+} // namespace
 #endif
 
 extern "C" {

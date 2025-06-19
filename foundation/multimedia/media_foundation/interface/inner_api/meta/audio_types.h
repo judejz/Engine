@@ -16,7 +16,7 @@
 #ifndef MEDIA_FOUNDATION_AUDIO_TYPES_H
 #define MEDIA_FOUNDATION_AUDIO_TYPES_H
 
-#include <cstdint>  // NOLINT: used it
+#include <cstdint> // NOLINT: used it
 
 namespace OHOS {
 namespace Media {
@@ -31,19 +31,19 @@ namespace Plugins {
  * @version 1.0
  */
 enum struct AudioAacProfile : uint8_t {
-    NONE = 0,           ///< Null, not used
-    MAIN = 1,           ///< AAC Main object
-    LC,                 ///< AAC Low Complexity object (AAC profile)
-    SSR,                ///< AAC Scalable Sample Rate object
-    LTP,                ///< AAC Long Term Prediction object
-    HE,                 ///< AAC High Efficiency (object type SBR, HE-AAC profile)
-    SCALABLE,           ///< AAC Scalable object
-    ERLC = 17,          ///< ER AAC Low Complexity object (Error Resilient AAC-LC)
-    ER_SCALABLE = 20,   ///< ER AAC scalable object
-    LD = 23,            ///< AAC Low Delay object (Error Resilient)
-    HE_PS = 29,         ///< AAC High Efficiency with Parametric Stereo coding (HE-AAC v2, object type PS)
-    ELD = 39,           ///< AAC Enhanced Low Delay. NOTE: Pending Khronos standardization
-    XHE = 42,           ///< extended High Efficiency AAC. NOTE: Pending Khronos standardization
+    NONE = 0,         ///< Null, not used
+    MAIN = 1,         ///< AAC Main object
+    LC,               ///< AAC Low Complexity object (AAC profile)
+    SSR,              ///< AAC Scalable Sample Rate object
+    LTP,              ///< AAC Long Term Prediction object
+    HE,               ///< AAC High Efficiency (object type SBR, HE-AAC profile)
+    SCALABLE,         ///< AAC Scalable object
+    ERLC = 17,        ///< ER AAC Low Complexity object (Error Resilient AAC-LC)
+    ER_SCALABLE = 20, ///< ER AAC scalable object
+    LD = 23,          ///< AAC Low Delay object (Error Resilient)
+    HE_PS = 29,       ///< AAC High Efficiency with Parametric Stereo coding (HE-AAC v2, object type PS)
+    ELD = 39,         ///< AAC Enhanced Low Delay. NOTE: Pending Khronos standardization
+    XHE = 42,         ///< extended High Efficiency AAC. NOTE: Pending Khronos standardization
 };
 
 /**
@@ -53,13 +53,13 @@ enum struct AudioAacProfile : uint8_t {
  * @version 1.0
  */
 enum struct AudioAacStreamFormat : uint8_t {
-    MP2ADTS = 0,        ///< AAC Audio Data Transport Stream 2 format
-    MP4ADTS,            ///< AAC Audio Data Transport Stream 4 format
-    MP4LOAS,            ///< AAC Low Overhead Audio Stream format
-    MP4LATM,            ///< AAC Low overhead Audio Transport Multiplex
-    ADIF,               ///< AAC Audio Data Interchange Format
-    MP4FF,              ///< AAC inside MPEG-4/ISO File Format
-    RAW,                ///< AAC Raw Format
+    MP2ADTS = 0, ///< AAC Audio Data Transport Stream 2 format
+    MP4ADTS,     ///< AAC Audio Data Transport Stream 4 format
+    MP4LOAS,     ///< AAC Low Overhead Audio Stream format
+    MP4LATM,     ///< AAC Low overhead Audio Transport Multiplex
+    ADIF,        ///< AAC Audio Data Interchange Format
+    MP4FF,       ///< AAC inside MPEG-4/ISO File Format
+    RAW,         ///< AAC Raw Format
 };
 
 /*
@@ -67,15 +67,12 @@ enum struct AudioAacStreamFormat : uint8_t {
  * combined into AudioStreamType::STREAM_MUSIC.
  */
 struct AudioRenderInfo {
-    int32_t contentType {0};
-    int32_t streamUsage {0};
-    int32_t rendererFlags {0};
+    int32_t contentType { 0 };
+    int32_t streamUsage { 0 };
+    int32_t rendererFlags { 0 };
 };
 
-enum class AudioInterruptMode {
-    SHARE_MODE,
-    INDEPENDENT_MODE
-};
+enum class AudioInterruptMode { SHARE_MODE, INDEPENDENT_MODE };
 
 enum AudioSampleFormat : int32_t {
     SAMPLE_U8 = 0,
@@ -265,8 +262,8 @@ enum AudioChannelLayout : int64_t {
     CH_9POINT1POINT6 = (CH_9POINT1POINT4 | AudioChannelSet::TOP_SIDE_LEFT | AudioChannelSet::TOP_SIDE_RIGHT),
     HEXADECAGONAL =
         (OCTAGONAL | AudioChannelSet::WIDE_LEFT | AudioChannelSet::WIDE_RIGHT | AudioChannelSet::TOP_BACK_LEFT |
-         AudioChannelSet::TOP_BACK_RIGHT | AudioChannelSet::TOP_BACK_CENTER | AudioChannelSet::TOP_FRONT_CENTER |
-         AudioChannelSet::TOP_FRONT_LEFT | AudioChannelSet::TOP_FRONT_RIGHT),
+            AudioChannelSet::TOP_BACK_RIGHT | AudioChannelSet::TOP_BACK_CENTER | AudioChannelSet::TOP_FRONT_CENTER |
+            AudioChannelSet::TOP_FRONT_LEFT | AudioChannelSet::TOP_FRONT_RIGHT),
 
     HOA_ORDER3_ACN_N3D = AMB_MODE | AMB_ORD_3 | AMB_COM_ACN | AMB_NOR_N3D,
     HOA_ORDER3_ACN_SN3D = AMB_MODE | AMB_ORD_3 | AMB_COM_ACN | AMB_NOR_SN3D,

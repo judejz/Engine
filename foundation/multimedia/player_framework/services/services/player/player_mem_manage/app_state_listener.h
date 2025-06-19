@@ -35,8 +35,8 @@ public:
     void OnAppStateChanged(int32_t pid, int32_t uid, int32_t state) override;
     void ForceReclaim(int32_t pid, int32_t uid) override;
     void OnTrim(Memory::SystemMemoryLevel level) override;
-    void OnRemoteDied(const wptr<IRemoteObject> &object) override;
+    void OnRemoteDied(const wptr<IRemoteObject>& object) override;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif // APP_STATE_LISTENER_H

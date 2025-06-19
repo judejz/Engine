@@ -23,7 +23,7 @@
 #include "securec.h"
 #include "netstack_log.h"
 
-static constexpr const char *GMT_TIME = "%a, %d %b %Y %H:%M:%S GMT";
+static constexpr const char* GMT_TIME = "%a, %d %b %Y %H:%M:%S GMT";
 
 static constexpr const int MAX_TIME_LEN = 128;
 
@@ -42,15 +42,15 @@ char* MallocCString(const std::string& origin)
     return std::char_traits<char>::copy(res, origin.c_str(), len);
 }
 
-Timer &TimerMap::RecieveTimer(const char *const type)
+Timer& TimerMap::RecieveTimer(const char* const type)
 {
-    std::map<const char *const, Timer>::iterator it = timerMap_.find(type);
+    std::map<const char* const, Timer>::iterator it = timerMap_.find(type);
     if (it != timerMap_.end()) {
         return it->second;
     } else {
         Timer timer;
         timer.timerName_ = type;
-        timerMap_.insert(std::pair<const char *const, Timer>(type, timer));
+        timerMap_.insert(std::pair<const char* const, Timer>(type, timer));
         return timerMap_[type];
     }
 }
@@ -96,10 +96,9 @@ double TimeUtils::Microseconds2Milliseconds(time_t microseconds)
     return double(microseconds / MICROSECONDS_TO_MILLISECONDS);
 }
 
-
-time_t StrTimeToTimestamp(const std::string &timeStr)
+time_t StrTimeToTimestamp(const std::string& timeStr)
 {
-    std::tm tm = {0};
+    std::tm tm = { 0 };
     std::stringstream ss(timeStr);
     ss >> std::get_time(&tm, GMT_TIME);
     auto tp = std::chrono::system_clock::from_time_t(std::mktime(&tm));
@@ -118,7 +117,7 @@ std::string GetNowTimeGMT()
 {
     auto now = std::chrono::system_clock::now();
     time_t timeSeconds = std::chrono::duration_cast<std::chrono::seconds>(now.time_since_epoch()).count();
-    std::tm timeInfo = {0};
+    std::tm timeInfo = { 0 };
 #ifdef WINDOWS_PLATFORM
     if (gmtime_s(&timeInfo, &timeSeconds) == 0) {
 #else
@@ -126,7 +125,7 @@ std::string GetNowTimeGMT()
 #endif
         return {};
     }
-    char s[MAX_TIME_LEN] = {0};
+    char s[MAX_TIME_LEN] = { 0 };
     if (strftime(s, sizeof(s), GMT_TIME, &timeInfo) == 0) {
         return {};
     }
@@ -176,8 +175,8 @@ static inline bool IsBase64Char(const char c)
     return (isalnum(c) || (c == '+') || (c == '/'));
 }
 
-static inline void MakeCharFour(const std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> &charArrayThree,
-                                std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> &charArrayFour)
+static inline void MakeCharFour(const std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE>& charArrayThree,
+    std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR>& charArrayFour)
 {
     const uint8_t table[CHAR_ARRAY_LENGTH_FOUR] = {
         static_cast<uint8_t>((charArrayThree[BASE64_ENCODE_INDEX0] & BASE64_ENCODE_MASK1) >> BASE64_ENCODE_OFFSET2),
@@ -192,8 +191,8 @@ static inline void MakeCharFour(const std::array<uint8_t, CHAR_ARRAY_LENGTH_THRE
     }
 }
 
-static inline void MakeCharTree(const std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> &charArrayFour,
-                                std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> &charArrayThree)
+static inline void MakeCharTree(const std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR>& charArrayFour,
+    std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE>& charArrayThree)
 {
     const uint8_t table[CHAR_ARRAY_LENGTH_THREE] = {
         static_cast<uint8_t>((charArrayFour[BASE64_DECODE_INDEX0] << BASE64_DECODE_OFFSET2) +
@@ -210,14 +209,14 @@ static inline void MakeCharTree(const std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR
 
 #endif
 
-std::string Encode(const std::string &source)
+std::string Encode(const std::string& source)
 {
 #ifdef __linux__
     auto it = source.begin();
     std::string ret;
     size_t index = 0;
-    std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> charArrayThree = {0};
-    std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> charArrayFour = {0};
+    std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> charArrayThree = { 0 };
+    std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> charArrayFour = { 0 };
 
     while (it != source.end()) {
         charArrayThree[index] = *it;
@@ -255,13 +254,13 @@ std::string Encode(const std::string &source)
 #endif
 }
 
-std::string Decode(const std::string &encoded)
+std::string Decode(const std::string& encoded)
 {
 #ifdef __linux__
     auto it = encoded.begin();
     size_t index = 0;
-    std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> charArrayThree = {0};
-    std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> charArrayFour = {0};
+    std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE> charArrayThree = { 0 };
+    std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR> charArrayFour = { 0 };
     std::string ret;
 
     while (it != encoded.end() && IsBase64Char(*it)) {
@@ -287,7 +286,7 @@ std::string Decode(const std::string &encoded)
     for (auto i = index; i < CHAR_ARRAY_LENGTH_FOUR; ++i) {
         charArrayFour[i] = 0;
     }
-    for (unsigned char &i : charArrayFour) {
+    for (unsigned char& i : charArrayFour) {
         i = BASE64_CHARS.find(static_cast<char>(i));
     }
     MakeCharTree(charArrayFour, charArrayThree);
@@ -308,7 +307,7 @@ SecureChar::~SecureChar()
     (void)memset_s(data_.get(), length_, 0, length_);
 }
 
-SecureChar::SecureChar(const std::string &secureChar)
+SecureChar::SecureChar(const std::string& secureChar)
     : length_(secureChar.length()), data_(std::make_unique<char[]>(length_ + 1))
 {
     if (length_ == 0) {
@@ -321,7 +320,7 @@ SecureChar::SecureChar(const std::string &secureChar)
     }
 }
 
-SecureChar::SecureChar(const uint8_t *secureChar, size_t length)
+SecureChar::SecureChar(const uint8_t* secureChar, size_t length)
 {
     data_ = std::make_unique<char[]>(length + 1);
     length_ = length;
@@ -331,12 +330,12 @@ SecureChar::SecureChar(const uint8_t *secureChar, size_t length)
     }
 }
 
-SecureChar::SecureChar(const SecureChar &secureChar)
+SecureChar::SecureChar(const SecureChar& secureChar)
 {
     *this = secureChar;
 }
 
-SecureChar &SecureChar::operator=(const SecureChar &secureChar)
+SecureChar& SecureChar::operator=(const SecureChar& secureChar)
 {
     if (this != &secureChar) {
         if (secureChar.Length() == 0) {
@@ -352,7 +351,7 @@ SecureChar &SecureChar::operator=(const SecureChar &secureChar)
     return *this;
 }
 
-const char *SecureChar::Data() const
+const char* SecureChar::Data() const
 {
     return data_.get();
 }
@@ -365,7 +364,7 @@ size_t SecureChar::Length() const
 CArrString g_map2CArrString(std::map<std::string, std::string> map)
 {
     auto size = map.size() * MAP_TUPLE_SIZE;
-    CArrString ret{ .head = nullptr, .size = 0};
+    CArrString ret { .head = nullptr, .size = 0 };
     if (size <= 0) {
         return ret;
     }

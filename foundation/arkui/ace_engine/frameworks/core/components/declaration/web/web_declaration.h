@@ -359,7 +359,7 @@ public:
         auto& event = static_cast<WebEvent&>(GetEvent(EventTag::SPECIALIZED_EVENT));
         return event.nativeEmbedVisibilityChangeId;
     }
-    
+
     void SetNativeEmbedGestureEventId(const EventMarker& embedGestureEventId)
     {
         auto& event = MaybeResetEvent<WebEvent>(EventTag::SPECIALIZED_EVENT);

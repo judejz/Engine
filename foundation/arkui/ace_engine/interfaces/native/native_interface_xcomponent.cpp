@@ -123,8 +123,8 @@ int32_t OH_NativeXComponent_GetTouchPointDisplayY(OH_NativeXComponent* component
     return component->GetDisplayY(pointIndex, displayY);
 }
 
-int32_t OH_NativeXComponent_GetHistoricalPoints(OH_NativeXComponent* component, const void* window,
-    int32_t* size, OH_NativeXComponent_HistoricalPoint** historicalPoints)
+int32_t OH_NativeXComponent_GetHistoricalPoints(OH_NativeXComponent* component, const void* window, int32_t* size,
+    OH_NativeXComponent_HistoricalPoint** historicalPoints)
 {
     if ((component == nullptr) || (window == nullptr)) {
         return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
@@ -266,8 +266,7 @@ int32_t OH_NativeXComponent_UnregisterOnFrameCallback(OH_NativeXComponent* compo
     return component->UnregisterOnFrameCallback();
 }
 
-int32_t OH_NativeXComponent_AttachNativeRootNode(
-    OH_NativeXComponent* component, ArkUI_NodeHandle root)
+int32_t OH_NativeXComponent_AttachNativeRootNode(OH_NativeXComponent* component, ArkUI_NodeHandle root)
 {
     if ((component == nullptr) || (root == nullptr)) {
         return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
@@ -275,8 +274,7 @@ int32_t OH_NativeXComponent_AttachNativeRootNode(
     return component->AttachNativeRootNode(root->uiNodeHandle);
 }
 
-int32_t OH_NativeXComponent_DetachNativeRootNode(
-    OH_NativeXComponent* component, ArkUI_NodeHandle root)
+int32_t OH_NativeXComponent_DetachNativeRootNode(OH_NativeXComponent* component, ArkUI_NodeHandle root)
 {
     if ((component == nullptr) || (root == nullptr)) {
         return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
@@ -288,14 +286,14 @@ int32_t OH_NativeXComponent_RegisterSurfaceShowCallback(
     OH_NativeXComponent* component, void (*callback)(OH_NativeXComponent* component, void* window))
 {
     return (component && callback) ? component->RegisterSurfaceShowCallback(callback)
-        : OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+                                   : OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
 }
 
 int32_t OH_NativeXComponent_RegisterSurfaceHideCallback(
     OH_NativeXComponent* component, void (*callback)(OH_NativeXComponent* component, void* window))
 {
     return (component && callback) ? component->RegisterSurfaceHideCallback(callback)
-        : OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+                                   : OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
 }
 
 int32_t OH_NativeXComponent_RegisterUIInputEventCallback(OH_NativeXComponent* component,

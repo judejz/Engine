@@ -17,8 +17,8 @@
 #define AUDIO_SOURCE_TYPE_H
 
 /**
-* Enumerates the capturer source type
-*/
+ * Enumerates the capturer source type
+ */
 #ifdef __cplusplus
 namespace OHOS {
 namespace AudioStandard {
@@ -77,4 +77,4 @@ typedef enum {
 } // namespace AudioStandard
 } // namespace OHOS
 #endif
-#endif //AUDIO_SOURCE_TYPE_H
+#endif // AUDIO_SOURCE_TYPE_H

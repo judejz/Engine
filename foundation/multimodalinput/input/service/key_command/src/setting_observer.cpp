@@ -41,5 +41,5 @@ void SettingObserver::SetUpdateFunc(UpdateFunc& func)
 {
     update_ = func;
 }
-}
+} // namespace MMI
 } // namespace OHOS

@@ -33,20 +33,12 @@ public:
     void TearDown();
 };
 
-void TabletToolTranformProcessorTest::SetUpTestCase(void)
-{
-}
+void TabletToolTranformProcessorTest::SetUpTestCase(void) {}
 
-void TabletToolTranformProcessorTest::TearDownTestCase(void)
-{
-}
+void TabletToolTranformProcessorTest::TearDownTestCase(void) {}
 
-void TabletToolTranformProcessorTest::SetUp()
-{
-}
+void TabletToolTranformProcessorTest::SetUp() {}
 
-void TabletToolTranformProcessorTest::TearDown()
-{
-}
-}
-}
+void TabletToolTranformProcessorTest::TearDown() {}
+} // namespace MMI
+} // namespace OHOS

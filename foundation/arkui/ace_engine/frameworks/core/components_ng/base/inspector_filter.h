@@ -26,14 +26,14 @@
 namespace OHOS::Ace::NG {
 
 enum FixedAttrBit : uint64_t {
-    FIXED_ATTR_ID           = 0, /* "id"         */
-    FIXED_ATTR_CONTENT      = 1, /* "content"    */
-    FIXED_ATTR_SRC          = 2, /* "src"        */
-    FIXED_ATTR_EDITABLE     = 3, /* "editable"   */
-    FIXED_ATTR_SCROLLABLE   = 4, /* "scrollable" */
-    FIXED_ATTR_SELECTABLE   = 5, /* "selectable" */
-    FIXED_ATTR_FOCUSABLE    = 6, /* "focusable"  */
-    FIXED_ATTR_FOCUSED      = 7, /* "focused"    */
+    FIXED_ATTR_ID = 0,         /* "id"         */
+    FIXED_ATTR_CONTENT = 1,    /* "content"    */
+    FIXED_ATTR_SRC = 2,        /* "src"        */
+    FIXED_ATTR_EDITABLE = 3,   /* "editable"   */
+    FIXED_ATTR_SCROLLABLE = 4, /* "scrollable" */
+    FIXED_ATTR_SELECTABLE = 5, /* "selectable" */
+    FIXED_ATTR_FOCUSABLE = 6,  /* "focusable"  */
+    FIXED_ATTR_FOCUSED = 7,    /* "focused"    */
 };
 
 class ACE_FORCE_EXPORT InspectorFilter {
@@ -48,6 +48,7 @@ public:
     std::string GetFilterID(void) const;
     void SetFilterDepth(size_t depth);
     size_t GetFilterDepth() const;
+
 private:
     bool FilterEmpty() const;
     std::string filterId;

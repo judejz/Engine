@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include <gtest/gtest.h>
 
@@ -30,8 +30,8 @@ using namespace DocumentDBUnitTest;
 
 namespace {
 std::string g_path = "./document.db";
-GRD_DB *g_db = nullptr;
-const char *g_coll = "student";
+GRD_DB* g_db = nullptr;
+const char* g_coll = "student";
 constexpr int JSON_LENS_MAX = 1024 * 1024;
 class DocumentDBDataTest : public testing::Test {
 public:
@@ -104,7 +104,7 @@ HWTEST_F(DocumentDBDataTest, UpsertDataTest002, TestSize.Level0)
 HWTEST_F(DocumentDBDataTest, UpsertDataTest003, TestSize.Level0)
 {
     std::string document = R""({"name":"Tmono","age":18,"addr":{"city":"shanghai","postal":200001}})"";
-    std::vector<std::pair<const char *, int>> invalidName = {
+    std::vector<std::pair<const char*, int>> invalidName = {
         { nullptr, GRD_INVALID_ARGS },
         { "", GRD_INVALID_ARGS },
         { "GRD_123", GRD_INVALID_FORMAT },
@@ -145,8 +145,8 @@ HWTEST_F(DocumentDBDataTest, UpsertDataTest007, TestSize.Level0)
 {
     std::string filter = R""({"_id":"1234"})"";
     std::string val = R""({"name":"Tmono", "age":18, "addr":{"city":"shanghai", "postal":200001}})"";
-    EXPECT_EQ(GRD_UpsertDoc(g_db, "collection_not_exists", filter.c_str(), val.c_str(), GRD_DOC_REPLACE),
-        GRD_INVALID_ARGS);
+    EXPECT_EQ(
+        GRD_UpsertDoc(g_db, "collection_not_exists", filter.c_str(), val.c_str(), GRD_DOC_REPLACE), GRD_INVALID_ARGS);
 }
 
 /**
@@ -255,7 +255,7 @@ HWTEST_F(DocumentDBDataTest, UpdateDataTest003, TestSize.Level0)
 {
     std::string filter = R""({"_id":"1234"})"";
     std::string document = R""({"name":"Tmono","age":18,"addr":{"city":"shanghai","postal":200001}})"";
-    std::vector<std::pair<const char *, int>> invalidName = {
+    std::vector<std::pair<const char*, int>> invalidName = {
         { nullptr, GRD_INVALID_ARGS },
         { "", GRD_INVALID_ARGS },
         { "GRD_123", GRD_INVALID_FORMAT },
@@ -299,7 +299,7 @@ HWTEST_F(DocumentDBDataTest, UpdateDataTest007, TestSize.Level0)
 
 HWTEST_F(DocumentDBDataTest, UpdateDataTest008, TestSize.Level0)
 {
-    const char *updateStr =
+    const char* updateStr =
         R""({"field2":{"c_field":{"cc_field":{"ccc_field":{"ccc_field":[1, false, 1.234e2, ["hello world!"]]}}}}})"";
     int result = GRD_UpdateDoc(g_db, g_coll, "{\"field\" : 2}", updateStr, 0);
     int result2 = GRD_UpsertDoc(g_db, g_coll, "{\"field\" : 2}", updateStr, 0);
@@ -317,12 +317,12 @@ HWTEST_F(DocumentDBDataTest, UpdateDataTest009, TestSize.Level0)
     std::string updata = R""({"field1":1,"FIELD1":[1,true,1.23456789,"hello world!",null]})"";
     EXPECT_EQ(GRD_UpdateDoc(g_db, g_coll, filter.c_str(), updata.c_str(), 0), 1);
 
-    GRD_ResultSet *resultSet = nullptr;
-    const char *projection = "{}";
+    GRD_ResultSet* resultSet = nullptr;
+    const char* projection = "{}";
     Query query = { filter.c_str(), projection };
     EXPECT_EQ(GRD_FindDoc(g_db, g_coll, query, 1, &resultSet), GRD_OK);
     EXPECT_EQ(GRD_Next(resultSet), GRD_OK);
-    char *value = nullptr;
+    char* value = nullptr;
     EXPECT_EQ(GRD_GetValue(resultSet, &value), GRD_OK);
     string valueStr = value;
     string repectStr = R""({"_id":"1234","field1":1,"field2":2,"FIELD1":[1,true,1.23456789,"hello world!",null]})"";
@@ -342,14 +342,14 @@ HWTEST_F(DocumentDBDataTest, UpdateDataTest010, TestSize.Level0)
 HWTEST_F(DocumentDBDataTest, UpdateDataTest011, TestSize.Level3)
 {
     int result = GRD_OK;
-    const char *doc = R"({"_id":"007", "field1":{"c_field":{"cc_field":{"ccc_field":1}}}, "field2":2})";
+    const char* doc = R"({"_id":"007", "field1":{"c_field":{"cc_field":{"ccc_field":1}}}, "field2":2})";
     result = GRD_InsertDoc(g_db, g_coll, doc, 0);
-    cJSON *updata = cJSON_CreateObject();
+    cJSON* updata = cJSON_CreateObject();
     for (int i = 0; i <= 40000; i++) {
         string temp = "f" + string(5 - std::to_string(i).size(), '0') + std::to_string(i);
         cJSON_AddStringToObject(updata, temp.c_str(), "a");
     }
-    char *updateStr = cJSON_PrintUnformatted(updata);
+    char* updateStr = cJSON_PrintUnformatted(updata);
     result = GRD_UpdateDoc(g_db, g_coll, R""({"_id":"007"})"", updateStr, 0);
     EXPECT_EQ(result, 1);
     cJSON_Delete(updata);

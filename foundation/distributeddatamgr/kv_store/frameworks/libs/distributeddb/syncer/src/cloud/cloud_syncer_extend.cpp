@@ -33,21 +33,21 @@
 #include "version.h"
 
 namespace DistributedDB {
-void CloudSyncer::ReloadWaterMarkIfNeed(TaskId taskId, WaterMark &waterMark)
+void CloudSyncer::ReloadWaterMarkIfNeed(TaskId taskId, WaterMark& waterMark)
 {
     Timestamp cacheWaterMark = GetResumeWaterMark(taskId);
     waterMark = cacheWaterMark == 0u ? waterMark : cacheWaterMark;
     RecordWaterMark(taskId, 0u);
 }
 
-void CloudSyncer::ReloadCloudWaterMarkIfNeed(const std::string &tableName, std::string &cloudWaterMark)
+void CloudSyncer::ReloadCloudWaterMarkIfNeed(const std::string& tableName, std::string& cloudWaterMark)
 {
     std::lock_guard<std::mutex> autoLock(dataLock_);
     std::string cacheCloudWaterMark = currentContext_.cloudWaterMarks[currentContext_.currentUserIndex][tableName];
     cloudWaterMark = cacheCloudWaterMark.empty() ? cloudWaterMark : cacheCloudWaterMark;
 }
 
-void CloudSyncer::ReloadUploadInfoIfNeed(TaskId taskId, const UploadParam &param, InnerProcessInfo &info)
+void CloudSyncer::ReloadUploadInfoIfNeed(TaskId taskId, const UploadParam& param, InnerProcessInfo& info)
 {
     info.upLoadInfo.total = static_cast<uint32_t>(param.count);
     {
@@ -65,18 +65,16 @@ void CloudSyncer::ReloadUploadInfoIfNeed(TaskId taskId, const UploadParam &param
     LOGD("[CloudSyncer] resume upload, last success count %" PRIu32, lastSuccessCount);
 }
 
-uint32_t CloudSyncer::GetLastUploadSuccessCount(const std::string &tableName)
+uint32_t CloudSyncer::GetLastUploadSuccessCount(const std::string& tableName)
 {
     std::lock_guard<std::mutex> autoLock(dataLock_);
     return currentContext_.notifier->GetLastUploadSuccessCount(tableName);
 }
 
-int CloudSyncer::FillDownloadExtend(TaskId taskId, const std::string &tableName, const std::string &cloudWaterMark,
-    VBucket &extend)
+int CloudSyncer::FillDownloadExtend(
+    TaskId taskId, const std::string& tableName, const std::string& cloudWaterMark, VBucket& extend)
 {
-    extend = {
-        {CloudDbConstant::CURSOR_FIELD, cloudWaterMark}
-    };
+    extend = { { CloudDbConstant::CURSOR_FIELD, cloudWaterMark } };
 
     QuerySyncObject obj = GetQuerySyncObject(tableName);
     if (obj.IsContainQueryNodes()) {
@@ -101,7 +99,7 @@ int CloudSyncer::FillDownloadExtend(TaskId taskId, const std::string &tableName,
     return E_OK;
 }
 
-int CloudSyncer::GetCloudGid(TaskId taskId, const std::string &tableName, QuerySyncObject &obj)
+int CloudSyncer::GetCloudGid(TaskId taskId, const std::string& tableName, QuerySyncObject& obj)
 {
     std::vector<std::string> cloudGid;
     bool isCloudForcePush = cloudTaskInfos_[taskId].mode == SYNC_MODE_CLOUD_FORCE_PUSH;
@@ -115,10 +113,10 @@ int CloudSyncer::GetCloudGid(TaskId taskId, const std::string &tableName, QueryS
     return errCode;
 }
 
-QuerySyncObject CloudSyncer::GetQuerySyncObject(const std::string &tableName)
+QuerySyncObject CloudSyncer::GetQuerySyncObject(const std::string& tableName)
 {
     std::lock_guard<std::mutex> autoLock(dataLock_);
-    for (const auto &item : cloudTaskInfos_[currentContext_.currentTaskId].queryList) {
+    for (const auto& item : cloudTaskInfos_[currentContext_.currentTaskId].queryList) {
         if (item.GetTableName() == tableName) {
             return item;
         }
@@ -129,7 +127,7 @@ QuerySyncObject CloudSyncer::GetQuerySyncObject(const std::string &tableName)
     return querySyncObject;
 }
 
-void CloudSyncer::NotifyUploadFailed(int errCode, InnerProcessInfo &info)
+void CloudSyncer::NotifyUploadFailed(int errCode, InnerProcessInfo& info)
 {
     if (errCode == -E_CLOUD_VERSION_CONFLICT) {
         LOGI("[CloudSyncer] Stop upload due to version conflict, %d", errCode);
@@ -145,10 +143,10 @@ void CloudSyncer::NotifyUploadFailed(int errCode, InnerProcessInfo &info)
     }
 }
 
-int CloudSyncer::BatchInsert(Info &insertInfo, CloudSyncData &uploadData, InnerProcessInfo &innerProcessInfo)
+int CloudSyncer::BatchInsert(Info& insertInfo, CloudSyncData& uploadData, InnerProcessInfo& innerProcessInfo)
 {
-    int errCode = cloudDB_.BatchInsert(uploadData.tableName, uploadData.insData.record,
-        uploadData.insData.extend, insertInfo);
+    int errCode =
+        cloudDB_.BatchInsert(uploadData.tableName, uploadData.insData.record, uploadData.insData.extend, insertInfo);
     innerProcessInfo.upLoadInfo.successCount += insertInfo.successCount;
     innerProcessInfo.upLoadInfo.insertCount += insertInfo.successCount;
     innerProcessInfo.upLoadInfo.total -= insertInfo.total - insertInfo.successCount - insertInfo.failCount;
@@ -190,10 +188,10 @@ int CloudSyncer::BatchInsert(Info &insertInfo, CloudSyncData &uploadData, InnerP
     return E_OK;
 }
 
-int CloudSyncer::BatchUpdate(Info &updateInfo, CloudSyncData &uploadData, InnerProcessInfo &innerProcessInfo)
+int CloudSyncer::BatchUpdate(Info& updateInfo, CloudSyncData& uploadData, InnerProcessInfo& innerProcessInfo)
 {
-    int errCode = cloudDB_.BatchUpdate(uploadData.tableName, uploadData.updData.record,
-        uploadData.updData.extend, updateInfo);
+    int errCode =
+        cloudDB_.BatchUpdate(uploadData.tableName, uploadData.updData.record, uploadData.updData.extend, updateInfo);
     innerProcessInfo.upLoadInfo.successCount += updateInfo.successCount;
     innerProcessInfo.upLoadInfo.updateCount += updateInfo.successCount;
     innerProcessInfo.upLoadInfo.total -= updateInfo.total - updateInfo.successCount - updateInfo.failCount;
@@ -234,8 +232,8 @@ int CloudSyncer::BatchUpdate(Info &updateInfo, CloudSyncData &uploadData, InnerP
     return E_OK;
 }
 
-int CloudSyncer::DownloadAssetsOneByOne(const InnerProcessInfo &info, DownloadItem &downloadItem,
-    std::map<std::string, Assets> &downloadAssets)
+int CloudSyncer::DownloadAssetsOneByOne(
+    const InnerProcessInfo& info, DownloadItem& downloadItem, std::map<std::string, Assets>& downloadAssets)
 {
     bool isSharedTable = false;
     int errCode = storageProxy_->IsSharedTable(info.tableName, isSharedTable);
@@ -262,11 +260,11 @@ int CloudSyncer::DownloadAssetsOneByOne(const InnerProcessInfo &info, DownloadIt
     return (errCode == E_OK) ? transactionCode : errCode;
 }
 
-std::pair<int, uint32_t> CloudSyncer::GetDBAssets(bool isSharedTable, const InnerProcessInfo &info,
-    const DownloadItem &downloadItem, VBucket &dbAssets)
+std::pair<int, uint32_t> CloudSyncer::GetDBAssets(
+    bool isSharedTable, const InnerProcessInfo& info, const DownloadItem& downloadItem, VBucket& dbAssets)
 {
     std::pair<int, uint32_t> res = { E_OK, static_cast<uint32_t>(LockStatus::UNLOCK) };
-    auto &errCode = res.first;
+    auto& errCode = res.first;
     if (!isSharedTable) {
         errCode = storageProxy_->StartTransaction(TransactType::IMMEDIATE);
     }
@@ -274,8 +272,7 @@ std::pair<int, uint32_t> CloudSyncer::GetDBAssets(bool isSharedTable, const Inne
         LOGE("[CloudSyncer] begin transaction before download failed %d", errCode);
         return res;
     }
-    res = storageProxy_->GetAssetsByGidOrHashKey(info.tableName, downloadItem.gid,
-        downloadItem.hashKey, dbAssets);
+    res = storageProxy_->GetAssetsByGidOrHashKey(info.tableName, downloadItem.gid, downloadItem.hashKey, dbAssets);
     if (errCode != E_OK && errCode != -E_NOT_FOUND) {
         if (errCode != -E_CLOUD_GID_MISMATCH) {
             LOGE("[CloudSyncer] get assets from db failed %d", errCode);
@@ -294,12 +291,12 @@ std::pair<int, uint32_t> CloudSyncer::GetDBAssets(bool isSharedTable, const Inne
     return res;
 }
 
-std::map<std::string, Assets> CloudSyncer::BackFillAssetsAfterDownload(std::map<std::string, Assets> tmpAssets,
-    std::map<std::string, std::vector<uint32_t>> tmpFlags, int downloadCode)
+std::map<std::string, Assets> CloudSyncer::BackFillAssetsAfterDownload(
+    std::map<std::string, Assets> tmpAssets, std::map<std::string, std::vector<uint32_t>> tmpFlags, int downloadCode)
 {
-    for (auto &[col, assets] : tmpAssets) {
+    for (auto& [col, assets] : tmpAssets) {
         int i = 0;
-        for (auto &asset : assets) {
+        for (auto& asset : assets) {
             asset.flag = tmpFlags[col][i++];
             if (asset.flag == static_cast<uint32_t>(AssetOpType::NO_CHANGE)) {
                 continue;
@@ -314,14 +311,14 @@ std::map<std::string, Assets> CloudSyncer::BackFillAssetsAfterDownload(std::map<
     return tmpAssets;
 }
 
-int CloudSyncer::DownloadAssetsOneByOneInner(bool isSharedTable, const InnerProcessInfo &info,
-    DownloadItem &downloadItem, std::map<std::string, Assets> &downloadAssets)
+int CloudSyncer::DownloadAssetsOneByOneInner(bool isSharedTable, const InnerProcessInfo& info,
+    DownloadItem& downloadItem, std::map<std::string, Assets>& downloadAssets)
 {
     int errCode = E_OK;
     std::map<std::string, Assets> tmpAssets;
     std::map<std::string, std::vector<uint32_t>> tmpFlags;
-    for (auto &[col, assets] : downloadAssets) {
-        for (auto &asset : assets) {
+    for (auto& [col, assets] : downloadAssets) {
+        for (auto& asset : assets) {
             VBucket dbAssets;
             auto [tmpCode, status] = GetDBAssets(isSharedTable, info, downloadItem, dbAssets);
             if (tmpCode == -E_CLOUD_GID_MISMATCH) {
@@ -338,8 +335,9 @@ int CloudSyncer::DownloadAssetsOneByOneInner(bool isSharedTable, const InnerProc
                 errCode = (errCode != E_OK) ? errCode : tmpCode;
                 break;
             }
-            if (!isSharedTable && AssetOperationUtils::CalAssetOperation(col, asset, dbAssets,
-                AssetOperationUtils::CloudSyncAction::START_DOWNLOAD) == AssetOperationUtils::AssetOpType::HANDLE) {
+            if (!isSharedTable &&
+                AssetOperationUtils::CalAssetOperation(col, asset, dbAssets,
+                    AssetOperationUtils::CloudSyncAction::START_DOWNLOAD) == AssetOperationUtils::AssetOpType::HANDLE) {
                 tmpAssets[col].push_back(asset);
                 tmpFlags[col].push_back(asset.flag);
             } else {
@@ -363,14 +361,14 @@ int CloudSyncer::DownloadAssetsOneByOneInner(bool isSharedTable, const InnerProc
     return errCode;
 }
 
-int CloudSyncer::CommitDownloadAssets(const DownloadItem &downloadItem, const std::string &tableName,
-    DownloadCommitList &commitList, uint32_t &successCount)
+int CloudSyncer::CommitDownloadAssets(const DownloadItem& downloadItem, const std::string& tableName,
+    DownloadCommitList& commitList, uint32_t& successCount)
 {
     int errCode = storageProxy_->SetLogTriggerStatus(false);
     if (errCode != E_OK) {
         return errCode;
     }
-    for (auto &item : commitList) {
+    for (auto& item : commitList) {
         std::string gid = std::get<0>(item); // 0 means gid is the first element in assetsInfo
         // 1 means assetsMap info [colName, assets] is the forth element in downloadList[i]
         std::map<std::string, Assets> assetsMap = std::get<1>(item);
@@ -379,8 +377,8 @@ int CloudSyncer::CommitDownloadAssets(const DownloadItem &downloadItem, const st
         VBucket failedAssets;
         normalAssets[CloudDbConstant::GID_FIELD] = gid;
         failedAssets[CloudDbConstant::GID_FIELD] = gid;
-        VBucket &assets = setAllNormal ? normalAssets : failedAssets;
-        for (auto &[key, asset] : assetsMap) {
+        VBucket& assets = setAllNormal ? normalAssets : failedAssets;
+        for (auto& [key, asset] : assetsMap) {
             assets[key] = std::move(asset);
         }
         if (!downloadItem.recordConflict) {
@@ -410,7 +408,7 @@ int CloudSyncer::CommitDownloadAssets(const DownloadItem &downloadItem, const st
     return errCode == E_OK ? ret : errCode;
 }
 
-void CloudSyncer::GenerateCompensatedSync(CloudTaskInfo &taskInfo)
+void CloudSyncer::GenerateCompensatedSync(CloudTaskInfo& taskInfo)
 {
     std::vector<QuerySyncObject> syncQuery;
     int errCode = storageProxy_->GetCompensatedSyncQuery(syncQuery);
@@ -422,7 +420,7 @@ void CloudSyncer::GenerateCompensatedSync(CloudTaskInfo &taskInfo)
         LOGD("[CloudSyncer] Not need generate compensated sync");
         return;
     }
-    for (const auto &query : syncQuery) {
+    for (const auto& query : syncQuery) {
         taskInfo.table.push_back(query.GetRelationTableName());
         taskInfo.queryList.push_back(query);
     }
@@ -430,7 +428,7 @@ void CloudSyncer::GenerateCompensatedSync(CloudTaskInfo &taskInfo)
     LOGI("[CloudSyncer] Generate compensated sync finished");
 }
 
-void CloudSyncer::ChkIgnoredProcess(InnerProcessInfo &info, const CloudSyncData &uploadData, UploadParam &uploadParam)
+void CloudSyncer::ChkIgnoredProcess(InnerProcessInfo& info, const CloudSyncData& uploadData, UploadParam& uploadParam)
 {
     if (uploadData.ignoredCount == 0) {
         return;
@@ -447,7 +445,7 @@ void CloudSyncer::ChkIgnoredProcess(InnerProcessInfo &info, const CloudSyncData 
     NotifyInBatchUpload(uploadParam, info, true);
 }
 
-int CloudSyncer::SaveCursorIfNeed(const std::string &tableName)
+int CloudSyncer::SaveCursorIfNeed(const std::string& tableName)
 {
     std::string cursor = "";
     int errCode = storageProxy_->GetCloudWaterMark(tableName, cursor);
@@ -474,7 +472,7 @@ int CloudSyncer::SaveCursorIfNeed(const std::string &tableName)
     return errCode;
 }
 
-int CloudSyncer::PrepareAndDownload(const std::string &table, const CloudTaskInfo &taskInfo, bool isFirstDownload)
+int CloudSyncer::PrepareAndDownload(const std::string& table, const CloudTaskInfo& taskInfo, bool isFirstDownload)
 {
     int errCode = SaveCursorIfNeed(table);
     if (errCode != E_OK) {
@@ -505,7 +503,7 @@ bool CloudSyncer::IsClosed() const
     return closed_ || IsKilled();
 }
 
-int CloudSyncer::UpdateFlagForSavedRecord(const SyncParam &param)
+int CloudSyncer::UpdateFlagForSavedRecord(const SyncParam& param)
 {
     DownloadList downloadList;
     {
@@ -513,16 +511,16 @@ int CloudSyncer::UpdateFlagForSavedRecord(const SyncParam &param)
         downloadList = currentContext_.assetDownloadList;
     }
     std::set<std::string> gidFilters;
-    for (const auto &tuple: downloadList) {
+    for (const auto& tuple : downloadList) {
         gidFilters.insert(std::get<CloudSyncUtils::GID_INDEX>(tuple));
     }
     return storageProxy_->MarkFlagAsConsistent(param.tableName, param.downloadData, gidFilters);
 }
 
-int CloudSyncer::BatchDelete(Info &deleteInfo, CloudSyncData &uploadData, InnerProcessInfo &innerProcessInfo)
+int CloudSyncer::BatchDelete(Info& deleteInfo, CloudSyncData& uploadData, InnerProcessInfo& innerProcessInfo)
 {
-    int errCode = cloudDB_.BatchDelete(uploadData.tableName, uploadData.delData.record,
-        uploadData.delData.extend, deleteInfo);
+    int errCode =
+        cloudDB_.BatchDelete(uploadData.tableName, uploadData.delData.record, uploadData.delData.extend, deleteInfo);
     innerProcessInfo.upLoadInfo.successCount += deleteInfo.successCount;
     innerProcessInfo.upLoadInfo.deleteCount += deleteInfo.successCount;
     if (errCode != E_OK) {
@@ -543,7 +541,7 @@ bool CloudSyncer::IsCompensatedTask(TaskId taskId)
     return cloudTaskInfos_[taskId].compensatedTask;
 }
 
-int CloudSyncer::SetCloudDB(const std::map<std::string, std::shared_ptr<ICloudDb>> &cloudDBs)
+int CloudSyncer::SetCloudDB(const std::map<std::string, std::shared_ptr<ICloudDb>>& cloudDBs)
 {
     return cloudDB_.SetCloudDB(cloudDBs);
 }
@@ -553,7 +551,7 @@ void CloudSyncer::CleanAllWaterMark()
     storageProxy_->CleanAllWaterMark();
 }
 
-void CloudSyncer::GetDownloadItem(const DownloadList &downloadList, size_t i, DownloadItem &downloadItem)
+void CloudSyncer::GetDownloadItem(const DownloadList& downloadList, size_t i, DownloadItem& downloadItem)
 {
     downloadItem.gid = std::get<CloudSyncUtils::GID_INDEX>(downloadList[i]);
     downloadItem.prefix = std::get<CloudSyncUtils::PREFIX_INDEX>(downloadList[i]);
@@ -564,8 +562,8 @@ void CloudSyncer::GetDownloadItem(const DownloadList &downloadList, size_t i, Do
     downloadItem.timestamp = std::get<CloudSyncUtils::TIMESTAMP_INDEX>(downloadList[i]);
 }
 
-void CloudSyncer::DoNotifyInNeed(const CloudSyncer::TaskId &taskId, const std::vector<std::string> &needNotifyTables,
-    const bool isFirstDownload)
+void CloudSyncer::DoNotifyInNeed(
+    const CloudSyncer::TaskId& taskId, const std::vector<std::string>& needNotifyTables, const bool isFirstDownload)
 {
     bool isNeedNotify = false;
     {
@@ -582,7 +580,7 @@ void CloudSyncer::DoNotifyInNeed(const CloudSyncer::TaskId &taskId, const std::v
     }
 }
 
-int CloudSyncer::GetUploadCountByTable(const CloudSyncer::TaskId &taskId, int64_t &count)
+int CloudSyncer::GetUploadCountByTable(const CloudSyncer::TaskId& taskId, int64_t& count)
 {
     std::string tableName;
     int ret = GetCurrentTableName(tableName);
@@ -608,13 +606,13 @@ int CloudSyncer::GetUploadCountByTable(const CloudSyncer::TaskId &taskId, int64_
     return ret;
 }
 
-void CloudSyncer::UpdateProcessInfoWithoutUpload(CloudSyncer::TaskId taskId, const std::string &tableName,
-    bool needNotify)
+void CloudSyncer::UpdateProcessInfoWithoutUpload(
+    CloudSyncer::TaskId taskId, const std::string& tableName, bool needNotify)
 {
     LOGI("[CloudSyncer] There is no need to doing upload, as the upload data count is zero.");
     InnerProcessInfo innerProcessInfo;
     innerProcessInfo.tableName = tableName;
-    innerProcessInfo.upLoadInfo.total = 0;  // count is zero
+    innerProcessInfo.upLoadInfo.total = 0; // count is zero
     innerProcessInfo.tableStatus = ProcessStatus::FINISHED;
     {
         std::lock_guard<std::mutex> autoLock(dataLock_);
@@ -626,7 +624,7 @@ void CloudSyncer::UpdateProcessInfoWithoutUpload(CloudSyncer::TaskId taskId, con
     }
 }
 
-int CloudSyncer::DoDownloadInNeed(const CloudTaskInfo &taskInfo, const bool needUpload, bool isFirstDownload)
+int CloudSyncer::DoDownloadInNeed(const CloudTaskInfo& taskInfo, const bool needUpload, bool isFirstDownload)
 {
     std::vector<std::string> needNotifyTables;
     for (size_t i = 0; i < taskInfo.table.size(); ++i) {
@@ -676,10 +674,10 @@ int CloudSyncer::DoDownloadInNeed(const CloudTaskInfo &taskInfo, const bool need
 bool CloudSyncer::IsNeedGetLocalWater(TaskId taskId)
 {
     return !IsModeForcePush(taskId) && (!IsPriorityTask(taskId) || IsQueryListEmpty(taskId)) &&
-        !IsCompensatedTask(taskId);
+           !IsCompensatedTask(taskId);
 }
 
-int CloudSyncer::TryToAddSyncTask(CloudTaskInfo &&taskInfo)
+int CloudSyncer::TryToAddSyncTask(CloudTaskInfo&& taskInfo)
 {
     if (closed_) {
         LOGW("[CloudSyncer] syncer is closed, should not sync now");
@@ -713,7 +711,7 @@ int CloudSyncer::TryToAddSyncTask(CloudTaskInfo &&taskInfo)
     return E_OK;
 }
 
-bool CloudSyncer::MergeTaskInfo(const std::shared_ptr<DataBaseSchema> &cloudSchema, TaskId taskId)
+bool CloudSyncer::MergeTaskInfo(const std::shared_ptr<DataBaseSchema>& cloudSchema, TaskId taskId)
 {
     if (!cloudTaskInfos_[taskId].merge) {
         return false;
@@ -728,13 +726,13 @@ bool CloudSyncer::MergeTaskInfo(const std::shared_ptr<DataBaseSchema> &cloudSche
     return mergeHappen;
 }
 
-std::pair<bool, TaskId> CloudSyncer::TryMergeTask(const std::shared_ptr<DataBaseSchema> &cloudSchema, TaskId tryTaskId)
+std::pair<bool, TaskId> CloudSyncer::TryMergeTask(const std::shared_ptr<DataBaseSchema>& cloudSchema, TaskId tryTaskId)
 {
     std::pair<bool, TaskId> res;
-    auto &[merge, nextTryTask] = res;
+    auto& [merge, nextTryTask] = res;
     TaskId beMergeTask = INVALID_TASK_ID;
     TaskId runningTask = currentContext_.currentTaskId;
-    for (const auto &taskId : taskQueue_) {
+    for (const auto& taskId : taskQueue_) {
         if (taskId == runningTask || taskId == tryTaskId) {
             continue;
         }
@@ -762,8 +760,8 @@ std::pair<bool, TaskId> CloudSyncer::TryMergeTask(const std::shared_ptr<DataBase
     }
     AdjustTableBasedOnSchema(cloudSchema, cloudTaskInfos_[nextTryTask]);
     auto processNotifier = std::make_shared<ProcessNotifier>(this);
-    processNotifier->Init(cloudTaskInfos_[beMergeTask].table, cloudTaskInfos_[beMergeTask].devices,
-        cloudTaskInfos_[beMergeTask].users);
+    processNotifier->Init(
+        cloudTaskInfos_[beMergeTask].table, cloudTaskInfos_[beMergeTask].devices, cloudTaskInfos_[beMergeTask].users);
     cloudTaskInfos_[beMergeTask].errCode = -E_CLOUD_SYNC_TASK_MERGED;
     cloudTaskInfos_[beMergeTask].status = ProcessStatus::FINISHED;
     processNotifier->SetAllTableFinish();
@@ -774,26 +772,25 @@ std::pair<bool, TaskId> CloudSyncer::TryMergeTask(const std::shared_ptr<DataBase
     return res;
 }
 
-bool CloudSyncer::IsTaskCanMerge(const CloudTaskInfo &taskInfo)
+bool CloudSyncer::IsTaskCanMerge(const CloudTaskInfo& taskInfo)
 {
-    return !taskInfo.compensatedTask && !taskInfo.priorityTask &&
-        taskInfo.merge && taskInfo.mode == SYNC_MODE_CLOUD_MERGE;
+    return !taskInfo.compensatedTask && !taskInfo.priorityTask && taskInfo.merge &&
+           taskInfo.mode == SYNC_MODE_CLOUD_MERGE;
 }
 
 bool CloudSyncer::IsTasksCanMerge(TaskId taskId, TaskId tryMergeTaskId)
 {
-    const auto &taskInfo = cloudTaskInfos_[taskId];
-    const auto &tryMergeTaskInfo = cloudTaskInfos_[tryMergeTaskId];
-    return IsTaskCanMerge(taskInfo) && IsTaskCanMerge(tryMergeTaskInfo) &&
-        taskInfo.devices == tryMergeTaskInfo.devices;
+    const auto& taskInfo = cloudTaskInfos_[taskId];
+    const auto& tryMergeTaskInfo = cloudTaskInfos_[tryMergeTaskId];
+    return IsTaskCanMerge(taskInfo) && IsTaskCanMerge(tryMergeTaskInfo) && taskInfo.devices == tryMergeTaskInfo.devices;
 }
 
 bool CloudSyncer::MergeTaskTablesIfConsistent(TaskId sourceId, TaskId targetId)
 {
-    const auto &source = cloudTaskInfos_[sourceId];
-    const auto &target = cloudTaskInfos_[targetId];
+    const auto& source = cloudTaskInfos_[sourceId];
+    const auto& target = cloudTaskInfos_[targetId];
     bool isMerge = true;
-    for (const auto &table : source.table) {
+    for (const auto& table : source.table) {
         if (std::find(target.table.begin(), target.table.end(), table) == target.table.end()) {
             isMerge = false;
             break;
@@ -802,13 +799,12 @@ bool CloudSyncer::MergeTaskTablesIfConsistent(TaskId sourceId, TaskId targetId)
     return isMerge;
 }
 
-void CloudSyncer::AdjustTableBasedOnSchema(const std::shared_ptr<DataBaseSchema> &cloudSchema,
-    CloudTaskInfo &taskInfo)
+void CloudSyncer::AdjustTableBasedOnSchema(const std::shared_ptr<DataBaseSchema>& cloudSchema, CloudTaskInfo& taskInfo)
 {
     std::vector<std::string> tmpTables = taskInfo.table;
     taskInfo.table.clear();
     taskInfo.queryList.clear();
-    for (const auto &table : cloudSchema->tables) {
+    for (const auto& table : cloudSchema->tables) {
         if (std::find(tmpTables.begin(), tmpTables.end(), table.name) != tmpTables.end()) {
             taskInfo.table.push_back(table.name);
             QuerySyncObject querySyncObject;
@@ -822,24 +818,22 @@ std::pair<TaskId, TaskId> CloudSyncer::SwapTwoTaskAndCopyTable(TaskId source, Ta
 {
     cloudTaskInfos_[source].table = cloudTaskInfos_[target].table;
     cloudTaskInfos_[source].queryList = cloudTaskInfos_[target].queryList;
-    return {target, source};
+    return { target, source };
 }
 
 bool CloudSyncer::IsQueryListEmpty(TaskId taskId)
 {
     std::lock_guard<std::mutex> autoLock(dataLock_);
     return !std::any_of(cloudTaskInfos_[taskId].queryList.begin(), cloudTaskInfos_[taskId].queryList.end(),
-        [](const auto &item) {
-            return item.IsContainQueryNodes();
-    });
+        [](const auto& item) { return item.IsContainQueryNodes(); });
 }
 
-bool CloudSyncer::IsNeedLock(const UploadParam &param)
+bool CloudSyncer::IsNeedLock(const UploadParam& param)
 {
     return param.lockAction == LockAction::INSERT && param.mode == CloudWaterType::INSERT;
 }
 
-std::pair<int, Timestamp> CloudSyncer::GetLocalWater(const std::string &tableName, UploadParam &uploadParam)
+std::pair<int, Timestamp> CloudSyncer::GetLocalWater(const std::string& tableName, UploadParam& uploadParam)
 {
     std::pair<int, Timestamp> res = { E_OK, 0u };
     if (IsNeedGetLocalWater(uploadParam.taskId)) {
@@ -849,8 +843,8 @@ std::pair<int, Timestamp> CloudSyncer::GetLocalWater(const std::string &tableNam
     return res;
 }
 
-int CloudSyncer::HandleBatchUpload(UploadParam &uploadParam, InnerProcessInfo &info,
-    CloudSyncData &uploadData, ContinueToken &continueStmtToken)
+int CloudSyncer::HandleBatchUpload(
+    UploadParam& uploadParam, InnerProcessInfo& info, CloudSyncData& uploadData, ContinueToken& continueStmtToken)
 {
     int ret = E_OK;
     uint32_t batchIndex = GetCurrentTableUploadBatchIndex();
@@ -892,11 +886,11 @@ int CloudSyncer::HandleBatchUpload(UploadParam &uploadParam, InnerProcessInfo &i
     return ret;
 }
 
-int CloudSyncer::DoUploadInner(const std::string &tableName, UploadParam &uploadParam)
+int CloudSyncer::DoUploadInner(const std::string& tableName, UploadParam& uploadParam)
 {
     InnerProcessInfo info = GetInnerProcessInfo(tableName, uploadParam);
     static std::vector<CloudWaterType> waterTypes = DBCommon::GetWaterTypeVec();
-    for (const auto &waterType: waterTypes) {
+    for (const auto& waterType : waterTypes) {
         uploadParam.mode = waterType;
         int errCode = DoUploadByMode(tableName, uploadParam, info);
         if (errCode != E_OK) {
@@ -906,7 +900,7 @@ int CloudSyncer::DoUploadInner(const std::string &tableName, UploadParam &upload
     return UploadVersionRecordIfNeed(uploadParam);
 }
 
-int CloudSyncer::UploadVersionRecordIfNeed(const UploadParam &uploadParam)
+int CloudSyncer::UploadVersionRecordIfNeed(const UploadParam& uploadParam)
 {
     if (uploadParam.count == 0) {
         // no record upload
@@ -920,7 +914,7 @@ int CloudSyncer::UploadVersionRecordIfNeed(const UploadParam &uploadParam)
         return errCode;
     }
     bool isInsert = !uploadData.insData.record.empty();
-    CloudSyncBatch &batchData = isInsert ? uploadData.insData : uploadData.updData;
+    CloudSyncBatch& batchData = isInsert ? uploadData.insData : uploadData.updData;
     if (batchData.record.empty()) {
         LOGE("[CloudSyncer] Get invalid cloud version record");
         return -E_INTERNAL_ERROR;
@@ -946,7 +940,7 @@ int CloudSyncer::UploadVersionRecordIfNeed(const UploadParam &uploadParam)
     return errCode != E_OK ? errCode : ret;
 }
 
-int CloudSyncer::TagUploadAssets(CloudSyncData &uploadData)
+int CloudSyncer::TagUploadAssets(CloudSyncData& uploadData)
 {
     if (!IsDataContainAssets()) {
         return E_OK;
@@ -958,12 +952,12 @@ int CloudSyncer::TagUploadAssets(CloudSyncData &uploadData)
     }
 
     for (size_t i = 0; i < uploadData.insData.extend.size(); i++) {
-        for (const Field &assetField : assetFields) {
+        for (const Field& assetField : assetFields) {
             (void)TagAssetsInSingleCol(assetField, uploadData.insData.record[i], true);
         }
     }
     for (size_t i = 0; i < uploadData.updData.extend.size(); i++) {
-        for (const Field &assetField : assetFields) {
+        for (const Field& assetField : assetFields) {
             (void)TagAssetsInSingleCol(assetField, uploadData.updData.record[i], false);
         }
     }
@@ -990,18 +984,11 @@ CloudSyncEvent CloudSyncer::SetCurrentTaskFailedInMachine(int errCode)
 void CloudSyncer::InitCloudSyncStateMachine()
 {
     CloudSyncStateMachine::Initialize();
-    cloudSyncStateMachine_.RegisterFunc(CloudSyncState::DO_DOWNLOAD, [this]() {
-        return SyncMachineDoDownload();
-    });
-    cloudSyncStateMachine_.RegisterFunc(CloudSyncState::DO_UPLOAD, [this]() {
-        return SyncMachineDoUpload();
-    });
-    cloudSyncStateMachine_.RegisterFunc(CloudSyncState::DO_FINISHED, [this]() {
-        return SyncMachineDoFinished();
-    });
-    cloudSyncStateMachine_.RegisterFunc(CloudSyncState::DO_REPEAT_CHECK, [this]() {
-        return SyncMachineDoRepeatCheck();
-    });
+    cloudSyncStateMachine_.RegisterFunc(CloudSyncState::DO_DOWNLOAD, [this]() { return SyncMachineDoDownload(); });
+    cloudSyncStateMachine_.RegisterFunc(CloudSyncState::DO_UPLOAD, [this]() { return SyncMachineDoUpload(); });
+    cloudSyncStateMachine_.RegisterFunc(CloudSyncState::DO_FINISHED, [this]() { return SyncMachineDoFinished(); });
+    cloudSyncStateMachine_.RegisterFunc(
+        CloudSyncState::DO_REPEAT_CHECK, [this]() { return SyncMachineDoRepeatCheck(); });
 }
 
 CloudSyncEvent CloudSyncer::SyncMachineDoRepeatCheck()
@@ -1025,7 +1012,7 @@ CloudSyncEvent CloudSyncer::SyncMachineDoRepeatCheck()
     return CloudSyncEvent::REPEAT_DOWNLOAD_EVENT;
 }
 
-void CloudSyncer::MarkDownloadFinishIfNeed(const std::string &downloadTable)
+void CloudSyncer::MarkDownloadFinishIfNeed(const std::string& downloadTable)
 {
     // table exist reference should download every times
     if (IsLockInDownload() || storageProxy_->IsTableExistReference(downloadTable)) {
@@ -1035,7 +1022,7 @@ void CloudSyncer::MarkDownloadFinishIfNeed(const std::string &downloadTable)
     currentContext_.isDownloadFinished[currentContext_.currentUserIndex][downloadTable] = true;
 }
 
-int CloudSyncer::DoUploadByMode(const std::string &tableName, UploadParam &uploadParam, InnerProcessInfo &info)
+int CloudSyncer::DoUploadByMode(const std::string& tableName, UploadParam& uploadParam, InnerProcessInfo& info)
 {
     CloudSyncData uploadData(tableName, uploadParam.mode);
     SetUploadDataFlag(uploadParam.taskId, uploadData);
@@ -1062,10 +1049,10 @@ int CloudSyncer::DoUploadByMode(const std::string &tableName, UploadParam &uploa
     return ret;
 }
 
-bool CloudSyncer::IsNeedUpdateAsset(const VBucket &data)
+bool CloudSyncer::IsNeedUpdateAsset(const VBucket& data)
 {
-    for (const auto &item : data) {
-        const Asset *asset = std::get_if<TYPE_INDEX<Asset>>(&item.second);
+    for (const auto& item : data) {
+        const Asset* asset = std::get_if<TYPE_INDEX<Asset>>(&item.second);
         if (asset != nullptr) {
             uint32_t lowBitStatus = AssetOperationUtils::EraseBitMask(asset->status);
             if (lowBitStatus == static_cast<uint32_t>(AssetStatus::ABNORMAL) ||
@@ -1074,11 +1061,11 @@ bool CloudSyncer::IsNeedUpdateAsset(const VBucket &data)
             }
             continue;
         }
-        const Assets *assets = std::get_if<TYPE_INDEX<Assets>>(&item.second);
+        const Assets* assets = std::get_if<TYPE_INDEX<Assets>>(&item.second);
         if (assets == nullptr) {
             continue;
         }
-        for (const auto &oneAsset : *assets) {
+        for (const auto& oneAsset : *assets) {
             uint32_t lowBitStatus = AssetOperationUtils::EraseBitMask(oneAsset.status);
             if (lowBitStatus == static_cast<uint32_t>(AssetStatus::ABNORMAL) ||
                 lowBitStatus == static_cast<uint32_t>(AssetStatus::DOWNLOADING)) {
@@ -1115,7 +1102,7 @@ SyncProcess CloudSyncer::GetCloudTaskStatus(uint64_t taskId) const
     return syncProcess;
 }
 
-int CloudSyncer::GenerateTaskIdIfNeed(CloudTaskInfo &taskInfo)
+int CloudSyncer::GenerateTaskIdIfNeed(CloudTaskInfo& taskInfo)
 {
     if (taskInfo.taskId != INVALID_TASK_ID) {
         if (cloudTaskInfos_.find(taskInfo.taskId) != cloudTaskInfos_.end()) {
@@ -1134,4 +1121,4 @@ int CloudSyncer::GenerateTaskIdIfNeed(CloudTaskInfo &taskInfo)
     taskInfo.taskId = lastTaskId_;
     return E_OK;
 }
-}
+} // namespace DistributedDB

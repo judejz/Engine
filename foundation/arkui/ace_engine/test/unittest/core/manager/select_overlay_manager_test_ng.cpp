@@ -1348,7 +1348,6 @@ HWTEST_F(SelectOverlayManagerTestNg, CreateSelectOverlay01, TestSize.Level1)
     client.CreateSelectOverlay(clientInfo);
     EXPECT_TRUE(selectOverlayInfo.isUsingMouse);
 
-
     selectOverlayInfo.isUsingMouse = false;
     client.CreateSelectOverlay(clientInfo);
     EXPECT_FALSE(selectOverlayInfo.isUsingMouse);

@@ -19,7 +19,7 @@
 #include "schema_constant.h"
 
 namespace DistributedDB {
-void TrackerTable::Init(const TrackerSchema &schema)
+void TrackerTable::Init(const TrackerSchema& schema)
 {
     tableName_ = schema.tableName;
     extendColName_ = schema.extendColName;
@@ -31,7 +31,7 @@ std::string TrackerTable::GetTableName() const
     return tableName_;
 }
 
-const std::set<std::string> &TrackerTable::GetTrackerColNames() const
+const std::set<std::string>& TrackerTable::GetTrackerColNames() const
 {
     return trackerColNames_;
 }
@@ -59,7 +59,7 @@ const std::string TrackerTable::GetDiffTrackerValSql() const
     }
     std::string sql = " CASE WHEN (";
     size_t index = 0;
-    for (const auto &colName: trackerColNames_) {
+    for (const auto& colName : trackerColNames_) {
         sql += "(NEW." + colName + " IS NOT OLD." + colName + ")";
         if (index < trackerColNames_.size() - 1) {
             sql += " OR ";
@@ -70,14 +70,14 @@ const std::string TrackerTable::GetDiffTrackerValSql() const
     return sql;
 }
 
-const std::string TrackerTable::GetDiffIncCursorSql(const std::string &tableName) const
+const std::string TrackerTable::GetDiffIncCursorSql(const std::string& tableName) const
 {
     if (trackerColNames_.empty()) {
         return "";
     }
     std::string sql = ", cursor = CASE WHEN (";
     size_t index = 0;
-    for (const auto &colName: trackerColNames_) {
+    for (const auto& colName : trackerColNames_) {
         sql += "(NEW." + colName + " IS NOT OLD." + colName + ")";
         if (index < trackerColNames_.size() - 1) {
             sql += " OR ";
@@ -101,7 +101,7 @@ std::string TrackerTable::ToString() const
     attrStr += R"("NAME": ")" + tableName_ + "\",";
     attrStr += R"("EXTEND_NAME": ")" + extendColName_ + "\",";
     attrStr += R"("TRACKER_NAMES": [)";
-    for (const auto &colName: trackerColNames_) {
+    for (const auto& colName : trackerColNames_) {
         attrStr += "\"" + colName + "\",";
     }
     attrStr.pop_back();
@@ -151,7 +151,7 @@ const std::string TrackerTable::GetTempInsertTriggerSql() const
     std::string sql = "CREATE TEMP TRIGGER IF NOT EXISTS " + DBConstant::RELATIONAL_PREFIX + tableName_;
     sql += "_ON_INSERT_TEMP AFTER INSERT ON " + DBConstant::RELATIONAL_PREFIX + tableName_ + "_log";
     sql += " WHEN (SELECT 1 FROM " + DBConstant::RELATIONAL_PREFIX + "metadata" +
-        " WHERE key = 'log_trigger_switch' AND value = 'false')\n";
+           " WHERE key = 'log_trigger_switch' AND value = 'false')\n";
     sql += "BEGIN\n";
     sql += CloudStorageUtils::GetCursorIncSql(tableName_) + "\n";
     sql += "UPDATE " + DBConstant::RELATIONAL_PREFIX + tableName_ + "_log" + " SET ";
@@ -169,7 +169,7 @@ const std::string TrackerTable::GetTempUpdateTriggerSql() const
     std::string sql = "CREATE TEMP TRIGGER IF NOT EXISTS " + DBConstant::RELATIONAL_PREFIX + tableName_;
     sql += "_ON_UPDATE_TEMP AFTER UPDATE ON " + tableName_;
     sql += " WHEN (SELECT 1 FROM " + DBConstant::RELATIONAL_PREFIX + "metadata" +
-        " WHERE key = 'log_trigger_switch' AND value = 'false')\n";
+           " WHERE key = 'log_trigger_switch' AND value = 'false')\n";
     sql += "BEGIN\n";
     sql += CloudStorageUtils::GetCursorIncSql(tableName_) + "\n";
     sql += "UPDATE " + DBConstant::RELATIONAL_PREFIX + tableName_ + "_log" + " SET ";
@@ -188,9 +188,8 @@ const std::string TrackerTable::GetTempUpdateTriggerSql() const
 const std::string TrackerTable::GetTempDeleteTriggerSql() const
 {
     std::string sql = "CREATE TEMP TRIGGER IF NOT EXISTS " + DBConstant::RELATIONAL_PREFIX + tableName_;
-    sql += "_ON_DELETE_TEMP AFTER DELETE ON " + tableName_ +
-        " WHEN (SELECT 1 FROM " + DBConstant::RELATIONAL_PREFIX + "metadata" +
-        " WHERE key = 'log_trigger_switch' AND value = 'false')\n";
+    sql += "_ON_DELETE_TEMP AFTER DELETE ON " + tableName_ + " WHEN (SELECT 1 FROM " + DBConstant::RELATIONAL_PREFIX +
+           "metadata" + " WHERE key = 'log_trigger_switch' AND value = 'false')\n";
     sql += "BEGIN\n";
     sql += CloudStorageUtils::GetCursorIncSql(tableName_) + "\n";
     sql += "UPDATE " + DBConstant::RELATIONAL_PREFIX + tableName_ + "_log" + " SET ";
@@ -206,17 +205,17 @@ const std::string TrackerTable::GetTempDeleteTriggerSql() const
     return sql;
 }
 
-void TrackerTable::SetTableName(const std::string &tableName)
+void TrackerTable::SetTableName(const std::string& tableName)
 {
     tableName_ = tableName;
 }
 
-void TrackerTable::SetExtendName(const std::string &colName)
+void TrackerTable::SetExtendName(const std::string& colName)
 {
     extendColName_ = colName;
 }
 
-void TrackerTable::SetTrackerNames(const std::set<std::string> &trackerNames)
+void TrackerTable::SetTrackerNames(const std::set<std::string>& trackerNames)
 {
     trackerColNames_ = std::move(trackerNames);
 }
@@ -226,7 +225,7 @@ bool TrackerTable::IsEmpty() const
     return trackerColNames_.empty();
 }
 
-bool TrackerTable::IsChanging(const TrackerSchema &schema)
+bool TrackerTable::IsChanging(const TrackerSchema& schema)
 {
     if (tableName_ != schema.tableName || extendColName_ != schema.extendColName) {
         return true;
@@ -234,7 +233,7 @@ bool TrackerTable::IsChanging(const TrackerSchema &schema)
     if (trackerColNames_.size() != schema.trackerColNames.size()) {
         return true;
     }
-    for (const auto &col: trackerColNames_) {
+    for (const auto& col : trackerColNames_) {
         if (schema.trackerColNames.find(col) == schema.trackerColNames.end()) {
             return true;
         }
@@ -242,11 +241,13 @@ bool TrackerTable::IsChanging(const TrackerSchema &schema)
     return false;
 }
 
-int TrackerTable::ReBuildTempTrigger(sqlite3 *db, TriggerMode::TriggerModeEnum mode, const AfterBuildAction &action)
+int TrackerTable::ReBuildTempTrigger(sqlite3* db, TriggerMode::TriggerModeEnum mode, const AfterBuildAction& action)
 {
-    sqlite3_stmt *stmt = nullptr;
-    int errCode = SQLiteUtils::GetStatement(db, "SELECT 1 FROM sqlite_temp_master where name='" +
-        GetTempTriggerName(mode) + "' and type='trigger' COLLATE NOCASE;", stmt);
+    sqlite3_stmt* stmt = nullptr;
+    int errCode = SQLiteUtils::GetStatement(db,
+        "SELECT 1 FROM sqlite_temp_master where name='" + GetTempTriggerName(mode) +
+            "' and type='trigger' COLLATE NOCASE;",
+        stmt);
     if (errCode != E_OK) {
         LOGE("Failed to select temp trigger mode:%d err:%d", mode, errCode);
         return errCode;
@@ -283,5 +284,5 @@ int TrackerTable::ReBuildTempTrigger(sqlite3 *db, TriggerMode::TriggerModeEnum m
     }
     return errCode;
 }
-}
+} // namespace DistributedDB
 #endif

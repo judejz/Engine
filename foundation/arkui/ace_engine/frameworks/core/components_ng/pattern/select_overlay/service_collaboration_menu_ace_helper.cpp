@@ -68,8 +68,8 @@ void ServiceCollaborationMenuAceHelper::CreateText(
     CHECK_NULL_VOID(textPipeline);
     auto textTheme = textPipeline->GetTheme<SelectTheme>();
     CHECK_NULL_VOID(textTheme);
-    auto textNode = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<TextPattern>());
+    auto textNode = FrameNode::CreateFrameNode(
+        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
     CHECK_NULL_VOID(textNode);
     auto textProperty = textNode->GetLayoutProperty<TextLayoutProperty>();
     CHECK_NULL_VOID(textProperty);
@@ -185,8 +185,7 @@ RefPtr<FrameNode> ServiceCollaborationMenuAceHelper::CreateMainMenuItem(
     auto richTheme = iconPipeline->GetTheme<RichEditorTheme>();
     CHECK_NULL_RETURN(richTheme, nullptr);
     auto iconPath = iconTheme ? iconTheme->GetIconPath(resId) : "";
-    return CreateMainMenuItem(
-        value, iconPath, color == Color::BLACK ? richTheme->GetMenuTextColor() : color);
+    return CreateMainMenuItem(value, iconPath, color == Color::BLACK ? richTheme->GetMenuTextColor() : color);
 }
 RefPtr<FrameNode> ServiceCollaborationMenuAceHelper::CreateMainMenuItem(
     const std::string& value, const std::string& icon, const Color& color)
@@ -198,8 +197,8 @@ RefPtr<FrameNode> ServiceCollaborationMenuAceHelper::CreateMainMenuItem(
     CHECK_NULL_RETURN(menuTheme, nullptr);
     auto menuItemPattern = AceType::MakeRefPtr<MenuItemPattern>();
     menuItemPattern->onClickEventSet_ = true;
-    auto menuItemNode = FrameNode::CreateFrameNode(V2::MENU_ITEM_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), menuItemPattern);
+    auto menuItemNode = FrameNode::CreateFrameNode(
+        V2::MENU_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), menuItemPattern);
     CHECK_NULL_RETURN(menuItemNode, nullptr);
     auto menuItemProperty = menuItemNode->GetLayoutProperty<MenuItemLayoutProperty>();
     CHECK_NULL_RETURN(menuItemProperty, nullptr);
@@ -225,7 +224,7 @@ RefPtr<FrameNode> ServiceCollaborationMenuAceHelper::CreateMainMenuItem(
     rowContext->UpdateBorderColor(borderColorProperty);
     rowProperty->UpdateCalcMinSize(
         CalcSize(CalcLength(static_cast<float>(MENUITEM_WIDTH)), CalcLength(static_cast<float>(MENUITEM_HEIGHT))));
-    PaddingProperty rowpadding {.right = CalcLength(static_cast<float>(PANDDING_ZERO))};
+    PaddingProperty rowpadding { .right = CalcLength(static_cast<float>(PANDDING_ZERO)) };
     rowProperty->UpdatePadding(rowpadding);
     MarginProperty margin;
     margin.bottom = CalcLength(static_cast<float>(ROW_PADDING));
@@ -266,8 +265,7 @@ RefPtr<FrameNode> ServiceCollaborationMenuAceHelper::CreateDeviceMenuItem(
     auto richTheme = menuPipeline->GetTheme<RichEditorTheme>();
     CHECK_NULL_RETURN(richTheme, nullptr);
     auto menuItemNode = FrameNode::CreateFrameNode(
-        V2::MENU_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
-        AceType::MakeRefPtr<MenuItemPattern>());
+        V2::MENU_ITEM_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<MenuItemPattern>());
     CHECK_NULL_RETURN(menuItemNode, nullptr);
     auto renderContext = menuItemNode->GetRenderContext();
     CHECK_NULL_RETURN(renderContext, nullptr);
@@ -310,7 +308,7 @@ void ServiceCollaborationMenuAceHelper::RemoveSubmenu(const RefPtr<FrameNode>& m
         }
     }
 }
-    void ServiceCollaborationMenuAceHelper::SubMenuDown(const RefPtr<FrameNode>& menuWrapper)
+void ServiceCollaborationMenuAceHelper::SubMenuDown(const RefPtr<FrameNode>& menuWrapper)
 {
     CHECK_NULL_VOID(menuWrapper);
     auto childrenList = menuWrapper->GetChildren();
@@ -337,8 +335,7 @@ RefPtr<FrameNode> ServiceCollaborationMenuAceHelper::CreateMenuItemGroupNode(
 {
     TAG_LOGI(AceLogTag::ACE_MENU, "enter");
     auto menuItemGroupNode = FrameNode::GetOrCreateFrameNode(V2::MENU_ITEM_GROUP_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(),
-        []() { return AceType::MakeRefPtr<MenuItemGroupPattern>();});
+        ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<MenuItemGroupPattern>(); });
     CHECK_NULL_RETURN(menuItemGroupNode, nullptr);
     TAG_LOGI(AceLogTag::ACE_MENU, "DEVICE NAME IS %{public}s", deviceName.c_str());
     auto row = FrameNode::CreateFrameNode(V2::ROW_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
@@ -349,8 +346,7 @@ RefPtr<FrameNode> ServiceCollaborationMenuAceHelper::CreateMenuItemGroupNode(
     MarginProperty margin;
     margin.right = CalcLength(static_cast<float>(GROUP_MARGIN));
     margin.left = CalcLength(static_cast<float>(GROUP_MARGIN));
-    rowProperty->UpdateCalcMinSize(
-        CalcSize(CalcLength(static_cast<float>(GROUP_MIN_WIDTH)), std::nullopt));
+    rowProperty->UpdateCalcMinSize(CalcSize(CalcLength(static_cast<float>(GROUP_MIN_WIDTH)), std::nullopt));
     if (index > 0) {
         margin.top = CalcLength(static_cast<float>(BORDER_MARGIN_TOP));
         BorderWidthProperty borderWidth;
@@ -372,7 +368,6 @@ RefPtr<FrameNode> ServiceCollaborationMenuAceHelper::CreateMenuItemGroupNode(
     row->MountToParent(menuItemGroupNode);
     return menuItemGroupNode;
 }
-
 
 RefPtr<FrameNode> ServiceCollaborationMenuAceHelper::CreateSubDeviceMenuOnCol(
     const RefPtr<FrameNode>& column, const RefPtr<FrameNode>& menuWrapper)
@@ -396,7 +391,7 @@ RefPtr<FrameNode> ServiceCollaborationMenuAceHelper::CreateSubDeviceMenuOnCol(
         auto context = PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(context);
         auto cancelableCallback = [this, weak2 = AceType::WeakClaim(AceType::RawPtr(menuWrapper)),
-                                   instanceId = Container::CurrentIdSafely()] {
+                                      instanceId = Container::CurrentIdSafely()] {
             auto menuWrapper = weak2.Upgrade();
             ContainerScope scope(instanceId);
             RemoveSubmenu(menuWrapper);
@@ -411,14 +406,13 @@ RefPtr<FrameNode> ServiceCollaborationMenuAceHelper::CreateSubDeviceMenuOnCol(
     return subMenu;
 }
 
-void ServiceCollaborationMenuAceHelper::SubMeunMountToMainMenu(
-    const RefPtr<FrameNode>& menuNode, const RefPtr<FrameNode>& menuWrapper,
-    std::function<RefPtr<FrameNode>(void)> subDeviceMenuCreator)
+void ServiceCollaborationMenuAceHelper::SubMeunMountToMainMenu(const RefPtr<FrameNode>& menuNode,
+    const RefPtr<FrameNode>& menuWrapper, std::function<RefPtr<FrameNode>(void)> subDeviceMenuCreator)
 {
     auto inputHub = menuNode->GetOrCreateInputEventHub();
     CHECK_NULL_VOID(inputHub);
-    auto mouseTask = [this, &menuNode, wrapper = AceType::WeakClaim(AceType::RawPtr(menuWrapper)),
-        subDeviceMenuCreator, node = AceType::WeakClaim(AceType::RawPtr(menuNode))](bool isHover) {
+    auto mouseTask = [this, &menuNode, wrapper = AceType::WeakClaim(AceType::RawPtr(menuWrapper)), subDeviceMenuCreator,
+                         node = AceType::WeakClaim(AceType::RawPtr(menuNode))](bool isHover) {
         auto menuItemNode = node.Upgrade();
         auto menuWrapper = wrapper.Upgrade();
         if (isHover) {
@@ -447,7 +441,7 @@ void ServiceCollaborationMenuAceHelper::SubMeunMountToMainMenu(
         auto context = PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(context);
         auto cancelableCallback = [this, weak = AceType::WeakClaim(AceType::RawPtr(menuWrapper)),
-                instanceId = Container::CurrentIdSafely()] {
+                                      instanceId = Container::CurrentIdSafely()] {
             auto menuWrapper = weak.Upgrade();
             ContainerScope scope(instanceId);
             if (!subMenuIsHover_) {
@@ -510,12 +504,8 @@ void ServiceCollaborationAceCallback::CreateEndIcon(const std::string& icon, con
     ImageSourceInfo info(icon);
     info.SetFillColor(iconTheme->GetPopIconColor());
     iconProperty->UpdateImageSourceInfo(info);
-    iconProperty->UpdateUserDefinedIdealSize(
-        CalcSize(
-            CalcLength(static_cast<float>(ENDICON_SIZE), DimensionUnit::VP),
-            CalcLength(static_cast<float>(ENDICON_SIZE), DimensionUnit::VP)
-        )
-    );
+    iconProperty->UpdateUserDefinedIdealSize(CalcSize(CalcLength(static_cast<float>(ENDICON_SIZE), DimensionUnit::VP),
+        CalcLength(static_cast<float>(ENDICON_SIZE), DimensionUnit::VP)));
     iconProperty->UpdateAlignment(Alignment::CENTER_LEFT);
     MarginProperty margin;
     margin.right = CalcLength(static_cast<float>(ENDICON_MARGIN));
@@ -533,8 +523,7 @@ void ServiceCollaborationAceCallback::CreateEndIcon(const std::string& icon, con
     iconNode->MarkModifyDone();
 }
 
-void ServiceCollaborationAceCallback::CreateStartIcon(
-    const std::string& icon, const RefPtr<FrameNode>& parent)
+void ServiceCollaborationAceCallback::CreateStartIcon(const std::string& icon, const RefPtr<FrameNode>& parent)
 {
     TAG_LOGI(AceLogTag::ACE_MENU, "enter, icon is %{public}s", icon.c_str());
     auto iconPipeline = PipelineBase::GetCurrentContext();
@@ -549,12 +538,8 @@ void ServiceCollaborationAceCallback::CreateStartIcon(
     ImageSourceInfo info(icon);
     info.SetFillColor(iconTheme->GetPopIconColor());
     iconProperty->UpdateImageSourceInfo(info);
-    iconProperty->UpdateUserDefinedIdealSize(
-        CalcSize(
-            CalcLength(static_cast<float>(STARTICON_SIZE), DimensionUnit::VP),
-            CalcLength(static_cast<float>(STARTICON_SIZE), DimensionUnit::VP)
-        )
-    );
+    iconProperty->UpdateUserDefinedIdealSize(CalcSize(CalcLength(static_cast<float>(STARTICON_SIZE), DimensionUnit::VP),
+        CalcLength(static_cast<float>(STARTICON_SIZE), DimensionUnit::VP)));
     iconProperty->UpdateAlignment(Alignment::CENTER_LEFT);
     MarginProperty margin;
     margin.right = CalcLength(static_cast<float>(STARTICON_MARGIN));
@@ -640,13 +625,13 @@ RefPtr<PopupParam> ServiceCollaborationAceCallback::GetPopupParam(bool isShow, S
     auto container = Container::Current();
     auto pipelineContext = container->GetPipelineContext();
     auto shadowTheme = pipelineContext->GetTheme<ShadowTheme>();
-    shadow =  shadowTheme->GetShadow(ShadowStyle::OuterDefaultSM, colorMode);
+    shadow = shadowTheme->GetShadow(ShadowStyle::OuterDefaultSM, colorMode);
     popupParam->SetShadow(shadow);
     return popupParam;
 }
 
-int32_t ServiceCollaborationAceCallback::OnEvent(uint32_t code, uint32_t eventId, std::string &category,
-    StateChangeFunc& onStateChange_)
+int32_t ServiceCollaborationAceCallback::OnEvent(
+    uint32_t code, uint32_t eventId, std::string& category, StateChangeFunc& onStateChange_)
 {
     TAG_LOGI(AceLogTag::ACE_MENU, "code is %{public}d, msg is %{public}s.", code, category.c_str());
     ContainerScope scope(Container::CurrentIdSafely());
@@ -694,11 +679,11 @@ int32_t ServiceCollaborationAceCallback::OnEvent(uint32_t code, uint32_t eventId
     return 0;
 }
 
-RefPtr<PixelMap> ServiceCollaborationAceCallback::CreatePixelMap(void *buffer, uint32_t code, uint32_t dataLength)
+RefPtr<PixelMap> ServiceCollaborationAceCallback::CreatePixelMap(void* buffer, uint32_t code, uint32_t dataLength)
 {
     Media::SourceOptions opts;
     uint32_t errorCode = 0;
-    auto imageSource = OHOS::Media::ImageSource::CreateImageSource((uint8_t *)buffer, dataLength, opts, errorCode);
+    auto imageSource = OHOS::Media::ImageSource::CreateImageSource((uint8_t*)buffer, dataLength, opts, errorCode);
     if (errorCode != 0) {
         TAG_LOGE(AceLogTag::ACE_MENU, "CreateImageSource from buffer failed.");
         return nullptr;
@@ -714,8 +699,8 @@ RefPtr<PixelMap> ServiceCollaborationAceCallback::CreatePixelMap(void *buffer, u
     return imagePix;
 }
 
-int32_t ServiceCollaborationAceCallback::OnDataCallback(uint32_t code, uint32_t collaborationId,
-    uint32_t dataLength, std::unique_ptr<char[]>& data)
+int32_t ServiceCollaborationAceCallback::OnDataCallback(
+    uint32_t code, uint32_t collaborationId, uint32_t dataLength, std::unique_ptr<char[]>& data)
 {
     CHECK_NULL_RETURN(menuHelper_, -1);
     auto& photoCount = menuHelper_->photoCount_;
@@ -723,7 +708,7 @@ int32_t ServiceCollaborationAceCallback::OnDataCallback(uint32_t code, uint32_t 
     CHECK_NULL_RETURN(info_, -1);
     isTransmit_ = true;
     TAG_LOGI(AceLogTag::ACE_MENU, "code is %{public}d, dataLength is %{public}d.", code, dataLength);
-    auto imagePix = CreatePixelMap((void *)data.get(), code, dataLength);
+    auto imagePix = CreatePixelMap((void*)data.get(), code, dataLength);
     CHECK_NULL_RETURN(imagePix, -1);
     auto context = PipelineContext::GetCurrentContext();
     CHECK_NULL_RETURN(context, -1);
@@ -740,8 +725,8 @@ int32_t ServiceCollaborationAceCallback::OnDataCallback(uint32_t code, uint32_t 
         auto width = weak->GetWidth();
         auto height = weak->GetHeight();
         photoCount++;
-        ImageSpanAttribute attr = {
-            .size = ImageSpanSize{ .width = CalcDimension(width), .height = CalcDimension(height) } };
+        ImageSpanAttribute attr = { .size = ImageSpanSize {
+                                        .width = CalcDimension(width), .height = CalcDimension(height) } };
         options.imageAttribute = attr;
         if (!info_->pattern.Upgrade()) {
             TAG_LOGE(AceLogTag::ACE_MENU, "info_->pattern.Upgrade() is nullptr.");

@@ -27,9 +27,9 @@ public:
     AudioG711muEncoderPlugin();
     ~AudioG711muEncoderPlugin() override;
 
-    int32_t Init(const Format &format) override;
-    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
-    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
+    int32_t Init(const Format& format) override;
+    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer) override;
+    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer) override;
     int32_t Reset() override;
     int32_t Release() override;
     int32_t Flush() override;
@@ -44,11 +44,11 @@ public:
     }
 
 private:
-    int32_t CheckFormat(const Format &format);
+    int32_t CheckFormat(const Format& format);
     int32_t CheckSampleFormat();
     uint8_t G711MuLawEncode(int16_t pcmValue);
 
-    std::mutex avMutext_;  // mutable
+    std::mutex avMutext_; // mutable
     std::vector<int8_t> encodeResult_;
     int32_t channels_;
     Format format_;

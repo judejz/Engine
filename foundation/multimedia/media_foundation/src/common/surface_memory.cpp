@@ -30,9 +30,7 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 SurfaceMemory::SurfaceMemory(size_t capacity, std::shared_ptr<Allocator> allocator, size_t align)
-    : Memory(capacity, std::move(allocator), align, MemoryType::SURFACE_MEMORY, false),
-      fence_(-1),
-      stride_(0)
+    : Memory(capacity, std::move(allocator), align, MemoryType::SURFACE_MEMORY, false), fence_(-1), stride_(0)
 {
     MEDIA_LOG_DD("SurfaceMemory ctor.");
     if (this->allocator != nullptr && this->allocator->GetMemoryType() == MemoryType::SURFACE_MEMORY) {
@@ -44,8 +42,7 @@ SurfaceMemory::SurfaceMemory(size_t capacity, std::shared_ptr<Allocator> allocat
 SurfaceMemory::SurfaceMemory(sptr<SurfaceBuffer> surfaceBuffer, int32_t surfaceCapacity)
     : Memory(surfaceCapacity, nullptr, 1, MemoryType::SURFACE_MEMORY, false), // align 1
       surfaceBuffer_(surfaceBuffer), fence_(-1), stride_(0)
-{
-}
+{}
 
 SurfaceMemory::~SurfaceMemory()
 {
@@ -98,7 +95,7 @@ int32_t SurfaceMemory::GetFlushFence()
     return fence_;
 }
 
-BufferHandle *SurfaceMemory::GetBufferHandle()
+BufferHandle* SurfaceMemory::GetBufferHandle()
 {
     OHOS::Media::AutoLock l(memMutex_);
     if (surfaceBuffer_) {
@@ -123,7 +120,7 @@ uint8_t* SurfaceMemory::GetRealAddr() const
 {
     OHOS::Media::AutoLock l(memMutex_);
     if (surfaceBuffer_) {
-        return static_cast<uint8_t *>(surfaceBuffer_->GetVirAddr());
+        return static_cast<uint8_t*>(surfaceBuffer_->GetVirAddr());
     }
     return nullptr;
 }

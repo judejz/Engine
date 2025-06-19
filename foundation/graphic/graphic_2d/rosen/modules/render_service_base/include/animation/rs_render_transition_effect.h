@@ -40,6 +40,7 @@ public:
         return false;
     }
     [[nodiscard]] static RSRenderTransitionEffect* Unmarshalling(Parcel& parcel);
+
 private:
     std::shared_ptr<RSRenderModifier> modifier_;
     virtual const std::shared_ptr<RSRenderModifier> CreateModifier() = 0;
@@ -53,6 +54,7 @@ public:
 
     bool Marshalling(Parcel& parcel) const override;
     [[nodiscard]] static RSRenderTransitionEffect* Unmarshalling(Parcel& parcel);
+
 private:
     float alpha_ { 0.0 };
     std::shared_ptr<RSRenderAnimatableProperty<float>> property_;
@@ -69,6 +71,7 @@ public:
 
     bool Marshalling(Parcel& parcel) const override;
     [[nodiscard]] static RSRenderTransitionEffect* Unmarshalling(Parcel& parcel);
+
 private:
     float scaleX_ { 0.0 };
     float scaleY_ { 0.0 };
@@ -87,6 +90,7 @@ public:
 
     bool Marshalling(Parcel& parcel) const override;
     [[nodiscard]] static RSRenderTransitionEffect* Unmarshalling(Parcel& parcel);
+
 private:
     float translateX_ { 0.0 };
     float translateY_ { 0.0 };
@@ -104,6 +108,7 @@ public:
 
     bool Marshalling(Parcel& parcel) const override;
     [[nodiscard]] static RSRenderTransitionEffect* Unmarshalling(Parcel& parcel);
+
 private:
     float dx_ { 0.0 };
     float dy_ { 0.0 };

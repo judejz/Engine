@@ -24,7 +24,7 @@ static constexpr int MINIMUM = 48;
 static constexpr int MAXIMUM = 121;
 constexpr char SPECIAL = '^';
 
-std::vector<std::string> StrSplit(const std::string &str, const std::string &delimiter)
+std::vector<std::string> StrSplit(const std::string& str, const std::string& delimiter)
 {
     std::vector<std::string> result;
     size_t start = 0;
@@ -53,7 +53,7 @@ std::string GenerateId()
 {
     std::vector<uint8_t> randomDevices = Random(ID_LEN, MINIMUM, MAXIMUM);
     std::stringstream idStr;
-    for (auto &randomDevice : randomDevices) {
+    for (auto& randomDevice : randomDevices) {
         auto asc = randomDevice;
         asc = asc >= SPECIAL ? asc + 1 : asc;
         idStr << static_cast<uint8_t>(asc);

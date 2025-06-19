@@ -25,49 +25,49 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-constexpr const char *EXCLUSIONS_SPLIT_SYMBOL = ",";
-constexpr const char *DEFAULT_HTTP_PROXY_HOST = "NONE";
-constexpr const char *DEFAULT_HTTP_PROXY_PORT = "0";
-constexpr const char *DEFAULT_HTTP_PROXY_EXCLUSION_LIST = "NONE";
+constexpr const char* EXCLUSIONS_SPLIT_SYMBOL = ",";
+constexpr const char* DEFAULT_HTTP_PROXY_HOST = "NONE";
+constexpr const char* DEFAULT_HTTP_PROXY_PORT = "0";
+constexpr const char* DEFAULT_HTTP_PROXY_EXCLUSION_LIST = "NONE";
 } // namespace
 
-void NetHttpProxyTracker::ReadFromSettingsData(HttpProxy &httpProxy)
+void NetHttpProxyTracker::ReadFromSettingsData(HttpProxy& httpProxy)
 {
     Uri hostUri(GLOBAL_PROXY_HOST_URI);
     Uri portUri(GLOBAL_PROXY_PORT_URI);
     Uri exclusionsUri(GLOBAL_PROXY_EXCLUSIONS_URI);
-    KeyUri keyUri = {hostUri, portUri, exclusionsUri};
+    KeyUri keyUri = { hostUri, portUri, exclusionsUri };
     ReadFromSettingsData(httpProxy, keyUri);
 }
 
-bool NetHttpProxyTracker::WriteToSettingsData(HttpProxy &httpProxy)
+bool NetHttpProxyTracker::WriteToSettingsData(HttpProxy& httpProxy)
 {
     Uri hostUri(GLOBAL_PROXY_HOST_URI);
     Uri portUri(GLOBAL_PROXY_PORT_URI);
     Uri exclusionsUri(GLOBAL_PROXY_EXCLUSIONS_URI);
-    KeyUri keyUri = {hostUri, portUri, exclusionsUri};
+    KeyUri keyUri = { hostUri, portUri, exclusionsUri };
     return WriteToSettingsData(httpProxy, keyUri);
 }
 
-void NetHttpProxyTracker::ReadFromSettingsDataUser(HttpProxy &httpProxy, int32_t userId)
+void NetHttpProxyTracker::ReadFromSettingsDataUser(HttpProxy& httpProxy, int32_t userId)
 {
     Uri hostUri(ReplaceUserIdForUri(USER_PROXY_HOST_URI, userId));
     Uri portUri(ReplaceUserIdForUri(USER_PROXY_PORT_URI, userId));
     Uri exclusionsUri(ReplaceUserIdForUri(USER_PROXY_EXCLUSIONS_URI, userId));
-    KeyUri keyUri = {hostUri, portUri, exclusionsUri};
+    KeyUri keyUri = { hostUri, portUri, exclusionsUri };
     ReadFromSettingsData(httpProxy, keyUri);
 }
 
-bool NetHttpProxyTracker::WriteToSettingsDataUser(HttpProxy &httpProxy, int32_t userId)
+bool NetHttpProxyTracker::WriteToSettingsDataUser(HttpProxy& httpProxy, int32_t userId)
 {
     Uri hostUri(ReplaceUserIdForUri(USER_PROXY_HOST_URI, userId));
     Uri portUri(ReplaceUserIdForUri(USER_PROXY_PORT_URI, userId));
     Uri exclusionsUri(ReplaceUserIdForUri(USER_PROXY_EXCLUSIONS_URI, userId));
-    KeyUri keyUri = {hostUri, portUri, exclusionsUri};
+    KeyUri keyUri = { hostUri, portUri, exclusionsUri };
     return WriteToSettingsData(httpProxy, keyUri);
 }
 
-void NetHttpProxyTracker::ReadFromSettingsData(HttpProxy &httpProxy, KeyUri keyUri)
+void NetHttpProxyTracker::ReadFromSettingsData(HttpProxy& httpProxy, KeyUri keyUri)
 {
     auto dataShareHelperUtils = std::make_unique<NetDataShareHelperUtils>();
     std::string proxyHost;
@@ -92,10 +92,10 @@ void NetHttpProxyTracker::ReadFromSettingsData(HttpProxy &httpProxy, KeyUri keyU
     }
     std::list<std::string> exclusionList =
         host.empty() ? std::list<std::string>() : ParseExclusionList(proxyExclusions);
-    httpProxy = {host, port, exclusionList};
+    httpProxy = { host, port, exclusionList };
 }
 
-bool NetHttpProxyTracker::WriteToSettingsData(HttpProxy &httpProxy, KeyUri keyUri)
+bool NetHttpProxyTracker::WriteToSettingsData(HttpProxy& httpProxy, KeyUri keyUri)
 {
     std::string host =
         httpProxy.GetHost().empty() ? Base64::Encode(DEFAULT_HTTP_PROXY_HOST) : Base64::Encode(httpProxy.GetHost());
@@ -128,7 +128,7 @@ bool NetHttpProxyTracker::WriteToSettingsData(HttpProxy &httpProxy, KeyUri keyUr
     return true;
 }
 
-std::list<std::string> NetHttpProxyTracker::ParseExclusionList(const std::string &exclusions) const
+std::list<std::string> NetHttpProxyTracker::ParseExclusionList(const std::string& exclusions) const
 {
     std::list<std::string> exclusionList;
     if (exclusions.empty() || exclusions == DEFAULT_HTTP_PROXY_EXCLUSION_LIST) {
@@ -148,11 +148,11 @@ std::list<std::string> NetHttpProxyTracker::ParseExclusionList(const std::string
     return exclusionList;
 }
 
-std::string NetHttpProxyTracker::GetExclusionsAsString(const std::list<std::string> &exclusionList) const
+std::string NetHttpProxyTracker::GetExclusionsAsString(const std::list<std::string>& exclusionList) const
 {
     std::string exclusions;
     int32_t index = 0;
-    for (const auto &exclusion : exclusionList) {
+    for (const auto& exclusion : exclusionList) {
         if (exclusion.empty()) {
             continue;
         }
@@ -165,7 +165,7 @@ std::string NetHttpProxyTracker::GetExclusionsAsString(const std::list<std::stri
     return exclusions;
 }
 
-std::string NetHttpProxyTracker::ReplaceUserIdForUri(const char *uri, int32_t userId)
+std::string NetHttpProxyTracker::ReplaceUserIdForUri(const char* uri, int32_t userId)
 {
     if (strlen(uri) <= 0) {
         return "";

@@ -27,16 +27,9 @@ const int StorageEngine::MAX_WRITE_SIZE = 1;
 const int StorageEngine::MAX_READ_SIZE = 16;
 
 StorageEngine::StorageEngine()
-    : isUpdated_(false),
-      isMigrating_(false),
-      commitNotifyFunc_(nullptr),
-      schemaChangedFunc_(nullptr),
-      isSchemaChanged_(false),
-      isInitialized_(false),
-      perm_(OperatePerm::NORMAL_PERM),
-      operateAbort_(false),
-      isExistConnection_(false),
-      engineState_(EngineState::INVALID)
+    : isUpdated_(false), isMigrating_(false), commitNotifyFunc_(nullptr), schemaChangedFunc_(nullptr),
+      isSchemaChanged_(false), isInitialized_(false), perm_(OperatePerm::NORMAL_PERM), operateAbort_(false),
+      isExistConnection_(false), engineState_(EngineState::INVALID)
 {}
 
 StorageEngine::~StorageEngine()
@@ -49,7 +42,7 @@ int StorageEngine::InitReadWriteExecutors()
     int errCode = E_OK;
     std::scoped_lock initLock(writeMutex_, readMutex_);
     // only for create the database avoid the minimum number is 0.
-    StorageExecutor *handle = nullptr;
+    StorageExecutor* handle = nullptr;
     if (engineAttr_.minReadNum == 0 && engineAttr_.minWriteNum == 0) {
         errCode = CreateNewExecutor(true, handle);
         if (errCode != E_OK) {
@@ -82,7 +75,6 @@ int StorageEngine::InitReadWriteExecutors()
     return E_OK;
 }
 
-
 int StorageEngine::Init()
 {
     if (isInitialized_.load()) {
@@ -114,7 +106,7 @@ int StorageEngine::ReInit()
     return E_OK;
 }
 
-StorageExecutor *StorageEngine::FindExecutor(bool writable, OperatePerm perm, int &errCode, int waitTime)
+StorageExecutor* StorageEngine::FindExecutor(bool writable, OperatePerm perm, int& errCode, int waitTime)
 {
     if (GetEngineState() == EngineState::ENGINE_BUSY) {
         LOGI("Storage engine is busy!");
@@ -124,9 +116,8 @@ StorageExecutor *StorageEngine::FindExecutor(bool writable, OperatePerm perm, in
 
     {
         std::unique_lock<std::mutex> lock(initMutex_);
-        bool result = initCondition_.wait_for(lock, std::chrono::seconds(waitTime), [this]() {
-            return isInitialized_.load();
-        });
+        bool result =
+            initCondition_.wait_for(lock, std::chrono::seconds(waitTime), [this]() { return isInitialized_.load(); });
         if (!result || !isInitialized_.load()) {
             LOGE("Storage engine is not initialized");
             errCode = -E_BUSY; // Usually in reinitialize engine, return BUSY
@@ -141,7 +132,7 @@ StorageExecutor *StorageEngine::FindExecutor(bool writable, OperatePerm perm, in
     return FindReadExecutor(perm, errCode, waitTime);
 }
 
-StorageExecutor *StorageEngine::FindWriteExecutor(OperatePerm perm, int &errCode, int waitTime)
+StorageExecutor* StorageEngine::FindWriteExecutor(OperatePerm perm, int& errCode, int waitTime)
 {
     LOGD("[FindWriteExecutor]Finding WriteExecutor");
     std::unique_lock<std::mutex> lock(writeMutex_);
@@ -151,19 +142,17 @@ StorageExecutor *StorageEngine::FindWriteExecutor(OperatePerm perm, int &errCode
         return nullptr;
     }
     if (waitTime <= 0) { // non-blocking.
-        if (writeIdleList_.empty() &&
-            writeIdleList_.size() + writeUsingList_.size() == engineAttr_.maxWriteNum) {
+        if (writeIdleList_.empty() && writeIdleList_.size() + writeUsingList_.size() == engineAttr_.maxWriteNum) {
             return nullptr;
         }
         return FetchStorageExecutor(true, writeIdleList_, writeUsingList_, errCode);
     }
     // Not prohibited and there is an available handle
-    bool result = writeCondition_.wait_for(lock, std::chrono::seconds(waitTime),
-        [this, &perm]() {
-            return (perm_ == OperatePerm::NORMAL_PERM || perm_ == perm) && (!writeIdleList_.empty() ||
-                (writeIdleList_.size() + writeUsingList_.size() < engineAttr_.maxWriteNum) ||
-                operateAbort_);
-        });
+    bool result = writeCondition_.wait_for(lock, std::chrono::seconds(waitTime), [this, &perm]() {
+        return (perm_ == OperatePerm::NORMAL_PERM || perm_ == perm) &&
+               (!writeIdleList_.empty() || (writeIdleList_.size() + writeUsingList_.size() < engineAttr_.maxWriteNum) ||
+                   operateAbort_);
+    });
     if (operateAbort_) {
         LOGI("Abort write executor and executor and busy for operate!");
         return nullptr;
@@ -177,7 +166,7 @@ StorageExecutor *StorageEngine::FindWriteExecutor(OperatePerm perm, int &errCode
     return FetchStorageExecutor(true, writeIdleList_, writeUsingList_, errCode);
 }
 
-StorageExecutor *StorageEngine::FindReadExecutor(OperatePerm perm, int &errCode, int waitTime)
+StorageExecutor* StorageEngine::FindReadExecutor(OperatePerm perm, int& errCode, int waitTime)
 {
     std::unique_lock<std::mutex> lock(readMutex_);
     errCode = -E_BUSY;
@@ -187,20 +176,18 @@ StorageExecutor *StorageEngine::FindReadExecutor(OperatePerm perm, int &errCode,
     }
 
     if (waitTime <= 0) { // non-blocking.
-        if (readIdleList_.empty() &&
-            readIdleList_.size() + readUsingList_.size() == engineAttr_.maxReadNum) {
+        if (readIdleList_.empty() && readIdleList_.size() + readUsingList_.size() == engineAttr_.maxReadNum) {
             return nullptr;
         }
         return FetchStorageExecutor(false, readIdleList_, readUsingList_, errCode);
     }
 
     // Not prohibited and there is an available handle
-    bool result = readCondition_.wait_for(lock, std::chrono::seconds(waitTime),
-        [this, &perm]() {
-            return (perm_ == OperatePerm::NORMAL_PERM || perm_ == perm) &&
-                (!readIdleList_.empty() || (readIdleList_.size() + readUsingList_.size() < engineAttr_.maxReadNum) ||
-                operateAbort_);
-        });
+    bool result = readCondition_.wait_for(lock, std::chrono::seconds(waitTime), [this, &perm]() {
+        return (perm_ == OperatePerm::NORMAL_PERM || perm_ == perm) &&
+               (!readIdleList_.empty() || (readIdleList_.size() + readUsingList_.size() < engineAttr_.maxReadNum) ||
+                   operateAbort_);
+    });
     if (operateAbort_) {
         LOGI("Abort find read executor and busy for operate!");
         return nullptr;
@@ -214,7 +201,7 @@ StorageExecutor *StorageEngine::FindReadExecutor(OperatePerm perm, int &errCode,
     return FetchStorageExecutor(false, readIdleList_, readUsingList_, errCode);
 }
 
-void StorageEngine::Recycle(StorageExecutor *&handle)
+void StorageEngine::Recycle(StorageExecutor*& handle)
 {
     if (handle == nullptr) {
         return;
@@ -278,7 +265,7 @@ int StorageEngine::TryToDisable(bool isNeedCheckAll, OperatePerm disableType)
 {
     if (engineState_ != EngineState::MAINDB && engineState_ != EngineState::INVALID) {
         LOGE("Not support disable handle when cacheDB existed! state = [%d]", engineState_);
-        return(engineState_ == EngineState::CACHEDB) ? -E_NOT_SUPPORT : -E_BUSY;
+        return (engineState_ == EngineState::CACHEDB) ? -E_NOT_SUPPORT : -E_BUSY;
     }
 
     std::lock(writeMutex_, readMutex_);
@@ -337,7 +324,7 @@ bool StorageEngine::IsNeedTobeReleased() const
     return ((engineState == EngineState::MAINDB) || (engineState == EngineState::INVALID));
 }
 
-const std::string &StorageEngine::GetIdentifier() const
+const std::string& StorageEngine::GetIdentifier() const
 {
     return identifier_;
 }
@@ -358,7 +345,7 @@ int StorageEngine::ExecuteMigrate()
     return -E_NOT_SUPPORT;
 }
 
-void StorageEngine::SetNotifiedCallback(const std::function<void(int, KvDBCommitNotifyFilterAbleData *)> &callback)
+void StorageEngine::SetNotifiedCallback(const std::function<void(int, KvDBCommitNotifyFilterAbleData*)>& callback)
 {
     std::unique_lock<std::shared_mutex> lock(notifyMutex_);
     commitNotifyFunc_ = callback;
@@ -374,12 +361,12 @@ bool StorageEngine::IsExistConnection() const
     return isExistConnection_.load();
 }
 
-int StorageEngine::CheckEngineOption(const KvDBProperties &kvdbOption) const
+int StorageEngine::CheckEngineOption(const KvDBProperties& kvdbOption) const
 {
     return E_OK;
 }
 
-void StorageEngine::AddStorageExecutor(StorageExecutor *handle)
+void StorageEngine::AddStorageExecutor(StorageExecutor* handle)
 {
     if (handle == nullptr) {
         return;
@@ -396,7 +383,7 @@ void StorageEngine::CloseExecutor()
 {
     {
         std::lock_guard<std::mutex> lock(writeMutex_);
-        for (auto &item : writeIdleList_) {
+        for (auto& item : writeIdleList_) {
             if (item != nullptr) {
                 LOGD("[CloseExecutor] delete item");
                 delete item;
@@ -408,7 +395,7 @@ void StorageEngine::CloseExecutor()
 
     {
         std::lock_guard<std::mutex> lock(readMutex_);
-        for (auto &item : readIdleList_) {
+        for (auto& item : readIdleList_) {
             if (item != nullptr) {
                 delete item;
                 item = nullptr;
@@ -418,11 +405,11 @@ void StorageEngine::CloseExecutor()
     }
 }
 
-StorageExecutor *StorageEngine::FetchStorageExecutor(bool isWrite, std::list<StorageExecutor *> &idleList,
-    std::list<StorageExecutor *> &usingList, int &errCode)
+StorageExecutor* StorageEngine::FetchStorageExecutor(
+    bool isWrite, std::list<StorageExecutor*>& idleList, std::list<StorageExecutor*>& usingList, int& errCode)
 {
     if (idleList.empty()) {
-        StorageExecutor *handle = nullptr;
+        StorageExecutor* handle = nullptr;
         errCode = CreateNewExecutor(isWrite, handle);
         if ((errCode != E_OK) || (handle == nullptr)) {
             if (errCode != -E_EKEYREVOKED) {
@@ -441,18 +428,15 @@ StorageExecutor *StorageEngine::FetchStorageExecutor(bool isWrite, std::list<Sto
     auto item = idleList.front();
     usingList.push_back(item);
     idleList.remove(item);
-    LOGD("Get executor[%d] from [%.3s]", isWrite,
-        DBCommon::TransferStringToHex(identifier_).c_str());
+    LOGD("Get executor[%d] from [%.3s]", isWrite, DBCommon::TransferStringToHex(identifier_).c_str());
     errCode = E_OK;
     return item;
 }
 
-bool StorageEngine::CheckEngineAttr(const StorageEngineAttr &poolSize)
+bool StorageEngine::CheckEngineAttr(const StorageEngineAttr& poolSize)
 {
-    return (poolSize.maxReadNum > MAX_READ_SIZE ||
-            poolSize.maxWriteNum > MAX_WRITE_SIZE ||
-            poolSize.minReadNum > poolSize.maxReadNum ||
-            poolSize.minWriteNum > poolSize.maxWriteNum);
+    return (poolSize.maxReadNum > MAX_READ_SIZE || poolSize.maxWriteNum > MAX_WRITE_SIZE ||
+            poolSize.minReadNum > poolSize.maxReadNum || poolSize.minWriteNum > poolSize.maxWriteNum);
 }
 
 bool StorageEngine::IsMigrating() const
@@ -465,9 +449,7 @@ void StorageEngine::WaitWriteHandleIdle()
     std::unique_lock<std::mutex> autoLock(idleMutex_);
     LOGD("Wait wHandle release id[%s]. write[%zu-%zu-%" PRIu32 "]", DBCommon::TransferStringToHex(identifier_).c_str(),
         writeIdleList_.size(), writeUsingList_.size(), engineAttr_.maxWriteNum);
-    idleCondition_.wait(autoLock, [this]() {
-        return writeUsingList_.empty();
-    });
+    idleCondition_.wait(autoLock, [this]() { return writeUsingList_.empty(); });
     LOGD("Wait wHandle release finish id[%s]. write[%zu-%zu-%" PRIu32 "]",
         DBCommon::TransferStringToHex(identifier_).c_str(), writeIdleList_.size(), writeUsingList_.size(),
         engineAttr_.maxWriteNum);
@@ -488,9 +470,9 @@ uint64_t StorageEngine::GetAndIncreaseCacheRecordVersion()
     return 0;
 }
 
-void StorageEngine::SetSchemaChangedCallback(const std::function<int(void)> &callback)
+void StorageEngine::SetSchemaChangedCallback(const std::function<int(void)>& callback)
 {
     std::unique_lock<std::shared_mutex> lock(schemaChangedMutex_);
     schemaChangedFunc_ = callback;
 }
-}
+} // namespace DistributedDB

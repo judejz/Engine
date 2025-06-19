@@ -28,17 +28,17 @@ namespace {
 const int ACCESS_MODE_EXISTENCE = 0;
 }
 namespace OSAPI {
-bool CheckPathPermission(const std::string &filePath)
+bool CheckPathPermission(const std::string& filePath)
 {
     return (access(filePath.c_str(), R_OK) == 0) && (access(filePath.c_str(), W_OK) == 0);
 }
 
-bool IsPathExist(const std::string &filePath)
+bool IsPathExist(const std::string& filePath)
 {
     return (access(filePath.c_str(), ACCESS_MODE_EXISTENCE) == 0);
 }
 
-int GetRealPath(const std::string &inOriPath, std::string &outRealPath)
+int GetRealPath(const std::string& inOriPath, std::string& outRealPath)
 {
     const unsigned int maxPathLength = PATH_MAX;
     if (inOriPath.length() > maxPathLength) { // max limit is 64K(0x10000).
@@ -46,7 +46,7 @@ int GetRealPath(const std::string &inOriPath, std::string &outRealPath)
         return -E_INVALID_ARGS;
     }
 
-    char *realPath = new (std::nothrow) char[maxPathLength + 1];
+    char* realPath = new (std::nothrow) char[maxPathLength + 1];
     if (realPath == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
@@ -63,7 +63,7 @@ int GetRealPath(const std::string &inOriPath, std::string &outRealPath)
 #else
     if (_fullpath(realPath, inOriPath.c_str(), maxPathLength) == nullptr) {
         GLOGE("[OS] Realpath error:%d.", errno);
-        delete [] realPath;
+        delete[] realPath;
         return -E_SYSTEM_API_FAIL;
     }
 #endif
@@ -72,7 +72,7 @@ int GetRealPath(const std::string &inOriPath, std::string &outRealPath)
     return E_OK;
 }
 
-void SplitFilePath(const std::string &filePath, std::string &fieldir, std::string &fileName)
+void SplitFilePath(const std::string& filePath, std::string& fieldir, std::string& fileName)
 {
     if (filePath.empty()) {
         return;

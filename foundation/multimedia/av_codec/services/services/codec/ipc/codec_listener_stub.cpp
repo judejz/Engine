@@ -54,8 +54,8 @@ public:
     explicit CodecBufferCache(bool isOutput) : isOutput_(isOutput) {}
     ~CodecBufferCache() = default;
 
-    bool ReadFromParcel(uint32_t index, MessageParcel &parcel, BufferElem &elem,
-                        const UpdateFilter filter = ELEM_GET_AVBUFFER)
+    bool ReadFromParcel(
+        uint32_t index, MessageParcel& parcel, BufferElem& elem, const UpdateFilter filter = ELEM_GET_AVBUFFER)
     {
         std::lock_guard<std::shared_mutex> lock(mutex_);
         auto iter = caches_.find(index);
@@ -90,7 +90,7 @@ public:
         return false;
     }
 
-    void ReturnBufferToServer(uint32_t index, BufferElem &elem)
+    void ReturnBufferToServer(uint32_t index, BufferElem& elem)
     {
         std::shared_lock<std::shared_mutex> lock(mutex_);
         auto iter = caches_.find(index);
@@ -105,7 +105,7 @@ public:
             AVCODEC_LOGW("Did not receive new callback of this index(%{public}u)", index);
         }
         EXPECT_AND_LOGD(elem.buffer != nullptr, "index=%{public}d, flag=%{public}u, pts=%{public}" PRId64, index,
-                        elem.buffer->flag_, elem.buffer->pts_);
+            elem.buffer->flag_, elem.buffer->pts_);
     }
 
     void ClearCaches()
@@ -119,17 +119,17 @@ public:
     {
         std::lock_guard<std::shared_mutex> lock(mutex_);
         PrintCachesInfo();
-        for (auto &val : caches_) {
+        for (auto& val : caches_) {
             val.second.owner = OWNED_BY_SERVER;
         }
     }
 
-    void SetConverter(std::shared_ptr<BufferConverter> &converter)
+    void SetConverter(std::shared_ptr<BufferConverter>& converter)
     {
         converter_ = converter;
     }
 
-    inline void PrintLogOnUpdateBuffer(const uint32_t &index)
+    inline void PrintLogOnUpdateBuffer(const uint32_t& index)
     {
         if (caches_.size() <= 1) {
             AVCODEC_LOGI("add caches. index: %{public}u", index);
@@ -144,7 +144,7 @@ public:
         std::stringstream userCaches;
         serverCaches << "server(";
         userCaches << "user(";
-        for (auto &val : caches_) {
+        for (auto& val : caches_) {
             switch (val.second.owner) {
                 case OWNED_BY_SERVER:
                     serverCaches << val.first << " ";
@@ -159,7 +159,7 @@ public:
         serverCaches << ")";
         userCaches << ")";
         AVCODEC_LOGI("%{public}s caches: %{public}s, %{public}s", (isOutput_ ? "out" : "in"), userCaches.str().c_str(),
-                     serverCaches.str().c_str());
+            serverCaches.str().c_str());
     }
 
     void InitLabel(const uint64_t uid)
@@ -167,15 +167,15 @@ public:
         std::lock_guard<std::shared_mutex> lock(mutex_);
         tag_ = isOutput_ ? "OutCache[" : "InCache[";
         tag_ += std::to_string(uid) + "]";
-        auto &label = const_cast<OHOS::HiviewDFX::HiLogLabel &>(LABEL);
+        auto& label = const_cast<OHOS::HiviewDFX::HiLogLabel&>(LABEL);
         label.tag = tag_.c_str();
     }
 
 private:
-    void AVBufferToAVSharedMemory(const std::shared_ptr<AVBuffer> &buffer, std::shared_ptr<AVSharedMemory> &memory)
+    void AVBufferToAVSharedMemory(const std::shared_ptr<AVBuffer>& buffer, std::shared_ptr<AVSharedMemory>& memory)
     {
         using Flags = AVSharedMemory::Flags;
-        std::shared_ptr<AVMemory> &bufferMem = buffer->memory_;
+        std::shared_ptr<AVMemory>& bufferMem = buffer->memory_;
         if (bufferMem == nullptr || memory != nullptr) {
             return;
         }
@@ -194,7 +194,7 @@ private:
         }
     }
 
-    void HitInputCache(BufferElem &elem, MessageParcel &parcel, const UpdateFilter &filter)
+    void HitInputCache(BufferElem& elem, MessageParcel& parcel, const UpdateFilter& filter)
     {
         if (filter == ELEM_GET_AVMEMORY) {
             return;
@@ -216,7 +216,7 @@ private:
         elem.buffer->pts_ = 0;
     }
 
-    void HitOutputCache(BufferElem &elem, MessageParcel &parcel, const UpdateFilter &filter)
+    void HitOutputCache(BufferElem& elem, MessageParcel& parcel, const UpdateFilter& filter)
     {
         bool isReadSuc = elem.buffer->ReadFromMessageParcel(parcel);
         CHECK_AND_RETURN_LOG(isReadSuc, "Read output buffer from parcel failed");
@@ -225,7 +225,7 @@ private:
         }
     }
 
-    void UpdateInputCache(BufferElem &elem, MessageParcel &parcel, const UpdateFilter &filter)
+    void UpdateInputCache(BufferElem& elem, MessageParcel& parcel, const UpdateFilter& filter)
     {
         elem.buffer = AVBuffer::CreateAVBuffer();
         bool isReadSuc = (elem.buffer != nullptr) && elem.buffer->ReadFromMessageParcel(parcel);
@@ -249,7 +249,7 @@ private:
         }
     }
 
-    void UpdateOutputCache(BufferElem &elem, MessageParcel &parcel, const UpdateFilter &filter)
+    void UpdateOutputCache(BufferElem& elem, MessageParcel& parcel, const UpdateFilter& filter)
     {
         elem.buffer = AVBuffer::CreateAVBuffer();
         bool isReadSuc = (elem.buffer != nullptr) && elem.buffer->ReadFromMessageParcel(parcel);
@@ -263,7 +263,7 @@ private:
         }
     }
 
-    bool CheckReadFromParcelResult(const BufferElem &elem, const UpdateFilter filter)
+    bool CheckReadFromParcelResult(const BufferElem& elem, const UpdateFilter filter)
     {
         switch (filter) {
             case ELEM_GET_AVBUFFER:
@@ -292,7 +292,7 @@ private:
     std::unordered_map<uint32_t, BufferElem> caches_;
     std::shared_ptr<BufferConverter> converter_ = nullptr;
 
-    const OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "ClientCaches"};
+    const OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "ClientCaches" };
     std::string tag_ = "";
 };
 
@@ -315,11 +315,11 @@ CodecListenerStub::~CodecListenerStub()
     AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int CodecListenerStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+int CodecListenerStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     auto remoteDescriptor = data.ReadInterfaceToken();
-    CHECK_AND_RETURN_RET_LOG(CodecListenerStub::GetDescriptor() == remoteDescriptor, AVCS_ERR_INVALID_OPERATION,
-                             "Invalid descriptor");
+    CHECK_AND_RETURN_RET_LOG(
+        CodecListenerStub::GetDescriptor() == remoteDescriptor, AVCS_ERR_INVALID_OPERATION, "Invalid descriptor");
     CHECK_AND_RETURN_RET_LOG(inputBufferCache_ != nullptr, AVCS_ERR_INVALID_OPERATION, "inputBufferCache is nullptr");
     CHECK_AND_RETURN_RET_LOG(outputBufferCache_ != nullptr, AVCS_ERR_INVALID_OPERATION, "outputBufferCache is nullptr");
 
@@ -374,7 +374,7 @@ void CodecListenerStub::OnError(AVCodecErrorType errorType, int32_t errorCode)
     }
 }
 
-void CodecListenerStub::OnOutputFormatChanged(const Format &format)
+void CodecListenerStub::OnOutputFormatChanged(const Format& format)
 {
     std::shared_ptr<MediaCodecCallback> vCb = videoCallback_.lock();
     if (vCb != nullptr) {
@@ -400,7 +400,7 @@ void CodecListenerStub::OnOutputBufferAvailable(uint32_t index, std::shared_ptr<
     (void)buffer;
 }
 
-void CodecListenerStub::OnInputBufferAvailable(uint32_t index, MessageParcel &data)
+void CodecListenerStub::OnInputBufferAvailable(uint32_t index, MessageParcel& data)
 {
     BufferElem elem;
     std::shared_ptr<MediaCodecParameterCallback> paramCb = paramCallback_.lock();
@@ -435,7 +435,7 @@ void CodecListenerStub::OnInputBufferAvailable(uint32_t index, MessageParcel &da
     }
 }
 
-void CodecListenerStub::OnOutputBufferAvailable(uint32_t index, MessageParcel &data)
+void CodecListenerStub::OnOutputBufferAvailable(uint32_t index, MessageParcel& data)
 {
     BufferElem elem;
     std::shared_ptr<MediaCodecCallback> mediaCb = videoCallback_.lock();
@@ -449,7 +449,7 @@ void CodecListenerStub::OnOutputBufferAvailable(uint32_t index, MessageParcel &d
     if (cb != nullptr) {
         bool ret = outputBufferCache_->ReadFromParcel(index, data, elem, ELEM_GET_AVMEMORY);
         CHECK_AND_RETURN_LOG(ret, "read from parel failed");
-        std::shared_ptr<AVBuffer> &buffer = elem.buffer;
+        std::shared_ptr<AVBuffer>& buffer = elem.buffer;
         AVCodecBufferInfo info;
         info.presentationTimeUs = buffer->pts_;
         AVCodecBufferFlag flag = static_cast<AVCodecBufferFlag>(buffer->flag_);
@@ -462,22 +462,22 @@ void CodecListenerStub::OnOutputBufferAvailable(uint32_t index, MessageParcel &d
     }
 }
 
-void CodecListenerStub::SetCallback(const std::shared_ptr<AVCodecCallback> &callback)
+void CodecListenerStub::SetCallback(const std::shared_ptr<AVCodecCallback>& callback)
 {
     callback_ = callback;
 }
 
-void CodecListenerStub::SetCallback(const std::shared_ptr<MediaCodecCallback> &callback)
+void CodecListenerStub::SetCallback(const std::shared_ptr<MediaCodecCallback>& callback)
 {
     videoCallback_ = callback;
 }
 
-void CodecListenerStub::SetCallback(const std::shared_ptr<MediaCodecParameterCallback> &callback)
+void CodecListenerStub::SetCallback(const std::shared_ptr<MediaCodecParameterCallback>& callback)
 {
     paramCallback_ = callback;
 }
 
-void CodecListenerStub::SetCallback(const std::shared_ptr<MediaCodecParameterWithAttrCallback> &callback)
+void CodecListenerStub::SetCallback(const std::shared_ptr<MediaCodecParameterWithAttrCallback>& callback)
 {
     paramWithAttrCallback_ = callback;
 }
@@ -494,13 +494,13 @@ void CodecListenerStub::FlushListenerCache()
     outputBufferCache_->FlushCaches();
 }
 
-bool CodecListenerStub::WriteInputMemoryToParcel(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                                 MessageParcel &data)
+bool CodecListenerStub::WriteInputMemoryToParcel(
+    uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, MessageParcel& data)
 {
     BufferElem elem;
     inputBufferCache_->ReturnBufferToServer(index, elem);
-    std::shared_ptr<AVBuffer> &buffer = elem.buffer;
-    std::shared_ptr<AVSharedMemory> &memory = elem.memory;
+    std::shared_ptr<AVBuffer>& buffer = elem.buffer;
+    std::shared_ptr<AVSharedMemory>& memory = elem.memory;
     CHECK_AND_RETURN_RET_LOG(buffer != nullptr, false, "Get buffer is nullptr");
     CHECK_AND_RETURN_RET_LOG(memory != nullptr, false, "Get memory is nullptr");
     CHECK_AND_RETURN_RET_LOG(buffer->memory_ != nullptr, false, "Get buffer memory is nullptr");
@@ -514,11 +514,11 @@ bool CodecListenerStub::WriteInputMemoryToParcel(uint32_t index, AVCodecBufferIn
            buffer->meta_->ToParcel(data);
 }
 
-bool CodecListenerStub::WriteInputBufferToParcel(uint32_t index, MessageParcel &data)
+bool CodecListenerStub::WriteInputBufferToParcel(uint32_t index, MessageParcel& data)
 {
     BufferElem elem;
     inputBufferCache_->ReturnBufferToServer(index, elem);
-    std::shared_ptr<AVBuffer> &buffer = elem.buffer;
+    std::shared_ptr<AVBuffer>& buffer = elem.buffer;
     CHECK_AND_RETURN_RET_LOG(buffer != nullptr, false, "Get buffer is nullptr");
     CHECK_AND_RETURN_RET_LOG(buffer->memory_ != nullptr, false, "Get buffer memory is nullptr");
     CHECK_AND_RETURN_RET_LOG(buffer->meta_ != nullptr, false, "Get buffer meta is nullptr");
@@ -528,20 +528,20 @@ bool CodecListenerStub::WriteInputBufferToParcel(uint32_t index, MessageParcel &
            buffer->meta_->ToParcel(data);
 }
 
-bool CodecListenerStub::WriteInputParameterToParcel(uint32_t index, MessageParcel &data)
+bool CodecListenerStub::WriteInputParameterToParcel(uint32_t index, MessageParcel& data)
 {
     BufferElem elem;
     inputBufferCache_->ReturnBufferToServer(index, elem);
-    auto &param = elem.parameter;
+    auto& param = elem.parameter;
     CHECK_AND_RETURN_RET_LOG(elem.buffer != nullptr, false, "Get buffer is nullptr");
     CHECK_AND_RETURN_RET_LOG(param != nullptr, false, "Get format is nullptr");
     EXPECT_AND_LOGD(!(param->GetMeta()->Empty()), "index:%{public}u,pts:%{public}" PRId64 ",paramter:%{public}s", index,
-                    elem.buffer->pts_, param->Stringify().c_str());
+        elem.buffer->pts_, param->Stringify().c_str());
 
     return param->GetMeta()->ToParcel(data);
 }
 
-bool CodecListenerStub::WriteOutputBufferToParcel(uint32_t index, MessageParcel &data)
+bool CodecListenerStub::WriteOutputBufferToParcel(uint32_t index, MessageParcel& data)
 {
     (void)data;
     BufferElem elem;
@@ -554,12 +554,12 @@ bool CodecListenerStub::CheckGeneration(uint64_t messageGeneration) const
     return messageGeneration >= GetGeneration();
 }
 
-void CodecListenerStub::SetMutex(std::shared_ptr<std::recursive_mutex> &mutex)
+void CodecListenerStub::SetMutex(std::shared_ptr<std::recursive_mutex>& mutex)
 {
     syncMutex_ = mutex;
 }
 
-void CodecListenerStub::SetConverter(std::shared_ptr<BufferConverter> &converter)
+void CodecListenerStub::SetConverter(std::shared_ptr<BufferConverter>& converter)
 {
     converter_ = converter;
     inputBufferCache_->SetConverter(converter);
@@ -575,7 +575,7 @@ void CodecListenerStub::InitLabel(const uint64_t uid)
 {
     tag_ = "ListenerStub[";
     tag_ += std::to_string(uid) + "]";
-    auto &label = const_cast<OHOS::HiviewDFX::HiLogLabel &>(LABEL);
+    auto& label = const_cast<OHOS::HiviewDFX::HiLogLabel&>(LABEL);
     label.tag = tag_.c_str();
     inputBufferCache_->InitLabel(uid);
     outputBufferCache_->InitLabel(uid);

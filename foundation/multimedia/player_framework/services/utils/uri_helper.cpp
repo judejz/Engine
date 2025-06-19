@@ -23,32 +23,29 @@
 #include "media_log.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "UriHelper"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "UriHelper" };
 }
 
 namespace OHOS {
 namespace Media {
 static const std::map<std::string_view, uint8_t> g_validUriTypes = {
-    {"", UriHelper::UriType::URI_TYPE_FILE }, // empty uri head is treated as the file type uri.
-    {"file", UriHelper::UriType::URI_TYPE_FILE},
-    {"fd", UriHelper::UriType::URI_TYPE_FD},
-    {"http", UriHelper::UriType::URI_TYPE_HTTP}
+    { "", UriHelper::UriType::URI_TYPE_FILE }, // empty uri head is treated as the file type uri.
+    { "file", UriHelper::UriType::URI_TYPE_FILE }, { "fd", UriHelper::UriType::URI_TYPE_FD },
+    { "http", UriHelper::UriType::URI_TYPE_HTTP }
 };
 
-static bool PathToRealFileUrl(const std::string_view &path, std::string &realPath)
+static bool PathToRealFileUrl(const std::string_view& path, std::string& realPath)
 {
     CHECK_AND_RETURN_RET_LOG(!path.empty(), false, "path is empty!");
-    CHECK_AND_RETURN_RET_LOG(path.length() < PATH_MAX, false,
-        "path len is error, the len is: [%{public}zu]", path.length());
+    CHECK_AND_RETURN_RET_LOG(
+        path.length() < PATH_MAX, false, "path len is error, the len is: [%{public}zu]", path.length());
 
-    char tmpPath[PATH_MAX] = {0};
-    char *pathAddr = realpath(path.data(), tmpPath);
-    CHECK_AND_RETURN_RET_LOG(pathAddr != nullptr, false,
-        "path to realpath error, %{public}s", path.data());
+    char tmpPath[PATH_MAX] = { 0 };
+    char* pathAddr = realpath(path.data(), tmpPath);
+    CHECK_AND_RETURN_RET_LOG(pathAddr != nullptr, false, "path to realpath error, %{public}s", path.data());
 
     int ret = access(tmpPath, F_OK);
-    CHECK_AND_RETURN_RET_LOG(ret == 0, false,
-        "check realpath (%{private}s) error", tmpPath);
+    CHECK_AND_RETURN_RET_LOG(ret == 0, false, "check realpath (%{private}s) error", tmpPath);
 
     realPath = std::string("file://") + tmpPath;
     return true;
@@ -79,8 +76,8 @@ bool StrToInt(const std::string_view& str, T& value)
     return true;
 }
 
-__attribute__((no_sanitize("cfi")))
-std::pair<std::string_view, std::string_view> SplitUriHeadAndBody(const std::string_view &str)
+__attribute__((no_sanitize("cfi"))) std::pair<std::string_view, std::string_view> SplitUriHeadAndBody(
+    const std::string_view& str)
 {
     std::string_view::size_type start = str.find_first_not_of(' ');
     std::string_view::size_type end = str.find_last_not_of(' ');
@@ -110,7 +107,7 @@ std::pair<std::string_view, std::string_view> SplitUriHeadAndBody(const std::str
     return result;
 }
 
-UriHelper::UriHelper(const std::string_view &uri)
+UriHelper::UriHelper(const std::string_view& uri)
 {
     FormatMeForUri(uri);
 }
@@ -127,10 +124,9 @@ UriHelper::~UriHelper()
     }
 }
 
-void UriHelper::FormatMeForUri(const std::string_view &uri) noexcept
+void UriHelper::FormatMeForUri(const std::string_view& uri) noexcept
 {
-    CHECK_AND_RETURN_LOG(formattedUri_.empty(),
-        "formattedUri is valid:%{public}s", formattedUri_.c_str());
+    CHECK_AND_RETURN_LOG(formattedUri_.empty(), "formattedUri is valid:%{public}s", formattedUri_.c_str());
     CHECK_AND_RETURN_LOG(!uri.empty(), "uri is empty");
     auto [head, body] = SplitUriHeadAndBody(uri);
     CHECK_AND_RETURN(g_validUriTypes.count(head) != 0);
@@ -165,8 +161,7 @@ void UriHelper::FormatMeForUri(const std::string_view &uri) noexcept
 
 void UriHelper::FormatMeForFd() noexcept
 {
-    CHECK_AND_RETURN_LOG(formattedUri_.empty(),
-        "formattedUri is valid:%{public}s", formattedUri_.c_str());
+    CHECK_AND_RETURN_LOG(formattedUri_.empty(), "formattedUri is valid:%{public}s", formattedUri_.c_str());
     type_ = URI_TYPE_FD;
     (void)CorrectFdParam();
 }
@@ -176,13 +171,13 @@ bool UriHelper::CorrectFdParam()
     int flags = fcntl(fd_, F_GETFL);
     CHECK_AND_RETURN_RET_LOG(flags != -1, false, "Fail to get File Status Flags");
     struct stat64 st;
-    CHECK_AND_RETURN_RET_LOG(fstat64(fd_, &st) == 0, false,
-        "can not get file state");
+    CHECK_AND_RETURN_RET_LOG(fstat64(fd_, &st) == 0, false, "can not get file state");
     int64_t fdSize = static_cast<int64_t>(st.st_size);
     int64_t stIno = static_cast<int64_t>(st.st_ino);
     int64_t stSec = static_cast<int64_t>(st.st_atim.tv_sec);
     MEDIA_LOGI("CorrectFdParam fd: %{public}d, fdSize: %{public}" PRId64 ", stIno: %{public}" PRId64
-        ", stSec: %{public}" PRId64, fd_, fdSize, stIno, stSec);
+               ", stSec: %{public}" PRId64,
+        fd_, fdSize, stIno, stSec);
     if (offset_ < 0 || offset_ > fdSize) {
         offset_ = 0;
     }
@@ -190,8 +185,8 @@ bool UriHelper::CorrectFdParam()
         size_ = fdSize - offset_;
     }
     fd_ = ::dup(fd_);
-    formattedUri_ = std::string("fd://") + std::to_string(fd_) + "?offset=" +
-        std::to_string(offset_) + "&size=" + std::to_string(size_);
+    formattedUri_ = std::string("fd://") + std::to_string(fd_) + "?offset=" + std::to_string(offset_) +
+                    "&size=" + std::to_string(size_);
     MEDIA_LOGI("CorrectFdParam formattedUri: %{public}s", formattedUri_.c_str());
     return true;
 }
@@ -213,8 +208,7 @@ bool UriHelper::AccessCheck(uint8_t flag) const
         uint32_t mode = (flag & URI_READ) ? R_OK : 0;
         mode |= (flag & URI_WRITE) ? W_OK : 0;
         int ret = access(rawFileUri_.data(), static_cast<int>(mode));
-        CHECK_AND_RETURN_RET_LOG(ret == 0, false,
-            "Fail to access path: %{public}s", rawFileUri_.data());
+        CHECK_AND_RETURN_RET_LOG(ret == 0, false, "Fail to access path: %{public}s", rawFileUri_.data());
         return true;
     } else if (type_ == URI_TYPE_FD) {
         CHECK_AND_RETURN_RET_LOG(fd_ > 0, false, "Fail to get file descriptor from uri, fd %{public}d", fd_);
@@ -237,11 +231,12 @@ bool UriHelper::ParseFdUri(std::string_view uri)
     } else if (delim1 != std::string_view::npos && delim2 != std::string_view::npos) {
         std::string_view fdstr = uri.substr(0, delim1);
         int32_t fd = -1;
-        CHECK_AND_RETURN_RET_LOG(StrToInt(fdstr, fd) && delim1 + delim1Len < uri.size()
-            && delim2 - delim1 - delim1Len > 0, false, "Invalid fd url");
-        std::string_view offsetStr = uri.substr(delim1 + delim1Len, delim2 - delim1 - delim1Len);
-        CHECK_AND_RETURN_RET_LOG(StrToInt(offsetStr, offset_) && delim2 + delim2Len < uri.size(), false,
+        CHECK_AND_RETURN_RET_LOG(
+            StrToInt(fdstr, fd) && delim1 + delim1Len < uri.size() && delim2 - delim1 - delim1Len > 0, false,
             "Invalid fd url");
+        std::string_view offsetStr = uri.substr(delim1 + delim1Len, delim2 - delim1 - delim1Len);
+        CHECK_AND_RETURN_RET_LOG(
+            StrToInt(offsetStr, offset_) && delim2 + delim2Len < uri.size(), false, "Invalid fd url");
         std::string_view sizeStr = uri.substr(delim2 + delim2Len);
         CHECK_AND_RETURN_RET_LOG(StrToInt(sizeStr, size_), false, "Invalid fd url");
         fd_ = fd;
@@ -250,8 +245,8 @@ bool UriHelper::ParseFdUri(std::string_view uri)
         return false;
     }
 
-    MEDIA_LOGD("parse fd uri, fd: %{public}d, offset: %{public}" PRIi64 ", size: %{public}" PRIi64,
-               fd_, offset_, size_);
+    MEDIA_LOGD(
+        "parse fd uri, fd: %{public}d, offset: %{public}" PRIi64 ", size: %{public}" PRIi64, fd_, offset_, size_);
     return CorrectFdParam();
 }
 } // namespace Media

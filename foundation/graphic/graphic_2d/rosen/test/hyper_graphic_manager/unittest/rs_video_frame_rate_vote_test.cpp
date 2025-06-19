@@ -25,8 +25,7 @@ using namespace testing::ext;
 
 namespace OHOS {
 namespace Rosen {
-namespace {
-}
+namespace {}
 class RSVideoFrameRateVoteTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -36,9 +35,10 @@ public:
 
     void VoteCallback(uint64_t avg1, uint32_t avg2);
     void ReleaseCallback(int64_t avg);
+
 public:
-    int64_t voteCallbackResult_ {0};
-    int64_t releaseCallbackResult_ {0};
+    int64_t voteCallbackResult_ { 0 };
+    int64_t releaseCallbackResult_ { 0 };
 };
 
 void RSVideoFrameRateVoteTest::SetUpTestCase() {}
@@ -64,8 +64,8 @@ void RSVideoFrameRateVoteTest::ReleaseCallback(int64_t avg)
  */
 HWTEST_F(RSVideoFrameRateVoteTest, RSVideoFrameRateVote001, Function | SmallTest | Level1)
 {
-    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote = std::make_shared<RSVideoFrameRateVote>(0,
-        nullptr, nullptr);
+    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote =
+        std::make_shared<RSVideoFrameRateVote>(0, nullptr, nullptr);
     ASSERT_EQ(rsVideoFrameRateVote->surfaceNodeId_, 0);
     ASSERT_EQ(rsVideoFrameRateVote->voteCallback_, nullptr);
     ASSERT_EQ(rsVideoFrameRateVote->releaseCallback_, nullptr);
@@ -80,8 +80,8 @@ HWTEST_F(RSVideoFrameRateVoteTest, RSVideoFrameRateVote001, Function | SmallTest
  */
 HWTEST_F(RSVideoFrameRateVoteTest, StartVideoFrameRateVote001, Function | SmallTest | Level1)
 {
-    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote = std::make_shared<RSVideoFrameRateVote>(0,
-        nullptr, nullptr);
+    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote =
+        std::make_shared<RSVideoFrameRateVote>(0, nullptr, nullptr);
     rsVideoFrameRateVote->StartVideoFrameRateVote(30.0);
     ASSERT_EQ(rsVideoFrameRateVote->lastRate_, 30);
     rsVideoFrameRateVote = nullptr;
@@ -95,8 +95,8 @@ HWTEST_F(RSVideoFrameRateVoteTest, StartVideoFrameRateVote001, Function | SmallT
  */
 HWTEST_F(RSVideoFrameRateVoteTest, VoteVideoFrameRate001, Function | SmallTest | Level1)
 {
-    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote = std::make_shared<RSVideoFrameRateVote>(0,
-        nullptr, nullptr);
+    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote =
+        std::make_shared<RSVideoFrameRateVote>(0, nullptr, nullptr);
     rsVideoFrameRateVote->VoteVideoFrameRate(30.0);
     ASSERT_EQ(rsVideoFrameRateVote->lastRate_, 30);
     rsVideoFrameRateVote->VoteVideoFrameRate(0.0);
@@ -119,8 +119,8 @@ HWTEST_F(RSVideoFrameRateVoteTest, VoteVideoFrameRate001, Function | SmallTest |
 HWTEST_F(RSVideoFrameRateVoteTest, SendDelayTask001, Function | SmallTest | Level1)
 {
     releaseCallbackResult_ = 0;
-    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote = std::make_shared<RSVideoFrameRateVote>(0,
-        nullptr, nullptr);
+    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote =
+        std::make_shared<RSVideoFrameRateVote>(0, nullptr, nullptr);
     rsVideoFrameRateVote->releaseCallback_ = [this](uint64_t id) { this->ReleaseCallback(id); };
     rsVideoFrameRateVote->surfaceNodeId_ = 2;
     rsVideoFrameRateVote->SendDelayTask();
@@ -139,8 +139,8 @@ HWTEST_F(RSVideoFrameRateVoteTest, SendDelayTask001, Function | SmallTest | Leve
 HWTEST_F(RSVideoFrameRateVoteTest, CancelDelayTask001, Function | SmallTest | Level1)
 {
     releaseCallbackResult_ = 0;
-    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote = std::make_shared<RSVideoFrameRateVote>(0,
-        nullptr, nullptr);
+    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote =
+        std::make_shared<RSVideoFrameRateVote>(0, nullptr, nullptr);
     rsVideoFrameRateVote->releaseCallback_ = [this](uint64_t id) { this->ReleaseCallback(id); };
     rsVideoFrameRateVote->surfaceNodeId_ = 2;
     rsVideoFrameRateVote->SendDelayTask();
@@ -161,8 +161,8 @@ HWTEST_F(RSVideoFrameRateVoteTest, CancelDelayTask001, Function | SmallTest | Le
 HWTEST_F(RSVideoFrameRateVoteTest, DoVoteCallback001, Function | SmallTest | Level1)
 {
     voteCallbackResult_ = 0;
-    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote = std::make_shared<RSVideoFrameRateVote>(0,
-        nullptr, nullptr);
+    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote =
+        std::make_shared<RSVideoFrameRateVote>(0, nullptr, nullptr);
     ASSERT_EQ(rsVideoFrameRateVote->voteCallback_, nullptr);
     rsVideoFrameRateVote->DoVoteCallback(0);
     rsVideoFrameRateVote->voteCallback_ = [this](uint64_t id, uint32_t rate) { this->VoteCallback(id, rate); };
@@ -183,8 +183,8 @@ HWTEST_F(RSVideoFrameRateVoteTest, DoVoteCallback001, Function | SmallTest | Lev
 HWTEST_F(RSVideoFrameRateVoteTest, DoReleaseCallback001, Function | SmallTest | Level1)
 {
     releaseCallbackResult_ = 0;
-    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote = std::make_shared<RSVideoFrameRateVote>(0,
-        nullptr, nullptr);
+    std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote =
+        std::make_shared<RSVideoFrameRateVote>(0, nullptr, nullptr);
     ASSERT_EQ(rsVideoFrameRateVote->releaseCallback_, nullptr);
     rsVideoFrameRateVote->DoReleaseCallback();
     rsVideoFrameRateVote->releaseCallback_ = [this](uint64_t id) { this->ReleaseCallback(id); };

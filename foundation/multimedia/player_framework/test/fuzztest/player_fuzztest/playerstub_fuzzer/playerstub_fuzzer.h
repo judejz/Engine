@@ -21,7 +21,7 @@
 
 namespace OHOS {
 namespace Media {
-bool FuzzPlayerStub(uint8_t *data, size_t size);
+bool FuzzPlayerStub(uint8_t* data, size_t size);
 }
-}
+} // namespace OHOS
 #endif // PLAYERSTUB_FUZZER_H

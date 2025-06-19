@@ -63,7 +63,8 @@ int32_t TimePickerColumnAccessibilityProperty::GetEndIndex() const
     }
     auto currentIndex = pattern->GetCurrentIndex();
     return (itemCounts + static_cast<int32_t>(currentIndex) +
-               static_cast<int32_t>(pattern->GetShowCount()) / MIDDLE_OF_COUNTS) % itemCounts;
+               static_cast<int32_t>(pattern->GetShowCount()) / MIDDLE_OF_COUNTS) %
+           itemCounts;
 }
 
 int32_t TimePickerColumnAccessibilityProperty::GetBeginIndex() const

@@ -34,12 +34,8 @@ inline float DegreesToRadians(float degrees)
     return (degrees) * (M_PI / 180.0f);
 }
 
-const std::vector<float> luminanceMatrix_ = {
-    0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0,
-    LUM_COEFF_R, LUM_COEFF_G, LUM_COEFF_B, 0, 0
-};
+const std::vector<float> luminanceMatrix_ = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, LUM_COEFF_R, LUM_COEFF_G,
+    LUM_COEFF_B, 0, 0 };
 
 static void SetRow(float* row, float r, float g, float b)
 {
@@ -75,27 +71,16 @@ void SvgFeColorMatrix::MakeHueRotate(const std::string& value)
     const float sinValue = sin(theta);
 
     // The source of the formula is this website: https://www.w3.org/TR/SVG11/filters.html#FilterPrimitiveSubRegion
-    matrix_ = {
-        0.213f + cosValue*0.787f + sinValue*-0.213f,
-        0.715f + cosValue*-0.715f + sinValue*-0.715f,
-        0.072f + cosValue*-0.072f + sinValue* 0.928f,
-        0,
-        0,
+    matrix_ = { 0.213f + cosValue * 0.787f + sinValue * -0.213f, 0.715f + cosValue * -0.715f + sinValue * -0.715f,
+        0.072f + cosValue * -0.072f + sinValue * 0.928f, 0, 0,
 
-        0.213f + cosValue*-0.213f + sinValue* 0.143f,
-        0.715f + cosValue* 0.285f + sinValue* 0.140f,
-        0.072f + cosValue*-0.072f + sinValue*-0.283f,
-        0,
-        0,
+        0.213f + cosValue * -0.213f + sinValue * 0.143f, 0.715f + cosValue * 0.285f + sinValue * 0.140f,
+        0.072f + cosValue * -0.072f + sinValue * -0.283f, 0, 0,
 
-        0.213f + cosValue*-0.213f + sinValue*-0.787f,
-        0.715f + cosValue*-0.715f + sinValue* 0.715f,
-        0.072f + cosValue* 0.928f + sinValue* 0.072f,
-        0,
-        0,
+        0.213f + cosValue * -0.213f + sinValue * -0.787f, 0.715f + cosValue * -0.715f + sinValue * 0.715f,
+        0.072f + cosValue * 0.928f + sinValue * 0.072f, 0, 0,
 
-        0, 0, 0, 1, 0
-    };
+        0, 0, 0, 1, 0 };
 }
 
 void SvgFeColorMatrix::MakeSaturate(const std::string& value)
@@ -106,8 +91,8 @@ void SvgFeColorMatrix::MakeSaturate(const std::string& value)
     const float GValue = HUE_G * (1 - satValue);
     const float BValue = HUE_B * (1 - satValue);
 
-    SetRow(matrix_.data() +  0, RValue + satValue, GValue, BValue);
-    SetRow(matrix_.data() +  5, RValue, GValue + satValue, BValue);
+    SetRow(matrix_.data() + 0, RValue + satValue, GValue, BValue);
+    SetRow(matrix_.data() + 5, RValue, GValue + satValue, BValue);
     SetRow(matrix_.data() + 10, RValue, GValue, BValue + satValue);
 }
 
@@ -164,10 +149,7 @@ bool SvgFeColorMatrix::ParseAndSetSpecializedAttr(const std::string& name, const
                     attr.type = SvgFeColorMatrixType::LUMINACE_TO_ALPHA;
                 }
             } },
-        { DOM_SVG_FE_VALUES,
-            [](const std::string& val, SvgFeColorMatrixAttribute& attr) {
-                attr.values = val;
-            } },
+        { DOM_SVG_FE_VALUES, [](const std::string& val, SvgFeColorMatrixAttribute& attr) { attr.values = val; } },
     };
     auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), name.c_str());
     if (attrIter != -1) {

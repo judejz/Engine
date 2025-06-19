@@ -24,8 +24,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class FontFeaturesTest : public testing::Test {
-};
+class FontFeaturesTest : public testing::Test {};
 
 /**
  * @tc.name: SetFeature
@@ -38,9 +37,7 @@ HWTEST_F(FontFeaturesTest, SetFeature, TestSize.Level1)
     std::shared_ptr<FontFeatures> fontFeatures = std::make_shared<FontFeatures>();
     std::string ftag = "num";
     int fvalue = 1;
-    EXPECT_NO_THROW({
-        fontFeatures->SetFeature(ftag, fvalue);
-    });
+    EXPECT_NO_THROW({ fontFeatures->SetFeature(ftag, fvalue); });
 }
 
 /**
@@ -55,9 +52,7 @@ HWTEST_F(FontFeaturesTest, GetFeatures, TestSize.Level1)
     std::string ftag = "num";
     int fvalue = 1;
 
-    EXPECT_NO_THROW({
-        fontFeatures->SetFeature(ftag, fvalue);
-    });
+    EXPECT_NO_THROW({ fontFeatures->SetFeature(ftag, fvalue); });
 
     auto features = fontFeatures->GetFeatures();
     ASSERT_EQ(features[ftag], fvalue);

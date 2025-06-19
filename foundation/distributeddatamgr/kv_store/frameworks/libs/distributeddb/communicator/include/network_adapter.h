@@ -29,8 +29,8 @@ namespace DistributedDB {
 class NetworkAdapter : public IAdapter {
 public:
     NetworkAdapter();
-    explicit NetworkAdapter(const std::string &inProcessLabel);
-    NetworkAdapter(const std::string &inProcessLabel, const std::shared_ptr<IProcessCommunicator> &inCommunicator);
+    explicit NetworkAdapter(const std::string& inProcessLabel);
+    NetworkAdapter(const std::string& inProcessLabel, const std::shared_ptr<IProcessCommunicator>& inCommunicator);
 
     ~NetworkAdapter() override;
 
@@ -38,30 +38,29 @@ public:
     void StopAdapter() override;
 
     uint32_t GetMtuSize() override;
-    uint32_t GetMtuSize(const std::string &target) override;
+    uint32_t GetMtuSize(const std::string& target) override;
 
     uint32_t GetTimeout() override;
-    uint32_t GetTimeout(const std::string &target) override;
-    int GetLocalIdentity(std::string &outTarget) override;
+    uint32_t GetTimeout(const std::string& target) override;
+    int GetLocalIdentity(std::string& outTarget) override;
 
-    int SendBytes(const std::string &dstTarget, const uint8_t *bytes, uint32_t length,
-        uint32_t totalLength) override;
+    int SendBytes(const std::string& dstTarget, const uint8_t* bytes, uint32_t length, uint32_t totalLength) override;
 
-    int RegBytesReceiveCallback(const BytesReceiveCallback &onReceive, const Finalizer &inOper) override;
-    int RegTargetChangeCallback(const TargetChangeCallback &onChange, const Finalizer &inOper) override;
-    int RegSendableCallback(const SendableCallback &onSendable, const Finalizer &inOper) override;
+    int RegBytesReceiveCallback(const BytesReceiveCallback& onReceive, const Finalizer& inOper) override;
+    int RegTargetChangeCallback(const TargetChangeCallback& onChange, const Finalizer& inOper) override;
+    int RegSendableCallback(const SendableCallback& onSendable, const Finalizer& inOper) override;
 
-    bool IsDeviceOnline(const std::string &device) override;
-    std::shared_ptr<ExtendHeaderHandle> GetExtendHeaderHandle(const ExtendInfo &paramInfo) override;
+    bool IsDeviceOnline(const std::string& device) override;
+    std::shared_ptr<ExtendHeaderHandle> GetExtendHeaderHandle(const ExtendInfo& paramInfo) override;
 
 private:
-    void OnDataReceiveHandler(const DeviceInfos &srcDevInfo, const uint8_t *data, uint32_t length);
-    void OnDeviceChangeHandler(const DeviceInfos &devInfo, bool isOnline);
-    void OnSendAbleHandler(const DeviceInfos &devInfo);
+    void OnDataReceiveHandler(const DeviceInfos& srcDevInfo, const uint8_t* data, uint32_t length);
+    void OnDeviceChangeHandler(const DeviceInfos& devInfo, bool isOnline);
+    void OnSendAbleHandler(const DeviceInfos& devInfo);
 
     void SearchOnlineRemoteDeviceAtStartup();
-    void CheckDeviceOnlineAfterReception(const DeviceInfos &devInfo);
-    void CheckDeviceOfflineAfterSendFail(const DeviceInfos &devInfo);
+    void CheckDeviceOnlineAfterReception(const DeviceInfos& devInfo);
+    void CheckDeviceOfflineAfterSendFail(const DeviceInfos& devInfo);
 
     std::string processLabel_;
     std::shared_ptr<IProcessCommunicator> processCommunicator_;
@@ -78,7 +77,7 @@ private:
     mutable std::mutex onlineRemoteDevMutex_;
     std::set<std::string> onlineRemoteDev_; // Refer to devices that has peer process
 
-    std::atomic<int> pendingAsyncTaskCount_{0};
+    std::atomic<int> pendingAsyncTaskCount_ { 0 };
     mutable std::mutex asyncTaskDoneMutex_;
     std::condition_variable asyncTaskDoneCv_;
 

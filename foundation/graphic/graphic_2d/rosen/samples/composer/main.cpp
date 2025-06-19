@@ -17,7 +17,7 @@
 
 #include <iostream>
 
-int32_t main(int32_t argc, const char *argv[])
+int32_t main(int32_t argc, const char* argv[])
 {
     std::vector<std::string> runArgs;
     runArgs.resize(static_cast<uint32_t>(argc));

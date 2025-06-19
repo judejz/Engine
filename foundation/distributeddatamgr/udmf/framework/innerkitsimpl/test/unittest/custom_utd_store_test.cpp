@@ -61,17 +61,11 @@ public:
     void TearDown() override;
 };
 
-void CustomUtdStoreTest::SetUpTestCase()
-{
-}
+void CustomUtdStoreTest::SetUpTestCase() {}
 
-void CustomUtdStoreTest::TearDownTestCase()
-{
-}
+void CustomUtdStoreTest::TearDownTestCase() {}
 
-void CustomUtdStoreTest::SetUp()
-{
-}
+void CustomUtdStoreTest::SetUp() {}
 
 void CustomUtdStoreTest::TearDown()
 {
@@ -84,10 +78,10 @@ void CustomUtdStoreTest::TearDown()
 }
 
 /**
-* @tc.name: SaveTypeCfgs001
-* @tc.desc: SaveTypeCfgs
-* @tc.type: FUNC
-*/
+ * @tc.name: SaveTypeCfgs001
+ * @tc.desc: SaveTypeCfgs
+ * @tc.type: FUNC
+ */
 HWTEST_F(CustomUtdStoreTest, SaveTypeCfgs001, TestSize.Level1)
 {
     LOG_INFO(UDMF_TEST, "SaveTypeCfgs001 begin.");
@@ -112,4 +106,4 @@ HWTEST_F(CustomUtdStoreTest, SaveTypeCfgs001, TestSize.Level1)
 
     LOG_INFO(UDMF_TEST, "SaveTypeCfgs001 end.");
 }
-} // OHOS::Test
+} // namespace OHOS::Test

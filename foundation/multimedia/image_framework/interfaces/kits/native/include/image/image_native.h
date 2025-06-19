@@ -66,7 +66,7 @@ typedef struct OH_ImageNative OH_ImageNative;
  * returns {@link Image_ErrorCode} IMAGE_UNKNOWN_ERROR - inner unknown error.
  * @since 12
  */
-Image_ErrorCode OH_ImageNative_GetImageSize(OH_ImageNative *image, Image_Size *size);
+Image_ErrorCode OH_ImageNative_GetImageSize(OH_ImageNative* image, Image_Size* size);
 
 /**
  * @brief Get type arry from an {@link OH_ImageNative} object.
@@ -78,8 +78,7 @@ Image_ErrorCode OH_ImageNative_GetImageSize(OH_ImageNative *image, Image_Size *s
  * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
  * @since 12
  */
-Image_ErrorCode OH_ImageNative_GetComponentTypes(OH_ImageNative *image,
-    uint32_t **types, size_t *typeSize);
+Image_ErrorCode OH_ImageNative_GetComponentTypes(OH_ImageNative* image, uint32_t** types, size_t* typeSize);
 
 /**
  * @brief Get byte buffer from an {@link OH_ImageNative} object by the component type.
@@ -91,8 +90,8 @@ Image_ErrorCode OH_ImageNative_GetComponentTypes(OH_ImageNative *image,
  * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
  * @since 12
  */
-Image_ErrorCode OH_ImageNative_GetByteBuffer(OH_ImageNative *image,
-    uint32_t componentType, OH_NativeBuffer **nativeBuffer);
+Image_ErrorCode OH_ImageNative_GetByteBuffer(
+    OH_ImageNative* image, uint32_t componentType, OH_NativeBuffer** nativeBuffer);
 
 /**
  * @brief Get size of buffer from an {@link OH_ImageNative} object by the component type.
@@ -104,8 +103,7 @@ Image_ErrorCode OH_ImageNative_GetByteBuffer(OH_ImageNative *image,
  * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
  * @since 12
  */
-Image_ErrorCode OH_ImageNative_GetBufferSize(OH_ImageNative *image,
-    uint32_t componentType, size_t *size);
+Image_ErrorCode OH_ImageNative_GetBufferSize(OH_ImageNative* image, uint32_t componentType, size_t* size);
 
 /**
  * @brief Get row stride from an {@link OH_ImageNative} object by the component type.
@@ -117,8 +115,7 @@ Image_ErrorCode OH_ImageNative_GetBufferSize(OH_ImageNative *image,
  * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
  * @since 12
  */
-Image_ErrorCode OH_ImageNative_GetRowStride(OH_ImageNative *image,
-    uint32_t componentType, int32_t *rowStride);
+Image_ErrorCode OH_ImageNative_GetRowStride(OH_ImageNative* image, uint32_t componentType, int32_t* rowStride);
 
 /**
  * @brief Get pixel stride from an {@link OH_ImageNative} object by the component type.
@@ -130,8 +127,7 @@ Image_ErrorCode OH_ImageNative_GetRowStride(OH_ImageNative *image,
  * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
  * @since 12
  */
-Image_ErrorCode OH_ImageNative_GetPixelStride(OH_ImageNative *image,
-    uint32_t componentType, int32_t *pixelStride);
+Image_ErrorCode OH_ImageNative_GetPixelStride(OH_ImageNative* image, uint32_t componentType, int32_t* pixelStride);
 
 /**
  * @brief Releases an {@link OH_ImageNative} object.
@@ -142,7 +138,7 @@ Image_ErrorCode OH_ImageNative_GetPixelStride(OH_ImageNative *image,
  * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if bad parameter.
  * @since 12
  */
-Image_ErrorCode OH_ImageNative_Release(OH_ImageNative *image);
+Image_ErrorCode OH_ImageNative_Release(OH_ImageNative* image);
 
 #ifdef __cplusplus
 };

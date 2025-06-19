@@ -27,7 +27,7 @@
 namespace OHOS {
 namespace Rosen {
 namespace AdapterTxt {
-#define DEFINE_CONVERT_FUNC(from, to) to Convert(const from &)
+#define DEFINE_CONVERT_FUNC(from, to) to Convert(const from&)
 
 #define FONT_COLLECTION_RET std::shared_ptr<OHOS::Rosen::AdapterTxt::FontCollection>
 // from interface to adapter txt

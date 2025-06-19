@@ -275,8 +275,8 @@ void TextFieldSelectOverlay::OnUpdateMenuInfo(SelectMenuInfo& menuInfo, SelectOv
         CHECK_NULL_VOID(manager);
         menuInfo.menuIsShow = !isHideSelectionMenu || manager->IsOpen();
     } else {
-        menuInfo.menuIsShow = (hasText || IsShowPaste() || menuInfo.showCameraInput) &&
-            !isHideSelectionMenu && IsShowMenu();
+        menuInfo.menuIsShow =
+            (hasText || IsShowPaste() || menuInfo.showCameraInput) && !isHideSelectionMenu && IsShowMenu();
     }
     menuInfo.menuDisable = isHideSelectionMenu;
     menuInfo.showPaste = IsShowPaste();

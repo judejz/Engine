@@ -24,8 +24,7 @@ namespace Rosen {
 class RSB_EXPORT RSPixelMapShader : public Drawing::ExtendObject {
 public:
     RSPixelMapShader() = default;
-    RSPixelMapShader(
-        std::shared_ptr<Media::PixelMap> pixelMap, Drawing::TileMode tileX, Drawing::TileMode tileY,
+    RSPixelMapShader(std::shared_ptr<Media::PixelMap> pixelMap, Drawing::TileMode tileX, Drawing::TileMode tileY,
         const Drawing::SamplingOptions& sampling, const Drawing::Matrix& matrix);
     ~RSPixelMapShader() override = default;
 #ifdef ROSEN_OHOS
@@ -34,6 +33,7 @@ public:
 #endif
     // Be Careful: this Function will return an Object Ptr which should be managed by Caller.
     void* GenerateBaseObject() override;
+
 private:
     std::shared_ptr<Media::PixelMap> pixelMap_;
     Drawing::TileMode tileX_;

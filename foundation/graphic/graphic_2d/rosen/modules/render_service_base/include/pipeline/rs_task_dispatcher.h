@@ -25,12 +25,13 @@ namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSTaskDispatcher final {
 public:
-using RSTask = std::function<void()>;
+    using RSTask = std::function<void()>;
 
     static RSTaskDispatcher& GetInstance();
     void RegisterTaskDispatchFunc(pid_t tid, const std::function<void(RSTask, bool)>& taskDispatchFunc);
     void PostTask(pid_t tid, const RSTask& task, bool isSyncTask = false);
     bool HasRegisteredTask(pid_t tid) const;
+
 private:
     RSTaskDispatcher() = default;
     ~RSTaskDispatcher() = default;

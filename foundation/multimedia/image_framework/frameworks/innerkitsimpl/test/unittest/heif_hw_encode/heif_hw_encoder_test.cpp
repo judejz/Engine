@@ -43,9 +43,7 @@ using namespace OHOS::ImagePlugin;
 using namespace OHOS::MultimediaPlugin;
 namespace OHOS {
 namespace Multimedia {
-static constexpr OHOS::HiviewDFX::HiLogLabel LABEL_TEST = {
-    LOG_CORE, LOG_TAG_DOMAIN_ID_IMAGE, "ImageSourceHdrTest"
-};
+static constexpr OHOS::HiviewDFX::HiLogLabel LABEL_TEST = { LOG_CORE, LOG_TAG_DOMAIN_ID_IMAGE, "ImageSourceHdrTest" };
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test_packing.jpg";
 static const std::string IMAGE_JPG_SRC = "/data/local/tmp/image/test_packing_exif.jpg";
 static const std::string IMAGE_JPG2HEIF_DEST = "/data/local/tmp/image/test_jpeg2heif_out.jpg";
@@ -169,7 +167,6 @@ HWTEST_F(HeifHwEncoderTest, EncodeHeif003, TestSize.Level3)
     GTEST_LOG_(INFO) << "HeifHwEncoderTest: EncodeHeif002 end";
 }
 
-
 /**
  * @tc.name: EncodeDualHeif001
  * @tc.desc: test encode dual hdr heif by data
@@ -209,7 +206,6 @@ HWTEST_F(HeifHwEncoderTest, EncodeDualHdrHeif001, TestSize.Level3)
 
     GTEST_LOG_(INFO) << "HeifHwEncoderTest: EncodeDualHdrHeif001 end";
 }
-
 
 /**
  * @tc.name: EncodeDualHeif002
@@ -289,7 +285,6 @@ HWTEST_F(HeifHwEncoderTest, EncodeHeifByAuto001, TestSize.Level3)
 
     GTEST_LOG_(INFO) << "HeifHwEncoderTest: EncodeHeifByAuto001 end";
 }
-
 
 /**
  * @tc.name: EncodeHeifExif001
@@ -449,5 +444,5 @@ HWTEST_F(HeifHwEncoderTest, EncodeHeifExif004, TestSize.Level3)
 
     GTEST_LOG_(INFO) << "HeifHwEncoderTest: EncodeHeifExif004 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

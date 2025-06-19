@@ -25,7 +25,7 @@ constexpr int32_t sleepTime = 10 * 60;
 } // namespace MMI
 } // namespace OHOS
 
-int32_t main(int32_t argc, const char *argv[])
+int32_t main(int32_t argc, const char* argv[])
 {
     auto service = OHOS::DelayedSingleton<MMIService>::GetInstance();
     service->OnStart();

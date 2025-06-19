@@ -20,7 +20,7 @@
 #include "string_ex.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureImpl" };
 }
 namespace OHOS {
 namespace Media {
@@ -41,17 +41,16 @@ int32_t ScreenCaptureImpl::Init()
     MEDIA_LOGD("ScreenCaptureImpl:0x%{public}06" PRIXPTR " Init in", FAKE_POINTER(this));
     HiTraceChain::SetId(traceId_);
     screenCaptureService_ = MediaServiceFactory::GetInstance().CreateScreenCaptureService();
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_UNKNOWN,
-        "failed to create ScreenCapture service");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_UNKNOWN, "failed to create ScreenCapture service");
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureImpl::SetScreenCaptureCallback(const std::shared_ptr<ScreenCaptureCallBack> &callback)
+int32_t ScreenCaptureImpl::SetScreenCaptureCallback(const std::shared_ptr<ScreenCaptureCallBack>& callback)
 {
     MEDIA_LOGD("ScreenCaptureImpl:0x%{public}06" PRIXPTR " SetScreenCaptureCallback in", FAKE_POINTER(this));
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, MSERR_INVALID_VAL, "input callback is nullptr.");
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr,  MSERR_INVALID_OPERATION,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_INVALID_OPERATION, "screen capture service does not exist..");
     return screenCaptureService_->SetScreenCaptureCallback(callback);
 }
 
@@ -74,37 +73,37 @@ ScreenCaptureImpl::~ScreenCaptureImpl()
 int32_t ScreenCaptureImpl::Release()
 {
     MEDIA_LOGD("ScreenCaptureImpl:0x%{public}06" PRIXPTR " Release in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_NO_MEMORY,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_NO_MEMORY, "screen capture service does not exist..");
     screenCaptureService_->Release();
     MEDIA_LOGD("ScreenCaptureImpl: 0x%{public}06" PRIXPTR "Release end.", FAKE_POINTER(this));
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureImpl::ExcludeContent(ScreenCaptureContentFilter &contentFilter)
+int32_t ScreenCaptureImpl::ExcludeContent(ScreenCaptureContentFilter& contentFilter)
 {
     MEDIA_LOGD("ScreenCaptureImpl:0x%{public}06" PRIXPTR " ExcludeContent in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_NO_MEMORY,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_NO_MEMORY, "screen capture service does not exist..");
     return screenCaptureService_->ExcludeContent(contentFilter);
 }
 
 int32_t ScreenCaptureImpl::SetPrivacyAuthorityEnabled()
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_NO_MEMORY,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_NO_MEMORY, "screen capture service does not exist..");
     isPrivacyAuthorityEnabled_ = true;
-    MEDIA_LOGI("ScreenCaptureImpl:0x%{public}06" PRIXPTR " isPrivacyAuthorityEnabled:%{public}d",
-        FAKE_POINTER(this), isPrivacyAuthorityEnabled_);
+    MEDIA_LOGI("ScreenCaptureImpl:0x%{public}06" PRIXPTR " isPrivacyAuthorityEnabled:%{public}d", FAKE_POINTER(this),
+        isPrivacyAuthorityEnabled_);
     return MSERR_OK;
 }
 
-bool ScreenCaptureImpl::IsAudioCapInfoIgnored(const AudioCaptureInfo &audioCapInfo)
+bool ScreenCaptureImpl::IsAudioCapInfoIgnored(const AudioCaptureInfo& audioCapInfo)
 {
     return audioCapInfo.audioChannels == 0 && audioCapInfo.audioSampleRate == 0;
 }
 
-bool ScreenCaptureImpl::IsVideoCapInfoIgnored(const VideoCaptureInfo &videoCapInfo)
+bool ScreenCaptureImpl::IsVideoCapInfoIgnored(const VideoCaptureInfo& videoCapInfo)
 {
     return videoCapInfo.videoFrameWidth == 0 && videoCapInfo.videoFrameHeight == 0;
 }
@@ -112,40 +111,40 @@ bool ScreenCaptureImpl::IsVideoCapInfoIgnored(const VideoCaptureInfo &videoCapIn
 int32_t ScreenCaptureImpl::SetMicrophoneEnabled(bool isMicrophone)
 {
     MEDIA_LOGD("SetMicrophoneEnabled:0x%{public}06" PRIXPTR " init in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_NO_MEMORY,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_NO_MEMORY, "screen capture service does not exist..");
     return screenCaptureService_->SetMicrophoneEnabled(isMicrophone);
 }
 
 int32_t ScreenCaptureImpl::SetCanvasRotation(bool canvasRotation)
 {
     MEDIA_LOGD("SetCanvasRotation:0x%{public}06" PRIXPTR " init in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_NO_MEMORY,
-                             "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_NO_MEMORY, "screen capture service does not exist..");
     return screenCaptureService_->SetCanvasRotation(canvasRotation);
 }
 
 int32_t ScreenCaptureImpl::ResizeCanvas(int32_t width, int32_t height)
 {
     MEDIA_LOGD("SetCanvasSize:0x%{public}06" PRIXPTR " init in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_NO_MEMORY,
-                             "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_NO_MEMORY, "screen capture service does not exist..");
     return screenCaptureService_->ResizeCanvas(width, height);
 }
 
-int32_t ScreenCaptureImpl::SkipPrivacyMode(std::vector<uint64_t> &windowIDsVec)
+int32_t ScreenCaptureImpl::SkipPrivacyMode(std::vector<uint64_t>& windowIDsVec)
 {
     MEDIA_LOGD("SkipPrivacyMode:0x%{public}06" PRIXPTR " init in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_NO_MEMORY,
-                             "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_NO_MEMORY, "screen capture service does not exist..");
     return screenCaptureService_->SkipPrivacyMode(windowIDsVec);
 }
 
 int32_t ScreenCaptureImpl::Init(AVScreenCaptureConfig config)
 {
     MEDIA_LOGD("InitScreenCapture:0x%{public}06" PRIXPTR " init in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_NO_MEMORY,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_NO_MEMORY, "screen capture service does not exist..");
 
     dataType_ = config.dataType;
     int32_t ret = MSERR_OK;
@@ -182,11 +181,12 @@ int32_t ScreenCaptureImpl::InitOriginalStream(AVScreenCaptureConfig config)
     // For original stream:
     // 1. Any of innerCapInfo/videoCapInfo should be not invalid and should not be both ignored
     // 2. micCapInfo should not be invalid
-    MEDIA_LOGI("ScreenCaptureImpl: 0x%{public}06" PRIXPTR
+    MEDIA_LOGI(
+        "ScreenCaptureImpl: 0x%{public}06" PRIXPTR
         "InitOriginalStream start, innerCapInfo.audioSampleRate:%{public}d, innerCapInfo.audioChannels::%{public}d, "
         "micCapInfo.audioSampleRate:%{public}d, micCapInfo.audioChannels:%{public}d, "
-        "videoCapInfo.videoFrameWidth:%{public}d, videoCapInfo.videoFrameHeight:%{public}d.", FAKE_POINTER(this),
-        config.audioInfo.innerCapInfo.audioSampleRate, config.audioInfo.innerCapInfo.audioChannels,
+        "videoCapInfo.videoFrameWidth:%{public}d, videoCapInfo.videoFrameHeight:%{public}d.",
+        FAKE_POINTER(this), config.audioInfo.innerCapInfo.audioSampleRate, config.audioInfo.innerCapInfo.audioChannels,
         config.audioInfo.micCapInfo.audioSampleRate, config.audioInfo.micCapInfo.audioChannels,
         config.videoInfo.videoCapInfo.videoFrameWidth, config.videoInfo.videoCapInfo.videoFrameHeight);
     int32_t ret = MSERR_OK;
@@ -216,26 +216,26 @@ int32_t ScreenCaptureImpl::InitCaptureFile(AVScreenCaptureConfig config)
     // 1. All of innerCapInfo/videoCapInfo/audioEncInfo/videoEncInfo should be be valid
     // 2. micCapInfo should not be invalid
     MEDIA_LOGI("ScreenCaptureImpl: 0x%{public}06" PRIXPTR "InitCaptureFile start, url:%{private}s, "
-        "videoEncInfo.audioBitrate:%{public}d, videoEncInfo.audioCodecformat:%{public}d, "
-        "innerCapInfo.audioSampleRate:%{public}d, innerCapInfo.audioChannels::%{public}d, "
-        "micCapInfo.audioSampleRate:%{public}d, micCapInfo.audioChannels:%{public}d, "
-        "videoCapInfo.displayId:%{public}" PRIu64 ", videoCapInfo.taskIDs.size:%{public}zu, "
-        "videoCapInfo.videoSource:%{public}d.", FAKE_POINTER(this), config.recorderInfo.url.c_str(),
-        config.audioInfo.audioEncInfo.audioBitrate, config.audioInfo.audioEncInfo.audioCodecformat,
-        config.audioInfo.innerCapInfo.audioSampleRate, config.audioInfo.innerCapInfo.audioChannels,
-        config.audioInfo.micCapInfo.audioSampleRate, config.audioInfo.micCapInfo.audioChannels,
-        config.videoInfo.videoCapInfo.displayId, config.videoInfo.videoCapInfo.taskIDs.size(),
-        config.videoInfo.videoCapInfo.videoSource);
+               "videoEncInfo.audioBitrate:%{public}d, videoEncInfo.audioCodecformat:%{public}d, "
+               "innerCapInfo.audioSampleRate:%{public}d, innerCapInfo.audioChannels::%{public}d, "
+               "micCapInfo.audioSampleRate:%{public}d, micCapInfo.audioChannels:%{public}d, "
+               "videoCapInfo.displayId:%{public}" PRIu64 ", videoCapInfo.taskIDs.size:%{public}zu, "
+               "videoCapInfo.videoSource:%{public}d.",
+        FAKE_POINTER(this), config.recorderInfo.url.c_str(), config.audioInfo.audioEncInfo.audioBitrate,
+        config.audioInfo.audioEncInfo.audioCodecformat, config.audioInfo.innerCapInfo.audioSampleRate,
+        config.audioInfo.innerCapInfo.audioChannels, config.audioInfo.micCapInfo.audioSampleRate,
+        config.audioInfo.micCapInfo.audioChannels, config.videoInfo.videoCapInfo.displayId,
+        config.videoInfo.videoCapInfo.taskIDs.size(), config.videoInfo.videoCapInfo.videoSource);
     int32_t ret = MSERR_OK;
     ret = screenCaptureService_->SetRecorderInfo(config.recorderInfo);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "SetRecorderInfo failed");
     const std::string fdHead = "fd://";
-    CHECK_AND_RETURN_RET_LOG(config.recorderInfo.url.find(fdHead) != std::string::npos, MSERR_INVALID_VAL,
-        "check url failed");
+    CHECK_AND_RETURN_RET_LOG(
+        config.recorderInfo.url.find(fdHead) != std::string::npos, MSERR_INVALID_VAL, "check url failed");
     int32_t outputFd = -1;
     std::string inputFd = config.recorderInfo.url.substr(fdHead.size());
-    CHECK_AND_RETURN_RET_LOG(StrToInt(inputFd, outputFd) == true && outputFd >= 0, MSERR_INVALID_VAL,
-        "open file failed");
+    CHECK_AND_RETURN_RET_LOG(
+        StrToInt(inputFd, outputFd) == true && outputFd >= 0, MSERR_INVALID_VAL, "open file failed");
     ret = screenCaptureService_->SetOutputFile(outputFd);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "SetOutputFile failed");
     ret = screenCaptureService_->InitAudioEncInfo(config.audioInfo.audioEncInfo);
@@ -256,7 +256,7 @@ int32_t ScreenCaptureImpl::InitCaptureFile(AVScreenCaptureConfig config)
     }
     ret = screenCaptureService_->InitAudioCap(config.audioInfo.innerCapInfo);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "init innerCapInfo failed, innerCapInfo should be valid");
-    if (IsVideoCapInfoIgnored(config.videoInfo.videoCapInfo)) { //M4a
+    if (IsVideoCapInfoIgnored(config.videoInfo.videoCapInfo)) { // M4a
         return ret;
     }
     ret = screenCaptureService_->InitVideoEncInfo(config.videoInfo.videoEncInfo);
@@ -269,8 +269,8 @@ int32_t ScreenCaptureImpl::InitCaptureFile(AVScreenCaptureConfig config)
 int32_t ScreenCaptureImpl::StartScreenCapture()
 {
     MEDIA_LOGD("ScreenCaptureImpl:0x%{public}06" PRIXPTR " StartScreenCapture in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_UNKNOWN,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_UNKNOWN, "screen capture service does not exist..");
     if (dataType_ == ORIGINAL_STREAM) {
         return screenCaptureService_->StartScreenCapture(isPrivacyAuthorityEnabled_);
     } else {
@@ -282,8 +282,8 @@ int32_t ScreenCaptureImpl::StartScreenCapture()
 int32_t ScreenCaptureImpl::StartScreenCaptureWithSurface(sptr<Surface> surface)
 {
     MEDIA_LOGD("ScreenCaptureImpl:0x%{public}06" PRIXPTR " StartScreenCapture in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_UNKNOWN,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_UNKNOWN, "screen capture service does not exist..");
     CHECK_AND_RETURN_RET_LOG(surface != nullptr, MSERR_UNKNOWN, "surface is nullptr");
     if (dataType_ == ORIGINAL_STREAM) {
         return screenCaptureService_->StartScreenCaptureWithSurface(surface, isPrivacyAuthorityEnabled_);
@@ -296,8 +296,8 @@ int32_t ScreenCaptureImpl::StartScreenCaptureWithSurface(sptr<Surface> surface)
 int32_t ScreenCaptureImpl::StopScreenCapture()
 {
     MEDIA_LOGD("ScreenCaptureImpl:0x%{public}06" PRIXPTR " StopScreenCapture in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_UNKNOWN,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_UNKNOWN, "screen capture service does not exist..");
     if (dataType_ == ORIGINAL_STREAM) {
         isPrivacyAuthorityEnabled_ = false;
         return screenCaptureService_->StopScreenCapture();
@@ -310,8 +310,8 @@ int32_t ScreenCaptureImpl::StopScreenCapture()
 int32_t ScreenCaptureImpl::StartScreenRecording()
 {
     MEDIA_LOGD("ScreenCaptureImpl:0x%{public}06" PRIXPTR " StartScreenCapture in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_UNKNOWN,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_UNKNOWN, "screen capture service does not exist..");
     if (dataType_ == CAPTURE_FILE) {
         return screenCaptureService_->StartScreenCapture(isPrivacyAuthorityEnabled_);
     } else {
@@ -323,8 +323,8 @@ int32_t ScreenCaptureImpl::StartScreenRecording()
 int32_t ScreenCaptureImpl::StopScreenRecording()
 {
     MEDIA_LOGD("ScreenCaptureImpl:0x%{public}06" PRIXPTR " StopScreenCapture in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_UNKNOWN,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_UNKNOWN, "screen capture service does not exist..");
     if (dataType_ == CAPTURE_FILE) {
         isPrivacyAuthorityEnabled_ = false;
         return screenCaptureService_->StopScreenCapture();
@@ -334,19 +334,18 @@ int32_t ScreenCaptureImpl::StopScreenRecording()
     }
 }
 
-int32_t ScreenCaptureImpl::AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audiobuffer, AudioCaptureSourceType type)
+int32_t ScreenCaptureImpl::AcquireAudioBuffer(std::shared_ptr<AudioBuffer>& audiobuffer, AudioCaptureSourceType type)
 {
     MEDIA_LOGD("ScreenCaptureImpl:0x%{public}06" PRIXPTR " AcquireAudioBuffer in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_NO_MEMORY,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_NO_MEMORY, "screen capture service does not exist..");
     return screenCaptureService_->AcquireAudioBuffer(audiobuffer, type);
 }
 
-sptr<OHOS::SurfaceBuffer> ScreenCaptureImpl::AcquireVideoBuffer(int32_t &fence, int64_t &timestamp, OHOS::Rect &damage)
+sptr<OHOS::SurfaceBuffer> ScreenCaptureImpl::AcquireVideoBuffer(int32_t& fence, int64_t& timestamp, OHOS::Rect& damage)
 {
     MEDIA_LOGD("ScreenCaptureImpl:0x%{public}06" PRIXPTR " AcquireVideoBuffer in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, nullptr,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, nullptr, "screen capture service does not exist..");
 
     sptr<OHOS::SurfaceBuffer> surfacebuffer = new SurfaceBufferImpl(0);
     int32_t ret = screenCaptureService_->AcquireVideoBuffer(surfacebuffer, fence, timestamp, damage);
@@ -361,16 +360,16 @@ sptr<OHOS::SurfaceBuffer> ScreenCaptureImpl::AcquireVideoBuffer(int32_t &fence, 
 int32_t ScreenCaptureImpl::ReleaseAudioBuffer(AudioCaptureSourceType type)
 {
     MEDIA_LOGD("ScreenCaptureImpl:0x%{public}06" PRIXPTR " ReleaseAudioBuffer in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_NO_MEMORY,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_NO_MEMORY, "screen capture service does not exist..");
     return screenCaptureService_->ReleaseAudioBuffer(type);
 }
 
 int32_t ScreenCaptureImpl::ReleaseVideoBuffer()
 {
     MEDIA_LOGD("ScreenCaptureImpl:0x%{public}06" PRIXPTR " ReleaseVideoBuffer in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureService_ != nullptr, MSERR_NO_MEMORY,
-        "screen capture service does not exist..");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureService_ != nullptr, MSERR_NO_MEMORY, "screen capture service does not exist..");
     return screenCaptureService_->ReleaseVideoBuffer();
 }
 } // namespace Media

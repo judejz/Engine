@@ -35,7 +35,7 @@ typedef struct MediaKeySession MediaKeySession;
  * @since 9
  * @version 1.0
  */
-OH_AVCodec *OH_VideoDecoder_CreateByMime(const char *mime);
+OH_AVCodec* OH_VideoDecoder_CreateByMime(const char* mime);
 
 /**
  * @brief Create a video decoder instance through the video decoder name.
@@ -47,7 +47,7 @@ OH_AVCodec *OH_VideoDecoder_CreateByMime(const char *mime);
  * @since 9
  * @version 1.0
  */
-OH_AVCodec *OH_VideoDecoder_CreateByName(const char *name);
+OH_AVCodec* OH_VideoDecoder_CreateByName(const char* name);
 
 /**
  * @brief Clear the internal resources of the decoder and destroy the decoder instance
@@ -62,7 +62,7 @@ OH_AVCodec *OH_VideoDecoder_CreateByName(const char *name);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_VideoDecoder_Destroy(OH_AVCodec *codec);
+OH_AVErrCode OH_VideoDecoder_Destroy(OH_AVCodec* codec);
 
 /**
  * @brief Set the asynchronous callback function so that your application can respond to the events
@@ -83,7 +83,7 @@ OH_AVErrCode OH_VideoDecoder_Destroy(OH_AVCodec *codec);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_VideoDecoder_SetCallback(OH_AVCodec *codec, OH_AVCodecAsyncCallback callback, void *userData);
+OH_AVErrCode OH_VideoDecoder_SetCallback(OH_AVCodec* codec, OH_AVCodecAsyncCallback callback, void* userData);
 
 /**
  * @brief Set the asynchronous callback function so that your application can respond to the events
@@ -101,7 +101,7 @@ OH_AVErrCode OH_VideoDecoder_SetCallback(OH_AVCodec *codec, OH_AVCodecAsyncCallb
  * {@link AV_ERR_INVALID_STATE}, this interface was called in invalid state, must be called before Prepare.
  * @since 11
  */
-OH_AVErrCode OH_VideoDecoder_RegisterCallback(OH_AVCodec *codec, OH_AVCodecCallback callback, void *userData);
+OH_AVErrCode OH_VideoDecoder_RegisterCallback(OH_AVCodec* codec, OH_AVCodecCallback callback, void* userData);
 
 /**
  * @brief Specify the output Surface to provide video decoding output,
@@ -120,7 +120,7 @@ OH_AVErrCode OH_VideoDecoder_RegisterCallback(OH_AVCodec *codec, OH_AVCodecCallb
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_VideoDecoder_SetSurface(OH_AVCodec *codec, OHNativeWindow *window);
+OH_AVErrCode OH_VideoDecoder_SetSurface(OH_AVCodec* codec, OHNativeWindow* window);
 
 /**
  * @brief To configure the video decoder, typically, you need to configure the description information of the decoded
@@ -140,7 +140,7 @@ OH_AVErrCode OH_VideoDecoder_SetSurface(OH_AVCodec *codec, OHNativeWindow *windo
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_VideoDecoder_Configure(OH_AVCodec *codec, OH_AVFormat *format);
+OH_AVErrCode OH_VideoDecoder_Configure(OH_AVCodec* codec, OH_AVFormat* format);
 
 /**
  * @brief To prepare the internal resources of the decoder, the Configure interface must be called before
@@ -158,7 +158,7 @@ OH_AVErrCode OH_VideoDecoder_Configure(OH_AVCodec *codec, OH_AVFormat *format);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_VideoDecoder_Prepare(OH_AVCodec *codec);
+OH_AVErrCode OH_VideoDecoder_Prepare(OH_AVCodec* codec);
 
 /**
  * @brief Start the decoder, this interface must be called after the Prepare is successful.
@@ -176,7 +176,7 @@ OH_AVErrCode OH_VideoDecoder_Prepare(OH_AVCodec *codec);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_VideoDecoder_Start(OH_AVCodec *codec);
+OH_AVErrCode OH_VideoDecoder_Start(OH_AVCodec* codec);
 
 /**
  * @brief Stop the decoder. After stopping, you can re-enter the Started state through Start,
@@ -193,7 +193,7 @@ OH_AVErrCode OH_VideoDecoder_Start(OH_AVCodec *codec);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_VideoDecoder_Stop(OH_AVCodec *codec);
+OH_AVErrCode OH_VideoDecoder_Stop(OH_AVCodec* codec);
 
 /**
  * @brief Clear the input and output data buffered in the decoder. After this interface is called, all the Buffer
@@ -211,7 +211,7 @@ OH_AVErrCode OH_VideoDecoder_Stop(OH_AVCodec *codec);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_VideoDecoder_Flush(OH_AVCodec *codec);
+OH_AVErrCode OH_VideoDecoder_Flush(OH_AVCodec* codec);
 
 /**
  * @brief Reset the decoder. To continue decoding, you need to call the Configure interface again
@@ -228,7 +228,7 @@ OH_AVErrCode OH_VideoDecoder_Flush(OH_AVCodec *codec);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_VideoDecoder_Reset(OH_AVCodec *codec);
+OH_AVErrCode OH_VideoDecoder_Reset(OH_AVCodec* codec);
 
 /**
  * @brief Get the description information of the output data of the decoder, refer to {@link OH_AVFormat}
@@ -241,7 +241,7 @@ OH_AVErrCode OH_VideoDecoder_Reset(OH_AVCodec *codec);
  * @since 9
  * @version 1.0
  */
-OH_AVFormat *OH_VideoDecoder_GetOutputDescription(OH_AVCodec *codec);
+OH_AVFormat* OH_VideoDecoder_GetOutputDescription(OH_AVCodec* codec);
 
 /**
  * @brief Set dynamic parameters to the decoder. Note: This interface can only be called after the decoder is started.
@@ -259,7 +259,7 @@ OH_AVFormat *OH_VideoDecoder_GetOutputDescription(OH_AVCodec *codec);
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_VideoDecoder_SetParameter(OH_AVCodec *codec, OH_AVFormat *format);
+OH_AVErrCode OH_VideoDecoder_SetParameter(OH_AVCodec* codec, OH_AVFormat* format);
 
 /**
  * @brief Submit the input buffer filled with data to the video decoder. The {@link OH_AVCodecOnNeedInputData} callback
@@ -285,7 +285,7 @@ OH_AVErrCode OH_VideoDecoder_SetParameter(OH_AVCodec *codec, OH_AVFormat *format
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_VideoDecoder_PushInputData(OH_AVCodec *codec, uint32_t index, OH_AVCodecBufferAttr attr);
+OH_AVErrCode OH_VideoDecoder_PushInputData(OH_AVCodec* codec, uint32_t index, OH_AVCodecBufferAttr attr);
 
 /**
  * @brief Return the processed output Buffer to the decoder, and notify the decoder to finish rendering the
@@ -307,7 +307,7 @@ OH_AVErrCode OH_VideoDecoder_PushInputData(OH_AVCodec *codec, uint32_t index, OH
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_VideoDecoder_RenderOutputData(OH_AVCodec *codec, uint32_t index);
+OH_AVErrCode OH_VideoDecoder_RenderOutputData(OH_AVCodec* codec, uint32_t index);
 
 /**
  * @brief Return the processed output Buffer to the decoder.
@@ -327,7 +327,7 @@ OH_AVErrCode OH_VideoDecoder_RenderOutputData(OH_AVCodec *codec, uint32_t index)
  * @since 9
  * @version 1.0
  */
-OH_AVErrCode OH_VideoDecoder_FreeOutputData(OH_AVCodec *codec, uint32_t index);
+OH_AVErrCode OH_VideoDecoder_FreeOutputData(OH_AVCodec* codec, uint32_t index);
 
 /**
  * @brief Submit the input buffer filled with data to the video decoder. The {@link OH_AVCodecOnNeedInputBuffer}
@@ -349,7 +349,7 @@ OH_AVErrCode OH_VideoDecoder_FreeOutputData(OH_AVCodec *codec, uint32_t index);
  * {@link AV_ERR_INVALID_STATE}, this interface was called in invalid state.
  * @since 11
  */
-OH_AVErrCode OH_VideoDecoder_PushInputBuffer(OH_AVCodec *codec, uint32_t index);
+OH_AVErrCode OH_VideoDecoder_PushInputBuffer(OH_AVCodec* codec, uint32_t index);
 
 /**
  * @brief Return the processed output Buffer to the decoder, and notify the decoder to finish rendering the
@@ -368,7 +368,7 @@ OH_AVErrCode OH_VideoDecoder_PushInputBuffer(OH_AVCodec *codec, uint32_t index);
  * {@link AV_ERR_INVALID_STATE}, this interface was called in invalid state.
  * @since 11
  */
-OH_AVErrCode OH_VideoDecoder_RenderOutputBuffer(OH_AVCodec *codec, uint32_t index);
+OH_AVErrCode OH_VideoDecoder_RenderOutputBuffer(OH_AVCodec* codec, uint32_t index);
 
 /**
  * @brief Return the processed output buffer with render timestamp to the decoder, and notify the decoder to finish
@@ -400,7 +400,7 @@ OH_AVErrCode OH_VideoDecoder_RenderOutputBuffer(OH_AVCodec *codec, uint32_t inde
  * {@link AV_ERR_INVALID_STATE}, this interface was called in invalid state.
  * @since 12
  */
-OH_AVErrCode OH_VideoDecoder_RenderOutputBufferAtTime(OH_AVCodec *codec, uint32_t index, int64_t renderTimestampNs);
+OH_AVErrCode OH_VideoDecoder_RenderOutputBufferAtTime(OH_AVCodec* codec, uint32_t index, int64_t renderTimestampNs);
 
 /**
  * @brief Return the processed output Buffer to the decoder.
@@ -417,7 +417,7 @@ OH_AVErrCode OH_VideoDecoder_RenderOutputBufferAtTime(OH_AVCodec *codec, uint32_
  * {@link AV_ERR_INVALID_STATE}, this interface was called in invalid state.
  * @since 11
  */
-OH_AVErrCode OH_VideoDecoder_FreeOutputBuffer(OH_AVCodec *codec, uint32_t index);
+OH_AVErrCode OH_VideoDecoder_FreeOutputBuffer(OH_AVCodec* codec, uint32_t index);
 
 /**
  * @brief Check whether the current codec instance is valid. It can be used fault recovery or app
@@ -434,7 +434,7 @@ OH_AVErrCode OH_VideoDecoder_FreeOutputBuffer(OH_AVCodec *codec, uint32_t index)
  * {@link AV_ERR_SERVICE_DIED}, avcodec service is died.
  * @since 10
  */
-OH_AVErrCode OH_VideoDecoder_IsValid(OH_AVCodec *codec, bool *isValid);
+OH_AVErrCode OH_VideoDecoder_IsValid(OH_AVCodec* codec, bool* isValid);
 
 /**
  * @brief Set decryption info.
@@ -450,9 +450,9 @@ OH_AVErrCode OH_VideoDecoder_IsValid(OH_AVCodec *codec, bool *isValid);
  *         the mediaKeySession is nullptr or invalid.
  * @since 11
  * @version 1.0
-*/
-OH_AVErrCode OH_VideoDecoder_SetDecryptionConfig(OH_AVCodec *codec, MediaKeySession *mediaKeySession,
-    bool secureVideoPath);
+ */
+OH_AVErrCode OH_VideoDecoder_SetDecryptionConfig(
+    OH_AVCodec* codec, MediaKeySession* mediaKeySession, bool secureVideoPath);
 
 #ifdef __cplusplus
 }

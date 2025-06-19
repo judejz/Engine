@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2021 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2021 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 #include "core/components_v2/inspector/image_animator_composed_element.h"
 
 #include "base/log/dump_log.h"
@@ -55,10 +55,14 @@ std::string ImageAnimatorComposedElement::GetStatus() const
     if (element) {
         auto statusIndex = static_cast<int32_t>(element->GetStatus());
         switch (statusIndex) {
-            case 1: return "AnimationStatus.Running";
-            case 2: return "AnimationStatus.Paused";
-            case 3: return "AnimationStatus.Stopped";
-            default: return "AnimationStatus.Initial";
+            case 1:
+                return "AnimationStatus.Running";
+            case 2:
+                return "AnimationStatus.Paused";
+            case 3:
+                return "AnimationStatus.Stopped";
+            default:
+                return "AnimationStatus.Initial";
         }
     }
     return "AnimationStatus.Initial";
@@ -115,10 +119,14 @@ std::string ImageAnimatorComposedElement::GetFillMode() const
     if (element) {
         auto fillModeIndex = static_cast<int32_t>(element->GetFillMode());
         switch (fillModeIndex) {
-            case 1: return "FillMode.Forwards";
-            case 2: return "FillMode.Backwards";
-            case 3: return "FillMode.Both";
-            default: return "FillMode.None";
+            case 1:
+                return "FillMode.Forwards";
+            case 2:
+                return "FillMode.Backwards";
+            case 3:
+                return "FillMode.Both";
+            default:
+                return "FillMode.None";
         }
     }
     return "FillMode.None";

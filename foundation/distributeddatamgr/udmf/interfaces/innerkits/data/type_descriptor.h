@@ -27,14 +27,14 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT TypeDescriptor {
 public:
-    TypeDescriptor(const std::string &typeId, const std::vector<std::string> &belongingToTypes,
-                   const std::vector<std::string> &filenameExtensions, const std::vector<std::string> &mimeTypes,
-                   const std::string &description, const std::string &referenceURL, const std::string &iconFile);
+    TypeDescriptor(const std::string& typeId, const std::vector<std::string>& belongingToTypes,
+        const std::vector<std::string>& filenameExtensions, const std::vector<std::string>& mimeTypes,
+        const std::string& description, const std::string& referenceURL, const std::string& iconFile);
     TypeDescriptor(const TypeDescriptorCfg& typeDescriptorCfg);
     ~TypeDescriptor();
-    Status BelongsTo(const std::string &typeId, bool &checkResult);
-    Status IsLowerLevelType(const std::string &typeId, bool &checkResult);
-    Status IsHigherLevelType(const std::string &typeId, bool &checkResult);
+    Status BelongsTo(const std::string& typeId, bool& checkResult);
+    Status IsLowerLevelType(const std::string& typeId, bool& checkResult);
+    Status IsHigherLevelType(const std::string& typeId, bool& checkResult);
 
     bool Equals(std::shared_ptr<TypeDescriptor> descriptor);
     const std::string& GetTypeId() const;

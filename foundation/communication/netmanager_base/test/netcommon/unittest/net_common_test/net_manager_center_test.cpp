@@ -29,15 +29,19 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 using namespace testing::ext;
-constexpr const char *TEST_IDENT = "testIdent";
+constexpr const char* TEST_IDENT = "testIdent";
 constexpr std::initializer_list<NetBearType> BEAR_TYPE_LIST = {
-    NetBearType::BEARER_CELLULAR, NetBearType::BEARER_WIFI, NetBearType::BEARER_BLUETOOTH,
-    NetBearType::BEARER_ETHERNET, NetBearType::BEARER_VPN,  NetBearType::BEARER_WIFI_AWARE,
+    NetBearType::BEARER_CELLULAR,
+    NetBearType::BEARER_WIFI,
+    NetBearType::BEARER_BLUETOOTH,
+    NetBearType::BEARER_ETHERNET,
+    NetBearType::BEARER_VPN,
+    NetBearType::BEARER_WIFI_AWARE,
 };
 
 class TestDnsService : public DnsBaseService {
-    inline int32_t GetAddressesByName(const std::string &hostName, int32_t netId,
-                                      std::vector<INetAddr> &addrInfo) override
+    inline int32_t GetAddressesByName(
+        const std::string& hostName, int32_t netId, std::vector<INetAddr>& addrInfo) override
     {
         return NETMANAGER_SUCCESS;
     }
@@ -45,16 +49,16 @@ class TestDnsService : public DnsBaseService {
 
 class TestConnService : public NetConnBaseService {
 public:
-    inline int32_t GetIfaceNames(NetBearType bearerType, std::list<std::string> &ifaceNames) override
+    inline int32_t GetIfaceNames(NetBearType bearerType, std::list<std::string>& ifaceNames) override
     {
         return NETMANAGER_SUCCESS;
     }
-    inline int32_t GetIfaceNameByType(NetBearType bearerType, const std::string &ident, std::string &ifaceName) override
+    inline int32_t GetIfaceNameByType(NetBearType bearerType, const std::string& ident, std::string& ifaceName) override
     {
         return NETMANAGER_SUCCESS;
     }
-    inline int32_t RegisterNetSupplier(NetBearType bearerType, const std::string &ident,
-                                       const std::set<NetCap> &netCaps, uint32_t &supplierId) override
+    inline int32_t RegisterNetSupplier(NetBearType bearerType, const std::string& ident,
+        const std::set<NetCap>& netCaps, uint32_t& supplierId) override
     {
         return NETMANAGER_SUCCESS;
     }
@@ -62,11 +66,11 @@ public:
     {
         return NETMANAGER_SUCCESS;
     }
-    inline int32_t UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo> &netLinkInfo) override
+    inline int32_t UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo>& netLinkInfo) override
     {
         return NETMANAGER_SUCCESS;
     }
-    inline int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo> &netSupplierInfo) override
+    inline int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo>& netSupplierInfo) override
     {
         return NETMANAGER_SUCCESS;
     }
@@ -74,11 +78,11 @@ public:
     {
         return NETMANAGER_SUCCESS;
     }
-    inline int32_t RegisterNetConnCallback(const sptr<INetConnCallback> &callback) override
+    inline int32_t RegisterNetConnCallback(const sptr<INetConnCallback>& callback) override
     {
         return NETMANAGER_SUCCESS;
     }
-    inline int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback) override
+    inline int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback>& callback) override
     {
         return NETMANAGER_SUCCESS;
     }
@@ -106,8 +110,8 @@ public:
 
 class TestNetStatsService : public NetStatsBaseService {
 public:
-    inline int32_t GetIfaceStatsDetail(const std::string &iface, uint64_t start, uint64_t end,
-                                       NetStatsInfo &info) override
+    inline int32_t GetIfaceStatsDetail(
+        const std::string& iface, uint64_t start, uint64_t end, NetStatsInfo& info) override
     {
         return NETMANAGER_SUCCESS;
     }
@@ -124,7 +128,7 @@ public:
     static void TearDownTestCase();
     void SetUp();
     void TearDown();
-    static inline NetManagerCenter &instance_ = NetManagerCenter::GetInstance();
+    static inline NetManagerCenter& instance_ = NetManagerCenter::GetInstance();
     static inline uint32_t supplierId_ = 0;
 };
 
@@ -146,7 +150,7 @@ void NetManagerCenterTest::TearDown() {}
 HWTEST_F(NetManagerCenterTest, GetIfaceNamesTest001, TestSize.Level1)
 {
     std::list<std::string> list;
-    std::for_each(BEAR_TYPE_LIST.begin(), BEAR_TYPE_LIST.end(), [this, &list](const auto &type) {
+    std::for_each(BEAR_TYPE_LIST.begin(), BEAR_TYPE_LIST.end(), [this, &list](const auto& type) {
         int32_t ret = instance_.GetIfaceNames(type, list);
         std::cout << "TYPE:" << type << "LIST_SIZE:" << list.size() << std::endl;
         EXPECT_EQ(ret, NETMANAGER_ERROR);
@@ -168,7 +172,7 @@ HWTEST_F(NetManagerCenterTest, GetIfaceNamesTest003, TestSize.Level1)
     sptr<NetConnBaseService> service = new (std::nothrow) TestConnService();
     instance_.RegisterConnService(service);
     std::list<std::string> list;
-    std::for_each(BEAR_TYPE_LIST.begin(), BEAR_TYPE_LIST.end(), [this, &list](const auto &type) {
+    std::for_each(BEAR_TYPE_LIST.begin(), BEAR_TYPE_LIST.end(), [this, &list](const auto& type) {
         int32_t ret = instance_.GetIfaceNames(type, list);
         std::cout << "TYPE:" << type << "LIST_SIZE:" << list.size() << std::endl;
         EXPECT_EQ(ret, NETMANAGER_SUCCESS);
@@ -190,7 +194,7 @@ HWTEST_F(NetManagerCenterTest, GetIfaceNamesTest004, TestSize.Level1)
 HWTEST_F(NetManagerCenterTest, GetIfaceNameByTypeTest001, TestSize.Level1)
 {
     std::string ifaceName;
-    std::for_each(BEAR_TYPE_LIST.begin(), BEAR_TYPE_LIST.end(), [this, &ifaceName](const auto &type) {
+    std::for_each(BEAR_TYPE_LIST.begin(), BEAR_TYPE_LIST.end(), [this, &ifaceName](const auto& type) {
         int32_t ret = instance_.GetIfaceNameByType(type, TEST_IDENT, ifaceName);
         std::cout << "TYPE:" << type << "LIST_SIZE:" << ifaceName.size() << std::endl;
         EXPECT_EQ(ret, NETMANAGER_ERROR);
@@ -212,7 +216,7 @@ HWTEST_F(NetManagerCenterTest, GetIfaceNameByTypeTest003, TestSize.Level1)
     sptr<NetConnBaseService> service = new (std::nothrow) TestConnService();
     instance_.RegisterConnService(service);
     std::string ifaceName;
-    std::for_each(BEAR_TYPE_LIST.begin(), BEAR_TYPE_LIST.end(), [this, &ifaceName](const auto &type) {
+    std::for_each(BEAR_TYPE_LIST.begin(), BEAR_TYPE_LIST.end(), [this, &ifaceName](const auto& type) {
         int32_t ret = instance_.GetIfaceNameByType(type, TEST_IDENT, ifaceName);
         std::cout << "TYPE:" << type << "LIST_SIZE:" << ifaceName.size() << std::endl;
         EXPECT_EQ(ret, NETMANAGER_SUCCESS);
@@ -234,7 +238,7 @@ HWTEST_F(NetManagerCenterTest, GetIfaceNameByTypeTest004, TestSize.Level1)
 HWTEST_F(NetManagerCenterTest, RegisterNetSupplierTest001, TestSize.Level1)
 {
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET };
     std::string ident = "ident";
     int32_t result = instance_.RegisterNetSupplier(bearerType, ident, netCaps, supplierId_);
     ASSERT_EQ(result, NETMANAGER_ERROR);
@@ -245,7 +249,7 @@ HWTEST_F(NetManagerCenterTest, RegisterNetSupplierTest002, TestSize.Level1)
     sptr<NetConnBaseService> service = new (std::nothrow) TestConnService();
     instance_.RegisterConnService(service);
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET };
     std::string ident = "ident";
     int32_t result = instance_.RegisterNetSupplier(bearerType, ident, netCaps, supplierId_);
     EXPECT_EQ(result, NETMANAGER_SUCCESS);
@@ -268,7 +272,7 @@ HWTEST_F(NetManagerCenterTest, UnegisterNetSupplierTest002, TestSize.Level1)
 HWTEST_F(NetManagerCenterTest, UpdateNetLinkInfoTest001, TestSize.Level1)
 {
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps = {NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS};
+    std::set<NetCap> netCaps = { NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS };
 
     std::string ident = "ident04";
     uint32_t supplierId = 0;
@@ -285,7 +289,7 @@ HWTEST_F(NetManagerCenterTest, UpdateNetLinkInfoTest002, TestSize.Level1)
     sptr<NetConnBaseService> service = new (std::nothrow) TestConnService();
     instance_.RegisterConnService(service);
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps = {NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS};
+    std::set<NetCap> netCaps = { NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS };
 
     std::string ident = "ident04";
     uint32_t supplierId = 0;
@@ -300,7 +304,7 @@ HWTEST_F(NetManagerCenterTest, UpdateNetLinkInfoTest002, TestSize.Level1)
 HWTEST_F(NetManagerCenterTest, UpdateNetSupplierInfoTest001, TestSize.Level1)
 {
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS };
     std::string ident = "ident03";
     uint32_t supplierId = 0;
     int32_t result = instance_.RegisterNetSupplier(bearerType, ident, netCaps, supplierId);
@@ -320,7 +324,7 @@ HWTEST_F(NetManagerCenterTest, UpdateNetSupplierInfoTest002, TestSize.Level1)
     sptr<NetConnBaseService> service = new (std::nothrow) TestConnService();
     instance_.RegisterConnService(service);
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET, NET_CAPABILITY_MMS };
     std::string ident = "ident03";
     uint32_t supplierId = 0;
     int32_t result = instance_.RegisterNetSupplier(bearerType, ident, netCaps, supplierId);
@@ -516,7 +520,7 @@ HWTEST_F(NetManagerCenterTest, NetManagerCenterBranchTest002, TestSize.Level1)
     sptr<NetConnBaseService> connService = new (std::nothrow) TestConnService();
     instance_.RegisterConnService(connService);
     NetBearType bearerType = BEARER_CELLULAR;
-    std::set<NetCap> netCaps{NET_CAPABILITY_INTERNET};
+    std::set<NetCap> netCaps { NET_CAPABILITY_INTERNET };
     std::string ident = "ident";
     int32_t result = instance_.RegisterNetSupplier(bearerType, ident, netCaps, supplierId_);
     EXPECT_EQ(result, NETMANAGER_SUCCESS);

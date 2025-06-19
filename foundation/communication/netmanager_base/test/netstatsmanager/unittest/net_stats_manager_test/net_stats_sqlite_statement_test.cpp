@@ -40,7 +40,6 @@ using namespace testing::ext;
 constexpr int32_t SQLITE_ERRORNUM = 21;
 } // namespace
 
-
 class NetStatsSqliteStatementTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -55,9 +54,7 @@ void NetStatsSqliteStatementTest::SetUpTestCase()
     instance_ = std::make_shared<NetStatsSqliteStatement>();
 }
 
-void NetStatsSqliteStatementTest::TearDownTestCase()
-{
-}
+void NetStatsSqliteStatementTest::TearDownTestCase() {}
 
 void NetStatsSqliteStatementTest::SetUp() {}
 

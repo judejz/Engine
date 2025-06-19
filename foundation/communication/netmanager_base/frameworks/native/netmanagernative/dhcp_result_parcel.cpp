@@ -19,7 +19,7 @@ namespace OHOS {
 namespace NetsysNative {
 DhcpResultParcel::DhcpResultParcel() {}
 
-bool DhcpResultParcel::Marshalling(Parcel &parcel) const
+bool DhcpResultParcel::Marshalling(Parcel& parcel) const
 {
     parcel.WriteString(iface_);
     parcel.WriteString(ipAddr_);
@@ -32,7 +32,7 @@ bool DhcpResultParcel::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<DhcpResultParcel> DhcpResultParcel::Unmarshalling(Parcel &parcel)
+sptr<DhcpResultParcel> DhcpResultParcel::Unmarshalling(Parcel& parcel)
 {
     sptr<DhcpResultParcel> ptr = new (std::nothrow) DhcpResultParcel();
     ptr->iface_ = parcel.ReadString();

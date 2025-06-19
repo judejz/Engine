@@ -24,13 +24,12 @@
 namespace OHOS {
 namespace Media {
 
-template <typename T>
+template<typename T>
 class BlockQueue {
 public:
     explicit BlockQueue(std::string name, size_t capacity = 10) // 10 is default capacity
         : name_(std::move(name)), capacity_(capacity), isActive_(true)
-    {
-    }
+    {}
 
     ~BlockQueue() = default;
 

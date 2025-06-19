@@ -24,8 +24,7 @@
 
 namespace OHOS {
 namespace Rosen {
-RSGPUOverdrawCanvasListener::RSGPUOverdrawCanvasListener(Drawing::Canvas& canvas)
-    : RSCanvasListener(canvas)
+RSGPUOverdrawCanvasListener::RSGPUOverdrawCanvasListener(Drawing::Canvas& canvas) : RSCanvasListener(canvas)
 {
     auto gpuContext = canvas.GetGPUContext();
     if (gpuContext == nullptr) {
@@ -47,9 +46,7 @@ RSGPUOverdrawCanvasListener::RSGPUOverdrawCanvasListener(Drawing::Canvas& canvas
     overdrawCanvas_ = std::make_shared<Drawing::OverDrawCanvas>(surface->GetCanvas());
 }
 
-RSGPUOverdrawCanvasListener::~RSGPUOverdrawCanvasListener()
-{
-}
+RSGPUOverdrawCanvasListener::~RSGPUOverdrawCanvasListener() {}
 
 void RSGPUOverdrawCanvasListener::Draw()
 {

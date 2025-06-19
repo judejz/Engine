@@ -21,12 +21,12 @@
 
 namespace OHOS {
 namespace MMI {
-StreamBuffer::StreamBuffer(const StreamBuffer &buf)
+StreamBuffer::StreamBuffer(const StreamBuffer& buf)
 {
     Clone(buf);
 }
 
-StreamBuffer &StreamBuffer::operator=(const StreamBuffer &other)
+StreamBuffer& StreamBuffer::operator=(const StreamBuffer& other)
 {
     Clone(other);
     return *this;
@@ -55,15 +55,14 @@ bool StreamBuffer::SeekReadPos(int32_t n)
 {
     int32_t pos = rPos_ + n;
     if (pos < 0 || pos > wPos_) {
-        MMI_HILOGE("The position in the calculation is not as expected. pos:%{public}d [0, %{public}d]",
-            pos, wPos_);
+        MMI_HILOGE("The position in the calculation is not as expected. pos:%{public}d [0, %{public}d]", pos, wPos_);
         return false;
     }
     rPos_ = pos;
     return true;
 }
 
-bool StreamBuffer::Read(std::string &buf)
+bool StreamBuffer::Read(std::string& buf)
 {
     if (rPos_ == wPos_) {
         MMI_HILOGE("Not enough memory to read, errCode:%{public}d", MEM_NOT_ENOUGH);
@@ -75,22 +74,22 @@ bool StreamBuffer::Read(std::string &buf)
     return (buf.length() > 0);
 }
 
-bool StreamBuffer::Write(const std::string &buf)
+bool StreamBuffer::Write(const std::string& buf)
 {
-    return Write(buf.c_str(), buf.length()+1);
+    return Write(buf.c_str(), buf.length() + 1);
 }
 
-bool StreamBuffer::Read(StreamBuffer &buf)
+bool StreamBuffer::Read(StreamBuffer& buf)
 {
     return buf.Write(Data(), Size());
 }
 
-bool StreamBuffer::Write(const StreamBuffer &buf)
+bool StreamBuffer::Write(const StreamBuffer& buf)
 {
     return Write(buf.Data(), buf.Size());
 }
 
-bool StreamBuffer::Read(char *buf, size_t size)
+bool StreamBuffer::Read(char* buf, size_t size)
 {
     if (ChkRWError()) {
         return false;
@@ -121,7 +120,7 @@ bool StreamBuffer::Read(char *buf, size_t size)
     return true;
 }
 
-bool StreamBuffer::Write(const char *buf, size_t size)
+bool StreamBuffer::Write(const char* buf, size_t size)
 {
     if (ChkRWError()) {
         return false;
@@ -138,7 +137,8 @@ bool StreamBuffer::Write(const char *buf, size_t size)
     }
     if (wPos_ + static_cast<int32_t>(size) > MAX_STREAM_BUF_SIZE) {
         MMI_HILOGE("The write length exceeds buffer. wIdx:%{public}d size:%{public}zu maxBufSize:%{public}d "
-            "errCode:%{public}d", wPos_, size, MAX_STREAM_BUF_SIZE, MEM_OUT_OF_BOUNDS);
+                   "errCode:%{public}d",
+            wPos_, size, MAX_STREAM_BUF_SIZE, MEM_OUT_OF_BOUNDS);
         rwErrorStatus_ = ErrorStatus::ERROR_STATUS_WRITE;
         return false;
     }
@@ -178,14 +178,14 @@ bool StreamBuffer::ChkRWError() const
     return (rwErrorStatus_ != ErrorStatus::ERROR_STATUS_OK);
 }
 
-const std::string &StreamBuffer::GetErrorStatusRemark() const
+const std::string& StreamBuffer::GetErrorStatusRemark() const
 {
     static const std::vector<std::pair<ErrorStatus, std::string>> remark {
         { ErrorStatus::ERROR_STATUS_OK, "OK" },
         { ErrorStatus::ERROR_STATUS_READ, "READ_ERROR" },
         { ErrorStatus::ERROR_STATUS_WRITE, "WRITE_ERROR" },
     };
-    for (const auto &it : remark) {
+    for (const auto& it : remark) {
         if (it.first == rwErrorStatus_) {
             return it.second;
         }
@@ -194,22 +194,22 @@ const std::string &StreamBuffer::GetErrorStatusRemark() const
     return invalidStatus;
 }
 
-const char *StreamBuffer::Data() const
+const char* StreamBuffer::Data() const
 {
     return &szBuff_[0];
 }
 
-const char *StreamBuffer::ReadBuf() const
+const char* StreamBuffer::ReadBuf() const
 {
     return &szBuff_[rPos_];
 }
 
-const char *StreamBuffer::WriteBuf() const
+const char* StreamBuffer::WriteBuf() const
 {
     return &szBuff_[wPos_];
 }
 
-bool StreamBuffer::Clone(const StreamBuffer &buf)
+bool StreamBuffer::Clone(const StreamBuffer& buf)
 {
     Clean();
     return Write(buf.Data(), buf.Size());

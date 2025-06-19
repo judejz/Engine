@@ -39,46 +39,39 @@ struct AccessibilityHoverState {
     bool idle = true;
 };
 
-class AccessibilityManagerNG final: public AceType {
+class AccessibilityManagerNG final : public AceType {
     DECLARE_ACE_TYPE(AccessibilityManagerNG, AceType);
 
 public:
     void HandleAccessibilityHoverEvent(const RefPtr<FrameNode>& root, const MouseEvent& event);
     void HandleAccessibilityHoverEvent(const RefPtr<FrameNode>& root, const TouchEvent& event);
-    void HandleAccessibilityHoverEvent(const RefPtr<FrameNode>& root, float pointX, float pointY,
-        int32_t sourceType, int32_t eventType, int64_t timeMs);
-    void HoverTestDebug(const RefPtr<FrameNode>& root, const PointF& point,
-        std::string& summary, std::string& detail) const;
+    void HandleAccessibilityHoverEvent(const RefPtr<FrameNode>& root, float pointX, float pointY, int32_t sourceType,
+        int32_t eventType, int64_t timeMs);
+    void HoverTestDebug(
+        const RefPtr<FrameNode>& root, const PointF& point, std::string& summary, std::string& detail) const;
 
     /*
-    * Convert coordinates of point relative to ancestor (x_ances, y_ances) to
-    * coordinates of point relative to node (x_node, y_node)
-    * { return } true if succeeded, and the new point is saved in ${pointNode}
-    *            false if nullptr or ${ancestor} is not ancestor of ${node}
-    */
-    static bool ConvertPointFromAncestorToNode(
-        const RefPtr<NG::FrameNode>& ancestor, const RefPtr<NG::FrameNode>& node,
+     * Convert coordinates of point relative to ancestor (x_ances, y_ances) to
+     * coordinates of point relative to node (x_node, y_node)
+     * { return } true if succeeded, and the new point is saved in ${pointNode}
+     *            false if nullptr or ${ancestor} is not ancestor of ${node}
+     */
+    static bool ConvertPointFromAncestorToNode(const RefPtr<NG::FrameNode>& ancestor, const RefPtr<NG::FrameNode>& node,
         const PointF& pointAncestor, PointF& pointNode);
 
 private:
     /*
-    * Compute components which are hovered in accessibility mode.
-    * And send hover enter/exit events to accessibility framework;
-    * param: {root} should be not-null.
-    */
-    void HandleAccessibilityHoverEventInner(
-        const RefPtr<FrameNode>& root,
-        const PointF& point,
-        SourceType sourceType,
-        AccessibilityHoverEventType eventType,
-        TimeStamp time);
+     * Compute components which are hovered in accessibility mode.
+     * And send hover enter/exit events to accessibility framework;
+     * param: {root} should be not-null.
+     */
+    void HandleAccessibilityHoverEventInner(const RefPtr<FrameNode>& root, const PointF& point, SourceType sourceType,
+        AccessibilityHoverEventType eventType, TimeStamp time);
 
     void ResetHoverState();
-    bool IgnoreCurrentHoveringNode(const RefPtr<FrameNode> &node);
-    static void NotifyHoverEventToNodeSession(
-        const RefPtr<FrameNode>& node,
-        const RefPtr<FrameNode>& rootNode, const PointF& pointRoot,
-        SourceType sourceType, AccessibilityHoverEventType eventType, TimeStamp time);
+    bool IgnoreCurrentHoveringNode(const RefPtr<FrameNode>& node);
+    static void NotifyHoverEventToNodeSession(const RefPtr<FrameNode>& node, const RefPtr<FrameNode>& rootNode,
+        const PointF& pointRoot, SourceType sourceType, AccessibilityHoverEventType eventType, TimeStamp time);
 
     AccessibilityHoverState hoverState_;
 };

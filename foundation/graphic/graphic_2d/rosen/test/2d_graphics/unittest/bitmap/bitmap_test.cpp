@@ -117,13 +117,13 @@ HWTEST_F(BitmapTest, BitmapBuildTest003, TestSize.Level1)
     // The best way to Build Bitmap.
     std::unique_ptr<Bitmap> bitmap = std::make_unique<Bitmap>();
     ASSERT_TRUE(bitmap != nullptr);
-    ImageInfo imageInfo = {111, 450, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_OPAQUE};
+    ImageInfo imageInfo = { 111, 450, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_OPAQUE };
     EXPECT_TRUE(bitmap->Build(imageInfo));
 
-    imageInfo = {111, 450, ColorType::COLORTYPE_UNKNOWN, AlphaType::ALPHATYPE_OPAQUE};
+    imageInfo = { 111, 450, ColorType::COLORTYPE_UNKNOWN, AlphaType::ALPHATYPE_OPAQUE };
     EXPECT_FALSE(bitmap->Build(imageInfo));
 
-    imageInfo = {111, 450, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_UNKNOWN};
+    imageInfo = { 111, 450, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_UNKNOWN };
     EXPECT_FALSE(bitmap->Build(imageInfo));
 }
 
@@ -274,15 +274,15 @@ HWTEST_F(BitmapTest, BitmapReadPixelsTest, TestSize.Level1)
     ASSERT_TRUE(bitmap1 != nullptr);
     int w = 151;
     int h = 150;
-    ImageInfo info = {w, h, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_OPAQUE};
+    ImageInfo info = { w, h, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_OPAQUE };
     EXPECT_TRUE(bitmap1->Build(info));
     EXPECT_FALSE(bitmap1->ReadPixels(info, nullptr, 0, 0, 0));
     EXPECT_TRUE(bitmap2->Build(info));
     EXPECT_TRUE(bitmap2->GetPixels() != nullptr);
     EXPECT_FALSE(bitmap1->ReadPixels(info, bitmap2->GetPixels(), 0, 0, 0));
     EXPECT_TRUE(bitmap1->ReadPixels(info, bitmap2->GetPixels(), w, 0, 0));
-    EXPECT_FALSE(bitmap1->ReadPixels(info, bitmap2->GetPixels(), w/2, 0, 0));
-    EXPECT_FALSE(bitmap1->ReadPixels(info, bitmap2->GetPixels(), w/4, 0, 0));
+    EXPECT_FALSE(bitmap1->ReadPixels(info, bitmap2->GetPixels(), w / 2, 0, 0));
+    EXPECT_FALSE(bitmap1->ReadPixels(info, bitmap2->GetPixels(), w / 4, 0, 0));
     EXPECT_FALSE(bitmap1->ReadPixels(info, bitmap2->GetPixels(), w, 200, 200));
 }
 
@@ -640,8 +640,8 @@ HWTEST_F(BitmapTest, BitmapGetImageInfoTest001, TestSize.Level1)
     auto imageInfo = bitmap->GetImageInfo();
     EXPECT_EQ(width, imageInfo.GetWidth());
     EXPECT_EQ(height, imageInfo.GetHeight());
-    
-    ImageInfo info{width, height, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_OPAQUE};
+
+    ImageInfo info { width, height, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_OPAQUE };
     bitmap->SetInfo(info);
     auto info2 = bitmap->GetImageInfo();
     EXPECT_EQ(width, info2.GetWidth());
@@ -660,13 +660,13 @@ HWTEST_F(BitmapTest, BitmapTryAllocPixelsTest001, TestSize.Level1)
 {
     std::unique_ptr<Bitmap> bitmap = std::make_unique<Bitmap>();
     ASSERT_TRUE(bitmap != nullptr);
-    ImageInfo imageInfo = {500, 500, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_OPAQUE};
+    ImageInfo imageInfo = { 500, 500, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_OPAQUE };
     EXPECT_TRUE(bitmap->TryAllocPixels(imageInfo));
 
-    imageInfo = {500, 500, ColorType::COLORTYPE_UNKNOWN, AlphaType::ALPHATYPE_OPAQUE};
+    imageInfo = { 500, 500, ColorType::COLORTYPE_UNKNOWN, AlphaType::ALPHATYPE_OPAQUE };
     EXPECT_TRUE(bitmap->TryAllocPixels(imageInfo));
 
-    imageInfo = {500, 500, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_UNKNOWN};
+    imageInfo = { 500, 500, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_UNKNOWN };
     EXPECT_FALSE(bitmap->TryAllocPixels(imageInfo));
 }
 
@@ -697,8 +697,8 @@ HWTEST_F(BitmapTest, ReadPixels001, TestSize.Level1)
     std::unique_ptr<Bitmap> bitmap = std::make_unique<Bitmap>();
     ASSERT_TRUE(bitmap != nullptr);
     BitmapFormat bitmapFormat = { ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_OPAQUE };
-    EXPECT_TRUE(bitmap->Build(200, 200, bitmapFormat)); // 200: width height
-    ImageInfo imageInfo{50, 50, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_OPAQUE}; // 50: width height
+    EXPECT_TRUE(bitmap->Build(200, 200, bitmapFormat));                                        // 200: width height
+    ImageInfo imageInfo { 50, 50, ColorType::COLORTYPE_ALPHA_8, AlphaType::ALPHATYPE_OPAQUE }; // 50: width height
     void* dstPixels = nullptr;
     ASSERT_TRUE(!bitmap->ReadPixels(imageInfo, dstPixels, 200, 0, 0)); // 200: dstRowBytes
     bitmap->Free();

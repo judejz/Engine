@@ -42,10 +42,10 @@ void HeadTrackingDataRequestedChangeCallbackTest::OnHeadTrackingDataRequestedCha
 }
 
 /**
-* @tc.name   : Test IsHeadTrackingDataRequested API
-* @tc.number : IsHeadTrackingDataRequested_001
-* @tc.desc   : Test IsHeadTrackingDataRequested interface.
-*/
+ * @tc.name   : Test IsHeadTrackingDataRequested API
+ * @tc.number : IsHeadTrackingDataRequested_001
+ * @tc.desc   : Test IsHeadTrackingDataRequested interface.
+ */
 HWTEST(AudioSpatializationManagerUnitTest, IsHeadTrackingDataRequested_001, TestSize.Level1)
 {
     std::string address = "";
@@ -54,25 +54,25 @@ HWTEST(AudioSpatializationManagerUnitTest, IsHeadTrackingDataRequested_001, Test
 }
 
 /**
-* @tc.name   : Test RegisterHeadTrackingDataRequestedEventListener API
-* @tc.number : RegisterHeadTrackingDataRequestedEventListener_001
-* @tc.desc   : Test RegisterHeadTrackingDataRequestedEventListener interface.
-*/
+ * @tc.name   : Test RegisterHeadTrackingDataRequestedEventListener API
+ * @tc.number : RegisterHeadTrackingDataRequestedEventListener_001
+ * @tc.desc   : Test RegisterHeadTrackingDataRequestedEventListener interface.
+ */
 HWTEST(AudioSpatializationManagerUnitTest, RegisterHeadTrackingDataRequestedEventListener_001, TestSize.Level1)
 {
     std::string address = "123";
     std::shared_ptr<HeadTrackingDataRequestedChangeCallback> callback =
         make_shared<HeadTrackingDataRequestedChangeCallbackTest>();
-    auto ret = AudioSpatializationManager::GetInstance()->RegisterHeadTrackingDataRequestedEventListener(address,
-        callback);
+    auto ret =
+        AudioSpatializationManager::GetInstance()->RegisterHeadTrackingDataRequestedEventListener(address, callback);
     EXPECT_EQ(SUCCESS, ret);
 }
 
 /**
-* @tc.name   : Test UnregisterHeadTrackingDataRequestedEventListener API
-* @tc.number : UnregisterHeadTrackingDataRequestedEventListener_001
-* @tc.desc   : Test UnregisterHeadTrackingDataRequestedEventListener interface.
-*/
+ * @tc.name   : Test UnregisterHeadTrackingDataRequestedEventListener API
+ * @tc.number : UnregisterHeadTrackingDataRequestedEventListener_001
+ * @tc.desc   : Test UnregisterHeadTrackingDataRequestedEventListener interface.
+ */
 HWTEST(AudioSpatializationManagerUnitTest, UnregisterHeadTrackingDataRequestedEventListener_001, TestSize.Level1)
 {
     std::string address = "123";

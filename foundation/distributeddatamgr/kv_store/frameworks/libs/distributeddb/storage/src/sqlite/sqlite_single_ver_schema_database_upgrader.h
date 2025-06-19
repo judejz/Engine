@@ -21,21 +21,22 @@
 
 namespace DistributedDB {
 class SQLiteSingleVerSchemaDatabaseUpgrader final : public SQLiteSingleVerDatabaseUpgrader,
-    public SingleVerSchemaDatabaseUpgrader {
+                                                    public SingleVerSchemaDatabaseUpgrader {
 public:
     // An invalid SchemaObject indicate no schema
-    SQLiteSingleVerSchemaDatabaseUpgrader(sqlite3 *db, const SchemaObject &newSchema,
-        const SecurityOption &securityOpt, bool isMemDB);
+    SQLiteSingleVerSchemaDatabaseUpgrader(
+        sqlite3* db, const SchemaObject& newSchema, const SecurityOption& securityOpt, bool isMemDB);
     ~SQLiteSingleVerSchemaDatabaseUpgrader() override {};
+
 protected:
     // Get an empty string with return_code E_OK indicate no schema but everything normally
-    int GetDatabaseSchema(std::string &dbSchema) const override;
+    int GetDatabaseSchema(std::string& dbSchema) const override;
 
     // Set or update schema into database file
-    int SetDatabaseSchema(const std::string &dbSchema) override;
+    int SetDatabaseSchema(const std::string& dbSchema) override;
 
     int UpgradeValues() override;
-    int UpgradeIndexes(const IndexDifference &indexDiffer) override;
+    int UpgradeIndexes(const IndexDifference& indexDiffer) override;
 };
 } // namespace DistributedDB
 #endif // SQLITE_SINGLE_VER_SCHEMA_DATABASE_UPGRADER_H

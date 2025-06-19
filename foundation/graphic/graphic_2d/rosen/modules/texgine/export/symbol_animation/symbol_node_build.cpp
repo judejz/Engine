@@ -43,12 +43,12 @@ static void MergePath(RSPath& multPath, const std::vector<RSGroupInfo>& groupInf
 }
 
 SymbolNodeBuild::SymbolNodeBuild(const RSAnimationSetting animationSetting, const RSHMSymbolData symbolData,
-    const RSEffectStrategy effectStrategy,
-    const std::pair<double, double> offset) : animationSetting_(animationSetting),
-    symbolData_(symbolData), effectStrategy_(effectStrategy),
-    offsetX_(offset.first), offsetY_(offset.second) {}
+    const RSEffectStrategy effectStrategy, const std::pair<double, double> offset)
+    : animationSetting_(animationSetting), symbolData_(symbolData), effectStrategy_(effectStrategy),
+      offsetX_(offset.first), offsetY_(offset.second)
+{}
 
-void SymbolNodeBuild::AddWholeAnimation(const RSHMSymbolData &symbolData, const Vector4f &nodeBounds,
+void SymbolNodeBuild::AddWholeAnimation(const RSHMSymbolData& symbolData, const Vector4f& nodeBounds,
     std::shared_ptr<SymbolAnimationConfig> symbolAnimationConfig)
 {
     SymbolNode symbolNode;
@@ -58,8 +58,8 @@ void SymbolNodeBuild::AddWholeAnimation(const RSHMSymbolData &symbolData, const 
     symbolAnimationConfig->numNodes = symbolAnimationConfig->symbolNodes.size();
 }
 
-void SymbolNodeBuild::AddHierarchicalAnimation(RSHMSymbolData &symbolData, const Vector4f &nodeBounds,
-    std::vector<RSGroupSetting> &groupSettings, std::shared_ptr<SymbolAnimationConfig> symbolAnimationConfig)
+void SymbolNodeBuild::AddHierarchicalAnimation(RSHMSymbolData& symbolData, const Vector4f& nodeBounds,
+    std::vector<RSGroupSetting>& groupSettings, std::shared_ptr<SymbolAnimationConfig> symbolAnimationConfig)
 {
     std::vector<RSPath> paths;
     RSHMSymbol::PathOutlineDecompose(symbolData.path_, paths);
@@ -68,14 +68,14 @@ void SymbolNodeBuild::AddHierarchicalAnimation(RSHMSymbolData &symbolData, const
     RSSColor color;
     size_t i = 0;
     auto renderGroups = symbolData.symbolInfo_.renderGroups;
-    for (auto& groupSetting: groupSettings) {
+    for (auto& groupSetting : groupSettings) {
         RSPath multPath;
         MergePath(multPath, groupSetting.groupInfos, pathLayers);
         if (i < renderGroups.size()) {
             color = renderGroups[i].color;
             i++;
         }
-        SymbolNode symbolNode = {multPath, color, nodeBounds, symbolData, groupSetting.animationIndex};
+        SymbolNode symbolNode = { multPath, color, nodeBounds, symbolData, groupSetting.animationIndex };
         symbolAnimationConfig->symbolNodes.push_back(symbolNode);
     }
     symbolAnimationConfig->numNodes = symbolAnimationConfig->symbolNodes.size();
@@ -118,6 +118,6 @@ bool SymbolNodeBuild::DecomposeSymbolAndDraw()
     animationFunc_(symbolAnimationConfig);
     return true;
 }
-}
-}
-}
+} // namespace TextEngine
+} // namespace Rosen
+} // namespace OHOS

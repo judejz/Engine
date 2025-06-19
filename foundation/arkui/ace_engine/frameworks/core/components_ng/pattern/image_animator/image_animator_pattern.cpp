@@ -32,7 +32,7 @@ namespace OHOS::Ace::NG {
 namespace {
 
 constexpr int32_t DEFAULT_DURATION = 1000; // ms
-constexpr uint32_t CRITICAL_TIME = 50;      // ms. If show time of image is less than this, use more cacheImages.
+constexpr uint32_t CRITICAL_TIME = 50;     // ms. If show time of image is less than this, use more cacheImages.
 constexpr int64_t MICROSEC_TO_MILLISEC = 1000;
 constexpr int32_t DEFAULT_ITERATIONS = 1;
 
@@ -128,8 +128,8 @@ void ImageAnimatorPattern::UpdateShowingImageInfo(const RefPtr<FrameNode>& image
     auto imageLayoutProperty = imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
     CHECK_NULL_VOID(imageLayoutProperty);
     if (images_[index].pixelMap == nullptr) {
-        imageLayoutProperty->UpdateImageSourceInfo(ImageSourceInfo(
-            images_[index].src, images_[index].bundleName, images_[index].moduleName));
+        imageLayoutProperty->UpdateImageSourceInfo(
+            ImageSourceInfo(images_[index].src, images_[index].bundleName, images_[index].moduleName));
     } else {
         imageLayoutProperty->UpdateImageSourceInfo(ImageSourceInfo(images_[index].pixelMap));
     }
@@ -542,8 +542,8 @@ bool ImageAnimatorPattern::IsShowingSrc(const RefPtr<FrameNode>& imageFrameNode,
 bool ImageAnimatorPattern::IsShowingSrc(const RefPtr<FrameNode>& imageFrameNode, const RefPtr<PixelMap>& src)
 {
     auto imageLayoutProperty = imageFrameNode->GetLayoutProperty<ImageLayoutProperty>();
-    return imageLayoutProperty->HasImageSourceInfo()
-        && imageLayoutProperty->GetImageSourceInfoValue().GetPixmap() == src;
+    return imageLayoutProperty->HasImageSourceInfo() &&
+           imageLayoutProperty->GetImageSourceInfoValue().GetPixmap() == src;
 }
 
 bool ImageAnimatorPattern::IsFormRender()

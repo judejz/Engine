@@ -87,24 +87,24 @@ typedef enum OH_NativeBuffer_Format {
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_CLUT4,
-    NATIVEBUFFER_PIXEL_FMT_RGB_565 = 3,               /// < RGB565 format */
-    NATIVEBUFFER_PIXEL_FMT_RGBA_5658,                 /// < RGBA5658 format */
-    NATIVEBUFFER_PIXEL_FMT_RGBX_4444,                 /// < RGBX4444 format */
-    NATIVEBUFFER_PIXEL_FMT_RGBA_4444,                 /// < RGBA4444 format */
-    NATIVEBUFFER_PIXEL_FMT_RGB_444,                   /// < RGB444 format */
-    NATIVEBUFFER_PIXEL_FMT_RGBX_5551,                 /// < RGBX5551 format */
-    NATIVEBUFFER_PIXEL_FMT_RGBA_5551,                 /// < RGBA5551 format */
-    NATIVEBUFFER_PIXEL_FMT_RGB_555,                   /// < RGB555 format */
-    NATIVEBUFFER_PIXEL_FMT_RGBX_8888,                 /// < RGBX8888 format */
-    NATIVEBUFFER_PIXEL_FMT_RGBA_8888,                 /// < RGBA8888 format */
-    NATIVEBUFFER_PIXEL_FMT_RGB_888,                   /// < RGB888 format */
-    NATIVEBUFFER_PIXEL_FMT_BGR_565,                   /// < BGR565 format */
-    NATIVEBUFFER_PIXEL_FMT_BGRX_4444,                 /// < BGRX4444 format */
-    NATIVEBUFFER_PIXEL_FMT_BGRA_4444,                 /// < BGRA4444 format */
-    NATIVEBUFFER_PIXEL_FMT_BGRX_5551,                 /// < BGRX5551 format */
-    NATIVEBUFFER_PIXEL_FMT_BGRA_5551,                 /// < BGRA5551 format */
-    NATIVEBUFFER_PIXEL_FMT_BGRX_8888,                 /// < BGRX8888 format */
-    NATIVEBUFFER_PIXEL_FMT_BGRA_8888,                 /// < BGRA8888 format */
+    NATIVEBUFFER_PIXEL_FMT_RGB_565 = 3, /// < RGB565 format */
+    NATIVEBUFFER_PIXEL_FMT_RGBA_5658,   /// < RGBA5658 format */
+    NATIVEBUFFER_PIXEL_FMT_RGBX_4444,   /// < RGBX4444 format */
+    NATIVEBUFFER_PIXEL_FMT_RGBA_4444,   /// < RGBA4444 format */
+    NATIVEBUFFER_PIXEL_FMT_RGB_444,     /// < RGB444 format */
+    NATIVEBUFFER_PIXEL_FMT_RGBX_5551,   /// < RGBX5551 format */
+    NATIVEBUFFER_PIXEL_FMT_RGBA_5551,   /// < RGBA5551 format */
+    NATIVEBUFFER_PIXEL_FMT_RGB_555,     /// < RGB555 format */
+    NATIVEBUFFER_PIXEL_FMT_RGBX_8888,   /// < RGBX8888 format */
+    NATIVEBUFFER_PIXEL_FMT_RGBA_8888,   /// < RGBA8888 format */
+    NATIVEBUFFER_PIXEL_FMT_RGB_888,     /// < RGB888 format */
+    NATIVEBUFFER_PIXEL_FMT_BGR_565,     /// < BGR565 format */
+    NATIVEBUFFER_PIXEL_FMT_BGRX_4444,   /// < BGRX4444 format */
+    NATIVEBUFFER_PIXEL_FMT_BGRA_4444,   /// < BGRA4444 format */
+    NATIVEBUFFER_PIXEL_FMT_BGRX_5551,   /// < BGRX5551 format */
+    NATIVEBUFFER_PIXEL_FMT_BGRA_5551,   /// < BGRA5551 format */
+    NATIVEBUFFER_PIXEL_FMT_BGRX_8888,   /// < BGRX8888 format */
+    NATIVEBUFFER_PIXEL_FMT_BGRA_8888,   /// < BGRA8888 format */
     /**
      * YUV422 interleaved format
      * @since 12
@@ -195,7 +195,7 @@ typedef enum OH_NativeBuffer_Format {
      * @since 12
      */
     NATIVEBUFFER_PIXEL_FMT_VENDER_MASK = 0X7FFF0000,
-    NATIVEBUFFER_PIXEL_FMT_BUTT = 0X7FFFFFFF          /// < Invalid pixel format */
+    NATIVEBUFFER_PIXEL_FMT_BUTT = 0X7FFFFFFF /// < Invalid pixel format */
 } OH_NativeBuffer_Format;
 
 /**
@@ -280,18 +280,18 @@ typedef enum OH_NativeBuffer_ColorSpace {
  * @version 1.0
  */
 typedef enum OH_NativeBuffer_TransformType {
-    NATIVEBUFFER_ROTATE_NONE = 0,         /**< No rotation */
-    NATIVEBUFFER_ROTATE_90,               /**< Rotation by 90 degrees */
-    NATIVEBUFFER_ROTATE_180,              /**< Rotation by 180 degrees */
-    NATIVEBUFFER_ROTATE_270,              /**< Rotation by 270 degrees */
-    NATIVEBUFFER_FLIP_H,                  /**< Flip horizontally */
-    NATIVEBUFFER_FLIP_V,                  /**< Flip vertically */
-    NATIVEBUFFER_FLIP_H_ROT90,            /**< Flip horizontally and rotate 90 degrees */
-    NATIVEBUFFER_FLIP_V_ROT90,            /**< Flip vertically and rotate 90 degrees */
-    NATIVEBUFFER_FLIP_H_ROT180,           /**< Flip horizontally and rotate 180 degrees */
-    NATIVEBUFFER_FLIP_V_ROT180,           /**< Flip vertically and rotate 180 degrees */
-    NATIVEBUFFER_FLIP_H_ROT270,           /**< Flip horizontally and rotate 270 degrees */
-    NATIVEBUFFER_FLIP_V_ROT270,           /**< Flip vertically and rotate 270 degrees */
+    NATIVEBUFFER_ROTATE_NONE = 0, /**< No rotation */
+    NATIVEBUFFER_ROTATE_90,       /**< Rotation by 90 degrees */
+    NATIVEBUFFER_ROTATE_180,      /**< Rotation by 180 degrees */
+    NATIVEBUFFER_ROTATE_270,      /**< Rotation by 270 degrees */
+    NATIVEBUFFER_FLIP_H,          /**< Flip horizontally */
+    NATIVEBUFFER_FLIP_V,          /**< Flip vertically */
+    NATIVEBUFFER_FLIP_H_ROT90,    /**< Flip horizontally and rotate 90 degrees */
+    NATIVEBUFFER_FLIP_V_ROT90,    /**< Flip vertically and rotate 90 degrees */
+    NATIVEBUFFER_FLIP_H_ROT180,   /**< Flip horizontally and rotate 180 degrees */
+    NATIVEBUFFER_FLIP_V_ROT180,   /**< Flip vertically and rotate 180 degrees */
+    NATIVEBUFFER_FLIP_H_ROT270,   /**< Flip horizontally and rotate 270 degrees */
+    NATIVEBUFFER_FLIP_V_ROT270,   /**< Flip vertically and rotate 270 degrees */
 } OH_NativeBuffer_TransformType;
 
 /**
@@ -302,17 +302,17 @@ typedef enum OH_NativeBuffer_TransformType {
  * @version 1.0
  */
 typedef enum OH_NativeBuffer_ColorGamut {
-    NATIVEBUFFER_COLOR_GAMUT_NATIVE = 0,            /**< Native or default */
-    NATIVEBUFFER_COLOR_GAMUT_STANDARD_BT601 = 1,    /**< Standard BT601 */
-    NATIVEBUFFER_COLOR_GAMUT_STANDARD_BT709 = 2,    /**< Standard BT709 */
-    NATIVEBUFFER_COLOR_GAMUT_DCI_P3 = 3,            /**< DCI P3 */
-    NATIVEBUFFER_COLOR_GAMUT_SRGB = 4,              /**< SRGB */
-    NATIVEBUFFER_COLOR_GAMUT_ADOBE_RGB = 5,         /**< Adobe RGB */
-    NATIVEBUFFER_COLOR_GAMUT_DISPLAY_P3 = 6,        /**< Display P3 */
-    NATIVEBUFFER_COLOR_GAMUT_BT2020 = 7,            /**< BT2020 */
-    NATIVEBUFFER_COLOR_GAMUT_BT2100_PQ = 8,         /**< BT2100 PQ */
-    NATIVEBUFFER_COLOR_GAMUT_BT2100_HLG = 9,        /**< BT2100 HLG */
-    NATIVEBUFFER_COLOR_GAMUT_DISPLAY_BT2020 = 10,   /**< Display BT2020 */
+    NATIVEBUFFER_COLOR_GAMUT_NATIVE = 0,          /**< Native or default */
+    NATIVEBUFFER_COLOR_GAMUT_STANDARD_BT601 = 1,  /**< Standard BT601 */
+    NATIVEBUFFER_COLOR_GAMUT_STANDARD_BT709 = 2,  /**< Standard BT709 */
+    NATIVEBUFFER_COLOR_GAMUT_DCI_P3 = 3,          /**< DCI P3 */
+    NATIVEBUFFER_COLOR_GAMUT_SRGB = 4,            /**< SRGB */
+    NATIVEBUFFER_COLOR_GAMUT_ADOBE_RGB = 5,       /**< Adobe RGB */
+    NATIVEBUFFER_COLOR_GAMUT_DISPLAY_P3 = 6,      /**< Display P3 */
+    NATIVEBUFFER_COLOR_GAMUT_BT2020 = 7,          /**< BT2020 */
+    NATIVEBUFFER_COLOR_GAMUT_BT2100_PQ = 8,       /**< BT2100 PQ */
+    NATIVEBUFFER_COLOR_GAMUT_BT2100_HLG = 9,      /**< BT2100 HLG */
+    NATIVEBUFFER_COLOR_GAMUT_DISPLAY_BT2020 = 10, /**< Display BT2020 */
 } OH_NativeBuffer_ColorGamut;
 
 /**
@@ -324,11 +324,11 @@ typedef enum OH_NativeBuffer_ColorGamut {
  * @version 1.0
  */
 typedef struct {
-    int32_t width;           ///< Width in pixels
-    int32_t height;          ///< Height in pixels
-    int32_t format;          ///< One of PixelFormat
-    int32_t usage;           ///< Combination of buffer usage
-    int32_t stride;          ///< the stride of memory
+    int32_t width;  ///< Width in pixels
+    int32_t height; ///< Height in pixels
+    int32_t format; ///< One of PixelFormat
+    int32_t usage;  ///< Combination of buffer usage
+    int32_t stride; ///< the stride of memory
 } OH_NativeBuffer_Config;
 
 /**
@@ -361,8 +361,8 @@ typedef struct {
  * @version 1.0
  */
 typedef struct {
-    uint32_t planeCount;              ///< Number of distinct planes.
-    OH_NativeBuffer_Plane planes[4];  ///< Array of image planes.
+    uint32_t planeCount;             ///< Number of distinct planes.
+    OH_NativeBuffer_Plane planes[4]; ///< Array of image planes.
 } OH_NativeBuffer_Planes;
 
 /**
@@ -373,9 +373,9 @@ typedef struct {
  * @version 1.0
  */
 typedef enum OH_NativeBuffer_MetadataType {
-    OH_VIDEO_HDR_HLG,      /**< HLG */
-    OH_VIDEO_HDR_HDR10,    /**< HDR10 */
-    OH_VIDEO_HDR_VIVID     /**< HDR VIVID */
+    OH_VIDEO_HDR_HLG,   /**< HLG */
+    OH_VIDEO_HDR_HDR10, /**< HDR10 */
+    OH_VIDEO_HDR_VIVID  /**< HDR VIVID */
 } OH_NativeBuffer_MetadataType;
 
 /**
@@ -386,8 +386,8 @@ typedef enum OH_NativeBuffer_MetadataType {
  * @version 1.0
  */
 typedef struct {
-    float x;              /**< color X */
-    float y;              /**< color Y */
+    float x; /**< color X */
+    float y; /**< color Y */
 } OH_NativeBuffer_ColorXY;
 
 /**
@@ -398,12 +398,12 @@ typedef struct {
  * @version 1.0
  */
 typedef struct {
-    OH_NativeBuffer_ColorXY displaPrimaryRed;    /**< primary red */
-    OH_NativeBuffer_ColorXY displaPrimaryGreen;  /**< primary green */
-    OH_NativeBuffer_ColorXY displaPrimaryBlue;   /**< primary blue */
-    OH_NativeBuffer_ColorXY whitePoint;          /**< white point */
-    float maxLuminance;                          /**< max luminance */
-    float minLuminance;                          /**< min luminance */
+    OH_NativeBuffer_ColorXY displaPrimaryRed;   /**< primary red */
+    OH_NativeBuffer_ColorXY displaPrimaryGreen; /**< primary green */
+    OH_NativeBuffer_ColorXY displaPrimaryBlue;  /**< primary blue */
+    OH_NativeBuffer_ColorXY whitePoint;         /**< white point */
+    float maxLuminance;                         /**< max luminance */
+    float minLuminance;                         /**< min luminance */
 } OH_NativeBuffer_Smpte2086;
 
 /**
@@ -414,8 +414,8 @@ typedef struct {
  * @version 1.0
  */
 typedef struct {
-    float maxContentLightLevel;                  /**< max content lightLevel */
-    float maxFrameAverageLightLevel;             /**< max frame average light level */
+    float maxContentLightLevel;      /**< max content lightLevel */
+    float maxFrameAverageLightLevel; /**< max frame average light level */
 } OH_NativeBuffer_Cta861;
 
 /**
@@ -426,8 +426,8 @@ typedef struct {
  * @version 1.0
  */
 typedef struct {
-    OH_NativeBuffer_Smpte2086 smpte2086;         /**< smpte 2086 metadata*/
-    OH_NativeBuffer_Cta861 cta861;               /**< CTA-861.3 metadata*/
+    OH_NativeBuffer_Smpte2086 smpte2086; /**< smpte 2086 metadata*/
+    OH_NativeBuffer_Cta861 cta861;       /**< CTA-861.3 metadata*/
 } OH_NativeBuffer_StaticMetadata;
 
 /**
@@ -438,9 +438,9 @@ typedef struct {
  * @version 1.0
  */
 typedef enum OH_NativeBuffer_MetadataKey {
-    OH_HDR_METADATA_TYPE,            /**< value: OH_NativeBuffer_MetadataType*/
-    OH_HDR_STATIC_METADATA,          /**< value: OH_NativeBuffer_StaticMetadata*/
-    OH_HDR_DYNAMIC_METADATA          /**< byte stream of SEI in video stream*/
+    OH_HDR_METADATA_TYPE,   /**< value: OH_NativeBuffer_MetadataType*/
+    OH_HDR_STATIC_METADATA, /**< value: OH_NativeBuffer_StaticMetadata*/
+    OH_HDR_DYNAMIC_METADATA /**< byte stream of SEI in video stream*/
 } OH_NativeBuffer_MetadataKey;
 
 /**
@@ -465,7 +465,7 @@ OH_NativeBuffer* OH_NativeBuffer_Alloc(const OH_NativeBuffer_Config* config);
  * @since 9
  * @version 1.0
  */
-int32_t OH_NativeBuffer_Reference(OH_NativeBuffer *buffer);
+int32_t OH_NativeBuffer_Reference(OH_NativeBuffer* buffer);
 
 /**
  * @brief Decreases the reference count of a OH_NativeBuffer and, when the reference count reaches 0, \n
@@ -477,7 +477,7 @@ int32_t OH_NativeBuffer_Reference(OH_NativeBuffer *buffer);
  * @since 9
  * @version 1.0
  */
-int32_t OH_NativeBuffer_Unreference(OH_NativeBuffer *buffer);
+int32_t OH_NativeBuffer_Unreference(OH_NativeBuffer* buffer);
 
 /**
  * @brief Return a config of the OH_NativeBuffer in the passed OHNativeBufferConfig struct.
@@ -489,7 +489,7 @@ int32_t OH_NativeBuffer_Unreference(OH_NativeBuffer *buffer);
  * @since 9
  * @version 1.0
  */
-void OH_NativeBuffer_GetConfig(OH_NativeBuffer *buffer, OH_NativeBuffer_Config* config);
+void OH_NativeBuffer_GetConfig(OH_NativeBuffer* buffer, OH_NativeBuffer_Config* config);
 
 /**
  * @brief Provide direct cpu access to the OH_NativeBuffer in the process's address space.
@@ -502,7 +502,7 @@ void OH_NativeBuffer_GetConfig(OH_NativeBuffer *buffer, OH_NativeBuffer_Config* 
  * @version 1.0
  */
 
-int32_t OH_NativeBuffer_Map(OH_NativeBuffer *buffer, void **virAddr);
+int32_t OH_NativeBuffer_Map(OH_NativeBuffer* buffer, void** virAddr);
 
 /**
  * @brief Remove direct cpu access ability of the OH_NativeBuffer in the process's address space.
@@ -513,7 +513,7 @@ int32_t OH_NativeBuffer_Map(OH_NativeBuffer *buffer, void **virAddr);
  * @since 9
  * @version 1.0
  */
-int32_t OH_NativeBuffer_Unmap(OH_NativeBuffer *buffer);
+int32_t OH_NativeBuffer_Unmap(OH_NativeBuffer* buffer);
 
 /**
  * @brief Get the systen wide unique sequence number of the OH_NativeBuffer.
@@ -524,7 +524,7 @@ int32_t OH_NativeBuffer_Unmap(OH_NativeBuffer *buffer);
  * @since 9
  * @version 1.0
  */
-uint32_t OH_NativeBuffer_GetSeqNum(OH_NativeBuffer *buffer);
+uint32_t OH_NativeBuffer_GetSeqNum(OH_NativeBuffer* buffer);
 
 /**
  * @brief Provide direct cpu access to the potentially multi-plannar OH_NativeBuffer in the process's address space.
@@ -537,7 +537,7 @@ uint32_t OH_NativeBuffer_GetSeqNum(OH_NativeBuffer *buffer);
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeBuffer_MapPlanes(OH_NativeBuffer *buffer, void **virAddr, OH_NativeBuffer_Planes *outPlanes);
+int32_t OH_NativeBuffer_MapPlanes(OH_NativeBuffer* buffer, void** virAddr, OH_NativeBuffer_Planes* outPlanes);
 
 /**
  * @brief Converts an <b>OHNativeWindowBuffer</b> instance to an <b>OH_NativeBuffer</b>.
@@ -549,7 +549,7 @@ int32_t OH_NativeBuffer_MapPlanes(OH_NativeBuffer *buffer, void **virAddr, OH_Na
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeBuffer_FromNativeWindowBuffer(OHNativeWindowBuffer *nativeWindowBuffer, OH_NativeBuffer **buffer);
+int32_t OH_NativeBuffer_FromNativeWindowBuffer(OHNativeWindowBuffer* nativeWindowBuffer, OH_NativeBuffer** buffer);
 
 /**
  * @brief Set the color space of the OH_NativeBuffer.
@@ -561,7 +561,7 @@ int32_t OH_NativeBuffer_FromNativeWindowBuffer(OHNativeWindowBuffer *nativeWindo
  * @since 11
  * @version 1.0
  */
-int32_t OH_NativeBuffer_SetColorSpace(OH_NativeBuffer *buffer, OH_NativeBuffer_ColorSpace colorSpace);
+int32_t OH_NativeBuffer_SetColorSpace(OH_NativeBuffer* buffer, OH_NativeBuffer_ColorSpace colorSpace);
 
 /**
  * @brief Get the color space of the OH_NativeBuffer.
@@ -575,7 +575,7 @@ int32_t OH_NativeBuffer_SetColorSpace(OH_NativeBuffer *buffer, OH_NativeBuffer_C
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeBuffer_GetColorSpace(OH_NativeBuffer *buffer, OH_NativeBuffer_ColorSpace *colorSpace);
+int32_t OH_NativeBuffer_GetColorSpace(OH_NativeBuffer* buffer, OH_NativeBuffer_ColorSpace* colorSpace);
 
 /**
  * @brief Set the metadata type of the OH_NativeBuffer.
@@ -592,8 +592,8 @@ int32_t OH_NativeBuffer_GetColorSpace(OH_NativeBuffer *buffer, OH_NativeBuffer_C
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeBuffer_SetMetadataValue(OH_NativeBuffer *buffer, OH_NativeBuffer_MetadataKey metadataKey,
-    int32_t size, uint8_t *metadata);
+int32_t OH_NativeBuffer_SetMetadataValue(
+    OH_NativeBuffer* buffer, OH_NativeBuffer_MetadataKey metadataKey, int32_t size, uint8_t* metadata);
 
 /**
  * @brief Set the metadata type of the OH_NativeBuffer.
@@ -610,8 +610,8 @@ int32_t OH_NativeBuffer_SetMetadataValue(OH_NativeBuffer *buffer, OH_NativeBuffe
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeBuffer_GetMetadataValue(OH_NativeBuffer *buffer, OH_NativeBuffer_MetadataKey metadataKey,
-    int32_t *size, uint8_t **metadata);
+int32_t OH_NativeBuffer_GetMetadataValue(
+    OH_NativeBuffer* buffer, OH_NativeBuffer_MetadataKey metadataKey, int32_t* size, uint8_t** metadata);
 #ifdef __cplusplus
 }
 #endif

@@ -49,7 +49,7 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFastCodecAac)
         return true;
     }
 
-    bool CheckTrackInfo(std::vector<OHOS::Media::Format> &audioTrack, AudioRecordSource recordSource)
+    bool CheckTrackInfo(std::vector<OHOS::Media::Format> & audioTrack, AudioRecordSource recordSource)
     {
         int32_t audioSampleRate;
         int32_t audioBitRate;
@@ -74,34 +74,34 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFastCodecAac)
 
     // file name: 44100_2_02.pcm,  44100 - sample rate, 2 - channel count, 02 - file index
     DATA_PROVIDER(pcmSources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 320000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 320000)));
 
     DATA_PROVIDER(pcm_1_Sources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/16000_1_01.pcm"), 16000, 1, 320000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/16000_1_01.pcm"), 16000, 1, 320000)));
 
     DATA_PROVIDER(pcm_2_8000_Sources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/8000_2_01.pcm"), 8000, 2, 320000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/8000_2_01.pcm"), 8000, 2, 320000)));
 
     DATA_PROVIDER(pcm_1_32000_Sources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/32000_1_01.pcm"), 32000, 1, 320000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/32000_1_01.pcm"), 32000, 1, 320000)));
 
     DATA_PROVIDER(pcm_2_96000_Sources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/32000_1_01.pcm"), 96000, 2, 320000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/32000_1_01.pcm"), 96000, 2, 320000)));
 
     DATA_PROVIDER(pcm_2_44100_8000_Sources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 8000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 8000)));
 
     DATA_PROVIDER(pcm_2_44100_16000_Sources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 16000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 16000)));
 
     DATA_PROVIDER(pcm_2_44100_32000_Sources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 32000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 32000)));
 
     DATA_PROVIDER(pcm_2_44100_64000_Sources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 64000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 64000)));
 
     DATA_PROVIDER(pcm_2_44100_112000_Sources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 112000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 112000)));
 
     // The recorder can prepare fd source, start, stop, release
     // @test(data="pcmSources", tags=audio_record_fast)
@@ -476,4 +476,4 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFastCodecAac)
     }
 };
 
-#endif //HISTREAMER_TEST_SINGLE_AUDIO_RECORDER_FAST_CODEC_AAC_H
+#endif // HISTREAMER_TEST_SINGLE_AUDIO_RECORDER_FAST_CODEC_AAC_H

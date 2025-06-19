@@ -31,11 +31,11 @@
 
 using namespace DistributedDB;
 namespace DistributedDBTest {
-int DistributedDBToolsTest::GetCurrentDir(std::string &dir)
+int DistributedDBToolsTest::GetCurrentDir(std::string& dir)
 {
     static const int maxFileLength = 1024;
     dir = "";
-    char buffer[maxFileLength] = {0};
+    char buffer[maxFileLength] = { 0 };
     int length = readlink("/proc/self/exe", buffer, maxFileLength);
     if (length < 0 || length >= maxFileLength) {
         LOGE("read directory err length:%d", length);
@@ -54,14 +54,14 @@ int DistributedDBToolsTest::GetCurrentDir(std::string &dir)
     return E_OK;
 }
 
-void DistributedDBToolsTest::TestDirInit(std::string &dir)
+void DistributedDBToolsTest::TestDirInit(std::string& dir)
 {
     if (GetCurrentDir(dir) != E_OK) {
         dir = "/";
     }
 
     dir.append("testDbDir");
-    DIR *dirTmp = opendir(dir.c_str());
+    DIR* dirTmp = opendir(dir.c_str());
     if (dirTmp == nullptr) {
         if (OS::MakeDBDirectory(dir) != 0) {
             LOGI("MakeDirectory err!");
@@ -73,7 +73,7 @@ void DistributedDBToolsTest::TestDirInit(std::string &dir)
     }
 }
 
-int DistributedDBToolsTest::RemoveTestDbFiles(const std::string &dir)
+int DistributedDBToolsTest::RemoveTestDbFiles(const std::string& dir)
 {
     bool isExisted = OS::CheckPathExistence(dir);
     if (!isExisted) {
@@ -82,8 +82,8 @@ int DistributedDBToolsTest::RemoveTestDbFiles(const std::string &dir)
 
     int nFile = 0;
     std::string dirName;
-    struct dirent *direntPtr = nullptr;
-    DIR *dirPtr = opendir(dir.c_str());
+    struct dirent* direntPtr = nullptr;
+    DIR* dirPtr = opendir(dir.c_str());
     if (dirPtr == nullptr) {
         LOGE("opendir error!");
         return -E_INVALID_PATH;
@@ -115,7 +115,7 @@ int DistributedDBToolsTest::RemoveTestDbFiles(const std::string &dir)
     return 0;
 }
 
-void DistributedDBToolsTest::GetRandomKeyValue(std::vector<uint8_t> &value, uint32_t defaultSize)
+void DistributedDBToolsTest::GetRandomKeyValue(std::vector<uint8_t>& value, uint32_t defaultSize)
 {
     uint32_t randSize = 0;
     if (defaultSize == 0) {
@@ -130,26 +130,27 @@ void DistributedDBToolsTest::GetRandomKeyValue(std::vector<uint8_t> &value, uint
     RAND_bytes(value.data(), randSize);
 }
 
-DBStatus DistributedDBToolsTest::SyncTestWithQuery(KvStoreNbDelegate* delegate,
-    const std::vector<std::string>& devices, SyncMode mode,
-    std::map<std::string, DBStatus>& statuses, const Query &query)
+DBStatus DistributedDBToolsTest::SyncTestWithQuery(KvStoreNbDelegate* delegate, const std::vector<std::string>& devices,
+    SyncMode mode, std::map<std::string, DBStatus>& statuses, const Query& query)
 {
     std::mutex syncLock;
     std::condition_variable syncCondVar;
     statuses.clear();
-    DBStatus callStatus = delegate->Sync(devices, mode,
+    DBStatus callStatus = delegate->Sync(
+        devices, mode,
         [&statuses, &syncLock, &syncCondVar](const std::map<std::string, DBStatus>& statusMap) {
             statuses = statusMap;
             std::unique_lock<std::mutex> innerlock(syncLock);
             syncCondVar.notify_one();
-        }, query, false);
+        },
+        query, false);
     std::unique_lock<std::mutex> lock(syncLock);
     syncCondVar.wait(lock, [callStatus, &statuses]() {
-            if (callStatus != OK) {
-                return true;
-            }
-            return !statuses.empty();
-        });
+        if (callStatus != OK) {
+            return true;
+        }
+        return !statuses.empty();
+    });
     return callStatus;
 }
 
@@ -159,24 +160,25 @@ DBStatus DistributedDBToolsTest::SyncTest(KvStoreNbDelegate* delegate, const std
     std::mutex syncLock;
     std::condition_variable syncCondVar;
     statuses.clear();
-    DBStatus callStatus = delegate->Sync(devices, mode,
-        [&statuses,  &syncLock, &syncCondVar](const std::map<std::string, DBStatus>& statusMap) {
+    DBStatus callStatus = delegate->Sync(
+        devices, mode,
+        [&statuses, &syncLock, &syncCondVar](const std::map<std::string, DBStatus>& statusMap) {
             statuses = statusMap;
             std::unique_lock<std::mutex> innerlock(syncLock);
             syncCondVar.notify_one();
-        }, false);
+        },
+        false);
     std::unique_lock<std::mutex> lock(syncLock);
     syncCondVar.wait(lock, [callStatus, &statuses]() {
-            if (callStatus != OK) {
-                return true;
-            }
-            return !statuses.empty();
-        });
+        if (callStatus != OK) {
+            return true;
+        }
+        return !statuses.empty();
+    });
     return callStatus;
 }
 
-KvStoreObserverTest::KvStoreObserverTest() : callCount_(0), isCleared_(false)
-{}
+KvStoreObserverTest::KvStoreObserverTest() : callCount_(0), isCleared_(false) {}
 
 void KvStoreObserverTest::OnChange(const KvStoreChangedData& data)
 {
@@ -189,9 +191,9 @@ void KvStoreObserverTest::OnChange(const KvStoreChangedData& data)
     LOGD("Onchange() called success!");
 }
 
-sqlite3 *RdbTestUtils::CreateDataBase(const std::string &dbUri)
+sqlite3* RdbTestUtils::CreateDataBase(const std::string& dbUri)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     if (sqlite3_open_v2(dbUri.c_str(), &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr) != SQLITE_OK) {
         if (db != nullptr) {
             (void)sqlite3_close_v2(db);
@@ -201,12 +203,12 @@ sqlite3 *RdbTestUtils::CreateDataBase(const std::string &dbUri)
     return db;
 }
 
-int RdbTestUtils::ExecSql(sqlite3 *db, const std::string &sql)
+int RdbTestUtils::ExecSql(sqlite3* db, const std::string& sql)
 {
     if (db == nullptr || sql.empty()) {
         return -E_INVALID_ARGS;
     }
-    char *errMsg = nullptr;
+    char* errMsg = nullptr;
     int errCode = sqlite3_exec(db, sql.c_str(), nullptr, nullptr, &errMsg);
     if (errCode != SQLITE_OK && errMsg != nullptr) {
         LOGE("Execute sql failed. %d err: %s", errCode, errMsg);
@@ -215,7 +217,7 @@ int RdbTestUtils::ExecSql(sqlite3 *db, const std::string &sql)
     return errCode;
 }
 
-int RdbTestUtils::CreateDeviceTable(sqlite3 *db, const std::string &table, const std::string &device)
+int RdbTestUtils::CreateDeviceTable(sqlite3* db, const std::string& table, const std::string& device)
 {
     std::string deviceTable = DBCommon::GetDistributedTableName(device, table);
     TableInfo baseTbl;
@@ -230,4 +232,4 @@ int RdbTestUtils::CreateDeviceTable(sqlite3 *db, const std::string &table, const
     }
     return 0;
 }
-}
+} // namespace DistributedDBTest

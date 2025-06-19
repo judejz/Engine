@@ -52,8 +52,8 @@ public:
     Status Start() override;
     Status Stop() override;
 
-    Status GetParameter(Tag tag, ValueType &value) override;
-    Status SetParameter(Tag tag, const ValueType &value) override;
+    Status GetParameter(Tag tag, ValueType& value) override;
+    Status SetParameter(Tag tag, const ValueType& value) override;
 
     std::shared_ptr<Allocator> GetAllocator() override;
 
@@ -88,25 +88,25 @@ private:
     Status ResetLocked();
 
     template<typename T>
-    void FindInParameterMapThenAssignLocked(Tag tag, T &assign);
+    void FindInParameterMapThenAssignLocked(Tag tag, T& assign);
 
     Status FillAvFrame(const std::shared_ptr<Buffer>& inputBuffer);
 
-    Status SendBufferLocked(const std::shared_ptr<Buffer> &inputBuffer);
+    Status SendBufferLocked(const std::shared_ptr<Buffer>& inputBuffer);
 
-    Status FillFrameBuffer(const std::shared_ptr<Buffer> &packetBuffer);
+    Status FillFrameBuffer(const std::shared_ptr<Buffer>& packetBuffer);
 
-    Status ReceiveBufferLocked(const std::shared_ptr<Buffer> &packetBuffer);
+    Status ReceiveBufferLocked(const std::shared_ptr<Buffer>& packetBuffer);
 
     void ReceiveBuffer();
 
 #ifdef DUMP_RAW_DATA
-    std::FILE* dumpFd_ {nullptr};
+    std::FILE* dumpFd_ { nullptr };
 #endif
 
-    void NotifyInputBufferDone(const std::shared_ptr<Buffer> &input);
+    void NotifyInputBufferDone(const std::shared_ptr<Buffer>& input);
 
-    void NotifyOutputBufferDone(const std::shared_ptr<Buffer> &output);
+    void NotifyOutputBufferDone(const std::shared_ptr<Buffer>& output);
 
     std::shared_ptr<const AVCodec> avCodec_;
     mutable OSAL::Mutex parameterMutex_ {};
@@ -115,13 +115,13 @@ private:
     std::shared_ptr<AVPacket> cachedPacket_;
     DataCallback* dataCb_ {};
 
-    uint32_t width_ {0};
-    uint32_t height_ {0};
-    uint32_t frameRate_ {0};
+    uint32_t width_ { 0 };
+    uint32_t height_ { 0 };
+    uint32_t frameRate_ { 0 };
     VideoPixelFormat pixelFormat_ {};
 
     mutable OSAL::Mutex avMutex_ {};
-    State state_ {State::CREATED};
+    State state_ { State::CREATED };
     std::shared_ptr<AVCodecContext> avCodecContext_ {};
     OHOS::Media::BlockingQueue<std::shared_ptr<Buffer>> outBufferQ_;
     std::shared_ptr<OSAL::Task> encodeTask_;

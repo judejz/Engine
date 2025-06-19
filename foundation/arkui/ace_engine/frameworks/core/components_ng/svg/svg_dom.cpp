@@ -300,12 +300,10 @@ std::string SvgDom::GetDumpInfo()
     return "";
 }
 
-void SvgDom::DrawImage(
-    RSCanvas& canvas, const ImageFit& imageFit, const Size& layout)
+void SvgDom::DrawImage(RSCanvas& canvas, const ImageFit& imageFit, const Size& layout)
 {
     if (!root_ || !svgContext_) {
-        TAG_LOGW(AceLogTag::ACE_IMAGE, "Svg DrawImage. root:%{public}d svgContext_:%{public}d",
-            !!root_, !!svgContext_);
+        TAG_LOGW(AceLogTag::ACE_IMAGE, "Svg DrawImage. root:%{public}d svgContext_:%{public}d", !!root_, !!svgContext_);
         return;
     }
     root_->SetIsRootNode(true);
@@ -313,8 +311,7 @@ void SvgDom::DrawImage(
     // viewBox scale and imageFit scale
     FitImage(canvas, imageFit, layout);
     FitViewPort(layout);
-    svgContext_->CreateDumpInfo(SvgDumpInfo(svgContext_->GetContentSize(),
-        svgContext_->GetCurrentTimeString()));
+    svgContext_->CreateDumpInfo(SvgDumpInfo(svgContext_->GetContentSize(), svgContext_->GetCurrentTimeString()));
     // draw svg tree
     if (GreatNotEqual(smoothEdge_, 0.0f)) {
         root_->SetSmoothEdge(smoothEdge_);

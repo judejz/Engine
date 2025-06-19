@@ -37,20 +37,20 @@ struct RecvBuff {
 
 class DnsProxyRequestSocket final {
 public:
-    DnsProxyRequestSocket(int32_t sock, std::unique_ptr<AlignedSockAddr> &&clientSock,
-                          std::unique_ptr<RecvBuff> &&recvBuff);
-    DnsProxyRequestSocket(const DnsProxyRequestSocket &) = delete;
-    DnsProxyRequestSocket &operator=(const DnsProxyRequestSocket &) = delete;
-    DnsProxyRequestSocket(DnsProxyRequestSocket &&other) = delete;
-    DnsProxyRequestSocket &operator=(DnsProxyRequestSocket &&other) = delete;
+    DnsProxyRequestSocket(
+        int32_t sock, std::unique_ptr<AlignedSockAddr>&& clientSock, std::unique_ptr<RecvBuff>&& recvBuff);
+    DnsProxyRequestSocket(const DnsProxyRequestSocket&) = delete;
+    DnsProxyRequestSocket& operator=(const DnsProxyRequestSocket&) = delete;
+    DnsProxyRequestSocket(DnsProxyRequestSocket&& other) = delete;
+    DnsProxyRequestSocket& operator=(DnsProxyRequestSocket&& other) = delete;
     [[nodiscard]] int32_t GetSock() const;
     [[nodiscard]] size_t GetIdx() const;
-    [[nodiscard]] AlignedSockAddr &GetAddr();
+    [[nodiscard]] AlignedSockAddr& GetAddr();
     void IncreaseIdx();
     void ResetIdx();
-    epoll_event *GetEventPtr();
-    AlignedSockAddr &GetClientSock();
-    RecvBuff &GetRecvBuff();
+    epoll_event* GetEventPtr();
+    AlignedSockAddr& GetClientSock();
+    RecvBuff& GetRecvBuff();
     void SetLruIterator(std::list<std::map<int32_t, DnsProxyRequestSocket>::iterator>::iterator iterator);
     [[nodiscard]] std::list<std::map<int32_t, DnsProxyRequestSocket>::iterator>::iterator GetLruIterator() const;
     ~DnsProxyRequestSocket();
@@ -59,8 +59,8 @@ public:
 private:
     int32_t sock;
     size_t dnsServerIdx = 0;
-    epoll_event event{};
-    AlignedSockAddr addrParse{};
+    epoll_event event {};
+    AlignedSockAddr addrParse {};
     std::unique_ptr<AlignedSockAddr> clientSock;
     std::unique_ptr<RecvBuff> recvBuff;
     std::list<std::map<int32_t, DnsProxyRequestSocket>::iterator>::iterator lruIterator;

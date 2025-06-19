@@ -34,7 +34,7 @@ public:
     void TearDown(void);
 
 protected:
-    std::shared_ptr<FileSourcePlugin> fileSourcePlugin_{nullptr};
+    std::shared_ptr<FileSourcePlugin> fileSourcePlugin_ { nullptr };
 };
 } // namespace FileSource
 } // namespace Plugins

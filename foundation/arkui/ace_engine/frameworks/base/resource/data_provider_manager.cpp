@@ -101,7 +101,7 @@ int32_t DataProviderManagerStandard::GetDataProviderFile(const std::string& uriS
     return helper_->OpenFile(uriStr, mode);
 }
 
-int32_t DataProviderManagerStandard::ReadMovingPhotoVideo(const std::string &uri)
+int32_t DataProviderManagerStandard::ReadMovingPhotoVideo(const std::string& uri)
 {
     InitHelper();
     std::shared_lock lock(helperMutex_);

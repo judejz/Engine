@@ -36,7 +36,7 @@
     do {                                                                                                 \
         CURLcode result = curl_easy_setopt(handle, opt, data);                                           \
         if (result != CURLE_OK) {                                                                        \
-            const char *err = curl_easy_strerror(result);                                                \
+            const char* err = curl_easy_strerror(result);                                                \
             error_.SetCURLResult(result);                                                                \
             NETSTACK_LOGE("Failed to set option: %{public}s, %{public}s %{public}d", #opt, err, result); \
             return false;                                                                                \
@@ -51,10 +51,10 @@ static const size_t MAX_LIMIT = HttpConstant::MAX_DATA_LIMIT;
 
 std::atomic<uint32_t> HttpClientTask::nextTaskId_(0);
 
-bool CheckFilePath(const std::string &fileName, std::string &realPath)
+bool CheckFilePath(const std::string& fileName, std::string& realPath)
 {
-    char tmpPath[PATH_MAX] = {0};
-    if (!realpath(static_cast<const char *>(fileName.c_str()), tmpPath)) {
+    char tmpPath[PATH_MAX] = { 0 };
+    if (!realpath(static_cast<const char*>(fileName.c_str()), tmpPath)) {
         NETSTACK_LOGE("file name is error");
         return false;
     }
@@ -63,14 +63,9 @@ bool CheckFilePath(const std::string &fileName, std::string &realPath)
     return true;
 }
 
-HttpClientTask::HttpClientTask(const HttpClientRequest &request)
-    : request_(request),
-      type_(DEFAULT),
-      status_(IDLE),
-      taskId_(nextTaskId_++),
-      curlHeaderList_(nullptr),
-      canceled_(false),
-      file_(nullptr)
+HttpClientTask::HttpClientTask(const HttpClientRequest& request)
+    : request_(request), type_(DEFAULT), status_(IDLE), taskId_(nextTaskId_++), curlHeaderList_(nullptr),
+      canceled_(false), file_(nullptr)
 {
     NETSTACK_LOGD("id=%{public}d", taskId_);
 
@@ -86,15 +81,9 @@ HttpClientTask::HttpClientTask(const HttpClientRequest &request)
 #endif
 }
 
-HttpClientTask::HttpClientTask(const HttpClientRequest &request, TaskType type, const std::string &filePath)
-    : request_(request),
-      type_(type),
-      status_(IDLE),
-      taskId_(nextTaskId_++),
-      curlHeaderList_(nullptr),
-      canceled_(false),
-      filePath_(filePath),
-      file_(nullptr)
+HttpClientTask::HttpClientTask(const HttpClientRequest& request, TaskType type, const std::string& filePath)
+    : request_(request), type_(type), status_(IDLE), taskId_(nextTaskId_++), curlHeaderList_(nullptr), canceled_(false),
+      filePath_(filePath), file_(nullptr)
 {
     curlHandle_ = curl_easy_init();
     if (!curlHandle_) {
@@ -142,7 +131,7 @@ uint32_t HttpClientTask::GetHttpVersion(HttpProtocol ptcl) const
     return CURL_HTTP_VERSION_NONE;
 }
 
-void HttpClientTask::GetHttpProxyInfo(std::string &host, int32_t &port, std::string &exclusions, bool &tunnel)
+void HttpClientTask::GetHttpProxyInfo(std::string& host, int32_t& port, std::string& exclusions, bool& tunnel)
 {
     if (request_.GetHttpProxyType() == HttpProxyType::USE_SPECIFIED) {
         HttpProxy proxy = request_.GetHttpProxy();
@@ -160,7 +149,7 @@ void HttpClientTask::GetHttpProxyInfo(std::string &host, int32_t &port, std::str
     }
 }
 
-CURLcode HttpClientTask::SslCtxFunction(CURL *curl, void *sslCtx)
+CURLcode HttpClientTask::SslCtxFunction(CURL* curl, void* sslCtx)
 {
 #ifdef HTTP_MULTIPATH_CERT_ENABLE
     if (sslCtx == nullptr) {
@@ -173,12 +162,12 @@ CURLcode HttpClientTask::SslCtxFunction(CURL *curl, void *sslCtx)
         HttpConstant::USER_CERT_BASE_PATH + std::to_string(getuid() / HttpConstant::UID_TRANSFORM_DIVISOR));
     certs.emplace_back(HttpConstant::HTTP_PREPARE_CA_PATH);
 
-    for (const auto &path : certs) {
+    for (const auto& path : certs) {
         if (path.empty() || access(path.c_str(), F_OK) != 0) {
             NETSTACK_LOGD("certificate directory path is not exist");
             continue;
         }
-        if (!SSL_CTX_load_verify_locations(static_cast<SSL_CTX *>(sslCtx), nullptr, path.c_str())) {
+        if (!SSL_CTX_load_verify_locations(static_cast<SSL_CTX*>(sslCtx), nullptr, path.c_str())) {
             NETSTACK_LOGE("loading certificates from directory error.");
             continue;
         }
@@ -186,19 +175,19 @@ CURLcode HttpClientTask::SslCtxFunction(CURL *curl, void *sslCtx)
 
     if (access(request_.GetCaPath().c_str(), F_OK) != 0) {
         NETSTACK_LOGD("certificate directory path is not exist");
-    } else if (!SSL_CTX_load_verify_locations(static_cast<SSL_CTX *>(sslCtx), request_.GetCaPath().c_str(), nullptr)) {
+    } else if (!SSL_CTX_load_verify_locations(static_cast<SSL_CTX*>(sslCtx), request_.GetCaPath().c_str(), nullptr)) {
         NETSTACK_LOGE("loading certificates from context cert error.");
     }
 #endif // HTTP_MULTIPATH_CERT_ENABLE
     return CURLE_OK;
 }
 
-bool HttpClientTask::SetSSLCertOption(CURL *handle)
+bool HttpClientTask::SetSSLCertOption(CURL* handle)
 {
 #ifndef WINDOWS_PLATFORM
 #ifdef HTTP_MULTIPATH_CERT_ENABLE
-    curl_ssl_ctx_callback sslCtxFunc = [](CURL *curl, void *sslCtx, void *parm) -> CURLcode {
-        HttpClientTask *task = static_cast<HttpClientTask *>(parm);
+    curl_ssl_ctx_callback sslCtxFunc = [](CURL* curl, void* sslCtx, void* parm) -> CURLcode {
+        HttpClientTask* task = static_cast<HttpClientTask*>(parm);
         if (!task) {
             return CURLE_SSL_CERTPROBLEM;
         }
@@ -222,7 +211,7 @@ bool HttpClientTask::SetSSLCertOption(CURL *handle)
     return true;
 }
 
-bool HttpClientTask::SetOtherCurlOption(CURL *handle)
+bool HttpClientTask::SetOtherCurlOption(CURL* handle)
 {
     // set proxy
     std::string host;
@@ -253,7 +242,7 @@ bool HttpClientTask::SetOtherCurlOption(CURL *handle)
     return true;
 }
 
-bool HttpClientTask::SetServerSSLCertOption(CURL *curl)
+bool HttpClientTask::SetServerSSLCertOption(CURL* curl)
 {
     auto hostname = CommonUtils::GetHostnameFromURL(request_.GetURL());
     if (!NetManagerStandard::NetConnClient::GetInstance().IsPinOpenMode(hostname)) {
@@ -269,7 +258,7 @@ bool HttpClientTask::SetServerSSLCertOption(CURL *curl)
     return true;
 }
 
-bool HttpClientTask::SetUploadOptions(CURL *handle)
+bool HttpClientTask::SetUploadOptions(CURL* handle)
 {
     if (filePath_.empty()) {
         NETSTACK_LOGE("HttpClientTask::SetUploadOptions() filePath_ is empty");
@@ -344,7 +333,7 @@ bool HttpClientTask::SetCurlOptions()
         curl_slist_free_all(curlHeaderList_);
         curlHeaderList_ = nullptr;
     }
-    for (const auto &header : request_.GetHeaders()) {
+    for (const auto& header : request_.GetHeaders()) {
         std::string headerStr = header.first + HttpConstant::HTTP_HEADER_SEPARATOR + header.second;
         curlHeaderList_ = curl_slist_append(curlHeaderList_, headerStr.c_str());
     }
@@ -392,7 +381,7 @@ bool HttpClientTask::Start()
 
     request_.SetRequestTime(HttpTime::GetNowTimeGMT());
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     NETSTACK_LOGD("taskId_=%{public}d", taskId_);
     canceled_ = false;
 
@@ -423,7 +412,7 @@ TaskType HttpClientTask::GetType()
     return type_;
 }
 
-const std::string &HttpClientTask::GetFilePath()
+const std::string& HttpClientTask::GetFilePath()
 {
     return filePath_;
 }
@@ -434,39 +423,38 @@ unsigned int HttpClientTask::GetTaskId()
 }
 
 void HttpClientTask::OnSuccess(
-    const std::function<void(const HttpClientRequest &request, const HttpClientResponse &response)> &onSucceeded)
+    const std::function<void(const HttpClientRequest& request, const HttpClientResponse& response)>& onSucceeded)
 {
     onSucceeded_ = onSucceeded;
 }
 
 void HttpClientTask::OnCancel(
-    const std::function<void(const HttpClientRequest &request, const HttpClientResponse &response)> &onCanceled)
+    const std::function<void(const HttpClientRequest& request, const HttpClientResponse& response)>& onCanceled)
 {
     onCanceled_ = onCanceled;
 }
 
-void HttpClientTask::OnFail(
-    const std::function<void(const HttpClientRequest &request, const HttpClientResponse &response,
-                             const HttpClientError &error)> &onFailed)
+void HttpClientTask::OnFail(const std::function<void(
+        const HttpClientRequest& request, const HttpClientResponse& response, const HttpClientError& error)>& onFailed)
 {
     onFailed_ = onFailed;
 }
 
 void HttpClientTask::OnDataReceive(
-    const std::function<void(const HttpClientRequest &request, const uint8_t *data, size_t length)> &onDataReceive)
+    const std::function<void(const HttpClientRequest& request, const uint8_t* data, size_t length)>& onDataReceive)
 {
     onDataReceive_ = onDataReceive;
 }
 
-void HttpClientTask::OnProgress(const std::function<void(const HttpClientRequest &request, u_long dlTotal, u_long dlNow,
-                                                         u_long ulTotal, u_long ulNow)> &onProgress)
+void HttpClientTask::OnProgress(const std::function<void(
+        const HttpClientRequest& request, u_long dlTotal, u_long dlNow, u_long ulTotal, u_long ulNow)>& onProgress)
 {
     onProgress_ = onProgress;
 }
 
-size_t HttpClientTask::DataReceiveCallback(const void *data, size_t size, size_t memBytes, void *userData)
+size_t HttpClientTask::DataReceiveCallback(const void* data, size_t size, size_t memBytes, void* userData)
 {
-    auto task = static_cast<HttpClientTask *>(userData);
+    auto task = static_cast<HttpClientTask*>(userData);
     NETSTACK_LOGD("taskId=%{public}d size=%{public}zu memBytes=%{public}zu", task->taskId_, size, memBytes);
 
     if (task->canceled_) {
@@ -476,7 +464,7 @@ size_t HttpClientTask::DataReceiveCallback(const void *data, size_t size, size_t
 
     if (task->onDataReceive_) {
         HttpClientRequest request = task->request_;
-        task->onDataReceive_(request, static_cast<const uint8_t *>(data), size * memBytes);
+        task->onDataReceive_(request, static_cast<const uint8_t*>(data), size * memBytes);
     }
 
     if (task->response_.GetResult().size() < MAX_LIMIT) {
@@ -486,13 +474,13 @@ size_t HttpClientTask::DataReceiveCallback(const void *data, size_t size, size_t
     return size * memBytes;
 }
 
-int HttpClientTask::ProgressCallback(void *userData, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal,
-                                     curl_off_t ulnow)
+int HttpClientTask::ProgressCallback(
+    void* userData, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal, curl_off_t ulnow)
 {
-    auto task = static_cast<HttpClientTask *>(userData);
+    auto task = static_cast<HttpClientTask*>(userData);
     NETSTACK_LOGD("taskId=%{public}d dltotal=%{public}" CURL_FORMAT_CURL_OFF_T " dlnow=%{public}" CURL_FORMAT_CURL_OFF_T
                   " ultotal=%{public}" CURL_FORMAT_CURL_OFF_T " ulnow=%{public}" CURL_FORMAT_CURL_OFF_T,
-                  task->taskId_, dltotal, dlnow, ultotal, ulnow);
+        task->taskId_, dltotal, dlnow, ultotal, ulnow);
 
     if (task->canceled_) {
         NETSTACK_LOGD("canceled");
@@ -506,9 +494,9 @@ int HttpClientTask::ProgressCallback(void *userData, curl_off_t dltotal, curl_of
     return 0;
 }
 
-size_t HttpClientTask::HeaderReceiveCallback(const void *data, size_t size, size_t memBytes, void *userData)
+size_t HttpClientTask::HeaderReceiveCallback(const void* data, size_t size, size_t memBytes, void* userData)
 {
-    auto task = static_cast<HttpClientTask *>(userData);
+    auto task = static_cast<HttpClientTask*>(userData);
     NETSTACK_LOGD("taskId=%{public}d size=%{public}zu memBytes=%{public}zu", task->taskId_, size, memBytes);
 
     if (size * memBytes > MAX_LIMIT) {
@@ -516,14 +504,14 @@ size_t HttpClientTask::HeaderReceiveCallback(const void *data, size_t size, size
         return 0;
     }
 
-    task->response_.AppendHeader(static_cast<const char *>(data), size * memBytes);
+    task->response_.AppendHeader(static_cast<const char*>(data), size * memBytes);
 
     return size * memBytes;
 }
 
-void HttpClientTask::ProcessCookie(CURL *handle)
+void HttpClientTask::ProcessCookie(CURL* handle)
 {
-    struct curl_slist *cookies = nullptr;
+    struct curl_slist* cookies = nullptr;
     if (handle == nullptr) {
         NETSTACK_LOGE("HttpClientTask::ProcessCookie() handle == nullptr");
         return;
@@ -559,7 +547,7 @@ bool HttpClientTask::ProcessResponseCode()
     return true;
 }
 
-double HttpClientTask::GetTimingFromCurl(CURL *handle, CURLINFO info) const
+double HttpClientTask::GetTimingFromCurl(CURL* handle, CURLINFO info) const
 {
     time_t timing;
     CURLcode result = curl_easy_getinfo(handle, info, &timing);
@@ -570,12 +558,13 @@ double HttpClientTask::GetTimingFromCurl(CURL *handle, CURLINFO info) const
     return Timing::TimeUtils::Microseconds2Milliseconds(timing);
 }
 
-curl_off_t HttpClientTask::GetSizeFromCurl(CURL *handle) const
+curl_off_t HttpClientTask::GetSizeFromCurl(CURL* handle) const
 {
     auto info = CURLINFO_SIZE_DOWNLOAD_T;
     auto method = request_.GetMethod();
     if (((method.empty() || method == HttpConstant::HTTP_METHOD_POST || method == HttpConstant::HTTP_METHOD_PUT) &&
-        !request_.GetBody().empty()) || type_ == TaskType::UPLOAD) {
+            !request_.GetBody().empty()) ||
+        type_ == TaskType::UPLOAD) {
         info = CURLINFO_SIZE_UPLOAD_T;
     }
     curl_off_t size = 0;
@@ -598,7 +587,7 @@ void HttpClientTask::DumpHttpPerformance() const
     auto redirectTime = GetTimingFromCurl(curlHandle_, CURLINFO_REDIRECT_TIME_T);
 
     int64_t responseCode = 0;
-    (void)curl_easy_getinfo(curlHandle_,  CURLINFO_RESPONSE_CODE, &responseCode);
+    (void)curl_easy_getinfo(curlHandle_, CURLINFO_RESPONSE_CODE, &responseCode);
 
     /*
     CURL_HTTP_VERSION_NONE         0
@@ -607,31 +596,28 @@ void HttpClientTask::DumpHttpPerformance() const
     CURL_HTTP_VERSION_2            3
     */
     int64_t httpVer = CURL_HTTP_VERSION_NONE;
-    (void)curl_easy_getinfo(curlHandle_,  CURLINFO_HTTP_VERSION, &httpVer);
+    (void)curl_easy_getinfo(curlHandle_, CURLINFO_HTTP_VERSION, &httpVer);
 
-    NETSTACK_CORE_LOGI(
-        "taskid=%{public}d"
-        ", size:%{public}" CURL_FORMAT_CURL_OFF_T
-        ", dns:%{public}.3f"
-        ", connect:%{public}.3f"
-        ", tls:%{public}.3f"
-        ", firstSend:%{public}.3f"
-        ", firstRecv:%{public}.3f"
-        ", total:%{public}.3f"
-        ", redirect:%{public}.3f"
-        ", errCode:%{public}d"
-        ", RespCode:%{public}s"
-        ", httpVer:%{public}s"
-        ", method:%{public}s",
+    NETSTACK_CORE_LOGI("taskid=%{public}d"
+                       ", size:%{public}" CURL_FORMAT_CURL_OFF_T ", dns:%{public}.3f"
+                       ", connect:%{public}.3f"
+                       ", tls:%{public}.3f"
+                       ", firstSend:%{public}.3f"
+                       ", firstRecv:%{public}.3f"
+                       ", total:%{public}.3f"
+                       ", redirect:%{public}.3f"
+                       ", errCode:%{public}d"
+                       ", RespCode:%{public}s"
+                       ", httpVer:%{public}s"
+                       ", method:%{public}s",
         taskId_, GetSizeFromCurl(curlHandle_), dnsTime, connectTime == 0 ? 0 : connectTime - dnsTime,
         tlsTime == 0 ? 0 : tlsTime - connectTime,
-        firstSendTime == 0 ? 0 : firstSendTime - std::max({dnsTime, connectTime, tlsTime}),
-        firstRecvTime == 0 ? 0 : firstRecvTime - firstSendTime, totalTime, redirectTime,
-        error_.GetErrorCode(), std::to_string(responseCode).c_str(), std::to_string(httpVer).c_str(),
-        request_.GetMethod().c_str());
+        firstSendTime == 0 ? 0 : firstSendTime - std::max({ dnsTime, connectTime, tlsTime }),
+        firstRecvTime == 0 ? 0 : firstRecvTime - firstSendTime, totalTime, redirectTime, error_.GetErrorCode(),
+        std::to_string(responseCode).c_str(), std::to_string(httpVer).c_str(), request_.GetMethod().c_str());
 }
 
-void HttpClientTask::ProcessResponse(CURLMsg *msg)
+void HttpClientTask::ProcessResponse(CURLMsg* msg)
 {
     CURLcode code = msg->data.result;
     NETSTACK_LOGD("taskid=%{public}d code=%{public}d", taskId_, code);
@@ -671,7 +657,7 @@ void HttpClientTask::ProcessResponse(CURLMsg *msg)
 #endif
 }
 
-void HttpClientTask::SetResponse(const HttpClientResponse &response)
+void HttpClientTask::SetResponse(const HttpClientResponse& response)
 {
     response_ = response;
 }

@@ -27,12 +27,12 @@ class MockUIServiceStub : public Ace::UIServiceStub {
 public:
     MockUIServiceStub() = default;
     virtual ~MockUIServiceStub() = default;
-    MOCK_METHOD5(OnPushCallBack, void(const AAFwk::Want& want, const std::string& name,
-        const std::string& jsonPath, const std::string& data, const std::string& extraData));
+    MOCK_METHOD5(OnPushCallBack, void(const AAFwk::Want& want, const std::string& name, const std::string& jsonPath,
+                                     const std::string& data, const std::string& extraData));
     MOCK_METHOD3(OnRequestCallBack, void(const AAFwk::Want& want, const std::string& name, const std::string& data));
-    MOCK_METHOD4(OnReturnRequest, void(const AAFwk::Want& want, const std::string& source,
-        const std::string& data,  const std::string& extraData));
+    MOCK_METHOD4(OnReturnRequest, void(const AAFwk::Want& want, const std::string& source, const std::string& data,
+                                      const std::string& extraData));
 };
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS
 #endif /* MOCK_DATA_ABILITY_OBSERVER_STUB_H */

@@ -22,10 +22,10 @@
 namespace OHOS {
 namespace Media {
 class AudioHapticSoundLowLatencyImpl : public AudioHapticSound,
-    public std::enable_shared_from_this<AudioHapticSoundLowLatencyImpl> {
+                                       public std::enable_shared_from_this<AudioHapticSoundLowLatencyImpl> {
 public:
-    AudioHapticSoundLowLatencyImpl(const std::string &audioUri, const bool &muteAudio,
-        const AudioStandard::StreamUsage &streamUsage);
+    AudioHapticSoundLowLatencyImpl(
+        const std::string& audioUri, const bool& muteAudio, const AudioStandard::StreamUsage& streamUsage);
     ~AudioHapticSoundLowLatencyImpl();
 
     // AudioHapticSound override
@@ -36,7 +36,7 @@ public:
     int32_t SetVolume(float volume) override;
     int32_t SetLoop(bool loop) override;
     int32_t GetAudioCurrentTime() override;
-    int32_t SetAudioHapticSoundCallback(const std::shared_ptr<AudioHapticSoundCallback> &callback) override;
+    int32_t SetAudioHapticSoundCallback(const std::shared_ptr<AudioHapticSoundCallback>& callback) override;
 
     void NotifyPreparedEvent();
     void NotifyErrorEvent(int32_t errorCode);
@@ -92,7 +92,8 @@ public:
     explicit AHSoundFirstFrameCallback(std::shared_ptr<AudioHapticSoundLowLatencyImpl> soundLowLatencyImpl);
     virtual ~AHSoundFirstFrameCallback() = default;
 
-    void OnFirstAudioFrameWritingCallback(uint64_t &latency) override;
+    void OnFirstAudioFrameWritingCallback(uint64_t& latency) override;
+
 private:
     std::weak_ptr<AudioHapticSoundLowLatencyImpl> soundLowLatencyImpl_;
 };

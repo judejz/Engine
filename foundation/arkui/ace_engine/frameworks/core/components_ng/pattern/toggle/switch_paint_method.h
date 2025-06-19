@@ -67,8 +67,8 @@ public:
         auto switchTheme = pipeline->GetTheme<SwitchTheme>();
         auto horizontalPadding = switchTheme->GetHotZoneHorizontalPadding().ConvertToPx();
         auto verticalPadding = switchTheme->GetHotZoneVerticalPadding().ConvertToPx();
-        auto actualGap = radiusGap_.ConvertToPx() * size.Height() /
-                        (switchTheme->GetHeight().ConvertToPx() - verticalPadding * 2);
+        auto actualGap =
+            radiusGap_.ConvertToPx() * size.Height() / (switchTheme->GetHeight().ConvertToPx() - verticalPadding * 2);
         auto horizontalIncrement = 0.0;
         auto verticalIncrement = 0.0;
         auto actualPointRadius = pointRadius == SWITCH_ERROR_RADIUS ? size.Height() / NUM_TWO - actualGap : pointRadius;

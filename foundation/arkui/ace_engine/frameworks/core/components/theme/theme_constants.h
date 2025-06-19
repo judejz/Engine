@@ -179,7 +179,7 @@ public:
      * @param[in] key Target key.
      * @return uint32_t value corresponding to the name.
      */
-    uint32_t GetSymbolByName(const char *name) const;
+    uint32_t GetSymbolByName(const char* name) const;
 
     /*
      * Get int array value from platform constants.
@@ -358,8 +358,7 @@ public:
         auto patternStyle = currentThemeStyle_->GetAttr<RefPtr<ThemeStyle>>(patternName, nullptr);
         if (!patternStyle && resAdapter_) {
             patternStyle = resAdapter_->GetPatternByName(patternName);
-            ResValueWrapper value = { .type = ThemeConstantsType::PATTERN,
-                .value = patternStyle };
+            ResValueWrapper value = { .type = ThemeConstantsType::PATTERN, .value = patternStyle };
             currentThemeStyle_->SetAttr(patternName, value);
         }
         return patternStyle;

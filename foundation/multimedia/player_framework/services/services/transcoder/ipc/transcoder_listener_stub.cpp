@@ -18,7 +18,7 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "TransCoderListenerStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "TransCoderListenerStub" };
 }
 
 namespace OHOS {
@@ -33,12 +33,12 @@ TransCoderListenerStub::~TransCoderListenerStub()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int TransCoderListenerStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int TransCoderListenerStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     auto remoteDescriptor = data.ReadInterfaceToken();
-    CHECK_AND_RETURN_RET_LOG(TransCoderListenerStub::GetDescriptor() == remoteDescriptor, MSERR_INVALID_OPERATION,
-        "Invalid descriptor");
+    CHECK_AND_RETURN_RET_LOG(
+        TransCoderListenerStub::GetDescriptor() == remoteDescriptor, MSERR_INVALID_OPERATION, "Invalid descriptor");
 
     switch (code) {
         case TransCoderListenerMsg::ON_ERROR: {
@@ -60,7 +60,7 @@ int TransCoderListenerStub::OnRemoteRequest(uint32_t code, MessageParcel &data, 
     }
 }
 
-void TransCoderListenerStub::OnError(int32_t errorCode, const std::string &errorMsg)
+void TransCoderListenerStub::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     if (callback_ != nullptr) {
         callback_->OnError(errorCode, errorMsg);
@@ -77,12 +77,12 @@ void TransCoderListenerStub::OnInfo(int32_t type, int32_t extra)
     callback_->OnInfo(type, extra);
 }
 
-void TransCoderListenerStub::SetTransCoderCallback(const std::shared_ptr<TransCoderCallback> &callback)
+void TransCoderListenerStub::SetTransCoderCallback(const std::shared_ptr<TransCoderCallback>& callback)
 {
     callback_ = callback;
 }
 
-void TransCoderListenerStub::SetMonitor(const std::weak_ptr<MonitorClientObject> &monitor)
+void TransCoderListenerStub::SetMonitor(const std::weak_ptr<MonitorClientObject>& monitor)
 {
     MEDIA_LOGI("SetMonitor");
     monitor_ = monitor;

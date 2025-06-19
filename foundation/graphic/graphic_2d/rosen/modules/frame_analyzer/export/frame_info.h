@@ -73,26 +73,26 @@ enum class FrameEventType : int32_t {
  */
 static const std::map<FrameEventType, uint32_t> frameEventColorMap = {
     // FrameEventType::HandleInputStart
-    {FrameEventType::AnimateStart,     0x0000cc00}, // mid green
-    {FrameEventType::BuildStart,       0x0000ffff}, // cyan
+    { FrameEventType::AnimateStart, 0x0000cc00 }, // mid green
+    { FrameEventType::BuildStart, 0x0000ffff },   // cyan
     // FrameEventType::UploadStart
-    {FrameEventType::LayoutStart,      0x0000ff00}, // green
-    {FrameEventType::DrawStart,        0x000000ff}, // blue
-    {FrameEventType::WaitVsyncStart,   0x00006600}, // old green
-    {FrameEventType::ReleaseStart,     0x00ffff00}, // yellow
-    {FrameEventType::FlushStart,       0x00ff0000}, // red
+    { FrameEventType::LayoutStart, 0x0000ff00 },    // green
+    { FrameEventType::DrawStart, 0x000000ff },      // blue
+    { FrameEventType::WaitVsyncStart, 0x00006600 }, // old green
+    { FrameEventType::ReleaseStart, 0x00ffff00 },   // yellow
+    { FrameEventType::FlushStart, 0x00ff0000 },     // red
 };
 
 static const std::map<FrameEventType, std::string> frameEventTypeStringMap = {
-    {FrameEventType::HandleInputStart, "HandleInput"},
-    {FrameEventType::AnimateStart,     "Animate"},
-    {FrameEventType::BuildStart,       "Build"},
-    {FrameEventType::UploadStart,      "Upload"},
-    {FrameEventType::LayoutStart,      "Layout"},
-    {FrameEventType::DrawStart,        "Draw"},
-    {FrameEventType::WaitVsyncStart,   "WaitVsync"},
-    {FrameEventType::ReleaseStart,     "Release"},
-    {FrameEventType::FlushStart,       "Flush"},
+    { FrameEventType::HandleInputStart, "HandleInput" },
+    { FrameEventType::AnimateStart, "Animate" },
+    { FrameEventType::BuildStart, "Build" },
+    { FrameEventType::UploadStart, "Upload" },
+    { FrameEventType::LayoutStart, "Layout" },
+    { FrameEventType::DrawStart, "Draw" },
+    { FrameEventType::WaitVsyncStart, "WaitVsync" },
+    { FrameEventType::ReleaseStart, "Release" },
+    { FrameEventType::FlushStart, "Flush" },
 };
 
 static inline bool IsStartFrameEventType(int index)
@@ -105,7 +105,7 @@ static inline std::string GetAsyncNameByFrameEventType(int index)
 {
     // 0x2 for get event id
     return std::string("Frame.") + std::to_string(index / 0x2) + "." +
-        frameEventTypeStringMap.at(static_cast<FrameEventType>(index &~ 1));
+           frameEventTypeStringMap.at(static_cast<FrameEventType>(index & ~1));
 }
 
 static inline std::string GetNameByFrameEventType(FrameEventType type)
@@ -132,11 +132,11 @@ struct FrameInfo {
 
 static constexpr int32_t frameQueueMaxSize = 60;
 static constexpr double frameTotalMs = 160;
-static constexpr const char *switchRenderingText = "debug.graphic.frame";
-static constexpr const char *switchRenderingPaintText = "paint";
-static constexpr const char *switchRenderingSaverText = "saver";
-static constexpr const char *switchRenderingDisableText = "disable";
-static constexpr const char *saveDirectory = "/data/frame_render";
+static constexpr const char* switchRenderingText = "debug.graphic.frame";
+static constexpr const char* switchRenderingPaintText = "paint";
+static constexpr const char* switchRenderingSaverText = "saver";
+static constexpr const char* switchRenderingDisableText = "disable";
+static constexpr const char* saveDirectory = "/data/frame_render";
 
 using FrameInfoQueue = RingQueue<struct FrameInfo, frameQueueMaxSize>;
 } // namespace Rosen

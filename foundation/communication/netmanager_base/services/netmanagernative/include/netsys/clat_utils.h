@@ -70,20 +70,20 @@ typedef struct {
 
 typedef iovec ClatdPacket[CLATD_MAX];
 
-void FreeTunV4Addr(const std::string &v4AddrStr);
-int32_t SelectIpv4Address(const std::string &initV4AddrStr, int prefixLen, std::string &v4AddrStr);
-int32_t GenerateIpv6Address(const std::string &v6IfaceStr, const std::string &v4AddrStr, const std::string &prefix64Str,
-                            uint32_t mark, std::string &v6AddrStr);
-uint16_t CalChecksum(const void *data, int len);
-uint32_t AddChecksum(uint32_t sum, const void *data, int len);
+void FreeTunV4Addr(const std::string& v4AddrStr);
+int32_t SelectIpv4Address(const std::string& initV4AddrStr, int prefixLen, std::string& v4AddrStr);
+int32_t GenerateIpv6Address(const std::string& v6IfaceStr, const std::string& v4AddrStr, const std::string& prefix64Str,
+    uint32_t mark, std::string& v6AddrStr);
+uint16_t CalChecksum(const void* data, int len);
+uint32_t AddChecksum(uint32_t sum, const void* data, int len);
 uint16_t Checksum32To16(uint32_t sum32);
 uint16_t AdjustChecksum(uint16_t oldSum16, uint32_t oldSumHdr, uint32_t newSumHdr);
-int32_t CreateTunInterface(const std::string &tunIface, int &fd);
-int32_t OpenPacketSocket(int &readSock6);
-int32_t OpenRawSocket6(const uint32_t mark, int &writeSock6);
-int32_t ConfigureWriteSocket(const int sockFd, const std::string &v6Iface);
-int32_t ConfigureReadSocket(const int sockFd, const std::string &addrStr, int ifIndex);
-int32_t SetTunInterfaceAddress(const std::string &ifName, const std::string &tunAddr, int32_t prefix);
+int32_t CreateTunInterface(const std::string& tunIface, int& fd);
+int32_t OpenPacketSocket(int& readSock6);
+int32_t OpenRawSocket6(const uint32_t mark, int& writeSock6);
+int32_t ConfigureWriteSocket(const int sockFd, const std::string& v6Iface);
+int32_t ConfigureReadSocket(const int sockFd, const std::string& addrStr, int ifIndex);
+int32_t SetTunInterfaceAddress(const std::string& ifName, const std::string& tunAddr, int32_t prefix);
 
 } // namespace nmd
 } // namespace OHOS

@@ -61,15 +61,15 @@ void RenderContextSample::Run()
     runner->Run();
 }
 
-void RenderContextSample::OnScreenPlug(std::shared_ptr<HdiOutput> &output, bool connected, void* data)
+void RenderContextSample::OnScreenPlug(std::shared_ptr<HdiOutput>& output, bool connected, void* data)
 {
     std::cout << "enter OnScreenPlug, connected is " << connected << std::endl;
-    auto* thisPtr = static_cast<RenderContextSample *>(data);
+    auto* thisPtr = static_cast<RenderContextSample*>(data);
     thisPtr->OnHotPlugEvent(output, connected);
 }
 
 void RenderContextSample::OnPrepareCompleted(
-    sptr<Surface> &surface, const struct PrepareCompleteParam &param, void* data)
+    sptr<Surface>& surface, const struct PrepareCompleteParam& param, void* data)
 {
     if (!param.needFlushFramebuffer) {
         return;
@@ -84,7 +84,7 @@ void RenderContextSample::OnPrepareCompleted(
     }
 
     std::cout << "OnPrepareCompleted param.layer size is " << (int)param.layers.size() << std::endl;
-    auto* thisPtr = static_cast<RenderContextSample *>(data);
+    auto* thisPtr = static_cast<RenderContextSample*>(data);
     thisPtr->DoPrepareCompleted(surface, param);
 }
 
@@ -111,20 +111,18 @@ void RenderContextSample::Init()
     Sync(0, nullptr);
 }
 
-void RenderContextSample::Sync(int64_t, void *data)
+void RenderContextSample::Sync(int64_t, void* data)
 {
     struct OHOS::FrameCallback cb = {
         .frequency_ = freq_,
         .timestamp_ = 0,
         .userdata_ = data,
-        .callback_ = [this, data]() {
-            this->Sync(SYNC_FUNC_ARG, data);
-        },
+        .callback_ = [this, data]() { this->Sync(SYNC_FUNC_ARG, data); },
     };
 
     OHOS::VsyncError ret = OHOS::VsyncHelper::Current()->RequestFrameCallback(cb);
     if (ret) {
-        std::cout << "RequestFrameCallback inner " <<  ret << std::endl;
+        std::cout << "RequestFrameCallback inner " << ret << std::endl;
     }
 
     if (!ready_) {
@@ -141,7 +139,7 @@ void RenderContextSample::CreateBackGroundSurface()
     backGroundCSurface->SetDefaultUsage(BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA);
 
     sptr<IBufferProducer> producer = backGroundCSurface->GetProducer();
-    backGroundPSurface= Surface::CreateSurfaceAsProducer(producer);
+    backGroundPSurface = Surface::CreateSurfaceAsProducer(producer);
     backGroundCSurface->RegisterConsumerListener(this);
 
     prevBufferMap_[backGroundCSurface->GetUniqueId()] = nullptr;
@@ -155,16 +153,14 @@ void RenderContextSample::CreateDrawingSurface()
     drawingCSurface->SetDefaultUsage(BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA);
 
     sptr<IBufferProducer> producer = drawingCSurface->GetProducer();
-    drawingPSurface= Surface::CreateSurfaceAsProducer(producer);
+    drawingPSurface = Surface::CreateSurfaceAsProducer(producer);
     drawingCSurface->RegisterConsumerListener(this);
 
     prevBufferMap_[drawingCSurface->GetUniqueId()] = nullptr;
     prevFenceMap_[drawingCSurface->GetUniqueId()] = SyncFence::INVALID_FENCE;
 }
 
-void RenderContextSample::OnBufferAvailable()
-{
-}
+void RenderContextSample::OnBufferAvailable() {}
 
 SurfaceError RenderContextSample::ProduceBackGroundBuffer(uint32_t width, uint32_t height)
 {
@@ -192,13 +188,13 @@ SurfaceError RenderContextSample::ProduceBackGroundBuffer(uint32_t width, uint32
         return SURFACE_ERROR_NULLPTR;
     }
 
-    void* addr = static_cast<uint8_t *>(buffer->GetVirAddr());
+    void* addr = static_cast<uint8_t*>(buffer->GetVirAddr());
     static uint32_t value = 0xffffffff;
 
-    uint32_t *pixel = static_cast<uint32_t*>(addr);
+    uint32_t* pixel = static_cast<uint32_t*>(addr);
 
     for (uint32_t x = 0; x < width; x++) {
-        for (uint32_t y = 0;  y < height; y++) {
+        for (uint32_t y = 0; y < height; y++) {
             *pixel++ = value;
         }
     }
@@ -258,12 +254,12 @@ SurfaceError RenderContextSample::ProduceDrawingBuffer(uint32_t width, uint32_t 
     return SURFACE_ERROR_OK;
 }
 
-bool RenderContextSample::DrawBackgroundLayer(std::shared_ptr<HdiLayerInfo> &layer)
+bool RenderContextSample::DrawBackgroundLayer(std::shared_ptr<HdiLayerInfo>& layer)
 {
     int32_t zorder = 0;
     GraphicIRect dstRect;
 
-    dstRect.x = 0;  // Absolute coordinates, with offset
+    dstRect.x = 0; // Absolute coordinates, with offset
     dstRect.y = 0;
     dstRect.w = BACKGROUND_WIDTH;
     dstRect.h = BACKGROUND_HEIGHT;
@@ -274,12 +270,12 @@ bool RenderContextSample::DrawBackgroundLayer(std::shared_ptr<HdiLayerInfo> &lay
     return true;
 }
 
-bool RenderContextSample::DrawDrawingLayer(std::shared_ptr<HdiLayerInfo> &layer)
+bool RenderContextSample::DrawDrawingLayer(std::shared_ptr<HdiLayerInfo>& layer)
 {
     int32_t zorder = 1;
     GraphicIRect dstRect;
 
-    dstRect.x = 0;  // Absolute coordinates, with offset
+    dstRect.x = 0; // Absolute coordinates, with offset
     dstRect.y = 0;
 
     dstRect.w = DRAWING_WIDTH;
@@ -335,8 +331,8 @@ void RenderContextSample::Draw()
     } while (false);
 }
 
-bool RenderContextSample::FillDrawingLayer(std::shared_ptr<HdiLayerInfo> &showLayer, uint32_t index,
-    uint32_t zorder, GraphicIRect &dstRect)
+bool RenderContextSample::FillDrawingLayer(
+    std::shared_ptr<HdiLayerInfo>& showLayer, uint32_t index, uint32_t zorder, GraphicIRect& dstRect)
 {
     if (ProduceDrawingBuffer(drawingWidth, drawingHeight) != SURFACE_ERROR_OK) {
         std::cout << "FillDrawingLayer produce cBuffer failed" << std::endl;
@@ -385,8 +381,8 @@ bool RenderContextSample::FillDrawingLayer(std::shared_ptr<HdiLayerInfo> &showLa
     return true;
 }
 
-bool RenderContextSample::FillBackGroundLayer(std::shared_ptr<HdiLayerInfo> &showLayer,
-                                              uint32_t zorder, GraphicIRect &dstRect)
+bool RenderContextSample::FillBackGroundLayer(
+    std::shared_ptr<HdiLayerInfo>& showLayer, uint32_t zorder, GraphicIRect& dstRect)
 {
     if (ProduceBackGroundBuffer(dstRect.w, dstRect.h) != SURFACE_ERROR_OK) {
         std::cout << "Produce background cBuffer failed" << std::endl;
@@ -464,7 +460,7 @@ void RenderContextSample::CreatePhysicalScreen()
     ready_ = true;
 }
 
-void RenderContextSample::OnHotPlugEvent(const std::shared_ptr<HdiOutput> &output, bool connected)
+void RenderContextSample::OnHotPlugEvent(const std::shared_ptr<HdiOutput>& output, bool connected)
 {
     /*
      * Currently, IPC communication cannot be nested. Therefore, Vblank registration can be
@@ -485,7 +481,7 @@ void RenderContextSample::OnHotPlugEvent(const std::shared_ptr<HdiOutput> &outpu
     }
 }
 
-void RenderContextSample::DoPrepareCompleted(sptr<Surface> surface, const struct PrepareCompleteParam &param)
+void RenderContextSample::DoPrepareCompleted(sptr<Surface> surface, const struct PrepareCompleteParam& param)
 {
     BufferRequestConfig requestConfig = {
         .width = display_w,  // need display width
@@ -517,18 +513,16 @@ void RenderContextSample::DoPrepareCompleted(sptr<Surface> surface, const struct
         std::cout << "memset_s failed" << std::endl;
     }
 
-    BufferFlushConfig flushConfig = {
-        .damage = {
-            .w = display_w,
-            .h = display_h,
-        }
-    };
+    BufferFlushConfig flushConfig = { .damage = {
+                                          .w = display_w,
+                                          .h = display_h,
+                                      } };
 
     /*
      * if use GPU produce data, flush with gpu fence
      */
     ret2 = surface->FlushBuffer(fbBuffer, -1, flushConfig);
     if (ret2 != 0) {
-        std::cout << "DoPrepareCompleted FlushBuffer failed"<< std::endl;
+        std::cout << "DoPrepareCompleted FlushBuffer failed" << std::endl;
     }
 }

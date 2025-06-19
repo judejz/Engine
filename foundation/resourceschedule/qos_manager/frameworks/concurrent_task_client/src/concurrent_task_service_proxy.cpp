@@ -70,9 +70,8 @@ void ConcurrentTaskServiceProxy::QueryInterval(int queryItem, IntervalReply& que
     queryRs.paramB = -1;
     queryRs.bundleName = "";
 
-    if (!reply.ReadInt32(queryRs.rtgId) || !reply.ReadInt32(queryRs.tid)
-        || !reply.ReadInt32(queryRs.paramA) || !reply.ReadInt32(queryRs.paramB)
-        || !reply.ReadString(queryRs.bundleName)) {
+    if (!reply.ReadInt32(queryRs.rtgId) || !reply.ReadInt32(queryRs.tid) || !reply.ReadInt32(queryRs.paramA) ||
+        !reply.ReadInt32(queryRs.paramB) || !reply.ReadString(queryRs.bundleName)) {
         CONCUR_LOGE("Read info failed in QueryInterval Proxy");
         return;
     }

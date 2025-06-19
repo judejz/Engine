@@ -22,12 +22,12 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-NetPolicyServiceProxy::NetPolicyServiceProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<INetPolicyService>(impl) {}
+NetPolicyServiceProxy::NetPolicyServiceProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<INetPolicyService>(impl) {}
 
 NetPolicyServiceProxy::~NetPolicyServiceProxy() = default;
 
-int32_t NetPolicyServiceProxy::SendRequest(sptr<IRemoteObject> &remote, uint32_t code, MessageParcel &data,
-                                           MessageParcel &reply, MessageOption &option)
+int32_t NetPolicyServiceProxy::SendRequest(
+    sptr<IRemoteObject>& remote, uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     if (remote == nullptr) {
         NETMGR_LOG_E("Remote is null");
@@ -70,11 +70,11 @@ int32_t NetPolicyServiceProxy::SetPolicyByUid(uint32_t uid, uint32_t policy)
 
     MessageParcel reply;
     MessageOption option;
-    return SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_POLICY_BY_UID), data, reply,
-                       option);
+    return SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_POLICY_BY_UID), data, reply, option);
 }
 
-int32_t NetPolicyServiceProxy::GetPolicyByUid(uint32_t uid, uint32_t &policy)
+int32_t NetPolicyServiceProxy::GetPolicyByUid(uint32_t uid, uint32_t& policy)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -110,7 +110,7 @@ int32_t NetPolicyServiceProxy::GetPolicyByUid(uint32_t uid, uint32_t &policy)
     return retCode;
 }
 
-int32_t NetPolicyServiceProxy::GetUidsByPolicy(uint32_t policy, std::vector<uint32_t> &uids)
+int32_t NetPolicyServiceProxy::GetUidsByPolicy(uint32_t policy, std::vector<uint32_t>& uids)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -131,8 +131,8 @@ int32_t NetPolicyServiceProxy::GetUidsByPolicy(uint32_t policy, std::vector<uint
 
     MessageParcel reply;
     MessageOption option;
-    int32_t retCode = SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_UIDS_BY_POLICY), data,
-                                  reply, option);
+    int32_t retCode = SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_UIDS_BY_POLICY), data, reply, option);
     if (retCode != 0) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", retCode);
         return retCode;
@@ -145,7 +145,7 @@ int32_t NetPolicyServiceProxy::GetUidsByPolicy(uint32_t policy, std::vector<uint
     return retCode;
 }
 
-int32_t NetPolicyServiceProxy::IsUidNetAllowed(uint32_t uid, bool metered, bool &isAllowed)
+int32_t NetPolicyServiceProxy::IsUidNetAllowed(uint32_t uid, bool metered, bool& isAllowed)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -171,8 +171,8 @@ int32_t NetPolicyServiceProxy::IsUidNetAllowed(uint32_t uid, bool metered, bool 
 
     MessageParcel reply;
     MessageOption option;
-    int32_t retCode = SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_IS_NET_ALLOWED_BY_METERED),
-                                  data, reply, option);
+    int32_t retCode = SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_IS_NET_ALLOWED_BY_METERED), data, reply, option);
     if (retCode != 0) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", retCode);
         return retCode;
@@ -185,7 +185,7 @@ int32_t NetPolicyServiceProxy::IsUidNetAllowed(uint32_t uid, bool metered, bool 
     return retCode;
 }
 
-int32_t NetPolicyServiceProxy::IsUidNetAllowed(uint32_t uid, const std::string &ifaceName, bool &isAllowed)
+int32_t NetPolicyServiceProxy::IsUidNetAllowed(uint32_t uid, const std::string& ifaceName, bool& isAllowed)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -211,8 +211,8 @@ int32_t NetPolicyServiceProxy::IsUidNetAllowed(uint32_t uid, const std::string &
 
     MessageParcel reply;
     MessageOption option;
-    int32_t retCode = SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_IS_NET_ALLOWED_BY_IFACE),
-                                  data, reply, option);
+    int32_t retCode = SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_IS_NET_ALLOWED_BY_IFACE), data, reply, option);
     if (retCode != 0) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", retCode);
         return retCode;
@@ -225,7 +225,7 @@ int32_t NetPolicyServiceProxy::IsUidNetAllowed(uint32_t uid, const std::string &
     return retCode;
 }
 
-int32_t NetPolicyServiceProxy::RegisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback)
+int32_t NetPolicyServiceProxy::RegisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback)
 {
     if (callback == nullptr) {
         NETMGR_LOG_E("The parameter of callback is nullptr");
@@ -248,10 +248,10 @@ int32_t NetPolicyServiceProxy::RegisterNetPolicyCallback(const sptr<INetPolicyCa
     MessageOption option;
     MessageParcel replyParcel;
     return SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_REGISTER_NET_POLICY_CALLBACK),
-                       dataParcel, replyParcel, option);
+        dataParcel, replyParcel, option);
 }
 
-int32_t NetPolicyServiceProxy::UnregisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback)
+int32_t NetPolicyServiceProxy::UnregisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback)
 {
     if (callback == nullptr) {
         NETMGR_LOG_E("The parameter of callback is nullptr");
@@ -274,10 +274,10 @@ int32_t NetPolicyServiceProxy::UnregisterNetPolicyCallback(const sptr<INetPolicy
     MessageOption option;
     MessageParcel replyParcel;
     return SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_UNREGISTER_NET_POLICY_CALLBACK),
-                       dataParcel, replyParcel, option);
+        dataParcel, replyParcel, option);
 }
 
-int32_t NetPolicyServiceProxy::SetNetQuotaPolicies(const std::vector<NetQuotaPolicy> &quotaPolicies)
+int32_t NetPolicyServiceProxy::SetNetQuotaPolicies(const std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     MessageParcel data;
     if (quotaPolicies.empty()) {
@@ -303,11 +303,11 @@ int32_t NetPolicyServiceProxy::SetNetQuotaPolicies(const std::vector<NetQuotaPol
 
     MessageParcel reply;
     MessageOption option;
-    return SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_NET_QUOTA_POLICIES), data, reply,
-                       option);
+    return SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_NET_QUOTA_POLICIES), data, reply, option);
 }
 
-int32_t NetPolicyServiceProxy::GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &quotaPolicies)
+int32_t NetPolicyServiceProxy::GetNetQuotaPolicies(std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -323,8 +323,8 @@ int32_t NetPolicyServiceProxy::GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &
 
     MessageParcel reply;
     MessageOption option;
-    int32_t retCode = SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_NET_QUOTA_POLICIES),
-                                  data, reply, option);
+    int32_t retCode = SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_NET_QUOTA_POLICIES), data, reply, option);
     if (retCode != 0) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", retCode);
         return retCode;
@@ -337,7 +337,7 @@ int32_t NetPolicyServiceProxy::GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &
     return retCode;
 }
 
-int32_t NetPolicyServiceProxy::ResetPolicies(const std::string &simId)
+int32_t NetPolicyServiceProxy::ResetPolicies(const std::string& simId)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -382,11 +382,11 @@ int32_t NetPolicyServiceProxy::SetBackgroundPolicy(bool isBackgroundPolicyAllow)
 
     MessageParcel reply;
     MessageOption option;
-    return SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_BACKGROUND_POLICY), data, reply,
-                       option);
+    return SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_BACKGROUND_POLICY), data, reply, option);
 }
 
-int32_t NetPolicyServiceProxy::GetBackgroundPolicy(bool &backgroundPolicy)
+int32_t NetPolicyServiceProxy::GetBackgroundPolicy(bool& backgroundPolicy)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -402,8 +402,8 @@ int32_t NetPolicyServiceProxy::GetBackgroundPolicy(bool &backgroundPolicy)
 
     MessageParcel reply;
     MessageOption option;
-    int32_t retCode = SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_BACKGROUND_POLICY),
-                                  data, reply, option);
+    int32_t retCode = SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_BACKGROUND_POLICY), data, reply, option);
     if (retCode != 0) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", retCode);
         return retCode;
@@ -416,7 +416,7 @@ int32_t NetPolicyServiceProxy::GetBackgroundPolicy(bool &backgroundPolicy)
     return retCode;
 }
 
-int32_t NetPolicyServiceProxy::GetBackgroundPolicyByUid(uint32_t uid, uint32_t &backgroundPolicyOfUid)
+int32_t NetPolicyServiceProxy::GetBackgroundPolicyByUid(uint32_t uid, uint32_t& backgroundPolicyOfUid)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -451,7 +451,7 @@ int32_t NetPolicyServiceProxy::GetBackgroundPolicyByUid(uint32_t uid, uint32_t &
     return retCode;
 }
 
-int32_t NetPolicyServiceProxy::UpdateRemindPolicy(int32_t netType, const std::string &simId, uint32_t remindType)
+int32_t NetPolicyServiceProxy::UpdateRemindPolicy(int32_t netType, const std::string& simId, uint32_t remindType)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -482,11 +482,11 @@ int32_t NetPolicyServiceProxy::UpdateRemindPolicy(int32_t netType, const std::st
 
     MessageParcel reply;
     MessageOption option;
-    return SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_UPDATE_REMIND_POLICY), data, reply,
-                       option);
+    return SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_UPDATE_REMIND_POLICY), data, reply, option);
 }
 
-int32_t NetPolicyServiceProxy::SetDeviceIdleTrustlist(const std::vector<uint32_t> &uids, bool isAllowed)
+int32_t NetPolicyServiceProxy::SetDeviceIdleTrustlist(const std::vector<uint32_t>& uids, bool isAllowed)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -511,11 +511,11 @@ int32_t NetPolicyServiceProxy::SetDeviceIdleTrustlist(const std::vector<uint32_t
 
     MessageParcel reply;
     MessageOption option;
-    return SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_IDLE_TRUSTLIST), data, reply,
-                       option);
+    return SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_IDLE_TRUSTLIST), data, reply, option);
 }
 
-int32_t NetPolicyServiceProxy::GetDeviceIdleTrustlist(std::vector<uint32_t> &uids)
+int32_t NetPolicyServiceProxy::GetDeviceIdleTrustlist(std::vector<uint32_t>& uids)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -531,8 +531,8 @@ int32_t NetPolicyServiceProxy::GetDeviceIdleTrustlist(std::vector<uint32_t> &uid
 
     MessageParcel reply;
     MessageOption option;
-    int32_t retCode = SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_IDLE_TRUSTLIST), data,
-                                  reply, option);
+    int32_t retCode = SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_IDLE_TRUSTLIST), data, reply, option);
     if (retCode != 0) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", retCode);
         return retCode;
@@ -566,8 +566,8 @@ int32_t NetPolicyServiceProxy::SetDeviceIdlePolicy(bool enable)
 
     MessageParcel reply;
     MessageOption option;
-    return SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_DEVICE_IDLE_POLICY), data, reply,
-                       option);
+    return SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_DEVICE_IDLE_POLICY), data, reply, option);
 }
 
 int32_t NetPolicyServiceProxy::SetPowerSavePolicy(bool enable)
@@ -591,11 +591,11 @@ int32_t NetPolicyServiceProxy::SetPowerSavePolicy(bool enable)
 
     MessageParcel reply;
     MessageOption option;
-    return SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_POWER_SAVE_POLICY), data, reply,
-                       option);
+    return SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_POWER_SAVE_POLICY), data, reply, option);
 }
 
-int32_t NetPolicyServiceProxy::GetPowerSaveTrustlist(std::vector<uint32_t> &uids)
+int32_t NetPolicyServiceProxy::GetPowerSaveTrustlist(std::vector<uint32_t>& uids)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -611,8 +611,8 @@ int32_t NetPolicyServiceProxy::GetPowerSaveTrustlist(std::vector<uint32_t> &uids
 
     MessageParcel reply;
     MessageOption option;
-    int32_t retCode = SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_POWER_SAVE_TRUSTLIST),
-                                  data, reply, option);
+    int32_t retCode = SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_POWER_SAVE_TRUSTLIST), data, reply, option);
     if (retCode != ERR_NONE) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", retCode);
         return retCode;
@@ -625,7 +625,7 @@ int32_t NetPolicyServiceProxy::GetPowerSaveTrustlist(std::vector<uint32_t> &uids
     return retCode;
 }
 
-int32_t NetPolicyServiceProxy::SetPowerSaveTrustlist(const std::vector<uint32_t> &uids, bool isAllowed)
+int32_t NetPolicyServiceProxy::SetPowerSaveTrustlist(const std::vector<uint32_t>& uids, bool isAllowed)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -651,11 +651,11 @@ int32_t NetPolicyServiceProxy::SetPowerSaveTrustlist(const std::vector<uint32_t>
 
     MessageParcel reply;
     MessageOption option;
-    return SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_POWER_SAVE_TRUSTLIST), data,
-                       reply, option);
+    return SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_POWER_SAVE_TRUSTLIST), data, reply, option);
 }
 
-bool NetPolicyServiceProxy::WriteInterfaceToken(MessageParcel &data)
+bool NetPolicyServiceProxy::WriteInterfaceToken(MessageParcel& data)
 {
     if (!data.WriteInterfaceToken(NetPolicyServiceProxy::GetDescriptor())) {
         NETMGR_LOG_E("WriteInterfaceToken failed");
@@ -680,8 +680,8 @@ int32_t NetPolicyServiceProxy::CheckPermission()
 
     MessageParcel reply;
     MessageOption option;
-    int ret = remote->SendRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_CHECK_PERMISSION),
-        data, reply, option);
+    int ret =
+        remote->SendRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_CHECK_PERMISSION), data, reply, option);
     if (ret != ERR_NONE) {
         NETMGR_LOG_E("proxy SendRequest failed, ret code: [%{public}d]", ret);
         return NETMANAGER_ERR_OPERATION_FAILED;
@@ -727,8 +727,8 @@ int32_t NetPolicyServiceProxy::SetNetworkAccessPolicy(uint32_t uid, NetworkAcces
         NETMGR_LOG_E("Remote is null");
         return NETMANAGER_ERR_IPC_CONNECT_STUB_FAIL;
     }
-    int32_t error = remote->SendRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_NETWORK_ACCESS_POLICY),
-                                        data, reply, option);
+    int32_t error = remote->SendRequest(
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_NETWORK_ACCESS_POLICY), data, reply, option);
     if (error != ERR_NONE) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", error);
         return NETMANAGER_ERR_OPERATION_FAILED;
@@ -737,7 +737,7 @@ int32_t NetPolicyServiceProxy::SetNetworkAccessPolicy(uint32_t uid, NetworkAcces
     return reply.ReadInt32();
 }
 
-int32_t NetPolicyServiceProxy::GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave &policy)
+int32_t NetPolicyServiceProxy::GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave& policy)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -765,8 +765,8 @@ int32_t NetPolicyServiceProxy::GetNetworkAccessPolicy(AccessPolicyParameter para
 
     MessageParcel reply;
     MessageOption option;
-    int32_t retCode = SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_NETWORK_ACCESS_POLICY),
-                                  data, reply, option);
+    int32_t retCode = SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_NETWORK_ACCESS_POLICY), data, reply, option);
     if (retCode != NETMANAGER_SUCCESS) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", retCode);
         return retCode;
@@ -801,9 +801,8 @@ int32_t NetPolicyServiceProxy::NotifyNetAccessPolicyDiag(uint32_t uid)
         return NETMANAGER_ERR_LOCAL_PTR_NULL;
     }
 
-    int32_t retCode =
-        SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_NOTIFY_NETWORK_ACCESS_POLICY_DIAG), data,
-                    reply, option);
+    int32_t retCode = SendRequest(remote,
+        static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_NOTIFY_NETWORK_ACCESS_POLICY_DIAG), data, reply, option);
     if (retCode != 0) {
         NETMGR_LOG_E("proxy SendRequest failed, error code: [%{public}d]", retCode);
         return retCode;
@@ -812,7 +811,7 @@ int32_t NetPolicyServiceProxy::NotifyNetAccessPolicyDiag(uint32_t uid)
     return retCode;
 }
 
-int32_t NetPolicyServiceProxy::SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status)
+int32_t NetPolicyServiceProxy::SetNicTrafficAllowed(const std::vector<std::string>& ifaceNames, bool status)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -841,8 +840,8 @@ int32_t NetPolicyServiceProxy::SetNicTrafficAllowed(const std::vector<std::strin
 
     MessageParcel reply;
     MessageOption option;
-    return SendRequest(remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_NIC_TRAFFIC_ALLOWED),
-        data, reply, option);
+    return SendRequest(
+        remote, static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_NIC_TRAFFIC_ALLOWED), data, reply, option);
 }
 } // namespace NetManagerStandard
 } // namespace OHOS

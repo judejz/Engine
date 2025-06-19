@@ -81,8 +81,8 @@ void SheetPresentationPattern::OnModifyDone()
         CHECK_NULL_VOID(layoutProperty);
         auto sheetStyle = layoutProperty->GetSheetStyleValue();
         BlurStyle blurStyle = static_cast<BlurStyle>(sheetTheme->GetSheetBackgroundBlurStyle());
-        if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)
-            && blurStyle != BlurStyle::NO_MATERIAL) {
+        if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) &&
+            blurStyle != BlurStyle::NO_MATERIAL) {
             BlurStyleOption options;
             options.blurStyle = blurStyle;
             renderContext->UpdateBackgroundColor(Color::TRANSPARENT);
@@ -149,8 +149,7 @@ void SheetPresentationPattern::InitPageHeight()
     auto currentTopSafeArea = sheetTopSafeArea_;
     TAG_LOGD(AceLogTag::ACE_SHEET, "statusBarHeight of sheet by GetSafeAreaWithoutProcess : %{public}u",
         safeAreaInsets.top_.Length());
-    sheetTopSafeArea_ =
-        GetSheetType() != SheetType::SHEET_BOTTOMLANDSPACE ? safeAreaInsets.top_.Length() : .0f;
+    sheetTopSafeArea_ = GetSheetType() != SheetType::SHEET_BOTTOMLANDSPACE ? safeAreaInsets.top_.Length() : .0f;
     auto showInPage =
         GetLayoutProperty<SheetPresentationProperty>()->GetSheetStyleValue(SheetStyle()).showInPage.value_or(false);
     auto overlay = GetOverlayManager();
@@ -517,15 +516,15 @@ void SheetPresentationPattern::HandleDragEnd(float dragVelocity)
     start_ = currentSheetHeight;
     TAG_LOGD(AceLogTag::ACE_SHEET, "Sheet HandleDragEnd, current height is: %{public}f", currentSheetHeight);
 
-    //when drag the sheet page, find the lower and upper index range
+    // when drag the sheet page, find the lower and upper index range
     auto lowerIter = std::lower_bound(sheetDetentHeight_.begin(), sheetDetentHeight_.end(), currentSheetHeight);
     auto upperIter = std::upper_bound(sheetDetentHeight_.begin(), sheetDetentHeight_.end(), currentSheetHeight);
 
-    //record the drag position
+    // record the drag position
     uint32_t detentsLowerPos = 0;
     uint32_t detentsUpperPos = 0;
     if (lowerIter == sheetDetentHeight_.end()) {
-        //when drag over the highest sheet page
+        // when drag over the highest sheet page
         upHeight = sheetDetentHeight_[sheetDetentsSize - 1];
         downHeight = sheetDetentHeight_[sheetDetentsSize - 1];
         detentsLowerPos = sheetDetentsSize - 1;
@@ -537,10 +536,10 @@ void SheetPresentationPattern::HandleDragEnd(float dragVelocity)
             upHeight = sheetDetentHeight_[lowerPosition];
             downHeight = 0;
         } else {
-            //the first largest height greater than the currentsheet height
+            // the first largest height greater than the currentsheet height
             upHeight = sheetDetentHeight_[upperPosition];
 
-            //the largest height lower than the currentsheet height
+            // the largest height lower than the currentsheet height
             downHeight = sheetDetentHeight_[lowerPosition - 1];
             detentsLowerPos = lowerPosition - 1;
             detentsUpperPos = upperPosition;
@@ -585,7 +584,7 @@ void SheetPresentationPattern::HandleDragEnd(float dragVelocity)
         }
     }
 
-    //match the sorted detents index to the unsorted one
+    // match the sorted detents index to the unsorted one
     auto detentHeight = sheetDetentHeight_[detentsIndex_];
     auto pos = std::find(unSortedSheetDentents_.begin(), unSortedSheetDentents_.end(), detentHeight);
     if (pos != std::end(unSortedSheetDentents_)) {
@@ -849,8 +848,8 @@ void SheetPresentationPattern::ModifyFireSheetTransition(float dragVelocity)
 void SheetPresentationPattern::SheetTransition(bool isTransitionIn, float dragVelocity)
 {
     bool isNeedChangeScrollHeight = scrollSizeMode_ == ScrollSizeMode::CONTINUOUS && isDirectionUp_;
-    if ((HasOnHeightDidChange() && IsSheetBottomStyle() && isTransitionIn && isNeedProcessHeight_)
-        || isNeedChangeScrollHeight) {
+    if ((HasOnHeightDidChange() && IsSheetBottomStyle() && isTransitionIn && isNeedProcessHeight_) ||
+        isNeedChangeScrollHeight) {
         ModifyFireSheetTransition(dragVelocity);
         return;
     }
@@ -934,7 +933,7 @@ void SheetPresentationPattern::DismissTransition(bool isTransitionIn, float drag
         CHECK_NULL_VOID(layoutProp);
         auto showInPage = layoutProp->GetSheetStyleValue(SheetStyle()).showInPage.value_or(false);
         if (showInPage) {
-            //set focus null back to page when sheet is going to disappear
+            // set focus null back to page when sheet is going to disappear
             auto host = GetHost();
             CHECK_NULL_VOID(host);
             auto sheetWrapper = host->GetParent();
@@ -1137,9 +1136,8 @@ void SheetPresentationPattern::UpdateFontScaleStatus()
             if (sheetStyle.sheetSubtitle.has_value()) {
                 layoutProps->UpdateUserDefinedIdealSize(
                     CalcSize(std::nullopt, CalcLength(SHEET_OPERATION_AREA_HEIGHT_DOUBLE - SHEET_TITLE_AERA_MARGIN)));
-                titleLayoutProps->UpdateUserDefinedIdealSize(
-                    CalcSize(std::nullopt,
-                        CalcLength(SHEET_OPERATION_AREA_HEIGHT_DOUBLE - SHEET_DOUBLE_TITLE_BOTTON_MARGIN)));
+                titleLayoutProps->UpdateUserDefinedIdealSize(CalcSize(
+                    std::nullopt, CalcLength(SHEET_OPERATION_AREA_HEIGHT_DOUBLE - SHEET_DOUBLE_TITLE_BOTTON_MARGIN)));
             }
         }
         UpdateSheetTitle();
@@ -1170,7 +1168,7 @@ void SheetPresentationPattern::OnColorConfigurationUpdate()
         SystemProperties::IsNeedSymbol()) {
         auto symbolLayoutProperty = iconNode->GetLayoutProperty<TextLayoutProperty>();
         CHECK_NULL_VOID(symbolLayoutProperty);
-        symbolLayoutProperty->UpdateSymbolColorList({sheetTheme->GetCloseIconSymbolColor()});
+        symbolLayoutProperty->UpdateSymbolColorList({ sheetTheme->GetCloseIconSymbolColor() });
     } else {
         auto imagePaintProperty = iconNode->GetPaintProperty<ImageRenderProperty>();
         CHECK_NULL_VOID(imagePaintProperty);
@@ -1607,8 +1605,7 @@ void SheetPresentationPattern::StartSheetTransitionAnimation(
     } else {
         host->OnAccessibilityEvent(
             AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
-        sheetParent->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(
-            HitTestMode::HTMTRANSPARENT);
+        sheetParent->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(HitTestMode::HTMTRANSPARENT);
         animation_ = AnimationUtils::StartAnimation(
             option,
             [context, this]() {
@@ -2115,8 +2112,7 @@ void SheetPresentationPattern::FireOnDetentsDidChange(float height)
     auto layoutProperty = GetLayoutProperty<SheetPresentationProperty>();
     CHECK_NULL_VOID(layoutProperty);
     auto sheetStyle = layoutProperty->GetSheetStyleValue();
-    if (!IsSheetBottomStyle() || NearEqual(preDetentsHeight_, height) ||
-        LessOrEqual(sheetStyle.detents.size(), 0)) {
+    if (!IsSheetBottomStyle() || NearEqual(preDetentsHeight_, height) || LessOrEqual(sheetStyle.detents.size(), 0)) {
         return;
     }
     OnDetentsDidChange(height);
@@ -2178,15 +2174,15 @@ void SheetPresentationPattern::OnScrollStartRecursive(float position, float velo
     isDirectionUp_ = true;
 }
 
-ScrollResult SheetPresentationPattern::HandleScroll(float scrollOffset, int32_t source, NestedState state,
-    float velocity)
+ScrollResult SheetPresentationPattern::HandleScroll(
+    float scrollOffset, int32_t source, NestedState state, float velocity)
 {
-    ScrollResult result = {0, true};
+    ScrollResult result = { 0, true };
     if (GreatOrEqual(currentOffset_, 0.0) && (source == SCROLL_FROM_UPDATE) && !isSheetNeedScroll_) {
         isSheetNeedScroll_ = true;
     }
     if (!isSheetNeedScroll_ || IsScrollOutOfBoundary()) {
-        return {scrollOffset, true};
+        return { scrollOffset, true };
     }
     ScrollState scrollState = source == SCROLL_FROM_ANIMATION ? ScrollState::FLING : ScrollState::SCROLL;
     if (state == NestedState::CHILD_SCROLL) {
@@ -2199,19 +2195,19 @@ ScrollResult SheetPresentationPattern::HandleScroll(float scrollOffset, int32_t 
         }
     } else if (state == NestedState::CHILD_OVER_SCROLL) {
         isSheetNeedScroll_ = false;
-        return {scrollOffset, true};
+        return { scrollOffset, true };
     }
     return result;
 }
 
 ScrollResult SheetPresentationPattern::HandleScrollWithSheet(float scrollOffset)
 {
-    ScrollResult result = {0, true};
+    ScrollResult result = { 0, true };
     auto sheetType = GetSheetType();
     auto sheetDetentsSize = sheetDetentHeight_.size();
     if ((sheetType == SheetType::SHEET_POPUP) || (sheetDetentsSize == 0)) {
         isSheetNeedScroll_ = false;
-        return {scrollOffset, true};
+        return { scrollOffset, true };
     }
 
     auto currentHeightPos = height_ + sheetHeightUp_;
@@ -2224,7 +2220,7 @@ ScrollResult SheetPresentationPattern::HandleScrollWithSheet(float scrollOffset)
     // the sheet content should scrolling.
     if ((NearZero(currentOffset_)) && isDraggingUp && isReachMaxSheetHeight) {
         isSheetNeedScroll_ = false;
-        return {scrollOffset, true};
+        return { scrollOffset, true };
     }
 
     // When dragging up the sheet, and sheet height is larger than max height,

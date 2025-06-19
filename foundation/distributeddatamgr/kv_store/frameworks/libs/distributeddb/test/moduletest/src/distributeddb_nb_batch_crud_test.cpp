@@ -38,8 +38,8 @@ enum BatchTag {
     DELETEBATCH = 1,
     GETENTRIES = 2,
 };
-KvStoreNbDelegate *g_nbBatchCrudDelegate = nullptr;
-KvStoreDelegateManager *g_manager = nullptr;
+KvStoreNbDelegate* g_nbBatchCrudDelegate = nullptr;
+KvStoreDelegateManager* g_manager = nullptr;
 
 DistributedDB::CipherPassword g_passwd1;
 
@@ -49,12 +49,13 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
 void DistributeddbNbBatchCrudTest::SetUpTestCase(void)
 {
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     manager->SetProcessLabel("MST", "GetDevicesID");
     manager->SetProcessCommunicator(std::make_shared<ProcessCommunicatorTestStub>());
@@ -63,17 +64,15 @@ void DistributeddbNbBatchCrudTest::SetUpTestCase(void)
     (void)g_passwd1.SetValue(PASSWD_VECTOR_1.data(), PASSWD_VECTOR_1.size());
 }
 
-void DistributeddbNbBatchCrudTest::TearDownTestCase(void)
-{
-}
+void DistributeddbNbBatchCrudTest::TearDownTestCase(void) {}
 
 void DistributeddbNbBatchCrudTest::SetUp(void)
 {
     RemoveDir(DistributedDBConstant::NB_DIRECTOR);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
@@ -436,7 +435,7 @@ HWTEST_F(DistributeddbNbBatchCrudTest, SimpleData009, TestSize.Level2)
      */
     std::mutex count;
     std::unique_lock<std::mutex> lck(count);
-    g_conditionNbBatchVar.wait(lck, [&]{return subPutBatchFlag;});
+    g_conditionNbBatchVar.wait(lck, [&] { return subPutBatchFlag; });
     EXPECT_EQ(DistributedDBNbTestTools::GetEntries(*g_nbBatchCrudDelegate, KEY_EMPTY, entryResults), OK);
     EXPECT_EQ(entryResults.size(), entriesBatch.size());
 }
@@ -486,11 +485,11 @@ HWTEST_F(DistributeddbNbBatchCrudTest, SimpleData010, TestSize.Level2)
      */
     std::mutex count;
     std::unique_lock<std::mutex> lck(count);
-    g_conditionNbBatchVar.wait(lck, [&]{return subDeleteBatchFlag;});
+    g_conditionNbBatchVar.wait(lck, [&] { return subDeleteBatchFlag; });
     EXPECT_EQ(DistributedDBNbTestTools::GetEntries(*g_nbBatchCrudDelegate, KEY_EMPTY, entryResults), NOT_FOUND);
 }
 
-void TestBatchComplexAction(vector<Entry> &entries1, vector<Entry> &entries12)
+void TestBatchComplexAction(vector<Entry>& entries1, vector<Entry>& entries12)
 {
     /**
      * @tc.steps: step3. PutBatch (k1,v1)(k2,v2) and then get.
@@ -693,8 +692,7 @@ void NbBatchCRUDThread(BatchTag tag)
 {
     vector<Entry> entriesBatch;
     vector<Key> allKeys;
-    GenerateFixedLenRandRecords(entriesBatch, allKeys, TWENTY_RECORDS,
-        KEY_SIX_BYTE, KEY_ONE_HUNDRED_BYTE);
+    GenerateFixedLenRandRecords(entriesBatch, allKeys, TWENTY_RECORDS, KEY_SIX_BYTE, KEY_ONE_HUNDRED_BYTE);
     if (tag == PUTBATCH) {
         DBStatus status = DistributedDBNbTestTools::PutBatch(*g_nbBatchCrudDelegate, entriesBatch);
         EXPECT_EQ(status, OK);
@@ -702,7 +700,7 @@ void NbBatchCRUDThread(BatchTag tag)
         DistributedDBNbTestTools::DeleteBatch(*g_nbBatchCrudDelegate, allKeys);
     } else if (tag == GETENTRIES) {
         vector<Entry> entryResults;
-        DistributedDBNbTestTools::GetEntries(*g_nbBatchCrudDelegate, {'k'}, entryResults);
+        DistributedDBNbTestTools::GetEntries(*g_nbBatchCrudDelegate, { 'k' }, entryResults);
     }
 }
 
@@ -968,8 +966,8 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Observer005, TestSize.Level1)
      */
     KvStoreObserverImpl observerNative[OBSERVER_COUNT];
     for (int obsCnt = 0; obsCnt < OBSERVER_COUNT; obsCnt++) {
-        EXPECT_EQ(g_nbBatchCrudDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_NATIVE,
-            &observerNative[obsCnt]), OK);
+        EXPECT_EQ(
+            g_nbBatchCrudDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_NATIVE, &observerNative[obsCnt]), OK);
     }
 
     /**
@@ -995,7 +993,7 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Observer005, TestSize.Level1)
         EXPECT_TRUE(VerifyObserverResult(observerNative[index], CHANGED_ONE_TIME, ListType::UPDATE_LIST, entriesBatch));
     }
     for (int index = 0; index < OBSERVER_COUNT; index++) {
-    observerNative[index].Clear();
+        observerNative[index].Clear();
     }
 
     /**
@@ -1152,7 +1150,7 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction004, TestSize.Level1)
     EXPECT_EQ(g_nbBatchCrudDelegate->StartTransaction(), OK);
 
     std::vector<DistributedDB::Entry> entries, entriesGot;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_ONE_HUNDRED_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_ONE_HUNDRED_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, BATCH_RECORDS);
     EXPECT_EQ(DistributedDBNbTestTools::PutBatch(*g_nbBatchCrudDelegate, entries), OK);
     EXPECT_EQ(DistributedDBNbTestTools::GetEntries(*g_nbBatchCrudDelegate, KEY_EMPTY, entriesGot), OK);
@@ -1181,9 +1179,9 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction005, TestSize.Level1)
      * @tc.expected: step1. Rollback failed and PutBatch success.
      */
     std::vector<DistributedDB::Entry> entries1, entries2, entriesGot;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_ONE_HUNDRED_BYTE};
-    GenerateAppointPrefixAndSizeRecords(entries1, entrySize, TEN_RECORDS, {'k'}, {'a'});
-    GenerateAppointPrefixAndSizeRecords(entries2, entrySize, TEN_RECORDS, {'k'}, {'b'});
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_ONE_HUNDRED_BYTE };
+    GenerateAppointPrefixAndSizeRecords(entries1, entrySize, TEN_RECORDS, { 'k' }, { 'a' });
+    GenerateAppointPrefixAndSizeRecords(entries2, entrySize, TEN_RECORDS, { 'k' }, { 'b' });
     EXPECT_EQ(DistributedDBNbTestTools::PutBatch(*g_nbBatchCrudDelegate, entries1), OK);
 
     EXPECT_EQ(g_nbBatchCrudDelegate->Rollback(), DB_ERROR);
@@ -1217,15 +1215,15 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction005, TestSize.Level1)
 HWTEST_F(DistributeddbNbBatchCrudTest, Transaction006, TestSize.Level1)
 {
     std::vector<DistributedDB::Entry> entries1, entries2, entriesGot;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_ONE_HUNDRED_BYTE};
-    GenerateAppointPrefixAndSizeRecords(entries1, entrySize, TEN_RECORDS, {'k'}, {'a'});
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_ONE_HUNDRED_BYTE };
+    GenerateAppointPrefixAndSizeRecords(entries1, entrySize, TEN_RECORDS, { 'k' }, { 'a' });
     EXPECT_EQ(DistributedDBNbTestTools::PutBatch(*g_nbBatchCrudDelegate, entries1), OK);
 
     for (unsigned int index = 0; index < (entries1.size() / 2); index++) {
         entries2.push_back(entries1[index]);
     }
     std::vector<DistributedDB::Key> keys;
-    for (auto const &entry : entries2) {
+    for (auto const& entry : entries2) {
         keys.push_back(entry.key);
     }
 
@@ -1386,9 +1384,9 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction010, TestSize.Level1)
     EXPECT_EQ(g_nbBatchCrudDelegate->StartTransaction(), OK);
 
     std::vector<DistributedDB::Entry> entries1, entries2, entriesGot;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_ONE_HUNDRED_BYTE};
-    GenerateAppointPrefixAndSizeRecords(entries1, entrySize, SIXTY_RECORDS, {'a'}, {'m'});
-    GenerateAppointPrefixAndSizeRecords(entries2, entrySize, THIRTYTWO_RECORDS, {'b'}, {'n'});
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_ONE_HUNDRED_BYTE };
+    GenerateAppointPrefixAndSizeRecords(entries1, entrySize, SIXTY_RECORDS, { 'a' }, { 'm' });
+    GenerateAppointPrefixAndSizeRecords(entries2, entrySize, THIRTYTWO_RECORDS, { 'b' }, { 'n' });
     /**
      * @tc.steps: step2. PutBatch 60 records entries1 to DB.
      * @tc.expected: step2. PutBatch successfully
@@ -1401,7 +1399,7 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction010, TestSize.Level1)
     EXPECT_EQ(DistributedDBNbTestTools::PutBatch(*g_nbBatchCrudDelegate, entries2), OK);
 
     std::vector<DistributedDB::Key> keys;
-    for (auto const &entry : entries2) {
+    for (auto const& entry : entries2) {
         keys.push_back(entry.key);
     }
     /**
@@ -1434,25 +1432,25 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction010, TestSize.Level1)
     EXPECT_EQ(g_nbBatchCrudDelegate->Commit(), OK);
 
     EXPECT_EQ(DistributedDBNbTestTools::GetEntries(*g_nbBatchCrudDelegate, KEY_EMPTY, entriesGot), OK);
-    for (auto const & entry : entries2) {
-        auto it = std::find_if(entriesGot.begin(), entriesGot.end(), [entry](const DistributedDB::Entry &entry_) {
+    for (auto const& entry : entries2) {
+        auto it = std::find_if(entriesGot.begin(), entriesGot.end(), [entry](const DistributedDB::Entry& entry_) {
             return (CompareVector(entry.key, entry_.key) && CompareVector(entry.value, entry_.value));
         });
         EXPECT_EQ(it, entriesGot.end());
     }
-    for (auto const & entry : entries1) {
+    for (auto const& entry : entries1) {
         if (!CompareVector(entry.key, entries1[1].key) && !CompareVector(entry.key, entries1[2].key)) {
-            auto it = std::find_if(entriesGot.begin(), entriesGot.end(), [entry](const DistributedDB::Entry &entry_) {
+            auto it = std::find_if(entriesGot.begin(), entriesGot.end(), [entry](const DistributedDB::Entry& entry_) {
                 return (CompareVector(entry.key, entry_.key) && CompareVector(entry.value, entry_.value));
             });
             EXPECT_NE(it, entriesGot.end());
         } else if (CompareVector(entry.key, entries1[1].key)) {
-            auto it = std::find_if(entriesGot.begin(), entriesGot.end(), [entry](const DistributedDB::Entry &entry_) {
+            auto it = std::find_if(entriesGot.begin(), entriesGot.end(), [entry](const DistributedDB::Entry& entry_) {
                 return (CompareVector(entry.key, entry_.key) && CompareVector(VALUE_2, entry_.value));
             });
             EXPECT_NE(it, entriesGot.end());
         } else {
-            auto it = std::find_if(entriesGot.begin(), entriesGot.end(), [entry](const DistributedDB::Entry &entry_) {
+            auto it = std::find_if(entriesGot.begin(), entriesGot.end(), [entry](const DistributedDB::Entry& entry_) {
                 return (CompareVector(entry.key, entry_.key) && CompareVector(entry.value, entry_.value));
             });
             EXPECT_EQ(it, entriesGot.end());
@@ -1470,8 +1468,8 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction010, TestSize.Level1)
 HWTEST_F(DistributeddbNbBatchCrudTest, Transaction011, TestSize.Level1)
 {
     std::vector<DistributedDB::Entry> entries1, entries2, entriesGot;
-    entries1 = {ENTRY_1, ENTRY_2, ENTRY_3};
-    entries2 = {ENTRY_4, ENTRY_5};
+    entries1 = { ENTRY_1, ENTRY_2, ENTRY_3 };
+    entries2 = { ENTRY_4, ENTRY_5 };
     EXPECT_EQ(DistributedDBNbTestTools::PutBatch(*g_nbBatchCrudDelegate, entries1), OK);
     /**
      * @tc.steps: step1. start transaction
@@ -1479,9 +1477,9 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction011, TestSize.Level1)
      */
     EXPECT_EQ(g_nbBatchCrudDelegate->StartTransaction(), OK);
 
-    entries1[0] = {KEY_1, VALUE_EMPTY};
-    entries1[1] = {KEY_2, VALUE_EMPTY};
-    entries1[2] = {KEY_3, VALUE_EMPTY};
+    entries1[0] = { KEY_1, VALUE_EMPTY };
+    entries1[1] = { KEY_2, VALUE_EMPTY };
+    entries1[2] = { KEY_3, VALUE_EMPTY };
     /**
      * @tc.steps: step2. PutBatch entries1 to DB.
      * @tc.expected: step2. PutBatch successfully
@@ -1493,7 +1491,7 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction011, TestSize.Level1)
      */
     EXPECT_EQ(DistributedDBNbTestTools::PutBatch(*g_nbBatchCrudDelegate, entries2), OK);
 
-    std::vector<DistributedDB::Key> keys = {KEY_4, KEY_5};
+    std::vector<DistributedDB::Key> keys = { KEY_4, KEY_5 };
     /**
      * @tc.steps: step4. DeleteBatch entries2 from DB.
      * @tc.expected: step4. DeleteBatch successfully
@@ -1527,7 +1525,7 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction011, TestSize.Level1)
      * @tc.expected: step9. rollback success and the data in db is entries1
      */
     EXPECT_EQ(g_nbBatchCrudDelegate->Rollback(), OK);
-    entries1 = {ENTRY_1, ENTRY_2, ENTRY_3};
+    entries1 = { ENTRY_1, ENTRY_2, ENTRY_3 };
     EXPECT_EQ(DistributedDBNbTestTools::GetEntries(*g_nbBatchCrudDelegate, KEY_EMPTY, entriesGot), OK);
     EXPECT_TRUE(CompareEntriesVector(entries1, entriesGot));
 }
@@ -1542,7 +1540,7 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction011, TestSize.Level1)
 HWTEST_F(DistributeddbNbBatchCrudTest, Transaction012, TestSize.Level1)
 {
     std::vector<DistributedDB::Entry> entries, entriesGot;
-    entries = {ENTRY_1, ENTRY_2};
+    entries = { ENTRY_1, ENTRY_2 };
     /**
      * @tc.steps: step1. start transaction
      * @tc.expected: step1. start success.
@@ -1582,7 +1580,7 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction012, TestSize.Level1)
 HWTEST_F(DistributeddbNbBatchCrudTest, Transaction013, TestSize.Level1)
 {
     std::vector<DistributedDB::Entry> entries, entriesGot;
-    EntrySize entrySize = {KEY_SIX_BYTE, FOUR_M_LONG_STRING - KEY_SIX_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, FOUR_M_LONG_STRING - KEY_SIX_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, BATCH_RECORDS);
     /**
      * @tc.steps: step1. start transaction
@@ -1628,11 +1626,11 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction013, TestSize.Level1)
 HWTEST_F(DistributeddbNbBatchCrudTest, Transaction014, TestSize.Level1)
 {
     std::vector<DistributedDB::Entry> entries1, entries2, entries3, entries4, entriesGot;
-    EntrySize entrySize = {KEY_SIX_BYTE, FOUR_M_LONG_STRING - KEY_SIX_BYTE};
-    GenerateAppointPrefixAndSizeRecords(entries1, entrySize, ONE_HUNDRED_RECORDS, {'a'}, {'m'});
-    GenerateAppointPrefixAndSizeRecords(entries2, entrySize, RECORDS_SMALL_CNT, {'b'}, {'n'});
-    GenerateAppointPrefixAndSizeRecords(entries3, entrySize, THIRTYTWO_RECORDS, {'c'}, {'o'});
-    GenerateAppointPrefixAndSizeRecords(entries4, entrySize, TWENTYFIVE_RECORDS, {'d'}, {'p'});
+    EntrySize entrySize = { KEY_SIX_BYTE, FOUR_M_LONG_STRING - KEY_SIX_BYTE };
+    GenerateAppointPrefixAndSizeRecords(entries1, entrySize, ONE_HUNDRED_RECORDS, { 'a' }, { 'm' });
+    GenerateAppointPrefixAndSizeRecords(entries2, entrySize, RECORDS_SMALL_CNT, { 'b' }, { 'n' });
+    GenerateAppointPrefixAndSizeRecords(entries3, entrySize, THIRTYTWO_RECORDS, { 'c' }, { 'o' });
+    GenerateAppointPrefixAndSizeRecords(entries4, entrySize, TWENTYFIVE_RECORDS, { 'd' }, { 'p' });
     /**
      * @tc.steps: step1. start transaction
      * @tc.expected: step1. start success.
@@ -1682,20 +1680,20 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction014, TestSize.Level1)
     EXPECT_EQ(g_nbBatchCrudDelegate->Commit(), OK);
 
     EXPECT_EQ(DistributedDBNbTestTools::GetEntries(*g_nbBatchCrudDelegate, KEY_EMPTY, entriesGot), OK);
-    for (auto const & entry : entries4) {
-        auto it = std::find_if(entriesGot.begin(), entriesGot.end(), [entry](const DistributedDB::Entry &entry_) {
+    for (auto const& entry : entries4) {
+        auto it = std::find_if(entriesGot.begin(), entriesGot.end(), [entry](const DistributedDB::Entry& entry_) {
             return (CompareVector(entry.key, entry_.key) && CompareVector(entry.value, entry_.value));
         });
         EXPECT_NE(it, entriesGot.end());
     }
-    for (auto const & entry : entries1) {
-        auto it = std::find_if(entriesGot.begin(), entriesGot.end(), [entry](const DistributedDB::Entry &entry_) {
+    for (auto const& entry : entries1) {
+        auto it = std::find_if(entriesGot.begin(), entriesGot.end(), [entry](const DistributedDB::Entry& entry_) {
             return (CompareVector(entry.key, entry_.key) && CompareVector(entry.value, entry_.value));
         });
         EXPECT_NE(it, entriesGot.end());
     }
-    for (auto const & entry : entries2) {
-        auto it = std::find_if(entriesGot.begin(), entriesGot.end(), [entry](const DistributedDB::Entry &entry_) {
+    for (auto const& entry : entries2) {
+        auto it = std::find_if(entriesGot.begin(), entriesGot.end(), [entry](const DistributedDB::Entry& entry_) {
             return (CompareVector(entry.key, entry_.key) && CompareVector(entry.value, entry_.value));
         });
         EXPECT_NE(it, entriesGot.end());
@@ -1706,8 +1704,8 @@ int g_threadComplete = 0;
 bool g_threadSuccessFlag = true;
 void ConsistencyCheck()
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *delegateManager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* delegateManager = nullptr;
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(delegateManager, g_dbParameter1, g_option);
     ASSERT_TRUE(delegateManager != nullptr && delegate != nullptr) << "ConsistencyCheck get delegate failed.";
 
@@ -1716,8 +1714,8 @@ void ConsistencyCheck()
         EXPECT_EQ(DistributedDBNbTestTools::GetEntries(*delegate, KEY_EMPTY, entriesGot), OK);
         if (GetIntValue(entriesGot[0].value) + GetIntValue(entriesGot[1].value) != VALUE_SUM) {
             g_threadSuccessFlag = false;
-            MST_LOG("ConsistencyCheck get sum %d,%d.", GetIntValue(entriesGot[0].value),
-                GetIntValue(entriesGot[1].value));
+            MST_LOG(
+                "ConsistencyCheck get sum %d,%d.", GetIntValue(entriesGot[0].value), GetIntValue(entriesGot[1].value));
             break;
         }
         std::this_thread::sleep_for(std::chrono::duration<float, std::milli>(FIFTY_MILI_SECONDS));
@@ -1733,8 +1731,8 @@ void ConsistencyChange(Key keyLeft, Value valueLeft, Key keyRight, Value valueRi
 {
     // wait 100 ms, let ConsistencyCheck begin
     std::this_thread::sleep_for(std::chrono::duration<float, std::milli>(HUNDRED_MILLI_SECONDS));
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *delegateManager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* delegateManager = nullptr;
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(delegateManager, g_dbParameter1, g_option);
     if (delegate == nullptr) {
         MST_LOG("ConsistencyChange get delegate failed.");
@@ -1757,8 +1755,8 @@ void ConsistencyChange(Key keyLeft, Value valueLeft, Key keyRight, Value valueRi
     std::this_thread::sleep_for(std::chrono::duration<float, std::milli>(FIFTY_MILI_SECONDS));
     g_threadComplete++;
 
-    if (statusStart != DBStatus::OK || statusPutLeft != DBStatus::OK ||
-        statusPutRight != DBStatus::OK || statusCommit != DBStatus::OK) {
+    if (statusStart != DBStatus::OK || statusPutLeft != DBStatus::OK || statusPutRight != DBStatus::OK ||
+        statusCommit != DBStatus::OK) {
         MST_LOG("ConsistencyChange put failed.");
         g_threadComplete++;
         g_threadSuccessFlag = false;
@@ -1786,8 +1784,8 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction015, TestSize.Level2)
 
     Entry entry1, entry2;
     vector<Entry> entries1;
-    entry1 = {KEY_CONS_1, base};
-    entry2 = {KEY_CONS_2, base};
+    entry1 = { KEY_CONS_1, base };
+    entry2 = { KEY_CONS_2, base };
     entries1.push_back(entry1);
     entries1.push_back(entry2);
     /**
@@ -1806,14 +1804,14 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction015, TestSize.Level2)
      * @tc.expected: step2. run thread successfully and k1+k2=1000 is true in sub thread.
      */
     std::vector<std::thread> suThreads;
-    suThreads.push_back(std::thread(ConsistencyChange, KEY_CONS_1, GetValueWithInt(VALUE_CHANGE1_FIRST),
-        KEY_CONS_2, GetValueWithInt(VALUE_CHANGE1_SECOND)));
+    suThreads.push_back(std::thread(ConsistencyChange, KEY_CONS_1, GetValueWithInt(VALUE_CHANGE1_FIRST), KEY_CONS_2,
+        GetValueWithInt(VALUE_CHANGE1_SECOND)));
     /**
      * @tc.steps: step3. start another thread to update k1=cons1's value to 700, update k2=cons2's value to 300.
      * @tc.expected: step3. run thread successfully and k1+k2=1000 is true in sub thread.
      */
-    suThreads.push_back(std::thread(ConsistencyChange, KEY_CONS_1, GetValueWithInt(VALUE_CHANGE2_FIRST),
-        KEY_CONS_2, GetValueWithInt(VALUE_CHANGE2_SECOND)));
+    suThreads.push_back(std::thread(ConsistencyChange, KEY_CONS_1, GetValueWithInt(VALUE_CHANGE2_FIRST), KEY_CONS_2,
+        GetValueWithInt(VALUE_CHANGE2_SECOND)));
     for (auto& th : suThreads) {
         th.detach();
     }
@@ -1825,11 +1823,11 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction015, TestSize.Level2)
 
 bool g_batchThreadSuccess = true;
 bool g_batchThreadComplete = false;
-void ConsistencyBatchCheck(vector<Key> *keyLeft, vector<Key> *keyRight, int times)
+void ConsistencyBatchCheck(vector<Key>* keyLeft, vector<Key>* keyRight, int times)
 {
     std::this_thread::sleep_for(std::chrono::seconds(TWO_SECONDS));
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *delegateManager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* delegateManager = nullptr;
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(delegateManager, g_dbParameter1, g_option);
     ASSERT_TRUE(delegateManager != nullptr && delegate != nullptr) << "ConsistencyBatchCheck get delegate failed.";
 
@@ -1843,8 +1841,8 @@ void ConsistencyBatchCheck(vector<Key> *keyLeft, vector<Key> *keyRight, int time
 
             if (GetIntValue(leftValue) + GetIntValue(rightValue) != (times + 1)) {
                 g_batchThreadSuccess = false;
-                MST_LOG("ConsistencyBatchCheck get leftvalue: %d, rightvalue: %d, failed.",
-                    GetIntValue(leftValue), GetIntValue(rightValue));
+                MST_LOG("ConsistencyBatchCheck get leftvalue: %d, rightvalue: %d, failed.", GetIntValue(leftValue),
+                    GetIntValue(rightValue));
                 break;
             }
         }
@@ -1857,10 +1855,10 @@ void ConsistencyBatchCheck(vector<Key> *keyLeft, vector<Key> *keyRight, int time
     delegateManager = nullptr;
 }
 
-void ConsistencyCheckTransaction(vector<Entry> &entries1, vector<Entry> &entries2)
+void ConsistencyCheckTransaction(vector<Entry>& entries1, vector<Entry>& entries2)
 {
-    Key query1 = {'k', 'a'};
-    Key query2 = {'k', 'b'};
+    Key query1 = { 'k', 'a' };
+    Key query2 = { 'k', 'b' };
     /**
      * @tc.steps: step1. putBatch 20 items of (keys1,values1)(key2,values2).
      * @tc.expected: step1. putBatch successfully to construct exist data in db.
@@ -2031,8 +2029,8 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction017, TestSize.Level2)
  */
 HWTEST_F(DistributeddbNbBatchCrudTest, Transaction018, TestSize.Level1)
 {
-    KvStoreNbDelegate *delegate1 = nullptr;
-    KvStoreDelegateManager *manager1 = nullptr;
+    KvStoreNbDelegate* delegate1 = nullptr;
+    KvStoreDelegateManager* manager1 = nullptr;
     delegate1 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager1, g_dbParameter2, g_option);
     ASSERT_TRUE(manager1 != nullptr && delegate1 != nullptr) << "get delegate1 failed.";
     /**
@@ -2044,7 +2042,7 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction018, TestSize.Level1)
      * @tc.steps: step2. putBatch (k1, v1), (k2, v2) to STORE_ID_1.
      * @tc.expected: step2. putBatch successfully.
      */
-    std::vector<DistributedDB::Entry> entries = {ENTRY_1, ENTRY_2};
+    std::vector<DistributedDB::Entry> entries = { ENTRY_1, ENTRY_2 };
     EXPECT_EQ(DistributedDBNbTestTools::PutBatch(*delegate1, entries), OK);
 
     /**
@@ -2061,8 +2059,8 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction018, TestSize.Level1)
     delete manager1;
     manager1 = nullptr;
 
-    KvStoreNbDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
+    KvStoreNbDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
     delegate2 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager2, g_dbParameter2, g_option);
     ASSERT_TRUE(manager2 != nullptr && delegate2 != nullptr) << "get delegate2 failed.";
     /**
@@ -2089,8 +2087,8 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction018, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbBatchCrudTest, Transaction019, TestSize.Level1)
 {
-    KvStoreNbDelegate *delegate1 = nullptr;
-    KvStoreDelegateManager *manager1 = nullptr;
+    KvStoreNbDelegate* delegate1 = nullptr;
+    KvStoreDelegateManager* manager1 = nullptr;
     delegate1 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager1, g_dbParameter2, g_option);
     ASSERT_TRUE(manager1 != nullptr && delegate1 != nullptr) << "get delegate1 failed.";
     /**
@@ -2102,7 +2100,7 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction019, TestSize.Level1)
      * @tc.steps: step2. putBatch (k1, v1), (k2, v2) to STORE_ID_1.
      * @tc.expected: step2. putBatch successfully.
      */
-    std::vector<DistributedDB::Entry> entries = {ENTRY_1, ENTRY_2};
+    std::vector<DistributedDB::Entry> entries = { ENTRY_1, ENTRY_2 };
     EXPECT_EQ(DistributedDBNbTestTools::PutBatch(*delegate1, entries), OK);
 
     /**
@@ -2118,8 +2116,8 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction019, TestSize.Level1)
      * @tc.steps: step4. create a new delegate of the same STORE
      * @tc.expected: step4. start successfully.
      */
-    KvStoreNbDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
+    KvStoreNbDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
     delegate2 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager2, g_dbParameter2, g_option);
     ASSERT_TRUE(manager2 != nullptr && delegate2 != nullptr) << "get delegate2 failed.";
     /**
@@ -2156,7 +2154,7 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction020, TestSize.Level1)
      * @tc.steps: step2. putBatch (k1, v1), (k2, v2) to STORE_ID_1.
      * @tc.expected: step2. putBatch successfully.
      */
-    std::vector<DistributedDB::Entry> entries = {ENTRY_1, ENTRY_2};
+    std::vector<DistributedDB::Entry> entries = { ENTRY_1, ENTRY_2 };
     EXPECT_EQ(DistributedDBNbTestTools::PutBatch(*g_nbBatchCrudDelegate, entries), OK);
 
     /**
@@ -2236,12 +2234,12 @@ HWTEST_F(DistributeddbNbBatchCrudTest, Transaction021, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbBatchCrudTest, Transaction022, TestSize.Level3)
 {
-    KvStoreResultSet *resultSet1 = nullptr;
-    KvStoreResultSet *resultSet2 = nullptr;
+    KvStoreResultSet* resultSet1 = nullptr;
+    KvStoreResultSet* resultSet2 = nullptr;
     EXPECT_EQ(g_nbBatchCrudDelegate->GetEntries(KEY_EMPTY, resultSet1), OK);
     KvStoreObserverImpl observer1, observer2;
     vector<Entry> entries, entriesGot;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_ONE_HUNDRED_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_ONE_HUNDRED_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, TEN_RECORDS);
 
     DBStatus status = g_nbBatchCrudDelegate->RegisterObserver(KEY_K, OBSERVER_CHANGES_NATIVE, &observer1);
@@ -2435,7 +2433,7 @@ HWTEST_F(DistributeddbNbBatchCrudTest, TransactionObserver003, TestSize.Level1)
      * @tc.expected: step2. start transaction and putBatch successfully.
      */
     EXPECT_EQ(g_nbBatchCrudDelegate->StartTransaction(), OK);
-    std::vector<DistributedDB::Entry> entries = {ENTRY_3, ENTRY_4, ENTRY_5, ENTRY_6, ENTRY_7, ENTRY_8, ENTRY_9};
+    std::vector<DistributedDB::Entry> entries = { ENTRY_3, ENTRY_4, ENTRY_5, ENTRY_6, ENTRY_7, ENTRY_8, ENTRY_9 };
     EXPECT_EQ(DistributedDBNbTestTools::PutBatch(*g_nbBatchCrudDelegate, entries), OK);
 
     /**
@@ -2486,16 +2484,15 @@ HWTEST_F(DistributeddbNbBatchCrudTest, GetKeysPressure001, TestSize.Level3)
     std::vector<Key> allKeysKA, allKeysKB, expectKeyResult;
     std::vector<Entry> entriesA, entriesB, entriesBatch;
     DistributedDB::Value longValue1;
-    DistributedDB::Key ka = {'k', 'a'};
-    DistributedDB::Key kb = {'k', 'b'};
+    DistributedDB::Key ka = { 'k', 'a' };
+    DistributedDB::Key kb = { 'k', 'b' };
     longValue1.assign(ONE_K_LONG_STRING, (uint8_t)'v');
     GenerateRecords(TEN_THOUSAND_RECORDS, DEFAULT_START, allKeysKA, entriesA, ka);
     GenerateRecords(FIVE_THOUSANDS_RECORDS, DEFAULT_START, allKeysKB, entriesB, kb);
 
     entriesBatch.insert(entriesBatch.end(), entriesA.begin(), entriesA.end());
     entriesBatch.insert(entriesBatch.end(), entriesB.begin(), entriesB.end());
-    for (unsigned int index = 0; index < FIFTEEN_THOUSAND_RECORDS; index++)
-    {
+    for (unsigned int index = 0; index < FIFTEEN_THOUSAND_RECORDS; index++) {
         if (index < TEN_THOUSAND_RECORDS) {
             entriesA[index].value = longValue1;
         }
@@ -2525,4 +2522,4 @@ HWTEST_F(DistributeddbNbBatchCrudTest, GetKeysPressure001, TestSize.Level3)
     EXPECT_TRUE(CompareEntriesVector(valueResult, entriesA));
 }
 #endif // GETKEYS_PRESSURE001
-}
+} // namespace DistributeddbNbBatchCrud

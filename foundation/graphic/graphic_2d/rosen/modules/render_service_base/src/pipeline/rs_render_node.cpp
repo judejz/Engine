@@ -78,8 +78,8 @@ uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties)
     return UINT32_MAX;
 }
 
-void SetVkImageInfo(std::shared_ptr<OHOS::Rosen::Drawing::VKTextureInfo> vkImageInfo,
-    const VkImageCreateInfo& imageInfo)
+void SetVkImageInfo(
+    std::shared_ptr<OHOS::Rosen::Drawing::VKTextureInfo> vkImageInfo, const VkImageCreateInfo& imageInfo)
 {
     vkImageInfo->imageTiling = imageInfo.tiling;
     vkImageInfo->imageLayout = imageInfo.initialLayout;
@@ -91,27 +91,25 @@ void SetVkImageInfo(std::shared_ptr<OHOS::Rosen::Drawing::VKTextureInfo> vkImage
     vkImageInfo->sharingMode = imageInfo.sharingMode;
 }
 
-OHOS::Rosen::Drawing::BackendTexture MakeBackendTexture(uint32_t width, uint32_t height,
-    VkFormat format = VK_FORMAT_R8G8B8A8_UNORM)
+OHOS::Rosen::Drawing::BackendTexture MakeBackendTexture(
+    uint32_t width, uint32_t height, VkFormat format = VK_FORMAT_R8G8B8A8_UNORM)
 {
     VkImageTiling tiling = VK_IMAGE_TILING_OPTIMAL;
     VkImageUsageFlags usage = VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT |
-        VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
-    VkImageCreateInfo imageInfo {
-        .sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO,
+                              VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
+    VkImageCreateInfo imageInfo { .sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO,
         .pNext = nullptr,
         .flags = 0,
         .imageType = VK_IMAGE_TYPE_2D,
         .format = format,
-        .extent = {width, height, 1},
+        .extent = { width, height, 1 },
         .mipLevels = 1,
         .arrayLayers = 1,
         .samples = VK_SAMPLE_COUNT_1_BIT,
         .tiling = tiling,
         .usage = usage,
         .sharingMode = VK_SHARING_MODE_EXCLUSIVE,
-        .initialLayout = VK_IMAGE_LAYOUT_UNDEFINED
-    };
+        .initialLayout = VK_IMAGE_LAYOUT_UNDEFINED };
 
     auto& vkContext = OHOS::Rosen::RsVulkanContext::GetSingleton().GetRsVulkanInterface();
     VkDevice device = vkContext.GetDevice();
@@ -131,7 +129,7 @@ OHOS::Rosen::Drawing::BackendTexture MakeBackendTexture(uint32_t width, uint32_t
     VkMemoryRequirements memRequirements;
     vkContext.vkGetImageMemoryRequirements(device, image, &memRequirements);
 
-    VkMemoryAllocateInfo allocInfo{};
+    VkMemoryAllocateInfo allocInfo {};
     allocInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
     allocInfo.allocationSize = memRequirements.size;
     allocInfo.memoryTypeIndex = findMemoryType(memRequirements.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
@@ -166,7 +164,7 @@ OHOS::Rosen::Drawing::BackendTexture MakeBackendTexture(uint32_t width, uint32_t
     backendTexture.SetTextureInfo(textureInfo);
     return backendTexture;
 }
-} // un-named
+} // namespace
 #endif
 
 namespace OHOS {
@@ -210,7 +208,7 @@ const std::set<RSModifierType> BASIC_GEOTRANSFORM_ANIMATION_TYPE = {
     RSModifierType::SCALE,
     RSModifierType::ALPHA,
 };
-}
+} // namespace
 
 RSRenderNode::RSRenderNode(NodeId id, const std::weak_ptr<RSContext>& context, bool isTextureExportNode)
     : id_(id), context_(context), isTextureExportNode_(isTextureExportNode)
@@ -262,8 +260,8 @@ void RSRenderNode::MoveChild(SharedPtr child, int index)
     if (child == nullptr || child->GetParent().lock().get() != this) {
         return;
     }
-    auto it = std::find_if(children_.begin(), children_.end(),
-        [&](WeakPtr& ptr) -> bool { return ROSEN_EQ<RSRenderNode>(ptr, child); });
+    auto it = std::find_if(
+        children_.begin(), children_.end(), [&](WeakPtr& ptr) -> bool { return ROSEN_EQ<RSRenderNode>(ptr, child); });
     if (it == children_.end()) {
         return;
     }
@@ -286,8 +284,8 @@ void RSRenderNode::RemoveChild(SharedPtr child, bool skipTransition)
         return;
     }
     // break parent-child relationship
-    auto it = std::find_if(children_.begin(), children_.end(),
-        [&](WeakPtr& ptr) -> bool { return ROSEN_EQ<RSRenderNode>(ptr, child); });
+    auto it = std::find_if(
+        children_.begin(), children_.end(), [&](WeakPtr& ptr) -> bool { return ROSEN_EQ<RSRenderNode>(ptr, child); });
     if (it == children_.end()) {
         return;
     }
@@ -296,7 +294,8 @@ void RSRenderNode::RemoveChild(SharedPtr child, bool skipTransition)
     // if child has disappearing transition, add it to disappearingChildren_
     if (skipTransition == false && child->HasDisappearingTransition(true)) {
         ROSEN_LOGD("RSRenderNode::RemoveChild %{public}" PRIu64 " move child(id %{public}" PRIu64 ") into"
-            " disappearingChildren", GetId(), child->GetId());
+                   " disappearingChildren",
+            GetId(), child->GetId());
         // keep shared_ptr alive for transition
         uint32_t origPos = static_cast<uint32_t>(std::distance(children_.begin(), it));
         disappearingChildren_.emplace_back(child, origPos);
@@ -321,8 +320,8 @@ void RSRenderNode::RemoveChild(SharedPtr child, bool skipTransition)
     isFullChildrenListValid_ = false;
 }
 
-void RSRenderNode::SetIsOnTheTree(bool flag, NodeId instanceRootNodeId, NodeId firstLevelNodeId,
-    NodeId cacheNodeId, NodeId uifirstRootNodeId)
+void RSRenderNode::SetIsOnTheTree(
+    bool flag, NodeId instanceRootNodeId, NodeId firstLevelNodeId, NodeId cacheNodeId, NodeId uifirstRootNodeId)
 {
     // We do not need to label a child when the child is removed from a parent that is not on the tree
     if (flag == isOnTheTree_) {
@@ -444,8 +443,8 @@ void RSRenderNode::RemoveCrossParentChild(const SharedPtr& child, const WeakPtr&
         return;
     }
     // break parent-child relationship
-    auto it = std::find_if(children_.begin(), children_.end(),
-        [&](WeakPtr& ptr) -> bool { return ROSEN_EQ<RSRenderNode>(ptr, child); });
+    auto it = std::find_if(
+        children_.begin(), children_.end(), [&](WeakPtr& ptr) -> bool { return ROSEN_EQ<RSRenderNode>(ptr, child); });
     if (it == children_.end()) {
         return;
     }
@@ -454,7 +453,8 @@ void RSRenderNode::RemoveCrossParentChild(const SharedPtr& child, const WeakPtr&
     // if child has disappearing transition, add it to disappearingChildren_
     if (child->HasDisappearingTransition(true)) {
         ROSEN_LOGD("RSRenderNode::RemoveChild %{public}" PRIu64 " move child(id %{public}" PRIu64 ")"
-            " into disappearingChildren", GetId(), child->GetId());
+                   " into disappearingChildren",
+            GetId(), child->GetId());
         // keep shared_ptr alive for transition
         uint32_t origPos = static_cast<uint32_t>(std::distance(children_.begin(), it));
         disappearingChildren_.emplace_back(child, origPos);
@@ -560,7 +560,7 @@ void RSRenderNode::AddSubSurfaceNode(SharedPtr parent)
         RSBaseRenderNode::ReinterpretCast<RSSurfaceRenderNode>(shared_from_this())->IsLeashOrMainWindow()) {
         subSurfaceNodes.push_back(weak_from_this());
     } else {
-        for (auto &node : subSurfaceNodes_) {
+        for (auto& node : subSurfaceNodes_) {
             subSurfaceNodes.insert(subSurfaceNodes.end(), node.second.begin(), node.second.end());
         }
     }
@@ -573,17 +573,16 @@ void RSRenderNode::AddSubSurfaceNode(SharedPtr parent)
     while (parentNode && !parentNode->IsInstanceOf<RSDisplayRenderNode>()) {
         auto id = childNode->GetId();
         if (parentNode->subSurfaceNodes_.find(id) == parentNode->subSurfaceNodes_.end()) {
-            parentNode->subSurfaceNodes_.insert({id, subSurfaceNodes});
+            parentNode->subSurfaceNodes_.insert({ id, subSurfaceNodes });
         } else {
-            parentNode->subSurfaceNodes_[id].insert(parentNode->subSurfaceNodes_[id].end(),
-                subSurfaceNodes.begin(), subSurfaceNodes.end());
+            parentNode->subSurfaceNodes_[id].insert(
+                parentNode->subSurfaceNodes_[id].end(), subSurfaceNodes.begin(), subSurfaceNodes.end());
         }
         std::sort(parentNode->subSurfaceNodes_[id].begin(), parentNode->subSurfaceNodes_[id].end(),
-            [](const auto &first, const auto &second) {
-            return
-                first.lock()->GetRenderProperties().GetPositionZ() <
-                second.lock()->GetRenderProperties().GetPositionZ();
-        });
+            [](const auto& first, const auto& second) {
+                return first.lock()->GetRenderProperties().GetPositionZ() <
+                       second.lock()->GetRenderProperties().GetPositionZ();
+            });
         if (parentNode->IsInstanceOf<RSSurfaceRenderNode>() &&
             RSBaseRenderNode::ReinterpretCast<RSSurfaceRenderNode>(parentNode)->IsLeashOrMainWindow()) {
             break;
@@ -617,14 +616,13 @@ void RSRenderNode::RemoveSubSurfaceNode(SharedPtr parent)
         if (parentNode->subSurfaceNodes_[id].size() == subSurfaceNodes.size()) {
             parentNode->subSurfaceNodes_.erase(id);
         }
-        for (auto &node : subSurfaceNodes) {
+        for (auto& node : subSurfaceNodes) {
             parentNode->subSurfaceNodes_[id].erase(
                 remove_if(parentNode->subSurfaceNodes_[id].begin(), parentNode->subSurfaceNodes_[id].end(),
                     [node](WeakPtr iter) {
                         return node.lock() && iter.lock() && node.lock()->GetId() == iter.lock()->GetId();
                     }),
-                parentNode->subSurfaceNodes_[id].end()
-            );
+                parentNode->subSurfaceNodes_[id].end());
         }
     }
 }
@@ -636,8 +634,8 @@ void RSRenderNode::DumpTree(int32_t depth, std::string& out) const
     }
     out += "| ";
     DumpNodeType(GetType(), out);
-    out += "[" + std::to_string(GetId()) + "], instanceRootNodeId" + "[" +
-        std::to_string(GetInstanceRootNodeId()) + "]";
+    out +=
+        "[" + std::to_string(GetId()) + "], instanceRootNodeId" + "[" + std::to_string(GetInstanceRootNodeId()) + "]";
     if (auto surfaceNode = ReinterpretCastTo<RSSurfaceRenderNode>()) {
         if (surfaceNode->HasSubSurfaceNodes()) {
             out += surfaceNode->SubSurfaceNodesDump();
@@ -766,7 +764,7 @@ void RSRenderNode::DumpSubClassNode(std::string& out) const
         auto rootNode = static_cast<const RSRootRenderNode*>(this);
         out += ", Visible: " + std::to_string(rootNode->GetRenderProperties().GetVisible());
         out += ", Size: [" + std::to_string(rootNode->GetRenderProperties().GetFrameWidth()) + ", " +
-            std::to_string(rootNode->GetRenderProperties().GetFrameHeight()) + "]";
+               std::to_string(rootNode->GetRenderProperties().GetFrameHeight()) + "]";
         out += ", EnableRender: " + std::to_string(rootNode->GetEnableRender());
     } else if (GetType() == RSRenderNodeType::DISPLAY_NODE) {
         auto displayNode = static_cast<const RSDisplayRenderNode*>(this);
@@ -879,9 +877,8 @@ void RSRenderNode::SetDirty(bool forceAddToActiveList)
     dirtyStatus_ = NodeDirty::DIRTY;
 }
 
-void RSRenderNode::CollectSurface(
-    const std::shared_ptr<RSRenderNode>& node, std::vector<RSRenderNode::SharedPtr>& vec, bool isUniRender,
-    bool onlyFirstLevel)
+void RSRenderNode::CollectSurface(const std::shared_ptr<RSRenderNode>& node, std::vector<RSRenderNode::SharedPtr>& vec,
+    bool isUniRender, bool onlyFirstLevel)
 {
     for (auto& child : *node->GetSortedChildren()) {
         child->CollectSurface(child, vec, isUniRender, onlyFirstLevel);
@@ -949,8 +946,7 @@ bool RSRenderNode::IsSubTreeNeedPrepare(bool filterInGlobal, bool isOccluded)
         return true;
     }
     if (ChildHasVisibleFilter()) {
-        RS_OPTIONAL_TRACE_NAME_FMT("IsSubTreeNeedPrepare node[%d] filterInGlobal_[%d]",
-            GetId(), filterInGlobal);
+        RS_OPTIONAL_TRACE_NAME_FMT("IsSubTreeNeedPrepare node[%d] filterInGlobal_[%d]", GetId(), filterInGlobal);
     }
     // if clean without filter skip subtree
     return ChildHasVisibleFilter() ? filterInGlobal : false;
@@ -960,9 +956,7 @@ void RSRenderNode::PrepareChildrenForApplyModifiers()
 {
     auto children = GetSortedChildren();
     std::for_each((*children).begin(), (*children).end(),
-        [this](const std::shared_ptr<RSRenderNode>& node) {
-        node->PrepareSelfNodeForApplyModifiers();
-    });
+        [this](const std::shared_ptr<RSRenderNode>& node) { node->PrepareSelfNodeForApplyModifiers(); });
 }
 
 void RSRenderNode::PrepareSelfNodeForApplyModifiers()
@@ -1006,8 +1000,8 @@ void RSRenderNode::UpdateDrawingCacheInfoBeforeChildren(bool isScreenRotation)
     if (GetDrawingCacheType() == RSDrawingCacheType::DISABLED_CACHE) {
         return;
     }
-    RS_OPTIONAL_TRACE_NAME_FMT("DrawingCacheInfo id:%llu contentDirty:%d subTreeDirty:%d nodeGroupType:%d",
-        GetId(), IsContentDirty(), IsSubTreeDirty(), nodeGroupType_);
+    RS_OPTIONAL_TRACE_NAME_FMT("DrawingCacheInfo id:%llu contentDirty:%d subTreeDirty:%d nodeGroupType:%d", GetId(),
+        IsContentDirty(), IsSubTreeDirty(), nodeGroupType_);
     SetDrawingCacheChanged((IsContentDirty() || IsSubTreeDirty()));
     stagingRenderParams_->SetDrawingCacheIncludeProperty(nodeGroupIncludeProperty_);
 }
@@ -1023,8 +1017,8 @@ void RSRenderNode::UpdateDrawingCacheInfoAfterChildren()
     }
     stagingRenderParams_->SetDrawingCacheType(GetDrawingCacheType());
     if (GetDrawingCacheType() != RSDrawingCacheType::DISABLED_CACHE) {
-        RS_OPTIONAL_TRACE_NAME_FMT("DrawingCacheInfoAfter id:%llu cacheType:%d childHasVisibleFilter:%d " \
-            "childHasVisibleEffect:%d",
+        RS_OPTIONAL_TRACE_NAME_FMT("DrawingCacheInfoAfter id:%llu cacheType:%d childHasVisibleFilter:%d "
+                                   "childHasVisibleEffect:%d",
             GetId(), GetDrawingCacheType(), childHasVisibleFilter_, childHasVisibleEffect_);
     }
     AddToPendingSyncList();
@@ -1222,14 +1216,16 @@ void RSRenderNode::UpdateBufferDirtyRegion()
         // to calculate the buffer damageRegion's absolute rect
         auto rect = surfaceNode->GetRSSurfaceHandler()->GetDamageRegion();
         auto matrix = surfaceNode->GetBufferRelMatrix();
-        auto bufferDirtyRect = GetRenderProperties().GetBoundsGeometry()->MapRect(
-            RectF(rect.x, rect.y, rect.w, rect.h), matrix).ConvertTo<float>();
+        auto bufferDirtyRect = GetRenderProperties()
+                                   .GetBoundsGeometry()
+                                   ->MapRect(RectF(rect.x, rect.y, rect.w, rect.h), matrix)
+                                   .ConvertTo<float>();
         // The buffer's dirtyRect should not be out of the scope of the node's dirtyRect
         selfDrawingNodeDirtyRect_ = bufferDirtyRect.IntersectRect(selfDrawRect_);
         RS_OPTIONAL_TRACE_NAME_FMT("RSRenderNode id: %" PRIu64 ", buffer size [%d,%d], "
-            "buffer damageRegion [%d,%d,%d,%d], dirtyRect %s", GetId(),
-            buffer->GetSurfaceBufferWidth(), buffer->GetSurfaceBufferHeight(),
-            rect.x, rect.y, rect.w, rect.h, selfDrawingNodeDirtyRect_.ToString().c_str());
+                                   "buffer damageRegion [%d,%d,%d,%d], dirtyRect %s",
+            GetId(), buffer->GetSurfaceBufferWidth(), buffer->GetSurfaceBufferHeight(), rect.x, rect.y, rect.w, rect.h,
+            selfDrawingNodeDirtyRect_.ToString().c_str());
     }
 #endif
 }
@@ -1319,8 +1315,8 @@ bool RSRenderNode::UpdateDrawRectAndDirtyRegion(RSDirtyRegionManager& dirtyManag
         // currently CheckAndUpdateGeoTrans without dirty check
         auto& geoPtr = properties.boundsGeo_;
         // selfdrawing node's geo may not dirty when its dirty region changes
-        if (geoPtr && (CheckAndUpdateGeoTrans(geoPtr) || accumGeoDirty || properties.geoDirty_ ||
-            isSelfDrawingNode_ || selfDrawRectChanged)) {
+        if (geoPtr && (CheckAndUpdateGeoTrans(geoPtr) || accumGeoDirty || properties.geoDirty_ || isSelfDrawingNode_ ||
+                          selfDrawRectChanged)) {
             absDrawRect_ = geoPtr->MapAbsRect(selfDrawRect_);
             if (isSelfDrawingNode_) {
                 selfDrawingNodeAbsDirtyRect_ = geoPtr->MapAbsRect(selfDrawingNodeDirtyRect_);
@@ -1333,8 +1329,9 @@ bool RSRenderNode::UpdateDrawRectAndDirtyRegion(RSDirtyRegionManager& dirtyManag
     isDirtyRegionUpdated_ = false; // todo make sure why windowDirty use it
     // Only when satisfy following conditions, absDirtyRegion should update:
     // 1.The node is dirty; 2.The clip absDrawRect change; 3.Parent clip property change or has GeoUpdateDelay dirty;
-    if ((IsDirty() || clipAbsDrawRectChange_ || (parent && (parent->GetAccumulatedClipFlagChange() ||
-        parent->GetGeoUpdateDelay()))) && (shouldPaint_ || isLastVisible_)) {
+    if ((IsDirty() || clipAbsDrawRectChange_ ||
+            (parent && (parent->GetAccumulatedClipFlagChange() || parent->GetGeoUpdateDelay()))) &&
+        (shouldPaint_ || isLastVisible_)) {
         // update ForegroundFilterCache
         UpdateAbsDirtyRegion(dirtyManager, clipRect);
         UpdateDirtyRegionInfoForDFX(dirtyManager);
@@ -1388,15 +1385,14 @@ void RSRenderNode::UpdateDirtyRegionInfoForDFX(RSDirtyRegionManager& dirtyManage
         }
         dirtyManager.UpdateDirtyRegionInfoForDfx(
             GetId(), GetType(), DirtyRegionType::SHADOW_RECT, geoPtr->MapAbsRect(localShadowRect_.ConvertTo<float>()));
-        dirtyManager.UpdateDirtyRegionInfoForDfx(GetId(),
-            GetType(), DirtyRegionType::OUTLINE_RECT, geoPtr->MapAbsRect(localOutlineRect_.ConvertTo<float>()));
+        dirtyManager.UpdateDirtyRegionInfoForDfx(GetId(), GetType(), DirtyRegionType::OUTLINE_RECT,
+            geoPtr->MapAbsRect(localOutlineRect_.ConvertTo<float>()));
     }
 
     // update dirty region information in abs Coords.
     dirtyManager.UpdateDirtyRegionInfoForDfx(
         GetId(), GetType(), DirtyRegionType::UPDATE_DIRTY_REGION, oldDirtyInSurface_);
-    dirtyManager.UpdateDirtyRegionInfoForDfx(
-        GetId(), GetType(), DirtyRegionType::FILTER_RECT, filterRegion_);
+    dirtyManager.UpdateDirtyRegionInfoForDfx(GetId(), GetType(), DirtyRegionType::FILTER_RECT, filterRegion_);
     if (LastFrameSubTreeSkipped()) {
         dirtyManager.UpdateDirtyRegionInfoForDfx(
             GetId(), GetType(), DirtyRegionType::SUBTREE_SKIP_RECT, subTreeDirtyRegion_);
@@ -1475,9 +1471,9 @@ bool RSRenderNode::UpdateBufferDirtyRegion(RectI& dirtyRect, const RectI& drawRe
         // The buffer's dirtyRect should not be out of the scope of the node's dirtyRect
         dirtyRect = bufferDirtyRect.IntersectRect(dirtyRect);
         RS_OPTIONAL_TRACE_NAME_FMT("RSRenderNode id: %" PRIu64 ", buffer size [%d,%d], "
-            "buffer damageRegion [%d,%d,%d,%d], dirtyRect %s", GetId(),
-            buffer->GetSurfaceBufferWidth(), buffer->GetSurfaceBufferHeight(),
-            rect.x, rect.y, rect.w, rect.h, dirtyRect.ToString().c_str());
+                                   "buffer damageRegion [%d,%d,%d,%d], dirtyRect %s",
+            GetId(), buffer->GetSurfaceBufferWidth(), buffer->GetSurfaceBufferHeight(), rect.x, rect.y, rect.w, rect.h,
+            dirtyRect.ToString().c_str());
         return true;
     }
 #endif
@@ -1523,8 +1519,7 @@ void RSRenderNode::UpdateDirtyRegion(
         if (properties.IsShadowValid()) {
             SetShadowValidLastFrame(true);
             if (IsInstanceOf<RSSurfaceRenderNode>()) {
-                const RectF absBounds = {0, 0, properties.GetBoundsWidth(),
-                    properties.GetBoundsHeight()};
+                const RectF absBounds = { 0, 0, properties.GetBoundsWidth(), properties.GetBoundsHeight() };
                 RRect absClipRRect = RRect(absBounds, properties.GetCornerRadius());
                 RSPropertiesPainter::GetShadowDirtyRect(shadowRect, properties, &absClipRRect);
             } else {
@@ -1532,7 +1527,7 @@ void RSRenderNode::UpdateDirtyRegion(
             }
             if (!shadowRect.IsEmpty()) {
                 // Avoid deviation caused by converting float to int
-                shadowRect = shadowRect.MakeOutset({1, 1, 1, 1});
+                shadowRect = shadowRect.MakeOutset({ 1, 1, 1, 1 });
                 dirtyRect = dirtyRect.JoinRect(shadowRect);
             }
         }
@@ -1578,10 +1573,8 @@ void RSRenderNode::UpdateDirtyRegion(
                 (GetType() == RSRenderNodeType::CANVAS_NODE || GetType() == RSRenderNodeType::SURFACE_NODE)) {
                 dirtyManager.UpdateDirtyRegionInfoForDfx(
                     GetId(), GetType(), DirtyRegionType::UPDATE_DIRTY_REGION, oldDirtyInSurface_);
-                dirtyManager.UpdateDirtyRegionInfoForDfx(
-                    GetId(), GetType(), DirtyRegionType::OVERLAY_RECT, drawRegion);
-                dirtyManager.UpdateDirtyRegionInfoForDfx(
-                    GetId(), GetType(), DirtyRegionType::SHADOW_RECT, shadowRect);
+                dirtyManager.UpdateDirtyRegionInfoForDfx(GetId(), GetType(), DirtyRegionType::OVERLAY_RECT, drawRegion);
+                dirtyManager.UpdateDirtyRegionInfoForDfx(GetId(), GetType(), DirtyRegionType::SHADOW_RECT, shadowRect);
                 dirtyManager.UpdateDirtyRegionInfoForDfx(
                     GetId(), GetType(), DirtyRegionType::PREPARE_CLIP_RECT, clipRect.value_or(RectI()));
                 dirtyManager.UpdateDirtyRegionInfoForDfx(
@@ -1755,8 +1748,8 @@ inline static Drawing::Rect Rect2DrawingRect(const RectF& r)
     return Drawing::Rect(r.left_, r.top_, r.left_ + r.width_, r.top_ + r.height_);
 }
 
-void RSRenderNode::UpdateFilterRegionInSkippedSubTree(RSDirtyRegionManager& dirtyManager,
-    const RSRenderNode& subTreeRoot, RectI& filterRect, const RectI& clipRect)
+void RSRenderNode::UpdateFilterRegionInSkippedSubTree(
+    RSDirtyRegionManager& dirtyManager, const RSRenderNode& subTreeRoot, RectI& filterRect, const RectI& clipRect)
 {
     Drawing::Matrix absMatrix;
     if (!GetAbsMatrixReverse(subTreeRoot, absMatrix)) {
@@ -1764,8 +1757,9 @@ void RSRenderNode::UpdateFilterRegionInSkippedSubTree(RSDirtyRegionManager& dirt
     }
     Drawing::RectF absDrawRect;
     absMatrix.MapRect(absDrawRect, Rect2DrawingRect(selfDrawRect_));
-    oldDirtyInSurface_ = RectI(absDrawRect.GetLeft(), absDrawRect.GetTop(),
-        absDrawRect.GetWidth(), absDrawRect.GetHeight()).IntersectRect(clipRect);
+    oldDirtyInSurface_ =
+        RectI(absDrawRect.GetLeft(), absDrawRect.GetTop(), absDrawRect.GetWidth(), absDrawRect.GetHeight())
+            .IntersectRect(clipRect);
     Drawing::RectF absRect;
     absMatrix.MapRect(absRect, Rect2DrawingRect(GetRenderProperties().GetBoundsRect()));
     filterRect = RectI(absRect.GetLeft(), absRect.GetTop(), absRect.GetWidth(), absRect.GetHeight());
@@ -1809,8 +1803,8 @@ void RSRenderNode::PostPrepareForBlurFilterNode(RSDirtyRegionManager& dirtyManag
 void RSRenderNode::RenderTraceDebug() const
 {
     if (RSSystemProperties::GetRenderNodeTraceEnabled()) {
-        RSPropertyTrace::GetInstance().PropertiesDisplayByTrace(GetId(),
-            std::static_pointer_cast<RSObjAbsGeometry>(GetRenderProperties().GetBoundsGeometry()));
+        RSPropertyTrace::GetInstance().PropertiesDisplayByTrace(
+            GetId(), std::static_pointer_cast<RSObjAbsGeometry>(GetRenderProperties().GetBoundsGeometry()));
         RSPropertyTrace::GetInstance().TracePropertiesByNodeName(GetId(), GetNodeName(), GetRenderProperties());
     }
 }
@@ -1857,13 +1851,14 @@ void RSRenderNode::AddModifier(const std::shared_ptr<RSRenderModifier>& modifier
         return;
     }
     SetDirty();
-    if (RSSystemProperties::GetSingleFrameComposerEnabled() &&
-        GetNodeIsSingleFrameComposer() && isSingleFrameComposer) {
+    if (RSSystemProperties::GetSingleFrameComposerEnabled() && GetNodeIsSingleFrameComposer() &&
+        isSingleFrameComposer) {
         if (singleFrameComposer_ == nullptr) {
             singleFrameComposer_ = std::make_shared<RSSingleFrameComposer>();
         }
         singleFrameComposer_->SingleFrameAddModifier(modifier);
-        ROSEN_LOGI_IF(DEBUG_MODIFIER, "RSRenderNode:add modifier for single frame, node id: %{public}" PRIu64 ","
+        ROSEN_LOGI_IF(DEBUG_MODIFIER,
+            "RSRenderNode:add modifier for single frame, node id: %{public}" PRIu64 ","
             "type: %{public}s, cmdList: %{public}s",
             GetId(), modifier->GetModifierTypeString().c_str(), std::to_string(modifier->GetDrawCmdListId()).c_str());
         return;
@@ -1877,8 +1872,8 @@ void RSRenderNode::AddModifier(const std::shared_ptr<RSRenderModifier>& modifier
         renderContent_->drawCmdModifiers_[modifier->GetType()].emplace_back(modifier);
     }
     modifier->GetProperty()->Attach(shared_from_this());
-    ROSEN_LOGI_IF(DEBUG_MODIFIER, "RSRenderNode:add modifier, node id: %{public}" PRIu64 ", type: %{public}s",
-        GetId(), modifier->GetModifierTypeString().c_str());
+    ROSEN_LOGI_IF(DEBUG_MODIFIER, "RSRenderNode:add modifier, node id: %{public}" PRIu64 ", type: %{public}s", GetId(),
+        modifier->GetModifierTypeString().c_str());
 }
 
 void RSRenderNode::AddGeometryModifier(const std::shared_ptr<RSRenderModifier>& modifier)
@@ -2092,15 +2087,15 @@ void RSRenderNode::ApplyModifiers()
     // Temporary code, copy matrix into render params
     UpdateDrawableVec();
 
-    //Clear node some resource
+    // Clear node some resource
     ClearResource();
     // update state
     dirtyTypes_.reset();
     AddToPendingSyncList();
 
     // update rate decider scale reference size.
-    animationManager_.SetRateDeciderScaleSize(GetRenderProperties().GetBoundsWidth(),
-        GetRenderProperties().GetBoundsHeight());
+    animationManager_.SetRateDeciderScaleSize(
+        GetRenderProperties().GetBoundsWidth(), GetRenderProperties().GetBoundsHeight());
 }
 
 void RSRenderNode::MarkParentNeedRegenerateChildren() const
@@ -2129,7 +2124,7 @@ void RSRenderNode::UpdateDrawableVec()
 
 void RSRenderNode::UpdateDrawableVecInternal(std::unordered_set<RSPropertyDrawableSlot> dirtySlots)
 {
-     // initialize necessary save/clip/restore
+    // initialize necessary save/clip/restore
     if (drawableVecStatusV1_ == 0) {
         RSPropertyDrawable::InitializeSaveRestore(*renderContent_, renderContent_->propertyDrawablesVec_);
     }
@@ -2195,8 +2190,8 @@ void RSRenderNode::SetSharedTransitionParam(const std::shared_ptr<SharedTransiti
     // tell parent to regenerate children drawable
     if (auto parent = parent_.lock()) {
         parent->AddDirtyType(RSModifierType::CHILDREN);
-        ROSEN_LOGD("Node id %{public}" PRIu64 " set dirty, parent of shared transition param changed node",
-            parent->GetId());
+        ROSEN_LOGD(
+            "Node id %{public}" PRIu64 " set dirty, parent of shared transition param changed node", parent->GetId());
         parent->SetDirty();
     }
 }
@@ -2226,8 +2221,7 @@ float RSRenderNode::GetGlobalAlpha() const
 
 void RSRenderNode::SetBootAnimation(bool isBootAnimation)
 {
-    ROSEN_LOGD("SetBootAnimation:: id:%{public}" PRIu64 "isBootAnimation %{public}d",
-        GetId(), isBootAnimation);
+    ROSEN_LOGD("SetBootAnimation:: id:%{public}" PRIu64 "isBootAnimation %{public}d", GetId(), isBootAnimation);
     isBootAnimation_ = isBootAnimation;
 }
 
@@ -2244,14 +2238,14 @@ bool RSRenderNode::NeedInitCacheSurface() const
     if (cacheType == CacheType::ANIMATE_PROPERTY && GetRenderProperties().IsShadowValid() &&
         !GetRenderProperties().IsSpherizeValid()) {
         const RectF boundsRect = GetRenderProperties().GetBoundsRect();
-        RRect rrect = RRect(boundsRect, {0, 0, 0, 0});
+        RRect rrect = RRect(boundsRect, { 0, 0, 0, 0 });
         RectI shadowRect;
         RSPropertiesPainter::GetShadowDirtyRect(shadowRect, GetRenderProperties(), &rrect, false);
         width = shadowRect.GetWidth();
         height = shadowRect.GetHeight();
     } else {
         Vector2f size = GetOptionalBufferSize();
-        width =  size.x_;
+        width = size.x_;
         height = size.y_;
     }
     std::scoped_lock<std::recursive_mutex> lock(surfaceMutex_);
@@ -2291,8 +2285,7 @@ void RSRenderNode::InitCacheSurface(Drawing::GPUContext* gpuContext, ClearCacheS
         }
         std::scoped_lock<std::recursive_mutex> lock(surfaceMutex_);
         if (cacheSurface_) {
-            func(std::move(cacheSurface_), nullptr,
-                cacheSurfaceThreadIndex_, completedSurfaceThreadIndex_);
+            func(std::move(cacheSurface_), nullptr, cacheSurfaceThreadIndex_, completedSurfaceThreadIndex_);
             cacheSurface_ = nullptr;
         }
     } else {
@@ -2313,7 +2306,7 @@ void RSRenderNode::InitCacheSurface(Drawing::GPUContext* gpuContext, ClearCacheS
     if (cacheType == CacheType::ANIMATE_PROPERTY && GetRenderProperties().IsShadowValid() &&
         !GetRenderProperties().IsSpherizeValid()) {
         const RectF boundsRect = GetRenderProperties().GetBoundsRect();
-        RRect rrect = RRect(boundsRect, {0, 0, 0, 0});
+        RRect rrect = RRect(boundsRect, { 0, 0, 0, 0 });
         RectI shadowRect;
         RSPropertiesPainter::GetShadowDirtyRect(shadowRect, GetRenderProperties(), &rrect, false);
         width = shadowRect.GetWidth();
@@ -2324,12 +2317,12 @@ void RSRenderNode::InitCacheSurface(Drawing::GPUContext* gpuContext, ClearCacheS
         width = std::ceil(boundsWidth_);
         height = std::ceil(boundsHeight_);
     }
-#if (defined (RS_ENABLE_GL) || defined (RS_ENABLE_VK)) && (defined RS_ENABLE_EGLIMAGE)
+#if (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)) && (defined RS_ENABLE_EGLIMAGE)
     if (gpuContext == nullptr) {
         if (func) {
             std::scoped_lock<std::recursive_mutex> lock(surfaceMutex_);
-            func(std::move(cacheSurface_), std::move(cacheCompletedSurface_),
-                cacheSurfaceThreadIndex_, completedSurfaceThreadIndex_);
+            func(std::move(cacheSurface_), std::move(cacheCompletedSurface_), cacheSurfaceThreadIndex_,
+                completedSurfaceThreadIndex_);
             ClearCacheSurface();
         }
         return;
@@ -2350,18 +2343,17 @@ void RSRenderNode::InitCacheSurface(Drawing::GPUContext* gpuContext, ClearCacheS
         if (!initCacheBackendTexture.IsValid() || !vkTextureInfo) {
             if (func) {
                 std::scoped_lock<std::recursive_mutex> lock(surfaceMutex_);
-                func(std::move(cacheSurface_), std::move(cacheCompletedSurface_),
-                    cacheSurfaceThreadIndex_, completedSurfaceThreadIndex_);
+                func(std::move(cacheSurface_), std::move(cacheCompletedSurface_), cacheSurfaceThreadIndex_,
+                    completedSurfaceThreadIndex_);
                 ClearCacheSurface();
             }
             return;
         }
         auto initCacheCleanupHelper = new NativeBufferUtils::VulkanCleanupHelper(RsVulkanContext::GetSingleton(),
             vkTextureInfo->vkImage, vkTextureInfo->vkAlloc.memory, vkTextureInfo->vkAlloc.statName);
-        auto initCacheSurface = Drawing::Surface::MakeFromBackendTexture(
-            gpuContext, initCacheBackendTexture.GetTextureInfo(), Drawing::TextureOrigin::BOTTOM_LEFT,
-            1, Drawing::ColorType::COLORTYPE_RGBA_8888, nullptr,
-            NativeBufferUtils::DeleteVkImage, initCacheCleanupHelper);
+        auto initCacheSurface = Drawing::Surface::MakeFromBackendTexture(gpuContext,
+            initCacheBackendTexture.GetTextureInfo(), Drawing::TextureOrigin::BOTTOM_LEFT, 1,
+            Drawing::ColorType::COLORTYPE_RGBA_8888, nullptr, NativeBufferUtils::DeleteVkImage, initCacheCleanupHelper);
         std::scoped_lock<std::recursive_mutex> lock(surfaceMutex_);
         cacheBackendTexture_ = initCacheBackendTexture;
         cacheCleanupHelper_ = initCacheCleanupHelper;
@@ -2377,20 +2369,20 @@ void RSRenderNode::InitCacheSurface(Drawing::GPUContext* gpuContext, ClearCacheS
 bool RSRenderNode::IsCacheSurfaceValid() const
 {
     std::scoped_lock<std::recursive_mutex> lock(surfaceMutex_);
-    return  (cacheSurface_ != nullptr);
+    return (cacheSurface_ != nullptr);
 }
 
 bool RSRenderNode::IsCacheCompletedSurfaceValid() const
 {
     std::scoped_lock<std::recursive_mutex> lock(surfaceMutex_);
-    return  (cacheCompletedSurface_ != nullptr);
+    return (cacheCompletedSurface_ != nullptr);
 }
 
 Vector2f RSRenderNode::GetOptionalBufferSize() const
 {
     const auto& modifier = boundsModifier_ ? boundsModifier_ : frameModifier_;
     if (!modifier) {
-        return {0.0f, 0.0f};
+        return { 0.0f, 0.0f };
     }
     auto renderProperty = std::static_pointer_cast<RSRenderAnimatableProperty<Vector4f>>(modifier->GetProperty());
     auto vector4f = renderProperty->Get();
@@ -2430,8 +2422,9 @@ void RSRenderNode::DrawCacheSurface(RSPaintFilterCanvas& canvas, uint32_t thread
     canvas.AttachBrush(brush);
     if ((cacheType == CacheType::ANIMATE_PROPERTY && GetRenderProperties().IsShadowValid()) || isUIFirst) {
         auto surfaceNode = ReinterpretCastTo<RSSurfaceRenderNode>();
-        Vector2f gravityTranslate = surfaceNode ?
-            surfaceNode->GetGravityTranslate(cacheImage->GetWidth(), cacheImage->GetHeight()) : Vector2f(0.0f, 0.0f);
+        Vector2f gravityTranslate =
+            surfaceNode ? surfaceNode->GetGravityTranslate(cacheImage->GetWidth(), cacheImage->GetHeight())
+                        : Vector2f(0.0f, 0.0f);
         canvas.DrawImage(*cacheImage, -shadowRectOffsetX_ * scaleX + gravityTranslate.x_,
             -shadowRectOffsetY_ * scaleY + gravityTranslate.y_, samplingOptions);
     } else {
@@ -2472,22 +2465,20 @@ std::shared_ptr<Drawing::Image> RSRenderNode::GetCompletedImage(
         }
         auto image = std::make_shared<Drawing::Image>();
         Drawing::TextureOrigin origin = Drawing::TextureOrigin::BOTTOM_LEFT;
-        Drawing::BitmapFormat info = Drawing::BitmapFormat{ Drawing::COLORTYPE_RGBA_8888,
-            Drawing::ALPHATYPE_PREMUL };
+        Drawing::BitmapFormat info = Drawing::BitmapFormat { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL };
 #ifdef RS_ENABLE_GL
         if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() != OHOS::Rosen::GpuApiType::VULKAN &&
             OHOS::Rosen::RSSystemProperties::GetGpuApiType() != OHOS::Rosen::GpuApiType::DDGR) {
-            image->BuildFromTexture(*canvas.GetGPUContext(), cacheCompletedBackendTexture_.GetTextureInfo(),
-                origin, info, nullptr);
+            image->BuildFromTexture(
+                *canvas.GetGPUContext(), cacheCompletedBackendTexture_.GetTextureInfo(), origin, info, nullptr);
         }
 #endif
 
 #ifdef RS_ENABLE_VK
         if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
             OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
-            image->BuildFromTexture(*canvas.GetGPUContext(), cacheCompletedBackendTexture_.GetTextureInfo(),
-                origin, info, nullptr,
-                NativeBufferUtils::DeleteVkImage, cacheCompletedCleanupHelper_->Ref());
+            image->BuildFromTexture(*canvas.GetGPUContext(), cacheCompletedBackendTexture_.GetTextureInfo(), origin,
+                info, nullptr, NativeBufferUtils::DeleteVkImage, cacheCompletedCleanupHelper_->Ref());
         }
 #endif
         return image;
@@ -2514,14 +2505,13 @@ std::shared_ptr<Drawing::Image> RSRenderNode::GetCompletedImage(
         return nullptr;
     }
     auto cacheImage = std::make_shared<Drawing::Image>();
-    Drawing::BitmapFormat info =
-        Drawing::BitmapFormat{ completeImage->GetColorType(), completeImage->GetAlphaType() };
+    Drawing::BitmapFormat info = Drawing::BitmapFormat { completeImage->GetColorType(), completeImage->GetAlphaType() };
     if (canvas.GetGPUContext() == nullptr) {
         RS_LOGE("canvas GetGPUContext failed");
         return nullptr;
     }
-    bool ret = cacheImage->BuildFromTexture(*canvas.GetGPUContext(), backendTexture.GetTextureInfo(),
-        origin, info, nullptr);
+    bool ret =
+        cacheImage->BuildFromTexture(*canvas.GetGPUContext(), backendTexture.GetTextureInfo(), origin, info, nullptr);
     if (!ret) {
         RS_LOGE("RSRenderNode::GetCompletedImage image BuildFromTexture failed");
         return nullptr;
@@ -2543,8 +2533,8 @@ void RSRenderNode::UpdateBackendTexture()
 }
 #endif
 
-std::shared_ptr<Drawing::Surface> RSRenderNode::GetCompletedCacheSurface(uint32_t threadIndex, bool needCheckThread,
-    bool releaseAfterGet)
+std::shared_ptr<Drawing::Surface> RSRenderNode::GetCompletedCacheSurface(
+    uint32_t threadIndex, bool needCheckThread, bool releaseAfterGet)
 {
     {
         std::scoped_lock<std::recursive_mutex> lock(surfaceMutex_);
@@ -2576,8 +2566,8 @@ void RSRenderNode::ClearCacheSurfaceInThread()
     ClearCacheSurface();
 }
 
-std::shared_ptr<Drawing::Surface> RSRenderNode::GetCacheSurface(uint32_t threadIndex, bool needCheckThread,
-    bool releaseAfterGet)
+std::shared_ptr<Drawing::Surface> RSRenderNode::GetCacheSurface(
+    uint32_t threadIndex, bool needCheckThread, bool releaseAfterGet)
 {
     {
         std::scoped_lock<std::recursive_mutex> lock(surfaceMutex_);
@@ -2606,8 +2596,8 @@ void RSRenderNode::CheckGroupableAnimation(const PropertyId& id, bool isAnimAdd)
         return;
     }
     auto context = GetContext().lock();
-    if (!RSSystemProperties::GetAnimationCacheEnabled() ||
-        !context || !context->GetNodeMap().IsResidentProcessNode(GetId())) {
+    if (!RSSystemProperties::GetAnimationCacheEnabled() || !context ||
+        !context->GetNodeMap().IsResidentProcessNode(GetId())) {
         return;
     }
     auto target = modifiers_.find(id);
@@ -2745,7 +2735,7 @@ void RSRenderNode::SetFullSurfaceOpaqueMarks(const std::shared_ptr<RSRenderNode>
 
         auto rsParent = GetParent().lock();
         while (rsParent) {
-            //skip whern another child has set its parent or reach rootnode
+            // skip whern another child has set its parent or reach rootnode
             if (rsParent->hasChildFullSurfaceOpaquCanvasNode_) {
                 break;
             }
@@ -2814,7 +2804,7 @@ RectI RSRenderNode::GetFilterRect() const
         auto filterRect = properties.GetClipBounds()->GetDrawingPath().GetBounds();
         Drawing::Rect absRect;
         geoPtr->GetAbsMatrix().MapRect(absRect, filterRect);
-        return {absRect.GetLeft(), absRect.GetTop(), absRect.GetWidth(), absRect.GetHeight()};
+        return { absRect.GetLeft(), absRect.GetTop(), absRect.GetWidth(), absRect.GetHeight() };
     } else {
         return geoPtr->GetAbsRect();
     }
@@ -2828,10 +2818,7 @@ void RSRenderNode::CalVisibleFilterRect(const std::optional<RectI>& clipRect)
     }
 }
 
-void RSRenderNode::UpdateFullScreenFilterCacheRect(
-    RSDirtyRegionManager& dirtyManager, bool isForeground) const
-{
-}
+void RSRenderNode::UpdateFullScreenFilterCacheRect(RSDirtyRegionManager& dirtyManager, bool isForeground) const {}
 
 void RSRenderNode::OnTreeStateChanged()
 {
@@ -2909,8 +2896,10 @@ void RSRenderNode::GenerateFullChildrenList()
         }
         if (isContainBootAnimation_ && !existingChild->GetBootAnimation()) {
             ROSEN_LOGD("RSRenderNode::GenerateSortedChildren %{public}" PRIu64 " skip"
-            " move not bootAnimation displaynode"
-            "child(id %{public}" PRIu64 ")"" into children_", GetId(), existingChild->GetId());
+                       " move not bootAnimation displaynode"
+                       "child(id %{public}" PRIu64 ")"
+                       " into children_",
+                GetId(), existingChild->GetId());
             return false;
         }
         fullChildrenList->emplace_back(std::move(existingChild));
@@ -2927,8 +2916,10 @@ void RSRenderNode::GenerateFullChildrenList()
         auto& disappearingChild = pair.first;
         if (isContainBootAnimation_ && !disappearingChild->GetBootAnimation()) {
             ROSEN_LOGD("RSRenderNode::GenerateSortedChildren %{public}" PRIu64 " skip"
-            " move not bootAnimation displaynode"
-            "child(id %{public}" PRIu64 ")"" into disappearingChild", GetId(), disappearingChild->GetId());
+                       " move not bootAnimation displaynode"
+                       "child(id %{public}" PRIu64 ")"
+                       " into disappearingChild",
+                GetId(), disappearingChild->GetId());
             return;
         }
         fullChildrenList->emplace_back(disappearingChild);
@@ -2942,8 +2933,8 @@ void RSRenderNode::GenerateFullChildrenList()
     // Step 3: Sort all children by z-order
     std::stable_sort(
         fullChildrenList->begin(), fullChildrenList->end(), [](const auto& first, const auto& second) -> bool {
-        return first->GetRenderProperties().GetPositionZ() < second->GetRenderProperties().GetPositionZ();
-    });
+            return first->GetRenderProperties().GetPositionZ() < second->GetRenderProperties().GetPositionZ();
+        });
 
     // Keep a reference to fullChildrenList_ to prevent its deletion when swapping it
     auto prevFullChildrenList = fullChildrenList_;
@@ -2970,8 +2961,8 @@ void RSRenderNode::ResortChildren()
     // Sort the children by their z-order
     std::stable_sort(
         fullChildrenList->begin(), fullChildrenList->end(), [](const auto& first, const auto& second) -> bool {
-        return first->GetRenderProperties().GetPositionZ() < second->GetRenderProperties().GetPositionZ();
-    });
+            return first->GetRenderProperties().GetPositionZ() < second->GetRenderProperties().GetPositionZ();
+        });
 
     // Keep a reference to fullChildrenList_ to prevent its deletion when swapping it
     auto prevFullChildrenList = fullChildrenList_;
@@ -3048,8 +3039,7 @@ void RSRenderNode::UpdateVisibleFilterChild(RSRenderNode& childNode)
         visibleFilterChild_.emplace_back(childNode.GetId());
     }
     auto& childFilterNodes = childNode.GetVisibleFilterChild();
-    visibleFilterChild_.insert(visibleFilterChild_.end(),
-        childFilterNodes.begin(), childFilterNodes.end());
+    visibleFilterChild_.insert(visibleFilterChild_.end(), childFilterNodes.begin(), childFilterNodes.end());
 }
 const std::unordered_set<NodeId>& RSRenderNode::GetVisibleEffectChild() const
 {
@@ -3280,8 +3270,7 @@ const std::unordered_set<NodeId>& RSRenderNode::GetVisitedCacheRootIds() const
 }
 void RSRenderNode::UpdateSubSurfaceCnt(SharedPtr curParent, SharedPtr preParent)
 {
-    uint32_t subSurfaceCnt = GetType() == RSRenderNodeType::SURFACE_NODE ?
-        subSurfaceCnt_ + 1 : subSurfaceCnt_;
+    uint32_t subSurfaceCnt = GetType() == RSRenderNodeType::SURFACE_NODE ? subSurfaceCnt_ + 1 : subSurfaceCnt_;
     if (subSurfaceCnt == 0) {
         return;
     }
@@ -3415,11 +3404,11 @@ bool RSRenderNode::HasCachedTexture() const
 void RSRenderNode::SetDrawRegion(const std::shared_ptr<RectF>& rect)
 {
     if (rect && (rect->GetHeight() >= std::numeric_limits<uint16_t>::max() ||
-        rect->GetWidth() >= std::numeric_limits<uint16_t>::max())) {
-        RS_LOGW("node %{public}" PRIu64" set large draw region from arkui: %{public}s",
-            GetId(), rect->ToString().c_str());
-        RS_OPTIONAL_TRACE_NAME_FMT("node %" PRIu64" set large draw region from arkui: %s",
-            GetId(), rect->ToString().c_str());
+                    rect->GetWidth() >= std::numeric_limits<uint16_t>::max())) {
+        RS_LOGW(
+            "node %{public}" PRIu64 " set large draw region from arkui: %{public}s", GetId(), rect->ToString().c_str());
+        RS_OPTIONAL_TRACE_NAME_FMT(
+            "node %" PRIu64 " set large draw region from arkui: %s", GetId(), rect->ToString().c_str());
     }
     drawRegion_ = rect;
     GetMutableRenderProperties().SetDrawRegion(rect);
@@ -3493,8 +3482,8 @@ void RSRenderNode::UpdateRenderParams()
     stagingRenderParams_->SetMatrix(boundGeo->GetMatrix());
     stagingRenderParams_->SetFrameGravity(GetRenderProperties().GetFrameGravity());
     stagingRenderParams_->SetBoundsRect({ 0, 0, boundGeo->GetWidth(), boundGeo->GetHeight() });
-    stagingRenderParams_->SetFrameRect({ 0, 0, GetRenderProperties().GetFrameWidth(),
-        GetRenderProperties().GetFrameHeight() });
+    stagingRenderParams_->SetFrameRect(
+        { 0, 0, GetRenderProperties().GetFrameWidth(), GetRenderProperties().GetFrameHeight() });
     stagingRenderParams_->SetShouldPaint(shouldPaint_);
     stagingRenderParams_->SetCacheSize(GetOptionalBufferSize());
     stagingRenderParams_->SetAlphaOffScreen(GetRenderProperties().GetAlphaOffscreen());
@@ -3553,12 +3542,11 @@ void RSRenderNode::OnSync()
     }
 
     if (!uifirstSkipPartialSync_) {
-
         // copy newest for uifirst root node, now force sync done nodes
         if (uifirstNeedSync_) {
             RS_TRACE_NAME_FMT("uifirst_sync %lld", GetId());
-            renderDrawable_->uifirstDrawCmdList_.assign(renderDrawable_->drawCmdList_.begin(),
-                                                        renderDrawable_->drawCmdList_.end());
+            renderDrawable_->uifirstDrawCmdList_.assign(
+                renderDrawable_->drawCmdList_.begin(), renderDrawable_->drawCmdList_.end());
             renderDrawable_->uifirstDrawCmdIndex_ = renderDrawable_->drawCmdIndex_;
             renderDrawable_->renderParams_->OnSync(renderDrawable_->uifirstRenderParams_);
             uifirstNeedSync_ = false;
@@ -3586,7 +3574,7 @@ bool RSRenderNode::ShouldClearSurface()
     bool renderGroupFlag = GetDrawingCacheType() != RSDrawingCacheType::DISABLED_CACHE || isOpincRootFlag_;
     bool freezeFlag = stagingRenderParams_->GetRSFreezeFlag();
     return (renderGroupFlag || freezeFlag || nodeGroupType_ == static_cast<uint8_t>(NodeGroupType::NONE)) &&
-        needClearSurface_;
+           needClearSurface_;
 }
 
 void RSRenderNode::ValidateLightResources()
@@ -3665,8 +3653,9 @@ void RSRenderNode::RemoveChildFromFulllist(NodeId id)
     }
     auto fullChildrenList = std::make_shared<std::vector<std::shared_ptr<RSRenderNode>>>(*fullChildrenList_);
 
-    fullChildrenList->erase(std::remove_if(fullChildrenList->begin(),
-        fullChildrenList->end(), [id](const auto& node) { return id == node->GetId(); }), fullChildrenList->end());
+    fullChildrenList->erase(std::remove_if(fullChildrenList->begin(), fullChildrenList->end(),
+                                [id](const auto& node) { return id == node->GetId(); }),
+        fullChildrenList->end());
 
     // Move the fullChildrenList to fullChildrenList_ atomically
     ChildrenListSharedPtr constFullChildrenList = std::move(fullChildrenList);

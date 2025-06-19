@@ -24,25 +24,21 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION,
 namespace OHOS {
 namespace Media {
 
-#define ABQ_IPC_DEFINE_VARIABLES                                                  \
-    MessageParcel arguments;                                                      \
-    MessageParcel reply;                                                          \
-    MessageOption option;                                                         \
-    FALSE_RETURN_V(arguments.WriteInterfaceToken(GetDescriptor()),                \
-        Status::ERROR_IPC_WRITE_INTERFACE_TOKEN)
+#define ABQ_IPC_DEFINE_VARIABLES \
+    MessageParcel arguments;     \
+    MessageParcel reply;         \
+    MessageOption option;        \
+    FALSE_RETURN_V(arguments.WriteInterfaceToken(GetDescriptor()), Status::ERROR_IPC_WRITE_INTERFACE_TOKEN)
 
-#define ABQ_IPC_SEND_REQUEST(command)                                             \
-    do {                                                                          \
-        NZERO_RETURN_V(Remote()->SendRequest(command, arguments, reply, option),  \
-            Status::ERROR_IPC_SEND_REQUEST);                                      \
-        NOK_RETURN(static_cast<Status>(reply.ReadInt32()));                       \
+#define ABQ_IPC_SEND_REQUEST(command)                                                                             \
+    do {                                                                                                          \
+        NZERO_RETURN_V(Remote()->SendRequest(command, arguments, reply, option), Status::ERROR_IPC_SEND_REQUEST); \
+        NOK_RETURN(static_cast<Status>(reply.ReadInt32()));                                                       \
     } while (0)
-
 
 class AVBufferQueueProducerProxyImpl : public AVBufferQueueProducerProxy {
 public:
-    explicit AVBufferQueueProducerProxyImpl(const sptr<IRemoteObject>& object)
-        : AVBufferQueueProducerProxy(object) { }
+    explicit AVBufferQueueProducerProxyImpl(const sptr<IRemoteObject>& object) : AVBufferQueueProducerProxy(object) {}
     ~AVBufferQueueProducerProxyImpl() override = default;
     AVBufferQueueProducerProxyImpl(const AVBufferQueueProducerProxyImpl&) = delete;
     AVBufferQueueProducerProxyImpl operator=(const AVBufferQueueProducerProxyImpl&) = delete;
@@ -50,8 +46,8 @@ public:
     uint32_t GetQueueSize() override;
     Status SetQueueSize(uint32_t size) override;
 
-    Status RequestBuffer(std::shared_ptr<AVBuffer>& outBuffer,
-        const AVBufferConfig& config, int32_t timeoutMs) override;
+    Status RequestBuffer(
+        std::shared_ptr<AVBuffer>& outBuffer, const AVBufferConfig& config, int32_t timeoutMs) override;
     Status PushBuffer(const std::shared_ptr<AVBuffer>& inBuffer, bool available) override;
     Status ReturnBuffer(const std::shared_ptr<AVBuffer>& inBuffer, bool available) override;
 
@@ -62,6 +58,7 @@ public:
     Status RemoveBufferFilledListener(sptr<IBrokerListener>& listener) override;
     Status SetBufferAvailableListener(sptr<IProducerListener>& listener) override;
     Status Clear() override;
+
 private:
     static inline BrokerDelegator<AVBufferQueueProducerProxyImpl> delegator_;
 };
@@ -73,7 +70,8 @@ std::shared_ptr<AVBufferQueueProducerProxy> AVBufferQueueProducerProxy::Create(c
 }
 
 AVBufferQueueProducerProxy::AVBufferQueueProducerProxy(const sptr<IRemoteObject>& object)
-    : IRemoteProxy<AVBufferQueueProducer>(object) { }
+    : IRemoteProxy<AVBufferQueueProducer>(object)
+{}
 
 uint32_t AVBufferQueueProducerProxyImpl::GetQueueSize()
 {
@@ -97,8 +95,8 @@ Status AVBufferQueueProducerProxyImpl::SetQueueSize(uint32_t size)
     return Status::OK;
 }
 
-Status AVBufferQueueProducerProxyImpl::RequestBuffer(std::shared_ptr<AVBuffer>& outBuffer,
-                                                     const AVBufferConfig& config, int32_t timeoutMs)
+Status AVBufferQueueProducerProxyImpl::RequestBuffer(
+    std::shared_ptr<AVBuffer>& outBuffer, const AVBufferConfig& config, int32_t timeoutMs)
 {
     ABQ_IPC_DEFINE_VARIABLES;
 
@@ -182,11 +180,11 @@ Status AVBufferQueueProducerProxyImpl::SetBufferFilledListener(sptr<IBrokerListe
 Status AVBufferQueueProducerProxyImpl::RemoveBufferFilledListener(sptr<IBrokerListener>& listener)
 {
     ABQ_IPC_DEFINE_VARIABLES;
- 
+
     arguments.WriteRemoteObject(listener->AsObject());
- 
+
     ABQ_IPC_SEND_REQUEST(PRODUCER_REMOVE_FILLED_LISTENER);
- 
+
     return Status::OK;
 }
 

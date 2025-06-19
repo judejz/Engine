@@ -47,12 +47,9 @@ ImageReceiver::~ImageReceiver()
     bufferProcessor_ = nullptr;
 }
 
-enum class Mode {
-    MODE_PREVIEW = 0,
-    MODE_PHOTO
-};
+enum class Mode { MODE_PREVIEW = 0, MODE_PHOTO };
 
-int64_t PackImage(int &fd, std::unique_ptr<PixelMap> pixelMap)
+int64_t PackImage(int& fd, std::unique_ptr<PixelMap> pixelMap)
 {
     IMAGE_LOGD("PackImage");
     ImagePacker imagePacker;
@@ -83,15 +80,12 @@ int64_t PackImage(int &fd, std::unique_ptr<PixelMap> pixelMap)
 
 std::unique_ptr<PixelMap> ImageReceiver::getSurfacePixelMap(InitializationOptions initializationOpts)
 {
-    uint32_t *addr = reinterpret_cast<uint32_t *>(iraContext_->currentBuffer_->GetVirAddr());
+    uint32_t* addr = reinterpret_cast<uint32_t*>(iraContext_->currentBuffer_->GetVirAddr());
     int32_t size = iraContext_->currentBuffer_->GetSize();
     return PixelMap::Create(addr, (uint32_t)size, initializationOpts);
 }
 
-static int32_t SaveSTP(uint32_t *buffer,
-                       uint32_t bufferSize,
-                       int &fd,
-                       InitializationOptions initializationOpts)
+static int32_t SaveSTP(uint32_t* buffer, uint32_t bufferSize, int& fd, InitializationOptions initializationOpts)
 {
     int64_t errorCode = -1;
     std::unique_ptr<PixelMap> pixelMap = PixelMap::Create(buffer, bufferSize, initializationOpts);
@@ -113,13 +107,12 @@ static int32_t SaveSTP(uint32_t *buffer,
     return errorCode;
 }
 
-int32_t ImageReceiver::SaveBufferAsImage(int &fd,
-                                         OHOS::sptr<OHOS::SurfaceBuffer> buffer,
-                                         InitializationOptions initializationOpts)
+int32_t ImageReceiver::SaveBufferAsImage(
+    int& fd, OHOS::sptr<OHOS::SurfaceBuffer> buffer, InitializationOptions initializationOpts)
 {
     int32_t errorcode = 0;
     if (buffer != nullptr) {
-        uint32_t *addr = reinterpret_cast<uint32_t *>(buffer->GetVirAddr());
+        uint32_t* addr = reinterpret_cast<uint32_t*>(buffer->GetVirAddr());
         int32_t size = buffer->GetSize();
         errorcode = SaveSTP(addr, static_cast<uint32_t>(size), fd, initializationOpts);
         if ((iraContext_->GetReceiverBufferConsumer()) != nullptr) {
@@ -133,8 +126,7 @@ int32_t ImageReceiver::SaveBufferAsImage(int &fd,
     return errorcode;
 }
 
-int32_t ImageReceiver::SaveBufferAsImage(int &fd,
-                                         InitializationOptions initializationOpts)
+int32_t ImageReceiver::SaveBufferAsImage(int& fd, InitializationOptions initializationOpts)
 {
     if (iraContext_->currentBuffer_ != nullptr) {
         return SaveBufferAsImage(fd, iraContext_->currentBuffer_, initializationOpts);
@@ -143,7 +135,7 @@ int32_t ImageReceiver::SaveBufferAsImage(int &fd,
     return 0;
 }
 
-void ImageReceiver::ReleaseBuffer(OHOS::sptr<OHOS::SurfaceBuffer> &buffer) __attribute__((no_sanitize("cfi")))
+void ImageReceiver::ReleaseBuffer(OHOS::sptr<OHOS::SurfaceBuffer>& buffer) __attribute__((no_sanitize("cfi")))
 {
     std::lock_guard<std::mutex> guard(imageReceiverMutex_);
     if (buffer != nullptr) {
@@ -184,10 +176,8 @@ sptr<Surface> ImageReceiver::getSurfaceById(std::string id)
     return surface;
 }
 
-std::shared_ptr<ImageReceiver> ImageReceiver::CreateImageReceiver(int32_t width,
-                                                                  int32_t height,
-                                                                  int32_t format,
-                                                                  int32_t capicity)
+std::shared_ptr<ImageReceiver> ImageReceiver::CreateImageReceiver(
+    int32_t width, int32_t height, int32_t format, int32_t capicity)
 {
     std::shared_ptr<ImageReceiver> iva = std::make_shared<ImageReceiver>();
     iva->iraContext_ = ImageReceiverContext::CreateImageReceiverContext();
@@ -222,12 +212,11 @@ std::shared_ptr<ImageReceiver> ImageReceiver::CreateImageReceiver(int32_t width,
     iva->iraContext_->SetReceiverKey(receiverKey);
     sptr<ImageReceiverSurfaceListener> listener = new ImageReceiverSurfaceListener();
     listener->ir_ = iva;
-    iva->receiverConsumerSurface_->
-    RegisterConsumerListener((sptr<IBufferConsumerListener> &)listener);
+    iva->receiverConsumerSurface_->RegisterConsumerListener((sptr<IBufferConsumerListener>&)listener);
     return iva;
 }
 
-OHOS::sptr<OHOS::SurfaceBuffer> ImageReceiver::ReadNextImage(int64_t &timestamp)
+OHOS::sptr<OHOS::SurfaceBuffer> ImageReceiver::ReadNextImage(int64_t& timestamp)
 {
     int32_t flushFence = 0;
     OHOS::Rect damage = {};
@@ -260,7 +249,7 @@ OHOS::sptr<OHOS::SurfaceBuffer> ImageReceiver::ReadNextImage()
     return iraContext_->GetCurrentBuffer();
 }
 
-OHOS::sptr<OHOS::SurfaceBuffer> ImageReceiver::ReadLastImage(int64_t &timestamp)
+OHOS::sptr<OHOS::SurfaceBuffer> ImageReceiver::ReadLastImage(int64_t& timestamp)
 {
     int32_t flushFence = 0;
     OHOS::Rect damage = {};

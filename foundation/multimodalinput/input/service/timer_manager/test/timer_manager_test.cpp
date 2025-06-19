@@ -11,7 +11,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
-*/
+ */
 
 #include <fstream>
 
@@ -50,7 +50,7 @@ void AddTimerCallback()
 HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_001, TestSize.Level1)
 {
     int32_t repeatCount = 3;
-    int32_t intervalMs  = 1000;
+    int32_t intervalMs = 1000;
     int32_t timerld = TimerMgr->AddTimer(intervalMs, repeatCount, AddTimerCallback);
     EXPECT_EQ(timerld, rightId);
 }
@@ -64,7 +64,7 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_001, TestSize.Level1)
 HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_002, TestSize.Level1)
 {
     int32_t repeatCount = 3;
-    int32_t intervalMs  = 1000;
+    int32_t intervalMs = 1000;
     int32_t timerld = TimerMgr->AddTimer(intervalMs, repeatCount, AddTimerCallback);
     ASSERT_EQ(TimerMgr->RemoveTimer(timerld), rationId);
 }
@@ -107,7 +107,7 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_004, TestSize.Level1)
 HWTEST_F(TimerManagerTest, TimerManagerTest_ManagerTimer_005, TestSize.Level1)
 {
     int32_t repeatCount = 3;
-    int32_t intervalMs  = 1000;
+    int32_t intervalMs = 1000;
     int32_t timerld = TimerMgr->AddTimer(intervalMs, repeatCount, nullptr);
     EXPECT_EQ(timerld, errCode);
 }
@@ -194,7 +194,8 @@ HWTEST_F(TimerManagerTest, TimerManagerTest_CalcNextDelay_001, TestSize.Level1)
 {
     TimerManager timermanager;
     auto ret = timermanager.CalcNextDelay();
-    EXPECT_EQ(ret, -1);;
+    EXPECT_EQ(ret, -1);
+    ;
 }
 
 /**

@@ -22,11 +22,7 @@
 #include "core/components/declaration/svg/svg_fe_declaration.h"
 
 namespace OHOS::Ace {
-enum class FeEdgeMode {
-    EDGE_DUPLICATE,
-    EDGE_WRAP,
-    EDGE_NONE
-};
+enum class FeEdgeMode { EDGE_DUPLICATE, EDGE_WRAP, EDGE_NONE };
 
 struct SvgFeGaussianBlurAttribute : SvgFeAttribute {
     double stdDeviationX = 0.0;

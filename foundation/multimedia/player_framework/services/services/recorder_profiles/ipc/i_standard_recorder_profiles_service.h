@@ -39,7 +39,7 @@ enum class RecorderProfilesServiceMsg : uint32_t {
 class IStandardRecorderProfilesService : public IRemoteBroker {
 public:
     virtual ~IStandardRecorderProfilesService() = default;
-    virtual bool IsAudioRecorderConfigSupported(const RecorderProfilesData &profile) = 0;
+    virtual bool IsAudioRecorderConfigSupported(const RecorderProfilesData& profile) = 0;
     virtual bool HasVideoRecorderProfile(int32_t sourceId, int32_t qualityLevel) = 0;
     virtual std::vector<RecorderProfilesData> GetAudioRecorderCapsInfo() = 0;
     virtual std::vector<RecorderProfilesData> GetVideoRecorderCapsInfo() = 0;
@@ -48,6 +48,6 @@ public:
 
     DECLARE_INTERFACE_DESCRIPTOR(u"IStandardRecorderProfilesService");
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // I_STANDARD_RECORDERPROFILES_SERVICE_H
+} // namespace Media
+} // namespace OHOS
+#endif // I_STANDARD_RECORDERPROFILES_SERVICE_H

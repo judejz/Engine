@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include "uds_client.h"
 
 #include "util.h"
@@ -43,7 +43,7 @@ int32_t UDSClient::ConnectTo()
     return RET_OK;
 }
 
-bool UDSClient::SendMsg(const char *buf, size_t size) const
+bool UDSClient::SendMsg(const char* buf, size_t size) const
 {
     CHKPF(buf);
     if ((size == 0) || (size > MAX_PACKET_BUF_SIZE)) {
@@ -78,14 +78,14 @@ bool UDSClient::SendMsg(const char *buf, size_t size) const
         }
     }
     if (retryCount >= SEND_RETRY_LIMIT || remSize != 0) {
-        MMI_HILOGE("Send too many times:%{public}d/%{public}d,size:%{public}d/%{public}d fd:%{public}d",
-            retryCount, SEND_RETRY_LIMIT, idx, bufSize, fd_);
+        MMI_HILOGE("Send too many times:%{public}d/%{public}d,size:%{public}d/%{public}d fd:%{public}d", retryCount,
+            SEND_RETRY_LIMIT, idx, bufSize, fd_);
         return false;
     }
     return true;
 }
 
-bool UDSClient::SendMsg(const NetPacket &pkt) const
+bool UDSClient::SendMsg(const NetPacket& pkt) const
 {
     if (pkt.ChkRWError()) {
         MMI_HILOGE("Read and write status is error");

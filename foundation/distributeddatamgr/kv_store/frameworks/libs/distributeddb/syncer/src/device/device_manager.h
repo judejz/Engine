@@ -35,20 +35,20 @@ public:
     static uint32_t CalculateLen();
 
     // Initialize the DeviceManager.
-    int Initialize(ICommunicator *communicator, const std::function<void(std::string)> &onlineCallback,
-        const std::function<void(std::string)> &offlineCallback);
+    int Initialize(ICommunicator* communicator, const std::function<void(std::string)>& onlineCallback,
+        const std::function<void(std::string)>& offlineCallback);
 
     // Set The Device online Callback.
-    void RegDeviceOnLineCallBack(const std::function<void(std::string)> &callback);
+    void RegDeviceOnLineCallBack(const std::function<void(std::string)>& callback);
 
     // Set The Device offline Callback.
-    void RegDeviceOffLineCallBack(const std::function<void(std::string)> &callback);
+    void RegDeviceOffLineCallBack(const std::function<void(std::string)>& callback);
 
     // The Device connect message callback, registered to the ICommunicator
-    void OnDeviceConnectCallback(const std::string &targetDev, bool isConnect);
+    void OnDeviceConnectCallback(const std::string& targetDev, bool isConnect);
 
     // Get The online devices list.
-    void GetOnlineDevices(std::vector<std::string> &devices) const;
+    void GetOnlineDevices(std::vector<std::string>& devices) const;
 
 #ifndef OMIT_MULTI_VER
     // Send a BroadCast to all online device.
@@ -56,10 +56,9 @@ public:
 #endif // OMIT_MULTI_VER
 
     // Determine if the device is online.
-    bool IsDeviceOnline(const std::string &deviceId) const;
+    bool IsDeviceOnline(const std::string& deviceId) const;
 
 private:
-
 #ifndef OMIT_MULTI_VER
     // Send a local data changed broadcast.
     int SendLocalDataChanged();
@@ -68,7 +67,7 @@ private:
     std::set<std::string> devices_;
     std::function<void(std::string)> onlineCallback_;
     std::function<void(std::string)> offlineCallback_;
-    ICommunicator *communicator_;
+    ICommunicator* communicator_;
     mutable std::mutex devicesLock_;
 };
 } // namespace DistributedDB

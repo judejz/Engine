@@ -31,7 +31,7 @@ class CJDataChangeListener;
 class ACE_EXPORT LazyForEachFuncs : public FFI::RemoteData {
     CJ_REMOTE_CLASS(LazyForEachFuncs)
 
-public :
+public:
     std::string GenerateKey(int64_t index);
     void GenerateItem(int64_t index);
     int64_t GetTotalCount();

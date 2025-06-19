@@ -32,14 +32,15 @@ namespace NetStack {
 namespace Ssl {
 namespace {
 
-const uint8_t *g_baseFuzzData = nullptr;
+const uint8_t* g_baseFuzzData = nullptr;
 size_t g_baseFuzzSize = 0;
 size_t g_baseFuzzPos = 0;
 [[maybe_unused]] constexpr size_t STR_LEN = 255;
 } // namespace
-template <class T> T GetData()
+template<class T>
+T GetData()
 {
-    T object{};
+    T object {};
     size_t objectSize = sizeof(object);
     if (g_baseFuzzData == nullptr || g_baseFuzzSize <= g_baseFuzzPos || objectSize > g_baseFuzzSize - g_baseFuzzPos) {
         return object;
@@ -52,7 +53,7 @@ template <class T> T GetData()
     return object;
 }
 
-void SetGlobalFuzzData(const uint8_t *data, size_t size)
+void SetGlobalFuzzData(const uint8_t* data, size_t size)
 {
     g_baseFuzzData = data;
     g_baseFuzzSize = size;
@@ -74,9 +75,9 @@ std::string GetStringFromData(int strlen)
     return str;
 }
 
-uint8_t *stringToUint8(const std::string &str)
+uint8_t* stringToUint8(const std::string& str)
 {
-    uint8_t *data = new uint8_t[str.size() + 1];
+    uint8_t* data = new uint8_t[str.size() + 1];
     for (size_t i = 0; i < str.size(); ++i) {
         data[i] = static_cast<uint8_t>(str[i]);
     }
@@ -84,7 +85,7 @@ uint8_t *stringToUint8(const std::string &str)
     return data;
 }
 
-void SetNetStackVerifyCertificationTestOne(const uint8_t *data, size_t size)
+void SetNetStackVerifyCertificationTestOne(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -100,7 +101,7 @@ void SetNetStackVerifyCertificationTestOne(const uint8_t *data, size_t size)
     certBlob.data = nullptr;
 }
 
-void SetNetStackVerifyCertificationTestTwo(const uint8_t *data, size_t size)
+void SetNetStackVerifyCertificationTestTwo(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -116,7 +117,7 @@ void SetNetStackVerifyCertificationTestTwo(const uint8_t *data, size_t size)
     certBlob.data = nullptr;
 }
 
-void SetVerifyCertTestOne(const uint8_t *data, size_t size)
+void SetVerifyCertTestOne(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -132,7 +133,7 @@ void SetVerifyCertTestOne(const uint8_t *data, size_t size)
     certBlob.data = nullptr;
 }
 
-void SetVerifyCertTestTwo(const uint8_t *data, size_t size)
+void SetVerifyCertTestTwo(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -148,7 +149,7 @@ void SetVerifyCertTestTwo(const uint8_t *data, size_t size)
     certBlob.data = nullptr;
 }
 
-void SetFreeResourcesTest(const uint8_t *data, size_t size)
+void SetFreeResourcesTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -159,15 +160,15 @@ void SetFreeResourcesTest(const uint8_t *data, size_t size)
     certBlob.type = CERT_TYPE_PEM;
     certBlob.size = str.size();
     certBlob.data = stringToUint8(str);
-    X509 *cert = PemToX509(certBlob.data, certBlob.size);
-    X509_STORE *store = nullptr;
-    X509_STORE_CTX *ctx = nullptr;
+    X509* cert = PemToX509(certBlob.data, certBlob.size);
+    X509_STORE* store = nullptr;
+    X509_STORE_CTX* ctx = nullptr;
     FreeResources(&cert, &cert, &store, &ctx);
     delete[] certBlob.data;
     certBlob.data = nullptr;
 }
 
-void SetPemToX509Test(const uint8_t *data, size_t size)
+void SetPemToX509Test(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -183,7 +184,7 @@ void SetPemToX509Test(const uint8_t *data, size_t size)
     certBlob.data = nullptr;
 }
 
-void SetDerToX509Test(const uint8_t *data, size_t size)
+void SetDerToX509Test(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -199,7 +200,7 @@ void SetDerToX509Test(const uint8_t *data, size_t size)
     certBlob.data = nullptr;
 }
 
-void SetCertBlobToX509Test(const uint8_t *data, size_t size)
+void SetCertBlobToX509Test(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -215,7 +216,7 @@ void SetCertBlobToX509Test(const uint8_t *data, size_t size)
     certBlob.data = nullptr;
 }
 
-void SetOHNetStackCertVerificationTest(const uint8_t *data, size_t size)
+void SetOHNetStackCertVerificationTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -226,8 +227,8 @@ void SetOHNetStackCertVerificationTest(const uint8_t *data, size_t size)
     certBlob.type = CERT_TYPE_PEM;
     certBlob.size = str.size();
     certBlob.data = stringToUint8(str);
-    OH_NetStack_CertVerification((const struct NetStack_CertBlob *)&certBlob,
-                                 (const struct NetStack_CertBlob *)&certBlob);
+    OH_NetStack_CertVerification(
+        (const struct NetStack_CertBlob*)&certBlob, (const struct NetStack_CertBlob*)&certBlob);
     delete[] certBlob.data;
     certBlob.data = nullptr;
 }
@@ -237,7 +238,7 @@ void SetOHNetStackCertVerificationTest(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::NetStack::Ssl::SetNetStackVerifyCertificationTestOne(data, size);

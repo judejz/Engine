@@ -23,26 +23,20 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string,
-    std::function<std::unique_ptr<JsonValue>(const WrapComposedElement&)>> CREATE_JSON_MAP {
-    { "constructor", [](const WrapComposedElement& inspector) { return inspector.GetConstructor(); } }
-};
+const std::unordered_map<std::string, std::function<std::unique_ptr<JsonValue>(const WrapComposedElement&)>>
+    CREATE_JSON_MAP { { "constructor",
+        [](const WrapComposedElement& inspector) { return inspector.GetConstructor(); } } };
 
 }
 
 void WrapComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("direction: ").append(GetFlexDirection()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("wrap: ").append(GetWrap()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("justifyContent: ").append(GetJustifyContent()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("alignItems: ").append(GetAlignItems()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("alignContent: ").append(GetAlignContent()));
+    DumpLog::GetInstance().AddDesc(std::string("direction: ").append(GetFlexDirection()));
+    DumpLog::GetInstance().AddDesc(std::string("wrap: ").append(GetWrap()));
+    DumpLog::GetInstance().AddDesc(std::string("justifyContent: ").append(GetJustifyContent()));
+    DumpLog::GetInstance().AddDesc(std::string("alignItems: ").append(GetAlignItems()));
+    DumpLog::GetInstance().AddDesc(std::string("alignContent: ").append(GetAlignContent()));
 }
 
 std::unique_ptr<JsonValue> WrapComposedElement::ToJsonObject() const
@@ -86,10 +80,10 @@ std::string WrapComposedElement::GetWrap() const
     }
     auto renderWrap = AceType::DynamicCast<RenderWrap>(node);
     if (renderWrap) {
-        if (renderWrap->GetDirection() == WrapDirection::HORIZONTAL_REVERSE
-            || renderWrap->GetDirection() == WrapDirection::VERTICAL_REVERSE) {
-                return "FlexWrap.WrapReverse";
-            }
+        if (renderWrap->GetDirection() == WrapDirection::HORIZONTAL_REVERSE ||
+            renderWrap->GetDirection() == WrapDirection::VERTICAL_REVERSE) {
+            return "FlexWrap.WrapReverse";
+        }
         return "FlexWrap.Wrap";
     }
     return "FlexWrap.NoWrap";

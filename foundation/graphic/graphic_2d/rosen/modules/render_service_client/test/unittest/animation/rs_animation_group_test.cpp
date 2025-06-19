@@ -28,8 +28,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 using namespace ANIMATIONTEST;
-class RSAnimationGroupTest : public RSAnimationBaseTest {
-};
+class RSAnimationGroupTest : public RSAnimationBaseTest {};
 
 /**
  * @tc.name: AnimationGroupTest001
@@ -46,13 +45,11 @@ HWTEST_F(RSAnimationGroupTest, AddAnimationTest001, TestSize.Level1)
     auto alphaProperty = std::make_shared<RSAnimatableProperty<float>>(1.f);
     auto boundsStartProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
     auto boundsEndProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto boundsAnimation = std::make_shared<RSSpringAnimation>(boundsProperty,
-        boundsStartProperty, boundsEndProperty);
+    auto boundsAnimation = std::make_shared<RSSpringAnimation>(boundsProperty, boundsStartProperty, boundsEndProperty);
 
     auto alphaStartProperty = std::make_shared<RSAnimatableProperty<float>>(0.f);
     auto alphaEndProperty = std::make_shared<RSAnimatableProperty<float>>(1.f);
-    auto alphaAnimation = std::make_shared<RSSpringAnimation>(alphaProperty,
-        alphaStartProperty, alphaEndProperty);
+    auto alphaAnimation = std::make_shared<RSSpringAnimation>(alphaProperty, alphaStartProperty, alphaEndProperty);
     auto animationGroup = std::make_shared<RSAnimationGroup>();
     animationGroup->AddAnimation(boundsAnimation);
     /**
@@ -94,15 +91,13 @@ HWTEST_F(RSAnimationGroupTest, AddAnimationTest002, TestSize.Level1)
     sleep(DELAY_TIME_ONE);
     auto boundsStartProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
     auto boundsEndProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto boundsAnimation = std::make_shared<RSSpringAnimation>(boundsProperty,
-        boundsStartProperty, boundsEndProperty);
+    auto boundsAnimation = std::make_shared<RSSpringAnimation>(boundsProperty, boundsStartProperty, boundsEndProperty);
     boundsAnimation->SetTimingCurve(RSAnimationTimingCurve::SPRING);
     boundsAnimation->SetDuration(ANIMATION_DURATION);
 
     auto alphaStartProperty = std::make_shared<RSAnimatableProperty<float>>(0.f);
     auto alphaEndProperty = std::make_shared<RSAnimatableProperty<float>>(1.f);
-    auto alphaAnimation = std::make_shared<RSSpringAnimation>(alphaProperty,
-        alphaStartProperty, alphaEndProperty);
+    auto alphaAnimation = std::make_shared<RSSpringAnimation>(alphaProperty, alphaStartProperty, alphaEndProperty);
     alphaAnimation->SetTimingCurve(RSAnimationTimingCurve::SPRING);
     alphaAnimation->SetDuration(ANIMATION_DURATION);
     auto animationGroup = std::make_shared<RSAnimationGroup>();
@@ -139,15 +134,13 @@ HWTEST_F(RSAnimationGroupTest, AddAnimationTest003, TestSize.Level1)
     sleep(DELAY_TIME_ONE);
     auto boundsStartProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
     auto boundsEndProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto boundsAnimation = std::make_shared<RSCurveAnimation>(boundsProperty,
-        boundsStartProperty, boundsEndProperty);
+    auto boundsAnimation = std::make_shared<RSCurveAnimation>(boundsProperty, boundsStartProperty, boundsEndProperty);
     boundsAnimation->SetTimingCurve(RSAnimationTimingCurve::EASE);
     boundsAnimation->SetDuration(ANIMATION_DURATION);
 
     auto alphaStartProperty = std::make_shared<RSAnimatableProperty<float>>(0.f);
     auto alphaEndProperty = std::make_shared<RSAnimatableProperty<float>>(1.f);
-    auto alphaAnimation = std::make_shared<RSCurveAnimation>(alphaProperty,
-        alphaStartProperty, alphaEndProperty);
+    auto alphaAnimation = std::make_shared<RSCurveAnimation>(alphaProperty, alphaStartProperty, alphaEndProperty);
     alphaAnimation->SetTimingCurve(RSAnimationTimingCurve::EASE);
     alphaAnimation->SetDuration(ANIMATION_DURATION);
     auto animationGroup = std::make_shared<RSAnimationGroup>();
@@ -227,13 +220,11 @@ HWTEST_F(RSAnimationGroupTest, RemoveAnimationTest001, TestSize.Level1)
     auto alphaProperty = std::make_shared<RSAnimatableProperty<float>>(1.f);
     auto boundsStartProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
     auto boundsEndProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto boundsAnimation = std::make_shared<RSSpringAnimation>(boundsProperty,
-        boundsStartProperty, boundsEndProperty);
+    auto boundsAnimation = std::make_shared<RSSpringAnimation>(boundsProperty, boundsStartProperty, boundsEndProperty);
 
     auto alphaStartProperty = std::make_shared<RSAnimatableProperty<float>>(0.f);
     auto alphaEndProperty = std::make_shared<RSAnimatableProperty<float>>(1.f);
-    auto alphaAnimation = std::make_shared<RSSpringAnimation>(alphaProperty,
-        alphaStartProperty, alphaEndProperty);
+    auto alphaAnimation = std::make_shared<RSSpringAnimation>(alphaProperty, alphaStartProperty, alphaEndProperty);
     auto animationGroup = std::make_shared<RSAnimationGroup>();
     animationGroup->AddAnimation(boundsAnimation);
     /**
@@ -274,15 +265,13 @@ HWTEST_F(RSAnimationGroupTest, RemoveAnimationTest002, TestSize.Level1)
     sleep(DELAY_TIME_ONE);
     auto boundsStartProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
     auto boundsEndProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto boundsAnimation = std::make_shared<RSSpringAnimation>(boundsProperty,
-        boundsStartProperty, boundsEndProperty);
+    auto boundsAnimation = std::make_shared<RSSpringAnimation>(boundsProperty, boundsStartProperty, boundsEndProperty);
     boundsAnimation->SetTimingCurve(RSAnimationTimingCurve::SPRING);
     boundsAnimation->SetDuration(ANIMATION_DURATION);
 
     auto alphaStartProperty = std::make_shared<RSAnimatableProperty<float>>(0.f);
     auto alphaEndProperty = std::make_shared<RSAnimatableProperty<float>>(1.f);
-    auto alphaAnimation = std::make_shared<RSSpringAnimation>(alphaProperty,
-        alphaStartProperty, alphaEndProperty);
+    auto alphaAnimation = std::make_shared<RSSpringAnimation>(alphaProperty, alphaStartProperty, alphaEndProperty);
     alphaAnimation->SetTimingCurve(RSAnimationTimingCurve::SPRING);
     alphaAnimation->SetDuration(ANIMATION_DURATION);
     auto animationGroup = std::make_shared<RSAnimationGroup>();
@@ -320,15 +309,13 @@ HWTEST_F(RSAnimationGroupTest, RemoveAnimationTest003, TestSize.Level1)
     sleep(DELAY_TIME_ONE);
     auto boundsStartProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
     auto boundsEndProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto boundsAnimation = std::make_shared<RSCurveAnimation>(boundsProperty,
-        boundsStartProperty, boundsEndProperty);
+    auto boundsAnimation = std::make_shared<RSCurveAnimation>(boundsProperty, boundsStartProperty, boundsEndProperty);
     boundsAnimation->SetTimingCurve(RSAnimationTimingCurve::EASE);
     boundsAnimation->SetDuration(ANIMATION_DURATION);
 
     auto alphaStartProperty = std::make_shared<RSAnimatableProperty<float>>(0.f);
     auto alphaEndProperty = std::make_shared<RSAnimatableProperty<float>>(1.f);
-    auto alphaAnimation = std::make_shared<RSCurveAnimation>(alphaProperty,
-        alphaStartProperty, alphaEndProperty);
+    auto alphaAnimation = std::make_shared<RSCurveAnimation>(alphaProperty, alphaStartProperty, alphaEndProperty);
     alphaAnimation->SetTimingCurve(RSAnimationTimingCurve::EASE);
     alphaAnimation->SetDuration(ANIMATION_DURATION);
     auto animationGroup = std::make_shared<RSAnimationGroup>();
@@ -417,8 +404,7 @@ HWTEST_F(RSAnimationGroupTest, RSNodeAnimateTest001, TestSize.Level1)
     rsUiDirector->SendMessages();
     sleep(DELAY_TIME_ONE);
     RSAnimationTimingProtocol protocol;
-    auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::SPRING,
-        [&alphaProperty, &boundsProperty]() {
+    auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::SPRING, [&alphaProperty, &boundsProperty]() {
         boundsProperty->Set(ANIMATION_END_BOUNDS);
         alphaProperty->Set(0.f);
     });
@@ -487,15 +473,13 @@ HWTEST_F(RSAnimationGroupTest, RSAnimationGroupStatusTest002, TestSize.Level1)
     sleep(DELAY_TIME_ONE);
     auto boundsStartProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_START_BOUNDS);
     auto boundsEndProperty = std::make_shared<RSAnimatableProperty<Vector4f>>(ANIMATION_END_BOUNDS);
-    auto boundsAnimation = std::make_shared<RSSpringAnimation>(boundsProperty,
-        boundsStartProperty, boundsEndProperty);
+    auto boundsAnimation = std::make_shared<RSSpringAnimation>(boundsProperty, boundsStartProperty, boundsEndProperty);
     boundsAnimation->SetTimingCurve(RSAnimationTimingCurve::SPRING);
     boundsAnimation->SetDuration(ANIMATION_DURATION);
 
     auto alphaStartProperty = std::make_shared<RSAnimatableProperty<float>>(0.f);
     auto alphaEndProperty = std::make_shared<RSAnimatableProperty<float>>(1.f);
-    auto alphaAnimation = std::make_shared<RSSpringAnimation>(alphaProperty,
-        alphaStartProperty, alphaEndProperty);
+    auto alphaAnimation = std::make_shared<RSSpringAnimation>(alphaProperty, alphaStartProperty, alphaEndProperty);
     alphaAnimation->SetTimingCurve(RSAnimationTimingCurve::SPRING);
     alphaAnimation->SetDuration(ANIMATION_DURATION);
     auto animationGroup = std::make_shared<RSAnimationGroup>();

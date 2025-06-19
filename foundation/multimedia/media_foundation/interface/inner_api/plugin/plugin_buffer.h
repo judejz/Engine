@@ -31,24 +31,24 @@ namespace Media {
 namespace Plugins {
 
 // Align value template
-template <typename T>
+template<typename T>
 using MakeUnsigned = typename std::make_unsigned<T>::type;
 
-template <typename T, typename U>
+template<typename T, typename U>
 constexpr T AlignUp(T num, U alignment)
 {
     return (alignment > 0) ? (static_cast<uint64_t>((num + static_cast<MakeUnsigned<T>>(alignment) - 1)) &
-        static_cast<uint64_t>((~(static_cast<MakeUnsigned<T>>(alignment) - 1)))) :
-        num;
+                                 static_cast<uint64_t>((~(static_cast<MakeUnsigned<T>>(alignment) - 1))))
+                           : num;
 }
 
 /**
-* @brief Buffer base class.
-* Contains the data storage of the buffer (buffer description information).
-*
-* @since 1.0
-* @version 1.0
-*/
+ * @brief Buffer base class.
+ * Contains the data storage of the buffer (buffer description information).
+ *
+ * @since 1.0
+ * @version 1.0
+ */
 class Buffer {
 public:
     /// Construct an empty buffer.
@@ -57,8 +57,8 @@ public:
     /// Destructor
     ~Buffer() = default;
 
-    static std::shared_ptr<Buffer> CreateDefaultBuffer(size_t capacity, std::shared_ptr<Allocator> allocator = nullptr,
-                                                       size_t align = 1);
+    static std::shared_ptr<Buffer> CreateDefaultBuffer(
+        size_t capacity, std::shared_ptr<Allocator> allocator = nullptr, size_t align = 1);
 
     std::shared_ptr<Memory> WrapMemory(uint8_t* data, size_t capacity, size_t size);
 

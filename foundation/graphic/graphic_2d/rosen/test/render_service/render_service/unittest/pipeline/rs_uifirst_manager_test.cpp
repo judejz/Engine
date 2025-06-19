@@ -30,14 +30,14 @@ public:
     void SetUp() override;
     void TearDown() override;
 
-    static inline RectI DEFAULT_RECT = {0, 0, 10, 10};
+    static inline RectI DEFAULT_RECT = { 0, 0, 10, 10 };
     static inline uint8_t GROUPED_BY_ANIM = 1;
     static inline NodeId INVALID_NODEID = 0xFFFF;
     static inline RSMainThread* mainThread_;
     static inline RSUifirstManager& uifirstManager_ = RSUifirstManager::Instance();
     static inline Occlusion::Region DEFAULT_VISIBLE_REGION = Occlusion::Rect(0, 0, 10, 10);
-    static inline RectI VISIBLE_DIRTY_REGION = {0, 0, 10, 10};
-    static inline RectI INVISIBLE_DIRTY_REGION = {20, 20, 10, 10};
+    static inline RectI VISIBLE_DIRTY_REGION = { 0, 0, 10, 10 };
+    static inline RectI INVISIBLE_DIRTY_REGION = { 20, 20, 10, 10 };
 };
 
 void RSUifirstManagerTest::SetUpTestCase()
@@ -166,7 +166,7 @@ HWTEST_F(RSUifirstManagerTest, MergeOldDirty003, TestSize.Level1)
     auto childNode = RSTestUtil::CreateSurfaceNode();
     ASSERT_NE(childNode, nullptr);
     childNode->SetSurfaceNodeType(RSSurfaceNodeType::APP_WINDOW_NODE);
-    childNode->oldDirty_= RSUifirstManagerTest::DEFAULT_RECT;
+    childNode->oldDirty_ = RSUifirstManagerTest::DEFAULT_RECT;
     surfaceNode->AddChild(childNode);
     surfaceNode->GenerateFullChildrenList();
     uifirstManager_.MergeOldDirty(*surfaceNode);
@@ -287,7 +287,7 @@ HWTEST_F(RSUifirstManagerTest, ProcessDoneNode001, TestSize.Level1)
     uifirstManager_.capturedNodes_.push_back(id);
     uifirstManager_.ProcessDoneNode();
     EXPECT_TRUE(uifirstManager_.capturedNodes_.empty());
-    
+
     auto surfaceRenderNode = std::make_shared<RSSurfaceRenderNode>(id);
     auto adapter = DrawableV2::RSRenderNodeDrawableAdapter::OnGenerate(surfaceRenderNode);
     uifirstManager_.subthreadProcessingNode_.insert(std::make_pair(id, adapter));
@@ -679,7 +679,7 @@ HWTEST_F(RSUifirstManagerTest, NotifyUIStartingWindow, TestSize.Level1)
     EXPECT_TRUE(parentNode);
     parentNode->SetSurfaceNodeType(RSSurfaceNodeType::LEASH_WINDOW_NODE);
     uifirstManager_.NotifyUIStartingWindow(id, false);
-    
+
     mainThread_->GetContext().GetMutableNodeMap().renderNodeMap_[parentNode->GetId()] = parentNode;
 
     auto childNode = std::make_shared<RSSurfaceRenderNode>(1, rsContext);
@@ -1404,4 +1404,4 @@ HWTEST_F(RSUifirstManagerTest, DoPurgePendingPostNodes001, TestSize.Level1)
     uifirstManager_.DoPurgePendingPostNodes(pendingNode);
     EXPECT_FALSE(pendingNode.empty());
 }
-}
+} // namespace OHOS::Rosen

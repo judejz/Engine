@@ -36,7 +36,7 @@ static void ThreadMain(OH_NativeVSync* nativeVSync)
     }
     std::cout << "vsync come, end this thread\n";
 }
-int32_t main(int32_t argc, const char *argv[])
+int32_t main(int32_t argc, const char* argv[])
 {
     char name[] = "hello_vsync";
     OH_NativeVSync* nativeVSync = OH_NativeVSync_Create(name, strlen(name));

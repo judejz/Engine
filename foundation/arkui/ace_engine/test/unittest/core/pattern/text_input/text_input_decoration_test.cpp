@@ -51,8 +51,8 @@ HWTEST_F(TextInputDecorationUXTest, TextInputToJsonValue004, TestSize.Level1)
      * @tc.expected: check decoration in TextInput JSON is NONE, BLACK, SOLID
      */
     EXPECT_TRUE(decorationJson->Contains("type"));
-    EXPECT_TRUE(decorationJson->GetValue("type")->GetString() ==
-                V2::ConvertWrapTextDecorationToStirng(TextDecoration::NONE));
+    EXPECT_TRUE(
+        decorationJson->GetValue("type")->GetString() == V2::ConvertWrapTextDecorationToStirng(TextDecoration::NONE));
     EXPECT_TRUE(decorationJson->Contains("color"));
     EXPECT_TRUE(decorationJson->GetValue("color")->GetString() == Color::BLACK.ColorToString());
     EXPECT_TRUE(decorationJson->Contains("style"));
@@ -387,7 +387,6 @@ HWTEST_F(TextInputDecorationUXTest, TextInputToJsonValue012, TestSize.Level1)
     EXPECT_TRUE(decorationJson->GetValue("style")->GetString() ==
                 V2::ConvertWrapTextDecorationStyleToString(TextDecorationStyle::SOLID));
 }
-
 
 /**
  * @tc.name: TextInputToJsonValue012

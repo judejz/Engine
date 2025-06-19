@@ -57,6 +57,7 @@ public:
     void NotifyBufferingPercent();
     void NotifyBufferingEnd();
     void NotifyReadFail();
+
 private:
     Status ParseUriInfo(const std::string& uri);
     Status ReadOfflineFile(int32_t streamId, std::shared_ptr<Buffer>& buffer, uint64_t offset, size_t expectedLen);
@@ -79,39 +80,39 @@ private:
     void DeleteCacheBuffer(char* buffer, size_t bufferSize);
     void CheckReadTime();
     bool IsValidTime(int64_t curTime, int64_t lastTime);
-    
-    int32_t fd_ {-1};
-    int64_t offset_ {0};
-    uint64_t size_ {0};
-    uint64_t fileSize_ {0};
-    Seekable seekable_ {Seekable::SEEKABLE};
-    std::atomic<uint64_t> position_ {0};
-    Callback* callback_ {nullptr};
-    std::atomic<bool> isBuffering_ {false};
-    std::atomic<bool> isInterrupted_ {false};
-    std::atomic<bool> isReadBlocking_ {true};
-    std::atomic<bool> inSeek_ {false};
+
+    int32_t fd_ { -1 };
+    int64_t offset_ { 0 };
+    uint64_t size_ { 0 };
+    uint64_t fileSize_ { 0 };
+    Seekable seekable_ { Seekable::SEEKABLE };
+    std::atomic<uint64_t> position_ { 0 };
+    Callback* callback_ { nullptr };
+    std::atomic<bool> isBuffering_ { false };
+    std::atomic<bool> isInterrupted_ { false };
+    std::atomic<bool> isReadBlocking_ { true };
+    std::atomic<bool> inSeek_ { false };
     std::shared_ptr<Task> downloadTask_;
     std::shared_mutex mutex_;
-    bool isReadFrame_ {false};
-    bool isSeekHit_ {false};
-    std::atomic<uint64_t> cachePosition_ {0};
-    int64_t waterLineAbove_ {0};
-    bool isCloudFile_ {false};
+    bool isReadFrame_ { false };
+    bool isSeekHit_ { false };
+    std::atomic<uint64_t> cachePosition_ { 0 };
+    int64_t waterLineAbove_ { 0 };
+    bool isCloudFile_ { false };
     std::shared_ptr<RingBuffer> ringBuffer_;
 
-    int64_t ringBufferSize_ {0};
-    uint64_t downloadSize_ {0};
+    int64_t ringBufferSize_ { 0 };
+    uint64_t downloadSize_ { 0 };
     SteadyClock steadyClock_;
     SteadyClock steadyClock2_;
-    int64_t lastCheckTime_ {0};
-    int32_t currentBitRate_ {0};
-    float avgDownloadSpeed_ {0};
-    int64_t curReadTime_ {0};
-    int64_t retryTimes_ {0};
-    int64_t lastReadTime_ {0};
+    int64_t lastCheckTime_ { 0 };
+    int32_t currentBitRate_ { 0 };
+    float avgDownloadSpeed_ { 0 };
+    int64_t curReadTime_ { 0 };
+    int64_t retryTimes_ { 0 };
+    int64_t lastReadTime_ { 0 };
 };
-} // namespace FileSource
+} // namespace FileFdSource
 } // namespace Plugins
 } // namespace Media
 } // namespace OHOS

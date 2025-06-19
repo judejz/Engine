@@ -38,10 +38,10 @@ public:
     using SharedConn = std::shared_ptr<Connection>;
     using SharedConns = std::vector<SharedConn>;
     static constexpr std::chrono::milliseconds INVALID_TIME = std::chrono::milliseconds(0);
-    static std::shared_ptr<ConnectionPool> Create(const RdbStoreConfig &storeConfig, int &errCode);
+    static std::shared_ptr<ConnectionPool> Create(const RdbStoreConfig& storeConfig, int& errCode);
     ~ConnectionPool();
-    static std::pair<RebuiltType, std::shared_ptr<ConnectionPool>> HandleDataCorruption
-        (const RdbStoreConfig &storeConfig, int &errCode);
+    static std::pair<RebuiltType, std::shared_ptr<ConnectionPool>> HandleDataCorruption(
+        const RdbStoreConfig& storeConfig, int& errCode);
     std::pair<int32_t, std::shared_ptr<Connection>> CreateConnection(bool isReadOnly);
     SharedConn AcquireConnection(bool isReadOnly);
     SharedConn Acquire(bool isReadOnly, std::chrono::milliseconds ms = INVALID_TIME);
@@ -51,11 +51,11 @@ public:
     std::pair<int32_t, SharedConn> DisableWal();
     int32_t EnableWal();
     int RestartReaders();
-    int ConfigLocale(const std::string &localeStr);
-    int ChangeDbFileForRestore(const std::string &newPath, const std::string &backupPath,
-        const std::vector<uint8_t> &newKey, SlaveStatus &slaveStatus);
-    std::stack<BaseTransaction> &GetTransactionStack();
-    std::mutex &GetTransactionStackMutex();
+    int ConfigLocale(const std::string& localeStr);
+    int ChangeDbFileForRestore(const std::string& newPath, const std::string& backupPath,
+        const std::vector<uint8_t>& newKey, SlaveStatus& slaveStatus);
+    std::stack<BaseTransaction>& GetTransactionStack();
+    std::mutex& GetTransactionStackMutex();
     int AcquireTransaction();
     void ReleaseTransaction();
     void CloseAllConnections();
@@ -92,9 +92,9 @@ private:
         std::mutex mutex_;
         std::condition_variable cond_;
         Creator creator_ = nullptr;
-        std::pair<int32_t, std::shared_ptr<ConnNode>> Initialize(Creator creator, int32_t max, int32_t timeout,
-            bool disable, bool acquire = false);
-        int32_t ConfigLocale(const std::string &locale);
+        std::pair<int32_t, std::shared_ptr<ConnNode>> Initialize(
+            Creator creator, int32_t max, int32_t timeout, bool disable, bool acquire = false);
+        int32_t ConfigLocale(const std::string& locale);
         std::shared_ptr<ConnNode> Acquire(std::chrono::milliseconds milliS);
         std::list<std::shared_ptr<ConnNode>> AcquireAll(std::chrono::milliseconds milliS);
 
@@ -103,24 +103,24 @@ private:
         int32_t Release(std::shared_ptr<ConnNode> node);
         int32_t Clear();
         bool IsFull();
-        int32_t Dump(const char *header);
+        int32_t Dump(const char* header);
 
     private:
         int32_t ExtendNode();
         int32_t RelDetails(std::shared_ptr<ConnNode> node);
     };
 
-    explicit ConnectionPool(const RdbStoreConfig &storeConfig);
+    explicit ConnectionPool(const RdbStoreConfig& storeConfig);
     std::pair<int32_t, std::shared_ptr<Connection>> Init(bool isAttach = false, bool needWriter = false);
-    int32_t GetMaxReaders(const RdbStoreConfig &config);
+    int32_t GetMaxReaders(const RdbStoreConfig& config);
     std::shared_ptr<Connection> Convert2AutoConn(std::shared_ptr<ConnNode> node);
     void ReleaseNode(std::shared_ptr<ConnNode> node);
-    int RestoreByDbSqliteType(const std::string &newPath, const std::string &backupPath, SlaveStatus &slaveStatus);
+    int RestoreByDbSqliteType(const std::string& newPath, const std::string& backupPath, SlaveStatus& slaveStatus);
 
     static constexpr int LIMITATION = 1024;
     static constexpr uint32_t ITER_V1 = 5000;
     static constexpr uint32_t ITERS_COUNT = 2;
-    const RdbStoreConfig &config_;
+    const RdbStoreConfig& config_;
     RdbStoreConfig attachConfig_;
     Container writers_;
     Container readers_;

@@ -29,15 +29,11 @@ using namespace AudioStandard;
 
 namespace OHOS {
 namespace Media {
-SoundPoolSetLoopFuzzer::SoundPoolSetLoopFuzzer()
-{
-}
+SoundPoolSetLoopFuzzer::SoundPoolSetLoopFuzzer() {}
 
-SoundPoolSetLoopFuzzer::~SoundPoolSetLoopFuzzer()
-{
-}
+SoundPoolSetLoopFuzzer::~SoundPoolSetLoopFuzzer() {}
 
-bool SoundPoolSetLoopFuzzer::FuzzSoundPoolSetLoop(uint8_t *data, size_t size)
+bool SoundPoolSetLoopFuzzer::FuzzSoundPoolSetLoop(uint8_t* data, size_t size)
 {
     int maxStreams = 3;
     AudioStandard::AudioRendererInfo audioRenderInfo;
@@ -65,8 +61,8 @@ bool SoundPoolSetLoopFuzzer::FuzzSoundPoolSetLoop(uint8_t *data, size_t size)
     sleep(waitTime3);
 
     struct PlayParams playParameters;
-    playParameters.loop = *reinterpret_cast<int32_t *>(data);
-    int32_t loop = *reinterpret_cast<int32_t *>(data);
+    playParameters.loop = *reinterpret_cast<int32_t*>(data);
+    int32_t loop = *reinterpret_cast<int32_t*>(data);
     if (soundID > 0) {
         int32_t streamID = TestSoundPool::Play(soundID, playParameters);
         sleep(waitTime1);
@@ -74,7 +70,7 @@ bool SoundPoolSetLoopFuzzer::FuzzSoundPoolSetLoop(uint8_t *data, size_t size)
             TestSoundPool::SetLoop(streamID, loop);
             sleep(waitTime1);
         }
-        int32_t streamId = *reinterpret_cast<int32_t *>(data);
+        int32_t streamId = *reinterpret_cast<int32_t*>(data);
         TestSoundPool::SetLoop(streamId, loop);
         sleep(waitTime1);
     } else {
@@ -85,7 +81,7 @@ bool SoundPoolSetLoopFuzzer::FuzzSoundPoolSetLoop(uint8_t *data, size_t size)
 }
 } // namespace Media
 
-bool FuzzTestSoundPoolSetLoop(uint8_t *data, size_t size)
+bool FuzzTestSoundPoolSetLoop(uint8_t* data, size_t size)
 {
     auto soundPool_ = std::make_unique<SoundPoolSetLoopFuzzer>();
     return soundPool_->FuzzSoundPoolSetLoop(data, size);
@@ -93,7 +89,7 @@ bool FuzzTestSoundPoolSetLoop(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     FuzzTestSoundPoolSetLoop(data, size);

@@ -52,5 +52,5 @@ bool RenderBackendUtils::RenderBackendUtils::IsValidFrame(const std::shared_ptr<
 #endif
     return true;
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

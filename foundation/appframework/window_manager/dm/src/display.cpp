@@ -28,7 +28,7 @@ class Display::Impl : public RefBase {
 public:
     Impl(const std::string& name, sptr<DisplayInfo> info)
     {
-        name_= name;
+        name_ = name;
         displayInfo_ = info;
     }
     ~Impl() = default;
@@ -36,14 +36,9 @@ public:
     DEFINE_VAR_FUNC_GET_SET_WITH_LOCK(sptr<DisplayInfo>, DisplayInfo, displayInfo);
 };
 
-Display::Display(const std::string& name, sptr<DisplayInfo> info)
-    : pImpl_(new Impl(name, info))
-{
-}
+Display::Display(const std::string& name, sptr<DisplayInfo> info) : pImpl_(new Impl(name, info)) {}
 
-Display::~Display()
-{
-}
+Display::~Display() {}
 
 DisplayId Display::GetId() const
 {
@@ -59,9 +54,7 @@ void Display::UpdateDisplayInfo(sptr<DisplayInfo> displayInfo) const
     pImpl_->SetDisplayInfo(displayInfo);
 }
 
-void Display::UpdateDisplayInfo() const
-{
-}
+void Display::UpdateDisplayInfo() const {}
 
 sptr<DisplayInfo> Display::GetDisplayInfo() const
 {

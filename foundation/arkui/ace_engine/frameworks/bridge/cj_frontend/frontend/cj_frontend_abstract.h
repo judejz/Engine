@@ -35,7 +35,7 @@
 namespace OHOS::Ace {
 
 class ACE_EXPORT CJFrontendAbstract : public Frontend {
-DECLARE_ACE_TYPE(CJFrontendAbstract, Frontend)
+    DECLARE_ACE_TYPE(CJFrontendAbstract, Frontend)
 public:
     // page lifecycle
     bool OnBackPressed() override;
@@ -66,16 +66,46 @@ public:
         return pageRouterManager_->GetParams();
     }
 
-    RefPtr<AccessibilityManager> GetAccessibilityManager() const override { return accessibilityManager_; }
-    WindowConfig& GetWindowConfig() override { return manifestParser_->GetWindowConfig(); }
-    bool IsForeground() override { return foregroundFrontend_; }
-    RefPtr<CJPageRouterAbstract> GetPageRouterManager() const { return pageRouterManager_; }
-    void SetStageModel(bool isStageModel) { isStageModel_ = isStageModel; }
-    bool IsStageModel() const { return isStageModel_; }
-    void SetRuntimeContext(std::weak_ptr<void> context) { runtimeContext_ = context; }
-    std::weak_ptr<void> GetRuntimeContext() const { return runtimeContext_; }
-    void SetAceAbility(std::weak_ptr<void> aceAbility) { aceAbility_ = aceAbility; }
-    std::weak_ptr<void> GetAceAbility() const { return aceAbility_; }
+    RefPtr<AccessibilityManager> GetAccessibilityManager() const override
+    {
+        return accessibilityManager_;
+    }
+    WindowConfig& GetWindowConfig() override
+    {
+        return manifestParser_->GetWindowConfig();
+    }
+    bool IsForeground() override
+    {
+        return foregroundFrontend_;
+    }
+    RefPtr<CJPageRouterAbstract> GetPageRouterManager() const
+    {
+        return pageRouterManager_;
+    }
+    void SetStageModel(bool isStageModel)
+    {
+        isStageModel_ = isStageModel;
+    }
+    bool IsStageModel() const
+    {
+        return isStageModel_;
+    }
+    void SetRuntimeContext(std::weak_ptr<void> context)
+    {
+        runtimeContext_ = context;
+    }
+    std::weak_ptr<void> GetRuntimeContext() const
+    {
+        return runtimeContext_;
+    }
+    void SetAceAbility(std::weak_ptr<void> aceAbility)
+    {
+        aceAbility_ = aceAbility;
+    }
+    std::weak_ptr<void> GetAceAbility() const
+    {
+        return aceAbility_;
+    }
     const RefPtr<PipelineBase>& GetPipelineContext()
     {
         return pipelineContextHolder_.Get();
@@ -93,7 +123,7 @@ public:
     void ShowToast(const std::string& message, int32_t duration, const std::string& bottom,
         const NG::ToastShowMode& showMode = NG::ToastShowMode::DEFAULT);
 
-    void OpenCustomDialog(const PromptDialogAttr &dialogAttr, std::function<void(int32_t)> &&callback);
+    void OpenCustomDialog(const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback);
 
     void CloseCustomDialog(int32_t id);
 
@@ -106,7 +136,7 @@ public:
     void ShowActionMenu(const std::string& title, const std::vector<ButtonInfo>& button,
         std::function<void(int32_t, int32_t)>&& callback);
     void ShowActionMenuInner(DialogProperties& dialogProperties, const std::vector<ButtonInfo>& button,
-    std::function<void(int32_t, int32_t)>&& callback);
+        std::function<void(int32_t, int32_t)>&& callback);
 
     // ----------------
     // Font
@@ -142,7 +172,10 @@ protected:
 public:
     // implement later
     void DumpFrontend() const override {}
-    std::string GetPagePath() const override { return ""; }
+    std::string GetPagePath() const override
+    {
+        return "";
+    }
     void TriggerGarbageCollection() override {}
     void DumpHeapSnapshot(bool isPrivate) override {}
     void OnSurfaceChanged(int32_t width, int32_t height) override {};
@@ -157,7 +190,10 @@ public:
     {
         return pageRouterManager_->GetStackSize();
     }
-    RefPtr<AcePage> GetPage(int32_t pageId) const override { return nullptr; }
+    RefPtr<AcePage> GetPage(int32_t pageId) const override
+    {
+        return nullptr;
+    }
     void SendCallbackMessage(const std::string& callbackId, const std::string& data) const override {}
     void SetJsMessageDispatcher(const RefPtr<JsMessageDispatcher>& dispatcher) const override {}
     void TransferComponentResponseData(int32_t callbackId, int32_t code, std::vector<uint8_t>&& data) const override {}
@@ -173,19 +209,28 @@ public:
     void OnNewWant(const std::string& data) override {}
     void OnActive() override {}
     void OnInactive() override {}
-    bool OnStartContinuation() override { return false; }
+    bool OnStartContinuation() override
+    {
+        return false;
+    }
     void OnCompleteContinuation(int32_t code) override {}
     void OnSaveData(std::string& data) override {}
     void GetPluginsUsed(std::string& data) override {}
-    bool OnRestoreData(const std::string& data) override { return false; }
+    bool OnRestoreData(const std::string& data) override
+    {
+        return false;
+    }
     void OnRemoteTerminated() override {}
     void OnNewRequest(const std::string& data) override {}
     void OnMemoryLevel(const int32_t level) override {}
     void NotifyAppStorage(const std::string& key, const std::string& value) override {}
     void OnLayoutCompleted(const std::string& componentId) override {}
     void OnDrawCompleted(const std::string& componentId) override {}
-    RefPtr<AceEventHandler> GetEventHandler() override { return nullptr; };
+    RefPtr<AceEventHandler> GetEventHandler() override
+    {
+        return nullptr;
+    };
 };
-}
+} // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_CJ_FRONTEND_CJ_FRONTEDN_COMMON_H

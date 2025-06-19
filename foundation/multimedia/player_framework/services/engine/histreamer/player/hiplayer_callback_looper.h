@@ -48,7 +48,7 @@ public:
 
     void OnError(PlayerErrorType errorType, int32_t errorCode) override;
 
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody) override;
+    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody) override;
 
     void DoReportCompletedTime();
 
@@ -58,10 +58,9 @@ private:
     void DoReportError(const Any& error);
 
     struct Event {
-        Event(int32_t inWhat, int64_t inWhenMs, Any inAny): what(inWhat), whenMs(inWhenMs),
-            detail(std::move(inAny)) {}
-        int32_t what {0};
-        int64_t whenMs {INT64_MAX};
+        Event(int32_t inWhat, int64_t inWhenMs, Any inAny) : what(inWhat), whenMs(inWhenMs), detail(std::move(inAny)) {}
+        int32_t what { 0 };
+        int64_t whenMs { INT64_MAX };
         Any detail;
     };
 
@@ -70,13 +69,13 @@ private:
 
     std::unique_ptr<OHOS::Media::Task> task_;
     OHOS::Media::Mutex loopMutex_ {};
-    bool taskStarted_ {false};
+    bool taskStarted_ { false };
     IPlayerEngine* playerEngine_ {};
     std::weak_ptr<IPlayerEngineObs> obs_ {};
-    bool reportMediaProgress_ {false};
-    bool isDropMediaProgress_ {false};
-    int64_t reportProgressIntervalMs_ {100}; // default interval is 100 ms
+    bool reportMediaProgress_ { false };
+    bool isDropMediaProgress_ { false };
+    int64_t reportProgressIntervalMs_ { 100 }; // default interval is 100 ms
 };
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_HIPLAYER_CALLBACKER_LOOPER_H

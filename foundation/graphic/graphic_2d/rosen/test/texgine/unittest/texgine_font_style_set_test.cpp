@@ -24,8 +24,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexgineFontStyleSetTest : public testing::Test {
-};
+class TexgineFontStyleSetTest : public testing::Test {};
 
 /**
  * @tc.name:Count
@@ -35,8 +34,7 @@ class TexgineFontStyleSetTest : public testing::Test {
 HWTEST_F(TexgineFontStyleSetTest, Count, TestSize.Level1)
 {
     EXPECT_NO_THROW({
-        std::shared_ptr<TexgineFontStyleSet> tfss1 =
-            std::make_shared<TexgineFontStyleSet>(nullptr);
+        std::shared_ptr<TexgineFontStyleSet> tfss1 = std::make_shared<TexgineFontStyleSet>(nullptr);
         tfss1->Count();
 
         std::shared_ptr<TexgineFontStyleSet> tfss2 =
@@ -55,8 +53,7 @@ HWTEST_F(TexgineFontStyleSetTest, GetStyle, TestSize.Level1)
     std::shared_ptr<TexgineFontStyle> tfs = std::make_shared<TexgineFontStyle>();
     std::shared_ptr<TexgineString> name = std::make_shared<TexgineString>();
     EXPECT_NO_THROW({
-        std::shared_ptr<TexgineFontStyleSet> tfss1 =
-            std::make_shared<TexgineFontStyleSet>(nullptr);
+        std::shared_ptr<TexgineFontStyleSet> tfss1 = std::make_shared<TexgineFontStyleSet>(nullptr);
         tfss1->GetStyle(0, tfs, name);
 
         std::shared_ptr<TexgineFontStyleSet> tfss2 =
@@ -81,8 +78,7 @@ HWTEST_F(TexgineFontStyleSetTest, GetStyle, TestSize.Level1)
 HWTEST_F(TexgineFontStyleSetTest, CreateTypeface, TestSize.Level1)
 {
     EXPECT_NO_THROW({
-        std::shared_ptr<TexgineFontStyleSet> tfss1 =
-            std::make_shared<TexgineFontStyleSet>(nullptr);
+        std::shared_ptr<TexgineFontStyleSet> tfss1 = std::make_shared<TexgineFontStyleSet>(nullptr);
         tfss1->CreateTypeface(0);
 
         std::shared_ptr<TexgineFontStyleSet> tfss2 =
@@ -100,8 +96,7 @@ HWTEST_F(TexgineFontStyleSetTest, MatchStyle, TestSize.Level1)
 {
     std::shared_ptr<TexgineFontStyle> tfs = std::make_shared<TexgineFontStyle>();
     EXPECT_NO_THROW({
-        std::shared_ptr<TexgineFontStyleSet> tfss1 =
-            std::make_shared<TexgineFontStyleSet>(nullptr);
+        std::shared_ptr<TexgineFontStyleSet> tfss1 = std::make_shared<TexgineFontStyleSet>(nullptr);
         tfss1->MatchStyle(tfs);
 
         std::shared_ptr<TexgineFontStyleSet> tfss2 =

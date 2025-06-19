@@ -26,13 +26,13 @@ namespace OHOS {
 namespace NetStack {
 namespace {
 using namespace testing::ext;
-static constexpr const char *REQUEST_ID = "123";
-static constexpr const char *HTTP_VERSION_2 = "2";
-static constexpr const char *REQUEST_URL = "https://127.0.0.1";
-static constexpr const char *REQUEST_IP_ADDRESS = "127.0.0.1";
-static constexpr const char *REQUEST_STRING = "unused";
-static constexpr const char *REQUEST_HEADERS = "HTTP/1.1 200 OK\r\nk:v";
-static constexpr const char *REQUEST_REASON_PARSE = "OK";
+static constexpr const char* REQUEST_ID = "123";
+static constexpr const char* HTTP_VERSION_2 = "2";
+static constexpr const char* REQUEST_URL = "https://127.0.0.1";
+static constexpr const char* REQUEST_IP_ADDRESS = "127.0.0.1";
+static constexpr const char* REQUEST_STRING = "unused";
+static constexpr const char* REQUEST_HEADERS = "HTTP/1.1 200 OK\r\nk:v";
+static constexpr const char* REQUEST_REASON_PARSE = "OK";
 static constexpr const uint64_t REQUEST_BEGIN_TIME = 100;
 static constexpr const double REQUEST_DNS_TIME = 10;
 
@@ -40,7 +40,7 @@ class MockNetworkMessage : public INetworkMessage {
 public:
     MockNetworkMessage() = delete;
 
-    MockNetworkMessage(std::string requestId, CURL *handle)
+    MockNetworkMessage(std::string requestId, CURL* handle)
     {
         requestId_ = requestId;
         requestBeginTime_ = 0;
@@ -52,14 +52,14 @@ public:
     DfxMessage Parse() override;
 
 private:
-    CURL *handle_ = nullptr;
+    CURL* handle_ = nullptr;
 };
 
 MockNetworkMessage::~MockNetworkMessage() = default;
 
 DfxMessage MockNetworkMessage::Parse()
 {
-    DfxMessage msg{};
+    DfxMessage msg {};
     msg.requestId_ = requestId_;
     msg.requestBeginTime_ = requestBeginTime_;
     uint32_t ret = 0;
@@ -75,7 +75,7 @@ DfxMessage MockNetworkMessage::Parse()
     if (ret == 0) {
         msg.responseHttpVersion_ = HTTP_VERSION_2;
     }
-    TimeInfo timeInfo{};
+    TimeInfo timeInfo {};
     ret = GetTimeInfoFromCurlHandle(timeInfo, handle_);
     if (ret == 0) {
         msg.dnsEndTime_ = REQUEST_DNS_TIME;
@@ -84,14 +84,14 @@ DfxMessage MockNetworkMessage::Parse()
     return msg;
 }
 
-CURL *GetCurlHandle()
+CURL* GetCurlHandle()
 {
-    CURL *handle = curl_easy_init();
+    CURL* handle = curl_easy_init();
     curl_easy_setopt(handle, CURLOPT_URL, REQUEST_URL);
     curl_easy_setopt(handle, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_2_0);
     return handle;
 }
-}
+} // namespace
 
 class NetStackNetworkProfilerUtilsTest : public testing::Test {
 public:
@@ -104,7 +104,8 @@ public:
     virtual void TearDown() {}
 };
 
-HWTEST_F(NetStackNetworkProfilerUtilsTest, INetworkMessageTest001, TestSize.Level2) {
+HWTEST_F(NetStackNetworkProfilerUtilsTest, INetworkMessageTest001, TestSize.Level2)
+{
     MockNetworkMessage mockInstance(REQUEST_ID, GetCurlHandle());
     mockInstance.SetRequestBeginTime(REQUEST_BEGIN_TIME);
     DfxMessage msg = mockInstance.Parse();
@@ -117,9 +118,10 @@ HWTEST_F(NetStackNetworkProfilerUtilsTest, INetworkMessageTest001, TestSize.Leve
     EXPECT_EQ(msg.responseReasonPhrase_, REQUEST_REASON_PARSE);
 }
 
-HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpNetworkMessageTest001, TestSize.Level2) {
-    Http::HttpRequestOptions request{};
-    Http::HttpResponse response{};
+HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpNetworkMessageTest001, TestSize.Level2)
+{
+    Http::HttpRequestOptions request {};
+    Http::HttpResponse response {};
     {
         HttpNetworkMessage httpMsg(REQUEST_ID, request, response, GetCurlHandle());
         DfxMessage dfxMsg = httpMsg.Parse();
@@ -127,18 +129,20 @@ HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpNetworkMessageTest001, TestSize.L
     }
 }
 
-HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpNetworkMessageTest002, TestSize.Level2) {
-    Http::HttpRequestOptions request{};
-    Http::HttpResponse response{};
+HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpNetworkMessageTest002, TestSize.Level2)
+{
+    Http::HttpRequestOptions request {};
+    Http::HttpResponse response {};
     HttpNetworkMessage httpMsg(REQUEST_ID, request, response, GetCurlHandle());
     DfxMessage dfxMsg = httpMsg.Parse();
     EXPECT_EQ(dfxMsg.requestId_, REQUEST_ID);
     EXPECT_EQ(dfxMsg.requestBeginTime_, 0);
 }
 
-HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpNetworkMessageTest003, TestSize.Level2) {
-    Http::HttpRequestOptions request{};
-    Http::HttpResponse response{};
+HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpNetworkMessageTest003, TestSize.Level2)
+{
+    Http::HttpRequestOptions request {};
+    Http::HttpResponse response {};
     HttpNetworkMessage httpMsg(REQUEST_ID, request, response, nullptr);
     DfxMessage dfxMsg = httpMsg.Parse();
     EXPECT_EQ(dfxMsg.requestId_, REQUEST_ID);
@@ -146,9 +150,10 @@ HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpNetworkMessageTest003, TestSize.L
     EXPECT_EQ(dfxMsg.dnsEndTime_, 0);
 }
 
-HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpClientNetworkMessageTest001, TestSize.Level2) {
-    HttpClient::HttpClientRequest request{};
-    HttpClient::HttpClientResponse response{};
+HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpClientNetworkMessageTest001, TestSize.Level2)
+{
+    HttpClient::HttpClientRequest request {};
+    HttpClient::HttpClientResponse response {};
     {
         HttpClientNetworkMessage httpClientMsg(REQUEST_ID, request, response, GetCurlHandle());
         DfxMessage dfxMsg = httpClientMsg.Parse();
@@ -156,24 +161,26 @@ HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpClientNetworkMessageTest001, Test
     }
 }
 
-HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpClientNetworkMessageTest002, TestSize.Level2) {
-    HttpClient::HttpClientRequest request{};
-    HttpClient::HttpClientResponse response{};
+HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpClientNetworkMessageTest002, TestSize.Level2)
+{
+    HttpClient::HttpClientRequest request {};
+    HttpClient::HttpClientResponse response {};
     HttpClientNetworkMessage httpClientMsg(REQUEST_ID, request, response, GetCurlHandle());
     DfxMessage dfxMsg = httpClientMsg.Parse();
     EXPECT_EQ(dfxMsg.requestId_, REQUEST_ID);
     EXPECT_EQ(dfxMsg.requestBeginTime_, 0);
 }
 
-HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpClientNetworkMessageTest003, TestSize.Level2) {
-    HttpClient::HttpClientRequest request{};
-    HttpClient::HttpClientResponse response{};
+HWTEST_F(NetStackNetworkProfilerUtilsTest, HttpClientNetworkMessageTest003, TestSize.Level2)
+{
+    HttpClient::HttpClientRequest request {};
+    HttpClient::HttpClientResponse response {};
     HttpClientNetworkMessage httpClientMsg(REQUEST_ID, request, response, nullptr);
     DfxMessage dfxMsg = httpClientMsg.Parse();
     EXPECT_EQ(dfxMsg.requestId_, REQUEST_ID);
     EXPECT_EQ(dfxMsg.requestBeginTime_, 0);
     EXPECT_EQ(dfxMsg.dnsEndTime_, 0);
 }
-}
-}
+} // namespace NetStack
+} // namespace OHOS
 #endif

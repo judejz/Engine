@@ -13,22 +13,22 @@
  * limitations under the License.
  */
 
- /**
+/**
  * @file refbase.h
  *
  * @brief Provide smart pointer implemented in c_utils.
  */
 
- /**
-  * @defgroup SmartPointer
-  * @{
-  * @brief Smart Pointer are pointer-like classes.
-  *
-  * They simulates a pointer while providing added features,
-  * such as automatic memory management.\n
-  * Automatic memory management is mainly about deallocating
-  * the related memory correctly when an object beyonds its life cycle.
-  */
+/**
+ * @defgroup SmartPointer
+ * @{
+ * @brief Smart Pointer are pointer-like classes.
+ *
+ * They simulates a pointer while providing added features,
+ * such as automatic memory management.\n
+ * Automatic memory management is mainly about deallocating
+ * the related memory correctly when an object beyonds its life cycle.
+ */
 
 #ifndef UTILS_BASE_REFBASE_H
 #define UTILS_BASE_REFBASE_H
@@ -85,9 +85,9 @@ public:
 
     RefCounter();
 
-    explicit RefCounter(RefCounter *counter);
+    explicit RefCounter(RefCounter* counter);
 
-    RefCounter &operator=(const RefCounter &counter);
+    RefCounter& operator=(const RefCounter& counter);
 
     virtual ~RefCounter();
 
@@ -137,7 +137,7 @@ public:
      *
      * @return Original (before increment) value of the count.
      */
-    int IncStrongRefCount(const void *objectId);
+    int IncStrongRefCount(const void* objectId);
 
     /**
      * @brief Decrement the strong reference count to the
@@ -147,7 +147,7 @@ public:
      * @note If the strong reference has never existed,
      * decrement will cause no effection.
      */
-    int DecStrongRefCount(const void *objectId);
+    int DecStrongRefCount(const void* objectId);
 
     /**
      * @brief Get the strong reference count to the
@@ -163,7 +163,7 @@ public:
      *
      * @return Original (before increment) value of the count.
      */
-    int IncWeakRefCount(const void *objectId);
+    int IncWeakRefCount(const void* objectId);
 
     /**
      * @brief Decrement the weak reference count to the
@@ -175,7 +175,7 @@ public:
      * or the object with strong reference count of 0 but has not been
      * deallocated due to its extended 'life time', will be deallocated.
      */
-    int DecWeakRefCount(const void *objectId);
+    int DecWeakRefCount(const void* objectId);
 
     /**
      * @brief Get the weak reference count to the
@@ -210,7 +210,7 @@ public:
      * (before increment) of the count will be stored here.
      * @return Return true if the attempt success.
      */
-    bool AttemptIncStrongRef(const void *objectId, int &outCount);
+    bool AttemptIncStrongRef(const void* objectId, int& outCount);
 
     // Only for IPC use.
     /**
@@ -220,7 +220,7 @@ public:
      * @return Return true if the attempt success.
      * @note  Ony for IPC use.
      */
-    bool AttemptIncStrong(const void *objectId);
+    bool AttemptIncStrong(const void* objectId);
 
     /**
      * @brief Check if the corresponding RefBase object
@@ -241,16 +241,16 @@ public:
     void ExtendObjectLifetime();
 
 private:
-    std::atomic<int> atomicStrong_; // = (num of sptr) or Initial-value
-    std::atomic<int> atomicWeak_; // = (num of sptr)+(num of WeakRefCounter)
-    std::atomic<int> atomicRefCount_; // = (num of WeakRefCounter) + 1
+    std::atomic<int> atomicStrong_;         // = (num of sptr) or Initial-value
+    std::atomic<int> atomicWeak_;           // = (num of sptr)+(num of WeakRefCounter)
+    std::atomic<int> atomicRefCount_;       // = (num of WeakRefCounter) + 1
     std::atomic<unsigned int> atomicFlags_; // A life-time extended flag
-    std::atomic<int> atomicAttempt_; // Times of attempts
-    RefPtrCallback callback_ = nullptr; // A callback function to deallocate the corresponding RefBase object
+    std::atomic<int> atomicAttempt_;        // Times of attempts
+    RefPtrCallback callback_ = nullptr;     // A callback function to deallocate the corresponding RefBase object
     static constexpr unsigned int FLAG_EXTEND_LIFE_TIME = 0x00000002; // Extended life-time bit to be set via logic-OR
 #ifdef DEBUG_REFBASE
     RefTracker* refTracker = nullptr;
-    std::mutex trackerMutex;  // To ensure refTracker be thread-safe
+    std::mutex trackerMutex; // To ensure refTracker be thread-safe
     void GetNewTrace(const void* objectId);
     void PrintTracker();
 #endif
@@ -318,7 +318,7 @@ public:
      * @param counter Pointer to corresponding RefCounter object.
      * @param cookie Pointer to corresponding RefBase object.
      */
-    WeakRefCounter(RefCounter *counter, void *cookie);
+    WeakRefCounter(RefCounter* counter, void* cookie);
 
     virtual ~WeakRefCounter();
 
@@ -330,7 +330,7 @@ public:
      * @note Void pointer means you should cast it to the real type, since it
      * can be kinds of subclasses of RefBase.
      */
-    void *GetRefPtr();
+    void* GetRefPtr();
 
     /**
      * @brief Increment the reference count to this WeakRefCounter object.
@@ -340,7 +340,7 @@ public:
      * referencing this WeakRefCount object.
      * @see RefCounter
      */
-    void IncWeakRefCount(const void *objectId);
+    void IncWeakRefCount(const void* objectId);
 
     /**
      * @brief Decrement the reference count to this WeakRefCounter object.
@@ -348,7 +348,7 @@ public:
      * @note This WeakRefCounter object will be deallocated when this count
      * reaches 0.
      */
-    void DecWeakRefCount(const void *objectId);
+    void DecWeakRefCount(const void* objectId);
 
     /**
      * @brief Get the count recorded by this WeakRefCounter object.
@@ -365,21 +365,21 @@ public:
      *
      * @return Return `true` after a success increment.
      */
-    bool AttemptIncStrongRef(const void *objectId);
+    bool AttemptIncStrongRef(const void* objectId);
 
 private:
-    std::atomic<int> atomicWeak_; // Count of references to this WeakRefCounter object
-                                  // The value equals to the total amount of wptrs which
-                                  // reference this WeakRefCounter object
-    RefCounter *refCounter_ = nullptr; // reference to the RefCounter object of corresponding RefBase Object
-    void *cookie_ = nullptr; // Pointer to the corresponding RefBase object
+    std::atomic<int> atomicWeak_;      // Count of references to this WeakRefCounter object
+                                       // The value equals to the total amount of wptrs which
+                                       // reference this WeakRefCounter object
+    RefCounter* refCounter_ = nullptr; // reference to the RefCounter object of corresponding RefBase Object
+    void* cookie_ = nullptr;           // Pointer to the corresponding RefBase object
 };
 
 /**
  * @ingroup SmartPointer
  * @brief A base class which can be managed by a smart pointer.
  *
- * @note All classes which intend to be managed by smart pointers should be 
+ * @note All classes which intend to be managed by smart pointers should be
  * derived from RefBase.
  */
 class RS_EXPORT RefBase {
@@ -392,7 +392,7 @@ public:
      * @note  Note that this method will construct a new RefCounter object,
      * and bind with it.
      */
-    RefBase(const RefBase &);
+    RefBase(const RefBase&);
 
     /**
      * @brief Copy assignment operator of RefBase.
@@ -401,12 +401,12 @@ public:
      * original RefCounter object, then bind a newly constructed
      * RefCounter object.
      */
-    RefBase &operator=(const RefBase &);
+    RefBase& operator=(const RefBase&);
 
     /**
      * @brief Move constructor of RefBase.
      */
-    RefBase(RefBase &&other) noexcept;
+    RefBase(RefBase&& other) noexcept;
 
     /**
      * @brief Move assignment operator of RefBase.
@@ -415,7 +415,7 @@ public:
      * object of the argument `other`, then `other` will unbind the RefCounter
      * object.\n No counts operation will be poccessed.
      */
-    RefBase &operator=(RefBase &&other) noexcept;
+    RefBase& operator=(RefBase&& other) noexcept;
 
     virtual ~RefBase();
 
@@ -444,7 +444,7 @@ public:
      *
      * @note It will atomically increment the weak reference count meanwhile.
      */
-    void IncStrongRef(const void *objectId);
+    void IncStrongRef(const void* objectId);
 
     /**
      * @brief Decrement the strong reference count.
@@ -453,7 +453,7 @@ public:
      * normal life time.\n `OnLastStrongRef()`, which is an empty method by
      * default, will be called when the last strong reference vanishes.
      */
-    void DecStrongRef(const void *objectId);
+    void DecStrongRef(const void* objectId);
 
     /**
      * @brief Get the strong reference count.
@@ -464,38 +464,38 @@ public:
      */
     int GetSptrRefCount();
 
-   /**
-    * @brief Create weak reference to this RefBase object.
-    *
-    * Create a WeakRefCounter object which holds reference to this RefBase
-    * object and set the reference count.
-    *
-    * @param cookie Void pointer to this RefBase object.
-    * @return Pointer to the newly created WeakRefCounter object.
-    * @note Avoid using it independently. Use related methods of wptr.
-    */
-    WeakRefCounter *CreateWeakRef(void *cookie);
+    /**
+     * @brief Create weak reference to this RefBase object.
+     *
+     * Create a WeakRefCounter object which holds reference to this RefBase
+     * object and set the reference count.
+     *
+     * @param cookie Void pointer to this RefBase object.
+     * @return Pointer to the newly created WeakRefCounter object.
+     * @note Avoid using it independently. Use related methods of wptr.
+     */
+    WeakRefCounter* CreateWeakRef(void* cookie);
 
     /**
      * @brief Get the pointer to corresponding counter object.
      *
      * @return Pointer to the counter object.
      */
-    RefCounter *GetRefCounter() const;
+    RefCounter* GetRefCounter() const;
 
     /**
      * @brief Increment the weak reference count.
      *
      * @note Only valid when corresponding RefCounter object exists.
      */
-    void IncWeakRef(const void *objectId);
+    void IncWeakRef(const void* objectId);
 
     /**
      * @brief Decrement the weak reference count.
      *
      * @note Only valid when corresponding RefCounter object exists.
      */
-    void DecWeakRef(const void *objectId);
+    void DecWeakRef(const void* objectId);
 
     /**
      * @brief Get the weak reference count.
@@ -515,7 +515,7 @@ public:
      * @note Note that count of times of attempts will increment by 1
      * after a successful increment.
      */
-    bool AttemptAcquire(const void *objectId);
+    bool AttemptAcquire(const void* objectId);
 
     /**
      * @brief Attempt to increment the strong reference count.
@@ -526,7 +526,7 @@ public:
      * @note Used in various copy constructor of sptr in scenario of
      * interaction between sptr and wptr. Avoid using it independently.
      */
-    bool AttemptIncStrongRef(const void *objectId);
+    bool AttemptIncStrongRef(const void* objectId);
 
     // Only for IPC use.
     /**
@@ -539,7 +539,7 @@ public:
      * @note This method is a simplified version of `AttemptAcquire`, but only
      * for IPC use.
      */
-    bool AttemptIncStrong(const void *objectId);
+    bool AttemptIncStrong(const void* objectId);
 
     /**
      * @brief check if the times of successful attempts of greater than 0.
@@ -564,7 +564,7 @@ public:
      *
      * @note It is an empty function by default.
      */
-    virtual void OnFirstStrongRef(const void *);
+    virtual void OnFirstStrongRef(const void*);
 
     /**
      * @brief An event-drive method, which will be automatically called when
@@ -572,7 +572,7 @@ public:
      *
      * @note It is an empty function by default.
      */
-    virtual void OnLastStrongRef(const void *);
+    virtual void OnLastStrongRef(const void*);
 
     /**
      * @brief An event-drive method, which will be automatically called when
@@ -580,7 +580,7 @@ public:
      *
      * @note It is an empty function by default.
      */
-    virtual void OnLastWeakRef(const void *);
+    virtual void OnLastWeakRef(const void*);
 
     /**
      * @brief An event-drive method, which will be autmatically called when
@@ -589,13 +589,13 @@ public:
      * @note Directly return true by default.
      * @return Return true if success, otherwise return false.
      */
-    virtual bool OnAttemptPromoted(const void *);
+    virtual bool OnAttemptPromoted(const void*);
 
 private:
-    RefCounter *refs_ = nullptr; // Pointer to the corresponding reference counter of this RefBase object
+    RefCounter* refs_ = nullptr; // Pointer to the corresponding reference counter of this RefBase object
 };
 
-template <typename T>
+template<typename T>
 class wptr;
 
 /**
@@ -607,7 +607,7 @@ class wptr;
  * @tparam T Specific class type managed by sptr. This class must inherit
  * from RefBase.
  */
-template <typename T>
+template<typename T>
 class sptr {
     friend class wptr<T>;
 
@@ -622,14 +622,14 @@ public:
      * @note Null sptr will be created if `other` is a `nullptr`.
      * @param other Object to be managed by wptr.
      */
-    sptr(T *other);
+    sptr(T* other);
 
     /**
      * @brief Copy Constructor for sptr with different managed class type(T).
      *
      * @param other Input sptr object.
      */
-    sptr(const sptr<T> &other);
+    sptr(const sptr<T>& other);
 
     /**
      * @brief Move constructor.
@@ -637,7 +637,7 @@ public:
      * @note `other` will be set to a null sptr.
      * @param other Input sptr object.
      */
-    sptr(sptr<T> &&other);
+    sptr(sptr<T>&& other);
 
     /**
      * @brief Move assignment operator.
@@ -645,7 +645,7 @@ public:
      * @param other Input sptr object.
      * @note Original strong reference in target sptr object will be removed.
      */
-    sptr<T> &operator=(sptr<T> &&other);
+    sptr<T>& operator=(sptr<T>&& other);
 
     /**
      * @brief Copy Constructor for sptr with different managed class type(O).
@@ -653,8 +653,8 @@ public:
      * @tparam O Another specific class type managed by `other`.
      * @param other Input sptr object.
      */
-    template <typename O>
-    sptr(const sptr<O> &other);
+    template<typename O>
+    sptr(const sptr<O>& other);
 
     /**
      * @brief Constructor only used in promote process of wptr.
@@ -663,14 +663,14 @@ public:
      * managed object.
      * @param force Only used to identify from other constructor.
      */
-    inline sptr(WeakRefCounter *p, bool force);
+    inline sptr(WeakRefCounter* p, bool force);
 
     /**
      * @brief Get the pointer to the managed object.
      *
      * @return Pointer of the specific managed class type.
      */
-    inline T *GetRefPtr() const
+    inline T* GetRefPtr() const
     {
         return refs_;
     }
@@ -682,7 +682,7 @@ public:
      * @note Avoid using independently, otherwise it will
      * cause mismatch of reference count and thus memory problems.
      */
-    inline void ForceSetRefPtr(T *other);
+    inline void ForceSetRefPtr(T* other);
 
     /**
      * @brief Remove the reference to the managed object held by current sptr.
@@ -698,7 +698,7 @@ public:
      * @note Sptr object itself will not be converted, only the member raw
      * pointer returns.
      */
-    inline operator T *() const
+    inline operator T*() const
     {
         return refs_;
     }
@@ -710,7 +710,7 @@ public:
      *
      * @return Return reference of specific object managed by sptr.
      */
-    inline T &operator*() const
+    inline T& operator*() const
     {
         return *refs_;
     }
@@ -720,7 +720,7 @@ public:
      *
      * It will return the specified member of the object managed by this sptr.
      */
-    inline T *operator->() const
+    inline T* operator->() const
     {
         return refs_;
     }
@@ -742,7 +742,7 @@ public:
      * input object will be established.
      * @param other Another object to be managed by this sptr.
      */
-    sptr<T> &operator=(T *other);
+    sptr<T>& operator=(T* other);
 
     /**
      * @brief Copy assignment operator for sptr with
@@ -752,7 +752,7 @@ public:
      * same object with the input sptr object.
      * @param other Another sptr object with same managed class type(T).
      */
-    sptr<T> &operator=(const sptr<T> &other);
+    sptr<T>& operator=(const sptr<T>& other);
 
     /**
      * @brief Copy assignment operator for wptr with
@@ -763,7 +763,7 @@ public:
      * @note This may fail, then this sptr will turn to be a "null sptr".
      * @param other Another wptr object with same managed class type(T).
      */
-    sptr<T> &operator=(const wptr<T> &other);
+    sptr<T>& operator=(const wptr<T>& other);
 
     /**
      * @brief Copy assignment operator for sptr with
@@ -774,8 +774,8 @@ public:
      * @note This sptr will interpret the managed object as a type T.
      * @param other Another sptr object with different managed class type(O).
      */
-    template <typename O>
-    sptr<T> &operator=(const sptr<O> &other);
+    template<typename O>
+    sptr<T>& operator=(const sptr<O>& other);
 
     /**
      * @brief Equal-to operator between sptr and a raw pointer.
@@ -784,7 +784,7 @@ public:
      * @return Return true if sptr point to the same object with input
      * raw pointer.
      */
-    bool operator==(const T *other) const;
+    bool operator==(const T* other) const;
 
     /**
      * @brief Not-equal-to operator between sptr and a raw pointer.
@@ -793,7 +793,7 @@ public:
      * @return Return true if sptr does not point to the same object with input
      * raw pointer.
      */
-    inline bool operator!=(const T *other) const
+    inline bool operator!=(const T* other) const
     {
         return !operator==(other);
     }
@@ -804,7 +804,7 @@ public:
      * @param other Input wptr.
      * @return Return true if sptr and wptr are managing same object.
      */
-    bool operator==(const wptr<T> &other) const;
+    bool operator==(const wptr<T>& other) const;
 
     /**
      * @brief Not-equal-to operator between sptr and a wptr.
@@ -812,7 +812,7 @@ public:
      * @param other Input wptr.
      * @return Return true if sptr and wptr are not managing same object.
      */
-    inline bool operator!=(const wptr<T> &other) const
+    inline bool operator!=(const wptr<T>& other) const
     {
         return !operator==(other);
     }
@@ -823,7 +823,7 @@ public:
      * @param other Input sptr.
      * @return Return true if two sptrs are managing same object.
      */
-    bool operator==(const sptr<T> &other) const;
+    bool operator==(const sptr<T>& other) const;
 
     /**
      * @brief Not-equal-to operator between sptrs.
@@ -831,29 +831,29 @@ public:
      * @param other Input sptr.
      * @return Return true if two sptrs are not managing same object.
      */
-    inline bool operator!=(const sptr<T> &other) const
+    inline bool operator!=(const sptr<T>& other) const
     {
         return !operator==(other);
     }
 
 private:
-    T *refs_ = nullptr; // Raw pointer to the managed specific object
+    T* refs_ = nullptr; // Raw pointer to the managed specific object
 };
 
-template <typename T>
-inline void sptr<T>::ForceSetRefPtr(T *other)
+template<typename T>
+inline void sptr<T>::ForceSetRefPtr(T* other)
 {
     refs_ = other;
 }
 
-template <typename T>
+template<typename T>
 inline sptr<T>::sptr()
 {
     refs_ = nullptr;
 }
 
-template <typename T>
-inline sptr<T>::sptr(T *other)
+template<typename T>
+inline sptr<T>::sptr(T* other)
 {
     refs_ = other;
     if (refs_ != nullptr) {
@@ -861,8 +861,8 @@ inline sptr<T>::sptr(T *other)
     }
 }
 
-template <typename T>
-inline sptr<T>::sptr(const sptr<T> &other)
+template<typename T>
+inline sptr<T>::sptr(const sptr<T>& other)
 {
     refs_ = other.GetRefPtr();
     if (refs_ != nullptr) {
@@ -870,15 +870,15 @@ inline sptr<T>::sptr(const sptr<T> &other)
     }
 }
 
-template <typename T>
-sptr<T>::sptr(sptr<T> &&other)
+template<typename T>
+sptr<T>::sptr(sptr<T>&& other)
 {
     refs_ = other.GetRefPtr();
     other.ForceSetRefPtr(nullptr);
 }
 
-template <typename T>
-sptr<T> &sptr<T>::operator=(sptr<T> &&other)
+template<typename T>
+sptr<T>& sptr<T>::operator=(sptr<T>&& other)
 {
     if (refs_ != nullptr) {
         refs_->DecStrongRef(this);
@@ -888,17 +888,17 @@ sptr<T> &sptr<T>::operator=(sptr<T> &&other)
     return *this;
 }
 
-template <typename T>
-template <typename O>
-sptr<T>::sptr(const sptr<O> &other) : refs_(other.GetRefPtr())
+template<typename T>
+template<typename O>
+sptr<T>::sptr(const sptr<O>& other) : refs_(other.GetRefPtr())
 {
     if (refs_ != nullptr) {
         refs_->IncStrongRef(this);
     }
 }
 
-template <typename T>
-inline sptr<T> &sptr<T>::operator=(T *other)
+template<typename T>
+inline sptr<T>& sptr<T>::operator=(T* other)
 {
     if (other != nullptr) {
         other->IncStrongRef(this);
@@ -912,10 +912,10 @@ inline sptr<T> &sptr<T>::operator=(T *other)
     return *this;
 }
 
-template <typename T>
-inline sptr<T> &sptr<T>::operator=(const sptr<T> &other)
+template<typename T>
+inline sptr<T>& sptr<T>::operator=(const sptr<T>& other)
 {
-    T *otherRef(other.GetRefPtr());
+    T* otherRef(other.GetRefPtr());
     if (otherRef != nullptr) {
         otherRef->IncStrongRef(this);
     }
@@ -928,8 +928,8 @@ inline sptr<T> &sptr<T>::operator=(const sptr<T> &other)
     return *this;
 }
 
-template <typename T>
-inline sptr<T> &sptr<T>::operator=(const wptr<T> &other)
+template<typename T>
+inline sptr<T>& sptr<T>::operator=(const wptr<T>& other)
 {
     if (refs_ != nullptr) {
         refs_->DecStrongRef(this);
@@ -943,11 +943,11 @@ inline sptr<T> &sptr<T>::operator=(const wptr<T> &other)
     return *this;
 }
 
-template <typename T>
-template <typename O>
-sptr<T> &sptr<T>::operator=(const sptr<O> &other)
+template<typename T>
+template<typename O>
+sptr<T>& sptr<T>::operator=(const sptr<O>& other)
 {
-    T *otherRef(other.GetRefPtr());
+    T* otherRef(other.GetRefPtr());
     if (otherRef != nullptr) {
         otherRef->IncStrongRef(this);
     }
@@ -960,20 +960,20 @@ sptr<T> &sptr<T>::operator=(const sptr<O> &other)
     return *this;
 }
 
-template <typename T>
-inline bool sptr<T>::operator==(const T *other) const
+template<typename T>
+inline bool sptr<T>::operator==(const T* other) const
 {
     return other == refs_;
 }
 
-template <typename T>
-inline bool sptr<T>::operator==(const wptr<T> &other) const
+template<typename T>
+inline bool sptr<T>::operator==(const wptr<T>& other) const
 {
     return refs_ == other.GetRefPtr();
 }
 
-template <typename T>
-inline bool sptr<T>::operator==(const sptr<T> &other) const
+template<typename T>
+inline bool sptr<T>::operator==(const sptr<T>& other) const
 {
     return refs_ == other.GetRefPtr();
 }
@@ -987,7 +987,7 @@ void sptr<T>::clear()
     }
 }
 
-template <typename T>
+template<typename T>
 inline sptr<T>::~sptr()
 {
     if (refs_ != nullptr) {
@@ -995,11 +995,11 @@ inline sptr<T>::~sptr()
     }
 }
 
-template <typename T>
-inline sptr<T>::sptr(WeakRefCounter *p, bool /* force */)
+template<typename T>
+inline sptr<T>::sptr(WeakRefCounter* p, bool /* force */)
 {
     if ((p != nullptr) && p->AttemptIncStrongRef(this)) {
-        refs_ = reinterpret_cast<T *>(p->GetRefPtr());
+        refs_ = reinterpret_cast<T*>(p->GetRefPtr());
     } else {
         refs_ = nullptr;
     }
@@ -1015,9 +1015,9 @@ inline sptr<T>::sptr(WeakRefCounter *p, bool /* force */)
  * @tparam T Specific class type managed by wptr.
  * This class must inherit from RefBase.
  */
-template <typename T>
+template<typename T>
 class wptr {
-    template <typename O>
+    template<typename O>
     friend class wptr;
 
 public:
@@ -1033,7 +1033,7 @@ public:
      * `nullptr`.
      * @param other Object to be managed by wptr.
      */
-    wptr(T *other);
+    wptr(T* other);
 
     /**
      * @brief Copy constructor for wptr with same managed class type(T).
@@ -1044,7 +1044,7 @@ public:
      *
      * @param other Another wptr with same managed class type(T).
      */
-    wptr(const wptr<T> &other);
+    wptr(const wptr<T>& other);
 
     /**
      * @brief Copy constructor for sptr with same managed class type(T).
@@ -1055,7 +1055,7 @@ public:
      * @param other Another sptr with same managed class type(T).
      * @tparam T Specific class type managed by `other`.
      */
-    wptr(const sptr<T> &other);
+    wptr(const sptr<T>& other);
 
     /**
      * @brief Copy constructor for wptr with different managed class type(O).
@@ -1066,8 +1066,8 @@ public:
      * @param other Another wptr with different managed class type(O).
      * @tparam T Specific class type managed by `other`.
      */
-    template <typename O>
-    wptr(const wptr<O> &other);
+    template<typename O>
+    wptr(const wptr<O>& other);
 
     /**
      * @brief Copy constructor for sptr with different managed class type(O).
@@ -1077,8 +1077,8 @@ public:
      * @param other Another sptr with same managed class type(O).
      * @tparam T Specific class type managed by `other`.
      */
-    template <typename O>
-    wptr(const sptr<O> &other);
+    template<typename O>
+    wptr(const sptr<O>& other);
 
     /**
      * @brief Copy assignment operator with specified object to be managed.
@@ -1088,7 +1088,7 @@ public:
      * properly.
      * @param other Another object to be managed by this wptr.
      */
-    wptr<T> &operator=(T *other);
+    wptr<T>& operator=(T* other);
 
     /**
      * @brief Copy assignment operator with specified object to be managed.
@@ -1099,8 +1099,8 @@ public:
      * @param other Another object to be managed by this wptr.
      *
      */
-    template <typename O>
-    wptr<T> &operator=(O *other);
+    template<typename O>
+    wptr<T>& operator=(O* other);
 
     /**
      * @brief Copy assignment operator for wptr with same managed class type(T).
@@ -1111,7 +1111,7 @@ public:
      * @param other Another wptr. Object managed by it will also be managed by
      * this wptr.
      */
-    wptr<T> &operator=(const wptr<T> &other);
+    wptr<T>& operator=(const wptr<T>& other);
 
     /**
      * @brief Copy assignment operator for sptr with
@@ -1123,7 +1123,7 @@ public:
      * @param other A sptr object. Object managed by it will also be managed by
      * this wptr.
      */
-    wptr<T> &operator=(const sptr<T> &other);
+    wptr<T>& operator=(const sptr<T>& other);
 
     /**
      * @brief Copy assignment operator for wptr with
@@ -1135,8 +1135,8 @@ public:
      * this wptr.
      * @tparam O Specific class type managed by `other`.
      */
-    template <typename O>
-    wptr<T> &operator=(const wptr<O> &other);
+    template<typename O>
+    wptr<T>& operator=(const wptr<O>& other);
 
     /**
      * @brief Copy assignment operator for sptr with
@@ -1148,8 +1148,8 @@ public:
      * this wptr.
      * @tparam O Specific class type managed by `other`.
      */
-    template <typename O>
-    wptr<T> &operator=(const sptr<O> &other);
+    template<typename O>
+    wptr<T>& operator=(const sptr<O>& other);
 
     /**
      * @brief Dereference operator. It will return the object managed by this
@@ -1157,7 +1157,7 @@ public:
      *
      * @return Return specific object managed by wptr.
      */
-    inline T &operator*() const
+    inline T& operator*() const
     {
         return *GetRefPtr();
     }
@@ -1167,9 +1167,9 @@ public:
      *
      * It will return the specified member of the object managed by this wptr.
      */
-    inline T *operator->() const
+    inline T* operator->() const
     {
-        return reinterpret_cast<T *>(refs_->GetRefPtr());
+        return reinterpret_cast<T*>(refs_->GetRefPtr());
     }
 
     /**
@@ -1178,7 +1178,7 @@ public:
      * @param other Input raw pointer.
      * @return Return true if two pointers have same value.
      */
-    bool operator==(const T *other) const;
+    bool operator==(const T* other) const;
 
     /**
      * @brief Not-equal-to operator between wptr and a raw pointer.
@@ -1186,7 +1186,7 @@ public:
      * @param other Input raw pointer.
      * @return Return true if two pointers have different value.
      */
-    inline bool operator!=(const T *other) const
+    inline bool operator!=(const T* other) const
     {
         return !operator==(other);
     };
@@ -1197,7 +1197,7 @@ public:
      * @param other Input reference of a wptr object.
      * @return Return if two pointers have same value.
      */
-    bool operator==(const wptr<T> &other) const;
+    bool operator==(const wptr<T>& other) const;
 
     /**
      * @brief Not-equal-to operator between two wptrs.
@@ -1205,7 +1205,7 @@ public:
      * @param other Input reference of a wptr object.
      * @return Return if two pointers have different value.
      */
-    inline bool operator!=(const wptr<T> &other) const
+    inline bool operator!=(const wptr<T>& other) const
     {
         return !operator==(other);
     }
@@ -1216,7 +1216,7 @@ public:
      * @param other Input reference of an sptr object.
      * @return Comparison result.
      */
-    bool operator==(const sptr<T> &other) const;
+    bool operator==(const sptr<T>& other) const;
 
     /**
      * @brief Not-Equal-to operator between wptr and a input sptr object.
@@ -1224,7 +1224,7 @@ public:
      * @param other Input reference of an sptr object.
      * @return Comparison result.
      */
-    inline bool operator!=(const sptr<T> &other) const
+    inline bool operator!=(const sptr<T>& other) const
     {
         return !operator==(other);
     }
@@ -1235,7 +1235,7 @@ public:
      * @return Raw pointer to the RefBase object.
      * @note Return `nullptr` if the managed object has been deallocated.
      */
-    T *GetRefPtr() const;
+    T* GetRefPtr() const;
 
     /**
      * @brief Get the count value of corresponding WeakRefCounter object.
@@ -1257,7 +1257,7 @@ public:
      * @return Return true after a success increment.
      * @note Avoid using it independently. Use `promote()`.
      */
-    inline bool AttemptIncStrongRef(const void *objectId) const
+    inline bool AttemptIncStrongRef(const void* objectId) const
     {
         return refs_->AttemptIncStrongRef(objectId);
     }
@@ -1276,23 +1276,23 @@ public:
     ~wptr();
 
 private:
-    WeakRefCounter *refs_ = nullptr; // Pointer to the corresponding weak reference counter object
+    WeakRefCounter* refs_ = nullptr; // Pointer to the corresponding weak reference counter object
 };
 
-template <typename T>
-inline T *wptr<T>::GetRefPtr() const
+template<typename T>
+inline T* wptr<T>::GetRefPtr() const
 {
-    return (refs_ != nullptr) ? reinterpret_cast<T *>(refs_->GetRefPtr()) : nullptr;
+    return (refs_ != nullptr) ? reinterpret_cast<T*>(refs_->GetRefPtr()) : nullptr;
 }
 
-template <typename T>
+template<typename T>
 wptr<T>::wptr()
 {
     refs_ = nullptr;
 }
 
-template <typename T>
-wptr<T>::wptr(T *other)
+template<typename T>
+wptr<T>::wptr(T* other)
 {
     if (other != nullptr) {
         refs_ = other->CreateWeakRef(other);
@@ -1304,8 +1304,8 @@ wptr<T>::wptr(T *other)
     }
 }
 
-template <typename T>
-wptr<T>::wptr(const wptr<T> &other)
+template<typename T>
+wptr<T>::wptr(const wptr<T>& other)
 {
     refs_ = other.refs_;
     if (refs_ != nullptr) {
@@ -1313,8 +1313,8 @@ wptr<T>::wptr(const wptr<T> &other)
     }
 }
 
-template <typename T>
-wptr<T>::wptr(const sptr<T> &other)
+template<typename T>
+wptr<T>::wptr(const sptr<T>& other)
 {
     if (other.GetRefPtr() != nullptr) {
         refs_ = other->CreateWeakRef(other.GetRefPtr());
@@ -1324,9 +1324,9 @@ wptr<T>::wptr(const sptr<T> &other)
     }
 }
 
-template <typename T>
-template <typename O>
-wptr<T>::wptr(const wptr<O> &other)
+template<typename T>
+template<typename O>
+wptr<T>::wptr(const wptr<O>& other)
 {
     refs_ = other.refs_;
     if (refs_ != nullptr) {
@@ -1334,9 +1334,9 @@ wptr<T>::wptr(const wptr<O> &other)
     }
 }
 
-template <typename T>
-template <typename O>
-wptr<T>::wptr(const sptr<O> &other)
+template<typename T>
+template<typename O>
+wptr<T>::wptr(const sptr<O>& other)
 {
     if (other.GetRefPtr() != nullptr) {
         refs_ = other->CreateWeakRef(other.GetRefPtr());
@@ -1346,10 +1346,10 @@ wptr<T>::wptr(const sptr<O> &other)
     }
 }
 
-template <typename T>
-wptr<T> &wptr<T>::operator=(T *other)
+template<typename T>
+wptr<T>& wptr<T>::operator=(T* other)
 {
-    WeakRefCounter *newWeakRef = nullptr;
+    WeakRefCounter* newWeakRef = nullptr;
     if (other != nullptr) {
         newWeakRef = other->CreateWeakRef(other);
         if (newWeakRef != nullptr) {
@@ -1365,12 +1365,12 @@ wptr<T> &wptr<T>::operator=(T *other)
     return *this;
 }
 
-template <typename T>
-template <typename O>
-wptr<T> &wptr<T>::operator=(O *other)
+template<typename T>
+template<typename O>
+wptr<T>& wptr<T>::operator=(O* other)
 {
-    T *object = reinterpret_cast<T *>(other);
-    WeakRefCounter *newWeakRef = nullptr;
+    T* object = reinterpret_cast<T*>(other);
+    WeakRefCounter* newWeakRef = nullptr;
     if (object != nullptr) {
         newWeakRef = object->CreateWeakRef(object);
         if (newWeakRef != nullptr) {
@@ -1386,8 +1386,8 @@ wptr<T> &wptr<T>::operator=(O *other)
     return *this;
 }
 
-template <typename T>
-inline wptr<T> &wptr<T>::operator=(const wptr<T> &other)
+template<typename T>
+inline wptr<T>& wptr<T>::operator=(const wptr<T>& other)
 {
     if (other.refs_ != nullptr) {
         other.refs_->IncWeakRefCount(this);
@@ -1401,10 +1401,10 @@ inline wptr<T> &wptr<T>::operator=(const wptr<T> &other)
     return *this;
 }
 
-template <typename T>
-inline wptr<T> &wptr<T>::operator=(const sptr<T> &other)
+template<typename T>
+inline wptr<T>& wptr<T>::operator=(const sptr<T>& other)
 {
-    WeakRefCounter *newWeakRef = nullptr;
+    WeakRefCounter* newWeakRef = nullptr;
     if (other.GetRefPtr() != nullptr) {
         newWeakRef = other->CreateWeakRef(other.GetRefPtr());
         if (newWeakRef != nullptr) {
@@ -1420,9 +1420,9 @@ inline wptr<T> &wptr<T>::operator=(const sptr<T> &other)
     return *this;
 }
 
-template <typename T>
-template <typename O>
-wptr<T> &wptr<T>::operator=(const wptr<O> &other)
+template<typename T>
+template<typename O>
+wptr<T>& wptr<T>::operator=(const wptr<O>& other)
 {
     if (other.refs_ != nullptr) {
         other.refs_->IncWeakRefCount(this);
@@ -1436,11 +1436,11 @@ wptr<T> &wptr<T>::operator=(const wptr<O> &other)
     return *this;
 }
 
-template <typename T>
-template <typename O>
-wptr<T> &wptr<T>::operator=(const sptr<O> &other)
+template<typename T>
+template<typename O>
+wptr<T>& wptr<T>::operator=(const sptr<O>& other)
 {
-    WeakRefCounter *newWeakRef = nullptr;
+    WeakRefCounter* newWeakRef = nullptr;
     if (other.GetRefPtr() != nullptr) {
         newWeakRef = other->CreateWeakRef(other.GetRefPtr());
         if (newWeakRef != nullptr) {
@@ -1456,31 +1456,31 @@ wptr<T> &wptr<T>::operator=(const sptr<O> &other)
     return *this;
 }
 
-template <typename T>
-inline bool wptr<T>::operator==(const T *other) const
+template<typename T>
+inline bool wptr<T>::operator==(const T* other) const
 {
     return GetRefPtr() == other;
 }
 
-template <typename T>
-inline bool wptr<T>::operator==(const wptr<T> &other) const
+template<typename T>
+inline bool wptr<T>::operator==(const wptr<T>& other) const
 {
     return GetRefPtr() == other.GetRefPtr();
 }
 
-template <typename T>
-inline bool wptr<T>::operator==(const sptr<T> &other) const
+template<typename T>
+inline bool wptr<T>::operator==(const sptr<T>& other) const
 {
     return GetRefPtr() == other.GetRefPtr();
 }
 
-template <typename T>
+template<typename T>
 inline const sptr<T> wptr<T>::promote() const
 {
     return sptr<T>(refs_, true);
 }
 
-template <typename T>
+template<typename T>
 inline wptr<T>::~wptr()
 {
     if (refs_ != nullptr) {

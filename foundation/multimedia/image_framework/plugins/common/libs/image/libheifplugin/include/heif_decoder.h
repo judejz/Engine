@@ -27,19 +27,19 @@ namespace ImagePlugin {
 class HeifDecoder : public AbsImageDecoder, public MultimediaPlugin::PluginClassBase {
 public:
     HeifDecoder() = default;
-    virtual ~HeifDecoder() override{};
-    virtual void SetSource(InputDataStream &sourceStream) override;
+    virtual ~HeifDecoder() override {};
+    virtual void SetSource(InputDataStream& sourceStream) override;
     virtual void Reset() override;
-    virtual uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info) override;
-    virtual uint32_t Decode(uint32_t index, DecodeContext &context) override;
-    virtual uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context) override;
-    virtual uint32_t GetTopLevelImageNum(uint32_t &num) override;
-    virtual uint32_t GetImageSize(uint32_t index, Size &size) override;
+    virtual uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info) override;
+    virtual uint32_t Decode(uint32_t index, DecodeContext& context) override;
+    virtual uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& context) override;
+    virtual uint32_t GetTopLevelImageNum(uint32_t& num) override;
+    virtual uint32_t GetImageSize(uint32_t index, Size& size) override;
 
 private:
     DISALLOW_COPY_AND_MOVE(HeifDecoder);
-    bool AllocHeapBuffer(DecodeContext &context);
-    bool AllocShareMem(DecodeContext &context, uint64_t byteCount);
+    bool AllocHeapBuffer(DecodeContext& context);
+    bool AllocShareMem(DecodeContext& context, uint64_t byteCount);
     bool IsHeifImageParaValid(Size heifSize, uint32_t bytesPerPixel);
     std::unique_ptr<HeifDecoderInterface> heifDecoderInterface_ = nullptr;
     Size heifSize_;

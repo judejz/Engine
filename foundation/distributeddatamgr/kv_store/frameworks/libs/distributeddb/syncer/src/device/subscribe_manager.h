@@ -37,74 +37,75 @@ public:
     DISABLE_COPY_ASSIGN_MOVE(SubscribeManager);
 
     // clear remoteSubscribeMap_[device] list when remote db is closed or dev offline.
-    void ClearRemoteSubscribeQuery(const std::string &device);
+    void ClearRemoteSubscribeQuery(const std::string& device);
 
     // clear localSubscribeMap_[device] list when device is offline.
-    void ClearLocalSubscribeQuery(const std::string &device);
+    void ClearLocalSubscribeQuery(const std::string& device);
 
     void ClearAllRemoteQuery();
 
     // add query when receive subscribe command
-    int ReserveRemoteSubscribeQuery(const std::string &device, const QuerySyncObject &query);
+    int ReserveRemoteSubscribeQuery(const std::string& device, const QuerySyncObject& query);
 
     // active query to ACTIVE when send ack ok
-    int ActiveRemoteSubscribeQuery(const std::string &device, const QuerySyncObject &query);
+    int ActiveRemoteSubscribeQuery(const std::string& device, const QuerySyncObject& query);
 
     // reserve query when user call SubscribeRemoteQuery, status set to NOT_ACTIVE
-    int ReserveLocalSubscribeQuery(const std::string &device, const QuerySyncObject &query);
+    int ReserveLocalSubscribeQuery(const std::string& device, const QuerySyncObject& query);
 
     // active query to ACTIVE when receive ack ok
-    int ActiveLocalSubscribeQuery(const std::string &device, const QuerySyncObject &query);
+    int ActiveLocalSubscribeQuery(const std::string& device, const QuerySyncObject& query);
 
     // delete local subscribe query when recv wrong errCode, only not_active status allowed to del
-    void DeleteLocalSubscribeQuery(const std::string &device, const QuerySyncObject &query);
+    void DeleteLocalSubscribeQuery(const std::string& device, const QuerySyncObject& query);
 
     // delete remote subscribe query when send msg failed, only not_active status allowed to del
-    void DeleteRemoteSubscribeQuery(const std::string &device, const QuerySyncObject &query);
+    void DeleteRemoteSubscribeQuery(const std::string& device, const QuerySyncObject& query);
 
     // put subscribe queries into unfinished map when remote db online
-    void PutLocalUnFinishedSubQueries(const std::string &device, const std::vector<QuerySyncObject> &subscribeQueries);
+    void PutLocalUnFinishedSubQueries(const std::string& device, const std::vector<QuerySyncObject>& subscribeQueries);
 
     // get all device unFinished subscribe queries which triggered by auto subscribe and need retry subscribe
-    void GetAllUnFinishSubQueries(std::map<std::string, std::vector<QuerySyncObject>> &allSyncQueries) const;
+    void GetAllUnFinishSubQueries(std::map<std::string, std::vector<QuerySyncObject>>& allSyncQueries) const;
 
     // remove query when receive unsubscribe command
-    void RemoveRemoteSubscribeQuery(const std::string &device, const QuerySyncObject &query);
+    void RemoveRemoteSubscribeQuery(const std::string& device, const QuerySyncObject& query);
 
     // remove query when user call UnSubscribeRemoteQuery
-    void RemoveLocalSubscribeQuery(const std::string &device, const QuerySyncObject &query);
+    void RemoveLocalSubscribeQuery(const std::string& device, const QuerySyncObject& query);
 
     // get device active subscribeQueries from localSubscribeMap_
-    void GetLocalSubscribeQueries(const std::string &device, std::vector<QuerySyncObject> &subscribeQueries) const;
+    void GetLocalSubscribeQueries(const std::string& device, std::vector<QuerySyncObject>& subscribeQueries) const;
 
     // get device remote queryId from remoteSubscribedMap_ while data change
-    void GetRemoteSubscribeQueryIds(const std::string &device, std::vector<std::string> &subscribeQueryIds) const;
+    void GetRemoteSubscribeQueryIds(const std::string& device, std::vector<std::string>& subscribeQueryIds) const;
     // get device remote subscribeQueries from remoteSubscribedMap_ while data change
-    void GetRemoteSubscribeQueries(const std::string &device, std::vector<QuerySyncObject> &subscribeQueries) const;
+    void GetRemoteSubscribeQueries(const std::string& device, std::vector<QuerySyncObject>& subscribeQueries) const;
 
-    bool IsLastRemoteContainSubscribe(const std::string &device, const std::string &queryId) const;
+    bool IsLastRemoteContainSubscribe(const std::string& device, const std::string& queryId) const;
 
-    int LocalSubscribeLimitCheck(const std::vector<std::string> &devices, QuerySyncObject &query) const;
+    int LocalSubscribeLimitCheck(const std::vector<std::string>& devices, QuerySyncObject& query) const;
 
-    bool IsQueryExistSubscribe(const std::string &queryId) const;
+    bool IsQueryExistSubscribe(const std::string& queryId) const;
+
 private:
-    void ClearSubscribeQuery(const std::string &device, SubscribeMap &subscribeMap,
-        SubscribedTotalMap &subscribedTotalMap);
+    void ClearSubscribeQuery(
+        const std::string& device, SubscribeMap& subscribeMap, SubscribedTotalMap& subscribedTotalMap);
 
-    int ReserveSubscribeQuery(const std::string &device, const QuerySyncObject &query, SubscribeMap &subscribeMap,
-        SubscribedTotalMap &subscribedTotalMap);
+    int ReserveSubscribeQuery(const std::string& device, const QuerySyncObject& query, SubscribeMap& subscribeMap,
+        SubscribedTotalMap& subscribedTotalMap);
 
-    int ActiveSubscribeQuery(const std::string &device, const std::string &queryId, SubscribeMap &subscribeMap,
-        SubscribedTotalMap &subscribedTotalMap);
+    int ActiveSubscribeQuery(const std::string& device, const std::string& queryId, SubscribeMap& subscribeMap,
+        SubscribedTotalMap& subscribedTotalMap);
 
-    void DeleteSubscribeQuery(const std::string &device, const std::string &queryId, SubscribeMap &subscribeMap,
-        SubscribedTotalMap &subscribedTotalMap);
+    void DeleteSubscribeQuery(const std::string& device, const std::string& queryId, SubscribeMap& subscribeMap,
+        SubscribedTotalMap& subscribedTotalMap);
 
-    void RemoveSubscribeQuery(const std::string &device, const std::string &queryId, SubscribeMap &subscribeMap,
-        SubscribedTotalMap &subscribedTotalMap);
+    void RemoveSubscribeQuery(const std::string& device, const std::string& queryId, SubscribeMap& subscribeMap,
+        SubscribedTotalMap& subscribedTotalMap);
 
-    void GetSubscribeQueries(const std::string &device, const SubscribeMap &subscribeMap,
-        const SubscribedTotalMap &subscribedTotalMap, std::vector<QuerySyncObject> &subscribeQueries) const;
+    void GetSubscribeQueries(const std::string& device, const SubscribeMap& subscribeMap,
+        const SubscribedTotalMap& subscribedTotalMap, std::vector<QuerySyncObject>& subscribeQueries) const;
 
     mutable std::shared_mutex localSubscribeMapLock_;
     // subscribe sponsor, key: device, value: pair<queryId, status> map

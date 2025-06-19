@@ -28,25 +28,11 @@ namespace OHOS::Ace::NG {
 
 struct OptionParam;
 
-enum class FrameNodeType {
-    SELECTMENU,
-    EXTENSIONMENU,
-    BACKBUTTON
-};
+enum class FrameNodeType { SELECTMENU, EXTENSIONMENU, BACKBUTTON };
 
-enum class FrameNodeStatus {
-    VISIBLE,
-    VISIBLETOGONE,
-    GONE,
-    GONETOVISIBLE
-};
+enum class FrameNodeStatus { VISIBLE, VISIBLETOGONE, GONE, GONETOVISIBLE };
 
-enum class FrameNodeTrigger {
-    SHOW,
-    SHOWN,
-    HIDE,
-    HIDDEN
-};
+enum class FrameNodeTrigger { SHOW, SHOWN, HIDE, HIDDEN };
 
 class ACE_EXPORT SelectOverlayNode : public FrameNode {
     DECLARE_ACE_TYPE(SelectOverlayNode, FrameNode)

@@ -33,7 +33,7 @@ public:
     explicit DemuxerFilter(std::string name, FilterType type);
     ~DemuxerFilter() override;
 
-    void Init(const std::shared_ptr<EventReceiver> &receiver, const std::shared_ptr<FilterCallback> &callback) override;
+    void Init(const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback) override;
     Status DoPrepare() override;
     Status DoPrepareFrame(bool renderFirstFrame) override;
     Status DoStart() override;
@@ -47,8 +47,8 @@ public:
     Status ResumeForSeek();
     Status PrepareBeforeStart();
 
-    void SetParameter(const std::shared_ptr<Meta> &parameter) override;
-    void GetParameter(std::shared_ptr<Meta> &parameter) override;
+    void SetParameter(const std::shared_ptr<Meta>& parameter) override;
+    void GetParameter(std::shared_ptr<Meta>& parameter) override;
 
     Status SetDataSource(const std::shared_ptr<MediaSource> source);
     Status SetSubtitleSource(const std::shared_ptr<MediaSource> source);
@@ -56,11 +56,11 @@ public:
     Status SeekTo(int64_t seekTime, Plugins::SeekMode mode, int64_t& realSeekTime);
 
     Status StartReferenceParser(int64_t startTimeMs, bool isForward = true);
-    Status GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo &frameLayerInfo);
-    Status GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo &frameLayerInfo);
-    Status GetGopLayerInfo(uint32_t gopId, GopLayerInfo &gopLayerInfo);
-    Status GetIFramePos(std::vector<uint32_t> &IFramePos);
-    Status Dts2FrameId(int64_t dts, uint32_t &frameId, bool offset = true);
+    Status GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo& frameLayerInfo);
+    Status GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo& frameLayerInfo);
+    Status GetGopLayerInfo(uint32_t gopId, GopLayerInfo& gopLayerInfo);
+    Status GetIFramePos(std::vector<uint32_t>& IFramePos);
+    Status Dts2FrameId(int64_t dts, uint32_t& frameId, bool offset = true);
 
     Status StartTask(int32_t trackId);
     Status SelectTrack(int32_t trackId);
@@ -68,9 +68,9 @@ public:
     std::vector<std::shared_ptr<Meta>> GetStreamMetaInfo() const;
     std::shared_ptr<Meta> GetGlobalMetaInfo() const;
 
-    Status LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    Status UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    Status UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
+    Status LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
+    Status UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
+    Status UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
     Status GetBitRates(std::vector<uint32_t>& bitRates);
     Status SelectBitRate(uint32_t bitRate);
     Status GetDownloadInfo(DownloadInfo& downloadInfo);
@@ -78,16 +78,16 @@ public:
 
     FilterType GetFilterType();
 
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue, std::shared_ptr<Meta> &meta);
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta);
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta);
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& outputBufferQueue, std::shared_ptr<Meta>& meta);
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta);
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta);
     std::map<uint32_t, sptr<AVBufferQueueProducer>> GetBufferQueueProducerMap();
     Status PauseTaskByTrackId(int32_t trackId);
     bool IsRenderNextVideoFrameSupported();
 
     bool IsDrmProtected();
     // drm callback
-    void OnDrmInfoUpdated(const std::multimap<std::string, std::vector<uint8_t>> &drmInfo);
+    void OnDrmInfoUpdated(const std::multimap<std::string, std::vector<uint8_t>>& drmInfo);
     bool GetDuration(int64_t& durationMs);
     Status OptimizeDecodeSlow(bool isDecodeOptimizationEnabled);
     Status SetSpeed(float speed);
@@ -97,16 +97,17 @@ public:
     void SetCallerInfo(uint64_t instanceId, const std::string& appName);
     bool IsVideoEos();
     Status DisableMediaTrack(Plugins::MediaType mediaType);
-    void RegisterVideoStreamReadyCallback(const std::shared_ptr<VideoStreamReadyCallback> &callback);
+    void RegisterVideoStreamReadyCallback(const std::shared_ptr<VideoStreamReadyCallback>& callback);
     void DeregisterVideoStreamReadyCallback();
     Status ResumeDemuxerReadLoop();
     Status PauseDemuxerReadLoop();
-protected:
-    Status OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-        const std::shared_ptr<FilterLinkCallback> &callback) override;
 
-    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-        const std::shared_ptr<FilterLinkCallback> &callback) override;
+protected:
+    Status OnLinked(StreamType inType, const std::shared_ptr<Meta>& meta,
+        const std::shared_ptr<FilterLinkCallback>& callback) override;
+
+    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta>& meta,
+        const std::shared_ptr<FilterLinkCallback>& callback) override;
 
     Status OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback>& callback) override;
 
@@ -116,18 +117,18 @@ private:
         std::shared_ptr<Meta> globalMeta;
     };
 
-    bool FindTrackId(StreamType outType, int32_t &trackId);
-    bool FindStreamType(StreamType &streamType, Plugins::MediaType mediaType, std::string mime, size_t index);
+    bool FindTrackId(StreamType outType, int32_t& trackId);
+    bool FindStreamType(StreamType& streamType, Plugins::MediaType mediaType, std::string mime, size_t index);
     bool ShouldTrackSkipped(Plugins::MediaType mediaType, std::string mime, size_t index);
     void UpdateTrackIdMap(StreamType streamType, int32_t index);
     void FaultDemuxerEventInfoWrite(StreamType& streamType);
     bool IsVideoMime(const std::string& mime);
     bool IsAudioMime(const std::string& mime);
-    Status HandleTrackInfos(const std::vector<std::shared_ptr<Meta>> &trackInfos, int32_t &successNodeCount);
+    Status HandleTrackInfos(const std::vector<std::shared_ptr<Meta>>& trackInfos, int32_t& successNodeCount);
     std::string CollectVideoAndAudioMime();
     std::string uri_;
-    std::atomic<bool> isLoopStarted{false};
-    std::atomic<bool> isPrepareFramed{false};
+    std::atomic<bool> isLoopStarted { false };
+    std::atomic<bool> isPrepareFramed { false };
 
     std::shared_ptr<Filter> nextFilter_;
     MediaMetaData mediaMetaData_;

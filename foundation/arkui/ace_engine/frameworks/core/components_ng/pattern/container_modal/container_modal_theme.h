@@ -26,7 +26,6 @@
 
 namespace OHOS::Ace::NG {
 
-
 enum ControlBtnColorType {
     NORMAL,
     NORMAL_FILL,
@@ -76,11 +75,11 @@ public:
             theme->normalBtnPressedBackgroundColor_ = pattern->GetAttr<Color>("ohos_id_normalbtn_press_bg", Color());
             theme->normalBtnHoverBackgroundColor_ = pattern->GetAttr<Color>("ohos_id_normalbtn_hover_bg", Color());
             theme->normalBtnImageHoverFillColor_ = pattern->GetAttr<Color>("ohos_id_color_primary", Color());
-            theme->closeBtnBackgroundColor_  = pattern->GetAttr<Color>("ohos_id_closebtn_focus_bg", Color());
+            theme->closeBtnBackgroundColor_ = pattern->GetAttr<Color>("ohos_id_closebtn_focus_bg", Color());
             theme->closeBtnImageFillColor_ = pattern->GetAttr<Color>("ohos_id_closebtn_color_warning", Color());
             theme->closeBtnPressBackGroundColor_ = pattern->GetAttr<Color>("ohos_id_closebtn_press_bg", Color());
             theme->closeBtnImagePressFillColor_ = pattern->GetAttr<Color>("ohos_id_color_foreground_contrary", Color());
-            theme->closeBtnHoverBackGroundColor_  = pattern->GetAttr<Color>("ohos_id_closebtn_color_warning", Color());
+            theme->closeBtnHoverBackGroundColor_ = pattern->GetAttr<Color>("ohos_id_closebtn_color_warning", Color());
             theme->closeBtnImageHoverFillColor_ = pattern->GetAttr<Color>("ohos_id_color_foreground_contrary", Color());
             theme->normalBtnUnfocusBackGroundColor_ = pattern->GetAttr<Color>("ohos_id_normalbtn_unfocus_bg", Color());
             theme->closeBtnUnfocusBackGroundColor_ = pattern->GetAttr<Color>("ohos_id_closebtn_unfocus_bg", Color());
@@ -156,6 +155,6 @@ private:
     Color normalBtnImageHoverFillColor_;
 };
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BUTTON_BUTTON_THEME_H

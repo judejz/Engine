@@ -24,7 +24,7 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioConcurrencyStateListenerProxy : public IRemoteProxy<IStandardConcurrencyStateListener> {
 public:
-    explicit AudioConcurrencyStateListenerProxy(const sptr<IRemoteObject> &impl);
+    explicit AudioConcurrencyStateListenerProxy(const sptr<IRemoteObject>& impl);
     virtual ~AudioConcurrencyStateListenerProxy();
     DISALLOW_COPY_AND_MOVE(AudioConcurrencyStateListenerProxy);
     void OnConcedeStream() override;
@@ -35,10 +35,11 @@ private:
 
 class AudioConcurrencyListenerCallback : public AudioConcurrencyCallback {
 public:
-    AudioConcurrencyListenerCallback(const sptr<IStandardConcurrencyStateListener> &listener);
+    AudioConcurrencyListenerCallback(const sptr<IStandardConcurrencyStateListener>& listener);
     virtual ~AudioConcurrencyListenerCallback();
     DISALLOW_COPY_AND_MOVE(AudioConcurrencyListenerCallback);
     void OnConcedeStream() override;
+
 private:
     sptr<IStandardConcurrencyStateListener> listener_ = nullptr;
 };

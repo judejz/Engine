@@ -33,10 +33,10 @@ class ScreenCaptureSetMicrophoneEnabledFuzzer : public TestScreenCapture {
 public:
     ScreenCaptureSetMicrophoneEnabledFuzzer();
     ~ScreenCaptureSetMicrophoneEnabledFuzzer();
-    bool FuzzScreenCaptureSetMicrophoneEnabled(uint8_t *data, size_t size);
+    bool FuzzScreenCaptureSetMicrophoneEnabled(uint8_t* data, size_t size);
     std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
 };
 } // namespace Media
-bool FuzzTestScreenCaptureSetMicrophoneEnabled(uint8_t *data, size_t size);
+bool FuzzTestScreenCaptureSetMicrophoneEnabled(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

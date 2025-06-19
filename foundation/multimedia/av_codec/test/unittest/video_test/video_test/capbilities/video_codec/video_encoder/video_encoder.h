@@ -24,18 +24,18 @@ namespace MediaAVCodec {
 namespace Sample {
 class VideoEncoder : public VideoCodecBase {
 public:
-    int32_t Create(const std::string &codecMime, bool isSoftware = false) override;
-    int32_t Config(SampleInfo &sampleInfo, uintptr_t * const sampleContext) override;
+    int32_t Create(const std::string& codecMime, bool isSoftware = false) override;
+    int32_t Config(SampleInfo& sampleInfo, uintptr_t* const sampleContext) override;
     int32_t Start() override;
     int32_t Flush() override;
     int32_t Stop() override;
     int32_t Reset() override;
-    OH_AVFormat *GetFormat() override;
+    OH_AVFormat* GetFormat() override;
 
 private:
     int32_t NotifyEndOfStream();
-    int32_t Configure(const SampleInfo &sampleInfo) override;
-    int32_t GetSurface(SampleInfo &sampleInfo);
+    int32_t Configure(const SampleInfo& sampleInfo) override;
+    int32_t GetSurface(SampleInfo& sampleInfo);
 };
 
 /********************* API10 *********************/
@@ -44,17 +44,17 @@ public:
     int32_t FreeOutput(uint32_t bufferIndex) override;
 
 protected:
-    int32_t SetCallback(uintptr_t * const sampleContext) override;
+    int32_t SetCallback(uintptr_t* const sampleContext) override;
 };
 
 class VideoEncoderAPI10Buffer : public VideoEncoderAPI10 {
 public:
-    int32_t PushInput(CodecBufferInfo &info) override;
+    int32_t PushInput(CodecBufferInfo& info) override;
 };
 
 class VideoEncoderAPI10Surface : public VideoEncoderAPI10 {
 public:
-    int32_t PushInput(CodecBufferInfo &info) override;
+    int32_t PushInput(CodecBufferInfo& info) override;
 };
 
 /********************* API11 *********************/
@@ -63,19 +63,19 @@ public:
     int32_t FreeOutput(uint32_t bufferIndex) override;
 
 protected:
-    int32_t SetCallback(uintptr_t * const sampleContext) override;
+    int32_t SetCallback(uintptr_t* const sampleContext) override;
 };
 
 class VideoEncoderAPI11Buffer : public VideoEncoderAPI11 {
 public:
-    int32_t PushInput(CodecBufferInfo &info) override;
+    int32_t PushInput(CodecBufferInfo& info) override;
 };
 
 class VideoEncoderAPI11Surface : public VideoEncoderAPI11 {
 public:
-    int32_t PushInput(CodecBufferInfo &info) override;
+    int32_t PushInput(CodecBufferInfo& info) override;
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_VIDEO_ENCODER_H

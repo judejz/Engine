@@ -33,17 +33,17 @@ public:
     virtual void Stop() = 0;
 
     // Schedule a task, the task can be ran in any thread.
-    virtual int Schedule(const Task &task) = 0;
+    virtual int Schedule(const Task& task) = 0;
 
     // Schedule tasks using FIFO policy(tasks with the same 'tag').
-    virtual int Schedule(const std::string &tag, const Task &task) = 0;
+    virtual int Schedule(const std::string& tag, const Task& task) = 0;
 
     // Shrink memory associated with the given tag if possible.
-    virtual void ShrinkMemory(const std::string &tag) = 0;
+    virtual void ShrinkMemory(const std::string& tag) = 0;
 
     // Create/Destroy a task pool.
-    static TaskPool *Create(int maxThreads, int minThreads, int &errCode);
-    static void Release(TaskPool *&taskPool);
+    static TaskPool* Create(int maxThreads, int minThreads, int& errCode);
+    static void Release(TaskPool*& taskPool);
 
 protected:
     TaskPool() = default;

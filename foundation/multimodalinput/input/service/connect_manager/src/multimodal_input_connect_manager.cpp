@@ -73,7 +73,7 @@ int32_t MultimodalInputConnectManager::GetClientSocketFdOfAllocedSocketPair() co
     return socketFd_;
 }
 
-int32_t MultimodalInputConnectManager::GetDisplayBindInfo(DisplayBindInfos &infos)
+int32_t MultimodalInputConnectManager::GetDisplayBindInfo(DisplayBindInfos& infos)
 {
     std::lock_guard<std::mutex> guard(lock_);
     if (multimodalInputConnectService_ == nullptr) {
@@ -83,8 +83,8 @@ int32_t MultimodalInputConnectManager::GetDisplayBindInfo(DisplayBindInfos &info
     return multimodalInputConnectService_->GetDisplayBindInfo(infos);
 }
 
-int32_t MultimodalInputConnectManager::GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t, int32_t, std::string>,
-    int32_t> &datas)
+int32_t MultimodalInputConnectManager::GetAllMmiSubscribedEvents(
+    std::map<std::tuple<int32_t, int32_t, std::string>, int32_t>& datas)
 {
     std::lock_guard<std::mutex> guard(lock_);
     if (multimodalInputConnectService_ == nullptr) {
@@ -94,7 +94,7 @@ int32_t MultimodalInputConnectManager::GetAllMmiSubscribedEvents(std::map<std::t
     return multimodalInputConnectService_->GetAllMmiSubscribedEvents(datas);
 }
 
-int32_t MultimodalInputConnectManager::SetDisplayBind(int32_t deviceId, int32_t displayId, std::string &msg)
+int32_t MultimodalInputConnectManager::SetDisplayBind(int32_t deviceId, int32_t displayId, std::string& msg)
 {
     std::lock_guard<std::mutex> guard(lock_);
     if (multimodalInputConnectService_ == nullptr) {
@@ -114,8 +114,8 @@ int32_t MultimodalInputConnectManager::GetWindowPid(int32_t windowId)
     return multimodalInputConnectService_->GetWindowPid(windowId);
 }
 
-int32_t MultimodalInputConnectManager::AddInputEventFilter(sptr<IEventFilter> filter, int32_t filterId,
-    int32_t priority, uint32_t deviceTags)
+int32_t MultimodalInputConnectManager::AddInputEventFilter(
+    sptr<IEventFilter> filter, int32_t filterId, int32_t priority, uint32_t deviceTags)
 {
     std::lock_guard<std::mutex> guard(lock_);
     if (multimodalInputConnectService_ == nullptr) {
@@ -161,8 +161,8 @@ int32_t MultimodalInputConnectManager::SetMouseScrollRows(int32_t rows)
     return multimodalInputConnectService_->SetMouseScrollRows(rows);
 }
 
-int32_t MultimodalInputConnectManager::SetCustomCursor(int32_t pid, int32_t windowId, int32_t focusX, int32_t focusY,
-    void* pixelMap)
+int32_t MultimodalInputConnectManager::SetCustomCursor(
+    int32_t pid, int32_t windowId, int32_t focusX, int32_t focusY, void* pixelMap)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->SetCustomCursor(pid, windowId, focusX, focusY, pixelMap);
@@ -181,7 +181,7 @@ int32_t MultimodalInputConnectManager::SetMouseHotSpot(
     return multimodalInputConnectService_->SetMouseHotSpot(pid, windowId, hotSpotX, hotSpotY);
 }
 
-int32_t MultimodalInputConnectManager::GetMouseScrollRows(int32_t &rows)
+int32_t MultimodalInputConnectManager::GetMouseScrollRows(int32_t& rows)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetMouseScrollRows(rows);
@@ -199,7 +199,7 @@ int32_t MultimodalInputConnectManager::SetNapStatus(int32_t pid, int32_t uid, st
     return multimodalInputConnectService_->SetNapStatus(pid, uid, bundleName, napStatus);
 }
 
-int32_t MultimodalInputConnectManager::GetPointerSize(int32_t &size)
+int32_t MultimodalInputConnectManager::GetPointerSize(int32_t& size)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetPointerSize(size);
@@ -211,7 +211,7 @@ int32_t MultimodalInputConnectManager::SetMousePrimaryButton(int32_t primaryButt
     return multimodalInputConnectService_->SetMousePrimaryButton(primaryButton);
 }
 
-int32_t MultimodalInputConnectManager::GetMousePrimaryButton(int32_t &primaryButton)
+int32_t MultimodalInputConnectManager::GetMousePrimaryButton(int32_t& primaryButton)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetMousePrimaryButton(primaryButton);
@@ -223,7 +223,7 @@ int32_t MultimodalInputConnectManager::SetHoverScrollState(bool state)
     return multimodalInputConnectService_->SetHoverScrollState(state);
 }
 
-int32_t MultimodalInputConnectManager::GetHoverScrollState(bool &state)
+int32_t MultimodalInputConnectManager::GetHoverScrollState(bool& state)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetHoverScrollState(state);
@@ -235,7 +235,7 @@ int32_t MultimodalInputConnectManager::SetPointerVisible(bool visible, int32_t p
     return multimodalInputConnectService_->SetPointerVisible(visible, priority);
 }
 
-int32_t MultimodalInputConnectManager::IsPointerVisible(bool &visible)
+int32_t MultimodalInputConnectManager::IsPointerVisible(bool& visible)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->IsPointerVisible(visible);
@@ -253,7 +253,7 @@ int32_t MultimodalInputConnectManager::SetPointerColor(int32_t color)
     return multimodalInputConnectService_->SetPointerColor(color);
 }
 
-int32_t MultimodalInputConnectManager::GetPointerColor(int32_t &color)
+int32_t MultimodalInputConnectManager::GetPointerColor(int32_t& color)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetPointerColor(color);
@@ -265,7 +265,7 @@ int32_t MultimodalInputConnectManager::SetPointerSpeed(int32_t speed)
     return multimodalInputConnectService_->SetPointerSpeed(speed);
 }
 
-int32_t MultimodalInputConnectManager::GetPointerSpeed(int32_t &speed)
+int32_t MultimodalInputConnectManager::GetPointerSpeed(int32_t& speed)
 {
     CHKPR(multimodalInputConnectService_, RET_ERR);
     return multimodalInputConnectService_->GetPointerSpeed(speed);
@@ -283,7 +283,7 @@ int32_t MultimodalInputConnectManager::ClearWindowPointerStyle(int32_t pid, int3
     return multimodalInputConnectService_->ClearWindowPointerStyle(pid, windowId);
 }
 
-int32_t MultimodalInputConnectManager::GetPointerStyle(int32_t windowId, PointerStyle &pointerStyle, bool isUiExtension)
+int32_t MultimodalInputConnectManager::GetPointerStyle(int32_t windowId, PointerStyle& pointerStyle, bool isUiExtension)
 {
     CHKPR(multimodalInputConnectService_, RET_ERR);
     return multimodalInputConnectService_->GetPointerStyle(windowId, pointerStyle, isUiExtension);
@@ -301,26 +301,26 @@ int32_t MultimodalInputConnectManager::UnregisterDevListener()
     return multimodalInputConnectService_->UnregisterDevListener();
 }
 
-int32_t MultimodalInputConnectManager::SupportKeys(int32_t deviceId, std::vector<int32_t> &keys,
-    std::vector<bool> &keystroke)
+int32_t MultimodalInputConnectManager::SupportKeys(
+    int32_t deviceId, std::vector<int32_t>& keys, std::vector<bool>& keystroke)
 {
     CHKPR(multimodalInputConnectService_, RET_ERR);
     return multimodalInputConnectService_->SupportKeys(deviceId, keys, keystroke);
 }
 
-int32_t MultimodalInputConnectManager::GetDeviceIds(std::vector<int32_t> &ids)
+int32_t MultimodalInputConnectManager::GetDeviceIds(std::vector<int32_t>& ids)
 {
     CHKPR(multimodalInputConnectService_, RET_ERR);
     return multimodalInputConnectService_->GetDeviceIds(ids);
 }
 
-int32_t MultimodalInputConnectManager::GetDevice(int32_t deviceId, std::shared_ptr<InputDevice> &inputDevice)
+int32_t MultimodalInputConnectManager::GetDevice(int32_t deviceId, std::shared_ptr<InputDevice>& inputDevice)
 {
     CHKPR(multimodalInputConnectService_, RET_ERR);
     return multimodalInputConnectService_->GetDevice(deviceId, inputDevice);
 }
 
-int32_t MultimodalInputConnectManager::GetKeyboardType(int32_t deviceId, int32_t &keyboardType)
+int32_t MultimodalInputConnectManager::GetKeyboardType(int32_t deviceId, int32_t& keyboardType)
 {
     CHKPR(multimodalInputConnectService_, RET_ERR);
     return multimodalInputConnectService_->GetKeyboardType(deviceId, keyboardType);
@@ -338,27 +338,27 @@ int32_t MultimodalInputConnectManager::SetKeyboardRepeatRate(int32_t rate)
     return multimodalInputConnectService_->SetKeyboardRepeatRate(rate);
 }
 
-int32_t MultimodalInputConnectManager::GetKeyboardRepeatDelay(int32_t &delay)
+int32_t MultimodalInputConnectManager::GetKeyboardRepeatDelay(int32_t& delay)
 {
     CHKPR(multimodalInputConnectService_, RET_ERR);
     return multimodalInputConnectService_->GetKeyboardRepeatDelay(delay);
 }
 
-int32_t MultimodalInputConnectManager::GetKeyboardRepeatRate(int32_t &rate)
+int32_t MultimodalInputConnectManager::GetKeyboardRepeatRate(int32_t& rate)
 {
     CHKPR(multimodalInputConnectService_, RET_ERR);
     return multimodalInputConnectService_->GetKeyboardRepeatRate(rate);
 }
 
-int32_t MultimodalInputConnectManager::AddInputHandler(InputHandlerType handlerType, HandleEventType eventType,
-    int32_t priority, uint32_t deviceTags)
+int32_t MultimodalInputConnectManager::AddInputHandler(
+    InputHandlerType handlerType, HandleEventType eventType, int32_t priority, uint32_t deviceTags)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->AddInputHandler(handlerType, eventType, priority, deviceTags);
 }
 
-int32_t MultimodalInputConnectManager::RemoveInputHandler(InputHandlerType handlerType, HandleEventType eventType,
-    int32_t priority, uint32_t deviceTags)
+int32_t MultimodalInputConnectManager::RemoveInputHandler(
+    InputHandlerType handlerType, HandleEventType eventType, int32_t priority, uint32_t deviceTags)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->RemoveInputHandler(handlerType, eventType, priority, deviceTags);
@@ -406,8 +406,8 @@ int32_t MultimodalInputConnectManager::InjectKeyEvent(const std::shared_ptr<KeyE
     return multimodalInputConnectService_->InjectKeyEvent(event, isNativeInject);
 }
 
-int32_t MultimodalInputConnectManager::InjectPointerEvent(const std::shared_ptr<PointerEvent> pointerEvent,
-    bool isNativeInject)
+int32_t MultimodalInputConnectManager::InjectPointerEvent(
+    const std::shared_ptr<PointerEvent> pointerEvent, bool isNativeInject)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->InjectPointerEvent(pointerEvent, isNativeInject);
@@ -419,7 +419,7 @@ int32_t MultimodalInputConnectManager::SetAnrObserver()
     return multimodalInputConnectService_->SetAnrObserver();
 }
 
-int32_t MultimodalInputConnectManager::GetFunctionKeyState(int32_t funcKey, bool &state)
+int32_t MultimodalInputConnectManager::GetFunctionKeyState(int32_t funcKey, bool& state)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetFunctionKeyState(funcKey, state);
@@ -456,7 +456,7 @@ bool MultimodalInputConnectManager::ConnectMultimodalInputService()
     }
 
     std::weak_ptr<MultimodalInputConnectManager> weakPtr = shared_from_this();
-    auto deathCallback = [weakPtr](const wptr<IRemoteObject> &object) {
+    auto deathCallback = [weakPtr](const wptr<IRemoteObject>& object) {
         auto sharedPtr = weakPtr.lock();
         if (sharedPtr != nullptr) {
             sharedPtr->OnDeath(object);
@@ -478,7 +478,7 @@ bool MultimodalInputConnectManager::ConnectMultimodalInputService()
     return true;
 }
 
-void MultimodalInputConnectManager::OnDeath(const wptr<IRemoteObject> &remoteObj)
+void MultimodalInputConnectManager::OnDeath(const wptr<IRemoteObject>& remoteObj)
 {
     CALL_DEBUG_ENTER;
     Clean(remoteObj);
@@ -486,7 +486,7 @@ void MultimodalInputConnectManager::OnDeath(const wptr<IRemoteObject> &remoteObj
     NotifyDeath();
 }
 
-void MultimodalInputConnectManager::Clean(const wptr<IRemoteObject> &remoteObj)
+void MultimodalInputConnectManager::Clean(const wptr<IRemoteObject>& remoteObj)
 {
     std::lock_guard<std::mutex> guard(lock_);
     if (multimodalInputConnectService_ != nullptr) {
@@ -509,7 +509,7 @@ void MultimodalInputConnectManager::Clean(const wptr<IRemoteObject> &remoteObj)
 void MultimodalInputConnectManager::NotifyServiceDeath()
 {
     std::lock_guard<std::mutex> guard(lock_);
-    for (const auto &watcher : watchers_) {
+    for (const auto& watcher : watchers_) {
         watcher->OnServiceDied();
     }
 }
@@ -533,7 +533,7 @@ int32_t MultimodalInputConnectManager::SetMouseCaptureMode(int32_t windowId, boo
     return multimodalInputConnectService_->SetMouseCaptureMode(windowId, isCaptureMode);
 }
 
-int32_t MultimodalInputConnectManager::AppendExtraData(const ExtraData &extraData)
+int32_t MultimodalInputConnectManager::AppendExtraData(const ExtraData& extraData)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->AppendExtraData(extraData);
@@ -551,7 +551,7 @@ int32_t MultimodalInputConnectManager::EnableInputDevice(bool enable)
     return multimodalInputConnectService_->EnableInputDevice(enable);
 }
 
-int32_t MultimodalInputConnectManager::SetKeyDownDuration(const std::string &businessId, int32_t delay)
+int32_t MultimodalInputConnectManager::SetKeyDownDuration(const std::string& businessId, int32_t delay)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->SetKeyDownDuration(businessId, delay);
@@ -563,7 +563,7 @@ int32_t MultimodalInputConnectManager::SetTouchpadScrollSwitch(bool switchFlag)
     return multimodalInputConnectService_->SetTouchpadScrollSwitch(switchFlag);
 }
 
-int32_t MultimodalInputConnectManager::GetTouchpadScrollSwitch(bool &switchFlag)
+int32_t MultimodalInputConnectManager::GetTouchpadScrollSwitch(bool& switchFlag)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetTouchpadScrollSwitch(switchFlag);
@@ -575,7 +575,7 @@ int32_t MultimodalInputConnectManager::SetTouchpadScrollDirection(bool state)
     return multimodalInputConnectService_->SetTouchpadScrollDirection(state);
 }
 
-int32_t MultimodalInputConnectManager::GetTouchpadScrollDirection(bool &state)
+int32_t MultimodalInputConnectManager::GetTouchpadScrollDirection(bool& state)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetTouchpadScrollDirection(state);
@@ -587,7 +587,7 @@ int32_t MultimodalInputConnectManager::SetTouchpadTapSwitch(bool switchFlag)
     return multimodalInputConnectService_->SetTouchpadTapSwitch(switchFlag);
 }
 
-int32_t MultimodalInputConnectManager::GetTouchpadTapSwitch(bool &switchFlag)
+int32_t MultimodalInputConnectManager::GetTouchpadTapSwitch(bool& switchFlag)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetTouchpadTapSwitch(switchFlag);
@@ -599,7 +599,7 @@ int32_t MultimodalInputConnectManager::SetTouchpadPointerSpeed(int32_t speed)
     return multimodalInputConnectService_->SetTouchpadPointerSpeed(speed);
 }
 
-int32_t MultimodalInputConnectManager::GetTouchpadPointerSpeed(int32_t &speed)
+int32_t MultimodalInputConnectManager::GetTouchpadPointerSpeed(int32_t& speed)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetTouchpadPointerSpeed(speed);
@@ -611,7 +611,7 @@ int32_t MultimodalInputConnectManager::SetTouchpadPinchSwitch(bool switchFlag)
     return multimodalInputConnectService_->SetTouchpadPinchSwitch(switchFlag);
 }
 
-int32_t MultimodalInputConnectManager::GetTouchpadPinchSwitch(bool &switchFlag)
+int32_t MultimodalInputConnectManager::GetTouchpadPinchSwitch(bool& switchFlag)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetTouchpadPinchSwitch(switchFlag);
@@ -623,7 +623,7 @@ int32_t MultimodalInputConnectManager::SetTouchpadSwipeSwitch(bool switchFlag)
     return multimodalInputConnectService_->SetTouchpadSwipeSwitch(switchFlag);
 }
 
-int32_t MultimodalInputConnectManager::GetTouchpadSwipeSwitch(bool &switchFlag)
+int32_t MultimodalInputConnectManager::GetTouchpadSwipeSwitch(bool& switchFlag)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetTouchpadSwipeSwitch(switchFlag);
@@ -635,7 +635,7 @@ int32_t MultimodalInputConnectManager::SetTouchpadRightClickType(int32_t type)
     return multimodalInputConnectService_->SetTouchpadRightClickType(type);
 }
 
-int32_t MultimodalInputConnectManager::GetTouchpadRightClickType(int32_t &type)
+int32_t MultimodalInputConnectManager::GetTouchpadRightClickType(int32_t& type)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetTouchpadRightClickType(type);
@@ -647,7 +647,7 @@ int32_t MultimodalInputConnectManager::SetTouchpadRotateSwitch(bool rotateSwitch
     return multimodalInputConnectService_->SetTouchpadRotateSwitch(rotateSwitch);
 }
 
-int32_t MultimodalInputConnectManager::GetTouchpadRotateSwitch(bool &rotateSwitch)
+int32_t MultimodalInputConnectManager::GetTouchpadRotateSwitch(bool& rotateSwitch)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetTouchpadRotateSwitch(rotateSwitch);
@@ -659,14 +659,14 @@ int32_t MultimodalInputConnectManager::SetShieldStatus(int32_t shieldMode, bool 
     return multimodalInputConnectService_->SetShieldStatus(shieldMode, isShield);
 }
 
-int32_t MultimodalInputConnectManager::GetShieldStatus(int32_t shieldMode, bool &isShield)
+int32_t MultimodalInputConnectManager::GetShieldStatus(int32_t shieldMode, bool& isShield)
 {
     CHKPR(multimodalInputConnectService_, INVALID_HANDLER_ID);
     return multimodalInputConnectService_->GetShieldStatus(shieldMode, isShield);
 }
 
-int32_t MultimodalInputConnectManager::GetKeyState(std::vector<int32_t> &pressedKeys,
-    std::map<int32_t, int32_t> &specialKeysState)
+int32_t MultimodalInputConnectManager::GetKeyState(
+    std::vector<int32_t>& pressedKeys, std::map<int32_t, int32_t>& specialKeysState)
 {
     CHKPR(multimodalInputConnectService_, RET_ERR);
     return multimodalInputConnectService_->GetKeyState(pressedKeys, specialKeysState);
@@ -697,7 +697,7 @@ int32_t MultimodalInputConnectManager::CancelInjection()
     return multimodalInputConnectService_->CancelInjection();
 }
 
-int32_t MultimodalInputConnectManager::HasIrEmitter(bool &hasIrEmitter)
+int32_t MultimodalInputConnectManager::HasIrEmitter(bool& hasIrEmitter)
 {
     CHKPR(multimodalInputConnectService_, RET_ERR);
     return multimodalInputConnectService_->HasIrEmitter(hasIrEmitter);

@@ -47,10 +47,10 @@ public:
 
 void HeifYuvTest::TestDecodeToSize(int width, int height)
 {
-    const char* srcHeif[] = { "test.heic", "test_hw.heic", "test-10bit-1.heic", "test-10bit-2.heic"};
-    const char* outNamePart1[] = { "test", "test_hw", "test-10bit-1", "test-10bit-2"};
-    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv"};
-    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21};
+    const char* srcHeif[] = { "test.heic", "test_hw.heic", "test-10bit-1.heic", "test-10bit-2.heic" };
+    const char* outNamePart1[] = { "test", "test_hw", "test-10bit-1", "test-10bit-2" };
+    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv" };
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
     for (uint32_t k = 0; k < sizeof(srcHeif) / sizeof(char*); k++) {
         for (uint32_t j = 0; j < sizeof(outfmt) / sizeof(PixelFormat); j++) {
             std::string heifPath = IMAGE_INPUT_HEIF_PATH;
@@ -131,8 +131,8 @@ void HeifYuvTest::DecodeToYuv(std::string srcHeif, PixelFormat outfmt, std::stri
     std::unique_ptr<PixelMap> pixelMap = imageSource->CreatePixelMap(decodeOpts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(pixelMap.get(), nullptr);
-    uint8_t *data = const_cast<uint8_t *>(pixelMap->GetPixels());
-    const uint8_t *buffer = nullptr;
+    uint8_t* data = const_cast<uint8_t*>(pixelMap->GetPixels());
+    const uint8_t* buffer = nullptr;
     uint32_t size = pixelMap->GetCapacity();
     uint32_t maxSize = MAXSIZE;
     BufferPackerStream bufferPackerStream(data, maxSize);
@@ -204,8 +204,8 @@ HWTEST_F(HeifYuvTest, HeifYuvTest005, TestSize.Level3)
 HWTEST_F(HeifYuvTest, HeifYuvTest006, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "HeifYuvTest: HeifYuvTest006 start";
-    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21};
-    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv"};
+    PixelFormat outfmt[] = { PixelFormat::NV12, PixelFormat::NV21 };
+    const char* outNamePart2[] = { "-nv12.yuv", "-nv21.yuv" };
     for (uint32_t j = 0; j < sizeof(outfmt) / sizeof(PixelFormat); j++) {
         std::string heifPath = IMAGE_INPUT_HEIF_PATH;
         heifPath.append("test_hw.heic");
@@ -371,5 +371,5 @@ HWTEST_F(HeifYuvTest, HeifYuvTest018, TestSize.Level3)
     ASSERT_EQ(errorCode, SUCCESS);
     GTEST_LOG_(INFO) << "HeifYuvTest: HeifYuvTest018 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

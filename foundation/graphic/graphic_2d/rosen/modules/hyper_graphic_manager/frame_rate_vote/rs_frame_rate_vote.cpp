@@ -21,9 +21,9 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-    const std::string VIDEO_RATE_FLAG = "VIDEO_RATE";
-    const std::string VIDEO_VOTE_FLAG = "VOTER_VIDEO";
-}
+const std::string VIDEO_RATE_FLAG = "VIDEO_RATE";
+const std::string VIDEO_VOTE_FLAG = "VOTER_VIDEO";
+} // namespace
 
 RSFrameRateVote::RSFrameRateVote()
 {
@@ -42,8 +42,8 @@ RSFrameRateVote::~RSFrameRateVote()
     ffrtQueue_ = nullptr;
 }
 
-void RSFrameRateVote::VideoFrameRateVote(uint64_t surfaceNodeId, OHSurfaceSource sourceType,
-    sptr<SurfaceBuffer>& buffer)
+void RSFrameRateVote::VideoFrameRateVote(
+    uint64_t surfaceNodeId, OHSurfaceSource sourceType, sptr<SurfaceBuffer>& buffer)
 {
     if (!isSwitchOn_ || sourceType != OHSurfaceSource::OH_SURFACE_SOURCE_VIDEO || buffer == nullptr) {
         return;
@@ -57,11 +57,11 @@ void RSFrameRateVote::VideoFrameRateVote(uint64_t surfaceNodeId, OHSurfaceSource
     auto initTask = [this, surfaceNodeId, videoRate]() {
         std::shared_ptr<RSVideoFrameRateVote> rsVideoFrameRateVote;
         if (surfaceVideoFrameRateVote_.find(surfaceNodeId) == surfaceVideoFrameRateVote_.end()) {
-            rsVideoFrameRateVote = std::make_shared<RSVideoFrameRateVote>(surfaceNodeId,
-                [this](uint64_t id) { this->ReleaseSurfaceMap(id); },
+            rsVideoFrameRateVote = std::make_shared<RSVideoFrameRateVote>(
+                surfaceNodeId, [this](uint64_t id) { this->ReleaseSurfaceMap(id); },
                 [this](uint64_t id, uint32_t rate) { this->SurfaceVideoVote(id, rate); });
-            surfaceVideoFrameRateVote_.insert(std::pair<uint64_t, std::shared_ptr<RSVideoFrameRateVote>>(
-                surfaceNodeId, rsVideoFrameRateVote));
+            surfaceVideoFrameRateVote_.insert(
+                std::pair<uint64_t, std::shared_ptr<RSVideoFrameRateVote>>(surfaceNodeId, rsVideoFrameRateVote));
         } else {
             rsVideoFrameRateVote = surfaceVideoFrameRateVote_[surfaceNodeId];
         }
@@ -107,7 +107,7 @@ void RSFrameRateVote::SurfaceVideoVote(uint64_t surfaceNodeId, uint32_t rate)
         return;
     }
     auto maxElement = std::max_element(surfaceVideoRate_.begin(), surfaceVideoRate_.end(),
-        [] (const auto& lhs, const auto& rhs) { return lhs.second < rhs.second; });
+        [](const auto& lhs, const auto& rhs) { return lhs.second < rhs.second; });
     uint32_t maxRate = maxElement->second;
     pid_t maxPid = ExtractPid(maxElement->first);
     if (maxRate == lastVotedRate_ && maxPid == lastVotedPid_) {
@@ -147,8 +147,8 @@ void RSFrameRateVote::CancelVoteRate(pid_t pid, std::string eventName)
 void RSFrameRateVote::NotifyRefreshRateEvent(pid_t pid, EventInfo eventInfo)
 {
     if (frameRateMgr_ && pid > DEFAULT_PID) {
-        RS_LOGI("video vote pid:%{public}d rate(%{public}u, %{public}u)",
-            pid, eventInfo.minRefreshRate, eventInfo.maxRefreshRate);
+        RS_LOGI("video vote pid:%{public}d rate(%{public}u, %{public}u)", pid, eventInfo.minRefreshRate,
+            eventInfo.maxRefreshRate);
         frameRateMgr_->HandleRefreshRateEvent(pid, eventInfo);
     }
 }

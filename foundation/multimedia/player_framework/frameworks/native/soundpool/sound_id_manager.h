@@ -38,7 +38,7 @@ public:
 
     int32_t Unload(int32_t soundID);
 
-    int32_t SetCallback(const std::shared_ptr<ISoundPoolCallback> &callback);
+    int32_t SetCallback(const std::shared_ptr<ISoundPoolCallback>& callback);
 
     std::shared_ptr<SoundParser> FindSoundParser(int32_t soundID) const;
 

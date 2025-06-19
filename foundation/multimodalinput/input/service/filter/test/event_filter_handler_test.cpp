@@ -169,7 +169,7 @@ HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_HandleKeyEventFilter_001
     KeyEvent::KeyItem item;
     item.SetKeyCode(KeyEvent::KEYCODE_UNKNOWN);
     keyEvent->AddKeyItem(item);
-    
+
     flag = event->HandleKeyEventFilter(keyEvent);
     EXPECT_FALSE(flag);
 }
@@ -206,7 +206,7 @@ HWTEST_F(EventFilterHandlerTest, EventFilterHandlerTest_HandlePointerEventFilter
     item.SetDisplayX(1);
     item.SetDisplayY(1);
     pointerEvent->AddPointerItem(item);
-    
+
     flag = event->HandlePointerEventFilter(pointerEvent);
     EXPECT_FALSE(flag);
 }

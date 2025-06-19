@@ -30,7 +30,6 @@ namespace NativePreferences {
  */
 class PREF_API_EXPORT PreferencesHelper {
 public:
-
     /**
      * @brief Obtains a preferences instance matching a specified preferences file name.
      *
@@ -43,7 +42,7 @@ public:
      *
      * @return Returns a Preferences instance matching the specified preferences file name.
      */
-    PREF_API_EXPORT static std::shared_ptr<Preferences> GetPreferences(const Options &options, int &errCode);
+    PREF_API_EXPORT static std::shared_ptr<Preferences> GetPreferences(const Options& options, int& errCode);
 
     /**
      * @brief Deletes a preferences instance matching a specified preferences file name.
@@ -55,7 +54,7 @@ public:
      *
      * @return Returns 0 for success, others for failure.
      */
-    PREF_API_EXPORT static int DeletePreferences(const std::string &path);
+    PREF_API_EXPORT static int DeletePreferences(const std::string& path);
 
     /**
      * @brief Remove a preferences instance matching a specified preferences file name from cache.
@@ -66,14 +65,14 @@ public:
      *
      * @return Returns 0 for success, others for failure.
      */
-    PREF_API_EXPORT static int RemovePreferencesFromCache(const std::string &path);
+    PREF_API_EXPORT static int RemovePreferencesFromCache(const std::string& path);
 
 private:
     // use bool to mark whether Preferences is EnhancePreferences or not
     static std::map<std::string, std::pair<std::shared_ptr<Preferences>, bool>> prefsCache_;
     static std::mutex prefsCacheMutex_;
 
-    static std::string GetRealPath(const std::string &path, int &errorCode);
+    static std::string GetRealPath(const std::string& path, int& errorCode);
 };
 } // End of namespace NativePreferences
 } // End of namespace OHOS

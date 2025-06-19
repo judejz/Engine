@@ -86,7 +86,7 @@ RefPtr<Theme> ThemeBuildFunc(const RefPtr<ThemeConstants>& themeConstants)
     return T().Build(themeConstants);
 }
 
-const std::unordered_map<ThemeType, RefPtr<Theme>(*)(const RefPtr<ThemeConstants>& themeConstants)> THEME_BUILDERS = {
+const std::unordered_map<ThemeType, RefPtr<Theme> (*)(const RefPtr<ThemeConstants>& themeConstants)> THEME_BUILDERS = {
     { AppTheme::TypeId(), &ThemeBuildFunc<AppTheme::Builder> },
     { ButtonTheme::TypeId(), &ThemeBuildFunc<ButtonTheme::Builder> },
     { PickerTheme::TypeId(), &ThemeBuildFunc<PickerTheme::Builder> },

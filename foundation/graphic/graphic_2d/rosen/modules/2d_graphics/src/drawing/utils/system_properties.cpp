@@ -28,9 +28,9 @@ bool SystemProperties::GetHMSymbolEnable()
     return isHMSymbolEnable;
 }
 
-#if (defined (ACE_ENABLE_GL) && defined (ACE_ENABLE_VK)) || (defined (RS_ENABLE_GL) && defined (RS_ENABLE_VK))
+#if (defined(ACE_ENABLE_GL) && defined(ACE_ENABLE_VK)) || (defined(RS_ENABLE_GL) && defined(RS_ENABLE_VK))
 const GpuApiType SystemProperties::systemGpuApiType_ = SystemProperties::GetSystemGraphicGpuType();
-#elif defined (ACE_ENABLE_GL) || defined (RS_ENABLE_GL)
+#elif defined(ACE_ENABLE_GL) || defined(RS_ENABLE_GL)
 const GpuApiType SystemProperties::systemGpuApiType_ = GpuApiType::OPENGL;
 #else
 const GpuApiType SystemProperties::systemGpuApiType_ = GpuApiType::VULKAN;

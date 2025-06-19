@@ -59,6 +59,7 @@ struct WindowInfoEX {
 
 class InputWindowsManager final {
     DECLARE_DELAYED_SINGLETON(InputWindowsManager);
+
 public:
     DISALLOW_COPY_AND_MOVE(InputWindowsManager);
     void Init(UDSServer& udsServer);
@@ -67,28 +68,28 @@ public:
     void JudgMouseIsDownOrUp(bool dragState);
     int32_t GetClientFd(std::shared_ptr<PointerEvent> pointerEvent);
     int32_t GetClientFd(std::shared_ptr<PointerEvent> pointerEvent, int32_t windowId);
-    bool HandleWindowInputType(const WindowInfo &window, std::shared_ptr<PointerEvent> pointerEvent);
-    void UpdateCaptureMode(const DisplayGroupInfo &displayGroupInfo);
-    void UpdateDisplayInfo(DisplayGroupInfo &displayGroupInfo);
-    void UpdateDisplayInfoExtIfNeed(DisplayGroupInfo &displayGroupInfo, bool needUpdateDisplayExt);
-    void UpdateWindowInfo(const WindowGroupInfo &windowGroupInfo);
+    bool HandleWindowInputType(const WindowInfo& window, std::shared_ptr<PointerEvent> pointerEvent);
+    void UpdateCaptureMode(const DisplayGroupInfo& displayGroupInfo);
+    void UpdateDisplayInfo(DisplayGroupInfo& displayGroupInfo);
+    void UpdateDisplayInfoExtIfNeed(DisplayGroupInfo& displayGroupInfo, bool needUpdateDisplayExt);
+    void UpdateWindowInfo(const WindowGroupInfo& windowGroupInfo);
     void SetWindowPointerStyle(WindowArea area, int32_t pid, int32_t windowId);
     void UpdateWindowPointerVisible(int32_t pid);
     int32_t ClearWindowPointerStyle(int32_t pid, int32_t windowId);
-    void Dump(int32_t fd, const std::vector<std::string> &args);
-    int32_t GetWindowPid(int32_t windowId, const std::vector<WindowInfo> &windowsInfo) const;
+    void Dump(int32_t fd, const std::vector<std::string>& args);
+    int32_t GetWindowPid(int32_t windowId, const std::vector<WindowInfo>& windowsInfo) const;
     int32_t GetWindowPid(int32_t windowId) const;
     int32_t SetMouseCaptureMode(int32_t windowId, bool isCaptureMode);
     bool GetMouseIsCaptureMode() const;
-    void DeviceStatusChanged(int32_t deviceId, const std::string &sysUid, const std::string devStatus);
-    int32_t GetDisplayBindInfo(DisplayBindInfos &infos);
-    int32_t SetDisplayBind(int32_t deviceId, int32_t displayId, std::string &msg);
+    void DeviceStatusChanged(int32_t deviceId, const std::string& sysUid, const std::string devStatus);
+    int32_t GetDisplayBindInfo(DisplayBindInfos& infos);
+    int32_t SetDisplayBind(int32_t deviceId, int32_t displayId, std::string& msg);
     int32_t AppendExtraData(const ExtraData& extraData);
     bool IsWindowVisible(int32_t pid);
     void ClearExtraData();
     ExtraData GetExtraData() const;
     const std::vector<WindowInfo>& GetWindowGroupInfoByDisplayId(int32_t displayId) const;
-    std::pair<double, double> TransformWindowXY(const WindowInfo &window, double logicX, double logicY) const;
+    std::pair<double, double> TransformWindowXY(const WindowInfo& window, double logicX, double logicY) const;
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
     int32_t GetPidAndUpdateTarget(std::shared_ptr<KeyEvent> keyEvent);
     int32_t UpdateTarget(std::shared_ptr<KeyEvent> keyEvent);
@@ -105,8 +106,8 @@ public:
     int32_t SetHoverScrollState(bool state);
     bool GetHoverScrollState() const;
     int32_t SetPointerStyle(int32_t pid, int32_t windowId, PointerStyle pointerStyle, bool isUiExtension = false);
-    int32_t GetPointerStyle(int32_t pid, int32_t windowId, PointerStyle &pointerStyle,
-        bool isUiExtension = false) const;
+    int32_t GetPointerStyle(
+        int32_t pid, int32_t windowId, PointerStyle& pointerStyle, bool isUiExtension = false) const;
     void SetUiExtensionInfo(bool isUiExtension, int32_t uiExtensionPid, int32_t uiExtensionWindoId);
     void DispatchPointer(int32_t pointerAction);
     void SendPointerEvent(int32_t pointerAction);
@@ -114,27 +115,27 @@ public:
 #ifdef OHOS_BUILD_ENABLE_POINTER_DRAWING
     bool IsNeedRefreshLayer(int32_t windowId);
 #endif // OHOS_BUILD_ENABLE_POINTER_DRAWING
-#endif //OHOS_BUILD_ENABLE_POINTER
+#endif // OHOS_BUILD_ENABLE_POINTER
 
 #ifdef OHOS_BUILD_ENABLE_TOUCH
     void AdjustDisplayCoordinate(const DisplayInfo& displayInfo, double& physicalX, double& physicalY) const;
-    bool TouchPointToDisplayPoint(int32_t deviceId, struct libinput_event_touch* touch,
-        EventTouch& touchInfo, int32_t& targetDisplayId);
+    bool TouchPointToDisplayPoint(
+        int32_t deviceId, struct libinput_event_touch* touch, EventTouch& touchInfo, int32_t& targetDisplayId);
     void ReverseRotateScreen(const DisplayInfo& info, const double x, const double y, Coordinate2D& cursorPos) const;
     void RotateScreen(const DisplayInfo& info, PhysicalCoordinate& coord) const;
     bool TransformTipPoint(struct libinput_event_tablet_tool* tip, PhysicalCoordinate& coord, int32_t& displayId) const;
-    bool CalculateTipPoint(struct libinput_event_tablet_tool* tip,
-        int32_t& targetDisplayId, PhysicalCoordinate& coord) const;
-    const DisplayInfo *GetDefaultDisplayInfo() const;
+    bool CalculateTipPoint(
+        struct libinput_event_tablet_tool* tip, int32_t& targetDisplayId, PhysicalCoordinate& coord) const;
+    const DisplayInfo* GetDefaultDisplayInfo() const;
 #endif // OHOS_BUILD_ENABLE_TOUCH
 
 #ifdef OHOS_BUILD_ENABLE_ANCO
-    void UpdateWindowInfoExt(const WindowGroupInfo &windowGroupInfo, const DisplayGroupInfo &displayGroupInfo);
-    void UpdateShellWindow(const WindowInfo &window);
-    void UpdateDisplayInfoExt(const DisplayGroupInfo &displayGroupInfo);
-    bool IsInAncoWindow(const WindowInfo &window, int32_t x, int32_t y) const;
-    bool IsAncoWindow(const WindowInfo &window) const;
-    bool IsAncoWindowFocus(const WindowInfo &window) const;
+    void UpdateWindowInfoExt(const WindowGroupInfo& windowGroupInfo, const DisplayGroupInfo& displayGroupInfo);
+    void UpdateShellWindow(const WindowInfo& window);
+    void UpdateDisplayInfoExt(const DisplayGroupInfo& displayGroupInfo);
+    bool IsInAncoWindow(const WindowInfo& window, int32_t x, int32_t y) const;
+    bool IsAncoWindow(const WindowInfo& window) const;
+    bool IsAncoWindowFocus(const WindowInfo& window) const;
     void SimulatePointerExt(std::shared_ptr<PointerEvent> pointerEvent);
     void DumpAncoWindows(std::string& out) const;
 #endif // OHOS_BUILD_ENABLE_ANCO
@@ -150,7 +151,7 @@ public:
     void UpdatePointerChangeAreas();
 #endif // OHOS_BUILD_ENABLE_POINTER
     std::optional<WindowInfo> GetWindowAndDisplayInfo(int32_t windowId, int32_t displayId);
-    void GetTargetWindowIds(int32_t pointerItemId, std::vector<int32_t> &windowIds);
+    void GetTargetWindowIds(int32_t pointerItemId, std::vector<int32_t>& windowIds);
     void AddTargetWindowIds(int32_t pointerItemId, int32_t windowId);
     void ClearTargetWindowIds();
     bool IsTransparentWin(void* pixelMap, int32_t logicalX, int32_t logicalY);
@@ -158,71 +159,70 @@ public:
 
 private:
     int32_t GetDisplayId(std::shared_ptr<InputEvent> inputEvent) const;
-    void PrintWindowInfo(const std::vector<WindowInfo> &windowsInfo);
+    void PrintWindowInfo(const std::vector<WindowInfo>& windowsInfo);
     void PrintDisplayInfo();
-    void PrintWindowGroupInfo(const WindowGroupInfo &windowGroupInfo);
-    void CheckFocusWindowChange(const DisplayGroupInfo &displayGroupInfo);
-    void CheckZorderWindowChange(const std::vector<WindowInfo> &oldWindowsInfo,
-        const std::vector<WindowInfo> &newWindowsInfo);
+    void PrintWindowGroupInfo(const WindowGroupInfo& windowGroupInfo);
+    void CheckFocusWindowChange(const DisplayGroupInfo& displayGroupInfo);
+    void CheckZorderWindowChange(
+        const std::vector<WindowInfo>& oldWindowsInfo, const std::vector<WindowInfo>& newWindowsInfo);
     void UpdateDisplayIdAndName();
     void UpdatePointerAction(std::shared_ptr<PointerEvent> pointerEvent);
-    bool IsNeedDrawPointer(PointerEvent::PointerItem &pointerItem) const;
-    void UpdateDisplayInfoByIncrementalInfo(const WindowInfo &window, DisplayGroupInfo &displayGroupInfo);
-    void UpdateWindowsInfoPerDisplay(const DisplayGroupInfo &displayGroupInfo);
+    bool IsNeedDrawPointer(PointerEvent::PointerItem& pointerItem) const;
+    void UpdateDisplayInfoByIncrementalInfo(const WindowInfo& window, DisplayGroupInfo& displayGroupInfo);
+    void UpdateWindowsInfoPerDisplay(const DisplayGroupInfo& displayGroupInfo);
     std::pair<int32_t, int32_t> TransformSampleWindowXY(int32_t logicX, int32_t logicY) const;
-    bool IsValidZorderWindow(const WindowInfo &window, const std::shared_ptr<PointerEvent>& pointerEvent);
-    void UpdateTopBottomArea(const Rect &windowArea, std::vector<int32_t> &pointerChangeAreas,
-        std::vector<Rect> &windowHotAreas);
-    void UpdateLeftRightArea(const Rect &windowArea, std::vector<int32_t> &pointerChangeAreas,
-        std::vector<Rect> &windowHotAreas);
-    void UpdateInnerAngleArea(const Rect &windowArea, std::vector<int32_t> &pointerChangeAreas,
-        std::vector<Rect> &windowHotAreas);
-    void CoordinateCorrection(int32_t width, int32_t height, int32_t &integerX, int32_t &integerY);
-    void GetWidthAndHeight(const DisplayInfo* displayInfo, int32_t &width, int32_t &height);
+    bool IsValidZorderWindow(const WindowInfo& window, const std::shared_ptr<PointerEvent>& pointerEvent);
+    void UpdateTopBottomArea(
+        const Rect& windowArea, std::vector<int32_t>& pointerChangeAreas, std::vector<Rect>& windowHotAreas);
+    void UpdateLeftRightArea(
+        const Rect& windowArea, std::vector<int32_t>& pointerChangeAreas, std::vector<Rect>& windowHotAreas);
+    void UpdateInnerAngleArea(
+        const Rect& windowArea, std::vector<int32_t>& pointerChangeAreas, std::vector<Rect>& windowHotAreas);
+    void CoordinateCorrection(int32_t width, int32_t height, int32_t& integerX, int32_t& integerY);
+    void GetWidthAndHeight(const DisplayInfo* displayInfo, int32_t& width, int32_t& height);
 
 #ifdef OHOS_BUILD_ENABLE_POINTER
     void GetPointerStyleByArea(WindowArea area, int32_t pid, int32_t winId, PointerStyle& pointerStyle);
     int32_t UpdateMouseTarget(std::shared_ptr<PointerEvent> pointerEvent);
-    void UpdatePointerEvent(int32_t logicalX, int32_t logicalY,
-        const std::shared_ptr<PointerEvent>& pointerEvent, const WindowInfo& touchWindow);
+    void UpdatePointerEvent(int32_t logicalX, int32_t logicalY, const std::shared_ptr<PointerEvent>& pointerEvent,
+        const WindowInfo& touchWindow);
     void NotifyPointerToWindow();
     void OnSessionLost(SessionPtr session);
     void InitPointerStyle();
     int32_t UpdatePoinerStyle(int32_t pid, int32_t windowId, PointerStyle pointerStyle);
-    int32_t UpdateSceneBoardPointerStyle(int32_t pid, int32_t windowId, PointerStyle pointerStyle,
-        bool isUiExtension = false);
+    int32_t UpdateSceneBoardPointerStyle(
+        int32_t pid, int32_t windowId, PointerStyle pointerStyle, bool isUiExtension = false);
     int32_t UpdateTouchPadTarget(std::shared_ptr<PointerEvent> pointerEvent);
-    std::optional<WindowInfo> SelectWindowInfo(int32_t logicalX, int32_t logicalY,
-        const std::shared_ptr<PointerEvent>& pointerEvent);
+    std::optional<WindowInfo> SelectWindowInfo(
+        int32_t logicalX, int32_t logicalY, const std::shared_ptr<PointerEvent>& pointerEvent);
     std::optional<WindowInfo> GetWindowInfo(int32_t logicalX, int32_t logicalY);
     bool IsInsideDisplay(const DisplayInfo& displayInfo, int32_t physicalX, int32_t physicalY);
-    void FindPhysicalDisplay(const DisplayInfo& displayInfo, int32_t& physicalX,
-        int32_t& physicalY, int32_t& displayId);
+    void FindPhysicalDisplay(
+        const DisplayInfo& displayInfo, int32_t& physicalX, int32_t& physicalY, int32_t& displayId);
     void InitMouseDownInfo();
-    bool SelectPointerChangeArea(const WindowInfo &windowInfo, PointerStyle &pointerStyle,
-        int32_t logicalX, int32_t logicalY);
-    void UpdatePointerChangeAreas(const DisplayGroupInfo &displayGroupInfo);
+    bool SelectPointerChangeArea(
+        const WindowInfo& windowInfo, PointerStyle& pointerStyle, int32_t logicalX, int32_t logicalY);
+    void UpdatePointerChangeAreas(const DisplayGroupInfo& displayGroupInfo);
 #endif // OHOS_BUILD_ENABLE_POINTER
 
 #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_POINTER_DRAWING)
-void PointerDrawingManagerOnDisplayInfo(const DisplayGroupInfo &displayGroupInfo);
-bool NeedUpdatePointDrawFlag(const std::vector<WindowInfo> &windows);
+    void PointerDrawingManagerOnDisplayInfo(const DisplayGroupInfo& displayGroupInfo);
+    bool NeedUpdatePointDrawFlag(const std::vector<WindowInfo>& windows);
 #endif // OHOS_BUILD_ENABLE_POINTER && OHOS_BUILD_ENABLE_POINTER_DRAWING
 
 #ifdef OHOS_BUILD_ENABLE_TOUCH
     bool SkipAnnotationWindow(uint32_t flag, int32_t toolType);
     int32_t UpdateTouchScreenTarget(std::shared_ptr<PointerEvent> pointerEvent);
-    void PullEnterLeaveEvent(int32_t logicalX, int32_t logicalY,
-        const std::shared_ptr<PointerEvent> pointerEvent, const WindowInfo* touchWindow);
+    void PullEnterLeaveEvent(int32_t logicalX, int32_t logicalY, const std::shared_ptr<PointerEvent> pointerEvent,
+        const WindowInfo* touchWindow);
     void DispatchTouch(int32_t pointerAction);
     const DisplayInfo* FindPhysicalDisplayInfo(const std::string& uniq) const;
-    void GetPhysicalDisplayCoord(struct libinput_event_touch* touch,
-        const DisplayInfo& info, EventTouch& touchInfo);
+    void GetPhysicalDisplayCoord(struct libinput_event_touch* touch, const DisplayInfo& info, EventTouch& touchInfo);
 #endif // OHOS_BUILD_ENABLE_TOUCH
 
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
-    bool IsInHotArea(int32_t x, int32_t y, const std::vector<Rect> &rects, const WindowInfo &window) const;
-    bool InWhichHotArea(int32_t x, int32_t y, const std::vector<Rect> &rects, PointerStyle &pointerStyle) const;
+    bool IsInHotArea(int32_t x, int32_t y, const std::vector<Rect>& rects, const WindowInfo& window) const;
+    bool InWhichHotArea(int32_t x, int32_t y, const std::vector<Rect>& rects, PointerStyle& pointerStyle) const;
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
 
 #ifdef OHOS_BUILD_ENABLE_JOYSTICK
@@ -258,8 +258,8 @@ private:
     DisplayGroupInfo displayGroupInfoTmp_;
     DisplayGroupInfo displayGroupInfo_;
     std::map<int32_t, WindowGroupInfo> windowsPerDisplay_;
-    PointerStyle lastPointerStyle_ {.id = -1};
-    PointerStyle dragPointerStyle_ {.id = -1};
+    PointerStyle lastPointerStyle_ { .id = -1 };
+    PointerStyle dragPointerStyle_ { .id = -1 };
     MouseLocation mouseLocation_ = { -1, -1 };
     CursorPosition cursorPos_ {};
     std::map<int32_t, WindowInfoEX> touchItemDownInfos_;
@@ -276,7 +276,7 @@ private:
     bool pointerDrawFlag_ { false };
     DisplayMode displayMode_ { DisplayMode::UNKNOWN };
     std::shared_ptr<KnuckleDrawingManager> knuckleDrawMgr { nullptr };
-    bool mouseFlag_ {false};
+    bool mouseFlag_ { false };
     std::map<int32_t, std::vector<int32_t>> targetWindowIds_;
     int32_t pointerActionFlag_ { -1 };
     int32_t currentUserId_ { -1 };

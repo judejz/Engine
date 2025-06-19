@@ -22,8 +22,8 @@ namespace OHOS::Ace::NG {
 
 RefPtr<NGGestureRecognizer> LongPressGesture::CreateRecognizer()
 {
-    auto longPressRecognizer = AceType::MakeRefPtr<LongPressRecognizer>(
-        duration_, fingers_, repeat_, isForDrag_, isDisableMouseLeft_);
+    auto longPressRecognizer =
+        AceType::MakeRefPtr<LongPressRecognizer>(duration_, fingers_, repeat_, isForDrag_, isDisableMouseLeft_);
     longPressRecognizer->SetPriority(priority_);
     longPressRecognizer->SetPriorityMask(gestureMask_);
     longPressRecognizer->SetGestureInfo(gestureInfo_);

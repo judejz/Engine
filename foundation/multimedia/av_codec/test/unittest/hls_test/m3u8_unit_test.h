@@ -39,7 +39,7 @@ public:
 //解密播放測試url
 std::string baseUriPre = "https://116.205";
 std::string baseUriPost = ".147.170/video/play/8a821e166409455f0164d4118f30115c/"
-    "8a821e156beb885d016c231871c40c01";
+                          "8a821e156beb885d016c231871c40c01";
 std::string baseUri = baseUriPre + baseUriPost;
 
 std::string testUri = baseUri + "/28.m3u8?schemeSecret=1&t=1692345456402";
@@ -52,8 +52,8 @@ std::string testName = "test.m3u8";
 
 std::shared_ptr<M3U8> testM3u8 = std::make_shared<M3U8>(testUri, testName);
 
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif

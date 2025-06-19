@@ -40,23 +40,23 @@ bool WatcherImpl::InitNotify()
     return true;
 }
 
-tuple<bool, int> WatcherImpl::CheckEventWatched(const string &fileName, const uint32_t &event)
+tuple<bool, int> WatcherImpl::CheckEventWatched(const string& fileName, const uint32_t& event)
 {
     int wd = -1;
     auto iter = wdFileNameMap_.find(fileName);
     if (iter == wdFileNameMap_.end()) {
-        return {false, wd};
+        return { false, wd };
     }
     wd = iter->second.first;
     if ((iter->second.second & event) == event) {
-        return {true, wd};
+        return { true, wd };
     }
-    return {false, wd};
+    return { false, wd };
 }
 
-bool WatcherImpl::AddWatcherInfo(const string &fileName, shared_ptr<WatcherInfoArg> arg)
+bool WatcherImpl::AddWatcherInfo(const string& fileName, shared_ptr<WatcherInfoArg> arg)
 {
-    for (auto const &iter : watcherInfoSet_) {
+    for (auto const& iter : watcherInfoSet_) {
         if (iter->fileName == arg->fileName && iter->events == arg->events) {
             LOGE("Faile to add watcher, fileName:%{public}s the callback is same", fileName.c_str());
             return false;
@@ -66,7 +66,7 @@ bool WatcherImpl::AddWatcherInfo(const string &fileName, shared_ptr<WatcherInfoA
     return true;
 }
 
-bool CheckIncludeEvent(const uint32_t &mask, const uint32_t &event)
+bool CheckIncludeEvent(const uint32_t& mask, const uint32_t& event)
 {
     if ((mask & event) > 0) {
         return true;
@@ -78,7 +78,7 @@ uint32_t WatcherImpl::RemoveWatcherInfo(shared_ptr<WatcherInfoArg> arg)
 {
     watcherInfoSet_.erase(arg);
     uint32_t otherEvents = 0;
-    for (const auto &iter : watcherInfoSet_) {
+    for (const auto& iter : watcherInfoSet_) {
         if (iter->fileName == arg->fileName && iter->wd > 0) {
             otherEvents |= iter->events;
         }
@@ -115,7 +115,7 @@ int32_t WatcherImpl::StartNotify()
     return SUCCESS_CODE;
 }
 
-int WatcherImpl::NotifyToWatchNewEvents(const string &fileName, const int &wd, const uint32_t &watchEvents)
+int WatcherImpl::NotifyToWatchNewEvents(const string& fileName, const int& wd, const uint32_t& watchEvents)
 {
     int newWd = inotify_add_watch(notifyFd_, fileName.c_str(), watchEvents);
     if (newWd < 0) {
@@ -137,8 +137,8 @@ void WatcherImpl::GetNotifyEvent()
         return;
     }
     run_ = true;
-    char buf[BUF_SIZE] = {0};
-    struct inotify_event *event = nullptr;
+    char buf[BUF_SIZE] = { 0 };
+    struct inotify_event* event = nullptr;
     fd_set fds;
     FD_ZERO(&fds);
     FD_SET(notifyFd_, &fds);
@@ -150,9 +150,10 @@ void WatcherImpl::GetNotifyEvent()
         if (select(notifyFd_ + 1, &fds, nullptr, nullptr, nullptr) > 0) {
             int len = 0;
             int index = 0;
-            while (((len = read(notifyFd_, &buf, sizeof(buf))) < 0) && (errno == EINTR)) {};
+            while (((len = read(notifyFd_, &buf, sizeof(buf))) < 0) && (errno == EINTR)) {
+            };
             while (index < len) {
-                event = reinterpret_cast<inotify_event *>(buf + index);
+                event = reinterpret_cast<inotify_event*>(buf + index);
                 NotifyEvent(event);
                 index += static_cast<int32_t>(sizeof(struct inotify_event) + event->len);
             }
@@ -160,19 +161,17 @@ void WatcherImpl::GetNotifyEvent()
     }
 }
 
-void WatcherImpl::NotifyEvent(const struct inotify_event *event)
+void WatcherImpl::NotifyEvent(const struct inotify_event* event)
 {
     lock_guard<mutex> lock(watchMutex_);
     string tempFileName;
     auto found = find_if(wdFileNameMap_.begin(), wdFileNameMap_.end(),
-        [event](const pair<std::string, std::pair<int, uint32_t>> &iter) {
-            return iter.second.first == event->wd;
-    });
+        [event](const pair<std::string, std::pair<int, uint32_t>>& iter) { return iter.second.first == event->wd; });
     if (found != wdFileNameMap_.end()) {
         tempFileName = found->first;
     }
 
-    for (const auto &iter : watcherInfoSet_) {
+    for (const auto& iter : watcherInfoSet_) {
         string fileName = tempFileName;
         uint32_t watchEvent = 0;
         if ((iter->fileName == fileName) && (iter->wd > 0)) {
@@ -185,9 +184,8 @@ void WatcherImpl::NotifyEvent(const struct inotify_event *event)
             fileName += "/" + string(event->name);
         }
         CWatchEvent ret = {
-            .fileName = fileName.c_str(),
-            .event = event->mask & IN_ALL_EVENTS,
-            .cookie = event->cookie };
+            .fileName = fileName.c_str(), .event = event->mask & IN_ALL_EVENTS, .cookie = event->cookie
+        };
         data_->watchCallback_(ret);
     }
 }
@@ -231,7 +229,7 @@ int32_t WatcherImpl::StopNotify()
     return CloseNotifyFd();
 }
 
-bool WatcherImpl::CheckEventValid(const uint32_t &event)
+bool WatcherImpl::CheckEventValid(const uint32_t& event)
 {
     if ((event & IN_ALL_EVENTS) == event) {
         return true;
@@ -241,4 +239,4 @@ bool WatcherImpl::CheckEventValid(const uint32_t &event)
     }
 }
 
-}
+} // namespace OHOS::CJSystemapi

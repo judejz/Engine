@@ -32,7 +32,7 @@ public:
     static inline std::shared_ptr<HdiOutput> output_ = nullptr;
     static inline std::shared_ptr<MockSys::HdiLayerContext> hdiLayerTemp_ = nullptr;
     static inline std::vector<LayerInfoPtr> layerInfos_ = {};
-    static inline std::vector<std::string> paramKey_{};
+    static inline std::vector<std::string> paramKey_ {};
 };
 
 void HdiBackendSysTest::SetUpTestCase()
@@ -46,8 +46,8 @@ void HdiBackendSysTest::SetUpTestCase()
 
     int32_t width = 50;
     int32_t height = 50;
-    GraphicIRect srcRect = {0, 0, width, height};
-    GraphicIRect dstRect = {0, 0, width, height};
+    GraphicIRect srcRect = { 0, 0, width, height };
+    GraphicIRect dstRect = { 0, 0, width, height };
     uint32_t zOrder = 0;
     hdiLayerTemp_ = std::make_unique<MockSys::HdiLayerContext>(dstRect, srcRect, zOrder);
     hdiLayerTemp_->DrawBufferColor();
@@ -74,14 +74,14 @@ void HdiBackendSysTest::TearDownTestCase()
 
 namespace {
 /*
-* Function: Repaint001
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call Repaint
-*                  2. check ret
-*/
-HWTEST_F(HdiBackendSysTest, Repaint001, Function | MediumTest| Level3)
+ * Function: Repaint001
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Repaint
+ *                  2. check ret
+ */
+HWTEST_F(HdiBackendSysTest, Repaint001, Function | MediumTest | Level3)
 {
     // Repaint before SetHdiBackendDevice
     hdiBackend_->Repaint(nullptr);
@@ -105,7 +105,7 @@ HWTEST_F(HdiBackendSysTest, Repaint001, Function | MediumTest| Level3)
     hdiBackend_->Repaint(output_);
 
     // client composition while onPrepareCompleteCb_ is not nullptr
-    auto func = [](sptr<Surface> &, const struct PrepareCompleteParam &param, void* data) -> void {};
+    auto func = [](sptr<Surface>&, const struct PrepareCompleteParam& param, void* data) -> void {};
     ASSERT_EQ(hdiBackend_->RegPrepareComplete(func, nullptr), ROSEN_ERROR_OK);
     hdiBackend_->Repaint(output_);
 }

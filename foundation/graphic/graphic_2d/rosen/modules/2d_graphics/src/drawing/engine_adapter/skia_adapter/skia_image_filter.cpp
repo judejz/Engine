@@ -59,19 +59,19 @@ void SkiaImageFilter::InitWithBlur(scalar sigmaX, scalar sigmaY, TileMode mode, 
     if (f != nullptr && f->GetImpl<SkiaImageFilter>() != nullptr) {
         input = f->GetImpl<SkiaImageFilter>()->GetImageFilter();
     }
-    SkRect skiaRect = {cropRect.left_, cropRect.top_, cropRect.right_, cropRect.bottom_};
+    SkRect skiaRect = { cropRect.left_, cropRect.top_, cropRect.right_, cropRect.bottom_ };
     SkImageFilters::CropRect skCropRect(skiaRect);
     filter_ = SkImageFilters::Blur(sigmaX, sigmaY, ConvertToSkTileMode(mode), input, skCropRect);
 }
 
-void SkiaImageFilter::InitWithColor(const ColorFilter& colorFilter,
-    const std::shared_ptr<ImageFilter> f, const Rect& cropRect)
+void SkiaImageFilter::InitWithColor(
+    const ColorFilter& colorFilter, const std::shared_ptr<ImageFilter> f, const Rect& cropRect)
 {
     sk_sp<SkImageFilter> input = nullptr;
     if (f != nullptr && f->GetImpl<SkiaImageFilter>() != nullptr) {
         input = f->GetImpl<SkiaImageFilter>()->GetImageFilter();
     }
-    SkRect skiaRect = {cropRect.left_, cropRect.top_, cropRect.right_, cropRect.bottom_};
+    SkRect skiaRect = { cropRect.left_, cropRect.top_, cropRect.right_, cropRect.bottom_ };
     SkImageFilters::CropRect skCropRect(skiaRect);
     auto skColorFilterImpl = colorFilter.GetImpl<SkiaColorFilter>();
     if (skColorFilterImpl != nullptr) {
@@ -79,33 +79,30 @@ void SkiaImageFilter::InitWithColor(const ColorFilter& colorFilter,
     }
 }
 
-void SkiaImageFilter::InitWithOffset(scalar dx, scalar dy,
-    const std::shared_ptr<ImageFilter> f, const Rect& cropRect)
+void SkiaImageFilter::InitWithOffset(scalar dx, scalar dy, const std::shared_ptr<ImageFilter> f, const Rect& cropRect)
 {
     sk_sp<SkImageFilter> input = nullptr;
     if (f != nullptr && f->GetImpl<SkiaImageFilter>() != nullptr) {
         input = f->GetImpl<SkiaImageFilter>()->GetImageFilter();
     }
-    SkRect skiaRect = {cropRect.left_, cropRect.top_, cropRect.right_, cropRect.bottom_};
+    SkRect skiaRect = { cropRect.left_, cropRect.top_, cropRect.right_, cropRect.bottom_ };
     SkImageFilters::CropRect skCropRect(skiaRect);
     filter_ = SkImageFilters::Offset(dx, dy, input, skCropRect);
 }
 
-void SkiaImageFilter::InitWithColorBlur(const ColorFilter& colorFilter, scalar sigmaX, scalar sigmaY,
-    ImageBlurType blurType, const Rect& cropRect)
+void SkiaImageFilter::InitWithColorBlur(
+    const ColorFilter& colorFilter, scalar sigmaX, scalar sigmaY, ImageBlurType blurType, const Rect& cropRect)
 {
     // SK only support gauss, ignore the input blurType
     auto skColorFilterImpl = colorFilter.GetImpl<SkiaColorFilter>();
-    SkRect skiaRect = {cropRect.left_, cropRect.top_, cropRect.right_, cropRect.bottom_};
+    SkRect skiaRect = { cropRect.left_, cropRect.top_, cropRect.right_, cropRect.bottom_ };
     SkImageFilters::CropRect skCropRect(skiaRect);
-    filter_ = SkImageFilters::ColorFilter(
-        skColorFilterImpl->GetColorFilter(),
+    filter_ = SkImageFilters::ColorFilter(skColorFilterImpl->GetColorFilter(),
         SkImageFilters::Blur(sigmaX, sigmaY, SkTileMode::kClamp, nullptr), skCropRect);
 }
 
-void SkiaImageFilter::InitWithArithmetic(const std::vector<scalar>& coefficients,
-    bool enforcePMColor, const std::shared_ptr<ImageFilter> f1,
-    const std::shared_ptr<ImageFilter> f2, const Rect& cropRect)
+void SkiaImageFilter::InitWithArithmetic(const std::vector<scalar>& coefficients, bool enforcePMColor,
+    const std::shared_ptr<ImageFilter> f1, const std::shared_ptr<ImageFilter> f2, const Rect& cropRect)
 {
     if (coefficients.size() != numberOfCoefficients) {
         LOGD("SkiaImageFilter::InitWithArithmetic: the number of coefficients must be 4");
@@ -120,10 +117,10 @@ void SkiaImageFilter::InitWithArithmetic(const std::vector<scalar>& coefficients
     if (f2 != nullptr && f2->GetImpl<SkiaImageFilter>() != nullptr) {
         foreground = f2->GetImpl<SkiaImageFilter>()->GetImageFilter();
     }
-    SkRect skiaRect = {cropRect.left_, cropRect.top_, cropRect.right_, cropRect.bottom_};
+    SkRect skiaRect = { cropRect.left_, cropRect.top_, cropRect.right_, cropRect.bottom_ };
     SkImageFilters::CropRect skCropRect(skiaRect);
-    filter_ = SkImageFilters::Arithmetic(coefficients[0],
-        coefficients[1], coefficients[2], coefficients[3], // 0 1 2 3 used to combine the foreground and background.
+    filter_ = SkImageFilters::Arithmetic(coefficients[0], coefficients[1], coefficients[2],
+        coefficients[3], // 0 1 2 3 used to combine the foreground and background.
         enforcePMColor, background, foreground, skCropRect);
 }
 
@@ -140,9 +137,8 @@ void SkiaImageFilter::InitWithCompose(const std::shared_ptr<ImageFilter> f1, con
     filter_ = SkImageFilters::Compose(outer, inner);
 }
 
-void SkiaImageFilter::InitWithGradientBlur(float radius,
-    const std::vector<std::pair<float, float>>& fractionStops, GradientDir direction,
-    GradientBlurType blurType, const std::shared_ptr<ImageFilter> f)
+void SkiaImageFilter::InitWithGradientBlur(float radius, const std::vector<std::pair<float, float>>& fractionStops,
+    GradientDir direction, GradientBlurType blurType, const std::shared_ptr<ImageFilter> f)
 {
     return;
 }
@@ -184,8 +180,8 @@ bool SkiaImageFilter::Deserialize(std::shared_ptr<Data> data)
     return true;
 }
 
-void SkiaImageFilter::InitWithBlend(BlendMode mode, const Rect& cropRect,
-    std::shared_ptr<ImageFilter> background, std::shared_ptr<ImageFilter> foreground)
+void SkiaImageFilter::InitWithBlend(BlendMode mode, const Rect& cropRect, std::shared_ptr<ImageFilter> background,
+    std::shared_ptr<ImageFilter> foreground)
 {
     sk_sp<SkImageFilter> outer = nullptr;
     sk_sp<SkImageFilter> inner = nullptr;
@@ -195,7 +191,7 @@ void SkiaImageFilter::InitWithBlend(BlendMode mode, const Rect& cropRect,
     if (foreground != nullptr && foreground->GetImpl<SkiaImageFilter>() != nullptr) {
         inner = foreground->GetImpl<SkiaImageFilter>()->GetImageFilter();
     }
-    SkRect skiaRect = {cropRect.left_, cropRect.top_, cropRect.right_, cropRect.bottom_};
+    SkRect skiaRect = { cropRect.left_, cropRect.top_, cropRect.right_, cropRect.bottom_ };
     SkImageFilters::CropRect skCropRect(skiaRect);
     filter_ = SkImageFilters::Blend(static_cast<SkBlendMode>(mode), outer, inner, skCropRect);
 }
@@ -206,7 +202,7 @@ void SkiaImageFilter::InitWithShader(std::shared_ptr<ShaderEffect> shader, const
     if (shader != nullptr && shader->GetImpl<SkiaShaderEffect>() != nullptr) {
         skShader = shader->GetImpl<SkiaShaderEffect>()->GetShader();
     }
-    SkRect skiaRect = {cropRect.left_, cropRect.top_, cropRect.right_, cropRect.bottom_};
+    SkRect skiaRect = { cropRect.left_, cropRect.top_, cropRect.right_, cropRect.bottom_ };
     SkImageFilters::CropRect skCropRect(skiaRect);
     filter_ = SkImageFilters::Shader(skShader, skCropRect);
 }

@@ -37,27 +37,27 @@ struct MFObjectMagic : public OHOS::RefBase {
 };
 
 struct OH_AVBuffer : public MFObjectMagic {
-    explicit OH_AVBuffer(const std::shared_ptr<OHOS::Media::AVBuffer> &buf);
+    explicit OH_AVBuffer(const std::shared_ptr<OHOS::Media::AVBuffer>& buf);
     virtual ~OH_AVBuffer();
-    bool IsEqualBuffer(const std::shared_ptr<OHOS::Media::AVBuffer> &buf);
+    bool IsEqualBuffer(const std::shared_ptr<OHOS::Media::AVBuffer>& buf);
     std::shared_ptr<OHOS::Media::AVBuffer> buffer_;
     bool isUserCreated = false;
 };
 
 struct OH_AVMemory : public MFObjectMagic {
-    explicit OH_AVMemory(const std::shared_ptr<OHOS::Media::AVSharedMemory> &mem);
+    explicit OH_AVMemory(const std::shared_ptr<OHOS::Media::AVSharedMemory>& mem);
     ~OH_AVMemory() override;
-    bool IsEqualMemory(const std::shared_ptr<OHOS::Media::AVSharedMemory> &mem);
+    bool IsEqualMemory(const std::shared_ptr<OHOS::Media::AVSharedMemory>& mem);
     std::shared_ptr<OHOS::Media::AVSharedMemory> memory_;
     bool isUserCreated = false;
 };
 
 struct OH_AVFormat : public MFObjectMagic {
     OH_AVFormat();
-    explicit OH_AVFormat(const OHOS::Media::Format &fmt);
+    explicit OH_AVFormat(const OHOS::Media::Format& fmt);
     ~OH_AVFormat() override;
     OHOS::Media::Format format_;
-    char *outString_ = nullptr;
-    char *dumpInfo_ = nullptr;
+    char* outString_ = nullptr;
+    char* dumpInfo_ = nullptr;
 };
 #endif // NATIVE_MFMAGIC_H

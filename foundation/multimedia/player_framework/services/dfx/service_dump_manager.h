@@ -25,10 +25,11 @@ namespace Media {
 using DfxDumper = std::function<int32_t(int32_t)>;
 class __attribute__((visibility("default"))) ServiceDumpManager {
 public:
-    static ServiceDumpManager &GetInstance();
+    static ServiceDumpManager& GetInstance();
     void RegisterDfxDumper(std::u16string key, DfxDumper dump);
     void UnregisterDfxDumper();
     int32_t Dump(int32_t fd, std::unordered_set<std::u16string> args);
+
 private:
     ServiceDumpManager() = default;
     ~ServiceDumpManager() = default;

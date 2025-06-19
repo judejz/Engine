@@ -35,7 +35,7 @@ public:
      * otherwise returns a specific error code, refer to {@link AVCodecServiceErrCode}
      * @since 10
      */
-    virtual int32_t SetParameter(const std::shared_ptr<Meta> &param) = 0;
+    virtual int32_t SetParameter(const std::shared_ptr<Meta>& param) = 0;
 
     /**
      * @brief Set the user meta for media.
@@ -45,7 +45,7 @@ public:
      * otherwise returns a specific error code, refer to {@link AVCodecServiceErrCode}
      * @since 12
      */
-    virtual int32_t SetUserMeta(const std::shared_ptr<Meta> &userMeta) = 0;
+    virtual int32_t SetUserMeta(const std::shared_ptr<Meta>& userMeta) = 0;
 
     /**
      * @brief Add track format to the muxer.
@@ -58,7 +58,7 @@ public:
      * otherwise returns a specific error code, refer to {@link AVCodecServiceErrCode}
      * @since 10
      */
-    virtual int32_t AddTrack(int32_t &trackIndex, const std::shared_ptr<Meta> &trackDesc) = 0;
+    virtual int32_t AddTrack(int32_t& trackIndex, const std::shared_ptr<Meta>& trackDesc) = 0;
 
     /**
      * @brief Get the track buffer queue by track index.
@@ -90,7 +90,7 @@ public:
      * otherwise returns a specific error code, refer to {@link AVCodecServiceErrCode}
      * @since 10
      */
-    virtual int32_t WriteSample(uint32_t trackIndex, const std::shared_ptr<AVBuffer> &sample) = 0;
+    virtual int32_t WriteSample(uint32_t trackIndex, const std::shared_ptr<AVBuffer>& sample) = 0;
 
     /**
      * @brief Stop the muxer.
@@ -112,6 +112,7 @@ public:
      * @since 10
      */
     static std::shared_ptr<AVMuxer> CreateAVMuxer(int32_t fd, Plugins::OutputFormat format);
+
 private:
     AVMuxerFactory() = default;
     ~AVMuxerFactory() = default;

@@ -44,7 +44,7 @@ static constexpr const int32_t ERROR_CODE_SETSOCKOPT_FAILED = -5;
 static constexpr const int32_t ERROR_CODE_SET_MARK = -6;
 static constexpr const int32_t MAX_CONCURRENT_CONNECTION_REQUESTS = 10;
 
-void CloseSocket(int32_t *socket, int32_t ret, int32_t errorCode)
+void CloseSocket(int32_t* socket, int32_t ret, int32_t errorCode)
 {
     if (socket == nullptr) {
         NETNATIVE_LOGE("CloseSocket failed, socket is nullptr");
@@ -52,27 +52,27 @@ void CloseSocket(int32_t *socket, int32_t ret, int32_t errorCode)
     }
     switch (errorCode) {
         case ERROR_CODE_RECVMSG_FAILED:
-            NETNATIVE_LOGE("recvmsg failed, clientSockfd:%{public}d, ret:%{public}d, errno: %{public}d", *socket, ret,
-                           errno);
+            NETNATIVE_LOGE(
+                "recvmsg failed, clientSockfd:%{public}d, ret:%{public}d, errno: %{public}d", *socket, ret, errno);
             break;
         case ERROR_CODE_SOCKETFD_INVALID:
             NETNATIVE_LOGE("socketFd invalid:%{public}d, ret:%{public}d, errno: %{public}d", *socket, ret, errno);
             break;
         case ERROR_CODE_WRITE_FAILED:
-            NETNATIVE_LOGE("wirte failed, clientSockfd:%{public}d, ret:%{public}d, errno: %{public}d", *socket, ret,
-                           errno);
+            NETNATIVE_LOGE(
+                "wirte failed, clientSockfd:%{public}d, ret:%{public}d, errno: %{public}d", *socket, ret, errno);
             break;
         case ERROR_CODE_GETSOCKOPT_FAILED:
-            NETNATIVE_LOGE("getsockopt failed, socketFd:%{public}d, ret:%{public}d, errno: %{public}d", *socket, ret,
-                           errno);
+            NETNATIVE_LOGE(
+                "getsockopt failed, socketFd:%{public}d, ret:%{public}d, errno: %{public}d", *socket, ret, errno);
             break;
         case ERROR_CODE_SETSOCKOPT_FAILED:
-            NETNATIVE_LOGE("setsockopt failed socketFd:%{public}d, ret:%{public}d, errno: %{public}d", *socket, ret,
-                           errno);
+            NETNATIVE_LOGE(
+                "setsockopt failed socketFd:%{public}d, ret:%{public}d, errno: %{public}d", *socket, ret, errno);
             break;
         case ERROR_CODE_SET_MARK:
-            NETNATIVE_LOGE("SetMark failed, clientSockfd:%{public}d, ret:%{public}d, errno: %{public}d", *socket, ret,
-                           errno);
+            NETNATIVE_LOGE(
+                "SetMark failed, clientSockfd:%{public}d, ret:%{public}d, errno: %{public}d", *socket, ret, errno);
             break;
         default:
             NETNATIVE_LOGI("NO_ERROR_CODE CloseSocket socket:%{public}d, ret:%{public}d", *socket, ret);
@@ -82,7 +82,7 @@ void CloseSocket(int32_t *socket, int32_t ret, int32_t errorCode)
     *socket = -1;
 }
 
-int32_t SetMark(int32_t *socketFd, FwmarkCommand *command)
+int32_t SetMark(int32_t* socketFd, FwmarkCommand* command)
 {
     if (command == nullptr || socketFd == nullptr) {
         NETNATIVE_LOGE("SetMark failed, command or socketFd is nullptr");
@@ -96,7 +96,7 @@ int32_t SetMark(int32_t *socketFd, FwmarkCommand *command)
         return ret;
     }
     NETNATIVE_LOGI("FwmarkNetwork: SetMark netId: %{public}d, socketFd:%{public}d, cmd:%{public}d", command->netId,
-                   *socketFd, command->cmdId);
+        *socketFd, command->cmdId);
     switch (command->cmdId) {
         case FwmarkCommand::SELECT_NETWORK: {
             fwmark.netId = command->netId;
@@ -126,7 +126,7 @@ int32_t SetMark(int32_t *socketFd, FwmarkCommand *command)
     return ret;
 }
 
-void SendMessage(int32_t *serverSockfd)
+void SendMessage(int32_t* serverSockfd)
 {
     if (serverSockfd == nullptr) {
         NETNATIVE_LOGE("SendMessage failed, serverSockfd is nullptr");
@@ -136,9 +136,9 @@ void SendMessage(int32_t *serverSockfd)
     struct sockaddr_un clientAddr;
     socklen_t len = sizeof(clientAddr);
     while (true) {
-        clientSockfd = accept(*serverSockfd, reinterpret_cast<struct sockaddr *>(&clientAddr), &len);
+        clientSockfd = accept(*serverSockfd, reinterpret_cast<struct sockaddr*>(&clientAddr), &len);
         FwmarkCommand fwmCmd;
-        iovec iov = {.iov_base = &fwmCmd, .iov_len = sizeof(fwmCmd)};
+        iovec iov = { .iov_base = &fwmCmd, .iov_len = sizeof(fwmCmd) };
         int32_t socketFd = -1;
         union {
             cmsghdr cmh;
@@ -147,13 +147,13 @@ void SendMessage(int32_t *serverSockfd)
         (void)memset_s(cmsgu.cmsg, sizeof(cmsgu.cmsg), 0, sizeof(cmsgu.cmsg));
         msghdr message;
         (void)memset_s(&message, sizeof(message), 0, sizeof(message));
-        message = {.msg_iov = &iov, .msg_iovlen = 1, .msg_control = cmsgu.cmsg, .msg_controllen = sizeof(cmsgu.cmsg)};
+        message = { .msg_iov = &iov, .msg_iovlen = 1, .msg_control = cmsgu.cmsg, .msg_controllen = sizeof(cmsgu.cmsg) };
         int32_t ret = recvmsg(clientSockfd, &message, 0);
         if (ret < 0) {
             CloseSocket(&clientSockfd, ret, ERROR_CODE_RECVMSG_FAILED);
             continue;
         }
-        cmsghdr *const cmsgh = CMSG_FIRSTHDR(&message);
+        cmsghdr* const cmsgh = CMSG_FIRSTHDR(&message);
         if (cmsgh && cmsgh->cmsg_level == SOL_SOCKET && cmsgh->cmsg_type == SCM_RIGHTS &&
             cmsgh->cmsg_len == CMSG_LEN(sizeof(socketFd))) {
             int rst = memcpy_s(&socketFd, sizeof(socketFd), CMSG_DATA(cmsgh), sizeof(socketFd));

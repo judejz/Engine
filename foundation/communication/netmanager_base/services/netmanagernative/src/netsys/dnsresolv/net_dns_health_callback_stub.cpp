@@ -26,7 +26,7 @@ NetDnsHealthCallbackStub::NetDnsHealthCallbackStub()
 }
 
 int32_t NetDnsHealthCallbackStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     NETNATIVE_LOGI("Stub call start, code:[%{public}d]", code);
     std::u16string myDescripter = NetDnsHealthCallbackStub::GetDescriptor();
@@ -47,7 +47,7 @@ int32_t NetDnsHealthCallbackStub::OnRemoteRequest(
     NETNATIVE_LOGI("Stub default case, need check");
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
-int32_t NetDnsHealthCallbackStub::CmdDnsHealthReport(MessageParcel &data, MessageParcel &reply)
+int32_t NetDnsHealthCallbackStub::CmdDnsHealthReport(MessageParcel& data, MessageParcel& reply)
 {
     NetDnsHealthReport dnsHealthReport;
     if (!NetDnsHealthReport::Unmarshalling(data, dnsHealthReport)) {
@@ -63,7 +63,7 @@ int32_t NetDnsHealthCallbackStub::CmdDnsHealthReport(MessageParcel &data, Messag
     return ERR_NONE;
 }
 
-int32_t NetDnsHealthCallbackStub::OnDnsHealthReport(const NetDnsHealthReport &dnsHealthReport)
+int32_t NetDnsHealthCallbackStub::OnDnsHealthReport(const NetDnsHealthReport& dnsHealthReport)
 {
     return 0;
 }

@@ -32,7 +32,7 @@ using namespace Rdb;
 namespace NativeRdb {
 using namespace OHOS::DATABASE_UTILS;
 constexpr int32_t SERVICE_GID = 3012;
-int RdbSqlUtils::CreateDirectory(const std::string &databaseDir)
+int RdbSqlUtils::CreateDirectory(const std::string& databaseDir)
 {
     std::string tempDirectory = databaseDir;
     std::vector<std::string> directories;
@@ -67,8 +67,8 @@ int RdbSqlUtils::CreateDirectory(const std::string &databaseDir)
 /**
  * @brief get custom data base path.
  */
-std::pair<std::string, int> RdbSqlUtils::GetDefaultDatabasePath(const std::string &baseDir, const std::string &name,
-    const std::string &customDir)
+std::pair<std::string, int> RdbSqlUtils::GetDefaultDatabasePath(
+    const std::string& baseDir, const std::string& name, const std::string& customDir)
 {
     int errorCode = E_OK;
     if (customDir.empty()) {
@@ -80,8 +80,8 @@ std::pair<std::string, int> RdbSqlUtils::GetDefaultDatabasePath(const std::strin
 
     errorCode = CreateDirectory(databaseDir);
     if (errorCode != E_OK) {
-        LOG_ERROR("failed errno[%{public}d] baseDir : %{public}s name : %{public}s customDir : %{public}s",
-            errno, baseDir.c_str(), name.c_str(), customDir.c_str());
+        LOG_ERROR("failed errno[%{public}d] baseDir : %{public}s name : %{public}s customDir : %{public}s", errno,
+            baseDir.c_str(), name.c_str(), customDir.c_str());
     }
     return std::make_pair(databaseDir.append("/").append(name), errorCode);
 }
@@ -89,7 +89,7 @@ std::pair<std::string, int> RdbSqlUtils::GetDefaultDatabasePath(const std::strin
 /**
  * Get and Check default path.
  */
-std::string RdbSqlUtils::GetDefaultDatabasePath(const std::string &baseDir, const std::string &name, int &errorCode)
+std::string RdbSqlUtils::GetDefaultDatabasePath(const std::string& baseDir, const std::string& name, int& errorCode)
 {
     std::string databaseDir = baseDir + "/rdb";
     errorCode = CreateDirectory(databaseDir);
@@ -100,7 +100,7 @@ std::string RdbSqlUtils::GetDefaultDatabasePath(const std::string &baseDir, cons
     return databaseDir.append("/").append(name);
 }
 
-std::string RdbSqlUtils::BuildQueryString(const AbsRdbPredicates &predicates, const std::vector<std::string> &columns)
+std::string RdbSqlUtils::BuildQueryString(const AbsRdbPredicates& predicates, const std::vector<std::string>& columns)
 {
     return SqliteSqlBuilder::BuildQueryString(predicates, columns);
 }

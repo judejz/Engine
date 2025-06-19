@@ -43,7 +43,7 @@ enum OperationCode : int32_t {
     INVALID_OPERATION = -1,
     RELEASE_SPK_OH = 1,
     START_SPK_OH = 2,
-    STOP_SPK_OH  = 3,
+    STOP_SPK_OH = 3,
     START_LOOP_TEST = 4,
     END_LOOP_TEST = 5,
     INIT_LOCAL_MIC_OH = 6,
@@ -64,15 +64,15 @@ enum AudioOHTestType : int32_t {
 static constexpr size_t CACHE_BUFFER_SIZE = 960;
 int64_t g_stampTime = 0;
 OperationCode g_optCode = INVALID_OPERATION;
-}
+} // namespace
 
 class AudioNdkTest;
 
 shared_ptr<AudioNdkTest> g_audioNdkTest = nullptr;
 string g_spkfilePath = "";
 const string MIC_FILE_PATH = "/data/data/mic_oh.pcm";
-FILE *g_spkWavFile = nullptr;
-FILE *g_micPcmFile = nullptr;
+FILE* g_spkWavFile = nullptr;
+FILE* g_micPcmFile = nullptr;
 OH_AudioStreamBuilder* builder;
 OH_AudioCapturer* audioCapturer;
 OH_AudioRenderer* audioRenderer;
@@ -81,7 +81,7 @@ int32_t g_latencyMode = 1;
 static constexpr int64_t SECOND_TO_NANOSECOND = 1000000000;
 int32_t g_loopCount = -1; // for loop
 unique_ptr<uint8_t[]> g_byteBuffer = nullptr;
-BufferDesc g_cacheBuffer = {nullptr, 0, 0};
+BufferDesc g_cacheBuffer = { nullptr, 0, 0 };
 
 string CallStartSpk();
 string CallStopSpk();
@@ -94,35 +94,29 @@ string CallReleaseMic();
 using CallTestOperationFunc = string (*)();
 
 map<int32_t, string> g_audioNdkTestType = {
-    {INTERACTIVE_RUN_MIC_TEST, "Interactive run mic oh test"},
-    {INTERACTIVE_RUN_LOOP, "Roundtrip latency test"},
-    {EXIT_OH_TEST, "Exit audio oh test"},
+    { INTERACTIVE_RUN_MIC_TEST, "Interactive run mic oh test" },
+    { INTERACTIVE_RUN_LOOP, "Roundtrip latency test" },
+    { EXIT_OH_TEST, "Exit audio oh test" },
 };
 
 map<int32_t, string> g_interactiveOptStrMap = {
-    {START_SPK_OH, "call start spk oh"},
-    {STOP_SPK_OH, "call stop spk oh"},
-    {RELEASE_SPK_OH, "release spk oh"},
-    {START_LOOP_TEST, "start loop"},
-    {END_LOOP_TEST, "end loop"},
-    {INIT_LOCAL_MIC_OH, "call local mic init oh"},
-    {INIT_REMOTE_MIC_OH, "call remote mic init oh"},
-    {START_MIC_OH, "call start mic oh"},
-    {PAUSE_MIC_OH, "call pause mic oh"},
-    {STOP_MIC_OH, "call stop mic oh"},
-    {RELEASE_MIC_OH, "release mic oh"},
-    {EXIT_INTERACTIVE_TEST, "exit interactive run test"},
+    { START_SPK_OH, "call start spk oh" },
+    { STOP_SPK_OH, "call stop spk oh" },
+    { RELEASE_SPK_OH, "release spk oh" },
+    { START_LOOP_TEST, "start loop" },
+    { END_LOOP_TEST, "end loop" },
+    { INIT_LOCAL_MIC_OH, "call local mic init oh" },
+    { INIT_REMOTE_MIC_OH, "call remote mic init oh" },
+    { START_MIC_OH, "call start mic oh" },
+    { PAUSE_MIC_OH, "call pause mic oh" },
+    { STOP_MIC_OH, "call stop mic oh" },
+    { RELEASE_MIC_OH, "release mic oh" },
+    { EXIT_INTERACTIVE_TEST, "exit interactive run test" },
 };
 
-map<int32_t, CallTestOperationFunc> g_interactiveOptFuncMap = {
-    {START_SPK_OH, CallStartSpk},
-    {STOP_SPK_OH, CallStopSpk},
-    {RELEASE_SPK_OH, CallReleaseSpk},
-    {START_MIC_OH, CallStartMic},
-    {PAUSE_MIC_OH, CallPauseMic},
-    {STOP_MIC_OH, CallStopMic},
-    {RELEASE_MIC_OH, CallReleaseMic}
-};
+map<int32_t, CallTestOperationFunc> g_interactiveOptFuncMap = { { START_SPK_OH, CallStartSpk },
+    { STOP_SPK_OH, CallStopSpk }, { RELEASE_SPK_OH, CallReleaseSpk }, { START_MIC_OH, CallStartMic },
+    { PAUSE_MIC_OH, CallPauseMic }, { STOP_MIC_OH, CallStopMic }, { RELEASE_MIC_OH, CallReleaseMic } };
 
 class AudioNdkTest {
 public:
@@ -147,23 +141,21 @@ void InitSignalBuffer(void* signalSoundBuffer, int32_t bufferLen)
     if (ret != EOK) {
         return;
     }
-    const int channels = 2; // 2 channels
+    const int channels = 2;                     // 2 channels
     const int samplePerChannel = 96 / channels; // 96 for 1ms
-    int16_t *signalData = static_cast<int16_t *>(signalSoundBuffer);
+    int16_t* signalData = static_cast<int16_t*>(signalSoundBuffer);
     int16_t bound = 10;
     for (int idx = 0; idx < samplePerChannel; idx++) {
-        signalData[channels * idx] = bound + static_cast<int16_t>(sinf(2.0f * static_cast<float>(M_PI) * idx /
-            samplePerChannel) * (SHRT_MAX - bound));
+        signalData[channels * idx] =
+            bound +
+            static_cast<int16_t>(sinf(2.0f * static_cast<float>(M_PI) * idx / samplePerChannel) * (SHRT_MAX - bound));
         for (int c = 1; c < channels; c++) {
             signalData[channels * idx + c] = signalData[channels * idx];
         }
     }
 }
 
-static int32_t AudioRendererOnWriteData(OH_AudioRenderer* renderer,
-    void* userData,
-    void* buffer,
-    int32_t bufferLen)
+static int32_t AudioRendererOnWriteData(OH_AudioRenderer* renderer, void* userData, void* buffer, int32_t bufferLen)
 {
     g_loopCount++;
     int32_t periodCount = g_loopCount % 400; // 400 * 0.005 = 2s
@@ -178,23 +170,20 @@ static int32_t AudioRendererOnWriteData(OH_AudioRenderer* renderer,
         return 0;
     }
     // copy mic data in the cache buffer
-    int ret = memcpy_s(buffer, bufferLen, static_cast<void *>(g_cacheBuffer.buffer), g_cacheBuffer.bufLength);
+    int ret = memcpy_s(buffer, bufferLen, static_cast<void*>(g_cacheBuffer.buffer), g_cacheBuffer.bufLength);
     if (ret != EOK) {
         AUDIO_WARNING_LOG("memcpy_s failed.");
     }
     return 0;
 }
 
-static int32_t AudioCapturerOnReadData(OH_AudioCapturer* capturer,
-    void* userData,
-    void* buffer,
-    int32_t bufferLen)
+static int32_t AudioCapturerOnReadData(OH_AudioCapturer* capturer, void* userData, void* buffer, int32_t bufferLen)
 {
     if (g_optCode == START_LOOP_TEST) {
         int32_t cnt = fwrite(buffer, 1, bufferLen, g_micPcmFile);
         CHECK_AND_RETURN_RET_LOG(cnt == bufferLen, ERR_WRITE_FAILED,
             "%{public}s fwrite fail, cnt %{public}d, bufLength %{public}d.", __func__, cnt, bufferLen);
-        int ret = memcpy_s(static_cast<void *>(g_cacheBuffer.buffer), bufferLen, buffer, bufferLen);
+        int ret = memcpy_s(static_cast<void*>(g_cacheBuffer.buffer), bufferLen, buffer, bufferLen);
         if (ret != EOK) {
             AUDIO_WARNING_LOG("memcpy_s failed.");
         }
@@ -204,11 +193,10 @@ static int32_t AudioCapturerOnReadData(OH_AudioCapturer* capturer,
 
     size_t count = 1;
     if (fwrite(buffer, bufferLen, count, g_micPcmFile) != count) {
-        cout <<"buffer fwrite err";
+        cout << "buffer fwrite err";
     }
     return 0;
 }
-
 
 int32_t AudioNdkTest::InitSpk(int32_t loopCount, bool isRemote)
 {
@@ -278,7 +266,7 @@ int32_t AudioNdkTest::InitMic(bool isRemote)
     // 1. create
     OH_AudioStream_Type type = AUDIOSTREAM_TYPE_CAPTURER;
     ret = OH_AudioStreamBuilder_Create(&builder, type);
-    cout <<"create capturer builder: " << ret << endl;
+    cout << "create capturer builder: " << ret << endl;
 
     // 2. set params and callbacks
     OH_AudioStreamBuilder_SetSamplingRate(builder, SAMPLE_RATE_48000);
@@ -334,7 +322,7 @@ bool AudioNdkTest::ReleaseMic()
 
 void AudioNdkTest::SelectDevice(DeviceRole deviceRole)
 {
-    AudioSystemManager *manager = AudioSystemManager::GetInstance();
+    AudioSystemManager* manager = AudioSystemManager::GetInstance();
     if (manager == nullptr) {
         cout << "Get AudioSystemManager failed" << endl;
         return;
@@ -429,7 +417,7 @@ void PrintInteractiveUsage()
 {
     cout << endl << "======================= InteractiveRunTestSelect ============================" << endl;
     cout << "You can respond to instructions for corresponding option:" << endl;
-    for (auto it = g_interactiveOptStrMap.begin(); it != g_interactiveOptStrMap.end(); it ++) {
+    for (auto it = g_interactiveOptStrMap.begin(); it != g_interactiveOptStrMap.end(); it++) {
         cout << "\t enter " << it->first << " : " << it->second << endl;
     }
 }
@@ -438,7 +426,7 @@ void PrintNdkTestUsage()
 {
     cout << endl << "========================== NdkTestSelect ================================" << endl;
     cout << "You can respond to instructions for corresponding test:" << endl;
-    for (auto it = g_audioNdkTestType.begin(); it != g_audioNdkTestType.end(); it ++) {
+    for (auto it = g_audioNdkTestType.begin(); it != g_audioNdkTestType.end(); it++) {
         cout << it->first << ". " << it->second << endl;
     }
 }
@@ -595,7 +583,7 @@ string EndLoopTest()
 
 void InitCachebuffer()
 {
-    g_byteBuffer = make_unique<uint8_t []>(CACHE_BUFFER_SIZE);
+    g_byteBuffer = make_unique<uint8_t[]>(CACHE_BUFFER_SIZE);
     g_cacheBuffer.buffer = g_byteBuffer.get();
     g_cacheBuffer.bufLength = CACHE_BUFFER_SIZE;
     g_cacheBuffer.dataLength = CACHE_BUFFER_SIZE;
@@ -631,7 +619,7 @@ void InteractiveRun()
             default:
                 auto it = g_interactiveOptFuncMap.find(g_optCode);
                 if (it != g_interactiveOptFuncMap.end() && it->second != nullptr) {
-                    CallTestOperationFunc &func = it->second;
+                    CallTestOperationFunc& func = it->second;
                     cout << (*func)() << endl;
                     break;
                 }

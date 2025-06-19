@@ -34,7 +34,7 @@ public:
     void ReleaseEventRunner() override;
 
 protected:
-    void ProcessEvent(const AppExecFwk::InnerEvent::Pointer &event) override;
+    void ProcessEvent(const AppExecFwk::InnerEvent::Pointer& event) override;
 
 private:
     std::weak_ptr<IHandler> iHandler_;
@@ -61,7 +61,7 @@ void CallbackHandlerInner::SendCallbackEvent(uint32_t eventCode, int64_t data)
     SendEvent(AppExecFwk::InnerEvent::Get(eventCode, data));
 }
 
-void CallbackHandlerInner::ProcessEvent(const AppExecFwk::InnerEvent::Pointer &event)
+void CallbackHandlerInner::ProcessEvent(const AppExecFwk::InnerEvent::Pointer& event)
 {
     uint32_t eventCode = event->GetInnerEventId();
     int64_t data = event->GetParam();

@@ -29,8 +29,8 @@ using namespace std;
 int FdatasyncImpl::Fdatasync(int32_t fd)
 {
     LOGI("FS_TEST:: FdatasyncImpl::Fdatasync start");
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> fdatasync_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> fdatasync_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!fdatasync_req) {
         LOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -44,5 +44,5 @@ int FdatasyncImpl::Fdatasync(int32_t fd)
     return ret;
 }
 
-}
-}
+} // namespace CJSystemapi
+} // namespace OHOS

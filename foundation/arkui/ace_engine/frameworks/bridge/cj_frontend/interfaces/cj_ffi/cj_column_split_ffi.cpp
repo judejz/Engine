@@ -22,7 +22,6 @@
 #include "core/components_ng/pattern/linear_split/linear_split_model.h"
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
 
-
 using namespace OHOS::Ace;
 using namespace OHOS::FFI;
 using namespace OHOS::Ace::Framework;

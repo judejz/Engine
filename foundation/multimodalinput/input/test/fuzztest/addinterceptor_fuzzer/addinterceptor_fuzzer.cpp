@@ -39,14 +39,12 @@ void AddInterceptorFuzzTest(const uint8_t* data, size_t /* size */)
     int32_t inceptorId = InputManager::GetInstance()->AddInterceptor(consumer);
     InputManager::GetInstance()->RemoveInterceptor(inceptorId);
 
-    auto fun = [](std::shared_ptr<KeyEvent> keyEvent) {
-        MMI_HILOGD("Add interceptor success");
-    };
+    auto fun = [](std::shared_ptr<KeyEvent> keyEvent) { MMI_HILOGD("Add interceptor success"); };
     inceptorId = InputManager::GetInstance()->AddInterceptor(fun);
     InputManager::GetInstance()->RemoveInterceptor(inceptorId);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -55,4 +53,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::MMI::AddInterceptorFuzzTest(data, size);
     return 0;
 }
-

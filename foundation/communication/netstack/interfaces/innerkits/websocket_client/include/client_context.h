@@ -33,24 +33,25 @@ namespace NetStack {
 namespace WebSocketClient {
 
 struct SendData {
-    SendData(char *paraData, size_t paraLength, lws_write_protocol paraProtocol)
+    SendData(char* paraData, size_t paraLength, lws_write_protocol paraProtocol)
         : data(paraData), length(paraLength), protocol(paraProtocol)
-    {
-    }
+    {}
 
     SendData() = delete;
 
     ~SendData() = default;
 
-    char *data;
+    char* data;
     size_t length;
     lws_write_protocol protocol;
 };
 
 class ClientContext {
 public:
-    ClientContext() : closeStatus(LWS_CLOSE_STATUS_NOSTATUS), openStatus(0), errorCode(0), closed_(false),
-                      threadStop_(false), context_(nullptr), clientId(0) {}
+    ClientContext()
+        : closeStatus(LWS_CLOSE_STATUS_NOSTATUS), openStatus(0), errorCode(0), closed_(false), threadStop_(false),
+          context_(nullptr), clientId(0)
+    {}
 
     bool IsClosed()
     {
@@ -68,7 +69,7 @@ public:
         threadStop_.store(threadStop);
     }
 
-    void Close(lws_close_status status, const std::string &reason)
+    void Close(lws_close_status status, const std::string& reason)
     {
         NETSTACK_LOGD("ClientContext  Close");
         std::lock_guard<std::mutex> lock(mutex_);
@@ -77,7 +78,7 @@ public:
         closed_ = true;
     }
 
-    void Push(char *data, size_t length, lws_write_protocol protocol)
+    void Push(char* data, size_t length, lws_write_protocol protocol)
     {
         std::lock_guard<std::mutex> lock(mutex_);
         dataQueue_.push(SendData(data, length, protocol));
@@ -87,7 +88,7 @@ public:
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (dataQueue_.empty()) {
-            return {nullptr, 0, LWS_WRITE_TEXT};
+            return { nullptr, 0, LWS_WRITE_TEXT };
         }
 
         SendData data = dataQueue_.front();
@@ -95,12 +96,12 @@ public:
         return data;
     }
 
-    void SetContext(lws_context *context)
+    void SetContext(lws_context* context)
     {
         context_ = context;
     }
 
-    lws_context *GetContext()
+    lws_context* GetContext()
     {
         return context_;
     }
@@ -134,7 +135,7 @@ private:
 
     std::mutex mutex_;
 
-    lws_context *context_;
+    lws_context* context_;
 
     std::queue<SendData> dataQueue_;
 

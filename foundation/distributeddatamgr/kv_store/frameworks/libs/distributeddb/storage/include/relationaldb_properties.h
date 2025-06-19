@@ -29,16 +29,16 @@ public:
     ~RelationalDBProperties() override;
 
     // set schema
-    void SetSchema(const RelationalSchemaObject &schema);
+    void SetSchema(const RelationalSchemaObject& schema);
 
     // get schema
     RelationalSchemaObject GetSchema() const;
 
-    void SetCipherArgs(CipherType cipherType, const CipherPassword &passwd, uint32_t iterTimes);
+    void SetCipherArgs(CipherType cipherType, const CipherPassword& passwd, uint32_t iterTimes);
 
     bool IsEncrypted() const;
     CipherType GetCipherType() const;
-    const CipherPassword &GetPasswd() const;
+    const CipherPassword& GetPasswd() const;
     uint32_t GetIterTimes() const;
 
     static const std::string DISTRIBUTED_TABLE_MODE;
@@ -51,6 +51,6 @@ private:
     CipherPassword passwd_;
     uint32_t iterTimes_;
 };
-}
+} // namespace DistributedDB
 #endif
 #endif

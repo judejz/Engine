@@ -29,7 +29,7 @@ namespace {
 DEFINE_HILOG_LABEL("RawParser");
 } // namespace
 
-int32_t RawParser::Parse(const std::string &file)
+int32_t RawParser::Parse(const std::string& file)
 {
     int32_t ret = ReadFile(file, compressed);
     if (ret) {
@@ -47,8 +47,8 @@ int32_t RawParser::Parse(const std::string &file)
     height = minfo->height;
     lastData = std::make_unique<uint8_t[]>(GetSize());
 
-    struct RawFrameInfo *info = reinterpret_cast<struct RawFrameInfo *>(&compressed[magicHeaderLength]);
-    uint32_t ipos = reinterpret_cast<uint8_t *>(info) - reinterpret_cast<uint8_t *>(minfo);
+    struct RawFrameInfo* info = reinterpret_cast<struct RawFrameInfo*>(&compressed[magicHeaderLength]);
+    uint32_t ipos = reinterpret_cast<uint8_t*>(info) - reinterpret_cast<uint8_t*>(minfo);
     while (ipos < clength) {
         GSLOG2HI(DEBUG) << info->type << ", " << info->offset << ", " << info->length << ", " << info->clen;
         if (info->clen < 0) {
@@ -65,8 +65,8 @@ int32_t RawParser::Parse(const std::string &file)
         if (align) {
             align = memalign - align;
         }
-        info = reinterpret_cast<struct RawFrameInfo *>(info->mem + info->clen + align);
-        ipos = reinterpret_cast<uint8_t *>(info) - reinterpret_cast<uint8_t *>(minfo);
+        info = reinterpret_cast<struct RawFrameInfo*>(info->mem + info->clen + align);
+        ipos = reinterpret_cast<uint8_t*>(info) - reinterpret_cast<uint8_t*>(minfo);
     }
 
     if (infos.empty()) {
@@ -77,7 +77,7 @@ int32_t RawParser::Parse(const std::string &file)
     return 0;
 }
 
-int32_t RawParser::GetNextData(uint32_t *addr)
+int32_t RawParser::GetNextData(uint32_t* addr)
 {
     const int32_t count = (lastID + 1) % static_cast<int32_t>(infos.size());
     if (count < 0) {
@@ -115,8 +115,7 @@ int32_t RawParser::GetNextData(uint32_t *addr)
     }
 
     lastID = count;
-    if (length > 0 && memcpy_s(lastData.get() + offset, GetSize() - offset,
-                               uncompressed.get(), length) != EOK) {
+    if (length > 0 && memcpy_s(lastData.get() + offset, GetSize() - offset, uncompressed.get(), length) != EOK) {
         GSLOG2HI(ERROR) << "memcpy failed";
         return -1;
     }
@@ -124,7 +123,7 @@ int32_t RawParser::GetNextData(uint32_t *addr)
     return GetNowData(addr);
 }
 
-int32_t RawParser::GetNowData(uint32_t *addr)
+int32_t RawParser::GetNowData(uint32_t* addr)
 {
     if (memcpy_s(addr, GetSize(), lastData.get(), GetSize()) != EOK) {
         GSLOG2HI(ERROR) << "memcpy failed";
@@ -133,7 +132,7 @@ int32_t RawParser::GetNowData(uint32_t *addr)
     return 0;
 }
 
-int32_t RawParser::ReadFile(const std::string &file, std::unique_ptr<uint8_t[]> &ptr)
+int32_t RawParser::ReadFile(const std::string& file, std::unique_ptr<uint8_t[]>& ptr)
 {
     std::ifstream ifs(file, std::ifstream::in | std::ifstream::binary);
     if (!ifs.good()) {
@@ -143,14 +142,14 @@ int32_t RawParser::ReadFile(const std::string &file, std::unique_ptr<uint8_t[]> 
 
     ifs.seekg(0, ifs.end);
     clength = static_cast<uint32_t>(ifs.tellg());
-    ifs.seekg (0, ifs.beg);
+    ifs.seekg(0, ifs.beg);
 
     ptr = std::make_unique<uint8_t[]>(static_cast<unsigned int>(clength));
-    ifs.read(reinterpret_cast<char *>(ptr.get()), clength);
+    ifs.read(reinterpret_cast<char*>(ptr.get()), clength);
     return 0;
 }
 
-int32_t RawParser::Uncompress(std::unique_ptr<uint8_t[]> &dst, uint32_t dstlen, uint8_t *cmem, uint32_t clen)
+int32_t RawParser::Uncompress(std::unique_ptr<uint8_t[]>& dst, uint32_t dstlen, uint8_t* cmem, uint32_t clen)
 {
     unsigned long ulength = dstlen;
     auto ret = uncompress(dst.get(), &ulength, cmem, clen);

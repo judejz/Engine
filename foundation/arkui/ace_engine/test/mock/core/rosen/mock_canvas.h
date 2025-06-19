@@ -52,8 +52,7 @@ public:
     MOCK_METHOD1(DrawRoundRect, void(const TestingRoundRect& roundRect));
     MOCK_METHOD3(DrawBitmap, void(const TestingBitmap& bitmap, const float px, const float py));
     MOCK_METHOD4(DrawImage,
-                 void(const TestingImage &image, const float px, const float py,
-                      const TestingSamplingOptions &sampling));
+        void(const TestingImage& image, const float px, const float py, const TestingSamplingOptions& sampling));
     MOCK_METHOD1(DrawBackground, void(const TestingBrush& brush));
     MOCK_METHOD3(ClipRect, void(const TestingRect& rect, ClipOp op, bool doAntiAlias));
     MOCK_METHOD3(ClipPath, void(const TestingPath& rect, ClipOp op, bool doAntiAlias));

@@ -24,13 +24,11 @@ namespace OHOS {
 namespace Media {
 class ImageCreatorContext {
 public:
-    ImageCreatorContext() {
-    };
-    ~ImageCreatorContext() {
-    };
+    ImageCreatorContext() {};
+    ~ImageCreatorContext() {};
     OHOS::sptr<OHOS::SurfaceBuffer> currentCreatorBuffer_;
     static std::shared_ptr<ImageCreatorContext> CreateImageCreatorContext();
-    void SetCreatorBufferConsumer(sptr<IConsumerSurface> &consumer)
+    void SetCreatorBufferConsumer(sptr<IConsumerSurface>& consumer)
     {
         creatorConsumerSurface_ = consumer;
     }
@@ -38,7 +36,7 @@ public:
     {
         return creatorConsumerSurface_;
     }
-    void SetCreatorBufferProducer(sptr<Surface> &producer)
+    void SetCreatorBufferProducer(sptr<Surface>& producer)
     {
         creatorProducerSurface_ = producer;
     }
@@ -94,6 +92,7 @@ public:
     {
         currentCreatorBuffer_ = currentCreatorBuffer;
     }
+
 private:
     OHOS::sptr<IConsumerSurface> creatorConsumerSurface_;
     OHOS::sptr<Surface> creatorProducerSurface_;

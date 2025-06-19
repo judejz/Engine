@@ -32,12 +32,10 @@ public:
     IsolatedPattern();
     ~IsolatedPattern() override;
 
-    void InitializeDynamicComponent(const std::string& hapPath,
-        const std::string& abcPath, const std::string& entryPoint, void* runtime);
-    void InitializeIsolatedComponent(
-        const RefPtr<OHOS::Ace::WantWrap>& wantWrap, void* runtime);
-    bool OnDirtyLayoutWrapperSwap(
-        const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
+    void InitializeDynamicComponent(
+        const std::string& hapPath, const std::string& abcPath, const std::string& entryPoint, void* runtime);
+    void InitializeIsolatedComponent(const RefPtr<OHOS::Ace::WantWrap>& wantWrap, void* runtime);
+    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
     void OnDetachFromFrameNode(FrameNode* frameNode) override;
     int32_t GetUiExtensionId() override;
     int64_t WrapExtensionAbilityId(int64_t extensionOffset, int64_t abilityId) override;
@@ -57,8 +55,7 @@ public:
         int32_t action, int64_t offset) override;
 
     void DumpInfo() override;
-    void FireOnErrorCallbackOnUI(
-        int32_t code, const std::string& name, const std::string& msg);
+    void FireOnErrorCallbackOnUI(int32_t code, const std::string& name, const std::string& msg);
 
 private:
     void InitializeRender(void* runtime);

@@ -27,7 +27,7 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 struct OutputSinkPlugin : public Plugin::PluginBase {
-    explicit OutputSinkPlugin(std::string name): PluginBase(std::move(name)) {}
+    explicit OutputSinkPlugin(std::string name) : PluginBase(std::move(name)) {}
     std::shared_ptr<Allocator> GetAllocator() override
     {
         return nullptr;
@@ -56,7 +56,7 @@ struct OutputSinkPlugin : public Plugin::PluginBase {
 struct OutputSinkPluginDef : public PluginDefBase {
     ProtocolType protocolType;
     CapabilitySet inCaps;
-    PluginCreatorFunc<OutputSinkPlugin> creator {nullptr}; ///< Output sink plugin create function.
+    PluginCreatorFunc<OutputSinkPlugin> creator { nullptr }; ///< Output sink plugin create function.
     OutputSinkPluginDef()
     {
         apiVersion = OUTPUT_SINK_API_VERSION; ///< Output sink plugin version.
@@ -64,7 +64,7 @@ struct OutputSinkPluginDef : public PluginDefBase {
         inCaps.emplace_back(Capability("*")); ///< Output sink sink can accept any data
     }
 };
-} // Plugin
-} // Media
-} // OHOS
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PLUGIN_INTF_OUTPUT_SINK_PLUGIN_H

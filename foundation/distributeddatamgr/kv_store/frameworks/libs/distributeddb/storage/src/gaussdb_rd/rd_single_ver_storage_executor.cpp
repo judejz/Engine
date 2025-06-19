@@ -28,26 +28,22 @@
 #include "sqlite_single_ver_storage_executor_sql.h"
 
 namespace DistributedDB {
-RDStorageExecutor::RDStorageExecutor(GRD_DB *db, bool isWrite) : StorageExecutor(isWrite), db_(db)
-{
-}
+RDStorageExecutor::RDStorageExecutor(GRD_DB* db, bool isWrite) : StorageExecutor(isWrite), db_(db) {}
 
-RDStorageExecutor::~RDStorageExecutor()
-{
-}
+RDStorageExecutor::~RDStorageExecutor() {}
 
 int RDStorageExecutor::Reset()
 {
     return -E_NOT_SUPPORT;
 }
 
-int RDStorageExecutor::GetDbHandle(GRD_DB *&dbHandle) const
+int RDStorageExecutor::GetDbHandle(GRD_DB*& dbHandle) const
 {
     dbHandle = db_;
     return E_OK;
 }
 
-RdSingleVerStorageExecutor::RdSingleVerStorageExecutor(GRD_DB *db, bool isWrite) : RDStorageExecutor(db, isWrite)
+RdSingleVerStorageExecutor::RdSingleVerStorageExecutor(GRD_DB* db, bool isWrite) : RDStorageExecutor(db, isWrite)
 {
     LOGD("[RdSingleVerStorageExecutor] RdSingleVerStorageExecutor Created");
 }
@@ -66,7 +62,7 @@ RdSingleVerStorageExecutor::~RdSingleVerStorageExecutor()
     LOGD("[RdSingleVerStorageExecutor] RdSingleVerStorageExecutor has been deconstructed");
 }
 
-int RdSingleVerStorageExecutor::OpenResultSet(const Key &key, GRD_KvScanModeE mode, GRD_ResultSet **resultSet)
+int RdSingleVerStorageExecutor::OpenResultSet(const Key& key, GRD_KvScanModeE mode, GRD_ResultSet** resultSet)
 {
     int errCode = RdKVScan(db_, SYNC_COLLECTION_NAME.c_str(), key, mode, resultSet);
     if (errCode != E_OK) {
@@ -75,7 +71,7 @@ int RdSingleVerStorageExecutor::OpenResultSet(const Key &key, GRD_KvScanModeE mo
     return errCode;
 }
 
-int RdSingleVerStorageExecutor::OpenResultSet(const Key &beginKey, const Key &endKey, GRD_ResultSet **resultSet)
+int RdSingleVerStorageExecutor::OpenResultSet(const Key& beginKey, const Key& endKey, GRD_ResultSet** resultSet)
 {
     int errCode = RdKVRangeScan(db_, SYNC_COLLECTION_NAME.c_str(), beginKey, endKey, resultSet);
     if (errCode != E_OK) {
@@ -84,7 +80,7 @@ int RdSingleVerStorageExecutor::OpenResultSet(const Key &beginKey, const Key &en
     return errCode;
 }
 
-int RdSingleVerStorageExecutor::CloseResultSet(GRD_ResultSet *resultSet)
+int RdSingleVerStorageExecutor::CloseResultSet(GRD_ResultSet* resultSet)
 {
     int errCode = RdFreeResultSet(resultSet);
     if (errCode != E_OK) {
@@ -93,7 +89,7 @@ int RdSingleVerStorageExecutor::CloseResultSet(GRD_ResultSet *resultSet)
     return errCode;
 }
 
-int RdSingleVerStorageExecutor::InnerMoveToHead(const int position, GRD_ResultSet *resultSet, int &currPosition)
+int RdSingleVerStorageExecutor::InnerMoveToHead(const int position, GRD_ResultSet* resultSet, int& currPosition)
 {
     int errCode = E_OK;
     while (true) {
@@ -121,7 +117,7 @@ int RdSingleVerStorageExecutor::InnerMoveToHead(const int position, GRD_ResultSe
     return E_OK;
 }
 
-int RdSingleVerStorageExecutor::MoveTo(const int position, GRD_ResultSet *resultSet, int &currPosition)
+int RdSingleVerStorageExecutor::MoveTo(const int position, GRD_ResultSet* resultSet, int& currPosition)
 {
     int errCode = E_OK; // incase it never been move before
     if (currPosition == INIT_POSITION) {
@@ -166,7 +162,7 @@ int RdSingleVerStorageExecutor::MoveTo(const int position, GRD_ResultSet *result
     return E_OK;
 }
 
-int RdSingleVerStorageExecutor::MoveToNext(GRD_ResultSet *resultSet)
+int RdSingleVerStorageExecutor::MoveToNext(GRD_ResultSet* resultSet)
 {
     int errCode = TransferGrdErrno(GRD_Next(resultSet));
     if (errCode != E_OK && errCode != -E_NOT_FOUND) {
@@ -175,7 +171,7 @@ int RdSingleVerStorageExecutor::MoveToNext(GRD_ResultSet *resultSet)
     return errCode;
 }
 
-int RdSingleVerStorageExecutor::MoveToPrev(GRD_ResultSet *resultSet)
+int RdSingleVerStorageExecutor::MoveToPrev(GRD_ResultSet* resultSet)
 {
     int errCode = TransferGrdErrno(GRD_Prev(resultSet));
     if (errCode != E_OK && errCode != -E_NOT_FOUND) {
@@ -184,7 +180,7 @@ int RdSingleVerStorageExecutor::MoveToPrev(GRD_ResultSet *resultSet)
     return errCode;
 }
 
-int RdSingleVerStorageExecutor::GetEntry(GRD_ResultSet *resultSet, Entry &entry)
+int RdSingleVerStorageExecutor::GetEntry(GRD_ResultSet* resultSet, Entry& entry)
 {
     int errCode = RdKvFetch(resultSet, entry.key, entry.value);
     if (errCode != E_OK && errCode != -E_NOT_FOUND) {
@@ -193,7 +189,7 @@ int RdSingleVerStorageExecutor::GetEntry(GRD_ResultSet *resultSet, Entry &entry)
     return errCode;
 }
 
-int RdSingleVerStorageExecutor::GetCountInner(GRD_ResultSet *tmpResultSet, int &count)
+int RdSingleVerStorageExecutor::GetCountInner(GRD_ResultSet* tmpResultSet, int& count)
 {
     bool isFirstMove = true;
     int ret = E_OK;
@@ -226,10 +222,10 @@ int RdSingleVerStorageExecutor::GetCountInner(GRD_ResultSet *tmpResultSet, int &
     return E_OK;
 }
 
-int RdSingleVerStorageExecutor::GetCount(const Key &key, int &count, GRD_KvScanModeE kvScanMode)
+int RdSingleVerStorageExecutor::GetCount(const Key& key, int& count, GRD_KvScanModeE kvScanMode)
 {
     count = 0;
-    GRD_ResultSet *tmpResultSet = nullptr;
+    GRD_ResultSet* tmpResultSet = nullptr;
     int errCode = RdKVScan(db_, SYNC_COLLECTION_NAME.c_str(), key, kvScanMode, &tmpResultSet);
     if (errCode != E_OK) {
         LOGE("[RdSingleVerStorageExecutor] failed to get count for current key.");
@@ -238,10 +234,10 @@ int RdSingleVerStorageExecutor::GetCount(const Key &key, int &count, GRD_KvScanM
     return GetCountInner(tmpResultSet, count);
 }
 
-int RdSingleVerStorageExecutor::GetCount(const Key &beginKey, const Key &endKey, int &count, GRD_KvScanModeE kvScanMode)
+int RdSingleVerStorageExecutor::GetCount(const Key& beginKey, const Key& endKey, int& count, GRD_KvScanModeE kvScanMode)
 {
     count = 0;
-    GRD_ResultSet *tmpResultSet = nullptr;
+    GRD_ResultSet* tmpResultSet = nullptr;
     int errCode = RdKVRangeScan(db_, SYNC_COLLECTION_NAME.c_str(), beginKey, endKey, &tmpResultSet);
     if (errCode != E_OK) {
         LOGE("[RdSingleVerStorageExecutor] failed to get count for current key.");
@@ -250,14 +246,12 @@ int RdSingleVerStorageExecutor::GetCount(const Key &beginKey, const Key &endKey,
     return GetCountInner(tmpResultSet, count);
 }
 
-int RdSingleVerStorageExecutor::PrepareNotifyForEntries(const std::vector<Entry> &entries,
-    SingleVerNaturalStoreCommitNotifyData *committedData, std::vector<NotifyConflictAndObserverData> &notifys,
+int RdSingleVerStorageExecutor::PrepareNotifyForEntries(const std::vector<Entry>& entries,
+    SingleVerNaturalStoreCommitNotifyData* committedData, std::vector<NotifyConflictAndObserverData>& notifys,
     bool isDelete)
 {
-    for (const auto &entry : entries) {
-        NotifyConflictAndObserverData notify = {
-            .committedData = committedData
-        };
+    for (const auto& entry : entries) {
+        NotifyConflictAndObserverData notify = { .committedData = committedData };
         int errCode = PrepareForNotifyConflictAndObserver(entry, notify, isDelete);
         if (errCode != E_OK) {
             return errCode;
@@ -267,8 +261,8 @@ int RdSingleVerStorageExecutor::PrepareNotifyForEntries(const std::vector<Entry>
     return E_OK;
 }
 
-int RdSingleVerStorageExecutor::GetKvData(SingleVerDataType type, const Key &key, Value &value,
-    Timestamp &timestamp) const
+int RdSingleVerStorageExecutor::GetKvData(
+    SingleVerDataType type, const Key& key, Value& value, Timestamp& timestamp) const
 {
     if (key.empty()) {
         LOGE("[RdSingleVerStorageExecutor][GetKvData] empty key.");
@@ -278,7 +272,7 @@ int RdSingleVerStorageExecutor::GetKvData(SingleVerDataType type, const Key &key
     return RdKVGet(db_, SYNC_COLLECTION_NAME.c_str(), key, value);
 }
 
-int RdSingleVerStorageExecutor::ClearEntriesAndFreeResultSet(std::vector<Entry> &entries, GRD_ResultSet *resultSet)
+int RdSingleVerStorageExecutor::ClearEntriesAndFreeResultSet(std::vector<Entry>& entries, GRD_ResultSet* resultSet)
 {
     entries.clear();
     entries.shrink_to_fit();
@@ -289,8 +283,8 @@ int RdSingleVerStorageExecutor::ClearEntriesAndFreeResultSet(std::vector<Entry> 
     return errCode;
 }
 
-int RdSingleVerStorageExecutor::GetEntriesPrepare(GRD_DB *db, const GRD_KvScanModeE mode,
-    const std::pair<Key, Key> &pairKey, std::vector<Entry> &entries, GRD_ResultSet **resultSet)
+int RdSingleVerStorageExecutor::GetEntriesPrepare(GRD_DB* db, const GRD_KvScanModeE mode,
+    const std::pair<Key, Key>& pairKey, std::vector<Entry>& entries, GRD_ResultSet** resultSet)
 {
     int ret = E_OK;
     switch (mode) {
@@ -314,10 +308,10 @@ int RdSingleVerStorageExecutor::GetEntriesPrepare(GRD_DB *db, const GRD_KvScanMo
     return E_OK;
 }
 
-int RdSingleVerStorageExecutor::GetEntries(const GRD_KvScanModeE mode, const std::pair<Key, Key> &pairKey,
-    std::vector<Entry> &entries) const
+int RdSingleVerStorageExecutor::GetEntries(
+    const GRD_KvScanModeE mode, const std::pair<Key, Key>& pairKey, std::vector<Entry>& entries) const
 {
-    GRD_ResultSet *resultSet = nullptr;
+    GRD_ResultSet* resultSet = nullptr;
     int ret = GetEntriesPrepare(db_, mode, pairKey, entries, &resultSet);
     if (ret != E_OK) {
         return ret;
@@ -368,7 +362,7 @@ int RdSingleVerStorageExecutor::ForceCheckPoint() const
     return RdFlush(db_, 0);
 }
 
-int RdSingleVerStorageExecutor::SaveKvData(SingleVerDataType type, const Key &key, const Value &value)
+int RdSingleVerStorageExecutor::SaveKvData(SingleVerDataType type, const Key& key, const Value& value)
 {
     std::string collectionName;
     int ret = GetCollNameFromType(type, collectionName);
@@ -379,21 +373,21 @@ int RdSingleVerStorageExecutor::SaveKvData(SingleVerDataType type, const Key &ke
     return RdKVPut(db_, collectionName.c_str(), key, value);
 }
 
-int RdSingleVerStorageExecutor::DelKvData(const Key &key)
+int RdSingleVerStorageExecutor::DelKvData(const Key& key)
 {
     return RdKVDel(db_, SYNC_COLLECTION_NAME.c_str(), key);
 }
 
-int RdSingleVerStorageExecutor::BatchSaveEntries(const std::vector<Entry> &entries, bool isDelete,
-    SingleVerNaturalStoreCommitNotifyData *committedData)
+int RdSingleVerStorageExecutor::BatchSaveEntries(
+    const std::vector<Entry>& entries, bool isDelete, SingleVerNaturalStoreCommitNotifyData* committedData)
 {
-    GRD_KVBatchT *batch = nullptr;
+    GRD_KVBatchT* batch = nullptr;
     int ret = RdKVBatchPrepare(entries.size(), &batch);
     if (ret != E_OK) {
         LOGE("[RdSingleVerStorageExecutor][BatchSaveEntries] Can not prepare KVBatch structure");
         return ret;
     }
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         ret = RdKVBatchPushback(batch, entry.key, entry.value);
         if (ret != E_OK) {
             (void)RdKVBatchDestroy(batch);
@@ -428,35 +422,33 @@ int RdSingleVerStorageExecutor::BatchSaveEntries(const std::vector<Entry> &entri
     return ret;
 }
 
-int RdSingleVerStorageExecutor::GetKvDataByHashKey(const Key &hashKey, SingleVerRecord &result) const
+int RdSingleVerStorageExecutor::GetKvDataByHashKey(const Key& hashKey, SingleVerRecord& result) const
 {
     return -E_NOT_SUPPORT;
 }
 
 // Put the Kv data according the type(meta and the local data).
-int RdSingleVerStorageExecutor::PutKvData(SingleVerDataType type, const Key &key, const Value &value,
-    Timestamp timestamp, SingleVerNaturalStoreCommitNotifyData *committedData)
+int RdSingleVerStorageExecutor::PutKvData(SingleVerDataType type, const Key& key, const Value& value,
+    Timestamp timestamp, SingleVerNaturalStoreCommitNotifyData* committedData)
 {
     return -E_NOT_SUPPORT;
 }
 
 // Get all the meta keys.
-int RdSingleVerStorageExecutor::GetAllMetaKeys(std::vector<Key> &keys) const
+int RdSingleVerStorageExecutor::GetAllMetaKeys(std::vector<Key>& keys) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::GetAllSyncedEntries(const std::string &hashDev, std::vector<Entry> &entries) const
+int RdSingleVerStorageExecutor::GetAllSyncedEntries(const std::string& hashDev, std::vector<Entry>& entries) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::SaveSyncDataItem(const Entry &entry,
-    SingleVerNaturalStoreCommitNotifyData *committedData, bool isDelete)
+int RdSingleVerStorageExecutor::SaveSyncDataItem(
+    const Entry& entry, SingleVerNaturalStoreCommitNotifyData* committedData, bool isDelete)
 {
-    NotifyConflictAndObserverData notify = {
-        .committedData = committedData
-    };
+    NotifyConflictAndObserverData notify = { .committedData = committedData };
 
     int errCode = PrepareForNotifyConflictAndObserver(entry, notify, isDelete);
     if (errCode != E_OK) {
@@ -472,23 +464,23 @@ int RdSingleVerStorageExecutor::SaveSyncDataItem(const Entry &entry,
     return errCode;
 }
 
-int RdSingleVerStorageExecutor::EraseSyncData(const Key &hashKey)
+int RdSingleVerStorageExecutor::EraseSyncData(const Key& hashKey)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::RemoveDeviceData(const std::string &deviceName)
+int RdSingleVerStorageExecutor::RemoveDeviceData(const std::string& deviceName)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::RemoveDeviceDataInCacheMode(const std::string &hashDev, bool isNeedNotify,
-    uint64_t recordVersion) const
+int RdSingleVerStorageExecutor::RemoveDeviceDataInCacheMode(
+    const std::string& hashDev, bool isNeedNotify, uint64_t recordVersion) const
 {
     return -E_NOT_SUPPORT;
 }
 
-void RdSingleVerStorageExecutor::InitCurrentMaxStamp(Timestamp &maxStamp)
+void RdSingleVerStorageExecutor::InitCurrentMaxStamp(Timestamp& maxStamp)
 {
     return;
 }
@@ -498,24 +490,24 @@ void RdSingleVerStorageExecutor::ReleaseContinueStatement()
     return;
 }
 
-int RdSingleVerStorageExecutor::GetSyncDataByTimestamp(std::vector<DataItem> &dataItems, size_t appendLength,
-    Timestamp begin, Timestamp end, const DataSizeSpecInfo &dataSizeInfo) const
+int RdSingleVerStorageExecutor::GetSyncDataByTimestamp(std::vector<DataItem>& dataItems, size_t appendLength,
+    Timestamp begin, Timestamp end, const DataSizeSpecInfo& dataSizeInfo) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::GetDeletedSyncDataByTimestamp(std::vector<DataItem> &dataItems, size_t appendLength,
-    Timestamp begin, Timestamp end, const DataSizeSpecInfo &dataSizeInfo) const
+int RdSingleVerStorageExecutor::GetDeletedSyncDataByTimestamp(std::vector<DataItem>& dataItems, size_t appendLength,
+    Timestamp begin, Timestamp end, const DataSizeSpecInfo& dataSizeInfo) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::GetDeviceIdentifier(PragmaEntryDeviceIdentifier *identifier)
+int RdSingleVerStorageExecutor::GetDeviceIdentifier(PragmaEntryDeviceIdentifier* identifier)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::OpenResultSet(QueryObject &queryObj, int &count)
+int RdSingleVerStorageExecutor::OpenResultSet(QueryObject& queryObj, int& count)
 {
     return -E_NOT_SUPPORT;
 }
@@ -535,8 +527,8 @@ int RdSingleVerStorageExecutor::Rollback()
     return E_OK;
 }
 
-bool RdSingleVerStorageExecutor::CheckIfKeyExisted(const Key &key, bool isLocal, Value &value,
-    Timestamp &timestamp) const
+bool RdSingleVerStorageExecutor::CheckIfKeyExisted(
+    const Key& key, bool isLocal, Value& value, Timestamp& timestamp) const
 {
     return -E_NOT_SUPPORT;
 }
@@ -556,13 +548,13 @@ void RdSingleVerStorageExecutor::SetAttachMetaMode(bool attachMetaMode)
     return;
 }
 
-int RdSingleVerStorageExecutor::PutLocalDataToCacheDB(const LocalDataItem &dataItem) const
+int RdSingleVerStorageExecutor::PutLocalDataToCacheDB(const LocalDataItem& dataItem) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::SaveSyncDataItemInCacheMode(DataItem &dataItem, const DeviceInfo &deviceInfo,
-    Timestamp &maxStamp, uint64_t recordVersion, const QueryObject &query)
+int RdSingleVerStorageExecutor::SaveSyncDataItemInCacheMode(DataItem& dataItem, const DeviceInfo& deviceInfo,
+    Timestamp& maxStamp, uint64_t recordVersion, const QueryObject& query)
 {
     return -E_NOT_SUPPORT;
 }
@@ -582,25 +574,25 @@ int RdSingleVerStorageExecutor::MigrateLocalData()
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::MigrateSyncDataByVersion(uint64_t recordVer, NotifyMigrateSyncData &syncData,
-    std::vector<DataItem> &dataItems)
+int RdSingleVerStorageExecutor::MigrateSyncDataByVersion(
+    uint64_t recordVer, NotifyMigrateSyncData& syncData, std::vector<DataItem>& dataItems)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::GetMinVersionCacheData(std::vector<DataItem> &dataItems,
-    uint64_t &minVerIncurCacheDb) const
+int RdSingleVerStorageExecutor::GetMinVersionCacheData(
+    std::vector<DataItem>& dataItems, uint64_t& minVerIncurCacheDb) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::GetMaxVersionInCacheDb(uint64_t &maxVersion) const
+int RdSingleVerStorageExecutor::GetMaxVersionInCacheDb(uint64_t& maxVersion) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::AttachMainDbAndCacheDb(CipherType type, const CipherPassword &passwd,
-    const std::string &attachDbAbsPath, EngineState engineState)
+int RdSingleVerStorageExecutor::AttachMainDbAndCacheDb(
+    CipherType type, const CipherPassword& passwd, const std::string& attachDbAbsPath, EngineState engineState)
 {
     return -E_NOT_SUPPORT;
 }
@@ -612,7 +604,7 @@ void RdSingleVerStorageExecutor::ClearMigrateData()
 }
 
 // Get current max timestamp.
-int RdSingleVerStorageExecutor::GetMaxTimestampDuringMigrating(Timestamp &maxTimestamp) const
+int RdSingleVerStorageExecutor::GetMaxTimestampDuringMigrating(Timestamp& maxTimestamp) const
 {
     return -E_NOT_SUPPORT;
 }
@@ -623,13 +615,13 @@ void RdSingleVerStorageExecutor::SetConflictResolvePolicy(int policy)
 }
 
 // Delete multiple meta data records in a transaction.
-int RdSingleVerStorageExecutor::DeleteMetaData(const std::vector<Key> &keys)
+int RdSingleVerStorageExecutor::DeleteMetaData(const std::vector<Key>& keys)
 {
     return -E_NOT_SUPPORT;
 }
 
 // Delete multiple meta data records with key prefix in a transaction.
-int RdSingleVerStorageExecutor::DeleteMetaDataByPrefixKey(const Key &keyPrefix)
+int RdSingleVerStorageExecutor::DeleteMetaDataByPrefixKey(const Key& keyPrefix)
 {
     return -E_NOT_SUPPORT;
 }
@@ -639,50 +631,50 @@ int RdSingleVerStorageExecutor::CheckIntegrity() const
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::CheckQueryObjectLegal(QueryObject &queryObj) const
+int RdSingleVerStorageExecutor::CheckQueryObjectLegal(QueryObject& queryObj) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::CheckDataWithQuery(QueryObject query, std::vector<DataItem> &dataItems,
-    const DeviceInfo &deviceInfo)
+int RdSingleVerStorageExecutor::CheckDataWithQuery(
+    QueryObject query, std::vector<DataItem>& dataItems, const DeviceInfo& deviceInfo)
 {
     return -E_NOT_SUPPORT;
 }
 
-size_t RdSingleVerStorageExecutor::GetDataItemSerialSize(const DataItem &item, size_t appendLen)
+size_t RdSingleVerStorageExecutor::GetDataItemSerialSize(const DataItem& item, size_t appendLen)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::AddSubscribeTrigger(QueryObject &query, const std::string &subscribeId)
+int RdSingleVerStorageExecutor::AddSubscribeTrigger(QueryObject& query, const std::string& subscribeId)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::RemoveSubscribeTrigger(const std::vector<std::string> &subscribeIds)
+int RdSingleVerStorageExecutor::RemoveSubscribeTrigger(const std::vector<std::string>& subscribeIds)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::RemoveSubscribeTriggerWaterMark(const std::vector<std::string> &subscribeIds)
+int RdSingleVerStorageExecutor::RemoveSubscribeTriggerWaterMark(const std::vector<std::string>& subscribeIds)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::GetTriggers(const std::string &namePreFix, std::vector<std::string> &triggerNames)
+int RdSingleVerStorageExecutor::GetTriggers(const std::string& namePreFix, std::vector<std::string>& triggerNames)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::RemoveTrigger(const std::vector<std::string> &triggers)
+int RdSingleVerStorageExecutor::RemoveTrigger(const std::vector<std::string>& triggers)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::GetSyncDataWithQuery(const QueryObject &query, size_t appendLength,
-    const DataSizeSpecInfo &dataSizeInfo, const std::pair<Timestamp, Timestamp> &timeRange,
-    std::vector<DataItem> &dataItems) const
+int RdSingleVerStorageExecutor::GetSyncDataWithQuery(const QueryObject& query, size_t appendLength,
+    const DataSizeSpecInfo& dataSizeInfo, const std::pair<Timestamp, Timestamp>& timeRange,
+    std::vector<DataItem>& dataItems) const
 {
     return -E_NOT_SUPPORT;
 }
@@ -692,18 +684,18 @@ uint64_t RdSingleVerStorageExecutor::GetLogFileSize() const
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::GetExistsDevicesFromMeta(std::set<std::string> &devices)
+int RdSingleVerStorageExecutor::GetExistsDevicesFromMeta(std::set<std::string>& devices)
 {
     return -E_NOT_SUPPORT;
 }
 
-int RdSingleVerStorageExecutor::UpdateKey(const UpdateKeyCallback &callback)
+int RdSingleVerStorageExecutor::UpdateKey(const UpdateKeyCallback& callback)
 {
     return -E_NOT_SUPPORT;
 }
 
-void RdSingleVerStorageExecutor::PutIntoCommittedData(const Key &key, const Value &value,
-    NotifyConflictAndObserverData &data)
+void RdSingleVerStorageExecutor::PutIntoCommittedData(
+    const Key& key, const Value& value, NotifyConflictAndObserverData& data)
 {
     if (data.committedData == nullptr) {
         return;
@@ -730,7 +722,7 @@ void RdSingleVerStorageExecutor::PutIntoCommittedData(const Key &key, const Valu
     }
 }
 
-int RdSingleVerStorageExecutor::GetSyncDataPreByKey(const Key &key, DataItem &itemGet) const
+int RdSingleVerStorageExecutor::GetSyncDataPreByKey(const Key& key, DataItem& itemGet) const
 {
     Timestamp recordTimestamp;
     Value value;
@@ -742,8 +734,8 @@ int RdSingleVerStorageExecutor::GetSyncDataPreByKey(const Key &key, DataItem &it
     return errCode;
 }
 
-int RdSingleVerStorageExecutor::PrepareForNotifyConflictAndObserver(const Entry &entry,
-    NotifyConflictAndObserverData &notify, bool isDelete)
+int RdSingleVerStorageExecutor::PrepareForNotifyConflictAndObserver(
+    const Entry& entry, NotifyConflictAndObserverData& notify, bool isDelete)
 {
     // Check sava data existed info
     int errCode = DBCommon::CalcValueHash(entry.key, notify.hashKey);
@@ -769,7 +761,7 @@ int RdSingleVerStorageExecutor::PrepareForNotifyConflictAndObserver(const Entry 
     return E_OK;
 }
 
-int RdSingleVerStorageExecutor::SaveSyncDataToDatabase(const Entry &entry, bool isDelete)
+int RdSingleVerStorageExecutor::SaveSyncDataToDatabase(const Entry& entry, bool isDelete)
 {
     if (isDelete) {
         return DelKvData(entry.key);

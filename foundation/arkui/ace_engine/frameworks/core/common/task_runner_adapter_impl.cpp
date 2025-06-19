@@ -49,7 +49,7 @@ bool TaskRunnerAdapterImpl::RunsTasksOnCurrentThread()
     return eventRunner_->IsCurrentRunnerThread();
 }
 
-void TaskRunnerAdapterImpl::RemoveTask(const std::string &name)
+void TaskRunnerAdapterImpl::RemoveTask(const std::string& name)
 {
     eventHandler_->RemoveTask(name);
 }

@@ -149,7 +149,7 @@ HWTEST_F(RSPropertyDrawableUtilsTest, DrawAndBeginForegroundFilterTest006, testi
     rsShaderFilter->type_ = RSShaderFilter::LINEAR_GRADIENT_BLUR;
     rsFilter->shaderFilters_.emplace_back(rsShaderFilter);
     rsPropertyDrawableUtils->DrawFilter(&paintFilterCanvasTest1, rsFilter, cacheManager, true, true);
-    
+
     // second: BeginForegroundFilter test
     Drawing::Canvas canvasTest2;
     RSPaintFilterCanvas paintFilterCanvasTest2(&canvasTest2);

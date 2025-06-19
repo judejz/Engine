@@ -18,14 +18,14 @@
 #include "buffer_log.h"
 
 namespace OHOS {
-GraphicExtDataHandle *AllocExtDataHandle(uint32_t reserveInts)
+GraphicExtDataHandle* AllocExtDataHandle(uint32_t reserveInts)
 {
     if ((size_t)reserveInts > (SIZE_MAX - sizeof(GraphicExtDataHandle)) / sizeof(int32_t)) {
         BLOGE("AllocExtDataHandle failed, reserveInts: %u is too large", reserveInts);
         return nullptr;
     }
     size_t handleSize = sizeof(GraphicExtDataHandle) + (sizeof(int32_t) * reserveInts);
-    GraphicExtDataHandle *handle = static_cast<GraphicExtDataHandle *>(malloc(handleSize));
+    GraphicExtDataHandle* handle = static_cast<GraphicExtDataHandle*>(malloc(handleSize));
     if (handle == nullptr) {
         BLOGE("AllocExtDataHandle malloc %zu failed", handleSize);
         return nullptr;
@@ -44,7 +44,7 @@ GraphicExtDataHandle *AllocExtDataHandle(uint32_t reserveInts)
     return handle;
 }
 
-void FreeExtDataHandle(GraphicExtDataHandle *handle)
+void FreeExtDataHandle(GraphicExtDataHandle* handle)
 {
     if (handle == nullptr) {
         BLOGW("FreeExtDataHandle with nullptr handle");
@@ -69,9 +69,9 @@ SurfaceTunnelHandle::~SurfaceTunnelHandle()
     FreeExtDataHandle(tunnelHandle_);
 }
 
-GSError SurfaceTunnelHandle::SetHandle(const GraphicExtDataHandle *handle)
+GSError SurfaceTunnelHandle::SetHandle(const GraphicExtDataHandle* handle)
 {
-    if (handle == nullptr) {  // handle is nullptr, which is valid and tunnelHandle_ is nullptr now
+    if (handle == nullptr) { // handle is nullptr, which is valid and tunnelHandle_ is nullptr now
         BLOGW("SetHandle with nullptr");
         return GSERROR_OK;
     }
@@ -89,13 +89,13 @@ GSError SurfaceTunnelHandle::SetHandle(const GraphicExtDataHandle *handle)
     return GSERROR_OK;
 }
 
-GraphicExtDataHandle *SurfaceTunnelHandle::GetHandle()
+GraphicExtDataHandle* SurfaceTunnelHandle::GetHandle()
 {
     std::lock_guard<std::mutex> lock(mutex_);
     return tunnelHandle_;
 }
 
-bool SurfaceTunnelHandle::Different(const sptr<SurfaceTunnelHandle> &handle)
+bool SurfaceTunnelHandle::Different(const sptr<SurfaceTunnelHandle>& handle)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (tunnelHandle_ == nullptr) {
@@ -105,8 +105,8 @@ bool SurfaceTunnelHandle::Different(const sptr<SurfaceTunnelHandle> &handle)
         return true;
     }
 
-    bool diffHandle = tunnelHandle_->fd != handle->GetHandle()->fd ||
-                      tunnelHandle_->reserveInts != handle->GetHandle()->reserveInts;
+    bool diffHandle =
+        tunnelHandle_->fd != handle->GetHandle()->fd || tunnelHandle_->reserveInts != handle->GetHandle()->reserveInts;
     if (diffHandle) {
         return diffHandle;
     }

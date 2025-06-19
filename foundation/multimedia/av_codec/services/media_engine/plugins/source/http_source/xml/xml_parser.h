@@ -30,20 +30,20 @@ public:
     XmlParser() = default;
     ~XmlParser() = default;
 
-    int32_t ParseFromBuffer(const char *buf, int32_t length);
-    int32_t ParseFromString(const std::string &xmlStr);
-    int32_t ParseFromFile(const std::string &filePath);
+    int32_t ParseFromBuffer(const char* buf, int32_t length);
+    int32_t ParseFromString(const std::string& xmlStr);
+    int32_t ParseFromFile(const std::string& filePath);
     std::shared_ptr<XmlElement> GetRootElement();
-    int32_t GetAttribute(std::shared_ptr<XmlElement> element, const std::string attrName, std::string &value);
-    void SkipElementNameSpace(std::string &elementName) const;
+    int32_t GetAttribute(std::shared_ptr<XmlElement> element, const std::string attrName, std::string& value);
+    void SkipElementNameSpace(std::string& elementName) const;
     void DestroyDoc();
 
 private:
-    static constexpr const char *const TAG = "XmlParser";
+    static constexpr const char* const TAG = "XmlParser";
     xmlDocPtr xmlDocPtr_;
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // HISTREAMER_XML_PARSER_H

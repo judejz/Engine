@@ -31,19 +31,20 @@
 #include "surface_type.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecParamChecker"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecParamChecker" };
 using namespace OHOS::Media;
 using namespace OHOS::MediaAVCodec;
 
 constexpr int32_t DEFAULT_QUALITY = 50;
 
 const std::unordered_map<CodecScenario, std::string_view> CODEC_SCENARIO_TO_STRING = {
-    {CodecScenario::CODEC_SCENARIO_ENC_NORMAL, "encoder normal"},
-    {CodecScenario::CODEC_SCENARIO_ENC_TEMPORAL_SCALABILITY, "encoder temporal scalability"},
-    {CodecScenario::CODEC_SCENARIO_DEC_NORMAL, "decoder normal"},
+    { CodecScenario::CODEC_SCENARIO_ENC_NORMAL, "encoder normal" },
+    { CodecScenario::CODEC_SCENARIO_ENC_TEMPORAL_SCALABILITY, "encoder temporal scalability" },
+    { CodecScenario::CODEC_SCENARIO_DEC_NORMAL, "decoder normal" },
 };
 
-template<class T> void PrintParam(bool paramExist, const std::string_view tag, T value)
+template<class T>
+void PrintParam(bool paramExist, const std::string_view tag, T value)
 {
     if (!paramExist) {
         return;
@@ -53,14 +54,15 @@ template<class T> void PrintParam(bool paramExist, const std::string_view tag, T
     AVCODEC_LOGI("%{public}s", logMsg.c_str());
 }
 
-template<class T> void PrintParam(bool paramExist, const std::string_view tag, T value1, T value2)
+template<class T>
+void PrintParam(bool paramExist, const std::string_view tag, T value1, T value2)
 {
     if (!paramExist) {
         return;
     }
     using namespace std::string_literals;
-    std::string logMsg = "Param "s + tag.data() + " set, value: "s +
-        std::to_string(value1) + " - " + std::to_string(value2);
+    std::string logMsg =
+        "Param "s + tag.data() + " set, value: "s + std::to_string(value1) + " - " + std::to_string(value2);
     AVCODEC_LOGI("%{public}s", logMsg.c_str());
 }
 
@@ -74,37 +76,38 @@ inline void PrintCodecScenario(CodecScenario scenario)
     }
 }
 
-template<class T> bool IsSupported(std::vector<T> cap, T value)
+template<class T>
+bool IsSupported(std::vector<T> cap, T value)
 {
     return std::find(cap.begin(), cap.end(), value) != cap.end();
 }
 
 // Video scenario checker
-std::optional<CodecScenario> TemporalScalabilityChecker(CapabilityData &capData, const Format &format,
-                                                        AVCodecType codecType);
+std::optional<CodecScenario> TemporalScalabilityChecker(
+    CapabilityData& capData, const Format& format, AVCodecType codecType);
 
 // Video codec checker
-int32_t ResolutionChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t PixelFormatChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t FramerateChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t BitrateAndQualityChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t VideoProfileChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t RotaitonChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t QPChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t TemporalGopSizeChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t TemporalGopReferenceModeChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t UniformlyScaledReferenceChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t ColorPrimariesChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t TransferCharacteristicsChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t MatrixCoefficientsChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t LTRFrameCountChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t ScalingModeChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
-int32_t PostProcessingChecker(CapabilityData &capData, Format &format, CodecScenario scenario);
+int32_t ResolutionChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t PixelFormatChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t FramerateChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t BitrateAndQualityChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t VideoProfileChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t RotaitonChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t QPChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t TemporalGopSizeChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t TemporalGopReferenceModeChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t UniformlyScaledReferenceChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t ColorPrimariesChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t TransferCharacteristicsChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t MatrixCoefficientsChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t LTRFrameCountChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t ScalingModeChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
+int32_t PostProcessingChecker(CapabilityData& capData, Format& format, CodecScenario scenario);
 
 // Checkers list define
-using ScenarioCheckerType =
-    std::optional<CodecScenario> (*)(CapabilityData &capData, const Format &format, AVCodecType codecType);
-using ParamCheckerType = int32_t (*)(CapabilityData &capData, Format &format, CodecScenario scenario);
+using ScenarioCheckerType = std::optional<CodecScenario> (*)(
+    CapabilityData& capData, const Format& format, AVCodecType codecType);
+using ParamCheckerType = int32_t (*)(CapabilityData& capData, Format& format, CodecScenario scenario);
 using ScenarioCheckerListType = std::vector<ScenarioCheckerType>;
 using ParamCheckerListType = std::vector<ParamCheckerType>;
 const ParamCheckerListType VIDEO_ENCODER_CONFIGURE_CHECKER_LIST = {
@@ -167,20 +170,21 @@ const std::vector<std::string_view> FORMAT_MERGE_LIST = {
 
 // Checkers table
 const std::unordered_map<CodecScenario, ParamCheckerListType> CONFIGURE_CHECKERS_TABLE = {
-    {CodecScenario::CODEC_SCENARIO_ENC_NORMAL, VIDEO_ENCODER_CONFIGURE_CHECKER_LIST},
-    {CodecScenario::CODEC_SCENARIO_ENC_TEMPORAL_SCALABILITY, VIDEO_ENCODER_TEMPORAL_SCALABILITY_CONFIGURE_CHECKER_LIST},
-    {CodecScenario::CODEC_SCENARIO_DEC_NORMAL, VIDEO_DECODER_CONFIGURE_CHECKER_LIST},
+    { CodecScenario::CODEC_SCENARIO_ENC_NORMAL, VIDEO_ENCODER_CONFIGURE_CHECKER_LIST },
+    { CodecScenario::CODEC_SCENARIO_ENC_TEMPORAL_SCALABILITY,
+        VIDEO_ENCODER_TEMPORAL_SCALABILITY_CONFIGURE_CHECKER_LIST },
+    { CodecScenario::CODEC_SCENARIO_DEC_NORMAL, VIDEO_DECODER_CONFIGURE_CHECKER_LIST },
 };
 
 const std::unordered_map<CodecScenario, ParamCheckerListType> PARAMETER_CHECKERS_TABLE = {
-    {CodecScenario::CODEC_SCENARIO_ENC_NORMAL, VIDEO_ENCODER_PARAMETER_CHECKER_LIST},
-    {CodecScenario::CODEC_SCENARIO_ENC_TEMPORAL_SCALABILITY, VIDEO_ENCODER_PARAMETER_CHECKER_LIST},
-    {CodecScenario::CODEC_SCENARIO_DEC_NORMAL, VIDEO_DECODER_PARAMETER_CHECKER_LIST},
+    { CodecScenario::CODEC_SCENARIO_ENC_NORMAL, VIDEO_ENCODER_PARAMETER_CHECKER_LIST },
+    { CodecScenario::CODEC_SCENARIO_ENC_TEMPORAL_SCALABILITY, VIDEO_ENCODER_PARAMETER_CHECKER_LIST },
+    { CodecScenario::CODEC_SCENARIO_DEC_NORMAL, VIDEO_DECODER_PARAMETER_CHECKER_LIST },
 };
 
 // Checkers implementation
-std::optional<CodecScenario> TemporalScalabilityChecker(CapabilityData &capData, const Format &format,
-                                                        AVCodecType codecType)
+std::optional<CodecScenario> TemporalScalabilityChecker(
+    CapabilityData& capData, const Format& format, AVCodecType codecType)
 {
     int32_t enable = 0;
     std::optional<CodecScenario> scenario = std::nullopt;
@@ -201,15 +205,15 @@ std::optional<CodecScenario> TemporalScalabilityChecker(CapabilityData &capData,
         }
         return scenario;
     }
-    CHECK_AND_RETURN_RET_LOGW(capData.featuresMap.count(
-        static_cast<int32_t>(AVCapabilityFeature::VIDEO_ENCODER_TEMPORAL_SCALABILITY)),
+    CHECK_AND_RETURN_RET_LOGW(
+        capData.featuresMap.count(static_cast<int32_t>(AVCapabilityFeature::VIDEO_ENCODER_TEMPORAL_SCALABILITY)),
         scenario, "Not support temporal scalability");
 
     scenario = CodecScenario::CODEC_SCENARIO_ENC_TEMPORAL_SCALABILITY;
     return scenario;
 }
 
-int32_t ResolutionChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t ResolutionChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     (void)scenario;
     int32_t width = 0;
@@ -233,7 +237,7 @@ int32_t ResolutionChecker(CapabilityData &capData, Format &format, CodecScenario
     return AVCS_ERR_OK;
 }
 
-int32_t PixelFormatChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t PixelFormatChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     (void)scenario;
     int32_t pixelFormat;
@@ -246,12 +250,12 @@ int32_t PixelFormatChecker(CapabilityData &capData, Format &format, CodecScenari
     bool paramValid = IsSupported(capData.pixFormat, pixelFormat);
     CHECK_AND_RETURN_RET_LOG(paramValid, AVCS_ERR_UNSUPPORT,
         "Param invalid, %{public}s: %{public}d, please check codec capabilities",
-        MediaDescriptionKey::MD_KEY_PIXEL_FORMAT.data(), pixelFormat);     // Invalid pixel format
+        MediaDescriptionKey::MD_KEY_PIXEL_FORMAT.data(), pixelFormat); // Invalid pixel format
 
     return AVCS_ERR_OK;
 }
 
-int32_t FramerateChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t FramerateChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     (void)capData;
     (void)scenario;
@@ -265,12 +269,12 @@ int32_t FramerateChecker(CapabilityData &capData, Format &format, CodecScenario 
     bool paramValid = framerate > 0 ? true : false;
     CHECK_AND_RETURN_RET_LOG(paramValid, AVCS_ERR_CODEC_PARAM_INCORRECT,
         "Param invalid, %{public}s: %{public}.2f, should be greater than 0",
-        MediaDescriptionKey::MD_KEY_FRAME_RATE.data(), framerate);     // Invalid framerate
+        MediaDescriptionKey::MD_KEY_FRAME_RATE.data(), framerate); // Invalid framerate
 
     return AVCS_ERR_OK;
 }
 
-int32_t BitrateAndQualityChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t BitrateAndQualityChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     (void)scenario;
     int64_t bitrate;
@@ -284,27 +288,27 @@ int32_t BitrateAndQualityChecker(CapabilityData &capData, Format &format, CodecS
     PrintParam(bitrateModeExist, MediaDescriptionKey::MD_KEY_VIDEO_ENCODE_BITRATE_MODE, bitrateMode);
 
     CHECK_AND_RETURN_RET_LOG(!(bitrateExist && qualityExist), AVCS_ERR_CODEC_PARAM_INCORRECT,
-        "Param invalid, bitrate and quality mutually include");  // bitrate and quality mutually include
+        "Param invalid, bitrate and quality mutually include"); // bitrate and quality mutually include
 
     if (bitrateExist) {
         bool bitrateValid = capData.bitrate.InRange(bitrate);
         CHECK_AND_RETURN_RET_LOG(bitrateValid, AVCS_ERR_CODEC_PARAM_INCORRECT,
             "Param invalid, %{public}s: %{public}d, range: %{public}d-%{public}d",
-            MediaDescriptionKey::MD_KEY_BITRATE.data(), static_cast<int32_t>(bitrate),
-            capData.bitrate.minVal, capData.bitrate.maxVal);
+            MediaDescriptionKey::MD_KEY_BITRATE.data(), static_cast<int32_t>(bitrate), capData.bitrate.minVal,
+            capData.bitrate.maxVal);
     }
     if (qualityExist) {
         bool qualityValid = capData.encodeQuality.InRange(quality);
         CHECK_AND_RETURN_RET_LOG(qualityValid, AVCS_ERR_CODEC_PARAM_INCORRECT,
             "Param invalid, %{public}s: %{public}d, range: %{public}d-%{public}d",
-            MediaDescriptionKey::MD_KEY_QUALITY.data(), quality,
-            capData.encodeQuality.minVal, capData.encodeQuality.maxVal);
+            MediaDescriptionKey::MD_KEY_QUALITY.data(), quality, capData.encodeQuality.minVal,
+            capData.encodeQuality.maxVal);
     }
     if (bitrateModeExist) {
         bool bitrateModeValid = IsSupported(capData.bitrateMode, bitrateMode);
         CHECK_AND_RETURN_RET_LOG(bitrateModeValid, AVCS_ERR_CODEC_PARAM_INCORRECT,
-            "Param invalid, %{public}s: %{public}d",
-            MediaDescriptionKey::MD_KEY_VIDEO_ENCODE_BITRATE_MODE.data(), bitrateMode);     // Invalid bitrate mode
+            "Param invalid, %{public}s: %{public}d", MediaDescriptionKey::MD_KEY_VIDEO_ENCODE_BITRATE_MODE.data(),
+            bitrateMode); // Invalid bitrate mode
         CHECK_AND_RETURN_RET_LOG(!(bitrateExist && bitrateMode == VideoEncodeBitrateMode::CQ),
             AVCS_ERR_CODEC_PARAM_INCORRECT, "Param invalid, in CQ mode but set bitrate!");
         CHECK_AND_RETURN_RET_LOG(!(qualityExist && bitrateMode != VideoEncodeBitrateMode::CQ),
@@ -323,7 +327,7 @@ int32_t BitrateAndQualityChecker(CapabilityData &capData, Format &format, CodecS
     return AVCS_ERR_OK;
 }
 
-int32_t VideoProfileChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t VideoProfileChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     (void)scenario;
     int32_t profile;
@@ -336,12 +340,12 @@ int32_t VideoProfileChecker(CapabilityData &capData, Format &format, CodecScenar
     bool paramValid = IsSupported(capData.profiles, profile);
     CHECK_AND_RETURN_RET_LOG(paramValid, AVCS_ERR_CODEC_PARAM_INCORRECT,
         "Param invalid, %{public}s: %{public}d, please check codec capabilities",
-        MediaDescriptionKey::MD_KEY_PROFILE.data(), profile);     // Invalid profile
+        MediaDescriptionKey::MD_KEY_PROFILE.data(), profile); // Invalid profile
 
     return AVCS_ERR_OK;
 }
 
-int32_t RotaitonChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t RotaitonChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     (void)capData;
     (void)scenario;
@@ -355,12 +359,12 @@ int32_t RotaitonChecker(CapabilityData &capData, Format &format, CodecScenario s
     // valid rotation: 0, 90, 180, 270
     CHECK_AND_RETURN_RET_LOG(rotation == 0 || rotation == 90 || rotation == 180 || rotation == 270,
         AVCS_ERR_CODEC_PARAM_INCORRECT, "Param invalid, %{public}s: %{public}d, only support {0, 90, 180, 270}",
-        MediaDescriptionKey::MD_KEY_ROTATION_ANGLE.data(), rotation);    //  Invalid rotation
+        MediaDescriptionKey::MD_KEY_ROTATION_ANGLE.data(), rotation); //  Invalid rotation
 
     return AVCS_ERR_OK;
 }
 
-int32_t PostProcessingChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t PostProcessingChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     if (scenario != CodecScenario::CODEC_SCENARIO_DEC_NORMAL) {
         return AVCS_ERR_OK;
@@ -372,20 +376,19 @@ int32_t PostProcessingChecker(CapabilityData &capData, Format &format, CodecScen
     }
     CHECK_AND_RETURN_RET_LOG((colorSpace >= 0) &&    // 0: OH_COLORSAPCE_NONE
                                  (colorSpace <= 31), // 31: OH_COLORSPACE_DISPLAY_BT2020_PQ
-                             AVCS_ERR_INVALID_VAL, "The output color space %{public}d is invaild", colorSpace);
+        AVCS_ERR_INVALID_VAL, "The output color space %{public}d is invaild", colorSpace);
     CHECK_AND_RETURN_RET_LOG(capData.mimeType == CodecMimeType::VIDEO_HEVC && capData.isVendor,
-                             AVCS_ERR_VIDEO_UNSUPPORT_COLOR_SPACE_CONVERSION,
-                             "colorspace conversion is not available for the codec.");
+        AVCS_ERR_VIDEO_UNSUPPORT_COLOR_SPACE_CONVERSION, "colorspace conversion is not available for the codec.");
 
     constexpr int32_t colorSpaceBt709Limited = 8; // see OH_COLORSPACE_BT709_LIMITED in native_buffer.h;
     CHECK_AND_RETURN_RET_LOG(colorSpace == colorSpaceBt709Limited, AVCS_ERR_VIDEO_UNSUPPORT_COLOR_SPACE_CONVERSION,
-                             "The output color space %{public}d is not supported", colorSpace);
+        "The output color space %{public}d is not supported", colorSpace);
     PrintParam(true, MediaDescriptionKey::MD_KEY_VIDEO_DECODER_OUTPUT_COLOR_SPACE, colorSpace);
 
     return AVCS_ERR_OK;
 }
 
-int32_t QPChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t QPChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     (void)capData;
     (void)scenario;
@@ -405,11 +408,11 @@ int32_t QPChecker(CapabilityData &capData, Format &format, CodecScenario scenari
         "Param invalid, QP range: %{public}d-%{public}d", qpMin, qpMax);
     CHECK_AND_RETURN_RET_LOG(qpMax <= MAX_QP && qpMax >= qpMin, AVCS_ERR_INVALID_VAL,
         "Param invalid, QP range: %{public}d-%{public}d", qpMin, qpMax);
-    
+
     return AVCS_ERR_OK;
 }
 
-int32_t TemporalGopSizeChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t TemporalGopSizeChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     (void)capData;
     (void)scenario;
@@ -422,7 +425,7 @@ int32_t TemporalGopSizeChecker(CapabilityData &capData, Format &format, CodecSce
     bool iFrameIntervalExist = format.GetIntValue(Tag::VIDEO_I_FRAME_INTERVAL, iFrameInterval);
     CHECK_AND_RETURN_RET_LOG(!(iFrameIntervalExist && iFrameInterval == 0), AVCS_ERR_INVALID_VAL,
         "Not support all key frame in temporal scalability");
-    
+
     if (!frameRateExist) {
         frameRate = DEFAULT_FRAMERATE;
         format.PutDoubleValue(Tag::VIDEO_FRAME_RATE, DEFAULT_FRAMERATE);
@@ -447,11 +450,11 @@ int32_t TemporalGopSizeChecker(CapabilityData &capData, Format &format, CodecSce
     CHECK_AND_RETURN_RET_LOG(temporalGopSize < gopSize, AVCS_ERR_INVALID_VAL,
         "Param invalid, %{public}s: %{public}d, expect less than gop_size: %{public}d",
         Tag::VIDEO_ENCODER_TEMPORAL_GOP_SIZE, temporalGopSize, gopSize);
-    
+
     return AVCS_ERR_OK;
 }
 
-int32_t TemporalGopReferenceModeChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t TemporalGopReferenceModeChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     (void)capData;
     (void)scenario;
@@ -471,7 +474,7 @@ int32_t TemporalGopReferenceModeChecker(CapabilityData &capData, Format &format,
     return AVCS_ERR_OK;
 }
 
-int32_t UniformlyScaledReferenceChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t UniformlyScaledReferenceChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     (void)capData;
     (void)scenario;
@@ -485,14 +488,14 @@ int32_t UniformlyScaledReferenceChecker(CapabilityData &capData, Format &format,
             return AVCS_ERR_OK;
         }
         CHECK_AND_RETURN_RET_LOG(temporalGopSize == MIN_TEMPORAL_GOPSIZE || temporalGopSize == DEFAULT_TEMPORAL_GOPSIZE,
-                                 AVCS_ERR_INVALID_VAL,
-                                 "Current temporal reference mode param invalid, %{public}s: %{public}d, expect 2 or 4",
-                                 Tag::VIDEO_ENCODER_TEMPORAL_GOP_SIZE, temporalGopSize);
+            AVCS_ERR_INVALID_VAL,
+            "Current temporal reference mode param invalid, %{public}s: %{public}d, expect 2 or 4",
+            Tag::VIDEO_ENCODER_TEMPORAL_GOP_SIZE, temporalGopSize);
     }
     return AVCS_ERR_OK;
 }
 
-int32_t ColorPrimariesChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t ColorPrimariesChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     (void)capData;
     (void)scenario;
@@ -511,7 +514,7 @@ int32_t ColorPrimariesChecker(CapabilityData &capData, Format &format, CodecScen
     return AVCS_ERR_OK;
 }
 
-int32_t TransferCharacteristicsChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t TransferCharacteristicsChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     (void)capData;
     (void)scenario;
@@ -530,7 +533,7 @@ int32_t TransferCharacteristicsChecker(CapabilityData &capData, Format &format, 
     return AVCS_ERR_OK;
 }
 
-int32_t MatrixCoefficientsChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t MatrixCoefficientsChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     (void)capData;
     (void)scenario;
@@ -549,7 +552,7 @@ int32_t MatrixCoefficientsChecker(CapabilityData &capData, Format &format, Codec
     return AVCS_ERR_OK;
 }
 
-int32_t LTRFrameCountChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t LTRFrameCountChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     int32_t ltrFrameCount;
     bool ltrFrameCountExist = format.GetIntValue(Tag::VIDEO_ENCODER_LTR_FRAME_COUNT, ltrFrameCount);
@@ -558,8 +561,8 @@ int32_t LTRFrameCountChecker(CapabilityData &capData, Format &format, CodecScena
     }
     PrintParam(ltrFrameCountExist, Tag::VIDEO_ENCODER_LTR_FRAME_COUNT, ltrFrameCount);
 
-    CHECK_AND_RETURN_RET_LOG(scenario != CodecScenario::CODEC_SCENARIO_ENC_TEMPORAL_SCALABILITY,
-        AVCS_ERR_UNSUPPORT, "Param invalid, not supported to set LTR frame count in temporal scalability scenario");
+    CHECK_AND_RETURN_RET_LOG(scenario != CodecScenario::CODEC_SCENARIO_ENC_TEMPORAL_SCALABILITY, AVCS_ERR_UNSUPPORT,
+        "Param invalid, not supported to set LTR frame count in temporal scalability scenario");
 
     auto ltrCap =
         capData.featuresMap.find(static_cast<int32_t>(AVCapabilityFeature::VIDEO_ENCODER_LONG_TERM_REFERENCE));
@@ -579,7 +582,7 @@ int32_t LTRFrameCountChecker(CapabilityData &capData, Format &format, CodecScena
     return AVCS_ERR_OK;
 }
 
-int32_t ScalingModeChecker(CapabilityData &capData, Format &format, CodecScenario scenario)
+int32_t ScalingModeChecker(CapabilityData& capData, Format& format, CodecScenario scenario)
 {
     (void)capData;
     (void)scenario;
@@ -601,63 +604,62 @@ int32_t ScalingModeChecker(CapabilityData &capData, Format &format, CodecScenari
 
 namespace OHOS {
 namespace MediaAVCodec {
-int32_t CodecParamChecker::CheckConfigureValid(Media::Format &format, const std::string &codecName,
-                                               CodecScenario scenario)
+int32_t CodecParamChecker::CheckConfigureValid(
+    Media::Format& format, const std::string& codecName, CodecScenario scenario)
 {
     AVCODEC_SYNC_TRACE;
     auto capData = CodecAbilitySingleton::GetInstance().GetCapabilityByName(codecName);
-    CHECK_AND_RETURN_RET_LOG(capData != std::nullopt,
-        AVCS_ERR_INVALID_OPERATION, "Get codec capability from codec list failed");
+    CHECK_AND_RETURN_RET_LOG(
+        capData != std::nullopt, AVCS_ERR_INVALID_OPERATION, "Get codec capability from codec list failed");
 
     auto checkers = CONFIGURE_CHECKERS_TABLE.find(scenario);
-    CHECK_AND_RETURN_RET_LOG(checkers != CONFIGURE_CHECKERS_TABLE.end(), AVCS_ERR_UNSUPPORT,
-        "This scenario can not find any checkers");
+    CHECK_AND_RETURN_RET_LOG(
+        checkers != CONFIGURE_CHECKERS_TABLE.end(), AVCS_ERR_UNSUPPORT, "This scenario can not find any checkers");
 
     int32_t result = AVCS_ERR_OK;
-    for (const auto &checker : checkers->second) {
+    for (const auto& checker : checkers->second) {
         auto ret = checker(capData.value(), format, scenario);
         if (ret == AVCS_ERR_CODEC_PARAM_INCORRECT) {
             result = AVCS_ERR_CODEC_PARAM_INCORRECT;
         }
-        CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK || ret == AVCS_ERR_CODEC_PARAM_INCORRECT,
-            ret, "Param check failed");
+        CHECK_AND_RETURN_RET_LOG(
+            ret == AVCS_ERR_OK || ret == AVCS_ERR_CODEC_PARAM_INCORRECT, ret, "Param check failed");
     }
     return result;
 }
 
-int32_t CodecParamChecker::CheckParameterValid(const Media::Format &format, Media::Format &oldFormat,
-                                               const std::string &codecName, CodecScenario scenario)
+int32_t CodecParamChecker::CheckParameterValid(
+    const Media::Format& format, Media::Format& oldFormat, const std::string& codecName, CodecScenario scenario)
 {
     AVCODEC_SYNC_TRACE;
     auto capData = CodecAbilitySingleton::GetInstance().GetCapabilityByName(codecName);
-    CHECK_AND_RETURN_RET_LOG(capData != std::nullopt,
-        AVCS_ERR_INVALID_OPERATION, "Get codec capability from codec list failed");
+    CHECK_AND_RETURN_RET_LOG(
+        capData != std::nullopt, AVCS_ERR_INVALID_OPERATION, "Get codec capability from codec list failed");
 
     auto checkers = PARAMETER_CHECKERS_TABLE.find(scenario);
-    CHECK_AND_RETURN_RET_LOG(checkers != PARAMETER_CHECKERS_TABLE.end(), AVCS_ERR_UNSUPPORT,
-        "This scenario can not find any checkers");
+    CHECK_AND_RETURN_RET_LOG(
+        checkers != PARAMETER_CHECKERS_TABLE.end(), AVCS_ERR_UNSUPPORT, "This scenario can not find any checkers");
 
     MergeFormat(format, oldFormat);
 
-    for (const auto &checker : checkers->second) {
+    for (const auto& checker : checkers->second) {
         auto ret = checker(capData.value(), oldFormat, scenario);
         CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, ret, "Param check failed");
     }
     return AVCS_ERR_OK;
 }
 
-std::optional<CodecScenario> CodecParamChecker::CheckCodecScenario(const Media::Format &format, AVCodecType codecType,
-                                                                   const std::string &codecName)
+std::optional<CodecScenario> CodecParamChecker::CheckCodecScenario(
+    const Media::Format& format, AVCodecType codecType, const std::string& codecName)
 {
     auto capData = CodecAbilitySingleton::GetInstance().GetCapabilityByName(codecName);
-    CHECK_AND_RETURN_RET_LOG(capData != std::nullopt,
-        std::nullopt, "Get codec capability from codec list failed");
+    CHECK_AND_RETURN_RET_LOG(capData != std::nullopt, std::nullopt, "Get codec capability from codec list failed");
 
     CodecScenario scenario = CodecScenario::CODEC_SCENARIO_DEC_NORMAL;
     if (codecType == AVCODEC_TYPE_VIDEO_ENCODER) {
         scenario = CodecScenario::CODEC_SCENARIO_ENC_NORMAL;
     }
-    
+
     for (const auto& checker : VIDEO_SCENARIO_CHECKER_LIST) {
         auto ret = checker(capData.value(), format, codecType);
         if (ret == std::nullopt) {
@@ -671,7 +673,7 @@ std::optional<CodecScenario> CodecParamChecker::CheckCodecScenario(const Media::
     return scenario;
 }
 
-void CodecParamChecker::MergeFormat(const Media::Format &format, Media::Format &oldFormat)
+void CodecParamChecker::MergeFormat(const Media::Format& format, Media::Format& oldFormat)
 {
     for (const auto& key : FORMAT_MERGE_LIST) {
         if (!format.ContainKey(key)) {

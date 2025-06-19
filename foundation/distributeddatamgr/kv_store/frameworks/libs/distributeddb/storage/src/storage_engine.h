@@ -47,9 +47,9 @@ public:
 
     virtual int ReInit();
 
-    StorageExecutor *FindExecutor(bool writable, OperatePerm perm, int &errCode, int waitTime = MAX_WAIT_TIME);
+    StorageExecutor* FindExecutor(bool writable, OperatePerm perm, int& errCode, int waitTime = MAX_WAIT_TIME);
 
-    void Recycle(StorageExecutor *&handle);
+    void Recycle(StorageExecutor*& handle);
 
     virtual bool IsEngineCorrupted() const;
 
@@ -63,7 +63,7 @@ public:
 
     virtual bool IsNeedTobeReleased() const;
 
-    virtual const std::string &GetIdentifier() const;
+    virtual const std::string& GetIdentifier() const;
 
     EngineState GetEngineState() const;
 
@@ -71,13 +71,13 @@ public:
 
     virtual int ExecuteMigrate();
 
-    virtual void SetNotifiedCallback(const std::function<void(int, KvDBCommitNotifyFilterAbleData *)> &callback);
+    virtual void SetNotifiedCallback(const std::function<void(int, KvDBCommitNotifyFilterAbleData*)>& callback);
 
     void SetConnectionFlag(bool isExisted);
 
     bool IsExistConnection() const;
 
-    virtual int CheckEngineOption(const KvDBProperties &kvdbOption) const;
+    virtual int CheckEngineOption(const KvDBProperties& kvdbOption) const;
 
     virtual bool IsMigrating() const;
 
@@ -87,16 +87,16 @@ public:
     virtual uint64_t GetCacheRecordVersion() const;
     virtual uint64_t GetAndIncreaseCacheRecordVersion();
 
-    virtual void SetSchemaChangedCallback(const std::function<int(void)> &callback);
+    virtual void SetSchemaChangedCallback(const std::function<int(void)>& callback);
 
 protected:
-    virtual int CreateNewExecutor(bool isWrite, StorageExecutor *&handle) = 0;
+    virtual int CreateNewExecutor(bool isWrite, StorageExecutor*& handle) = 0;
 
     void CloseExecutor();
 
-    virtual void AddStorageExecutor(StorageExecutor *handle);
+    virtual void AddStorageExecutor(StorageExecutor* handle);
 
-    static bool CheckEngineAttr(const StorageEngineAttr &poolSize);
+    static bool CheckEngineAttr(const StorageEngineAttr& poolSize);
 
     int InitReadWriteExecutors();
 
@@ -111,7 +111,7 @@ protected:
     mutable std::shared_mutex notifyMutex_;
 
     // Callback function for commit notify.
-    std::function<void(int, KvDBCommitNotifyFilterAbleData *)> commitNotifyFunc_;
+    std::function<void(int, KvDBCommitNotifyFilterAbleData*)> commitNotifyFunc_;
 
     // Mutex for schemaChangedFunc_.
     mutable std::shared_mutex schemaChangedMutex_;
@@ -122,11 +122,11 @@ protected:
     bool isSchemaChanged_;
 
 private:
-    StorageExecutor *FetchStorageExecutor(bool isWrite, std::list<StorageExecutor *> &idleList,
-        std::list<StorageExecutor *> &usingList, int &errCode);
+    StorageExecutor* FetchStorageExecutor(
+        bool isWrite, std::list<StorageExecutor*>& idleList, std::list<StorageExecutor*>& usingList, int& errCode);
 
-    StorageExecutor *FindWriteExecutor(OperatePerm perm, int &errCode, int waitTime);
-    StorageExecutor *FindReadExecutor(OperatePerm perm, int &errCode, int waitTime);
+    StorageExecutor* FindWriteExecutor(OperatePerm perm, int& errCode, int waitTime);
+    StorageExecutor* FindReadExecutor(OperatePerm perm, int& errCode, int waitTime);
 
     virtual void ClearCorruptedFlag();
 
@@ -144,10 +144,10 @@ private:
     std::mutex writeMutex_;
     std::condition_variable writeCondition_;
     std::condition_variable readCondition_;
-    std::list<StorageExecutor *> writeUsingList_;
-    std::list<StorageExecutor *> writeIdleList_;
-    std::list<StorageExecutor *> readUsingList_;
-    std::list<StorageExecutor *> readIdleList_;
+    std::list<StorageExecutor*> writeUsingList_;
+    std::list<StorageExecutor*> writeIdleList_;
+    std::list<StorageExecutor*> readUsingList_;
+    std::list<StorageExecutor*> readIdleList_;
     std::atomic<bool> isExistConnection_;
 
     std::mutex idleMutex_;

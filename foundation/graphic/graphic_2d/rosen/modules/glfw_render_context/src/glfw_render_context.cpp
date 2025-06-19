@@ -48,7 +48,7 @@ int GlfwRenderContext::Init()
     return flag;
 }
 
-void GlfwRenderContext::InitFrom(void *glfwWindow)
+void GlfwRenderContext::InitFrom(void* glfwWindow)
 {
     if (glfwWindow == nullptr) {
         ::OHOS::HiviewDFX::HiLog::Error(LABEL, "InitFrom glfwWindow is nullptr");
@@ -60,7 +60,7 @@ void GlfwRenderContext::InitFrom(void *glfwWindow)
 
     // to be done: replace this with normal way, a no flutter way.
     // from third_party/flutter/engine/flutter/shell/platform/glfw/flutter_glfw.cc +39
-    window_ = *reinterpret_cast<GLFWwindow **>(glfwWindow);
+    window_ = *reinterpret_cast<GLFWwindow**>(glfwWindow);
 
     glfwSetCharCallback(window_, nullptr);
     glfwSetCursorEnterCallback(window_, nullptr);
@@ -142,7 +142,7 @@ void GlfwRenderContext::PollEvents()
     glfwPollEvents();
 }
 
-void GlfwRenderContext::GetWindowSize(int32_t &width, int32_t &height)
+void GlfwRenderContext::GetWindowSize(int32_t& width, int32_t& height)
 {
     glfwGetWindowSize(window_, &width, &height);
 }
@@ -154,7 +154,7 @@ void GlfwRenderContext::SetWindowSize(int32_t width, int32_t height)
     glfwSetWindowSize(window_, width, height);
 }
 
-void GlfwRenderContext::SetWindowTitle(const std::string &title)
+void GlfwRenderContext::SetWindowTitle(const std::string& title)
 {
     glfwSetWindowTitle(window_, title.c_str());
 }
@@ -164,7 +164,7 @@ std::string GlfwRenderContext::GetClipboardData()
     return glfwGetClipboardString(window_);
 }
 
-void GlfwRenderContext::SetClipboardData(const std::string &data)
+void GlfwRenderContext::SetClipboardData(const std::string& data)
 {
     glfwSetClipboardString(window_, data.c_str());
 }
@@ -179,73 +179,73 @@ void GlfwRenderContext::SwapBuffers()
     glfwSwapBuffers(window_);
 }
 
-void GlfwRenderContext::OnMouseButton(const OnMouseButtonFunc &onMouseBotton)
+void GlfwRenderContext::OnMouseButton(const OnMouseButtonFunc& onMouseBotton)
 {
     onMouseBotton_ = onMouseBotton;
     glfwSetMouseButtonCallback(window_, GlfwRenderContext::OnMouseButton);
 }
 
-void GlfwRenderContext::OnCursorPos(const OnCursorPosFunc &onCursorPos)
+void GlfwRenderContext::OnCursorPos(const OnCursorPosFunc& onCursorPos)
 {
     onCursorPos_ = onCursorPos;
     glfwSetCursorPosCallback(window_, GlfwRenderContext::OnCursorPos);
 }
 
-void GlfwRenderContext::OnKey(const OnKeyFunc &onKey)
+void GlfwRenderContext::OnKey(const OnKeyFunc& onKey)
 {
     onKey_ = onKey;
     glfwSetKeyCallback(window_, GlfwRenderContext::OnKey);
 }
 
-void GlfwRenderContext::OnChar(const OnCharFunc &onChar)
+void GlfwRenderContext::OnChar(const OnCharFunc& onChar)
 {
     onChar_ = onChar;
     glfwSetCharCallback(window_, GlfwRenderContext::OnChar);
 }
 
-void GlfwRenderContext::OnSizeChanged(const OnSizeChangedFunc &onSizeChanged)
+void GlfwRenderContext::OnSizeChanged(const OnSizeChangedFunc& onSizeChanged)
 {
     onSizeChanged_ = onSizeChanged;
     glfwSetWindowSizeCallback(window_, GlfwRenderContext::OnSizeChanged);
 }
 
-void GlfwRenderContext::OnMouseButton(GLFWwindow *window, int button, int action, int mods)
+void GlfwRenderContext::OnMouseButton(GLFWwindow* window, int button, int action, int mods)
 {
-    const auto &that = reinterpret_cast<GlfwRenderContext *>(glfwGetWindowUserPointer(window));
+    const auto& that = reinterpret_cast<GlfwRenderContext*>(glfwGetWindowUserPointer(window));
     if (that->onMouseBotton_) {
         that->onMouseBotton_(button, action == GLFW_PRESS, mods);
     }
 }
 
-void GlfwRenderContext::OnCursorPos(GLFWwindow *window, double x, double y)
+void GlfwRenderContext::OnCursorPos(GLFWwindow* window, double x, double y)
 {
-    const auto &that = reinterpret_cast<GlfwRenderContext *>(glfwGetWindowUserPointer(window));
+    const auto& that = reinterpret_cast<GlfwRenderContext*>(glfwGetWindowUserPointer(window));
     if (that->onCursorPos_) {
         that->onCursorPos_(x, y);
     }
 }
 
-void GlfwRenderContext::OnKey(GLFWwindow *window, int key, int scancode, int action, int mods)
+void GlfwRenderContext::OnKey(GLFWwindow* window, int key, int scancode, int action, int mods)
 {
-    const auto &that = reinterpret_cast<GlfwRenderContext *>(glfwGetWindowUserPointer(window));
+    const auto& that = reinterpret_cast<GlfwRenderContext*>(glfwGetWindowUserPointer(window));
     if (that->onKey_) {
         that->onKey_(key, scancode, action, mods);
     }
 }
 
-void GlfwRenderContext::OnChar(GLFWwindow *window, unsigned int codepoint)
+void GlfwRenderContext::OnChar(GLFWwindow* window, unsigned int codepoint)
 {
-    const auto &that = reinterpret_cast<GlfwRenderContext *>(glfwGetWindowUserPointer(window));
+    const auto& that = reinterpret_cast<GlfwRenderContext*>(glfwGetWindowUserPointer(window));
     if (that->onChar_) {
         that->onChar_(codepoint);
     }
 }
 
-void GlfwRenderContext::OnSizeChanged(GLFWwindow *window, int32_t width, int32_t height)
+void GlfwRenderContext::OnSizeChanged(GLFWwindow* window, int32_t width, int32_t height)
 {
     ::OHOS::HiviewDFX::HiLog::Info(LABEL, "OnSizeChanged %{public}d %{public}d", width, height);
 
-    const auto &that = reinterpret_cast<GlfwRenderContext *>(glfwGetWindowUserPointer(window));
+    const auto& that = reinterpret_cast<GlfwRenderContext*>(glfwGetWindowUserPointer(window));
     if (that->width_ != width || that->height_ != height) {
         glfwSetWindowSize(window, that->width_, that->height_);
     }

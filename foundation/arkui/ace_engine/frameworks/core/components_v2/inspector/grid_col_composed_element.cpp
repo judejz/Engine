@@ -55,14 +55,10 @@ const std::unordered_map<std::string, std::function<std::string(const GridColCom
 void GridColComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("span: ").append(GetGridColSpan()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("offset: ").append(GetGridColOffset()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("gridColOffset: ").append(GetGridColOffset()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("order: ").append(GetGridColOrder()));
+    DumpLog::GetInstance().AddDesc(std::string("span: ").append(GetGridColSpan()));
+    DumpLog::GetInstance().AddDesc(std::string("offset: ").append(GetGridColOffset()));
+    DumpLog::GetInstance().AddDesc(std::string("gridColOffset: ").append(GetGridColOffset()));
+    DumpLog::GetInstance().AddDesc(std::string("order: ").append(GetGridColOrder()));
 }
 
 std::unique_ptr<JsonValue> GridColComposedElement::ToJsonObject() const

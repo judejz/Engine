@@ -63,4 +63,4 @@ void RSTestUtil::InitRenderNodeGC()
     renderNodeGC.nodeBucket_ = std::queue<std::vector<RSRenderNode*>>();
     renderNodeGC.drawableBucket_ = std::queue<std::vector<DrawableV2::RSRenderNodeDrawableAdapter*>>();
 }
-}
+} // namespace OHOS::Rosen

@@ -41,8 +41,8 @@ std::shared_ptr<RdbStore> RdbDeleteTest::store = nullptr;
 
 class DeleteTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -51,12 +51,12 @@ std::string const DeleteTestOpenCallback::CREATE_TABLE_TEST =
                                                                   "name TEXT NOT NULL, age INTEGER, salary "
                                                                   "REAL, blobType BLOB)");
 
-int DeleteTestOpenCallback::OnCreate(RdbStore &store)
+int DeleteTestOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int DeleteTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int DeleteTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -80,9 +80,7 @@ void RdbDeleteTest::SetUp(void)
     store->ExecuteSql("DELETE FROM test");
 }
 
-void RdbDeleteTest::TearDown(void)
-{
-}
+void RdbDeleteTest::TearDown(void) {}
 
 /**
  * @tc.name: RdbStore_Delete_001
@@ -91,7 +89,7 @@ void RdbDeleteTest::TearDown(void)
  */
 HWTEST_F(RdbDeleteTest, RdbStore_Delete_001, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbDeleteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbDeleteTest::store;
 
     int64_t id;
     int deletedRows;
@@ -113,14 +111,14 @@ HWTEST_F(RdbDeleteTest, RdbStore_Delete_001, TestSize.Level1)
     EXPECT_EQ(1, deletedRows);
 
     std::shared_ptr<ResultSet> resultSet =
-        store->QuerySql("SELECT * FROM test WHERE id = ?", std::vector<std::string>{ "1" });
+        store->QuerySql("SELECT * FROM test WHERE id = ?", std::vector<std::string> { "1" });
     EXPECT_NE(resultSet, nullptr);
     ret = resultSet->GoToNextRow();
     EXPECT_EQ(ret, E_ROW_OUT_RANGE);
     ret = resultSet->Close();
     EXPECT_EQ(ret, E_OK);
 
-    resultSet = store->QuerySql("SELECT * FROM test WHERE id = ?", std::vector<std::string>{ "2" });
+    resultSet = store->QuerySql("SELECT * FROM test WHERE id = ?", std::vector<std::string> { "2" });
     EXPECT_NE(resultSet, nullptr);
     ret = resultSet->GoToFirstRow();
     EXPECT_EQ(ret, E_OK);
@@ -146,7 +144,7 @@ HWTEST_F(RdbDeleteTest, RdbStore_Delete_001, TestSize.Level1)
  */
 HWTEST_F(RdbDeleteTest, RdbStore_Delete_002, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbDeleteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbDeleteTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -156,7 +154,7 @@ HWTEST_F(RdbDeleteTest, RdbStore_Delete_002, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
@@ -166,7 +164,7 @@ HWTEST_F(RdbDeleteTest, RdbStore_Delete_002, TestSize.Level1)
     values.PutString("name", std::string("lisi"));
     values.PutInt("age", 19);
     values.PutDouble("salary", 200.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 4, 5, 6 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 4, 5, 6 });
     ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(2, id);
@@ -176,7 +174,7 @@ HWTEST_F(RdbDeleteTest, RdbStore_Delete_002, TestSize.Level1)
     values.PutString("name", std::string("wangyjing"));
     values.PutInt("age", 20);
     values.PutDouble("salary", 300.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 7, 8, 9 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 7, 8, 9 });
     ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(3, id);
@@ -200,7 +198,7 @@ HWTEST_F(RdbDeleteTest, RdbStore_Delete_002, TestSize.Level1)
  */
 HWTEST_F(RdbDeleteTest, RdbStore_Delete_003, TestSize.Level1)
 {
-    std::shared_ptr<RdbStore> &store = RdbDeleteTest::store;
+    std::shared_ptr<RdbStore>& store = RdbDeleteTest::store;
 
     int64_t id;
     ValuesBucket values;
@@ -210,18 +208,18 @@ HWTEST_F(RdbDeleteTest, RdbStore_Delete_003, TestSize.Level1)
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", 18);
     values.PutDouble("salary", 100.5);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int ret = store->Insert(id, "test", values);
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, id);
 
-    ret = store->Delete(deletedRows, "", "id = ?", std::vector<std::string>{ "1" });
+    ret = store->Delete(deletedRows, "", "id = ?", std::vector<std::string> { "1" });
     EXPECT_EQ(ret, E_EMPTY_TABLE_NAME);
 
-    ret = store->Delete(deletedRows, "wrongTable", "id = ?", std::vector<std::string>{ "1" });
+    ret = store->Delete(deletedRows, "wrongTable", "id = ?", std::vector<std::string> { "1" });
     EXPECT_EQ(ret, E_SQLITE_ERROR);
 
-    ret = store->Delete(deletedRows, "test", "wrong sql id = ?", std::vector<std::string>{ "1" });
+    ret = store->Delete(deletedRows, "test", "wrong sql id = ?", std::vector<std::string> { "1" });
     EXPECT_EQ(ret, E_SQLITE_ERROR);
 
     ret = store->Delete(deletedRows, "test", "id = 1", std::vector<std::string>());

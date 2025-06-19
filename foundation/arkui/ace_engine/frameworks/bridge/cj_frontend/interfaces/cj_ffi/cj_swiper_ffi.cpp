@@ -117,8 +117,7 @@ void FfiOHOSAceFrameworkSwiperSetIndicatorStyle(CJIndicatorStyle value)
     Dimension rightValue(value.right, static_cast<DimensionUnit>(value.rightUnit));
     Dimension bottomValue(value.bottom, static_cast<DimensionUnit>(value.bottomUnit));
     Dimension sizeValue(value.size, static_cast<DimensionUnit>(value.sizeUnit));
-    SwiperParameters swiperParameters {
-        .dimLeft = leftValue,
+    SwiperParameters swiperParameters { .dimLeft = leftValue,
         .dimTop = topValue,
         .dimRight = rightValue,
         .dimBottom = bottomValue,

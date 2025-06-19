@@ -46,9 +46,7 @@ void AssetFontManagerTest::SetUpTestCase()
     }
 }
 
-void AssetFontManagerTest::TearDownTestCase()
-{
-}
+void AssetFontManagerTest::TearDownTestCase() {}
 
 /*
  * @tc.name: AssetFontManagerTest001

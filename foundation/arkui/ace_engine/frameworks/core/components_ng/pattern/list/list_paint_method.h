@@ -43,8 +43,7 @@ class ACE_EXPORT ListPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(ListPaintMethod, NodePaintMethod)
 public:
     using PositionMap = ListLayoutAlgorithm::PositionMap;
-    ListPaintMethod(
-        const V2::ItemDivider& divider, bool vertical, int32_t lanes, float space)
+    ListPaintMethod(const V2::ItemDivider& divider, bool vertical, int32_t lanes, float space)
         : divider_(divider), vertical_(vertical), lanes_(lanes), space_(space)
     {}
     ~ListPaintMethod() override = default;

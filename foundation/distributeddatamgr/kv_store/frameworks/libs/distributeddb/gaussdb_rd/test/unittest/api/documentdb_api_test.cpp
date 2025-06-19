@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include <gtest/gtest.h>
 
@@ -58,7 +58,7 @@ void DocumentDBApiTest::TearDown(void)
 HWTEST_F(DocumentDBApiTest, OpenDBTest001, TestSize.Level0)
 {
     std::string path = "./document.db";
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     int status = GRD_DBOpen(path.c_str(), nullptr, GRD_DB_OPEN_CREATE, &db);
     EXPECT_EQ(status, GRD_OK);
     EXPECT_NE(db, nullptr);
@@ -87,7 +87,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBTest002, TestSize.Level0)
     int status = GRD_DBOpen(path.c_str(), nullptr, GRD_DB_OPEN_CREATE, nullptr);
     EXPECT_EQ(status, GRD_INVALID_ARGS);
 
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     status = GRD_DBOpen(path.c_str(), nullptr, GRD_DB_OPEN_CREATE, &db);
     EXPECT_EQ(status, GRD_OK);
     EXPECT_NE(db, nullptr);
@@ -105,13 +105,13 @@ HWTEST_F(DocumentDBApiTest, OpenDBTest002, TestSize.Level0)
 HWTEST_F(DocumentDBApiTest, OpenDBTest003, TestSize.Level0)
 {
     std::string path = "./document.db";
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     int status = GRD_DBOpen(path.c_str(), nullptr, GRD_DB_OPEN_CREATE, &db);
     EXPECT_EQ(status, GRD_OK);
     EXPECT_NE(db, nullptr);
     GLOGD("Open DB test 003: status: %d", status);
 
-    GRD_DB *db1 = nullptr;
+    GRD_DB* db1 = nullptr;
     status = GRD_DBOpen(path.c_str(), nullptr, GRD_DB_OPEN_CREATE, &db1);
     EXPECT_EQ(status, GRD_OK);
     EXPECT_NE(db1, nullptr);
@@ -133,11 +133,11 @@ HWTEST_F(DocumentDBApiTest, OpenDBTest003, TestSize.Level0)
 HWTEST_F(DocumentDBApiTest, OpenDBTest004, TestSize.Level0)
 {
     std::string path = "./test.txt";
-    FILE *fp;
+    FILE* fp;
     fp = fopen("./test.txt", "w");
     fwrite("hello", 5, 5, fp);
     fclose(fp);
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     int status = GRD_DBOpen(path.c_str(), nullptr, GRD_DB_OPEN_ONLY, &db);
     EXPECT_EQ(status, GRD_INVALID_FILE_FORMAT);
 
@@ -153,8 +153,8 @@ HWTEST_F(DocumentDBApiTest, OpenDBTest004, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBPathTest001, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
-    std::vector<const char *> invalidPath = { nullptr, "" };
+    GRD_DB* db = nullptr;
+    std::vector<const char*> invalidPath = { nullptr, "" };
     for (auto path : invalidPath) {
         GLOGD("OpenDBPathTest001: open db with path: %s", path);
         int status = GRD_DBOpen(path, nullptr, GRD_DB_OPEN_CREATE, &db);
@@ -171,7 +171,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBPathTest001, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBPathTest002, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string pathNoPerm = "/root/document.db";
     int status = GRD_DBOpen(pathNoPerm.c_str(), nullptr, GRD_DB_OPEN_CREATE, &db);
     EXPECT_EQ(status, GRD_FAILED_FILE_OPERATION);
@@ -186,7 +186,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBPathTest002, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBConfigTest001, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
     const int MAX_JSON_LEN = 1024 * 1024;
     std::string configStr = std::string(MAX_JSON_LEN, 'a');
@@ -203,7 +203,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigTest001, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBConfigTest002, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
     int status = GRD_DBOpen(path.c_str(), "{aa}", GRD_DB_OPEN_CREATE, &db);
     EXPECT_EQ(status, GRD_INVALID_FORMAT);
@@ -218,7 +218,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigTest002, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBConfigTest003, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
     int status = GRD_DBOpen(path.c_str(), R""({"notSupport":123})"", GRD_DB_OPEN_CREATE, &db);
     EXPECT_EQ(status, GRD_INVALID_ARGS);
@@ -236,8 +236,8 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigTest004, TestSize.Level0)
 {
     /**
      * @tc.steps:step1. input the value's length of configStr is 1024 k(not contained '\0')
-    */
-    GRD_DB *db = nullptr;
+     */
+    GRD_DB* db = nullptr;
     std::string part1 = "{ \"pageSize\": \" ";
     std::string part2 = "\" }";
     std::string path = "./document.db";
@@ -247,7 +247,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigTest004, TestSize.Level0)
     EXPECT_EQ(ret, GRD_OVER_LIMIT);
     /**
      * @tc.steps:step2. input the value's length of configStr is 1024 k(contained '\0')
-    */
+     */
     std::string val2 = string(MAX_DB_CONFIG_LEN - part1.size() - part2.size() - 1, 'k');
     std::string configStr2 = part1 + val2 + part2 + "\0";
     ret = GRD_DBOpen(path.c_str(), configStr2.c_str(), GRD_DB_OPEN_CREATE, &db);
@@ -266,18 +266,18 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigTest005, TestSize.Level0)
     /**
      * @tc.steps:step1. call GRD_DBOPEN to create a db with connection1.
      * @tc.expected:step1. GRD_OK.
-    */
-    const char *configStr = R"({"pageSize":64, "bufferPoolSize": 4096})";
-    GRD_DB *db1 = nullptr;
+     */
+    const char* configStr = R"({"pageSize":64, "bufferPoolSize": 4096})";
+    GRD_DB* db1 = nullptr;
     std::string path = "./document.db";
     int result = GRD_DBOpen(path.c_str(), configStr, GRD_DB_OPEN_CREATE, &db1);
     ASSERT_EQ(result, GRD_OK);
     /**
      * @tc.steps:step2. connection2 call GRD_DBOpen to open the db with the different configStr.
      * @tc.expected:step2. return GRD_CONFIG_OPTION_MISMATCH.
-    */
-    const char *configStr_2 = R"({"pageSize":4})";
-    GRD_DB *db2 = nullptr;
+     */
+    const char* configStr_2 = R"({"pageSize":4})";
+    GRD_DB* db2 = nullptr;
     result = GRD_DBOpen(path.c_str(), configStr_2, GRD_DB_OPEN_ONLY, &db2);
     ASSERT_EQ(result, GRD_INVALID_ARGS);
 
@@ -292,7 +292,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigTest005, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBConfigMaxConnNumTest001, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
 
     std::vector<std::string> configList = {
@@ -304,7 +304,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigMaxConnNumTest001, TestSize.Level0)
         R""({"maxConnNum":{"value":17}})"",
         R""({"maxConnNum":[16, 17, 18]})"",
     };
-    for (const auto &config : configList) {
+    for (const auto& config : configList) {
         GLOGD("OpenDBConfigMaxConnNumTest001: test with config:%s", config.c_str());
         int status = GRD_DBOpen(path.c_str(), config.c_str(), GRD_DB_OPEN_CREATE, &db);
         ASSERT_EQ(status, GRD_INVALID_ARGS);
@@ -320,7 +320,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigMaxConnNumTest001, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBConfigMaxConnNumTest002, TestSize.Level1)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
 
     for (int i = 16; i <= 1024; i++) {
@@ -346,14 +346,14 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigMaxConnNumTest002, TestSize.Level1)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBConfigMaxConnNumTest003, TestSize.Level1)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
 
     std::string config = R""({"maxConnNum":16})"";
     int status = GRD_DBOpen(path.c_str(), config.c_str(), GRD_DB_OPEN_CREATE, &db);
     EXPECT_EQ(status, GRD_OK);
 
-    GRD_DB *db1 = nullptr;
+    GRD_DB* db1 = nullptr;
     config = R""({"maxConnNum":17})"";
     status = GRD_DBOpen(path.c_str(), config.c_str(), GRD_DB_OPEN_CREATE, &db1);
     EXPECT_EQ(status, GRD_INVALID_ARGS);
@@ -378,22 +378,22 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigMaxConnNumTest004, TestSize.Level1)
     int maxCnt = 16;
     std::string config = "{\"maxConnNum\":" + std::to_string(maxCnt) + "}";
 
-    std::vector<GRD_DB *> dbList;
+    std::vector<GRD_DB*> dbList;
     while (maxCnt--) {
-        GRD_DB *db = nullptr;
+        GRD_DB* db = nullptr;
         int status = GRD_DBOpen(path.c_str(), config.c_str(), GRD_DB_OPEN_CREATE, &db);
         EXPECT_EQ(status, GRD_OK);
         EXPECT_NE(db, nullptr);
         dbList.push_back(db);
     }
 
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     int status = GRD_DBOpen(path.c_str(), config.c_str(), GRD_DB_OPEN_CREATE, &db);
     EXPECT_EQ(status, GRD_OK);
     EXPECT_NE(db, nullptr);
     dbList.push_back(db);
 
-    for (auto *it : dbList) {
+    for (auto* it : dbList) {
         status = GRD_DBClose(it, GRD_DB_CLOSE);
         EXPECT_EQ(status, GRD_OK);
     }
@@ -410,7 +410,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigMaxConnNumTest004, TestSize.Level1)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBConfigPageSizeTest001, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
 
     std::vector<std::string> configList = {
@@ -422,7 +422,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigPageSizeTest001, TestSize.Level0)
         R""({"pageSize":{"value":8}})"",
         R""({"pageSize":[16, 32, 64]})"",
     };
-    for (const auto &config : configList) {
+    for (const auto& config : configList) {
         GLOGD("OpenDBConfigPageSizeTest001: test with config:%s", config.c_str());
         int status = GRD_DBOpen(path.c_str(), config.c_str(), 0, &db);
         EXPECT_EQ(status, GRD_INVALID_ARGS);
@@ -430,16 +430,16 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigPageSizeTest001, TestSize.Level0)
 }
 
 namespace {
-int GetDBPageSize(const std::string &path)
+int GetDBPageSize(const std::string& path)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     int ret = RDSQLiteUtils::CreateDataBase(path, 0, db);
     EXPECT_EQ(ret, E_OK);
     if (db == nullptr) {
         return 0;
     }
     int pageSize = 0;
-    RDSQLiteUtils::ExecSql(db, "PRAGMA page_size;", nullptr, [&pageSize](sqlite3_stmt *stmt, bool &isMatchOneData) {
+    RDSQLiteUtils::ExecSql(db, "PRAGMA page_size;", nullptr, [&pageSize](sqlite3_stmt* stmt, bool& isMatchOneData) {
         pageSize = sqlite3_column_int(stmt, 0);
         return E_OK;
     });
@@ -458,7 +458,7 @@ int GetDBPageSize(const std::string &path)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBConfigPageSizeTest002, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
 
     for (int size : { 4, 8, 16, 32, 64 }) {
@@ -484,7 +484,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigPageSizeTest002, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBConfigPageSizeTest003, TestSize.Level1)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
 
     std::string config = R""({"pageSize":4})"";
@@ -511,7 +511,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigPageSizeTest003, TestSize.Level1)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBConfigRedoFlushTest001, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
 
     for (int flush : { 0, 1 }) {
@@ -536,7 +536,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigRedoFlushTest001, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBConfigRedoFlushTest002, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
 
     std::string config = R""({"redoFlushByTrx":3})"";
@@ -553,7 +553,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigRedoFlushTest002, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBConfigBufferPoolTest001, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
 
     int status = GRD_DBOpen(path.c_str(), R""({"pageSize":64, "bufferPoolSize":4096})"", GRD_DB_OPEN_CREATE, &db);
@@ -579,7 +579,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigBufferPoolTest001, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBConfigPubBuffTest001, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
 
     int status = GRD_DBOpen(path.c_str(), R""({"pageSize":64, "redopubbufsize":4033})"", GRD_DB_OPEN_CREATE, &db);
@@ -605,7 +605,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigPubBuffTest001, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBConfigShareModeTest001, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
 
     int status = GRD_DBOpen(path.c_str(), R""({"sharedmodeenable":0})"", GRD_DB_OPEN_CREATE, &db);
@@ -625,7 +625,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBConfigShareModeTest001, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBFlagTest001, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
     std::vector<unsigned int> invaldFlag = { GRD_DB_OPEN_CHECK_FOR_ABNORMAL | GRD_DB_OPEN_CHECK,
         GRD_DB_OPEN_CREATE | GRD_DB_OPEN_CHECK_FOR_ABNORMAL | GRD_DB_OPEN_CHECK, 0x08, 0xffff, UINT32_MAX };
@@ -645,7 +645,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBFlagTest001, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, OpenDBFlagTest002, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
     int status = GRD_DBOpen(path.c_str(), "", GRD_DB_OPEN_ONLY, &db);
     EXPECT_EQ(status, GRD_INVALID_ARGS);
@@ -690,7 +690,7 @@ HWTEST_F(DocumentDBApiTest, OpenDBFlagTest002, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, CloseDBTest001, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     int status = GRD_DBClose(db, GRD_DB_CLOSE);
     EXPECT_EQ(status, GRD_INVALID_ARGS);
 
@@ -708,7 +708,7 @@ HWTEST_F(DocumentDBApiTest, CloseDBTest001, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, CloseDBFlagTest001, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
     int status = GRD_DBOpen(path.c_str(), "", GRD_DB_OPEN_CREATE, &db);
     EXPECT_EQ(status, GRD_OK);
@@ -730,7 +730,7 @@ HWTEST_F(DocumentDBApiTest, CloseDBFlagTest001, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, CloseDBFlagTest002, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
     int status = GRD_DBOpen(path.c_str(), "", GRD_DB_OPEN_CREATE, &db);
     EXPECT_EQ(status, GRD_OK);
@@ -752,7 +752,7 @@ HWTEST_F(DocumentDBApiTest, CloseDBFlagTest002, TestSize.Level0)
  */
 HWTEST_F(DocumentDBApiTest, CloseDBFlagTest003, TestSize.Level0)
 {
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
     int status = GRD_DBOpen(path.c_str(), "", GRD_DB_OPEN_CREATE, &db);
     EXPECT_EQ(status, GRD_OK);
@@ -784,7 +784,7 @@ HWTEST_F(DocumentDBApiTest, FlushDBTest001, TestSize.Level0)
     EXPECT_EQ(GRD_Flush(nullptr, GRD_DB_FLUSH_ASYNC), GRD_INVALID_ARGS);
     EXPECT_EQ(GRD_Flush(nullptr, GRD_DB_FLUSH_SYNC), GRD_INVALID_ARGS);
 
-    GRD_DB *db = nullptr;
+    GRD_DB* db = nullptr;
     std::string path = "./document.db";
     int status = GRD_DBOpen(path.c_str(), "", GRD_DB_OPEN_CREATE, &db);
     EXPECT_EQ(status, GRD_OK);

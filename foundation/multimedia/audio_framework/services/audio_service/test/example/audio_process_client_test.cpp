@@ -39,72 +39,72 @@ using namespace std;
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    static constexpr long WAV_HEADER_SIZE = 42;
-    static constexpr int64_t SECOND_TO_NANOSECOND = 1000000000;
-    static constexpr int64_t MIC_SLEEP_TIME_US = 2000000000;
-    constexpr int32_t SAMPLE_FORMAT_U8 = 8;
-    constexpr int32_t SAMPLE_FORMAT_S16LE = 16;
-    constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
-    constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
-    enum OperationCode : int32_t {
-        INVALID_OPERATION = -1,
-        INIT_LOCAL_SPK_PROCESS = 0,
-        INIT_REMOTE_SPK_PROCESS = 1,
-        START_SPK_PROCESS = 2,
-        PAUSE_SPK_PROCESS = 3,
-        RESUME_SPK_PROCESS = 4,
-        STOP_SPK_PROCESS = 5,
-        CHANGE_SPK_PROCESS_VOL = 6,
-        RELEASE_SPK_PROCESS = 7,
+static constexpr long WAV_HEADER_SIZE = 42;
+static constexpr int64_t SECOND_TO_NANOSECOND = 1000000000;
+static constexpr int64_t MIC_SLEEP_TIME_US = 2000000000;
+constexpr int32_t SAMPLE_FORMAT_U8 = 8;
+constexpr int32_t SAMPLE_FORMAT_S16LE = 16;
+constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
+constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
+enum OperationCode : int32_t {
+    INVALID_OPERATION = -1,
+    INIT_LOCAL_SPK_PROCESS = 0,
+    INIT_REMOTE_SPK_PROCESS = 1,
+    START_SPK_PROCESS = 2,
+    PAUSE_SPK_PROCESS = 3,
+    RESUME_SPK_PROCESS = 4,
+    STOP_SPK_PROCESS = 5,
+    CHANGE_SPK_PROCESS_VOL = 6,
+    RELEASE_SPK_PROCESS = 7,
 
-        START_LOOP_TEST = 10,
-        END_LOOP_TEST = 11,
+    START_LOOP_TEST = 10,
+    END_LOOP_TEST = 11,
 
-        START_SIGNAL_TEST = 12,
-        END_SIGNAL_TEST = 13,
+    START_SIGNAL_TEST = 12,
+    END_SIGNAL_TEST = 13,
 
-        INIT_LOCAL_MIC_PROCESS = 20,
-        INIT_REMOTE_MIC_PROCESS = 21,
-        START_MIC_PROCESS = 22,
-        PAUSE_MIC_PROCESS = 23,
-        RESUME_MIC_PROCESS = 24,
-        STOP_MIC_PROCESS = 25,
-        CHANGE_MIC_PROCESS_VOL = 26,
-        RELEASE_MIC_PROCESS = 27,
+    INIT_LOCAL_MIC_PROCESS = 20,
+    INIT_REMOTE_MIC_PROCESS = 21,
+    START_MIC_PROCESS = 22,
+    PAUSE_MIC_PROCESS = 23,
+    RESUME_MIC_PROCESS = 24,
+    STOP_MIC_PROCESS = 25,
+    CHANGE_MIC_PROCESS_VOL = 26,
+    RELEASE_MIC_PROCESS = 27,
 
-        LOCAL_LATENCY_TEST = 30,
-        REMOTE_LATENCY_TEST = 31,
+    LOCAL_LATENCY_TEST = 30,
+    REMOTE_LATENCY_TEST = 31,
 
-        EXIT_INTERACTIVE_TEST = 40,
-    };
+    EXIT_INTERACTIVE_TEST = 40,
+};
 
-    enum AudioProcessTestType : int32_t {
-        INVALID_PROC_TEST = 0,
-        INTERACTIVE_RUN_SPK_TEST = 1,
-        AUTO_RUN_SPK_TEST = 2,
-        INTERACTIVE_RUN_MIC_TEST = 3,
-        AUTO_RUN_MIC_TEST = 4,
-        INTERACTIVE_RUN_LOOP = 5,
-        RENDER_SIGNAL_TEST = 6,
-        EXIT_PROC_TEST = 7,
-    };
-    enum TestMode : int32_t {
-        RENDER_FILE = 0,
-        RENDER_MIC_LOOP_DATA = 1,
-        RENDER_SIGNAL_DATA = 2,
-    };
-    static constexpr size_t CACHE_BUFFER_SIZE = 960;
-    TestMode g_testMode = RENDER_FILE;
-    bool g_renderSignal = false;
-    int64_t g_stampTime = 0;
-}
+enum AudioProcessTestType : int32_t {
+    INVALID_PROC_TEST = 0,
+    INTERACTIVE_RUN_SPK_TEST = 1,
+    AUTO_RUN_SPK_TEST = 2,
+    INTERACTIVE_RUN_MIC_TEST = 3,
+    AUTO_RUN_MIC_TEST = 4,
+    INTERACTIVE_RUN_LOOP = 5,
+    RENDER_SIGNAL_TEST = 6,
+    EXIT_PROC_TEST = 7,
+};
+enum TestMode : int32_t {
+    RENDER_FILE = 0,
+    RENDER_MIC_LOOP_DATA = 1,
+    RENDER_SIGNAL_DATA = 2,
+};
+static constexpr size_t CACHE_BUFFER_SIZE = 960;
+TestMode g_testMode = RENDER_FILE;
+bool g_renderSignal = false;
+int64_t g_stampTime = 0;
+} // namespace
 
 class AudioProcessTest;
 shared_ptr<AudioProcessTest> g_audioProcessTest = nullptr;
 std::string g_spkfilePath = "";
 const std::string MIC_FILE_PATH = "/data/data/mic.pcm";
-FILE *g_spkWavFile = nullptr;
-FILE *g_micPcmFile = nullptr;
+FILE* g_spkWavFile = nullptr;
+FILE* g_micPcmFile = nullptr;
 std::vector<int64_t> g_playBeepTime_;
 std::vector<int64_t> g_captureBeepTime_;
 bool g_isLatencyTesting = false;
@@ -114,7 +114,7 @@ mutex g_autoRunMutex;
 condition_variable g_autoRunCV;
 
 unique_ptr<uint8_t[]> g_byteBuffer = nullptr;
-BufferDesc g_cacheBuffer = {nullptr, 0, 0};
+BufferDesc g_cacheBuffer = { nullptr, 0, 0 };
 
 string ConfigSpkTest(bool isRemote);
 string CallStartSpk();
@@ -142,89 +142,90 @@ string RemoteLoopLatencyTest();
 using CallTestOperationFunc = string (*)();
 
 std::map<int32_t, std::string> g_audioProcessTestType = {
-    {INTERACTIVE_RUN_SPK_TEST, "Interactive run spk process test"},
-    {AUTO_RUN_SPK_TEST, "Auto run spk process test"},
-    {INTERACTIVE_RUN_MIC_TEST, "Interactive run mic process test"},
-    {AUTO_RUN_MIC_TEST, "Auto run mic process test"},
-    {INTERACTIVE_RUN_LOOP, "Roundtrip latency test"},
-    {RENDER_SIGNAL_TEST, "Render signal latency test"},
-    {EXIT_PROC_TEST, "Exit audio process test"},
+    { INTERACTIVE_RUN_SPK_TEST, "Interactive run spk process test" },
+    { AUTO_RUN_SPK_TEST, "Auto run spk process test" },
+    { INTERACTIVE_RUN_MIC_TEST, "Interactive run mic process test" },
+    { AUTO_RUN_MIC_TEST, "Auto run mic process test" },
+    { INTERACTIVE_RUN_LOOP, "Roundtrip latency test" },
+    { RENDER_SIGNAL_TEST, "Render signal latency test" },
+    { EXIT_PROC_TEST, "Exit audio process test" },
 };
 
 std::map<int32_t, std::string> g_interactiveOptStrMap = {
-    {INIT_LOCAL_SPK_PROCESS, "call local spk init process"},
-    {INIT_REMOTE_SPK_PROCESS, "call remote spk init process"},
-    {START_SPK_PROCESS, "call start spk process"},
-    {PAUSE_SPK_PROCESS, "call pause spk process"},
-    {RESUME_SPK_PROCESS, "call resume spk process"},
-    {STOP_SPK_PROCESS, "call stop spk process"},
-    {CHANGE_SPK_PROCESS_VOL, "change spk process volume"},
-    {RELEASE_SPK_PROCESS, "release spk process"},
+    { INIT_LOCAL_SPK_PROCESS, "call local spk init process" },
+    { INIT_REMOTE_SPK_PROCESS, "call remote spk init process" },
+    { START_SPK_PROCESS, "call start spk process" },
+    { PAUSE_SPK_PROCESS, "call pause spk process" },
+    { RESUME_SPK_PROCESS, "call resume spk process" },
+    { STOP_SPK_PROCESS, "call stop spk process" },
+    { CHANGE_SPK_PROCESS_VOL, "change spk process volume" },
+    { RELEASE_SPK_PROCESS, "release spk process" },
 
-    {START_LOOP_TEST, "start loop"},
-    {END_LOOP_TEST, "end loop"},
+    { START_LOOP_TEST, "start loop" },
+    { END_LOOP_TEST, "end loop" },
 
-    {START_SIGNAL_TEST, "start signal test"},
-    {END_SIGNAL_TEST, "end signal test"},
+    { START_SIGNAL_TEST, "start signal test" },
+    { END_SIGNAL_TEST, "end signal test" },
 
-    {INIT_LOCAL_MIC_PROCESS, "call local mic init process"},
-    {INIT_REMOTE_MIC_PROCESS, "call remote mic init process"},
-    {START_MIC_PROCESS, "call start mic process"},
-    {PAUSE_MIC_PROCESS, "call pause mic process"},
-    {RESUME_MIC_PROCESS, "call resume mic process"},
-    {STOP_MIC_PROCESS, "call stop mic process"},
-    {CHANGE_MIC_PROCESS_VOL, "change mic process volume"},
-    {RELEASE_MIC_PROCESS, "release mic process"},
+    { INIT_LOCAL_MIC_PROCESS, "call local mic init process" },
+    { INIT_REMOTE_MIC_PROCESS, "call remote mic init process" },
+    { START_MIC_PROCESS, "call start mic process" },
+    { PAUSE_MIC_PROCESS, "call pause mic process" },
+    { RESUME_MIC_PROCESS, "call resume mic process" },
+    { STOP_MIC_PROCESS, "call stop mic process" },
+    { CHANGE_MIC_PROCESS_VOL, "change mic process volume" },
+    { RELEASE_MIC_PROCESS, "release mic process" },
 
-    {LOCAL_LATENCY_TEST, "call local loop latency test"},
-    {REMOTE_LATENCY_TEST, "call remote loop latency test"},
+    { LOCAL_LATENCY_TEST, "call local loop latency test" },
+    { REMOTE_LATENCY_TEST, "call remote loop latency test" },
 
-    {EXIT_INTERACTIVE_TEST, "exit interactive run test"},
+    { EXIT_INTERACTIVE_TEST, "exit interactive run test" },
 };
 
 std::map<int32_t, CallTestOperationFunc> g_interactiveOptFuncMap = {
-    {START_SPK_PROCESS, CallStartSpk},
-    {PAUSE_SPK_PROCESS, CallPauseSpk},
-    {RESUME_SPK_PROCESS, CallResumeSpk},
-    {STOP_SPK_PROCESS, CallStopSpk},
-    {CHANGE_SPK_PROCESS_VOL, SetSpkVolume},
-    {RELEASE_SPK_PROCESS, CallReleaseSpk},
+    { START_SPK_PROCESS, CallStartSpk },
+    { PAUSE_SPK_PROCESS, CallPauseSpk },
+    { RESUME_SPK_PROCESS, CallResumeSpk },
+    { STOP_SPK_PROCESS, CallStopSpk },
+    { CHANGE_SPK_PROCESS_VOL, SetSpkVolume },
+    { RELEASE_SPK_PROCESS, CallReleaseSpk },
 
-    {START_SIGNAL_TEST, StartSignalTest},
-    {END_SIGNAL_TEST, EndSignalTest},
+    { START_SIGNAL_TEST, StartSignalTest },
+    { END_SIGNAL_TEST, EndSignalTest },
 
-    {START_MIC_PROCESS, CallStartMic},
-    {PAUSE_MIC_PROCESS, CallPauseMic},
-    {RESUME_MIC_PROCESS, CallResumeMic},
-    {STOP_MIC_PROCESS, CallStopMic},
-    {CHANGE_MIC_PROCESS_VOL, SetMicVolume},
-    {RELEASE_MIC_PROCESS, CallReleaseMic},
+    { START_MIC_PROCESS, CallStartMic },
+    { PAUSE_MIC_PROCESS, CallPauseMic },
+    { RESUME_MIC_PROCESS, CallResumeMic },
+    { STOP_MIC_PROCESS, CallStopMic },
+    { CHANGE_MIC_PROCESS_VOL, SetMicVolume },
+    { RELEASE_MIC_PROCESS, CallReleaseMic },
 
-    {LOCAL_LATENCY_TEST, LocalLoopLatencyTest},
-    {REMOTE_LATENCY_TEST, RemoteLoopLatencyTest},
+    { LOCAL_LATENCY_TEST, LocalLoopLatencyTest },
+    { REMOTE_LATENCY_TEST, RemoteLoopLatencyTest },
 };
 
 class AudioProcessTestCallback : public AudioDataCallback {
 public:
-    AudioProcessTestCallback(const std::shared_ptr<AudioProcessInClient> &procClient,
-        int32_t spkLoopCnt, AudioMode clientMode)
+    AudioProcessTestCallback(
+        const std::shared_ptr<AudioProcessInClient>& procClient, int32_t spkLoopCnt, AudioMode clientMode)
         : procClient_(procClient), loopCount_(spkLoopCnt), clientMode_(clientMode) {};
     ~AudioProcessTestCallback() = default;
 
     void OnHandleData(size_t length) override;
-    void InitSignalBuffer(const BufferDesc &signalSoundBuffer)
+    void InitSignalBuffer(const BufferDesc& signalSoundBuffer)
     {
         int ret = memset_s(signalSoundBuffer.buffer, signalSoundBuffer.bufLength, 0, signalSoundBuffer.bufLength);
         if (ret != EOK) {
             return;
         }
-        const int channels = 2; // 2 channels
+        const int channels = 2;                     // 2 channels
         const int samplePerChannel = 96 / channels; // 96 for 1ms
-        int16_t *signalData = static_cast<int16_t *>(static_cast<void *>(signalSoundBuffer.buffer));
+        int16_t* signalData = static_cast<int16_t*>(static_cast<void*>(signalSoundBuffer.buffer));
         int16_t bound = 10;
         for (int idx = 0; idx < samplePerChannel; idx++) {
-            signalData[channels * idx] = bound + static_cast<int16_t>(sinf(2.0f * static_cast<float>(M_PI) * idx /
-                samplePerChannel) * (SHRT_MAX - bound));
+            signalData[channels * idx] =
+                bound + static_cast<int16_t>(
+                            sinf(2.0f * static_cast<float>(M_PI) * idx / samplePerChannel) * (SHRT_MAX - bound));
             for (int c = 1; c < channels; c++) {
                 signalData[channels * idx + c] = signalData[channels * idx];
             }
@@ -232,13 +233,13 @@ public:
     };
 
 private:
-    int32_t CaptureToFile(const BufferDesc &bufDesc);
-    int32_t RenderFromFile(const BufferDesc &bufDesc);
-    bool IsFrameHigh(const int16_t *audioData, const int32_t size, int32_t threshold);
-    int64_t RecordBeepTime(const uint8_t *base, const int32_t &sizePerFrame, bool &status);
+    int32_t CaptureToFile(const BufferDesc& bufDesc);
+    int32_t RenderFromFile(const BufferDesc& bufDesc);
+    bool IsFrameHigh(const int16_t* audioData, const int32_t size, int32_t threshold);
+    int64_t RecordBeepTime(const uint8_t* base, const int32_t& sizePerFrame, bool& status);
     int64_t GetNowTimeUs();
 
-    void HandleWriteLoopData(const BufferDesc &bufDesc)
+    void HandleWriteLoopData(const BufferDesc& bufDesc)
     {
         loopCount_++;
         int32_t periodCount = loopCount_ % 400; // 400 * 0.005 = 2s
@@ -256,8 +257,8 @@ private:
         }
 
         // copy mic data in the cache buffer
-        int ret = memcpy_s(static_cast<void *>(bufDesc.buffer), bufDesc.bufLength,
-            static_cast<void *>(g_cacheBuffer.buffer), g_cacheBuffer.bufLength);
+        int ret = memcpy_s(static_cast<void*>(bufDesc.buffer), bufDesc.bufLength,
+            static_cast<void*>(g_cacheBuffer.buffer), g_cacheBuffer.bufLength);
         if (ret != EOK) {
             AUDIO_WARNING_LOG("memcpy_s failed.");
         }
@@ -267,17 +268,18 @@ private:
     {
         struct timeval tv;
         struct timezone tz;
-        struct tm *t;
+        struct tm* t;
 
         gettimeofday(&tv, &tz);
         t = localtime(&tv.tv_sec);
-        AUDIO_INFO_LOG("ClockTime::GetCurNano is %{public}" PRId64" Low-latency write first data start at"
-            ":%{public}04d-%{public}02d-%{public}02d %{public}02d:%{public}02d:%{public}02d.%{public}03" PRId64" ",
+        AUDIO_INFO_LOG(
+            "ClockTime::GetCurNano is %{public}" PRId64 " Low-latency write first data start at"
+            ":%{public}04d-%{public}02d-%{public}02d %{public}02d:%{public}02d:%{public}02d.%{public}03" PRId64 " ",
             ClockTime::GetCurNano(), 1900 + t->tm_year, 1 + t->tm_mon, t->tm_mday, t->tm_hour, t->tm_min, t->tm_sec,
             static_cast<int64_t>(tv.tv_usec / AUDIO_MS_PER_SECOND));
     }
 
-    void HandleWriteSignalData(const BufferDesc &bufDesc)
+    void HandleWriteSignalData(const BufferDesc& bufDesc)
     {
         if (g_renderSignal) {
             InitSignalBuffer(bufDesc);
@@ -323,6 +325,7 @@ public:
     bool ReleaseMic();
 
     int32_t SelectDevice(DeviceRole deviceRole);
+
 private:
     std::shared_ptr<AudioProcessInClient> spkProcessClient_ = nullptr;
     std::shared_ptr<AudioProcessInClient> micProcessClient_ = nullptr;
@@ -339,7 +342,7 @@ int64_t AudioProcessTestCallback::GetNowTimeUs()
     return nowUs.count();
 }
 
-bool AudioProcessTestCallback::IsFrameHigh(const int16_t *audioData, const int32_t size, int32_t threshold)
+bool AudioProcessTestCallback::IsFrameHigh(const int16_t* audioData, const int32_t size, int32_t threshold)
 {
     int32_t max = 0;
     for (int32_t i = 0; i < size; i++) {
@@ -351,32 +354,30 @@ bool AudioProcessTestCallback::IsFrameHigh(const int16_t *audioData, const int32
     return (max >= threshold) ? true : false;
 }
 
-int64_t AudioProcessTestCallback::RecordBeepTime(const uint8_t *base, const int32_t &sizePerFrame, bool &status)
+int64_t AudioProcessTestCallback::RecordBeepTime(const uint8_t* base, const int32_t& sizePerFrame, bool& status)
 {
     int32_t threadhold = 8000;
-    if (IsFrameHigh(reinterpret_cast<const int16_t *>(base),
-        sizePerFrame / sizeof(int16_t), threadhold) == true &&
+    if (IsFrameHigh(reinterpret_cast<const int16_t*>(base), sizePerFrame / sizeof(int16_t), threadhold) == true &&
         status == true) {
         status = false;
         return GetNowTimeUs();
-    } else if (IsFrameHigh(reinterpret_cast<const int16_t *>(base),
-        sizePerFrame / sizeof(int16_t), threadhold) == false) {
+    } else if (IsFrameHigh(reinterpret_cast<const int16_t*>(base), sizePerFrame / sizeof(int16_t), threadhold) ==
+               false) {
         status = true;
     }
     return 0;
 }
 
-int32_t AudioProcessTestCallback::CaptureToFile(const BufferDesc &bufDesc)
+int32_t AudioProcessTestCallback::CaptureToFile(const BufferDesc& bufDesc)
 {
-    CHECK_AND_RETURN_RET_LOG(g_micPcmFile != nullptr, ERR_INVALID_HANDLE,
-        "%{public}s g_micPcmFile is null.", __func__);
+    CHECK_AND_RETURN_RET_LOG(g_micPcmFile != nullptr, ERR_INVALID_HANDLE, "%{public}s g_micPcmFile is null.", __func__);
 
     size_t cnt = fwrite(bufDesc.buffer, 1, bufDesc.bufLength, g_micPcmFile);
     CHECK_AND_RETURN_RET_LOG(cnt == bufDesc.bufLength, ERR_WRITE_FAILED,
         "%{public}s fwrite fail, cnt %{public}zu, bufLength %{public}zu.", __func__, cnt, bufDesc.bufLength);
     if (g_testMode == RENDER_MIC_LOOP_DATA) {
-        int ret = memcpy_s(static_cast<void *>(g_cacheBuffer.buffer), bufDesc.bufLength,
-            static_cast<void *>(bufDesc.buffer), bufDesc.bufLength);
+        int ret = memcpy_s(static_cast<void*>(g_cacheBuffer.buffer), bufDesc.bufLength,
+            static_cast<void*>(bufDesc.buffer), bufDesc.bufLength);
         if (ret != EOK) {
             AUDIO_WARNING_LOG("memcpy_s failed.");
         }
@@ -403,10 +404,9 @@ int32_t AudioProcessTestCallback::CaptureToFile(const BufferDesc &bufDesc)
     return SUCCESS;
 }
 
-int32_t AudioProcessTestCallback::RenderFromFile(const BufferDesc &bufDesc)
+int32_t AudioProcessTestCallback::RenderFromFile(const BufferDesc& bufDesc)
 {
-    CHECK_AND_RETURN_RET_LOG(g_spkWavFile != nullptr, ERR_INVALID_HANDLE,
-        "%{public}s g_spkWavFile is null.", __func__);
+    CHECK_AND_RETURN_RET_LOG(g_spkWavFile != nullptr, ERR_INVALID_HANDLE, "%{public}s g_spkWavFile is null.", __func__);
 
     if (feof(g_spkWavFile)) {
         loopCount_--;
@@ -449,17 +449,16 @@ void AudioProcessTestCallback::OnHandleData(size_t length)
     Trace callBack("client_n");
     CHECK_AND_RETURN_LOG(procClient_ != nullptr, "%{public}s procClient is null.", __func__);
 
-    BufferDesc bufDesc = {nullptr, 0, 0};
+    BufferDesc bufDesc = { nullptr, 0, 0 };
     int32_t ret = procClient_->GetBufferDesc(bufDesc);
-    if (ret != SUCCESS || bufDesc.buffer == nullptr || bufDesc.bufLength ==0) {
+    if (ret != SUCCESS || bufDesc.buffer == nullptr || bufDesc.bufLength == 0) {
         cout << "GetBufferDesc failed." << endl;
         return;
     }
 
     if (clientMode_ == AUDIO_MODE_RECORD) {
         ret = CaptureToFile(bufDesc);
-        CHECK_AND_RETURN_LOG(ret == SUCCESS, "%{public}s capture to file fail, ret %{public}d.",
-            __func__, ret);
+        CHECK_AND_RETURN_LOG(ret == SUCCESS, "%{public}s capture to file fail, ret %{public}d.", __func__, ret);
     } else {
         if (g_testMode == TestMode::RENDER_FILE) {
             ret = RenderFromFile(bufDesc);
@@ -495,7 +494,7 @@ inline AudioSampleFormat GetSampleFormat(int32_t wavSampleFormat)
 
 int32_t AudioProcessTest::SelectDevice(DeviceRole deviceRole)
 {
-    AudioSystemManager *manager = AudioSystemManager::GetInstance();
+    AudioSystemManager* manager = AudioSystemManager::GetInstance();
     if (manager == nullptr) {
         std::cout << "Get AudioSystemManager failed" << std::endl;
         return ERR_INVALID_OPERATION;
@@ -585,8 +584,8 @@ int32_t AudioProcessTest::InitSpk(int32_t loopCount, bool isRemote)
     }
 
     spkProcessClient_ = AudioProcessInClient::Create(config);
-    CHECK_AND_RETURN_RET_LOG(spkProcessClient_ != nullptr, ERR_INVALID_HANDLE,
-        "Client test creat process client fail.");
+    CHECK_AND_RETURN_RET_LOG(
+        spkProcessClient_ != nullptr, ERR_INVALID_HANDLE, "Client test creat process client fail.");
 
     spkProcClientCb_ = std::make_shared<AudioProcessTestCallback>(spkProcessClient_, loopCount_, config.audioMode);
     int32_t ret = spkProcessClient_->SaveDataCallback(spkProcClientCb_);
@@ -674,8 +673,8 @@ int32_t AudioProcessTest::InitMic(bool isRemote)
     }
 
     micProcessClient_ = AudioProcessInClient::Create(config);
-    CHECK_AND_RETURN_RET_LOG(micProcessClient_ != nullptr, ERR_INVALID_HANDLE,
-        "Client test creat process client fail.");
+    CHECK_AND_RETURN_RET_LOG(
+        micProcessClient_ != nullptr, ERR_INVALID_HANDLE, "Client test creat process client fail.");
 
     micProcClientCb_ = std::make_shared<AudioProcessTestCallback>(micProcessClient_, 0, config.audioMode);
     int32_t ret = micProcessClient_->SaveDataCallback(micProcClientCb_);
@@ -788,7 +787,7 @@ void CloseMicFile()
     }
 }
 
-inline int32_t GetArgs(const std::string &args)
+inline int32_t GetArgs(const std::string& args)
 {
     int32_t value = 0;
     stringstream valueStr;
@@ -801,7 +800,7 @@ void PrintInteractiveUsage()
 {
     cout << endl << "======================= InteractiveRunTestSelect ============================" << endl;
     cout << "You can respond to instructions for corresponding option:" << endl;
-    for (auto it = g_interactiveOptStrMap.begin(); it != g_interactiveOptStrMap.end(); it ++) {
+    for (auto it = g_interactiveOptStrMap.begin(); it != g_interactiveOptStrMap.end(); it++) {
         cout << "\t enter " << it->first << " : " << it->second << endl;
     }
 }
@@ -810,7 +809,7 @@ void PrintProcTestUsage()
 {
     cout << endl << "========================== ProcessTestSelect ================================" << endl;
     cout << "You can respond to instructions for corresponding test:" << endl;
-    for (auto it = g_audioProcessTestType.begin(); it != g_audioProcessTestType.end(); it ++) {
+    for (auto it = g_audioProcessTestType.begin(); it != g_audioProcessTestType.end(); it++) {
         cout << it->first << ". " << it->second << endl;
     }
 }
@@ -981,8 +980,7 @@ void CountLatencyTime()
     cout << "record " << playSize << "times frame high." << endl;
     int32_t sum = 0;
     for (int32_t i = 0; i < playSize; i++) {
-        cout << "Send: " << g_playBeepTime_[i] << " Received: " <<
-            g_captureBeepTime_[i] << endl;
+        cout << "Send: " << g_playBeepTime_[i] << " Received: " << g_captureBeepTime_[i] << endl;
         cout << "Time is: " << ((g_captureBeepTime_[i] - g_playBeepTime_[i]) / g_usPerMs) << endl;
         sum += g_captureBeepTime_[i] - g_playBeepTime_[i];
     }
@@ -1032,7 +1030,7 @@ string LoopLatencyTest(bool isRemote)
     unique_lock<mutex> lock(g_autoRunMutex);
     g_autoRunCV.wait(lock);
     ClockTime::RelativeSleep(MIC_SLEEP_TIME_US);
-    //release
+    // release
     g_audioProcessTest->StopMic();
     g_audioProcessTest->ReleaseMic();
     CloseMicFile();
@@ -1215,10 +1213,9 @@ string EndSignalTest()
     return CallReleaseSpk();
 }
 
-
 void InitCachebuffer()
 {
-    g_byteBuffer = std::make_unique<uint8_t []>(CACHE_BUFFER_SIZE);
+    g_byteBuffer = std::make_unique<uint8_t[]>(CACHE_BUFFER_SIZE);
     g_cacheBuffer.buffer = g_byteBuffer.get();
     g_cacheBuffer.bufLength = CACHE_BUFFER_SIZE;
     g_cacheBuffer.dataLength = CACHE_BUFFER_SIZE;
@@ -1274,7 +1271,7 @@ void InteractiveRun()
             default:
                 auto it = g_interactiveOptFuncMap.find(optCode);
                 if (it != g_interactiveOptFuncMap.end() && it->second != nullptr) {
-                    CallTestOperationFunc &func = it->second;
+                    CallTestOperationFunc& func = it->second;
                     cout << (*func)() << endl;
                     break;
                 }
@@ -1285,7 +1282,7 @@ void InteractiveRun()
     cout << "Interactive run process test end." << endl;
 }
 
-bool SetSysPara(const std::string key, int32_t &value)
+bool SetSysPara(const std::string key, int32_t& value)
 {
     auto res = SetParameter(key.c_str(), std::to_string(value).c_str());
     if (res < 0) {

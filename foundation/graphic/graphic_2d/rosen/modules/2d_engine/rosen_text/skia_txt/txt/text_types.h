@@ -100,7 +100,7 @@ enum TextHeightBehavior {
     DISABLE_ALL = 0X1 | 0X2,
 };
 
-//Add different mode ellipses in the appropriate position of the text
+// Add different mode ellipses in the appropriate position of the text
 enum class EllipsisModal {
     HEAD = 0,
     MIDDLE = 1,

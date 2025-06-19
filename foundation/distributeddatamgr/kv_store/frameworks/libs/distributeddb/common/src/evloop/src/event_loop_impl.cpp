@@ -32,22 +32,16 @@ public:
         MOD_EVENTS_REMOVE,
     };
 
-    EventRequest(int type, EventImpl *event, EventsMask events)
-        : type_(type),
-          event_(event),
-          events_(events),
-          timeout_(0)
+    EventRequest(int type, EventImpl* event, EventsMask events)
+        : type_(type), event_(event), events_(events), timeout_(0)
     {
         if (event != nullptr) {
             event->IncObjRef(event);
         }
     }
 
-    EventRequest(int type, EventImpl *event, EventTime timeout)
-        : type_(type),
-          event_(event),
-          events_(0),
-          timeout_(timeout)
+    EventRequest(int type, EventImpl* event, EventTime timeout)
+        : type_(type), event_(event), events_(0), timeout_(timeout)
     {
         if (event != nullptr) {
             event->IncObjRef(event);
@@ -75,7 +69,7 @@ public:
         return type_;
     }
 
-    void GetEvent(EventImpl *&event) const
+    void GetEvent(EventImpl*& event) const
     {
         event = event_;
     }
@@ -92,28 +86,25 @@ public:
 
 private:
     int type_;
-    EventImpl *event_;
+    EventImpl* event_;
     EventsMask events_;
     EventTime timeout_;
 };
 
-EventLoopImpl::EventLoopImpl()
-    : pollingSetChanged_(false),
-      running_(true)
+EventLoopImpl::EventLoopImpl() : pollingSetChanged_(false), running_(true)
 {
     OnKill([this]() { OnKillLoop(); });
 }
 
-EventLoopImpl::~EventLoopImpl()
-{}
+EventLoopImpl::~EventLoopImpl() {}
 
-int EventLoopImpl::Add(IEvent *event)
+int EventLoopImpl::Add(IEvent* event)
 {
     if (event == nullptr) {
         return -E_INVALID_ARGS;
     }
 
-    auto eventImpl = static_cast<EventImpl *>(event);
+    auto eventImpl = static_cast<EventImpl*>(event);
     if (!eventImpl->SetLoop(this)) {
         LOGE("Add ev to loop failed, already attached.");
         return -E_INVALID_ARGS;
@@ -128,13 +119,13 @@ int EventLoopImpl::Add(IEvent *event)
     return errCode;
 }
 
-int EventLoopImpl::Remove(IEvent *event)
+int EventLoopImpl::Remove(IEvent* event)
 {
     if (event == nullptr) {
         return -E_INVALID_ARGS;
     }
 
-    auto eventImpl = static_cast<EventImpl *>(event);
+    auto eventImpl = static_cast<EventImpl*>(event);
     bool isLoopConfused = false;
     if (!eventImpl->Attached(this, isLoopConfused)) {
         if (isLoopConfused) {
@@ -214,14 +205,13 @@ int EventLoopImpl::Stop()
     return E_OK;
 }
 
-int EventLoopImpl::Modify(EventImpl *event, bool isAdd, EventsMask events)
+int EventLoopImpl::Modify(EventImpl* event, bool isAdd, EventsMask events)
 {
     if (event == nullptr) {
         return -E_INVALID_ARGS;
     }
 
-    int type = isAdd ? EventRequest::MOD_EVENTS_ADD :
-        EventRequest::MOD_EVENTS_REMOVE;
+    int type = isAdd ? EventRequest::MOD_EVENTS_ADD : EventRequest::MOD_EVENTS_REMOVE;
     int errCode = QueueRequest(type, event, events);
     if (errCode != E_OK) {
         LOGE("Modify loop ev events failed. err: '%d'.", errCode);
@@ -229,7 +219,7 @@ int EventLoopImpl::Modify(EventImpl *event, bool isAdd, EventsMask events)
     return errCode;
 }
 
-int EventLoopImpl::Modify(EventImpl *event, EventTime time)
+int EventLoopImpl::Modify(EventImpl* event, EventTime time)
 {
     if (event == nullptr) {
         return -E_INVALID_ARGS;
@@ -246,10 +236,10 @@ EventTime EventLoopImpl::GetTime() const
 {
     uint64_t microsecond = 0;
     OS::GetMonotonicRelativeTimeInMicrosecond(microsecond); // It is not very possible to fail, if so use 0 as default
-    return static_cast<EventTime>(microsecond / 1000); // 1000 is the multiple between microsecond and millisecond
+    return static_cast<EventTime>(microsecond / 1000);      // 1000 is the multiple between microsecond and millisecond
 }
 
-int EventLoopImpl::SendRequestToLoop(EventRequest *eventRequest)
+int EventLoopImpl::SendRequestToLoop(EventRequest* eventRequest)
 {
     if (eventRequest == nullptr) {
         return -E_INVALID_ARGS;
@@ -265,13 +255,12 @@ int EventLoopImpl::SendRequestToLoop(EventRequest *eventRequest)
 }
 
 template<typename T>
-int EventLoopImpl::QueueRequest(int type, EventImpl *event, T argument)
+int EventLoopImpl::QueueRequest(int type, EventImpl* event, T argument)
 {
     if (!EventRequest::IsValidType(type)) {
         return -E_INVALID_ARGS;
     }
-    if (event == nullptr ||
-        !event->IsValidArg(argument)) {
+    if (event == nullptr || !event->IsValidArg(argument)) {
         return -E_INVALID_ARGS;
     }
 
@@ -281,8 +270,7 @@ int EventLoopImpl::QueueRequest(int type, EventImpl *event, T argument)
 
     int errCode = event->CheckStatus();
     if (errCode != E_OK) {
-        if (errCode != -E_OBJ_IS_KILLED ||
-            type != EventRequest::REMOVE_EVENT) {
+        if (errCode != -E_OBJ_IS_KILLED || type != EventRequest::REMOVE_EVENT) {
             return errCode;
         }
     }
@@ -300,7 +288,7 @@ int EventLoopImpl::QueueRequest(int type, EventImpl *event, T argument)
     return errCode;
 }
 
-bool EventLoopImpl::IsInLoopThread(bool &started) const
+bool EventLoopImpl::IsInLoopThread(bool& started) const
 {
     if (loopThread_ == std::thread::id()) {
         started = false;
@@ -310,12 +298,12 @@ bool EventLoopImpl::IsInLoopThread(bool &started) const
     return std::this_thread::get_id() == loopThread_;
 }
 
-bool EventLoopImpl::EventObjectExists(EventImpl *event) const
+bool EventLoopImpl::EventObjectExists(EventImpl* event) const
 {
     return polling_.find(event) != polling_.end();
 }
 
-bool EventLoopImpl::EventFdExists(const EventImpl *event) const
+bool EventLoopImpl::EventFdExists(const EventImpl* event) const
 {
     if (!event->IsValidFd()) {
         return false;
@@ -328,7 +316,7 @@ bool EventLoopImpl::EventFdExists(const EventImpl *event) const
     return false;
 }
 
-int EventLoopImpl::AddEventObject(EventImpl *event, EventTime now)
+int EventLoopImpl::AddEventObject(EventImpl* event, EventTime now)
 {
     if (event == nullptr) {
         return -E_INVALID_ARGS;
@@ -359,7 +347,7 @@ int EventLoopImpl::AddEventObject(EventImpl *event, EventTime now)
     return errCode;
 }
 
-int EventLoopImpl::RemoveEventObject(EventImpl *event)
+int EventLoopImpl::RemoveEventObject(EventImpl* event)
 {
     if (event == nullptr) {
         return -E_INVALID_ARGS;
@@ -384,7 +372,7 @@ int EventLoopImpl::RemoveEventObject(EventImpl *event)
     return errCode;
 }
 
-int EventLoopImpl::ModifyEventObject(EventImpl *event, bool isAdd, EventsMask events)
+int EventLoopImpl::ModifyEventObject(EventImpl* event, bool isAdd, EventsMask events)
 {
     if (event == nullptr) {
         return -E_INVALID_ARGS;
@@ -409,7 +397,7 @@ int EventLoopImpl::ModifyEventObject(EventImpl *event, bool isAdd, EventsMask ev
     return errCode;
 }
 
-int EventLoopImpl::ModifyEventObject(EventImpl *event, EventTime timeout)
+int EventLoopImpl::ModifyEventObject(EventImpl* event, EventTime timeout)
 {
     if (event == nullptr) {
         return -E_INVALID_ARGS;
@@ -421,7 +409,7 @@ int EventLoopImpl::ModifyEventObject(EventImpl *event, EventTime timeout)
     return E_OK;
 }
 
-void EventLoopImpl::ProcessRequest(std::list<EventRequest *> &requests)
+void EventLoopImpl::ProcessRequest(std::list<EventRequest*>& requests)
 {
     EventTime now = GetTime();
     while (true) {
@@ -429,14 +417,14 @@ void EventLoopImpl::ProcessRequest(std::list<EventRequest *> &requests)
             break;
         }
 
-        EventRequest *request = requests.front();
+        EventRequest* request = requests.front();
         requests.pop_front();
         if (request == nullptr) {
             continue;
         }
 
         if (!IsKilled()) {
-            EventImpl *event = nullptr;
+            EventImpl* event = nullptr;
             request->GetEvent(event);
             EventsMask events = request->GetEvents();
             EventTime timeout = request->GetTimeout();
@@ -475,7 +463,7 @@ void EventLoopImpl::ProcessRequest(std::list<EventRequest *> &requests)
 int EventLoopImpl::ProcessRequest()
 {
     int errCode = E_OK;
-    std::list<EventRequest *> requests;
+    std::list<EventRequest*> requests;
     {
         RefObject::AutoLock lockGuard(this);
         if (IsKilled()) {
@@ -559,7 +547,7 @@ void EventLoopImpl::CleanLoop()
     }
 
     ProcessRequest();
-    std::set<EventImpl *> polling = std::move(polling_);
+    std::set<EventImpl*> polling = std::move(polling_);
     int errCode = Exit(polling);
     if (errCode != E_OK) {
         LOGE("Exit loop failed when cleanup, err:'%d'.", errCode);
@@ -591,4 +579,4 @@ void EventLoopImpl::OnKillLoop()
         LockObj();
     }
 }
-}
+} // namespace DistributedDB

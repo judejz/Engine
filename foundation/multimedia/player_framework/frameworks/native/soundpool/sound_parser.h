@@ -45,26 +45,26 @@ public:
     public:
         SoundDecodeListener()
         {
-            (void)HILOG_IMPL(LOG_CORE, LOG_INFO, LOG_DOMAIN_SOUNDPOOL, "SoundDecodeListener",
-                "Construction SoundDecodeListener");
+            (void)HILOG_IMPL(
+                LOG_CORE, LOG_INFO, LOG_DOMAIN_SOUNDPOOL, "SoundDecodeListener", "Construction SoundDecodeListener");
         }
         virtual ~SoundDecodeListener()
         {
-            (void)HILOG_IMPL(LOG_CORE, LOG_INFO, LOG_DOMAIN_SOUNDPOOL, "SoundDecodeListener",
-                "Destruction SoundDecodeListener");
+            (void)HILOG_IMPL(
+                LOG_CORE, LOG_INFO, LOG_DOMAIN_SOUNDPOOL, "SoundDecodeListener", "Destruction SoundDecodeListener");
         }
-        virtual void OnSoundDecodeCompleted(const std::deque<std::shared_ptr<AudioBufferEntry>>
-            &availableAudioBuffers) = 0;
+        virtual void OnSoundDecodeCompleted(
+            const std::deque<std::shared_ptr<AudioBufferEntry>>& availableAudioBuffers) = 0;
         virtual void SetSoundBufferTotalSize(const size_t soundBufferTotalSize) = 0;
     };
 
-    SoundDecoderCallback(const int32_t soundID, const std::shared_ptr<MediaAVCodec::AVCodecAudioDecoder> &audioDec,
-        const std::shared_ptr<MediaAVCodec::AVDemuxer> &demuxer, const bool isRawFile);
+    SoundDecoderCallback(const int32_t soundID, const std::shared_ptr<MediaAVCodec::AVCodecAudioDecoder>& audioDec,
+        const std::shared_ptr<MediaAVCodec::AVDemuxer>& demuxer, const bool isRawFile);
     ~SoundDecoderCallback();
-    int32_t SetDecodeCallback(const std::shared_ptr<SoundDecodeListener> &listener)
+    int32_t SetDecodeCallback(const std::shared_ptr<SoundDecodeListener>& listener)
     {
-        (void)HILOG_IMPL(LOG_CORE, LOG_INFO, LOG_DOMAIN_SOUNDPOOL, "SoundDecoderCallback",
-            "%{public}s:%{public}d", __func__, __LINE__);
+        (void)HILOG_IMPL(LOG_CORE, LOG_INFO, LOG_DOMAIN_SOUNDPOOL, "SoundDecoderCallback", "%{public}s:%{public}d",
+            __func__, __LINE__);
         if (listener == nullptr) {
             (void)HILOG_IMPL(LOG_CORE, LOG_INFO, LOG_DOMAIN_SOUNDPOOL, "SoundDecodeListener", "Invalid listener");
             return MSERR_INVALID_VAL;
@@ -73,12 +73,12 @@ public:
         return MSERR_OK;
     }
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
+    void OnOutputFormatChanged(const Format& format) override;
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVSharedMemory> buffer) override;
     void OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
         std::shared_ptr<AVSharedMemory> buffer) override;
 
-    int32_t SetCallback(const std::shared_ptr<ISoundPoolCallback> &callback);
+    int32_t SetCallback(const std::shared_ptr<ISoundPoolCallback>& callback);
     int32_t Release();
 
 private:
@@ -107,7 +107,7 @@ public:
     {
         return soundID_;
     }
-    int32_t GetSoundData(std::deque<std::shared_ptr<AudioBufferEntry>> &soundData) const;
+    int32_t GetSoundData(std::deque<std::shared_ptr<AudioBufferEntry>>& soundData) const;
     size_t GetSoundDataTotalSize() const;
     MediaAVCodec::Format GetSoundTrackFormat() const
     {
@@ -115,7 +115,7 @@ public:
     }
     bool IsSoundParserCompleted() const;
 
-    int32_t SetCallback(const std::shared_ptr<ISoundPoolCallback> &callback);
+    int32_t SetCallback(const std::shared_ptr<ISoundPoolCallback>& callback);
     int32_t Release();
 
 private:
@@ -123,7 +123,7 @@ private:
     public:
         explicit SoundParserListener(const std::weak_ptr<SoundParser> soundParser) : soundParserInner_(soundParser) {}
 
-        void OnSoundDecodeCompleted(const std::deque<std::shared_ptr<AudioBufferEntry>> &availableAudioBuffers) override
+        void OnSoundDecodeCompleted(const std::deque<std::shared_ptr<AudioBufferEntry>>& availableAudioBuffers) override
         {
             if (!soundParserInner_.expired()) {
                 while (!soundParserInner_.lock()->soundParserLock_.try_lock()) {
@@ -148,7 +148,7 @@ private:
                 soundParserInner_.lock()->soundParserLock_.unlock();
             }
         }
-        int32_t GetSoundData(std::deque<std::shared_ptr<AudioBufferEntry>> &soundData) const
+        int32_t GetSoundData(std::deque<std::shared_ptr<AudioBufferEntry>>& soundData) const
         {
             std::unique_lock<ffrt::mutex> lock(soundParserInner_.lock()->soundParserLock_);
             soundData = soundData_;
@@ -173,7 +173,7 @@ private:
         std::atomic<bool> isSoundParserCompleted_ = false;
     };
 
-    int32_t DoDemuxer(MediaAVCodec::Format *trackFormat);
+    int32_t DoDemuxer(MediaAVCodec::Format* trackFormat);
     int32_t DoDecode(MediaAVCodec::Format trackFormat);
     int32_t soundID_ = 0;
     std::shared_ptr<MediaAVCodec::AVDemuxer> demuxer_;

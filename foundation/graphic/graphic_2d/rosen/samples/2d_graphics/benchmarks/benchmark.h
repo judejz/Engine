@@ -35,6 +35,6 @@ public:
     virtual void Test(Drawing::Canvas* canvas, int width, int height) = 0;
     virtual void Output() = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

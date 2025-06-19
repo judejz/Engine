@@ -27,7 +27,7 @@ class Session;
 namespace OHOS::MMI {
 class KeyEvent;
 class PointerEvent;
-}
+} // namespace OHOS::MMI
 
 namespace OHOS::Ace::NG {
 class WindowSceneHelper : public AceType {
@@ -53,11 +53,11 @@ public:
 
     static bool GetNeedKeyboardOnFocusFlag(const RefPtr<FrameNode> frameNode);
 
-    static void InjectPointerEvent(const std::string& targetNodeName,
-        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent);
+    static void InjectPointerEvent(
+        const std::string& targetNodeName, const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent);
 
-    static void InjectPointerEvent(const RefPtr<FrameNode>& node,
-        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent);
+    static void InjectPointerEvent(
+        const RefPtr<FrameNode>& node, const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent);
 
     static bool InjectKeyEvent(const std::shared_ptr<OHOS::MMI::KeyEvent>& keyEvent, bool isPreIme = false);
 };

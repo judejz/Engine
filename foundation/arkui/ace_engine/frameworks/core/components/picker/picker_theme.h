@@ -61,7 +61,7 @@ public:
                 Dimension(36.0, DimensionUnit::VP); // 36.0: lunarWidth, this width do not need setting by outer.
             theme->lunarHeight_ =
                 Dimension(18.0, DimensionUnit::VP); // 18.0: lunarHeight, this height do not need setting by outer.
-            theme->rotateInterval_ = 15.0; // when rotate 15.0 angle handle scroll of picker column.
+            theme->rotateInterval_ = 15.0;          // when rotate 15.0 angle handle scroll of picker column.
             theme->dividerThickness_ = DIVIDER_THICKNESS;
             Parse(themeStyle, theme);
             return theme;
@@ -97,18 +97,15 @@ public:
             if (pattern) {
                 theme->selectedOptionStyle_.SetTextColor(
                     pattern->GetAttr<Color>("selected_text_color", Color(0x007DFF)));
-                theme->selectedOptionStyle_.SetFontSize(
-                    pattern->GetAttr<Dimension>("selected_text_size", 20.0_vp));
+                theme->selectedOptionStyle_.SetFontSize(pattern->GetAttr<Dimension>("selected_text_size", 20.0_vp));
                 theme->selectedOptionStyle_.SetFontWeight(FontWeight::MEDIUM);
                 theme->selectedOptionStyle_.SetAdaptTextSize(theme->selectedOptionStyle_.GetFontSize(),
                     pattern->GetAttr<Dimension>("picker_select_option_min_font_size", 0.0_fp));
                 theme->selectedOptionStyle_.SetMaxLines(1);
                 theme->selectedOptionStyle_.SetTextOverflow(TextOverflow::ELLIPSIS);
 
-                theme->normalOptionStyle_.SetTextColor(
-                    pattern->GetAttr<Color>("text_color", Color(0xff182431)));
-                theme->normalOptionStyle_.SetFontSize(
-                    pattern->GetAttr<Dimension>("text_size", 16.0_fp));
+                theme->normalOptionStyle_.SetTextColor(pattern->GetAttr<Color>("text_color", Color(0xff182431)));
+                theme->normalOptionStyle_.SetFontSize(pattern->GetAttr<Dimension>("text_size", 16.0_fp));
                 theme->normalOptionStyle_.SetFontWeight(FontWeight::REGULAR);
                 theme->normalOptionStyle_.SetAdaptTextSize(theme->normalOptionStyle_.GetFontSize(),
                     pattern->GetAttr<Dimension>("picker_normal_option_min_font_size", 0.0_fp));
@@ -117,8 +114,7 @@ public:
 
                 theme->disappearOptionStyle_.SetTextColor(
                     pattern->GetAttr<Color>("disappear_text_color", Color(0xff182431)));
-                theme->disappearOptionStyle_.SetFontSize(
-                    pattern->GetAttr<Dimension>("disappear_text_size", 14.0_fp));
+                theme->disappearOptionStyle_.SetFontSize(pattern->GetAttr<Dimension>("disappear_text_size", 14.0_fp));
                 theme->disappearOptionStyle_.SetFontWeight(FontWeight::REGULAR);
                 theme->disappearOptionStyle_.SetAdaptTextSize(theme->disappearOptionStyle_.GetFontSize(),
                     pattern->GetAttr<Dimension>("picker_normal_option_min_font_size", 0.0_fp));
@@ -397,7 +393,7 @@ public:
     Dimension GetColumnBottomTotalHeight(bool hasLunar) const
     {
         if (hasLunar) {
-            return buttonHeight_ + lunarHeight_ + buttonTopPadding_ * 2 + popupEdge_.Bottom(); //2: double padding
+            return buttonHeight_ + lunarHeight_ + buttonTopPadding_ * 2 + popupEdge_.Bottom(); // 2: double padding
         } else {
             return buttonHeight_ + buttonTopPadding_ + popupEdge_.Bottom();
         }
@@ -507,6 +503,7 @@ public:
     {
         return pickerDialogMaxThirdFontScale_;
     }
+
 private:
     PickerTheme() = default;
 

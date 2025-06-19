@@ -136,7 +136,7 @@ public:
     void RecycleListItem(size_t index);
     size_t TotalCount();
     RefPtr<RenderNode> GetRenderNode();
-    void SetItemGroupLayoutParam(const ListItemLayoutParam &param);
+    void SetItemGroupLayoutParam(const ListItemLayoutParam& param);
     void SetChainOffset(double offset);
     void SetRenderNode(const WeakPtr<RenderNode>& renderNode)
     {

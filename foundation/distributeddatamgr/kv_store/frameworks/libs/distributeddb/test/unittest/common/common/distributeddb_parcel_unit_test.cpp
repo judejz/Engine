@@ -32,22 +32,16 @@ public:
     void TearDown();
 };
 
-void DistributedDBParcelTest::SetUpTestCase(void)
-{
-}
+void DistributedDBParcelTest::SetUpTestCase(void) {}
 
-void DistributedDBParcelTest::TearDownTestCase(void)
-{
-}
+void DistributedDBParcelTest::TearDownTestCase(void) {}
 
 void DistributedDBParcelTest::SetUp(void)
 {
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
 }
 
-void DistributedDBParcelTest::TearDown(void)
-{
-}
+void DistributedDBParcelTest::TearDown(void) {}
 
 /**
  * @tc.name: WriteInt001
@@ -68,7 +62,7 @@ HWTEST_F(DistributedDBParcelTest, WriteInt001, TestSize.Level1)
 
     uint32_t len = Parcel::GetIntLen() + Parcel::GetUInt32Len() + Parcel::GetUInt64Len();
     len = Parcel::GetEightByteAlign(len);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteInt(writeData1);
@@ -103,7 +97,7 @@ HWTEST_F(DistributedDBParcelTest, WriteInt001, TestSize.Level1)
     readLen = readParcel.ReadUInt64(readData3);
     EXPECT_TRUE(readParcel.IsError());
     EXPECT_TRUE(readLen == 0);
-    delete []buf;
+    delete[] buf;
 }
 
 /**
@@ -119,9 +113,9 @@ HWTEST_F(DistributedDBParcelTest, WriteVector001, TestSize.Level1)
      * @tc.steps: step1. create a vector, and write it into a buffer;
      * @tc.expected: step1. write ok;
      */
-    vector<uint8_t> writeData = {1, 2, 5, 7, 20, 30, 99};
+    vector<uint8_t> writeData = { 1, 2, 5, 7, 20, 30, 99 };
     uint32_t len = Parcel::GetVectorLen<uint8_t>(writeData);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteVector<uint8_t>(writeData);
@@ -138,7 +132,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector001, TestSize.Level1)
     EXPECT_TRUE(readLen == len);
     EXPECT_TRUE(readData.size() == writeData.size());
     EXPECT_TRUE(DistributedDBToolsUnitTest::CompareVector<uint8_t>(writeData, readData));
-    delete []buf;
+    delete[] buf;
 }
 
 /**
@@ -156,7 +150,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector002, TestSize.Level1)
      */
     vector<uint8_t> writeData;
     uint32_t len = Parcel::GetVectorLen<uint8_t>(writeData);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteVector<uint8_t>(writeData);
@@ -173,7 +167,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector002, TestSize.Level1)
     EXPECT_TRUE(readLen == len);
     EXPECT_TRUE(readData.size() == writeData.size());
     EXPECT_TRUE(DistributedDBToolsUnitTest::CompareVector<uint8_t>(writeData, readData));
-    delete []buf;
+    delete[] buf;
 }
 
 /**
@@ -189,9 +183,9 @@ HWTEST_F(DistributedDBParcelTest, WriteVector003, TestSize.Level1)
      * @tc.steps: step1. create a vector, and write it into a buffer;
      * @tc.expected: step1. write ok;
      */
-    vector<uint32_t> writeData = {1, 2, 5, 7, 20, 30, 99, 0xffffffff, 0x5678, 0x98765432, 0xabcdef12};
+    vector<uint32_t> writeData = { 1, 2, 5, 7, 20, 30, 99, 0xffffffff, 0x5678, 0x98765432, 0xabcdef12 };
     uint32_t len = Parcel::GetVectorLen<uint32_t>(writeData);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteVector<uint32_t>(writeData);
@@ -208,7 +202,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector003, TestSize.Level1)
     EXPECT_TRUE(readLen == len);
     EXPECT_TRUE(readData.size() == writeData.size());
     EXPECT_TRUE(DistributedDBToolsUnitTest::CompareVector<uint32_t>(writeData, readData));
-    delete []buf;
+    delete[] buf;
 }
 
 /**
@@ -226,7 +220,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector004, TestSize.Level1)
      */
     vector<uint32_t> writeData;
     uint32_t len = Parcel::GetVectorLen<uint32_t>(writeData);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteVector<uint32_t>(writeData);
@@ -243,7 +237,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector004, TestSize.Level1)
     EXPECT_TRUE(readLen == len);
     EXPECT_TRUE(readData.size() == writeData.size());
     EXPECT_TRUE(DistributedDBToolsUnitTest::CompareVector<uint32_t>(writeData, readData));
-    delete []buf;
+    delete[] buf;
 }
 
 /**
@@ -259,10 +253,10 @@ HWTEST_F(DistributedDBParcelTest, WriteVector005, TestSize.Level1)
      * @tc.steps: step1. create a vector, and write it into a buffer;
      * @tc.expected: step1. write ok;
      */
-    vector<uint64_t> writeData = {1, 2, 5, 7, 20, 30, 99, 0xffffffffffffffff,
-        0x5678, 0x98765432ffffffff, 0xabcdef1212345678};
+    vector<uint64_t> writeData = { 1, 2, 5, 7, 20, 30, 99, 0xffffffffffffffff, 0x5678, 0x98765432ffffffff,
+        0xabcdef1212345678 };
     uint32_t len = Parcel::GetVectorLen<uint64_t>(writeData);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteVector<uint64_t>(writeData);
@@ -279,7 +273,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector005, TestSize.Level1)
     EXPECT_TRUE(readLen == len);
     EXPECT_TRUE(readData.size() == writeData.size());
     EXPECT_TRUE(DistributedDBToolsUnitTest::CompareVector<uint64_t>(writeData, readData));
-    delete []buf;
+    delete[] buf;
 }
 
 /**
@@ -297,7 +291,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector006, TestSize.Level1)
      */
     vector<uint64_t> writeData;
     uint32_t len = Parcel::GetVectorLen<uint64_t>(writeData);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteVector<uint64_t>(writeData);
@@ -314,7 +308,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector006, TestSize.Level1)
     EXPECT_TRUE(readLen == len);
     EXPECT_TRUE(readData.size() == writeData.size());
     EXPECT_TRUE(DistributedDBToolsUnitTest::CompareVector<uint64_t>(writeData, readData));
-    delete []buf;
+    delete[] buf;
 }
 
 /**
@@ -330,9 +324,9 @@ HWTEST_F(DistributedDBParcelTest, WriteVector007, TestSize.Level1)
      * @tc.steps: step1. create a vector, and write it into a buffer;
      * @tc.expected: step1. write ok;
      */
-    vector<uint8_t> writeData = {1, 2, 5, 7, 20, 30, 99};
+    vector<uint8_t> writeData = { 1, 2, 5, 7, 20, 30, 99 };
     uint32_t len = Parcel::GetVectorLen<uint8_t>(writeData);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteVector<uint8_t>(writeData);
@@ -342,7 +336,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector007, TestSize.Level1)
      * @tc.steps: step2. set a wrong len, the len is INT_MAX;
      * @tc.expected: the vector should be empty, and isError should be true.
      */
-    *(reinterpret_cast<uint32_t *>(buf)) = HostToNet(static_cast<uint32_t>(INT32_MAX));
+    *(reinterpret_cast<uint32_t*>(buf)) = HostToNet(static_cast<uint32_t>(INT32_MAX));
 
     /**
      * @tc.steps: step3. read the vector
@@ -354,7 +348,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector007, TestSize.Level1)
     EXPECT_TRUE(readParcel.IsError());
     EXPECT_TRUE(readLen == 0);
     EXPECT_TRUE(readData.size() == 0);
-    delete []buf;
+    delete[] buf;
 }
 
 /**
@@ -370,9 +364,9 @@ HWTEST_F(DistributedDBParcelTest, WriteVector008, TestSize.Level1)
      * @tc.steps: step1. create a vector, and write it into a buffer;
      * @tc.expected: step1. write ok;
      */
-    vector<uint8_t> writeData = {1, 2, 5, 7, 20, 30, 99, 0xff, 0xff, 0x1f, 0xab, 0x45};
+    vector<uint8_t> writeData = { 1, 2, 5, 7, 20, 30, 99, 0xff, 0xff, 0x1f, 0xab, 0x45 };
     uint32_t len = Parcel::GetVectorLen<uint8_t>(writeData);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteVector<uint8_t>(writeData);
@@ -382,7 +376,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector008, TestSize.Level1)
      * @tc.steps: step2. set a wrong len, the len is bigger than it should be;
      * @tc.expected: the vector should be empty, and isError should be true.
      */
-    *(reinterpret_cast<uint32_t *>(buf)) = HostToNet(static_cast<uint32_t>(writeData.size()) + 1);
+    *(reinterpret_cast<uint32_t*>(buf)) = HostToNet(static_cast<uint32_t>(writeData.size()) + 1);
 
     /**
      * @tc.steps: step3. read the vector
@@ -394,7 +388,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector008, TestSize.Level1)
     EXPECT_TRUE(readParcel.IsError());
     EXPECT_TRUE(readLen == 0);
     EXPECT_TRUE(readData.size() == 0);
-    delete []buf;
+    delete[] buf;
 }
 
 /**
@@ -410,9 +404,9 @@ HWTEST_F(DistributedDBParcelTest, WriteVector009, TestSize.Level1)
      * @tc.steps: step1. create a vector, and write it into a buffer;
      * @tc.expected: step1. write ok;
      */
-    vector<uint8_t> writeData = {1, 2, 5, 7, 20, 30, 99};
+    vector<uint8_t> writeData = { 1, 2, 5, 7, 20, 30, 99 };
     uint32_t len = Parcel::GetVectorLen<uint8_t>(writeData);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteVector<uint8_t>(writeData);
@@ -422,7 +416,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector009, TestSize.Level1)
      * @tc.steps: step2. set a wrong len, the len is smaller than it should be;
      * @tc.expected: the vector should be empty, and isError should be true;
      */
-    *(reinterpret_cast<uint32_t *>(buf)) = HostToNet(static_cast<uint32_t>(writeData.size()) - 1);
+    *(reinterpret_cast<uint32_t*>(buf)) = HostToNet(static_cast<uint32_t>(writeData.size()) - 1);
 
     /**
      * @tc.steps: step3. read the vector
@@ -435,7 +429,7 @@ HWTEST_F(DistributedDBParcelTest, WriteVector009, TestSize.Level1)
     EXPECT_TRUE(readLen != 0);
     EXPECT_TRUE(readData.size() == writeData.size() - 1);
     EXPECT_TRUE(DistributedDBToolsUnitTest::CompareVectorN<uint8_t>(readData, writeData, writeData.size() - 1));
-    delete []buf;
+    delete[] buf;
 }
 
 #ifndef LOW_LEVEL_MEM_DEV
@@ -456,11 +450,11 @@ HWTEST_F(DistributedDBParcelTest, WriteVector010, TestSize.Level2)
     uint32_t len = Parcel::GetVectorLen<uint8_t>(writeData);
     EXPECT_TRUE(len == 0);
     len = Parcel::GetEightByteAlign(static_cast<uint32_t>(INT32_MAX) + 4);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteVector<uint8_t>(writeData);
-    delete []buf;
+    delete[] buf;
     EXPECT_TRUE(ret != EOK);
 }
 #endif
@@ -480,7 +474,7 @@ HWTEST_F(DistributedDBParcelTest, WriteString001, TestSize.Level1)
      */
     string writeData("abcd1234ffff234");
     uint32_t len = Parcel::GetStringLen(writeData);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteString(writeData);
@@ -496,7 +490,7 @@ HWTEST_F(DistributedDBParcelTest, WriteString001, TestSize.Level1)
     EXPECT_TRUE(!readParcel.IsError());
     EXPECT_TRUE(readLen == len);
     EXPECT_TRUE(readData == writeData);
-    delete []buf;
+    delete[] buf;
 }
 
 /**
@@ -514,7 +508,7 @@ HWTEST_F(DistributedDBParcelTest, WriteString002, TestSize.Level1)
      */
     string writeData("abcd1234ffff234");
     uint32_t len = Parcel::GetStringLen(writeData);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteString(writeData);
@@ -524,7 +518,7 @@ HWTEST_F(DistributedDBParcelTest, WriteString002, TestSize.Level1)
      * @tc.steps: step2. set a wrong len, the len is smaller than it should be;
      * @tc.expected: the vector should be empty, and isError should be true;
      */
-    *(reinterpret_cast<uint32_t *>(buf)) = HostToNet(static_cast<uint32_t>(writeData.size()) - 1);
+    *(reinterpret_cast<uint32_t*>(buf)) = HostToNet(static_cast<uint32_t>(writeData.size()) - 1);
 
     /**
      * @tc.steps: step3. read the string
@@ -536,7 +530,7 @@ HWTEST_F(DistributedDBParcelTest, WriteString002, TestSize.Level1)
     EXPECT_TRUE(!readParcel.IsError());
     EXPECT_TRUE(readLen != 0);
     EXPECT_TRUE(readData == writeData.substr(0, writeData.size() - 1));
-    delete []buf;
+    delete[] buf;
 }
 
 /**
@@ -554,7 +548,7 @@ HWTEST_F(DistributedDBParcelTest, WriteString003, TestSize.Level1)
      */
     string writeData("abcd1234ffff2349poff");
     uint32_t len = Parcel::GetStringLen(writeData);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteString(writeData);
@@ -564,7 +558,7 @@ HWTEST_F(DistributedDBParcelTest, WriteString003, TestSize.Level1)
      * @tc.steps: step2. set a wrong len, the len is bigger than it should be;
      * @tc.expected: the string should be empty, and isError should be true;
      */
-    *(reinterpret_cast<uint32_t *>(buf)) = HostToNet(static_cast<uint32_t>(writeData.size()) + 1);
+    *(reinterpret_cast<uint32_t*>(buf)) = HostToNet(static_cast<uint32_t>(writeData.size()) + 1);
 
     /**
      * @tc.steps: step3. read the string
@@ -576,7 +570,7 @@ HWTEST_F(DistributedDBParcelTest, WriteString003, TestSize.Level1)
     EXPECT_TRUE(readParcel.IsError());
     EXPECT_TRUE(readLen == 0);
     EXPECT_TRUE(readData.size() == 0);
-    delete []buf;
+    delete[] buf;
 }
 
 /**
@@ -594,7 +588,7 @@ HWTEST_F(DistributedDBParcelTest, WriteString004, TestSize.Level1)
      */
     string writeData;
     uint32_t len = Parcel::GetStringLen(writeData);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteString(writeData);
@@ -610,7 +604,7 @@ HWTEST_F(DistributedDBParcelTest, WriteString004, TestSize.Level1)
     EXPECT_TRUE(!readParcel.IsError());
     EXPECT_TRUE(readLen != 0);
     EXPECT_TRUE(readData.size() == 0);
-    delete []buf;
+    delete[] buf;
 }
 
 /**
@@ -628,7 +622,7 @@ HWTEST_F(DistributedDBParcelTest, WriteString005, TestSize.Level1)
      */
     string writeData;
     uint32_t len = Parcel::GetStringLen(writeData);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteString(writeData);
@@ -638,7 +632,7 @@ HWTEST_F(DistributedDBParcelTest, WriteString005, TestSize.Level1)
      * @tc.steps: step2. set a wrong len, the len is INT32_MAX;
      * @tc.expected: the string should be empty, and isError should be true;
      */
-    *(reinterpret_cast<uint32_t *>(buf)) = HostToNet(static_cast<uint32_t>(INT32_MAX));
+    *(reinterpret_cast<uint32_t*>(buf)) = HostToNet(static_cast<uint32_t>(INT32_MAX));
 
     /**
      * @tc.steps: step3. read the string
@@ -650,7 +644,7 @@ HWTEST_F(DistributedDBParcelTest, WriteString005, TestSize.Level1)
     EXPECT_TRUE(readParcel.IsError());
     EXPECT_TRUE(readLen == 0);
     EXPECT_TRUE(readData.size() == 0);
-    delete []buf;
+    delete[] buf;
 }
 #ifndef LOW_LEVEL_MEM_DEV
 /**
@@ -670,11 +664,11 @@ HWTEST_F(DistributedDBParcelTest, WriteString006, TestSize.Level2)
     uint32_t len = Parcel::GetStringLen(writeData);
     EXPECT_TRUE(len == 0);
     len = Parcel::GetEightByteAlign(static_cast<uint32_t>(INT32_MAX) + 4);
-    uint8_t *buf = new (nothrow) uint8_t[len];
+    uint8_t* buf = new (nothrow) uint8_t[len];
     ASSERT_NE(buf, nullptr);
     Parcel writeParcel(buf, len);
     int ret = writeParcel.WriteString(writeData);
-    delete []buf;
+    delete[] buf;
     EXPECT_TRUE(ret != EOK);
 }
 #endif

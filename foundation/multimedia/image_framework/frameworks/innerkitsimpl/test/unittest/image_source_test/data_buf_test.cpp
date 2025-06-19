@@ -48,7 +48,7 @@ HWTEST_F(DataBufTest, DataBufTest_Write001, TestSize.Level3)
 HWTEST_F(DataBufTest, DataBufTest_GetUShort001, TestSize.Level3)
 {
     // Define test data
-    byte buf[2] = {0x01, 0x02};
+    byte buf[2] = { 0x01, 0x02 };
 
     // Test the littleEndian case
     uint16_t result = GetUShort(buf, littleEndian);
@@ -115,7 +115,7 @@ HWTEST_F(DataBufTest, DataBufTest_UL2Data001, TestSize.Level3)
 HWTEST_F(DataBufTest, DataBufTest_GetULong001, TestSize.Level3)
 {
     // Define test data
-    byte buf[4] = {0x01, 0x02, 0x03, 0x04};
+    byte buf[4] = { 0x01, 0x02, 0x03, 0x04 };
 
     // Test the littleEndian case
     uint32_t result = GetULong(buf, littleEndian);

@@ -136,7 +136,7 @@ int32_t PlayerCallbackTest::SpeedSync()
     return MSERR_OK;
 }
 
-int32_t PlayerCallbackTest::TrackSync(bool &trackChange)
+int32_t PlayerCallbackTest::TrackSync(bool& trackChange)
 {
     if (trackDoneFlag_ == false) {
         std::unique_lock<std::mutex> lockTrackDone(mutexCond_);
@@ -155,9 +155,7 @@ int32_t PlayerCallbackTest::TrackInfoUpdateSync()
 {
     if (trackInfoUpdate_ == false) {
         std::unique_lock<std::mutex> lock(mutexCond_);
-        condVarTrackInfoUpdate_.wait_for(lock, std::chrono::seconds(waitsecond), [this]() {
-            return trackInfoUpdate_;
-        });
+        condVarTrackInfoUpdate_.wait_for(lock, std::chrono::seconds(waitsecond), [this]() { return trackInfoUpdate_; });
         if (trackInfoUpdate_ == false) {
             return -1;
         }
@@ -166,7 +164,7 @@ int32_t PlayerCallbackTest::TrackInfoUpdateSync()
     return MSERR_OK;
 }
 
-void PlayerCallbackTest::HandleTrackChangeCallback(int32_t extra, const Format &infoBody)
+void PlayerCallbackTest::HandleTrackChangeCallback(int32_t extra, const Format& infoBody)
 {
     (void)extra;
     trackChange_ = true;
@@ -179,7 +177,7 @@ void PlayerCallbackTest::HandleTrackChangeCallback(int32_t extra, const Format &
     condVarTrackDone_.notify_all();
 }
 
-void PlayerCallbackTest::HandleSubtitleCallback(int32_t extra, const Format &infoBody)
+void PlayerCallbackTest::HandleSubtitleCallback(int32_t extra, const Format& infoBody)
 {
     (void)extra;
     infoBody.GetStringValue(std::string(PlayerKeys::SUBTITLE_TEXT), text_);
@@ -188,7 +186,7 @@ void PlayerCallbackTest::HandleSubtitleCallback(int32_t extra, const Format &inf
     condVarText_.notify_all();
 }
 
-void PlayerCallbackTest::HandleTrackInfoCallback(int32_t extra, const Format &infoBody)
+void PlayerCallbackTest::HandleTrackInfoCallback(int32_t extra, const Format& infoBody)
 {
     (void)extra;
     std::cout << "track info update" << std::endl;
@@ -196,7 +194,7 @@ void PlayerCallbackTest::HandleTrackInfoCallback(int32_t extra, const Format &in
     condVarTrackInfoUpdate_.notify_all();
 }
 
-void PlayerCallbackTest::OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void PlayerCallbackTest::OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     switch (type) {
         case INFO_TYPE_SEEKDONE:
@@ -247,14 +245,14 @@ void PlayerCallbackTest::OnInfo(PlayerOnInfoType type, int32_t extra, const Form
 std::string PlayerCallbackTest::SubtitleTextUpdate(std::string text)
 {
     std::unique_lock<std::mutex> lock(subtitleMutex_);
-    std::cout << "wait for text update" <<std::endl;
+    std::cout << "wait for text update" << std::endl;
     condVarText_.wait_for(lock, std::chrono::seconds(waitsecond), [&, this]() {
         if (text_ != text) {
             return textUpdate_ = false;
         }
         return textUpdate_;
     });
-    std::cout << "text updated" <<std::endl;
+    std::cout << "text updated" << std::endl;
     textUpdate_ = false;
     return text_;
 }
@@ -264,7 +262,7 @@ PlayerStates PlayerCallbackTest::GetState()
     return state_;
 }
 
-void PlayerCallbackTest::OnError(int32_t errorCode, const std::string &errorMsg)
+void PlayerCallbackTest::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     if (!trackDoneFlag_) {
         trackDoneFlag_ = true;
@@ -288,7 +286,7 @@ void PlayerCallbackTest::Notify(PlayerStates currentState)
     }
 }
 
-void PlayerCallbackTest::SeekNotify(int32_t extra, const Format &infoBody)
+void PlayerCallbackTest::SeekNotify(int32_t extra, const Format& infoBody)
 {
     if (seekMode_ == PlayerSeekMode::SEEK_CLOSEST) {
         if (seekPosition_ == extra) {
@@ -327,7 +325,7 @@ sptr<Surface> PlayerMock::GetVideoSurface()
     return surfaceNode->GetSurface();
 }
 
-PlayerMock::PlayerMock(std::shared_ptr<PlayerCallbackTest> &callback)
+PlayerMock::PlayerMock(std::shared_ptr<PlayerCallbackTest>& callback)
 {
     callback_ = callback;
 }
@@ -338,7 +336,7 @@ PlayerMock::~PlayerMock()
         previewWindow_->Destroy();
         previewWindow_ = nullptr;
     }
-    
+
     if (previewWindowNext_ != nullptr) {
         previewWindowNext_->Destroy();
         previewWindowNext_ = nullptr;
@@ -351,7 +349,7 @@ bool PlayerMock::CreatePlayer()
     return player_ != nullptr;
 }
 
-int32_t PlayerMock::SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy)
+int32_t PlayerMock::SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     return player_->SetMediaSource(mediaSource, strategy);
@@ -371,7 +369,7 @@ int32_t PlayerMock::SetSource(int32_t fd, int64_t offset, int64_t size)
     return player_->SetSource(fd, offset, size);
 }
 
-int32_t PlayerMock::SetSource(const std::string &path, int64_t offset, int64_t size)
+int32_t PlayerMock::SetSource(const std::string& path, int64_t offset, int64_t size)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(player_ != nullptr, -1, "player_ == nullptr");
     std::string rawFile = path.substr(strlen("file://"));
@@ -401,7 +399,7 @@ int32_t PlayerMock::SetSource(const std::string &path, int64_t offset, int64_t s
     return ret;
 }
 
-int32_t PlayerMock::SetDataSrc(const std::string &path, int32_t size, bool seekable)
+int32_t PlayerMock::SetDataSrc(const std::string& path, int32_t size, bool seekable)
 {
     if (seekable) {
         dataSrc_ = MediaDataSourceTestSeekable::Create(path, size);
@@ -476,7 +474,7 @@ int32_t PlayerMock::Stop()
     return ret;
 }
 
-void PlayerMock::SeekPrepare(int32_t &mseconds, PlayerSeekMode &mode)
+void PlayerMock::SeekPrepare(int32_t& mseconds, PlayerSeekMode& mode)
 {
     UNITTEST_CHECK_AND_RETURN_LOG(player_ != nullptr && callback_ != nullptr, "player or callback is nullptr");
     int32_t duration = 0;
@@ -551,26 +549,26 @@ int32_t PlayerMock::SetLooping(bool loop)
     return player_->SetLooping(loop);
 }
 
-int32_t PlayerMock::GetCurrentTime(int32_t &currentTime)
+int32_t PlayerMock::GetCurrentTime(int32_t& currentTime)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(player_ != nullptr, -1, "player_ == nullptr");
     std::unique_lock<std::mutex> lock(mutex_);
     return player_->GetCurrentTime(currentTime);
 }
 
-int32_t PlayerMock::GetVideoTrackInfo(std::vector<Format> &videoTrack)
+int32_t PlayerMock::GetVideoTrackInfo(std::vector<Format>& videoTrack)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(player_ != nullptr, -1, "player_ == nullptr");
     return player_->GetVideoTrackInfo(videoTrack);
 }
 
-int32_t PlayerMock::GetPlaybackInfo(Format &playbackInfo)
+int32_t PlayerMock::GetPlaybackInfo(Format& playbackInfo)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(player_ != nullptr, -1, "player_ == nullptr");
     return player_->GetPlaybackInfo(playbackInfo);
 }
 
-int32_t PlayerMock::GetAudioTrackInfo(std::vector<Format> &audioTrack)
+int32_t PlayerMock::GetAudioTrackInfo(std::vector<Format>& audioTrack)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(player_ != nullptr, -1, "player_ == nullptr");
     return player_->GetAudioTrackInfo(audioTrack);
@@ -588,7 +586,7 @@ int32_t PlayerMock::GetVideoHeight()
     return player_->GetVideoHeight();
 }
 
-int32_t PlayerMock::GetDuration(int32_t &duration)
+int32_t PlayerMock::GetDuration(int32_t& duration)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(player_ != nullptr, -1, "player_ == nullptr");
     return player_->GetDuration(duration);
@@ -605,7 +603,7 @@ int32_t PlayerMock::SetPlaybackSpeed(PlaybackRateMode mode)
     return player_->SetPlaybackSpeed(mode);
 }
 
-int32_t PlayerMock::GetPlaybackSpeed(PlaybackRateMode &mode)
+int32_t PlayerMock::GetPlaybackSpeed(PlaybackRateMode& mode)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(player_ != nullptr, -1, "player_ == nullptr");
     return player_->GetPlaybackSpeed(mode);
@@ -631,13 +629,13 @@ bool PlayerMock::IsLooping()
     return player_->IsLooping();
 }
 
-int32_t PlayerMock::SetParameter(const Format &param)
+int32_t PlayerMock::SetParameter(const Format& param)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(player_ != nullptr, -1, "player_ == nullptr");
     return player_->SetParameter(param);
 }
 
-int32_t PlayerMock::SetPlayerCallback(const std::shared_ptr<PlayerCallback> &callback)
+int32_t PlayerMock::SetPlayerCallback(const std::shared_ptr<PlayerCallback>& callback)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(player_ != nullptr, -1, "player_ == nullptr");
     std::unique_lock<std::mutex> lock(mutex_);
@@ -651,7 +649,7 @@ int32_t PlayerMock::SetVideoSurface(sptr<Surface> surface)
     return player_->SetVideoSurface(surface);
 }
 
-int32_t PlayerMock::SelectTrack(int32_t index, bool &trackChange)
+int32_t PlayerMock::SelectTrack(int32_t index, bool& trackChange)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(player_ != nullptr && callback_ != nullptr, -1, "player or callback is nullptr");
     std::unique_lock<std::mutex> lock(mutex_);
@@ -663,7 +661,7 @@ int32_t PlayerMock::SelectTrack(int32_t index, bool &trackChange)
     return ret;
 }
 
-int32_t PlayerMock::DeselectTrack(int32_t index, bool &trackChange)
+int32_t PlayerMock::DeselectTrack(int32_t index, bool& trackChange)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(player_ != nullptr && callback_ != nullptr, -1, "player or callback is nullptr");
     std::unique_lock<std::mutex> lock(mutex_);
@@ -675,14 +673,14 @@ int32_t PlayerMock::DeselectTrack(int32_t index, bool &trackChange)
     return ret;
 }
 
-int32_t PlayerMock::GetCurrentTrack(int32_t trackType, int32_t &index)
+int32_t PlayerMock::GetCurrentTrack(int32_t trackType, int32_t& index)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(player_ != nullptr, -1, "player_ == nullptr");
     std::unique_lock<std::mutex> lock(mutex_);
     return player_->GetCurrentTrack(trackType, index);
 }
 
-int32_t PlayerMock::AddSubSource(const std::string &url)
+int32_t PlayerMock::AddSubSource(const std::string& url)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(player_ != nullptr && callback_ != nullptr, -1, "player or callback is nullptr");
     (void)player_->AddSubSource(url);
@@ -690,7 +688,7 @@ int32_t PlayerMock::AddSubSource(const std::string &url)
     return callback_->TrackInfoUpdateSync();
 }
 
-int32_t PlayerMock::AddSubSource(const std::string &path, int64_t offset, int64_t size)
+int32_t PlayerMock::AddSubSource(const std::string& path, int64_t offset, int64_t size)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(player_ != nullptr && callback_ != nullptr, -1, "player or callback is nullptr");
     std::string rawFile = path.substr(strlen("file://"));

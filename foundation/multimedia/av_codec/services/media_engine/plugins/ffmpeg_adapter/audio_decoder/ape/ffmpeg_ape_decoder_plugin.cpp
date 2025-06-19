@@ -26,7 +26,7 @@ using namespace OHOS::Media;
 using namespace OHOS::Media::Plugins;
 using namespace Ffmpeg;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-FFmpegAPEDecoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-FFmpegAPEDecoderPlugin" };
 
 constexpr int MIN_CHANNELS = 1;
 constexpr int MAX_CHANNELS = 2;
@@ -41,8 +41,7 @@ namespace Plugins {
 namespace Ffmpeg {
 FFmpegAPEDecoderPlugin::FFmpegAPEDecoderPlugin(const std::string& name)
     : CodecPlugin(name), channels_(0), basePlugin(std::make_unique<FfmpegBaseDecoder>())
-{
-}
+{}
 
 FFmpegAPEDecoderPlugin::~FFmpegAPEDecoderPlugin()
 {
@@ -77,7 +76,7 @@ Status FFmpegAPEDecoderPlugin::Stop()
     return Status::OK;
 }
 
-bool FFmpegAPEDecoderPlugin::SetSamplerate(const std::shared_ptr<Meta> &parameter)
+bool FFmpegAPEDecoderPlugin::SetSamplerate(const std::shared_ptr<Meta>& parameter)
 {
     int32_t sampleRate;
     parameter->GetData(Tag::AUDIO_SAMPLE_RATE, sampleRate);
@@ -90,7 +89,7 @@ bool FFmpegAPEDecoderPlugin::SetSamplerate(const std::shared_ptr<Meta> &paramete
     return true;
 }
 
-Status FFmpegAPEDecoderPlugin::SetParameter(const std::shared_ptr<Meta> &parameter)
+Status FFmpegAPEDecoderPlugin::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     Status ret = basePlugin->AllocateContext("ape");
     if (!SetSamplerate(parameter)) {
@@ -111,7 +110,7 @@ Status FFmpegAPEDecoderPlugin::SetParameter(const std::shared_ptr<Meta> &paramet
     auto codecCtx = basePlugin->GetCodecContext();
     if (codecCtx->extradata == nullptr) {
         codecCtx->extradata_size = EXTRA_DATA_SIZE; // 6bits
-        codecCtx->extradata = static_cast<uint8_t *>(av_mallocz(EXTRA_DATA_SIZE + AV_INPUT_BUFFER_PADDING_SIZE));
+        codecCtx->extradata = static_cast<uint8_t*>(av_mallocz(EXTRA_DATA_SIZE + AV_INPUT_BUFFER_PADDING_SIZE));
         int16_t fakedata[3]; // 3 int16_t data
         fakedata[0] = 3990;  // 3990 version
         fakedata[1] = 2000;  // 2000 complexity
@@ -149,29 +148,29 @@ int32_t FFmpegAPEDecoderPlugin::SetBitsDepth(AudioSampleFormat sampleFmt)
     return ret;
 }
 
-Status FFmpegAPEDecoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
+Status FFmpegAPEDecoderPlugin::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     parameter->SetData(Tag::MIME_TYPE, MediaAVCodec::AVCodecMimeType::MEDIA_MIMETYPE_AUDIO_APE);
     parameter = basePlugin->GetFormat();
     return Status::OK;
 }
 
-Status FFmpegAPEDecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer)
+Status FFmpegAPEDecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer>& inputBuffer)
 {
     return basePlugin->ProcessSendData(inputBuffer);
 }
 
-Status FFmpegAPEDecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer)
+Status FFmpegAPEDecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer>& outputBuffer)
 {
     return basePlugin->ProcessReceiveData(outputBuffer);
 }
 
-Status FFmpegAPEDecoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers)
+Status FFmpegAPEDecoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>>& inputBuffers)
 {
     return Status::OK;
 }
 
-Status FFmpegAPEDecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers)
+Status FFmpegAPEDecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>>& outputBuffers)
 {
     return Status::OK;
 }
@@ -186,7 +185,7 @@ Status FFmpegAPEDecoderPlugin::Release()
     return basePlugin->Release();
 }
 
-bool FFmpegAPEDecoderPlugin::CheckChannelCount(const std::shared_ptr<Meta> &format)
+bool FFmpegAPEDecoderPlugin::CheckChannelCount(const std::shared_ptr<Meta>& format)
 {
     if (!format->GetData(Tag::AUDIO_CHANNEL_COUNT, channels_)) {
         AVCODEC_LOGE("parameter channel_count missing");

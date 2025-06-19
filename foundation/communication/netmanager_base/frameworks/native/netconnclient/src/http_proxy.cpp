@@ -28,12 +28,12 @@ static const size_t BASE_DEC = 10;
 
 HttpProxy::HttpProxy() : port_(0) {}
 
-HttpProxy::HttpProxy(std::string host, uint16_t port, const std::list<std::string> &exclusionList) : port_(0)
+HttpProxy::HttpProxy(std::string host, uint16_t port, const std::list<std::string>& exclusionList) : port_(0)
 {
     if (host.size() <= MAX_URL_SIZE) {
         host_ = std::move(host);
         port_ = port;
-        for (const auto &s : exclusionList) {
+        for (const auto& s : exclusionList) {
             if (s.size() <= MAX_URL_SIZE) {
                 exclusionList_.push_back(s);
             }
@@ -71,18 +71,18 @@ std::list<std::string> HttpProxy::GetExclusionList() const
     return exclusionList_;
 }
 
-bool HttpProxy::operator==(const HttpProxy &httpProxy) const
+bool HttpProxy::operator==(const HttpProxy& httpProxy) const
 {
     return (host_ == httpProxy.host_ && port_ == httpProxy.port_ && exclusionList_ == httpProxy.exclusionList_ &&
             username_ == httpProxy.username_ && password_ == httpProxy.password_);
 }
 
-bool HttpProxy::operator!=(const HttpProxy &httpProxy) const
+bool HttpProxy::operator!=(const HttpProxy& httpProxy) const
 {
     return !(httpProxy == *this);
 }
 
-bool HttpProxy::Marshalling(Parcel &parcel) const
+bool HttpProxy::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteString(host_)) {
         return false;
@@ -97,7 +97,7 @@ bool HttpProxy::Marshalling(Parcel &parcel) const
     }
 
     uint32_t size = 0;
-    for (const auto &s : exclusionList_) {
+    for (const auto& s : exclusionList_) {
         if (!parcel.WriteString(s)) {
             return false;
         }
@@ -111,7 +111,7 @@ bool HttpProxy::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool HttpProxy::Unmarshalling(Parcel &parcel, HttpProxy &httpProxy)
+bool HttpProxy::Unmarshalling(Parcel& parcel, HttpProxy& httpProxy)
 {
     std::string host;
     if (!parcel.ReadString(host)) {
@@ -133,7 +133,7 @@ bool HttpProxy::Unmarshalling(Parcel &parcel, HttpProxy &httpProxy)
     }
 
     if (size == 0) {
-        httpProxy = {host, port, {}};
+        httpProxy = { host, port, {} };
         return true;
     }
 
@@ -152,7 +152,7 @@ bool HttpProxy::Unmarshalling(Parcel &parcel, HttpProxy &httpProxy)
         }
     }
 
-    httpProxy = {host, port, exclusionList};
+    httpProxy = { host, port, exclusionList };
     parcel.ReadString(httpProxy.username_);
     parcel.ReadString(httpProxy.password_);
     return true;
@@ -166,7 +166,7 @@ std::string HttpProxy::ToString() const
     s.append(tab);
     s.append(std::to_string(port_));
     s.append(tab);
-    for (const auto &e : exclusionList_) {
+    for (const auto& e : exclusionList_) {
         s.append(e);
         s.append(",");
     }
@@ -176,9 +176,9 @@ std::string HttpProxy::ToString() const
 struct Parser {
     Parser(std::string::const_iterator begin, std::string::const_iterator end) : begin(begin), end(end) {}
 
-    static std::optional<uint16_t> ParsePort(const std::string &portStr)
+    static std::optional<uint16_t> ParsePort(const std::string& portStr)
     {
-        char *strEnd = nullptr;
+        char* strEnd = nullptr;
         auto port = std::strtol(portStr.c_str(), &strEnd, BASE_DEC);
         if (strEnd == portStr.c_str() || port < 0 || port > std::numeric_limits<uint16_t>::max()) {
             return std::nullopt;
@@ -186,7 +186,7 @@ struct Parser {
         return static_cast<uint16_t>(port);
     }
 
-    static std::list<std::string> ParseProxyExclusionList(const std::string &exclusionList)
+    static std::list<std::string> ParseProxyExclusionList(const std::string& exclusionList)
     {
         std::list<std::string> exclusionItems;
         std::stringstream ss(exclusionList);
@@ -238,7 +238,7 @@ struct Parser {
     std::string::const_iterator end;
 };
 
-std::optional<HttpProxy> HttpProxy::FromString(const std::string &str)
+std::optional<HttpProxy> HttpProxy::FromString(const std::string& str)
 {
     Parser parser(str.cbegin(), str.cend());
     auto host = parser.GetHost();

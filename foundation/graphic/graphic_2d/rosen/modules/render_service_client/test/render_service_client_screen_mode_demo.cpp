@@ -37,21 +37,21 @@ public:
         while (true) {
             decltype(supportedModes_.size()) size = supportedModes_.size();
             if (size == 0) {
-                std::cout << "The default screen id is " << defaultDisplayId_ <<
-                    ", and it dosen't spupport any screen mode." << std::endl;
+                std::cout << "The default screen id is " << defaultDisplayId_
+                          << ", and it dosen't spupport any screen mode." << std::endl;
                 break;
             }
-            std::cout << "The default screen id is " << defaultDisplayId_ <<
-                ", and it spupports these screen modes:." << std::endl;
+            std::cout << "The default screen id is " << defaultDisplayId_ << ", and it spupports these screen modes:."
+                      << std::endl;
             for (decltype(supportedModes_.size()) i = 0; i < size; i++) {
-                std::cout << "supporedMode[" << i << "]: " << supportedModes_[i].GetScreenModeId() <<", " <<
-                    supportedModes_[i].GetScreenWidth() << "x" << supportedModes_[i].GetScreenHeight() <<
-                    ", refreshrate=" << supportedModes_[i].GetScreenRefreshRate() << std::endl;
+                std::cout << "supporedMode[" << i << "]: " << supportedModes_[i].GetScreenModeId() << ", "
+                          << supportedModes_[i].GetScreenWidth() << "x" << supportedModes_[i].GetScreenHeight()
+                          << ", refreshrate=" << supportedModes_[i].GetScreenRefreshRate() << std::endl;
             }
             RSScreenModeInfo currScreenMode = rsInterface_.GetScreenActiveMode(defaultDisplayId_);
-            std::cout << "The current active screen mode :\n modeId: " << currScreenMode.GetScreenModeId() <<", " <<
-                currScreenMode.GetScreenWidth() << "x" << currScreenMode.GetScreenHeight() <<
-                ", refreshrate=" << currScreenMode.GetScreenRefreshRate() << std::endl;
+            std::cout << "The current active screen mode :\n modeId: " << currScreenMode.GetScreenModeId() << ", "
+                      << currScreenMode.GetScreenWidth() << "x" << currScreenMode.GetScreenHeight()
+                      << ", refreshrate=" << currScreenMode.GetScreenRefreshRate() << std::endl;
 
             bool ret = ChangeScreenActiveMode();
             if (!ret) {
@@ -61,13 +61,14 @@ public:
 
         rsInterface_.SetScreenActiveMode(defaultDisplayId_, defaultModeId_);
         RSScreenModeInfo currScreenMode = rsInterface_.GetScreenActiveMode(defaultDisplayId_);
-        std::cout << "The current active screen mode :\n modeId: " << currScreenMode.GetScreenModeId() <<", " <<
-            currScreenMode.GetScreenWidth() << "x" << currScreenMode.GetScreenHeight() <<
-            ", refreshrate=" << currScreenMode.GetScreenRefreshRate() << std::endl;
+        std::cout << "The current active screen mode :\n modeId: " << currScreenMode.GetScreenModeId() << ", "
+                  << currScreenMode.GetScreenWidth() << "x" << currScreenMode.GetScreenHeight()
+                  << ", refreshrate=" << currScreenMode.GetScreenRefreshRate() << std::endl;
         std::cout << "Render service Client screen mode Demo.cpp testRun end\n";
     }
 
     ~RSScreenModeTestCase() {};
+
 private:
     RSScreenModeTestCase() : rsInterface_(RSInterfaces::GetInstance())
     {

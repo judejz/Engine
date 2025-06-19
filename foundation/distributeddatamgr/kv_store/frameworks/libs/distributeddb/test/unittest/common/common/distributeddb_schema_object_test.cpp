@@ -29,357 +29,361 @@ using namespace testing::ext;
 using namespace DistributedDB;
 
 namespace {
-    const std::string VALID_SCHEMA_FULL_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\","
-            "\"field_name2\":{"
-                "\"field_name3\":\"INTEGER, NOT NULL\","
-                "\"field_name4\":\"LONG, DEFAULT 100\","
-                "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
-                "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
-                "\"field_name7\":[],"
-                "\"field_name8\":{}"
-            "}"
-        "},"
-        "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2.field_name6\"]}";
-    const std::string VALID_SCHEMA_INDEX_EMPTY = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\""
-        "},"
-        "\"SCHEMA_INDEXES\":[]}";
-    const std::string VALID_SCHEMA_NO_INDEX = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\""
-        "}}";
-    const std::string VALID_SCHEMA_PRE_SUF_BLANK = "{\"SCHEMA_VERSION\":\" 1.0\","
-        "\"SCHEMA_MODE\":\"STRICT  \","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"   BOOL    \""
-        "}}";
+const std::string VALID_SCHEMA_FULL_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
+                                             "\"SCHEMA_MODE\":\"STRICT\","
+                                             "\"SCHEMA_DEFINE\":{"
+                                             "\"field_name1\":\"BOOL\","
+                                             "\"field_name2\":{"
+                                             "\"field_name3\":\"INTEGER, NOT NULL\","
+                                             "\"field_name4\":\"LONG, DEFAULT 100\","
+                                             "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
+                                             "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
+                                             "\"field_name7\":[],"
+                                             "\"field_name8\":{}"
+                                             "}"
+                                             "},"
+                                             "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2.field_name6\"]}";
+const std::string VALID_SCHEMA_INDEX_EMPTY = "{\"SCHEMA_VERSION\":\"1.0\","
+                                             "\"SCHEMA_MODE\":\"STRICT\","
+                                             "\"SCHEMA_DEFINE\":{"
+                                             "\"field_name1\":\"BOOL\""
+                                             "},"
+                                             "\"SCHEMA_INDEXES\":[]}";
+const std::string VALID_SCHEMA_NO_INDEX = "{\"SCHEMA_VERSION\":\"1.0\","
+                                          "\"SCHEMA_MODE\":\"STRICT\","
+                                          "\"SCHEMA_DEFINE\":{"
+                                          "\"field_name1\":\"BOOL\""
+                                          "}}";
+const std::string VALID_SCHEMA_PRE_SUF_BLANK = "{\"SCHEMA_VERSION\":\" 1.0\","
+                                               "\"SCHEMA_MODE\":\"STRICT  \","
+                                               "\"SCHEMA_DEFINE\":{"
+                                               "\"field_name1\":\"   BOOL    \""
+                                               "}}";
 
-    const std::string INVALID_SCHEMA_INVALID_JSON = "[\"$.field_name1\", \"$.field_name2.field_name6\"]";
-    const std::string INVALID_SCHEMA_LESS_META_FIELD = "{\"SCHEMA_VERSION\":\" 1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\"}";
-    const std::string INVALID_SCHEMA_MORE_META_FIELD = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\""
-        "},"
-        "\"SCHEMA_UNDEFINE_META_FIELD\":[]}";
-    const std::string INVALID_SCHEMA_WRONG_VERSION = "{\"SCHEMA_VERSION\":\"1.1\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\""
-        "}}";
-    const std::string INVALID_SCHEMA_WRONG_MODE = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"WRONG_MODE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\""
-        "}}";
+const std::string INVALID_SCHEMA_INVALID_JSON = "[\"$.field_name1\", \"$.field_name2.field_name6\"]";
+const std::string INVALID_SCHEMA_LESS_META_FIELD = "{\"SCHEMA_VERSION\":\" 1.0\","
+                                                   "\"SCHEMA_MODE\":\"STRICT\"}";
+const std::string INVALID_SCHEMA_MORE_META_FIELD = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                   "\"SCHEMA_MODE\":\"STRICT\","
+                                                   "\"SCHEMA_DEFINE\":{"
+                                                   "\"field_name1\":\"BOOL\""
+                                                   "},"
+                                                   "\"SCHEMA_UNDEFINE_META_FIELD\":[]}";
+const std::string INVALID_SCHEMA_WRONG_VERSION = "{\"SCHEMA_VERSION\":\"1.1\","
+                                                 "\"SCHEMA_MODE\":\"STRICT\","
+                                                 "\"SCHEMA_DEFINE\":{"
+                                                 "\"field_name1\":\"BOOL\""
+                                                 "}}";
+const std::string INVALID_SCHEMA_WRONG_MODE = "{\"SCHEMA_VERSION\":\"1.0\","
+                                              "\"SCHEMA_MODE\":\"WRONG_MODE\","
+                                              "\"SCHEMA_DEFINE\":{"
+                                              "\"field_name1\":\"BOOL\""
+                                              "}}";
 
-    const std::string INVALID_SCHEMA_DEFINE_EMPTY = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{}}";
-    const std::string INVALID_SCHEMA_DEFINE_NEST_TOO_DEEP = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":{"
-                "\"field_name2\":{"
-                    "\"field_name3\":{"
-                        "\"field_name4\":{"
-                            "\"field_name5\":{"
-        "}}}}}}}";
-    const std::string INVALID_SCHEMA_DEFINE_INVALID_FIELD_NAME = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"12345\":\"BOOL\""
-        "}}";
-    const std::string INVALID_SCHEMA_DEFINE_INVALID_FIELD_ATTR = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL, NOT NULL, DEFAULT null\""
-        "}}";
-    const std::string INVALID_SCHEMA_DEFINE_INVALID_ARRAY_TYPE = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":[3.14]"
-        "}}";
+const std::string INVALID_SCHEMA_DEFINE_EMPTY = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                "\"SCHEMA_MODE\":\"STRICT\","
+                                                "\"SCHEMA_DEFINE\":{}}";
+const std::string INVALID_SCHEMA_DEFINE_NEST_TOO_DEEP = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                        "\"SCHEMA_MODE\":\"STRICT\","
+                                                        "\"SCHEMA_DEFINE\":{"
+                                                        "\"field_name1\":{"
+                                                        "\"field_name2\":{"
+                                                        "\"field_name3\":{"
+                                                        "\"field_name4\":{"
+                                                        "\"field_name5\":{"
+                                                        "}}}}}}}";
+const std::string INVALID_SCHEMA_DEFINE_INVALID_FIELD_NAME = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                             "\"SCHEMA_MODE\":\"STRICT\","
+                                                             "\"SCHEMA_DEFINE\":{"
+                                                             "\"12345\":\"BOOL\""
+                                                             "}}";
+const std::string INVALID_SCHEMA_DEFINE_INVALID_FIELD_ATTR = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                             "\"SCHEMA_MODE\":\"STRICT\","
+                                                             "\"SCHEMA_DEFINE\":{"
+                                                             "\"field_name1\":\"BOOL, NOT NULL, DEFAULT null\""
+                                                             "}}";
+const std::string INVALID_SCHEMA_DEFINE_INVALID_ARRAY_TYPE = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                             "\"SCHEMA_MODE\":\"STRICT\","
+                                                             "\"SCHEMA_DEFINE\":{"
+                                                             "\"field_name1\":[3.14]"
+                                                             "}}";
 
-    const std::string INVALID_SCHEMA_INDEX_INVALID = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\""
-        "},"
-        "\"SCHEMA_INDEXES\":[true, false]}";
-    const std::string INVALID_SCHEMA_INDEX_PATH_INVALID = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\""
-        "},"
-        "\"SCHEMA_INDEXES\":[\".field_name1\"]}";
-    const std::string INVALID_SCHEMA_INDEX_PATH_NOT_EXIST = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\""
-        "},"
-        "\"SCHEMA_INDEXES\":[\"$.field_name2\"]}";
-    const std::string INVALID_SCHEMA_INDEX_PATH_NOT_INDEXABLE = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":[]"
-        "},"
-        "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
-    const std::string INVALID_SCHEMA_INDEX_PATH_DUPLICATE = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\""
-        "},"
-        "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name1\"]}";
+const std::string INVALID_SCHEMA_INDEX_INVALID = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                 "\"SCHEMA_MODE\":\"STRICT\","
+                                                 "\"SCHEMA_DEFINE\":{"
+                                                 "\"field_name1\":\"BOOL\""
+                                                 "},"
+                                                 "\"SCHEMA_INDEXES\":[true, false]}";
+const std::string INVALID_SCHEMA_INDEX_PATH_INVALID = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                      "\"SCHEMA_MODE\":\"STRICT\","
+                                                      "\"SCHEMA_DEFINE\":{"
+                                                      "\"field_name1\":\"BOOL\""
+                                                      "},"
+                                                      "\"SCHEMA_INDEXES\":[\".field_name1\"]}";
+const std::string INVALID_SCHEMA_INDEX_PATH_NOT_EXIST = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                        "\"SCHEMA_MODE\":\"STRICT\","
+                                                        "\"SCHEMA_DEFINE\":{"
+                                                        "\"field_name1\":\"BOOL\""
+                                                        "},"
+                                                        "\"SCHEMA_INDEXES\":[\"$.field_name2\"]}";
+const std::string INVALID_SCHEMA_INDEX_PATH_NOT_INDEXABLE = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                            "\"SCHEMA_MODE\":\"STRICT\","
+                                                            "\"SCHEMA_DEFINE\":{"
+                                                            "\"field_name1\":[]"
+                                                            "},"
+                                                            "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
+const std::string INVALID_SCHEMA_INDEX_PATH_DUPLICATE = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                        "\"SCHEMA_MODE\":\"STRICT\","
+                                                        "\"SCHEMA_DEFINE\":{"
+                                                        "\"field_name1\":\"BOOL\""
+                                                        "},"
+                                                        "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name1\"]}";
 
-    const std::string SCHEMA_COMPARE_BASELINE = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL, NOT NULL\","
-            "\"field_name2\":\"INTEGER, DEFAULT 100\","
-            "\"field_name3\":{"
-                "\"field_name4\":\"STRING\","
-                "\"field_name5\":{}"
-        "}},"
-        "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
-    const std::string SCHEMA_DEFINE_MORE_FIELD = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL, NOT NULL\","
-            "\"field_name2\":\"INTEGER, DEFAULT 100\","
-            "\"field_name3\":{"
-                "\"field_name4\":\"STRING\","
-                "\"field_more1\":\"LONG\","
-                "\"field_name5\":{"
-                    "\"field_more2\":\"DOUBLE\""
-        "}}},"
-        "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
-    const std::string SCHEMA_DEFINE_MORE_FIELD_NOTNULL_FORBID = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL, NOT NULL\","
-            "\"field_name2\":\"INTEGER, DEFAULT 100\","
-            "\"field_name3\":{"
-                "\"field_name4\":\"STRING\","
-                "\"field_more1\":\"LONG\","
-                "\"field_name5\":{"
-                    "\"field_more2\":\"DOUBLE, NOT NULL\""
-        "}}},"
-        "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
-    const std::string SCHEMA_DEFINE_MORE_FIELD_NOTNULL_PERMIT = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL, NOT NULL\","
-            "\"field_name2\":\"INTEGER, DEFAULT 100\","
-            "\"field_name3\":{"
-                "\"field_name4\":\"STRING\","
-                "\"field_more1\":\"LONG, NOT NULL, DEFAULT 88\","
-                "\"field_name5\":{"
-                    "\"field_more2\":\"DOUBLE\""
-        "}}},"
-        "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
-    const std::string SCHEMA_DEFINE_LESS_FIELD = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL, NOT NULL\","
-            "\"field_name2\":\"INTEGER, DEFAULT 100\","
-            "\"field_name3\":{"
-                "\"field_name5\":{}"
-        "}},"
-        "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
-    const std::string SCHEMA_INDEX_MORE = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL, NOT NULL\","
-            "\"field_name2\":\"INTEGER, DEFAULT 100\","
-            "\"field_name3\":{"
-                "\"field_name4\":\"STRING\","
-                "\"field_name5\":{}"
-        "}},"
-        "\"SCHEMA_INDEXES\":[\"field_name1\", [\"field_name2\", \"field_name3.field_name4\"]]}";
-    const std::string SCHEMA_INDEX_LESS = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL, NOT NULL\","
-            "\"field_name2\":\"INTEGER, DEFAULT 100\","
-            "\"field_name3\":{"
-                "\"field_name4\":\"STRING\","
-                "\"field_name5\":{}"
-        "}},"
-        "\"SCHEMA_INDEXES\":[]}";
-    const std::string SCHEMA_INDEX_CHANGE = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL, NOT NULL\","
-            "\"field_name2\":\"INTEGER, DEFAULT 100\","
-            "\"field_name3\":{"
-                "\"field_name4\":\"STRING\","
-                "\"field_name5\":{}"
-        "}},"
-        "\"SCHEMA_INDEXES\":[\"field_name1\", [\"field_name2\", \"field_name1\", \"field_name3.field_name4\"]]}";
-    const std::string SCHEMA_DEFINE_MORE_FIELD_MORE_INDEX = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL, NOT NULL\","
-            "\"field_name2\":\"INTEGER, DEFAULT 100\","
-            "\"field_name3\":{"
-                "\"field_name4\":\"STRING\","
-                "\"field_name5\":{"
-                    "\"field_more1\":\"DOUBLE\""
-        "}}},"
-        "\"SCHEMA_INDEXES\":[\"field_name1\", [\"field_name2\", \"field_name3.field_name4\"]]}";
-    const std::string SCHEMA_SKIPSIZE_DIFFER = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_SKIPSIZE\":1,"
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL, NOT NULL\","
-            "\"field_name2\":\"INTEGER, DEFAULT 100\","
-            "\"field_name3\":{"
-                "\"field_name4\":\"STRING\","
-                "\"field_name5\":{}"
-        "}},"
-        "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
-    const std::string SCHEMA_DEFINE_TYPE_DIFFER = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL, NOT NULL\","
-            "\"field_name2\":\"INTEGER, DEFAULT 100\","
-            "\"field_name3\":{"
-                "\"field_name4\":\"DOUBLE\","
-                "\"field_name5\":{}"
-        "}},"
-        "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
-    const std::string SCHEMA_DEFINE_NOTNULL_DIFFER = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\","
-            "\"field_name2\":\"INTEGER, DEFAULT 100\","
-            "\"field_name3\":{"
-                "\"field_name4\":\"STRING\","
-                "\"field_name5\":{}"
-        "}},"
-        "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
-    const std::string SCHEMA_DEFINE_DEFAULT_DIFFER = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL, NOT NULL\","
-            "\"field_name2\":\"INTEGER, DEFAULT 88\","
-            "\"field_name3\":{"
-                "\"field_name4\":\"STRING\","
-                "\"field_name5\":{}"
-        "}},"
-        "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
+const std::string SCHEMA_COMPARE_BASELINE = "{\"SCHEMA_VERSION\":\"1.0\","
+                                            "\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                            "\"SCHEMA_DEFINE\":{"
+                                            "\"field_name1\":\"BOOL, NOT NULL\","
+                                            "\"field_name2\":\"INTEGER, DEFAULT 100\","
+                                            "\"field_name3\":{"
+                                            "\"field_name4\":\"STRING\","
+                                            "\"field_name5\":{}"
+                                            "}},"
+                                            "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
+const std::string SCHEMA_DEFINE_MORE_FIELD = "{\"SCHEMA_VERSION\":\"1.0\","
+                                             "\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                             "\"SCHEMA_DEFINE\":{"
+                                             "\"field_name1\":\"BOOL, NOT NULL\","
+                                             "\"field_name2\":\"INTEGER, DEFAULT 100\","
+                                             "\"field_name3\":{"
+                                             "\"field_name4\":\"STRING\","
+                                             "\"field_more1\":\"LONG\","
+                                             "\"field_name5\":{"
+                                             "\"field_more2\":\"DOUBLE\""
+                                             "}}},"
+                                             "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
+const std::string SCHEMA_DEFINE_MORE_FIELD_NOTNULL_FORBID = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                            "\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                                            "\"SCHEMA_DEFINE\":{"
+                                                            "\"field_name1\":\"BOOL, NOT NULL\","
+                                                            "\"field_name2\":\"INTEGER, DEFAULT 100\","
+                                                            "\"field_name3\":{"
+                                                            "\"field_name4\":\"STRING\","
+                                                            "\"field_more1\":\"LONG\","
+                                                            "\"field_name5\":{"
+                                                            "\"field_more2\":\"DOUBLE, NOT NULL\""
+                                                            "}}},"
+                                                            "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
+const std::string SCHEMA_DEFINE_MORE_FIELD_NOTNULL_PERMIT = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                            "\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                                            "\"SCHEMA_DEFINE\":{"
+                                                            "\"field_name1\":\"BOOL, NOT NULL\","
+                                                            "\"field_name2\":\"INTEGER, DEFAULT 100\","
+                                                            "\"field_name3\":{"
+                                                            "\"field_name4\":\"STRING\","
+                                                            "\"field_more1\":\"LONG, NOT NULL, DEFAULT 88\","
+                                                            "\"field_name5\":{"
+                                                            "\"field_more2\":\"DOUBLE\""
+                                                            "}}},"
+                                                            "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
+const std::string SCHEMA_DEFINE_LESS_FIELD = "{\"SCHEMA_VERSION\":\"1.0\","
+                                             "\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                             "\"SCHEMA_DEFINE\":{"
+                                             "\"field_name1\":\"BOOL, NOT NULL\","
+                                             "\"field_name2\":\"INTEGER, DEFAULT 100\","
+                                             "\"field_name3\":{"
+                                             "\"field_name5\":{}"
+                                             "}},"
+                                             "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
+const std::string SCHEMA_INDEX_MORE =
+    "{\"SCHEMA_VERSION\":\"1.0\","
+    "\"SCHEMA_MODE\":\"COMPATIBLE\","
+    "\"SCHEMA_DEFINE\":{"
+    "\"field_name1\":\"BOOL, NOT NULL\","
+    "\"field_name2\":\"INTEGER, DEFAULT 100\","
+    "\"field_name3\":{"
+    "\"field_name4\":\"STRING\","
+    "\"field_name5\":{}"
+    "}},"
+    "\"SCHEMA_INDEXES\":[\"field_name1\", [\"field_name2\", \"field_name3.field_name4\"]]}";
+const std::string SCHEMA_INDEX_LESS = "{\"SCHEMA_VERSION\":\"1.0\","
+                                      "\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                      "\"SCHEMA_DEFINE\":{"
+                                      "\"field_name1\":\"BOOL, NOT NULL\","
+                                      "\"field_name2\":\"INTEGER, DEFAULT 100\","
+                                      "\"field_name3\":{"
+                                      "\"field_name4\":\"STRING\","
+                                      "\"field_name5\":{}"
+                                      "}},"
+                                      "\"SCHEMA_INDEXES\":[]}";
+const std::string SCHEMA_INDEX_CHANGE =
+    "{\"SCHEMA_VERSION\":\"1.0\","
+    "\"SCHEMA_MODE\":\"COMPATIBLE\","
+    "\"SCHEMA_DEFINE\":{"
+    "\"field_name1\":\"BOOL, NOT NULL\","
+    "\"field_name2\":\"INTEGER, DEFAULT 100\","
+    "\"field_name3\":{"
+    "\"field_name4\":\"STRING\","
+    "\"field_name5\":{}"
+    "}},"
+    "\"SCHEMA_INDEXES\":[\"field_name1\", [\"field_name2\", \"field_name1\", \"field_name3.field_name4\"]]}";
+const std::string SCHEMA_DEFINE_MORE_FIELD_MORE_INDEX =
+    "{\"SCHEMA_VERSION\":\"1.0\","
+    "\"SCHEMA_MODE\":\"COMPATIBLE\","
+    "\"SCHEMA_DEFINE\":{"
+    "\"field_name1\":\"BOOL, NOT NULL\","
+    "\"field_name2\":\"INTEGER, DEFAULT 100\","
+    "\"field_name3\":{"
+    "\"field_name4\":\"STRING\","
+    "\"field_name5\":{"
+    "\"field_more1\":\"DOUBLE\""
+    "}}},"
+    "\"SCHEMA_INDEXES\":[\"field_name1\", [\"field_name2\", \"field_name3.field_name4\"]]}";
+const std::string SCHEMA_SKIPSIZE_DIFFER = "{\"SCHEMA_VERSION\":\"1.0\","
+                                           "\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                           "\"SCHEMA_SKIPSIZE\":1,"
+                                           "\"SCHEMA_DEFINE\":{"
+                                           "\"field_name1\":\"BOOL, NOT NULL\","
+                                           "\"field_name2\":\"INTEGER, DEFAULT 100\","
+                                           "\"field_name3\":{"
+                                           "\"field_name4\":\"STRING\","
+                                           "\"field_name5\":{}"
+                                           "}},"
+                                           "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
+const std::string SCHEMA_DEFINE_TYPE_DIFFER = "{\"SCHEMA_VERSION\":\"1.0\","
+                                              "\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                              "\"SCHEMA_DEFINE\":{"
+                                              "\"field_name1\":\"BOOL, NOT NULL\","
+                                              "\"field_name2\":\"INTEGER, DEFAULT 100\","
+                                              "\"field_name3\":{"
+                                              "\"field_name4\":\"DOUBLE\","
+                                              "\"field_name5\":{}"
+                                              "}},"
+                                              "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
+const std::string SCHEMA_DEFINE_NOTNULL_DIFFER = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                 "\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                                 "\"SCHEMA_DEFINE\":{"
+                                                 "\"field_name1\":\"BOOL\","
+                                                 "\"field_name2\":\"INTEGER, DEFAULT 100\","
+                                                 "\"field_name3\":{"
+                                                 "\"field_name4\":\"STRING\","
+                                                 "\"field_name5\":{}"
+                                                 "}},"
+                                                 "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
+const std::string SCHEMA_DEFINE_DEFAULT_DIFFER = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                 "\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                                 "\"SCHEMA_DEFINE\":{"
+                                                 "\"field_name1\":\"BOOL, NOT NULL\","
+                                                 "\"field_name2\":\"INTEGER, DEFAULT 88\","
+                                                 "\"field_name3\":{"
+                                                 "\"field_name4\":\"STRING\","
+                                                 "\"field_name5\":{}"
+                                                 "}},"
+                                                 "\"SCHEMA_INDEXES\":[\"field_name1\"]}";
 
-    // Compare with VALID_SCHEMA_FULL_DEFINE
-    const std::string VALUE_LESS_FIELD = "{\"field_name1\":true,"
-        "\"field_name2\":{"
-            "\"field_name3\":100,"
-            "\"field_name8\":{"
-                "\"field_name9\":200"
-            "}"
-        "}}";
-    const std::string VALUE_MORE_FIELD = "{\"field_name1\":true,"
-        "\"field_name2\":{"
-            "\"field_name3\":100,"
-            "\"field_name4\":8589934592,"
-            "\"field_name5\":3.14,"
-            "\"field_name6\":\"3.1415926\","
-            "\"field_name7\":[true,1,\"inArray\"],"
-            "\"field_name8\":{"
-                "\"field_name9\":200"
-            "},"
-            "\"field_name10\":300"
-        "}}";
-    const std::string VALUE_TYPE_MISMATCH = "{\"field_name1\":true,"
-        "\"field_name2\":{"
-            "\"field_name3\":8589934592,"
-            "\"field_name4\":100,"
-            "\"field_name5\":3.14,"
-            "\"field_name6\":\"3.1415926\","
-            "\"field_name7\":[true,1,\"inArray\"],"
-            "\"field_name8\":{"
-                "\"field_name9\":200"
-            "}"
-        "}}";
-    const std::string VALUE_NOT_NULL_VIOLATION = "{\"field_name1\":true,"
-        "\"field_name2\":{"
-            "\"field_name3\":null,"
-            "\"field_name4\":8589934592,"
-            "\"field_name5\":3.14,"
-            "\"field_name6\":\"3.1415926\","
-            "\"field_name7\":[true,1,\"inArray\"],"
-            "\"field_name8\":{"
-                "\"field_name9\":200"
-            "}"
-        "}}";
-    const std::string VALUE_MATCH_STRICT_SCHEMA = "{\"field_name1\":true,"
-        "\"field_name2\":{"
-            "\"field_name3\":100,"
-            "\"field_name4\":8589934592,"
-            "\"field_name5\":3.14,"
-            "\"field_name6\":\"3.1415926\","
-            "\"field_name7\":[true,1,\"inArray\"],"
-            "\"field_name8\":{"
-                "\"field_name9\":200"
-            "}"
-        "}}";
+// Compare with VALID_SCHEMA_FULL_DEFINE
+const std::string VALUE_LESS_FIELD = "{\"field_name1\":true,"
+                                     "\"field_name2\":{"
+                                     "\"field_name3\":100,"
+                                     "\"field_name8\":{"
+                                     "\"field_name9\":200"
+                                     "}"
+                                     "}}";
+const std::string VALUE_MORE_FIELD = "{\"field_name1\":true,"
+                                     "\"field_name2\":{"
+                                     "\"field_name3\":100,"
+                                     "\"field_name4\":8589934592,"
+                                     "\"field_name5\":3.14,"
+                                     "\"field_name6\":\"3.1415926\","
+                                     "\"field_name7\":[true,1,\"inArray\"],"
+                                     "\"field_name8\":{"
+                                     "\"field_name9\":200"
+                                     "},"
+                                     "\"field_name10\":300"
+                                     "}}";
+const std::string VALUE_TYPE_MISMATCH = "{\"field_name1\":true,"
+                                        "\"field_name2\":{"
+                                        "\"field_name3\":8589934592,"
+                                        "\"field_name4\":100,"
+                                        "\"field_name5\":3.14,"
+                                        "\"field_name6\":\"3.1415926\","
+                                        "\"field_name7\":[true,1,\"inArray\"],"
+                                        "\"field_name8\":{"
+                                        "\"field_name9\":200"
+                                        "}"
+                                        "}}";
+const std::string VALUE_NOT_NULL_VIOLATION = "{\"field_name1\":true,"
+                                             "\"field_name2\":{"
+                                             "\"field_name3\":null,"
+                                             "\"field_name4\":8589934592,"
+                                             "\"field_name5\":3.14,"
+                                             "\"field_name6\":\"3.1415926\","
+                                             "\"field_name7\":[true,1,\"inArray\"],"
+                                             "\"field_name8\":{"
+                                             "\"field_name9\":200"
+                                             "}"
+                                             "}}";
+const std::string VALUE_MATCH_STRICT_SCHEMA = "{\"field_name1\":true,"
+                                              "\"field_name2\":{"
+                                              "\"field_name3\":100,"
+                                              "\"field_name4\":8589934592,"
+                                              "\"field_name5\":3.14,"
+                                              "\"field_name6\":\"3.1415926\","
+                                              "\"field_name7\":[true,1,\"inArray\"],"
+                                              "\"field_name8\":{"
+                                              "\"field_name9\":200"
+                                              "}"
+                                              "}}";
 
-    // For test lacking field.
-    const std::string SCHEMA_FOR_TEST_NOTNULL_AND_DEFAULT = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"no_notnull_no_default\":\"BOOL\","
-            "\"level_0_nest_0\":{"
-                "\"has_notnull_no_default\":\"INTEGER, NOT NULL\","
-                "\"level_1_nest_0\":{"
-                    "\"no_notnull_has_default\":\"LONG, DEFAULT 100\","
-                    "\"has_notnull_has_default\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
-                    "\"level_2_nest_0\":{"
-                        "\"extra_0\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
-                        "\"extra_1\":\"DOUBLE\","
-                        "\"extra_2\":[]"
-                    "},"
-                    "\"level_2_nest_1\":{"
-                        "\"extra_3\":\"STRING\","
-                        "\"extra_4\":{}"
-                    "}"
-                "}"
-            "}"
-        "}}";
-    const std::string VALUE_NO_LACK_FIELD = "{"
-        "\"no_notnull_no_default\":true,"
-        "\"level_0_nest_0\":{"
-            "\"has_notnull_no_default\":10010,"
-            "\"level_1_nest_0\":{"
-                "\"no_notnull_has_default\":10086,"
-                "\"has_notnull_has_default\":1.38064,"
-                "\"level_2_nest_0\":{"
-                    "\"extra_0\":\"BLOOM\","
-                    "\"extra_1\":2.71828,"
-                    "\"extra_2\":[]"
-                "},"
-                "\"level_2_nest_1\":{"
-                    "\"extra_3\":\"Prejudice\","
-                    "\"extra_4\":{}"
-                "}"
-            "}"
-        "}}";
-    const std::string VALUE_LACK_LEVEL_0_NEST_0 = "{\"no_notnull_no_default\":true}";
-    const std::string VALUE_LEVEL_0_NEST_0_NOT_OBJECT = "{\"no_notnull_no_default\":true,\"level_0_nest_0\":1}";
-    const std::string VALUE_LACK_LEVEL_1_NEST_0 = "{"
-        "\"no_notnull_no_default\":true,"
-        "\"level_0_nest_0\":{"
-            "\"has_notnull_no_default\":10010"
-        "}}";
+// For test lacking field.
+const std::string SCHEMA_FOR_TEST_NOTNULL_AND_DEFAULT =
+    "{\"SCHEMA_VERSION\":\"1.0\","
+    "\"SCHEMA_MODE\":\"COMPATIBLE\","
+    "\"SCHEMA_DEFINE\":{"
+    "\"no_notnull_no_default\":\"BOOL\","
+    "\"level_0_nest_0\":{"
+    "\"has_notnull_no_default\":\"INTEGER, NOT NULL\","
+    "\"level_1_nest_0\":{"
+    "\"no_notnull_has_default\":\"LONG, DEFAULT 100\","
+    "\"has_notnull_has_default\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
+    "\"level_2_nest_0\":{"
+    "\"extra_0\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
+    "\"extra_1\":\"DOUBLE\","
+    "\"extra_2\":[]"
+    "},"
+    "\"level_2_nest_1\":{"
+    "\"extra_3\":\"STRING\","
+    "\"extra_4\":{}"
+    "}"
+    "}"
+    "}"
+    "}}";
+const std::string VALUE_NO_LACK_FIELD = "{"
+                                        "\"no_notnull_no_default\":true,"
+                                        "\"level_0_nest_0\":{"
+                                        "\"has_notnull_no_default\":10010,"
+                                        "\"level_1_nest_0\":{"
+                                        "\"no_notnull_has_default\":10086,"
+                                        "\"has_notnull_has_default\":1.38064,"
+                                        "\"level_2_nest_0\":{"
+                                        "\"extra_0\":\"BLOOM\","
+                                        "\"extra_1\":2.71828,"
+                                        "\"extra_2\":[]"
+                                        "},"
+                                        "\"level_2_nest_1\":{"
+                                        "\"extra_3\":\"Prejudice\","
+                                        "\"extra_4\":{}"
+                                        "}"
+                                        "}"
+                                        "}}";
+const std::string VALUE_LACK_LEVEL_0_NEST_0 = "{\"no_notnull_no_default\":true}";
+const std::string VALUE_LEVEL_0_NEST_0_NOT_OBJECT = "{\"no_notnull_no_default\":true,\"level_0_nest_0\":1}";
+const std::string VALUE_LACK_LEVEL_1_NEST_0 = "{"
+                                              "\"no_notnull_no_default\":true,"
+                                              "\"level_0_nest_0\":{"
+                                              "\"has_notnull_no_default\":10010"
+                                              "}}";
 
-std::string SchemaSwitchMode(const std::string &oriSchemaStr)
+std::string SchemaSwitchMode(const std::string& oriSchemaStr)
 {
     std::string resultSchemaStr = oriSchemaStr;
     auto iterForStrict = std::search(resultSchemaStr.begin(), resultSchemaStr.end(),
@@ -398,7 +402,7 @@ std::string SchemaSwitchMode(const std::string &oriSchemaStr)
     }
     return oriSchemaStr;
 }
-}
+} // namespace
 
 class DistributedDBSchemaObjectTest : public testing::Test {
 public:
@@ -902,34 +906,35 @@ HWTEST_F(DistributedDBSchemaObjectTest, ValueEdit001, TestSize.Level1)
     FieldValue val;
 
     val.stringValue = "stringValue";
-    int errCode = testObject.InsertField(FieldPath{"L1F1", "L2F1", "L3F1", "L4F1"}, FieldType::LEAF_FIELD_STRING, val);
+    int errCode =
+        testObject.InsertField(FieldPath { "L1F1", "L2F1", "L3F1", "L4F1" }, FieldType::LEAF_FIELD_STRING, val);
     EXPECT_TRUE(errCode == E_OK);
     val.doubleValue = 1.1; // 1.1 for test
-    errCode = testObject.InsertField(FieldPath{"L1F1", "L2F1", "L3F1", "L4F2"}, FieldType::LEAF_FIELD_DOUBLE, val);
+    errCode = testObject.InsertField(FieldPath { "L1F1", "L2F1", "L3F1", "L4F2" }, FieldType::LEAF_FIELD_DOUBLE, val);
     EXPECT_TRUE(errCode == E_OK);
     val.longValue = INT64_MAX;
-    errCode = testObject.InsertField(FieldPath{"L1F1", "L2F1", "L3F2"}, FieldType::LEAF_FIELD_LONG, val);
+    errCode = testObject.InsertField(FieldPath { "L1F1", "L2F1", "L3F2" }, FieldType::LEAF_FIELD_LONG, val);
     EXPECT_TRUE(errCode == E_OK);
-    errCode = testObject.InsertField(FieldPath{"L1F1", "L2F2"}, FieldType::LEAF_FIELD_OBJECT, val);
+    errCode = testObject.InsertField(FieldPath { "L1F1", "L2F2" }, FieldType::LEAF_FIELD_OBJECT, val);
     EXPECT_TRUE(errCode == E_OK);
     val.integerValue = INT32_MIN;
-    errCode = testObject.InsertField(FieldPath{"L1F1", "L2F2", "L3F3"}, FieldType::LEAF_FIELD_INTEGER, val);
+    errCode = testObject.InsertField(FieldPath { "L1F1", "L2F2", "L3F3" }, FieldType::LEAF_FIELD_INTEGER, val);
     EXPECT_TRUE(errCode == E_OK);
     val.boolValue = true;
-    errCode = testObject.InsertField(FieldPath{"L1F1", "L2F2", "L3F4"}, FieldType::LEAF_FIELD_BOOL, val);
+    errCode = testObject.InsertField(FieldPath { "L1F1", "L2F2", "L3F4" }, FieldType::LEAF_FIELD_BOOL, val);
     EXPECT_TRUE(errCode == E_OK);
-    errCode = testObject.InsertField(FieldPath{"L1F2"}, FieldType::LEAF_FIELD_NULL, val);
+    errCode = testObject.InsertField(FieldPath { "L1F2" }, FieldType::LEAF_FIELD_NULL, val);
     EXPECT_TRUE(errCode == E_OK);
 
     /**
      * @tc.steps: step2. Delete value in ValueObject
      * @tc.expected: step2. Check delete successful
      */
-    errCode = testObject.DeleteField(FieldPath{"L1F1", "L2F1", "L3F1", "L4F1"});
+    errCode = testObject.DeleteField(FieldPath { "L1F1", "L2F1", "L3F1", "L4F1" });
     EXPECT_TRUE(errCode == E_OK);
-    errCode = testObject.DeleteField(FieldPath{"L1F1", "L2F1", "L3F1"});
+    errCode = testObject.DeleteField(FieldPath { "L1F1", "L2F1", "L3F1" });
     EXPECT_TRUE(errCode == E_OK);
-    errCode = testObject.DeleteField(FieldPath{"L1F1"});
+    errCode = testObject.DeleteField(FieldPath { "L1F1" });
     EXPECT_TRUE(errCode == E_OK);
 }
 
@@ -950,26 +955,26 @@ HWTEST_F(DistributedDBSchemaObjectTest, ValueEdit002, TestSize.Level1)
     FieldValue val;
 
     val.stringValue = "stringValue";
-    int errCode = testObject.InsertField(FieldPath{"L1F1", "L2F1", "L3F1"}, FieldType::LEAF_FIELD_STRING, val);
+    int errCode = testObject.InsertField(FieldPath { "L1F1", "L2F1", "L3F1" }, FieldType::LEAF_FIELD_STRING, val);
     EXPECT_TRUE(errCode == E_OK);
     val.doubleValue = 1.1; // 1.1 for test
-    errCode = testObject.InsertField(FieldPath{"L1F1", "L2F1", "L3F1"}, FieldType::LEAF_FIELD_DOUBLE, val);
+    errCode = testObject.InsertField(FieldPath { "L1F1", "L2F1", "L3F1" }, FieldType::LEAF_FIELD_DOUBLE, val);
     EXPECT_TRUE(errCode != E_OK);
     val.longValue = INT64_MAX;
-    errCode = testObject.InsertField(FieldPath{"L1F1", "L2F1", "L3F1", "L4F1"}, FieldType::LEAF_FIELD_LONG, val);
+    errCode = testObject.InsertField(FieldPath { "L1F1", "L2F1", "L3F1", "L4F1" }, FieldType::LEAF_FIELD_LONG, val);
     EXPECT_TRUE(errCode != E_OK);
 
     /**
      * @tc.steps: step2. Delete value in ValueObject
      * @tc.expected: step2. Check delete not successful
      */
-    errCode = testObject.DeleteField(FieldPath{"L1F1", "L2F1", "L3F1", "L4F1"});
+    errCode = testObject.DeleteField(FieldPath { "L1F1", "L2F1", "L3F1", "L4F1" });
     EXPECT_TRUE(errCode != E_OK);
 }
 
 namespace {
-void CheckValueLackField(const SchemaObject &schema, const std::string &oriValue, const std::string &lackField,
-    int expectErrCode, ValueObject &externalValueObject)
+void CheckValueLackField(const SchemaObject& schema, const std::string& oriValue, const std::string& lackField,
+    int expectErrCode, ValueObject& externalValueObject)
 {
     std::string valueStr = oriValue;
     auto startIter = std::search(valueStr.begin(), valueStr.end(), lackField.begin(), lackField.end());
@@ -980,13 +985,13 @@ void CheckValueLackField(const SchemaObject &schema, const std::string &oriValue
     EXPECT_EQ(errCode, expectErrCode);
 }
 
-void CheckValueLackField(const SchemaObject &schema, const std::string &oriValue, const std::string &lackField,
-    int expectErrCode)
+void CheckValueLackField(
+    const SchemaObject& schema, const std::string& oriValue, const std::string& lackField, int expectErrCode)
 {
     ValueObject valueObj;
     CheckValueLackField(schema, oriValue, lackField, expectErrCode, valueObj);
 }
-}
+} // namespace
 
 /**
  * @tc.name: Value LackField 001
@@ -1017,22 +1022,19 @@ HWTEST_F(DistributedDBSchemaObjectTest, ValueLackField001, TestSize.Level1)
      * @tc.steps: step3. check value lack field on has_notnull_no_default
      * @tc.expected: step3. E_VALUE_MISMATCH_CONSTRAINT
      */
-    CheckValueLackField(schema, VALUE_NO_LACK_FIELD, "\"has_notnull_no_default\":10010,",
-        -E_VALUE_MISMATCH_CONSTRAINT);
+    CheckValueLackField(schema, VALUE_NO_LACK_FIELD, "\"has_notnull_no_default\":10010,", -E_VALUE_MISMATCH_CONSTRAINT);
 
     /**
      * @tc.steps: step4. check value lack field on no_notnull_has_default
      * @tc.expected: step4. E_VALUE_MATCH_AMENDED
      */
-    CheckValueLackField(schema, VALUE_NO_LACK_FIELD, "\"no_notnull_has_default\":10086,",
-        -E_VALUE_MATCH_AMENDED);
+    CheckValueLackField(schema, VALUE_NO_LACK_FIELD, "\"no_notnull_has_default\":10086,", -E_VALUE_MATCH_AMENDED);
 
     /**
      * @tc.steps: step5. check value lack field on has_notnull_has_default
      * @tc.expected: step5. E_VALUE_MATCH_AMENDED
      */
-    CheckValueLackField(schema, VALUE_NO_LACK_FIELD, "\"has_notnull_has_default\":1.38064,",
-        -E_VALUE_MATCH_AMENDED);
+    CheckValueLackField(schema, VALUE_NO_LACK_FIELD, "\"has_notnull_has_default\":1.38064,", -E_VALUE_MATCH_AMENDED);
 
     /**
      * @tc.steps: step6. check value lack entire level_0_nest_0
@@ -1067,24 +1069,30 @@ HWTEST_F(DistributedDBSchemaObjectTest, ValueLackField002, TestSize.Level1)
     ValueObject val;
     CheckValueLackField(schema, VALUE_LACK_LEVEL_1_NEST_0, "", -E_VALUE_MATCH_AMENDED, val);
     // Check Field Existence or not
-    EXPECT_EQ(val.IsFieldPathExist(FieldPath{"level_0_nest_0", "level_1_nest_0"}), true);
-    EXPECT_EQ(val.IsFieldPathExist(FieldPath{"level_0_nest_0", "level_1_nest_0", "no_notnull_has_default"}), true);
-    EXPECT_EQ(val.IsFieldPathExist(FieldPath{"level_0_nest_0", "level_1_nest_0", "has_notnull_has_default"}), true);
-    EXPECT_EQ(val.IsFieldPathExist(FieldPath{"level_0_nest_0", "level_1_nest_0", "level_2_nest_0"}), true);
-    EXPECT_EQ(val.IsFieldPathExist(FieldPath{"level_0_nest_0", "level_1_nest_0", "level_2_nest_0", "extra_0"}), true);
-    EXPECT_EQ(val.IsFieldPathExist(FieldPath{"level_0_nest_0", "level_1_nest_0", "level_2_nest_0", "extra_1"}), false);
-    EXPECT_EQ(val.IsFieldPathExist(FieldPath{"level_0_nest_0", "level_1_nest_0", "level_2_nest_0", "extra_2"}), false);
-    EXPECT_EQ(val.IsFieldPathExist(FieldPath{"level_0_nest_0", "level_1_nest_0", "level_2_nest_1"}), false);
+    EXPECT_EQ(val.IsFieldPathExist(FieldPath { "level_0_nest_0", "level_1_nest_0" }), true);
+    EXPECT_EQ(val.IsFieldPathExist(FieldPath { "level_0_nest_0", "level_1_nest_0", "no_notnull_has_default" }), true);
+    EXPECT_EQ(val.IsFieldPathExist(FieldPath { "level_0_nest_0", "level_1_nest_0", "has_notnull_has_default" }), true);
+    EXPECT_EQ(val.IsFieldPathExist(FieldPath { "level_0_nest_0", "level_1_nest_0", "level_2_nest_0" }), true);
+    EXPECT_EQ(
+        val.IsFieldPathExist(FieldPath { "level_0_nest_0", "level_1_nest_0", "level_2_nest_0", "extra_0" }), true);
+    EXPECT_EQ(
+        val.IsFieldPathExist(FieldPath { "level_0_nest_0", "level_1_nest_0", "level_2_nest_0", "extra_1" }), false);
+    EXPECT_EQ(
+        val.IsFieldPathExist(FieldPath { "level_0_nest_0", "level_1_nest_0", "level_2_nest_0", "extra_2" }), false);
+    EXPECT_EQ(val.IsFieldPathExist(FieldPath { "level_0_nest_0", "level_1_nest_0", "level_2_nest_1" }), false);
     // Check Field value
     FieldValue theValue;
-    EXPECT_EQ(val.GetFieldValueByFieldPath(FieldPath{"level_0_nest_0", "level_1_nest_0", "no_notnull_has_default"},
-        theValue), E_OK);
+    EXPECT_EQ(val.GetFieldValueByFieldPath(
+                  FieldPath { "level_0_nest_0", "level_1_nest_0", "no_notnull_has_default" }, theValue),
+        E_OK);
     EXPECT_EQ(theValue.integerValue, 100);
-    EXPECT_EQ(val.GetFieldValueByFieldPath(FieldPath{"level_0_nest_0", "level_1_nest_0", "has_notnull_has_default"},
-        theValue), E_OK);
+    EXPECT_EQ(val.GetFieldValueByFieldPath(
+                  FieldPath { "level_0_nest_0", "level_1_nest_0", "has_notnull_has_default" }, theValue),
+        E_OK);
     EXPECT_LT(std::abs(theValue.doubleValue - 3.14), 0.1);
-    EXPECT_EQ(val.GetFieldValueByFieldPath(FieldPath{"level_0_nest_0", "level_1_nest_0", "level_2_nest_0", "extra_0"},
-        theValue), E_OK);
+    EXPECT_EQ(val.GetFieldValueByFieldPath(
+                  FieldPath { "level_0_nest_0", "level_1_nest_0", "level_2_nest_0", "extra_0" }, theValue),
+        E_OK);
     EXPECT_EQ(theValue.stringValue == std::string("3.1415"), true);
 }
 #endif

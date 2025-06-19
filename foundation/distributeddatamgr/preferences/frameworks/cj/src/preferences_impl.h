@@ -29,42 +29,42 @@ using RegisterMode = NativePreferences::PreferencesObserver::RegisterMode;
 
 class CJPreferencesObserver : public OHOS::NativePreferences::PreferencesObserver {
 public:
-    CJPreferencesObserver(std::function<void(std::string)> *callback,
-        const std::function<void(std::string)>& callbackRef);
-    void OnChange(const std::string &key) override;
-    std::function<void(std::string)> *m_callback;
+    CJPreferencesObserver(
+        std::function<void(std::string)>* callback, const std::function<void(std::string)>& callbackRef);
+    void OnChange(const std::string& key) override;
+    std::function<void(std::string)>* m_callback;
     std::function<void(std::string)> m_callbackRef;
 };
 
 class PreferencesImpl : public OHOS::FFI::FFIData {
 public:
-    explicit PreferencesImpl(OHOS::AbilityRuntime::Context* context,
-        const std::string& name, const std::string& dataGroupId, int32_t* errCode);
+    explicit PreferencesImpl(OHOS::AbilityRuntime::Context* context, const std::string& name,
+        const std::string& dataGroupId, int32_t* errCode);
 
-    static int32_t DeletePreferences(OHOS::AbilityRuntime::Context* context, const std::string &name,
-        const std::string &dataGroupId);
-    
-    static int32_t RemovePreferencesFromCache(OHOS::AbilityRuntime::Context* context, const std::string &name,
-        const std::string &dataGroupId);
+    static int32_t DeletePreferences(
+        OHOS::AbilityRuntime::Context* context, const std::string& name, const std::string& dataGroupId);
 
-    int32_t Delete(const std::string &key);
+    static int32_t RemovePreferencesFromCache(
+        OHOS::AbilityRuntime::Context* context, const std::string& name, const std::string& dataGroupId);
 
-    bool HasKey(const std::string &key);
+    int32_t Delete(const std::string& key);
 
-    bool HasRegisteredObserver(std::function<void(std::string)> *callback, RegisterMode mode);
+    bool HasKey(const std::string& key);
 
-    int32_t RegisterObserver(const std::string &mode, std::function<void(std::string)> *callback,
+    bool HasRegisteredObserver(std::function<void(std::string)>* callback, RegisterMode mode);
+
+    int32_t RegisterObserver(const std::string& mode, std::function<void(std::string)>* callback,
         const std::function<void(std::string)>& callbackRef);
 
-    int32_t UnRegisterObserver(const std::string &mode, std::function<void(std::string)> *callback);
+    int32_t UnRegisterObserver(const std::string& mode, std::function<void(std::string)>* callback);
 
-    int32_t UnRegisteredAllObservers(const std::string &mode);
+    int32_t UnRegisteredAllObservers(const std::string& mode);
 
-    RegisterMode ConvertToRegisterMode(const std::string &mode);
+    RegisterMode ConvertToRegisterMode(const std::string& mode);
 
-    ValueType Get(const std::string &key, const ValueType &defValue);
+    ValueType Get(const std::string& key, const ValueType& defValue);
 
-    int32_t Put(const std::string &key, const ValueType &value);
+    int32_t Put(const std::string& key, const ValueType& value);
 
     ValueTypes GetAll();
 
@@ -85,7 +85,7 @@ private:
     std::list<std::shared_ptr<CJPreferencesObserver>> localObservers_;
     std::list<std::shared_ptr<CJPreferencesObserver>> multiProcessObservers_;
 };
-}
-} // namespace OHOS::Preferences
+} // namespace Preferences
+} // namespace OHOS
 
 #endif // PREFERENCES_IMPL_h

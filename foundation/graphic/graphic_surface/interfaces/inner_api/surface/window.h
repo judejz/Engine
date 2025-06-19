@@ -39,49 +39,46 @@ OHNativeWindowBuffer* CreateNativeWindowBufferFromSurfaceBuffer(void* pSurfaceBu
 OHNativeWindowBuffer* CreateNativeWindowBufferFromNativeBuffer(OH_NativeBuffer* nativeBuffer);
 void DestroyNativeWindowBuffer(OHNativeWindowBuffer* buffer);
 
-int32_t NativeWindowRequestBuffer(OHNativeWindow *window, OHNativeWindowBuffer **buffer, int *fenceFd);
-int32_t NativeWindowFlushBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer,
-    int fenceFd, Region region);
-int32_t GetLastFlushedBuffer(OHNativeWindow *window, OHNativeWindowBuffer **buffer,
-    int *fenceFd, float matrix[16]);
-int32_t NativeWindowCancelBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer);
+int32_t NativeWindowRequestBuffer(OHNativeWindow* window, OHNativeWindowBuffer** buffer, int* fenceFd);
+int32_t NativeWindowFlushBuffer(OHNativeWindow* window, OHNativeWindowBuffer* buffer, int fenceFd, Region region);
+int32_t GetLastFlushedBuffer(OHNativeWindow* window, OHNativeWindowBuffer** buffer, int* fenceFd, float matrix[16]);
+int32_t NativeWindowCancelBuffer(OHNativeWindow* window, OHNativeWindowBuffer* buffer);
 
 // The meaning and quantity of parameters vary according to the code type.
 // For details, see the NativeWindowOperation comment.
-int32_t NativeWindowHandleOpt(OHNativeWindow *window, int code, ...);
-BufferHandle *GetBufferHandleFromNative(OHNativeWindowBuffer *buffer);
+int32_t NativeWindowHandleOpt(OHNativeWindow* window, int code, ...);
+BufferHandle* GetBufferHandleFromNative(OHNativeWindowBuffer* buffer);
 
 // NativeObject: NativeWindow, NativeWindowBuffer
-int32_t NativeObjectReference(void *obj);
-int32_t NativeObjectUnreference(void *obj);
-int32_t GetNativeObjectMagic(void *obj);
+int32_t NativeObjectReference(void* obj);
+int32_t NativeObjectUnreference(void* obj);
+int32_t GetNativeObjectMagic(void* obj);
 
-int32_t NativeWindowSetScalingMode(OHNativeWindow *window, uint32_t sequence, OHScalingMode scalingMode);
-int32_t NativeWindowSetMetaData(OHNativeWindow *window, uint32_t sequence, int32_t size,
-                                const OHHDRMetaData *metaData);
-int32_t NativeWindowSetMetaDataSet(OHNativeWindow *window, uint32_t sequence, OHHDRMetadataKey key,
-                                   int32_t size, const uint8_t *metaData);
-int32_t NativeWindowSetTunnelHandle(OHNativeWindow *window, const OHExtDataHandle *handle);
-int32_t GetSurfaceId(OHNativeWindow *window, uint64_t *surfaceId);
-int32_t CreateNativeWindowFromSurfaceId(uint64_t surfaceId, OHNativeWindow **window);
-int32_t NativeWindowAttachBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer);
-int32_t NativeWindowDetachBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer);
-int32_t NativeWindowGetTransformHint(OHNativeWindow *window, OH_NativeBuffer_TransformType *transform);
-int32_t NativeWindowSetTransformHint(OHNativeWindow *window, OH_NativeBuffer_TransformType transform);
-int32_t NativeWindowGetDefaultWidthAndHeight(OHNativeWindow *window, int32_t *width, int32_t *height);
-int32_t NativeWindowSetRequestWidthAndHeight(OHNativeWindow *window, int32_t width, int32_t height);
-void NativeWindowSetBufferHold(OHNativeWindow *window);
-int32_t NativeWindowWriteToParcel(OHNativeWindow *window, OHIPCParcel *parcel);
-int32_t NativeWindowReadFromParcel(OHIPCParcel *parcel, OHNativeWindow **window);
-int32_t GetLastFlushedBufferV2(OHNativeWindow *window, OHNativeWindowBuffer **buffer, int *fenceFd, float matrix[16]);
-int32_t NativeWindowSetScalingModeV2(OHNativeWindow *window, OHScalingModeV2 scalingMode);
-int32_t NativeWindowDisconnect(OHNativeWindow *window);
-int32_t OH_NativeWindow_SetColorSpace(OHNativeWindow *window, OH_NativeBuffer_ColorSpace colorSpace);
-int32_t OH_NativeWindow_GetColorSpace(OHNativeWindow *window, OH_NativeBuffer_ColorSpace *colorSpace);
-int32_t OH_NativeWindow_SetMetadataValue(OHNativeWindow *window, OH_NativeBuffer_MetadataKey metadataKey,
-    int32_t size, uint8_t *metadata);
-int32_t OH_NativeWindow_GetMetadataValue(OHNativeWindow *window, OH_NativeBuffer_MetadataKey metadataKey,
-    int32_t *size, uint8_t **metadata);
+int32_t NativeWindowSetScalingMode(OHNativeWindow* window, uint32_t sequence, OHScalingMode scalingMode);
+int32_t NativeWindowSetMetaData(OHNativeWindow* window, uint32_t sequence, int32_t size, const OHHDRMetaData* metaData);
+int32_t NativeWindowSetMetaDataSet(
+    OHNativeWindow* window, uint32_t sequence, OHHDRMetadataKey key, int32_t size, const uint8_t* metaData);
+int32_t NativeWindowSetTunnelHandle(OHNativeWindow* window, const OHExtDataHandle* handle);
+int32_t GetSurfaceId(OHNativeWindow* window, uint64_t* surfaceId);
+int32_t CreateNativeWindowFromSurfaceId(uint64_t surfaceId, OHNativeWindow** window);
+int32_t NativeWindowAttachBuffer(OHNativeWindow* window, OHNativeWindowBuffer* buffer);
+int32_t NativeWindowDetachBuffer(OHNativeWindow* window, OHNativeWindowBuffer* buffer);
+int32_t NativeWindowGetTransformHint(OHNativeWindow* window, OH_NativeBuffer_TransformType* transform);
+int32_t NativeWindowSetTransformHint(OHNativeWindow* window, OH_NativeBuffer_TransformType transform);
+int32_t NativeWindowGetDefaultWidthAndHeight(OHNativeWindow* window, int32_t* width, int32_t* height);
+int32_t NativeWindowSetRequestWidthAndHeight(OHNativeWindow* window, int32_t width, int32_t height);
+void NativeWindowSetBufferHold(OHNativeWindow* window);
+int32_t NativeWindowWriteToParcel(OHNativeWindow* window, OHIPCParcel* parcel);
+int32_t NativeWindowReadFromParcel(OHIPCParcel* parcel, OHNativeWindow** window);
+int32_t GetLastFlushedBufferV2(OHNativeWindow* window, OHNativeWindowBuffer** buffer, int* fenceFd, float matrix[16]);
+int32_t NativeWindowSetScalingModeV2(OHNativeWindow* window, OHScalingModeV2 scalingMode);
+int32_t NativeWindowDisconnect(OHNativeWindow* window);
+int32_t OH_NativeWindow_SetColorSpace(OHNativeWindow* window, OH_NativeBuffer_ColorSpace colorSpace);
+int32_t OH_NativeWindow_GetColorSpace(OHNativeWindow* window, OH_NativeBuffer_ColorSpace* colorSpace);
+int32_t OH_NativeWindow_SetMetadataValue(
+    OHNativeWindow* window, OH_NativeBuffer_MetadataKey metadataKey, int32_t size, uint8_t* metadata);
+int32_t OH_NativeWindow_GetMetadataValue(
+    OHNativeWindow* window, OH_NativeBuffer_MetadataKey metadataKey, int32_t* size, uint8_t** metadata);
 
 #ifdef __cplusplus
 }

@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifdef ENABLE_RECORDING_DCL
 #include "gtest/gtest.h"
 #include "benchmarks/rs_recording_thread.h"

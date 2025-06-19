@@ -51,8 +51,7 @@ void ImageOverlayModifier::onDraw(DrawingContext& drawingContext)
     auto offset = offset_->Get();
     auto size = size_->Get();
 
-    canvas.DrawRect(
-        RSRect(offset.GetX(), offset.GetY(), offset.GetX() + size.Width(), offset.GetY() + size.Height()));
+    canvas.DrawRect(RSRect(offset.GetX(), offset.GetY(), offset.GetX() + size.Width(), offset.GetY() + size.Height()));
 
     canvas.DetachBrush();
     canvas.Restore();

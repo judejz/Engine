@@ -27,13 +27,9 @@ using namespace OHOS::Media;
 
 namespace OHOS {
 namespace Media {
-PlayerFileFuzzer::PlayerFileFuzzer()
-{
-}
+PlayerFileFuzzer::PlayerFileFuzzer() {}
 
-PlayerFileFuzzer::~PlayerFileFuzzer()
-{
-}
+PlayerFileFuzzer::~PlayerFileFuzzer() {}
 
 bool PlayerFileFuzzer::FuzzFile(const uint8_t* data, size_t size)
 {
@@ -61,7 +57,7 @@ bool PlayerFileFuzzer::FuzzFile(const uint8_t* data, size_t size)
     sleep(1);
     player_->Pause();
     player_->Seek(3000, SEEK_NEXT_SYNC); // seek 3000 ms
-    player_->SetVolume(0.5, 0.5); // leftVolume is  0.5, rightVolume is 0.5
+    player_->SetVolume(0.5, 0.5);        // leftVolume is  0.5, rightVolume is 0.5
     int32_t time;
     player_->GetCurrentTime(time);
     std::vector<Format> videoTrack;
@@ -81,11 +77,11 @@ bool PlayerFileFuzzer::FuzzFile(const uint8_t* data, size_t size)
     player_->Release();
     return true;
 }
-}
+} // namespace Media
 
-int32_t WriteDataToFile(const string &path, const uint8_t* data, size_t size)
+int32_t WriteDataToFile(const string& path, const uint8_t* data, size_t size)
 {
-    FILE *fd = nullptr;
+    FILE* fd = nullptr;
     fd = fopen(path.c_str(), "w+");
     if (fd == nullptr) {
         return -1;
@@ -106,7 +102,7 @@ bool FuzzPlayerFile(const uint8_t* data, size_t size)
     }
     return player->FuzzFile(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

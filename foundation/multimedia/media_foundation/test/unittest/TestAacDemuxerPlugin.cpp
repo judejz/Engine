@@ -51,29 +51,29 @@ HWTEST(TestAacDemuxerPlugin, find_aac_demuxer_plugins_get_parameter, TestSize.Le
     std::shared_ptr<AACDemuxerPlugin> aacDemuxerPlugin = AacDemuxerPluginCreate("get parameter");
     ASSERT_TRUE(aacDemuxerPlugin != nullptr);
     ValueType para;
-    auto channelLayoutStatus =  aacDemuxerPlugin->GetParameter(Tag::AUDIO_CHANNEL_LAYOUT, para);
+    auto channelLayoutStatus = aacDemuxerPlugin->GetParameter(Tag::AUDIO_CHANNEL_LAYOUT, para);
     ASSERT_TRUE(channelLayoutStatus == Status::ERROR_UNIMPLEMENTED);
-    auto mediaTypeStatus =  aacDemuxerPlugin->GetParameter(Tag::MEDIA_TYPE, para);
+    auto mediaTypeStatus = aacDemuxerPlugin->GetParameter(Tag::MEDIA_TYPE, para);
     ASSERT_TRUE(mediaTypeStatus == Status::ERROR_UNIMPLEMENTED);
-    auto sampleRateStatus =  aacDemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_RATE, para);
+    auto sampleRateStatus = aacDemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_RATE, para);
     ASSERT_TRUE(sampleRateStatus == Status::ERROR_UNIMPLEMENTED);
-    auto bitrateStatus =  aacDemuxerPlugin->GetParameter(Tag::MEDIA_BITRATE, para);
+    auto bitrateStatus = aacDemuxerPlugin->GetParameter(Tag::MEDIA_BITRATE, para);
     ASSERT_TRUE(bitrateStatus == Status::ERROR_UNIMPLEMENTED);
-    auto channelsStatus =  aacDemuxerPlugin->GetParameter(Tag::AUDIO_CHANNELS, para);
+    auto channelsStatus = aacDemuxerPlugin->GetParameter(Tag::AUDIO_CHANNELS, para);
     ASSERT_TRUE(channelsStatus == Status::ERROR_UNIMPLEMENTED);
-    auto trackIdStatus =  aacDemuxerPlugin->GetParameter(Tag::TRACK_ID, para);
+    auto trackIdStatus = aacDemuxerPlugin->GetParameter(Tag::TRACK_ID, para);
     ASSERT_TRUE(trackIdStatus == Status::ERROR_UNIMPLEMENTED);
-    auto mimeStatus =  aacDemuxerPlugin->GetParameter(Tag::MIME, para);
+    auto mimeStatus = aacDemuxerPlugin->GetParameter(Tag::MIME, para);
     ASSERT_TRUE(mimeStatus == Status::ERROR_UNIMPLEMENTED);
-    auto streamFormatStatus =  aacDemuxerPlugin->GetParameter(Tag::AUDIO_AAC_STREAM_FORMAT, para);
+    auto streamFormatStatus = aacDemuxerPlugin->GetParameter(Tag::AUDIO_AAC_STREAM_FORMAT, para);
     ASSERT_TRUE(streamFormatStatus == Status::ERROR_UNIMPLEMENTED);
-    auto mpegVersionStatus =  aacDemuxerPlugin->GetParameter(Tag::AUDIO_MPEG_VERSION, para);
+    auto mpegVersionStatus = aacDemuxerPlugin->GetParameter(Tag::AUDIO_MPEG_VERSION, para);
     ASSERT_TRUE(mpegVersionStatus == Status::ERROR_UNIMPLEMENTED);
-    auto sampleFormatStatus =  aacDemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_FORMAT, para);
+    auto sampleFormatStatus = aacDemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_FORMAT, para);
     ASSERT_TRUE(sampleFormatStatus == Status::ERROR_UNIMPLEMENTED);
-    auto samplePerFrameStatus =  aacDemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_PER_FRAME, para);
+    auto samplePerFrameStatus = aacDemuxerPlugin->GetParameter(Tag::AUDIO_SAMPLE_PER_FRAME, para);
     ASSERT_TRUE(samplePerFrameStatus == Status::ERROR_UNIMPLEMENTED);
-    auto profileStatus =  aacDemuxerPlugin->GetParameter(Tag::AUDIO_AAC_PROFILE, para);
+    auto profileStatus = aacDemuxerPlugin->GetParameter(Tag::AUDIO_AAC_PROFILE, para);
     ASSERT_TRUE(profileStatus == Status::ERROR_UNIMPLEMENTED);
 }
 
@@ -81,26 +81,26 @@ HWTEST(TestAacDemuxerPlugin, find_aac_demuxer_plugins_set_parameter, TestSize.Le
 {
     std::shared_ptr<AACDemuxerPlugin> aacDemuxerPlugin = AacDemuxerPluginCreate("get parameter");
     ASSERT_TRUE(aacDemuxerPlugin != nullptr);
-    ASSERT_TRUE(aacDemuxerPlugin->SetParameter(Tag::AUDIO_CHANNEL_LAYOUT, AudioChannelLayout::STEREO)
-        == Status::ERROR_UNIMPLEMENTED);
+    ASSERT_TRUE(aacDemuxerPlugin->SetParameter(Tag::AUDIO_CHANNEL_LAYOUT, AudioChannelLayout::STEREO) ==
+                Status::ERROR_UNIMPLEMENTED);
     ASSERT_TRUE(aacDemuxerPlugin->SetParameter(Tag::MEDIA_TYPE, MediaType::AUDIO) == Status::ERROR_UNIMPLEMENTED);
     ASSERT_TRUE(aacDemuxerPlugin->SetParameter(Tag::TRACK_ID, 0) == Status::ERROR_UNIMPLEMENTED);
     ASSERT_TRUE(aacDemuxerPlugin->SetParameter(Tag::MIME, MEDIA_MIME_AUDIO_AAC) == Status::ERROR_UNIMPLEMENTED);
-    ASSERT_TRUE(aacDemuxerPlugin->SetParameter(Tag::AUDIO_SAMPLE_FORMAT, AudioSampleFormat::S16)
-        == Status::ERROR_UNIMPLEMENTED);
+    ASSERT_TRUE(aacDemuxerPlugin->SetParameter(Tag::AUDIO_SAMPLE_FORMAT, AudioSampleFormat::S16) ==
+                Status::ERROR_UNIMPLEMENTED);
     ASSERT_TRUE(aacDemuxerPlugin->SetParameter(Tag::AUDIO_SAMPLE_PER_FRAME, 1024) // sample per frame: 1024
-        == Status::ERROR_UNIMPLEMENTED);
-    ASSERT_TRUE(aacDemuxerPlugin->SetParameter(Tag::AUDIO_AAC_PROFILE, AudioAacProfile::LC)
-        == Status::ERROR_UNIMPLEMENTED);
-    ASSERT_TRUE(aacDemuxerPlugin->SetParameter(Tag::AUDIO_AAC_STREAM_FORMAT, AudioAacStreamFormat::MP4ADTS)
-        == Status::ERROR_UNIMPLEMENTED);
+                == Status::ERROR_UNIMPLEMENTED);
+    ASSERT_TRUE(
+        aacDemuxerPlugin->SetParameter(Tag::AUDIO_AAC_PROFILE, AudioAacProfile::LC) == Status::ERROR_UNIMPLEMENTED);
+    ASSERT_TRUE(aacDemuxerPlugin->SetParameter(Tag::AUDIO_AAC_STREAM_FORMAT, AudioAacStreamFormat::MP4ADTS) ==
+                Status::ERROR_UNIMPLEMENTED);
 }
 
 HWTEST(TestAacDemuxerPlugin, find_aac_demuxer_plugins_get_allocator, TestSize.Level1)
 {
     std::shared_ptr<AACDemuxerPlugin> aacDemuxerPlugin = AacDemuxerPluginCreate("get allocator");
     ASSERT_TRUE(aacDemuxerPlugin != nullptr);
-    auto allocator =  aacDemuxerPlugin->GetAllocator();
+    auto allocator = aacDemuxerPlugin->GetAllocator();
     ASSERT_TRUE(allocator == nullptr);
 }
 

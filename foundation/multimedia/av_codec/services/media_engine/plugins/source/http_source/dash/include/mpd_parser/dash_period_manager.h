@@ -27,46 +27,46 @@ namespace HttpPlugin {
 class DashPeriodManager {
 public:
     DashPeriodManager() = default;
-    explicit DashPeriodManager(DashPeriodInfo *period);
+    explicit DashPeriodManager(DashPeriodInfo* period);
     ~DashPeriodManager();
 
     bool Empty() const;
     void Reset();
-    void SetPeriodInfo(DashPeriodInfo *period);
-    void GetBaseUrlList(std::list<std::string> &baseUrlList);
-    void GetAdptSetsByStreamType(DashVector<DashAdptSetInfo *> &adptSetInfo, MediaAVCodec::MediaType streamType);
-    DashUrlType *GetInitSegment(int32_t &flag);
-    DashPeriodInfo *GetPeriod();
-    DashPeriodInfo *GetPreviousPeriod();
+    void SetPeriodInfo(DashPeriodInfo* period);
+    void GetBaseUrlList(std::list<std::string>& baseUrlList);
+    void GetAdptSetsByStreamType(DashVector<DashAdptSetInfo*>& adptSetInfo, MediaAVCodec::MediaType streamType);
+    DashUrlType* GetInitSegment(int32_t& flag);
+    DashPeriodInfo* GetPeriod();
+    DashPeriodInfo* GetPreviousPeriod();
 
 private:
     void Init();
     void Clear();
-    void ParseAdptSetList(DashList<DashAdptSetInfo *> adptSetList);
-    void ParseAdptSetTypeByMime(std::string mimeType, DashAdptSetInfo *adptSetInfo);
-    void ParseAdptSetTypeByComp(DashList<DashContentCompInfo *> contentCompList, DashAdptSetInfo *adptSetInfo);
+    void ParseAdptSetList(DashList<DashAdptSetInfo*> adptSetList);
+    void ParseAdptSetTypeByMime(std::string mimeType, DashAdptSetInfo* adptSetInfo);
+    void ParseAdptSetTypeByComp(DashList<DashContentCompInfo*> contentCompList, DashAdptSetInfo* adptSetInfo);
     void ParseInitSegment();
     void ParseInitSegmentBySegTmplt();
-    DashPeriodManager(const DashPeriodManager &period);
-    DashPeriodManager &operator=(const DashPeriodManager &period);
+    DashPeriodManager(const DashPeriodManager& period);
+    DashPeriodManager& operator=(const DashPeriodManager& period);
 
 private:
-    static constexpr const char *const SUBTITLE_MIME_APPLICATION = "application";
-    static constexpr const char *const SUBTITLE_MIME_TEXT = "text";
-    static constexpr const char *const AUDIO_MIME_TYPE = "audio";
-    static constexpr const char *const VIDEO_MIME_TYPE = "video";
+    static constexpr const char* const SUBTITLE_MIME_APPLICATION = "application";
+    static constexpr const char* const SUBTITLE_MIME_TEXT = "text";
+    static constexpr const char* const AUDIO_MIME_TYPE = "audio";
+    static constexpr const char* const VIDEO_MIME_TYPE = "video";
 
-    DashPeriodInfo *periodInfo_{nullptr};
-    DashPeriodInfo *previousPeriodInfo_{nullptr};
-    DashUrlType *initSegment_{nullptr};
-    int32_t segTmpltFlag_{0};      // indicate the initialization segment is get from SegmentTemplate@Initialization
+    DashPeriodInfo* periodInfo_ { nullptr };
+    DashPeriodInfo* previousPeriodInfo_ { nullptr };
+    DashUrlType* initSegment_ { nullptr };
+    int32_t segTmpltFlag_ { 0 };   // indicate the initialization segment is get from SegmentTemplate@Initialization
     std::string subtitleMimeType_; // mimeType of subtitle such as application/mp4 text/vtt
-    DashVector<DashAdptSetInfo *> videoAdptSetsVector_;
-    DashVector<DashAdptSetInfo *> audioAdptSetsVector_;
-    DashVector<DashAdptSetInfo *> subtitleAdptSetsVector_;
+    DashVector<DashAdptSetInfo*> videoAdptSetsVector_;
+    DashVector<DashAdptSetInfo*> audioAdptSetsVector_;
+    DashVector<DashAdptSetInfo*> subtitleAdptSetsVector_;
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_PERIOD_MANAGER_H

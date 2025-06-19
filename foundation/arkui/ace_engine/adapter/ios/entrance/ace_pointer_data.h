@@ -20,27 +20,26 @@
 #include <vector>
 namespace OHOS::Ace::Platform {
 struct alignas(8) AcePointerData {
+    enum class PointerAction : int64_t {
+        kCanceled,
+        kAdded,
+        kRemoved,
+        kHovered,
+        kDowned,
+        kMoved,
+        kUped,
+        kPanZoomStarted,
+        kPanZoomUpdated,
+        kPanZoomEnded,
+    };
 
-enum class PointerAction : int64_t {
-    kCanceled,
-    kAdded,
-    kRemoved,
-    kHovered,
-    kDowned,
-    kMoved,
-    kUped,
-    kPanZoomStarted,
-    kPanZoomUpdated,
-    kPanZoomEnded,
-};
-
-enum class ToolType : int64_t {
-    Touch,
-    Mouse,
-    Stylus,
-    InvertedStylus,
-    Trackpad,
-};
+    enum class ToolType : int64_t {
+        Touch,
+        Mouse,
+        Stylus,
+        InvertedStylus,
+        Trackpad,
+    };
     int64_t pointer_id { -1 };
     int64_t device_id { -1 };
     double pressure;
@@ -61,5 +60,5 @@ enum class ToolType : int64_t {
 
     void Clear();
 }; // namespace OHOS::Ace::Platform
-}
+} // namespace OHOS::Ace::Platform
 #endif // FOUNDATION_ADAPTER_IOS_ENTRANCE_ACE_POINTER_DATA_H

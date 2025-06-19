@@ -37,45 +37,46 @@ public:
     DB_API RuntimeConfig() = default;
     DB_API ~RuntimeConfig() = default;
 
-    DB_API static DBStatus SetProcessLabel(const std::string &appId, const std::string &userId);
+    DB_API static DBStatus SetProcessLabel(const std::string& appId, const std::string& userId);
 
-    DB_API static DBStatus SetProcessCommunicator(const std::shared_ptr<IProcessCommunicator> &inCommunicator);
+    DB_API static DBStatus SetProcessCommunicator(const std::shared_ptr<IProcessCommunicator>& inCommunicator);
 
-    DB_API static DBStatus SetPermissionCheckCallback(const PermissionCheckCallbackV2 &callback);
+    DB_API static DBStatus SetPermissionCheckCallback(const PermissionCheckCallbackV2& callback);
 
-    DB_API static DBStatus SetPermissionCheckCallback(const PermissionCheckCallbackV3 &callback);
+    DB_API static DBStatus SetPermissionCheckCallback(const PermissionCheckCallbackV3& callback);
 
-    DB_API static DBStatus SetProcessSystemAPIAdapter(const std::shared_ptr<IProcessSystemApiAdapter> &adapter);
+    DB_API static DBStatus SetProcessSystemAPIAdapter(const std::shared_ptr<IProcessSystemApiAdapter>& adapter);
 
-    DB_API static void Dump(int fd, const std::vector<std::u16string> &args);
+    DB_API static void Dump(int fd, const std::vector<std::u16string>& args);
 
-    DB_API static DBStatus SetSyncActivationCheckCallback(const SyncActivationCheckCallback &callback);
+    DB_API static DBStatus SetSyncActivationCheckCallback(const SyncActivationCheckCallback& callback);
 
     DB_API static DBStatus NotifyUserChanged();
 
-    DB_API static DBStatus SetSyncActivationCheckCallback(const SyncActivationCheckCallbackV2 &callback);
+    DB_API static DBStatus SetSyncActivationCheckCallback(const SyncActivationCheckCallbackV2& callback);
 
-    DB_API static DBStatus SetPermissionConditionCallback(const PermissionConditionCallback &callback);
+    DB_API static DBStatus SetPermissionConditionCallback(const PermissionConditionCallback& callback);
 
     DB_API static bool IsProcessSystemApiAdapterValid();
 
-    DB_API static void SetDBInfoHandle(const std::shared_ptr<DBInfoHandle> &handle);
+    DB_API static void SetDBInfoHandle(const std::shared_ptr<DBInfoHandle>& handle);
 
-    DB_API static void NotifyDBInfos(const DeviceInfos &devInfos, const std::vector<DBInfo> &dbInfos);
+    DB_API static void NotifyDBInfos(const DeviceInfos& devInfos, const std::vector<DBInfo>& dbInfos);
 
-    DB_API static void SetTranslateToDeviceIdCallback(const TranslateToDeviceIdCallback &callback);
+    DB_API static void SetTranslateToDeviceIdCallback(const TranslateToDeviceIdCallback& callback);
 
-    DB_API static void SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback &callback, DBType type);
+    DB_API static void SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback& callback, DBType type);
 
-    DB_API static std::string GetStoreIdentifier(const std::string &userId, const std::string &appId,
-        const std::string &storeId, bool syncDualTupleMode = false);
+    DB_API static std::string GetStoreIdentifier(const std::string& userId, const std::string& appId,
+        const std::string& storeId, bool syncDualTupleMode = false);
 
-    DB_API static void ReleaseAutoLaunch(const std::string &userId, const std::string &appId,
-        const std::string &storeId, DBType type);
+    DB_API static void ReleaseAutoLaunch(
+        const std::string& userId, const std::string& appId, const std::string& storeId, DBType type);
 
-    DB_API static void SetThreadPool(const std::shared_ptr<IThreadPool> &threadPool);
+    DB_API static void SetThreadPool(const std::shared_ptr<IThreadPool>& threadPool);
 
-    DB_API static void SetCloudTranslate(const std::shared_ptr<ICloudDataTranslate> &dataTranslate);
+    DB_API static void SetCloudTranslate(const std::shared_ptr<ICloudDataTranslate>& dataTranslate);
+
 private:
     static std::mutex communicatorMutex_;
     static std::mutex multiUserMutex_;

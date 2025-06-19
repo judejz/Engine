@@ -37,7 +37,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    virtual int32_t Configure(const Format &format) = 0;
+    virtual int32_t Configure(const Format& format) = 0;
 
     /**
      * @brief Prepare for decoding.
@@ -154,7 +154,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    virtual int32_t GetOutputFormat(Format &format) = 0;
+    virtual int32_t GetOutputFormat(Format& format) = 0;
 
     /**
      * @brief Returns the output buffer to the decoder.
@@ -197,7 +197,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    virtual int32_t SetParameter(const Format &format) = 0;
+    virtual int32_t SetParameter(const Format& format) = 0;
 
     /**
      * @brief Registers a decoder listener.
@@ -209,7 +209,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    virtual int32_t SetCallback(const std::shared_ptr<AVCodecCallback> &callback) = 0;
+    virtual int32_t SetCallback(const std::shared_ptr<AVCodecCallback>& callback) = 0;
 
     /**
      * @brief Registers a decoder listener.
@@ -220,7 +220,7 @@ public:
      * @return Returns {@link AVCS_ERR_OK} if success; returns an error code otherwise.
      * @since 4.1
      */
-    virtual int32_t SetCallback(const std::shared_ptr<MediaCodecCallback> &callback) = 0;
+    virtual int32_t SetCallback(const std::shared_ptr<MediaCodecCallback>& callback) = 0;
 
     /*
      * @brief Set media key session which includes a decrypt module and a svp flag for decrypt video.
@@ -229,8 +229,7 @@ public:
      * otherwise returns a specific error code, refer to {@link OH_AVErrCode}
      * @since
      */
-    virtual int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-        const bool svpFlag)
+    virtual int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag)
     {
         (void)keySession;
         (void)svpFlag;
@@ -241,19 +240,19 @@ public:
 class __attribute__((visibility("default"))) VideoDecoderFactory {
 public:
 #ifdef UNSUPPORT_CODEC
-    static std::shared_ptr<AVCodecVideoDecoder> CreateByMime(const std::string &mime)
+    static std::shared_ptr<AVCodecVideoDecoder> CreateByMime(const std::string& mime)
     {
         (void)mime;
         return nullptr;
     }
 
-    static std::shared_ptr<AVCodecVideoDecoder> CreateByName(const std::string &name)
+    static std::shared_ptr<AVCodecVideoDecoder> CreateByName(const std::string& name)
     {
         (void)name;
         return nullptr;
     }
 
-    static int32_t CreateByMime(const std::string &mime, Format &format, std::shared_ptr<AVCodecVideoDecoder> &decoder)
+    static int32_t CreateByMime(const std::string& mime, Format& format, std::shared_ptr<AVCodecVideoDecoder>& decoder)
     {
         (void)name;
         (void)format;
@@ -261,7 +260,7 @@ public:
         return codec;
     }
 
-    static int32_t CreateByName(const std::string &name, Format &format, std::shared_ptr<AVCodecVideoDecoder> &decoder)
+    static int32_t CreateByName(const std::string& name, Format& format, std::shared_ptr<AVCodecVideoDecoder>& decoder)
     {
         (void)name;
         (void)format;
@@ -277,7 +276,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    static std::shared_ptr<AVCodecVideoDecoder> CreateByMime(const std::string &mime);
+    static std::shared_ptr<AVCodecVideoDecoder> CreateByMime(const std::string& mime);
 
     /**
      * @brief Instantiates the designated decoder.
@@ -287,7 +286,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    static std::shared_ptr<AVCodecVideoDecoder> CreateByName(const std::string &name);
+    static std::shared_ptr<AVCodecVideoDecoder> CreateByName(const std::string& name);
 
     /**
      * @brief Instantiate the preferred decoder of the given mime type.
@@ -299,7 +298,7 @@ public:
      * @since 5.0
      * @version 5.0
      */
-    static int32_t CreateByMime(const std::string &mime, Format &format, std::shared_ptr<AVCodecVideoDecoder> &decoder);
+    static int32_t CreateByMime(const std::string& mime, Format& format, std::shared_ptr<AVCodecVideoDecoder>& decoder);
 
     /**
      * @brief Instantiate the preferred decoder of the given mime type.
@@ -311,7 +310,7 @@ public:
      * @since 5.0
      * @version 5.0
      */
-    static int32_t CreateByName(const std::string &name, Format &format, std::shared_ptr<AVCodecVideoDecoder> &decoder);
+    static int32_t CreateByName(const std::string& name, Format& format, std::shared_ptr<AVCodecVideoDecoder>& decoder);
 #endif
 private:
     VideoDecoderFactory() = default;

@@ -23,16 +23,13 @@
 namespace OHOS::DistributedRdb {
 using namespace OHOS::Rdb;
 
-RdbNotifierStub::RdbNotifierStub(const SyncCompleteHandler &completeNotifier,
-    const AutoSyncCompleteHandler &autoSyncCompleteHandler, const DataChangeHandler &changeNotifier)
+RdbNotifierStub::RdbNotifierStub(const SyncCompleteHandler& completeNotifier,
+    const AutoSyncCompleteHandler& autoSyncCompleteHandler, const DataChangeHandler& changeNotifier)
     : IRemoteStub<RdbNotifierStubBroker>(), completeNotifier_(completeNotifier),
       autoSyncCompleteHandler_(autoSyncCompleteHandler), changeNotifier_(changeNotifier)
-{
-}
+{}
 
-RdbNotifierStub::~RdbNotifierStub() noexcept
-{
-}
+RdbNotifierStub::~RdbNotifierStub() noexcept {}
 
 bool RdbNotifierStub::CheckInterfaceToken(MessageParcel& data)
 {
@@ -45,8 +42,7 @@ bool RdbNotifierStub::CheckInterfaceToken(MessageParcel& data)
     return true;
 }
 
-int RdbNotifierStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                     MessageOption &option)
+int RdbNotifierStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     LOG_DEBUG("code:%{public}u, callingPid:%{public}d", code, IPCSkeleton::GetCallingPid());
     if (!CheckInterfaceToken(data)) {
@@ -60,7 +56,7 @@ int RdbNotifierStub::OnRemoteRequest(uint32_t code, MessageParcel &data, Message
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t RdbNotifierStub::OnCompleteInner(MessageParcel &data, MessageParcel &reply)
+int32_t RdbNotifierStub::OnCompleteInner(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t seqNum = 0;
     Details result;
@@ -71,7 +67,7 @@ int32_t RdbNotifierStub::OnCompleteInner(MessageParcel &data, MessageParcel &rep
     return OnComplete(seqNum, std::move(result));
 }
 
-int32_t RdbNotifierStub::OnComplete(uint32_t seqNum, Details &&result)
+int32_t RdbNotifierStub::OnComplete(uint32_t seqNum, Details&& result)
 {
     if (completeNotifier_) {
         completeNotifier_(seqNum, std::move(result));
@@ -79,7 +75,7 @@ int32_t RdbNotifierStub::OnComplete(uint32_t seqNum, Details &&result)
     return RDB_OK;
 }
 
-int32_t RdbNotifierStub::OnComplete(const std::string &storeName, Details &&result)
+int32_t RdbNotifierStub::OnComplete(const std::string& storeName, Details&& result)
 {
     if (autoSyncCompleteHandler_) {
         autoSyncCompleteHandler_(storeName, std::move(result));
@@ -87,7 +83,7 @@ int32_t RdbNotifierStub::OnComplete(const std::string &storeName, Details &&resu
     return RDB_OK;
 }
 
-int32_t RdbNotifierStub::OnChange(const Origin &origin, const PrimaryFields &primaries, ChangeInfo &&changeInfo)
+int32_t RdbNotifierStub::OnChange(const Origin& origin, const PrimaryFields& primaries, ChangeInfo&& changeInfo)
 {
     if (changeNotifier_ != nullptr) {
         changeNotifier_(origin, primaries, std::move(changeInfo));
@@ -95,7 +91,7 @@ int32_t RdbNotifierStub::OnChange(const Origin &origin, const PrimaryFields &pri
     return RDB_OK;
 }
 
-int32_t RdbNotifierStub::OnChangeInner(MessageParcel &data, MessageParcel &reply)
+int32_t RdbNotifierStub::OnChangeInner(MessageParcel& data, MessageParcel& reply)
 {
     Origin origin;
     PrimaryFields primaries;
@@ -107,7 +103,7 @@ int32_t RdbNotifierStub::OnChangeInner(MessageParcel &data, MessageParcel &reply
     return OnChange(origin, primaries, std::move(changeInfo));
 }
 
-int32_t RdbNotifierStub::OnAutoSyncCompleteInner(MessageParcel &data, MessageParcel &reply)
+int32_t RdbNotifierStub::OnAutoSyncCompleteInner(MessageParcel& data, MessageParcel& reply)
 {
     std::string storeName;
     Details result;

@@ -35,11 +35,12 @@ public:
     int SubscribeTimeOut(TimerId id);
 
     DISABLE_COPY_ASSIGN_MOVE(SingleVerSyncEngine);
+
 protected:
     ~SingleVerSyncEngine() override {};
 
     // Create a context
-    ISyncTaskContext *CreateSyncTaskContext() override;
+    ISyncTaskContext* CreateSyncTaskContext() override;
 
 private:
     DECLARE_OBJECT_TAG(SingleVerSyncEngine);

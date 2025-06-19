@@ -84,7 +84,7 @@ HWTEST_F(NetPacketTest, GetData_001, TestSize.Level1)
     MmiMessageId idMsg = MmiMessageId::INVALID;
     NetPacket pkt(idMsg);
     NetPacket packTmp(pkt);
-    const char *retResult = pkt.GetData();
+    const char* retResult = pkt.GetData();
     EXPECT_TRUE(retResult != nullptr);
 }
 
@@ -99,7 +99,7 @@ HWTEST_F(NetPacketTest, GetData_002, TestSize.Level1)
     MmiMessageId idMsg = static_cast<MmiMessageId>(-3003);
     NetPacket pkt(idMsg);
     NetPacket packTmp(pkt);
-    const char *retResult = pkt.GetData();
+    const char* retResult = pkt.GetData();
     EXPECT_TRUE(retResult != nullptr);
 }
 
@@ -115,7 +115,7 @@ HWTEST_F(NetPacketTest, GetData_003, TestSize.Level1)
 
     NetPacket pkt(idMsg);
     NetPacket packTmp(pkt);
-    const char *retResult = pkt.GetData();
+    const char* retResult = pkt.GetData();
     EXPECT_TRUE(retResult != nullptr);
 }
 

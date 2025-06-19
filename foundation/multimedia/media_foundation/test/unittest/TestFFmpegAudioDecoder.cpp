@@ -91,6 +91,6 @@ HWTEST(AudioFfmpegDecoderPluginTest, test_QueInputBuffer, TestSize.Level1)
     ASSERT_EQ(Status::ERROR_WRONG_STATE, aDecoderPlugin->QueueInputBuffer(inputBuffer, timeoutMs));
 }
 
-} //namespace Test
-} //namespace Media
-} //namespace OHOS
+} // namespace Test
+} // namespace Media
+} // namespace OHOS

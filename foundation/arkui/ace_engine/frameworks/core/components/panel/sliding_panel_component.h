@@ -145,7 +145,6 @@ public:
         visible_ = visible;
     }
 
-
 protected:
     void BuildInnerChild(const RefPtr<BoxComponent>& boxStyle, const RefPtr<PanelComponent>& panel);
 

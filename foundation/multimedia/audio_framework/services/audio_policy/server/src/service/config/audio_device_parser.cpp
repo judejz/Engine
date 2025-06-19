@@ -26,22 +26,19 @@ bool AudioDeviceParser::LoadConfiguration()
     mDoc_ = xmlReadFile(DEVICE_CONFIG_FILE, nullptr, 0);
     if (mDoc_ == nullptr) {
         std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-            Media::MediaMonitor::AUDIO, Media::MediaMonitor::LOAD_CONFIG_ERROR,
-            Media::MediaMonitor::FAULT_EVENT);
+            Media::MediaMonitor::AUDIO, Media::MediaMonitor::LOAD_CONFIG_ERROR, Media::MediaMonitor::FAULT_EVENT);
         bean->Add("CATEGORY", Media::MediaMonitor::AUDIO_DEVICE_PRIVACY);
         Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
     }
-    CHECK_AND_RETURN_RET_LOG(mDoc_ != nullptr, false,
-        "xmlReadFile Failed");
+    CHECK_AND_RETURN_RET_LOG(mDoc_ != nullptr, false, "xmlReadFile Failed");
 
     return true;
 }
 
 bool AudioDeviceParser::Parse()
 {
-    xmlNode *root = xmlDocGetRootElement(mDoc_);
-    CHECK_AND_RETURN_RET_LOG(root != nullptr, false,
-        "xmlDocGetRootElement Failed");
+    xmlNode* root = xmlDocGetRootElement(mDoc_);
+    CHECK_AND_RETURN_RET_LOG(root != nullptr, false, "xmlDocGetRootElement Failed");
 
     if (!ParseInternal(root)) {
         return false;
@@ -57,9 +54,9 @@ void AudioDeviceParser::Destroy()
     }
 }
 
-bool AudioDeviceParser::ParseInternal(xmlNode *node)
+bool AudioDeviceParser::ParseInternal(xmlNode* node)
 {
-    xmlNode *currNode = node;
+    xmlNode* currNode = node;
     for (; currNode; currNode = currNode->next) {
         if (XML_ELEMENT_NODE == currNode->type) {
             switch (GetDeviceNodeNameAsInt(currNode)) {
@@ -75,71 +72,72 @@ bool AudioDeviceParser::ParseInternal(xmlNode *node)
     return true;
 }
 
-void AudioDeviceParser::ParseDevicePrivacyInfo(xmlNode *node, std::list<DevicePrivacyInfo> &deviceLists)
+void AudioDeviceParser::ParseDevicePrivacyInfo(xmlNode* node, std::list<DevicePrivacyInfo>& deviceLists)
 {
-    xmlNode *deviceNode = node;
+    xmlNode* deviceNode = node;
 
     while (deviceNode != nullptr) {
         if (deviceNode->type == XML_ELEMENT_NODE) {
             DevicePrivacyInfo deviceInfo = {};
-            char *pValue = reinterpret_cast<char*>(xmlGetProp(deviceNode,
-                reinterpret_cast<xmlChar*>(const_cast<char*>("name"))));
+            char* pValue =
+                reinterpret_cast<char*>(xmlGetProp(deviceNode, reinterpret_cast<xmlChar*>(const_cast<char*>("name"))));
             deviceInfo.deviceName = pValue;
             xmlFree(pValue);
 
-            pValue = reinterpret_cast<char*>(xmlGetProp(deviceNode,
-                reinterpret_cast<xmlChar*>(const_cast<char*>("type"))));
+            pValue =
+                reinterpret_cast<char*>(xmlGetProp(deviceNode, reinterpret_cast<xmlChar*>(const_cast<char*>("type"))));
             deviceInfo.deviceType = deviceTypeMap_[pValue];
             xmlFree(pValue);
 
-            pValue = reinterpret_cast<char*>(xmlGetProp(deviceNode,
-                reinterpret_cast<xmlChar*>(const_cast<char*>("role"))));
+            pValue =
+                reinterpret_cast<char*>(xmlGetProp(deviceNode, reinterpret_cast<xmlChar*>(const_cast<char*>("role"))));
             uint32_t intValue = 0;
             ParseDeviceRole(pValue, intValue);
             deviceInfo.deviceRole = static_cast<DeviceRole>(intValue);
             xmlFree(pValue);
 
-            pValue = reinterpret_cast<char*>(xmlGetProp(deviceNode,
-                reinterpret_cast<xmlChar*>(const_cast<char*>("Category"))));
+            pValue = reinterpret_cast<char*>(
+                xmlGetProp(deviceNode, reinterpret_cast<xmlChar*>(const_cast<char*>("Category"))));
             intValue = 0;
             ParseDeviceCategory(pValue, intValue);
             deviceInfo.deviceCategory = static_cast<DeviceCategory>(intValue);
             xmlFree(pValue);
 
-            pValue = reinterpret_cast<char*>(xmlGetProp(deviceNode,
-                reinterpret_cast<xmlChar*>(const_cast<char*>("usage"))));
+            pValue =
+                reinterpret_cast<char*>(xmlGetProp(deviceNode, reinterpret_cast<xmlChar*>(const_cast<char*>("usage"))));
             intValue = 0;
             ParseDeviceUsage(pValue, intValue);
             deviceInfo.deviceUsage = static_cast<DeviceUsage>(intValue);
             xmlFree(pValue);
             deviceLists.push_back(deviceInfo);
             AUDIO_DEBUG_LOG("AudioDeviceParser: name:%{public}s, type:%{public}d, role:%{public}d, Category:%{public}d,"
-                "Usage:%{public}d", deviceInfo.deviceName.c_str(), deviceInfo.deviceType, deviceInfo.deviceRole,
-                deviceInfo.deviceCategory, deviceInfo.deviceUsage);
+                            "Usage:%{public}d",
+                deviceInfo.deviceName.c_str(), deviceInfo.deviceType, deviceInfo.deviceRole, deviceInfo.deviceCategory,
+                deviceInfo.deviceUsage);
         }
         deviceNode = deviceNode->next;
     }
 }
 
-void AudioDeviceParser::ParserDevicePrivacyInfoList(xmlNode *node, std::list<DevicePrivacyInfo> &deviceLists)
+void AudioDeviceParser::ParserDevicePrivacyInfoList(xmlNode* node, std::list<DevicePrivacyInfo>& deviceLists)
 {
-    xmlNode *currentNode = node;
+    xmlNode* currentNode = node;
     while (currentNode != nullptr) {
-        if (currentNode->type == XML_ELEMENT_NODE
-            && (!xmlStrcmp(currentNode->name, reinterpret_cast<const xmlChar*>("devices")))) {
+        if (currentNode->type == XML_ELEMENT_NODE &&
+            (!xmlStrcmp(currentNode->name, reinterpret_cast<const xmlChar*>("devices")))) {
             ParseDevicePrivacyInfo(currentNode->xmlChildrenNode, deviceLists);
         }
         currentNode = currentNode->next;
     }
 }
 
-void AudioDeviceParser::ParseAudioDevicePrivacyType(xmlNode *node, AudioDevicePrivacyType &deviceType)
+void AudioDeviceParser::ParseAudioDevicePrivacyType(xmlNode* node, AudioDevicePrivacyType& deviceType)
 {
-    xmlNode *currNode = node;
+    xmlNode* currNode = node;
     std::string adapterName = ExtractPropertyValue("name", currNode);
 
     while (currNode != nullptr) {
-        //read deviceType
+        // read deviceType
         if (currNode->type == XML_ELEMENT_NODE &&
             (!xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar*>("adapter")))) {
             if (adapterName.empty()) {
@@ -159,7 +157,7 @@ void AudioDeviceParser::ParseAudioDevicePrivacyType(xmlNode *node, AudioDevicePr
     }
 }
 
-AudioDevicePrivacyType AudioDeviceParser::GetDevicePrivacyType(const std::string &devicePrivacyType)
+AudioDevicePrivacyType AudioDeviceParser::GetDevicePrivacyType(const std::string& devicePrivacyType)
 {
     if (devicePrivacyType == PRIVACY_TYPE) {
         return AudioDevicePrivacyType::TYPE_PRIVACY;
@@ -170,10 +168,10 @@ AudioDevicePrivacyType AudioDeviceParser::GetDevicePrivacyType(const std::string
     }
 }
 
-std::string AudioDeviceParser::ExtractPropertyValue(const std::string &propName, xmlNode *node)
+std::string AudioDeviceParser::ExtractPropertyValue(const std::string& propName, xmlNode* node)
 {
     std::string propValue = "";
-    xmlChar *tempValue = nullptr;
+    xmlChar* tempValue = nullptr;
 
     if (xmlHasProp(node, reinterpret_cast<const xmlChar*>(propName.c_str()))) {
         tempValue = xmlGetProp(node, reinterpret_cast<const xmlChar*>(propName.c_str()));
@@ -187,7 +185,7 @@ std::string AudioDeviceParser::ExtractPropertyValue(const std::string &propName,
     return propValue;
 }
 
-DeviceNodeName AudioDeviceParser::GetDeviceNodeNameAsInt(xmlNode *node)
+DeviceNodeName AudioDeviceParser::GetDeviceNodeNameAsInt(xmlNode* node)
 {
     if (!xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("adapter"))) {
         return DeviceNodeName::ADAPTER;
@@ -196,7 +194,7 @@ DeviceNodeName AudioDeviceParser::GetDeviceNodeNameAsInt(xmlNode *node)
     }
 }
 
-std::vector<std::string> split(const std::string &line, const std::string &sep)
+std::vector<std::string> split(const std::string& line, const std::string& sep)
 {
     std::vector<std::string> buf;
     size_t temp = 0;
@@ -206,17 +204,17 @@ std::vector<std::string> split(const std::string &line, const std::string &sep)
         if (pos == std::string::npos) {
             break;
         }
-        buf.push_back(line.substr(temp, pos-temp));
+        buf.push_back(line.substr(temp, pos - temp));
         temp = pos + sep.length();
     }
     buf.push_back(line.substr(temp, line.length()));
     return buf;
 }
 
-void AudioDeviceParser::ParseDeviceRole(const std::string &deviceRole, uint32_t &deviceRoleFlag)
+void AudioDeviceParser::ParseDeviceRole(const std::string& deviceRole, uint32_t& deviceRoleFlag)
 {
     std::vector<std::string> buf = split(deviceRole, ",");
-    for (const auto &role : buf) {
+    for (const auto& role : buf) {
         if (role == "output") {
             deviceRoleFlag |= DeviceRole::OUTPUT_DEVICE;
         } else if (role == "input") {
@@ -225,10 +223,10 @@ void AudioDeviceParser::ParseDeviceRole(const std::string &deviceRole, uint32_t 
     }
 }
 
-void AudioDeviceParser::ParseDeviceCategory(const std::string &deviceCategory, uint32_t &deviceCategoryFlag)
+void AudioDeviceParser::ParseDeviceCategory(const std::string& deviceCategory, uint32_t& deviceCategoryFlag)
 {
     std::vector<std::string> buf = split(deviceCategory, ",");
-    for (const auto &category : buf) {
+    for (const auto& category : buf) {
         if (category == "HEADPHONE") {
             deviceCategoryFlag |= DeviceCategory::BT_HEADPHONE;
         } else if (category == "GLASSES") {
@@ -245,10 +243,10 @@ void AudioDeviceParser::ParseDeviceCategory(const std::string &deviceCategory, u
     }
 }
 
-void AudioDeviceParser::ParseDeviceUsage(const std::string &deviceUsage, uint32_t &deviceUsageFlag)
+void AudioDeviceParser::ParseDeviceUsage(const std::string& deviceUsage, uint32_t& deviceUsageFlag)
 {
     std::vector<std::string> buf = split(deviceUsage, ",");
-    for (const auto &usage : buf) {
+    for (const auto& usage : buf) {
         if (usage == "media") {
             deviceUsageFlag |= DeviceUsage::MEDIA;
         } else if (usage == "voice") {

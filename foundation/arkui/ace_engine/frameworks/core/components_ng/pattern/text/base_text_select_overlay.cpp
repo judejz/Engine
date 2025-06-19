@@ -230,10 +230,8 @@ void BaseTextSelectOverlay::OnUpdateSelectOverlayInfo(SelectOverlayInfo& overlay
     overlayInfo.isNewAvoid = true;
     overlayInfo.hitTestMode = HitTestMode::HTMDEFAULT;
     if (hasTransform_) {
-        overlayInfo.callerNodeInfo = {
-            .paintFrameRect = GetPaintRectWithTransform(),
-            .paintOffset = GetPaintRectOffsetWithTransform()
-        };
+        overlayInfo.callerNodeInfo = { .paintFrameRect = GetPaintRectWithTransform(),
+            .paintOffset = GetPaintRectOffsetWithTransform() };
     }
     overlayInfo.ancestorViewPort = GetAncestorNodeViewPort();
     overlayInfo.enableHandleLevel = enableHandleLevel_;
@@ -404,7 +402,7 @@ bool BaseTextSelectOverlay::IsPointInRect(
     std::vector<float> productVector = { bottomProduct, rightProduct, topProduct, leftProduct };
     auto minMax = std::minmax_element(productVector.begin(), productVector.end());
     // 所用向量叉积方向一致(都为正数或者都为负数)，表示点在矩形内. 最小值大于0或者最大值小于0.
-    return Positive(*minMax.first) || Negative(* minMax.second);
+    return Positive(*minMax.first) || Negative(*minMax.second);
 }
 
 RectF BaseTextSelectOverlay::GetVisibleContentRectWithTransform(float epsilon)
@@ -475,12 +473,10 @@ void BaseTextSelectOverlay::GetGlobalRectWithTransform(RectF& localRect)
 
 std::vector<OffsetF> BaseTextSelectOverlay::GetGlobalRectVertexWithTransform(const RectF& rect, float extendValue)
 {
-    std::vector<OffsetF> rectVertices = {
-        OffsetF(rect.Left() - extendValue, rect.Top() - extendValue),
+    std::vector<OffsetF> rectVertices = { OffsetF(rect.Left() - extendValue, rect.Top() - extendValue),
         OffsetF(rect.Right() + extendValue, rect.Top() - extendValue),
         OffsetF(rect.Left() - extendValue, rect.Bottom() + extendValue),
-        OffsetF(rect.Right() + extendValue, rect.Bottom() + extendValue)
-    };
+        OffsetF(rect.Right() + extendValue, rect.Bottom() + extendValue) };
     GetGlobalPointsWithTransform(rectVertices);
     return rectVertices;
 }
@@ -527,12 +523,8 @@ OffsetF BaseTextSelectOverlay::GetPaintRectOffsetWithTransform()
 void BaseTextSelectOverlay::GetLocalRectWithTransform(RectF& rect)
 {
     CHECK_NULL_VOID(hasTransform_);
-    std::vector<OffsetF> localRectVertices = {
-        OffsetF(rect.Left(), rect.Top()),
-        OffsetF(rect.Right(), rect.Top()),
-        OffsetF(rect.Left(), rect.Bottom()),
-        OffsetF(rect.Right(), rect.Bottom())
-    };
+    std::vector<OffsetF> localRectVertices = { OffsetF(rect.Left(), rect.Top()), OffsetF(rect.Right(), rect.Top()),
+        OffsetF(rect.Left(), rect.Bottom()), OffsetF(rect.Right(), rect.Bottom()) };
     GetLocalPointsWithTransform(localRectVertices);
     auto compareOffsetX = [](const OffsetF& offset1, const OffsetF& offset2) {
         return LessNotEqual(offset1.GetX(), offset2.GetX());

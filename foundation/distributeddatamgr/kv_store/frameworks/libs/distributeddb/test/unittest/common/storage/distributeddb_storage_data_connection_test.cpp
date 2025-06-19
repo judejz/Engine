@@ -28,49 +28,49 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    SQLiteLocalKvDBConnection *g_connection = nullptr;
-    SQLiteLocalKvDB *g_invalidDb = nullptr;
-    SQLiteLocalKvDBConnection *g_invalidConnection = nullptr;
+string g_testDir;
+SQLiteLocalKvDBConnection* g_connection = nullptr;
+SQLiteLocalKvDB* g_invalidDb = nullptr;
+SQLiteLocalKvDBConnection* g_invalidConnection = nullptr;
 
-    void CreateConnInInvalidDb()
-    {
-        ASSERT_EQ(g_invalidDb, nullptr);
-        g_invalidConnection = new (std::nothrow) SQLiteLocalKvDBConnection(g_invalidDb);
-        ASSERT_NE(g_invalidConnection, nullptr);
-    }
+void CreateConnInInvalidDb()
+{
+    ASSERT_EQ(g_invalidDb, nullptr);
+    g_invalidConnection = new (std::nothrow) SQLiteLocalKvDBConnection(g_invalidDb);
+    ASSERT_NE(g_invalidConnection, nullptr);
+}
 
-    void CloseConnInInvalidDb()
-    {
-        if (g_invalidConnection != nullptr) {
-            delete g_invalidConnection;
-            g_invalidConnection = nullptr;
-        }
-    }
-
-    void CreateConnInNewDb()
-    {
-        g_invalidDb = new (std::nothrow) SQLiteLocalKvDB();
-        ASSERT_NE(g_invalidDb, nullptr);
-        int errCode;
-        g_invalidConnection = static_cast<SQLiteLocalKvDBConnection *>(g_invalidDb->GetDBConnection(errCode));
-        ASSERT_NE(g_invalidConnection, nullptr);
-        RefObject::DecObjRef(g_invalidDb);
-    }
-
-    void CloseConnInNewDb()
-    {
-        if (g_invalidConnection != nullptr) {
-            EXPECT_EQ(g_invalidConnection->Close(), E_OK);
-            g_invalidConnection = nullptr;
-            g_invalidDb = nullptr;
-        }
-        if (g_invalidDb != nullptr) {
-            delete g_invalidDb;
-            g_invalidDb = nullptr;
-        }
+void CloseConnInInvalidDb()
+{
+    if (g_invalidConnection != nullptr) {
+        delete g_invalidConnection;
+        g_invalidConnection = nullptr;
     }
 }
+
+void CreateConnInNewDb()
+{
+    g_invalidDb = new (std::nothrow) SQLiteLocalKvDB();
+    ASSERT_NE(g_invalidDb, nullptr);
+    int errCode;
+    g_invalidConnection = static_cast<SQLiteLocalKvDBConnection*>(g_invalidDb->GetDBConnection(errCode));
+    ASSERT_NE(g_invalidConnection, nullptr);
+    RefObject::DecObjRef(g_invalidDb);
+}
+
+void CloseConnInNewDb()
+{
+    if (g_invalidConnection != nullptr) {
+        EXPECT_EQ(g_invalidConnection->Close(), E_OK);
+        g_invalidConnection = nullptr;
+        g_invalidDb = nullptr;
+    }
+    if (g_invalidDb != nullptr) {
+        delete g_invalidDb;
+        g_invalidDb = nullptr;
+    }
+}
+} // namespace
 
 class DistributedDBStorageDataConnectionTest : public testing::Test {
 public:
@@ -103,7 +103,7 @@ void DistributedDBStorageDataConnectionTest::SetUp(void)
     properties.SetStringProp(KvDBProperties::IDENTIFIER_DIR, "test");
 
     int errCode = E_OK;
-    g_connection = static_cast<SQLiteLocalKvDBConnection *>(KvDBManager::GetDatabaseConnection(properties, errCode));
+    g_connection = static_cast<SQLiteLocalKvDBConnection*>(KvDBManager::GetDatabaseConnection(properties, errCode));
     EXPECT_EQ(errCode, E_OK);
     ASSERT_NE(g_connection, nullptr);
 }
@@ -120,12 +120,12 @@ void DistributedDBStorageDataConnectionTest::TearDown(void)
 }
 
 /**
-  * @tc.name: ConnectionTest001
-  * @tc.desc: Get value from abnormal connection
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest001
+ * @tc.desc: Get value from abnormal connection
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest001, TestSize.Level1)
 {
     /**
@@ -158,12 +158,12 @@ HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest001, TestSize.Lev
 }
 
 /**
-  * @tc.name: ConnectionTest002
-  * @tc.desc: Delete and clear from abnormal connection
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest002
+ * @tc.desc: Delete and clear from abnormal connection
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest002, TestSize.Level1)
 {
     /**
@@ -184,12 +184,12 @@ HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest002, TestSize.Lev
 }
 
 /**
-  * @tc.name: ConnectionTest003
-  * @tc.desc: Get entries from abnormal connection
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest003
+ * @tc.desc: Get entries from abnormal connection
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest003, TestSize.Level1)
 {
     /**
@@ -224,12 +224,12 @@ HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest003, TestSize.Lev
 }
 
 /**
-  * @tc.name: ConnectionTest004
-  * @tc.desc: Put batch from abnormal connection
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest004
+ * @tc.desc: Put batch from abnormal connection
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest004, TestSize.Level1)
 {
     /**
@@ -251,7 +251,7 @@ HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest004, TestSize.Lev
      * @tc.expected: step3. Expect -E_INVALID_ARGS
      */
     Value value;
-    Entry ent = {KEY_3, value};
+    Entry ent = { KEY_3, value };
     entry.push_back(ent);
     EXPECT_EQ(g_invalidConnection->PutBatch(option, entry), -E_INVALID_ARGS);
     CloseConnInInvalidDb();
@@ -266,12 +266,12 @@ HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest004, TestSize.Lev
 }
 
 /**
-  * @tc.name: ConnectionTest005
-  * @tc.desc: Delete batch from abnormal connection
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest005
+ * @tc.desc: Delete batch from abnormal connection
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest005, TestSize.Level1)
 {
     /**
@@ -307,12 +307,12 @@ HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest005, TestSize.Lev
 }
 
 /**
-  * @tc.name: ConnectionTest006
-  * @tc.desc: Get snapshot from abnormal connection
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest006
+ * @tc.desc: Get snapshot from abnormal connection
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest006, TestSize.Level1)
 {
     /**
@@ -325,7 +325,7 @@ HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest006, TestSize.Lev
      * @tc.steps: step2. the db is null
      * @tc.expected: step2. Expect -E_INVALID_DB
      */
-    IKvDBSnapshot *snapshot = nullptr;
+    IKvDBSnapshot* snapshot = nullptr;
     EXPECT_EQ(g_invalidConnection->GetSnapshot(snapshot), -E_INVALID_DB);
     CloseConnInInvalidDb();
 
@@ -333,12 +333,11 @@ HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest006, TestSize.Lev
      * @tc.steps: step3. GetSnapshot after changing db operate perm to DISABLE_PERM
      * @tc.expected: step3. Expect -E_STALE
      */
-    SQLiteLocalKvDB *localKvdb = new (std::nothrow) SQLiteLocalKvDB();
+    SQLiteLocalKvDB* localKvdb = new (std::nothrow) SQLiteLocalKvDB();
     ASSERT_NE(localKvdb, nullptr);
     EXPECT_EQ(localKvdb->TryToDisableConnection(OperatePerm::DISABLE_PERM), E_OK);
     int errCode;
-    SQLiteLocalKvDBConnection *connection =
-        static_cast<SQLiteLocalKvDBConnection *>(localKvdb->NewConnection(errCode));
+    SQLiteLocalKvDBConnection* connection = static_cast<SQLiteLocalKvDBConnection*>(localKvdb->NewConnection(errCode));
     ASSERT_NE(connection, nullptr);
     EXPECT_EQ(connection->GetSnapshot(snapshot), -E_STALE);
     EXPECT_EQ(connection->Close(), E_OK);
@@ -355,12 +354,12 @@ HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest006, TestSize.Lev
 }
 
 /**
-  * @tc.name: ConnectionTest007
-  * @tc.desc: Test transaction from abnormal connection
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest007
+ * @tc.desc: Test transaction from abnormal connection
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest007, TestSize.Level1)
 {
     /**
@@ -382,12 +381,12 @@ HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest007, TestSize.Lev
 }
 
 /**
-  * @tc.name: ConnectionTest008
-  * @tc.desc: Export,import and rekey from abnormal connection
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ConnectionTest008
+ * @tc.desc: Export,import and rekey from abnormal connection
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest008, TestSize.Level1)
 {
     /**
@@ -406,12 +405,11 @@ HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest008, TestSize.Lev
      * @tc.steps: step2. Make OperatePerm not equal to NORMAL_PERM
      * @tc.expected: step2. Expect -E_BUSY
      */
-    SQLiteLocalKvDB *localKvdb = new (std::nothrow) SQLiteLocalKvDB();
+    SQLiteLocalKvDB* localKvdb = new (std::nothrow) SQLiteLocalKvDB();
     ASSERT_NE(localKvdb, nullptr);
     EXPECT_EQ(localKvdb->TryToDisableConnection(OperatePerm::DISABLE_PERM), E_OK);
     int errCode;
-    SQLiteLocalKvDBConnection *connection =
-        static_cast<SQLiteLocalKvDBConnection *>(localKvdb->NewConnection(errCode));
+    SQLiteLocalKvDBConnection* connection = static_cast<SQLiteLocalKvDBConnection*>(localKvdb->NewConnection(errCode));
     ASSERT_NE(connection, nullptr);
     EXPECT_EQ(connection->Import(filePath, passwd), -E_BUSY);
     EXPECT_EQ(connection->Close(), E_OK);
@@ -434,10 +432,10 @@ HWTEST_F(DistributedDBStorageDataConnectionTest, ConnectionTest008, TestSize.Lev
     int result;
     Key key;
     key.push_back('a');
-    KvDBObserverAction func = [&](const KvDBCommitNotifyData &data) {};
-    KvDBObserverHandle *handle = g_connection->RegisterObserver(
-        static_cast<unsigned int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_LOCAL_PUT_EVENT), key,
-        func, result);
+    KvDBObserverAction func = [&](const KvDBCommitNotifyData& data) {};
+    KvDBObserverHandle* handle = g_connection->RegisterObserver(
+        static_cast<unsigned int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_LOCAL_PUT_EVENT), key, func,
+        result);
     EXPECT_EQ(result, E_OK);
     ASSERT_NE(handle, nullptr);
     EXPECT_EQ(g_connection->Rekey(passwd), -E_BUSY);

@@ -39,7 +39,7 @@ namespace OHOS {
 namespace Media {
 using namespace MediaAVCodec;
 const std::string VIDEO_INPUT_BUFFER_QUEUE_NAME = "VideoDecoderInputBufferQueue";
-//Threshold for frame lag detection, set to 100 milliseconds.
+// Threshold for frame lag detection, set to 100 milliseconds.
 const int64_t LAG_LIMIT_TIME = 100;
 
 VideoDecoderCallback::VideoDecoderCallback(std::shared_ptr<VideoDecoderAdapter> videoDecoder)
@@ -62,7 +62,7 @@ void VideoDecoderCallback::OnError(MediaAVCodec::AVCodecErrorType errorType, int
     }
 }
 
-void VideoDecoderCallback::OnOutputFormatChanged(const MediaAVCodec::Format &format)
+void VideoDecoderCallback::OnOutputFormatChanged(const MediaAVCodec::Format& format)
 {
     if (auto videoDecoderAdapter = videoDecoderAdapter_.lock()) {
         videoDecoderAdapter->OnOutputFormatChanged(format);
@@ -101,7 +101,7 @@ VideoDecoderAdapter::~VideoDecoderAdapter()
     mediaCodec_->Release();
 }
 
-Status VideoDecoderAdapter::Init(MediaAVCodec::AVCodecType type, bool isMimeType, const std::string &name)
+Status VideoDecoderAdapter::Init(MediaAVCodec::AVCodecType type, bool isMimeType, const std::string& name)
 {
     MEDIA_LOG_I_SHORT("mediaCodec_->Init.");
 
@@ -127,7 +127,7 @@ Status VideoDecoderAdapter::Init(MediaAVCodec::AVCodecType type, bool isMimeType
     return Status::OK;
 }
 
-Status VideoDecoderAdapter::Configure(const Format &format)
+Status VideoDecoderAdapter::Configure(const Format& format)
 {
     MEDIA_LOG_I_SHORT("VideoDecoderAdapter->Configure.");
     FALSE_RETURN_V_MSG(mediaCodec_ != nullptr, Status::ERROR_INVALID_STATE, "mediaCodec_ is nullptr");
@@ -136,7 +136,7 @@ Status VideoDecoderAdapter::Configure(const Format &format)
     return isConfigured_ ? Status::OK : Status::ERROR_INVALID_DATA;
 }
 
-int32_t VideoDecoderAdapter::SetParameter(const Format &format)
+int32_t VideoDecoderAdapter::SetParameter(const Format& format)
 {
     MEDIA_LOG_D_SHORT("SetParameter enter.");
     FALSE_RETURN_V_MSG(mediaCodec_ != nullptr, AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL, "mediaCodec_ is nullptr");
@@ -181,7 +181,7 @@ Status VideoDecoderAdapter::Flush()
     int32_t ret = mediaCodec_->Flush();
     std::unique_lock<std::mutex> lock(mutex_);
     if (inputBufferQueueConsumer_ != nullptr) {
-        for (auto &buffer : bufferVector_) {
+        for (auto& buffer : bufferVector_) {
             inputBufferQueueConsumer_->DetachBuffer(buffer);
         }
         bufferVector_.clear();
@@ -198,7 +198,7 @@ Status VideoDecoderAdapter::Reset()
     isConfigured_ = false;
     std::unique_lock<std::mutex> lock(mutex_);
     if (inputBufferQueueConsumer_ != nullptr) {
-        for (auto &buffer : bufferVector_) {
+        for (auto& buffer : bufferVector_) {
             inputBufferQueueConsumer_->DetachBuffer(buffer);
         }
         bufferVector_.clear();
@@ -220,24 +220,23 @@ void VideoDecoderAdapter::ResetRenderTime()
     currentTime_ = -1;
 }
 
-int32_t VideoDecoderAdapter::SetCallback(const std::shared_ptr<MediaAVCodec::MediaCodecCallback> &callback)
+int32_t VideoDecoderAdapter::SetCallback(const std::shared_ptr<MediaAVCodec::MediaCodecCallback>& callback)
 {
     MEDIA_LOG_D_SHORT("SetCallback enter.");
     callback_ = callback;
     FALSE_RETURN_V_MSG(mediaCodec_ != nullptr, AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL, "mediaCodec_ is nullptr");
-    std::shared_ptr<MediaAVCodec::MediaCodecCallback> mediaCodecCallback
-        = std::make_shared<VideoDecoderCallback>(shared_from_this());
+    std::shared_ptr<MediaAVCodec::MediaCodecCallback> mediaCodecCallback =
+        std::make_shared<VideoDecoderCallback>(shared_from_this());
     return mediaCodec_->SetCallback(mediaCodecCallback);
 }
 
 void VideoDecoderAdapter::PrepareInputBufferQueue()
 {
-    if (inputBufferQueue_ != nullptr && inputBufferQueue_-> GetQueueSize() > 0) {
+    if (inputBufferQueue_ != nullptr && inputBufferQueue_->GetQueueSize() > 0) {
         MEDIA_LOG_W_SHORT("InputBufferQueue already create");
         return;
     }
-    inputBufferQueue_ = AVBufferQueue::Create(0,
-        MemoryType::UNKNOWN_MEMORY, VIDEO_INPUT_BUFFER_QUEUE_NAME, true);
+    inputBufferQueue_ = AVBufferQueue::Create(0, MemoryType::UNKNOWN_MEMORY, VIDEO_INPUT_BUFFER_QUEUE_NAME, true);
     inputBufferQueueProducer_ = inputBufferQueue_->GetProducer();
     inputBufferQueueConsumer_ = inputBufferQueue_->GetConsumer();
 }
@@ -272,16 +271,16 @@ void VideoDecoderAdapter::AquireAvailableInputBuffer()
         int32_t ret = mediaCodec_->QueueInputBuffer(index);
         if (ret != ERR_OK) {
             MEDIA_LOG_E_SHORT("QueueInputBuffer failed, index: %{public}u,  bufferid: %{public}" PRIu64
-                ", pts: %{public}" PRIu64", flag: %{public}u, errCode: %{public}d", index, tmpBuffer->GetUniqueId(),
-                tmpBuffer->pts_, tmpBuffer->flag_, ret);
+                              ", pts: %{public}" PRIu64 ", flag: %{public}u, errCode: %{public}d",
+                index, tmpBuffer->GetUniqueId(), tmpBuffer->pts_, tmpBuffer->flag_, ret);
             if (ret == AVCS_ERR_DECRYPT_FAILED) {
-                eventReceiver_->OnEvent({"video_decoder_adapter", EventType::EVENT_ERROR,
-                    MSERR_DRM_VERIFICATION_FAILED});
+                eventReceiver_->OnEvent(
+                    { "video_decoder_adapter", EventType::EVENT_ERROR, MSERR_DRM_VERIFICATION_FAILED });
             }
         } else {
             MEDIA_LOG_D_SHORT("QueueInputBuffer success, index: %{public}u,  bufferid: %{public}" PRIu64
-                ", pts: %{public}" PRIu64", flag: %{public}u", index, tmpBuffer->GetUniqueId(),
-                tmpBuffer->pts_, tmpBuffer->flag_);
+                              ", pts: %{public}" PRIu64 ", flag: %{public}u",
+                index, tmpBuffer->GetUniqueId(), tmpBuffer->pts_, tmpBuffer->flag_);
         }
     } else {
         MEDIA_LOG_E_SHORT("AcquireBuffer failed.");
@@ -300,12 +299,12 @@ void VideoDecoderAdapter::OnInputBufferAvailable(uint32_t index, std::shared_ptr
     if (inputBufferQueueConsumer_->IsBufferInQueue(buffer)) {
         if (inputBufferQueueConsumer_->ReleaseBuffer(buffer) != Status::OK) {
             MEDIA_LOG_E_SHORT("IsBufferInQueue ReleaseBuffer failed. index: %{public}u, bufferid: %{public}" PRIu64
-                ", pts: %{public}" PRIu64", flag: %{public}u", index, buffer->GetUniqueId(),
-                buffer->pts_, buffer->flag_);
+                              ", pts: %{public}" PRIu64 ", flag: %{public}u",
+                index, buffer->GetUniqueId(), buffer->pts_, buffer->flag_);
         } else {
             MEDIA_LOG_D_SHORT("IsBufferInQueue ReleaseBuffer success. index: %{public}u, bufferid: %{public}" PRIu64
-                ", pts: %{public}" PRIu64", flag: %{public}u", index, buffer->GetUniqueId(),
-                buffer->pts_, buffer->flag_);
+                              ", pts: %{public}" PRIu64 ", flag: %{public}u",
+                index, buffer->GetUniqueId(), buffer->pts_, buffer->flag_);
         }
     } else {
         uint32_t size = inputBufferQueueConsumer_->GetQueueSize() + 1;
@@ -323,7 +322,7 @@ void VideoDecoderAdapter::OnError(MediaAVCodec::AVCodecErrorType errorType, int3
     callback_->OnError(errorType, errorCode);
 }
 
-void VideoDecoderAdapter::OnOutputFormatChanged(const MediaAVCodec::Format &format)
+void VideoDecoderAdapter::OnOutputFormatChanged(const MediaAVCodec::Format& format)
 {
     FALSE_RETURN_MSG(callback_ != nullptr, "OnOutputFormatChanged callback_ is nullptr");
     callback_->OnOutputFormatChanged(format);
@@ -334,7 +333,8 @@ void VideoDecoderAdapter::OnOutputBufferAvailable(uint32_t index, std::shared_pt
     AVCodecTrace trace("VideoDecoderAdapter::OnOutputBufferAvailable");
     if (buffer != nullptr) {
         MEDIA_LOG_D_SHORT("OnOutputBufferAvailable start. index: %{public}u, bufferid: %{public}" PRIu64
-            ", pts: %{public}" PRIu64 ", flag: %{public}u", index, buffer->GetUniqueId(), buffer->pts_, buffer->flag_);
+                          ", pts: %{public}" PRIu64 ", flag: %{public}u",
+            index, buffer->GetUniqueId(), buffer->pts_, buffer->flag_);
     } else {
         MEDIA_LOG_D_SHORT("OnOutputBufferAvailable start. buffer is nullptr, index: %{public}u", index);
     }
@@ -343,10 +343,10 @@ void VideoDecoderAdapter::OnOutputBufferAvailable(uint32_t index, std::shared_pt
     callback_->OnOutputBufferAvailable(index, buffer);
 }
 
-int32_t VideoDecoderAdapter::GetOutputFormat(Format &format)
+int32_t VideoDecoderAdapter::GetOutputFormat(Format& format)
 {
-    FALSE_RETURN_V_MSG(mediaCodec_ != nullptr, AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL,
-        "GetOutputFormat mediaCodec_ is nullptr");
+    FALSE_RETURN_V_MSG(
+        mediaCodec_ != nullptr, AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL, "GetOutputFormat mediaCodec_ is nullptr");
     return mediaCodec_->GetOutputFormat(format);
 }
 
@@ -401,8 +401,8 @@ int32_t VideoDecoderAdapter::SetOutputSurface(sptr<Surface> videoSurface)
     return mediaCodec_->SetOutputSurface(videoSurface);
 }
 
-int32_t VideoDecoderAdapter::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-    const bool svpFlag)
+int32_t VideoDecoderAdapter::SetDecryptConfig(
+    const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag)
 {
 #ifdef SUPPORT_DRM
     if (mediaCodec_ == nullptr) {
@@ -419,7 +419,7 @@ int32_t VideoDecoderAdapter::SetDecryptConfig(const sptr<DrmStandard::IMediaKeyS
 #endif
 }
 
-void VideoDecoderAdapter::SetEventReceiver(const std::shared_ptr<Pipeline::EventReceiver> &receiver)
+void VideoDecoderAdapter::SetEventReceiver(const std::shared_ptr<Pipeline::EventReceiver>& receiver)
 {
     eventReceiver_ = receiver;
 }

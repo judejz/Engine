@@ -33,7 +33,7 @@ public:
      *
      * @param rdbStore Indicates the RdbStore object.
      */
-    virtual int OnCreate(RdbStore &rdbStore) = 0;
+    virtual int OnCreate(RdbStore& rdbStore) = 0;
 
     /**
      * @brief Called when the database associate whit this RdbStore needs to be upgrade.
@@ -42,7 +42,7 @@ public:
      * @param currentVersion Indicates the old database version.
      * @param targetVersion Indicates the new database version.
      */
-    virtual int OnUpgrade(RdbStore &rdbStore, int currentVersion, int targetVersion) = 0;
+    virtual int OnUpgrade(RdbStore& rdbStore, int currentVersion, int targetVersion) = 0;
 
     /**
      * @brief Called when the database associate whit this RdbStore needs to be downgrade.
@@ -51,7 +51,7 @@ public:
      * @param currentVersion Indicates the old database version.
      * @param targetVersion Indicates the new database version.
      */
-    virtual int OnDowngrade(RdbStore &rdbStore, int currentVersion, int targetVersion)
+    virtual int OnDowngrade(RdbStore& rdbStore, int currentVersion, int targetVersion)
     {
         return 0;
     }
@@ -61,7 +61,7 @@ public:
      *
      * @param rdbStore Indicates the RdbStore object.
      */
-    virtual int OnOpen(RdbStore &rdbStore)
+    virtual int OnOpen(RdbStore& rdbStore)
     {
         return 0;
     }

@@ -71,8 +71,8 @@ public:
 private:
     struct IOContext {
         std::shared_ptr<DataSink> dataSink_ {};
-        int64_t pos_ {0};
-        int64_t end_ {0};
+        int64_t pos_ { 0 };
+        int64_t end_ { 0 };
     };
 
     static int32_t IoRead(void* opaque, uint8_t* buf, int bufSize);
@@ -91,21 +91,21 @@ private:
 
     Status Release();
 
-    std::shared_ptr<AVOutputFormat> outputFormat_{};
+    std::shared_ptr<AVOutputFormat> outputFormat_ {};
 
-    std::map<uint32_t, Meta> trackParameters_{};
+    std::map<uint32_t, Meta> trackParameters_ {};
 
-    Meta generalParameters_{};
+    Meta generalParameters_ {};
 
-    OSAL::Mutex fmtMutex_{};
-    std::shared_ptr<AVFormatContext> formatContext_{};
+    OSAL::Mutex fmtMutex_ {};
+    std::shared_ptr<AVFormatContext> formatContext_ {};
 
     std::shared_ptr<AVPacket> cachePacket_ {};
 
     IOContext ioContext_;
 };
-} // Ffmpeg
-} // Plugin
-} // Media
-} // OHOS
+} // namespace Ffmpeg
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_FFMPEG_MUXER_PLUGIN_H

@@ -1290,7 +1290,7 @@ std::string RenderFlex::ProvideRestoreInfo()
         isTabContent_ = false;
         return childChildNode->ProvideRestoreInfo();
     }
-    
+
     return "";
 }
 

@@ -31,8 +31,7 @@ public:
 
 class VSyncIConnectionTokenProxy : public IRemoteProxy<VSyncIConnectionToken> {
 public:
-    explicit VSyncIConnectionTokenProxy(const sptr<IRemoteObject>& impl)
-        : IRemoteProxy<VSyncIConnectionToken>(impl) {}
+    explicit VSyncIConnectionTokenProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<VSyncIConnectionToken>(impl) {}
     virtual ~VSyncIConnectionTokenProxy() noexcept = default;
 
 private:

@@ -29,15 +29,11 @@ using namespace AudioStandard;
 
 namespace OHOS {
 namespace Media {
-SoundPoolSetRateFuzzer::SoundPoolSetRateFuzzer()
-{
-}
+SoundPoolSetRateFuzzer::SoundPoolSetRateFuzzer() {}
 
-SoundPoolSetRateFuzzer::~SoundPoolSetRateFuzzer()
-{
-}
+SoundPoolSetRateFuzzer::~SoundPoolSetRateFuzzer() {}
 
-bool SoundPoolSetRateFuzzer::FuzzSoundPoolSetRate(uint8_t *data, size_t size)
+bool SoundPoolSetRateFuzzer::FuzzSoundPoolSetRate(uint8_t* data, size_t size)
 {
     int maxStreams = 3;
     AudioStandard::AudioRendererInfo audioRenderInfo;
@@ -64,11 +60,15 @@ bool SoundPoolSetRateFuzzer::FuzzSoundPoolSetRate(uint8_t *data, size_t size)
     }
     sleep(waitTime3);
     struct PlayParams playParameters;
-    playParameters.rate = *reinterpret_cast<int32_t *>(data);
+    playParameters.rate = *reinterpret_cast<int32_t*>(data);
     AudioRendererRate rate;
     constexpr int32_t dataTypeList = 3;
-    const AudioRendererRate rateType_[dataTypeList] {RENDER_RATE_NORMAL, RENDER_RATE_DOUBLE, RENDER_RATE_HALF, };
-    int32_t datatypesubscript = *reinterpret_cast<int32_t *>(data) % (dataTypeList);
+    const AudioRendererRate rateType_[dataTypeList] {
+        RENDER_RATE_NORMAL,
+        RENDER_RATE_DOUBLE,
+        RENDER_RATE_HALF,
+    };
+    int32_t datatypesubscript = *reinterpret_cast<int32_t*>(data) % (dataTypeList);
     rate = rateType_[datatypesubscript];
     if (soundID > 0) {
         int32_t streamID = TestSoundPool::Play(soundID, playParameters);
@@ -77,7 +77,7 @@ bool SoundPoolSetRateFuzzer::FuzzSoundPoolSetRate(uint8_t *data, size_t size)
             TestSoundPool::SetRate(streamID, rate);
             sleep(waitTime1);
         }
-        int32_t streamId = *reinterpret_cast<int32_t *>(data);
+        int32_t streamId = *reinterpret_cast<int32_t*>(data);
         TestSoundPool::SetRate(streamId, rate);
         sleep(waitTime1);
     } else {
@@ -88,7 +88,7 @@ bool SoundPoolSetRateFuzzer::FuzzSoundPoolSetRate(uint8_t *data, size_t size)
 }
 } // namespace Media
 
-bool FuzzTestSoundPoolSetRate(uint8_t *data, size_t size)
+bool FuzzTestSoundPoolSetRate(uint8_t* data, size_t size)
 {
     auto soundPool = std::make_unique<SoundPoolSetRateFuzzer>();
     return soundPool->FuzzSoundPoolSetRate(data, size);
@@ -96,7 +96,7 @@ bool FuzzTestSoundPoolSetRate(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     FuzzTestSoundPoolSetRate(data, size);

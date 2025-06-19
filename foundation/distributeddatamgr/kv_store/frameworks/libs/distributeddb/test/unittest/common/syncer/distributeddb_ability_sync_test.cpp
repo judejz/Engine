@@ -30,18 +30,18 @@ using namespace testing::ext;
 using namespace DistributedDB;
 
 namespace {
-    const std::string DEVICE_A = "deviceA";
-    const std::string DEVICE_B = "deviceB";
-    const std::string TEST_SCHEMA = "{\"SCHEMA_DEFINE\":{\"value\":\"LONG\"},\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_VERSION\":\"1.0\"}";
+const std::string DEVICE_A = "deviceA";
+const std::string DEVICE_B = "deviceB";
+const std::string TEST_SCHEMA = "{\"SCHEMA_DEFINE\":{\"value\":\"LONG\"},\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                "\"SCHEMA_VERSION\":\"1.0\"}";
 
-    VirtualSingleVerSyncDBInterface *g_syncInterface = nullptr;
-    VirtualCommunicatorAggregator *g_communicatorAggregator = nullptr;
+VirtualSingleVerSyncDBInterface* g_syncInterface = nullptr;
+VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
 
-    ICommunicator *g_communicatorA = nullptr;
-    ICommunicator *g_communicatorB = nullptr;
-    std::shared_ptr<Metadata> g_meta = nullptr;
-}
+ICommunicator* g_communicatorA = nullptr;
+ICommunicator* g_communicatorB = nullptr;
+std::shared_ptr<Metadata> g_meta = nullptr;
+} // namespace
 
 class DistributedDBAbilitySyncTest : public testing::Test {
 public:
@@ -151,7 +151,7 @@ HWTEST_F(DistributedDBAbilitySyncTest, RequestPacketTest001, TestSize.Level0)
     Message msg2(ABILITY_SYNC_MESSAGE);
     msg2.SetMessageType(TYPE_REQUEST);
     ASSERT_TRUE(AbilitySync::DeSerialization(buff.data(), bufflen, &msg2) == E_OK);
-    const AbilitySyncRequestPacket *packet2 = msg2.GetObject<AbilitySyncRequestPacket>();
+    const AbilitySyncRequestPacket* packet2 = msg2.GetObject<AbilitySyncRequestPacket>();
     ASSERT_TRUE(packet2 != nullptr);
 
     /**
@@ -202,7 +202,7 @@ HWTEST_F(DistributedDBAbilitySyncTest, RequestPacketTest002, TestSize.Level0)
     Message msg2(ABILITY_SYNC_MESSAGE);
     msg2.SetMessageType(TYPE_REQUEST);
     ASSERT_TRUE(AbilitySync::DeSerialization(buff.data(), bufflen, &msg2) == E_OK);
-    const AbilitySyncRequestPacket *packet2 = msg2.GetObject<AbilitySyncRequestPacket>();
+    const AbilitySyncRequestPacket* packet2 = msg2.GetObject<AbilitySyncRequestPacket>();
     ASSERT_TRUE(packet2 != nullptr);
 
     /**
@@ -230,7 +230,7 @@ HWTEST_F(DistributedDBAbilitySyncTest, RequestPacketTest003, TestSize.Level0)
     packet1.SetSchema(TEST_SCHEMA);
     packet1.SetSendCode(E_OK);
     int secLabel = 3; // label 3
-    int secFlag = 1; // flag 1
+    int secFlag = 1;  // flag 1
     packet1.SetSecLabel(secLabel);
     packet1.SetSecFlag(secFlag);
     Message msg1(ABILITY_SYNC_MESSAGE);
@@ -253,7 +253,7 @@ HWTEST_F(DistributedDBAbilitySyncTest, RequestPacketTest003, TestSize.Level0)
     Message msg2(ABILITY_SYNC_MESSAGE);
     msg2.SetMessageType(TYPE_REQUEST);
     ASSERT_TRUE(AbilitySync::DeSerialization(buff.data(), bufflen, &msg2) == E_OK);
-    const AbilitySyncRequestPacket *packet2 = msg2.GetObject<AbilitySyncRequestPacket>();
+    const AbilitySyncRequestPacket* packet2 = msg2.GetObject<AbilitySyncRequestPacket>();
     ASSERT_TRUE(packet2 != nullptr);
 
     /**
@@ -287,7 +287,7 @@ HWTEST_F(DistributedDBAbilitySyncTest, RequestPacketTest004, TestSize.Level0)
     packet1.SetSchema(TEST_SCHEMA);
     packet1.SetSendCode(E_OK);
     int secLabel = 3; // label 3
-    int secFlag = 1; // flag 1
+    int secFlag = 1;  // flag 1
     packet1.SetSecLabel(secLabel);
     packet1.SetSecFlag(secFlag);
     Message msg1(ABILITY_SYNC_MESSAGE);
@@ -310,7 +310,7 @@ HWTEST_F(DistributedDBAbilitySyncTest, RequestPacketTest004, TestSize.Level0)
     Message msg2(ABILITY_SYNC_MESSAGE);
     msg2.SetMessageType(TYPE_REQUEST);
     ASSERT_TRUE(AbilitySync::DeSerialization(buff.data(), bufflen, &msg2) == E_OK);
-    const AbilitySyncRequestPacket *packet2 = msg2.GetObject<AbilitySyncRequestPacket>();
+    const AbilitySyncRequestPacket* packet2 = msg2.GetObject<AbilitySyncRequestPacket>();
     ASSERT_TRUE(packet2 != nullptr);
 
     /**
@@ -368,7 +368,7 @@ HWTEST_F(DistributedDBAbilitySyncTest, AckPacketTest001, TestSize.Level0)
     Message msg2(ABILITY_SYNC_MESSAGE);
     msg2.SetMessageType(TYPE_RESPONSE);
     ASSERT_TRUE(AbilitySync::DeSerialization(buff.data(), bufflen, &msg2) == E_OK);
-    const AbilitySyncAckPacket *packet2 = msg2.GetObject<AbilitySyncAckPacket>();
+    const AbilitySyncAckPacket* packet2 = msg2.GetObject<AbilitySyncAckPacket>();
     ASSERT_TRUE(packet2 != nullptr);
 
     /**
@@ -406,7 +406,7 @@ HWTEST_F(DistributedDBAbilitySyncTest, SyncStart001, TestSize.Level0)
     /**
      * @tc.steps: step3. disable the communicator
      */
-    static_cast<VirtualCommunicator *>(g_communicatorB)->Disable();
+    static_cast<VirtualCommunicator*>(g_communicatorB)->Disable();
 
     /**
      * @tc.steps: step4. call SyncStart
@@ -436,7 +436,7 @@ HWTEST_F(DistributedDBAbilitySyncTest, RequestReceiveTest001, TestSize.Level0)
      */
     Message msg1(ABILITY_SYNC_MESSAGE);
     msg1.SetMessageType(TYPE_REQUEST);
-    SingleVerSyncTaskContext *context = new (std::nothrow) SingleVerKvSyncTaskContext();
+    SingleVerSyncTaskContext* context = new (std::nothrow) SingleVerKvSyncTaskContext();
     ASSERT_TRUE(context != nullptr);
     EXPECT_EQ(async.RequestRecv(nullptr, context), -E_INVALID_ARGS);
     EXPECT_EQ(async.RequestRecv(&msg1, nullptr), -E_INVALID_ARGS);
@@ -505,7 +505,7 @@ HWTEST_F(DistributedDBAbilitySyncTest, AckReceiveTest001, TestSize.Level0)
      * @tc.steps: step2. call AckRecv, set inMsg nullptr or set context nullptr
      * @tc.expected: step2. AckRecv return -E_INVALID_ARGS
      */
-    SingleVerSyncTaskContext *context = new (std::nothrow) SingleVerKvSyncTaskContext();
+    SingleVerSyncTaskContext* context = new (std::nothrow) SingleVerKvSyncTaskContext();
     ASSERT_TRUE(context != nullptr);
     Message msg1(ABILITY_SYNC_MESSAGE);
     msg1.SetMessageType(TYPE_RESPONSE);
@@ -570,7 +570,7 @@ HWTEST_F(DistributedDBAbilitySyncTest, AckReceiveTest002, TestSize.Level1)
      * @tc.steps: step1. create a AbilitySync
      */
     AbilitySync async;
-    VirtualRelationalVerSyncDBInterface *interface = new(std::nothrow) VirtualRelationalVerSyncDBInterface();
+    VirtualRelationalVerSyncDBInterface* interface = new (std::nothrow) VirtualRelationalVerSyncDBInterface();
     ASSERT_NE(interface, nullptr);
     async.Initialize(g_communicatorB, interface, g_meta, DEVICE_A);
     interface->SetPermitCreateDistributedTable(false);
@@ -579,10 +579,10 @@ HWTEST_F(DistributedDBAbilitySyncTest, AckReceiveTest002, TestSize.Level1)
      * @tc.steps: step2. call AckRecv, set inMsg nullptr or set context nullptr
      * @tc.expected: step2. AckRecv return -E_INVALID_ARGS
      */
-    auto *context = new (std::nothrow) SingleVerRelationalSyncTaskContext();
+    auto* context = new (std::nothrow) SingleVerRelationalSyncTaskContext();
     const std::string RDB_SCHEMA = "{\"TABLE_MODE\":\"SPLIT_BY_DEVICE\","
-        "\"SCHEMA_TYPE\":\"RELATIVE\","
-        "\"SCHEMA_VERSION\":\"2.1\"}";
+                                   "\"SCHEMA_TYPE\":\"RELATIVE\","
+                                   "\"SCHEMA_VERSION\":\"2.1\"}";
     ASSERT_TRUE(context != nullptr);
     Message msg1(ABILITY_SYNC_MESSAGE);
     msg1.SetMessageType(TYPE_RESPONSE);

@@ -23,7 +23,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/render/render_surface.h"
 #include "core/pipeline/pipeline_base.h"
-#if defined (OHOS_STANDARD_SYSTEM) && defined (ENABLE_ROSEN_BACKEND)
+#if defined(OHOS_STANDARD_SYSTEM) && defined(ENABLE_ROSEN_BACKEND)
 #include <ui/rs_surface_node.h>
 #endif
 
@@ -117,9 +117,12 @@ class FullScreenExitHandlerOhos : public FullScreenExitHandler {
     DECLARE_ACE_TYPE(FullScreenExitHandlerOhos, FullScreenExitHandler)
 
 public:
-    FullScreenExitHandlerOhos(std::shared_ptr<OHOS::NWeb::NWebFullScreenExitHandler> handler,
-        WeakPtr<WebDelegate> webDelegate) : handler_(handler), webDelegate_(webDelegate) {}
+    FullScreenExitHandlerOhos(
+        std::shared_ptr<OHOS::NWeb::NWebFullScreenExitHandler> handler, WeakPtr<WebDelegate> webDelegate)
+        : handler_(handler), webDelegate_(webDelegate)
+    {}
     void ExitFullScreen() override;
+
 private:
     std::shared_ptr<OHOS::NWeb::NWebFullScreenExitHandler> handler_;
     WeakPtr<WebDelegate> webDelegate_;
@@ -129,10 +132,11 @@ class WebCustomKeyboardHandlerOhos : public WebCustomKeyboardHandler {
     DECLARE_ACE_TYPE(WebCustomKeyboardHandlerOhos, WebCustomKeyboardHandler)
 
 public:
-    WebCustomKeyboardHandlerOhos(std::shared_ptr<OHOS::NWeb::NWebCustomKeyboardHandler> keyboardHandler) :
-    keyboardHandler_(keyboardHandler) {}
+    WebCustomKeyboardHandlerOhos(std::shared_ptr<OHOS::NWeb::NWebCustomKeyboardHandler> keyboardHandler)
+        : keyboardHandler_(keyboardHandler)
+    {}
 
-    void InsertText(const std::string &text) override
+    void InsertText(const std::string& text) override
     {
         if (keyboardHandler_) {
             keyboardHandler_->InsertText(text);
@@ -215,14 +219,14 @@ class SslSelectCertResultOhos : public SslSelectCertResult {
     DECLARE_ACE_TYPE(SslSelectCertResultOhos, SslSelectCertResult)
 
 public:
-    explicit SslSelectCertResultOhos(std::shared_ptr<OHOS::NWeb::NWebJSSslSelectCertResult> result)
-        : result_(result) {}
+    explicit SslSelectCertResultOhos(std::shared_ptr<OHOS::NWeb::NWebJSSslSelectCertResult> result) : result_(result) {}
 
     void HandleConfirm(const std::string& privateKeyFile, const std::string& certChainFile) override;
 
     void HandleCancel() override;
 
     void HandleIgnore() override;
+
 private:
     std::shared_ptr<OHOS::NWeb::NWebJSSslSelectCertResult> result_;
 };
@@ -299,10 +303,9 @@ class WebGeolocationOhos : public WebGeolocation {
     DECLARE_ACE_TYPE(WebGeolocationOhos, WebGeolocation)
 
 public:
-    WebGeolocationOhos(
-        const std::shared_ptr<OHOS::NWeb::NWebGeolocationCallbackInterface>&
-            callback, bool incognito)
-        : geolocationCallback_(callback), incognito_(incognito) {}
+    WebGeolocationOhos(const std::shared_ptr<OHOS::NWeb::NWebGeolocationCallbackInterface>& callback, bool incognito)
+        : geolocationCallback_(callback), incognito_(incognito)
+    {}
 
     void Invoke(const std::string& origin, const bool& allow, const bool& retain) override;
 
@@ -364,7 +367,8 @@ class WebScreenCaptureRequestOhos : public WebScreenCaptureRequest {
 
 public:
     WebScreenCaptureRequestOhos(const std::shared_ptr<OHOS::NWeb::NWebScreenCaptureAccessRequest>& request)
-        : request_(request) {
+        : request_(request)
+    {
         config_ = std::make_shared<NWebScreenCaptureConfigImpl>();
     }
 
@@ -389,7 +393,8 @@ class WebWindowNewHandlerOhos : public WebWindowNewHandler {
 
 public:
     WebWindowNewHandlerOhos(const std::shared_ptr<OHOS::NWeb::NWebControllerHandler>& handler, int32_t parentNWebId)
-        : handler_(handler), parentNWebId_(parentNWebId) {}
+        : handler_(handler), parentNWebId_(parentNWebId)
+    {}
 
     void SetWebController(int32_t id) override;
 
@@ -407,8 +412,7 @@ private:
 class WebAppLinkCallbackOhos : public WebAppLinkCallback {
     DECLARE_ACE_TYPE(WebAppLinkCallbackOhos, WebAppLinkCallback)
 public:
-    WebAppLinkCallbackOhos(const std::shared_ptr<OHOS::NWeb::NWebAppLinkCallback>& callback)
-        : callback_(callback) {}
+    WebAppLinkCallbackOhos(const std::shared_ptr<OHOS::NWeb::NWebAppLinkCallback>& callback) : callback_(callback) {}
 
     void ContinueLoad() override
     {
@@ -444,13 +448,10 @@ class FaviconReceivedOhos : public WebFaviconReceived {
     DECLARE_ACE_TYPE(FaviconReceivedOhos, WebFaviconReceived)
 
 public:
-    FaviconReceivedOhos(
-        const void* data,
-        size_t width,
-        size_t height,
-        OHOS::NWeb::ImageColorType colorType,
+    FaviconReceivedOhos(const void* data, size_t width, size_t height, OHOS::NWeb::ImageColorType colorType,
         OHOS::NWeb::ImageAlphaType alphaType)
-        : data_(data), width_(width), height_(height), colorType_(colorType), alphaType_(alphaType)  {}
+        : data_(data), width_(width), height_(height), colorType_(colorType), alphaType_(alphaType)
+    {}
     const void* GetData() override;
     size_t GetWidth() override;
     size_t GetHeight() override;
@@ -473,9 +474,9 @@ public:
     void OnSurfaceCreated(const OHOS::sptr<OHOS::Surface>& surface) override;
     void OnSurfaceChanged(const OHOS::sptr<OHOS::Surface>& surface, int32_t width, int32_t height) override;
     void OnSurfaceDestroyed() override;
+
 private:
     WeakPtr<WebDelegate> delegate_;
-
 };
 
 enum class DragAction {
@@ -558,14 +559,15 @@ private:
 };
 
 class WebDelegateObserver : public virtual AceType {
-DECLARE_ACE_TYPE(WebDelegateObserver, AceType);
+    DECLARE_ACE_TYPE(WebDelegateObserver, AceType);
+
 public:
     WebDelegateObserver(const RefPtr<WebDelegate>& delegate, WeakPtr<PipelineBase> context)
         : delegate_(delegate), context_(context)
     {}
     ~WebDelegateObserver();
     void NotifyDestory();
-    void OnAttachContext(const RefPtr<NG::PipelineContext> &context);
+    void OnAttachContext(const RefPtr<NG::PipelineContext>& context);
     void OnDetachContext();
 
 private:
@@ -577,13 +579,21 @@ class GestureEventResultOhos : public GestureEventResult {
     DECLARE_ACE_TYPE(GestureEventResultOhos, GestureEventResult);
 
 public:
-    explicit GestureEventResultOhos(std::shared_ptr<OHOS::NWeb::NWebGestureEventResult> result)
-        : result_(result) {}
+    explicit GestureEventResultOhos(std::shared_ptr<OHOS::NWeb::NWebGestureEventResult> result) : result_(result) {}
 
     void SetGestureEventResult(bool result) override;
-    bool HasSendTask() { return sendTask_; }
-    void SetSendTask() { sendTask_ = true; }
-    bool GetEventResult() { return eventResult_; }
+    bool HasSendTask()
+    {
+        return sendTask_;
+    }
+    void SetSendTask()
+    {
+        sendTask_ = true;
+    }
+    bool GetEventResult()
+    {
+        return eventResult_;
+    }
 
 private:
     std::shared_ptr<OHOS::NWeb::NWebGestureEventResult> result_;
@@ -597,14 +607,12 @@ public:
     ~WebAvoidAreaChangedListener() = default;
 
     void OnAvoidAreaChanged(const OHOS::Rosen::AvoidArea avoidArea, OHOS::Rosen::AvoidAreaType type) override;
+
 private:
     WeakPtr<WebDelegate> webDelegate_;
 };
 
-enum class ScriptItemType {
-    DOCUMENT_START = 0,
-    DOCUMENT_END
-};
+enum class ScriptItemType { DOCUMENT_START = 0, DOCUMENT_END };
 
 class NWebSystemConfigurationImpl : public OHOS::NWeb::NWebSystemConfiguration {
 public:
@@ -743,8 +751,8 @@ public:
     void HandleTouchDown(const int32_t& id, const double& x, const double& y, bool from_overlay = false);
     void HandleTouchUp(const int32_t& id, const double& x, const double& y, bool from_overlay = false);
     void HandleTouchMove(const int32_t& id, const double& x, const double& y, bool from_overlay = false);
-    void HandleTouchMove(const std::vector<std::shared_ptr<OHOS::NWeb::NWebTouchPointInfo>> &touch_point_infos,
-                         bool fromOverlay = false);
+    void HandleTouchMove(const std::vector<std::shared_ptr<OHOS::NWeb::NWebTouchPointInfo>>& touch_point_infos,
+        bool fromOverlay = false);
     void HandleTouchCancel();
     void HandleTouchpadFlingEvent(const double& x, const double& y, const double& vx, const double& vy);
     void HandleAxisEvent(const double& x, const double& y, const double& deltaX, const double& deltaY);
@@ -776,8 +784,7 @@ public:
     void OnWebviewHide();
     void OnWebviewShow();
     bool OnCursorChange(const OHOS::NWeb::CursorType& type, std::shared_ptr<OHOS::NWeb::NWebCursorInfo> info);
-    void OnSelectPopupMenu(
-        std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params,
+    void OnSelectPopupMenu(std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params,
         std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallback> callback);
     void SetShouldFrameSubmissionBeforeDraw(bool should);
     void SetBackgroundColor(int32_t backgroundColor)
@@ -812,8 +819,7 @@ public:
         const std::string& origin, const std::shared_ptr<OHOS::NWeb::NWebGeolocationCallbackInterface>& callback);
     void OnCompleteSwapWithNewSize();
     void OnResizeNotWork();
-    void OnDateTimeChooserPopup(
-        std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser> chooser,
+    void OnDateTimeChooserPopup(std::shared_ptr<OHOS::NWeb::NWebDateTimeChooser> chooser,
         const std::vector<std::shared_ptr<OHOS::NWeb::NWebDateTimeSuggestion>>& suggestions,
         std::shared_ptr<OHOS::NWeb::NWebDateTimeChooserCallback> callback);
     void OnDateTimeChooserClose();
@@ -828,8 +834,8 @@ public:
     void OnAccessibilityEvent(int64_t accessibilityId, AccessibilityEventType eventType);
     void OnPageError(const std::string& param);
     void OnMessage(const std::string& param);
-    void OnFullScreenEnter(std::shared_ptr<OHOS::NWeb::NWebFullScreenExitHandler> handler, int videoNaturalWidth,
-        int videoNaturalHeight);
+    void OnFullScreenEnter(
+        std::shared_ptr<OHOS::NWeb::NWebFullScreenExitHandler> handler, int videoNaturalWidth, int videoNaturalHeight);
     bool OnConsoleLog(std::shared_ptr<OHOS::NWeb::NWebConsoleLog> message);
     void OnRouterPush(const std::string& param);
     void OnRenderExited(OHOS::NWeb::RenderExitReason reason);
@@ -902,9 +908,9 @@ public:
     void JavaScriptOnDocumentStart();
     void JavaScriptOnDocumentEnd();
     void SetJavaScriptItems(const ScriptItems& scriptItems, const ScriptItemType& type);
-    void SetTouchEventInfo(std::shared_ptr<OHOS::NWeb::NWebNativeEmbedTouchEvent> touchEvent,
-        TouchEventInfo& touchEventInfo);
-    std::string SpanstringConvertHtml(const std::vector<uint8_t> &content);
+    void SetTouchEventInfo(
+        std::shared_ptr<OHOS::NWeb::NWebNativeEmbedTouchEvent> touchEvent, TouchEventInfo& touchEventInfo);
+    std::string SpanstringConvertHtml(const std::vector<uint8_t>& content);
 #if defined(ENABLE_ROSEN_BACKEND)
     void SetSurface(const sptr<Surface>& surface);
     sptr<Surface> surface_ = nullptr;
@@ -944,8 +950,7 @@ public:
     void SetAccessibilityState(bool state);
     void UpdateAccessibilityState(bool state);
     OHOS::NWeb::NWebPreference::CopyOptionMode GetCopyOptionMode() const;
-    void OnIntelligentTrackingPreventionResult(
-        const std::string& websiteHost, const std::string& trackerHost);
+    void OnIntelligentTrackingPreventionResult(const std::string& websiteHost, const std::string& trackerHost);
     bool OnHandleOverrideLoading(std::shared_ptr<OHOS::NWeb::NWebUrlResourceRequest> request);
     std::vector<int8_t> GetWordSelection(const std::string& text, int8_t offset);
 
@@ -956,7 +961,7 @@ public:
 
     void OnOnlineRenderToForeground();
     void NotifyForNextTouchEvent();
-    
+
     bool OnOpenAppLink(const std::string& url, std::shared_ptr<OHOS::NWeb::NWebAppLinkCallback> callback);
 
     // Backward
@@ -986,9 +991,8 @@ public:
     void SetSurfaceId(const std::string& surfaceId);
 
     void OnAdsBlocked(const std::string& url, const std::vector<std::string>& adsBlocked);
-    void OnInterceptKeyboardAttach(
-        const std::shared_ptr<OHOS::NWeb::NWebCustomKeyboardHandler> keyboardHandler,
-        const std::map<std::string, std::string> &attributes, bool &useSystemKeyboard, int32_t &enterKeyType);
+    void OnInterceptKeyboardAttach(const std::shared_ptr<OHOS::NWeb::NWebCustomKeyboardHandler> keyboardHandler,
+        const std::map<std::string, std::string>& attributes, bool& useSystemKeyboard, int32_t& enterKeyType);
 
     void KeyboardReDispatch(const std::shared_ptr<OHOS::NWeb::NWebKeyEvent>& event, bool isUsed);
 
@@ -1001,7 +1005,7 @@ public:
         }
     }
 
-    void OnAttachContext(const RefPtr<NG::PipelineContext> &context);
+    void OnAttachContext(const RefPtr<NG::PipelineContext>& context);
     void OnDetachContext();
 
     int32_t GetInstanceId() const
@@ -1048,9 +1052,7 @@ private:
     std::string GetTitle();
     std::string GetDefaultUserAgent();
     bool SaveCookieSync();
-    bool SetCookie(const std::string& url,
-                   const std::string& value,
-                   bool incognito_mode);
+    bool SetCookie(const std::string& url, const std::string& value, bool incognito_mode);
     std::string GetCookie(const std::string& url, bool incognito_mode) const;
     void DeleteEntirelyCookie(bool incognito_mode);
     void RegisterOHOSWebEventAndMethord();

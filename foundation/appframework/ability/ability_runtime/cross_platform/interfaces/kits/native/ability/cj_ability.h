@@ -34,7 +34,7 @@ public:
      * @param runtime The runtime of the ability
      * @return Returns the JsUIAbility Instance point
      */
-    static std::shared_ptr<Ability> Create(const std::unique_ptr<Runtime> &runtime);
+    static std::shared_ptr<Ability> Create(const std::unique_ptr<Runtime>& runtime);
 
     explicit CJAbility(CJRuntime& cjRuntime);
     ~CJAbility() override = default;
@@ -51,6 +51,6 @@ private:
     bool isDispatchOnWindowStageCreated_ = false;
 };
 } // namespace Platform
-} // namespace AbilityRuntime    
-} // namespace OHOS 
+} // namespace AbilityRuntime
+} // namespace OHOS
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_ABILITY_CJ_ABILITY_H

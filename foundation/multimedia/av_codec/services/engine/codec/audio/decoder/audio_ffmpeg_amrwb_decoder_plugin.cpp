@@ -23,15 +23,15 @@
 #include "ffmpeg_converter.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegAmrwbDecoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegAmrwbDecoderPlugin" };
 constexpr int SUPPORT_CHANNELS = 1;
 constexpr int SUPPORT_SAMPLE_RATE = 16000;
 constexpr AVSampleFormat DEFAULT_FFMPEG_SAMPLE_FORMAT = AV_SAMPLE_FMT_S16;
 constexpr int INPUT_BUFFER_SIZE_DEFAULT = 150;
 constexpr int OUTPUT_BUFFER_SIZE_DEFAULT = 1280;
 static std::set<OHOS::MediaAVCodec::AudioSampleFormat> supportedSampleFormats = {
-    OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S16LE,
-    OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_F32LE};
+    OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S16LE, OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_F32LE
+};
 } // namespace
 
 namespace OHOS {
@@ -52,7 +52,7 @@ AudioFFMpegAmrwbDecoderPlugin::~AudioFFMpegAmrwbDecoderPlugin()
     basePlugin = nullptr;
 }
 
-int32_t AudioFFMpegAmrwbDecoderPlugin::Init(const Format &format)
+int32_t AudioFFMpegAmrwbDecoderPlugin::Init(const Format& format)
 {
     int32_t ret = basePlugin->AllocateContext("amrwb");
     int32_t checkresult = AudioFFMpegAmrwbDecoderPlugin::Checkinit(format);
@@ -71,12 +71,12 @@ int32_t AudioFFMpegAmrwbDecoderPlugin::Init(const Format &format)
     return basePlugin->OpenContext();
 }
 
-int32_t AudioFFMpegAmrwbDecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioFFMpegAmrwbDecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     return basePlugin->ProcessSendData(inputBuffer);
 }
 
-int32_t AudioFFMpegAmrwbDecoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioFFMpegAmrwbDecoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     return basePlugin->ProcessRecieveData(outBuffer);
 }
@@ -117,7 +117,7 @@ Format AudioFFMpegAmrwbDecoderPlugin::GetFormat() const noexcept
     return format;
 }
 
-int32_t AudioFFMpegAmrwbDecoderPlugin::Checkinit(const Format &format)
+int32_t AudioFFMpegAmrwbDecoderPlugin::Checkinit(const Format& format)
 {
     format.GetIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, channels);
     format.GetIntValue(MediaDescriptionKey::MD_KEY_SAMPLE_RATE, sampleRate);
@@ -135,7 +135,7 @@ int32_t AudioFFMpegAmrwbDecoderPlugin::Checkinit(const Format &format)
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-bool AudioFFMpegAmrwbDecoderPlugin::CheckSampleFormat(const Format &format)
+bool AudioFFMpegAmrwbDecoderPlugin::CheckSampleFormat(const Format& format)
 {
     int32_t sampleFormat;
     if (!format.GetIntValue(MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT, sampleFormat)) {

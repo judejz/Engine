@@ -27,8 +27,8 @@ struct CodecCapability {
     PluginType pluginType;    ///< plugin type, For details, @see PluginType.
     std::string pluginMime;   ///< plugin mime
     std::string name;         ///< plugin name
-    CapabilitySet inCaps{};   ///< Plug-in input capability, For details, @see Capability.
-    CapabilitySet outCaps{};  ///< Plug-in output capability, For details, @see Capability.
+    CapabilitySet inCaps {};  ///< Plug-in input capability, For details, @see Capability.
+    CapabilitySet outCaps {}; ///< Plug-in output capability, For details, @see Capability.
 };
 
 class CodecManager {
@@ -36,7 +36,7 @@ public:
     virtual ~CodecManager() = default;
 
     virtual int32_t CreateComponent(const Plugin::Any& component, uint32_t& id, const std::string& name,
-                                    const Plugin::Any& appData, const Plugin::Any& callbacks) = 0;
+        const Plugin::Any& appData, const Plugin::Any& callbacks) = 0;
 
     virtual int32_t DestroyComponent(const Plugin::Any& component, uint32_t id) = 0;
 

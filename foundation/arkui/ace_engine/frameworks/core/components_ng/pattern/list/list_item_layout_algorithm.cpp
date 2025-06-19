@@ -108,8 +108,8 @@ void ListItemLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
         auto child = layoutWrapper->GetOrCreateChildByIndex(startNodeIndex_);
         CHECK_NULL_VOID(child);
         auto childSize = child->GetGeometryNode()->GetMarginFrameSize();
-        float crossOffset = IsRTLAndVertical(layoutWrapper) ?
-            (size.CrossSize(axis_) - curOffset_) : (curOffset_ - childSize.CrossSize(axis_));
+        float crossOffset = IsRTLAndVertical(layoutWrapper) ? (size.CrossSize(axis_) - curOffset_)
+                                                            : (curOffset_ - childSize.CrossSize(axis_));
         float mainOffset = (size.MainSize(axis_) - childSize.MainSize(axis_)) / 2;
         OffsetF offset = axis_ == Axis::VERTICAL ? OffsetF(crossOffset, mainOffset) : OffsetF(mainOffset, crossOffset);
         child->GetGeometryNode()->SetMarginFrameOffset(paddingOffset + offset);
@@ -118,8 +118,8 @@ void ListItemLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
         auto child = layoutWrapper->GetOrCreateChildByIndex(endNodeIndex_);
         CHECK_NULL_VOID(child);
         auto childSize = child->GetGeometryNode()->GetMarginFrameSize();
-        float crossOffset = IsRTLAndVertical(layoutWrapper) ?
-            (-curOffset_ - childSize.CrossSize(axis_)) : (size.CrossSize(axis_) + curOffset_);
+        float crossOffset = IsRTLAndVertical(layoutWrapper) ? (-curOffset_ - childSize.CrossSize(axis_))
+                                                            : (size.CrossSize(axis_) + curOffset_);
         float mainOffset = (size.MainSize(axis_) - childSize.MainSize(axis_)) / 2;
         OffsetF offset = axis_ == Axis::VERTICAL ? OffsetF(crossOffset, mainOffset) : OffsetF(mainOffset, crossOffset);
         child->GetGeometryNode()->SetMarginFrameOffset(paddingOffset + offset);
@@ -129,8 +129,8 @@ void ListItemLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     if (child) {
         auto translate =
             Alignment::GetAlignPosition(size, child->GetGeometryNode()->GetMarginFrameSize(), align) + paddingOffset;
-        OffsetF offset = axis_ == Axis::VERTICAL ? OffsetF(SetReverseValue(layoutWrapper, curOffset_), 0.0f) :
-            OffsetF(0.0f, curOffset_);
+        OffsetF offset = axis_ == Axis::VERTICAL ? OffsetF(SetReverseValue(layoutWrapper, curOffset_), 0.0f)
+                                                 : OffsetF(0.0f, curOffset_);
         child->GetGeometryNode()->SetMarginFrameOffset(translate + offset);
         child->Layout();
     }

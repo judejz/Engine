@@ -23,12 +23,12 @@ using namespace OHOS::Media::Test;
 FIXTURE(DataDrivenSingleVideoPlayerTestSlow)
 {
     DATA_PROVIDER(myurls, 1,
-    DATA_GROUP(std::string(RESOURCE_DIR "/MP4/9_AVC_1280x720_59.940fps_AAC_128Kbps_2channels.mp4")),
-    DATA_GROUP(std::string(RESOURCE_DIR "/MP4/11_AVC_640x480_25.000fps.mp4")),
-    DATA_GROUP(std::string(RESOURCE_DIR "/MP4/AVC_1000x526_25FPS.mp4")),
-    DATA_GROUP(std::string(RESOURCE_DIR "/MP4/AVC_1024x526_25FPS.mp4")),
-    DATA_GROUP(std::string(RESOURCE_DIR "/MP4/h264_aac_128x72_30r_voiced.mp4")),
-    DATA_GROUP(std::string(RESOURCE_DIR "/MP4/h264_mute_audio_640x480_30r.mp4")));
+        DATA_GROUP(std::string(RESOURCE_DIR "/MP4/9_AVC_1280x720_59.940fps_AAC_128Kbps_2channels.mp4")),
+        DATA_GROUP(std::string(RESOURCE_DIR "/MP4/11_AVC_640x480_25.000fps.mp4")),
+        DATA_GROUP(std::string(RESOURCE_DIR "/MP4/AVC_1000x526_25FPS.mp4")),
+        DATA_GROUP(std::string(RESOURCE_DIR "/MP4/AVC_1024x526_25FPS.mp4")),
+        DATA_GROUP(std::string(RESOURCE_DIR "/MP4/h264_aac_128x72_30r_voiced.mp4")),
+        DATA_GROUP(std::string(RESOURCE_DIR "/MP4/h264_mute_audio_640x480_30r.mp4")));
 
     // @test(data="myurls", tags=video_play_slow)
     PTEST((std::string url), Test single player play all urls video, and finished automatically)

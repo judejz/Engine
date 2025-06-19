@@ -110,7 +110,7 @@ inline float SamplingOptions::GetCubicCoffC() const
 inline bool operator==(const SamplingOptions& a, const SamplingOptions& b)
 {
     return a.useCubic == b.useCubic && a.cubic.cubicCoffB == b.cubic.cubicCoffB &&
-        a.cubic.cubicCoffC == b.cubic.cubicCoffC && a.filter == b.filter && a.mipmap == b.mipmap;
+           a.cubic.cubicCoffC == b.cubic.cubicCoffC && a.filter == b.filter && a.mipmap == b.mipmap;
 }
 
 inline bool operator!=(const SamplingOptions& a, const SamplingOptions& b)

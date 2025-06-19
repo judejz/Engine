@@ -44,12 +44,10 @@ public:
     void TearDown() {}
     uint32_t GetQueueFamilyIndex(VkQueueFlagBits queueFlags);
     OHNativeWindow* CreateNativeWindow(std::string name);
-    VkSwapchainCreateInfoKHR GetSwapchainCreateInfo(
-        VkFormat imageFormat, VkColorSpaceKHR imageColorSpace,
+    VkSwapchainCreateInfoKHR GetSwapchainCreateInfo(VkFormat imageFormat, VkColorSpaceKHR imageColorSpace,
         VkSurfaceTransformFlagBitsKHR transform = VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR);
     static VkBool32 UserCallback(VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
-        VkDebugUtilsMessageTypeFlagsEXT messageType,
-        const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData,
+        VkDebugUtilsMessageTypeFlagsEXT messageType, const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData,
         void* pUserData);
 
     static inline void DLOpenLibVulkan();
@@ -89,7 +87,7 @@ public:
     static inline PFN_vkGetPhysicalDeviceSurfaceFormats2KHR fpGetPhysicalDeviceSurfaceFormats2KHR;
     static inline PFN_vkSetHdrMetadataEXT fpSetHdrMetadataEXT;
 
-    static inline void *libVulkan_ = nullptr;
+    static inline void* libVulkan_ = nullptr;
     static inline VkInstance instance_ = nullptr;
     static inline VkSurfaceKHR surface_ = VK_NULL_HANDLE;
     static inline VkPhysicalDevice physicalDevice_ = nullptr;
@@ -109,9 +107,9 @@ public:
 void VulkanLoaderUnitTest::DLOpenLibVulkan()
 {
 #if (defined(__aarch64__) || defined(__x86_64__))
-    const char *path = "/system/lib64/platformsdk/libvulkan.so";
+    const char* path = "/system/lib64/platformsdk/libvulkan.so";
 #else
-    const char *path = "/system/lib/platformsdk/libvulkan.so";
+    const char* path = "/system/lib/platformsdk/libvulkan.so";
 #endif
     libVulkan_ = dlopen(path, RTLD_NOW | RTLD_LOCAL);
     if (libVulkan_ == nullptr) {
@@ -130,11 +128,8 @@ void VulkanLoaderUnitTest::TrytoCreateVkInstance()
     appInfo.pEngineName = "pEngineName";
     appInfo.apiVersion = VK_API_VERSION_1_0;
 
-    std::vector<const char*> instanceExtensions = {
-        VK_KHR_SURFACE_EXTENSION_NAME,
-        VK_OHOS_SURFACE_EXTENSION_NAME,
-        VK_EXT_DEBUG_UTILS_EXTENSION_NAME
-    };
+    std::vector<const char*> instanceExtensions = { VK_KHR_SURFACE_EXTENSION_NAME, VK_OHOS_SURFACE_EXTENSION_NAME,
+        VK_EXT_DEBUG_UTILS_EXTENSION_NAME };
 
     VkInstanceCreateInfo instanceCreateInfo = {};
     instanceCreateInfo.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
@@ -156,31 +151,30 @@ void VulkanLoaderUnitTest::TrytoCreateVkInstance()
 VkSwapchainCreateInfoKHR VulkanLoaderUnitTest::GetSwapchainCreateInfo(
     VkFormat imageFormat, VkColorSpaceKHR imageColorSpace, VkSurfaceTransformFlagBitsKHR transform)
 {
-        VkSwapchainCreateInfoKHR swapchainCI = {};
-        swapchainCI.sType = VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR;
-        swapchainCI.surface = surface_;
-        uint32_t desiredNumberOfSwapchainImages = surfCaps_.minImageCount + 1;
-        if ((surfCaps_.maxImageCount > 0) &&
-            (desiredNumberOfSwapchainImages > surfCaps_.maxImageCount)) {
-            desiredNumberOfSwapchainImages = surfCaps_.maxImageCount;
-        }
-        swapchainCI.minImageCount = desiredNumberOfSwapchainImages;
-        swapchainCI.imageFormat = imageFormat;
-        swapchainCI.imageColorSpace = imageColorSpace;
-        uint32_t width = 1280;
-        uint32_t height = 720;
-        swapchainCI.imageExtent = { width, height };
-        swapchainCI.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
-        swapchainCI.preTransform = transform;
-        swapchainCI.imageArrayLayers = 1;
-        swapchainCI.imageSharingMode = VK_SHARING_MODE_EXCLUSIVE;
-        swapchainCI.queueFamilyIndexCount = 0;
-        swapchainCI.presentMode = VK_PRESENT_MODE_IMMEDIATE_KHR;
-        swapchainCI.oldSwapchain = swapChain_;
-        swapchainCI.clipped = VK_TRUE;
-        swapchainCI.compositeAlpha = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
+    VkSwapchainCreateInfoKHR swapchainCI = {};
+    swapchainCI.sType = VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR;
+    swapchainCI.surface = surface_;
+    uint32_t desiredNumberOfSwapchainImages = surfCaps_.minImageCount + 1;
+    if ((surfCaps_.maxImageCount > 0) && (desiredNumberOfSwapchainImages > surfCaps_.maxImageCount)) {
+        desiredNumberOfSwapchainImages = surfCaps_.maxImageCount;
+    }
+    swapchainCI.minImageCount = desiredNumberOfSwapchainImages;
+    swapchainCI.imageFormat = imageFormat;
+    swapchainCI.imageColorSpace = imageColorSpace;
+    uint32_t width = 1280;
+    uint32_t height = 720;
+    swapchainCI.imageExtent = { width, height };
+    swapchainCI.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
+    swapchainCI.preTransform = transform;
+    swapchainCI.imageArrayLayers = 1;
+    swapchainCI.imageSharingMode = VK_SHARING_MODE_EXCLUSIVE;
+    swapchainCI.queueFamilyIndexCount = 0;
+    swapchainCI.presentMode = VK_PRESENT_MODE_IMMEDIATE_KHR;
+    swapchainCI.oldSwapchain = swapChain_;
+    swapchainCI.clipped = VK_TRUE;
+    swapchainCI.compositeAlpha = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
 
-        return swapchainCI;
+    return swapchainCI;
 }
 
 OHNativeWindow* VulkanLoaderUnitTest::CreateNativeWindow(std::string name)
@@ -222,10 +216,8 @@ uint32_t VulkanLoaderUnitTest::GetQueueFamilyIndex(VkQueueFlagBits queueFlags)
     return -1;
 }
 
-VkBool32 VulkanLoaderUnitTest::UserCallback(
-    VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
-    VkDebugUtilsMessageTypeFlagsEXT messageType,
-    const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData,
+VkBool32 VulkanLoaderUnitTest::UserCallback(VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
+    VkDebugUtilsMessageTypeFlagsEXT messageType, const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData,
     void* pUserData)
 {
     std::string prefix("");
@@ -238,8 +230,8 @@ VkBool32 VulkanLoaderUnitTest::UserCallback(
     } else if (messageSeverity & VK_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT) {
         prefix = "DEBUG: ";
     }
-    debugMessage_ << prefix << "[" << pCallbackData->messageIdNumber << "]["
-        << pCallbackData->pMessageIdName << "] : " << pCallbackData->pMessage;
+    debugMessage_ << prefix << "[" << pCallbackData->messageIdNumber << "][" << pCallbackData->pMessageIdName
+                  << "] : " << pCallbackData->pMessage;
     return VK_FALSE;
 }
 
@@ -343,8 +335,8 @@ HWTEST_F(VulkanLoaderUnitTest, vkEnumerateInstanceLayerProperties_Test, TestSize
 HWTEST_F(VulkanLoaderUnitTest, LoadInstanceFuncPtr, TestSize.Level1)
 {
     if (isSupportedVulkan_) {
-        vkDestroyInstance = reinterpret_cast<PFN_vkDestroyInstance>(
-            vkGetInstanceProcAddr(instance_, "vkDestroyInstance"));
+        vkDestroyInstance =
+            reinterpret_cast<PFN_vkDestroyInstance>(vkGetInstanceProcAddr(instance_, "vkDestroyInstance"));
         EXPECT_NE(vkDestroyInstance, nullptr);
         vkEnumeratePhysicalDevices = reinterpret_cast<PFN_vkEnumeratePhysicalDevices>(
             vkGetInstanceProcAddr(instance_, "vkEnumeratePhysicalDevices"));
@@ -353,12 +345,12 @@ HWTEST_F(VulkanLoaderUnitTest, LoadInstanceFuncPtr, TestSize.Level1)
         EXPECT_NE(vkCreateDevice, nullptr);
         vkDestroyDevice = reinterpret_cast<PFN_vkDestroyDevice>(vkGetInstanceProcAddr(instance_, "vkDestroyDevice"));
         EXPECT_NE(vkDestroyDevice, nullptr);
-        vkDestroySurfaceKHR = reinterpret_cast<PFN_vkDestroySurfaceKHR>(
-            vkGetInstanceProcAddr(instance_, "vkDestroySurfaceKHR"));
+        vkDestroySurfaceKHR =
+            reinterpret_cast<PFN_vkDestroySurfaceKHR>(vkGetInstanceProcAddr(instance_, "vkDestroySurfaceKHR"));
         EXPECT_NE(vkDestroySurfaceKHR, nullptr);
 
-        vkCreateSurfaceOHOS = reinterpret_cast<PFN_vkCreateSurfaceOHOS>(
-            vkGetInstanceProcAddr(instance_, "vkCreateSurfaceOHOS"));
+        vkCreateSurfaceOHOS =
+            reinterpret_cast<PFN_vkCreateSurfaceOHOS>(vkGetInstanceProcAddr(instance_, "vkCreateSurfaceOHOS"));
         EXPECT_NE(vkCreateSurfaceOHOS, nullptr);
 
         fpGetPhysicalDeviceSurfaceCapabilitiesKHR = reinterpret_cast<PFN_vkGetPhysicalDeviceSurfaceCapabilitiesKHR>(
@@ -496,9 +488,9 @@ HWTEST_F(VulkanLoaderUnitTest, vkCreateDevice_Test, TestSize.Level1)
         VkDeviceCreateInfo deviceCreateInfo = {};
         deviceCreateInfo.sType = VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO;
 
-        std::vector<VkDeviceQueueCreateInfo> queueCreateInfos{};
+        std::vector<VkDeviceQueueCreateInfo> queueCreateInfos {};
         const float defaultQueuePriority(0.0f);
-        VkDeviceQueueCreateInfo queueInfo{};
+        VkDeviceQueueCreateInfo queueInfo {};
         queueInfo.sType = VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO;
         queueInfo.queueFamilyIndex = GetQueueFamilyIndex(VK_QUEUE_GRAPHICS_BIT);
         queueInfo.queueCount = 1;
@@ -593,24 +585,23 @@ HWTEST_F(VulkanLoaderUnitTest, LoadDeviceFuncPtr, TestSize.Level1)
     if (isSupportedVulkan_) {
         EXPECT_NE(device_, nullptr);
 
-        fpCreateSwapchainKHR = reinterpret_cast<PFN_vkCreateSwapchainKHR>(
-            vkGetDeviceProcAddr(device_, "vkCreateSwapchainKHR"));
+        fpCreateSwapchainKHR =
+            reinterpret_cast<PFN_vkCreateSwapchainKHR>(vkGetDeviceProcAddr(device_, "vkCreateSwapchainKHR"));
         EXPECT_NE(fpCreateSwapchainKHR, nullptr);
-        fpDestroySwapchainKHR = reinterpret_cast<PFN_vkDestroySwapchainKHR>(
-            vkGetDeviceProcAddr(device_, "vkDestroySwapchainKHR"));
+        fpDestroySwapchainKHR =
+            reinterpret_cast<PFN_vkDestroySwapchainKHR>(vkGetDeviceProcAddr(device_, "vkDestroySwapchainKHR"));
         EXPECT_NE(fpDestroySwapchainKHR, nullptr);
-        fpAcquireNextImage2KHR = reinterpret_cast<PFN_vkAcquireNextImage2KHR>(
-            vkGetDeviceProcAddr(device_, "vkAcquireNextImage2KHR"));
+        fpAcquireNextImage2KHR =
+            reinterpret_cast<PFN_vkAcquireNextImage2KHR>(vkGetDeviceProcAddr(device_, "vkAcquireNextImage2KHR"));
         EXPECT_NE(fpAcquireNextImage2KHR, nullptr);
-        fpQueuePresentKHR = reinterpret_cast<PFN_vkQueuePresentKHR>(
-            vkGetDeviceProcAddr(device_, "vkQueuePresentKHR"));
+        fpQueuePresentKHR = reinterpret_cast<PFN_vkQueuePresentKHR>(vkGetDeviceProcAddr(device_, "vkQueuePresentKHR"));
         EXPECT_NE(fpQueuePresentKHR, nullptr);
-        fpGetSwapchainImagesKHR = reinterpret_cast<PFN_vkGetSwapchainImagesKHR>(
-            vkGetDeviceProcAddr(device_, "vkGetSwapchainImagesKHR"));
+        fpGetSwapchainImagesKHR =
+            reinterpret_cast<PFN_vkGetSwapchainImagesKHR>(vkGetDeviceProcAddr(device_, "vkGetSwapchainImagesKHR"));
         EXPECT_NE(fpGetSwapchainImagesKHR, nullptr);
 
-        fpSetHdrMetadataEXT = reinterpret_cast<PFN_vkSetHdrMetadataEXT>(
-            vkGetDeviceProcAddr(device_, "vkSetHdrMetadataEXT"));
+        fpSetHdrMetadataEXT =
+            reinterpret_cast<PFN_vkSetHdrMetadataEXT>(vkGetDeviceProcAddr(device_, "vkSetHdrMetadataEXT"));
         EXPECT_NE(fpSetHdrMetadataEXT, nullptr);
     }
 }
@@ -718,8 +709,8 @@ HWTEST_F(VulkanLoaderUnitTest, fpGetPhysicalDeviceSurfaceFormatsKHR_FAIL_Test, T
 
         uint32_t formatCount = 1;
         std::vector<VkSurfaceFormatKHR> surfaceFormats(formatCount);
-        VkResult err = fpGetPhysicalDeviceSurfaceFormatsKHR(
-            physicalDevice_, surface_, &formatCount, surfaceFormats.data());
+        VkResult err =
+            fpGetPhysicalDeviceSurfaceFormatsKHR(physicalDevice_, surface_, &formatCount, surfaceFormats.data());
         EXPECT_NE(err, VK_SUCCESS);
     }
 }
@@ -741,24 +732,13 @@ HWTEST_F(VulkanLoaderUnitTest, fpCreateSwapchainKHR_Success_Test, TestSize.Level
             VK_FORMAT_R8G8B8A8_UNORM,
             VK_FORMAT_R8G8B8A8_SRGB,
         };
-        std::vector<VkColorSpaceKHR> colorDataspaceArray = {
-            VK_COLOR_SPACE_SRGB_NONLINEAR_KHR,
-            VK_COLOR_SPACE_DISPLAY_P3_NONLINEAR_EXT,
-            VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT,
-            VK_COLOR_SPACE_EXTENDED_SRGB_NONLINEAR_EXT,
-            VK_COLOR_SPACE_DCI_P3_LINEAR_EXT,
-            VK_COLOR_SPACE_DCI_P3_NONLINEAR_EXT,
-            VK_COLOR_SPACE_BT709_LINEAR_EXT,
-            VK_COLOR_SPACE_BT709_NONLINEAR_EXT,
-            VK_COLOR_SPACE_BT2020_LINEAR_EXT,
-            VK_COLOR_SPACE_HDR10_ST2084_EXT,
-            VK_COLOR_SPACE_DOLBYVISION_EXT,
-            VK_COLOR_SPACE_HDR10_HLG_EXT,
-            VK_COLOR_SPACE_ADOBERGB_LINEAR_EXT,
-            VK_COLOR_SPACE_ADOBERGB_NONLINEAR_EXT,
-            VK_COLORSPACE_SRGB_NONLINEAR_KHR,
-            VK_COLOR_SPACE_DCI_P3_LINEAR_EXT
-        };
+        std::vector<VkColorSpaceKHR> colorDataspaceArray = { VK_COLOR_SPACE_SRGB_NONLINEAR_KHR,
+            VK_COLOR_SPACE_DISPLAY_P3_NONLINEAR_EXT, VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT,
+            VK_COLOR_SPACE_EXTENDED_SRGB_NONLINEAR_EXT, VK_COLOR_SPACE_DCI_P3_LINEAR_EXT,
+            VK_COLOR_SPACE_DCI_P3_NONLINEAR_EXT, VK_COLOR_SPACE_BT709_LINEAR_EXT, VK_COLOR_SPACE_BT709_NONLINEAR_EXT,
+            VK_COLOR_SPACE_BT2020_LINEAR_EXT, VK_COLOR_SPACE_HDR10_ST2084_EXT, VK_COLOR_SPACE_DOLBYVISION_EXT,
+            VK_COLOR_SPACE_HDR10_HLG_EXT, VK_COLOR_SPACE_ADOBERGB_LINEAR_EXT, VK_COLOR_SPACE_ADOBERGB_NONLINEAR_EXT,
+            VK_COLORSPACE_SRGB_NONLINEAR_KHR, VK_COLOR_SPACE_DCI_P3_LINEAR_EXT };
         std::vector<VkSurfaceTransformFlagBitsKHR> transformArray = {
             VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR,
             VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR,
@@ -773,8 +753,8 @@ HWTEST_F(VulkanLoaderUnitTest, fpCreateSwapchainKHR_Success_Test, TestSize.Level
         for (decltype(pixelFormatArray.size()) i = 0; i < pixelFormatArray.size(); i++) {
             for (decltype(colorDataspaceArray.size()) j = 0; j < colorDataspaceArray.size(); j++) {
                 for (decltype(transformArray.size()) k = 0; k < transformArray.size(); k++) {
-                    VkSwapchainCreateInfoKHR swapchainCI = GetSwapchainCreateInfo(
-                        pixelFormatArray[i], colorDataspaceArray[j], transformArray[k]);
+                    VkSwapchainCreateInfoKHR swapchainCI =
+                        GetSwapchainCreateInfo(pixelFormatArray[i], colorDataspaceArray[j], transformArray[k]);
 
                     VkSwapchainKHR swapChainSuccess = VK_NULL_HANDLE;
                     VkSwapchainKHR swapChainSuccess2 = VK_NULL_HANDLE;
@@ -808,15 +788,12 @@ HWTEST_F(VulkanLoaderUnitTest, fpCreateSwapchainKHR_Fail_Test, TestSize.Level1)
         EXPECT_NE(device_, nullptr);
         EXPECT_NE(surface_, VK_NULL_HANDLE);
 
-        std::vector<VkColorSpaceKHR> colorDataspaceArray = {
-            VK_COLOR_SPACE_PASS_THROUGH_EXT,
-            VK_COLOR_SPACE_DISPLAY_NATIVE_AMD,
-            VK_COLOR_SPACE_MAX_ENUM_KHR
-        };
+        std::vector<VkColorSpaceKHR> colorDataspaceArray = { VK_COLOR_SPACE_PASS_THROUGH_EXT,
+            VK_COLOR_SPACE_DISPLAY_NATIVE_AMD, VK_COLOR_SPACE_MAX_ENUM_KHR };
 
         for (decltype(colorDataspaceArray.size()) i = 0; i < colorDataspaceArray.size(); i++) {
-            VkSwapchainCreateInfoKHR swapchainCI = GetSwapchainCreateInfo(
-                VK_FORMAT_R8G8B8A8_UNORM, colorDataspaceArray[i]);
+            VkSwapchainCreateInfoKHR swapchainCI =
+                GetSwapchainCreateInfo(VK_FORMAT_R8G8B8A8_UNORM, colorDataspaceArray[i]);
 
             VkSwapchainKHR swapChainFail = VK_NULL_HANDLE;
             VkSwapchainKHR swapChainFail2 = VK_NULL_HANDLE;
@@ -849,12 +826,12 @@ HWTEST_F(VulkanLoaderUnitTest, vkCreateDebugUtilsMessengerEXT_Test, TestSize.Lev
         EXPECT_NE(instance_, nullptr);
         EXPECT_NE(device_, nullptr);
 
-        VkDebugUtilsMessengerCreateInfoEXT createInfo{};
+        VkDebugUtilsMessengerCreateInfoEXT createInfo {};
         createInfo.sType = VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT;
-        createInfo.messageSeverity = VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT |
-                                     VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT;
-        createInfo.messageType = VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT |
-                                 VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT;
+        createInfo.messageSeverity =
+            VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT | VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT;
+        createInfo.messageType =
+            VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT | VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT;
         createInfo.pfnUserCallback = UserCallback;
         VkResult result = vkCreateDebugUtilsMessengerEXT(instance_, &createInfo, nullptr, &debugUtilsMessenger);
         EXPECT_EQ(result, VK_SUCCESS);
@@ -912,8 +889,8 @@ HWTEST_F(VulkanLoaderUnitTest, fpCreateSwapchainKHR_Test, TestSize.Level1)
         EXPECT_NE(device_, nullptr);
         EXPECT_NE(surface_, VK_NULL_HANDLE);
 
-        VkSwapchainCreateInfoKHR swapchainCI = GetSwapchainCreateInfo(
-            VK_FORMAT_B8G8R8A8_UNORM, surfaceFormat_.colorSpace);
+        VkSwapchainCreateInfoKHR swapchainCI =
+            GetSwapchainCreateInfo(VK_FORMAT_B8G8R8A8_UNORM, surfaceFormat_.colorSpace);
 
         VkResult err = fpCreateSwapchainKHR(device_, &swapchainCI, nullptr, &swapChain_);
         EXPECT_EQ(err, VK_SUCCESS);
@@ -972,8 +949,8 @@ HWTEST_F(VulkanLoaderUnitTest, vkCreateSemaphore_Test, TestSize.Level1)
     if (isSupportedVulkan_) {
         VkSemaphoreCreateInfo semaphoreCreateInfo {};
         semaphoreCreateInfo.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO;
-        PFN_vkCreateSemaphore vkCreateSemaphore = reinterpret_cast<PFN_vkCreateSemaphore>(
-            vkGetInstanceProcAddr(instance_, "vkCreateSemaphore"));
+        PFN_vkCreateSemaphore vkCreateSemaphore =
+            reinterpret_cast<PFN_vkCreateSemaphore>(vkGetInstanceProcAddr(instance_, "vkCreateSemaphore"));
         EXPECT_NE(vkCreateSemaphore, nullptr);
         VkResult err = vkCreateSemaphore(device_, &semaphoreCreateInfo, nullptr, &semaphore_);
         EXPECT_EQ(err, VK_SUCCESS);
@@ -993,7 +970,7 @@ HWTEST_F(VulkanLoaderUnitTest, fpAcquireNextImage2KHR_Test, TestSize.Level1)
         pAcquireInfo.swapchain = swapChain2_;
         pAcquireInfo.timeout = UINT64_MAX;
         pAcquireInfo.semaphore = semaphore_;
-        pAcquireInfo.fence = (VkFence)nullptr;
+        pAcquireInfo.fence = (VkFence) nullptr;
         uint32_t imageIndex = 0;
         VkResult err = fpAcquireNextImage2KHR(device_, &pAcquireInfo, &imageIndex);
         EXPECT_EQ(err, VK_SUCCESS);
@@ -1024,8 +1001,8 @@ HWTEST_F(VulkanLoaderUnitTest, fpQueuePresentKHR_Test, TestSize.Level1)
         presentRegions.pRegions = pRegions.data();
 
         VkQueue queue = nullptr;
-        PFN_vkGetDeviceQueue vkGetDeviceQueue = reinterpret_cast<PFN_vkGetDeviceQueue>(
-            vkGetInstanceProcAddr(instance_, "vkGetDeviceQueue"));
+        PFN_vkGetDeviceQueue vkGetDeviceQueue =
+            reinterpret_cast<PFN_vkGetDeviceQueue>(vkGetInstanceProcAddr(instance_, "vkGetDeviceQueue"));
         EXPECT_NE(vkGetDeviceQueue, nullptr);
         vkGetDeviceQueue(device_, 0, 0, &queue);
         EXPECT_NE(queue, nullptr);
@@ -1098,7 +1075,6 @@ HWTEST_F(VulkanLoaderUnitTest, translateNativeToVulkanTransform_Test, TestSize.L
             EXPECT_EQ(err, VK_SUCCESS);
             EXPECT_NE(surface, VK_NULL_HANDLE);
 
-
             EXPECT_NE(fpGetPhysicalDeviceSurfaceCapabilitiesKHR, nullptr);
             EXPECT_NE(physicalDevice_, nullptr);
             EXPECT_NE(surface, VK_NULL_HANDLE);
@@ -1126,11 +1102,11 @@ HWTEST_F(VulkanLoaderUnitTest, enumerateDeviceExtensionProperties_GetExtensionPr
         EXPECT_EQ(err, VK_SUCCESS);
         if (pPropertyCount > 0) {
             std::vector<VkExtensionProperties> pProperties(pPropertyCount);
-            err = vkEnumerateDeviceExtensionProperties(
-                physicalDevice_, pLayerName, &pPropertyCount, pProperties.data());
+            err =
+                vkEnumerateDeviceExtensionProperties(physicalDevice_, pLayerName, &pPropertyCount, pProperties.data());
             EXPECT_EQ(err, VK_SUCCESS);
         }
     }
 }
 
-} // vulkan::loader
+} // namespace vulkan::loader

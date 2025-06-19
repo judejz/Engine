@@ -34,10 +34,10 @@ struct LogInfo {
     Timestamp timestamp = 0;
     Timestamp wTimestamp = 0;
     uint64_t flag = 0;
-    Key hashKey; // primary key hash value
-    std::string cloudGid; // use for sync with cloud
-    std::string sharingResource; // use for cloud share data
-    std::string version; // use for conflict check
+    Key hashKey;                                                 // primary key hash value
+    std::string cloudGid;                                        // use for sync with cloud
+    std::string sharingResource;                                 // use for cloud share data
+    std::string version;                                         // use for conflict check
     uint32_t status = static_cast<uint32_t>(LockStatus::UNLOCK); // record lock status
     bool isNeedUpdateAsset = false;
     uint64_t cloud_flag = 0; // use for kv cloud log table
@@ -48,7 +48,7 @@ enum class LogInfoFlag : uint32_t {
     FLAG_DELETE = 0x1,
     FLAG_LOCAL = 0x2,
     FLAG_FORCE_PUSH_IGNORE = 0x4, // use in RDB
-    FLAG_LOGIC_DELETE = 0x8, // use in RDB
+    FLAG_LOGIC_DELETE = 0x8,      // use in RDB
     FLAG_WAIT_COMPENSATED_SYNC = 0x10,
     FLAG_DEVICE_CLOUD_CONSISTENCY = 0x20,
     FLAG_KV_FORCE_PUSH_IGNORE = 0x40,
@@ -87,26 +87,26 @@ struct DataInfoWithLog {
 
 class DataTransformer {
 public:
-    static int TransformTableData(const TableDataWithLog &tableDataWithLog,
-        const std::vector<FieldInfo> &fieldInfoList, std::vector<DataItem> &dataItems);
-    static int TransformDataItem(const std::vector<DataItem> &dataItems, const std::vector<FieldInfo> &remoteFieldInfo,
-        OptTableDataWithLog &tableDataWithLog);
+    static int TransformTableData(const TableDataWithLog& tableDataWithLog, const std::vector<FieldInfo>& fieldInfoList,
+        std::vector<DataItem>& dataItems);
+    static int TransformDataItem(const std::vector<DataItem>& dataItems, const std::vector<FieldInfo>& remoteFieldInfo,
+        OptTableDataWithLog& tableDataWithLog);
 
-    static int SerializeDataItem(const RowDataWithLog &data, const std::vector<FieldInfo> &fieldInfo,
-        DataItem &dataItem);
-    static int DeSerializeDataItem(const DataItem &dataItem, OptRowDataWithLog &data,
-        const std::vector<FieldInfo> &remoteFieldInfo);
+    static int SerializeDataItem(
+        const RowDataWithLog& data, const std::vector<FieldInfo>& fieldInfo, DataItem& dataItem);
+    static int DeSerializeDataItem(
+        const DataItem& dataItem, OptRowDataWithLog& data, const std::vector<FieldInfo>& remoteFieldInfo);
 
-    static uint32_t CalDataValueLength(const DataValue &dataValue);
-    static int DeserializeDataValue(DataValue &dataValue, Parcel &parcel);
-    static int SerializeDataValue(const DataValue &dataValue, Parcel &parcel);
+    static uint32_t CalDataValueLength(const DataValue& dataValue);
+    static int DeserializeDataValue(DataValue& dataValue, Parcel& parcel);
+    static int SerializeDataValue(const DataValue& dataValue, Parcel& parcel);
 
 private:
-    static int SerializeValue(Value &value, const RowData &rowData, const std::vector<FieldInfo> &fieldInfoList);
-    static int DeSerializeValue(const Value &value, OptRowData &optionalData,
-        const std::vector<FieldInfo> &remoteFieldInfo);
+    static int SerializeValue(Value& value, const RowData& rowData, const std::vector<FieldInfo>& fieldInfoList);
+    static int DeSerializeValue(
+        const Value& value, OptRowData& optionalData, const std::vector<FieldInfo>& remoteFieldInfo);
 };
-}
+} // namespace DistributedDB
 
 #endif
 #endif // DATA_TRANSFORMER_H

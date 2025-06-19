@@ -58,8 +58,7 @@ HWTEST_F(InterfaceTest, InterfaceTest001, TestSize.Level3)
     incOpts.incrementalMode = IncrementalMode::INCREMENTAL_DATA;
     std::unique_ptr<ImageSource> imageSource = ImageSource::CreateIncrementalImageSource(incOpts, errorCode);
     DecodeOptions decodeOpts;
-    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts,
-        errorCode);
+    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
     uint8_t decodeProgress = 0;
     incPixelMap->PromoteDecoding(decodeProgress);
     GTEST_LOG_(INFO) << "InterfaceTest: InterfaceTest001 end";
@@ -78,8 +77,7 @@ HWTEST_F(InterfaceTest, InterfaceTest002, TestSize.Level3)
     incOpts.incrementalMode = IncrementalMode::INCREMENTAL_DATA;
     std::unique_ptr<ImageSource> imageSource = ImageSource::CreateIncrementalImageSource(incOpts, errorCode);
     DecodeOptions decodeOpts;
-    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts,
-        errorCode);
+    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
     incPixelMap->DetachFromDecoding();
     ASSERT_NE(incPixelMap, nullptr);
     GTEST_LOG_(INFO) << "InterfaceTest: InterfaceTest002 end";
@@ -98,8 +96,7 @@ HWTEST_F(InterfaceTest, InterfaceTest003, TestSize.Level3)
     incOpts.incrementalMode = IncrementalMode::INCREMENTAL_DATA;
     std::unique_ptr<ImageSource> imageSource = ImageSource::CreateIncrementalImageSource(incOpts, errorCode);
     DecodeOptions decodeOpts;
-    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts,
-        errorCode);
+    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
     incPixelMap->DetachFromDecoding();
     IncrementalDecodingStatus status = incPixelMap->GetDecodingStatus();
     ASSERT_EQ(status.decodingProgress, 0);
@@ -114,7 +111,7 @@ HWTEST_F(InterfaceTest, InterfaceTest003, TestSize.Level3)
 HWTEST_F(InterfaceTest, InterfaceTest004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "InterfaceTest: InterfaceTest004 start";
-    PixelMap *pixelMap = nullptr;
+    PixelMap* pixelMap = nullptr;
     PixelMapManager pixelMapManager(pixelMap);
     pixelMapManager.FreePixels();
     ASSERT_EQ(&pixelMapManager.GetPixelMap(), nullptr);
@@ -129,7 +126,7 @@ HWTEST_F(InterfaceTest, InterfaceTest004, TestSize.Level3)
 HWTEST_F(InterfaceTest, InterfaceTest005, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "InterfaceTest: InterfaceTest005 start";
-    PixelMap *pixelMap = nullptr;
+    PixelMap* pixelMap = nullptr;
     PixelMapManager pixelMapManager(pixelMap);
     bool flag = pixelMapManager.Invalid();
     ASSERT_EQ(flag, true);
@@ -144,7 +141,7 @@ HWTEST_F(InterfaceTest, InterfaceTest005, TestSize.Level3)
 HWTEST_F(InterfaceTest, InterfaceTest006, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "InterfaceTest: InterfaceTest006 start";
-    PixelMap *pixelMap = nullptr;
+    PixelMap* pixelMap = nullptr;
     PixelMapManager pixelMapManager(pixelMap);
     ASSERT_EQ(&pixelMapManager.GetPixelMap(), nullptr);
     GTEST_LOG_(INFO) << "InterfaceTest: InterfaceTest006 end";
@@ -158,7 +155,7 @@ HWTEST_F(InterfaceTest, InterfaceTest006, TestSize.Level3)
 HWTEST_F(InterfaceTest, InterfaceTest007, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "InterfaceTest: InterfaceTest007 start";
-    PixelMap *pixelMap = nullptr;
+    PixelMap* pixelMap = nullptr;
     PixelMapManager pixelMapManager(pixelMap);
     int32_t count = pixelMapManager.GetByteCount();
     ASSERT_EQ(count, 0);
@@ -173,7 +170,7 @@ HWTEST_F(InterfaceTest, InterfaceTest007, TestSize.Level3)
 HWTEST_F(InterfaceTest, InterfaceTest008, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "InterfaceTest: InterfaceTest008 start";
-    PixelMap *pixelMap = nullptr;
+    PixelMap* pixelMap = nullptr;
     PixelMapManager pixelMapManager(pixelMap);
     pixelMapManager.Ref();
     ASSERT_EQ(pixelMap, nullptr);
@@ -188,7 +185,7 @@ HWTEST_F(InterfaceTest, InterfaceTest008, TestSize.Level3)
 HWTEST_F(InterfaceTest, InterfaceTest009, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "InterfaceTest: InterfaceTest009 start";
-    PixelMap *pixelMap = nullptr;
+    PixelMap* pixelMap = nullptr;
     PixelMapManager pixelMapManager(pixelMap);
     pixelMapManager.UnRef();
     ASSERT_EQ(pixelMap, nullptr);
@@ -211,7 +208,7 @@ HWTEST_F(InterfaceTest, InterfaceTest0010, TestSize.Level3)
     size_t bufferSize = 0;
     bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_JPEG_PATH, bufferSize);
     ASSERT_EQ(ret, true);
-    uint8_t *buffer = reinterpret_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = reinterpret_cast<uint8_t*>(malloc(bufferSize));
     imagePacker.StartPacking(buffer, bufferSize, option);
     GTEST_LOG_(INFO) << "InterfaceTest: InterfaceTest0010 end";
 }
@@ -232,7 +229,7 @@ HWTEST_F(InterfaceTest, InterfaceTest0011, TestSize.Level3)
     size_t bufferSize = 0;
     bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_JPEG_PATH, bufferSize);
     ASSERT_EQ(ret, true);
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     imagePacker.StartPacking(buffer, bufferSize, option);
     GTEST_LOG_(INFO) << "InterfaceTest: InterfaceTest0011 end";
 }
@@ -251,11 +248,11 @@ HWTEST_F(InterfaceTest, InterfaceTest0012, TestSize.Level3)
     option.quality = OPTION_QUALITY_TEST;
     option.numberHint = OPTION_NUMBERHINT_TEST;
     size_t bufferSize = 0;
-    uint8_t *buffer = reinterpret_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = reinterpret_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     uint32_t tmp = imagePacker.StartPacking(buffer, bufferSize, option);
     ASSERT_EQ(tmp, SUCCESS);
     GTEST_LOG_(INFO) << "InterfaceTest: InterfaceTest0012 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

@@ -30,9 +30,9 @@ inline bool IsInternalNetId(int32_t netId)
 {
     return netId >= MIN_INTERNAL_NET_ID && netId <= MAX_INTERNAL_NET_ID;
 }
-}
+} // namespace OHOS::NetManagerStandard
 namespace OHOS::NetManagerStandard::CommonUtils {
-inline std::vector<std::string> Split(const std::string &str, const std::string &sep)
+inline std::vector<std::string> Split(const std::string& str, const std::string& sep)
 {
     std::string s = str;
     std::vector<std::string> res;
@@ -47,35 +47,35 @@ inline std::vector<std::string> Split(const std::string &str, const std::string 
     }
     return res;
 }
-std::string Strip(const std::string &str, char ch = ' ');
-std::string ToLower(const std::string &s);
-bool IsValidIPV4(const std::string &ip);
-bool IsValidIPV6(const std::string &ip);
-int8_t GetAddrFamily(const std::string &ip);
-int GetMaskLength(const std::string &mask);
+std::string Strip(const std::string& str, char ch = ' ');
+std::string ToLower(const std::string& s);
+bool IsValidIPV4(const std::string& ip);
+bool IsValidIPV6(const std::string& ip);
+int8_t GetAddrFamily(const std::string& ip);
+int GetMaskLength(const std::string& mask);
 std::string GetMaskByLength(uint32_t length);
-std::string GetIpv6Prefix(const std::string &ipv6Addr, uint8_t prefixLen);
+std::string GetIpv6Prefix(const std::string& ipv6Addr, uint8_t prefixLen);
 std::string ConvertIpv4Address(uint32_t addressIpv4);
-uint32_t ConvertIpv4Address(const std::string &address);
-int32_t Ipv4PrefixLen(const std::string &ip);
-int32_t Ipv6PrefixLen(const std::string &ip);
-bool ParseInt(const std::string &str, int32_t *value);
-int64_t ConvertToInt64(const std::string &str);
-std::string ToAnonymousIp(const std::string &input);
-int32_t StrToInt(const std::string &value, int32_t defaultErr = -1);
-uint32_t StrToUint(const std::string &value, uint32_t defaultErr = 0);
-bool StrToBool(const std::string &value, bool defaultErr = false);
-int64_t StrToLong(const std::string &value, int64_t defaultErr = -1);
-uint64_t StrToUint64(const std::string &value, uint64_t defaultErr = 0);
-bool CheckIfaceName(const std::string &name);
-int32_t ForkExec(const std::string &command, std::string *out = nullptr);
-bool IsValidDomain(const std::string &domain);
+uint32_t ConvertIpv4Address(const std::string& address);
+int32_t Ipv4PrefixLen(const std::string& ip);
+int32_t Ipv6PrefixLen(const std::string& ip);
+bool ParseInt(const std::string& str, int32_t* value);
+int64_t ConvertToInt64(const std::string& str);
+std::string ToAnonymousIp(const std::string& input);
+int32_t StrToInt(const std::string& value, int32_t defaultErr = -1);
+uint32_t StrToUint(const std::string& value, uint32_t defaultErr = 0);
+bool StrToBool(const std::string& value, bool defaultErr = false);
+int64_t StrToLong(const std::string& value, int64_t defaultErr = -1);
+uint64_t StrToUint64(const std::string& value, uint64_t defaultErr = 0);
+bool CheckIfaceName(const std::string& name);
+int32_t ForkExec(const std::string& command, std::string* out = nullptr);
+bool IsValidDomain(const std::string& domain);
 bool HasInternetPermission();
-std::string Trim(const std::string &str);
-bool IsUrlRegexValid(const std::string &regex);
-std::string InsertCharBefore(const std::string &input, const char from, const char preChar, const char nextChar);
-std::string ReplaceCharacters(const std::string &input);
-bool UrlRegexParse(const std::string &str, const std::string &patternStr);
+std::string Trim(const std::string& str);
+bool IsUrlRegexValid(const std::string& regex);
+std::string InsertCharBefore(const std::string& input, const char from, const char preChar, const char nextChar);
+std::string ReplaceCharacters(const std::string& input);
+bool UrlRegexParse(const std::string& str, const std::string& patternStr);
 uint64_t GenRandomNumber();
 
 inline uint64_t GetCurrentSecond()
@@ -84,7 +84,7 @@ inline uint64_t GetCurrentSecond()
         .count();
 }
 
-bool WriteFile(const std::string &filePath, const std::string &fileContent);
+bool WriteFile(const std::string& filePath, const std::string& fileContent);
 } // namespace OHOS::NetManagerStandard::CommonUtils
 
 #endif /* COMMUNICATIONNETMANAGER_BASE_COMMON_UTILS_H */

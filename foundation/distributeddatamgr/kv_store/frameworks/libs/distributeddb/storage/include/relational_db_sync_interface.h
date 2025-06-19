@@ -35,26 +35,26 @@ public:
 
     virtual std::vector<QuerySyncObject> GetTablesQuery() = 0;
 
-    virtual int LocalDataChanged(int notifyEvent, std::vector<QuerySyncObject> &queryObj) = 0;
+    virtual int LocalDataChanged(int notifyEvent, std::vector<QuerySyncObject>& queryObj) = 0;
 
-    virtual int CreateDistributedDeviceTable(const std::string &device, const RelationalSyncStrategy &syncStrategy) = 0;
+    virtual int CreateDistributedDeviceTable(const std::string& device, const RelationalSyncStrategy& syncStrategy) = 0;
 
-    virtual int RegisterSchemaChangedCallback(const std::function<void()> &callback) = 0;
+    virtual int RegisterSchemaChangedCallback(const std::function<void()>& callback) = 0;
 
     using ISyncInterface::GetMaxTimestamp;
-    virtual int GetMaxTimestamp(const std::string &tableName, Timestamp &timestamp) const = 0;
+    virtual int GetMaxTimestamp(const std::string& tableName, Timestamp& timestamp) const = 0;
 
     // return OK, when query finished. token will be set NULL; when query unfinished. token must not be null.
     // return other errCode, some wrong, token will be set NULL.
-    virtual int ExecuteQuery(const PreparedStmt &prepStmt, size_t packetSize, RelationalRowDataSet &data,
-        ContinueToken &token) const = 0;
+    virtual int ExecuteQuery(
+        const PreparedStmt& prepStmt, size_t packetSize, RelationalRowDataSet& data, ContinueToken& token) const = 0;
 
-    virtual int SaveRemoteDeviceSchema(const std::string &deviceId, const std::string &remoteSchema, uint8_t type) = 0;
+    virtual int SaveRemoteDeviceSchema(const std::string& deviceId, const std::string& remoteSchema, uint8_t type) = 0;
 
-    virtual int GetRemoteDeviceSchema(const std::string &deviceId, RelationalSchemaObject &schemaObj) = 0;
+    virtual int GetRemoteDeviceSchema(const std::string& deviceId, RelationalSchemaObject& schemaObj) = 0;
 
-    virtual void ReleaseRemoteQueryContinueToken(ContinueToken &token) const = 0;
+    virtual void ReleaseRemoteQueryContinueToken(ContinueToken& token) const = 0;
 };
-}
+} // namespace DistributedDB
 #endif // RELATIONAL_STORE
 #endif

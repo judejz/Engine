@@ -100,11 +100,9 @@ public:
         {
             theme->subTabBarHoverToPressDuration_ =
                 pattern->GetAttr<double>("sub_tab_bar_hover_to_press_duration", 0.0);
-            theme->tabContentAnimationDuration_ =
-                pattern->GetAttr<double>("tab_content_animation_duration", 0.0);
+            theme->tabContentAnimationDuration_ = pattern->GetAttr<double>("tab_content_animation_duration", 0.0);
             theme->tabBarDefaultHeight_ = pattern->GetAttr<Dimension>("tab_bar_default_height", 0.0_vp);
-            theme->bottomTabBarDefaultHeight_ =
-                pattern->GetAttr<Dimension>("bottom_tab_bar_default_height", 0.0_vp);
+            theme->bottomTabBarDefaultHeight_ = pattern->GetAttr<Dimension>("bottom_tab_bar_default_height", 0.0_vp);
             theme->tabBarDefaultWidth_ = pattern->GetAttr<Dimension>("tab_bar_default_width", 0.0_vp);
             theme->subTabBarMinWidth_ = pattern->GetAttr<Dimension>("sub_tab_bar_min_width", 0.0_vp);
             theme->dividerColor_ = pattern->GetAttr<Color>("divider_color", Color::BLACK);
@@ -429,7 +427,7 @@ public:
     {
         return dialog_fontColor_;
     }
-    
+
 protected:
     TabTheme() = default;
 

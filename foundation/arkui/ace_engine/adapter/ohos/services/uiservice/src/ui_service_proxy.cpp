@@ -38,8 +38,7 @@ void UIServiceProxy::OnPushCallBack(const AAFwk::Want& want, const std::string& 
     OHOS::MessageOption option(MessageOption::TF_ASYNC);
 
     if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
-        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false",
-            __func__);
+        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false", __func__);
         return;
     }
     if (!dataParcel.WriteParcelable(&want)) {
@@ -79,8 +78,7 @@ void UIServiceProxy::OnRequestCallBack(const AAFwk::Want& want, const std::strin
     OHOS::MessageOption option(MessageOption::TF_ASYNC);
 
     if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
-        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false",
-            __func__);
+        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false", __func__);
         return;
     }
     if (!dataParcel.WriteParcelable(&want)) {
@@ -115,8 +113,7 @@ void UIServiceProxy::OnReturnRequest(
     OHOS::MessageOption option(MessageOption::TF_ASYNC);
 
     if (!dataParcel.WriteInterfaceToken(UIServiceProxy::GetDescriptor())) {
-        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false",
-            __func__);
+        LOGW("%{public}s dataParcel.WriteInterfaceToken(GetDescriptor()) return false", __func__);
         return;
     }
     if (!dataParcel.WriteParcelable(&want)) {

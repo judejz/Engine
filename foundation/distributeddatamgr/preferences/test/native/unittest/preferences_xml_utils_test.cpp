@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2022 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2022 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "preferences_xml_utils.h"
 
@@ -37,27 +37,19 @@ public:
     void TearDown();
 };
 
-void PreferencesXmlUtilsTest::SetUpTestCase(void)
-{
-}
+void PreferencesXmlUtilsTest::SetUpTestCase(void) {}
 
-void PreferencesXmlUtilsTest::TearDownTestCase(void)
-{
-}
+void PreferencesXmlUtilsTest::TearDownTestCase(void) {}
 
-void PreferencesXmlUtilsTest::SetUp(void)
-{
-}
+void PreferencesXmlUtilsTest::SetUp(void) {}
 
-void PreferencesXmlUtilsTest::TearDown(void)
-{
-}
+void PreferencesXmlUtilsTest::TearDown(void) {}
 
 /**
-* @tc.name: ReadSettingXmlTest_001
-* @tc.desc: normal testcase of ReadSettingXml
-* @tc.type: FUNC
-*/
+ * @tc.name: ReadSettingXmlTest_001
+ * @tc.desc: normal testcase of ReadSettingXml
+ * @tc.type: FUNC
+ */
 HWTEST_F(PreferencesXmlUtilsTest, ReadSettingXmlTest_001, TestSize.Level1)
 {
     std::vector<Element> settings = {};
@@ -73,10 +65,10 @@ HWTEST_F(PreferencesXmlUtilsTest, ReadSettingXmlTest_001, TestSize.Level1)
 }
 
 /**
-* @tc.name: ReadSettingXmlTest_002
-* @tc.desc: ReadSettingXml testcase of PreferencesXmlUtils, reading a corrupt file
-* @tc.type: FUNC
-*/
+ * @tc.name: ReadSettingXmlTest_002
+ * @tc.desc: ReadSettingXml testcase of PreferencesXmlUtils, reading a corrupt file
+ * @tc.type: FUNC
+ */
 HWTEST_F(PreferencesXmlUtilsTest, ReadSettingXmlTest_002, TestSize.Level1)
 {
     std::string fileName = "/data/test/test01";
@@ -93,10 +85,10 @@ HWTEST_F(PreferencesXmlUtilsTest, ReadSettingXmlTest_002, TestSize.Level1)
 }
 
 /**
-* @tc.name: ReadSettingXmlTest_003
-* @tc.desc: ReadSettingXml testcase of PreferencesXmlUtils, no empty dataGroupId
-* @tc.type: FUNC
-*/
+ * @tc.name: ReadSettingXmlTest_003
+ * @tc.desc: ReadSettingXml testcase of PreferencesXmlUtils, no empty dataGroupId
+ * @tc.type: FUNC
+ */
 HWTEST_F(PreferencesXmlUtilsTest, ReadSettingXmlTest_003, TestSize.Level1)
 {
     std::string file = "/data/test/test01";
@@ -121,10 +113,10 @@ HWTEST_F(PreferencesXmlUtilsTest, ReadSettingXmlTest_003, TestSize.Level1)
 }
 
 /**
-* @tc.name: UnnormalReadSettingXml_001
-* @tc.desc: unnormal testcase of ReadSettingXml
-* @tc.type: FUNC
-*/
+ * @tc.name: UnnormalReadSettingXml_001
+ * @tc.desc: unnormal testcase of ReadSettingXml
+ * @tc.type: FUNC
+ */
 HWTEST_F(PreferencesXmlUtilsTest, UnnormalReadSettingXml_001, TestSize.Level1)
 {
     std::vector<Element> settings = {};
@@ -148,10 +140,10 @@ HWTEST_F(PreferencesXmlUtilsTest, UnnormalReadSettingXml_001, TestSize.Level1)
 }
 
 /**
-* @tc.name: StringNodeElementTest_001
-* @tc.desc: StringNodeElement testcase of PreferencesXmlUtils
-* @tc.type: FUNC
-*/
+ * @tc.name: StringNodeElementTest_001
+ * @tc.desc: StringNodeElement testcase of PreferencesXmlUtils
+ * @tc.type: FUNC
+ */
 HWTEST_F(PreferencesXmlUtilsTest, StringNodeElementTest_001, TestSize.Level1)
 {
     std::string file = "/data/test/test01";
@@ -176,10 +168,10 @@ HWTEST_F(PreferencesXmlUtilsTest, StringNodeElementTest_001, TestSize.Level1)
 }
 
 /**
-* @tc.name: ArrayNodeElementTest_001
-* @tc.desc: ArrayNodeElement testcase of PreferencesXmlUtils
-* @tc.type: FUNC
-*/
+ * @tc.name: ArrayNodeElementTest_001
+ * @tc.desc: ArrayNodeElement testcase of PreferencesXmlUtils
+ * @tc.type: FUNC
+ */
 HWTEST_F(PreferencesXmlUtilsTest, ArrayNodeElementTest_001, TestSize.Level1)
 {
     std::string file = "/data/test/test02";
@@ -215,10 +207,10 @@ HWTEST_F(PreferencesXmlUtilsTest, ArrayNodeElementTest_001, TestSize.Level1)
 }
 
 /**
-* @tc.name: ArrayNodeElementTest_001
-* @tc.desc: ArrayNodeElement testcase of PreferencesXmlUtils
-* @tc.type: FUNC
-*/
+ * @tc.name: ArrayNodeElementTest_001
+ * @tc.desc: ArrayNodeElement testcase of PreferencesXmlUtils
+ * @tc.type: FUNC
+ */
 HWTEST_F(PreferencesXmlUtilsTest, ArrayNodeElementTest_002, TestSize.Level1)
 {
     std::string file = "/data/test/test03";
@@ -255,10 +247,10 @@ HWTEST_F(PreferencesXmlUtilsTest, ArrayNodeElementTest_002, TestSize.Level1)
 }
 
 /**
-* @tc.name: ArrayNodeElementTest_003
-* @tc.desc: ArrayNodeElement testcase of PreferencesXmlUtils
-* @tc.type: FUNC
-*/
+ * @tc.name: ArrayNodeElementTest_003
+ * @tc.desc: ArrayNodeElement testcase of PreferencesXmlUtils
+ * @tc.type: FUNC
+ */
 HWTEST_F(PreferencesXmlUtilsTest, ArrayNodeElementTest_003, TestSize.Level1)
 {
     std::string file = "/data/test/test04";
@@ -295,10 +287,10 @@ HWTEST_F(PreferencesXmlUtilsTest, ArrayNodeElementTest_003, TestSize.Level1)
 }
 
 /**
-* @tc.name: ArrayNodeElementTest_004
-* @tc.desc: ArrayNodeElement testcase of PreferencesXmlUtils
-* @tc.type: FUNC
-*/
+ * @tc.name: ArrayNodeElementTest_004
+ * @tc.desc: ArrayNodeElement testcase of PreferencesXmlUtils
+ * @tc.type: FUNC
+ */
 HWTEST_F(PreferencesXmlUtilsTest, ArrayNodeElementTest_004, TestSize.Level1)
 {
     std::string file = "/data/test/test05";
@@ -309,7 +301,7 @@ HWTEST_F(PreferencesXmlUtilsTest, ArrayNodeElementTest_004, TestSize.Level1)
     elem.key_ = "boolArrayKey";
     elem.tag_ = std::string("boolArray");
     elem.value_ = std::to_string(false);
-    
+
     settings.push_back(elem);
     PreferencesXmlUtils::WriteSettingXml(file, "", "", settings);
 
@@ -327,10 +319,10 @@ HWTEST_F(PreferencesXmlUtilsTest, ArrayNodeElementTest_004, TestSize.Level1)
 }
 
 /**
-* @tc.name: ArrayNodeElementTest_005
-* @tc.desc: ArrayNodeElement testcase of PreferencesXmlUtils
-* @tc.type: FUNC
-*/
+ * @tc.name: ArrayNodeElementTest_005
+ * @tc.desc: ArrayNodeElement testcase of PreferencesXmlUtils
+ * @tc.type: FUNC
+ */
 HWTEST_F(PreferencesXmlUtilsTest, ArrayNodeElementTest_005, TestSize.Level1)
 {
     std::string file = "/data/test/test06";
@@ -359,10 +351,10 @@ HWTEST_F(PreferencesXmlUtilsTest, ArrayNodeElementTest_005, TestSize.Level1)
 }
 
 /**
-* @tc.name: ArrayNodeElementTest_006
-* @tc.desc: ArrayNodeElement testcase of PreferencesXmlUtils
-* @tc.type: FUNC
-*/
+ * @tc.name: ArrayNodeElementTest_006
+ * @tc.desc: ArrayNodeElement testcase of PreferencesXmlUtils
+ * @tc.type: FUNC
+ */
 HWTEST_F(PreferencesXmlUtilsTest, ArrayNodeElementTest_006, TestSize.Level1)
 {
     std::string file = "/data/test/test07";
@@ -373,7 +365,7 @@ HWTEST_F(PreferencesXmlUtilsTest, ArrayNodeElementTest_006, TestSize.Level1)
     elem.key_ = "doubleArrayKey";
     elem.tag_ = std::string("doubleArray");
     elem.value_ = std::to_string(1);
-    
+
     settings.push_back(elem);
     PreferencesXmlUtils::WriteSettingXml(file, "", "", settings);
 
@@ -391,10 +383,10 @@ HWTEST_F(PreferencesXmlUtilsTest, ArrayNodeElementTest_006, TestSize.Level1)
 }
 
 /**
-* @tc.name: RenameToBrokenFileTest_001
-* @tc.desc: RenameToBrokenFile testcase of PreferencesXmlUtils
-* @tc.type: FUNC
-*/
+ * @tc.name: RenameToBrokenFileTest_001
+ * @tc.desc: RenameToBrokenFile testcase of PreferencesXmlUtils
+ * @tc.type: FUNC
+ */
 HWTEST_F(PreferencesXmlUtilsTest, RenameToBrokenFileTest_001, TestSize.Level1)
 {
     std::string fileName = "/data/test/test01";
@@ -421,4 +413,4 @@ HWTEST_F(PreferencesXmlUtilsTest, RenameToBrokenFileTest_001, TestSize.Level1)
     int ret = PreferencesHelper::DeletePreferences(fileName);
     EXPECT_EQ(ret, E_OK);
 }
-}
+} // namespace

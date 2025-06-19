@@ -23,21 +23,21 @@
 #include "media_utils.h"
 
 namespace {
-    static constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "EngineFactoryRepo"};
+static constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "EngineFactoryRepo" };
 #if (defined(__aarch64__) || defined(__x86_64__))
-    static const std::string MEDIA_ENGINE_LIB_PATH = "/system/lib64/media";
+static const std::string MEDIA_ENGINE_LIB_PATH = "/system/lib64/media";
 #else
-    static const std::string MEDIA_ENGINE_LIB_PATH = "/system/lib/media";
+static const std::string MEDIA_ENGINE_LIB_PATH = "/system/lib/media";
 #endif
-    static const std::string MEDIA_ENGINE_LIB_NAME_HISTREAMER = "libmedia_engine_histreamer.z.so";
-    static const std::string MEDIA_ENGINE_ENTRY_SYMBOL = "CreateEngineFactory";
-}
+static const std::string MEDIA_ENGINE_LIB_NAME_HISTREAMER = "libmedia_engine_histreamer.z.so";
+static const std::string MEDIA_ENGINE_ENTRY_SYMBOL = "CreateEngineFactory";
+} // namespace
 
 namespace OHOS {
 namespace Media {
-using CreateFactoryFunc = IEngineFactory *(*)();
+using CreateFactoryFunc = IEngineFactory* (*)();
 
-EngineFactoryRepo &EngineFactoryRepo::Instance()
+EngineFactoryRepo& EngineFactoryRepo::Instance()
 {
     static EngineFactoryRepo* inst = nullptr;
     static std::once_flag once;
@@ -53,7 +53,7 @@ EngineFactoryRepo::~EngineFactoryRepo()
 void __attribute__((no_sanitize("cfi"))) EngineFactoryRepo::UnloadLib()
 {
     factorys_.clear();
-    for (auto &lib : factoryLibs_) {
+    for (auto& lib : factoryLibs_) {
         if (lib != nullptr) {
             (void)dlclose(lib);
             lib = nullptr;
@@ -61,12 +61,12 @@ void __attribute__((no_sanitize("cfi"))) EngineFactoryRepo::UnloadLib()
     }
 }
 
-int32_t __attribute__((no_sanitize("cfi"))) EngineFactoryRepo::LoadLib(const std::string &libPath)
+int32_t __attribute__((no_sanitize("cfi"))) EngineFactoryRepo::LoadLib(const std::string& libPath)
 {
-    void *handle = dlopen(libPath.c_str(), RTLD_NOW | RTLD_LOCAL);
+    void* handle = dlopen(libPath.c_str(), RTLD_NOW | RTLD_LOCAL);
     if (handle == nullptr) {
-        MEDIA_LOGE("failed to dlopen %{public}s, errno:%{public}d, errormsg:%{public}s",
-            libPath.c_str(), errno, dlerror());
+        MEDIA_LOGE(
+            "failed to dlopen %{public}s, errno:%{public}d, errormsg:%{public}s", libPath.c_str(), errno, dlerror());
         return MSERR_OPEN_FILE_FAILED;
     }
 
@@ -102,7 +102,7 @@ int32_t EngineFactoryRepo::LoadHistreamerEngine(const int32_t& appUid)
     MEDIA_LOGI("LoadHistreamerEngine succeed!");
     std::vector<std::string> allFiles;
     GetDirFiles(MEDIA_ENGINE_LIB_PATH, allFiles);
-    for (auto &file : allFiles) {
+    for (auto& file : allFiles) {
         std::string::size_type namePos = file.find(MEDIA_ENGINE_LIB_NAME_HISTREAMER);
         if (namePos == std::string::npos) {
             continue;
@@ -117,7 +117,7 @@ int32_t EngineFactoryRepo::LoadHistreamerEngine(const int32_t& appUid)
 }
 
 std::shared_ptr<IEngineFactory> EngineFactoryRepo::GetEngineFactory(
-    IEngineFactory::Scene scene, const int32_t& appUid, const std::string &uri)
+    IEngineFactory::Scene scene, const int32_t& appUid, const std::string& uri)
 {
     MEDIA_LOGD("GetEngineFactory entered.");
     (void)LoadHistreamerEngine(appUid);
@@ -130,7 +130,7 @@ std::shared_ptr<IEngineFactory> EngineFactoryRepo::GetEngineFactory(
 
     int32_t maxScore = std::numeric_limits<int32_t>::min();
     std::shared_ptr<IEngineFactory> target = nullptr;
-    for (auto &factory : factorys_) {
+    for (auto& factory : factorys_) {
         int32_t score = factory->Score(scene, appUid, uri);
         if (maxScore < score) {
             maxScore = score;
@@ -142,7 +142,8 @@ std::shared_ptr<IEngineFactory> EngineFactoryRepo::GetEngineFactory(
     }
 
     MEDIA_LOGD("Selected factory: 0x%{public}06" PRIXPTR ", score: %{public}d,"
-        "appUid: %{public}d", FAKE_POINTER(target.get()), maxScore, appUid);
+               "appUid: %{public}d",
+        FAKE_POINTER(target.get()), maxScore, appUid);
     return target;
 }
 } // namespace Media

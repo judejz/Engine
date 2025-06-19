@@ -24,7 +24,7 @@
 
 namespace OHOS {
 namespace Relational {
-    
+
 class ResultSetImpl : public OHOS::FFI::FFIData {
 public:
     OHOS::FFI::RuntimeType* GetRuntimeType() override
@@ -49,7 +49,7 @@ public:
     bool IsEnded();
 
     bool IsStarted();
-    
+
     bool IsClosed();
 
     double GetDouble(int32_t columnIndex, int32_t* rtnCode);
@@ -93,7 +93,7 @@ private:
     friend class OHOS::FFI::TypeBase;
     static OHOS::FFI::RuntimeType* GetClassType();
 };
-}
-}
+} // namespace Relational
+} // namespace OHOS
 
 #endif

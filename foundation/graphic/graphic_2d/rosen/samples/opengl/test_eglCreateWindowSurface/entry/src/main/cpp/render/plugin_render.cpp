@@ -23,23 +23,23 @@
 #include "common.h"
 
 namespace OHOS {
-std::unordered_map<std::string, PluginRender *> PluginRender::instance_;
+std::unordered_map<std::string, PluginRender*> PluginRender::instance_;
 OH_NativeXComponent_Callback PluginRender::callback_;
 
-void OnSurfaceCreatedCB(OH_NativeXComponent *component, void *window)
+void OnSurfaceCreatedCB(OH_NativeXComponent* component, void* window)
 {
     OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "Callback", "OnSurfaceCreatedCB");
     if ((component == nullptr) || (window == nullptr)) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Callback",
-            "OnSurfaceCreatedCB: component or window is null");
+        OH_LOG_Print(
+            LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Callback", "OnSurfaceCreatedCB: component or window is null");
         return;
     }
 
     char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Callback",
-            "OnSurfaceCreatedCB: Unable to get XComponent id");
+        OH_LOG_Print(
+            LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Callback", "OnSurfaceCreatedCB: Unable to get XComponent id");
         return;
     }
 
@@ -53,20 +53,20 @@ void OnSurfaceCreatedCB(OH_NativeXComponent *component, void *window)
     }
 }
 
-void OnSurfaceDestroyedCB(OH_NativeXComponent *component, void *window)
+void OnSurfaceDestroyedCB(OH_NativeXComponent* component, void* window)
 {
     OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "Callback", "OnSurfaceDestroyedCB");
     if ((component == nullptr) || (window == nullptr)) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Callback",
-            "OnSurfaceDestroyedCB: component or window is null");
+        OH_LOG_Print(
+            LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Callback", "OnSurfaceDestroyedCB: component or window is null");
         return;
     }
 
     char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Callback",
-            "OnSurfaceDestroyedCB: Unable to get XComponent id");
+        OH_LOG_Print(
+            LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Callback", "OnSurfaceDestroyedCB: Unable to get XComponent id");
         return;
     }
 
@@ -74,19 +74,19 @@ void OnSurfaceDestroyedCB(OH_NativeXComponent *component, void *window)
     PluginRender::Release(id);
 }
 
-PluginRender::PluginRender(const std::string &id)
+PluginRender::PluginRender(const std::string& id)
 {
     this->id_ = id;
     this->eglcore_ = new EGLCore();
-    OH_NativeXComponent_Callback *renderCallback = &PluginRender::callback_;
+    OH_NativeXComponent_Callback* renderCallback = &PluginRender::callback_;
     renderCallback->OnSurfaceCreated = OnSurfaceCreatedCB;
     renderCallback->OnSurfaceDestroyed = OnSurfaceDestroyedCB;
 }
 
-PluginRender *PluginRender::GetInstance(std::string &id)
+PluginRender* PluginRender::GetInstance(std::string& id)
 {
     if (instance_.find(id) == instance_.end()) {
-        PluginRender *instance = new PluginRender(id);
+        PluginRender* instance = new PluginRender(id);
         instance_[id] = instance;
         return instance;
     } else {
@@ -111,27 +111,27 @@ napi_value PluginRender::NapiDrawRectangle(napi_env env, napi_callback_info info
 
     napi_value exportInstance;
     if (napi_get_named_property(env, thisArg, OH_NATIVE_XCOMPONENT_OBJ, &exportInstance) != napi_ok) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "PluginRender",
-                     "NapiDrawRectangle: napi_get_named_property fail");
+        OH_LOG_Print(
+            LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "PluginRender", "NapiDrawRectangle: napi_get_named_property fail");
         return nullptr;
     }
 
-    OH_NativeXComponent *nativeXComponent = nullptr;
-    if (napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&nativeXComponent))  != napi_ok) {
+    OH_NativeXComponent* nativeXComponent = nullptr;
+    if (napi_unwrap(env, exportInstance, reinterpret_cast<void**>(&nativeXComponent)) != napi_ok) {
         OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "PluginRender", "NapiDrawRectangle: napi_unwrap fail");
         return nullptr;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = {'\0'};
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
     uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
     if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
-        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "PluginRender",
-                     "NapiDrawRectangle: Unable to get XComponent id");
+        OH_LOG_Print(
+            LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "PluginRender", "NapiDrawRectangle: Unable to get XComponent id");
         return nullptr;
     }
 
     std::string id(idStr);
-    PluginRender *render = PluginRender::GetInstance(id);
+    PluginRender* render = PluginRender::GetInstance(id);
     if (render) {
         render->eglcore_->Draw();
         OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "PluginRender", "render->eglcore_->Draw() executed");
@@ -146,17 +146,16 @@ void PluginRender::Export(napi_env env, napi_value exports)
         return;
     }
 
-    napi_property_descriptor desc[] = {
-        { "drawRectangle", nullptr, PluginRender::NapiDrawRectangle, nullptr, nullptr, nullptr, napi_default, nullptr }
-    };
+    napi_property_descriptor desc[] = { { "drawRectangle", nullptr, PluginRender::NapiDrawRectangle, nullptr, nullptr,
+        nullptr, napi_default, nullptr } };
     if (napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc) != napi_ok) {
         OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "PluginRender", "Export: napi_define_properties failed");
     }
 }
 
-void PluginRender::Release(std::string &id)
+void PluginRender::Release(std::string& id)
 {
-    PluginRender *render = PluginRender::GetInstance(id);
+    PluginRender* render = PluginRender::GetInstance(id);
     if (render != nullptr) {
         render->eglcore_->Release();
         delete render->eglcore_;

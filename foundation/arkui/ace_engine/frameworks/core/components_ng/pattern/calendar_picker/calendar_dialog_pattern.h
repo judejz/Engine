@@ -180,7 +180,7 @@ private:
     bool isFocused_ = false;
     bool isCalendarFirstFocused_ = false;
     bool hoverState_ = false;
-    std::vector<bool> updateColorFlags = {true, true, true, true};
+    std::vector<bool> updateColorFlags = { true, true, true, true };
     OffsetF dialogOffset_;
     WeakPtr<FrameNode> entryNode_ = nullptr;
     std::map<int32_t, RefPtr<ClickEvent>> clickEvents_;

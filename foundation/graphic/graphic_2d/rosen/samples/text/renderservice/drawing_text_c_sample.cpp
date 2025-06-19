@@ -35,10 +35,10 @@ constexpr static int32_t WIDTH = 720;
 constexpr static int32_t HEIGHT = 1280;
 
 namespace {
-void DoDraw(uint8_t *addr, uint32_t width, uint32_t height, size_t index)
+void DoDraw(uint8_t* addr, uint32_t width, uint32_t height, size_t index)
 {
     OH_Drawing_Bitmap* cBitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat cFormat {COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE};
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     OH_Drawing_BitmapBuild(cBitmap, width, height, &cFormat);
 
     OH_Drawing_Canvas* cCanvas = OH_Drawing_CanvasCreate();
@@ -49,8 +49,8 @@ void DoDraw(uint8_t *addr, uint32_t width, uint32_t height, size_t index)
     OH_Drawing_SetTypographyTextDirection(typoStyle, TEXT_DIRECTION_LTR);
     OH_Drawing_SetTypographyTextAlign(typoStyle, TEXT_ALIGN_LEFT);
 
-    OH_Drawing_TypographyCreate* handler = OH_Drawing_CreateTypographyHandler(typoStyle,
-        OH_Drawing_CreateFontCollection());
+    OH_Drawing_TypographyCreate* handler =
+        OH_Drawing_CreateTypographyHandler(typoStyle, OH_Drawing_CreateFontCollection());
 
     OH_Drawing_TextStyle* txtStyle = OH_Drawing_CreateTextStyle();
     OH_Drawing_SetTextStyleColor(txtStyle, OH_Drawing_ColorSetArgb(0xFF, 0x00, 0x00, 0x00));
@@ -59,7 +59,7 @@ void DoDraw(uint8_t *addr, uint32_t width, uint32_t height, size_t index)
     OH_Drawing_SetTextStyleFontWeight(txtStyle, FONT_WEIGHT_400);
     OH_Drawing_SetTextStyleBaseLine(txtStyle, TEXT_BASELINE_ALPHABETIC);
     OH_Drawing_SetTextStyleFontHeight(txtStyle, 1);
-    const char* fontFamilies[] = {"Roboto"};
+    const char* fontFamilies[] = { "Roboto" };
     OH_Drawing_SetTextStyleFontFamilies(txtStyle, 1, fontFamilies);
     OH_Drawing_SetTextStyleFontStyle(txtStyle, FONT_STYLE_NORMAL);
     OH_Drawing_SetTextStyleLocale(txtStyle, "en");
@@ -73,7 +73,7 @@ void DoDraw(uint8_t *addr, uint32_t width, uint32_t height, size_t index)
     OH_Drawing_Typography* typography = OH_Drawing_CreateTypography(handler);
     double maxWidth = 800.0;
     OH_Drawing_TypographyLayout(typography, maxWidth);
-    double position[2] = {10.0, 15.0};
+    double position[2] = { 10.0, 15.0 };
     OH_Drawing_TypographyPaint(typography, cCanvas, position[0], position[1]);
 
     constexpr uint32_t stride = 4;
@@ -120,7 +120,7 @@ void DrawSurface(std::shared_ptr<RSSurfaceNode> surfaceNode, int32_t width, int3
         return;
     }
 
-    auto addr = static_cast<uint8_t *>(buffer->GetVirAddr());
+    auto addr = static_cast<uint8_t*>(buffer->GetVirAddr());
     LOGI("buffer width:%{public}d, height:%{public}d", buffer->GetWidth(), buffer->GetHeight());
     DoDraw(addr, buffer->GetWidth(), buffer->GetHeight(), index);
 
@@ -139,7 +139,7 @@ std::shared_ptr<RSSurfaceNode> CreateSurface()
     RSSurfaceNodeConfig config;
     return RSSurfaceNode::Create(config);
 }
-}
+} // namespace
 
 int main()
 {

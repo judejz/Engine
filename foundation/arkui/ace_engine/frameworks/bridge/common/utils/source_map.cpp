@@ -73,7 +73,7 @@ MappingInfo RevSourceMap::Find(int32_t row, int32_t col, bool isColPrecise)
      * 1:[53:14]->[237:78]
      * 2:[56:7]->[250:39]
      * 3:[56:14]->[250:40]
-    */
+     */
     if (!isColPrecise && isRightBig && right > 0 && afterPos_[right].afterRow < row) {
         res = right + 1;
     }
@@ -246,16 +246,14 @@ void RevSourceMap::Init(const std::string& sourceMap)
     sourceKeyInfo.shrink_to_fit();
 };
 
-void RevSourceMap::MergeInit(const std::string& sourceMap,
-    RefPtr<RevSourceMap>& curMapData)
+void RevSourceMap::MergeInit(const std::string& sourceMap, RefPtr<RevSourceMap>& curMapData)
 {
     std::vector<std::string> sourceKey;
     std::string mark = "";
     ExtractKeyInfo(sourceMap, sourceKey);
     for (auto sourceKeyInfo : sourceKey) {
-        if (sourceKeyInfo == SOURCES || sourceKeyInfo == NAMES ||
-            sourceKeyInfo == MAPPINGS || sourceKeyInfo == FILE ||
-            sourceKeyInfo == SOURCE_CONTENT ||  sourceKeyInfo == SOURCE_ROOT) {
+        if (sourceKeyInfo == SOURCES || sourceKeyInfo == NAMES || sourceKeyInfo == MAPPINGS || sourceKeyInfo == FILE ||
+            sourceKeyInfo == SOURCE_CONTENT || sourceKeyInfo == SOURCE_ROOT) {
             mark = sourceKeyInfo;
         } else if (mark == SOURCES) {
             curMapData->sources_.push_back(sourceKeyInfo);
@@ -286,8 +284,7 @@ void RevSourceMap::MergeInit(const std::string& sourceMap,
     for (const auto& mapping : curMapData->mappings_) {
         if (mapping == ";") {
             // plus a line for each semicolon
-            curMapData->nowPos_.afterRow++,
-            curMapData->nowPos_.afterColumn = 0;
+            curMapData->nowPos_.afterRow++, curMapData->nowPos_.afterColumn = 0;
             continue;
         }
         std::vector<int32_t> ans;
@@ -310,21 +307,15 @@ void RevSourceMap::MergeInit(const std::string& sourceMap,
         if (ans.size() == 5) {
             curMapData->nowPos_.namesVal += ans[NAMES_VAL];
         }
-        curMapData->afterPos_.push_back({
-            curMapData->nowPos_.beforeRow,
-            curMapData->nowPos_.beforeColumn,
-            curMapData->nowPos_.afterRow,
-            curMapData->nowPos_.afterColumn,
-            curMapData->nowPos_.sourcesVal,
-            curMapData->nowPos_.namesVal
-        });
+        curMapData->afterPos_.push_back(
+            { curMapData->nowPos_.beforeRow, curMapData->nowPos_.beforeColumn, curMapData->nowPos_.afterRow,
+                curMapData->nowPos_.afterColumn, curMapData->nowPos_.sourcesVal, curMapData->nowPos_.namesVal });
     }
     curMapData->mappings_.clear();
     curMapData->mappings_.shrink_to_fit();
     sourceKey.clear();
     sourceKey.shrink_to_fit();
 };
-
 
 std::vector<std::string> RevSourceMap::HandleMappings(const std::string& mapping)
 {
@@ -411,8 +402,8 @@ bool RevSourceMap::VlqRevCode(const std::string& vStr, std::vector<int32_t>& ans
 };
 
 // The function is used to prase the sourcemap of stage-model project on the previewer and will be abandoned later.
-void RevSourceMap::StageModeSourceMapSplit(const std::string& sourceMap,
-    std::unordered_map<std::string, RefPtr<RevSourceMap>>& sourceMaps)
+void RevSourceMap::StageModeSourceMapSplit(
+    const std::string& sourceMap, std::unordered_map<std::string, RefPtr<RevSourceMap>>& sourceMaps)
 {
     size_t leftBracket = 0;
     size_t rightBracket = 0;

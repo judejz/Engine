@@ -210,7 +210,7 @@ HWTEST_F(RSJankStatsTest, ConvertTimeToSystimeTest, TestSize.Level1)
 HWTEST_F(RSJankStatsTest, RecordJankFrameSingleTest, TestSize.Level1)
 {
     auto& rsJankStats = RSJankStats::GetInstance();
-    JankFrameRecordStats recordStats = {"test", 1};
+    JankFrameRecordStats recordStats = { "test", 1 };
     recordStats.isRecorded_ = false;
     rsJankStats.RecordJankFrameSingle(1, recordStats);
     ASSERT_EQ(recordStats.isRecorded_, true);

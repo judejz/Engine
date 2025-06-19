@@ -21,7 +21,7 @@
 namespace OHOS::Ace {
 
 class RosenRenderForm : public RenderForm {
-DECLARE_ACE_TYPE(RosenRenderForm, RenderForm);
+    DECLARE_ACE_TYPE(RosenRenderForm, RenderForm);
 
 public:
     RosenRenderForm() = default;

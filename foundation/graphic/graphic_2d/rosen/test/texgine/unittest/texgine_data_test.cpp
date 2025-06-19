@@ -25,17 +25,15 @@ struct MockVars {
     std::shared_ptr<RSData> skData_ = std::make_shared<RSData>();
 } g_tdMockvars;
 
-void InitTdMockVars(struct MockVars &&vars)
+void InitTdMockVars(struct MockVars&& vars)
 {
     g_tdMockvars = std::move(vars);
 }
 
-
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexgineDataTest : public testing::Test {
-};
+class TexgineDataTest : public testing::Test {};
 
 /**
  * @tc.name:MakeFromFileName

@@ -40,14 +40,11 @@ public:
 
     ErrorCode GetParameter(int32_t key, Plugin::Any& value) override;
 
-    bool Negotiate(const std::string& inPort,
-                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                   Plugin::Capability& negotiatedCap,
-                   const Plugin::Meta& upstreamParams,
-                   Plugin::Meta& downstreamParams) override;
+    bool Negotiate(const std::string& inPort, const std::shared_ptr<const Plugin::Capability>& upstreamCap,
+        Plugin::Capability& negotiatedCap, const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
 
     bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
+        Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
 
     /**
      *
@@ -79,26 +76,26 @@ private:
     ErrorCode SetVolumeToPlugin();
     void OnEvent(const Plugin::PluginEvent& event) override;
 
-    int64_t latestBufferPts_ {HST_TIME_NONE};
-    int64_t latestBufferDuration_ {0};
-    int64_t frameCnt_ {0};
+    int64_t latestBufferPts_ { HST_TIME_NONE };
+    int64_t latestBufferDuration_ { 0 };
+    int64_t frameCnt_ { 0 };
     int32_t appPid_ {};
     int32_t appUid_ {};
     Plugin::AudioRenderInfo audioRenderInfo_ {};
-    Plugin::AudioInterruptMode audioInterruptMode_ {Plugin::AudioInterruptMode::SHARE_MODE};
-    Plugin::Seekable seekable_ {Plugin::Seekable::INVALID};
+    Plugin::AudioInterruptMode audioInterruptMode_ { Plugin::AudioInterruptMode::SHARE_MODE };
+    Plugin::Seekable seekable_ { Plugin::Seekable::INVALID };
 
-    std::atomic<bool> pushThreadIsBlocking {false};
-    bool isFlushing {false};
+    std::atomic<bool> pushThreadIsBlocking { false };
+    bool isFlushing { false };
     OSAL::ConditionVariable startWorkingCondition_ {};
     OSAL::Mutex mutex_ {};
 
     std::shared_ptr<Plugin::AudioSink> plugin_ {};
-    float volume_ {-1.0f}; // default invalid value
-    int64_t reportAnchorDuration_ {0};
-    int64_t lastReportedClockTime_ {HST_TIME_NONE};
+    float volume_ { -1.0f }; // default invalid value
+    int64_t reportAnchorDuration_ { 0 };
+    int64_t lastReportedClockTime_ { HST_TIME_NONE };
 
-    bool forceUpdateTimeAnchorNextTime_ {false};
+    bool forceUpdateTimeAnchorNextTime_ { false };
 };
 } // namespace Pipeline
 } // namespace Media

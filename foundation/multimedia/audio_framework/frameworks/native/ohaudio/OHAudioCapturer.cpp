@@ -23,14 +23,14 @@ using OHOS::AudioStandard::Timestamp;
 
 static const int64_t SECOND_TO_NANOSECOND = 1000000000;
 
-static OHOS::AudioStandard::OHAudioCapturer *convertCapturer(OH_AudioCapturer* capturer)
+static OHOS::AudioStandard::OHAudioCapturer* convertCapturer(OH_AudioCapturer* capturer)
 {
-    return (OHOS::AudioStandard::OHAudioCapturer*) capturer;
+    return (OHOS::AudioStandard::OHAudioCapturer*)capturer;
 }
 
 OH_AudioStream_Result OH_AudioCapturer_Release(OH_AudioCapturer* capturer)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
     if (audioCapturer->Release()) {
         delete audioCapturer;
@@ -43,7 +43,7 @@ OH_AudioStream_Result OH_AudioCapturer_Release(OH_AudioCapturer* capturer)
 
 OH_AudioStream_Result OH_AudioCapturer_Start(OH_AudioCapturer* capturer)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
     if (audioCapturer->Start()) {
         return AUDIOSTREAM_SUCCESS;
@@ -54,7 +54,7 @@ OH_AudioStream_Result OH_AudioCapturer_Start(OH_AudioCapturer* capturer)
 
 OH_AudioStream_Result OH_AudioCapturer_Pause(OH_AudioCapturer* capturer)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
 
     if (audioCapturer->Pause()) {
@@ -66,7 +66,7 @@ OH_AudioStream_Result OH_AudioCapturer_Pause(OH_AudioCapturer* capturer)
 
 OH_AudioStream_Result OH_AudioCapturer_Stop(OH_AudioCapturer* capturer)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
 
     if (audioCapturer->Stop()) {
@@ -78,7 +78,7 @@ OH_AudioStream_Result OH_AudioCapturer_Stop(OH_AudioCapturer* capturer)
 
 OH_AudioStream_Result OH_AudioCapturer_Flush(OH_AudioCapturer* capturer)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
 
     if (audioCapturer->Flush()) {
@@ -88,10 +88,9 @@ OH_AudioStream_Result OH_AudioCapturer_Flush(OH_AudioCapturer* capturer)
     }
 }
 
-
 OH_AudioStream_Result OH_AudioCapturer_GetCurrentState(OH_AudioCapturer* capturer, OH_AudioStream_State* state)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
 
     OHOS::AudioStandard::CapturerState capturerState = audioCapturer->GetCurrentState();
@@ -99,10 +98,10 @@ OH_AudioStream_Result OH_AudioCapturer_GetCurrentState(OH_AudioCapturer* capture
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioCapturer_GetLatencyMode(OH_AudioCapturer* capturer,
-    OH_AudioStream_LatencyMode* latencyMode)
+OH_AudioStream_Result OH_AudioCapturer_GetLatencyMode(
+    OH_AudioCapturer* capturer, OH_AudioStream_LatencyMode* latencyMode)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
     OHOS::AudioStandard::AudioCapturerInfo capturerInfo;
     audioCapturer->GetCapturerInfo(capturerInfo);
@@ -112,7 +111,7 @@ OH_AudioStream_Result OH_AudioCapturer_GetLatencyMode(OH_AudioCapturer* capturer
 
 OH_AudioStream_Result OH_AudioCapturer_GetStreamId(OH_AudioCapturer* capturer, uint32_t* streamId)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
     audioCapturer->GetStreamId(*streamId);
     return AUDIOSTREAM_SUCCESS;
@@ -120,7 +119,7 @@ OH_AudioStream_Result OH_AudioCapturer_GetStreamId(OH_AudioCapturer* capturer, u
 
 OH_AudioStream_Result OH_AudioCapturer_GetChannelCount(OH_AudioCapturer* capturer, int32_t* channelCount)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
     *channelCount = audioCapturer->GetChannelCount();
     return AUDIOSTREAM_SUCCESS;
@@ -128,35 +127,35 @@ OH_AudioStream_Result OH_AudioCapturer_GetChannelCount(OH_AudioCapturer* capture
 
 OH_AudioStream_Result OH_AudioCapturer_GetSamplingRate(OH_AudioCapturer* capturer, int32_t* rate)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
 
     *rate = audioCapturer->GetSamplingRate();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioCapturer_GetSampleFormat(OH_AudioCapturer* capturer,
-    OH_AudioStream_SampleFormat* sampleFormat)
+OH_AudioStream_Result OH_AudioCapturer_GetSampleFormat(
+    OH_AudioCapturer* capturer, OH_AudioStream_SampleFormat* sampleFormat)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
     *sampleFormat = (OH_AudioStream_SampleFormat)audioCapturer->GetSampleFormat();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioCapturer_GetEncodingType(OH_AudioCapturer* capturer,
-    OH_AudioStream_EncodingType* encodingType)
+OH_AudioStream_Result OH_AudioCapturer_GetEncodingType(
+    OH_AudioCapturer* capturer, OH_AudioStream_EncodingType* encodingType)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
     *encodingType = (OH_AudioStream_EncodingType)audioCapturer->GetEncodingType();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioCapturer_GetCapturerInfo(OH_AudioCapturer* capturer,
-    OH_AudioStream_SourceType* sourceType)
+OH_AudioStream_Result OH_AudioCapturer_GetCapturerInfo(
+    OH_AudioCapturer* capturer, OH_AudioStream_SourceType* sourceType)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
     OHOS::AudioStandard::AudioCapturerInfo capturerInfo;
     audioCapturer->GetCapturerInfo(capturerInfo);
@@ -166,17 +165,17 @@ OH_AudioStream_Result OH_AudioCapturer_GetCapturerInfo(OH_AudioCapturer* capture
 
 OH_AudioStream_Result OH_AudioCapturer_GetFrameSizeInCallback(OH_AudioCapturer* capturer, int32_t* frameSize)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
 
     *frameSize = audioCapturer->GetFrameSizeInCallback();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioCapturer_GetTimestamp(OH_AudioCapturer* capturer,
-    clockid_t clockId, int64_t* framePosition, int64_t* timestamp)
+OH_AudioStream_Result OH_AudioCapturer_GetTimestamp(
+    OH_AudioCapturer* capturer, clockid_t clockId, int64_t* framePosition, int64_t* timestamp)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
     CHECK_AND_RETURN_RET_LOG(clockId == CLOCK_MONOTONIC, AUDIOSTREAM_ERROR_INVALID_PARAM, "error clockId value");
 
@@ -194,7 +193,7 @@ OH_AudioStream_Result OH_AudioCapturer_GetTimestamp(OH_AudioCapturer* capturer,
 
 OH_AudioStream_Result OH_AudioCapturer_GetFramesRead(OH_AudioCapturer* capturer, int64_t* frames)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
 
     *frames = audioCapturer->GetFramesRead();
@@ -203,7 +202,7 @@ OH_AudioStream_Result OH_AudioCapturer_GetFramesRead(OH_AudioCapturer* capturer,
 
 OH_AudioStream_Result OH_AudioCapturer_GetOverflowCount(OH_AudioCapturer* capturer, uint32_t* count)
 {
-    OHOS::AudioStandard::OHAudioCapturer *audioCapturer = convertCapturer(capturer);
+    OHOS::AudioStandard::OHAudioCapturer* audioCapturer = convertCapturer(capturer);
     CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert capturer failed");
 
     *count = audioCapturer->GetOverflowCount();
@@ -237,7 +236,7 @@ bool OHAudioCapturer::Start()
     }
     return audioCapturer_->Start();
 }
-    
+
 bool OHAudioCapturer::Pause()
 {
     if (audioCapturer_ == nullptr) {
@@ -276,7 +275,7 @@ bool OHAudioCapturer::Release()
         return false;
     }
     audioCapturer_ = nullptr;
-    audioCapturerCallback_= nullptr;
+    audioCapturerCallback_ = nullptr;
     return true;
 }
 
@@ -286,7 +285,7 @@ CapturerState OHAudioCapturer::GetCurrentState()
     return audioCapturer_->GetStatus();
 }
 
-void OHAudioCapturer::GetStreamId(uint32_t &streamId)
+void OHAudioCapturer::GetStreamId(uint32_t& streamId)
 {
     CHECK_AND_RETURN_LOG(audioCapturer_ != nullptr, "capturer client is nullptr");
     audioCapturer_->GetAudioStreamId(streamId);
@@ -335,16 +334,16 @@ void OHAudioCapturer::SetCapturerCallback(OH_AudioCapturer_Callbacks callbacks, 
     CHECK_AND_RETURN_LOG(audioCapturer_ != nullptr, "capturer client is nullptr");
     audioCapturer_->SetCaptureMode(CAPTURE_MODE_CALLBACK);
     if (callbacks.OH_AudioCapturer_OnReadData != nullptr) {
-        std::shared_ptr<AudioCapturerReadCallback> callback = std::make_shared<OHAudioCapturerModeCallback>(callbacks,
-            (OH_AudioCapturer*)this, userData);
+        std::shared_ptr<AudioCapturerReadCallback> callback =
+            std::make_shared<OHAudioCapturerModeCallback>(callbacks, (OH_AudioCapturer*)this, userData);
         audioCapturer_->SetCapturerReadCallback(callback);
     } else {
         AUDIO_WARNING_LOG("The read callback function is not set");
     }
 
     if (callbacks.OH_AudioCapturer_OnInterruptEvent != nullptr) {
-        audioCapturerCallback_ = std::make_shared<OHAudioCapturerCallback>(callbacks,
-            (OH_AudioCapturer*)this, userData);
+        audioCapturerCallback_ =
+            std::make_shared<OHAudioCapturerCallback>(callbacks, (OH_AudioCapturer*)this, userData);
         audioCapturer_->SetCapturerCallback(audioCapturerCallback_);
     } else {
         AUDIO_WARNING_LOG("The capturer interrupt event callback function is not set");
@@ -357,7 +356,7 @@ int64_t OHAudioCapturer::GetFramesRead()
     return audioCapturer_->GetFramesRead();
 }
 
-bool OHAudioCapturer::GetAudioTime(Timestamp &timestamp, Timestamp::Timestampbase base)
+bool OHAudioCapturer::GetAudioTime(Timestamp& timestamp, Timestamp::Timestampbase base)
 {
     CHECK_AND_RETURN_RET_LOG(audioCapturer_ != nullptr, false, "capturer client is nullptr");
     return audioCapturer_->GetAudioTime(timestamp, base);
@@ -371,13 +370,13 @@ int32_t OHAudioCapturer::GetFrameSizeInCallback()
     return static_cast<int32_t>(frameSize);
 }
 
-int32_t OHAudioCapturer::GetBufferDesc(BufferDesc &bufDesc) const
+int32_t OHAudioCapturer::GetBufferDesc(BufferDesc& bufDesc) const
 {
     CHECK_AND_RETURN_RET_LOG(audioCapturer_ != nullptr, ERROR, "capturer client is nullptr");
     return audioCapturer_->GetBufferDesc(bufDesc);
 }
 
-int32_t OHAudioCapturer::Enqueue(const BufferDesc &bufDesc) const
+int32_t OHAudioCapturer::Enqueue(const BufferDesc& bufDesc) const
 {
     CHECK_AND_RETURN_RET_LOG(audioCapturer_ != nullptr, ERROR, "capturer client is nullptr");
     return audioCapturer_->Enqueue(bufDesc);
@@ -396,14 +395,11 @@ void OHAudioCapturerModeCallback::OnReadData(size_t length)
     CHECK_AND_RETURN_LOG(callbacks_.OH_AudioCapturer_OnReadData != nullptr, "pointer to the fuction is nullptr");
     BufferDesc bufDesc;
     audioCapturer->GetBufferDesc(bufDesc);
-    callbacks_.OH_AudioCapturer_OnReadData(ohAudioCapturer_,
-        userData_,
-        (void*)bufDesc.buffer,
-        bufDesc.bufLength);
+    callbacks_.OH_AudioCapturer_OnReadData(ohAudioCapturer_, userData_, (void*)bufDesc.buffer, bufDesc.bufLength);
     audioCapturer->Enqueue(bufDesc);
 }
 
-void OHAudioCapturerCallback::OnInterrupt(const InterruptEvent &interruptEvent)
+void OHAudioCapturerCallback::OnInterrupt(const InterruptEvent& interruptEvent)
 {
     CHECK_AND_RETURN_LOG(ohAudioCapturer_ != nullptr, "capturer client is nullptr");
     CHECK_AND_RETURN_LOG(callbacks_.OH_AudioCapturer_OnInterruptEvent != nullptr, "pointer to the fuction is nullptr");
@@ -412,5 +408,5 @@ void OHAudioCapturerCallback::OnInterrupt(const InterruptEvent &interruptEvent)
     OH_AudioInterrupt_Hint hint = OH_AudioInterrupt_Hint(interruptEvent.hintType);
     callbacks_.OH_AudioCapturer_OnInterruptEvent(ohAudioCapturer_, userData_, type, hint);
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

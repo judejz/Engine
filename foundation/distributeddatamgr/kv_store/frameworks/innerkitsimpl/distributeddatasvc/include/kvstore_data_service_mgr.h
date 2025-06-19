@@ -23,7 +23,7 @@
 namespace OHOS::DistributedKv {
 class KvStoreDataServiceMgr {
 public:
-    static int32_t ClearAppStorage(const std::string &bundleName, int32_t userId, int32_t appIndex, int32_t tokenId);
+    static int32_t ClearAppStorage(const std::string& bundleName, int32_t userId, int32_t appIndex, int32_t tokenId);
 };
-}
-#endif //KVSTORE_DATA_SERVICE_MGR_H
+} // namespace OHOS::DistributedKv
+#endif // KVSTORE_DATA_SERVICE_MGR_H

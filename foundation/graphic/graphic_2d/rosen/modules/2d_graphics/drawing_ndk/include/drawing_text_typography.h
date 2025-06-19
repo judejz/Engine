@@ -528,9 +528,9 @@ enum OH_Drawing_TextHeightBehavior {
     TEXT_HEIGHT_ALL = 0x0,
     /** forbidding ascend of first row style*/
     TEXT_HEIGHT_DISABLE_FIRST_ASCENT = 0x1,
-     /** forbidding ascend of last row style */
+    /** forbidding ascend of last row style */
     TEXT_HEIGHT_DISABLE_LAST_ASCENT = 0x2,
-      /** neither ascend of first row nor last row style */
+    /** neither ascend of first row nor last row style */
     TEXT_HEIGHT_DISABLE_ALL = 0x1 | 0x2,
 };
 
@@ -763,8 +763,8 @@ void OH_Drawing_SetTextStyleFontHeight(OH_Drawing_TextStyle*, double /* fontHeig
  * @since 8
  * @version 1.0
  */
-void OH_Drawing_SetTextStyleFontFamilies(OH_Drawing_TextStyle*,
-    int /* fontFamiliesNumber */, const char* fontFamilies[]);
+void OH_Drawing_SetTextStyleFontFamilies(
+    OH_Drawing_TextStyle*, int /* fontFamiliesNumber */, const char* fontFamilies[]);
 
 /**
  * @brief Sets the font style.
@@ -886,8 +886,8 @@ void OH_Drawing_TextStyleGetBackgroundPen(OH_Drawing_TextStyle*, OH_Drawing_Pen*
  * @since 8
  * @version 1.0
  */
-OH_Drawing_TypographyCreate* OH_Drawing_CreateTypographyHandler(OH_Drawing_TypographyStyle*,
-    OH_Drawing_FontCollection*);
+OH_Drawing_TypographyCreate* OH_Drawing_CreateTypographyHandler(
+    OH_Drawing_TypographyStyle*, OH_Drawing_FontCollection*);
 
 /**
  * @brief Releases the memory occupied by an <b>OH_Drawing_TypographyCreate</b> object.
@@ -974,8 +974,8 @@ void OH_Drawing_TypographyLayout(OH_Drawing_Typography*, double /* maxWidth */);
  * @since 8
  * @version 1.0
  */
-void OH_Drawing_TypographyPaint(OH_Drawing_Typography*, OH_Drawing_Canvas*,
-    double /* potisionX */, double /* potisionY */);
+void OH_Drawing_TypographyPaint(
+    OH_Drawing_Typography*, OH_Drawing_Canvas*, double /* potisionX */, double /* potisionY */);
 
 /**
  * @brief Paints path text on the canvas.
@@ -1106,8 +1106,8 @@ bool OH_Drawing_TypographyDidExceedMaxLines(OH_Drawing_Typography*);
  * @since 11
  * @version 1.0
  */
-OH_Drawing_TextBox* OH_Drawing_TypographyGetRectsForRange(OH_Drawing_Typography*,
-    size_t, size_t, OH_Drawing_RectHeightStyle, OH_Drawing_RectWidthStyle);
+OH_Drawing_TextBox* OH_Drawing_TypographyGetRectsForRange(
+    OH_Drawing_Typography*, size_t, size_t, OH_Drawing_RectHeightStyle, OH_Drawing_RectWidthStyle);
 
 /**
  * @brief Gets the rects for placeholders.
@@ -1202,8 +1202,8 @@ size_t OH_Drawing_GetSizeOfTextBox(OH_Drawing_TextBox*);
  * @since 11
  * @version 1.0
  */
-OH_Drawing_PositionAndAffinity* OH_Drawing_TypographyGetGlyphPositionAtCoordinate(OH_Drawing_Typography*,
-    double, double);
+OH_Drawing_PositionAndAffinity* OH_Drawing_TypographyGetGlyphPositionAtCoordinate(
+    OH_Drawing_Typography*, double, double);
 
 /**
  * @brief Gets the glyphposition at coordinate with cluster.
@@ -1216,8 +1216,8 @@ OH_Drawing_PositionAndAffinity* OH_Drawing_TypographyGetGlyphPositionAtCoordinat
  * @since 11
  * @version 1.0
  */
-OH_Drawing_PositionAndAffinity* OH_Drawing_TypographyGetGlyphPositionAtCoordinateWithCluster(OH_Drawing_Typography*,
-    double, double);
+OH_Drawing_PositionAndAffinity* OH_Drawing_TypographyGetGlyphPositionAtCoordinateWithCluster(
+    OH_Drawing_Typography*, double, double);
 
 /**
  * @brief Gets position from positionandaffinity.
@@ -1789,8 +1789,8 @@ void OH_Drawing_SetTypographyTextLineStyleFontStyle(OH_Drawing_TypographyStyle*,
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_SetTypographyTextLineStyleFontFamilies(OH_Drawing_TypographyStyle*,
-    int /* fontFamiliesNumber */, const char* fontFamilies[]);
+void OH_Drawing_SetTypographyTextLineStyleFontFamilies(
+    OH_Drawing_TypographyStyle*, int /* fontFamiliesNumber */, const char* fontFamilies[]);
 
 /**
  * @brief Sets the font size of line style for text typography.
@@ -1902,7 +1902,7 @@ void OH_Drawing_SetTypographyTextLocale(OH_Drawing_TypographyStyle*, const char*
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_SetTypographyTextSplitRatio(OH_Drawing_TypographyStyle*,  float);
+void OH_Drawing_SetTypographyTextSplitRatio(OH_Drawing_TypographyStyle*, float);
 
 /**
  * @brief Gets the TextStyle of lines in a text file.
@@ -1932,7 +1932,7 @@ int OH_Drawing_TypographyGetEffectiveAlignment(OH_Drawing_TypographyStyle*);
  * @since 12
  * @version 1.0
  */
-bool  OH_Drawing_TypographyIsLineUnlimited(OH_Drawing_TypographyStyle*);
+bool OH_Drawing_TypographyIsLineUnlimited(OH_Drawing_TypographyStyle*);
 
 /**
  * @brief Gets the IsEllipsized of lines in a text file.
@@ -1943,7 +1943,7 @@ bool  OH_Drawing_TypographyIsLineUnlimited(OH_Drawing_TypographyStyle*);
  * @since 12
  * @version 1.0
  */
-bool  OH_Drawing_TypographyIsEllipsized(OH_Drawing_TypographyStyle*);
+bool OH_Drawing_TypographyIsEllipsized(OH_Drawing_TypographyStyle*);
 
 /**
  * @brief Set struct of background rect and styleId of text.
@@ -2274,7 +2274,8 @@ bool OH_Drawing_TypographyTextGetLineStyle(OH_Drawing_TypographyStyle*);
  * @brief Get the font weight of line style for text typography.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object <b>OH_Drawing_TypographyStyle</b>.
+ * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object
+ * <b>OH_Drawing_TypographyStyle</b>.
  * @return Return the font weight of line style for text typography. For details,
  * see the enum <b>OH_Drawing_FontWeight</b>.
  * @since 12
@@ -2286,7 +2287,8 @@ OH_Drawing_FontWeight OH_Drawing_TypographyTextlineStyleGetFontWeight(OH_Drawing
  * @brief Get the font style of line style for text typography.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object <b>OH_Drawing_TypographyStyle</b>.
+ * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object
+ * <b>OH_Drawing_TypographyStyle</b>.
  * @return Return the font style of line style for text typography. For details,
  * see the enum <b>OH_Drawing_FontStyle</b>.
  * @since 12
@@ -2298,7 +2300,8 @@ OH_Drawing_FontStyle OH_Drawing_TypographyTextlineStyleGetFontStyle(OH_Drawing_T
  * @brief Get the font families of line style for text typography.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object <b>OH_Drawing_TypographyStyle</b>.
+ * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object
+ * <b>OH_Drawing_TypographyStyle</b>.
  * @param num The number of obtained font names.
  * @return Return the font families of line style for text typography.
  * @since 12
@@ -2321,7 +2324,8 @@ void OH_Drawing_TypographyTextlineStyleDestroyFontFamilies(char** fontFamilies, 
  * @brief Get the font size of font size for text typography.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object <b>OH_Drawing_TypographyStyle</b>.
+ * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object
+ * <b>OH_Drawing_TypographyStyle</b>.
  * @return Return the font size of font size for text typography.
  * @since 12
  * @version 1.0
@@ -2332,7 +2336,8 @@ double OH_Drawing_TypographyTextlineStyleGetFontSize(OH_Drawing_TypographyStyle*
  * @brief Get the font height scale in text layout.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object <b>OH_Drawing_TypographyStyle</b>.
+ * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object
+ * <b>OH_Drawing_TypographyStyle</b>.
  * @return Retrun the font height scale in text layout.
  * @since 12
  * @version 1.0
@@ -2343,7 +2348,8 @@ double OH_Drawing_TypographyTextlineStyleGetHeightScale(OH_Drawing_TypographySty
  * @brief Get whether to enable font height for line styles in text layout only.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object <b>OH_Drawing_TypographyStyle</b>.
+ * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object
+ * <b>OH_Drawing_TypographyStyle</b>.
  * @return Whether or not to enable the font height for line styles in text layout only,
  * true means enable, false means disable.
  * @since 12
@@ -2355,7 +2361,8 @@ bool OH_Drawing_TypographyTextlineStyleGetHeightOnly(OH_Drawing_TypographyStyle*
  * @brief Get the half leading of line style for text typography.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object <b>OH_Drawing_TypographyStyle</b>.
+ * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object
+ * <b>OH_Drawing_TypographyStyle</b>.
  * @return Whether to enable the text line half leading style, true means enable, false means disable.
  * @since 12
  * @version 1.0
@@ -2366,7 +2373,8 @@ bool OH_Drawing_TypographyTextlineStyleGetHalfLeading(OH_Drawing_TypographyStyle
  * @brief Get the spacing scale of line style for text typography.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object <b>OH_Drawing_TypographyStyle</b>.
+ * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object
+ * <b>OH_Drawing_TypographyStyle</b>.
  * @return Return the spacing scale of line style for text typography.
  * @since 12
  * @version 1.0
@@ -2377,7 +2385,8 @@ double OH_Drawing_TypographyTextlineStyleGetSpacingScale(OH_Drawing_TypographySt
  * @brief Get whether only line style is enabled for text typography.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object <b>OH_Drawing_TypographyStyle</b>.
+ * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object
+ * <b>OH_Drawing_TypographyStyle</b>.
  * @return Returns whether only line style is enabled for text layout, true means it is enabled, false means it is not.
  * @since 12
  * @version 1.0
@@ -2388,7 +2397,8 @@ bool OH_Drawing_TypographyTextlineGetStyleOnly(OH_Drawing_TypographyStyle*);
  * @brief Get the text alignment mode.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object <b>OH_Drawing_TypographyStyle</b>.
+ * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object
+ * <b>OH_Drawing_TypographyStyle</b>.
  * @return Return the text alignment mode. For details, see the enum <b>OH_Drawing_TextAlign</b>.
  * @since 12
  * @version 1.0
@@ -2399,7 +2409,8 @@ OH_Drawing_TextAlign OH_Drawing_TypographyGetTextAlign(OH_Drawing_TypographyStyl
  * @brief Get the text direction.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object <b>OH_Drawing_TypographyStyle</b>.
+ * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object
+ * <b>OH_Drawing_TypographyStyle</b>.
  * @return Return the text direction. For details, see the enum <b>OH_Drawing_TextDirection</b>.
  * @since 12
  * @version 1.0
@@ -2410,7 +2421,8 @@ OH_Drawing_TextDirection OH_Drawing_TypographyGetTextDirection(OH_Drawing_Typogr
  * @brief Sets the maximum number of lines in a text.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object <b>OH_Drawing_TypographyStyle</b>.
+ * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object
+ * <b>OH_Drawing_TypographyStyle</b>.
  * @return Return the maximum number of lines in a text.
  * @since 12
  * @version 1.0
@@ -2421,7 +2433,8 @@ size_t OH_Drawing_TypographyGetTextMaxLines(OH_Drawing_TypographyStyle*);
  * @brief Get the ellipsis of lines in a text.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object <b>OH_Drawing_TypographyStyle</b>.
+ * @param OH_Drawing_TypographyStyle Indicates the pointer to a typography style object
+ * <b>OH_Drawing_TypographyStyle</b>.
  * @return Return the ellipsis of lines in a text.
  * @since 12
  * @version 1.0
@@ -2539,8 +2552,8 @@ void OH_Drawing_TypographyStyleSetHintsEnabled(OH_Drawing_TypographyStyle* style
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Font_Metrics* OH_Drawing_TypographyGetLineFontMetrics(OH_Drawing_Typography*,
-    size_t lineNumber, size_t* fontMetricsSize);
+OH_Drawing_Font_Metrics* OH_Drawing_TypographyGetLineFontMetrics(
+    OH_Drawing_Typography*, size_t lineNumber, size_t* fontMetricsSize);
 
 /**
  * @brief Free up all the space taken up by the lineFontMetric.
@@ -2561,8 +2574,8 @@ void OH_Drawing_TypographyDestroyLineFontMetrics(OH_Drawing_Font_Metrics*);
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_SetTextStyleFontStyleStruct(OH_Drawing_TextStyle* drawingTextStyle,
-    OH_Drawing_FontStyleStruct fontStyle);
+void OH_Drawing_SetTextStyleFontStyleStruct(
+    OH_Drawing_TextStyle* drawingTextStyle, OH_Drawing_FontStyleStruct fontStyle);
 
 /**
  * @brief Gets the text style, including font weight, font width and font slant.
@@ -2584,8 +2597,8 @@ OH_Drawing_FontStyleStruct OH_Drawing_TextStyleGetFontStyleStruct(OH_Drawing_Tex
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_SetTypographyStyleFontStyleStruct(OH_Drawing_TypographyStyle* drawingStyle,
-    OH_Drawing_FontStyleStruct fontStyle);
+void OH_Drawing_SetTypographyStyleFontStyleStruct(
+    OH_Drawing_TypographyStyle* drawingStyle, OH_Drawing_FontStyleStruct fontStyle);
 
 /**
  * @brief Gets the typography style, including font weight, font width and font slant.
@@ -2699,8 +2712,8 @@ void OH_Drawing_TypographyDestroyTextBox(OH_Drawing_TextBox*);
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_SetTextShadow(OH_Drawing_TextShadow* shadow, uint32_t color, OH_Drawing_Point* offset,
-    double blurRadius);
+void OH_Drawing_SetTextShadow(
+    OH_Drawing_TextShadow* shadow, uint32_t color, OH_Drawing_Point* offset, double blurRadius);
 
 #ifdef __cplusplus
 }

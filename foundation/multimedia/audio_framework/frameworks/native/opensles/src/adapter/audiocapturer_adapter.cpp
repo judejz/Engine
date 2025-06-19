@@ -24,9 +24,9 @@ using namespace OHOS::AudioStandard;
 
 namespace OHOS {
 namespace AudioStandard {
-AudioCapturerAdapter::AudioCapturerAdapter() { }
+AudioCapturerAdapter::AudioCapturerAdapter() {}
 
-AudioCapturerAdapter::~AudioCapturerAdapter() { }
+AudioCapturerAdapter::~AudioCapturerAdapter() {}
 
 AudioCapturerAdapter* AudioCapturerAdapter::GetInstance()
 {
@@ -34,7 +34,7 @@ AudioCapturerAdapter* AudioCapturerAdapter::GetInstance()
     return &audioCapturerAdapter_;
 }
 
-AudioCapturer *AudioCapturerAdapter::GetAudioCapturerById(SLuint32 id)
+AudioCapturer* AudioCapturerAdapter::GetAudioCapturerById(SLuint32 id)
 {
     AUDIO_INFO_LOG("AudioCapturerAdapter::GetAudioCapturerById: %{public}lu", id);
     return captureMap_.find(id)->second;
@@ -47,11 +47,11 @@ void AudioCapturerAdapter::EraseAudioCapturerById(SLuint32 id)
     callbackMap_.erase(id);
 }
 
-SLresult AudioCapturerAdapter::CreateAudioCapturerAdapter(SLuint32 id, SLDataSource *dataSource,
-    SLDataSink *dataSink, AudioStreamType streamType)
+SLresult AudioCapturerAdapter::CreateAudioCapturerAdapter(
+    SLuint32 id, SLDataSource* dataSource, SLDataSink* dataSink, AudioStreamType streamType)
 {
     AUDIO_INFO_LOG("AudioCapturerAdapter::CreateAudioCapturerAdapter");
-    SLDataFormat_PCM *pcmFormat = (SLDataFormat_PCM *)dataSink->pFormat;
+    SLDataFormat_PCM* pcmFormat = (SLDataFormat_PCM*)dataSink->pFormat;
     AudioCapturerParams capturerParams;
     ConvertPcmFormat(pcmFormat, &capturerParams);
     streamType = AudioStreamType::STREAM_MUSIC;
@@ -64,10 +64,10 @@ SLresult AudioCapturerAdapter::CreateAudioCapturerAdapter(SLuint32 id, SLDataSou
     capturerOptions.capturerInfo.capturerFlags = 0;
     string cachePath = "/data/storage/el2/base/cache";
     unique_ptr<AudioCapturer> capturerHolder = AudioCapturer::Create(capturerOptions, cachePath.c_str());
-    CHECK_AND_RETURN_RET_LOG(capturerHolder, SL_RESULT_RESOURCE_ERROR,
-        "CreateAudioCapturerAdapter fail, ID: %{public}lu", id);
+    CHECK_AND_RETURN_RET_LOG(
+        capturerHolder, SL_RESULT_RESOURCE_ERROR, "CreateAudioCapturerAdapter fail, ID: %{public}lu", id);
     capturerHolder->SetParams(capturerParams);
-    AudioCapturer *capturer = capturerHolder.release();
+    AudioCapturer* capturer = capturerHolder.release();
     AUDIO_INFO_LOG("CreateAudioCapturerAdapter ID: %{public}lu", id);
     capturer->SetCaptureMode(CAPTURE_MODE_CALLBACK);
     captureMap_.insert(make_pair(id, capturer));
@@ -77,9 +77,8 @@ SLresult AudioCapturerAdapter::CreateAudioCapturerAdapter(SLuint32 id, SLDataSou
 SLresult AudioCapturerAdapter::SetCaptureStateAdapter(SLuint32 id, SLuint32 state)
 {
     AUDIO_INFO_LOG("AudioCapturerAdapter::SetCaptureStateAdapter state: %{public}lu.", state);
-    AudioCapturer *audioCapturer = GetAudioCapturerById(id);
-    CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, SL_RESULT_RESOURCE_ERROR,
-        "invalid id.");
+    AudioCapturer* audioCapturer = GetAudioCapturerById(id);
+    CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, SL_RESULT_RESOURCE_ERROR, "invalid id.");
 
     SLresult slResult = SL_RESULT_SUCCESS;
     bool result = false;
@@ -108,11 +107,10 @@ SLresult AudioCapturerAdapter::SetCaptureStateAdapter(SLuint32 id, SLuint32 stat
     return slResult;
 }
 
-SLresult AudioCapturerAdapter::GetCaptureStateAdapter(SLuint32 id, SLuint32 *state)
+SLresult AudioCapturerAdapter::GetCaptureStateAdapter(SLuint32 id, SLuint32* state)
 {
-    AudioCapturer *audioCapturer = GetAudioCapturerById(id);
-    CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, SL_RESULT_RESOURCE_ERROR,
-        "invalid id.");
+    AudioCapturer* audioCapturer = GetAudioCapturerById(id);
+    CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, SL_RESULT_RESOURCE_ERROR, "invalid id.");
 
     CapturerState capturerState = audioCapturer->GetStatus();
     switch (capturerState) {
@@ -133,14 +131,13 @@ SLresult AudioCapturerAdapter::GetCaptureStateAdapter(SLuint32 id, SLuint32 *sta
     return SL_RESULT_SUCCESS;
 }
 
-SLresult AudioCapturerAdapter::EnqueueAdapter(SLuint32 id, const void *buffer, SLuint32 size)
+SLresult AudioCapturerAdapter::EnqueueAdapter(SLuint32 id, const void* buffer, SLuint32 size)
 {
-    AudioCapturer *audioCapturer = GetAudioCapturerById(id);
-    CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, SL_RESULT_RESOURCE_ERROR,
-        "invalid id.");
+    AudioCapturer* audioCapturer = GetAudioCapturerById(id);
+    CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, SL_RESULT_RESOURCE_ERROR, "invalid id.");
 
     BufferDesc bufDesc = {};
-    bufDesc.buffer = (uint8_t*) buffer;
+    bufDesc.buffer = (uint8_t*)buffer;
     bufDesc.bufLength = size;
     bufDesc.dataLength = size;
     AUDIO_INFO_LOG("bufferlength: %{public}zu", bufDesc.bufLength);
@@ -150,32 +147,29 @@ SLresult AudioCapturerAdapter::EnqueueAdapter(SLuint32 id, const void *buffer, S
 
 SLresult AudioCapturerAdapter::ClearAdapter(SLuint32 id)
 {
-    AudioCapturer *audioCapturer = GetAudioCapturerById(id);
-    CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, SL_RESULT_RESOURCE_ERROR,
-        "invalid id.");
+    AudioCapturer* audioCapturer = GetAudioCapturerById(id);
+    CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, SL_RESULT_RESOURCE_ERROR, "invalid id.");
 
     audioCapturer->Clear();
     return SL_RESULT_SUCCESS;
 }
 
-SLresult AudioCapturerAdapter::GetStateAdapter(SLuint32 id, SLOHBufferQueueState *state)
+SLresult AudioCapturerAdapter::GetStateAdapter(SLuint32 id, SLOHBufferQueueState* state)
 {
-    AudioCapturer *audioCapturer = GetAudioCapturerById(id);
-    CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, SL_RESULT_RESOURCE_ERROR,
-        "invalid id.");
+    AudioCapturer* audioCapturer = GetAudioCapturerById(id);
+    CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, SL_RESULT_RESOURCE_ERROR, "invalid id.");
 
-    BufferQueueState queueState = {0, 0};
+    BufferQueueState queueState = { 0, 0 };
     audioCapturer->GetBufQueueState(queueState);
     state->count = queueState.numBuffers;
     state->index = queueState.currentIndex;
     return SL_RESULT_SUCCESS;
 }
 
-SLresult AudioCapturerAdapter::GetBufferAdapter(SLuint32 id, SLuint8 **buffer, SLuint32 *size)
+SLresult AudioCapturerAdapter::GetBufferAdapter(SLuint32 id, SLuint8** buffer, SLuint32* size)
 {
-    AudioCapturer *audioCapturer = GetAudioCapturerById(id);
-    CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, SL_RESULT_RESOURCE_ERROR,
-        "invalid id.");
+    AudioCapturer* audioCapturer = GetAudioCapturerById(id);
+    CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, SL_RESULT_RESOURCE_ERROR, "invalid id.");
 
     BufferDesc bufferDesc = {};
     audioCapturer->GetBufferDesc(bufferDesc);
@@ -184,13 +178,12 @@ SLresult AudioCapturerAdapter::GetBufferAdapter(SLuint32 id, SLuint8 **buffer, S
     return SL_RESULT_SUCCESS;
 }
 
-SLresult AudioCapturerAdapter::RegisterCallbackAdapter(SLOHBufferQueueItf itf,
-    SlOHBufferQueueCallback callback, void *pContext)
+SLresult AudioCapturerAdapter::RegisterCallbackAdapter(
+    SLOHBufferQueueItf itf, SlOHBufferQueueCallback callback, void* pContext)
 {
-    IOHBufferQueue *thiz = (IOHBufferQueue *)itf;
-    AudioCapturer *audioCapturer = GetAudioCapturerById(thiz->mId);
-    CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, SL_RESULT_RESOURCE_ERROR,
-        "invalid id.");
+    IOHBufferQueue* thiz = (IOHBufferQueue*)itf;
+    AudioCapturer* audioCapturer = GetAudioCapturerById(thiz->mId);
+    CHECK_AND_RETURN_RET_LOG(audioCapturer != nullptr, SL_RESULT_RESOURCE_ERROR, "invalid id.");
 
     callbackPtr_ = make_shared<ReadOrWriteCallbackAdapter>(callback, itf, pContext);
     audioCapturer->SetCapturerReadCallback(static_pointer_cast<AudioCapturerReadCallback>(callbackPtr_));
@@ -198,7 +191,7 @@ SLresult AudioCapturerAdapter::RegisterCallbackAdapter(SLOHBufferQueueItf itf,
     return SL_RESULT_SUCCESS;
 }
 
-void AudioCapturerAdapter::ConvertPcmFormat(SLDataFormat_PCM *slFormat, AudioCapturerParams *capturerParams)
+void AudioCapturerAdapter::ConvertPcmFormat(SLDataFormat_PCM* slFormat, AudioCapturerParams* capturerParams)
 {
     AudioSampleFormat sampleFormat = SlToOhosSampelFormat(slFormat);
     AudioSamplingRate sampleRate = SlToOhosSamplingRate(slFormat);
@@ -209,7 +202,7 @@ void AudioCapturerAdapter::ConvertPcmFormat(SLDataFormat_PCM *slFormat, AudioCap
     capturerParams->audioEncoding = ENCODING_PCM;
 }
 
-AudioSampleFormat AudioCapturerAdapter::SlToOhosSampelFormat(SLDataFormat_PCM *pcmFormat)
+AudioSampleFormat AudioCapturerAdapter::SlToOhosSampelFormat(SLDataFormat_PCM* pcmFormat)
 {
     AudioSampleFormat sampleFormat;
     switch (pcmFormat->bitsPerSample) {
@@ -237,7 +230,7 @@ AudioSampleFormat AudioCapturerAdapter::SlToOhosSampelFormat(SLDataFormat_PCM *p
     return sampleFormat;
 }
 
-AudioSamplingRate AudioCapturerAdapter::SlToOhosSamplingRate(SLDataFormat_PCM *pcmFormat)
+AudioSamplingRate AudioCapturerAdapter::SlToOhosSamplingRate(SLDataFormat_PCM* pcmFormat)
 {
     AudioSamplingRate sampleRate;
     switch (pcmFormat->samplesPerSec) {
@@ -288,7 +281,7 @@ AudioSamplingRate AudioCapturerAdapter::SlToOhosSamplingRate(SLDataFormat_PCM *p
     return sampleRate;
 }
 
-AudioChannel AudioCapturerAdapter::SlToOhosChannel(SLDataFormat_PCM *pcmFormat)
+AudioChannel AudioCapturerAdapter::SlToOhosChannel(SLDataFormat_PCM* pcmFormat)
 {
     AudioChannel channelCount;
     switch (pcmFormat->numChannels) {
@@ -304,5 +297,5 @@ AudioChannel AudioCapturerAdapter::SlToOhosChannel(SLDataFormat_PCM *pcmFormat)
     }
     return channelCount;
 }
-}
-}
+} // namespace AudioStandard
+} // namespace OHOS

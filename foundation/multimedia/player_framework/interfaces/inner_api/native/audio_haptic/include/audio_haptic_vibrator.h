@@ -27,12 +27,12 @@ class AudioHapticVibrator {
 public:
     virtual ~AudioHapticVibrator() = default;
 
-    static std::shared_ptr<AudioHapticVibrator> CreateAudioHapticVibrator(AudioHapticPlayer &audioHapticPlayer);
+    static std::shared_ptr<AudioHapticVibrator> CreateAudioHapticVibrator(AudioHapticPlayer& audioHapticPlayer);
 
-    virtual int32_t PreLoad(const HapticSource &hapticSource, const AudioStandard::StreamUsage &streamUsage) = 0;
+    virtual int32_t PreLoad(const HapticSource& hapticSource, const AudioStandard::StreamUsage& streamUsage) = 0;
     virtual int32_t Release() = 0;
     virtual void ResetStopState() = 0;
-    virtual int32_t StartVibrate(const AudioLatencyMode &latencyMode) = 0;
+    virtual int32_t StartVibrate(const AudioLatencyMode& latencyMode) = 0;
     virtual int32_t SetHapticIntensity(float intensity) = 0;
     virtual int32_t StopVibrate() = 0;
     virtual int32_t GetDelayTime() = 0;
@@ -40,6 +40,6 @@ public:
 private:
     static std::mutex createVibratorMutex_;
 };
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS
 #endif // AUDIO_HAPTIC_VIBRATOR_H

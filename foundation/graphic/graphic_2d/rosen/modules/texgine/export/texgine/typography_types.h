@@ -77,7 +77,7 @@ enum class TextAlign {
     SCATTERED = 7, // scatter alignment.
 
     // trim part
-    TRIM = 0x8,    // when trim is enabled, whitespace is not considered.
+    TRIM = 0x8, // when trim is enabled, whitespace is not considered.
     STARTTRIM = START | TRIM,
     ENDTRIM = END | TRIM,
     LEFTTRIM = LEFT | TRIM,
@@ -86,13 +86,13 @@ enum class TextAlign {
     JUSTIFYTRIM = JUSTIFY | TRIM,
     SCATTEREDTRIM = SCATTERED | TRIM,
 };
-TextAlign operator |(TextAlign lhs, TextAlign rhs);
-TextAlign operator &(TextAlign lhs, TextAlign rhs);
-TextAlign operator ^(TextAlign lhs, TextAlign rhs);
-TextAlign operator ~(TextAlign lhs);
-void operator &=(TextAlign &lhs, const TextAlign &rhs);
-void operator |=(TextAlign &lhs, const TextAlign &rhs);
-void operator ^=(TextAlign &lhs, const TextAlign &rhs);
+TextAlign operator|(TextAlign lhs, TextAlign rhs);
+TextAlign operator&(TextAlign lhs, TextAlign rhs);
+TextAlign operator^(TextAlign lhs, TextAlign rhs);
+TextAlign operator~(TextAlign lhs);
+void operator&=(TextAlign& lhs, const TextAlign& rhs);
+void operator|=(TextAlign& lhs, const TextAlign& rhs);
+void operator^=(TextAlign& lhs, const TextAlign& rhs);
 
 /*
  * @brief TextBaseline is text baseline style.
@@ -113,14 +113,14 @@ enum class TextDecoration : int {
     LINE_THROUGH = 0x4,
     BASELINE = 0x8,
 };
-TextDecoration operator &(TextDecoration const &lhs, TextDecoration const &rhs);
-TextDecoration operator |(TextDecoration const &lhs, TextDecoration const &rhs);
-TextDecoration operator ^(TextDecoration const &lhs, TextDecoration const &rhs);
-TextDecoration operator +(TextDecoration const &lhs, TextDecoration const &rhs);
-void operator &=(TextDecoration &lhs, TextDecoration const &rhs);
-void operator |=(TextDecoration &lhs, TextDecoration const &rhs);
-void operator ^=(TextDecoration &lhs, TextDecoration const &rhs);
-void operator +=(TextDecoration &lhs, TextDecoration const &rhs);
+TextDecoration operator&(TextDecoration const& lhs, TextDecoration const& rhs);
+TextDecoration operator|(TextDecoration const& lhs, TextDecoration const& rhs);
+TextDecoration operator^(TextDecoration const& lhs, TextDecoration const& rhs);
+TextDecoration operator+(TextDecoration const& lhs, TextDecoration const& rhs);
+void operator&=(TextDecoration& lhs, TextDecoration const& rhs);
+void operator|=(TextDecoration& lhs, TextDecoration const& rhs);
+void operator^=(TextDecoration& lhs, TextDecoration const& rhs);
+void operator+=(TextDecoration& lhs, TextDecoration const& rhs);
 
 /*
  * @brief TextDecorationStyle is decoration line style.

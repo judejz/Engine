@@ -79,17 +79,18 @@ public:
         void ParsePattern(const RefPtr<ThemeStyle>& pattern, const RefPtr<ProgressTheme>& theme) const
         {
             Color defaultColor = Color::FromRGBO(18, 24, 31, 1.0);
-            theme->trackCachedColor_ = theme->trackSelectedColor_
-                .BlendOpacity(pattern->GetAttr<double>("fg_color_cached_alpha", 0.4)); // 0.4: Default Cached Alpha
+            theme->trackCachedColor_ = theme->trackSelectedColor_.BlendOpacity(
+                pattern->GetAttr<double>("fg_color_cached_alpha", 0.4)); // 0.4: Default Cached Alpha
             theme->progressColor_ = pattern->GetAttr<Color>("fg_progress_color", Color::RED);
             theme->loadingColor_ = pattern->GetAttr<Color>("fg_progress_color", Color::RED);
             theme->moonFrontColor_ = pattern->GetAttr<Color>("moon_progress_fg_color", Color::RED)
-                .BlendOpacity(pattern->GetAttr<double>("moon_progress_fg_color_alpha", 1.0));
-            theme->moonTrackBackgroundColor_ = pattern->GetAttr<Color>("moon_progress_bg_color", Color::RED)
-                .BlendOpacity(pattern->GetAttr<double>("moon_progress_bg_color_alpha", 1.0))
-                .BlendOpacity(pattern->GetAttr<double>("moon_progress_bg_color_alpha_ex", 1.0));
+                                         .BlendOpacity(pattern->GetAttr<double>("moon_progress_fg_color_alpha", 1.0));
+            theme->moonTrackBackgroundColor_ =
+                pattern->GetAttr<Color>("moon_progress_bg_color", Color::RED)
+                    .BlendOpacity(pattern->GetAttr<double>("moon_progress_bg_color_alpha", 1.0))
+                    .BlendOpacity(pattern->GetAttr<double>("moon_progress_bg_color_alpha_ex", 1.0));
             theme->borderColor_ = pattern->GetAttr<Color>("progress_border_color", Color::RED)
-                .BlendOpacity(pattern->GetAttr<double>("progress_border_color_alpha", 1.0));
+                                      .BlendOpacity(pattern->GetAttr<double>("progress_border_color_alpha", 1.0));
             theme->maskColor_ = pattern->GetAttr<Color>("progress_mask_color", Color::RED);
             theme->borderWidth_ = pattern->GetAttr<Dimension>("progress_border_width", 1.0_vp);
             theme->fontScalePadding_ = pattern->GetAttr<Dimension>("progress_aging_padding_height", 8.0_vp);
@@ -102,13 +103,12 @@ public:
             theme->progressDisable_ = pattern->GetAttr<double>("progress_disabled_alpha", 1.0);
             theme->clickEffect_ = pattern->GetAttr<Color>("progress_click_effect", Color::RED);
             theme->capsuleBgColor_ = pattern->GetAttr<Color>("capsule_progress_bg_color", Color::RED)
-                .BlendOpacity(pattern->GetAttr<double>("capsule_progress_bg_alpha", 1.0));
+                                         .BlendOpacity(pattern->GetAttr<double>("capsule_progress_bg_alpha", 1.0));
             theme->ringProgressEndSideColor_ =
                 pattern->GetAttr<Color>("ring_progress_fg_color_end", theme->trackSelectedColor_);
             theme->ringProgressBeginSideColor_ =
                 pattern->GetAttr<Color>("ring_progress_fg_color_begin", theme->trackSelectedColor_);
-            theme->ringProgressBackgroundColor_ =
-                pattern->GetAttr<Color>("ring_progress_bg_color", Color::GRAY);
+            theme->ringProgressBackgroundColor_ = pattern->GetAttr<Color>("ring_progress_bg_color", Color::GRAY);
 
             if (Container::LessThanAPIVersion(PlatformVersion::VERSION_TEN)) {
                 theme->capsuleBgColor_ = theme->trackBgColor_;
@@ -118,8 +118,7 @@ public:
                 theme->ringProgressEndSideColor_ = theme->trackSelectedColor_;
             } else if (Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
                 theme->capsuleSelectColor_ =
-                    pattern->GetAttr<Color>("progress_select_color", Color::RED).BlendOpacity(
-                        theme->selectColorAlpha_);
+                    pattern->GetAttr<Color>("progress_select_color", Color::RED).BlendOpacity(theme->selectColorAlpha_);
                 theme->borderColor_ = theme->capsuleSelectColor_;
                 theme->ringProgressBackgroundColor_ =
                     theme->trackBgColor_.ChangeOpacity(0.03); // 0.03: Default RingBackground Opacity
@@ -305,12 +304,12 @@ public:
     {
         return fontScale_;
     }
-    
+
     const Dimension& GetfontScalePadding() const
     {
         return fontScalePadding_;
     }
-    
+
     const Color& GetCapsuleBgColor() const
     {
         return capsuleBgColor_;

@@ -117,19 +117,19 @@ HWTEST_F(NavigationModelTestNg, UpdateOldBarItems001, TestSize.Level1)
     ASSERT_NE(navBarNode, nullptr);
     EXPECT_FALSE(navBarNode->GetPrevToolBarIsCustom().value_or(false));
     // Create four old BarItemNodes with different attributes
-    auto oldBar1 = BarItemNode::GetOrCreateBarItemNode(
-            V2::BAR_ITEM_ETS_TAG, 101, []() { return AceType::MakeRefPtr<Pattern>(); });
-    auto oldBar2 = BarItemNode::GetOrCreateBarItemNode(
-            V2::BAR_ITEM_ETS_TAG, 102, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto oldBar1 =
+        BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, 101, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto oldBar2 =
+        BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, 102, []() { return AceType::MakeRefPtr<Pattern>(); });
     oldBar2->text_ = FrameNode::CreateFrameNode("text", 201, AceType::MakeRefPtr<TextPattern>());
     oldBar2->icon_ = FrameNode::CreateFrameNode("image", 301, AceType::MakeRefPtr<ImagePattern>());
-    auto oldBar3 = BarItemNode::GetOrCreateBarItemNode(
-            V2::BAR_ITEM_ETS_TAG, 103, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto oldBar3 =
+        BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, 103, []() { return AceType::MakeRefPtr<Pattern>(); });
     // Make frameNode_ not NULL or crash will happen in Pattern::OnModifyDone
     ASSERT_NE(oldBar3->pattern_, nullptr);
     oldBar3->pattern_->frameNode_ = oldBar3;
-    auto oldBar4 = BarItemNode::GetOrCreateBarItemNode(
-            V2::BAR_ITEM_ETS_TAG, 104, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto oldBar4 =
+        BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, 104, []() { return AceType::MakeRefPtr<Pattern>(); });
     oldBar4->text_ = FrameNode::CreateFrameNode("text", 202, AceType::MakeRefPtr<TextPattern>());
     oldBar4->icon_ = FrameNode::CreateFrameNode("image", 302, AceType::MakeRefPtr<ImagePattern>());
     auto preToolBarNode = navBarNode->GetPreToolBarNode();
@@ -167,8 +167,8 @@ HWTEST_F(NavigationModelTestNg, UpdateOldBarItems002, TestSize.Level1)
     ASSERT_NE(navBarNode, nullptr);
     EXPECT_FALSE(navBarNode->GetPrevToolBarIsCustom().value_or(false));
     // Create an old BarItemNode with different attributes
-    auto oldBar1 = BarItemNode::GetOrCreateBarItemNode(
-            V2::BAR_ITEM_ETS_TAG, 101, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto oldBar1 =
+        BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, 101, []() { return AceType::MakeRefPtr<Pattern>(); });
     auto preToolBarNode = navBarNode->GetPreToolBarNode();
     ASSERT_NE(preToolBarNode, nullptr);
     preToolBarNode->children_.emplace_back(oldBar1);
@@ -180,10 +180,10 @@ HWTEST_F(NavigationModelTestNg, UpdateOldBarItems002, TestSize.Level1)
     navigationModel.SetToolBarItems(std::move(toolBarItems));
 
     // Make newChildrenSize 2 and prevChildrenSize 3
-    auto oldBar2 = BarItemNode::GetOrCreateBarItemNode(
-            V2::BAR_ITEM_ETS_TAG, 102, []() { return AceType::MakeRefPtr<Pattern>(); });
-    auto oldBar3 = BarItemNode::GetOrCreateBarItemNode(
-            V2::BAR_ITEM_ETS_TAG, 103, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto oldBar2 =
+        BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, 102, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto oldBar3 =
+        BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, 103, []() { return AceType::MakeRefPtr<Pattern>(); });
     preToolBarNode->children_.emplace_back(oldBar2);
     preToolBarNode->children_.emplace_back(oldBar3);
     navigationModel.SetToolBarItems(std::move(toolBarItems));
@@ -970,9 +970,7 @@ HWTEST_F(NavigationModelTestNg, SetNavigationStack001, TestSize.Level1)
     EXPECT_NE(pattern->GetNavigationStack(), nullptr);
     navigationModel.SetNavigationStack(navigationStack);
 
-    auto stackCreator = []() -> RefPtr<MockNavigationStack> {
-        return AceType::MakeRefPtr<MockNavigationStack>();
-    };
+    auto stackCreator = []() -> RefPtr<MockNavigationStack> { return AceType::MakeRefPtr<MockNavigationStack>(); };
     auto stackUpdater = [](RefPtr<NG::NavigationStack> stack) {
         auto mockStack = AceType::DynamicCast<MockNavigationStack>(stack);
         ASSERT_NE(mockStack, nullptr);
@@ -1043,9 +1041,7 @@ HWTEST_F(NavigationModelTestNg, NavigationLoadPage001, TestSize.Level1)
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     auto navigationNode = AceType::DynamicCast<NavigationGroupNode>(frameNode);
     ASSERT_NE(navigationNode, nullptr);
-    auto stackCreator = []() -> RefPtr<MockNavigationStack> {
-        return AceType::MakeRefPtr<MockNavigationStack>();
-    };
+    auto stackCreator = []() -> RefPtr<MockNavigationStack> { return AceType::MakeRefPtr<MockNavigationStack>(); };
     auto stackUpdater = [&navigationModel](RefPtr<NG::NavigationStack> stack) {
         navigationModel.SetNavigationStackProvided(false);
         auto mockStack = AceType::DynamicCast<MockNavigationStack>(stack);
@@ -1098,9 +1094,7 @@ HWTEST_F(NavigationModelTestNg, NavigationLoadPage002, TestSize.Level1)
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     auto navigationNode = AceType::DynamicCast<NavigationGroupNode>(frameNode);
     ASSERT_NE(navigationNode, nullptr);
-    auto stackCreator = []() -> RefPtr<MockNavigationStack> {
-        return AceType::MakeRefPtr<MockNavigationStack>();
-    };
+    auto stackCreator = []() -> RefPtr<MockNavigationStack> { return AceType::MakeRefPtr<MockNavigationStack>(); };
     auto stackUpdater = [&navigationModel](RefPtr<NG::NavigationStack> stack) {
         navigationModel.SetNavigationStackProvided(false);
         auto mockStack = AceType::DynamicCast<MockNavigationStack>(stack);
@@ -1143,9 +1137,7 @@ HWTEST_F(NavigationModelTestNg, NavigationLoadPage003, TestSize.Level1)
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     auto navigationNode = AceType::DynamicCast<NavigationGroupNode>(frameNode);
     ASSERT_NE(navigationNode, nullptr);
-    auto stackCreator = []() -> RefPtr<MockNavigationStack> {
-        return AceType::MakeRefPtr<MockNavigationStack>();
-    };
+    auto stackCreator = []() -> RefPtr<MockNavigationStack> { return AceType::MakeRefPtr<MockNavigationStack>(); };
     auto stackUpdater = [&navigationModel](RefPtr<NG::NavigationStack> stack) {
         navigationModel.SetNavigationStackProvided(false);
         auto mockStack = AceType::DynamicCast<MockNavigationStack>(stack);
@@ -1191,9 +1183,7 @@ HWTEST_F(NavigationModelTestNg, NavigationLoadPage004, TestSize.Level1)
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     auto navigationNode = AceType::DynamicCast<NavigationGroupNode>(frameNode);
     ASSERT_NE(navigationNode, nullptr);
-    auto stackCreator = []() -> RefPtr<MockNavigationStack> {
-        return AceType::MakeRefPtr<MockNavigationStack>();
-    };
+    auto stackCreator = []() -> RefPtr<MockNavigationStack> { return AceType::MakeRefPtr<MockNavigationStack>(); };
     auto stackUpdater = [&navigationModel](RefPtr<NG::NavigationStack> stack) {
         navigationModel.SetNavigationStackProvided(false);
         auto mockStack = AceType::DynamicCast<MockNavigationStack>(stack);
@@ -1238,9 +1228,7 @@ HWTEST_F(NavigationModelTestNg, NavigationManager001, TestSize.Level1)
     auto navigationNode = AceType::DynamicCast<NavigationGroupNode>(frameNode);
     ASSERT_NE(navigationNode, nullptr);
 
-    auto stackCreator = []() -> RefPtr<MockNavigationStack> {
-        return AceType::MakeRefPtr<MockNavigationStack>();
-    };
+    auto stackCreator = []() -> RefPtr<MockNavigationStack> { return AceType::MakeRefPtr<MockNavigationStack>(); };
     auto stackUpdater = [&navigationModel](RefPtr<NG::NavigationStack> stack) {
         navigationModel.SetNavigationStackProvided(false);
         auto mockStack = AceType::DynamicCast<MockNavigationStack>(stack);
@@ -1331,8 +1319,8 @@ HWTEST_F(NavigationModelTestNg, UpdateNavDestinationVisibility002, TestSize.Leve
     EXPECT_NE(navDestinationNode->GetEventHub<NavDestinationEventHub>(), nullptr);
     EXPECT_EQ(index, static_cast<int32_t>(destinationSize) - 1);
     EXPECT_TRUE(CheckNeedMeasure(navDestinationNode->GetLayoutProperty()->GetPropertyChangeFlag()));
-    bool ret = navigationNode->UpdateNavDestinationVisibility(
-        navDestinationNode, nullptr, index, destinationSize, nullptr);
+    bool ret =
+        navigationNode->UpdateNavDestinationVisibility(navDestinationNode, nullptr, index, destinationSize, nullptr);
     EXPECT_TRUE(ret);
 }
 
@@ -1365,8 +1353,8 @@ HWTEST_F(NavigationModelTestNg, UpdateNavDestinationVisibility003, TestSize.Leve
     EXPECT_FALSE(CheckNeedMeasure(navDestinationNode->GetLayoutProperty()->GetPropertyChangeFlag()));
     auto navigationLayoutProperty = navigationNode->GetLayoutProperty<NavigationLayoutProperty>();
     EXPECT_FALSE(NavigationLayoutAlgorithm::IsAutoHeight(navigationLayoutProperty));
-    bool ret = navigationNode->UpdateNavDestinationVisibility(
-        navDestinationNode, nullptr, index, destinationSize, nullptr);
+    bool ret =
+        navigationNode->UpdateNavDestinationVisibility(navDestinationNode, nullptr, index, destinationSize, nullptr);
     EXPECT_FALSE(ret);
 }
 
@@ -1406,8 +1394,8 @@ HWTEST_F(NavigationModelTestNg, UpdateNavDestinationVisibility004, TestSize.Leve
     EXPECT_EQ(index, static_cast<int32_t>(destinationSize) - 1);
     EXPECT_FALSE(CheckNeedMeasure(navDestinationNode->GetLayoutProperty()->GetPropertyChangeFlag()));
     EXPECT_TRUE(NavigationLayoutAlgorithm::IsAutoHeight(navigationLayoutProperty));
-    bool ret = navigationNode->UpdateNavDestinationVisibility(
-        navDestinationNode, nullptr, index, destinationSize, nullptr);
+    bool ret =
+        navigationNode->UpdateNavDestinationVisibility(navDestinationNode, nullptr, index, destinationSize, nullptr);
     EXPECT_TRUE(ret);
 }
 
@@ -1441,8 +1429,8 @@ HWTEST_F(NavigationModelTestNg, UpdateNavDestinationVisibility005, TestSize.Leve
     EXPECT_NE(index, static_cast<int32_t>(destinationSize) - 1);
     EXPECT_TRUE(index < navigationNode->lastStandardIndex_);
     EXPECT_TRUE(navDestinationNode->IsOnAnimation());
-    bool ret = navigationNode->UpdateNavDestinationVisibility(
-        navDestinationNode, nullptr, index, destinationSize, nullptr);
+    bool ret =
+        navigationNode->UpdateNavDestinationVisibility(navDestinationNode, nullptr, index, destinationSize, nullptr);
     EXPECT_FALSE(ret);
 }
 

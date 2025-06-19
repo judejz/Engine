@@ -69,24 +69,23 @@ private:
     void InitEGL();
     void Draw();
     void DrawSurface();
-    void Sync(int64_t, void *data);
+    void Sync(int64_t, void* data);
     void CreatePhysicalScreen();
-    void DoPrepareCompleted(sptr<Surface> surface, const struct PrepareCompleteParam &param);
+    void DoPrepareCompleted(sptr<Surface> surface, const struct PrepareCompleteParam& param);
     void OnBufferAvailable() override;
     SurfaceError ProduceBackGroundBuffer(uint32_t width, uint32_t height);
     SurfaceError ProduceDrawingBuffer(uint32_t width, uint32_t height);
-    bool FillDrawingLayer(std::shared_ptr<HdiLayerInfo> &showLayer, uint32_t index,
-                          uint32_t zorder, GraphicIRect &dstRect);
-    bool FillBackGroundLayer(std::shared_ptr<HdiLayerInfo> &showLayer, uint32_t zorder, GraphicIRect &dstRect);
-    bool DrawBackgroundLayer(std::shared_ptr<HdiLayerInfo> &layer);
-    bool DrawDrawingLayer(std::shared_ptr<HdiLayerInfo> &layer);
+    bool FillDrawingLayer(
+        std::shared_ptr<HdiLayerInfo>& showLayer, uint32_t index, uint32_t zorder, GraphicIRect& dstRect);
+    bool FillBackGroundLayer(std::shared_ptr<HdiLayerInfo>& showLayer, uint32_t zorder, GraphicIRect& dstRect);
+    bool DrawBackgroundLayer(std::shared_ptr<HdiLayerInfo>& layer);
+    bool DrawDrawingLayer(std::shared_ptr<HdiLayerInfo>& layer);
     void CreateBackGroundSurface();
     void CreateDrawingSurface();
-    void OnHotPlugEvent(const std::shared_ptr<HdiOutput> &output, bool connected);
+    void OnHotPlugEvent(const std::shared_ptr<HdiOutput>& output, bool connected);
 
-    static void OnScreenPlug(std::shared_ptr<HdiOutput> &output, bool connected, void* data);
-    static void OnPrepareCompleted(
-        sptr<Surface> &surface, const struct PrepareCompleteParam &param, void* data);
+    static void OnScreenPlug(std::shared_ptr<HdiOutput>& output, bool connected, void* data);
+    static void OnPrepareCompleted(sptr<Surface>& surface, const struct PrepareCompleteParam& param, void* data);
 };
 } // namespace Rosen
 } // namespace OHOS

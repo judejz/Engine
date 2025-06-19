@@ -25,29 +25,30 @@ public:
     SqliteLogTableManager() = default;
     virtual ~SqliteLogTableManager() = default;
 
-    virtual std::string CalcPrimaryKeyHash(const std::string &references, const TableInfo &table,
-        const std::string &identity) = 0;
+    virtual std::string CalcPrimaryKeyHash(
+        const std::string& references, const TableInfo& table, const std::string& identity) = 0;
 
     // The parameter "identity" is a hash string that identifies a device
-    int AddRelationalLogTableTrigger(sqlite3 *db, const TableInfo &table, const std::string &identity);
+    int AddRelationalLogTableTrigger(sqlite3* db, const TableInfo& table, const std::string& identity);
 
-    int CreateRelationalLogTable(sqlite3 *db, const TableInfo &table);
+    int CreateRelationalLogTable(sqlite3* db, const TableInfo& table);
 
-    static int CreateKvSyncLogTable(sqlite3 *db);
+    static int CreateKvSyncLogTable(sqlite3* db);
+
 protected:
-    virtual void GetIndexSql(const TableInfo &table, std::vector<std::string> &schema);
-    std::string GetLogTableName(const TableInfo &table) const;
+    virtual void GetIndexSql(const TableInfo& table, std::vector<std::string>& schema);
+    std::string GetLogTableName(const TableInfo& table) const;
 
 private:
-    virtual std::string GetInsertTrigger(const TableInfo &table, const std::string &identity) = 0;
-    virtual std::string GetUpdateTrigger(const TableInfo &table, const std::string &identity) = 0;
-    virtual std::string GetDeleteTrigger(const TableInfo &table, const std::string &identity) = 0;
-    virtual std::vector<std::string> GetDropTriggers(const TableInfo &table) = 0;
+    virtual std::string GetInsertTrigger(const TableInfo& table, const std::string& identity) = 0;
+    virtual std::string GetUpdateTrigger(const TableInfo& table, const std::string& identity) = 0;
+    virtual std::string GetDeleteTrigger(const TableInfo& table, const std::string& identity) = 0;
+    virtual std::vector<std::string> GetDropTriggers(const TableInfo& table) = 0;
 
-    virtual std::string GetPrimaryKeySql(const TableInfo &table) = 0;
+    virtual std::string GetPrimaryKeySql(const TableInfo& table) = 0;
 
-    static int UpgradeKvSyncLogTable(const std::string &tableName, sqlite3 *db);
-    static int CreateKvCloudFlagIndex(const std::string &tableName, sqlite3 *db);
+    static int UpgradeKvSyncLogTable(const std::string& tableName, sqlite3* db);
+    static int CreateKvCloudFlagIndex(const std::string& tableName, sqlite3* db);
 };
-}
+} // namespace DistributedDB
 #endif // SQLITE_LOG_TABLE_MANAGER_H

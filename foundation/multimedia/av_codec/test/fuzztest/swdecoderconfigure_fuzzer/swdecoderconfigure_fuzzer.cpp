@@ -24,14 +24,14 @@ using namespace OHOS::Media;
 #define FUZZ_PROJECT_NAME "swdecoderconfigure_fuzzer"
 
 namespace OHOS {
-bool SwdecoderConfigureFuzzTest(const uint8_t *data, size_t size)
+bool SwdecoderConfigureFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int32_t)) {
         return false;
     }
     bool result = false;
-    int32_t data_ = *reinterpret_cast<const int32_t *>(data);
-    VDecFuzzSample *vDecSample = new VDecFuzzSample();
+    int32_t data_ = *reinterpret_cast<const int32_t*>(data);
+    VDecFuzzSample* vDecSample = new VDecFuzzSample();
     vDecSample->inpDir = "/data/test/media/1280_720_30_10Mb.h264";
     vDecSample->defaultWidth = data_;
     vDecSample->defaultHeight = data_;
@@ -50,7 +50,7 @@ bool SwdecoderConfigureFuzzTest(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::SwdecoderConfigureFuzzTest(data, size);

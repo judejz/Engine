@@ -37,10 +37,14 @@ public:
     void Destroy() override {};
     void RenderFrame() override {};
     SkCanvas* AcquireSkCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
-    Drawing::Canvas* AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame) override {return nullptr;}
+    Drawing::Canvas* AcquireDrCanvas(std::unique_ptr<SurfaceFrame>& frame) override
+    {
+        return nullptr;
+    }
+
 protected:
     std::shared_ptr<SkCanvas> skCanvas_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

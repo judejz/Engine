@@ -127,9 +127,7 @@ void CanvasPattern::SetAntiAlias(bool isEnabled)
 {
     CHECK_NULL_VOID(paintMethod_);
 #ifndef USE_FAST_TASKPOOL
-    auto task = [isEnabled](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetAntiAlias(isEnabled);
-    };
+    auto task = [isEnabled](CanvasPaintMethod& paintMethod) { paintMethod.SetAntiAlias(isEnabled); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetAntiAliasOp>(isEnabled);
@@ -139,9 +137,7 @@ void CanvasPattern::SetAntiAlias(bool isEnabled)
 void CanvasPattern::FillRect(const Rect& rect)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [rect](CanvasPaintMethod& paintMethod) {
-        paintMethod.FillRect(rect);
-    };
+    auto task = [rect](CanvasPaintMethod& paintMethod) { paintMethod.FillRect(rect); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<FillRectOp>(rect);
@@ -151,9 +147,7 @@ void CanvasPattern::FillRect(const Rect& rect)
 void CanvasPattern::StrokeRect(const Rect& rect)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [rect](CanvasPaintMethod& paintMethod) {
-        paintMethod.StrokeRect(rect);
-    };
+    auto task = [rect](CanvasPaintMethod& paintMethod) { paintMethod.StrokeRect(rect); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<StrokeRectOp>(rect);
@@ -163,9 +157,7 @@ void CanvasPattern::StrokeRect(const Rect& rect)
 void CanvasPattern::ClearRect(const Rect& rect)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [rect](CanvasPaintMethod& paintMethod) {
-        paintMethod.ClearRect(rect);
-    };
+    auto task = [rect](CanvasPaintMethod& paintMethod) { paintMethod.ClearRect(rect); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<ClearRectOp>(rect);
@@ -175,9 +167,7 @@ void CanvasPattern::ClearRect(const Rect& rect)
 void CanvasPattern::Fill()
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [](CanvasPaintMethod& paintMethod) {
-        paintMethod.Fill();
-    };
+    auto task = [](CanvasPaintMethod& paintMethod) { paintMethod.Fill(); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<FillOp>();
@@ -187,9 +177,7 @@ void CanvasPattern::Fill()
 void CanvasPattern::Fill(const RefPtr<CanvasPath2D>& path)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [path](CanvasPaintMethod& paintMethod) {
-        paintMethod.Fill(path);
-    };
+    auto task = [path](CanvasPaintMethod& paintMethod) { paintMethod.Fill(path); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<Fill2DOp>(path);
@@ -199,9 +187,7 @@ void CanvasPattern::Fill(const RefPtr<CanvasPath2D>& path)
 void CanvasPattern::Stroke()
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [](CanvasPaintMethod& paintMethod) {
-        paintMethod.Stroke();
-    };
+    auto task = [](CanvasPaintMethod& paintMethod) { paintMethod.Stroke(); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<StrokeOp>();
@@ -211,9 +197,7 @@ void CanvasPattern::Stroke()
 void CanvasPattern::Stroke(const RefPtr<CanvasPath2D>& path)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [path](CanvasPaintMethod& paintMethod) {
-        paintMethod.Stroke(path);
-    };
+    auto task = [path](CanvasPaintMethod& paintMethod) { paintMethod.Stroke(path); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<Stroke2DOp>(path);
@@ -223,9 +207,7 @@ void CanvasPattern::Stroke(const RefPtr<CanvasPath2D>& path)
 void CanvasPattern::Clip()
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [](CanvasPaintMethod& paintMethod) {
-        paintMethod.Clip();
-    };
+    auto task = [](CanvasPaintMethod& paintMethod) { paintMethod.Clip(); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<ClipOp>();
@@ -235,9 +217,7 @@ void CanvasPattern::Clip()
 void CanvasPattern::Clip(const RefPtr<CanvasPath2D>& path)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [path](CanvasPaintMethod& paintMethod) {
-        paintMethod.Clip(path);
-    };
+    auto task = [path](CanvasPaintMethod& paintMethod) { paintMethod.Clip(path); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<Clip2DOp>(path);
@@ -247,9 +227,7 @@ void CanvasPattern::Clip(const RefPtr<CanvasPath2D>& path)
 void CanvasPattern::BeginPath()
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [](CanvasPaintMethod& paintMethod) {
-        paintMethod.BeginPath();
-    };
+    auto task = [](CanvasPaintMethod& paintMethod) { paintMethod.BeginPath(); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<BeginPathOp>();
@@ -259,9 +237,7 @@ void CanvasPattern::BeginPath()
 void CanvasPattern::ClosePath()
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [](CanvasPaintMethod& paintMethod) {
-        paintMethod.ClosePath();
-    };
+    auto task = [](CanvasPaintMethod& paintMethod) { paintMethod.ClosePath(); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<ClosePathOp>();
@@ -271,9 +247,7 @@ void CanvasPattern::ClosePath()
 void CanvasPattern::MoveTo(double x, double y)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [x, y](CanvasPaintMethod& paintMethod) {
-        paintMethod.MoveTo(x, y);
-    };
+    auto task = [x, y](CanvasPaintMethod& paintMethod) { paintMethod.MoveTo(x, y); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<MoveToOp>(x, y);
@@ -283,9 +257,7 @@ void CanvasPattern::MoveTo(double x, double y)
 void CanvasPattern::LineTo(double x, double y)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [x, y](CanvasPaintMethod& paintMethod) {
-        paintMethod.LineTo(x, y);
-    };
+    auto task = [x, y](CanvasPaintMethod& paintMethod) { paintMethod.LineTo(x, y); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<LineToOp>(x, y);
@@ -295,9 +267,7 @@ void CanvasPattern::LineTo(double x, double y)
 void CanvasPattern::Arc(const ArcParam& param)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [param](CanvasPaintMethod& paintMethod) {
-        paintMethod.Arc(param);
-    };
+    auto task = [param](CanvasPaintMethod& paintMethod) { paintMethod.Arc(param); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<ArcOp>(param);
@@ -307,9 +277,7 @@ void CanvasPattern::Arc(const ArcParam& param)
 void CanvasPattern::ArcTo(const ArcToParam& param)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [param](CanvasPaintMethod& paintMethod) {
-        paintMethod.ArcTo(param);
-    };
+    auto task = [param](CanvasPaintMethod& paintMethod) { paintMethod.ArcTo(param); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<ArcToOp>(param);
@@ -319,9 +287,7 @@ void CanvasPattern::ArcTo(const ArcToParam& param)
 void CanvasPattern::AddRect(const Rect& rect)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [rect](CanvasPaintMethod& paintMethod) {
-        paintMethod.AddRect(rect);
-    };
+    auto task = [rect](CanvasPaintMethod& paintMethod) { paintMethod.AddRect(rect); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<AddRectOp>(rect);
@@ -331,9 +297,7 @@ void CanvasPattern::AddRect(const Rect& rect)
 void CanvasPattern::Ellipse(const EllipseParam& param)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [param](CanvasPaintMethod& paintMethod) {
-        paintMethod.Ellipse(param);
-    };
+    auto task = [param](CanvasPaintMethod& paintMethod) { paintMethod.Ellipse(param); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<EllipseOp>(param);
@@ -343,9 +307,7 @@ void CanvasPattern::Ellipse(const EllipseParam& param)
 void CanvasPattern::BezierCurveTo(const BezierCurveParam& param)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [param](CanvasPaintMethod& paintMethod) {
-        paintMethod.BezierCurveTo(param);
-    };
+    auto task = [param](CanvasPaintMethod& paintMethod) { paintMethod.BezierCurveTo(param); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<BezierCurveToOp>(param);
@@ -355,9 +317,7 @@ void CanvasPattern::BezierCurveTo(const BezierCurveParam& param)
 void CanvasPattern::QuadraticCurveTo(const QuadraticCurveParam& param)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [param](CanvasPaintMethod& paintMethod) {
-        paintMethod.QuadraticCurveTo(param);
-    };
+    auto task = [param](CanvasPaintMethod& paintMethod) { paintMethod.QuadraticCurveTo(param); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<QuadraticCurveToOp>(param);
@@ -367,9 +327,7 @@ void CanvasPattern::QuadraticCurveTo(const QuadraticCurveParam& param)
 void CanvasPattern::FillText(const std::string& text, double x, double y, std::optional<double> maxWidth)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [text, x, y, maxWidth](CanvasPaintMethod& paintMethod) {
-        paintMethod.FillText(text, x, y, maxWidth);
-    };
+    auto task = [text, x, y, maxWidth](CanvasPaintMethod& paintMethod) { paintMethod.FillText(text, x, y, maxWidth); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<FillTextOp>(text, x, y, maxWidth);
@@ -379,9 +337,8 @@ void CanvasPattern::FillText(const std::string& text, double x, double y, std::o
 void CanvasPattern::StrokeText(const std::string& text, double x, double y, std::optional<double> maxWidth)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [text, x, y, maxWidth](CanvasPaintMethod& paintMethod) {
-        paintMethod.StrokeText(text, x, y, maxWidth);
-    };
+    auto task = [text, x, y, maxWidth](
+                    CanvasPaintMethod& paintMethod) { paintMethod.StrokeText(text, x, y, maxWidth); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<StrokeTextOp>(text, x, y, maxWidth);
@@ -396,22 +353,18 @@ TextMetrics CanvasPattern::MeasureTextMetrics(const std::string& text, const Pai
 void CanvasPattern::DrawImage(const Ace::CanvasImage& image, double width, double height)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [image, width, height](CanvasPaintMethod& paintMethod) {
-        paintMethod.DrawImage(image, width, height);
-    };
+    auto task = [image, width, height](CanvasPaintMethod& paintMethod) { paintMethod.DrawImage(image, width, height); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<DrawImageOp>(image, width, height);
 #endif
 }
 
-void CanvasPattern::DrawSvgImage(
-    RefPtr<SvgDomBase> svgDom, const Ace::CanvasImage& image, const ImageFit& imageFit)
+void CanvasPattern::DrawSvgImage(RefPtr<SvgDomBase> svgDom, const Ace::CanvasImage& image, const ImageFit& imageFit)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [svgDom, image, imageFit](CanvasPaintMethod& paintMethod) {
-        paintMethod.DrawSvgImage(svgDom, image, imageFit);
-    };
+    auto task = [svgDom, image, imageFit](
+                    CanvasPaintMethod& paintMethod) { paintMethod.DrawSvgImage(svgDom, image, imageFit); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<DrawSvgImageOp>(svgDom, image, imageFit);
@@ -421,9 +374,7 @@ void CanvasPattern::DrawSvgImage(
 void CanvasPattern::DrawPixelMap(RefPtr<PixelMap> pixelMap, const Ace::CanvasImage& image)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [pixelMap, image](CanvasPaintMethod& paintMethod) {
-        paintMethod.DrawPixelMap(pixelMap, image);
-    };
+    auto task = [pixelMap, image](CanvasPaintMethod& paintMethod) { paintMethod.DrawPixelMap(pixelMap, image); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<DrawPixelMapOp>(pixelMap, image);
@@ -453,9 +404,7 @@ void CanvasPattern::GetImageData(const std::shared_ptr<Ace::ImageData>& imageDat
 void CanvasPattern::PutImageData(const Ace::ImageData& imageData)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [imageData](CanvasPaintMethod& paintMethod) {
-        paintMethod.PutImageData(imageData);
-    };
+    auto task = [imageData](CanvasPaintMethod& paintMethod) { paintMethod.PutImageData(imageData); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<PutImageDataOp>(imageData);
@@ -466,9 +415,7 @@ void CanvasPattern::PutImageData(const Ace::ImageData& imageData)
 void CanvasPattern::TransferFromImageBitmap(const RefPtr<PixelMap>& pixelMap)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [pixelMap](CanvasPaintMethod& paintMethod) {
-        paintMethod.TransferFromImageBitmap(pixelMap);
-    };
+    auto task = [pixelMap](CanvasPaintMethod& paintMethod) { paintMethod.TransferFromImageBitmap(pixelMap); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<TransferFromImageBitmapOp>(pixelMap);
@@ -479,9 +426,7 @@ void CanvasPattern::TransferFromImageBitmap(const Ace::ImageData& imageData)
 {
 #ifndef ACE_UNITTEST
 #ifndef USE_FAST_TASKPOOL
-    auto task = [imageData](CanvasPaintMethod& paintMethod) {
-        paintMethod.PutImageData(imageData);
-    };
+    auto task = [imageData](CanvasPaintMethod& paintMethod) { paintMethod.PutImageData(imageData); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<PutImageDataOp>(imageData);
@@ -498,9 +443,7 @@ void CanvasPattern::CloseImageBitmap(const std::string& src)
 void CanvasPattern::UpdateGlobalAlpha(double alpha)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [alpha](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetAlpha(alpha);
-    };
+    auto task = [alpha](CanvasPaintMethod& paintMethod) { paintMethod.SetAlpha(alpha); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetAlphaOp>(alpha);
@@ -510,9 +453,7 @@ void CanvasPattern::UpdateGlobalAlpha(double alpha)
 void CanvasPattern::UpdateCompositeOperation(CompositeOperation type)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [type](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetCompositeType(type);
-    };
+    auto task = [type](CanvasPaintMethod& paintMethod) { paintMethod.SetCompositeType(type); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetCompositeTypeOp>(type);
@@ -522,9 +463,7 @@ void CanvasPattern::UpdateCompositeOperation(CompositeOperation type)
 void CanvasPattern::UpdateSmoothingEnabled(bool enabled)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [enabled](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetSmoothingEnabled(enabled);
-    };
+    auto task = [enabled](CanvasPaintMethod& paintMethod) { paintMethod.SetSmoothingEnabled(enabled); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetSmoothingEnabledOp>(enabled);
@@ -534,9 +473,7 @@ void CanvasPattern::UpdateSmoothingEnabled(bool enabled)
 void CanvasPattern::UpdateSmoothingQuality(const std::string& quality)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [quality](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetSmoothingQuality(quality);
-    };
+    auto task = [quality](CanvasPaintMethod& paintMethod) { paintMethod.SetSmoothingQuality(quality); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetSmoothingQualityOp>(quality);
@@ -546,9 +483,7 @@ void CanvasPattern::UpdateSmoothingQuality(const std::string& quality)
 void CanvasPattern::UpdateLineCap(LineCapStyle cap)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [cap](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetLineCap(cap);
-    };
+    auto task = [cap](CanvasPaintMethod& paintMethod) { paintMethod.SetLineCap(cap); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetLineCapOp>(cap);
@@ -558,9 +493,7 @@ void CanvasPattern::UpdateLineCap(LineCapStyle cap)
 void CanvasPattern::UpdateLineDashOffset(double dash)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [dash](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetLineDashOffset(dash);
-    };
+    auto task = [dash](CanvasPaintMethod& paintMethod) { paintMethod.SetLineDashOffset(dash); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetLineDashOffsetOp>(dash);
@@ -570,9 +503,7 @@ void CanvasPattern::UpdateLineDashOffset(double dash)
 void CanvasPattern::UpdateLineJoin(LineJoinStyle join)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [join](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetLineJoin(join);
-    };
+    auto task = [join](CanvasPaintMethod& paintMethod) { paintMethod.SetLineJoin(join); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetLineJoinOp>(join);
@@ -582,9 +513,7 @@ void CanvasPattern::UpdateLineJoin(LineJoinStyle join)
 void CanvasPattern::UpdateLineWidth(double width)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [width](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetLineWidth(width);
-    };
+    auto task = [width](CanvasPaintMethod& paintMethod) { paintMethod.SetLineWidth(width); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetLineWidthOp>(width);
@@ -594,9 +523,7 @@ void CanvasPattern::UpdateLineWidth(double width)
 void CanvasPattern::UpdateMiterLimit(double limit)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [limit](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetMiterLimit(limit);
-    };
+    auto task = [limit](CanvasPaintMethod& paintMethod) { paintMethod.SetMiterLimit(limit); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetMiterLimitOp>(limit);
@@ -606,9 +533,7 @@ void CanvasPattern::UpdateMiterLimit(double limit)
 void CanvasPattern::UpdateShadowBlur(double blur)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [blur](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetShadowBlur(blur);
-    };
+    auto task = [blur](CanvasPaintMethod& paintMethod) { paintMethod.SetShadowBlur(blur); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetShadowBlurOp>(blur);
@@ -619,9 +544,7 @@ void CanvasPattern::UpdateShadowColor(const Color& color)
 {
     CHECK_NULL_VOID(paintMethod_);
 #ifndef USE_FAST_TASKPOOL
-    auto task = [color](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetShadowColor(color);
-    };
+    auto task = [color](CanvasPaintMethod& paintMethod) { paintMethod.SetShadowColor(color); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetShadowColorOp>(color);
@@ -631,9 +554,7 @@ void CanvasPattern::UpdateShadowColor(const Color& color)
 void CanvasPattern::UpdateShadowOffsetX(double offsetX)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [offsetX](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetShadowOffsetX(offsetX);
-    };
+    auto task = [offsetX](CanvasPaintMethod& paintMethod) { paintMethod.SetShadowOffsetX(offsetX); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetShadowOffsetXOp>(offsetX);
@@ -643,9 +564,7 @@ void CanvasPattern::UpdateShadowOffsetX(double offsetX)
 void CanvasPattern::UpdateShadowOffsetY(double offsetY)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [offsetY](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetShadowOffsetY(offsetY);
-    };
+    auto task = [offsetY](CanvasPaintMethod& paintMethod) { paintMethod.SetShadowOffsetY(offsetY); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetShadowOffsetYOp>(offsetY);
@@ -655,9 +574,7 @@ void CanvasPattern::UpdateShadowOffsetY(double offsetY)
 void CanvasPattern::UpdateTextAlign(TextAlign align)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [align](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetTextAlign(align);
-    };
+    auto task = [align](CanvasPaintMethod& paintMethod) { paintMethod.SetTextAlign(align); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetTextAlignOp>(align);
@@ -667,9 +584,7 @@ void CanvasPattern::UpdateTextAlign(TextAlign align)
 void CanvasPattern::UpdateTextBaseline(TextBaseline baseline)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [baseline](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetTextBaseline(baseline);
-    };
+    auto task = [baseline](CanvasPaintMethod& paintMethod) { paintMethod.SetTextBaseline(baseline); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetTextBaselineOp>(baseline);
@@ -679,9 +594,7 @@ void CanvasPattern::UpdateTextBaseline(TextBaseline baseline)
 void CanvasPattern::UpdateStrokePattern(const std::weak_ptr<Ace::Pattern>& pattern)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [pattern](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetStrokePatternNG(pattern);
-    };
+    auto task = [pattern](CanvasPaintMethod& paintMethod) { paintMethod.SetStrokePatternNG(pattern); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetStrokePatternNGOp>(pattern);
@@ -691,9 +604,7 @@ void CanvasPattern::UpdateStrokePattern(const std::weak_ptr<Ace::Pattern>& patte
 void CanvasPattern::UpdateStrokeColor(const Color& color)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [color](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetStrokeColor(color);
-    };
+    auto task = [color](CanvasPaintMethod& paintMethod) { paintMethod.SetStrokeColor(color); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetStrokeColorOp>(color);
@@ -703,9 +614,8 @@ void CanvasPattern::UpdateStrokeColor(const Color& color)
 void CanvasPattern::SetStrokeGradient(const std::shared_ptr<Ace::Gradient>& gradient)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [gradientObj = *gradient](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetStrokeGradient(gradientObj);
-    };
+    auto task = [gradientObj = *gradient](
+                    CanvasPaintMethod& paintMethod) { paintMethod.SetStrokeGradient(gradientObj); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetStrokeGradientOp>(gradient);
@@ -715,9 +625,7 @@ void CanvasPattern::SetStrokeGradient(const std::shared_ptr<Ace::Gradient>& grad
 void CanvasPattern::UpdateFontWeight(FontWeight weight)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [weight](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetFontWeight(weight);
-    };
+    auto task = [weight](CanvasPaintMethod& paintMethod) { paintMethod.SetFontWeight(weight); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetFontWeightOp>(weight);
@@ -727,9 +635,7 @@ void CanvasPattern::UpdateFontWeight(FontWeight weight)
 void CanvasPattern::UpdateFontStyle(FontStyle style)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [style](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetFontStyle(style);
-    };
+    auto task = [style](CanvasPaintMethod& paintMethod) { paintMethod.SetFontStyle(style); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetFontStyleOp>(style);
@@ -739,9 +645,7 @@ void CanvasPattern::UpdateFontStyle(FontStyle style)
 void CanvasPattern::UpdateFontFamilies(const std::vector<std::string>& families)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [families](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetFontFamilies(families);
-    };
+    auto task = [families](CanvasPaintMethod& paintMethod) { paintMethod.SetFontFamilies(families); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetFontFamiliesOp>(families);
@@ -751,9 +655,7 @@ void CanvasPattern::UpdateFontFamilies(const std::vector<std::string>& families)
 void CanvasPattern::UpdateFontSize(const Dimension& size)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [size](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetFontSize(size);
-    };
+    auto task = [size](CanvasPaintMethod& paintMethod) { paintMethod.SetFontSize(size); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetFontSizeOp>(size);
@@ -763,9 +665,7 @@ void CanvasPattern::UpdateFontSize(const Dimension& size)
 void CanvasPattern::UpdateFillColor(const Color& color)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [color](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetFillColor(color);
-    };
+    auto task = [color](CanvasPaintMethod& paintMethod) { paintMethod.SetFillColor(color); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetFillColorOp>(color);
@@ -775,9 +675,7 @@ void CanvasPattern::UpdateFillColor(const Color& color)
 void CanvasPattern::SetFillGradient(const std::shared_ptr<Ace::Gradient>& gradient)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [gradientObj = *gradient](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetFillGradient(gradientObj);
-    };
+    auto task = [gradientObj = *gradient](CanvasPaintMethod& paintMethod) { paintMethod.SetFillGradient(gradientObj); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetFillGradientOp>(gradient);
@@ -787,9 +685,7 @@ void CanvasPattern::SetFillGradient(const std::shared_ptr<Ace::Gradient>& gradie
 void CanvasPattern::UpdateFillPattern(const std::weak_ptr<Ace::Pattern>& pattern)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [pattern](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetFillPatternNG(pattern);
-    };
+    auto task = [pattern](CanvasPaintMethod& paintMethod) { paintMethod.SetFillPatternNG(pattern); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetFillPatternNGOp>(pattern);
@@ -799,9 +695,7 @@ void CanvasPattern::UpdateFillPattern(const std::weak_ptr<Ace::Pattern>& pattern
 void CanvasPattern::UpdateFillRuleForPath(const CanvasFillRule rule)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [rule](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetFillRuleForPath(rule);
-    };
+    auto task = [rule](CanvasPaintMethod& paintMethod) { paintMethod.SetFillRuleForPath(rule); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetFillRuleForPathOp>(rule);
@@ -811,9 +705,7 @@ void CanvasPattern::UpdateFillRuleForPath(const CanvasFillRule rule)
 void CanvasPattern::UpdateFillRuleForPath2D(const CanvasFillRule rule)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [rule](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetFillRuleForPath2D(rule);
-    };
+    auto task = [rule](CanvasPaintMethod& paintMethod) { paintMethod.SetFillRuleForPath2D(rule); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetFillRuleForPath2DOp>(rule);
@@ -828,9 +720,7 @@ LineDashParam CanvasPattern::GetLineDash() const
 void CanvasPattern::UpdateLineDash(const std::vector<double>& segments)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [segments](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetLineDash(segments);
-    };
+    auto task = [segments](CanvasPaintMethod& paintMethod) { paintMethod.SetLineDash(segments); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetLineDashOp>(segments);
@@ -841,9 +731,7 @@ void CanvasPattern::UpdateLineDash(const std::vector<double>& segments)
 void CanvasPattern::Save()
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [](CanvasPaintMethod& paintMethod) {
-        paintMethod.Save();
-    };
+    auto task = [](CanvasPaintMethod& paintMethod) { paintMethod.Save(); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SaveOp>();
@@ -854,9 +742,7 @@ void CanvasPattern::Save()
 void CanvasPattern::Restore()
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [](CanvasPaintMethod& paintMethod) {
-        paintMethod.Restore();
-    };
+    auto task = [](CanvasPaintMethod& paintMethod) { paintMethod.Restore(); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<RestoreOp>();
@@ -867,9 +753,7 @@ void CanvasPattern::Restore()
 void CanvasPattern::Scale(double x, double y)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [x, y](CanvasPaintMethod& paintMethod) {
-        paintMethod.Scale(x, y);
-    };
+    auto task = [x, y](CanvasPaintMethod& paintMethod) { paintMethod.Scale(x, y); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<ScaleOp>(x, y);
@@ -880,9 +764,7 @@ void CanvasPattern::Scale(double x, double y)
 void CanvasPattern::Rotate(double angle)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [angle](CanvasPaintMethod& paintMethod) {
-        paintMethod.Rotate(angle);
-    };
+    auto task = [angle](CanvasPaintMethod& paintMethod) { paintMethod.Rotate(angle); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<RotateOp>(angle);
@@ -893,9 +775,7 @@ void CanvasPattern::Rotate(double angle)
 void CanvasPattern::SetTransform(const TransformParam& param)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [param](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetTransform(param);
-    };
+    auto task = [param](CanvasPaintMethod& paintMethod) { paintMethod.SetTransform(param); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetTransformOp>(param);
@@ -906,9 +786,7 @@ void CanvasPattern::SetTransform(const TransformParam& param)
 void CanvasPattern::ResetTransform()
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [](CanvasPaintMethod& paintMethod) {
-        paintMethod.ResetTransform();
-    };
+    auto task = [](CanvasPaintMethod& paintMethod) { paintMethod.ResetTransform(); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<ResetTransformOp>();
@@ -919,9 +797,7 @@ void CanvasPattern::ResetTransform()
 void CanvasPattern::Transform(const TransformParam& param)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [param](CanvasPaintMethod& paintMethod) {
-        paintMethod.Transform(param);
-    };
+    auto task = [param](CanvasPaintMethod& paintMethod) { paintMethod.Transform(param); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<TransformOp>(param);
@@ -932,9 +808,7 @@ void CanvasPattern::Transform(const TransformParam& param)
 void CanvasPattern::Translate(double x, double y)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [x, y](CanvasPaintMethod& paintMethod) {
-        paintMethod.Translate(x, y);
-    };
+    auto task = [x, y](CanvasPaintMethod& paintMethod) { paintMethod.Translate(x, y); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<TranslateOp>(x, y);
@@ -996,9 +870,7 @@ void CanvasPattern::SetTextDirection(TextDirection direction)
     }
     CHECK_NULL_VOID(paintMethod_);
 #ifndef USE_FAST_TASKPOOL
-    auto task = [direction](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetTextDirection(direction);
-    };
+    auto task = [direction](CanvasPaintMethod& paintMethod) { paintMethod.SetTextDirection(direction); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetTextDirectionOp>(direction);
@@ -1008,9 +880,7 @@ void CanvasPattern::SetTextDirection(TextDirection direction)
 void CanvasPattern::SetFilterParam(const std::string& filterStr)
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [filterStr](CanvasPaintMethod& paintMethod) {
-        paintMethod.SetFilterParam(filterStr);
-    };
+    auto task = [filterStr](CanvasPaintMethod& paintMethod) { paintMethod.SetFilterParam(filterStr); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SetFilterParamOp>(filterStr);
@@ -1025,9 +895,7 @@ TransformParam CanvasPattern::GetTransform() const
 void CanvasPattern::SaveLayer()
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [](CanvasPaintMethod& paintMethod) {
-        paintMethod.SaveLayer();
-    };
+    auto task = [](CanvasPaintMethod& paintMethod) { paintMethod.SaveLayer(); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<SaveLayerOp>();
@@ -1037,9 +905,7 @@ void CanvasPattern::SaveLayer()
 void CanvasPattern::RestoreLayer()
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [](CanvasPaintMethod& paintMethod) {
-        paintMethod.RestoreLayer();
-    };
+    auto task = [](CanvasPaintMethod& paintMethod) { paintMethod.RestoreLayer(); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<RestoreLayerOp>();
@@ -1061,7 +927,7 @@ void CanvasPattern::EnableAnalyzer(bool enable)
     CHECK_NULL_VOID(imageAnalyzerManager_);
 
     CHECK_NULL_VOID(paintMethod_);
-    paintMethod_->SetOnModifierUpdateFunc([weak = WeakClaim(this)] () -> void {
+    paintMethod_->SetOnModifierUpdateFunc([weak = WeakClaim(this)]() -> void {
         auto pattern = weak.Upgrade();
         CHECK_NULL_VOID(pattern);
         pattern->DestroyAnalyzerOverlay();
@@ -1094,11 +960,13 @@ void CanvasPattern::StartImageAnalyzer(void* config, OnAnalyzedCallback& onAnaly
     auto context = host->GetContext();
     CHECK_NULL_VOID(context);
     auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-    uiTaskExecutor.PostTask([weak = WeakClaim(this)] {
-        auto pattern = weak.Upgrade();
-        CHECK_NULL_VOID(pattern);
-        pattern->CreateAnalyzerOverlay();
-    }, "ArkUICanvasStartImageAnalyzer");
+    uiTaskExecutor.PostTask(
+        [weak = WeakClaim(this)] {
+            auto pattern = weak.Upgrade();
+            CHECK_NULL_VOID(pattern);
+            pattern->CreateAnalyzerOverlay();
+        },
+        "ArkUICanvasStartImageAnalyzer");
 }
 
 void CanvasPattern::StopImageAnalyzer()
@@ -1161,9 +1029,7 @@ void CanvasPattern::DumpInfo()
 void CanvasPattern::Reset()
 {
 #ifndef USE_FAST_TASKPOOL
-    auto task = [](CanvasPaintMethod& paintMethod) {
-        paintMethod.Reset();
-    };
+    auto task = [](CanvasPaintMethod& paintMethod) { paintMethod.Reset(); };
     paintMethod_->PushTask(task);
 #else
     paintMethod_->PushTask<ResetCanvasOp>();

@@ -777,8 +777,8 @@ HWTEST_F(NavdestinationTestNg, TitleBarLayoutAlgorithmGetFullModeTitleOffsetYTes
     ASSERT_NE(titleBarGeometryNode, nullptr);
     titleBarGeometryNode->SetFrameSize(SizeF(100, 100));
     float offsetY = 48.5f;
-    EXPECT_EQ(ui.titleBarLayoutAlgorithm->GetFullModeTitleOffsetY(
-        titleHeight, subtitleHeight, titleBarGeometryNode), offsetY);
+    EXPECT_EQ(ui.titleBarLayoutAlgorithm->GetFullModeTitleOffsetY(titleHeight, subtitleHeight, titleBarGeometryNode),
+        offsetY);
 }
 
 /**
@@ -798,8 +798,8 @@ HWTEST_F(NavdestinationTestNg, TitleBarLayoutAlgorithmGetFullModeTitleOffsetYTes
     titleBarGeometryNode->SetFrameSize(SizeF(100, 100));
     ui.titleBarLayoutAlgorithm->navTitleSpaceVertical_ = 1.0f;
     float offsetY = -4.0f;
-    EXPECT_EQ(ui.titleBarLayoutAlgorithm->GetFullModeTitleOffsetY(
-        titleHeight, subtitleHeight, titleBarGeometryNode), offsetY);
+    EXPECT_EQ(ui.titleBarLayoutAlgorithm->GetFullModeTitleOffsetY(titleHeight, subtitleHeight, titleBarGeometryNode),
+        offsetY);
 }
 
 /**
@@ -819,7 +819,7 @@ HWTEST_F(NavdestinationTestNg, TitleBarLayoutAlgorithmGetFullModeTitleOffsetYTes
     titleBarGeometryNode->SetFrameSize(SizeF(100, 100));
     ui.titleBarLayoutAlgorithm->navTitleSpaceVertical_ = 0.0f;
     float offsetY = 0.0f;
-    EXPECT_EQ(ui.titleBarLayoutAlgorithm->GetFullModeTitleOffsetY(
-        titleHeight, subtitleHeight, titleBarGeometryNode), offsetY);
+    EXPECT_EQ(ui.titleBarLayoutAlgorithm->GetFullModeTitleOffsetY(titleHeight, subtitleHeight, titleBarGeometryNode),
+        offsetY);
 }
 } // namespace OHOS::Ace::NG

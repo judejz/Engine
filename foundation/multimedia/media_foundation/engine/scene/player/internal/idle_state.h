@@ -30,16 +30,16 @@ public:
         std::shared_ptr<MediaSource> source;
         if (!Plugin::Any::IsSameTypeWith<std::shared_ptr<MediaSource>>(param) ||
             !(source = Plugin::AnyCast<std::shared_ptr<MediaSource>>(param))) {
-            return {ErrorCode::ERROR_INVALID_PARAMETER_TYPE, Action::ACTION_BUTT};
+            return { ErrorCode::ERROR_INVALID_PARAMETER_TYPE, Action::ACTION_BUTT };
         }
         auto ret = executor_.DoSetSource(source);
         Action action = ret == ErrorCode::SUCCESS ? Action::TRANS_TO_INIT : Action::ACTION_BUTT;
-        return {ret, action};
+        return { ret, action };
     }
 
     std::tuple<ErrorCode, Action> Enter(Intent) override
     {
-        return {executor_.DoReset(), Action::ACTION_BUTT};
+        return { executor_.DoReset(), Action::ACTION_BUTT };
     }
 };
 } // namespace Media

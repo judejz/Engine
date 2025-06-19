@@ -20,4 +20,4 @@
 
 void AVSourceDemuxerDemoCase(void);
 
-#endif  // AVDEEMUXER_DEMO_RUNNER_H
+#endif // AVDEEMUXER_DEMO_RUNNER_H

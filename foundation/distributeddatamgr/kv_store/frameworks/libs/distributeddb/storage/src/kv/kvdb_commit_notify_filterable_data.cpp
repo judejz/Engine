@@ -17,10 +17,7 @@
 #include "db_errno.h"
 
 namespace DistributedDB {
-KvDBCommitNotifyFilterAbleData::KvDBCommitNotifyFilterAbleData()
-    : genericKvDB_(nullptr),
-      notifyID_(0)
-{}
+KvDBCommitNotifyFilterAbleData::KvDBCommitNotifyFilterAbleData() : genericKvDB_(nullptr), notifyID_(0) {}
 
 KvDBCommitNotifyFilterAbleData::~KvDBCommitNotifyFilterAbleData()
 {
@@ -30,28 +27,28 @@ KvDBCommitNotifyFilterAbleData::~KvDBCommitNotifyFilterAbleData()
     }
 }
 
-const std::list<Entry> KvDBCommitNotifyFilterAbleData::GetInsertedEntries(int &errCode) const
+const std::list<Entry> KvDBCommitNotifyFilterAbleData::GetInsertedEntries(int& errCode) const
 {
     std::list<Entry> entries;
     errCode = E_OK;
     return entries;
 }
 
-const std::list<Entry> KvDBCommitNotifyFilterAbleData::GetUpdatedEntries(int &errCode) const
+const std::list<Entry> KvDBCommitNotifyFilterAbleData::GetUpdatedEntries(int& errCode) const
 {
     std::list<Entry> entries;
     errCode = E_OK;
     return entries;
 }
 
-const std::list<Entry> KvDBCommitNotifyFilterAbleData::GetDeletedEntries(int &errCode) const
+const std::list<Entry> KvDBCommitNotifyFilterAbleData::GetDeletedEntries(int& errCode) const
 {
     std::list<Entry> entries;
     errCode = E_OK;
     return entries;
 }
 
-const std::list<KvDBConflictEntry> KvDBCommitNotifyFilterAbleData::GetCommitConflicts(int &errCode) const
+const std::list<KvDBConflictEntry> KvDBCommitNotifyFilterAbleData::GetCommitConflicts(int& errCode) const
 {
     std::list<KvDBConflictEntry> entries;
     errCode = E_OK;
@@ -73,12 +70,12 @@ bool KvDBCommitNotifyFilterAbleData::IsConflictedDataEmpty() const
     return true;
 }
 
-void KvDBCommitNotifyFilterAbleData::SetFilterKey(const Key &key)
+void KvDBCommitNotifyFilterAbleData::SetFilterKey(const Key& key)
 {
     (void)key;
 }
 
-void KvDBCommitNotifyFilterAbleData::SetMyDb(GenericKvDB *db, uint64_t notifyID)
+void KvDBCommitNotifyFilterAbleData::SetMyDb(GenericKvDB* db, uint64_t notifyID)
 {
     if (genericKvDB_ == db) {
         notifyID_ = notifyID;
@@ -100,4 +97,4 @@ uint64_t KvDBCommitNotifyFilterAbleData::GetNotifyID() const
 }
 
 DEFINE_OBJECT_TAG_FACILITIES(KvDBCommitNotifyFilterAbleData)
-}
+} // namespace DistributedDB

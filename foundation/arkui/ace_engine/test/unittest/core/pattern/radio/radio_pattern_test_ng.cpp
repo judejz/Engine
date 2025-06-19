@@ -579,7 +579,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest061, TestSize.Level1)
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
     auto imageSourceInfo = pattern->GetImageSourceInfoFromTheme(RADIOINDICATOR_TYPE_TICK);
-   
+
     pattern->ImageNodeCreate();
     auto Hasval = pattern->preTypeIsBuilder_;
     ASSERT_EQ(Hasval, false);
@@ -601,7 +601,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest062, TestSize.Level1)
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
     auto imageSourceInfo = pattern->GetImageSourceInfoFromTheme(RADIOINDICATOR_TYPE_TICK);
-    
+
     pattern->ImageNodeCreate();
     auto hasval = pattern->preTypeIsBuilder_;
     ASSERT_EQ(hasval, false);
@@ -623,7 +623,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest063, TestSize.Level1)
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
     auto imageSourceInfo = pattern->GetImageSourceInfoFromTheme(RADIOINDICATOR_TYPE_TICK);
-    
+
     pattern->ImageNodeCreate();
     auto hasval = pattern->preTypeIsBuilder_;
     ASSERT_EQ(hasval, false);
@@ -644,7 +644,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest064, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->UpdateIndicatorType();
     auto hasval = pattern->preTypeIsBuilder_;
     ASSERT_EQ(hasval, false);
@@ -665,7 +665,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest065, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->UpdateIndicatorType();
     auto hasval = pattern->preTypeIsBuilder_;
     ASSERT_EQ(hasval, false);
@@ -770,7 +770,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest070, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->LoadBuilder();
     auto val = pattern->preTypeIsBuilder_;
     ASSERT_NE(val, true);
@@ -791,7 +791,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest071, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->LoadBuilder();
     auto val = pattern->preTypeIsBuilder_;
     ASSERT_NE(val, true);
@@ -812,7 +812,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest072, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->LoadBuilder();
     auto val = pattern->preTypeIsBuilder_;
     ASSERT_NE(val, true);
@@ -834,9 +834,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest073, TestSize.Level1)
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
 
-    pattern->builder_ = []() {
-        std::cout << "";
-    };
+    pattern->builder_ = []() { std::cout << ""; };
     pattern->LoadBuilder();
     auto val = pattern->preTypeIsBuilder_;
     ASSERT_NE(val, true);
@@ -857,7 +855,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest074, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->builder_ = []() {
 
     };
@@ -881,7 +879,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest075, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->builder_ = []() {
 
     };
@@ -1382,7 +1380,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest099, TestSize.Level1)
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
     auto imageSourceInfo = pattern->GetImageSourceInfoFromTheme(RADIOINDICATOR_TYPE_TICK);
-   
+
     pattern->ImageNodeCreate();
     auto Hasval = pattern->preTypeIsBuilder_;
     ASSERT_EQ(Hasval, false);
@@ -1404,7 +1402,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest100, TestSize.Level1)
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
     auto imageSourceInfo = pattern->GetImageSourceInfoFromTheme(RADIOINDICATOR_TYPE_TICK);
-    
+
     pattern->ImageNodeCreate();
     auto hasval = pattern->preTypeIsBuilder_;
     ASSERT_EQ(hasval, false);
@@ -1426,7 +1424,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest101, TestSize.Level1)
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
     auto imageSourceInfo = pattern->GetImageSourceInfoFromTheme(RADIOINDICATOR_TYPE_TICK);
-    
+
     pattern->ImageNodeCreate();
     auto hasval = pattern->preTypeIsBuilder_;
     ASSERT_EQ(hasval, false);
@@ -1447,7 +1445,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest102, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->UpdateIndicatorType();
     auto hasval = pattern->preTypeIsBuilder_;
     ASSERT_EQ(hasval, false);
@@ -1468,7 +1466,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest103, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->UpdateIndicatorType();
     auto hasval = pattern->preTypeIsBuilder_;
     ASSERT_EQ(hasval, false);
@@ -1510,7 +1508,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest105, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->UpdateState();
     auto val = pattern->isGroupChanged_;
     ASSERT_EQ(val, false);
@@ -1552,7 +1550,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest107, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->UpdateState();
     auto val = pattern->isGroupChanged_;
     ASSERT_EQ(val, false);
@@ -1573,7 +1571,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest108, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->LoadBuilder();
     auto val = pattern->preTypeIsBuilder_;
     ASSERT_NE(val, true);
@@ -1594,7 +1592,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest109, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->LoadBuilder();
     auto val = pattern->preTypeIsBuilder_;
     ASSERT_NE(val, true);
@@ -1615,7 +1613,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest110, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->LoadBuilder();
     auto val = pattern->preTypeIsBuilder_;
     ASSERT_NE(val, true);
@@ -1637,9 +1635,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest111, TestSize.Level1)
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
 
-    pattern->builder_ = []() {
-        std::cout << "";
-    };
+    pattern->builder_ = []() { std::cout << ""; };
     pattern->LoadBuilder();
     auto val = pattern->preTypeIsBuilder_;
     ASSERT_NE(val, true);
@@ -1660,7 +1656,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest112, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->builder_ = []() {
 
     };
@@ -1684,7 +1680,7 @@ HWTEST_F(RadioPatternTestNg, RadioPatternTest113, TestSize.Level1)
     ASSERT_NE(frameNode, nullptr);
     auto pattern = frameNode->GetPattern<RadioPattern>();
     ASSERT_NE(pattern, nullptr);
-    
+
     pattern->builder_ = []() {
 
     };

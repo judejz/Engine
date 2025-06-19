@@ -30,21 +30,16 @@ using namespace OHOS::Ace;
 namespace OHOS::NWeb {
 class NWebDateTimeChooserCallbackMock : public NWebDateTimeChooserCallback {
 public:
-
-    void Continue(bool success, const DateTime& value) override
-    {}
+    void Continue(bool success, const DateTime& value) override {}
 };
 
 class NWebSelectPopupMenuCallbackMock : public NWebSelectPopupMenuCallback {
 public:
+    void Continue(const std::vector<int32_t>& indices) override {}
 
-    void Continue(const std::vector<int32_t>& indices) override
-    {}
-
-    void Cancel() override
-    {}
+    void Cancel() override {}
 };
-}
+} // namespace OHOS::NWeb
 
 namespace OHOS::Ace::NG {
 class WebPatternTestNg : public testing::Test {

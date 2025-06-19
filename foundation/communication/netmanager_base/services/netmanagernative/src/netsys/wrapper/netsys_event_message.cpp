@@ -19,7 +19,7 @@
 
 namespace OHOS {
 namespace nmd {
-void NetsysEventMessage::PushMessage(NetsysEventMessage::Type type, const std::string &value)
+void NetsysEventMessage::PushMessage(NetsysEventMessage::Type type, const std::string& value)
 {
     messageMap_[type] = value;
 }
@@ -35,9 +35,9 @@ const std::string NetsysEventMessage::GetMessage(NetsysEventMessage::Type type)
 
 void NetsysEventMessage::DumpMessage()
 {
-    NETNATIVE_LOG_D("DumpMessage: Action: %{public}d; SybSys: %{public}d; SeqNum: %{public}d; ", action_, subSys_,
-                    seqNum_);
-    for (auto &item : messageMap_) {
+    NETNATIVE_LOG_D(
+        "DumpMessage: Action: %{public}d; SybSys: %{public}d; SeqNum: %{public}d; ", action_, subSys_, seqNum_);
+    for (auto& item : messageMap_) {
         NETNATIVE_LOG_D("type: %{public}d", item.first);
     }
 }

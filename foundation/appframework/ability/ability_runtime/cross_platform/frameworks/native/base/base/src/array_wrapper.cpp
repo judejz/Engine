@@ -32,7 +32,7 @@ IINTERFACE_IMPL_1(Array, Object, IArray);
 
 constexpr int32_t MAX_ARRAY_SIZE = 50 * 1024 * 1024;
 
-Array::Array(long size, const InterfaceID &id) : typeId_(id)
+Array::Array(long size, const InterfaceID& id) : typeId_(id)
 {
     size_ = size > MAX_ARRAY_SIZE ? MAX_ARRAY_SIZE : size;
     for (long i = 0; i < size_; i++) {
@@ -41,7 +41,7 @@ Array::Array(long size, const InterfaceID &id) : typeId_(id)
 }
 
 ErrCode Array::Get(long index, /* [in] */
-    sptr<IInterface> &value)   /* [out] */
+    sptr<IInterface>& value)   /* [out] */
 {
     if (index < 0 || index >= size_) {
         value = nullptr;
@@ -51,7 +51,7 @@ ErrCode Array::Get(long index, /* [in] */
     return ERR_OK;
 }
 
-ErrCode Array::GetLength(long &size) /* [out] */
+ErrCode Array::GetLength(long& size) /* [out] */
 {
     VALIDATE_NOT_NULL(&size);
 
@@ -59,7 +59,7 @@ ErrCode Array::GetLength(long &size) /* [out] */
     return ERR_OK;
 }
 
-ErrCode Array::GetType(InterfaceID &id) /* [out] */
+ErrCode Array::GetType(InterfaceID& id) /* [out] */
 {
     VALIDATE_NOT_NULL(&id);
 
@@ -68,7 +68,7 @@ ErrCode Array::GetType(InterfaceID &id) /* [out] */
 }
 
 ErrCode Array::Set(long index, /* [in] */
-    IInterface *value)         /* [in] */
+    IInterface* value)         /* [in] */
 {
     if (index < 0 || index >= size_) {
         return ERR_INVALID_VALUE;
@@ -77,9 +77,9 @@ ErrCode Array::Set(long index, /* [in] */
     return ERR_OK;
 }
 
-bool Array::Equals(IObject &other) /* [in] */
+bool Array::Equals(IObject& other) /* [in] */
 {
-    Array *otherObj = static_cast<Array *>(IArray::Query(&other));
+    Array* otherObj = static_cast<Array*>(IArray::Query(&other));
     if (otherObj == nullptr) {
         return false;
     }
@@ -144,115 +144,115 @@ std::string Array::ToString()
     return result;
 }
 
-sptr<IArray> Array::ParseString(const std::string &values, long size)
+sptr<IArray> Array::ParseString(const std::string& values, long size)
 {
     sptr<IArray> array = new (std::nothrow) Array(size, g_IID_IString);
     if (array != nullptr) {
-        auto func = [](const std::string &str) -> sptr<IInterface> { return String::Parse(str); };
+        auto func = [](const std::string& str) -> sptr<IInterface> { return String::Parse(str); };
         ParseElement(array, func, values, size);
     }
     return array;
 }
 
-sptr<IArray> Array::ParseBoolean(const std::string &values, long size)
+sptr<IArray> Array::ParseBoolean(const std::string& values, long size)
 {
     sptr<IArray> array = new (std::nothrow) Array(size, g_IID_IBoolean);
     if (array != nullptr) {
-        auto func = [](const std::string &str) -> sptr<IInterface> { return Boolean::Parse(str); };
+        auto func = [](const std::string& str) -> sptr<IInterface> { return Boolean::Parse(str); };
         ParseElement(array, func, values, size);
     }
     return array;
 }
 
-sptr<IArray> Array::ParseByte(const std::string &values, long size)
+sptr<IArray> Array::ParseByte(const std::string& values, long size)
 {
     sptr<IArray> array = new (std::nothrow) Array(size, g_IID_IByte);
     if (array != nullptr) {
-        auto func = [](const std::string &str) -> sptr<IInterface> { return Byte::Parse(str); };
+        auto func = [](const std::string& str) -> sptr<IInterface> { return Byte::Parse(str); };
         ParseElement(array, func, values, size);
     }
     return array;
 }
 
-sptr<IArray> Array::ParseShort(const std::string &values, long size)
+sptr<IArray> Array::ParseShort(const std::string& values, long size)
 {
     sptr<IArray> array = new (std::nothrow) Array(size, g_IID_IShort);
     if (array != nullptr) {
-        auto func = [](const std::string &str) -> sptr<IInterface> { return Short::Parse(str); };
+        auto func = [](const std::string& str) -> sptr<IInterface> { return Short::Parse(str); };
         ParseElement(array, func, values, size);
     }
     return array;
 }
 
-sptr<IArray> Array::ParseInteger(const std::string &values, long size)
+sptr<IArray> Array::ParseInteger(const std::string& values, long size)
 {
     sptr<IArray> array = new (std::nothrow) Array(size, g_IID_IInteger);
     if (array != nullptr) {
-        auto func = [](const std::string &str) -> sptr<IInterface> { return Integer::Parse(str); };
+        auto func = [](const std::string& str) -> sptr<IInterface> { return Integer::Parse(str); };
         ParseElement(array, func, values, size);
     }
     return array;
 }
 
-sptr<IArray> Array::ParseLong(const std::string &values, long size)
+sptr<IArray> Array::ParseLong(const std::string& values, long size)
 {
     sptr<IArray> array = new (std::nothrow) Array(size, g_IID_ILong);
     if (array != nullptr) {
-        auto func = [](const std::string &str) -> sptr<IInterface> { return Long::Parse(str); };
+        auto func = [](const std::string& str) -> sptr<IInterface> { return Long::Parse(str); };
         ParseElement(array, func, values, size);
     }
     return array;
 }
 
-sptr<IArray> Array::ParseFloat(const std::string &values, long size)
+sptr<IArray> Array::ParseFloat(const std::string& values, long size)
 {
     sptr<IArray> array = new (std::nothrow) Array(size, g_IID_IFloat);
     if (array != nullptr) {
-        auto func = [](const std::string &str) -> sptr<IInterface> { return Float::Parse(str); };
+        auto func = [](const std::string& str) -> sptr<IInterface> { return Float::Parse(str); };
         ParseElement(array, func, values, size);
     }
     return array;
 }
 
-sptr<IArray> Array::ParseDouble(const std::string &values, long size)
+sptr<IArray> Array::ParseDouble(const std::string& values, long size)
 {
     sptr<IArray> array = new (std::nothrow) Array(size, g_IID_IDouble);
     if (array != nullptr) {
-        auto func = [](const std::string &str) -> sptr<IInterface> { return Double::Parse(str); };
+        auto func = [](const std::string& str) -> sptr<IInterface> { return Double::Parse(str); };
         ParseElement(array, func, values, size);
     }
     return array;
 }
-sptr<IArray> Array::ParseChar(const std::string &values, long size)
+sptr<IArray> Array::ParseChar(const std::string& values, long size)
 {
     sptr<IArray> array = new (std::nothrow) Array(size, g_IID_IChar);
     if (array != nullptr) {
-        auto func = [](const std::string &str) -> sptr<IInterface> { return Char::Parse(str); };
+        auto func = [](const std::string& str) -> sptr<IInterface> { return Char::Parse(str); };
         ParseElement(array, func, values, size);
     }
     return array;
 }
-sptr<IArray> Array::ParseArray(const std::string &values, long size)
+sptr<IArray> Array::ParseArray(const std::string& values, long size)
 {
     sptr<IArray> array = new (std::nothrow) Array(size, g_IID_IArray);
     if (array != nullptr) {
-        auto func = [](const std::string &str) -> sptr<IInterface> { return Array::Parse(str); };
+        auto func = [](const std::string& str) -> sptr<IInterface> { return Array::Parse(str); };
         ParseElement(array, func, values, size);
     }
     return array;
 }
 
-sptr<IArray> Array::ParseWantParams(const std::string &values, long size)
+sptr<IArray> Array::ParseWantParams(const std::string& values, long size)
 {
     sptr<IArray> array = new (std::nothrow) Array(size, g_IID_IWantParams);
     if (array != nullptr) {
-        auto func = [](const std::string &str) -> sptr<IInterface> { return WantParamWrapper::Parse(str); };
+        auto func = [](const std::string& str) -> sptr<IInterface> { return WantParamWrapper::Parse(str); };
         ParseElement(array, func, values, size);
     }
     return array;
 }
 
-sptr<IArray> Array::Parse(const std::string &arrayStr) /* [in] */
+sptr<IArray> Array::Parse(const std::string& arrayStr) /* [in] */
 {
     char signature = arrayStr[0];
     if (signature != String::SIGNATURE && signature != Boolean::SIGNATURE && signature != Byte::SIGNATURE &&
@@ -303,10 +303,10 @@ sptr<IArray> Array::Parse(const std::string &arrayStr) /* [in] */
     return nullptr;
 }
 
-void Array::ParseElement(IArray *array,                  /* [in] */
-    std::function<sptr<IInterface>(std::string &)> func, /* [in] */
-    const std::string &values,                           /* [in] */
-    long size)                                           /* [in] */
+void Array::ParseElement(IArray* array,                 /* [in] */
+    std::function<sptr<IInterface>(std::string&)> func, /* [in] */
+    const std::string& values,                          /* [in] */
+    long size)                                          /* [in] */
 {
     if (array == nullptr) {
         return;
@@ -331,78 +331,78 @@ void Array::ParseElement(IArray *array,                  /* [in] */
     }
 }
 
-bool Array::IsBooleanArray(IArray *array) /* [in] */
+bool Array::IsBooleanArray(IArray* array) /* [in] */
 {
     InterfaceID typeId;
     array->GetType(typeId);
     return typeId == g_IID_IBoolean;
 }
 
-bool Array::IsCharArray(IArray *array) /* [in] */
+bool Array::IsCharArray(IArray* array) /* [in] */
 {
     InterfaceID typeId;
     array->GetType(typeId);
     return typeId == g_IID_IChar;
 }
 
-bool Array::IsByteArray(IArray *array) /* [in] */
+bool Array::IsByteArray(IArray* array) /* [in] */
 {
     InterfaceID typeId;
     array->GetType(typeId);
     return typeId == g_IID_IByte;
 }
 
-bool Array::IsShortArray(IArray *array) /* [in] */
+bool Array::IsShortArray(IArray* array) /* [in] */
 {
     InterfaceID typeId;
     array->GetType(typeId);
     return typeId == g_IID_IShort;
 }
 
-bool Array::IsIntegerArray(IArray *array) /* [in] */
+bool Array::IsIntegerArray(IArray* array) /* [in] */
 {
     InterfaceID typeId;
     array->GetType(typeId);
     return typeId == g_IID_IInteger;
 }
 
-bool Array::IsLongArray(IArray *array) /* [in] */
+bool Array::IsLongArray(IArray* array) /* [in] */
 {
     InterfaceID typeId;
     array->GetType(typeId);
     return typeId == g_IID_ILong;
 }
 
-bool Array::IsFloatArray(IArray *array) /* [in] */
+bool Array::IsFloatArray(IArray* array) /* [in] */
 {
     InterfaceID typeId;
     array->GetType(typeId);
     return typeId == g_IID_IFloat;
 }
 
-bool Array::IsDoubleArray(IArray *array) /* [in] */
+bool Array::IsDoubleArray(IArray* array) /* [in] */
 {
     InterfaceID typeId;
     array->GetType(typeId);
     return typeId == g_IID_IDouble;
 }
 
-bool Array::IsStringArray(IArray *array) /* [in] */
+bool Array::IsStringArray(IArray* array) /* [in] */
 {
     InterfaceID typeId;
     array->GetType(typeId);
     return typeId == g_IID_IString;
 }
 
-bool Array::IsWantParamsArray(IArray *array) /* [in] */
+bool Array::IsWantParamsArray(IArray* array) /* [in] */
 {
     InterfaceID typeId;
     array->GetType(typeId);
     return typeId == g_IID_IWantParams;
 }
 
-void Array::ForEach(IArray *array,          /* [in] */
-    std::function<void(IInterface *)> func) /* [in] */
+void Array::ForEach(IArray* array,         /* [in] */
+    std::function<void(IInterface*)> func) /* [in] */
 {
     long size;
     array->GetLength(size);
@@ -412,5 +412,5 @@ void Array::ForEach(IArray *array,          /* [in] */
         func(object);
     }
 }
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS

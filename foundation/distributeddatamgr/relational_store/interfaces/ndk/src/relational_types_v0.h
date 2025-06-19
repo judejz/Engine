@@ -29,7 +29,7 @@ typedef struct StatisticV0 {
 } StatisticV0;
 
 typedef struct TableDetailsV0 {
-    const char *table;
+    const char* table;
     StatisticV0 upload;
     StatisticV0 download;
 } TableDetailsV0;

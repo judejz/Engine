@@ -89,7 +89,7 @@ jlong AcePlatformPluginJni::InitResRegister(JNIEnv* env, jobject myObject, jobje
         LOGE("Failed to initialize the AcerResourceRegister");
         return 0;
     }
-    
+
     g_resRegisters.emplace(static_cast<int32_t>(instanceId), aceResRegister);
     return PointerToJavaLong(AceType::RawPtr(aceResRegister));
 }
@@ -103,7 +103,7 @@ void* AcePlatformPluginJni::GetNativeWindow(int32_t instanceId, int64_t textureI
 {
     auto iter = g_nativeWindowMaps.find(static_cast<int32_t>(instanceId));
     if (iter != g_nativeWindowMaps.end()) {
-        auto map =  iter->second;
+        auto map = iter->second;
         auto nativeWindowIter = map.find(static_cast<int64_t>(textureId));
         if (nativeWindowIter != map.end()) {
             return nativeWindowIter->second;
@@ -112,8 +112,8 @@ void* AcePlatformPluginJni::GetNativeWindow(int32_t instanceId, int64_t textureI
     return nullptr;
 }
 
-void AcePlatformPluginJni::RegisterSurface(JNIEnv* env, jobject myObject,
-    jint instanceId, jlong textureId, jobject surface)
+void AcePlatformPluginJni::RegisterSurface(
+    JNIEnv* env, jobject myObject, jint instanceId, jlong textureId, jobject surface)
 {
     if (env == nullptr) {
         LOGW("env is null");
@@ -137,7 +137,7 @@ void AcePlatformPluginJni::UnregisterSurface(JNIEnv* env, jobject myObject, jint
         LOGW("env is null");
         return;
     }
-    
+
     auto iter = g_nativeWindowMaps.find(static_cast<int32_t>(instanceId));
     if (iter == g_nativeWindowMaps.end()) {
         LOGW("UnregisterSurface fail, instanceId :%{public}d", instanceId);
@@ -147,8 +147,8 @@ void AcePlatformPluginJni::UnregisterSurface(JNIEnv* env, jobject myObject, jint
     iter->second.erase(static_cast<int64_t>(textureId));
 }
 
-void AcePlatformPluginJni::RegisterTexture(JNIEnv* env, jobject myObject,
-    jint instanceId, jlong textureId, jobject surfaceTexture)
+void AcePlatformPluginJni::RegisterTexture(
+    JNIEnv* env, jobject myObject, jint instanceId, jlong textureId, jobject surfaceTexture)
 {
     if (env == nullptr) {
         LOGW("env is null");
@@ -172,7 +172,7 @@ void AcePlatformPluginJni::UnregisterTexture(JNIEnv* env, jobject myObject, jint
         LOGW("env is null");
         return;
     }
-    
+
     auto iter = g_surfaceTextureMaps.find(static_cast<int32_t>(instanceId));
     if (iter == g_surfaceTextureMaps.end()) {
         LOGW("UnregisterSurface fail, instanceId :%{public}d", instanceId);

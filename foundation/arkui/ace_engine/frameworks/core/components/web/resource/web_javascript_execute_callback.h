@@ -39,6 +39,7 @@ public:
     }
 
     std::function<void(std::string)> callback_;
+
 private:
     WeakPtr<WebDelegate> webDelegate_;
 };
@@ -56,6 +57,7 @@ public:
     }
 
     std::function<void(std::string)> callback_;
+
 private:
     WeakPtr<WebDelegate> webDelegate_;
 };

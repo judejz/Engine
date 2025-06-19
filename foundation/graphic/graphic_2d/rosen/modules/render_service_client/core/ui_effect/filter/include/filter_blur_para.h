@@ -26,7 +26,7 @@ public:
         this->type_ = FilterPara::ParaType::BLUR;
     }
     ~FilterBlurPara() override = default;
-    
+
     void SetRadius(float radius)
     {
         radius_ = radius;

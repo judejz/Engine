@@ -46,8 +46,8 @@ namespace OHOS {
 namespace Media {
 using namespace OHOS::ImagePlugin;
 
-void ItemPropertyBoxTest001(HeifIprpBox *heifiprpbox, HeifIpcoBox *heifipcobox,
-    HeifIpmaBox *heifipmabox, HeifStreamReader &reader, HeifStreamWriter &writer)
+void ItemPropertyBoxTest001(HeifIprpBox* heifiprpbox, HeifIpcoBox* heifipcobox, HeifIpmaBox* heifipmabox,
+    HeifStreamReader& reader, HeifStreamWriter& writer)
 {
     heif_item_id itemId = 0xffff;
     const std::shared_ptr<HeifIpmaBox> const_box_ptr = nullptr;
@@ -79,8 +79,8 @@ void ItemPropertyBoxTest001(HeifIprpBox *heifiprpbox, HeifIpcoBox *heifipcobox,
     heifipmabox->ParseContent(reader);
 }
 
-void ItemPropertyBasicBoxTest001(HeifIspeBox *heifispebox, HeifPixiBox *heifpixibox,
-    HeifStreamReader &reader, HeifStreamWriter &writer)
+void ItemPropertyBasicBoxTest001(
+    HeifIspeBox* heifispebox, HeifPixiBox* heifpixibox, HeifStreamReader& reader, HeifStreamWriter& writer)
 {
     uint32_t uint32data = 0;
     int channel = 0;
@@ -105,8 +105,7 @@ void ItemPropertyBasicBoxTest001(HeifIspeBox *heifispebox, HeifPixiBox *heifpixi
     heifpixibox->ParseContent(reader);
 }
 
-void ItemPropertyAuxBoxTest001(HeifAuxcBox *heifauxcbox, HeifStreamReader &reader,
-    HeifStreamWriter &writer)
+void ItemPropertyAuxBoxTest001(HeifAuxcBox* heifauxcbox, HeifStreamReader& reader, HeifStreamWriter& writer)
 {
     const std::string const_type = "abc";
 
@@ -120,9 +119,9 @@ void ItemPropertyAuxBoxTest001(HeifAuxcBox *heifauxcbox, HeifStreamReader &reade
     heifauxcbox->Write(writer);
 }
 
-void ItemPropertyColorBoxTest001(const std::shared_ptr<const HeifRawColorProfile> &heifrawcolorprofile,
-    const std::shared_ptr<const HeifNclxColorProfile> &heifnclxcolorprofile,
-    HeifColrBox *heifcolrbox, HeifStreamReader &reader, HeifStreamWriter &writer)
+void ItemPropertyColorBoxTest001(const std::shared_ptr<const HeifRawColorProfile>& heifrawcolorprofile,
+    const std::shared_ptr<const HeifNclxColorProfile>& heifnclxcolorprofile, HeifColrBox* heifcolrbox,
+    HeifStreamReader& reader, HeifStreamWriter& writer)
 {
     const std::shared_ptr<const HeifColorProfile> const_prof = nullptr;
 
@@ -153,8 +152,8 @@ void ItemPropertyColorBoxTest001(const std::shared_ptr<const HeifRawColorProfile
     heifcolrbox->ParseContent(reader);
 }
 
-void ItemPropertyDisplayBoxTest001(HeifMdcvBox *heifmdcvbox, HeifClliBox *heifcllibox,
-    HeifStreamReader &reader,  HeifStreamWriter &writer)
+void ItemPropertyDisplayBoxTest001(
+    HeifMdcvBox* heifmdcvbox, HeifClliBox* heifcllibox, HeifStreamReader& reader, HeifStreamWriter& writer)
 {
     DisplayColourVolume colourVolume;
     ContentLightLevelInfo lightLevel;
@@ -176,11 +175,10 @@ void ItemPropertyDisplayBoxTest001(HeifMdcvBox *heifmdcvbox, HeifClliBox *heifcl
     heifcllibox->Write(writer);
 }
 
-void ItemPropertyHvccBoxTest001(HeifHvccBox *heifhvccbox, HeifStreamReader &reader,
-    HeifStreamWriter &writer)
+void ItemPropertyHvccBoxTest001(HeifHvccBox* heifhvccbox, HeifStreamReader& reader, HeifStreamWriter& writer)
 {
     std::vector<uint8_t> v1(1, 1);
-    const HvccConfig config = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    const HvccConfig config = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
     const std::vector<uint8_t> v2(1, 1);
     std::vector<std::vector<uint8_t>> v3(1, v1);
 
@@ -196,8 +194,8 @@ void ItemPropertyHvccBoxTest001(HeifHvccBox *heifhvccbox, HeifStreamReader &read
     heifhvccbox->ParseNalUnitArray(reader, v3);
 }
 
-void ItemPropertyTransformBoxTest001(HeifIrotBox *heifirotbox,
-    HeifImirBox *heifimirbox, HeifStreamReader &reader, HeifStreamWriter &writer)
+void ItemPropertyTransformBoxTest001(
+    HeifIrotBox* heifirotbox, HeifImirBox* heifimirbox, HeifStreamReader& reader, HeifStreamWriter& writer)
 {
     int rot = 0;
     HeifTransformMirrorDirection dir = HeifTransformMirrorDirection::VERTICAL;
@@ -219,20 +217,20 @@ void ItemPropertyTransformBoxTest001(HeifIrotBox *heifirotbox,
     heifimirbox->Write(writer);
 }
 
-void HeifImplFuzzTest001(const uint8_t *data, size_t size)
+void HeifImplFuzzTest001(const uint8_t* data, size_t size)
 {
     bool flag;
-    const char *itemType = "abc";
+    const char* itemType = "abc";
     int64_t start = 0;
     auto heifbuffstream = std::make_shared<HeifBufferInputStream>(data, size, flag);
     auto heifparse = HeifParser(heifbuffstream);
     std::shared_ptr<HeifInfeBox> heifinfebox = heifparse.AddItem(itemType, flag);
     std::shared_ptr<HeifFullBox> heiffullbox = heifinfebox;
     std::shared_ptr<HeifBox> heifbox = heiffullbox;
-    HeifBox *temp_heifbox = heifbox.get();
-    void *objHeifbox = dynamic_cast<void*>(temp_heifbox);
-    HeifFullBox *temp_heiffullbox = heiffullbox.get();
-    void *objHeiffullbox = dynamic_cast<void*>(temp_heiffullbox);
+    HeifBox* temp_heifbox = heifbox.get();
+    void* objHeifbox = dynamic_cast<void*>(temp_heifbox);
+    HeifFullBox* temp_heiffullbox = heiffullbox.get();
+    void* objHeiffullbox = dynamic_cast<void*>(temp_heiffullbox);
     auto heifstreamreader = HeifStreamReader(heifbuffstream, start, size);
     auto heifstreamwriter = HeifStreamWriter();
 
@@ -257,8 +255,8 @@ void HeifImplFuzzTest001(const uint8_t *data, size_t size)
         auto heifrawcolorprofile = heifimage->GetRawColorProfile();
         auto heifnclxcolorprofile = heifimage->GetNclxColorProfile();
         auto heifcolrbox = static_cast<HeifColrBox*>(objHeifbox);
-        ItemPropertyColorBoxTest001(heifrawcolorprofile, heifnclxcolorprofile, heifcolrbox,
-            heifstreamreader, heifstreamwriter);
+        ItemPropertyColorBoxTest001(
+            heifrawcolorprofile, heifnclxcolorprofile, heifcolrbox, heifstreamreader, heifstreamwriter);
     }
 
     // item_property_display_box.cpp create/init/fuzztest
@@ -280,7 +278,7 @@ void HeifImplFuzzTest001(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::Media::HeifImplFuzzTest001(data, size);

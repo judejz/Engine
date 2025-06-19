@@ -25,9 +25,9 @@ class AVMetadataFetchFrameAtTimeFuzzer : public TestMetadata {
 public:
     AVMetadataFetchFrameAtTimeFuzzer();
     ~AVMetadataFetchFrameAtTimeFuzzer();
-    bool FuzzAVMetadataFetchFrameAtTime(uint8_t *data, size_t size);
+    bool FuzzAVMetadataFetchFrameAtTime(uint8_t* data, size_t size);
 };
-}
-bool FuzzTestAVMetadataFetchFrameAtTime(uint8_t *data, size_t size);
-}
+} // namespace Media
+bool FuzzTestAVMetadataFetchFrameAtTime(uint8_t* data, size_t size);
+} // namespace OHOS
 #endif

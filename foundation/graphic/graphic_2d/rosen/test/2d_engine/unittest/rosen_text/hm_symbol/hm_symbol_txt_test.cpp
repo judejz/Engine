@@ -90,7 +90,7 @@ HWTEST_F(OHHmSymbolTxtTest, OHHmSymbolTxtTest004, TestSize.Level1)
     Drawing::Color color1 = Drawing::Color::COLOR_BLUE;
     Drawing::Color color2 = Drawing::Color::COLOR_GREEN;
     Drawing::Color color3 = Drawing::Color::COLOR_RED;
-    std::vector<Drawing::Color> colors = {color1, color2, color3};
+    std::vector<Drawing::Color> colors = { color1, color2, color3 };
     symbol.SetRenderColor(colors);
     auto colors1 = symbol.GetRenderColor();
     EXPECT_EQ(colors1.size(), 3); // this 3 is the size of RenderColor
@@ -99,9 +99,9 @@ HWTEST_F(OHHmSymbolTxtTest, OHHmSymbolTxtTest004, TestSize.Level1)
     auto colors2 = symbol.GetRenderColor();
     EXPECT_EQ(colors2.size(), 1); // this 1 is the size of RenderColor
 
-    RSSColor color4 = {1.0, 255, 0, 0}; // the 1.0 is alpha, 255, 0, 0 is RGB
-    RSSColor color5 = {1.0, 0, 0, 0}; // the 1.0 is alpha, 0, 0, 0 is RGB
-    std::vector<RSSColor> rsscolors = {color4, color5};
+    RSSColor color4 = { 1.0, 255, 0, 0 }; // the 1.0 is alpha, 255, 0, 0 is RGB
+    RSSColor color5 = { 1.0, 0, 0, 0 };   // the 1.0 is alpha, 0, 0, 0 is RGB
+    std::vector<RSSColor> rsscolors = { color4, color5 };
     symbol.SetRenderColor(rsscolors);
     auto colors3 = symbol.GetRenderColor();
     EXPECT_EQ(colors3.size(), 2); // this 2 is the size of RenderColor
@@ -191,7 +191,7 @@ HWTEST_F(OHHmSymbolTxtTest, OHHmSymbolTxtTest007, TestSize.Level1)
     TextStyle style;
     style.isSymbolGlyph = true;
     SPText::TextStyle textStyle;
-    int count = 5; // the numbers of animation playback
+    int count = 5;                      // the numbers of animation playback
     style.symbol.SetRepeatCount(count); // the 0 is the wholeSymbol or cumulative effect
     textStyle = AdapterTxt::Convert(style);
     EXPECT_EQ(textStyle.symbol.GetRepeatCount(), count);
@@ -261,12 +261,12 @@ HWTEST_F(OHHmSymbolTxtTest, OHHmSymbolTxtTest010, TestSize.Level1)
  */
 HWTEST_F(OHHmSymbolTxtTest, OHHmSymbolTxtTest011, TestSize.Level1)
 {
-    RSSColor color1 = {1.0, 255, 0, 0}; // the 1.0 is alpha, 255, 0, 0 is RGB
-    RSSColor color2 = {1.0, 0, 0, 0}; // the 1.0 is alpha, 0, 0, 0 is RGB
-    RSSColor color3 = {1.0, 255, 255, 0}; // the 1.0 is alpha, 255, 255, 0 is RGB
-    RSSColor color4 = {1.0, 255, 0, 255}; // the 1.0 is alpha, 255, 0, 255 is RGB
-    RSSColor color5 = {0.5, 255, 0, 0}; // the 0.5 is alpha, 255, 0, 0 is RGB
-    std::vector<RSSColor> colors = {color1, color2};
+    RSSColor color1 = { 1.0, 255, 0, 0 };   // the 1.0 is alpha, 255, 0, 0 is RGB
+    RSSColor color2 = { 1.0, 0, 0, 0 };     // the 1.0 is alpha, 0, 0, 0 is RGB
+    RSSColor color3 = { 1.0, 255, 255, 0 }; // the 1.0 is alpha, 255, 255, 0 is RGB
+    RSSColor color4 = { 1.0, 255, 0, 255 }; // the 1.0 is alpha, 255, 0, 255 is RGB
+    RSSColor color5 = { 0.5, 255, 0, 0 };   // the 0.5 is alpha, 255, 0, 0 is RGB
+    std::vector<RSSColor> colors = { color1, color2 };
     SPText::HMSymbolTxt symbolTxt;
     symbolTxt.SetRenderColor(color1);
     SPText::HMSymbolTxt symbolTxt1;

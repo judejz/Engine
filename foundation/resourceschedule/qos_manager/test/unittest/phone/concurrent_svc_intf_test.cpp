@@ -42,27 +42,18 @@ static int QueryInterval(int item)
 {
     IntervalReply rs;
     rs.rtgId = -1;
-    cout << "start to query renderService" <<endl;
-    OHOS::ConcurrentTask::ConcurrentTaskClient::GetInstance().QueryInterval(
-        item, rs);
+    cout << "start to query renderService" << endl;
+    OHOS::ConcurrentTask::ConcurrentTaskClient::GetInstance().QueryInterval(item, rs);
     return rs.rtgId;
 }
 
-void ConcurrentSvcIntfTest::SetUpTestCase()
-{
-}
+void ConcurrentSvcIntfTest::SetUpTestCase() {}
 
-void ConcurrentSvcIntfTest::TearDownTestCase()
-{
-}
+void ConcurrentSvcIntfTest::TearDownTestCase() {}
 
-void ConcurrentSvcIntfTest::SetUp()
-{
-}
+void ConcurrentSvcIntfTest::SetUp() {}
 
-void ConcurrentSvcIntfTest::TearDown()
-{
-}
+void ConcurrentSvcIntfTest::TearDown() {}
 
 /**
  * @tc.name: QueryBeforeGetPriv
@@ -122,5 +113,5 @@ HWTEST_F(ConcurrentSvcIntfTest, QueryInvalidValueTest, TestSize.Level1)
     int grpId = QueryInterval(QURRY_TYPE_MAX);
     EXPECT_LT(grpId, 0);
 }
-}
-}
+} // namespace ConcurrentTask
+} // namespace OHOS

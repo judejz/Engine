@@ -38,9 +38,7 @@ const std::string KvDBProperties::PAGE_SIZE = "pageSize";
 const std::string KvDBProperties::INDEX_TYPE = "indexType";
 const std::string KvDBProperties::CACHE_SIZE = "cacheSize";
 
-KvDBProperties::KvDBProperties()
-    : cipherType_(CipherType::AES_256_GCM)
-{}
+KvDBProperties::KvDBProperties() : cipherType_(CipherType::AES_256_GCM) {}
 
 KvDBProperties::~KvDBProperties() {}
 
@@ -58,19 +56,19 @@ std::string KvDBProperties::GetStoreSubDirectory(int type)
     }
 }
 
-void KvDBProperties::GetPassword(CipherType &type, CipherPassword &password) const
+void KvDBProperties::GetPassword(CipherType& type, CipherPassword& password) const
 {
     type = cipherType_;
     password = password_;
 }
 
-void KvDBProperties::SetPassword(CipherType type, const CipherPassword &password)
+void KvDBProperties::SetPassword(CipherType type, const CipherPassword& password)
 {
     cipherType_ = type;
     password_ = password;
 }
 
-void KvDBProperties::SetSchema(const SchemaObject &schema)
+void KvDBProperties::SetSchema(const SchemaObject& schema)
 {
     schema_ = schema;
 }
@@ -90,7 +88,7 @@ int KvDBProperties::GetSecFlag() const
     return GetIntProp(KvDBProperties::SECURITY_FLAG, 0);
 }
 
-const SchemaObject &KvDBProperties::GetSchemaConstRef() const
+const SchemaObject& KvDBProperties::GetSchemaConstRef() const
 {
     return schema_;
 }

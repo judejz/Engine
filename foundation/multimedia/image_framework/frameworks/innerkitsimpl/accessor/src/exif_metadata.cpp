@@ -56,14 +56,12 @@ const std::set<std::string_view> HW_SPECIAL_KEYS = {
     "MicroVideoPresentationTimestampUS",
     "HwUnknow",
 };
-const unsigned char INIT_HW_DATA[] = {
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x48, 0x55, 0x41, 0x57, 0x45, 0x49, 0x00,
-    0x00, 0x4D, 0x4D, 0x00, 0x2A, 0x00, 0x00, 0x00, 0x08, 0x00, 0x01, 0x02, 0x00,
-    0x00, 0x04, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00
-};
+const unsigned char INIT_HW_DATA[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x48, 0x55, 0x41, 0x57, 0x45, 0x49, 0x00,
+    0x00, 0x4D, 0x4D, 0x00, 0x2A, 0x00, 0x00, 0x00, 0x08, 0x00, 0x01, 0x02, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x01,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 
-template <typename T, typename U> std::istream &OutputRational(std::istream &is, T &r)
+template<typename T, typename U>
+std::istream& OutputRational(std::istream& is, T& r)
 {
     U nominator = 0;
     U denominator = 0;
@@ -78,12 +76,12 @@ template <typename T, typename U> std::istream &OutputRational(std::istream &is,
     return is;
 }
 
-std::istream &operator >> (std::istream &is, ExifRational &r)
+std::istream& operator>>(std::istream& is, ExifRational& r)
 {
     return OutputRational<ExifRational, uint32_t>(is, r);
 }
 
-std::istream &operator >> (std::istream &is, ExifSRational &r)
+std::istream& operator>>(std::istream& is, ExifSRational& r)
 {
     return OutputRational<ExifSRational, int32_t>(is, r);
 }
@@ -92,7 +90,7 @@ std::set<ExifTag> UndefinedByte = { EXIF_TAG_SCENE_TYPE, EXIF_TAG_COMPONENTS_CON
 
 ExifMetadata::ExifMetadata() : exifData_(nullptr) {}
 
-ExifMetadata::ExifMetadata(ExifData *exifData) : exifData_(exifData) {}
+ExifMetadata::ExifMetadata(ExifData* exifData) : exifData_(exifData) {}
 
 ExifMetadata::~ExifMetadata()
 {
@@ -102,7 +100,7 @@ ExifMetadata::~ExifMetadata()
     }
 }
 
-int ExifMetadata::GetValue(const std::string &key, std::string &value) const
+int ExifMetadata::GetValue(const std::string& key, std::string& value) const
 {
     value.clear();
     IMAGE_LOGD("Retrieving value for key: %{public}s", key.c_str());
@@ -122,7 +120,7 @@ int ExifMetadata::GetValue(const std::string &key, std::string &value) const
         return HandleHwMnote(key, value);
     } else {
         auto tag = exif_tag_from_name(key.c_str());
-        ExifEntry *entry = GetEntry(key);
+        ExifEntry* entry = GetEntry(key);
         if (entry == nullptr) {
             IMAGE_LOGD("Exif data entry returned null for key: %{public}s, tag: %{public}d", key.c_str(), tag);
             return ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
@@ -139,11 +137,11 @@ int ExifMetadata::GetValue(const std::string &key, std::string &value) const
     return SUCCESS;
 }
 
-int ExifMetadata::HandleMakerNote(std::string &value) const
+int ExifMetadata::HandleMakerNote(std::string& value) const
 {
     value.clear();
     std::vector<char> tagValueChar(TAG_VALUE_SIZE, 0);
-    ExifMnoteData *md = exif_data_get_mnote_data(exifData_);
+    ExifMnoteData* md = exif_data_get_mnote_data(exifData_);
     if (md == nullptr) {
         IMAGE_LOGD("Exif data mnote data md is a nullptr.");
         return ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
@@ -152,15 +150,15 @@ int ExifMetadata::HandleMakerNote(std::string &value) const
         IMAGE_LOGD("Exif data mnote data md is not ours md.");
         return ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
     }
-    MnoteHuaweiEntryCount *ec = nullptr;
-    mnote_huawei_get_entry_count(reinterpret_cast<ExifMnoteDataHuawei *>(md), &ec);
+    MnoteHuaweiEntryCount* ec = nullptr;
+    mnote_huawei_get_entry_count(reinterpret_cast<ExifMnoteDataHuawei*>(md), &ec);
     if (ec == nullptr) {
         return ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
     }
 
     for (unsigned int i = 0; i < ec->size; i++) {
-        MnoteHuaweiEntry *entry = ec->entries[i];
-        const char *mnoteKey = mnote_huawei_tag_get_name(entry->tag);
+        MnoteHuaweiEntry* entry = ec->entries[i];
+        const char* mnoteKey = mnote_huawei_tag_get_name(entry->tag);
         if (HW_SPECIAL_KEYS.find(mnoteKey) != HW_SPECIAL_KEYS.end()) {
             continue;
         }
@@ -176,11 +174,11 @@ int ExifMetadata::HandleMakerNote(std::string &value) const
     return SUCCESS;
 }
 
-int ExifMetadata::HandleHwMnote(const std::string &key, std::string &value) const
+int ExifMetadata::HandleHwMnote(const std::string& key, std::string& value) const
 {
     value = DEFAULT_EXIF_VALUE;
     char tagValueChar[TAG_VALUE_SIZE];
-    ExifMnoteData *md = exif_data_get_mnote_data(exifData_);
+    ExifMnoteData* md = exif_data_get_mnote_data(exifData_);
     if (md == nullptr) {
         IMAGE_LOGD("Exif data mnote data md is nullptr");
         return SUCCESS;
@@ -189,13 +187,13 @@ int ExifMetadata::HandleHwMnote(const std::string &key, std::string &value) cons
         IMAGE_LOGE("Exif data returned null for key: %{public}s", key.c_str());
         return SUCCESS;
     }
-    MnoteHuaweiEntryCount *ec = nullptr;
-    mnote_huawei_get_entry_count(reinterpret_cast<ExifMnoteDataHuawei *>(md), &ec);
+    MnoteHuaweiEntryCount* ec = nullptr;
+    mnote_huawei_get_entry_count(reinterpret_cast<ExifMnoteDataHuawei*>(md), &ec);
     if (ec == nullptr) {
         return ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
     }
     for (unsigned int i = 0; i < ec->size; i++) {
-        MnoteHuaweiEntry *entry = ec->entries[i];
+        MnoteHuaweiEntry* entry = ec->entries[i];
         if (key == mnote_huawei_tag_get_name(entry->tag)) {
             mnote_huawei_entry_get_value(entry, tagValueChar, sizeof(tagValueChar));
             value = tagValueChar;
@@ -205,7 +203,7 @@ int ExifMetadata::HandleHwMnote(const std::string &key, std::string &value) cons
     return SUCCESS;
 }
 
-ExifData *ExifMetadata::GetExifData()
+ExifData* ExifMetadata::GetExifData()
 {
     return exifData_;
 }
@@ -249,16 +247,16 @@ bool ExifMetadata::CreateExifdata()
 
 std::shared_ptr<ExifMetadata> ExifMetadata::Clone()
 {
-    ExifData *exifData = this->GetExifData();
+    ExifData* exifData = this->GetExifData();
 
-    unsigned char *dataBlob = nullptr;
+    unsigned char* dataBlob = nullptr;
     uint32_t size = 0;
     TiffParser::Encode(&dataBlob, size, exifData);
     if (dataBlob == nullptr) {
         return nullptr;
     }
 
-    ExifData *newExifData = nullptr;
+    ExifData* newExifData = nullptr;
     TiffParser::Decode(dataBlob, size, &newExifData);
     if (newExifData == nullptr) {
         return nullptr;
@@ -271,9 +269,9 @@ std::shared_ptr<ExifMetadata> ExifMetadata::Clone()
     return exifDataPtr;
 }
 
-ExifEntry *ExifMetadata::CreateEntry(const std::string &key, const ExifTag &tag, const size_t valueLen)
+ExifEntry* ExifMetadata::CreateEntry(const std::string& key, const ExifTag& tag, const size_t valueLen)
 {
-    ExifEntry *entry = exif_entry_new();
+    ExifEntry* entry = exif_entry_new();
     if (entry == nullptr) {
         IMAGE_LOGE("Failed to create new ExifEntry.");
         return nullptr;
@@ -287,7 +285,7 @@ ExifEntry *ExifMetadata::CreateEntry(const std::string &key, const ExifTag &tag,
         exif_content_remove_entry(exifData_->ifd[ifdindex], entry);
 
         // Create a memory allocator to manage this ExifEntry
-        ExifMem *exifMem = exif_mem_new_default();
+        ExifMem* exifMem = exif_mem_new_default();
         if (exifMem == nullptr) {
             IMAGE_LOGE("Failed to create memory allocator for ExifEntry.");
             return nullptr;
@@ -302,7 +300,7 @@ ExifEntry *ExifMetadata::CreateEntry(const std::string &key, const ExifTag &tag,
         }
 
         // Allocate memory to use for holding the tag data
-        void *buffer = exif_mem_alloc(exifMem, valueLen);
+        void* buffer = exif_mem_alloc(exifMem, valueLen);
         if (buffer == nullptr) {
             IMAGE_LOGE("Failed to allocate memory for tag data.");
             exif_entry_unref(entry);
@@ -311,7 +309,7 @@ ExifEntry *ExifMetadata::CreateEntry(const std::string &key, const ExifTag &tag,
         }
 
         // Fill in the entry
-        entry->data = static_cast<unsigned char *>(buffer);
+        entry->data = static_cast<unsigned char*>(buffer);
         entry->size = valueLen;
         entry->tag = tag;
         entry->components = valueLen;
@@ -327,9 +325,9 @@ ExifEntry *ExifMetadata::CreateEntry(const std::string &key, const ExifTag &tag,
     return entry;
 }
 
-MnoteHuaweiEntry *ExifMetadata::CreateHwEntry(const std::string &key)
+MnoteHuaweiEntry* ExifMetadata::CreateHwEntry(const std::string& key)
 {
-    ExifMnoteData *md = exif_data_get_mnote_data (exifData_);
+    ExifMnoteData* md = exif_data_get_mnote_data(exifData_);
     if (!is_huawei_md(md)) {
         IMAGE_LOGE("Failed to create MnoteHuaweiEntry is not Huawei MakeNote.");
         return nullptr;
@@ -347,17 +345,17 @@ MnoteHuaweiEntry *ExifMetadata::CreateHwEntry(const std::string &key)
     return entry;
 }
 
-void ExifMetadata::ReallocEntry(ExifEntry *ptrEntry, const size_t valueLen)
+void ExifMetadata::ReallocEntry(ExifEntry* ptrEntry, const size_t valueLen)
 {
     // Create a memory allocator to manage this ExifEntry
-    ExifMem *exifMem = exif_mem_new_default();
+    ExifMem* exifMem = exif_mem_new_default();
     if (exifMem == nullptr) {
         IMAGE_LOGE("Failed to create memory allocator for ExifEntry. Value length: %{public}zu", valueLen);
         return;
     }
     auto buf = exif_mem_realloc(exifMem, ptrEntry->data, valueLen);
     if (buf != nullptr) {
-        ptrEntry->data = static_cast<unsigned char *>(buf);
+        ptrEntry->data = static_cast<unsigned char*>(buf);
         ptrEntry->size = exif_format_get_size(ptrEntry->format) * valueLen;
         ptrEntry->components = exif_format_get_size(ptrEntry->format) * valueLen;
     } else {
@@ -366,11 +364,11 @@ void ExifMetadata::ReallocEntry(ExifEntry *ptrEntry, const size_t valueLen)
     exif_mem_unref(exifMem);
 }
 
-ExifEntry *ExifMetadata::GetEntry(const std::string &key, const size_t valueLen)
+ExifEntry* ExifMetadata::GetEntry(const std::string& key, const size_t valueLen)
 {
     IMAGE_LOGD("GetEntry key is %{public}s.", key.c_str());
     ExifTag tag = exif_tag_from_name(key.c_str());
-    ExifEntry *entry;
+    ExifEntry* entry;
     if (tag == 0x0001 || tag == 0x0002) {
         ExifIfd ifd = exif_ifd_from_name(key.c_str());
         entry = exif_content_get_entry(exifData_->ifd[ifd], tag);
@@ -395,11 +393,11 @@ ExifEntry *ExifMetadata::GetEntry(const std::string &key, const size_t valueLen)
     return entry;
 }
 
-ExifEntry *ExifMetadata::GetEntry(const std::string &key) const
+ExifEntry* ExifMetadata::GetEntry(const std::string& key) const
 {
     IMAGE_LOGD("GetEntry by key is %{public}s.", key.c_str());
     ExifTag tag = exif_tag_from_name(key.c_str());
-    ExifEntry *entry = nullptr;
+    ExifEntry* entry = nullptr;
     if (tag == 0x0001 || tag == 0x0002) {
         ExifIfd ifd = exif_ifd_from_name(key.c_str());
         entry = exif_content_get_entry(exifData_->ifd[ifd], tag);
@@ -409,7 +407,7 @@ ExifEntry *ExifMetadata::GetEntry(const std::string &key) const
     return entry;
 }
 
-bool ExifMetadata::SetShort(ExifEntry *ptrEntry, const ExifByteOrder &order, const std::string &value)
+bool ExifMetadata::SetShort(ExifEntry* ptrEntry, const ExifByteOrder& order, const std::string& value)
 {
     std::istringstream is(value);
     unsigned long icount = 0;
@@ -426,7 +424,7 @@ bool ExifMetadata::SetShort(ExifEntry *ptrEntry, const ExifByteOrder &order, con
     return true;
 }
 
-bool ExifMetadata::SetLong(ExifEntry *ptrEntry, const ExifByteOrder &order, const std::string &value)
+bool ExifMetadata::SetLong(ExifEntry* ptrEntry, const ExifByteOrder& order, const std::string& value)
 {
     std::istringstream is(value);
     unsigned long icount = 0;
@@ -443,7 +441,7 @@ bool ExifMetadata::SetLong(ExifEntry *ptrEntry, const ExifByteOrder &order, cons
     return true;
 }
 
-bool ExifMetadata::SetSShort(ExifEntry *ptrEntry, const ExifByteOrder &order, const std::string &value)
+bool ExifMetadata::SetSShort(ExifEntry* ptrEntry, const ExifByteOrder& order, const std::string& value)
 {
     std::istringstream is(value);
     unsigned long icount = 0;
@@ -460,7 +458,7 @@ bool ExifMetadata::SetSShort(ExifEntry *ptrEntry, const ExifByteOrder &order, co
     return true;
 }
 
-bool ExifMetadata::SetSLong(ExifEntry *ptrEntry, const ExifByteOrder &order, const std::string &value)
+bool ExifMetadata::SetSLong(ExifEntry* ptrEntry, const ExifByteOrder& order, const std::string& value)
 {
     std::istringstream is(value);
     unsigned long icount = 0;
@@ -477,7 +475,7 @@ bool ExifMetadata::SetSLong(ExifEntry *ptrEntry, const ExifByteOrder &order, con
     return true;
 }
 
-bool ExifMetadata::SetRational(ExifEntry *ptrEntry, const ExifByteOrder &order, const std::string &value)
+bool ExifMetadata::SetRational(ExifEntry* ptrEntry, const ExifByteOrder& order, const std::string& value)
 {
     std::istringstream is(value);
     unsigned long icount = 0;
@@ -495,7 +493,7 @@ bool ExifMetadata::SetRational(ExifEntry *ptrEntry, const ExifByteOrder &order, 
     return true;
 }
 
-bool ExifMetadata::SetSRational(ExifEntry *ptrEntry, const ExifByteOrder &order, const std::string &value)
+bool ExifMetadata::SetSRational(ExifEntry* ptrEntry, const ExifByteOrder& order, const std::string& value)
 {
     std::istringstream is(value);
     unsigned long icount = 0;
@@ -513,7 +511,7 @@ bool ExifMetadata::SetSRational(ExifEntry *ptrEntry, const ExifByteOrder &order,
     return true;
 }
 
-bool ExifMetadata::SetByte(ExifEntry *ptrEntry, const std::string &value)
+bool ExifMetadata::SetByte(ExifEntry* ptrEntry, const std::string& value)
 {
     std::string result = std::accumulate(value.begin(), value.end(), std::string(), [](std::string res, char a) {
         if (a != ' ') {
@@ -521,7 +519,7 @@ bool ExifMetadata::SetByte(ExifEntry *ptrEntry, const std::string &value)
         }
         return res;
     });
-    const char *p = result.c_str();
+    const char* p = result.c_str();
     int valueLen = static_cast<int>(result.length());
     for (int i = 0; i < valueLen && i < static_cast<int>(ptrEntry->size); i++) {
         *(ptrEntry->data + i) = p[i] - '0';
@@ -529,7 +527,7 @@ bool ExifMetadata::SetByte(ExifEntry *ptrEntry, const std::string &value)
     return true;
 }
 
-bool ExifMetadata::SetMem(ExifEntry *ptrEntry, const std::string &value, const size_t valueLen)
+bool ExifMetadata::SetMem(ExifEntry* ptrEntry, const std::string& value, const size_t valueLen)
 {
     if (UndefinedByte.find(ptrEntry->tag) != UndefinedByte.end()) {
         return SetByte(ptrEntry, value);
@@ -541,7 +539,7 @@ bool ExifMetadata::SetMem(ExifEntry *ptrEntry, const std::string &value, const s
     return true;
 }
 
-bool ExifMetadata::SetValue(const std::string &key, const std::string &value)
+bool ExifMetadata::SetValue(const std::string& key, const std::string& value)
 {
     if (exifData_ == nullptr) {
         IMAGE_LOGE("Exif data is null. Cannot set value for key: %{public}s", key.c_str());
@@ -557,8 +555,7 @@ bool ExifMetadata::SetValue(const std::string &key, const std::string &value)
         return false;
     }
 
-    if ((key.size() > KEY_SIZE && key.substr(0, KEY_SIZE) == "Hw") ||
-        IsSpecialHwKey(key)) {
+    if ((key.size() > KEY_SIZE && key.substr(0, KEY_SIZE) == "Hw") || IsSpecialHwKey(key)) {
         IMAGE_LOGD("Set HwMoteValue %{public}s", value.c_str());
         return SetHwMoteValue(key, result.second);
     }
@@ -566,10 +563,10 @@ bool ExifMetadata::SetValue(const std::string &key, const std::string &value)
     return SetCommonValue(key, result.second);
 }
 
-bool ExifMetadata::SetHwMoteValue(const std::string &key, const std::string &value)
+bool ExifMetadata::SetHwMoteValue(const std::string& key, const std::string& value)
 {
     bool isNewMaker = false;
-    ExifMnoteData *md = GetHwMnoteData(isNewMaker);
+    ExifMnoteData* md = GetHwMnoteData(isNewMaker);
     if (!is_huawei_md(md)) {
         IMAGE_LOGD("Makernote is not huawei makernote.");
         return false;
@@ -581,7 +578,7 @@ bool ExifMetadata::SetHwMoteValue(const std::string &key, const std::string &val
         return false;
     }
 
-    auto *entry = exif_mnote_data_huawei_get_entry_by_tag(reinterpret_cast<ExifMnoteDataHuawei *>(md), hwTag);
+    auto* entry = exif_mnote_data_huawei_get_entry_by_tag(reinterpret_cast<ExifMnoteDataHuawei*>(md), hwTag);
     if (!entry) {
         entry = CreateHwEntry(key);
         if (!entry) {
@@ -595,10 +592,10 @@ bool ExifMetadata::SetHwMoteValue(const std::string &key, const std::string &val
         }
 
         mnote_huawei_entry_free_contour(entry);
-        entry = exif_mnote_data_huawei_get_entry_by_tag(reinterpret_cast<ExifMnoteDataHuawei *>(md), hwTag);
+        entry = exif_mnote_data_huawei_get_entry_by_tag(reinterpret_cast<ExifMnoteDataHuawei*>(md), hwTag);
     }
 
-    const char *data = value.c_str();
+    const char* data = value.c_str();
     int dataLen = value.length();
     int ret = mnote_huawei_entry_set_value(entry, data, dataLen);
     if (ret == 0 && isNewMaker && hwTag != MNOTE_HUAWEI_CAPTURE_MODE) {
@@ -608,17 +605,17 @@ bool ExifMetadata::SetHwMoteValue(const std::string &key, const std::string &val
     return ret == 0 ? true : false;
 }
 
-ExifMnoteData* ExifMetadata::GetHwMnoteData(bool &isNewMaker)
+ExifMnoteData* ExifMetadata::GetHwMnoteData(bool& isNewMaker)
 {
     if (exifData_ == nullptr) {
         return nullptr;
     }
-    ExifMnoteData *md = exif_data_get_mnote_data(exifData_);
+    ExifMnoteData* md = exif_data_get_mnote_data(exifData_);
     if (md != nullptr) {
         return md;
     }
     IMAGE_LOGD("Makenote not exist & ready to init makernote with hw entry.");
-    ExifMem *mem = exif_data_get_priv_mem(exifData_);
+    ExifMem* mem = exif_data_get_priv_mem(exifData_);
     if (mem == nullptr) {
         IMAGE_LOGE("GetHwMnoteData exif data with no ExifMem.");
         return nullptr;
@@ -628,7 +625,7 @@ ExifMnoteData* ExifMetadata::GetHwMnoteData(bool &isNewMaker)
         IMAGE_LOGE("GetHwMnoteData new mnote hw data failed.");
         return nullptr;
     }
-    exif_data_set_priv_md(exifData_, (ExifMnoteData *)md);
+    exif_data_set_priv_md(exifData_, (ExifMnoteData*)md);
     unsigned long hwsize = sizeof(INIT_HW_DATA) / sizeof(INIT_HW_DATA[0]);
     md->methods.load(md, INIT_HW_DATA, hwsize);
     auto makernote = CreateEntry("MakerNote", EXIF_TAG_MAKER_NOTE, hwsize);
@@ -636,18 +633,18 @@ ExifMnoteData* ExifMetadata::GetHwMnoteData(bool &isNewMaker)
         IMAGE_LOGE("GetHwMnoteData create maker note failed.");
         return nullptr;
     }
-    if (memcpy_s(makernote->data, hwsize - EXIF_HEAD_SIZE, INIT_HW_DATA + EXIF_HEAD_SIZE,
-        hwsize - EXIF_HEAD_SIZE) != 0) {
+    if (memcpy_s(makernote->data, hwsize - EXIF_HEAD_SIZE, INIT_HW_DATA + EXIF_HEAD_SIZE, hwsize - EXIF_HEAD_SIZE) !=
+        0) {
         IMAGE_LOGE("Failed to copy memory for ExifEntry. Requested size: %{public}lu", hwsize);
     }
     isNewMaker = true;
     return md;
 }
 
-bool ExifMetadata::SetCommonValue(const std::string &key, const std::string &value)
+bool ExifMetadata::SetCommonValue(const std::string& key, const std::string& value)
 {
     size_t valueLen = value.length();
-    ExifEntry *ptrEntry = GetEntry(key, valueLen);
+    ExifEntry* ptrEntry = GetEntry(key, valueLen);
     if (ptrEntry == nullptr) {
         return false;
     }
@@ -686,7 +683,7 @@ bool ExifMetadata::SetCommonValue(const std::string &key, const std::string &val
     return isSetSuccess;
 }
 
-bool ExifMetadata::RemoveEntry(const std::string &key)
+bool ExifMetadata::RemoveEntry(const std::string& key)
 {
     bool isSuccess = false;
     if (!(exifData_ && ExifMetadatFormatter::IsModifyAllowed(key))) {
@@ -694,12 +691,11 @@ bool ExifMetadata::RemoveEntry(const std::string &key)
         return isSuccess;
     }
 
-    if ((key.size() > KEY_SIZE && key.substr(0, KEY_SIZE) == "Hw") ||
-        IsSpecialHwKey(key)) {
+    if ((key.size() > KEY_SIZE && key.substr(0, KEY_SIZE) == "Hw") || IsSpecialHwKey(key)) {
         return RemoveHwEntry(key);
     }
 
-    ExifEntry *entry = GetEntry(key);
+    ExifEntry* entry = GetEntry(key);
     if (!entry) {
         IMAGE_LOGD("RemoveEntry failed, can not find entry for key: %{public}s", key.c_str());
         return isSuccess;
@@ -711,9 +707,9 @@ bool ExifMetadata::RemoveEntry(const std::string &key)
     return isSuccess;
 }
 
-bool ExifMetadata::RemoveHwEntry(const std::string &key)
+bool ExifMetadata::RemoveHwEntry(const std::string& key)
 {
-    ExifMnoteData *md = exif_data_get_mnote_data(exifData_);
+    ExifMnoteData* md = exif_data_get_mnote_data(exifData_);
 
     if (!is_huawei_md(md)) {
         IMAGE_LOGD("Exif makernote is not huawei makernote");
@@ -721,7 +717,7 @@ bool ExifMetadata::RemoveHwEntry(const std::string &key)
     }
 
     MnoteHuaweiTag tag = mnote_huawei_tag_from_name(key.c_str());
-    auto *entry = exif_mnote_data_huawei_get_entry_by_tag((ExifMnoteDataHuawei*) md, tag);
+    auto* entry = exif_mnote_data_huawei_get_entry_by_tag((ExifMnoteDataHuawei*)md, tag);
     if (!entry) {
         IMAGE_LOGE("Get entry by tag failed, there is no entry for key: %{public}s", key.c_str());
         return false;
@@ -731,18 +727,18 @@ bool ExifMetadata::RemoveHwEntry(const std::string &key)
     return true;
 }
 
-bool ExifMetadata::IsSpecialHwKey(const std::string &key) const
+bool ExifMetadata::IsSpecialHwKey(const std::string& key) const
 {
     auto iter = HW_SPECIAL_KEYS.find(key);
     return (iter != HW_SPECIAL_KEYS.end());
 }
 
-void ExifMetadata::GetFilterArea(const std::vector<std::string> &exifKeys,
-                                 std::vector<std::pair<uint32_t, uint32_t>> &ranges)
+void ExifMetadata::GetFilterArea(
+    const std::vector<std::string>& exifKeys, std::vector<std::pair<uint32_t, uint32_t>>& ranges)
 {
     if (exifData_ == nullptr) {
         IMAGE_LOGD("Exif data is null");
-        return ;
+        return;
     }
     for (int keySize = 0; keySize < exifKeys.size(); keySize++) {
         ExifTag tag = exif_tag_from_name(exifKeys[keySize].c_str());
@@ -750,23 +746,23 @@ void ExifMetadata::GetFilterArea(const std::vector<std::string> &exifKeys,
     }
 }
 
-void ExifMetadata::FindRanges(const ExifTag &tag, std::vector<std::pair<uint32_t, uint32_t>> &ranges)
+void ExifMetadata::FindRanges(const ExifTag& tag, std::vector<std::pair<uint32_t, uint32_t>>& ranges)
 {
     bool hasRange = false;
 
     int ifd = 0;
     while (ifd < EXIF_IFD_COUNT && !hasRange) {
-        ExifContent *content = exifData_->ifd[ifd];
+        ExifContent* content = exifData_->ifd[ifd];
         if (!content) {
             IMAGE_LOGD("IFD content is null, ifd: %{public}d.", ifd);
-            return ;
+            return;
         }
 
         int i = 0;
         while (i < content->count && !hasRange) {
             if (tag == content->entries[i]->tag) {
                 std::pair<uint32_t, uint32_t> range =
-                        std::make_pair(content->entries[i]->offset, content->entries[i]->size);
+                    std::make_pair(content->entries[i]->offset, content->entries[i]->size);
                 ranges.push_back(range);
                 hasRange = true;
             }

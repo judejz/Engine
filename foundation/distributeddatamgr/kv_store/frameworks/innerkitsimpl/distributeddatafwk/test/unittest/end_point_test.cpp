@@ -32,7 +32,7 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
-    static std::string GetKey(const std::string &key);
+    static std::string GetKey(const std::string& key);
     static std::shared_ptr<SingleKvStore> kvStore_; // declare kvstore instance.
     static Status status_;
     static std::string deviceId_;
@@ -77,11 +77,9 @@ void EndPointTest::TearDownTestCase(void)
     (void)remove("/data/service/el1/public/database/odmf");
 }
 
-void EndPointTest::SetUp(void)
-{}
+void EndPointTest::SetUp(void) {}
 
-void EndPointTest::TearDown(void)
-{}
+void EndPointTest::TearDown(void) {}
 
 std::string EndPointTest::GetKey(const std::string& key)
 {
@@ -106,19 +104,19 @@ public:
         return Status::SUCCESS;
     }
 
-    Status RegOnDataReceive(const RecvHandler &callback) override
+    Status RegOnDataReceive(const RecvHandler& callback) override
     {
         return Status::SUCCESS;
     }
 
-    Status SendData(const std::string &dtsIdentifier, const uint8_t *data, uint32_t length) override
+    Status SendData(const std::string& dtsIdentifier, const uint8_t* data, uint32_t length) override
     {
         return Status::SUCCESS;
     }
 
-    uint32_t GetMtuSize(const std::string &identifier) override
+    uint32_t GetMtuSize(const std::string& identifier) override
     {
-        return 1 * 1024  * 1024; // 1 * 1024 * 1024 Byte.
+        return 1 * 1024 * 1024; // 1 * 1024 * 1024 Byte.
     }
 
     std::string GetLocalDeviceInfos() override
@@ -126,24 +124,24 @@ public:
         return "Mock Device";
     }
 
-    bool IsSaferThanDevice(int securityLevel, const std::string &devId) override
+    bool IsSaferThanDevice(int securityLevel, const std::string& devId) override
     {
         return true;
     }
 
-    bool HasDataSyncPermission(const StoreBriefInfo &param, uint8_t flag) override
+    bool HasDataSyncPermission(const StoreBriefInfo& param, uint8_t flag) override
     {
         return true;
     }
 };
 
 /**
-* @tc.name: SetEndpoint001
-* @tc.desc: test the SetEndpoint(std::shared_ptr<Endpoint> endpoint)
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: SQL
-*/
+ * @tc.name: SetEndpoint001
+ * @tc.desc: test the SetEndpoint(std::shared_ptr<Endpoint> endpoint)
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: SQL
+ */
 HWTEST_F(EndPointTest, SetEndpoint001, TestSize.Level1)
 {
     DistributedKvDataManager manager;
@@ -153,12 +151,12 @@ HWTEST_F(EndPointTest, SetEndpoint001, TestSize.Level1)
 }
 
 /**
-* @tc.name: SetEndpoint002
-* @tc.desc: test the SetEndpoint(std::shared_ptr<Endpoint> endpoint)
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: SQL
-*/
+ * @tc.name: SetEndpoint002
+ * @tc.desc: test the SetEndpoint(std::shared_ptr<Endpoint> endpoint)
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: SQL
+ */
 HWTEST_F(EndPointTest, SetEndpoint002, TestSize.Level1)
 {
     DistributedKvDataManager manager;
@@ -182,7 +180,7 @@ HWTEST_F(EndPointTest, SetIdentifier001, TestSize.Level1)
     EXPECT_NE(kvStore_, nullptr) << "kvStorePtr is null.";
     AppId appId = { "odmf" };
     StoreId storeId = { "test_storeid" };
-    std::vector<std::string> targetDev = {"devicid1", "devicid2"};
+    std::vector<std::string> targetDev = { "devicid1", "devicid2" };
     std::string accountId = "testAccount";
     std::shared_ptr<EndpointMock> endpoint = std::make_shared<EndpointMock>();
     Status status = manager.SetEndpoint(endpoint);
@@ -204,7 +202,7 @@ HWTEST_F(EndPointTest, SetIdentifier002, TestSize.Level1)
     EXPECT_NE(kvStore_, nullptr) << "kvStorePtr is null.";
     AppId appId = { "" };
     StoreId storeId = { "" };
-    std::vector<std::string> targetDev = {"devicid1", "devicid2"};
+    std::vector<std::string> targetDev = { "devicid1", "devicid2" };
     std::string accountId = "testAccount";
     std::shared_ptr<EndpointMock> endpoint = std::make_shared<EndpointMock>();
     Status status = manager.SetEndpoint(endpoint);

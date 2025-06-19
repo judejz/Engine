@@ -50,8 +50,8 @@ const unsigned long LONG_TIME_INTERVAL_MILLSECONDS = 5;
 
 const unsigned int RECORDS_NUM_THOUSAND = 1000;
 
-KvStoreNbDelegate *g_kvStoreNbDelegate = nullptr;
-KvStoreDelegateManager *g_manager = nullptr;
+KvStoreNbDelegate* g_kvStoreNbDelegate = nullptr;
+KvStoreDelegateManager* g_manager = nullptr;
 
 class DistributeddbNbCrudTest : public testing::Test {
 public:
@@ -59,24 +59,21 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
-void DistributeddbNbCrudTest::SetUpTestCase(void)
-{
-}
+void DistributeddbNbCrudTest::SetUpTestCase(void) {}
 
-void DistributeddbNbCrudTest::TearDownTestCase(void)
-{
-}
+void DistributeddbNbCrudTest::TearDownTestCase(void) {}
 
 void DistributeddbNbCrudTest::SetUp(void)
 {
     RemoveDir(DistributedDBConstant::NB_DIRECTOR);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
@@ -93,11 +90,7 @@ void DistributeddbNbCrudTest::TearDown(void)
     RemoveDir(DistributedDBConstant::NB_DIRECTOR);
 }
 
-enum ReadOrWriteTag {
-    READ = 0,
-    WRITE = 1,
-    DELETE = 2
-};
+enum ReadOrWriteTag { READ = 0, WRITE = 1, DELETE = 2 };
 
 struct ConcurParam {
     unsigned int threadId_;
@@ -108,7 +101,7 @@ static std::mutex g_concurOperMutex;
 // the thread runnnig methods
 void ConcurOperThread(ConcurParam* args)
 {
-    auto paramsPtr = static_cast<ConcurParam *>(args);
+    auto paramsPtr = static_cast<ConcurParam*>(args);
     DBStatus status;
     Value valueResult;
 
@@ -119,8 +112,8 @@ void ConcurOperThread(ConcurParam* args)
             EXPECT_TRUE(DistributedDBNbTestTools::isValueEquals(valueResult, paramsPtr->entryPtr_->value));
         }
     } else if (paramsPtr->tag_ == WRITE) {
-        status = DistributedDBNbTestTools::Put(*g_kvStoreNbDelegate,
-            paramsPtr->entryPtr_->key, paramsPtr->entryPtr_->value);
+        status =
+            DistributedDBNbTestTools::Put(*g_kvStoreNbDelegate, paramsPtr->entryPtr_->key, paramsPtr->entryPtr_->value);
         ASSERT_EQ(status, DBStatus::OK);
 
         status = DistributedDBNbTestTools::Get(*g_kvStoreNbDelegate, paramsPtr->entryPtr_->key, valueResult);
@@ -144,19 +137,19 @@ void ConcurOperThread(ConcurParam* args)
     }
 }
 
-double NbCalculateTime(ConcurParam *&nbThreadParam, const Entry entryCurrent, const SysTime &start, SysDurTime dur)
+double NbCalculateTime(ConcurParam*& nbThreadParam, const Entry entryCurrent, const SysTime& start, SysDurTime dur)
 {
     SysTime end;
     nbThreadParam->entryPtr_->key = entryCurrent.key;
     nbThreadParam->entryPtr_->value = entryCurrent.value;
-    std::thread thread = std::thread(ConcurOperThread, reinterpret_cast<ConcurParam *>(nbThreadParam));
+    std::thread thread = std::thread(ConcurOperThread, reinterpret_cast<ConcurParam*>(nbThreadParam));
     thread.join();
 
     std::this_thread::sleep_for(std::chrono::duration<float, std::milli>(LONG_TIME_INTERVAL_MILLSECONDS));
     end = std::chrono::time_point_cast<std::chrono::microseconds>(std::chrono::steady_clock::now());
     dur = std::chrono::duration_cast<chrono::microseconds>(end - start);
-    double operInterval = static_cast<double>(dur.count()) * chrono::microseconds::period::num
-        / chrono::microseconds::period::den;
+    double operInterval =
+        static_cast<double>(dur.count()) * chrono::microseconds::period::num / chrono::microseconds::period::den;
     delete nbThreadParam->entryPtr_;
     nbThreadParam->entryPtr_ = nullptr;
     delete nbThreadParam;
@@ -1263,7 +1256,7 @@ HWTEST_F(DistributeddbNbCrudTest, Pressure005, TestSize.Level2)
     EXPECT_TRUE(status == NOT_FOUND);
 }
 
-void PressureForBasicCrud(Key &longKey, Value &valueResult)
+void PressureForBasicCrud(Key& longKey, Value& valueResult)
 {
     /**
      * @tc.steps: step1. put (longKey, VALUE_1) to local db.
@@ -1408,40 +1401,32 @@ HWTEST_F(DistributeddbNbCrudTest, Pressure006, TestSize.Level1)
     EXPECT_EQ(status, NOT_FOUND);
 }
 
-vector<Value> GenerateDataForBatch(vector<Key> &KeyCrud)
+vector<Value> GenerateDataForBatch(vector<Key>& KeyCrud)
 {
     DistributedDB::Key key1, key2, key3, key4, key5, key6, key7, key8;
-    key1 = {'a', 'b', 'c'};
-    key2 = {'a', 'b', 'c', 'd', 'e'};
-    key3 = {'a', 'b', 'c'};
-    key4 = {'a', 'b', 'c', 'd', 'a', 's', 'd'};
-    key5 = {'a', 'b', 'c', 'd', 's'};
-    key6 = {'b', 'c'};
-    key7 = {'d', 'a', 'b'};
-    key8 = {'d', 'a', 'b', 'c'};
-    KeyCrud = {
-        key1, key2, key3,
-        key4, key5, key6,
-        key7, key8
-    };
+    key1 = { 'a', 'b', 'c' };
+    key2 = { 'a', 'b', 'c', 'd', 'e' };
+    key3 = { 'a', 'b', 'c' };
+    key4 = { 'a', 'b', 'c', 'd', 'a', 's', 'd' };
+    key5 = { 'a', 'b', 'c', 'd', 's' };
+    key6 = { 'b', 'c' };
+    key7 = { 'd', 'a', 'b' };
+    key8 = { 'd', 'a', 'b', 'c' };
+    KeyCrud = { key1, key2, key3, key4, key5, key6, key7, key8 };
     DistributedDB::Value value1, value2, value3, value4, value5, value6, value7, value8;
-    value1 = {'l', 'o', 'c', 'a', 'l', 'V', '1'};
-    value2 = {'l', 'o', 'c', 'a', 'l', 'V', '2'};
-    value3 = {'s', 'y', 'n', 'V', '1'};
-    value4 = {'s', 'y', 'n', 'V', '2'};
-    value5 = {'s', 'y', 'n', 'V', '3'};
-    value6 = {'s', 'y', 'n', 'V', '4'};
-    value7 = {'s', 'y', 'n', 'V', '5'};
-    value8 = {'s', 'y', 'n', 'V', '6'};
-    vector<Value> ValueCrud = {
-        value1, value2, value3,
-        value4, value5, value6,
-        value7, value8
-    };
+    value1 = { 'l', 'o', 'c', 'a', 'l', 'V', '1' };
+    value2 = { 'l', 'o', 'c', 'a', 'l', 'V', '2' };
+    value3 = { 's', 'y', 'n', 'V', '1' };
+    value4 = { 's', 'y', 'n', 'V', '2' };
+    value5 = { 's', 'y', 'n', 'V', '3' };
+    value6 = { 's', 'y', 'n', 'V', '4' };
+    value7 = { 's', 'y', 'n', 'V', '5' };
+    value8 = { 's', 'y', 'n', 'V', '6' };
+    vector<Value> ValueCrud = { value1, value2, value3, value4, value5, value6, value7, value8 };
     return ValueCrud;
 }
 
-void PutData(vector<Key> &KeyCrud, vector<Value> &ValueCrud)
+void PutData(vector<Key>& KeyCrud, vector<Value>& ValueCrud)
 {
     ASSERT_TRUE(g_kvStoreNbDelegate != nullptr);
     DBStatus status;
@@ -1669,8 +1654,8 @@ void StartThreadForLongReadRead()
  */
 HWTEST_F(DistributeddbNbCrudTest, Concurrency002, TestSize.Level3)
 {
-    KvStoreNbDelegate *kvStoreNbDelegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* kvStoreNbDelegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     kvStoreNbDelegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, g_option);
     ASSERT_TRUE(manager != nullptr && kvStoreNbDelegate != nullptr);
 
@@ -1679,8 +1664,7 @@ HWTEST_F(DistributeddbNbCrudTest, Concurrency002, TestSize.Level3)
     GenerateRecords(RECORDS_NUM_THOUSAND, DEFAULT_START, allKeys, entriesBatch);
 
     DBStatus status;
-    for (unsigned int index = 0; index < RECORDS_NUM_THOUSAND; index++)
-    {
+    for (unsigned int index = 0; index < RECORDS_NUM_THOUSAND; index++) {
         status = kvStoreNbDelegate->Put(entriesBatch[index].key, entriesBatch[index].value);
         EXPECT_EQ(status, OK);
     }
@@ -1700,12 +1684,11 @@ HWTEST_F(DistributeddbNbCrudTest, Concurrency002, TestSize.Level3)
     EXPECT_TRUE(EndCaseDeleteDB(manager, kvStoreNbDelegate, STORE_ID_2, g_option.isMemoryDb));
 }
 
-void StartThreadForLongReadWrite(vector<Entry> &entriesBatch)
+void StartThreadForLongReadWrite(vector<Entry>& entriesBatch)
 {
     std::vector<std::thread> threads;
     std::random_device randDevReadKeyNo, randDevWriteKeyNo, randDevTag;
-    std::mt19937 genRandReadKeyNo(randDevReadKeyNo()), genRandWriteKeyNo(randDevWriteKeyNo()),
-        genRandTag(randDevTag());
+    std::mt19937 genRandReadKeyNo(randDevReadKeyNo()), genRandWriteKeyNo(randDevWriteKeyNo()), genRandTag(randDevTag());
     std::uniform_int_distribution<unsigned long> disRandReadKeyNo(READ_RECORDS_NUM_START, READ_RECORDS_NUM_END);
     std::uniform_int_distribution<unsigned long> disRandWriteKeyNo(WRITE_RECORDS_NUM_START, WRITE_RECORDS_NUM_END);
     std::uniform_int_distribution<unsigned long> disRandTag(READ, WRITE);
@@ -1750,8 +1733,8 @@ void StartThreadForLongReadWrite(vector<Entry> &entriesBatch)
  */
 HWTEST_F(DistributeddbNbCrudTest, Concurrency004, TestSize.Level3)
 {
-    KvStoreNbDelegate *kvStoreNbDelegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* kvStoreNbDelegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     kvStoreNbDelegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, g_option);
     ASSERT_TRUE(manager != nullptr && kvStoreNbDelegate != nullptr);
 
@@ -1776,11 +1759,11 @@ HWTEST_F(DistributeddbNbCrudTest, Concurrency004, TestSize.Level3)
     EXPECT_TRUE(EndCaseDeleteDB(manager, kvStoreNbDelegate, STORE_ID_2, g_option.isMemoryDb));
 }
 
-void JudgeInLongWriteWrite(vector<Entry> &entriesBatch, ConcurParam *threadParam, Entry &entryCurrent)
+void JudgeInLongWriteWrite(vector<Entry>& entriesBatch, ConcurParam* threadParam, Entry& entryCurrent)
 {
     bool isExist = false;
     if (threadParam->tag_ == WRITE) {
-        for (auto &entry : entriesBatch) {
+        for (auto& entry : entriesBatch) {
             if (CompareVector(entry.key, entryCurrent.key)) {
                 isExist = true;
             }
@@ -1797,7 +1780,7 @@ void JudgeInLongWriteWrite(vector<Entry> &entriesBatch, ConcurParam *threadParam
     }
 }
 
-void StartThreadForLongWriteWrite(vector<Entry> &entriesBatch)
+void StartThreadForLongWriteWrite(vector<Entry>& entriesBatch)
 {
     std::vector<std::thread> threads;
     std::random_device randDevWriteKeyNo, randDevDeleteKeyNo, randDevTag;
@@ -1848,8 +1831,8 @@ void StartThreadForLongWriteWrite(vector<Entry> &entriesBatch)
 #ifdef DB_RUNNIG
 HWTEST_F(DistributeddbNbCrudTest, Concurrency006, TestSize.Level3)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, g_option);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
 
@@ -1874,4 +1857,4 @@ HWTEST_F(DistributeddbNbCrudTest, Concurrency006, TestSize.Level3)
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_option.isMemoryDb));
 }
 #endif
-}
+} // namespace DistributeddbNbCrud

@@ -32,14 +32,12 @@ class PriorityScheme;
 
 class GstPluginFw final : public NoCopyable {
 public:
-    uint32_t Register(const std::vector<std::string> &canonicalPaths);
-    PluginClassBase *CreateObject(uint16_t interfaceID, const std::string &className, uint32_t &errorCode);
-    PluginClassBase *CreateObject(uint16_t interfaceID, uint16_t serviceType,
-                                  const std::map<std::string, AttrData> &capabilities,
-                                  const PriorityScheme &priorityScheme, uint32_t &errorCode);
+    uint32_t Register(const std::vector<std::string>& canonicalPaths);
+    PluginClassBase* CreateObject(uint16_t interfaceID, const std::string& className, uint32_t& errorCode);
+    PluginClassBase* CreateObject(uint16_t interfaceID, uint16_t serviceType,
+        const std::map<std::string, AttrData>& capabilities, const PriorityScheme& priorityScheme, uint32_t& errorCode);
     uint32_t GstPluginFwGetClassInfo(uint16_t interfaceID, uint16_t serviceType,
-                          const std::map<std::string, AttrData> &capabilities,
-                          std::vector<ClassInfo> &classesInfo);
+        const std::map<std::string, AttrData>& capabilities, std::vector<ClassInfo>& classesInfo);
     DECLARE_DELAYED_REF_SINGLETON(GstPluginFw);
 };
 } // namespace MultimediaPlugin

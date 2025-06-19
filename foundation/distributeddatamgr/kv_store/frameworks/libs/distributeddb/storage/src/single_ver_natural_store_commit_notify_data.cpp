@@ -21,28 +21,28 @@
 namespace DistributedDB {
 SingleVerNaturalStoreCommitNotifyData::SingleVerNaturalStoreCommitNotifyData() : conflictedFlag_(0) {}
 
-const std::list<Entry> SingleVerNaturalStoreCommitNotifyData::GetInsertedEntries(int &errCode) const
+const std::list<Entry> SingleVerNaturalStoreCommitNotifyData::GetInsertedEntries(int& errCode) const
 {
     return FilterEntriesByKey(insertedEntries_, keyFilter_, errCode);
 }
 
-const std::list<Entry> SingleVerNaturalStoreCommitNotifyData::GetUpdatedEntries(int &errCode) const
+const std::list<Entry> SingleVerNaturalStoreCommitNotifyData::GetUpdatedEntries(int& errCode) const
 {
     return FilterEntriesByKey(updatedEntries_, keyFilter_, errCode);
 }
 
-const std::list<Entry> SingleVerNaturalStoreCommitNotifyData::GetDeletedEntries(int &errCode) const
+const std::list<Entry> SingleVerNaturalStoreCommitNotifyData::GetDeletedEntries(int& errCode) const
 {
     return FilterEntriesByKey(deletedEntries_, keyFilter_, errCode);
 }
 
-const std::list<KvDBConflictEntry> SingleVerNaturalStoreCommitNotifyData::GetCommitConflicts(int &errCode) const
+const std::list<KvDBConflictEntry> SingleVerNaturalStoreCommitNotifyData::GetCommitConflicts(int& errCode) const
 {
     errCode = E_OK;
     return conflictedEntries_;
 }
 
-void SingleVerNaturalStoreCommitNotifyData::SetFilterKey(const Key &key)
+void SingleVerNaturalStoreCommitNotifyData::SetFilterKey(const Key& key)
 {
     keyFilter_ = key;
 }
@@ -51,7 +51,7 @@ bool SingleVerNaturalStoreCommitNotifyData::IsChangedDataEmpty() const
 {
     int errCode;
     return (!IsCleared() && GetInsertedEntries(errCode).empty() && GetUpdatedEntries(errCode).empty() &&
-        GetDeletedEntries(errCode).empty());
+            GetDeletedEntries(errCode).empty());
 }
 
 bool SingleVerNaturalStoreCommitNotifyData::IsConflictedDataEmpty() const
@@ -59,7 +59,7 @@ bool SingleVerNaturalStoreCommitNotifyData::IsConflictedDataEmpty() const
     return conflictedEntries_.empty();
 }
 
-int SingleVerNaturalStoreCommitNotifyData::InsertCommittedData(const Entry &entry, DataType dataType, bool needMerge)
+int SingleVerNaturalStoreCommitNotifyData::InsertCommittedData(const Entry& entry, DataType dataType, bool needMerge)
 {
     if (!needMerge) {
         return InsertEntry(dataType, entry);
@@ -95,7 +95,7 @@ int SingleVerNaturalStoreCommitNotifyData::InsertCommittedData(const Entry &entr
     return InsertEntry(type, entry);
 }
 
-int SingleVerNaturalStoreCommitNotifyData::InsertEntry(DataType dataType, const Entry &entry)
+int SingleVerNaturalStoreCommitNotifyData::InsertEntry(DataType dataType, const Entry& entry)
 {
     if (dataType == DataType::INSERT) {
         insertedEntries_.push_back(entry);
@@ -107,7 +107,7 @@ int SingleVerNaturalStoreCommitNotifyData::InsertEntry(DataType dataType, const 
     return E_OK;
 }
 
-int SingleVerNaturalStoreCommitNotifyData::InsertConflictedItem(const DataItemInfo &itemInfo, bool isOriginal)
+int SingleVerNaturalStoreCommitNotifyData::InsertConflictedItem(const DataItemInfo& itemInfo, bool isOriginal)
 {
     Key hashKey;
     DBCommon::CalcValueHash(itemInfo.dataItem.key, hashKey);
@@ -135,14 +135,14 @@ int SingleVerNaturalStoreCommitNotifyData::InsertConflictedItem(const DataItemIn
 }
 
 const std::list<Entry> SingleVerNaturalStoreCommitNotifyData::FilterEntriesByKey(
-    const std::list<Entry> &entries, const Key &filterKey, int &errCode)
+    const std::list<Entry>& entries, const Key& filterKey, int& errCode)
 {
     errCode = E_OK;
     if (filterKey.empty()) {
         return entries;
     }
     std::list<Entry> filterEntries;
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         if (entry.key == filterKey) {
             filterEntries.push_back(entry);
         }
@@ -150,17 +150,15 @@ const std::list<Entry> SingleVerNaturalStoreCommitNotifyData::FilterEntriesByKey
     return filterEntries;
 }
 
-void SingleVerNaturalStoreCommitNotifyData::DeleteEntry(const Key &key, std::list<Entry> &entries) const
+void SingleVerNaturalStoreCommitNotifyData::DeleteEntry(const Key& key, std::list<Entry>& entries) const
 {
     if (entries.empty()) {
         return;
     }
-    entries.remove_if([&key](const Entry &entry) {
-        return entry.key == key;
-    });
+    entries.remove_if([&key](const Entry& entry) { return entry.key == key; });
 }
 
-void SingleVerNaturalStoreCommitNotifyData::DeleteEntryByKey(const Key &key, DataType type)
+void SingleVerNaturalStoreCommitNotifyData::DeleteEntryByKey(const Key& key, DataType type)
 {
     if (type == DataType::INSERT) {
         DeleteEntry(key, insertedEntries_);
@@ -175,7 +173,7 @@ void SingleVerNaturalStoreCommitNotifyData::DeleteEntryByKey(const Key &key, Dat
     }
 }
 
-void SingleVerNaturalStoreCommitNotifyData::InitKeyPropRecord(const Key &key, ExistStatus status)
+void SingleVerNaturalStoreCommitNotifyData::InitKeyPropRecord(const Key& key, ExistStatus status)
 {
     // check if key status set before, we can only set key status at the first time
     if (IsKeyPropSet(key)) {
@@ -195,8 +193,8 @@ int SingleVerNaturalStoreCommitNotifyData::GetConflictedNotifiedFlag() const
     return conflictedFlag_;
 }
 
-bool SingleVerNaturalStoreCommitNotifyData::IsConflictedNotifyMatched(const DataItem &itemPut,
-    const DataItem &itemGet) const
+bool SingleVerNaturalStoreCommitNotifyData::IsConflictedNotifyMatched(
+    const DataItem& itemPut, const DataItem& itemGet) const
 {
     int dataConflictedType = 0;
     // Local put
@@ -216,13 +214,12 @@ bool SingleVerNaturalStoreCommitNotifyData::IsConflictedNotifyMatched(const Data
     return (static_cast<uint32_t>(conflictedFlag) & static_cast<uint32_t>(dataConflictedType)) != 0;
 }
 
-void SingleVerNaturalStoreCommitNotifyData::PutIntoConflictData(const DataItemInfo &orgItemInfo,
-    const DataItemInfo &newItemInfo)
+void SingleVerNaturalStoreCommitNotifyData::PutIntoConflictData(
+    const DataItemInfo& orgItemInfo, const DataItemInfo& newItemInfo)
 {
     if (orgItemInfo.dataItem.value == newItemInfo.dataItem.value &&
         orgItemInfo.dataItem.origDev == newItemInfo.dataItem.origDev &&
-        orgItemInfo.dataItem.flag == newItemInfo.dataItem.flag &&
-        orgItemInfo.deviceName == newItemInfo.deviceName) {
+        orgItemInfo.dataItem.flag == newItemInfo.dataItem.flag && orgItemInfo.deviceName == newItemInfo.deviceName) {
         LOGW("same data no need to put.");
         return;
     }
@@ -233,16 +230,16 @@ void SingleVerNaturalStoreCommitNotifyData::PutIntoConflictData(const DataItemIn
         conflictData.type = SingleVerNaturalStoreCommitNotifyData::SINGLE_VER_CONFLICT_NATIVE_ALL;
     } else {
         // Compare the origin device of the get and put item.
-        conflictData.type = ((newItemInfo.dataItem.origDev != orgItemInfo.dataItem.origDev) ?
-            SingleVerNaturalStoreCommitNotifyData::SINGLE_VER_CONFLICT_FOREIGN_KEY_ORIG :
-            SingleVerNaturalStoreCommitNotifyData::SINGLE_VER_CONFLICT_FOREIGN_KEY_ONLY);
+        conflictData.type = ((newItemInfo.dataItem.origDev != orgItemInfo.dataItem.origDev)
+                                 ? SingleVerNaturalStoreCommitNotifyData::SINGLE_VER_CONFLICT_FOREIGN_KEY_ORIG
+                                 : SingleVerNaturalStoreCommitNotifyData::SINGLE_VER_CONFLICT_FOREIGN_KEY_ONLY);
     }
 
     bool isDeleted = ((orgItemInfo.dataItem.flag & DataItem::DELETE_FLAG) == DataItem::DELETE_FLAG);
-    conflictData.oldData = {orgItemInfo.dataItem.value, isDeleted, true};
+    conflictData.oldData = { orgItemInfo.dataItem.value, isDeleted, true };
 
     isDeleted = ((newItemInfo.dataItem.flag & DataItem::DELETE_FLAG) == DataItem::DELETE_FLAG);
-    conflictData.newData = {newItemInfo.dataItem.value, isDeleted, newItemInfo.isLocal};
+    conflictData.newData = { newItemInfo.dataItem.value, isDeleted, newItemInfo.isLocal };
 
     // If the new item is deleted, just using the key of the old data item.
     // If the items are all deleted, this function should not be executed.
@@ -255,7 +252,7 @@ void SingleVerNaturalStoreCommitNotifyData::PutIntoConflictData(const DataItemIn
     conflictedEntries_.push_back(std::move(conflictData));
 }
 
-void SingleVerNaturalStoreCommitNotifyData::DeleteConflictEntry(const Key &key)
+void SingleVerNaturalStoreCommitNotifyData::DeleteConflictEntry(const Key& key)
 {
     if (conflictedEntries_.empty()) {
         return;
@@ -269,7 +266,7 @@ void SingleVerNaturalStoreCommitNotifyData::DeleteConflictEntry(const Key &key)
     }
 }
 
-bool SingleVerNaturalStoreCommitNotifyData::IsKeyPropSet(const Key &key) const
+bool SingleVerNaturalStoreCommitNotifyData::IsKeyPropSet(const Key& key) const
 {
     // check if key status set before
     return (keyPropRecord_.find(key) != keyPropRecord_.end());

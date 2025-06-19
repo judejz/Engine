@@ -29,14 +29,14 @@
 namespace DistributedDB {
 using TableName = std::string;
 using Timestamp = uint64_t;
-using ContinueToken = void *;
+using ContinueToken = void*;
 using DeviceID = std::string;
 using TimeOffset = int64_t;
 using ErrorCode = int;
 using SyncId = uint64_t;
 using WaterMark = uint64_t;
 using DatabaseCorruptHandler = std::function<void()>;
-using DatabaseLifeCycleNotifier = std::function<void(const std::string &, const std::string &)>;
+using DatabaseLifeCycleNotifier = std::function<void(const std::string&, const std::string&)>;
 const uint32_t MTU_SIZE = 5 * 1024 * 1024; // 5 M, 1024 is scale
 
 struct DataItem {
@@ -48,15 +48,15 @@ struct DataItem {
     Timestamp writeTimestamp = 0;
     std::string dev;
     bool neglect = false;
-    Key hashKey{};
+    Key hashKey {};
     Timestamp modifyTime = 0;
     Timestamp createTime = 0;
-    std::string version; // use for cloud
-    std::string gid; // use for cloud
+    std::string version;     // use for cloud
+    std::string gid;         // use for cloud
     uint32_t cloud_flag = 0; // use for cloud
     static constexpr uint64_t DELETE_FLAG = 0x01;
     static constexpr uint64_t LOCAL_FLAG = 0x02;
-    static constexpr uint64_t REMOVE_DEVICE_DATA_FLAG = 0x04; // only use for cachedb
+    static constexpr uint64_t REMOVE_DEVICE_DATA_FLAG = 0x04;        // only use for cachedb
     static constexpr uint64_t REMOVE_DEVICE_DATA_NOTIFY_FLAG = 0x08; // only use for cachedb
     // Only use for query sync and subscribe. ATTENTION!!! this flag should not write into mainDB.
     // Mark the changed row data does not match with query sync(or subscribe) condition.
@@ -88,9 +88,7 @@ struct DataSizeSpecInfo {
     size_t packetSize = DBConstant::MAX_HPMODE_PACK_ITEM_SIZE;
 };
 
-enum NotificationEventType {
-    DATABASE_COMMIT_EVENT = 0
-};
+enum NotificationEventType { DATABASE_COMMIT_EVENT = 0 };
 
 // Following are schema related common definition
 using FieldName = std::string;
@@ -118,8 +116,8 @@ enum class ValueSource {
     FROM_DBFILE,
 };
 // Represent raw-value from database to avoid copy. the first is the value start pointer, the second is the length.
-using RawValue = std::pair<const uint8_t *, uint32_t>;
-using RawString = const std::string::value_type *;
+using RawValue = std::pair<const uint8_t*, uint32_t>;
+using RawString = const std::string::value_type*;
 
 enum class OperatePerm {
     NORMAL_PERM,
@@ -160,11 +158,11 @@ enum class StorageType : int32_t {
 // Table mode of device data for relational store
 enum DistributedTableMode : int {
     COLLABORATION = 0, // Save all devices data in user table
-    SPLIT_BY_DEVICE // Save device data in each table split by device
+    SPLIT_BY_DEVICE    // Save device data in each table split by device
 };
 
 struct CaseInsensitiveComparator {
-    bool operator() (const std::string& first, const std::string& second) const
+    bool operator()(const std::string& first, const std::string& second) const
     {
         std::string str1(first.length(), ' ');
         std::string str2(second.length(), ' ');
@@ -174,19 +172,14 @@ struct CaseInsensitiveComparator {
     }
 };
 
-enum class SortType {
-    NONE = 0,
-    TIMESTAMP_ASC,
-    TIMESTAMP_DESC
-};
+enum class SortType { NONE = 0, TIMESTAMP_ASC, TIMESTAMP_DESC };
 
 struct DeviceTimeInfo {
-    Timestamp recordTime = 0; // info generate time
+    Timestamp recordTime = 0;        // info generate time
     TimeOffset systemTimeOffset = 0; // raw system time offset
     int64_t rtt = 0;
 };
 
-using ObserverAction =
-    std::function<void(const std::string &device, ChangedData &&changedData, bool isChangedData)>;
+using ObserverAction = std::function<void(const std::string& device, ChangedData&& changedData, bool isChangedData)>;
 } // namespace DistributedDB
 #endif // DISTRIBUTEDDB_TYPES_H

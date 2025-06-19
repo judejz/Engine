@@ -39,11 +39,11 @@ static const uint8_t NUM_2 = 2;
 static const uint8_t NUM_4 = 4;
 
 static const std::map<PixelFormat, AVPixelFormat> FFMPEG_PIXEL_FORMAT_MAP = {
-    {PixelFormat::UNKNOWN, AVPixelFormat::AV_PIX_FMT_NONE},
-    {PixelFormat::NV21, AVPixelFormat::AV_PIX_FMT_NV21},
-    {PixelFormat::NV12, AVPixelFormat::AV_PIX_FMT_NV12},
-    {PixelFormat::ARGB_8888, AVPixelFormat::AV_PIX_FMT_ARGB},
-    {PixelFormat::BGRA_8888, AVPixelFormat::AV_PIX_FMT_BGRA},
+    { PixelFormat::UNKNOWN, AVPixelFormat::AV_PIX_FMT_NONE },
+    { PixelFormat::NV21, AVPixelFormat::AV_PIX_FMT_NV21 },
+    { PixelFormat::NV12, AVPixelFormat::AV_PIX_FMT_NV12 },
+    { PixelFormat::ARGB_8888, AVPixelFormat::AV_PIX_FMT_ARGB },
+    { PixelFormat::BGRA_8888, AVPixelFormat::AV_PIX_FMT_BGRA },
 };
 
 static int32_t GetYSize(int32_t width, int32_t height)
@@ -77,45 +77,37 @@ static uint32_t GetImageSize(int32_t width, int32_t height)
     return width * height + ((width + 1) / NUM_2) * ((height + 1) / NUM_2) * NUM_2;
 }
 
-bool PixelYuvExtUtils::BGRAToYuv420(const uint8_t *src, uint8_t *dst, int srcW, int srcH,
-    PixelFormat pixelFormat, YUVDataInfo &info)
+bool PixelYuvExtUtils::BGRAToYuv420(
+    const uint8_t* src, uint8_t* dst, int srcW, int srcH, PixelFormat pixelFormat, YUVDataInfo& info)
 {
     auto converter = ConverterHandle::GetInstance().GetHandle();
     int32_t r = 0;
     if (pixelFormat == PixelFormat::NV12) {
-        r = converter.ARGBToNV12(src, srcW * NUM_4,
-                                 dst, info.yStride,
-                                 dst + info.uvOffset,
-                                 info.uvStride, srcW, srcH);
+        r = converter.ARGBToNV12(src, srcW * NUM_4, dst, info.yStride, dst + info.uvOffset, info.uvStride, srcW, srcH);
     } else if (pixelFormat == PixelFormat::NV21) {
-        r = converter.ARGBToNV21(src, srcW * NUM_4,
-                                 dst, info.yStride,
-                                 dst + info.uvOffset,
-                                 info.uvStride, srcW, srcH);
+        r = converter.ARGBToNV21(src, srcW * NUM_4, dst, info.yStride, dst + info.uvOffset, info.uvStride, srcW, srcH);
     }
     return r == 0;
 }
 
-bool PixelYuvExtUtils::Yuv420ToBGRA(const uint8_t *sample, uint8_t *dstArgb,
-    Size &size, PixelFormat pixelFormat, YUVDataInfo &info)
+bool PixelYuvExtUtils::Yuv420ToBGRA(
+    const uint8_t* sample, uint8_t* dstArgb, Size& size, PixelFormat pixelFormat, YUVDataInfo& info)
 {
-    info.uvStride = (info.uvStride +1) & ~1;
-    const uint8_t *srcY = sample + info.yOffset;
-    const uint8_t *srcUV = sample + info.uvOffset;
+    info.uvStride = (info.uvStride + 1) & ~1;
+    const uint8_t* srcY = sample + info.yOffset;
+    const uint8_t* srcUV = sample + info.uvOffset;
     const uint32_t dstStrideARGB = static_cast<uint32_t>(size.width * NUM_4);
     auto converter = ConverterHandle::GetInstance().GetHandle();
     if (pixelFormat == PixelFormat::NV12) {
-        converter.NV12ToARGB(srcY, info.yStride, srcUV, info.uvStride,
-            dstArgb, dstStrideARGB, size.width, size.height);
+        converter.NV12ToARGB(srcY, info.yStride, srcUV, info.uvStride, dstArgb, dstStrideARGB, size.width, size.height);
     } else if (pixelFormat == PixelFormat::NV21) {
-        converter.NV21ToARGB(srcY, info.yStride, srcUV, info.uvStride,
-            dstArgb, dstStrideARGB, size.width, size.height);
+        converter.NV21ToARGB(srcY, info.yStride, srcUV, info.uvStride, dstArgb, dstStrideARGB, size.width, size.height);
     }
     return true;
 }
 
-bool PixelYuvExtUtils::Yuv420ToARGB(const uint8_t *sample, uint8_t *dstArgb,
-    Size &size, PixelFormat pixelFormat, YUVDataInfo &info)
+bool PixelYuvExtUtils::Yuv420ToARGB(
+    const uint8_t* sample, uint8_t* dstArgb, Size& size, PixelFormat pixelFormat, YUVDataInfo& info)
 {
     std::unique_ptr<uint8_t[]> temp = std::make_unique<uint8_t[]>(size.width * size.height * NUM_4);
     if (!Yuv420ToBGRA(sample, temp.get(), size, pixelFormat, info)) {
@@ -123,24 +115,23 @@ bool PixelYuvExtUtils::Yuv420ToARGB(const uint8_t *sample, uint8_t *dstArgb,
         return false;
     }
     auto converter = ConverterHandle::GetInstance().GetHandle();
-    if (converter.ARGBToBGRA(temp.get(), size.width * NUM_4, dstArgb,
-        size.width * NUM_4, size.width, size.height) != SUCCESS) {
+    if (converter.ARGBToBGRA(temp.get(), size.width * NUM_4, dstArgb, size.width * NUM_4, size.width, size.height) !=
+        SUCCESS) {
         IMAGE_LOGE("ARGBToBGRA failed");
         return false;
     }
     return true;
 }
 
-
-bool PixelYuvExtUtils::NV12Rotate(uint8_t *src, PixelSize &size, YUVDataInfo &info,
-    OpenSourceLibyuv::RotationMode &rotateNum, uint8_t* dst, YUVStrideInfo &dstStrides)
+bool PixelYuvExtUtils::NV12Rotate(uint8_t* src, PixelSize& size, YUVDataInfo& info,
+    OpenSourceLibyuv::RotationMode& rotateNum, uint8_t* dst, YUVStrideInfo& dstStrides)
 {
     std::unique_ptr<uint8_t[]> tmpPixels = std::make_unique<uint8_t[]>(GetImageSize(size.dstW, size.dstH));
-    uint8_t *srcY = src + info.yOffset;
-    uint8_t *srcUV = src + info.uvOffset;
-    uint8_t *tmpY = tmpPixels.get();
-    uint8_t *tmpU = tmpPixels.get()+ GetYSize(size.dstW, size.dstH);
-    uint8_t *tmpV = tmpPixels.get()+ GetVOffset(size.dstW, size.dstH);
+    uint8_t* srcY = src + info.yOffset;
+    uint8_t* srcUV = src + info.uvOffset;
+    uint8_t* tmpY = tmpPixels.get();
+    uint8_t* tmpU = tmpPixels.get() + GetYSize(size.dstW, size.dstH);
+    uint8_t* tmpV = tmpPixels.get() + GetVOffset(size.dstW, size.dstH);
 
     auto converter = ConverterHandle::GetInstance().GetHandle();
 
@@ -148,12 +139,9 @@ bool PixelYuvExtUtils::NV12Rotate(uint8_t *src, PixelSize &size, YUVDataInfo &in
     int srcUVStride = static_cast<int>(info.uvStride);
     int tmpYStride = size.dstW;
     int tmpUStride = GetUStride(size.dstW);
-    int tmpVStride =  GetUStride(size.dstW);
-    if (converter.NV12ToI420Rotate(srcY, srcYStride, srcUV, srcUVStride,
-        tmpY, tmpYStride,
-        tmpU, tmpUStride,
-        tmpV, tmpVStride,
-        size.srcW, size.srcH, rotateNum) == -1) {
+    int tmpVStride = GetUStride(size.dstW);
+    if (converter.NV12ToI420Rotate(srcY, srcYStride, srcUV, srcUVStride, tmpY, tmpYStride, tmpU, tmpUStride, tmpV,
+            tmpVStride, size.srcW, size.srcH, rotateNum) == -1) {
         return false;
     }
 
@@ -163,8 +151,8 @@ bool PixelYuvExtUtils::NV12Rotate(uint8_t *src, PixelSize &size, YUVDataInfo &in
     int dstHeight = size.dstH;
     auto dstY = dst + dstStrides.yOffset;
     auto dstUV = dst + dstStrides.uvOffset;
-    if (converter.I420ToNV12(tmpY, tmpYStride, tmpU, tmpUStride, tmpV, tmpVStride,
-        dstY, dstYStride, dstUV, dstUVStride, dstWidth, dstHeight) == -1) {
+    if (converter.I420ToNV12(tmpY, tmpYStride, tmpU, tmpUStride, tmpV, tmpVStride, dstY, dstYStride, dstUV, dstUVStride,
+            dstWidth, dstHeight) == -1) {
         return false;
     }
 
@@ -175,7 +163,7 @@ static bool NV12P010Rotate(YuvPixels yuvPixels, PixelSize& size, YUVDataInfo& in
     OpenSourceLibyuv::RotationMode& rotateNum, YUVStrideInfo& dstStrides)
 {
     std::unique_ptr<uint16_t[]> dstPixels = std::make_unique<uint16_t[]>(GetImageSize(info.yStride, size.srcH));
-    uint16_t* srcbuffer = reinterpret_cast<uint16_t *>(yuvPixels.srcPixels);
+    uint16_t* srcbuffer = reinterpret_cast<uint16_t*>(yuvPixels.srcPixels);
     uint16_t* srcY = srcbuffer + info.yOffset;
     uint16_t* srcUV = srcbuffer + info.uvOffset;
 
@@ -183,9 +171,8 @@ static bool NV12P010Rotate(YuvPixels yuvPixels, PixelSize& size, YUVDataInfo& in
     uint16_t* dstU = dstPixels.get() + GetYSize(info.yStride, size.srcH);
     uint16_t* dstV = dstPixels.get() + GetVOffset(info.yStride, size.srcH);
     auto converter = ConverterHandle::GetInstance().GetHandle();
-    if (converter.P010ToI010(srcY, info.yStride, srcUV, GetUVStride(info.yStride),
-        dstY, info.yStride, dstU, GetUStride(info.yStride),
-        dstV, GetUStride(info.yStride), size.srcW, size.srcH) == -1) {
+    if (converter.P010ToI010(srcY, info.yStride, srcUV, GetUVStride(info.yStride), dstY, info.yStride, dstU,
+            GetUStride(info.yStride), dstV, GetUStride(info.yStride), size.srcW, size.srcH) == -1) {
         IMAGE_LOGE("NV12P010ToI010 failed");
         return false;
     }
@@ -195,35 +182,35 @@ static bool NV12P010Rotate(YuvPixels yuvPixels, PixelSize& size, YUVDataInfo& in
     uint16_t* rotateU = rotatePixels.get() + GetYSize(size.dstW, size.dstH);
     uint16_t* rotateV = rotatePixels.get() + GetVOffset(size.dstW, size.dstH);
 
-    if (converter.I010Rotate(dstY, info.yStride, dstU, GetUStride(info.yStride),
-        dstV, GetUStride(info.yStride), rotateY, size.dstW, rotateU, GetUStride(size.dstW),
-        rotateV, GetUStride(size.dstW), size.srcW, size.srcH, rotateNum) == -1) {
+    if (converter.I010Rotate(dstY, info.yStride, dstU, GetUStride(info.yStride), dstV, GetUStride(info.yStride),
+            rotateY, size.dstW, rotateU, GetUStride(size.dstW), rotateV, GetUStride(size.dstW), size.srcW, size.srcH,
+            rotateNum) == -1) {
         IMAGE_LOGE("I010Rotate failed");
         return false;
     }
 
-    uint16_t* dstbuffer = reinterpret_cast<uint16_t *>(yuvPixels.dstPixels);
+    uint16_t* dstbuffer = reinterpret_cast<uint16_t*>(yuvPixels.dstPixels);
     int32_t dstYStride = static_cast<int32_t>(dstStrides.yStride);
     int32_t dstUVStride = static_cast<int32_t>(dstStrides.uvStride);
     uint16_t* dstbufferY = dstbuffer + dstStrides.yOffset;
     uint16_t* dstbufferUV = dstbuffer + dstStrides.uvOffset;
     if (converter.I010ToP010(rotateY, size.dstW, rotateU, GetUStride(size.dstW), rotateV, GetUStride(size.dstW),
-        dstbufferY, dstYStride, dstbufferUV, dstUVStride, size.dstW, size.dstH) == -1) {
+            dstbufferY, dstYStride, dstbufferUV, dstUVStride, size.dstW, size.dstH) == -1) {
         IMAGE_LOGE("I010ToP010 failed");
         return false;
     }
     return true;
 }
 
-bool PixelYuvExtUtils::YuvRotate(uint8_t* srcPixels, const PixelFormat& format, YUVDataInfo& info,
-    Size& dstSize, uint8_t* dstPixels, YUVStrideInfo& dstStrides, OpenSourceLibyuv::RotationMode &rotateNum)
+bool PixelYuvExtUtils::YuvRotate(uint8_t* srcPixels, const PixelFormat& format, YUVDataInfo& info, Size& dstSize,
+    uint8_t* dstPixels, YUVStrideInfo& dstStrides, OpenSourceLibyuv::RotationMode& rotateNum)
 {
     int32_t dstWidth = dstSize.width;
     int32_t dstHeight = dstSize.height;
-    PixelSize pixelSize = {info.imageSize.width, info.imageSize.height, dstWidth, dstHeight};
+    PixelSize pixelSize = { info.imageSize.width, info.imageSize.height, dstWidth, dstHeight };
     if (format == PixelFormat::YCBCR_P010 || format == PixelFormat::YCRCB_P010) {
         IMAGE_LOGD("YuvRotate P010Rotate enter");
-        YuvPixels yuvPixels = {srcPixels, dstPixels, 0, 0};
+        YuvPixels yuvPixels = { srcPixels, dstPixels, 0, 0 };
         if (!NV12P010Rotate(yuvPixels, pixelSize, info, rotateNum, dstStrides)) {
             IMAGE_LOGE("YuvRotate P010Rotate fail");
             return false;
@@ -237,7 +224,7 @@ bool PixelYuvExtUtils::YuvRotate(uint8_t* srcPixels, const PixelFormat& format, 
     return true;
 }
 
-void PixelYuvExtUtils::ConvertYuvMode(OpenSourceLibyuv::FilterMode &filterMode, const AntiAliasingOption &option)
+void PixelYuvExtUtils::ConvertYuvMode(OpenSourceLibyuv::FilterMode& filterMode, const AntiAliasingOption& option)
 {
     switch (option) {
         case AntiAliasingOption::NONE:
@@ -257,8 +244,8 @@ void PixelYuvExtUtils::ConvertYuvMode(OpenSourceLibyuv::FilterMode &filterMode, 
     }
 }
 
-static void ScaleUVPlane(const uint8_t *src, uint8_t*dst, OpenSourceLibyuv::FilterMode filterMode,
-    YuvImageInfo &yuvInfo, uint32_t dstYStride, uint32_t dstYHeight, uint32_t dstYWidth)
+static void ScaleUVPlane(const uint8_t* src, uint8_t* dst, OpenSourceLibyuv::FilterMode filterMode,
+    YuvImageInfo& yuvInfo, uint32_t dstYStride, uint32_t dstYHeight, uint32_t dstYWidth)
 {
     uint32_t srcUWidth = static_cast<uint32_t>(GetUStride(yuvInfo.width));
     uint32_t srcUHeight = static_cast<uint32_t>(GetUVHeight(yuvInfo.height));
@@ -266,10 +253,10 @@ static void ScaleUVPlane(const uint8_t *src, uint8_t*dst, OpenSourceLibyuv::Filt
     uint32_t dstUHeight = static_cast<uint32_t>(GetUVHeight(dstYHeight));
     // Split VUplane
     std::unique_ptr<uint8_t[]> uvData = std::make_unique<uint8_t[]>(NUM_2 * srcUWidth * srcUHeight);
-    uint8_t *uData = nullptr;
-    uint8_t *vData = nullptr;
+    uint8_t* uData = nullptr;
+    uint8_t* vData = nullptr;
     uint32_t dstSplitStride = srcUWidth;
-    const uint8_t *srcUV = src + yuvInfo.yuvDataInfo.uvOffset;
+    const uint8_t* srcUV = src + yuvInfo.yuvDataInfo.uvOffset;
     uint32_t uvStride = yuvInfo.yuvDataInfo.uvStride;
     auto converter = ConverterHandle::GetInstance().GetHandle();
     if (yuvInfo.yuvFormat == PixelFormat::NV12) {
@@ -283,8 +270,8 @@ static void ScaleUVPlane(const uint8_t *src, uint8_t*dst, OpenSourceLibyuv::Filt
     }
     // malloc memory to store temp u v
     std::unique_ptr<uint8_t[]> tempUVData = std::make_unique<uint8_t[]>(NUM_2 * dstUWidth * dstUHeight);
-    uint8_t *tempUData = nullptr;
-    uint8_t *tempVData = nullptr;
+    uint8_t* tempUData = nullptr;
+    uint8_t* tempVData = nullptr;
     if (yuvInfo.yuvFormat == PixelFormat::NV12) {
         tempUData = tempUVData.get();
         tempVData = tempUVData.get() + dstUWidth * dstUHeight;
@@ -294,16 +281,16 @@ static void ScaleUVPlane(const uint8_t *src, uint8_t*dst, OpenSourceLibyuv::Filt
     }
 
     // resize u* and v
-    converter.ScalePlane(uData, dstSplitStride, srcUWidth, srcUHeight,
-                         tempUData, dstUWidth, dstUWidth, dstUHeight, filterMode);
+    converter.ScalePlane(
+        uData, dstSplitStride, srcUWidth, srcUHeight, tempUData, dstUWidth, dstUWidth, dstUHeight, filterMode);
 
-    converter.ScalePlane(vData, dstSplitStride, srcUWidth, srcUHeight,
-                         tempVData, dstUWidth, dstUWidth, dstUHeight, filterMode);
+    converter.ScalePlane(
+        vData, dstSplitStride, srcUWidth, srcUHeight, tempVData, dstUWidth, dstUWidth, dstUHeight, filterMode);
     // Merge  the UV
-    uint8_t *dstUV = dst + GetYSize(dstYStride, dstYHeight);
+    uint8_t* dstUV = dst + GetYSize(dstYStride, dstYHeight);
 
     int32_t dstUVStride = static_cast<int32_t>(dstUWidth * NUM_2);
-    //AllocatorType DMA_ALLOC
+    // AllocatorType DMA_ALLOC
     if (dstYStride != dstYWidth) {
         dstUVStride = static_cast<int32_t>(dstYStride);
     }
@@ -317,17 +304,17 @@ static void ScaleUVPlane(const uint8_t *src, uint8_t*dst, OpenSourceLibyuv::Filt
     tempUData = tempVData = nullptr;
 }
 
-static void ScaleP010(YuvPixels yuvPixels, OpenSourceLibyuv::ImageYuvConverter &converter,
-    OpenSourceLibyuv::FilterMode &filterMode, YuvImageInfo &yuvInfo, YUVStrideInfo &dstStrides)
+static void ScaleP010(YuvPixels yuvPixels, OpenSourceLibyuv::ImageYuvConverter& converter,
+    OpenSourceLibyuv::FilterMode& filterMode, YuvImageInfo& yuvInfo, YUVStrideInfo& dstStrides)
 {
-    uint16_t *srcBuffer = reinterpret_cast<uint16_t *>(yuvPixels.srcPixels);
+    uint16_t* srcBuffer = reinterpret_cast<uint16_t*>(yuvPixels.srcPixels);
     uint16_t* srcY = srcBuffer + yuvInfo.yuvDataInfo.yOffset;
     int32_t srcYStride = static_cast<int32_t>(yuvInfo.yuvDataInfo.yStride);
     uint16_t* srcUV = srcY + yuvInfo.yuvDataInfo.uvOffset;
     int32_t srcUVStride = static_cast<int32_t>(yuvInfo.yuvDataInfo.uvStride);
     int32_t srcWidth = yuvInfo.width;
     int32_t srcHeight = yuvInfo.height;
-    uint16_t *dstBuffer = reinterpret_cast<uint16_t *>(yuvPixels.dstPixels);
+    uint16_t* dstBuffer = reinterpret_cast<uint16_t*>(yuvPixels.dstPixels);
     int32_t dst_width = yuvInfo.width * yuvPixels.xAxis;
     int32_t dst_height = yuvInfo.height * yuvPixels.yAxis;
     uint16_t* dstBufferY = dstBuffer + dstStrides.yOffset;
@@ -339,9 +326,8 @@ static void ScaleP010(YuvPixels yuvPixels, OpenSourceLibyuv::ImageYuvConverter &
     uint16_t* dstU = dstPixels.get() + GetYSize(srcYStride, srcHeight);
     uint16_t* dstV = dstPixels.get() + GetVOffset(srcYStride, srcHeight);
 
-    if (converter.P010ToI010(srcY, srcYStride, srcUV,
-        srcUVStride, dstY, srcYStride, dstU, GetUStride(srcYStride), dstV,
-        GetUStride(srcYStride), srcWidth, srcHeight) == -1) {
+    if (converter.P010ToI010(srcY, srcYStride, srcUV, srcUVStride, dstY, srcYStride, dstU, GetUStride(srcYStride), dstV,
+            GetUStride(srcYStride), srcWidth, srcHeight) == -1) {
         IMAGE_LOGE("NV12P010ToI010 failed");
         return;
     }
@@ -349,29 +335,27 @@ static void ScaleP010(YuvPixels yuvPixels, OpenSourceLibyuv::ImageYuvConverter &
     uint16_t* scaleY = scalePixels.get();
     uint16_t* scaleU = scalePixels.get() + GetYSize(dstYStride, dst_height);
     uint16_t* scaleV = scalePixels.get() + GetVOffset(dstYStride, dst_height);
-    if (converter.I420Scale_16(dstY, srcYStride, dstU, GetUStride(srcYStride), dstV,
-        GetUStride(srcYStride), srcYStride, srcHeight, scaleY, dstYStride, scaleU,
-        GetUStride(dstYStride), scaleV, GetUStride(dstYStride), dst_width, dst_height, filterMode) == -1) {
+    if (converter.I420Scale_16(dstY, srcYStride, dstU, GetUStride(srcYStride), dstV, GetUStride(srcYStride), srcYStride,
+            srcHeight, scaleY, dstYStride, scaleU, GetUStride(dstYStride), scaleV, GetUStride(dstYStride), dst_width,
+            dst_height, filterMode) == -1) {
         IMAGE_LOGE("I420Scale_16 failed");
         return;
     }
-    if (converter.I010ToP010(scaleY, dstYStride, scaleU, GetUStride(dstYStride),
-        scaleV, GetUStride(dstYStride), dstBufferY, dstYStride, dstBufferUV, dstUVStride,
-        dst_width, dst_height) == -1) {
+    if (converter.I010ToP010(scaleY, dstYStride, scaleU, GetUStride(dstYStride), scaleV, GetUStride(dstYStride),
+            dstBufferY, dstYStride, dstBufferUV, dstUVStride, dst_width, dst_height) == -1) {
         IMAGE_LOGE("I010ToP010 failed");
         return;
     }
 }
 
-void PixelYuvExtUtils::ScaleYuv420(float xAxis, float yAxis, const AntiAliasingOption &option,
-    YuvImageInfo &yuvInfo, uint8_t *src, uint8_t *dst, YUVStrideInfo &dstStrides)
+void PixelYuvExtUtils::ScaleYuv420(float xAxis, float yAxis, const AntiAliasingOption& option, YuvImageInfo& yuvInfo,
+    uint8_t* src, uint8_t* dst, YUVStrideInfo& dstStrides)
 {
     OpenSourceLibyuv::FilterMode filterMode = OpenSourceLibyuv ::FilterMode::kFilterLinear;
     ConvertYuvMode(filterMode, option);
 
     uint8_t* srcY = src + yuvInfo.yuvDataInfo.yOffset;
-    int srcYStride = static_cast<int>(yuvInfo.yuvDataInfo.yStride)
-    uint8_t* srcUV = srcY + yuvInfo.yuvDataInfo.uvOffset;
+    int srcYStride = static_cast<int>(yuvInfo.yuvDataInfo.yStride) uint8_t* srcUV = srcY + yuvInfo.yuvDataInfo.uvOffset;
     int srcUVStride = static_cast<int>(yuvInfo.yuvDataInfo.uvStride);
     int srcWidth = yuvInfo.width;
     int srcHeight = yuvInfo.height;
@@ -383,17 +367,17 @@ void PixelYuvExtUtils::ScaleYuv420(float xAxis, float yAxis, const AntiAliasingO
     uint8_t* dstUV = dst + dstStrides.uvOffset;
     int dstUVStride = static_cast<int>(dstStrides.uvStride);
     auto converter = ConverterHandle::GetInstance().GetHandle();
-    YuvPixels yuvPixels = {src, dst, xAxis, yAxis};
+    YuvPixels yuvPixels = { src, dst, xAxis, yAxis };
     if (yuvInfo.yuvFormat == PixelFormat::YCBCR_P010 || yuvInfo.yuvFormat == PixelFormat::YCRCB_P010) {
         ScaleP010(yuvPixels, converter, filterMode, yuvInfo, dstStrides);
     } else {
-        converter.NV12Scale(srcY, srcYStride, srcUV, srcUVStride, srcWidth, srcHeight,
-            dstY, dstYStride, dstUV, dstUVStride, dst_width, dst_height, filterMode);
+        converter.NV12Scale(srcY, srcYStride, srcUV, srcUVStride, srcWidth, srcHeight, dstY, dstYStride, dstUV,
+            dstUVStride, dst_width, dst_height, filterMode);
     }
 }
 
-void PixelYuvExtUtils::ScaleYuv420(int32_t dst_width, int32_t dst_height, const AntiAliasingOption &option,
-    YuvImageInfo &yuvInfo, uint8_t *src, uint8_t *dst, YUVStrideInfo &dstStrides)
+void PixelYuvExtUtils::ScaleYuv420(int32_t dst_width, int32_t dst_height, const AntiAliasingOption& option,
+    YuvImageInfo& yuvInfo, uint8_t* src, uint8_t* dst, YUVStrideInfo& dstStrides)
 {
     OpenSourceLibyuv::FilterMode filterMode = OpenSourceLibyuv ::FilterMode::kFilterLinear;
     ConvertYuvMode(filterMode, option);
@@ -411,19 +395,19 @@ void PixelYuvExtUtils::ScaleYuv420(int32_t dst_width, int32_t dst_height, const 
     int dstUVStride = static_cast<int>(dstStrides.uvStride);
     auto converter = ConverterHandle::GetInstance().GetHandle();
 
-    PixelSize pixelSize = {srcWidth, srcHeight, dst_width, dst_height};
+    PixelSize pixelSize = { srcWidth, srcHeight, dst_width, dst_height };
     if (yuvInfo.yuvFormat != PixelFormat::YCBCR_P010 && yuvInfo.yuvFormat != PixelFormat::YCRCB_P010) {
-        converter.NV12Scale(srcY, srcYStride, srcUV, srcUVStride, srcWidth, srcHeight,
-            dstY, dstYStride, dstUV, dstUVStride, dst_width, dst_height, filterMode);
+        converter.NV12Scale(srcY, srcYStride, srcUV, srcUVStride, srcWidth, srcHeight, dstY, dstYStride, dstUV,
+            dstUVStride, dst_width, dst_height, filterMode);
     }
 }
 
-bool PixelYuvExtUtils::FlipXaxis(uint8_t *src, uint8_t *dst, Size &size, PixelFormat format,
-    YUVDataInfo &info, YUVStrideInfo &dstStrides)
+bool PixelYuvExtUtils::FlipXaxis(
+    uint8_t* src, uint8_t* dst, Size& size, PixelFormat format, YUVDataInfo& info, YUVStrideInfo& dstStrides)
 {
     IMAGE_LOGE("PixelYuvExtUtils FlipXaxis");
-    uint8_t *srcY = src + info.yOffset;
-    uint8_t *srcUV = src + info.uvOffset;
+    uint8_t* srcY = src + info.yOffset;
+    uint8_t* srcUV = src + info.uvOffset;
     int srcYStride = info.yStride;
     int srcUVStride = info.uvStride;
     int32_t width = size.width;
@@ -439,25 +423,25 @@ bool PixelYuvExtUtils::FlipXaxis(uint8_t *src, uint8_t *dst, Size &size, PixelFo
     return true;
 }
 
-bool PixelYuvExtUtils::Mirror(uint8_t *src, uint8_t *dst, Size &size, PixelFormat format, YUVDataInfo &info,
-    YUVStrideInfo &dstStrides, bool isReversed)
+bool PixelYuvExtUtils::Mirror(uint8_t* src, uint8_t* dst, Size& size, PixelFormat format, YUVDataInfo& info,
+    YUVStrideInfo& dstStrides, bool isReversed)
 {
     auto converter = ConverterHandle::GetInstance().GetHandle();
-    uint8_t *srcY = src + info.yOffset;
-    uint8_t *srcUV = src + info.uvOffset;
+    uint8_t* srcY = src + info.yOffset;
+    uint8_t* srcUV = src + info.uvOffset;
     int32_t width = size.width;
     int32_t height = size.height;
     int srcYStride = info.yStride;
     int srcUVStride = info.uvStride;
 
-    uint8_t *dstY = dst + dstStrides.yOffset;
-    uint8_t *dstUV = dst +  dstStrides.uvOffset;
+    uint8_t* dstY = dst + dstStrides.yOffset;
+    uint8_t* dstUV = dst + dstStrides.uvOffset;
     int dstYStride = dstStrides.yStride;
     int dstUVStride = dstStrides.uvStride;
-    height = isReversed? -height : height;
+    height = isReversed ? -height : height;
 
-    int iret = converter.NV12Mirror(srcY, srcYStride, srcUV, srcUVStride, dstY, dstYStride,
-        dstUV, dstUVStride, width, height);
+    int iret =
+        converter.NV12Mirror(srcY, srcYStride, srcUV, srcUVStride, dstY, dstYStride, dstUV, dstUVStride, width, height);
     if (iret == -1) {
         return false;
     }

@@ -12,34 +12,35 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #define HST_LOG_TAG "DraggingPlayerAgent"
 
 #include <dlfcn.h>
- 
+
 #include "dragging_player_agent.h"
 #include "common/log.h"
- 
+
 namespace {
 const std::string REFERENCE_LIB_PATH = std::string(DRAGGING_PLAYER_PATH);
 const std::string FILESEPARATOR = "/";
 const std::string REFERENCE_LIB_NAME = "libvideo_dragging_player.z.so";
 const std::string REFENCE_LIB_ABSOLUTE_PATH = REFERENCE_LIB_PATH + FILESEPARATOR + REFERENCE_LIB_NAME;
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "DraggingPlayerAgent"};
-}
- 
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "DraggingPlayerAgent" };
+} // namespace
+
 namespace OHOS {
 namespace Media {
- 
-void *DraggingPlayerAgent::handler_ = nullptr;
+
+void* DraggingPlayerAgent::handler_ = nullptr;
 DraggingPlayerAgent::CreateFunc DraggingPlayerAgent::createFunc_ = nullptr;
 DraggingPlayerAgent::DestroyFunc DraggingPlayerAgent::destroyFunc_ = nullptr;
 std::mutex DraggingPlayerAgent::mtx_;
- 
+
 class VideoStreamReadyCallbackImpl : public VideoStreamReadyCallback {
 public:
     explicit VideoStreamReadyCallbackImpl(const std::shared_ptr<DraggingPlayerAgent> draggingPlayerAgent)
-        : draggingPlayerAgent_(draggingPlayerAgent) {}
+        : draggingPlayerAgent_(draggingPlayerAgent)
+    {}
     bool IsVideoStreamDiscardable(const std::shared_ptr<AVBuffer> buffer) override
     {
         auto draggingPlayerAgent = draggingPlayerAgent_.lock();
@@ -48,14 +49,16 @@ public:
         }
         return false;
     }
+
 private:
     std::weak_ptr<DraggingPlayerAgent> draggingPlayerAgent_;
 };
- 
+
 class VideoFrameReadyCallbackImpl : public VideoFrameReadyCallback {
 public:
     explicit VideoFrameReadyCallbackImpl(const std::shared_ptr<DraggingPlayerAgent> draggingPlayerAgent)
-        : draggingPlayerAgent_(draggingPlayerAgent) {}
+        : draggingPlayerAgent_(draggingPlayerAgent)
+    {}
     void ConsumeVideoFrame(const std::shared_ptr<AVBuffer> buffer, uint32_t bufferIndex) override
     {
         auto draggingPlayerAgent = draggingPlayerAgent_.lock();
@@ -63,10 +66,11 @@ public:
             return draggingPlayerAgent->ConsumeVideoFrame(buffer, bufferIndex);
         }
     }
+
 private:
     std::weak_ptr<DraggingPlayerAgent> draggingPlayerAgent_;
 };
- 
+
 shared_ptr<DraggingPlayerAgent> DraggingPlayerAgent::Create()
 {
     shared_ptr<DraggingPlayerAgent> agent = make_shared<DraggingPlayerAgent>();
@@ -78,10 +82,10 @@ shared_ptr<DraggingPlayerAgent> DraggingPlayerAgent::Create()
         MEDIA_LOG_E("createFunc_ fail");
         return nullptr;
     }
- 
+
     return agent;
 }
- 
+
 DraggingPlayerAgent::~DraggingPlayerAgent()
 {
     if (!isReleased_) {
@@ -92,12 +96,12 @@ DraggingPlayerAgent::~DraggingPlayerAgent()
         draggingPlayer_ = nullptr;
     }
 }
- 
-Status DraggingPlayerAgent::Init(const shared_ptr<DemuxerFilter> &demuxer,
-    const shared_ptr<DecoderSurfaceFilter> &decoder)
+
+Status DraggingPlayerAgent::Init(
+    const shared_ptr<DemuxerFilter>& demuxer, const shared_ptr<DecoderSurfaceFilter>& decoder)
 {
-    FALSE_RETURN_V_MSG_E(demuxer != nullptr && decoder != nullptr,
-        Status::ERROR_INVALID_PARAMETER, "Invalid demuxer filter instance.");
+    FALSE_RETURN_V_MSG_E(
+        demuxer != nullptr && decoder != nullptr, Status::ERROR_INVALID_PARAMETER, "Invalid demuxer filter instance.");
     demuxer_ = demuxer;
     decoder_ = decoder;
     Status ret = draggingPlayer_->Init(demuxer, decoder);
@@ -114,25 +118,25 @@ Status DraggingPlayerAgent::Init(const shared_ptr<DemuxerFilter> &demuxer,
     demuxer->ResumeDragging();
     return Status::OK;
 }
- 
+
 bool DraggingPlayerAgent::IsVideoStreamDiscardable(const std::shared_ptr<AVBuffer> avBuffer)
 {
     FALSE_RETURN_V_MSG_E(draggingPlayer_ != nullptr, false, "Invalid draggingPlayer_ instance.");
     return draggingPlayer_->IsVideoStreamDiscardable(avBuffer);
 }
- 
+
 void DraggingPlayerAgent::ConsumeVideoFrame(const std::shared_ptr<AVBuffer> avBuffer, uint32_t bufferIndex)
 {
     FALSE_RETURN(draggingPlayer_ != nullptr);
     draggingPlayer_->ConsumeVideoFrame(avBuffer, bufferIndex);
 }
- 
+
 void DraggingPlayerAgent::UpdateSeekPos(int64_t seekMs)
 {
     FALSE_RETURN(draggingPlayer_ != nullptr);
     draggingPlayer_->UpdateSeekPos(seekMs);
 }
- 
+
 void DraggingPlayerAgent::Release()
 {
     if (demuxer_ != nullptr) {
@@ -146,8 +150,8 @@ void DraggingPlayerAgent::Release()
     }
     isReleased_ = true;
 }
- 
-void *DraggingPlayerAgent::LoadLibrary(const std::string &path)
+
+void* DraggingPlayerAgent::LoadLibrary(const std::string& path)
 {
     auto ptr = ::dlopen(path.c_str(), RTLD_NOW | RTLD_LOCAL);
     if (ptr == nullptr) {
@@ -156,8 +160,8 @@ void *DraggingPlayerAgent::LoadLibrary(const std::string &path)
     handler_ = ptr;
     return ptr;
 }
- 
-bool DraggingPlayerAgent::CheckSymbol(void *handler)
+
+bool DraggingPlayerAgent::CheckSymbol(void* handler)
 {
     if (handler) {
         std::string createFuncName = "CreateDraggingPlayer";
@@ -176,7 +180,7 @@ bool DraggingPlayerAgent::CheckSymbol(void *handler)
     }
     return false;
 }
- 
+
 bool DraggingPlayerAgent::LoadSymbol()
 {
     lock_guard<mutex> lock(mtx_);
@@ -188,5 +192,5 @@ bool DraggingPlayerAgent::LoadSymbol()
     }
     return true;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

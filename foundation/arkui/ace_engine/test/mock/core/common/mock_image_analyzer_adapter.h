@@ -26,5 +26,5 @@ public:
     void* ConvertPixmapNapi(const RefPtr<PixelMap>& pixelMap) override;
     bool HasImageAnalyzerConfig() override;
 };
-}
+} // namespace OHOS::Ace
 #endif

@@ -69,7 +69,7 @@ public:
      * @param bufLen Rta data length
      * @return Returns 0, add rtattr to nlmsghdr successfully, otherwise it will fail
      */
-    int32_t AddAttr(uint16_t rtaType, void *data, size_t dataLen);
+    int32_t AddAttr(uint16_t rtaType, void* data, size_t dataLen);
 
     /**
      * Add 16 bit rtattr to nlmsghdr
@@ -94,11 +94,11 @@ public:
      *
      * @return Netlink message struct
      */
-    struct nlmsghdr *GetNetLinkMessage();
+    struct nlmsghdr* GetNetLinkMessage();
 
 private:
     std::unique_ptr<char[]> msghdrBuf_;
-    struct nlmsghdr *netlinkMessage_;
+    struct nlmsghdr* netlinkMessage_;
     size_t maxBufLen_;
 };
 } // namespace nmd

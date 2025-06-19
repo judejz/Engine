@@ -305,7 +305,7 @@ HWTEST_F(AVBufferInnerUnitTest, AVBuffer_CreateWithInvalid_003, TestSize.Level1)
 HWTEST_F(AVBufferInnerUnitTest, AVBuffer_CreateWithInvalid_004, TestSize.Level1)
 {
     memFlag_ = MemoryFlag::MEMORY_READ_WRITE;
-    DmabufHeapBuffer dmaBuffer = {.size = capacity_, .heapFlags = 0};
+    DmabufHeapBuffer dmaBuffer = { .size = capacity_, .heapFlags = 0 };
     int32_t dmaHeapFd = HardwareHeapFactory::GetInstance().GetHardwareHeapFd();
     DmabufHeapBufferAlloc(dmaHeapFd, &dmaBuffer);
     dmaBufferLst_.push_back(dmaBuffer);
@@ -355,7 +355,7 @@ HWTEST_F(AVBufferInnerUnitTest, AVBuffer_Create_Local_SharedMemory_001, TestSize
         AlignUp(reinterpret_cast<uintptr_t>(buffer_->memory_->GetAddr()), static_cast<uintptr_t>(align_)) -
         reinterpret_cast<uintptr_t>(buffer_->memory_->GetAddr()));
     EXPECT_EQ(std::static_pointer_cast<AVSharedMemoryExt>(buffer_->memory_)->allocator_->GetMemoryType(),
-              MemoryType::SHARED_MEMORY);
+        MemoryType::SHARED_MEMORY);
     EXPECT_EQ(buffer_->memory_->GetMemoryType(), MemoryType::SHARED_MEMORY);
     EXPECT_EQ(buffer_->memory_->capacity_, capacity_);
     EXPECT_EQ(buffer_->memory_->offset_, offset);
@@ -395,7 +395,7 @@ HWTEST_F(AVBufferInnerUnitTest, AVBuffer_Create_Local_SharedMemory_003, TestSize
         AlignUp(reinterpret_cast<uintptr_t>(buffer_->memory_->GetAddr()), static_cast<uintptr_t>(align_)) -
         reinterpret_cast<uintptr_t>(buffer_->memory_->GetAddr()));
     EXPECT_EQ(std::static_pointer_cast<AVSharedMemoryExt>(buffer_->memory_)->allocator_->GetMemoryType(),
-              MemoryType::SHARED_MEMORY);
+        MemoryType::SHARED_MEMORY);
     EXPECT_EQ(buffer_->memory_->GetMemoryType(), MemoryType::SHARED_MEMORY);
     EXPECT_EQ(buffer_->memory_->capacity_, capacity_);
     EXPECT_EQ(buffer_->memory_->offset_, offset);
@@ -733,7 +733,7 @@ HWTEST_F(AVBufferInnerUnitTest, AVBuffer_Create_Local_SurfaceMemory_001, TestSiz
         AlignUp(reinterpret_cast<uintptr_t>(buffer_->memory_->GetAddr()), static_cast<uintptr_t>(align_)) -
         reinterpret_cast<uintptr_t>(buffer_->memory_->GetAddr()));
     EXPECT_EQ(std::static_pointer_cast<AVSurfaceMemory>(buffer_->memory_)->allocator_->GetMemoryType(),
-              MemoryType::SURFACE_MEMORY);
+        MemoryType::SURFACE_MEMORY);
     EXPECT_EQ(buffer_->memory_->GetMemoryType(), MemoryType::SURFACE_MEMORY);
     EXPECT_EQ(buffer_->memory_->offset_, offset);
 }
@@ -822,7 +822,7 @@ HWTEST_F(AVBufferInnerUnitTest, AVBuffer_Create_Remote_SurfaceMemory_001, TestSi
         reinterpret_cast<uintptr_t>(buffer_->memory_->GetAddr()));
     EXPECT_EQ(buffer_->memory_->GetMemoryType(), MemoryType::SURFACE_MEMORY);
     EXPECT_EQ(buffer_->memory_->offset_, offset);
-    uint8_t *addr = buffer_->memory_->GetAddr();
+    uint8_t* addr = buffer_->memory_->GetAddr();
     auto surfaceBuffer = buffer_->memory_->GetSurfaceBuffer();
     buffer_ = nullptr;
     EXPECT_EQ(addr, surfaceBuffer->GetVirAddr());
@@ -1431,7 +1431,7 @@ HWTEST_F(AVBufferInnerUnitTest, AVBuffer_Create_Local_HardwareMemory_001, TestSi
         AlignUp(reinterpret_cast<uintptr_t>(buffer_->memory_->GetAddr()), static_cast<uintptr_t>(align_)) -
         reinterpret_cast<uintptr_t>(buffer_->memory_->GetAddr()));
     EXPECT_EQ(std::static_pointer_cast<AVHardwareMemory>(buffer_->memory_)->allocator_->GetMemoryType(),
-              MemoryType::HARDWARE_MEMORY);
+        MemoryType::HARDWARE_MEMORY);
     EXPECT_EQ(buffer_->memory_->GetMemoryType(), MemoryType::HARDWARE_MEMORY);
     EXPECT_EQ(buffer_->memory_->capacity_, capacity_);
     EXPECT_EQ(buffer_->memory_->offset_, offset);
@@ -1843,23 +1843,23 @@ HWTEST_F(AVBufferInnerUnitTest, AVBuffer_Create_Local_VirtualMemory_003, TestSiz
 {
     // create loacal
     capacity_ = MEMSIZE;
-    uint8_t *array = new uint8_t[capacity_];
+    uint8_t* array = new uint8_t[capacity_];
     auto error = memcpy_s(array, capacity_, inputBuffer_.data(), capacity_);
     ASSERT_EQ(error, EOK);
     buffer_ = AVBuffer::CreateAVBuffer(array, capacity_, capacity_);
     ASSERT_NE(nullptr, buffer_);
     ASSERT_NE(nullptr, buffer_->memory_);
     ASSERT_NE(nullptr, buffer_->memory_->GetAddr());
-    uint8_t *addr = buffer_->memory_->GetAddr();
+    uint8_t* addr = buffer_->memory_->GetAddr();
     ASSERT_NE(addr, nullptr);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr), inputBuffer_.data(), capacity_), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr), inputBuffer_.data(), capacity_), 0);
     // write and read
     outputBuffer_.resize(MEMSIZE, 0);
     EXPECT_EQ(buffer_->memory_->Read(outputBuffer_.data(), capacity_, 0), capacity_);
     EXPECT_EQ(buffer_->memory_->GetSize(), capacity_);
     EXPECT_EQ(memcmp(inputBuffer_.data(), outputBuffer_.data(), capacity_), 0);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr), inputBuffer_.data(), capacity_), 0);
-    EXPECT_EQ(memcmp(static_cast<void *>(addr), outputBuffer_.data(), capacity_), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr), inputBuffer_.data(), capacity_), 0);
+    EXPECT_EQ(memcmp(static_cast<void*>(addr), outputBuffer_.data(), capacity_), 0);
     delete[] array;
 }
 
