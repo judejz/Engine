@@ -65,8 +65,8 @@ template("cj_frontend_source_set") {
       "cppview/data_change_listener.cpp",
       # "cppview/gesture.cpp",
       # "cppview/interactable_view.cpp",
-      # "cppview/lazy_foreach.cpp",
-      # "cppview/lazy_foreach_func.cpp",
+      "cppview/lazy_foreach.cpp",
+      "cppview/lazy_foreach_func.cpp",
       "cppview/native_view.cpp",
       # "cppview/search_controller.cpp",
       # "cppview/shape_abstract.cpp",
@@ -117,7 +117,7 @@ template("cj_frontend_source_set") {
       # "interfaces/cj_ffi/cj_image_ffi.cpp",   # [TODO] support pixelMap
       # "interfaces/cj_ffi/cj_image_span_ffi.cpp",
       "interfaces/cj_ffi/cj_interactable_view_ffi.cpp", # [TODO] support pixelMap
-      # "interfaces/cj_ffi/cj_lazy_foreach_ffi.cpp",
+      "interfaces/cj_ffi/cj_lazy_foreach_ffi.cpp",
       # "interfaces/cj_ffi/cj_line_ffi.cpp",
       "interfaces/cj_ffi/cj_list_ffi.cpp",
       "interfaces/cj_ffi/cj_list_item_ffi.cpp",

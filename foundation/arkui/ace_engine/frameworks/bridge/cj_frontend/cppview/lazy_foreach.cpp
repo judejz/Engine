@@ -15,20 +15,31 @@
 
 #include "bridge/cj_frontend/cppview/lazy_foreach.h"
 
-#include <functional>
-#include <set>
-#include <string>
-
-#include "base/utils/utils.h"
 #include "bridge/cj_frontend/cppview/data_change_listener.h"
-#include "bridge/cj_frontend/cppview/native_view.h"
-#include "core/common/container_scope.h"
-#include "core/components_v2/foreach/lazy_foreach_component.h"
 #include "core/components_ng/base/view_stack_model.h"
+#include "core/components_ng/syntax/lazy_for_each_model_ng.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::FFI;
 using namespace OHOS::Ace::Framework;
+
+namespace OHOS::Ace {
+LazyForEachModel* LazyForEachModel::GetInstance()
+{
+#ifdef NG_BUILD
+    static NG::LazyForEachModelNG instance;
+    return &instance;
+#else
+    if (Container::IsCurrentUseNewPipeline()) {
+        static NG::LazyForEachModelNG instance;
+        return &instance;
+    } else {
+        static Framework::LazyForEachModelImpl instance;
+        return &instance;
+    }
+#endif
+}
+} // namespace OHOS::Ace
 
 namespace OHOS::Ace::Framework {
 
@@ -52,6 +63,7 @@ std::pair<std::string, RefPtr<NG::UINode>> CJLazyForEachBuilder::OnGetChildByInd
     if (cachedIter != cachedItems.end()) {
         result.first = key;
         result.second = cachedIter->second.second;
+        cachedItems.erase(cachedIter);
         return result;
     }
     NG::ScopedViewStackProcessor scopedViewStackProcessor;
@@ -117,6 +129,10 @@ void CJLazyForEachBuilder::RegisterDataChangeListener(const RefPtr<V2::DataChang
         return;
     }
     listenerManager = FFIData::Create<CJDataChangeListener>();
+    if (!listenerManager) {
+        LOGW("LazyForEach::RegisterDataChangeListener fail, listenerManager is null.");
+        return;
+    }
     listenerManager->AddListener(listener);
     weakListenerManager_ = listenerManager;
     cjBuilder_->RegisterListenerFunc(listenerManager);
