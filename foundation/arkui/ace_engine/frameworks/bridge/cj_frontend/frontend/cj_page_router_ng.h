@@ -33,7 +33,7 @@ public:
 
     void ClearAlertCallback(const RefPtr<NG::PageInfo>& pageInfo);
 
-    void DisableAlertBeforeBackPage();
+    void DisableAlertBeforeBackPage() override;
 
     bool PopWithExitCheck() override;
 
@@ -41,7 +41,7 @@ public:
 
     // router operation
     int32_t GetStackSize() const override;
-    void GetState(int32_t& index, std::string& name, std::string& path) override;
+    void GetState(int32_t& index, std::string& name, std::string& path, std::string& params) override;
     std::string GetParams() const override;
 
     RefPtr<NG::FrameNode> GetCurrentPageNode() override
@@ -54,6 +54,11 @@ public:
     }
 
     std::string GetCurrentPageUrl() override;
+    void GetStateByIndex(int32_t& index, std::string& name, std::string& path, std::string& params) override;
+    std::vector<CJPageRouterAbstract::RouterState> GetStateByUrl(const std::string& url) override;
+    void StartPushPageWithCallback(const RouterPageInfo& target, const std::string& params) override;
+    void StartReplacePageWithCallback(const RouterPageInfo& target, const std::string& params) override;
+    void BackCheckAlertIndex(int32_t index, const std::string& params) override;
 
 protected:
     std::pair<int32_t, RefPtr<NG::FrameNode>> FindPageInStack(const std::string& url);
@@ -63,6 +68,7 @@ protected:
     bool AllowPopLastPage() override;
     void StartPush(const RouterPageInfo& target, const std::string& params, RouterMode mode) override;
     void StartBack(const RouterPageInfo& target, const std::string& params);
+    void StartBackIndex(int32_t& index, const std::string& params);
     bool StartPop() override;
     void StartReplace(const RouterPageInfo& target, const std::string& params, RouterMode mode) override;
     void BackCheckAlert(const RouterPageInfo& target, const std::string& params) override;
@@ -83,6 +89,7 @@ protected:
     static bool OnPopPage(bool needShowNext, bool needTransition);
     static bool OnPopPageToIndex(int32_t index, bool needShowNext, bool needTransition);
     static bool OnCleanPageStack();
+    void UpdateSrcPage();
 
     std::list<WeakPtr<NG::FrameNode>> pageRouterStack_;
 

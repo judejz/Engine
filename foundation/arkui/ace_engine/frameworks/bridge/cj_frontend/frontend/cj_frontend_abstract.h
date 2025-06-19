@@ -146,6 +146,18 @@ public:
 
     VectorStringHandle GetSystemFontList();
     NativeOptionFontInfo GetSystemFont(const std::string& fontName);
+    void BackIndex(int32_t index, const std::string& params);
+    void Clear();
+    int32_t GetLength();
+    void SetShowAlertBeforeBackPage(const char* msg, std::function<void(int32_t)>&& callback);
+    void SetHideAlertBeforeBackPage();
+    void GetState(CJPageRouterAbstract::RouterState* info);
+    void GetStateByIndex(CJPageRouterAbstract::RouterState* info);
+    CJPageRouterAbstract::RouterStateList GetStateByUrl(const char* url);
+    void PushPageWithCallback(const std::string& url, const std::string& params, CJPageRouterAbstract::RouterMode& mode,
+        std::function<void(int32_t)>&& callback);
+    void ReplacePageWithCallback(const std::string& url, const std::string& params,
+        CJPageRouterAbstract::RouterMode& mode, std::function<void(int32_t)>&& callback);
 
 #if defined(PREVIEW)
     void TransferJsResponseDataPreview(int32_t callbackId, int32_t code, ResponseData responseData) const;

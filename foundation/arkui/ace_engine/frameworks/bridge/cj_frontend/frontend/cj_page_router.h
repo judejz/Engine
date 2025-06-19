@@ -33,7 +33,7 @@ public:
 
     void EnableAlertBeforeBackPage(const std::string& message, std::function<void(int32_t)> callback) override;
     int32_t GetStackSize() const override;
-    void GetState(int32_t& index, std::string& name, std::string& path) override;
+    void GetState(int32_t& index, std::string& name, std::string& path, std::string& params) override;
     std::string GetParams() const override;
     std::string GetCurrentPageUrl() override;
     void FlushReload() override
